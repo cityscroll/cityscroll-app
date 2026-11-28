@@ -576,7 +576,15 @@ test("real fetch aborts a stalled body and the child exits within the bound", as
     assert.equal(childResult.timedOut, false, `real-fetch child exceeded bound: ${stderr}`);
     assert.equal(childResult.code, 0, stderr);
     assert.ok(Date.now() - startedAt < 1_000, "real-fetch child must exit within the bound");
-    await Promise.race([bodyClosedPromise, new Promise((resolve) => setTimeout(resolve, 200))]);
+    // The server close is an I/O event. A timer can run in the timer phase
+    // before that event is polled, so a close that already happened looks
+    // open. Drain I/O first, and still require the close inside 200ms.
+    const observeDeadline = Date.now() + 200;
+    if (!bodyClosed) {
+      do {
+        await new Promise((resolve) => setImmediate(resolve));
+      } while (!bodyClosed && Date.now() < observeDeadline);
+    }
     assert.equal(bodyClosed, true, "the stalled HTTP response body must be closed by abort/cancel");
   } finally {
     if (child.exitCode === null) child.kill("SIGKILL");
