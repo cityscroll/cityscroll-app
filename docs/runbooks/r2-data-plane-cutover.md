@@ -9,6 +9,12 @@ This runbook describes the progressive, zero-downtime migration of materialized 
 - **Atomic channel pointer:** `channels/production.json` (maps each migrated `data/...` route to its immutable object and dataset release).
 - **Progressive cutover:** `worker/src/lib/data_plane_origin.mjs` is wired into `worker/src/worker.mjs` and returns `null` whenever `DATA_PLANE_ENABLED !== "true"` or a requested `/data/...` path is not yet listed in `channels/production.json`, falling through cleanly to Cloudflare Pages static assets.
 
+## Current committed state
+
+`worker/wrangler.toml` binds `DATA_PLANE` to `cityscroll-data`, routes `cityscroll.org/data/*` to the Worker, and sets `DATA_PLANE_ENABLED` to `"true"`. A path listed in `channels/production.json` is served from R2. A path that is not listed is served by Pages. Setting `DATA_PLANE_ENABLED` to `"false"` returns every `/data/*` path to Pages on the next request. Reverting the binding change does the same after the next Worker deploy.
+
+Steps 2 and 4 below are already present in that committed configuration. They remain as the record of how it was introduced.
+
 ## One-Time Provisioning Steps
 
 1. Create the R2 bucket in Cloudflare:

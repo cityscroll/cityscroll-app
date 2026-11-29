@@ -2,8 +2,8 @@
   "schema": "cityscroll.architecture.watermark-shard.v1",
   "id": "bindings",
   "owner": "bindings",
-  "updated_at": "2026-11-28T23:24:41-05:00",
-  "commit": "6760de96ab107bbba293af6a74092608d3d2b2d7",
+  "updated_at": "2026-11-29T05:41:15Z",
+  "commit": "6e2c7a2a02fcaabb6c06844d880ac0521267f25a",
   "value": {
     "topology": [
       {
