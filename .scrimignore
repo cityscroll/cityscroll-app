@@ -14,3 +14,5 @@ site/data/meeting_notice_materialization.json
 site/data/shared_meeting_read_model.json
 site/data/shared_meeting_read_model/**
 docs/evidence/discovery-recovery-journey/local-capture-manifest.json
+architecture/watermark.d/bindings.json # commit field is a repository revision pin, not a credential
+architecture/watermark.d/canary--worker-bindings.json # commit field is a repository revision pin, not a credential
