@@ -9,7 +9,10 @@ import test from "node:test";
 import {
   ROOT,
   coveredByPublishedPaths,
+  publishedGitPathspecs,
   publishedPaths,
+  r2GitRetiredPaths,
+  readR2DatasetRegistry,
   readRegistry,
   registryBuilders,
   registryDrift,
@@ -570,6 +573,60 @@ test("rebuild-committed-read-models CLI runs even when invoked through a symlink
     const lines = run.stdout.trim().split("\n").filter(Boolean);
     assert.ok(lines.length > 0, "CLI invoked via symlinked path must still emit published paths");
     assert.deepEqual(lines, publishedPaths(readRegistry(REPO_ROOT)));
+  } finally {
+    rmSync(scratch, { recursive: true, force: true });
+  }
+});
+
+test("publishedGitPathspecs excludes only R2 datasets explicitly marked git_commit=false", () => {
+  const registry = readRegistry(REPO_ROOT);
+  const liveR2 = readR2DatasetRegistry(REPO_ROOT);
+  assert.ok(liveR2.datasets.length >= 20);
+  // While all datasets still keep git_commit=true, excluding retired paths is a no-op.
+  assert.deepEqual(
+    publishedGitPathspecs(registry, { r2Registry: liveR2, excludeR2Retired: true }),
+    publishedPaths(registry),
+  );
+
+  // Flipping git_commit=false emits exact :(exclude) pathspecs that git status respects.
+  const syntheticR2 = {
+    datasets: [
+      { dataset_id: "kept", git_commit: true, paths: ["site/data/kept.json"] },
+      { dataset_id: "retired", git_commit: false, paths: ["site/data/retired.json", "site/data/retired_dir"] },
+    ],
+  };
+  assert.deepEqual(r2GitRetiredPaths(syntheticR2), ["site/data/retired.json", "site/data/retired_dir"]);
+  const pathspecs = publishedGitPathspecs(registry, { r2Registry: syntheticR2, excludeR2Retired: true });
+  assert.ok(pathspecs.includes(":(exclude)site/data/retired.json"));
+  assert.ok(pathspecs.includes(":(exclude)site/data/retired_dir"));
+  assert.ok(!pathspecs.includes(":(exclude)site/data/kept.json"));
+
+  const scratch = mkdtempSync(path.join(tmpdir(), "r2-git-retire-"));
+  try {
+    const git = (...args) => spawnSync("git", ["-C", scratch, ...args], { encoding: "utf8" });
+    assert.equal(git("init", "-q", "-b", "main").status, 0);
+    git("config", "user.email", "test@invalid");
+    git("config", "user.name", "Test");
+    mkdirSync(path.join(scratch, "site/data/retired_dir"), { recursive: true });
+    writeFileSync(path.join(scratch, "site/data/kept.json"), '{"v":1}\n');
+    writeFileSync(path.join(scratch, "site/data/retired.json"), '{"v":1}\n');
+    writeFileSync(path.join(scratch, "site/data/retired_dir/shard.json"), '{"v":1}\n');
+    assert.equal(git("add", ".").status, 0);
+    assert.equal(git("commit", "-q", "-m", "init").status, 0);
+
+    // Mutate only the retired files: git status with the exclusion pathspecs must be empty.
+    writeFileSync(path.join(scratch, "site/data/retired.json"), '{"v":2}\n');
+    writeFileSync(path.join(scratch, "site/data/retired_dir/shard.json"), '{"v":2}\n');
+    const retiredOnly = git("status", "--porcelain", "--", "site", ":(exclude)site/data/retired.json", ":(exclude)site/data/retired_dir");
+    assert.equal(retiredOnly.status, 0);
+    assert.equal(retiredOnly.stdout.trim(), "");
+
+    // Mutate a kept file: git status must still report it.
+    writeFileSync(path.join(scratch, "site/data/kept.json"), '{"v":2}\n');
+    const withKept = git("status", "--porcelain", "--", "site", ":(exclude)site/data/retired.json", ":(exclude)site/data/retired_dir");
+    assert.equal(withKept.status, 0);
+    assert.match(withKept.stdout, /site\/data\/kept\.json/);
+    assert.doesNotMatch(withKept.stdout, /retired\.json/);
   } finally {
     rmSync(scratch, { recursive: true, force: true });
   }
