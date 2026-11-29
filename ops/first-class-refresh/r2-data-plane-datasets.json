@@ -6,6 +6,7 @@
     {
       "dataset_id": "open-notice-document-listings",
       "tier": "pilot",
+      "git_commit": true,
       "paths": [
         "site/data/open_notice_document_listings.json"
       ]
@@ -13,6 +14,7 @@
     {
       "dataset_id": "shared-procurement-read-model",
       "tier": "wave2",
+      "git_commit": true,
       "paths": [
         "site/data/shared_procurement_read_model.json",
         "site/data/shared_procurement_read_model"
@@ -21,6 +23,7 @@
     {
       "dataset_id": "analytics-registered-contracts",
       "tier": "wave2",
+      "git_commit": true,
       "paths": [
         "site/data/analytics_registered_contracts.json",
         "site/data/analytics_registered_contracts"
@@ -29,6 +32,7 @@
     {
       "dataset_id": "organization-index",
       "tier": "wave2",
+      "git_commit": true,
       "paths": [
         "site/data/organization_index.json",
         "site/data/organization_index"
@@ -37,6 +41,7 @@
     {
       "dataset_id": "entity-intelligence-lookup",
       "tier": "wave2",
+      "git_commit": true,
       "paths": [
         "site/data/entity_intelligence_lookup.json"
       ]
@@ -44,8 +49,122 @@
     {
       "dataset_id": "district-activity",
       "tier": "wave2",
+      "git_commit": true,
       "paths": [
         "site/data/district_activity.json"
+      ]
+    },
+    {
+      "dataset_id": "land-place-generations",
+      "tier": "wave2b",
+      "git_commit": true,
+      "paths": [
+        "site/data/land-place-generations"
+      ]
+    },
+    {
+      "dataset_id": "land-place-evidence",
+      "tier": "wave2b",
+      "git_commit": true,
+      "paths": [
+        "site/data/land-place-evidence"
+      ]
+    },
+    {
+      "dataset_id": "irs-eo-bmf-ny",
+      "tier": "wave2b",
+      "git_commit": true,
+      "paths": [
+        "site/data/irs_eo_bmf_ny"
+      ]
+    },
+    {
+      "dataset_id": "nys-dol-contractor-registry",
+      "tier": "wave2b",
+      "git_commit": true,
+      "paths": [
+        "site/data/nys_dol_contractor_registry"
+      ]
+    },
+    {
+      "dataset_id": "procurement-planning-payload",
+      "tier": "wave2b",
+      "git_commit": true,
+      "paths": [
+        "site/data/procurement_planning_payload"
+      ]
+    },
+    {
+      "dataset_id": "community-board-meeting-index",
+      "tier": "wave2b",
+      "git_commit": true,
+      "paths": [
+        "site/data/community_board_meeting_index"
+      ]
+    },
+    {
+      "dataset_id": "sbs-certified-businesses",
+      "tier": "wave2b",
+      "git_commit": true,
+      "paths": [
+        "site/data/sbs_certified_businesses"
+      ]
+    },
+    {
+      "dataset_id": "shared-meeting-read-model",
+      "tier": "wave2b",
+      "git_commit": true,
+      "paths": [
+        "site/data/shared_meeting_read_model.json",
+        "site/data/shared_meeting_read_model"
+      ]
+    },
+    {
+      "dataset_id": "procurement-browse-rows-population",
+      "tier": "wave2b",
+      "git_commit": true,
+      "paths": [
+        "site/data/procurement_browse_rows_population"
+      ]
+    },
+    {
+      "dataset_id": "procurement-spine-sources",
+      "tier": "wave2b",
+      "git_commit": true,
+      "paths": [
+        "site/data/procurement_spine_sources.json"
+      ]
+    },
+    {
+      "dataset_id": "ocp-awards-warehouse-lookup",
+      "tier": "wave2b",
+      "git_commit": true,
+      "paths": [
+        "site/data/ocp_awards_warehouse_lookup.json"
+      ]
+    },
+    {
+      "dataset_id": "procurement-site-evidence",
+      "tier": "wave2b",
+      "git_commit": true,
+      "paths": [
+        "site/data/procurement_site_evidence.json"
+      ]
+    },
+    {
+      "dataset_id": "community-board-budget-register",
+      "tier": "wave2b",
+      "git_commit": true,
+      "paths": [
+        "site/data/community_board_budget_register"
+      ]
+    },
+    {
+      "dataset_id": "nyc-sca-prequalified-firms",
+      "tier": "wave2b",
+      "git_commit": true,
+      "paths": [
+        "site/data/nyc_sca_prequalified_firms"
       ]
     }
   ]

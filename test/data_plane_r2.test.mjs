@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import test from "node:test";
 
 import {
@@ -268,4 +269,32 @@ test("createCloudflareR2ApiStore performs authenticated ranged-GET/GET/PUT again
   assert.equal(await store.has("objects/abc"), true);
   assert.deepEqual(await store.getJson("objects/abc"), { ok: true });
   assert.ok(seen.every(([, , auth]) => auth === "Bearer tok-secret-never-logged"));
+});
+
+test("r2-data-plane-datasets.json entries exist on disk, declare unique dataset_ids, and never overlap routes", () => {
+  const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+  const registryPath = path.join(repoRoot, "ops/first-class-refresh/r2-data-plane-datasets.json");
+  const registry = JSON.parse(readFileSync(registryPath, "utf8"));
+  assert.equal(registry.schema, "cityscroll.r2_data_plane_datasets.v1");
+  assert.ok(Array.isArray(registry.datasets) && registry.datasets.length >= 20);
+  const seenIds = new Set();
+  const seenPaths = new Map();
+  for (const entry of registry.datasets) {
+    assert.ok(entry.dataset_id && !seenIds.has(entry.dataset_id), `duplicate dataset_id: ${entry.dataset_id}`);
+    seenIds.add(entry.dataset_id);
+    assert.equal(typeof entry.git_commit, "boolean", `dataset ${entry.dataset_id} must explicitly set boolean git_commit`);
+    assert.ok(Array.isArray(entry.paths) && entry.paths.length > 0, `dataset ${entry.dataset_id} must declare paths`);
+    for (const rel of entry.paths) {
+      assert.ok(rel.startsWith("site/data/"), `dataset ${entry.dataset_id} path must live under site/data/: ${rel}`);
+      assert.ok(existsSync(path.join(repoRoot, rel)), `dataset ${entry.dataset_id} path missing on disk: ${rel}`);
+      const clean = rel.replace(/\/+$/, "");
+      for (const [otherPath, otherId] of seenPaths.entries()) {
+        assert.ok(
+          clean !== otherPath && !clean.startsWith(`${otherPath}/`) && !otherPath.startsWith(`${clean}/`),
+          `overlapping R2 dataset paths: ${entry.dataset_id} (${clean}) vs ${otherId} (${otherPath})`,
+        );
+      }
+      seenPaths.set(clean, entry.dataset_id);
+    }
+  }
 });

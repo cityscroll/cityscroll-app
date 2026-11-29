@@ -29,7 +29,7 @@
 //   node ops/first-class-refresh/rebuild-committed-read-models.mjs --check-registry
 //   node ops/first-class-refresh/rebuild-committed-read-models.mjs --published-paths
 
-import { appendFileSync, mkdirSync, readFileSync, readdirSync, realpathSync, statSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { spawn, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -37,6 +37,7 @@ import { fileURLToPath } from "node:url";
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const ROOT = resolve(HERE, "../..");
 export const REGISTRY_PATH = join(HERE, "committed-read-models.json");
+export const R2_REGISTRY_PATH = join(HERE, "r2-data-plane-datasets.json");
 export const EXCLUSIVE_STEP_IDS = new Set(["derived-json-build-boundary"]);
 export const VISUAL_CAPTURE_STEP_IDS = new Set([
   "capture-site",
@@ -73,6 +74,31 @@ export function readRegistry(root = ROOT) {
 // scripts read these rather than keeping their own copy.
 export function publishedPaths(registry) {
   return registry.published_paths.map((entry) => entry.path);
+}
+
+export function readR2DatasetRegistry(root = ROOT) {
+  const file = join(root, "ops/first-class-refresh/r2-data-plane-datasets.json");
+  if (!existsSync(file)) return { datasets: [] };
+  return JSON.parse(readFileSync(file, "utf8"));
+}
+
+export function r2GitRetiredPaths(r2Registry) {
+  const retired = [];
+  for (const entry of r2Registry?.datasets || []) {
+    if (entry?.git_commit !== false) continue;
+    for (const rel of entry.paths || []) {
+      const clean = String(rel || "").replace(/^\/+/, "").replace(/\/+$/, "");
+      if (clean && !retired.includes(clean)) retired.push(clean);
+    }
+  }
+  return retired;
+}
+
+export function publishedGitPathspecs(registry, { r2Registry = null, excludeR2Retired = false } = {}) {
+  const base = publishedPaths(registry);
+  if (!excludeR2Retired || !r2Registry) return base;
+  const retired = r2GitRetiredPaths(r2Registry);
+  return [...base, ...retired.map((rel) => `:(exclude)${rel}`)];
 }
 
 export function coveredByPublishedPaths(file, paths) {
@@ -478,7 +504,11 @@ function parseConcurrency(argv, env) {
 async function main(argv) {
   const registry = readRegistry(ROOT);
   if (argv.includes("--published-paths")) {
-    for (const declared of publishedPaths(registry)) console.log(declared);
+    const excludeR2Retired = argv.includes("--exclude-r2-retired");
+    const r2Registry = excludeR2Retired ? readR2DatasetRegistry(ROOT) : null;
+    for (const declared of publishedGitPathspecs(registry, { r2Registry, excludeR2Retired })) {
+      console.log(declared);
+    }
     return;
   }
   if (argv.includes("--list")) {
