@@ -23,6 +23,7 @@ import {
   renderAgencyConstellationDeferredFragment,
   renderAgencyConstellationDocument,
 } from "../site/agency_constellation.mjs";
+import { parksRulesWindow } from "./helpers/parks_rules_window.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const LOOKUP_PATH = join(ROOT, "site/data/agency_obligations_lookup.json");
@@ -176,7 +177,7 @@ test("constellation folds obligations as rules→obligations facet for Parks", (
   );
   assert.equal(byId.obligations.certification_basis, AGENCY_OBLIGATIONS_CERTIFICATION);
   assert.match(byId.obligations.honesty, /mandate|City Record|statutory/i);
-  assert.ok(view.summary.matched_categories >= 5);
+  assert.equal(view.summary.matched_categories, parksRulesWindow().matchedCategories);
 
   const initialHtml = renderAgencyConstellationDocument(view);
   const html = renderAgencyConstellationDeferredFragment(view);

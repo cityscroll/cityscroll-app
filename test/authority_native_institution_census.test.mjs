@@ -3,7 +3,13 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-import { checkCensus, refreshExistingSnapshot } from '../tools/check_institution_source_census.mjs';
+import {
+  DOE_REVIEWED_CHECKBOOK_ADDITIONS,
+  checkCensus,
+  doeCensusCountDecision,
+  loadServedDoeContractIds,
+  refreshExistingSnapshot,
+} from '../tools/check_institution_source_census.mjs';
 
 const census = JSON.parse(readFileSync(
   fileURLToPath(new URL('../warehouse/fixtures/authority-native-procurement/institution_source_census.v1.json', import.meta.url)),
@@ -25,25 +31,69 @@ test('institution source census is internally consistent and fail-closed', () =>
 
 test('refresh accepts the re-reviewed DOE count and refuses a different one', () => {
   const section = census.doe_missing_record_census;
-  assert.equal(section.doe_canonical_rows, 4677);
+  const servedIds = loadServedDoeContractIds();
+  const reviewedAdditions = [...DOE_REVIEWED_CHECKBOOK_ADDITIONS].sort();
   assert.equal(section.demonstrated_missing_rows, 0);
   assert.equal(section.production_card_proposed, false);
   assert.equal(section.re_review.reviewed_at, '2026-11-29');
   assert.equal(section.re_review.reviewer, 'delegated reviewer');
   assert.equal(section.re_review.authority, 'standing site-owner direction');
-  assert.equal(section.re_review.previous_doe_canonical_rows, 4679);
-  assert.match(section.re_review.reason, /0 newly observed Checkbook-only contracts and 2 expirations at the 365-day lower cutoff/);
+  assert.equal(servedIds.size, section.doe_canonical_rows);
+
+  if (section.re_review.added_contract_ids) {
+    assert.deepEqual([...section.re_review.added_contract_ids].sort(), reviewedAdditions);
+    assert.equal(section.doe_canonical_rows, 4677 + reviewedAdditions.length);
+    assert.equal(section.re_review.previous_doe_canonical_rows, 4677);
+    for (const id of reviewedAdditions) assert.equal(servedIds.has(id), true);
+  } else {
+    assert.equal(section.doe_canonical_rows, 4677);
+    assert.equal(section.re_review.previous_doe_canonical_rows, 4679);
+    assert.match(section.re_review.reason, /0 newly observed Checkbook-only contracts and 2 expirations at the 365-day lower cutoff/);
+    for (const id of reviewedAdditions) assert.equal(servedIds.has(id), false);
+  }
 
   const accepted = refreshExistingSnapshot({ write: false });
-  assert.equal(accepted.recordedCount, 4677);
-  assert.equal(accepted.measuredCount, 4677);
+  assert.equal(accepted.recordedCount, section.doe_canonical_rows);
+  assert.equal(accepted.measuredCount, section.doe_canonical_rows);
 
   assert.throws(
-    () => refreshExistingSnapshot({ recordedDoeCanonicalRows: 4679 }),
-    /DOE canonical row count changed \(4679 -> 4677\)/,
+    () => refreshExistingSnapshot({
+      recordedDoeCanonicalRows: section.doe_canonical_rows,
+      measuredDoeCanonicalRows: section.doe_canonical_rows + 1,
+    }),
+    new RegExp(`DOE canonical row count changed \\(${section.doe_canonical_rows} -> ${section.doe_canonical_rows + 1}\\)`),
   );
-  assert.throws(
-    () => refreshExistingSnapshot({ measuredDoeCanonicalRows: section.doe_canonical_rows + 1 }),
-    /DOE canonical row count changed \(4677 -> 4678\)/,
-  );
+});
+
+test('DOE census count moves only for the reviewed Checkbook additions', () => {
+  const recorded = new Set(['kept-a', 'kept-b']);
+  assert.equal(doeCensusCountDecision({
+    recordedIds: recorded,
+    measuredIds: new Set(recorded),
+    recordedCount: 2,
+  }).action, 'keep');
+
+  const measured = new Set([...recorded, ...DOE_REVIEWED_CHECKBOOK_ADDITIONS]);
+  const applied = doeCensusCountDecision({
+    recordedIds: recorded,
+    measuredIds: measured,
+    recordedCount: 2,
+  });
+  assert.equal(applied.action, 'apply_reviewed_additions');
+  assert.equal(applied.count, 2 + DOE_REVIEWED_CHECKBOOK_ADDITIONS.length);
+
+  const extra = doeCensusCountDecision({
+    recordedIds: recorded,
+    measuredIds: new Set([...measured, 'CT1-extra']),
+    recordedCount: 2,
+  });
+  assert.equal(extra.action, 'refuse');
+
+  const swapped = doeCensusCountDecision({
+    recordedIds: recorded,
+    measuredIds: new Set(['kept-a', ...DOE_REVIEWED_CHECKBOOK_ADDITIONS]),
+    recordedCount: 2,
+  });
+  assert.equal(swapped.action, 'refuse');
+  assert.match(swapped.reason, /unreviewed contract-id difference/);
 });

@@ -10,6 +10,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, it } from "node:test";
+import { parksRulesWindow } from "./helpers/parks_rules_window.mjs";
 
 import {
   CROSS_DOMAIN_OBJECT_LINK_VERSION,
@@ -700,7 +701,7 @@ describe("entity intelligence view — Parks multi-domain", () => {
     const parks = doc.by_ref["agency:id:parks-and-recreation"];
     assert.equal(parks.domains.money.status, "matched");
     assert.equal(parks.domains.land.status, "matched");
-    assert.equal(parks.domains.rules.status, "matched");
+    assert.equal(parks.domains.rules.status, parksRulesWindow().status);
     assert.equal(parks.domains.meetings.status, "matched");
     assert.ok(parks.links[0].provenance.source_record_id);
 

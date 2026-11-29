@@ -18,6 +18,10 @@ import {
   decideWarehouseServePublish,
 } from "../warehouse/lib/serve_publish_contract.mjs";
 import {
+  isOcpFullCatalog,
+  ocpSourceVintage,
+} from "../warehouse/lib/ocp_catalog_freshness.mjs";
+import {
   doingBusinessServeGateFindings,
   isDoingBusinessFullCatalog,
 } from "../warehouse/lib/doing_business_lookup.mjs";
@@ -35,6 +39,17 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 function readJson(rel) {
   return JSON.parse(readFileSync(join(ROOT, rel), "utf8"));
+}
+
+function ocpCatalog(snapshotDate) {
+  return {
+    mode: "bulk_warehouse",
+    row_count: 53992,
+    source_snapshot: {
+      limited: false,
+      snapshot_date: snapshotDate,
+    },
+  };
 }
 
 describe("warehouse serve retain-last-good", () => {
@@ -109,6 +124,50 @@ describe("warehouse serve retain-last-good", () => {
       label: "ZAP BBL",
     });
     assert.equal(decision.action, "reject");
+  });
+
+  it("retains a full OCP catalog when the candidate snapshot day is older", () => {
+    const existing = ocpCatalog("2026-11-04");
+    const candidate = ocpCatalog("2026-10-05");
+    const decision = decideWarehouseServePublish(existing, candidate, {
+      isFullCatalog: isOcpFullCatalog,
+      sourceVintage: ocpSourceVintage,
+      label: "OCP awards",
+    });
+    assert.equal(decision.action, "retain");
+    assert.equal(decision.reason, "retained_last_good_full_catalog; refused older source snapshot");
+    assert.equal(decision.document, existing);
+  });
+
+  it("publishes an OCP catalog when its snapshot day is equal, newer, or missing", () => {
+    const existing = ocpCatalog("2026-11-04");
+    for (const day of ["2026-11-04", "2026-11-29", null]) {
+      const candidate = ocpCatalog(day);
+      const decision = decideWarehouseServePublish(existing, candidate, {
+        isFullCatalog: isOcpFullCatalog,
+        sourceVintage: ocpSourceVintage,
+        label: "OCP awards",
+      });
+      assert.equal(decision.action, "publish", `snapshot ${day}`);
+      assert.equal(decision.document, candidate);
+    }
+    const missingExisting = decideWarehouseServePublish(ocpCatalog(null), ocpCatalog("2026-10-05"), {
+      isFullCatalog: isOcpFullCatalog,
+      sourceVintage: ocpSourceVintage,
+      label: "OCP awards",
+    });
+    assert.equal(missingExisting.action, "publish");
+  });
+
+  it("publishes an older full catalog when the caller does not compare source vintage", () => {
+    const existing = ocpCatalog("2026-11-04");
+    const candidate = ocpCatalog("2026-10-05");
+    const decision = decideWarehouseServePublish(existing, candidate, {
+      isFullCatalog: isOcpFullCatalog,
+      label: "OCP awards",
+    });
+    assert.equal(decision.action, "publish");
+    assert.equal(decision.document, candidate);
   });
 
   it("flags collapsed Land place membership populations", () => {

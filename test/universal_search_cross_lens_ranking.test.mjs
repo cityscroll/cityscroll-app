@@ -12,6 +12,7 @@ import {
   materializeCityRecordSearchDocument,
 } from "../site/city_record_search_producers.mjs";
 import { projectAgencySearchDocument } from "../site/agency_search_producer.mjs";
+import { realRuleDocumentRow } from "./helpers/parks_rules_window.mjs";
 
 const AGENCIES = JSON.parse(readFileSync(
   new URL("../site/data/agency_constellation_lookup.json", import.meta.url),
@@ -57,7 +58,7 @@ function realParksDocuments() {
     AGENCIES.by_id["parks-and-recreation"],
     { lookup: AGENCIES },
   ).document;
-  const ruleRow = RULES.rows.find((row) => row.request_id === "20260521021");
+  const ruleRow = realRuleDocumentRow(RULES);
   const rule = materializeCityRecordSearchDocument(ruleRow, {
     ruleIndex: buildCityRecordRuleProjectionIndex(RULES),
   });

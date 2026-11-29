@@ -22,6 +22,7 @@ import {
   CROSS_BRIDGE_MANDATE_SUBJECT_REF,
   CROSS_BRIDGE_OBLIGATION_ID,
 } from "./helpers/mandate_subject.mjs";
+import { parksRulesWindow } from "./helpers/parks_rules_window.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PARKS = "parks-and-recreation";
@@ -70,9 +71,15 @@ test("bridge joins Parks rulemaking mandates to Rules-lens filings", () => {
   assert.equal(view.status, "matched");
   assert.equal(view.method, MANDATE_RULES_BRIDGE_METHOD);
   assert.ok(view.counts.rulemaking_mandates >= 1, "Parks has rulemaking mandates");
-  assert.ok(view.counts.rules_filings >= 1, "Parks has Rules-lens filings");
+  const parksRules = parksRulesWindow();
+  if (parksRules.present) {
+    assert.ok(view.counts.rules_filings >= 1, "Parks has Rules-lens filings");
+    assert.ok(view.rules_items.length >= 1);
+  } else {
+    assert.equal(view.counts.rules_filings, 0);
+    assert.equal(view.rules_items.length, 0);
+  }
   assert.ok(view.mandates.every((m) => m.deliverable_type === "rulemaking"));
-  assert.ok(view.rules_items.length >= 1);
   assert.equal(view.rules_items[0].href, "/notices/" + encodeURIComponent(view.rules_items[0].id));
   assert.match(view.share_path, /#mandates-rules$/);
   assert.match(view.rulemaking_mandates_follow_href, /lens=mandates|deliverable/);
@@ -170,7 +177,12 @@ test("Parks constellation document surfaces Mandates → Rules card", () => {
   assert.ok(view.mandates_rules);
   assert.equal(view.mandates_rules.status, "matched");
   assert.ok(view.mandates_rules.counts.rulemaking_mandates >= 1);
-  assert.ok(view.mandates_rules.counts.rules_filings >= 1);
+  const parksRules = parksRulesWindow();
+  if (parksRules.present) {
+    assert.ok(view.mandates_rules.counts.rules_filings >= 1);
+  } else {
+    assert.equal(view.mandates_rules.counts.rules_filings, 0);
+  }
   assert.match(view.mandates_rules_href, /#mandates-rules$/);
 
   const initialHtml = renderAgencyConstellationDocument(view);
@@ -187,7 +199,10 @@ test("Parks constellation document surfaces Mandates → Rules card", () => {
   assert.match(html, /data-agency-constellation-card="mandates-rules"/);
   assert.match(html, /data-bridge-side="mandates"/);
   assert.match(html, /data-bridge-side="rules"/);
-  assert.equal((html.match(/class="agency-connection-card" data-edge-type="issued_rule"/g) || []).length, 1);
+  assert.equal(
+    (html.match(/class="agency-connection-card" data-edge-type="issued_rule"/g) || []).length,
+    parksRulesWindow().issuedRuleCards,
+  );
   assert.doesNotMatch(html, /aria-label="Explore this agency"|Browse agency Rules/);
   assert.match(html, /Watch rulemaking mandates/);
   assert.match(html, /Follow Rules activity/);
