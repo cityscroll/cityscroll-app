@@ -1,6 +1,6 @@
 import { spawnSync } from "node:child_process";
 import assert from "node:assert/strict";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -557,4 +557,20 @@ test("verificationSpawnArgs bounds node --test worker concurrency when CITYSCROL
     verificationSpawnArgs(["--test"], { CITYSCROLL_VERIFY_TEST_CONCURRENCY: "1" }),
     ["--test", "--test-concurrency=1"],
   );
+});
+
+test("rebuild-committed-read-models CLI runs even when invoked through a symlinked directory path", () => {
+  const scratch = mkdtempSync(path.join(tmpdir(), "rebuild-symlink-cli-"));
+  try {
+    const repoLink = path.join(scratch, "repo-link");
+    symlinkSync(REPO_ROOT, repoLink);
+    const viaSymlink = path.join(repoLink, "ops/first-class-refresh/rebuild-committed-read-models.mjs");
+    const run = spawnSync(process.execPath, [viaSymlink, "--published-paths"], { encoding: "utf8" });
+    assert.equal(run.status, 0, run.stderr);
+    const lines = run.stdout.trim().split("\n").filter(Boolean);
+    assert.ok(lines.length > 0, "CLI invoked via symlinked path must still emit published paths");
+    assert.deepEqual(lines, publishedPaths(readRegistry(REPO_ROOT)));
+  } finally {
+    rmSync(scratch, { recursive: true, force: true });
+  }
 });

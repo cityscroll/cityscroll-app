@@ -106,6 +106,32 @@ else
   fail "(b) cleanup/exit check failed: rc=$rc cwd=$ran_cwd_b worktrees=$worktree_count_b out=$out"
 fi
 
+# (c) Symlinked worktree parent (like macOS /var -> /private/var) is
+# canonicalized so CITYSCROLL_REPO and $PWD never leak a symlinked path into
+# Node ESM scripts whose import.meta.url is realpathed.
+ln -s "$WORK/worktree-parent" "$WORK/worktree-parent-link"
+PHYSICAL_PARENT="$(cd "$WORK/worktree-parent" && pwd -P)"
+MARKER_C="$WORK/marker-c.txt"
+if out="$(
+  CITYSCROLL_REPO="$WORK/base" \
+  CITYSCROLL_WAREHOUSE_ROOT="$WORK/warehouse" \
+  CITYSCROLL_REFRESH_WORKTREE_PARENT="$WORK/worktree-parent-link" \
+  TEST_MARKER_FILE="$MARKER_C" \
+  bash "$BOOTSTRAP" --dry-run 2>&1
+)"; then
+  ran_cwd_c="$(grep '^cwd=' "$MARKER_C" | cut -d= -f2)"
+  case "$ran_cwd_c" in
+    "$PHYSICAL_PARENT"/cityscroll-warehouse-refresh.*)
+      pass "(c) symlinked worktree parent is canonicalized to physical path"
+      ;;
+    *)
+      fail "(c) expected physical worktree under $PHYSICAL_PARENT, got cwd=$ran_cwd_c"
+      ;;
+  esac
+else
+  fail "(c) bootstrapper failed with symlinked worktree parent: $out"
+fi
+
 if [ "$FAILED" -gt 0 ]; then
   echo "❌ $FAILED case(s) failed"
   exit 1

@@ -22,6 +22,10 @@ DEFAULT_BRANCH="${DEFAULT_BRANCH:-main}"
 BASE_REPO="$(cd "$CITYSCROLL_REPO" && pwd -P)"
 WORKTREE_PARENT="${CITYSCROLL_REFRESH_WORKTREE_PARENT:-${TMPDIR:-/tmp}}"
 mkdir -p "$WORKTREE_PARENT"
+# Canonicalize the parent directory so symlinks like macOS /var -> /private/var
+# never leak into CITYSCROLL_REPO or SCRIPT_DIR and break Node ESM main guards
+# that compare process.argv[1] against realpathed import.meta.url.
+WORKTREE_PARENT="$(cd "$WORKTREE_PARENT" && pwd -P)"
 
 git -C "$BASE_REPO" fetch --quiet origin
 git -C "$BASE_REPO" worktree prune
@@ -39,6 +43,7 @@ cleanup_worktree() {
 trap cleanup_worktree EXIT
 
 git -C "$BASE_REPO" worktree add --quiet --detach "$WORKTREE_DIR" "origin/${DEFAULT_BRANCH}"
+WORKTREE_DIR="$(cd "$WORKTREE_DIR" && pwd -P)"
 
 # Share gitignored host toolchains if present in the base checkout.
 if [ -d "$BASE_REPO/node_modules" ] && [ ! -e "$WORKTREE_DIR/node_modules" ]; then
