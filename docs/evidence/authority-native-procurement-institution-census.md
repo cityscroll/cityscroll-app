@@ -12,7 +12,7 @@ PA has two demonstrated public, identifier-bearing corpora: the official AEM opp
 
 SCA exposes official RFP and advertised-bid views, but the observed public surfaces are mutable and do not provide a stable public historical/result corpus. City Record remains the measurable official overlap/control source for SCA. The native SCA opportunity fixture and City Record intent-to-award control fixture are retained without claiming that the latter identifies a winning vendor.
 
-The reviewed November 27 snapshot serves 4,679 DOE canonical rows through City Record, PASSPort, and Checkbook. The census found zero records demonstrating a distinct missing DOE corpus.
+The reviewed November 29 snapshot serves 4,677 DOE canonical rows through City Record, PASSPort, and Checkbook. The census found zero records demonstrating a distinct missing DOE corpus.
 
 ## Source register
 
@@ -45,21 +45,23 @@ The PA official [solicitation and advertisement tables](https://www.panynj.gov/p
 
 ## DOE missing-record census
 
-The census counts served canonical rows in the committed `procurement_browse_rows.json` snapshot whose `agency_name` matches `/department of education|^education$|education admin|^doe$/i`. The snapshot generated at 2026-11-27T13:09:25.421Z contains 4,679 DOE rows. City Record appears on 431 rows, PASSPort on 438, and Checkbook on 4,241. Source memberships can overlap.
+The census counts served canonical rows in the committed `procurement_browse_rows.json` snapshot whose `agency_name` matches `/department of education|^education$|education admin|^doe$/i`. The snapshot generated at 2026-11-29T02:23:37.471Z contains 4,677 DOE rows. City Record appears on 431 rows, PASSPort on 438, and Checkbook on 4,239. Source memberships can overlap.
 
 | Existing source combination | Rows | Interpretation |
 | --- | ---: | --- |
 | City Record + PASSPort | 431 | Existing cross-source coverage |
 | PASSPort only | 7 | Already served by PASSPort |
 | City Record + PASSPort + Checkbook | 0 | Existing three-source coverage |
-| Checkbook only | 4,241 | Already served by Checkbook |
+| Checkbook only | 4,239 | Already served by Checkbook |
 | Demonstrated missing rows | 0 | No DOE production card |
 
 The checker fails if source artifact fingerprints or these combinations drift. A fingerprint refresh rewrites the mechanical snapshot only when the served DOE canonical row count still equals the reviewed `doe_canonical_rows`. A different count is refused until a person updates the count fields.
 
-`doe_missing_record_census.re_review` records delegated approval of 4,679 DOE rows as a verified routine refresh under the site owner's standing direction. The prior review recorded 4,628 rows on November 25, 2026.
+`doe_missing_record_census.re_review` records delegated approval of 4,677 DOE rows as a verified routine refresh under the site owner's standing direction. The prior review recorded 4,679 rows on November 27, 2026.
 
-The Checkbook registered expense contract collections for FY2025–FY2027 completed at 2026-11-25T10:20:15.926Z and 2026-11-27T13:09:25.421Z. The review found 71 newly observed Checkbook-only contracts with start dates eligible in both 365-day windows. Eight contracts starting November 25, 2025 and twelve starting November 26, 2025 expired when the lower cutoff advanced to November 27, 2025. The [91-contract evidence CSV](authority-native-procurement/doe-census-2026-11-27/contracts.csv) records the contract IDs, start and registration dates, and admission result for each change.
+The Checkbook registered expense contract population is unchanged. Both pulls record 41,196 API transaction rows, 30,154 normalized unique contracts, and population SHA-256 `96f451dd867b7c75e9ba8e74cae86deec0ec01dcb0b4dbbeae20264abfbaf13c`. The pull clock moved from 2026-11-28T15:52:28.007Z to 2026-11-29T02:23:37.471Z, so the inclusive 365-day floor moved from 2025-11-28 to 2025-11-29. No Department of Education contract was added. Two Checkbook-only contracts, `CT104020263057280` and `CT104020263057674`, have start and registration dates of 2025-11-28. They remain in the normalized population and leave the served graph because that day is now before the floor. City Record stays at 431 rows and PASSPort stays at 438. The [2-contract evidence CSV](authority-native-procurement/doe-census-2026-11-29/contracts.csv) records each contract id, its dates, and the window result.
+
+The November 27 review remains the previous baseline. Those Checkbook collections completed at 2026-11-25T10:20:15.926Z and 2026-11-27T13:09:25.421Z. That review found 71 newly observed Checkbook-only contracts with start dates eligible in both 365-day windows, and 20 expirations when the lower cutoff advanced to November 27, 2025, taking the count from 4,628 to 4,679. The [91-contract evidence CSV](authority-native-procurement/doe-census-2026-11-27/contracts.csv) records that earlier change.
 
 ## Boundary
 
