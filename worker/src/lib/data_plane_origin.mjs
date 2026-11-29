@@ -1,0 +1,109 @@
+/**
+ * Zero-downtime Worker origin seam for serving immutable content-addressed
+ * datasets from Cloudflare R2 (`env.DATA_PLANE`) with automatic fallback to
+ * Cloudflare Pages for any dataset not yet migrated to the data plane.
+ *
+ * Fail-closed / opt-in: returns `null` whenever `DATA_PLANE_R2_ENABLED !== "true"`
+ * or `env.DATA_PLANE` is absent, so enabling the code has zero behavioral impact
+ * until the bucket is provisioned and enabled.
+ */
+import {
+  CHANNEL_SCHEMA,
+  channelKeyFor,
+  normalizeServedDataPath,
+} from "./data_plane_manifest.mjs";
+
+const DEFAULT_CHANNEL_CACHE_TTL_MS = 30_000;
+
+export function isDataPlaneEnabled(env) {
+  return (env?.DATA_PLANE_ENABLED === "true" || env?.DATA_PLANE_R2_ENABLED === "true") && Boolean(env?.DATA_PLANE);
+}
+
+export function createChannelManifestLoader({ ttlMs = DEFAULT_CHANNEL_CACHE_TTL_MS, now = () => Date.now() } = {}) {
+  let cached = null;
+  let cachedKey = null;
+  let expiresAt = 0;
+
+  return async function loadChannelManifest(bucket, channel = "production") {
+    const key = channelKeyFor(channel);
+    const currentMs = now();
+    if (cached && cachedKey === key && currentMs < expiresAt) {
+      return cached;
+    }
+    const obj = await bucket.get(key);
+    if (!obj) return null;
+    const parsed = await obj.json();
+    if (parsed?.schema !== CHANNEL_SCHEMA || !parsed.routes || typeof parsed.routes !== "object") {
+      return null;
+    }
+    cached = parsed;
+    cachedKey = key;
+    expiresAt = currentMs + Math.max(0, ttlMs);
+    return parsed;
+  };
+}
+
+const defaultLoadChannel = createChannelManifestLoader();
+
+/**
+ * Attempt to serve a `/data/...` GET or HEAD request from the R2 data plane.
+ * Returns a Response if the path is owned by the active R2 channel manifest,
+ * or `null` if the data plane is disabled, the path is not a `/data/` route,
+ * or the dataset has not yet been migrated (caller falls back to Pages).
+ */
+export async function handleDataPlaneRequest(request, env, { loadChannel = defaultLoadChannel } = {}) {
+  if (!isDataPlaneEnabled(env)) return null;
+  if (request.method !== "GET" && request.method !== "HEAD") return null;
+
+  const url = new URL(request.url);
+  if (!url.pathname.startsWith("/data/")) return null;
+  const servedPath = normalizeServedDataPath(url.pathname);
+  if (!servedPath) return new Response("Invalid data path", { status: 400 });
+
+  const channel = env.DATA_PLANE_CHANNEL || "production";
+  const manifest = await loadChannel(env.DATA_PLANE, channel);
+  if (!manifest) return null;
+
+  const route = manifest.routes[servedPath];
+  if (!route) return null;
+
+  const etag = `"${route.sha256}"`;
+  const headers = new Headers({
+    "content-type": route.content_type || "application/octet-stream",
+    etag,
+    "cache-control": "public, max-age=60, stale-while-revalidate=300",
+    "access-control-allow-origin": "*",
+    "x-cityscroll-data-plane": "r2",
+    "x-cityscroll-data-release": `${route.dataset_id}@${route.release_id}`,
+  });
+  if (route.content_encoding) {
+    headers.set("content-encoding", route.content_encoding);
+  }
+  if (Number.isInteger(route.bytes)) {
+    headers.set("content-length", String(route.bytes));
+  }
+
+  const ifNoneMatch = request.headers.get("if-none-match");
+  if (ifNoneMatch && ifNoneMatch.split(",").map((tag) => tag.trim()).includes(etag)) {
+    return new Response(null, { status: 304, headers });
+  }
+
+  if (request.method === "HEAD") {
+    return new Response(null, { status: 200, headers });
+  }
+
+  const blob = await env.DATA_PLANE.get(route.object_key);
+  if (!blob) {
+    return Response.json(
+      {
+        error: "data_plane_object_missing",
+        served_path: servedPath,
+        dataset_id: route.dataset_id,
+        release_id: route.release_id,
+      },
+      { status: 503, headers: { "cache-control": "no-store" } },
+    );
+  }
+
+  return new Response(blob.body, { status: 200, headers });
+}
