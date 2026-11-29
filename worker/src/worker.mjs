@@ -83,6 +83,7 @@ import { handleMcp } from "./mcp.mjs";
 import { handleVendorProfile, refreshVendorProfiles } from "./vendor_profile.mjs";
 import { handleOrganizationSearch } from "./organization_search_route.mjs";
 import { handleMirror } from "./mirror.mjs";
+import { handleDataPlaneRequest } from "./lib/data_plane_origin.mjs";
 import { startPreviewRequest, startPreviewResponse, usesStartPreview } from "../../site/start/response.mjs";
 import { handleHearings, handleMeetingICS, refreshHearings } from "./hearings.mjs";
 import { handleLandUpcomingHearings, refreshLandUpcomingHearings } from "./land_upcoming_hearings.mjs";
@@ -542,6 +543,12 @@ const worker = {
       // (404) until CITYSCROLL_ACCOUNTS_ENABLED is "true".
       if (pathname === "/account" || pathname === "/account/" || pathname === "/account/confirm") {
         return handleAccountPage(request, env, pathname);
+      }
+      // Content-addressed R2 data plane (default off; returns null when disabled
+      // or when a /data/... path is not yet migrated so Pages mirror serves it).
+      if (pathname.startsWith("/data/")) {
+        const dataPlaneResponse = await handleDataPlaneRequest(request, env);
+        if (dataPlaneResponse) return dataPlaneResponse;
       }
       return handleMirror(request);
     }

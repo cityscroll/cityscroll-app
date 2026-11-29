@@ -7,7 +7,7 @@ This runbook describes the progressive, zero-downtime migration of materialized 
 - **Immutable blobs:** `objects/<sha256>` (content-addressed; unchanged files upload 0 bytes).
 - **Per-dataset releases:** `releases/<dataset_id>/<release_id>.json`.
 - **Atomic channel pointer:** `channels/production.json` (maps each migrated `data/...` route to its immutable object and dataset release).
-- **Progressive cutover:** `worker/src/lib/data_plane_origin.mjs` returns `null` whenever `DATA_PLANE_R2_ENABLED !== "true"` or a requested `/data/...` path is not yet listed in `channels/production.json`, falling through cleanly to Cloudflare Pages static assets.
+- **Progressive cutover:** `worker/src/lib/data_plane_origin.mjs` is wired into `worker/src/worker.mjs` and returns `null` whenever `DATA_PLANE_ENABLED !== "true"` or a requested `/data/...` path is not yet listed in `channels/production.json`, falling through cleanly to Cloudflare Pages static assets.
 
 ## One-Time Provisioning Steps
 
@@ -15,10 +15,15 @@ This runbook describes the progressive, zero-downtime migration of materialized 
    ```bash
    npx wrangler r2 bucket create cityscroll-data
    ```
-2. Declare the bucket binding and opt-in flag in `worker/wrangler.toml` (and wire `handleDataPlaneRequest` on the `/data/*` route in `worker/src/worker.mjs` behind `DATA_PLANE_R2_ENABLED`):
+2. Uncomment the `DATA_PLANE` R2 binding and add the `cityscroll.org/data/*` route in `worker/wrangler.toml`:
    ```toml
+   routes = [
+     ...
+     { pattern = "cityscroll.org/data/*", zone_name = "cityscroll.org" },
+   ]
+
    [vars]
-   DATA_PLANE_R2_ENABLED = "false"
+   DATA_PLANE_ENABLED = "false"
 
    [[r2_buckets]]
    binding = "DATA_PLANE"
@@ -32,7 +37,7 @@ This runbook describes the progressive, zero-downtime migration of materialized 
      --r2-bucket cityscroll-data \
      --channel production
    ```
-4. Flip `DATA_PLANE_R2_ENABLED = "true"` and verify `X-CityScroll-Data-Plane: r2` and `ETag` on `GET /data/open_notice_document_listings.json`.
+4. Flip `DATA_PLANE_ENABLED = "true"` and verify `X-CityScroll-Data-Plane: r2` and `ETag` on `GET /data/open_notice_document_listings.json`.
 5. Migrate remaining high-churn `site/data/` families dataset-by-dataset; once verified in R2, stop committing their daily snapshots to Git while retaining compact golden fixtures for CI tests.
 
 ## Instant Rollback
@@ -46,4 +51,4 @@ node tools/publish_data_release.mjs \
   --channel production
 ```
 
-To disable the entire R2 data plane immediately, set `DATA_PLANE_R2_ENABLED = "false"` (falls back to Pages static assets on the next request).
+To disable the entire R2 data plane immediately, set `DATA_PLANE_ENABLED = "false"` (falls back to Pages static assets on the next request).

@@ -16,7 +16,7 @@ import {
 const DEFAULT_CHANNEL_CACHE_TTL_MS = 30_000;
 
 export function isDataPlaneEnabled(env) {
-  return env?.DATA_PLANE_R2_ENABLED === "true" && Boolean(env?.DATA_PLANE);
+  return (env?.DATA_PLANE_ENABLED === "true" || env?.DATA_PLANE_R2_ENABLED === "true") && Boolean(env?.DATA_PLANE);
 }
 
 export function createChannelManifestLoader({ ttlMs = DEFAULT_CHANNEL_CACHE_TTL_MS, now = () => Date.now() } = {}) {
