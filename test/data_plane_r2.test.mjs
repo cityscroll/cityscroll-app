@@ -236,22 +236,22 @@ test("publishDatasetRelease refuses channel flip if an uploaded object fails ver
   }
 });
 
-test("createCloudflareR2ApiStore performs authenticated HEAD/GET/PUT against the R2 REST API", async () => {
+test("createCloudflareR2ApiStore performs authenticated ranged-GET/GET/PUT against the R2 REST API", async () => {
   const objects = new Map();
   const seen = [];
   const fetchImpl = async (url, init = {}) => {
     const method = init.method || "GET";
-    seen.push([method, url, init.headers?.Authorization]);
+    seen.push([method, url, init.headers?.Authorization, init.headers?.Range || null]);
     const key = decodeURIComponent(url.split("/objects/")[1]);
-    if (method === "HEAD") {
-      return new Response(null, { status: objects.has(key) ? 200 : 404 });
-    }
     if (method === "PUT") {
       objects.set(key, Buffer.from(init.body));
       return new Response(JSON.stringify({ success: true }), { status: 200 });
     }
     if (method === "GET") {
       if (!objects.has(key)) return new Response("not found", { status: 404 });
+      if (init.headers?.Range === "bytes=0-0") {
+        return new Response(objects.get(key).subarray(0, 1), { status: 206 });
+      }
       return new Response(objects.get(key), { status: 200 });
     }
     return new Response("bad method", { status: 405 });

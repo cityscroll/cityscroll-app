@@ -157,10 +157,21 @@ export function createCloudflareR2ApiStore({
     accountId,
     bucketName,
     async has(key) {
-      const res = await fetchImpl(urlFor(key), { method: "HEAD", headers: authHeaders() });
-      if (res.status === 200) return true;
-      if (res.status === 404) return false;
-      throw new Error(`R2 HEAD ${key} failed with HTTP ${res.status}`);
+      // Cloudflare's v4 R2 objects REST endpoint rejects HEAD (405); a 1-byte
+      // ranged GET checks existence cleanly without downloading the blob.
+      const res = await fetchImpl(urlFor(key), {
+        method: "GET",
+        headers: authHeaders({ Range: "bytes=0-0" }),
+      });
+      if (res.status === 200 || res.status === 206 || res.status === 416) {
+        await res.body?.cancel?.().catch(() => {});
+        return true;
+      }
+      if (res.status === 404) {
+        await res.body?.cancel?.().catch(() => {});
+        return false;
+      }
+      throw new Error(`R2 existence check ${key} failed with HTTP ${res.status}`);
     },
     async getBytes(key) {
       const res = await fetchImpl(urlFor(key), { method: "GET", headers: authHeaders() });
