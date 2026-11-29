@@ -31,12 +31,22 @@
 
 import { appendFileSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const ROOT = resolve(HERE, "../..");
 export const REGISTRY_PATH = join(HERE, "committed-read-models.json");
+export const EXCLUSIVE_STEP_IDS = new Set(["derived-json-build-boundary"]);
+export const VISUAL_CAPTURE_STEP_IDS = new Set([
+  "capture-site",
+  "assistant-setup-capture",
+  "official-colleagues-capture",
+  "committee-capture-fixtures",
+  "committee-members-capture",
+  "board-position-capture-fixtures",
+  "board-position-capture",
+]);
 
 export function readRegistry(root = ROOT) {
   const registry = JSON.parse(readFileSync(join(root, "ops/first-class-refresh/committed-read-models.json"), "utf8"));
@@ -232,6 +242,120 @@ export function runRebuildSequence(registry, root, env) {
   return { results, stranded };
 }
 
+function spawnStepAsync(executable, args, { cwd, env }) {
+  return new Promise((resolvePromise) => {
+    const child = spawn(executable, args, { cwd, stdio: "inherit", env });
+    child.on("error", (error) => resolvePromise({ error, status: null }));
+    child.on("close", (status) => resolvePromise({ error: null, status }));
+  });
+}
+
+function withDerivedCacheEnv(env) {
+  if (env.CITYSCROLL_DERIVED_JSON_CACHE) return env;
+  if (env.CITYSCROLL_WAREHOUSE_ROOT) {
+    return {
+      ...env,
+      CITYSCROLL_DERIVED_JSON_CACHE: join(env.CITYSCROLL_WAREHOUSE_ROOT, "cache", "derived-json-build-cache.json"),
+    };
+  }
+  return env;
+}
+
+/**
+ * DAG-aware async rebuild runner supporting bounded parallel waves for
+ * independent steps while preserving exclusive execution for steps whose
+ * timing budget requires no concurrent siblings (derived-json-build-boundary),
+ * plus optional --skip-captures for data-only refreshes.
+ */
+export async function runRebuildSequenceAsync(
+  registry,
+  root,
+  env,
+  { concurrency = 1, skipCaptures = false } = {},
+) {
+  assertExecutables(registry, root);
+  const effectiveEnv = withDerivedCacheEnv(env);
+  const maxConcurrency = Math.max(1, Number.parseInt(String(concurrency), 10) || 1);
+  const before = dirtyPaths(root);
+  const gaps = `\n### Read-model rebuild boundaries\n\n${registry.not_rebuilt.map((entry) => `- ${entry.builder} (${entry.disposition}): ${entry.reason}`).join("\n")}\n`;
+  console.log(gaps);
+  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, gaps);
+
+  const steps = registry.rebuild_sequence;
+  const resultsById = new Map();
+  const blocked = new Map();
+  const pending = new Set(steps.map((step) => step.id));
+  const stepById = new Map(steps.map((step) => [step.id, step]));
+
+  while (pending.size > 0) {
+    let progressed = false;
+    const ready = [];
+    for (const id of [...pending]) {
+      const step = stepById.get(id);
+      const deps = step.after || [];
+      const blockingDependency = deps.find((dependency) => blocked.has(dependency));
+      if (blockingDependency) {
+        console.error(`skipping ${step.id}: blocked by ${blockingDependency}, which did not succeed`);
+        resultsById.set(step.id, { id: step.id, tool: step.command[0], status: "skipped", blocked_by: blockingDependency });
+        blocked.set(step.id, blockingDependency);
+        pending.delete(id);
+        progressed = true;
+        continue;
+      }
+      if (deps.every((dependency) => resultsById.has(dependency))) {
+        if (skipCaptures && VISUAL_CAPTURE_STEP_IDS.has(step.id)) {
+          console.log(`skipping ${step.id}: visual captures skipped for data-only refresh`);
+          resultsById.set(step.id, {
+            id: step.id,
+            tool: step.command[0],
+            status: "skipped",
+            skip_reason: "visual_captures_skipped",
+          });
+          pending.delete(id);
+          progressed = true;
+          continue;
+        }
+        ready.push(step);
+      }
+    }
+    if (!ready.length) {
+      if (!progressed) throw new Error(`unresolvable rebuild DAG cycle among: ${[...pending].join(", ")}`);
+      continue;
+    }
+
+    const exclusive = ready.find((step) => EXCLUSIVE_STEP_IDS.has(step.id));
+    const wave = exclusive ? [exclusive] : ready.slice(0, maxConcurrency);
+    for (const step of wave) pending.delete(step.id);
+
+    await Promise.all(wave.map(async (step) => {
+      const [tool, ...args] = step.command;
+      console.log(`rebuilding ${step.id}: ${tool} ${args.join(" ")}`.trimEnd());
+      const executable = step.runtime === "python3" ? "python3" : process.execPath;
+      const result = await spawnStepAsync(executable, [join(root, tool), ...args], {
+        cwd: root,
+        env: effectiveEnv,
+      });
+      if (result.error) {
+        console.error(`rebuild step ${step.id} failed (${tool}): ${result.error.message}`);
+        resultsById.set(step.id, { id: step.id, tool, status: "failed", reason: result.error.message });
+        blocked.set(step.id, step.id);
+        return;
+      }
+      if (result.status !== 0) {
+        console.error(`rebuild step ${step.id} failed (${tool}), exit code ${result.status}`);
+        resultsById.set(step.id, { id: step.id, tool, status: "failed", exit_code: result.status });
+        blocked.set(step.id, step.id);
+        return;
+      }
+      resultsById.set(step.id, { id: step.id, tool, status: "succeeded" });
+    }));
+  }
+
+  const results = steps.map((step) => resultsById.get(step.id));
+  const stranded = unpublishedRebuildOutputs(before, dirtyPaths(root), publishedPaths(registry));
+  return { results, stranded };
+}
+
 export function writeRebuildReceipt(root, results, options = {}) {
   const verificationRows = options.verification || null;
   const stranded = options.stranded || [];
@@ -263,17 +387,24 @@ export function writeRebuildReceipt(root, results, options = {}) {
  * Exit status the rebuild entrypoint must use for a given receipt. A red exit
  * without a matching receipt field is how a run can look like "45 succeeded,
  * 0 failed" while the workflow still treats the rebuild step as a failure.
+ * Intentional opt-in skips (e.g. visual_captures_skipped) are non-blocking.
  */
 export function rebuildProcessExitCode(receipt) {
   if (!receipt) return 0;
   if ((receipt.stranded || []).length) return 1;
-  if (receipt.failed > 0 || receipt.skipped > 0) return 1;
+  if (receipt.failed > 0) return 1;
+  const blockingSkips = Array.isArray(receipt.steps)
+    ? receipt.steps.filter((row) => row.status === "skipped" && row.skip_reason !== "visual_captures_skipped").length
+    : receipt.skipped;
+  if (blockingSkips > 0) return 1;
   if ((receipt.verification?.failed || 0) > 0) return 1;
   return 0;
 }
 
-function runSequence(registry, root, env) {
-  const { results, stranded } = runRebuildSequence(registry, root, env);
+async function runSequence(registry, root, env, options = {}) {
+  const { results, stranded } = options.concurrency > 1 || options.skipCaptures
+    ? await runRebuildSequenceAsync(registry, root, env, options)
+    : runRebuildSequence(registry, root, withDerivedCacheEnv(env));
   // Write the receipt before any exit so a stranded-path failure still names
   // its cause the same way a per-step failure does.
   const receipt = writeRebuildReceipt(root, results, { stranded });
@@ -287,7 +418,9 @@ function runSequence(registry, root, env) {
     );
     process.exitCode = 1;
   }
-  const problems = results.filter((row) => row.status !== "succeeded");
+  const problems = results.filter(
+    (row) => row.status !== "succeeded" && row.skip_reason !== "visual_captures_skipped",
+  );
   if (problems.length) {
     const summary = problems.map((row) => `${row.id} (${row.status}${row.blocked_by ? `: blocked by ${row.blocked_by}` : ""})`).join(", ");
     console.error(
@@ -325,7 +458,14 @@ export function verifyFreshnessTests(registry, root, env) {
   return results;
 }
 
-function main(argv) {
+function parseConcurrency(argv, env) {
+  const flagIndex = argv.indexOf("--concurrency");
+  const raw = flagIndex !== -1 ? argv[flagIndex + 1] : env.CITYSCROLL_REBUILD_CONCURRENCY;
+  const parsed = Number.parseInt(String(raw ?? "1"), 10);
+  return Number.isInteger(parsed) && parsed > 0 ? parsed : 1;
+}
+
+async function main(argv) {
   const registry = readRegistry(ROOT);
   if (argv.includes("--published-paths")) {
     for (const declared of publishedPaths(registry)) console.log(declared);
@@ -349,8 +489,10 @@ function main(argv) {
   // One production day for builders, browser captures and the test readers,
   // including runs that cross midnight. Check-only registry reads never use it.
   const env = { ...process.env, CROL_BUILD_DAY: process.env.CROL_BUILD_DAY || new Date().toISOString().slice(0, 10) };
+  const concurrency = parseConcurrency(argv, env);
+  const skipCaptures = argv.includes("--skip-captures") || env.CITYSCROLL_SKIP_VISUAL_CAPTURES === "1";
   let receipt = null;
-  if (!argv.includes("--verify-only")) receipt = runSequence(registry, ROOT, env);
+  if (!argv.includes("--verify-only")) receipt = await runSequence(registry, ROOT, env, { concurrency, skipCaptures });
   if (!argv.includes("--rebuild-only")) {
     const verification = verifyFreshnessTests(registry, ROOT, env);
     // Re-write the receipt so a verification-only failure is named beside the
@@ -370,5 +512,8 @@ function main(argv) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url))) {
-  main(process.argv.slice(2));
+  main(process.argv.slice(2)).catch((error) => {
+    console.error(error?.stack || error);
+    process.exitCode = 1;
+  });
 }

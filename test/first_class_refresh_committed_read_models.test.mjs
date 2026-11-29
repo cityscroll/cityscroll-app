@@ -16,6 +16,7 @@ import {
   describeDrift,
   rebuildProcessExitCode,
   runRebuildSequence,
+  runRebuildSequenceAsync,
   unpublishedRebuildOutputs,
   workflowGateBuilders,
   writeRebuildReceipt,
@@ -498,4 +499,49 @@ test("refresh restamps land map-point receipts and assistant-setup digests after
   assert.deepEqual(assistant.command, ["tools/capture_assistant_setup_evidence.py"]);
   assert.equal(assistant.runtime, "python3");
   assert.ok(assistant.after.includes("capture-site"));
+});
+
+test("async DAG rebuild runs independent waves concurrently, isolates failures, and skips visual captures cleanly when requested", async () => {
+  const fixture = isolationFixture();
+  try {
+    const registry = {
+      ...fixture.registry,
+      rebuild_sequence: [
+        ...fixture.registry.rebuild_sequence,
+        { id: "capture-site", command: ["tool.mjs", "capture-site"], after: ["root"] },
+        { id: "assistant-setup-capture", command: ["tool.mjs", "assistant-setup-capture"], after: ["capture-site"] },
+      ],
+    };
+    const { results, stranded } = await runRebuildSequenceAsync(registry, fixture.root, { ...process.env }, {
+      concurrency: 3,
+      skipCaptures: true,
+    });
+    assert.deepEqual(stranded, []);
+    const byId = Object.fromEntries(results.map((row) => [row.id, row]));
+    assert.equal(byId.root.status, "succeeded");
+    assert.equal(byId["leaf-a"].status, "succeeded");
+    assert.equal(byId["leaf-b"].status, "succeeded");
+    assert.equal(byId.dependent.status, "succeeded");
+    assert.equal(byId["capture-site"].status, "skipped");
+    assert.equal(byId["capture-site"].skip_reason, "visual_captures_skipped");
+    assert.equal(byId["assistant-setup-capture"].status, "skipped");
+    assert.equal(byId["assistant-setup-capture"].skip_reason, "visual_captures_skipped");
+
+    const receipt = writeRebuildReceipt(fixture.root, results, { now: "2026-11-28T22:00:00.000Z" });
+    assert.equal(rebuildProcessExitCode(receipt), 0, "opt-in visual capture skips must not fail the rebuild exit code");
+
+    // A failing predecessor still blocks only its real dependents in async wave mode.
+    const failedRun = await runRebuildSequenceAsync(fixture.registry, fixture.root, {
+      ...process.env,
+      FORCE_FAIL: "leaf-a",
+    }, { concurrency: 3 });
+    const failedById = Object.fromEntries(failedRun.results.map((row) => [row.id, row]));
+    assert.equal(failedById.root.status, "succeeded");
+    assert.equal(failedById["leaf-a"].status, "failed");
+    assert.equal(failedById["leaf-b"].status, "succeeded");
+    assert.equal(failedById.dependent.status, "skipped");
+    assert.equal(failedById.dependent.blocked_by, "leaf-a");
+  } finally {
+    rmSync(fixture.root, { recursive: true, force: true });
+  }
 });

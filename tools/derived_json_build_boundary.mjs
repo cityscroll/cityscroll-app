@@ -1,21 +1,23 @@
 #!/usr/bin/env node
 
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
-import { isAbsolute, join, relative, resolve, sep } from "node:path";
+import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync, writeFileSync } from "node:fs";
+import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { spawnSync } from "node:child_process";
 import { performance } from "node:perf_hooks";
 import { pathToFileURL } from "node:url";
 
 const SCHEMA = "cityscroll.derived_json_build_receipt.v1";
+const INCREMENTAL_CACHE_SCHEMA = "cityscroll.derived_json_incremental_cache.v1";
 
 function parseArgs(argv) {
-  const args = { sourceDir: ".", receipt: null, timingReceipt: null, validateOnly: false };
+  const args = { sourceDir: ".", receipt: null, timingReceipt: null, incrementalCache: null, validateOnly: false };
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
     if (arg === "--source-dir") args.sourceDir = argv[++index];
     else if (arg === "--receipt") args.receipt = argv[++index];
     else if (arg === "--timing-receipt") args.timingReceipt = argv[++index];
+    else if (arg === "--incremental-cache") args.incrementalCache = argv[++index];
     else if (arg === "--validate-only") args.validateOnly = true;
     else throw new Error(`Unexpected argument: ${arg}`);
   }
@@ -160,18 +162,139 @@ export function decideFamilyRebuildAction(family, sourceDir) {
   return familyCheckCurrent(sourceDir, family.generator) ? "skip" : "build";
 }
 
+function stableEqual(a, b) {
+  return JSON.stringify(a) === JSON.stringify(b);
+}
+
 /**
- * Run generated families in order. Exported so tests can drive the real skip path
- * without the warehouse source-snapshot gate.
+ * Collect SHA-256 hashes of the generator file and all transitive relative local
+ * ESM imports inside sourceDir so any helper-code change invalidates the cache.
  */
-export function runGeneratedFamilies(sourceDir, families, { fileHashFn = fileHash, outputHashesFn = outputHashes } = {}) {
+export function collectGeneratorCodeHashes(sourceDir, generatorRelPath, fileHashFn = fileHash) {
+  const rootAbs = resolve(sourceDir);
+  const visited = new Map();
+  const queue = [generatorRelPath];
+  while (queue.length) {
+    const rel = queue.shift().replaceAll("\\", "/");
+    if (visited.has(rel)) continue;
+    const abs = resolve(rootAbs, rel);
+    const localRel = relative(rootAbs, abs);
+    if (!localRel || localRel.startsWith("..") || isAbsolute(localRel)) continue;
+    if (!existsSync(abs) || !statSync(abs).isFile()) continue;
+    const normalized = localRel.replaceAll("\\", "/");
+    if (visited.has(normalized)) continue;
+    visited.set(normalized, fileHashFn(sourceDir, normalized));
+    if (/\.(?:m?js|cjs)$/i.test(normalized)) {
+      const code = readFileSync(abs, "utf8");
+      for (const match of code.matchAll(/(?:^|\n)\s*(?:import|export)\s+(?:[\w*\s{},$]*?\s+from\s+)?["'](\.[^"']+)["']/g)) {
+        const targetAbs = resolve(dirname(abs), match[1]);
+        const targetRel = relative(rootAbs, targetAbs);
+        if (targetRel && !targetRel.startsWith("..") && !isAbsolute(targetRel)) {
+          queue.push(targetRel);
+        }
+      }
+    }
+  }
+  return Object.fromEntries([...visited.entries()].sort(([a], [b]) => a.localeCompare(b)));
+}
+
+export function loadIncrementalCache(cachePath) {
+  if (!cachePath || !existsSync(cachePath)) {
+    return { schema: INCREMENTAL_CACHE_SCHEMA, families: {} };
+  }
+  try {
+    const parsed = JSON.parse(readFileSync(cachePath, "utf8"));
+    if (parsed?.schema === INCREMENTAL_CACHE_SCHEMA && parsed.families && typeof parsed.families === "object") {
+      return parsed;
+    }
+  } catch {
+    // Corrupt or unreadable cache falls back to full cold build.
+  }
+  return { schema: INCREMENTAL_CACHE_SCHEMA, families: {} };
+}
+
+export function saveIncrementalCache(cachePath, cache) {
+  if (!cachePath) return;
+  const resolved = resolve(cachePath);
+  mkdirSync(dirname(resolved), { recursive: true });
+  const tmp = `${resolved}.tmp-${process.pid}`;
+  writeFileSync(tmp, `${JSON.stringify(cache, null, 2)}\n`, "utf8");
+  renameSync(tmp, resolved);
+}
+
+function safeOutputHashes(sourceDir, paths, outputHashesFn) {
+  try {
+    return outputHashesFn(sourceDir, paths);
+  } catch {
+    return null;
+  }
+}
+
+export function resolveIncrementalCachePath(explicitPath = null, env = process.env) {
+  if (explicitPath) return explicitPath;
+  const configured = env.CITYSCROLL_DERIVED_JSON_CACHE;
+  if (configured === "off" || configured === "false" || configured === "0") return null;
+  if (configured) return configured;
+  return null;
+}
+
+/**
+ * Run generated families in order. Exported so tests can drive both the receipt
+ * skip path and content-addressed incremental caching without the warehouse
+ * source-snapshot gate.
+ */
+export function runGeneratedFamilies(
+  sourceDir,
+  families,
+  { fileHashFn = fileHash, outputHashesFn = outputHashes, incrementalCachePath = null } = {},
+) {
+  const cache = incrementalCachePath ? loadIncrementalCache(incrementalCachePath) : null;
   const results = [];
   for (const family of families) {
     const familyStartedAt = performance.now();
-    const sourceHashes = Object.fromEntries(familySourcePaths(sourceDir, family).map((path) => [path, fileHashFn(sourceDir, path)]));
+    const sourceHashes = Object.fromEntries(
+      familySourcePaths(sourceDir, family)
+        .sort()
+        .map((filePath) => [filePath, fileHashFn(sourceDir, filePath)]),
+    );
+    const codeHashes = cache ? collectGeneratorCodeHashes(sourceDir, family.generator, fileHashFn) : null;
+
+    if (cache) {
+      const cached = cache.families?.[family.id];
+      const currentOutputs = cached ? safeOutputHashes(sourceDir, family.output_paths, outputHashesFn) : null;
+      if (
+        cached
+        && currentOutputs != null
+        && stableEqual(cached.code_hashes, codeHashes)
+        && stableEqual(cached.source_hashes, sourceHashes)
+        && stableEqual(cached.outputs, currentOutputs)
+      ) {
+        console.log(`skip ${family.id}: content-addressed input, code, and output hashes unchanged`);
+        results.push({
+          id: family.id,
+          generator: family.generator,
+          duration_ms: Math.round(performance.now() - familyStartedAt),
+          skipped: true,
+          skip_reason: "content_hash_match",
+          source_hashes: sourceHashes,
+          outputs: currentOutputs,
+        });
+        continue;
+      }
+    }
+
     const action = decideFamilyRebuildAction(family, sourceDir);
     if (action === "skip") {
       console.log(`skip ${family.id}: skip_when_check_current and receipt-only probe already current`);
+      const outputs = outputHashesFn(sourceDir, family.output_paths);
+      if (cache) {
+        cache.families[family.id] = {
+          code_hashes: codeHashes,
+          source_hashes: sourceHashes,
+          outputs,
+          updated_at: new Date().toISOString(),
+        };
+      }
       results.push({
         id: family.id,
         generator: family.generator,
@@ -179,21 +302,31 @@ export function runGeneratedFamilies(sourceDir, families, { fileHashFn = fileHas
         skipped: true,
         skip_reason: "check_current",
         source_hashes: sourceHashes,
-        outputs: outputHashesFn(sourceDir, family.output_paths),
+        outputs,
       });
       continue;
     }
     runOrExit(sourceDir, family.generator);
     runOrExit(sourceDir, family.generator, ["--check"]);
+    const outputs = outputHashesFn(sourceDir, family.output_paths);
+    if (cache) {
+      cache.families[family.id] = {
+        code_hashes: codeHashes,
+        source_hashes: sourceHashes,
+        outputs,
+        updated_at: new Date().toISOString(),
+      };
+    }
     results.push({
       id: family.id,
       generator: family.generator,
       duration_ms: Math.round(performance.now() - familyStartedAt),
       skipped: false,
       source_hashes: sourceHashes,
-      outputs: outputHashesFn(sourceDir, family.output_paths),
+      outputs,
     });
   }
+  if (cache) saveIncrementalCache(incrementalCachePath, cache);
   return results;
 }
 
@@ -227,9 +360,11 @@ function main() {
     console.log(`Derived JSON build boundary valid (snapshot ${sourceSnapshot.sha256})`);
     return;
   }
+  const incrementalCachePath = resolveIncrementalCachePath(args.incrementalCache);
   // Opt-in skip only for families whose --check --receipt-only proves current
-  // inputs and outputs. Weak idle/schema checks always rebuild.
-  const families = runGeneratedFamilies(sourceDir, manifest.generated_families);
+  // inputs and outputs, or whose content-addressed incremental cache proves
+  // identical input, generator code graph, and on-disk output hashes.
+  const families = runGeneratedFamilies(sourceDir, manifest.generated_families, { incrementalCachePath });
 
   const elapsedMs = performance.now() - startedAt;
   // This boundary runs only when generated artifacts are rebuilt. Its elapsed time
