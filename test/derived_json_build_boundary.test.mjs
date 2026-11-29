@@ -295,3 +295,65 @@ test("cold and invalid receipt probes never run the generator's full comparison"
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("content-addressed incremental cache skips unchanged families and invalidates on input, helper code, or output drift", async () => {
+  const { runGeneratedFamilies } = await import("../tools/derived_json_build_boundary.mjs");
+  const dir = mkdtempSync(path.join(os.tmpdir(), "derived-json-incremental-cache-"));
+  const cachePath = path.join(dir, ".cache", "derived-cache.json");
+  try {
+    writeFileSync(path.join(dir, "input.json"), '{"v":1}\n');
+    writeFileSync(path.join(dir, "helper.mjs"), 'export const suffix = "a";\n');
+    writeFileSync(path.join(dir, "generator.mjs"), `
+      import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
+      import { suffix } from "./helper.mjs";
+      if (process.argv.includes("--check")) process.exit(0);
+      appendFileSync("calls", "build\\n");
+      writeFileSync("output.json", readFileSync("input.json", "utf8") + suffix);
+    `);
+    const family = {
+      id: "cached-family",
+      generator: "generator.mjs",
+      source_paths: ["input.json"],
+      output_paths: ["output.json"],
+    };
+    const run = () => runGeneratedFamilies(dir, [family], { incrementalCachePath: cachePath })[0];
+    const callCount = () => readFileSync(path.join(dir, "calls"), "utf8").trim().split("\n").length;
+
+    // 1. Cold run builds once and populates cache.
+    const first = run();
+    assert.equal(first.skipped, false);
+    assert.equal(callCount(), 1);
+
+    // 2. Unchanged inputs + helper + outputs -> zero-build cache hit.
+    const second = run();
+    assert.equal(second.skipped, true);
+    assert.equal(second.skip_reason, "content_hash_match");
+    assert.equal(callCount(), 1);
+
+    // 3. Helper module edit invalidates cache via transitive import hash.
+    writeFileSync(path.join(dir, "helper.mjs"), 'export const suffix = "b";\n');
+    const afterHelper = run();
+    assert.equal(afterHelper.skipped, false);
+    assert.equal(callCount(), 2);
+
+    // 4. Input file edit invalidates cache.
+    writeFileSync(path.join(dir, "input.json"), '{"v":2}\n');
+    const afterInput = run();
+    assert.equal(afterInput.skipped, false);
+    assert.equal(callCount(), 3);
+
+    // 5. On-disk output drift invalidates cache.
+    writeFileSync(path.join(dir, "output.json"), "tampered");
+    const afterOutput = run();
+    assert.equal(afterOutput.skipped, false);
+    assert.equal(callCount(), 4);
+
+    // 6. Steady state again -> cache hit.
+    const steady = run();
+    assert.equal(steady.skipped, true);
+    assert.equal(steady.skip_reason, "content_hash_match");
+    assert.equal(callCount(), 4);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
