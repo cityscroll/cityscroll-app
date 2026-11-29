@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":28,"first_ordinal":46972,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"eed0a3d40b07d553","shard":28,"first_ordinal":46972,"entries":[
 {"s":"ELEVATE ORAL CARE","n":[["ELEVATE ORAL CARE",4]],"x":{"cbr":{"r":3,"a":36133,"l":"2026-11-02","i":["CT181620271406526","CT181620260000541","CT181620251401445"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-11-02","i":["CT181620271406526"],"m":["Non-M/WBE"]}}},
 {"s":"ELEVATE OUR YOUTH","n":[["ELEVATE OUR YOUTH",1]],"x":{"irs":{"r":1,"i":["921254832"],"z":["10801"]}}},
 {"s":"ELEVATE RENEWABLES F7","n":[["ELEVATE RENEWABLES F7  LLC",1]],"x":{"dbe":{"r":1,"i":["ELEVATE RENEWABLES F7  LLC"]}}},

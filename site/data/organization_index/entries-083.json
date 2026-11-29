@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":83,"first_ordinal":140157,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"eed0a3d40b07d553","shard":83,"first_ordinal":140157,"entries":[
 {"s":"TEHILOS BARUCH","n":[["TEHILOS BARUCH",1]],"x":{"irs":{"r":1,"i":["113453731"],"z":["11219"]}}},
 {"s":"TEHNIYET MASOOD","n":[["Tehniyet Masood LLC",1]],"x":{"sbs":{"r":1,"i":["326913"],"z":["10075"],"p":["MBE","WBE"]}}},
 {"s":"TEI GROUP","d":[["TEI Group",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-64T46-CR"],"z":["11101"]}}},

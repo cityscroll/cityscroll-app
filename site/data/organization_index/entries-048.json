@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":48,"first_ordinal":80971,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"eed0a3d40b07d553","shard":48,"first_ordinal":80971,"entries":[
 {"s":"KIDDY BLOOM FOUNDATION","n":[["KIDDY BLOOM FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["882558507"],"z":["11423"]}}},
 {"s":"KIDMOTO TECHNOLOGIES","n":[["Kidmoto Technologies, LLC",1]],"x":{"sbs":{"r":1,"i":["13734"],"z":["11101"],"p":["MBE"]}}},
 {"s":"KIDNBIZ","n":[["KIDNBIZ CORP",1]],"x":{"irs":{"r":1,"i":["934685525"],"z":["10803"]}}},

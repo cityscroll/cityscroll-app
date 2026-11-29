@@ -1,4 +1,5 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":89,"first_ordinal":150077,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"eed0a3d40b07d553","shard":89,"first_ordinal":150077,"entries":[
+{"s":"UNITED SHUJAA ACADEMY","n":[["UNITED SHUJAA ACADEMY INC",1]],"x":{"irs":{"r":1,"i":["991074187"],"z":["14213"]}}},
 {"s":"UNITED SIGNAL SERVICES","n":[["UNITED SIGNAL SERVICES INC",4],["United Signal Services Inc",3]],"x":{"ocp":{"r":2,"a":101400,"l":"2026-02-05","i":["20260130012","20230914109"]},"cbr":{"r":1,"a":69600,"l":"2026-01-29","i":["CT184120268804918"],"m":["Black American"]},"ppt":{"r":2,"a":133200,"l":"2026-01-29","i":["CT1-841-20268804918","CT1-841-20248803018"]},"dbe":{"r":1,"i":["UNITED SIGNAL SERVICES INC"]},"sbs":{"r":1,"i":["104203"],"z":["11434"],"p":["MBE"]}}},
 {"s":"UNITED SIKHS","n":[["UNITED SIKHS",8],["United Sikhs",2]],"x":{"ocp":{"r":2,"a":8402036,"l":"2024-05-03","i":["20240429110","20200505007"]},"cbr":{"r":4,"a":68972985,"l":"2026-07-21","i":["CT107120278800904","CT106920268805453","CT126020268804646","CT101320251418543"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":7976861,"l":"2024-04-26","i":["CT1-071-20248806296"]},"cbv":{"r":1,"l":"2026-07-21","i":["CT107120278800904"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["UNITED SIKHS"]},"irs":{"r":1,"i":["113483921"],"z":["11419"]}}},
 {"s":"UNITED SIKHS INTERNATIONAL","n":[["UNITED SIKHS INTERNATIONAL INC",1]],"x":{"irs":{"r":1,"i":["854148842"],"z":["11419"]}}},
@@ -1617,6 +1618,5 @@
 {"s":"VALLEY PAVING CONSTRUCTION","n":[["Valley Paving & Construction, Inc.",1]],"x":{"dol":{"r":1,"i":["25-64J54-CR"],"z":["12185"]}}},
 {"s":"VALLEY RESIDENTIAL SERVICES","n":[["VALLEY RESIDENTIAL SERVICES INC",1]],"x":{"irs":{"r":1,"i":["463703838"],"z":["13350"]}}},
 {"s":"VALLEY RESTORATION LOCAL DEVELOPMENT","n":[["VALLEY RESTORATION LOCAL DEVELOPMENT CORPORATION",1]],"x":{"irs":{"r":1,"i":["133008492"],"z":["10025"]}}},
-{"s":"VALLEY ROAD CONTRACTING","n":[["VALLEY ROAD CONTRACTING INC.",1]],"x":{"dol":{"r":1,"i":["25-65PBV-CR"],"z":["10512"]}}},
-{"s":"VALLEY SAND GRAVEL","n":[["Valley Sand & Gravel, Inc.",1]],"x":{"dol":{"r":1,"i":["26-64TIL-CR"],"z":["14546"]}}}
+{"s":"VALLEY ROAD CONTRACTING","n":[["VALLEY ROAD CONTRACTING INC.",1]],"x":{"dol":{"r":1,"i":["25-65PBV-CR"],"z":["10512"]}}}
 ]}

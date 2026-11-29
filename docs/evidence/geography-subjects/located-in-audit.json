@@ -191,7 +191,7 @@
     "citywide": {
       "land": 3,
       "property": 0,
-      "rules": 82,
+      "rules": 81,
       "meetings": 15,
       "money": 42
     },
@@ -212,7 +212,7 @@
   },
   "note": "Each polygon membership has at least one routed located_in candidate; distinct record×geography pairs reconcile to membership bags while separate venue and jurisdiction roles may share a pair. Citywide, virtual, and unlocated remain non-polygon buckets. Weak agency-HQ and vendor fallbacks remain evidence-only.",
   "boundary_vintage": "2026-05-26",
-  "built_at": "2026-11-29T05:20:42.610Z",
+  "built_at": "2026-11-29T16:06:05.987Z",
   "subject_counts": {
     "borough": 5,
     "community-district": 59,

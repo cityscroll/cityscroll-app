@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":69,"first_ordinal":116488,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"eed0a3d40b07d553","shard":69,"first_ordinal":116488,"entries":[
 {"s":"PROCESSING FOUNDATION","n":[["PROCESSING FOUNDATION",1]],"x":{"irs":{"r":1,"i":["460830259"],"z":["10002"]}}},
 {"s":"PROCESSIONAL ARTS WORKSHOP","n":[["PROCESSIONAL ARTS WORKSHOP",1]],"x":{"irs":{"r":1,"i":["261650956"],"z":["12571"]}}},
 {"s":"PROCIDA BEREAN","n":[["PROCIDA BEREAN LLC",1]],"x":{"dbe":{"r":1,"i":["PROCIDA BEREAN LLC"]}}},

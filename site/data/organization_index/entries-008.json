@@ -1,4 +1,5 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":8,"first_ordinal":13113,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"eed0a3d40b07d553","shard":8,"first_ordinal":13112,"entries":[
+{"s":"ATT SPORTS","n":[["ATT Sports, Inc.",1]],"x":{"dol":{"r":1,"i":["25-65OZJ-CR"],"z":["08009"]}}},
 {"s":"ATTA ELEVATORS NEW YORK","n":[["Atta Elevators New York Inc.",1]],"x":{"dol":{"r":1,"i":["26-69E94-CR"],"z":["11249"]}}},
 {"s":"ATTACHMATE","n":[["Attachmate Corporation",1]],"x":{"ocp":{"r":1,"a":112220.51,"l":"2016-09-07","i":["20160830020"]}}},
 {"s":"ATTAINABLE FERTILITY FOUNDATION","n":[["ATTAINABLE FERTILITY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["991919547"],"z":["10006"]}}},
@@ -1719,6 +1720,5 @@
 {"s":"BARBAD CHAMBER ORCHESTRA","n":[["BARBAD CHAMBER ORCHESTRA INC",1]],"x":{"irs":{"r":1,"i":["134164450"],"z":["10021"]}}},
 {"s":"BARBADIAN EX POLICE ASSOCIATION","n":[["BARBADIAN EX POLICE ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["850514376"],"z":["11213"]}}},
 {"s":"BARBADOS CANCER ASSOCIATION USA INC-BACA","n":[["BARBADOS CANCER ASSOCIATION USA INC-BACA",1]],"x":{"irs":{"r":1,"i":["202104050"],"z":["11202"]}}},
-{"s":"BARBADOS DIASPORA COLLABORATIVE USA - BDC USA -","n":[["BARBADOS DIASPORA COLLABORATIVE USA - BDC USA - INC",1]],"x":{"irs":{"r":1,"i":["461694268"],"z":["10607"]}}},
-{"s":"BARBADOS NURSES ASSOCIATION OF AMERICA","n":[["BARBADOS NURSES ASSOCIATION OF AMERICA INC",1]],"x":{"irs":{"r":1,"i":["136616424"],"z":["11203"]}}}
+{"s":"BARBADOS DIASPORA COLLABORATIVE USA - BDC USA -","n":[["BARBADOS DIASPORA COLLABORATIVE USA - BDC USA - INC",1]],"x":{"irs":{"r":1,"i":["461694268"],"z":["10607"]}}}
 ]}

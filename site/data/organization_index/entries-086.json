@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":86,"first_ordinal":144995,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"eed0a3d40b07d553","shard":86,"first_ordinal":144996,"entries":[
 {"s":"THOMAS J MORRIS JR DBA EAGLE POINT GUN SHOP","n":[["Thomas J Morris Jr DBA Eagle Point Gun Shop",1],["Thomas J. Morris JR. dba Eagle Point Gun Shop.",1],["Thomas J. Morris Jr. DBA Eagle Point Gun Shop",1]],"x":{"ocp":{"r":3,"a":2266171.7,"l":"2015-12-11","i":["20151204006","20090709005","20040916012"]}}},
 {"s":"THOMAS J MORRIS JR DBA EAGLE POINT GUN STREET","n":[["Thomas J Morris Jr dba Eagle Point Gun Street",1]],"x":{"ocp":{"r":1,"a":1494307,"l":"2012-03-12","i":["20120305019"]}}},
 {"s":"THOMAS J SCHIAFFOJR","n":[["Thomas J SchiaffoJr",1]],"x":{"dol":{"r":1,"i":["25-651AG-CR"],"z":["07024"]}}},
@@ -648,7 +648,7 @@
 {"s":"TINY TIM RESCUE FUND","n":[["TINY TIM RESCUE FUND INC",1]],"x":{"irs":{"r":1,"i":["611656279"],"z":["10022"]}}},
 {"s":"TINY TOTS LEARNING CENTER","n":[["TINY TOTS LEARNING CENTER",1]],"x":{"irs":{"r":1,"i":["112576935"],"z":["11782"]}}},
 {"s":"TINY TREASURES DAYCARE","d":[["Tiny Treasures Daycare",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["333110"],"z":["10304"],"p":["WBE"]}}},
-{"s":"TINY TUNES DAYCARE EVERGREEN","n":[["TINY TUNES DAYCARE EVERGREEN INC",1]],"x":{"dbe":{"r":1,"i":["TINY TUNES DAYCARE EVERGREEN INC"]}}},
+{"s":"TINY TUNES DAYCARE EVERGREEN","n":[["TINY TUNES DAYCARE EVERGREEN INC",2]],"x":{"cbv":{"r":1,"l":"2026-11-27","i":["CT104020279762526"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["TINY TUNES DAYCARE EVERGREEN INC"]}}},
 {"s":"TINY TYKES CHILD CARE CENTER","n":[["TINY TYKES CHILD CARE CENTER LTD",1]],"x":{"irs":{"r":1,"i":["113604897"],"z":["11563"]}}},
 {"s":"TINYHEARTS CHILDCARE CENTER","n":[["TINYHEARTS CHILDCARE CENTER INC",1]],"x":{"irs":{"r":1,"i":["844948127"],"z":["11576"]}}},
 {"s":"TINYIVY","n":[["TINYIVY INC",3]],"x":{"cbr":{"r":2,"a":50000,"l":"2024-11-13","i":["CT104020253041635","CT104020253020591"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["TINYIVY INC"]}}},
@@ -1767,6 +1767,5 @@
 {"s":"TOY SHUN DISTRICT NORMAL SCHOOL ALUMNUS ASSOC","n":[["TOY SHUN DISTRICT NORMAL SCHOOL ALUMNUS ASSOC INC",1]],"x":{"irs":{"r":1,"i":["332891987"],"z":["11220"]}}},
 {"s":"TOY SUN DAI WAN BENEVOLENT ASSOCIATION","n":[["TOY SUN DAI WAN BENEVOLENT ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["133492118"],"z":["10013"]}}},
 {"s":"TOYBOX USA FOUNDATION","n":[["TOYBOX USA FOUNDATION",1]],"x":{"irs":{"r":1,"i":["814403320"],"z":["10019"]}}},
-{"s":"TOYS FOR FREEPORT TOTS","n":[["TOYS FOR FREEPORT TOTS INC",1]],"x":{"irs":{"r":1,"i":["271095844"],"z":["11520"]}}},
-{"s":"TOYS FOR TOTS","n":[["TOYS FOR TOTS INC",1]],"x":{"irs":{"r":1,"i":["510188494"],"z":["13901"]}}}
+{"s":"TOYS FOR FREEPORT TOTS","n":[["TOYS FOR FREEPORT TOTS INC",1]],"x":{"irs":{"r":1,"i":["271095844"],"z":["11520"]}}}
 ]}

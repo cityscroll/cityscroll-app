@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":72,"first_ordinal":121481,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"eed0a3d40b07d553","shard":72,"first_ordinal":121481,"entries":[
 {"s":"RHODEBECK CHARITABLE TRUST","n":[["RHODEBECK CHARITABLE TRUST",1]],"x":{"irs":{"r":1,"i":["133413293"],"z":["10016"]}}},
 {"s":"RHODES COMMUNITY IMPACT FUND","n":[["RHODES COMMUNITY IMPACT FUND",1]],"x":{"irs":{"r":1,"i":["422261437"],"z":["13142"]}}},
 {"s":"RHODES FAMILY FOUNDATION","n":[["RHODES FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["810857352"],"z":["11530"]}}},

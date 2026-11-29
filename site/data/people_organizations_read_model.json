@@ -52096,7 +52096,7 @@
       "href": "/agencies/parks-and-recreation/",
       "entity_ref": "agency:id:parks-and-recreation",
       "relation_state": "published",
-      "detail": "6 linked record categories",
+      "detail": "5 linked record categories",
       "institution": "agency",
       "institution_label": "",
       "institution_context": "",
@@ -52119,8 +52119,8 @@
           "method": "agency_browse_snapshot_v1"
         },
         "rules": {
-          "status": "matched",
-          "count": 1,
+          "status": "empty",
+          "count": 0,
           "method": "agency_canonical_v1"
         },
         "obligations": {

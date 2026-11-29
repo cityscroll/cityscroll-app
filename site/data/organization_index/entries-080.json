@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":80,"first_ordinal":135194,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"eed0a3d40b07d553","shard":80,"first_ordinal":135194,"entries":[
 {"s":"ST PETERS EVANGELICAL LUTHERAN CHURCH IN THE BOROUGH OF BROOKLYN","n":[["ST PETERS EVANGELICAL LUTHERAN CHURCH IN THE BOROUGH OF BROOKLYN",1]],"x":{"irs":{"r":1,"i":["111797192"],"z":["11208"]}}},
 {"s":"ST PETERS EVANGELICAL LUTHERAN CHURCH OF HUNTINGTON N Y","n":[["ST PETERS EVANGELICAL LUTHERAN CHURCH OF HUNTINGTON N Y",1]],"x":{"irs":{"r":1,"i":["111802823"],"z":["11746"]}}},
 {"s":"ST PETERS FUND FOR SPECIAL MINISTRY","n":[["ST PETERS FUND FOR SPECIAL MINISTRY INC",1]],"x":{"irs":{"r":1,"i":["205932226"],"z":["11746"]}}},

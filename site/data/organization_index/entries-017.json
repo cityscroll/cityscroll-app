@@ -1,4 +1,5 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":17,"first_ordinal":28363,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"eed0a3d40b07d553","shard":17,"first_ordinal":28362,"entries":[
+{"s":"CHEMICAL ENGINE AND HOST NO 2","n":[["CHEMICAL ENGINE AND HOST NO 2 INC",1]],"x":{"irs":{"r":1,"i":["460473636"],"z":["11582"]}}},
 {"s":"CHEMIN NEUF COMMUNITY","n":[["CHEMIN NEUF COMMUNITY CORPORATION",1]],"x":{"irs":{"r":1,"i":["881219374"],"z":["10025"]}}},
 {"s":"CHEMISTRY CREATIVE","n":[["Chemistry Creative Inc.",1]],"x":{"sbs":{"r":1,"i":["102454"],"z":["11206"],"p":["MBE"]}}},
 {"s":"CHEMISTRY SHORTS","n":[["CHEMISTRY SHORTS INC",1]],"x":{"irs":{"r":1,"i":["991803212"],"z":["14604"]}}},
@@ -1737,6 +1738,5 @@
 {"s":"CHURCH OF GOD LAST DAYS MINISTRIES","n":[["CHURCH OF GOD LAST DAYS MINISTRIES",1]],"x":{"irs":{"r":1,"i":["813631130"],"z":["11221"]}}},
 {"s":"CHURCH OF GOD LUKE 4-18","n":[["CHURCH OF GOD LUKE 4-18 INC",1]],"x":{"irs":{"r":1,"i":["134195802"],"z":["10458"]}}},
 {"s":"CHURCH OF GOD MISSION INTERNATIONAL SOLUTION CHAPEL","n":[["CHURCH OF GOD MISSION INTERNATIONAL SOLUTION CHAPEL",1]],"x":{"irs":{"r":1,"i":["274210930"],"z":["11435"]}}},
-{"s":"CHURCH OF GOD MISSIONARY","n":[["CHURCH OF GOD MISSIONARY",1],["CHURCH OF GOD MISSIONARY INC",1]],"x":{"irs":{"r":2,"i":["134049509","221923730"],"z":["10302","11208"]}}},
-{"s":"CHURCH OF GOD NETWORK","n":[["CHURCH OF GOD NETWORK INC",1]],"x":{"irs":{"r":1,"i":["832352293"],"z":["12208"]}}}
+{"s":"CHURCH OF GOD MISSIONARY","n":[["CHURCH OF GOD MISSIONARY",1],["CHURCH OF GOD MISSIONARY INC",1]],"x":{"irs":{"r":2,"i":["134049509","221923730"],"z":["10302","11208"]}}}
 ]}

@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":74,"first_ordinal":124873,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"eed0a3d40b07d553","shard":74,"first_ordinal":124873,"entries":[
 {"s":"RUTH RALPH FRIEDMAN FOUNDATION","n":[["RUTH & RALPH FRIEDMAN FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["136107390"],"z":["10016"]}}},
 {"s":"RUTH SEYMOUR KLEIN FOUNDATION","n":[["RUTH & SEYMOUR KLEIN FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["136114763"],"z":["10601"]}}},
 {"s":"RUTH SISTERS FELLOWSHIP INTERNATIONAL","n":[["RUTH SISTERS FELLOWSHIP INTERNATIONAL INC",1]],"x":{"irs":{"r":1,"i":["844299085"],"z":["10462"]}}},

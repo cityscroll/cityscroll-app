@@ -2,9 +2,9 @@
   "schema": "cityscroll.agency_entity_publication_receipt.v1",
   "publication_schema": "cityscroll.agency_entity_publication.v1",
   "method": "agency_entity_publication_v1",
-  "generated_at": "2026-11-29T02:23:37.471Z",
-  "input_digest": "sha256:b9aee2b7d5bbee8c5a325c80266623ba2a284209c008b697cc263ca4c82c888e",
-  "publication_digest": "sha256:dfeb636c19b1fa401b4b29525e336b8f3820db053b264f75da2cd2856c45f048",
+  "generated_at": "2026-11-29T15:55:31.054Z",
+  "input_digest": "sha256:f2e927a5c37e8c66231a972ccd507b91478cb1363d335ec7c9e3c98f0faa374b",
+  "publication_digest": "sha256:ecf6bff241be326de04d9b898f5d5731a4f3ad54865b2a53aa66264f61f81f1e",
   "sources": [
     {
       "system": "nyc_open_data",

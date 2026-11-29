@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":43,"first_ordinal":72544,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"eed0a3d40b07d553","shard":43,"first_ordinal":72544,"entries":[
 {"s":"INNER ARTS INITIATIVE","n":[["INNER ARTS INITIATIVE INC",1]],"x":{"irs":{"r":1,"i":["462251045"],"z":["10960"]}}},
 {"s":"INNER ASIAN CONSERVATION","n":[["INNER ASIAN CONSERVATION INC",1]],"x":{"irs":{"r":1,"i":["010560590"],"z":["10004"]}}},
 {"s":"INNER CIRCLE RECREATION CLUB","n":[["INNER CIRCLE RECREATION CLUB INC",1]],"x":{"irs":{"r":1,"i":["141729667"],"z":["11225"]}}},

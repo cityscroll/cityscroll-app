@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":75,"first_ordinal":126605,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"eed0a3d40b07d553","shard":75,"first_ordinal":126605,"entries":[
 {"s":"SARASWATI SANGAM PROJECT","n":[["SARASWATI SANGAM PROJECT INCORPORATED",1]],"x":{"irs":{"r":1,"i":["844550997"],"z":["12110"]}}},
 {"s":"SARASWATI VIDYA NIKETAN","n":[["SARASWATI VIDYA NIKETAN USA",1]],"x":{"irs":{"r":1,"i":["821949061"],"z":["11428"]}}},
 {"s":"SARATHI","n":[["SARATHI LLC",1]],"x":{"ocp":{"r":1,"a":250000,"l":"2021-05-26","i":["20210519114"]}}},

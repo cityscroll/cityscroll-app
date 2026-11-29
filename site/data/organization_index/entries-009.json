@@ -1,4 +1,5 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":9,"first_ordinal":14835,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"eed0a3d40b07d553","shard":9,"first_ordinal":14834,"entries":[
+{"s":"BARBADOS NURSES ASSOCIATION OF AMERICA","n":[["BARBADOS NURSES ASSOCIATION OF AMERICA INC",1]],"x":{"irs":{"r":1,"i":["136616424"],"z":["11203"]}}},
 {"s":"BARBADOS SUPPORT GROUP","n":[["BARBADOS SUPPORT GROUP INC",1]],"x":{"irs":{"r":1,"i":["873033049"],"z":["11236"]}}},
 {"s":"BARBARA A JANOWITZ","n":[["BARBARA A JANOWITZ",1]],"x":{"dbe":{"r":1,"i":["BARBARA A JANOWITZ"]}}},
 {"s":"BARBARA A SHORNICK","n":[["Barbara A Shornick",1]],"x":{"sbs":{"r":1,"i":["374735"],"z":["10522"],"p":["WBE"]}}},
@@ -1710,6 +1711,5 @@
 {"s":"BENTLEY FUND","n":[["BENTLEY FUND",1]],"x":{"irs":{"r":1,"i":["146018200"],"z":["12474"]}}},
 {"s":"BENTLEY HOLDEN FUND","n":[["BENTLEY HOLDEN FUND",1]],"x":{"irs":{"r":1,"i":["146018221"],"z":["12474"]}}},
 {"s":"BENTLEY INITIATIVE","n":[["BENTLEY INITIATIVE LLC",1]],"x":{"dol":{"r":1,"i":["25-67EVU-CR"],"z":["14787"]}}},
-{"s":"BENTLEY STRONG FOUNDATION","n":[["BENTLEY STRONG FOUNDATION CORP",1]],"x":{"irs":{"r":1,"i":["393515608"],"z":["11949"]}}},
-{"s":"BENTON BAR CEMETERY ASSOCIATION","n":[["BENTON BAR CEMETERY ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["141469019"],"z":["12484"]}}}
+{"s":"BENTLEY STRONG FOUNDATION","n":[["BENTLEY STRONG FOUNDATION CORP",1]],"x":{"irs":{"r":1,"i":["393515608"],"z":["11949"]}}}
 ]}

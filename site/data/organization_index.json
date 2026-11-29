@@ -1,14 +1,14 @@
 {
   "schema": "cityscroll.organization_index.v1",
-  "generation": "092c630eb1b1b02e",
+  "generation": "eed0a3d40b07d553",
   "stem_method": "vendor_stem_v1",
   "built_from": "committed artifacts",
-  "entry_count": 161050,
+  "entry_count": 161051,
   "withheld_published_names": 1,
   "notes": [
     "1 published record name is withheld for a privacy rule."
   ],
-  "contributions": 278342,
+  "contributions": 278353,
   "contributions_without_stem": 1454,
   "identifier_count": 154898,
   "sources": [
@@ -54,7 +54,7 @@
       "receipt": {
         "path": "site/data/procurement_spine_sources.json rows.passport_contracts",
         "rows": 12795,
-        "collected_at": "2026-11-29T02:23:37.471Z"
+        "collected_at": "2026-11-29T15:55:31.054Z"
       },
       "entries": 3681
     },
@@ -68,10 +68,10 @@
       "has_amounts": false,
       "receipt": {
         "path": "site/data/procurement_spine_sources.json rows.checkbook_contracts",
-        "rows": 10721,
-        "collected_at": "2026-11-29T02:23:37.471Z"
+        "rows": 10732,
+        "collected_at": "2026-11-29T15:55:31.054Z"
       },
-      "entries": 4703
+      "entries": 4711
     },
     {
       "id": "checkbook_nycha_contracts",
@@ -84,7 +84,7 @@
       "receipt": {
         "path": "site/data/procurement_spine_sources.json rows.checkbook_nycha_contracts",
         "rows": 1,
-        "collected_at": "2026-11-29T02:23:37.471Z"
+        "collected_at": "2026-11-29T15:55:31.054Z"
       },
       "entries": 1
     },
@@ -99,7 +99,7 @@
       "receipt": {
         "path": "site/data/procurement_spine_sources.json rows.checkbook_spending",
         "rows": 31,
-        "collected_at": "2026-11-29T02:23:37.471Z"
+        "collected_at": "2026-11-29T15:55:31.054Z"
       },
       "entries": 17
     },
@@ -195,8 +195,8 @@
   ],
   "stems": {
     "path": "data/organization_index/stems.json",
-    "bytes": 5853526,
-    "sha256": "2d11dd697c5afa282a323d7c2b8662c6b49a4a7fca4c7b7d0a9f1717661241c5"
+    "bytes": 5853567,
+    "sha256": "2db944c30a80f8842b2339343482eddd8274e4d5b04460cf1e7c67f824b552ab"
   },
   "entry_shards": [
     {
@@ -206,7 +206,7 @@
       "first_stem": "(THE) LAKE GROVE SCHOOL",
       "last_stem": "A AND G ACKERMAN FAMILY FUND",
       "bytes": 261916,
-      "sha256": "c9a342bdc5d05905ca2493c86f1d4df9934c33af00f27d4666c6eeaf91e0956c"
+      "sha256": "f16d01797dbaef6cb455e057a90bafc34f90bcfb3eba7a98626c389a000c3768"
     },
     {
       "path": "data/organization_index/entries-001.json",
@@ -215,7 +215,7 @@
       "first_stem": "A AND G EARLY CHILD CARE COMMUNITY NETWORK",
       "last_stem": "ACTION CARTING ENVIORNMENT SERVICES",
       "bytes": 261950,
-      "sha256": "6b6e59c7afb9d3cc6ed453174ce465b5b7f5f69025e7a71f47d59aca7fcd8c7d"
+      "sha256": "ec8b937cf0ca83e07078ef1f6a8b13bb5ee5cd4f6003748f5b6b7500c7680dff"
     },
     {
       "path": "data/organization_index/entries-002.json",
@@ -224,7 +224,7 @@
       "first_stem": "ACTION CARTING ENVIRONMENTAL SERVICES",
       "last_stem": "AILEEN OCONNELL MEMORIAL SCHOLARSHIP",
       "bytes": 262063,
-      "sha256": "b42f889afb4279cd3d134fd9a5bdf703f5164a534c4d6da1c9fa702746f01f09"
+      "sha256": "5f711b94a8be030d63bccecc1e2fd94495409c9fc46591d4919d489c6d2f11f3"
     },
     {
       "path": "data/organization_index/entries-003.json",
@@ -232,8 +232,8 @@
       "entries": 1690,
       "first_stem": "AIM",
       "last_stem": "ALLIED PAINTING",
-      "bytes": 261994,
-      "sha256": "1c630db9cfbe72ef86124dfa719832fb60a711e8f269cb394d815657997ded5f"
+      "bytes": 262074,
+      "sha256": "5328e02a9e6aa91097a7e4f1c045cb042f56c3c067c18c1b3c60124820484f84"
     },
     {
       "path": "data/organization_index/entries-004.json",
@@ -242,70 +242,70 @@
       "first_stem": "ALLIED PERSONNEL SERVICES",
       "last_stem": "AMERICAN FRIENDS OF NATAL",
       "bytes": 261998,
-      "sha256": "d527efc2f2160d7d1bf9ab0ddce4d26c06441f0c6c54a0b3b195945552268640"
+      "sha256": "60eef2e75603a4f35989afc921650fcca819d4bd1bb668599e4c3c72f33171e8"
     },
     {
       "path": "data/organization_index/entries-005.json",
       "first_ordinal": 8266,
-      "entries": 1550,
+      "entries": 1549,
       "first_stem": "AMERICAN FRIENDS OF NEFESH DOVID",
-      "last_stem": "ANGELIC KREATIONS",
-      "bytes": 262087,
-      "sha256": "6991399daf62f0cb7ba52bc19c76540fa4bb09151b53a855d89e12f97097d782"
+      "last_stem": "ANGELEYES ANIMAL RESCUE WILDLIFE REHABILITATION",
+      "bytes": 262033,
+      "sha256": "e1e2aca997ecb8f87b11df6382376f6ec2a831543da402b4dd668c8916dbae6b"
     },
     {
       "path": "data/organization_index/entries-006.json",
-      "first_ordinal": 9816,
+      "first_ordinal": 9815,
       "entries": 1668,
-      "first_stem": "ANGELIC WORLD MISSIONS FOUNDATION",
-      "last_stem": "ART OF CANTONESE OPERA ASSOCIATION",
-      "bytes": 262105,
-      "sha256": "abc5bb6e5916a9b8bc2645de9dbac46df610c5dffbbc118a713d92ddadfe27cf"
+      "first_stem": "ANGELIC KREATIONS",
+      "last_stem": "ART OF BROOKLYN FESTIVAL",
+      "bytes": 262087,
+      "sha256": "d7e4b7499395e6585989ce4091ea05048d3615e60066c55ea621cb6238dd8877"
     },
     {
       "path": "data/organization_index/entries-007.json",
-      "first_ordinal": 11484,
+      "first_ordinal": 11483,
       "entries": 1629,
-      "first_stem": "ART OF ENTERTAINMENT MEDIA",
-      "last_stem": "ATT SPORTS",
-      "bytes": 262017,
-      "sha256": "dfe3e40a0782d2e1332bdf6caf3092871f3d4268bd6c14ae63b133928e5dc519"
+      "first_stem": "ART OF CANTONESE OPERA ASSOCIATION",
+      "last_stem": "ATSQUAREONE",
+      "bytes": 262061,
+      "sha256": "0ecc011daa78ce1bfa9b93cd54aa327706cd36f38bfbd7001e76a31f7d035deb"
     },
     {
       "path": "data/organization_index/entries-008.json",
-      "first_ordinal": 13113,
+      "first_ordinal": 13112,
       "entries": 1722,
-      "first_stem": "ATTA ELEVATORS NEW YORK",
-      "last_stem": "BARBADOS NURSES ASSOCIATION OF AMERICA",
-      "bytes": 262065,
-      "sha256": "f7e60f25224d03369087f2f135809104c09bb91bcc720302b41320e63ba9b73c"
+      "first_stem": "ATT SPORTS",
+      "last_stem": "BARBADOS DIASPORA COLLABORATIVE USA - BDC USA -",
+      "bytes": 262013,
+      "sha256": "0bd69dccff4d8241af5854ea916fd95970f3b556930e8157912d94685c334262"
     },
     {
       "path": "data/organization_index/entries-009.json",
-      "first_ordinal": 14835,
+      "first_ordinal": 14834,
       "entries": 1713,
-      "first_stem": "BARBADOS SUPPORT GROUP",
-      "last_stem": "BENTON BAR CEMETERY ASSOCIATION",
-      "bytes": 262017,
-      "sha256": "b64e9e8ab6f3531ab36ce084b64611a18a85f3878e758b6071dc4d29fb096275"
+      "first_stem": "BARBADOS NURSES ASSOCIATION OF AMERICA",
+      "last_stem": "BENTLEY STRONG FOUNDATION",
+      "bytes": 262035,
+      "sha256": "1175ecb0986c4e621719c5d0efb1e6dbd65325c0bb6d119bcdac98967dcd5e16"
     },
     {
       "path": "data/organization_index/entries-010.json",
-      "first_ordinal": 16548,
+      "first_ordinal": 16547,
       "entries": 1763,
-      "first_stem": "BENTON VOLUNTEER FIRE DEPARTMENT",
-      "last_stem": "BLACK JADE FOUNDATION",
-      "bytes": 262076,
-      "sha256": "991999ac5eb7c7f63165c3514f0c82666fd22748cf2d152f45e0183b0faafed8"
+      "first_stem": "BENTON BAR CEMETERY ASSOCIATION",
+      "last_stem": "BLACK INTIMACY CONSENT COLLECTIVE",
+      "bytes": 262092,
+      "sha256": "ec9720f0422c4be87b2dd841081f422b101d8850061aa105122b3fba65a65c66"
     },
     {
       "path": "data/organization_index/entries-011.json",
-      "first_ordinal": 18311,
-      "entries": 1704,
-      "first_stem": "BLACK JOE HODGE OUTDOORS CLUB",
+      "first_ordinal": 18310,
+      "entries": 1705,
+      "first_stem": "BLACK JADE FOUNDATION",
       "last_stem": "BRAVEHEARTS MOVE NEW YORK",
-      "bytes": 261900,
-      "sha256": "98a8892e89a917aa4a432be80a4aed2d811964f89a1a0deb2732e187aea2dab0"
+      "bytes": 262021,
+      "sha256": "11bd13efc631a384746553c2122e9cd43304015d4f7a9626f9cc0f87c3563197"
     },
     {
       "path": "data/organization_index/entries-012.json",
@@ -314,7 +314,7 @@
       "first_stem": "BRAVEN SOLUTIONS",
       "last_stem": "BROOKLYN SOCCER FOUNDATION",
       "bytes": 262075,
-      "sha256": "877295e9528a746699bd988cd9880b63c3839f9fe4a335f3ff2bad0cfb802da6"
+      "sha256": "5db0abd3389278c4afb25c7bc59120b10320eb17f7c6dc2618dc69277a79cff5"
     },
     {
       "path": "data/organization_index/entries-013.json",
@@ -323,7 +323,7 @@
       "first_stem": "BROOKLYN SOCCERWORKS",
       "last_stem": "C2 ENTERPRISE",
       "bytes": 261742,
-      "sha256": "62ce6d7a423008bd16074998373b216147e99390aa63469a846fa2a4c4cc5e22"
+      "sha256": "3bb879f3ef0c076b3b7bb8f2ebeec5bdb56af56a317ad429ecbe60e1c634e6ad"
     },
     {
       "path": "data/organization_index/entries-014.json",
@@ -332,7 +332,7 @@
       "first_stem": "C2 TECHNOLOGIES",
       "last_stem": "CAROUSEL WORKS",
       "bytes": 262005,
-      "sha256": "f096aa311f10e305598527bd3ecad49aa59a39daeccded3a817c1aefc8a487f1"
+      "sha256": "e9d582caee134b60294db9ce8e6ccd1c371be41ab797328434158335e3e12756"
     },
     {
       "path": "data/organization_index/entries-015.json",
@@ -341,70 +341,70 @@
       "first_stem": "CARP CONSTRUCTION",
       "last_stem": "CENTRAL BAPTIST CHURCH OF CLINTON CORNERS",
       "bytes": 261978,
-      "sha256": "053a51b086f6cde9a4e70405275b04ea41ec0b43ed187c13163446b8efae3ae0"
+      "sha256": "2aa0125b773903add8601fe8fe0e54a4e9eb5642b0872562a9e25a86be9f9015"
     },
     {
       "path": "data/organization_index/entries-016.json",
       "first_ordinal": 26616,
-      "entries": 1747,
+      "entries": 1746,
       "first_stem": "CENTRAL BAPTIST CHURCH OF CORNING",
-      "last_stem": "CHEMICAL ENGINE AND HOST NO 2",
-      "bytes": 262106,
-      "sha256": "4a3c69026cd832c0020d869c896c8e587fdaaa269469605bb6578745ac2c88f7"
+      "last_stem": "CHEMICAL CONTAINERS",
+      "bytes": 262067,
+      "sha256": "0cfbcb588ada569fda2b91ef9c02ce3a62a4732a00e398fd86e0571e377fba24"
     },
     {
       "path": "data/organization_index/entries-017.json",
-      "first_ordinal": 28363,
+      "first_ordinal": 28362,
       "entries": 1740,
-      "first_stem": "CHEMIN NEUF COMMUNITY",
-      "last_stem": "CHURCH OF GOD NETWORK",
-      "bytes": 262036,
-      "sha256": "7b0ef21cc195885c2895e97cd8549d3acbaac350c13a59617e5d995c5723e34c"
+      "first_stem": "CHEMICAL ENGINE AND HOST NO 2",
+      "last_stem": "CHURCH OF GOD MISSIONARY",
+      "bytes": 262052,
+      "sha256": "fc535d63061244797f5f1fca83e2992b17b8fa695a5356c35087a5db1f65ca9b"
     },
     {
       "path": "data/organization_index/entries-018.json",
-      "first_ordinal": 30103,
+      "first_ordinal": 30102,
       "entries": 1567,
-      "first_stem": "CHURCH OF GOD OF CLARKSON AVE",
-      "last_stem": "CLOUD CONTINEO",
-      "bytes": 262074,
-      "sha256": "471b2069d87431b02424e0a9564c13ea8c5c37ca6aa2c4ea317df14dd80e879a"
+      "first_stem": "CHURCH OF GOD NETWORK",
+      "last_stem": "CLOUD AND THINGS",
+      "bytes": 262072,
+      "sha256": "d877203ae5d830fc56420940f4e9920012d9520338b93da6b35fe261f48855a1"
     },
     {
       "path": "data/organization_index/entries-019.json",
-      "first_ordinal": 31670,
+      "first_ordinal": 31669,
       "entries": 1619,
-      "first_stem": "CLOUD COPILOT",
-      "last_stem": "COMMUNITY INTEGRATED SERVICES",
-      "bytes": 262062,
-      "sha256": "979e614c8852c841ef74d9e4fb25eb32dc459311d855c2f7b2707b785cc0a026"
+      "first_stem": "CLOUD CONTINEO",
+      "last_stem": "COMMUNITY INSPIRATION COLLECTIVE",
+      "bytes": 262048,
+      "sha256": "145986a5d9adc66b4feb9797a07010f7b617893cbd74ab3a7e0d2d133db29563"
     },
     {
       "path": "data/organization_index/entries-020.json",
-      "first_ordinal": 33289,
+      "first_ordinal": 33288,
       "entries": 1830,
-      "first_stem": "COMMUNITY INTERGENERATION ACTION NETWORK",
-      "last_stem": "CONGREGATION BENEI YAKOV C O BENJAMIN ISAACS ESQ",
-      "bytes": 262116,
-      "sha256": "f6d095ddaedff3dc0c6c4abb4d01a0b2e3ae73e74d829e45e49c8c496e612146"
+      "first_stem": "COMMUNITY INTEGRATED SERVICES",
+      "last_stem": "CONGREGATION BENEI LEVY",
+      "bytes": 262082,
+      "sha256": "121202bda355fc19d4dbfd89d0205029275cfe67df144f92ac3dd1b63650a241"
     },
     {
       "path": "data/organization_index/entries-021.json",
-      "first_ordinal": 35119,
+      "first_ordinal": 35118,
       "entries": 1866,
-      "first_stem": "CONGREGATION BERITH SHOLOM",
-      "last_stem": "CONSERVATION AWARENESS FOUNDATION",
-      "bytes": 261990,
-      "sha256": "f6bff7ae0b8bd478a351409ea89ba90cc8460d8a086798e6d6bcbc20a60f3efe"
+      "first_stem": "CONGREGATION BENEI YAKOV C O BENJAMIN ISAACS ESQ",
+      "last_stem": "CONSERV-A-TREE",
+      "bytes": 262016,
+      "sha256": "388c3a1abd3ccd2656762ffb2cb7fd464c9187bae0eacaaa026cc0c03033312c"
     },
     {
       "path": "data/organization_index/entries-022.json",
-      "first_ordinal": 36985,
-      "entries": 1542,
-      "first_stem": "CONSERVATION CONNECTS",
+      "first_ordinal": 36984,
+      "entries": 1543,
+      "first_stem": "CONSERVATION AWARENESS FOUNDATION",
       "last_stem": "CREATE TODAY",
-      "bytes": 261867,
-      "sha256": "df4212d1551475d3ef8708bc119dde58efcde301ea9789238f8f4d0ee63f201f"
+      "bytes": 262012,
+      "sha256": "2fdd5a2c11efd1341905c4d09cebd9827a5c78ed84a90e84fcc70e491cd66ba6"
     },
     {
       "path": "data/organization_index/entries-023.json",
@@ -413,7 +413,7 @@
       "first_stem": "CREATE WEALTH ENTERPRISE",
       "last_stem": "DALY PAVING",
       "bytes": 261955,
-      "sha256": "d1bb08d2a9de2c3bb70021c71d5ede41192b08894b5d5df9385af4b9068cb571"
+      "sha256": "c291777fc6513dde78b4c1b6125a5c7cea09d430199bbe5036cf9d979f07e4b0"
     },
     {
       "path": "data/organization_index/entries-024.json",
@@ -422,7 +422,7 @@
       "first_stem": "DALYGONZALEZ",
       "last_stem": "DESIGN FUTURES FORUM",
       "bytes": 262018,
-      "sha256": "21a93ead052c5e293f19b19f08ad830e08bc651a00cc9237ebca90f9a7ad47b7"
+      "sha256": "388923bb852efe52d3a5c4b8afa60a7c1ee8bc6eca858c620f63244cefed693b"
     },
     {
       "path": "data/organization_index/entries-025.json",
@@ -431,7 +431,7 @@
       "first_stem": "DESIGN IDEAS GROUP ARCHITECTURE AND PLANNING",
       "last_stem": "DOSNY",
       "bytes": 262031,
-      "sha256": "fa83ca9aeaafe723030f2b54665193553a1bd3e94ae537f2dc5b63490e1f7c1b"
+      "sha256": "c331c81dde225612c280eef81111c0f1e29d5b5162794163bf5b6f133528af55"
     },
     {
       "path": "data/organization_index/entries-026.json",
@@ -440,7 +440,7 @@
       "first_stem": "DOSOL FOUNDATION",
       "last_stem": "EAST MIDWOOD JEWISH CENTER",
       "bytes": 262041,
-      "sha256": "a7d4654f356237eaa0ecdb847afd0f6a3aa2094e83dc69d866d12f6ca08b5f4f"
+      "sha256": "06e224814ae3d77bbf6ae5edf510528b1f0eaea8a8fb33a37744ea37a2c3f9b3"
     },
     {
       "path": "data/organization_index/entries-027.json",
@@ -449,7 +449,7 @@
       "first_stem": "EAST MIDWOOD VOLUNTEER AMBULANCE CORPS",
       "last_stem": "ELEVATE NOW",
       "bytes": 262102,
-      "sha256": "d1ff1497efa16482d417cbf9b39a5ec1b83f45adbb66ec9d06ade2fe5dc4e99a"
+      "sha256": "bba3e3fcddf0d2660ab90f1c2fa96b028afe8103ac19e289f5a452f5267ea857"
     },
     {
       "path": "data/organization_index/entries-028.json",
@@ -458,7 +458,7 @@
       "first_stem": "ELEVATE ORAL CARE",
       "last_stem": "ENVIROMED",
       "bytes": 262110,
-      "sha256": "2d3f26fcc92a1c245d333da36306218d906caeaff26c448173e7317aca99691b"
+      "sha256": "3a932e60c00685c337e9be6ce6fdb72d6d8967f5db752cadd32404164f99a615"
     },
     {
       "path": "data/organization_index/entries-029.json",
@@ -467,7 +467,7 @@
       "first_stem": "ENVIROMED SERVICES",
       "last_stem": "F JOHSON TUA FBO CHURCH DIOCESE 43V111019",
       "bytes": 261996,
-      "sha256": "47ad6d93c78138aeea59431b785d71ded23858984f454d68b5bf8cb04cb24fd5"
+      "sha256": "5585abc4020541d0db92431641bee276849ce37ab65ee80cad5a2efb287aa90b"
     },
     {
       "path": "data/organization_index/entries-030.json",
@@ -476,7 +476,7 @@
       "first_stem": "F L ENTERPRISES",
       "last_stem": "FILM AND ENTERTAINMENT SOCCER TOURNAMENT",
       "bytes": 262007,
-      "sha256": "a5b48eaf8386fc066701f244035d9e49c1adc7d3827720bca0e3cc8caaa3a916"
+      "sha256": "336c5c5ea16ae6335d408647888c6b07092e913fa8953fd4485fa7151b4c8325"
     },
     {
       "path": "data/organization_index/entries-031.json",
@@ -485,7 +485,7 @@
       "first_stem": "FILM AT LINCOLN CENTER",
       "last_stem": "FOREST HILLS ASIAN ASSOCIATION",
       "bytes": 261901,
-      "sha256": "9d1e007c35fb6c4c378d4c84db2e0a3ebfd72301e736111db38173c3cf1ea79a"
+      "sha256": "337bdf70f2ff1aa3e4960fa4c19f7853822319b64a87b3675aaceddfa669dcaf"
     },
     {
       "path": "data/organization_index/entries-032.json",
@@ -494,7 +494,7 @@
       "first_stem": "FOREST HILLS CHAMBER OF COMMERCE OF QUEENS",
       "last_stem": "FRIENDS OF BROOKLYN URBAN GARDEN CHARTER SCHOOL",
       "bytes": 262054,
-      "sha256": "5f45aadb02173e93048f318020112d9421c7a1cfe74953dbf31a0bb04f0e57f6"
+      "sha256": "d700ffe63f3087bd45496fc436f6eb9656df329d67d33fd6c0ac3bedd5799de6"
     },
     {
       "path": "data/organization_index/entries-033.json",
@@ -503,7 +503,7 @@
       "first_stem": "FRIENDS OF BROTHERS IN YOGA",
       "last_stem": "FULTON WRESTLING CLUB",
       "bytes": 262013,
-      "sha256": "9110b675afd16f6312ccc9abc080a5063ef7f73d6eb38de5fc814c52317b2d2f"
+      "sha256": "111bf900dd6e30ca0147ea4e2939be9c598708136708cebba2e6450fd810c0e0"
     },
     {
       "path": "data/organization_index/entries-034.json",
@@ -512,7 +512,7 @@
       "first_stem": "FULTON YOUTH HOCKEY ASSOCIATION",
       "last_stem": "GENSLER ARCHITECTURE DESIGN PLANNING",
       "bytes": 261971,
-      "sha256": "eb3a6b6bdefa161fab05e798f174b396253e0d1fd75ecca53f52ee08806c4acf"
+      "sha256": "82e203dff2711eecfccd52e53f83878dae83b0fc7fc984f15037bfd7e729558f"
     },
     {
       "path": "data/organization_index/entries-035.json",
@@ -521,7 +521,7 @@
       "first_stem": "GENSLER ARCHITECTURE DESIGN PLANNING P C",
       "last_stem": "GODS OWN GRACE MISSION",
       "bytes": 262011,
-      "sha256": "ac82f5f92605b0749fa1c8166ac105f752a6c512d25d86c116d0e7f045a46b90"
+      "sha256": "7be5a065dd01d5e349333830642bf6c9153eb67cf405ce63b0226e88d72eea95"
     },
     {
       "path": "data/organization_index/entries-036.json",
@@ -530,7 +530,7 @@
       "first_stem": "GODS PENTECOSTAL CHURCH PRINCE OF PEACE",
       "last_stem": "GREATER NEW YORK NEPALI CHAMBER OF COMMERCE",
       "bytes": 262083,
-      "sha256": "4812b9e2da566b68949083c71d89508b794067218850b120181d4609b1a1281e"
+      "sha256": "4cc35de9d6dddc29fd514d7bac2607ba88fef6552eb4342f9a7eab243af8852f"
     },
     {
       "path": "data/organization_index/entries-037.json",
@@ -539,7 +539,7 @@
       "first_stem": "GREATER NEW YORK OPHTHALMOLOGY CLINICAL LECTURE SERIES FOUNDATION",
       "last_stem": "HAITIAN SUPPORT CONNECTIONS",
       "bytes": 262032,
-      "sha256": "58144f96e119d7e78fa4b5d90a29413023017a9e48931161366e1a88fc0786ce"
+      "sha256": "999358f0550e47b307f202bdc5d63fa46a4157de0c3bf48cd9c13bfdb4dbf51d"
     },
     {
       "path": "data/organization_index/entries-038.json",
@@ -548,7 +548,7 @@
       "first_stem": "HAITIAN UNITED METHODIST CHURCH",
       "last_stem": "HEALTH REIMBURSEMENT ACCOUNT FUND OF THE ELECTRICAL INDUSTRY",
       "bytes": 261588,
-      "sha256": "788fd2100e3ccdc5f5378a79549a6faf5bbeaeb93b4ede0192ff012d794d9b70"
+      "sha256": "1c603f795f97bce10275b8bd44ece69a0848c1b06b6ba8cfa45976e92e0b44df"
     },
     {
       "path": "data/organization_index/entries-039.json",
@@ -557,7 +557,7 @@
       "first_stem": "HEALTH RESEARCH",
       "last_stem": "HILLEL SCHOOL",
       "bytes": 261680,
-      "sha256": "e91218d394fcb30c1db00f9d27a87e2904cb6173b1034a62556336e41c5dfe07"
+      "sha256": "7bcde90d86943c6a1c7914c5c1a22b9c1efc9458ad88e3552c4cc686d5cfdd28"
     },
     {
       "path": "data/organization_index/entries-040.json",
@@ -566,7 +566,7 @@
       "first_stem": "HILLEL THE FOUNDATION FOR JEWISH CAMPUS LIFE",
       "last_stem": "HOUSING ADVANTAGE",
       "bytes": 262093,
-      "sha256": "b4205fa8f7d96d4458c1b289e3a513650a3390af39a650f1b9c6e868e6f87a99"
+      "sha256": "146fcb9bc64977c9160936082c4b27f910c83278313114e3d1860a0544813677"
     },
     {
       "path": "data/organization_index/entries-041.json",
@@ -575,7 +575,7 @@
       "first_stem": "HOUSING ADVOCACY SERVICES",
       "last_stem": "IGLESIA BAUTISTA FUNDAMENTAL DE BAY SHORE",
       "bytes": 261984,
-      "sha256": "27a351f1f8a9aa03694cce28dca27c496581c5ccae8cb6fa4e801c2c3b26d670"
+      "sha256": "f84fd2ac00bf66078d523770008545b5e724ddd16158da7a1131c7a2841fccab"
     },
     {
       "path": "data/organization_index/entries-042.json",
@@ -584,7 +584,7 @@
       "first_stem": "IGLESIA BAUTISTA HISPANA BET EL",
       "last_stem": "INNER ALCHEMY PRISON PROJECT",
       "bytes": 262000,
-      "sha256": "fd62a097776c2ba6de240ab3b0946122777650eb051dfa0602a901c044e28d34"
+      "sha256": "33161b0ae9fabb16637cc52290a0ccd45a4f922814584a7dfeff9578d2d16ede"
     },
     {
       "path": "data/organization_index/entries-043.json",
@@ -593,7 +593,7 @@
       "first_stem": "INNER ARTS INITIATIVE",
       "last_stem": "INTONE",
       "bytes": 261538,
-      "sha256": "23a9a5bd538150f17e78b98b5564860474468108c2163d91170582e5bc2cd4db"
+      "sha256": "b9de8aaa0db8db65b9cce76bc3769c8f236bf2063e2856b5ce681f909177c428"
     },
     {
       "path": "data/organization_index/entries-044.json",
@@ -602,7 +602,7 @@
       "first_stem": "INTONE NETWORKS",
       "last_stem": "JAKLITSCH/GARDNER ARCHITECT",
       "bytes": 261930,
-      "sha256": "3cd90e8ccfd15dc59c2b806c35838e9b131c783447f2dfbbad581244c7d6385b"
+      "sha256": "6be4d9a10ff54abcb2a354742dab1f4a970071f5119833cdaf3369261f0f73c3"
     },
     {
       "path": "data/organization_index/entries-045.json",
@@ -611,7 +611,7 @@
       "first_stem": "JAKLITSCH/GARDNER ARCHITECTS",
       "last_stem": "JJS WELDING AND CONSTRUCTION",
       "bytes": 262099,
-      "sha256": "d826fd7eec13bcc04dc0160cba35658f5f2124a240d4bc8dbebd76a53bf7a58c"
+      "sha256": "4a34e32bdeac1c98f52d561073f207fd34a276d4e98288002df78f7abaab8900"
     },
     {
       "path": "data/organization_index/entries-046.json",
@@ -619,8 +619,8 @@
       "entries": 1748,
       "first_stem": "JJWI",
       "last_stem": "K AND V CONSTRUCTION INC DBA LAXMAN AND",
-      "bytes": 261997,
-      "sha256": "5e9c02114954c59bb130d618e026b9e877a38352ef9958e1d57802bc6c87f90a"
+      "bytes": 262072,
+      "sha256": "e9376b7a619a339d49c2734103785fda2b64c3a16bcb63b69f2e91d7b9d8d13c"
     },
     {
       "path": "data/organization_index/entries-047.json",
@@ -629,7 +629,7 @@
       "first_stem": "K B CONTRACTING SERVICES",
       "last_stem": "KIDDOM",
       "bytes": 262053,
-      "sha256": "dfaf7cda319e4293cbd27b4f214937c6fb9d153ae00694136b6465bb49047e7c"
+      "sha256": "77894247fd37c37ab40d0be28e3a22261cedd5d87b653aa417de1f8dfeb02010"
     },
     {
       "path": "data/organization_index/entries-048.json",
@@ -638,7 +638,7 @@
       "first_stem": "KIDDY BLOOM FOUNDATION",
       "last_stem": "KRISHANAMURTHY TANDON FOUNDATION",
       "bytes": 262040,
-      "sha256": "4950ec6a5cf0b6d4641cb38cba6d5fdba86b11efb3e11b84a70696d8e0aa1e9f"
+      "sha256": "2e43d8aa6b11ab658dbff3f8bcb88d585dbb8d88c91b17ea3332573d80a62718"
     },
     {
       "path": "data/organization_index/entries-049.json",
@@ -647,7 +647,7 @@
       "first_stem": "KRISHENDAT ROOPNARINE",
       "last_stem": "LAVELLE FUND FOR THE BLIND",
       "bytes": 262048,
-      "sha256": "5ed79e95fbe28c5109fad037c9b625743620900517715a06077028bd780479a4"
+      "sha256": "1ba36329a34b02008870a9f048240b72de41bdf6c688cbc02591f88da92bbf0c"
     },
     {
       "path": "data/organization_index/entries-050.json",
@@ -656,7 +656,7 @@
       "first_stem": "LAVENDER CREST FOUNDATION",
       "last_stem": "LIFE OF GOD CHRISTIAN MINISTRY",
       "bytes": 261998,
-      "sha256": "e76f1994ef3cb7e8d7e5dc683d1a07db44169cd8cdbada8c4d8e419439a0e723"
+      "sha256": "acc43ccd025af6a46e85f2671a97d67a834c87fec5f6a98dfe229461bf111d89"
     },
     {
       "path": "data/organization_index/entries-051.json",
@@ -665,7 +665,7 @@
       "first_stem": "LIFE OF HOPE",
       "last_stem": "LOCAL UNION NO 1556 SCHOLARSHIP FUND",
       "bytes": 261957,
-      "sha256": "c72bc7dd1b085502ae224c1f05252283a01c74c1ea711ef1a24fb7c1eed4a942"
+      "sha256": "c29fcec32be92d59c37a3765b987299fc62902c89b56bb885f83897a19811860"
     },
     {
       "path": "data/organization_index/entries-052.json",
@@ -674,7 +674,7 @@
       "first_stem": "LOCAL UNION NO 197 OF THE INTERN ASSOC OF BRIDGE STRUCT ORNAMENT",
       "last_stem": "LYNCH BALLET",
       "bytes": 261710,
-      "sha256": "34c66738da50c86b56f791806a7a704c461dc379997cc5de5435a3d4ac245027"
+      "sha256": "53945b3efa8b5ad195348c0588fa8d5a3d1f9af42c7b42f48f1c99c6b5dadc44"
     },
     {
       "path": "data/organization_index/entries-053.json",
@@ -683,7 +683,7 @@
       "first_stem": "LYNCH EISINGER DESIGN ARCHITECTS",
       "last_stem": "MARAL SALES PAPER",
       "bytes": 262062,
-      "sha256": "18edb2b76573776f82094713c4c4cb4e08aee04772f261344b48fd9f316d7846"
+      "sha256": "de73366d1eb6429c89adbca3b509617ccd7e1a1dd18fd405cba7371973d81611"
     },
     {
       "path": "data/organization_index/entries-054.json",
@@ -692,7 +692,7 @@
       "first_stem": "MARALEX ELECTRIC",
       "last_stem": "MCCANN SYSTEMS L L C",
       "bytes": 261915,
-      "sha256": "ef8df823b27271c3109e937cebe5fa58b69bc2a83f87d93e91d52af5a0fa076f"
+      "sha256": "a94a8d0ea37990bfcd5d545cf1054da524f42d08e9ea9e19458871e4d60ad6e1"
     },
     {
       "path": "data/organization_index/entries-055.json",
@@ -701,34 +701,34 @@
       "first_stem": "MCCAREY LANDSCAPING",
       "last_stem": "MEXICO VOLUNTEER FIRE DEPARTMENT",
       "bytes": 262088,
-      "sha256": "3ecaf08c1341d71a3d5bcdce436223902f6fc15e9448159d87aa6c1ae2e0e56d"
+      "sha256": "e01cd141a3fb4ec9a1a5a11d4274db836bcbe7ea4641acda570d181b8f0efea2"
     },
     {
       "path": "data/organization_index/entries-056.json",
       "first_ordinal": 94648,
-      "entries": 1721,
+      "entries": 1720,
       "first_stem": "MEXICO YOUTH SOCCER LEAGUE",
-      "last_stem": "MISSIONARY ECCLESIAL MOVEMENT WORD OF GOD",
-      "bytes": 262048,
-      "sha256": "c972a960b88cbf8498b4a404040ec9f37c874b2c604e23178803595304153d3d"
+      "last_stem": "MISSIONARY CHURCH OF GOD",
+      "bytes": 261995,
+      "sha256": "5ba4a816274f5e198d4d7cbd8ac0001be1c5318ebef6ae90ce79687eb0b7c513"
     },
     {
       "path": "data/organization_index/entries-057.json",
-      "first_ordinal": 96369,
+      "first_ordinal": 96368,
       "entries": 1737,
-      "first_stem": "MISSIONARY FAMILIES OF CHRIST NEW YORK",
-      "last_stem": "MOUNT ZION SANCTUARY OF ROCKLAND COUNTY",
-      "bytes": 262058,
-      "sha256": "6de5028d6dfbd2d91fcd013186579ca1cb3329e2078a580cbe84ef78717670fb"
+      "first_stem": "MISSIONARY ECCLESIAL MOVEMENT WORD OF GOD",
+      "last_stem": "MOUNT ZION SANCTUARY ASSEMBLY CHURCH OF GOD 7TH DAY",
+      "bytes": 262066,
+      "sha256": "6b21084f4fc0e3f902c96968a23a6b626b34ff92d7049e81a18826c6df463d2a"
     },
     {
       "path": "data/organization_index/entries-058.json",
-      "first_ordinal": 98106,
-      "entries": 1743,
-      "first_stem": "MOUNT ZION SPIRITUAL CHURCH OF GOD",
+      "first_ordinal": 98105,
+      "entries": 1744,
+      "first_stem": "MOUNT ZION SANCTUARY OF ROCKLAND COUNTY",
       "last_stem": "NASRUL-LAHIL-L FATIH SOCIETY - NASFAT NEW YORK",
-      "bytes": 261714,
-      "sha256": "191ca98a7fb914ca168f866963503fe63328da7eca21a9814e6730fe3d890edb"
+      "bytes": 261867,
+      "sha256": "cfbb3e2c143a5842639f8486681b493cefc55f2a3cfc87a0acd1913e37ac4daa"
     },
     {
       "path": "data/organization_index/entries-059.json",
@@ -737,7 +737,7 @@
       "first_stem": "NASRY MICHELEN DAY CARE CENTER",
       "last_stem": "NEST FOUNDATION",
       "bytes": 262021,
-      "sha256": "64c6a7b45c694c7c8a9c8cc6023cdd22e690094714253497a3177fb3a1472d0d"
+      "sha256": "fcf6f7a59db35193c15577b96b5f2ff8fbae1768d4980875bd623592fb3ea55e"
     },
     {
       "path": "data/organization_index/entries-060.json",
@@ -746,7 +746,7 @@
       "first_stem": "NEST M PARENT TEACHERS ASSOCIATION",
       "last_stem": "NEW YORK CONSERVATORY OF MUSIC",
       "bytes": 262035,
-      "sha256": "c64aad4f249cf0fbef6f181540ab5b87035d20c1c1785bdb84d498bc87b7471e"
+      "sha256": "878dc4324bd233fccc9a382e9ee869e1e364e6cdd78b5092a7d35fcc6f36fae2"
     },
     {
       "path": "data/organization_index/entries-061.json",
@@ -755,7 +755,7 @@
       "first_stem": "NEW YORK CONSORTIUM OF EVALUATORS",
       "last_stem": "NEWMARK KNIGHT FRANK VALUATION AND ADVISORY",
       "bytes": 262104,
-      "sha256": "f53126fd270e634b0e2c13c6c4dfe8bf4816d2a52a9c89af5c54a0f04717dc8b"
+      "sha256": "5a4205cc81e1aa057f6fabb8cd607be5e0ba2cdc26123df65654e8ea80fc968d"
     },
     {
       "path": "data/organization_index/entries-062.json",
@@ -763,8 +763,8 @@
       "entries": 1739,
       "first_stem": "NEWMARK PARTNERS",
       "last_stem": "NORTHEASTERN AIR QUALITY",
-      "bytes": 261978,
-      "sha256": "831f814590f51c8c3a2c99239397019f9c15f0f0ab990321c76bb5f777b27f00"
+      "bytes": 262053,
+      "sha256": "2d5545bdd89d4fb8eb2b42ee827fdba6bec18b67df5c595a766733acf48d173c"
     },
     {
       "path": "data/organization_index/entries-063.json",
@@ -773,7 +773,7 @@
       "first_stem": "NORTHEASTERN ANATHESIA OF NEW JERSEY",
       "last_stem": "ODESSA WESLEYAN CHURCH",
       "bytes": 262105,
-      "sha256": "07b3421f754e790d73741ad5d03454e66ea29ac490a15c6e3c7a17e9628c5bca"
+      "sha256": "60779ed477b6dd2ae31d228b257449219309fccfc3130a4a6034d5e09175174b"
     },
     {
       "path": "data/organization_index/entries-064.json",
@@ -782,7 +782,7 @@
       "first_stem": "ODESSA-MONTOUR FINE ARTS BOOSTERS ORGANIZATION",
       "last_stem": "ORISKANY POST 1448 THE AMERICAN LEGION",
       "bytes": 262005,
-      "sha256": "01d8bdcb62911e06736da39b488fc0baeeb0a240713b7e7cc23f4c07e58b0c6d"
+      "sha256": "6e0ef7b9f384a749937ae52f99c94e1416206ef40d66689a66daa73a8c4970d9"
     },
     {
       "path": "data/organization_index/entries-065.json",
@@ -791,7 +791,7 @@
       "first_stem": "ORISKANY PUBLIC LIBRARY",
       "last_stem": "PARKING SYSTEMS",
       "bytes": 261773,
-      "sha256": "144f7816ea3be83e261fde9979f6c1bc1974549ed54486220b91eea22f299f95"
+      "sha256": "f11281eca53a7ce06ec5762e81a9a01ca736fcfc15d32497ef3d7cd6f1d78d10"
     },
     {
       "path": "data/organization_index/entries-066.json",
@@ -800,7 +800,7 @@
       "first_stem": "PARKING SYSTEMS PLUS",
       "last_stem": "PERSEPOLIS FOUNDATION",
       "bytes": 262026,
-      "sha256": "df2c810db0ca6df16520faea4bb50f5445dab5a9d782d7812fdf5e82731ff4f6"
+      "sha256": "e9a4fbe1a0890dcf198dd1b93fa0f5ef4e7c79b593a798ffd6de07634d39dc41"
     },
     {
       "path": "data/organization_index/entries-067.json",
@@ -809,7 +809,7 @@
       "first_stem": "PERSEVERE LIKE A WOLVERINE FOUNDATION",
       "last_stem": "POLARIS NORTH",
       "bytes": 262088,
-      "sha256": "638e6547675e09654804c5f45ca019899faac734b5ab20d95bf70e2570dc8401"
+      "sha256": "59b13684f85fa7908089157a51c6a7349a914b41a45403ccb2c68279db6796f9"
     },
     {
       "path": "data/organization_index/entries-068.json",
@@ -818,7 +818,7 @@
       "first_stem": "POLARIS PRODUCTIONS",
       "last_stem": "PROCESS STUDIO THEATRE",
       "bytes": 262072,
-      "sha256": "4a4e7b3e330cd13503b247effa3f515d2372017fc7161bdbdeb65245f6fc10b1"
+      "sha256": "f49515853c9b81e7513b6bdc9258486693ea9dc45f46df9d25b44ea34925cfe3"
     },
     {
       "path": "data/organization_index/entries-069.json",
@@ -827,7 +827,7 @@
       "first_stem": "PROCESSING FOUNDATION",
       "last_stem": "QUALITY AND ASSURANCE TECH",
       "bytes": 261622,
-      "sha256": "f0a1ba08654c2c1f1d68eada95b11fbcb72fe861d1288f5d0e3836b1bc3ecaf7"
+      "sha256": "9f76af4837fdcf0222570263735661511bffabc9e25e9ae9ea3c9833bb690d28"
     },
     {
       "path": "data/organization_index/entries-070.json",
@@ -836,7 +836,7 @@
       "first_stem": "QUALITY AND ASSURANCE TECHNOLOGY",
       "last_stem": "REAL ESTATE BOARD",
       "bytes": 261991,
-      "sha256": "e102922fe1fe7aeefb16fc3ca2c402452040a3db06266b0d64ce7e68b1760e3f"
+      "sha256": "cac4cba7b1751631d8075e59f521ef425ed4a9078720f7873b2f4ba064ed108d"
     },
     {
       "path": "data/organization_index/entries-071.json",
@@ -845,7 +845,7 @@
       "first_stem": "REAL ESTATE CHARM SCHOOL L L C",
       "last_stem": "RHODE ISLAND LUMBER BUILDINGMATERIAL DEALERS ASSOCIATION",
       "bytes": 262074,
-      "sha256": "992b838ddbee4241737c62490beff032f3d0eadd81c614cf8d1829dee7e05c9e"
+      "sha256": "ac8db2d944330def3e92f80a112e8f783d2e7cf6d48fd594fbf5511f4eb84984"
     },
     {
       "path": "data/organization_index/entries-072.json",
@@ -854,7 +854,7 @@
       "first_stem": "RHODEBECK CHARITABLE TRUST",
       "last_stem": "ROCK BOULDER",
       "bytes": 262103,
-      "sha256": "de7bea345c7f3637826e6e8ccd83415130a2c7c0989ead8a3a04c4bf32dcb400"
+      "sha256": "08483a7c92ae939c06aa6c2051007500c8742b3bb3bfdb476845dd9d00d6d7f1"
     },
     {
       "path": "data/organization_index/entries-073.json",
@@ -863,7 +863,7 @@
       "first_stem": "ROCK BUILT",
       "last_stem": "RUTH MULAN CHU JAMES SICHENG CHAO CHARITABLE FOUNDATION",
       "bytes": 262075,
-      "sha256": "b72fa3b04a7330dd36d7738e282a5c7c8b8d6957ff35519397894a71a6e01960"
+      "sha256": "d32507f71bfd64551d041944d190ec1c911f67aff1c686f02500f5faf589d289"
     },
     {
       "path": "data/organization_index/entries-074.json",
@@ -872,7 +872,7 @@
       "first_stem": "RUTH RALPH FRIEDMAN FOUNDATION",
       "last_stem": "SARASPA ROD AND GUN CLUB",
       "bytes": 262027,
-      "sha256": "395fe3262ee93cd61f9340e0710d9db223c3998b8689eff54301a7de78e7faef"
+      "sha256": "7636031929b9232142b61afd0379ac2b31017872c8f2c066290db26eb9f21581"
     },
     {
       "path": "data/organization_index/entries-075.json",
@@ -881,7 +881,7 @@
       "first_stem": "SARASWATI SANGAM PROJECT",
       "last_stem": "SELECTA PTAC",
       "bytes": 262083,
-      "sha256": "931ebcf6ee10780e2e978a7eb562f2021057ae75ec4e5554775369bb85eb6aee"
+      "sha256": "cd410a36b31db03903a6d031a6b350bcbcc55303a9a90f68cc785653b80b8835"
     },
     {
       "path": "data/organization_index/entries-076.json",
@@ -890,7 +890,7 @@
       "first_stem": "SELECTA SOLUTIONS",
       "last_stem": "SHORE FRONT HOUSING DEVELOPMENT FUND",
       "bytes": 262052,
-      "sha256": "d61e2024e19b754dc2262d3b3b7daf4fab84317cd6520e625f052a7074214e4b"
+      "sha256": "591302a5be86aaa7f253939632d6d3a8042aa30c2e9d56eb9ed62333e6c3936c"
     },
     {
       "path": "data/organization_index/entries-077.json",
@@ -899,7 +899,7 @@
       "first_stem": "SHORE GROUP",
       "last_stem": "SNEHA SUPPORT FOUNDATION",
       "bytes": 262098,
-      "sha256": "2aab6d24fc5fd1018587d49a893fb7c67589414cb8ad246cb364092e7964cb67"
+      "sha256": "a7c372fd18929977e569d0fae06753a3f0bd468eafab532ab65df89f4ca7ad32"
     },
     {
       "path": "data/organization_index/entries-078.json",
@@ -908,7 +908,7 @@
       "first_stem": "SNELL-ZIMMERMAN-TIMMERMAN REUNION",
       "last_stem": "SPARKPLUG FOUNDATION",
       "bytes": 262114,
-      "sha256": "7f749e460f6d42823c4bf5205847dc14afdbcd0746440eadced20c6c3d88d71e"
+      "sha256": "0dcf0f81f9cd91d5f6b245d94024c5453f4923d0c6872039a3b6673e0b72b678"
     },
     {
       "path": "data/organization_index/entries-079.json",
@@ -917,7 +917,7 @@
       "first_stem": "SPARKS CLEANING SERVICES",
       "last_stem": "ST PETERS EVANGELICAL LUTHERAN CHURCH IN THE BOROUGH OF BROO",
       "bytes": 262015,
-      "sha256": "ced1a8bb3a098c0fe626a820b94de65af478b40851edd1593d011e9a037ed6eb"
+      "sha256": "c9468b54499810f062b1fde0d69b450ae03acb8015e0c2fa51cf42ad0b654f17"
     },
     {
       "path": "data/organization_index/entries-080.json",
@@ -926,7 +926,7 @@
       "first_stem": "ST PETERS EVANGELICAL LUTHERAN CHURCH IN THE BOROUGH OF BROOKLYN",
       "last_stem": "STRATEGIC HUMAN RESOURCES",
       "bytes": 261972,
-      "sha256": "53847d6abd861238de02528006b3be4f63538991f6454c9eab97bfceb691480f"
+      "sha256": "e0e814998c674e81d8fac13cae27cf93b6e344dbcb63d9198de15a0dd26c60ee"
     },
     {
       "path": "data/organization_index/entries-081.json",
@@ -935,7 +935,7 @@
       "first_stem": "STRATEGIC INQUIRY CONSULTING",
       "last_stem": "SWEET BUFFALO ROCKS",
       "bytes": 262049,
-      "sha256": "6434bdb21e9824b82b1779eaa19c173ffd31fb89bbd5564b01e916fb29e05dee"
+      "sha256": "806fa9979512e0a91df8d25c5e7a9b06cbd4753d46f46e06d00ede049c588cab"
     },
     {
       "path": "data/organization_index/entries-082.json",
@@ -944,7 +944,7 @@
       "first_stem": "SWEET CATCH",
       "last_stem": "TEHILLIMFORALL",
       "bytes": 262025,
-      "sha256": "1747b4347bcf1b55c40adc1bea7b85db408ebc5d73699ef46b6776452754cef1"
+      "sha256": "2a39b3524e3dbb7a6e87b124dababcecda8e82bc21c3f0009feff2314b7c1721"
     },
     {
       "path": "data/organization_index/entries-083.json",
@@ -953,115 +953,115 @@
       "first_stem": "TEHILOS BARUCH",
       "last_stem": "THE EMBASSY OF THE BLESSED KINGDOM OF GOD FOR ALL NATIONS",
       "bytes": 262079,
-      "sha256": "2e2bbc45beffcddbf83ee8b96f62448266ffd07174abeca562d0f4d0aca20e9c"
+      "sha256": "dfd2d344b05b779453ef1046979abe6d7fc632b448bee91cdb4a5219ad144838"
     },
     {
       "path": "data/organization_index/entries-084.json",
       "first_ordinal": 141768,
-      "entries": 1544,
+      "entries": 1545,
       "first_stem": "THE EMBER AND PHOENIX PROJECT",
       "last_stem": "THE NOBOA HAUS",
-      "bytes": 261799,
-      "sha256": "c2982c9de6d08e16831ff12dac9c2b57043de542ee7d78c794c6d11a38bf0668"
+      "bytes": 261965,
+      "sha256": "37a8de5c82ddd87ed406cb786a5791ca073cf1e187813675f04b42eb1ea82c05"
     },
     {
       "path": "data/organization_index/entries-085.json",
-      "first_ordinal": 143312,
+      "first_ordinal": 143313,
       "entries": 1683,
       "first_stem": "THE NOEL POINTER FOUNDATION",
       "last_stem": "THOMAS J MORRIS JR DBA EAGLE POINT GUN",
       "bytes": 261891,
-      "sha256": "9791c334294524634fb9ad4b4e8722ab3a303934758bd0ee96d3b9044beaa144"
+      "sha256": "5fed20e66afb631ac852386b2da092457ef6b0eda4360100d7d065bf26804007"
     },
     {
       "path": "data/organization_index/entries-086.json",
-      "first_ordinal": 144995,
-      "entries": 1770,
+      "first_ordinal": 144996,
+      "entries": 1769,
       "first_stem": "THOMAS J MORRIS JR DBA EAGLE POINT GUN SHOP",
-      "last_stem": "TOYS FOR TOTS",
-      "bytes": 262085,
-      "sha256": "701052681c599de875bd812cd39a313caf51fdd08d3ba6deb692d9213368e28a"
+      "last_stem": "TOYS FOR FREEPORT TOTS",
+      "bytes": 262055,
+      "sha256": "269e5a97d8bb444370628037d1968ff8182f40214a762c7585a0fcb73faed16a"
     },
     {
       "path": "data/organization_index/entries-087.json",
       "first_ordinal": 146765,
       "entries": 1669,
-      "first_stem": "TOYS OF HOPE",
-      "last_stem": "TURTLE FUNDING FOUNDATION",
-      "bytes": 262053,
-      "sha256": "663d344ba74a7bc257906932adb31892d32ce71f739ff8565c308cc94030385d"
+      "first_stem": "TOYS FOR TOTS",
+      "last_stem": "TURTLE CROSSING WILDLIFE REHABILITATION FARM",
+      "bytes": 262033,
+      "sha256": "1dd5c2c30102f3461f0f15eec9220c6a3bb98c143c32d66a3bf67bdcb1cc5324"
     },
     {
       "path": "data/organization_index/entries-088.json",
       "first_ordinal": 148434,
       "entries": 1643,
-      "first_stem": "TURTLE HILL MUSIC",
-      "last_stem": "UNITED SHUJAA ACADEMY",
-      "bytes": 262111,
-      "sha256": "740f006a3d5c6071755177914c447522fcf10fd344e248cc855f224e02cedbf1"
+      "first_stem": "TURTLE FUNDING FOUNDATION",
+      "last_stem": "UNITED SHOOTERS ALLIANCE",
+      "bytes": 262115,
+      "sha256": "3fb8029e8052221d7d1937bb4ab13ca16ab4c939e27d0a9f0a0eb318dd8ea060"
     },
     {
       "path": "data/organization_index/entries-089.json",
       "first_ordinal": 150077,
       "entries": 1620,
-      "first_stem": "UNITED SIGNAL SERVICES",
-      "last_stem": "VALLEY SAND GRAVEL",
+      "first_stem": "UNITED SHUJAA ACADEMY",
+      "last_stem": "VALLEY ROAD CONTRACTING",
       "bytes": 262077,
-      "sha256": "6e6a8dfd83d724ab9265a73c0c9f2679f288043671911096061db9a5c446a773"
+      "sha256": "016cdf5379634f479284d82fbb8908b90424aa11463dad290c95121274c8e09c"
     },
     {
       "path": "data/organization_index/entries-090.json",
       "first_ordinal": 151697,
       "entries": 1610,
-      "first_stem": "VALLEY SCALE",
-      "last_stem": "VIVEKANANDA RETREAT RIDGELY",
-      "bytes": 262056,
-      "sha256": "8e7c5f7e3dfc2197a91b1c7615459c791f82d5af009ee197ca1b16a861b3311b"
+      "first_stem": "VALLEY SAND GRAVEL",
+      "last_stem": "VIVAVEGIE SOCIETY INC PAMELA TEISLER RICE",
+      "bytes": 262050,
+      "sha256": "f6737ebcc62ec356967a99350cd07eb1008289253be8dadc659729aefa9c1d22"
     },
     {
       "path": "data/organization_index/entries-091.json",
       "first_ordinal": 153307,
-      "entries": 1715,
-      "first_stem": "VIVEKANANDA STUDY PHILANTHROPIC CENTER",
+      "entries": 1716,
+      "first_stem": "VIVEKANANDA RETREAT RIDGELY",
       "last_stem": "WEBMAAYS",
-      "bytes": 261829,
-      "sha256": "7ec2536ef7260db9658a51b10818043fd171a09d3f63df2bc4548df491d37659"
+      "bytes": 261958,
+      "sha256": "7011a9ff9282a1e69d1e301ecb336fe87400ddf89628910a3a56e276413d407d"
     },
     {
       "path": "data/organization_index/entries-092.json",
-      "first_ordinal": 155022,
+      "first_ordinal": 155023,
       "entries": 1659,
       "first_stem": "WEBNEST CONSTRUCTION",
       "last_stem": "WILCOX BUILDING SPECIALTIES",
       "bytes": 262032,
-      "sha256": "179967094a659c713415fe1199cd579b2dbb001fe86daaa9cdff520901a6f621"
+      "sha256": "7a847d0763103c802108d4c54e8594a63e909e0c0ca4c0a049538c6c4567f770"
     },
     {
       "path": "data/organization_index/entries-093.json",
-      "first_ordinal": 156681,
+      "first_ordinal": 156682,
       "entries": 1750,
       "first_stem": "WILCOX CONSTRUCTION",
       "last_stem": "WORLD MUSICIANS PROJECT",
       "bytes": 262093,
-      "sha256": "efdd5f427a1008e0901cea52f4990d167a158aea81daf36b506e113beb6a63fb"
+      "sha256": "f4cc78e819f6a0c4bcd69f5c71befc1210851a9bc7361282c2da9b74bddb9e2b"
     },
     {
       "path": "data/organization_index/entries-094.json",
-      "first_ordinal": 158431,
+      "first_ordinal": 158432,
       "entries": 1774,
       "first_stem": "WORLD NEXUS",
       "last_stem": "YOUTH AMERICA",
       "bytes": 262054,
-      "sha256": "1825f82e121391aabeab5a9e6bb2de354b337a694b89295f3f2734ed512a0cf1"
+      "sha256": "eeef1bd4621d225dfcee0c4efa70d505705bb5855804e4b75f719481b05f6b9f"
     },
     {
       "path": "data/organization_index/entries-095.json",
-      "first_ordinal": 160205,
+      "first_ordinal": 160206,
       "entries": 845,
       "first_stem": "YOUTH AMERICA GRAND PRIX",
       "last_stem": "“I AM” EHS MANAGEMENT",
       "bytes": 124935,
-      "sha256": "b8d1e1b691d277899793d3a87eb796f5bb20e27d0729e83a0d0dec797d4bc20c"
+      "sha256": "55ed43b133a640b472209a48bcfabd2e2e33c6b4936fea6545e59650060376a5"
     }
   ],
   "id_shards": [
@@ -1070,465 +1070,465 @@
       "bucket": "00",
       "ids": 2395,
       "bytes": 61803,
-      "sha256": "dc412378c5409df4846b49f3ff33b75984b2511fd4ab5d5bc6863f1d09f04596"
+      "sha256": "2f72861fc4e2fae2debc253f7b541c5e901806876bc2e983827c616bc9462919"
     },
     {
       "path": "data/organization_index/ids-01.json",
       "bucket": "01",
       "ids": 2385,
       "bytes": 61041,
-      "sha256": "a4150130d307ee8feb534a9b4e236f14d92ba7599b85b5ee467dd4e7c0e8177d"
+      "sha256": "583c8effb4a27678e95cb3a39677ae47ebfbe534968871852e38b10e2ad26579"
     },
     {
       "path": "data/organization_index/ids-02.json",
       "bucket": "02",
       "ids": 2388,
       "bytes": 61320,
-      "sha256": "1f6678668bffc6438aaefd9431aa58d44bfba9b22f54b304f495d8f46eb0b3be"
+      "sha256": "7b6c0dd9c705bb5987c67bf5d625fd9c274f1a7cedce85eb0b61aba9653b0658"
     },
     {
       "path": "data/organization_index/ids-03.json",
       "bucket": "03",
       "ids": 2397,
       "bytes": 61489,
-      "sha256": "bd4cd2faf9f0c1fc4a8ad87d4785996af48b04771b11a6931eac37ab1e48225c"
+      "sha256": "fc5a0e439eb540c982164273a9a300f0abc5df9fee57ae0584841c65492a880f"
     },
     {
       "path": "data/organization_index/ids-04.json",
       "bucket": "04",
       "ids": 2456,
       "bytes": 63240,
-      "sha256": "f5b6944f83d246a84218051bf4d7c8ccf65fb6a91261e999021fbcd20651c642"
+      "sha256": "b71c5c254f009815724c222b2815d61be06e6b9bc931d176beb47f8f97dffd2b"
     },
     {
       "path": "data/organization_index/ids-05.json",
       "bucket": "05",
       "ids": 2373,
       "bytes": 61180,
-      "sha256": "42a76b77ffd9fabeafb6fcca31eb39b87f3b62d19c1e2506f7a91da089f97835"
+      "sha256": "22c118bbe03cc09350053dbaf0dc776ecde09a63d251925dbeca89d4d8862073"
     },
     {
       "path": "data/organization_index/ids-06.json",
       "bucket": "06",
       "ids": 2405,
       "bytes": 61646,
-      "sha256": "9c5617d352ef95d429bbca22552ef49dcdf9f530d97a1e8e3800c3d18ee8265f"
+      "sha256": "37b408440dcbeb42fd8b42d72e4ff03dbc61eff27b4fa9bc0e857692f722251c"
     },
     {
       "path": "data/organization_index/ids-07.json",
       "bucket": "07",
       "ids": 2429,
       "bytes": 62288,
-      "sha256": "2ac7c6905c2c1941f676a69cb829f681dfe54b49fedd15f0c65b3e29ae118dca"
+      "sha256": "8f126705776e84cd7ccc109813f49470b05cd237a13bc7e65d8075edc41de399"
     },
     {
       "path": "data/organization_index/ids-08.json",
       "bucket": "08",
       "ids": 2388,
       "bytes": 61267,
-      "sha256": "89bb2cf06a10b003a76586cd76ce32885dbe316fc9d73178c90c553161525bac"
+      "sha256": "337b9bfe6186582331d2e6daa405e6d985b2d4b5b9b4bd9612b81a269ca3d1e1"
     },
     {
       "path": "data/organization_index/ids-09.json",
       "bucket": "09",
       "ids": 2436,
       "bytes": 62586,
-      "sha256": "61ff3b3522b6454e8da1919245a122a1aa74c4b21812066d42f2a012d8ef9ed4"
+      "sha256": "bd96762f95007efeaee4551ee70aeebf3d010707379e7b3218de52e3014c2129"
     },
     {
       "path": "data/organization_index/ids-0a.json",
       "bucket": "0a",
       "ids": 2426,
       "bytes": 62246,
-      "sha256": "4b754001c50dc4eb82c14316138d539e4eb9bb6536b720ba01ee0c280e7eebed"
+      "sha256": "311d79dbb04e6ce5d37b170bc4316bd58a361b0d4a330288d93d88060b056050"
     },
     {
       "path": "data/organization_index/ids-0b.json",
       "bucket": "0b",
       "ids": 2419,
       "bytes": 61998,
-      "sha256": "5f787bd28eac98900b942e6db72fdb31fb47a7f984d9a3bf870902ffcdf4dae0"
+      "sha256": "d7af76a9e82b2cbeddd4bc7b1c1b0a5b2c226742cb075a03c1386f27a24ba012"
     },
     {
       "path": "data/organization_index/ids-0c.json",
       "bucket": "0c",
       "ids": 2419,
       "bytes": 62004,
-      "sha256": "334298bb2f496890c6ee22fc7e0257498570304455f39a9ff0d227b0b48d2a49"
+      "sha256": "085503baa5bde1d077caa02f2268ae62d24244240de93d9f118957f510b9e07b"
     },
     {
       "path": "data/organization_index/ids-0d.json",
       "bucket": "0d",
       "ids": 2436,
       "bytes": 62418,
-      "sha256": "7f6680321accc1f868ece02ea4c60dc5dcfff901bef1fc598efae7a8e4e36f36"
+      "sha256": "432bf0bec7892511b2d8fcf073298e0e3686a16a3a288453f79022e541ed2800"
     },
     {
       "path": "data/organization_index/ids-0e.json",
       "bucket": "0e",
       "ids": 2349,
       "bytes": 60257,
-      "sha256": "5b3f63a08426c59e29976e376dbd83067b8aac82439229ec8eeffd8d2ff6656c"
+      "sha256": "ff38e547bdb00eeff2d13545d2512de6772274a0f36442adbd5e990ca99e9f26"
     },
     {
       "path": "data/organization_index/ids-0f.json",
       "bucket": "0f",
       "ids": 2425,
       "bytes": 62288,
-      "sha256": "be6747435b146042c4780b513e9dc1d73abb517462dd4f77656a1b5929c98a35"
+      "sha256": "297ef2b892e7b4d8810b922dc5a87632055dafdca248783c5efc8cd295299080"
     },
     {
       "path": "data/organization_index/ids-10.json",
       "bucket": "10",
       "ids": 2491,
       "bytes": 64102,
-      "sha256": "47a36dc100096a5f627af998b5549c3e1d57e3c81539da15517d7a20a3aeb104"
+      "sha256": "798281ca8940b320728907ab2609548581540027cb2d5619c2892af1df0d2c38"
     },
     {
       "path": "data/organization_index/ids-11.json",
       "bucket": "11",
       "ids": 2443,
       "bytes": 62672,
-      "sha256": "37c3b81514eef917074f3d0a3fd6476ad2a5e69f30f96c35a43873094d7f64ca"
+      "sha256": "dba149ee4ef3bc0c8a761c63b5e99e36418fdedc3d6c9b0f0298cdf75eed7ad4"
     },
     {
       "path": "data/organization_index/ids-12.json",
       "bucket": "12",
       "ids": 2457,
       "bytes": 63126,
-      "sha256": "7b2bdbbfc7af1df621372108ef849643d65011b70565fa0998783f71251f7498"
+      "sha256": "c690f8ae6daf474b2dbf4126595de661f88ea2473ebf0e53a505350560ff6f09"
     },
     {
       "path": "data/organization_index/ids-13.json",
       "bucket": "13",
       "ids": 2332,
       "bytes": 60069,
-      "sha256": "ab089bdc07cab28110266de72ac7ad4af5237458eb697cdced7ca2fc6e2a7cf9"
+      "sha256": "3e2c4cfea9b446e4e6af0ef04596be2ffc3500d2144da8119037eedcd626ddc3"
     },
     {
       "path": "data/organization_index/ids-14.json",
       "bucket": "14",
       "ids": 2494,
       "bytes": 64201,
-      "sha256": "4d1467c58a553a6bdaae5112c71bc89f9a623cd8f4f845c23921df74bd0c9052"
+      "sha256": "c1a73b915cfc8a0e544534cee738b738505e015f925c134fe75eeadcc71ce1b3"
     },
     {
       "path": "data/organization_index/ids-15.json",
       "bucket": "15",
       "ids": 2456,
       "bytes": 62911,
-      "sha256": "91230dcbc93c8b0be26ae8487aa72ba19436d44bcfb4d0af3eaf2479070f8f30"
+      "sha256": "8e3df11de51152d962e09013ff77ed139b0f39716494c7377d40cb9eae175658"
     },
     {
       "path": "data/organization_index/ids-16.json",
       "bucket": "16",
       "ids": 2445,
       "bytes": 62708,
-      "sha256": "b7e637a8f3247a3c212ab5dd51c9e36d9de621414cc399eed4170fb465eed5b5"
+      "sha256": "d0807954128b87ed627138dfed5bfcd6726fce9de1227775238fec7e32eae760"
     },
     {
       "path": "data/organization_index/ids-17.json",
       "bucket": "17",
       "ids": 2374,
       "bytes": 60904,
-      "sha256": "5748804606ffec2dd78415de34ac11e3e414e90d8ee26e4cbd1de33e07b449a7"
+      "sha256": "ecf903010e4df6fdb99c7de9e18207325ee5e94e074fa2012e43ae70641b5db9"
     },
     {
       "path": "data/organization_index/ids-18.json",
       "bucket": "18",
       "ids": 2495,
       "bytes": 63864,
-      "sha256": "c061e7ade106dc4f25cb1491007abf5abddfe58de2307007e9804c18789b919a"
+      "sha256": "9d7cfe0005e2d36d8fed7db1ba4f33479c1a87fd61c922ee8acc07b0d4382817"
     },
     {
       "path": "data/organization_index/ids-19.json",
       "bucket": "19",
       "ids": 2500,
       "bytes": 64081,
-      "sha256": "69353196f35a0517c8c0d8981e7e7b208a137bb98b52fc3943f05fed99ca8eb8"
+      "sha256": "dbd9a8ccaeb7d8c6701052dea7147700a8bb4f881d7328565ce939315538424a"
     },
     {
       "path": "data/organization_index/ids-1a.json",
       "bucket": "1a",
       "ids": 2424,
       "bytes": 62205,
-      "sha256": "08f43882e6612d9c86329ae2559550842f5a1e74e20f8ba15952dbaed74aeb7a"
+      "sha256": "f61f2832974f2040320b599818c6f5a051c56824637989d73b93e43bde26012b"
     },
     {
       "path": "data/organization_index/ids-1b.json",
       "bucket": "1b",
       "ids": 2416,
       "bytes": 61854,
-      "sha256": "865000ac7b29e6d5debb15525aa58aca1750f1d846d5c35a3f23b74bfff23113"
+      "sha256": "a07518dc6c14661e66c825e15884082ce2cefd2a50a99808100eacb74e3e64e7"
     },
     {
       "path": "data/organization_index/ids-1c.json",
       "bucket": "1c",
       "ids": 2455,
       "bytes": 63099,
-      "sha256": "cf561ebdaad23c5768d03d9d97ea4731abaaf34961964dc0c2993566aea62aac"
+      "sha256": "f2b1c8275f95eda66f51097282da4e29169507e112ebbd5a64b294d8be24602a"
     },
     {
       "path": "data/organization_index/ids-1d.json",
       "bucket": "1d",
       "ids": 2393,
       "bytes": 61527,
-      "sha256": "361d38cf599e45bf7bf6a90f20cd72aa30cd75fce15d68370d5e17809b491c48"
+      "sha256": "86064e4396ac59ada011f7bae3bca4f99a41bed76e769ecbde2a66043140af60"
     },
     {
       "path": "data/organization_index/ids-1e.json",
       "bucket": "1e",
       "ids": 2474,
       "bytes": 63583,
-      "sha256": "00cecc50d4ae44294b0fbab14da8dc3098abc72c7f36160031d783561fd6b847"
+      "sha256": "abae5cd11d8ed82fdfa76ddba8e6ccc21ca7b7eeec5ecf7b1e3c779b23bccbf4"
     },
     {
       "path": "data/organization_index/ids-1f.json",
       "bucket": "1f",
       "ids": 2460,
       "bytes": 63450,
-      "sha256": "1e8cd241bedf213c925620d2f04ce13012ba759d6e605b6f744259990a4ca41c"
+      "sha256": "c99527054e30facfea14b801af2504cd2659208eaaf9d0595bf1cf84325c414b"
     },
     {
       "path": "data/organization_index/ids-20.json",
       "bucket": "20",
       "ids": 2408,
       "bytes": 61885,
-      "sha256": "52ce690d093ecb14d5a9042f585b2786f6a64b2d1745cd29cb961d21591bec2e"
+      "sha256": "e259bd222f35331b61fdad9b5062fa37b2182a6994d5a77aeacc2f71879878ee"
     },
     {
       "path": "data/organization_index/ids-21.json",
       "bucket": "21",
       "ids": 2391,
       "bytes": 61351,
-      "sha256": "7bb4790c19ce6156e3e873f16e659e3efce687b1537059db9da7fa75bb052fa3"
+      "sha256": "d39a7eac35b26d65e6c9f75523029c1354e4d123f5eaa057ca0935cadd3e6f27"
     },
     {
       "path": "data/organization_index/ids-22.json",
       "bucket": "22",
       "ids": 2374,
       "bytes": 60974,
-      "sha256": "7fe058fd61a594ede9c4a2c4a6d41a16c74eeb1a1bc1aacf6d045e5d72dbbe7b"
+      "sha256": "7c4f520ae5f8dbff318b63e557e2ac46380dc88c82ee39c7f2c29b62c017c738"
     },
     {
       "path": "data/organization_index/ids-23.json",
       "bucket": "23",
       "ids": 2439,
       "bytes": 62365,
-      "sha256": "c387276ea181e6776e13525f024fdf3c01d9fff21ff3579ba280ac7fbea6243e"
+      "sha256": "7988e8473217ab4f5b5b71c9a985fd2f65bec4e8d8eb357e0e65f1e11e29ea34"
     },
     {
       "path": "data/organization_index/ids-24.json",
       "bucket": "24",
       "ids": 2457,
       "bytes": 62907,
-      "sha256": "8591e572e7284c61df9b6563893f2668bd7ccf4000f12d6405c7fa4e6350f873"
+      "sha256": "f601e9ceb4a082d65b9153faa1c60c2df15f3451e9b1028ba727cf117bcb46a6"
     },
     {
       "path": "data/organization_index/ids-25.json",
       "bucket": "25",
       "ids": 2384,
       "bytes": 61203,
-      "sha256": "111e8969598b1da5cc6150abc4a49ac01c5b95f1e1342b2e8362caa83f49089d"
+      "sha256": "36da93dbce842b6586c45f9928ac9cd93a71b95214fe7b45ecda9bf7e43a4880"
     },
     {
       "path": "data/organization_index/ids-26.json",
       "bucket": "26",
       "ids": 2468,
       "bytes": 63549,
-      "sha256": "eba90c20dad1d304009fa489aec7d45fb2f339eba141441548902a445673af08"
+      "sha256": "7f9c5740e845378a4879a4ff846f4d84c60294af10a46822902dc60bb93b9155"
     },
     {
       "path": "data/organization_index/ids-27.json",
       "bucket": "27",
       "ids": 2547,
       "bytes": 65468,
-      "sha256": "8dd290a1a64b7db6bc19875c3dd7420290f883fe1146f42a22df590ea30e0798"
+      "sha256": "07075d04e95e09004dbc29a8e3b0319d7df3c575c4ab1889e8475e5d33d2cdd1"
     },
     {
       "path": "data/organization_index/ids-28.json",
       "bucket": "28",
       "ids": 2424,
       "bytes": 62018,
-      "sha256": "a823be607b7d7f387622572d7db6ec507b1f202215b61e7d1e80b8f42fae225f"
+      "sha256": "b1d8a216e451dda526a303911113afa1c5ba00e40785f31dafea6cd3ead2372b"
     },
     {
       "path": "data/organization_index/ids-29.json",
       "bucket": "29",
       "ids": 2404,
       "bytes": 61816,
-      "sha256": "d1ec8c3860dc617750107c9034d7178cbf44337712d3684f969141521f2884cb"
+      "sha256": "472ef11a7f9e69eb025d13e44efba304b7732d39374b7a5bce317f3dab837a3a"
     },
     {
       "path": "data/organization_index/ids-2a.json",
       "bucket": "2a",
       "ids": 2391,
       "bytes": 61283,
-      "sha256": "d68b5ee4ef28da936f041a52008487f3ef95c187fb82b949fc75420592f86977"
+      "sha256": "4126da81224ddb8d0413dbddf262c636445c78f3ad380458395cb04c3edf0ea0"
     },
     {
       "path": "data/organization_index/ids-2b.json",
       "bucket": "2b",
       "ids": 2380,
       "bytes": 60986,
-      "sha256": "4ec73bc49ddf65ee7780345093ba19ad123dd2f76f135f6493e111cffd6f275a"
+      "sha256": "150d90ac9f8ae44416eec807e3f667b77d6148dbe5ccd6cc44b6105792623356"
     },
     {
       "path": "data/organization_index/ids-2c.json",
       "bucket": "2c",
       "ids": 2461,
       "bytes": 63095,
-      "sha256": "ecdf54319097ac453c8c0dec2f5bd61727a66b954f850e18c9d0353c800233ac"
+      "sha256": "4aa41086ed6679b08b789a3705464798e00100bf14de23594ad73275fe224619"
     },
     {
       "path": "data/organization_index/ids-2d.json",
       "bucket": "2d",
       "ids": 2466,
       "bytes": 63095,
-      "sha256": "d0a744272482265bb24bf6d4cb4d393593d05e7f438996450b0674d641e380b6"
+      "sha256": "56c5b496c837f4ad9e7f594e87f95a51f709bfac14e185d5ea63f66ca538282b"
     },
     {
       "path": "data/organization_index/ids-2e.json",
       "bucket": "2e",
       "ids": 2430,
       "bytes": 62371,
-      "sha256": "d1380623151be8c55b7a6165af224a1f31c48fe48354e007f4559a4befd9c9ce"
+      "sha256": "c5ea6f19fe24e919a59edda85fb701479dae99627a7ae74f75d5092c73308c58"
     },
     {
       "path": "data/organization_index/ids-2f.json",
       "bucket": "2f",
       "ids": 2356,
       "bytes": 60402,
-      "sha256": "be83d7e519fb0c7254222183d4eab3247c6ef025e24c6afa77a361813f9e13f5"
+      "sha256": "4b93f3547b3f60b4c6f0086f11c0bdf971c5f5d2d04d38ee4bf5aa2007a3ca4b"
     },
     {
       "path": "data/organization_index/ids-30.json",
       "bucket": "30",
       "ids": 2510,
       "bytes": 64650,
-      "sha256": "55cf23bcd5aeb0720ac9758e5f6b8605ab0e9b7e5df21048b79e1af5b6ebdd0c"
+      "sha256": "27639875254128e6acc3e4029957ece3a1e8c81ae8b93d0b5036d7704ebf5220"
     },
     {
       "path": "data/organization_index/ids-31.json",
       "bucket": "31",
       "ids": 2414,
       "bytes": 62141,
-      "sha256": "dfa5bb43c4723c6bd4304a912a094f356d1628c5edfc3e78ba9abd8b9567e83e"
+      "sha256": "63e0ff2b6bf05ace19803b046bf3ecc71f42c099114b73e413e339d0831cb948"
     },
     {
       "path": "data/organization_index/ids-32.json",
       "bucket": "32",
       "ids": 2432,
       "bytes": 62231,
-      "sha256": "e5db989a69057926e453c25e9fa6895e483c15f072c86eb451ac8c283d10e3cd"
+      "sha256": "e0d1f7638170ade0835f2f868b3c00182aec615877291f62df3e029568d2ae07"
     },
     {
       "path": "data/organization_index/ids-33.json",
       "bucket": "33",
       "ids": 2394,
       "bytes": 61280,
-      "sha256": "c1e745f823cd2fd47093485a1857b937548e34347b46dadeee7cecb9fb60d6a1"
+      "sha256": "8f23fd2c44e8953284d7e054a4f6d92758243af510f6c68f7c13d5fbfc19aeb9"
     },
     {
       "path": "data/organization_index/ids-34.json",
       "bucket": "34",
       "ids": 2351,
       "bytes": 60462,
-      "sha256": "5ab4e36a6cd4204a651e96968e214be08972abfb403146821b10a445d13e2dbf"
+      "sha256": "339ba73dd29e7585266ef76cd1a9345c14bb3d9c6439e950324b76e391e0d7db"
     },
     {
       "path": "data/organization_index/ids-35.json",
       "bucket": "35",
       "ids": 2373,
       "bytes": 61197,
-      "sha256": "60636d4d086cd9b623dde50d895e72a86b00ca7f66d6e3507b9e4d104180c8e8"
+      "sha256": "28cf6a44016efc1c0245fb245c9ee82366da4847ae58c9e84ffb092b3294c308"
     },
     {
       "path": "data/organization_index/ids-36.json",
       "bucket": "36",
       "ids": 2491,
       "bytes": 63997,
-      "sha256": "129dc9cff6d1da432014c62036e315f5d660bcd7b93d2986158631098b703026"
+      "sha256": "45cf0310d7db9d6ac2a2f3d6dc666167beabcf869e30ff281b8577a8b6b221a6"
     },
     {
       "path": "data/organization_index/ids-37.json",
       "bucket": "37",
       "ids": 2448,
       "bytes": 62957,
-      "sha256": "b197471ff0b707c944a28fb2600bcb1c4c5fbbde6e80828e524ea6ff6cc271f0"
+      "sha256": "ce50d2a2bfeb3e67037d6c40c3d880a4354894190f3c3f7c9dae0e6dce9e8bc4"
     },
     {
       "path": "data/organization_index/ids-38.json",
       "bucket": "38",
       "ids": 2440,
       "bytes": 62503,
-      "sha256": "28c3cb510bb6a24b32ee6f6c4300cfe8903742cac5439fdb06c4b371aee42354"
+      "sha256": "a22ebba101472a7cd55db2e65b612a4760e3e21b52732086600e09913ce9680a"
     },
     {
       "path": "data/organization_index/ids-39.json",
       "bucket": "39",
       "ids": 2369,
       "bytes": 60838,
-      "sha256": "77ab593493fa8fc38c9d04e15f13192fccc72334064ced81f02d932aaa1c9d31"
+      "sha256": "406cc3b0bd13897f6b5df1ae1cc866eb7f01428a2d396b216f2a84a704ae73f5"
     },
     {
       "path": "data/organization_index/ids-3a.json",
       "bucket": "3a",
       "ids": 2345,
       "bytes": 60312,
-      "sha256": "1f3c75bea17721fe2ba1f4aa66163f66bb58f80689401240f0e3c54ba7d639ab"
+      "sha256": "5874f81bf0081e805596ab2045e3223f23e4e82b1b90f906353ae52a048c2de3"
     },
     {
       "path": "data/organization_index/ids-3b.json",
       "bucket": "3b",
       "ids": 2396,
       "bytes": 61595,
-      "sha256": "d2ab54db09adfb6e7e6d77b483e856b62bf0b0eae820e069c74b290750ec9495"
+      "sha256": "bbf5bda856fa888f95ffa7ed2054c2a4afff5601478953ca5d18a177e7ab0813"
     },
     {
       "path": "data/organization_index/ids-3c.json",
       "bucket": "3c",
       "ids": 2380,
       "bytes": 61168,
-      "sha256": "65380decf8836e8aa0810f2ae849877d255ce778ed0dcf2007d0defcd9a4bf10"
+      "sha256": "c4ea8abc16d719100cd46fe66cee198c266cf1b9633a25bc002cb48efac840c0"
     },
     {
       "path": "data/organization_index/ids-3d.json",
       "bucket": "3d",
       "ids": 2345,
       "bytes": 60226,
-      "sha256": "25b72c9e6e5d5feb656358433fa67a3d7587de81e4be1ffa8cf1acd14fbb3462"
+      "sha256": "638d5021fb4893e566ee8f154623f85c366f1a1b2e8089318209d9e19302e728"
     },
     {
       "path": "data/organization_index/ids-3e.json",
       "bucket": "3e",
       "ids": 2423,
       "bytes": 62008,
-      "sha256": "f44872f841ee6ebc62649132ccc9c95585c9a376e0cb0bc000cd8ef64ad1c6fc"
+      "sha256": "9547d4e9e453b7321ff673aa560778e6b74be542ef7a92c8c9a84cfd0d15cd02"
     },
     {
       "path": "data/organization_index/ids-3f.json",
       "bucket": "3f",
       "ids": 2372,
       "bytes": 60756,
-      "sha256": "0b42883369d2d2c7855fc965c7bacfaa5391f1fa7b91e4ee47cb17711cea0234"
+      "sha256": "40865175796d4273d7d388701283e503d394415fc1de81346a49f2daefbdab80"
     }
   ],
   "composition": {
     "by_source_count": {
-      "1": 148272,
-      "2": 6226,
-      "3+": 6552
+      "1": 148269,
+      "2": 6229,
+      "3+": 6553
     },
     "by_source_combination": {
       "irs_eo_bmf_ny": 109469,
       "nys_dol_contractor_registry": 13964,
       "sbs_certified_businesses": 9232,
-      "ocp_recent_contract_awards": 8933,
-      "doing_business_entities": 5221,
-      "checkbook_registered_contracts+checkbook_prime_vendor_contracts": 1227,
+      "ocp_recent_contract_awards": 8931,
+      "doing_business_entities": 5220,
+      "checkbook_registered_contracts+checkbook_prime_vendor_contracts": 1228,
       "sbs_certified_businesses+nys_dol_contractor_registry": 1131,
-      "checkbook_registered_contracts": 1106,
+      "checkbook_registered_contracts": 1105,
       "checkbook_registered_contracts+checkbook_prime_vendor_contracts+doing_business_entities": 571,
       "checkbook_registered_contracts+irs_eo_bmf_ny": 554,
       "nys_dol_contractor_registry+nyc_sca_prequalified_firms": 476,
@@ -1538,15 +1538,15 @@
       "ocp_recent_contract_awards+checkbook_registered_contracts+passport_contracts+checkbook_prime_vendor_contracts+doing_business_entities": 383,
       "ocp_recent_contract_awards+passport_contracts": 379,
       "nyc_sca_prequalified_firms": 346,
-      "ocp_recent_contract_awards+checkbook_registered_contracts+passport_contracts+checkbook_prime_vendor_contracts": 318,
+      "ocp_recent_contract_awards+checkbook_registered_contracts+passport_contracts+checkbook_prime_vendor_contracts": 319,
       "ocp_recent_contract_awards+checkbook_registered_contracts+passport_contracts+checkbook_prime_vendor_contracts+doing_business_entities+irs_eo_bmf_ny": 314,
       "checkbook_registered_contracts+doing_business_entities": 279,
-      "ocp_recent_contract_awards+checkbook_registered_contracts+passport_contracts": 257,
+      "ocp_recent_contract_awards+checkbook_registered_contracts+passport_contracts": 256,
       "ocp_recent_contract_awards+checkbook_registered_contracts+passport_contracts+doing_business_entities": 229,
       "doing_business_entities+sbs_certified_businesses": 224,
-      "checkbook_registered_contracts+checkbook_prime_vendor_contracts+sbs_certified_businesses": 219,
+      "checkbook_registered_contracts+checkbook_prime_vendor_contracts+sbs_certified_businesses": 220,
       "sbs_certified_businesses+nyc_sca_prequalified_firms": 210,
-      "ocp_recent_contract_awards+passport_contracts+doing_business_entities": 203,
+      "ocp_recent_contract_awards+passport_contracts+doing_business_entities": 202,
       "ocp_recent_contract_awards+irs_eo_bmf_ny": 193,
       "checkbook_registered_contracts+doing_business_entities+irs_eo_bmf_ny": 188,
       "ocp_recent_contract_awards+checkbook_registered_contracts+passport_contracts+checkbook_prime_vendor_contracts+doing_business_entities+sbs_certified_businesses": 182,
@@ -1555,7 +1555,7 @@
       "checkbook_registered_contracts+checkbook_prime_vendor_contracts+irs_eo_bmf_ny": 167,
       "checkbook_registered_contracts+checkbook_prime_vendor_contracts+doing_business_entities+sbs_certified_businesses": 165,
       "checkbook_registered_contracts+checkbook_prime_vendor_contracts+doing_business_entities+irs_eo_bmf_ny": 159,
-      "checkbook_registered_contracts+sbs_certified_businesses": 147,
+      "checkbook_registered_contracts+sbs_certified_businesses": 146,
       "ocp_recent_contract_awards+checkbook_registered_contracts+passport_contracts+doing_business_entities+irs_eo_bmf_ny": 140,
       "ocp_recent_contract_awards+checkbook_registered_contracts+checkbook_prime_vendor_contracts": 105,
       "ocp_recent_contract_awards+checkbook_registered_contracts+passport_contracts+doing_business_entities+sbs_certified_businesses": 103,
@@ -1669,12 +1669,15 @@
       "ocp_recent_contract_awards+passport_contracts+sbs_certified_businesses+nyc_sca_prequalified_firms": 3,
       "checkbook_registered_contracts+nyc_sca_prequalified_firms": 2,
       "checkbook_registered_contracts+passport_contracts+checkbook_prime_vendor_contracts": 2,
+      "ocp_recent_contract_awards+checkbook_prime_vendor_contracts": 2,
       "ocp_recent_contract_awards+checkbook_registered_contracts+checkbook_prime_vendor_contracts+doing_business_entities+sbs_certified_businesses+nys_dol_contractor_registry": 2,
       "ocp_recent_contract_awards+checkbook_registered_contracts+doing_business_entities+nyc_sca_prequalified_firms": 2,
       "ocp_recent_contract_awards+checkbook_registered_contracts+nys_dol_contractor_registry+nyc_sca_prequalified_firms": 2,
       "ocp_recent_contract_awards+checkbook_registered_contracts+passport_contracts+sbs_certified_businesses+nyc_sca_prequalified_firms": 2,
       "ocp_recent_contract_awards+passport_contracts+nyc_sca_prequalified_firms": 2,
       "sbs_certified_businesses+irs_eo_bmf_ny": 2,
+      "checkbook_prime_vendor_contracts": 1,
+      "checkbook_prime_vendor_contracts+doing_business_entities": 1,
       "checkbook_registered_contracts+checkbook_prime_vendor_contracts+doing_business_entities+irs_eo_bmf_ny+nyc_sca_prequalified_firms": 1,
       "checkbook_registered_contracts+checkbook_prime_vendor_contracts+doing_business_entities+irs_eo_bmf_ny+nys_dol_contractor_registry": 1,
       "checkbook_registered_contracts+checkbook_prime_vendor_contracts+irs_eo_bmf_ny+nys_dol_contractor_registry": 1,
@@ -1692,6 +1695,7 @@
       "ocp_recent_contract_awards+checkbook_registered_contracts+passport_contracts+checkbook_prime_vendor_contracts+nyc_sca_prequalified_firms": 1,
       "ocp_recent_contract_awards+checkbook_registered_contracts+sbs_certified_businesses+nyc_sca_prequalified_firms": 1,
       "ocp_recent_contract_awards+doing_business_entities+irs_eo_bmf_ny+nys_dol_contractor_registry": 1,
+      "ocp_recent_contract_awards+passport_contracts+checkbook_prime_vendor_contracts+doing_business_entities": 1,
       "ocp_recent_contract_awards+passport_contracts+doing_business_entities+sbs_certified_businesses+irs_eo_bmf_ny": 1,
       "passport_contracts": 1
     }

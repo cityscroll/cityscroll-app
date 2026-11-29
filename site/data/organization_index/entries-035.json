@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":35,"first_ordinal":58862,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"eed0a3d40b07d553","shard":35,"first_ordinal":58862,"entries":[
 {"s":"GENSLER ARCHITECTURE DESIGN PLANNING P C","n":[["GENSLER ARCHITECTURE, DESIGN & PLANNING, P.C.",1]],"x":{"dol":{"r":1,"i":["25-67GCO-CR"],"z":["10019"]}}},
 {"s":"GENSON OVERHEAD DOOR","n":[["Genson Overhead Door, Inc.",1]],"d":[["Genson Overhead Door",1],["Genson Overhead Door, Inc.",1]],"x":{"dol":{"r":3,"v":["dba","name"],"i":["24-639XF-CR","25-65K56-CR"],"z":["06840","13092"]}}},
 {"s":"GENSON OVERHEAD DOOR ACQUISITON","n":[["Genson Overhead Door Acquisiton, LLC",1]],"x":{"dol":{"r":1,"i":["25-65K56-CR"],"z":["06840"]}}},

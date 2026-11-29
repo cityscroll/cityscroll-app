@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":79,"first_ordinal":133481,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"eed0a3d40b07d553","shard":79,"first_ordinal":133481,"entries":[
 {"s":"SPARKS CLEANING SERVICES","n":[["Sparks Cleaning Services LLC",1]],"x":{"dol":{"r":1,"i":["26-66E9R-CR"],"z":["11563"]}}},
 {"s":"SPARKS ELECTRONICS","n":[["Sparks Electronics, Inc.",1]],"x":{"sbs":{"r":1,"i":["330844"],"z":["11210"],"p":["MBE"]}}},
 {"s":"SPARKS IN SECONDS","n":[["SPARKS IN SECONDS INC",1]],"x":{"irs":{"r":1,"i":["845151021"],"z":["10977"]}}},

@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":54,"first_ordinal":91221,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"eed0a3d40b07d553","shard":54,"first_ordinal":91221,"entries":[
 {"s":"MARALEX ELECTRIC","n":[["Maralex Electric Corp",1],["Maralex Electric Corp.",1]],"x":{"dol":{"r":1,"i":["24-637B5-CR"],"z":["10017"]},"sca":{"r":1,"i":["MARALEX ELECTRIC CORP"],"z":["10017"]}}},
 {"s":"MARAMONT","n":[["Maramont Corporation",2]],"x":{"ocp":{"r":2,"a":10818355.75,"l":"2003-09-12","i":["20030908011","20030908012"]}}},
 {"s":"MARAN RABBI JOSEF KARO CENTER","n":[["MARAN RABBI JOSEF KARO CENTER INCORPORATED",1]],"x":{"irs":{"r":1,"i":["112675678"],"z":["11223"]}}},

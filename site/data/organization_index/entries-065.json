@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":65,"first_ordinal":109729,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"eed0a3d40b07d553","shard":65,"first_ordinal":109729,"entries":[
 {"s":"ORISKANY PUBLIC LIBRARY","n":[["ORISKANY PUBLIC LIBRARY",1]],"x":{"irs":{"r":1,"i":["161377985"],"z":["13424"]}}},
 {"s":"ORISSA MISSION PROJECT","n":[["ORISSA MISSION PROJECT INC",1]],"x":{"irs":{"r":1,"i":["271516450"],"z":["13760"]}}},
 {"s":"ORIT FOUNDATION FOR JEWISH EDUCATION","n":[["ORIT FOUNDATION FOR JEWISH EDUCATION INC",1]],"x":{"irs":{"r":1,"i":["393345190"],"z":["10003"]}}},

@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":23,"first_ordinal":38527,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"eed0a3d40b07d553","shard":23,"first_ordinal":38527,"entries":[
 {"s":"CREATE WEALTH ENTERPRISE","n":[["CREATE WEALTH ENTERPRISE LLC",6]],"x":{"cbr":{"r":4,"a":100000,"l":"2026-11-03","i":["CT104020273040387","CT104020263116552","CT104020263029644","CT104020253101394"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-11-03","i":["CT104020273040387","CT104020263116552"],"m":["Non-M/WBE"]}}},
 {"s":"CREATE YOUR OWN WORLD NURSERY AND DAYCARE CENTER","n":[["CREATE YOUR OWN WORLD NURSERY AND DAYCARE CENTER INC",1]],"x":{"irs":{"r":1,"i":["810620878"],"z":["10473"]}}},
 {"s":"CREATED BY CARLA","n":[["Created By Carla LLC",1]],"x":{"sbs":{"r":1,"i":["378481"],"z":["10032"],"p":["MBE","WBE"]}}},

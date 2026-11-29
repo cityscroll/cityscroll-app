@@ -27,7 +27,7 @@
       "vintage_field": "generated_at",
       "vintage_basis": "single",
       "state": "measured",
-      "value": 20766,
+      "value": 20777,
       "reason": null
     },
     {
@@ -192,7 +192,7 @@
       "vintage_field": "retrieved_at",
       "vintage_basis": "single",
       "state": "measured",
-      "value": 85,
+      "value": 84,
       "reason": null
     },
     {
@@ -245,8 +245,8 @@
       "source_system": "checkbook_contracts",
       "source_contract_id": "checkbook-contracts",
       "registered": true,
-      "served_observations": 9669,
-      "declared_input_rows": 9669,
+      "served_observations": 9680,
+      "declared_input_rows": 9680,
       "specimen": {
         "source_observation_ref": "checkbook_contracts:contract:registered:CT100220261406692:NEW YORK STATE ASSOCIATION OF COUNTIES:prime-vendor:2025-12-03",
         "procurement_id": "procurement:contract:CT100220261406692",
@@ -634,13 +634,13 @@
             "unit_id": "properties",
             "route": "/browse/property/",
             "served_records": 133,
-            "evidence_vintage": "2026-11-28T13:31:04.000Z"
+            "evidence_vintage": "2026-11-29T13:45:09.000Z"
           },
           {
             "unit_id": "rules",
             "route": "/browse/rules/",
-            "served_records": 85,
-            "evidence_vintage": "2026-11-28T16:30:26.265Z"
+            "served_records": 84,
+            "evidence_vintage": "2026-11-29T16:04:59.723Z"
           },
           {
             "unit_id": "staffing-notices",
@@ -1074,13 +1074,13 @@
             "unit_id": "meeting-outcomes",
             "route": "/browse/meetings/",
             "served_records": 14,
-            "evidence_vintage": "2026-11-28T12:18:46.270Z"
+            "evidence_vintage": "2026-11-29T10:00:48.164Z"
           },
           {
             "unit_id": "committee-memberships",
             "route": "/browse/people/",
             "served_records": 1193,
-            "evidence_vintage": "2026-11-28T15:50:00.000Z"
+            "evidence_vintage": "2026-11-29T15:53:08.000Z"
           }
         ]
       }

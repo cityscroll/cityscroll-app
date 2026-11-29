@@ -1,4 +1,5 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":10,"first_ordinal":16548,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"eed0a3d40b07d553","shard":10,"first_ordinal":16547,"entries":[
+{"s":"BENTON BAR CEMETERY ASSOCIATION","n":[["BENTON BAR CEMETERY ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["141469019"],"z":["12484"]}}},
 {"s":"BENTON VOLUNTEER FIRE DEPARTMENT","n":[["BENTON VOLUNTEER FIRE DEPARTMENT INC",1]],"x":{"irs":{"r":1,"i":["200410406"],"z":["14527"]}}},
 {"s":"BENZAK FOUNDATION","n":[["BENZAK FOUNDATION",1]],"x":{"irs":{"r":1,"i":["203872608"],"z":["10580"]}}},
 {"s":"BENZAKEN FOUNDATION","n":[["BENZAKEN FOUNDATION",1]],"x":{"irs":{"r":1,"i":["264437333"],"z":["11557"]}}},
@@ -1760,6 +1761,5 @@
 {"s":"BLACK IN JEWELRY COALITION ASSOCIATION","n":[["BLACK IN JEWELRY COALITION ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["852972205"],"z":["10271"]}}},
 {"s":"BLACK INSTITUTE","n":[["BLACK INSTITUTE INC",2]],"x":{"dbe":{"r":1,"i":["BLACK INSTITUTE INC"]},"irs":{"r":1,"i":["271580786"],"z":["11238"]}}},
 {"s":"BLACK INTELLIGENT LADIES ALLIANCE","n":[["BLACK INTELLIGENT LADIES ALLIANCE INC",1]],"x":{"irs":{"r":1,"i":["331922235"],"z":["14215"]}}},
-{"s":"BLACK INTIMACY CONSENT COLLECTIVE","n":[["BLACK INTIMACY CONSENT COLLECTIVE",1]],"x":{"irs":{"r":1,"i":["933995463"],"z":["10039"]}}},
-{"s":"BLACK JADE FOUNDATION","n":[["BLACK JADE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["873124688"],"z":["10023"]}}}
+{"s":"BLACK INTIMACY CONSENT COLLECTIVE","n":[["BLACK INTIMACY CONSENT COLLECTIVE",1]],"x":{"irs":{"r":1,"i":["933995463"],"z":["10039"]}}}
 ]}

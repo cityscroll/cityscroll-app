@@ -53,7 +53,7 @@
   ],
   "evidence_vintage": {
     "oldest": "2026-05-26T00:00:00.000Z",
-    "newest": "2026-11-29T02:23:37.471Z"
+    "newest": "2026-11-29T16:04:59.723Z"
   },
   "domains": [
     {
@@ -69,15 +69,15 @@
           "source_id": null,
           "source_name": null,
           "state": "measured",
-          "value": 20766,
-          "evidence_vintage": "2026-11-29T02:23:37.471Z",
+          "value": 20777,
+          "evidence_vintage": "2026-11-29T15:55:31.054Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single",
           "sources": [
             {
               "source_id": "checkbook-contracts",
               "source_name": "Checkbook NYC registered contracts",
-              "served_records": 9669,
+              "served_records": 9680,
               "state": "measured"
             },
             {
@@ -231,10 +231,10 @@
           "source_name": "NYC Council Legistar API",
           "state": "measured",
           "value": 14,
-          "evidence_vintage": "2026-11-28T12:18:46.270Z",
+          "evidence_vintage": "2026-11-29T10:00:48.164Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single",
-          "records_considered": 308
+          "records_considered": 306
         }
       ]
     },
@@ -280,7 +280,7 @@
           "source_name": "NYC Council Legistar API",
           "state": "measured",
           "value": 1193,
-          "evidence_vintage": "2026-11-28T15:50:00.000Z",
+          "evidence_vintage": "2026-11-29T15:53:08.000Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single"
         },
@@ -348,7 +348,7 @@
           "source_name": "City Record Online",
           "state": "measured",
           "value": 133,
-          "evidence_vintage": "2026-11-28T13:31:04.000Z",
+          "evidence_vintage": "2026-11-29T13:45:09.000Z",
           "vintage_field": "source_generated_at",
           "vintage_basis": "single"
         }
@@ -367,8 +367,8 @@
           "source_id": "city-record",
           "source_name": "City Record Online",
           "state": "measured",
-          "value": 85,
-          "evidence_vintage": "2026-11-28T16:30:26.265Z",
+          "value": 84,
+          "evidence_vintage": "2026-11-29T16:04:59.723Z",
           "vintage_field": "retrieved_at",
           "vintage_basis": "single"
         }

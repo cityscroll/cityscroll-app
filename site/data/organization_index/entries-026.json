@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":26,"first_ordinal":43589,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"eed0a3d40b07d553","shard":26,"first_ordinal":43589,"entries":[
 {"s":"DOSOL FOUNDATION","n":[["DOSOL FOUNDATION USA INC",1]],"x":{"irs":{"r":1,"i":["810770651"],"z":["10964"]}}},
 {"s":"DOSORIS CEMETERY TRUST","n":[["DOSORIS CEMETERY TRUST",1]],"x":{"irs":{"r":1,"i":["132627179"],"z":["10020"]}}},
 {"s":"DOSREIS ENTERPRISES","n":[["DOSREIS ENTERPRISES INC",1]],"x":{"irs":{"r":1,"i":["862085039"],"z":["11226"]}}},

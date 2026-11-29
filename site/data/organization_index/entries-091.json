@@ -1,4 +1,5 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":91,"first_ordinal":153307,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"eed0a3d40b07d553","shard":91,"first_ordinal":153307,"entries":[
+{"s":"VIVEKANANDA RETREAT RIDGELY","n":[["VIVEKANANDA RETREAT RIDGELY",1]],"x":{"irs":{"r":1,"i":["272233047"],"z":["12484"]}}},
 {"s":"VIVEKANANDA STUDY PHILANTHROPIC CENTER","n":[["VIVEKANANDA STUDY & PHILANTHROPIC CENTER OF NEW YORK USA INC",1]],"x":{"irs":{"r":1,"i":["460538547"],"z":["11432"]}}},
 {"s":"VIVEKANANDA VEDANTA VIHAR C O BARRY SCHWARTZBACH","n":[["VIVEKANANDA VEDANTA VIHAR C O BARRY SCHWARTZBACH",1]],"x":{"irs":{"r":1,"i":["141596199"],"z":["12083"]}}},
 {"s":"VIVENTIUM SOFTWARE","n":[["Viventium Software  Inc.",1]],"x":{"dbe":{"r":1,"i":["Viventium Software  Inc."]}}},

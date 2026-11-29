@@ -21,7 +21,7 @@
       ],
       "ended_committee": "3",
       "absent": "7264",
-      "snapshot_day": "2026-11-28"
+      "snapshot_day": "2026-11-29"
     }
   },
   "captures": [
@@ -35,27 +35,27 @@
         "height": 900
       },
       "served_by": "repository static build (_site) via tools/local_site_server.py",
-      "repository_revision": "af2f6c551037615456567c8944c18034b8aa081d",
+      "repository_revision": "3e3dd7669e016467033e138788fcd33272b5a40c",
       "source_blob": {
         "site/committee_coservice.mjs": "d541d353333741cb66773928a4afcb2a73f75e5c",
         "site/app/entities.mjs": "dbd9c1b88529c111caa34d81701b8759708e71c0",
         "site/committee_memberships.mjs": "2f43223dea7415f4fda7bc1d097fd10564807882"
       },
       "data_vintage": {
-        "committee_graph_generated_at": "2026-11-28T15:50:00Z",
-        "committee_graph_as_of": "2026-11-28",
+        "committee_graph_generated_at": "2026-11-29T15:53:08Z",
+        "committee_graph_as_of": "2026-11-29",
         "person_hub_generated_at": "2026-11-28T16:13:29.791Z"
       },
-      "assertion": "The profile names the other member with the committees and dates both were listed on 2026-11-28; a committee whose service ended before 2026-11-28 appears in this member's membership history and never as service together on that day.",
+      "assertion": "The profile names the other member with the committees and dates both were listed on 2026-11-29; a committee whose service ended before 2026-11-29 appears in this member's membership history and never as service together on that day.",
       "assertion_holds": true,
       "observed": {
         "state": "matched",
-        "as_of": "2026-11-28",
+        "as_of": "2026-11-29",
         "colleague_count": 24,
         "represented_officials": 25,
         "heading": "SERVES ALONGSIDE",
-        "summary": "24 other represented officials sat on City Council committees with this member on 2026-11-28.",
-        "basis": "Drawn from the City Council office records published here, dated 2026-11-28. Other members can serve on these committees without a record in this set.",
+        "summary": "24 other represented officials sat on City Council committees with this member on 2026-11-29.",
+        "basis": "Drawn from the City Council office records published here, dated 2026-11-29. Other members can serve on these committees without a record in this set.",
         "rendered_colleagues": 24,
         "colleagues": [
           {
@@ -604,7 +604,7 @@
           "9"
         ],
         "render_scope": "outerHTML of [data-official-coservice]",
-        "render_sha256": "155e16633b1a5b30183a6d8e622e8059b8577354df30352c8db1f45eb9227074",
+        "render_sha256": "d3cf10ef2938a54efd313e97dde39fbaad5ff625313ad4ba9338f9513bd6ff46",
         "positive_example": {
           "official_id": "7824",
           "name": "",
@@ -643,7 +643,7 @@
         "ended_in_membership_history": true,
         "ended_in_co_service": false
       },
-      "render_sha256": "155e16633b1a5b30183a6d8e622e8059b8577354df30352c8db1f45eb9227074",
+      "render_sha256": "d3cf10ef2938a54efd313e97dde39fbaad5ff625313ad4ba9338f9513bd6ff46",
       "render_scope": "outerHTML of [data-official-coservice]",
       "file": null
     },
@@ -657,15 +657,15 @@
         "height": 900
       },
       "served_by": "repository static build (_site) via tools/local_site_server.py",
-      "repository_revision": "af2f6c551037615456567c8944c18034b8aa081d",
+      "repository_revision": "3e3dd7669e016467033e138788fcd33272b5a40c",
       "source_blob": {
         "site/committee_coservice.mjs": "d541d353333741cb66773928a4afcb2a73f75e5c",
         "site/app/entities.mjs": "dbd9c1b88529c111caa34d81701b8759708e71c0",
         "site/committee_memberships.mjs": "2f43223dea7415f4fda7bc1d097fd10564807882"
       },
       "data_vintage": {
-        "committee_graph_generated_at": "2026-11-28T15:50:00Z",
-        "committee_graph_as_of": "2026-11-28",
+        "committee_graph_generated_at": "2026-11-29T15:53:08Z",
+        "committee_graph_as_of": "2026-11-29",
         "person_hub_generated_at": "2026-11-28T16:13:29.791Z"
       },
       "assertion": "Tab reaches the colleague link, Enter opens their profile, the reciprocal section names this member, the shared committee record lists both, and Back returns to the profile the walk started from.",
@@ -685,7 +685,7 @@
         "tab_presses_to_colleague_link": 106,
         "colleague_link_reached_by_keyboard": true,
         "colleague_link_focus_visible": true,
-        "colleague_url": "http://127.0.0.1:60347/officials/7824/",
+        "colleague_url": "http://127.0.0.1:41761/officials/7824/",
         "reciprocal_row": {
           "official_id": "7801",
           "name": "\nChristopher Marte",
@@ -711,7 +711,7 @@
           ],
           "shared_caucuses": 3
         },
-        "committee_url": "http://127.0.0.1:60347/committees/5106/",
+        "committee_url": "http://127.0.0.1:41761/committees/5106/",
         "committee_title": "Committee on Parks and Recreation",
         "committee_member_ids": [
           "5259",
@@ -768,13 +768,13 @@
           "7824",
           "7824"
         ],
-        "committee_render_sha256": "eca70ed8ab9dfee0c0673c70f0076dd1bbe827c02465288b5ace52b5a6a23fda",
-        "back_url": "http://127.0.0.1:60347/officials/7824/",
-        "start_url": "http://127.0.0.1:60347/officials/7801/",
+        "committee_render_sha256": "c2171c5bc29bcc2e38264eba07c452ee526741966f4e3fa8f95792d4755beeac",
+        "back_url": "http://127.0.0.1:41761/officials/7824/",
+        "start_url": "http://127.0.0.1:41761/officials/7801/",
         "render_scope": "outerHTML of [data-official-coservice] after the walk returns",
-        "render_sha256": "155e16633b1a5b30183a6d8e622e8059b8577354df30352c8db1f45eb9227074"
+        "render_sha256": "d3cf10ef2938a54efd313e97dde39fbaad5ff625313ad4ba9338f9513bd6ff46"
       },
-      "render_sha256": "155e16633b1a5b30183a6d8e622e8059b8577354df30352c8db1f45eb9227074",
+      "render_sha256": "d3cf10ef2938a54efd313e97dde39fbaad5ff625313ad4ba9338f9513bd6ff46",
       "render_scope": "outerHTML of [data-official-coservice] after the walk returns",
       "file": null
     },
@@ -788,27 +788,27 @@
         "height": 844
       },
       "served_by": "repository static build (_site) via tools/local_site_server.py",
-      "repository_revision": "af2f6c551037615456567c8944c18034b8aa081d",
+      "repository_revision": "3e3dd7669e016467033e138788fcd33272b5a40c",
       "source_blob": {
         "site/committee_coservice.mjs": "d541d353333741cb66773928a4afcb2a73f75e5c",
         "site/app/entities.mjs": "dbd9c1b88529c111caa34d81701b8759708e71c0",
         "site/committee_memberships.mjs": "2f43223dea7415f4fda7bc1d097fd10564807882"
       },
       "data_vintage": {
-        "committee_graph_generated_at": "2026-11-28T15:50:00Z",
-        "committee_graph_as_of": "2026-11-28",
+        "committee_graph_generated_at": "2026-11-29T15:53:08Z",
+        "committee_graph_as_of": "2026-11-29",
         "person_hub_generated_at": "2026-11-28T16:13:29.791Z"
       },
       "assertion": "At a touch viewport the section renders the same markup as the desktop capture and the document does not scroll sideways.",
       "assertion_holds": true,
       "observed": {
         "state": "matched",
-        "as_of": "2026-11-28",
+        "as_of": "2026-11-29",
         "colleague_count": 24,
         "represented_officials": 25,
         "heading": "SERVES ALONGSIDE",
-        "summary": "24 other represented officials sat on City Council committees with this member on 2026-11-28.",
-        "basis": "Drawn from the City Council office records published here, dated 2026-11-28. Other members can serve on these committees without a record in this set.",
+        "summary": "24 other represented officials sat on City Council committees with this member on 2026-11-29.",
+        "basis": "Drawn from the City Council office records published here, dated 2026-11-29. Other members can serve on these committees without a record in this set.",
         "rendered_colleagues": 24,
         "colleagues": [
           {
@@ -1357,12 +1357,12 @@
           "9"
         ],
         "render_scope": "outerHTML of [data-official-coservice]",
-        "render_sha256": "155e16633b1a5b30183a6d8e622e8059b8577354df30352c8db1f45eb9227074",
+        "render_sha256": "d3cf10ef2938a54efd313e97dde39fbaad5ff625313ad4ba9338f9513bd6ff46",
         "document_scroll_width": 390,
         "document_client_width": 390,
         "horizontal_overflow": false
       },
-      "render_sha256": "155e16633b1a5b30183a6d8e622e8059b8577354df30352c8db1f45eb9227074",
+      "render_sha256": "d3cf10ef2938a54efd313e97dde39fbaad5ff625313ad4ba9338f9513bd6ff46",
       "render_scope": "outerHTML of [data-official-coservice]",
       "file": null
     },
@@ -1376,15 +1376,15 @@
         "height": 900
       },
       "served_by": "repository static build (_site) via tools/local_site_server.py",
-      "repository_revision": "af2f6c551037615456567c8944c18034b8aa081d",
+      "repository_revision": "3e3dd7669e016467033e138788fcd33272b5a40c",
       "source_blob": {
         "site/committee_coservice.mjs": "d541d353333741cb66773928a4afcb2a73f75e5c",
         "site/app/entities.mjs": "dbd9c1b88529c111caa34d81701b8759708e71c0",
         "site/committee_memberships.mjs": "2f43223dea7415f4fda7bc1d097fd10564807882"
       },
       "data_vintage": {
-        "committee_graph_generated_at": "2026-11-28T15:50:00Z",
-        "committee_graph_as_of": "2026-11-28",
+        "committee_graph_generated_at": "2026-11-29T15:53:08Z",
+        "committee_graph_as_of": "2026-11-29",
         "person_hub_generated_at": "2026-11-28T16:13:29.791Z"
       },
       "assertion": "A profile with no supported co-service row renders no section at all rather than an empty one, and the rest of the profile is unaffected.",
