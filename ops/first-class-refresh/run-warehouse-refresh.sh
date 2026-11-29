@@ -98,6 +98,14 @@ node "$SCRIPT_DIR/refresh-warehouse-serve-lookups.mjs"
 # script's own errexit is what lets the commit and pull request below still
 # carry that partial success instead of discarding it — the same defect this
 # script's sibling workflow had for the hosted half of the refresh.
+# Keep the shared host out of swap pressure during heavy rebuilds and full
+# site-node verification (defaulting to bounded test workers and V8 heap
+# unless the operator explicitly overrides them).
+export CITYSCROLL_VERIFY_TEST_CONCURRENCY="${CITYSCROLL_VERIFY_TEST_CONCURRENCY:-2}"
+if [[ "${NODE_OPTIONS:-}" != *"--max-old-space-size"* ]]; then
+  export NODE_OPTIONS="${NODE_OPTIONS:+${NODE_OPTIONS} }--max-old-space-size=${CITYSCROLL_REFRESH_MAX_OLD_SPACE_MB:-1536}"
+fi
+
 set +e
 tools/with_local_a11y_python.sh node "$SCRIPT_DIR/rebuild-committed-read-models.mjs"
 rebuild_status=$?
@@ -126,7 +134,7 @@ fi
 git add -- "${commit_paths[@]}"
 git commit --quiet -m "Refresh warehouse-backed resident datasets"
 echo "force-pushing $DATA_BRANCH (only ever the job's own dated data branch)"
-git push --quiet --force-with-lease origin HEAD
+git -c pack.threads=1 -c pack.windowMemory=128m -c pack.packSizeLimit=256m push --quiet --force-with-lease origin HEAD
 
 # Opens or updates the pull request on this branch, arms it for the merge
 # queue once its checks pass, and closes older open warehouse refresh pull
