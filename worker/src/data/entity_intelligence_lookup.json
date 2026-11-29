@@ -3,14 +3,14 @@
   "phase": "cross-domain-object-links",
   "title": "Entity intelligence — cross-domain object links",
   "version": "cross_domain_object_link_v2",
-  "generated_at": "2026-11-28T16:30:53.567Z",
+  "generated_at": "2026-11-29T05:19:58.737Z",
   "observation_count": 3451,
   "entity_count": 200,
   "multi_domain_count": 30,
   "selection": {
     "strategy": "multi_domain_then_mandate_agency_reserve_then_richness_fill",
     "cap": 200,
-    "candidate_count": 1666,
+    "candidate_count": 1667,
     "reason_counts": {
       "multi_domain": 30,
       "mandate_agency_reserve": 21,
@@ -38256,6 +38256,72 @@
           "note": null,
           "objects": [
             {
+              "subject_ref": "contract:CTA181620278803865",
+              "domain": "money",
+              "object_kind": "contract",
+              "label": "ARON SECURITY INC",
+              "when": "2026-11-29",
+              "amount": null,
+              "public_status": null,
+              "pin": "81627Z0003001",
+              "contract_id": "CTA181620278803865",
+              "document_id": null,
+              "project_id": null,
+              "request_id": null,
+              "event_id": null,
+              "ulurp_numbers": null,
+              "bbls": null,
+              "root_ref": "agency:id:health-and-mental-hygiene",
+              "root_kind": "agency",
+              "href": null,
+              "provenance": {
+                "source_system": "checkbook-contracts",
+                "source_record_id": "checkbook-contracts:pin:81627Z0003001",
+                "source_fields": [
+                  "agency_name"
+                ],
+                "basis": "money_agency_name",
+                "observed_at": "2026-11-29",
+                "input_value": "Department of Health and Mental Hygiene"
+              },
+              "link_type": "published_by_agency",
+              "confidence": "strong",
+              "method": "agency_canonical_v1"
+            },
+            {
+              "subject_ref": "contract:CTA181620278803602",
+              "domain": "money",
+              "object_kind": "contract",
+              "label": "UNIVERSAL PROTECTION SERVICE LLC",
+              "when": "2026-11-29",
+              "amount": null,
+              "public_status": null,
+              "pin": "81627Z0002001",
+              "contract_id": "CTA181620278803602",
+              "document_id": null,
+              "project_id": null,
+              "request_id": null,
+              "event_id": null,
+              "ulurp_numbers": null,
+              "bbls": null,
+              "root_ref": "agency:id:health-and-mental-hygiene",
+              "root_kind": "agency",
+              "href": null,
+              "provenance": {
+                "source_system": "checkbook-contracts",
+                "source_record_id": "checkbook-contracts:pin:81627Z0002001",
+                "source_fields": [
+                  "agency_name"
+                ],
+                "basis": "money_agency_name",
+                "observed_at": "2026-11-29",
+                "input_value": "Department of Health and Mental Hygiene"
+              },
+              "link_type": "published_by_agency",
+              "confidence": "strong",
+              "method": "agency_canonical_v1"
+            },
+            {
               "subject_ref": "contract:CT181620271407576",
               "domain": "money",
               "object_kind": "contract",
@@ -38381,72 +38447,6 @@
                 ],
                 "basis": "money_agency_name",
                 "observed_at": "2026-11-12",
-                "input_value": "Department of Health and Mental Hygiene"
-              },
-              "link_type": "published_by_agency",
-              "confidence": "strong",
-              "method": "agency_canonical_v1"
-            },
-            {
-              "subject_ref": "contract:CT181620271407132",
-              "domain": "money",
-              "object_kind": "contract",
-              "label": "VCloud Tech Inc",
-              "when": "2026-11-09",
-              "amount": null,
-              "public_status": null,
-              "pin": null,
-              "contract_id": "CT181620271407132",
-              "document_id": null,
-              "project_id": null,
-              "request_id": null,
-              "event_id": null,
-              "ulurp_numbers": null,
-              "bbls": null,
-              "root_ref": "agency:id:health-and-mental-hygiene",
-              "root_kind": "agency",
-              "href": null,
-              "provenance": {
-                "source_system": "checkbook-contracts",
-                "source_record_id": "checkbook-contracts:ct:CT181620271407132",
-                "source_fields": [
-                  "agency_name"
-                ],
-                "basis": "money_agency_name",
-                "observed_at": "2026-11-09",
-                "input_value": "Department of Health and Mental Hygiene"
-              },
-              "link_type": "published_by_agency",
-              "confidence": "strong",
-              "method": "agency_canonical_v1"
-            },
-            {
-              "subject_ref": "contract:CT181620271407136",
-              "domain": "money",
-              "object_kind": "contract",
-              "label": "Final Horizon Corp",
-              "when": "2026-11-09",
-              "amount": null,
-              "public_status": null,
-              "pin": null,
-              "contract_id": "CT181620271407136",
-              "document_id": null,
-              "project_id": null,
-              "request_id": null,
-              "event_id": null,
-              "ulurp_numbers": null,
-              "bbls": null,
-              "root_ref": "agency:id:health-and-mental-hygiene",
-              "root_kind": "agency",
-              "href": null,
-              "provenance": {
-                "source_system": "checkbook-contracts",
-                "source_record_id": "checkbook-contracts:ct:CT181620271407136",
-                "source_fields": [
-                  "agency_name"
-                ],
-                "basis": "money_agency_name",
-                "observed_at": "2026-11-09",
                 "input_value": "Department of Health and Mental Hygiene"
               },
               "link_type": "published_by_agency",
@@ -42989,6 +42989,78 @@
         },
         {
           "type": "published_by_agency",
+          "from": "contract:CTA181620278803602",
+          "to": "agency:id:health-and-mental-hygiene",
+          "method": "agency_canonical_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:pin:81627Z0002001",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-11-29",
+            "input_value": "Department of Health and Mental Hygiene",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:pin:81627Z0002001",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-11-29",
+            "input_value": "Department of Health and Mental Hygiene"
+          },
+          "layer": "cross_domain_object_link_v2"
+        },
+        {
+          "type": "shares_authority_key",
+          "from": "contract:CTA181620278803602",
+          "to": "pin:81627Z0002001",
+          "method": "pin_authority_key_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:pin:81627Z0002001",
+            "source_fields": [
+              "pin"
+            ],
+            "basis": "money_pin",
+            "observed_at": "2026-11-29",
+            "input_value": "81627Z0002001",
+            "join_key": "pin",
+            "join_value": "81627Z0002001",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:pin:81627Z0002001",
+            "source_fields": [
+              "pin"
+            ],
+            "basis": "money_pin",
+            "observed_at": "2026-11-29",
+            "input_value": "81627Z0002001",
+            "join_key": "pin",
+            "join_value": "81627Z0002001",
+            "match": "exact",
+            "tier": "deterministic_exact_key"
+          },
+          "layer": "cross_domain_object_link_v2",
+          "tier": "deterministic_exact_key",
+          "tier_version": "cross_spine_edge_policy_v2"
+        },
+        {
+          "type": "published_by_agency",
           "from": "contract:CTA181620278803610",
           "to": "agency:id:health-and-mental-hygiene",
           "method": "agency_canonical_v1",
@@ -43052,6 +43124,78 @@
             "input_value": "81627Z0007001",
             "join_key": "pin",
             "join_value": "81627Z0007001",
+            "match": "exact",
+            "tier": "deterministic_exact_key"
+          },
+          "layer": "cross_domain_object_link_v2",
+          "tier": "deterministic_exact_key",
+          "tier_version": "cross_spine_edge_policy_v2"
+        },
+        {
+          "type": "published_by_agency",
+          "from": "contract:CTA181620278803865",
+          "to": "agency:id:health-and-mental-hygiene",
+          "method": "agency_canonical_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:pin:81627Z0003001",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-11-29",
+            "input_value": "Department of Health and Mental Hygiene",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:pin:81627Z0003001",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-11-29",
+            "input_value": "Department of Health and Mental Hygiene"
+          },
+          "layer": "cross_domain_object_link_v2"
+        },
+        {
+          "type": "shares_authority_key",
+          "from": "contract:CTA181620278803865",
+          "to": "pin:81627Z0003001",
+          "method": "pin_authority_key_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:pin:81627Z0003001",
+            "source_fields": [
+              "pin"
+            ],
+            "basis": "money_pin",
+            "observed_at": "2026-11-29",
+            "input_value": "81627Z0003001",
+            "join_key": "pin",
+            "join_value": "81627Z0003001",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:pin:81627Z0003001",
+            "source_fields": [
+              "pin"
+            ],
+            "basis": "money_pin",
+            "observed_at": "2026-11-29",
+            "input_value": "81627Z0003001",
+            "join_key": "pin",
+            "join_value": "81627Z0003001",
             "match": "exact",
             "tier": "deterministic_exact_key"
           },
@@ -48664,7 +48808,7 @@
       ],
       "shadow_edges": [],
       "edge_routing": {
-        "deterministic": 142,
+        "deterministic": 144,
         "public_inferred": 0,
         "evidence_only": 0,
         "no_edge": 0
@@ -48676,8 +48820,8 @@
         "domains_not_yet_ingested": 0,
         "domains_empty": 4,
         "total_linked_objects": 14,
-        "link_count": 269,
-        "join_key_link_count": 143,
+        "link_count": 273,
+        "join_key_link_count": 145,
         "cross_spine_shadow_count": 0,
         "coverage_rate": 0.42857142857142855
       }
@@ -147739,38 +147883,6 @@
         },
         {
           "type": "published_by_agency",
-          "from": "contract:MA104020279776265",
-          "to": "agency:id:education",
-          "method": "agency_canonical_v1",
-          "method_version": "1",
-          "evidence": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:MA104020279776265",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-08-01",
-            "input_value": "Department of Education",
-            "domain": "money",
-            "cross_domain": true
-          },
-          "confidence": "strong",
-          "domain": "money",
-          "provenance": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:MA104020279776265",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-08-01",
-            "input_value": "Department of Education"
-          },
-          "layer": "cross_domain_object_link_v2"
-        },
-        {
-          "type": "published_by_agency",
           "from": "contract:MA104020279776505",
           "to": "agency:id:education",
           "method": "agency_canonical_v1",
@@ -148008,7 +148120,7 @@
         "domains_not_yet_ingested": 0,
         "domains_empty": 6,
         "total_linked_objects": 6,
-        "link_count": 392,
+        "link_count": 391,
         "join_key_link_count": 45,
         "cross_spine_shadow_count": 0,
         "coverage_rate": 0.14285714285714285
@@ -188852,39 +188964,6 @@
               "method": "agency_canonical_v1"
             },
             {
-              "subject_ref": "contract:MA185720278803108",
-              "domain": "money",
-              "object_kind": "contract",
-              "label": "Dobbs Malvese Equipment LLC",
-              "when": "2026-11-01",
-              "amount": null,
-              "public_status": null,
-              "pin": "85727X0040002",
-              "contract_id": "MA185720278803108",
-              "document_id": null,
-              "project_id": null,
-              "request_id": null,
-              "event_id": null,
-              "ulurp_numbers": null,
-              "bbls": null,
-              "root_ref": "agency:id:dcasdivision-of-municipal-supply-service",
-              "root_kind": "agency",
-              "href": null,
-              "provenance": {
-                "source_system": "checkbook-contracts",
-                "source_record_id": "checkbook-contracts:pin:85727X0040002",
-                "source_fields": [
-                  "agency_name"
-                ],
-                "basis": "money_agency_name",
-                "observed_at": "2026-11-01",
-                "input_value": "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE"
-              },
-              "link_type": "published_by_agency",
-              "confidence": "strong",
-              "method": "agency_canonical_v1"
-            },
-            {
               "subject_ref": "contract:CT185720278803304",
               "domain": "money",
               "object_kind": "contract",
@@ -188944,6 +189023,39 @@
                 ],
                 "basis": "money_agency_name",
                 "observed_at": "12/18/2021",
+                "input_value": "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE"
+              },
+              "link_type": "published_by_agency",
+              "confidence": "strong",
+              "method": "agency_canonical_v1"
+            },
+            {
+              "subject_ref": "contract:MA1-857-20228801961",
+              "domain": "money",
+              "object_kind": "contract",
+              "label": "QUADIENT INC",
+              "when": "12/16/2021",
+              "amount": null,
+              "public_status": null,
+              "pin": null,
+              "contract_id": "MA1-857-20228801961",
+              "document_id": null,
+              "project_id": null,
+              "request_id": null,
+              "event_id": null,
+              "ulurp_numbers": null,
+              "bbls": null,
+              "root_ref": "agency:id:dcasdivision-of-municipal-supply-service",
+              "root_kind": "agency",
+              "href": null,
+              "provenance": {
+                "source_system": "passport-public-contracts",
+                "source_record_id": "passport-public-contracts:ct:MA1-857-20228801961",
+                "source_fields": [
+                  "agency_name"
+                ],
+                "basis": "money_agency_name",
+                "observed_at": "12/16/2021",
                 "input_value": "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE"
               },
               "link_type": "published_by_agency",
@@ -192383,78 +192495,6 @@
         },
         {
           "type": "published_by_agency",
-          "from": "contract:MA185720278803108",
-          "to": "agency:id:dcasdivision-of-municipal-supply-service",
-          "method": "agency_canonical_v1",
-          "method_version": "1",
-          "evidence": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:pin:85727X0040002",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-01",
-            "input_value": "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE",
-            "domain": "money",
-            "cross_domain": true
-          },
-          "confidence": "strong",
-          "domain": "money",
-          "provenance": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:pin:85727X0040002",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-01",
-            "input_value": "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE"
-          },
-          "layer": "cross_domain_object_link_v2"
-        },
-        {
-          "type": "shares_authority_key",
-          "from": "contract:MA185720278803108",
-          "to": "pin:85727X0040002",
-          "method": "pin_authority_key_v1",
-          "method_version": "1",
-          "evidence": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:pin:85727X0040002",
-            "source_fields": [
-              "pin"
-            ],
-            "basis": "money_pin",
-            "observed_at": "2026-11-01",
-            "input_value": "85727X0040002",
-            "join_key": "pin",
-            "join_value": "85727X0040002",
-            "domain": "money",
-            "cross_domain": true
-          },
-          "confidence": "strong",
-          "domain": "money",
-          "provenance": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:pin:85727X0040002",
-            "source_fields": [
-              "pin"
-            ],
-            "basis": "money_pin",
-            "observed_at": "2026-11-01",
-            "input_value": "85727X0040002",
-            "join_key": "pin",
-            "join_value": "85727X0040002",
-            "match": "exact",
-            "tier": "deterministic_exact_key"
-          },
-          "layer": "cross_domain_object_link_v2",
-          "tier": "deterministic_exact_key",
-          "tier_version": "cross_spine_edge_policy_v2"
-        },
-        {
-          "type": "published_by_agency",
           "from": "contract:MA185720278803173",
           "to": "agency:id:dcasdivision-of-municipal-supply-service",
           "method": "agency_canonical_v1",
@@ -192600,7 +192640,7 @@
       ],
       "shadow_edges": [],
       "edge_routing": {
-        "deterministic": 50,
+        "deterministic": 49,
         "public_inferred": 0,
         "evidence_only": 0,
         "no_edge": 0
@@ -192612,8 +192652,8 @@
         "domains_not_yet_ingested": 0,
         "domains_empty": 6,
         "total_linked_objects": 6,
-        "link_count": 100,
-        "join_key_link_count": 50,
+        "link_count": 98,
+        "join_key_link_count": 49,
         "cross_spine_shadow_count": 0,
         "coverage_rate": 0.14285714285714285
       }
@@ -340738,7 +340778,21 @@
         "confidence": "strong"
       }
     ],
+    "contract:CTA181620278803602": [
+      {
+        "entity_ref": "agency:id:health-and-mental-hygiene",
+        "relation": "published_by_agency",
+        "confidence": "strong"
+      }
+    ],
     "contract:CTA181620278803610": [
+      {
+        "entity_ref": "agency:id:health-and-mental-hygiene",
+        "relation": "published_by_agency",
+        "confidence": "strong"
+      }
+    ],
+    "contract:CTA181620278803865": [
       {
         "entity_ref": "agency:id:health-and-mental-hygiene",
         "relation": "published_by_agency",
@@ -341298,13 +341352,6 @@
         "confidence": "strong"
       }
     ],
-    "contract:MA104020279776265": [
-      {
-        "entity_ref": "agency:id:education",
-        "relation": "published_by_agency",
-        "confidence": "strong"
-      }
-    ],
     "contract:MA104020279776505": [
       {
         "entity_ref": "agency:id:education",
@@ -341355,13 +341402,6 @@
       }
     ],
     "contract:MA185720278802648": [
-      {
-        "entity_ref": "agency:id:dcasdivision-of-municipal-supply-service",
-        "relation": "published_by_agency",
-        "confidence": "strong"
-      }
-    ],
-    "contract:MA185720278803108": [
       {
         "entity_ref": "agency:id:dcasdivision-of-municipal-supply-service",
         "relation": "published_by_agency",
@@ -349672,12 +349712,12 @@
       "numerator": "full-corpus exact vendor profile aggregate (vendor_stem_v1)",
       "precision_receipt": "warehouse/receipts/proof/wh04_er_batch_latest.json",
       "procurement_spine": "site/data/procurement_spine_sources.json",
-      "procurement_spine_observed_on": "2026-11-28"
+      "procurement_spine_observed_on": "2026-11-29"
     }
   },
   "procurement_spine": {
     "schema_version": 1,
-    "observed_on": "2026-11-28",
+    "observed_on": "2026-11-29",
     "coverage": {
       "passport_contracts": {
         "source_system": "passport-public-contracts",
@@ -349723,7 +349763,7 @@
         "coverage_status": "measured",
         "population_backed": true,
         "source_url": "https://www.checkbooknyc.com/api",
-        "pulled_at": "2026-11-28T15:52:28.007Z",
+        "pulled_at": "2026-11-29T02:23:37.471Z",
         "population": {
           "api_transaction_rows": 41196,
           "normalized_unique_contracts": 30154,
@@ -349820,7 +349860,7 @@
     },
     "row_counts": {
       "passport_contracts": 12795,
-      "checkbook_contracts": 10725,
+      "checkbook_contracts": 10721,
       "checkbook_spending": 31,
       "passport_contracts_materialization": 2,
       "checkbook_nycha_contracts": 1
@@ -349883,7 +349923,7 @@
       },
       "checkbook_contracts": {
         "population_rows": 30154,
-        "committed_slice_rows": 10725,
+        "committed_slice_rows": 10721,
         "selected_rows": 500,
         "cap": 500,
         "strategy": "population-measured Checkbook slice capped for entity intelligence; one row per exact prime_contract_id; Contracts_NYCHA rows reserve slots in the shared Checkbook budget"

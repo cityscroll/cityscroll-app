@@ -1,4 +1,5 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"cc6dfd2ea3f4178d","shard":23,"first_ordinal":38528,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":23,"first_ordinal":38527,"entries":[
+{"s":"CREATE WEALTH ENTERPRISE","n":[["CREATE WEALTH ENTERPRISE LLC",6]],"x":{"cbr":{"r":4,"a":100000,"l":"2026-11-03","i":["CT104020273040387","CT104020263116552","CT104020263029644","CT104020253101394"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-11-03","i":["CT104020273040387","CT104020263116552"],"m":["Non-M/WBE"]}}},
 {"s":"CREATE YOUR OWN WORLD NURSERY AND DAYCARE CENTER","n":[["CREATE YOUR OWN WORLD NURSERY AND DAYCARE CENTER INC",1]],"x":{"irs":{"r":1,"i":["810620878"],"z":["10473"]}}},
 {"s":"CREATED BY CARLA","n":[["Created By Carla LLC",1]],"x":{"sbs":{"r":1,"i":["378481"],"z":["10032"],"p":["MBE","WBE"]}}},
 {"s":"CREATED TO WIN YOUTH OUTREACH MINISTRIES","n":[["CREATED TO WIN YOUTH OUTREACH MINISTRIES",1]],"x":{"irs":{"r":1,"i":["061795627"],"z":["14221"]}}},
@@ -1686,8 +1687,5 @@
 {"s":"DALY BROTHERS CONTRACTING","n":[["Daly Brothers Contracting LLC",1]],"x":{"dol":{"r":1,"i":["25-64PFJ-CR"],"z":["10941"]}}},
 {"s":"DALY HSA","n":[["DALY HSA INC",1]],"x":{"irs":{"r":1,"i":["800536794"],"z":["11050"]}}},
 {"s":"DALY IV ASSOCIATES","n":[["DALY IV ASSOCIATES LP",1]],"x":{"dbe":{"r":1,"i":["DALY IV ASSOCIATES LP"]}}},
-{"s":"DALY PAVING","n":[["DALY PAVING INC",1]],"x":{"dol":{"r":1,"i":["26-9YR5P-CR"],"z":["14009"]}}},
-{"s":"DALYGONZALEZ","n":[["DALYGONZALEZ LLC",1],["DalyGonzalez",1]],"x":{"dbe":{"r":1,"i":["DALYGONZALEZ LLC"]},"sbs":{"r":1,"i":["11795"],"z":["12401"],"p":["MBE","WBE"]}}},
-{"s":"DAM FAMILY FOUNDATION","n":[["DAM FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["461577153"],"z":["11753"]}}},
-{"s":"DAMAN CONSTRUCTION GROUP","n":[["Daman Construction Group Inc.",1]],"x":{"dol":{"r":1,"i":["24-64R4Y-CR"],"z":["13308"]}}}
+{"s":"DALY PAVING","n":[["DALY PAVING INC",1]],"x":{"dol":{"r":1,"i":["26-9YR5P-CR"],"z":["14009"]}}}
 ]}

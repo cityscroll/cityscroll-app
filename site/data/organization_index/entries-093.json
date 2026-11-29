@@ -1,4 +1,18 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"cc6dfd2ea3f4178d","shard":93,"first_ordinal":156695,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":93,"first_ordinal":156681,"entries":[
+{"s":"WILCOX CONSTRUCTION","n":[["Wilcox Construction Co.",1]],"d":[["Wilcox Construction Co.",1]],"x":{"dol":{"r":2,"v":["dba","name"],"i":["25-6463H-CR"],"z":["13815"]}}},
+{"s":"WILCOX CRANE","d":[["Wilcox Crane Company",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-64PRQ-CR"],"z":["14424"]}}},
+{"s":"WILCOX GRAVEL EXCAVATING","n":[["Wilcox Gravel & Excavating, Inc.",1]],"x":{"dol":{"r":1,"i":["25-64PRQ-CR"],"z":["14424"]}}},
+{"s":"WILCOX LANE SENIOR CITIZENS HOUSING","n":[["WILCOX LANE SENIOR CITIZENS HOUSING CO INC",1]],"x":{"irs":{"r":1,"i":["237242400"],"z":["14609"]}}},
+{"s":"WILCOX SEALING PAVING","n":[["Wilcox Sealing & Paving, LLC",1]],"x":{"dol":{"r":1,"i":["25-65G8E-CR"],"z":["13480"]}}},
+{"s":"WILCUMA FOUNDATION","n":[["WILCUMA FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["851776561"],"z":["10017"]}}},
+{"s":"WILD AGAIN REHAB","n":[["WILD AGAIN REHAB INC",1]],"x":{"irs":{"r":1,"i":["993854046"],"z":["13027"]}}},
+{"s":"WILD AND PRECIOUS LIFE","n":[["WILD AND PRECIOUS LIFE INC",1]],"x":{"irs":{"r":1,"i":["822556821"],"z":["11743"]}}},
+{"s":"WILD ART GRAPHX","n":[["Wild Art Graphx, LLC",1]],"x":{"sbs":{"r":1,"i":["370182"],"z":["11590"],"p":["MBE"]}}},
+{"s":"WILD ARTS COLLECTIVE","n":[["WILD ARTS COLLECTIVE INC",1]],"x":{"irs":{"r":1,"i":["992300638"],"z":["12561"]}}},
+{"s":"WILD AUTUMN","n":[["WILD AUTUMN INC",1]],"x":{"irs":{"r":1,"i":["814297738"],"z":["10005"]}}},
+{"s":"WILD BIRD FUND","n":[["WILD BIRD FUND INC",2]],"x":{"cbr":{"r":1,"a":5000,"l":"2024-12-11","i":["CT126020258804489"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["320155774"],"z":["10024"]}}},
+{"s":"WILD BY NURTURE","n":[["WILD BY NURTURE INC",1]],"x":{"irs":{"r":1,"i":["850500300"],"z":["14850"]}}},
+{"s":"WILD CARIBBEAN","n":[["WILD CARIBBEAN INC",1]],"x":{"irs":{"r":1,"i":["883621111"],"z":["11216"]}}},
 {"s":"WILD CAT ATHLETICS FOUNDATION INCOF EWUFSD","n":[["WILD CAT ATHLETICS FOUNDATION INCOF EWUFSD",1]],"x":{"irs":{"r":1,"i":["205622538"],"z":["11568"]}}},
 {"s":"WILD CITY","n":[["WILD CITY INC",1]],"x":{"irs":{"r":1,"i":["994666061"],"z":["10018"]}}},
 {"s":"WILD DOG FOUNDATION","n":[["WILD DOG FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["113362055"],"z":["11776"]}}},
@@ -1734,16 +1748,5 @@
 {"s":"WORLD MOXIBUSTION FOUNDATION","n":[["WORLD MOXIBUSTION FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["994686959"],"z":["11220"]}}},
 {"s":"WORLD MUSIC INSTITUTE","n":[["WORLD MUSIC INSTITUTE INC",1]],"x":{"irs":{"r":1,"i":["133323045"],"z":["11201"]}}},
 {"s":"WORLD MUSIC PRODUCTIONS","n":[["WORLD MUSIC PRODUCTIONS INC",1]],"x":{"irs":{"r":1,"i":["521490194"],"z":["11238"]}}},
-{"s":"WORLD MUSICIANS PROJECT","n":[["WORLD MUSICIANS PROJECT INC",1]],"x":{"irs":{"r":1,"i":["832086428"],"z":["10027"]}}},
-{"s":"WORLD NEXUS","n":[["WORLD NEXUS INC",1]],"x":{"irs":{"r":1,"i":["413606062"],"z":["10016"]}}},
-{"s":"WORLD OF CHURCHES OF THE MT OLIVET DISCIPLESHIP IN CHRIST","n":[["WORLD OF CHURCHES OF THE MT OLIVET DISCIPLESHIP IN CHRIST INC",1]],"x":{"irs":{"r":1,"i":["113054732"],"z":["11203"]}}},
-{"s":"WORLD OF DISCOVERY DAY CAMP OF QUEENS","n":[["WORLD OF DISCOVERY DAY CAMP OF QUEENS INC",1]],"x":{"irs":{"r":1,"i":["113243720"],"z":["11360"]}}},
-{"s":"WORLD OF GIRLS BOYS LEADERSHIP","n":[["WORLD OF GIRLS & BOYS LEADERSHIP",1]],"x":{"irs":{"r":1,"i":["832400968"],"z":["14203"]}}},
-{"s":"WORLD OF GIVING","n":[["WORLD OF GIVING INC",1]],"x":{"irs":{"r":1,"i":["611666525"],"z":["10977"]}}},
-{"s":"WORLD OF HARMONY ENSEMBLE","n":[["WORLD OF HARMONY ENSEMBLE INC",1]],"x":{"irs":{"r":1,"i":["842306142"],"z":["10475"]}}},
-{"s":"WORLD OF LIFE TABERNACLE OF YAHWEH","n":[["WORLD OF LIFE TABERNACLE OF YAHWEH INC",1]],"x":{"irs":{"r":1,"i":["562393219"],"z":["10705"]}}},
-{"s":"WORLD OF PINK FOUNDATION","n":[["WORLD OF PINK FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["812652020"],"z":["11788"]}}},
-{"s":"WORLD OF PROMOTIONS","n":[["WORLD OF PROMOTIONS",5],["World of Promotions",1]],"x":{"cbr":{"r":3,"a":44328.7,"l":"2026-05-28","i":["CT181620261416683","CT181620261405597","CT181620251416502"],"m":["Women (Non-Minority)"]},"cbv":{"r":1,"l":"2026-05-28","i":["CT181620261416683"],"m":["Women (Non-Minority)"]},"dbe":{"r":1,"i":["WORLD OF PROMOTIONS"]},"sbs":{"r":1,"i":["100367"],"z":["60076"],"p":["WBE"]}}},
-{"s":"WORLD OF SMILES","n":[["WORLD OF SMILES INC",1]],"x":{"irs":{"r":1,"i":["813487618"],"z":["10111"]}}},
-{"s":"WORLD OF WOMEN IMMIGRANTS","n":[["WORLD OF WOMEN IMMIGRANTS INC",1]],"x":{"irs":{"r":1,"i":["113475151"],"z":["11023"]}}}
+{"s":"WORLD MUSICIANS PROJECT","n":[["WORLD MUSICIANS PROJECT INC",1]],"x":{"irs":{"r":1,"i":["832086428"],"z":["10027"]}}}
 ]}

@@ -1,4 +1,8 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"cc6dfd2ea3f4178d","shard":33,"first_ordinal":55403,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":33,"first_ordinal":55399,"entries":[
+{"s":"FRIENDS OF BROTHERS IN YOGA","n":[["FRIENDS OF BROTHERS IN YOGA INC",1]],"x":{"irs":{"r":1,"i":["423359778"],"z":["10018"]}}},
+{"s":"FRIENDS OF BROWER PARK","n":[["FRIENDS OF BROWER PARK INC",1]],"x":{"irs":{"r":1,"i":["611697542"],"z":["11213"]}}},
+{"s":"FRIENDS OF BRUNEL PARK- EMILE BRUNEL STUDIO AND SCULPTURE PARK","n":[["FRIENDS OF BRUNEL PARK- EMILE BRUNEL STUDIO AND SCULPTURE PARK",1]],"x":{"irs":{"r":1,"i":["833702809"],"z":["12412"]}}},
+{"s":"FRIENDS OF BSA PACK 6 TROOP6","n":[["FRIENDS OF BSA PACK 6 TROOP6 CORP",1]],"x":{"irs":{"r":1,"i":["333616318"],"z":["10308"]}}},
 {"s":"FRIENDS OF BUCKS ROCK","n":[["FRIENDS OF BUCKS ROCK INC",1]],"x":{"irs":{"r":1,"i":["134192202"],"z":["10003"]}}},
 {"s":"FRIENDS OF BUFFALO CHESTERTON ACADEMY","n":[["FRIENDS OF BUFFALO CHESTERTON ACADEMY INC",1]],"x":{"irs":{"r":1,"i":["464186000"],"z":["14026"]}}},
 {"s":"FRIENDS OF BUFFALO CREEK","n":[["FRIENDS OF BUFFALO CREEK INC",1]],"x":{"irs":{"r":1,"i":["861380042"],"z":["14214"]}}},
@@ -1784,9 +1788,5 @@
 {"s":"FULTON STAR","n":[["FULTON STAR LLC",1]],"x":{"dbe":{"r":1,"i":["FULTON STAR LLC"]}}},
 {"s":"FULTON STREET HOUSING DEVELOPMENT FUND","n":[["FULTON STREET HOUSING DEVELOPMENT FUND CORP",1]],"x":{"irs":{"r":1,"i":["133467474"],"z":["10001"]}}},
 {"s":"FULTON UNITED SOCCER CLUB","n":[["FULTON UNITED SOCCER CLUB INC",1]],"x":{"irs":{"r":1,"i":["205581348"],"z":["12078"]}}},
-{"s":"FULTON WRESTLING CLUB","n":[["FULTON WRESTLING CLUB INC",1]],"x":{"irs":{"r":1,"i":["611556753"],"z":["13069"]}}},
-{"s":"FULTON YOUTH HOCKEY ASSOCIATION","n":[["FULTON YOUTH HOCKEY ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["900214133"],"z":["13069"]}}},
-{"s":"FULTON YOUTH SOCCER LEAGUE","n":[["FULTON YOUTH SOCCER LEAGUE",1]],"x":{"irs":{"r":1,"i":["223047379"],"z":["13069"]}}},
-{"s":"FULTON-MONTGOMERY MASONIC CHARITIES","n":[["FULTON-MONTGOMERY MASONIC CHARITIES INC",1]],"x":{"irs":{"r":1,"i":["923063147"],"z":["12066"]}}},
-{"s":"FULTONVILLE REFORMED CHURCH","n":[["FULTONVILLE REFORMED CHURCH",1]],"x":{"irs":{"r":1,"i":["141593418"],"z":["12474"]}}}
+{"s":"FULTON WRESTLING CLUB","n":[["FULTON WRESTLING CLUB INC",1]],"x":{"irs":{"r":1,"i":["611556753"],"z":["13069"]}}}
 ]}

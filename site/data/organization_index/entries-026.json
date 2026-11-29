@@ -1,4 +1,8 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"cc6dfd2ea3f4178d","shard":26,"first_ordinal":43593,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":26,"first_ordinal":43589,"entries":[
+{"s":"DOSOL FOUNDATION","n":[["DOSOL FOUNDATION USA INC",1]],"x":{"irs":{"r":1,"i":["810770651"],"z":["10964"]}}},
+{"s":"DOSORIS CEMETERY TRUST","n":[["DOSORIS CEMETERY TRUST",1]],"x":{"irs":{"r":1,"i":["132627179"],"z":["10020"]}}},
+{"s":"DOSREIS ENTERPRISES","n":[["DOSREIS ENTERPRISES INC",1]],"x":{"irs":{"r":1,"i":["862085039"],"z":["11226"]}}},
+{"s":"DOT DIAMOND CORE DRILLING","n":[["DOT DIAMOND CORE DRILLING, INC.",1]],"x":{"dol":{"r":1,"i":["25-6HB9X-CR"],"z":["44035"]}}},
 {"s":"DOTS COMMUNITY FUND","n":[["DOTS COMMUNITY FUND",1]],"x":{"irs":{"r":1,"i":["833028147"],"z":["13626"]}}},
 {"s":"DOTS RPG PROJECT FOUNDATION","n":[["DOTS RPG PROJECT FOUNDATION",1]],"x":{"irs":{"r":1,"i":["833541185"],"z":["11731"]}}},
 {"s":"DOTTIES KITCHEN","n":[["DOTTIES KITCHEN INC",1]],"x":{"irs":{"r":1,"i":["870875474"],"z":["13903"]}}},
@@ -1709,8 +1713,5 @@
 {"s":"EAST MEADOW SOCCER CLUB","n":[["EAST MEADOW SOCCER CLUB",1]],"x":{"irs":{"r":1,"i":["510227363"],"z":["11554"]}}},
 {"s":"EAST MEADOW WRESTLING ALUMNI","n":[["EAST MEADOW WRESTLING ALUMNI INC",1]],"x":{"irs":{"r":1,"i":["882157217"],"z":["11704"]}}},
 {"s":"EAST MID-MANHATTAN DISTRICT MANAGEMENT ASSOCIATION","n":[["EAST MID-MANHATTAN DISTRICT MANAGEMENT ASSOCIATION INC",1],["EAST MID-MANHATTAN DISTRICT MANAGEMENT ASSOCIATION, INC",1]],"x":{"cbr":{"r":1,"a":435859,"l":"2026-07-10","i":["CT182720268808680"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["134171958"],"z":["10022"]}}},
-{"s":"EAST MIDWOOD JEWISH CENTER","n":[["EAST MIDWOOD JEWISH CENTER INC",1]],"x":{"irs":{"r":1,"i":["111672758"],"z":["11230"]}}},
-{"s":"EAST MIDWOOD VOLUNTEER AMBULANCE CORPS","n":[["EAST MIDWOOD VOLUNTEER AMBULANCE CORPS INCORPORATED",1]],"x":{"irs":{"r":1,"i":["112655466"],"z":["11218"]}}},
-{"s":"EAST MORICHES EAGLE RESTORATION","n":[["EAST MORICHES EAGLE RESTORATION INC",1]],"x":{"irs":{"r":1,"i":["455188868"],"z":["11940"]}}},
-{"s":"EAST MORICHES FIRE DEPARTMENT","n":[["EAST MORICHES FIRE DEPARTMENT",1]],"x":{"irs":{"r":1,"i":["272184021"],"z":["11940"]}}}
+{"s":"EAST MIDWOOD JEWISH CENTER","n":[["EAST MIDWOOD JEWISH CENTER INC",1]],"x":{"irs":{"r":1,"i":["111672758"],"z":["11230"]}}}
 ]}

@@ -1,0 +1,3 @@
+movement,contract_id,browse_source_membership,previous_graph,previous_analytics,candidate_graph,candidate_normalized,candidate_analytics,previous_start,previous_registration,previous_award_day,candidate_start,candidate_registration,candidate_award_day,candidate_row_passes_previous_window,candidate_row_passes_new_window,previous_row_passes_new_window,reason
+removed,CT104020263057280,checkbook_contracts,True,True,False,True,True,2025-11-28,2025-11-28,2025-11-28,2025-11-28,2025-11-28,2025-11-28,True,False,False,lower-bound expiry
+removed,CT104020263057674,checkbook_contracts,True,True,False,True,True,2025-11-28,2025-11-28,2025-11-28,2025-11-28,2025-11-28,2025-11-28,True,False,False,lower-bound expiry

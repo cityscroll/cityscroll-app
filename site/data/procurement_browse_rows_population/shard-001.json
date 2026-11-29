@@ -4,99 +4,6 @@
   "shard_id": "001",
   "rows": [
     {
-      "procurement_id": "procurement:contract:CT181620248804672",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248804672",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20231223111",
-        "passport_public_contracts:contract:81624W0002001:4983132"
-      ],
-      "request_id": "20231223111",
-      "start_date": "2023-09-01",
-      "end_date": "2024-08-31",
-      "agency_id": null,
-      "agency_name": "Health and Mental Hygiene",
-      "short_title": "Plumber Contractor To Provide Plumbing Services at DOHMH Facilities",
-      "pin": "81624W0002001",
-      "contract_id": "CT181620248804672",
-      "contract_amount": 1000000,
-      "vendor_name": "JOSEPHINE THE PLUMBER LLC",
-      "official_url": null,
-      "selection_method_description": "MWBE Non Competitive Small Purchase",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Health and Mental Hygiene · JOSEPHINE THE PLUMBER LLC · $1,000,000",
-      "notice_evidence": [
-        {
-          "request_id": "20231223111",
-          "type_of_notice_description": "Award",
-          "short_title": "Plumber Contractor To Provide Plumbing Services at DOHMH Facilities",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-01-02",
-          "href": "/notices/20231223111"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248804920",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248804920",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240202107",
-        "passport_public_contracts:contract:81624U0014001:5041558"
-      ],
-      "request_id": "20240202107",
-      "start_date": "2023-07-01",
-      "end_date": "2024-06-30",
-      "agency_id": null,
-      "agency_name": "Health and Mental Hygiene",
-      "short_title": "Occupational Safety Training for Environmental Health",
-      "pin": "81624U0014001",
-      "contract_id": "CT181620248804920",
-      "contract_amount": 37050,
-      "vendor_name": "Big Apple Occupational Safety",
-      "official_url": null,
-      "selection_method_description": "Subscription",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Health and Mental Hygiene · Big Apple Occupational Safety · $37,050",
-      "notice_evidence": [
-        {
-          "request_id": "20240202107",
-          "type_of_notice_description": "Award",
-          "short_title": "Occupational Safety Training for Environmental Health",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-02-08",
-          "href": "/notices/20240202107"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ]
-    },
-    {
       "procurement_id": "procurement:contract:CT181620248805011",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248805011",
       "procurement_stages": [
@@ -141682,134 +141589,6 @@
       "method_family": "ordinary_micropurchase"
     },
     {
-      "procurement_id": "procurement:contract:CT184620268803922",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT184620268803922",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT184620268803922:CASSONE LEASING INC:prime-vendor:2025-11-25"
-      ],
-      "start_date": "2025-11-28",
-      "end_date": "2026-01-13",
-      "agency_id": null,
-      "agency_name": "Department of Parks and Recreation",
-      "short_title": "BKOPS-Ground Level Storage Container for Coney Island",
-      "pin": "84626C0363001",
-      "contract_id": "CT184620268803922",
-      "contract_amount": 8582,
-      "vendor_name": "CASSONE LEASING INC",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Parks and Recreation · CASSONE LEASING INC · $8,582",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_micropurchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT184620268803935",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT184620268803935",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT184620268803935:DESCHAMPS MAT SYSTEMS INC:prime-vendor:2025-11-25"
-      ],
-      "start_date": "2025-11-28",
-      "end_date": "2026-01-08",
-      "agency_id": null,
-      "agency_name": "Department of Parks and Recreation",
-      "short_title": "BKOPS-MOBI MATS for Brooklyn OperationsÂ",
-      "pin": "84626C0366001",
-      "contract_id": "CT184620268803935",
-      "contract_amount": 17962.5,
-      "vendor_name": "DESCHAMPS MAT SYSTEMS INC",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Parks and Recreation · DESCHAMPS MAT SYSTEMS INC · $17,962.5",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_micropurchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT184620268803974",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT184620268803974",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT184620268803974:SITEONE LANDSCAPE SUPPLY:prime-vendor:2025-11-28"
-      ],
-      "start_date": "2025-11-28",
-      "end_date": "2026-01-09",
-      "agency_id": null,
-      "agency_name": "Department of Parks and Recreation",
-      "short_title": "TO PURCHASE SCREENED TOPSOIL AND SEED BLEND FOR THE BRONX",
-      "pin": "84626C0371001",
-      "contract_id": "CT184620268803974",
-      "contract_amount": 4586.2,
-      "vendor_name": "SITEONE LANDSCAPE SUPPLY",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Parks and Recreation · SITEONE LANDSCAPE SUPPLY · $4,586.2",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_micropurchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT184620268803987",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT184620268803987",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT184620268803987:TRUEBOUNCE, INC.:prime-vendor:2025-12-01"
-      ],
-      "start_date": "2025-11-28",
-      "end_date": "2026-01-30",
-      "agency_id": null,
-      "agency_name": "Department of Parks and Recreation",
-      "short_title": "To purchase Basketball Backboard Queens Valley Playground",
-      "pin": "84626C0351001",
-      "contract_id": "CT184620268803987",
-      "contract_amount": 2832,
-      "vendor_name": "TrueBounce, Inc.",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Parks and Recreation · TrueBounce, Inc. · $2,832",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_micropurchase"
-    },
-    {
       "procurement_id": "procurement:contract:CT184620268803991",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT184620268803991",
       "procurement_stages": [
@@ -252570,6 +252349,68 @@
       ]
     },
     {
+      "procurement_id": "procurement:contract:CTA181620278803053",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACTA181620278803053",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CTA181620278803053:INTER-CON SECURITY SYSTEMS INCORPORATED:prime-vendor:2026-10-07"
+      ],
+      "start_date": "2026-11-29",
+      "end_date": "2031-11-28",
+      "agency_id": null,
+      "agency_name": "Department of Health and Mental Hygiene",
+      "short_title": "Unarmed Security Guard and Related Services",
+      "pin": "81627Z0001001",
+      "contract_id": "CTA181620278803053",
+      "contract_amount": 1129752,
+      "vendor_name": "INTER-CON SECURITY SYSTEMS INCORPORATED",
+      "official_url": null,
+      "selection_method_description": "MULTIPLE AWARDS",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Health and Mental Hygiene · INTER-CON SECURITY SYSTEMS INCORPORATED · $1,129,752",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
+    },
+    {
+      "procurement_id": "procurement:contract:CTA181620278803602",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACTA181620278803602",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CTA181620278803602:UNIVERSAL PROTECTION SERVICE LLC:prime-vendor:2026-11-12"
+      ],
+      "start_date": "2026-11-29",
+      "end_date": "2031-11-28",
+      "agency_id": null,
+      "agency_name": "Department of Health and Mental Hygiene",
+      "short_title": "Unarmed Security Guard and Related Services",
+      "pin": "81627Z0002001",
+      "contract_id": "CTA181620278803602",
+      "contract_amount": 12535952,
+      "vendor_name": "UNIVERSAL PROTECTION SERVICE LLC",
+      "official_url": null,
+      "selection_method_description": "MULTIPLE AWARDS",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Health and Mental Hygiene · UNIVERSAL PROTECTION SERVICE LLC · $12,535,952",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
+    },
+    {
       "procurement_id": "procurement:contract:CTA181620278803610",
       "canonical_href": "/procurements/procurement%3Acontract%3ACTA181620278803610",
       "procurement_stages": [
@@ -252594,6 +252435,37 @@
         "registered"
       ],
       "additional_description_1": "Department of Health and Mental Hygiene · WOLFE- DOYLE ADVERTISING NY INC · $500,000",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
+    },
+    {
+      "procurement_id": "procurement:contract:CTA181620278803865",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACTA181620278803865",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CTA181620278803865:ARON SECURITY INC:prime-vendor:2026-11-24"
+      ],
+      "start_date": "2026-11-29",
+      "end_date": "2031-11-28",
+      "agency_id": null,
+      "agency_name": "Department of Health and Mental Hygiene",
+      "short_title": "Unarmed Security Guard and Related Services",
+      "pin": "81627Z0003001",
+      "contract_id": "CTA181620278803865",
+      "contract_amount": 2259504,
+      "vendor_name": "ARON SECURITY INC",
+      "official_url": null,
+      "selection_method_description": "MULTIPLE AWARDS",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Health and Mental Hygiene · ARON SECURITY INC · $2,259,504",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -255074,37 +254946,6 @@
         "registered"
       ],
       "additional_description_1": "Department of Parks and Recreation · HISTORIC HOUSE TRUST OF NYC · $640,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CTA184620267201966",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA184620267201966",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA184620267201966:UNIVERSAL TESTING & INSPECTION SERVICES INC:prime-vendor:2025-11-21"
-      ],
-      "start_date": "2025-11-28",
-      "end_date": "2027-11-28",
-      "agency_id": null,
-      "agency_name": "Department of Parks and Recreation",
-      "short_title": "M108-219M East River Esplanade Phase 2 Reconstruct WO#4R",
-      "pin": "84622P8002KXLR001",
-      "contract_id": "CTA184620267201966",
-      "contract_amount": 82070,
-      "vendor_name": "UNIVERSAL TESTING & INSPECTION SERVICES INC",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Parks and Recreation · UNIVERSAL TESTING & INSPECTION SERVICES INC · $82,070",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -260932,6 +260773,37 @@
         "registered"
       ],
       "additional_description_1": "Department of Design and Construction · LIRO PROGRAM AND CONSTRUCTION MANAGEMENT PE PC · $2,829,772.6",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
+    },
+    {
+      "procurement_id": "procurement:contract:CTA185020278802881",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACTA185020278802881",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CTA185020278802881:CDB PRODUCTIONS LLC:prime-vendor:2026-09-24"
+      ],
+      "start_date": "2026-11-29",
+      "end_date": "2027-11-29",
+      "agency_id": null,
+      "agency_name": "Department of Design and Construction",
+      "short_title": "SEK200387 - Infra CCL - TO",
+      "pin": "85026Z0115001",
+      "contract_id": "CTA185020278802881",
+      "contract_amount": 215920,
+      "vendor_name": "CDB PRODUCTIONS LLC",
+      "official_url": null,
+      "selection_method_description": "MULTIPLE AWARDS",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Design and Construction · CDB PRODUCTIONS LLC · $215,920",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [

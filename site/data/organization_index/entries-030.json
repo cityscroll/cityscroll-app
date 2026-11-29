@@ -1,4 +1,6 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"cc6dfd2ea3f4178d","shard":30,"first_ordinal":50319,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":30,"first_ordinal":50317,"entries":[
+{"s":"F L ENTERPRISES","n":[["F & L ENTERPRISES LLC",2],["F & L ENTERPRISES  LLC",1]],"x":{"cbr":{"r":1,"a":356890.68,"l":"2026-01-26","i":["CT110220261408749"],"m":["Individuals and Others"]},"cbv":{"r":1,"l":"2026-01-26","i":["CT110220261408749"],"m":["Individuals and Others"]},"dbe":{"r":1,"i":["F & L ENTERPRISES  LLC"]}}},
+{"s":"F M GENERATOR","n":[["F.M. GENERATOR, INC.",1]],"x":{"dol":{"r":1,"i":["26-64Y4I-CR"],"z":["02021"]}}},
 {"s":"F O C U S FOR OUR CHILDREN AND US","n":[["F O C U S FOR OUR CHILDREN AND US INC",1]],"x":{"irs":{"r":1,"i":["112396461"],"z":["11501"]}}},
 {"s":"F O C U S GREATER SYRACUSE","n":[["F O C U S GREATER SYRACUSE INC",1]],"x":{"irs":{"r":1,"i":["161606023"],"z":["13202"]}}},
 {"s":"F O N D A","n":[["F O N D A",1]],"x":{"irs":{"r":1,"i":["141707484"],"z":["12068"]}}},
@@ -1687,9 +1689,5 @@
 {"s":"FILLMORE POWERHOUSE YOUTH CENTER","n":[["FILLMORE POWERHOUSE YOUTH CENTER INC",1]],"x":{"irs":{"r":1,"i":["472264715"],"z":["14735"]}}},
 {"s":"FILLMORE WESLEYAN CHURCH","n":[["FILLMORE WESLEYAN CHURCH",1]],"x":{"irs":{"r":1,"i":["222512763"],"z":["14735"]}}},
 {"s":"FILLMORE YOUTH SOCCER","n":[["FILLMORE YOUTH SOCCER",1]],"x":{"irs":{"r":1,"i":["831554168"],"z":["14717"]}}},
-{"s":"FILM AND ENTERTAINMENT SOCCER TOURNAMENT","n":[["FILM AND ENTERTAINMENT SOCCER TOURNAMENT INC",1]],"x":{"irs":{"r":1,"i":["473241222"],"z":["10024"]}}},
-{"s":"FILM AT LINCOLN CENTER","n":[["FILM AT LINCOLN CENTER INC",1]],"x":{"irs":{"r":1,"i":["237042553"],"z":["10023"]}}},
-{"s":"FILM FLEADH FOUNDATION","n":[["FILM FLEADH FOUNDATION",1]],"x":{"irs":{"r":1,"i":["134051235"],"z":["11234"]}}},
-{"s":"FILM FORUM","n":[["FILM FORUM INC",1]],"x":{"irs":{"r":1,"i":["510175953"],"z":["10014"]}}},
-{"s":"FILM NEIGHBOR NETWORK","n":[["FILM NEIGHBOR NETWORK INC",1]],"x":{"irs":{"r":1,"i":["993248251"],"z":["14223"]}}}
+{"s":"FILM AND ENTERTAINMENT SOCCER TOURNAMENT","n":[["FILM AND ENTERTAINMENT SOCCER TOURNAMENT INC",1]],"x":{"irs":{"r":1,"i":["473241222"],"z":["10024"]}}}
 ]}

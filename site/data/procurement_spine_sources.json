@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "title": "Population-backed procurement spine observations for entity intelligence",
-  "observed_on": "2026-11-28",
-  "generated_at": "2026-11-28T15:52:28.007Z",
+  "observed_on": "2026-11-29",
+  "generated_at": "2026-11-29T02:23:37.471Z",
   "receipts": {
     "passport_join": "site/data/passport_sources/verification_receipts/passport_public_2026-07-30.json",
     "source_coverage": "entity_resolution/source_coverage.json",
@@ -54,7 +54,7 @@
       "coverage_status": "measured",
       "population_backed": true,
       "source_url": "https://www.checkbooknyc.com/api",
-      "pulled_at": "2026-11-28T15:52:28.007Z",
+      "pulled_at": "2026-11-29T02:23:37.471Z",
       "population": {
         "api_transaction_rows": 41196,
         "normalized_unique_contracts": 30154,
@@ -259197,6 +259197,61 @@
         "selection_bucket": "new_unique"
       },
       {
+        "prime_contract_id": "CTA181620278803865",
+        "contract_id": "CTA181620278803865",
+        "prime_vendor": "ARON SECURITY INC",
+        "agency": "Department of Health and Mental Hygiene",
+        "pin": "81627Z0003001",
+        "award_method": "MULTIPLE AWARDS",
+        "mwbe_category": "Non-M/WBE",
+        "duration": null,
+        "includes_subvendors": "No Data Entered",
+        "registration_date": "2026-11-24",
+        "start_date": "2026-11-29",
+        "date_ownership": {
+          "owner": "prime_vendor_slice",
+          "start_date_observations": [
+            "2026-11-29"
+          ],
+          "registration_date_observations": [
+            "2026-11-24"
+          ],
+          "conflicting_start_date_observations": false,
+          "conflicting_registration_date_observations": false
+        },
+        "industry": "Standardized Services",
+        "purpose": "Unarmed Security Guard and Related Services",
+        "document_code": "CTA1",
+        "contract_type": "REQUIREMENTS-SERVICES",
+        "contract_version": "2",
+        "parent_contract_id": "MMA185720268804928",
+        "status": "registered",
+        "current": 2259504,
+        "original": 2259504,
+        "spent": 0,
+        "start": "2026-11-29",
+        "end": "2031-11-28",
+        "registered": "2026-11-24",
+        "received": null,
+        "source_fiscal_years": [
+          "2027"
+        ],
+        "vendor_record_types": [
+          "Prime Vendor"
+        ],
+        "slice_counts": {
+          "prime": 1,
+          "subvendor": 0,
+          "other": 0
+        },
+        "subvendor_count": 0,
+        "exact_key_status": {
+          "contract_id": "exact",
+          "pin": "exact"
+        },
+        "selection_bucket": "new_unique"
+      },
+      {
         "prime_contract_id": "CTA184620278803834",
         "contract_id": "CTA184620278803834",
         "prime_vendor": "FRIENDS OF THE HIGH LINE INC",
@@ -275071,6 +275126,61 @@
         "spent": 0,
         "start": "2026-11-02",
         "end": "2027-07-02",
+        "registered": "2026-11-12",
+        "received": null,
+        "source_fiscal_years": [
+          "2027"
+        ],
+        "vendor_record_types": [
+          "Prime Vendor"
+        ],
+        "slice_counts": {
+          "prime": 1,
+          "subvendor": 0,
+          "other": 0
+        },
+        "subvendor_count": 0,
+        "exact_key_status": {
+          "contract_id": "exact",
+          "pin": "exact"
+        },
+        "selection_bucket": "new_unique"
+      },
+      {
+        "prime_contract_id": "CTA181620278803602",
+        "contract_id": "CTA181620278803602",
+        "prime_vendor": "UNIVERSAL PROTECTION SERVICE LLC",
+        "agency": "Department of Health and Mental Hygiene",
+        "pin": "81627Z0002001",
+        "award_method": "MULTIPLE AWARDS",
+        "mwbe_category": "Non-M/WBE",
+        "duration": null,
+        "includes_subvendors": "No Data Entered",
+        "registration_date": "2026-11-12",
+        "start_date": "2026-11-29",
+        "date_ownership": {
+          "owner": "prime_vendor_slice",
+          "start_date_observations": [
+            "2026-11-29"
+          ],
+          "registration_date_observations": [
+            "2026-11-12"
+          ],
+          "conflicting_start_date_observations": false,
+          "conflicting_registration_date_observations": false
+        },
+        "industry": "Standardized Services",
+        "purpose": "Unarmed Security Guard and Related Services",
+        "document_code": "CTA1",
+        "contract_type": "REQUIREMENTS-SERVICES",
+        "contract_version": "2",
+        "parent_contract_id": "MMA185720268804924",
+        "status": "registered",
+        "current": 12535952,
+        "original": 12535952,
+        "spent": 0,
+        "start": "2026-11-29",
+        "end": "2031-11-28",
         "registered": "2026-11-12",
         "received": null,
         "source_fiscal_years": [
@@ -338189,6 +338299,61 @@
         "selection_bucket": "new_unique"
       },
       {
+        "prime_contract_id": "CTA181620278803053",
+        "contract_id": "CTA181620278803053",
+        "prime_vendor": "INTER-CON SECURITY SYSTEMS INCORPORATED",
+        "agency": "Department of Health and Mental Hygiene",
+        "pin": "81627Z0001001",
+        "award_method": "MULTIPLE AWARDS",
+        "mwbe_category": "Hispanic American",
+        "duration": null,
+        "includes_subvendors": "No Data Entered",
+        "registration_date": "2026-10-07",
+        "start_date": "2026-11-29",
+        "date_ownership": {
+          "owner": "prime_vendor_slice",
+          "start_date_observations": [
+            "2026-11-29"
+          ],
+          "registration_date_observations": [
+            "2026-10-07"
+          ],
+          "conflicting_start_date_observations": false,
+          "conflicting_registration_date_observations": false
+        },
+        "industry": "Standardized Services",
+        "purpose": "Unarmed Security Guard and Related Services",
+        "document_code": "CTA1",
+        "contract_type": "REQUIREMENTS-SERVICES",
+        "contract_version": "2",
+        "parent_contract_id": "MMA185720268804934",
+        "status": "registered",
+        "current": 1129752,
+        "original": 1129752,
+        "spent": 0,
+        "start": "2026-11-29",
+        "end": "2031-11-28",
+        "registered": "2026-10-07",
+        "received": null,
+        "source_fiscal_years": [
+          "2027"
+        ],
+        "vendor_record_types": [
+          "Prime Vendor"
+        ],
+        "slice_counts": {
+          "prime": 1,
+          "subvendor": 0,
+          "other": 0
+        },
+        "subvendor_count": 0,
+        "exact_key_status": {
+          "contract_id": "exact",
+          "pin": "exact"
+        },
+        "selection_bucket": "new_unique"
+      },
+      {
         "prime_contract_id": "CTA185620278801267",
         "contract_id": "CTA185620278801267",
         "prime_vendor": "UNIVERSAL PROTECTION SERVICE LLC",
@@ -371524,6 +371689,61 @@
         "exact_key_status": {
           "contract_id": "exact",
           "pin": "unusable"
+        },
+        "selection_bucket": "new_unique"
+      },
+      {
+        "prime_contract_id": "CTA185020278802881",
+        "contract_id": "CTA185020278802881",
+        "prime_vendor": "CDB PRODUCTIONS LLC",
+        "agency": "Department of Design and Construction",
+        "pin": "85026Z0115001",
+        "award_method": "MULTIPLE AWARDS",
+        "mwbe_category": "Women (Non-Minority)",
+        "duration": null,
+        "includes_subvendors": "Not Required",
+        "registration_date": "2026-09-24",
+        "start_date": "2026-11-29",
+        "date_ownership": {
+          "owner": "prime_vendor_slice",
+          "start_date_observations": [
+            "2026-11-29"
+          ],
+          "registration_date_observations": [
+            "2026-09-24"
+          ],
+          "conflicting_start_date_observations": false,
+          "conflicting_registration_date_observations": false
+        },
+        "industry": "Professional Services",
+        "purpose": "SEK200387 - Infra CCL - TO",
+        "document_code": "CTA1",
+        "contract_type": "REQUIREMENTS-SERVICES",
+        "contract_version": "1",
+        "parent_contract_id": "MMA185020248806140",
+        "status": "registered",
+        "current": 215920,
+        "original": 215920,
+        "spent": 0,
+        "start": "2026-11-29",
+        "end": "2027-11-29",
+        "registered": "2026-09-24",
+        "received": null,
+        "source_fiscal_years": [
+          "2027"
+        ],
+        "vendor_record_types": [
+          "Prime Vendor"
+        ],
+        "slice_counts": {
+          "prime": 1,
+          "subvendor": 0,
+          "other": 0
+        },
+        "subvendor_count": 0,
+        "exact_key_status": {
+          "contract_id": "exact",
+          "pin": "exact"
         },
         "selection_bucket": "new_unique"
       },
@@ -833353,61 +833573,6 @@
         "selection_bucket": "passport_and_city_record"
       },
       {
-        "prime_contract_id": "CT184620268803987",
-        "contract_id": "CT184620268803987",
-        "prime_vendor": "TrueBounce, Inc.",
-        "agency": "Department of Parks and Recreation",
-        "pin": "84626C0351001",
-        "award_method": "SMALL PURCHASE - UNDER $5,000",
-        "mwbe_category": "Non-M/WBE",
-        "duration": null,
-        "includes_subvendors": "Not Required",
-        "registration_date": "2025-12-01",
-        "start_date": "2025-11-28",
-        "date_ownership": {
-          "owner": "prime_vendor_slice",
-          "start_date_observations": [
-            "2025-11-28"
-          ],
-          "registration_date_observations": [
-            "2025-12-01"
-          ],
-          "conflicting_start_date_observations": false,
-          "conflicting_registration_date_observations": false
-        },
-        "industry": "Goods",
-        "purpose": "To purchase Basketball Backboard Queens Valley Playground",
-        "document_code": "CT1",
-        "contract_type": "SUPPLIES/MATERIALS/EQUIPMENT",
-        "contract_version": "1",
-        "parent_contract_id": null,
-        "status": "registered",
-        "current": 2832,
-        "original": 2832,
-        "spent": 2832,
-        "start": "2025-11-28",
-        "end": "2026-01-30",
-        "registered": "2025-12-01",
-        "received": null,
-        "source_fiscal_years": [
-          "2026"
-        ],
-        "vendor_record_types": [
-          "Prime Vendor"
-        ],
-        "slice_counts": {
-          "prime": 1,
-          "subvendor": 0,
-          "other": 0
-        },
-        "subvendor_count": 0,
-        "exact_key_status": {
-          "contract_id": "exact",
-          "pin": "exact"
-        },
-        "selection_bucket": "new_unique"
-      },
-      {
         "prime_contract_id": "CT184620268803991",
         "contract_id": "CT184620268803991",
         "prime_vendor": "THE SHERWIN-WILLIAMS COMPANY",
@@ -833903,116 +834068,6 @@
         "selection_bucket": "new_unique"
       },
       {
-        "prime_contract_id": "CT104020263057280",
-        "contract_id": "CT104020263057280",
-        "prime_vendor": "LOTUS CONNECT LLC",
-        "agency": "Department of Education",
-        "pin": null,
-        "award_method": "SMALL PURCHASE - WRITTEN",
-        "mwbe_category": "Hispanic American",
-        "duration": null,
-        "includes_subvendors": "Not Required",
-        "registration_date": "2025-11-28",
-        "start_date": "2025-11-28",
-        "date_ownership": {
-          "owner": "prime_vendor_slice",
-          "start_date_observations": [
-            "2025-11-28"
-          ],
-          "registration_date_observations": [
-            "2025-11-28"
-          ],
-          "conflicting_start_date_observations": false,
-          "conflicting_registration_date_observations": false
-        },
-        "industry": "Not Classified",
-        "purpose": "MWBE-SERVICES",
-        "document_code": "CT1",
-        "contract_type": "REQUIREMENTS-SERVICES",
-        "contract_version": "1",
-        "parent_contract_id": null,
-        "status": "registered",
-        "current": 25000,
-        "original": 25000,
-        "spent": 24990,
-        "start": "2025-11-28",
-        "end": "2026-06-30",
-        "registered": "2025-11-28",
-        "received": null,
-        "source_fiscal_years": [
-          "2026"
-        ],
-        "vendor_record_types": [
-          "Prime Vendor"
-        ],
-        "slice_counts": {
-          "prime": 1,
-          "subvendor": 0,
-          "other": 0
-        },
-        "subvendor_count": 0,
-        "exact_key_status": {
-          "contract_id": "exact",
-          "pin": "unusable"
-        },
-        "selection_bucket": "new_unique"
-      },
-      {
-        "prime_contract_id": "CT104020263057674",
-        "contract_id": "CT104020263057674",
-        "prime_vendor": "SIMPLY ED",
-        "agency": "Department of Education",
-        "pin": null,
-        "award_method": "SMALL PURCHASE - WRITTEN",
-        "mwbe_category": "Non-M/WBE",
-        "duration": null,
-        "includes_subvendors": "Not Required",
-        "registration_date": "2025-11-28",
-        "start_date": "2025-11-28",
-        "date_ownership": {
-          "owner": "prime_vendor_slice",
-          "start_date_observations": [
-            "2025-11-28"
-          ],
-          "registration_date_observations": [
-            "2025-11-28"
-          ],
-          "conflicting_start_date_observations": false,
-          "conflicting_registration_date_observations": false
-        },
-        "industry": "Human Services",
-        "purpose": "3 BIDS-SERVICES",
-        "document_code": "CT1",
-        "contract_type": "PROGRAMS",
-        "contract_version": "1",
-        "parent_contract_id": null,
-        "status": "registered",
-        "current": 25000,
-        "original": 25000,
-        "spent": 24000,
-        "start": "2025-11-28",
-        "end": "2026-06-30",
-        "registered": "2025-11-28",
-        "received": null,
-        "source_fiscal_years": [
-          "2026"
-        ],
-        "vendor_record_types": [
-          "Prime Vendor"
-        ],
-        "slice_counts": {
-          "prime": 1,
-          "subvendor": 0,
-          "other": 0
-        },
-        "subvendor_count": 0,
-        "exact_key_status": {
-          "contract_id": "exact",
-          "pin": "unusable"
-        },
-        "selection_bucket": "new_unique"
-      },
-      {
         "prime_contract_id": "CT181620261406511",
         "contract_id": "CT181620261406511",
         "prime_vendor": "NEW YORK STATE CONFERENCE OF LOCAL MENTAL HYGIENE DIRECTORS",
@@ -834451,61 +834506,6 @@
           "pin": "exact"
         },
         "selection_bucket": "passport_and_city_record"
-      },
-      {
-        "prime_contract_id": "CT184620268803974",
-        "contract_id": "CT184620268803974",
-        "prime_vendor": "SITEONE LANDSCAPE SUPPLY",
-        "agency": "Department of Parks and Recreation",
-        "pin": "84626C0371001",
-        "award_method": "SMALL PURCHASE - UNDER $5,000",
-        "mwbe_category": "Non-M/WBE",
-        "duration": null,
-        "includes_subvendors": "Not Required",
-        "registration_date": "2025-11-28",
-        "start_date": "2025-11-28",
-        "date_ownership": {
-          "owner": "prime_vendor_slice",
-          "start_date_observations": [
-            "2025-11-28"
-          ],
-          "registration_date_observations": [
-            "2025-11-28"
-          ],
-          "conflicting_start_date_observations": false,
-          "conflicting_registration_date_observations": false
-        },
-        "industry": "Goods",
-        "purpose": "TO PURCHASE SCREENED TOPSOIL AND SEED BLEND FOR THE BRONX",
-        "document_code": "CT1",
-        "contract_type": "SUPPLIES/MATERIALS/EQUIPMENT",
-        "contract_version": "1",
-        "parent_contract_id": null,
-        "status": "registered",
-        "current": 4586.2,
-        "original": 4586.2,
-        "spent": 2096.2,
-        "start": "2025-11-28",
-        "end": "2026-01-09",
-        "registered": "2025-11-28",
-        "received": null,
-        "source_fiscal_years": [
-          "2026"
-        ],
-        "vendor_record_types": [
-          "Prime Vendor"
-        ],
-        "slice_counts": {
-          "prime": 1,
-          "subvendor": 0,
-          "other": 0
-        },
-        "subvendor_count": 0,
-        "exact_key_status": {
-          "contract_id": "exact",
-          "pin": "exact"
-        },
-        "selection_bucket": "new_unique"
       },
       {
         "prime_contract_id": "CT103520261407252",
@@ -835220,116 +835220,6 @@
         "exact_key_status": {
           "contract_id": "exact",
           "pin": "unusable"
-        },
-        "selection_bucket": "new_unique"
-      },
-      {
-        "prime_contract_id": "CT184620268803922",
-        "contract_id": "CT184620268803922",
-        "prime_vendor": "CASSONE LEASING INC",
-        "agency": "Department of Parks and Recreation",
-        "pin": "84626C0363001",
-        "award_method": "SMALL PURCHASE - UNDER $5,000",
-        "mwbe_category": "Women (Non-Minority)",
-        "duration": null,
-        "includes_subvendors": "Not Required",
-        "registration_date": "2025-11-25",
-        "start_date": "2025-11-28",
-        "date_ownership": {
-          "owner": "prime_vendor_slice",
-          "start_date_observations": [
-            "2025-11-28"
-          ],
-          "registration_date_observations": [
-            "2025-11-25"
-          ],
-          "conflicting_start_date_observations": false,
-          "conflicting_registration_date_observations": false
-        },
-        "industry": "Goods",
-        "purpose": "BKOPS-Ground Level Storage Container for Coney Island",
-        "document_code": "CT1",
-        "contract_type": "SUPPLIES/MATERIALS/EQUIPMENT",
-        "contract_version": "1",
-        "parent_contract_id": null,
-        "status": "registered",
-        "current": 8582,
-        "original": 8582,
-        "spent": 8582,
-        "start": "2025-11-28",
-        "end": "2026-01-13",
-        "registered": "2025-11-25",
-        "received": null,
-        "source_fiscal_years": [
-          "2026"
-        ],
-        "vendor_record_types": [
-          "Prime Vendor"
-        ],
-        "slice_counts": {
-          "prime": 1,
-          "subvendor": 0,
-          "other": 0
-        },
-        "subvendor_count": 0,
-        "exact_key_status": {
-          "contract_id": "exact",
-          "pin": "exact"
-        },
-        "selection_bucket": "new_unique"
-      },
-      {
-        "prime_contract_id": "CT184620268803935",
-        "contract_id": "CT184620268803935",
-        "prime_vendor": "DESCHAMPS MAT SYSTEMS INC",
-        "agency": "Department of Parks and Recreation",
-        "pin": "84626C0366001",
-        "award_method": "SMALL PURCHASE - UNDER $5,000",
-        "mwbe_category": "Non-M/WBE",
-        "duration": null,
-        "includes_subvendors": "Not Required",
-        "registration_date": "2025-11-25",
-        "start_date": "2025-11-28",
-        "date_ownership": {
-          "owner": "prime_vendor_slice",
-          "start_date_observations": [
-            "2025-11-28"
-          ],
-          "registration_date_observations": [
-            "2025-11-25"
-          ],
-          "conflicting_start_date_observations": false,
-          "conflicting_registration_date_observations": false
-        },
-        "industry": "Goods",
-        "purpose": "BKOPS-MOBI MATS for Brooklyn OperationsÂ",
-        "document_code": "CT1",
-        "contract_type": "SUPPLIES/MATERIALS/EQUIPMENT",
-        "contract_version": "1",
-        "parent_contract_id": null,
-        "status": "registered",
-        "current": 17962.5,
-        "original": 17962.5,
-        "spent": 17962.5,
-        "start": "2025-11-28",
-        "end": "2026-01-08",
-        "registered": "2025-11-25",
-        "received": null,
-        "source_fiscal_years": [
-          "2026"
-        ],
-        "vendor_record_types": [
-          "Prime Vendor"
-        ],
-        "slice_counts": {
-          "prime": 1,
-          "subvendor": 0,
-          "other": 0
-        },
-        "subvendor_count": 0,
-        "exact_key_status": {
-          "contract_id": "exact",
-          "pin": "exact"
         },
         "selection_bucket": "new_unique"
       },
@@ -836657,61 +836547,6 @@
         "selection_bucket": "passport_only"
       },
       {
-        "prime_contract_id": "CTA184620267201966",
-        "contract_id": "CTA184620267201966",
-        "prime_vendor": "UNIVERSAL TESTING & INSPECTION SERVICES INC",
-        "agency": "Department of Parks and Recreation",
-        "pin": "84622P8002KXLR001",
-        "award_method": "MULTIPLE AWARDS",
-        "mwbe_category": "Non-M/WBE",
-        "duration": null,
-        "includes_subvendors": "Not Required",
-        "registration_date": "2025-11-21",
-        "start_date": "2025-11-28",
-        "date_ownership": {
-          "owner": "prime_vendor_slice",
-          "start_date_observations": [
-            "2025-11-28"
-          ],
-          "registration_date_observations": [
-            "2025-11-21"
-          ],
-          "conflicting_start_date_observations": false,
-          "conflicting_registration_date_observations": false
-        },
-        "industry": "Professional Services",
-        "purpose": "M108-219M East River Esplanade Phase 2 Reconstruct WO#4R",
-        "document_code": "CTA1",
-        "contract_type": "CONSULTANT",
-        "contract_version": "1",
-        "parent_contract_id": "MMA184620258803839",
-        "status": "registered",
-        "current": 82070,
-        "original": 82070,
-        "spent": 0,
-        "start": "2025-11-28",
-        "end": "2027-11-28",
-        "registered": "2025-11-21",
-        "received": null,
-        "source_fiscal_years": [
-          "2026"
-        ],
-        "vendor_record_types": [
-          "Prime Vendor"
-        ],
-        "slice_counts": {
-          "prime": 1,
-          "subvendor": 0,
-          "other": 0
-        },
-        "subvendor_count": 0,
-        "exact_key_status": {
-          "contract_id": "exact",
-          "pin": "exact"
-        },
-        "selection_bucket": "passport_only"
-      },
-      {
         "prime_contract_id": "MA104020269675490",
         "contract_id": "MA104020269675490",
         "prime_vendor": "THE GORDIAN GROUP, INC.",
@@ -837260,61 +837095,6 @@
           "pin": "exact"
         },
         "selection_bucket": "passport_and_city_record"
-      },
-      {
-        "prime_contract_id": "CT105620261404833",
-        "contract_id": "CT105620261404833",
-        "prime_vendor": "CEN-MED ENTERPRISES INC",
-        "agency": "Police Department",
-        "pin": null,
-        "award_method": "SM PURCH GOODS SERVICES 100K",
-        "mwbe_category": "Asian American",
-        "duration": null,
-        "includes_subvendors": "Not Required",
-        "registration_date": "2025-11-19",
-        "start_date": "2025-11-28",
-        "date_ownership": {
-          "owner": "prime_vendor_slice",
-          "start_date_observations": [
-            "2025-11-28"
-          ],
-          "registration_date_observations": [
-            "2025-11-19"
-          ],
-          "conflicting_start_date_observations": false,
-          "conflicting_registration_date_observations": false
-        },
-        "industry": "Goods",
-        "purpose": "ANNUAL FULL SERVICE FOR BRUKER D8 ADVANCE W/DAVINCI XRD SYST",
-        "document_code": "CT1",
-        "contract_type": "WORK/LABOR",
-        "contract_version": "1",
-        "parent_contract_id": null,
-        "status": "registered",
-        "current": 29727.5,
-        "original": 29727.5,
-        "spent": 29727.5,
-        "start": "2025-11-28",
-        "end": "2026-06-30",
-        "registered": "2025-11-19",
-        "received": null,
-        "source_fiscal_years": [
-          "2026"
-        ],
-        "vendor_record_types": [
-          "Prime Vendor"
-        ],
-        "slice_counts": {
-          "prime": 1,
-          "subvendor": 0,
-          "other": 0
-        },
-        "subvendor_count": 0,
-        "exact_key_status": {
-          "contract_id": "exact",
-          "pin": "unusable"
-        },
-        "selection_bucket": "new_unique"
       },
       {
         "prime_contract_id": "CT105620261405071",
@@ -846220,12 +846000,12 @@
     "checkbook_contracts": {
       "graph_cap": null,
       "graph_source": "rows.checkbook_contracts",
-      "graph_rows": 10725,
+      "graph_rows": 10721,
       "selected_buckets": {
         "passport_and_city_record": 1658,
-        "passport_only": 84,
+        "passport_only": 83,
         "city_record_only": 1052,
-        "new_unique": 7931
+        "new_unique": 7928
       },
       "strategy": "City Record Award publication: valid amount (0 < x < $10B) and start/registration within 365 days; no separate row cap",
       "receipt": "warehouse/receipts/proof/checkbook_contracts_population_latest.json"

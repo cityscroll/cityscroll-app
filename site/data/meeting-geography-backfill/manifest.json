@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.meeting_geography_backfill_manifest.v1",
-  "generation": "refresh-794c61195fe7",
-  "built_at": "2026-11-28T17:51:55.204Z",
+  "generation": "refresh-685b8d29aa18",
+  "built_at": "2026-11-29T05:20:39.288Z",
   "counts": {
     "input_rows": 1207,
     "processed_rows": 1207,
@@ -19,5 +19,5 @@
     }
   },
   "refresh": true,
-  "active_generation": "refresh-794c61195fe7"
+  "active_generation": "refresh-685b8d29aa18"
 }

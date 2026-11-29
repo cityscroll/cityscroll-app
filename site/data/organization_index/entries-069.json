@@ -1,4 +1,20 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"cc6dfd2ea3f4178d","shard":69,"first_ordinal":116504,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":69,"first_ordinal":116488,"entries":[
+{"s":"PROCESSING FOUNDATION","n":[["PROCESSING FOUNDATION",1]],"x":{"irs":{"r":1,"i":["460830259"],"z":["10002"]}}},
+{"s":"PROCESSIONAL ARTS WORKSHOP","n":[["PROCESSIONAL ARTS WORKSHOP",1]],"x":{"irs":{"r":1,"i":["261650956"],"z":["12571"]}}},
+{"s":"PROCIDA BEREAN","n":[["PROCIDA BEREAN LLC",1]],"x":{"dbe":{"r":1,"i":["PROCIDA BEREAN LLC"]}}},
+{"s":"PROCIDA CONSTRUCTION","n":[["PROCIDA CONSTRUCTION CORP",1]],"x":{"dbe":{"r":1,"i":["PROCIDA CONSTRUCTION CORP"]}}},
+{"s":"PROCIDA REALTY CONSTRUCTION","n":[["PROCIDA REALTY & CONSTRUCTION",1]],"x":{"dbe":{"r":1,"i":["PROCIDA REALTY & CONSTRUCTION"]}}},
+{"s":"PROCKOW CHARITABLE TR AC1P08","n":[["PROCKOW CHARITABLE TR AC1P08",1]],"x":{"irs":{"r":1,"i":["376737689"],"z":["11530"]}}},
+{"s":"PROCLAIM GOSPEL CHRISTIAN CHURCH","n":[["PROCLAIM GOSPEL CHRISTIAN CHURCH",1]],"x":{"irs":{"r":1,"i":["474820812"],"z":["11365"]}}},
+{"s":"PROCLAIM-EVANGELISTIC MUSIC MINISTRY","n":[["PROCLAIM-EVANGELISTIC MUSIC MINISTRY",1]],"x":{"irs":{"r":1,"i":["161594849"],"z":["14534"]}}},
+{"s":"PROCLAIMING LIBERTY IN CHRIST CHRISTIAN CHURCH","n":[["PROCLAIMING LIBERTY IN CHRIST CHRISTIAN CHURCH INC",1]],"x":{"irs":{"r":1,"i":["471168843"],"z":["11249"]}}},
+{"s":"PROCLEAN MAINTENANCE SYSTEMS","n":[["Proclean Maintenance Systems, Inc.",1]],"x":{"sbs":{"r":1,"i":["102219"],"z":["10454"],"p":["MBE"]}}},
+{"s":"PROCOMM SYSTEMS","n":[["Procomm Systems, Inc.",1]],"x":{"dol":{"r":1,"i":["25-64ZSK-CR"],"z":["08865"]}}},
+{"s":"PROCON CONSTRUCTION GROUP","n":[["Procon Construction Group LLC",1]],"x":{"sbs":{"r":1,"i":["379091"],"z":["11216"],"p":["WBE"]}}},
+{"s":"PROCON CONTRACTING L L C","n":[["Procon Contracting, L.L.C.",1]],"x":{"dol":{"r":1,"i":["26-634KF-CR"],"z":["13851"]}}},
+{"s":"PROCREATE COFFEE","n":[["Procreate Coffee LLC",1]],"x":{"sbs":{"r":1,"i":["326459"],"z":["11232"],"p":["WBE"]}}},
+{"s":"PROCTOR CLASS OF 76 SENIOR CHALLENGE AWARD","n":[["PROCTOR CLASS OF 76 SENIOR CHALLENGE AWARD INC",1]],"x":{"irs":{"r":1,"i":["874704155"],"z":["13078"]}}},
+{"s":"PROCTOR ENTERPRISES","n":[["PROCTOR ENTERPRISES, INC.",1]],"x":{"dol":{"r":1,"i":["25-67G99-CR"],"z":["14561"]}}},
 {"s":"PROCTOR FOOTBALL BOOSTERS","n":[["PROCTOR FOOTBALL BOOSTERS INC",1]],"x":{"irs":{"r":1,"i":["871687032"],"z":["13502"]}}},
 {"s":"PROCTOR HOPSON POST MEMORIAL ASSOCIATION","n":[["PROCTOR HOPSON POST MEMORIAL ASSOCIATION INCORPORATED",1]],"x":{"irs":{"r":1,"i":["112910678"],"z":["11433"]}}},
 {"s":"PROCTOR M TUW FBO SCHOOL AND CHURCH","n":[["PROCTOR M TUW FBO SCHOOL AND CHURCH",1]],"x":{"irs":{"r":1,"i":["036005083"],"z":["14240"]}}},
@@ -1551,13 +1567,5 @@
 {"s":"QUALITAS OF LIFE FOUNDATION","n":[["QUALITAS OF LIFE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["061833489"],"z":["10020"]}}},
 {"s":"QUALITY AIR ABATEMENT","n":[["QUALITY AIR ABATEMENT INC",1]],"x":{"dol":{"r":1,"i":["25-6HRYS-CR"],"z":["11372"]}}},
 {"s":"QUALITY AIR HEATING COOLING","n":[["QUALITY AIR HEATING & COOLING, INC.",1]],"x":{"dol":{"r":1,"i":["26-9YOUF-CR"],"z":["10977"]}}},
-{"s":"QUALITY AND ASSURANCE TECH","n":[["Quality and Assurance Tech Corp.",7],["Quality  and  Assurance Tech Corp.",2]],"x":{"ocp":{"r":9,"a":2518284.14,"l":"2023-06-01","c":9,"i":["20230413101","20230523102","20230523103","20200617015","20200617017"]}}},
-{"s":"QUALITY AND ASSURANCE TECHNOLOGY","n":[["QUALITY AND ASSURANCE TECHNOLOGY CORP",155],["Quality and Assurance Technology Corp.",97],["Quality and Assurance Technology Corp",12],["Quality And Assurance Technology Corp.",6],["Quality and Assurance Technology",6],["Quality  and  Assurance Technology Corp",3],["Quality  and  Assurance Technology Corp.",2],["Quality and Assurance Technology Corporation",2],["QUALITY AND ASSURANCE TECHNOLOGY CORP.",1],["Quality  and  Assurance Technology",1]],"N":15,"x":{"ocp":{"r":132,"a":47413736.43,"l":"2026-10-22","c":132,"i":["20261016003","20261009007","20260930020","20260831007","20260714028"]},"cbr":{"r":63,"a":8188331.6,"l":"2026-11-13","c":63,"i":["CT181620271406976","CT181620271406979","CT182620271404187","CT184120278803306","CT185820278803197"],"m":["Hispanic American","Non-M/WBE"]},"ppt":{"r":72,"a":39345309.09,"l":"2026-07-13","c":72,"i":["CT1-816-20268808697","CT1-841-20278801226","CT1-816-20268808295","CT1-068-20268806701","CT1-856-20268806301"]},"cbv":{"r":20,"l":"2026-11-13","c":20,"i":["CT181620271406979","CT182620271404187","CT184120278803306","CT185820278803197","CT115620278801952"],"m":["Hispanic American"]},"dbe":{"r":1,"i":["QUALITY AND ASSURANCE TECHNOLOGY CORP."]},"sbs":{"r":1,"i":["4207"],"z":["11961"],"p":["MBE"]},"sca":{"r":1,"i":["QUALITY AND ASSURANCE TECHNOLOGY"],"z":["11961"]}}},
-{"s":"QUALITY AND ASSURANCE TECHNOLOGY CORP DBA QNA TECH","n":[["Quality  and  Assurance Technology Corp. dba QnA Tech",2]],"x":{"ocp":{"r":2,"a":449625,"l":"2020-12-28","i":["20201224102","20170828003"]}}},
-{"s":"QUALITY AND ASSURANCE TECHNOLOGY CORP DBA/ QNA TECH","n":[["Quality and Assurance Technology Corp. dba/ QnA Tech",2]],"x":{"ocp":{"r":2,"a":448082,"l":"2025-10-06","i":["20250929011","20170503015"]}}},
-{"s":"QUALITY AND ASSURANCE TECHNOLOGY GROUP","n":[["Quality and Assurance Technology Group",1]],"x":{"ocp":{"r":1,"a":43811.43,"l":"2019-05-07","i":["20190506007"]}}},
-{"s":"QUALITY AND ASSURANCE TECHNOLOGY GROUP DBA QNA TECH","n":[["Quality and Assurance Technology Group dba QNA Tech",2]],"x":{"ocp":{"r":2,"a":184710.51,"l":"2026-06-29","i":["20260622001","20190815007"]}}},
-{"s":"QUALITY ASSOCIATES","n":[["Quality Associates, Inc.",1]],"x":{"ocp":{"r":1,"a":156396,"l":"2020-12-24","i":["20201217107"]}}},
-{"s":"QUALITY BLINDS","n":[["Quality Blinds, Inc.",1]],"x":{"dol":{"r":1,"i":["24-64F6C-CR"],"z":["11205"]}}},
-{"s":"QUALITY BUILDERS GROUP","d":[["Quality Builders Group",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["328069"],"z":["11364"],"p":["WBE"]}}}
+{"s":"QUALITY AND ASSURANCE TECH","n":[["Quality and Assurance Tech Corp.",7],["Quality  and  Assurance Tech Corp.",2]],"x":{"ocp":{"r":9,"a":2518284.14,"l":"2023-06-01","c":9,"i":["20230413101","20230523102","20230523103","20200617015","20200617017"]}}}
 ]}

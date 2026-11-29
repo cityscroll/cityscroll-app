@@ -1,4 +1,5 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"cc6dfd2ea3f4178d","shard":18,"first_ordinal":30104,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":18,"first_ordinal":30103,"entries":[
+{"s":"CHURCH OF GOD OF CLARKSON AVE","n":[["CHURCH OF GOD OF CLARKSON AVE",1]],"x":{"irs":{"r":1,"i":["113164888"],"z":["11212"]}}},
 {"s":"CHURCH OF GOD OF COLLEGE AVE","n":[["CHURCH OF GOD OF COLLEGE AVE",1]],"x":{"irs":{"r":1,"i":["134102409"],"z":["10456"]}}},
 {"s":"CHURCH OF GOD OF CROTONA AVENUE","n":[["CHURCH OF GOD OF CROTONA AVENUE INC",1]],"x":{"irs":{"r":1,"i":["900340160"],"z":["10469"]}}},
 {"s":"CHURCH OF GOD OF FORT INDEPENDENCE","n":[["CHURCH OF GOD OF FORT INDEPENDENCE INC",1]],"x":{"irs":{"r":1,"i":["133714761"],"z":["10463"]}}},
@@ -1564,6 +1565,5 @@
 {"s":"CLOTHIDE GRANT MORGAN FOUNDATION","n":[["CLOTHIDE GRANT MORGAN FOUNDATION",1]],"x":{"irs":{"r":1,"i":["414308719"],"z":["11234"]}}},
 {"s":"CLOTHING TOOL FUND OF THE ELECTRICAL INDUSTRY TR","n":[["CLOTHING & TOOL FUND OF THE ELECTRICAL INDUSTRY TR",1]],"x":{"irs":{"r":1,"i":["113105790"],"z":["11365"]}}},
 {"s":"CLOUD AND THINGS","d":[["Cloud and Things",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["3897"],"z":["12180"],"p":["MBE"]}}},
-{"s":"CLOUD CONTINEO","n":[["Cloud Contineo Inc.",1]],"x":{"sbs":{"r":1,"i":["379323"],"z":["11209"],"p":["MBE","WBE"]}}},
-{"s":"CLOUD COPILOT","d":[["Cloud Copilot",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["100615"],"z":["34275"],"p":["MBE","WBE"]}}}
+{"s":"CLOUD CONTINEO","n":[["Cloud Contineo Inc.",1]],"x":{"sbs":{"r":1,"i":["379323"],"z":["11209"],"p":["MBE","WBE"]}}}
 ]}

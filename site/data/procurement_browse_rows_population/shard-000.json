@@ -48209,38 +48209,6 @@
       "method_family": "ordinary_5_plus_10"
     },
     {
-      "procurement_id": "procurement:contract:CT104020263057280",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020263057280",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT104020263057280:LOTUS CONNECT LLC:prime-vendor:2025-11-28"
-      ],
-      "start_date": "2025-11-28",
-      "end_date": "2026-06-30",
-      "agency_id": null,
-      "agency_name": "Department of Education",
-      "short_title": "MWBE-SERVICES",
-      "pin": null,
-      "contract_id": "CT104020263057280",
-      "contract_amount": 25000,
-      "vendor_name": "LOTUS CONNECT LLC",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - WRITTEN",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Education · LOTUS CONNECT LLC · $25,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_5_plus_10"
-    },
-    {
       "procurement_id": "procurement:contract:CT104020263057405",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT104020263057405",
       "procurement_stages": [
@@ -48297,38 +48265,6 @@
         "registered"
       ],
       "additional_description_1": "Department of Education · WESTCHESTER BARBER ACADEMY · $25,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_5_plus_10"
-    },
-    {
-      "procurement_id": "procurement:contract:CT104020263057674",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020263057674",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT104020263057674:SIMPLY ED:prime-vendor:2025-11-28"
-      ],
-      "start_date": "2025-11-28",
-      "end_date": "2026-06-30",
-      "agency_id": null,
-      "agency_name": "Department of Education",
-      "short_title": "3 BIDS-SERVICES",
-      "pin": null,
-      "contract_id": "CT104020263057674",
-      "contract_amount": 25000,
-      "vendor_name": "SIMPLY ED",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - WRITTEN",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Education · SIMPLY ED · $25,000",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -188413,37 +188349,6 @@
         "checkbook_contracts"
       ],
       "method_family": "ordinary_5_plus_10"
-    },
-    {
-      "procurement_id": "procurement:contract:CT105620261404833",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT105620261404833",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT105620261404833:CEN-MED ENTERPRISES INC:prime-vendor:2025-11-19"
-      ],
-      "start_date": "2025-11-28",
-      "end_date": "2026-06-30",
-      "agency_id": null,
-      "agency_name": "Police Department",
-      "short_title": "ANNUAL FULL SERVICE FOR BRUKER D8 ADVANCE W/DAVINCI XRD SYST",
-      "pin": null,
-      "contract_id": "CT105620261404833",
-      "contract_amount": 29727.5,
-      "vendor_name": "CEN-MED ENTERPRISES INC",
-      "official_url": null,
-      "selection_method_description": "SM PURCH GOODS SERVICES 100K",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Police Department · CEN-MED ENTERPRISES INC · $29,727.5",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
     },
     {
       "procurement_id": "procurement:contract:CT105620261405071",
@@ -516451,6 +516356,99 @@
         "passport_public_contracts"
       ],
       "method_family": "mwbe_small_purchase"
+    },
+    {
+      "procurement_id": "procurement:contract:CT181620248804672",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248804672",
+      "procurement_stages": [
+        "award",
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "city_record:20231223111",
+        "passport_public_contracts:contract:81624W0002001:4983132"
+      ],
+      "request_id": "20231223111",
+      "start_date": "2023-09-01",
+      "end_date": "2024-08-31",
+      "agency_id": null,
+      "agency_name": "Health and Mental Hygiene",
+      "short_title": "Plumber Contractor To Provide Plumbing Services at DOHMH Facilities",
+      "pin": "81624W0002001",
+      "contract_id": "CT181620248804672",
+      "contract_amount": 1000000,
+      "vendor_name": "JOSEPHINE THE PLUMBER LLC",
+      "official_url": null,
+      "selection_method_description": "MWBE Non Competitive Small Purchase",
+      "process_states": [
+        "award",
+        "registered"
+      ],
+      "additional_description_1": "Health and Mental Hygiene · JOSEPHINE THE PLUMBER LLC · $1,000,000",
+      "notice_evidence": [
+        {
+          "request_id": "20231223111",
+          "type_of_notice_description": "Award",
+          "short_title": "Plumber Contractor To Provide Plumbing Services at DOHMH Facilities",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2024-01-02",
+          "href": "/notices/20231223111"
+        }
+      ],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "city_record",
+        "passport_public_contracts"
+      ],
+      "method_family": "mwbe_small_purchase"
+    },
+    {
+      "procurement_id": "procurement:contract:CT181620248804920",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248804920",
+      "procurement_stages": [
+        "award",
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "city_record:20240202107",
+        "passport_public_contracts:contract:81624U0014001:5041558"
+      ],
+      "request_id": "20240202107",
+      "start_date": "2023-07-01",
+      "end_date": "2024-06-30",
+      "agency_id": null,
+      "agency_name": "Health and Mental Hygiene",
+      "short_title": "Occupational Safety Training for Environmental Health",
+      "pin": "81624U0014001",
+      "contract_id": "CT181620248804920",
+      "contract_amount": 37050,
+      "vendor_name": "Big Apple Occupational Safety",
+      "official_url": null,
+      "selection_method_description": "Subscription",
+      "process_states": [
+        "award",
+        "registered"
+      ],
+      "additional_description_1": "Health and Mental Hygiene · Big Apple Occupational Safety · $37,050",
+      "notice_evidence": [
+        {
+          "request_id": "20240202107",
+          "type_of_notice_description": "Award",
+          "short_title": "Occupational Safety Training for Environmental Health",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2024-02-08",
+          "href": "/notices/20240202107"
+        }
+      ],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "city_record",
+        "passport_public_contracts"
+      ]
     }
   ]
 }

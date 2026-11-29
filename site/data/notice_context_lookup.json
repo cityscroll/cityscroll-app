@@ -2,7 +2,7 @@
   "schema_version": 1,
   "delivery_tier": "resident-snapshot",
   "source": "site/data/money_resident_snapshot.json",
-  "source_generated_at": "2026-11-28T16:13:23.657Z",
+  "source_generated_at": "2026-11-29T02:24:01.261Z",
   "count": 380,
   "by_notice": {
     "20261112004": {

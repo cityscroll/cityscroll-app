@@ -1,4 +1,18 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"cc6dfd2ea3f4178d","shard":80,"first_ordinal":135208,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":80,"first_ordinal":135194,"entries":[
+{"s":"ST PETERS EVANGELICAL LUTHERAN CHURCH IN THE BOROUGH OF BROOKLYN","n":[["ST PETERS EVANGELICAL LUTHERAN CHURCH IN THE BOROUGH OF BROOKLYN",1]],"x":{"irs":{"r":1,"i":["111797192"],"z":["11208"]}}},
+{"s":"ST PETERS EVANGELICAL LUTHERAN CHURCH OF HUNTINGTON N Y","n":[["ST PETERS EVANGELICAL LUTHERAN CHURCH OF HUNTINGTON N Y",1]],"x":{"irs":{"r":1,"i":["111802823"],"z":["11746"]}}},
+{"s":"ST PETERS FUND FOR SPECIAL MINISTRY","n":[["ST PETERS FUND FOR SPECIAL MINISTRY INC",1]],"x":{"irs":{"r":1,"i":["205932226"],"z":["11746"]}}},
+{"s":"ST PETERS HEALTH PARTNERS","n":[["ST PETERS HEALTH PARTNERS",1]],"x":{"irs":{"r":1,"i":["453570715"],"z":["12208"]}}},
+{"s":"ST PETERS HEALTH PARTNERS MEDICAL ASSOCIATES","n":[["ST PETERS HEALTH PARTNERS MEDICAL ASSOCIATES PC",1]],"x":{"irs":{"r":1,"i":["461177336"],"z":["12208"]}}},
+{"s":"ST PETERS HOSPITAL","n":[["ST PETERS HOSPITAL",1]],"x":{"irs":{"r":1,"i":["141348692"],"z":["12208"]}}},
+{"s":"ST PETERS HOSPITAL FOUNDATION","n":[["ST PETERS HOSPITAL FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["222262982"],"z":["12208"]}}},
+{"s":"ST PETERS ITALIAN CHURCH HOUSING DEVELOPMENT FUND","n":[["ST PETERS ITALIAN CHURCH HOUSING DEVELOPMENT FUND CO INC",1]],"x":{"irs":{"r":1,"i":["161126883"],"z":["13203"]}}},
+{"s":"ST PETERS KITCHEN","n":[["ST PETERS KITCHEN INC",1]],"x":{"irs":{"r":1,"i":["203278460"],"z":["14611"]}}},
+{"s":"ST PETERS KNANAYA CHURCH","n":[["ST PETERS KNANAYA CHURCH INC",1]],"x":{"irs":{"r":1,"i":["112995845"],"z":["10703"]}}},
+{"s":"ST PETERS LUTHERAN CHURCH","n":[["ST PETERS LUTHERAN CHURCH",3]],"x":{"cbr":{"r":1,"a":637500,"l":"2026-10-20","i":["CT106920278802766"],"m":["Non-M/WBE"]},"irs":{"r":2,"i":["156023357","160758050"],"z":["13478","14132"]}}},
+{"s":"ST PETERS LUTHERAN CHURCH OF MANHATTAN","n":[["ST PETERS LUTHERAN CHURCH OF MANHATTAN INC",1]],"x":{"irs":{"r":1,"i":["131656685"],"z":["10022"]}}},
+{"s":"ST PETERS OUTREACH MINISTRY","n":[["ST PETERS OUTREACH MINISTRY INC",1]],"x":{"irs":{"r":1,"i":["851989018"],"z":["13662"]}}},
+{"s":"ST PETERS PARISH","n":[["ST PETERS PARISH",1]],"x":{"irs":{"r":1,"i":["150532102"],"z":["13662"]}}},
 {"s":"ST PETERS PAROCHIAL ELEMENTARY SCHOOL","n":[["ST PETERS PAROCHIAL ELEMENTARY SCHOOL",1]],"x":{"irs":{"r":1,"i":["132693063"],"z":["10927"]}}},
 {"s":"ST PETERS PENTECOSTAL TABERNACLE DELIVERANCE CENTER","n":[["ST PETERS PENTECOSTAL TABERNACLE DELIVERANCE CENTER INC",1]],"x":{"irs":{"r":1,"i":["412238566"],"z":["10459"]}}},
 {"s":"ST PETERS ROMAN CATHOLIC CHURCH","n":[["ST PETERS ROMAN CATHOLIC CHURCH",2]],"x":{"irs":{"r":2,"i":["131740374","160809668"],"z":["10705","14092"]}}},
@@ -1573,14 +1587,5 @@
 {"s":"STRATEGIC CONSTRUCTION","n":[["STRATEGIC CONSTRUCTION CORP.",1]],"x":{"dbe":{"r":1,"i":["STRATEGIC CONSTRUCTION CORP."]}}},
 {"s":"STRATEGIC CONSULTING PARTNERS","d":[["Strategic Consulting Partners",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-64KDO-CR"],"z":["17055"]}}},
 {"s":"STRATEGIC EDUCATION RESEARCH PARTNERSHIP INSTITUTE","n":[["STRATEGIC EDUCATION RESEARCH PARTNERSHIP INSTITUTE",19]],"x":{"cbr":{"r":14,"a":625000,"l":"2026-09-09","c":14,"i":["CT104020273011065","CT104020273011194","CT104020263170480","CT104020263067434","CT104020263047003"],"m":["Non-M/WBE"]},"cbv":{"r":4,"l":"2026-09-09","i":["CT104020273011065","CT104020273011194","CT104020263170480","CT104020263067434"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["STRATEGIC EDUCATION RESEARCH PARTNERSHIP INSTITUTE"]}}},
-{"s":"STRATEGIC HUMAN RESOURCES","n":[["Strategic Human Resources, Inc.",1]],"x":{"ocp":{"r":1,"a":25000,"l":"2003-07-03","i":["20030626007"]}}},
-{"s":"STRATEGIC INQUIRY CONSULTING","n":[["STRATEGIC INQUIRY CONSULTING LLC",1],["Strategic Inquiry Consulting LLC",1]],"x":{"dbe":{"r":1,"i":["STRATEGIC INQUIRY CONSULTING LLC"]},"sbs":{"r":1,"i":["16320"],"z":["10538"],"p":["WBE"]}}},
-{"s":"STRATEGIC INVESTMENT SOLUTIONS","n":[["Strategic Investment Solutions Inc",4],["STRATEGIC INVESTMENT SOLUTIONS INC",1],["Strategic Investment Solutions Inc.",1]],"x":{"ocp":{"r":5,"a":2790000,"l":"2015-08-11","i":["20150804010","20141117006","20111107019","20090223008","20060531005"]},"dbe":{"r":1,"i":["STRATEGIC INVESTMENT SOLUTIONS INC"]}}},
-{"s":"STRATEGIC OPPORTUNITIES ACHIEVING RESULTS","n":[["STRATEGIC OPPORTUNITIES ACHIEVING RESULTS",1]],"x":{"irs":{"r":1,"i":["465302759"],"z":["11758"]}}},
-{"s":"STRATEGIC PRODUCTS AND SERVICES","n":[["STRATEGIC PRODUCTS AND SERVICES INC",1]],"x":{"dbe":{"r":1,"i":["STRATEGIC PRODUCTS AND SERVICES INC"]}}},
-{"s":"STRATEGIC RESOURCES MANAGEMENT","n":[["STRATEGIC RESOURCES MANAGEMENT CORP",1]],"x":{"irs":{"r":1,"i":["611794812"],"z":["13104"]}}},
-{"s":"STRATEGIC SAFETY DYNAMICS","n":[["STRATEGIC SAFETY DYNAMICS LLC",4]],"x":{"ocp":{"r":3,"a":1489792.4,"l":"2021-11-19","i":["20211112111","20211026117","20171213020"]},"ppt":{"r":1,"a":24325.7,"l":"2021-11-12","i":["CT1-057-20228803876"]}}},
-{"s":"STRATEGIC SAFETY SOLUTIONS","n":[["Strategic Safety Solutions LLC",1]],"x":{"sbs":{"r":1,"i":["2889"],"z":["10950"],"p":["WBE"]}}},
-{"s":"STRATEGIC SECURITY","n":[["STRATEGIC SECURITY CORP",3],["STRATEGIC SECURITY CORP.",1]],"x":{"ocp":{"r":1,"a":54000000,"l":"2025-04-21","i":["20250415005"]},"cbr":{"r":1,"a":54000000,"l":"2025-04-14","i":["MMA101720258806537"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":54000000,"l":"2025-04-14","i":["MMA1-017-20258806537"]},"dbe":{"r":1,"i":["STRATEGIC SECURITY CORP."]}}},
-{"s":"STRATEGIC VALUE PARTNERS","n":[["STRATEGIC VALUE PARTNERS LLC",1]],"x":{"dbe":{"r":1,"i":["STRATEGIC VALUE PARTNERS LLC"]}}}
+{"s":"STRATEGIC HUMAN RESOURCES","n":[["Strategic Human Resources, Inc.",1]],"x":{"ocp":{"r":1,"a":25000,"l":"2003-07-03","i":["20030626007"]}}}
 ]}

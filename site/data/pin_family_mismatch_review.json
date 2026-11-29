@@ -2,21 +2,21 @@
   "schema_version": 1,
   "version": "pin_family_mismatch_review_v1",
   "title": "PIN-family Checkbook ↔ PASSPort contract-id mismatches",
-  "observed_on": "2026-11-28",
-  "generated_at": "2026-11-28T15:52:28.007Z",
+  "observed_on": "2026-11-29",
+  "generated_at": "2026-11-29T02:23:37.471Z",
   "sources": {
     "crosswalk": "site/data/passport_checkbook_crosswalk.json",
     "spine": "site/data/procurement_spine_sources.json"
   },
   "metrics": {
-    "pin_family_id_mismatches": 150,
-    "auto_related_instrument": 140,
+    "pin_family_id_mismatches": 149,
+    "auto_related_instrument": 139,
     "needs_review": 10,
     "auto_same_contract": 0,
     "by_rule": {
       "successor_term": 70,
       "later_term_renewal": 13,
-      "fms_document_type_mismatch": 57
+      "fms_document_type_mismatch": 56
     },
     "public_same_contract_rule": "contract_id_exact only; PIN-family id mismatches are not sold as the same contract"
   },
@@ -5919,65 +5919,6 @@
         },
         "amount_ratio": 0.006564102564102564,
         "term_gap_days": -1182
-      }
-    },
-    {
-      "pair_id": "pf:CTA184620267201966::MMA1-846-20258803839",
-      "identity_class": "related_instrument",
-      "label_source": "rule",
-      "rule": "fms_document_type_mismatch",
-      "rationale": "Checkbook CTA1 and PASSPort MMA1 are different FMS document types sharing a PIN (requirement contract / task order vs master agreement, or another instrument pair). They are related, not the same registered contract.",
-      "evidence": {
-        "pin": "84622P8002KXLR001",
-        "epin": "84622P8002KXLR001",
-        "join_method": "pin_epin_exact",
-        "checkbook": {
-          "contract_id": "CTA184620267201966",
-          "subject_ref": "contract:CTA184620267201966",
-          "source_record_id": "checkbook:contract:CTA184620267201966",
-          "vendor": "UNIVERSAL TESTING & INSPECTION SERVICES INC",
-          "agency": "Department of Parks and Recreation",
-          "current_amount": 82070,
-          "original_amount": 82070,
-          "spent_amount": 0,
-          "start": "2025-11-28",
-          "end": "2027-11-28",
-          "registered": "2025-11-21",
-          "status": "registered",
-          "fms": {
-            "type": "CTA1",
-            "agency": "846",
-            "form": "compact"
-          }
-        },
-        "passport": {
-          "contract_id": "MMA1-846-20258803839",
-          "subject_ref": "contract:MMA1-846-20258803839",
-          "source_record_id": "passport:contract:MMA1-846-20258803839",
-          "vendor": "UNIVERSAL TESTING & INSPECTION SERVICES INC",
-          "agency": "DEPARTMENT OF PARKS AND RECREATION",
-          "current_amount": 625000,
-          "award_amount": 625000,
-          "paid_amount": 0,
-          "start": "2024-08-30",
-          "end": "2026-08-29",
-          "registered": "2024-12-10",
-          "status": "Registered",
-          "title": "CNYG-122MR Special Inspections & Laboratory Testing Renewal",
-          "procurement_method": "Renewal",
-          "fms": {
-            "type": "MMA1",
-            "agency": "846",
-            "form": "hyphen"
-          }
-        },
-        "vendor_same": true,
-        "vendor_stems": {
-          "checkbook": "UNIVERSAL TESTING INSPECTION SERVICES",
-          "passport": "UNIVERSAL TESTING INSPECTION SERVICES"
-        },
-        "amount_ratio": 0.131312,
-        "term_gap_days": -274
       }
     },
     {
