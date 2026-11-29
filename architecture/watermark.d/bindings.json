@@ -2,8 +2,8 @@
   "schema": "cityscroll.architecture.watermark-shard.v1",
   "id": "bindings",
   "owner": "bindings",
-  "updated_at": "2026-09-21T16:55:17Z",
-  "commit": "738879967cb14a44cf10072db48b1829e07c927c",
+  "updated_at": "2026-11-29T05:41:15Z",
+  "commit": "6e2c7a2a02fcaabb6c06844d880ac0521267f25a",
   "value": {
     "topology": [
       {
@@ -50,6 +50,11 @@
         "environment": "production",
         "section": "queues.producers",
         "binding": "DIGEST_SHADOW_QUEUE"
+      },
+      {
+        "environment": "production",
+        "section": "r2_buckets",
+        "binding": "DATA_PLANE"
       }
     ]
   }

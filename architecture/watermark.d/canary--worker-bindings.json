@@ -2,11 +2,11 @@
   "schema": "cityscroll.architecture.watermark-shard.v1",
   "id": "canary:worker-bindings",
   "owner": "canary:worker-bindings",
-  "updated_at": "2026-09-21T16:55:17Z",
-  "commit": "738879967cb14a44cf10072db48b1829e07c927c",
+  "updated_at": "2026-11-29T05:41:15Z",
+  "commit": "6e2c7a2a02fcaabb6c06844d880ac0521267f25a",
   "value": {
     "path": "worker/wrangler.toml",
-    "count": 9,
-    "fingerprint": "a534a081012c7ea67a7a02b2d6ee6e2ce6d38c5618e974795e7b48eb59fc4ed5"
+    "count": 10,
+    "fingerprint": "d1d751f696eb2e67d8f940cd9a38df6599d7169422cefe6262909a42e0bb0bac"
   }
 }
