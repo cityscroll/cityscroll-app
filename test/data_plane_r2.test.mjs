@@ -1,0 +1,232 @@
+import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import test from "node:test";
+
+import {
+  applyReleaseToChannel,
+  normalizeServedDataPath,
+} from "../worker/src/lib/data_plane_manifest.mjs";
+import {
+  createChannelManifestLoader,
+  handleDataPlaneRequest,
+} from "../worker/src/lib/data_plane_origin.mjs";
+import {
+  createLocalObjectStore,
+  publishDatasetRelease,
+  rollbackDatasetRelease,
+} from "../tools/publish_data_release.mjs";
+
+/** Wrap a local object store as a Workers R2Bucket double for origin tests. */
+function asR2Bucket(localStore) {
+  return {
+    async get(key) {
+      const bytes = await localStore.getBytes(key);
+      if (!bytes) return null;
+      return {
+        body: bytes,
+        async json() {
+          return JSON.parse(bytes.toString("utf8"));
+        },
+      };
+    },
+  };
+}
+
+test("normalizeServedDataPath accepts data/ paths and blocks traversal", () => {
+  assert.equal(normalizeServedDataPath("/data/open_notice_document_listings.json"), "data/open_notice_document_listings.json");
+  assert.equal(normalizeServedDataPath("data/shards/procurements.json.br"), "data/shards/procurements.json.br");
+  assert.equal(normalizeServedDataPath("/data/../secrets.json"), null);
+  assert.equal(normalizeServedDataPath("/index.html"), null);
+  assert.equal(normalizeServedDataPath("/data/"), null);
+});
+
+test("publishDatasetRelease deduplicates unchanged blobs, isolates datasets, and rolls back atomically", async () => {
+  const work = mkdtempSync(path.join(os.tmpdir(), "cityscroll-r2-data-plane-"));
+  const repoDir = path.join(work, "repo");
+  const storeDir = path.join(work, "store");
+  try {
+    mkdirSync(path.join(repoDir, "site/data/listings"), { recursive: true });
+    mkdirSync(path.join(repoDir, "site/data/zap"), { recursive: true });
+    writeFileSync(path.join(repoDir, "site/data/listings/index.json"), '{"v":1}\n');
+    writeFileSync(path.join(repoDir, "site/data/listings/shard-0.json.br"), Buffer.from([1, 2, 3, 4]));
+    writeFileSync(path.join(repoDir, "site/data/zap/lookup.json"), '{"zap":1}\n');
+
+    const store = createLocalObjectStore(storeDir);
+
+    // 1. First publish uploads both blobs for listings.
+    const pub1 = await publishDatasetRelease({
+      datasetId: "open-notice-listings",
+      paths: ["site/data/listings"],
+      rootDir: repoDir,
+      store,
+      now: () => new Date("2026-11-28T10:00:00Z"),
+    });
+    assert.equal(pub1.changed, true);
+    assert.equal(pub1.uploaded_objects, 2);
+    assert.equal(pub1.deduplicated_objects, 0);
+
+    // 2. Second identical publish is a zero-upload no-op.
+    const pubNoop = await publishDatasetRelease({
+      datasetId: "open-notice-listings",
+      paths: ["site/data/listings"],
+      rootDir: repoDir,
+      store,
+      now: () => new Date("2026-11-28T11:00:00Z"),
+    });
+    assert.equal(pubNoop.changed, false);
+    assert.equal(pubNoop.uploaded_objects, 0);
+    assert.equal(pubNoop.deduplicated_objects, 2);
+    assert.equal(pubNoop.release_id, pub1.release_id);
+
+    // 3. Publish a second independent dataset without disturbing the first.
+    const zapPub = await publishDatasetRelease({
+      datasetId: "zap-projects",
+      paths: ["site/data/zap/lookup.json"],
+      rootDir: repoDir,
+      store,
+      now: () => new Date("2026-11-28T12:00:00Z"),
+    });
+    assert.equal(zapPub.changed, true);
+    assert.equal(zapPub.uploaded_objects, 1);
+
+    // 4. Modify only index.json -> uploads 1 new blob, deduplicates shard-0.json.br.
+    writeFileSync(path.join(repoDir, "site/data/listings/index.json"), '{"v":2}\n');
+    const pub2 = await publishDatasetRelease({
+      datasetId: "open-notice-listings",
+      paths: ["site/data/listings"],
+      rootDir: repoDir,
+      store,
+      now: () => new Date("2026-11-28T13:00:00Z"),
+    });
+    assert.equal(pub2.changed, true);
+    assert.equal(pub2.uploaded_objects, 1);
+    assert.equal(pub2.deduplicated_objects, 1);
+    assert.equal(pub2.previous_release_id, pub1.release_id);
+
+    // 5. Worker origin seam serves migrated paths with ETag/304/HEAD/Content-Encoding and falls through on unmigrated paths.
+    const bucket = asR2Bucket(store);
+    const loadChannel = createChannelManifestLoader({ ttlMs: 0 });
+    const env = { DATA_PLANE_R2_ENABLED: "true", DATA_PLANE: bucket };
+
+    // Disabled flag returns null (zero-downtime kill switch).
+    assert.equal(
+      await handleDataPlaneRequest(new Request("https://cityscroll.org/data/listings/index.json"), {
+        DATA_PLANE_R2_ENABLED: "false",
+        DATA_PLANE: bucket,
+      }, { loadChannel }),
+      null,
+    );
+
+    // Migrated JSON serves v2 with ETag and release header.
+    const resV2 = await handleDataPlaneRequest(
+      new Request("https://cityscroll.org/data/listings/index.json"),
+      env,
+      { loadChannel },
+    );
+    assert.equal(resV2.status, 200);
+    assert.equal(await resV2.text(), '{"v":2}\n');
+    assert.equal(resV2.headers.get("x-cityscroll-data-plane"), "r2");
+    assert.equal(resV2.headers.get("x-cityscroll-data-release"), `open-notice-listings@${pub2.release_id}`);
+    const etag = resV2.headers.get("etag");
+    assert.ok(etag);
+
+    // If-None-Match returns 304 Not Modified.
+    const res304 = await handleDataPlaneRequest(
+      new Request("https://cityscroll.org/data/listings/index.json", { headers: { "if-none-match": etag } }),
+      env,
+      { loadChannel },
+    );
+    assert.equal(res304.status, 304);
+
+    // Brotli shard preserves content-encoding: br and supports HEAD.
+    const resBrHead = await handleDataPlaneRequest(
+      new Request("https://cityscroll.org/data/listings/shard-0.json.br", { method: "HEAD" }),
+      env,
+      { loadChannel },
+    );
+    assert.equal(resBrHead.status, 200);
+    assert.equal(resBrHead.headers.get("content-encoding"), "br");
+
+    // Unmigrated path returns null so Worker falls back to Cloudflare Pages static assets.
+    const unmigrated = await handleDataPlaneRequest(
+      new Request("https://cityscroll.org/data/not_migrated_yet.json"),
+      env,
+      { loadChannel },
+    );
+    assert.equal(unmigrated, null);
+
+    // 6. Atomic rollback restores v1 for listings while keeping zap-projects untouched.
+    const rb = await rollbackDatasetRelease({
+      datasetId: "open-notice-listings",
+      store,
+      now: () => new Date("2026-11-28T14:00:00Z"),
+    });
+    assert.equal(rb.rolled_back_from, pub2.release_id);
+    assert.equal(rb.rolled_back_to, pub1.release_id);
+
+    const resV1 = await handleDataPlaneRequest(
+      new Request("https://cityscroll.org/data/listings/index.json"),
+      env,
+      { loadChannel },
+    );
+    assert.equal(resV1.status, 200);
+    assert.equal(await resV1.text(), '{"v":1}\n');
+
+    const resZap = await handleDataPlaneRequest(
+      new Request("https://cityscroll.org/data/zap/lookup.json"),
+      env,
+      { loadChannel },
+    );
+    assert.equal(resZap.status, 200);
+    assert.equal(await resZap.text(), '{"zap":1}\n');
+  } finally {
+    rmSync(work, { recursive: true, force: true });
+  }
+});
+
+test("applyReleaseToChannel rejects cross-dataset route ownership collisions", () => {
+  const relA = {
+    schema: "cityscroll.data_plane_dataset_release.v1",
+    dataset_id: "dataset-a",
+    release_id: "r1-abcd",
+    files: [{
+      served_path: "data/shared.json",
+      object_key: `objects/${"a".repeat(64)}`,
+      sha256: "a".repeat(64),
+      bytes: 2,
+      content_type: "application/json; charset=utf-8",
+    }],
+  };
+  const relB = {
+    ...relA,
+    dataset_id: "dataset-b",
+  };
+  const ch = applyReleaseToChannel(null, relA);
+  assert.throws(() => applyReleaseToChannel(ch, relB), /route collision/);
+});
+
+test("publishDatasetRelease refuses channel flip if an uploaded object fails verification", async () => {
+  const work = mkdtempSync(path.join(os.tmpdir(), "cityscroll-r2-atomic-guard-"));
+  try {
+    mkdirSync(path.join(work, "site/data"), { recursive: true });
+    writeFileSync(path.join(work, "site/data/test.json"), '{"ok":true}\n');
+    const brokenStore = {
+      async has() { return false; },
+      async getJson() { return null; },
+      async put() { /* simulates silent drop */ },
+    };
+    await assert.rejects(
+      publishDatasetRelease({
+        datasetId: "broken-test",
+        paths: ["site/data/test.json"],
+        rootDir: work,
+        store: brokenStore,
+      }),
+      /refusing channel flip: missing object/,
+    );
+  } finally {
+    rmSync(work, { recursive: true, force: true });
+  }
+});
