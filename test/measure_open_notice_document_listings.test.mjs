@@ -9,7 +9,14 @@ import {
   LISTING_COVERAGE_SCHEMA,
   LISTING_SCHEMA,
   assertListingWithinBound,
+  buildOpenNoticeDocumentListings,
 } from "../tools/lib/open_notice_document_listing.mjs";
+import {
+  loadObservationCache,
+  loadObservationsFromArtifact,
+  loadPriorObservations,
+  observeListedFiles,
+} from "../tools/measure_open_notice_document_listings.mjs";
 import { withTempDir } from "../tools/lib/with_temp_dir.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -117,5 +124,171 @@ test("without --summary-out the summary still lands beside the artifact", async 
     runTool(["--notices", notices, "--rfx", rfx, "--navigator-dir", navigatorDir, "--out", out]);
     const summary = JSON.parse(readFileSync(`${out}.summary.json`, "utf8"));
     assert.equal(summary.schema, LISTING_SCHEMA);
+  });
+});
+
+test("observeListedFiles memoizes immutable document_ids via append-only cache and skips body GET on non-PDF with HEAD length", async () => {
+  await withTempDir("open-notice-observation-cache", async (root) => {
+    const cachePath = path.join(root, "cache", "observations.jsonl");
+    const artifact = {
+      notices: [
+        {
+          coverage: {
+            documents_listed: {
+              data: {
+                files: [
+                  { document_id: "1001", name: "rfp.pdf", official_url: "https://example.nyc/doc/1001" },
+                  { document_id: "1002", name: "pricing.xlsx", official_url: "https://example.nyc/doc/1002" },
+                  { document_id: "1003", name: "failed.pdf", official_url: "https://example.nyc/doc/1003" },
+                ],
+              },
+            },
+          },
+        },
+      ],
+    };
+
+    const calls = [];
+    const fetchImpl = async (url, init = {}) => {
+      const method = init.method || "GET";
+      calls.push(`${method} ${url}`);
+      if (url.endsWith("/1001")) {
+        return new Response(method === "HEAD" ? null : Buffer.from("%PDF-1.7 sample"), {
+          status: 200,
+          headers: {
+            "content-length": "15",
+            "content-type": "application/pdf",
+            "content-disposition": 'attachment; filename="rfp.pdf"',
+          },
+        });
+      }
+      if (url.endsWith("/1002")) {
+        return new Response(null, {
+          status: 200,
+          headers: {
+            "content-length": "4096",
+            "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "content-disposition": 'attachment; filename="pricing.xlsx"',
+          },
+        });
+      }
+      return new Response(null, { status: 503 });
+    };
+
+    const now1 = () => new Date("2026-11-28T12:00:00.000Z");
+    const log1 = [];
+    const stats1 = {};
+    const obs1 = await observeListedFiles(artifact, log1, {
+      cachePath,
+      pauseMs: 0,
+      fetchImpl,
+      pdfPageCountImpl: () => 14,
+      now: now1,
+      stats: stats1,
+    });
+    assert.equal(obs1["1001"].page_count, 14);
+    assert.equal(obs1["1001"].size_bytes, 15);
+    assert.equal(obs1["1002"].size_bytes, 4096);
+    assert.equal(stats1.fetched, 3);
+    assert.equal(stats1.reused, 0);
+    assert.equal(stats1.skipped_body_non_pdf, 1);
+    // 1001: HEAD + GET; 1002: HEAD only (xlsx with content-length); 1003: HEAD 503 only
+    assert.deepEqual(calls, [
+      "HEAD https://example.nyc/doc/1001",
+      "GET https://example.nyc/doc/1001",
+      "HEAD https://example.nyc/doc/1002",
+      "HEAD https://example.nyc/doc/1003",
+    ]);
+
+    // Only complete 200 observations (1001 & 1002) were appended; failed 1003 was NOT cached.
+    const cached = loadObservationCache(cachePath);
+    assert.deepEqual([...cached.keys()].sort(), ["1001", "1002"]);
+
+    // Second run: 1001 and 1002 are reused with ZERO network calls; only failed 1003 is retried.
+    calls.length = 0;
+    const stats2 = {};
+    const obs2 = await observeListedFiles(artifact, [], {
+      priorObservations: loadPriorObservations({ cachePath }),
+      cachePath,
+      pauseMs: 0,
+      fetchImpl,
+      pdfPageCountImpl: () => 14,
+      now: () => new Date("2026-11-29T12:00:00.000Z"),
+      stats: stats2,
+    });
+    assert.equal(stats2.reused, 2);
+    assert.equal(stats2.fetched, 1);
+    assert.equal(obs2["1001"].page_count, 14);
+    assert.equal(obs2["1002"].size_bytes, 4096);
+    assert.deepEqual(calls, ["HEAD https://example.nyc/doc/1003"]);
+
+    // forceReobserve bypasses the cache completely.
+    calls.length = 0;
+    const stats3 = {};
+    await observeListedFiles(artifact, [], {
+      priorObservations: loadPriorObservations({ cachePath }),
+      cachePath,
+      forceReobserve: true,
+      pauseMs: 0,
+      fetchImpl,
+      pdfPageCountImpl: () => 14,
+      now: () => new Date("2026-11-29T12:00:00.000Z"),
+      stats: stats3,
+    });
+    assert.equal(stats3.reused, 0);
+    assert.equal(stats3.fetched, 3);
+  });
+});
+
+test("loadObservationsFromArtifact seeds reusable observations directly from an existing published artifact", async () => {
+  await withTempDir("open-notice-artifact-seed", async (root) => {
+    const navigatorHtml = readFileSync(NAVIGATOR_FIXTURE, "utf8");
+    const listed = buildOpenNoticeDocumentListings({
+      notices: NOTICES_DOC.notices,
+      rfxRows: RFX_ROWS,
+      navigatorByRfpId: { 37728: navigatorHtml },
+      asOf: NOTICES_DOC.open_as_of,
+      observedAt: "2026-11-28T12:00:00.000Z",
+    });
+    const firstFile = listed.notices[0].coverage.documents_listed.data.files[0];
+    const measured = buildOpenNoticeDocumentListings({
+      notices: NOTICES_DOC.notices,
+      rfxRows: RFX_ROWS,
+      navigatorByRfpId: { 37728: navigatorHtml },
+      fileObservations: {
+        [firstFile.document_id]: {
+          size_bytes: 54321,
+          content_type: "application/pdf",
+          filename: "spec.pdf",
+          page_count: 22,
+        },
+      },
+      asOf: NOTICES_DOC.open_as_of,
+      observedAt: "2026-11-28T12:00:00.000Z",
+    });
+    const artifactPath = path.join(root, "open_notice_document_listings.json");
+    writeFileSync(artifactPath, JSON.stringify(measured));
+
+    const seeded = loadObservationsFromArtifact(artifactPath);
+    assert.equal(seeded.size, 1, "only measured files are seeded, not unmeasured ones");
+    const entry = seeded.get(firstFile.document_id);
+    assert.equal(entry.size_bytes, 54321);
+    assert.equal(entry.page_count, 22);
+    assert.equal(entry.official_url, firstFile.official_url);
+
+    // Re-running with seeded observations preserves exact output without hitting fetch for the seeded doc.
+    const fetchedIds = [];
+    const obs = await observeListedFiles(listed, [], {
+      priorObservations: seeded,
+      pauseMs: 0,
+      now: () => new Date("2026-11-29T12:00:00.000Z"),
+      fetchImpl: async (url) => {
+        fetchedIds.push(url);
+        return new Response(null, { status: 503 });
+      },
+    });
+    assert.equal(obs[firstFile.document_id].size_bytes, 54321);
+    assert.equal(obs[firstFile.document_id].page_count, 22);
+    assert.equal(fetchedIds.includes(firstFile.official_url), false);
   });
 });
