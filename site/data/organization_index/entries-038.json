@@ -1,4 +1,9 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"cc6dfd2ea3f4178d","shard":38,"first_ordinal":63993,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":38,"first_ordinal":63988,"entries":[
+{"s":"HAITIAN UNITED METHODIST CHURCH","n":[["HAITIAN UNITED METHODIST CHURCH",1]],"x":{"irs":{"r":1,"i":["473988996"],"z":["11717"]}}},
+{"s":"HAITIAN WOMEN S PROGRAM","n":[["Haitian Women's Program",2]],"x":{"ocp":{"r":2,"a":60000,"l":"2004-03-09","i":["20040302039","20030527006"]}}},
+{"s":"HAITIAN WOMENS ALLIANCE","n":[["HAITIAN WOMENS ALLIANCE CORP",1]],"x":{"irs":{"r":1,"i":["922624853"],"z":["11367"]}}},
+{"s":"HAITIAN WOMENS COLLECTIVE","n":[["HAITIAN WOMENS COLLECTIVE INC",1]],"x":{"irs":{"r":1,"i":["332722791"],"z":["11203"]}}},
+{"s":"HAITIAN WOMEN`S PROGRAM","n":[["HAITIAN WOMEN`S PROGRAM",2]],"x":{"ocp":{"r":2,"a":77000,"l":"2005-08-22","i":["20050816001","20050331005"]}}},
 {"s":"HAITIAN YOUTH FOUNDATION","n":[["HAITIAN YOUTH FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["991408194"],"z":["11365"]}}},
 {"s":"HAJARA RAHIM","n":[["HAJARA RAHIM",1]],"x":{"dbe":{"r":1,"i":["HAJARA RAHIM"]}}},
 {"s":"HAJI USMAN HAZARABAI MUNDIA FOUNDATION","n":[["HAJI USMAN & HAZARABAI MUNDIA FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["113236306"],"z":["11530"]}}},
@@ -1722,9 +1727,5 @@
 {"s":"HEALTH QUEST HOME CARE INC -CERTIFIED-","n":[["HEALTH QUEST HOME CARE INC -CERTIFIED-",1]],"x":{"irs":{"r":1,"i":["141788412"],"z":["12601"]}}},
 {"s":"HEALTH QUEST SYSTEMS","n":[["HEALTH QUEST SYSTEMS INC",1]],"x":{"irs":{"r":1,"i":["141678068"],"z":["12601"]}}},
 {"s":"HEALTH QUEST VEBA HEALTH SAVINGS TRUST","n":[["HEALTH QUEST VEBA HEALTH SAVINGS TRUST",1]],"x":{"irs":{"r":1,"i":["274847462"],"z":["12540"]}}},
-{"s":"HEALTH REIMBURSEMENT ACCOUNT FUND OF THE ELECTRICAL INDUSTRY","n":[["HEALTH REIMBURSEMENT ACCOUNT FUND OF THE ELECTRICAL INDUSTRY",1]],"x":{"irs":{"r":1,"i":["562489386"],"z":["11365"]}}},
-{"s":"HEALTH RESEARCH","n":[["HEALTH RESEARCH INC",10],["HEALTH RESEARCH, INC.",2],["HEALTH RESEARCH INC.",1]],"x":{"ocp":{"r":4,"a":382481,"l":"2023-02-07","i":["20230201104","20090624020","20081030018","20050216010"]},"cbr":{"r":5,"a":105745.31,"l":"2026-11-06","i":["CT181620278800565","CT181620271403259","CT181620261405162","CT181620261402989","CT181620251401219"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":121731,"l":"2023-01-31","i":["CT1-816-20238805337"]},"cbv":{"r":2,"l":"2026-11-06","i":["CT181620278800565","CT181620271403259"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["HEALTH RESEARCH INC"]}}},
-{"s":"HEALTH RESEARCH INC (WADSWORTH CENTER)","n":[["HEALTH RESEARCH, INC. (WADSWORTH CENTER)",1]],"x":{"ocp":{"r":1,"a":133947,"l":"2009-12-01","i":["20091124015"]}}},
-{"s":"HEALTH RESEARCH INC @ WADSWORTH","n":[["HEALTH RESEARCH, INC. @ WADSWORTH",1]],"x":{"ocp":{"r":1,"a":122200,"l":"2005-02-23","i":["20050216011"]}}},
-{"s":"HEALTH RESEARCH INC D/B/A NY REGIONAL LABORATORIES","n":[["HEALTH RESEARCH, INC. d/b/a NY REGIONAL LABORATORIES",1]],"x":{"ocp":{"r":1,"a":49000,"l":"2004-03-30","i":["20040323028"]}}}
+{"s":"HEALTH REIMBURSEMENT ACCOUNT FUND OF THE ELECTRICAL INDUSTRY","n":[["HEALTH REIMBURSEMENT ACCOUNT FUND OF THE ELECTRICAL INDUSTRY",1]],"x":{"irs":{"r":1,"i":["562489386"],"z":["11365"]}}}
 ]}

@@ -1,4 +1,5 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"cc6dfd2ea3f4178d","shard":20,"first_ordinal":33290,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":20,"first_ordinal":33289,"entries":[
+{"s":"COMMUNITY INTERGENERATION ACTION NETWORK","n":[["COMMUNITY INTERGENERATION ACTION NETWORK INC",1]],"x":{"irs":{"r":1,"i":["872269262"],"z":["11691"]}}},
 {"s":"COMMUNITY KINSHIP LIFE CK LIFE","n":[["COMMUNITY KINSHIP LIFE CK LIFE",1]],"x":{"irs":{"r":1,"i":["262138192"],"z":["10460"]}}},
 {"s":"COMMUNITY KITCHEN","n":[["COMMUNITY KITCHEN INC",1]],"x":{"irs":{"r":1,"i":["372062874"],"z":["10528"]}}},
 {"s":"COMMUNITY KOLLEL FOUNDATION","n":[["COMMUNITY KOLLEL FOUNDATION",1]],"x":{"irs":{"r":1,"i":["990765557"],"z":["11691"]}}},
@@ -1827,6 +1828,5 @@
 {"s":"CONGREGATION BENE NAHARAYIM","n":[["CONGREGATION BENE NAHARAYIM",1]],"x":{"irs":{"r":1,"i":["112693926"],"z":["11432"]}}},
 {"s":"CONGREGATION BENEFIT AVRUHOM","n":[["CONGREGATION BENEFIT AVRUHOM INC",1]],"x":{"irs":{"r":1,"i":["112683849"],"z":["11211"]}}},
 {"s":"CONGREGATION BENEI LEVY","n":[["CONGREGATION BENEI LEVY INC",1]],"x":{"irs":{"r":1,"i":["851884830"],"z":["11229"]}}},
-{"s":"CONGREGATION BENEI YAKOV C O BENJAMIN ISAACS ESQ","n":[["CONGREGATION BENEI YAKOV C O BENJAMIN ISAACS ESQ",1]],"x":{"irs":{"r":1,"i":["112431198"],"z":["11223"]}}},
-{"s":"CONGREGATION BERITH SHOLOM","n":[["CONGREGATION BERITH SHOLOM",1]],"x":{"irs":{"r":1,"i":["146014559"],"z":["12180"]}}}
+{"s":"CONGREGATION BENEI YAKOV C O BENJAMIN ISAACS ESQ","n":[["CONGREGATION BENEI YAKOV C O BENJAMIN ISAACS ESQ",1]],"x":{"irs":{"r":1,"i":["112431198"],"z":["11223"]}}}
 ]}

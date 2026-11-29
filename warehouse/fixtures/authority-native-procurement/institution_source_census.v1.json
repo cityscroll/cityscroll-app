@@ -53,28 +53,28 @@
     "rejected"
   ],
   "existing_snapshot": {
-    "generated_at": "2026-11-28T15:52:28.007Z",
+    "generated_at": "2026-11-29T02:23:37.471Z",
     "artifacts": {
       "browse_rows": {
         "path": "site/data/procurement_browse_rows.json",
-        "sha256": "7656692392a8511af3989c0d514f6423090303348a4eadca88c61669f0e18e37",
-        "row_count": 20770
+        "sha256": "57719c2a7da450feae130ae960a787a80cb3be268448394f5c64941542512297",
+        "row_count": 20766
       },
       "spine_sources": {
         "path": "site/data/procurement_spine_sources.json",
-        "sha256": "970dad20ff10ed1d1b770ab01f5ab4b3bceb224223303edfbc219d83298d4982",
+        "sha256": "8cf75bfd71092724e3293766b5dedcac3ddfe7cacb5e31b6a554551a5feebd42",
         "passport_contract_rows": 12795
       },
       "shared_read_model": {
         "path": "site/data/shared_procurement_read_model.json",
-        "sha256": "4e97640fdda772076346e27107fa806bad083583426d4445ccb6ae4747f3bf3b",
-        "object_count": 20770
+        "sha256": "eea955721a77be60f7a6e3916b7c55bd716e94dadcc5e6769d137e23b5c875dc",
+        "object_count": 20766
       }
     },
     "served_source_counts": {
       "city_record": 12685,
       "passport_public_contracts": 12771,
-      "checkbook_contracts": 9673
+      "checkbook_contracts": 9669
     },
     "interpretation": "Counts are the committed CityScroll snapshot, not a claim that any source is a complete citywide inventory."
   },
@@ -475,23 +475,23 @@
       "passport_public_contracts": 12782,
       "checkbook_contracts": 9807
     },
-    "doe_canonical_rows": 4679,
+    "doe_canonical_rows": 4677,
     "doe_rows_by_source": {
       "city_record": 431,
       "passport_public_contracts": 438,
-      "checkbook_contracts": 4241
+      "checkbook_contracts": 4239
     },
     "doe_source_combinations": {
       "city_record+passport_public_contracts": 431,
       "passport_public_contracts": 7,
-      "checkbook_contracts": 4241
+      "checkbook_contracts": 4239
     },
     "already_served_rows": {
-      "checkbook_only": 4241,
+      "checkbook_only": 4239,
       "passport_only": 7,
       "city_record_and_passport": 431,
       "all_three": 0,
-      "total": 4679
+      "total": 4677
     },
     "demonstrated_missing_rows": 0,
     "production_card_proposed": false,
@@ -508,7 +508,7 @@
     },
     "served_measurement": {
       "artifact": "site/data/procurement_browse_rows.json",
-      "generated_at": "2026-11-28T15:52:28.007Z"
+      "generated_at": "2026-11-29T02:23:37.471Z"
     }
   },
   "production_cards": [],

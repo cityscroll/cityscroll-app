@@ -1,4 +1,7 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"cc6dfd2ea3f4178d","shard":27,"first_ordinal":45307,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":27,"first_ordinal":45304,"entries":[
+{"s":"EAST MIDWOOD VOLUNTEER AMBULANCE CORPS","n":[["EAST MIDWOOD VOLUNTEER AMBULANCE CORPS INCORPORATED",1]],"x":{"irs":{"r":1,"i":["112655466"],"z":["11218"]}}},
+{"s":"EAST MORICHES EAGLE RESTORATION","n":[["EAST MORICHES EAGLE RESTORATION INC",1]],"x":{"irs":{"r":1,"i":["455188868"],"z":["11940"]}}},
+{"s":"EAST MORICHES FIRE DEPARTMENT","n":[["EAST MORICHES FIRE DEPARTMENT",1]],"x":{"irs":{"r":1,"i":["272184021"],"z":["11940"]}}},
 {"s":"EAST MORICHES PARENTS TEACHERS ORGANIZATION","n":[["EAST MORICHES PARENTS TEACHERS ORGANIZATION",1]],"x":{"irs":{"r":1,"i":["113036997"],"z":["11940"]}}},
 {"s":"EAST MORICHES PROPERTY OWNERS ASSOCIATION","n":[["EAST MORICHES PROPERTY OWNERS ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["112593132"],"z":["11940"]}}},
 {"s":"EAST MT OLIVE BAPTIST CHURCH","n":[["EAST MT OLIVE BAPTIST CHURCH",1]],"x":{"irs":{"r":1,"i":["141839419"],"z":["10027"]}}},
@@ -1663,7 +1666,5 @@
 {"s":"ELEVATE GREAT NECK","n":[["ELEVATE GREAT NECK INC",1]],"x":{"irs":{"r":1,"i":["412811328"],"z":["11024"]}}},
 {"s":"ELEVATE IMPACT DEVELOPMENT AGENCY","n":[["ELEVATE IMPACT DEVELOPMENT AGENCY CORPORATION",1]],"x":{"irs":{"r":1,"i":["992143868"],"z":["11201"]}}},
 {"s":"ELEVATE NEW YORK","n":[["ELEVATE NEW YORK",1]],"x":{"irs":{"r":1,"i":["271367166"],"z":["10018"]}}},
-{"s":"ELEVATE NOW","n":[["Elevate Now LLC",1]],"x":{"sbs":{"r":1,"i":["393757"],"z":["11205"],"p":["MBE","WBE"]}}},
-{"s":"ELEVATE ORAL CARE","n":[["ELEVATE ORAL CARE",4]],"x":{"cbr":{"r":3,"a":36133,"l":"2026-11-02","i":["CT181620271406526","CT181620260000541","CT181620251401445"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-11-02","i":["CT181620271406526"],"m":["Non-M/WBE"]}}},
-{"s":"ELEVATE OUR YOUTH","n":[["ELEVATE OUR YOUTH",1]],"x":{"irs":{"r":1,"i":["921254832"],"z":["10801"]}}}
+{"s":"ELEVATE NOW","n":[["Elevate Now LLC",1]],"x":{"sbs":{"r":1,"i":["393757"],"z":["11205"],"p":["MBE","WBE"]}}}
 ]}

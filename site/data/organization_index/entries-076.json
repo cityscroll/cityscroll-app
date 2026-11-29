@@ -1,4 +1,18 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"cc6dfd2ea3f4178d","shard":76,"first_ordinal":128356,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":76,"first_ordinal":128342,"entries":[
+{"s":"SELECTA SOLUTIONS","n":[["SELECTA SOLUTIONS LLC",3],["Selecta Solutions LLC",2]],"x":{"cbr":{"r":2,"a":35160,"l":"2026-09-15","i":["CT105620271404006","CT105620251405164"],"m":["Hispanic American"]},"cbv":{"r":1,"l":"2026-09-15","i":["CT105620271404006"],"m":["Hispanic American"]},"sbs":{"r":1,"i":["341864"],"z":["11374"],"p":["MBE","WBE"]},"dol":{"r":1,"i":["25-65FVN-CR"],"z":["11374"]}}},
+{"s":"SELECTIVE INSURANCE COMPANY OF AMERICA","n":[["SELECTIVE INSURANCE COMPANY OF AMERICA",40]],"x":{"cbr":{"r":28,"a":5794345.69,"l":"2026-10-27","c":28,"i":["CT100220271405626","CT100220271403842","CT100220271400151","CT100220261416606","CT100220261414986"],"m":["Non-M/WBE"]},"cbv":{"r":11,"l":"2026-10-27","c":11,"i":["CT100220271405626","CT100220271403842","CT100220271400151","CT100220261416606","CT100220261414986"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["SELECTIVE INSURANCE COMPANY OF AMERICA"]}}},
+{"s":"SELECTRIC ELECTRICAL CONTRACTING","n":[["SELECTRIC ELECTRICAL CONTRACTING CO., INC.",1],["Selectric Electrical Contracting Co. Inc.",1]],"x":{"dol":{"r":1,"i":["26-64BIX-CR"],"z":["10461"]},"sca":{"r":1,"i":["SELECTRIC ELECTRICAL CONTRACTING CO., INC."],"z":["11373"]}}},
+{"s":"SELEEN T SALEH","n":[["Seleen T Saleh LLC",1]],"x":{"sbs":{"r":1,"i":["345379"],"z":["11213"],"p":["WBE"]}}},
+{"s":"SELENA S GOURMET","n":[["Selena's Gourmet LLC",1]],"x":{"sbs":{"r":1,"i":["363986"],"z":["11101"],"p":["MBE","WBE"]}}},
+{"s":"SELENI HOUSE FOUNDATION","n":[["SELENI HOUSE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["900728260"],"z":["10065"]}}},
+{"s":"SELEX ES","n":[["Selex ES Inc.",1]],"x":{"ocp":{"r":1,"a":98600,"l":"2014-08-18","i":["20140808024"]}}},
+{"s":"SELF","d":[["Self",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["26-9YSXY-CR"],"z":["11580"]}}},
+{"s":"SELF ADVOCACY ASSOCIATION OF NEW YORK STATE","n":[["SELF ADVOCACY ASSOCIATION OF NEW YORK STATE INC",1]],"x":{"irs":{"r":1,"i":["133553539"],"z":["12304"]}}},
+{"s":"SELF CHEC","n":[["SELF CHEC INC",1]],"x":{"irs":{"r":1,"i":["134058313"],"z":["10025"]}}},
+{"s":"SELF DEFENSE MMA ORGANIZATION","n":[["SELF DEFENSE MMA ORGANIZATION INC",1]],"x":{"irs":{"r":1,"i":["814844601"],"z":["11375"]}}},
+{"s":"SELF DETERMINED KIDS","d":[["Self Determined Kids",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["375279"],"z":["12549"],"p":["WBE"]}}},
+{"s":"SELF EXPRESSION EDUCATION FOUNDATION","n":[["SELF EXPRESSION EDUCATION FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["332066539"],"z":["10952"]}}},
+{"s":"SELF HELP AFRICA","n":[["SELF HELP AFRICA INC",1]],"x":{"irs":{"r":1,"i":["270580530"],"z":["10003"]}}},
 {"s":"SELF HELP COMMUNITY SERVICES","n":[["Self Help Community Services",3]],"x":{"ocp":{"r":3,"a":7295310.06,"l":"2021-07-27","i":["20210721103","20201124105","20160819022"]}}},
 {"s":"SELF INITIATED LIVING OPTIONS","n":[["SELF INITIATED LIVING OPTIONS INC",1]],"x":{"irs":{"r":1,"i":["112721260"],"z":["11763"]}}},
 {"s":"SELF MOTIVATIONAL PARENT SUPPORT GROUP","n":[["SELF MOTIVATIONAL PARENT SUPPORT GROUP",1]],"x":{"irs":{"r":1,"i":["874004154"],"z":["14209"]}}},
@@ -1746,17 +1760,5 @@
 {"s":"SHORE FAMILY FOUNDATION","n":[["SHORE FAMILY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["133920312"],"z":["11721"]}}},
 {"s":"SHORE FOUNDATION","n":[["SHORE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["824233483"],"z":["14606"]}}},
 {"s":"SHORE FRONT COUNCIL HOUSING DEVELOPMENT FUND","n":[["SHORE FRONT COUNCIL HOUSING DEVELOPMENT FUND CORP",1]],"x":{"irs":{"r":1,"i":["133547688"],"z":["10004"]}}},
-{"s":"SHORE FRONT HOUSING DEVELOPMENT FUND","n":[["SHORE FRONT HOUSING DEVELOPMENT FUND CORPORATION",1]],"x":{"dbe":{"r":1,"i":["SHORE FRONT HOUSING DEVELOPMENT FUND CORPORATION"]}}},
-{"s":"SHORE GROUP","n":[["SHORE GROUP INC",4],["Shore Group Inc.",4],["SHORE GROUP, INC.",1],["Shore Group",1],["Shore Group Incorporated",1]],"x":{"ocp":{"r":11,"a":3611552.5,"l":"2016-09-19","c":11,"i":["20160909002","20140819032","20140106003","20120627023","20110531007"]}}},
-{"s":"SHORE GROUP SOLUTIONS","n":[["Shore Group Solutions",1]],"x":{"ocp":{"r":1,"a":153731.5,"l":"2018-09-06","i":["20180827017"]}}},
-{"s":"SHORE HILL HOUSING","n":[["SHORE HILL HOUSING CO INC",1]],"x":{"irs":{"r":1,"i":["237405105"],"z":["10168"]}}},
-{"s":"SHORE ICARE","n":[["SHORE ICARE",1]],"x":{"irs":{"r":1,"i":["133323120"],"z":["10602"]}}},
-{"s":"SHORE OWNERS ASSOCIATION OF LAKE PLACID","n":[["SHORE OWNERS ASSOCIATION OF LAKE PLACID",1]],"x":{"irs":{"r":1,"i":["146030664"],"z":["12946"]}}},
-{"s":"SHORE ROAD PARKS CONSERVANCY","n":[["SHORE ROAD PARKS CONSERVANCY CORP",1]],"x":{"irs":{"r":1,"i":["274519798"],"z":["11209"]}}},
-{"s":"SHORE SOLUTIONS INITIATIVE","n":[["SHORE SOLUTIONS INITIATIVE INC",1]],"x":{"irs":{"r":1,"i":["992710452"],"z":["11733"]}}},
-{"s":"SHOREFRONT JEWISH COMMUNITY COUNCIL","n":[["SHOREFRONT JEWISH COMMUNITY COUNCIL INC",3],["Shorefront Jewish Community Council Inc",2],["SHOREFRONT JEWISH COMMUNITY COUNCIL  INC.",1],["Shorefront Jewish Community Council",1]],"x":{"ocp":{"r":3,"a":845258,"l":"2020-08-21","i":["20200817110","20190412018","20181119019"]},"cbr":{"r":2,"a":1368749,"l":"2025-07-16","i":["CT112520268801282","CT126020258805265"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["SHOREFRONT JEWISH COMMUNITY COUNCIL  INC."]},"irs":{"r":1,"i":["112986161"],"z":["11235"]}}},
-{"s":"SHOREFRONT JEWISH GERIATRIC CENTER","n":[["SHOREFRONT JEWISH GERIATRIC CENTER INC",1]],"x":{"irs":{"r":1,"i":["113072153"],"z":["10041"]}}},
-{"s":"SHOREFRONT TOWERS HOUSING DEVELOPMENT FUND","n":[["SHOREFRONT TOWERS HOUSING DEVELOPMENT FUND CORPORATION",1]],"x":{"irs":{"r":1,"i":["113200785"],"z":["10041"]}}},
-{"s":"SHOREFRONT TOYS FOR TOTS","n":[["SHOREFRONT TOYS FOR TOTS INC",1]],"x":{"irs":{"r":1,"i":["272113272"],"z":["10314"]}}},
-{"s":"SHOREFRONT YAM-YAH OF BRIGHTON MANHATTAN BEACH","n":[["Shorefront Yam-yah Of Brighton Manhattan Beach Inc",1]],"x":{"ocp":{"r":1,"a":110046,"l":"2020-01-16","i":["20200109015"]}}}
+{"s":"SHORE FRONT HOUSING DEVELOPMENT FUND","n":[["SHORE FRONT HOUSING DEVELOPMENT FUND CORPORATION",1]],"x":{"dbe":{"r":1,"i":["SHORE FRONT HOUSING DEVELOPMENT FUND CORPORATION"]}}}
 ]}

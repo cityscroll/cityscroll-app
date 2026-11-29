@@ -1,4 +1,13 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"cc6dfd2ea3f4178d","shard":44,"first_ordinal":73986,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":44,"first_ordinal":73977,"entries":[
+{"s":"INTONE NETWORKS","n":[["Intone Networks Inc",13],["INTONE NETWORKS  INC.",1],["Intone Networks Inc.",1],["Intone Networks, Inc",1]],"x":{"ocp":{"r":6,"a":3395076,"l":"2026-04-15","c":6,"i":["20260408034","20250819002","20240321106","20230616131","20221006102"]},"cbr":{"r":2,"a":844385,"l":"2026-04-08","i":["CT184120268806795","CT184120268802063"],"m":["Asian American"]},"ppt":{"r":5,"a":3297199.5,"l":"2026-04-08","i":["CT1-841-20268806795","CT1-841-20268802063","CT1-841-20248805973","CT1-841-20238808682","MMA1-858-20238803395"]},"cbv":{"r":1,"l":"2026-04-08","i":["CT184120268806795"],"m":["Asian American"]},"dbe":{"r":1,"i":["INTONE NETWORKS  INC."]},"sbs":{"r":1,"i":["13304"],"z":["08830"],"p":["MBE"]}}},
+{"s":"INTOXIMETERS","n":[["Intoximeters, Inc",1]],"x":{"dol":{"r":1,"i":["25-64C4Y-CR"],"z":["63146"]}}},
+{"s":"INTRADO LIFE SAFETY","n":[["INTRADO LIFE & SAFETY INC",1],["INTRADO LIFE & SAFETY INC.",1]],"x":{"cbr":{"r":1,"a":700656,"l":"2026-07-28","i":["CT185820268807642"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["INTRADO LIFE & SAFETY INC."]}}},
+{"s":"INTRASPECTRUM","n":[["INTRASPECTRUM",1]],"x":{"irs":{"r":1,"i":["333758089"],"z":["10583"]}}},
+{"s":"INTREPID DEVELOPMENT","n":[["INTREPID DEVELOPMENT",1]],"x":{"dbe":{"r":1,"i":["INTREPID DEVELOPMENT"]}}},
+{"s":"INTREPID FALLEN HEROES FUND","n":[["INTREPID FALLEN HEROES FUND",1]],"x":{"irs":{"r":1,"i":["200366717"],"z":["10036"]}}},
+{"s":"INTREPID MARITIME","n":[["INTREPID MARITIME LLC",1]],"x":{"cbr":{"r":1,"a":15000,"l":"2025-03-19","i":["CT105620251413382"],"m":["Non-M/WBE"]}}},
+{"s":"INTREPID MUSEUM FOUNDATION","n":[["INTREPID MUSEUM FOUNDATION INC",4],["INTREPID MUSEUM FOUNDATION",1]],"x":{"cbr":{"r":2,"a":50000,"l":"2026-02-26","i":["CT104020263107811","CT104020253164032"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-02-26","i":["CT104020263107811"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["INTREPID MUSEUM FOUNDATION"]},"irs":{"r":1,"i":["133062419"],"z":["10036"]}}},
+{"s":"INTREPID SEA AIR SPACE MUSEUM","n":[["Intrepid Sea Air Space Museum",1]],"x":{"ocp":{"r":1,"a":2451000,"l":"2005-10-25","i":["20051019011"]}}},
 {"s":"INTRICATE CONSTRUCTION","n":[["INTRICATE CONSTRUCTION, INC.",1],["Intricate Construction, Inc.",1]],"x":{"dol":{"r":1,"i":["24-63H5O-CR"],"z":["10532"]},"sca":{"r":1,"i":["INTRICATE CONSTRUCTION, INC."],"z":["10532"]}}},
 {"s":"INTRICATE TECH SOLUTIONS","n":[["Intricate Tech. Solutions, LTD.",1],["Intricate Tech. Solutions, Ltd.",1]],"x":{"dol":{"r":1,"i":["24-64NP4-CR"],"z":["11704"]},"sca":{"r":1,"i":["INTRICATE TECH. SOLUTIONS, LTD."],"z":["11704"]}}},
 {"s":"INTRINSIC CONNECTIONS CONSULTING","n":[["Intrinsic Connections Consulting LLC",1]],"x":{"sbs":{"r":1,"i":["372693"],"z":["10459"],"p":["MBE","WBE"]}}},
@@ -1708,22 +1717,5 @@
 {"s":"JAKE SCHREIBER FOUNDATION","n":[["JAKE SCHREIBER FOUNDATION",1]],"x":{"irs":{"r":1,"i":["393247812"],"z":["10019"]}}},
 {"s":"JAKES HELP FROM HEAVEN","n":[["JAKES HELP FROM HEAVEN INC",1]],"x":{"irs":{"r":1,"i":["450974507"],"z":["12866"]}}},
 {"s":"JAKES RESCUE RANCH","n":[["JAKES RESCUE RANCH INC",1]],"x":{"irs":{"r":1,"i":["815406293"],"z":["11803"]}}},
-{"s":"JAKLITSCH/GARDNER ARCHITECT","n":[["Jaklitsch/Gardner Architect Pc",1]],"x":{"ocp":{"r":1,"a":3000000,"l":"2019-08-23","i":["20190816012"]}}},
-{"s":"JAKLITSCH/GARDNER ARCHITECTS","n":[["Jaklitsch/Gardner Architects PC",2],["JAKLITSCH/GARDNER ARCHITECTS PC",1]],"d":[["Jaklitsch/Gardner Architects",1]],"x":{"ocp":{"r":1,"a":6000000,"l":"2016-06-13","i":["20160606016"]},"dbe":{"r":1,"i":["JAKLITSCH/GARDNER ARCHITECTS PC"]},"dol":{"r":2,"v":["dba","name"],"i":["25-67NSV-CR"],"z":["10018"]}}},
-{"s":"JAKOBIES","n":[["Jakobies LLC",1]],"x":{"sbs":{"r":1,"i":["340827"],"z":["10036"],"p":["MBE"]}}},
-{"s":"JAKSMA FOUNDATION","n":[["JAKSMA FOUNDATION",1]],"x":{"irs":{"r":1,"i":["413021047"],"z":["10466"]}}},
-{"s":"JAL COMMUNITY VISIONS","n":[["JAL COMMUNITY VISIONS INC",1]],"x":{"irs":{"r":1,"i":["472261783"],"z":["10468"]}}},
-{"s":"JAL SIGNS","n":[["Jal Signs, Inc.",1]],"x":{"sbs":{"r":1,"i":["6833"],"z":["11510"],"p":["WBE"]}}},
-{"s":"JALA FOUNDATION","n":[["JALA FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["471492508"],"z":["11040"]}}},
-{"s":"JALAK FOUNDATION NEW YORK","n":[["JALAK FOUNDATION NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["208857416"],"z":["11554"]}}},
-{"s":"JALALABAD ASSOCIATION OF BUFFALO","n":[["JALALABAD ASSOCIATION OF BUFFALO USA INC",1]],"x":{"irs":{"r":1,"i":["992569512"],"z":["14206"]}}},
-{"s":"JALIKUNDA CULTURAL SOCIETY","n":[["JALIKUNDA CULTURAL SOCIETY INC",1]],"x":{"irs":{"r":1,"i":["843771039"],"z":["10468"]}}},
-{"s":"JALLAHQUAY CONSTRUCTION","n":[["Jallahquay Construction, LLC",1]],"x":{"dol":{"r":1,"i":["26-66513-CR"],"z":["14611"]}}},
-{"s":"JAM ELECTRICAL","n":[["Jam Electrical Corp.",1]],"x":{"dol":{"r":1,"i":["26-9YV66-CR"],"z":["10465"]}}},
-{"s":"JAM FC","n":[["JAM FC USA",1]],"x":{"irs":{"r":1,"i":["992951997"],"z":["11378"]}}},
-{"s":"JAM GLASS","n":[["JAM Glass LLC",1]],"d":[["JAM Glass LLC",1]],"x":{"dol":{"r":2,"v":["dba","name"],"i":["25-64CCR-CR"],"z":["11783"]}}},
-{"s":"JAM MASTER JAY FOUNDATION FOR MUSIC","n":[["JAM MASTER JAY FOUNDATION FOR MUSIC",1]],"x":{"irs":{"r":1,"i":["200219598"],"z":["10036"]}}},
-{"s":"JAM NETWORK","n":[["JAM NETWORK",1]],"x":{"irs":{"r":1,"i":["414441838"],"z":["10016"]}}},
-{"s":"JAM SEWER CLEANING SERVICE","n":[["JAM Sewer Cleaning Service Inc.",1]],"x":{"dol":{"r":1,"i":["26-69VAK-CR"],"z":["11356"]}}},
-{"s":"JAMA ENTERPRISES","n":[["JAMA ENTERPRISES, INC.",1]],"x":{"dol":{"r":1,"i":["25-64KDO-CR"],"z":["17055"]}}}
+{"s":"JAKLITSCH/GARDNER ARCHITECT","n":[["Jaklitsch/Gardner Architect Pc",1]],"x":{"ocp":{"r":1,"a":3000000,"l":"2019-08-23","i":["20190816012"]}}}
 ]}

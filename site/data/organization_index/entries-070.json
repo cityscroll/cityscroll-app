@@ -1,4 +1,12 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"cc6dfd2ea3f4178d","shard":70,"first_ordinal":118065,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":70,"first_ordinal":118057,"entries":[
+{"s":"QUALITY AND ASSURANCE TECHNOLOGY","n":[["QUALITY AND ASSURANCE TECHNOLOGY CORP",155],["Quality and Assurance Technology Corp.",97],["Quality and Assurance Technology Corp",12],["Quality And Assurance Technology Corp.",6],["Quality and Assurance Technology",6],["Quality  and  Assurance Technology Corp",3],["Quality  and  Assurance Technology Corp.",2],["Quality and Assurance Technology Corporation",2],["QUALITY AND ASSURANCE TECHNOLOGY CORP.",1],["Quality  and  Assurance Technology",1]],"N":15,"x":{"ocp":{"r":132,"a":47413736.43,"l":"2026-10-22","c":132,"i":["20261016003","20261009007","20260930020","20260831007","20260714028"]},"cbr":{"r":63,"a":8188331.6,"l":"2026-11-13","c":63,"i":["CT181620271406976","CT181620271406979","CT182620271404187","CT184120278803306","CT185820278803197"],"m":["Hispanic American","Non-M/WBE"]},"ppt":{"r":72,"a":39345309.09,"l":"2026-07-13","c":72,"i":["CT1-816-20268808697","CT1-841-20278801226","CT1-816-20268808295","CT1-068-20268806701","CT1-856-20268806301"]},"cbv":{"r":20,"l":"2026-11-13","c":20,"i":["CT181620271406979","CT182620271404187","CT184120278803306","CT185820278803197","CT115620278801952"],"m":["Hispanic American"]},"dbe":{"r":1,"i":["QUALITY AND ASSURANCE TECHNOLOGY CORP."]},"sbs":{"r":1,"i":["4207"],"z":["11961"],"p":["MBE"]},"sca":{"r":1,"i":["QUALITY AND ASSURANCE TECHNOLOGY"],"z":["11961"]}}},
+{"s":"QUALITY AND ASSURANCE TECHNOLOGY CORP DBA QNA TECH","n":[["Quality  and  Assurance Technology Corp. dba QnA Tech",2]],"x":{"ocp":{"r":2,"a":449625,"l":"2020-12-28","i":["20201224102","20170828003"]}}},
+{"s":"QUALITY AND ASSURANCE TECHNOLOGY CORP DBA/ QNA TECH","n":[["Quality and Assurance Technology Corp. dba/ QnA Tech",2]],"x":{"ocp":{"r":2,"a":448082,"l":"2025-10-06","i":["20250929011","20170503015"]}}},
+{"s":"QUALITY AND ASSURANCE TECHNOLOGY GROUP","n":[["Quality and Assurance Technology Group",1]],"x":{"ocp":{"r":1,"a":43811.43,"l":"2019-05-07","i":["20190506007"]}}},
+{"s":"QUALITY AND ASSURANCE TECHNOLOGY GROUP DBA QNA TECH","n":[["Quality and Assurance Technology Group dba QNA Tech",2]],"x":{"ocp":{"r":2,"a":184710.51,"l":"2026-06-29","i":["20260622001","20190815007"]}}},
+{"s":"QUALITY ASSOCIATES","n":[["Quality Associates, Inc.",1]],"x":{"ocp":{"r":1,"a":156396,"l":"2020-12-24","i":["20201217107"]}}},
+{"s":"QUALITY BLINDS","n":[["Quality Blinds, Inc.",1]],"x":{"dol":{"r":1,"i":["24-64F6C-CR"],"z":["11205"]}}},
+{"s":"QUALITY BUILDERS GROUP","d":[["Quality Builders Group",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["328069"],"z":["11364"],"p":["WBE"]}}},
 {"s":"QUALITY BUS SALES SERVICE IN","n":[["Quality Bus Sales & Service In",1]],"x":{"ocp":{"r":1,"a":3276782.85,"l":"2004-03-03","i":["20040225024"]}}},
 {"s":"QUALITY COMPLIANCE MANAGEMENT CONSULTING","n":[["Quality Compliance & Management Consulting, Inc",1]],"x":{"sbs":{"r":1,"i":["15417"],"z":["20707"],"p":["MBE","WBE"]}}},
 {"s":"QUALITY CONSTRUCTION DEVELOPMENT","n":[["Quality Construction & Development Corp",1],["Quality Construction & Development Corp.",1]],"x":{"sbs":{"r":1,"i":["241818"],"z":["10305"],"p":["MBE"]},"dol":{"r":1,"i":["26-9YV93-CR"],"z":["10305"]}}},
@@ -1681,23 +1689,5 @@
 {"s":"REAL DEAL LANDSCAPING","n":[["Real Deal Landscaping, LLC",1]],"x":{"dol":{"r":1,"i":["25-65KDF-CR"],"z":["13324"]}}},
 {"s":"REAL DREAMS PREP","n":[["Real Dreams Prep",1]],"x":{"sbs":{"r":1,"i":["338310"],"z":["11233"],"p":["MBE"]}}},
 {"s":"REAL EMPATHETIC WELLNESS","n":[["REAL EMPATHETIC WELLNESS INC",1]],"x":{"irs":{"r":1,"i":["853987247"],"z":["11422"]}}},
-{"s":"REAL ESTATE BOARD","n":[["REAL ESTATE BOARD OF NEW YORK INC",2]],"x":{"dbe":{"r":1,"i":["REAL ESTATE BOARD OF NEW YORK INC"]},"irs":{"r":1,"i":["131201480"],"z":["10022"]}}},
-{"s":"REAL ESTATE CHARM SCHOOL L L C","n":[["Real Estate Charm School L.L.C.",1]],"x":{"sbs":{"r":1,"i":["103660"],"z":["10005"],"p":["MBE","WBE"]}}},
-{"s":"REAL ESTATE DIRECTORS ROUNDTABLE INSTITUTE","n":[["REAL ESTATE DIRECTORS ROUNDTABLE INSTITUTE",1]],"x":{"irs":{"r":1,"i":["880617716"],"z":["11716"]}}},
-{"s":"REAL ESTATE EXECUTIVE COUNCIL","n":[["REAL ESTATE EXECUTIVE COUNCIL INC",1]],"x":{"irs":{"r":1,"i":["830351380"],"z":["10017"]}}},
-{"s":"REAL ESTATE EXECUTIVE COUNCIL FOUNDATION","n":[["REAL ESTATE EXECUTIVE COUNCIL FOUNDATION",1]],"x":{"irs":{"r":1,"i":["863587854"],"z":["10017"]}}},
-{"s":"REAL ESTATE LENDERS ASSOCIATION","n":[["REAL ESTATE LENDERS ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["133712025"],"z":["10168"]}}},
-{"s":"REAL ESTATE OCONA","n":[["Real Estate Ocona LLC",1]],"x":{"sbs":{"r":1,"i":["15523"],"z":["11217"],"p":["MBE","WBE"]}}},
-{"s":"REAL ESTATE PRACTITIONERS INSTITUTE OF LONG ISLAND","n":[["REAL ESTATE PRACTITIONERS INSTITUTE OF LONG ISLAND",1]],"x":{"irs":{"r":1,"i":["112416899"],"z":["11794"]}}},
-{"s":"REAL ESTATE PROFESSIONALS OF ITALIAN AMERICAN HERITAGE","n":[["REAL ESTATE PROFESSIONALS OF ITALIAN AMERICAN HERITAGE INC",1]],"x":{"irs":{"r":1,"i":["931517787"],"z":["10601"]}}},
-{"s":"REAL ESTATE SERVICES ALLIANCE OF NEW YORK RESA NYC","n":[["REAL ESTATE SERVICES ALLIANCE OF NEW YORK RESA NYC INC",1]],"x":{"irs":{"r":1,"i":["871369547"],"z":["10036"]}}},
-{"s":"REAL ESTATE SOLUTIONS GROUP","n":[["Real Estate Solutions Group",1]],"x":{"sbs":{"r":1,"i":["15524"],"z":["18940"],"p":["WBE"]}}},
-{"s":"REAL ESTATE TAX REVIEW BAR ASSN","n":[["REAL ESTATE TAX REVIEW BAR ASSN",1]],"x":{"irs":{"r":1,"i":["132819941"],"z":["10165"]}}},
-{"s":"REAL HARLEM BASKETBALL PLAYERS","n":[["REAL HARLEM BASKETBALL PLAYERS INC",1]],"x":{"irs":{"r":1,"i":["832898947"],"z":["10039"]}}},
-{"s":"REAL LAND IMPROVEMENT","n":[["Real Land Improvement Inc.",1]],"x":{"ocp":{"r":1,"a":2528590.13,"l":"2006-02-23","i":["20060216009"]}}},
-{"s":"REAL LIFE CHURCH","n":[["REAL LIFE CHURCH",1]],"x":{"irs":{"r":1,"i":["452971707"],"z":["10474"]}}},
-{"s":"REAL LIFE CHURCH OF OUR LORD JESUS CHRIST","n":[["REAL LIFE CHURCH OF OUR LORD JESUS CHRIST INC",1]],"x":{"irs":{"r":1,"i":["113474897"],"z":["11236"]}}},
-{"s":"REAL LIFE LAND IMPROVEMENT","n":[["REAL LIFE LAND IMPROVEMENT INC.",1]],"x":{"ocp":{"r":1,"a":241083.9,"l":"2003-03-03","i":["20030224002"]}}},
-{"s":"REAL LIFE THEATER MINISTRIES","n":[["REAL LIFE THEATER MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["331186152"],"z":["10035"]}}},
-{"s":"REAL LIFE WORSHIP CENTER","n":[["REAL LIFE WORSHIP CENTER",1]],"x":{"irs":{"r":1,"i":["133026683"],"z":["10451"]}}}
+{"s":"REAL ESTATE BOARD","n":[["REAL ESTATE BOARD OF NEW YORK INC",2]],"x":{"dbe":{"r":1,"i":["REAL ESTATE BOARD OF NEW YORK INC"]},"irs":{"r":1,"i":["131201480"],"z":["10022"]}}}
 ]}

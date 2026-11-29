@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
   "title": "Population-backed Checkbook Contracts ↔ PASSPort Public crosswalk",
-  "observed_on": "2026-11-28",
-  "generated_at": "2026-11-28T15:52:28.007Z",
+  "observed_on": "2026-11-29",
+  "generated_at": "2026-11-29T02:23:37.471Z",
   "sources": {
     "passport": "site/data/procurement_spine_sources.json#rows.passport_contracts",
     "checkbook": "site/data/procurement_spine_sources.json#rows.checkbook_contracts"
   },
   "metrics": {
     "version": "passport_checkbook_crosswalk_v1",
-    "checkbook_contracts": 10725,
-    "matched": 1830,
+    "checkbook_contracts": 10721,
+    "matched": 1829,
     "ambiguous": 0,
-    "unmatched": 8895,
-    "coverage_rate": 0.17062937062937064,
+    "unmatched": 8892,
+    "coverage_rate": 0.1705997574853092,
     "denominator": "materialized Checkbook Contracts rows with contract_id or PIN",
     "acceptance_rule": "exact contract_id or strict PIN↔EPIN only; ambiguous candidates excluded"
   },
@@ -1060,6 +1060,21 @@
       "checkbook_subject_ref": "contract:CTA112720277202386",
       "checkbook_contract_id": "CTA112720277202386",
       "checkbook_pin": "127FY2300031",
+      "passport_source_record_id": null,
+      "passport_subject_ref": null,
+      "passport_contract_id": null,
+      "passport_epin": null,
+      "input_value": null,
+      "candidate_subject_refs": [],
+      "provenance": null
+    },
+    {
+      "status": "unmatched",
+      "join_method": null,
+      "checkbook_source_record_id": "checkbook:contract:CTA181620278803865",
+      "checkbook_subject_ref": "contract:CTA181620278803865",
+      "checkbook_contract_id": "CTA181620278803865",
+      "checkbook_pin": "81627Z0003001",
       "passport_source_record_id": null,
       "passport_subject_ref": null,
       "passport_contract_id": null,
@@ -5427,6 +5442,21 @@
       "checkbook_subject_ref": "contract:CTA112720277202131",
       "checkbook_contract_id": "CTA112720277202131",
       "checkbook_pin": "127FY2300031",
+      "passport_source_record_id": null,
+      "passport_subject_ref": null,
+      "passport_contract_id": null,
+      "passport_epin": null,
+      "input_value": null,
+      "candidate_subject_refs": [],
+      "provenance": null
+    },
+    {
+      "status": "unmatched",
+      "join_method": null,
+      "checkbook_source_record_id": "checkbook:contract:CTA181620278803602",
+      "checkbook_subject_ref": "contract:CTA181620278803602",
+      "checkbook_contract_id": "CTA181620278803602",
+      "checkbook_pin": "81627Z0002001",
       "passport_source_record_id": null,
       "passport_subject_ref": null,
       "passport_contract_id": null,
@@ -22723,6 +22753,21 @@
     {
       "status": "unmatched",
       "join_method": null,
+      "checkbook_source_record_id": "checkbook:contract:CTA181620278803053",
+      "checkbook_subject_ref": "contract:CTA181620278803053",
+      "checkbook_contract_id": "CTA181620278803053",
+      "checkbook_pin": "81627Z0001001",
+      "passport_source_record_id": null,
+      "passport_subject_ref": null,
+      "passport_contract_id": null,
+      "passport_epin": null,
+      "input_value": null,
+      "candidate_subject_refs": [],
+      "provenance": null
+    },
+    {
+      "status": "unmatched",
+      "join_method": null,
       "checkbook_source_record_id": "checkbook:contract:CTA185620278801267",
       "checkbook_subject_ref": "contract:CTA185620278801267",
       "checkbook_contract_id": "CTA185620278801267",
@@ -31906,6 +31951,21 @@
       "checkbook_subject_ref": "contract:CTA180620277201222",
       "checkbook_contract_id": "CTA180620277201222",
       "checkbook_pin": null,
+      "passport_source_record_id": null,
+      "passport_subject_ref": null,
+      "passport_contract_id": null,
+      "passport_epin": null,
+      "input_value": null,
+      "candidate_subject_refs": [],
+      "provenance": null
+    },
+    {
+      "status": "unmatched",
+      "join_method": null,
+      "checkbook_source_record_id": "checkbook:contract:CTA185020278802881",
+      "checkbook_subject_ref": "contract:CTA185020278802881",
+      "checkbook_contract_id": "CTA185020278802881",
+      "checkbook_pin": "85026Z0115001",
       "passport_source_record_id": null,
       "passport_subject_ref": null,
       "passport_contract_id": null,
@@ -169743,21 +169803,6 @@
     {
       "status": "unmatched",
       "join_method": null,
-      "checkbook_source_record_id": "checkbook:contract:CT184620268803987",
-      "checkbook_subject_ref": "contract:CT184620268803987",
-      "checkbook_contract_id": "CT184620268803987",
-      "checkbook_pin": "84626C0351001",
-      "passport_source_record_id": null,
-      "passport_subject_ref": null,
-      "passport_contract_id": null,
-      "passport_epin": null,
-      "input_value": null,
-      "candidate_subject_refs": [],
-      "provenance": null
-    },
-    {
-      "status": "unmatched",
-      "join_method": null,
       "checkbook_source_record_id": "checkbook:contract:CT184620268803991",
       "checkbook_subject_ref": "contract:CT184620268803991",
       "checkbook_contract_id": "CT184620268803991",
@@ -169888,36 +169933,6 @@
       "checkbook_source_record_id": "checkbook:contract:CT104020263051489",
       "checkbook_subject_ref": "contract:CT104020263051489",
       "checkbook_contract_id": "CT104020263051489",
-      "checkbook_pin": null,
-      "passport_source_record_id": null,
-      "passport_subject_ref": null,
-      "passport_contract_id": null,
-      "passport_epin": null,
-      "input_value": null,
-      "candidate_subject_refs": [],
-      "provenance": null
-    },
-    {
-      "status": "unmatched",
-      "join_method": null,
-      "checkbook_source_record_id": "checkbook:contract:CT104020263057280",
-      "checkbook_subject_ref": "contract:CT104020263057280",
-      "checkbook_contract_id": "CT104020263057280",
-      "checkbook_pin": null,
-      "passport_source_record_id": null,
-      "passport_subject_ref": null,
-      "passport_contract_id": null,
-      "passport_epin": null,
-      "input_value": null,
-      "candidate_subject_refs": [],
-      "provenance": null
-    },
-    {
-      "status": "unmatched",
-      "join_method": null,
-      "checkbook_source_record_id": "checkbook:contract:CT104020263057674",
-      "checkbook_subject_ref": "contract:CT104020263057674",
-      "checkbook_contract_id": "CT104020263057674",
       "checkbook_pin": null,
       "passport_source_record_id": null,
       "passport_subject_ref": null,
@@ -170067,21 +170082,6 @@
           "contract_id"
         ]
       }
-    },
-    {
-      "status": "unmatched",
-      "join_method": null,
-      "checkbook_source_record_id": "checkbook:contract:CT184620268803974",
-      "checkbook_subject_ref": "contract:CT184620268803974",
-      "checkbook_contract_id": "CT184620268803974",
-      "checkbook_pin": "84626C0371001",
-      "passport_source_record_id": null,
-      "passport_subject_ref": null,
-      "passport_contract_id": null,
-      "passport_epin": null,
-      "input_value": null,
-      "candidate_subject_refs": [],
-      "provenance": null
     },
     {
       "status": "unmatched",
@@ -170291,36 +170291,6 @@
       "checkbook_subject_ref": "contract:CT184620261407396",
       "checkbook_contract_id": "CT184620261407396",
       "checkbook_pin": null,
-      "passport_source_record_id": null,
-      "passport_subject_ref": null,
-      "passport_contract_id": null,
-      "passport_epin": null,
-      "input_value": null,
-      "candidate_subject_refs": [],
-      "provenance": null
-    },
-    {
-      "status": "unmatched",
-      "join_method": null,
-      "checkbook_source_record_id": "checkbook:contract:CT184620268803922",
-      "checkbook_subject_ref": "contract:CT184620268803922",
-      "checkbook_contract_id": "CT184620268803922",
-      "checkbook_pin": "84626C0363001",
-      "passport_source_record_id": null,
-      "passport_subject_ref": null,
-      "passport_contract_id": null,
-      "passport_epin": null,
-      "input_value": null,
-      "candidate_subject_refs": [],
-      "provenance": null
-    },
-    {
-      "status": "unmatched",
-      "join_method": null,
-      "checkbook_source_record_id": "checkbook:contract:CT184620268803935",
-      "checkbook_subject_ref": "contract:CT184620268803935",
-      "checkbook_contract_id": "CT184620268803935",
-      "checkbook_pin": "84626C0366001",
       "passport_source_record_id": null,
       "passport_subject_ref": null,
       "passport_contract_id": null,
@@ -170782,29 +170752,6 @@
       }
     },
     {
-      "status": "matched",
-      "join_method": "pin_epin_exact",
-      "checkbook_source_record_id": "checkbook:contract:CTA184620267201966",
-      "checkbook_subject_ref": "contract:CTA184620267201966",
-      "checkbook_contract_id": "CTA184620267201966",
-      "checkbook_pin": "84622P8002KXLR001",
-      "passport_source_record_id": "passport:contract:MMA1-846-20258803839",
-      "passport_subject_ref": "contract:MMA1-846-20258803839",
-      "passport_contract_id": "MMA1-846-20258803839",
-      "passport_epin": "84622P8002KXLR001",
-      "input_value": "84622P8002KXLR001",
-      "candidate_subject_refs": [
-        "contract:MMA1-846-20258803839"
-      ],
-      "provenance": {
-        "method": "passport_checkbook_crosswalk_v1",
-        "source_fields": [
-          "pin",
-          "epin"
-        ]
-      }
-    },
-    {
       "status": "unmatched",
       "join_method": null,
       "checkbook_source_record_id": "checkbook:contract:MA104020269675490",
@@ -170981,21 +170928,6 @@
           "contract_id"
         ]
       }
-    },
-    {
-      "status": "unmatched",
-      "join_method": null,
-      "checkbook_source_record_id": "checkbook:contract:CT105620261404833",
-      "checkbook_subject_ref": "contract:CT105620261404833",
-      "checkbook_contract_id": "CT105620261404833",
-      "checkbook_pin": null,
-      "passport_source_record_id": null,
-      "passport_subject_ref": null,
-      "passport_contract_id": null,
-      "passport_epin": null,
-      "input_value": null,
-      "candidate_subject_refs": [],
-      "provenance": null
     },
     {
       "status": "unmatched",

@@ -1,4 +1,18 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"cc6dfd2ea3f4178d","shard":90,"first_ordinal":151711,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":90,"first_ordinal":151697,"entries":[
+{"s":"VALLEY SCALE","n":[["Valley Scale Inc",1]],"x":{"dol":{"r":1,"i":["25-64Z1G-CR"],"z":["12569"]}}},
+{"s":"VALLEY SEALING","d":[["Valley Sealing",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-64XDC-CR"],"z":["12154"]}}},
+{"s":"VALLEY SNOW TRAVELERS OF LEWIS COUNTY","n":[["VALLEY SNOW TRAVELERS OF LEWIS COUNTY INC",1]],"x":{"irs":{"r":1,"i":["222488379"],"z":["13367"]}}},
+{"s":"VALLEY SOARING CLUB","n":[["VALLEY SOARING CLUB INC",1]],"x":{"irs":{"r":1,"i":["133770641"],"z":["10940"]}}},
+{"s":"VALLEY SOCCER CLUB","n":[["VALLEY SOCCER CLUB INC",1]],"x":{"irs":{"r":1,"i":["141732700"],"z":["12122"]}}},
+{"s":"VALLEY SPEECH LANGUAGE AND LEARNING CENTER","n":[["VALLEY SPEECH LANGUAGE AND LEARNING CENTER",5]],"x":{"cbr":{"r":3,"a":75000,"l":"2026-09-09","i":["CT104020273011693","CT104020263129680","CT104020253009738"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-09-09","i":["CT104020273011693","CT104020263129680"],"m":["Non-M/WBE"]}}},
+{"s":"VALLEY STREAM BAPTIST CHURCH","n":[["VALLEY STREAM BAPTIST CHURCH",1]],"x":{"irs":{"r":1,"i":["116082947"],"z":["11580"]}}},
+{"s":"VALLEY STREAM CAT RESCUE","n":[["VALLEY STREAM CAT RESCUE INC",1]],"x":{"irs":{"r":1,"i":["912037952"],"z":["11581"]}}},
+{"s":"VALLEY STREAM CENTRAL EAGLE CLUB","n":[["VALLEY STREAM CENTRAL EAGLE CLUB INC",1]],"x":{"irs":{"r":1,"i":["831856108"],"z":["11580"]}}},
+{"s":"VALLEY STREAM CHAMBER OF COMMERCE","n":[["VALLEY STREAM CHAMBER OF COMMERCE INC",1]],"x":{"irs":{"r":1,"i":["237181271"],"z":["11580"]}}},
+{"s":"VALLEY STREAM CIVILIAN PATROL","n":[["VALLEY STREAM CIVILIAN PATROL INC",1]],"x":{"irs":{"r":1,"i":["112605449"],"z":["11582"]}}},
+{"s":"VALLEY STREAM COMMUNITY GARDENS","n":[["VALLEY STREAM COMMUNITY GARDENS",1]],"x":{"irs":{"r":1,"i":["422787667"],"z":["11580"]}}},
+{"s":"VALLEY STREAM FIRE DEPARTMENT","n":[["VALLEY STREAM FIRE DEPARTMENT INC",1]],"x":{"irs":{"r":1,"i":["274368853"],"z":["11582"]}}},
+{"s":"VALLEY STREAM FIRE DEPARTMENT HOOK AND LADDER CO 2","n":[["VALLEY STREAM FIRE DEPARTMENT HOOK AND LADDER CO 2 INC",1]],"x":{"irs":{"r":1,"i":["461117429"],"z":["11582"]}}},
 {"s":"VALLEY STREAM HISTORICAL SOCIETY","n":[["VALLEY STREAM HISTORICAL SOCIETY",1]],"x":{"irs":{"r":1,"i":["237371083"],"z":["11580"]}}},
 {"s":"VALLEY STREAM KIWANIS","n":[["VALLEY STREAM KIWANIS",1]],"x":{"irs":{"r":1,"i":["824257385"],"z":["11580"]}}},
 {"s":"VALLEY STREAM KOREAN CHURCH OF THE NAZARENE","n":[["VALLEY STREAM KOREAN CHURCH OF THE NAZARENE",1]],"x":{"irs":{"r":1,"i":["113461471"],"z":["11361"]}}},
@@ -1594,14 +1608,5 @@
 {"s":"VIVARTA ARTS","n":[["VIVARTA ARTS INC",1]],"x":{"irs":{"r":1,"i":["843018668"],"z":["11415"]}}},
 {"s":"VIVAT INTERNATIONAL","n":[["VIVAT INTERNATIONAL",1]],"x":{"irs":{"r":1,"i":["364430039"],"z":["10017"]}}},
 {"s":"VIVAVEGIE SOCIETY INC PAMELA TEISLER RICE","n":[["VIVAVEGIE SOCIETY INC PAMELA TEISLER RICE",1]],"x":{"irs":{"r":1,"i":["133978114"],"z":["10012"]}}},
-{"s":"VIVEKANANDA RETREAT RIDGELY","n":[["VIVEKANANDA RETREAT RIDGELY",1]],"x":{"irs":{"r":1,"i":["272233047"],"z":["12484"]}}},
-{"s":"VIVEKANANDA STUDY PHILANTHROPIC CENTER","n":[["VIVEKANANDA STUDY & PHILANTHROPIC CENTER OF NEW YORK USA INC",1]],"x":{"irs":{"r":1,"i":["460538547"],"z":["11432"]}}},
-{"s":"VIVEKANANDA VEDANTA VIHAR C O BARRY SCHWARTZBACH","n":[["VIVEKANANDA VEDANTA VIHAR C O BARRY SCHWARTZBACH",1]],"x":{"irs":{"r":1,"i":["141596199"],"z":["12083"]}}},
-{"s":"VIVENTIUM SOFTWARE","n":[["Viventium Software  Inc.",1]],"x":{"dbe":{"r":1,"i":["Viventium Software  Inc."]}}},
-{"s":"VIVENTIUM SOFTWARE PARENT","n":[["Viventium Software Parent  LLC",1]],"x":{"dbe":{"r":1,"i":["Viventium Software Parent  LLC"]}}},
-{"s":"VIVIAN BEAUMONT THEATER","n":[["VIVIAN BEAUMONT THEATER",1],["VIVIAN BEAUMONT THEATER INC",1]],"x":{"dbe":{"r":1,"i":["VIVIAN BEAUMONT THEATER"]},"irs":{"r":1,"i":["133004747"],"z":["10023"]}}},
-{"s":"VIVIANS HOPE","n":[["VIVIANS HOPE",1]],"x":{"irs":{"r":1,"i":["474822253"],"z":["11433"]}}},
-{"s":"VIVIANS HOUSE","n":[["VIVIANS HOUSE INC",1]],"x":{"irs":{"r":1,"i":["852191002"],"z":["11207"]}}},
-{"s":"VIVID HEALTH","d":[["Vivid Health",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["17113"],"z":["11413"],"p":["MBE"]}}},
-{"s":"VIVID IMAGINATION","n":[["VIVID IMAGINATION INC",64],["Vivid Imagination, Inc.",1]],"x":{"cbr":{"r":45,"a":1125000,"l":"2026-11-16","c":45,"i":["CT104020273044824","CT104020273049177","CT104020263167548","CT104020263168411","CT104020263139213"],"m":["Black American"]},"cbv":{"r":18,"l":"2026-11-16","c":18,"i":["CT104020273044824","CT104020273049177","CT104020263167548","CT104020263168411","CT104020263139213"],"m":["Black American"]},"dbe":{"r":1,"i":["VIVID IMAGINATION INC"]},"sbs":{"r":1,"i":["101700"],"z":["10468"],"p":["MBE"]}}}
+{"s":"VIVEKANANDA RETREAT RIDGELY","n":[["VIVEKANANDA RETREAT RIDGELY",1]],"x":{"irs":{"r":1,"i":["272233047"],"z":["12484"]}}}
 ]}

@@ -1,4 +1,7 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"cc6dfd2ea3f4178d","shard":24,"first_ordinal":40219,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":24,"first_ordinal":40216,"entries":[
+{"s":"DALYGONZALEZ","n":[["DALYGONZALEZ LLC",1],["DalyGonzalez",1]],"x":{"dbe":{"r":1,"i":["DALYGONZALEZ LLC"]},"sbs":{"r":1,"i":["11795"],"z":["12401"],"p":["MBE","WBE"]}}},
+{"s":"DAM FAMILY FOUNDATION","n":[["DAM FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["461577153"],"z":["11753"]}}},
+{"s":"DAMAN CONSTRUCTION GROUP","n":[["Daman Construction Group Inc.",1]],"x":{"dol":{"r":1,"i":["24-64R4Y-CR"],"z":["13308"]}}},
 {"s":"DAMAR FOUNDATION","n":[["DAMAR FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["823626851"],"z":["11415"]}}},
 {"s":"DAMARCK SAFETY CONSULTING","n":[["Damarck Safety Consulting Inc.",1]],"x":{"sbs":{"r":1,"i":["325360"],"z":["10465"],"p":["MBE"]}}},
 {"s":"DAMARK","n":[["DAMARK INC",1]],"x":{"irs":{"r":1,"i":["422071791"],"z":["10462"]}}},
@@ -1645,7 +1648,7 @@
 {"s":"DESCENDANTS OF ADAM","n":[["DESCENDANTS OF ADAM INC",1]],"x":{"irs":{"r":1,"i":["990540525"],"z":["11207"]}}},
 {"s":"DESCENDANTS OF HOLOCAUST SURVIVORS","n":[["DESCENDANTS OF HOLOCAUST SURVIVORS",1]],"x":{"irs":{"r":1,"i":["010857041"],"z":["13159"]}}},
 {"s":"DESCENDANTS OF LEVI","n":[["DESCENDANTS OF LEVI INC",1]],"x":{"irs":{"r":1,"i":["882012559"],"z":["11710"]}}},
-{"s":"DESCHAMPS MAT SYSTEMS","n":[["DESCHAMPS MAT SYSTEMS INC",9],["Deschamps Mat Systems, Inc.",1]],"x":{"ocp":{"r":1,"a":268260,"l":"2015-06-26","i":["20150619027"]},"cbr":{"r":6,"a":139529.91,"l":"2026-11-06","c":6,"i":["CT184620278803723","CT184620278802583","CT184620268803935","CT181620251416112","CT184620258806088"],"m":["Non-M/WBE"]},"cbv":{"r":3,"l":"2026-11-06","i":["CT184620278803723","CT184620278802583","CT184620268803935"],"m":["Non-M/WBE"]}}},
+{"s":"DESCHAMPS MAT SYSTEMS","n":[["DESCHAMPS MAT SYSTEMS INC",8],["Deschamps Mat Systems, Inc.",1]],"x":{"ocp":{"r":1,"a":268260,"l":"2015-06-26","i":["20150619027"]},"cbr":{"r":6,"a":139529.91,"l":"2026-11-06","c":6,"i":["CT184620278803723","CT184620278802583","CT184620268803935","CT181620251416112","CT184620258806088"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-11-06","i":["CT184620278803723","CT184620278802583"],"m":["Non-M/WBE"]}}},
 {"s":"DESDAS GRATE","n":[["DESDAS GRATE INC",1]],"x":{"irs":{"r":1,"i":["134076730"],"z":["10801"]}}},
 {"s":"DESENS HOUSE","n":[["DESENS HOUSE INC",1]],"x":{"irs":{"r":1,"i":["843163618"],"z":["13126"]}}},
 {"s":"DESERT FLOWER FOUNDATION","n":[["DESERT FLOWER FOUNDATION",1]],"x":{"irs":{"r":1,"i":["474314183"],"z":["10022"]}}},
@@ -1679,7 +1682,5 @@
 {"s":"DESIGN FARM","n":[["DESIGN FARM INC",1]],"x":{"irs":{"r":1,"i":["352832621"],"z":["12440"]}}},
 {"s":"DESIGN FC","n":[["DESIGN FC INC",1]],"x":{"irs":{"r":1,"i":["873617461"],"z":["11216"]}}},
 {"s":"DESIGN FOR AMERICA","n":[["DESIGN FOR AMERICA INC",1]],"x":{"irs":{"r":1,"i":["874502997"],"z":["10279"]}}},
-{"s":"DESIGN FUTURES FORUM","n":[["DESIGN FUTURES FORUM INC",1]],"x":{"irs":{"r":1,"i":["884046815"],"z":["12207"]}}},
-{"s":"DESIGN IDEAS GROUP ARCHITECTURE AND PLANNING","n":[["DESIGN IDEAS GROUP ARCHITECTURE AND PLANNING LLC",2]],"x":{"cbr":{"r":1,"a":685162.52,"l":"2026-07-14","i":["CT104320261417628"],"m":["Black American"]},"cbv":{"r":1,"l":"2026-07-14","i":["CT104320261417628"],"m":["Black American"]}}},
-{"s":"DESIGN IDEAS GROUP ARCHITECTURE PLANNING","n":[["Design Ideas Group Architecture & Planning, LLC",1]],"x":{"sbs":{"r":1,"i":["11922"],"z":["08901"],"p":["MBE"]}}}
+{"s":"DESIGN FUTURES FORUM","n":[["DESIGN FUTURES FORUM INC",1]],"x":{"irs":{"r":1,"i":["884046815"],"z":["12207"]}}}
 ]}

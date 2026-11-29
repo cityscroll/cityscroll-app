@@ -1,4 +1,5 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"cc6dfd2ea3f4178d","shard":16,"first_ordinal":26617,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":16,"first_ordinal":26616,"entries":[
+{"s":"CENTRAL BAPTIST CHURCH OF CORNING","n":[["CENTRAL BAPTIST CHURCH OF CORNING",1]],"x":{"irs":{"r":1,"i":["161086921"],"z":["14830"]}}},
 {"s":"CENTRAL BAPTIST CHURCH OF CORNING NEW YORK","n":[["CENTRAL BAPTIST CHURCH OF CORNING NEW YORK",1]],"x":{"irs":{"r":1,"i":["222224526"],"z":["14830"]}}},
 {"s":"CENTRAL BMANA","n":[["CENTRAL BMANA INC",1]],"x":{"irs":{"r":1,"i":["392827992"],"z":["11590"]}}},
 {"s":"CENTRAL BRIDGE CIVIC ASSOCIATION","n":[["CENTRAL BRIDGE CIVIC ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["222528823"],"z":["12035"]}}},
@@ -1744,6 +1745,5 @@
 {"s":"CHEMBIO DIAGNOSTIC SYSTEMS","n":[["CHEMBIO DIAGNOSTIC SYSTEMS INC",1]],"x":{"cbr":{"r":1,"a":8862.73,"l":"2025-04-10","i":["CT181620251414777"],"m":["Non-M/WBE"]}}},
 {"s":"CHEMENERGY","n":[["Chemenergy, LLC",1]],"d":[["Chemenergy",1]],"x":{"dol":{"r":2,"v":["dba","name"],"i":["26-69S1L-CR"],"z":["12205"]}}},
 {"s":"CHEMICAL CONTAINERS","n":[["Chemical Containers, Inc.",1]],"x":{"dol":{"r":1,"i":["26-66RU5-CR"],"z":["33859"]}}},
-{"s":"CHEMICAL ENGINE AND HOST NO 2","n":[["CHEMICAL ENGINE AND HOST NO 2 INC",1]],"x":{"irs":{"r":1,"i":["460473636"],"z":["11582"]}}},
-{"s":"CHEMIN NEUF COMMUNITY","n":[["CHEMIN NEUF COMMUNITY CORPORATION",1]],"x":{"irs":{"r":1,"i":["881219374"],"z":["10025"]}}}
+{"s":"CHEMICAL ENGINE AND HOST NO 2","n":[["CHEMICAL ENGINE AND HOST NO 2 INC",1]],"x":{"irs":{"r":1,"i":["460473636"],"z":["11582"]}}}
 ]}

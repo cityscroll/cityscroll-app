@@ -1,4 +1,14 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"cc6dfd2ea3f4178d","shard":40,"first_ordinal":67412,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":40,"first_ordinal":67402,"entries":[
+{"s":"HILLEL THE FOUNDATION FOR JEWISH CAMPUS LIFE","n":[["HILLEL THE FOUNDATION FOR JEWISH CAMPUS LIFE",15]],"x":{"irs":{"r":15,"i":["010569965","116036253","116112474","133853221","166065281","201355458","204777751","260212010","331396655","431977667","451441843","462532841","521758794","521758795","522238644"],"z":["10010","10065","10314","10604","11210","11549","11794","12222","13210","13902","14228","14604","14627","14850"]}}},
+{"s":"HILLGRACE CHURCH","n":[["HILLGRACE CHURCH INC",1]],"x":{"irs":{"r":1,"i":["850906294"],"z":["11236"]}}},
+{"s":"HILLIARD A HASENKAMP TW 481-74411","n":[["HILLIARD A HASENKAMP TW 481-74411",1]],"x":{"irs":{"r":1,"i":["256582125"],"z":["14240"]}}},
+{"s":"HILLIARD FOUNDATION","n":[["HILLIARD FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["161176159"],"z":["14901"]}}},
+{"s":"HILLINGTON CEMETERY","n":[["HILLINGTON CEMETERY",1]],"x":{"irs":{"r":1,"i":["150555833"],"z":["13808"]}}},
+{"s":"HILLINGTON CREMATORY","n":[["HILLINGTON CREMATORY",1]],"x":{"irs":{"r":1,"i":["161498634"],"z":["13808"]}}},
+{"s":"HILLMAN HALL SOCIAL IMPACT FUND","n":[["HILLMAN HALL SOCIAL IMPACT FUND",1]],"x":{"irs":{"r":1,"i":["331473618"],"z":["10037"]}}},
+{"s":"HILLMANN CONSULTING","n":[["Hillmann Consulting, LLC",1]],"x":{"dol":{"r":1,"i":["25-64SCY-CR"],"z":["07083"]}}},
+{"s":"HILLMANN DEVELOPMENT ADVISORS","n":[["Hillmann Development Advisors, LLC",1]],"x":{"dol":{"r":1,"i":["25-64AB5-CR"],"z":["07083"]}}},
+{"s":"HILLPOINT SCANNING","n":[["Hillpoint Scanning, LLC",1]],"x":{"dol":{"r":1,"i":["24-64BBZ-CR"],"z":["14047"]}}},
 {"s":"HILLS FENCING INSTITUTE","n":[["HILLS FENCING INSTITUTE INC",1]],"x":{"irs":{"r":1,"i":["262068405"],"z":["11747"]}}},
 {"s":"HILLS HEATING AND AIR CONDITIONING","n":[["Hills Heating and Air Conditioning, Inc.",1]],"x":{"dol":{"r":1,"i":["25-6HNUD-CR"],"z":["13027"]}}},
 {"s":"HILLS TABERNACLE PENTACOSTAL CHURCH OF GOD","n":[["HILLS TABERNACLE PENTACOSTAL CHURCH OF GOD",1]],"x":{"irs":{"r":1,"i":["237418005"],"z":["14211"]}}},
@@ -1771,10 +1781,5 @@
 {"s":"HOUSES OF MALACHI","n":[["HOUSES OF MALACHI INC",1]],"x":{"irs":{"r":1,"i":["461694303"],"z":["11236"]}}},
 {"s":"HOUSES ON THE MOON THEATER","n":[["HOUSES ON THE MOON THEATER COMPANY",1]],"x":{"irs":{"r":1,"i":["204691926"],"z":["10163"]}}},
 {"s":"HOUSING ACTION COUNCIL","n":[["HOUSING ACTION COUNCIL INC",1]],"x":{"irs":{"r":1,"i":["132846967"],"z":["10591"]}}},
-{"s":"HOUSING ADVANTAGE","n":[["HOUSING ADVANTAGE INC",1]],"x":{"irs":{"r":1,"i":["272862603"],"z":["14607"]}}},
-{"s":"HOUSING ADVOCACY SERVICES","n":[["HOUSING ADVOCACY SERVICES",1]],"x":{"irs":{"r":1,"i":["821861314"],"z":["14614"]}}},
-{"s":"HOUSING AMERICA FOUNDATION","n":[["HOUSING AMERICA FOUNDATION",1]],"x":{"irs":{"r":1,"i":["522270448"],"z":["11901"]}}},
-{"s":"HOUSING AND FAMILY SERVICES OF GREATER NEW YORK","n":[["HOUSING AND FAMILY SERVICES OF GREATER NEW YORK INC",5],["Housing and Family Services of Greater New York Inc",2],["Housing and Family Services of Greater New York Inc.",2],["HOUSING AND FAMILY SERVICES OF GREATER NEW YORK  INC.",1]],"x":{"ocp":{"r":4,"a":1332461,"l":"2025-06-18","i":["20250612019","20220919110","20200316051","20190328022"]},"cbr":{"r":2,"a":1613913.5,"l":"2025-06-11","i":["CT126020268800480","CT180620258807326"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":963228.5,"l":"2025-06-11","i":["CT1-260-20268800480","CT1-260-20238800665"]},"dbe":{"r":1,"i":["HOUSING AND FAMILY SERVICES OF GREATER NEW YORK  INC."]},"irs":{"r":1,"i":["112412584"],"z":["11218"]}}},
-{"s":"HOUSING AND FAMILY SERVICES OF GREATER NEW YORK INC BROOKLYN HOUSING AND FAMILY SERVICES","n":[["Housing and Family Services of Greater New York Inc. Brooklyn Housing and Family Services, Inc.",2]],"x":{"ocp":{"r":2,"a":259730,"l":"2018-07-20","i":["20180713032","20170629023"]}}},
-{"s":"HOUSING AND FAMILY SERVICES OF GREATER NEW YORK INC DBA/ BROOKLYN HOUSING AND FAMILY SERVICES","n":[["Housing and Family Services of Greater New York Inc.DBA/ Brooklyn Housing and Family Services Inc.",1]],"x":{"ocp":{"r":1,"a":132000,"l":"2017-06-29","i":["20170622031"]}}}
+{"s":"HOUSING ADVANTAGE","n":[["HOUSING ADVANTAGE INC",1]],"x":{"irs":{"r":1,"i":["272862603"],"z":["14607"]}}}
 ]}

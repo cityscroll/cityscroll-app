@@ -1,4 +1,16 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"cc6dfd2ea3f4178d","shard":42,"first_ordinal":70892,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":42,"first_ordinal":70880,"entries":[
+{"s":"IGLESIA BAUTISTA HISPANA BET EL","n":[["IGLESIA BAUTISTA HISPANA BET EL",1]],"x":{"irs":{"r":1,"i":["300127305"],"z":["11428"]}}},
+{"s":"IGLESIA BAUTISTA LA LUZ DEL MUNDO","n":[["IGLESIA BAUTISTA LA LUZ DEL MUNDO",1]],"x":{"irs":{"r":1,"i":["332888535"],"z":["10960"]}}},
+{"s":"IGLESIA BAUTISTA LA PALABRA","n":[["IGLESIA BAUTISTA LA PALABRA",1]],"x":{"irs":{"r":1,"i":["580524380"],"z":["11368"]}}},
+{"s":"IGLESIA BAUTISTA LA VID","n":[["IGLESIA BAUTISTA LA VID CORP",1]],"x":{"irs":{"r":1,"i":["454563306"],"z":["11552"]}}},
+{"s":"IGLESIA BAUTISTA LUZ DE LAS NACIONES","n":[["IGLESIA BAUTISTA LUZ DE LAS NACIONES INC",1]],"x":{"irs":{"r":1,"i":["202099891"],"z":["11772"]}}},
+{"s":"IGLESIA BAUTISTA MISIONERA DE HEMPSTEAD","n":[["IGLESIA BAUTISTA MISIONERA DE HEMPSTEAD INC",1]],"x":{"irs":{"r":1,"i":["870938730"],"z":["11550"]}}},
+{"s":"IGLESIA BAUTISTA MISIONERA RESURRECCION","n":[["IGLESIA BAUTISTA MISIONERA RESURRECCION INC",1]],"x":{"irs":{"r":1,"i":["814591644"],"z":["11096"]}}},
+{"s":"IGLESIA BAUTISTA MONTE CALVARIO","n":[["IGLESIA BAUTISTA MONTE CALVARIO",1]],"x":{"irs":{"r":1,"i":["134146834"],"z":["10970"]}}},
+{"s":"IGLESIA BAUTISTA NAZARETH DE MIDDLE TOWN","n":[["IGLESIA BAUTISTA NAZARETH DE MIDDLE TOWN INC",1]],"x":{"irs":{"r":1,"i":["990499505"],"z":["10956"]}}},
+{"s":"IGLESIA BIBLICA BAUTISTA","n":[["IGLESIA BIBLICA BAUTISTA CORP",1]],"x":{"irs":{"r":1,"i":["814729044"],"z":["11552"]}}},
+{"s":"IGLESIA BIBLICA CASA DE REFUGIO","n":[["IGLESIA BIBLICA CASA DE REFUGIO",1]],"x":{"irs":{"r":1,"i":["453450843"],"z":["12601"]}}},
+{"s":"IGLESIA BIBLICA CRISTIANA","n":[["IGLESIA BIBLICA CRISTIANA",1]],"x":{"irs":{"r":1,"i":["112850307"],"z":["11208"]}}},
 {"s":"IGLESIA BIBLICA EMANUEL","n":[["IGLESIA BIBLICA EMANUEL INC",1]],"x":{"irs":{"r":1,"i":["473790637"],"z":["11501"]}}},
 {"s":"IGLESIA BIBLICA EVANGELICA","n":[["IGLESIA BIBLICA EVANGELICA INC",1]],"x":{"irs":{"r":1,"i":["133439777"],"z":["10460"]}}},
 {"s":"IGLESIA BIBLICA RESTAURACION","n":[["IGLESIA BIBLICA RESTAURACION INC",1]],"x":{"irs":{"r":1,"i":["113447053"],"z":["11104"]}}},
@@ -1650,17 +1662,5 @@
 {"s":"INN3R-G","n":[["INN3R-G LLC",1]],"x":{"sbs":{"r":1,"i":["397300"],"z":["10472"],"p":["MBE"]}}},
 {"s":"INNATE TRUTH","n":[["Innate truth LLC",1]],"x":{"sbs":{"r":1,"i":["366671"],"z":["10473"],"p":["MBE","WBE"]}}},
 {"s":"INNAYAH SERVICES","n":[["INNAYAH SERVICES INC.",1]],"x":{"sbs":{"r":1,"i":["213479"],"z":["11218"],"p":["MBE"]}}},
-{"s":"INNER ALCHEMY PRISON PROJECT","n":[["INNER ALCHEMY PRISON PROJECT INC",1]],"x":{"irs":{"r":1,"i":["422015367"],"z":["10003"]}}},
-{"s":"INNER ARTS INITIATIVE","n":[["INNER ARTS INITIATIVE INC",1]],"x":{"irs":{"r":1,"i":["462251045"],"z":["10960"]}}},
-{"s":"INNER ASIAN CONSERVATION","n":[["INNER ASIAN CONSERVATION INC",1]],"x":{"irs":{"r":1,"i":["010560590"],"z":["10004"]}}},
-{"s":"INNER CIRCLE RECREATION CLUB","n":[["INNER CIRCLE RECREATION CLUB INC",1]],"x":{"irs":{"r":1,"i":["141729667"],"z":["11225"]}}},
-{"s":"INNER CITY FENCING INITIATIVE","n":[["INNER CITY FENCING INITIATIVE INC",1]],"x":{"irs":{"r":1,"i":["822881173"],"z":["10461"]}}},
-{"s":"INNER CITY FOUNDATION","n":[["INNER CITY FOUNDATION OF NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["261665159"],"z":["11205"]}}},
-{"s":"INNER CITY GREEN TEAM ECONOMIC ENVIRONMENTAL DEVELOPMENT","n":[["INNER CITY GREEN TEAM ECONOMIC & ENVIRONMENTAL DEVELOPMENT",1]],"x":{"irs":{"r":1,"i":["852819206"],"z":["10454"]}}},
-{"s":"INNER CITY GUN VIOLENCE PREVENTION","n":[["INNER CITY GUN VIOLENCE PREVENTION INC",1]],"x":{"irs":{"r":1,"i":["472382460"],"z":["10453"]}}},
-{"s":"INNER CITY HANDBALL ASSOCIATION","n":[["INNER CITY HANDBALL ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["113102237"],"z":["11510"]}}},
-{"s":"INNER CITY PRESS COMMUNITY ON THE MOVE","n":[["INNER CITY PRESS COMMUNITY ON THE MOVE INC",1]],"x":{"irs":{"r":1,"i":["133574221"],"z":["10013"]}}},
-{"s":"INNER CITY TECH","n":[["INNER CITY TECH INC",1]],"x":{"irs":{"r":1,"i":["472308804"],"z":["11234"]}}},
-{"s":"INNER CITY YOUTH AND COMMUNITY BUILDERS","n":[["Inner city youth and community builders llc",1]],"x":{"sbs":{"r":1,"i":["386801"],"z":["10456"],"p":["MBE","WBE"]}}},
-{"s":"INNER CITY YOUTH AND FAMILY SERVICES","n":[["INNER CITY YOUTH AND FAMILY SERVICES INC",1]],"x":{"dbe":{"r":1,"i":["INNER CITY YOUTH AND FAMILY SERVICES INC"]}}}
+{"s":"INNER ALCHEMY PRISON PROJECT","n":[["INNER ALCHEMY PRISON PROJECT INC",1]],"x":{"irs":{"r":1,"i":["422015367"],"z":["10003"]}}}
 ]}

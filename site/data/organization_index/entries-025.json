@@ -1,4 +1,6 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"cc6dfd2ea3f4178d","shard":25,"first_ordinal":41902,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":25,"first_ordinal":41900,"entries":[
+{"s":"DESIGN IDEAS GROUP ARCHITECTURE AND PLANNING","n":[["DESIGN IDEAS GROUP ARCHITECTURE AND PLANNING LLC",2]],"x":{"cbr":{"r":1,"a":685162.52,"l":"2026-07-14","i":["CT104320261417628"],"m":["Black American"]},"cbv":{"r":1,"l":"2026-07-14","i":["CT104320261417628"],"m":["Black American"]}}},
+{"s":"DESIGN IDEAS GROUP ARCHITECTURE PLANNING","n":[["Design Ideas Group Architecture & Planning, LLC",1]],"x":{"sbs":{"r":1,"i":["11922"],"z":["08901"],"p":["MBE"]}}},
 {"s":"DESIGN INCUBATION","n":[["DESIGN INCUBATION INC",1]],"x":{"irs":{"r":1,"i":["933022586"],"z":["10027"]}}},
 {"s":"DESIGN INDUSTRIES FOUNDATION FIGHTING AIDS","n":[["DESIGN INDUSTRIES FOUNDATION FIGHTING AIDS INC",1]],"x":{"irs":{"r":1,"i":["133224150"],"z":["10019"]}}},
 {"s":"DESIGN INSPECTIONS CONSTRUCTION ENVIRONMENTAL SERVICES","n":[["Design Inspections Construction Environmental Services, LLC",1]],"x":{"sbs":{"r":1,"i":["360287"],"z":["11429"],"p":["WBE"]}}},
@@ -1685,9 +1687,5 @@
 {"s":"DOSHI SMILES","n":[["DOSHI SMILES LTD",1]],"x":{"irs":{"r":1,"i":["332884245"],"z":["11801"]}}},
 {"s":"DOSHNER FOUNDATION","n":[["DOSHNER FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["833920291"],"z":["11749"]}}},
 {"s":"DOSKI CONCRETE COATINGS","n":[["Doski Concrete Coatings, LLC",1]],"x":{"dol":{"r":1,"i":["25-6HDLI-CR"],"z":["13760"]}}},
-{"s":"DOSNY","n":[["DOSNY INC",1]],"x":{"irs":{"r":1,"i":["133242776"],"z":["10025"]}}},
-{"s":"DOSOL FOUNDATION","n":[["DOSOL FOUNDATION USA INC",1]],"x":{"irs":{"r":1,"i":["810770651"],"z":["10964"]}}},
-{"s":"DOSORIS CEMETERY TRUST","n":[["DOSORIS CEMETERY TRUST",1]],"x":{"irs":{"r":1,"i":["132627179"],"z":["10020"]}}},
-{"s":"DOSREIS ENTERPRISES","n":[["DOSREIS ENTERPRISES INC",1]],"x":{"irs":{"r":1,"i":["862085039"],"z":["11226"]}}},
-{"s":"DOT DIAMOND CORE DRILLING","n":[["DOT DIAMOND CORE DRILLING, INC.",1]],"x":{"dol":{"r":1,"i":["25-6HB9X-CR"],"z":["44035"]}}}
+{"s":"DOSNY","n":[["DOSNY INC",1]],"x":{"irs":{"r":1,"i":["133242776"],"z":["10025"]}}}
 ]}

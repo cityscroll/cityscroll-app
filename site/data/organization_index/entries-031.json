@@ -1,4 +1,8 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"cc6dfd2ea3f4178d","shard":31,"first_ordinal":52012,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":31,"first_ordinal":52008,"entries":[
+{"s":"FILM AT LINCOLN CENTER","n":[["FILM AT LINCOLN CENTER INC",1]],"x":{"irs":{"r":1,"i":["237042553"],"z":["10023"]}}},
+{"s":"FILM FLEADH FOUNDATION","n":[["FILM FLEADH FOUNDATION",1]],"x":{"irs":{"r":1,"i":["134051235"],"z":["11234"]}}},
+{"s":"FILM FORUM","n":[["FILM FORUM INC",1]],"x":{"irs":{"r":1,"i":["510175953"],"z":["10014"]}}},
+{"s":"FILM NEIGHBOR NETWORK","n":[["FILM NEIGHBOR NETWORK INC",1]],"x":{"irs":{"r":1,"i":["993248251"],"z":["14223"]}}},
 {"s":"FILM NEWS NOW FOUNDATION","n":[["FILM NEWS NOW FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["237097555"],"z":["10003"]}}},
 {"s":"FILM OTSEGO","n":[["FILM OTSEGO INC",1]],"x":{"irs":{"r":1,"i":["884012023"],"z":["13820"]}}},
 {"s":"FILM ROCKLAND","n":[["FILM ROCKLAND LTD",1]],"x":{"irs":{"r":1,"i":["843699881"],"z":["10965"]}}},
@@ -1695,8 +1699,5 @@
 {"s":"FOREST FOUNDERS","n":[["FOREST FOUNDERS INC",1]],"x":{"irs":{"r":1,"i":["824064514"],"z":["10004"]}}},
 {"s":"FOREST GOLF","n":[["FOREST GOLF CORP",1]],"x":{"dbe":{"r":1,"i":["FOREST GOLF CORP"]}}},
 {"s":"FOREST HILL CEMETERY PRESERVATION FOUNDATION","n":[["FOREST HILL CEMETERY PRESERVATION FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["934236244"],"z":["13501"]}}},
-{"s":"FOREST HILLS ASIAN ASSOCIATION","n":[["FOREST HILLS ASIAN ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["473952614"],"z":["11375"]}}},
-{"s":"FOREST HILLS CHAMBER OF COMMERCE OF QUEENS","n":[["FOREST HILLS CHAMBER OF COMMERCE OF QUEENS INC",3]],"x":{"cbr":{"r":2,"a":7000,"l":"2026-06-24","i":["CT101320261417609","CT101320251418442"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["113200313"],"z":["11375"]}}},
-{"s":"FOREST HILLS COMMUNITY CHURCH","n":[["FOREST HILLS COMMUNITY CHURCH",1]],"x":{"irs":{"r":1,"i":["830461439"],"z":["11375"]}}},
-{"s":"FOREST HILLS COMMUNITY PROJECTS ASSOCIATION","n":[["FOREST HILLS COMMUNITY PROJECTS ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["311742615"],"z":["11375"]}}}
+{"s":"FOREST HILLS ASIAN ASSOCIATION","n":[["FOREST HILLS ASIAN ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["473952614"],"z":["11375"]}}}
 ]}

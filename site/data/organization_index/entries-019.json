@@ -1,4 +1,5 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"cc6dfd2ea3f4178d","shard":19,"first_ordinal":31671,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":19,"first_ordinal":31670,"entries":[
+{"s":"CLOUD COPILOT","d":[["Cloud Copilot",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["100615"],"z":["34275"],"p":["MBE","WBE"]}}},
 {"s":"CLOUD DANCERS FOUNDATION","n":[["CLOUD DANCERS FOUNDATION",1]],"x":{"irs":{"r":1,"i":["841728591"],"z":["10065"]}}},
 {"s":"CLOUD FOREST FUND","n":[["CLOUD FOREST FUND",1]],"x":{"irs":{"r":1,"i":["920769384"],"z":["11040"]}}},
 {"s":"CLOUD INSTITUTE FOR SUSTAINABILITY EDUCATION","n":[["CLOUD INSTITUTE FOR SUSTAINABILITY EDUCATION",1]],"x":{"irs":{"r":1,"i":["383645810"],"z":["12502"]}}},
@@ -1616,6 +1617,5 @@
 {"s":"COMMUNITY INITIATIVE OF NC","n":[["COMMUNITY INITIATIVE OF NC",1]],"x":{"irs":{"r":1,"i":["813983435"],"z":["10030"]}}},
 {"s":"COMMUNITY INQUIRY PROJECT","n":[["COMMUNITY INQUIRY PROJECT",1]],"x":{"irs":{"r":1,"i":["413892149"],"z":["10040"]}}},
 {"s":"COMMUNITY INSPIRATION COLLECTIVE","n":[["COMMUNITY INSPIRATION COLLECTIVE",1]],"x":{"irs":{"r":1,"i":["934295655"],"z":["14203"]}}},
-{"s":"COMMUNITY INTEGRATED SERVICES","n":[["COMMUNITY INTEGRATED SERVICES INC",1]],"x":{"irs":{"r":1,"i":["510239152"],"z":["14510"]}}},
-{"s":"COMMUNITY INTERGENERATION ACTION NETWORK","n":[["COMMUNITY INTERGENERATION ACTION NETWORK INC",1]],"x":{"irs":{"r":1,"i":["872269262"],"z":["11691"]}}}
+{"s":"COMMUNITY INTEGRATED SERVICES","n":[["COMMUNITY INTEGRATED SERVICES INC",1]],"x":{"irs":{"r":1,"i":["510239152"],"z":["14510"]}}}
 ]}

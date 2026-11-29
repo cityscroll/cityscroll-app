@@ -1,4 +1,16 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"cc6dfd2ea3f4178d","shard":43,"first_ordinal":72556,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":43,"first_ordinal":72544,"entries":[
+{"s":"INNER ARTS INITIATIVE","n":[["INNER ARTS INITIATIVE INC",1]],"x":{"irs":{"r":1,"i":["462251045"],"z":["10960"]}}},
+{"s":"INNER ASIAN CONSERVATION","n":[["INNER ASIAN CONSERVATION INC",1]],"x":{"irs":{"r":1,"i":["010560590"],"z":["10004"]}}},
+{"s":"INNER CIRCLE RECREATION CLUB","n":[["INNER CIRCLE RECREATION CLUB INC",1]],"x":{"irs":{"r":1,"i":["141729667"],"z":["11225"]}}},
+{"s":"INNER CITY FENCING INITIATIVE","n":[["INNER CITY FENCING INITIATIVE INC",1]],"x":{"irs":{"r":1,"i":["822881173"],"z":["10461"]}}},
+{"s":"INNER CITY FOUNDATION","n":[["INNER CITY FOUNDATION OF NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["261665159"],"z":["11205"]}}},
+{"s":"INNER CITY GREEN TEAM ECONOMIC ENVIRONMENTAL DEVELOPMENT","n":[["INNER CITY GREEN TEAM ECONOMIC & ENVIRONMENTAL DEVELOPMENT",1]],"x":{"irs":{"r":1,"i":["852819206"],"z":["10454"]}}},
+{"s":"INNER CITY GUN VIOLENCE PREVENTION","n":[["INNER CITY GUN VIOLENCE PREVENTION INC",1]],"x":{"irs":{"r":1,"i":["472382460"],"z":["10453"]}}},
+{"s":"INNER CITY HANDBALL ASSOCIATION","n":[["INNER CITY HANDBALL ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["113102237"],"z":["11510"]}}},
+{"s":"INNER CITY PRESS COMMUNITY ON THE MOVE","n":[["INNER CITY PRESS COMMUNITY ON THE MOVE INC",1]],"x":{"irs":{"r":1,"i":["133574221"],"z":["10013"]}}},
+{"s":"INNER CITY TECH","n":[["INNER CITY TECH INC",1]],"x":{"irs":{"r":1,"i":["472308804"],"z":["11234"]}}},
+{"s":"INNER CITY YOUTH AND COMMUNITY BUILDERS","n":[["Inner city youth and community builders llc",1]],"x":{"sbs":{"r":1,"i":["386801"],"z":["10456"],"p":["MBE","WBE"]}}},
+{"s":"INNER CITY YOUTH AND FAMILY SERVICES","n":[["INNER CITY YOUTH AND FAMILY SERVICES INC",1]],"x":{"dbe":{"r":1,"i":["INNER CITY YOUTH AND FAMILY SERVICES INC"]}}},
 {"s":"INNER CITY YOUTH PROGRAM","n":[["INNER CITY YOUTH PROGRAM CORP",1]],"x":{"irs":{"r":1,"i":["863076173"],"z":["11105"]}}},
 {"s":"INNER COURT SANCTUARY PRAISE PALACE","n":[["INNER COURT SANCTUARY PRAISE PALACE",1]],"x":{"irs":{"r":1,"i":["611623145"],"z":["10469"]}}},
 {"s":"INNER DISCOVERY MINISTRIES","n":[["INNER DISCOVERY MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["921259765"],"z":["10458"]}}},
@@ -582,7 +594,7 @@
 {"s":"INTER-AMERICAN PARLIAMENTARY GROUP ON POPULATION AND DEVELOPMENT","n":[["INTER-AMERICAN PARLIAMENTARY GROUP ON POPULATION AND DEVELOPMENT INC",1]],"x":{"irs":{"r":1,"i":["133217802"],"z":["10019"]}}},
 {"s":"INTER-CO DIVISION 10 (NEW JERSEY)","n":[["Inter-Co Division 10 (New Jersey) Inc.",1]],"x":{"dol":{"r":1,"i":["26-6915E-CR"],"z":["07032"]}}},
 {"s":"INTER-COMMUNITY SERVICES","n":[["INTER-COMMUNITY SERVICES INC",1]],"x":{"irs":{"r":1,"i":["463786322"],"z":["14131"]}}},
-{"s":"INTER-CON SECURITY SYSTEMS","n":[["INTER-CON SECURITY SYSTEMS INCORPORATED",31],["INTER-CON SECURITY SYSTEMS  INC",1],["Inter-Con Security Systems Incorporated",1],["Inter-Con Security Systems, Inc.",1]],"x":{"ocp":{"r":1,"a":399671340,"l":"2026-04-07","i":["20260401010"]},"cbr":{"r":16,"a":556376995.14,"l":"2026-11-17","c":16,"i":["CTA178120278802653","CTA107120278803318","CTA106920278802181","CTA102520278802704","CTA181620278803053"],"m":["Hispanic American"]},"ppt":{"r":1,"a":399671340.26,"l":"2026-03-31","i":["MMA1-857-20268804934"]},"cbv":{"r":14,"l":"2026-11-17","c":14,"i":["CTA178120278802653","CTA107120278803318","CTA106920278802181","CTA102520278802704","CTA184620278802138"],"m":["Hispanic American"]},"dbe":{"r":1,"i":["INTER-CON SECURITY SYSTEMS  INC"]},"sbs":{"r":1,"i":["340737"],"z":["07306"],"p":["MBE"]}}},
+{"s":"INTER-CON SECURITY SYSTEMS","n":[["INTER-CON SECURITY SYSTEMS INCORPORATED",32],["INTER-CON SECURITY SYSTEMS  INC",1],["Inter-Con Security Systems Incorporated",1],["Inter-Con Security Systems, Inc.",1]],"x":{"ocp":{"r":1,"a":399671340,"l":"2026-04-07","i":["20260401010"]},"cbr":{"r":16,"a":556376995.14,"l":"2026-11-17","c":16,"i":["CTA178120278802653","CTA107120278803318","CTA106920278802181","CTA102520278802704","CTA181620278803053"],"m":["Hispanic American"]},"ppt":{"r":1,"a":399671340.26,"l":"2026-03-31","i":["MMA1-857-20268804934"]},"cbv":{"r":15,"l":"2026-11-17","c":15,"i":["CTA178120278802653","CTA107120278803318","CTA106920278802181","CTA102520278802704","CTA181620278803053"],"m":["Hispanic American"]},"dbe":{"r":1,"i":["INTER-CON SECURITY SYSTEMS  INC"]},"sbs":{"r":1,"i":["340737"],"z":["07306"],"p":["MBE"]}}},
 {"s":"INTER-COUNCIL COMMUNITY FELLOWSHIP","n":[["INTER-COUNCIL COMMUNITY FELLOWSHIP",1]],"x":{"irs":{"r":1,"i":["133482313"],"z":["10037"]}}},
 {"s":"INTER-COUNTY MECHANICAL","n":[["Inter-County Mechanical Corp",1]],"x":{"dol":{"r":1,"i":["25-67GY6-CR"],"z":["11716"]}}},
 {"s":"INTER-DENOMINATIONAL BROTHERHOOD","n":[["INTER-DENOMINATIONAL BROTHERHOOD INC",1]],"x":{"irs":{"r":1,"i":["510187565"],"z":["11213"]}}},
@@ -1419,14 +1431,5 @@
 {"s":"INTL NURSERY SCHOOL OF PARKWAY VILLAGE","n":[["INTL NURSERY SCHOOL OF PARKWAY VILLAGE INC",1]],"x":{"irs":{"r":1,"i":["111848879"],"z":["11358"]}}},
 {"s":"INTOCH","n":[["INTOCH INC",1]],"x":{"irs":{"r":1,"i":["471725333"],"z":["11563"]}}},
 {"s":"INTOKU NONPROFIT","n":[["INTOKU NONPROFIT INC",1]],"x":{"irs":{"r":1,"i":["425231162"],"z":["10538"]}}},
-{"s":"INTONE","d":[["Intone",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["13304"],"z":["08830"],"p":["MBE"]}}},
-{"s":"INTONE NETWORKS","n":[["Intone Networks Inc",13],["INTONE NETWORKS  INC.",1],["Intone Networks Inc.",1],["Intone Networks, Inc",1]],"x":{"ocp":{"r":6,"a":3395076,"l":"2026-04-15","c":6,"i":["20260408034","20250819002","20240321106","20230616131","20221006102"]},"cbr":{"r":2,"a":844385,"l":"2026-04-08","i":["CT184120268806795","CT184120268802063"],"m":["Asian American"]},"ppt":{"r":5,"a":3297199.5,"l":"2026-04-08","i":["CT1-841-20268806795","CT1-841-20268802063","CT1-841-20248805973","CT1-841-20238808682","MMA1-858-20238803395"]},"cbv":{"r":1,"l":"2026-04-08","i":["CT184120268806795"],"m":["Asian American"]},"dbe":{"r":1,"i":["INTONE NETWORKS  INC."]},"sbs":{"r":1,"i":["13304"],"z":["08830"],"p":["MBE"]}}},
-{"s":"INTOXIMETERS","n":[["Intoximeters, Inc",1]],"x":{"dol":{"r":1,"i":["25-64C4Y-CR"],"z":["63146"]}}},
-{"s":"INTRADO LIFE SAFETY","n":[["INTRADO LIFE & SAFETY INC",1],["INTRADO LIFE & SAFETY INC.",1]],"x":{"cbr":{"r":1,"a":700656,"l":"2026-07-28","i":["CT185820268807642"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["INTRADO LIFE & SAFETY INC."]}}},
-{"s":"INTRASPECTRUM","n":[["INTRASPECTRUM",1]],"x":{"irs":{"r":1,"i":["333758089"],"z":["10583"]}}},
-{"s":"INTREPID DEVELOPMENT","n":[["INTREPID DEVELOPMENT",1]],"x":{"dbe":{"r":1,"i":["INTREPID DEVELOPMENT"]}}},
-{"s":"INTREPID FALLEN HEROES FUND","n":[["INTREPID FALLEN HEROES FUND",1]],"x":{"irs":{"r":1,"i":["200366717"],"z":["10036"]}}},
-{"s":"INTREPID MARITIME","n":[["INTREPID MARITIME LLC",1]],"x":{"cbr":{"r":1,"a":15000,"l":"2025-03-19","i":["CT105620251413382"],"m":["Non-M/WBE"]}}},
-{"s":"INTREPID MUSEUM FOUNDATION","n":[["INTREPID MUSEUM FOUNDATION INC",4],["INTREPID MUSEUM FOUNDATION",1]],"x":{"cbr":{"r":2,"a":50000,"l":"2026-02-26","i":["CT104020263107811","CT104020253164032"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-02-26","i":["CT104020263107811"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["INTREPID MUSEUM FOUNDATION"]},"irs":{"r":1,"i":["133062419"],"z":["10036"]}}},
-{"s":"INTREPID SEA AIR SPACE MUSEUM","n":[["Intrepid Sea Air Space Museum",1]],"x":{"ocp":{"r":1,"a":2451000,"l":"2005-10-25","i":["20051019011"]}}}
+{"s":"INTONE","d":[["Intone",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["13304"],"z":["08830"],"p":["MBE"]}}}
 ]}

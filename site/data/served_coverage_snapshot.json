@@ -53,7 +53,7 @@
   ],
   "evidence_vintage": {
     "oldest": "2026-05-26T00:00:00.000Z",
-    "newest": "2026-11-28T16:30:26.265Z"
+    "newest": "2026-11-29T02:23:37.471Z"
   },
   "domains": [
     {
@@ -69,15 +69,15 @@
           "source_id": null,
           "source_name": null,
           "state": "measured",
-          "value": 20770,
-          "evidence_vintage": "2026-11-28T15:52:28.007Z",
+          "value": 20766,
+          "evidence_vintage": "2026-11-29T02:23:37.471Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single",
           "sources": [
             {
               "source_id": "checkbook-contracts",
               "source_name": "Checkbook NYC registered contracts",
-              "served_records": 9673,
+              "served_records": 9669,
               "state": "measured"
             },
             {
@@ -140,7 +140,7 @@
           "source_name": "Checkbook NYC registered contracts",
           "state": "measured",
           "value": 30154,
-          "evidence_vintage": "2026-11-28T00:00:00.000Z",
+          "evidence_vintage": "2026-11-29T00:00:00.000Z",
           "vintage_field": "snapshot_date",
           "vintage_basis": "single"
         },
@@ -408,7 +408,7 @@
           "source_name": "Annual Examination Schedule",
           "state": "measured",
           "value": 227,
-          "evidence_vintage": "2026-11-28T00:00:00.000Z",
+          "evidence_vintage": "2026-11-29T00:00:00.000Z",
           "vintage_field": "sources_retrieved_as_of",
           "vintage_basis": "single"
         }

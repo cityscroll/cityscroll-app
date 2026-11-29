@@ -1,4 +1,8 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"cc6dfd2ea3f4178d","shard":35,"first_ordinal":58866,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":35,"first_ordinal":58862,"entries":[
+{"s":"GENSLER ARCHITECTURE DESIGN PLANNING P C","n":[["GENSLER ARCHITECTURE, DESIGN & PLANNING, P.C.",1]],"x":{"dol":{"r":1,"i":["25-67GCO-CR"],"z":["10019"]}}},
+{"s":"GENSON OVERHEAD DOOR","n":[["Genson Overhead Door, Inc.",1]],"d":[["Genson Overhead Door",1],["Genson Overhead Door, Inc.",1]],"x":{"dol":{"r":3,"v":["dba","name"],"i":["24-639XF-CR","25-65K56-CR"],"z":["06840","13092"]}}},
+{"s":"GENSON OVERHEAD DOOR ACQUISITON","n":[["Genson Overhead Door Acquisiton, LLC",1]],"x":{"dol":{"r":1,"i":["25-65K56-CR"],"z":["06840"]}}},
+{"s":"GENSPACE NYC","n":[["GENSPACE NYC",2]],"x":{"dbe":{"r":1,"i":["GENSPACE NYC"]},"irs":{"r":1,"i":["270947943"],"z":["11232"]}}},
 {"s":"GENSPACENYC","n":[["GENSPACENYC",2]],"x":{"cbr":{"r":2,"a":47500,"l":"2026-07-06","i":["CT126020268807587","CT126020268802624"],"m":["Non-M/WBE"]}}},
 {"s":"GENTECH","n":[["Gentech LTD",1]],"x":{"dol":{"r":1,"i":["25-65FP7-CR"],"z":["12553"]}}},
 {"s":"GENTILE CONSTRUCTION","n":[["GENTILE CONSTRUCTION CORP.",1]],"x":{"dol":{"r":1,"i":["24-64JNU-CR"],"z":["10703"]}}},
@@ -1728,10 +1732,5 @@
 {"s":"GODS MARKSMAN MINISTRIES","n":[["GODS MARKSMAN MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["365175490"],"z":["10562"]}}},
 {"s":"GODS MERCY AND MIRACLES PRAYERLINE","n":[["GODS MERCY AND MIRACLES PRAYERLINE",1]],"x":{"irs":{"r":1,"i":["272034376"],"z":["10455"]}}},
 {"s":"GODS MIRACLE TEMPLE","n":[["GODS MIRACLE TEMPLE INC",1]],"x":{"irs":{"r":1,"i":["112765698"],"z":["11590"]}}},
-{"s":"GODS OWN GRACE MISSION","n":[["GODS OWN GRACE MISSION INC",1]],"x":{"irs":{"r":1,"i":["934277421"],"z":["11237"]}}},
-{"s":"GODS PENTECOSTAL CHURCH PRINCE OF PEACE","n":[["GODS PENTECOSTAL CHURCH PRINCE OF PEACE",1]],"x":{"irs":{"r":1,"i":["112574300"],"z":["11691"]}}},
-{"s":"GODS PLAN OF SALVATION CENTER","n":[["GODS PLAN OF SALVATION CENTER INC",1]],"x":{"irs":{"r":1,"i":["472576752"],"z":["11358"]}}},
-{"s":"GODS POWER HOUSE PRAYER GARDEN MINISTRIES","n":[["GODS POWER HOUSE PRAYER GARDEN MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["593819248"],"z":["11208"]}}},
-{"s":"GODS PROVISION","n":[["GODS PROVISION INC",1]],"x":{"irs":{"r":1,"i":["020579628"],"z":["11717"]}}},
-{"s":"GODS REVIVAL TABERNACLE CHURCH","n":[["GODS REVIVAL TABERNACLE CHURCH INC",1]],"x":{"irs":{"r":1,"i":["113086642"],"z":["11221"]}}}
+{"s":"GODS OWN GRACE MISSION","n":[["GODS OWN GRACE MISSION INC",1]],"x":{"irs":{"r":1,"i":["934277421"],"z":["11237"]}}}
 ]}

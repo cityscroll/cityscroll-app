@@ -1,4 +1,15 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"cc6dfd2ea3f4178d","shard":94,"first_ordinal":158442,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":94,"first_ordinal":158431,"entries":[
+{"s":"WORLD NEXUS","n":[["WORLD NEXUS INC",1]],"x":{"irs":{"r":1,"i":["413606062"],"z":["10016"]}}},
+{"s":"WORLD OF CHURCHES OF THE MT OLIVET DISCIPLESHIP IN CHRIST","n":[["WORLD OF CHURCHES OF THE MT OLIVET DISCIPLESHIP IN CHRIST INC",1]],"x":{"irs":{"r":1,"i":["113054732"],"z":["11203"]}}},
+{"s":"WORLD OF DISCOVERY DAY CAMP OF QUEENS","n":[["WORLD OF DISCOVERY DAY CAMP OF QUEENS INC",1]],"x":{"irs":{"r":1,"i":["113243720"],"z":["11360"]}}},
+{"s":"WORLD OF GIRLS BOYS LEADERSHIP","n":[["WORLD OF GIRLS & BOYS LEADERSHIP",1]],"x":{"irs":{"r":1,"i":["832400968"],"z":["14203"]}}},
+{"s":"WORLD OF GIVING","n":[["WORLD OF GIVING INC",1]],"x":{"irs":{"r":1,"i":["611666525"],"z":["10977"]}}},
+{"s":"WORLD OF HARMONY ENSEMBLE","n":[["WORLD OF HARMONY ENSEMBLE INC",1]],"x":{"irs":{"r":1,"i":["842306142"],"z":["10475"]}}},
+{"s":"WORLD OF LIFE TABERNACLE OF YAHWEH","n":[["WORLD OF LIFE TABERNACLE OF YAHWEH INC",1]],"x":{"irs":{"r":1,"i":["562393219"],"z":["10705"]}}},
+{"s":"WORLD OF PINK FOUNDATION","n":[["WORLD OF PINK FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["812652020"],"z":["11788"]}}},
+{"s":"WORLD OF PROMOTIONS","n":[["WORLD OF PROMOTIONS",5],["World of Promotions",1]],"x":{"cbr":{"r":3,"a":44328.7,"l":"2026-05-28","i":["CT181620261416683","CT181620261405597","CT181620251416502"],"m":["Women (Non-Minority)"]},"cbv":{"r":1,"l":"2026-05-28","i":["CT181620261416683"],"m":["Women (Non-Minority)"]},"dbe":{"r":1,"i":["WORLD OF PROMOTIONS"]},"sbs":{"r":1,"i":["100367"],"z":["60076"],"p":["WBE"]}}},
+{"s":"WORLD OF SMILES","n":[["WORLD OF SMILES INC",1]],"x":{"irs":{"r":1,"i":["813487618"],"z":["10111"]}}},
+{"s":"WORLD OF WOMEN IMMIGRANTS","n":[["WORLD OF WOMEN IMMIGRANTS INC",1]],"x":{"irs":{"r":1,"i":["113475151"],"z":["11023"]}}},
 {"s":"WORLD OF WOMEN S I","n":[["WORLD OF WOMEN S I INC",1]],"x":{"irs":{"r":1,"i":["134150099"],"z":["10312"]}}},
 {"s":"WORLD OF WONDERS","n":[["WORLD OF WONDERS INC",5]],"x":{"cbr":{"r":2,"a":2601388,"l":"2026-09-18","i":["CT104020279757892","CT104020279758960"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-09-18","i":["CT104020279757892","CT104020279758960"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["WORLD OF WONDERS INC"]}}},
 {"s":"WORLD OF WONDERS PRESCHOOL","n":[["WORLD OF WONDERS PRESCHOOL",1]],"x":{"irs":{"r":1,"i":["161462801"],"z":["14004"]}}},
@@ -1761,18 +1772,5 @@
 {"s":"YOUTH ADVOCATE PROGRAMS","n":[["YOUTH ADVOCATE PROGRAMS, INC.",10],["YOUTH ADVOCATE PROGRAMS INC",1]],"x":{"ocp":{"r":6,"a":6518004.49,"l":"2024-06-28","c":6,"i":["20240624114","20230626111","20220808105","20210809110","20200204006"]},"ppt":{"r":4,"a":3026414.99,"l":"2024-06-21","i":["CT1-068-20258800173","CT1-068-20248800981","CT1-068-20238800765","CT1-068-20228801543"]},"dbe":{"r":1,"i":["YOUTH ADVOCATE PROGRAMS INC"]}}},
 {"s":"YOUTH AGAINST SLAVERY MOVEMENT","n":[["YOUTH AGAINST SLAVERY MOVEMENT",1]],"x":{"irs":{"r":1,"i":["853185074"],"z":["12207"]}}},
 {"s":"YOUTH ALTERNATIVES TO INCARCERATION","n":[["YOUTH ALTERNATIVES TO INCARCERATION INC",1]],"x":{"irs":{"r":1,"i":["874099613"],"z":["10543"]}}},
-{"s":"YOUTH AMERICA","n":[["YOUTH AMERICA INC",1]],"x":{"irs":{"r":1,"i":["112687095"],"z":["11210"]}}},
-{"s":"YOUTH AMERICA GRAND PRIX","n":[["YOUTH AMERICA GRAND PRIX INC",1]],"x":{"irs":{"r":1,"i":["134146047"],"z":["10018"]}}},
-{"s":"YOUTH AND FAMILY EMPOWERMENT","n":[["YOUTH AND FAMILY EMPOWERMENT INC",1]],"x":{"irs":{"r":1,"i":["920800912"],"z":["11203"]}}},
-{"s":"YOUTH AND FAMILY FOCUS","n":[["YOUTH AND FAMILY FOCUS INC",1]],"x":{"irs":{"r":1,"i":["300010524"],"z":["11354"]}}},
-{"s":"YOUTH AND HOPE FOUNDATION","n":[["YOUTH AND HOPE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["473793612"],"z":["10013"]}}},
-{"s":"YOUTH AND SENIOR EMPOWERMENT FOUNDATION","n":[["YOUTH AND SENIOR EMPOWERMENT FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["920609795"],"z":["10704"]}}},
-{"s":"YOUTH AND TENNIS","n":[["YOUTH AND TENNIS INC",1]],"x":{"irs":{"r":1,"i":["112576758"],"z":["11434"]}}},
-{"s":"YOUTH ART LIFE","n":[["YOUTH ART LIFE",1]],"x":{"irs":{"r":1,"i":["825100978"],"z":["10468"]}}},
-{"s":"YOUTH ARTS NEW YORK","n":[["YOUTH ARTS NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["202662433"],"z":["10113"]}}},
-{"s":"YOUTH ATHLETIC LEAGUE OF LAGRANGEVILLE NY","n":[["YOUTH ATHLETIC LEAGUE OF LAGRANGEVILLE NY INC",1]],"x":{"irs":{"r":1,"i":["922515544"],"z":["12540"]}}},
-{"s":"YOUTH BASEBALL LEAGUE OF NEWROCHELLE","n":[["YOUTH BASEBALL LEAGUE OF NEWROCHELLE",1]],"x":{"irs":{"r":1,"i":["208293319"],"z":["10804"]}}},
-{"s":"YOUTH BOWLER TOUR","n":[["YOUTH BOWLER TOUR INC",1]],"x":{"irs":{"r":1,"i":["161576250"],"z":["14548"]}}},
-{"s":"YOUTH BOXING FOR CHANGE","n":[["YOUTH BOXING FOR CHANGE",1]],"x":{"irs":{"r":1,"i":["822274572"],"z":["10012"]}}},
-{"s":"YOUTH BREAKTHROUGH INITIATIVE","n":[["YOUTH BREAKTHROUGH INITIATIVE INC",1]],"x":{"irs":{"r":1,"i":["923742728"],"z":["10001"]}}}
+{"s":"YOUTH AMERICA","n":[["YOUTH AMERICA INC",1]],"x":{"irs":{"r":1,"i":["112687095"],"z":["11210"]}}}
 ]}
