@@ -1,8 +1,8 @@
 {
   "schema": "cityscroll.product_updates.v1",
   "method": "product_updates_source_v1",
-  "as_of": "2026-11-13T10:10:52-05:00",
-  "observed_commit": "610c810bf7babb24a4a9f264479a944342c22760",
+  "as_of": "2026-11-29T05:41:15Z",
+  "observed_commit": "6e2c7a2a02fcaabb6c06844d880ac0521267f25a",
   "source_inputs": [
     {
       "id": "changelog",
@@ -31,16 +31,16 @@
         "schema": "cityscroll.architecture.reconciliation.v1",
         "status": "checked",
         "baseline": "architecture/watermark.d",
-        "observed_commit": "610c810bf7babb24a4a9f264479a944342c22760",
-        "as_of": "2026-11-13T10:10:52-05:00"
+        "observed_commit": "6e2c7a2a02fcaabb6c06844d880ac0521267f25a",
+        "as_of": "2026-11-29T05:41:15Z"
       },
       "capability": {
         "reference": "notice.get@1",
         "id": "notice.get",
         "version": "1.0.0"
       },
-      "observed_commit": "610c810bf7babb24a4a9f264479a944342c22760",
-      "as_of": "2026-11-13T10:10:52-05:00",
+      "observed_commit": "6e2c7a2a02fcaabb6c06844d880ac0521267f25a",
+      "as_of": "2026-11-29T05:41:15Z",
       "claim": "A rule notice pivots to the law that required it, its agency, and a mandate watch; publication evidence becomes a traversable civic object.",
       "demo": {
         "id": "notice-sanitation-connected-mandate",
@@ -84,16 +84,16 @@
         "schema": "cityscroll.architecture.reconciliation.v1",
         "status": "checked",
         "baseline": "architecture/watermark.d",
-        "observed_commit": "610c810bf7babb24a4a9f264479a944342c22760",
-        "as_of": "2026-11-13T10:10:52-05:00"
+        "observed_commit": "6e2c7a2a02fcaabb6c06844d880ac0521267f25a",
+        "as_of": "2026-11-29T05:41:15Z"
       },
       "capability": {
         "reference": "search.federated@1",
         "id": "search.federated",
         "version": "1.1.0"
       },
-      "observed_commit": "610c810bf7babb24a4a9f264479a944342c22760",
-      "as_of": "2026-11-13T10:10:52-05:00",
+      "observed_commit": "6e2c7a2a02fcaabb6c06844d880ac0521267f25a",
+      "as_of": "2026-11-29T05:41:15Z",
       "claim": "One concept query returns cited passages across Rules and Meetings while preserving six typed lanes instead of flattening civic objects.",
       "demo": {
         "id": "semantic-search-housing",
@@ -134,5 +134,5 @@
     "search.federated@1::semantic-search-housing"
   ],
   "ineligible_ids": [],
-  "content_hash": "44c397e99084c14725c071d6e4585a72a0d52f3ee5832544cdfffa22e5c23c8f"
+  "content_hash": "cc1a9174a16b7374dde3f9de28a0a5b03a663550ae285eb2fd33394d3f2e97a4"
 }
