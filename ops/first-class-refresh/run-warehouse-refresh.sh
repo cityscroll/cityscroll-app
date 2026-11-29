@@ -8,7 +8,17 @@
 set -euo pipefail
 
 DRY_RUN=0
-[ "${1:-}" = "--dry-run" ] && DRY_RUN=1
+IN_WORKTREE=0
+for arg in "$@"; do
+  case "$arg" in
+    --dry-run) DRY_RUN=1 ;;
+    --in-worktree) IN_WORKTREE=1 ;;
+    *)
+      echo "unknown argument: $arg" >&2
+      exit 2
+      ;;
+  esac
+done
 
 : "${CITYSCROLL_REPO:?set CITYSCROLL_REPO to the repository checkout}"
 : "${CITYSCROLL_WAREHOUSE_ROOT:?set CITYSCROLL_WAREHOUSE_ROOT to the retained warehouse root}"
@@ -27,21 +37,31 @@ fi
 # A rehearsal reports what a run would select and changes nothing: no branch is
 # created, no acquisition contacts a publisher, and no artifact is rewritten.
 if [ "$DRY_RUN" = "1" ]; then
-  preflight_dry_run_report
+  if [ "$IN_WORKTREE" = "1" ]; then
+    echo "dry run; ephemeral worktree at $(git rev-parse --short HEAD) (origin/${DEFAULT_BRANCH})"
+  else
+    preflight_dry_run_report
+  fi
   echo "Dry run; datasets a refresh would consider due:"
   node tools/first_class_refresh.mjs --list-due
   exit 0
 fi
 
-# preflight() is not wrapped in the exit trap below: a refusal on a dirty,
-# non-data branch is an operator's checkout to fix by hand, and the job must
-# not touch it further. The trap only guards the run once preflight has
-# succeeded and put the checkout on the default branch.
-preflight || exit 1
-trap return_to_default_branch EXIT
-
+# When invoked via bootstrap-warehouse-refresh.sh (--in-worktree), this run
+# owns a fresh detached worktree created from origin/$DEFAULT_BRANCH, so it can
+# never collide with or self-dirty the base checkout.
 DATA_BRANCH="${DATA_BRANCH_PREFIX}$(date -u +%Y%m%d)"
-git checkout --quiet -B "$DATA_BRANCH" "$DEFAULT_BRANCH"
+if [ "$IN_WORKTREE" = "1" ]; then
+  git checkout --quiet -B "$DATA_BRANCH" "origin/$DEFAULT_BRANCH"
+else
+  # preflight() is not wrapped in the exit trap below: a refusal on a dirty,
+  # non-data branch is an operator's checkout to fix by hand, and the job must
+  # not touch it further. The trap only guards the run once preflight has
+  # succeeded and put the checkout on the default branch.
+  preflight || exit 1
+  trap return_to_default_branch EXIT
+  git checkout --quiet -B "$DATA_BRANCH" "$DEFAULT_BRANCH"
+fi
 
 # Some dependent materializers (e.g. worker/scripts/build_remote_mcp_evidence.mjs) run
 # out of worker/ and need its pinned dependencies. This checkout persists across runs
