@@ -21,6 +21,7 @@ import {
   workflowGateBuilders,
   writeRebuildReceipt,
   verificationCommands,
+  verificationSpawnArgs,
 } from "../ops/first-class-refresh/rebuild-committed-read-models.mjs";
 import { meetingPublicationFindings, missingAttachmentProof, unboundRollCalls } from "../ops/first-class-refresh/guard-publication.mjs";
 
@@ -544,4 +545,16 @@ test("async DAG rebuild runs independent waves concurrently, isolates failures, 
   } finally {
     rmSync(fixture.root, { recursive: true, force: true });
   }
+});
+
+test("verificationSpawnArgs bounds node --test worker concurrency when CITYSCROLL_VERIFY_TEST_CONCURRENCY is set", () => {
+  assert.deepEqual(verificationSpawnArgs(["--test", "a.test.mjs"], {}), ["--test", "a.test.mjs"]);
+  assert.deepEqual(
+    verificationSpawnArgs(["--test", "a.test.mjs"], { CITYSCROLL_VERIFY_TEST_CONCURRENCY: "2" }),
+    ["--test", "--test-concurrency=2", "a.test.mjs"],
+  );
+  assert.deepEqual(
+    verificationSpawnArgs(["--test"], { CITYSCROLL_VERIFY_TEST_CONCURRENCY: "1" }),
+    ["--test", "--test-concurrency=1"],
+  );
 });

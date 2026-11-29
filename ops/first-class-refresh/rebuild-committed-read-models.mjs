@@ -440,11 +440,21 @@ export function verificationCommands(registry, root = ROOT) {
     : { family: entry.family, cwd: root, args: ["--test", ...readdirSync(join(root, entry.directory)).filter((file) => file.endsWith(entry.pattern)).sort().map((file) => `${entry.directory}/${file}`)] });
 }
 
+export function verificationSpawnArgs(args, env = process.env) {
+  const raw = env?.CITYSCROLL_VERIFY_TEST_CONCURRENCY;
+  const concurrency = Number.parseInt(String(raw ?? ""), 10);
+  if (!Number.isInteger(concurrency) || concurrency <= 0) return args;
+  const idx = args.indexOf("--test");
+  if (idx === -1) return args;
+  return [...args.slice(0, idx + 1), `--test-concurrency=${concurrency}`, ...args.slice(idx + 1)];
+}
+
 export function verifyFreshnessTests(registry, root, env) {
   const results = [];
   for (const { family, cwd, args } of verificationCommands(registry, root)) {
     console.log(`Verifying ${family} freshness gates before publication`);
-    const result = spawnSync(process.execPath, args, { cwd, stdio: "inherit", env: { ...env, CS10_SKIP_LIVE_CANARY: "true" } });
+    const spawnArgs = verificationSpawnArgs(args, env);
+    const result = spawnSync(process.execPath, spawnArgs, { cwd, stdio: "inherit", env: { ...env, CS10_SKIP_LIVE_CANARY: "true" } });
     if (result.error) {
       results.push({ family, status: "failed", reason: result.error.message });
       continue;
