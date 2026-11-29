@@ -24,10 +24,10 @@
  */
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 
 import {
   EVENT_SCHEMA,
@@ -606,7 +606,17 @@ async function main() {
   process.stdout.write(`${JSON.stringify(receipt, null, 2)}\n`);
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+function isMainEntry(argv1, metaUrl) {
+  if (!argv1) return false;
+  const selfPath = fileURLToPath(metaUrl);
+  try {
+    return realpathSync(path.resolve(argv1)) === realpathSync(selfPath);
+  } catch {
+    return path.resolve(argv1) === path.resolve(selfPath);
+  }
+}
+
+if (isMainEntry(process.argv[1], import.meta.url)) {
   main().catch((error) => {
     console.error(error?.stack || error);
     process.exitCode = 1;

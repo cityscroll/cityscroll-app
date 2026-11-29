@@ -23,9 +23,10 @@ done
 : "${CITYSCROLL_REPO:?set CITYSCROLL_REPO to the repository checkout}"
 : "${CITYSCROLL_WAREHOUSE_ROOT:?set CITYSCROLL_WAREHOUSE_ROOT to the retained warehouse root}"
 
+CITYSCROLL_REPO="$(cd "$CITYSCROLL_REPO" && pwd -P)"
 cd "$CITYSCROLL_REPO"
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 # shellcheck source=preflight.sh
 source "$SCRIPT_DIR/preflight.sh"
 

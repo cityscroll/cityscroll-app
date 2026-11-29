@@ -29,7 +29,7 @@
 //   node ops/first-class-refresh/rebuild-committed-read-models.mjs --check-registry
 //   node ops/first-class-refresh/rebuild-committed-read-models.mjs --published-paths
 
-import { appendFileSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { appendFileSync, mkdirSync, readFileSync, readdirSync, realpathSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { spawn, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -521,7 +521,17 @@ async function main(argv) {
   if (rebuildProcessExitCode(receipt) !== 0) process.exitCode = 1;
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url))) {
+function isMainEntry(argv1, metaUrl) {
+  if (!argv1) return false;
+  const selfPath = fileURLToPath(metaUrl);
+  try {
+    return realpathSync(resolve(argv1)) === realpathSync(selfPath);
+  } catch {
+    return resolve(argv1) === resolve(selfPath);
+  }
+}
+
+if (isMainEntry(process.argv[1], import.meta.url)) {
   main(process.argv.slice(2)).catch((error) => {
     console.error(error?.stack || error);
     process.exitCode = 1;

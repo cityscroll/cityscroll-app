@@ -16,9 +16,9 @@
  */
 
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 
 import {
   SERVE_LOOKUP_CONTRACTS,
@@ -289,7 +289,17 @@ function main(argv = process.argv.slice(2)) {
   if (receipt.status !== "ok") process.exitCode = 1;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+function isMainEntry(argv1, metaUrl) {
+  if (!argv1) return false;
+  const selfPath = fileURLToPath(metaUrl);
+  try {
+    return realpathSync(resolve(argv1)) === realpathSync(selfPath);
+  } catch {
+    return resolve(argv1) === resolve(selfPath);
+  }
+}
+
+if (isMainEntry(process.argv[1], import.meta.url)) {
   try {
     main();
   } catch (error) {
