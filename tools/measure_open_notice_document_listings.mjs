@@ -16,8 +16,9 @@
  * instead of the served tree.
  */
 import { spawnSync } from "node:child_process";
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 import { PASSPORT_FETCH_HEADERS } from "../worker/src/passport.mjs";
 import { RFX_DATA_URL, parseRfxDump } from "../worker/src/lib/passport_parse.mjs";
@@ -26,14 +27,136 @@ import { buildOpenNoticeDocumentListings } from "./lib/open_notice_document_list
 
 const OPEN_LIST_URL = "https://cityscroll.org/data/money_open_solicitations.json";
 const PAUSE_MS = 1200;
+const DEFAULT_MAX_CACHE_AGE_DAYS = 30;
+const OBSERVATION_CACHE_SCHEMA = "cityscroll.open_notice_document_observation.v1";
 
 function arg(name) {
   const index = process.argv.indexOf(name);
   return index === -1 ? null : process.argv[index + 1] || null;
 }
 
+function hasFlag(name) {
+  return process.argv.includes(name);
+}
+
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function contentTypeForFileKind(kind) {
+  if (kind === "pdf") return "application/pdf";
+  if (kind === "spreadsheet") return "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+  if (kind === "word") return "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+  if (kind === "other") return "application/octet-stream";
+  return null;
+}
+
+function isNonPdfWithKnownSize(observation, fileName) {
+  if (!Number.isInteger(observation?.size_bytes) || observation.size_bytes < 0) return false;
+  const type = String(observation?.content_type || "").toLowerCase();
+  const filename = String(observation?.filename || fileName || "").toLowerCase();
+  const isPdf = type.includes("pdf") || filename.endsWith(".pdf");
+  if (isPdf) return false;
+  return (
+    type.includes("spreadsheet")
+    || type.includes("excel")
+    || filename.endsWith(".xlsx")
+    || filename.endsWith(".xls")
+    || type.includes("wordprocessing")
+    || filename.endsWith(".docx")
+    || filename.endsWith(".doc")
+  );
+}
+
+export function isCompleteObservation(entry) {
+  if (!entry || typeof entry !== "object") return false;
+  if (entry.oversize === true) return true;
+  if (!Number.isInteger(entry.size_bytes) || entry.size_bytes < 0) return false;
+  if (isNonPdfWithKnownSize(entry, entry.filename)) return true;
+  const type = String(entry.content_type || "").toLowerCase();
+  const filename = String(entry.filename || "").toLowerCase();
+  if (type.includes("pdf") || filename.endsWith(".pdf")) {
+    return Number.isInteger(entry.page_count) && entry.page_count >= 0;
+  }
+  return Boolean(entry.content_type);
+}
+
+export function isFreshObservation(entry, { nowMs = Date.now(), maxAgeDays = DEFAULT_MAX_CACHE_AGE_DAYS } = {}) {
+  if (!Number.isFinite(maxAgeDays) || maxAgeDays <= 0) return true;
+  const observedMs = Date.parse(entry?.observed_at || "");
+  if (!Number.isFinite(observedMs)) return false;
+  return (nowMs - observedMs) <= maxAgeDays * 86_400_000;
+}
+
+export function loadObservationsFromArtifact(artifactPath) {
+  const map = new Map();
+  if (!artifactPath || !existsSync(artifactPath)) return map;
+  try {
+    const doc = JSON.parse(readFileSync(artifactPath, "utf8"));
+    const observedAt = doc?.observed_at || null;
+    for (const entry of doc?.notices || []) {
+      for (const file of entry?.coverage?.documents_listed?.data?.files || []) {
+        if (!file?.document_id || !file?.official_url) continue;
+        if (file.size_state !== "measured" && file.page_state !== "oversize") continue;
+        const pageDone = file.page_state === "measured"
+          || file.page_state === "not_applicable"
+          || file.page_state === "oversize";
+        if (!pageDone) continue;
+        map.set(String(file.document_id), {
+          document_id: String(file.document_id),
+          official_url: file.official_url,
+          observed_at: observedAt,
+          size_bytes: file.size_bytes ?? null,
+          content_type: contentTypeForFileKind(file.file_kind),
+          filename: file.name || null,
+          ...(Number.isInteger(file.page_count) ? { page_count: file.page_count } : {}),
+          ...(file.page_state === "oversize" ? { oversize: true } : {}),
+        });
+      }
+    }
+  } catch {
+    // A missing or corrupt prior artifact simply falls back to live observation.
+  }
+  return map;
+}
+
+export function loadObservationCache(cachePath) {
+  const map = new Map();
+  if (!cachePath || !existsSync(cachePath)) return map;
+  const raw = readFileSync(cachePath, "utf8");
+  for (const line of raw.split("\n")) {
+    const trimmed = line.trim();
+    if (!trimmed) continue;
+    try {
+      const record = JSON.parse(trimmed);
+      if (record?.document_id && record?.official_url) {
+        map.set(String(record.document_id), record);
+      }
+    } catch {
+      // Ignore malformed trailing lines from interrupted runs.
+    }
+  }
+  return map;
+}
+
+export function loadPriorObservations({ cachePath = null, artifactPath = null } = {}) {
+  const merged = loadObservationsFromArtifact(artifactPath);
+  for (const [id, record] of loadObservationCache(cachePath)) {
+    merged.set(id, record);
+  }
+  return merged;
+}
+
+export function appendObservationRecord(cachePath, record) {
+  if (!cachePath) return;
+  mkdirSync(path.dirname(path.resolve(cachePath)), { recursive: true });
+  appendFileSync(cachePath, `${JSON.stringify({ schema: OBSERVATION_CACHE_SCHEMA, ...record })}\n`, "utf8");
+}
+
+export function resolveDefaultObservationCachePath(env = process.env) {
+  const warehouseRoot = env.CITYSCROLL_WAREHOUSE_ROOT;
+  if (!warehouseRoot) return null;
+  return path.join(warehouseRoot, "cache", "open_notice_document_observations.jsonl");
 }
 
 async function fetchText(url, headers) {
@@ -86,7 +209,17 @@ async function readBounded(response) {
   return { bytes: Buffer.concat(chunks, length), oversize: false };
 }
 
-async function observeListedFiles(artifact, log) {
+export async function observeListedFiles(artifact, log, {
+  priorObservations = new Map(),
+  cachePath = null,
+  forceReobserve = false,
+  maxCacheAgeDays = DEFAULT_MAX_CACHE_AGE_DAYS,
+  pauseMs = PAUSE_MS,
+  fetchImpl = fetch,
+  pdfPageCountImpl = pdfPageCount,
+  now = () => new Date(),
+  stats = null,
+} = {}) {
   const observations = {};
   const files = [];
   for (const entry of artifact.notices) {
@@ -96,10 +229,34 @@ async function observeListedFiles(artifact, log) {
       files.push(file);
     }
   }
+  const nowMs = now().getTime();
+  let reused = 0;
+  let fetched = 0;
+  let skippedBodyNonPdf = 0;
+
   for (const file of files) {
-    await sleep(PAUSE_MS);
+    const cached = !forceReobserve ? priorObservations.get(String(file.document_id)) : null;
+    if (
+      cached
+      && cached.official_url === file.official_url
+      && isCompleteObservation(cached)
+      && isFreshObservation(cached, { nowMs, maxAgeDays: maxCacheAgeDays })
+    ) {
+      observations[file.document_id] = {
+        size_bytes: cached.size_bytes ?? null,
+        content_type: cached.content_type ?? null,
+        filename: cached.filename ?? null,
+        ...(Number.isInteger(cached.page_count) ? { page_count: cached.page_count } : {}),
+        ...(cached.oversize === true ? { oversize: true } : {}),
+      };
+      reused += 1;
+      continue;
+    }
+
+    if (pauseMs > 0) await sleep(pauseMs);
     process.stderr.write(`observe ${file.document_id}\n`);
-    const head = await fetch(file.official_url, { method: "HEAD", redirect: "manual", headers: PASSPORT_FETCH_HEADERS });
+    fetched += 1;
+    const head = await fetchImpl(file.official_url, { method: "HEAD", redirect: "manual", headers: PASSPORT_FETCH_HEADERS });
     const declared = Number.parseInt(head.headers.get("content-length") || "", 10);
     const observation = {
       size_bytes: Number.isInteger(declared) && declared >= 0 ? declared : null,
@@ -107,32 +264,55 @@ async function observeListedFiles(artifact, log) {
       filename: filenameFromDisposition(head.headers.get("content-disposition")),
     };
     log.push({
-      at: new Date().toISOString(), url: file.official_url, method: "HEAD", status: head.status,
+      at: now().toISOString(), url: file.official_url, method: "HEAD", status: head.status,
       bytes: observation.size_bytes,
     });
     const declaredOversize = Number.isInteger(declared) && declared > MAX_DOCUMENT_BYTES;
     if (head.status === 200 && !declaredOversize) {
-      const body = await fetch(file.official_url, { redirect: "manual", headers: PASSPORT_FETCH_HEADERS });
-      if (body.status === 200) {
-        const read = await readBounded(body);
-        log.push({
-          at: new Date().toISOString(), url: file.official_url, method: "GET", status: body.status,
-          bytes: read.bytes?.length ?? null, oversize: read.oversize,
-        });
-        if (read.oversize) {
-          observation.oversize = true;
-          observation.size_bytes = Number.isInteger(declared) ? declared : null;
-        } else if (read.bytes) {
-          observation.size_bytes = read.bytes.length;
-          if (read.bytes.subarray(0, 5).toString() === "%PDF-") observation.page_count = pdfPageCount(read.bytes);
-        }
+      if (isNonPdfWithKnownSize(observation, file.name)) {
+        skippedBodyNonPdf += 1;
       } else {
-        log.push({ at: new Date().toISOString(), url: file.official_url, method: "GET", status: body.status, bytes: null });
+        const body = await fetchImpl(file.official_url, { redirect: "manual", headers: PASSPORT_FETCH_HEADERS });
+        if (body.status === 200) {
+          const read = await readBounded(body);
+          log.push({
+            at: now().toISOString(), url: file.official_url, method: "GET", status: body.status,
+            bytes: read.bytes?.length ?? null, oversize: read.oversize,
+          });
+          if (read.oversize) {
+            observation.oversize = true;
+            observation.size_bytes = Number.isInteger(declared) ? declared : null;
+          } else if (read.bytes) {
+            observation.size_bytes = read.bytes.length;
+            if (read.bytes.subarray(0, 5).toString() === "%PDF-") observation.page_count = pdfPageCountImpl(read.bytes);
+          }
+        } else {
+          log.push({ at: now().toISOString(), url: file.official_url, method: "GET", status: body.status, bytes: null });
+        }
       }
     } else if (declaredOversize) {
       observation.oversize = true;
     }
     observations[file.document_id] = observation;
+    if (head.status === 200 && isCompleteObservation(observation)) {
+      appendObservationRecord(cachePath, {
+        document_id: String(file.document_id),
+        official_url: file.official_url,
+        observed_at: now().toISOString(),
+        ...observation,
+      });
+    }
+  }
+
+  if (stats && typeof stats === "object") {
+    Object.assign(stats, {
+      total_unique_files: files.length,
+      reused,
+      fetched,
+      skipped_body_non_pdf: skippedBodyNonPdf,
+      cache_path: cachePath,
+      force_reobserve: forceReobserve,
+    });
   }
   return observations;
 }
@@ -152,7 +332,12 @@ async function main() {
   const noticesPath = arg("--notices");
   const rfxPath = arg("--rfx");
   const navigatorDir = arg("--navigator-dir");
+  const cachePath = arg("--observation-cache") || resolveDefaultObservationCachePath();
+  const forceReobserve = hasFlag("--force-reobserve");
+  const maxCacheAgeArg = arg("--max-cache-age-days");
+  const maxCacheAgeDays = maxCacheAgeArg != null ? Number(maxCacheAgeArg) : DEFAULT_MAX_CACHE_AGE_DAYS;
   const log = [];
+  const observationCacheStats = {};
   let noticesDoc;
   let rows;
   let rfxFailure = null;
@@ -203,7 +388,18 @@ async function main() {
     observedAt: new Date().toISOString(),
     rfxFailure,
   });
-  const fileObservations = rfxPath ? {} : await observeListedFiles(listed, log);
+  const priorObservations = rfxPath
+    ? new Map()
+    : loadPriorObservations({ cachePath, artifactPath: out });
+  const fileObservations = rfxPath
+    ? {}
+    : await observeListedFiles(listed, log, {
+      priorObservations,
+      cachePath,
+      forceReobserve,
+      maxCacheAgeDays,
+      stats: observationCacheStats,
+    });
   const artifact = buildOpenNoticeDocumentListings({
     notices,
     rfxRows: rows || [],
@@ -221,6 +417,7 @@ async function main() {
     open_notice_generated_at: noticesDoc.generated_at || null,
     rfx_rows: rows?.length ?? 0,
     coverage: artifact.documents_listed_coverage,
+    ...(Object.keys(observationCacheStats).length ? { observation_cache: observationCacheStats } : {}),
     samples: {},
     fetch_log: log,
   };
@@ -250,7 +447,9 @@ async function main() {
   }
 }
 
-main().catch((error) => {
-  console.error(error);
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((error) => {
+    console.error(error);
+    process.exit(1);
+  });
+}
