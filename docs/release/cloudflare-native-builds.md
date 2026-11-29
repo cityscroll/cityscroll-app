@@ -106,9 +106,13 @@ commented-out declaration is a reserved seam, not custody.
 | `queues.consumers:crol-digest-shadow-rebuild-dlq` | Queue consumer for exhausted shadow rebuilds | active |
 | `queues.consumers:crol-digests` | Queue consumer for `crol-digests` | active |
 | `queues.consumers:crol-digests-dlq` | Queue consumer for the dead-letter queue | active |
+| `DATA_PLANE` | R2 bucket `cityscroll-data` | active |
 | `SOURCE_VAULT` | R2 bucket | inactive — the `[[r2_buckets]]` declaration is commented out and `SOURCE_VAULT_ENABLED` is `"false"` |
 
-No R2 bucket is bound. The source-vault code path in
+`DATA_PLANE` binds the public `cityscroll-data` R2 bucket for content-addressed
+`/data/*` dataset releases (`worker/src/lib/data_plane_origin.mjs`), falling
+back transparently to Cloudflare Pages for any path not yet migrated.
+`SOURCE_VAULT` remains inactive: the source-vault code path in
 `worker/src/source_vault.mjs` exists and is covered by tests, but no source
 document is retained in object storage by this configuration, and the presence
 of that code is not evidence of custody. The accepted decision and its

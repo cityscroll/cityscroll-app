@@ -58,9 +58,12 @@ test("extractor records active config and dispatch evidence", () => {
   assert.deepEqual(parseCrons(wrangler).map((cron) => cron.schedule), ["0 8 * * *", "0 10 * * *", "0 13 * * *"]);
 });
 
-test("absent bindings remain explicit nulls", () => {
+test("active and absent bindings are explicitly typed", () => {
   const bindings = parseBindings(wrangler).environments;
-  assert.equal(bindings.production.r2_buckets, null);
+  assert.deepEqual(
+    bindings.production.r2_buckets.map((b) => ({ binding: b.binding, bucket_name: b.bucket_name })),
+    [{ binding: "DATA_PLANE", bucket_name: "cityscroll-data" }],
+  );
   assert.equal("beta" in bindings, false);
   assert.equal(bindings.production.queues.producers[0].binding, "DIGEST_QUEUE");
 });

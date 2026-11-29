@@ -151,7 +151,8 @@ function factContainerEvidence(facts) {
       Array.isArray(queues.consumers) && queues.consumers.some((item) => item.queue === "crol-digest-shadow-rebuild"),
     analytics_engine: Array.isArray(bindings.analytics_engine_datasets) && bindings.analytics_engine_datasets.some((item) => item.binding === "USAGE_ANALYTICS"),
     rum_analytics: Array.isArray(bindings.analytics_engine_datasets) && bindings.analytics_engine_datasets.some((item) => item.binding === "RUM_ANALYTICS"),
-    r2_source_vault: Array.isArray(bindings.r2_buckets) && bindings.r2_buckets.length > 0,
+    r2_data_plane: Array.isArray(bindings.r2_buckets) && bindings.r2_buckets.some((item) => item.binding === "DATA_PLANE"),
+    r2_source_vault: Array.isArray(bindings.r2_buckets) && bindings.r2_buckets.some((item) => item.binding === "SOURCE_VAULT"),
   };
 }
 

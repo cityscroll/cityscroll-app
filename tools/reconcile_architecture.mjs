@@ -51,6 +51,7 @@ const RESOURCE_TARGETS = [
   { modelId: "digest_shadow_queue", section: "queues.producers", binding: "DIGEST_SHADOW_QUEUE" },
   { modelId: "analytics_engine", section: "analytics_engine_datasets", binding: "USAGE_ANALYTICS" },
   { modelId: "rum_analytics", section: "analytics_engine_datasets", binding: "RUM_ANALYTICS" },
+  { modelId: "r2_data_plane", section: "r2_buckets", binding: "DATA_PLANE" },
   { modelId: "r2_source_vault", section: "r2_buckets", binding: "SOURCE_VAULT" },
 ];
 

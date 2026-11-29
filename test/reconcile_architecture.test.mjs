@@ -183,10 +183,13 @@ test("parses stable C4 declarations and relationships", () => {
 });
 
 test("keeps an absent source binding as null", () => {
+  const noR2Facts = structuredClone(facts);
+  noR2Facts.bindings.environments.production.r2_buckets = null;
+  const noDataPlaneModel = parseWorkspace(modelText.replace(/\n\s*r2_data_plane = container[\s\S]*?\n\s*\}/, ""));
   const report = reconcileArchitecture({
-    facts,
-    baselineFacts: facts,
-    model: parseWorkspace(modelText),
+    facts: noR2Facts,
+    baselineFacts: noR2Facts,
+    model: noDataPlaneModel,
   });
   assert.deepEqual(report.source_nulls.find((item) => item.path.endsWith("production.r2_buckets")), {
     path: "bindings.environments.production.r2_buckets",
@@ -207,7 +210,10 @@ test("flags an active binding missing from the C4 model without inventing ration
 
 test("flags a model state contradiction separately from additions and removals", () => {
   const activeFacts = structuredClone(facts);
-  activeFacts.bindings.environments.production.r2_buckets = [{ binding: "SOURCE_VAULT", bucket_name: "source-vault" }];
+  activeFacts.bindings.environments.production.r2_buckets = [
+    ...(activeFacts.bindings.environments.production.r2_buckets || []),
+    { binding: "SOURCE_VAULT", bucket_name: "source-vault" },
+  ];
   const report = reconcileArchitecture({ facts: activeFacts, baselineFacts: activeFacts, model: parseWorkspace(modelText) });
   assert.ok(report.outcomes.contradictions.some((item) => item.target === "r2_source_vault (SOURCE_VAULT)"));
   assert.equal(report.outcomes.additions.length, 0);
@@ -311,14 +317,18 @@ test("detects ADR status and supersession references", () => {
   assert.ok(results.some((item) => item.path === deprecatedAdr.path && item.status === "Superseded"));
 });
 
-test("architecture facts observe three cron triggers and no bound R2 source vault", () => {
+test("architecture facts observe three cron triggers, active DATA_PLANE R2 binding, and no bound R2 source vault", () => {
   // The generated architecture facts and the release/infrastructure reference
   // read the same Wrangler configuration, so a schedule or binding cannot be
   // true in one and false in the other.
   const schedules = facts.crons.schedules.map((entry) => entry.schedule);
   assert.deepEqual(schedules, ["0 8 * * *", "0 10 * * *", "0 13 * * *"]);
-  assert.equal(facts.bindings.environments.production.r2_buckets, null);
+  assert.deepEqual(
+    facts.bindings.environments.production.r2_buckets.map((b) => ({ binding: b.binding, bucket_name: b.bucket_name })),
+    [{ binding: "DATA_PLANE", bucket_name: "cityscroll-data" }],
+  );
   assert.equal(facts.bindings.environments.production.vars.SOURCE_VAULT_ENABLED.value, "false");
+  assert.equal(facts.bindings.environments.production.vars.DATA_PLANE_ENABLED.value, "true");
 
   const release = buildReleaseInfrastructureFacts();
   assert.deepEqual(release.crons.map((entry) => entry.schedule), schedules);
@@ -326,6 +336,7 @@ test("architecture facts observe three cron triggers and no bound R2 source vaul
     release.bindings.filter((binding) => binding.active).map((binding) => binding.name).sort(),
     [
       "ALERT_STATE",
+      "DATA_PLANE",
       "DB",
       "DIGEST_QUEUE",
       "DIGEST_SHADOW_QUEUE",

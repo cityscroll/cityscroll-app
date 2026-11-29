@@ -39,6 +39,9 @@ workspace {
             rum_analytics = container "Field performance observations" "Provisioned normalized real-user performance storage, separate from usage analytics; its independent ingestion and browser collection gates remain off until the commissioned pilot." "Cloudflare Analytics Engine" {
                 tags "Database"
             }
+            r2_data_plane = container "R2 data plane" "Public content-addressed /data/* release bucket (cityscroll-data) storing immutable sha256 blobs, append-only release events, and atomic per-dataset channel pointers." "Cloudflare R2" {
+                tags "Database"
+            }
             r2_source_vault = container "R2 source vault" "Reserved source-document custody seam; inactive because SOURCE_VAULT_ENABLED is false and its binding is commented out." "Cloudflare R2 (planned / disabled)" {
                 tags "Database,Inactive"
             }
@@ -89,6 +92,7 @@ workspace {
         digest_shadow_queue -> worker_api "Delivers one checkpointed shadow-digest evaluation per message; retries resume queued items [worker/src/worker.mjs:565-575; worker/src/digest_shadow_rebuild.mjs]" "Queue consumer"
         worker_api -> analytics_engine "Writes bounded aggregate usage events when the production binding is present [worker/wrangler.toml:89-92; worker/src/events.mjs:110-129]" "Analytics Engine binding USAGE_ANALYTICS"
         worker_api -> rum_analytics "Writes normalized field-performance observations through the separate RUM_ANALYTICS binding only when the production environment and RUM_INGEST_ENABLED gates are on [worker/src/performance_events.mjs; worker/wrangler.toml]" "Analytics Engine binding RUM_ANALYTICS"
+        worker_api -> r2_data_plane "Serves migrated public /data/* datasets from immutable sha256 objects and atomic channel pointers, falling back to Pages for unmigrated paths [worker/src/lib/data_plane_origin.mjs; worker/wrangler.toml]" "R2 binding DATA_PLANE"
         worker_api -> r2_source_vault "Would serve approved public documents only when the disabled source-vault seam is enabled [worker/src/source_vault.mjs:68-69; worker/wrangler.toml:80-87]" "Conditional R2 binding"
     }
 
