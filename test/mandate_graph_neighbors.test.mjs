@@ -32,6 +32,7 @@ import {
   agencyCategoryBrowseHref,
 } from "../site/agency_constellation.mjs";
 import { detectNodePageCruft } from "../site/civic_document_chrome.mjs";
+import { parksRulesWindow } from "./helpers/parks_rules_window.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PARKS = "parks-and-recreation";
@@ -304,8 +305,10 @@ test("Parks constellation document wires honest section-level agency neighbors",
   // Agency-wide browse lives in the typed connected-record cards, not a
   // second undifferentiated route group.
   assert.doesNotMatch(html, /aria-label="Explore this agency"|Browse agency /);
+  const parksRules = parksRulesWindow();
   for (const edgeType of ["issued_rule", "hosts_meeting", "published_by_agency"]) {
-    assert.equal((html.match(new RegExp(`class="agency-connection-card" data-edge-type="${edgeType}"`, "g")) || []).length, 1);
+    const expected = edgeType === "issued_rule" ? parksRules.issuedRuleCards : 1;
+    assert.equal((html.match(new RegExp(`class="agency-connection-card" data-edge-type="${edgeType}"`, "g")) || []).length, expected);
   }
   assert.match(html, /data-mandate-edge="source_law"/);
   assert.deepEqual(detectNodePageCruft(initialHtml), []);

@@ -21,6 +21,67 @@ function rowsForAgency(rows, pattern) {
   return rows.filter((row) => re.test(String(row.agency_name ?? '')));
 }
 
+// Reviewed Checkbook additions for Department of Education. The served count
+// may move from 4,677 to 4,679 only when the contract-id difference is exactly
+// these two rows. Both were registered on 2026-11-27, start on 2026-07-01,
+// and name the agency Department of Education. The 720-hour and 365-day
+// windows are unchanged. Any other difference still refuses.
+export const DOE_REVIEWED_CHECKBOOK_ADDITIONS = Object.freeze([
+  'CT104020279762496',
+  'CT104020279762526',
+]);
+
+const DOE_AGENCY_PATTERN = /department of education|^education$|education admin|^doe$/i;
+
+export function doeContractIds(rows) {
+  const ids = new Set();
+  for (const row of rows || []) {
+    if (!DOE_AGENCY_PATTERN.test(String(row?.agency_name ?? ''))) continue;
+    const id = String(row?.contract_id ?? '').trim();
+    if (!id) throw new Error('DOE browse row is missing contract_id');
+    if (ids.has(id)) throw new Error(`DOE browse contract_id is duplicated: ${id}`);
+    ids.add(id);
+  }
+  return ids;
+}
+
+export function loadServedDoeContractIds(browsePath = path.join(repoRoot, 'site/data/procurement_browse_rows.json')) {
+  return doeContractIds(readProcurementBrowsePopulation(browsePath).rows);
+}
+
+export function doeCensusCountDecision({ recordedIds, measuredIds, recordedCount } = {}) {
+  if (!(recordedIds instanceof Set) || !(measuredIds instanceof Set)) {
+    throw new Error('DOE census decision requires contract-id sets');
+  }
+  if (!Number.isInteger(recordedCount) || recordedCount < 0) {
+    throw new Error('DOE census decision requires a recorded count');
+  }
+  if (recordedIds.size !== recordedCount) {
+    return {
+      action: 'refuse',
+      reason: `recorded DOE count ${recordedCount} does not match ${recordedIds.size} contract ids`,
+    };
+  }
+  const added = [...measuredIds].filter((id) => !recordedIds.has(id)).sort();
+  const removed = [...recordedIds].filter((id) => !measuredIds.has(id)).sort();
+  if (added.length === 0 && removed.length === 0) {
+    return { action: 'keep', count: recordedCount, added, removed };
+  }
+  const expected = [...DOE_REVIEWED_CHECKBOOK_ADDITIONS].sort();
+  const exactAddition = removed.length === 0
+    && added.length === expected.length
+    && added.every((id, index) => id === expected[index]);
+  if (exactAddition) {
+    return { action: 'apply_reviewed_additions', count: measuredIds.size, added, removed };
+  }
+  return {
+    action: 'refuse',
+    reason: `DOE canonical row count changed (${recordedCount} -> ${measuredIds.size}); `
+      + `unreviewed contract-id difference added=${added.join(',') || 'none'} `
+      + `removed=${removed.join(',') || 'none'}`,
+  };
+}
+
 function sourceNames(row) {
   if (Array.isArray(row.source_systems)) return row.source_systems;
   return Array.isArray(row.source_observation_refs)

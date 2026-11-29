@@ -36,6 +36,7 @@ import { detectNodePageCruft } from "../site/civic_document_chrome.mjs";
 import { renderEdgeProvenanceInspector } from "../site/graph_edge_provenance.mjs";
 import { buildAgencyObligationsLookup } from "../site/agency_obligations.mjs";
 import * as CrolScope from "../site/scope_v0.mjs";
+import { parksRulesWindow } from "./helpers/parks_rules_window.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const intelligence = JSON.parse(
@@ -242,7 +243,8 @@ test("Parks constellation spans contracts, meetings, rules, obligations, and sta
   assert.ok(byId.contracts.count >= 1);
   assert.ok(byId.contracts.items.length >= 1);
   assert.equal(byId.meetings.status, "matched");
-  assert.equal(byId.rules.status, "matched");
+  const parksRules = parksRulesWindow();
+  assert.equal(byId.rules.status, parksRules.status);
   assert.equal(byId.obligations.status, "matched");
   assert.ok(byId.obligations.count >= 1);
   assert.equal(byId.staffing.status, "matched");
@@ -257,7 +259,7 @@ test("Parks constellation spans contracts, meetings, rules, obligations, and sta
   for (const item of byId.staffing.items) {
     assert.ok(documentable.has(String(item.id)), `staffing item ${item.id} must be document-backed`);
   }
-  assert.equal(view.summary.matched_categories, 5);
+  assert.equal(view.summary.matched_categories, parksRulesWindow().matchedCategories);
   assert.equal(view.summary.er_match_basis, AGENCY_CONSTELLATION_ER_BASIS);
   assert.equal(view.summary.iteration, "v1");
 });
@@ -601,9 +603,10 @@ test("shared agency template leads with compact actions and connected-record car
   assert.doesNotMatch(primaryActions, /Expected mandate events|Report mandates|Rulemaking mandates|Interactive profile|Copy link|Print|Download/);
 
   assert.match(connectedRecords, /<h2 id="agency-connections-heading"[^>]*>Connected records<\/h2>/);
-  assert.match(connectedRecords, /5 kinds of connected records/);
-  assert.equal((connectedRecords.match(/class="agency-connection-card"/g) || []).length, 5);
-  assert.equal((connectedRecords.match(/class="agency-connection-action"/g) || []).length, 5);
+  const parksRules = parksRulesWindow();
+  assert.match(connectedRecords, new RegExp(`${parksRules.connectionCards} kinds of connected records`));
+  assert.equal((connectedRecords.match(/class="agency-connection-card"/g) || []).length, parksRules.connectionCards);
+  assert.equal((connectedRecords.match(/class="agency-connection-action"/g) || []).length, parksRules.connectionCards);
   assert.match(connectedRecords, /class="agency-connection-title">Statutory mandates<\/h3>/);
   assert.match(connectedRecords, /class="agency-connection-count">\d+ records?<\/span>/);
   assert.match(connectedRecords, /class="agency-connection-relation">published by this agency<\/p>/);

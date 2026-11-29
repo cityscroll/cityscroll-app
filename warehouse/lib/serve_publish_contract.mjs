@@ -209,16 +209,21 @@ export function assertServePublishTwins(siteDoc, workerDoc, contract, opts = {})
 /**
  * Decide whether a rematerialized serve lookup may replace the committed twin.
  *
- * Full-catalog candidates always publish. When the candidate is degraded
- * (empty, seed-sized, or otherwise below the caller's isFullCatalog predicate)
- * and a full catalog is already committed, retain that last-good document
- * instead of freezing the degraded snapshot into git. When neither side is a
- * full catalog, reject so the refresh fails closed rather than publishing an
- * empty live_fallback or verified_seed over nothing.
+ * Full-catalog candidates publish, except when the caller supplies
+ * sourceVintage and the candidate's vintage day is strictly older than the
+ * committed full catalog. An older full catalog is retained rather than
+ * published. A missing vintage on either side does not block a full catalog.
+ *
+ * When the candidate is degraded (empty, seed-sized, or otherwise below the
+ * caller's isFullCatalog predicate) and a full catalog is already committed,
+ * retain that last-good document instead of freezing the degraded snapshot
+ * into git. When neither side is a full catalog, reject so the refresh fails
+ * closed rather than publishing an empty live_fallback or verified_seed over
+ * nothing.
  *
  * @param {object|null|undefined} existing committed serve document, if any
  * @param {object} candidate freshly built serve document
- * @param {{ isFullCatalog: (doc: object) => boolean, label?: string }} opts
+ * @param {{ isFullCatalog: (doc: object) => boolean, sourceVintage?: (doc: object) => (string|null), label?: string }} opts
  * @returns {{ action: "publish"|"retain"|"reject", reason: string, document: object|null }}
  */
 export function decideWarehouseServePublish(existing, candidate, opts) {
@@ -228,6 +233,18 @@ export function decideWarehouseServePublish(existing, candidate, opts) {
     throw new Error(`${label} decideWarehouseServePublish requires isFullCatalog`);
   }
   if (candidate && isFullCatalog(candidate)) {
+    const sourceVintage = opts?.sourceVintage;
+    if (typeof sourceVintage === "function" && existing && isFullCatalog(existing)) {
+      const candidateDay = sourceVintage(candidate);
+      const existingDay = sourceVintage(existing);
+      if (candidateDay && existingDay && candidateDay < existingDay) {
+        return {
+          action: "retain",
+          reason: "retained_last_good_full_catalog; refused older source snapshot",
+          document: existing,
+        };
+      }
+    }
     return { action: "publish", reason: "full_catalog_candidate", document: candidate };
   }
   if (existing && isFullCatalog(existing)) {

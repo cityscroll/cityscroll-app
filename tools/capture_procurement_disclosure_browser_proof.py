@@ -211,12 +211,12 @@ def serve_routes(routes: dict[str, str]):
 def measure_museum(page, base: str, viewport_name: str) -> dict:
     page.goto(f"{base}/notices/{MUSEUM_ID}/", wait_until="domcontentloaded", timeout=60_000)
     page.wait_for_function("() => document.body?.dataset?.appReady === 'true'", timeout=60_000)
+    # The harness sets notice-context-ready only after the optional scope wipe.
+    # A pre-settlement project section is not proof that mutation has finished.
     page.wait_for_function(
-        "() => document.body?.dataset?.noticeContextReady === 'true' || document.querySelector('[data-project-context=\"1\"]')",
+        "() => document.body?.dataset?.noticeContextReady === 'true'",
         timeout=60_000,
     )
-    # Allow the async settle timer to finish.
-    page.wait_for_timeout(80)
     visible = page.evaluate(
         """() => {
           const section = document.querySelector('[data-project-context="1"]');

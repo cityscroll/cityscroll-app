@@ -12,8 +12,12 @@
  *   node tools/build_ocp_warehouse_lookup.mjs --limit 5000
  *   node tools/build_ocp_warehouse_lookup.mjs --bench    # print warehouse vs SODA timing
  *
- * Does NOT download bulk data (WH-02). The default path requires a retained
- * WH-02 catalog. Use --fixture explicitly for the offline fixture proof.
+ * The default path requires a retained WH-02 catalog. Before a full write it
+ * compares that catalog with the publisher. When the publisher is ahead, it
+ * runs the existing bulk ingest (`--bulk --ack-large`, still headroom-gated)
+ * and refuses to replace a committed snapshot with an older one. `--check`
+ * and `--fixture` do not download. Use --fixture explicitly for the offline
+ * fixture proof.
  */
 
 import assert from "node:assert/strict";
@@ -47,8 +51,16 @@ import {
 import { queryWarehouse } from "../warehouse/lib/query.mjs";
 import {
   assertServePublishLookup,
+  decideWarehouseServePublish,
   SERVE_LOOKUP_CONTRACTS,
 } from "../warehouse/lib/serve_publish_contract.mjs";
+import {
+  isOcpFullCatalog,
+  OCP_BULK_INGEST_ARGS,
+  ocpBulkIngestDecision,
+  ocpSourceVintage,
+  publisherCensusFromPayloads,
+} from "../warehouse/lib/ocp_catalog_freshness.mjs";
 import {
   publicPayloadFindings,
   publicRecords,
@@ -149,6 +161,72 @@ function loadSampleCsvRows() {
     if (shaped) rows.push(shaped);
   }
   return rows;
+}
+
+const OCP_DATASET_ID = "qyyg-4tf5";
+const OCP_PUBLISHER_CENSUS_URL = `https://data.cityofnewyork.us/resource/${OCP_DATASET_ID}.json?$select=count(*)%20as%20row_count,max(start_date)%20as%20max_start_date`;
+const OCP_PUBLISHER_METADATA_URL = `https://data.cityofnewyork.us/api/views/${OCP_DATASET_ID}.json`;
+
+function resolveWarehousePython() {
+  const venvPy = path.join(WAREHOUSE_DIR, ".venv", "bin", "python");
+  if (existsSync(venvPy)) return venvPy;
+  return process.env.WAREHOUSE_PYTHON || "python3";
+}
+
+async function fetchOcpPublisherCensus(fetchImpl = globalThis.fetch) {
+  // determinism-lint: allow network publisher census before a full OCP serve write
+  const metadataResponse = await fetchImpl(OCP_PUBLISHER_METADATA_URL, {
+    headers: { accept: "application/json" },
+  });
+  if (!metadataResponse.ok) {
+    throw new Error(`OCP metadata HTTP ${metadataResponse.status}`);
+  }
+  // determinism-lint: allow network publisher census before a full OCP serve write
+  const aggregateResponse = await fetchImpl(OCP_PUBLISHER_CENSUS_URL, {
+    headers: { accept: "application/json" },
+  });
+  if (!aggregateResponse.ok) {
+    throw new Error(`OCP aggregate HTTP ${aggregateResponse.status}`);
+  }
+  return publisherCensusFromPayloads(await metadataResponse.json(), await aggregateResponse.json());
+}
+
+function catalogCensus() {
+  const snapshot = loadWarehouseSnapshot();
+  const rows = queryWarehouse(
+    "SELECT COUNT(*) AS n, MAX(start_date) AS max_start FROM ocp_recent_contract_awards",
+  );
+  const row = rows[0] || {};
+  return {
+    snapshot_date: snapshot.snapshot_date,
+    max_start_date: row.max_start || null,
+    row_count: Number(row.n),
+  };
+}
+
+async function refreshOcpCatalogIfPublisherAhead() {
+  let publisher = null;
+  try {
+    publisher = await fetchOcpPublisherCensus();
+  } catch (error) {
+    console.warn(`OCP publisher census unavailable: ${error.message || error}`);
+    return { action: "skip", reason: "publisher_metadata_unavailable" };
+  }
+  const catalog = catalogCensus();
+  const decision = ocpBulkIngestDecision({ catalog, publisher });
+  console.log(JSON.stringify({ ocp_catalog: decision, catalog, publisher }));
+  if (decision.action !== "ingest") return decision;
+  const python = resolveWarehousePython();
+  // determinism-lint: allow network bulk ingest when the publisher is ahead of the catalog
+  const result = spawnSync(python, [
+    path.join(WAREHOUSE_DIR, "scripts", "ingest.py"),
+    ...OCP_BULK_INGEST_ARGS,
+  ], { cwd: ROOT, encoding: "utf8" });
+  if (result.status !== 0) {
+    const detail = (result.stderr || result.stdout || result.error?.message || "").trim();
+    throw new Error(`OCP bulk ingest failed: ${detail.slice(0, 2000)}`);
+  }
+  return decision;
 }
 
 function ensureFixtureCatalog() {
@@ -526,6 +604,10 @@ async function main() {
     }, null, 2));
     return;
   }
+  const liveUnlimitedWrite = !args.check && !args.fixture && args.limit == null;
+  if (liveUnlimitedWrite) {
+    await refreshOcpCatalogIfPublisherAhead();
+  }
   const { rows, mode, sourceSnapshot } = collectRows({
     fixture: args.fixture,
     limit: args.limit,
@@ -558,6 +640,22 @@ async function main() {
     [],
     "OCP public materialization contains test-only records",
   );
+
+  if (liveUnlimitedWrite) {
+    const existing = existsSync(OUT_SITE)
+      ? JSON.parse(readFileSync(OUT_SITE, "utf8"))
+      : null;
+    const decision = decideWarehouseServePublish(existing, doc, {
+      isFullCatalog: isOcpFullCatalog,
+      sourceVintage: ocpSourceVintage,
+      label: "OCP awards",
+    });
+    console.log(JSON.stringify({
+      ocp_serve_publish: { action: decision.action, reason: decision.reason },
+    }));
+    if (decision.action === "reject") throw new Error(decision.reason);
+    if (decision.action === "retain") return;
+  }
 
   const result = writeOutputs(doc, args.check);
   console.log(JSON.stringify(result, null, 2));
