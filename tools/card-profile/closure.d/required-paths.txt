@@ -2170,6 +2170,8 @@ worker/src/lib/coverage_ledger.mjs
 worker/src/lib/curation_review_command.mjs
 worker/src/lib/curation_verdicts.mjs
 worker/src/lib/current_solicitations.mjs
+worker/src/lib/data_plane_manifest.mjs
+worker/src/lib/data_plane_origin.mjs
 worker/src/lib/declared_interest_routing.mjs
 worker/src/lib/delivery_events.mjs
 worker/src/lib/deprecated_opt_in_recovery_manifest.mjs

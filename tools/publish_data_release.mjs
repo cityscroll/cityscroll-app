@@ -30,10 +30,12 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import {
+  EVENT_SCHEMA,
   RELEASE_SCHEMA,
   applyReleaseToChannel,
   channelKeyFor,
   contentMetadataForPath,
+  eventKeyFor,
   normalizeServedDataPath,
   objectKeyForHash,
   releaseKeyFor,
@@ -41,6 +43,22 @@ import {
 } from "../worker/src/lib/data_plane_manifest.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const DEFAULT_CONCURRENCY = 6;
+
+async function runWithConcurrency(items, concurrency, workerFn) {
+  if (!items.length) return [];
+  const results = new Array(items.length);
+  const limit = Math.min(Math.max(1, concurrency), items.length);
+  let next = 0;
+  await Promise.all(Array.from({ length: limit }, async () => {
+    while (next < items.length) {
+      const idx = next;
+      next += 1;
+      results[idx] = await workerFn(items[idx], idx);
+    }
+  }));
+  return results;
+}
 
 function sha256Hex(buffer) {
   return createHash("sha256").update(buffer).digest("hex");
@@ -112,6 +130,66 @@ export function createLocalObjectStore(storeDir) {
   };
 }
 
+/**
+ * Direct Cloudflare R2 REST API store (pure fetch, zero wrangler subprocess
+ * overhead). Reads the Bearer token in-process; never echoes or logs it.
+ */
+export function createCloudflareR2ApiStore({
+  accountId,
+  bucketName,
+  apiToken,
+  fetchImpl = fetch,
+  apiBase = "https://api.cloudflare.com/client/v4",
+}) {
+  if (!accountId) throw new Error("accountId is required for Cloudflare R2 API store");
+  if (!bucketName) throw new Error("bucketName is required for Cloudflare R2 API store");
+  if (!apiToken) throw new Error("apiToken is required for Cloudflare R2 API store");
+  const base = `${apiBase.replace(/\/+$/, "")}/accounts/${encodeURIComponent(accountId)}/r2/buckets/${encodeURIComponent(bucketName)}/objects`;
+  const urlFor = (key) => `${base}/${key.split("/").map(encodeURIComponent).join("/")}`;
+  const authHeaders = (extra = {}) => ({
+    Authorization: `Bearer ${apiToken}`,
+    "User-Agent": "cityscroll-data-plane-publisher/1.0",
+    ...extra,
+  });
+
+  return {
+    kind: "r2-api",
+    accountId,
+    bucketName,
+    async has(key) {
+      const res = await fetchImpl(urlFor(key), { method: "HEAD", headers: authHeaders() });
+      if (res.status === 200) return true;
+      if (res.status === 404) return false;
+      throw new Error(`R2 HEAD ${key} failed with HTTP ${res.status}`);
+    },
+    async getBytes(key) {
+      const res = await fetchImpl(urlFor(key), { method: "GET", headers: authHeaders() });
+      if (res.status === 404) return null;
+      if (!res.ok) throw new Error(`R2 GET ${key} failed with HTTP ${res.status}`);
+      return Buffer.from(await res.arrayBuffer());
+    },
+    async getJson(key) {
+      const bytes = await this.getBytes(key);
+      return bytes ? JSON.parse(bytes.toString("utf8")) : null;
+    },
+    async put(key, bytes, metadata = {}) {
+      const headers = authHeaders({
+        "Content-Type": metadata.contentType || "application/octet-stream",
+      });
+      if (metadata.contentEncoding) headers["Content-Encoding"] = metadata.contentEncoding;
+      const res = await fetchImpl(urlFor(key), {
+        method: "PUT",
+        headers,
+        body: bytes,
+      });
+      if (!res.ok) {
+        const snippet = (await res.text().catch(() => "")).slice(0, 200);
+        throw new Error(`R2 PUT ${key} failed with HTTP ${res.status}: ${snippet}`);
+      }
+    },
+  };
+}
+
 /** Cloudflare R2 store backed by `wrangler r2 object get/put --remote`. */
 export function createWranglerR2Store(bucketName, { wranglerBin = "npx", cwd = ROOT } = {}) {
   const runWrangler = (args, { allowMissing = false } = {}) => {
@@ -173,41 +251,85 @@ export async function publishDatasetRelease({
   channel = "production",
   observedAt = new Date().toISOString(),
   now = () => new Date(),
+  concurrency = DEFAULT_CONCURRENCY,
   dryRun = false,
 }) {
   if (!store) throw new Error("store is required");
   const expanded = expandDatasetFiles(rootDir, paths);
   if (!expanded.length) throw new Error(`no files matched for dataset ${datasetId}`);
 
-  const fileEntries = [];
-  const blobsToUpload = [];
-  let deduplicatedObjects = 0;
-  let deduplicatedBytes = 0;
-  let uploadedBytes = 0;
-
-  for (const { diskPath, servedPath } of expanded) {
+  const hashedFiles = expanded.map(({ diskPath, servedPath }) => {
     const bytes = readFileSync(diskPath);
     const sha256 = sha256Hex(bytes);
     const objectKey = objectKeyForHash(sha256);
     const meta = contentMetadataForPath(servedPath);
-    fileEntries.push({
-      served_path: servedPath,
-      object_key: objectKey,
+    return {
+      servedPath,
+      bytes,
       sha256,
-      bytes: bytes.byteLength,
-      content_type: meta.content_type,
-      ...(meta.content_encoding ? { content_encoding: meta.content_encoding } : {}),
-    });
-    if (await store.has(objectKey)) {
+      objectKey,
+      meta,
+      entry: {
+        served_path: servedPath,
+        object_key: objectKey,
+        sha256,
+        bytes: bytes.byteLength,
+        content_type: meta.content_type,
+        ...(meta.content_encoding ? { content_encoding: meta.content_encoding } : {}),
+      },
+    };
+  });
+
+  const fileEntries = hashedFiles.map((item) => item.entry);
+  const contentDigest = sha256Hex(Buffer.from(JSON.stringify(fileEntries)));
+  const existingChannel = await store.getJson(channelKeyFor(channel));
+  const previous = existingChannel?.datasets?.[datasetId] || null;
+  const unchanged = previous?.manifest_sha256 === contentDigest;
+
+  // Fast path: if the dataset manifest digest matches the live channel pointer,
+  // avoid probing every individual object key over the network.
+  if (unchanged && !dryRun) {
+    const totalBytes = fileEntries.reduce((sum, item) => sum + item.bytes, 0);
+    return {
+      dataset_id: datasetId,
+      release_id: previous.release_id,
+      channel,
+      dry_run: false,
+      changed: false,
+      file_count: fileEntries.length,
+      uploaded_objects: 0,
+      deduplicated_objects: fileEntries.length,
+      uploaded_bytes: 0,
+      deduplicated_bytes: totalBytes,
+    };
+  }
+
+  // Deduplicate identical sha256 blobs within the same dataset release too.
+  const uniqueBlobs = new Map();
+  for (const item of hashedFiles) {
+    if (!uniqueBlobs.has(item.objectKey)) uniqueBlobs.set(item.objectKey, item);
+  }
+  const uniqueList = [...uniqueBlobs.values()];
+  const presenceFlags = await runWithConcurrency(uniqueList, concurrency, (item) => store.has(item.objectKey));
+  const presentKeys = new Set();
+  uniqueList.forEach((item, idx) => {
+    if (presenceFlags[idx]) presentKeys.add(item.objectKey);
+  });
+
+  const blobsToUpload = [];
+  let deduplicatedObjects = 0;
+  let deduplicatedBytes = 0;
+  let uploadedBytes = 0;
+  for (const item of uniqueList) {
+    if (presentKeys.has(item.objectKey)) {
       deduplicatedObjects += 1;
-      deduplicatedBytes += bytes.byteLength;
+      deduplicatedBytes += item.bytes.byteLength;
     } else {
-      blobsToUpload.push({ objectKey, bytes, meta });
-      uploadedBytes += bytes.byteLength;
+      blobsToUpload.push({ objectKey: item.objectKey, bytes: item.bytes, meta: item.meta });
+      uploadedBytes += item.bytes.byteLength;
     }
   }
 
-  const contentDigest = sha256Hex(Buffer.from(JSON.stringify(fileEntries)));
   const stamp = now().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
   const releaseId = `${stamp}-${contentDigest.slice(0, 12)}`;
   const releaseKey = releaseKeyFor(datasetId, releaseId);
@@ -219,10 +341,6 @@ export async function publishDatasetRelease({
     manifest_sha256: contentDigest,
     files: fileEntries,
   });
-
-  const existingChannel = await store.getJson(channelKeyFor(channel));
-  const previous = existingChannel?.datasets?.[datasetId] || null;
-  const unchanged = previous?.manifest_sha256 === contentDigest;
 
   if (dryRun) {
     return {
@@ -239,46 +357,55 @@ export async function publishDatasetRelease({
     };
   }
 
-  if (unchanged) {
-    return {
-      dataset_id: datasetId,
-      release_id: previous.release_id,
-      channel,
-      dry_run: false,
-      changed: false,
-      file_count: fileEntries.length,
-      uploaded_objects: 0,
-      deduplicated_objects: deduplicatedObjects,
-      uploaded_bytes: 0,
-      deduplicated_bytes: deduplicatedBytes,
-    };
-  }
+  // Step 1: Upload only missing immutable content-addressed blobs concurrently.
+  await runWithConcurrency(blobsToUpload, concurrency, ({ objectKey, bytes, meta }) => store.put(objectKey, bytes, {
+    contentType: meta.contentType || meta.content_type,
+    contentEncoding: meta.contentEncoding || meta.content_encoding,
+  }));
 
-  // Step 1: Upload only missing immutable content-addressed blobs.
-  for (const { objectKey, bytes, meta } of blobsToUpload) {
-    await store.put(objectKey, bytes, {
-      contentType: meta.content_type,
-      contentEncoding: meta.content_encoding,
-    });
-  }
-
-  // Step 2: Verify every referenced object is present before writing manifests.
-  for (const entry of fileEntries) {
-    if (!(await store.has(entry.object_key))) {
-      throw new Error(`refusing channel flip: missing object ${entry.object_key} for ${entry.served_path}`);
+  // Step 2: Verify every newly uploaded blob is present before writing manifests.
+  const uploadedKeys = blobsToUpload.map((blob) => blob.objectKey);
+  const verifiedFlags = await runWithConcurrency(uploadedKeys, concurrency, (key) => store.has(key));
+  for (let i = 0; i < uploadedKeys.length; i += 1) {
+    if (!verifiedFlags[i]) {
+      throw new Error(`refusing channel flip: missing object ${uploadedKeys[i]} for ${datasetId}`);
     }
   }
 
-  // Step 3: Write immutable per-dataset release manifest.
+  // Step 3: Write immutable per-dataset release manifest and append-only event record.
+  const publishedAt = now().toISOString();
   await store.put(
     releaseKey,
     Buffer.from(`${JSON.stringify(releaseManifest, null, 2)}\n`, "utf8"),
     { contentType: "application/json; charset=utf-8" },
   );
+  const eventKey = eventKeyFor(datasetId, `${releaseId}-published`);
+  const eventRecord = {
+    schema: EVENT_SCHEMA,
+    event_type: "dataset_release_published",
+    at: publishedAt,
+    channel,
+    dataset_id: datasetId,
+    release_id: releaseId,
+    previous_release_id: previous?.release_id ?? null,
+    release_key: releaseKey,
+    observed_at: observedAt,
+    manifest_sha256: contentDigest,
+    file_count: fileEntries.length,
+    uploaded_objects: blobsToUpload.length,
+    deduplicated_objects: deduplicatedObjects,
+    uploaded_bytes: uploadedBytes,
+    deduplicated_bytes: deduplicatedBytes,
+  };
+  await store.put(
+    eventKey,
+    Buffer.from(`${JSON.stringify(eventRecord, null, 2)}\n`, "utf8"),
+    { contentType: "application/json; charset=utf-8" },
+  );
 
   // Step 4: Flip channel pointer atomically for this dataset only.
   const nextChannel = applyReleaseToChannel(existingChannel, releaseManifest, {
-    updatedAt: now().toISOString(),
+    updatedAt: publishedAt,
   });
   await store.put(
     channelKeyFor(channel),
@@ -290,6 +417,7 @@ export async function publishDatasetRelease({
     dataset_id: datasetId,
     release_id: releaseId,
     release_key: releaseKey,
+    event_key: eventKey,
     channel,
     dry_run: false,
     changed: true,
@@ -328,8 +456,25 @@ export async function rollbackDatasetRelease({
       throw new Error(`cannot roll back: object ${entry.object_key} is missing`);
     }
   }
+  const rolledBackAt = now().toISOString();
+  const stamp = rolledBackAt.replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+  const eventKey = eventKeyFor(datasetId, `${stamp}-rollback`);
+  await store.put(
+    eventKey,
+    Buffer.from(`${JSON.stringify({
+      schema: EVENT_SCHEMA,
+      event_type: "dataset_release_rolled_back",
+      at: rolledBackAt,
+      channel,
+      dataset_id: datasetId,
+      rolled_back_from: current.release_id,
+      rolled_back_to: releaseId,
+      file_count: releaseDoc.files.length,
+    }, null, 2)}\n`, "utf8"),
+    { contentType: "application/json; charset=utf-8" },
+  );
   const nextChannel = applyReleaseToChannel(existingChannel, releaseDoc, {
-    updatedAt: now().toISOString(),
+    updatedAt: rolledBackAt,
   });
   await store.put(
     channelKeyFor(channel),
@@ -340,6 +485,7 @@ export async function rollbackDatasetRelease({
     dataset_id: datasetId,
     rolled_back_from: current.release_id,
     rolled_back_to: releaseId,
+    event_key: eventKey,
     channel,
     file_count: releaseDoc.files.length,
   };
@@ -351,8 +497,14 @@ function parseCli(argv) {
     rollbackDatasetId: null,
     targetReleaseId: null,
     paths: [],
+    registryPath: null,
+    tier: null,
     storeDir: null,
     r2Bucket: null,
+    r2ApiBucket: null,
+    accountId: process.env.CLOUDFLARE_ACCOUNT_ID || null,
+    tokenFile: null,
+    concurrency: DEFAULT_CONCURRENCY,
     channel: "production",
     observedAt: null,
     dryRun: false,
@@ -363,8 +515,14 @@ function parseCli(argv) {
     else if (arg === "--rollback") parsed.rollbackDatasetId = argv[++i];
     else if (arg === "--to-release") parsed.targetReleaseId = argv[++i];
     else if (arg === "--path") parsed.paths.push(argv[++i]);
+    else if (arg === "--registry") parsed.registryPath = argv[++i];
+    else if (arg === "--tier") parsed.tier = argv[++i];
     else if (arg === "--store-dir") parsed.storeDir = argv[++i];
     else if (arg === "--r2-bucket") parsed.r2Bucket = argv[++i];
+    else if (arg === "--r2-api-bucket") parsed.r2ApiBucket = argv[++i];
+    else if (arg === "--account-id") parsed.accountId = argv[++i];
+    else if (arg === "--token-file") parsed.tokenFile = argv[++i];
+    else if (arg === "--concurrency") parsed.concurrency = Number.parseInt(argv[++i], 10) || DEFAULT_CONCURRENCY;
     else if (arg === "--channel") parsed.channel = argv[++i];
     else if (arg === "--observed-at") parsed.observedAt = argv[++i];
     else if (arg === "--dry-run") parsed.dryRun = true;
@@ -375,12 +533,22 @@ function parseCli(argv) {
 
 async function main() {
   const opts = parseCli(process.argv.slice(2));
-  const store = opts.storeDir
-    ? createLocalObjectStore(opts.storeDir)
-    : opts.r2Bucket
-      ? createWranglerR2Store(opts.r2Bucket)
-      : null;
-  if (!store) throw new Error("specify either --store-dir <dir> or --r2-bucket <name>");
+  let store = null;
+  if (opts.storeDir) {
+    store = createLocalObjectStore(opts.storeDir);
+  } else if (opts.r2ApiBucket) {
+    const apiToken = opts.tokenFile
+      ? readFileSync(opts.tokenFile, "utf8").trim()
+      : (process.env.CLOUDFLARE_API_TOKEN || "").trim();
+    store = createCloudflareR2ApiStore({
+      accountId: opts.accountId,
+      bucketName: opts.r2ApiBucket,
+      apiToken,
+    });
+  } else if (opts.r2Bucket) {
+    store = createWranglerR2Store(opts.r2Bucket);
+  }
+  if (!store) throw new Error("specify --store-dir <dir>, --r2-api-bucket <name>, or --r2-bucket <name>");
 
   if (opts.rollbackDatasetId) {
     const receipt = await rollbackDatasetRelease({
@@ -393,8 +561,27 @@ async function main() {
     return;
   }
 
+  if (opts.registryPath) {
+    const registry = JSON.parse(readFileSync(path.resolve(opts.registryPath), "utf8"));
+    const datasets = (registry.datasets || []).filter((entry) => !opts.tier || opts.tier === "all" || entry.tier === opts.tier);
+    const receipts = [];
+    for (const entry of datasets) {
+      receipts.push(await publishDatasetRelease({
+        datasetId: entry.dataset_id,
+        paths: entry.paths,
+        store,
+        channel: opts.channel,
+        observedAt: opts.observedAt || new Date().toISOString(),
+        concurrency: opts.concurrency,
+        dryRun: opts.dryRun,
+      }));
+    }
+    process.stdout.write(`${JSON.stringify({ channel: opts.channel, tier: opts.tier || "all", datasets: receipts }, null, 2)}\n`);
+    return;
+  }
+
   if (!opts.datasetId || !opts.paths.length) {
-    throw new Error("specify --dataset <id> and at least one --path <file-or-dir>");
+    throw new Error("specify --dataset <id> and at least one --path <file-or-dir>, or --registry <json>");
   }
   const receipt = await publishDatasetRelease({
     datasetId: opts.datasetId,
@@ -402,6 +589,7 @@ async function main() {
     store,
     channel: opts.channel,
     observedAt: opts.observedAt || new Date().toISOString(),
+    concurrency: opts.concurrency,
     dryRun: opts.dryRun,
   });
   process.stdout.write(`${JSON.stringify(receipt, null, 2)}\n`);

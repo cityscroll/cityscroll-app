@@ -13,6 +13,7 @@ import {
   handleDataPlaneRequest,
 } from "../worker/src/lib/data_plane_origin.mjs";
 import {
+  createCloudflareR2ApiStore,
   createLocalObjectStore,
   publishDatasetRelease,
   rollbackDatasetRelease,
@@ -66,6 +67,10 @@ test("publishDatasetRelease deduplicates unchanged blobs, isolates datasets, and
     assert.equal(pub1.changed, true);
     assert.equal(pub1.uploaded_objects, 2);
     assert.equal(pub1.deduplicated_objects, 0);
+    assert.ok(pub1.event_key, "publish emits an immutable append-only event record");
+    const pub1Event = await store.getJson(pub1.event_key);
+    assert.equal(pub1Event.event_type, "dataset_release_published");
+    assert.equal(pub1Event.release_id, pub1.release_id);
 
     // 2. Second identical publish is a zero-upload no-op.
     const pubNoop = await publishDatasetRelease({
@@ -229,4 +234,38 @@ test("publishDatasetRelease refuses channel flip if an uploaded object fails ver
   } finally {
     rmSync(work, { recursive: true, force: true });
   }
+});
+
+test("createCloudflareR2ApiStore performs authenticated HEAD/GET/PUT against the R2 REST API", async () => {
+  const objects = new Map();
+  const seen = [];
+  const fetchImpl = async (url, init = {}) => {
+    const method = init.method || "GET";
+    seen.push([method, url, init.headers?.Authorization]);
+    const key = decodeURIComponent(url.split("/objects/")[1]);
+    if (method === "HEAD") {
+      return new Response(null, { status: objects.has(key) ? 200 : 404 });
+    }
+    if (method === "PUT") {
+      objects.set(key, Buffer.from(init.body));
+      return new Response(JSON.stringify({ success: true }), { status: 200 });
+    }
+    if (method === "GET") {
+      if (!objects.has(key)) return new Response("not found", { status: 404 });
+      return new Response(objects.get(key), { status: 200 });
+    }
+    return new Response("bad method", { status: 405 });
+  };
+
+  const store = createCloudflareR2ApiStore({
+    accountId: "acct-test",
+    bucketName: "cityscroll-data",
+    apiToken: "tok-secret-never-logged",
+    fetchImpl,
+  });
+  assert.equal(await store.has("objects/abc"), false);
+  await store.put("objects/abc", Buffer.from('{"ok":true}'), { contentType: "application/json" });
+  assert.equal(await store.has("objects/abc"), true);
+  assert.deepEqual(await store.getJson("objects/abc"), { ok: true });
+  assert.ok(seen.every(([, , auth]) => auth === "Bearer tok-secret-never-logged"));
 });

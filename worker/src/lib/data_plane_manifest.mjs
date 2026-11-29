@@ -11,6 +11,7 @@
 
 export const CHANNEL_SCHEMA = "cityscroll.data_plane_channel.v1";
 export const RELEASE_SCHEMA = "cityscroll.data_plane_dataset_release.v1";
+export const EVENT_SCHEMA = "cityscroll.data_plane_event.v1";
 export const SHA256_RE = /^[a-f0-9]{64}$/;
 export const DATASET_ID_RE = /^[a-z0-9][a-z0-9_-]{0,63}$/;
 export const CHANNEL_NAME_RE = /^[a-z0-9][a-z0-9_-]{0,31}$/;
@@ -45,6 +46,16 @@ export function releaseKeyFor(datasetId, releaseId) {
     throw new Error(`invalid release_id: ${releaseId}`);
   }
   return `releases/${datasetId}/${releaseId}.json`;
+}
+
+export function eventKeyFor(datasetId, eventId) {
+  if (!DATASET_ID_RE.test(String(datasetId || ""))) {
+    throw new Error(`invalid dataset_id: ${datasetId}`);
+  }
+  if (!/^[a-zA-Z0-9._-]{4,128}$/.test(String(eventId || ""))) {
+    throw new Error(`invalid event_id: ${eventId}`);
+  }
+  return `events/${datasetId}/${eventId}.json`;
 }
 
 export function channelKeyFor(channel = "production") {
