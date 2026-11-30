@@ -1,4 +1,8 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":13,"first_ordinal":21597,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":13,"first_ordinal":21593,"entries":[
+{"s":"BROOKLYN SERVICE ASSOCIATION","n":[["BROOKLYN SERVICE ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["474736310"],"z":["11215"]}}},
+{"s":"BROOKLYN SEVENTH-DAY ADVENTIST SCHOOL","n":[["BROOKLYN SEVENTH-DAY ADVENTIST SCHOOL",1]],"x":{"irs":{"r":1,"i":["113004827"],"z":["11230"]}}},
+{"s":"BROOKLYN SITE 3","n":[["Brooklyn Site 3 Corp.",1]],"x":{"ocp":{"r":1,"a":4569245,"l":"2004-09-03","i":["20040831002"]}}},
+{"s":"BROOKLYN SOCCER FOUNDATION","n":[["BROOKLYN SOCCER FOUNDATION INC",2]],"x":{"irs":{"r":2,"i":["365068915","882915371"],"z":["10118","11216"]}}},
 {"s":"BROOKLYN SOCCERWORKS","n":[["BROOKLYN SOCCERWORKS INC",1]],"x":{"irs":{"r":1,"i":["994060320"],"z":["11215"]}}},
 {"s":"BROOKLYN SOCIETY FOR ETHICAL CULTURE","n":[["BROOKLYN SOCIETY FOR ETHICAL CULTURE",1]],"x":{"irs":{"r":1,"i":["111631749"],"z":["11215"]}}},
 {"s":"BROOKLYN SOLARWORKS","n":[["BROOKLYN SOLARWORKS, LLC",1]],"x":{"dol":{"r":1,"i":["26-69FVU-CR"],"z":["11215"]}}},
@@ -1159,7 +1163,7 @@
 {"s":"BUREAU FOR INTERNATIONAL REPORTING","n":[["BUREAU FOR INTERNATIONAL REPORTING INC",1]],"x":{"irs":{"r":1,"i":["204983722"],"z":["10003"]}}},
 {"s":"BUREAU LUBAVITCH EUROPEAN","n":[["BUREAU LUBAVITCH EUROPEAN INC",1]],"x":{"irs":{"r":1,"i":["395016664"],"z":["11225"]}}},
 {"s":"BUREAU VERITAS INSPECTION AND INSURANCE","n":[["BUREAU VERITAS INSPECTION AND INSURANCE COMPANY",3]],"x":{"cbr":{"r":2,"a":33726.91,"l":"2025-09-03","i":["CT185620268801580","CT185620258801989"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["BUREAU VERITAS INSPECTION AND INSURANCE COMPANY"]}}},
-{"s":"BUREAU VERITAS NATIONAL ELEVATOR INSPECTION SERVICES","n":[["BUREAU VERITAS NATIONAL ELEVATOR INSPECTION SERVICES INC",3],["Bureau Veritas National Elevator Inspection Services",3]],"x":{"ocp":{"r":3,"a":1243026,"l":"2026-09-21","i":["20260915007","20231228103","20231223101"]},"cbr":{"r":2,"a":860094,"l":"2026-11-02","i":["CT185620278802491","CT185620278802487"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["BUREAU VERITAS NATIONAL ELEVATOR INSPECTION SERVICES INC"]}}},
+{"s":"BUREAU VERITAS NATIONAL ELEVATOR INSPECTION SERVICES","n":[["BUREAU VERITAS NATIONAL ELEVATOR INSPECTION SERVICES INC",3],["Bureau Veritas National Elevator Inspection Services",3],["Bureau Veritas National Elevator Inspection Services Inc",1]],"x":{"ocp":{"r":4,"a":1720188,"l":"2026-11-10","i":["20261104009","20260915007","20231228103","20231223101"]},"cbr":{"r":2,"a":860094,"l":"2026-11-02","i":["CT185620278802491","CT185620278802487"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["BUREAU VERITAS NATIONAL ELEVATOR INSPECTION SERVICES INC"]}}},
 {"s":"BUREAU VERITAS NORTH AMERICA","n":[["BUREAU VERITAS NORTH AMERICA INC",12],["Bureau Veritas North America Inc.",4],["Bureau Veritas North America, Inc.",4],["Bureau Veritas North America Inc",2],["BUREAU VERITAS NORTH AMERICA, INC.",1]],"x":{"ocp":{"r":9,"a":10549819.59,"l":"2025-06-03","c":9,"i":["20250528004","20221020102","20190207005","20160114014","20150102004"]},"cbr":{"r":9,"a":4544595.97,"l":"2026-04-10","c":9,"i":["CTA185020268806158","CTA181920267201696","CT104320261405003","MMA185020258807035","CTA185020258804305"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":8000000,"l":"2025-05-27","i":["MMA1-850-20258807035","MMA1-850-20238802940"]},"dbe":{"r":1,"i":["BUREAU VERITAS NORTH AMERICA INC"]},"dol":{"r":1,"i":["25-67D66-CR"],"z":["33323"]},"sca":{"r":1,"i":["BUREAU VERITAS NORTH AMERICA, INC."],"z":["10036"]}}},
 {"s":"BUREAU VERITAS TECHNICAL ASSESSMENTS","n":[["BUREAU VERITAS TECHNICAL ASSESSMENTS LLC",1]],"x":{"dol":{"r":1,"i":["25-65OHF-CR"],"z":["21043"]}}},
 {"s":"BUREWALA CONSTRUCTION","n":[["Burewala Construction Inc",1]],"x":{"sbs":{"r":1,"i":["357237"],"z":["11433"],"p":["MBE","WBE"]}}},
@@ -1718,8 +1722,5 @@
 {"s":"C-SQUARED CONSTRUCTORS","n":[["C-Squared Constructors, LLC",1]],"x":{"dol":{"r":1,"i":["25-64ZGR-CR"],"z":["12831"]}}},
 {"s":"C-SUITE CONSULTING","n":[["C-SUITE CONSULTING INC.",1]],"x":{"sbs":{"r":1,"i":["395662"],"z":["11416"],"p":["MBE","WBE"]}}},
 {"s":"C-TEC SOLAR","n":[["C-TEC Solar, LLC",1]],"x":{"dol":{"r":1,"i":["26-66USX-CR"],"z":["06002"]}}},
-{"s":"C-TECH ASSOCIATED","n":[["C-Tech Associated, Inc",1]],"x":{"ocp":{"r":1,"a":0,"l":"2006-03-02","i":["20060228001"]}}},
-{"s":"C-TECH ASSOCIATES","n":[["C-TECH ASSOCIATES INC",2],["C-Tech Associates Inc.",1]],"x":{"ocp":{"r":2,"a":322692.05,"l":"2021-07-21","i":["20210715105","20031001051"]},"ppt":{"r":1,"a":72692.05,"l":"2021-07-14","i":["CT1-068-20218802432"]}}},
-{"s":"C10 LABS","n":[["C10 Labs  LLC",1]],"x":{"dbe":{"r":1,"i":["C10 Labs  LLC"]}}},
-{"s":"C2 ENTERPRISE","n":[["C2 ENTERPRISE, LLC",1]],"x":{"dol":{"r":1,"i":["24-64GL4-CR"],"z":["14020"]}}}
+{"s":"C-TECH ASSOCIATED","n":[["C-Tech Associated, Inc",1]],"x":{"ocp":{"r":1,"a":0,"l":"2006-03-02","i":["20060228001"]}}}
 ]}

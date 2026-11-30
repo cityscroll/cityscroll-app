@@ -1,4 +1,7 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":16,"first_ordinal":26616,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":16,"first_ordinal":26614,"entries":[
+{"s":"CENTRAL AUTO REPAIR","n":[["Central Auto Repair",1]],"x":{"ocp":{"r":1,"a":300000,"l":"2003-10-28","i":["20031017018"]}}},
+{"s":"CENTRAL BAPTIST CHURCH","n":[["CENTRAL BAPTIST CHURCH",4]],"x":{"irs":{"r":4,"i":["160951923","161564571","166092791","510141140"],"z":["11580","13778","13901","14760"]}}},
+{"s":"CENTRAL BAPTIST CHURCH OF CLINTON CORNERS","n":[["CENTRAL BAPTIST CHURCH OF CLINTON CORNERS",1]],"x":{"irs":{"r":1,"i":["141821806"],"z":["12578"]}}},
 {"s":"CENTRAL BAPTIST CHURCH OF CORNING","n":[["CENTRAL BAPTIST CHURCH OF CORNING",1]],"x":{"irs":{"r":1,"i":["161086921"],"z":["14830"]}}},
 {"s":"CENTRAL BAPTIST CHURCH OF CORNING NEW YORK","n":[["CENTRAL BAPTIST CHURCH OF CORNING NEW YORK",1]],"x":{"irs":{"r":1,"i":["222224526"],"z":["14830"]}}},
 {"s":"CENTRAL BMANA","n":[["CENTRAL BMANA INC",1]],"x":{"irs":{"r":1,"i":["392827992"],"z":["11590"]}}},
@@ -1127,7 +1130,7 @@
 {"s":"CHARAN ELECTRICAL ENTERPRISES","n":[["CHARAN ELECTRICAL ENTERPRISES, INC",1],["CHARAN ELECTRICAL ENTERPRISES, INC.",1],["Charan Electrical Enterprises, Inc.",1]],"x":{"ocp":{"r":2,"a":1252121,"l":"2007-02-14","i":["20070208026","20030403021"]},"sbs":{"r":1,"i":["5004"],"z":["11101"],"p":["MBE"]}}},
 {"s":"CHARCOAL PROJECT","n":[["CHARCOAL PROJECT INC",1]],"x":{"irs":{"r":1,"i":["273653389"],"z":["11231"]}}},
 {"s":"CHARDIKALA FOUNDATION","n":[["CHARDIKALA FOUNDATION CORP",1]],"x":{"irs":{"r":1,"i":["424180562"],"z":["11771"]}}},
-{"s":"CHARDONAS KEY LOCK SERVICE","n":[["CHARDONAS KEY LOCK SERVICE INC",3],["Chardonas Key Lock Service, Inc.",2]],"x":{"cbr":{"r":1,"a":100000,"l":"2026-11-19","i":["CT106920278803794"],"m":["Hispanic American"]},"cbv":{"r":1,"l":"2026-11-19","i":["CT106920278803794"],"m":["Hispanic American"]},"dbe":{"r":1,"i":["CHARDONAS KEY LOCK SERVICE INC"]},"sbs":{"r":1,"i":["11394"],"z":["11561"],"p":["MBE"]},"sca":{"r":1,"i":["CHARDONAS KEY LOCK SERVICE, INC."],"z":["11520"]}}},
+{"s":"CHARDONAS KEY LOCK SERVICE","n":[["CHARDONAS KEY LOCK SERVICE INC",3],["Chardonas Key Lock Service, Inc.",2],["Chardonas Key Lock Service Inc",1]],"x":{"ocp":{"r":1,"a":100000,"l":"2026-11-27","i":["20261120011"]},"cbr":{"r":1,"a":100000,"l":"2026-11-19","i":["CT106920278803794"],"m":["Hispanic American"]},"cbv":{"r":1,"l":"2026-11-19","i":["CT106920278803794"],"m":["Hispanic American"]},"dbe":{"r":1,"i":["CHARDONAS KEY LOCK SERVICE INC"]},"sbs":{"r":1,"i":["11394"],"z":["11561"],"p":["MBE"]},"sca":{"r":1,"i":["CHARDONAS KEY LOCK SERVICE, INC."],"z":["11520"]}}},
 {"s":"CHARGEPOINT","n":[["CHARGEPOINT, INC.",1]],"x":{"dol":{"r":1,"i":["26-9Y8VB-CR"],"z":["95008"]}}},
 {"s":"CHARIDY FOUNDATION","n":[["CHARIDY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["843866384"],"z":["11238"]}}},
 {"s":"CHARINA ENDOWMENT FUND","n":[["CHARINA ENDOWMENT FUND INC",1]],"x":{"irs":{"r":1,"i":["133675545"],"z":["10152"]}}},
@@ -1739,11 +1742,5 @@
 {"s":"CHELSEA WEST 28TH STREET HOUSING DEVELOPMENT FUND","n":[["CHELSEA WEST 28TH STREET HOUSING DEVELOPMENT FUND CORPORATION",1]],"x":{"irs":{"r":1,"i":["392842868"],"z":["11576"]}}},
 {"s":"CHELSEA YACHT CLUB","n":[["CHELSEA YACHT CLUB",1]],"x":{"irs":{"r":1,"i":["140561195"],"z":["12512"]}}},
 {"s":"CHELSEAS HOPE BOXER RESCUE","n":[["CHELSEAS HOPE BOXER RESCUE",1]],"x":{"irs":{"r":1,"i":["843248889"],"z":["12720"]}}},
-{"s":"CHEM RX PHARMACY","n":[["Chem Rx Pharmacy",1]],"x":{"ocp":{"r":1,"a":21000,"l":"2018-06-20","i":["20180613013"]}}},
-{"s":"CHEM RX PHARMACY SERVICES","n":[["CHEM RX PHARMACY SERVICES LLC",1]],"x":{"dbe":{"r":1,"i":["CHEM RX PHARMACY SERVICES LLC"]}}},
-{"s":"CHEM-AQUA","n":[["Chem-Aqua, Inc",1]],"x":{"dol":{"r":1,"i":["25-67OBJ-CR"],"z":["07840"]}}},
-{"s":"CHEMBIO DIAGNOSTIC SYSTEMS","n":[["CHEMBIO DIAGNOSTIC SYSTEMS INC",1]],"x":{"cbr":{"r":1,"a":8862.73,"l":"2025-04-10","i":["CT181620251414777"],"m":["Non-M/WBE"]}}},
-{"s":"CHEMENERGY","n":[["Chemenergy, LLC",1]],"d":[["Chemenergy",1]],"x":{"dol":{"r":2,"v":["dba","name"],"i":["26-69S1L-CR"],"z":["12205"]}}},
-{"s":"CHEMICAL CONTAINERS","n":[["Chemical Containers, Inc.",1]],"x":{"dol":{"r":1,"i":["26-66RU5-CR"],"z":["33859"]}}},
-{"s":"CHEMICAL ENGINE AND HOST NO 2","n":[["CHEMICAL ENGINE AND HOST NO 2 INC",1]],"x":{"irs":{"r":1,"i":["460473636"],"z":["11582"]}}}
+{"s":"CHEM RX PHARMACY","n":[["CHEM RX PHARMACY",2],["Chem Rx Pharmacy",1]],"x":{"ocp":{"r":1,"a":21000,"l":"2018-06-20","i":["20180613013"]},"cbr":{"r":1,"a":100000,"l":"2026-11-27","i":["CT106820271406331"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-11-27","i":["CT106820271406331"],"m":["Non-M/WBE"]}}}
 ]}

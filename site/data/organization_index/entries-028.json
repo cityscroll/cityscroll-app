@@ -1,4 +1,9 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":28,"first_ordinal":46972,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":28,"first_ordinal":46967,"entries":[
+{"s":"ELEVATE EDUCATION","n":[["ELEVATE EDUCATION INC",4]],"x":{"cbr":{"r":2,"a":6265000,"l":"2026-07-10","i":["MA104020279775500","CT104020263058258"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-07-10","i":["MA104020279775500"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["ELEVATE EDUCATION INC"]}}},
+{"s":"ELEVATE GREAT NECK","n":[["ELEVATE GREAT NECK INC",1]],"x":{"irs":{"r":1,"i":["412811328"],"z":["11024"]}}},
+{"s":"ELEVATE IMPACT DEVELOPMENT AGENCY","n":[["ELEVATE IMPACT DEVELOPMENT AGENCY CORPORATION",1]],"x":{"irs":{"r":1,"i":["992143868"],"z":["11201"]}}},
+{"s":"ELEVATE NEW YORK","n":[["ELEVATE NEW YORK",1]],"x":{"irs":{"r":1,"i":["271367166"],"z":["10018"]}}},
+{"s":"ELEVATE NOW","n":[["Elevate Now LLC",1]],"x":{"sbs":{"r":1,"i":["393757"],"z":["11205"],"p":["MBE","WBE"]}}},
 {"s":"ELEVATE ORAL CARE","n":[["ELEVATE ORAL CARE",4]],"x":{"cbr":{"r":3,"a":36133,"l":"2026-11-02","i":["CT181620271406526","CT181620260000541","CT181620251401445"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-11-02","i":["CT181620271406526"],"m":["Non-M/WBE"]}}},
 {"s":"ELEVATE OUR YOUTH","n":[["ELEVATE OUR YOUTH",1]],"x":{"irs":{"r":1,"i":["921254832"],"z":["10801"]}}},
 {"s":"ELEVATE RENEWABLES F7","n":[["ELEVATE RENEWABLES F7  LLC",1]],"x":{"dbe":{"r":1,"i":["ELEVATE RENEWABLES F7  LLC"]}}},
@@ -1660,7 +1665,5 @@
 {"s":"ENVIRO-PRO UNLTD","n":[["Enviro-Pro UnLTD Corp.",2]],"x":{"dol":{"r":1,"i":["25-656R7-CR"],"z":["10018"]},"sca":{"r":1,"i":["ENVIRO-PRO UNLTD CORP."],"z":["10018"]}}},
 {"s":"ENVIRO-PROBE","n":[["Enviro-Probe, Inc.",5],["ENVIRO-PROBE",1],["ENVIRO-PROBE  INC.",1],["Enviro-Probe Inc.",1]],"x":{"ocp":{"r":7,"a":2056020.5,"l":"2019-01-18","c":7,"i":["20190114006","20150623012","20140922004","20080513045","20080501004"]},"dbe":{"r":1,"i":["ENVIRO-PROBE  INC."]}}},
 {"s":"ENVIROBUSINESS","n":[["Envirobusiness Inc",1]],"x":{"dol":{"r":1,"i":["25-6HRE6-CR"],"z":["01803"]}}},
-{"s":"ENVIRODOCS","d":[["ENVIRODOCS",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["101626"],"z":["14051"],"p":["WBE"]}}},
-{"s":"ENVIROLUTIONS","n":[["ENVIROLUTIONS LLC",9],["Envirolutions, LLC",8],["Envirolutions  LLC",1],["Envirolutions, LLC.",1]],"x":{"ocp":{"r":10,"a":5694164.6,"l":"2025-12-24","c":10,"i":["20251218012","20230310104","20201215104","20190606012","20150401002"]},"cbr":{"r":4,"a":3386318.03,"l":"2025-12-17","i":["MA185720268800110","CT182620261406918","MA182620268801957","CT182620251407681"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":249844.7,"l":"2025-12-17","i":["MA1-857-20268800110","CT1-826-20238806326"]},"cbv":{"r":2,"l":"2025-12-17","i":["MA185720268800110","CT182620261406918"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["ENVIROLUTIONS LLC"]}}},
-{"s":"ENVIROMED","n":[["ENVIROMED CORP",1],["Enviromed Corp.,",1]],"x":{"ocp":{"r":2,"a":309999.5,"l":"2013-12-16","i":["20131212016","20130412009"]}}}
+{"s":"ENVIRODOCS","d":[["ENVIRODOCS",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["101626"],"z":["14051"],"p":["WBE"]}}}
 ]}

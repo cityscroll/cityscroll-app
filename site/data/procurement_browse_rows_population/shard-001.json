@@ -4,6 +4,661 @@
   "shard_id": "001",
   "rows": [
     {
+      "procurement_id": "procurement:contract:CT181620248803771",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248803771",
+      "procurement_stages": [
+        "award",
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "city_record:20231027105",
+        "passport_public_contracts:contract:81623W0062001:4967971"
+      ],
+      "request_id": "20231027105",
+      "start_date": "2023-09-01",
+      "end_date": "2025-08-31",
+      "agency_id": null,
+      "agency_name": "Health and Mental Hygiene",
+      "short_title": "On Call Painting and Plastering Services",
+      "pin": "81623W0062001",
+      "contract_id": "CT181620248803771",
+      "contract_amount": 1000000,
+      "vendor_name": "Apache Legend Group Corp.",
+      "official_url": null,
+      "selection_method_description": "MWBE Non Competitive Small Purchase",
+      "process_states": [
+        "award",
+        "registered"
+      ],
+      "additional_description_1": "Health and Mental Hygiene · Apache Legend Group Corp. · $1,000,000",
+      "notice_evidence": [
+        {
+          "request_id": "20231027105",
+          "type_of_notice_description": "Award",
+          "short_title": "On Call Painting and Plastering Services",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2023-11-02",
+          "href": "/notices/20231027105"
+        }
+      ],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "city_record",
+        "passport_public_contracts"
+      ],
+      "method_family": "mwbe_small_purchase"
+    },
+    {
+      "procurement_id": "procurement:contract:CT181620248803797",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248803797",
+      "procurement_stages": [
+        "award",
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "city_record:20231101106",
+        "passport_public_contracts:contract:81624W0008001:5000673"
+      ],
+      "request_id": "20231101106",
+      "start_date": "2023-09-02",
+      "end_date": "2024-09-01",
+      "agency_id": null,
+      "agency_name": "Health and Mental Hygiene",
+      "short_title": "Software Renewal of Existing SQL Monitor Support and Redgate Deploy Subscription Licenses",
+      "pin": "81624W0008001",
+      "contract_id": "CT181620248803797",
+      "contract_amount": 56530.8,
+      "vendor_name": "Mola Group Corp.",
+      "official_url": null,
+      "selection_method_description": "MWBE Non Competitive Small Purchase",
+      "process_states": [
+        "award",
+        "registered"
+      ],
+      "additional_description_1": "Health and Mental Hygiene · Mola Group Corp. · $56,530.8",
+      "notice_evidence": [
+        {
+          "request_id": "20231101106",
+          "type_of_notice_description": "Award",
+          "short_title": "Software Renewal of Existing SQL Monitor Support and Redgate Deploy Subscription Licenses",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2023-11-08",
+          "href": "/notices/20231101106"
+        }
+      ],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "city_record",
+        "passport_public_contracts"
+      ],
+      "method_family": "mwbe_small_purchase"
+    },
+    {
+      "procurement_id": "procurement:contract:CT181620248803827",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248803827",
+      "procurement_stages": [
+        "award",
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "city_record:20231107106",
+        "passport_public_contracts:contract:81623W0064001:4968411"
+      ],
+      "request_id": "20231107106",
+      "start_date": "2023-09-01",
+      "end_date": "2029-08-31",
+      "agency_id": null,
+      "agency_name": "Health and Mental Hygiene",
+      "short_title": "sign language interpretation services as needed",
+      "pin": "81623W0064001",
+      "contract_id": "CT181620248803827",
+      "contract_amount": 500000,
+      "vendor_name": "HUMAN TOUCH TRANSLATIONS LTD",
+      "official_url": null,
+      "selection_method_description": "MWBE Non Competitive Small Purchase",
+      "process_states": [
+        "award",
+        "registered"
+      ],
+      "additional_description_1": "Health and Mental Hygiene · HUMAN TOUCH TRANSLATIONS LTD · $500,000",
+      "notice_evidence": [
+        {
+          "request_id": "20231107106",
+          "type_of_notice_description": "Award",
+          "short_title": "sign language interpretation services as needed",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2023-11-15",
+          "href": "/notices/20231107106"
+        }
+      ],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "city_record",
+        "passport_public_contracts"
+      ],
+      "method_family": "mwbe_small_purchase"
+    },
+    {
+      "procurement_id": "procurement:contract:CT181620248803877",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248803877",
+      "procurement_stages": [
+        "award",
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "city_record:20231121114",
+        "passport_public_contracts:contract:81624W0023001:5044172"
+      ],
+      "request_id": "20231121114",
+      "start_date": "2023-07-01",
+      "end_date": "2024-06-30",
+      "agency_id": null,
+      "agency_name": "Chief Medical Examiner",
+      "short_title": "EXISTING PALO ALTO SUBSCRIPTION WARRANTY",
+      "pin": "81624W0023001",
+      "contract_id": "CT181620248803877",
+      "contract_amount": 72288.27,
+      "vendor_name": "Quality and Assurance Technology Corp.",
+      "official_url": null,
+      "selection_method_description": "MWBE Non Competitive Small Purchase",
+      "process_states": [
+        "award",
+        "registered"
+      ],
+      "additional_description_1": "Chief Medical Examiner · Quality and Assurance Technology Corp. · $72,288.27",
+      "notice_evidence": [
+        {
+          "request_id": "20231121114",
+          "type_of_notice_description": "Award",
+          "short_title": "EXISTING PALO ALTO SUBSCRIPTION WARRANTY",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2023-11-28",
+          "href": "/notices/20231121114"
+        }
+      ],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "city_record",
+        "passport_public_contracts"
+      ],
+      "method_family": "mwbe_small_purchase"
+    },
+    {
+      "procurement_id": "procurement:contract:CT181620248803901",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248803901",
+      "procurement_stages": [
+        "award",
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "city_record:20231121115",
+        "passport_public_contracts:contract:81624W0024001:5044173"
+      ],
+      "request_id": "20231121115",
+      "start_date": "2023-07-01",
+      "end_date": "2024-06-30",
+      "agency_id": null,
+      "agency_name": "Chief Medical Examiner",
+      "short_title": "NETAPP WARRANTY RENEWAL - 24R0083MJ",
+      "pin": "81624W0024001",
+      "contract_id": "CT181620248803901",
+      "contract_amount": 65274,
+      "vendor_name": "Storage Horse LLC",
+      "official_url": null,
+      "selection_method_description": "MWBE Non Competitive Small Purchase",
+      "process_states": [
+        "award",
+        "registered"
+      ],
+      "additional_description_1": "Chief Medical Examiner · Storage Horse LLC · $65,274",
+      "notice_evidence": [
+        {
+          "request_id": "20231121115",
+          "type_of_notice_description": "Award",
+          "short_title": "NETAPP WARRANTY RENEWAL - 24R0083MJ",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2023-11-28",
+          "href": "/notices/20231121115"
+        }
+      ],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "city_record",
+        "passport_public_contracts"
+      ],
+      "method_family": "mwbe_small_purchase"
+    },
+    {
+      "procurement_id": "procurement:contract:CT181620248803991",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248803991",
+      "procurement_stages": [
+        "award",
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "city_record:20231222102",
+        "passport_public_contracts:contract:81623S0008001:4911039"
+      ],
+      "request_id": "20231222102",
+      "start_date": "2023-03-01",
+      "end_date": "2029-02-28",
+      "agency_id": null,
+      "agency_name": "Health and Mental Hygiene",
+      "short_title": "Technical Maintenance and Support",
+      "pin": "81623S0008001",
+      "contract_id": "CT181620248803991",
+      "contract_amount": 1145500,
+      "vendor_name": "Groveware Enterprise Technologies Inc",
+      "official_url": null,
+      "selection_method_description": "Sole Source",
+      "process_states": [
+        "award",
+        "registered"
+      ],
+      "additional_description_1": "Health and Mental Hygiene · Groveware Enterprise Technologies Inc · $1,145,500",
+      "notice_evidence": [
+        {
+          "request_id": "20231222102",
+          "type_of_notice_description": "Award",
+          "short_title": "Technical Maintenance and Support",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2023-12-28",
+          "href": "/notices/20231222102"
+        }
+      ],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "city_record",
+        "passport_public_contracts"
+      ]
+    },
+    {
+      "procurement_id": "procurement:contract:CT181620248804065",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248804065",
+      "procurement_stages": [
+        "award",
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "city_record:20231116108",
+        "passport_public_contracts:contract:81623W0071001:4978759"
+      ],
+      "request_id": "20231116108",
+      "start_date": "2023-10-01",
+      "end_date": "2029-09-30",
+      "agency_id": null,
+      "agency_name": "Health and Mental Hygiene",
+      "short_title": "RightFax Software ASP Support and Maintenance",
+      "pin": "81623W0071001",
+      "contract_id": "CT181620248804065",
+      "contract_amount": 156454.98,
+      "vendor_name": "Kambrian Corporation",
+      "official_url": null,
+      "selection_method_description": "MWBE Non Competitive Small Purchase",
+      "process_states": [
+        "award",
+        "registered"
+      ],
+      "additional_description_1": "Health and Mental Hygiene · Kambrian Corporation · $156,454.98",
+      "notice_evidence": [
+        {
+          "request_id": "20231116108",
+          "type_of_notice_description": "Award",
+          "short_title": "RightFax Software ASP Support and Maintenance",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2023-11-24",
+          "href": "/notices/20231116108"
+        }
+      ],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "city_record",
+        "passport_public_contracts"
+      ],
+      "method_family": "mwbe_small_purchase"
+    },
+    {
+      "procurement_id": "procurement:contract:CT181620248804087",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248804087",
+      "procurement_stages": [
+        "award",
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "city_record:20231205107",
+        "passport_public_contracts:contract:81624W0014001:5018317"
+      ],
+      "request_id": "20231205107",
+      "start_date": "2023-11-01",
+      "end_date": "2029-10-31",
+      "agency_id": null,
+      "agency_name": "Health and Mental Hygiene",
+      "short_title": "Single Use LED Disposable Vaginal Specula",
+      "pin": "81624W0014001",
+      "contract_id": "CT181620248804087",
+      "contract_amount": 1000000,
+      "vendor_name": "CEN-MED ENTERPRISES INC",
+      "official_url": null,
+      "selection_method_description": "MWBE Non Competitive Small Purchase",
+      "process_states": [
+        "award",
+        "registered"
+      ],
+      "additional_description_1": "Health and Mental Hygiene · CEN-MED ENTERPRISES INC · $1,000,000",
+      "notice_evidence": [
+        {
+          "request_id": "20231205107",
+          "type_of_notice_description": "Award",
+          "short_title": "Single Use LED Disposable Vaginal Specula",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2023-12-12",
+          "href": "/notices/20231205107"
+        }
+      ],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "city_record",
+        "passport_public_contracts"
+      ],
+      "method_family": "mwbe_small_purchase"
+    },
+    {
+      "procurement_id": "procurement:contract:CT181620248804120",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248804120",
+      "procurement_stages": [
+        "award",
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "city_record:20231129110",
+        "passport_public_contracts:contract:81624W0015001:5018343"
+      ],
+      "request_id": "20231129110",
+      "start_date": "2023-12-01",
+      "end_date": "2026-11-30",
+      "agency_id": null,
+      "agency_name": "Chief Medical Examiner",
+      "short_title": "Fire Alarm & Voice Comm Maintenance & Monitor Central Station",
+      "pin": "81624W0015001",
+      "contract_id": "CT181620248804120",
+      "contract_amount": 1000000,
+      "vendor_name": "Cronos Fire and Electrical Corp",
+      "official_url": null,
+      "selection_method_description": "MWBE Non Competitive Small Purchase",
+      "process_states": [
+        "award",
+        "registered"
+      ],
+      "additional_description_1": "Chief Medical Examiner · Cronos Fire and Electrical Corp · $1,000,000",
+      "notice_evidence": [
+        {
+          "request_id": "20231129110",
+          "type_of_notice_description": "Award",
+          "short_title": "Fire Alarm & Voice Comm Maintenance & Monitor Central Station",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2023-12-06",
+          "href": "/notices/20231129110"
+        }
+      ],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "city_record",
+        "passport_public_contracts"
+      ],
+      "method_family": "mwbe_small_purchase"
+    },
+    {
+      "procurement_id": "procurement:contract:CT181620248804187",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248804187",
+      "procurement_stages": [
+        "award",
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "city_record:20240131103",
+        "passport_public_contracts:contract:81624U0012001:5034292"
+      ],
+      "request_id": "20240131103",
+      "start_date": "2024-01-01",
+      "end_date": "2024-12-31",
+      "agency_id": null,
+      "agency_name": "Health and Mental Hygiene",
+      "short_title": "MENTAL HEALTH EMDR TRAININGS FOR CLINICIANS IN SCHOOL BASED HEALTH CENTER SETTINGS",
+      "pin": "81624U0012001",
+      "contract_id": "CT181620248804187",
+      "contract_amount": 78800,
+      "vendor_name": "William M Zangwill",
+      "official_url": null,
+      "selection_method_description": "Subscription",
+      "process_states": [
+        "award",
+        "registered"
+      ],
+      "additional_description_1": "Health and Mental Hygiene · William M Zangwill · $78,800",
+      "notice_evidence": [
+        {
+          "request_id": "20240131103",
+          "type_of_notice_description": "Award",
+          "short_title": "MENTAL HEALTH EMDR TRAININGS FOR CLINICIANS IN SCHOOL BASED HEALTH CENTER SETTINGS",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2024-02-06",
+          "href": "/notices/20240131103"
+        }
+      ],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "city_record",
+        "passport_public_contracts"
+      ]
+    },
+    {
+      "procurement_id": "procurement:contract:CT181620248804369",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248804369",
+      "procurement_stages": [
+        "award",
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "city_record:20240209101",
+        "passport_public_contracts:contract:81624W0033001:5068284"
+      ],
+      "request_id": "20240209101",
+      "start_date": "2023-12-11",
+      "end_date": "2024-12-10",
+      "agency_id": null,
+      "agency_name": "Chief Medical Examiner",
+      "short_title": "COMPUTER ACCESSORIES AND SUPPLIES AS NEEDED TO $100K",
+      "pin": "81624W0033001",
+      "contract_id": "CT181620248804369",
+      "contract_amount": 100000,
+      "vendor_name": "Quality and Assurance Technology Corp.",
+      "official_url": null,
+      "selection_method_description": "MWBE Non Competitive Small Purchase",
+      "process_states": [
+        "award",
+        "registered"
+      ],
+      "additional_description_1": "Chief Medical Examiner · Quality and Assurance Technology Corp. · $100,000",
+      "notice_evidence": [
+        {
+          "request_id": "20240209101",
+          "type_of_notice_description": "Award",
+          "short_title": "COMPUTER ACCESSORIES AND SUPPLIES AS NEEDED TO $100K",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2024-02-15",
+          "href": "/notices/20240209101"
+        }
+      ],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "city_record",
+        "passport_public_contracts"
+      ],
+      "method_family": "mwbe_small_purchase"
+    },
+    {
+      "procurement_id": "procurement:contract:CT181620248804516",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248804516",
+      "procurement_stages": [
+        "award",
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "city_record:20240214108",
+        "passport_public_contracts:contract:81624W0035001:5077335"
+      ],
+      "request_id": "20240214108",
+      "start_date": "2023-03-14",
+      "end_date": "2025-04-07",
+      "agency_id": null,
+      "agency_name": "Chief Medical Examiner",
+      "short_title": "EXTENDED WARRANTY FOR DELL LAPTOPS",
+      "pin": "81624W0035001",
+      "contract_id": "CT181620248804516",
+      "contract_amount": 23242.16,
+      "vendor_name": "Derive Technologies LLC",
+      "official_url": null,
+      "selection_method_description": "MWBE Non Competitive Small Purchase",
+      "process_states": [
+        "award",
+        "registered"
+      ],
+      "additional_description_1": "Chief Medical Examiner · Derive Technologies LLC · $23,242.16",
+      "notice_evidence": [
+        {
+          "request_id": "20240214108",
+          "type_of_notice_description": "Award",
+          "short_title": "EXTENDED WARRANTY FOR DELL LAPTOPS",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2024-02-21",
+          "href": "/notices/20240214108"
+        }
+      ],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "city_record",
+        "passport_public_contracts"
+      ],
+      "method_family": "mwbe_small_purchase"
+    },
+    {
+      "procurement_id": "procurement:contract:CT181620248804672",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248804672",
+      "procurement_stages": [
+        "award",
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "city_record:20231223111",
+        "passport_public_contracts:contract:81624W0002001:4983132"
+      ],
+      "request_id": "20231223111",
+      "start_date": "2023-09-01",
+      "end_date": "2024-08-31",
+      "agency_id": null,
+      "agency_name": "Health and Mental Hygiene",
+      "short_title": "Plumber Contractor To Provide Plumbing Services at DOHMH Facilities",
+      "pin": "81624W0002001",
+      "contract_id": "CT181620248804672",
+      "contract_amount": 1000000,
+      "vendor_name": "JOSEPHINE THE PLUMBER LLC",
+      "official_url": null,
+      "selection_method_description": "MWBE Non Competitive Small Purchase",
+      "process_states": [
+        "award",
+        "registered"
+      ],
+      "additional_description_1": "Health and Mental Hygiene · JOSEPHINE THE PLUMBER LLC · $1,000,000",
+      "notice_evidence": [
+        {
+          "request_id": "20231223111",
+          "type_of_notice_description": "Award",
+          "short_title": "Plumber Contractor To Provide Plumbing Services at DOHMH Facilities",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2024-01-02",
+          "href": "/notices/20231223111"
+        }
+      ],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "city_record",
+        "passport_public_contracts"
+      ],
+      "method_family": "mwbe_small_purchase"
+    },
+    {
+      "procurement_id": "procurement:contract:CT181620248804920",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248804920",
+      "procurement_stages": [
+        "award",
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "city_record:20240202107",
+        "passport_public_contracts:contract:81624U0014001:5041558"
+      ],
+      "request_id": "20240202107",
+      "start_date": "2023-07-01",
+      "end_date": "2024-06-30",
+      "agency_id": null,
+      "agency_name": "Health and Mental Hygiene",
+      "short_title": "Occupational Safety Training for Environmental Health",
+      "pin": "81624U0014001",
+      "contract_id": "CT181620248804920",
+      "contract_amount": 37050,
+      "vendor_name": "Big Apple Occupational Safety",
+      "official_url": null,
+      "selection_method_description": "Subscription",
+      "process_states": [
+        "award",
+        "registered"
+      ],
+      "additional_description_1": "Health and Mental Hygiene · Big Apple Occupational Safety · $37,050",
+      "notice_evidence": [
+        {
+          "request_id": "20240202107",
+          "type_of_notice_description": "Award",
+          "short_title": "Occupational Safety Training for Environmental Health",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2024-02-08",
+          "href": "/notices/20240202107"
+        }
+      ],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "city_record",
+        "passport_public_contracts"
+      ]
+    },
+    {
       "procurement_id": "procurement:contract:CT181620248805011",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248805011",
       "procurement_stages": [
@@ -28928,14 +29583,14 @@
       "short_title": "Accredited Course for Residency Program- 2026",
       "pin": null,
       "contract_id": "CT181620271401261",
-      "contract_amount": 4470,
+      "contract_amount": 4595,
       "vendor_name": "ICAHN SCHOOL OF MEDICINE AT MOUNT SINAI",
       "official_url": null,
       "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
       "process_states": [
         "registered"
       ],
-      "additional_description_1": "Department of Health and Mental Hygiene · ICAHN SCHOOL OF MEDICINE AT MOUNT SINAI · $4,470",
+      "additional_description_1": "Department of Health and Mental Hygiene · ICAHN SCHOOL OF MEDICINE AT MOUNT SINAI · $4,595",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -33771,6 +34426,102 @@
       "method_family": "ordinary_micropurchase"
     },
     {
+      "procurement_id": "procurement:contract:CT181620271407621",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620271407621",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT181620271407621:MICROBAC LABORATORIES, INC:prime-vendor:2026-11-27"
+      ],
+      "start_date": "2026-11-18",
+      "end_date": "2027-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Health and Mental Hygiene",
+      "short_title": "CONFIRMATORY TO PAY OUTSTANDING INVOICES",
+      "pin": null,
+      "contract_id": "CT181620271407621",
+      "contract_amount": 1939.25,
+      "vendor_name": "MICROBAC LABORATORIES, INC",
+      "official_url": null,
+      "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Health and Mental Hygiene · MICROBAC LABORATORIES, INC · $1,939.25",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "method_family": "ordinary_micropurchase"
+    },
+    {
+      "procurement_id": "procurement:contract:CT181620271407622",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620271407622",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT181620271407622:NIELSEN CONSUMER LLC:prime-vendor:2026-11-27"
+      ],
+      "start_date": "2026-07-01",
+      "end_date": "2027-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Health and Mental Hygiene",
+      "short_title": "label insight nutritional data",
+      "pin": null,
+      "contract_id": "CT181620271407622",
+      "contract_amount": 20000,
+      "vendor_name": "NIELSEN CONSUMER LLC",
+      "official_url": null,
+      "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Health and Mental Hygiene · NIELSEN CONSUMER LLC · $20,000",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "method_family": "ordinary_micropurchase"
+    },
+    {
+      "procurement_id": "procurement:contract:CT181620271407623",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620271407623",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT181620271407623:ALEX LOVE CONSULTING LLC:prime-vendor:2026-11-27"
+      ],
+      "start_date": "2026-10-19",
+      "end_date": "2027-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Health and Mental Hygiene",
+      "short_title": "Consultant Services",
+      "pin": null,
+      "contract_id": "CT181620271407623",
+      "contract_amount": 20000,
+      "vendor_name": "ALEX LOVE CONSULTING LLC",
+      "official_url": null,
+      "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Health and Mental Hygiene · ALEX LOVE CONSULTING LLC · $20,000",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "method_family": "ordinary_micropurchase"
+    },
+    {
       "procurement_id": "procurement:contract:CT181620278800234",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT181620278800234",
       "procurement_stages": [
@@ -35055,30 +35806,45 @@
       "procurement_id": "procurement:contract:CT181620278800565",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT181620278800565",
       "procurement_stages": [
+        "award",
         "registered"
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT181620278800565:HEALTH RESEARCH INC:prime-vendor:2026-11-06"
+        "checkbook_contracts:contract:registered:CT181620278800565:HEALTH RESEARCH INC:prime-vendor:2026-11-06",
+        "city_record:20261109009"
       ],
+      "request_id": "20261109009",
       "start_date": "2026-07-01",
       "end_date": "2032-06-30",
       "agency_id": null,
-      "agency_name": "Department of Health and Mental Hygiene",
+      "agency_name": "Health and Mental Hygiene",
       "short_title": "Speciation & drug resistance testing for all samples",
       "pin": "81626S0012001",
       "contract_id": "CT181620278800565",
       "contract_amount": 73071.3,
-      "vendor_name": "HEALTH RESEARCH INC",
+      "vendor_name": "Health Research Inc",
       "official_url": null,
       "selection_method_description": "SOLE SOURCE",
       "process_states": [
+        "award",
         "registered"
       ],
-      "additional_description_1": "Department of Health and Mental Hygiene · HEALTH RESEARCH INC · $73,071.3",
-      "notice_evidence": [],
+      "additional_description_1": "Health and Mental Hygiene · Health Research Inc · $73,071.3",
+      "notice_evidence": [
+        {
+          "request_id": "20261109009",
+          "type_of_notice_description": "Award",
+          "short_title": "Speciation & drug resistance testing for all samples",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2026-11-16",
+          "href": "/notices/20261109009"
+        }
+      ],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
+        "city_record",
         "checkbook_contracts"
       ]
     },
@@ -35987,19 +36753,53 @@
       "method_family": "mwbe_small_purchase"
     },
     {
-      "procurement_id": "procurement:contract:CT181620278803180",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620278803180",
+      "procurement_id": "procurement:contract:CT181620278803062",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620278803062",
       "procurement_stages": [
         "registered"
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT181620278803180:RDE SYSTEMS SUPPORT GROUP LLC:prime-vendor:2026-11-04"
+        "checkbook_contracts:contract:registered:CT181620278803062:ANDE CORPORATION:prime-vendor:2026-11-27"
       ],
+      "start_date": "2026-03-01",
+      "end_date": "2027-02-28",
+      "agency_id": null,
+      "agency_name": "Department of Health and Mental Hygiene",
+      "short_title": "GOODS & MAINTENANCE ON ANDE 6C INSTRUMENT 26MC029",
+      "pin": "81624S0003001R001",
+      "contract_id": "CT181620278803062",
+      "contract_amount": 149830,
+      "vendor_name": "ANDE Corporation",
+      "official_url": null,
+      "selection_method_description": "RENEWAL OF CONTRACT",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Health and Mental Hygiene · ANDE Corporation · $149,830",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
+    },
+    {
+      "procurement_id": "procurement:contract:CT181620278803180",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620278803180",
+      "procurement_stages": [
+        "award",
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT181620278803180:RDE SYSTEMS SUPPORT GROUP LLC:prime-vendor:2026-11-04",
+        "city_record:20261105007"
+      ],
+      "request_id": "20261105007",
       "start_date": "2026-07-01",
       "end_date": "2032-06-30",
       "agency_id": null,
-      "agency_name": "Department of Health and Mental Hygiene",
+      "agency_name": "Health and Mental Hygiene",
       "short_title": "Software platform NYC HOPWS eCOMPAS",
       "pin": "81626S0007001",
       "contract_id": "CT181620278803180",
@@ -36008,12 +36808,24 @@
       "official_url": null,
       "selection_method_description": "SOLE SOURCE",
       "process_states": [
+        "award",
         "registered"
       ],
-      "additional_description_1": "Department of Health and Mental Hygiene · RDE Systems Support Group LLC · $2,671,250",
-      "notice_evidence": [],
+      "additional_description_1": "Health and Mental Hygiene · RDE Systems Support Group LLC · $2,671,250",
+      "notice_evidence": [
+        {
+          "request_id": "20261105007",
+          "type_of_notice_description": "Award",
+          "short_title": "Software platform NYC HOPWS eCOMPAS",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2026-11-12",
+          "href": "/notices/20261105007"
+        }
+      ],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
+        "city_record",
         "checkbook_contracts"
       ]
     },
@@ -36052,30 +36864,45 @@
       "procurement_id": "procurement:contract:CT181620278803572",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT181620278803572",
       "procurement_stages": [
+        "award",
         "registered"
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT181620278803572:RUTGERS THE STATE UNIVERSITY OF NEW JERSEY:prime-vendor:2026-11-18"
+        "checkbook_contracts:contract:registered:CT181620278803572:RUTGERS THE STATE UNIVERSITY OF NEW JERSEY:prime-vendor:2026-11-18",
+        "city_record:20261119010"
       ],
+      "request_id": "20261119010",
       "start_date": "2026-04-01",
       "end_date": "2031-03-31",
       "agency_id": null,
-      "agency_name": "Department of Health and Mental Hygiene",
+      "agency_name": "Health and Mental Hygiene",
       "short_title": "FCH has renamed the NYC PRAMS project to NYC Maternal Infant",
       "pin": "81626T0001001",
       "contract_id": "CT181620278803572",
       "contract_amount": 1604673,
-      "vendor_name": "RUTGERS THE STATE UNIVERSITY OF NEW JERSEY",
+      "vendor_name": "Rutgers, The State University of New Jersey",
       "official_url": null,
       "selection_method_description": "GOVERNMENT TO GOVERNMENT",
       "process_states": [
+        "award",
         "registered"
       ],
-      "additional_description_1": "Department of Health and Mental Hygiene · RUTGERS THE STATE UNIVERSITY OF NEW JERSEY · $1,604,673",
-      "notice_evidence": [],
+      "additional_description_1": "Health and Mental Hygiene · Rutgers, The State University of New Jersey · $1,604,673",
+      "notice_evidence": [
+        {
+          "request_id": "20261119010",
+          "type_of_notice_description": "Award",
+          "short_title": "FCH has renamed the NYC PRAMS project to NYC Maternal Infant",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2026-11-25",
+          "href": "/notices/20261119010"
+        }
+      ],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
+        "city_record",
         "checkbook_contracts"
       ]
     },
@@ -65295,14 +66122,14 @@
       "pin": "82625U0019001",
       "contract_id": "CT182620258807089",
       "contract_amount": 34085,
-      "vendor_name": "WATER ENVIRONMENT FEDERATION",
+      "vendor_name": "Water Environment Federation",
       "official_url": null,
       "selection_method_description": "Subscription",
       "process_states": [
         "award",
         "registered"
       ],
-      "additional_description_1": "Environmental Protection · WATER ENVIRONMENT FEDERATION · $34,085",
+      "additional_description_1": "Environmental Protection · Water Environment Federation · $34,085",
       "notice_evidence": [
         {
           "request_id": "20250505010",
@@ -69460,7 +70287,7 @@
       "agency_id": null,
       "agency_name": "Environmental Protection",
       "short_title": "Marine Transport. of Liquid Sludge",
-      "pin": "82625E8003KXLC004",
+      "pin": "82625E8003KXLR001",
       "contract_id": "CT182620268803479",
       "contract_amount": 8442000,
       "vendor_name": "Spectraserv, Inc.",
@@ -72824,14 +73651,14 @@
       "pin": "82626G0003001",
       "contract_id": "CT182620268806372",
       "contract_amount": 3096647.98,
-      "vendor_name": "Svam International Inc",
+      "vendor_name": "SVAM International Inc",
       "official_url": null,
       "selection_method_description": "Intergovernmental GSA",
       "process_states": [
         "award",
         "registered"
       ],
-      "additional_description_1": "Environmental Protection · Svam International Inc · $3,096,647.98",
+      "additional_description_1": "Environmental Protection · SVAM International Inc · $3,096,647.98",
       "notice_evidence": [
         {
           "request_id": "20260707010",
@@ -77095,30 +77922,91 @@
       "procurement_id": "procurement:contract:CT182620278803205",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT182620278803205",
       "procurement_stages": [
+        "award",
         "registered"
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT182620278803205:STRATIS CONTRACTING CORP.:prime-vendor:2026-11-16"
+        "checkbook_contracts:contract:registered:CT182620278803205:STRATIS CONTRACTING CORP.:prime-vendor:2026-11-16",
+        "city_record:20261117007"
       ],
+      "request_id": "20261117007",
       "start_date": "2026-10-16",
       "end_date": "2028-10-14",
       "agency_id": null,
-      "agency_name": "Department of Environmental Protection",
-      "short_title": "PREVENTIVE MAINTENANCE AND REPAIR OF GODWIN PUMPS AT VARIOUS",
+      "agency_name": "Environmental Protection",
+      "short_title": "PREVENTIVE MAINTENANCE AND REPAIR OF GODWIN PUMPS, VARIOUS",
       "pin": "82623B0021001R001",
       "contract_id": "CT182620278803205",
       "contract_amount": 1242629,
-      "vendor_name": "STRATIS CONTRACTING CORP.",
+      "vendor_name": "Stratis Contracting Corp.",
       "official_url": null,
       "selection_method_description": "RENEWAL OF CONTRACT",
       "process_states": [
+        "award",
         "registered"
       ],
-      "additional_description_1": "Department of Environmental Protection · STRATIS CONTRACTING CORP. · $1,242,629",
-      "notice_evidence": [],
+      "additional_description_1": "Environmental Protection · Stratis Contracting Corp. · $1,242,629",
+      "notice_evidence": [
+        {
+          "request_id": "20261117007",
+          "type_of_notice_description": "Award",
+          "short_title": "PREVENTIVE MAINTENANCE AND REPAIR OF GODWIN PUMPS, VARIOUS",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2026-11-23",
+          "href": "/notices/20261117007"
+        }
+      ],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
+        "city_record",
+        "checkbook_contracts"
+      ]
+    },
+    {
+      "procurement_id": "procurement:contract:CT182620278803238",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT182620278803238",
+      "procurement_stages": [
+        "award",
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT182620278803238:CONTROL SYSTEMS SERVICES INC:prime-vendor:2026-10-28",
+        "city_record:20261029010"
+      ],
+      "request_id": "20261029010",
+      "start_date": "2026-11-30",
+      "end_date": "2029-11-28",
+      "agency_id": null,
+      "agency_name": "Environmental Protection",
+      "short_title": "BWS - CRO-585 Maintenance & Repair of Hot Water Boilers & Boiler Appurtenances at Multiple DEP Facilities",
+      "pin": "82623B0047001R001",
+      "contract_id": "CT182620278803238",
+      "contract_amount": 956836.58,
+      "vendor_name": "Control Systems Services Inc.",
+      "official_url": null,
+      "selection_method_description": "RENEWAL OF CONTRACT",
+      "process_states": [
+        "award",
+        "registered"
+      ],
+      "additional_description_1": "Environmental Protection · Control Systems Services Inc. · $956,836.58",
+      "notice_evidence": [
+        {
+          "request_id": "20261029010",
+          "type_of_notice_description": "Award",
+          "short_title": "BWS - CRO-585 Maintenance & Repair of Hot Water Boilers & Boiler Appurtenances at Multiple DEP Facilities",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2026-11-05",
+          "href": "/notices/20261029010"
+        }
+      ],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "city_record",
         "checkbook_contracts"
       ]
     },
@@ -77157,30 +78045,45 @@
       "procurement_id": "procurement:contract:CT182620278803506",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT182620278803506",
       "procurement_stages": [
+        "award",
         "registered"
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT182620278803506:SPRAGUE OPERATING RESOURCES LLC:prime-vendor:2026-10-28"
+        "checkbook_contracts:contract:registered:CT182620278803506:SPRAGUE OPERATING RESOURCES LLC:prime-vendor:2026-10-28",
+        "city_record:20261029009"
       ],
+      "request_id": "20261029009",
       "start_date": "2026-10-26",
       "end_date": "2028-08-20",
       "agency_id": null,
-      "agency_name": "Department of Environmental Protection",
+      "agency_name": "Environmental Protection",
       "short_title": "OGS BWS B5 Diesel Fuel (Westchester County) 7010538X",
       "pin": "82627O0003001",
       "contract_id": "CT182620278803506",
       "contract_amount": 70000,
-      "vendor_name": "SPRAGUE OPERATING RESOURCES LLC",
+      "vendor_name": "Sprague Operating Resources LLC",
       "official_url": null,
       "selection_method_description": "INTERGOVERNMENTAL PROCUREMENT",
       "process_states": [
+        "award",
         "registered"
       ],
-      "additional_description_1": "Department of Environmental Protection · SPRAGUE OPERATING RESOURCES LLC · $70,000",
-      "notice_evidence": [],
+      "additional_description_1": "Environmental Protection · Sprague Operating Resources LLC · $70,000",
+      "notice_evidence": [
+        {
+          "request_id": "20261029009",
+          "type_of_notice_description": "Award",
+          "short_title": "OGS BWS B5 Diesel Fuel (Westchester County) 7010538X",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2026-11-05",
+          "href": "/notices/20261029009"
+        }
+      ],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
+        "city_record",
         "checkbook_contracts"
       ]
     },
@@ -77188,30 +78091,45 @@
       "procurement_id": "procurement:contract:CT182620278803536",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT182620278803536",
       "procurement_stages": [
+        "award",
         "registered"
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT182620278803536:WATER ENVIRONMENT FEDERATION:prime-vendor:2026-11-13"
+        "checkbook_contracts:contract:registered:CT182620278803536:WATER ENVIRONMENT FEDERATION:prime-vendor:2026-11-13",
+        "city_record:20261116007"
       ],
+      "request_id": "20261116007",
       "start_date": "2026-07-27",
       "end_date": "2027-06-27",
       "agency_id": null,
-      "agency_name": "Department of Environmental Protection",
+      "agency_name": "Environmental Protection",
       "short_title": "BWT WEF Membership 7030523X",
       "pin": "82627U0007001",
       "contract_id": "CT182620278803536",
       "contract_amount": 46002.7,
-      "vendor_name": "WATER ENVIRONMENT FEDERATION",
+      "vendor_name": "Water Environment Federation",
       "official_url": null,
       "selection_method_description": "SUBSCRIPTION ETC PER PPB",
       "process_states": [
+        "award",
         "registered"
       ],
-      "additional_description_1": "Department of Environmental Protection · WATER ENVIRONMENT FEDERATION · $46,002.7",
-      "notice_evidence": [],
+      "additional_description_1": "Environmental Protection · Water Environment Federation · $46,002.7",
+      "notice_evidence": [
+        {
+          "request_id": "20261116007",
+          "type_of_notice_description": "Award",
+          "short_title": "BWT WEF Membership 7030523X",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2026-11-20",
+          "href": "/notices/20261116007"
+        }
+      ],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
+        "city_record",
         "checkbook_contracts"
       ]
     },
@@ -77251,30 +78169,45 @@
       "procurement_id": "procurement:contract:CT182620278803545",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT182620278803545",
       "procurement_stages": [
+        "award",
         "registered"
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT182620278803545:J PIZZIRUSSO LANDSCAPING CORP:prime-vendor:2026-11-12"
+        "checkbook_contracts:contract:registered:CT182620278803545:J PIZZIRUSSO LANDSCAPING CORP:prime-vendor:2026-11-12",
+        "city_record:20261113005"
       ],
+      "request_id": "20261113005",
       "start_date": "2026-11-09",
       "end_date": "2028-05-10",
       "agency_id": null,
-      "agency_name": "Department of Environmental Protection",
+      "agency_name": "Environmental Protection",
       "short_title": "CB-QE25: Catch Basins Modernization the borough of Queens",
       "pin": "82626B0038001",
       "contract_id": "CT182620278803545",
       "contract_amount": 6538862.5,
-      "vendor_name": "J PIZZIRUSSO LANDSCAPING CORP",
+      "vendor_name": "J. Pizzirusso Landscaping Corp",
       "official_url": null,
       "selection_method_description": "COMPETITIVE SEALED BIDDING",
       "process_states": [
+        "award",
         "registered"
       ],
-      "additional_description_1": "Department of Environmental Protection · J PIZZIRUSSO LANDSCAPING CORP · $6,538,862.5",
-      "notice_evidence": [],
+      "additional_description_1": "Environmental Protection · J. Pizzirusso Landscaping Corp · $6,538,862.5",
+      "notice_evidence": [
+        {
+          "request_id": "20261113005",
+          "type_of_notice_description": "Award",
+          "short_title": "CB-QE25: Catch Basins Modernization the borough of Queens",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2026-11-19",
+          "href": "/notices/20261113005"
+        }
+      ],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
+        "city_record",
         "checkbook_contracts"
       ]
     },
@@ -77313,30 +78246,45 @@
       "procurement_id": "procurement:contract:CT182620278803696",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT182620278803696",
       "procurement_stages": [
+        "award",
         "registered"
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT182620278803696:PORTLAND WILLIAMS LLC:prime-vendor:2026-11-04"
+        "checkbook_contracts:contract:registered:CT182620278803696:PORTLAND WILLIAMS LLC:prime-vendor:2026-11-04",
+        "city_record:20261105011"
       ],
+      "request_id": "20261105011",
       "start_date": "2026-09-21",
       "end_date": "2027-06-30",
       "agency_id": null,
-      "agency_name": "Department of Environmental Protection",
+      "agency_name": "Environmental Protection",
       "short_title": "BWT Dynavac Vacuum & Jetting System 7XC00301",
       "pin": "82627W0006001",
       "contract_id": "CT182620278803696",
       "contract_amount": 317985,
-      "vendor_name": "PORTLAND WILLIAMS LLC",
+      "vendor_name": "Portland Williams LLC",
       "official_url": null,
       "selection_method_description": "M/WBE SMALL PURCHASE",
       "process_states": [
+        "award",
         "registered"
       ],
-      "additional_description_1": "Department of Environmental Protection · PORTLAND WILLIAMS LLC · $317,985",
-      "notice_evidence": [],
+      "additional_description_1": "Environmental Protection · Portland Williams LLC · $317,985",
+      "notice_evidence": [
+        {
+          "request_id": "20261105011",
+          "type_of_notice_description": "Award",
+          "short_title": "BWT Dynavac Vacuum & Jetting System 7XC00301",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2026-11-12",
+          "href": "/notices/20261105011"
+        }
+      ],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
+        "city_record",
         "checkbook_contracts"
       ],
       "method_family": "mwbe_small_purchase"
@@ -77345,30 +78293,45 @@
       "procurement_id": "procurement:contract:CT182620278803700",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT182620278803700",
       "procurement_stages": [
+        "award",
         "registered"
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT182620278803700:PORTLAND WILLIAMS LLC:prime-vendor:2026-11-05"
+        "checkbook_contracts:contract:registered:CT182620278803700:PORTLAND WILLIAMS LLC:prime-vendor:2026-11-05",
+        "city_record:20261105017"
       ],
+      "request_id": "20261105017",
       "start_date": "2026-11-09",
       "end_date": "2027-06-30",
       "agency_id": null,
-      "agency_name": "Department of Environmental Protection",
+      "agency_name": "Environmental Protection",
       "short_title": "BWT Wet Cell Batteries 7030479X",
       "pin": "82627W0017001",
       "contract_id": "CT182620278803700",
       "contract_amount": 38310,
-      "vendor_name": "PORTLAND WILLIAMS LLC",
+      "vendor_name": "Portland Williams LLC",
       "official_url": null,
       "selection_method_description": "M/WBE SMALL PURCHASE",
       "process_states": [
+        "award",
         "registered"
       ],
-      "additional_description_1": "Department of Environmental Protection · PORTLAND WILLIAMS LLC · $38,310",
-      "notice_evidence": [],
+      "additional_description_1": "Environmental Protection · Portland Williams LLC · $38,310",
+      "notice_evidence": [
+        {
+          "request_id": "20261105017",
+          "type_of_notice_description": "Award",
+          "short_title": "BWT Wet Cell Batteries 7030479X",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2026-11-13",
+          "href": "/notices/20261105017"
+        }
+      ],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
+        "city_record",
         "checkbook_contracts"
       ],
       "method_family": "mwbe_small_purchase"
@@ -77377,30 +78340,45 @@
       "procurement_id": "procurement:contract:CT182620278803741",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT182620278803741",
       "procurement_stages": [
+        "award",
         "registered"
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT182620278803741:FINESSE CREATIONS INC:prime-vendor:2026-11-09"
+        "checkbook_contracts:contract:registered:CT182620278803741:FINESSE CREATIONS INC:prime-vendor:2026-11-09",
+        "city_record:20261110018"
       ],
+      "request_id": "20261110018",
       "start_date": "2026-11-23",
       "end_date": "2027-11-23",
       "agency_id": null,
-      "agency_name": "Department of Environmental Protection",
+      "agency_name": "Environmental Protection",
       "short_title": "BWS Ion Chromatography Systems 7XC00101",
       "pin": "82627W0020001",
       "contract_id": "CT182620278803741",
       "contract_amount": 237426.06,
-      "vendor_name": "FINESSE CREATIONS INC",
+      "vendor_name": "Finesse Creations Inc",
       "official_url": null,
       "selection_method_description": "M/WBE SMALL PURCHASE",
       "process_states": [
+        "award",
         "registered"
       ],
-      "additional_description_1": "Department of Environmental Protection · FINESSE CREATIONS INC · $237,426.06",
-      "notice_evidence": [],
+      "additional_description_1": "Environmental Protection · Finesse Creations Inc · $237,426.06",
+      "notice_evidence": [
+        {
+          "request_id": "20261110018",
+          "type_of_notice_description": "Award",
+          "short_title": "BWS Ion Chromatography Systems 7XC00101",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2026-11-17",
+          "href": "/notices/20261110018"
+        }
+      ],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
+        "city_record",
         "checkbook_contracts"
       ],
       "method_family": "mwbe_small_purchase"
@@ -80347,14 +81325,14 @@
       "pin": "82723W0063001",
       "contract_id": "CT182720248801776",
       "contract_amount": 200000,
-      "vendor_name": "FAZAQ INC",
+      "vendor_name": "Fazaq Inc",
       "official_url": null,
       "selection_method_description": "MWBE Non Competitive Small Purchase",
       "process_states": [
         "award",
         "registered"
       ],
-      "additional_description_1": "Sanitation · FAZAQ INC · $200,000",
+      "additional_description_1": "Sanitation · Fazaq Inc · $200,000",
       "notice_evidence": [
         {
           "request_id": "20230726129",
@@ -88600,30 +89578,45 @@
       "procurement_id": "procurement:contract:CT182720278803689",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT182720278803689",
       "procurement_stages": [
+        "award",
         "registered"
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT182720278803689:WINGGLEE LLC:prime-vendor:2026-11-04"
+        "checkbook_contracts:contract:registered:CT182720278803689:WINGGLEE LLC:prime-vendor:2026-11-04",
+        "city_record:20261104029"
       ],
+      "request_id": "20261104029",
       "start_date": "2026-11-02",
       "end_date": "2031-11-01",
       "agency_id": null,
-      "agency_name": "Department of Sanitation",
+      "agency_name": "Sanitation",
       "short_title": "OIL/WATER SEPARATOR REPLACEMENT PARTS",
       "pin": "82727W0013001",
       "contract_id": "CT182720278803689",
       "contract_amount": 400000,
-      "vendor_name": "WINGGLEE LLC",
+      "vendor_name": "Wingglee LLC",
       "official_url": null,
       "selection_method_description": "M/WBE SMALL PURCHASE",
       "process_states": [
+        "award",
         "registered"
       ],
-      "additional_description_1": "Department of Sanitation · WINGGLEE LLC · $400,000",
-      "notice_evidence": [],
+      "additional_description_1": "Sanitation · Wingglee LLC · $400,000",
+      "notice_evidence": [
+        {
+          "request_id": "20261104029",
+          "type_of_notice_description": "Award",
+          "short_title": "OIL/WATER SEPARATOR REPLACEMENT PARTS",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2026-11-12",
+          "href": "/notices/20261104029"
+        }
+      ],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
+        "city_record",
         "checkbook_contracts"
       ],
       "method_family": "mwbe_small_purchase"
@@ -88632,30 +89625,45 @@
       "procurement_id": "procurement:contract:CT182720278803714",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT182720278803714",
       "procurement_stages": [
+        "award",
         "registered"
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT182720278803714:LAURUS SYSTEMS INC:prime-vendor:2026-11-06"
+        "checkbook_contracts:contract:registered:CT182720278803714:LAURUS SYSTEMS INC:prime-vendor:2026-11-06",
+        "city_record:20261106021"
       ],
+      "request_id": "20261106021",
       "start_date": "2026-11-23",
       "end_date": "2031-11-22",
       "agency_id": null,
-      "agency_name": "Department of Sanitation",
-      "short_title": "Handheld Radionuclide Identification Devices",
+      "agency_name": "Sanitation",
+      "short_title": "82727Y0465-Handheld Radionuclide Identification Devices (RIDs)",
       "pin": "82727W0014001",
       "contract_id": "CT182720278803714",
       "contract_amount": 500000,
-      "vendor_name": "LAURUS SYSTEMS INC",
+      "vendor_name": "Laurus Systems Inc",
       "official_url": null,
       "selection_method_description": "M/WBE SMALL PURCHASE",
       "process_states": [
+        "award",
         "registered"
       ],
-      "additional_description_1": "Department of Sanitation · LAURUS SYSTEMS INC · $500,000",
-      "notice_evidence": [],
+      "additional_description_1": "Sanitation · Laurus Systems Inc · $500,000",
+      "notice_evidence": [
+        {
+          "request_id": "20261106021",
+          "type_of_notice_description": "Award",
+          "short_title": "82727Y0465-Handheld Radionuclide Identification Devices (RIDs)",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2026-11-16",
+          "href": "/notices/20261106021"
+        }
+      ],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
+        "city_record",
         "checkbook_contracts"
       ],
       "method_family": "mwbe_small_purchase"
@@ -95423,30 +96431,45 @@
       "procurement_id": "procurement:contract:CT183620278801188",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT183620278801188",
       "procurement_stages": [
+        "award",
         "registered"
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT183620278801188:AXON ENTERPRISE INC:prime-vendor:2026-11-05"
+        "checkbook_contracts:contract:registered:CT183620278801188:AXON ENTERPRISE INC:prime-vendor:2026-11-05",
+        "city_record:20261106009"
       ],
+      "request_id": "20261106009",
       "start_date": "2026-09-01",
       "end_date": "2031-08-31",
       "agency_id": null,
-      "agency_name": "Department of Finance",
+      "agency_name": "Finance",
       "short_title": "Axon Body Cameras, Software & Maintenance Services",
       "pin": "83626S0004001",
       "contract_id": "CT183620278801188",
       "contract_amount": 2532326.3,
-      "vendor_name": "AXON ENTERPRISE INC",
+      "vendor_name": "Axon Enterprise Inc",
       "official_url": null,
       "selection_method_description": "SOLE SOURCE",
       "process_states": [
+        "award",
         "registered"
       ],
-      "additional_description_1": "Department of Finance · AXON ENTERPRISE INC · $2,532,326.3",
-      "notice_evidence": [],
+      "additional_description_1": "Finance · Axon Enterprise Inc · $2,532,326.3",
+      "notice_evidence": [
+        {
+          "request_id": "20261106009",
+          "type_of_notice_description": "Award",
+          "short_title": "Axon Body Cameras, Software & Maintenance Services",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2026-11-13",
+          "href": "/notices/20261106009"
+        }
+      ],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
+        "city_record",
         "checkbook_contracts"
       ]
     },
@@ -107253,14 +108276,14 @@
       "pin": "84124W0063001",
       "contract_id": "CT184120248808858",
       "contract_amount": 24990,
-      "vendor_name": "FAZAQ INC",
+      "vendor_name": "Fazaq Inc",
       "official_url": null,
       "selection_method_description": "MWBE Non Competitive Small Purchase",
       "process_states": [
         "award",
         "registered"
       ],
-      "additional_description_1": "Transportation · FAZAQ INC · $24,990",
+      "additional_description_1": "Transportation · Fazaq Inc · $24,990",
       "notice_evidence": [
         {
           "request_id": "20240606122",
@@ -107628,14 +108651,14 @@
       "pin": "84124W0109001",
       "contract_id": "CT184120248809373",
       "contract_amount": 575000,
-      "vendor_name": "FAZAQ INC",
+      "vendor_name": "Fazaq Inc",
       "official_url": null,
       "selection_method_description": "MWBE Non Competitive Small Purchase",
       "process_states": [
         "award",
         "registered"
       ],
-      "additional_description_1": "Transportation · FAZAQ INC · $575,000",
+      "additional_description_1": "Transportation · Fazaq Inc · $575,000",
       "notice_evidence": [
         {
           "request_id": "20240615114",
@@ -110468,14 +111491,14 @@
       "pin": "84125W0014001",
       "contract_id": "CT184120258804567",
       "contract_amount": 500000,
-      "vendor_name": "FAZAQ INC",
+      "vendor_name": "Fazaq Inc",
       "official_url": null,
       "selection_method_description": "MWBE Non Competitive Small Purchase",
       "process_states": [
         "award",
         "registered"
       ],
-      "additional_description_1": "Transportation · FAZAQ INC · $500,000",
+      "additional_description_1": "Transportation · Fazaq Inc · $500,000",
       "notice_evidence": [
         {
           "request_id": "20241204033",
@@ -121338,30 +122361,45 @@
       "procurement_id": "procurement:contract:CT184120278803364",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT184120278803364",
       "procurement_stages": [
+        "award",
         "registered"
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT184120278803364:NAVILLUS TILE INC:prime-vendor:2026-11-09"
+        "checkbook_contracts:contract:registered:CT184120278803364:NAVILLUS TILE INC:prime-vendor:2026-11-09",
+        "city_record:20261110010"
       ],
+      "request_id": "20261110010",
       "start_date": "2026-11-02",
       "end_date": "2028-05-15",
       "agency_id": null,
-      "agency_name": "Department of Transportation",
-      "short_title": "Vehicle Access Ramps",
+      "agency_name": "Transportation",
+      "short_title": "Vehicle Access Ramps and Nose Racks, SI",
       "pin": "84125B0009001",
       "contract_id": "CT184120278803364",
       "contract_amount": 13443000,
-      "vendor_name": "NAVILLUS TILE INC",
+      "vendor_name": "Navillus Tile Inc",
       "official_url": null,
       "selection_method_description": "COMPETITIVE SEALED BIDDING",
       "process_states": [
+        "award",
         "registered"
       ],
-      "additional_description_1": "Department of Transportation · NAVILLUS TILE INC · $13,443,000",
-      "notice_evidence": [],
+      "additional_description_1": "Transportation · Navillus Tile Inc · $13,443,000",
+      "notice_evidence": [
+        {
+          "request_id": "20261110010",
+          "type_of_notice_description": "Award",
+          "short_title": "Vehicle Access Ramps and Nose Racks, SI",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2026-11-17",
+          "href": "/notices/20261110010"
+        }
+      ],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
+        "city_record",
         "checkbook_contracts"
       ]
     },
@@ -121369,30 +122407,45 @@
       "procurement_id": "procurement:contract:CT184120278803379",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT184120278803379",
       "procurement_stages": [
+        "award",
         "registered"
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT184120278803379:DALE CARNEGIE & ASSOCIATES INC DALE CARNEGIE TRAINING:prime-vendor:2026-11-13"
+        "checkbook_contracts:contract:registered:CT184120278803379:DALE CARNEGIE & ASSOCIATES INC DALE CARNEGIE TRAINING:prime-vendor:2026-11-13",
+        "city_record:20261116006"
       ],
+      "request_id": "20261116006",
       "start_date": "2026-04-01",
       "end_date": "2027-03-31",
       "agency_id": null,
-      "agency_name": "Department of Transportation",
-      "short_title": "Maintain continuity of service",
+      "agency_name": "Transportation",
+      "short_title": "Public Sector Leadership Development Training",
       "pin": "84122U0004001R002",
       "contract_id": "CT184120278803379",
       "contract_amount": 97500,
-      "vendor_name": "DALE CARNEGIE & ASSOCIATES INC DALE CARNEGIE TRAINING",
+      "vendor_name": "Dale Carnegie & Associates Inc. Dale Carnegie Training",
       "official_url": null,
       "selection_method_description": "RENEWAL OF CONTRACT",
       "process_states": [
+        "award",
         "registered"
       ],
-      "additional_description_1": "Department of Transportation · DALE CARNEGIE & ASSOCIATES INC DALE CARNEGIE TRAINING · $97,500",
-      "notice_evidence": [],
+      "additional_description_1": "Transportation · Dale Carnegie & Associates Inc. Dale Carnegie Training · $97,500",
+      "notice_evidence": [
+        {
+          "request_id": "20261116006",
+          "type_of_notice_description": "Award",
+          "short_title": "Public Sector Leadership Development Training",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2026-11-20",
+          "href": "/notices/20261116006"
+        }
+      ],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
+        "city_record",
         "checkbook_contracts"
       ]
     },
@@ -121431,30 +122484,45 @@
       "procurement_id": "procurement:contract:CT184120278803604",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT184120278803604",
       "procurement_stages": [
+        "award",
         "registered"
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT184120278803604:RANGAM CONSULTANTS INC:prime-vendor:2026-10-29"
+        "checkbook_contracts:contract:registered:CT184120278803604:RANGAM CONSULTANTS INC:prime-vendor:2026-10-29",
+        "city_record:20261102012"
       ],
+      "request_id": "20261102012",
       "start_date": "2026-11-02",
       "end_date": "2028-11-01",
       "agency_id": null,
-      "agency_name": "Department of Transportation",
+      "agency_name": "Transportation",
       "short_title": "Analyst for Parking Permits",
       "pin": "84127W0006001",
       "contract_id": "CT184120278803604",
       "contract_amount": 383460,
-      "vendor_name": "RANGAM CONSULTANTS INC",
+      "vendor_name": "Rangam Consultants Inc",
       "official_url": null,
       "selection_method_description": "M/WBE SMALL PURCHASE",
       "process_states": [
+        "award",
         "registered"
       ],
-      "additional_description_1": "Department of Transportation · RANGAM CONSULTANTS INC · $383,460",
-      "notice_evidence": [],
+      "additional_description_1": "Transportation · Rangam Consultants Inc · $383,460",
+      "notice_evidence": [
+        {
+          "request_id": "20261102012",
+          "type_of_notice_description": "Award",
+          "short_title": "Analyst for Parking Permits",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2026-11-09",
+          "href": "/notices/20261102012"
+        }
+      ],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
+        "city_record",
         "checkbook_contracts"
       ],
       "method_family": "mwbe_small_purchase"
@@ -121463,16 +122531,19 @@
       "procurement_id": "procurement:contract:CT184120278803671",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT184120278803671",
       "procurement_stages": [
+        "award",
         "registered"
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT184120278803671:DEPENDABLE OFFICE SUPPLIES, INC.:prime-vendor:2026-11-04"
+        "checkbook_contracts:contract:registered:CT184120278803671:DEPENDABLE OFFICE SUPPLIES, INC.:prime-vendor:2026-11-04",
+        "city_record:20261106016"
       ],
+      "request_id": "20261106016",
       "start_date": "2026-11-09",
       "end_date": "2029-11-08",
       "agency_id": null,
-      "agency_name": "Department of Transportation",
+      "agency_name": "Transportation",
       "short_title": "Maintenance, Repairs, & Supplies for Sign Mfg. Equipment",
       "pin": "84127W0013001",
       "contract_id": "CT184120278803671",
@@ -121481,12 +122552,24 @@
       "official_url": null,
       "selection_method_description": "M/WBE SMALL PURCHASE",
       "process_states": [
+        "award",
         "registered"
       ],
-      "additional_description_1": "Department of Transportation · Dependable Office Supplies, Inc. · $500,000",
-      "notice_evidence": [],
+      "additional_description_1": "Transportation · Dependable Office Supplies, Inc. · $500,000",
+      "notice_evidence": [
+        {
+          "request_id": "20261106016",
+          "type_of_notice_description": "Award",
+          "short_title": "Maintenance, Repairs, & Supplies for Sign Mfg. Equipment",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2026-11-13",
+          "href": "/notices/20261106016"
+        }
+      ],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
+        "city_record",
         "checkbook_contracts"
       ],
       "method_family": "mwbe_small_purchase"
@@ -121495,30 +122578,45 @@
       "procurement_id": "procurement:contract:CT184120278803733",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT184120278803733",
       "procurement_stages": [
+        "award",
         "registered"
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT184120278803733:COMPULINK TECHNOLOGIES INC:prime-vendor:2026-11-09"
+        "checkbook_contracts:contract:registered:CT184120278803733:COMPULINK TECHNOLOGIES INC:prime-vendor:2026-11-09",
+        "city_record:20261112021"
       ],
+      "request_id": "20261112021",
       "start_date": "2026-11-09",
       "end_date": "2027-06-30",
       "agency_id": null,
-      "agency_name": "Department of Transportation",
+      "agency_name": "Transportation",
       "short_title": "Laptops",
       "pin": "84127W0026001",
       "contract_id": "CT184120278803733",
       "contract_amount": 81577.58,
-      "vendor_name": "COMPULINK TECHNOLOGIES INC",
+      "vendor_name": "Compulink Technologies Inc",
       "official_url": null,
       "selection_method_description": "M/WBE SMALL PURCHASE",
       "process_states": [
+        "award",
         "registered"
       ],
-      "additional_description_1": "Department of Transportation · COMPULINK TECHNOLOGIES INC · $81,577.58",
-      "notice_evidence": [],
+      "additional_description_1": "Transportation · Compulink Technologies Inc · $81,577.58",
+      "notice_evidence": [
+        {
+          "request_id": "20261112021",
+          "type_of_notice_description": "Award",
+          "short_title": "Laptops",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2026-11-19",
+          "href": "/notices/20261112021"
+        }
+      ],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
+        "city_record",
         "checkbook_contracts"
       ],
       "method_family": "mwbe_small_purchase"
@@ -152121,14 +153219,14 @@
       "pin": "84626B0013001",
       "contract_id": "CT184620268806602",
       "contract_amount": 3384000,
-      "vendor_name": "WILLIAM A GROSS CONSTRUCTION ASSOCIATES INC.",
+      "vendor_name": "William A Gross Construction Associates Inc.",
       "official_url": null,
       "selection_method_description": "Competitive Sealed Bid",
       "process_states": [
         "award",
         "registered"
       ],
-      "additional_description_1": "Parks and Recreation · WILLIAM A GROSS CONSTRUCTION ASSOCIATES INC. · $3,384,000",
+      "additional_description_1": "Parks and Recreation · William A Gross Construction Associates Inc. · $3,384,000",
       "notice_evidence": [
         {
           "request_id": "20260506011",
@@ -156118,30 +157216,45 @@
       "procurement_id": "procurement:contract:CT184620268807267",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT184620268807267",
       "procurement_stages": [
+        "award",
         "registered"
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT184620268807267:SVAM INTERNATIONAL INC:prime-vendor:2026-04-29"
+        "checkbook_contracts:contract:registered:CT184620268807267:SVAM INTERNATIONAL INC:prime-vendor:2026-04-29",
+        "city_record:20261030011"
       ],
+      "request_id": "20261030011",
       "start_date": "2026-06-30",
       "end_date": "2027-03-30",
       "agency_id": null,
-      "agency_name": "Department of Parks and Recreation",
+      "agency_name": "Parks and Recreation",
       "short_title": "Cyber Security Audit",
       "pin": "84626W0024001",
       "contract_id": "CT184620268807267",
       "contract_amount": 265000,
-      "vendor_name": "SVAM INTERNATIONAL INC",
+      "vendor_name": "SVAM International Inc",
       "official_url": null,
       "selection_method_description": "M/WBE SMALL PURCHASE",
       "process_states": [
+        "award",
         "registered"
       ],
-      "additional_description_1": "Department of Parks and Recreation · SVAM INTERNATIONAL INC · $265,000",
-      "notice_evidence": [],
+      "additional_description_1": "Parks and Recreation · SVAM International Inc · $265,000",
+      "notice_evidence": [
+        {
+          "request_id": "20261030011",
+          "type_of_notice_description": "Award",
+          "short_title": "Cyber Security Audit",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2026-11-06",
+          "href": "/notices/20261030011"
+        }
+      ],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
+        "city_record",
         "checkbook_contracts"
       ],
       "method_family": "mwbe_small_purchase"
@@ -156920,14 +158033,14 @@
       "pin": "84624B0041001R001",
       "contract_id": "CT184620268807357",
       "contract_amount": 3355838.48,
-      "vendor_name": "WILLIAM A GROSS CONSTRUCTION ASSOCIATES INC.",
+      "vendor_name": "William A Gross Construction Associates Inc.",
       "official_url": null,
       "selection_method_description": "Renewal",
       "process_states": [
         "award",
         "registered"
       ],
-      "additional_description_1": "Parks and Recreation · WILLIAM A GROSS CONSTRUCTION ASSOCIATES INC. · $3,355,838.48",
+      "additional_description_1": "Parks and Recreation · William A Gross Construction Associates Inc. · $3,355,838.48",
       "notice_evidence": [
         {
           "request_id": "20260520005",
@@ -159129,14 +160242,14 @@
       "pin": "84623B0128001R001",
       "contract_id": "CT184620268807749",
       "contract_amount": 6021964.8,
-      "vendor_name": "WILLIAM A GROSS CONSTRUCTION ASSOCIATES INC.",
+      "vendor_name": "William A Gross Construction Associates Inc.",
       "official_url": null,
       "selection_method_description": "Renewal",
       "process_states": [
         "award",
         "registered"
       ],
-      "additional_description_1": "Parks and Recreation · WILLIAM A GROSS CONSTRUCTION ASSOCIATES INC. · $6,021,964.8",
+      "additional_description_1": "Parks and Recreation · William A Gross Construction Associates Inc. · $6,021,964.8",
       "notice_evidence": [
         {
           "request_id": "20260626010",
@@ -160856,17 +161969,20 @@
       "procurement_id": "procurement:contract:CT184620278801636",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT184620278801636",
       "procurement_stages": [
+        "award",
         "registered"
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT184620278801636:HI TECH CONTRACTORS CORP:prime-vendor:2026-07-16"
+        "checkbook_contracts:contract:registered:CT184620278801636:HI TECH CONTRACTORS CORP:prime-vendor:2026-07-16",
+        "city_record:20261029013"
       ],
+      "request_id": "20261029013",
       "start_date": "2026-07-15",
       "end_date": "2026-10-31",
       "agency_id": null,
-      "agency_name": "Department of Parks and Recreation",
-      "short_title": "Repair of St. Mary's Gym floor",
+      "agency_name": "Parks and Recreation",
+      "short_title": "Repair, Resurfacing and Replacement of Gym flooring at St. Mary s Recreation Center",
       "pin": "84627W0001001",
       "contract_id": "CT184620278801636",
       "contract_amount": 34500,
@@ -160874,12 +161990,24 @@
       "official_url": null,
       "selection_method_description": "M/WBE SMALL PURCHASE",
       "process_states": [
+        "award",
         "registered"
       ],
-      "additional_description_1": "Department of Parks and Recreation · Hi Tech Contractors Corp · $34,500",
-      "notice_evidence": [],
+      "additional_description_1": "Parks and Recreation · Hi Tech Contractors Corp · $34,500",
+      "notice_evidence": [
+        {
+          "request_id": "20261029013",
+          "type_of_notice_description": "Award",
+          "short_title": "Repair, Resurfacing and Replacement of Gym flooring at St. Mary s Recreation Center",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2026-11-05",
+          "href": "/notices/20261029013"
+        }
+      ],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
+        "city_record",
         "checkbook_contracts"
       ],
       "method_family": "mwbe_small_purchase"
@@ -167845,30 +168973,45 @@
       "procurement_id": "procurement:contract:CT184620278803322",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT184620278803322",
       "procurement_stages": [
+        "award",
         "registered"
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT184620278803322:WILLIAM A GROSS CONSTRUCTION ASSOCIATES INC.:prime-vendor:2026-10-30"
+        "checkbook_contracts:contract:registered:CT184620278803322:WILLIAM A GROSS CONSTRUCTION ASSOCIATES INC.:prime-vendor:2026-10-30",
+        "city_record:20261102008"
       ],
+      "request_id": "20261102008",
       "start_date": "2026-11-16",
       "end_date": "2027-11-15",
       "agency_id": null,
-      "agency_name": "Department of Parks and Recreation",
-      "short_title": "Q086-223M Flushing Flds Baseball Fld 15 Soccer Fld 16 Recon",
+      "agency_name": "Parks and Recreation",
+      "short_title": "Q086-223M Flushing Baseball Field 15 and Soccer Field 16 Reconstruction, Queens",
       "pin": "84626B0079001",
       "contract_id": "CT184620278803322",
       "contract_amount": 4000000,
-      "vendor_name": "WILLIAM A GROSS CONSTRUCTION ASSOCIATES INC.",
+      "vendor_name": "William A Gross Construction Associates Inc.",
       "official_url": null,
       "selection_method_description": "COMPETITIVE SEALED BIDDING",
       "process_states": [
+        "award",
         "registered"
       ],
-      "additional_description_1": "Department of Parks and Recreation · WILLIAM A GROSS CONSTRUCTION ASSOCIATES INC. · $4,000,000",
-      "notice_evidence": [],
+      "additional_description_1": "Parks and Recreation · William A Gross Construction Associates Inc. · $4,000,000",
+      "notice_evidence": [
+        {
+          "request_id": "20261102008",
+          "type_of_notice_description": "Award",
+          "short_title": "Q086-223M Flushing Baseball Field 15 and Soccer Field 16 Reconstruction, Queens",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2026-11-09",
+          "href": "/notices/20261102008"
+        }
+      ],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
+        "city_record",
         "checkbook_contracts"
       ]
     },
@@ -168580,30 +169723,45 @@
       "procurement_id": "procurement:contract:CT184620278803533",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT184620278803533",
       "procurement_stages": [
+        "award",
         "registered"
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT184620278803533:NYC IT INC:prime-vendor:2026-11-12"
+        "checkbook_contracts:contract:registered:CT184620278803533:NYC IT INC:prime-vendor:2026-11-12",
+        "city_record:20261113010"
       ],
+      "request_id": "20261113010",
       "start_date": "2026-11-12",
       "end_date": "2027-02-05",
       "agency_id": null,
-      "agency_name": "Department of Parks and Recreation",
+      "agency_name": "Parks and Recreation",
       "short_title": "CGRTB-Outpost Model 50 Display Boards",
       "pin": "84627W0009001",
       "contract_id": "CT184620278803533",
       "contract_amount": 23980,
-      "vendor_name": "NYC IT INC",
+      "vendor_name": "NYC IT Inc",
       "official_url": null,
       "selection_method_description": "M/WBE SMALL PURCHASE",
       "process_states": [
+        "award",
         "registered"
       ],
-      "additional_description_1": "Department of Parks and Recreation · NYC IT INC · $23,980",
-      "notice_evidence": [],
+      "additional_description_1": "Parks and Recreation · NYC IT Inc · $23,980",
+      "notice_evidence": [
+        {
+          "request_id": "20261113010",
+          "type_of_notice_description": "Award",
+          "short_title": "CGRTB-Outpost Model 50 Display Boards",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2026-11-19",
+          "href": "/notices/20261113010"
+        }
+      ],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
+        "city_record",
         "checkbook_contracts"
       ],
       "method_family": "mwbe_small_purchase"
@@ -170169,6 +171327,38 @@
         "registered"
       ],
       "additional_description_1": "Department of Parks and Recreation · Edge Electronics Inc · $5,236.84",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "method_family": "ordinary_micropurchase"
+    },
+    {
+      "procurement_id": "procurement:contract:CT184620278803903",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT184620278803903",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT184620278803903:OUR TEMENOS LLC:prime-vendor:2026-11-28"
+      ],
+      "start_date": "2026-11-19",
+      "end_date": "2027-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Parks and Recreation",
+      "short_title": "BKOPS-Flowering bulbs Brooklyn",
+      "pin": "84627C0306001",
+      "contract_id": "CT184620278803903",
+      "contract_amount": 1134,
+      "vendor_name": "Our Temenos LLC",
+      "official_url": null,
+      "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Parks and Recreation · Our Temenos LLC · $1,134",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -184758,14 +185948,14 @@
       "pin": "85025B0023001",
       "contract_id": "CT185020268802996",
       "contract_amount": 69966669.96,
-      "vendor_name": "DIFAZIO IND LLC",
+      "vendor_name": "DiFazio Industries LLC",
       "official_url": null,
       "selection_method_description": "Competitive Sealed Bid",
       "process_states": [
         "award",
         "registered"
       ],
-      "additional_description_1": "Design and Construction · DIFAZIO IND LLC · $69,966,669.96",
+      "additional_description_1": "Design and Construction · DiFazio Industries LLC · $69,966,669.96",
       "notice_evidence": [
         {
           "request_id": "20251126004",
@@ -184813,38 +186003,6 @@
       "source_systems": [
         "checkbook_contracts"
       ]
-    },
-    {
-      "procurement_id": "procurement:contract:CT185020268803311",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT185020268803311",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT185020268803311:JOADEM CORPORATION:prime-vendor:2025-11-20"
-      ],
-      "start_date": "2025-11-29",
-      "end_date": "2027-11-28",
-      "agency_id": null,
-      "agency_name": "Department of Design and Construction",
-      "short_title": "CO278EXT2, SI Services for BK Court Facade Rehab",
-      "pin": "85026W0004001",
-      "contract_id": "CT185020268803311",
-      "contract_amount": 454293,
-      "vendor_name": "Joadem Corporation",
-      "official_url": null,
-      "selection_method_description": "M/WBE SMALL PURCHASE",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Design and Construction · Joadem Corporation · $454,293",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
     },
     {
       "procurement_id": "procurement:contract:CT185020268803625",
@@ -185325,14 +186483,14 @@
       "pin": "85025B0033001",
       "contract_id": "CT185020268804090",
       "contract_amount": 3723596.54,
-      "vendor_name": "DIFAZIO IND LLC",
+      "vendor_name": "DiFazio Industries LLC",
       "official_url": null,
       "selection_method_description": "Competitive Sealed Bid",
       "process_states": [
         "award",
         "registered"
       ],
-      "additional_description_1": "Design and Construction · DIFAZIO IND LLC · $3,723,596.54",
+      "additional_description_1": "Design and Construction · DiFazio Industries LLC · $3,723,596.54",
       "notice_evidence": [
         {
           "request_id": "20260121006",
@@ -189302,6 +190460,37 @@
       ]
     },
     {
+      "procurement_id": "procurement:contract:CT185020278802295",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT185020278802295",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT185020278802295:COMMONPOINT NY INC:prime-vendor:2026-09-15"
+      ],
+      "start_date": "2026-11-30",
+      "end_date": "2031-11-28",
+      "agency_id": null,
+      "agency_name": "Department of Design and Construction",
+      "short_title": "PWQNSAMDD - Purchase of T building initial outfitting equip.",
+      "pin": "85027L0006001",
+      "contract_id": "CT185020278802295",
+      "contract_amount": 227945,
+      "vendor_name": "COMMONPOINT NY INC",
+      "official_url": null,
+      "selection_method_description": "BORO NEEDS/DISCRETIONARY FUND",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Design and Construction · COMMONPOINT NY INC · $227,945",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
+    },
+    {
       "procurement_id": "procurement:contract:CT185020278802882",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT185020278802882",
       "procurement_stages": [
@@ -189336,30 +190525,45 @@
       "procurement_id": "procurement:contract:CT185020278803006",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT185020278803006",
       "procurement_stages": [
+        "award",
         "registered"
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT185020278803006:AARCO ENVIRONMENTAL SERVICES CORP:prime-vendor:2026-10-28"
+        "checkbook_contracts:contract:registered:CT185020278803006:AARCO ENVIRONMENTAL SERVICES CORP:prime-vendor:2026-10-28",
+        "city_record:20261029008"
       ],
+      "request_id": "20261029008",
       "start_date": "2026-11-16",
       "end_date": "2029-11-14",
       "agency_id": null,
-      "agency_name": "Department of Design and Construction",
-      "short_title": "Taking Deep Geotechnical and Environmental Land and Marine B",
+      "agency_name": "Design and Construction",
+      "short_title": "Deep Geotechnical and Environmental Land and Marine Borings to Support DOT and DEP Capital Projects, Citywide",
       "pin": "85026B0066001",
       "contract_id": "CT185020278803006",
       "contract_amount": 4944200,
-      "vendor_name": "AARCO ENVIRONMENTAL SERVICES CORP",
+      "vendor_name": "AARCO Environmental Services Corp",
       "official_url": null,
       "selection_method_description": "COMPETITIVE SEALED BIDDING",
       "process_states": [
+        "award",
         "registered"
       ],
-      "additional_description_1": "Department of Design and Construction · AARCO ENVIRONMENTAL SERVICES CORP · $4,944,200",
-      "notice_evidence": [],
+      "additional_description_1": "Design and Construction · AARCO Environmental Services Corp · $4,944,200",
+      "notice_evidence": [
+        {
+          "request_id": "20261029008",
+          "type_of_notice_description": "Award",
+          "short_title": "Deep Geotechnical and Environmental Land and Marine Borings to Support DOT and DEP Capital Projects, Citywide",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2026-11-05",
+          "href": "/notices/20261029008"
+        }
+      ],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
+        "city_record",
         "checkbook_contracts"
       ]
     },
@@ -189367,30 +190571,45 @@
       "procurement_id": "procurement:contract:CT185020278803008",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT185020278803008",
       "procurement_stages": [
+        "award",
         "registered"
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT185020278803008:AARCO ENVIRONMENTAL SERVICES CORP:prime-vendor:2026-11-04"
+        "checkbook_contracts:contract:registered:CT185020278803008:AARCO ENVIRONMENTAL SERVICES CORP:prime-vendor:2026-11-04",
+        "city_record:20261105006"
       ],
+      "request_id": "20261105006",
       "start_date": "2026-11-16",
       "end_date": "2029-11-14",
       "agency_id": null,
-      "agency_name": "Department of Design and Construction",
-      "short_title": "Taking Land and Marine Borings for DEP Projects, Citywide",
+      "agency_name": "Design and Construction",
+      "short_title": "Land and Marine Borings for DEP Projects, Citywide",
       "pin": "85026B0068001",
       "contract_id": "CT185020278803008",
       "contract_amount": 3000000,
-      "vendor_name": "AARCO ENVIRONMENTAL SERVICES CORP",
+      "vendor_name": "AARCO Environmental Services Corp",
       "official_url": null,
       "selection_method_description": "COMPETITIVE SEALED BIDDING",
       "process_states": [
+        "award",
         "registered"
       ],
-      "additional_description_1": "Department of Design and Construction · AARCO ENVIRONMENTAL SERVICES CORP · $3,000,000",
-      "notice_evidence": [],
+      "additional_description_1": "Design and Construction · AARCO Environmental Services Corp · $3,000,000",
+      "notice_evidence": [
+        {
+          "request_id": "20261105006",
+          "type_of_notice_description": "Award",
+          "short_title": "Land and Marine Borings for DEP Projects, Citywide",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2026-11-12",
+          "href": "/notices/20261105006"
+        }
+      ],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
+        "city_record",
         "checkbook_contracts"
       ]
     },
@@ -189429,30 +190648,45 @@
       "procurement_id": "procurement:contract:CT185020278803243",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT185020278803243",
       "procurement_stages": [
+        "award",
         "registered"
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT185020278803243:P&T II CONTRACTING CORP:prime-vendor:2026-11-10"
+        "checkbook_contracts:contract:registered:CT185020278803243:P&T II CONTRACTING CORP:prime-vendor:2026-11-10",
+        "city_record:20261112008"
       ],
+      "request_id": "20261112008",
       "start_date": "2026-11-01",
       "end_date": "2028-10-30",
       "agency_id": null,
-      "agency_name": "Department of Design and Construction",
+      "agency_name": "Design and Construction",
       "short_title": "NON-STANDARD PEDESTRIAN RAMP",
       "pin": "85026B0061001",
       "contract_id": "CT185020278803243",
       "contract_amount": 26893319.69,
-      "vendor_name": "P&T II CONTRACTING CORP",
+      "vendor_name": "P&T II Contracting Corp",
       "official_url": null,
       "selection_method_description": "COMPETITIVE SEALED BIDDING",
       "process_states": [
+        "award",
         "registered"
       ],
-      "additional_description_1": "Department of Design and Construction · P&T II CONTRACTING CORP · $26,893,319.69",
-      "notice_evidence": [],
+      "additional_description_1": "Design and Construction · P&T II Contracting Corp · $26,893,319.69",
+      "notice_evidence": [
+        {
+          "request_id": "20261112008",
+          "type_of_notice_description": "Award",
+          "short_title": "NON-STANDARD PEDESTRIAN RAMP",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2026-11-18",
+          "href": "/notices/20261112008"
+        }
+      ],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
+        "city_record",
         "checkbook_contracts"
       ]
     },
@@ -196317,14 +197551,14 @@
       "pin": "85624W0011001",
       "contract_id": "CT185620248802822",
       "contract_amount": 35000,
-      "vendor_name": "FAZAQ INC",
+      "vendor_name": "Fazaq Inc",
       "official_url": null,
       "selection_method_description": "MWBE Non Competitive Small Purchase",
       "process_states": [
         "award",
         "registered"
       ],
-      "additional_description_1": "Citywide Administrative Services · FAZAQ INC · $35,000",
+      "additional_description_1": "Citywide Administrative Services · Fazaq Inc · $35,000",
       "notice_evidence": [
         {
           "request_id": "20230905109",
@@ -201356,14 +202590,14 @@
       "pin": "85625W0010001",
       "contract_id": "CT185620258803341",
       "contract_amount": 35000,
-      "vendor_name": "FAZAQ INC",
+      "vendor_name": "Fazaq Inc",
       "official_url": null,
       "selection_method_description": "MWBE Non Competitive Small Purchase",
       "process_states": [
         "award",
         "registered"
       ],
-      "additional_description_1": "Citywide Administrative Services · FAZAQ INC · $35,000",
+      "additional_description_1": "Citywide Administrative Services · Fazaq Inc · $35,000",
       "notice_evidence": [
         {
           "request_id": "20241029021",
@@ -202566,14 +203800,14 @@
       "pin": "85625W0037001",
       "contract_id": "CT185620258806424",
       "contract_amount": 95000,
-      "vendor_name": "YOUR HEALTHY REALITY LLC",
+      "vendor_name": "Your Healthy Reality LLC",
       "official_url": null,
       "selection_method_description": "MWBE Non Competitive Small Purchase",
       "process_states": [
         "award",
         "registered"
       ],
-      "additional_description_1": "Citywide Administrative Services · YOUR HEALTHY REALITY LLC · $95,000",
+      "additional_description_1": "Citywide Administrative Services · Your Healthy Reality LLC · $95,000",
       "notice_evidence": [
         {
           "request_id": "20250312027",
@@ -205224,14 +206458,14 @@
       "pin": "85626W0007001",
       "contract_id": "CT185620268802340",
       "contract_amount": 1039565,
-      "vendor_name": "KEMLOT GLOBAL ASSOCIATES INC",
+      "vendor_name": "Kemlot Global Associates Inc",
       "official_url": null,
       "selection_method_description": "MWBE Non Competitive Small Purchase",
       "process_states": [
         "award",
         "registered"
       ],
-      "additional_description_1": "Citywide Administrative Services · KEMLOT GLOBAL ASSOCIATES INC · $1,039,565",
+      "additional_description_1": "Citywide Administrative Services · Kemlot Global Associates Inc · $1,039,565",
       "notice_evidence": [
         {
           "request_id": "20260105019",
@@ -211091,30 +212325,45 @@
       "procurement_id": "procurement:contract:CT185620278803034",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT185620278803034",
       "procurement_stages": [
+        "award",
         "registered"
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT185620278803034:SARDER INC:prime-vendor:2026-11-05"
+        "checkbook_contracts:contract:registered:CT185620278803034:SARDER INC:prime-vendor:2026-11-05",
+        "city_record:20261106007"
       ],
+      "request_id": "20261106007",
       "start_date": "2026-07-01",
       "end_date": "2027-06-30",
       "agency_id": null,
-      "agency_name": "Department of Citywide Administrative Services",
-      "short_title": "FY26 1-02(f) Purchase for Sarder Learning DBA NetCom Renewal",
+      "agency_name": "Citywide Administrative Services",
+      "short_title": "FY26 1-02(f) Sarder Learning DBA NetCom",
       "pin": "85625U0024001R001",
       "contract_id": "CT185620278803034",
       "contract_amount": 250000,
-      "vendor_name": "SARDER INC",
+      "vendor_name": "Sarder Inc",
       "official_url": null,
       "selection_method_description": "RENEWAL OF CONTRACT",
       "process_states": [
+        "award",
         "registered"
       ],
-      "additional_description_1": "Department of Citywide Administrative Services · SARDER INC · $250,000",
-      "notice_evidence": [],
+      "additional_description_1": "Citywide Administrative Services · Sarder Inc · $250,000",
+      "notice_evidence": [
+        {
+          "request_id": "20261106007",
+          "type_of_notice_description": "Award",
+          "short_title": "FY26 1-02(f) Sarder Learning DBA NetCom",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2026-11-13",
+          "href": "/notices/20261106007"
+        }
+      ],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
+        "city_record",
         "checkbook_contracts"
       ]
     },
@@ -211154,17 +212403,20 @@
       "procurement_id": "procurement:contract:CT185620278803085",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT185620278803085",
       "procurement_stages": [
+        "award",
         "registered"
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT185620278803085:IMPACT CONSULTING LLC:prime-vendor:2026-11-05"
+        "checkbook_contracts:contract:registered:CT185620278803085:IMPACT CONSULTING LLC:prime-vendor:2026-11-05",
+        "city_record:20261106006"
       ],
+      "request_id": "20261106006",
       "start_date": "2026-07-01",
       "end_date": "2026-12-31",
       "agency_id": null,
-      "agency_name": "Department of Citywide Administrative Services",
-      "short_title": "102(f) Prof Dev Training Impact Consulting",
+      "agency_name": "Citywide Administrative Services",
+      "short_title": "102(f) Professional Development Off-the-Shelf Training",
       "pin": "85627U0017001",
       "contract_id": "CT185620278803085",
       "contract_amount": 99999,
@@ -211172,12 +212424,24 @@
       "official_url": null,
       "selection_method_description": "SUBSCRIPTION ETC PER PPB",
       "process_states": [
+        "award",
         "registered"
       ],
-      "additional_description_1": "Department of Citywide Administrative Services · Impact Consulting LLC · $99,999",
-      "notice_evidence": [],
+      "additional_description_1": "Citywide Administrative Services · Impact Consulting LLC · $99,999",
+      "notice_evidence": [
+        {
+          "request_id": "20261106006",
+          "type_of_notice_description": "Award",
+          "short_title": "102(f) Professional Development Off-the-Shelf Training",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2026-11-13",
+          "href": "/notices/20261106006"
+        }
+      ],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
+        "city_record",
         "checkbook_contracts"
       ]
     },
@@ -211377,30 +212641,45 @@
       "procurement_id": "procurement:contract:CT185620278803565",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT185620278803565",
       "procurement_stages": [
+        "award",
         "registered"
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT185620278803565:COMPULINK TECHNOLOGIES INC:prime-vendor:2026-10-28"
+        "checkbook_contracts:contract:registered:CT185620278803565:COMPULINK TECHNOLOGIES INC:prime-vendor:2026-10-28",
+        "city_record:20261029012"
       ],
+      "request_id": "20261029012",
       "start_date": "2026-10-21",
       "end_date": "2026-12-31",
       "agency_id": null,
-      "agency_name": "Department of Citywide Administrative Services",
-      "short_title": "Laptops and Laptop Cases for DEM/Fleet",
+      "agency_name": "Citywide Administrative Services",
+      "short_title": "Laptops and Laptop Cases for FY27 DEM/Fleet",
       "pin": "85627W0072001",
       "contract_id": "CT185620278803565",
       "contract_amount": 31066.3,
-      "vendor_name": "COMPULINK TECHNOLOGIES INC",
+      "vendor_name": "Compulink Technologies Inc",
       "official_url": null,
       "selection_method_description": "M/WBE SMALL PURCHASE",
       "process_states": [
+        "award",
         "registered"
       ],
-      "additional_description_1": "Department of Citywide Administrative Services · COMPULINK TECHNOLOGIES INC · $31,066.3",
-      "notice_evidence": [],
+      "additional_description_1": "Citywide Administrative Services · Compulink Technologies Inc · $31,066.3",
+      "notice_evidence": [
+        {
+          "request_id": "20261029012",
+          "type_of_notice_description": "Award",
+          "short_title": "Laptops and Laptop Cases for FY27 DEM/Fleet",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2026-11-05",
+          "href": "/notices/20261029012"
+        }
+      ],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
+        "city_record",
         "checkbook_contracts"
       ],
       "method_family": "mwbe_small_purchase"
@@ -211409,30 +212688,45 @@
       "procurement_id": "procurement:contract:CT185620278803567",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT185620278803567",
       "procurement_stages": [
+        "award",
         "registered"
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT185620278803567:BOUNDLESS AWARENESS LLC:prime-vendor:2026-11-12"
+        "checkbook_contracts:contract:registered:CT185620278803567:BOUNDLESS AWARENESS LLC:prime-vendor:2026-11-12",
+        "city_record:20261116025"
       ],
+      "request_id": "20261116025",
       "start_date": "2026-11-16",
       "end_date": "2027-06-30",
       "agency_id": null,
-      "agency_name": "Department of Citywide Administrative Services",
-      "short_title": "Instructed Interviewing and unconscious bias training",
+      "agency_name": "Citywide Administrative Services",
+      "short_title": "Instructed Interviewing and Unconscious Bias Training",
       "pin": "85627W0070001",
       "contract_id": "CT185620278803567",
       "contract_amount": 40000,
-      "vendor_name": "BOUNDLESS AWARENESS LLC",
+      "vendor_name": "Boundless Awareness, LLC",
       "official_url": null,
       "selection_method_description": "M/WBE SMALL PURCHASE",
       "process_states": [
+        "award",
         "registered"
       ],
-      "additional_description_1": "Department of Citywide Administrative Services · BOUNDLESS AWARENESS LLC · $40,000",
-      "notice_evidence": [],
+      "additional_description_1": "Citywide Administrative Services · Boundless Awareness, LLC · $40,000",
+      "notice_evidence": [
+        {
+          "request_id": "20261116025",
+          "type_of_notice_description": "Award",
+          "short_title": "Instructed Interviewing and Unconscious Bias Training",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2026-11-23",
+          "href": "/notices/20261116025"
+        }
+      ],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
+        "city_record",
         "checkbook_contracts"
       ],
       "method_family": "mwbe_small_purchase"
@@ -211473,30 +212767,45 @@
       "procurement_id": "procurement:contract:CT185620278803740",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT185620278803740",
       "procurement_stages": [
+        "award",
         "registered"
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT185620278803740:YOUR HEALTHY REALITY LLC:prime-vendor:2026-11-10"
+        "checkbook_contracts:contract:registered:CT185620278803740:YOUR HEALTHY REALITY LLC:prime-vendor:2026-11-10",
+        "city_record:20261112011"
       ],
+      "request_id": "20261112011",
       "start_date": "2026-11-16",
       "end_date": "2027-08-31",
       "agency_id": null,
-      "agency_name": "Department of Citywide Administrative Services",
-      "short_title": "Sexual Harassment Prevention TTT",
+      "agency_name": "Citywide Administrative Services",
+      "short_title": "Sexual Harassment Prevention Train-the-Trainer Program",
       "pin": "85627W0074001",
       "contract_id": "CT185620278803740",
       "contract_amount": 28000,
-      "vendor_name": "YOUR HEALTHY REALITY LLC",
+      "vendor_name": "Your Healthy Reality LLC",
       "official_url": null,
       "selection_method_description": "M/WBE SMALL PURCHASE",
       "process_states": [
+        "award",
         "registered"
       ],
-      "additional_description_1": "Department of Citywide Administrative Services · YOUR HEALTHY REALITY LLC · $28,000",
-      "notice_evidence": [],
+      "additional_description_1": "Citywide Administrative Services · Your Healthy Reality LLC · $28,000",
+      "notice_evidence": [
+        {
+          "request_id": "20261112011",
+          "type_of_notice_description": "Award",
+          "short_title": "Sexual Harassment Prevention Train-the-Trainer Program",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2026-11-18",
+          "href": "/notices/20261112011"
+        }
+      ],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
+        "city_record",
         "checkbook_contracts"
       ],
       "method_family": "mwbe_small_purchase"
@@ -211568,30 +212877,45 @@
       "procurement_id": "procurement:contract:CT185620278803890",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT185620278803890",
       "procurement_stages": [
+        "award",
         "registered"
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT185620278803890:EASTERN HORIZON CORP:prime-vendor:2026-11-19"
+        "checkbook_contracts:contract:registered:CT185620278803890:EASTERN HORIZON CORP:prime-vendor:2026-11-19",
+        "city_record:20261120012"
       ],
+      "request_id": "20261120012",
       "start_date": "2026-11-16",
       "end_date": "2027-06-30",
       "agency_id": null,
-      "agency_name": "Department of Citywide Administrative Services",
-      "short_title": "Elevator Hoist Ropes for 330 Jay Street Elevators",
+      "agency_name": "Citywide Administrative Services",
+      "short_title": "Elevator Hoist Ropes for 330 Jay Street Elevators, Brooklyn, NY",
       "pin": "85627W0076001",
       "contract_id": "CT185620278803890",
       "contract_amount": 58020,
-      "vendor_name": "EASTERN HORIZON CORP",
+      "vendor_name": "Eastern Horizon Corp",
       "official_url": null,
       "selection_method_description": "M/WBE SMALL PURCHASE",
       "process_states": [
+        "award",
         "registered"
       ],
-      "additional_description_1": "Department of Citywide Administrative Services · EASTERN HORIZON CORP · $58,020",
-      "notice_evidence": [],
+      "additional_description_1": "Citywide Administrative Services · Eastern Horizon Corp · $58,020",
+      "notice_evidence": [
+        {
+          "request_id": "20261120012",
+          "type_of_notice_description": "Award",
+          "short_title": "Elevator Hoist Ropes for 330 Jay Street Elevators, Brooklyn, NY",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2026-11-27",
+          "href": "/notices/20261120012"
+        }
+      ],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
+        "city_record",
         "checkbook_contracts"
       ],
       "method_family": "mwbe_small_purchase"
@@ -216584,30 +217908,45 @@
       "procurement_id": "procurement:contract:CT185720278801852",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT185720278801852",
       "procurement_stages": [
+        "award",
         "registered"
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT185720278801852:WILLIAM E MUNSON COMPANY INC:prime-vendor:2026-11-05"
+        "checkbook_contracts:contract:registered:CT185720278801852:WILLIAM E MUNSON COMPANY INC:prime-vendor:2026-11-05",
+        "city_record:20261106005"
       ],
+      "request_id": "20261106005",
       "start_date": "2026-09-22",
       "end_date": "2028-12-02",
       "agency_id": null,
-      "agency_name": "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE",
+      "agency_name": "Citywide Administrative Services",
       "short_title": "40-foot PackCat Landing Craft - PARKS - GSA",
       "pin": "84626G0001001",
       "contract_id": "CT185720278801852",
       "contract_amount": 934796.32,
-      "vendor_name": "WILLIAM E MUNSON COMPANY INC",
+      "vendor_name": "William E Munson Company Inc",
       "official_url": null,
       "selection_method_description": "INTERGOVERNMENTAL PROCUREMENT",
       "process_states": [
+        "award",
         "registered"
       ],
-      "additional_description_1": "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE · WILLIAM E MUNSON COMPANY INC · $934,796.32",
-      "notice_evidence": [],
+      "additional_description_1": "Citywide Administrative Services · William E Munson Company Inc · $934,796.32",
+      "notice_evidence": [
+        {
+          "request_id": "20261106005",
+          "type_of_notice_description": "Award",
+          "short_title": "40-foot PackCat Landing Craft - PARKS - GSA",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2026-11-13",
+          "href": "/notices/20261106005"
+        }
+      ],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
+        "city_record",
         "checkbook_contracts"
       ]
     },
@@ -216646,30 +217985,45 @@
       "procurement_id": "procurement:contract:CT185720278802541",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT185720278802541",
       "procurement_stages": [
+        "award",
         "registered"
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT185720278802541:EXECUTIVE INFORMATION SYSTEMS LLC:prime-vendor:2026-10-27"
+        "checkbook_contracts:contract:registered:CT185720278802541:EXECUTIVE INFORMATION SYSTEMS LLC:prime-vendor:2026-10-27",
+        "city_record:20261028010"
       ],
+      "request_id": "20261028010",
       "start_date": "2026-07-01",
       "end_date": "2028-06-30",
       "agency_id": null,
-      "agency_name": "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE",
-      "short_title": "SAS Analytic Software Licenses - Renewal",
+      "agency_name": "Citywide Administrative Services",
+      "short_title": "SAS Analytic Software Licenses",
       "pin": "81626G0002001",
       "contract_id": "CT185720278802541",
       "contract_amount": 368803.13,
-      "vendor_name": "EXECUTIVE INFORMATION SYSTEMS LLC",
+      "vendor_name": "Executive Information Systems LLC",
       "official_url": null,
       "selection_method_description": "INTERGOVERNMENTAL PROCUREMENT RENEWAL",
       "process_states": [
+        "award",
         "registered"
       ],
-      "additional_description_1": "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE · EXECUTIVE INFORMATION SYSTEMS LLC · $368,803.13",
-      "notice_evidence": [],
+      "additional_description_1": "Citywide Administrative Services · Executive Information Systems LLC · $368,803.13",
+      "notice_evidence": [
+        {
+          "request_id": "20261028010",
+          "type_of_notice_description": "Award",
+          "short_title": "SAS Analytic Software Licenses",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2026-11-04",
+          "href": "/notices/20261028010"
+        }
+      ],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
+        "city_record",
         "checkbook_contracts"
       ]
     },
@@ -233934,14 +235288,14 @@
       "pin": "85826W0060001",
       "contract_id": "CT185820268804175",
       "contract_amount": 379600,
-      "vendor_name": "RANGAM CONSULTANTS INC",
+      "vendor_name": "Rangam Consultants Inc",
       "official_url": null,
       "selection_method_description": "MWBE Non Competitive Small Purchase",
       "process_states": [
         "award",
         "registered"
       ],
-      "additional_description_1": "Information Technology and Telecommunications · RANGAM CONSULTANTS INC · $379,600",
+      "additional_description_1": "Information Technology and Telecommunications · Rangam Consultants Inc · $379,600",
       "notice_evidence": [
         {
           "request_id": "20260107026",
@@ -234122,14 +235476,14 @@
       "pin": "85826W0059001",
       "contract_id": "CT185820268804553",
       "contract_amount": 398320,
-      "vendor_name": "RANGAM CONSULTANTS INC",
+      "vendor_name": "Rangam Consultants Inc",
       "official_url": null,
       "selection_method_description": "MWBE Non Competitive Small Purchase",
       "process_states": [
         "award",
         "registered"
       ],
-      "additional_description_1": "Information Technology and Telecommunications · RANGAM CONSULTANTS INC · $398,320",
+      "additional_description_1": "Information Technology and Telecommunications · Rangam Consultants Inc · $398,320",
       "notice_evidence": [
         {
           "request_id": "20260107025",
@@ -234169,14 +235523,14 @@
       "pin": "85826W0061001",
       "contract_id": "CT185820268804688",
       "contract_amount": 398340.8,
-      "vendor_name": "RANGAM CONSULTANTS INC",
+      "vendor_name": "Rangam Consultants Inc",
       "official_url": null,
       "selection_method_description": "MWBE Non Competitive Small Purchase",
       "process_states": [
         "award",
         "registered"
       ],
-      "additional_description_1": "Information Technology and Telecommunications · RANGAM CONSULTANTS INC · $398,340.8",
+      "additional_description_1": "Information Technology and Telecommunications · Rangam Consultants Inc · $398,340.8",
       "notice_evidence": [
         {
           "request_id": "20260115029",
@@ -235510,14 +236864,14 @@
       "pin": "85826W0091001",
       "contract_id": "CT185820268806437",
       "contract_amount": 320379.5,
-      "vendor_name": "RANGAM CONSULTANTS INC",
+      "vendor_name": "Rangam Consultants Inc",
       "official_url": null,
       "selection_method_description": "MWBE Non Competitive Small Purchase",
       "process_states": [
         "award",
         "registered"
       ],
-      "additional_description_1": "Information Technology and Telecommunications · RANGAM CONSULTANTS INC · $320,379.5",
+      "additional_description_1": "Information Technology and Telecommunications · Rangam Consultants Inc · $320,379.5",
       "notice_evidence": [
         {
           "request_id": "20260326030",
@@ -238344,30 +239698,45 @@
       "procurement_id": "procurement:contract:CT185820278803391",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT185820278803391",
       "procurement_stages": [
+        "award",
         "registered"
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT185820278803391:VIDEO TECHNOLOGIES GROUP LLC:prime-vendor:2026-11-16"
+        "checkbook_contracts:contract:registered:CT185820278803391:VIDEO TECHNOLOGIES GROUP LLC:prime-vendor:2026-11-16",
+        "city_record:20261117006"
       ],
+      "request_id": "20261117006",
       "start_date": "2026-11-10",
       "end_date": "2031-11-10",
       "agency_id": null,
-      "agency_name": "Department of Information Technology and Telecommunications",
+      "agency_name": "Information Technology and Telecommunications",
       "short_title": "Facilis Shared Storage System Implementation",
       "pin": "85827S0001001",
       "contract_id": "CT185820278803391",
       "contract_amount": 478615,
-      "vendor_name": "VIDEO TECHNOLOGIES GROUP LLC",
+      "vendor_name": "Video Technologies Group LLC",
       "official_url": null,
       "selection_method_description": "SOLE SOURCE",
       "process_states": [
+        "award",
         "registered"
       ],
-      "additional_description_1": "Department of Information Technology and Telecommunications · VIDEO TECHNOLOGIES GROUP LLC · $478,615",
-      "notice_evidence": [],
+      "additional_description_1": "Information Technology and Telecommunications · Video Technologies Group LLC · $478,615",
+      "notice_evidence": [
+        {
+          "request_id": "20261117006",
+          "type_of_notice_description": "Award",
+          "short_title": "Facilis Shared Storage System Implementation",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2026-11-23",
+          "href": "/notices/20261117006"
+        }
+      ],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
+        "city_record",
         "checkbook_contracts"
       ]
     },
@@ -242816,6 +244185,37 @@
         "registered"
       ],
       "additional_description_1": "Mayoralty · MALONE CREATIVE GROUP LLC · $40,000",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
+    },
+    {
+      "procurement_id": "procurement:contract:CTA100220278803589",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACTA100220278803589",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CTA100220278803589:ARCADIS OF NEW YORK INC:prime-vendor:2026-11-12"
+      ],
+      "start_date": "2026-11-30",
+      "end_date": "2028-02-28",
+      "agency_id": null,
+      "agency_name": "Mayoralty",
+      "short_title": "To identify potential capital investments of the Cogen Plant",
+      "pin": "00226Z0012001",
+      "contract_id": "CTA100220278803589",
+      "contract_amount": 555343.85,
+      "vendor_name": "ARCADIS OF NEW YORK INC",
+      "official_url": null,
+      "selection_method_description": "MULTIPLE AWARDS",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Mayoralty · ARCADIS OF NEW YORK INC · $555,343.85",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -252442,6 +253842,37 @@
       ]
     },
     {
+      "procurement_id": "procurement:contract:CTA181620278803838",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACTA181620278803838",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CTA181620278803838:VENUS MEDIA LLC:prime-vendor:2026-11-27"
+      ],
+      "start_date": "2026-11-02",
+      "end_date": "2027-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Health and Mental Hygiene",
+      "short_title": "Media placements for NYC0140 Health Insurance",
+      "pin": "81627Z0008001",
+      "contract_id": "CTA181620278803838",
+      "contract_amount": 635000,
+      "vendor_name": "VENUS MEDIA LLC",
+      "official_url": null,
+      "selection_method_description": "MULTIPLE AWARDS",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Health and Mental Hygiene · VENUS MEDIA LLC · $635,000",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
+    },
+    {
       "procurement_id": "procurement:contract:CTA181620278803865",
       "canonical_href": "/procurements/procurement%3Acontract%3ACTA181620278803865",
       "procurement_stages": [
@@ -253775,6 +255206,68 @@
       ]
     },
     {
+      "procurement_id": "procurement:contract:CTA183620278802067",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACTA183620278802067",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CTA183620278802067:ARON SECURITY INC:prime-vendor:2026-08-28"
+      ],
+      "start_date": "2026-11-30",
+      "end_date": "2031-11-29",
+      "agency_id": null,
+      "agency_name": "Department of Finance",
+      "short_title": "Security Guard Services for Brooklyn & Staten Island",
+      "pin": "83627Z0002001",
+      "contract_id": "CTA183620278802067",
+      "contract_amount": 4029788,
+      "vendor_name": "ARON SECURITY INC",
+      "official_url": null,
+      "selection_method_description": "MULTIPLE AWARDS",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Finance · ARON SECURITY INC · $4,029,788",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
+    },
+    {
+      "procurement_id": "procurement:contract:CTA183620278802068",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACTA183620278802068",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CTA183620278802068:INTER-CON SECURITY SYSTEMS INCORPORATED:prime-vendor:2026-08-14"
+      ],
+      "start_date": "2026-11-30",
+      "end_date": "2031-11-29",
+      "agency_id": null,
+      "agency_name": "Department of Finance",
+      "short_title": "Security Guard Services for Bronx",
+      "pin": "83627Z0003001",
+      "contract_id": "CTA183620278802068",
+      "contract_amount": 6037719,
+      "vendor_name": "INTER-CON SECURITY SYSTEMS INCORPORATED",
+      "official_url": null,
+      "selection_method_description": "MULTIPLE AWARDS",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Finance · INTER-CON SECURITY SYSTEMS INCORPORATED · $6,037,719",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
+    },
+    {
       "procurement_id": "procurement:contract:CTA183620278802312",
       "canonical_href": "/procurements/procurement%3Acontract%3ACTA183620278802312",
       "procurement_stages": [
@@ -253799,6 +255292,37 @@
         "registered"
       ],
       "additional_description_1": "Department of Finance · MALONE CREATIVE GROUP LLC · $50,000",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
+    },
+    {
+      "procurement_id": "procurement:contract:CTA183620278802826",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACTA183620278802826",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CTA183620278802826:UNIVERSAL PROTECTION SERVICE LLC:prime-vendor:2026-09-23"
+      ],
+      "start_date": "2026-11-30",
+      "end_date": "2031-11-29",
+      "agency_id": null,
+      "agency_name": "Department of Finance",
+      "short_title": "Security Guard Services for Manhattan & Queens",
+      "pin": "83627Z0001001",
+      "contract_id": "CTA183620278802826",
+      "contract_amount": 13177017,
+      "vendor_name": "UNIVERSAL PROTECTION SERVICE LLC",
+      "official_url": null,
+      "selection_method_description": "MULTIPLE AWARDS",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Finance · UNIVERSAL PROTECTION SERVICE LLC · $13,177,017",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -299224,30 +300748,45 @@
       "procurement_id": "procurement:contract:MA185720278802648",
       "canonical_href": "/procurements/procurement%3Acontract%3AMA185720278802648",
       "procurement_stages": [
+        "award",
         "registered"
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:MA185720278802648:BEST AT PEST EXTERMINATING CORP:prime-vendor:2026-11-17"
+        "checkbook_contracts:contract:registered:MA185720278802648:BEST AT PEST EXTERMINATING CORP:prime-vendor:2026-11-17",
+        "city_record:20261118022"
       ],
+      "request_id": "20261118022",
       "start_date": "2026-11-01",
       "end_date": "2029-10-31",
       "agency_id": null,
-      "agency_name": "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE",
-      "short_title": "Contract between DCAS and Best at Pest Exterminating Corp fo",
+      "agency_name": "Citywide Administrative Services",
+      "short_title": "GOODS AND SERVICES REQUIRED FOR INTEGRATED PEST MANAGEMENT AND RELATED SERVICES, CITYWIDE RE-AD",
       "pin": "85726B0061001",
       "contract_id": "MA185720278802648",
       "contract_amount": 17083000,
-      "vendor_name": "BEST AT PEST EXTERMINATING CORP",
+      "vendor_name": "Best at Pest Exterminating Corp",
       "official_url": null,
       "selection_method_description": "COMPETITIVE SEALED BIDDING",
       "process_states": [
+        "award",
         "registered"
       ],
-      "additional_description_1": "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE · BEST AT PEST EXTERMINATING CORP · $17,083,000",
-      "notice_evidence": [],
+      "additional_description_1": "Citywide Administrative Services · Best at Pest Exterminating Corp · $17,083,000",
+      "notice_evidence": [
+        {
+          "request_id": "20261118022",
+          "type_of_notice_description": "Award",
+          "short_title": "GOODS AND SERVICES REQUIRED FOR INTEGRATED PEST MANAGEMENT AND RELATED SERVICES, CITYWIDE RE-AD",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2026-11-27",
+          "href": "/notices/20261118022"
+        }
+      ],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
+        "city_record",
         "checkbook_contracts"
       ]
     },
@@ -308992,6 +310531,37 @@
       ]
     },
     {
+      "procurement_id": "procurement:contract:MMA180620276200451",
+      "canonical_href": "/procurements/procurement%3Acontract%3AMMA180620276200451",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:MMA180620276200451:NEW YORK CITY HOUSING AUTHORITY:prime-vendor:2026-11-27"
+      ],
+      "start_date": "2026-08-20",
+      "end_date": "2031-08-19",
+      "agency_id": null,
+      "agency_name": "Housing Preservation and Development",
+      "short_title": "Landscape Architecture Svcs @Various Development in Citywide",
+      "pin": null,
+      "contract_id": "MMA180620276200451",
+      "contract_amount": 3666666.66,
+      "vendor_name": "NEW YORK CITY HOUSING AUTHORITY",
+      "official_url": null,
+      "selection_method_description": "REQUEST FOR PROPOSAL (RFP)",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Housing Preservation and Development · NEW YORK CITY HOUSING AUTHORITY · $3,666,666.66",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
+    },
+    {
       "procurement_id": "procurement:contract:MMA181920266201007",
       "canonical_href": "/procurements/procurement%3Acontract%3AMMA181920266201007",
       "procurement_stages": [
@@ -312236,14 +313806,14 @@
       "pin": "84623S0008001",
       "contract_id": "MMA184620248803695",
       "contract_amount": 45000000,
-      "vendor_name": "FRIENDS OF THE HIGH LINE INC",
+      "vendor_name": "Friends of the High Line Inc.",
       "official_url": null,
       "selection_method_description": "Sole Source",
       "process_states": [
         "award",
         "registered"
       ],
-      "additional_description_1": "Parks and Recreation · FRIENDS OF THE HIGH LINE INC · $45,000,000",
+      "additional_description_1": "Parks and Recreation · Friends of the High Line Inc. · $45,000,000",
       "notice_evidence": [
         {
           "request_id": "20231116103",
@@ -325472,30 +327042,45 @@
       "procurement_id": "procurement:contract:MMA185020278803525",
       "canonical_href": "/procurements/procurement%3Acontract%3AMMA185020278803525",
       "procurement_stages": [
+        "award",
         "registered"
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:MMA185020278803525:TRUSTEES OF COLUMBIA UNIVERSITY IN THE CITY OF NEW YORK:prime-vendor:2026-11-04"
+        "checkbook_contracts:contract:registered:MMA185020278803525:TRUSTEES OF COLUMBIA UNIVERSITY IN THE CITY OF NEW YORK:prime-vendor:2026-11-04",
+        "city_record:20261105005"
       ],
+      "request_id": "20261105005",
       "start_date": "2026-11-26",
       "end_date": "2031-11-24",
       "agency_id": null,
-      "agency_name": "Department of Design and Construction",
-      "short_title": "DDCTOWNGN, Renewal of Academic Consortium Contract for Town",
+      "agency_name": "Design and Construction",
+      "short_title": "DDCTOWNGN, Town and Gown, Citywide",
       "pin": "85017I8003KXLR001",
       "contract_id": "MMA185020278803525",
       "contract_amount": 100000,
-      "vendor_name": "TRUSTEES OF COLUMBIA UNIVERSITY IN THE CITY OF NEW YORK",
+      "vendor_name": "Trustees of Columbia University in The City of New York",
       "official_url": null,
       "selection_method_description": "RENEWAL OF CONTRACT",
       "process_states": [
+        "award",
         "registered"
       ],
-      "additional_description_1": "Department of Design and Construction · TRUSTEES OF COLUMBIA UNIVERSITY IN THE CITY OF NEW YORK · $100,000",
-      "notice_evidence": [],
+      "additional_description_1": "Design and Construction · Trustees of Columbia University in The City of New York · $100,000",
+      "notice_evidence": [
+        {
+          "request_id": "20261105005",
+          "type_of_notice_description": "Award",
+          "short_title": "DDCTOWNGN, Town and Gown, Citywide",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2026-11-12",
+          "href": "/notices/20261105005"
+        }
+      ],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
+        "city_record",
         "checkbook_contracts"
       ]
     },
@@ -329970,14 +331555,14 @@
       "pin": "82724P0001006",
       "contract_id": null,
       "contract_amount": 1,
-      "vendor_name": "WASTE CONNECTIONS OF NEW YORK INC",
+      "vendor_name": "Waste Connections of New York Inc",
       "official_url": null,
       "selection_method_description": "Competitive Sealed Proposal",
       "process_states": [
         "award",
         "pending_registration"
       ],
-      "additional_description_1": "Sanitation · WASTE CONNECTIONS OF NEW YORK INC · $1",
+      "additional_description_1": "Sanitation · Waste Connections of New York Inc · $1",
       "notice_evidence": [
         {
           "request_id": "20240126133",

@@ -1,8 +1,8 @@
 {
   "schema": "cityscroll.nycha_awarded_contracts_snapshot.v1",
   "schema_version": 1,
-  "as_of": "2026-11-29",
-  "generated_at": "2026-11-29T02:23:42.052Z",
+  "as_of": "2026-11-30",
+  "generated_at": "2026-11-30T19:16:31.407Z",
   "source": {
     "id": "nycha_awarded_contracts",
     "name": "NYCHA Awarded Contracts",
@@ -16,8 +16,8 @@
   },
   "feed": {
     "state": "live",
-    "fetched_at": "2026-11-29T02:23:42.052Z",
-    "checked_at": "2026-11-29T02:23:42.052Z",
+    "fetched_at": "2026-11-30T19:16:31.407Z",
+    "checked_at": "2026-11-30T19:16:31.407Z",
     "fallback_reason": null,
     "fallback_text": null,
     "shape_problems": [],
@@ -25,7 +25,7 @@
       {
         "year": 2023,
         "url": "https://my.nycha.info/PublicSite/Transparency/GetAwardedContracts?ContractYear=2023",
-        "fetched_at": "2026-11-29T02:23:42.052Z",
+        "fetched_at": "2026-11-30T19:16:31.407Z",
         "bytes": 513982,
         "sha256": "6e5d84d33c6ef70a041e8215376f30f9ae3bb3956bbd930af948b348b2bfc37e",
         "row_count": 657
@@ -33,7 +33,7 @@
       {
         "year": 2024,
         "url": "https://my.nycha.info/PublicSite/Transparency/GetAwardedContracts?ContractYear=2024",
-        "fetched_at": "2026-11-29T02:23:42.052Z",
+        "fetched_at": "2026-11-30T19:16:31.407Z",
         "bytes": 319852,
         "sha256": "e02802c531d340f70a7b8841efe76dc8655f3182da358f84acaab95ae9ef524e",
         "row_count": 400
@@ -41,23 +41,23 @@
       {
         "year": 2025,
         "url": "https://my.nycha.info/PublicSite/Transparency/GetAwardedContracts?ContractYear=2025",
-        "fetched_at": "2026-11-29T02:23:42.052Z",
+        "fetched_at": "2026-11-30T19:16:31.407Z",
         "bytes": 274555,
-        "sha256": "9c13048d039d15a9533f2422e37083aa173d1e8851a8d77d18f714949ed278ce",
+        "sha256": "47340f60b06f6a1a29ef9a6c945423f2b9b57a21fcf06b3fcadfda9b24266ca8",
         "row_count": 353
       },
       {
         "year": 2026,
         "url": "https://my.nycha.info/PublicSite/Transparency/GetAwardedContracts?ContractYear=2026",
-        "fetched_at": "2026-11-29T02:23:42.052Z",
-        "bytes": 232407,
-        "sha256": "b52b2303cc1171c92958eff14bc38e46533c1fde5f1db72c1c3e5849e1955f45",
+        "fetched_at": "2026-11-30T19:16:31.407Z",
+        "bytes": 232410,
+        "sha256": "bda5dfd202dfaf31ac3094ed0e93b2e9ed6a3cd2416b468c0c64a6a9c3bb14de",
         "row_count": 300
       },
       {
         "year": 2027,
         "url": "https://my.nycha.info/PublicSite/Transparency/GetAwardedContracts?ContractYear=2027",
-        "fetched_at": "2026-11-29T02:23:42.052Z",
+        "fetched_at": "2026-11-30T19:16:31.407Z",
         "bytes": 888,
         "sha256": "3b38eba728cd2fd719fb6d26c54a39fad25990275705955f570e5c6ba5fe5025",
         "row_count": 1

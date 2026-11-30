@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.community_board_graph_census.v1",
   "version": 1,
-  "observed_on": "2026-11-28",
+  "observed_on": "2026-11-30",
   "policy": {
     "source_registry": "site/data/non_council_outcome_sources/source_registry.json",
     "source_inventory": "site/data/non_council_outcome_sources/board_source_inventory.json",
@@ -2327,8 +2327,8 @@
           "publisher_kind": "board_owned_official",
           "fetch_mode": "machine-fetchable",
           "inventory_status": "verified",
-          "collection_state": "checked-empty",
-          "collection_state_reason": "no_explicit_records",
+          "collection_state": "unavailable",
+          "collection_state_reason": "http_error",
           "current_record_count": 0
         },
         "minutes": {
@@ -2338,8 +2338,8 @@
           "publisher_kind": "board_owned_official",
           "fetch_mode": "machine-fetchable",
           "inventory_status": "verified",
-          "collection_state": "indexed",
-          "collection_state_reason": null,
+          "collection_state": "unavailable",
+          "collection_state_reason": "http_error",
           "current_record_count": 83
         }
       },
@@ -2452,7 +2452,7 @@
           "inventory_status": "verified",
           "collection_state": "indexed",
           "collection_state_reason": null,
-          "current_record_count": 712
+          "current_record_count": 714
         }
       },
       "dimensions": {
@@ -2501,13 +2501,13 @@
         "minutes": {
           "status": "already modeled",
           "basis": "indexed_minutes_documents",
-          "evidence_count": 712,
+          "evidence_count": 714,
           "note": null
         },
         "agendas": {
           "status": "already present in source but discarded",
           "basis": "indexed_document_url_or_identifier_agenda_signal",
-          "evidence_count": 706,
+          "evidence_count": 708,
           "note": "Agenda-looking publisher documents are retained as source records, not as typed agenda objects."
         },
         "recommendations_resolutions": {

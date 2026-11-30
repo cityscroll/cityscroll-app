@@ -1,4 +1,6 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":9,"first_ordinal":14835,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":9,"first_ordinal":14833,"entries":[
+{"s":"BARBADOS DIASPORA COLLABORATIVE USA - BDC USA -","n":[["BARBADOS DIASPORA COLLABORATIVE USA - BDC USA - INC",1]],"x":{"irs":{"r":1,"i":["461694268"],"z":["10607"]}}},
+{"s":"BARBADOS NURSES ASSOCIATION OF AMERICA","n":[["BARBADOS NURSES ASSOCIATION OF AMERICA INC",1]],"x":{"irs":{"r":1,"i":["136616424"],"z":["11203"]}}},
 {"s":"BARBADOS SUPPORT GROUP","n":[["BARBADOS SUPPORT GROUP INC",1]],"x":{"irs":{"r":1,"i":["873033049"],"z":["11236"]}}},
 {"s":"BARBARA A JANOWITZ","n":[["BARBARA A JANOWITZ",1]],"x":{"dbe":{"r":1,"i":["BARBARA A JANOWITZ"]}}},
 {"s":"BARBARA A SHORNICK","n":[["Barbara A Shornick",1]],"x":{"sbs":{"r":1,"i":["374735"],"z":["10522"],"p":["WBE"]}}},
@@ -704,7 +706,7 @@
 {"s":"BDG III OWNERS","n":[["BDG III OWNERS LLC",1]],"x":{"dbe":{"r":1,"i":["BDG III OWNERS LLC"]}}},
 {"s":"BDH FOUNDATION","n":[["BDH FOUNDATION",1]],"x":{"irs":{"r":1,"i":["260479488"],"z":["10901"]}}},
 {"s":"BDK RESTORATION","n":[["BDK Restoration, Inc",1]],"x":{"sca":{"r":1,"i":["BDK RESTORATION, INC"],"z":["11704"]}}},
-{"s":"BDO","n":[["BDO USA LLP",6],["BDO LLP",1]],"x":{"ocp":{"r":2,"a":1331000,"l":"2025-02-12","i":["20250204005","20220106112"]},"cbr":{"r":2,"a":2550000,"l":"2026-11-19","i":["CT126020278802871","CT126020258804850"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":1275000,"l":"2025-02-03","i":["CT1-260-20258804850"]},"cbv":{"r":1,"l":"2026-11-19","i":["CT126020278802871"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["BDO USA LLP"]}}},
+{"s":"BDO","n":[["BDO USA LLP",7],["BDO LLP",1]],"x":{"ocp":{"r":3,"a":2606000,"l":"2026-11-27","i":["20261120010","20250204005","20220106112"]},"cbr":{"r":2,"a":2550000,"l":"2026-11-19","i":["CT126020278802871","CT126020258804850"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":1275000,"l":"2025-02-03","i":["CT1-260-20258804850"]},"cbv":{"r":1,"l":"2026-11-19","i":["CT126020278802871"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["BDO USA LLP"]}}},
 {"s":"BDP INDUSTRIES","n":[["BDP Industries, Inc.",1]],"x":{"dol":{"r":1,"i":["25-65PI7-CR"],"z":["12834"]}}},
 {"s":"BDW ROOFING","n":[["BDW ROOFING LLC",1]],"x":{"dol":{"r":1,"i":["25-6HOXF-CR"],"z":["10549"]}}},
 {"s":"BE A BLESSING","n":[["BE A BLESSING",1]],"x":{"irs":{"r":1,"i":["822740675"],"z":["10552"]}}},
@@ -1065,7 +1067,7 @@
 {"s":"BEDFORD STUYVESANT GATEWAY DISTRICT MANAGEMENT ASSOCIATION","n":[["BEDFORD STUYVESANT GATEWAY DISTRICT MANAGEMENT ASSOCIATION  INC.",1],["BEDFORD STUYVESANT GATEWAY DISTRICT MANAGEMENT ASSOCIATION INC",1]],"x":{"dbe":{"r":1,"i":["BEDFORD STUYVESANT GATEWAY DISTRICT MANAGEMENT ASSOCIATION  INC."]},"irs":{"r":1,"i":["270295829"],"z":["11216"]}}},
 {"s":"BEDFORD STUYVESANT GATEWAY DISTRICT MANAGEMENTASSOCIATION IN","n":[["BEDFORD STUYVESANT GATEWAY DISTRICT MANAGEMENTASSOCIATION IN",2]],"x":{"cbr":{"r":2,"a":292500,"l":"2026-01-21","i":["CT182720268804149","CT180120258804826"],"m":["Non-M/WBE"]}}},
 {"s":"BEDFORD STUYVESANT NEW BEGINNINGS CHARTER SCHOOL","n":[["BEDFORD STUYVESANT NEW BEGINNINGS CHARTER SCHOOL",3]],"x":{"ocp":{"r":1,"a":813573,"l":"2023-07-10","i":["20230705122"]},"cbr":{"r":1,"a":709578,"l":"2025-07-03","i":["CT126020268800624"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["BEDFORD STUYVESANT NEW BEGINNINGS CHARTER SCHOOL"]}}},
-{"s":"BEDFORD STUYVESANT NEW BEGINNINGS CHARTER SCHOOLS","n":[["BEDFORD STUYVESANT NEW BEGINNINGS CHARTER SCHOOLS",3]],"x":{"cbr":{"r":1,"a":3159000,"l":"2026-11-16","i":["CT126020278803548"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-11-16","i":["CT126020278803548"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["934557912"],"z":["11206"]}}},
+{"s":"BEDFORD STUYVESANT NEW BEGINNINGS CHARTER SCHOOLS","n":[["BEDFORD STUYVESANT NEW BEGINNINGS CHARTER SCHOOLS",3],["Bedford Stuyvesant New Beginnings Charter Schools",1]],"x":{"ocp":{"r":1,"a":3159000,"l":"2026-11-23","i":["20261117008"]},"cbr":{"r":1,"a":3159000,"l":"2026-11-16","i":["CT126020278803548"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-11-16","i":["CT126020278803548"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["934557912"],"z":["11206"]}}},
 {"s":"BEDFORD STUYVESANT REAL ESTATE BOARD","n":[["BEDFORD STUYVESANT REAL ESTATE BOARD INC",1]],"x":{"irs":{"r":1,"i":["112547516"],"z":["11216"]}}},
 {"s":"BEDFORD STUYVESANT RESTORATION","n":[["BEDFORD STUYVESANT RESTORATION CORP",28],["Bedford Stuyvesant Restoration Corporation",10],["BEDFORD STUYVESANT RESTORATION CORPORATION",2],["Bedford Stuyvesant Restoration Corp.",2],["Bedford Stuyvesant Restoration Corp..",1]],"x":{"ocp":{"r":26,"a":24054046.57,"l":"2025-03-21","c":26,"i":["20250317013","20240620120","20231025102","20231017102","20231012106"]},"cbr":{"r":6,"a":2084406.33,"l":"2026-09-04","c":6,"i":["CT178120271402116","CT126020268804185","CT178120261401622","CT180120258805927","CT106920258804422"],"m":["Individuals and Others","Non-M/WBE"]},"ppt":{"r":8,"a":7516536.87,"l":"2024-06-18","c":8,"i":["CT1-069-20258800297","CT1-866-20248803325","CT1-866-20248803229","CT1-806-20248801445","CT1-069-20238804745"]},"cbv":{"r":1,"l":"2026-09-04","i":["CT178120271402116"],"m":["Individuals and Others"]},"dbe":{"r":1,"i":["BEDFORD STUYVESANT RESTORATION CORPORATION"]},"irs":{"r":1,"i":["116083182"],"z":["11216"]}}},
 {"s":"BEDFORD STUYVESANT SOUTH","n":[["BEDFORD STUYVESANT SOUTH LLC",1]],"x":{"dbe":{"r":1,"i":["BEDFORD STUYVESANT SOUTH LLC"]}}},
@@ -1708,8 +1710,5 @@
 {"s":"BENTEL AND BENTEL ARCHITECTS/PLANNERS","n":[["Bentel  and  Bentel Architects/Planners LLP",1]],"x":{"ocp":{"r":1,"a":4000000,"l":"2010-05-06","i":["20100429011"]}}},
 {"s":"BENTHAM FOUNDATION","n":[["BENTHAM FOUNDATION",1]],"x":{"irs":{"r":1,"i":["223282517"],"z":["13204"]}}},
 {"s":"BENTLEY FUND","n":[["BENTLEY FUND",1]],"x":{"irs":{"r":1,"i":["146018200"],"z":["12474"]}}},
-{"s":"BENTLEY HOLDEN FUND","n":[["BENTLEY HOLDEN FUND",1]],"x":{"irs":{"r":1,"i":["146018221"],"z":["12474"]}}},
-{"s":"BENTLEY INITIATIVE","n":[["BENTLEY INITIATIVE LLC",1]],"x":{"dol":{"r":1,"i":["25-67EVU-CR"],"z":["14787"]}}},
-{"s":"BENTLEY STRONG FOUNDATION","n":[["BENTLEY STRONG FOUNDATION CORP",1]],"x":{"irs":{"r":1,"i":["393515608"],"z":["11949"]}}},
-{"s":"BENTON BAR CEMETERY ASSOCIATION","n":[["BENTON BAR CEMETERY ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["141469019"],"z":["12484"]}}}
+{"s":"BENTLEY HOLDEN FUND","n":[["BENTLEY HOLDEN FUND",1]],"x":{"irs":{"r":1,"i":["146018221"],"z":["12474"]}}}
 ]}

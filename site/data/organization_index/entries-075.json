@@ -1,4 +1,9 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":75,"first_ordinal":126605,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":75,"first_ordinal":126602,"entries":[
+{"s":"SARANAC SOCCER CLUB","n":[["SARANAC SOCCER CLUB",1]],"x":{"irs":{"r":1,"i":["854030847"],"z":["12918"]}}},
+{"s":"SARANG MOUNTAIN FOUNDATION","n":[["SARANG MOUNTAIN FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["874266842"],"z":["10950"]}}},
+{"s":"SARAPIS FOUNDATION","n":[["SARAPIS FOUNDATION",1]],"x":{"irs":{"r":1,"i":["271074148"],"z":["10012"]}}},
+{"s":"SARASOTA GOLD","n":[["SARASOTA GOLD LLC",1]],"x":{"dbe":{"r":1,"i":["SARASOTA GOLD LLC"]}}},
+{"s":"SARASPA ROD AND GUN CLUB","n":[["SARASPA ROD AND GUN CLUB INC",1]],"x":{"irs":{"r":1,"i":["812603185"],"z":["12833"]}}},
 {"s":"SARASWATI SANGAM PROJECT","n":[["SARASWATI SANGAM PROJECT INCORPORATED",1]],"x":{"irs":{"r":1,"i":["844550997"],"z":["12110"]}}},
 {"s":"SARASWATI VIDYA NIKETAN","n":[["SARASWATI VIDYA NIKETAN USA",1]],"x":{"irs":{"r":1,"i":["821949061"],"z":["11428"]}}},
 {"s":"SARATHI","n":[["SARATHI LLC",1]],"x":{"ocp":{"r":1,"a":250000,"l":"2021-05-26","i":["20210519114"]}}},
@@ -102,7 +107,7 @@
 {"s":"SARB KALA SAMRATH","n":[["SARB KALA SAMRATH INC",1]],"x":{"irs":{"r":1,"i":["332396187"],"z":["11577"]}}},
 {"s":"SARCOMA STRONG","n":[["SARCOMA STRONG INC",1]],"x":{"irs":{"r":1,"i":["923382415"],"z":["12206"]}}},
 {"s":"SARDA","n":[["SARDA INC",1]],"x":{"irs":{"r":1,"i":["161531892"],"z":["13037"]}}},
-{"s":"SARDER","n":[["SARDER INC",9],["Sarder Inc.",4],["Sarder, Inc.",3]],"x":{"ocp":{"r":5,"a":569999,"l":"2025-12-16","i":["20251210007","20251112008","20230616145","20230512111","20221122107"]},"cbr":{"r":4,"a":772500,"l":"2026-11-05","i":["CT185620278803034","CT185620268802559","CT182720268803283","CT185620255000120"],"m":["Asian American"]},"ppt":{"r":4,"a":470000,"l":"2025-12-09","i":["CT1-856-20268802559","CT1-827-20268803283","CT1-125-20238808701","CT1-826-20238807662"]},"cbv":{"r":1,"l":"2026-11-05","i":["CT185620278803034"],"m":["Asian American"]},"sbs":{"r":1,"i":["366328"],"z":["10018"],"p":["MBE"]},"sca":{"r":1,"i":["SARDER, INC."],"z":["10036"]}}},
+{"s":"SARDER","n":[["SARDER INC",9],["Sarder Inc.",4],["Sarder, Inc.",3],["Sarder Inc",1]],"x":{"ocp":{"r":6,"a":819999,"l":"2026-11-13","c":6,"i":["20261106007","20251210007","20251112008","20230616145","20230512111"]},"cbr":{"r":4,"a":772500,"l":"2026-11-05","i":["CT185620278803034","CT185620268802559","CT182720268803283","CT185620255000120"],"m":["Asian American"]},"ppt":{"r":4,"a":470000,"l":"2025-12-09","i":["CT1-856-20268802559","CT1-827-20268803283","CT1-125-20238808701","CT1-826-20238807662"]},"cbv":{"r":1,"l":"2026-11-05","i":["CT185620278803034"],"m":["Asian American"]},"sbs":{"r":1,"i":["366328"],"z":["10018"],"p":["MBE"]},"sca":{"r":1,"i":["SARDER, INC."],"z":["10036"]}}},
 {"s":"SARDINIA HISTORICAL SOCIETY","n":[["SARDINIA HISTORICAL SOCIETY",1]],"x":{"irs":{"r":1,"i":["161571369"],"z":["14134"]}}},
 {"s":"SARDINIA SNOWMOBILE CLUB INC DBA PIONEER SNO SURFERS","n":[["SARDINIA SNOWMOBILE CLUB INC DBA PIONEER SNO SURFERS",1]],"x":{"irs":{"r":1,"i":["161528383"],"z":["14134"]}}},
 {"s":"SARDIS BAPTIST CHURCH","n":[["SARDIS BAPTIST CHURCH",1]],"x":{"irs":{"r":1,"i":["113285252"],"z":["10457"]}}},
@@ -1730,10 +1735,5 @@
 {"s":"SELECT A DEALER","d":[["Select a dealer",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-641XN-CR"],"z":["14626"]}}},
 {"s":"SELECT BUSINESS SOLUTIONS","n":[["Select Business Solutions",1],["Select Business Solutions, Inc.",1]],"x":{"ocp":{"r":2,"a":157255,"l":"2007-01-16","i":["20070110003","20060517028"]}}},
 {"s":"SELECT DEMO SERVICES","n":[["Select Demo Services, LLC",1]],"x":{"dol":{"r":1,"i":["25-64TKV-CR"],"z":["03079"]}}},
-{"s":"SELECT EQUITY GROUP FOUNDATION","n":[["SELECT EQUITY GROUP FOUNDATION",1]],"x":{"irs":{"r":1,"i":["137221529"],"z":["10003"]}}},
-{"s":"SELECT SAVERS CLUB","n":[["SELECT SAVERS CLUB INC",1]],"x":{"irs":{"r":1,"i":["061796029"],"z":["10577"]}}},
-{"s":"SELECT SOLUTIONS","n":[["Select Solutions LLC",1]],"x":{"sbs":{"r":1,"i":["15942"],"z":["11735"],"p":["WBE"]}}},
-{"s":"SELECT TELECOM","n":[["Select Telecom, Inc.",1]],"d":[["Select Telecom, Inc",1]],"x":{"dol":{"r":2,"v":["dba","name"],"i":["26-6364Y-CR"],"z":["10509"]}}},
-{"s":"SELECTA HVAC","d":[["Selecta HVAC",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-65FVN-CR"],"z":["11374"]}}},
-{"s":"SELECTA PTAC","d":[["Selecta PTAC",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["341864"],"z":["11374"],"p":["MBE","WBE"]}}}
+{"s":"SELECT EQUITY GROUP FOUNDATION","n":[["SELECT EQUITY GROUP FOUNDATION",1]],"x":{"irs":{"r":1,"i":["137221529"],"z":["10003"]}}}
 ]}

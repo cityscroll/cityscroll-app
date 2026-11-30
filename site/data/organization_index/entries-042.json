@@ -1,4 +1,8 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":42,"first_ordinal":70880,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":42,"first_ordinal":70877,"entries":[
+{"s":"IGLESIA BAUTISTA DE WASHINGTON HEIGHTS","n":[["IGLESIA BAUTISTA DE WASHINGTON HEIGHTS INC",2]],"x":{"irs":{"r":2,"i":["133804546","853252316"],"z":["10033"]}}},
+{"s":"IGLESIA BAUTISTA FARO DE LUZ CBS","n":[["IGLESIA BAUTISTA FARO DE LUZ CBS INC",1]],"x":{"irs":{"r":1,"i":["113322845"],"z":["11435"]}}},
+{"s":"IGLESIA BAUTISTA FUNDAMENTAL DE","n":[["IGLESIA BAUTISTA FUNDAMENTAL DE",1]],"x":{"irs":{"r":1,"i":["881295259"],"z":["11717"]}}},
+{"s":"IGLESIA BAUTISTA FUNDAMENTAL DE BAY SHORE","n":[["IGLESIA BAUTISTA FUNDAMENTAL DE BAY SHORE INC",1]],"x":{"irs":{"r":1,"i":["113363273"],"z":["11706"]}}},
 {"s":"IGLESIA BAUTISTA HISPANA BET EL","n":[["IGLESIA BAUTISTA HISPANA BET EL",1]],"x":{"irs":{"r":1,"i":["300127305"],"z":["11428"]}}},
 {"s":"IGLESIA BAUTISTA LA LUZ DEL MUNDO","n":[["IGLESIA BAUTISTA LA LUZ DEL MUNDO",1]],"x":{"irs":{"r":1,"i":["332888535"],"z":["10960"]}}},
 {"s":"IGLESIA BAUTISTA LA PALABRA","n":[["IGLESIA BAUTISTA LA PALABRA",1]],"x":{"irs":{"r":1,"i":["580524380"],"z":["11368"]}}},
@@ -961,7 +965,7 @@
 {"s":"IMPACT COLLECTIVE","n":[["IMPACT COLLECTIVE",1]],"x":{"irs":{"r":1,"i":["993356433"],"z":["12110"]}}},
 {"s":"IMPACT CONCRETE CONTROL INSPECTIONS","n":[["Impact Concrete & Control Inspections, Inc.",1]],"x":{"sbs":{"r":1,"i":["2904"],"z":["11356"],"p":["MBE"]}}},
 {"s":"IMPACT CONSULTANTS","n":[["IMPACT CONSULTANTS INC",2]],"x":{"cbr":{"r":1,"a":25000,"l":"2026-09-11","i":["CT104020273013059"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-09-11","i":["CT104020273013059"],"m":["Non-M/WBE"]}}},
-{"s":"IMPACT CONSULTING","n":[["Impact Consulting LLC",6],["IMPACT CONSULTING LLC",1],["Impact Consulting, LLC",1]],"x":{"ocp":{"r":2,"a":659567.2,"l":"2023-04-14","i":["20230408106","20210812102"]},"cbr":{"r":1,"a":99999,"l":"2026-11-05","i":["CT185620278803085"],"m":["Hispanic American"]},"ppt":{"r":2,"a":659567.2,"l":"2023-04-07","i":["CT1-856-20238804323","CT1-856-20228801537"]},"cbv":{"r":1,"l":"2026-11-05","i":["CT185620278803085"],"m":["Hispanic American"]},"dbe":{"r":1,"i":["IMPACT CONSULTING LLC"]},"sbs":{"r":1,"i":["13180"],"z":["07470"],"p":["MBE","WBE"]}}},
+{"s":"IMPACT CONSULTING","n":[["Impact Consulting LLC",7],["IMPACT CONSULTING LLC",1],["Impact Consulting, LLC",1]],"x":{"ocp":{"r":3,"a":759566.2,"l":"2026-11-13","i":["20261106006","20230408106","20210812102"]},"cbr":{"r":1,"a":99999,"l":"2026-11-05","i":["CT185620278803085"],"m":["Hispanic American"]},"ppt":{"r":2,"a":659567.2,"l":"2023-04-07","i":["CT1-856-20238804323","CT1-856-20228801537"]},"cbv":{"r":1,"l":"2026-11-05","i":["CT185620278803085"],"m":["Hispanic American"]},"dbe":{"r":1,"i":["IMPACT CONSULTING LLC"]},"sbs":{"r":1,"i":["13180"],"z":["07470"],"p":["MBE","WBE"]}}},
 {"s":"IMPACT CONSULTING ENTERPRISES","n":[["IMPACT CONSULTING ENTERPRISES LLC",1]],"x":{"sbs":{"r":1,"i":["13179"],"z":["07018"],"p":["MBE","WBE"]}}},
 {"s":"IMPACT COUNCIL","n":[["IMPACT COUNCIL INC",1]],"x":{"irs":{"r":1,"i":["993475536"],"z":["10583"]}}},
 {"s":"IMPACT DATA EVENTS","n":[["IMPACT DATA & EVENTS INC",1]],"x":{"irs":{"r":1,"i":["854015899"],"z":["10016"]}}},
@@ -1657,10 +1661,5 @@
 {"s":"INMAN PARK INVESTMENT GROUP","n":[["INMAN PARK INVESTMENT GROUP INC",1]],"x":{"irs":{"r":1,"i":["202515689"],"z":["10020"]}}},
 {"s":"INMARK","n":[["INMARK LLC",4]],"x":{"cbr":{"r":3,"a":57537.14,"l":"2026-07-16","i":["CT181620271400739","CT181620261400342","CT181620251400557"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-07-16","i":["CT181620271400739"],"m":["Non-M/WBE"]}}},
 {"s":"INMARSAT GOVERNMENT","n":[["INMARSAT GOVERNMENT INC",4],["Inmarsat Government, Inc.",2]],"x":{"ocp":{"r":2,"a":279060,"l":"2025-02-05","i":["20250117008","20210826106"]},"cbr":{"r":1,"a":111624,"l":"2025-01-16","i":["CT105620258804988"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":279060,"l":"2025-01-16","i":["CT1-056-20258804988","CT1-056-20228801614"]},"dbe":{"r":1,"i":["INMARSAT GOVERNMENT INC"]}}},
-{"s":"INMATE CALLING SOLUTIONS","n":[["INMATE CALLING SOLUTIONS LLC",1]],"x":{"dbe":{"r":1,"i":["INMATE CALLING SOLUTIONS LLC"]}}},
-{"s":"INMER EXPEDITIONS","n":[["INMER EXPEDITIONS",1]],"x":{"irs":{"r":1,"i":["204848207"],"z":["14052"]}}},
-{"s":"INN3R-G","n":[["INN3R-G LLC",1]],"x":{"sbs":{"r":1,"i":["397300"],"z":["10472"],"p":["MBE"]}}},
-{"s":"INNATE TRUTH","n":[["Innate truth LLC",1]],"x":{"sbs":{"r":1,"i":["366671"],"z":["10473"],"p":["MBE","WBE"]}}},
-{"s":"INNAYAH SERVICES","n":[["INNAYAH SERVICES INC.",1]],"x":{"sbs":{"r":1,"i":["213479"],"z":["11218"],"p":["MBE"]}}},
-{"s":"INNER ALCHEMY PRISON PROJECT","n":[["INNER ALCHEMY PRISON PROJECT INC",1]],"x":{"irs":{"r":1,"i":["422015367"],"z":["10003"]}}}
+{"s":"INMATE CALLING SOLUTIONS","n":[["INMATE CALLING SOLUTIONS LLC",1]],"x":{"dbe":{"r":1,"i":["INMATE CALLING SOLUTIONS LLC"]}}}
 ]}
