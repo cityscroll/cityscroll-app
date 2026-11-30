@@ -196,7 +196,7 @@ Live check of the seed entries that have manifest ids:
 
 ```sh
 CROL_BASE=https://cityscroll.org \
-CROL_DEMO_LINK_IDS=notice-sanitation-connected-mandate,agency-parks-connection-evidence,graph-walk-agency-vendor-award,civic-time-ledger-as-of,agency-parks-mandates-rules,agency-parks-mandates-reports,agency-parks-mandates-predictions,exam-caseworker-7016,alerts-builder,alerts-watch-templates \
+CROL_DEMO_LINK_IDS=notice-sanitation-connected-mandate,agency-parks-connection-evidence,graph-walk-agency-vendor-award,civic-time-ledger-as-of,agency-buildings-mandates-rules,agency-parks-mandates-reports,agency-parks-mandates-predictions,exam-caseworker-7016,alerts-builder,alerts-watch-templates \
   python3 test/functional/20_demo_links.py
 ```
 

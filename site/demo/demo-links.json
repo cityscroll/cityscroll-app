@@ -1236,19 +1236,19 @@
       }
     },
     {
-      "id": "agency-parks-mandates-rules",
-      "url": "agencies/parks-and-recreation/",
+      "id": "agency-buildings-mandates-rules",
+      "url": "agencies/buildings/",
       "feature": "mandate-rules-bridge",
-      "description": "Parks rulemaking mandates joined to Rules-lens City Record filings on the agency constellation.",
+      "description": "Buildings rulemaking mandates joined to Rules-lens City Record filings on the agency constellation.",
       "expectations": {
-        "pathname": "/agencies/parks-and-recreation/",
+        "pathname": "/agencies/buildings/",
         "visible": [
           {
             "selector": "#mandates-rules",
             "text": "Rulemaking mandates"
           },
           {
-            "selector": "#mandates-rules [data-bridge-side='rules']"
+            "selector": "#mandates-rules [data-bridge-side='rules'] .mandate-rules-filing"
           },
           {
             "selector": ".agency-connection-card[data-edge-type='issued_rule']",
@@ -1258,6 +1258,9 @@
         "notVisible": [
           {
             "selector": "#entityview"
+          },
+          {
+            "selector": "#mandates-rules [data-rules-window-empty='true']"
           }
         ]
       }

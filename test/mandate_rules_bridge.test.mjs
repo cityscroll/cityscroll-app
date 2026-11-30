@@ -6,6 +6,7 @@ import test from "node:test";
 
 import {
   MANDATE_RULES_BRIDGE_METHOD,
+  MANDATE_RULES_WINDOW_EMPTY_COPY,
   agencyMandateRulesPath,
   agencyRulesFollowHref,
   buildMandateRulesBridgeView,
@@ -84,6 +85,20 @@ test("bridge joins Parks rulemaking mandates to Rules-lens filings", () => {
   assert.match(view.share_path, /#mandates-rules$/);
   assert.match(view.rulemaking_mandates_follow_href, /lens=mandates|deliverable/);
   assert.match(view.rules_follow_href, /lens=rules/);
+  // The rules side stays present as a stated in-window zero rather than
+  // silently dropping, so a reader can tell "none in the window" from
+  // "never looked".
+  const bridgeHtml = renderMandateRulesBridgeSection(view);
+  if (parksRules.present) {
+    assert.match(bridgeHtml, /data-bridge-side="rules"/);
+    assert.doesNotMatch(bridgeHtml, /data-rules-window-empty="true"/);
+    assert.doesNotMatch(bridgeHtml, /mandate-rules-filing-empty/);
+  } else {
+    assert.match(bridgeHtml, /data-bridge-side="rules" data-rules-window-empty="true"/);
+    assert.match(bridgeHtml, /mandate-rules-filing-empty/);
+    assert.match(bridgeHtml, new RegExp(MANDATE_RULES_WINDOW_EMPTY_COPY.replace(/[.*]/g, "\\$&")));
+    assert.doesNotMatch(bridgeHtml, /mandate-rules-filing"/);
+  }
 });
 
 test("per-mandate observed Rules filing surfaces when topic join hits", () => {
@@ -200,8 +215,13 @@ test("Parks constellation document surfaces Mandates → Rules card", () => {
   assert.match(html, /data-bridge-side="mandates"/);
   if (parksRules.present) {
     assert.match(html, /data-bridge-side="rules"/);
+    assert.doesNotMatch(html, /data-rules-window-empty="true"/);
   } else {
-    assert.doesNotMatch(html, /data-bridge-side="rules"/);
+    // Honest absence: the rules side renders a stated in-window zero with no
+    // filing rows, not a silently missing side.
+    assert.match(html, /data-bridge-side="rules" data-rules-window-empty="true"/);
+    assert.match(html, /mandate-rules-filing-empty/);
+    assert.doesNotMatch(html, /mandate-rules-filing"/);
   }
   assert.equal(
     (html.match(/class="agency-connection-card" data-edge-type="issued_rule"/g) || []).length,
