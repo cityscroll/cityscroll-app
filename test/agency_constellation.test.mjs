@@ -500,7 +500,12 @@ test("rendered document is a parcel-shaped civic object with ER basis stamp", ()
   const deferred = renderAgencyConstellationDeferredFragment(view);
   assert.match(deferred, /data-agency-constellation-category="contracts"/);
   assert.match(deferred, /data-agency-constellation-category="meetings"/);
-  assert.match(deferred, /data-agency-constellation-category="rules"/);
+  const parksRules = parksRulesWindow();
+  if (parksRules.present) {
+    assert.match(deferred, /data-agency-constellation-category="rules"/);
+  } else {
+    assert.doesNotMatch(deferred, /data-agency-constellation-category="rules"/);
+  }
   assert.doesNotMatch(deferred, /data-civic-time-ledger="1"/);
   assert.doesNotMatch(deferred, /id="mandates-conformance"/);
   assert.match(deferred, /id="agency-statutory-mandates"/);

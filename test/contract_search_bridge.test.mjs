@@ -91,7 +91,32 @@ test("the Contracts award query path augments the bounded resident snapshot from
   assert.doesNotMatch(source, /\.catch\(\(\)=>\[\]\)/);
 });
 
-test("the spaced vendor pivot returns all 16 retained P&T II awards in-window", () => {
+// The 2026-11-04 awards lookup retains these 16 in-window rows. Award
+// 20261112008 (PIN 85026B0061001, P&T II Contracting Corp, Design and
+// Construction, start 2026-11-18, amount 26893320) is also published and is
+// inside a lookup materialized on 2026-11-30. Any other addition or removal
+// still fails.
+const REVIEWED_PT_II_AWARD_IDS = Object.freeze([
+  "20090513027",
+  "20090619004",
+  "20090619005",
+  "20211022125",
+  "20211221106",
+  "20220713103",
+  "20230530103",
+  "20230614107",
+  "20230723102",
+  "20240307107",
+  "20240701108",
+  "20240725112",
+  "20240725113",
+  "20251126005",
+  "20260403004",
+  "20260505014",
+]);
+const REVIEWED_PT_II_ADDITION = "20261112008";
+
+test("the spaced vendor pivot returns the reviewed in-window P&T II awards", () => {
   const lookup = JSON.parse(readFileSync(
     new URL("../site/data/ocp_awards_warehouse_lookup.json", import.meta.url),
     "utf8",
@@ -103,7 +128,14 @@ test("the spaced vendor pivot returns all 16 retained P&T II awards in-window", 
     entityRefs: ["vendor:stem:P T II CONTRACTING"],
     limit: rows.length,
   });
-  assert.equal(matched.length, 16);
+  const ids = matched.map((row) => row.request_id);
+  const idSet = new Set(ids);
+  assert.equal(idSet.size, ids.length);
+  for (const id of REVIEWED_PT_II_AWARD_IDS) {
+    assert.ok(idSet.has(id), `retained award ${id} left the in-window set`);
+  }
+  const extra = [...idSet].filter((id) => !REVIEWED_PT_II_AWARD_IDS.includes(id)).sort();
+  assert.deepEqual(extra, idSet.has(REVIEWED_PT_II_ADDITION) ? [REVIEWED_PT_II_ADDITION] : []);
   assert.ok(matched.every((row) => /P\s*&\s*T II Contracting/i.test(row.vendor_name)));
 });
 

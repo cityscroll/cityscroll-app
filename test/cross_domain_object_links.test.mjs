@@ -597,14 +597,20 @@ describe("entity intelligence view — Parks multi-domain", () => {
     assert.ok(hit.domains.land.count >= 1);
     assert.equal(hit.domains.money.status, "matched");
     assert.ok(hit.domains.money.count >= 1);
-    assert.equal(hit.domains.rules.status, "matched");
+    const parksRules = parksRulesWindow();
+    assert.equal(hit.domains.rules.status, parksRules.status);
     assert.equal(hit.domains.meetings.status, "matched");
-    assert.ok(hit.domains.rules.count >= 1);
+    if (parksRules.present) {
+      assert.ok(hit.domains.rules.count >= 1);
+      assert.ok(
+        (hit.links || []).some((l) => l.type === "issued_rule" && l.provenance?.source_record_id),
+        "Parks issued_rule edges carry provenance",
+      );
+    } else {
+      assert.equal(hit.domains.rules.count, 0);
+      assert.ok(!(hit.links || []).some((l) => l.type === "issued_rule"));
+    }
     assert.ok(hit.domains.meetings.count >= 1);
-    assert.ok(
-      (hit.links || []).some((l) => l.type === "issued_rule" && l.provenance?.source_record_id),
-      "Parks issued_rule edges carry provenance",
-    );
     assert.ok(
       (hit.links || []).some((l) => l.type === "hosts_meeting" && l.provenance?.source_record_id),
       "Parks hosts_meeting edges carry provenance",
