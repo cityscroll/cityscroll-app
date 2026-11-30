@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Real browser journey: visible homepage map, Chelsea search and retained scope.
+"""Real browser journey: visible Near You map, Chelsea search and retained scope.
 
 Runs against the actual local route handler by default; --base checks a deployed
 site. No civic publisher requests or repository evidence writes are performed.
@@ -13,6 +13,14 @@ from urllib.parse import parse_qs, urlsplit
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
+# The promoted homepage is `/`. The map this journey checks lives at `/near-you/`.
+NEAR_YOU_MAP_PATH = "/near-you/"
+
+
+def near_you_map_url(base):
+    path = NEAR_YOU_MAP_PATH
+    assert path == "/near-you/", path
+    return base.rstrip("/") + path
 # Observe the real renderer without replacing its behavior or any civic data.
 OBSERVE_MAP = """(() => {
   let library;
@@ -102,7 +110,7 @@ def main():
                 context = browser.new_context(viewport={'width':width,'height':height})
                 context.add_init_script(OBSERVE_MAP)
                 page = context.new_page()
-                page.goto(base.rstrip('/') + '/')
+                page.goto(near_you_map_url(base))
                 page.wait_for_selector('[data-near-geography-map-state="ready"]')
                 initial = visible_map(page)
                 # Negative control: the original below-the-fold map must fail.
@@ -128,8 +136,8 @@ def main():
                 page.unroute('**/near-you/deferred.json*')
                 page.reload()
                 selected_map(page)
-                page.goto(base.rstrip('/') + '/')
-                page.evaluate("history.replaceState({}, '', '/?surface=records&q=rezoning&agency=Planning&when=month')")
+                page.goto(near_you_map_url(base))
+                page.evaluate("history.replaceState({}, '', '/near-you/?surface=records&q=rezoning&agency=Planning&when=month')")
                 page.locator('#near-geo-search-input').fill('Chelsea')
                 page.locator('#near-geo-search-input').press('Enter')
                 page.wait_for_url('**/*MN0401*')
