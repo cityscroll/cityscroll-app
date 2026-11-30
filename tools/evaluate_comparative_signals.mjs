@@ -2,7 +2,7 @@
 
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 import { buildAwardRankComparativeReadModel } from "../site/comparative_award_rank.mjs";
@@ -474,8 +474,73 @@ export function refreshedComparativeInputs(inputs) {
   return { ...inputs, awardReceipts, storySignals };
 }
 
+function ordinal(value) {
+  const mod100 = value % 100;
+  if (mod100 >= 11 && mod100 <= 13) return `${value}th`;
+  switch (value % 10) {
+    case 1: return `${value}st`;
+    case 2: return `${value}nd`;
+    case 3: return `${value}rd`;
+    default: return `${value}th`;
+  }
+}
+
+/**
+ * Record a publisher peer-count movement in the frozen inspection.
+ *
+ * Precision stays an exact measurement match. When a refreshed award signal
+ * keeps the same subject, amount, rank, and agency, and only the bounded peer
+ * count moves, the inspection expected count advances and the basis names the
+ * snapshot window. A change to amount, rank, or agency is not recorded.
+ */
+export function reviewedAwardPeerCountMovement(frozenCases, storySignals) {
+  const reviews = Array.isArray(frozenCases?.reviews) ? frozenCases.reviews : [];
+  const signals = Array.isArray(storySignals?.signals) ? storySignals.signals : [];
+  let recorded = false;
+  const nextReviews = reviews.map((review) => {
+    if (review?.metric_family !== "source_bounded_award_rank") return review;
+    const signal = signals.find((entry) => `award_amount_rank:${entry?.subject?.id}` === review.case_id);
+    if (!signal) return review;
+    const expected = review.expected || {};
+    const measurement = {
+      subject_id: signal.subject?.id,
+      value: signal.value,
+      rank: signal.comparison?.rank,
+      observed_count: signal.comparison?.observed_count,
+      agency: signal.comparison?.population?.agency_name,
+    };
+    const sameAward = measurement.subject_id === expected.subject_id
+      && measurement.value === expected.value
+      && measurement.rank === expected.rank
+      && measurement.agency === expected.agency;
+    const previousCount = expected.observed_count;
+    const nextCount = measurement.observed_count;
+    const windowEnd = signal.comparison?.window?.end;
+    if (!sameAward
+      || !Number.isInteger(previousCount)
+      || !Number.isInteger(nextCount)
+      || nextCount === previousCount
+      || typeof windowEnd !== "string"
+      || !/^\d{4}-\d{2}-\d{2}$/.test(windowEnd)) {
+      return review;
+    }
+    recorded = true;
+    const verb = nextCount > previousCount ? "grew" : "changed";
+    const sentence = `Re-inspected against the ${windowEnd} award snapshot: the same award still ranks ${ordinal(measurement.rank)}, and the bounded peer group ${verb} from ${previousCount} to ${nextCount} rows.`;
+    return {
+      ...review,
+      expected: { ...expected, observed_count: nextCount },
+      basis: `${review.basis} ${sentence}`,
+    };
+  });
+  if (!recorded) return { frozenCases, recorded: false };
+  return { frozenCases: { ...frozenCases, reviews: nextReviews }, recorded: true };
+}
+
 export function writeComparativeSignalEvaluation({ check = false } = {}) {
-  const inputs = refreshedComparativeInputs(loadComparativeSignalEvaluationInputs());
+  const refreshed = refreshedComparativeInputs(loadComparativeSignalEvaluationInputs());
+  const movement = reviewedAwardPeerCountMovement(refreshed.frozenCases, refreshed.storySignals);
+  const inputs = { ...refreshed, frozenCases: movement.frozenCases };
   const evaluation = buildComparativeSignalEvaluation(inputs);
   if (!evaluation.gates.passed) throw new Error("comparative signal evaluation gates failed");
   const files = [
@@ -484,6 +549,9 @@ export function writeComparativeSignalEvaluation({ check = false } = {}) {
     [OUTPUT, `${JSON.stringify(evaluation, null, 2)}\n`],
     [REPORT, renderComparativeSignalEvaluationReport(evaluation)],
   ];
+  if (movement.recorded) {
+    files.push([FROZEN_CASES, `${JSON.stringify(inputs.frozenCases, null, 2)}\n`]);
+  }
   const stale = files.filter(([url, content]) => !existsSync(url) || readFileSync(url, "utf8") !== content);
   if (check && stale.length) {
     for (const [url] of stale) console.error(`stale comparative evaluation artifact: ${fileURLToPath(url)}`);
@@ -499,6 +567,6 @@ export function writeComparativeSignalEvaluation({ check = false } = {}) {
   return evaluation;
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
   writeComparativeSignalEvaluation({ check: process.argv.includes("--check") });
 }

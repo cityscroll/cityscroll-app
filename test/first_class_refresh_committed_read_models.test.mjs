@@ -154,6 +154,32 @@ test("the staffing-exams first-class artifact's rebuild steps are registered and
   );
 });
 
+test("the private story-signal route is rebuilt after the comparative evaluation", () => {
+  const registry = readRegistry(REPO_ROOT);
+  const byId = new Map(registry.rebuild_sequence.map((step, index) => [step.id, { step, index }]));
+  const evaluation = byId.get("comparative-evaluation");
+  const projection = byId.get("story-signal-projection");
+  assert.ok(evaluation, "committed-read-models.json must register comparative-evaluation");
+  assert.ok(projection, "committed-read-models.json must register story-signal-projection");
+  assert.deepEqual(projection.step.command, ["tools/build_story_signal_projection.mjs"]);
+  assert.ok(
+    evaluation.index < projection.index,
+    "comparative-evaluation must run before story-signal-projection",
+  );
+  assert.ok(
+    (projection.step.after || []).includes("comparative-evaluation"),
+    "story-signal-projection must declare comparative-evaluation as a dependency",
+  );
+  assert.ok(
+    (registry.additional_gate_builders || []).includes("tools/build_story_signal_projection.mjs"),
+    "the projection builder must stay a declared gate or the registry drift check rejects the new step",
+  );
+  assert.ok(
+    publishedPaths(registry).includes("test/fixtures/comparative_signal_evaluation/frozen-cases.json"),
+    "a recorded peer-count inspection must be on a path the refresh commits",
+  );
+});
+
 test("a failing rebuild step still reaches the summary and pull-request steps, and the run stays visibly red", () => {
   const workflow = readFileSync(WORKFLOW, "utf8");
   const steps = workflow.split(/^ {6}- name:/m).slice(1).map((body) => `- name:${body}`);

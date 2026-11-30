@@ -33,6 +33,10 @@
       "reason": "Only measured census fields move with refreshed populations; source review remains frozen."
     },
     {
+      "path": "test/fixtures/comparative_signal_evaluation/frozen-cases.json",
+      "reason": "The precision gate matches the refreshed award measurement against this inspection. A peer-count movement that keeps the same award, rank, and agency is recorded here with the snapshot date, and that record has to travel with the refresh."
+    },
+    {
       "path": "warehouse/fixtures/procurement-intent-radar/corpus_backtest.v1.json",
       "reason": "The intent-radar backtest gate re-derives this measured corpus artifact after procurement changes."
     },
@@ -509,7 +513,20 @@
       "after": [
         "derived-json-build-boundary"
       ],
-      "note": "Refreshes the award-rank receipt and story signals from the current awards lookup before measuring reorder stability, and writes those artifacts only when every gate still passes. The stability rate remains complete."
+      "note": "Refreshes the award-rank receipt and story signals from the current awards lookup before measuring reorder stability, and writes those artifacts only when every gate still passes. When the refreshed award keeps the same amount, rank, and agency, the frozen inspection records the new peer count and the snapshot date. The stability rate remains complete."
+    },
+    {
+      "id": "story-signal-projection",
+      "command": [
+        "tools/build_story_signal_projection.mjs"
+      ],
+      "covers": [
+        "tools/build_story_signal_projection.mjs"
+      ],
+      "after": [
+        "comparative-evaluation"
+      ],
+      "note": "Regenerates the private worth-a-look page from the story signals comparative-evaluation just wrote. That page is a committed static route, so leaving it behind the refreshed read model fails the byte-current check. Its gate runs in the site-node family, not static-standards, so the builder is declared in additional_gate_builders."
     },
     {
       "id": "procurement-backtest",
@@ -798,6 +815,7 @@
     "tools/build_source_health_public_projection.mjs",
     "tools/build_source_vintage_observations.mjs",
     "tools/build_staffing_exams.mjs",
+    "tools/build_story_signal_projection.mjs",
     "tools/capture_assistant_setup_evidence.py",
     "tools/capture_board_land_positions_evidence.py",
     "tools/capture_committee_shared_members_evidence.py",

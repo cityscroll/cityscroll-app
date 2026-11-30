@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
@@ -143,7 +143,7 @@ test("prefers PATH pnpm and runs the real version/store/frozen-lockfile vector",
       assert.match(log, /args=--version/);
       assert.match(log, /args=.*install/);
       assert.match(log, /--frozen-lockfile/);
-      assert.match(log, new RegExp(`--store-dir ${escapeRegExp(storeDir)}`));
+      assert.match(log, new RegExp(`--store-dir ${escapeRegExp(realpathSync(storeDir))}`));
       assert.doesNotMatch(log, /corepack/);
       assert.equal(existsSync(storeDir), true);
       // Store must stay outside the checkout (installer enforces this).
@@ -166,7 +166,7 @@ test("falls back to corepack pnpm@pin with a hermetic PATH (no host pnpm shim)",
       assert.match(log, new RegExp(`args=pnpm@${EXPECTED_VERSION} --version`));
       assert.match(log, new RegExp(`args=pnpm@${EXPECTED_VERSION} .*install`));
       assert.match(log, /--frozen-lockfile/);
-      assert.match(log, new RegExp(`--store-dir ${escapeRegExp(storeDir)}`));
+      assert.match(log, new RegExp(`--store-dir ${escapeRegExp(realpathSync(storeDir))}`));
       assert.equal(existsSync(join(bin, "pnpm")), false);
     });
   });
@@ -189,7 +189,7 @@ test("ignores a drifted PATH pnpm and falls back to corepack under a hermetic PA
       const log = readFileSync(logPath, "utf8");
       assert.match(log, new RegExp(`args=pnpm@${EXPECTED_VERSION} --version`));
       assert.match(log, /--frozen-lockfile/);
-      assert.match(log, new RegExp(`--store-dir ${escapeRegExp(storeDir)}`));
+      assert.match(log, new RegExp(`--store-dir ${escapeRegExp(realpathSync(storeDir))}`));
     });
   });
 });

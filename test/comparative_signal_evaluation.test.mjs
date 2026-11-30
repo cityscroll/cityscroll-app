@@ -9,6 +9,7 @@ import {
   loadComparativeSignalEvaluationInputs,
   refreshedComparativeInputs,
   renderComparativeSignalEvaluationReport,
+  reviewedAwardPeerCountMovement,
 } from "../tools/evaluate_comparative_signals.mjs";
 
 function evaluation() {
@@ -237,4 +238,81 @@ test("award-rank stability follows a reorder of the current lookup, and a new pe
   assert.equal(signal.comparison.observed_count, inputs.storySignals.signals[0].comparison.observed_count + 1);
   assert.equal(signal.comparison.rank, 4);
   assert.equal(signal.value, 53_000_000);
+});
+
+test("a peer-count movement is recorded and any other award-measurement change is not", () => {
+  const inputs = loadComparativeSignalEvaluationInputs();
+  const review = inputs.frozenCases.reviews.find((entry) => entry.case_id === "award_amount_rank:20240119104");
+  const peerTemplate = inputs.awards.rows.find((row) => row.agency_name === "Housing Preservation and Development"
+    && row.type_of_notice_description === "Award"
+    && row.start_date >= "2024-01-01"
+    && row.start_date <= "2026-11-04");
+  assert.ok(peerTemplate);
+  const extraRows = [1, 2].map((offset) => ({
+    ...peerTemplate,
+    request_id: `2099010100${offset}`,
+    contract_amount: "1000",
+  }));
+  const grownAwards = {
+    ...inputs.awards,
+    row_count: inputs.awards.row_count + extraRows.length,
+    rows: [...inputs.awards.rows, ...extraRows],
+  };
+  const grownContracts = {
+    ...inputs.sourceContracts,
+    contracts: inputs.sourceContracts.contracts.map((entry) => (
+      entry.id === "ocp-recent-contract-awards"
+        ? {
+          ...entry,
+          warehouse_snapshot: {
+            ...entry.warehouse_snapshot,
+            row_count: entry.warehouse_snapshot.row_count + extraRows.length,
+          },
+        }
+        : entry
+    )),
+  };
+  const grown = refreshedComparativeInputs({
+    ...inputs,
+    awards: grownAwards,
+    sourceContracts: grownContracts,
+  });
+  const signal = grown.storySignals.signals[0];
+  const before = review.expected.observed_count;
+  assert.equal(signal.subject.id, review.expected.subject_id);
+  assert.equal(signal.value, review.expected.value);
+  assert.equal(signal.comparison.rank, review.expected.rank);
+  assert.equal(signal.comparison.population.agency_name, review.expected.agency);
+  assert.equal(signal.comparison.observed_count, before + extraRows.length);
+
+  const unrecorded = buildComparativeSignalEvaluation(grown);
+  assert.equal(unrecorded.dimensions.precision.numerator, 2);
+  assert.equal(unrecorded.dimensions.precision.rate, 0.666667);
+  assert.equal(
+    unrecorded.dimensions.precision.cases.filter((entry) => entry.measurement_matches).length,
+    2,
+  );
+
+  const movement = reviewedAwardPeerCountMovement(grown.frozenCases, grown.storySignals);
+  assert.equal(movement.recorded, true);
+  const updated = movement.frozenCases.reviews.find((entry) => entry.case_id === review.case_id);
+  assert.equal(updated.expected.observed_count, before + extraRows.length);
+  assert.equal(updated.expected.value, review.expected.value);
+  assert.equal(updated.expected.rank, review.expected.rank);
+  assert.equal(updated.expected.agency, review.expected.agency);
+  assert.match(updated.basis, new RegExp(`grew from ${before} to ${before + extraRows.length} rows`));
+  assert.match(updated.basis, new RegExp(signal.comparison.window.end));
+  const recorded = buildComparativeSignalEvaluation({ ...grown, frozenCases: movement.frozenCases });
+  assert.equal(recorded.dimensions.precision.numerator, 3);
+  assert.equal(recorded.dimensions.precision.rate, 1);
+  assert.equal(recorded.gates.passed, true);
+
+  const shifted = structuredClone(grown.storySignals);
+  shifted.signals[0].comparison.rank = review.expected.rank + 1;
+  const refused = reviewedAwardPeerCountMovement(grown.frozenCases, shifted);
+  assert.equal(refused.recorded, false);
+  assert.equal(
+    refused.frozenCases.reviews.find((entry) => entry.case_id === review.case_id).expected.observed_count,
+    before,
+  );
 });

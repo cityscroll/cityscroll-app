@@ -37,12 +37,26 @@ test('refresh accepts the re-reviewed DOE count and refuses a different one', ()
   const reviewedAdditions = [...DOE_REVIEWED_CHECKBOOK_ADDITIONS].sort();
   assert.equal(section.demonstrated_missing_rows, 0);
   assert.equal(section.production_card_proposed, false);
-  assert.equal(section.re_review.reviewed_at, '2026-11-29');
+  const evidenceDay = String(section.re_review.evidence_artifact || "").match(/doe-census-(\d{4}-\d{2}-\d{2})\//)?.[1];
+  assert.ok(evidenceDay, "the DOE review evidence path names the review day");
+  assert.equal(section.re_review.reviewed_at, evidenceDay);
   assert.equal(section.re_review.reviewer, 'delegated reviewer');
   assert.equal(section.re_review.authority, 'standing site-owner direction');
   assert.equal(servedIds.size, section.doe_canonical_rows);
 
-  if (section.re_review.added_contract_ids) {
+  const reviewedExpirations = [...DOE_REVIEWED_WINDOW_EXPIRATIONS].sort();
+  if (section.re_review.removed_contract_ids) {
+    assert.deepEqual([...section.re_review.added_contract_ids].sort(), reviewedAdditions);
+    assert.deepEqual([...section.re_review.removed_contract_ids].sort(), reviewedExpirations);
+    assert.equal(section.re_review.previous_doe_canonical_rows, 4677);
+    assert.equal(
+      section.doe_canonical_rows,
+      4677 + reviewedAdditions.length - reviewedExpirations.length,
+    );
+    assert.match(section.re_review.reason, /2 newly observed Department of Education Checkbook contracts registered 2026-11-27, and 1 expiration at the 365-day lower cutoff/);
+    for (const id of reviewedAdditions) assert.equal(servedIds.has(id), true);
+    for (const id of reviewedExpirations) assert.equal(servedIds.has(id), false);
+  } else if (section.re_review.added_contract_ids) {
     assert.deepEqual([...section.re_review.added_contract_ids].sort(), reviewedAdditions);
     assert.equal(section.doe_canonical_rows, 4677 + reviewedAdditions.length);
     assert.equal(section.re_review.previous_doe_canonical_rows, 4677);
