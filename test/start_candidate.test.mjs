@@ -11,6 +11,7 @@ const about = readFileSync(new URL("../site/about.html", import.meta.url), "utf8
 test("the promoted homepage gives each visitor intent one route and stays synced with the Worker module", () => {
   assert.equal(START_HOMEPAGE_HTML, html);
   assert.match(html, /<link rel="canonical" href="https:\/\/cityscroll\.org\/">/);
+  assert.match(html, /<script type="module" src="\/legacy_hash_forward\.mjs"><\/script>/);
   assert.match(html, /<a href="\/" aria-current="page">Homepage<\/a>/);
   assert.match(html, /<a href="\/wincitywork\/">WinCityWork<\/a>/);
   assert.match(html, /<a href="\/browse\/">CityScroll Data Hub<\/a>/);

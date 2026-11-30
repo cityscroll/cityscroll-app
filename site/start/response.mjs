@@ -10,6 +10,7 @@ export const START_HOMEPAGE_HTML = `<!doctype html>
   <title>CityScroll</title>
   <link rel="stylesheet" href="/brand.css">
   <link rel="stylesheet" href="/start/preview.css">
+  <script type="module" src="/legacy_hash_forward.mjs"></script>
   <script type="module" src="/start/preview.mjs"></script>
 </head>
 <body class="start-page" data-start-page>
