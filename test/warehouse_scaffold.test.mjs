@@ -110,6 +110,51 @@ print("OK")
     assert.match(r.stdout, /BLOCKED/);
     assert.match(r.stdout, /OK/);
   });
+
+  it("admits a single serialized ingest on YELLOW with local slots >= 1 and refuses RED or zero-slot probes", () => {
+    const py = existsSync(join(WAREHOUSE_DIR, ".venv", "bin", "python"))
+      ? join(WAREHOUSE_DIR, ".venv", "bin", "python")
+      : "python3";
+    const code = `
+import json, os, stat, sys, tempfile
+from pathlib import Path
+sys.path.insert(0, "warehouse/scripts")
+from cpu_guard import check_headroom
+
+def run_case(payload, rc):
+    with tempfile.TemporaryDirectory() as d:
+        probe = Path(d) / "fake_headroom.py"
+        probe.write_text(f"import sys\\nprint({json.dumps(json.dumps(payload))})\\nsys.exit({rc})\\n")
+        probe.chmod(probe.stat().st_mode | stat.S_IEXEC)
+        old = os.environ.get("HEADROOM_BIN")
+        os.environ["HEADROOM_BIN"] = str(probe)
+        try:
+            return check_headroom(force=False, required=True)
+        finally:
+            if old is None:
+                os.environ.pop("HEADROOM_BIN", None)
+            else:
+                os.environ["HEADROOM_BIN"] = old
+
+assert run_case({"ok": True, "signal": "GREEN", "suggested_parallelism_local": 2}, 0)["status"] == "ok"
+assert run_case({"ok": True, "signal": "YELLOW", "suggested_parallelism_local": 1}, 1)["status"] == "ok"
+
+for bad_payload, bad_rc in [
+    ({"ok": True, "signal": "YELLOW", "suggested_parallelism_local": 0}, 1),
+    ({"ok": False, "signal": "RED", "suggested_parallelism_local": 0}, 1),
+    ({"ok": True}, 1),
+]:
+    try:
+        run_case(bad_payload, bad_rc)
+        raise AssertionError(f"expected refusal for {bad_payload} rc={bad_rc}")
+    except SystemExit:
+        pass
+print("HEADROOM_CONTRACT_OK")
+`;
+    const r = spawnSync(py, ["-c", code], { cwd: ROOT, encoding: "utf8" });
+    assert.equal(r.status, 0, r.stderr || r.stdout);
+    assert.match(r.stdout, /HEADROOM_CONTRACT_OK/);
+  });
 });
 
 function spawnWithLockRetry(cmd, args, opts, attempts = 8) {

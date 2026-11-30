@@ -133,10 +133,30 @@ def check_headroom(*, force: bool = False, required: bool = False) -> dict:
         except json.JSONDecodeError:
             payload = {"raw": proc.stdout.strip()}  # code structure (not a sourced data table)
 
-    # headroom.py --json: {ok: bool, problems: [], ...}; exit 0 ok / 1 constrained
+    # headroom.py --json emits:
+    #   GREEN:  returncode=0, ok=True,  signal="GREEN",  suggested_parallelism_local>=1
+    #   YELLOW: returncode=1, ok=True,  signal="YELLOW", suggested_parallelism_local>=1
+    #           (admits a single serialized background job under IngestLock + taskpolicy -b)
+    #   RED:    returncode=1, ok=False, signal="RED",    suggested_parallelism_local=0
+    # Legacy probes without a signal field still treat any non-zero exit or ok=False as constrained.
     ok = payload.get("ok")
-    constrained = proc.returncode != 0 or ok is False
-    status = "ok" if (ok is True and proc.returncode == 0) else "constrained" if constrained else "unknown"
+    signal = payload.get("signal")
+    local_slots = payload.get("suggested_parallelism_local", payload.get("suggested_parallelism"))
+    yellow_admitted = (
+        signal == "YELLOW"
+        and ok is True
+        and isinstance(local_slots, int)
+        and not isinstance(local_slots, bool)
+        and local_slots >= 1
+    )
+    constrained = (proc.returncode != 0 and not yellow_admitted) or ok is False or signal == "RED"
+    status = (
+        "ok"
+        if (ok is True and (proc.returncode == 0 or yellow_admitted))
+        else "constrained"
+        if constrained
+        else "unknown"
+    )
     result = {
         "status": status,
         "returncode": proc.returncode,
