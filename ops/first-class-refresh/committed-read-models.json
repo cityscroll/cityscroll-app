@@ -508,7 +508,8 @@
       ],
       "after": [
         "derived-json-build-boundary"
-      ]
+      ],
+      "note": "Refreshes the award-rank receipt and story signals from the current awards lookup before measuring reorder stability, and writes those artifacts only when every gate still passes. The stability rate remains complete."
     },
     {
       "id": "procurement-backtest",

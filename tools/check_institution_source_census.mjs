@@ -21,14 +21,21 @@ function rowsForAgency(rows, pattern) {
   return rows.filter((row) => re.test(String(row.agency_name ?? '')));
 }
 
-// Reviewed Checkbook additions for Department of Education. The served count
+// Reviewed Checkbook movements for Department of Education. The served count
 // may move from 4,677 to 4,679 only when the contract-id difference is exactly
-// these two rows. Both were registered on 2026-11-27, start on 2026-07-01,
-// and name the agency Department of Education. The 720-hour and 365-day
-// windows are unchanged. Any other difference still refuses.
+// these two additions and nothing is removed. It may also move when those two
+// additions arrive together with the one reviewed expiration below. Both
+// additions were registered on 2026-11-27, start on 2026-07-01, and name the
+// agency Department of Education. The expiration remains a registered Checkbook
+// contract; its award day, 2025-11-29, is before the 2025-11-30 floor. The
+// 720-hour and 365-day windows are unchanged. Any other difference still refuses.
 export const DOE_REVIEWED_CHECKBOOK_ADDITIONS = Object.freeze([
   'CT104020279762496',
   'CT104020279762526',
+]);
+
+export const DOE_REVIEWED_WINDOW_EXPIRATIONS = Object.freeze([
+  'CT104020263051489',
 ]);
 
 const DOE_AGENCY_PATTERN = /department of education|^education$|education admin|^doe$/i;
@@ -47,6 +54,35 @@ export function doeContractIds(rows) {
 
 export function loadServedDoeContractIds(browsePath = path.join(repoRoot, 'site/data/procurement_browse_rows.json')) {
   return doeContractIds(readProcurementBrowsePopulation(browsePath).rows);
+}
+
+export function doeCensusReviewRecord({ decision, previous, reviewedAt } = {}) {
+  const priorCount = decision.count - decision.added.length + decision.removed.length;
+  const shared = {
+    reviewed_at: reviewedAt,
+    reviewer: 'delegated reviewer',
+    authority: 'standing site-owner direction',
+    previous_reviewed_at: previous?.reviewed_at || null,
+    previous_doe_canonical_rows: priorCount,
+  };
+  if (decision.action === 'apply_reviewed_additions') {
+    return {
+      ...shared,
+      reason: '2 newly observed Department of Education Checkbook contracts registered 2026-11-27, inside the 365-day award window',
+      added_contract_ids: [...decision.added],
+      evidence_artifact: 'docs/evidence/authority-native-procurement/doe-census-2026-11-29/additions.csv',
+    };
+  }
+  if (decision.action === 'apply_reviewed_window_movement') {
+    return {
+      ...shared,
+      reason: '2 newly observed Department of Education Checkbook contracts registered 2026-11-27, and 1 expiration at the 365-day lower cutoff',
+      added_contract_ids: [...decision.added],
+      removed_contract_ids: [...decision.removed],
+      evidence_artifact: 'docs/evidence/authority-native-procurement/doe-census-2026-11-30/movement.csv',
+    };
+  }
+  throw new Error(`DOE census review record is not defined for ${decision?.action}`);
 }
 
 export function doeCensusCountDecision({ recordedIds, measuredIds, recordedCount } = {}) {
@@ -73,6 +109,14 @@ export function doeCensusCountDecision({ recordedIds, measuredIds, recordedCount
     && added.every((id, index) => id === expected[index]);
   if (exactAddition) {
     return { action: 'apply_reviewed_additions', count: measuredIds.size, added, removed };
+  }
+  const expectedRemoved = [...DOE_REVIEWED_WINDOW_EXPIRATIONS].sort();
+  const exactWindowMovement = added.length === expected.length
+    && added.every((id, index) => id === expected[index])
+    && removed.length === expectedRemoved.length
+    && removed.every((id, index) => id === expectedRemoved[index]);
+  if (exactWindowMovement) {
+    return { action: 'apply_reviewed_window_movement', count: measuredIds.size, added, removed };
   }
   return {
     action: 'refuse',
