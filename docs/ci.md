@@ -5,7 +5,9 @@
 The site owner approved trimming the merge-queue (`merge_group`) build to the
 checks that depend on the merge base, so a queue entry finishes in roughly
 15–20 minutes instead of 45+. Every `pull_request` run and every post-merge
-`push` to `main` keeps the full check set.
+`push` to `main` keeps the full check set apart from the changelog-only,
+docs-only, and focused homepage content paths, which retain the required check
+contexts while running their bounded checks.
 
 Only the slow browser-driven classes are trimmed on `merge_group`: accessibility
 shards and their aggregator, plus the performance serial baseline and raw-sample shards.
@@ -39,7 +41,10 @@ forever. After this trim lands, apply these exact lists to that ruleset (via
 These jobs must still run and report on merge-group builds even when they are
 not ruleset-required contexts:
 
-- every Unit family and the `Unit tests (site + worker)` aggregator
+- the `Unit tests (site + worker)` aggregator on every build; its Unit families
+  run unless the diff takes the changelog-only, docs-only, or focused homepage
+  content fast path described in
+  [`docs/release/cloudflare-native-builds.md`](release/cloudflare-native-builds.md#homepage-copy-changes)
 - every Time-travel shifted family (`Time-travel (…)` matrix)
 - `Merge-group inventory preflight`
 - `Shared browser site artifact`
