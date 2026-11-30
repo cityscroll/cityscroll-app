@@ -1,25 +1,10 @@
-const preference = "cityscroll_start_preview=";
-const startPage = document.body.hasAttribute("data-start-page");
-
 const links = [
-  ["/start/", "Homepage"],
+  ["/", "Homepage"],
   ["/wincitywork/", "WinCityWork"],
   ["/browse/", "CityScroll Data Hub"],
   ["/about.html", "About"],
   ["/about.html?intent=general#fbmessage", "Contact"],
 ];
-
-function previewPreference() {
-  return document.cookie.split(";")
-    .map(cookie => cookie.trim())
-    .find(cookie => cookie.startsWith(preference))
-    ?.slice(preference.length);
-}
-
-function setPreview(enabled) {
-  const security = location.protocol === "https:" ? "; Secure" : "";
-  document.cookie = `${preference}${enabled ? "1" : "0"}; Path=/; SameSite=Lax${security}`;
-}
 
 function loadPreviewStyles() {
   if (document.querySelector('link[href="/start/preview.css"]')) return;
@@ -37,7 +22,6 @@ function normalizePath(pathname) {
 
 function renderNavigation() {
   document.querySelector("#cityscroll-start-nav")?.remove();
-  if (!startPage && previewPreference() !== "1") return;
   loadPreviewStyles();
   const nav = document.createElement("nav");
   nav.id = "cityscroll-start-nav";
@@ -56,11 +40,7 @@ function renderNavigation() {
   document.body.prepend(nav);
 }
 
-if (startPage) setPreview(true);
-
-if (startPage || previewPreference() === "1") {
-  renderNavigation();
-  window.addEventListener("pageshow", event => {
-    if (event.persisted) renderNavigation();
-  });
-}
+renderNavigation();
+window.addEventListener("pageshow", event => {
+  if (event.persisted) renderNavigation();
+});

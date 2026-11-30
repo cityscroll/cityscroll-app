@@ -84,7 +84,12 @@ import { handleVendorProfile, refreshVendorProfiles } from "./vendor_profile.mjs
 import { handleOrganizationSearch } from "./organization_search_route.mjs";
 import { handleMirror } from "./mirror.mjs";
 import { handleDataPlaneRequest } from "./lib/data_plane_origin.mjs";
-import { startPreviewRequest, startPreviewResponse, usesStartPreview } from "../../site/start/response.mjs";
+import {
+  handleStartHomepage,
+  startPreviewRequest,
+  startPreviewResponse,
+  startRedirectResponse,
+} from "../../site/start/response.mjs";
 import { handleHearings, handleMeetingICS, refreshHearings } from "./hearings.mjs";
 import { handleLandUpcomingHearings, refreshLandUpcomingHearings } from "./land_upcoming_hearings.mjs";
 import { handleZapProjectsLookup, refreshZapProjectsLookup } from "./zap_projects_lookup.mjs";
@@ -515,18 +520,21 @@ const worker = {
       return handleCostControlProbe(request, env);
     }
     if (MIRROR_HOSTS.has(hostname)) {
-      const preview = hostname === "cityscroll.org" && request.method === "GET" && usesStartPreview(request);
-      if (preview && pathname === "/" && !search) {
-        return new Response(null, { status: 302, headers: { Location: "/start/", "Cache-Control": "private, no-store" } });
+      if ((pathname === "/start" || pathname === "/start/") && (request.method === "GET" || request.method === "HEAD")) {
+        return startRedirectResponse(search);
+      }
+      if (pathname === "/" && !search && (request.method === "GET" || request.method === "HEAD")) {
+        return handleStartHomepage(request);
       }
       const nearYouDocument = isNearYouDocumentPath(pathname);
       const followingDocument = pathname === "/following" || pathname === "/following/" || pathname === "/following/personal";
-      const previewDocument = preview && (nearYouDocument || followingDocument)
+      const navDocument = hostname === "cityscroll.org" && request.method === "GET"
+        && (nearYouDocument || followingDocument)
         && (request.headers.get("Sec-Fetch-Dest") === "document" || request.headers.get("Accept")?.includes("text/html"));
-      const siteRequest = previewDocument ? startPreviewRequest(request) : request;
+      const siteRequest = navDocument ? startPreviewRequest(request) : request;
       const siteResponse = async (response) => {
         const resolved = await response;
-        return previewDocument ? startPreviewResponse(resolved) : resolved;
+        return navDocument ? startPreviewResponse(resolved) : resolved;
       };
       // Site root `/` and `/near-you` share the local discovery shell; deferred
       // JSON remains under `/near-you/deferred.json`.

@@ -2,13 +2,16 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { FEEDBACK_CATEGORIES } from "../worker/src/lib/feedback.mjs";
+import { START_HOMEPAGE_HTML } from "../site/start/response.mjs";
 
 const html = readFileSync(new URL("../site/start/index.html", import.meta.url), "utf8");
 const preview = readFileSync(new URL("../site/start/preview.mjs", import.meta.url), "utf8");
 const about = readFileSync(new URL("../site/about.html", import.meta.url), "utf8");
 
-test("the candidate homepage gives each visitor intent one route", () => {
-  assert.match(html, /<a href="\/start\/" aria-current="page">Homepage<\/a>/);
+test("the promoted homepage gives each visitor intent one route and stays synced with the Worker module", () => {
+  assert.equal(START_HOMEPAGE_HTML, html);
+  assert.match(html, /<link rel="canonical" href="https:\/\/cityscroll\.org\/">/);
+  assert.match(html, /<a href="\/" aria-current="page">Homepage<\/a>/);
   assert.match(html, /<a href="\/wincitywork\/">WinCityWork<\/a>/);
   assert.match(html, /<a href="\/browse\/">CityScroll Data Hub<\/a>/);
   assert.match(html, /<a href="\/about\.html">About<\/a>/);
@@ -23,17 +26,16 @@ test("the candidate homepage gives each visitor intent one route", () => {
   assert.match(html, /wider than the City Record alone/);
   assert.match(html, /href="\/guide\/reference\/sources-and-coverage\/"/);
   assert.match(html, /intent=beta#fbmessage/);
-  assert.match(html, /noindex, nofollow/);
+  assert.doesNotMatch(html, /noindex/);
+  assert.doesNotMatch(html, /href="\/start\/"/);
   assert.doesNotMatch(html, /Use preview navigation|Exit preview|id="start-feedback"|Search NYC records/);
-  assert.doesNotMatch(html, /href="\/"/);
 });
 
-test("candidate navigation stays on and no longer offers a preview switch or exit", () => {
-  assert.match(preview, /\["\/start\/", "Homepage"\]/);
+test("site navigation stays on unconditionally without a preview cookie, switch, or exit control", () => {
+  assert.match(preview, /\["\/", "Homepage"\]/);
   assert.match(preview, /CityScroll Data Hub/);
   assert.match(preview, /intent=general#fbmessage/);
-  assert.match(preview, /if \(startPage\) setPreview\(true\)/);
-  assert.doesNotMatch(preview, /Exit preview|start-toggle|start-feedback|location\.assign\("\/"\)/);
+  assert.doesNotMatch(preview, /\["\/start\/"|cityscroll_start_preview|Exit preview|start-toggle|start-feedback|location\.assign\("\/"\)/);
 });
 
 test("About keeps feedback, research questions, and beta signup on the same form", () => {
