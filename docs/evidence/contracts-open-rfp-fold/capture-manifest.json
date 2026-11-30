@@ -5,42 +5,42 @@
   "surface": "Contracts browse shell. The first open solicitation is above the fold, market context stays closed until asked, and a contract filter clears in one click.",
   "revision": "391a930bccd7684e5de410e4470fd491f652d19a",
   "runner": "test/functional/contracts_open_rfp_fold.py",
-  "data_vintage": "2026-11-29T02:24:01.261Z",
+  "data_vintage": "2026-11-30T19:17:16.451Z",
   "captures": [
     {
-      "assertion": "At 1440 by 900 the first open solicitation card starts at y=588, above the fold, with the weekly email signup below the list.",
+      "assertion": "At 1440 by 900 the first open solicitation card starts at y=574, above the fold, with the weekly email signup below the list.",
       "population": "measured",
       "viewport": {"width": 1440, "height": 900},
       "route": "/browse/contracts/",
-      "sha256": "e7c3b68f7864fe884de060fec34aad710b332c35402439bc079914ab1e710cf5"
+      "sha256": "b328eb5e108a9f8995e73dbd24d69937ddda7ff45ae8dfd5fe462562f3c8dd87"
     },
     {
       "assertion": "Opening Market context shows the five population headings: what is large, two distinct facts, this buyer's registered contracting history, who receives this contract value, and City Record match coverage.",
       "population": "measured",
       "viewport": {"width": 1440, "height": 900},
       "route": "/browse/contracts/",
-      "sha256": "1f1affbc0134b4cdb30b05996cde675bb4949736a44dea4d92aee7e191046150"
+      "sha256": "63ce0096240e3b2b633d95344475767317c3f33928764d64ebaf641d788aaeca"
     },
     {
-      "assertion": "At 390 by 844 the first open solicitation card starts at y=587, above the fold.",
+      "assertion": "At 390 by 844 the first open solicitation card starts at y=596, above the fold.",
       "population": "measured",
       "viewport": {"width": 390, "height": 844},
       "route": "/browse/contracts/",
-      "sha256": "cd157fd1675171746cec895ffa25ef7b6c0dfc14c3583c0de306a17e39fcccb1"
+      "sha256": "a8aac3bba8f839321e64ba9ff1901401b7bf13701cfd73397cf6d9bb0943be3f"
     },
     {
       "assertion": "On a narrow screen, Market context still opens onto the same five population headings.",
       "population": "measured",
       "viewport": {"width": 390, "height": 844},
       "route": "/browse/contracts/",
-      "sha256": "8c0552edd7a5b026a3fe9646d0586a03bec336076c537cdb01f55154c2dec1b8"
+      "sha256": "a6249e6afe79f63bbd0655f4a2ca82202235641a42077c49af8a7db7da5859c3"
     },
     {
       "assertion": "A deep link with mode=award and ap_contract_id shows a contract chip, and one click removes that parameter.",
       "population": "measured",
       "viewport": {"width": 1440, "height": 900},
       "route": "/browse/contracts/?mode=award&ap_contract_id=CT184620268807153",
-      "sha256": "09f45e8a677baf1cea136e7c35143b198cb15df0aac7af2ed6bc65c8ef09c85c"
+      "sha256": "2207fb53e4c4f4ba7b448040af7892318bf949cc20d3b0c288e2ae98e171ee91"
     }
   ]
 }

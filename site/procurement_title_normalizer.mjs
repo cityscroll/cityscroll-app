@@ -8,6 +8,8 @@
  * Counts and match flags are copied only from fields the record already has.
  */
 
+import { publishedDisplayTitle } from "./display_title.mjs";
+
 const ACRONYMS = new Set([
   "NYC", "FDNY", "DEP", "DCAS", "M/WBE", "MWBE", "RFP", "RFPS", "HVAC", "IT",
   "NYCHA", "MTA", "DSNY", "DOT", "DOE", "NYPD", "HPD", "DOB", "DOF", "DPR",
@@ -140,6 +142,53 @@ export function connectionBadgesFromRecord(record = {}) {
   const priorAwards = integerField(record, ["prior_agency_award_count"]);
   if (priorAwards != null) badges.prior_agency_award_count = priorAwards;
   return Object.keys(badges).length ? badges : null;
+}
+
+/** Card title fields. A stored display title is kept; otherwise the published title is recased. */
+export function moneyCardDisplay(row) {
+  const source = typeof row?.raw_title === "string" ? row.raw_title : (row?.short_title || row?.title || "");
+  const published = typeof source === "string" ? source : "";
+  const stored = publishedDisplayTitle(row?.display_title);
+  const normalized = stored
+    ? { display_title: stored, raw_title: published, identifiers: row.identifiers || null }
+    : normalizeProcurementTitle(published, {
+      pin: row?.pin || null,
+      epin: row?.epin || row?.identifiers?.epin || null,
+      contract_id: row?.contract_id || row?.identifiers?.contract_id || null,
+      request_id: row?.request_id || null,
+    });
+  return {
+    ...normalized,
+    display_title: publishedDisplayTitle(normalized.display_title) || null,
+    connection_badges: row?.connection_badges || connectionBadgesFromRecord(row),
+  };
+}
+
+/** Observed connection chips. The page supplies translation and escaping. */
+function moneyConnectionChipsHtml(badges, translate, escapeHtml) {
+  if (!badges || typeof badges !== "object" || typeof translate !== "function" || typeof escapeHtml !== "function") return "";
+  const chips = [];
+  if (badges.passport_rfx_matched === true) chips.push(`<span class="tag">${escapeHtml(translate("money_passport_rfx_chip"))}</span>`);
+  if (Number.isInteger(badges.pdf_listing_count)) chips.push(`<span class="tag">${escapeHtml(translate("money_pdf_count_chip", { n: String(badges.pdf_listing_count) }))}</span>`);
+  if (Number.isInteger(badges.prior_agency_award_count)) chips.push(`<span class="tag">${escapeHtml(translate("money_prior_awards_chip", { n: String(badges.prior_agency_award_count) }))}</span>`);
+  return chips.length ? `<p class="money-connection-chips">${chips.join(" ")}</p>` : "";
+}
+
+/** Quiet identifier, published title, connection chips, and the readiness link. */
+export function moneyNoticeExtrasHtml(row, shown, isAward, translate, escapeHtml) {
+  const title = shown?.display_title || "";
+  const epin = shown?.identifiers?.epin && shown.identifiers.epin !== row?.pin
+    ? ` <span class="pin">${escapeHtml(translate("money_epin_chip", { id: shown.identifiers.epin }))}</span>`
+    : "";
+  const publishedText = publishedDisplayTitle(shown?.raw_title);
+  const published = publishedText && publishedText !== title
+    ? `<span class="money-title-published">${escapeHtml(translate("money_published_as"))}: ${escapeHtml(shown.raw_title)}</span>`
+    : "";
+  const chips = moneyConnectionChipsHtml(shown?.connection_badges, translate, escapeHtml);
+  const readiness = !isAward && row?.request_id
+    ? `<p class="money-wincitywork"><a href="/wincitywork/?request_id=${encodeURIComponent(row.request_id)}">${escapeHtml(translate("money_wincitywork_readiness"))}</a></p>`
+    : "";
+  return { epin, published, after: `${chips}${readiness}` };
 }
 
 /** Additive list-card fields. Existing keys, including short_title, stay put. */

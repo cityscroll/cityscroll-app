@@ -207,7 +207,6 @@ site/data/rules_sources/verification_receipts/rulemaking_sibling_stitch_2026-08-
 site/data/sbs_certified_businesses.json
 site/data/sbs_certified_businesses/rows-000.json
 site/data/sbs_certified_businesses/rows-006.json
-site/data/shared_procurement_read_model/shard-000.json
 site/data/source_health_observations.json
 site/data/source_vintage_alternates.json
 site/data/source_vintage_observations.json
@@ -266,6 +265,7 @@ warehouse/fixtures/zap-projects/product_seed.csv
 warehouse/fixtures/zap-projects/sample.csv
 warehouse/lib/attachment_tables_extract.py
 warehouse/lib/attachment_text_extract.py
+warehouse/lib/ocp_catalog_freshness.mjs
 warehouse/lib/procurement_parcel_relations.mjs
 warehouse/receipts/proof/analytics_registered_contracts_population_latest.json
 warehouse/receipts/proof/att01_attachment_metadata_latest.json

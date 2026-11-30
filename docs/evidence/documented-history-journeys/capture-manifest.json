@@ -576,7 +576,8 @@
         "site/analytical_projection.mjs",
         "site/analytics_surface_taxonomy.mjs",
         "site/beta-flags.json",
-        "site/i18n.js"
+        "site/i18n.js",
+        "site/search/index.html"
       ]
     }
   },
@@ -1316,7 +1317,7 @@
       },
       {
         "path": "site/i18n.js",
-        "sha256": "d8adf5cf05b801f75fdc043a82a153e5ded3a8dee4ef2f789d74ef6651f98284"
+        "sha256": "8cc846a2bc256fbb1814b9b40fa545db7a4c2aa5a8b7a673b16596405d9731b1"
       },
       {
         "path": "site/land_view_state.mjs",
@@ -1400,7 +1401,7 @@
       },
       {
         "path": "site/search/index.html",
-        "sha256": "4283bca482c0d48e825f35e96c4c1a677b229aa285f9e9d2d942a76698febc93"
+        "sha256": "18feb0d1e0a9427b77e6b233228b12ae8a21c66cb662016824aab5880bfa4548"
       },
       {
         "path": "site/search_activity_receipt.mjs",

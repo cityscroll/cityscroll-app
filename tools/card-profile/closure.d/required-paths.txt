@@ -726,6 +726,7 @@ site/procurement_process_state_vocabulary.mjs
 site/procurement_process_watch.mjs
 site/procurement_read_model_shards.mjs
 site/procurement_search_producer.mjs
+site/procurement_title_normalizer.mjs
 site/product_updates_source.mjs
 site/project_calendar.mjs
 site/project_connections.mjs

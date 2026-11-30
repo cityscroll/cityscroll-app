@@ -993,7 +993,10 @@
   #tab-money .money-domain-intro{margin-bottom:var(--space-1);padding-bottom:var(--space-1)}
   #tab-money .lens-intro-heading{margin-bottom:2px}
   #tab-money .lens-intro-deck{margin:0;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
-  #tab-money .lens-intro-signpost{margin:0}
+  #tab-money .lens-intro-signpost{display:none}
+  #tab-money .money-facet-rail{display:flex;align-items:center;gap:6px;min-width:0}
+  #tab-money .lens-primary-label{margin:0;white-space:nowrap}
+  #tab-money #money-method-primary:not([hidden]){display:flex;align-items:center;gap:6px;min-width:0}
   #tab-money .money-facet-rails{grid-template-columns:minmax(0,1fr) auto;margin-top:var(--space-1)}
   #tab-money .lens-primary-rail{margin-top:2px}
   #tab-money .money-method-slot{min-height:0}
@@ -1023,13 +1026,14 @@
     #tab-money .lens-toolbar.money-toolbar :is(input,select){min-width:0;width:100%}
     #tab-money .lens-toolbar-actions{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;overflow-x:auto;grid-column:1 / -1}
     #tab-money .nlbox{display:none}
+    #tab-money .money-method-slot{display:none}
     #tab-money .money-facet-rail{display:flex;align-items:center;gap:6px;min-width:0}
     #tab-money .lens-primary-label{margin:0;white-space:nowrap}
     #tab-money #money-method-primary{display:flex;align-items:center;gap:6px;min-width:0}
     #tab-money .lens-resultbar{flex-wrap:nowrap;align-items:center}
     #tab-money .lens-sort{flex-wrap:nowrap}
     #tab-money .grid{margin-top:0}
-    #contracts-market-context{margin:2px 0}
+    #contracts-market-context{margin:0}
     #tab-money .panel .panelbar{padding:2px 8px}
   }
   .tax-lien-panel{margin:0 0 20px;padding:18px;background:var(--card);border:1px solid var(--rule);border-inline-start:5px solid var(--oxblood);border-radius:10px;box-shadow:var(--shadow)}
@@ -2095,10 +2099,10 @@
       </form>
     </section>
     <div class="home-cta" id="homeCta">
-        <p class="home-cta-prompt" id="homeCtaPrompt" data-i18n="browse_cta_prompt">Want email updates on this?</p>
-        <p class="home-cta-action"><a href="/following/?onboarding=1" id="homeCtaTopics" data-i18n="home_cta_topics">Choose what to follow</a></p>
-        <p class="home-cta-session"><a id="homeCtaManage" href="/following/#your-following" data-i18n="home_cta_open_watches" hidden>Open your watches</a></p>
-      </div>
+              <p class="home-cta-prompt" id="homeCtaPrompt" data-i18n="browse_cta_prompt">Want email updates on this?</p>
+              <p class="home-cta-action"><a href="/following/?onboarding=1" id="homeCtaTopics" data-i18n="home_cta_topics">Choose what to follow</a></p>
+              <p class="home-cta-session"><a id="homeCtaManage" href="/following/#your-following" data-i18n="home_cta_open_watches" hidden>Open your watches</a></p>
+            </div>
     <div class="cr-rule cr-rule--mid"></div>
     <nav class="now-entry-row" aria-label="Primary">
       <a class="now-entry" href="/now/"><strong data-i18n="now_title">Now</strong><span data-i18n="now_entry_link">See deadlines and upcoming events</span></a>
@@ -2396,10 +2400,12 @@
       <div class="contracts-analytics-timing" id="contracts-analytics-timing" hidden role="group" aria-labelledby="contracts-analytics-heading"></div>
       <ol class="contracts-analytics-groups" id="contracts-analytics-groups"></ol>
       <p class="contracts-analytics-note" id="contracts-analytics-note"></p>
-      <details class="contracts-analytics-coverage" id="contracts-analytics-coverage" open>
-        <summary id="contracts-analytics-coverage-disclosure" data-i18n="analytics_coverage_disclosure">Data coverage/methodology</summary>
-        <div class="contracts-analytics-coverage-body">
+      <details class="contracts-analytics-coverage" id="contracts-analytics-coverage">
+        <summary id="contracts-analytics-coverage-disclosure">
           <h3 id="contracts-analytics-coverage-heading" data-i18n="analytics_coverage_heading">City Record match coverage</h3>
+          <span data-i18n="analytics_coverage_disclosure">Data coverage/methodology</span>
+        </summary>
+        <div class="contracts-analytics-coverage-body">
           <p class="contracts-analytics-coverage-deck" data-i18n="analytics_coverage_deck">CityScroll found or did not find an exact City Record award notice for each registered contract. Contracts without a PIN remain a separate missing-evaluation state.</p>
           <div class="contracts-analytics-coverage-controls" role="group" aria-label="City Record coverage controls" data-i18n-aria="analytics_coverage_controls_aria">
             <div class="field"><label for="analytics-coverage-threshold" data-i18n="analytics_coverage_threshold">Minimum registered value</label><select id="analytics-coverage-threshold"><option value="100000" selected data-i18n="analytics_coverage_over_100k">$100,000 and over</option><option value="0" data-i18n="analytics_coverage_all_values">All registered values</option></select></div>
@@ -2453,6 +2459,7 @@
       </div>
     </div>
     <div class="money-below-results" id="money-below-results">
+      
       <details class="lens-method money-method">
               <summary class="lens-method-summary" data-i18n="property_how_it_works">How this list works</summary>
               <p class="money-how-modes" data-i18n="money_how_modes">Open RFPs lists solicitations still accepting responses. Recent Awards lists awarded and registered contracts, including small purchases and PASSPort-only registrations.</p>

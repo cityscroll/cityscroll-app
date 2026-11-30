@@ -1,5 +1,5 @@
 import { noticeDisplayTitle } from "../display_title.mjs";
-import { connectionBadgesFromRecord, normalizeProcurementTitle } from "../procurement_title_normalizer.mjs";
+import { moneyCardDisplay, moneyNoticeExtrasHtml } from "../procurement_title_normalizer.mjs";
 import { resolveAgencyIdentity } from "../agency_identity.mjs";
 import { scopedHistoryGap as hasScopedHistoryGap } from "../money_scope_consistency.mjs";
 import { moneyClosingWeekHash, moneyLocationBasisHref } from "../money_scope_links.mjs";
@@ -369,16 +369,7 @@ function renderMoneyActiveFilters(){
     minAmount:filter.minAmount, ...moneyNlResolved,
   });
   box.innerHTML=interpretedSearchRowHTML("money", filter, items.map(moneyActiveFilterChip));
-  const contractId=analyticalUrlFilters().contract_id;
-  if(contractId){
-    box.insertAdjacentHTML("beforeend", `<span class="qchip" data-active-contract-id="${escUiHtml(contractId)}">${escUiHtml(t("money_active_contract"))} <b>${escUiHtml(contractId)}</b> <button type="button" class="mini" data-clear-ap="ap_contract_id">${escUiHtml(t("clear_filters_btn"))}</button></span>`);
-    box.querySelector("[data-clear-ap]")?.addEventListener("click", ()=>{
-      const url=new URL(location.href);
-      url.searchParams.delete("ap_contract_id");
-      history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
-      search();
-    });
-  }
+  bindMoneyContractFilterChip(box, analyticalUrlFilters().contract_id, { t, esc: escUiHtml, search });
   const scopeChip=routeScopeFacetChip();
   if(scopeChip) box.insertAdjacentHTML("beforeend",`<div class="active-scope-state" role="status">${scopeChip}</div>`);
   const locationSummary=globalThis.MoneyActionLocations?.moneyLocationFilterSummaryHTML?.(moneyLocationFilter,{t,esc:escUiHtml});
@@ -1475,29 +1466,6 @@ function moneyListCardInteractionsHTML(r, titleMarkup, today=todayISO()){
     newTabLabel:t("ext_link_new_tab_sr"),
   });
 }
-function moneyCardDisplay(row){
-  const published = typeof row?.raw_title === "string" ? row.raw_title : String(row?.short_title || row?.title || "");
-  const normalized = typeof row?.display_title === "string" && row.display_title
-    ? { display_title: row.display_title, raw_title: published, identifiers: row.identifiers || null }
-    : normalizeProcurementTitle(String(row?.short_title || row?.title || ""), {
-      pin: row?.pin || null,
-      epin: row?.epin || row?.identifiers?.epin || null,
-      contract_id: row?.contract_id || row?.identifiers?.contract_id || null,
-      request_id: row?.request_id || null,
-    });
-  return {
-    ...normalized,
-    connection_badges: row?.connection_badges || connectionBadgesFromRecord(row),
-  };
-}
-function moneyConnectionChips(badges){
-  if(!badges || typeof badges !== "object") return "";
-  const chips = [];
-  if(badges.passport_rfx_matched === true) chips.push(`<span class="tag">${escUiHtml(t("money_passport_rfx_chip"))}</span>`);
-  if(Number.isInteger(badges.pdf_listing_count)) chips.push(`<span class="tag">${escUiHtml(t("money_pdf_count_chip", {n: String(badges.pdf_listing_count)}))}</span>`);
-  if(Number.isInteger(badges.prior_agency_award_count)) chips.push(`<span class="tag">${escUiHtml(t("money_prior_awards_chip", {n: String(badges.prior_agency_award_count)}))}</span>`);
-  return chips.length ? `<p class="money-connection-chips">${chips.join(" ")}</p>` : "";
-}
 function moneyRowHTML(r, i, terms){
   const typedStages=(Array.isArray(r.procurement_stages)?r.procurement_stages:(r.primary_stage?[r.primary_stage]:[]))
     .map(stage=>String(stage||"").trim().toLowerCase());
@@ -1508,15 +1476,7 @@ function moneyRowHTML(r, i, terms){
     : deadlineTag(r.due_date);
   const shown = moneyCardDisplay(r);
   const title = shown.display_title || noticeDisplayTitle(r), ev = resultMatchEvidence(title, matchText(r), terms);
-  const publishedLine = shown.raw_title && shown.raw_title !== title
-    ? `<span class="money-title-published">${escUiHtml(t("money_published_as"))}: ${escUiHtml(shown.raw_title)}</span>`
-    : "";
-  const epin = shown.identifiers?.epin && shown.identifiers.epin !== r.pin
-    ? ` <span class="pin">${escUiHtml(t("money_epin_chip", {id: shown.identifiers.epin}))}</span>`
-    : "";
-  const readiness = !isAward && r.request_id
-    ? `<p class="money-wincitywork"><a href="/wincitywork/?request_id=${encodeURIComponent(r.request_id)}">${escUiHtml(t("money_wincitywork_readiness"))}</a></p>`
-    : "";
+  const extra = moneyNoticeExtrasHtml(r, shown, isAward, t, escUiHtml);
   const mwbeChips = !isAward ? solicitationListChipsHTML(r) : "";
   const actionLocationChip=globalThis.MoneyActionLocations?.moneyActionLocationChipHTML?.(r,{t,esc:escUiHtml})||"";
   const interactions=moneyListCardInteractionsHTML(r,digTitleHTML(title,ev));
@@ -1532,10 +1492,9 @@ function moneyRowHTML(r, i, terms){
       ${reportMarkup}
       <p class="rmeta">${lead}<span class="lineage-slot"></span><span class="ragency" lang="en" dir="ltr">${agencyMention}</span>${vendorMention?` · ${vendorMention}`:""}${projectMention?` · ${projectMention}`:""} · ${fdate(r.start_date)}
         ${r.category_description? " · "+r.category_description : ""}<br>
-        ${usablePin(r.pin)? `<span class="pin">PIN ${escUiHtml(r.pin)}</span>` : `<span class="pin muted">${t("no_linkable_pin")}</span>`}${epin}${typeof moneyPinCandidateChipHTML==="function"?moneyPinCandidateChipHTML(r):""}
-        ${publishedLine}</p>
-      ${moneyConnectionChips(shown.connection_badges)}
-      ${readiness}
+        ${usablePin(r.pin)? `<span class="pin">PIN ${escUiHtml(r.pin)}</span>` : `<span class="pin muted">${t("no_linkable_pin")}</span>`}${extra.epin}${typeof moneyPinCandidateChipHTML==="function"?moneyPinCandidateChipHTML(r):""}
+        ${extra.published}</p>
+      ${extra.after}
       ${mwbeChips}
       ${actionLocationChip}
       ${typeof renderProcurementRowCoverageHtml === "function" ? renderProcurementRowCoverageHtml(r, { translate: t }) : ""}
