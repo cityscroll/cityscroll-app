@@ -1,4 +1,12 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":21,"first_ordinal":35119,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":21,"first_ordinal":35112,"entries":[
+{"s":"CONGREGATION BEN BEISY","n":[["CONGREGATION BEN BEISY",1]],"x":{"irs":{"r":1,"i":["134094812"],"z":["10950"]}}},
+{"s":"CONGREGATION BEN CHESED","n":[["CONGREGATION BEN CHESED INC",1]],"x":{"irs":{"r":1,"i":["133968517"],"z":["10977"]}}},
+{"s":"CONGREGATION BEN ELUZER","n":[["CONGREGATION BEN ELUZER",1]],"x":{"irs":{"r":1,"i":["113056338"],"z":["11211"]}}},
+{"s":"CONGREGATION BEN MELECH","n":[["CONGREGATION BEN MELECH INC",1]],"x":{"irs":{"r":1,"i":["815299629"],"z":["10956"]}}},
+{"s":"CONGREGATION BENE NAHARAYIM","n":[["CONGREGATION BENE NAHARAYIM",1]],"x":{"irs":{"r":1,"i":["112693926"],"z":["11432"]}}},
+{"s":"CONGREGATION BENEFIT AVRUHOM","n":[["CONGREGATION BENEFIT AVRUHOM INC",1]],"x":{"irs":{"r":1,"i":["112683849"],"z":["11211"]}}},
+{"s":"CONGREGATION BENEI LEVY","n":[["CONGREGATION BENEI LEVY INC",1]],"x":{"irs":{"r":1,"i":["851884830"],"z":["11229"]}}},
+{"s":"CONGREGATION BENEI YAKOV C O BENJAMIN ISAACS ESQ","n":[["CONGREGATION BENEI YAKOV C O BENJAMIN ISAACS ESQ",1]],"x":{"irs":{"r":1,"i":["112431198"],"z":["11223"]}}},
 {"s":"CONGREGATION BERITH SHOLOM","n":[["CONGREGATION BERITH SHOLOM",1]],"x":{"irs":{"r":1,"i":["146014559"],"z":["12180"]}}},
 {"s":"CONGREGATION BET SHMUEL","n":[["CONGREGATION BET SHMUEL",1]],"x":{"irs":{"r":1,"i":["464111944"],"z":["11229"]}}},
 {"s":"CONGREGATION BETH AARON","n":[["CONGREGATION BETH AARON",1]],"x":{"irs":{"r":1,"i":["113221904"],"z":["11211"]}}},
@@ -1858,11 +1866,5 @@
 {"s":"CONSCIOUSNESS RESEARCH AND TRAINING PROJECT","n":[["CONSCIOUSNESS RESEARCH AND TRAINING PROJECT INC",1]],"x":{"irs":{"r":1,"i":["133020617"],"z":["10589"]}}},
 {"s":"CONSELYEA ST BLOCK ASSOC","n":[["CONSELYEA ST. BLOCK ASSOC. INC",1]],"x":{"ocp":{"r":1,"a":2235105,"l":"2006-06-14","i":["20060607036"]}}},
 {"s":"CONSELYEA ST BLOCK ASSOCIATION","n":[["Conselyea St. Block Association",1],["Conselyea St. Block Association. Inc.",1]],"x":{"ocp":{"r":2,"a":2535171,"l":"2016-02-16","i":["20160208004","20140813005"]}}},
-{"s":"CONSELYEA STREET BLOCK ASSOC","n":[["CONSELYEA STREET BLOCK ASSOC INC",1]],"x":{"irs":{"r":1,"i":["112347180"],"z":["11211"]}}},
-{"s":"CONSELYEA STREET BLOCK ASSOCIATION","n":[["CONSELYEA STREET BLOCK ASSOCIATION, INC",1],["Conselyea Street Block Association",1],["Conselyea Street Block Association Inc.",1],["Conselyea Street Block Association, Inc.",1]],"x":{"ocp":{"r":4,"a":6576301,"l":"2019-02-22","i":["20190214015","20170302006","20131210002","20031001027"]}}},
-{"s":"CONSENSUS","n":[["Consensus LLC",2]],"x":{"ocp":{"r":1,"a":376937.02,"l":"2023-08-02","i":["20230727104"]},"ppt":{"r":1,"a":376937.02,"l":"2023-07-26","i":["CT1-856-20238806216"]}}},
-{"s":"CONSENSUS SYSTEMS TECHNOLOGIES","n":[["Consensus Systems Technologies Corporation",1]],"x":{"sbs":{"r":1,"i":["369075"],"z":["11358"],"p":["MBE"]}}},
-{"s":"CONSERV FLAG","n":[["CONSERV FLAG COMPANY",1]],"x":{"ocp":{"r":1,"a":12096,"l":"2004-03-09","i":["20040302035"]}}},
-{"s":"CONSERV-A-TREE","d":[["CONSERV-A-TREE",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-67BJR-CR"],"z":["11746"]}}},
-{"s":"CONSERVATION AWARENESS FOUNDATION","n":[["CONSERVATION AWARENESS FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["161514649"],"z":["12603"]}}}
+{"s":"CONSELYEA STREET BLOCK ASSOC","n":[["CONSELYEA STREET BLOCK ASSOC INC",1]],"x":{"irs":{"r":1,"i":["112347180"],"z":["11211"]}}}
 ]}

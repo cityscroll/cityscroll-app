@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "title": "Population-backed procurement spine observations for entity intelligence",
-  "observed_on": "2026-11-29",
-  "generated_at": "2026-11-29T02:23:37.471Z",
+  "observed_on": "2026-11-30",
+  "generated_at": "2026-11-30T13:40:49.438Z",
   "receipts": {
     "passport_join": "site/data/passport_sources/verification_receipts/passport_public_2026-07-30.json",
     "source_coverage": "entity_resolution/source_coverage.json",
@@ -54,48 +54,48 @@
       "coverage_status": "measured",
       "population_backed": true,
       "source_url": "https://www.checkbooknyc.com/api",
-      "pulled_at": "2026-11-29T02:23:37.471Z",
+      "pulled_at": "2026-11-30T13:40:49.438Z",
       "population": {
-        "api_transaction_rows": 41196,
-        "normalized_unique_contracts": 30154,
+        "api_transaction_rows": 41213,
+        "normalized_unique_contracts": 30171,
         "fiscal_years": [
           2025,
           2026,
           2027
         ],
-        "sha256": "96f451dd867b7c75e9ba8e74cae86deec0ec01dcb0b4dbbeae20264abfbaf13c"
+        "sha256": "843fcb5ce6fc26ee3d370fc827c655a791d5793c7cd65ac802ca1bcb1c8615b3"
       },
       "overlap": {
-        "checkbook_contracts": 30154,
+        "checkbook_contracts": 30171,
         "exact_overlap_buckets": {
           "passport_and_city_record": 3829,
           "passport_only": 1864,
           "city_record_only": 1354,
-          "new_unique": 23107
+          "new_unique": 23124
         },
         "passport": {
           "matched_contracts": 5693,
           "by_contract_id": 5562,
           "by_pin_epin": 4952,
-          "rate": 0.1887975061351728,
+          "rate": 0.18869112724139073,
           "denominator": "normalized Checkbook contracts in the collected fiscal-year window"
         },
         "city_record": {
           "matched_checkbook_contracts": 5183,
-          "checkbook_rate": 0.17188432712078,
+          "checkbook_rate": 0.17178747804182826,
           "matched_modern_awards": 5131,
           "modern_awards_with_pin": 5966,
           "modern_award_rate": 0.8600402279584312,
           "denominator": "City Record Recent Contract Awards since 2025-01-01 with an exact PIN"
         },
-        "new_unique_contract_ids": 23107,
+        "new_unique_contract_ids": 23124,
         "acceptance_rule": "normalized exact contract_id or exact PIN/EPIN only; names are not join keys"
       },
       "section_denominator": {
         "status": "measured",
         "denominator": "normalized unique Checkbook contracts in the collected fiscal-year population",
-        "rows": 30154,
-        "source_population": 41196
+        "rows": 30171,
+        "source_population": 41213
       },
       "modern_awards": {
         "joined": 5131,
@@ -255346,6 +255346,666 @@
     ],
     "checkbook_contracts": [
       {
+        "prime_contract_id": "CT184620278803903",
+        "contract_id": "CT184620278803903",
+        "prime_vendor": "Our Temenos LLC",
+        "agency": "Department of Parks and Recreation",
+        "pin": "84627C0306001",
+        "award_method": "SMALL PURCHASE - UNDER $5,000",
+        "mwbe_category": "Women (Non-Minority)",
+        "duration": null,
+        "includes_subvendors": "Not Required",
+        "registration_date": "2026-11-28",
+        "start_date": "2026-11-19",
+        "date_ownership": {
+          "owner": "prime_vendor_slice",
+          "start_date_observations": [
+            "2026-11-19"
+          ],
+          "registration_date_observations": [
+            "2026-11-28"
+          ],
+          "conflicting_start_date_observations": false,
+          "conflicting_registration_date_observations": false
+        },
+        "industry": "Goods",
+        "purpose": "BKOPS-Flowering bulbs Brooklyn",
+        "document_code": "CT1",
+        "contract_type": "SUPPLIES/MATERIALS/EQUIPMENT",
+        "contract_version": "1",
+        "parent_contract_id": null,
+        "status": "registered",
+        "current": 1134,
+        "original": 1134,
+        "spent": 0,
+        "start": "2026-11-19",
+        "end": "2027-06-30",
+        "registered": "2026-11-28",
+        "received": null,
+        "source_fiscal_years": [
+          "2027"
+        ],
+        "vendor_record_types": [
+          "Prime Vendor"
+        ],
+        "slice_counts": {
+          "prime": 1,
+          "subvendor": 0,
+          "other": 0
+        },
+        "subvendor_count": 0,
+        "exact_key_status": {
+          "contract_id": "exact",
+          "pin": "exact"
+        },
+        "selection_bucket": "new_unique"
+      },
+      {
+        "prime_contract_id": "CT104020279762496",
+        "contract_id": "CT104020279762496",
+        "prime_vendor": "FRIENDS OF CROWN HEIGHTS EDUCATIONAL CENTERS INC",
+        "agency": "Department of Education",
+        "pin": null,
+        "award_method": "RENEWAL OF CONTRACT",
+        "mwbe_category": "Non-M/WBE",
+        "duration": null,
+        "includes_subvendors": "No Data Entered",
+        "registration_date": "2026-11-27",
+        "start_date": "2026-07-01",
+        "date_ownership": {
+          "owner": "prime_vendor_slice",
+          "start_date_observations": [
+            "2026-07-01"
+          ],
+          "registration_date_observations": [
+            "2026-11-27"
+          ],
+          "conflicting_start_date_observations": false,
+          "conflicting_registration_date_observations": false
+        },
+        "industry": "Human Services",
+        "purpose": "UPK-BTF",
+        "document_code": "CT1",
+        "contract_type": "PROGRAMS",
+        "contract_version": "1",
+        "parent_contract_id": null,
+        "status": "registered",
+        "current": 6199884,
+        "original": 6199884,
+        "spent": 0,
+        "start": "2026-07-01",
+        "end": "2028-06-30",
+        "registered": "2026-11-27",
+        "received": null,
+        "source_fiscal_years": [
+          "2027"
+        ],
+        "vendor_record_types": [
+          "Prime Vendor"
+        ],
+        "slice_counts": {
+          "prime": 1,
+          "subvendor": 0,
+          "other": 0
+        },
+        "subvendor_count": 0,
+        "exact_key_status": {
+          "contract_id": "exact",
+          "pin": "unusable"
+        },
+        "selection_bucket": "new_unique"
+      },
+      {
+        "prime_contract_id": "CT104020279762526",
+        "contract_id": "CT104020279762526",
+        "prime_vendor": "TINY TUNES DAYCARE EVERGREEN INC",
+        "agency": "Department of Education",
+        "pin": null,
+        "award_method": "RENEWAL OF CONTRACT",
+        "mwbe_category": "Non-M/WBE",
+        "duration": null,
+        "includes_subvendors": "No Data Entered",
+        "registration_date": "2026-11-27",
+        "start_date": "2026-07-01",
+        "date_ownership": {
+          "owner": "prime_vendor_slice",
+          "start_date_observations": [
+            "2026-07-01"
+          ],
+          "registration_date_observations": [
+            "2026-11-27"
+          ],
+          "conflicting_start_date_observations": false,
+          "conflicting_registration_date_observations": false
+        },
+        "industry": "Human Services",
+        "purpose": "UPK-CIN",
+        "document_code": "CT1",
+        "contract_type": "PROGRAMS",
+        "contract_version": "1",
+        "parent_contract_id": null,
+        "status": "registered",
+        "current": 1814836,
+        "original": 1814836,
+        "spent": 0,
+        "start": "2026-07-01",
+        "end": "2028-06-30",
+        "registered": "2026-11-27",
+        "received": null,
+        "source_fiscal_years": [
+          "2027"
+        ],
+        "vendor_record_types": [
+          "Prime Vendor"
+        ],
+        "slice_counts": {
+          "prime": 1,
+          "subvendor": 0,
+          "other": 0
+        },
+        "subvendor_count": 0,
+        "exact_key_status": {
+          "contract_id": "exact",
+          "pin": "unusable"
+        },
+        "selection_bucket": "new_unique"
+      },
+      {
+        "prime_contract_id": "CT105620278802277",
+        "contract_id": "CT105620278802277",
+        "prime_vendor": "The Innocent Justice Foundation",
+        "agency": "Police Department",
+        "pin": "05627U0001001",
+        "award_method": "SUBSCRIPTION ETC PER PPB",
+        "mwbe_category": "Non-M/WBE",
+        "duration": null,
+        "includes_subvendors": "Not Required",
+        "registration_date": "2026-11-27",
+        "start_date": "2026-07-01",
+        "date_ownership": {
+          "owner": "prime_vendor_slice",
+          "start_date_observations": [
+            "2026-07-01"
+          ],
+          "registration_date_observations": [
+            "2026-11-27"
+          ],
+          "conflicting_start_date_observations": false,
+          "conflicting_registration_date_observations": false
+        },
+        "industry": "Professional Services",
+        "purpose": "HART Vicarious Trauma and Wellness Training",
+        "document_code": "CT1",
+        "contract_type": "SUBSCRIPTIONS",
+        "contract_version": "1",
+        "parent_contract_id": null,
+        "status": "registered",
+        "current": 70000,
+        "original": 70000,
+        "spent": 0,
+        "start": "2026-07-01",
+        "end": "2028-06-30",
+        "registered": "2026-11-27",
+        "received": null,
+        "source_fiscal_years": [
+          "2027"
+        ],
+        "vendor_record_types": [
+          "Prime Vendor"
+        ],
+        "slice_counts": {
+          "prime": 1,
+          "subvendor": 0,
+          "other": 0
+        },
+        "subvendor_count": 0,
+        "exact_key_status": {
+          "contract_id": "exact",
+          "pin": "exact"
+        },
+        "selection_bucket": "new_unique"
+      },
+      {
+        "prime_contract_id": "CT106820271406331",
+        "contract_id": "CT106820271406331",
+        "prime_vendor": "CHEM RX PHARMACY",
+        "agency": "Administration for Children's Services",
+        "pin": "27ACS13995",
+        "award_method": "SM PURCH GOODS SERVICES 100K",
+        "mwbe_category": "Non-M/WBE",
+        "duration": null,
+        "includes_subvendors": "Not Required",
+        "registration_date": "2026-11-27",
+        "start_date": "2026-10-01",
+        "date_ownership": {
+          "owner": "prime_vendor_slice",
+          "start_date_observations": [
+            "2026-10-01"
+          ],
+          "registration_date_observations": [
+            "2026-11-27"
+          ],
+          "conflicting_start_date_observations": false,
+          "conflicting_registration_date_observations": false
+        },
+        "industry": "Human Services",
+        "purpose": "Pharmacy Service: 24/7 Prescription Fill and Delivery",
+        "document_code": "CT1",
+        "contract_type": "PROGRAMS",
+        "contract_version": "1",
+        "parent_contract_id": null,
+        "status": "registered",
+        "current": 100000,
+        "original": 100000,
+        "spent": 0,
+        "start": "2026-10-01",
+        "end": "2029-09-30",
+        "registered": "2026-11-27",
+        "received": null,
+        "source_fiscal_years": [
+          "2027"
+        ],
+        "vendor_record_types": [
+          "Prime Vendor"
+        ],
+        "slice_counts": {
+          "prime": 1,
+          "subvendor": 0,
+          "other": 0
+        },
+        "subvendor_count": 0,
+        "exact_key_status": {
+          "contract_id": "exact",
+          "pin": "exact"
+        },
+        "selection_bucket": "new_unique"
+      },
+      {
+        "prime_contract_id": "CT107220278803281",
+        "contract_id": "CT107220278803281",
+        "prime_vendor": "JM MERCY INC.",
+        "agency": "Department of Correction",
+        "pin": "07226U0007002",
+        "award_method": "SUBSCRIPTION ETC PER PPB",
+        "mwbe_category": "Non-M/WBE",
+        "duration": null,
+        "includes_subvendors": "Not Required",
+        "registration_date": "2026-11-27",
+        "start_date": "2026-07-01",
+        "date_ownership": {
+          "owner": "prime_vendor_slice",
+          "start_date_observations": [
+            "2026-07-01"
+          ],
+          "registration_date_observations": [
+            "2026-11-27"
+          ],
+          "conflicting_start_date_observations": false,
+          "conflicting_registration_date_observations": false
+        },
+        "industry": "Professional Services",
+        "purpose": "EMT Training Course",
+        "document_code": "CT1",
+        "contract_type": "SUBSCRIPTIONS",
+        "contract_version": "1",
+        "parent_contract_id": null,
+        "status": "registered",
+        "current": 91400,
+        "original": 91400,
+        "spent": 0,
+        "start": "2026-07-01",
+        "end": "2027-06-30",
+        "registered": "2026-11-27",
+        "received": null,
+        "source_fiscal_years": [
+          "2027"
+        ],
+        "vendor_record_types": [
+          "Prime Vendor"
+        ],
+        "slice_counts": {
+          "prime": 1,
+          "subvendor": 0,
+          "other": 0
+        },
+        "subvendor_count": 0,
+        "exact_key_status": {
+          "contract_id": "exact",
+          "pin": "exact"
+        },
+        "selection_bucket": "new_unique"
+      },
+      {
+        "prime_contract_id": "CT181620271407621",
+        "contract_id": "CT181620271407621",
+        "prime_vendor": "MICROBAC LABORATORIES, INC",
+        "agency": "Department of Health and Mental Hygiene",
+        "pin": null,
+        "award_method": "SMALL PURCHASE - UNDER $5,000",
+        "mwbe_category": "Non-M/WBE",
+        "duration": null,
+        "includes_subvendors": "Not Required",
+        "registration_date": "2026-11-27",
+        "start_date": "2026-11-18",
+        "date_ownership": {
+          "owner": "prime_vendor_slice",
+          "start_date_observations": [
+            "2026-11-18"
+          ],
+          "registration_date_observations": [
+            "2026-11-27"
+          ],
+          "conflicting_start_date_observations": false,
+          "conflicting_registration_date_observations": false
+        },
+        "industry": "Goods",
+        "purpose": "CONFIRMATORY TO PAY OUTSTANDING INVOICES",
+        "document_code": "CT1",
+        "contract_type": "SUPPLIES/MATERIALS/EQUIPMENT",
+        "contract_version": "1",
+        "parent_contract_id": null,
+        "status": "registered",
+        "current": 1939.25,
+        "original": 1939.25,
+        "spent": 0,
+        "start": "2026-11-18",
+        "end": "2027-06-30",
+        "registered": "2026-11-27",
+        "received": null,
+        "source_fiscal_years": [
+          "2027"
+        ],
+        "vendor_record_types": [
+          "Prime Vendor"
+        ],
+        "slice_counts": {
+          "prime": 1,
+          "subvendor": 0,
+          "other": 0
+        },
+        "subvendor_count": 0,
+        "exact_key_status": {
+          "contract_id": "exact",
+          "pin": "unusable"
+        },
+        "selection_bucket": "new_unique"
+      },
+      {
+        "prime_contract_id": "CT181620271407622",
+        "contract_id": "CT181620271407622",
+        "prime_vendor": "NIELSEN CONSUMER LLC",
+        "agency": "Department of Health and Mental Hygiene",
+        "pin": null,
+        "award_method": "SMALL PURCHASE - UNDER $5,000",
+        "mwbe_category": "Non-M/WBE",
+        "duration": null,
+        "includes_subvendors": "Not Required",
+        "registration_date": "2026-11-27",
+        "start_date": "2026-07-01",
+        "date_ownership": {
+          "owner": "prime_vendor_slice",
+          "start_date_observations": [
+            "2026-07-01"
+          ],
+          "registration_date_observations": [
+            "2026-11-27"
+          ],
+          "conflicting_start_date_observations": false,
+          "conflicting_registration_date_observations": false
+        },
+        "industry": "Standardized Services",
+        "purpose": "label insight nutritional data",
+        "document_code": "CT1",
+        "contract_type": "WORK/LABOR",
+        "contract_version": "1",
+        "parent_contract_id": null,
+        "status": "registered",
+        "current": 20000,
+        "original": 20000,
+        "spent": 0,
+        "start": "2026-07-01",
+        "end": "2027-06-30",
+        "registered": "2026-11-27",
+        "received": null,
+        "source_fiscal_years": [
+          "2027"
+        ],
+        "vendor_record_types": [
+          "Prime Vendor"
+        ],
+        "slice_counts": {
+          "prime": 1,
+          "subvendor": 0,
+          "other": 0
+        },
+        "subvendor_count": 0,
+        "exact_key_status": {
+          "contract_id": "exact",
+          "pin": "unusable"
+        },
+        "selection_bucket": "new_unique"
+      },
+      {
+        "prime_contract_id": "CT181620271407623",
+        "contract_id": "CT181620271407623",
+        "prime_vendor": "ALEX LOVE CONSULTING LLC",
+        "agency": "Department of Health and Mental Hygiene",
+        "pin": null,
+        "award_method": "SMALL PURCHASE - UNDER $5,000",
+        "mwbe_category": "Black American",
+        "duration": null,
+        "includes_subvendors": "Not Required",
+        "registration_date": "2026-11-27",
+        "start_date": "2026-10-19",
+        "date_ownership": {
+          "owner": "prime_vendor_slice",
+          "start_date_observations": [
+            "2026-10-19"
+          ],
+          "registration_date_observations": [
+            "2026-11-27"
+          ],
+          "conflicting_start_date_observations": false,
+          "conflicting_registration_date_observations": false
+        },
+        "industry": "Standardized Services",
+        "purpose": "Consultant Services",
+        "document_code": "CT1",
+        "contract_type": "WORK/LABOR",
+        "contract_version": "1",
+        "parent_contract_id": null,
+        "status": "registered",
+        "current": 20000,
+        "original": 20000,
+        "spent": 0,
+        "start": "2026-10-19",
+        "end": "2027-06-30",
+        "registered": "2026-11-27",
+        "received": null,
+        "source_fiscal_years": [
+          "2027"
+        ],
+        "vendor_record_types": [
+          "Prime Vendor"
+        ],
+        "slice_counts": {
+          "prime": 1,
+          "subvendor": 0,
+          "other": 0
+        },
+        "subvendor_count": 0,
+        "exact_key_status": {
+          "contract_id": "exact",
+          "pin": "unusable"
+        },
+        "selection_bucket": "new_unique"
+      },
+      {
+        "prime_contract_id": "CT181620278803062",
+        "contract_id": "CT181620278803062",
+        "prime_vendor": "ANDE Corporation",
+        "agency": "Department of Health and Mental Hygiene",
+        "pin": "81624S0003001R001",
+        "award_method": "RENEWAL OF CONTRACT",
+        "mwbe_category": "Non-M/WBE",
+        "duration": null,
+        "includes_subvendors": "Not Required",
+        "registration_date": "2026-11-27",
+        "start_date": "2026-03-01",
+        "date_ownership": {
+          "owner": "prime_vendor_slice",
+          "start_date_observations": [
+            "2026-03-01"
+          ],
+          "registration_date_observations": [
+            "2026-11-27"
+          ],
+          "conflicting_start_date_observations": false,
+          "conflicting_registration_date_observations": false
+        },
+        "industry": "Goods",
+        "purpose": "GOODS & MAINTENANCE ON ANDE 6C INSTRUMENT 26MC029",
+        "document_code": "CT1",
+        "contract_type": "REQUIREMENTS-GOODS",
+        "contract_version": "1",
+        "parent_contract_id": null,
+        "status": "registered",
+        "current": 149830,
+        "original": 149830,
+        "spent": 0,
+        "start": "2026-03-01",
+        "end": "2027-02-28",
+        "registered": "2026-11-27",
+        "received": null,
+        "source_fiscal_years": [
+          "2027"
+        ],
+        "vendor_record_types": [
+          "Prime Vendor"
+        ],
+        "slice_counts": {
+          "prime": 1,
+          "subvendor": 0,
+          "other": 0
+        },
+        "subvendor_count": 0,
+        "exact_key_status": {
+          "contract_id": "exact",
+          "pin": "exact"
+        },
+        "selection_bucket": "new_unique"
+      },
+      {
+        "prime_contract_id": "CTA181620278803838",
+        "contract_id": "CTA181620278803838",
+        "prime_vendor": "VENUS MEDIA LLC",
+        "agency": "Department of Health and Mental Hygiene",
+        "pin": "81627Z0008001",
+        "award_method": "MULTIPLE AWARDS",
+        "mwbe_category": "Hispanic American",
+        "duration": null,
+        "includes_subvendors": "No Data Entered",
+        "registration_date": "2026-11-27",
+        "start_date": "2026-11-02",
+        "date_ownership": {
+          "owner": "prime_vendor_slice",
+          "start_date_observations": [
+            "2026-11-02"
+          ],
+          "registration_date_observations": [
+            "2026-11-27"
+          ],
+          "conflicting_start_date_observations": false,
+          "conflicting_registration_date_observations": false
+        },
+        "industry": "Professional Services",
+        "purpose": "Media placements for NYC0140 Health Insurance",
+        "document_code": "CTA1",
+        "contract_type": "REQUIREMENTS-SERVICES",
+        "contract_version": "1",
+        "parent_contract_id": "MMA185720248804005",
+        "status": "registered",
+        "current": 635000,
+        "original": 635000,
+        "spent": 0,
+        "start": "2026-11-02",
+        "end": "2027-06-30",
+        "registered": "2026-11-27",
+        "received": null,
+        "source_fiscal_years": [
+          "2027"
+        ],
+        "vendor_record_types": [
+          "Prime Vendor"
+        ],
+        "slice_counts": {
+          "prime": 1,
+          "subvendor": 0,
+          "other": 0
+        },
+        "subvendor_count": 0,
+        "exact_key_status": {
+          "contract_id": "exact",
+          "pin": "exact"
+        },
+        "selection_bucket": "new_unique"
+      },
+      {
+        "prime_contract_id": "MMA180620276200451",
+        "contract_id": "MMA180620276200451",
+        "prime_vendor": "NEW YORK CITY HOUSING AUTHORITY",
+        "agency": "Housing Preservation and Development",
+        "pin": null,
+        "award_method": "REQUEST FOR PROPOSAL (RFP)",
+        "mwbe_category": "Non-M/WBE",
+        "duration": null,
+        "includes_subvendors": null,
+        "registration_date": "2026-11-27",
+        "start_date": "2026-08-20",
+        "date_ownership": {
+          "owner": "prime_vendor_slice",
+          "start_date_observations": [
+            "2026-08-20"
+          ],
+          "registration_date_observations": [
+            "2026-11-27"
+          ],
+          "conflicting_start_date_observations": false,
+          "conflicting_registration_date_observations": false
+        },
+        "industry": "Professional Services",
+        "purpose": "Landscape Architecture Svcs @Various Development in Citywide",
+        "document_code": "MMA1",
+        "contract_type": "REQUIREMENTS-SERVICES",
+        "contract_version": "1",
+        "parent_contract_id": null,
+        "status": "registered",
+        "current": 3666666.66,
+        "original": 3666666.66,
+        "spent": 0,
+        "start": "2026-08-20",
+        "end": "2031-08-19",
+        "registered": "2026-11-27",
+        "received": null,
+        "source_fiscal_years": [
+          "2027"
+        ],
+        "vendor_record_types": [
+          "Prime Vendor"
+        ],
+        "slice_counts": {
+          "prime": 1,
+          "subvendor": 0,
+          "other": 0
+        },
+        "subvendor_count": 0,
+        "exact_key_status": {
+          "contract_id": "exact",
+          "pin": "unusable"
+        },
+        "selection_bucket": "new_unique"
+      },
+      {
         "prime_contract_id": "CT101520270000016",
         "contract_id": "CT101520270000016",
         "prime_vendor": "PGIM INC",
@@ -260953,6 +261613,61 @@
         "exact_key_status": {
           "contract_id": "exact",
           "pin": "unusable"
+        },
+        "selection_bucket": "new_unique"
+      },
+      {
+        "prime_contract_id": "CT105620278803308",
+        "contract_id": "CT105620278803308",
+        "prime_vendor": "Berla Corporation",
+        "agency": "Police Department",
+        "pin": "05626U0005001",
+        "award_method": "SUBSCRIPTION ETC PER PPB",
+        "mwbe_category": "Non-M/WBE",
+        "duration": null,
+        "includes_subvendors": "Not Required",
+        "registration_date": "2026-11-23",
+        "start_date": "2026-11-30",
+        "date_ownership": {
+          "owner": "prime_vendor_slice",
+          "start_date_observations": [
+            "2026-11-30"
+          ],
+          "registration_date_observations": [
+            "2026-11-23"
+          ],
+          "conflicting_start_date_observations": false,
+          "conflicting_registration_date_observations": false
+        },
+        "industry": "Professional Services",
+        "purpose": "BERLA Certification Training",
+        "document_code": "CT1",
+        "contract_type": "SUBSCRIPTIONS",
+        "contract_version": "1",
+        "parent_contract_id": null,
+        "status": "registered",
+        "current": 70000,
+        "original": 70000,
+        "spent": 0,
+        "start": "2026-11-30",
+        "end": "2027-11-29",
+        "registered": "2026-11-23",
+        "received": null,
+        "source_fiscal_years": [
+          "2027"
+        ],
+        "vendor_record_types": [
+          "Prime Vendor"
+        ],
+        "slice_counts": {
+          "prime": 1,
+          "subvendor": 0,
+          "other": 0
+        },
+        "subvendor_count": 0,
+        "exact_key_status": {
+          "contract_id": "exact",
+          "pin": "exact"
         },
         "selection_bucket": "new_unique"
       },
@@ -266648,12 +267363,12 @@
         "purpose": "*",
         "document_code": "CT1",
         "contract_type": "CONSULTANT",
-        "contract_version": "1",
+        "contract_version": "2",
         "parent_contract_id": null,
         "status": "registered",
         "current": 370961.92,
         "original": 370961.92,
-        "spent": 0,
+        "spent": 19913.6,
         "start": "2026-05-11",
         "end": "2028-11-10",
         "registered": "2026-11-18",
@@ -266703,7 +267418,7 @@
         "purpose": "HBITS OGS Contract - Greycell Labs",
         "document_code": "CT1",
         "contract_type": "CONSULTANT",
-        "contract_version": "1",
+        "contract_version": "2",
         "parent_contract_id": null,
         "status": "registered",
         "current": 368360.44,
@@ -267148,7 +267863,7 @@
         "status": "registered",
         "current": 46669,
         "original": 46669,
-        "spent": 0,
+        "spent": 46669,
         "start": "2026-11-04",
         "end": "2027-12-01",
         "registered": "2026-11-17",
@@ -273198,7 +273913,7 @@
         "status": "registered",
         "current": 4327506,
         "original": 4327506,
-        "spent": 307544.83,
+        "spent": 309653.2,
         "start": "2026-08-01",
         "end": "2029-07-31",
         "registered": "2026-11-13",
@@ -273253,7 +273968,7 @@
         "status": "registered",
         "current": 342960,
         "original": 342960,
-        "spent": 56685.88,
+        "spent": 65341,
         "start": "2026-08-01",
         "end": "2029-07-31",
         "registered": "2026-11-13",
@@ -273308,7 +274023,7 @@
         "status": "registered",
         "current": 126000,
         "original": 126000,
-        "spent": 4050,
+        "spent": 4482,
         "start": "2026-08-01",
         "end": "2029-07-31",
         "registered": "2026-11-13",
@@ -275016,6 +275731,61 @@
         "spent": 0,
         "start": "2026-07-01",
         "end": "2029-06-30",
+        "registered": "2026-11-12",
+        "received": null,
+        "source_fiscal_years": [
+          "2027"
+        ],
+        "vendor_record_types": [
+          "Prime Vendor"
+        ],
+        "slice_counts": {
+          "prime": 1,
+          "subvendor": 0,
+          "other": 0
+        },
+        "subvendor_count": 0,
+        "exact_key_status": {
+          "contract_id": "exact",
+          "pin": "exact"
+        },
+        "selection_bucket": "new_unique"
+      },
+      {
+        "prime_contract_id": "CTA100220278803589",
+        "contract_id": "CTA100220278803589",
+        "prime_vendor": "ARCADIS OF NEW YORK INC",
+        "agency": "Mayoralty",
+        "pin": "00226Z0012001",
+        "award_method": "MULTIPLE AWARDS",
+        "mwbe_category": "Non-M/WBE",
+        "duration": null,
+        "includes_subvendors": "No Data Entered",
+        "registration_date": "2026-11-12",
+        "start_date": "2026-11-30",
+        "date_ownership": {
+          "owner": "prime_vendor_slice",
+          "start_date_observations": [
+            "2026-11-30"
+          ],
+          "registration_date_observations": [
+            "2026-11-12"
+          ],
+          "conflicting_start_date_observations": false,
+          "conflicting_registration_date_observations": false
+        },
+        "industry": "Professional Services",
+        "purpose": "To identify potential capital investments of the Cogen Plant",
+        "document_code": "CTA1",
+        "contract_type": "CONSULTANT",
+        "contract_version": "1",
+        "parent_contract_id": "MMA100220268800615",
+        "status": "registered",
+        "current": 555343.85,
+        "original": 555343.85,
+        "spent": 0,
+        "start": "2026-11-30",
+        "end": "2028-02-28",
         "registered": "2026-11-12",
         "received": null,
         "source_fiscal_years": [
@@ -279855,7 +280625,7 @@
         "status": "registered",
         "current": 13735579.8,
         "original": 13735579.8,
-        "spent": 99846.8,
+        "spent": 399387.2,
         "start": "2026-05-01",
         "end": "2036-04-30",
         "registered": "2026-11-09",
@@ -282825,7 +283595,7 @@
         "status": "registered",
         "current": 55448958,
         "original": 55448958,
-        "spent": 1368921.48,
+        "spent": 1424406.73,
         "start": "2026-08-01",
         "end": "2029-07-31",
         "registered": "2026-11-06",
@@ -290416,7 +291186,7 @@
         "status": "registered",
         "current": 63641506,
         "original": 63641506,
-        "spent": 915629.31,
+        "spent": 1481710.34,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-11-02",
@@ -290636,7 +291406,7 @@
         "status": "registered",
         "current": 9301499,
         "original": 9301499,
-        "spent": 0,
+        "spent": 3600,
         "start": "2026-08-01",
         "end": "2029-07-31",
         "registered": "2026-11-02",
@@ -297122,7 +297892,7 @@
         "purpose": "NYCHSRO Independent Client Home Care Services Plans",
         "document_code": "CT1",
         "contract_type": "PROGRAMS",
-        "contract_version": "1",
+        "contract_version": "2",
         "parent_contract_id": null,
         "status": "registered",
         "current": 373238.5,
@@ -297312,6 +298082,61 @@
         "exact_key_status": {
           "contract_id": "exact",
           "pin": "unusable"
+        },
+        "selection_bucket": "new_unique"
+      },
+      {
+        "prime_contract_id": "CT182620278803238",
+        "contract_id": "CT182620278803238",
+        "prime_vendor": "CONTROL SYSTEMS SERVICES INC",
+        "agency": "Department of Environmental Protection",
+        "pin": "82623B0047001R001",
+        "award_method": "RENEWAL OF CONTRACT",
+        "mwbe_category": "Women (Non-Minority)",
+        "duration": null,
+        "includes_subvendors": "No Data Entered",
+        "registration_date": "2026-10-28",
+        "start_date": "2026-11-30",
+        "date_ownership": {
+          "owner": "prime_vendor_slice",
+          "start_date_observations": [
+            "2026-11-30"
+          ],
+          "registration_date_observations": [
+            "2026-10-28"
+          ],
+          "conflicting_start_date_observations": false,
+          "conflicting_registration_date_observations": false
+        },
+        "industry": "Standardized Services",
+        "purpose": "Maintenance & Repair of Hot Water Boilers",
+        "document_code": "CT1",
+        "contract_type": "WORK/LABOR",
+        "contract_version": "1",
+        "parent_contract_id": null,
+        "status": "registered",
+        "current": 956836.58,
+        "original": 956836.58,
+        "spent": 0,
+        "start": "2026-11-30",
+        "end": "2029-11-28",
+        "registered": "2026-10-28",
+        "received": null,
+        "source_fiscal_years": [
+          "2027"
+        ],
+        "vendor_record_types": [
+          "Prime Vendor"
+        ],
+        "slice_counts": {
+          "prime": 1,
+          "subvendor": 0,
+          "other": 0
+        },
+        "subvendor_count": 0,
+        "exact_key_status": {
+          "contract_id": "exact",
+          "pin": "exact"
         },
         "selection_bucket": "new_unique"
       },
@@ -298062,7 +298887,7 @@
         "status": "registered",
         "current": 19242942,
         "original": 19242942,
-        "spent": 449870.92,
+        "spent": 453929.53,
         "start": "2026-08-01",
         "end": "2029-07-31",
         "registered": "2026-10-28",
@@ -299547,7 +300372,7 @@
         "status": "registered",
         "current": 305000,
         "original": 305000,
-        "spent": 76107.99,
+        "spent": 126846.65,
         "start": "2026-07-01",
         "end": "2027-06-30",
         "registered": "2026-10-27",
@@ -301859,7 +302684,7 @@
         "status": "registered",
         "current": 26996472,
         "original": 26996472,
-        "spent": 712749.19,
+        "spent": 724469.76,
         "start": "2026-08-01",
         "end": "2029-07-31",
         "registered": "2026-10-26",
@@ -317370,7 +318195,7 @@
         "status": "registered",
         "current": 38296.89,
         "original": 38296.89,
-        "spent": 4255.2,
+        "spent": 8510.4,
         "start": "2026-10-01",
         "end": "2027-06-30",
         "registered": "2026-10-16",
@@ -317425,7 +318250,7 @@
         "status": "registered",
         "current": 4000000,
         "original": 4000000,
-        "spent": 0,
+        "spent": 60826.15,
         "start": "2026-09-27",
         "end": "2031-09-26",
         "registered": "2026-10-16",
@@ -318140,7 +318965,7 @@
         "status": "registered",
         "current": 6689,
         "original": 6689,
-        "spent": 0,
+        "spent": 6689,
         "start": "2026-10-16",
         "end": "2026-12-31",
         "registered": "2026-10-16",
@@ -323806,7 +324631,7 @@
         "status": "registered",
         "current": 25000,
         "original": 25000,
-        "spent": 0,
+        "spent": 10500,
         "start": "2026-10-13",
         "end": "2027-06-30",
         "registered": "2026-10-13",
@@ -329769,6 +330594,61 @@
           "pin": "unusable"
         },
         "selection_bucket": "new_unique"
+      },
+      {
+        "prime_contract_id": "CT183620278803255",
+        "contract_id": "CT183620278803255",
+        "prime_vendor": "COMPULINK TECHNOLOGIES INC",
+        "agency": "Department of Finance",
+        "pin": "83627W0007001",
+        "award_method": "M/WBE SMALL PURCHASE",
+        "mwbe_category": "Hispanic American",
+        "duration": null,
+        "includes_subvendors": "Not Required",
+        "registration_date": "2026-10-09",
+        "start_date": "2026-11-30",
+        "date_ownership": {
+          "owner": "prime_vendor_slice",
+          "start_date_observations": [
+            "2026-11-30"
+          ],
+          "registration_date_observations": [
+            "2026-10-09"
+          ],
+          "conflicting_start_date_observations": false,
+          "conflicting_registration_date_observations": false
+        },
+        "industry": "Goods",
+        "purpose": "Semperis Active Directory Recovery Solution",
+        "document_code": "CT1",
+        "contract_type": "SUPPLIES/MATERIALS/EQUIPMENT",
+        "contract_version": "1",
+        "parent_contract_id": null,
+        "status": "registered",
+        "current": 58332.83,
+        "original": 58332.83,
+        "spent": 0,
+        "start": "2026-11-30",
+        "end": "2027-11-29",
+        "registered": "2026-10-09",
+        "received": null,
+        "source_fiscal_years": [
+          "2027"
+        ],
+        "vendor_record_types": [
+          "Prime Vendor"
+        ],
+        "slice_counts": {
+          "prime": 1,
+          "subvendor": 0,
+          "other": 0
+        },
+        "subvendor_count": 0,
+        "exact_key_status": {
+          "contract_id": "exact",
+          "pin": "exact"
+        },
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT184620278802867",
@@ -337307,6 +338187,61 @@
         "selection_bucket": "new_unique"
       },
       {
+        "prime_contract_id": "CT112720271405207",
+        "contract_id": "CT112720271405207",
+        "prime_vendor": "COMPCITI BUSINESS SOLUTIONS, INC.",
+        "agency": "Financial Information Services Agency",
+        "pin": "127FY2700026",
+        "award_method": "M/WBE SMALL PURCHASE",
+        "mwbe_category": "Asian American",
+        "duration": null,
+        "includes_subvendors": "Not Required",
+        "registration_date": "2026-10-07",
+        "start_date": "2026-11-30",
+        "date_ownership": {
+          "owner": "prime_vendor_slice",
+          "start_date_observations": [
+            "2026-11-30"
+          ],
+          "registration_date_observations": [
+            "2026-10-07"
+          ],
+          "conflicting_start_date_observations": false,
+          "conflicting_registration_date_observations": false
+        },
+        "industry": "Professional Services",
+        "purpose": "ReadyAPI Test License Renewal",
+        "document_code": "CT1",
+        "contract_type": "SUBSCRIPTIONS",
+        "contract_version": "1",
+        "parent_contract_id": null,
+        "status": "registered",
+        "current": 32595,
+        "original": 32595,
+        "spent": 32595,
+        "start": "2026-11-30",
+        "end": "2027-11-29",
+        "registered": "2026-10-07",
+        "received": null,
+        "source_fiscal_years": [
+          "2027"
+        ],
+        "vendor_record_types": [
+          "Prime Vendor"
+        ],
+        "slice_counts": {
+          "prime": 1,
+          "subvendor": 0,
+          "other": 0
+        },
+        "subvendor_count": 0,
+        "exact_key_status": {
+          "contract_id": "exact",
+          "pin": "exact"
+        },
+        "selection_bucket": "city_record_only"
+      },
+      {
         "prime_contract_id": "CT181020278803267",
         "contract_id": "CT181020278803267",
         "prime_vendor": "ESIS INC",
@@ -338385,7 +339320,7 @@
         "status": "registered",
         "current": 52058997.74,
         "original": 52058997.74,
-        "spent": 3328522.95,
+        "spent": 3633685.03,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-10-07",
@@ -348179,7 +349114,7 @@
         "status": "registered",
         "current": 1798402.5,
         "original": 1798402.5,
-        "spent": 0,
+        "spent": 37625,
         "start": "2026-10-01",
         "end": "2029-09-30",
         "registered": "2026-10-02",
@@ -356760,7 +357695,7 @@
         "status": "registered",
         "current": 13760565,
         "original": 13760565,
-        "spent": 0,
+        "spent": 129194,
         "start": "2026-11-01",
         "end": "2028-10-31",
         "registered": "2026-09-30",
@@ -357860,7 +358795,7 @@
         "status": "registered",
         "current": 25000,
         "original": 25000,
-        "spent": 850,
+        "spent": 1275,
         "start": "2026-09-29",
         "end": "2027-06-30",
         "registered": "2026-09-29",
@@ -359396,7 +360331,7 @@
         "purpose": "NDA SENIORS NAQ",
         "document_code": "CT1",
         "contract_type": "PROGRAMS",
-        "contract_version": "2",
+        "contract_version": "3",
         "parent_contract_id": null,
         "status": "registered",
         "current": 353285,
@@ -359451,7 +360386,7 @@
         "purpose": "NDA Healthy Families NAQ",
         "document_code": "CT1",
         "contract_type": "PROGRAMS",
-        "contract_version": "2",
+        "contract_version": "3",
         "parent_contract_id": null,
         "status": "registered",
         "current": 417000,
@@ -368698,7 +369633,7 @@
         "status": "registered",
         "current": 11780,
         "original": 11780,
-        "spent": 0,
+        "spent": 11780,
         "start": "2026-09-25",
         "end": "2026-11-30",
         "registered": "2026-09-25",
@@ -376313,6 +377248,62 @@
         "selection_bucket": "new_unique"
       },
       {
+        "prime_contract_id": "CTA183620278802826",
+        "contract_id": "CTA183620278802826",
+        "prime_vendor": "UNIVERSAL PROTECTION SERVICE LLC",
+        "agency": "Department of Finance",
+        "pin": "83627Z0001001",
+        "award_method": "MULTIPLE AWARDS",
+        "mwbe_category": "Non-M/WBE",
+        "duration": null,
+        "includes_subvendors": "Yes",
+        "registration_date": "2026-09-23",
+        "start_date": "2026-11-30",
+        "date_ownership": {
+          "owner": "prime_vendor_slice",
+          "start_date_observations": [
+            "2026-11-30"
+          ],
+          "registration_date_observations": [
+            "2026-09-23"
+          ],
+          "conflicting_start_date_observations": false,
+          "conflicting_registration_date_observations": false
+        },
+        "industry": "Standardized Services",
+        "purpose": "Security Guard Services for Manhattan & Queens",
+        "document_code": "CTA1",
+        "contract_type": "REQUIREMENTS-SERVICES",
+        "contract_version": "1",
+        "parent_contract_id": "MMA185720268804924",
+        "status": "registered",
+        "current": 13177017,
+        "original": 13177017,
+        "spent": 0,
+        "start": "2026-11-30",
+        "end": "2031-11-29",
+        "registered": "2026-09-23",
+        "received": null,
+        "source_fiscal_years": [
+          "2027"
+        ],
+        "vendor_record_types": [
+          "Prime Vendor",
+          "Sub Vendor"
+        ],
+        "slice_counts": {
+          "prime": 1,
+          "subvendor": 1,
+          "other": 0
+        },
+        "subvendor_count": 1,
+        "exact_key_status": {
+          "contract_id": "exact",
+          "pin": "exact"
+        },
+        "selection_bucket": "new_unique"
+      },
+      {
         "prime_contract_id": "MA185820278802612",
         "contract_id": "MA185820278802612",
         "prime_vendor": "MASON TECHNOLOGIES INC",
@@ -378654,7 +379645,7 @@
         "status": "registered",
         "current": 1711779,
         "original": 1711779,
-        "spent": 57949.36,
+        "spent": 137292.57,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-09-22",
@@ -378815,7 +379806,7 @@
         "purpose": "NDA HEALTHY FAMILIES NAQ",
         "document_code": "CT1",
         "contract_type": "PROGRAMS",
-        "contract_version": "2",
+        "contract_version": "3",
         "parent_contract_id": null,
         "status": "registered",
         "current": 514103,
@@ -379371,7 +380362,7 @@
         "status": "registered",
         "current": 4414.84,
         "original": 4414.84,
-        "spent": 0,
+        "spent": 45.22,
         "start": "2026-10-06",
         "end": "2027-01-29",
         "registered": "2026-09-22",
@@ -387507,7 +388498,7 @@
         "purpose": "Citywide Voice and Data (TWC/Spectrum) Renewal 2",
         "document_code": "CT1",
         "contract_type": "PUBLICUTILITY",
-        "contract_version": "6",
+        "contract_version": "7",
         "parent_contract_id": null,
         "status": "registered",
         "current": 96500000,
@@ -388447,7 +389438,7 @@
         "status": "registered",
         "current": 25000,
         "original": 25000,
-        "spent": 8000,
+        "spent": 16990,
         "start": "2026-09-17",
         "end": "2027-06-30",
         "registered": "2026-09-17",
@@ -394607,7 +395598,7 @@
         "status": "registered",
         "current": 4500000,
         "original": 4500000,
-        "spent": 157314.75,
+        "spent": 207256.75,
         "start": "2026-07-30",
         "end": "2031-07-29",
         "registered": "2026-09-16",
@@ -398185,6 +399176,61 @@
         "spent": 8000,
         "start": "2026-09-15",
         "end": "2026-10-03",
+        "registered": "2026-09-15",
+        "received": null,
+        "source_fiscal_years": [
+          "2027"
+        ],
+        "vendor_record_types": [
+          "Prime Vendor"
+        ],
+        "slice_counts": {
+          "prime": 1,
+          "subvendor": 0,
+          "other": 0
+        },
+        "subvendor_count": 0,
+        "exact_key_status": {
+          "contract_id": "exact",
+          "pin": "exact"
+        },
+        "selection_bucket": "new_unique"
+      },
+      {
+        "prime_contract_id": "CT185020278802295",
+        "contract_id": "CT185020278802295",
+        "prime_vendor": "COMMONPOINT NY INC",
+        "agency": "Department of Design and Construction",
+        "pin": "85027L0006001",
+        "award_method": "BORO NEEDS/DISCRETIONARY FUND",
+        "mwbe_category": "Non-M/WBE",
+        "duration": null,
+        "includes_subvendors": "Not Required",
+        "registration_date": "2026-09-15",
+        "start_date": "2026-11-30",
+        "date_ownership": {
+          "owner": "prime_vendor_slice",
+          "start_date_observations": [
+            "2026-11-30"
+          ],
+          "registration_date_observations": [
+            "2026-09-15"
+          ],
+          "conflicting_start_date_observations": false,
+          "conflicting_registration_date_observations": false
+        },
+        "industry": "Goods",
+        "purpose": "PWQNSAMDD - Purchase of T building initial outfitting equip.",
+        "document_code": "CT1",
+        "contract_type": "SUPPLIES/MATERIALS/EQUIPMENT",
+        "contract_version": "1",
+        "parent_contract_id": null,
+        "status": "registered",
+        "current": 227945,
+        "original": 227945,
+        "spent": 0,
+        "start": "2026-11-30",
+        "end": "2031-11-28",
         "registered": "2026-09-15",
         "received": null,
         "source_fiscal_years": [
@@ -403301,7 +404347,7 @@
         "status": "registered",
         "current": 9294505,
         "original": 9294505,
-        "spent": 29042.79,
+        "spent": 38188.16,
         "start": "2026-10-01",
         "end": "2029-09-30",
         "registered": "2026-09-12",
@@ -412159,7 +413205,7 @@
         "status": "registered",
         "current": 8157218,
         "original": 8157218,
-        "spent": 1087629,
+        "spent": 1482467.12,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-09-09",
@@ -420026,7 +421072,7 @@
         "status": "registered",
         "current": 156000,
         "original": 156000,
-        "spent": 51986.68,
+        "spent": 64983.35,
         "start": "2026-07-01",
         "end": "2027-06-30",
         "registered": "2026-09-04",
@@ -431795,12 +432841,12 @@
         "purpose": "FY26 - NA Non-Profit Partner for Federally Funded Projects",
         "document_code": "CT1",
         "contract_type": "PROGRAMS",
-        "contract_version": "46",
+        "contract_version": "47",
         "parent_contract_id": null,
         "status": "registered",
         "current": 35000000,
         "original": 35000000,
-        "spent": 1273137.88,
+        "spent": 1537736.59,
         "start": "2026-06-01",
         "end": "2031-05-31",
         "registered": "2026-08-31",
@@ -434356,6 +435402,62 @@
         "selection_bucket": "new_unique"
       },
       {
+        "prime_contract_id": "CTA183620278802067",
+        "contract_id": "CTA183620278802067",
+        "prime_vendor": "ARON SECURITY INC",
+        "agency": "Department of Finance",
+        "pin": "83627Z0002001",
+        "award_method": "MULTIPLE AWARDS",
+        "mwbe_category": "Non-M/WBE",
+        "duration": null,
+        "includes_subvendors": "Yes",
+        "registration_date": "2026-08-28",
+        "start_date": "2026-11-30",
+        "date_ownership": {
+          "owner": "prime_vendor_slice",
+          "start_date_observations": [
+            "2026-11-30"
+          ],
+          "registration_date_observations": [
+            "2026-08-28"
+          ],
+          "conflicting_start_date_observations": false,
+          "conflicting_registration_date_observations": false
+        },
+        "industry": "Standardized Services",
+        "purpose": "Security Guard Services for Brooklyn & Staten Island",
+        "document_code": "CTA1",
+        "contract_type": "REQUIREMENTS-SERVICES",
+        "contract_version": "1",
+        "parent_contract_id": "MMA185720268804928",
+        "status": "registered",
+        "current": 4029788,
+        "original": 4029788,
+        "spent": 0,
+        "start": "2026-11-30",
+        "end": "2031-11-29",
+        "registered": "2026-08-28",
+        "received": null,
+        "source_fiscal_years": [
+          "2027"
+        ],
+        "vendor_record_types": [
+          "Prime Vendor",
+          "Sub Vendor"
+        ],
+        "slice_counts": {
+          "prime": 1,
+          "subvendor": 1,
+          "other": 0
+        },
+        "subvendor_count": 1,
+        "exact_key_status": {
+          "contract_id": "exact",
+          "pin": "exact"
+        },
+        "selection_bucket": "new_unique"
+      },
+      {
         "prime_contract_id": "MA104020279776026",
         "contract_id": "MA104020279776026",
         "prime_vendor": "GENERATION READY INC",
@@ -435487,7 +436589,7 @@
         "status": "registered",
         "current": 20000,
         "original": 20000,
-        "spent": 9786.5,
+        "spent": 10217.4,
         "start": "2026-07-21",
         "end": "2027-06-30",
         "registered": "2026-08-27",
@@ -441597,7 +442699,7 @@
         "status": "registered",
         "current": 2225000,
         "original": 2225000,
-        "spent": 12302.92,
+        "spent": 13164.14,
         "start": "2026-10-01",
         "end": "2031-09-30",
         "registered": "2026-08-25",
@@ -441817,7 +442919,7 @@
         "status": "registered",
         "current": 37044,
         "original": 37044,
-        "spent": 0,
+        "spent": 37044,
         "start": "2026-08-27",
         "end": "2027-06-30",
         "registered": "2026-08-24",
@@ -444350,7 +445452,7 @@
         "status": "registered",
         "current": 7033402,
         "original": 7033402,
-        "spent": 0,
+        "spent": 351530.2,
         "start": "2026-10-01",
         "end": "2027-09-30",
         "registered": "2026-08-22",
@@ -446107,7 +447209,7 @@
         "purpose": "Summer Youth Employment Program NAQ",
         "document_code": "CT1",
         "contract_type": "PROGRAMS",
-        "contract_version": "2",
+        "contract_version": "3",
         "parent_contract_id": null,
         "status": "registered",
         "current": 2190125,
@@ -447812,7 +448914,7 @@
         "purpose": "Provides Legal Services for Domestic Violence.",
         "document_code": "CT1",
         "contract_type": "PROGRAMS",
-        "contract_version": "2",
+        "contract_version": "3",
         "parent_contract_id": null,
         "status": "registered",
         "current": 890910,
@@ -450513,7 +451615,7 @@
         "status": "registered",
         "current": 1103028,
         "original": 1103028,
-        "spent": 7000,
+        "spent": 10341.06,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-08-19",
@@ -453374,7 +454476,7 @@
         "status": "registered",
         "current": 51623138,
         "original": 51623138,
-        "spent": 5692630.12,
+        "spent": 6443517.53,
         "start": "2026-07-01",
         "end": "2030-06-30",
         "registered": "2026-08-17",
@@ -456095,6 +457197,61 @@
         "exact_key_status": {
           "contract_id": "exact",
           "pin": "unusable"
+        },
+        "selection_bucket": "new_unique"
+      },
+      {
+        "prime_contract_id": "CTA183620278802068",
+        "contract_id": "CTA183620278802068",
+        "prime_vendor": "INTER-CON SECURITY SYSTEMS INCORPORATED",
+        "agency": "Department of Finance",
+        "pin": "83627Z0003001",
+        "award_method": "MULTIPLE AWARDS",
+        "mwbe_category": "Hispanic American",
+        "duration": null,
+        "includes_subvendors": "No Data Entered",
+        "registration_date": "2026-08-14",
+        "start_date": "2026-11-30",
+        "date_ownership": {
+          "owner": "prime_vendor_slice",
+          "start_date_observations": [
+            "2026-11-30"
+          ],
+          "registration_date_observations": [
+            "2026-08-14"
+          ],
+          "conflicting_start_date_observations": false,
+          "conflicting_registration_date_observations": false
+        },
+        "industry": "Standardized Services",
+        "purpose": "Security Guard Services for Bronx",
+        "document_code": "CTA1",
+        "contract_type": "REQUIREMENTS-SERVICES",
+        "contract_version": "1",
+        "parent_contract_id": "MMA185720268804934",
+        "status": "registered",
+        "current": 6037719,
+        "original": 6037719,
+        "spent": 0,
+        "start": "2026-11-30",
+        "end": "2031-11-29",
+        "registered": "2026-08-14",
+        "received": null,
+        "source_fiscal_years": [
+          "2027"
+        ],
+        "vendor_record_types": [
+          "Prime Vendor"
+        ],
+        "slice_counts": {
+          "prime": 1,
+          "subvendor": 0,
+          "other": 0
+        },
+        "subvendor_count": 0,
+        "exact_key_status": {
+          "contract_id": "exact",
+          "pin": "exact"
         },
         "selection_bucket": "new_unique"
       },
@@ -464330,7 +465487,7 @@
         "purpose": "Summer Youth Employment Program NAQ",
         "document_code": "CT1",
         "contract_type": "PROGRAMS",
-        "contract_version": "4",
+        "contract_version": "5",
         "parent_contract_id": null,
         "status": "registered",
         "current": 6980120,
@@ -467582,7 +468739,7 @@
         "status": "registered",
         "current": 19450,
         "original": 19450,
-        "spent": 0,
+        "spent": 19450,
         "start": "2026-08-07",
         "end": "2027-06-30",
         "registered": "2026-08-07",
@@ -468022,7 +469179,7 @@
         "status": "registered",
         "current": 43000,
         "original": 43000,
-        "spent": 10568.75,
+        "spent": 12112.25,
         "start": "2026-07-01",
         "end": "2028-06-30",
         "registered": "2026-08-07",
@@ -472865,7 +474022,7 @@
         "status": "registered",
         "current": 250000,
         "original": 250000,
-        "spent": 65856.06,
+        "spent": 79168.36,
         "start": "2026-08-01",
         "end": "2028-06-30",
         "registered": "2026-08-04",
@@ -473198,7 +474355,7 @@
         "status": "registered",
         "current": 1205720.79,
         "original": 1205720.79,
-        "spent": 324040.23,
+        "spent": 357315.23,
         "start": "2026-04-15",
         "end": "2028-02-20",
         "registered": "2026-08-04",
@@ -475679,7 +476836,7 @@
         "status": "registered",
         "current": 125520713,
         "original": 125520713,
-        "spent": 19753229.2,
+        "spent": 19753229.21,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-08-03",
@@ -477993,7 +479150,7 @@
         "purpose": "Purchase of gift cards to meet BHHS grants requirements",
         "document_code": "CT1",
         "contract_type": "PROGRAMS",
-        "contract_version": "5",
+        "contract_version": "6",
         "parent_contract_id": null,
         "status": "registered",
         "current": 250000,
@@ -478383,7 +479540,7 @@
         "status": "registered",
         "current": 773200,
         "original": 773200,
-        "spent": 222903.54,
+        "spent": 223012.44,
         "start": "2026-09-01",
         "end": "2027-08-31",
         "registered": "2026-07-31",
@@ -478988,7 +480145,7 @@
         "status": "registered",
         "current": 14473054,
         "original": 14473054,
-        "spent": 0,
+        "spent": 630318.91,
         "start": "2026-07-01",
         "end": "2027-07-01",
         "registered": "2026-07-30",
@@ -482569,7 +483726,7 @@
         "status": "registered",
         "current": 6635043.62,
         "original": 6635043.62,
-        "spent": 236713.01,
+        "spent": 272091.7,
         "start": "2026-07-01",
         "end": "2031-06-30",
         "registered": "2026-07-29",
@@ -483836,7 +484993,7 @@
         "status": "registered",
         "current": 2766315,
         "original": 2766315,
-        "spent": 515599.07,
+        "spent": 539248.07,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-07-28",
@@ -483886,7 +485043,7 @@
         "purpose": "SYEP Continuation Plan Contract",
         "document_code": "CT1",
         "contract_type": "PROGRAMS",
-        "contract_version": "4",
+        "contract_version": "5",
         "parent_contract_id": null,
         "status": "registered",
         "current": 2211275,
@@ -488570,10 +489727,10 @@
         "purpose": "Accredited Course for Residency Program- 2026",
         "document_code": "CT1",
         "contract_type": "WORK/LABOR",
-        "contract_version": "1",
+        "contract_version": "2",
         "parent_contract_id": null,
         "status": "registered",
-        "current": 4470,
+        "current": 4595,
         "original": 4470,
         "spent": 0,
         "start": "2026-07-01",
@@ -491487,7 +492644,7 @@
         "purpose": "SYEP Continuation Plan Contract Consolidation for Community",
         "document_code": "CT1",
         "contract_type": "PROGRAMS",
-        "contract_version": "5",
+        "contract_version": "6",
         "parent_contract_id": null,
         "status": "registered",
         "current": 10864604,
@@ -492538,7 +493695,7 @@
         "status": "registered",
         "current": 2267513.15,
         "original": 2267513.15,
-        "spent": 83567.96,
+        "spent": 138503.7,
         "start": "2026-07-01",
         "end": "2027-06-30",
         "registered": "2026-07-22",
@@ -493083,7 +494240,7 @@
         "purpose": "Hotel Management Svcs for DHS Emergency Programs - Renewal",
         "document_code": "CT1",
         "contract_type": "PROGRAMS",
-        "contract_version": "2",
+        "contract_version": "3",
         "parent_contract_id": null,
         "status": "registered",
         "current": 1864916716.95,
@@ -497336,7 +498493,7 @@
         "status": "registered",
         "current": 250000,
         "original": 250000,
-        "spent": 193725,
+        "spent": 201425,
         "start": "2026-07-01",
         "end": "2027-06-30",
         "registered": "2026-07-17",
@@ -502294,7 +503451,7 @@
         "status": "registered",
         "current": 1219125,
         "original": 1219125,
-        "spent": 23317,
+        "spent": 23384,
         "start": "2026-07-01",
         "end": "2031-06-30",
         "registered": "2026-07-15",
@@ -502455,7 +503612,7 @@
         "purpose": "Citywide Telecommunication Services",
         "document_code": "CT1",
         "contract_type": "PUBLICUTILITY",
-        "contract_version": "14",
+        "contract_version": "15",
         "parent_contract_id": null,
         "status": "registered",
         "current": 57928898,
@@ -502790,7 +503947,7 @@
         "status": "registered",
         "current": 685162.52,
         "original": 685162.52,
-        "spent": 0,
+        "spent": 24617,
         "start": "2026-06-15",
         "end": "2026-06-30",
         "registered": "2026-07-14",
@@ -502900,7 +504057,7 @@
         "status": "registered",
         "current": 27843039,
         "original": 27843039,
-        "spent": 3270679.51,
+        "spent": 3463232.94,
         "start": "2026-07-01",
         "end": "2030-06-30",
         "registered": "2026-07-14",
@@ -509788,7 +510945,7 @@
         "status": "registered",
         "current": 337685,
         "original": 337685,
-        "spent": 76390.09,
+        "spent": 82856.82,
         "start": "2026-07-01",
         "end": "2028-06-30",
         "registered": "2026-07-09",
@@ -511001,7 +512158,7 @@
         "status": "registered",
         "current": 3000000000,
         "original": 3000000000,
-        "spent": 59542651,
+        "spent": 59611499.5,
         "start": "2026-07-01",
         "end": "2031-06-30",
         "registered": "2026-07-09",
@@ -511277,7 +512434,7 @@
         "status": "registered",
         "current": 25382444,
         "original": 25382444,
-        "spent": 4171111.9,
+        "spent": 4319532.29,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-07-08",
@@ -513206,7 +514363,7 @@
         "status": "registered",
         "current": 6377374.8,
         "original": 6377374.8,
-        "spent": 986805.5,
+        "spent": 1121274.67,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-07-07",
@@ -513646,7 +514803,7 @@
         "status": "registered",
         "current": 5452841,
         "original": 5452841,
-        "spent": 1058599,
+        "spent": 1080399,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-07-07",
@@ -514086,7 +515243,7 @@
         "status": "registered",
         "current": 452270,
         "original": 452270,
-        "spent": 40690,
+        "spent": 66170,
         "start": "2026-07-01",
         "end": "2028-06-30",
         "registered": "2026-07-07",
@@ -515739,7 +516896,7 @@
         "status": "registered",
         "current": 3000000,
         "original": 3000000,
-        "spent": 804014.39,
+        "spent": 1336896.81,
         "start": "2026-07-07",
         "end": "2027-07-06",
         "registered": "2026-07-06",
@@ -516562,7 +517719,7 @@
         "purpose": "Security Guards and Related Services MN and QNS",
         "document_code": "CTA1",
         "contract_type": "DMS-REQUIREMENTSCONTRACT(RC)",
-        "contract_version": "4",
+        "contract_version": "5",
         "parent_contract_id": "MMA185720268804924",
         "status": "registered",
         "current": 25896662.9,
@@ -516677,7 +517834,7 @@
         "status": "registered",
         "current": 19247143.17,
         "original": 19247143.17,
-        "spent": 990783.52,
+        "spent": 997733.28,
         "start": "2026-09-15",
         "end": "2029-09-14",
         "registered": "2026-07-06",
@@ -517388,7 +518545,7 @@
         "purpose": "Enhanced Family Foster Care (EFFC)",
         "document_code": "CT1",
         "contract_type": "PROGRAMS",
-        "contract_version": "15",
+        "contract_version": "16",
         "parent_contract_id": null,
         "status": "registered",
         "current": 139689066,
@@ -518605,7 +519762,7 @@
         "status": "registered",
         "current": 3000000,
         "original": 3000000,
-        "spent": 618735.23,
+        "spent": 715676.83,
         "start": "2026-07-07",
         "end": "2027-07-06",
         "registered": "2026-07-02",
@@ -518771,7 +519928,7 @@
         "status": "registered",
         "current": 16001391,
         "original": 16001391,
-        "spent": 0,
+        "spent": 160003.91,
         "start": "2026-06-30",
         "end": "2028-06-29",
         "registered": "2026-07-02",
@@ -529134,7 +530291,7 @@
         "status": "registered",
         "current": 357240.6,
         "original": 357240.6,
-        "spent": 31382.25,
+        "spent": 42332.92,
         "start": "2026-07-01",
         "end": "2028-06-30",
         "registered": "2026-06-25",
@@ -529684,7 +530841,7 @@
         "status": "registered",
         "current": 42400615.5,
         "original": 42400615.5,
-        "spent": 3336771.12,
+        "spent": 3894108.87,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-06-24",
@@ -529849,7 +531006,7 @@
         "status": "registered",
         "current": 91694422,
         "original": 91694422,
-        "spent": 6737494.33,
+        "spent": 6737614.32,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-06-24",
@@ -530839,7 +531996,7 @@
         "status": "registered",
         "current": 5956170,
         "original": 5956170,
-        "spent": 1006374.71,
+        "spent": 1029999.71,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-06-24",
@@ -532436,7 +533593,7 @@
         "status": "registered",
         "current": 60367482,
         "original": 60367482,
-        "spent": 3761590.36,
+        "spent": 4578347.84,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-06-23",
@@ -532491,7 +533648,7 @@
         "status": "registered",
         "current": 70707033,
         "original": 70707033,
-        "spent": 6133454.66,
+        "spent": 7282454.4,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-06-23",
@@ -534584,7 +535741,7 @@
         "status": "registered",
         "current": 7242616.13,
         "original": 7242616.13,
-        "spent": 967119.96,
+        "spent": 1114384.76,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-06-22",
@@ -535910,7 +537067,7 @@
         "status": "registered",
         "current": 580060,
         "original": 580060,
-        "spent": 116012,
+        "spent": 157608.96,
         "start": "2026-07-01",
         "end": "2028-06-30",
         "registered": "2026-06-22",
@@ -536295,7 +537452,7 @@
         "status": "registered",
         "current": 282828,
         "original": 282828,
-        "spent": 70941.27,
+        "spent": 77827.98,
         "start": "2026-07-01",
         "end": "2028-06-30",
         "registered": "2026-06-22",
@@ -539982,7 +541139,7 @@
         "status": "registered",
         "current": 6961297.69,
         "original": 6961297.69,
-        "spent": 938588.1,
+        "spent": 1086733.35,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-06-18",
@@ -540147,7 +541304,7 @@
         "status": "registered",
         "current": 6968252.4,
         "original": 6968252.4,
-        "spent": 930448.39,
+        "spent": 1031129.7,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-06-18",
@@ -540202,7 +541359,7 @@
         "status": "registered",
         "current": 54605073,
         "original": 54605073,
-        "spent": 4135400.47,
+        "spent": 4887804.86,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-06-18",
@@ -540422,7 +541579,7 @@
         "status": "registered",
         "current": 146410359.8,
         "original": 146410359.8,
-        "spent": 13300091.07,
+        "spent": 15742266.92,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-06-18",
@@ -542624,7 +543781,7 @@
         "status": "registered",
         "current": 6789936.83,
         "original": 6789936.83,
-        "spent": 1105547.83,
+        "spent": 1212293.15,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-06-17",
@@ -542679,7 +543836,7 @@
         "status": "registered",
         "current": 6674512.65,
         "original": 6674512.65,
-        "spent": 1065637.12,
+        "spent": 1091793.79,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-06-17",
@@ -542789,7 +543946,7 @@
         "status": "registered",
         "current": 73585372.35,
         "original": 73585372.35,
-        "spent": 3412443.48,
+        "spent": 3461003.47,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-06-17",
@@ -542844,7 +544001,7 @@
         "status": "registered",
         "current": 69650566.4,
         "original": 69650566.4,
-        "spent": 4823094.25,
+        "spent": 5752631.34,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-06-17",
@@ -544168,7 +545325,7 @@
         "status": "registered",
         "current": 501165,
         "original": 501165,
-        "spent": 133644,
+        "spent": 170047.48,
         "start": "2026-07-01",
         "end": "2027-12-31",
         "registered": "2026-06-17",
@@ -544223,7 +545380,7 @@
         "status": "registered",
         "current": 15817861,
         "original": 15817861,
-        "spent": 723756.31,
+        "spent": 723757.31,
         "start": "2026-07-01",
         "end": "2035-06-30",
         "registered": "2026-06-17",
@@ -545438,7 +546595,7 @@
         "status": "registered",
         "current": 12127132,
         "original": 12127132,
-        "spent": 4401320.61,
+        "spent": 4461328.61,
         "start": "2026-03-01",
         "end": "2027-02-28",
         "registered": "2026-06-17",
@@ -545823,7 +546980,7 @@
         "status": "registered",
         "current": 6785450.4,
         "original": 6785450.4,
-        "spent": 1097518.13,
+        "spent": 1200841.98,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-06-16",
@@ -547204,7 +548361,7 @@
         "status": "registered",
         "current": 10188110,
         "original": 10188110,
-        "spent": 5637786.9,
+        "spent": 5998601.56,
         "start": "2026-07-01",
         "end": "2027-06-30",
         "registered": "2026-06-16",
@@ -549296,7 +550453,7 @@
         "status": "registered",
         "current": 170319084.75,
         "original": 170319084.75,
-        "spent": 7210301.29,
+        "spent": 7210522.94,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-06-15",
@@ -550676,7 +551833,7 @@
         "status": "registered",
         "current": 887840,
         "original": 887840,
-        "spent": 497695.5,
+        "spent": 517217.15,
         "start": "2026-07-01",
         "end": "2027-06-30",
         "registered": "2026-06-15",
@@ -552382,7 +553539,7 @@
         "status": "registered",
         "current": 28085887.5,
         "original": 28085887.5,
-        "spent": 3979889.36,
+        "spent": 4279500.57,
         "start": "2026-08-01",
         "end": "2029-07-31",
         "registered": "2026-06-13",
@@ -552493,7 +553650,7 @@
         "status": "registered",
         "current": 16437350,
         "original": 16437350,
-        "spent": 986551.4,
+        "spent": 1186240.44,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-06-13",
@@ -553759,7 +554916,7 @@
         "status": "registered",
         "current": 5624102.66,
         "original": 5624102.66,
-        "spent": 751199.83,
+        "spent": 751200.83,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-06-12",
@@ -559103,7 +560260,7 @@
         "status": "registered",
         "current": 10670372.33,
         "original": 10670372.33,
-        "spent": 1424625.83,
+        "spent": 1424626.83,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-06-10",
@@ -559433,7 +560590,7 @@
         "status": "registered",
         "current": 6468468.56,
         "original": 6468468.56,
-        "spent": 1025706.11,
+        "spent": 1121446.3,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-06-10",
@@ -559543,7 +560700,7 @@
         "status": "registered",
         "current": 6561046.69,
         "original": 6561046.69,
-        "spent": 876045.09,
+        "spent": 1014224.96,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-06-10",
@@ -559598,7 +560755,7 @@
         "status": "registered",
         "current": 58224090,
         "original": 58224090,
-        "spent": 4480382.48,
+        "spent": 5337313.6,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-06-10",
@@ -560592,7 +561749,7 @@
         "status": "registered",
         "current": 488819,
         "original": 488819,
-        "spent": 206382.18,
+        "spent": 208743.39,
         "start": "2026-07-01",
         "end": "2027-06-30",
         "registered": "2026-06-10",
@@ -560702,7 +561859,7 @@
         "status": "registered",
         "current": 804060,
         "original": 804060,
-        "spent": 339681.71,
+        "spent": 364632.44,
         "start": "2026-07-01",
         "end": "2027-06-30",
         "registered": "2026-06-10",
@@ -561034,7 +562191,7 @@
         "status": "registered",
         "current": 864696,
         "original": 864696,
-        "spent": 498611.8,
+        "spent": 524362.7,
         "start": "2026-07-01",
         "end": "2027-06-30",
         "registered": "2026-06-10",
@@ -561089,7 +562246,7 @@
         "status": "registered",
         "current": 936316,
         "original": 936316,
-        "spent": 503299.31,
+        "spent": 524396.4,
         "start": "2026-07-01",
         "end": "2027-06-30",
         "registered": "2026-06-10",
@@ -563094,62 +564251,6 @@
         "selection_bucket": "passport_and_city_record"
       },
       {
-        "prime_contract_id": "CT105720268807736",
-        "contract_id": "CT105720268807736",
-        "prime_vendor": "PURVIS SYSTEMS, INCORPORATED",
-        "agency": "Fire Department",
-        "pin": "05724P0016001",
-        "award_method": "REQUEST FOR PROPOSAL (RFP)",
-        "mwbe_category": "Non-M/WBE",
-        "duration": null,
-        "includes_subvendors": "Yes",
-        "registration_date": "2026-06-09",
-        "start_date": "2025-11-29",
-        "date_ownership": {
-          "owner": "prime_vendor_slice",
-          "start_date_observations": [
-            "2025-11-29"
-          ],
-          "registration_date_observations": [
-            "2026-06-09"
-          ],
-          "conflicting_start_date_observations": false,
-          "conflicting_registration_date_observations": false
-        },
-        "industry": "Professional Services",
-        "purpose": "Preventative Maintenance, Repair, Upgrade, and On Call Syst",
-        "document_code": "CT1",
-        "contract_type": "WORK/LABOR",
-        "contract_version": "3",
-        "parent_contract_id": null,
-        "status": "registered",
-        "current": 49170358.45,
-        "original": 49170358.45,
-        "spent": 6785559.09,
-        "start": "2025-11-29",
-        "end": "2030-11-28",
-        "registered": "2026-06-09",
-        "received": null,
-        "source_fiscal_years": [
-          "2026"
-        ],
-        "vendor_record_types": [
-          "Prime Vendor",
-          "Sub Vendor"
-        ],
-        "slice_counts": {
-          "prime": 1,
-          "subvendor": 5,
-          "other": 0
-        },
-        "subvendor_count": 4,
-        "exact_key_status": {
-          "contract_id": "exact",
-          "pin": "exact"
-        },
-        "selection_bucket": "passport_and_city_record"
-      },
-      {
         "prime_contract_id": "CT106820278800022",
         "contract_id": "CT106820278800022",
         "prime_vendor": "NEW YORK FOUNDLING",
@@ -563236,7 +564337,7 @@
         "status": "registered",
         "current": 11551377.26,
         "original": 11551377.26,
-        "spent": 1788421.76,
+        "spent": 1944327.63,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-06-09",
@@ -563566,7 +564667,7 @@
         "status": "registered",
         "current": 6649975.46,
         "original": 6649975.46,
-        "spent": 1040827.84,
+        "spent": 1080628.11,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-06-09",
@@ -563621,7 +564722,7 @@
         "status": "registered",
         "current": 6656691.94,
         "original": 6656691.94,
-        "spent": 888768.54,
+        "spent": 888769.54,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-06-09",
@@ -565995,7 +567096,7 @@
         "status": "registered",
         "current": 15194621,
         "original": 15194621,
-        "spent": 675317,
+        "spent": 783246.88,
         "start": "2026-07-01",
         "end": "2035-06-30",
         "registered": "2026-06-09",
@@ -566710,7 +567811,7 @@
         "status": "registered",
         "current": 12515054.96,
         "original": 12515054.96,
-        "spent": 1973965.62,
+        "spent": 2063458.18,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-06-08",
@@ -568035,7 +569136,7 @@
         "status": "registered",
         "current": 1905476,
         "original": 1905476,
-        "spent": 969173.98,
+        "spent": 973098.87,
         "start": "2026-07-01",
         "end": "2027-06-30",
         "registered": "2026-06-08",
@@ -570127,7 +571228,7 @@
         "status": "registered",
         "current": 11141622.26,
         "original": 11141622.26,
-        "spent": 1737674.52,
+        "spent": 1788184.51,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-06-06",
@@ -570182,7 +571283,7 @@
         "status": "registered",
         "current": 12490433.74,
         "original": 12490433.74,
-        "spent": 1701421.93,
+        "spent": 2022463.43,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-06-06",
@@ -570237,7 +571338,7 @@
         "status": "registered",
         "current": 2262889.28,
         "original": 2262889.28,
-        "spent": 386990.47,
+        "spent": 404000.32,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-06-06",
@@ -575642,7 +576743,7 @@
         "status": "registered",
         "current": 175829,
         "original": 175829,
-        "spent": 46888,
+        "spent": 46889,
         "start": "2026-07-01",
         "end": "2027-12-31",
         "registered": "2026-06-04",
@@ -575752,7 +576853,7 @@
         "status": "registered",
         "current": 49340464,
         "original": 49340464,
-        "spent": 2711335.26,
+        "spent": 2799128.67,
         "start": "2026-07-01",
         "end": "2035-06-30",
         "registered": "2026-06-04",
@@ -576193,7 +577294,7 @@
         "status": "registered",
         "current": 21955840,
         "original": 21955840,
-        "spent": 616974.5,
+        "spent": 1293466.67,
         "start": "2026-03-17",
         "end": "2028-03-16",
         "registered": "2026-06-04",
@@ -576636,7 +577737,7 @@
         "status": "registered",
         "current": 6635727.08,
         "original": 6635727.08,
-        "spent": 899728.69,
+        "spent": 1057675.15,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-06-03",
@@ -576691,7 +577792,7 @@
         "status": "registered",
         "current": 6590062.01,
         "original": 6590062.01,
-        "spent": 879894.05,
+        "spent": 888225.22,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-06-03",
@@ -576746,7 +577847,7 @@
         "status": "registered",
         "current": 6569969.81,
         "original": 6569969.81,
-        "spent": 198759.26,
+        "spent": 276935.28,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-06-03",
@@ -576801,7 +577902,7 @@
         "status": "registered",
         "current": 6552094.69,
         "original": 6552094.69,
-        "spent": 953585.59,
+        "spent": 1064732.39,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-06-03",
@@ -582584,7 +583685,7 @@
         "status": "registered",
         "current": 3189906.94,
         "original": 3189906.94,
-        "spent": 425945.78,
+        "spent": 545182.79,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-06-01",
@@ -582639,7 +583740,7 @@
         "status": "registered",
         "current": 6548451.19,
         "original": 6548451.19,
-        "spent": 874474.32,
+        "spent": 967530.15,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-06-01",
@@ -582694,7 +583795,7 @@
         "status": "registered",
         "current": 6571329.83,
         "original": 6571329.83,
-        "spent": 411047.65,
+        "spent": 540994.96,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-06-01",
@@ -582749,7 +583850,7 @@
         "status": "registered",
         "current": 6524165.44,
         "original": 6524165.44,
-        "spent": 1024066.03,
+        "spent": 1056686.25,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-06-01",
@@ -584791,7 +585892,7 @@
         "status": "registered",
         "current": 7020418.88,
         "original": 7020418.88,
-        "spent": 937404.9,
+        "spent": 1063870.02,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-05-30",
@@ -584846,7 +585947,7 @@
         "status": "registered",
         "current": 6688441.35,
         "original": 6688441.35,
-        "spent": 893024.57,
+        "spent": 893025.57,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-05-30",
@@ -586386,7 +587487,7 @@
         "status": "registered",
         "current": 1235525,
         "original": 1235525,
-        "spent": 582775.86,
+        "spent": 605916.76,
         "start": "2026-07-01",
         "end": "2027-06-30",
         "registered": "2026-05-29",
@@ -592009,7 +593110,7 @@
         "status": "registered",
         "current": 382190,
         "original": 382190,
-        "spent": 99163,
+        "spent": 129856.2,
         "start": "2026-03-11",
         "end": "2028-03-10",
         "registered": "2026-05-22",
@@ -592339,7 +593440,7 @@
         "status": "registered",
         "current": 3527286.67,
         "original": 3527286.67,
-        "spent": 440176,
+        "spent": 633686.99,
         "start": "2026-06-04",
         "end": "2028-06-02",
         "registered": "2026-05-22",
@@ -596028,7 +597129,7 @@
         "status": "registered",
         "current": 12777000,
         "original": 12777000,
-        "spent": 2848149.9,
+        "spent": 2871659.84,
         "start": "2026-06-08",
         "end": "2027-06-07",
         "registered": "2026-05-20",
@@ -604011,7 +605112,7 @@
         "status": "registered",
         "current": 2725000,
         "original": 2725000,
-        "spent": 1299875,
+        "spent": 1301675,
         "start": "2026-01-01",
         "end": "2027-12-31",
         "registered": "2026-05-14",
@@ -608641,7 +609742,7 @@
         "status": "registered",
         "current": 16518620.4,
         "original": 16518620.4,
-        "spent": 489070.2,
+        "spent": 490750.2,
         "start": "2026-06-22",
         "end": "2028-06-20",
         "registered": "2026-05-11",
@@ -611944,7 +613045,7 @@
         "status": "registered",
         "current": 10367348.5,
         "original": 10367348.5,
-        "spent": 0,
+        "spent": 251202.38,
         "start": "2026-06-01",
         "end": "2027-11-27",
         "registered": "2026-05-07",
@@ -627048,7 +628149,7 @@
         "status": "registered",
         "current": 5288816,
         "original": 5288816,
-        "spent": 277218.85,
+        "spent": 462758.53,
         "start": "2026-08-24",
         "end": "2028-12-20",
         "registered": "2026-04-27",
@@ -640038,7 +641139,7 @@
         "status": "registered",
         "current": 4338166,
         "original": 4338166,
-        "spent": 0,
+        "spent": 48881.53,
         "start": "2026-04-15",
         "end": "2029-04-14",
         "registered": "2026-04-17",
@@ -670525,7 +671626,7 @@
         "status": "registered",
         "current": 2004773,
         "original": 2004773,
-        "spent": 454459.03,
+        "spent": 484448.51,
         "start": "2026-01-01",
         "end": "2029-06-30",
         "registered": "2026-04-01",
@@ -674489,7 +675590,7 @@
         "status": "registered",
         "current": 948271374.88,
         "original": 948271374.88,
-        "spent": 10731475.95,
+        "spent": 11602719.06,
         "start": "2026-04-01",
         "end": "2031-03-31",
         "registered": "2026-03-31",
@@ -674599,7 +675700,7 @@
         "status": "registered",
         "current": 399671340.26,
         "original": 399671340.26,
-        "spent": 1327349.63,
+        "spent": 1417664.06,
         "start": "2026-04-01",
         "end": "2031-03-31",
         "registered": "2026-03-31",
@@ -676910,7 +678011,7 @@
         "status": "registered",
         "current": 102649149.63,
         "original": 102649149.63,
-        "spent": 24817259.22,
+        "spent": 24817398.1,
         "start": "2025-12-01",
         "end": "2029-11-30",
         "registered": "2026-03-30",
@@ -687090,7 +688191,7 @@
         "status": "registered",
         "current": 39999000,
         "original": 39999000,
-        "spent": 0,
+        "spent": 1417211,
         "start": "2026-04-01",
         "end": "2028-03-31",
         "registered": "2026-03-24",
@@ -688880,7 +689981,7 @@
         "contract_id": "CT106820268805147",
         "prime_vendor": "NYC IT INC",
         "agency": "Administration for Children's Services",
-        "pin": "06826W0035001",
+        "pin": "06826W0035001A001",
         "award_method": "M/WBE SMALL PURCHASE",
         "mwbe_category": "Asian American",
         "duration": null,
@@ -688928,7 +690029,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "passport_and_city_record"
+        "selection_bucket": "passport_only"
       },
       {
         "prime_contract_id": "CT106920268805378",
@@ -697496,7 +698597,7 @@
         "status": "registered",
         "current": 5267500,
         "original": 5267500,
-        "spent": 297299.88,
+        "spent": 301917.51,
         "start": "2026-03-01",
         "end": "2030-02-28",
         "registered": "2026-03-18",
@@ -699146,7 +700247,7 @@
         "status": "registered",
         "current": 8804826,
         "original": 8804826,
-        "spent": 7641312.35,
+        "spent": 8360252.74,
         "start": "2026-02-09",
         "end": "2027-02-09",
         "registered": "2026-03-17",
@@ -706796,7 +707897,7 @@
         "status": "registered",
         "current": 6980421,
         "original": 6980421,
-        "spent": 2365445.95,
+        "spent": 2640513.2,
         "start": "2026-03-17",
         "end": "2028-03-16",
         "registered": "2026-03-12",
@@ -709549,7 +710650,7 @@
         "status": "registered",
         "current": 8162463,
         "original": 8162463,
-        "spent": 1008460.74,
+        "spent": 1112477.54,
         "start": "2026-05-01",
         "end": "2030-04-30",
         "registered": "2026-03-11",
@@ -709769,7 +710870,7 @@
         "status": "registered",
         "current": 12800828.2,
         "original": 12800828.2,
-        "spent": 473432,
+        "spent": 605830.15,
         "start": "2026-03-16",
         "end": "2027-03-15",
         "registered": "2026-03-11",
@@ -710045,7 +711146,7 @@
         "status": "registered",
         "current": 60000,
         "original": 60000,
-        "spent": 7800,
+        "spent": 16640,
         "start": "2026-01-01",
         "end": "2027-12-31",
         "registered": "2026-03-11",
@@ -712520,7 +713621,7 @@
         "status": "registered",
         "current": 2175145,
         "original": 2175145,
-        "spent": 590806,
+        "spent": 607446,
         "start": "2026-01-01",
         "end": "2029-06-30",
         "registered": "2026-03-10",
@@ -713070,7 +714171,7 @@
         "status": "registered",
         "current": 9000,
         "original": 9000,
-        "spent": 6000,
+        "spent": 9000,
         "start": "2026-03-09",
         "end": "2026-05-22",
         "registered": "2026-03-10",
@@ -717526,7 +718627,7 @@
         "status": "registered",
         "current": 37720544.89,
         "original": 37720544.89,
-        "spent": 10093651.54,
+        "spent": 10113031.91,
         "start": "2026-05-01",
         "end": "2028-04-30",
         "registered": "2026-03-09",
@@ -717581,7 +718682,7 @@
         "status": "registered",
         "current": 15934967.31,
         "original": 15934967.31,
-        "spent": 3841914.71,
+        "spent": 3890224.77,
         "start": "2026-06-01",
         "end": "2028-05-31",
         "registered": "2026-03-09",
@@ -721433,7 +722534,7 @@
         "status": "registered",
         "current": 22643080,
         "original": 22643080,
-        "spent": 3383245.86,
+        "spent": 4541262.81,
         "start": "2026-03-17",
         "end": "2028-03-16",
         "registered": "2026-03-05",
@@ -721544,7 +722645,7 @@
         "status": "registered",
         "current": 15345013,
         "original": 15345013,
-        "spent": 1327706.97,
+        "spent": 2042921.26,
         "start": "2026-03-17",
         "end": "2028-03-16",
         "registered": "2026-03-05",
@@ -729360,7 +730461,7 @@
         "status": "registered",
         "current": 2500000,
         "original": 2500000,
-        "spent": 225193,
+        "spent": 241228,
         "start": "2026-03-18",
         "end": "2028-03-17",
         "registered": "2026-03-02",
@@ -729745,7 +730846,7 @@
         "status": "registered",
         "current": 16857309.43,
         "original": 16857309.43,
-        "spent": 2354608.1,
+        "spent": 2823197.47,
         "start": "2026-03-16",
         "end": "2031-03-15",
         "registered": "2026-03-02",
@@ -746749,7 +747850,7 @@
         "status": "registered",
         "current": 7974328,
         "original": 7974328,
-        "spent": 1785641.35,
+        "spent": 1867537.16,
         "start": "2025-12-18",
         "end": "2028-12-17",
         "registered": "2026-02-13",
@@ -746970,7 +748071,7 @@
         "status": "registered",
         "current": 125000,
         "original": 125000,
-        "spent": 13990.37,
+        "spent": 16266.02,
         "start": "2025-12-01",
         "end": "2030-11-30",
         "registered": "2026-02-13",
@@ -776773,7 +777874,7 @@
         "contract_id": "CT181020268804775",
         "prime_vendor": "AITA CONSULTING SERVICES INC",
         "agency": "Department of Buildings",
-        "pin": "81026W0007001A001",
+        "pin": "81026W0007001",
         "award_method": "M/WBE SMALL PURCHASE",
         "mwbe_category": "Asian American",
         "duration": null,
@@ -776821,7 +777922,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "passport_only"
+        "selection_bucket": "passport_and_city_record"
       },
       {
         "prime_contract_id": "CT181020268804816",
@@ -781808,7 +782909,7 @@
         "status": "registered",
         "current": 27050867,
         "original": 27050867,
-        "spent": 4471165.08,
+        "spent": 4621747.42,
         "start": "2025-12-01",
         "end": "2030-06-30",
         "registered": "2026-01-20",
@@ -815745,7 +816846,7 @@
         "contract_id": "CT182620268803479",
         "prime_vendor": "SPECTRASERV INC",
         "agency": "Department of Environmental Protection",
-        "pin": "82625E8003KXLC004",
+        "pin": "82625E8003KXLR001",
         "award_method": "RENEWAL OF CONTRACT",
         "mwbe_category": "Non-M/WBE",
         "duration": null,
@@ -815794,7 +816895,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "passport_only"
+        "selection_bucket": "passport_and_city_record"
       },
       {
         "prime_contract_id": "CT184120268803246",
@@ -822210,7 +823311,7 @@
         "status": "registered",
         "current": 486662.05,
         "original": 486662.05,
-        "spent": 275469.37,
+        "spent": 309391.09,
         "start": "2026-01-01",
         "end": "2026-12-31",
         "registered": "2025-12-10",
@@ -831678,7 +832779,7 @@
         "status": "registered",
         "current": 98000,
         "original": 98000,
-        "spent": 79500,
+        "spent": 89000,
         "start": "2025-12-15",
         "end": "2026-12-14",
         "registered": "2025-12-02",
@@ -834013,61 +835114,6 @@
         "selection_bucket": "passport_and_city_record"
       },
       {
-        "prime_contract_id": "CT104020263051489",
-        "contract_id": "CT104020263051489",
-        "prime_vendor": "BANFIELD SERVICES",
-        "agency": "Department of Education",
-        "pin": null,
-        "award_method": "SMALL PURCHASE - WRITTEN",
-        "mwbe_category": "Non-M/WBE",
-        "duration": null,
-        "includes_subvendors": "Not Required",
-        "registration_date": "2025-11-29",
-        "start_date": "2025-11-29",
-        "date_ownership": {
-          "owner": "prime_vendor_slice",
-          "start_date_observations": [
-            "2025-11-29"
-          ],
-          "registration_date_observations": [
-            "2025-11-29"
-          ],
-          "conflicting_start_date_observations": false,
-          "conflicting_registration_date_observations": false
-        },
-        "industry": "Not Classified",
-        "purpose": "3 BIDS-SERVICES-20251001",
-        "document_code": "CT1",
-        "contract_type": "REQUIREMENTS-SERVICES",
-        "contract_version": "1",
-        "parent_contract_id": null,
-        "status": "registered",
-        "current": 25000,
-        "original": 25000,
-        "spent": 24990,
-        "start": "2025-11-29",
-        "end": "2026-06-30",
-        "registered": "2025-11-29",
-        "received": null,
-        "source_fiscal_years": [
-          "2026"
-        ],
-        "vendor_record_types": [
-          "Prime Vendor"
-        ],
-        "slice_counts": {
-          "prime": 1,
-          "subvendor": 0,
-          "other": 0
-        },
-        "subvendor_count": 0,
-        "exact_key_status": {
-          "contract_id": "exact",
-          "pin": "unusable"
-        },
-        "selection_bucket": "new_unique"
-      },
-      {
         "prime_contract_id": "CT181620261406511",
         "contract_id": "CT181620261406511",
         "prime_vendor": "NEW YORK STATE CONFERENCE OF LOCAL MENTAL HYGIENE DIRECTORS",
@@ -834669,61 +835715,6 @@
         "exact_key_status": {
           "contract_id": "exact",
           "pin": "exact"
-        },
-        "selection_bucket": "new_unique"
-      },
-      {
-        "prime_contract_id": "CT105620261405176",
-        "contract_id": "CT105620261405176",
-        "prime_vendor": "CEN-MED ENTERPRISES INC",
-        "agency": "Police Department",
-        "pin": null,
-        "award_method": "SM PURCH GOODS SERVICES 100K",
-        "mwbe_category": "Asian American",
-        "duration": null,
-        "includes_subvendors": "Not Required",
-        "registration_date": "2025-11-26",
-        "start_date": "2025-11-29",
-        "date_ownership": {
-          "owner": "prime_vendor_slice",
-          "start_date_observations": [
-            "2025-11-29"
-          ],
-          "registration_date_observations": [
-            "2025-11-26"
-          ],
-          "conflicting_start_date_observations": false,
-          "conflicting_registration_date_observations": false
-        },
-        "industry": "Standardized Services",
-        "purpose": "Annual Service Agreement for four (4) Nicolet",
-        "document_code": "CT1",
-        "contract_type": "WORK/LABOR",
-        "contract_version": "1",
-        "parent_contract_id": null,
-        "status": "registered",
-        "current": 49590.53,
-        "original": 49590.53,
-        "spent": 49590.53,
-        "start": "2025-11-29",
-        "end": "2026-06-30",
-        "registered": "2025-11-26",
-        "received": null,
-        "source_fiscal_years": [
-          "2026"
-        ],
-        "vendor_record_types": [
-          "Prime Vendor"
-        ],
-        "slice_counts": {
-          "prime": 1,
-          "subvendor": 0,
-          "other": 0
-        },
-        "subvendor_count": 0,
-        "exact_key_status": {
-          "contract_id": "exact",
-          "pin": "unusable"
         },
         "selection_bucket": "new_unique"
       },
@@ -836026,7 +837017,7 @@
         "status": "registered",
         "current": 2132891.4,
         "original": 2132891.4,
-        "spent": 414728.86,
+        "spent": 473975.84,
         "start": "2026-02-01",
         "end": "2029-01-31",
         "registered": "2025-11-24",
@@ -836877,61 +837868,6 @@
         "selection_bucket": "new_unique"
       },
       {
-        "prime_contract_id": "CT185020268803311",
-        "contract_id": "CT185020268803311",
-        "prime_vendor": "Joadem Corporation",
-        "agency": "Department of Design and Construction",
-        "pin": "85026W0004001",
-        "award_method": "M/WBE SMALL PURCHASE",
-        "mwbe_category": "Black American",
-        "duration": null,
-        "includes_subvendors": "No Data Entered",
-        "registration_date": "2025-11-20",
-        "start_date": "2025-11-29",
-        "date_ownership": {
-          "owner": "prime_vendor_slice",
-          "start_date_observations": [
-            "2025-11-29"
-          ],
-          "registration_date_observations": [
-            "2025-11-20"
-          ],
-          "conflicting_start_date_observations": false,
-          "conflicting_registration_date_observations": false
-        },
-        "industry": "Professional Services",
-        "purpose": "CO278EXT2, SI Services for BK Court Facade Rehab",
-        "document_code": "CT1",
-        "contract_type": "CONSULTANT",
-        "contract_version": "1",
-        "parent_contract_id": null,
-        "status": "registered",
-        "current": 454293,
-        "original": 454293,
-        "spent": 62200.23,
-        "start": "2025-11-29",
-        "end": "2027-11-28",
-        "registered": "2025-11-20",
-        "received": null,
-        "source_fiscal_years": [
-          "2026"
-        ],
-        "vendor_record_types": [
-          "Prime Vendor"
-        ],
-        "slice_counts": {
-          "prime": 1,
-          "subvendor": 0,
-          "other": 0
-        },
-        "subvendor_count": 0,
-        "exact_key_status": {
-          "contract_id": "exact",
-          "pin": "exact"
-        },
-        "selection_bucket": "new_unique"
-      },
-      {
         "prime_contract_id": "MA185720268801012",
         "contract_id": "MA185720268801012",
         "prime_vendor": "BRADFORD & BIGELOW INC",
@@ -837238,7 +838174,7 @@
         "status": "registered",
         "current": 561079.68,
         "original": 561079.68,
-        "spent": 117093.47,
+        "spent": 140739.48,
         "start": "2026-01-01",
         "end": "2029-12-31",
         "registered": "2025-11-19",
@@ -839167,7 +840103,7 @@
         "status": "registered",
         "current": 18100000,
         "original": 18100000,
-        "spent": 1035855.32,
+        "spent": 1038130.97,
         "start": "2025-12-01",
         "end": "2030-11-30",
         "registered": "2025-11-06",
@@ -843553,61 +844489,6 @@
         "selection_bucket": "passport_and_city_record"
       },
       {
-        "prime_contract_id": "CT183620268802219",
-        "contract_id": "CT183620268802219",
-        "prime_vendor": "K SYSTEMS SOLUTIONS LLC",
-        "agency": "Department of Finance",
-        "pin": "83626W0007001",
-        "award_method": "M/WBE SMALL PURCHASE",
-        "mwbe_category": "Black American",
-        "duration": null,
-        "includes_subvendors": "Not Required",
-        "registration_date": "2025-08-27",
-        "start_date": "2025-11-29",
-        "date_ownership": {
-          "owner": "prime_vendor_slice",
-          "start_date_observations": [
-            "2025-11-29"
-          ],
-          "registration_date_observations": [
-            "2025-08-27"
-          ],
-          "conflicting_start_date_observations": false,
-          "conflicting_registration_date_observations": false
-        },
-        "industry": "Goods",
-        "purpose": "Semperis Active Directory Recovery Solution",
-        "document_code": "CT1",
-        "contract_type": "SUPPLIES/MATERIALS/EQUIPMENT",
-        "contract_version": "1",
-        "parent_contract_id": null,
-        "status": "registered",
-        "current": 54732.35,
-        "original": 54732.35,
-        "spent": 54732.35,
-        "start": "2025-11-29",
-        "end": "2026-11-28",
-        "registered": "2025-08-27",
-        "received": null,
-        "source_fiscal_years": [
-          "2026"
-        ],
-        "vendor_record_types": [
-          "Prime Vendor"
-        ],
-        "slice_counts": {
-          "prime": 1,
-          "subvendor": 0,
-          "other": 0
-        },
-        "subvendor_count": 0,
-        "exact_key_status": {
-          "contract_id": "exact",
-          "pin": "exact"
-        },
-        "selection_bucket": "city_record_only"
-      },
-      {
         "prime_contract_id": "MMA185020268801225",
         "contract_id": "MMA185020268801225",
         "prime_vendor": "NV5 NEW YORK-ENGINEERS ARCHITECTS LANDSCAPE ARCHITECTS AND",
@@ -845351,7 +846232,7 @@
         "status": "registered",
         "current": 1342770,
         "original": 1342770,
-        "spent": 124422,
+        "spent": 138801.6,
         "start": "2026-04-01",
         "end": "2029-03-31",
         "registered": "2025-06-25",
@@ -846000,12 +846881,12 @@
     "checkbook_contracts": {
       "graph_cap": null,
       "graph_source": "rows.checkbook_contracts",
-      "graph_rows": 10721,
+      "graph_rows": 10737,
       "selected_buckets": {
         "passport_and_city_record": 1658,
-        "passport_only": 83,
-        "city_record_only": 1052,
-        "new_unique": 7928
+        "passport_only": 82,
+        "city_record_only": 1053,
+        "new_unique": 7944
       },
       "strategy": "City Record Award publication: valid amount (0 < x < $10B) and start/registration within 365 days; no separate row cap",
       "receipt": "warehouse/receipts/proof/checkbook_contracts_population_latest.json"

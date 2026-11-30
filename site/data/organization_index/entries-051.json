@@ -1,4 +1,11 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":51,"first_ordinal":86075,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":51,"first_ordinal":86070,"entries":[
+{"s":"LIFE MINISTRIES OF YESHUA","n":[["LIFE MINISTRIES OF YESHUA",1]],"x":{"irs":{"r":1,"i":["881111377"],"z":["10306"]}}},
+{"s":"LIFE MINISTRY","n":[["LIFE MINISTRY",1]],"x":{"irs":{"r":1,"i":["237057027"],"z":["11756"]}}},
+{"s":"LIFE MISSION FOUNDATION","n":[["LIFE MISSION FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["931984647"],"z":["11204"]}}},
+{"s":"LIFE MOSAIC","n":[["LIFE MOSAIC INC",1]],"x":{"irs":{"r":1,"i":["854284064"],"z":["10530"]}}},
+{"s":"LIFE MUSIC LESSONS AND THERAPY","n":[["LIFE MUSIC LESSONS AND THERAPY INC",1]],"x":{"irs":{"r":1,"i":["334803452"],"z":["12054"]}}},
+{"s":"LIFE NOW MINISTRIES","n":[["LIFE NOW MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["883591438"],"z":["11722"]}}},
+{"s":"LIFE OF GOD CHRISTIAN MINISTRY","n":[["LIFE OF GOD CHRISTIAN MINISTRY",1]],"x":{"irs":{"r":1,"i":["133895202"],"z":["10543"]}}},
 {"s":"LIFE OF HOPE","n":[["Life of Hope",11],["LIFE OF HOPE",1],["LIFE OF HOPE INC",1]],"x":{"ocp":{"r":2,"a":67101,"l":"2026-04-10","i":["20260406009","20241120012"]},"cbr":{"r":6,"a":1103351,"l":"2026-11-13","c":6,"i":["CT106920278801044","CT126020268805696","CT126020268801357","CT126020258808901","CT126020258803410"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":67101,"l":"2026-04-03","i":["CT1-260-20268805696","CT1-260-20258803410"]},"cbv":{"r":1,"l":"2026-04-03","i":["CT126020268805696"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["LIFE OF HOPE INC"]},"irs":{"r":1,"i":["205252137"],"z":["11203"]}}},
 {"s":"LIFE OF SYD","n":[["LIFE OF SYD INC",1]],"x":{"irs":{"r":1,"i":["992092940"],"z":["10022"]}}},
 {"s":"LIFE OFF LINE FOUNDATION","n":[["LIFE OFF LINE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["394308741"],"z":["10014"]}}},
@@ -921,7 +928,7 @@
 {"s":"LITTLE FLOCK OF JESUS CHRIST","n":[["LITTLE FLOCK OF JESUS CHRIST INC",1]],"x":{"irs":{"r":1,"i":["134063088"],"z":["11203"]}}},
 {"s":"LITTLE FLOCK PENTECOSTAL CHURCH","n":[["LITTLE FLOCK PENTECOSTAL CHURCH",1]],"x":{"irs":{"r":1,"i":["113003287"],"z":["11563"]}}},
 {"s":"LITTLE FLOWER CHILDREN FAMILY SERVICES","n":[["LITTLE FLOWER CHILDREN & FAMILY SERVICES OF NEW YORK",2],["Little Flower Children & Family Services of New York",1]],"x":{"ocp":{"r":1,"a":520100,"l":"2025-12-11","i":["20251205005"]},"dbe":{"r":1,"i":["LITTLE FLOWER CHILDREN & FAMILY SERVICES OF NEW YORK"]},"irs":{"r":1,"i":["111633572"],"z":["11792"]}}},
-{"s":"LITTLE FLOWER CHILDREN S FAMILY SERVICES","n":[["LITTLE FLOWER CHILDREN'S & FAMILY SERVICES OF NEW YORK",13],["Little Flower Children's & Family Services",6],["Little Flower Children's & Family Services of New York",1]],"x":{"ocp":{"r":7,"a":161547806.35,"l":"2026-06-30","c":7,"i":["20260624018","20250603024","20230612128","20220624128","20220602114"]},"cbr":{"r":4,"a":75012740.72,"l":"2026-11-06","i":["CT106820278803340","CT106820278800434","CT106820268803886","CT106820268800128"],"m":["Non-M/WBE"]},"ppt":{"r":7,"a":166676702.36,"l":"2026-06-23","c":7,"i":["CT1-068-20278800434","CT1-068-20268800128","CT1-068-20248800088","CT1-068-20238800043","CT1-068-20238800057"]},"cbv":{"r":2,"l":"2026-06-23","i":["CT106820278800434","CT106820268803886"],"m":["Non-M/WBE"]}}},
+{"s":"LITTLE FLOWER CHILDREN S FAMILY SERVICES","n":[["LITTLE FLOWER CHILDREN'S & FAMILY SERVICES OF NEW YORK",13],["Little Flower Children's & Family Services",6],["Little Flower Children's & Family Services of New York",2]],"x":{"ocp":{"r":8,"a":163085306.35,"l":"2026-11-16","c":8,"i":["20261109011","20260624018","20250603024","20230612128","20220624128"]},"cbr":{"r":4,"a":75012740.72,"l":"2026-11-06","i":["CT106820278803340","CT106820278800434","CT106820268803886","CT106820268800128"],"m":["Non-M/WBE"]},"ppt":{"r":7,"a":166676702.36,"l":"2026-06-23","c":7,"i":["CT1-068-20278800434","CT1-068-20268800128","CT1-068-20248800088","CT1-068-20238800043","CT1-068-20238800057"]},"cbv":{"r":2,"l":"2026-06-23","i":["CT106820278800434","CT106820268803886"],"m":["Non-M/WBE"]}}},
 {"s":"LITTLE FLOWER CHILDREN`S AND FAMILY SERVICES","n":[["Little Flower Children`s  and  Family Services of New York",5],["Little Flower Children`s and Family Services of New York",1]],"x":{"ocp":{"r":6,"a":112170726,"l":"2018-12-05","c":6,"i":["20181128012","20160615009","20061130016","20060707021","20060222014"]}}},
 {"s":"LITTLE FLOWER CHILDREN`S FAMILY SERVICES","n":[["LITTLE FLOWER CHILDREN`S & FAMILY SERVICES OF NEW YORK",1]],"x":{"ocp":{"r":1,"a":4000,"l":"2009-05-11","i":["20090504008"]}}},
 {"s":"LITTLE FLOWER EDUCATIONAL FOUNDATION","n":[["LITTLE FLOWER EDUCATIONAL FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["311752211"],"z":["11792"]}}},
@@ -1648,10 +1655,5 @@
 {"s":"LOCAL ONE SECURITY OFFICERS UNION","n":[["LOCAL ONE SECURITY OFFICERS UNION",1]],"x":{"irs":{"r":1,"i":["133966063"],"z":["10276"]}}},
 {"s":"LOCAL SOUND COLLABORATIVE","n":[["LOCAL SOUND COLLABORATIVE INC",1]],"x":{"irs":{"r":1,"i":["882776935"],"z":["14609"]}}},
 {"s":"LOCAL TV","n":[["LOCAL TV INC",1]],"x":{"irs":{"r":1,"i":["112669935"],"z":["11975"]}}},
-{"s":"LOCAL UNION 139 IBEW EMPLOYERS LABOR MGMT COOP TR","n":[["LOCAL UNION 139 IBEW & EMPLOYERS LABOR MGMT COOP TR",1]],"x":{"irs":{"r":1,"i":["061688589"],"z":["13851"]}}},
-{"s":"LOCAL UNION 315 BROTHERHOOD OF AMALGAMATED TRADES","n":[["LOCAL UNION 315 BROTHERHOOD OF AMALGAMATED TRADES",1]],"x":{"irs":{"r":1,"i":["473873513"],"z":["10604"]}}},
-{"s":"LOCAL UNION 325 INTL BROTHERHOOD OF ELECTRICAL WORKERS AND EMPLOYERS","n":[["LOCAL UNION 325 INTL BROTHERHOOD OF ELECTRICAL WORKERS AND EMPLOYERS",1]],"x":{"irs":{"r":1,"i":["223826646"],"z":["13851"]}}},
-{"s":"LOCAL UNION 45 U B C J A SCHOLARSHIP FUND","n":[["LOCAL UNION 45 U B C & J A SCHOLARSHIP FUND",1]],"x":{"irs":{"r":1,"i":["113556818"],"z":["11001"]}}},
-{"s":"LOCAL UNION 808 I B T HEALTH AND WELFARE FUND","n":[["LOCAL UNION 808 I B T HEALTH AND WELFARE FUND",1]],"x":{"irs":{"r":1,"i":["237218454"],"z":["10514"]}}},
-{"s":"LOCAL UNION NO 1556 SCHOLARSHIP FUND","n":[["LOCAL UNION NO 1556 SCHOLARSHIP FUND",1]],"x":{"irs":{"r":1,"i":["460743713"],"z":["10014"]}}}
+{"s":"LOCAL UNION 139 IBEW EMPLOYERS LABOR MGMT COOP TR","n":[["LOCAL UNION 139 IBEW & EMPLOYERS LABOR MGMT COOP TR",1]],"x":{"irs":{"r":1,"i":["061688589"],"z":["13851"]}}}
 ]}

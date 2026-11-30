@@ -1,4 +1,7 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":74,"first_ordinal":124873,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":74,"first_ordinal":124872,"entries":[
+{"s":"RUTH MORRIS NATELSON FOUNDATION","n":[["RUTH & MORRIS NATELSON FOUNDATION",1]],"x":{"irs":{"r":1,"i":["237002929"],"z":["10016"]}}},
+{"s":"RUTH MULAN CHU AND JAMES SICHENG CHAO FOUNDATION","n":[["RUTH MULAN CHU AND JAMES SICHENG CHAO FOUNDATION",1]],"x":{"irs":{"r":1,"i":["333255269"],"z":["10165"]}}},
+{"s":"RUTH MULAN CHU JAMES SICHENG CHAO CHARITABLE FOUNDATION","n":[["RUTH MULAN CHU & JAMES SICHENG CHAO CHARITABLE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["266762017"],"z":["10165"]}}},
 {"s":"RUTH RALPH FRIEDMAN FOUNDATION","n":[["RUTH & RALPH FRIEDMAN FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["136107390"],"z":["10016"]}}},
 {"s":"RUTH SEYMOUR KLEIN FOUNDATION","n":[["RUTH & SEYMOUR KLEIN FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["136114763"],"z":["10601"]}}},
 {"s":"RUTH SISTERS FELLOWSHIP INTERNATIONAL","n":[["RUTH SISTERS FELLOWSHIP INTERNATIONAL INC",1]],"x":{"irs":{"r":1,"i":["844299085"],"z":["10462"]}}},
@@ -695,7 +698,7 @@
 {"s":"SAFEWARE","n":[["SAFEWARE INCORPORATED",9],["Safeware Incorporated",9],["Safeware Inc.",6],["SAFEWARE INC",4],["Safeware, Inc.",2],["SAFEWARE INC.",1]],"x":{"ocp":{"r":20,"a":23402520.65,"l":"2024-02-22","c":20,"i":["20240215107","20230313109","20230227107","20191011033","20190820016"]},"cbr":{"r":6,"a":308040.36,"l":"2025-10-08","c":6,"i":["CT105620261405087","CT105620251417296","CT105720251414538","CT105720251414539","CT105620251413383"],"m":["Non-M/WBE"]},"ppt":{"r":3,"a":5445330.79,"l":"2024-02-14","i":["MA1-857-20248805278","MA1-857-20238805123","CT1-057-20238804508"]},"dbe":{"r":1,"i":["SAFEWARE INC."]},"dol":{"r":1,"i":["26-64N4N-CR"],"z":["20706"]}}},
 {"s":"SAFEWAY SANITIZING","n":[["Safeway Sanitizing Inc.",1]],"x":{"sbs":{"r":1,"i":["338311"],"z":["11417"],"p":["WBE"]}}},
 {"s":"SAFEX","n":[["SAFEX INC",1]],"x":{"irs":{"r":1,"i":["394382761"],"z":["10940"]}}},
-{"s":"SAFFIYAHFRICA","n":[["SAFFIYAHFRICA INC",3]],"x":{"cbr":{"r":1,"a":2667600,"l":"2026-11-16","i":["CT126020278802265"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-11-16","i":["CT126020278802265"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["883969802"],"z":["10456"]}}},
+{"s":"SAFFIYAHFRICA","n":[["SAFFIYAHFRICA INC",3],["Saffiyahfrica Inc",1]],"x":{"ocp":{"r":1,"a":2667600,"l":"2026-11-23","i":["20261117009"]},"cbr":{"r":1,"a":2667600,"l":"2026-11-16","i":["CT126020278802265"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-11-16","i":["CT126020278802265"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["883969802"],"z":["10456"]}}},
 {"s":"SAFFRON UNITED PIPE BAND","n":[["SAFFRON UNITED PIPE BAND INC",1]],"x":{"irs":{"r":1,"i":["465619380"],"z":["11702"]}}},
 {"s":"SAFIRE LOGISTICS CARE","n":[["SAFIRE LOGISTICS CARE LLC",1]],"x":{"sbs":{"r":1,"i":["367752"],"z":["11412"],"p":["MBE","WBE"]}}},
 {"s":"SAFO GROUP","n":[["SAFO Group LLC",2]],"x":{"cbr":{"r":1,"a":2500,"l":"2025-11-24","i":["CT178120261407381"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2025-11-24","i":["CT178120261407381"],"m":["Non-M/WBE"]}}},
@@ -1648,7 +1651,7 @@
 {"s":"SAPIENTIA ASSOCIATION","n":[["SAPIENTIA ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["812106002"],"z":["10590"]}}},
 {"s":"SAPIENTIA INITIATIVE","n":[["SAPIENTIA INITIATIVE INC",1]],"x":{"irs":{"r":1,"i":["842853988"],"z":["10001"]}}},
 {"s":"SAPLING FOUNDATION","n":[["SAPLING FOUNDATION",1]],"x":{"irs":{"r":1,"i":["943235545"],"z":["10013"]}}},
-{"s":"SAPNA NYC","n":[["Sapna NYC Inc.",4],["SAPNA NYC INC",2]],"x":{"cbr":{"r":4,"a":889276,"l":"2026-11-18","i":["CT181620278803199","CT126020268806904","CT180120258806668","CT180120258802410"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["SAPNA NYC INC"]},"irs":{"r":1,"i":["263124969"],"z":["10462"]}}},
+{"s":"SAPNA NYC","n":[["Sapna NYC Inc.",5],["SAPNA NYC INC",2]],"x":{"ocp":{"r":1,"a":618944,"l":"2026-11-27","i":["20261119023"]},"cbr":{"r":4,"a":889276,"l":"2026-11-18","i":["CT181620278803199","CT126020268806904","CT180120258806668","CT180120258802410"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["SAPNA NYC INC"]},"irs":{"r":1,"i":["263124969"],"z":["10462"]}}},
 {"s":"SAPP CONSTRUCTION","n":[["Sapp Construction LLC",1]],"x":{"sbs":{"r":1,"i":["376503"],"z":["11221"],"p":["MBE"]}}},
 {"s":"SAPP FAM FOUNDATION","n":[["SAPP FAM FOUNDATION",1]],"x":{"irs":{"r":1,"i":["133632757"],"z":["10274"]}}},
 {"s":"SAPPHIRE DREAMS NEW YORK","n":[["SAPPHIRE DREAMS NEW YORK CORP",1]],"x":{"irs":{"r":1,"i":["991610310"],"z":["10013"]}}},
@@ -1725,10 +1728,5 @@
 {"s":"SARANAC LAKE YOUTH CENTER","n":[["SARANAC LAKE YOUTH CENTER INC",1]],"x":{"irs":{"r":1,"i":["222738771"],"z":["12983"]}}},
 {"s":"SARANAC PRESCHOOL FAMILY SCHOOL ORG ANIZATION","n":[["SARANAC PRESCHOOL FAMILY SCHOOL ORG ANIZATION",1]],"x":{"irs":{"r":1,"i":["414616357"],"z":["12918"]}}},
 {"s":"SARANAC RIVER TRAIL GREENWAY","n":[["SARANAC RIVER TRAIL GREENWAY INC",1]],"x":{"irs":{"r":1,"i":["472496785"],"z":["12901"]}}},
-{"s":"SARANAC SENIOR CITIZENS CLUB","n":[["SARANAC SENIOR CITIZENS CLUB OF NEW YORK",1]],"x":{"irs":{"r":1,"i":["141646919"],"z":["12981"]}}},
-{"s":"SARANAC SOCCER CLUB","n":[["SARANAC SOCCER CLUB",1]],"x":{"irs":{"r":1,"i":["854030847"],"z":["12918"]}}},
-{"s":"SARANG MOUNTAIN FOUNDATION","n":[["SARANG MOUNTAIN FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["874266842"],"z":["10950"]}}},
-{"s":"SARAPIS FOUNDATION","n":[["SARAPIS FOUNDATION",1]],"x":{"irs":{"r":1,"i":["271074148"],"z":["10012"]}}},
-{"s":"SARASOTA GOLD","n":[["SARASOTA GOLD LLC",1]],"x":{"dbe":{"r":1,"i":["SARASOTA GOLD LLC"]}}},
-{"s":"SARASPA ROD AND GUN CLUB","n":[["SARASPA ROD AND GUN CLUB INC",1]],"x":{"irs":{"r":1,"i":["812603185"],"z":["12833"]}}}
+{"s":"SARANAC SENIOR CITIZENS CLUB","n":[["SARANAC SENIOR CITIZENS CLUB OF NEW YORK",1]],"x":{"irs":{"r":1,"i":["141646919"],"z":["12981"]}}}
 ]}

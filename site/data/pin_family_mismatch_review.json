@@ -2,19 +2,19 @@
   "schema_version": 1,
   "version": "pin_family_mismatch_review_v1",
   "title": "PIN-family Checkbook ↔ PASSPort contract-id mismatches",
-  "observed_on": "2026-11-29",
-  "generated_at": "2026-11-29T02:23:37.471Z",
+  "observed_on": "2026-11-30",
+  "generated_at": "2026-11-30T13:40:49.438Z",
   "sources": {
     "crosswalk": "site/data/passport_checkbook_crosswalk.json",
     "spine": "site/data/procurement_spine_sources.json"
   },
   "metrics": {
-    "pin_family_id_mismatches": 149,
-    "auto_related_instrument": 139,
+    "pin_family_id_mismatches": 151,
+    "auto_related_instrument": 141,
     "needs_review": 10,
     "auto_same_contract": 0,
     "by_rule": {
-      "successor_term": 70,
+      "successor_term": 72,
       "later_term_renewal": 13,
       "fms_document_type_mismatch": 56
     },
@@ -924,7 +924,7 @@
           "agency": "Administration for Children's Services",
           "current_amount": 1798402.5,
           "original_amount": 1798402.5,
-          "spent_amount": 0,
+          "spent_amount": 37625,
           "start": "2026-10-01",
           "end": "2029-09-30",
           "registered": "2026-10-02",
@@ -1337,7 +1337,7 @@
           "agency": "Department of Homeless Services",
           "current_amount": 51623138,
           "original_amount": 51623138,
-          "spent_amount": 5692630.12,
+          "spent_amount": 6443517.53,
           "start": "2026-07-01",
           "end": "2030-06-30",
           "registered": "2026-08-17",
@@ -2281,7 +2281,7 @@
           "agency": "Department for the Aging",
           "current_amount": 7033402,
           "original_amount": 7033402,
-          "spent_amount": 0,
+          "spent_amount": 351530.2,
           "start": "2026-10-01",
           "end": "2027-09-30",
           "registered": "2026-08-22",
@@ -2694,7 +2694,7 @@
           "agency": "Department of Youth and Community Development",
           "current_amount": 1103028,
           "original_amount": 1103028,
-          "spent_amount": 7000,
+          "spent_amount": 10341.06,
           "start": "2026-07-01",
           "end": "2029-06-30",
           "registered": "2026-08-19",
@@ -2930,7 +2930,7 @@
           "agency": "Department of Youth and Community Development",
           "current_amount": 1711779,
           "original_amount": 1711779,
-          "spent_amount": 57949.36,
+          "spent_amount": 137292.57,
           "start": "2026-07-01",
           "end": "2029-06-30",
           "registered": "2026-09-22",
@@ -3267,6 +3267,65 @@
       }
     },
     {
+      "pair_id": "pf:CT181620278803062::CT1-816-20248805478",
+      "identity_class": "related_instrument",
+      "label_source": "rule",
+      "rule": "successor_term",
+      "rationale": "Same vendor and same FMS document type, but Checkbook's term starts 1 day(s) after the PASSPort term ends. That is a newly registered successor instrument, not the same contract id.",
+      "evidence": {
+        "pin": "81624S0003001R001",
+        "epin": "81624S0003001",
+        "join_method": "pin_strip_suffix",
+        "checkbook": {
+          "contract_id": "CT181620278803062",
+          "subject_ref": "contract:CT181620278803062",
+          "source_record_id": "checkbook:contract:CT181620278803062",
+          "vendor": "ANDE Corporation",
+          "agency": "Department of Health and Mental Hygiene",
+          "current_amount": 149830,
+          "original_amount": 149830,
+          "spent_amount": 0,
+          "start": "2026-03-01",
+          "end": "2027-02-28",
+          "registered": "2026-11-27",
+          "status": "registered",
+          "fms": {
+            "type": "CT1",
+            "agency": "816",
+            "form": "compact"
+          }
+        },
+        "passport": {
+          "contract_id": "CT1-816-20248805478",
+          "subject_ref": "contract:CT1-816-20248805478",
+          "source_record_id": "passport:contract:CT1-816-20248805478",
+          "vendor": "ANDE Corporation",
+          "agency": "OFFICE OF THE CHIEF MEDICAL EXAMINER",
+          "current_amount": 271600,
+          "award_amount": 151600,
+          "paid_amount": 166150,
+          "start": "2023-03-01",
+          "end": "2026-02-28",
+          "registered": "2024-02-21",
+          "status": "Registered",
+          "title": "ANDE 6C INSTRUMENT 23ME048",
+          "procurement_method": "Sole Source",
+          "fms": {
+            "type": "CT1",
+            "agency": "816",
+            "form": "hyphen"
+          }
+        },
+        "vendor_same": true,
+        "vendor_stems": {
+          "checkbook": "ANDE",
+          "passport": "ANDE"
+        },
+        "amount_ratio": 0.5516568483063329,
+        "term_gap_days": 1
+      }
+    },
+    {
       "pair_id": "pf:CT182620268805021::CT1-826-20238805030",
       "identity_class": "related_instrument",
       "label_source": "rule",
@@ -3441,6 +3500,65 @@
         },
         "amount_ratio": 0.6666664592212445,
         "term_gap_days": -14
+      }
+    },
+    {
+      "pair_id": "pf:CT182620278803238::CT1-826-20248803526",
+      "identity_class": "related_instrument",
+      "label_source": "rule",
+      "rule": "successor_term",
+      "rationale": "Same vendor and same FMS document type, but Checkbook's term starts 1 day(s) after the PASSPort term ends. That is a newly registered successor instrument, not the same contract id.",
+      "evidence": {
+        "pin": "82623B0047001R001",
+        "epin": "82623B0047001",
+        "join_method": "pin_strip_suffix",
+        "checkbook": {
+          "contract_id": "CT182620278803238",
+          "subject_ref": "contract:CT182620278803238",
+          "source_record_id": "checkbook:contract:CT182620278803238",
+          "vendor": "CONTROL SYSTEMS SERVICES INC",
+          "agency": "Department of Environmental Protection",
+          "current_amount": 956836.58,
+          "original_amount": 956836.58,
+          "spent_amount": 0,
+          "start": "2026-11-30",
+          "end": "2029-11-28",
+          "registered": "2026-10-28",
+          "status": "registered",
+          "fms": {
+            "type": "CT1",
+            "agency": "826",
+            "form": "compact"
+          }
+        },
+        "passport": {
+          "contract_id": "CT1-826-20248803526",
+          "subject_ref": "contract:CT1-826-20248803526",
+          "source_record_id": "passport:contract:CT1-826-20248803526",
+          "vendor": "CONTROL SYSTEMS SERVICES INC",
+          "agency": "DEPARTMENT OF ENVIRONMENTAL PROTECTION",
+          "current_amount": 956836.58,
+          "award_amount": 597986.58,
+          "paid_amount": 585155.84,
+          "start": "2023-12-01",
+          "end": "2026-11-29",
+          "registered": "2023-11-09",
+          "status": "Registered",
+          "title": "BWS - CRO-585 Maintenance",
+          "procurement_method": "Competitive Sealed Bid",
+          "fms": {
+            "type": "CT1",
+            "agency": "826",
+            "form": "hyphen"
+          }
+        },
+        "vendor_same": true,
+        "vendor_stems": {
+          "checkbook": "CONTROL SYSTEMS SERVICES",
+          "passport": "CONTROL SYSTEMS SERVICES"
+        },
+        "amount_ratio": 1,
+        "term_gap_days": 1
       }
     },
     {
@@ -7414,7 +7532,7 @@
           "agency": "Department of Citywide Administrative Services",
           "current_amount": 125000,
           "original_amount": 125000,
-          "spent_amount": 13990.37,
+          "spent_amount": 16266.02,
           "start": "2025-12-01",
           "end": "2030-11-30",
           "registered": "2026-02-13",
@@ -8004,7 +8122,7 @@
           "agency": "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE",
           "current_amount": 37720544.89,
           "original_amount": 37720544.89,
-          "spent_amount": 10093651.54,
+          "spent_amount": 10113031.91,
           "start": "2026-05-01",
           "end": "2028-04-30",
           "registered": "2026-03-09",
@@ -8063,7 +8181,7 @@
           "agency": "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE",
           "current_amount": 15934967.31,
           "original_amount": 15934967.31,
-          "spent_amount": 3841914.71,
+          "spent_amount": 3890224.77,
           "start": "2026-06-01",
           "end": "2028-05-31",
           "registered": "2026-03-09",
@@ -8181,7 +8299,7 @@
           "agency": "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE",
           "current_amount": 13760565,
           "original_amount": 13760565,
-          "spent_amount": 0,
+          "spent_amount": 129194,
           "start": "2026-11-01",
           "end": "2028-10-31",
           "registered": "2026-09-30",

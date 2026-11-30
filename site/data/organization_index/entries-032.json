@@ -1,4 +1,8 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":32,"first_ordinal":53709,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":32,"first_ordinal":53705,"entries":[
+{"s":"FOREST FOUNDERS","n":[["FOREST FOUNDERS INC",1]],"x":{"irs":{"r":1,"i":["824064514"],"z":["10004"]}}},
+{"s":"FOREST GOLF","n":[["FOREST GOLF CORP",1]],"x":{"dbe":{"r":1,"i":["FOREST GOLF CORP"]}}},
+{"s":"FOREST HILL CEMETERY PRESERVATION FOUNDATION","n":[["FOREST HILL CEMETERY PRESERVATION FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["934236244"],"z":["13501"]}}},
+{"s":"FOREST HILLS ASIAN ASSOCIATION","n":[["FOREST HILLS ASIAN ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["473952614"],"z":["11375"]}}},
 {"s":"FOREST HILLS CHAMBER OF COMMERCE OF QUEENS","n":[["FOREST HILLS CHAMBER OF COMMERCE OF QUEENS INC",3]],"x":{"cbr":{"r":2,"a":7000,"l":"2026-06-24","i":["CT101320261417609","CT101320251418442"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["113200313"],"z":["11375"]}}},
 {"s":"FOREST HILLS COMMUNITY CHURCH","n":[["FOREST HILLS COMMUNITY CHURCH",1]],"x":{"irs":{"r":1,"i":["830461439"],"z":["11375"]}}},
 {"s":"FOREST HILLS COMMUNITY PROJECTS ASSOCIATION","n":[["FOREST HILLS COMMUNITY PROJECTS ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["311742615"],"z":["11375"]}}},
@@ -1685,8 +1689,5 @@
 {"s":"FRIENDS OF BRODERICK PARK","n":[["FRIENDS OF BRODERICK PARK",1]],"x":{"irs":{"r":1,"i":["871479578"],"z":["14215"]}}},
 {"s":"FRIENDS OF BRONX LAB","n":[["FRIENDS OF BRONX LAB INC",1]],"x":{"irs":{"r":1,"i":["800158339"],"z":["10467"]}}},
 {"s":"FRIENDS OF BROOKLYN COLLABORATIVE STUDIES","n":[["FRIENDS OF BROOKLYN COLLABORATIVE STUDIES INC",1]],"x":{"irs":{"r":1,"i":["842143420"],"z":["11231"]}}},
-{"s":"FRIENDS OF BROOKLYN COMMUNITY BOARD 2","n":[["FRIENDS OF BROOKLYN COMMUNITY BOARD 2 INC",1]],"x":{"irs":{"r":1,"i":["471825285"],"z":["11201"]}}},
-{"s":"FRIENDS OF BROOKLYN COMMUNITY BOARD 8","n":[["FRIENDS OF BROOKLYN COMMUNITY BOARD 8 INC",1]],"x":{"irs":{"r":1,"i":["208842582"],"z":["11213"]}}},
-{"s":"FRIENDS OF BROOKLYN TECHKNIGHTS334 ROBOTICS","n":[["FRIENDS OF BROOKLYN TECHKNIGHTS334 ROBOTICS INC",1]],"x":{"irs":{"r":1,"i":["922685296"],"z":["10002"]}}},
-{"s":"FRIENDS OF BROOKLYN URBAN GARDEN CHARTER SCHOOL","n":[["FRIENDS OF BROOKLYN URBAN GARDEN CHARTER SCHOOL INC",1]],"x":{"irs":{"r":1,"i":["842018921"],"z":["11215"]}}}
+{"s":"FRIENDS OF BROOKLYN COMMUNITY BOARD 2","n":[["FRIENDS OF BROOKLYN COMMUNITY BOARD 2 INC",1]],"x":{"irs":{"r":1,"i":["471825285"],"z":["11201"]}}}
 ]}

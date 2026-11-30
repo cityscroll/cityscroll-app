@@ -1,4 +1,6 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":71,"first_ordinal":119748,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":71,"first_ordinal":119748,"entries":[
+{"s":"REAL EMPATHETIC WELLNESS","n":[["REAL EMPATHETIC WELLNESS INC",1]],"x":{"irs":{"r":1,"i":["853987247"],"z":["11422"]}}},
+{"s":"REAL ESTATE BOARD","n":[["REAL ESTATE BOARD OF NEW YORK INC",2]],"x":{"dbe":{"r":1,"i":["REAL ESTATE BOARD OF NEW YORK INC"]},"irs":{"r":1,"i":["131201480"],"z":["10022"]}}},
 {"s":"REAL ESTATE CHARM SCHOOL L L C","n":[["Real Estate Charm School L.L.C.",1]],"x":{"sbs":{"r":1,"i":["103660"],"z":["10005"],"p":["MBE","WBE"]}}},
 {"s":"REAL ESTATE DIRECTORS ROUNDTABLE INSTITUTE","n":[["REAL ESTATE DIRECTORS ROUNDTABLE INSTITUTE",1]],"x":{"irs":{"r":1,"i":["880617716"],"z":["11716"]}}},
 {"s":"REAL ESTATE EXECUTIVE COUNCIL","n":[["REAL ESTATE EXECUTIVE COUNCIL INC",1]],"x":{"irs":{"r":1,"i":["830351380"],"z":["10017"]}}},
@@ -1729,7 +1731,5 @@
 {"s":"RHL COMPANIES","n":[["RHL Companies, Inc.",1]],"x":{"dol":{"r":1,"i":["26-69JCR-CR"],"z":["18801"]}}},
 {"s":"RHOADES-ROBINSON FUND","n":[["RHOADES-ROBINSON FUND",1]],"x":{"irs":{"r":1,"i":["456633134"],"z":["10004"]}}},
 {"s":"RHOAR","n":[["RHOAR INC",1],["RHOAR INC.",1]],"x":{"dbe":{"r":1,"i":["RHOAR INC."]},"irs":{"r":1,"i":["932056972"],"z":["12207"]}}},
-{"s":"RHODA T RITGER TRUST UW 3001","n":[["RHODA T RITGER TRUST UW 3001",1]],"x":{"irs":{"r":1,"i":["066022651"],"z":["14240"]}}},
-{"s":"RHODE ISLAND LUMBER BUILDING MATERIAL DEALERS ASSOCIATION","n":[["RHODE ISLAND LUMBER & BUILDING MATERIAL DEALERS ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["160573320"],"z":["12144"]}}},
-{"s":"RHODE ISLAND LUMBER BUILDINGMATERIAL DEALERS ASSOCIATION","n":[["RHODE ISLAND LUMBER BUILDINGMATERIAL DEALERS ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["205395082"],"z":["12144"]}}}
+{"s":"RHODA T RITGER TRUST UW 3001","n":[["RHODA T RITGER TRUST UW 3001",1]],"x":{"irs":{"r":1,"i":["066022651"],"z":["14240"]}}}
 ]}

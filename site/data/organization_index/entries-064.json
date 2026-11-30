@@ -1,4 +1,8 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":64,"first_ordinal":107918,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":64,"first_ordinal":107916,"entries":[
+{"s":"ODEOMU DESCENDANTS","n":[["ODEOMU DESCENDANTS USA INC",1]],"x":{"irs":{"r":1,"i":["824319129"],"z":["11208"]}}},
+{"s":"ODEON SECURITY","n":[["ODEON SECURITY LLC",1],["Odeon Security LLC",1]],"x":{"sbs":{"r":1,"i":["14955"],"z":["11213"],"p":["MBE"]},"sca":{"r":1,"i":["ODEON SECURITY LLC"],"z":["11213"]}}},
+{"s":"ODESSA BAPTIST CHURCH","n":[["ODESSA BAPTIST CHURCH",1]],"x":{"irs":{"r":1,"i":["331145722"],"z":["14869"]}}},
+{"s":"ODESSA WESLEYAN CHURCH","n":[["ODESSA WESLEYAN CHURCH",1]],"x":{"irs":{"r":1,"i":["161318488"],"z":["14869"]}}},
 {"s":"ODESSA-MONTOUR FINE ARTS BOOSTERS ORGANIZATION","n":[["ODESSA-MONTOUR FINE ARTS BOOSTERS ORGANIZATION",1]],"x":{"irs":{"r":1,"i":["830807990"],"z":["14869"]}}},
 {"s":"ODESSEY HOUSE","n":[["Odessey House, Inc.",1]],"x":{"ocp":{"r":1,"a":255312,"l":"2004-06-18","i":["20040614027"]}}},
 {"s":"ODGIS +","d":[["Odgis + Company",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["13423"],"z":["10017"],"p":["WBE"]}}},
@@ -1430,7 +1434,7 @@
 {"s":"OPTIFORM IMAGING SYSTEMS","n":[["OPTIFORM IMAGING SYSTEMS INC",6]],"x":{"cbr":{"r":4,"a":51627,"l":"2026-09-01","i":["CT181620271403466","CT181620261408537","CT181620261403931","CT181620251404682"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-09-01","i":["CT181620271403466","CT181620261408537"],"m":["Non-M/WBE"]}}},
 {"s":"OPTIMA CHARITABLE FOUNDATION","n":[["OPTIMA CHARITABLE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["261266975"],"z":["10022"]}}},
 {"s":"OPTIMA ENVIRONMENTAL SERVICES","n":[["Optima Environmental Services Inc.",1]],"x":{"dol":{"r":1,"i":["25-659O6-CR"],"z":["12550"]}}},
-{"s":"OPTIMA GLOBAL SOLUTIONS","n":[["OPTIMA GLOBAL SOLUTIONS, INC.",8],["Optima Global Solutions Inc.",7],["Optima Global Solutions, Inc.",1]],"x":{"ocp":{"r":7,"a":4532680,"l":"2026-10-30","c":7,"i":["20261026012","20250725008","20220514106","20220104111","20210422113"]},"cbr":{"r":3,"a":2413200,"l":"2026-10-27","i":["CT106920278802387","CT106920278802483","CT106920268801263"],"m":["Asian American"]},"ppt":{"r":3,"a":3555840,"l":"2025-07-24","i":["CT1-069-20268801263","CT1-069-20228806291","CT1-069-20228802157"]},"cbv":{"r":2,"l":"2026-10-27","i":["CT106920278802387","CT106920278802483"],"m":["Asian American"]},"sbs":{"r":1,"i":["15014"],"z":["08619"],"p":["MBE"]}}},
+{"s":"OPTIMA GLOBAL SOLUTIONS","n":[["OPTIMA GLOBAL SOLUTIONS, INC.",8],["Optima Global Solutions Inc.",7],["Optima Global Solutions, Inc.",2]],"x":{"ocp":{"r":8,"a":4982680,"l":"2026-11-04","c":8,"i":["20261028013","20261026012","20250725008","20220514106","20220104111"]},"cbr":{"r":3,"a":2413200,"l":"2026-10-27","i":["CT106920278802387","CT106920278802483","CT106920268801263"],"m":["Asian American"]},"ppt":{"r":3,"a":3555840,"l":"2025-07-24","i":["CT1-069-20268801263","CT1-069-20228806291","CT1-069-20228802157"]},"cbv":{"r":2,"l":"2026-10-27","i":["CT106920278802387","CT106920278802483"],"m":["Asian American"]},"sbs":{"r":1,"i":["15014"],"z":["08619"],"p":["MBE"]}}},
 {"s":"OPTIMAL ENERGY SOLUTIONS","n":[["Optimal Energy Solutions, LLC",1]],"x":{"dol":{"r":1,"i":["26-66NLK-CR"],"z":["14564"]}}},
 {"s":"OPTIMAL MANAGEMENT SOLUTIONS","n":[["Optimal Management Solutions, LLC",1]],"x":{"sbs":{"r":1,"i":["15015"],"z":["11225"],"p":["MBE"]}}},
 {"s":"OPTIMAL SERVICES NJ","n":[["Optimal Services NJ Inc",1]],"x":{"dol":{"r":1,"i":["25-6HYHQ-CR"],"z":["07734"]}}},
@@ -1806,8 +1810,5 @@
 {"s":"ORISHAS PLAYGROUND","n":[["Orishas Playground LLC",1]],"x":{"sbs":{"r":1,"i":["391008"],"z":["11428"],"p":["MBE","WBE"]}}},
 {"s":"ORISKANY ALLIANCE","n":[["ORISKANY ALLIANCE INCORPORATED",1]],"x":{"irs":{"r":1,"i":["261914103"],"z":["13618"]}}},
 {"s":"ORISKANY ALUMNI ASSOCIATION","n":[["ORISKANY ALUMNI ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["161574318"],"z":["13424"]}}},
-{"s":"ORISKANY FALLS HOUSING DEVELOPMENT FUND","n":[["ORISKANY FALLS HOUSING DEVELOPMENT FUND",1]],"x":{"irs":{"r":1,"i":["161307634"],"z":["13425"]}}},
-{"s":"ORISKANY FALLS VOLUNTEER FIRE DEPARTMENT","n":[["ORISKANY FALLS VOLUNTEER FIRE DEPARTMENT INC",1]],"x":{"irs":{"r":1,"i":["161502204"],"z":["13425"]}}},
-{"s":"ORISKANY INDEPENDANT FIRE AND HOSE","n":[["ORISKANY INDEPENDANT FIRE AND HOSE COMPANY INC",1]],"x":{"irs":{"r":1,"i":["832320834"],"z":["13424"]}}},
-{"s":"ORISKANY POST 1448 THE AMERICAN LEGION","n":[["ORISKANY POST 1448 THE AMERICAN LEGION INC",1]],"x":{"irs":{"r":1,"i":["161249562"],"z":["13424"]}}}
+{"s":"ORISKANY FALLS HOUSING DEVELOPMENT FUND","n":[["ORISKANY FALLS HOUSING DEVELOPMENT FUND",1]],"x":{"irs":{"r":1,"i":["161307634"],"z":["13425"]}}}
 ]}

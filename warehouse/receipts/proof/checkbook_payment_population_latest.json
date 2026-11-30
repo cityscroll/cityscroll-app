@@ -21,7 +21,7 @@
   "source": {
     "publisher": "Office of the New York City Comptroller",
     "acquisition_mode": "live-publisher",
-    "pulled_at": "2026-11-28T15:52:37.415Z",
+    "pulled_at": "2026-11-30T13:40:58.084Z",
     "landing_page": "https://www.checkbooknyc.com/data-feeds/api",
     "endpoint": "https://www.checkbooknyc.com/api",
     "type_of_data": "Spending",
@@ -33,7 +33,7 @@
     "page_size": 20000,
     "pages": 90,
     "count_drift_policy": "fail without publishing",
-    "page_manifest_sha256": "67aad1138fb21b2bee89981c4cb0dee9f6040c704df87d04d9c637a2991cdd85"
+    "page_manifest_sha256": "91e4bf9ca27315d814d0aae93e602f7646cf88a66ff94e99eaac2616a2ee502a"
   },
   "population": {
     "publisher_record_count": 1786195,
@@ -2052,7 +2052,7 @@
     "csv": {
       "path": "warehouse/raw/checkbook-payment-population/payments.csv",
       "row_count": 1786195,
-      "sha256": "8e121e9271a37a11d8a7ca48fc6b87cb6c3253fb329910a35733b9b5d65191b7"
+      "sha256": "11395052e131e116bddd981a915b4d94ef03f8a116321adca69581abdd346327"
     },
     "receipt": "warehouse/receipts/proof/checkbook_payment_population_conversion_latest.json",
     "next_step": "warehouse/scripts/convert_checkbook_payment_population.py --csv <payments.csv> --parquet <payments.parquet> --source-receipt warehouse/receipts/proof/checkbook_payment_population_latest.json",
@@ -2081,7 +2081,7 @@
     ]
   },
   "checksums": {
-    "normalized_csv_sha256": "8e121e9271a37a11d8a7ca48fc6b87cb6c3253fb329910a35733b9b5d65191b7"
+    "normalized_csv_sha256": "11395052e131e116bddd981a915b4d94ef03f8a116321adca69581abdd346327"
   },
   "coverage_statement": "This receipt covers only the declared fiscal-year contract-spending partitions. It must not be used to infer payment coverage for other fiscal years or spending categories."
 }
