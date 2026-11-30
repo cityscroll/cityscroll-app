@@ -11,9 +11,9 @@
  *   node tools/build_property_cross_domain.mjs --check
  */
 
-import { writeFileSync, readFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, renameSync, rmSync } from "node:fs";
+import { writeFileSync, readFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, realpathSync, renameSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 
 import {
   buildPropertyCrossDomainDoc,
@@ -826,8 +826,12 @@ async function main() {
   );
 }
 
+// Node realpaths import.meta.url. A temp directory reached through a symlink
+// (macOS /var -> /private/var, or a refresh scratch link) keeps the logical
+// path in argv, so a string compare never enters main and --from-live exits 0
+// without refreshing. Compare the canonical paths.
 const isDirectRun = process.argv[1]
-  && import.meta.url === pathToFileURL(process.argv[1]).href;
+  && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
 if (isDirectRun) {
   main().catch((err) => {
     console.error(err);

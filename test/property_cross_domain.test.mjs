@@ -44,6 +44,19 @@ import {
 } from "../tools/build_property_cross_domain.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+
+// The refresh process carries warehouse roots, clocks, and memory flags. This
+// child must see only what the scenario sets, so an ambient value cannot
+// choose a feed or a vintage.
+function isolatedRefreshEnv() {
+  const env = {};
+  for (const key of ["PATH", "HOME", "TMPDIR", "LANG", "TZ"]) {
+    if (process.env[key]) env[key] = process.env[key];
+  }
+  env.PROPERTY_LOCATIONS_PATH = "";
+  env.PROPERTY_LOCATIONS_URL = "";
+  return env;
+}
 const corpus = JSON.parse(
   readFileSync(join(ROOT, "worker/test/fixtures/property-cross-domain/corpus.json"), "utf8"),
 );
@@ -104,7 +117,7 @@ describe("property observations refresh publication", () => {
         join(root, builder), "--from-live",
       ], {
         cwd: root,
-        env: { ...process.env, PROPERTY_LOCATIONS_PATH: "", PROPERTY_LOCATIONS_URL: "" },
+        env: isolatedRefreshEnv(),
         encoding: "utf8",
       });
 

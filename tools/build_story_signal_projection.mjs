@@ -4,6 +4,7 @@ import {
   existsSync,
   mkdirSync,
   readFileSync,
+  realpathSync,
   writeFileSync,
 } from "node:fs";
 import { dirname } from "node:path";
@@ -44,6 +45,6 @@ export function writeStorySignalProjection({ check = false } = {}) {
   console.log(stale ? "wrote private story-signal projection" : "private story-signal projection current");
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
   writeStorySignalProjection({ check: process.argv.includes("--check") });
 }
