@@ -271,6 +271,67 @@ test("createCloudflareR2ApiStore performs authenticated ranged-GET/GET/PUT again
   assert.ok(seen.every(([, , auth]) => auth === "Bearer tok-secret-never-logged"));
 });
 
+test("createCloudflareR2ApiStore retries HTTP 429 (honoring Retry-After) and 503, and fails fast on 403", async () => {
+  const sleeps = [];
+  const attempts = { has: 0, put: 0, get: 0, forbidden: 0 };
+  const fetchImpl = async (url, init = {}) => {
+    const method = init.method || "GET";
+    const key = decodeURIComponent(url.split("/objects/")[1]);
+    if (key === "objects/forbidden") {
+      attempts.forbidden += 1;
+      return new Response("forbidden", { status: 403 });
+    }
+    if (method === "PUT") {
+      attempts.put += 1;
+      if (attempts.put === 1) {
+        return new Response("rate limited", { status: 429, headers: { "Retry-After": "2" } });
+      }
+      return new Response(JSON.stringify({ success: true }), { status: 200 });
+    }
+    if (init.headers?.Range === "bytes=0-0") {
+      attempts.has += 1;
+      if (attempts.has === 1) {
+        return new Response("rate limited", { status: 429, headers: { "Retry-After": "3" } });
+      }
+      if (attempts.has === 2) {
+        return new Response("unavailable", { status: 503 });
+      }
+      return new Response(Buffer.from("{"), { status: 206 });
+    }
+    attempts.get += 1;
+    if (attempts.get === 1) {
+      return new Response("bad gateway", { status: 502 });
+    }
+    return new Response(Buffer.from('{"retried":true}'), { status: 200 });
+  };
+
+  const store = createCloudflareR2ApiStore({
+    accountId: "acct-test",
+    bucketName: "cityscroll-data",
+    apiToken: "tok-retry-test",
+    fetchImpl,
+    baseDelayMs: 100,
+    maxDelayMs: 5000,
+    maxRetries: 4,
+    sleepImpl: async (ms) => { sleeps.push(ms); },
+  });
+
+  assert.equal(await store.has("objects/rate-limited"), true);
+  assert.equal(attempts.has, 3);
+  assert.deepEqual(sleeps.slice(0, 2), [3000, 200]);
+
+  await store.put("objects/rate-limited", Buffer.from('{"retried":true}'));
+  assert.equal(attempts.put, 2);
+  assert.equal(sleeps[2], 2000);
+
+  assert.deepEqual(await store.getJson("objects/rate-limited"), { retried: true });
+  assert.equal(attempts.get, 2);
+  assert.equal(sleeps[3], 100);
+
+  await assert.rejects(() => store.has("objects/forbidden"), /HTTP 403/);
+  assert.equal(attempts.forbidden, 1);
+});
+
 test("r2-data-plane-datasets.json entries exist on disk, declare unique dataset_ids, and never overlap routes", () => {
   const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
   const registryPath = path.join(repoRoot, "ops/first-class-refresh/r2-data-plane-datasets.json");

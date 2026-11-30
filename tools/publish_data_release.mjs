@@ -43,7 +43,21 @@ import {
 } from "../worker/src/lib/data_plane_manifest.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const DEFAULT_CONCURRENCY = 6;
+const DEFAULT_CONCURRENCY = 4;
+const RETRYABLE_R2_STATUSES = new Set([429, 500, 502, 503, 504]);
+
+function parseRetryAfterMs(headerValue) {
+  if (!headerValue) return null;
+  const trimmed = String(headerValue).trim();
+  if (/^\d+(?:\.\d+)?$/.test(trimmed)) {
+    return Math.max(0, Math.round(Number(trimmed) * 1000));
+  }
+  const parsedDate = Date.parse(trimmed);
+  if (Number.isFinite(parsedDate)) {
+    return Math.max(0, parsedDate - Date.now());
+  }
+  return null;
+}
 
 async function runWithConcurrency(items, concurrency, workerFn) {
   if (!items.length) return [];
@@ -140,6 +154,10 @@ export function createCloudflareR2ApiStore({
   apiToken,
   fetchImpl = fetch,
   apiBase = "https://api.cloudflare.com/client/v4",
+  maxRetries = 6,
+  baseDelayMs = 500,
+  maxDelayMs = 15_000,
+  sleepImpl = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
 }) {
   if (!accountId) throw new Error("accountId is required for Cloudflare R2 API store");
   if (!bucketName) throw new Error("bucketName is required for Cloudflare R2 API store");
@@ -152,6 +170,34 @@ export function createCloudflareR2ApiStore({
     ...extra,
   });
 
+  const retryLimit = Math.max(0, Number.isFinite(maxRetries) ? Math.floor(maxRetries) : 6);
+  const fetchWithRetry = async (url, init) => {
+    let lastError = null;
+    for (let attempt = 0; attempt <= retryLimit; attempt += 1) {
+      let res;
+      try {
+        res = await fetchImpl(url, init);
+      } catch (error) {
+        lastError = error;
+        if (attempt >= retryLimit) throw error;
+        const delayMs = Math.min(maxDelayMs, baseDelayMs * (2 ** attempt));
+        await sleepImpl(delayMs);
+        continue;
+      }
+      if (!RETRYABLE_R2_STATUSES.has(res.status) || attempt >= retryLimit) {
+        return res;
+      }
+      const retryAfterMs = parseRetryAfterMs(res.headers?.get?.("retry-after"));
+      await res.body?.cancel?.().catch(() => {});
+      const backoffMs = Math.min(maxDelayMs, baseDelayMs * (2 ** attempt));
+      const delayMs = retryAfterMs !== null
+        ? Math.min(Math.max(retryAfterMs, baseDelayMs), maxDelayMs * 4)
+        : backoffMs;
+      await sleepImpl(delayMs);
+    }
+    throw lastError || new Error(`R2 request failed after ${retryLimit + 1} attempts`);
+  };
+
   return {
     kind: "r2-api",
     accountId,
@@ -159,7 +205,7 @@ export function createCloudflareR2ApiStore({
     async has(key) {
       // Cloudflare's v4 R2 objects REST endpoint rejects HEAD (405); a 1-byte
       // ranged GET checks existence cleanly without downloading the blob.
-      const res = await fetchImpl(urlFor(key), {
+      const res = await fetchWithRetry(urlFor(key), {
         method: "GET",
         headers: authHeaders({ Range: "bytes=0-0" }),
       });
@@ -174,7 +220,7 @@ export function createCloudflareR2ApiStore({
       throw new Error(`R2 existence check ${key} failed with HTTP ${res.status}`);
     },
     async getBytes(key) {
-      const res = await fetchImpl(urlFor(key), { method: "GET", headers: authHeaders() });
+      const res = await fetchWithRetry(urlFor(key), { method: "GET", headers: authHeaders() });
       if (res.status === 404) return null;
       if (!res.ok) throw new Error(`R2 GET ${key} failed with HTTP ${res.status}`);
       return Buffer.from(await res.arrayBuffer());
@@ -188,7 +234,7 @@ export function createCloudflareR2ApiStore({
         "Content-Type": metadata.contentType || "application/octet-stream",
       });
       if (metadata.contentEncoding) headers["Content-Encoding"] = metadata.contentEncoding;
-      const res = await fetchImpl(urlFor(key), {
+      const res = await fetchWithRetry(urlFor(key), {
         method: "PUT",
         headers,
         body: bytes,

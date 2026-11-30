@@ -155,7 +155,7 @@ while IFS= read -r declared; do
   if [[ "$declared" == :\(exclude\)* ]] || [ -e "$declared" ]; then
     commit_paths+=("$declared")
   fi
-done < <(node "$SCRIPT_DIR/rebuild-committed-read-models.mjs" --published-paths "${published_path_extra_flags[@]}")
+done < <(node "$SCRIPT_DIR/rebuild-committed-read-models.mjs" --published-paths ${published_path_extra_flags[@]+"${published_path_extra_flags[@]}"})
 if [ "${#commit_paths[@]}" -eq 0 ]; then
   echo "none of the paths the refresh publishes exist in this checkout." >&2
   exit 1
