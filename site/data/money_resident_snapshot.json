@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "delivery_tier": "resident-snapshot",
-  "generated_at": "2026-11-29T02:24:01.261Z",
+  "generated_at": "2026-11-30T08:50:37.929Z",
   "source_vintages": {
-    "default_open": "2026-11-29T02:24:01.261Z",
+    "default_open": "2026-11-30T08:49:38.399Z",
     "domain_observations": "2026-08-03T22:31:10.617Z",
-    "award_warehouse": "2026-11-04T04:22:02.123Z"
+    "award_warehouse": "2026-11-30T08:50:37.929Z"
   },
   "count": 380,
   "rows": [
@@ -2615,7 +2615,7 @@
       "short_title": "Single Room Occupancy Housing Svcs.",
       "pin": "06926R0001013",
       "contract_amount": "1452099",
-      "vendor_name": "Unique People Services Inc.",
+      "vendor_name": "Unique Poeple Services Inc.",
       "source_system": "ocp-recent-contract-awards",
       "place": {
         "scope": "unlocated",
@@ -5234,7 +5234,7 @@
       "short_title": "BCS MDMS Support Services 6040164X",
       "pin": "82626G0003001",
       "contract_amount": "3096648",
-      "vendor_name": "Svam International Inc",
+      "vendor_name": "SVAM International Inc",
       "source_system": "ocp-recent-contract-awards",
       "place": {
         "scope": "unlocated",

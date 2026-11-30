@@ -1,4 +1,8 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":11,"first_ordinal":18311,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"9e3c0c21b49da655","shard":11,"first_ordinal":18307,"entries":[
+{"s":"BLACK INSTITUTE","n":[["BLACK INSTITUTE INC",2]],"x":{"dbe":{"r":1,"i":["BLACK INSTITUTE INC"]},"irs":{"r":1,"i":["271580786"],"z":["11238"]}}},
+{"s":"BLACK INTELLIGENT LADIES ALLIANCE","n":[["BLACK INTELLIGENT LADIES ALLIANCE INC",1]],"x":{"irs":{"r":1,"i":["331922235"],"z":["14215"]}}},
+{"s":"BLACK INTIMACY CONSENT COLLECTIVE","n":[["BLACK INTIMACY CONSENT COLLECTIVE",1]],"x":{"irs":{"r":1,"i":["933995463"],"z":["10039"]}}},
+{"s":"BLACK JADE FOUNDATION","n":[["BLACK JADE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["873124688"],"z":["10023"]}}},
 {"s":"BLACK JOE HODGE OUTDOORS CLUB","n":[["BLACK JOE HODGE OUTDOORS CLUB INC",1]],"x":{"irs":{"r":1,"i":["922343106"],"z":["14226"]}}},
 {"s":"BLACK KETTLE SPORTSMEN","n":[["BLACK KETTLE SPORTSMEN INC",1]],"x":{"irs":{"r":1,"i":["232464555"],"z":["13865"]}}},
 {"s":"BLACK LAKE ASSOCIATION","n":[["BLACK LAKE ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["161246384"],"z":["13646"]}}},
@@ -1354,7 +1358,7 @@
 {"s":"BOUNDARY EXTERMINARE","n":[["Boundary Exterminare Corp",3],["BOUNDARY EXTERMINARE CORP.",1]],"x":{"ocp":{"r":1,"a":149880,"l":"2019-10-02","i":["20190925026"]},"cbr":{"r":1,"a":1500000,"l":"2025-02-20","i":["CT181620258806002"],"m":["Hispanic American"]},"dbe":{"r":1,"i":["BOUNDARY EXTERMINARE CORP."]},"sbs":{"r":1,"i":["11075"],"z":["11758"],"p":["MBE"]}}},
 {"s":"BOUNDARY FENCE RAILING SYSTEMS","n":[["BOUNDARY FENCE & RAILING SYSTEMS INC",1]],"x":{"dbe":{"r":1,"i":["BOUNDARY FENCE & RAILING SYSTEMS INC"]}}},
 {"s":"BOUNDLESS ARTS","n":[["BOUNDLESS ARTS INC",1]],"x":{"irs":{"r":1,"i":["882779313"],"z":["12442"]}}},
-{"s":"BOUNDLESS AWARENESS","n":[["BOUNDLESS AWARENESS LLC",4],["Boundless Awareness, LLC",1]],"x":{"cbr":{"r":2,"a":55000,"l":"2026-11-12","i":["CT185620278803567","CT181620261414686"],"m":["Asian American"]},"cbv":{"r":2,"l":"2026-11-12","i":["CT185620278803567","CT181620261414686"],"m":["Asian American"]},"sbs":{"r":1,"i":["100203"],"z":["11231"],"p":["MBE","WBE"]}}},
+{"s":"BOUNDLESS AWARENESS","n":[["BOUNDLESS AWARENESS LLC",4],["Boundless Awareness, LLC",2]],"x":{"ocp":{"r":1,"a":40000,"l":"2026-11-23","i":["20261116025"]},"cbr":{"r":2,"a":55000,"l":"2026-11-12","i":["CT185620278803567","CT181620261414686"],"m":["Asian American"]},"cbv":{"r":2,"l":"2026-11-12","i":["CT185620278803567","CT181620261414686"],"m":["Asian American"]},"sbs":{"r":1,"i":["100203"],"z":["11231"],"p":["MBE","WBE"]}}},
 {"s":"BOUNDLESS BOOKS PROJECT","n":[["BOUNDLESS BOOKS PROJECT",1]],"x":{"irs":{"r":1,"i":["931506854"],"z":["13215"]}}},
 {"s":"BOUNDLESS PATHS","n":[["BOUNDLESS PATHS INCORPORATED",1]],"x":{"irs":{"r":1,"i":["264348865"],"z":["13421"]}}},
 {"s":"BOUNDLESS PROGRESS","n":[["BOUNDLESS PROGRESS INC",1]],"x":{"irs":{"r":1,"i":["872428005"],"z":["10014"]}}},
@@ -1458,7 +1462,7 @@
 {"s":"BOYS DO DRIVE","n":[["BOYS DO DRIVE INC",1]],"x":{"irs":{"r":1,"i":["422889491"],"z":["10065"]}}},
 {"s":"BOYS GIRLS CLUB OF EDEN","n":[["BOYS & GIRLS CLUB OF EDEN INC",1]],"x":{"irs":{"r":1,"i":["330996412"],"z":["14006"]}}},
 {"s":"BOYS GIRLS CLUB OF ELMA MARILLA WALES","n":[["BOYS & GIRLS CLUB OF ELMA MARILLA & WALES INC",1]],"x":{"irs":{"r":1,"i":["161023305"],"z":["14059"]}}},
-{"s":"BOYS GIRLS CLUB OF HARLEM","n":[["BOYS & GIRLS CLUB OF HARLEM INC",13],["Boys & Girls Club of Harlem Inc.",3]],"x":{"ocp":{"r":3,"a":2411738,"l":"2025-06-17","i":["20250611017","20241212011","20220923107"]},"cbr":{"r":6,"a":9795218,"l":"2026-11-13","c":6,"i":["CT126020278801791","CT126020278802382","CT126020268800537","CT126020258803701","CT104020258803241"],"m":["Non-M/WBE"]},"ppt":{"r":3,"a":2486730.5,"l":"2025-06-10","i":["CT1-260-20268800537","CT1-040-20258803241","CT1-260-20238800676"]},"cbv":{"r":2,"l":"2026-11-13","i":["CT126020278801791","CT126020278802382"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["BOYS & GIRLS CLUB OF HARLEM INC"]},"irs":{"r":1,"i":["133102951"],"z":["10031"]}}},
+{"s":"BOYS GIRLS CLUB OF HARLEM","n":[["BOYS & GIRLS CLUB OF HARLEM INC",13],["Boys & Girls Club of Harlem Inc.",4]],"x":{"ocp":{"r":4,"a":3991238,"l":"2026-11-20","i":["20261116009","20250611017","20241212011","20220923107"]},"cbr":{"r":6,"a":9795218,"l":"2026-11-13","c":6,"i":["CT126020278801791","CT126020278802382","CT126020268800537","CT126020258803701","CT104020258803241"],"m":["Non-M/WBE"]},"ppt":{"r":3,"a":2486730.5,"l":"2025-06-10","i":["CT1-260-20268800537","CT1-040-20258803241","CT1-260-20238800676"]},"cbv":{"r":2,"l":"2026-11-13","i":["CT126020278801791","CT126020278802382"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["BOYS & GIRLS CLUB OF HARLEM INC"]},"irs":{"r":1,"i":["133102951"],"z":["10031"]}}},
 {"s":"BOYS GIRLS CLUB OF KINGSTON","n":[["BOYS & GIRLS CLUB OF KINGSTON INC",1]],"x":{"irs":{"r":1,"i":["141374487"],"z":["12401"]}}},
 {"s":"BOYS GIRLS CLUB OF METRO QUEENS","n":[["BOYS & GIRLS CLUB OF METRO QUEENS, INC",19],["Boys & Girls Club of Metro Queens, Inc",9],["BOYS & GIRLS CLUB OF METRO QUEENS INC",1]],"x":{"ocp":{"r":9,"a":57072893,"l":"2026-08-28","c":9,"i":["20260824017","20260810020","20260707015","20260507019","20260427009"]},"cbr":{"r":10,"a":61725806,"l":"2026-09-16","c":10,"i":["CT104020279758673","CT126020278801440","CT126020278801198","CT126020278800923","CT126020268806281"],"m":["Non-M/WBE"]},"ppt":{"r":3,"a":4298343,"l":"2026-07-06","i":["CT1-260-20278800923","CT1-260-20268800499","CT1-260-20228805895"]},"cbv":{"r":6,"l":"2026-09-16","c":6,"i":["CT104020279758673","CT126020278801440","CT126020278801198","CT126020278800923","CT126020268806281"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["111966067"],"z":["11419"]}}},
 {"s":"BOYS GIRLS CLUB OF MOUNT VERNON NY","n":[["BOYS & GIRLS CLUB OF MOUNT VERNON NY INC",1]],"x":{"irs":{"r":1,"i":["131739925"],"z":["10550"]}}},
@@ -1698,9 +1702,5 @@
 {"s":"BRAVE LITTLE WARRIORS","n":[["BRAVE LITTLE WARRIORS INCORPORATED",1]],"x":{"irs":{"r":1,"i":["932985951"],"z":["14227"]}}},
 {"s":"BRAVE MINISTRIES","n":[["BRAVE MINISTRIES",1]],"x":{"irs":{"r":1,"i":["422986148"],"z":["12122"]}}},
 {"s":"BRAVE NEW WORLD REPERTORY THEATRE","n":[["BRAVE NEW WORLD REPERTORY THEATRE",1]],"x":{"irs":{"r":1,"i":["200152101"],"z":["11218"]}}},
-{"s":"BRAVE PROJECT","n":[["BRAVE PROJECT INC",1]],"x":{"irs":{"r":1,"i":["821757955"],"z":["11743"]}}},
-{"s":"BRAVE WILL FOUNDATION","n":[["BRAVE WILL FOUNDATION",1]],"x":{"irs":{"r":1,"i":["264495032"],"z":["12019"]}}},
-{"s":"BRAVE WORLD MEDIA","n":[["Brave World Media, LLC",1]],"x":{"sbs":{"r":1,"i":["331171"],"z":["14873"],"p":["MBE","WBE"]}}},
-{"s":"BRAVEHEART ANIMAL SANCTUARY","n":[["BRAVEHEART ANIMAL SANCTUARY INC",1]],"x":{"irs":{"r":1,"i":["851155505"],"z":["11933"]}}},
-{"s":"BRAVEHEARTS MOVE NEW YORK","n":[["BRAVEHEARTS MOVE NEW YORK",1]],"x":{"irs":{"r":1,"i":["813593742"],"z":["12553"]}}}
+{"s":"BRAVE PROJECT","n":[["BRAVE PROJECT INC",1]],"x":{"irs":{"r":1,"i":["821757955"],"z":["11743"]}}}
 ]}

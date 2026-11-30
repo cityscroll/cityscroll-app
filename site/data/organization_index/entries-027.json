@@ -1,4 +1,7 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":27,"first_ordinal":45304,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"9e3c0c21b49da655","shard":27,"first_ordinal":45301,"entries":[
+{"s":"EAST MEADOW WRESTLING ALUMNI","n":[["EAST MEADOW WRESTLING ALUMNI INC",1]],"x":{"irs":{"r":1,"i":["882157217"],"z":["11704"]}}},
+{"s":"EAST MID-MANHATTAN DISTRICT MANAGEMENT ASSOCIATION","n":[["EAST MID-MANHATTAN DISTRICT MANAGEMENT ASSOCIATION INC",1],["EAST MID-MANHATTAN DISTRICT MANAGEMENT ASSOCIATION, INC",1]],"x":{"cbr":{"r":1,"a":435859,"l":"2026-07-10","i":["CT182720268808680"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["134171958"],"z":["10022"]}}},
+{"s":"EAST MIDWOOD JEWISH CENTER","n":[["EAST MIDWOOD JEWISH CENTER INC",1]],"x":{"irs":{"r":1,"i":["111672758"],"z":["11230"]}}},
 {"s":"EAST MIDWOOD VOLUNTEER AMBULANCE CORPS","n":[["EAST MIDWOOD VOLUNTEER AMBULANCE CORPS INCORPORATED",1]],"x":{"irs":{"r":1,"i":["112655466"],"z":["11218"]}}},
 {"s":"EAST MORICHES EAGLE RESTORATION","n":[["EAST MORICHES EAGLE RESTORATION INC",1]],"x":{"irs":{"r":1,"i":["455188868"],"z":["11940"]}}},
 {"s":"EAST MORICHES FIRE DEPARTMENT","n":[["EAST MORICHES FIRE DEPARTMENT",1]],"x":{"irs":{"r":1,"i":["272184021"],"z":["11940"]}}},
@@ -229,7 +232,7 @@
 {"s":"EASTERN HERITAGE SOCIETY","n":[["EASTERN HERITAGE SOCIETY INC",1]],"x":{"irs":{"r":1,"i":["861345652"],"z":["11023"]}}},
 {"s":"EASTERN HILLS BIBLE CHURCH","n":[["EASTERN HILLS BIBLE CHURCH",1]],"x":{"irs":{"r":1,"i":["160955284"],"z":["13104"]}}},
 {"s":"EASTERN HILLS SUNRISE ROTARY FOUNDATION","n":[["EASTERN HILLS SUNRISE ROTARY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["161578468"],"z":["14221"]}}},
-{"s":"EASTERN HORIZON","n":[["EASTERN HORIZON CORP",77],["Eastern Horizon Corp.",13],["Eastern Horizon Corp",8],["Eastern Horizon Corporation",3],["Eastern Horizon, Corp",2],["EASTERN HORIZON CORPORATION",1]],"x":{"ocp":{"r":25,"a":3136750,"l":"2026-08-05","c":25,"i":["20260730019","20260616053","20260326021","20260317015","20260130011"]},"cbr":{"r":36,"a":3653058,"l":"2026-11-19","c":36,"i":["CT185620278803890","CT105620271404906","CT105620271401171","CT184620271400406","CT184120278801886"],"m":["Black American"]},"ppt":{"r":23,"a":3735270,"l":"2026-06-15","c":23,"i":["CT1-826-20268808535","CT1-841-20268806316","CT1-841-20268805816","CT1-841-20268804810","CT1-057-20268804610"]},"cbv":{"r":18,"l":"2026-11-19","c":18,"i":["CT185620278803890","CT105620271404906","CT105620271401171","CT184620271400406","CT184120278801886"],"m":["Black American"]},"dbe":{"r":1,"i":["EASTERN HORIZON CORPORATION"]},"sbs":{"r":1,"i":["6595"],"z":["11210"],"p":["MBE"]}}},
+{"s":"EASTERN HORIZON","n":[["EASTERN HORIZON CORP",77],["Eastern Horizon Corp.",13],["Eastern Horizon Corp",9],["Eastern Horizon Corporation",3],["Eastern Horizon, Corp",2],["EASTERN HORIZON CORPORATION",1]],"x":{"ocp":{"r":26,"a":3194770,"l":"2026-11-27","c":26,"i":["20261120012","20260730019","20260616053","20260326021","20260317015"]},"cbr":{"r":36,"a":3653058,"l":"2026-11-19","c":36,"i":["CT185620278803890","CT105620271404906","CT105620271401171","CT184620271400406","CT184120278801886"],"m":["Black American"]},"ppt":{"r":23,"a":3735270,"l":"2026-06-15","c":23,"i":["CT1-826-20268808535","CT1-841-20268806316","CT1-841-20268805816","CT1-841-20268804810","CT1-057-20268804610"]},"cbv":{"r":18,"l":"2026-11-19","c":18,"i":["CT185620278803890","CT105620271404906","CT105620271401171","CT184620271400406","CT184120278801886"],"m":["Black American"]},"dbe":{"r":1,"i":["EASTERN HORIZON CORPORATION"]},"sbs":{"r":1,"i":["6595"],"z":["11210"],"p":["MBE"]}}},
 {"s":"EASTERN HUDSON VALLEY HORSE COUNCIL","n":[["EASTERN HUDSON VALLEY HORSE COUNCIL",1]],"x":{"irs":{"r":1,"i":["134116138"],"z":["10512"]}}},
 {"s":"EASTERN INDUSTRIAL EQUIP","n":[["EASTERN INDUSTRIAL EQUIP CORP",1]],"x":{"ocp":{"r":1,"a":289250,"l":"2011-07-15","i":["20110708019"]}}},
 {"s":"EASTERN INDUSTRIAL EQUIPMENT","n":[["Eastern Industrial Equipment Corp.",1]],"x":{"ocp":{"r":1,"a":191400,"l":"2008-08-29","i":["20080822028"]}}},
@@ -1661,10 +1664,5 @@
 {"s":"ELEPHANTS CUSTOM FURNITURE","n":[["Elephants Custom Furniture Inc.",1]],"x":{"sbs":{"r":1,"i":["12182"],"z":["11222"],"p":["MBE","WBE"]}}},
 {"s":"ELEVAATE BIOTECH","n":[["ELEVAATE BIOTECH INC",1]],"x":{"irs":{"r":1,"i":["994359759"],"z":["10025"]}}},
 {"s":"ELEVATE","n":[["Elevate USA Inc.",2]],"x":{"ocp":{"r":1,"a":38000,"l":"2019-03-22","i":["20190315023"]},"sbs":{"r":1,"i":["100415"],"z":["29936"],"p":["WBE"]}}},
-{"s":"ELEVATE 2 EMPOWER","n":[["ELEVATE 2 EMPOWER INC",1]],"x":{"irs":{"r":1,"i":["424248870"],"z":["10550"]}}},
-{"s":"ELEVATE EDUCATION","n":[["ELEVATE EDUCATION INC",4]],"x":{"cbr":{"r":2,"a":6265000,"l":"2026-07-10","i":["MA104020279775500","CT104020263058258"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-07-10","i":["MA104020279775500"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["ELEVATE EDUCATION INC"]}}},
-{"s":"ELEVATE GREAT NECK","n":[["ELEVATE GREAT NECK INC",1]],"x":{"irs":{"r":1,"i":["412811328"],"z":["11024"]}}},
-{"s":"ELEVATE IMPACT DEVELOPMENT AGENCY","n":[["ELEVATE IMPACT DEVELOPMENT AGENCY CORPORATION",1]],"x":{"irs":{"r":1,"i":["992143868"],"z":["11201"]}}},
-{"s":"ELEVATE NEW YORK","n":[["ELEVATE NEW YORK",1]],"x":{"irs":{"r":1,"i":["271367166"],"z":["10018"]}}},
-{"s":"ELEVATE NOW","n":[["Elevate Now LLC",1]],"x":{"sbs":{"r":1,"i":["393757"],"z":["11205"],"p":["MBE","WBE"]}}}
+{"s":"ELEVATE 2 EMPOWER","n":[["ELEVATE 2 EMPOWER INC",1]],"x":{"irs":{"r":1,"i":["424248870"],"z":["10550"]}}}
 ]}

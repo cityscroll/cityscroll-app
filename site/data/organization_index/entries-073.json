@@ -1,4 +1,8 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":73,"first_ordinal":123181,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"9e3c0c21b49da655","shard":73,"first_ordinal":123179,"entries":[
+{"s":"ROCK AND WRAP IT UP","n":[["ROCK AND WRAP IT UP INC",1]],"x":{"irs":{"r":1,"i":["113258486"],"z":["11516"]}}},
+{"s":"ROCK APOSTOLIC CHURCH","n":[["ROCK APOSTOLIC CHURCH INC",1]],"x":{"irs":{"r":1,"i":["133545461"],"z":["10977"]}}},
+{"s":"ROCK AUTISM","n":[["ROCK AUTISM INC",1]],"x":{"irs":{"r":1,"i":["822929199"],"z":["14215"]}}},
+{"s":"ROCK BOULDER","n":[["Rock Boulder Incorporated",1]],"x":{"dol":{"r":1,"i":["24-635I5-CR"],"z":["13850"]}}},
 {"s":"ROCK BUILT","n":[["Rock Built, LLC",1]],"x":{"sbs":{"r":1,"i":["371045"],"z":["10454"],"p":["MBE"]}}},
 {"s":"ROCK CAN ROLL","n":[["ROCK CAN ROLL INC",1]],"x":{"irs":{"r":1,"i":["202840262"],"z":["11030"]}}},
 {"s":"ROCK CHRISTIAN CENTER","n":[["ROCK CHRISTIAN CENTER",1]],"x":{"irs":{"r":1,"i":["222234069"],"z":["14609"]}}},
@@ -1667,7 +1671,7 @@
 {"s":"RUTA AUTO PARTS","n":[["RUTA AUTO PARTS",2]],"x":{"ocp":{"r":2,"a":463216.8,"l":"2005-07-18","i":["20050711005","20030128016"]}}},
 {"s":"RUTA27 - PROGRAMA DE INGLES","n":[["RUTA27 - PROGRAMA DE INGLES INC",1]],"x":{"irs":{"r":1,"i":["881014427"],"z":["11937"]}}},
 {"s":"RUTGERS ENGINE COMPANY 1","n":[["RUTGERS ENGINE COMPANY 1 INC",1]],"x":{"irs":{"r":1,"i":["061383146"],"z":["10933"]}}},
-{"s":"RUTGERS THE STATE UNIVERSITY OF NEW JERSEY","n":[["RUTGERS THE STATE UNIVERSITY OF NEW JERSEY",12],["Rutgers, The State University of New Jersey",7]],"x":{"ocp":{"r":6,"a":3096703.2,"l":"2026-04-08","c":6,"i":["20260402010","20240813110","20240803103","20220606104","20160909013"]},"cbr":{"r":7,"a":2186574,"l":"2026-11-18","c":7,"i":["CT181620278803572","CT181620268805894","CT181620261404276","CT181620251415586","CT184620258807094"],"m":["Non-M/WBE","Individuals and Others"]},"ppt":{"r":4,"a":2064275.2,"l":"2026-04-01","i":["CT1-816-20268805894","CT1-826-20258801381","CT1-841-20258801049","CT1-816-20228805688"]},"cbv":{"r":1,"l":"2026-11-18","i":["CT181620278803572"],"m":["Individuals and Others"]},"sca":{"r":1,"i":["RUTGERS, THE STATE UNIVERSITY OF NEW JERSEY"],"z":["08854"]}}},
+{"s":"RUTGERS THE STATE UNIVERSITY OF NEW JERSEY","n":[["RUTGERS THE STATE UNIVERSITY OF NEW JERSEY",12],["Rutgers, The State University of New Jersey",8]],"x":{"ocp":{"r":7,"a":4701376.2,"l":"2026-11-25","c":7,"i":["20261119010","20260402010","20240813110","20240803103","20220606104"]},"cbr":{"r":7,"a":2186574,"l":"2026-11-18","c":7,"i":["CT181620278803572","CT181620268805894","CT181620261404276","CT181620251415586","CT184620258807094"],"m":["Non-M/WBE","Individuals and Others"]},"ppt":{"r":4,"a":2064275.2,"l":"2026-04-01","i":["CT1-816-20268805894","CT1-826-20258801381","CT1-841-20258801049","CT1-816-20228805688"]},"cbv":{"r":1,"l":"2026-11-18","i":["CT181620278803572"],"m":["Individuals and Others"]},"sca":{"r":1,"i":["RUTGERS, THE STATE UNIVERSITY OF NEW JERSEY"],"z":["08854"]}}},
 {"s":"RUTH AND DAVID A GOODKIND FOUNDATION","n":[["RUTH AND DAVID A GOODKIND FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["136085606"],"z":["10016"]}}},
 {"s":"RUTH AND DAVID SUTTON FAMILY FOUNDATION","n":[["RUTH AND DAVID SUTTON FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["137014537"],"z":["10001"]}}},
 {"s":"RUTH AND ITZHAK FISHER FOUNDATION","n":[["RUTH AND ITZHAK FISHER FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["134036796"],"z":["10023"]}}},
@@ -1687,8 +1691,5 @@
 {"s":"RUTH LANTZ TR UW FBO CATHARINE LANTZ","n":[["RUTH LANTZ TR UW FBO CATHARINE LANTZ",1]],"x":{"irs":{"r":1,"i":["256252577"],"z":["14240"]}}},
 {"s":"RUTH LAZARUS CHARITABLE TR","n":[["RUTH LAZARUS CHARITABLE TR",1]],"x":{"irs":{"r":1,"i":["066519554"],"z":["10128"]}}},
 {"s":"RUTH LOEWENSTEIN CHARITABLE FOUNDATION","n":[["RUTH LOEWENSTEIN CHARITABLE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["882956794"],"z":["11721"]}}},
-{"s":"RUTH MCC DAYTON FOUNDATION","n":[["RUTH MCC DAYTON FOUNDATION",1]],"x":{"irs":{"r":1,"i":["133788809"],"z":["10001"]}}},
-{"s":"RUTH MORRIS NATELSON FOUNDATION","n":[["RUTH & MORRIS NATELSON FOUNDATION",1]],"x":{"irs":{"r":1,"i":["237002929"],"z":["10016"]}}},
-{"s":"RUTH MULAN CHU AND JAMES SICHENG CHAO FOUNDATION","n":[["RUTH MULAN CHU AND JAMES SICHENG CHAO FOUNDATION",1]],"x":{"irs":{"r":1,"i":["333255269"],"z":["10165"]}}},
-{"s":"RUTH MULAN CHU JAMES SICHENG CHAO CHARITABLE FOUNDATION","n":[["RUTH MULAN CHU & JAMES SICHENG CHAO CHARITABLE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["266762017"],"z":["10165"]}}}
+{"s":"RUTH MCC DAYTON FOUNDATION","n":[["RUTH MCC DAYTON FOUNDATION",1]],"x":{"irs":{"r":1,"i":["133788809"],"z":["10001"]}}}
 ]}

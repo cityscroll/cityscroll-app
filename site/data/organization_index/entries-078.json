@@ -1,4 +1,9 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":78,"first_ordinal":131787,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"9e3c0c21b49da655","shard":78,"first_ordinal":131784,"entries":[
+{"s":"SNAWANGUNK SNOWMOBILE AND RESCUE CLUB","n":[["SNAWANGUNK SNOWMOBILE AND RESCUE CLUB INC",1]],"x":{"irs":{"r":1,"i":["352297714"],"z":["12566"]}}},
+{"s":"SNAX 4 SALE","n":[["SNAX 4 SALE LLC",1]],"x":{"ocp":{"r":1,"a":60000,"l":"2010-05-27","i":["20100520029"]}}},
+{"s":"SND MANAGEMENT GROUP","n":[["SND Management Group Inc.",1]],"x":{"sbs":{"r":1,"i":["393078"],"z":["11215"],"p":["MBE","WBE"]}}},
+{"s":"SNEH ARTS FOUNDATION","n":[["SNEH ARTS FOUNDATION",1]],"x":{"irs":{"r":1,"i":["991359096"],"z":["11801"]}}},
+{"s":"SNEHA SUPPORT FOUNDATION","n":[["SNEHA SUPPORT FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["921711084"],"z":["11747"]}}},
 {"s":"SNELL-ZIMMERMAN-TIMMERMAN REUNION","n":[["SNELL-ZIMMERMAN-TIMMERMAN REUNION INCORPORATED",1]],"x":{"irs":{"r":1,"i":["146020379"],"z":["13365"]}}},
 {"s":"SNELSON FAMILY FOUNDATION","n":[["SNELSON FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["571206039"],"z":["10011"]}}},
 {"s":"SNIEZEK FAMILY FOUNDATION","n":[["SNIEZEK FAMILY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["331421094"],"z":["13827"]}}},
@@ -1689,8 +1694,5 @@
 {"s":"SPARKILL CREEK WATERSHED ALLIANCE","n":[["SPARKILL CREEK WATERSHED ALLIANCE INC",1]],"x":{"irs":{"r":1,"i":["471180481"],"z":["10976"]}}},
 {"s":"SPARKLE KIDS","n":[["SPARKLE KIDS INC",1]],"x":{"irs":{"r":1,"i":["810676334"],"z":["11221"]}}},
 {"s":"SPARKLE ON STAGE","n":[["SPARKLE ON STAGE INC",1]],"x":{"irs":{"r":1,"i":["823960123"],"z":["11520"]}}},
-{"s":"SPARKLE SHELTER","n":[["SPARKLE SHELTER INC",1]],"x":{"irs":{"r":1,"i":["871229189"],"z":["11776"]}}},
-{"s":"SPARKLEAN JANITORIAL SERVICES","n":[["SPARKLEAN JANITORIAL SERVICES INC",9],["Sparklean Janitorial Services Inc.",5],["Sparklean Janitorial Services, Inc.",1]],"x":{"ocp":{"r":5,"a":1250000,"l":"2026-07-27","i":["20260720018","20250717007","20241213029","20240205113","20240204101"]},"cbr":{"r":3,"a":750000,"l":"2026-07-17","i":["CT106920278800880","CT106920258807474","CT106920258804857"],"m":["Black American"]},"ppt":{"r":4,"a":1000000,"l":"2026-07-20","i":["CT1-069-20278800880","CT1-069-20258807474","CT1-069-20258804857","CT1-069-20248803135"]},"cbv":{"r":1,"l":"2026-07-17","i":["CT106920278800880"],"m":["Black American"]},"dbe":{"r":1,"i":["SPARKLEAN JANITORIAL SERVICES INC"]},"sbs":{"r":1,"i":["103161"],"z":["10006"],"p":["MBE","WBE"]}}},
-{"s":"SPARKLER LEARNING","n":[["SPARKLER LEARNING INC",1]],"x":{"irs":{"r":1,"i":["834145114"],"z":["10023"]}}},
-{"s":"SPARKPLUG FOUNDATION","n":[["SPARKPLUG FOUNDATION",1]],"x":{"irs":{"r":1,"i":["331033952"],"z":["10025"]}}}
+{"s":"SPARKLE SHELTER","n":[["SPARKLE SHELTER INC",1]],"x":{"irs":{"r":1,"i":["871229189"],"z":["11776"]}}}
 ]}

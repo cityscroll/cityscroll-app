@@ -750,8 +750,8 @@
       "warehouse_snapshot": {
         "status": "materialized",
         "artifact": "site/data/ocp_awards_warehouse_lookup.json",
-        "materialized_at": "2026-11-04T04:22:02.123Z",
-        "row_count": 53992
+        "materialized_at": "2026-11-30T08:50:37.929Z",
+        "row_count": 54119
       },
       "freshness_contract": {
         "mode": "continuous",

@@ -1,4 +1,11 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":50,"first_ordinal":84405,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"9e3c0c21b49da655","shard":50,"first_ordinal":84400,"entries":[
+{"s":"LAUTREAMONT CONCERTS","n":[["LAUTREAMONT CONCERTS INC",1]],"x":{"irs":{"r":1,"i":["261574347"],"z":["10028"]}}},
+{"s":"LAVA VOL FIRE DEPT","n":[["LAVA VOL FIRE DEPT",1]],"x":{"irs":{"r":1,"i":["222287066"],"z":["12764"]}}},
+{"s":"LAVACK S CUSTOM BUILDERS","n":[["LaVack's Custom Builders, INC",1]],"x":{"dol":{"r":1,"i":["26-66XPQ-CR"],"z":["13662"]}}},
+{"s":"LAVADA","n":[["LAVADA, INC",1],["Lavada, Inc.",1]],"x":{"dol":{"r":1,"i":["24-648T5-CR"],"z":["10306"]},"sca":{"r":1,"i":["LAVADA, INC."],"z":["11231"]}}},
+{"s":"LAVANT CONSULTING","n":[["LaVant Consulting Inc",1]],"x":{"cbr":{"r":1,"a":4000,"l":"2025-03-19","i":["CT181620251413532"],"m":["Non-M/WBE"]}}},
+{"s":"LAVAS LOST FORGOTTEN FELINES","n":[["LAVAS LOST & FORGOTTEN FELINES LTD",1]],"x":{"irs":{"r":1,"i":["991130026"],"z":["13905"]}}},
+{"s":"LAVELLE FUND FOR THE BLIND","n":[["LAVELLE FUND FOR THE BLIND INC",1]],"x":{"irs":{"r":1,"i":["131740463"],"z":["10017"]}}},
 {"s":"LAVENDER CREST FOUNDATION","n":[["LAVENDER CREST FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["815159323"],"z":["14527"]}}},
 {"s":"LAVENDER LIGHT THE BLACK PEOPLE OF ALL COLORS LESBIAN GAY CHOIR","n":[["LAVENDER LIGHT THE BLACK & PEOPLE OF ALL COLORS LESBIAN & GAY CHOIR",1]],"x":{"irs":{"r":1,"i":["133652071"],"z":["10014"]}}},
 {"s":"LAVENDER PLACE","n":[["LAVENDER PLACE",1]],"x":{"irs":{"r":1,"i":["393324684"],"z":["11215"]}}},
@@ -1661,12 +1668,5 @@
 {"s":"LIFE LOVE AND LAUGHTER FUND","n":[["LIFE LOVE AND LAUGHTER FUND INC",1]],"x":{"irs":{"r":1,"i":["113532424"],"z":["11955"]}}},
 {"s":"LIFE LUTHERAN CHURCH OF OLD WESTBURY","n":[["LIFE LUTHERAN CHURCH OF OLD WESTBURY",1]],"x":{"irs":{"r":1,"i":["820722695"],"z":["11568"]}}},
 {"s":"LIFE MAID HEAVENLY","n":[["Life Maid Heavenly LLC",1]],"x":{"dol":{"r":1,"i":["24-64BAL-CR"],"z":["14882"]}}},
-{"s":"LIFE MAKER MEETING PLACE ORGANIZATION","n":[["LIFE MAKER MEETING PLACE ORGANIZATION USA INC",1]],"x":{"irs":{"r":1,"i":["862675041"],"z":["11418"]}}},
-{"s":"LIFE MINISTRIES OF YESHUA","n":[["LIFE MINISTRIES OF YESHUA",1]],"x":{"irs":{"r":1,"i":["881111377"],"z":["10306"]}}},
-{"s":"LIFE MINISTRY","n":[["LIFE MINISTRY",1]],"x":{"irs":{"r":1,"i":["237057027"],"z":["11756"]}}},
-{"s":"LIFE MISSION FOUNDATION","n":[["LIFE MISSION FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["931984647"],"z":["11204"]}}},
-{"s":"LIFE MOSAIC","n":[["LIFE MOSAIC INC",1]],"x":{"irs":{"r":1,"i":["854284064"],"z":["10530"]}}},
-{"s":"LIFE MUSIC LESSONS AND THERAPY","n":[["LIFE MUSIC LESSONS AND THERAPY INC",1]],"x":{"irs":{"r":1,"i":["334803452"],"z":["12054"]}}},
-{"s":"LIFE NOW MINISTRIES","n":[["LIFE NOW MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["883591438"],"z":["11722"]}}},
-{"s":"LIFE OF GOD CHRISTIAN MINISTRY","n":[["LIFE OF GOD CHRISTIAN MINISTRY",1]],"x":{"irs":{"r":1,"i":["133895202"],"z":["10543"]}}}
+{"s":"LIFE MAKER MEETING PLACE ORGANIZATION","n":[["LIFE MAKER MEETING PLACE ORGANIZATION USA INC",1]],"x":{"irs":{"r":1,"i":["862675041"],"z":["11418"]}}}
 ]}

@@ -1,4 +1,6 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":55,"first_ordinal":92967,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"9e3c0c21b49da655","shard":55,"first_ordinal":92967,"entries":[
+{"s":"MCCANN SYSTEMS","n":[["MCCANN SYSTEMS, LLC",2],["MCCANN SYSTEMS LLC",1]],"x":{"ocp":{"r":1,"a":534011,"l":"2022-07-07","i":["20220701102"]},"ppt":{"r":1,"a":969797,"l":"2022-06-30","i":["CT1-858-20238800551"]},"dbe":{"r":1,"i":["MCCANN SYSTEMS LLC"]}}},
+{"s":"MCCANN SYSTEMS L L C","n":[["MCCANN SYSTEMS, L.L.C.",1]],"x":{"dol":{"r":1,"i":["24-64NRZ-CR"],"z":["08837"]}}},
 {"s":"MCCAREY LANDSCAPING","n":[["McCarey Landscaping Inc",9],["McCarey Landscaping, Inc.",2],["MCCAREY LANDSCAPING INC.",1]],"x":{"ocp":{"r":3,"a":4501463.43,"l":"2026-08-27","i":["20260820027","20251224008","20220831103"]},"cbr":{"r":2,"a":3870296.14,"l":"2026-08-20","i":["CT182720278802435","CT182720268803119"],"m":["Women (Non-Minority)"]},"ppt":{"r":2,"a":3001463.57,"l":"2025-12-23","i":["CT1-827-20268803119","CT1-827-20238802185"]},"cbv":{"r":2,"l":"2026-08-20","i":["CT182720278802435","CT182720268803119"],"m":["Women (Non-Minority)"]},"dbe":{"r":1,"i":["MCCAREY LANDSCAPING INC."]},"sbs":{"r":1,"i":["14358"],"z":["10941"],"p":["WBE"]},"dol":{"r":1,"i":["26-63SEE-CR"],"z":["10941"]}}},
 {"s":"MCCARREN BASKETBALL","n":[["MCCARREN BASKETBALL INC",1]],"x":{"irs":{"r":1,"i":["392424380"],"z":["11234"]}}},
 {"s":"MCCARREN KIDS TRACK CLUB","n":[["MCCARREN KIDS TRACK CLUB INC",1]],"x":{"irs":{"r":1,"i":["414785095"],"z":["10003"]}}},
@@ -1182,7 +1184,7 @@
 {"s":"MERYL CHARLES WITMER CHARITABLE FOUNDATION","n":[["MERYL & CHARLES WITMER CHARITABLE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["134129627"],"z":["10016"]}}},
 {"s":"MERZ METAL MACHINE","n":[["MERZ METAL & MACHINE CORPORATION",1]],"x":{"dol":{"r":1,"i":["25-65XDG-CR"],"z":["14211"]}}},
 {"s":"MES","d":[["MES",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["26-69ESE-CR"],"z":["10303"]}}},
-{"s":"MES SERVICE","n":[["MES SERVICE COMPANY LLC",4]],"x":{"cbr":{"r":2,"a":367933.52,"l":"2026-11-17","i":["CT185720278803304","CT105720278803458"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-11-17","i":["CT185720278803304","CT105720278803458"],"m":["Non-M/WBE"]}}},
+{"s":"MES SERVICE","n":[["MES SERVICE COMPANY LLC",4],["MES Service Company LLC",1]],"x":{"ocp":{"r":1,"a":45000,"l":"2026-11-17","i":["20261110015"]},"cbr":{"r":2,"a":367933.52,"l":"2026-11-17","i":["CT185720278803304","CT105720278803458"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-11-17","i":["CT185720278803304","CT105720278803458"],"m":["Non-M/WBE"]}}},
 {"s":"MESA INSTITUTE FOR GLOBAL IMPACT IN C","n":[["MESA INSTITUTE FOR GLOBAL IMPACT IN C",1]],"x":{"irs":{"r":1,"i":["412909875"],"z":["10013"]}}},
 {"s":"MESA LINKS","n":[["MESA LINKS INC",1]],"x":{"irs":{"r":1,"i":["923118835"],"z":["11221"]}}},
 {"s":"MESA OF N Y","n":[["MESA OF N Y INC",1]],"x":{"irs":{"r":1,"i":["222714094"],"z":["13203"]}}},
@@ -1568,7 +1570,7 @@
 {"s":"METROPOLITAN NEW YORK CITY WIC ASSOCIATION","n":[["METROPOLITAN NEW YORK CITY WIC ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["133853833"],"z":["11520"]}}},
 {"s":"METROPOLITAN NEW YORK COLLEGE PLACEMENT OFFICERS ASSOCIATION","n":[["METROPOLITAN NEW YORK COLLEGE PLACEMENT OFFICERS ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["237087526"],"z":["10001"]}}},
 {"s":"METROPOLITAN NEW YORK COORDINATING COUNCIL","n":[["Metropolitan New York Coordinating Council",5]],"x":{"ocp":{"r":5,"a":425000,"l":"2004-02-24","i":["20040217001","20040217002","20040217010","20030624001","20030110003"]}}},
-{"s":"METROPOLITAN NEW YORK COORDINATING COUNCIL ON JEWISH POVERTY","n":[["METROPOLITAN NEW YORK COORDINATING COUNCIL ON JEWISH POVERTY",20],["Metropolitan New York Coordinating Council on Jewish Poverty",8],["Metropolitan New York Coordinating Council On Jewish Poverty",4],["Metropolitan New York Coordinating Council on Jewish Poverty, Inc.",1]],"x":{"ocp":{"r":13,"a":11780669,"l":"2025-12-09","c":13,"i":["20251203006","20250328007","20240718114","20230907105","20230808103"]},"cbr":{"r":8,"a":7736193,"l":"2026-02-03","c":8,"i":["CT112520268804784","CT185020268804177","CT112520268803815","CT126020258802934","CT106920258802857"],"m":["Non-M/WBE"]},"ppt":{"r":8,"a":7047165.5,"l":"2025-12-02","c":8,"i":["CT1-125-20268803815","CT1-260-20258802934","CT1-069-20258800532","CT1-260-20248802437","CT1-866-20238804559"]},"cbv":{"r":3,"l":"2026-02-03","i":["CT112520268804784","CT185020268804177","CT112520268803815"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["132738818"],"z":["10004"]}}},
+{"s":"METROPOLITAN NEW YORK COORDINATING COUNCIL ON JEWISH POVERTY","n":[["METROPOLITAN NEW YORK COORDINATING COUNCIL ON JEWISH POVERTY",21],["Metropolitan New York Coordinating Council on Jewish Poverty",8],["Metropolitan New York Coordinating Council On Jewish Poverty",4],["Metropolitan New York Coordinating Council on Jewish Poverty, Inc.",1]],"x":{"ocp":{"r":13,"a":11780669,"l":"2025-12-09","c":13,"i":["20251203006","20250328007","20240718114","20230907105","20230808103"]},"cbr":{"r":9,"a":8486193,"l":"2026-11-27","c":9,"i":["CT126020278803248","CT112520268804784","CT185020268804177","CT112520268803815","CT126020258802934"],"m":["Non-M/WBE"]},"ppt":{"r":8,"a":7047165.5,"l":"2025-12-02","c":8,"i":["CT1-125-20268803815","CT1-260-20258802934","CT1-069-20258800532","CT1-260-20248802437","CT1-866-20238804559"]},"cbv":{"r":3,"l":"2026-02-03","i":["CT112520268804784","CT185020268804177","CT112520268803815"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["132738818"],"z":["10004"]}}},
 {"s":"METROPOLITAN NEW YORK COORDINATING COUNCIL ON JEWISH PROVERTY","n":[["Metropolitan New York Coordinating Council on Jewish Proverty",1]],"x":{"ocp":{"r":1,"a":25000,"l":"2006-07-05","i":["20060628013"]}}},
 {"s":"METROPOLITAN NEW YORK FOREST ECOSYSTEM","n":[["METROPOLITAN NEW YORK FOREST ECOSYSTEM INC",1]],"x":{"irs":{"r":1,"i":["113397285"],"z":["10012"]}}},
 {"s":"METROPOLITAN NEW YORK PRESBYTERY","n":[["METROPOLITAN NEW YORK PRESBYTERY",1]],"x":{"irs":{"r":1,"i":["030500192"],"z":["11102"]}}},
@@ -1675,9 +1677,5 @@
 {"s":"MEXICO HISTORICAL SOCIETY","n":[["MEXICO HISTORICAL SOCIETY",1]],"x":{"irs":{"r":1,"i":["222370359"],"z":["13114"]}}},
 {"s":"MEXICO LIGHTHOUSE LEAH","n":[["MEXICO LIGHTHOUSE LEAH",1]],"x":{"irs":{"r":1,"i":["994445691"],"z":["13493"]}}},
 {"s":"MEXICO LITTLE LEAGUE","n":[["MEXICO LITTLE LEAGUE",1]],"x":{"irs":{"r":1,"i":["161403941"],"z":["13114"]}}},
-{"s":"MEXICO MENNONITE BENEFIT AUCTION","n":[["MEXICO MENNONITE BENEFIT AUCTION",1]],"x":{"irs":{"r":1,"i":["364716465"],"z":["14527"]}}},
-{"s":"MEXICO PUBLIC LIBRARY","n":[["MEXICO PUBLIC LIBRARY",1]],"x":{"irs":{"r":1,"i":["611598372"],"z":["13114"]}}},
-{"s":"MEXICO TIGER SHARKS SWIM CLUB","n":[["MEXICO TIGER SHARKS SWIM CLUB INC",1]],"x":{"irs":{"r":1,"i":["205809261"],"z":["13114"]}}},
-{"s":"MEXICO TRAIL RIDERS","n":[["MEXICO TRAIL RIDERS INC",1]],"x":{"irs":{"r":1,"i":["161495906"],"z":["13114"]}}},
-{"s":"MEXICO VOLUNTEER FIRE DEPARTMENT","n":[["MEXICO VOLUNTEER FIRE DEPARTMENT INC",1]],"x":{"irs":{"r":1,"i":["161220481"],"z":["13114"]}}}
+{"s":"MEXICO MENNONITE BENEFIT AUCTION","n":[["MEXICO MENNONITE BENEFIT AUCTION",1]],"x":{"irs":{"r":1,"i":["364716465"],"z":["14527"]}}}
 ]}

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "source_id": "oasys-active-exams",
-  "verified_at": "2026-11-29",
-  "verified_at_utc": "2026-11-29T05:06:36.131Z",
+  "verified_at": "2026-11-30",
+  "verified_at_utc": "2026-11-30T08:58:05.228Z",
   "http_status": 200,
   "api_url": "https://a856-exams.nyc.gov/OASysWeb/api/Exam/GetActiveExams",
   "summary": {

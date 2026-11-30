@@ -1,4 +1,12 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":85,"first_ordinal":143312,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"9e3c0c21b49da655","shard":85,"first_ordinal":143307,"entries":[
+{"s":"THE NICHOLAS CHARITABLE TRUST","n":[["THE NICHOLAS CHARITABLE TRUST",1]],"x":{"irs":{"r":1,"i":["146197843"],"z":["13815"]}}},
+{"s":"THE NICHOLS TEAM","n":[["THE NICHOLS TEAM, INC.",1]],"x":{"dol":{"r":1,"i":["25-64UAP-CR"],"z":["14623"]}}},
+{"s":"THE NICOLAI MALKO FOUNDATION","n":[["THE NICOLAI MALKO FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["133435183"],"z":["10024"]}}},
+{"s":"THE NIELSEN COMPANY (US)","n":[["The Nielsen Company (US) LLC",1]],"x":{"ocp":{"r":1,"a":120000,"l":"2011-03-25","i":["20110321046"]}}},
+{"s":"THE NIGHT SHIFT","d":[["The Night Shift",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-67GNU-CR"],"z":["13760"]}}},
+{"s":"THE NINETEEN FUND","n":[["THE NINETEEN FUND",1]],"x":{"irs":{"r":1,"i":["422201293"],"z":["13027"]}}},
+{"s":"THE NOBLE NINTH","n":[["THE NOBLE NINTH INC",1]],"x":{"irs":{"r":1,"i":["133953359"],"z":["11357"]}}},
+{"s":"THE NOBOA HAUS","n":[["The Noboa Haus LLC",1]],"x":{"sbs":{"r":1,"i":["368625"],"z":["10012"],"p":["MBE","WBE"]}}},
 {"s":"THE NOEL POINTER FOUNDATION","n":[["THE NOEL POINTER FOUNDATION INC.",10],["THE NOEL POINTER FOUNDATION  INC",1],["THE NOEL POINTER FOUNDATION INC",1]],"x":{"ocp":{"r":2,"a":2191059,"l":"2023-07-13","i":["20230707156","20220224121"]},"cbr":{"r":4,"a":1268831,"l":"2026-11-16","i":["CT104020273047030","CT104020263153257","CT104020263172475","CT126020268800534"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":1287772.5,"l":"2022-02-23","i":["CT1-260-20228800526"]},"cbv":{"r":3,"l":"2026-11-16","i":["CT104020273047030","CT104020263153257","CT104020263172475"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["THE NOEL POINTER FOUNDATION  INC"]},"irs":{"r":1,"i":["113271472"],"z":["11216"]}}},
 {"s":"THE NOON FOUNDATION","n":[["THE NOON FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["133284401"],"z":["10017"]}}},
 {"s":"THE NORTH AMERICAN CONFERENCE ON BRITISH STUDIES","n":[["THE NORTH AMERICAN CONFERENCE ON BRITISH STUDIES INC",1]],"x":{"irs":{"r":1,"i":["132877889"],"z":["14260"]}}},
@@ -1677,9 +1685,5 @@
 {"s":"THOMAS J JUBERT","n":[["Thomas J. Jubert",1]],"x":{"dol":{"r":1,"i":["25-64QSL-CR"],"z":["12958"]}}},
 {"s":"THOMAS J KEMPTON","n":[["Thomas J. Kempton",1]],"x":{"ocp":{"r":1,"a":1047000,"l":"2006-09-26","i":["20060920008"]}}},
 {"s":"THOMAS J MARTIN","n":[["Thomas J. Martin",1]],"x":{"dol":{"r":1,"i":["26-66SV1-CR"],"z":["13208"]}}},
-{"s":"THOMAS J MARTIN TRUCKING","d":[["Thomas J. Martin Trucking",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["26-66SV1-CR"],"z":["13208"]}}},
-{"s":"THOMAS J MORRIS III","n":[["Thomas J Morris III",6],["THOMAS J MORRIS III",5]],"x":{"ocp":{"r":6,"a":351190.48,"l":"2026-08-26","c":6,"i":["20260819031","20250206011","20241120013","20240312105","20230616113"]},"ppt":{"r":5,"a":236253.88,"l":"2025-02-05","i":["CT1-057-20258805480","CT1-072-20258802583","CT1-056-20248805673","CT1-072-20238807750","CT1-072-20238807751"]}}},
-{"s":"THOMAS J MORRIS JR D/B/A EAGLE POINT GUN SHOP","n":[["THOMAS J. MORRIS JR D/B/A EAGLE POINT GUN SHOP",1]],"x":{"ocp":{"r":1,"a":104490,"l":"2009-12-07","i":["20091127013"]}}},
-{"s":"THOMAS J MORRIS JR DBA","n":[["THOMAS J MORRIS JR DBA",1]],"x":{"ocp":{"r":1,"a":1276505.5,"l":"2006-03-24","i":["20060317016"]}}},
-{"s":"THOMAS J MORRIS JR DBA EAGLE POINT GUN","n":[["Thomas J Morris Jr DBA Eagle Point Gun",1]],"x":{"ocp":{"r":1,"a":3750000,"l":"2019-09-12","i":["20190905003"]}}}
+{"s":"THOMAS J MARTIN TRUCKING","d":[["Thomas J. Martin Trucking",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["26-66SV1-CR"],"z":["13208"]}}}
 ]}

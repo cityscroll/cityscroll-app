@@ -1,4 +1,9 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":36,"first_ordinal":60596,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"9e3c0c21b49da655","shard":36,"first_ordinal":60591,"entries":[
+{"s":"GODS LOVE WE DELIVER","n":[["GODS LOVE WE DELIVER INC",3],["Gods Love We Deliver Inc",3],["Gods Love We Deliver, Inc.",1]],"x":{"ocp":{"r":4,"a":561000,"l":"2022-04-07","i":["20220331105","20200427016","20190207018","20170127017"]},"cbr":{"r":2,"a":16836,"l":"2024-09-18","i":["CT126020258801665","CT126020258801666"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["133366846"],"z":["10013"]}}},
+{"s":"GODS MARKSMAN MINISTRIES","n":[["GODS MARKSMAN MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["365175490"],"z":["10562"]}}},
+{"s":"GODS MERCY AND MIRACLES PRAYERLINE","n":[["GODS MERCY AND MIRACLES PRAYERLINE",1]],"x":{"irs":{"r":1,"i":["272034376"],"z":["10455"]}}},
+{"s":"GODS MIRACLE TEMPLE","n":[["GODS MIRACLE TEMPLE INC",1]],"x":{"irs":{"r":1,"i":["112765698"],"z":["11590"]}}},
+{"s":"GODS OWN GRACE MISSION","n":[["GODS OWN GRACE MISSION INC",1]],"x":{"irs":{"r":1,"i":["934277421"],"z":["11237"]}}},
 {"s":"GODS PENTECOSTAL CHURCH PRINCE OF PEACE","n":[["GODS PENTECOSTAL CHURCH PRINCE OF PEACE",1]],"x":{"irs":{"r":1,"i":["112574300"],"z":["11691"]}}},
 {"s":"GODS PLAN OF SALVATION CENTER","n":[["GODS PLAN OF SALVATION CENTER INC",1]],"x":{"irs":{"r":1,"i":["472576752"],"z":["11358"]}}},
 {"s":"GODS POWER HOUSE PRAYER GARDEN MINISTRIES","n":[["GODS POWER HOUSE PRAYER GARDEN MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["593819248"],"z":["11208"]}}},
@@ -364,6 +369,7 @@
 {"s":"GOOD SHEPHERDS OF ST HUBERTS","n":[["GOOD SHEPHERDS OF ST HUBERTS",1]],"x":{"irs":{"r":1,"i":["413754502"],"z":["12972"]}}},
 {"s":"GOOD SHEPHERS LUTHERAN CHURCH","n":[["GOOD SHEPHERS LUTHERAN CHURCH",1]],"x":{"irs":{"r":1,"i":["237089324"],"z":["10990"]}}},
 {"s":"GOOD SOURCE SOLUTIONS","n":[["Good Source Solutions Inc.",4],["GOOD SOURCE SOLUTIONS INC",1]],"x":{"ocp":{"r":5,"a":357432.6,"l":"2005-03-18","i":["20050311033","20040617012","20040105007","20030626020","20021226002"]}}},
+{"s":"GOOD SPEED","n":[["Good Speed Inc.",1]],"x":{"ocp":{"r":1,"a":30000,"l":"2026-11-16","i":["20261105026"]}}},
 {"s":"GOOD STANCE","n":[["GOOD STANCE INC",1]],"x":{"irs":{"r":1,"i":["833351813"],"z":["10512"]}}},
 {"s":"GOOD THINGS FOR ALL","n":[["GOOD THINGS FOR ALL INC",2]],"x":{"cbr":{"r":1,"a":25000,"l":"2025-12-01","i":["CT104020263059289"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2025-12-01","i":["CT104020263059289"],"m":["Non-M/WBE"]}}},
 {"s":"GOOD TIDING WORD OF GOD MINISTRIES","n":[["GOOD TIDING WORD OF GOD MINISTRIES",1]],"x":{"irs":{"r":1,"i":["133830084"],"z":["10977"]}}},
@@ -992,7 +998,7 @@
 {"s":"GRACI PAVING ASSOCIATES","n":[["Graci Paving Associates Inc.",1],["Graci Paving Associates, Inc.",1]],"x":{"sbs":{"r":1,"i":["341964"],"z":["11758"],"p":["WBE"]},"dol":{"r":1,"i":["25-64PZV-CR"],"z":["11758"]}}},
 {"s":"GRACIANO","n":[["Graciano Corporation",1]],"x":{"dol":{"r":1,"i":["24-64DIU-CR"],"z":["11105"]}}},
 {"s":"GRACIE BELLAS HOPE","n":[["GRACIE BELLAS HOPE INC",1]],"x":{"irs":{"r":1,"i":["331959446"],"z":["12134"]}}},
-{"s":"GRACIE GLOBAL","n":[["Gracie Global  LLC",2],["Gracie Global LLC",1]],"x":{"ocp":{"r":1,"a":80000,"l":"2024-09-20","i":["20240914109"]},"cbr":{"r":1,"a":80000,"l":"2024-09-13","i":["CT105620258801763"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":80000,"l":"2024-09-13","i":["CT1-056-20258801763"]}}},
+{"s":"GRACIE GLOBAL","n":[["Gracie Global  LLC",2],["Gracie Global LLC",2]],"x":{"ocp":{"r":1,"a":80000,"l":"2024-09-20","i":["20240914109"]},"cbr":{"r":2,"a":176000,"l":"2026-11-27","i":["CT105720278803587","CT105620258801763"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":80000,"l":"2024-09-13","i":["CT1-056-20258801763"]}}},
 {"s":"GRACIE MANSION CONSERVANCY","n":[["GRACIE MANSION CONSERVANCY",1]],"x":{"irs":{"r":1,"i":["521241502"],"z":["10128"]}}},
 {"s":"GRACIOUS FRIENDS ANIMAL SANCTUARY","n":[["GRACIOUS FRIENDS ANIMAL SANCTUARY INC",1]],"x":{"irs":{"r":1,"i":["743058814"],"z":["13654"]}}},
 {"s":"GRACIOUS GIVERS FOUNDATION","n":[["GRACIOUS GIVERS FOUNDATION USA INC",1]],"x":{"irs":{"r":1,"i":["854354866"],"z":["11791"]}}},
@@ -1183,7 +1189,7 @@
 {"s":"GRANITE AVENUE UTILITY","n":[["Granite Avenue Utility Corporation",8],["GRANITE AVENUE UTILITY CORP.",1],["GRANITE AVENUE UTILITY CORPORATION",1],["Granite Avenue Utility Corp.",1]],"d":[["GRANITE AVENUE UTILITY CORP.",1]],"x":{"ocp":{"r":3,"a":2867824.67,"l":"2025-01-09","i":["20250102015","20240912106","20211015104"]},"cbr":{"r":2,"a":1252781.95,"l":"2025-01-02","i":["CT182620258805216","CT182620258801987"],"m":["Non-M/WBE"]},"ppt":{"r":3,"a":3194400.45,"l":"2025-01-02","i":["CT1-826-20258805216","CT1-826-20258801987","CT1-826-20228802355"]},"dbe":{"r":1,"i":["GRANITE AVENUE UTILITY CORPORATION"]},"sbs":{"r":1,"i":["3726"],"z":["10303"],"p":["WBE"]},"dol":{"r":2,"v":["dba","name"],"i":["25-64APO-CR"],"z":["10303"]}}},
 {"s":"GRANITE CAPITAL HOLDING INC D/B/A MIRABITO FUEL GROUP","n":[["Granite Capital Holding Inc.,D/B/A Mirabito Fuel Group",1]],"x":{"ocp":{"r":1,"a":150000,"l":"2006-07-28","i":["20060721014"]}}},
 {"s":"GRANITE CAPITAL HOLDINGS INC DBA MIRABITO FUEL GROUP","n":[["Granite Capital Holdings Inc. DBA Mirabito Fuel Group",2]],"x":{"ocp":{"r":2,"a":400000,"l":"2008-10-01","i":["20080924020","20071115008"]}}},
-{"s":"GRANITE ENVIRONMENTAL","n":[["GRANITE ENVIRONMENTAL LLC",155],["Granite Environmental, LLC",112],["Granite Environmental LLC",12]],"x":{"ocp":{"r":123,"a":90510726,"l":"2026-10-01","c":123,"i":["20260925008","20260731003","20260602017","20260520006","20260519015"]},"cbr":{"r":46,"a":19505773,"l":"2026-11-12","c":46,"i":["CT180620278803639","CT180620278802857","CT180620278802763","CT180620278802122","CT180620278802370"],"m":["Non-M/WBE"]},"ppt":{"r":93,"a":75997618.72,"l":"2026-06-01","c":93,"i":["CT1-806-20268805502","CT1-806-20268807029","CT1-806-20268807157","CT1-806-20268807024","CT1-806-20268805446"]},"cbv":{"r":16,"l":"2026-11-12","c":16,"i":["CT180620278803639","CT180620278802857","CT180620278802763","CT180620278802122","CT180620278802370"],"m":["Non-M/WBE"]},"dol":{"r":1,"i":["25-64CB9-CR"],"z":["11208"]}}},
+{"s":"GRANITE ENVIRONMENTAL","n":[["GRANITE ENVIRONMENTAL LLC",155],["Granite Environmental, LLC",112],["Granite Environmental LLC",13]],"x":{"ocp":{"r":124,"a":90966042,"l":"2026-11-13","c":124,"i":["20261106010","20260925008","20260731003","20260602017","20260520006"]},"cbr":{"r":46,"a":19505773,"l":"2026-11-12","c":46,"i":["CT180620278803639","CT180620278802857","CT180620278802763","CT180620278802122","CT180620278802370"],"m":["Non-M/WBE"]},"ppt":{"r":93,"a":75997618.72,"l":"2026-06-01","c":93,"i":["CT1-806-20268805502","CT1-806-20268807029","CT1-806-20268807157","CT1-806-20268807024","CT1-806-20268805446"]},"cbv":{"r":16,"l":"2026-11-12","c":16,"i":["CT180620278803639","CT180620278802857","CT180620278802763","CT180620278802122","CT180620278802370"],"m":["Non-M/WBE"]},"dol":{"r":1,"i":["25-64CB9-CR"],"z":["11208"]}}},
 {"s":"GRANITE ENVIRONMENTAL SERVICES","n":[["Granite Environmental Services Inc",22]],"x":{"ocp":{"r":22,"a":6789693,"l":"2018-05-21","c":22,"i":["20180514014","20180514015","20180321004","20170824011","20170818004"]}}},
 {"s":"GRANITE ENVIRONMNENTAL","n":[["GRANITE ENVIRONMNENTAL LLC",1]],"x":{"dbe":{"r":1,"i":["GRANITE ENVIRONMNENTAL LLC"]}}},
 {"s":"GRANITE HALMAR CONST","n":[["Granite Halmar Const. Co. Inc.",1]],"x":{"ocp":{"r":1,"a":44896000,"l":"2005-08-24","i":["20050818007"]}}},
@@ -1661,11 +1667,5 @@
 {"s":"GREATER NEW YORK HEARING AND SPEECH SOCIETY","n":[["GREATER NEW YORK HEARING AND SPEECH SOCIETY",1]],"x":{"irs":{"r":1,"i":["111807504"],"z":["11042"]}}},
 {"s":"GREATER NEW YORK HERDING CLUB","n":[["GREATER NEW YORK HERDING CLUB",1]],"x":{"irs":{"r":1,"i":["260198760"],"z":["11705"]}}},
 {"s":"GREATER NEW YORK HOSPITAL ASSN SUBSIDIARIES AFFILIATE","n":[["GREATER NEW YORK HOSPITAL ASSN SUBSIDIARIES & AFFILIATE",1]],"x":{"dbe":{"r":1,"i":["GREATER NEW YORK HOSPITAL ASSN SUBSIDIARIES & AFFILIATE"]}}},
-{"s":"GREATER NEW YORK HOSPITAL ASSOCIATION","n":[["GREATER NEW YORK HOSPITAL ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["131552496"],"z":["10019"]}}},
-{"s":"GREATER NEW YORK HOSPITAL FOUNDATION","n":[["GREATER NEW YORK HOSPITAL FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["132954140"],"z":["10019"]}}},
-{"s":"GREATER NEW YORK KOREAN NURSES ASSOCIATION","n":[["GREATER NEW YORK KOREAN NURSES ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["200321692"],"z":["11021"]}}},
-{"s":"GREATER NEW YORK LOCAL 144 NURSING HOME DIVISION OF 1199 EDUC FUND","n":[["GREATER NEW YORK LOCAL 144 NURSING HOME DIVISION OF 1199 EDUC FUND",1]],"x":{"irs":{"r":1,"i":["133753121"],"z":["10108"]}}},
-{"s":"GREATER NEW YORK METROPOLOTAN AREA CHAPTER ASSOCIATION OF COLLEGE AND","n":[["GREATER NEW YORK METROPOLOTAN AREA CHAPTER ASSOCIATION OF COLLEGE AND",1]],"x":{"irs":{"r":1,"i":["134144959"],"z":["10116"]}}},
-{"s":"GREATER NEW YORK MUSICIANS CLUB","n":[["GREATER NEW YORK MUSICIANS CLUB CORP",1]],"x":{"irs":{"r":1,"i":["133648357"],"z":["10036"]}}},
-{"s":"GREATER NEW YORK NEPALI CHAMBER OF COMMERCE","n":[["GREATER NEW YORK NEPALI CHAMBER OF COMMERCE INC",1]],"x":{"irs":{"r":1,"i":["921505748"],"z":["11372"]}}}
+{"s":"GREATER NEW YORK HOSPITAL ASSOCIATION","n":[["GREATER NEW YORK HOSPITAL ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["131552496"],"z":["10019"]}}}
 ]}

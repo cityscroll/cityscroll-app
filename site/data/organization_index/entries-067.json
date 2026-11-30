@@ -1,4 +1,7 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":67,"first_ordinal":113148,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"9e3c0c21b49da655","shard":67,"first_ordinal":113147,"entries":[
+{"s":"PERSAUD DAY CARE","n":[["PERSAUD DAY CARE INC",1]],"x":{"irs":{"r":1,"i":["270428302"],"z":["11210"]}}},
+{"s":"PERSEPHONE WORKS","n":[["PERSEPHONE WORKS INC",1]],"x":{"irs":{"r":1,"i":["872874355"],"z":["11232"]}}},
+{"s":"PERSEPOLIS FOUNDATION","n":[["PERSEPOLIS FOUNDATION",1]],"x":{"irs":{"r":1,"i":["134093707"],"z":["10274"]}}},
 {"s":"PERSEVERE LIKE A WOLVERINE FOUNDATION","n":[["PERSEVERE LIKE A WOLVERINE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["851850946"],"z":["13901"]}}},
 {"s":"PERSEVERING CHURCH OF STRATFORD NY","n":[["PERSEVERING CHURCH OF STRATFORD NY",1]],"x":{"irs":{"r":1,"i":["830492796"],"z":["13470"]}}},
 {"s":"PERSHING RIFLES COMPANY D-8 ALUMNI ASSOCIATION","n":[["PERSHING RIFLES COMPANY D-8 ALUMNI ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["133972876"],"z":["11572"]}}},
@@ -1064,7 +1067,7 @@
 {"s":"PITKIN AVENUE DISTRICT MANAGEMENT ASSOCIATION","n":[["PITKIN AVENUE DISTRICT MANAGEMENT ASSOCIATION INC",4]],"x":{"cbr":{"r":2,"a":390000,"l":"2026-06-13","i":["CT182720268804460","CT180120258802316"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["PITKIN AVENUE DISTRICT MANAGEMENT ASSOCIATION INC"]},"irs":{"r":1,"i":["112709046"],"z":["11212"]}}},
 {"s":"PITKIN BERRIMAN HOUSING DEVELOPMENT FUND","n":[["PITKIN BERRIMAN HOUSING DEVELOPMENT FUND CORPORATION",1]],"x":{"irs":{"r":1,"i":["451263315"],"z":["11208"]}}},
 {"s":"PITKIN PLACE","n":[["PITKIN PLACE LLC",1]],"x":{"dbe":{"r":1,"i":["PITKIN PLACE LLC"]}}},
-{"s":"PITNEY BOWES","n":[["PITNEY BOWES INC",19],["Pitney Bowes Inc.",11],["Pitney Bowes",4],["Pitney Bowes, Inc.",2],["PITNEY BOWES, INC",1]],"x":{"ocp":{"r":18,"a":39573418.14,"l":"2026-02-20","c":18,"i":["20260209028","20220303106","20211229112","20210920101","20190710004"]},"cbr":{"r":11,"a":6367831.3,"l":"2026-11-13","c":11,"i":["MA185720278803530","MMA102520278802191","CT181620271402402","CT181620271400272","CT181620261416756"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":73908.36,"l":"2022-03-02","i":["CT1-836-20228804261","CT1-068-20228804062"]},"cbv":{"r":5,"l":"2026-10-20","i":["MMA102520278802191","CT181620271402402","CT181620271400272","CT181620261416756","CT181620261413681"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["PITNEY BOWES INC"]}}},
+{"s":"PITNEY BOWES","n":[["PITNEY BOWES INC",19],["Pitney Bowes Inc.",12],["Pitney Bowes",4],["Pitney Bowes, Inc.",2],["PITNEY BOWES, INC",1]],"x":{"ocp":{"r":19,"a":45648593.14,"l":"2026-11-20","c":19,"i":["20261116005","20260209028","20220303106","20211229112","20210920101"]},"cbr":{"r":11,"a":6367831.3,"l":"2026-11-13","c":11,"i":["MA185720278803530","MMA102520278802191","CT181620271402402","CT181620271400272","CT181620261416756"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":73908.36,"l":"2022-03-02","i":["CT1-836-20228804261","CT1-068-20228804062"]},"cbv":{"r":5,"l":"2026-10-20","i":["MMA102520278802191","CT181620271402402","CT181620271400272","CT181620261416756","CT181620261413681"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["PITNEY BOWES INC"]}}},
 {"s":"PITNEY BOWES INC MAILING MACHINE DIV","n":[["Pitney Bowes Inc. Mailing Machine Div.",1]],"x":{"ocp":{"r":1,"a":1253587,"l":"2003-08-19","i":["20030812005"]}}},
 {"s":"PITNEY BOWES INC MAILING MACHINES DIV","n":[["Pitney Bowes Inc. Mailing Machines Div.",1],["Pitney Bowes Inc., Mailing Machines Div.",1]],"x":{"ocp":{"r":2,"a":144596,"l":"2004-01-08","i":["20031231008","20031231009"]}}},
 {"s":"PITNEY BOWES SOFTWARE","n":[["PITNEY BOWES SOFTWARE INC",2],["Pitney Bowes Software Inc.",1],["Pitney Bowes Software, Inc",1],["Pitney Bowes Software, Inc.",1]],"x":{"ocp":{"r":4,"a":833901.8,"l":"2021-08-10","i":["20210804103","20141201022","20130215001","20100129002"]},"ppt":{"r":1,"a":98852.8,"l":"2021-08-03","i":["CT1-801-20228801489"]}}},
@@ -1711,7 +1714,5 @@
 {"s":"POLAND SAND GRAVEL","n":[["POLAND SAND & GRAVEL, LLC",1]],"x":{"dol":{"r":1,"i":["24-6356K-CR"],"z":["13431"]}}},
 {"s":"POLAR BEAR CLUB","n":[["POLAR BEAR CLUB USA INC",1]],"x":{"irs":{"r":1,"i":["133388299"],"z":["11224"]}}},
 {"s":"POLAR GURU","d":[["Polar Guru",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["26-66JTS-CR"],"z":["10982"]}}},
-{"s":"POLAR PROPERTY SERVICES","n":[["Polar Property Services, Inc.",1]],"x":{"dol":{"r":1,"i":["25-65Y41-CR"],"z":["11793"]}}},
-{"s":"POLARIS ELECTRICAL CONSTRUCTION","n":[["POLARIS ELECTRICAL CONSTRUCTION, INC.",4],["POLARIS ELECTRICAL CONSTRUCTION INC.",2],["Polaris Electrical Construction Inc.",2],["Polaris Electrical Construction Corp.",1]],"x":{"ocp":{"r":6,"a":49887805.1,"l":"2026-04-14","c":6,"i":["20260408010","20260316013","20200728113","20200728114","20070209011"]},"ppt":{"r":2,"a":18190352.5,"l":"2026-04-07","i":["CT1-057-20268805687","CT1-057-20268804353"]},"dol":{"r":1,"i":["26-64YRN-CR"],"z":["11570"]}}},
-{"s":"POLARIS NORTH","n":[["POLARIS NORTH",1]],"x":{"irs":{"r":1,"i":["133646286"],"z":["10019"]}}}
+{"s":"POLAR PROPERTY SERVICES","n":[["Polar Property Services, Inc.",1]],"x":{"dol":{"r":1,"i":["25-65Y41-CR"],"z":["11793"]}}}
 ]}

@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.city_record_meeting_notice_materialization.v1",
-  "generated_at": "2026-11-29T02:23:41.997Z",
-  "as_of": "2026-11-29",
+  "generated_at": "2026-11-30T08:48:47.979Z",
+  "as_of": "2026-11-30",
   "source": {
     "system": "city_record",
     "dataset_id": "dg92-zbpx",

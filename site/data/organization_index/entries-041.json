@@ -1,4 +1,8 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":41,"first_ordinal":69185,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"9e3c0c21b49da655","shard":41,"first_ordinal":69182,"entries":[
+{"s":"HOUSES OF MALACHI","n":[["HOUSES OF MALACHI INC",1]],"x":{"irs":{"r":1,"i":["461694303"],"z":["11236"]}}},
+{"s":"HOUSES ON THE MOON THEATER","n":[["HOUSES ON THE MOON THEATER COMPANY",1]],"x":{"irs":{"r":1,"i":["204691926"],"z":["10163"]}}},
+{"s":"HOUSING ACTION COUNCIL","n":[["HOUSING ACTION COUNCIL INC",1]],"x":{"irs":{"r":1,"i":["132846967"],"z":["10591"]}}},
+{"s":"HOUSING ADVANTAGE","n":[["HOUSING ADVANTAGE INC",1]],"x":{"irs":{"r":1,"i":["272862603"],"z":["14607"]}}},
 {"s":"HOUSING ADVOCACY SERVICES","n":[["HOUSING ADVOCACY SERVICES",1]],"x":{"irs":{"r":1,"i":["821861314"],"z":["14614"]}}},
 {"s":"HOUSING AMERICA FOUNDATION","n":[["HOUSING AMERICA FOUNDATION",1]],"x":{"irs":{"r":1,"i":["522270448"],"z":["11901"]}}},
 {"s":"HOUSING AND FAMILY SERVICES OF GREATER NEW YORK","n":[["HOUSING AND FAMILY SERVICES OF GREATER NEW YORK INC",5],["Housing and Family Services of Greater New York Inc",2],["Housing and Family Services of Greater New York Inc.",2],["HOUSING AND FAMILY SERVICES OF GREATER NEW YORK  INC.",1]],"x":{"ocp":{"r":4,"a":1332461,"l":"2025-06-18","i":["20250612019","20220919110","20200316051","20190328022"]},"cbr":{"r":2,"a":1613913.5,"l":"2025-06-11","i":["CT126020268800480","CT180620258807326"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":963228.5,"l":"2025-06-11","i":["CT1-260-20268800480","CT1-260-20238800665"]},"dbe":{"r":1,"i":["HOUSING AND FAMILY SERVICES OF GREATER NEW YORK  INC."]},"irs":{"r":1,"i":["112412584"],"z":["11218"]}}},
@@ -953,7 +957,7 @@
 {"s":"HUNTRESS CLUB","n":[["HUNTRESS CLUB INC",1]],"x":{"irs":{"r":1,"i":["161528520"],"z":["13441"]}}},
 {"s":"HUNTRESS PAINTING","n":[["Huntress Painting, Inc.",1]],"x":{"dol":{"r":1,"i":["25-64K1I-CR"],"z":["14304"]}}},
 {"s":"HUNTS POINT ALIANCE FOR CHILDREN","n":[["HUNTS POINT ALIANCE FOR CHILDREN",1]],"x":{"dbe":{"r":1,"i":["HUNTS POINT ALIANCE FOR CHILDREN"]}}},
-{"s":"HUNTS POINT ALLIANCE FOR CHILDREN","n":[["Hunts Point Alliance for Children",9],["HUNTS POINT ALLIANCE FOR CHILDREN",1]],"x":{"ocp":{"r":3,"a":2577376,"l":"2025-12-12","i":["20251208009","20211202128","20181128011"]},"cbr":{"r":3,"a":2506554.94,"l":"2026-11-12","i":["CT106820278803342","CT126020278802472","CT106820268803884"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":2227375.94,"l":"2025-12-05","i":["CT1-068-20268803884","CT1-068-20228803290"]},"cbv":{"r":1,"l":"2025-12-05","i":["CT106820268803884"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["208503907"],"z":["10474"]}}},
+{"s":"HUNTS POINT ALLIANCE FOR CHILDREN","n":[["Hunts Point Alliance for Children",10],["HUNTS POINT ALLIANCE FOR CHILDREN",1]],"x":{"ocp":{"r":4,"a":4114876,"l":"2026-11-19","i":["20261113008","20251208009","20211202128","20181128011"]},"cbr":{"r":3,"a":2506554.94,"l":"2026-11-12","i":["CT106820278803342","CT126020278802472","CT106820268803884"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":2227375.94,"l":"2025-12-05","i":["CT1-068-20268803884","CT1-068-20228803290"]},"cbv":{"r":1,"l":"2025-12-05","i":["CT106820268803884"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["208503907"],"z":["10474"]}}},
 {"s":"HUNTS POINT APARTMENTS","n":[["HUNTS POINT APARTMENTS LP",1]],"x":{"dbe":{"r":1,"i":["HUNTS POINT APARTMENTS LP"]}}},
 {"s":"HUNTS POINT HOUSING DEVELOPMENT FUND","n":[["HUNTS POINT HOUSING DEVELOPMENT FUND CORPORATION",1]],"x":{"irs":{"r":1,"i":["133574304"],"z":["10474"]}}},
 {"s":"HUNTS POINT MILTI-SERVICE CENTER","n":[["HUNTS POINT MILTI-SERVICE CENTER, INC.",1]],"x":{"ocp":{"r":1,"a":3240399,"l":"2006-07-05","i":["20060628020"]}}},
@@ -1231,7 +1235,7 @@
 {"s":"I HAVE A DREAM FOUNDATION","n":[["I HAVE A DREAM FOUNDATION",1]],"x":{"irs":{"r":1,"i":["133355315"],"z":["10001"]}}},
 {"s":"I HAVE A DREAM FOUNDATION OF HARTFORD","n":[["I HAVE A DREAM FOUNDATION OF HARTFORD INC",1]],"x":{"irs":{"r":1,"i":["222811481"],"z":["10003"]}}},
 {"s":"I HEART DATA","n":[["I HEART DATA INC",1]],"x":{"irs":{"r":1,"i":["394441045"],"z":["10003"]}}},
-{"s":"I HOLD THE KEY","n":[["I HOLD THE KEY INC",9]],"x":{"cbr":{"r":5,"a":11933500,"l":"2026-11-06","i":["CT106820278803337","CT126020278800925","CT126020278801415","CT126020268801767","CT126020258800858"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-09-21","i":["CT126020278800925","CT126020278801415"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["I HOLD THE KEY INC"]},"irs":{"r":1,"i":["833034480"],"z":["11234"]}}},
+{"s":"I HOLD THE KEY","n":[["I HOLD THE KEY INC",9],["I Hold the Key Inc",1]],"x":{"ocp":{"r":1,"a":1537500,"l":"2026-11-16","i":["20261109013"]},"cbr":{"r":5,"a":11933500,"l":"2026-11-06","i":["CT106820278803337","CT126020278800925","CT126020278801415","CT126020268801767","CT126020258800858"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-09-21","i":["CT126020278800925","CT126020278801415"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["I HOLD THE KEY INC"]},"irs":{"r":1,"i":["833034480"],"z":["11234"]}}},
 {"s":"I HYMAN","n":[["I Hyman Corporation",1]],"x":{"ocp":{"r":1,"a":99653.1,"l":"2003-05-02","i":["20030425015"]}}},
 {"s":"I I SOFTWARE","n":[["I & I Software, Inc",1]],"x":{"sbs":{"r":1,"i":["13126"],"z":["18020"],"p":["MBE"]}}},
 {"s":"I JANVEY SONS","n":[["I JANVEY & SONS INC",2]],"x":{"cbr":{"r":1,"a":16642.95,"l":"2026-08-12","i":["CT181620271402341"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-08-12","i":["CT181620271402341"],"m":["Non-M/WBE"]}}},
@@ -1424,7 +1428,7 @@
 {"s":"ICAHN CLUSTER MODEL PROGRAM","n":[["Icahn Cluster Model Program, LLC",1]],"x":{"ocp":{"r":1,"a":54348736,"l":"2009-07-29","i":["20090722029"]}}},
 {"s":"ICAHN HOUSE EAST","n":[["Icahn House East, LLC",2]],"x":{"ocp":{"r":2,"a":8410931,"l":"2009-08-31","i":["20090824020","20080822041"]}}},
 {"s":"ICAHN HOUSE WEST","n":[["ICAHN HOUSE WEST, LLC",1]],"x":{"ocp":{"r":1,"a":870645,"l":"2006-06-28","i":["20060621016"]}}},
-{"s":"ICAHN SCHOOL OF MEDICINE AT MOUNT SINAI","n":[["ICAHN SCHOOL OF MEDICINE AT MOUNT SINAI",14],["Icahn School of Medicine at Mount Sinai",7]],"x":{"ocp":{"r":7,"a":7322705,"l":"2026-07-16","c":7,"i":["20260710011","20251031017","20230107110","20220928103","20180626012"]},"cbr":{"r":6,"a":7083133.25,"l":"2026-07-24","c":6,"i":["CT181620271401261","CT181620278800499","CT181620261413698","CT181620261412981","CT126020268801332"],"m":["Non-M/WBE"]},"ppt":{"r":3,"a":6695717.5,"l":"2026-07-09","i":["CT1-816-20278800499","CT1-816-20238803308","CT1-816-20238803072"]},"cbv":{"r":3,"l":"2026-07-24","i":["CT181620271401261","CT181620278800499","CT181620261412981"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["ICAHN SCHOOL OF MEDICINE AT MOUNT SINAI"]},"irs":{"r":1,"i":["136171197"],"z":["10029"]}}},
+{"s":"ICAHN SCHOOL OF MEDICINE AT MOUNT SINAI","n":[["ICAHN SCHOOL OF MEDICINE AT MOUNT SINAI",14],["Icahn School of Medicine at Mount Sinai",7]],"x":{"ocp":{"r":7,"a":7322705,"l":"2026-07-16","c":7,"i":["20260710011","20251031017","20230107110","20220928103","20180626012"]},"cbr":{"r":6,"a":7083258.25,"l":"2026-07-24","c":6,"i":["CT181620271401261","CT181620278800499","CT181620261413698","CT181620261412981","CT126020268801332"],"m":["Non-M/WBE"]},"ppt":{"r":3,"a":6695717.5,"l":"2026-07-09","i":["CT1-816-20278800499","CT1-816-20238803308","CT1-816-20238803072"]},"cbv":{"r":3,"l":"2026-07-24","i":["CT181620271401261","CT181620278800499","CT181620261412981"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["ICAHN SCHOOL OF MEDICINE AT MOUNT SINAI"]},"irs":{"r":1,"i":["136171197"],"z":["10029"]}}},
 {"s":"ICAN CHARITABLE FOUNDATION","n":[["ICAN CHARITABLE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["421813259"],"z":["13501"]}}},
 {"s":"ICAN FUND","n":[["ICAN FUND INC",1]],"x":{"irs":{"r":1,"i":["832807605"],"z":["10014"]}}},
 {"s":"ICAP CORPORATES","n":[["ICAP CORPORATES LLC",1]],"x":{"dbe":{"r":1,"i":["ICAP CORPORATES LLC"]}}},
@@ -1689,9 +1693,5 @@
 {"s":"IGLESIA BAUTISTA CRISTIANA DE SOUNDVIEW","n":[["IGLESIA BAUTISTA CRISTIANA DE SOUNDVIEW",1]],"x":{"irs":{"r":1,"i":["133058897"],"z":["10460"]}}},
 {"s":"IGLESIA BAUTISTA CRISTO REY","n":[["IGLESIA BAUTISTA CRISTO REY",1]],"x":{"irs":{"r":1,"i":["931533543"],"z":["10918"]}}},
 {"s":"IGLESIA BAUTISTA DE EL VALLE","n":[["IGLESIA BAUTISTA DE EL VALLE",1]],"x":{"irs":{"r":1,"i":["112916138"],"z":["11717"]}}},
-{"s":"IGLESIA BAUTISTA DE LAS AMERICAS","n":[["IGLESIA BAUTISTA DE LAS AMERICAS LTD",1]],"x":{"irs":{"r":1,"i":["113380936"],"z":["11427"]}}},
-{"s":"IGLESIA BAUTISTA DE WASHINGTON HEIGHTS","n":[["IGLESIA BAUTISTA DE WASHINGTON HEIGHTS INC",2]],"x":{"irs":{"r":2,"i":["133804546","853252316"],"z":["10033"]}}},
-{"s":"IGLESIA BAUTISTA FARO DE LUZ CBS","n":[["IGLESIA BAUTISTA FARO DE LUZ CBS INC",1]],"x":{"irs":{"r":1,"i":["113322845"],"z":["11435"]}}},
-{"s":"IGLESIA BAUTISTA FUNDAMENTAL DE","n":[["IGLESIA BAUTISTA FUNDAMENTAL DE",1]],"x":{"irs":{"r":1,"i":["881295259"],"z":["11717"]}}},
-{"s":"IGLESIA BAUTISTA FUNDAMENTAL DE BAY SHORE","n":[["IGLESIA BAUTISTA FUNDAMENTAL DE BAY SHORE INC",1]],"x":{"irs":{"r":1,"i":["113363273"],"z":["11706"]}}}
+{"s":"IGLESIA BAUTISTA DE LAS AMERICAS","n":[["IGLESIA BAUTISTA DE LAS AMERICAS LTD",1]],"x":{"irs":{"r":1,"i":["113380936"],"z":["11427"]}}}
 ]}

@@ -16,7 +16,7 @@
       },
       "javascript": "enabled",
       "served_by": "site/pages_edge.mjs responses rendered by tools/render_committee_shared_members_fixtures.mjs, answered over the built site",
-      "repository_revision": "af2f6c551037615456567c8944c18034b8aa081d",
+      "repository_revision": "8648994d56681eef00cd832ac35b36a095cb0d12",
       "source_blob": {
         "site/committee_coservice.mjs": "d541d353333741cb66773928a4afcb2a73f75e5c",
         "site/committee_document.mjs": "d78e61e28b748ccf0bccf656984029d40a2dd0e2",
@@ -25,7 +25,7 @@
       "data_vintage": {
         "committee_graph_generated_at": "2026-11-28T15:50:00Z",
         "committee_graph_as_of": "2026-11-28",
-        "person_hub_retrieved_at": "2026-11-28T16:13:29.791Z"
+        "person_hub_retrieved_at": "2026-11-30T08:51:48.778Z"
       },
       "assertion": "The record names the 22 other committees its own members sit on, gives each the count of distinct people behind it, lists no caucus among them, keeps one document outline with a single main landmark, and does not scroll sideways.",
       "assertion_holds": true,
@@ -212,7 +212,7 @@
       },
       "javascript": "enabled",
       "served_by": "site/pages_edge.mjs responses rendered by tools/render_committee_shared_members_fixtures.mjs, answered over the built site",
-      "repository_revision": "af2f6c551037615456567c8944c18034b8aa081d",
+      "repository_revision": "8648994d56681eef00cd832ac35b36a095cb0d12",
       "source_blob": {
         "site/committee_coservice.mjs": "d541d353333741cb66773928a4afcb2a73f75e5c",
         "site/committee_document.mjs": "d78e61e28b748ccf0bccf656984029d40a2dd0e2",
@@ -221,7 +221,7 @@
       "data_vintage": {
         "committee_graph_generated_at": "2026-11-28T15:50:00Z",
         "committee_graph_as_of": "2026-11-28",
-        "person_hub_retrieved_at": "2026-11-28T16:13:29.791Z"
+        "person_hub_retrieved_at": "2026-11-30T08:51:48.778Z"
       },
       "assertion": "The record names the 22 other committees its own members sit on, gives each the count of distinct people behind it, lists no caucus among them, keeps one document outline with a single main landmark, and does not scroll sideways.",
       "assertion_holds": true,
@@ -408,7 +408,7 @@
       },
       "javascript": "enabled",
       "served_by": "site/pages_edge.mjs responses rendered by tools/render_committee_shared_members_fixtures.mjs, answered over the built site",
-      "repository_revision": "af2f6c551037615456567c8944c18034b8aa081d",
+      "repository_revision": "8648994d56681eef00cd832ac35b36a095cb0d12",
       "source_blob": {
         "site/committee_coservice.mjs": "d541d353333741cb66773928a4afcb2a73f75e5c",
         "site/committee_document.mjs": "d78e61e28b748ccf0bccf656984029d40a2dd0e2",
@@ -417,7 +417,7 @@
       "data_vintage": {
         "committee_graph_generated_at": "2026-11-28T15:50:00Z",
         "committee_graph_as_of": "2026-11-28",
-        "person_hub_retrieved_at": "2026-11-28T16:13:29.791Z"
+        "person_hub_retrieved_at": "2026-11-30T08:51:48.778Z"
       },
       "assertion": "Each named committee expands in place to exactly the people the projection reports, with both roles and the days both memberships cover, each name linking to that person's own record, and every revealed link focusable.",
       "assertion_holds": true,
@@ -520,7 +520,7 @@
       },
       "javascript": "enabled",
       "served_by": "site/pages_edge.mjs responses rendered by tools/render_committee_shared_members_fixtures.mjs, answered over the built site",
-      "repository_revision": "af2f6c551037615456567c8944c18034b8aa081d",
+      "repository_revision": "8648994d56681eef00cd832ac35b36a095cb0d12",
       "source_blob": {
         "site/committee_coservice.mjs": "d541d353333741cb66773928a4afcb2a73f75e5c",
         "site/committee_document.mjs": "d78e61e28b748ccf0bccf656984029d40a2dd0e2",
@@ -529,7 +529,7 @@
       "data_vintage": {
         "committee_graph_generated_at": "2026-11-28T15:50:00Z",
         "committee_graph_as_of": "2026-11-28",
-        "person_hub_retrieved_at": "2026-11-28T16:13:29.791Z"
+        "person_hub_retrieved_at": "2026-11-30T08:51:48.778Z"
       },
       "assertion": "Opening a shared-member expansion, following the linked committee, and pressing Back returns to the originating record with the same expansion still open, because the expansion lives in the URL.",
       "assertion_holds": true,
@@ -751,7 +751,7 @@
       },
       "javascript": "enabled",
       "served_by": "site/pages_edge.mjs responses rendered by tools/render_committee_shared_members_fixtures.mjs, answered over the built site",
-      "repository_revision": "af2f6c551037615456567c8944c18034b8aa081d",
+      "repository_revision": "8648994d56681eef00cd832ac35b36a095cb0d12",
       "source_blob": {
         "site/committee_coservice.mjs": "d541d353333741cb66773928a4afcb2a73f75e5c",
         "site/committee_document.mjs": "d78e61e28b748ccf0bccf656984029d40a2dd0e2",
@@ -760,7 +760,7 @@
       "data_vintage": {
         "committee_graph_generated_at": "2026-11-28T15:50:00Z",
         "committee_graph_as_of": "2026-11-28",
-        "person_hub_retrieved_at": "2026-11-28T16:13:29.791Z"
+        "person_hub_retrieved_at": "2026-11-30T08:51:48.778Z"
       },
       "assertion": "Following a shared member to their own record and pressing Back returns to the originating committee with the same expansion still open.",
       "assertion_holds": true,
@@ -802,7 +802,7 @@
       },
       "javascript": "enabled",
       "served_by": "site/pages_edge.mjs responses rendered by tools/render_committee_shared_members_fixtures.mjs, answered over the built site",
-      "repository_revision": "af2f6c551037615456567c8944c18034b8aa081d",
+      "repository_revision": "8648994d56681eef00cd832ac35b36a095cb0d12",
       "source_blob": {
         "site/committee_coservice.mjs": "d541d353333741cb66773928a4afcb2a73f75e5c",
         "site/committee_document.mjs": "d78e61e28b748ccf0bccf656984029d40a2dd0e2",
@@ -811,7 +811,7 @@
       "data_vintage": {
         "committee_graph_generated_at": "2026-11-28T15:50:00Z",
         "committee_graph_as_of": "2026-11-28",
-        "person_hub_retrieved_at": "2026-11-28T16:13:29.791Z"
+        "person_hub_retrieved_at": "2026-11-30T08:51:48.778Z"
       },
       "assertion": "The Parks record identifies the same two members, Marte and Nurse, as shared with the subcommittee, with the two roles swapped and the same overlapping days.",
       "assertion_holds": true,
@@ -991,7 +991,7 @@
       },
       "javascript": "disabled",
       "served_by": "site/pages_edge.mjs responses rendered by tools/render_committee_shared_members_fixtures.mjs, answered over the built site",
-      "repository_revision": "af2f6c551037615456567c8944c18034b8aa081d",
+      "repository_revision": "8648994d56681eef00cd832ac35b36a095cb0d12",
       "source_blob": {
         "site/committee_coservice.mjs": "d541d353333741cb66773928a4afcb2a73f75e5c",
         "site/committee_document.mjs": "d78e61e28b748ccf0bccf656984029d40a2dd0e2",
@@ -1000,7 +1000,7 @@
       "data_vintage": {
         "committee_graph_generated_at": "2026-11-28T15:50:00Z",
         "committee_graph_as_of": "2026-11-28",
-        "person_hub_retrieved_at": "2026-11-28T16:13:29.791Z"
+        "person_hub_retrieved_at": "2026-11-30T08:51:48.778Z"
       },
       "assertion": "With scripting unavailable the section still lists every linked committee and the URL still opens one of them onto its three named people.",
       "assertion_holds": true,
@@ -1023,7 +1023,7 @@
       },
       "javascript": "enabled",
       "served_by": "site/pages_edge.mjs responses rendered by tools/render_committee_shared_members_fixtures.mjs, answered over the built site",
-      "repository_revision": "af2f6c551037615456567c8944c18034b8aa081d",
+      "repository_revision": "8648994d56681eef00cd832ac35b36a095cb0d12",
       "source_blob": {
         "site/committee_coservice.mjs": "d541d353333741cb66773928a4afcb2a73f75e5c",
         "site/committee_document.mjs": "d78e61e28b748ccf0bccf656984029d40a2dd0e2",
@@ -1032,7 +1032,7 @@
       "data_vintage": {
         "committee_graph_generated_at": "2026-11-28T15:50:00Z",
         "committee_graph_as_of": "2026-11-28",
-        "person_hub_retrieved_at": "2026-11-28T16:13:29.791Z"
+        "person_hub_retrieved_at": "2026-11-30T08:51:48.778Z"
       },
       "assertion": "Its recorded roster is entirely historical at this vintage, so the record keeps every recorded membership period and renders no connections section at all — not an empty one, and not a zero.",
       "assertion_holds": true,
@@ -1058,7 +1058,7 @@
       },
       "javascript": "enabled",
       "served_by": "site/pages_edge.mjs responses rendered by tools/render_committee_shared_members_fixtures.mjs, answered over the built site",
-      "repository_revision": "af2f6c551037615456567c8944c18034b8aa081d",
+      "repository_revision": "8648994d56681eef00cd832ac35b36a095cb0d12",
       "source_blob": {
         "site/committee_coservice.mjs": "d541d353333741cb66773928a4afcb2a73f75e5c",
         "site/committee_document.mjs": "d78e61e28b748ccf0bccf656984029d40a2dd0e2",
@@ -1067,7 +1067,7 @@
       "data_vintage": {
         "committee_graph_generated_at": "2026-11-28T15:50:00Z",
         "committee_graph_as_of": "2026-11-28",
-        "person_hub_retrieved_at": "2026-11-28T16:13:29.791Z"
+        "person_hub_retrieved_at": "2026-11-30T08:51:48.778Z"
       },
       "assertion": "A caucus reaches the reader through the same office-record family as a committee, and never lends its roster to a committee connection, so this record renders no connections section.",
       "assertion_holds": true,
@@ -1093,7 +1093,7 @@
       },
       "javascript": "enabled",
       "served_by": "site/pages_edge.mjs responses rendered by tools/render_committee_shared_members_fixtures.mjs, answered over the built site",
-      "repository_revision": "af2f6c551037615456567c8944c18034b8aa081d",
+      "repository_revision": "8648994d56681eef00cd832ac35b36a095cb0d12",
       "source_blob": {
         "site/committee_coservice.mjs": "d541d353333741cb66773928a4afcb2a73f75e5c",
         "site/committee_document.mjs": "d78e61e28b748ccf0bccf656984029d40a2dd0e2",
@@ -1102,7 +1102,7 @@
       "data_vintage": {
         "committee_graph_generated_at": "2026-11-28T15:50:00Z",
         "committee_graph_as_of": "2026-11-28",
-        "person_hub_retrieved_at": "2026-11-28T16:13:29.791Z"
+        "person_hub_retrieved_at": "2026-11-30T08:51:48.778Z"
       },
       "assertion": "A committee whose own graph asset cannot be read answers plainly and paints no partial connections section.",
       "assertion_holds": true,

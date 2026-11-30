@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":5,"first_ordinal":8266,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"9e3c0c21b49da655","shard":5,"first_ordinal":8266,"entries":[
 {"s":"AMERICAN FRIENDS OF NEFESH DOVID","n":[["AMERICAN FRIENDS OF NEFESH DOVID",1]],"x":{"irs":{"r":1,"i":["454835626"],"z":["11229"]}}},
 {"s":"AMERICAN FRIENDS OF NEHORA","n":[["AMERICAN FRIENDS OF NEHORA INC",1]],"x":{"irs":{"r":1,"i":["113391398"],"z":["11691"]}}},
 {"s":"AMERICAN FRIENDS OF NEOT KEDUMIM","n":[["AMERICAN FRIENDS OF NEOT KEDUMIM",1]],"x":{"irs":{"r":1,"i":["237149282"],"z":["10021"]}}},
@@ -892,7 +892,7 @@
 {"s":"AMERICANS UNITED FOR SEPARATION OF CHURCH AND STATE","n":[["AMERICANS UNITED FOR SEPARATION OF CHURCH AND STATE",1]],"x":{"irs":{"r":1,"i":["222316695"],"z":["14467"]}}},
 {"s":"AMERICANS WE ARE A FAMILY FOUNDATION","n":[["AMERICANS WE ARE A FAMILY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["010756152"],"z":["10016"]}}},
 {"s":"AMERICARE","n":[["AMERICARE INC",4],["Americare Inc",1]],"x":{"ocp":{"r":1,"a":1,"l":"2026-05-29","i":["20260522009"]},"cbr":{"r":1,"a":1,"l":"2026-05-21","i":["CT106920268807624"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":1,"l":"2026-05-21","i":["CT1-069-20268807624"]},"cbv":{"r":1,"l":"2026-05-21","i":["CT106920268807624"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["AMERICARE INC"]}}},
-{"s":"AMERICARE APPLIANCE REPAIR","n":[["Americare Appliance Repair LLC",20],["AMERICARE APPLIANCE REPAIR LLC",1],["Americare Appliance Repair",1]],"x":{"ocp":{"r":8,"a":3127150.12,"l":"2026-10-16","c":8,"i":["20261006001","20260608069","20250304040","20231212109","20201113122"]},"cbr":{"r":5,"a":2588821.39,"l":"2026-11-09","i":["CT126020278802823","CT107120268807902","CT185620268808260","CT184620251413292","CT185820258805915"],"m":["Black American"]},"ppt":{"r":3,"a":1988934.81,"l":"2026-06-08","i":["CT1-856-20268808260","CT1-858-20258805915","CT1-071-20248801231"]},"cbv":{"r":3,"l":"2026-11-09","i":["CT126020278802823","CT107120268807902","CT185620268808260"],"m":["Black American"]},"dbe":{"r":1,"i":["AMERICARE APPLIANCE REPAIR LLC"]},"sbs":{"r":1,"i":["10504"],"z":["10037"],"p":["MBE"]},"dol":{"r":1,"i":["25-64CLT-CR"],"z":["10466"]}}},
+{"s":"AMERICARE APPLIANCE REPAIR","n":[["Americare Appliance Repair LLC",21],["AMERICARE APPLIANCE REPAIR LLC",1],["Americare Appliance Repair",1]],"x":{"ocp":{"r":9,"a":3427150.12,"l":"2026-11-17","c":9,"i":["20261110016","20261006001","20260608069","20250304040","20231212109"]},"cbr":{"r":5,"a":2588821.39,"l":"2026-11-09","i":["CT126020278802823","CT107120268807902","CT185620268808260","CT184620251413292","CT185820258805915"],"m":["Black American"]},"ppt":{"r":3,"a":1988934.81,"l":"2026-06-08","i":["CT1-856-20268808260","CT1-858-20258805915","CT1-071-20248801231"]},"cbv":{"r":3,"l":"2026-11-09","i":["CT126020278802823","CT107120268807902","CT185620268808260"],"m":["Black American"]},"dbe":{"r":1,"i":["AMERICARE APPLIANCE REPAIR LLC"]},"sbs":{"r":1,"i":["10504"],"z":["10037"],"p":["MBE"]},"dol":{"r":1,"i":["25-64CLT-CR"],"z":["10466"]}}},
 {"s":"AMERICARE PRODUCTS","n":[["Americare Products Inc.",1]],"x":{"ocp":{"r":1,"a":93750,"l":"2004-06-09","i":["20040602017"]}}},
 {"s":"AMERICAS CHOICE VETERANS CONSTRUCTION","n":[["Americas Choice Veterans Construction Inc",1]],"x":{"dol":{"r":1,"i":["25-65V4N-CR"],"z":["11949"]}}},
 {"s":"AMERICAS FAMILY HEALTH AND WELFARE FUND","n":[["AMERICAS FAMILY HEALTH AND WELFARE FUND",1]],"x":{"irs":{"r":1,"i":["160840561"],"z":["14221"]}}},
@@ -1361,7 +1361,7 @@
 {"s":"ANDAMIO SCAFFOLDING","n":[["ANDAMIO SCAFFOLDING LLC",2]],"x":{"sbs":{"r":1,"i":["345912"],"z":["10474"],"p":["MBE"]},"dol":{"r":1,"i":["26-64YCH-CR"],"z":["10801"]}}},
 {"s":"ANDANTE ALLEGRO FOUNDATION","n":[["ANDANTE ALLEGRO FOUNDATION",1]],"x":{"irs":{"r":1,"i":["884011609"],"z":["10012"]}}},
 {"s":"ANDATE CONSTRUCTION","n":[["Andate Construction Corporation",1]],"x":{"dol":{"r":1,"i":["25-6HXS1-CR"],"z":["11780"]}}},
-{"s":"ANDE","n":[["ANDE Corporation",2],["ANDE CORPORATION",1]],"x":{"ocp":{"r":1,"a":151600,"l":"2024-02-28","i":["20240222106"]},"ppt":{"r":1,"a":271600,"l":"2024-02-21","i":["CT1-816-20248805478"]},"dbe":{"r":1,"i":["ANDE CORPORATION"]}}},
+{"s":"ANDE","n":[["ANDE Corporation",4],["ANDE CORPORATION",1]],"x":{"ocp":{"r":1,"a":151600,"l":"2024-02-28","i":["20240222106"]},"cbr":{"r":1,"a":149830,"l":"2026-11-27","i":["CT181620278803062"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":271600,"l":"2024-02-21","i":["CT1-816-20248805478"]},"cbv":{"r":1,"l":"2026-11-27","i":["CT181620278803062"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["ANDE CORPORATION"]}}},
 {"s":"ANDE SOCIETY FOR HISTORY CULTURE","n":[["ANDE SOCIETY FOR HISTORY & CULTURE",1]],"x":{"irs":{"r":1,"i":["222137873"],"z":["13731"]}}},
 {"s":"ANDEAN CLOUDFOREST FOUNDATION","n":[["ANDEAN CLOUDFOREST FOUNDATION",1]],"x":{"irs":{"r":1,"i":["933180339"],"z":["10024"]}}},
 {"s":"ANDERMAN FOUNDATION","n":[["ANDERMAN FOUNDATION",1]],"x":{"irs":{"r":1,"i":["112547291"],"z":["11021"]}}},
@@ -1546,7 +1546,5 @@
 {"s":"ANGELAKIS CONST","n":[["Angelakis Const. Corp.",2]],"x":{"ocp":{"r":2,"a":7491000,"l":"2007-02-06","i":["20070130018","20060619010"]}}},
 {"s":"ANGELAKIS CONSTRUCTION","n":[["Angelakis Construction Corp.",1]],"x":{"ocp":{"r":1,"a":1240000,"l":"2007-11-07","i":["20071031026"]}}},
 {"s":"ANGELAS FELINES","n":[["ANGELAS FELINES",1]],"x":{"irs":{"r":1,"i":["943465240"],"z":["11377"]}}},
-{"s":"ANGELAS HOUSE FOUNDATION","n":[["ANGELAS HOUSE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["273470531"],"z":["11949"]}}},
-{"s":"ANGELEYES ANIMAL RESCUE WILDLIFE REHABILITATION","n":[["ANGELEYES ANIMAL RESCUE & WILDLIFE REHABILITATION",1]],"x":{"irs":{"r":1,"i":["900999299"],"z":["13864"]}}},
-{"s":"ANGELIC KREATIONS","n":[["Angelic Kreations Inc.",1]],"x":{"sbs":{"r":1,"i":["308384"],"z":["10001"],"p":["MBE","WBE"]}}}
+{"s":"ANGELAS HOUSE FOUNDATION","n":[["ANGELAS HOUSE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["273470531"],"z":["11949"]}}}
 ]}
