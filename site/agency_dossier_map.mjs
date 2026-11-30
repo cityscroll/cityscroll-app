@@ -565,8 +565,10 @@ const DOSSIER_JUMP_SCRIPT = `<script>
     if (jump(id)) return;
     const host = document.getElementById("main");
     if (!host) return;
+    // determinism-lint: allow clock the eight-second bound is how long the page waits for a deferred section to appear; it is not a published date.
     const started = Date.now();
     const observer = new MutationObserver(() => {
+      // determinism-lint: allow clock same browser-side wait bound as the start instant above; it disconnects the observer and does not render a date.
       if (jump(id) || Date.now() - started > 8000) observer.disconnect();
     });
     observer.observe(host, { childList: true, subtree: true });
