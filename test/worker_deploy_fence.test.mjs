@@ -506,25 +506,21 @@ test("unacknowledged first-use bootstrap with no visible ref stays unknown witho
   assert.equal(server.putCalls, 0);
 });
 
-test("real fetch aborts a stalled body and the child exits within the bound", async () => {
+test("real fetch aborts a stalled body and the child exits", async () => {
+  // The live fence uses one deadline for headers and the body. Node runs an
+  // overdue timer before it polls sockets, so a short wall-clock budget can
+  // fail the request before this fixture's stalled body is readable. That race
+  // is not the contract. The budget below is only the value the production
+  // error reports. The child holds those timers, then runs the production body
+  // timeout once a real response has started and left its body open.
+  const requestTimeoutMs = 80;
+  const childHangCeilingMs = 10_000;
   const childRoot = mkdtempSync(join(tmpdir(), "worker-fence-real-fetch-child-"));
-  let bodyClosed = false;
-  let resolveBodyClosed;
-  const bodyClosedPromise = new Promise((resolve) => { resolveBodyClosed = resolve; });
+  let bodyAborted = false;
   const server = createServer((request, response) => {
     const url = request.url || "";
-    if (url.startsWith("/repos/cityscroll/cityscroll-app/git/matching-refs/heads/deploy-fence")) {
-      response.writeHead(200, { "content-type": "application/json" });
-      response.end(JSON.stringify([{ ref: "refs/heads/deploy-fence", object: { sha: REF_SHA } }]));
-      return;
-    }
     if (url.startsWith("/repos/cityscroll/cityscroll-app/contents/.github/worker-deploy-fence.json")) {
-      const markClosed = () => {
-        bodyClosed = true;
-        resolveBodyClosed();
-      };
-      request.once("aborted", markClosed);
-      response.once("close", markClosed);
+      request.once("aborted", () => { bodyAborted = true; });
       response.writeHead(200, { "content-type": "application/json" });
       response.write('{"type":"file","encoding":"base64","sha":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","content":"');
       return;
@@ -539,55 +535,86 @@ test("real fetch aborts a stalled body and the child exits within the bound", as
   assert.ok(port, "local fixture must expose a TCP port");
   const childPath = join(childRoot, "real-fetch-child.mjs");
   writeFileSync(childPath, `
-    import { readLiveFenceState } from ${JSON.stringify(HELPER)};
+    const REQUEST_TIMEOUT_MS = ${requestTimeoutMs};
+    const realSetTimeout = globalThis.setTimeout;
+    const realClearTimeout = globalThis.clearTimeout;
+    const frozenNow = Date.now();
+    Date.now = () => frozenNow;
+    let stalledBodyReadable = false;
+    globalThis.setTimeout = (fn, ms, ...args) => {
+      if (ms !== REQUEST_TIMEOUT_MS) return realSetTimeout(fn, ms, ...args);
+      let cleared = false;
+      const handle = { clear() { cleared = true; } };
+      if (stalledBodyReadable) queueMicrotask(() => { if (!cleared) fn(...args); });
+      return handle;
+    };
+    globalThis.clearTimeout = (handle) => {
+      if (handle && typeof handle.clear === "function") {
+        handle.clear();
+        return;
+      }
+      return realClearTimeout(handle);
+    };
+    const { readLiveFenceState } = await import(${JSON.stringify(HELPER)});
     try {
       await readLiveFenceState({
         token: "fake-local-credential",
         repository: "cityscroll/cityscroll-app",
         apiBase: "http://127.0.0.1:${port}",
-        requestTimeoutMs: 80,
+        requestTimeoutMs: REQUEST_TIMEOUT_MS,
+        fetchImpl: async (url, options) => {
+          if (String(url).includes("/git/matching-refs/")) {
+            return new Response(JSON.stringify([{ ref: "refs/heads/deploy-fence", object: { sha: ${JSON.stringify(REF_SHA)} } }]), {
+              status: 200,
+              headers: { "content-type": "application/json" },
+            });
+          }
+          const response = await fetch(url, options);
+          stalledBodyReadable = true;
+          return response;
+        },
       });
       process.exitCode = 2;
     } catch (error) {
-      if (!/response body timed out/.test(String(error?.message))) {
-        console.error(error);
+      const message = String(error?.message ?? "");
+      if (!/response body timed out/.test(message) || /live fence request failed/.test(message)) {
+        console.error(message);
         process.exitCode = 3;
+      } else {
+        console.log(message);
       }
     }
   `);
   const child = spawn(process.execPath, [childPath], {
     env: { ...process.env },
-    stdio: ["ignore", "ignore", "pipe"],
+    stdio: ["ignore", "pipe", "pipe"],
   });
+  let stdout = "";
   let stderr = "";
+  child.stdout.on("data", (chunk) => { stdout += chunk.toString(); });
   child.stderr.on("data", (chunk) => { stderr += chunk.toString(); });
-  const startedAt = Date.now();
   const childResult = await new Promise((resolve) => {
     const timeout = setTimeout(() => {
       child.kill("SIGKILL");
       resolve({ code: null, signal: "SIGKILL", timedOut: true });
-    }, 1_000);
+    }, childHangCeilingMs);
     child.once("exit", (code, signal) => {
       clearTimeout(timeout);
       resolve({ code, signal, timedOut: false });
     });
   });
   try {
-    assert.equal(childResult.timedOut, false, `real-fetch child exceeded bound: ${stderr}`);
-    assert.equal(childResult.code, 0, stderr);
-    assert.ok(Date.now() - startedAt < 1_000, "real-fetch child must exit within the bound");
-    // The server close is an I/O event. A timer can run in the timer phase
-    // before that event is polled, so a close that already happened looks
-    // open. Drain I/O first, and still require the close inside 200ms.
-    const observeDeadline = Date.now() + 200;
-    if (!bodyClosed) {
-      do {
-        await new Promise((resolve) => setImmediate(resolve));
-      } while (!bodyClosed && Date.now() < observeDeadline);
+    assert.equal(childResult.timedOut, false, `stalled-body child did not exit: ${stderr || stdout}`);
+    assert.equal(childResult.code, 0, stderr || stdout);
+    assert.match(stdout, /GitHub API response body timed out after 80ms/);
+    assert.doesNotMatch(`${stdout}\n${stderr}`, /live fence request failed/);
+    const observeDeadline = Date.now() + childHangCeilingMs;
+    while (!bodyAborted && Date.now() < observeDeadline) {
+      await new Promise((resolve) => setImmediate(resolve));
     }
-    assert.equal(bodyClosed, true, "the stalled HTTP response body must be closed by abort/cancel");
+    assert.equal(bodyAborted, true, "the stalled HTTP response body must be aborted");
   } finally {
-    if (child.exitCode === null) child.kill("SIGKILL");
+    if (child.exitCode === null && child.signalCode === null) child.kill("SIGKILL");
     if (typeof server.closeAllConnections === "function") server.closeAllConnections();
     await new Promise((resolve) => server.close(resolve));
     rmSync(childRoot, { recursive: true, force: true });
