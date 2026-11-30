@@ -22,7 +22,7 @@ test("the promoted homepage gives each visitor intent one route and stays synced
   assert.match(html, /The Demo uses sample data/);
   assert.match(html, />Research</);
   assert.match(html, /intent=inquiry&amp;topic=civil-service-exams#fbmessage/);
-  assert.match(html, /district manager routes a resident request/);
+  assert.match(html, /district managers route residents’ requests/);
   assert.match(html, /intent=inquiry&amp;topic=community-boards#fbmessage/);
   assert.match(html, /wider than the City Record alone/);
   assert.match(html, /href="\/guide\/reference\/sources-and-coverage\/"/);
