@@ -13,6 +13,8 @@ routes = [
   { pattern = "api.cityscroll.org", custom_domain = true },
   { pattern = "api.crol-list.org", custom_domain = true },
   { pattern = "cityscroll.org", zone_name = "cityscroll.org" },
+  { pattern = "cityscroll.org/start", zone_name = "cityscroll.org" },
+  { pattern = "cityscroll.org/start/", zone_name = "cityscroll.org" },
   { pattern = "cityscroll.org/near-you*", zone_name = "cityscroll.org" },
   { pattern = "cityscroll.org/following*", zone_name = "cityscroll.org" },
   { pattern = "cityscroll.org/prefs*", zone_name = "cityscroll.org" },

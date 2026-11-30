@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import worker from "../src/worker.mjs";
 import {
@@ -79,6 +80,11 @@ test("Worker serves the promoted homepage at / without a cookie and redirects /s
     assert.equal(redirect.status, 301);
     assert.equal(redirect.headers.get("location"), "/");
   }
+
+  const wranglerToml = readFileSync(new URL("../wrangler.toml", import.meta.url), "utf8");
+  assert.match(wranglerToml, /pattern = "cityscroll\.org\/start"/);
+  assert.match(wranglerToml, /pattern = "cityscroll\.org\/start\/"/);
+  assert.doesNotMatch(wranglerToml, /pattern = "cityscroll\.org\/start\*"/);
 
   const priorRewriter = globalThis.HTMLRewriter;
   globalThis.HTMLRewriter = HeadRewriter;
