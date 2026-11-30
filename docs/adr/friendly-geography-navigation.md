@@ -132,8 +132,8 @@ the production slice builder with retained data; `CROL_BASE` selects a deployed
 origin. The production canary makes no assumption that a named upstream record
 or a fixed record count remains present.
 
-`test/functional/60_near_you_visible_map.py` is the production homepage canary
-for the first viewport. At desktop and phone widths it requires a visible map,
+`test/functional/60_near_you_visible_map.py` is the production Near You map canary
+for the first viewport at `/near-you/`. At desktop and phone widths it requires a visible map,
 a visibly rendered fitted boundary for a Chelsea search, retained Map/Records
 and record-filter state, and a selected map that survives unavailable records.
 Its below-viewport and hidden-layer controls prove those visibility assertions

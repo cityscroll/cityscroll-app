@@ -78,6 +78,14 @@ test("post-deploy smoke renders real civil-service exam rows on the deploy targe
   assert.doesNotMatch(smoke, /CROL_BASE:\s*https:\/\/cityscroll\.pages\.dev\//);
 });
 
+test("visible-map production smoke opens /near-you/ rather than the promoted homepage", () => {
+  const source = read("test/functional/60_near_you_visible_map.py");
+  assert.match(source, /NEAR_YOU_MAP_PATH = "\/near-you\/"/);
+  assert.equal(source.match(/page\.goto\(near_you_map_url\(base\)\)/g)?.length, 2);
+  assert.doesNotMatch(source, /page\.goto\(base\.rstrip\('\/'\) \+ '\/'\)/);
+  assert.match(source, /history\.replaceState\(\{\}, '', '\/near-you\/\?surface=records/);
+});
+
 test("deploy uses the shared verified build action", () => {
   const workflow = read(".github/workflows/deploy-cloudflare-pages.yml");
   const action = read(".github/actions/build-site/action.yml");
