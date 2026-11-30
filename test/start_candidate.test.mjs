@@ -35,6 +35,8 @@ test("site navigation stays on unconditionally without a preview cookie, switch,
   assert.match(preview, /\["\/", "Homepage"\]/);
   assert.match(preview, /CityScroll Data Hub/);
   assert.match(preview, /intent=general#fbmessage/);
+  assert.match(preview, /a\.skip/);
+  assert.match(preview, /skip\.after\(nav\)/);
   assert.doesNotMatch(preview, /\["\/start\/"|cityscroll_start_preview|Exit preview|start-toggle|start-feedback|location\.assign\("\/"\)/);
 });
 

@@ -37,7 +37,11 @@ function renderNavigation() {
     }
     nav.append(link);
   }
-  document.body.prepend(nav);
+  const skip = document.body.firstElementChild?.matches("a.skip, a.skip-link")
+    ? document.body.firstElementChild
+    : null;
+  if (skip) skip.after(nav);
+  else document.body.prepend(nav);
 }
 
 renderNavigation();
