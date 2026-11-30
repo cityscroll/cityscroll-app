@@ -1,7 +1,14 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import worker from "../src/worker.mjs";
-import { startPreviewRequest, startPreviewResponse, usesStartPreview } from "../../site/start/response.mjs";
+import {
+  START_HOMEPAGE_HTML,
+  handleStartHomepage,
+  startPreviewRequest,
+  startPreviewResponse,
+  startRedirectResponse,
+  usesStartPreview,
+} from "../../site/start/response.mjs";
 import pagesEdge from "../../site/_worker.js";
 
 const ctx = { waitUntil() {}, passThroughOnException() {} };
@@ -24,48 +31,77 @@ class HeadRewriter {
   }
 }
 
-test("preview expects the enabled cookie and refreshes document validators", () => {
+test("request/response helpers strip validators on rewrite and preserve public cache headers", async () => {
   const request = new Request("https://cityscroll.org/browse/?q=Astoria", {
     headers: { Cookie: "unrelated=abc; cityscroll_start_preview=1", "If-None-Match": "older" },
   });
   assert.equal(usesStartPreview(request), true);
   assert.equal(usesStartPreview(new Request(request.url, { headers: { Cookie: "cityscroll_start_preview=0" } })), false);
-  assert.equal(usesStartPreview(new Request(request.url, { headers: { Cookie: "cityscroll_start_preview=10" } })), false);
-  const preview = startPreviewRequest(request);
-  assert.equal(preview.url, request.url);
-  assert.equal(preview.headers.get("if-none-match"), null);
+  const refreshed = startPreviewRequest(request);
+  assert.equal(refreshed.url, request.url);
+  assert.equal(refreshed.headers.get("if-none-match"), null);
   assert.equal(request.headers.get("if-none-match"), "older");
-});
 
-test("only successful HTML gets the shared preview assets and a private cache policy", async () => {
   const source = new Response("<html><head></head><body>Records</body></html>", {
-    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public", ETag: "public-page" },
+    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=60", ETag: "public-page" },
   });
-  const preview = startPreviewResponse(source, HeadRewriter);
-  assert.equal(preview.headers.get("cache-control"), "private, no-store");
-  assert.equal(preview.headers.get("etag"), null);
-  const html = await preview.text();
+  const rewritten = startPreviewResponse(source, HeadRewriter);
+  assert.equal(rewritten.headers.get("cache-control"), "public, max-age=60");
+  assert.equal(rewritten.headers.get("etag"), null);
+  const html = await rewritten.text();
   assert.match(html, /<script type="module" src="\/start\/preview\.mjs"><\/script>/);
   assert.match(html, /<body>Records<\/body>/);
   const json = Response.json({ items: [] });
   const missing = new Response("missing", { status: 404, headers: { "Content-Type": "text/html" } });
   assert.equal(startPreviewResponse(json, HeadRewriter), json);
   assert.equal(startPreviewResponse(missing, HeadRewriter), missing);
+
+  const head = handleStartHomepage(new Request("https://cityscroll.org/", { method: "HEAD" }));
+  assert.equal(head.status, 200);
+  assert.equal(await head.text(), "");
+  const redir = startRedirectResponse("?utm=1");
+  assert.equal(redir.status, 301);
+  assert.equal(redir.headers.get("location"), "/?utm=1");
 });
 
-test("Worker preview handling is bounded to dynamic documents and the root redirect", async () => {
-  const cookie = { Cookie: "cityscroll_start_preview=1", Accept: "text/html" };
-  const redirect = await worker.fetch(new Request("https://cityscroll.org/", { headers: cookie }), {}, ctx);
-  assert.equal(redirect.status, 302);
-  assert.equal(redirect.headers.get("location"), "/start/");
+test("Worker serves the promoted homepage at / without a cookie and redirects /start/ to /", async () => {
+  const root = await worker.fetch(new Request("https://cityscroll.org/", { headers: { Accept: "text/html" } }), {}, ctx);
+  assert.equal(root.status, 200);
+  assert.match(root.headers.get("content-type"), /text\/html/);
+  assert.equal(await root.text(), START_HOMEPAGE_HTML);
+
+  const wwwRoot = await worker.fetch(new Request("https://www.cityscroll.org/"), {}, ctx);
+  assert.equal(wwwRoot.status, 200);
+  assert.match(await wwwRoot.text(), /Follow what New York City is doing/);
+
+  for (const legacy of ["https://cityscroll.org/start", "https://cityscroll.org/start/"]) {
+    const redirect = await worker.fetch(new Request(legacy), {}, ctx);
+    assert.equal(redirect.status, 301);
+    assert.equal(redirect.headers.get("location"), "/");
+  }
 
   const priorRewriter = globalThis.HTMLRewriter;
   globalThis.HTMLRewriter = HeadRewriter;
   try {
-    const following = await worker.fetch(new Request("https://cityscroll.org/following", { headers: cookie }), {}, ctx);
+    const following = await worker.fetch(new Request("https://cityscroll.org/following", {
+      headers: { Accept: "text/html" },
+    }), {}, ctx);
     assert.equal(following.status, 200);
-    assert.equal(following.headers.get("cache-control"), "private, no-store");
     assert.match(await following.text(), /src="\/start\/preview\.mjs"/);
+
+    const nearYou = await worker.fetch(new Request("https://cityscroll.org/near-you/", {
+      headers: { Accept: "text/html" },
+    }), {}, ctx);
+    assert.equal(nearYou.status, 200);
+    const nearYouHtml = await nearYou.text();
+    assert.match(nearYouHtml, /data-near-you-root/);
+    assert.match(nearYouHtml, /src="\/start\/preview\.mjs"/);
+
+    const legacyNearYouQuery = await worker.fetch(new Request("https://cityscroll.org/?geo=nta2020:BK42&lens=meetings", {
+      headers: { Accept: "text/html" },
+    }), {}, ctx);
+    assert.equal(legacyNearYouQuery.status, 200);
+    assert.match(await legacyNearYouQuery.text(), /data-near-you-root/);
   } finally {
     globalThis.HTMLRewriter = priorRewriter;
   }
@@ -80,7 +116,7 @@ test("Worker preview handling is bounded to dynamic documents and the root redir
   };
   try {
     const browse = await worker.fetch(new Request("https://cityscroll.org/browse/?q=parks", {
-      headers: { ...cookie, "If-None-Match": "browse-public" },
+      headers: { Accept: "text/html", "If-None-Match": "browse-public" },
     }), {}, ctx);
     const upstream = new URL(forwarded.url);
     assert.equal(upstream.pathname + upstream.search, "/browse/?q=parks");
@@ -93,7 +129,7 @@ test("Worker preview handling is bounded to dynamic documents and the root redir
   }
 });
 
-test("the Pages edge preserves the canonical Browse page and adds navigation only on opt-in", async t => {
+test("the Pages edge adds persistent navigation on Browse without a cookie and redirects /start/ to /", async t => {
   const priorRewriter = globalThis.HTMLRewriter;
   globalThis.HTMLRewriter = HeadRewriter;
   t.after(() => { globalThis.HTMLRewriter = priorRewriter; });
@@ -106,16 +142,16 @@ test("the Pages edge preserves the canonical Browse page and adds navigation onl
       headers: { "Content-Type": "text/html", "Cache-Control": "public, max-age=0", ETag: "public" },
     });
   } } };
-  const url = "https://cityscroll.org/browse/";
-  const regular = await pagesEdge.fetch(new Request(url, { headers: { "If-None-Match": "public" } }), env);
-  const preview = await pagesEdge.fetch(new Request(url, {
-    headers: { Cookie: "cityscroll_start_preview=1", "If-None-Match": "public" },
+  const startRedirect = await pagesEdge.fetch(new Request("https://cityscroll.org/start/"), env);
+  assert.equal(startRedirect.status, 301);
+  assert.equal(startRedirect.headers.get("location"), "/");
+
+  const browse = await pagesEdge.fetch(new Request("https://cityscroll.org/browse/", {
+    headers: { "If-None-Match": "public" },
   }), env);
-  assert.equal(requests[0].headers.get("if-none-match"), "public");
-  assert.equal(requests[1].headers.get("if-none-match"), null);
-  assert.equal(await regular.text(), document);
-  assert.equal(preview.headers.get("cache-control"), "private, no-store");
-  const html = await preview.text();
+  assert.equal(requests[0].headers.get("if-none-match"), null);
+  assert.equal(browse.headers.get("cache-control"), "public, max-age=0");
+  const html = await browse.text();
   assert.match(html, /src="\/start\/preview\.mjs"/);
   assert.match(html, /Browse civic records/);
 });
