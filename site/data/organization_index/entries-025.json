@@ -1,4 +1,8 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":25,"first_ordinal":41900,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d8e51aac91dba589","shard":25,"first_ordinal":41896,"entries":[
+{"s":"DESIGN FARM","n":[["DESIGN FARM INC",1]],"x":{"irs":{"r":1,"i":["352832621"],"z":["12440"]}}},
+{"s":"DESIGN FC","n":[["DESIGN FC INC",1]],"x":{"irs":{"r":1,"i":["873617461"],"z":["11216"]}}},
+{"s":"DESIGN FOR AMERICA","n":[["DESIGN FOR AMERICA INC",1]],"x":{"irs":{"r":1,"i":["874502997"],"z":["10279"]}}},
+{"s":"DESIGN FUTURES FORUM","n":[["DESIGN FUTURES FORUM INC",1]],"x":{"irs":{"r":1,"i":["884046815"],"z":["12207"]}}},
 {"s":"DESIGN IDEAS GROUP ARCHITECTURE AND PLANNING","n":[["DESIGN IDEAS GROUP ARCHITECTURE AND PLANNING LLC",2]],"x":{"cbr":{"r":1,"a":685162.52,"l":"2026-07-14","i":["CT104320261417628"],"m":["Black American"]},"cbv":{"r":1,"l":"2026-07-14","i":["CT104320261417628"],"m":["Black American"]}}},
 {"s":"DESIGN IDEAS GROUP ARCHITECTURE PLANNING","n":[["Design Ideas Group Architecture & Planning, LLC",1]],"x":{"sbs":{"r":1,"i":["11922"],"z":["08901"],"p":["MBE"]}}},
 {"s":"DESIGN INCUBATION","n":[["DESIGN INCUBATION INC",1]],"x":{"irs":{"r":1,"i":["933022586"],"z":["10027"]}}},
@@ -1683,9 +1687,5 @@
 {"s":"DOSCH-KING","n":[["DOSCH-KING COMPANY INC",3],["Dosch-King Company, Inc.",2]],"x":{"ocp":{"r":4,"a":2462516.18,"l":"2022-02-02","i":["20220126101","20190726011","20180212009","20130208012"]},"ppt":{"r":1,"a":1355750,"l":"2022-01-24","i":["MA1-857-20228804507"]}}},
 {"s":"DOSE ENGINEERING","n":[["Dose Engineering PLLC",1],["Dose Engineering Pllc",1]],"x":{"ocp":{"r":1,"a":2000000,"l":"2017-12-01","i":["20171122023"]},"sbs":{"r":1,"i":["2415"],"z":["10018"],"p":["MBE"]}}},
 {"s":"DOSHI ENGINEERING","n":[["Doshi Engineering PLLC",1]],"x":{"sbs":{"r":1,"i":["12004"],"z":["11577"],"p":["MBE"]}}},
-{"s":"DOSHI FAMILY FOUNDATION","n":[["DOSHI FAMILY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["113088579"],"z":["11801"]}}},
-{"s":"DOSHI SMILES","n":[["DOSHI SMILES LTD",1]],"x":{"irs":{"r":1,"i":["332884245"],"z":["11801"]}}},
-{"s":"DOSHNER FOUNDATION","n":[["DOSHNER FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["833920291"],"z":["11749"]}}},
-{"s":"DOSKI CONCRETE COATINGS","n":[["Doski Concrete Coatings, LLC",1]],"x":{"dol":{"r":1,"i":["25-6HDLI-CR"],"z":["13760"]}}},
-{"s":"DOSNY","n":[["DOSNY INC",1]],"x":{"irs":{"r":1,"i":["133242776"],"z":["10025"]}}}
+{"s":"DOSHI FAMILY FOUNDATION","n":[["DOSHI FAMILY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["113088579"],"z":["11801"]}}}
 ]}

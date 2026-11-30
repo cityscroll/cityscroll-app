@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":71,"first_ordinal":119748,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d8e51aac91dba589","shard":71,"first_ordinal":119748,"entries":[
 {"s":"REAL ESTATE CHARM SCHOOL L L C","n":[["Real Estate Charm School L.L.C.",1]],"x":{"sbs":{"r":1,"i":["103660"],"z":["10005"],"p":["MBE","WBE"]}}},
 {"s":"REAL ESTATE DIRECTORS ROUNDTABLE INSTITUTE","n":[["REAL ESTATE DIRECTORS ROUNDTABLE INSTITUTE",1]],"x":{"irs":{"r":1,"i":["880617716"],"z":["11716"]}}},
 {"s":"REAL ESTATE EXECUTIVE COUNCIL","n":[["REAL ESTATE EXECUTIVE COUNCIL INC",1]],"x":{"irs":{"r":1,"i":["830351380"],"z":["10017"]}}},

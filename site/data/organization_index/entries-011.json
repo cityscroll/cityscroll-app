@@ -1,4 +1,7 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":11,"first_ordinal":18311,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d8e51aac91dba589","shard":11,"first_ordinal":18308,"entries":[
+{"s":"BLACK INTELLIGENT LADIES ALLIANCE","n":[["BLACK INTELLIGENT LADIES ALLIANCE INC",1]],"x":{"irs":{"r":1,"i":["331922235"],"z":["14215"]}}},
+{"s":"BLACK INTIMACY CONSENT COLLECTIVE","n":[["BLACK INTIMACY CONSENT COLLECTIVE",1]],"x":{"irs":{"r":1,"i":["933995463"],"z":["10039"]}}},
+{"s":"BLACK JADE FOUNDATION","n":[["BLACK JADE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["873124688"],"z":["10023"]}}},
 {"s":"BLACK JOE HODGE OUTDOORS CLUB","n":[["BLACK JOE HODGE OUTDOORS CLUB INC",1]],"x":{"irs":{"r":1,"i":["922343106"],"z":["14226"]}}},
 {"s":"BLACK KETTLE SPORTSMEN","n":[["BLACK KETTLE SPORTSMEN INC",1]],"x":{"irs":{"r":1,"i":["232464555"],"z":["13865"]}}},
 {"s":"BLACK LAKE ASSOCIATION","n":[["BLACK LAKE ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["161246384"],"z":["13646"]}}},
@@ -1700,7 +1703,5 @@
 {"s":"BRAVE NEW WORLD REPERTORY THEATRE","n":[["BRAVE NEW WORLD REPERTORY THEATRE",1]],"x":{"irs":{"r":1,"i":["200152101"],"z":["11218"]}}},
 {"s":"BRAVE PROJECT","n":[["BRAVE PROJECT INC",1]],"x":{"irs":{"r":1,"i":["821757955"],"z":["11743"]}}},
 {"s":"BRAVE WILL FOUNDATION","n":[["BRAVE WILL FOUNDATION",1]],"x":{"irs":{"r":1,"i":["264495032"],"z":["12019"]}}},
-{"s":"BRAVE WORLD MEDIA","n":[["Brave World Media, LLC",1]],"x":{"sbs":{"r":1,"i":["331171"],"z":["14873"],"p":["MBE","WBE"]}}},
-{"s":"BRAVEHEART ANIMAL SANCTUARY","n":[["BRAVEHEART ANIMAL SANCTUARY INC",1]],"x":{"irs":{"r":1,"i":["851155505"],"z":["11933"]}}},
-{"s":"BRAVEHEARTS MOVE NEW YORK","n":[["BRAVEHEARTS MOVE NEW YORK",1]],"x":{"irs":{"r":1,"i":["813593742"],"z":["12553"]}}}
+{"s":"BRAVE WORLD MEDIA","n":[["Brave World Media, LLC",1]],"x":{"sbs":{"r":1,"i":["331171"],"z":["14873"],"p":["MBE","WBE"]}}}
 ]}

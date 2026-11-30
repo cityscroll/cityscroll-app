@@ -1,4 +1,9 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":31,"first_ordinal":52008,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d8e51aac91dba589","shard":31,"first_ordinal":52003,"entries":[
+{"s":"FILLMORE FORWARD","n":[["FILLMORE FORWARD",1]],"x":{"irs":{"r":1,"i":["811321280"],"z":["14212"]}}},
+{"s":"FILLMORE POWERHOUSE YOUTH CENTER","n":[["FILLMORE POWERHOUSE YOUTH CENTER INC",1]],"x":{"irs":{"r":1,"i":["472264715"],"z":["14735"]}}},
+{"s":"FILLMORE WESLEYAN CHURCH","n":[["FILLMORE WESLEYAN CHURCH",1]],"x":{"irs":{"r":1,"i":["222512763"],"z":["14735"]}}},
+{"s":"FILLMORE YOUTH SOCCER","n":[["FILLMORE YOUTH SOCCER",1]],"x":{"irs":{"r":1,"i":["831554168"],"z":["14717"]}}},
+{"s":"FILM AND ENTERTAINMENT SOCCER TOURNAMENT","n":[["FILM AND ENTERTAINMENT SOCCER TOURNAMENT INC",1]],"x":{"irs":{"r":1,"i":["473241222"],"z":["10024"]}}},
 {"s":"FILM AT LINCOLN CENTER","n":[["FILM AT LINCOLN CENTER INC",1]],"x":{"irs":{"r":1,"i":["237042553"],"z":["10023"]}}},
 {"s":"FILM FLEADH FOUNDATION","n":[["FILM FLEADH FOUNDATION",1]],"x":{"irs":{"r":1,"i":["134051235"],"z":["11234"]}}},
 {"s":"FILM FORUM","n":[["FILM FORUM INC",1]],"x":{"irs":{"r":1,"i":["510175953"],"z":["10014"]}}},
@@ -1695,9 +1700,5 @@
 {"s":"FOREST CITY PEIRREPONT ASSOCIATES","n":[["FOREST CITY PEIRREPONT ASSOCIATES",1]],"x":{"dbe":{"r":1,"i":["FOREST CITY PEIRREPONT ASSOCIATES"]}}},
 {"s":"FOREST CITY TECH PLACE ASSOCIATES II","n":[["FOREST CITY TECH PLACE ASSOCIATES II LLC",1]],"x":{"dbe":{"r":1,"i":["FOREST CITY TECH PLACE ASSOCIATES II LLC"]}}},
 {"s":"FOREST DEFENSE","n":[["FOREST DEFENSE INC",1]],"x":{"irs":{"r":1,"i":["423329295"],"z":["12583"]}}},
-{"s":"FOREST ELECTRIC","n":[["FOREST ELECTRIC CORP.",1],["Forest Electric Corp.",1]],"x":{"dol":{"r":1,"i":["26-64BC1-CR"],"z":["10018"]},"sca":{"r":1,"i":["FOREST ELECTRIC CORP."],"z":["10018"]}}},
-{"s":"FOREST FOUNDERS","n":[["FOREST FOUNDERS INC",1]],"x":{"irs":{"r":1,"i":["824064514"],"z":["10004"]}}},
-{"s":"FOREST GOLF","n":[["FOREST GOLF CORP",1]],"x":{"dbe":{"r":1,"i":["FOREST GOLF CORP"]}}},
-{"s":"FOREST HILL CEMETERY PRESERVATION FOUNDATION","n":[["FOREST HILL CEMETERY PRESERVATION FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["934236244"],"z":["13501"]}}},
-{"s":"FOREST HILLS ASIAN ASSOCIATION","n":[["FOREST HILLS ASIAN ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["473952614"],"z":["11375"]}}}
+{"s":"FOREST ELECTRIC","n":[["FOREST ELECTRIC CORP.",1],["Forest Electric Corp.",1]],"x":{"dol":{"r":1,"i":["26-64BC1-CR"],"z":["10018"]},"sca":{"r":1,"i":["FOREST ELECTRIC CORP."],"z":["10018"]}}}
 ]}

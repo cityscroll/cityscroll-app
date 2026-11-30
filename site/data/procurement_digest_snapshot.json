@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.procurement_digest_snapshot.v1",
-  "generated_at": "2026-11-29T02:23:37.471Z",
-  "row_count": 8081,
+  "generated_at": "2026-11-30T19:48:55.062Z",
+  "row_count": 8097,
   "rows": [
     {
       "procurement_id": "procurement:contract:8000000863",
@@ -9041,41 +9041,6 @@
           "source_receipt_ref": "materialized:contract:registered:CT104020263051445:ONE PLANET EDUCATIONAL NETWORK (OPEN) LLC:prime-vendor:2025-12-08",
           "publisher_state": "registered",
           "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT104020263051445"
-        }
-      ],
-      "type_of_notice_description": null
-    },
-    {
-      "procurement_id": "procurement:contract:CT104020263051489",
-      "digest_id": "procurement:contract:CT104020263051489",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020263051489",
-      "short_title": "3 BIDS-SERVICES-20251001",
-      "agency_name": "Department of Education",
-      "vendor_name": "BANFIELD SERVICES",
-      "contract_amount": 25000,
-      "start_date": "2025-11-29",
-      "pin": null,
-      "contract_id": "CT104020263051489",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "process_states": [
-        "registered"
-      ],
-      "process_events": [
-        {
-          "event_id": "procurement:contract:CT104020263051489:checkbook_contracts:contract:registered:CT104020263051489:BANFIELD SERVICES:prime-vendor:2025-11-29:registered",
-          "state": "registered",
-          "effective_at": "2025-11-29",
-          "source_system": "checkbook_contracts",
-          "source_observation_ref": "checkbook_contracts:contract:registered:CT104020263051489:BANFIELD SERVICES:prime-vendor:2025-11-29",
-          "source_receipt_ref": "materialized:contract:registered:CT104020263051489:BANFIELD SERVICES:prime-vendor:2025-11-29",
-          "publisher_state": "registered",
-          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT104020263051489"
         }
       ],
       "type_of_notice_description": null
@@ -151181,6 +151146,41 @@
       "type_of_notice_description": null
     },
     {
+      "procurement_id": "procurement:contract:CT104020279762496",
+      "digest_id": "procurement:contract:CT104020279762496",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020279762496",
+      "short_title": "UPK-BTF",
+      "agency_name": "Department of Education",
+      "vendor_name": "FRIENDS OF CROWN HEIGHTS EDUCATIONAL CENTERS INC",
+      "contract_amount": 6199884,
+      "start_date": "2026-11-27",
+      "pin": null,
+      "contract_id": "CT104020279762496",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:CT104020279762496:checkbook_contracts:contract:registered:CT104020279762496:FRIENDS OF CROWN HEIGHTS EDUCATIONAL CENTERS INC:prime-vendor:2026-11-27:registered",
+          "state": "registered",
+          "effective_at": "2026-11-27",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:CT104020279762496:FRIENDS OF CROWN HEIGHTS EDUCATIONAL CENTERS INC:prime-vendor:2026-11-27",
+          "source_receipt_ref": "materialized:contract:registered:CT104020279762496:FRIENDS OF CROWN HEIGHTS EDUCATIONAL CENTERS INC:prime-vendor:2026-11-27",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT104020279762496"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
       "procurement_id": "procurement:contract:CT104020279762511",
       "digest_id": "procurement:contract:CT104020279762511",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT104020279762511",
@@ -151211,6 +151211,41 @@
           "source_receipt_ref": "materialized:contract:registered:CT104020279762511:HOLY CHILD JESUS CATHOLIC ACADEMY:prime-vendor:2026-11-25",
           "publisher_state": "registered",
           "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT104020279762511"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
+      "procurement_id": "procurement:contract:CT104020279762526",
+      "digest_id": "procurement:contract:CT104020279762526",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020279762526",
+      "short_title": "UPK-CIN",
+      "agency_name": "Department of Education",
+      "vendor_name": "TINY TUNES DAYCARE EVERGREEN INC",
+      "contract_amount": 1814836,
+      "start_date": "2026-11-27",
+      "pin": null,
+      "contract_id": "CT104020279762526",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:CT104020279762526:checkbook_contracts:contract:registered:CT104020279762526:TINY TUNES DAYCARE EVERGREEN INC:prime-vendor:2026-11-27:registered",
+          "state": "registered",
+          "effective_at": "2026-11-27",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:CT104020279762526:TINY TUNES DAYCARE EVERGREEN INC:prime-vendor:2026-11-27",
+          "source_receipt_ref": "materialized:contract:registered:CT104020279762526:TINY TUNES DAYCARE EVERGREEN INC:prime-vendor:2026-11-27",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT104020279762526"
         }
       ],
       "type_of_notice_description": null
@@ -155201,41 +155236,6 @@
           "source_receipt_ref": "materialized:contract:registered:CT105620261405071:LEEDS PRECISION INSTRUMENTS INC:prime-vendor:2025-11-19",
           "publisher_state": "registered",
           "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT105620261405071"
-        }
-      ],
-      "type_of_notice_description": null
-    },
-    {
-      "procurement_id": "procurement:contract:CT105620261405176",
-      "digest_id": "procurement:contract:CT105620261405176",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT105620261405176",
-      "short_title": "Annual Service Agreement for four (4) Nicolet",
-      "agency_name": "Police Department",
-      "vendor_name": "CEN-MED ENTERPRISES INC",
-      "contract_amount": 49590.53,
-      "start_date": "2025-11-26",
-      "pin": null,
-      "contract_id": "CT105620261405176",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "process_states": [
-        "registered"
-      ],
-      "process_events": [
-        {
-          "event_id": "procurement:contract:CT105620261405176:checkbook_contracts:contract:registered:CT105620261405176:CEN-MED ENTERPRISES INC:prime-vendor:2025-11-26:registered",
-          "state": "registered",
-          "effective_at": "2025-11-26",
-          "source_system": "checkbook_contracts",
-          "source_observation_ref": "checkbook_contracts:contract:registered:CT105620261405176:CEN-MED ENTERPRISES INC:prime-vendor:2025-11-26",
-          "source_receipt_ref": "materialized:contract:registered:CT105620261405176:CEN-MED ENTERPRISES INC:prime-vendor:2025-11-26",
-          "publisher_state": "registered",
-          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT105620261405176"
         }
       ],
       "type_of_notice_description": null
@@ -161401,6 +161401,41 @@
       "type_of_notice_description": null
     },
     {
+      "procurement_id": "procurement:contract:CT105620278802277",
+      "digest_id": "procurement:contract:CT105620278802277",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT105620278802277",
+      "short_title": "HART Vicarious Trauma and Wellness Training",
+      "agency_name": "Police Department",
+      "vendor_name": "The Innocent Justice Foundation",
+      "contract_amount": 70000,
+      "start_date": "2026-11-27",
+      "pin": "05627U0001001",
+      "contract_id": "CT105620278802277",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:CT105620278802277:checkbook_contracts:contract:registered:CT105620278802277:THE INNOCENT JUSTICE FOUNDATION:prime-vendor:2026-11-27:registered",
+          "state": "registered",
+          "effective_at": "2026-11-27",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:CT105620278802277:THE INNOCENT JUSTICE FOUNDATION:prime-vendor:2026-11-27",
+          "source_receipt_ref": "materialized:contract:registered:CT105620278802277:THE INNOCENT JUSTICE FOUNDATION:prime-vendor:2026-11-27",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT105620278802277"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
       "procurement_id": "procurement:contract:CT105620278802606",
       "digest_id": "procurement:contract:CT105620278802606",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT105620278802606",
@@ -161501,6 +161536,41 @@
           "source_receipt_ref": "materialized:contract:registered:CT105620278803154:CNC TECHNOLOGIES LLC:prime-vendor:2026-10-16",
           "publisher_state": "registered",
           "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT105620278803154"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
+      "procurement_id": "procurement:contract:CT105620278803308",
+      "digest_id": "procurement:contract:CT105620278803308",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT105620278803308",
+      "short_title": "BERLA Certification Training",
+      "agency_name": "Police Department",
+      "vendor_name": "Berla Corporation",
+      "contract_amount": 70000,
+      "start_date": "2026-11-23",
+      "pin": "05626U0005001",
+      "contract_id": "CT105620278803308",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:CT105620278803308:checkbook_contracts:contract:registered:CT105620278803308:BERLA CORPORATION:prime-vendor:2026-11-23:registered",
+          "state": "registered",
+          "effective_at": "2026-11-23",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:CT105620278803308:BERLA CORPORATION:prime-vendor:2026-11-23",
+          "source_receipt_ref": "materialized:contract:registered:CT105620278803308:BERLA CORPORATION:prime-vendor:2026-11-23",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT105620278803308"
         }
       ],
       "type_of_notice_description": null
@@ -163192,6 +163262,41 @@
           "source_receipt_ref": "materialized:contract:registered:CT106820271403121:16101 JAMICA AVE LLC:prime-vendor:2026-09-14",
           "publisher_state": "registered",
           "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT106820271403121"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
+      "procurement_id": "procurement:contract:CT106820271406331",
+      "digest_id": "procurement:contract:CT106820271406331",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT106820271406331",
+      "short_title": "Pharmacy Service: 24/7 Prescription Fill and Delivery",
+      "agency_name": "Administration for Children's Services",
+      "vendor_name": "CHEM RX PHARMACY",
+      "contract_amount": 100000,
+      "start_date": "2026-11-27",
+      "pin": "27ACS13995",
+      "contract_id": "CT106820271406331",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:CT106820271406331:checkbook_contracts:contract:registered:CT106820271406331:CHEM RX PHARMACY:prime-vendor:2026-11-27:registered",
+          "state": "registered",
+          "effective_at": "2026-11-27",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:CT106820271406331:CHEM RX PHARMACY:prime-vendor:2026-11-27",
+          "source_receipt_ref": "materialized:contract:registered:CT106820271406331:CHEM RX PHARMACY:prime-vendor:2026-11-27",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT106820271406331"
         }
       ],
       "type_of_notice_description": null
@@ -169037,6 +169142,41 @@
           "source_receipt_ref": "materialized:contract:registered:CT107220278803207:CARAHSOFT TECHNOLOGY CORP:prime-vendor:2026-10-29",
           "publisher_state": "registered",
           "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT107220278803207"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
+      "procurement_id": "procurement:contract:CT107220278803281",
+      "digest_id": "procurement:contract:CT107220278803281",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT107220278803281",
+      "short_title": "EMT Training Course",
+      "agency_name": "Department of Correction",
+      "vendor_name": "JM MERCY INC.",
+      "contract_amount": 91400,
+      "start_date": "2026-11-27",
+      "pin": "07226U0007002",
+      "contract_id": "CT107220278803281",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:CT107220278803281:checkbook_contracts:contract:registered:CT107220278803281:JM MERCY INC.:prime-vendor:2026-11-27:registered",
+          "state": "registered",
+          "effective_at": "2026-11-27",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:CT107220278803281:JM MERCY INC.:prime-vendor:2026-11-27",
+          "source_receipt_ref": "materialized:contract:registered:CT107220278803281:JM MERCY INC.:prime-vendor:2026-11-27",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT107220278803281"
         }
       ],
       "type_of_notice_description": null
@@ -197188,7 +197328,7 @@
       "short_title": "Accredited Course for Residency Program- 2026",
       "agency_name": "Department of Health and Mental Hygiene",
       "vendor_name": "ICAHN SCHOOL OF MEDICINE AT MOUNT SINAI",
-      "contract_amount": 4470,
+      "contract_amount": 4595,
       "start_date": "2026-07-24",
       "pin": null,
       "contract_id": "CT181620271401261",
@@ -202502,6 +202642,111 @@
       "type_of_notice_description": null
     },
     {
+      "procurement_id": "procurement:contract:CT181620271407621",
+      "digest_id": "procurement:contract:CT181620271407621",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620271407621",
+      "short_title": "CONFIRMATORY TO PAY OUTSTANDING INVOICES",
+      "agency_name": "Department of Health and Mental Hygiene",
+      "vendor_name": "MICROBAC LABORATORIES, INC",
+      "contract_amount": 1939.25,
+      "start_date": "2026-11-27",
+      "pin": null,
+      "contract_id": "CT181620271407621",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:CT181620271407621:checkbook_contracts:contract:registered:CT181620271407621:MICROBAC LABORATORIES, INC:prime-vendor:2026-11-27:registered",
+          "state": "registered",
+          "effective_at": "2026-11-27",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:CT181620271407621:MICROBAC LABORATORIES, INC:prime-vendor:2026-11-27",
+          "source_receipt_ref": "materialized:contract:registered:CT181620271407621:MICROBAC LABORATORIES, INC:prime-vendor:2026-11-27",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT181620271407621"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
+      "procurement_id": "procurement:contract:CT181620271407622",
+      "digest_id": "procurement:contract:CT181620271407622",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620271407622",
+      "short_title": "label insight nutritional data",
+      "agency_name": "Department of Health and Mental Hygiene",
+      "vendor_name": "NIELSEN CONSUMER LLC",
+      "contract_amount": 20000,
+      "start_date": "2026-11-27",
+      "pin": null,
+      "contract_id": "CT181620271407622",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:CT181620271407622:checkbook_contracts:contract:registered:CT181620271407622:NIELSEN CONSUMER LLC:prime-vendor:2026-11-27:registered",
+          "state": "registered",
+          "effective_at": "2026-11-27",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:CT181620271407622:NIELSEN CONSUMER LLC:prime-vendor:2026-11-27",
+          "source_receipt_ref": "materialized:contract:registered:CT181620271407622:NIELSEN CONSUMER LLC:prime-vendor:2026-11-27",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT181620271407622"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
+      "procurement_id": "procurement:contract:CT181620271407623",
+      "digest_id": "procurement:contract:CT181620271407623",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620271407623",
+      "short_title": "Consultant Services",
+      "agency_name": "Department of Health and Mental Hygiene",
+      "vendor_name": "ALEX LOVE CONSULTING LLC",
+      "contract_amount": 20000,
+      "start_date": "2026-11-27",
+      "pin": null,
+      "contract_id": "CT181620271407623",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:CT181620271407623:checkbook_contracts:contract:registered:CT181620271407623:ALEX LOVE CONSULTING LLC:prime-vendor:2026-11-27:registered",
+          "state": "registered",
+          "effective_at": "2026-11-27",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:CT181620271407623:ALEX LOVE CONSULTING LLC:prime-vendor:2026-11-27",
+          "source_receipt_ref": "materialized:contract:registered:CT181620271407623:ALEX LOVE CONSULTING LLC:prime-vendor:2026-11-27",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT181620271407623"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
       "procurement_id": "procurement:contract:CT181620278800242",
       "digest_id": "procurement:contract:CT181620278800242",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT181620278800242",
@@ -203582,6 +203827,41 @@
           "source_receipt_ref": "materialized:contract:registered:CT181620278803046:NY CITY WORKS LLC:prime-vendor:2026-09-29",
           "publisher_state": "registered",
           "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT181620278803046"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
+      "procurement_id": "procurement:contract:CT181620278803062",
+      "digest_id": "procurement:contract:CT181620278803062",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620278803062",
+      "short_title": "GOODS & MAINTENANCE ON ANDE 6C INSTRUMENT 26MC029",
+      "agency_name": "Department of Health and Mental Hygiene",
+      "vendor_name": "ANDE Corporation",
+      "contract_amount": 149830,
+      "start_date": "2026-11-27",
+      "pin": "81624S0003001R001",
+      "contract_id": "CT181620278803062",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:CT181620278803062:checkbook_contracts:contract:registered:CT181620278803062:ANDE CORPORATION:prime-vendor:2026-11-27:registered",
+          "state": "registered",
+          "effective_at": "2026-11-27",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:CT181620278803062:ANDE CORPORATION:prime-vendor:2026-11-27",
+          "source_receipt_ref": "materialized:contract:registered:CT181620278803062:ANDE CORPORATION:prime-vendor:2026-11-27",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT181620278803062"
         }
       ],
       "type_of_notice_description": null
@@ -207782,6 +208062,41 @@
           "source_receipt_ref": "materialized:contract:registered:CT182620278803205:STRATIS CONTRACTING CORP.:prime-vendor:2026-11-16",
           "publisher_state": "registered",
           "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT182620278803205"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
+      "procurement_id": "procurement:contract:CT182620278803238",
+      "digest_id": "procurement:contract:CT182620278803238",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT182620278803238",
+      "short_title": "Maintenance & Repair of Hot Water Boilers",
+      "agency_name": "Department of Environmental Protection",
+      "vendor_name": "CONTROL SYSTEMS SERVICES INC",
+      "contract_amount": 956836.58,
+      "start_date": "2026-10-28",
+      "pin": "82623B0047001R001",
+      "contract_id": "CT182620278803238",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:CT182620278803238:checkbook_contracts:contract:registered:CT182620278803238:CONTROL SYSTEMS SERVICES INC:prime-vendor:2026-10-28:registered",
+          "state": "registered",
+          "effective_at": "2026-10-28",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:CT182620278803238:CONTROL SYSTEMS SERVICES INC:prime-vendor:2026-10-28",
+          "source_receipt_ref": "materialized:contract:registered:CT182620278803238:CONTROL SYSTEMS SERVICES INC:prime-vendor:2026-10-28",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT182620278803238"
         }
       ],
       "type_of_notice_description": null
@@ -239497,6 +239812,41 @@
       "type_of_notice_description": null
     },
     {
+      "procurement_id": "procurement:contract:CT184620278803903",
+      "digest_id": "procurement:contract:CT184620278803903",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT184620278803903",
+      "short_title": "BKOPS-Flowering bulbs Brooklyn",
+      "agency_name": "Department of Parks and Recreation",
+      "vendor_name": "Our Temenos LLC",
+      "contract_amount": 1134,
+      "start_date": "2026-11-28",
+      "pin": "84627C0306001",
+      "contract_id": "CT184620278803903",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:CT184620278803903:checkbook_contracts:contract:registered:CT184620278803903:OUR TEMENOS LLC:prime-vendor:2026-11-28:registered",
+          "state": "registered",
+          "effective_at": "2026-11-28",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:CT184620278803903:OUR TEMENOS LLC:prime-vendor:2026-11-28",
+          "source_receipt_ref": "materialized:contract:registered:CT184620278803903:OUR TEMENOS LLC:prime-vendor:2026-11-28",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT184620278803903"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
       "procurement_id": "procurement:contract:CT184620278803912",
       "digest_id": "procurement:contract:CT184620278803912",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT184620278803912",
@@ -240477,41 +240827,6 @@
           "source_receipt_ref": "materialized:contract:registered:CT185020268803206:BAY RIDGE CENTER, INC:prime-vendor:2025-10-24",
           "publisher_state": "registered",
           "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT185020268803206"
-        }
-      ],
-      "type_of_notice_description": null
-    },
-    {
-      "procurement_id": "procurement:contract:CT185020268803311",
-      "digest_id": "procurement:contract:CT185020268803311",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT185020268803311",
-      "short_title": "CO278EXT2, SI Services for BK Court Facade Rehab",
-      "agency_name": "Department of Design and Construction",
-      "vendor_name": "Joadem Corporation",
-      "contract_amount": 454293,
-      "start_date": "2025-11-20",
-      "pin": "85026W0004001",
-      "contract_id": "CT185020268803311",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "process_states": [
-        "registered"
-      ],
-      "process_events": [
-        {
-          "event_id": "procurement:contract:CT185020268803311:checkbook_contracts:contract:registered:CT185020268803311:JOADEM CORPORATION:prime-vendor:2025-11-20:registered",
-          "state": "registered",
-          "effective_at": "2025-11-20",
-          "source_system": "checkbook_contracts",
-          "source_observation_ref": "checkbook_contracts:contract:registered:CT185020268803311:JOADEM CORPORATION:prime-vendor:2025-11-20",
-          "source_receipt_ref": "materialized:contract:registered:CT185020268803311:JOADEM CORPORATION:prime-vendor:2025-11-20",
-          "publisher_state": "registered",
-          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT185020268803311"
         }
       ],
       "type_of_notice_description": null
@@ -242717,6 +243032,41 @@
           "source_receipt_ref": "materialized:contract:registered:CT185020278802253:SKANSKA USA BUILDING INC:prime-vendor:2026-10-07",
           "publisher_state": "registered",
           "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT185020278802253"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
+      "procurement_id": "procurement:contract:CT185020278802295",
+      "digest_id": "procurement:contract:CT185020278802295",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT185020278802295",
+      "short_title": "PWQNSAMDD - Purchase of T building initial outfitting equip.",
+      "agency_name": "Department of Design and Construction",
+      "vendor_name": "COMMONPOINT NY INC",
+      "contract_amount": 227945,
+      "start_date": "2026-09-15",
+      "pin": "85027L0006001",
+      "contract_id": "CT185020278802295",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:CT185020278802295:checkbook_contracts:contract:registered:CT185020278802295:COMMONPOINT NY INC:prime-vendor:2026-09-15:registered",
+          "state": "registered",
+          "effective_at": "2026-09-15",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:CT185020278802295:COMMONPOINT NY INC:prime-vendor:2026-09-15",
+          "source_receipt_ref": "materialized:contract:registered:CT185020278802295:COMMONPOINT NY INC:prime-vendor:2026-09-15",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT185020278802295"
         }
       ],
       "type_of_notice_description": null
@@ -249880,6 +250230,41 @@
           "source_receipt_ref": "materialized:contract:registered:CTA100220278803532:MALONE CREATIVE GROUP LLC:prime-vendor:2026-11-25",
           "publisher_state": "registered",
           "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CTA100220278803532"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
+      "procurement_id": "procurement:contract:CTA100220278803589",
+      "digest_id": "procurement:contract:CTA100220278803589",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACTA100220278803589",
+      "short_title": "To identify potential capital investments of the Cogen Plant",
+      "agency_name": "Mayoralty",
+      "vendor_name": "ARCADIS OF NEW YORK INC",
+      "contract_amount": 555343.85,
+      "start_date": "2026-11-12",
+      "pin": "00226Z0012001",
+      "contract_id": "CTA100220278803589",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:CTA100220278803589:checkbook_contracts:contract:registered:CTA100220278803589:ARCADIS OF NEW YORK INC:prime-vendor:2026-11-12:registered",
+          "state": "registered",
+          "effective_at": "2026-11-12",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:CTA100220278803589:ARCADIS OF NEW YORK INC:prime-vendor:2026-11-12",
+          "source_receipt_ref": "materialized:contract:registered:CTA100220278803589:ARCADIS OF NEW YORK INC:prime-vendor:2026-11-12",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CTA100220278803589"
         }
       ],
       "type_of_notice_description": null
@@ -260735,6 +261120,41 @@
       "type_of_notice_description": null
     },
     {
+      "procurement_id": "procurement:contract:CTA181620278803838",
+      "digest_id": "procurement:contract:CTA181620278803838",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACTA181620278803838",
+      "short_title": "Media placements for NYC0140 Health Insurance",
+      "agency_name": "Department of Health and Mental Hygiene",
+      "vendor_name": "VENUS MEDIA LLC",
+      "contract_amount": 635000,
+      "start_date": "2026-11-27",
+      "pin": "81627Z0008001",
+      "contract_id": "CTA181620278803838",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:CTA181620278803838:checkbook_contracts:contract:registered:CTA181620278803838:VENUS MEDIA LLC:prime-vendor:2026-11-27:registered",
+          "state": "registered",
+          "effective_at": "2026-11-27",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:CTA181620278803838:VENUS MEDIA LLC:prime-vendor:2026-11-27",
+          "source_receipt_ref": "materialized:contract:registered:CTA181620278803838:VENUS MEDIA LLC:prime-vendor:2026-11-27",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CTA181620278803838"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
       "procurement_id": "procurement:contract:CTA181620278803865",
       "digest_id": "procurement:contract:CTA181620278803865",
       "canonical_href": "/procurements/procurement%3Acontract%3ACTA181620278803865",
@@ -262240,6 +262660,76 @@
       "type_of_notice_description": null
     },
     {
+      "procurement_id": "procurement:contract:CTA183620278802067",
+      "digest_id": "procurement:contract:CTA183620278802067",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACTA183620278802067",
+      "short_title": "Security Guard Services for Brooklyn & Staten Island",
+      "agency_name": "Department of Finance",
+      "vendor_name": "ARON SECURITY INC",
+      "contract_amount": 4029788,
+      "start_date": "2026-08-28",
+      "pin": "83627Z0002001",
+      "contract_id": "CTA183620278802067",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:CTA183620278802067:checkbook_contracts:contract:registered:CTA183620278802067:ARON SECURITY INC:prime-vendor:2026-08-28:registered",
+          "state": "registered",
+          "effective_at": "2026-08-28",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:CTA183620278802067:ARON SECURITY INC:prime-vendor:2026-08-28",
+          "source_receipt_ref": "materialized:contract:registered:CTA183620278802067:ARON SECURITY INC:prime-vendor:2026-08-28",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CTA183620278802067"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
+      "procurement_id": "procurement:contract:CTA183620278802068",
+      "digest_id": "procurement:contract:CTA183620278802068",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACTA183620278802068",
+      "short_title": "Security Guard Services for Bronx",
+      "agency_name": "Department of Finance",
+      "vendor_name": "INTER-CON SECURITY SYSTEMS INCORPORATED",
+      "contract_amount": 6037719,
+      "start_date": "2026-08-14",
+      "pin": "83627Z0003001",
+      "contract_id": "CTA183620278802068",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:CTA183620278802068:checkbook_contracts:contract:registered:CTA183620278802068:INTER-CON SECURITY SYSTEMS INCORPORATED:prime-vendor:2026-08-14:registered",
+          "state": "registered",
+          "effective_at": "2026-08-14",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:CTA183620278802068:INTER-CON SECURITY SYSTEMS INCORPORATED:prime-vendor:2026-08-14",
+          "source_receipt_ref": "materialized:contract:registered:CTA183620278802068:INTER-CON SECURITY SYSTEMS INCORPORATED:prime-vendor:2026-08-14",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CTA183620278802068"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
       "procurement_id": "procurement:contract:CTA183620278802312",
       "digest_id": "procurement:contract:CTA183620278802312",
       "canonical_href": "/procurements/procurement%3Acontract%3ACTA183620278802312",
@@ -262270,6 +262760,41 @@
           "source_receipt_ref": "materialized:contract:registered:CTA183620278802312:MALONE CREATIVE GROUP LLC:prime-vendor:2026-08-26",
           "publisher_state": "registered",
           "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CTA183620278802312"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
+      "procurement_id": "procurement:contract:CTA183620278802826",
+      "digest_id": "procurement:contract:CTA183620278802826",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACTA183620278802826",
+      "short_title": "Security Guard Services for Manhattan & Queens",
+      "agency_name": "Department of Finance",
+      "vendor_name": "UNIVERSAL PROTECTION SERVICE LLC",
+      "contract_amount": 13177017,
+      "start_date": "2026-09-23",
+      "pin": "83627Z0001001",
+      "contract_id": "CTA183620278802826",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:CTA183620278802826:checkbook_contracts:contract:registered:CTA183620278802826:UNIVERSAL PROTECTION SERVICE LLC:prime-vendor:2026-09-23:registered",
+          "state": "registered",
+          "effective_at": "2026-09-23",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:CTA183620278802826:UNIVERSAL PROTECTION SERVICE LLC:prime-vendor:2026-09-23",
+          "source_receipt_ref": "materialized:contract:registered:CTA183620278802826:UNIVERSAL PROTECTION SERVICE LLC:prime-vendor:2026-09-23",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CTA183620278802826"
         }
       ],
       "type_of_notice_description": null
@@ -280470,6 +280995,41 @@
           "source_receipt_ref": "materialized:contract:registered:MMA180620276200421:NEW YORK CITY HOUSING AUTHORITY:prime-vendor:2026-10-29",
           "publisher_state": "registered",
           "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=MMA180620276200421"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
+      "procurement_id": "procurement:contract:MMA180620276200451",
+      "digest_id": "procurement:contract:MMA180620276200451",
+      "canonical_href": "/procurements/procurement%3Acontract%3AMMA180620276200451",
+      "short_title": "Landscape Architecture Svcs @Various Development in Citywide",
+      "agency_name": "Housing Preservation and Development",
+      "vendor_name": "NEW YORK CITY HOUSING AUTHORITY",
+      "contract_amount": 3666666.66,
+      "start_date": "2026-11-27",
+      "pin": null,
+      "contract_id": "MMA180620276200451",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:MMA180620276200451:checkbook_contracts:contract:registered:MMA180620276200451:NEW YORK CITY HOUSING AUTHORITY:prime-vendor:2026-11-27:registered",
+          "state": "registered",
+          "effective_at": "2026-11-27",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:MMA180620276200451:NEW YORK CITY HOUSING AUTHORITY:prime-vendor:2026-11-27",
+          "source_receipt_ref": "materialized:contract:registered:MMA180620276200451:NEW YORK CITY HOUSING AUTHORITY:prime-vendor:2026-11-27",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=MMA180620276200451"
         }
       ],
       "type_of_notice_description": null

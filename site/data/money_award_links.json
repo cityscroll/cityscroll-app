@@ -3,8 +3,8 @@
   "schema_version": 1,
   "delivery_tier": "inline-at-build",
   "rule_version": "pin-stem-agency-v1",
-  "generated_at": "2026-11-29T05:15:44.833Z",
-  "as_of": "2026-11-29",
+  "generated_at": "2026-11-30T20:32:15.577Z",
+  "as_of": "2026-11-30",
   "source": {
     "name": "City Record Online",
     "dataset": "dg92-zbpx",
@@ -37,8 +37,8 @@
     "usable": true,
     "unusable_reason": null,
     "snapshot_age_days": 0,
-    "fetched_at": "2026-11-29T02:23:42.052Z",
-    "checked_at": "2026-11-29T02:23:42.052Z",
+    "fetched_at": "2026-11-30T20:11:01.021Z",
+    "checked_at": "2026-11-30T20:11:01.021Z",
     "fallback_reason": null,
     "fallback_text": null,
     "max_fallback_age_days": 30,
@@ -131,16 +131,16 @@
   "population": {
     "state": "complete",
     "reasons": [],
-    "solicitation_source_count": 3804,
-    "solicitations_published": 3804,
-    "award_source_count": 12481,
-    "award_rows_read": 12481,
+    "solicitation_source_count": 3805,
+    "solicitations_published": 3805,
+    "award_source_count": 12485,
+    "award_rows_read": 12485,
     "award_publishing_agencies": 53,
     "nycha_feed_state": "live"
   },
   "coverage": {
     "totals": {
-      "solicitations": 3804,
+      "solicitations": 3805,
       "stem_shaped": 1721,
       "linked": 1305,
       "linked_pin_stem": 1015,
@@ -148,7 +148,7 @@
       "linked_nycha_rfq": 272,
       "rfq_numbered": 447,
       "no_award_yet": 749,
-      "cannot_link": 1750,
+      "cannot_link": 1751,
       "multi_award": 214,
       "by_reason": {
         "linked_pin_stem": 1015,
@@ -157,7 +157,7 @@
         "award_before_notice": 12,
         "award_other_agency": 0,
         "award_pin_tail_unrecognised": 1,
-        "pin_shape_not_joinable": 573,
+        "pin_shape_not_joinable": 574,
         "no_pin": 159,
         "linked_nycha_rfq": 272,
         "nycha_rfq_not_on_list_yet": 56,
@@ -172,9 +172,9 @@
       "median_lag_days": 192,
       "at_least_median_lag_old": {
         "min_age_days": 192,
-        "stem_shaped": 1540,
+        "stem_shaped": 1541,
         "linked": 1002,
-        "linked_pct_of_stem_shaped": 65.1
+        "linked_pct_of_stem_shaped": 65
       }
     },
     "median_lag_days": 192,
@@ -294,7 +294,7 @@
         }
       },
       "2026": {
-        "solicitations": 808,
+        "solicitations": 809,
         "stem_shaped": 339,
         "linked": 102,
         "linked_pin_stem": 74,
@@ -302,7 +302,7 @@
         "linked_nycha_rfq": 28,
         "rfq_numbered": 84,
         "no_award_yet": 319,
-        "cannot_link": 387,
+        "cannot_link": 388,
         "multi_award": 12,
         "by_reason": {
           "linked_pin_stem": 74,
@@ -311,7 +311,7 @@
           "award_before_notice": 2,
           "award_other_agency": 0,
           "award_pin_tail_unrecognised": 0,
-          "pin_shape_not_joinable": 135,
+          "pin_shape_not_joinable": 136,
           "no_pin": 37,
           "linked_nycha_rfq": 28,
           "nycha_rfq_not_on_list_yet": 56,
@@ -326,9 +326,9 @@
         "median_lag_days": 116,
         "at_least_median_lag_old": {
           "min_age_days": 192,
-          "stem_shaped": 158,
+          "stem_shaped": 159,
           "linked": 61,
-          "linked_pct_of_stem_shaped": 38.6
+          "linked_pct_of_stem_shaped": 38.4
         }
       }
     },
@@ -528,9 +528,9 @@
         "median_lag_days": 181,
         "at_least_median_lag_old": {
           "min_age_days": 192,
-          "stem_shaped": 229,
+          "stem_shaped": 230,
           "linked": 155,
-          "linked_pct_of_stem_shaped": 67.7
+          "linked_pct_of_stem_shaped": 67.4
         }
       },
       {
@@ -1336,7 +1336,7 @@
       {
         "agency_name": "District Attorney - New York County",
         "agency_id": "district-attorney-new-york-county",
-        "solicitations": 17,
+        "solicitations": 18,
         "stem_shaped": 0,
         "linked": 0,
         "linked_pin_stem": 0,
@@ -1344,7 +1344,7 @@
         "linked_nycha_rfq": 0,
         "rfq_numbered": 0,
         "no_award_yet": 0,
-        "cannot_link": 17,
+        "cannot_link": 18,
         "multi_award": 0,
         "by_reason": {
           "linked_pin_stem": 0,
@@ -1353,7 +1353,7 @@
           "award_before_notice": 0,
           "award_other_agency": 0,
           "award_pin_tail_unrecognised": 0,
-          "pin_shape_not_joinable": 17,
+          "pin_shape_not_joinable": 18,
           "no_pin": 0,
           "linked_nycha_rfq": 0,
           "nycha_rfq_not_on_list_yet": 0,
@@ -2924,10 +2924,10 @@
       },
       "all_solicitations": {
         "totals": {
-          "solicitations": 3804,
+          "solicitations": 3805,
           "linked_without_nycha_list": 1033,
           "linked_with_nycha_list": 1305,
-          "pct_without_nycha_list": 27.2,
+          "pct_without_nycha_list": 27.1,
           "pct_with_nycha_list": 34.3
         },
         "by_cohort_year": {
@@ -2953,17 +2953,17 @@
             "pct_with_nycha_list": 34.6
           },
           "2026": {
-            "solicitations": 808,
+            "solicitations": 809,
             "linked_without_nycha_list": 74,
             "linked_with_nycha_list": 102,
-            "pct_without_nycha_list": 9.2,
+            "pct_without_nycha_list": 9.1,
             "pct_with_nycha_list": 12.6
           }
         }
       }
     }
   },
-  "count": 3804,
+  "count": 3805,
   "solicitations": [
     {
       "request_id": "20221021102",
@@ -133254,6 +133254,29 @@
       "rfq_solicitation_count": null,
       "link_state": "cannot_link",
       "reason": "agency_awards_not_in_city_record",
+      "link_basis": null,
+      "award_count": 0,
+      "first_award_lag_days": null,
+      "awards": [],
+      "linked_award": null,
+      "other_awards": [],
+      "other_awards_label": null,
+      "other_awards_omitted": 0
+    },
+    {
+      "request_id": "20261120020",
+      "pin": "202716REENTRY",
+      "agency_name": "District Attorney - New York County",
+      "agency_id": "district-attorney-new-york-county",
+      "cohort_year": 2026,
+      "solicitation_date": "2026-11-30",
+      "response_due_date": "2027-01-11",
+      "pin_shape": "other",
+      "stem_solicitation_count": null,
+      "rfq_numbers": [],
+      "rfq_solicitation_count": null,
+      "link_state": "cannot_link",
+      "reason": "pin_shape_not_joinable",
       "link_basis": null,
       "award_count": 0,
       "first_award_lag_days": null,

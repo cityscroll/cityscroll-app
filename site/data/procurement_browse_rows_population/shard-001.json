@@ -4,6 +4,146 @@
   "shard_id": "001",
   "rows": [
     {
+      "procurement_id": "procurement:contract:CT181620248804516",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248804516",
+      "procurement_stages": [
+        "award",
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "city_record:20240214108",
+        "passport_public_contracts:contract:81624W0035001:5077335"
+      ],
+      "request_id": "20240214108",
+      "start_date": "2023-03-14",
+      "end_date": "2025-04-07",
+      "agency_id": null,
+      "agency_name": "Chief Medical Examiner",
+      "short_title": "EXTENDED WARRANTY FOR DELL LAPTOPS",
+      "pin": "81624W0035001",
+      "contract_id": "CT181620248804516",
+      "contract_amount": 23242.16,
+      "vendor_name": "Derive Technologies LLC",
+      "official_url": null,
+      "selection_method_description": "MWBE Non Competitive Small Purchase",
+      "process_states": [
+        "award",
+        "registered"
+      ],
+      "additional_description_1": "Chief Medical Examiner · Derive Technologies LLC · $23,242.16",
+      "notice_evidence": [
+        {
+          "request_id": "20240214108",
+          "type_of_notice_description": "Award",
+          "short_title": "EXTENDED WARRANTY FOR DELL LAPTOPS",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2024-02-21",
+          "href": "/notices/20240214108"
+        }
+      ],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "city_record",
+        "passport_public_contracts"
+      ],
+      "method_family": "mwbe_small_purchase"
+    },
+    {
+      "procurement_id": "procurement:contract:CT181620248804672",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248804672",
+      "procurement_stages": [
+        "award",
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "city_record:20231223111",
+        "passport_public_contracts:contract:81624W0002001:4983132"
+      ],
+      "request_id": "20231223111",
+      "start_date": "2023-09-01",
+      "end_date": "2024-08-31",
+      "agency_id": null,
+      "agency_name": "Health and Mental Hygiene",
+      "short_title": "Plumber Contractor To Provide Plumbing Services at DOHMH Facilities",
+      "pin": "81624W0002001",
+      "contract_id": "CT181620248804672",
+      "contract_amount": 1000000,
+      "vendor_name": "JOSEPHINE THE PLUMBER LLC",
+      "official_url": null,
+      "selection_method_description": "MWBE Non Competitive Small Purchase",
+      "process_states": [
+        "award",
+        "registered"
+      ],
+      "additional_description_1": "Health and Mental Hygiene · JOSEPHINE THE PLUMBER LLC · $1,000,000",
+      "notice_evidence": [
+        {
+          "request_id": "20231223111",
+          "type_of_notice_description": "Award",
+          "short_title": "Plumber Contractor To Provide Plumbing Services at DOHMH Facilities",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2024-01-02",
+          "href": "/notices/20231223111"
+        }
+      ],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "city_record",
+        "passport_public_contracts"
+      ],
+      "method_family": "mwbe_small_purchase"
+    },
+    {
+      "procurement_id": "procurement:contract:CT181620248804920",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248804920",
+      "procurement_stages": [
+        "award",
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "city_record:20240202107",
+        "passport_public_contracts:contract:81624U0014001:5041558"
+      ],
+      "request_id": "20240202107",
+      "start_date": "2023-07-01",
+      "end_date": "2024-06-30",
+      "agency_id": null,
+      "agency_name": "Health and Mental Hygiene",
+      "short_title": "Occupational Safety Training for Environmental Health",
+      "pin": "81624U0014001",
+      "contract_id": "CT181620248804920",
+      "contract_amount": 37050,
+      "vendor_name": "Big Apple Occupational Safety",
+      "official_url": null,
+      "selection_method_description": "Subscription",
+      "process_states": [
+        "award",
+        "registered"
+      ],
+      "additional_description_1": "Health and Mental Hygiene · Big Apple Occupational Safety · $37,050",
+      "notice_evidence": [
+        {
+          "request_id": "20240202107",
+          "type_of_notice_description": "Award",
+          "short_title": "Occupational Safety Training for Environmental Health",
+          "additional_description_1": null,
+          "contact_name": null,
+          "start_date": "2024-02-08",
+          "href": "/notices/20240202107"
+        }
+      ],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "city_record",
+        "passport_public_contracts"
+      ]
+    },
+    {
       "procurement_id": "procurement:contract:CT181620248805011",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248805011",
       "procurement_stages": [
@@ -28928,14 +29068,14 @@
       "short_title": "Accredited Course for Residency Program- 2026",
       "pin": null,
       "contract_id": "CT181620271401261",
-      "contract_amount": 4470,
+      "contract_amount": 4595,
       "vendor_name": "ICAHN SCHOOL OF MEDICINE AT MOUNT SINAI",
       "official_url": null,
       "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
       "process_states": [
         "registered"
       ],
-      "additional_description_1": "Department of Health and Mental Hygiene · ICAHN SCHOOL OF MEDICINE AT MOUNT SINAI · $4,470",
+      "additional_description_1": "Department of Health and Mental Hygiene · ICAHN SCHOOL OF MEDICINE AT MOUNT SINAI · $4,595",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -33771,6 +33911,102 @@
       "method_family": "ordinary_micropurchase"
     },
     {
+      "procurement_id": "procurement:contract:CT181620271407621",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620271407621",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT181620271407621:MICROBAC LABORATORIES, INC:prime-vendor:2026-11-27"
+      ],
+      "start_date": "2026-11-18",
+      "end_date": "2027-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Health and Mental Hygiene",
+      "short_title": "CONFIRMATORY TO PAY OUTSTANDING INVOICES",
+      "pin": null,
+      "contract_id": "CT181620271407621",
+      "contract_amount": 1939.25,
+      "vendor_name": "MICROBAC LABORATORIES, INC",
+      "official_url": null,
+      "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Health and Mental Hygiene · MICROBAC LABORATORIES, INC · $1,939.25",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "method_family": "ordinary_micropurchase"
+    },
+    {
+      "procurement_id": "procurement:contract:CT181620271407622",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620271407622",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT181620271407622:NIELSEN CONSUMER LLC:prime-vendor:2026-11-27"
+      ],
+      "start_date": "2026-07-01",
+      "end_date": "2027-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Health and Mental Hygiene",
+      "short_title": "label insight nutritional data",
+      "pin": null,
+      "contract_id": "CT181620271407622",
+      "contract_amount": 20000,
+      "vendor_name": "NIELSEN CONSUMER LLC",
+      "official_url": null,
+      "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Health and Mental Hygiene · NIELSEN CONSUMER LLC · $20,000",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "method_family": "ordinary_micropurchase"
+    },
+    {
+      "procurement_id": "procurement:contract:CT181620271407623",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620271407623",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT181620271407623:ALEX LOVE CONSULTING LLC:prime-vendor:2026-11-27"
+      ],
+      "start_date": "2026-10-19",
+      "end_date": "2027-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Health and Mental Hygiene",
+      "short_title": "Consultant Services",
+      "pin": null,
+      "contract_id": "CT181620271407623",
+      "contract_amount": 20000,
+      "vendor_name": "ALEX LOVE CONSULTING LLC",
+      "official_url": null,
+      "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Health and Mental Hygiene · ALEX LOVE CONSULTING LLC · $20,000",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "method_family": "ordinary_micropurchase"
+    },
+    {
       "procurement_id": "procurement:contract:CT181620278800234",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT181620278800234",
       "procurement_stages": [
@@ -35985,6 +36221,37 @@
         "checkbook_contracts"
       ],
       "method_family": "mwbe_small_purchase"
+    },
+    {
+      "procurement_id": "procurement:contract:CT181620278803062",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620278803062",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT181620278803062:ANDE CORPORATION:prime-vendor:2026-11-27"
+      ],
+      "start_date": "2026-03-01",
+      "end_date": "2027-02-28",
+      "agency_id": null,
+      "agency_name": "Department of Health and Mental Hygiene",
+      "short_title": "GOODS & MAINTENANCE ON ANDE 6C INSTRUMENT 26MC029",
+      "pin": "81624S0003001R001",
+      "contract_id": "CT181620278803062",
+      "contract_amount": 149830,
+      "vendor_name": "ANDE Corporation",
+      "official_url": null,
+      "selection_method_description": "RENEWAL OF CONTRACT",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Health and Mental Hygiene · ANDE Corporation · $149,830",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
     },
     {
       "procurement_id": "procurement:contract:CT181620278803180",
@@ -69460,7 +69727,7 @@
       "agency_id": null,
       "agency_name": "Environmental Protection",
       "short_title": "Marine Transport. of Liquid Sludge",
-      "pin": "82625E8003KXLC004",
+      "pin": "82625E8003KXLR001",
       "contract_id": "CT182620268803479",
       "contract_amount": 8442000,
       "vendor_name": "Spectraserv, Inc.",
@@ -77116,6 +77383,37 @@
         "registered"
       ],
       "additional_description_1": "Department of Environmental Protection · STRATIS CONTRACTING CORP. · $1,242,629",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
+    },
+    {
+      "procurement_id": "procurement:contract:CT182620278803238",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT182620278803238",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT182620278803238:CONTROL SYSTEMS SERVICES INC:prime-vendor:2026-10-28"
+      ],
+      "start_date": "2026-11-30",
+      "end_date": "2029-11-28",
+      "agency_id": null,
+      "agency_name": "Department of Environmental Protection",
+      "short_title": "Maintenance & Repair of Hot Water Boilers",
+      "pin": "82623B0047001R001",
+      "contract_id": "CT182620278803238",
+      "contract_amount": 956836.58,
+      "vendor_name": "CONTROL SYSTEMS SERVICES INC",
+      "official_url": null,
+      "selection_method_description": "RENEWAL OF CONTRACT",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Environmental Protection · CONTROL SYSTEMS SERVICES INC · $956,836.58",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -170177,6 +170475,38 @@
       "method_family": "ordinary_micropurchase"
     },
     {
+      "procurement_id": "procurement:contract:CT184620278803903",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT184620278803903",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT184620278803903:OUR TEMENOS LLC:prime-vendor:2026-11-28"
+      ],
+      "start_date": "2026-11-19",
+      "end_date": "2027-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Parks and Recreation",
+      "short_title": "BKOPS-Flowering bulbs Brooklyn",
+      "pin": "84627C0306001",
+      "contract_id": "CT184620278803903",
+      "contract_amount": 1134,
+      "vendor_name": "Our Temenos LLC",
+      "official_url": null,
+      "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Parks and Recreation · Our Temenos LLC · $1,134",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "method_family": "ordinary_micropurchase"
+    },
+    {
       "procurement_id": "procurement:contract:CT184620278803912",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT184620278803912",
       "procurement_stages": [
@@ -184815,38 +185145,6 @@
       ]
     },
     {
-      "procurement_id": "procurement:contract:CT185020268803311",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT185020268803311",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT185020268803311:JOADEM CORPORATION:prime-vendor:2025-11-20"
-      ],
-      "start_date": "2025-11-29",
-      "end_date": "2027-11-28",
-      "agency_id": null,
-      "agency_name": "Department of Design and Construction",
-      "short_title": "CO278EXT2, SI Services for BK Court Facade Rehab",
-      "pin": "85026W0004001",
-      "contract_id": "CT185020268803311",
-      "contract_amount": 454293,
-      "vendor_name": "Joadem Corporation",
-      "official_url": null,
-      "selection_method_description": "M/WBE SMALL PURCHASE",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Design and Construction · Joadem Corporation · $454,293",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
       "procurement_id": "procurement:contract:CT185020268803625",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT185020268803625",
       "procurement_stages": [
@@ -189295,6 +189593,37 @@
         "registered"
       ],
       "additional_description_1": "Department of Design and Construction · SKANSKA USA BUILDING INC · $163,109,320",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
+    },
+    {
+      "procurement_id": "procurement:contract:CT185020278802295",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT185020278802295",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT185020278802295:COMMONPOINT NY INC:prime-vendor:2026-09-15"
+      ],
+      "start_date": "2026-11-30",
+      "end_date": "2031-11-28",
+      "agency_id": null,
+      "agency_name": "Department of Design and Construction",
+      "short_title": "PWQNSAMDD - Purchase of T building initial outfitting equip.",
+      "pin": "85027L0006001",
+      "contract_id": "CT185020278802295",
+      "contract_amount": 227945,
+      "vendor_name": "COMMONPOINT NY INC",
+      "official_url": null,
+      "selection_method_description": "BORO NEEDS/DISCRETIONARY FUND",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Design and Construction · COMMONPOINT NY INC · $227,945",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -242823,6 +243152,37 @@
       ]
     },
     {
+      "procurement_id": "procurement:contract:CTA100220278803589",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACTA100220278803589",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CTA100220278803589:ARCADIS OF NEW YORK INC:prime-vendor:2026-11-12"
+      ],
+      "start_date": "2026-11-30",
+      "end_date": "2028-02-28",
+      "agency_id": null,
+      "agency_name": "Mayoralty",
+      "short_title": "To identify potential capital investments of the Cogen Plant",
+      "pin": "00226Z0012001",
+      "contract_id": "CTA100220278803589",
+      "contract_amount": 555343.85,
+      "vendor_name": "ARCADIS OF NEW YORK INC",
+      "official_url": null,
+      "selection_method_description": "MULTIPLE AWARDS",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Mayoralty · ARCADIS OF NEW YORK INC · $555,343.85",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
+    },
+    {
       "procurement_id": "procurement:contract:CTA101520267202356",
       "canonical_href": "/procurements/procurement%3Acontract%3ACTA101520267202356",
       "procurement_stages": [
@@ -252442,6 +252802,37 @@
       ]
     },
     {
+      "procurement_id": "procurement:contract:CTA181620278803838",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACTA181620278803838",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CTA181620278803838:VENUS MEDIA LLC:prime-vendor:2026-11-27"
+      ],
+      "start_date": "2026-11-02",
+      "end_date": "2027-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Health and Mental Hygiene",
+      "short_title": "Media placements for NYC0140 Health Insurance",
+      "pin": "81627Z0008001",
+      "contract_id": "CTA181620278803838",
+      "contract_amount": 635000,
+      "vendor_name": "VENUS MEDIA LLC",
+      "official_url": null,
+      "selection_method_description": "MULTIPLE AWARDS",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Health and Mental Hygiene · VENUS MEDIA LLC · $635,000",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
+    },
+    {
       "procurement_id": "procurement:contract:CTA181620278803865",
       "canonical_href": "/procurements/procurement%3Acontract%3ACTA181620278803865",
       "procurement_stages": [
@@ -253775,6 +254166,68 @@
       ]
     },
     {
+      "procurement_id": "procurement:contract:CTA183620278802067",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACTA183620278802067",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CTA183620278802067:ARON SECURITY INC:prime-vendor:2026-08-28"
+      ],
+      "start_date": "2026-11-30",
+      "end_date": "2031-11-29",
+      "agency_id": null,
+      "agency_name": "Department of Finance",
+      "short_title": "Security Guard Services for Brooklyn & Staten Island",
+      "pin": "83627Z0002001",
+      "contract_id": "CTA183620278802067",
+      "contract_amount": 4029788,
+      "vendor_name": "ARON SECURITY INC",
+      "official_url": null,
+      "selection_method_description": "MULTIPLE AWARDS",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Finance · ARON SECURITY INC · $4,029,788",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
+    },
+    {
+      "procurement_id": "procurement:contract:CTA183620278802068",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACTA183620278802068",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CTA183620278802068:INTER-CON SECURITY SYSTEMS INCORPORATED:prime-vendor:2026-08-14"
+      ],
+      "start_date": "2026-11-30",
+      "end_date": "2031-11-29",
+      "agency_id": null,
+      "agency_name": "Department of Finance",
+      "short_title": "Security Guard Services for Bronx",
+      "pin": "83627Z0003001",
+      "contract_id": "CTA183620278802068",
+      "contract_amount": 6037719,
+      "vendor_name": "INTER-CON SECURITY SYSTEMS INCORPORATED",
+      "official_url": null,
+      "selection_method_description": "MULTIPLE AWARDS",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Finance · INTER-CON SECURITY SYSTEMS INCORPORATED · $6,037,719",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
+    },
+    {
       "procurement_id": "procurement:contract:CTA183620278802312",
       "canonical_href": "/procurements/procurement%3Acontract%3ACTA183620278802312",
       "procurement_stages": [
@@ -253799,6 +254252,37 @@
         "registered"
       ],
       "additional_description_1": "Department of Finance · MALONE CREATIVE GROUP LLC · $50,000",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
+    },
+    {
+      "procurement_id": "procurement:contract:CTA183620278802826",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACTA183620278802826",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CTA183620278802826:UNIVERSAL PROTECTION SERVICE LLC:prime-vendor:2026-09-23"
+      ],
+      "start_date": "2026-11-30",
+      "end_date": "2031-11-29",
+      "agency_id": null,
+      "agency_name": "Department of Finance",
+      "short_title": "Security Guard Services for Manhattan & Queens",
+      "pin": "83627Z0001001",
+      "contract_id": "CTA183620278802826",
+      "contract_amount": 13177017,
+      "vendor_name": "UNIVERSAL PROTECTION SERVICE LLC",
+      "official_url": null,
+      "selection_method_description": "MULTIPLE AWARDS",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Finance · UNIVERSAL PROTECTION SERVICE LLC · $13,177,017",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -308985,6 +309469,37 @@
         "registered"
       ],
       "additional_description_1": "Housing Preservation and Development · NEW YORK CITY HOUSING AUTHORITY · $11,636,363.64",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
+    },
+    {
+      "procurement_id": "procurement:contract:MMA180620276200451",
+      "canonical_href": "/procurements/procurement%3Acontract%3AMMA180620276200451",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:MMA180620276200451:NEW YORK CITY HOUSING AUTHORITY:prime-vendor:2026-11-27"
+      ],
+      "start_date": "2026-08-20",
+      "end_date": "2031-08-19",
+      "agency_id": null,
+      "agency_name": "Housing Preservation and Development",
+      "short_title": "Landscape Architecture Svcs @Various Development in Citywide",
+      "pin": null,
+      "contract_id": "MMA180620276200451",
+      "contract_amount": 3666666.66,
+      "vendor_name": "NEW YORK CITY HOUSING AUTHORITY",
+      "official_url": null,
+      "selection_method_description": "REQUEST FOR PROPOSAL (RFP)",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Housing Preservation and Development · NEW YORK CITY HOUSING AUTHORITY · $3,666,666.66",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [

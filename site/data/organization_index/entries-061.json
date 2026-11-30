@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":61,"first_ordinal":102918,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d8e51aac91dba589","shard":61,"first_ordinal":102918,"entries":[
 {"s":"NEW YORK CONSORTIUM OF EVALUATORS","n":[["NEW YORK CONSORTIUM OF EVALUATORS",1]],"x":{"irs":{"r":1,"i":["474964418"],"z":["10005"]}}},
 {"s":"NEW YORK CONSTRUCTION AND LANDSCAPING","n":[["New York Construction and Landscaping LLC",1]],"x":{"sbs":{"r":1,"i":["14786"],"z":["11428"],"p":["MBE","WBE"]}}},
 {"s":"NEW YORK CONSTRUCTION AND MGM","n":[["New York Construction  and  MGM, Inc.",1]],"x":{"ocp":{"r":1,"a":73000,"l":"2009-12-14","i":["20091208004"]}}},

@@ -1,4 +1,6 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":88,"first_ordinal":148434,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d8e51aac91dba589","shard":88,"first_ordinal":148433,"entries":[
+{"s":"TURTLE CROSSING WILDLIFE REHABILITATION FARM","n":[["TURTLE CROSSING WILDLIFE REHABILITATION FARM",1]],"x":{"irs":{"r":1,"i":["852882203"],"z":["14850"]}}},
+{"s":"TURTLE FUNDING FOUNDATION","n":[["TURTLE FUNDING FOUNDATION",1]],"x":{"irs":{"r":1,"i":["813719806"],"z":["11968"]}}},
 {"s":"TURTLE HILL MUSIC","n":[["TURTLE HILL MUSIC INC",1]],"x":{"irs":{"r":1,"i":["414950344"],"z":["14850"]}}},
 {"s":"TURTLE HUGHES","n":[["TURTLE & HUGHES INC",6],["Turtle & Hughes Inc",1],["Turtle & Hughes Inc.",1],["Turtle & Hughes, Inc.",1],["Turtle & Hughes,Inc.",1]],"x":{"ocp":{"r":2,"a":11852288,"l":"2026-08-04","i":["20260729007","20260526019"]},"cbr":{"r":2,"a":11852287.5,"l":"2026-07-28","i":["MA185720278801146","CT184120268807859"],"m":["Women (Non-Minority)"]},"ppt":{"r":2,"a":11852287.5,"l":"2026-07-28","i":["MA1-857-20278801146","CT1-841-20268807859"]},"cbv":{"r":2,"l":"2026-07-28","i":["MA185720278801146","CT184120268807859"],"m":["Women (Non-Minority)"]},"sbs":{"r":1,"i":["4462"],"z":["07036"],"p":["WBE"]},"dol":{"r":1,"i":["25-6413D-CR"],"z":["07066"]}}},
 {"s":"TURTLE ISLAND LODGE","n":[["TURTLE ISLAND LODGE INC",1]],"x":{"irs":{"r":1,"i":["352710896"],"z":["12477"]}}},
@@ -1638,8 +1640,5 @@
 {"s":"UNITED SETTLEMENT CHURCH","n":[["UNITED SETTLEMENT CHURCH",1]],"x":{"irs":{"r":1,"i":["132604557"],"z":["14851"]}}},
 {"s":"UNITED SEWER DRAIN SERVICE","n":[["United Sewer & Drain Service Corp.",1]],"x":{"dol":{"r":1,"i":["24-64G1F-CR"],"z":["10940"]}}},
 {"s":"UNITED SHALOM PRESBYTERIAN CHURCH","n":[["UNITED SHALOM PRESBYTERIAN CHURCH OF NY",1]],"x":{"irs":{"r":1,"i":["881291130"],"z":["11354"]}}},
-{"s":"UNITED SHEET METAL","n":[["United Sheet Metal Corp.",1]],"x":{"sca":{"r":1,"i":["UNITED SHEET METAL CORP."],"z":["11746"]}}},
-{"s":"UNITED SHERPA ASSOCIATION","n":[["UNITED SHERPA ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["113398814"],"z":["11373"]}}},
-{"s":"UNITED SHOOTERS ALLIANCE","n":[["UNITED SHOOTERS ALLIANCE INC",1]],"x":{"irs":{"r":1,"i":["923757530"],"z":["13224"]}}},
-{"s":"UNITED SHUJAA ACADEMY","n":[["UNITED SHUJAA ACADEMY INC",1]],"x":{"irs":{"r":1,"i":["991074187"],"z":["14213"]}}}
+{"s":"UNITED SHEET METAL","n":[["United Sheet Metal Corp.",1]],"x":{"sca":{"r":1,"i":["UNITED SHEET METAL CORP."],"z":["11746"]}}}
 ]}

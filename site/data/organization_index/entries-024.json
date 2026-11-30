@@ -1,4 +1,8 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":24,"first_ordinal":40216,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d8e51aac91dba589","shard":24,"first_ordinal":40212,"entries":[
+{"s":"DALY BROTHERS CONTRACTING","n":[["Daly Brothers Contracting LLC",1]],"x":{"dol":{"r":1,"i":["25-64PFJ-CR"],"z":["10941"]}}},
+{"s":"DALY HSA","n":[["DALY HSA INC",1]],"x":{"irs":{"r":1,"i":["800536794"],"z":["11050"]}}},
+{"s":"DALY IV ASSOCIATES","n":[["DALY IV ASSOCIATES LP",1]],"x":{"dbe":{"r":1,"i":["DALY IV ASSOCIATES LP"]}}},
+{"s":"DALY PAVING","n":[["DALY PAVING INC",1]],"x":{"dol":{"r":1,"i":["26-9YR5P-CR"],"z":["14009"]}}},
 {"s":"DALYGONZALEZ","n":[["DALYGONZALEZ LLC",1],["DalyGonzalez",1]],"x":{"dbe":{"r":1,"i":["DALYGONZALEZ LLC"]},"sbs":{"r":1,"i":["11795"],"z":["12401"],"p":["MBE","WBE"]}}},
 {"s":"DAM FAMILY FOUNDATION","n":[["DAM FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["461577153"],"z":["11753"]}}},
 {"s":"DAMAN CONSTRUCTION GROUP","n":[["Daman Construction Group Inc.",1]],"x":{"dol":{"r":1,"i":["24-64R4Y-CR"],"z":["13308"]}}},
@@ -1678,9 +1682,5 @@
 {"s":"DESIGN CONSTRUCTION DIVISION","n":[["Design Construction Division Inc",1]],"x":{"sbs":{"r":1,"i":["338778"],"z":["10302"],"p":["MBE"]}}},
 {"s":"DESIGN CONSTRUCTS","n":[["Design Constructs",1]],"x":{"ocp":{"r":1,"a":117400,"l":"2011-08-26","i":["20110822021"]}}},
 {"s":"DESIGN ENGINEERING","n":[["Design Engineering",1]],"x":{"ocp":{"r":1,"a":42203,"l":"2003-10-15","i":["20031014011"]}}},
-{"s":"DESIGN EXCAVATION AND CONSTRUCTION","n":[["Design, Excavation, and Construction, Inc.",1]],"x":{"dol":{"r":1,"i":["26-666IL-CR"],"z":["14001"]}}},
-{"s":"DESIGN FARM","n":[["DESIGN FARM INC",1]],"x":{"irs":{"r":1,"i":["352832621"],"z":["12440"]}}},
-{"s":"DESIGN FC","n":[["DESIGN FC INC",1]],"x":{"irs":{"r":1,"i":["873617461"],"z":["11216"]}}},
-{"s":"DESIGN FOR AMERICA","n":[["DESIGN FOR AMERICA INC",1]],"x":{"irs":{"r":1,"i":["874502997"],"z":["10279"]}}},
-{"s":"DESIGN FUTURES FORUM","n":[["DESIGN FUTURES FORUM INC",1]],"x":{"irs":{"r":1,"i":["884046815"],"z":["12207"]}}}
+{"s":"DESIGN EXCAVATION AND CONSTRUCTION","n":[["Design, Excavation, and Construction, Inc.",1]],"x":{"dol":{"r":1,"i":["26-666IL-CR"],"z":["14001"]}}}
 ]}

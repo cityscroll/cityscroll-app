@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":62,"first_ordinal":104447,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d8e51aac91dba589","shard":62,"first_ordinal":104447,"entries":[
 {"s":"NEWMARK PARTNERS","n":[["Newmark Partners LP",4]],"x":{"ocp":{"r":1,"a":228450,"l":"2024-09-05","i":["20240829108"]},"cbr":{"r":2,"a":294450,"l":"2026-06-27","i":["CT102520268808293","CT102520248804745"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":228450,"l":"2024-08-28","i":["CT1-025-20248804745"]}}},
 {"s":"NEWMARK SOLUTIONS","n":[["NEWMARK SOLUTIONS CORP",1],["Newmark Solutions Corp.",1]],"x":{"sbs":{"r":1,"i":["14804"],"z":["11416"],"p":["MBE"]},"dol":{"r":1,"i":["25-64CCC-CR"],"z":["11101"]}}},
 {"s":"NEWMARK VALUATION ADVISORY","n":[["NEWMARK VALUATION & ADVISORY LLC",1]],"x":{"dbe":{"r":1,"i":["NEWMARK VALUATION & ADVISORY LLC"]}}},
@@ -469,7 +469,7 @@
 {"s":"NIEBLES HEALTH COVERAGE COUNSELOR","n":[["Niebles Health Coverage Counselor LLC",1]],"x":{"sbs":{"r":1,"i":["339267"],"z":["11378"],"p":["MBE","WBE"]}}},
 {"s":"NIEDERHOFFER FOUNDATION","n":[["NIEDERHOFFER FOUNDATION",1]],"x":{"irs":{"r":1,"i":["141858361"],"z":["10023"]}}},
 {"s":"NIELSEN COMPANY (US)","n":[["Nielsen Company (US), LLC",1]],"x":{"ocp":{"r":1,"a":710274,"l":"2013-10-16","i":["20131007018"]}}},
-{"s":"NIELSEN CONSUMER","n":[["NIELSEN CONSUMER LLC",2]],"x":{"cbr":{"r":2,"a":40000,"l":"2025-11-24","i":["CT181620261407413","CT181620251409151"],"m":["Non-M/WBE"]}}},
+{"s":"NIELSEN CONSUMER","n":[["NIELSEN CONSUMER LLC",4]],"x":{"cbr":{"r":3,"a":60000,"l":"2026-11-27","i":["CT181620271407622","CT181620261407413","CT181620251409151"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-11-27","i":["CT181620271407622"],"m":["Non-M/WBE"]}}},
 {"s":"NIELSEN FORD OF MORRISTOWN","n":[["Nielsen Ford of Morristown Inc",4]],"x":{"ocp":{"r":1,"a":391851,"l":"2026-03-25","i":["20260319013"]},"cbr":{"r":1,"a":391851,"l":"2026-03-18","i":["CT185720268804655"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":391851,"l":"2026-03-18","i":["CT1-857-20268804655"]},"cbv":{"r":1,"l":"2026-03-18","i":["CT185720268804655"],"m":["Non-M/WBE"]}}},
 {"s":"NIELSEN KELLERMAN","n":[["NIELSEN KELLERMAN CO",3]],"x":{"cbr":{"r":2,"a":3600,"l":"2026-10-08","i":["CT181620271405297","CT181620251400559"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-10-08","i":["CT181620271405297"],"m":["Non-M/WBE"]}}},
 {"s":"NIELSEN MEDIA RESEARCH","n":[["Nielsen Media Research, Inc.",1]],"x":{"ocp":{"r":1,"a":100000,"l":"2008-07-28","i":["20080722009"]}}},

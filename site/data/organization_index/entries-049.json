@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":49,"first_ordinal":82693,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d8e51aac91dba589","shard":49,"first_ordinal":82693,"entries":[
 {"s":"KRISHENDAT ROOPNARINE","n":[["Krishendat Roopnarine",1]],"x":{"ocp":{"r":1,"a":5750,"l":"2022-06-09","i":["20220603105"]}}},
 {"s":"KRISHNA CONTRACTING","n":[["KRISHNA CONTRACTING INC.",2],["KRISHNA CONTRACTING INC",1],["Krishna Contracting Inc",1],["Krishna Contracting Inc.",1],["Krishna Contracting, Inc.",1]],"x":{"ocp":{"r":1,"a":389305,"l":"2024-02-06","i":["20240131109"]},"ppt":{"r":1,"a":989305,"l":"2024-01-30","i":["CT1-856-20248805288"]},"dbe":{"r":1,"i":["KRISHNA CONTRACTING INC"]},"sbs":{"r":1,"i":["100996"],"z":["11369"],"p":["MBE","WBE"]},"dol":{"r":1,"i":["25-65GA8-CR"],"z":["11369"]},"sca":{"r":1,"i":["KRISHNA CONTRACTING, INC."],"z":["11369"]}}},
 {"s":"KRISHTI","n":[["KRISHTI INC",1]],"x":{"irs":{"r":1,"i":["992119552"],"z":["11428"]}}},

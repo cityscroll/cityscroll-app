@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":69,"first_ordinal":116488,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d8e51aac91dba589","shard":69,"first_ordinal":116488,"entries":[
 {"s":"PROCESSING FOUNDATION","n":[["PROCESSING FOUNDATION",1]],"x":{"irs":{"r":1,"i":["460830259"],"z":["10002"]}}},
 {"s":"PROCESSIONAL ARTS WORKSHOP","n":[["PROCESSIONAL ARTS WORKSHOP",1]],"x":{"irs":{"r":1,"i":["261650956"],"z":["12571"]}}},
 {"s":"PROCIDA BEREAN","n":[["PROCIDA BEREAN LLC",1]],"x":{"dbe":{"r":1,"i":["PROCIDA BEREAN LLC"]}}},
@@ -1290,7 +1290,7 @@
 {"s":"PURSUIT SPE","n":[["PURSUIT SPE LLC",1]],"x":{"dbe":{"r":1,"i":["PURSUIT SPE LLC"]}}},
 {"s":"PURSUIT TRANSFORMATION","n":[["PURSUIT TRANSFORMATION COMPANY INC",3]],"x":{"cbr":{"r":1,"a":1890761.25,"l":"2024-09-30","i":["CT126020258802666"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["PURSUIT TRANSFORMATION COMPANY INC"]},"irs":{"r":1,"i":["611652332"],"z":["11101"]}}},
 {"s":"PURTILL PLUMBING","d":[["Purtill Plumbing",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["24-64E8D-CR"],"z":["14127"]}}},
-{"s":"PURVIS SYSTEMS","n":[["PURVIS SYSTEMS, INCORPORATED",6],["Purvis Systems, Inc.",3],["Purvis Systems, Inc",2],["PURVIS SYSTEMS INCORPORATED",1],["PURVIS Systems Incorporated",1]],"x":{"ocp":{"r":6,"a":149102367.22,"l":"2026-06-16","c":6,"i":["20260610055","20241205022","20240607116","20171227020","20050414014"]},"cbr":{"r":2,"a":54114608.45,"l":"2026-06-09","i":["CT105720268807736","CT105720258804127"],"m":["Non-M/WBE"]},"ppt":{"r":3,"a":73168364.49,"l":"2026-06-09","i":["CT1-057-20268807736","CT1-057-20258804127","CT1-057-20248807180"]},"cbv":{"r":1,"l":"2026-06-09","i":["CT105720268807736"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["PURVIS SYSTEMS INCORPORATED"]}}},
+{"s":"PURVIS SYSTEMS","n":[["PURVIS SYSTEMS, INCORPORATED",5],["Purvis Systems, Inc.",3],["Purvis Systems, Inc",2],["PURVIS SYSTEMS INCORPORATED",1],["PURVIS Systems Incorporated",1]],"x":{"ocp":{"r":6,"a":149102367.22,"l":"2026-06-16","c":6,"i":["20260610055","20241205022","20240607116","20171227020","20050414014"]},"cbr":{"r":2,"a":54114608.45,"l":"2026-06-09","i":["CT105720268807736","CT105720258804127"],"m":["Non-M/WBE"]},"ppt":{"r":3,"a":73168364.49,"l":"2026-06-09","i":["CT1-057-20268807736","CT1-057-20258804127","CT1-057-20248807180"]},"dbe":{"r":1,"i":["PURVIS SYSTEMS INCORPORATED"]}}},
 {"s":"PUSH FOR EMPOWERED PREGNANCY","n":[["PUSH FOR EMPOWERED PREGNANCY",1]],"x":{"irs":{"r":1,"i":["863112675"],"z":["10536"]}}},
 {"s":"PUSH PAST PAST PAIN SUPPORT GROUP","n":[["PUSH PAST PAST PAIN SUPPORT GROUP",1]],"x":{"irs":{"r":1,"i":["871185597"],"z":["11691"]}}},
 {"s":"PUSH PHYSICAL THEATRE","n":[["PUSH PHYSICAL THEATRE INC",1]],"x":{"irs":{"r":1,"i":["264739220"],"z":["14614"]}}},

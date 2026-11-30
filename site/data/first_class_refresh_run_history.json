@@ -1,18 +1,18 @@
 {
   "schema": "cityscroll.first_class_refresh_run_history.v1",
-  "generated_at": "2026-11-28T16:46:23.184Z",
+  "generated_at": "2026-11-30T20:49:06.905Z",
   "run": {
-    "run_id": "github-actions:46161660377:1",
-    "github_run_id": 46161660377,
-    "run_url": "https://github.com/cityscroll/cityscroll-app/actions/runs/46161660377",
+    "run_id": "github-actions:46497810053:1",
+    "github_run_id": 46497810053,
+    "run_url": "https://github.com/cityscroll/cityscroll-app/actions/runs/46497810053",
     "trigger": "schedule",
-    "started_at": "2026-11-28T15:49:50Z",
-    "finished_at": "2026-11-28T16:46:23.184Z",
-    "code_revision": "447d7360bebee5fc732f869c712ec238b1abf13d"
+    "started_at": "2026-11-30T19:45:29Z",
+    "finished_at": "2026-11-30T20:49:06.905Z",
+    "code_revision": "d36c24a13047bab6eef33d0e69d8a0e7f862e707"
   },
   "total": 57,
-  "due_count": 43,
-  "published_count": 35,
+  "due_count": 44,
+  "published_count": 34,
   "datasets": [
     {
       "id": "agency-constellation",
@@ -224,11 +224,11 @@
     {
       "id": "address-geography-refresh",
       "public_artifact_path": "site/data/meeting-geography-backfill/manifest.json",
-      "due": false,
-      "acquisition_status": "not_due",
-      "builder_status": "not_due",
+      "due": true,
+      "acquisition_status": "succeeded",
+      "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
-      "published": false
+      "published": true
     },
     {
       "id": "meetings-domain",
@@ -432,19 +432,19 @@
       "id": "property-domain",
       "public_artifact_path": "site/data/property_domain_observations.json",
       "due": true,
-      "acquisition_status": "succeeded",
+      "acquisition_status": "failed",
       "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
-      "published": true
+      "published": false
     },
     {
       "id": "property-resident",
       "public_artifact_path": "site/data/property_resident_snapshot.json",
       "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "succeeded",
+      "acquisition_status": "failed",
+      "builder_status": "skipped",
       "rebuild_status": "succeeded",
-      "published": true
+      "published": false
     },
     {
       "id": "rules-domain",
@@ -529,6 +529,24 @@
     }
   ],
   "prior_runs": [
+    {
+      "run_id": "github-actions:46280568724:1",
+      "trigger": "schedule",
+      "started_at": "2026-11-29T15:52:42Z",
+      "finished_at": "2026-11-29T16:21:25.232Z",
+      "due_count": 14,
+      "published_count": 11,
+      "receipt_sha256": "sha256:92946884b00b9f31e24584c4e87e15acd445970a2cc2331d78f9a113ff05cf3f"
+    },
+    {
+      "run_id": "github-actions:46161660377:1",
+      "trigger": "schedule",
+      "started_at": "2026-11-28T15:49:50Z",
+      "finished_at": "2026-11-28T16:46:23.184Z",
+      "due_count": 43,
+      "published_count": 35,
+      "receipt_sha256": "sha256:9b622ca31fda4bcda9ab1327f3f67a42f3e6cb4b4c014d13c08acd6d825260d0"
+    },
     {
       "run_id": "github-actions:46037765722:1",
       "trigger": "schedule",

@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":45,"first_ordinal":75696,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d8e51aac91dba589","shard":45,"first_ordinal":75696,"entries":[
 {"s":"JAKLITSCH/GARDNER ARCHITECTS","n":[["Jaklitsch/Gardner Architects PC",2],["JAKLITSCH/GARDNER ARCHITECTS PC",1]],"d":[["Jaklitsch/Gardner Architects",1]],"x":{"ocp":{"r":1,"a":6000000,"l":"2016-06-13","i":["20160606016"]},"dbe":{"r":1,"i":["JAKLITSCH/GARDNER ARCHITECTS PC"]},"dol":{"r":2,"v":["dba","name"],"i":["25-67NSV-CR"],"z":["10018"]}}},
 {"s":"JAKOBIES","n":[["Jakobies LLC",1]],"x":{"sbs":{"r":1,"i":["340827"],"z":["10036"],"p":["MBE"]}}},
 {"s":"JAKSMA FOUNDATION","n":[["JAKSMA FOUNDATION",1]],"x":{"irs":{"r":1,"i":["413021047"],"z":["10466"]}}},
@@ -959,7 +959,7 @@
 {"s":"JEPHTHA FOUNDATION","n":[["JEPHTHA FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["413123907"],"z":["11746"]}}},
 {"s":"JERALD L HOOVER PRODUCTION","n":[["JERALD L HOOVER PRODUCTION LLC",2]],"x":{"cbr":{"r":1,"a":25000,"l":"2026-01-29","i":["CT104020263091141"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-01-29","i":["CT104020263091141"],"m":["Non-M/WBE"]}}},
 {"s":"JERAMY T DINGMAN","n":[["Jeramy T. Dingman",1]],"x":{"dol":{"r":1,"i":["26-66HRK-CR"],"z":["12810"]}}},
-{"s":"JERE C EATON","n":[["JERE C EATON",11]],"x":{"cbr":{"r":7,"a":68279.32,"l":"2026-08-25","c":7,"i":["CT112520278802530","CT184620268807253","CT112520268805325","CT184620268804820","CT184620258807720"],"m":["Black American"]},"cbv":{"r":4,"l":"2026-08-25","i":["CT112520278802530","CT184620268807253","CT112520268805325","CT184620268804820"],"m":["Black American"]}}},
+{"s":"JERE C EATON","n":[["JERE C EATON",12]],"x":{"cbr":{"r":8,"a":77160.57,"l":"2026-11-28","c":8,"i":["CT184620278803955","CT112520278802530","CT184620268807253","CT112520268805325","CT184620268804820"],"m":["Black American"]},"cbv":{"r":4,"l":"2026-08-25","i":["CT112520278802530","CT184620268807253","CT112520268805325","CT184620268804820"],"m":["Black American"]}}},
 {"s":"JERE S HARDWARE","n":[["JERE'S HARDWARE CO",8]],"x":{"cbr":{"r":6,"a":43551.45,"l":"2026-04-30","c":6,"i":["CT184620268807296","CT184620268807048","CT184620258808110","CT184620258806937","CT184620258805563"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-04-30","i":["CT184620268807296","CT184620268807048"],"m":["Non-M/WBE"]}}},
 {"s":"JERE SOLUTIONS","n":[["JERE SOLUTIONS CORP.",1]],"x":{"sbs":{"r":1,"i":["371478"],"z":["11369"],"p":["MBE"]}}},
 {"s":"JEREMIAH FELICIA ADEROJU FOUNDATION","n":[["JEREMIAH & FELICIA ADEROJU FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["823268898"],"z":["11236"]}}},

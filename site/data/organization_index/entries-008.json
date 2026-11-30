@@ -1,4 +1,7 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":8,"first_ordinal":13113,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d8e51aac91dba589","shard":8,"first_ordinal":13110,"entries":[
+{"s":"ATSB TUTORING","n":[["ATSB TUTORING INC",1]],"x":{"irs":{"r":1,"i":["861604341"],"z":["11581"]}}},
+{"s":"ATSQUAREONE","n":[["ATSQUAREONE INC",1]],"x":{"irs":{"r":1,"i":["991662506"],"z":["11355"]}}},
+{"s":"ATT SPORTS","n":[["ATT Sports, Inc.",1]],"x":{"dol":{"r":1,"i":["25-65OZJ-CR"],"z":["08009"]}}},
 {"s":"ATTA ELEVATORS NEW YORK","n":[["Atta Elevators New York Inc.",1]],"x":{"dol":{"r":1,"i":["26-69E94-CR"],"z":["11249"]}}},
 {"s":"ATTACHMATE","n":[["Attachmate Corporation",1]],"x":{"ocp":{"r":1,"a":112220.51,"l":"2016-09-07","i":["20160830020"]}}},
 {"s":"ATTAINABLE FERTILITY FOUNDATION","n":[["ATTAINABLE FERTILITY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["991919547"],"z":["10006"]}}},
@@ -1592,7 +1595,7 @@
 {"s":"BANDWIDTH PICTURES","n":[["BANDWIDTH PICTURES INC",1]],"x":{"irs":{"r":1,"i":["393204135"],"z":["11205"]}}},
 {"s":"BANEINU","n":[["BANEINU INC",1]],"x":{"irs":{"r":1,"i":["923981305"],"z":["11691"]}}},
 {"s":"BANFI VINTNERS FOUNDATION","n":[["BANFI VINTNERS FOUNDATION",1]],"x":{"irs":{"r":1,"i":["112622792"],"z":["11747"]}}},
-{"s":"BANFIELD SERVICES","n":[["BANFIELD SERVICES",2]],"x":{"cbr":{"r":1,"a":25000,"l":"2025-11-29","i":["CT104020263051489"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2025-11-29","i":["CT104020263051489"],"m":["Non-M/WBE"]}}},
+{"s":"BANFIELD SERVICES","n":[["BANFIELD SERVICES",1]],"x":{"cbr":{"r":1,"a":25000,"l":"2025-11-29","i":["CT104020263051489"],"m":["Non-M/WBE"]}}},
 {"s":"BANG GROUP","n":[["BANG GROUP INC",1]],"x":{"irs":{"r":1,"i":["133836585"],"z":["10014"]}}},
 {"s":"BANG ON A CAN","n":[["BANG ON A CAN INC",1]],"x":{"irs":{"r":1,"i":["133392963"],"z":["11217"]}}},
 {"s":"BANGA AMERICA","n":[["Banga America Inc.",1]],"x":{"dol":{"r":1,"i":["25-6HAJ4-CR"],"z":["11040"]}}},
@@ -1718,7 +1721,5 @@
 {"s":"BARB S BEER FOUNDATION","n":[["BARB S BEER FOUNDATION",1]],"x":{"irs":{"r":1,"i":["471008276"],"z":["11530"]}}},
 {"s":"BARBAD CHAMBER ORCHESTRA","n":[["BARBAD CHAMBER ORCHESTRA INC",1]],"x":{"irs":{"r":1,"i":["134164450"],"z":["10021"]}}},
 {"s":"BARBADIAN EX POLICE ASSOCIATION","n":[["BARBADIAN EX POLICE ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["850514376"],"z":["11213"]}}},
-{"s":"BARBADOS CANCER ASSOCIATION USA INC-BACA","n":[["BARBADOS CANCER ASSOCIATION USA INC-BACA",1]],"x":{"irs":{"r":1,"i":["202104050"],"z":["11202"]}}},
-{"s":"BARBADOS DIASPORA COLLABORATIVE USA - BDC USA -","n":[["BARBADOS DIASPORA COLLABORATIVE USA - BDC USA - INC",1]],"x":{"irs":{"r":1,"i":["461694268"],"z":["10607"]}}},
-{"s":"BARBADOS NURSES ASSOCIATION OF AMERICA","n":[["BARBADOS NURSES ASSOCIATION OF AMERICA INC",1]],"x":{"irs":{"r":1,"i":["136616424"],"z":["11203"]}}}
+{"s":"BARBADOS CANCER ASSOCIATION USA INC-BACA","n":[["BARBADOS CANCER ASSOCIATION USA INC-BACA",1]],"x":{"irs":{"r":1,"i":["202104050"],"z":["11202"]}}}
 ]}

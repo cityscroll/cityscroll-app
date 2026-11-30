@@ -1,4 +1,7 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":7,"first_ordinal":11484,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d8e51aac91dba589","shard":7,"first_ordinal":11481,"entries":[
+{"s":"ART OF ADVOCACY","n":[["ART OF ADVOCACY INC",1]],"x":{"irs":{"r":1,"i":["993599620"],"z":["14075"]}}},
+{"s":"ART OF BROOKLYN FESTIVAL","n":[["ART OF BROOKLYN FESTIVAL",1]],"x":{"irs":{"r":1,"i":["453980747"],"z":["11209"]}}},
+{"s":"ART OF CANTONESE OPERA ASSOCIATION","n":[["ART OF CANTONESE OPERA ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["201327526"],"z":["10013"]}}},
 {"s":"ART OF ENTERTAINMENT MEDIA","n":[["Art Of Entertainment Media Inc",1]],"x":{"sbs":{"r":1,"i":["369005"],"z":["11216"],"p":["MBE"]}}},
 {"s":"ART OF EXPRESSION","n":[["ART OF EXPRESSION INC",1]],"x":{"irs":{"r":1,"i":["462375429"],"z":["10001"]}}},
 {"s":"ART OF FACES","n":[["Art of Faces LLC",1]],"x":{"sbs":{"r":1,"i":["370825"],"z":["11201"],"p":["MBE","WBE"]}}},
@@ -1624,8 +1627,5 @@
 {"s":"ATS BUS","n":[["ATS Bus Corp.",1]],"x":{"sbs":{"r":1,"i":["331779"],"z":["11207"],"p":["WBE"]}}},
 {"s":"ATS CAULKING SUPPLY","n":[["ATS CAULKING SUPPLY, INC.",1],["ATS Caulking Supply, Inc",1]],"x":{"dol":{"r":1,"i":["25-64HPX-CR"],"z":["10973"]},"sca":{"r":1,"i":["ATS CAULKING SUPPLY, INC"],"z":["10940"]}}},
 {"s":"ATS MEMORIAL FUND","n":[["ATS MEMORIAL FUND INC",1]],"x":{"irs":{"r":1,"i":["202199114"],"z":["11433"]}}},
-{"s":"ATS+PARTNERS","d":[["ATS+PARTNERS",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["3621"],"z":["10006"],"p":["MBE","WBE"]}}},
-{"s":"ATSB TUTORING","n":[["ATSB TUTORING INC",1]],"x":{"irs":{"r":1,"i":["861604341"],"z":["11581"]}}},
-{"s":"ATSQUAREONE","n":[["ATSQUAREONE INC",1]],"x":{"irs":{"r":1,"i":["991662506"],"z":["11355"]}}},
-{"s":"ATT SPORTS","n":[["ATT Sports, Inc.",1]],"x":{"dol":{"r":1,"i":["25-65OZJ-CR"],"z":["08009"]}}}
+{"s":"ATS+PARTNERS","d":[["ATS+PARTNERS",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["3621"],"z":["10006"],"p":["MBE","WBE"]}}}
 ]}
