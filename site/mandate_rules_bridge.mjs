@@ -256,8 +256,16 @@ export function buildMandateRulesBridgeView(agencyIdOrName, sources = {}) {
 
 /**
  * Compact HTML for constellation embedding (#mandates-rules).
- * Omits entirely when empty — no absence disclaimers.
+ * Omits entirely when both sides are empty — no absence disclaimers at the
+ * card level. When the card stands on mandates but the Rules-lens side found
+ * no filings, the rules side stays present as a stated in-window zero: the
+ * Rules-lens City Record window rolls, so a silently missing side would read
+ * as "never looked" rather than "looked, none in window".
  */
+export const MANDATE_RULES_WINDOW_EMPTY_COPY = Object.freeze(
+  "No rules filings from this agency are in the current City Record window.",
+);
+
 export function renderMandateRulesBridgeSection(view) {
   if (!view || view.status !== "matched") return "";
   const counts = view.counts || {};
@@ -305,9 +313,12 @@ export function renderMandateRulesBridgeSection(view) {
     }</ul>`
     : "";
 
-  const rulesList = (view.rules_items || []).length
+  const rulesFilings = view.rules_items || [];
+  const rulesWindowEmpty = rulesFilings.length === 0
+    && (Number(counts.rules_filings) || 0) === 0;
+  const rulesList = rulesFilings.length
     ? `<ul class="node-record-list mandate-rules-filings" data-bridge-side="rules">${
-      view.rules_items.map((item) => {
+      rulesFilings.map((item) => {
         const label = item.href
           ? constellationLink({ href: item.href, label: item.label, className: "agency-edge-link", attributes: { "data-subject-ref": item.subject_ref || "" }, escape: esc })
           : esc(item.label);
@@ -318,7 +329,11 @@ export function renderMandateRulesBridgeSection(view) {
         </li>`;
       }).join("")
     }</ul>`
-    : "";
+    : (rulesWindowEmpty
+      ? `<ul class="node-record-list mandate-rules-filings mandate-rules-window-empty" data-bridge-side="rules" data-rules-window-empty="true">
+      <li class="node-record mandate-rules-filing-empty"><div class="node-record-main">${esc(MANDATE_RULES_WINDOW_EMPTY_COPY)}</div></li>
+    </ul>`
+      : "");
 
   const parts = [];
   if (mandateList) {
