@@ -52,6 +52,10 @@ export const START_HOMEPAGE_HTML = `<!doctype html>
     <section class="start-records" aria-labelledby="start-records-title">
       <h2 id="start-records-title"><a href="/browse/">CityScroll Data Hub</a></h2>
       <p>The hub links public records from many city sources. Its coverage is wider than the City Record alone. Open a record. Follow what it connects to. Then see what you can do next.</p>
+      <ul>
+        <li><a href="/browse/exams/">Browse civil service exams</a></li>
+        <li><a href="/browse/meetings/">Browse government meetings, including community boards</a></li>
+      </ul>
       <p><a href="/guide/reference/sources-and-coverage/">See where these records come from</a></p>
     </section>
 
