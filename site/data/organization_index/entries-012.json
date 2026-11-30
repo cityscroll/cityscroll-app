@@ -1,4 +1,6 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":12,"first_ordinal":20015,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d8e51aac91dba589","shard":12,"first_ordinal":20013,"entries":[
+{"s":"BRAVEHEART ANIMAL SANCTUARY","n":[["BRAVEHEART ANIMAL SANCTUARY INC",1]],"x":{"irs":{"r":1,"i":["851155505"],"z":["11933"]}}},
+{"s":"BRAVEHEARTS MOVE NEW YORK","n":[["BRAVEHEARTS MOVE NEW YORK",1]],"x":{"irs":{"r":1,"i":["813593742"],"z":["12553"]}}},
 {"s":"BRAVEN SOLUTIONS","n":[["BRAVEN SOLUTIONS LLC",4],["Braven Solutions LLC",1]],"x":{"cbr":{"r":3,"a":75000,"l":"2026-08-21","i":["CT104020273005592","CT104020253165773","CT104020253050252"],"m":["Black American"]},"cbv":{"r":1,"l":"2026-08-21","i":["CT104020273005592"],"m":["Black American"]},"sbs":{"r":1,"i":["371892"],"z":["10011"],"p":["MBE"]}}},
 {"s":"BRAVER ANGELS","n":[["BRAVER ANGELS INC",1]],"x":{"irs":{"r":1,"i":["133400377"],"z":["10017"]}}},
 {"s":"BRAVER CHARITABLE FOUNDATION","n":[["BRAVER CHARITABLE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["810945657"],"z":["11218"]}}},
@@ -1578,7 +1580,5 @@
 {"s":"BROOKLYN SECTIONAL NATIONAL COUNCIL OF JEWISH WOMEN","n":[["Brooklyn Sectional National Council of Jewish Women",1]],"x":{"ocp":{"r":1,"a":1450710,"l":"2026-06-12","i":["20260608020"]}}},
 {"s":"BROOKLYN SELTZER MUSEUM","n":[["BROOKLYN SELTZER MUSEUM INC",1]],"x":{"irs":{"r":1,"i":["932597311"],"z":["11208"]}}},
 {"s":"BROOKLYN SERVICE ASSOCIATION","n":[["BROOKLYN SERVICE ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["474736310"],"z":["11215"]}}},
-{"s":"BROOKLYN SEVENTH-DAY ADVENTIST SCHOOL","n":[["BROOKLYN SEVENTH-DAY ADVENTIST SCHOOL",1]],"x":{"irs":{"r":1,"i":["113004827"],"z":["11230"]}}},
-{"s":"BROOKLYN SITE 3","n":[["Brooklyn Site 3 Corp.",1]],"x":{"ocp":{"r":1,"a":4569245,"l":"2004-09-03","i":["20040831002"]}}},
-{"s":"BROOKLYN SOCCER FOUNDATION","n":[["BROOKLYN SOCCER FOUNDATION INC",2]],"x":{"irs":{"r":2,"i":["365068915","882915371"],"z":["10118","11216"]}}}
+{"s":"BROOKLYN SEVENTH-DAY ADVENTIST SCHOOL","n":[["BROOKLYN SEVENTH-DAY ADVENTIST SCHOOL",1]],"x":{"irs":{"r":1,"i":["113004827"],"z":["11230"]}}}
 ]}

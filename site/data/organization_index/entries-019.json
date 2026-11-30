@@ -1,4 +1,7 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":19,"first_ordinal":31670,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d8e51aac91dba589","shard":19,"first_ordinal":31667,"entries":[
+{"s":"CLOTHING TOOL FUND OF THE ELECTRICAL INDUSTRY TR","n":[["CLOTHING & TOOL FUND OF THE ELECTRICAL INDUSTRY TR",1]],"x":{"irs":{"r":1,"i":["113105790"],"z":["11365"]}}},
+{"s":"CLOUD AND THINGS","d":[["Cloud and Things",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["3897"],"z":["12180"],"p":["MBE"]}}},
+{"s":"CLOUD CONTINEO","n":[["Cloud Contineo Inc.",1]],"x":{"sbs":{"r":1,"i":["379323"],"z":["11209"],"p":["MBE","WBE"]}}},
 {"s":"CLOUD COPILOT","d":[["Cloud Copilot",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["100615"],"z":["34275"],"p":["MBE","WBE"]}}},
 {"s":"CLOUD DANCERS FOUNDATION","n":[["CLOUD DANCERS FOUNDATION",1]],"x":{"irs":{"r":1,"i":["841728591"],"z":["10065"]}}},
 {"s":"CLOUD FOREST FUND","n":[["CLOUD FOREST FUND",1]],"x":{"irs":{"r":1,"i":["920769384"],"z":["11040"]}}},
@@ -1235,7 +1238,7 @@
 {"s":"COMMON THREADS PROJECT","n":[["COMMON THREADS PROJECT",1]],"x":{"irs":{"r":1,"i":["814212971"],"z":["10038"]}}},
 {"s":"COMMON TIME","n":[["COMMON TIME",1]],"x":{"irs":{"r":1,"i":["161243851"],"z":["14903"]}}},
 {"s":"COMMON VISUAL DATA FOUNDATION","n":[["COMMON VISUAL DATA FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["813042406"],"z":["10044"]}}},
-{"s":"COMMONPOINT NY","n":[["COMMONPOINT NY INC",45],["Commonpoint NY Inc",11]],"x":{"ocp":{"r":11,"a":24947277,"l":"2026-07-15","c":11,"i":["20260709013","20260709014","20260701013","20260626024","20260624013"]},"cbr":{"r":22,"a":170948285,"l":"2026-10-27","c":22,"i":["CT104020279761550","CT185020278802295","CT126020278801344","CT126020278801586","CT126020278801618"],"m":["Non-M/WBE"]},"ppt":{"r":6,"a":15078186,"l":"2026-07-08","c":6,"i":["CT1-260-20278800777","CT1-260-20278800778","CT1-260-20278800882","CT1-125-20278800196","CT1-125-20278800291"]},"cbv":{"r":16,"l":"2026-10-27","c":16,"i":["CT104020279761550","CT126020278801344","CT126020278801586","CT126020278801618","CT126020278801619"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["113071518"],"z":["11362"]}}},
+{"s":"COMMONPOINT NY","n":[["COMMONPOINT NY INC",46],["Commonpoint NY Inc",11]],"x":{"ocp":{"r":11,"a":24947277,"l":"2026-07-15","c":11,"i":["20260709013","20260709014","20260701013","20260626024","20260624013"]},"cbr":{"r":22,"a":170948285,"l":"2026-10-27","c":22,"i":["CT104020279761550","CT185020278802295","CT126020278801344","CT126020278801586","CT126020278801618"],"m":["Non-M/WBE"]},"ppt":{"r":6,"a":15078186,"l":"2026-07-08","c":6,"i":["CT1-260-20278800777","CT1-260-20278800778","CT1-260-20278800882","CT1-125-20278800196","CT1-125-20278800291"]},"cbv":{"r":17,"l":"2026-10-27","c":17,"i":["CT104020279761550","CT185020278802295","CT126020278801344","CT126020278801586","CT126020278801618"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["113071518"],"z":["11362"]}}},
 {"s":"COMMONS PROJECT FOUNDATION","n":[["COMMONS PROJECT FOUNDATION",1]],"x":{"irs":{"r":1,"i":["833933549"],"z":["10151"]}}},
 {"s":"COMMONUNITY LEARNING","n":[["COMMONUNITY LEARNING",2]],"x":{"cbr":{"r":1,"a":25000,"l":"2026-11-18","i":["CT104020273050580"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-11-18","i":["CT104020273050580"],"m":["Non-M/WBE"]}}},
 {"s":"COMMONWEAL FOUNDATION","n":[["COMMONWEAL FOUNDATION",1]],"x":{"irs":{"r":1,"i":["133174407"],"z":["10115"]}}},
@@ -1614,8 +1617,5 @@
 {"s":"COMMUNITY IN PARTICULAR","n":[["COMMUNITY IN PARTICULAR INC",1]],"x":{"irs":{"r":1,"i":["934293868"],"z":["11225"]}}},
 {"s":"COMMUNITY INCLUSION","n":[["COMMUNITY INCLUSION INC",1]],"x":{"irs":{"r":1,"i":["311676018"],"z":["14701"]}}},
 {"s":"COMMUNITY INCLUSION DEVELOPMENT ALLIANCE","n":[["COMMUNITY INCLUSION & DEVELOPMENT ALLIANCE INC",4],["COMMUNITY INCLUSION & DEVELOPMENT ALLIANCE INC.",1]],"x":{"cbr":{"r":2,"a":50000,"l":"2026-04-24","i":["CT104020263175189","CT104020253083432"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-04-24","i":["CT104020263175189"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["COMMUNITY INCLUSION & DEVELOPMENT ALLIANCE INC."]},"irs":{"r":1,"i":["814707052"],"z":["11361"]}}},
-{"s":"COMMUNITY INITIATIVE OF NC","n":[["COMMUNITY INITIATIVE OF NC",1]],"x":{"irs":{"r":1,"i":["813983435"],"z":["10030"]}}},
-{"s":"COMMUNITY INQUIRY PROJECT","n":[["COMMUNITY INQUIRY PROJECT",1]],"x":{"irs":{"r":1,"i":["413892149"],"z":["10040"]}}},
-{"s":"COMMUNITY INSPIRATION COLLECTIVE","n":[["COMMUNITY INSPIRATION COLLECTIVE",1]],"x":{"irs":{"r":1,"i":["934295655"],"z":["14203"]}}},
-{"s":"COMMUNITY INTEGRATED SERVICES","n":[["COMMUNITY INTEGRATED SERVICES INC",1]],"x":{"irs":{"r":1,"i":["510239152"],"z":["14510"]}}}
+{"s":"COMMUNITY INITIATIVE OF NC","n":[["COMMUNITY INITIATIVE OF NC",1]],"x":{"irs":{"r":1,"i":["813983435"],"z":["10030"]}}}
 ]}

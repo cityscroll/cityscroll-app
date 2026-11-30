@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":42,"first_ordinal":70880,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d8e51aac91dba589","shard":42,"first_ordinal":70880,"entries":[
 {"s":"IGLESIA BAUTISTA HISPANA BET EL","n":[["IGLESIA BAUTISTA HISPANA BET EL",1]],"x":{"irs":{"r":1,"i":["300127305"],"z":["11428"]}}},
 {"s":"IGLESIA BAUTISTA LA LUZ DEL MUNDO","n":[["IGLESIA BAUTISTA LA LUZ DEL MUNDO",1]],"x":{"irs":{"r":1,"i":["332888535"],"z":["10960"]}}},
 {"s":"IGLESIA BAUTISTA LA PALABRA","n":[["IGLESIA BAUTISTA LA PALABRA",1]],"x":{"irs":{"r":1,"i":["580524380"],"z":["11368"]}}},

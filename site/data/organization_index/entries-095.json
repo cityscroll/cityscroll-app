@@ -1,4 +1,8 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":95,"first_ordinal":160205,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d8e51aac91dba589","shard":95,"first_ordinal":160202,"entries":[
+{"s":"YOUTH ADVOCATE PROGRAMS","n":[["YOUTH ADVOCATE PROGRAMS, INC.",10],["YOUTH ADVOCATE PROGRAMS INC",1]],"x":{"ocp":{"r":6,"a":6518004.49,"l":"2024-06-28","c":6,"i":["20240624114","20230626111","20220808105","20210809110","20200204006"]},"ppt":{"r":4,"a":3026414.99,"l":"2024-06-21","i":["CT1-068-20258800173","CT1-068-20248800981","CT1-068-20238800765","CT1-068-20228801543"]},"dbe":{"r":1,"i":["YOUTH ADVOCATE PROGRAMS INC"]}}},
+{"s":"YOUTH AGAINST SLAVERY MOVEMENT","n":[["YOUTH AGAINST SLAVERY MOVEMENT",1]],"x":{"irs":{"r":1,"i":["853185074"],"z":["12207"]}}},
+{"s":"YOUTH ALTERNATIVES TO INCARCERATION","n":[["YOUTH ALTERNATIVES TO INCARCERATION INC",1]],"x":{"irs":{"r":1,"i":["874099613"],"z":["10543"]}}},
+{"s":"YOUTH AMERICA","n":[["YOUTH AMERICA INC",1]],"x":{"irs":{"r":1,"i":["112687095"],"z":["11210"]}}},
 {"s":"YOUTH AMERICA GRAND PRIX","n":[["YOUTH AMERICA GRAND PRIX INC",1]],"x":{"irs":{"r":1,"i":["134146047"],"z":["10018"]}}},
 {"s":"YOUTH AND FAMILY EMPOWERMENT","n":[["YOUTH AND FAMILY EMPOWERMENT INC",1]],"x":{"irs":{"r":1,"i":["920800912"],"z":["11203"]}}},
 {"s":"YOUTH AND FAMILY FOCUS","n":[["YOUTH AND FAMILY FOCUS INC",1]],"x":{"irs":{"r":1,"i":["300010524"],"z":["11354"]}}},

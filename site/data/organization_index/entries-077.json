@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":77,"first_ordinal":130104,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d8e51aac91dba589","shard":77,"first_ordinal":130104,"entries":[
 {"s":"SHORE GROUP","n":[["SHORE GROUP INC",4],["Shore Group Inc.",4],["SHORE GROUP, INC.",1],["Shore Group",1],["Shore Group Incorporated",1]],"x":{"ocp":{"r":11,"a":3611552.5,"l":"2016-09-19","c":11,"i":["20160909002","20140819032","20140106003","20120627023","20110531007"]}}},
 {"s":"SHORE GROUP SOLUTIONS","n":[["Shore Group Solutions",1]],"x":{"ocp":{"r":1,"a":153731.5,"l":"2018-09-06","i":["20180827017"]}}},
 {"s":"SHORE HILL HOUSING","n":[["SHORE HILL HOUSING CO INC",1]],"x":{"irs":{"r":1,"i":["237405105"],"z":["10168"]}}},

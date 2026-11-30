@@ -1,4 +1,8 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":93,"first_ordinal":156681,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d8e51aac91dba589","shard":93,"first_ordinal":156678,"entries":[
+{"s":"WILBRI","n":[["WILBRI, INC.",1]],"x":{"dol":{"r":1,"i":["26-66FIJ-CR"],"z":["14809"]}}},
+{"s":"WILBUR G MALCOM FOUNDATION","n":[["WILBUR G MALCOM FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["136227581"],"z":["10990"]}}},
+{"s":"WILBUR TR NY TIMES NEEDIEST CASES 1","n":[["WILBUR TR NY TIMES NEEDIEST CASES 1",1]],"x":{"irs":{"r":1,"i":["136043317"],"z":["10008"]}}},
+{"s":"WILCOX BUILDING SPECIALTIES","n":[["Wilcox Building Specialties, Inc.",1]],"x":{"dol":{"r":1,"i":["26-6371P-CR"],"z":["14850"]}}},
 {"s":"WILCOX CONSTRUCTION","n":[["Wilcox Construction Co.",1]],"d":[["Wilcox Construction Co.",1]],"x":{"dol":{"r":2,"v":["dba","name"],"i":["25-6463H-CR"],"z":["13815"]}}},
 {"s":"WILCOX CRANE","d":[["Wilcox Crane Company",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-64PRQ-CR"],"z":["14424"]}}},
 {"s":"WILCOX GRAVEL EXCAVATING","n":[["Wilcox Gravel & Excavating, Inc.",1]],"x":{"dol":{"r":1,"i":["25-64PRQ-CR"],"z":["14424"]}}},
@@ -1744,9 +1748,5 @@
 {"s":"WORLD MISSION LOVE SHARE","n":[["WORLD MISSION LOVE & SHARE INC",1]],"x":{"irs":{"r":1,"i":["934048350"],"z":["11356"]}}},
 {"s":"WORLD MISSION OF THE ARK OF THE NEW CONVENANT","n":[["WORLD MISSION OF THE ARK OF THE NEW CONVENANT",1]],"x":{"irs":{"r":1,"i":["473958352"],"z":["11428"]}}},
 {"s":"WORLD MISSIONS ASSEMBLY","n":[["WORLD MISSIONS ASSEMBLY INC",1]],"x":{"irs":{"r":1,"i":["112981425"],"z":["11210"]}}},
-{"s":"WORLD MONUMENTS FUND","n":[["WORLD MONUMENTS FUND INC",1]],"x":{"irs":{"r":1,"i":["132571900"],"z":["10020"]}}},
-{"s":"WORLD MOXIBUSTION FOUNDATION","n":[["WORLD MOXIBUSTION FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["994686959"],"z":["11220"]}}},
-{"s":"WORLD MUSIC INSTITUTE","n":[["WORLD MUSIC INSTITUTE INC",1]],"x":{"irs":{"r":1,"i":["133323045"],"z":["11201"]}}},
-{"s":"WORLD MUSIC PRODUCTIONS","n":[["WORLD MUSIC PRODUCTIONS INC",1]],"x":{"irs":{"r":1,"i":["521490194"],"z":["11238"]}}},
-{"s":"WORLD MUSICIANS PROJECT","n":[["WORLD MUSICIANS PROJECT INC",1]],"x":{"irs":{"r":1,"i":["832086428"],"z":["10027"]}}}
+{"s":"WORLD MONUMENTS FUND","n":[["WORLD MONUMENTS FUND INC",1]],"x":{"irs":{"r":1,"i":["132571900"],"z":["10020"]}}}
 ]}

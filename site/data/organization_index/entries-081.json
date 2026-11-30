@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":81,"first_ordinal":136783,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d8e51aac91dba589","shard":81,"first_ordinal":136783,"entries":[
 {"s":"STRATEGIC INQUIRY CONSULTING","n":[["STRATEGIC INQUIRY CONSULTING LLC",1],["Strategic Inquiry Consulting LLC",1]],"x":{"dbe":{"r":1,"i":["STRATEGIC INQUIRY CONSULTING LLC"]},"sbs":{"r":1,"i":["16320"],"z":["10538"],"p":["WBE"]}}},
 {"s":"STRATEGIC INVESTMENT SOLUTIONS","n":[["Strategic Investment Solutions Inc",4],["STRATEGIC INVESTMENT SOLUTIONS INC",1],["Strategic Investment Solutions Inc.",1]],"x":{"ocp":{"r":5,"a":2790000,"l":"2015-08-11","i":["20150804010","20141117006","20111107019","20090223008","20060531005"]},"dbe":{"r":1,"i":["STRATEGIC INVESTMENT SOLUTIONS INC"]}}},
 {"s":"STRATEGIC OPPORTUNITIES ACHIEVING RESULTS","n":[["STRATEGIC OPPORTUNITIES ACHIEVING RESULTS",1]],"x":{"irs":{"r":1,"i":["465302759"],"z":["11758"]}}},

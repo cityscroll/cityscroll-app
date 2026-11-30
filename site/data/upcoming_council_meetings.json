@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.upcoming_council_meetings.v1",
   "schema_version": 1,
-  "generated_at": "2026-11-28T16:21:16.124Z",
+  "generated_at": "2026-11-30T20:21:14.481Z",
   "source": {
     "name": "NYC Council Legistar (authenticated Web API)",
     "dataset": "Events",
@@ -15,40 +15,40 @@
   "discovery": {
     "basis": "shared authenticated Events acquisition of the daily refresh (no additional Events request)",
     "horizon_days": 120,
-    "window_start": "2026-11-28",
-    "window_end": "2027-03-28",
+    "window_start": "2026-11-30",
+    "window_end": "2027-03-30",
     "events_pages": 2,
     "events_page_truncated": false,
     "item_events_max": 60,
     "item_concurrency": 6,
     "agenda_items_per_event_max": 20,
     "item_events_attempted": 60,
-    "item_events_deferred": 3,
+    "item_events_deferred": 4,
     "item_discovery_truncated": true
   },
   "source_health": {
     "status": "healthy",
     "basis": "authenticated-events-acquisition",
-    "observed_at": "2026-11-28T16:21:16.124Z",
-    "events_observed": 397,
-    "last_successful_observation": "2026-11-28T16:21:16.124Z",
-    "upcoming": 63,
-    "standalone": 63,
+    "observed_at": "2026-11-30T20:21:14.481Z",
+    "events_observed": 389,
+    "last_successful_observation": "2026-11-30T20:21:14.481Z",
+    "upcoming": 64,
+    "standalone": 64,
     "exactly_joined": 0,
     "collection_suppressed": 0,
-    "truncated": 3
+    "truncated": 4
   },
   "counts": {
-    "eligible_events": 63,
-    "meetings": 63,
-    "agenda_items": 133,
-    "agenda_items_observed": 133,
+    "eligible_events": 64,
+    "meetings": 64,
+    "agenda_items": 135,
+    "agenda_items_observed": 135,
     "events_with_items": 59,
     "events_no_published_items": 1,
-    "events_items_deferred": 3,
+    "events_items_deferred": 4,
     "events_items_unavailable": 0,
     "events_items_truncated": 0,
-    "standalone": 63,
+    "standalone": 64,
     "exactly_joined": 0
   },
   "meetings": [
@@ -92,7 +92,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhaCUw=",
         "last_modified_utc": "2026-11-11T16:37:18.277",
         "agenda_last_published_utc": "2026-11-11T16:37:18.23"
@@ -138,7 +138,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhaCR0=",
         "last_modified_utc": "2026-11-11T16:36:32.243",
         "agenda_last_published_utc": "2026-11-11T16:36:32.193"
@@ -184,7 +184,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhaCOE=",
         "last_modified_utc": "2026-11-11T16:34:37.54",
         "agenda_last_published_utc": "2026-11-11T16:34:37.477"
@@ -217,46 +217,11 @@
         }
       ],
       "agenda": {
-        "status": "items",
-        "items": [
-          {
-            "agenda_item_id": "444239",
-            "agenda_number": null,
-            "title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring payment of undisputed invoice amounts under city contracts",
-            "body_text": null,
-            "matter": {
-              "matter_id": "78361",
-              "matter_file": "Int 0900-2026",
-              "matter_name": "Requiring payment of undisputed invoice amounts under city contracts.",
-              "matter_type": "Introduction",
-              "matter_status": "Committee"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          },
-          {
-            "agenda_item_id": "444240",
-            "agenda_number": null,
-            "title": "A Local Law to amend the administrative code of the city of New York, in relation to the payment of invoices during pending contract modifications on human services contracts",
-            "body_text": null,
-            "matter": {
-              "matter_id": "78788",
-              "matter_file": "Int 0901-2026",
-              "matter_name": "Payment of invoices during pending contract modifications on human services contracts.",
-              "matter_type": "Introduction",
-              "matter_status": "Committee"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          }
-        ],
-        "observed_items": 2,
-        "published_items": 2,
-        "search_text": "A Local Law to amend the administrative code of the city of New York, in relation to requiring payment of undisputed invoice amounts under city contracts | Requiring payment of undisputed invoice amounts under city contracts. | Int 0900-2026 | A Local Law to amend the administrative code of the city of New York, in relation to the payment of invoices during pending contract modifications on human services contracts | Payment of invoices during pending contract modifications on human services contracts. | Int 0901-2026"
+        "status": "not_fetched",
+        "items": [],
+        "observed_items": 0,
+        "published_items": 0,
+        "search_text": null
       },
       "city_record_notice": {
         "matched_in_window": false,
@@ -265,7 +230,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOha+rM=",
         "last_modified_utc": "2026-11-17T15:40:12.917",
         "agenda_last_published_utc": "2026-11-17T15:40:12.747"
@@ -323,7 +288,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhaCLI=",
         "last_modified_utc": "2026-11-11T16:33:35.76",
         "agenda_last_published_utc": "2026-11-11T16:33:35.667"
@@ -381,7 +346,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhaCIM=",
         "last_modified_utc": "2026-11-11T16:32:42.32",
         "agenda_last_published_utc": "2026-11-11T16:32:42.257"
@@ -439,7 +404,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhdbg4=",
         "last_modified_utc": "2026-11-25T21:01:50.173",
         "agenda_last_published_utc": "2026-11-25T21:01:50.127"
@@ -497,7 +462,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhdbes=",
         "last_modified_utc": "2026-11-25T21:01:22.167",
         "agenda_last_published_utc": "2026-11-25T21:01:22.057"
@@ -561,7 +526,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhcEeU=",
         "last_modified_utc": "2026-11-19T20:15:35.98",
         "agenda_last_published_utc": "2026-11-19T20:15:35.927"
@@ -619,7 +584,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhYlP8=",
         "last_modified_utc": "2026-11-02T15:53:20.353",
         "agenda_last_published_utc": "2026-11-02T15:53:20.2"
@@ -677,7 +642,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhaB+g=",
         "last_modified_utc": "2026-11-11T16:20:58.727",
         "agenda_last_published_utc": "2026-11-11T16:20:58.573"
@@ -735,7 +700,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOg7rKU=",
         "last_modified_utc": "2026-06-01T17:28:30.67",
         "agenda_last_published_utc": "2026-06-01T17:28:30.657"
@@ -799,7 +764,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOha2N0=",
         "last_modified_utc": "2026-11-16T19:51:45.71",
         "agenda_last_published_utc": "2026-11-16T19:51:45.55"
@@ -897,7 +862,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOha/kI=",
         "last_modified_utc": "2026-11-17T16:22:37.783",
         "agenda_last_published_utc": "2026-11-17T16:22:37.737"
@@ -961,7 +926,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhY3dQ=",
         "last_modified_utc": "2026-11-05T14:31:16.23",
         "agenda_last_published_utc": "2026-11-05T14:31:16.073"
@@ -1025,7 +990,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhZFz0=",
         "last_modified_utc": "2026-11-06T16:20:45.217",
         "agenda_last_published_utc": "2026-11-06T16:20:45.087"
@@ -1065,7 +1030,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhZ04M=",
         "last_modified_utc": "2026-11-10T19:02:13.97",
         "agenda_last_published_utc": "2026-11-10T19:01:11.54"
@@ -1123,7 +1088,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhccGA=",
         "last_modified_utc": "2026-11-20T17:15:45.407",
         "agenda_last_published_utc": "2026-11-20T17:15:45.377"
@@ -1181,7 +1146,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhccEo=",
         "last_modified_utc": "2026-11-20T17:15:22.353",
         "agenda_last_published_utc": "2026-11-20T17:15:22.333"
@@ -1239,7 +1204,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhccDQ=",
         "last_modified_utc": "2026-11-20T17:14:45.807",
         "agenda_last_published_utc": "2026-11-20T17:14:45.66"
@@ -1348,7 +1313,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhc8Vk=",
         "last_modified_utc": "2026-11-24T15:40:22.457",
         "agenda_last_published_utc": "2026-11-24T15:40:22.3"
@@ -1457,7 +1422,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhc8Vo=",
         "last_modified_utc": "2026-11-24T15:40:41.643",
         "agenda_last_published_utc": "2026-11-24T15:40:41.61"
@@ -1521,7 +1486,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhcj/c=",
         "last_modified_utc": "2026-11-20T20:19:36.15",
         "agenda_last_published_utc": "2026-11-20T20:19:36.093"
@@ -1596,7 +1561,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhYmGY=",
         "last_modified_utc": "2026-11-02T16:56:51.7",
         "agenda_last_published_utc": "2026-11-02T16:56:51.553"
@@ -1671,7 +1636,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhYmKw=",
         "last_modified_utc": "2026-11-02T16:57:34.15",
         "agenda_last_published_utc": "2026-11-02T16:57:34.087"
@@ -1735,7 +1700,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOha1o4=",
         "last_modified_utc": "2026-11-16T19:04:34.44",
         "agenda_last_published_utc": "2026-11-16T19:04:34.347"
@@ -1799,7 +1764,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhc1mY=",
         "last_modified_utc": "2026-11-23T20:05:55.847",
         "agenda_last_published_utc": "2026-11-23T20:05:55.707"
@@ -1874,7 +1839,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhdA3Y=",
         "last_modified_utc": "2026-11-24T17:28:35.31",
         "agenda_last_published_utc": "2026-11-24T17:28:35.213"
@@ -1949,7 +1914,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhdAsg=",
         "last_modified_utc": "2026-11-24T17:27:47.79",
         "agenda_last_published_utc": "2026-11-24T17:27:47.76"
@@ -2013,7 +1978,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhc1KQ=",
         "last_modified_utc": "2026-11-23T19:41:12.35",
         "agenda_last_published_utc": "2026-11-23T19:41:12.257"
@@ -2077,7 +2042,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhY3co=",
         "last_modified_utc": "2026-11-05T14:38:55.797",
         "agenda_last_published_utc": "2026-11-05T14:38:55.763"
@@ -2152,7 +2117,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhZFZU=",
         "last_modified_utc": "2026-11-06T15:48:56.497",
         "agenda_last_published_utc": "2026-11-06T15:48:56.403"
@@ -2227,7 +2192,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhZFbY=",
         "last_modified_utc": "2026-11-06T15:49:32.437",
         "agenda_last_published_utc": "2026-11-06T15:49:32.42"
@@ -2376,7 +2341,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhcKFw=",
         "last_modified_utc": "2026-11-19T21:56:07.957",
         "agenda_last_published_utc": "2026-11-19T21:56:07.753"
@@ -2457,7 +2422,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhYqwc=",
         "last_modified_utc": "2026-11-02T20:02:11.367",
         "agenda_last_published_utc": "2026-11-02T20:02:11.223"
@@ -2566,7 +2531,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhc6aQ=",
         "last_modified_utc": "2026-11-24T14:39:06.743",
         "agenda_last_published_utc": "2026-11-24T14:39:06.717"
@@ -2675,7 +2640,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhc6WU=",
         "last_modified_utc": "2026-11-24T14:38:24.733",
         "agenda_last_published_utc": "2026-11-24T14:38:24.627"
@@ -2784,7 +2749,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhc6eM=",
         "last_modified_utc": "2026-11-24T14:39:36.353",
         "agenda_last_published_utc": "2026-11-24T14:39:36.3"
@@ -2848,7 +2813,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOha1o8=",
         "last_modified_utc": "2026-11-16T19:00:58.18",
         "agenda_last_published_utc": "2026-11-16T19:00:58.067"
@@ -2923,7 +2888,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhcsEo=",
         "last_modified_utc": "2026-11-23T16:06:08.31",
         "agenda_last_published_utc": "2026-11-23T16:06:08.187"
@@ -2998,7 +2963,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhcsGs=",
         "last_modified_utc": "2026-11-23T16:06:38.21",
         "agenda_last_published_utc": "2026-11-23T16:06:38.17"
@@ -3107,7 +3072,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhc8iU=",
         "last_modified_utc": "2026-11-24T15:46:58.783",
         "agenda_last_published_utc": "2026-11-24T15:46:58.633"
@@ -3216,7 +3181,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhc8sU=",
         "last_modified_utc": "2026-11-24T15:49:04.357",
         "agenda_last_published_utc": "2026-11-24T15:49:04.31"
@@ -3280,7 +3245,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhaqdw=",
         "last_modified_utc": "2026-11-13T19:58:55.743",
         "agenda_last_published_utc": "2026-11-13T19:58:55.657"
@@ -3361,7 +3326,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhbdzI=",
         "last_modified_utc": "2026-11-18T18:55:32.1",
         "agenda_last_published_utc": "2026-11-18T18:55:32.053"
@@ -3453,7 +3418,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhbdN8=",
         "last_modified_utc": "2026-11-18T18:35:33.45",
         "agenda_last_published_utc": "2026-11-18T18:35:33.417"
@@ -3545,7 +3510,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhbdLw=",
         "last_modified_utc": "2026-11-18T18:35:04.81",
         "agenda_last_published_utc": "2026-11-18T18:35:04.73"
@@ -3603,7 +3568,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhYlRY=",
         "last_modified_utc": "2026-11-02T15:54:15.93",
         "agenda_last_published_utc": "2026-11-02T15:54:15.86"
@@ -3667,7 +3632,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhaZ3s=",
         "last_modified_utc": "2026-11-12T20:29:37.31",
         "agenda_last_published_utc": "2026-11-12T20:29:37.263"
@@ -3725,7 +3690,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOg7rHY=",
         "last_modified_utc": "2026-06-01T17:27:54.433",
         "agenda_last_published_utc": "2026-06-01T17:27:54.357"
@@ -3780,12 +3745,12 @@
           {
             "agenda_item_id": "444816",
             "agenda_number": null,
-            "title": "West 180th Street Associates, L.P: Block 2152, Lot 11, Manhattan, Community District 12, Council District 10.",
+            "title": "West 180th Street Associates, L.P: Block 2152, Lot 61, Manhattan, Community District 12, Council District 10",
             "body_text": null,
             "matter": {
               "matter_id": "79872",
               "matter_file": "T2026-2919",
-              "matter_name": "West 180th Street Associates, L.P: Block 2152, Lot 11, Manhattan, Community District 12, Council District 10.",
+              "matter_name": "West 180th Street Associates, L.P: Block 2152, Lot 61, Manhattan, Community District 12, Council District 10",
               "matter_type": "Land Use Application",
               "matter_status": "Introduced"
             },
@@ -3814,12 +3779,12 @@
           {
             "agenda_item_id": "444818",
             "agenda_number": null,
-            "title": "Greenacre HPO Cluster HDFC.HPO.FY27: Block 2070, Lot 47; Block 2071, Lot 21; Block 1210, Lot 10; Block 5351, Lots 1 and 4; Manhattan, Community District 9; Brooklyn, Community Districts 8 and 12; Council Districts 7, 36, and 39.",
+            "title": "Greenacre HPO Cluster HDFC.HPO.FY27: Block 2070, Lot 47 and Block 2071, Lot 21, Manhattan, Community District 9, Council District 7; Block 1210, Lot 10 and Block 5351, Lots 1 and 4, Brooklyn; Council Districts 36, and 39.",
             "body_text": null,
             "matter": {
               "matter_id": "79874",
               "matter_file": "T2026-2921",
-              "matter_name": "Greenacre HPO Cluster HDFC.HPO.FY27: Block 2070, Lot 47; Block 2071, Lot 21; Block 1210, Lot 10; Block 5351, Lots 1 and 4; Manhattan, Community District 9; Brooklyn, Community Districts 8 and 12; Council Districts 7, 36, and 39.",
+              "matter_name": "Greenacre HPO Cluster HDFC.HPO.FY27: Block 2070, Lot 47 and Block 2071, Lot 21, Manhattan, Community District 9, Council District 7; Block 1210, Lot 10 and Block 5351, Lots 1 and 4, Brooklyn; Council Districts 36, and 39.",
               "matter_type": "Land Use Application",
               "matter_status": "Introduced"
             },
@@ -3848,7 +3813,7 @@
         ],
         "observed_items": 5,
         "published_items": 5,
-        "search_text": "A Local Law to amend the administrative code of the city of New York, in relation to authorizing an increase in the amount to be expended annually in eight business improvement districts | Authorizing an increase in the amount to be expended annually in eight business improvement districts. | Int 1112-2026 | West 180th Street Associates, L.P: Block 2152, Lot 11, Manhattan, Community District 12, Council District 10. | T2026-2919 | Forest Preservation. HPO.FY27: Block 1312, Lot 10; Block 1525, Lot 30; Block 2121, Lots 21 and 51; Block 2122, Lot 28; Block 2144, Lot 15; Block 2145, Lot 28; Block 2146, Lot 28, Queens, Community Districts 4 and 6, Council Districts 24 and 25. | T2026-2920 | Greenacre HPO Cluster HDFC.HPO.FY27: Block 2070, Lot 47; Block 2071, Lot 21; Block 1210, Lot 10; Block 5351, Lots 1 and 4; Manhattan, Community District 9; Brooklyn, Community Districts 8 and 12; Council Districts 7, 36, and 39. | T2026-2921 | AND SUCH OTHER BUSINESS AS MAY BE NECESSARY | T2026-0004"
+        "search_text": "A Local Law to amend the administrative code of the city of New York, in relation to authorizing an increase in the amount to be expended annually in eight business improvement districts | Authorizing an increase in the amount to be expended annually in eight business improvement districts. | Int 1112-2026 | West 180th Street Associates, L.P: Block 2152, Lot 61, Manhattan, Community District 12, Council District 10 | T2026-2919 | Forest Preservation. HPO.FY27: Block 1312, Lot 10; Block 1525, Lot 30; Block 2121, Lots 21 and 51; Block 2122, Lot 28; Block 2144, Lot 15; Block 2145, Lot 28; Block 2146, Lot 28, Queens, Community Districts 4 and 6, Council Districts 24 and 25. | T2026-2920 | Greenacre HPO Cluster HDFC.HPO.FY27: Block 2070, Lot 47 and Block 2071, Lot 21, Manhattan, Community District 9, Council District 7; Block 1210, Lot 10 and Block 5351, Lots 1 and 4, Brooklyn; Council Districts 36, and 39. | T2026-2921 | AND SUCH OTHER BUSINESS AS MAY BE NECESSARY | T2026-0004"
       },
       "city_record_notice": {
         "matched_in_window": false,
@@ -3857,10 +3822,10 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
-        "row_version": "AAAAAOhdYJc=",
-        "last_modified_utc": "2026-11-24T19:36:07.167",
-        "agenda_last_published_utc": "2026-11-24T19:36:07.1"
+        "observed_at": "2026-11-30T20:21:14.481Z",
+        "row_version": "AAAAAOhePIg=",
+        "last_modified_utc": "2026-11-30T15:34:37.33",
+        "agenda_last_published_utc": "2026-11-30T15:34:37.19"
       }
     },
     {
@@ -3921,7 +3886,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhdYJg=",
         "last_modified_utc": "2026-11-25T18:33:38.987",
         "agenda_last_published_utc": "2026-11-25T18:33:38.767"
@@ -4002,7 +3967,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhdbXo=",
         "last_modified_utc": "2026-11-25T20:20:41.63",
         "agenda_last_published_utc": "2026-11-25T20:20:41.387"
@@ -4162,7 +4127,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhcrDI=",
         "last_modified_utc": "2026-11-23T14:23:05.64",
         "agenda_last_published_utc": "2026-11-23T14:23:05.61"
@@ -4322,7 +4287,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhcq+k=",
         "last_modified_utc": "2026-11-23T14:22:32.633",
         "agenda_last_published_utc": "2026-11-23T14:22:32.58"
@@ -4454,7 +4419,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhdbVA=",
         "last_modified_utc": "2026-11-25T20:07:52.533",
         "agenda_last_published_utc": "2026-11-25T20:07:52.353"
@@ -4518,10 +4483,91 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhcDb4=",
         "last_modified_utc": "2026-11-19T19:45:16.29",
         "agenda_last_published_utc": "2026-11-19T19:45:16.213"
+      }
+    },
+    {
+      "meeting_id": "meeting:nyc_legistar_events:22912",
+      "identity": {
+        "source_system": "nyc_legistar_events",
+        "event_id": "22912",
+        "event_guid": "4A295077-B78E-4089-BF57-F36B309DE7F1"
+      },
+      "governing_body": {
+        "name": "Committee on Consumer and Worker Protection",
+        "body_id": "5269"
+      },
+      "date": "2026-12-02",
+      "wall_time": "2026-12-02T12:00:00",
+      "time_zone": "America/New_York",
+      "venue": {
+        "address": "250 Broadway - 8th Floor - Hearing Room 2"
+      },
+      "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22912&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+      "agenda_status": "Final",
+      "documents": [
+        {
+          "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22912_A_Committee_on_Consumer_and_Worker_Protection_26-12-02_Committee_Agenda.pdf",
+          "name": "Agenda",
+          "category": "Agenda"
+        }
+      ],
+      "agenda": {
+        "status": "items",
+        "items": [
+          {
+            "agenda_item_id": "444847",
+            "agenda_number": null,
+            "title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring certain disclosures for sales, leases, or rentals of powered bicycles and powered mobility devices, and prohibiting the sale, lease and rental of class three bicycles with electric assist",
+            "body_text": null,
+            "matter": {
+              "matter_id": "77806",
+              "matter_file": "Int 0244-2026",
+              "matter_name": "Requiring certain disclosures for sales, leases, or rentals of powered bicycles and powered mobility devices, and prohibiting the sale, lease and rental of class three bicycles with electric assist.",
+              "matter_type": "Introduction",
+              "matter_status": "Laid Over in Committee"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          },
+          {
+            "agenda_item_id": "444870",
+            "agenda_number": null,
+            "title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring delivery services to verify the use of compliant mopeds by contracted delivery workers",
+            "body_text": null,
+            "matter": {
+              "matter_id": "77855",
+              "matter_file": "Int 0389-2026",
+              "matter_name": "Requiring delivery services to verify the use of compliant mopeds by contracted delivery workers.",
+              "matter_type": "Introduction",
+              "matter_status": "Laid Over in Committee"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          }
+        ],
+        "observed_items": 2,
+        "published_items": 2,
+        "search_text": "A Local Law to amend the administrative code of the city of New York, in relation to requiring certain disclosures for sales, leases, or rentals of powered bicycles and powered mobility devices, and prohibiting the sale, lease and rental of class three bicycles with electric assist | Requiring certain disclosures for sales, leases, or rentals of powered bicycles and powered mobility devices, and prohibiting the sale, lease and rental of class three bicycles with electric assist. | Int 0244-2026 | A Local Law to amend the administrative code of the city of New York, in relation to requiring delivery services to verify the use of compliant mopeds by contracted delivery workers | Requiring delivery services to verify the use of compliant mopeds by contracted delivery workers. | Int 0389-2026"
+      },
+      "city_record_notice": {
+        "matched_in_window": false,
+        "request_id": null,
+        "method": null
+      },
+      "source_receipt": {
+        "source_system": "nyc_legistar_events",
+        "observed_at": "2026-11-30T20:21:14.481Z",
+        "row_version": "AAAAAOheMTo=",
+        "last_modified_utc": "2026-11-30T15:08:51.643",
+        "agenda_last_published_utc": "2026-11-30T15:08:51.55"
       }
     },
     {
@@ -4650,7 +4696,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-11-30T20:21:14.481Z",
         "row_version": "AAAAAOhbfzs=",
         "last_modified_utc": "2026-11-18T19:57:49.457",
         "agenda_last_published_utc": "2026-11-18T19:57:49.353"
@@ -4686,20 +4732,43 @@
         "status": "items",
         "items": [
           {
-            "agenda_item_id": "444286",
+            "agenda_item_id": "444882",
             "agenda_number": null,
-            "title": "See Land Use Calendar",
+            "title": "Application number G 260008 SCQ (New, Approximately 972-Seat Intermediate School) pursuant to Section 1732 of the New York School Authority Act, concerning the proposed site selection for a new, approximately 972-seat intermediate school facility, located at 43-58 11th Street (Block 453, Lot 1), Borough of Queens, Community District 2, Council District 26, Community School District 30.",
             "body_text": null,
-            "matter": null,
+            "matter": {
+              "matter_id": "79805",
+              "matter_file": "LU 0164-2026",
+              "matter_name": "Landmarks, New, Approximately 972-Seat Intermediate School, Queens (G 260008 SCQ).",
+              "matter_type": "Land Use Application",
+              "matter_status": "Laid Over in Committee"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          },
+          {
+            "agenda_item_id": "444883",
+            "agenda_number": null,
+            "title": "Application number G 260009 SCQ (New, Approximately 676-Seat High School With District 75 Program) pursuant to Section 1732 of the New York School Authority Act, concerning the proposed site selection for a new, approximately 676-seat high school facility, located at 47-51 33rd Street (Block 251, Lot 1), Borough of Queens, Community District 2, Council District 26, Community School District 24.",
+            "body_text": null,
+            "matter": {
+              "matter_id": "79806",
+              "matter_file": "LU 0165-2026",
+              "matter_name": "Landmarks, New, Approximately 676-Seat High School With District 75 Program, Queens (G 260009 SCQ).",
+              "matter_type": "Land Use Application",
+              "matter_status": "Laid Over in Committee"
+            },
             "action": {
               "name": null,
               "passed_flag": null
             }
           }
         ],
-        "observed_items": 1,
-        "published_items": 1,
-        "search_text": "See Land Use Calendar"
+        "observed_items": 2,
+        "published_items": 2,
+        "search_text": "Application number G 260008 SCQ (New, Approximately 972-Seat Intermediate School) pursuant to Section 1732 of the New York School Authority Act, concerning the proposed site selection for a new, approximately 972-seat intermediate school facility, located at 43-58 11th Street (Block 453, Lot 1), Borough of Queens, Community District 2, Council District 26, Community School District 30. | Landmarks, New, Approximately 972-Seat Intermediate School, Queens (G 260008 SCQ). | LU 0164-2026 | Application number G 260009 SCQ (New, Approximately 676-Seat High School With District 75 Program) pursuant to Section 1732 of the New York School Authority Act, concerning the proposed site selection for a new, approximately 676-seat high school facility, located at 47-51 33rd Street (Block 251, Lot 1), Borough of Queens, Community District 2, Council District 26, Community School District 24. | Landmarks, New, Approximately 676-Seat High School With District 75 Program, Queens (G 260009 SCQ). | LU 0165-2026"
       },
       "city_record_notice": {
         "matched_in_window": false,
@@ -4708,10 +4777,10 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
-        "row_version": "AAAAAOhaReQ=",
-        "last_modified_utc": "2026-11-12T16:38:37.88",
-        "agenda_last_published_utc": "2026-11-12T16:38:37.8"
+        "observed_at": "2026-11-30T20:21:14.481Z",
+        "row_version": "AAAAAOheRwQ=",
+        "last_modified_utc": "2026-11-30T18:39:58.173",
+        "agenda_last_published_utc": "2026-11-30T18:39:58.143"
       }
     },
     {
@@ -4744,20 +4813,43 @@
         "status": "items",
         "items": [
           {
-            "agenda_item_id": "444287",
+            "agenda_item_id": "444880",
             "agenda_number": null,
-            "title": "See Land Use Calendar",
+            "title": "Application number G 260008 SCQ (New, Approximately 972-Seat Intermediate School) pursuant to Section 1732 of the New York School Authority Act, concerning the proposed site selection for a new, approximately 972-seat intermediate school facility, located at 43-58 11th Street (Block 453, Lot 1), Borough of Queens, Community District 2, Council District 26, Community School District 30.",
             "body_text": null,
-            "matter": null,
+            "matter": {
+              "matter_id": "79805",
+              "matter_file": "LU 0164-2026",
+              "matter_name": "Landmarks, New, Approximately 972-Seat Intermediate School, Queens (G 260008 SCQ).",
+              "matter_type": "Land Use Application",
+              "matter_status": "Laid Over in Committee"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          },
+          {
+            "agenda_item_id": "444881",
+            "agenda_number": null,
+            "title": "Application number G 260009 SCQ (New, Approximately 676-Seat High School With District 75 Program) pursuant to Section 1732 of the New York School Authority Act, concerning the proposed site selection for a new, approximately 676-seat high school facility, located at 47-51 33rd Street (Block 251, Lot 1), Borough of Queens, Community District 2, Council District 26, Community School District 24.",
+            "body_text": null,
+            "matter": {
+              "matter_id": "79806",
+              "matter_file": "LU 0165-2026",
+              "matter_name": "Landmarks, New, Approximately 676-Seat High School With District 75 Program, Queens (G 260009 SCQ).",
+              "matter_type": "Land Use Application",
+              "matter_status": "Laid Over in Committee"
+            },
             "action": {
               "name": null,
               "passed_flag": null
             }
           }
         ],
-        "observed_items": 1,
-        "published_items": 1,
-        "search_text": "See Land Use Calendar"
+        "observed_items": 2,
+        "published_items": 2,
+        "search_text": "Application number G 260008 SCQ (New, Approximately 972-Seat Intermediate School) pursuant to Section 1732 of the New York School Authority Act, concerning the proposed site selection for a new, approximately 972-seat intermediate school facility, located at 43-58 11th Street (Block 453, Lot 1), Borough of Queens, Community District 2, Council District 26, Community School District 30. | Landmarks, New, Approximately 972-Seat Intermediate School, Queens (G 260008 SCQ). | LU 0164-2026 | Application number G 260009 SCQ (New, Approximately 676-Seat High School With District 75 Program) pursuant to Section 1732 of the New York School Authority Act, concerning the proposed site selection for a new, approximately 676-seat high school facility, located at 47-51 33rd Street (Block 251, Lot 1), Borough of Queens, Community District 2, Council District 26, Community School District 24. | Landmarks, New, Approximately 676-Seat High School With District 75 Program, Queens (G 260009 SCQ). | LU 0165-2026"
       },
       "city_record_notice": {
         "matched_in_window": false,
@@ -4766,10 +4858,10 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
-        "row_version": "AAAAAOhaRbw=",
-        "last_modified_utc": "2026-11-12T16:38:09.6",
-        "agenda_last_published_utc": "2026-11-12T16:38:09.43"
+        "observed_at": "2026-11-30T20:21:14.481Z",
+        "row_version": "AAAAAOheRps=",
+        "last_modified_utc": "2026-11-30T18:38:10.97",
+        "agenda_last_published_utc": "2026-11-30T18:38:10.87"
       }
     },
     {
@@ -4858,8 +4950,8 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
-        "row_version": "AAAAAOhcilA=",
+        "observed_at": "2026-11-30T20:21:14.481Z",
+        "row_version": "AAAAAOheSMk=",
         "last_modified_utc": "2026-11-20T19:59:35.95",
         "agenda_last_published_utc": "2026-11-20T19:59:35.8"
       }
@@ -4950,8 +5042,8 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
-        "row_version": "AAAAAOhcito=",
+        "observed_at": "2026-11-30T20:21:14.481Z",
+        "row_version": "AAAAAOheSMc=",
         "last_modified_utc": "2026-11-20T20:01:16.447",
         "agenda_last_published_utc": "2026-11-20T20:01:16.403"
       }
@@ -5042,9 +5134,9 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
-        "row_version": "AAAAAOhcipE=",
-        "last_modified_utc": "2026-11-20T20:00:41.147",
+        "observed_at": "2026-11-30T20:21:14.481Z",
+        "row_version": "AAAAAOheSMY=",
+        "last_modified_utc": "2026-11-30T17:31:00.687",
         "agenda_last_published_utc": "2026-11-20T20:00:41.113"
       }
     }

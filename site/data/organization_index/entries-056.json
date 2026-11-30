@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":56,"first_ordinal":94648,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d8e51aac91dba589","shard":56,"first_ordinal":94648,"entries":[
 {"s":"MEXICO YOUTH SOCCER LEAGUE","n":[["MEXICO YOUTH SOCCER LEAGUE",1]],"x":{"irs":{"r":1,"i":["800548302"],"z":["13114"]}}},
 {"s":"MEY SHARE FOUNDATION","n":[["MEY SHARE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["814733720"],"z":["10022"]}}},
 {"s":"MEYER AND DEBBIE GOULD FOUNDATION","n":[["MEYER AND DEBBIE GOULD FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["831478467"],"z":["11230"]}}},
@@ -371,7 +371,7 @@
 {"s":"MICRO WAREHOUSE GOV/ED","n":[["Micro Warehouse Gov/Ed Inc.",1]],"x":{"ocp":{"r":1,"a":147089.85,"l":"2003-05-28","i":["20030520001"]}}},
 {"s":"MICRO-OPTICS PRECISION INSTRUMENTS","n":[["MICRO-OPTICS PRECISION INSTRUMENTS INC.",1],["MICRO-OPTICS PRECISION INSTRUMENTS, INC.",1]],"x":{"cbr":{"r":1,"a":5000,"l":"2025-07-09","i":["CT181620261400436"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["MICRO-OPTICS PRECISION INSTRUMENTS INC."]}}},
 {"s":"MICROAID INTERNATIONAL","n":[["MICROAID INTERNATIONAL INC",1]],"x":{"irs":{"r":1,"i":["450596469"],"z":["10075"]}}},
-{"s":"MICROBAC LABORATORIES","n":[["Microbac Laboratories Inc.",1]],"x":{"ocp":{"r":1,"a":82360,"l":"2005-06-27","i":["20050620008"]}}},
+{"s":"MICROBAC LABORATORIES","n":[["MICROBAC LABORATORIES, INC",2],["Microbac Laboratories Inc.",1]],"x":{"ocp":{"r":1,"a":82360,"l":"2005-06-27","i":["20050620008"]},"cbr":{"r":1,"a":1939.25,"l":"2026-11-27","i":["CT181620271407621"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-11-27","i":["CT181620271407621"],"m":["Non-M/WBE"]}}},
 {"s":"MICROBEAM ADVANCEMENT","n":[["MICROBEAM ADVANCEMENT",1]],"x":{"irs":{"r":1,"i":["822647188"],"z":["11778"]}}},
 {"s":"MICROBETV","n":[["MICROBETV",1]],"x":{"irs":{"r":1,"i":["861954795"],"z":["10001"]}}},
 {"s":"MICROBIOTA VAULT","n":[["MICROBIOTA VAULT INC",1]],"x":{"irs":{"r":1,"i":["830531098"],"z":["10003"]}}},
@@ -1718,6 +1718,5 @@
 {"s":"MISSIONARY CHURCH INTERNATIONAL","n":[["MISSIONARY CHURCH INTERNATIONAL INCORPORATED",1]],"x":{"irs":{"r":1,"i":["922971556"],"z":["11752"]}}},
 {"s":"MISSIONARY CHURCH OF CHRIST","n":[["MISSIONARY CHURCH OF CHRIST",1]],"x":{"irs":{"r":1,"i":["900817870"],"z":["12742"]}}},
 {"s":"MISSIONARY CHURCH OF EVANGELIZATION HOLY SPIRIT OF GOD COME TO ME","n":[["MISSIONARY CHURCH OF EVANGELIZATION HOLY SPIRIT OF GOD COME TO ME INC",1]],"x":{"irs":{"r":1,"i":["113458082"],"z":["11368"]}}},
-{"s":"MISSIONARY CHURCH OF GOD","n":[["MISSIONARY CHURCH OF GOD",1],["MISSIONARY CHURCH OF GOD INC",1]],"x":{"irs":{"r":2,"i":["205517799","463126048"],"z":["11003","11203"]}}},
-{"s":"MISSIONARY ECCLESIAL MOVEMENT WORD OF GOD","n":[["MISSIONARY ECCLESIAL MOVEMENT WORD OF GOD INC",1]],"x":{"irs":{"r":1,"i":["473217236"],"z":["10704"]}}}
+{"s":"MISSIONARY CHURCH OF GOD","n":[["MISSIONARY CHURCH OF GOD",1],["MISSIONARY CHURCH OF GOD INC",1]],"x":{"irs":{"r":2,"i":["205517799","463126048"],"z":["11003","11203"]}}}
 ]}

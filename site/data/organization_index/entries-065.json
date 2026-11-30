@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":65,"first_ordinal":109729,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d8e51aac91dba589","shard":65,"first_ordinal":109729,"entries":[
 {"s":"ORISKANY PUBLIC LIBRARY","n":[["ORISKANY PUBLIC LIBRARY",1]],"x":{"irs":{"r":1,"i":["161377985"],"z":["13424"]}}},
 {"s":"ORISSA MISSION PROJECT","n":[["ORISSA MISSION PROJECT INC",1]],"x":{"irs":{"r":1,"i":["271516450"],"z":["13760"]}}},
 {"s":"ORIT FOUNDATION FOR JEWISH EDUCATION","n":[["ORIT FOUNDATION FOR JEWISH EDUCATION INC",1]],"x":{"irs":{"r":1,"i":["393345190"],"z":["10003"]}}},
@@ -480,7 +480,7 @@
 {"s":"OUR SILENT CANVAS","n":[["OUR SILENT CANVAS INC",1]],"x":{"irs":{"r":1,"i":["274563522"],"z":["12498"]}}},
 {"s":"OUR STAR FAMILY","n":[["OUR STAR FAMILY INC",1]],"x":{"irs":{"r":1,"i":["821686062"],"z":["10553"]}}},
 {"s":"OUR STEPS","n":[["OUR STEPS INC",1]],"x":{"irs":{"r":1,"i":["852957558"],"z":["11238"]}}},
-{"s":"OUR TEMENOS","n":[["Our Temenos LLC",6],["OUR TEMENOS LLC",2],["Our Temenos, LLC",1]],"x":{"cbr":{"r":3,"a":31245.76,"l":"2026-10-02","i":["CT184620278803219","CT184620278802951","CT184620261414626"],"m":["Women (Non-Minority)"]},"cbv":{"r":3,"l":"2026-10-02","i":["CT184620278803219","CT184620278802951","CT184620261414626"],"m":["Women (Non-Minority)"]},"dbe":{"r":1,"i":["OUR TEMENOS LLC"]},"sbs":{"r":1,"i":["313333"],"z":["11205"],"p":["WBE"]},"dol":{"r":1,"i":["25-65VGO-CR"],"z":["11205"]}}},
+{"s":"OUR TEMENOS","n":[["Our Temenos LLC",8],["OUR TEMENOS LLC",2],["Our Temenos, LLC",1]],"x":{"cbr":{"r":4,"a":32379.76,"l":"2026-11-28","i":["CT184620278803903","CT184620278803219","CT184620278802951","CT184620261414626"],"m":["Women (Non-Minority)"]},"cbv":{"r":4,"l":"2026-11-28","i":["CT184620278803903","CT184620278803219","CT184620278802951","CT184620261414626"],"m":["Women (Non-Minority)"]},"dbe":{"r":1,"i":["OUR TEMENOS LLC"]},"sbs":{"r":1,"i":["313333"],"z":["11205"],"p":["WBE"]},"dol":{"r":1,"i":["25-65VGO-CR"],"z":["11205"]}}},
 {"s":"OUR TIME TO OWN NOW","n":[["OUR TIME TO OWN NOW",1]],"x":{"irs":{"r":1,"i":["394358943"],"z":["10543"]}}},
 {"s":"OUR TOWN ROCKS","n":[["OUR TOWN ROCKS INC",1]],"x":{"irs":{"r":1,"i":["933557887"],"z":["14837"]}}},
 {"s":"OUR TOWN THEATRE GROUP","n":[["OUR TOWN THEATRE GROUP",1]],"x":{"irs":{"r":1,"i":["161530192"],"z":["12853"]}}},

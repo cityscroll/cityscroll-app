@@ -1,4 +1,5 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":58,"first_ordinal":98106,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d8e51aac91dba589","shard":58,"first_ordinal":98105,"entries":[
+{"s":"MOUNT ZION SANCTUARY OF ROCKLAND COUNTY","n":[["MOUNT ZION SANCTUARY OF ROCKLAND COUNTY",1]],"x":{"irs":{"r":1,"i":["133795193"],"z":["10977"]}}},
 {"s":"MOUNT ZION SPIRITUAL CHURCH OF GOD","n":[["MOUNT ZION SPIRITUAL CHURCH OF GOD",1]],"x":{"irs":{"r":1,"i":["813175052"],"z":["11226"]}}},
 {"s":"MOUNT ZION SPIRITUAL HEALING TEMPLE","n":[["MOUNT ZION SPIRITUAL HEALING TEMPLE INC",1]],"x":{"irs":{"r":1,"i":["201075860"],"z":["11203"]}}},
 {"s":"MOUNT ZION WORLDWIDE MINISTRIES","n":[["MOUNT ZION WORLDWIDE MINISTRIES",1]],"x":{"irs":{"r":1,"i":["272836223"],"z":["11413"]}}},

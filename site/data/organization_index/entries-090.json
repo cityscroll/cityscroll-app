@@ -1,4 +1,7 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":90,"first_ordinal":151697,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d8e51aac91dba589","shard":90,"first_ordinal":151695,"entries":[
+{"s":"VALLEY RESTORATION LOCAL DEVELOPMENT","n":[["VALLEY RESTORATION LOCAL DEVELOPMENT CORPORATION",1]],"x":{"irs":{"r":1,"i":["133008492"],"z":["10025"]}}},
+{"s":"VALLEY ROAD CONTRACTING","n":[["VALLEY ROAD CONTRACTING INC.",1]],"x":{"dol":{"r":1,"i":["25-65PBV-CR"],"z":["10512"]}}},
+{"s":"VALLEY SAND GRAVEL","n":[["Valley Sand & Gravel, Inc.",1]],"x":{"dol":{"r":1,"i":["26-64TIL-CR"],"z":["14546"]}}},
 {"s":"VALLEY SCALE","n":[["Valley Scale Inc",1]],"x":{"dol":{"r":1,"i":["25-64Z1G-CR"],"z":["12569"]}}},
 {"s":"VALLEY SEALING","d":[["Valley Sealing",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-64XDC-CR"],"z":["12154"]}}},
 {"s":"VALLEY SNOW TRAVELERS OF LEWIS COUNTY","n":[["VALLEY SNOW TRAVELERS OF LEWIS COUNTY INC",1]],"x":{"irs":{"r":1,"i":["222488379"],"z":["13367"]}}},
@@ -382,7 +385,7 @@
 {"s":"VENUS FIRE PROTECTION AND SAFETY SERVICE","d":[["Venus Fire Protection and Safety Service",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["216904"],"z":["11232"],"p":["MBE"]}}},
 {"s":"VENUS GENERAL CONSTRUCTION CONTRACTOR (WBE)","n":[["VENUS GENERAL CONSTRUCTION CONTRACTOR (WBE) INC",1],["Venus General Construction Contractor (WBE) Inc.",1]],"x":{"sbs":{"r":1,"i":["17059"],"z":["11368"],"p":["MBE","WBE"]},"dol":{"r":1,"i":["24-64JBP-CR"],"z":["11368"]}}},
 {"s":"VENUS GROUP","n":[["VENUS GROUP INC",1],["VENUS GROUP, INC.",1],["Venus Group Inc.",1],["Venus Group, Inc.",1]],"x":{"ocp":{"r":1,"a":915740,"l":"2013-08-21","i":["20130814023"]},"dbe":{"r":1,"i":["VENUS GROUP INC"]},"dol":{"r":1,"i":["26-637NP-CR"],"z":["11418"]},"sca":{"r":1,"i":["VENUS GROUP, INC."],"z":["11418"]}}},
-{"s":"VENUS MEDIA","n":[["VENUS MEDIA LLC",37],["Venus Media LLC",6]],"x":{"ocp":{"r":5,"a":27536500,"l":"2026-07-08","i":["20260701003","20231121106","20230818115","20230719135","20230626116"]},"cbr":{"r":22,"a":28870947.5,"l":"2026-10-16","c":22,"i":["CT100320271405582","CTA186620278802736","CTA112520278802107","MMA185720278800590","CTA184620268807604"],"m":["Hispanic American"]},"ppt":{"r":5,"a":45036500,"l":"2026-06-30","i":["MMA1-857-20278800590","MMA1-857-20248804005","CT1-856-20248802374","CT1-068-20248801636","CT1-226-20238808135"]},"cbv":{"r":9,"l":"2026-10-16","c":9,"i":["CT100320271405582","CTA186620278802736","CTA112520278802107","MMA185720278800590","CTA184620268807604"],"m":["Hispanic American"]},"dbe":{"r":1,"i":["VENUS MEDIA LLC"]},"sbs":{"r":1,"i":["308857"],"z":["10014"],"p":["MBE","WBE"]}}},
+{"s":"VENUS MEDIA","n":[["VENUS MEDIA LLC",39],["Venus Media LLC",6]],"x":{"ocp":{"r":5,"a":27536500,"l":"2026-07-08","i":["20260701003","20231121106","20230818115","20230719135","20230626116"]},"cbr":{"r":23,"a":29505947.5,"l":"2026-11-27","c":23,"i":["CTA181620278803838","CT100320271405582","CTA186620278802736","CTA112520278802107","MMA185720278800590"],"m":["Hispanic American"]},"ppt":{"r":5,"a":45036500,"l":"2026-06-30","i":["MMA1-857-20278800590","MMA1-857-20248804005","CT1-856-20248802374","CT1-068-20248801636","CT1-226-20238808135"]},"cbv":{"r":10,"l":"2026-11-27","c":10,"i":["CTA181620278803838","CT100320271405582","CTA186620278802736","CTA112520278802107","MMA185720278800590"],"m":["Hispanic American"]},"dbe":{"r":1,"i":["VENUS MEDIA LLC"]},"sbs":{"r":1,"i":["308857"],"z":["10014"],"p":["MBE","WBE"]}}},
 {"s":"VENUS POWER-COM SUPPLY","n":[["VENUS POWER-COM SUPPLY, LLC",1],["Venus Power-Com Supply, LLC",1]],"x":{"sbs":{"r":1,"i":["17060"],"z":["10550"],"p":["WBE"]},"dol":{"r":1,"i":["25-65T9U-CR"],"z":["10550"]}}},
 {"s":"VENUS PROJECT FOUNDATION","n":[["VENUS PROJECT FOUNDATION",1]],"x":{"irs":{"r":1,"i":["134363887"],"z":["11220"]}}},
 {"s":"VENUS RISING","n":[["VENUS RISING INC",1]],"x":{"irs":{"r":1,"i":["900942731"],"z":["10025"]}}},
@@ -1605,8 +1608,5 @@
 {"s":"VIVA LAGO ATITLAN","n":[["VIVA LAGO ATITLAN",1]],"x":{"irs":{"r":1,"i":["823539982"],"z":["10029"]}}},
 {"s":"VIVA UPTOWN","n":[["VIVA UPTOWN",1]],"x":{"irs":{"r":1,"i":["820694269"],"z":["10033"]}}},
 {"s":"VIVA VOCE CHAMBER ENSEMBLE","n":[["VIVA VOCE CHAMBER ENSEMBLE INC",1]],"x":{"irs":{"r":1,"i":["133895635"],"z":["10301"]}}},
-{"s":"VIVARTA ARTS","n":[["VIVARTA ARTS INC",1]],"x":{"irs":{"r":1,"i":["843018668"],"z":["11415"]}}},
-{"s":"VIVAT INTERNATIONAL","n":[["VIVAT INTERNATIONAL",1]],"x":{"irs":{"r":1,"i":["364430039"],"z":["10017"]}}},
-{"s":"VIVAVEGIE SOCIETY INC PAMELA TEISLER RICE","n":[["VIVAVEGIE SOCIETY INC PAMELA TEISLER RICE",1]],"x":{"irs":{"r":1,"i":["133978114"],"z":["10012"]}}},
-{"s":"VIVEKANANDA RETREAT RIDGELY","n":[["VIVEKANANDA RETREAT RIDGELY",1]],"x":{"irs":{"r":1,"i":["272233047"],"z":["12484"]}}}
+{"s":"VIVARTA ARTS","n":[["VIVARTA ARTS INC",1]],"x":{"irs":{"r":1,"i":["843018668"],"z":["11415"]}}}
 ]}

@@ -47377,38 +47377,6 @@
       "method_family": "ordinary_5_plus_10"
     },
     {
-      "procurement_id": "procurement:contract:CT104020263051489",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020263051489",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT104020263051489:BANFIELD SERVICES:prime-vendor:2025-11-29"
-      ],
-      "start_date": "2025-11-29",
-      "end_date": "2026-06-30",
-      "agency_id": null,
-      "agency_name": "Department of Education",
-      "short_title": "3 BIDS-SERVICES-20251001",
-      "pin": null,
-      "contract_id": "CT104020263051489",
-      "contract_amount": 25000,
-      "vendor_name": "BANFIELD SERVICES",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - WRITTEN",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Education · BANFIELD SERVICES · $25,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_5_plus_10"
-    },
-    {
       "procurement_id": "procurement:contract:CT104020263051662",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT104020263051662",
       "procurement_stages": [
@@ -177132,6 +177100,37 @@
       ]
     },
     {
+      "procurement_id": "procurement:contract:CT104020279762496",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020279762496",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT104020279762496:FRIENDS OF CROWN HEIGHTS EDUCATIONAL CENTERS INC:prime-vendor:2026-11-27"
+      ],
+      "start_date": "2026-07-01",
+      "end_date": "2028-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Education",
+      "short_title": "UPK-BTF",
+      "pin": null,
+      "contract_id": "CT104020279762496",
+      "contract_amount": 6199884,
+      "vendor_name": "FRIENDS OF CROWN HEIGHTS EDUCATIONAL CENTERS INC",
+      "official_url": null,
+      "selection_method_description": "RENEWAL OF CONTRACT",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Education · FRIENDS OF CROWN HEIGHTS EDUCATIONAL CENTERS INC · $6,199,884",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
+    },
+    {
       "procurement_id": "procurement:contract:CT104020279762511",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT104020279762511",
       "procurement_stages": [
@@ -177156,6 +177155,37 @@
         "registered"
       ],
       "additional_description_1": "Department of Education · HOLY CHILD JESUS CATHOLIC ACADEMY · $2,375,100",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
+    },
+    {
+      "procurement_id": "procurement:contract:CT104020279762526",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020279762526",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT104020279762526:TINY TUNES DAYCARE EVERGREEN INC:prime-vendor:2026-11-27"
+      ],
+      "start_date": "2026-07-01",
+      "end_date": "2028-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Education",
+      "short_title": "UPK-CIN",
+      "pin": null,
+      "contract_id": "CT104020279762526",
+      "contract_amount": 1814836,
+      "vendor_name": "TINY TUNES DAYCARE EVERGREEN INC",
+      "official_url": null,
+      "selection_method_description": "RENEWAL OF CONTRACT",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Education · TINY TUNES DAYCARE EVERGREEN INC · $1,814,836",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -188382,37 +188412,6 @@
       ]
     },
     {
-      "procurement_id": "procurement:contract:CT105620261405176",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT105620261405176",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT105620261405176:CEN-MED ENTERPRISES INC:prime-vendor:2025-11-26"
-      ],
-      "start_date": "2025-11-29",
-      "end_date": "2026-06-30",
-      "agency_id": null,
-      "agency_name": "Police Department",
-      "short_title": "Annual Service Agreement for four (4) Nicolet",
-      "pin": null,
-      "contract_id": "CT105620261405176",
-      "contract_amount": 49590.53,
-      "vendor_name": "CEN-MED ENTERPRISES INC",
-      "official_url": null,
-      "selection_method_description": "SM PURCH GOODS SERVICES 100K",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Police Department · CEN-MED ENTERPRISES INC · $49,590.53",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
       "procurement_id": "procurement:contract:CT105620261405506",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT105620261405506",
       "procurement_stages": [
@@ -196191,6 +196190,37 @@
       "method_family": "mwbe_small_purchase"
     },
     {
+      "procurement_id": "procurement:contract:CT105620278802277",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT105620278802277",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT105620278802277:THE INNOCENT JUSTICE FOUNDATION:prime-vendor:2026-11-27"
+      ],
+      "start_date": "2026-07-01",
+      "end_date": "2028-06-30",
+      "agency_id": null,
+      "agency_name": "Police Department",
+      "short_title": "HART Vicarious Trauma and Wellness Training",
+      "pin": "05627U0001001",
+      "contract_id": "CT105620278802277",
+      "contract_amount": 70000,
+      "vendor_name": "The Innocent Justice Foundation",
+      "official_url": null,
+      "selection_method_description": "SUBSCRIPTION ETC PER PPB",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Police Department · The Innocent Justice Foundation · $70,000",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
+    },
+    {
       "procurement_id": "procurement:contract:CT105620278802606",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT105620278802606",
       "procurement_stages": [
@@ -196278,6 +196308,37 @@
         "registered"
       ],
       "additional_description_1": "Police Department · CNC TECHNOLOGIES LLC · $4,000,000",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
+    },
+    {
+      "procurement_id": "procurement:contract:CT105620278803308",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT105620278803308",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT105620278803308:BERLA CORPORATION:prime-vendor:2026-11-23"
+      ],
+      "start_date": "2026-11-30",
+      "end_date": "2027-11-29",
+      "agency_id": null,
+      "agency_name": "Police Department",
+      "short_title": "BERLA Certification Training",
+      "pin": "05626U0005001",
+      "contract_id": "CT105620278803308",
+      "contract_amount": 70000,
+      "vendor_name": "Berla Corporation",
+      "official_url": null,
+      "selection_method_description": "SUBSCRIPTION ETC PER PPB",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Police Department · Berla Corporation · $70,000",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -208943,7 +209004,6 @@
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT105720268807736:PURVIS SYSTEMS, INCORPORATED:prime-vendor:2026-06-09",
         "city_record:20260610055",
         "passport_public_contracts:contract:05724P0016001:5567676"
       ],
@@ -208978,8 +209038,7 @@
       "source_system": "shared_procurement_read_model",
       "source_systems": [
         "city_record",
-        "passport_public_contracts",
-        "checkbook_contracts"
+        "passport_public_contracts"
       ]
     },
     {
@@ -245574,6 +245633,37 @@
         "registered"
       ],
       "additional_description_1": "Administration for Children's Services · 16101 JAMICA AVE LLC · $5,592,622.47",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
+    },
+    {
+      "procurement_id": "procurement:contract:CT106820271406331",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT106820271406331",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT106820271406331:CHEM RX PHARMACY:prime-vendor:2026-11-27"
+      ],
+      "start_date": "2026-10-01",
+      "end_date": "2029-09-30",
+      "agency_id": null,
+      "agency_name": "Administration for Children's Services",
+      "short_title": "Pharmacy Service: 24/7 Prescription Fill and Delivery",
+      "pin": "27ACS13995",
+      "contract_id": "CT106820271406331",
+      "contract_amount": 100000,
+      "vendor_name": "CHEM RX PHARMACY",
+      "official_url": null,
+      "selection_method_description": "SM PURCH GOODS SERVICES 100K",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Administration for Children's Services · CHEM RX PHARMACY · $100,000",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -352663,6 +352753,37 @@
         "registered"
       ],
       "additional_description_1": "Department of Correction · CARAHSOFT TECHNOLOGY CORP · $72,476.8",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
+    },
+    {
+      "procurement_id": "procurement:contract:CT107220278803281",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT107220278803281",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT107220278803281:JM MERCY INC.:prime-vendor:2026-11-27"
+      ],
+      "start_date": "2026-07-01",
+      "end_date": "2027-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Correction",
+      "short_title": "EMT Training Course",
+      "pin": "07226U0007002",
+      "contract_id": "CT107220278803281",
+      "contract_amount": 91400,
+      "vendor_name": "JM MERCY INC.",
+      "official_url": null,
+      "selection_method_description": "SUBSCRIPTION ETC PER PPB",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Correction · JM MERCY INC. · $91,400",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -516309,146 +516430,6 @@
         "passport_public_contracts"
       ],
       "method_family": "mwbe_small_purchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248804516",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248804516",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240214108",
-        "passport_public_contracts:contract:81624W0035001:5077335"
-      ],
-      "request_id": "20240214108",
-      "start_date": "2023-03-14",
-      "end_date": "2025-04-07",
-      "agency_id": null,
-      "agency_name": "Chief Medical Examiner",
-      "short_title": "EXTENDED WARRANTY FOR DELL LAPTOPS",
-      "pin": "81624W0035001",
-      "contract_id": "CT181620248804516",
-      "contract_amount": 23242.16,
-      "vendor_name": "Derive Technologies LLC",
-      "official_url": null,
-      "selection_method_description": "MWBE Non Competitive Small Purchase",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Chief Medical Examiner · Derive Technologies LLC · $23,242.16",
-      "notice_evidence": [
-        {
-          "request_id": "20240214108",
-          "type_of_notice_description": "Award",
-          "short_title": "EXTENDED WARRANTY FOR DELL LAPTOPS",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-02-21",
-          "href": "/notices/20240214108"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248804672",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248804672",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20231223111",
-        "passport_public_contracts:contract:81624W0002001:4983132"
-      ],
-      "request_id": "20231223111",
-      "start_date": "2023-09-01",
-      "end_date": "2024-08-31",
-      "agency_id": null,
-      "agency_name": "Health and Mental Hygiene",
-      "short_title": "Plumber Contractor To Provide Plumbing Services at DOHMH Facilities",
-      "pin": "81624W0002001",
-      "contract_id": "CT181620248804672",
-      "contract_amount": 1000000,
-      "vendor_name": "JOSEPHINE THE PLUMBER LLC",
-      "official_url": null,
-      "selection_method_description": "MWBE Non Competitive Small Purchase",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Health and Mental Hygiene · JOSEPHINE THE PLUMBER LLC · $1,000,000",
-      "notice_evidence": [
-        {
-          "request_id": "20231223111",
-          "type_of_notice_description": "Award",
-          "short_title": "Plumber Contractor To Provide Plumbing Services at DOHMH Facilities",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-01-02",
-          "href": "/notices/20231223111"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248804920",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248804920",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240202107",
-        "passport_public_contracts:contract:81624U0014001:5041558"
-      ],
-      "request_id": "20240202107",
-      "start_date": "2023-07-01",
-      "end_date": "2024-06-30",
-      "agency_id": null,
-      "agency_name": "Health and Mental Hygiene",
-      "short_title": "Occupational Safety Training for Environmental Health",
-      "pin": "81624U0014001",
-      "contract_id": "CT181620248804920",
-      "contract_amount": 37050,
-      "vendor_name": "Big Apple Occupational Safety",
-      "official_url": null,
-      "selection_method_description": "Subscription",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Health and Mental Hygiene · Big Apple Occupational Safety · $37,050",
-      "notice_evidence": [
-        {
-          "request_id": "20240202107",
-          "type_of_notice_description": "Award",
-          "short_title": "Occupational Safety Training for Environmental Health",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-02-08",
-          "href": "/notices/20240202107"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ]
     }
   ]
 }

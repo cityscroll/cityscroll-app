@@ -1,4 +1,8 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":94,"first_ordinal":158431,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d8e51aac91dba589","shard":94,"first_ordinal":158428,"entries":[
+{"s":"WORLD MOXIBUSTION FOUNDATION","n":[["WORLD MOXIBUSTION FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["994686959"],"z":["11220"]}}},
+{"s":"WORLD MUSIC INSTITUTE","n":[["WORLD MUSIC INSTITUTE INC",1]],"x":{"irs":{"r":1,"i":["133323045"],"z":["11201"]}}},
+{"s":"WORLD MUSIC PRODUCTIONS","n":[["WORLD MUSIC PRODUCTIONS INC",1]],"x":{"irs":{"r":1,"i":["521490194"],"z":["11238"]}}},
+{"s":"WORLD MUSICIANS PROJECT","n":[["WORLD MUSICIANS PROJECT INC",1]],"x":{"irs":{"r":1,"i":["832086428"],"z":["10027"]}}},
 {"s":"WORLD NEXUS","n":[["WORLD NEXUS INC",1]],"x":{"irs":{"r":1,"i":["413606062"],"z":["10016"]}}},
 {"s":"WORLD OF CHURCHES OF THE MT OLIVET DISCIPLESHIP IN CHRIST","n":[["WORLD OF CHURCHES OF THE MT OLIVET DISCIPLESHIP IN CHRIST INC",1]],"x":{"irs":{"r":1,"i":["113054732"],"z":["11203"]}}},
 {"s":"WORLD OF DISCOVERY DAY CAMP OF QUEENS","n":[["WORLD OF DISCOVERY DAY CAMP OF QUEENS INC",1]],"x":{"irs":{"r":1,"i":["113243720"],"z":["11360"]}}},
@@ -1768,9 +1772,5 @@
 {"s":"YOURTURN2INTERN FOUNDATION","n":[["YOURTURN2INTERN FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["424230732"],"z":["11021"]}}},
 {"s":"YOUTH ACTION PROGRAM AND HOMES","n":[["YOUTH ACTION PROGRAM AND HOMES INC",1]],"x":{"dbe":{"r":1,"i":["YOUTH ACTION PROGRAM AND HOMES INC"]}}},
 {"s":"YOUTH ACTION PROGRAMS AND HOMES","n":[["YOUTH ACTION PROGRAMS AND HOMES INC",2]],"x":{"cbr":{"r":1,"a":1350000,"l":"2024-09-23","i":["CT126020258802327"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["133203701"],"z":["10035"]}}},
-{"s":"YOUTH ACTION SERVICES","n":[["YOUTH ACTION SERVICES INC",1]],"x":{"irs":{"r":1,"i":["833743439"],"z":["11230"]}}},
-{"s":"YOUTH ADVOCATE PROGRAMS","n":[["YOUTH ADVOCATE PROGRAMS, INC.",10],["YOUTH ADVOCATE PROGRAMS INC",1]],"x":{"ocp":{"r":6,"a":6518004.49,"l":"2024-06-28","c":6,"i":["20240624114","20230626111","20220808105","20210809110","20200204006"]},"ppt":{"r":4,"a":3026414.99,"l":"2024-06-21","i":["CT1-068-20258800173","CT1-068-20248800981","CT1-068-20238800765","CT1-068-20228801543"]},"dbe":{"r":1,"i":["YOUTH ADVOCATE PROGRAMS INC"]}}},
-{"s":"YOUTH AGAINST SLAVERY MOVEMENT","n":[["YOUTH AGAINST SLAVERY MOVEMENT",1]],"x":{"irs":{"r":1,"i":["853185074"],"z":["12207"]}}},
-{"s":"YOUTH ALTERNATIVES TO INCARCERATION","n":[["YOUTH ALTERNATIVES TO INCARCERATION INC",1]],"x":{"irs":{"r":1,"i":["874099613"],"z":["10543"]}}},
-{"s":"YOUTH AMERICA","n":[["YOUTH AMERICA INC",1]],"x":{"irs":{"r":1,"i":["112687095"],"z":["11210"]}}}
+{"s":"YOUTH ACTION SERVICES","n":[["YOUTH ACTION SERVICES INC",1]],"x":{"irs":{"r":1,"i":["833743439"],"z":["11230"]}}}
 ]}
