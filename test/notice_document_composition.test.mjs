@@ -132,12 +132,20 @@ test("notice route composition uses the shared mast and removes homepage promoti
       const response = await edgeWorker.fetch(new Request("https://cityscroll.org/notices/20260915001/"), environment());
       const html = await response.text();
       assert.equal(response.status, 200);
+      assert.ok(Buffer.byteLength(html) < 35000, `notice document is ${Buffer.byteLength(html)} bytes`);
       assert.match(html, /class="notice-route"/);
       assert.match(html, /class="document-mast notice-document-mast"/);
       assert.match(html, /data-edge-rendered="notice"/);
-      assert.match(html, /<h2 class="rolename"[^>]*>A readable public notice<\/h2>/);
-      assert.match(html, /notice-route \.masthead \.wrap>:not\(#langSwitcher\)\{display:none!important\}/);
+      assert.match(html, /<h1 class="rolename"[^>]*>A readable public notice<\/h1>/);
+      assert.match(html, /Back to contracts/);
+      assert.match(html, /a856-cityrecord\.nyc\.gov\/RequestDetail\/20260915001/);
+      assert.doesNotMatch(html, /Newest staffing notices|Consolidated digest \(demo\)/);
       assert.match(html, new RegExp(fixtureDay));
+      const handoff = await edgeWorker.fetch(new Request("https://cityscroll.org/notices/20260915001/?from=wincitywork"), environment());
+      const handoffHtml = await handoff.text();
+      assert.match(handoffHtml, /href="\/wincitywork\/"/);
+      assert.match(handoffHtml, /← Return to WinCityWork/);
+      assert.doesNotMatch(handoffHtml, /Back to contracts/);
     } finally {
       globalThis.fetch = priorFetch;
       globalThis.HTMLRewriter = priorRewriter;

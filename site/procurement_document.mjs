@@ -3,8 +3,8 @@ import {
   renderCalendarEventPreviewScript,
   renderCivicDocumentAssets,
   renderCivicDocumentMast,
+  renderDocumentContextBack,
   renderNodeActions,
-  renderNodeBack,
   renderNodeFooter,
   renderNodeProvenance,
   renderNodeSection,
@@ -812,7 +812,7 @@ export function renderProcurementDocument(object = {}, observations = [], {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(facts.title)} · CityScroll</title><link rel="canonical" href="https://cityscroll.org${esc(canonical)}">${renderCivicDocumentAssets("/")}${opportunityMonth ? '<link rel="stylesheet" href="/compact_calendar.css" data-route-style="compact_calendar.css">' : ""}${opportunityMonth ? renderCalendarEventPreviewScript("/") : ""}${pursuitSnapshotHtml ? '<link rel="stylesheet" href="/procurement_pursuit_snapshot.css" data-route-style="procurement_pursuit_snapshot.css">' : ""}${pursuitControlsHtml ? pursuitControlsAssetTags("/") : ""}${relatedContextHtml ? '<link rel="stylesheet" href="/procurement_related_context.css" data-route-style="procurement_related_context.css">' : ""}${projectContextHtml ? '<link rel="stylesheet" href="/procurement_project_context.css" data-route-style="procurement_project_context.css">' : ""}${contractSubstanceHtml ? '<link rel="stylesheet" href="/procurement_contract_substance.css" data-route-style="procurement_contract_substance.css">' : ""}${coverageReader ? '<link rel="stylesheet" href="/coverage_reader_projection.css" data-route-style="coverage_reader_projection.css">' : ""}<script type="module" src="/report_issue.mjs"></script></head>
 <body>${renderCivicDocumentMast({ current: "browse" })}<main class="node-document" data-civic-object-kind="procurement" data-procurement-id="${esc(id)}">
-${renderNodeBack({ href: "/browse/contracts/?mode=award", label: "Back to contracts", currentHref })}
+${renderDocumentContextBack({ fallbackHref: "/browse/contracts/?mode=award", fallbackLabel: "Back to contracts", currentHref })}
 <header class="node-hero"><p class="ftype">Procurement</p><h1>${esc(facts.title)}</h1></header>
 ${relatedMonitorPackHtml}
 ${procurementIntentLifecycleHtml ? `${procurementIntentLifecycleHtml}\n` : ""}${pursuitSnapshotHtml}

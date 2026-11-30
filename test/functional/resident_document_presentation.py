@@ -247,7 +247,7 @@ def assert_composed(page, base: str, *, label: str) -> dict[str, object]:
     assert page.locator(".notice-route .home-topic-entry:visible").count() == 0
     assert page.locator(".notice-route .home-cta:visible").count() == 0
     assert page.locator(".notice-route .document-mast").count() == 1
-    assert page.locator("#langSelect").count() == 1
+    assert page.locator("#noticeview h1.rolename").count() == 1
     hidden_focus = page.locator("#notice-route-chrome [hidden] :is(a,button,input,select,textarea,summary):not([disabled])")
     assert hidden_focus.count() == 0, f"{label}: hidden focusable control remains"
     page.keyboard.press("Tab")

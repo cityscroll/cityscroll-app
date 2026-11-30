@@ -68,8 +68,13 @@ import {
   communityBoardMeetingEdgeFromRow,
 } from "./community_board_institution_edges.mjs";
 import { communityBoardPageHref } from "./community_board_links.mjs";
-import { renderNodeBack } from "./civic_document_chrome.mjs";
-import { renderNoticeRouteChrome } from "./notice_document_composition.mjs";
+import {
+  gateNodePageRender,
+  renderCivicDocumentAssets,
+  renderCivicDocumentMast,
+  renderDocumentContextBack,
+  renderNodeFooter,
+} from "./civic_document_chrome.mjs";
 import {
   buildCanonicalDocumentReportTarget,
   buildCanonicalDocumentRelationshipReportTarget,
@@ -732,6 +737,7 @@ function noticeRelationshipReportTarget(row, id, title, {
 export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklinksLookup = null, options = {}) {
   const kind = row?.type_of_notice_description || row?.section_name || "Public record";
   const title = row?.short_title || (row ? `${kind} ${id}` : `CityScroll public record ${id}`);
+  const titleTag = options.titleElement === "h1" ? "h1" : "h2";
   const agency = row?.agency_name || "Agency not listed";
   const source = `https://a856-cityrecord.nyc.gov/RequestDetail/${encodeURIComponent(id)}`;
   const projectContext = buildProjectContextView(options.projectContextMaterialization, { request_id: id }, {
@@ -868,7 +874,7 @@ export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklink
   });
   if (!row) {
     return `<div class="panel route-item" tabindex="-1" data-edge-rendered="notice-unavailable" data-notice-id="${esc(id)}">
-      <p class="ftype">${esc(kind)}</p><h2 class="rolename">${esc(title)}</h2>
+      <p class="ftype">${esc(kind)}</p><${titleTag} class="rolename">${esc(title)}</${titleTag}>
       <p>Continue with related public records or check the official record.</p>
       ${noticeLocalConstellationHTML}
       <div class="actions">${browseLink}${followingLink}</div>
@@ -997,10 +1003,15 @@ export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklink
   });
   const typeLine = `${esc(kind)}${row.section_name && row.section_name !== kind ? ` · ${esc(row.section_name)}` : ""}`;
   return `<div style="max-width:880px;margin:0 auto" data-edge-rendered="notice" data-notice-id="${esc(id)}">
-    ${renderNodeBack({ href: "/browse/", label: "Back to Browse", currentHref: options.currentHref, extraClass: "edge-notice-back" })}
+    ${renderDocumentContextBack({
+      fallbackHref: "/browse/contracts/?mode=award",
+      fallbackLabel: "Back to contracts",
+      currentHref: options.currentHref,
+      extraClass: "edge-notice-back",
+    })}
     <article class="panel route-item" tabindex="-1">
       <p class="ftype">${typeLine}</p>
-      <h2 class="rolename" lang="en" dir="ltr">${esc(title)}</h2>
+      <${titleTag} class="rolename" lang="en" dir="ltr">${esc(title)}</${titleTag}>
       ${noticeSubjectLinksHTML}
       ${pursuitControlsHtml}
       ${projectPivot}
@@ -1223,6 +1234,25 @@ async function handleProcurement(request, env, encodedId) {
   return request.method === "HEAD" ? new Response(null, { status: 200, headers }) : new Response(html, { status: 200, headers });
 }
 
+function renderNoticeDocument({ title, canonical, id, bodyHtml }) {
+  return gateNodePageRender(`<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)} · CityScroll</title>
+<link rel="canonical" href="${esc(canonical)}">
+<meta property="og:title" content="${esc(`${title} · CityScroll`)}">
+<meta property="og:url" content="${esc(canonical)}">
+${renderCivicDocumentAssets("/")}
+<script type="module" src="/report_issue.mjs"></script></head>
+<body class="notice-route">
+<a class="skip" href="#main">Skip to content</a>
+<div id="notice-route-chrome">${renderCivicDocumentMast({ current: "browse", surfaceClass: "notice-document-mast" })}</div>
+<main id="main" class="node-document" tabindex="-1" data-civic-object-kind="notice" data-notice-id="${esc(id)}">
+<div id="noticeview">${bodyHtml}</div>
+</main>
+${renderNodeFooter({})}
+</body></html>`);
+}
+
 async function handleNotice(request, env, id) {
   const documentStartedAt = noticeEdgeInstant();
   // The record read depends on nothing the resident reads produce, so it is
@@ -1234,8 +1264,7 @@ async function handleNotice(request, env, id) {
     (result) => { recordSettledAt = noticeEdgeInstant(); return { ok: true, result }; },
     () => { recordSettledAt = noticeEdgeInstant(); return { ok: false, result: null }; },
   );
-  const [asset, meetingSnapshotResponse, mandateBacklinksResponse] = await Promise.all([
-    staticAsset(env, request, "/"),
+  const [meetingSnapshotResponse, mandateBacklinksResponse] = await Promise.all([
     staticAsset(env, request, "/data/meeting_outcomes_snapshot.json"),
     staticAsset(env, request, "/data/notice_mandate_backlinks_lookup.json"),
   ]);
@@ -1266,54 +1295,35 @@ async function handleNotice(request, env, id) {
   const cacheControl = status === 200
     ? "public, max-age=60, s-maxage=86400, stale-while-revalidate=604800, stale-if-error=604800"
     : "public, max-age=60, s-maxage=60, stale-while-revalidate=60, stale-if-error=60";
-  const response = rewrittenResponse(asset, status, cacheControl);
-  // How this response was produced, in the closed vocabulary
-  // `site/notice_edge_response.mjs` owns: durations and cache outcomes only,
-  // never the record or the reader. The edge clock advances on subrequest
-  // boundaries, so these durations measure waiting, not isolate work.
-  response.headers.set("Server-Timing", noticeEdgeTimingHeader({
-    documentMs: noticeEdgeInstant() - documentStartedAt,
-    recordMs: recordSettledAt === null ? null : recordSettledAt - documentStartedAt,
-    assetsMs: assetsSettledAt - documentStartedAt,
-    recordCacheOutcome: record.result?.cache_outcome || "unknown",
-  }));
-  // Node unit tests do not provide the Workers HTMLRewriter runtime.
-  if (typeof HTMLRewriter === "undefined") {
-    return request.method === "HEAD"
-      ? new Response(null, { status, headers: response.headers })
-      : response;
-  }
-  const transformed = new HTMLRewriter()
-    .on("body", { element(element) {
-      element.setAttribute("data-primary-context", "notice");
-      element.setAttribute("class", "notice-route");
-    } })
-    .on("#notice-route-chrome", { element(element) {
-      element.removeAttribute("hidden");
-      element.setInnerContent(renderNoticeRouteChrome(), { html: true });
-    } })
-    .on("title", { element(element) { element.setInnerContent(`${title} · CityScroll`); } })
-    .on("head", { element(element) { element.append(renderNoticeModulePreloadHTML(), { html: true }); } })
-    .on('link[rel="canonical"]', { element(element) { element.setAttribute("href", canonical); } })
-    .on('meta[property="og:title"]', { element(element) { element.setAttribute("content", `${title} · CityScroll`); } })
-    .on('meta[property="og:url"]', { element(element) { element.setAttribute("content", canonical); } })
-    .on(".tabbtn.active", { element(element) { element.setAttribute("class", "tabbtn"); } })
-    .on("section.tabpane.active", { element(element) { element.setAttribute("class", "tabpane"); } })
-    .on("#tab-notice", { element(element) { element.setAttribute("class", "tabpane active"); } })
-    .on("#noticeview", { element(element) {
-      element.setInnerContent(
-        renderEdgeNotice(row, id, meetingOutcome, mandateBacklinksLookup, {
-          currentHref: request.url,
-          civicTime,
-          projectContextMaterialization: procurementProjectContextMaterialization,
-          contractLifecycleMaterialization: procurementContractLifecycleMaterialization,
-        }),
-        { html: true },
-      );
-    } })
-    .transform(response);
-  if (request.method === "HEAD") return new Response(null, { status, headers: transformed.headers });
-  return transformed;
+  const headers = {
+    "Content-Type": "text/html; charset=utf-8",
+    "Cache-Control": cacheControl,
+    "X-Content-Type-Options": "nosniff",
+    // How this response was produced, in the closed vocabulary
+    // `site/notice_edge_response.mjs` owns: durations and cache outcomes only,
+    // never the record or the reader. The edge clock advances on subrequest
+    // boundaries, so these durations measure waiting, not isolate work.
+    "Server-Timing": noticeEdgeTimingHeader({
+      documentMs: noticeEdgeInstant() - documentStartedAt,
+      recordMs: recordSettledAt === null ? null : recordSettledAt - documentStartedAt,
+      assetsMs: assetsSettledAt - documentStartedAt,
+      recordCacheOutcome: record.result?.cache_outcome || "unknown",
+    }),
+  };
+  if (request.method === "HEAD") return new Response(null, { status, headers });
+  const html = renderNoticeDocument({
+    title,
+    canonical,
+    id,
+    bodyHtml: renderEdgeNotice(row, id, meetingOutcome, mandateBacklinksLookup, {
+      currentHref: request.url,
+      titleElement: "h1",
+      civicTime,
+      projectContextMaterialization: procurementProjectContextMaterialization,
+      contractLifecycleMaterialization: procurementContractLifecycleMaterialization,
+    }),
+  });
+  return new Response(html, { status, headers });
 }
 
 async function handleMandate(request, env, id) {

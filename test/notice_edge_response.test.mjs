@@ -112,7 +112,6 @@ test("every Notice terminal stays inside its committed response-path ceilings", 
     "mandate-backlinks",
     "meeting-outcomes",
     "record",
-    "shell",
   ]);
   // The degradation path is genuinely dependent: it runs only once the record
   // read has failed, so it stays a second stage rather than a speculative fetch.

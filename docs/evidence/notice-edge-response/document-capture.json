@@ -1,0 +1,67 @@
+{
+  "schema": "cityscroll.render_capture_manifest.v1",
+  "surface": "canonical notice document and browse directory",
+  "condition": "Local handler render of one published City Record notice, and the built browse landing region. Server HTML does not vary by viewport. No image binary is committed. The browse hash is a point-in-time render of current source dates, not a release gate.",
+  "image_binaries_committed": false,
+  "image_policy": "No screenshot file is stored. Proof is the rendered HTML hash.",
+  "grounded_at": "6e61b1a01bc8458ea6d37701a5cf2b4dbf226d01",
+  "revision": "6e61b1a01bc8458ea6d37701a5cf2b4dbf226d01",
+  "data_vintage": "Browse updated dates 2026-11-29 through 2026-11-30. Notice request 20260810048, title ACEDCA215 Brooklyn Childrens Museum HVAC Upgrade.",
+  "render_hash_viewport_invariant": true,
+  "captures": [
+    {
+      "case": "notice-document",
+      "route": "/notices/20260810048/",
+      "viewport": { "name": "desktop", "width": 1440, "height": 900 },
+      "assertion": "The notice response is 13778 bytes, the page heading is the notice title, and the homepage shell text is absent.",
+      "sha256": "dd7ecdb79c58b03f45ddd19f6c3443170127ae879f74dffe3c3252a29f9361aa",
+      "bytes": 13778,
+      "file": null
+    },
+    {
+      "case": "notice-document",
+      "route": "/notices/20260810048/",
+      "viewport": { "name": "narrow", "width": 390, "height": 844 },
+      "assertion": "The same notice HTML is served at a narrow viewport.",
+      "sha256": "dd7ecdb79c58b03f45ddd19f6c3443170127ae879f74dffe3c3252a29f9361aa",
+      "bytes": 13778,
+      "file": null
+    },
+    {
+      "case": "notice-return",
+      "route": "/notices/20260810048/?from=wincitywork",
+      "viewport": { "name": "desktop", "width": 1440, "height": 900 },
+      "assertion": "The return link points at /wincitywork/ and the contracts back-link is not also shown.",
+      "sha256": "d47c679857c691a2a7818028a4f08a13652891e5b3c617f817fff8b38ced3f46",
+      "bytes": 13697,
+      "file": null
+    },
+    {
+      "case": "notice-return",
+      "route": "/notices/20260810048/?from=wincitywork",
+      "viewport": { "name": "narrow", "width": 390, "height": 844 },
+      "assertion": "The same return-link HTML is served at a narrow viewport.",
+      "sha256": "d47c679857c691a2a7818028a4f08a13652891e5b3c617f817fff8b38ced3f46",
+      "bytes": 13697,
+      "file": null
+    },
+    {
+      "case": "browse-directory",
+      "route": "/browse/",
+      "viewport": { "name": "desktop", "width": 1440, "height": 900 },
+      "assertion": "The landing region has one record-type grid, one freshness footer, source names from the family records, and no diamond mark on its action links.",
+      "sha256": "05ce3ba9d8c14ba9a0b37aaf8bb063486938c4c84ae56a53486cad6c6cd5e3ed",
+      "bytes": 7803,
+      "file": null
+    },
+    {
+      "case": "browse-directory",
+      "route": "/browse/",
+      "viewport": { "name": "narrow", "width": 390, "height": 844 },
+      "assertion": "The same browse landing HTML is served at a narrow viewport.",
+      "sha256": "05ce3ba9d8c14ba9a0b37aaf8bb063486938c4c84ae56a53486cad6c6cd5e3ed",
+      "bytes": 7803,
+      "file": null
+    }
+  ]
+}
