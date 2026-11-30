@@ -1,4 +1,8 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":58,"first_ordinal":98106,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"9e3c0c21b49da655","shard":58,"first_ordinal":98104,"entries":[
+{"s":"MOUNT ZION MIRACLE LIFE FELLOWSHIP SPIRITUAL CHURCH","n":[["MOUNT ZION MIRACLE LIFE FELLOWSHIP SPIRITUAL CHURCH",1]],"x":{"irs":{"r":1,"i":["680621520"],"z":["10472"]}}},
+{"s":"MOUNT ZION OF BETH-EL HOLINESS CHURCH","n":[["MOUNT ZION OF BETH-EL HOLINESS CHURCH INC",1]],"x":{"irs":{"r":1,"i":["112461817"],"z":["11550"]}}},
+{"s":"MOUNT ZION SANCTUARY ASSEMBLY CHURCH OF GOD 7TH DAY","n":[["MOUNT ZION SANCTUARY ASSEMBLY CHURCH OF GOD 7TH DAY INC",1]],"x":{"irs":{"r":1,"i":["831339750"],"z":["10923"]}}},
+{"s":"MOUNT ZION SANCTUARY OF ROCKLAND COUNTY","n":[["MOUNT ZION SANCTUARY OF ROCKLAND COUNTY",1]],"x":{"irs":{"r":1,"i":["133795193"],"z":["10977"]}}},
 {"s":"MOUNT ZION SPIRITUAL CHURCH OF GOD","n":[["MOUNT ZION SPIRITUAL CHURCH OF GOD",1]],"x":{"irs":{"r":1,"i":["813175052"],"z":["11226"]}}},
 {"s":"MOUNT ZION SPIRITUAL HEALING TEMPLE","n":[["MOUNT ZION SPIRITUAL HEALING TEMPLE INC",1]],"x":{"irs":{"r":1,"i":["201075860"],"z":["11203"]}}},
 {"s":"MOUNT ZION WORLDWIDE MINISTRIES","n":[["MOUNT ZION WORLDWIDE MINISTRIES",1]],"x":{"irs":{"r":1,"i":["272836223"],"z":["11413"]}}},
@@ -1739,7 +1743,5 @@
 {"s":"NASHVILLE MEDICAL AND EMS PRODUCTS INC DBA NASHVILLE EMS SUPPLY","n":[["Nashville Medical  and  EMS Products Inc DBA Nashville EMS Supply",2]],"x":{"ocp":{"r":2,"a":1283335,"l":"2016-12-15","i":["20161208019","20150519008"]}}},
 {"s":"NASHVILLE MEDICAL AND EMS SUPPLY INC DBA NASHVILLE EMS SUPPLY","n":[["Nashville Medical  and  EMS Supply Inc DBA Nashville EMS Supply",1]],"x":{"ocp":{"r":1,"a":72742.5,"l":"2015-07-08","i":["20150630011"]}}},
 {"s":"NASI PROJECT","n":[["NASI PROJECT INC",1]],"x":{"irs":{"r":1,"i":["454505310"],"z":["11415"]}}},
-{"s":"NASIG","n":[["NASIG",1]],"x":{"irs":{"r":1,"i":["141706965"],"z":["14224"]}}},
-{"s":"NASRUL ILM AMERICA","n":[["NASRUL ILM AMERICA INC",1]],"x":{"irs":{"r":1,"i":["263064526"],"z":["10026"]}}},
-{"s":"NASRUL-LAHIL-L FATIH SOCIETY - NASFAT NEW YORK","n":[["NASRUL-LAHIL-L FATIH SOCIETY - NASFAT NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["843732337"],"z":["11436"]}}}
+{"s":"NASIG","n":[["NASIG",1]],"x":{"irs":{"r":1,"i":["141706965"],"z":["14224"]}}}
 ]}

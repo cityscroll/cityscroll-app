@@ -17,20 +17,20 @@
         "schema": "cityscroll.land_project_catalog.v1",
         "project_count": 243,
         "warehouse_materialized_at": "2026-11-28T16:21:32.266Z",
-        "defaults_generated_at": "2026-11-28T16:06:55.091Z",
-        "content_id": "fnv1a32:124f3179:243"
+        "defaults_generated_at": "2026-11-30T12:29:43.418Z",
+        "content_id": "fnv1a32:74fca7d3:243"
       },
-      "sha256": "f93bdde3489795af6edd05f7d38063cf0dec3ba33f2489710c91e3a18120f248"
+      "sha256": "b701786ae2ff06d15da6a4b0640b9e8abfdf92f276cf92b6c81d5b0a42d6c4a5"
     },
     "land_default": {
       "path": "site/data/land_default_ulurp.json",
       "count": 40,
       "vintage": {
-        "generated_at": "2026-11-28T16:06:55.091Z",
+        "generated_at": "2026-11-30T12:29:43.418Z",
         "schema_version": 1,
         "delivery_tier": "inline-at-build"
       },
-      "sha256": "ed8c72d9292b7ae3222e9873d9fc6e42c9d62e9a1684b959a13a369df3dbd788"
+      "sha256": "e64d86f3dde407fd6be45b3270fcbf5fe3a07e9e7fe88e1d86fa04a8782967c6"
     },
     "zap_bbl": {
       "path": "site/data/zap_bbl_warehouse_lookup.json",
@@ -39,9 +39,9 @@
         "phase": "WH-06",
         "dataset_id": "2iga-a6mk",
         "mode": "bulk_warehouse",
-        "materialized_at": "2026-11-04T21:51:58.033Z"
+        "materialized_at": "2026-11-30T12:45:35.141Z"
       },
-      "sha256": "715333f7271ac80079f2d3a4d0ac58b64c30256c7d4f84562855920441197410"
+      "sha256": "149885ec872a163c8a98e3ab6b64fa223896ed24ab0c46bc9fa6f2d7985ebbe5"
     },
     "mappluto_centroids": {
       "path": "site/data/bbl_mappluto_centroids_lookup.json",

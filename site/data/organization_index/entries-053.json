@@ -1,4 +1,8 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":53,"first_ordinal":89471,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"9e3c0c21b49da655","shard":53,"first_ordinal":89469,"entries":[
+{"s":"LYNBROOK TITANS FOOTBALL","n":[["LYNBROOK TITANS FOOTBALL CORP",1]],"x":{"irs":{"r":1,"i":["463294624"],"z":["11563"]}}},
+{"s":"LYNBROOK-MASSAPEQUA LODGE NO 822 F AND AM","n":[["LYNBROOK-MASSAPEQUA LODGE NO 822 F AND AM",1]],"x":{"irs":{"r":1,"i":["112780359"],"z":["11570"]}}},
+{"s":"LYNC COMMUNITY ORGANIZATION","n":[["LYNC COMMUNITY ORGANIZATION INC",1]],"x":{"irs":{"r":1,"i":["831137215"],"z":["12550"]}}},
+{"s":"LYNCH BALLET","n":[["LYNCH BALLET COMPANY INC",1]],"x":{"irs":{"r":1,"i":["271155303"],"z":["11743"]}}},
 {"s":"LYNCH EISINGER DESIGN ARCHITECTS","n":[["LYNCH EISINGER DESIGN ARCHITECTS PC",12],["Lynch Eisinger Design Architects PC",1]],"x":{"ocp":{"r":2,"a":12000000,"l":"2025-05-16","i":["20250512011","20220309105"]},"cbr":{"r":5,"a":9250388.4,"l":"2026-10-21","i":["CTA185020278803105","CTA185020268804894","MMA185020258806373","CTA185020258803107","CTA185020258803109"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":12000000,"l":"2025-05-09","i":["MMA1-850-20258806373","MMA1-850-20228804951"]},"cbv":{"r":2,"l":"2026-10-21","i":["CTA185020278803105","CTA185020268804894"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["LYNCH EISINGER DESIGN ARCHITECTS PC"]},"dol":{"r":1,"i":["25-64PB8-CR"],"z":["10002"]}}},
 {"s":"LYNCH FAMILY FOUNDATION","n":[["LYNCH FAMILY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["811710433"],"z":["10708"]}}},
 {"s":"LYNCHS SERVES","n":[["LYNCHS SERVES INC",1]],"x":{"irs":{"r":1,"i":["812910804"],"z":["10980"]}}},
@@ -1615,7 +1619,7 @@
 {"s":"MANPOWER DEMONSTRATION RESEARCH","n":[["MANPOWER DEMONSTRATION RESEARCH CORP",1]],"x":{"dbe":{"r":1,"i":["MANPOWER DEMONSTRATION RESEARCH CORP"]}}},
 {"s":"MANPOWER GROUP","n":[["Manpower Group",2]],"x":{"ocp":{"r":2,"a":7327565.59,"l":"2022-06-29","i":["20220623103","20190509001"]}}},
 {"s":"MANPOWER GROUP PUBLIC SECTOR","n":[["Manpower Group Public Sector, Inc",3],["MANPOWER GROUP PUBLIC SECTOR INC",1],["Manpower Group Public Sector, Inc.",1]],"x":{"ocp":{"r":4,"a":3003804.97,"l":"2022-08-09","i":["20220802121","20180118023","20140519006","20140103005"]},"dbe":{"r":1,"i":["MANPOWER GROUP PUBLIC SECTOR INC"]}}},
-{"s":"MANPOWERGROUP PUBLIC SECTOR","n":[["ManpowerGroup Public Sector, Inc.",33],["ManpowerGroup Public Sector Inc.",18]],"x":{"ocp":{"r":21,"a":36099939.56,"l":"2026-02-03","c":21,"i":["20260128012","20260122008","20251107014","20251009006","20251009007"]},"cbr":{"r":12,"a":18600000,"l":"2026-11-04","c":12,"i":["CT106920278802729","CT106920268803739","CT106920268803877","CT106920268802671","CT106920268801605"],"m":["Non-M/WBE"]},"ppt":{"r":18,"a":31697680.56,"l":"2026-01-27","c":18,"i":["CT1-069-20268803739","CT1-069-20268803877","CT1-069-20268802671","CT1-069-20268801605","CT1-069-20268801630"]}}},
+{"s":"MANPOWERGROUP PUBLIC SECTOR","n":[["ManpowerGroup Public Sector, Inc.",34],["ManpowerGroup Public Sector Inc.",18]],"x":{"ocp":{"r":22,"a":37139939.56,"l":"2026-11-12","c":22,"i":["20261105009","20260128012","20260122008","20251107014","20251009006"]},"cbr":{"r":12,"a":18600000,"l":"2026-11-04","c":12,"i":["CT106920278802729","CT106920268803739","CT106920268803877","CT106920268802671","CT106920268801605"],"m":["Non-M/WBE"]},"ppt":{"r":18,"a":31697680.56,"l":"2026-01-27","c":18,"i":["CT1-069-20268803739","CT1-069-20268803877","CT1-069-20268802671","CT1-069-20268801605","CT1-069-20268801630"]}}},
 {"s":"MANPOWERGROUP US","n":[["Manpowergroup Us, Inc.",4]],"x":{"ocp":{"r":4,"a":1176373.7,"l":"2018-11-19","i":["20181109021","20180706020","20140725005","20140725006"]}}},
 {"s":"MANRESA COLUMBIAN CLUB","n":[["MANRESA COLUMBIAN CLUB INC",1]],"x":{"irs":{"r":1,"i":["237109438"],"z":["10306"]}}},
 {"s":"MANSA WORKS","n":[["MANSA WORKS INC",1]],"x":{"irs":{"r":1,"i":["992671819"],"z":["10475"]}}},
@@ -1745,8 +1749,5 @@
 {"s":"MARACAP CONST INDUSTRIES","n":[["Maracap Const. Industries",1]],"x":{"ocp":{"r":1,"a":129750,"l":"2003-04-21","i":["20030414014"]}}},
 {"s":"MARACAP CONSTRUCTION INDUSTRIES","n":[["Maracap Construction Industries Inc",1]],"x":{"ocp":{"r":1,"a":402200,"l":"2014-10-06","i":["20141003006"]}}},
 {"s":"MARACLE BUILDERS","n":[["Maracle Builders LLC",1]],"x":{"dol":{"r":1,"i":["25-64TYN-CR"],"z":["14612"]}}},
-{"s":"MARACON ENTERPRISES","n":[["Maracon Enterprises, Inc",1]],"x":{"dol":{"r":1,"i":["24-64DRF-CR"],"z":["14580"]}}},
-{"s":"MARAGOS PAINTING","n":[["Maragos Painting LLC",1]],"x":{"dol":{"r":1,"i":["25-64AYJ-CR"],"z":["07050"]}}},
-{"s":"MARAJ ELECTRIC","n":[["Maraj Electric, Inc.",4],["Maraj Electric, Inc",1]],"x":{"ocp":{"r":3,"a":5349222,"l":"2018-05-16","i":["20180509012","20180508026","20180508036"]},"sbs":{"r":1,"i":["14260"],"z":["11374"],"p":["MBE"]},"dol":{"r":1,"i":["26-9YYCD-CR"],"z":["11374"]}}},
-{"s":"MARAL SALES PAPER","d":[["Maral Sales & Paper Co.",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["333947"],"z":["02920"],"p":["MBE"]}}}
+{"s":"MARACON ENTERPRISES","n":[["Maracon Enterprises, Inc",1]],"x":{"dol":{"r":1,"i":["24-64DRF-CR"],"z":["14580"]}}}
 ]}

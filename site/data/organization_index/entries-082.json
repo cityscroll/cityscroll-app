@@ -1,4 +1,9 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":82,"first_ordinal":138447,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"9e3c0c21b49da655","shard":82,"first_ordinal":138444,"entries":[
+{"s":"SWEET ADELINES INTERNATIONAL","n":[["SWEET ADELINES INTERNATIONAL",17]],"x":{"irs":{"r":17,"i":["116036981","116043041","116044978","116049114","141594347","146078988","166052119","166061478","237011005","237028216","237452666","300747215","510622839","521405626","521412209","581485409","742057354"],"z":["10019","10566","10918","10940","11743","11763","11795","11946","12148","12203","12528","12866","12901","13027","13672","13820","14047"]}}},
+{"s":"SWEET ANNIE MEMORIAL GOLF OUTING","n":[["SWEET ANNIE MEMORIAL GOLF OUTING INC",1]],"x":{"irs":{"r":1,"i":["923476610"],"z":["11758"]}}},
+{"s":"SWEET ASS FARM DONKEY SANCTUARY","n":[["SWEET ASS FARM DONKEY SANCTUARY INC",1]],"x":{"irs":{"r":1,"i":["823331231"],"z":["12481"]}}},
+{"s":"SWEET BEEZ","n":[["SWEET BEEZ",1]],"x":{"irs":{"r":1,"i":["462766987"],"z":["14619"]}}},
+{"s":"SWEET BUFFALO ROCKS","n":[["SWEET BUFFALO ROCKS INC",1]],"x":{"irs":{"r":1,"i":["831094993"],"z":["14120"]}}},
 {"s":"SWEET CATCH","d":[["Sweet Catch",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["377352"],"z":["11225"],"p":["MBE","WBE"]}}},
 {"s":"SWEET CATCH BROOKLYN","n":[["Sweet Catch Brooklyn LLC",1]],"x":{"sbs":{"r":1,"i":["377352"],"z":["11225"],"p":["MBE","WBE"]}}},
 {"s":"SWEET CENTER","n":[["SWEET CENTER INC",1]],"x":{"irs":{"r":1,"i":["921199554"],"z":["10029"]}}},
@@ -1701,12 +1706,5 @@
 {"s":"TEFILAS YISROEL","n":[["TEFILAS YISROEL",1]],"x":{"irs":{"r":1,"i":["113166383"],"z":["11210"]}}},
 {"s":"TEFILLIN FOR YOU","n":[["TEFILLIN FOR YOU",1]],"x":{"irs":{"r":1,"i":["423247518"],"z":["11229"]}}},
 {"s":"TEFILLIN INITIATIVE","n":[["TEFILLIN INITIATIVE INC",1]],"x":{"irs":{"r":1,"i":["933473581"],"z":["11581"]}}},
-{"s":"TEFILLIN TIME","n":[["TEFILLIN TIME INC",1]],"x":{"irs":{"r":1,"i":["921225276"],"z":["10065"]}}},
-{"s":"TEFLON TUFF TRUCKING","n":[["Teflon TUFF Trucking LLC",1]],"x":{"sbs":{"r":1,"i":["369185"],"z":["11510"],"p":["MBE","WBE"]}}},
-{"s":"TEHILLAH MUSIC MINISTRIES","n":[["TEHILLAH MUSIC MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["582406525"],"z":["14619"]}}},
-{"s":"TEHILLAH WORD MINISTRIES","n":[["TEHILLAH WORD MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["113468024"],"z":["11413"]}}},
-{"s":"TEHILLAT NAAVA SHLACH LACHMECHA","n":[["TEHILLAT NAAVA SHLACH LACHMECHA INC",1]],"x":{"irs":{"r":1,"i":["260233818"],"z":["11219"]}}},
-{"s":"TEHILLIM OLUMI","n":[["TEHILLIM OLUMI INC",1]],"x":{"irs":{"r":1,"i":["810902918"],"z":["11219"]}}},
-{"s":"TEHILLIM ON KLAF TEFILAH","n":[["TEHILLIM ON KLAF TEFILAH INC",1]],"x":{"irs":{"r":1,"i":["863896156"],"z":["11210"]}}},
-{"s":"TEHILLIMFORALL","n":[["TEHILLIMFORALL",1]],"x":{"irs":{"r":1,"i":["881062252"],"z":["11367"]}}}
+{"s":"TEFILLIN TIME","n":[["TEFILLIN TIME INC",1]],"x":{"irs":{"r":1,"i":["921225276"],"z":["10065"]}}}
 ]}

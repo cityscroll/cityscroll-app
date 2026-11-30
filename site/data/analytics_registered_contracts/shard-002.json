@@ -4,6 +4,561 @@
   "shard_id": "002",
   "rows": [
     {
+      "prime_contract_id": "CT100220258801905",
+      "agency": "Mayoralty",
+      "prime_vendor": "FRONTLINE SECURITY SOLUTIONS INC",
+      "pin": "00225W0001001",
+      "registration_date": "2024-08-09",
+      "start_date": "2024-07-01",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "M/WBE SMALL PURCHASE",
+      "prime_vendor_mwbe_category": "Asian American",
+      "industry": "Standardized Services",
+      "contract_purpose": "Physical Access System 2025",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 39,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 22500,
+      "original_registered_amount": 22500,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-07-01"
+        ],
+        "registration_date_observations": [
+          "2024-08-09"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CT100320251400682",
+      "agency": "Board of Elections",
+      "prime_vendor": "UNCURTAIN INC",
+      "pin": null,
+      "registration_date": "2024-08-09",
+      "start_date": "2024-01-01",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "$1 million–$9.99 million",
+      "award_method": "COMPETITIVE SEALED BIDDING",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Professional Services",
+      "contract_purpose": "ADA Ramp Installation, transportation and storage",
+      "document_code": "CT1",
+      "contract_version": "21",
+      "parent_contract_id": null,
+      "registration_lag_days": 221,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 2354625,
+      "original_registered_amount": 2354625,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-01-01"
+        ],
+        "registration_date_observations": [
+          "2024-08-09"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "CT100320251400796",
+      "agency": "Board of Elections",
+      "prime_vendor": "ELITE DESIGN AND CONTSTRUCTION CORP",
+      "pin": null,
+      "registration_date": "2024-08-09",
+      "start_date": "2024-01-01",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "$1 million–$9.99 million",
+      "award_method": "COMPETITIVE SEALED BIDDING",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Professional Services",
+      "contract_purpose": "ADA Ramp Installation, transportation and storage",
+      "document_code": "CT1",
+      "contract_version": "10",
+      "parent_contract_id": null,
+      "registration_lag_days": 221,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 2816440,
+      "original_registered_amount": 2816440,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-01-01"
+        ],
+        "registration_date_observations": [
+          "2024-08-09"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "CT100320251401802",
+      "agency": "Board of Elections",
+      "prime_vendor": "Jemabell LLC",
+      "pin": null,
+      "registration_date": "2024-08-09",
+      "start_date": "2024-01-01",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "$1 million–$9.99 million",
+      "award_method": "COMPETITIVE SEALED BIDDING",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Professional Services",
+      "contract_purpose": "ADA Ramp Installation, transportation and storage",
+      "document_code": "CT1",
+      "contract_version": "15",
+      "parent_contract_id": null,
+      "registration_lag_days": 221,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 1684761.8,
+      "original_registered_amount": 1684761.8,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-01-01"
+        ],
+        "registration_date_observations": [
+          "2024-08-09"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "CT100320251402328",
+      "agency": "Board of Elections",
+      "prime_vendor": "EMPIRE PROMOTIONAL RESOURCES INC",
+      "pin": "00320255234",
+      "registration_date": "2024-08-09",
+      "start_date": "2024-08-12",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "Under $100,000",
+      "award_method": null,
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Goods",
+      "contract_purpose": "2.75 round white stress balls Spiral jotters and pens",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": -3,
+      "registration_timing": "early_on_time",
+      "current_registered_amount": 24495,
+      "original_registered_amount": 24495,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-08-12"
+        ],
+        "registration_date_observations": [
+          "2024-08-09"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CT102120251402326",
+      "agency": "Office of Administrative Tax Appeals",
+      "prime_vendor": "SHI INTERNATIONAL CORP",
+      "pin": null,
+      "registration_date": "2024-08-09",
+      "start_date": "2024-08-15",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "SMALL PURCH -SUBSCRIPTION ETC",
+      "prime_vendor_mwbe_category": "Asian American",
+      "industry": "Professional Services",
+      "contract_purpose": "Subscription & Software Support 1 year",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": -6,
+      "registration_timing": "early_on_time",
+      "current_registered_amount": 22566.14,
+      "original_registered_amount": 22566.14,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-08-15"
+        ],
+        "registration_date_observations": [
+          "2024-08-09"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "CT104020253004233",
+      "agency": "Department of Education",
+      "prime_vendor": "NICHOLLS EDUCATIONAL CONSULTING",
+      "pin": null,
+      "registration_date": "2024-08-09",
+      "start_date": "2024-08-09",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "SMALL PURCHASE - WRITTEN",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Not Classified",
+      "contract_purpose": "NEGOTIATED SERVICES-SERVICES",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 0,
+      "registration_timing": "early_on_time",
+      "current_registered_amount": 25000,
+      "original_registered_amount": 25000,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-08-09"
+        ],
+        "registration_date_observations": [
+          "2024-08-09"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "CT104020253004243",
+      "agency": "Department of Education",
+      "prime_vendor": "REGENTS OF THE UNIVERSITY OF COLORADO",
+      "pin": null,
+      "registration_date": "2024-08-09",
+      "start_date": "2024-08-09",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "SMALL PURCHASE - WRITTEN",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Not Classified",
+      "contract_purpose": "NEGOTIATED SERVICES-SERVICES",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 0,
+      "registration_timing": "early_on_time",
+      "current_registered_amount": 25000,
+      "original_registered_amount": 25000,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-08-09"
+        ],
+        "registration_date_observations": [
+          "2024-08-09"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "CT104020253004339",
+      "agency": "Department of Education",
+      "prime_vendor": "FORESIGHT ADVISORY AND CONSULTING INCORPORATED",
+      "pin": null,
+      "registration_date": "2024-08-09",
+      "start_date": "2024-08-09",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "SMALL PURCHASE - WRITTEN",
+      "prime_vendor_mwbe_category": "Asian American",
+      "industry": "Not Classified",
+      "contract_purpose": "MWBE-SERVICES",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 0,
+      "registration_timing": "early_on_time",
+      "current_registered_amount": 25000,
+      "original_registered_amount": 25000,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-08-09"
+        ],
+        "registration_date_observations": [
+          "2024-08-09"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "CT105420251402089",
+      "agency": "Civilian Complaint Review Board",
+      "prime_vendor": "Naka Technologies LLC",
+      "pin": null,
+      "registration_date": "2024-08-09",
+      "start_date": "2024-07-01",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "$100,000–$999,999",
+      "award_method": "M/WBE SMALL PURCHASE",
+      "prime_vendor_mwbe_category": "Asian American",
+      "industry": "Not Classified",
+      "contract_purpose": "SERVER HELP DESK SUPPORT FY25",
+      "document_code": "CT1",
+      "contract_version": "4",
+      "parent_contract_id": null,
+      "registration_lag_days": 39,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 198608.14,
+      "original_registered_amount": 72000,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-07-01"
+        ],
+        "registration_date_observations": [
+          "2024-08-09"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "CT106820248808917",
+      "agency": "Administration for Children's Services",
+      "prime_vendor": "DELL MARKETING LP",
+      "pin": "06824O0016001",
+      "registration_date": "2024-08-09",
+      "start_date": "2024-06-17",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "INTERGOVERNMENTAL PROCUREMENT",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Professional Services",
+      "contract_purpose": "McAfee Hardware Support",
+      "document_code": "CT1",
+      "contract_version": "2",
+      "parent_contract_id": null,
+      "registration_lag_days": 53,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 37816,
+      "original_registered_amount": 37816,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-06-17"
+        ],
+        "registration_date_observations": [
+          "2024-08-09"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CT106820258800816",
+      "agency": "Administration for Children's Services",
+      "prime_vendor": "WESTCHESTER BARBER ACADEMY",
+      "pin": "06824W0045001",
+      "registration_date": "2024-08-09",
+      "start_date": "2024-09-01",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "$100,000–$999,999",
+      "award_method": null,
+      "prime_vendor_mwbe_category": "Black American",
+      "industry": "Not Classified",
+      "contract_purpose": "Beautician Services - DYFJ",
+      "document_code": "CT1",
+      "contract_version": "2",
+      "parent_contract_id": null,
+      "registration_lag_days": -23,
+      "registration_timing": "early_on_time",
+      "current_registered_amount": 600000,
+      "original_registered_amount": 600000,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-09-01"
+        ],
+        "registration_date_observations": [
+          "2024-08-09"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CT106920258800760",
+      "agency": "Department of Social Services",
+      "prime_vendor": "AMERICA WORKS OF NEW YORK INC",
+      "pin": "06924N0046001",
+      "registration_date": "2024-08-09",
+      "start_date": "2024-04-01",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "$1 million–$9.99 million",
+      "award_method": "NEG ACQUISITSION EXTN AND DOE NEGOTIATED SERVICES EXTN",
+      "prime_vendor_mwbe_category": "Women (Non-Minority)",
+      "industry": "Human Services",
+      "contract_purpose": "Service Area II: Brooklyn/ V: Staten Island",
+      "document_code": "CT1",
+      "contract_version": "9",
+      "parent_contract_id": null,
+      "registration_lag_days": 130,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 7245937.67,
+      "original_registered_amount": 7245937.67,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-04-01"
+        ],
+        "registration_date_observations": [
+          "2024-08-09"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CT106920258800831",
+      "agency": "Department of Social Services",
+      "prime_vendor": "BARRIER FREE LIVING INC",
+      "pin": "06924N0056001",
+      "registration_date": "2024-08-09",
+      "start_date": "2024-07-01",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "$100,000–$999,999",
+      "award_method": "NEG ACQUISITSION EXTN AND DOE NEGOTIATED SERVICES EXTN",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Human Services",
+      "contract_purpose": "Non-Res FY25 NAE3 Plus 25 Percent Allowance",
+      "document_code": "CT1",
+      "contract_version": "3",
+      "parent_contract_id": null,
+      "registration_lag_days": 39,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 939010.65,
+      "original_registered_amount": 939010.65,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-07-01"
+        ],
+        "registration_date_observations": [
+          "2024-08-09"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CT106920258801024",
+      "agency": "Department of Social Services",
+      "prime_vendor": "CAMBA INC",
+      "pin": "06924R0003003A001",
+      "registration_date": "2024-08-09",
+      "start_date": "2024-07-01",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "$1 million–$9.99 million",
+      "award_method": "DETERMINED BY GOV'T MANDATE",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Human Services",
+      "contract_purpose": "FY27-FY28 WEI, ICR, & COLA - Anna Gonzalez",
+      "document_code": "CT1",
+      "contract_version": "6",
+      "parent_contract_id": null,
+      "registration_lag_days": 39,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 1095491.1,
+      "original_registered_amount": 1095491.1,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-07-01"
+        ],
+        "registration_date_observations": [
+          "2024-08-09"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
       "prime_contract_id": "CT106920258801980",
       "agency": "Department of Social Services",
       "prime_vendor": "SNAPPY SOLUTIONS INC",

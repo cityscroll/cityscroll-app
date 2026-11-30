@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.board_land_position_capture.v1",
-  "captured_at": "2026-11-29T05:22:09.700038+00:00",
-  "revision": "af2f6c551037615456567c8944c18034b8aa081d",
+  "captured_at": "2026-11-30T12:54:52.081025+00:00",
+  "revision": "2503817bf4226617eec967a9a1d8d3aa55eccab9",
   "data_vintage": {
     "community_board_land_positions": "2026-09-09T06:46:42.537Z",
     "community_board_geography_lookup": "2026-05-26",
@@ -32,7 +32,7 @@
         "width": 390,
         "height": 844
       },
-      "revision": "af2f6c551037615456567c8944c18034b8aa081d",
+      "revision": "2503817bf4226617eec967a9a1d8d3aa55eccab9",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -98,7 +98,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "af2f6c551037615456567c8944c18034b8aa081d",
+      "revision": "2503817bf4226617eec967a9a1d8d3aa55eccab9",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -164,7 +164,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "af2f6c551037615456567c8944c18034b8aa081d",
+      "revision": "2503817bf4226617eec967a9a1d8d3aa55eccab9",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -220,7 +220,7 @@
         "width": 390,
         "height": 844
       },
-      "revision": "af2f6c551037615456567c8944c18034b8aa081d",
+      "revision": "2503817bf4226617eec967a9a1d8d3aa55eccab9",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -287,7 +287,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "af2f6c551037615456567c8944c18034b8aa081d",
+      "revision": "2503817bf4226617eec967a9a1d8d3aa55eccab9",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -354,7 +354,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "af2f6c551037615456567c8944c18034b8aa081d",
+      "revision": "2503817bf4226617eec967a9a1d8d3aa55eccab9",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -411,7 +411,7 @@
         "width": 390,
         "height": 844
       },
-      "revision": "af2f6c551037615456567c8944c18034b8aa081d",
+      "revision": "2503817bf4226617eec967a9a1d8d3aa55eccab9",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -463,7 +463,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "af2f6c551037615456567c8944c18034b8aa081d",
+      "revision": "2503817bf4226617eec967a9a1d8d3aa55eccab9",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -515,7 +515,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "af2f6c551037615456567c8944c18034b8aa081d",
+      "revision": "2503817bf4226617eec967a9a1d8d3aa55eccab9",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -550,7 +550,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "af2f6c551037615456567c8944c18034b8aa081d",
+      "revision": "2503817bf4226617eec967a9a1d8d3aa55eccab9",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -587,7 +587,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "af2f6c551037615456567c8944c18034b8aa081d",
+      "revision": "2503817bf4226617eec967a9a1d8d3aa55eccab9",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -624,7 +624,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "af2f6c551037615456567c8944c18034b8aa081d",
+      "revision": "2503817bf4226617eec967a9a1d8d3aa55eccab9",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -661,7 +661,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "af2f6c551037615456567c8944c18034b8aa081d",
+      "revision": "2503817bf4226617eec967a9a1d8d3aa55eccab9",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -698,7 +698,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "af2f6c551037615456567c8944c18034b8aa081d",
+      "revision": "2503817bf4226617eec967a9a1d8d3aa55eccab9",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -735,7 +735,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "af2f6c551037615456567c8944c18034b8aa081d",
+      "revision": "2503817bf4226617eec967a9a1d8d3aa55eccab9",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -772,7 +772,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "af2f6c551037615456567c8944c18034b8aa081d",
+      "revision": "2503817bf4226617eec967a9a1d8d3aa55eccab9",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -809,7 +809,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "af2f6c551037615456567c8944c18034b8aa081d",
+      "revision": "2503817bf4226617eec967a9a1d8d3aa55eccab9",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -846,7 +846,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "af2f6c551037615456567c8944c18034b8aa081d",
+      "revision": "2503817bf4226617eec967a9a1d8d3aa55eccab9",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -883,7 +883,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "af2f6c551037615456567c8944c18034b8aa081d",
+      "revision": "2503817bf4226617eec967a9a1d8d3aa55eccab9",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -920,7 +920,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "af2f6c551037615456567c8944c18034b8aa081d",
+      "revision": "2503817bf4226617eec967a9a1d8d3aa55eccab9",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -957,7 +957,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "af2f6c551037615456567c8944c18034b8aa081d",
+      "revision": "2503817bf4226617eec967a9a1d8d3aa55eccab9",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -993,7 +993,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "af2f6c551037615456567c8944c18034b8aa081d",
+      "revision": "2503817bf4226617eec967a9a1d8d3aa55eccab9",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",

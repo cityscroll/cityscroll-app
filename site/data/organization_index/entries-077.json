@@ -1,4 +1,8 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":77,"first_ordinal":130104,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"9e3c0c21b49da655","shard":77,"first_ordinal":130102,"entries":[
+{"s":"SHORE FAMILY FOUNDATION","n":[["SHORE FAMILY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["133920312"],"z":["11721"]}}},
+{"s":"SHORE FOUNDATION","n":[["SHORE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["824233483"],"z":["14606"]}}},
+{"s":"SHORE FRONT COUNCIL HOUSING DEVELOPMENT FUND","n":[["SHORE FRONT COUNCIL HOUSING DEVELOPMENT FUND CORP",1]],"x":{"irs":{"r":1,"i":["133547688"],"z":["10004"]}}},
+{"s":"SHORE FRONT HOUSING DEVELOPMENT FUND","n":[["SHORE FRONT HOUSING DEVELOPMENT FUND CORPORATION",1]],"x":{"dbe":{"r":1,"i":["SHORE FRONT HOUSING DEVELOPMENT FUND CORPORATION"]}}},
 {"s":"SHORE GROUP","n":[["SHORE GROUP INC",4],["Shore Group Inc.",4],["SHORE GROUP, INC.",1],["Shore Group",1],["Shore Group Incorporated",1]],"x":{"ocp":{"r":11,"a":3611552.5,"l":"2016-09-19","c":11,"i":["20160909002","20140819032","20140106003","20120627023","20110531007"]}}},
 {"s":"SHORE GROUP SOLUTIONS","n":[["Shore Group Solutions",1]],"x":{"ocp":{"r":1,"a":153731.5,"l":"2018-09-06","i":["20180827017"]}}},
 {"s":"SHORE HILL HOUSING","n":[["SHORE HILL HOUSING CO INC",1]],"x":{"irs":{"r":1,"i":["237405105"],"z":["10168"]}}},
@@ -1338,7 +1342,7 @@
 {"s":"SLICE OUT HUNGER","n":[["SLICE OUT HUNGER INC",1]],"x":{"irs":{"r":1,"i":["474438249"],"z":["10001"]}}},
 {"s":"SLICE WIRELESS SOLUTIONS","n":[["SLICE WIRELESS SOLUTIONS, INC.",1],["Slice Wireless Solutions LLC",1]],"x":{"sbs":{"r":1,"i":["16121"],"z":["10001"],"p":["WBE"]},"dol":{"r":1,"i":["25-65J8P-CR"],"z":["10001"]}}},
 {"s":"SLIDE ADK","n":[["SLIDE ADK INC",1]],"x":{"irs":{"r":1,"i":["421988278"],"z":["13676"]}}},
-{"s":"SLIGO SOFTWARE SOLUTIONS","n":[["SLIGO SOFTWARE SOLUTIONS INC",4],["Sligo Software Solutions Inc.",3],["Sligo Software Solutions",1]],"x":{"ocp":{"r":2,"a":245237,"l":"2025-08-19","i":["20250813009","20190306008"]},"cbr":{"r":2,"a":750665.68,"l":"2026-11-18","i":["CT126020278802400","CT126020268801689"],"m":["Asian American"]},"ppt":{"r":1,"a":379703.76,"l":"2025-08-12","i":["CT1-260-20268801689"]},"cbv":{"r":1,"l":"2026-11-18","i":["CT126020278802400"],"m":["Asian American"]},"sbs":{"r":1,"i":["16123"],"z":["12205"],"p":["MBE"]},"sca":{"r":1,"i":["SLIGO SOFTWARE SOLUTIONS INC."],"z":["12205"]}}},
+{"s":"SLIGO SOFTWARE SOLUTIONS","n":[["SLIGO SOFTWARE SOLUTIONS INC",4],["Sligo Software Solutions Inc.",3],["Sligo Software Solutions",1],["Sligo Software Solutions Inc",1]],"x":{"ocp":{"r":3,"a":616199,"l":"2026-11-25","i":["20261119016","20250813009","20190306008"]},"cbr":{"r":2,"a":750665.68,"l":"2026-11-18","i":["CT126020278802400","CT126020268801689"],"m":["Asian American"]},"ppt":{"r":1,"a":379703.76,"l":"2025-08-12","i":["CT1-260-20268801689"]},"cbv":{"r":1,"l":"2026-11-18","i":["CT126020278802400"],"m":["Asian American"]},"sbs":{"r":1,"i":["16123"],"z":["12205"],"p":["MBE"]},"sca":{"r":1,"i":["SLIGO SOFTWARE SOLUTIONS INC."],"z":["12205"]}}},
 {"s":"SLINGERLANDS ELEMENTARY PTO","n":[["SLINGERLANDS ELEMENTARY PTO",1]],"x":{"irs":{"r":1,"i":["371651058"],"z":["12054"]}}},
 {"s":"SLINGSHOT FUND","n":[["SLINGSHOT FUND INC",1]],"x":{"irs":{"r":1,"i":["471833392"],"z":["10022"]}}},
 {"s":"SLJ REALTY","n":[["SLJ REALTY, LLC",1]],"x":{"cbr":{"r":1,"a":4145815.8,"l":"2026-02-13","i":["CT178120261409286"],"m":["Individuals and Others"]}}},
@@ -1676,10 +1680,5 @@
 {"s":"SNAPPY SOLUTIONS","n":[["SNAPPY SOLUTIONS INC",33],["Snappy Solutions Inc",10],["Snappy Solutions, Inc.",5],["SNAPPY SOLUTIONS  INC.",1],["Snappy Solutions Inc.",1],["Snappy Solutions, Inc",1]],"x":{"ocp":{"r":16,"a":4829324.66,"l":"2025-12-15","c":16,"i":["20251209019","20250122018","20241115006","20240514118","20240227114"]},"cbr":{"r":19,"a":3226224.84,"l":"2026-08-31","c":19,"i":["CT104020273008863","CT184620268807192","CT184620268807037","CT184620268806759","CT184620268806479"],"m":["Women (Non-Minority)"]},"ppt":{"r":7,"a":4057914,"l":"2025-12-08","c":7,"i":["CT1-826-20268804107","CT1-072-20258803129","CT1-126-20258802335","CT1-072-20248805445","CT1-857-20248801764"]},"cbv":{"r":7,"l":"2026-08-31","c":7,"i":["CT104020273008863","CT184620268807192","CT184620268807037","CT184620268806759","CT184620268806479"],"m":["Women (Non-Minority)"]},"dbe":{"r":1,"i":["SNAPPY SOLUTIONS  INC."]},"sbs":{"r":1,"i":["5972"],"z":["11937"],"p":["WBE"]}}},
 {"s":"SNAPSTREAM MEDIA","n":[["SNAPSTREAM MEDIA INC",2]],"x":{"cbr":{"r":1,"a":63200,"l":"2026-07-16","i":["CT185820261416141"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-07-16","i":["CT185820261416141"],"m":["Non-M/WBE"]}}},
 {"s":"SNARD CARDS","n":[["SNARD CARDS INC",1]],"x":{"irs":{"r":1,"i":["814516267"],"z":["14215"]}}},
-{"s":"SNARR ANIMAL RESCUE NORTHEAST","n":[["SNARR ANIMAL RESCUE NORTHEAST INC",1]],"x":{"irs":{"r":1,"i":["473002801"],"z":["10602"]}}},
-{"s":"SNAWANGUNK SNOWMOBILE AND RESCUE CLUB","n":[["SNAWANGUNK SNOWMOBILE AND RESCUE CLUB INC",1]],"x":{"irs":{"r":1,"i":["352297714"],"z":["12566"]}}},
-{"s":"SNAX 4 SALE","n":[["SNAX 4 SALE LLC",1]],"x":{"ocp":{"r":1,"a":60000,"l":"2010-05-27","i":["20100520029"]}}},
-{"s":"SND MANAGEMENT GROUP","n":[["SND Management Group Inc.",1]],"x":{"sbs":{"r":1,"i":["393078"],"z":["11215"],"p":["MBE","WBE"]}}},
-{"s":"SNEH ARTS FOUNDATION","n":[["SNEH ARTS FOUNDATION",1]],"x":{"irs":{"r":1,"i":["991359096"],"z":["11801"]}}},
-{"s":"SNEHA SUPPORT FOUNDATION","n":[["SNEHA SUPPORT FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["921711084"],"z":["11747"]}}}
+{"s":"SNARR ANIMAL RESCUE NORTHEAST","n":[["SNARR ANIMAL RESCUE NORTHEAST INC",1]],"x":{"irs":{"r":1,"i":["473002801"],"z":["10602"]}}}
 ]}

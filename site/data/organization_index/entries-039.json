@@ -1,5 +1,10 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":39,"first_ordinal":65717,"entries":[
-{"s":"HEALTH RESEARCH","n":[["HEALTH RESEARCH INC",10],["HEALTH RESEARCH, INC.",2],["HEALTH RESEARCH INC.",1]],"x":{"ocp":{"r":4,"a":382481,"l":"2023-02-07","i":["20230201104","20090624020","20081030018","20050216010"]},"cbr":{"r":5,"a":105745.31,"l":"2026-11-06","i":["CT181620278800565","CT181620271403259","CT181620261405162","CT181620261402989","CT181620251401219"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":121731,"l":"2023-01-31","i":["CT1-816-20238805337"]},"cbv":{"r":2,"l":"2026-11-06","i":["CT181620278800565","CT181620271403259"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["HEALTH RESEARCH INC"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"9e3c0c21b49da655","shard":39,"first_ordinal":65713,"entries":[
+{"s":"HEALTH QUEST HOME CARE","n":[["HEALTH QUEST HOME CARE INC",1]],"x":{"irs":{"r":1,"i":["141788410"],"z":["12601"]}}},
+{"s":"HEALTH QUEST HOME CARE INC -CERTIFIED-","n":[["HEALTH QUEST HOME CARE INC -CERTIFIED-",1]],"x":{"irs":{"r":1,"i":["141788412"],"z":["12601"]}}},
+{"s":"HEALTH QUEST SYSTEMS","n":[["HEALTH QUEST SYSTEMS INC",1]],"x":{"irs":{"r":1,"i":["141678068"],"z":["12601"]}}},
+{"s":"HEALTH QUEST VEBA HEALTH SAVINGS TRUST","n":[["HEALTH QUEST VEBA HEALTH SAVINGS TRUST",1]],"x":{"irs":{"r":1,"i":["274847462"],"z":["12540"]}}},
+{"s":"HEALTH REIMBURSEMENT ACCOUNT FUND OF THE ELECTRICAL INDUSTRY","n":[["HEALTH REIMBURSEMENT ACCOUNT FUND OF THE ELECTRICAL INDUSTRY",1]],"x":{"irs":{"r":1,"i":["562489386"],"z":["11365"]}}},
+{"s":"HEALTH RESEARCH","n":[["HEALTH RESEARCH INC",9],["HEALTH RESEARCH, INC.",2],["Health Research Inc",2],["HEALTH RESEARCH INC.",1]],"x":{"ocp":{"r":5,"a":455552,"l":"2026-11-16","i":["20261109009","20230201104","20090624020","20081030018","20050216010"]},"cbr":{"r":5,"a":105745.31,"l":"2026-11-06","i":["CT181620278800565","CT181620271403259","CT181620261405162","CT181620261402989","CT181620251401219"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":121731,"l":"2023-01-31","i":["CT1-816-20238805337"]},"cbv":{"r":2,"l":"2026-11-06","i":["CT181620278800565","CT181620271403259"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["HEALTH RESEARCH INC"]}}},
 {"s":"HEALTH RESEARCH INC (WADSWORTH CENTER)","n":[["HEALTH RESEARCH, INC. (WADSWORTH CENTER)",1]],"x":{"ocp":{"r":1,"a":133947,"l":"2009-12-01","i":["20091124015"]}}},
 {"s":"HEALTH RESEARCH INC @ WADSWORTH","n":[["HEALTH RESEARCH, INC. @ WADSWORTH",1]],"x":{"ocp":{"r":1,"a":122200,"l":"2005-02-23","i":["20050216011"]}}},
 {"s":"HEALTH RESEARCH INC D/B/A NY REGIONAL LABORATORIES","n":[["HEALTH RESEARCH, INC. d/b/a NY REGIONAL LABORATORIES",1]],"x":{"ocp":{"r":1,"a":49000,"l":"2004-03-30","i":["20040323028"]}}},
@@ -1309,7 +1314,7 @@
 {"s":"HI TECH AIR CONDITIONING SERVICE","n":[["HI TECH AIR CONDITIONING SERVICE INC",1],["Hi Tech Air Conditioning Service Inc.",1],["Hi Tech Air Conditioning Service, Inc.",1]],"x":{"ocp":{"r":2,"a":489420,"l":"2014-10-28","i":["20141021023","20111024010"]},"dbe":{"r":1,"i":["HI TECH AIR CONDITIONING SERVICE INC"]}}},
 {"s":"HI TECH AIR CONDITIONING SERVICES","n":[["Hi Tech Air Conditioning Services Inc.",1]],"x":{"ocp":{"r":1,"a":1488000,"l":"2019-06-04","i":["20190524032"]}}},
 {"s":"HI TECH CONTRACTING RESTORATION","n":[["HI TECH CONTRACTING & RESTORATION CORP",1]],"x":{"sbs":{"r":1,"i":["396946"],"z":["11214"],"p":["MBE"]}}},
-{"s":"HI TECH CONTRACTORS","n":[["Hi Tech Contractors Corp",4]],"x":{"cbr":{"r":2,"a":74350,"l":"2026-11-24","i":["CT184620278803798","CT184620278801636"],"m":["Asian American"]},"cbv":{"r":2,"l":"2026-11-24","i":["CT184620278803798","CT184620278801636"],"m":["Asian American"]}}},
+{"s":"HI TECH CONTRACTORS","n":[["Hi Tech Contractors Corp",5]],"x":{"ocp":{"r":1,"a":34500,"l":"2026-11-05","i":["20261029013"]},"cbr":{"r":2,"a":74350,"l":"2026-11-24","i":["CT184620278803798","CT184620278801636"],"m":["Asian American"]},"cbv":{"r":2,"l":"2026-11-24","i":["CT184620278803798","CT184620278801636"],"m":["Asian American"]}}},
 {"s":"HI WAY SAFETY SYSTEMS","n":[["Hi Way Safety Systems, Inc",1]],"x":{"ocp":{"r":1,"a":7535000,"l":"2018-04-17","i":["20180410028"]}}},
 {"s":"HI-5 SPORTS","n":[["HI-5 SPORTS INC",1]],"x":{"irs":{"r":1,"i":["471823951"],"z":["12065"]}}},
 {"s":"HI-BUILD CONSTRUCTION","n":[["HI-BUILD CONSTRUCTION CORP",1]],"x":{"dol":{"r":1,"i":["25-65D5J-CR"],"z":["11210"]}}},
@@ -1679,9 +1684,5 @@
 {"s":"HILLCREST FIRE","n":[["HILLCREST FIRE CO INC",1]],"x":{"irs":{"r":1,"i":["161182988"],"z":["13901"]}}},
 {"s":"HILLCREST JEWISH CENTER","n":[["HILLCREST JEWISH CENTER INC",1]],"x":{"irs":{"r":1,"i":["111639813"],"z":["11366"]}}},
 {"s":"HILLCREST LAKERS COMMUNITY CLUB","n":[["HILLCREST LAKERS COMMUNITY CLUB INC",1]],"x":{"irs":{"r":1,"i":["136261719"],"z":["10707"]}}},
-{"s":"HILLCREST VOLUNTEER FIRE","n":[["HILLCREST VOLUNTEER FIRE COMPANY INC",1]],"x":{"irs":{"r":1,"i":["161214402"],"z":["14127"]}}},
-{"s":"HILLDALE FARM FOUNDATION","n":[["HILLDALE FARM FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["882192801"],"z":["12052"]}}},
-{"s":"HILLEL HEBREW ACADEMY SYNAGOGUE","n":[["HILLEL HEBREW ACADEMY & SYNAGOGUE",1]],"x":{"irs":{"r":1,"i":["112019287"],"z":["11758"]}}},
-{"s":"HILLEL OF ROCKLAND COUNTY","n":[["HILLEL OF ROCKLAND COUNTY INC",1]],"x":{"irs":{"r":1,"i":["134054768"],"z":["10901"]}}},
-{"s":"HILLEL SCHOOL","n":[["HILLEL SCHOOL INC",1]],"x":{"irs":{"r":1,"i":["160743038"],"z":["14620"]}}}
+{"s":"HILLCREST VOLUNTEER FIRE","n":[["HILLCREST VOLUNTEER FIRE COMPANY INC",1]],"x":{"irs":{"r":1,"i":["161214402"],"z":["14127"]}}}
 ]}

@@ -5,8 +5,8 @@
   "dataset_id": "qyyg-4tf5",
   "table_name": "ocp_recent_contract_awards",
   "mode": "bulk_warehouse",
-  "materialized_at": "2026-11-04T04:22:02.123Z",
-  "row_count": 53992,
+  "materialized_at": "2026-11-30T12:36:31.824Z",
+  "row_count": 54119,
   "replaces_live_fetch": {
     "worker": "worker/src/checkbook_lifecycle.mjs#fetchOcpAwardRows",
     "soda_dataset": "qyyg-4tf5",
@@ -281111,7 +281111,7 @@
       "short_title": "MENTAL HYGIENE SERVICES",
       "pin": "18AZ006801R0X00",
       "contract_amount": "1690614",
-      "vendor_name": "ACMH, Inc"
+      "vendor_name": "ACMH, Inc."
     },
     {
       "request_id": "20170711029",
@@ -341621,7 +341621,7 @@
       "short_title": "MENTAL HEALTH SERVICES, SUPPORTED HOUSING",
       "pin": "08PO076385R0X00",
       "contract_amount": "10500000",
-      "vendor_name": "ACMH, Inc"
+      "vendor_name": "ACMH, Inc."
     },
     {
       "request_id": "20191230012",
@@ -351021,7 +351021,7 @@
       "short_title": "CONGREGATE SUPPORTIVE HOUSING",
       "pin": "08PO076388R0X00",
       "contract_amount": "13650000",
-      "vendor_name": "ACMH, Inc"
+      "vendor_name": "ACMH, Inc."
     },
     {
       "request_id": "20200526030",
@@ -351421,7 +351421,7 @@
       "short_title": "PERMANENT, SUPPORTIVE AND AFFORDABLE HOUSING",
       "pin": "18AZ004501R1X00",
       "contract_amount": "3311466",
-      "vendor_name": "ACMH, Inc"
+      "vendor_name": "ACMH, Inc."
     },
     {
       "request_id": "20200528024",
@@ -354181,7 +354181,7 @@
       "short_title": "HEALTH HOME CARE COORDINATION INDIVIDUALS W/ MENTAL ILLNESS",
       "pin": "18AZ006801R1X00",
       "contract_amount": "1643808",
-      "vendor_name": "ACMH, Inc"
+      "vendor_name": "ACMH, Inc."
     },
     {
       "request_id": "20200616006",
@@ -369981,7 +369981,7 @@
       "short_title": "00221N0019-Street Corner Resources",
       "pin": "00221N0019001",
       "contract_amount": "1475000",
-      "vendor_name": "STREET CORNER RESOURCES INC"
+      "vendor_name": "Street Corner Resources Inc"
     },
     {
       "request_id": "20210625113",
@@ -391301,7 +391301,7 @@
       "short_title": "Nonprofit Talent Development Renewal",
       "pin": "26021W8003KXL001",
       "contract_amount": "100000",
-      "vendor_name": "L WHITE CONSULTING LLC"
+      "vendor_name": "L White Consulting LLC"
     },
     {
       "request_id": "20220325121",
@@ -392891,7 +392891,7 @@
       "short_title": "B206-119MA-SUNNERS PLAYGROUND RECONSTRUCTION, BROOKLYN",
       "pin": "84621B0015001",
       "contract_amount": "1392932.58",
-      "vendor_name": "DEBORAH BRADLEY CONSTRUCTION AND MANAGEMENT SERVIC"
+      "vendor_name": "Deborah Bradley Construction and Management Services, Inc."
     },
     {
       "request_id": "20220411105",
@@ -399791,7 +399791,7 @@
       "short_title": "00222N0009-NYC Civic Impact Funding",
       "pin": "00222N0009001",
       "contract_amount": "10000",
-      "vendor_name": "WORD OF LIFE INTERNATIONAL INC"
+      "vendor_name": "Word of Life International Inc"
     },
     {
       "request_id": "20220620126",
@@ -416641,7 +416641,7 @@
       "short_title": "Q057-120MSOHNCKE SQUARE RECONSTRUCTION",
       "pin": "84621B0154001",
       "contract_amount": "859293",
-      "vendor_name": "DEBORAH BRADLEY CONSTRUCTION AND MANAGEMENT SERVIC"
+      "vendor_name": "Deborah Bradley Construction and Management Services, Inc."
     },
     {
       "request_id": "20230103108",
@@ -417711,7 +417711,7 @@
       "short_title": "FY23 MWBE SMALL PURCHASE RENEWAL-nonprofit TALENT DEVLOPMENT AND EMPLOYEE ENGAGEMENT",
       "pin": "26022W8007KXLR001",
       "contract_amount": "100000",
-      "vendor_name": "L WHITE CONSULTING LLC"
+      "vendor_name": "L White Consulting LLC"
     },
     {
       "request_id": "20230114134",
@@ -418491,7 +418491,7 @@
       "short_title": "Substance Abuse Services",
       "pin": "81623N0003001",
       "contract_amount": "121731",
-      "vendor_name": "HEALTH RESEARCH INC"
+      "vendor_name": "Health Research Inc"
     },
     {
       "request_id": "20230201105",
@@ -423891,7 +423891,7 @@
       "short_title": "Q476-121M-College Point Fields Sports and Security Lighting",
       "pin": "84622B0060001",
       "contract_amount": "1398420.14",
-      "vendor_name": "DEBORAH BRADLEY CONSTRUCTION AND MANAGEMENT SERVIC"
+      "vendor_name": "Deborah Bradley Construction and Management Services, Inc."
     },
     {
       "request_id": "20230421104",
@@ -427271,7 +427271,7 @@
       "short_title": "Health Home Care Coordination",
       "pin": "81620F8069KXLR002",
       "contract_amount": "2054760",
-      "vendor_name": "ACMH, Inc"
+      "vendor_name": "ACMH, Inc."
     },
     {
       "request_id": "20230606102",
@@ -429101,7 +429101,7 @@
       "short_title": "NYC Municipal Identification Card Printing Services",
       "pin": "06923G0011001",
       "contract_amount": "2483801.1",
-      "vendor_name": "Thales Defense & Security  Inc"
+      "vendor_name": "Thales Defense & Security Inc"
     },
     {
       "request_id": "20230614122",
@@ -429681,7 +429681,7 @@
       "short_title": "Renewal for Queens Supported Housing",
       "pin": "81620F8046KXLR002",
       "contract_amount": "5613845",
-      "vendor_name": "ACMH, Inc"
+      "vendor_name": "ACMH, Inc."
     },
     {
       "request_id": "20230616111",
@@ -438331,7 +438331,7 @@
       "short_title": "WIDE FORMAT PRINTING PRODUCTS",
       "pin": "82723W0063001",
       "contract_amount": "200000",
-      "vendor_name": "FAZAQ INC"
+      "vendor_name": "Fazaq Inc"
     },
     {
       "request_id": "20230726131",
@@ -441301,7 +441301,7 @@
       "short_title": "M108N-121M: Peter Detmold Park Water Service Reconstruction",
       "pin": "84624W0001001",
       "contract_amount": "474489.34",
-      "vendor_name": "DEBORAH BRADLEY CONSTRUCTION AND MANAGEMENT SERVIC"
+      "vendor_name": "Deborah Bradley Construction and Management Services, Inc."
     },
     {
       "request_id": "20230818113",
@@ -442341,7 +442341,7 @@
       "short_title": "Printing Material and Supplies",
       "pin": "85624W0011001",
       "contract_amount": "35000",
-      "vendor_name": "FAZAQ INC"
+      "vendor_name": "Fazaq Inc"
     },
     {
       "request_id": "20230905110",
@@ -446841,7 +446841,7 @@
       "short_title": "Hewlett-Packard and Konica Minolta Toners and HP Maintenance Kits",
       "pin": "81624W0010001",
       "contract_amount": "1000000",
-      "vendor_name": "FAZAQ INC"
+      "vendor_name": "Fazaq Inc"
     },
     {
       "request_id": "20231114101",
@@ -447031,7 +447031,7 @@
       "short_title": "Capital Reconstruction Work - High Line Park",
       "pin": "84623S0008001",
       "contract_amount": "45000000",
-      "vendor_name": "FRIENDS OF THE HIGH LINE INC"
+      "vendor_name": "Friends of the High Line Inc."
     },
     {
       "request_id": "20231116104",
@@ -447651,7 +447651,7 @@
       "short_title": "Homemaker Services Renewal",
       "pin": "06821P8329KXLR001",
       "contract_amount": "18520171.88",
-      "vendor_name": "THE DENNELISSE CORP"
+      "vendor_name": "The Dennelisse Corp"
     },
     {
       "request_id": "20231208102",
@@ -447991,7 +447991,7 @@
       "short_title": "M203-117MA2: RECONSTRUCTION OF DAG HAMMARSKJOLD PLAZA LOCATED AT EAST 47TH STREET BETWEEN FIRST AND SECOND AVENUE, MANHATTAN",
       "pin": "84623B0050001",
       "contract_amount": "1389668.42",
-      "vendor_name": "DEBORAH BRADLEY CONSTRUCTION AND MANAGEMENT SERVIC"
+      "vendor_name": "Deborah Bradley Construction and Management Services, Inc."
     },
     {
       "request_id": "20231214104",
@@ -450701,7 +450701,7 @@
       "short_title": "Commercial waste zonecarting services - Waste Connections of New York",
       "pin": "82724P0001006",
       "contract_amount": "1",
-      "vendor_name": "WASTE CONNECTIONS OF NEW YORK INC"
+      "vendor_name": "Waste Connections of New York Inc"
     },
     {
       "request_id": "20240126134",
@@ -450791,7 +450791,7 @@
       "short_title": "B290-120M Public Place Monument Reconstruction",
       "pin": "84624W0011001",
       "contract_amount": "296956.08",
-      "vendor_name": "DEBORAH BRADLEY CONSTRUCTION AND MANAGEMENT SERVIC"
+      "vendor_name": "Deborah Bradley Construction and Management Services, Inc."
     },
     {
       "request_id": "20240130101",
@@ -460541,7 +460541,7 @@
       "short_title": "Strategic Process Review Consultant Services",
       "pin": "84124W0063001",
       "contract_amount": "24990",
-      "vendor_name": "FAZAQ INC"
+      "vendor_name": "Fazaq Inc"
     },
     {
       "request_id": "20240606123",
@@ -462071,7 +462071,7 @@
       "short_title": "Sign Manufacturing Equipment",
       "pin": "84124W0109001",
       "contract_amount": "200000",
-      "vendor_name": "FAZAQ INC"
+      "vendor_name": "Fazaq Inc"
     },
     {
       "request_id": "20240615116",
@@ -464521,7 +464521,7 @@
       "short_title": "X092-322M: VAN CORTLANDT HOUSE MUSEUM FENCE RECONSTRUCTION, THE BRONX",
       "pin": "84623B0109001",
       "contract_amount": "1699541.87",
-      "vendor_name": "DEBORAH BRADLEY CONSTRUCTION AND MANAGEMENT SERVIC"
+      "vendor_name": "Deborah Bradley Construction and Management Services, Inc."
     },
     {
       "request_id": "20240701133",
@@ -467141,7 +467141,7 @@
       "short_title": "Crisis Management Systems",
       "pin": "26024N0499029",
       "contract_amount": "7937500",
-      "vendor_name": "STREET CORNER RESOURCES INC"
+      "vendor_name": "Street Corner Resources Inc"
     },
     {
       "request_id": "20240720104",
@@ -475431,7 +475431,7 @@
       "short_title": "Blanket PO for Latex Ink and Paper",
       "pin": "85625W0010001",
       "contract_amount": "35000",
-      "vendor_name": "FAZAQ INC"
+      "vendor_name": "Fazaq Inc"
     },
     {
       "request_id": "20241029024",
@@ -478091,7 +478091,7 @@
       "short_title": "Non-Reflective Sheeting Metal",
       "pin": "84125W0014001",
       "contract_amount": "200000",
-      "vendor_name": "FAZAQ INC"
+      "vendor_name": "Fazaq Inc"
     },
     {
       "request_id": "20241204034",
@@ -485761,7 +485761,7 @@
       "short_title": "open enrollment training sessions",
       "pin": "85625W0037001",
       "contract_amount": "30000",
-      "vendor_name": "YOUR HEALTHY REALITY LLC"
+      "vendor_name": "Your Healthy Reality LLC"
     },
     {
       "request_id": "20250312048",
@@ -490121,7 +490121,7 @@
       "short_title": "BWT Water Environmental Federation Membership 5030973X",
       "pin": "82625U0019001",
       "contract_amount": "34085",
-      "vendor_name": "WATER ENVIRONMENT FEDERATION"
+      "vendor_name": "Water Environment Federation"
     },
     {
       "request_id": "20250505011",
@@ -492921,7 +492921,7 @@
       "short_title": "BPO Specialty Paper",
       "pin": "06925W0027001",
       "contract_amount": "100000",
-      "vendor_name": "FAZAQ INC"
+      "vendor_name": "Fazaq Inc"
     },
     {
       "request_id": "20250602047",
@@ -507931,7 +507931,7 @@
       "short_title": "HWR1140A: RECONSTRUCTION OF ARTHUR KILL ROAD - PHASE I",
       "pin": "85025B0023001",
       "contract_amount": "69966670",
-      "vendor_name": "DIFAZIO IND LLC"
+      "vendor_name": "DiFazio Industries LLC"
     },
     {
       "request_id": "20251126005",
@@ -508871,7 +508871,7 @@
       "short_title": "OHD QuantiFit2 Respirator Fit Testing Instruments",
       "pin": "05726W0028001",
       "contract_amount": "61829",
-      "vendor_name": "KEMLOT GLOBAL ASSOCIATES INC"
+      "vendor_name": "Kemlot Global Associates Inc"
     },
     {
       "request_id": "20251210001",
@@ -510011,7 +510011,7 @@
       "short_title": "IT Consulting Services Critical Infrastructure Support",
       "pin": "06926G0023001",
       "contract_amount": "594000",
-      "vendor_name": "Svam International Inc"
+      "vendor_name": "SVAM International Inc"
     },
     {
       "request_id": "20251224012",
@@ -510531,7 +510531,7 @@
       "short_title": "MWBE Blanket Order for Building Sealup",
       "pin": "85626W0007001",
       "contract_amount": "1039565",
-      "vendor_name": "KEMLOT GLOBAL ASSOCIATES INC"
+      "vendor_name": "Kemlot Global Associates Inc"
     },
     {
       "request_id": "20260106005",
@@ -510741,7 +510741,7 @@
       "short_title": "7-858-0673A MYCITY SENIOR CLOUD ENGINEER 2, SP3",
       "pin": "85826W0059001",
       "contract_amount": "398320",
-      "vendor_name": "RANGAM CONSULTANTS INC"
+      "vendor_name": "Rangam Consultants Inc"
     },
     {
       "request_id": "20260107026",
@@ -510751,7 +510751,7 @@
       "short_title": "7-858-0625A MYCITY SR SERVICE DESIGNER, UED LEAD",
       "pin": "85826W0060001",
       "contract_amount": "379600",
-      "vendor_name": "RANGAM CONSULTANTS INC"
+      "vendor_name": "Rangam Consultants Inc"
     },
     {
       "request_id": "20260107027",
@@ -511261,7 +511261,7 @@
       "short_title": "7-858-0680A MYCITY CAREERS SR ANALYTICS DEVELOPER, SP3",
       "pin": "85826W0061001",
       "contract_amount": "398341",
-      "vendor_name": "RANGAM CONSULTANTS INC"
+      "vendor_name": "Rangam Consultants Inc"
     },
     {
       "request_id": "20260116006",
@@ -511481,7 +511481,7 @@
       "short_title": "HWCB25KR: REPLACEMENT OF CONCRETE, STEEL FACED AND GRANITE Curbs and related sidewalk and roadway restoration",
       "pin": "85025B0033001",
       "contract_amount": "3723597",
-      "vendor_name": "DIFAZIO IND LLC"
+      "vendor_name": "DiFazio Industries LLC"
     },
     {
       "request_id": "20260121007",
@@ -515671,7 +515671,7 @@
       "short_title": "7-858-0777A NG911 IT SYSTEMS ARCHITECT, SP3 (RI7-858-0756A)",
       "pin": "85826W0091001",
       "contract_amount": "320380",
-      "vendor_name": "RANGAM CONSULTANTS INC"
+      "vendor_name": "Rangam Consultants Inc"
     },
     {
       "request_id": "20260326031",
@@ -516931,7 +516931,7 @@
       "short_title": "On-Call Citywide Electrical Repair & Maintenance Services",
       "pin": "06826W0034001",
       "contract_amount": "250000",
-      "vendor_name": "KEMLOT GLOBAL ASSOCIATES INC"
+      "vendor_name": "Kemlot Global Associates Inc"
     },
     {
       "request_id": "20260413012",
@@ -517701,7 +517701,7 @@
       "short_title": "Rangam Salesforce Consultant",
       "pin": "RANG04132026NEW",
       "contract_amount": "489528",
-      "vendor_name": "RANGAM CONSULTANTS INC"
+      "vendor_name": "Rangam Consultants Inc"
     },
     {
       "request_id": "20260421019",
@@ -519201,7 +519201,7 @@
       "short_title": "B164-123M Bath Beach Park Synthetic Turf Field Construction",
       "pin": "84626B0013001",
       "contract_amount": "3384000",
-      "vendor_name": "WILLIAM A GROSS CONSTRUCTION ASSOCIATES INC."
+      "vendor_name": "William A Gross Construction Associates Inc."
     },
     {
       "request_id": "20260506012",
@@ -519761,7 +519761,7 @@
       "short_title": "IT Consulting Services for CurRent NYC Project",
       "pin": "06926G0031001",
       "contract_amount": "492000",
-      "vendor_name": "Svam International Inc"
+      "vendor_name": "SVAM International Inc"
     },
     {
       "request_id": "20260513005",
@@ -520461,7 +520461,7 @@
       "short_title": "BG-923M: Brooklyn Tree-Damaged Sidewalk Reconstruction FY23",
       "pin": "84624B0041001R001",
       "contract_amount": "3355838",
-      "vendor_name": "WILLIAM A GROSS CONSTRUCTION ASSOCIATES INC."
+      "vendor_name": "William A Gross Construction Associates Inc."
     },
     {
       "request_id": "20260520006",
@@ -521081,7 +521081,7 @@
       "short_title": "ELECTRICAL EQUIPMENT AND SUPPLIES",
       "pin": "07126W0009001",
       "contract_amount": "100000",
-      "vendor_name": "KEMLOT GLOBAL ASSOCIATES INC"
+      "vendor_name": "Kemlot Global Associates Inc"
     },
     {
       "request_id": "20260526022",
@@ -521381,7 +521381,7 @@
       "short_title": "FY'26 BPO for Carpentry, Masonry and Construction",
       "pin": "07126W0012001",
       "contract_amount": "100000",
-      "vendor_name": "KEMLOT GLOBAL ASSOCIATES INC"
+      "vendor_name": "Kemlot Global Associates Inc"
     },
     {
       "request_id": "20260529022",
@@ -521391,7 +521391,7 @@
       "short_title": "DHS1 207051 FY'26 BPO for Locks",
       "pin": "07126W0010001",
       "contract_amount": "100000",
-      "vendor_name": "KEMLOT GLOBAL ASSOCIATES INC"
+      "vendor_name": "Kemlot Global Associates Inc"
     },
     {
       "request_id": "20260529024",
@@ -521401,7 +521401,7 @@
       "short_title": "FY'26 OMO Blanket Purchase Order for Doors",
       "pin": "07126W0011001",
       "contract_amount": "100000",
-      "vendor_name": "KEMLOT GLOBAL ASSOCIATES INC"
+      "vendor_name": "Kemlot Global Associates Inc"
     },
     {
       "request_id": "20260601005",
@@ -521721,7 +521721,7 @@
       "short_title": "Housing & Support Services for Forty-Six (46) Supportive Housing Scatter Sites, Single Adults",
       "pin": "81626M0009001",
       "contract_amount": "17638661",
-      "vendor_name": "ACMH, Inc"
+      "vendor_name": "ACMH, Inc."
     },
     {
       "request_id": "20260602015",
@@ -526151,7 +526151,7 @@
       "short_title": "OLDER ADULT CENTER",
       "pin": "12521P0019058R002",
       "contract_amount": "999635",
-      "vendor_name": "Bronx House Inc"
+      "vendor_name": "Bronx House Inc."
     },
     {
       "request_id": "20260616028",
@@ -528641,7 +528641,7 @@
       "short_title": "QG-623M: Queens Tree-Damaged Sidewalk Reconstruction FY23",
       "pin": "84623B0128001R001",
       "contract_amount": "6021965",
-      "vendor_name": "WILLIAM A GROSS CONSTRUCTION ASSOCIATES INC."
+      "vendor_name": "William A Gross Construction Associates Inc."
     },
     {
       "request_id": "20260626011",
@@ -529921,7 +529921,7 @@
       "short_title": "BCS MDMS Support Services 6040164X",
       "pin": "82626G0003001",
       "contract_amount": "3096648",
-      "vendor_name": "Svam International Inc"
+      "vendor_name": "SVAM International Inc"
     },
     {
       "request_id": "20260707011",
@@ -531261,7 +531261,7 @@
       "short_title": "Single Room Occupancy Housing Svcs.",
       "pin": "06926R0001013",
       "contract_amount": "1452099",
-      "vendor_name": "Unique People Services Inc."
+      "vendor_name": "Unique Poeple Services Inc."
     },
     {
       "request_id": "20260717013",
@@ -535701,7 +535701,7 @@
       "short_title": "Inmate Information System (IIS)",
       "pin": "07226W0055001",
       "contract_amount": "486540",
-      "vendor_name": "RANGAM CONSULTANTS INC"
+      "vendor_name": "Rangam Consultants Inc"
     },
     {
       "request_id": "20260826041",
@@ -538051,7 +538051,7 @@
       "short_title": "Dayton auto truck springs and accessories replacement parts",
       "pin": "05727W0015001",
       "contract_amount": "300000",
-      "vendor_name": "KEMLOT GLOBAL ASSOCIATES INC"
+      "vendor_name": "Kemlot Global Associates Inc"
     },
     {
       "request_id": "20260928003",
@@ -539932,14 +539932,1284 @@
       "pin": "26026P0003019",
       "contract_amount": "3736233",
       "vendor_name": "Community Mediation Services, Inc."
+    },
+    {
+      "request_id": "20261028010",
+      "start_date": "2026-11-04",
+      "agency_name": "Citywide Administrative Services",
+      "type_of_notice_description": "Award",
+      "short_title": "SAS Analytic Software Licenses",
+      "pin": "81626G0002001",
+      "contract_amount": "368803",
+      "vendor_name": "Executive Information Systems LLC"
+    },
+    {
+      "request_id": "20261028011",
+      "start_date": "2026-11-04",
+      "agency_name": "Housing Preservation and Development",
+      "type_of_notice_description": "Award",
+      "short_title": "Immediate Emergency Demo 55A Jefferson Ave BK Statewide Demolition",
+      "pin": "80627E0013001",
+      "contract_amount": "502882",
+      "vendor_name": "Statewide Demolition Corp"
+    },
+    {
+      "request_id": "20261028012",
+      "start_date": "2026-11-04",
+      "agency_name": "Youth and Community Development",
+      "type_of_notice_description": "Award",
+      "short_title": "NDA ECONOMIC DEVELOPMENT NAQ",
+      "pin": "26026N0035005",
+      "contract_amount": "712281",
+      "vendor_name": "Ownership is the Future Inc"
+    },
+    {
+      "request_id": "20261028013",
+      "start_date": "2026-11-04",
+      "agency_name": "Dept. of Social Svcs/Human Resources Administration",
+      "type_of_notice_description": "Award",
+      "short_title": "IT Consulting Services for SNAP Payment Error Rate (CAP) Red",
+      "pin": "06927G0001001",
+      "contract_amount": "450000",
+      "vendor_name": "Optima Global Solutions, Inc."
+    },
+    {
+      "request_id": "20261028014",
+      "start_date": "2026-11-04",
+      "agency_name": "Fire Department",
+      "type_of_notice_description": "Award",
+      "short_title": "Battery-Powered Floor Scrubber/Sweeper",
+      "pin": "05727W0019001",
+      "contract_amount": "71147",
+      "vendor_name": "WATS International Inc"
+    },
+    {
+      "request_id": "20261029006",
+      "start_date": "2026-11-05",
+      "agency_name": "Citywide Administrative Services",
+      "type_of_notice_description": "Award",
+      "short_title": "B2300083 - 3M SCOTT Fire & Safety (Brand Spec) FDNY",
+      "pin": "85724B0008001R001",
+      "contract_amount": "947466",
+      "vendor_name": "Arbill Industries, Inc."
+    },
+    {
+      "request_id": "20261029007",
+      "start_date": "2026-11-05",
+      "agency_name": "Design and Construction",
+      "type_of_notice_description": "Award",
+      "short_title": "Project EC-WMC27 Citywide Emergency Reconstruction of Water Mains (PQL)",
+      "pin": "85026B0098001",
+      "contract_amount": "13000000",
+      "vendor_name": "Inter Contracting Corp"
+    },
+    {
+      "request_id": "20261029008",
+      "start_date": "2026-11-05",
+      "agency_name": "Design and Construction",
+      "type_of_notice_description": "Award",
+      "short_title": "Deep Geotechnical and Environmental Land and Marine Borings to Support DOT and DEP Capital Projects, Citywide",
+      "pin": "85026B0066001",
+      "contract_amount": "4944200",
+      "vendor_name": "AARCO Environmental Services Corp"
+    },
+    {
+      "request_id": "20261029009",
+      "start_date": "2026-11-05",
+      "agency_name": "Environmental Protection",
+      "type_of_notice_description": "Award",
+      "short_title": "OGS BWS B5 Diesel Fuel (Westchester County) 7010538X",
+      "pin": "82627O0003001",
+      "contract_amount": "70000",
+      "vendor_name": "Sprague Operating Resources LLC"
+    },
+    {
+      "request_id": "20261029010",
+      "start_date": "2026-11-05",
+      "agency_name": "Environmental Protection",
+      "type_of_notice_description": "Award",
+      "short_title": "BWS - CRO-585 Maintenance & Repair of Hot Water Boilers & Boiler Appurtenances at Multiple DEP Facilities",
+      "pin": "82623B0047001R001",
+      "contract_amount": "956837",
+      "vendor_name": "Control Systems Services Inc."
+    },
+    {
+      "request_id": "20261029011",
+      "start_date": "2026-11-05",
+      "agency_name": "Dept. of Social Svcs/Human Resources Administration",
+      "type_of_notice_description": "Award",
+      "short_title": "Consulting Services of M&O Services",
+      "pin": "06925G0005001R001",
+      "contract_amount": "632000",
+      "vendor_name": "Prutech Solutions, Inc."
+    },
+    {
+      "request_id": "20261029012",
+      "start_date": "2026-11-05",
+      "agency_name": "Citywide Administrative Services",
+      "type_of_notice_description": "Award",
+      "short_title": "Laptops and Laptop Cases for FY27 DEM/Fleet",
+      "pin": "85627W0072001",
+      "contract_amount": "31066",
+      "vendor_name": "Compulink Technologies Inc"
+    },
+    {
+      "request_id": "20261029013",
+      "start_date": "2026-11-05",
+      "agency_name": "Parks and Recreation",
+      "type_of_notice_description": "Award",
+      "short_title": "Repair, Resurfacing and Replacement of Gym flooring at St. Mary\u001as Recreation Center",
+      "pin": "84627W0001001",
+      "contract_amount": "34500",
+      "vendor_name": "Hi Tech Contractors Corp"
+    },
+    {
+      "request_id": "20261030005",
+      "start_date": "2026-11-06",
+      "agency_name": "Information Technology and Telecommunications",
+      "type_of_notice_description": "Award",
+      "short_title": "CDW - SECURITY CLASS II",
+      "pin": "85821P0004002R001",
+      "contract_amount": "2500000",
+      "vendor_name": "CDW Government LLC"
+    },
+    {
+      "request_id": "20261030006",
+      "start_date": "2026-11-06",
+      "agency_name": "Information Technology and Telecommunications",
+      "type_of_notice_description": "Award",
+      "short_title": "CDW - SECURITY CLASS I",
+      "pin": "85821P0004007R001",
+      "contract_amount": "4000000",
+      "vendor_name": "CDW Government LLC"
+    },
+    {
+      "request_id": "20261030007",
+      "start_date": "2026-11-06",
+      "agency_name": "Youth and Community Development",
+      "type_of_notice_description": "Award",
+      "short_title": "COMPASS Center Based",
+      "pin": "26026P0004107",
+      "contract_amount": "3488400",
+      "vendor_name": "Inner Force Economic Development Corp"
+    },
+    {
+      "request_id": "20261030008",
+      "start_date": "2026-11-06",
+      "agency_name": "Youth and Community Development",
+      "type_of_notice_description": "Award",
+      "short_title": "FY27 Cornerstone Community Centers NAE",
+      "pin": "26026N0031010",
+      "contract_amount": "11706764",
+      "vendor_name": "Bronxworks Inc"
+    },
+    {
+      "request_id": "20261030009",
+      "start_date": "2026-11-06",
+      "agency_name": "Correction",
+      "type_of_notice_description": "Award",
+      "short_title": "175 Asana Enterprise Licenses",
+      "pin": "07227G0001002",
+      "contract_amount": "72477",
+      "vendor_name": "Carahsoft Technology Corp"
+    },
+    {
+      "request_id": "20261030010",
+      "start_date": "2026-11-06",
+      "agency_name": "Homeless Services",
+      "type_of_notice_description": "Award",
+      "short_title": "FY27 NAE - Atlantic Assessment",
+      "pin": "07126N0007001",
+      "contract_amount": "2247598",
+      "vendor_name": "Sunset Park Health Council Inc."
+    },
+    {
+      "request_id": "20261030011",
+      "start_date": "2026-11-06",
+      "agency_name": "Parks and Recreation",
+      "type_of_notice_description": "Award",
+      "short_title": "Cyber Security Audit",
+      "pin": "84626W0024001",
+      "contract_amount": "265000",
+      "vendor_name": "SVAM International Inc"
+    },
+    {
+      "request_id": "20261102008",
+      "start_date": "2026-11-09",
+      "agency_name": "Parks and Recreation",
+      "type_of_notice_description": "Award",
+      "short_title": "Q086-223M Flushing Baseball Field 15 and Soccer Field 16 Reconstruction, Queens",
+      "pin": "84626B0079001",
+      "contract_amount": "4000000",
+      "vendor_name": "William A Gross Construction Associates Inc."
+    },
+    {
+      "request_id": "20261102009",
+      "start_date": "2026-11-09",
+      "agency_name": "Environmental Protection",
+      "type_of_notice_description": "Award",
+      "short_title": "SLT-26: Cleaning and Repairs of Two Silver Lake Tanks",
+      "pin": "82626B0008001",
+      "contract_amount": "4100000",
+      "vendor_name": "DiFazio Industries LLC"
+    },
+    {
+      "request_id": "20261102010",
+      "start_date": "2026-11-09",
+      "agency_name": "Probation",
+      "type_of_notice_description": "Award",
+      "short_title": "PEAK Drop In Centers Program NAE with CASES",
+      "pin": "78125N0002001",
+      "contract_amount": "989808",
+      "vendor_name": "Center for Alternative Sentencing and Employment Services"
+    },
+    {
+      "request_id": "20261102011",
+      "start_date": "2026-11-09",
+      "agency_name": "Youth and Community Development",
+      "type_of_notice_description": "Award",
+      "short_title": "Capacity Building MWBE Moving Volunteers to Paid Staff",
+      "pin": "26024W0004001R001",
+      "contract_amount": "440751",
+      "vendor_name": "L White Consulting LLC"
+    },
+    {
+      "request_id": "20261102012",
+      "start_date": "2026-11-09",
+      "agency_name": "Transportation",
+      "type_of_notice_description": "Award",
+      "short_title": "Analyst for Parking Permits",
+      "pin": "84127W0006001",
+      "contract_amount": "383460",
+      "vendor_name": "Rangam Consultants Inc"
+    },
+    {
+      "request_id": "20261102013",
+      "start_date": "2026-11-09",
+      "agency_name": "Transportation",
+      "type_of_notice_description": "Award",
+      "short_title": "Appliances",
+      "pin": "84127W0018001",
+      "contract_amount": "100000",
+      "vendor_name": "Kemlot Global Associates Inc"
+    },
+    {
+      "request_id": "20261102023",
+      "start_date": "2026-11-10",
+      "agency_name": "Employees' Retirement System",
+      "type_of_notice_description": "Award",
+      "short_title": "Spruce - Allure",
+      "pin": "NYCERS-Spruce Techno",
+      "contract_amount": "27450",
+      "vendor_name": "Spruce Technology, Inc."
+    },
+    {
+      "request_id": "20261104008",
+      "start_date": "2026-11-10",
+      "agency_name": "Information Technology and Telecommunications",
+      "type_of_notice_description": "Award",
+      "short_title": "DELOITTE - SECURITY CLASS II",
+      "pin": "85821P0004004R001",
+      "contract_amount": "2500000",
+      "vendor_name": "Deloitte & Touche LLP"
+    },
+    {
+      "request_id": "20261104009",
+      "start_date": "2026-11-10",
+      "agency_name": "Citywide Administrative Services",
+      "type_of_notice_description": "Award",
+      "short_title": "Third Party Witnessing of Inspections for DLM and CAT 1 and CAT 5 Testing of Conveyance Systems",
+      "pin": "85624B8005KXLR001",
+      "contract_amount": "477162",
+      "vendor_name": "Bureau Veritas National Elevator Inspection Services Inc"
+    },
+    {
+      "request_id": "20261104010",
+      "start_date": "2026-11-10",
+      "agency_name": "Dept. of Social Svcs/Human Resources Administration",
+      "type_of_notice_description": "Award",
+      "short_title": "IT Consulting Services for PEU and OCSS",
+      "pin": "06924G0024001R001",
+      "contract_amount": "1092000",
+      "vendor_name": "Universal Technologies, LLC"
+    },
+    {
+      "request_id": "20261104011",
+      "start_date": "2026-11-10",
+      "agency_name": "Administration for Children's Services",
+      "type_of_notice_description": "Award",
+      "short_title": "Xerox Docushare Support for FY27",
+      "pin": "06827O0002001",
+      "contract_amount": "57600",
+      "vendor_name": "Xerox Corporation"
+    },
+    {
+      "request_id": "20261104012",
+      "start_date": "2026-11-10",
+      "agency_name": "Dept. of Social Svcs/Human Resources Administration",
+      "type_of_notice_description": "Award",
+      "short_title": "FY27 BPO for Various Furniture and Office Accessories",
+      "pin": "06927W0019001",
+      "contract_amount": "100000",
+      "vendor_name": "Fazaq Inc"
+    },
+    {
+      "request_id": "20261104026",
+      "start_date": "2026-11-12",
+      "agency_name": "Homeless Services",
+      "type_of_notice_description": "Award",
+      "short_title": "SHELTER SERVICES FOR HOMELESS FAMILIES WITH CHILDREN",
+      "pin": "07122P0010003R001",
+      "contract_amount": "60985315",
+      "vendor_name": "Women In Need, Inc."
+    },
+    {
+      "request_id": "20261104029",
+      "start_date": "2026-11-12",
+      "agency_name": "Sanitation",
+      "type_of_notice_description": "Award",
+      "short_title": "OIL/WATER SEPARATOR REPLACEMENT PARTS",
+      "pin": "82727W0013001",
+      "contract_amount": "400000",
+      "vendor_name": "Wingglee LLC"
+    },
+    {
+      "request_id": "20261105005",
+      "start_date": "2026-11-12",
+      "agency_name": "Design and Construction",
+      "type_of_notice_description": "Award",
+      "short_title": "DDCTOWNGN, Town and Gown, Citywide",
+      "pin": "85017I8003KXLR001",
+      "contract_amount": "100000",
+      "vendor_name": "Trustees of Columbia University in The City of New York"
+    },
+    {
+      "request_id": "20261105006",
+      "start_date": "2026-11-12",
+      "agency_name": "Design and Construction",
+      "type_of_notice_description": "Award",
+      "short_title": "Land and Marine Borings for DEP Projects, Citywide",
+      "pin": "85026B0068001",
+      "contract_amount": "3000000",
+      "vendor_name": "AARCO Environmental Services Corp"
+    },
+    {
+      "request_id": "20261105007",
+      "start_date": "2026-11-12",
+      "agency_name": "Health and Mental Hygiene",
+      "type_of_notice_description": "Award",
+      "short_title": "Software platform NYC HOPWS eCOMPAS",
+      "pin": "81626S0007001",
+      "contract_amount": "2671250",
+      "vendor_name": "RDE Systems Support Group LLC"
+    },
+    {
+      "request_id": "20261105008",
+      "start_date": "2026-11-12",
+      "agency_name": "Homeless Services",
+      "type_of_notice_description": "Award",
+      "short_title": "Supply and Maintain a 20 Yard Container for Waste Connections",
+      "pin": "07126X8001KXLR001",
+      "contract_amount": "210600",
+      "vendor_name": "Waste Connections of New York Inc"
+    },
+    {
+      "request_id": "20261105009",
+      "start_date": "2026-11-12",
+      "agency_name": "Dept. of Social Svcs/Human Resources Administration",
+      "type_of_notice_description": "Award",
+      "short_title": "IT Consulting Services for the MRO-SPOS and ACS",
+      "pin": "06925G0004001R001",
+      "contract_amount": "1040000",
+      "vendor_name": "ManpowerGroup Public Sector, Inc."
+    },
+    {
+      "request_id": "20261105010",
+      "start_date": "2026-11-12",
+      "agency_name": "Homeless Services",
+      "type_of_notice_description": "Award",
+      "short_title": "FY26 Extension Homeless SA at Marsha's House (81 Beds)",
+      "pin": "07118P8320KXLR001",
+      "contract_amount": "43025625",
+      "vendor_name": "Project Renewal Inc"
+    },
+    {
+      "request_id": "20261105011",
+      "start_date": "2026-11-12",
+      "agency_name": "Environmental Protection",
+      "type_of_notice_description": "Award",
+      "short_title": "BWT Dynavac Vacuum & Jetting System 7XC00301",
+      "pin": "82627W0006001",
+      "contract_amount": "317985",
+      "vendor_name": "Portland Williams LLC"
+    },
+    {
+      "request_id": "20261105016",
+      "start_date": "2026-11-13",
+      "agency_name": "Fire Department",
+      "type_of_notice_description": "Award",
+      "short_title": "BANCE Motorized Rail Cart",
+      "pin": "05727W0024001",
+      "contract_amount": "62250",
+      "vendor_name": "Wingglee LLC"
+    },
+    {
+      "request_id": "20261105017",
+      "start_date": "2026-11-13",
+      "agency_name": "Environmental Protection",
+      "type_of_notice_description": "Award",
+      "short_title": "BWT Wet Cell Batteries 7030479X",
+      "pin": "82627W0017001",
+      "contract_amount": "38310",
+      "vendor_name": "Portland Williams LLC"
+    },
+    {
+      "request_id": "20261105018",
+      "start_date": "2026-11-16",
+      "agency_name": "Small Business Services",
+      "type_of_notice_description": "Award",
+      "short_title": "Non-Exclusive Use of City-Owned Trademarks on Merchandise",
+      "pin": "NYCCO-2025-10",
+      "contract_amount": "30000",
+      "vendor_name": "Ten Three Graphics"
+    },
+    {
+      "request_id": "20261105026",
+      "start_date": "2026-11-16",
+      "agency_name": "Small Business Services",
+      "type_of_notice_description": "Award",
+      "short_title": "Non-Exclusive Use of City-Owned Trademarks on Merchandise",
+      "pin": "NYCCO-2025-18",
+      "contract_amount": "30000",
+      "vendor_name": "Good Speed Inc."
+    },
+    {
+      "request_id": "20261106005",
+      "start_date": "2026-11-13",
+      "agency_name": "Citywide Administrative Services",
+      "type_of_notice_description": "Award",
+      "short_title": "40-foot PackCat Landing Craft - PARKS - GSA",
+      "pin": "84626G0001001",
+      "contract_amount": "934796",
+      "vendor_name": "William E Munson Company Inc"
+    },
+    {
+      "request_id": "20261106006",
+      "start_date": "2026-11-13",
+      "agency_name": "Citywide Administrative Services",
+      "type_of_notice_description": "Award",
+      "short_title": "102(f) Professional Development Off-the-Shelf Training",
+      "pin": "85627U0017001",
+      "contract_amount": "99999",
+      "vendor_name": "Impact Consulting LLC"
+    },
+    {
+      "request_id": "20261106007",
+      "start_date": "2026-11-13",
+      "agency_name": "Citywide Administrative Services",
+      "type_of_notice_description": "Award",
+      "short_title": "FY26 1-02(f) Sarder Learning DBA NetCom",
+      "pin": "85625U0024001R001",
+      "contract_amount": "250000",
+      "vendor_name": "Sarder Inc"
+    },
+    {
+      "request_id": "20261106008",
+      "start_date": "2026-11-13",
+      "agency_name": "Finance",
+      "type_of_notice_description": "Award",
+      "short_title": "Citywide Merchant Card Payment Processing Services",
+      "pin": "83626O0001001",
+      "contract_amount": "3131151",
+      "vendor_name": "Key Merchant Services, LLC"
+    },
+    {
+      "request_id": "20261106009",
+      "start_date": "2026-11-13",
+      "agency_name": "Finance",
+      "type_of_notice_description": "Award",
+      "short_title": "Axon Body Cameras, Software & Maintenance Services",
+      "pin": "83626S0004001",
+      "contract_amount": "2532326",
+      "vendor_name": "Axon Enterprise Inc"
+    },
+    {
+      "request_id": "20261106010",
+      "start_date": "2026-11-13",
+      "agency_name": "Housing Preservation and Development",
+      "type_of_notice_description": "Award",
+      "short_title": "Immediate Emergency Demolition of 90-12 183 Street QN",
+      "pin": "80627E0012001",
+      "contract_amount": "455316",
+      "vendor_name": "Granite Environmental LLC"
+    },
+    {
+      "request_id": "20261106011",
+      "start_date": "2026-11-13",
+      "agency_name": "Dept. of Social Svcs/Human Resources Administration",
+      "type_of_notice_description": "Award",
+      "short_title": "Printing & mailing for NYC Municipal ID Cards",
+      "pin": "06923G0011001R001",
+      "contract_amount": "3571672",
+      "vendor_name": "Thales Defense & Security Inc"
+    },
+    {
+      "request_id": "20261106012",
+      "start_date": "2026-11-13",
+      "agency_name": "Dept. of Social Svcs/Human Resources Administration",
+      "type_of_notice_description": "Award",
+      "short_title": "Consulting Services",
+      "pin": "06925G0012001R001",
+      "contract_amount": "756000",
+      "vendor_name": "Currier McCabe & Associates Inc"
+    },
+    {
+      "request_id": "20261106013",
+      "start_date": "2026-11-13",
+      "agency_name": "Police Department",
+      "type_of_notice_description": "Award",
+      "short_title": "Annual subscription for Investigative Support Services",
+      "pin": "05626U0002001",
+      "contract_amount": "102000",
+      "vendor_name": "National Cyber-Forensics & Training Alliance"
+    },
+    {
+      "request_id": "20261106016",
+      "start_date": "2026-11-13",
+      "agency_name": "Transportation",
+      "type_of_notice_description": "Award",
+      "short_title": "Maintenance, Repairs, & Supplies for Sign Mfg. Equipment",
+      "pin": "84127W0013001",
+      "contract_amount": "500000",
+      "vendor_name": "Dependable Office Supplies, Inc."
+    },
+    {
+      "request_id": "20261106021",
+      "start_date": "2026-11-16",
+      "agency_name": "Sanitation",
+      "type_of_notice_description": "Award",
+      "short_title": "82727Y0465-Handheld Radionuclide Identification Devices (RIDs)",
+      "pin": "82727W0014001",
+      "contract_amount": "500000",
+      "vendor_name": "Laurus Systems Inc"
+    },
+    {
+      "request_id": "20261109009",
+      "start_date": "2026-11-16",
+      "agency_name": "Health and Mental Hygiene",
+      "type_of_notice_description": "Award",
+      "short_title": "Speciation & drug resistance testing for all samples",
+      "pin": "81626S0012001",
+      "contract_amount": "73071",
+      "vendor_name": "Health Research Inc"
+    },
+    {
+      "request_id": "20261109010",
+      "start_date": "2026-11-16",
+      "agency_name": "Dept. of Social Svcs/Human Resources Administration",
+      "type_of_notice_description": "Award",
+      "short_title": "FY27 Renewal: NYNY III Permanent Supportive Congregate Housing - Crotona Park - 36 Units",
+      "pin": "06917P9542KXLR002",
+      "contract_amount": "6319219",
+      "vendor_name": "The Doe Fund Inc"
+    },
+    {
+      "request_id": "20261109011",
+      "start_date": "2026-11-16",
+      "agency_name": "Administration for Children's Services",
+      "type_of_notice_description": "Award",
+      "short_title": "Community Partnership Bedford Stuyvesant Brooklyn 03",
+      "pin": "06826P0001005",
+      "contract_amount": "1537500",
+      "vendor_name": "Little Flower Children's & Family Services of New York"
+    },
+    {
+      "request_id": "20261109012",
+      "start_date": "2026-11-16",
+      "agency_name": "Administration for Children's Services",
+      "type_of_notice_description": "Award",
+      "short_title": "Community Partnerships - Bushwick Brooklyn 04",
+      "pin": "06826P0001004",
+      "contract_amount": "1537500",
+      "vendor_name": "Coalition for Hispanic Family Services"
+    },
+    {
+      "request_id": "20261109013",
+      "start_date": "2026-11-16",
+      "agency_name": "Administration for Children's Services",
+      "type_of_notice_description": "Award",
+      "short_title": "Community Partnerships East Flatbush Brooklyn 17",
+      "pin": "06826P0001007",
+      "contract_amount": "1537500",
+      "vendor_name": "I Hold the Key Inc"
+    },
+    {
+      "request_id": "20261109014",
+      "start_date": "2026-11-16",
+      "agency_name": "Administration for Children's Services",
+      "type_of_notice_description": "Award",
+      "short_title": "Community Partnerships East Harlem Manhattan 11",
+      "pin": "06826P0001008",
+      "contract_amount": "1537500",
+      "vendor_name": "Union Settlement Association Inc"
+    },
+    {
+      "request_id": "20261109015",
+      "start_date": "2026-11-16",
+      "agency_name": "Administration for Children's Services",
+      "type_of_notice_description": "Award",
+      "short_title": "Community Partnerships Elmhurst Queens 04",
+      "pin": "06826P0001009",
+      "contract_amount": "1537500",
+      "vendor_name": "Community Mediation Services, Inc."
+    },
+    {
+      "request_id": "20261109022",
+      "start_date": "2026-11-17",
+      "agency_name": "Fire Department",
+      "type_of_notice_description": "Award",
+      "short_title": "Portable Multi-Gas Detector and Various Gas Detector Parts",
+      "pin": "05727W0020001",
+      "contract_amount": "108294",
+      "vendor_name": "Wingglee LLC"
+    },
+    {
+      "request_id": "20261109023",
+      "start_date": "2026-11-17",
+      "agency_name": "Fire Department",
+      "type_of_notice_description": "Award",
+      "short_title": "EXO2 Descender W/AM'D Carabiner",
+      "pin": "05727W0021001",
+      "contract_amount": "191664",
+      "vendor_name": "Finesse Creations Inc"
+    },
+    {
+      "request_id": "20261109028",
+      "start_date": "2026-11-17",
+      "agency_name": "Fire Department",
+      "type_of_notice_description": "Award",
+      "short_title": "057270000385- Fire and Rescue Bottle Bag Kits",
+      "pin": "05727W0023001",
+      "contract_amount": "42450",
+      "vendor_name": "Drubridge LLC"
+    },
+    {
+      "request_id": "20261110010",
+      "start_date": "2026-11-17",
+      "agency_name": "Transportation",
+      "type_of_notice_description": "Award",
+      "short_title": "Vehicle Access Ramps and Nose Racks, SI",
+      "pin": "84125B0009001",
+      "contract_amount": "13443000",
+      "vendor_name": "Navillus Tile Inc"
+    },
+    {
+      "request_id": "20261110011",
+      "start_date": "2026-11-17",
+      "agency_name": "Youth and Community Development",
+      "type_of_notice_description": "Award",
+      "short_title": "COMPASS Center Based Elementary",
+      "pin": "26026P0004128",
+      "contract_amount": "6466905",
+      "vendor_name": "Bronx House Inc."
+    },
+    {
+      "request_id": "20261110012",
+      "start_date": "2026-11-17",
+      "agency_name": "Administration for Children's Services",
+      "type_of_notice_description": "Award",
+      "short_title": "Community Partnerships - Highbridge Bronx 04",
+      "pin": "06826P0001012",
+      "contract_amount": "1537500",
+      "vendor_name": "Bridge Builders Community Partnership Incorporated"
+    },
+    {
+      "request_id": "20261110013",
+      "start_date": "2026-11-17",
+      "agency_name": "Administration for Children's Services",
+      "type_of_notice_description": "Award",
+      "short_title": "Community Partnerships Jamaica Queens 12",
+      "pin": "06826P0001010",
+      "contract_amount": "1537500",
+      "vendor_name": "Queens Community House Inc"
+    },
+    {
+      "request_id": "20261110014",
+      "start_date": "2026-11-17",
+      "agency_name": "Administration for Children's Services",
+      "type_of_notice_description": "Award",
+      "short_title": "Community Partnerships - Mott Haven Bronx 11",
+      "pin": "06826P0001013",
+      "contract_amount": "1537500",
+      "vendor_name": "Word of Life International Inc"
+    },
+    {
+      "request_id": "20261110015",
+      "start_date": "2026-11-17",
+      "agency_name": "Fire Department",
+      "type_of_notice_description": "Award",
+      "short_title": "Rope Rescue Equipment",
+      "pin": "05727O0004001",
+      "contract_amount": "45000",
+      "vendor_name": "MES Service Company LLC"
+    },
+    {
+      "request_id": "20261110016",
+      "start_date": "2026-11-17",
+      "agency_name": "Youth and Community Development",
+      "type_of_notice_description": "Award",
+      "short_title": "HVAC Maintenance Services",
+      "pin": "26027W0001001",
+      "contract_amount": "300000",
+      "vendor_name": "Americare Appliance Repair LLC"
+    },
+    {
+      "request_id": "20261110017",
+      "start_date": "2026-11-17",
+      "agency_name": "Fire Department",
+      "type_of_notice_description": "Award",
+      "short_title": "BW Solo Carbon Monoxide (CO) Meters",
+      "pin": "05727W0017001",
+      "contract_amount": "194643",
+      "vendor_name": "Arbill Industries, Inc."
+    },
+    {
+      "request_id": "20261110018",
+      "start_date": "2026-11-17",
+      "agency_name": "Environmental Protection",
+      "type_of_notice_description": "Award",
+      "short_title": "BWS Ion Chromatography Systems 7XC00101",
+      "pin": "82627W0020001",
+      "contract_amount": "237426",
+      "vendor_name": "Finesse Creations Inc"
+    },
+    {
+      "request_id": "20261112007",
+      "start_date": "2026-11-18",
+      "agency_name": "Design and Construction",
+      "type_of_notice_description": "Award",
+      "short_title": "PW311S20A, Renewal of RC for Geotechnical Engineering Various Projects, Citywide",
+      "pin": "85023P0008002R001",
+      "contract_amount": "2000000",
+      "vendor_name": "CDM Smth NY Inc"
+    },
+    {
+      "request_id": "20261112008",
+      "start_date": "2026-11-18",
+      "agency_name": "Design and Construction",
+      "type_of_notice_description": "Award",
+      "short_title": "NON-STANDARD PEDESTRIAN RAMP",
+      "pin": "85026B0061001",
+      "contract_amount": "26893320",
+      "vendor_name": "P&T II Contracting Corp"
+    },
+    {
+      "request_id": "20261112009",
+      "start_date": "2026-11-18",
+      "agency_name": "City Planning",
+      "type_of_notice_description": "Award",
+      "short_title": "City Map and Address Assignment - Document Digitization Project",
+      "pin": "03027M0001001",
+      "contract_amount": "99999",
+      "vendor_name": "New York State Industries for the Disabled Inc"
+    },
+    {
+      "request_id": "20261112010",
+      "start_date": "2026-11-18",
+      "agency_name": "Commission on Human Rights",
+      "type_of_notice_description": "Award",
+      "short_title": "Unarmed Security Guards",
+      "pin": "22627W0001001",
+      "contract_amount": "57276",
+      "vendor_name": "Vision Security Corporation"
+    },
+    {
+      "request_id": "20261112011",
+      "start_date": "2026-11-18",
+      "agency_name": "Citywide Administrative Services",
+      "type_of_notice_description": "Award",
+      "short_title": "Sexual Harassment Prevention Train-the-Trainer Program",
+      "pin": "85627W0074001",
+      "contract_amount": "28000",
+      "vendor_name": "Your Healthy Reality LLC"
+    },
+    {
+      "request_id": "20261112021",
+      "start_date": "2026-11-19",
+      "agency_name": "Transportation",
+      "type_of_notice_description": "Award",
+      "short_title": "Laptops",
+      "pin": "84127W0026001",
+      "contract_amount": "81578",
+      "vendor_name": "Compulink Technologies Inc"
+    },
+    {
+      "request_id": "20261113004",
+      "start_date": "2026-11-19",
+      "agency_name": "Parks and Recreation",
+      "type_of_notice_description": "Award",
+      "short_title": "Q476-122M College Point Fields Construction, Queens",
+      "pin": "84626B0061001",
+      "contract_amount": "3391000",
+      "vendor_name": "William A Gross Construction Associates Inc."
+    },
+    {
+      "request_id": "20261113005",
+      "start_date": "2026-11-19",
+      "agency_name": "Environmental Protection",
+      "type_of_notice_description": "Award",
+      "short_title": "CB-QE25: Catch Basins Modernization the borough of Queens",
+      "pin": "82626B0038001",
+      "contract_amount": "6538863",
+      "vendor_name": "J. Pizzirusso Landscaping Corp"
+    },
+    {
+      "request_id": "20261113006",
+      "start_date": "2026-11-19",
+      "agency_name": "Youth and Community Development",
+      "type_of_notice_description": "Award",
+      "short_title": "COMPASS Center Based CD - Queens 12 Middle School",
+      "pin": "26026P0004097",
+      "contract_amount": "1188000",
+      "vendor_name": "NYC Muslim Center"
+    },
+    {
+      "request_id": "20261113007",
+      "start_date": "2026-11-19",
+      "agency_name": "Youth and Community Development",
+      "type_of_notice_description": "Award",
+      "short_title": "COMPASS Center-Based  CD - Queens 12 Elementary School",
+      "pin": "26026P0004082",
+      "contract_amount": "5472000",
+      "vendor_name": "NYC Muslim Center"
+    },
+    {
+      "request_id": "20261113008",
+      "start_date": "2026-11-19",
+      "agency_name": "Administration for Children's Services",
+      "type_of_notice_description": "Award",
+      "short_title": "Community Partnerships - Hunts Point Bronx 02",
+      "pin": "06826P0001002",
+      "contract_amount": "1537500",
+      "vendor_name": "Hunts Point Alliance for Children"
+    },
+    {
+      "request_id": "20261113009",
+      "start_date": "2026-11-19",
+      "agency_name": "Administration for Children's Services",
+      "type_of_notice_description": "Award",
+      "short_title": "Community Partnerships Staten Island 01",
+      "pin": "06826P0001011",
+      "contract_amount": "1537500",
+      "vendor_name": "New York Center for Interpersonal Development Inc"
+    },
+    {
+      "request_id": "20261113010",
+      "start_date": "2026-11-19",
+      "agency_name": "Parks and Recreation",
+      "type_of_notice_description": "Award",
+      "short_title": "CGRTB-Outpost Model 50 Display Boards",
+      "pin": "84627W0009001",
+      "contract_amount": "23980",
+      "vendor_name": "NYC IT Inc"
+    },
+    {
+      "request_id": "20261116005",
+      "start_date": "2026-11-20",
+      "agency_name": "Citywide Administrative Services",
+      "type_of_notice_description": "Award",
+      "short_title": "Digital Mail Systems",
+      "pin": "85726B0069001",
+      "contract_amount": "6075175",
+      "vendor_name": "Pitney Bowes Inc."
+    },
+    {
+      "request_id": "20261116006",
+      "start_date": "2026-11-20",
+      "agency_name": "Transportation",
+      "type_of_notice_description": "Award",
+      "short_title": "Public Sector Leadership Development Training",
+      "pin": "84122U0004001R002",
+      "contract_amount": "97500",
+      "vendor_name": "Dale Carnegie & Associates Inc. Dale Carnegie Training"
+    },
+    {
+      "request_id": "20261116007",
+      "start_date": "2026-11-20",
+      "agency_name": "Environmental Protection",
+      "type_of_notice_description": "Award",
+      "short_title": "BWT WEF Membership 7030523X",
+      "pin": "82627U0007001",
+      "contract_amount": "46003",
+      "vendor_name": "Water Environment Federation"
+    },
+    {
+      "request_id": "20261116008",
+      "start_date": "2026-11-20",
+      "agency_name": "Health and Mental Hygiene",
+      "type_of_notice_description": "Award",
+      "short_title": "FY27-RQS-MHY #8325 Supported SRO",
+      "pin": "81627R0001001",
+      "contract_amount": "6746524",
+      "vendor_name": "Unique Poeple Services Inc."
+    },
+    {
+      "request_id": "20261116009",
+      "start_date": "2026-11-20",
+      "agency_name": "Youth and Community Development",
+      "type_of_notice_description": "Award",
+      "short_title": "COMPASS programs in public schools - Middle",
+      "pin": "26026P0003115",
+      "contract_amount": "1579500",
+      "vendor_name": "Boys & Girls Club of Harlem Inc."
+    },
+    {
+      "request_id": "20261116010",
+      "start_date": "2026-11-20",
+      "agency_name": "Youth and Community Development",
+      "type_of_notice_description": "Award",
+      "short_title": "COMPASS Center Based Brooklyn 09 & 12 Middle School",
+      "pin": "26026P0004068",
+      "contract_amount": "9456732",
+      "vendor_name": "Jewish Community Council of Greater Coney Island"
+    },
+    {
+      "request_id": "20261116025",
+      "start_date": "2026-11-23",
+      "agency_name": "Citywide Administrative Services",
+      "type_of_notice_description": "Award",
+      "short_title": "Instructed Interviewing and Unconscious Bias Training",
+      "pin": "85627W0070001",
+      "contract_amount": "40000",
+      "vendor_name": "Boundless Awareness, LLC"
+    },
+    {
+      "request_id": "20261117006",
+      "start_date": "2026-11-23",
+      "agency_name": "Information Technology and Telecommunications",
+      "type_of_notice_description": "Award",
+      "short_title": "Facilis Shared Storage System Implementation",
+      "pin": "85827S0001001",
+      "contract_amount": "478615",
+      "vendor_name": "Video Technologies Group LLC"
+    },
+    {
+      "request_id": "20261117007",
+      "start_date": "2026-11-23",
+      "agency_name": "Environmental Protection",
+      "type_of_notice_description": "Award",
+      "short_title": "PREVENTIVE MAINTENANCE AND REPAIR OF GODWIN PUMPS, VARIOUS",
+      "pin": "82623B0021001R001",
+      "contract_amount": "1242629",
+      "vendor_name": "Stratis Contracting Corp."
+    },
+    {
+      "request_id": "20261117008",
+      "start_date": "2026-11-23",
+      "agency_name": "Youth and Community Development",
+      "type_of_notice_description": "Award",
+      "short_title": "COMPASS Programs in Public Schools - Middle",
+      "pin": "26026P0003079",
+      "contract_amount": "3159000",
+      "vendor_name": "Bedford Stuyvesant New Beginnings Charter Schools"
+    },
+    {
+      "request_id": "20261117009",
+      "start_date": "2026-11-23",
+      "agency_name": "Youth and Community Development",
+      "type_of_notice_description": "Award",
+      "short_title": "COMPASS Center Base CD  - Bronx 03 Elementary",
+      "pin": "26026P0004011",
+      "contract_amount": "2667600",
+      "vendor_name": "Saffiyahfrica Inc"
+    },
+    {
+      "request_id": "20261117010",
+      "start_date": "2026-11-23",
+      "agency_name": "Dept. of Social Svcs/Human Resources Administration",
+      "type_of_notice_description": "Award",
+      "short_title": "Consulting Services",
+      "pin": "06924G0017001R001",
+      "contract_amount": "2608000",
+      "vendor_name": "Prutech Solutions, Inc."
+    },
+    {
+      "request_id": "20261117011",
+      "start_date": "2026-11-23",
+      "agency_name": "Dept. of Social Svcs/Human Resources Administration",
+      "type_of_notice_description": "Award",
+      "short_title": "Consulting Services",
+      "pin": "06924G0020001R001",
+      "contract_amount": "952000",
+      "vendor_name": "RCI Technologies Inc"
+    },
+    {
+      "request_id": "20261117014",
+      "start_date": "2026-11-24",
+      "agency_name": "Administration for Children's Services",
+      "type_of_notice_description": "Award",
+      "short_title": "Therapeutic and Creative Expression Youth Training Program",
+      "pin": "06827W0018001",
+      "contract_amount": "155000",
+      "vendor_name": "Keshad Donte Adeniyi"
+    },
+    {
+      "request_id": "20261118008",
+      "start_date": "2026-11-24",
+      "agency_name": "Youth and Community Development",
+      "type_of_notice_description": "Award",
+      "short_title": "Technical Assistance Services for Organizational Development",
+      "pin": "26023P0007007R001",
+      "contract_amount": "1495077",
+      "vendor_name": "8RES LLC"
+    },
+    {
+      "request_id": "20261118009",
+      "start_date": "2026-11-24",
+      "agency_name": "Administration for Children's Services",
+      "type_of_notice_description": "Award",
+      "short_title": "Health and Fitness Program for Justice-Involved Youth",
+      "pin": "06826P0003001",
+      "contract_amount": "2555190",
+      "vendor_name": "Cysero LLC"
+    },
+    {
+      "request_id": "20261118010",
+      "start_date": "2026-11-24",
+      "agency_name": "Correction",
+      "type_of_notice_description": "Award",
+      "short_title": "On-call necessary repairs/diagnostic services, preventative maintenance and replacement of mechanical equipment and systems department wide",
+      "pin": "07227W0006001",
+      "contract_amount": "1273600",
+      "vendor_name": "Apex Building Solutions LLC"
+    },
+    {
+      "request_id": "20261118013",
+      "start_date": "2026-11-25",
+      "agency_name": "Citywide Administrative Services",
+      "type_of_notice_description": "Award",
+      "short_title": "AUTO BODY AND CHASSIS REPAIR SERVICES FOR CLASS 6 AND 7",
+      "pin": "85726B0035003",
+      "contract_amount": "11007325",
+      "vendor_name": "Nationwide Auto Painting Inc"
+    },
+    {
+      "request_id": "20261118015",
+      "start_date": "2026-11-25",
+      "agency_name": "Financial Information Services Agency",
+      "type_of_notice_description": "Award",
+      "short_title": "SAP Business Objects Enterprise Professional Maintenance & Support Renewal",
+      "pin": "127FY2700036",
+      "contract_amount": "39058.4",
+      "vendor_name": "Compulink Technologies Inc."
+    },
+    {
+      "request_id": "20261118022",
+      "start_date": "2026-11-27",
+      "agency_name": "Citywide Administrative Services",
+      "type_of_notice_description": "Award",
+      "short_title": "GOODS AND SERVICES REQUIRED FOR INTEGRATED PEST MANAGEMENT AND RELATED SERVICES, CITYWIDE RE-AD",
+      "pin": "85726B0061001",
+      "contract_amount": "17083000",
+      "vendor_name": "Best at Pest Exterminating Corp"
+    },
+    {
+      "request_id": "20261119009",
+      "start_date": "2026-11-25",
+      "agency_name": "Parks and Recreation",
+      "type_of_notice_description": "Award",
+      "short_title": "FHL - Capital Reconstruction Renewal - High Line Park",
+      "pin": "84623S0008001R001",
+      "contract_amount": "45000000",
+      "vendor_name": "Friends of the High Line Inc."
+    },
+    {
+      "request_id": "20261119010",
+      "start_date": "2026-11-25",
+      "agency_name": "Health and Mental Hygiene",
+      "type_of_notice_description": "Award",
+      "short_title": "FCH has renamed the NYC PRAMS project to NYC Maternal Infant",
+      "pin": "81626T0001001",
+      "contract_amount": "1604673",
+      "vendor_name": "Rutgers, The State University of New Jersey"
+    },
+    {
+      "request_id": "20261119011",
+      "start_date": "2026-11-25",
+      "agency_name": "Health and Mental Hygiene",
+      "type_of_notice_description": "Award",
+      "short_title": "FY27 New Contract   NY 15/15 Congregate Supportive Housing",
+      "pin": "81622P004008",
+      "contract_amount": "17390625",
+      "vendor_name": "Common Ground Management Corp"
+    },
+    {
+      "request_id": "20261119012",
+      "start_date": "2026-11-25",
+      "agency_name": "Health and Mental Hygiene",
+      "type_of_notice_description": "Award",
+      "short_title": "FY27 New Contract   NY 15/15 Congregate Supportive Housing",
+      "pin": "81622P004007",
+      "contract_amount": "34453125",
+      "vendor_name": "ACMH, Inc."
+    },
+    {
+      "request_id": "20261119013",
+      "start_date": "2026-11-25",
+      "agency_name": "Buildings",
+      "type_of_notice_description": "Award",
+      "short_title": "Training for National & Local Standards for Sprinkler System",
+      "pin": "81027U0004001",
+      "contract_amount": "89380",
+      "vendor_name": "National Fire Protection Association"
+    },
+    {
+      "request_id": "20261119014",
+      "start_date": "2026-11-25",
+      "agency_name": "Youth and Community Development",
+      "type_of_notice_description": "Award",
+      "short_title": "COMPASS Center Based",
+      "pin": "26026P0004109",
+      "contract_amount": "5881905",
+      "vendor_name": "Jewish Community Center of Staten Island, Inc."
+    },
+    {
+      "request_id": "20261119015",
+      "start_date": "2026-11-25",
+      "agency_name": "Youth and Community Development",
+      "type_of_notice_description": "Award",
+      "short_title": "HBITS OGS Contract - Greycell Labs",
+      "pin": "26026O0004001",
+      "contract_amount": "368360",
+      "vendor_name": "Greycell Labs Inc"
+    },
+    {
+      "request_id": "20261119016",
+      "start_date": "2026-11-25",
+      "agency_name": "Youth and Community Development",
+      "type_of_notice_description": "Award",
+      "short_title": "IT consultant services",
+      "pin": "26026O0006001",
+      "contract_amount": "370962",
+      "vendor_name": "Sligo Software Solutions Inc"
+    },
+    {
+      "request_id": "20261119017",
+      "start_date": "2026-11-25",
+      "agency_name": "Dept. of Social Svcs/Human Resources Administration",
+      "type_of_notice_description": "Award",
+      "short_title": "Fair Fares campaign ads on buses and subways from 3/6/2023 t",
+      "pin": "06925S0004001",
+      "contract_amount": "347409",
+      "vendor_name": "Outfront Media Group LLC"
+    },
+    {
+      "request_id": "20261119018",
+      "start_date": "2026-11-25",
+      "agency_name": "Administration for Children's Services",
+      "type_of_notice_description": "Award",
+      "short_title": "Telecom Engineer",
+      "pin": "06827W0019001",
+      "contract_amount": "103250",
+      "vendor_name": "TNT Staffing LLC"
+    },
+    {
+      "request_id": "20261119023",
+      "start_date": "2026-11-27",
+      "agency_name": "Health and Mental Hygiene",
+      "type_of_notice_description": "Award",
+      "short_title": "Conduct outreach and education efforts regarding healthcare access and coverage",
+      "pin": "81624L0118001",
+      "contract_amount": "618944",
+      "vendor_name": "Sapna NYC Inc."
+    },
+    {
+      "request_id": "20261119028",
+      "start_date": "2026-11-27",
+      "agency_name": "Sanitation",
+      "type_of_notice_description": "Award",
+      "short_title": "EPU Hazardous Material Responder Training and Certification",
+      "pin": "82727W0009001",
+      "contract_amount": "500000",
+      "vendor_name": "Big Apple Occupational Safety"
+    },
+    {
+      "request_id": "20261120007",
+      "start_date": "2026-11-27",
+      "agency_name": "Design and Construction",
+      "type_of_notice_description": "Award",
+      "short_title": "Park Avenue Pedestrian Safety Improvements",
+      "pin": "85026B0060001",
+      "contract_amount": "19599408",
+      "vendor_name": "J. Pizzirusso Landscaping Corp"
+    },
+    {
+      "request_id": "20261120008",
+      "start_date": "2026-11-27",
+      "agency_name": "Buildings",
+      "type_of_notice_description": "Award",
+      "short_title": "TRAINING AND CERTIFICATION FOR DOB INSPECTORS",
+      "pin": "81027U0003001",
+      "contract_amount": "27960",
+      "vendor_name": "Crane Institute of America LLC"
+    },
+    {
+      "request_id": "20261120009",
+      "start_date": "2026-11-27",
+      "agency_name": "Youth and Community Development",
+      "type_of_notice_description": "Award",
+      "short_title": "PO202600442 - HBITS OGS Contract",
+      "pin": "26026O0005001",
+      "contract_amount": "424771",
+      "vendor_name": "OST Inc."
+    },
+    {
+      "request_id": "20261120010",
+      "start_date": "2026-11-27",
+      "agency_name": "Youth and Community Development",
+      "type_of_notice_description": "Award",
+      "short_title": "Technical Assistance for Dev. Safe & Supportive Environment",
+      "pin": "26023P0007004R001",
+      "contract_amount": "1275000",
+      "vendor_name": "BDO USA LLP"
+    },
+    {
+      "request_id": "20261120011",
+      "start_date": "2026-11-27",
+      "agency_name": "Dept. of Social Svcs/Human Resources Administration",
+      "type_of_notice_description": "Award",
+      "short_title": "FY27 Blanket Purchase Order for Various Flooring Materials",
+      "pin": "06927W0012001",
+      "contract_amount": "100000",
+      "vendor_name": "Chardonas Key Lock Service Inc"
+    },
+    {
+      "request_id": "20261120012",
+      "start_date": "2026-11-27",
+      "agency_name": "Citywide Administrative Services",
+      "type_of_notice_description": "Award",
+      "short_title": "Elevator Hoist Ropes for 330 Jay Street Elevators, Brooklyn, NY",
+      "pin": "85627W0076001",
+      "contract_amount": "58020",
+      "vendor_name": "Eastern Horizon Corp"
+    },
+    {
+      "request_id": "20261120013",
+      "start_date": "2026-11-27",
+      "agency_name": "Environmental Protection",
+      "type_of_notice_description": "Award",
+      "short_title": "BWSO Roadway & Sidewalk Restoration (Queens) 7003003X",
+      "pin": "82627W0012001",
+      "contract_amount": "1489610",
+      "vendor_name": "CAG Construction Corp"
     }
   ],
   "source_snapshot": {
-    "snapshot_date": "2026-11-04",
-    "source_snapshot_hash": "d0622223e29fd260590880f5ebce401c41e38831761faa11cf522c74c277c66d",
-    "source_row_count": 53998,
-    "source_receipt": "ocp-recent-contract-awards_2026-11-04.json",
-    "exported_row_count": 53998,
+    "snapshot_date": "2026-11-30",
+    "source_snapshot_hash": "8f632a11b4cb791088b3ae77140b6d73807eeb8abd1ff94dafb9d3f30df98dad",
+    "source_row_count": 54125,
+    "source_receipt": "ocp-recent-contract-awards_2026-11-30.json",
+    "exported_row_count": 54125,
     "limited": false
   }
 }

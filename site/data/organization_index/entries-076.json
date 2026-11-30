@@ -1,4 +1,9 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":76,"first_ordinal":128342,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"9e3c0c21b49da655","shard":76,"first_ordinal":128339,"entries":[
+{"s":"SELECT SAVERS CLUB","n":[["SELECT SAVERS CLUB INC",1]],"x":{"irs":{"r":1,"i":["061796029"],"z":["10577"]}}},
+{"s":"SELECT SOLUTIONS","n":[["Select Solutions LLC",1]],"x":{"sbs":{"r":1,"i":["15942"],"z":["11735"],"p":["WBE"]}}},
+{"s":"SELECT TELECOM","n":[["Select Telecom, Inc.",1]],"d":[["Select Telecom, Inc",1]],"x":{"dol":{"r":2,"v":["dba","name"],"i":["26-6364Y-CR"],"z":["10509"]}}},
+{"s":"SELECTA HVAC","d":[["Selecta HVAC",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-65FVN-CR"],"z":["11374"]}}},
+{"s":"SELECTA PTAC","d":[["Selecta PTAC",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["341864"],"z":["11374"],"p":["MBE","WBE"]}}},
 {"s":"SELECTA SOLUTIONS","n":[["SELECTA SOLUTIONS LLC",3],["Selecta Solutions LLC",2]],"x":{"cbr":{"r":2,"a":35160,"l":"2026-09-15","i":["CT105620271404006","CT105620251405164"],"m":["Hispanic American"]},"cbv":{"r":1,"l":"2026-09-15","i":["CT105620271404006"],"m":["Hispanic American"]},"sbs":{"r":1,"i":["341864"],"z":["11374"],"p":["MBE","WBE"]},"dol":{"r":1,"i":["25-65FVN-CR"],"z":["11374"]}}},
 {"s":"SELECTIVE INSURANCE COMPANY OF AMERICA","n":[["SELECTIVE INSURANCE COMPANY OF AMERICA",40]],"x":{"cbr":{"r":28,"a":5794345.69,"l":"2026-10-27","c":28,"i":["CT100220271405626","CT100220271403842","CT100220271400151","CT100220261416606","CT100220261414986"],"m":["Non-M/WBE"]},"cbv":{"r":11,"l":"2026-10-27","c":11,"i":["CT100220271405626","CT100220271403842","CT100220271400151","CT100220261416606","CT100220261414986"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["SELECTIVE INSURANCE COMPANY OF AMERICA"]}}},
 {"s":"SELECTRIC ELECTRICAL CONTRACTING","n":[["SELECTRIC ELECTRICAL CONTRACTING CO., INC.",1],["Selectric Electrical Contracting Co. Inc.",1]],"x":{"dol":{"r":1,"i":["26-64BIX-CR"],"z":["10461"]},"sca":{"r":1,"i":["SELECTRIC ELECTRICAL CONTRACTING CO., INC."],"z":["11373"]}}},
@@ -1756,9 +1761,5 @@
 {"s":"SHOQATA SHQIPTARO-AMERIKANE SKENDERBEJ","n":[["SHOQATA SHQIPTARO-AMERIKANE SKENDERBEJ INC",1]],"x":{"irs":{"r":1,"i":["320690255"],"z":["10312"]}}},
 {"s":"SHOR FINANCIAL WELLNESS","n":[["SHOR Financial Wellness, LLC",1]],"x":{"sbs":{"r":1,"i":["100939"],"z":["10028"],"p":["WBE"]}}},
 {"s":"SHOR YOSHUV","n":[["SHOR YOSHUV",1]],"x":{"irs":{"r":1,"i":["112145464"],"z":["11559"]}}},
-{"s":"SHORE ACRES POINT","n":[["SHORE ACRES POINT CORPORATION",1]],"x":{"irs":{"r":1,"i":["131866768"],"z":["10543"]}}},
-{"s":"SHORE FAMILY FOUNDATION","n":[["SHORE FAMILY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["133920312"],"z":["11721"]}}},
-{"s":"SHORE FOUNDATION","n":[["SHORE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["824233483"],"z":["14606"]}}},
-{"s":"SHORE FRONT COUNCIL HOUSING DEVELOPMENT FUND","n":[["SHORE FRONT COUNCIL HOUSING DEVELOPMENT FUND CORP",1]],"x":{"irs":{"r":1,"i":["133547688"],"z":["10004"]}}},
-{"s":"SHORE FRONT HOUSING DEVELOPMENT FUND","n":[["SHORE FRONT HOUSING DEVELOPMENT FUND CORPORATION",1]],"x":{"dbe":{"r":1,"i":["SHORE FRONT HOUSING DEVELOPMENT FUND CORPORATION"]}}}
+{"s":"SHORE ACRES POINT","n":[["SHORE ACRES POINT CORPORATION",1]],"x":{"irs":{"r":1,"i":["131866768"],"z":["10543"]}}}
 ]}

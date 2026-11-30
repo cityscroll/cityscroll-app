@@ -1,4 +1,7 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":65,"first_ordinal":109729,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"9e3c0c21b49da655","shard":65,"first_ordinal":109728,"entries":[
+{"s":"ORISKANY FALLS VOLUNTEER FIRE DEPARTMENT","n":[["ORISKANY FALLS VOLUNTEER FIRE DEPARTMENT INC",1]],"x":{"irs":{"r":1,"i":["161502204"],"z":["13425"]}}},
+{"s":"ORISKANY INDEPENDANT FIRE AND HOSE","n":[["ORISKANY INDEPENDANT FIRE AND HOSE COMPANY INC",1]],"x":{"irs":{"r":1,"i":["832320834"],"z":["13424"]}}},
+{"s":"ORISKANY POST 1448 THE AMERICAN LEGION","n":[["ORISKANY POST 1448 THE AMERICAN LEGION INC",1]],"x":{"irs":{"r":1,"i":["161249562"],"z":["13424"]}}},
 {"s":"ORISKANY PUBLIC LIBRARY","n":[["ORISKANY PUBLIC LIBRARY",1]],"x":{"irs":{"r":1,"i":["161377985"],"z":["13424"]}}},
 {"s":"ORISSA MISSION PROJECT","n":[["ORISSA MISSION PROJECT INC",1]],"x":{"irs":{"r":1,"i":["271516450"],"z":["13760"]}}},
 {"s":"ORIT FOUNDATION FOR JEWISH EDUCATION","n":[["ORIT FOUNDATION FOR JEWISH EDUCATION INC",1]],"x":{"irs":{"r":1,"i":["393345190"],"z":["10003"]}}},
@@ -153,7 +156,7 @@
 {"s":"OSSINING VOLUNTEER AMBULANCE CORPS","n":[["OSSINING VOLUNTEER AMBULANCE CORPS INC",1]],"x":{"irs":{"r":1,"i":["136141685"],"z":["10562"]}}},
 {"s":"OSSINING VOLUNTEER FIRE DEPARTMENT FUND RAISING COMMITTEE","n":[["OSSINING VOLUNTEER FIRE DEPARTMENT FUND RAISING COMMITTEE INC",1]],"x":{"irs":{"r":1,"i":["264024510"],"z":["10562"]}}},
 {"s":"OSSUM TECHNOLOGY","n":[["Ossum Technology, Inc.",1]],"x":{"sbs":{"r":1,"i":["364093"],"z":["10035"],"p":["MBE"]}}},
-{"s":"OST","n":[["OST INC",2]],"x":{"cbr":{"r":1,"a":424771.48,"l":"2026-11-19","i":["CT126020278803566"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-11-19","i":["CT126020278803566"],"m":["Non-M/WBE"]}}},
+{"s":"OST","n":[["OST INC",2],["OST Inc.",1]],"x":{"ocp":{"r":1,"a":424771,"l":"2026-11-27","i":["20261120009"]},"cbr":{"r":1,"a":424771.48,"l":"2026-11-19","i":["CT126020278803566"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-11-19","i":["CT126020278803566"],"m":["Non-M/WBE"]}}},
 {"s":"OSTEOPATHY WITHOUT BORDERS","n":[["OSTEOPATHY WITHOUT BORDERS INC",1]],"x":{"irs":{"r":1,"i":["260201349"],"z":["10023"]}}},
 {"s":"OSTER FOUNDATION","n":[["OSTER FOUNDATION",1]],"x":{"irs":{"r":1,"i":["472226624"],"z":["11219"]}}},
 {"s":"OSTERGAARD ACOUSTICAL ASSOCIATES","d":[["Ostergaard Acoustical Associates",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-64AK5-CR"],"z":["07095"]}}},
@@ -541,7 +544,7 @@
 {"s":"OUTERBRIDGE OUTREACH","n":[["OUTERBRIDGE OUTREACH INC",1]],"x":{"irs":{"r":1,"i":["991649349"],"z":["10307"]}}},
 {"s":"OUTERNET FOUNDATION","n":[["OUTERNET FOUNDATION",1]],"x":{"irs":{"r":1,"i":["393404743"],"z":["10018"]}}},
 {"s":"OUTERS CLUB","n":[["OUTERS CLUB INC",1]],"x":{"irs":{"r":1,"i":["136160035"],"z":["10509"]}}},
-{"s":"OUTFRONT MEDIA GROUP","n":[["OUTFRONT MEDIA GROUP LLC",13],["Outfront Media Group LLC",12],["Outfront Media Group, LLC",3],["Outfront Media Group",2]],"x":{"ocp":{"r":17,"a":122743282.11,"l":"2025-10-09","c":17,"i":["20251003011","20240524112","20240226110","20230626103","20230316106"]},"cbr":{"r":3,"a":924675.74,"l":"2026-11-18","i":["CT106920278803329","CT106920278803457","CT106920268802729"],"m":["Non-M/WBE"]},"ppt":{"r":9,"a":52682963.16,"l":"2025-10-02","c":9,"i":["CT1-069-20268802729","CT1-017-20248808152","CT1-816-20248800550","CT1-069-20238806299","CT1-069-20238804935"]},"dbe":{"r":1,"i":["OUTFRONT MEDIA GROUP LLC"]}}},
+{"s":"OUTFRONT MEDIA GROUP","n":[["OUTFRONT MEDIA GROUP LLC",13],["Outfront Media Group LLC",13],["Outfront Media Group, LLC",3],["Outfront Media Group",2]],"x":{"ocp":{"r":18,"a":123090691.11,"l":"2026-11-25","c":18,"i":["20261119017","20251003011","20240524112","20240226110","20230626103"]},"cbr":{"r":3,"a":924675.74,"l":"2026-11-18","i":["CT106920278803329","CT106920278803457","CT106920268802729"],"m":["Non-M/WBE"]},"ppt":{"r":9,"a":52682963.16,"l":"2025-10-02","c":9,"i":["CT1-069-20268802729","CT1-017-20248808152","CT1-816-20248800550","CT1-069-20238806299","CT1-069-20238804935"]},"dbe":{"r":1,"i":["OUTFRONT MEDIA GROUP LLC"]}}},
 {"s":"OUTGROW","n":[["OUTGROW INC",1]],"x":{"irs":{"r":1,"i":["334071774"],"z":["13403"]}}},
 {"s":"OUTLAND MEDIA","n":[["OUTLAND MEDIA INC",1]],"x":{"irs":{"r":1,"i":["392794181"],"z":["10002"]}}},
 {"s":"OUTLANDER VC","n":[["OUTLANDER VC",1]],"x":{"dbe":{"r":1,"i":["OUTLANDER VC"]}}},
@@ -707,7 +710,7 @@
 {"s":"OWN YOUR FUTURE OUTREACH","n":[["OWN YOUR FUTURE OUTREACH INC",1]],"x":{"irs":{"r":1,"i":["823936270"],"z":["11101"]}}},
 {"s":"OWNA SPONSOR CIRCLE - OSWEGO NY","n":[["OWNA SPONSOR CIRCLE - OSWEGO NY",1]],"x":{"irs":{"r":1,"i":["881809529"],"z":["13114"]}}},
 {"s":"OWNER","d":[["OWNER",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-67KRS-CR"],"z":["10452"]}}},
-{"s":"OWNERSHIP IS THE FUTURE","n":[["OWNERSHIP IS THE FUTURE INC",4]],"x":{"cbr":{"r":2,"a":862281,"l":"2026-10-27","i":["CT126020278803161","MA104020269675850"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-10-27","i":["CT126020278803161","MA104020269675850"],"m":["Non-M/WBE"]}}},
+{"s":"OWNERSHIP IS THE FUTURE","n":[["OWNERSHIP IS THE FUTURE INC",4],["Ownership is the Future Inc",1]],"x":{"ocp":{"r":1,"a":712281,"l":"2026-11-04","i":["20261028012"]},"cbr":{"r":2,"a":862281,"l":"2026-10-27","i":["CT126020278803161","MA104020269675850"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-10-27","i":["CT126020278803161","MA104020269675850"],"m":["Non-M/WBE"]}}},
 {"s":"OWNERSHIP WORKS","n":[["OWNERSHIP WORKS INC",1]],"x":{"irs":{"r":1,"i":["862054001"],"z":["10001"]}}},
 {"s":"OWUSUA MEMORIAL FOUNDATION","n":[["OWUSUA MEMORIAL FOUNDATION",1]],"x":{"irs":{"r":1,"i":["993414017"],"z":["11206"]}}},
 {"s":"OWWL LIBRARY SYSTEM","n":[["OWWL LIBRARY SYSTEM",1]],"x":{"irs":{"r":1,"i":["223219499"],"z":["14424"]}}},
@@ -872,7 +875,7 @@
 {"s":"P S L INDUSTRIES","n":[["P.S.L. INDUSTRIES, INC.",1]],"x":{"dol":{"r":1,"i":["24-637OE-CR"],"z":["11779"]}}},
 {"s":"P S-I S 187 HUDSON CLIFFS PARENTS ASSOCIATION","n":[["P S-I S 187 HUDSON CLIFFS PARENTS ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["260098970"],"z":["10040"]}}},
 {"s":"P T CONTRACTING","n":[["P & T CONTRACTING CORP.",1],["P & T CONTRACTING CORPORATION",1],["P&T CONTRACTING CORP.",1]],"x":{"ocp":{"r":3,"a":9928869.4,"l":"2004-05-24","i":["20040518001","20030604026","20030422035"]}}},
-{"s":"P T II CONTRACTING","n":[["P&T II CONTRACTING CORP",23],["P&T II Contracting Corp",12],["P & T II Contracting Corp..",2],["P & T II CONTRACTING CORP.",1],["P & T II Contracting Corp.",1],["P & T II Contracting Corporation",1]],"x":{"ocp":{"r":16,"a":202003772.18,"l":"2026-05-11","c":16,"i":["20260505014","20260403004","20251126005","20240725112","20240725113"]},"cbr":{"r":7,"a":157672698.95,"l":"2026-11-10","c":7,"i":["CT185020278803243","CT185020268806816","CT185020268804958","CT182620268803365","CT182620268801459"],"m":["Non-M/WBE"]},"ppt":{"r":13,"a":195683058.49,"l":"2026-05-04","c":12,"i":["CT1-850-20268806816","CT1-850-20268804958","CT1-826-20268803365","CT1-850-20248809719","CT1-850-20248809721"]},"cbv":{"r":3,"l":"2026-11-10","i":["CT185020278803243","CT185020268806816","CT185020268804958"],"m":["Non-M/WBE"]},"dol":{"r":1,"i":["26-64YJ8-CR"],"z":["11433"]}}},
+{"s":"P T II CONTRACTING","n":[["P&T II CONTRACTING CORP",23],["P&T II Contracting Corp",13],["P & T II Contracting Corp..",2],["P & T II CONTRACTING CORP.",1],["P & T II Contracting Corp.",1],["P & T II Contracting Corporation",1]],"x":{"ocp":{"r":17,"a":228897092.18,"l":"2026-11-18","c":17,"i":["20261112008","20260505014","20260403004","20251126005","20240725112"]},"cbr":{"r":7,"a":157672698.95,"l":"2026-11-10","c":7,"i":["CT185020278803243","CT185020268806816","CT185020268804958","CT182620268803365","CT182620268801459"],"m":["Non-M/WBE"]},"ppt":{"r":13,"a":195683058.49,"l":"2026-05-04","c":12,"i":["CT1-850-20268806816","CT1-850-20268804958","CT1-826-20268803365","CT1-850-20248809719","CT1-850-20248809721"]},"cbv":{"r":3,"l":"2026-11-10","i":["CT185020278803243","CT185020268806816","CT185020268804958"],"m":["Non-M/WBE"]},"dol":{"r":1,"i":["26-64YJ8-CR"],"z":["11433"]}}},
 {"s":"P T SUPPLY AND SERVICES","n":[["P&T Supply and Services, Inc.",1]],"x":{"dol":{"r":1,"i":["25-65V6T-CR"],"z":["13601"]}}},
 {"s":"P U N T PEDIATRIC CANCER COLLABORATIVE","n":[["P U N T PEDIATRIC CANCER COLLABORATIVE INC",1]],"x":{"irs":{"r":1,"i":["208533395"],"z":["14202"]}}},
 {"s":"P V AMMAN TEMPLE OF N A","n":[["P V AMMAN TEMPLE OF N A",1]],"x":{"irs":{"r":1,"i":["263587018"],"z":["11355"]}}},
@@ -1708,8 +1711,5 @@
 {"s":"PARKER SEALCOATING STRIPING","n":[["Parker Sealcoating & Striping, LLC",1]],"x":{"dol":{"r":1,"i":["25-65LUA-CR"],"z":["12979"]}}},
 {"s":"PARKER-JORDAN CHRISTIAN ACADEMY","n":[["PARKER-JORDAN CHRISTIAN ACADEMY",1]],"x":{"irs":{"r":1,"i":["872516549"],"z":["14895"]}}},
 {"s":"PARKHURST FIELD FOUNDATION","n":[["PARKHURST FIELD FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["471405768"],"z":["12078"]}}},
-{"s":"PARKING ENFORCEMENT AGENTS LOCAL 1182 CWA SECURITY BENEFIT FUND","n":[["PARKING ENFORCEMENT AGENTS LOCAL 1182 CWA SECURITY BENEFIT FUND",1]],"x":{"irs":{"r":1,"i":["136303105"],"z":["11378"]}}},
-{"s":"PARKING SERVICES PLUS","n":[["PARKING SERVICES PLUS INC",1]],"x":{"dbe":{"r":1,"i":["PARKING SERVICES PLUS INC"]}}},
-{"s":"PARKING SYSTEM PLUS","n":[["Parking System Plus, Inc.",3]],"x":{"ocp":{"r":3,"a":6369793.87,"l":"2026-03-10","i":["20260302013","20160706036","20130703017"]}}},
-{"s":"PARKING SYSTEMS","n":[["Parking Systems, Inc",1]],"x":{"ocp":{"r":1,"a":1730596.67,"l":"2019-04-10","i":["20190404016"]}}}
+{"s":"PARKING ENFORCEMENT AGENTS LOCAL 1182 CWA SECURITY BENEFIT FUND","n":[["PARKING ENFORCEMENT AGENTS LOCAL 1182 CWA SECURITY BENEFIT FUND",1]],"x":{"irs":{"r":1,"i":["136303105"],"z":["11378"]}}}
 ]}

@@ -1,4 +1,9 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":26,"first_ordinal":43589,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"9e3c0c21b49da655","shard":26,"first_ordinal":43584,"entries":[
+{"s":"DOSHI FAMILY FOUNDATION","n":[["DOSHI FAMILY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["113088579"],"z":["11801"]}}},
+{"s":"DOSHI SMILES","n":[["DOSHI SMILES LTD",1]],"x":{"irs":{"r":1,"i":["332884245"],"z":["11801"]}}},
+{"s":"DOSHNER FOUNDATION","n":[["DOSHNER FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["833920291"],"z":["11749"]}}},
+{"s":"DOSKI CONCRETE COATINGS","n":[["Doski Concrete Coatings, LLC",1]],"x":{"dol":{"r":1,"i":["25-6HDLI-CR"],"z":["13760"]}}},
+{"s":"DOSNY","n":[["DOSNY INC",1]],"x":{"irs":{"r":1,"i":["133242776"],"z":["10025"]}}},
 {"s":"DOSOL FOUNDATION","n":[["DOSOL FOUNDATION USA INC",1]],"x":{"irs":{"r":1,"i":["810770651"],"z":["10964"]}}},
 {"s":"DOSORIS CEMETERY TRUST","n":[["DOSORIS CEMETERY TRUST",1]],"x":{"irs":{"r":1,"i":["132627179"],"z":["10020"]}}},
 {"s":"DOSREIS ENTERPRISES","n":[["DOSREIS ENTERPRISES INC",1]],"x":{"irs":{"r":1,"i":["862085039"],"z":["11226"]}}},
@@ -532,7 +537,7 @@
 {"s":"DRS IMAGING SERVICES","n":[["DRS IMAGING SERVICES LLC",1]],"x":{"dbe":{"r":1,"i":["DRS IMAGING SERVICES LLC"]}}},
 {"s":"DRS NETWORK AND IMAGING SYSTEMS","n":[["DRS Network  and  Imaging Systems LLC",1]],"x":{"ocp":{"r":1,"a":1442816.3,"l":"2016-08-01","i":["20160728001"]}}},
 {"s":"DRS TACTICAL SYSTEMS","n":[["DRS Tactical Systems, Inc.",1]],"x":{"ocp":{"r":1,"a":7192175.84,"l":"2012-12-24","i":["20121217022"]}}},
-{"s":"DRUBRIDGE","n":[["DRUBRIDGE LLC",2],["Drubridge LLC",1]],"x":{"cbr":{"r":1,"a":42450,"l":"2026-11-05","i":["CT105720278803528"],"m":["Hispanic American"]},"cbv":{"r":1,"l":"2026-11-05","i":["CT105720278803528"],"m":["Hispanic American"]},"sbs":{"r":1,"i":["331989"],"z":["07087"],"p":["MBE"]}}},
+{"s":"DRUBRIDGE","n":[["DRUBRIDGE LLC",2],["Drubridge LLC",2]],"x":{"ocp":{"r":1,"a":42450,"l":"2026-11-17","i":["20261109028"]},"cbr":{"r":1,"a":42450,"l":"2026-11-05","i":["CT105720278803528"],"m":["Hispanic American"]},"cbv":{"r":1,"l":"2026-11-05","i":["CT105720278803528"],"m":["Hispanic American"]},"sbs":{"r":1,"i":["331989"],"z":["07087"],"p":["MBE"]}}},
 {"s":"DRUCKENMILLER FOUNDATION","n":[["DRUCKENMILLER FOUNDATION",1]],"x":{"irs":{"r":1,"i":["133735187"],"z":["10019"]}}},
 {"s":"DRUCKER LAND SURVEYING","n":[["Drucker Land Surveying, PLLC",1]],"x":{"dol":{"r":1,"i":["25-647VH-CR"],"z":["11725"]}}},
 {"s":"DRUG ADDICT PREVENTION SOCIETY","n":[["DRUG ADDICT PREVENTION SOCIETY",1]],"x":{"irs":{"r":1,"i":["237139511"],"z":["11004"]}}},
@@ -1710,8 +1715,5 @@
 {"s":"EAST MEADOW CHRISTIAN FELLOWSHIP","n":[["EAST MEADOW CHRISTIAN FELLOWSHIP",1]],"x":{"irs":{"r":1,"i":["112592653"],"z":["11554"]}}},
 {"s":"EAST MEADOW KIWANIS FOUNDATION","n":[["EAST MEADOW KIWANIS FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["116043790"],"z":["11554"]}}},
 {"s":"EAST MEADOW OVERSEAS VETERANS MEMORIAL ASSN","n":[["EAST MEADOW OVERSEAS VETERANS MEMORIAL ASSN INC",1]],"x":{"irs":{"r":1,"i":["116038041"],"z":["11572"]}}},
-{"s":"EAST MEADOW SOCCER CLUB","n":[["EAST MEADOW SOCCER CLUB",1]],"x":{"irs":{"r":1,"i":["510227363"],"z":["11554"]}}},
-{"s":"EAST MEADOW WRESTLING ALUMNI","n":[["EAST MEADOW WRESTLING ALUMNI INC",1]],"x":{"irs":{"r":1,"i":["882157217"],"z":["11704"]}}},
-{"s":"EAST MID-MANHATTAN DISTRICT MANAGEMENT ASSOCIATION","n":[["EAST MID-MANHATTAN DISTRICT MANAGEMENT ASSOCIATION INC",1],["EAST MID-MANHATTAN DISTRICT MANAGEMENT ASSOCIATION, INC",1]],"x":{"cbr":{"r":1,"a":435859,"l":"2026-07-10","i":["CT182720268808680"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["134171958"],"z":["10022"]}}},
-{"s":"EAST MIDWOOD JEWISH CENTER","n":[["EAST MIDWOOD JEWISH CENTER INC",1]],"x":{"irs":{"r":1,"i":["111672758"],"z":["11230"]}}}
+{"s":"EAST MEADOW SOCCER CLUB","n":[["EAST MEADOW SOCCER CLUB",1]],"x":{"irs":{"r":1,"i":["510227363"],"z":["11554"]}}}
 ]}

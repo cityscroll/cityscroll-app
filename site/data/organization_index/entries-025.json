@@ -1,4 +1,9 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":25,"first_ordinal":41900,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"9e3c0c21b49da655","shard":25,"first_ordinal":41895,"entries":[
+{"s":"DESIGN EXCAVATION AND CONSTRUCTION","n":[["Design, Excavation, and Construction, Inc.",1]],"x":{"dol":{"r":1,"i":["26-666IL-CR"],"z":["14001"]}}},
+{"s":"DESIGN FARM","n":[["DESIGN FARM INC",1]],"x":{"irs":{"r":1,"i":["352832621"],"z":["12440"]}}},
+{"s":"DESIGN FC","n":[["DESIGN FC INC",1]],"x":{"irs":{"r":1,"i":["873617461"],"z":["11216"]}}},
+{"s":"DESIGN FOR AMERICA","n":[["DESIGN FOR AMERICA INC",1]],"x":{"irs":{"r":1,"i":["874502997"],"z":["10279"]}}},
+{"s":"DESIGN FUTURES FORUM","n":[["DESIGN FUTURES FORUM INC",1]],"x":{"irs":{"r":1,"i":["884046815"],"z":["12207"]}}},
 {"s":"DESIGN IDEAS GROUP ARCHITECTURE AND PLANNING","n":[["DESIGN IDEAS GROUP ARCHITECTURE AND PLANNING LLC",2]],"x":{"cbr":{"r":1,"a":685162.52,"l":"2026-07-14","i":["CT104320261417628"],"m":["Black American"]},"cbv":{"r":1,"l":"2026-07-14","i":["CT104320261417628"],"m":["Black American"]}}},
 {"s":"DESIGN IDEAS GROUP ARCHITECTURE PLANNING","n":[["Design Ideas Group Architecture & Planning, LLC",1]],"x":{"sbs":{"r":1,"i":["11922"],"z":["08901"],"p":["MBE"]}}},
 {"s":"DESIGN INCUBATION","n":[["DESIGN INCUBATION INC",1]],"x":{"irs":{"r":1,"i":["933022586"],"z":["10027"]}}},
@@ -463,10 +468,10 @@
 {"s":"DIEU DONNE PAPER MILL","n":[["DIEU DONNE PAPER MILL INC",1]],"x":{"irs":{"r":1,"i":["222814886"],"z":["11205"]}}},
 {"s":"DIF INFRA 7 LUX GP SARL","n":[["DIF INFRA 7 LUX GP SARL",1]],"x":{"dbe":{"r":1,"i":["DIF INFRA 7 LUX GP SARL"]}}},
 {"s":"DIFAZIO IDUSTRIES","n":[["Difazio Idustries Inc.",1]],"x":{"ocp":{"r":1,"a":4336980.86,"l":"2013-08-05","i":["20130730011"]}}},
-{"s":"DIFAZIO IND","n":[["DIFAZIO IND LLC",18],["Difazio Ind. LLC",6],["DiFazio Ind. LLC",2],["DiFazio Ind., LLC",1],["DiFazio Ind.LLC",1]],"x":{"ocp":{"r":12,"a":289550589.31,"l":"2026-01-27","c":12,"i":["20260121006","20251126004","20250723009","20241024006","20240724103"]},"cbr":{"r":6,"a":161838543.53,"l":"2026-10-30","c":6,"i":["CT182620278803291","CT185020268804090","CT185020268802996","CT185020258809313","CT185020258803082"],"m":["Non-M/WBE"]},"ppt":{"r":8,"a":218709540.14,"l":"2026-01-20","c":8,"i":["CT1-850-20268804090","CT1-850-20268802996","CT1-850-20258809313","CT1-850-20258803082","CT1-850-20248809715"]},"cbv":{"r":2,"l":"2026-01-20","i":["CT185020268804090","CT185020258809313"],"m":["Non-M/WBE"]}}},
+{"s":"DIFAZIO IND","n":[["DIFAZIO IND LLC",16],["Difazio Ind. LLC",6],["DiFazio Ind. LLC",2],["DiFazio Ind., LLC",1],["DiFazio Ind.LLC",1]],"x":{"ocp":{"r":10,"a":215860322.31,"l":"2025-07-29","c":10,"i":["20250723009","20241024006","20240724103","20230706105","20220622103"]},"cbr":{"r":6,"a":161838543.53,"l":"2026-10-30","c":6,"i":["CT182620278803291","CT185020268804090","CT185020268802996","CT185020258809313","CT185020258803082"],"m":["Non-M/WBE"]},"ppt":{"r":8,"a":218709540.14,"l":"2026-01-20","c":8,"i":["CT1-850-20268804090","CT1-850-20268802996","CT1-850-20258809313","CT1-850-20258803082","CT1-850-20248809715"]},"cbv":{"r":2,"l":"2026-01-20","i":["CT185020268804090","CT185020258809313"],"m":["Non-M/WBE"]}}},
 {"s":"DIFAZIO IND LLC DBA DIFAZIO INDUSTRIES","n":[["difazio ind. llc dba difazio industries",3],["DiFazio Ind., LLC DBA DiFazio Industries",2]],"x":{"ocp":{"r":5,"a":97508590.12,"l":"2022-09-06","i":["20220822114","20170908034","20170908035","20170519015","20170323027"]}}},
 {"s":"DIFAZIO INDSUTRIES","n":[["Difazio Indsutries",1]],"x":{"ocp":{"r":1,"a":6371736,"l":"2016-06-08","i":["20160601015"]}}},
-{"s":"DIFAZIO INDUSTRIES","n":[["DiFazio Industries",11],["Difazio Industries, Inc.",11],["DIFAZIO INDUSTRIES LLC",1],["Difazio Industries Inc",1],["Difazio Industries Inc.",1],["Difazio Industries, Inc",1]],"x":{"ocp":{"r":25,"a":236547840.92,"l":"2015-12-21","c":25,"i":["20151214011","20150608005","20150608006","20150608007","20150608008"]},"dol":{"r":1,"i":["26-64BD3-CR"],"z":["10303"]}}},
+{"s":"DIFAZIO INDUSTRIES","n":[["DiFazio Industries",11],["Difazio Industries, Inc.",11],["DiFazio Industries LLC",3],["DIFAZIO INDUSTRIES LLC",1],["Difazio Industries Inc",1],["Difazio Industries Inc.",1],["Difazio Industries, Inc",1]],"x":{"ocp":{"r":28,"a":314338107.92,"l":"2026-11-09","c":28,"i":["20261102009","20260121006","20251126004","20151214011","20150608005"]},"dol":{"r":1,"i":["26-64BD3-CR"],"z":["10303"]}}},
 {"s":"DIFAZIO INDUSTRIES LLC D/B/A DIFAZIO INSUDSTRIES","n":[["Difazio Industries LLc d/b/a Difazio insudstries",2]],"x":{"ocp":{"r":2,"a":23215455,"l":"2021-08-27","i":["20210820109","20180221004"]}}},
 {"s":"DIFAZIO INDUSTRUES","n":[["Difazio Industrues",1]],"x":{"ocp":{"r":1,"a":2774214.1,"l":"2007-01-12","i":["20070110002"]}}},
 {"s":"DIFAZIO INFRASTRUCTURE- DIFAZIO INDUSTRIES JV","n":[["DIFAZIO INFRASTRUCTURE- DIFAZIO INDUSTRIES JV",8]],"x":{"ocp":{"r":5,"a":24122082,"l":"2023-02-28","i":["20230221118","20220104106","20211230107","20211116127","20211109101"]},"ppt":{"r":3,"a":17104723.4,"l":"2022-01-03","i":["CT1-826-20228802378","CT1-826-20228802350","CT1-850-20228803530"]}}},
@@ -1682,10 +1687,5 @@
 {"s":"DOSCH- KING","n":[["Dosch- King Company Inc.",1]],"x":{"ocp":{"r":1,"a":280000,"l":"2011-08-04","i":["20110728020"]}}},
 {"s":"DOSCH-KING","n":[["DOSCH-KING COMPANY INC",3],["Dosch-King Company, Inc.",2]],"x":{"ocp":{"r":4,"a":2462516.18,"l":"2022-02-02","i":["20220126101","20190726011","20180212009","20130208012"]},"ppt":{"r":1,"a":1355750,"l":"2022-01-24","i":["MA1-857-20228804507"]}}},
 {"s":"DOSE ENGINEERING","n":[["Dose Engineering PLLC",1],["Dose Engineering Pllc",1]],"x":{"ocp":{"r":1,"a":2000000,"l":"2017-12-01","i":["20171122023"]},"sbs":{"r":1,"i":["2415"],"z":["10018"],"p":["MBE"]}}},
-{"s":"DOSHI ENGINEERING","n":[["Doshi Engineering PLLC",1]],"x":{"sbs":{"r":1,"i":["12004"],"z":["11577"],"p":["MBE"]}}},
-{"s":"DOSHI FAMILY FOUNDATION","n":[["DOSHI FAMILY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["113088579"],"z":["11801"]}}},
-{"s":"DOSHI SMILES","n":[["DOSHI SMILES LTD",1]],"x":{"irs":{"r":1,"i":["332884245"],"z":["11801"]}}},
-{"s":"DOSHNER FOUNDATION","n":[["DOSHNER FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["833920291"],"z":["11749"]}}},
-{"s":"DOSKI CONCRETE COATINGS","n":[["Doski Concrete Coatings, LLC",1]],"x":{"dol":{"r":1,"i":["25-6HDLI-CR"],"z":["13760"]}}},
-{"s":"DOSNY","n":[["DOSNY INC",1]],"x":{"irs":{"r":1,"i":["133242776"],"z":["10025"]}}}
+{"s":"DOSHI ENGINEERING","n":[["Doshi Engineering PLLC",1]],"x":{"sbs":{"r":1,"i":["12004"],"z":["11577"],"p":["MBE"]}}}
 ]}

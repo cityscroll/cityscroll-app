@@ -1,4 +1,8 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":40,"first_ordinal":67402,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"9e3c0c21b49da655","shard":40,"first_ordinal":67399,"entries":[
+{"s":"HILLDALE FARM FOUNDATION","n":[["HILLDALE FARM FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["882192801"],"z":["12052"]}}},
+{"s":"HILLEL HEBREW ACADEMY SYNAGOGUE","n":[["HILLEL HEBREW ACADEMY & SYNAGOGUE",1]],"x":{"irs":{"r":1,"i":["112019287"],"z":["11758"]}}},
+{"s":"HILLEL OF ROCKLAND COUNTY","n":[["HILLEL OF ROCKLAND COUNTY INC",1]],"x":{"irs":{"r":1,"i":["134054768"],"z":["10901"]}}},
+{"s":"HILLEL SCHOOL","n":[["HILLEL SCHOOL INC",1]],"x":{"irs":{"r":1,"i":["160743038"],"z":["14620"]}}},
 {"s":"HILLEL THE FOUNDATION FOR JEWISH CAMPUS LIFE","n":[["HILLEL THE FOUNDATION FOR JEWISH CAMPUS LIFE",15]],"x":{"irs":{"r":15,"i":["010569965","116036253","116112474","133853221","166065281","201355458","204777751","260212010","331396655","431977667","451441843","462532841","521758794","521758795","522238644"],"z":["10010","10065","10314","10604","11210","11549","11794","12222","13210","13902","14228","14604","14627","14850"]}}},
 {"s":"HILLGRACE CHURCH","n":[["HILLGRACE CHURCH INC",1]],"x":{"irs":{"r":1,"i":["850906294"],"z":["11236"]}}},
 {"s":"HILLIARD A HASENKAMP TW 481-74411","n":[["HILLIARD A HASENKAMP TW 481-74411",1]],"x":{"irs":{"r":1,"i":["256582125"],"z":["14240"]}}},
@@ -1777,9 +1781,5 @@
 {"s":"HOUSEHOLD OF FAITH CHURCH","n":[["HOUSEHOLD OF FAITH CHURCH",1]],"x":{"irs":{"r":1,"i":["113511132"],"z":["11432"]}}},
 {"s":"HOUSEHOLD OF LOVE INTERNATIONAL MINISTRIES","n":[["HOUSEHOLD OF LOVE INTERNATIONAL MINISTRIES",1]],"x":{"irs":{"r":1,"i":["760738706"],"z":["10301"]}}},
 {"s":"HOUSER FOUNDATION","n":[["HOUSER FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["263047089"],"z":["11201"]}}},
-{"s":"HOUSES NEW YORK","n":[["HOUSES NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["611863131"],"z":["10001"]}}},
-{"s":"HOUSES OF MALACHI","n":[["HOUSES OF MALACHI INC",1]],"x":{"irs":{"r":1,"i":["461694303"],"z":["11236"]}}},
-{"s":"HOUSES ON THE MOON THEATER","n":[["HOUSES ON THE MOON THEATER COMPANY",1]],"x":{"irs":{"r":1,"i":["204691926"],"z":["10163"]}}},
-{"s":"HOUSING ACTION COUNCIL","n":[["HOUSING ACTION COUNCIL INC",1]],"x":{"irs":{"r":1,"i":["132846967"],"z":["10591"]}}},
-{"s":"HOUSING ADVANTAGE","n":[["HOUSING ADVANTAGE INC",1]],"x":{"irs":{"r":1,"i":["272862603"],"z":["14607"]}}}
+{"s":"HOUSES NEW YORK","n":[["HOUSES NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["611863131"],"z":["10001"]}}}
 ]}

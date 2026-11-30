@@ -1,0 +1,28 @@
+{
+  "schema": "cityscroll.land_place_evidence_shard.v1",
+  "key": "09",
+  "association_kind": "published_project_lot",
+  "generation_id": "35375d78795b75776c37763a7f8832549af5ad5ca250052c8541b8f413f63d9f",
+  "project_count": 1,
+  "projects": {
+    "2026M0250": {
+      "association_kind": "published_project_lot",
+      "bbl_association_state": "absent_from_index",
+      "valid_bbls": [],
+      "invalid_bbls": [],
+      "bbls": {},
+      "places": {
+        "borough": {},
+        "community_district": {},
+        "council_district": {},
+        "nta2020": {},
+        "police_precinct": {}
+      },
+      "publisher_geography": {
+        "borough": "Manhattan",
+        "community_district": "M08",
+        "council_district": "4"
+      }
+    }
+  }
+}

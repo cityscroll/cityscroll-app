@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.land_place_generation_manifest.v1",
-  "generation_id": "eb3ce8eddd7497195ec8b5faf19b2d3f925f881c1fd846e6c630f17ab534c725",
+  "generation_id": "35375d78795b75776c37763a7f8832549af5ad5ca250052c8541b8f413f63d9f",
   "built_at": "2026-11-28T16:21:32.266Z",
   "input_hashes": {
     "aggregate": "c0f981181ce638989035e39caf520190f27ca3b746381c81bbd3d29d2f419e27",
@@ -15,10 +15,10 @@
     "address_index_identity": "4810b3c2b71206ce6bfa4877c08c20b3973ee57109bbcb6eb24dbd5556c9b21f"
   },
   "source_dates": {
-    "catalog_content_id": "fnv1a32:124f3179:243",
+    "catalog_content_id": "fnv1a32:74fca7d3:243",
     "catalog_materialized_at": "2026-11-28T16:21:32.266Z",
-    "catalog_generated_at": "2026-11-28T16:06:55.091Z",
-    "bbl_materialized_at": "2026-11-04T21:51:58.033Z",
+    "catalog_generated_at": "2026-11-30T12:29:43.418Z",
+    "bbl_materialized_at": "2026-11-30T12:45:35.141Z",
     "parcel_coordinate_vintage": "pluto_25v4",
     "boundary_vintages": {
       "borough": "2026-05-26",
@@ -31,17 +31,17 @@
   "project_count": 243,
   "consumers": {
     "index": {
-      "generation_id": "eb3ce8eddd7497195ec8b5faf19b2d3f925f881c1fd846e6c630f17ab534c725",
-      "content_sha256": "7119cd2cfcc2a7be77fa908a0c0bf68b7cd5231a0c2c454974bee3511f62acfb"
+      "generation_id": "35375d78795b75776c37763a7f8832549af5ad5ca250052c8541b8f413f63d9f",
+      "content_sha256": "c15041362e49a6412478b5952be65eb19e1812af8fe1464dcf8b4a4647f217e2"
     },
     "evidence": {
-      "generation_id": "eb3ce8eddd7497195ec8b5faf19b2d3f925f881c1fd846e6c630f17ab534c725",
-      "content_sha256": "152b6eb91399fb7bf82e2c499c7f53e87e21f8bccee2c616da35438903dee350"
+      "generation_id": "35375d78795b75776c37763a7f8832549af5ad5ca250052c8541b8f413f63d9f",
+      "content_sha256": "a7a3fccb239620030e351e51b849ee048c09c0a75a03885fe768f20b4dd475c7"
     },
     "reverse": {
-      "generation_id": "eb3ce8eddd7497195ec8b5faf19b2d3f925f881c1fd846e6c630f17ab534c725",
+      "generation_id": "35375d78795b75776c37763a7f8832549af5ad5ca250052c8541b8f413f63d9f",
       "content_sha256": "aea22054a045118496d9fc2975107e4f2355adbe850522fbcd426af66b69c1da"
     }
   },
-  "active_generation": "eb3ce8eddd7497195ec8b5faf19b2d3f925f881c1fd846e6c630f17ab534c725"
+  "active_generation": "35375d78795b75776c37763a7f8832549af5ad5ca250052c8541b8f413f63d9f"
 }
