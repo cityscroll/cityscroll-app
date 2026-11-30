@@ -75,12 +75,12 @@ test("bridge joins Parks rulemaking mandates to Rules-lens filings", () => {
   if (parksRules.present) {
     assert.ok(view.counts.rules_filings >= 1, "Parks has Rules-lens filings");
     assert.ok(view.rules_items.length >= 1);
+    assert.equal(view.rules_items[0].href, "/notices/" + encodeURIComponent(view.rules_items[0].id));
   } else {
     assert.equal(view.counts.rules_filings, 0);
     assert.equal(view.rules_items.length, 0);
   }
   assert.ok(view.mandates.every((m) => m.deliverable_type === "rulemaking"));
-  assert.equal(view.rules_items[0].href, "/notices/" + encodeURIComponent(view.rules_items[0].id));
   assert.match(view.share_path, /#mandates-rules$/);
   assert.match(view.rulemaking_mandates_follow_href, /lens=mandates|deliverable/);
   assert.match(view.rules_follow_href, /lens=rules/);
@@ -198,7 +198,11 @@ test("Parks constellation document surfaces Mandates → Rules card", () => {
   }
   assert.match(html, /data-agency-constellation-card="mandates-rules"/);
   assert.match(html, /data-bridge-side="mandates"/);
-  assert.match(html, /data-bridge-side="rules"/);
+  if (parksRules.present) {
+    assert.match(html, /data-bridge-side="rules"/);
+  } else {
+    assert.doesNotMatch(html, /data-bridge-side="rules"/);
+  }
   assert.equal(
     (html.match(/class="agency-connection-card" data-edge-type="issued_rule"/g) || []).length,
     parksRulesWindow().issuedRuleCards,

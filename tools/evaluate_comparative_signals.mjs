@@ -12,6 +12,8 @@ import {
   projectPublishedStorySignal,
 } from "../site/comparative_signal_admission.mjs";
 import { detectAmendments } from "../worker/src/lib/checkbook_lifecycle.mjs";
+import { buildComparativeAwardRankArtifact } from "./build_comparative_award_rank.mjs";
+import { buildComparativeStorySignalArtifact } from "./build_comparative_story_signals.mjs";
 import { readSharedProcurementReadModel } from "./lib/procurement_read_model_io.mjs";
 
 const AWARDS = new URL("../site/data/ocp_awards_warehouse_lookup.json", import.meta.url);
@@ -236,17 +238,23 @@ function redundancyDimension(shownCases) {
   };
 }
 
-function stabilityDimension({ awards, sourceContracts, awardReceipts, storySignals, snapshots, amountCases }) {
-  const reversedLookup = { ...awards, rows: [...awards.rows].reverse() };
-  const rebuiltAwardReceipts = buildAwardRankComparativeReadModel(reversedLookup, {
+function awardRankReadModel(lookup, sourceContracts, awardReceipts) {
+  return buildAwardRankComparativeReadModel(lookup, {
     sourceContract: sourceContract(sourceContracts, "ocp-recent-contract-awards"),
     sourceContractsSchemaVersion: sourceContracts.schema_version,
     subjectIds: awardReceipts.materialization_scope.subject_ids,
     windowStart: awardReceipts.window.start,
   });
+}
+
+function stabilityDimension({ awards, sourceContracts, awardReceipts, snapshots, amountCases }) {
+  const forwardAwardReceipts = awardRankReadModel(awards, sourceContracts, awardReceipts);
+  const reversedLookup = { ...awards, rows: [...awards.rows].reverse() };
+  const rebuiltAwardReceipts = awardRankReadModel(reversedLookup, sourceContracts, awardReceipts);
+  const forwardSignals = buildPublishedStorySignalReadModel(forwardAwardReceipts.facts);
   const reorderedAwardSignals = buildPublishedStorySignalReadModel(rebuiltAwardReceipts.facts);
   const awardStable = JSON.stringify(awardShownCases(reorderedAwardSignals))
-    === JSON.stringify(awardShownCases(storySignals));
+    === JSON.stringify(awardShownCases(forwardSignals));
   const reversedAmountCases = amountChangeCandidateCases([...snapshots].reverse());
   const amountStable = JSON.stringify(canonicalCaseMeasurements(reversedAmountCases))
     === JSON.stringify(canonicalCaseMeasurements(amountCases));
@@ -326,7 +334,6 @@ export function buildComparativeSignalEvaluation(inputs) {
     awards,
     sourceContracts,
     awardReceipts,
-    storySignals,
     snapshots,
     amountCases: amountAdmission.candidates,
   });
@@ -461,10 +468,19 @@ export function loadComparativeSignalEvaluationInputs() {
   };
 }
 
+export function refreshedComparativeInputs(inputs) {
+  const awardReceipts = buildComparativeAwardRankArtifact(inputs.awards, inputs.sourceContracts);
+  const storySignals = buildComparativeStorySignalArtifact(awardReceipts);
+  return { ...inputs, awardReceipts, storySignals };
+}
+
 export function writeComparativeSignalEvaluation({ check = false } = {}) {
-  const evaluation = buildComparativeSignalEvaluation(loadComparativeSignalEvaluationInputs());
+  const inputs = refreshedComparativeInputs(loadComparativeSignalEvaluationInputs());
+  const evaluation = buildComparativeSignalEvaluation(inputs);
   if (!evaluation.gates.passed) throw new Error("comparative signal evaluation gates failed");
   const files = [
+    [AWARD_RECEIPTS, `${JSON.stringify(inputs.awardReceipts, null, 2)}\n`],
+    [STORY_SIGNALS, `${JSON.stringify(inputs.storySignals, null, 2)}\n`],
     [OUTPUT, `${JSON.stringify(evaluation, null, 2)}\n`],
     [REPORT, renderComparativeSignalEvaluationReport(evaluation)],
   ];

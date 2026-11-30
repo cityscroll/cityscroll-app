@@ -2,7 +2,7 @@
 // Remeasure the served population without changing frozen publisher reviews,
 // acquisition receipts, disposition decisions, or their historical dates.
 // A DOE count change is written only when the served contract-id difference
-// is the reviewed Checkbook addition. Every other difference refuses.
+// is a reviewed Checkbook movement. Every other difference refuses.
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -15,8 +15,8 @@ import {
 } from "../../site/procurement_browse_population_shards.mjs";
 import { readProcurementBrowsePopulation } from "../../tools/lib/procurement_browse_population_io.mjs";
 import {
-  DOE_REVIEWED_CHECKBOOK_ADDITIONS,
   doeCensusCountDecision,
+  doeCensusReviewRecord,
   doeContractIds,
 } from "../../tools/check_institution_source_census.mjs";
 
@@ -81,7 +81,9 @@ census.existing_snapshot.generated_at = shared.generated_at;
 census.existing_snapshot.served_source_counts = countsFor(browse.rows).counts;
 measured.served_measurement = { artifact: "site/data/procurement_browse_rows.json", generated_at: shared.generated_at };
 
-if (decision.action === "apply_reviewed_additions") {
+const reviewedAction = decision.action === "apply_reviewed_additions"
+  || decision.action === "apply_reviewed_window_movement";
+if (reviewedAction) {
   const { counts, combinations } = countsFor(doe);
   const previous = measured.re_review || {};
   measured.doe_canonical_rows = decision.count;
@@ -96,19 +98,14 @@ if (decision.action === "apply_reviewed_additions") {
   };
   const grouped = decision.count.toLocaleString("en-US");
   measured.conclusion = `The reviewed snapshot serves all ${grouped} observed DOE canonical rows through City Record, PASSPort, and Checkbook. The census found zero records demonstrating a distinct missing DOE corpus.`;
-  measured.re_review = {
-    reviewed_at: "2026-11-29",
-    reviewer: "delegated reviewer",
-    authority: "standing site-owner direction",
-    reason: "2 newly observed Department of Education Checkbook contracts registered 2026-11-27, inside the 365-day award window",
-    added_contract_ids: [...DOE_REVIEWED_CHECKBOOK_ADDITIONS],
-    previous_reviewed_at: previous.reviewed_at || null,
-    previous_doe_canonical_rows: decision.count - decision.added.length,
-    evidence_artifact: "docs/evidence/authority-native-procurement/doe-census-2026-11-29/additions.csv",
-  };
+  measured.re_review = doeCensusReviewRecord({
+    decision,
+    previous,
+    reviewedAt: decision.action === "apply_reviewed_window_movement" ? "2026-11-30" : "2026-11-29",
+  });
 }
 
 writeFileSync(censusPath, `${JSON.stringify(census, null, 2)}\n`);
-console.log(decision.action === "apply_reviewed_additions"
-  ? `Recounted served institution census; applied reviewed DOE additions ${decision.added.join(", ")}.`
+console.log(reviewedAction
+  ? `Recounted served institution census; applied reviewed DOE difference added=${decision.added.join(",") || "none"} removed=${decision.removed.join(",") || "none"}.`
   : "Recounted served institution census; frozen source review was not repeated.");

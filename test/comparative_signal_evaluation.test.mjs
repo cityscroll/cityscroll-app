@@ -7,6 +7,7 @@ import {
   buildComparativeSignalEvaluation,
   yieldDimension,
   loadComparativeSignalEvaluationInputs,
+  refreshedComparativeInputs,
   renderComparativeSignalEvaluationReport,
 } from "../tools/evaluate_comparative_signals.mjs";
 
@@ -182,4 +183,58 @@ test("the frozen September 7 population still yields the historical comparative 
     { detected: 118, admitted_unshown: 116 },
   );
   assert.deepEqual(dimension.aggregate, { numerator: 3, denominator: fixture.denominator, rate: fixture.rate });
+});
+
+test("award-rank stability follows a reorder of the current lookup, and a new peer refreshes the receipt", () => {
+  const inputs = loadComparativeSignalEvaluationInputs();
+  const template = inputs.awards.rows.find((row) => row.agency_name === "Housing Preservation and Development"
+    && row.type_of_notice_description === "Award"
+    && row.start_date >= "2024-01-01"
+    && row.start_date <= "2026-11-04");
+  assert.ok(template);
+  assert.equal(inputs.awards.rows.some((row) => row.request_id === "20990101001"), false);
+  const grownAwards = {
+    ...inputs.awards,
+    row_count: inputs.awards.row_count + 1,
+    rows: [...inputs.awards.rows, {
+      ...template,
+      request_id: "20990101001",
+      contract_amount: "1000",
+    }],
+  };
+  const grownContracts = {
+    ...inputs.sourceContracts,
+    contracts: inputs.sourceContracts.contracts.map((entry) => (
+      entry.id === "ocp-recent-contract-awards"
+        ? {
+          ...entry,
+          warehouse_snapshot: {
+            ...entry.warehouse_snapshot,
+            row_count: entry.warehouse_snapshot.row_count + 1,
+          },
+        }
+        : entry
+    )),
+  };
+  const measured = buildComparativeSignalEvaluation({
+    ...inputs,
+    awards: grownAwards,
+    sourceContracts: grownContracts,
+  });
+  assert.equal(measured.dimensions.stability.rate, 1);
+  assert.equal(measured.gates.passed, true);
+
+  const refreshed = refreshedComparativeInputs({
+    ...inputs,
+    awards: grownAwards,
+    sourceContracts: grownContracts,
+  });
+  assert.equal(
+    refreshed.awardReceipts.coverage_receipt.eligible_count,
+    inputs.awardReceipts.coverage_receipt.eligible_count + 1,
+  );
+  const signal = refreshed.storySignals.signals[0];
+  assert.equal(signal.comparison.observed_count, inputs.storySignals.signals[0].comparison.observed_count + 1);
+  assert.equal(signal.comparison.rank, 4);
+  assert.equal(signal.value, 53_000_000);
 });
