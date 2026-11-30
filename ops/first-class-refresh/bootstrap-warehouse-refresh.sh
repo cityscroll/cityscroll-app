@@ -49,6 +49,10 @@ WORKTREE_DIR="$(cd "$WORKTREE_DIR" && pwd -P)"
 if [ -d "$BASE_REPO/node_modules" ] && [ ! -e "$WORKTREE_DIR/node_modules" ]; then
   ln -s "$BASE_REPO/node_modules" "$WORKTREE_DIR/node_modules"
 fi
+if [ -d "$BASE_REPO/worker/node_modules" ] && [ ! -e "$WORKTREE_DIR/worker/node_modules" ]; then
+  mkdir -p "$WORKTREE_DIR/worker"
+  ln -s "$BASE_REPO/worker/node_modules" "$WORKTREE_DIR/worker/node_modules"
+fi
 if [ -d "$BASE_REPO/warehouse/.venv" ] && [ ! -e "$WORKTREE_DIR/warehouse/.venv" ]; then
   mkdir -p "$WORKTREE_DIR/warehouse"
   ln -s "$BASE_REPO/warehouse/.venv" "$WORKTREE_DIR/warehouse/.venv"

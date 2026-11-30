@@ -256,4 +256,14 @@ describe("WH-01 proof ingest + query seam", () => {
       rmSync(dir, { recursive: true, force: true });
     }
   });
+
+  it("refresh bootstrap symlinks root, worker/node_modules, and warehouse/.venv into the ephemeral worktree", () => {
+    const bootstrap = readFileSync(
+      join(ROOT, "ops/first-class-refresh/bootstrap-warehouse-refresh.sh"),
+      "utf8",
+    );
+    assert.match(bootstrap, /ln -s "\$BASE_REPO\/node_modules" "\$WORKTREE_DIR\/node_modules"/);
+    assert.match(bootstrap, /ln -s "\$BASE_REPO\/worker\/node_modules" "\$WORKTREE_DIR\/worker\/node_modules"/);
+    assert.match(bootstrap, /ln -s "\$BASE_REPO\/warehouse\/\.venv" "\$WORKTREE_DIR\/warehouse\/\.venv"/);
+  });
 });
