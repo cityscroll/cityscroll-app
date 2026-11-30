@@ -15,11 +15,12 @@
  * paid-orchestration), or when a published capability contract's shape
  * changed between two revisions without its declared version changing.
  */
-import { execFileSync, spawnSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, posix, resolve, relative, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { capturePipedChildSync } from './lib/piped_child_capture.mjs';
 
 // Exact development dependency; resolve through the package, never a host path.
 let parser;
@@ -81,13 +82,26 @@ function git(root, args, options = {}) {
   return execFileSync('git', ['-C', root, ...args], { encoding: 'utf8', maxBuffer: 128 * 1024 * 1024, ...options });
 }
 
+// Stdout and stderr are drained while stdin is written. A child that fills
+// either pipe before it finishes reading cannot stall this process on a full
+// pipe buffer. `-u` keeps Python from hiding that write behind a block buffer.
+export function runPythonParser(script, input, { maxBufferBytes = 16 * 1024 * 1024, timeoutMs = 120_000 } = {}) {
+  return capturePipedChildSync({
+    command: 'python3',
+    args: ['-u', '-c', script],
+    input,
+    maxBufferBytes,
+    timeoutMs,
+  });
+}
+
 function parseData(kind, source) {
   // Both parsers consume data only. No workflow/config code is executed.
   const script = kind === 'toml'
     ? 'import sys,json,tomllib; assert sys.version_info >= (3,11); print(json.dumps(tomllib.loads(sys.stdin.read())))'
     : 'import sys,json,yaml; assert sys.version_info >= (3,11) and yaml.__version__ == "6.0.3"; print(json.dumps(yaml.safe_load(sys.stdin.read())))';
-  const result = spawnSync('python3', ['-c', script], { input: source, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
-  if (result.status !== 0) throw new Error('CONFIG_PARSE_FAILED');
+  const result = runPythonParser(script, source, { maxBufferBytes: 16 * 1024 * 1024 });
+  if (result.status !== 0 || result.error) throw new Error('CONFIG_PARSE_FAILED');
   return JSON.parse(result.stdout);
 }
 
@@ -938,7 +952,7 @@ function observePythonSources({ paths, texts, pythonPaths, parsed, add, edges, u
   if (Object.keys(batch).length) batches.push(batch);
   const factsByPath = {};
   for (const payload of batches) {
-    const result = spawnSync('python3', ['-c', PYTHON_AST_OBSERVER], { input: JSON.stringify(payload), encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+    const result = runPythonParser(PYTHON_AST_OBSERVER, JSON.stringify(payload), { maxBufferBytes: 64 * 1024 * 1024 });
     if (result.status !== 0 || result.error) throw new Error('PYTHON_OBSERVER_FAILED');
     Object.assign(factsByPath, JSON.parse(result.stdout));
   }
