@@ -19,6 +19,7 @@ import {
 import { procurementObservationIndex, procurementProcessEvents } from "./procurement_process_events.mjs";
 import { buildProcurementSourceLookupProjection } from "./procurement_source_lookup_receipt.mjs";
 import { placeFactsForProcurement } from "./procurement_payment_place_context.mjs";
+import { attachProcurementObjectDisplay } from "./procurement_title_normalizer.mjs";
 
 export const SHARED_PROCUREMENT_READ_MODEL_SCHEMA = "cityscroll.shared_procurement_read_model.v1";
 export const SHARED_PROCUREMENT_READ_MODEL_VERSION = 1;
@@ -137,16 +138,20 @@ export function buildSharedProcurementReadModel({
     const lookupReceipt = lookupByObject.get(object.procurement_id);
     if (hasLookupMaterializations && lookupReceipt) object.procurement_source_lookup_receipt = lookupReceipt;
     if (placeFactsMaterialization) {
-      const objectObservations = observations.filter((entry) => (
+      const placeObservations = observations.filter((entry) => (
         object.source_observation_refs || []
       ).includes(entry.source_observation_ref));
       const placeFacts = placeFactsForProcurement(
         object,
-        objectObservations,
+        placeObservations,
         placeFactsMaterialization,
       );
       if (placeFacts.length) object.place_facts = placeFacts;
     }
+    const objectObservations = (object.source_observation_refs || []).flatMap((ref) => (
+      (observationIndex.get(ref) || []).map((entry) => entry.observation)
+    ));
+    attachProcurementObjectDisplay(object, objectObservations);
   }
   return {
     schema: SHARED_PROCUREMENT_READ_MODEL_SCHEMA,

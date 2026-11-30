@@ -988,7 +988,13 @@ function bindClearSearchState(lens, root){
       $("#mode").value="open"; $("#agency").value=""; $("#kw").value=""; $("#sort").value="deadline";
       forceAmountSelect(null); closingWeek=false; methodSel="";
       $("#closingweek").classList.remove("on"); $("#closingweek").setAttribute("aria-pressed", "false");
-      $("#nltrans").innerHTML=""; search(); return;
+      $("#nltrans").innerHTML="";
+      const url=new URL(location.href);
+      for(const key of [...url.searchParams.keys()]){
+        if(key.startsWith("ap_") || key==="retroactive") url.searchParams.delete(key);
+      }
+      history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+      search(); return;
     }
     if(lens==="people"){
       $("#pmode").value="role"; $("#pmode").dispatchEvent(new Event("change")); $("#pkw").value="";

@@ -37,6 +37,10 @@ import {
   searchKeywordFamilyFromD1,
 } from "./lib/search_read_model.mjs";
 import { searchOcpFromD1, lookupOcpFromD1 } from "./lib/ocp_warehouse_lookup.mjs";
+import {
+  connectionBadgesFromRecord,
+  normalizeProcurementTitle,
+} from "../../site/procurement_title_normalizer.mjs";
 
 const MAX_QUERY_LENGTH = 240;
 const RESULT_LIMIT = 100;
@@ -299,9 +303,35 @@ function unknownLane(id, source, reason = "source_unavailable") {
   });
 }
 
+function contractDisplayFields(document) {
+  const browse = document?.provenance?.browse_record;
+  const contractLike = document?.domain === "contracts"
+    || document?.object_type === "procurement"
+    || Boolean(browse && (browse.short_title || browse.procurement_id));
+  if (!contractLike) return null;
+  const raw = typeof document?.title === "string" && document.title
+    ? document.title
+    : (typeof browse?.short_title === "string" ? browse.short_title : "");
+  if (!raw) return null;
+  const normalized = normalizeProcurementTitle(raw, {
+    pin: browse?.pin || null,
+    epin: browse?.epin || null,
+    contract_id: browse?.contract_id || null,
+    request_id: browse?.request_id || null,
+  });
+  const badges = connectionBadgesFromRecord(browse || {});
+  return {
+    raw_title: normalized.raw_title,
+    display_title: normalized.display_title,
+    identifiers: normalized.identifiers,
+    ...(badges ? { connection_badges: badges } : {}),
+  };
+}
+
 function publicCard(document, evidence) {
   return Object.freeze({
     ...document,
+    ...contractDisplayFields(document),
     match_fields: evidence ? Object.freeze([Object.freeze({
       field: evidence.field,
       matched_term: evidence.matched_normalized_term,

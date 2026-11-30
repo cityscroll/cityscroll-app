@@ -625,6 +625,7 @@
     "site/procurement_search_producer.mjs",
     "site/procurement_source_links.mjs",
     "site/procurement_source_lookup_receipt.mjs",
+    "site/procurement_title_normalizer.mjs",
     "site/product_updates_delivery.mjs",
     "site/product_updates_honesty.mjs",
     "site/product_updates_source.mjs",

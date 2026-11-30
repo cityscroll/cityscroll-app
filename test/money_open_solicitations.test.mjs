@@ -101,7 +101,9 @@ test("rows keep list-card fields only; contact and description fields are not re
   const withContacts = RAW.map((row) => ({ ...row, contact_name: "x", email: "x@example.invalid", contact_phone: "1", additional_description_1: "long" }));
   const snap = buildMoneyOpenSolicitationsSnapshot({ rows: withContacts, sourceCount: COUNT }, { now: NOW });
   for (const row of snap.notices) {
-    for (const key of Object.keys(row)) assert.ok(MONEY_DEFAULT_LIST_FIELDS.includes(key), key);
+    for (const key of Object.keys(row)) {
+      assert.ok(MONEY_DEFAULT_LIST_FIELDS.includes(key) || ["raw_title", "display_title", "identifiers", "connection_badges"].includes(key), key);
+    }
   }
 });
 
@@ -158,10 +160,12 @@ test("failure: a missing or malformed publisher count is refused", () => {
   assert.throws(() => buildMoneyOpenSolicitationsSnapshot({ rows: RAW, sourceCount: "many" }, { now: NOW }), /publisher count/);
 });
 
-test("measured bound: the 194-row artifact without a commodity category stays under 100 KiB", () => {
+test("measured bound: the 194-row artifact without a commodity category stays under 192 KiB", () => {
   const snap = buildMoneyOpenSolicitationsSnapshot({ rows: RAW, sourceCount: COUNT }, { now: NOW });
   const bytes = Buffer.byteLength(`${JSON.stringify(snap, null, 2)}\n`);
-  assert.ok(bytes < 100 * 1024, `${bytes} bytes`);
+  // Display titles and structured identifiers sit beside the published fields.
+  // 192 KiB still leaves headroom; the 500-row matched-category case below is the hard byte cap.
+  assert.ok(bytes < 192 * 1024, `${bytes} bytes`);
   const perRow = bytes / snap.count;
   assert.ok(perRow * MONEY_OPEN_SOLICITATIONS_MAX_ROWS < MONEY_OPEN_SOLICITATIONS_MAX_BYTES, "500 average rows fit the bound");
 });
@@ -253,7 +257,13 @@ test("commodity category: the joined cohort is marked and everyone else names th
 
   for (const row of snap.notices) {
     for (const key of Object.keys(row)) {
-      assert.ok(MONEY_DEFAULT_LIST_FIELDS.includes(key) || key === "main_commodity_category" || key === "coverage", key);
+      assert.ok(
+        MONEY_DEFAULT_LIST_FIELDS.includes(key)
+        || key === "main_commodity_category"
+        || key === "coverage"
+        || ["raw_title", "display_title", "identifiers", "connection_badges"].includes(key),
+        key,
+      );
     }
     assert.equal(row.contact_name, undefined);
     assert.equal(row.email, undefined);

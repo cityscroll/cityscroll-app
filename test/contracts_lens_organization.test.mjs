@@ -53,9 +53,14 @@ test("Contracts keeps secondary controls in one disclosure and promotes temporal
   const disclosureEnd = moneySection.indexOf('</details>', disclosureStart);
   const disclosure = moneySection.slice(disclosureStart, disclosureEnd);
   assert.ok(moneySection.indexOf('id="kw"') < disclosureStart);
+  const toolbar = moneySection.slice(moneySection.indexOf('class="lens-toolbar money-toolbar"'), disclosureStart);
   for (const id of ["agency", "minamt"]) {
-    assert.match(disclosure, new RegExp(`id="${id}"`));
+    assert.match(toolbar, new RegExp(`id="${id}"`));
+    assert.doesNotMatch(disclosure, new RegExp(`id="${id}"`));
   }
+  assert.match(disclosure, /id="money-location-rail"/);
+  assert.ok(moneySection.indexOf('id="contracts-market-context"') < moneySection.indexOf('id="list"'));
+  assert.ok(moneySection.indexOf('id="list"') < moneySection.indexOf('id="money-below-results"'));
   assert.match(moneySection, /id="money-mode-rail"[\s\S]*?data-scope-edge="money\.mode\.award"/);
   assert.match(moneySection, /id="money-location-rail"[\s\S]*?data-scope-edge="money\.location\.submission_address"/);
   assert.match(moneySection, /class="money-facet-rail" role="group" aria-labelledby="money-mode-label"[\s\S]*?id="money-mode-rail"[^>]*aria-labelledby="money-mode-label"/);

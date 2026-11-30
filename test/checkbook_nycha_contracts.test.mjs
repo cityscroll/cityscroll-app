@@ -109,7 +109,9 @@ test("frozen native row reaches shared search, agency, vendor, and detail artifa
   assert.equal(nativeRows[0].canonical_href, "/procurements/procurement%3Acontract%3ABA2335819");
   assert.deepEqual(nativeRows[0].source_observation_refs, ["checkbook_nycha_contracts:contract:BA2335819:Agreement"]);
 
-  const shard = JSON.parse(readFileSync("site/data/shared_procurement_read_model/shard-000.json", "utf8"));
+  const manifest = JSON.parse(readFileSync("site/data/shared_procurement_read_model.json", "utf8"));
+  const nychaShard = manifest.procurement_shard_by_id["procurement:contract:BA2335819"];
+  const shard = JSON.parse(readFileSync(`site/data/${nychaShard}`, "utf8"));
   const object = shard.rows.find((row) => row.procurement_id === "procurement:contract:BA2335819");
   assert.ok(object);
   assert.deepEqual(object.stages.map((stage) => stage.stage), ["contract"]);
