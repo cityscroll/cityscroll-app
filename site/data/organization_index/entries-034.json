@@ -1,4 +1,8 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":34,"first_ordinal":57189,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":34,"first_ordinal":57185,"entries":[
+{"s":"FULTON STAR","n":[["FULTON STAR LLC",1]],"x":{"dbe":{"r":1,"i":["FULTON STAR LLC"]}}},
+{"s":"FULTON STREET HOUSING DEVELOPMENT FUND","n":[["FULTON STREET HOUSING DEVELOPMENT FUND CORP",1]],"x":{"irs":{"r":1,"i":["133467474"],"z":["10001"]}}},
+{"s":"FULTON UNITED SOCCER CLUB","n":[["FULTON UNITED SOCCER CLUB INC",1]],"x":{"irs":{"r":1,"i":["205581348"],"z":["12078"]}}},
+{"s":"FULTON WRESTLING CLUB","n":[["FULTON WRESTLING CLUB INC",1]],"x":{"irs":{"r":1,"i":["611556753"],"z":["13069"]}}},
 {"s":"FULTON YOUTH HOCKEY ASSOCIATION","n":[["FULTON YOUTH HOCKEY ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["900214133"],"z":["13069"]}}},
 {"s":"FULTON YOUTH SOCCER LEAGUE","n":[["FULTON YOUTH SOCCER LEAGUE",1]],"x":{"irs":{"r":1,"i":["223047379"],"z":["13069"]}}},
 {"s":"FULTON-MONTGOMERY MASONIC CHARITIES","n":[["FULTON-MONTGOMERY MASONIC CHARITIES INC",1]],"x":{"irs":{"r":1,"i":["923063147"],"z":["12066"]}}},
@@ -1670,6 +1674,5 @@
 {"s":"GENRUS","n":[["Genrus Corp.",3],["Genrus Corporation",1]],"x":{"ocp":{"r":1,"a":259964,"l":"2010-04-06","i":["20100331024"]},"sbs":{"r":1,"i":["4064"],"z":["11412"],"p":["MBE"]},"dol":{"r":1,"i":["25-65PDY-CR"],"z":["11412"]},"sca":{"r":1,"i":["GENRUS CORPORATION"],"z":["11412"]}}},
 {"s":"GENSERVE","n":[["GENSERVE LLC",1],["GenServe, Inc.",1],["Genserve LLC",1]],"x":{"ocp":{"r":1,"a":1983550,"l":"2020-10-07","i":["20200930108"]},"cbr":{"r":1,"a":2599160,"l":"2026-10-30","i":["CT182620278803312"],"m":["Non-M/WBE"]},"dol":{"r":1,"i":["25-64UFT-CR"],"z":["11803"]}}},
 {"s":"GENSINGER FIRE PROTECTION","n":[["Gensinger Fire Protection LLC",1]],"x":{"dol":{"r":1,"i":["26-66IDY-CR"],"z":["11784"]}}},
-{"s":"GENSLER","d":[["Gensler",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-67GCO-CR"],"z":["10019"]}}},
-{"s":"GENSLER ARCHITECTURE DESIGN PLANNING","n":[["GENSLER ARCHITECTURE DESIGN & PLANNING PC",16],["GENSLER ARCHITECTURE  DESIGN & PLANNING PC",1],["Gensler Architecture, Design & Planning, PC",1]],"x":{"cbr":{"r":11,"a":9647392,"l":"2026-11-02","c":11,"i":["CTA181920277201801","CTA181920277201711","CTA181920277200976","CTA181920267206887","CT181920261414717"],"m":["Non-M/WBE"]},"cbv":{"r":5,"l":"2026-11-02","i":["CTA181920277201801","CTA181920277201711","CTA181920277200976","CT181920261414717","MMA181920266201036"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["GENSLER ARCHITECTURE  DESIGN & PLANNING PC"]},"sca":{"r":1,"i":["GENSLER ARCHITECTURE, DESIGN & PLANNING, PC"],"z":["10019"]}}}
+{"s":"GENSLER","d":[["Gensler",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-67GCO-CR"],"z":["10019"]}}}
 ]}

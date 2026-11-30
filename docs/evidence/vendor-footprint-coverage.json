@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "title": "Vendor footprint coverage and promotion receipt",
-  "generated_at": "2026-11-29T05:19:58.737Z",
+  "generated_at": "2026-11-30T19:36:45.674Z",
   "status": "qualified",
   "qualifier_required": true,
   "sections": [
@@ -20,13 +20,13 @@
     "not_scored"
   ],
   "summary": {
-    "known_awards": 53992,
-    "named_awards": 52559,
-    "linked_awards": 52559,
+    "known_awards": 54123,
+    "named_awards": 52690,
+    "linked_awards": 52690,
     "award_linkage_rate": 0.9735,
     "no_name_awards": 1429,
     "normalization_blocked_awards": 4,
-    "vendor_roots": 14554,
+    "vendor_roots": 14577,
     "multi_domain_vendor_roots": 2,
     "multi_domain_vendor_rate": 0.0001,
     "multi_kind_vendor_roots": 3683,
@@ -34,7 +34,7 @@
     "section_denominators": {
       "awards": {
         "status": "measured",
-        "rows": 53992,
+        "rows": 54123,
         "basis": "full OCP award census"
       },
       "contracts": {
@@ -79,11 +79,11 @@
   "census": {
     "strategy": "full_corpus_vendor_profile_aggregate",
     "survival": {
-      "observed": 53992,
-      "normalized": 52559,
+      "observed": 54123,
+      "normalized": 52690,
       "blocked": 1433,
-      "scored": 52559,
-      "published": 52559
+      "scored": 52690,
+      "published": 52690
     },
     "blockers": {
       "missing_vendor_name": 1429,
@@ -92,8 +92,8 @@
     },
     "no_name_floor": {
       "rows": 1429,
-      "rate": 0.0265,
-      "label": "2.65% of snapshot rows have no vendor name"
+      "rate": 0.0264,
+      "label": "2.64% of snapshot rows have no vendor name"
     }
   },
   "promotion": {
@@ -129,11 +129,11 @@
   "provenance": {
     "denominator": "site/data/ocp_awards_warehouse_lookup.json",
     "denominator_dataset_id": "qyyg-4tf5",
-    "denominator_materialized_at": "2026-11-04T04:22:02.123Z",
-    "denominator_row_count": 53992,
+    "denominator_materialized_at": "2026-11-30T19:18:04.878Z",
+    "denominator_row_count": 54123,
     "numerator": "full-corpus exact vendor profile aggregate (vendor_stem_v1)",
     "precision_receipt": "warehouse/receipts/proof/wh04_er_batch_latest.json",
     "procurement_spine": "site/data/procurement_spine_sources.json",
-    "procurement_spine_observed_on": "2026-11-29"
+    "procurement_spine_observed_on": "2026-11-30"
   }
 }

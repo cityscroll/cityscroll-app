@@ -1,10 +1,10 @@
 {
   "schema": "cityscroll.meeting_outcomes_snapshot.v1",
-  "generated_at": "2026-11-28T12:18:46.270Z",
+  "generated_at": "2026-11-30T10:17:09.117Z",
   "delivery_tier": "inline-at-build",
-  "record_count": 308,
+  "record_count": 303,
   "present_count": 14,
-  "absent_count": 294,
+  "absent_count": 289,
   "by_notice": {
     "20261112013": {
       "request_id": "20261112013",
@@ -8598,26 +8598,6 @@
     },
     "20260512014": {
       "request_id": "20260512014",
-      "snapshot_state": "absent"
-    },
-    "20260518003": {
-      "request_id": "20260518003",
-      "snapshot_state": "absent"
-    },
-    "20260518025": {
-      "request_id": "20260518025",
-      "snapshot_state": "absent"
-    },
-    "20260512011": {
-      "request_id": "20260512011",
-      "snapshot_state": "absent"
-    },
-    "20260422018": {
-      "request_id": "20260422018",
-      "snapshot_state": "absent"
-    },
-    "20260504022": {
-      "request_id": "20260504022",
       "snapshot_state": "absent"
     }
   }

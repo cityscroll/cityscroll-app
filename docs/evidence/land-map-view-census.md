@@ -42,8 +42,8 @@ Projects with no retained WH-06 BBL: 2026X0180, 2025M0399, 2024X0217, 2024M0148,
 
 | Artifact | Vintage / identity | SHA-256 |
 | --- | --- | --- |
-| `site/data/land_default_ulurp.json` | 2026-11-28T16:06:55.091Z | `ed8c72d9292b7ae3222e9873d9fc6e42c9d62e9a1684b959a13a369df3dbd788` |
-| `site/data/zap_bbl_warehouse_lookup.json` | 2026-11-04T21:51:58.033Z (WH-06, 2iga-a6mk) | `715333f7271ac80079f2d3a4d0ac58b64c30256c7d4f84562855920441197410` |
+| `site/data/land_default_ulurp.json` | 2026-11-30T19:10:04.674Z | `f4234fd2fc6eabaa6695967b6f777c11dada5d9ff6b6289b94ad8f17bc23c768` |
+| `site/data/zap_bbl_warehouse_lookup.json` | 2026-11-30T19:27:10.960Z (WH-06, 2iga-a6mk) | `75d372f2858524fab0aa6e7e73db92a993b484411b9d15f3e836800c3f4e2189` |
 | `site/data/bbl_mappluto_centroids_lookup.json` | 2026-10-09T18:54:04.150Z (mappluto_pluto_csv) | `d81945e19d2549be8ff619912c1c051238ee50ad6da4df677c93875dc35781c5` |
 
 Join version: `exact_project_id_wh06_bbl_mappluto_centroid_v1`. Rebuild with `node tools/build_land_mapability_census.mjs` or check the committed bytes with `node tools/build_land_mapability_census.mjs --check`.

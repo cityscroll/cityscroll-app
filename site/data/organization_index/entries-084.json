@@ -1,4 +1,10 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":84,"first_ordinal":141768,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":84,"first_ordinal":141764,"entries":[
+{"s":"THE ELMEZZI GRADUATE SCHOOL OF MOLECULAR MEDICINE","n":[["THE ELMEZZI GRADUATE SCHOOL OF MOLECULAR MEDICINE",1]],"x":{"irs":{"r":1,"i":["113284934"],"z":["11590"]}}},
+{"s":"THE ELMWOOD CEMETERY ASSOCIATION OF WEST SAND LAKE NEW YORK","n":[["THE ELMWOOD CEMETERY ASSOCIATION OF WEST SAND LAKE NEW YORK",1]],"x":{"irs":{"r":1,"i":["146036688"],"z":["12196"]}}},
+{"s":"THE ELROY AND TERRY KRUNHOLZ FOUNDATION","n":[["THE ELROY AND TERRY KRUNHOLZ FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["133641606"],"z":["10018"]}}},
+{"s":"THE ELSIE MAE FOUNDATION","n":[["THE ELSIE MAE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["334379136"],"z":["11791"]}}},
+{"s":"THE EMBASSY OF CHRIST","n":[["THE EMBASSY OF CHRIST INC",1]],"x":{"irs":{"r":1,"i":["271793596"],"z":["11210"]}}},
+{"s":"THE EMBASSY OF THE BLESSED KINGDOM OF GOD FOR ALL NATIONS","n":[["THE EMBASSY OF THE BLESSED KINGDOM OF GOD FOR ALL NATIONS",1]],"x":{"irs":{"r":1,"i":["680620063"],"z":["11235"]}}},
 {"s":"THE EMBER AND PHOENIX PROJECT","n":[["THE EMBER AND PHOENIX PROJECT INC",1]],"x":{"irs":{"r":1,"i":["423306169"],"z":["13440"]}}},
 {"s":"THE EMERGING ARTISTS FUND","n":[["THE EMERGING ARTISTS FUND INC",1]],"x":{"irs":{"r":1,"i":["423848052"],"z":["10954"]}}},
 {"s":"THE EMMA ALYSON KATE HANCE FAMILY FOUNDATION","n":[["THE EMMA ALYSON & KATE HANCE FAMILY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["270752188"],"z":["11001"]}}},
@@ -635,6 +641,7 @@
 {"s":"THE INLET AREA BUSINESS ASSOCIATION","n":[["THE INLET AREA BUSINESS ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["161614341"],"z":["13360"]}}},
 {"s":"THE INNER CIRCLE","n":[["THE INNER CIRCLE INC",1]],"x":{"irs":{"r":1,"i":["133360989"],"z":["10003"]}}},
 {"s":"THE INNER SEARCH NOT-FOR-PROFIT FOUNDATION","n":[["THE INNER SEARCH NOT-FOR-PROFIT FOUNDATION",1]],"x":{"irs":{"r":1,"i":["770609705"],"z":["11218"]}}},
+{"s":"THE INNOCENT JUSTICE FOUNDATION","n":[["The Innocent Justice Foundation",2]],"x":{"cbr":{"r":1,"a":70000,"l":"2026-11-27","i":["CT105620278802277"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-11-27","i":["CT105620278802277"],"m":["Non-M/WBE"]}}},
 {"s":"THE INNOVATIVE DAYCARE","n":[["The Innovative Daycare Corp",1]],"x":{"sbs":{"r":1,"i":["321597"],"z":["11520"],"p":["MBE","WBE"]}}},
 {"s":"THE INSPECTOR","n":[["THE INSPECTOR, LLC",1]],"x":{"dol":{"r":1,"i":["25-6HS8H-CR"],"z":["12917"]}}},
 {"s":"THE INSPIRED INTELLECT","n":[["The Inspired Intellect LLC",1]],"x":{"sbs":{"r":1,"i":["368550"],"z":["10702"],"p":["MBE","WBE"]}}},
@@ -1534,13 +1541,5 @@
 {"s":"THE NEXUS HIKE","n":[["THE NEXUS HIKE INC",1]],"x":{"irs":{"r":1,"i":["425294913"],"z":["12801"]}}},
 {"s":"THE NEYDO FOUNDATION","n":[["THE NEYDO FOUNDATION",1]],"x":{"irs":{"r":1,"i":["133989897"],"z":["10549"]}}},
 {"s":"THE NIAGARA ARTS CULTURAL CENTER","n":[["THE NIAGARA ARTS & CULTURAL CENTER INC",1]],"x":{"irs":{"r":1,"i":["141828590"],"z":["14301"]}}},
-{"s":"THE NIAGARA COUNTY MUSIC EDUCATORS ASSOCIATION","n":[["THE NIAGARA COUNTY MUSIC EDUCATORS ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["800547818"],"z":["14094"]}}},
-{"s":"THE NICHOLAS CHARITABLE TRUST","n":[["THE NICHOLAS CHARITABLE TRUST",1]],"x":{"irs":{"r":1,"i":["146197843"],"z":["13815"]}}},
-{"s":"THE NICHOLS TEAM","n":[["THE NICHOLS TEAM, INC.",1]],"x":{"dol":{"r":1,"i":["25-64UAP-CR"],"z":["14623"]}}},
-{"s":"THE NICOLAI MALKO FOUNDATION","n":[["THE NICOLAI MALKO FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["133435183"],"z":["10024"]}}},
-{"s":"THE NIELSEN COMPANY (US)","n":[["The Nielsen Company (US) LLC",1]],"x":{"ocp":{"r":1,"a":120000,"l":"2011-03-25","i":["20110321046"]}}},
-{"s":"THE NIGHT SHIFT","d":[["The Night Shift",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-67GNU-CR"],"z":["13760"]}}},
-{"s":"THE NINETEEN FUND","n":[["THE NINETEEN FUND",1]],"x":{"irs":{"r":1,"i":["422201293"],"z":["13027"]}}},
-{"s":"THE NOBLE NINTH","n":[["THE NOBLE NINTH INC",1]],"x":{"irs":{"r":1,"i":["133953359"],"z":["11357"]}}},
-{"s":"THE NOBOA HAUS","n":[["The Noboa Haus LLC",1]],"x":{"sbs":{"r":1,"i":["368625"],"z":["10012"],"p":["MBE","WBE"]}}}
+{"s":"THE NIAGARA COUNTY MUSIC EDUCATORS ASSOCIATION","n":[["THE NIAGARA COUNTY MUSIC EDUCATORS ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["800547818"],"z":["14094"]}}}
 ]}

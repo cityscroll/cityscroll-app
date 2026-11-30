@@ -1,4 +1,9 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":30,"first_ordinal":50317,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":30,"first_ordinal":50312,"entries":[
+{"s":"F H MARTIN CHARITY INTERNATIONAL","n":[["F & H MARTIN CHARITY INTERNATIONAL INC",1]],"x":{"irs":{"r":1,"i":["331076722"],"z":["10466"]}}},
+{"s":"F I ELECTRICAL","n":[["F.I. Electrical Corp.",1]],"x":{"sbs":{"r":1,"i":["12388"],"z":["11213"],"p":["MBE"]}}},
+{"s":"F I T STUDENT HOUSING","n":[["F I T STUDENT HOUSING CORPORATION",1]],"x":{"irs":{"r":1,"i":["133263493"],"z":["10001"]}}},
+{"s":"F J SCIAME CONSTRUCTION","n":[["F.J. Sciame Construction Company, Inc.",1]],"x":{"ocp":{"r":1,"a":3909420,"l":"2010-04-16","i":["20100409022"]}}},
+{"s":"F JOHSON TUA FBO CHURCH DIOCESE 43V111019","n":[["F JOHSON TUA FBO CHURCH & DIOCESE 43V111019",1]],"x":{"irs":{"r":1,"i":["036004952"],"z":["14240"]}}},
 {"s":"F L ENTERPRISES","n":[["F & L ENTERPRISES LLC",2],["F & L ENTERPRISES  LLC",1]],"x":{"cbr":{"r":1,"a":356890.68,"l":"2026-01-26","i":["CT110220261408749"],"m":["Individuals and Others"]},"cbv":{"r":1,"l":"2026-01-26","i":["CT110220261408749"],"m":["Individuals and Others"]},"dbe":{"r":1,"i":["F & L ENTERPRISES  LLC"]}}},
 {"s":"F M GENERATOR","n":[["F.M. GENERATOR, INC.",1]],"x":{"dol":{"r":1,"i":["26-64Y4I-CR"],"z":["02021"]}}},
 {"s":"F O C U S FOR OUR CHILDREN AND US","n":[["F O C U S FOR OUR CHILDREN AND US INC",1]],"x":{"irs":{"r":1,"i":["112396461"],"z":["11501"]}}},
@@ -1060,7 +1065,7 @@
 {"s":"FAYOHNE ADVISORS","n":[["FAYOHNE ADVISORS LLC",1]],"x":{"dbe":{"r":1,"i":["FAYOHNE ADVISORS LLC"]}}},
 {"s":"FAYTTEVILLE-MANLIUS YOUTH LACROSSE ASSOCIATIONINC","n":[["FAYTTEVILLE-MANLIUS YOUTH LACROSSE ASSOCIATIONINC",1]],"x":{"irs":{"r":1,"i":["202639017"],"z":["13066"]}}},
 {"s":"FAZAL RAJA","n":[["FAZAL RAJA",1]],"x":{"dol":{"r":1,"i":["25-6HAGV-CR"],"z":["11223"]}}},
-{"s":"FAZAQ","n":[["FAZAQ INC",28],["FAZAQ INCORPORATED",1],["Fazaq Inc.",1],["Fazaq Incorporated",1]],"d":[["Fazaq Inc",1]],"x":{"ocp":{"r":8,"a":1794990,"l":"2025-06-06","c":8,"i":["20250602044","20241204033","20241029021","20240615114","20240606122"]},"cbr":{"r":8,"a":980125,"l":"2026-10-28","c":8,"i":["CT106920278803479","CT181620278801574","CT181620261413683","CT185020260001202","CT106920258808068"],"m":["Black American"]},"ppt":{"r":8,"a":2469990,"l":"2025-05-28","c":8,"i":["CT1-069-20258808068","CT1-841-20258804567","CT1-856-20258803341","CT1-841-20248809373","CT1-841-20248808858"]},"cbv":{"r":3,"l":"2026-10-28","i":["CT106920278803479","CT181620278801574","CT181620261413683"],"m":["Black American"]},"dbe":{"r":1,"i":["FAZAQ INC"]},"sbs":{"r":1,"i":["12428"],"z":["11234"],"p":["MBE","WBE"]},"dol":{"r":2,"v":["dba","name"],"i":["25-646LO-CR"],"z":["11234"]},"sca":{"r":1,"i":["FAZAQ INCORPORATED"],"z":["11234"]}}},
+{"s":"FAZAQ","n":[["FAZAQ INC",20],["Fazaq Inc",9],["FAZAQ INCORPORATED",1],["Fazaq Inc.",1],["Fazaq Incorporated",1]],"d":[["Fazaq Inc",1]],"x":{"ocp":{"r":9,"a":1894990,"l":"2026-11-10","c":9,"i":["20261104012","20250602044","20241204033","20241029021","20240615114"]},"cbr":{"r":8,"a":980125,"l":"2026-10-28","c":8,"i":["CT106920278803479","CT181620278801574","CT181620261413683","CT185020260001202","CT106920258808068"],"m":["Black American"]},"ppt":{"r":8,"a":2469990,"l":"2025-05-28","c":8,"i":["CT1-069-20258808068","CT1-841-20258804567","CT1-856-20258803341","CT1-841-20248809373","CT1-841-20248808858"]},"cbv":{"r":3,"l":"2026-10-28","i":["CT106920278803479","CT181620278801574","CT181620261413683"],"m":["Black American"]},"dbe":{"r":1,"i":["FAZAQ INC"]},"sbs":{"r":1,"i":["12428"],"z":["11234"],"p":["MBE","WBE"]},"dol":{"r":2,"v":["dba","name"],"i":["25-646LO-CR"],"z":["11234"]},"sca":{"r":1,"i":["FAZAQ INCORPORATED"],"z":["11234"]}}},
 {"s":"FAZE ELECTRICAL CONTRACTING","n":[["FAZE Electrical Contracting, Inc.",3]],"x":{"ocp":{"r":3,"a":525427.1,"l":"2009-02-27","i":["20090220017","20080813017","20080813021"]}}},
 {"s":"FAZIO CONSULTING","n":[["FAZIO CONSULTING LLC",2]],"x":{"cbr":{"r":1,"a":25000,"l":"2026-03-10","i":["CT104020263111878"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-03-10","i":["CT104020263111878"],"m":["Non-M/WBE"]}}},
 {"s":"FAZIO FIORINO FAMILY FOUNDATION","n":[["FAZIO FIORINO FAMILY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["824814545"],"z":["11363"]}}},
@@ -1684,10 +1689,5 @@
 {"s":"FILIPPIDIS FOUNDATIOM","n":[["FILIPPIDIS FOUNDATIOM INC",1]],"x":{"irs":{"r":1,"i":["994725393"],"z":["11747"]}}},
 {"s":"FILLING THE GAP","n":[["FILLING THE GAP INC",1]],"x":{"irs":{"r":1,"i":["223360489"],"z":["14701"]}}},
 {"s":"FILLMORE CARES","n":[["FILLMORE CARES INC",1]],"x":{"irs":{"r":1,"i":["464835822"],"z":["11234"]}}},
-{"s":"FILLMORE CHAPEL METHODIST CHURCH","n":[["FILLMORE CHAPEL METHODIST CHURCH",1]],"x":{"irs":{"r":1,"i":["161559494"],"z":["14131"]}}},
-{"s":"FILLMORE FORWARD","n":[["FILLMORE FORWARD",1]],"x":{"irs":{"r":1,"i":["811321280"],"z":["14212"]}}},
-{"s":"FILLMORE POWERHOUSE YOUTH CENTER","n":[["FILLMORE POWERHOUSE YOUTH CENTER INC",1]],"x":{"irs":{"r":1,"i":["472264715"],"z":["14735"]}}},
-{"s":"FILLMORE WESLEYAN CHURCH","n":[["FILLMORE WESLEYAN CHURCH",1]],"x":{"irs":{"r":1,"i":["222512763"],"z":["14735"]}}},
-{"s":"FILLMORE YOUTH SOCCER","n":[["FILLMORE YOUTH SOCCER",1]],"x":{"irs":{"r":1,"i":["831554168"],"z":["14717"]}}},
-{"s":"FILM AND ENTERTAINMENT SOCCER TOURNAMENT","n":[["FILM AND ENTERTAINMENT SOCCER TOURNAMENT INC",1]],"x":{"irs":{"r":1,"i":["473241222"],"z":["10024"]}}}
+{"s":"FILLMORE CHAPEL METHODIST CHURCH","n":[["FILLMORE CHAPEL METHODIST CHURCH",1]],"x":{"irs":{"r":1,"i":["161559494"],"z":["14131"]}}}
 ]}

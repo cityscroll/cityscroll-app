@@ -1,4 +1,8 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":86,"first_ordinal":144995,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":86,"first_ordinal":144994,"entries":[
+{"s":"THOMAS J MORRIS III","n":[["Thomas J Morris III",6],["THOMAS J MORRIS III",5]],"x":{"ocp":{"r":6,"a":351190.48,"l":"2026-08-26","c":6,"i":["20260819031","20250206011","20241120013","20240312105","20230616113"]},"ppt":{"r":5,"a":236253.88,"l":"2025-02-05","i":["CT1-057-20258805480","CT1-072-20258802583","CT1-056-20248805673","CT1-072-20238807750","CT1-072-20238807751"]}}},
+{"s":"THOMAS J MORRIS JR D/B/A EAGLE POINT GUN SHOP","n":[["THOMAS J. MORRIS JR D/B/A EAGLE POINT GUN SHOP",1]],"x":{"ocp":{"r":1,"a":104490,"l":"2009-12-07","i":["20091127013"]}}},
+{"s":"THOMAS J MORRIS JR DBA","n":[["THOMAS J MORRIS JR DBA",1]],"x":{"ocp":{"r":1,"a":1276505.5,"l":"2006-03-24","i":["20060317016"]}}},
+{"s":"THOMAS J MORRIS JR DBA EAGLE POINT GUN","n":[["Thomas J Morris Jr DBA Eagle Point Gun",1]],"x":{"ocp":{"r":1,"a":3750000,"l":"2019-09-12","i":["20190905003"]}}},
 {"s":"THOMAS J MORRIS JR DBA EAGLE POINT GUN SHOP","n":[["Thomas J Morris Jr DBA Eagle Point Gun Shop",1],["Thomas J. Morris JR. dba Eagle Point Gun Shop.",1],["Thomas J. Morris Jr. DBA Eagle Point Gun Shop",1]],"x":{"ocp":{"r":3,"a":2266171.7,"l":"2015-12-11","i":["20151204006","20090709005","20040916012"]}}},
 {"s":"THOMAS J MORRIS JR DBA EAGLE POINT GUN STREET","n":[["Thomas J Morris Jr dba Eagle Point Gun Street",1]],"x":{"ocp":{"r":1,"a":1494307,"l":"2012-03-12","i":["20120305019"]}}},
 {"s":"THOMAS J SCHIAFFOJR","n":[["Thomas J SchiaffoJr",1]],"x":{"dol":{"r":1,"i":["25-651AG-CR"],"z":["07024"]}}},
@@ -648,7 +652,7 @@
 {"s":"TINY TIM RESCUE FUND","n":[["TINY TIM RESCUE FUND INC",1]],"x":{"irs":{"r":1,"i":["611656279"],"z":["10022"]}}},
 {"s":"TINY TOTS LEARNING CENTER","n":[["TINY TOTS LEARNING CENTER",1]],"x":{"irs":{"r":1,"i":["112576935"],"z":["11782"]}}},
 {"s":"TINY TREASURES DAYCARE","d":[["Tiny Treasures Daycare",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["333110"],"z":["10304"],"p":["WBE"]}}},
-{"s":"TINY TUNES DAYCARE EVERGREEN","n":[["TINY TUNES DAYCARE EVERGREEN INC",1]],"x":{"dbe":{"r":1,"i":["TINY TUNES DAYCARE EVERGREEN INC"]}}},
+{"s":"TINY TUNES DAYCARE EVERGREEN","n":[["TINY TUNES DAYCARE EVERGREEN INC",3]],"x":{"cbr":{"r":1,"a":1814836,"l":"2026-11-27","i":["CT104020279762526"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-11-27","i":["CT104020279762526"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["TINY TUNES DAYCARE EVERGREEN INC"]}}},
 {"s":"TINY TYKES CHILD CARE CENTER","n":[["TINY TYKES CHILD CARE CENTER LTD",1]],"x":{"irs":{"r":1,"i":["113604897"],"z":["11563"]}}},
 {"s":"TINYHEARTS CHILDCARE CENTER","n":[["TINYHEARTS CHILDCARE CENTER INC",1]],"x":{"irs":{"r":1,"i":["844948127"],"z":["11576"]}}},
 {"s":"TINYIVY","n":[["TINYIVY INC",3]],"x":{"cbr":{"r":2,"a":50000,"l":"2024-11-13","i":["CT104020253041635","CT104020253020591"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["TINYIVY INC"]}}},
@@ -873,7 +877,7 @@
 {"s":"TNS DEVELOPMENT GROUP","n":[["TNS DEVELOPMENT GROUP LTD",1]],"x":{"dbe":{"r":1,"i":["TNS DEVELOPMENT GROUP LTD"]}}},
 {"s":"TNS SPECIALTY PRODUCTS","n":[["TNS Specialty Products, LLC",1]],"x":{"sbs":{"r":1,"i":["16761"],"z":["07010"],"p":["MBE"]}}},
 {"s":"TNT INDUSTRIES","n":[["TNT Industries, Inc.",1]],"x":{"sbs":{"r":1,"i":["3901"],"z":["11434"],"p":["MBE","WBE"]}}},
-{"s":"TNT STAFFING","n":[["TNT STAFFING LLC",26],["TNT Staffing LLC",15],["TNT Staffing, LLC",1]],"x":{"ocp":{"r":15,"a":2765520,"l":"2026-09-25","c":15,"i":["20260918025","20260519025","20260226014","20250822011","20250822013"]},"cbr":{"r":9,"a":1717326,"l":"2026-11-18","c":9,"i":["CT106820278803419","CT106820278801422","CT106820268806950","CT106820268804906","CT106820268801118"],"m":["Black American"]},"ppt":{"r":13,"a":2503875,"l":"2026-05-18","c":13,"i":["CT1-068-20268806950","CT1-068-20268804906","CT1-068-20268801118","CT1-068-20268801482","CT1-068-20258805828"]},"cbv":{"r":3,"l":"2026-09-18","i":["CT106820278801422","CT106820268806950","CT106820268804906"],"m":["Black American"]},"dbe":{"r":1,"i":["TNT STAFFING LLC"]},"sbs":{"r":1,"i":["16762"],"z":["07630"],"p":["MBE","WBE"]}}},
+{"s":"TNT STAFFING","n":[["TNT STAFFING LLC",26],["TNT Staffing LLC",16],["TNT Staffing, LLC",1]],"x":{"ocp":{"r":16,"a":2868770,"l":"2026-11-25","c":16,"i":["20261119018","20260918025","20260519025","20260226014","20250822011"]},"cbr":{"r":9,"a":1717326,"l":"2026-11-18","c":9,"i":["CT106820278803419","CT106820278801422","CT106820268806950","CT106820268804906","CT106820268801118"],"m":["Black American"]},"ppt":{"r":13,"a":2503875,"l":"2026-05-18","c":13,"i":["CT1-068-20268806950","CT1-068-20268804906","CT1-068-20268801118","CT1-068-20268801482","CT1-068-20258805828"]},"cbv":{"r":3,"l":"2026-09-18","i":["CT106820278801422","CT106820268806950","CT106820268804906"],"m":["Black American"]},"dbe":{"r":1,"i":["TNT STAFFING LLC"]},"sbs":{"r":1,"i":["16762"],"z":["07630"],"p":["MBE","WBE"]}}},
 {"s":"TNT TWIRLERS","n":[["TNT TWIRLERS CORP",1]],"x":{"irs":{"r":1,"i":["331246892"],"z":["11776"]}}},
 {"s":"TNTP","n":[["TNTP INC",2]],"x":{"cbr":{"r":1,"a":25000,"l":"2025-04-18","i":["CT104020253159170"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["133850158"],"z":["10018"]}}},
 {"s":"TO BE HEARD FOUNDATION","n":[["TO BE HEARD FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["133648963"],"z":["10009"]}}},
@@ -1760,13 +1764,5 @@
 {"s":"TOWNWIDE FUND OF HUNTINGTON","n":[["TOWNWIDE FUND OF HUNTINGTON INC",1]],"x":{"irs":{"r":1,"i":["111975035"],"z":["11743"]}}},
 {"s":"TOWPATH COMMUNITY FOUNDATION","n":[["TOWPATH COMMUNITY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["474668259"],"z":["14534"]}}},
 {"s":"TOWPATH HOUSING","n":[["TOWPATH HOUSING CORP",1]],"x":{"irs":{"r":1,"i":["161013340"],"z":["13088"]}}},
-{"s":"TOWPATH LODGE ASSOCIATES","n":[["TOWPATH LODGE ASSOCIATES INC",1]],"x":{"irs":{"r":1,"i":["810588766"],"z":["14420"]}}},
-{"s":"TOWPATH QUILT GUILD","n":[["TOWPATH QUILT GUILD",1]],"x":{"irs":{"r":1,"i":["161389770"],"z":["13066"]}}},
-{"s":"TOWPATH VOLUNTEERS FIFE AND DRUM CORPS","n":[["TOWPATH VOLUNTEERS FIFE AND DRUM CORPS INC",1]],"x":{"irs":{"r":1,"i":["161493042"],"z":["14502"]}}},
-{"s":"TOY LIBRARY OF THE NORTH SHORE","n":[["TOY LIBRARY OF THE NORTH SHORE INC",1]],"x":{"irs":{"r":1,"i":["873847807"],"z":["13044"]}}},
-{"s":"TOY SHUN DISTRICT NORMAL SCHOOL ALUMNUS ASSOC","n":[["TOY SHUN DISTRICT NORMAL SCHOOL ALUMNUS ASSOC INC",1]],"x":{"irs":{"r":1,"i":["332891987"],"z":["11220"]}}},
-{"s":"TOY SUN DAI WAN BENEVOLENT ASSOCIATION","n":[["TOY SUN DAI WAN BENEVOLENT ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["133492118"],"z":["10013"]}}},
-{"s":"TOYBOX USA FOUNDATION","n":[["TOYBOX USA FOUNDATION",1]],"x":{"irs":{"r":1,"i":["814403320"],"z":["10019"]}}},
-{"s":"TOYS FOR FREEPORT TOTS","n":[["TOYS FOR FREEPORT TOTS INC",1]],"x":{"irs":{"r":1,"i":["271095844"],"z":["11520"]}}},
-{"s":"TOYS FOR TOTS","n":[["TOYS FOR TOTS INC",1]],"x":{"irs":{"r":1,"i":["510188494"],"z":["13901"]}}}
+{"s":"TOWPATH LODGE ASSOCIATES","n":[["TOWPATH LODGE ASSOCIATES INC",1]],"x":{"irs":{"r":1,"i":["810588766"],"z":["14420"]}}}
 ]}

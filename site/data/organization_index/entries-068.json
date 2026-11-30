@@ -1,4 +1,6 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":68,"first_ordinal":114863,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":68,"first_ordinal":114863,"entries":[
+{"s":"POLARIS ELECTRICAL CONSTRUCTION","n":[["POLARIS ELECTRICAL CONSTRUCTION, INC.",4],["POLARIS ELECTRICAL CONSTRUCTION INC.",2],["Polaris Electrical Construction Inc.",2],["Polaris Electrical Construction Corp.",1]],"x":{"ocp":{"r":6,"a":49887805.1,"l":"2026-04-14","c":6,"i":["20260408010","20260316013","20200728113","20200728114","20070209011"]},"ppt":{"r":2,"a":18190352.5,"l":"2026-04-07","i":["CT1-057-20268805687","CT1-057-20268804353"]},"dol":{"r":1,"i":["26-64YRN-CR"],"z":["11570"]}}},
+{"s":"POLARIS NORTH","n":[["POLARIS NORTH",1]],"x":{"irs":{"r":1,"i":["133646286"],"z":["10019"]}}},
 {"s":"POLARIS PRODUCTIONS","n":[["POLARIS PRODUCTIONS",1]],"x":{"irs":{"r":1,"i":["274229192"],"z":["10011"]}}},
 {"s":"POLARIS SALES","n":[["POLARIS SALES INC.",1]],"x":{"ocp":{"r":1,"a":188469.9,"l":"2013-08-13","i":["20130806001"]}}},
 {"s":"POLARPAK MEATS","n":[["POLARPAK MEATS LLC",3],["Polarpak Meats, LLC",1],["Polarpak Meats, LLC.",1]],"x":{"ocp":{"r":5,"a":404576.8,"l":"2014-07-07","i":["20140627011","20130624010","20130624015","20130227012","20130227014"]}}},
@@ -392,7 +394,7 @@
 {"s":"PORTLAND REHABILITATION MANAGEMENT","n":[["PORTLAND REHABILITATION MANAGEMENT INC",1]],"x":{"irs":{"r":1,"i":["811099808"],"z":["14033"]}}},
 {"s":"PORTLAND SPREADWORKS","n":[["Portland Spreadworks, LLC",1]],"x":{"sbs":{"r":1,"i":["15249"],"z":["11211"],"p":["WBE"]}}},
 {"s":"PORTLAND VOLUNTEER FIRE DEPARTMENT","n":[["PORTLAND VOLUNTEER FIRE DEPARTMENT INC",1]],"x":{"irs":{"r":1,"i":["043609217"],"z":["14769"]}}},
-{"s":"PORTLAND WILLIAMS","n":[["PORTLAND WILLIAMS LLC",123],["Portland Williams LLC",64],["PORTLAND WILLIAMS, LLC",1],["Portland Williams, LLC",1]],"x":{"ocp":{"r":65,"a":11278680.18,"l":"2026-10-26","c":65,"i":["20261019030","20260728023","20260522028","20260511032","20260506015"]},"cbr":{"r":45,"a":7080368.71,"l":"2026-11-12","c":45,"i":["CT185820278803795","CT182620278803700","CT182620278803696","CT182620278803450","CT182620278801934"],"m":["Black American"]},"ppt":{"r":62,"a":10993357.35,"l":"2026-07-28","c":62,"i":["CT1-826-20278801934","CT1-826-20268807863","CT1-858-20268807425","CT1-856-20268807174","CT1-826-20268806486"]},"cbv":{"r":15,"l":"2026-11-12","c":15,"i":["CT185820278803795","CT182620278803700","CT182620278803696","CT182620278803450","CT182620278801934"],"m":["Black American"]},"dbe":{"r":1,"i":["PORTLAND WILLIAMS LLC"]},"sbs":{"r":1,"i":["15250"],"z":["10523"],"p":["MBE"]}}},
+{"s":"PORTLAND WILLIAMS","n":[["PORTLAND WILLIAMS LLC",123],["Portland Williams LLC",66],["PORTLAND WILLIAMS, LLC",1],["Portland Williams, LLC",1]],"x":{"ocp":{"r":67,"a":11634975.18,"l":"2026-11-13","c":67,"i":["20261105017","20261105011","20261019030","20260728023","20260522028"]},"cbr":{"r":45,"a":7080368.71,"l":"2026-11-12","c":45,"i":["CT185820278803795","CT182620278803700","CT182620278803696","CT182620278803450","CT182620278801934"],"m":["Black American"]},"ppt":{"r":62,"a":10993357.35,"l":"2026-07-28","c":62,"i":["CT1-826-20278801934","CT1-826-20268807863","CT1-858-20268807425","CT1-856-20268807174","CT1-826-20268806486"]},"cbv":{"r":15,"l":"2026-11-12","c":15,"i":["CT185820278803795","CT182620278803700","CT182620278803696","CT182620278803450","CT182620278801934"],"m":["Black American"]},"dbe":{"r":1,"i":["PORTLAND WILLIAMS LLC"]},"sbs":{"r":1,"i":["15250"],"z":["10523"],"p":["MBE"]}}},
 {"s":"PORTLAND WILLIAMS LLC DBA PORTLAND WILLIAMS","n":[["Portland Williams LLC dba Portland Williams",1]],"x":{"ocp":{"r":1,"a":67992,"l":"2018-08-27","i":["20180820022"]}}},
 {"s":"PORTLEDGE SCHOOL","n":[["PORTLEDGE SCHOOL",1]],"x":{"irs":{"r":1,"i":["116044973"],"z":["11560"]}}},
 {"s":"PORTNOY SCHNECK","n":[["PORTNOY SCHNECK LLC",2]],"x":{"cbr":{"r":1,"a":3000000,"l":"2026-06-29","i":["CT102520268807617"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-06-29","i":["CT102520268807617"],"m":["Non-M/WBE"]}}},
@@ -1619,9 +1621,5 @@
 {"s":"PROBE CONSULTING","n":[["Probe Consulting",1]],"x":{"ocp":{"r":1,"a":0,"l":"2007-05-24","i":["20070523006"]}}},
 {"s":"PROBE INTERNATIONAL FOUNDATION","n":[["PROBE INTERNATIONAL FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["222672894"],"z":["14202"]}}},
 {"s":"PROBLEM GAMING FOUNDATION","n":[["PROBLEM GAMING FOUNDATION",1]],"x":{"irs":{"r":1,"i":["932357169"],"z":["10576"]}}},
-{"s":"PROBLEMSOLVERS LAB","n":[["PROBLEMSOLVERS LAB INC",1]],"x":{"irs":{"r":1,"i":["934000026"],"z":["10128"]}}},
-{"s":"PROBUILD CONSULTING GROUP","n":[["ProBuild Consulting Group LLC",1]],"x":{"sbs":{"r":1,"i":["332568"],"z":["11234"],"p":["WBE"]}}},
-{"s":"PROBUILDERO","n":[["Probuildero Corp",2],["PROBUILDERO CORP",1]],"x":{"dbe":{"r":1,"i":["PROBUILDERO CORP"]},"dol":{"r":1,"i":["24-64YR1-CR"],"z":["11214"]},"sca":{"r":1,"i":["PROBUILDERO CORP"],"z":["11214"]}}},
-{"s":"PROCARE","n":[["Procare USA, LLC",1]],"x":{"sbs":{"r":1,"i":["15332"],"z":["10022"],"p":["MBE"]}}},
-{"s":"PROCESS STUDIO THEATRE","n":[["PROCESS STUDIO THEATRE INC",1]],"x":{"irs":{"r":1,"i":["132903468"],"z":["10036"]}}}
+{"s":"PROBLEMSOLVERS LAB","n":[["PROBLEMSOLVERS LAB INC",1]],"x":{"irs":{"r":1,"i":["934000026"],"z":["10128"]}}}
 ]}

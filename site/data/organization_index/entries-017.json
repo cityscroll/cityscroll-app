@@ -1,4 +1,10 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":17,"first_ordinal":28363,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":17,"first_ordinal":28358,"entries":[
+{"s":"CHEM RX PHARMACY SERVICES","n":[["CHEM RX PHARMACY SERVICES LLC",1]],"x":{"dbe":{"r":1,"i":["CHEM RX PHARMACY SERVICES LLC"]}}},
+{"s":"CHEM-AQUA","n":[["Chem-Aqua, Inc",1]],"x":{"dol":{"r":1,"i":["25-67OBJ-CR"],"z":["07840"]}}},
+{"s":"CHEMBIO DIAGNOSTIC SYSTEMS","n":[["CHEMBIO DIAGNOSTIC SYSTEMS INC",1]],"x":{"cbr":{"r":1,"a":8862.73,"l":"2025-04-10","i":["CT181620251414777"],"m":["Non-M/WBE"]}}},
+{"s":"CHEMENERGY","n":[["Chemenergy, LLC",1]],"d":[["Chemenergy",1]],"x":{"dol":{"r":2,"v":["dba","name"],"i":["26-69S1L-CR"],"z":["12205"]}}},
+{"s":"CHEMICAL CONTAINERS","n":[["Chemical Containers, Inc.",1]],"x":{"dol":{"r":1,"i":["26-66RU5-CR"],"z":["33859"]}}},
+{"s":"CHEMICAL ENGINE AND HOST NO 2","n":[["CHEMICAL ENGINE AND HOST NO 2 INC",1]],"x":{"irs":{"r":1,"i":["460473636"],"z":["11582"]}}},
 {"s":"CHEMIN NEUF COMMUNITY","n":[["CHEMIN NEUF COMMUNITY CORPORATION",1]],"x":{"irs":{"r":1,"i":["881219374"],"z":["10025"]}}},
 {"s":"CHEMISTRY CREATIVE","n":[["Chemistry Creative Inc.",1]],"x":{"sbs":{"r":1,"i":["102454"],"z":["11206"],"p":["MBE"]}}},
 {"s":"CHEMISTRY SHORTS","n":[["CHEMISTRY SHORTS INC",1]],"x":{"irs":{"r":1,"i":["991803212"],"z":["14604"]}}},
@@ -1733,10 +1739,5 @@
 {"s":"CHURCH OF GOD IN THE LORD JESUS CHRIST","n":[["CHURCH OF GOD IN THE LORD JESUS CHRIST INC",1]],"x":{"irs":{"r":1,"i":["113141169"],"z":["11203"]}}},
 {"s":"CHURCH OF GOD IN UNITY OF ROCHESTER NEW YORK","n":[["CHURCH OF GOD IN UNITY OF ROCHESTER NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["161458090"],"z":["14611"]}}},
 {"s":"CHURCH OF GOD INTERNATIONAL MEMBERS IN NEW YORK","n":[["CHURCH OF GOD INTERNATIONAL MEMBERS IN NEW YORK",1]],"x":{"irs":{"r":1,"i":["474092906"],"z":["11357"]}}},
-{"s":"CHURCH OF GOD JESUS IS COMING SOON","n":[["CHURCH OF GOD JESUS IS COMING SOON",1]],"x":{"irs":{"r":1,"i":["112674542"],"z":["11203"]}}},
-{"s":"CHURCH OF GOD LAST DAYS MINISTRIES","n":[["CHURCH OF GOD LAST DAYS MINISTRIES",1]],"x":{"irs":{"r":1,"i":["813631130"],"z":["11221"]}}},
-{"s":"CHURCH OF GOD LUKE 4-18","n":[["CHURCH OF GOD LUKE 4-18 INC",1]],"x":{"irs":{"r":1,"i":["134195802"],"z":["10458"]}}},
-{"s":"CHURCH OF GOD MISSION INTERNATIONAL SOLUTION CHAPEL","n":[["CHURCH OF GOD MISSION INTERNATIONAL SOLUTION CHAPEL",1]],"x":{"irs":{"r":1,"i":["274210930"],"z":["11435"]}}},
-{"s":"CHURCH OF GOD MISSIONARY","n":[["CHURCH OF GOD MISSIONARY",1],["CHURCH OF GOD MISSIONARY INC",1]],"x":{"irs":{"r":2,"i":["134049509","221923730"],"z":["10302","11208"]}}},
-{"s":"CHURCH OF GOD NETWORK","n":[["CHURCH OF GOD NETWORK INC",1]],"x":{"irs":{"r":1,"i":["832352293"],"z":["12208"]}}}
+{"s":"CHURCH OF GOD JESUS IS COMING SOON","n":[["CHURCH OF GOD JESUS IS COMING SOON",1]],"x":{"irs":{"r":1,"i":["112674542"],"z":["11203"]}}}
 ]}

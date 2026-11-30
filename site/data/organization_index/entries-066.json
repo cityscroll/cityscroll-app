@@ -1,4 +1,7 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":66,"first_ordinal":111442,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":66,"first_ordinal":111441,"entries":[
+{"s":"PARKING SERVICES PLUS","n":[["PARKING SERVICES PLUS INC",1]],"x":{"dbe":{"r":1,"i":["PARKING SERVICES PLUS INC"]}}},
+{"s":"PARKING SYSTEM PLUS","n":[["Parking System Plus, Inc.",3]],"x":{"ocp":{"r":3,"a":6369793.87,"l":"2026-03-10","i":["20260302013","20160706036","20130703017"]}}},
+{"s":"PARKING SYSTEMS","n":[["Parking Systems, Inc",1]],"x":{"ocp":{"r":1,"a":1730596.67,"l":"2019-04-10","i":["20190404016"]}}},
 {"s":"PARKING SYSTEMS PLUS","n":[["PARKING SYSTEMS PLUS INC",22],["Parking Systems Plus Inc.",17],["Parking Systems Plus, Inc",9],["Parking Systems, Plus, Inc.",3],["Parking Systems Plus, Inc.",1]],"x":{"ocp":{"r":30,"a":55529328.65,"l":"2025-11-12","c":30,"i":["20251106004","20250711014","20250703014","20250626013","20250409010"]},"cbr":{"r":7,"a":12180166,"l":"2025-11-05","c":7,"i":["CT184120268802762","CT184120268800968","CT184120268800760","CT184120268800818","CT184120258806369"],"m":["Non-M/WBE"]},"ppt":{"r":13,"a":27247938.9,"l":"2025-11-05","c":13,"i":["CT1-841-20268802762","CT1-841-20268800968","CT1-841-20268800760","CT1-841-20268800818","CT1-841-20258806369"]},"cbv":{"r":1,"l":"2025-11-05","i":["CT184120268802762"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["PARKING SYSTEMS PLUS INC"]}}},
 {"s":"PARKING VERNON","n":[["PARKING VERNON LLC",2],["PARKING VERNON  LLC",1]],"x":{"cbr":{"r":1,"a":12635,"l":"2025-12-12","i":["CT181620261408402"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2025-12-12","i":["CT181620261408402"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["PARKING VERNON  LLC"]}}},
 {"s":"PARKINSONS DISEASE SUPPPORT GROUP OF THE MID-HUDSON VALLEY","n":[["PARKINSONS DISEASE SUPPPORT GROUP OF THE MID-HUDSON VALLEY INC",1]],"x":{"irs":{"r":1,"i":["274061223"],"z":["12540"]}}},
@@ -1701,8 +1704,5 @@
 {"s":"PERSAK WURMFELD ENGINEERING DPC","n":[["PERSAK & WURMFELD ENGINEERING DPC",2]],"x":{"ocp":{"r":1,"a":678000,"l":"2021-09-30","i":["20210923107"]},"dbe":{"r":1,"i":["PERSAK & WURMFELD ENGINEERING DPC"]}}},
 {"s":"PERSAM FAMILY FOUNDATION","n":[["PERSAM FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["921445558"],"z":["11237"]}}},
 {"s":"PERSAUD AND SHAWS FOUNDATION OF HOPE","n":[["PERSAUD AND SHAWS FOUNDATION OF HOPE INC",1]],"x":{"irs":{"r":1,"i":["862476252"],"z":["11419"]}}},
-{"s":"PERSAUD COMMUNITY AFFAIRS PANTRY","n":[["PERSAUD COMMUNITY AFFAIRS PANTRY",1]],"x":{"irs":{"r":1,"i":["923733843"],"z":["11413"]}}},
-{"s":"PERSAUD DAY CARE","n":[["PERSAUD DAY CARE INC",1]],"x":{"irs":{"r":1,"i":["270428302"],"z":["11210"]}}},
-{"s":"PERSEPHONE WORKS","n":[["PERSEPHONE WORKS INC",1]],"x":{"irs":{"r":1,"i":["872874355"],"z":["11232"]}}},
-{"s":"PERSEPOLIS FOUNDATION","n":[["PERSEPOLIS FOUNDATION",1]],"x":{"irs":{"r":1,"i":["134093707"],"z":["10274"]}}}
+{"s":"PERSAUD COMMUNITY AFFAIRS PANTRY","n":[["PERSAUD COMMUNITY AFFAIRS PANTRY",1]],"x":{"irs":{"r":1,"i":["923733843"],"z":["11413"]}}}
 ]}

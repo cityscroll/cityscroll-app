@@ -1,4 +1,7 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"092c630eb1b1b02e","shard":10,"first_ordinal":16548,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":10,"first_ordinal":16545,"entries":[
+{"s":"BENTLEY INITIATIVE","n":[["BENTLEY INITIATIVE LLC",1]],"x":{"dol":{"r":1,"i":["25-67EVU-CR"],"z":["14787"]}}},
+{"s":"BENTLEY STRONG FOUNDATION","n":[["BENTLEY STRONG FOUNDATION CORP",1]],"x":{"irs":{"r":1,"i":["393515608"],"z":["11949"]}}},
+{"s":"BENTON BAR CEMETERY ASSOCIATION","n":[["BENTON BAR CEMETERY ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["141469019"],"z":["12484"]}}},
 {"s":"BENTON VOLUNTEER FIRE DEPARTMENT","n":[["BENTON VOLUNTEER FIRE DEPARTMENT INC",1]],"x":{"irs":{"r":1,"i":["200410406"],"z":["14527"]}}},
 {"s":"BENZAK FOUNDATION","n":[["BENZAK FOUNDATION",1]],"x":{"irs":{"r":1,"i":["203872608"],"z":["10580"]}}},
 {"s":"BENZAKEN FOUNDATION","n":[["BENZAKEN FOUNDATION",1]],"x":{"irs":{"r":1,"i":["264437333"],"z":["11557"]}}},
@@ -81,7 +84,7 @@
 {"s":"BERKSHIRE SPUR CHINESE SHAR PEI CLUB","n":[["BERKSHIRE SPUR CHINESE SHAR PEI CLUB INC",1]],"x":{"irs":{"r":1,"i":["010570709"],"z":["12158"]}}},
 {"s":"BERKSHIRE TACONIC BRANCH OF THE ANTHROPOSOPHICAL SOCIETY","n":[["BERKSHIRE TACONIC BRANCH OF THE ANTHROPOSOPHICAL SOCIETY INC",1]],"x":{"irs":{"r":1,"i":["392070931"],"z":["12565"]}}},
 {"s":"BERKSHIRE VOLUNTEER FIRE","n":[["BERKSHIRE VOLUNTEER FIRE COMPANY INC",1]],"x":{"irs":{"r":1,"i":["161556233"],"z":["13736"]}}},
-{"s":"BERLA","n":[["Berla Corporation",5]],"x":{"ocp":{"r":2,"a":204310,"l":"2023-09-19","i":["20230913109","20210630122"]},"cbr":{"r":1,"a":70000,"l":"2026-11-23","i":["CT105620278803308"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":204310,"l":"2023-09-12","i":["CT1-056-20248802639","CT1-056-20218801697"]}}},
+{"s":"BERLA","n":[["Berla Corporation",6]],"x":{"ocp":{"r":2,"a":204310,"l":"2023-09-19","i":["20230913109","20210630122"]},"cbr":{"r":1,"a":70000,"l":"2026-11-23","i":["CT105620278803308"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":204310,"l":"2023-09-12","i":["CT1-056-20248802639","CT1-056-20218801697"]},"cbv":{"r":1,"l":"2026-11-23","i":["CT105620278803308"],"m":["Non-M/WBE"]}}},
 {"s":"BERLEY FAMILY FOUNDATION","n":[["BERLEY FAMILY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["113445775"],"z":["10021"]}}},
 {"s":"BERLIN ATHLETICS BOOSTER CLUB","n":[["BERLIN ATHLETICS BOOSTER CLUB",1]],"x":{"irs":{"r":1,"i":["822503133"],"z":["12040"]}}},
 {"s":"BERLIN FREE TOWN LIBRARY","n":[["BERLIN FREE TOWN LIBRARY",1]],"x":{"irs":{"r":1,"i":["146021854"],"z":["12022"]}}},
@@ -197,7 +200,7 @@
 {"s":"BESSOU ON THE PIER","d":[["Bessou on the Pier",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["240936"],"z":["10011"],"p":["MBE","WBE"]}}},
 {"s":"BEST AND FAST CONSTRUCTION","n":[["Best and Fast Construction Corp.",1]],"x":{"sbs":{"r":1,"i":["4243"],"z":["11365"],"p":["MBE"]}}},
 {"s":"BEST ASSIST FOUNDATION","n":[["BEST ASSIST FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["993130479"],"z":["10469"]}}},
-{"s":"BEST AT PEST EXTERMINATING","n":[["BEST AT PEST EXTERMINATING CORP",6],["Best At Pest Exterminating Corp.",1]],"x":{"cbr":{"r":4,"a":17143000,"l":"2026-11-17","i":["MA185720278802648","CT181620271402507","CT181620260000006","CT181620251416024"],"m":["Asian American"]},"cbv":{"r":2,"l":"2026-11-17","i":["MA185720278802648","CT181620271402507"],"m":["Asian American"]},"sbs":{"r":1,"i":["100684"],"z":["11230"],"p":["MBE"]}}},
+{"s":"BEST AT PEST EXTERMINATING","n":[["BEST AT PEST EXTERMINATING CORP",6],["Best At Pest Exterminating Corp.",1],["Best at Pest Exterminating Corp",1]],"x":{"ocp":{"r":1,"a":17083000,"l":"2026-11-27","i":["20261118022"]},"cbr":{"r":4,"a":17143000,"l":"2026-11-17","i":["MA185720278802648","CT181620271402507","CT181620260000006","CT181620251416024"],"m":["Asian American"]},"cbv":{"r":2,"l":"2026-11-17","i":["MA185720278802648","CT181620271402507"],"m":["Asian American"]},"sbs":{"r":1,"i":["100684"],"z":["11230"],"p":["MBE"]}}},
 {"s":"BEST BET REAL ESTATE NY","n":[["Best Bet Real Estate NY, LLC",1]],"x":{"dol":{"r":1,"i":["26-66H8T-CR"],"z":["10506"]}}},
 {"s":"BEST BRAINS BUREAU","n":[["BEST BRAINS BUREAU INC",1]],"x":{"irs":{"r":1,"i":["994528301"],"z":["11230"]}}},
 {"s":"BEST BULLIES","n":[["BEST BULLIES INC",1]],"x":{"irs":{"r":1,"i":["462771931"],"z":["10710"]}}},
@@ -1078,7 +1081,7 @@
 {"s":"BIG APPLE LEADERSHIP ACADEMY FOR THE ARTS","n":[["BIG APPLE LEADERSHIP ACADEMY FOR THE ARTS INC",2]],"x":{"cbr":{"r":1,"a":20000,"l":"2026-03-26","i":["CT126020268803468"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["842688048"],"z":["11213"]}}},
 {"s":"BIG APPLE MUSIC AWARDS FOUNDATION","n":[["BIG APPLE MUSIC AWARDS FOUNDATION",1]],"x":{"irs":{"r":1,"i":["453055835"],"z":["11374"]}}},
 {"s":"BIG APPLE OCCUPAT SAFETY","n":[["Big Apple Occupat. Safety",1]],"x":{"ocp":{"r":1,"a":55900,"l":"2003-01-15","i":["20030108012"]}}},
-{"s":"BIG APPLE OCCUPATIONAL SAFETY","n":[["BIG APPLE OCCUPATIONAL SAFETY",20],["Big Apple Occupational Safety",19],["Big Apple Occupational Safety Corp.",7],["Big Apple Occupational Safety, Inc.",2],["BIG APPLE OCCUPATIONAL SAFETY INC",1],["Big Apple Occupational Safety Corp",1]],"x":{"ocp":{"r":28,"a":4330399.33,"l":"2026-09-15","c":28,"i":["20260909005","20260409015","20251020007","20241118009","20241112005"]},"cbr":{"r":8,"a":1663943,"l":"2026-11-18","c":8,"i":["CT182720278803787","CT185620278802421","CT181620278800836","CT182620268806790","CT181620268801953"],"m":["Asian American"]},"ppt":{"r":9,"a":779139,"l":"2026-04-08","c":9,"i":["CT1-826-20268806790","CT1-816-20268801953","CT1-072-20258803649","CT1-816-20258803170","CT1-810-20248806774"]},"cbv":{"r":3,"l":"2026-09-08","i":["CT185620278802421","CT181620278800836","CT182620268806790"],"m":["Asian American"]},"dbe":{"r":1,"i":["BIG APPLE OCCUPATIONAL SAFETY INC"]},"sbs":{"r":1,"i":["6179"],"z":["10018"],"p":["MBE","WBE"]}}},
+{"s":"BIG APPLE OCCUPATIONAL SAFETY","n":[["BIG APPLE OCCUPATIONAL SAFETY",20],["Big Apple Occupational Safety",20],["Big Apple Occupational Safety Corp.",7],["Big Apple Occupational Safety, Inc.",2],["BIG APPLE OCCUPATIONAL SAFETY INC",1],["Big Apple Occupational Safety Corp",1]],"x":{"ocp":{"r":29,"a":4830399.33,"l":"2026-11-27","c":29,"i":["20261119028","20260909005","20260409015","20251020007","20241118009"]},"cbr":{"r":8,"a":1663943,"l":"2026-11-18","c":8,"i":["CT182720278803787","CT185620278802421","CT181620278800836","CT182620268806790","CT181620268801953"],"m":["Asian American"]},"ppt":{"r":9,"a":779139,"l":"2026-04-08","c":9,"i":["CT1-826-20268806790","CT1-816-20268801953","CT1-072-20258803649","CT1-816-20258803170","CT1-810-20248806774"]},"cbv":{"r":3,"l":"2026-09-08","i":["CT185620278802421","CT181620278800836","CT182620268806790"],"m":["Asian American"]},"dbe":{"r":1,"i":["BIG APPLE OCCUPATIONAL SAFETY INC"]},"sbs":{"r":1,"i":["6179"],"z":["10018"],"p":["MBE","WBE"]}}},
 {"s":"BIG APPLE PERFORMING ARTS","n":[["BIG APPLE PERFORMING ARTS",3],["BIG APPLE PERFORMING ARTS INC",1]],"x":{"cbr":{"r":3,"a":143750,"l":"2026-09-15","i":["CT126020278802550","CT126020268806680","CT126020268803321"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["133082072"],"z":["10019"]}}},
 {"s":"BIG APPLE SIGN","n":[["BIG APPLE SIGN CORPORATION",5],["Big Apple Sign Corp.",2],["BIG APPLE SIGN CORP",1],["Big Apple Sign Corp",1]],"x":{"ocp":{"r":3,"a":376320,"l":"2024-05-28","i":["20240521103","20230816115","20181224023"]},"cbr":{"r":1,"a":1500000,"l":"2024-11-19","i":["CT181620258803449"],"m":["Asian American"]},"ppt":{"r":2,"a":276320,"l":"2024-05-16","i":["CT1-069-20248808157","CT1-856-20248802283"]},"dbe":{"r":1,"i":["BIG APPLE SIGN CORP"]},"sbs":{"r":1,"i":["3104"],"z":["10001"],"p":["MBE"]},"dol":{"r":1,"i":["25-64VOQ-CR"],"z":["10001"]}}},
 {"s":"BIG APPLE SIGN CORP DBA BIG APPLE VISUAL GROUP","n":[["Big Apple Sign Corp DBA Big Apple Visual Group",1]],"x":{"ocp":{"r":1,"a":676088.4,"l":"2015-10-28","i":["20151021005"]}}},
@@ -1757,9 +1760,5 @@
 {"s":"BLACK HORSE GROUP L L C","n":[["BLACK HORSE GROUP L.L.C.",1]],"d":[["Black Horse Group L.L.C.",1]],"x":{"dol":{"r":2,"v":["dba","name"],"i":["26-636J1-CR"],"z":["13601"]}}},
 {"s":"BLACK HOUSE GROUP","n":[["Black House Group, Inc.",1]],"x":{"sbs":{"r":1,"i":["308608"],"z":["10001"],"p":["MBE","WBE"]}}},
 {"s":"BLACK IN GENETICS","n":[["BLACK IN GENETICS",1]],"x":{"irs":{"r":1,"i":["884000565"],"z":["10025"]}}},
-{"s":"BLACK IN JEWELRY COALITION ASSOCIATION","n":[["BLACK IN JEWELRY COALITION ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["852972205"],"z":["10271"]}}},
-{"s":"BLACK INSTITUTE","n":[["BLACK INSTITUTE INC",2]],"x":{"dbe":{"r":1,"i":["BLACK INSTITUTE INC"]},"irs":{"r":1,"i":["271580786"],"z":["11238"]}}},
-{"s":"BLACK INTELLIGENT LADIES ALLIANCE","n":[["BLACK INTELLIGENT LADIES ALLIANCE INC",1]],"x":{"irs":{"r":1,"i":["331922235"],"z":["14215"]}}},
-{"s":"BLACK INTIMACY CONSENT COLLECTIVE","n":[["BLACK INTIMACY CONSENT COLLECTIVE",1]],"x":{"irs":{"r":1,"i":["933995463"],"z":["10039"]}}},
-{"s":"BLACK JADE FOUNDATION","n":[["BLACK JADE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["873124688"],"z":["10023"]}}}
+{"s":"BLACK IN JEWELRY COALITION ASSOCIATION","n":[["BLACK IN JEWELRY COALITION ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["852972205"],"z":["10271"]}}}
 ]}
