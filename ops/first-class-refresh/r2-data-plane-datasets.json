@@ -91,6 +91,7 @@
       "tier": "wave2b",
       "git_commit": true,
       "paths": [
+        "site/data/procurement_planning_payload.json",
         "site/data/procurement_planning_payload"
       ]
     },
@@ -99,6 +100,7 @@
       "tier": "wave2b",
       "git_commit": true,
       "paths": [
+        "site/data/community_board_meeting_index.json",
         "site/data/community_board_meeting_index"
       ]
     },
@@ -107,6 +109,7 @@
       "tier": "wave2b",
       "git_commit": true,
       "paths": [
+        "site/data/sbs_certified_businesses.json",
         "site/data/sbs_certified_businesses"
       ]
     },
@@ -156,6 +159,7 @@
       "tier": "wave2b",
       "git_commit": true,
       "paths": [
+        "site/data/community_board_budget_register.json",
         "site/data/community_board_budget_register"
       ]
     },
@@ -165,6 +169,191 @@
       "git_commit": true,
       "paths": [
         "site/data/nyc_sca_prequalified_firms"
+      ]
+    },
+    {
+      "dataset_id": "meeting-geography-backfill",
+      "tier": "wave3",
+      "git_commit": true,
+      "paths": [
+        "site/data/meeting-geography-backfill"
+      ]
+    },
+    {
+      "dataset_id": "parcel-geography",
+      "tier": "wave3",
+      "git_commit": true,
+      "paths": [
+        "site/data/parcel-geography"
+      ]
+    },
+    {
+      "dataset_id": "address-index",
+      "tier": "wave3",
+      "git_commit": true,
+      "paths": [
+        "site/data/address-index"
+      ]
+    },
+    {
+      "dataset_id": "legal-code",
+      "tier": "wave3",
+      "git_commit": true,
+      "paths": [
+        "site/data/legal_code"
+      ]
+    },
+    {
+      "dataset_id": "analytics-performance-evidence",
+      "tier": "wave3",
+      "git_commit": true,
+      "paths": [
+        "site/data/analytics_performance_evidence.json"
+      ]
+    },
+    {
+      "dataset_id": "procurement-digest-snapshot",
+      "tier": "wave3",
+      "git_commit": true,
+      "paths": [
+        "site/data/procurement_digest_snapshot.json"
+      ]
+    },
+    {
+      "dataset_id": "dob-cofo-lookup",
+      "tier": "wave3",
+      "git_commit": true,
+      "paths": [
+        "site/data/dob_cofo_lookup.json"
+      ]
+    },
+    {
+      "dataset_id": "exam-certification-constellation",
+      "tier": "wave3",
+      "git_commit": true,
+      "paths": [
+        "site/data/exam_certification_constellation.json"
+      ]
+    },
+    {
+      "dataset_id": "committee-graph-lookup",
+      "tier": "wave3",
+      "git_commit": true,
+      "paths": [
+        "site/data/committee_graph_lookup.json"
+      ]
+    },
+    {
+      "dataset_id": "analytics-payments",
+      "tier": "wave3",
+      "git_commit": true,
+      "paths": [
+        "site/data/analytics_payments.json"
+      ]
+    },
+    {
+      "dataset_id": "historical-project-context",
+      "tier": "wave3",
+      "git_commit": true,
+      "paths": [
+        "site/data/historical_project_context"
+      ]
+    },
+    {
+      "dataset_id": "agency-obligations-lookup",
+      "tier": "wave3",
+      "git_commit": true,
+      "paths": [
+        "site/data/agency_obligations_lookup.json"
+      ]
+    },
+    {
+      "dataset_id": "agency-fiscal-context",
+      "tier": "wave3",
+      "git_commit": true,
+      "paths": [
+        "site/data/agency_fiscal_context.json"
+      ]
+    },
+    {
+      "dataset_id": "passport-checkbook-crosswalk",
+      "tier": "wave3",
+      "git_commit": true,
+      "paths": [
+        "site/data/passport_checkbook_crosswalk.json"
+      ]
+    },
+    {
+      "dataset_id": "procurement-evidence",
+      "tier": "wave3",
+      "git_commit": true,
+      "paths": [
+        "site/data/procurement_evidence"
+      ]
+    },
+    {
+      "dataset_id": "tax-lien-sale-bbl",
+      "tier": "wave3",
+      "git_commit": true,
+      "paths": [
+        "site/data/tax_lien_sale_bbl.json"
+      ]
+    },
+    {
+      "dataset_id": "award-registration-dwell-observations",
+      "tier": "wave3",
+      "git_commit": true,
+      "paths": [
+        "site/data/award_registration_dwell_observations.json"
+      ]
+    },
+    {
+      "dataset_id": "community-board-payment-actuals",
+      "tier": "wave3",
+      "git_commit": true,
+      "paths": [
+        "site/data/community_board_payment_actuals.json"
+      ]
+    },
+    {
+      "dataset_id": "money-award-links",
+      "tier": "wave3",
+      "git_commit": true,
+      "paths": [
+        "site/data/money_award_links.json"
+      ]
+    },
+    {
+      "dataset_id": "notice-procurement-subjects-lookup",
+      "tier": "wave3",
+      "git_commit": true,
+      "paths": [
+        "site/data/notice_procurement_subjects_lookup.json"
+      ]
+    },
+    {
+      "dataset_id": "analytics-first-payment-timing",
+      "tier": "wave3",
+      "git_commit": true,
+      "paths": [
+        "site/data/analytics_first_payment_timing.json",
+        "site/data/analytics_first_payment_timing"
+      ]
+    },
+    {
+      "dataset_id": "procurement-project-history",
+      "tier": "wave3",
+      "git_commit": true,
+      "paths": [
+        "site/data/procurement_project_history.json"
+      ]
+    },
+    {
+      "dataset_id": "zap-bbl-warehouse-lookup",
+      "tier": "wave3",
+      "git_commit": true,
+      "paths": [
+        "site/data/zap_bbl_warehouse_lookup.json"
       ]
     }
   ]

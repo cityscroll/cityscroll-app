@@ -276,7 +276,11 @@ test("r2-data-plane-datasets.json entries exist on disk, declare unique dataset_
   const registryPath = path.join(repoRoot, "ops/first-class-refresh/r2-data-plane-datasets.json");
   const registry = JSON.parse(readFileSync(registryPath, "utf8"));
   assert.equal(registry.schema, "cityscroll.r2_data_plane_datasets.v1");
-  assert.ok(Array.isArray(registry.datasets) && registry.datasets.length >= 20);
+  assert.ok(Array.isArray(registry.datasets) && registry.datasets.length >= 43);
+  const tiers = new Set(registry.datasets.map((entry) => entry.tier));
+  for (const expectedTier of ["pilot", "wave2", "wave2b", "wave3"]) {
+    assert.ok(tiers.has(expectedTier), `expected tier ${expectedTier} in r2-data-plane-datasets.json`);
+  }
   const seenIds = new Set();
   const seenPaths = new Map();
   for (const entry of registry.datasets) {
