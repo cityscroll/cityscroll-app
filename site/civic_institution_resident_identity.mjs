@@ -164,7 +164,7 @@ function escapeHtml(value) {
  * this helper when that richer block is present so the same sentence is not
  * printed twice.
  */
-export function renderResidentInstitutionIdentity(projection) {
+export function renderResidentInstitutionIdentity(projection, options = {}) {
   if (!projection?.kind_label && !projection?.purpose && !projection?.former_names?.length) {
     return "";
   }
@@ -176,13 +176,15 @@ export function renderResidentInstitutionIdentity(projection) {
     ? `<p class="institution-statutory-kind">${[kind, purpose].filter(Boolean).join(" · ")}</p>`
     : "";
   const former = projection.former_names?.length
-    ? `<details class="institution-statutory-history" data-resident-former-names="1">
+    ? (options.formerNames === "inline"
+      ? `<p class="institution-resident-former-names" data-resident-former-names="inline">Also known as ${projection.former_names.map((name) => escapeHtml(name)).join(", ")}. Earlier records keep those names.</p>`
+      : `<details class="institution-statutory-history" data-resident-former-names="1">
       <summary>Former names</summary>
       <p>Earlier records and notices keep the name they were published under. Current pages use the name in force now.</p>
       <ul class="institution-statutory-sources">${projection.former_names.map((name) => (
         `<li>${escapeHtml(name)}</li>`
       )).join("")}</ul>
-    </details>`
+    </details>`)
     : "";
   return `<div class="institution-resident-identity" id="${escapeHtml(CIVIC_INSTITUTION_RESIDENT_IDENTITY_ANCHOR)}" data-resident-schema="${escapeHtml(projection.schema)}" data-canonical-id="${escapeHtml(projection.canonical_id)}"${projection.kind_label ? ` data-kind-label="${escapeHtml(projection.kind_label)}"` : ""}>
     ${lead}

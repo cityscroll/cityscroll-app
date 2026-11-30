@@ -195,7 +195,9 @@ export function renderAgencyCategorySection(category, source = {}, capacities = 
     exportClass: "object_members",
     extraClass: "node-card civic-object-section",
     attrs: {
-      ...(category.id === "obligations" ? { id: "agency-statutory-mandates" } : {}),
+      ...(category.id === "obligations"
+        ? { id: "agency-statutory-mandates" }
+        : { id: `agency-section-${category.id}` }),
       "data-agency-constellation-category": category.id,
       "data-status": category.status,
       "data-edge-state": category.status,
