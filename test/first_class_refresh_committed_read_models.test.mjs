@@ -608,10 +608,14 @@ test("publishedGitPathspecs excludes only R2 datasets explicitly marked git_comm
   const registry = readRegistry(REPO_ROOT);
   const liveR2 = readR2DatasetRegistry(REPO_ROOT);
   assert.ok(liveR2.datasets.length >= 20);
-  // While all datasets still keep git_commit=true, excluding retired paths is a no-op.
+  // Live registry: the pathspecs are the published paths plus one exclusion per path of each
+  // dataset already retired from Git (git_commit=false); git_commit=true entries add none.
+  const retiredPaths = liveR2.datasets
+    .filter((dataset) => dataset.git_commit === false)
+    .flatMap((dataset) => dataset.paths);
   assert.deepEqual(
     publishedGitPathspecs(registry, { r2Registry: liveR2, excludeR2Retired: true }),
-    publishedPaths(registry),
+    [...publishedPaths(registry), ...retiredPaths.map((path) => `:(exclude)${path}`)],
   );
 
   // Flipping git_commit=false emits exact :(exclude) pathspecs that git status respects.
