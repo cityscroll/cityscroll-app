@@ -112,6 +112,12 @@ commented-out declaration is a reserved seam, not custody.
 `DATA_PLANE` binds the public `cityscroll-data` R2 bucket for content-addressed
 `/data/*` dataset releases (`worker/src/lib/data_plane_origin.mjs`), falling
 back transparently to Cloudflare Pages for any path not yet migrated.
+`DATA_PLANE_GROUP_READS` (route) and `PROCUREMENT_GROUP_READS` (contracts API
+reader) are both `"false"`: they switch on immutable release-group reads under
+`/data/releases/procurement/`, and the Pages project carries its own
+`PROCUREMENT_GROUP_READS` variable for the procurement document. The order in
+which the three are switched on is in
+[`docs/runbooks/r2-data-plane-cutover.md`](../runbooks/r2-data-plane-cutover.md).
 `SOURCE_VAULT` remains inactive: the source-vault code path in
 `worker/src/source_vault.mjs` exists and is covered by tests, but no source
 document is retained in object storage by this configuration, and the presence

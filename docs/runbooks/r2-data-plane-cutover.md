@@ -76,6 +76,50 @@ Promotion reads the pointer only after the lock is held. It refuses an unstaged 
 
 While no group is active, the registry pass still publishes the members one by one as before. Once a group is active, the registry pass leaves its members to the group, and a lone publish or rollback of a member is refused. The refresh runner stages groups when `CITYSCROLL_R2_STAGE_GROUPS=1` and promotes only when `CITYSCROLL_R2_ACTIVATE_GROUPS=1` is also set; neither is set by default.
 
+## Reading a release group
+
+An active group is read through one namespace, `/data/releases/procurement/`, served by the same Worker route on the apex and API hosts (`worker/src/lib/data_plane_groups.mjs`). It is off unless `DATA_PLANE_GROUP_READS` is `"true"`, and it answers only for the procurement group.
+
+| Route | What it is |
+| --- | --- |
+| `head.json` | The mutable head: the active group id and its predecessor. Served with revalidation. A caller resolves it once per request or build, then names the group in every later read. |
+| `<group_id>/descriptor.json` | The bounded public view of one group: schema major, derivation hash, producer commit, and for each member its release id, vintage, and every registered path with its digest and length. No run id, receipt or storage key. |
+| `<group_id>/<path>` | One registered member file (for example `shared_procurement_read_model/shard-003.json`). Immutable cache headers; `x-cityscroll-data-group`, `x-cityscroll-data-sha256`, `etag`. |
+
+An immutable read resolves only a group id of the published shape that the channel has promoted (active, its predecessor, or one with a promotion receipt) and only a path the group's own releases list; the R2 key always comes from the verified releases. The Worker re-checks the descriptor's derivation hash and each member release's digest on load, so a tampered or half-written group is a 404. A missing object answers 503, never an empty 200. A release file may not claim a route in this namespace.
+
+Readers (`site/procurement_release_reader.mjs`) select one group per request: resolve the head once, check eligibility (supported schema major, required members, vintage inside the member's source-policy hard maximum), then read the manifest and the shard from that group's immutable URLs, checking each response names the same group and the digest and length the descriptor lists. A group that cannot answer completely hands the request to the whole previous group, never a mix; with no eligible group the caller keeps its existing behavior (the committed copy and its existing unavailable state).
+
+| Reader | Switch | Where |
+| --- | --- | --- |
+| Pages procurement document | `PROCUREMENT_GROUP_READS` = `"true"` on the Pages project | reads over HTTP from the fixed apex data origin; names the group in `X-Procurement-Data-Group` |
+| Contracts API (shared model read) | `PROCUREMENT_GROUP_READS` = `"true"` in `worker/wrangler.toml` | reads in process over the `DATA_PLANE` binding; names the group in `X-Procurement-Data-Group` |
+
+### Activation order (not done by this change)
+
+1. Stage a group with `CITYSCROLL_R2_STAGE_GROUPS=1`, then promote with `CITYSCROLL_R2_ACTIVATE_GROUPS=1` on the warehouse host and confirm the promotion receipt.
+2. Deploy the Worker with `DATA_PLANE_GROUP_READS = "true"`. Read `head.json`, the descriptor and a shard back with GET and compare each digest to the descriptor.
+3. Turn on `PROCUREMENT_GROUP_READS` for the Pages project and for the Worker. Confirm a procurement document and `/contracts/analysis` name the same group id.
+4. Promote a second compatible group and confirm both surfaces name it within the document's `s-maxage` (300 seconds), with no deployment. Roll back with `--rollback-group` and confirm both return to the first group.
+
+Backing out is the reverse: set the reader flags to `"false"` (the committed copy answers again, because nothing was retired), then `DATA_PLANE_GROUP_READS`. The existing `DATA_PLANE_ENABLED` switch also disables the namespace. Do not use the global kill switch as a rollback once the committed bytes are gone.
+
+## Building from a pinned group
+
+An app build may take its procurement inputs from one immutable group instead of the committed copy. Name the group and the build hydrates it before any derived step:
+
+```bash
+node tools/build_cloudflare_pages.mjs --source-dir . --site-dir _site \
+  --procurement-group <group_id|head> [--procurement-origin <url> | --procurement-store-dir <dir>]
+# or: CITYSCROLL_PROCUREMENT_GROUP_ID=<group_id> (the Pages workflow reads the repository variable of that name)
+```
+
+`tools/hydrate_procurement_release.mjs` resolves `head` once (or accepts the named, already-materialized id), reads every registered file through the group route (or a local content-addressed store through the same route handler), verifies each byte against the descriptor's digest, validates the document schema, vintage against the member's source policy and shard coverage, and only then replaces the registered paths under `site/data` of the **disposable** build tree (`--disposable-tree` acknowledges that). It writes `.artifacts/procurement-release-input-receipt.json` (group id, derivation hash, producer and app commits, input digest, per-rail request counts) and the build copies the identifying fields into the generation-output receipt.
+
+`tools/build_shared_procurement_read_model.mjs` then derives the Browse rows, the Contracts capability index, the notice-subject buckets and the digest from the hydrated model instead of rebuilding the model from the committed inputs; it re-checks the receipt's digest against the files first, so a stale receipt cannot stand in for a changed tree. Hydration never contacts a publisher. An expired, incompatible, corrupt or unreadable group is a data condition: the hydrator exits 3 with a `data_condition` receipt and the build stops; nothing is re-acquired in code CI.
+
+The hosted refresh rails (scheduled, push and manual Pages refresh, and the hosted refresh workflow) no longer acquire the group's source or cohort: `first_class_refresh.mjs --rail hosted` skips those artifacts, and the dependent steps that would rebuild them, with `delivery_owner` recorded in the receipt. The warehouse rail still builds them. Every other family stays on the legacy list.
+
 ## Instant Rollback
 
 Roll back a single dataset without touching any other dataset or redeploying code:

@@ -86,6 +86,9 @@ jobs:
         with:
           refresh-decision-outcomes: ${{ github.event_name == 'push' || inputs.refresh_decision_outcomes }}
           refresh-resident-snapshots: ${{ github.event_name == 'push' || github.event_name == 'schedule' || inputs.refresh_resident_snapshots }}
+          # Off until a release group is named. A repository variable holds the
+          # group id the production build pins; unset keeps the committed input.
+          procurement-group-id: ${{ vars.CITYSCROLL_PROCUREMENT_GROUP_ID }}
           legistar-api-token: ${{ secrets.LEGISTAR_API_TOKEN }}
           carto-basemap-api-key: ${{ secrets.CARTO_BASEMAP_API_KEY }}
           require-carto-basemap-api-key: "true"
@@ -251,6 +254,7 @@ jobs:
             .artifacts/generation-output-receipt.json
             .artifacts/first-class-refresh-plan.json
             .artifacts/first-class-refresh-receipt.json
+            .artifacts/procurement-release-input-receipt.json
             .artifacts/release-surface-receipt.json
             .artifacts/deployment-health/cloudflare-pages.json
             _site/artifact-manifest.json

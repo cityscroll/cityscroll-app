@@ -624,6 +624,7 @@
     "site/procurement_pursuit_state.mjs",
     "site/procurement_read_model_shards.mjs",
     "site/procurement_related_context.mjs",
+    "site/procurement_release_reader.mjs",
     "site/procurement_route.mjs",
     "site/procurement_search_aliases.mjs",
     "site/procurement_search_producer.mjs",

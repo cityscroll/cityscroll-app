@@ -726,6 +726,7 @@ site/procurement_process_events.mjs
 site/procurement_process_state_vocabulary.mjs
 site/procurement_process_watch.mjs
 site/procurement_read_model_shards.mjs
+site/procurement_release_reader.mjs
 site/procurement_search_producer.mjs
 site/procurement_title_normalizer.mjs
 site/product_updates_source.mjs
@@ -2172,6 +2173,7 @@ worker/src/lib/coverage_ledger.mjs
 worker/src/lib/curation_review_command.mjs
 worker/src/lib/curation_verdicts.mjs
 worker/src/lib/current_solicitations.mjs
+worker/src/lib/data_plane_groups.mjs
 worker/src/lib/data_plane_manifest.mjs
 worker/src/lib/data_plane_origin.mjs
 worker/src/lib/declared_interest_routing.mjs
