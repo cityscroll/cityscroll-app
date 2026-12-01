@@ -9,12 +9,17 @@
       "git_commit": false,
       "paths": [
         "site/data/open_notice_document_listings.json"
+      ],
+      "owner_files": [
+        "tools/lib/open_notice_document_listing.mjs",
+        "tools/measure_open_notice_document_listings.mjs",
+        "tools/publish_data_release.mjs"
       ]
     },
     {
       "dataset_id": "shared-procurement-read-model",
       "tier": "wave2",
-      "git_commit": false,
+      "git_commit": true,
       "paths": [
         "site/data/shared_procurement_read_model.json",
         "site/data/shared_procurement_read_model"
@@ -23,7 +28,7 @@
     {
       "dataset_id": "analytics-registered-contracts",
       "tier": "wave2",
-      "git_commit": false,
+      "git_commit": true,
       "paths": [
         "site/data/analytics_registered_contracts.json",
         "site/data/analytics_registered_contracts"
@@ -32,7 +37,7 @@
     {
       "dataset_id": "organization-index",
       "tier": "wave2",
-      "git_commit": false,
+      "git_commit": true,
       "paths": [
         "site/data/organization_index.json",
         "site/data/organization_index"
@@ -41,7 +46,7 @@
     {
       "dataset_id": "entity-intelligence-lookup",
       "tier": "wave2",
-      "git_commit": false,
+      "git_commit": true,
       "paths": [
         "site/data/entity_intelligence_lookup.json"
       ]
@@ -49,7 +54,7 @@
     {
       "dataset_id": "district-activity",
       "tier": "wave2",
-      "git_commit": false,
+      "git_commit": true,
       "paths": [
         "site/data/district_activity.json"
       ]

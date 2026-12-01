@@ -195,6 +195,8 @@ test("first run of the day pushes a new branch and opens a pull request", () => 
     const pushed = git(f.work, "ls-remote", f.remote, "refs/heads/data/first-class-refresh-20260906");
     assert.ok(pushed.length > 0, "branch should exist on the remote");
     assert.match(ghCalls(f), /pr create/);
+    // The folio review check reads this line prefix from the description.
+    assert.match(ghCalls(f), /\nFolio review: \S/);
     assert.match(ghCalls(f), /pr merge 4321 --auto --match-head-commit [0-9a-f]{40}/);
   } finally {
     rmSync(f.root, { recursive: true, force: true });

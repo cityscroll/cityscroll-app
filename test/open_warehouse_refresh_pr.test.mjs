@@ -108,7 +108,11 @@ test("a branch with no open pull request gets one opened and queued", () => {
   try {
     const result = invoke(f);
     assert.equal(result.status, 0, result.stderr);
-    assert.match(ghCalls(f), /pr create --fill --head data\/warehouse-refresh-20260906 --base main/);
+    assert.match(ghCalls(f), /pr create --head data\/warehouse-refresh-20260906 --base main/);
+    // The folio review check reads the description for this exact line prefix, so
+    // an empty `--fill` body would fail every refresh that touches a cited file.
+    assert.match(ghCalls(f), /--title Refresh warehouse-backed resident datasets /);
+    assert.match(ghCalls(f), /--body [\s\S]*\nFolio review: \S/);
     assert.match(ghCalls(f), /pr merge 4321 --auto --match-head-commit [0-9a-f]{40}/);
   } finally {
     rmSync(f.root, { recursive: true, force: true });

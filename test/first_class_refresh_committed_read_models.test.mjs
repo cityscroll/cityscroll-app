@@ -25,6 +25,8 @@ import {
   writeRebuildReceipt,
   verificationCommands,
   verificationSpawnArgs,
+  describeRetirementViolations,
+  retiredDatasetReaders,
 } from "../ops/first-class-refresh/rebuild-committed-read-models.mjs";
 import { meetingPublicationFindings, missingAttachmentProof, unboundRollCalls } from "../ops/first-class-refresh/guard-publication.mjs";
 
@@ -657,6 +659,61 @@ test("publishedGitPathspecs excludes only R2 datasets explicitly marked git_comm
     assert.equal(withKept.status, 0);
     assert.match(withKept.stdout, /site\/data\/kept\.json/);
     assert.doesNotMatch(withKept.stdout, /retired\.json/);
+  } finally {
+    rmSync(scratch, { recursive: true, force: true });
+  }
+});
+
+// Retirement from Git is refused while a committed artifact can derive from the
+// dataset. Continuous integration re-derives those artifacts from the tracked copy
+// of each input; the refresh derives them from the fresh copy on its own host. A
+// tracked copy that stops advancing makes the two disagree on the refresh's pull
+// request, which is what happened when six datasets were retired at once.
+test("no dataset is retired from Git while another tracked file reads it", () => {
+  const live = readR2DatasetRegistry(REPO_ROOT);
+  const violations = retiredDatasetReaders(live, { root: REPO_ROOT });
+  assert.deepEqual(describeRetirementViolations(violations), []);
+});
+
+test("flipping any dataset that committed read models derive from to git_commit=false is refused", () => {
+  const live = readR2DatasetRegistry(REPO_ROOT);
+  const withDependents = [
+    "shared-procurement-read-model",
+    "analytics-registered-contracts",
+    "organization-index",
+    "entity-intelligence-lookup",
+    "district-activity",
+  ];
+  for (const id of withDependents) {
+    const entry = live.datasets.find((dataset) => dataset.dataset_id === id);
+    assert.ok(entry, `${id} is registered`);
+    assert.equal(entry.git_commit, true, `${id} keeps its Git commits until it has no committed dependents`);
+    const flipped = { datasets: [{ ...entry, git_commit: false }] };
+    const violations = retiredDatasetReaders(flipped, { root: REPO_ROOT });
+    assert.ok(violations.length > 0, `retiring ${id} must be refused: tracked files still read it`);
+    assert.ok(violations.every((violation) => violation.dataset_id === id));
+  }
+});
+
+test("the retirement guard names a reader, exempts only listed owner files, and ignores tests and data", () => {
+  const scratch = mkdtempSync(path.join(tmpdir(), "r2-retire-readers-"));
+  try {
+    mkdirSync(path.join(scratch, "tools"), { recursive: true });
+    mkdirSync(path.join(scratch, "test"), { recursive: true });
+    writeFileSync(path.join(scratch, "tools/owner.mjs"), "export const f = 'site/data/widget_index.json';\n");
+    writeFileSync(path.join(scratch, "tools/reader.mjs"), "export const f = 'site/data/widget_index.json';\n");
+    writeFileSync(path.join(scratch, "tools/lookalike.mjs"), "export const f = 'widget_index_extra';\n");
+    writeFileSync(path.join(scratch, "test/widget.test.mjs"), "export const f = 'widget_index';\n");
+    const files = ["tools/owner.mjs", "tools/reader.mjs", "tools/lookalike.mjs", "test/widget.test.mjs", "site/data/widget_index.json"];
+    const registry = {
+      datasets: [
+        { dataset_id: "widget", git_commit: false, paths: ["site/data/widget_index.json"], owner_files: ["tools/owner.mjs"] },
+        { dataset_id: "kept", git_commit: true, paths: ["site/data/widget_index.json"] },
+      ],
+    };
+    assert.deepEqual(retiredDatasetReaders(registry, { root: scratch, files }), [
+      { dataset_id: "widget", reader: "tools/reader.mjs", name: "widget_index" },
+    ]);
   } finally {
     rmSync(scratch, { recursive: true, force: true });
   }
