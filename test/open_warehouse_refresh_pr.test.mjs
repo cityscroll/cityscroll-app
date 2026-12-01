@@ -224,7 +224,7 @@ test("the warehouse runner preserves its branch when main moves after the first 
     const warehouse = join(root, "warehouse");
     const marker = join(root, "base-fetch-seen");
     const openerCalled = join(root, "opener-called");
-    const day = new Date().toISOString().slice(0, 10).replaceAll("-", "");
+    const day = "20260906";
     const branch = `refs/heads/data/warehouse-refresh-${day}`;
 
     run("git", ["init", "--bare", "-b", "main", remote], root);
@@ -269,6 +269,7 @@ test("the warehouse runner preserves its branch when main moves after the first 
 
     mkdirSync(binDir);
     const realGit = run("sh", ["-c", "command -v git"], root).stdout.trim();
+    writeFileSync(join(binDir, "date"), "#!/usr/bin/env bash\nprintf '20260906\\n'\n");
     writeFileSync(
       join(binDir, "git"),
       [
@@ -291,6 +292,7 @@ test("the warehouse runner preserves its branch when main moves after the first 
         "exit 0",
       ].join("\n") + "\n",
     );
+    chmodSync(join(binDir, "date"), 0o755);
     chmodSync(join(binDir, "git"), 0o755);
     chmodSync(join(binDir, "node"), 0o755);
     mkdirSync(join(warehouse, "duckdb"), { recursive: true });
