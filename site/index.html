@@ -913,7 +913,8 @@
   .contracts-analytics-coverage[open]>summary::after{content:" ▴"}
   .contracts-analytics-coverage[open]{margin-top:22px;padding-top:17px;border-top:1px solid var(--rule)}
   .contracts-analytics-coverage-body{margin-top:12px}
-  .contracts-analytics-coverage h3{margin:0 0 5px;font:700 1.15rem/1.2 var(--font-display);color:var(--ink)}
+  #contracts-analytics-coverage-heading{margin:0 0 5px;font:700 1.15rem/1.2 var(--font-display);color:var(--ink)}
+  #contracts-analytics-coverage-heading:has(+ #contracts-analytics-coverage[hidden]){display:none}
   .contracts-analytics-coverage-deck,.contracts-analytics-coverage-note{margin:0;color:var(--ink-soft);font:13px/1.45 ui-sans-serif,system-ui,sans-serif}
   .contracts-analytics-coverage-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:12px 0}
   .contracts-analytics-coverage-controls .field{min-width:190px;flex:1 1 190px}
@@ -2302,9 +2303,9 @@
       <div class="contracts-analytics-timing" id="contracts-analytics-timing" hidden role="group" aria-labelledby="contracts-analytics-heading"></div>
       <ol class="contracts-analytics-groups" id="contracts-analytics-groups"></ol>
       <p class="contracts-analytics-note" id="contracts-analytics-note"></p>
+      <h3 id="contracts-analytics-coverage-heading" data-i18n="analytics_coverage_heading">City Record match coverage</h3>
       <details class="contracts-analytics-coverage" id="contracts-analytics-coverage">
         <summary id="contracts-analytics-coverage-disclosure">
-          <h3 id="contracts-analytics-coverage-heading" data-i18n="analytics_coverage_heading">City Record match coverage</h3>
           <span data-i18n="analytics_coverage_disclosure">Data coverage/methodology</span>
         </summary>
         <div class="contracts-analytics-coverage-body">

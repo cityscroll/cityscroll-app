@@ -12,14 +12,14 @@
       "population": "measured",
       "viewport": {"width": 1440, "height": 900},
       "route": "/browse/contracts/",
-      "sha256": "b328eb5e108a9f8995e73dbd24d69937ddda7ff45ae8dfd5fe462562f3c8dd87"
+      "sha256": "26fa1d4bfad11a66b60a724e59a18ab02b339267c9ce4b3a83b65415ad38b760"
     },
     {
       "assertion": "Opening Market context shows the five population headings: what is large, two distinct facts, this buyer's registered contracting history, who receives this contract value, and City Record match coverage.",
       "population": "measured",
       "viewport": {"width": 1440, "height": 900},
       "route": "/browse/contracts/",
-      "sha256": "63ce0096240e3b2b633d95344475767317c3f33928764d64ebaf641d788aaeca"
+      "sha256": "58cffae018ee2d805b6c731b9ac12debed52f25749ad5762851cf77baff5c9e7"
     },
     {
       "assertion": "At 390 by 844 the first open solicitation card starts at y=596, above the fold.",
@@ -40,7 +40,7 @@
       "population": "measured",
       "viewport": {"width": 1440, "height": 900},
       "route": "/browse/contracts/?mode=award&ap_contract_id=CT184620268807153",
-      "sha256": "2207fb53e4c4f4ba7b448040af7892318bf949cc20d3b0c288e2ae98e171ee91"
+      "sha256": "c0083b32240c2f2e0f6759165c6a958b70777f71c7a224b658e587712b701b04"
     }
   ]
 }
