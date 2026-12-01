@@ -851,6 +851,10 @@ async function renderAnalyticalProjection(rows){
   if(mode!=="award") return;
   const projection=Array.isArray(rows) ? { registered_contract: { rows } } : (rows || {});
   const urlFilters=analyticalUrlFilters();
+  // A link that names an analytical selection (a buyer, year, contract, or the
+  // coverage anchor) lands on that answer, so its Market context drawer opens.
+  const marketContext=$("#contracts-market-context");
+  if(marketContext&&(location.hash==="#contracts-analytics-coverage"||[...new URLSearchParams(location.search).keys()].some((key)=>key.startsWith("ap_")))) marketContext.open=true;
   const fact=urlFilters.fact === "payment" ? "payment" : "registered_contract";
   const selectedControl=$("#analytics-fact");
   if(selectedControl) selectedControl.value=fact;
