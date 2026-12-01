@@ -118,8 +118,21 @@ fi
 # Optionally publish R2-backed datasets BEFORE Git staging so datasets marked
 # git_commit=false in r2-data-plane-datasets.json are only omitted from Git
 # commits after their immutable R2 release and production channel flip succeed.
+#
+# This host is the one production-channel writer. The publisher refuses a
+# remote production write that does not name its writer, and holds an exclusive
+# per-bucket-and-channel lock (outside this disposable checkout) from the first
+# pointer read through readback; a blocked run exits before any pointer I/O.
+#
+# Release groups (the procurement pilot) stage separately from activation:
+#   CITYSCROLL_R2_STAGE_GROUPS=1     stage each group's cohort from this run;
+#                                    no pointer is read or written.
+#   CITYSCROLL_R2_ACTIVATE_GROUPS=1  also promote the staged cohort on the
+#                                    channel and leave group members to the
+#                                    group. Unset by default.
 r2_published=0
 if [ -n "${CITYSCROLL_R2_PUBLISH_BUCKET:-}" ]; then
+  export CITYSCROLL_R2_PRODUCTION_WRITER="${CITYSCROLL_R2_PRODUCTION_WRITER:-mini-warehouse-refresh}"
   r2_args=(
     --registry "$SCRIPT_DIR/r2-data-plane-datasets.json"
     --tier "${CITYSCROLL_R2_PUBLISH_TIER:-all}"
@@ -129,8 +142,36 @@ if [ -n "${CITYSCROLL_R2_PUBLISH_BUCKET:-}" ]; then
   if [ -n "${CITYSCROLL_R2_TOKEN_FILE:-}" ]; then
     r2_args+=(--token-file "$CITYSCROLL_R2_TOKEN_FILE")
   fi
+  group_extra_flags=()
+  if [ "${CITYSCROLL_R2_STAGE_GROUPS:-0}" = "1" ]; then
+    mkdir -p .artifacts
+    set +e
+    node tools/publish_data_release.mjs "${r2_args[@]}" --stage-group procurement \
+      --producer-commit "$(git rev-parse HEAD)" --run-id "$DATA_BRANCH" \
+      --receipt-out .artifacts/r2-group-stage-receipt.json
+    group_status=$?
+    set -e
+    if [ "$group_status" -eq 0 ] && [ "${CITYSCROLL_R2_ACTIVATE_GROUPS:-0}" = "1" ]; then
+      staged_group_id="$(node -e 'process.stdout.write(JSON.parse(require("fs").readFileSync(".artifacts/r2-group-stage-receipt.json","utf8")).group_id)')"
+      set +e
+      node tools/publish_data_release.mjs "${r2_args[@]}" --promote-group procurement \
+        --group-id "$staged_group_id" --app-commit "$(git rev-parse HEAD)" \
+        --receipt-out .artifacts/r2-group-promotion-receipt.json
+      group_status=$?
+      set -e
+      if [ "$group_status" -eq 0 ]; then
+        group_extra_flags+=(--skip-group-members)
+      fi
+    fi
+    if [ "$group_status" -ne 0 ]; then
+      echo "R2 release-group publication exited $group_status; the active group is unchanged and staged work is kept for retry." >&2
+      if [ "$rebuild_status" -eq 0 ]; then
+        rebuild_status="$group_status"
+      fi
+    fi
+  fi
   set +e
-  node tools/publish_data_release.mjs "${r2_args[@]}"
+  node tools/publish_data_release.mjs "${r2_args[@]}" ${group_extra_flags[@]+"${group_extra_flags[@]}"}
   r2_status=$?
   set -e
   if [ "$r2_status" -eq 0 ]; then

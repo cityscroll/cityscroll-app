@@ -1,0 +1,37 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/data-plane-release-groups",
+  "status": "implemented",
+  "fingerprint": "data-plane-release-groups.v1-staged-cohort-single-writer",
+  "updated_at": "2026-12-01T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "data-plane-publisher-cli",
+      "path": "tools/publish_data_release.mjs"
+    },
+    {
+      "id": "release-group-stage-promote-rollback",
+      "path": "tools/lib/data_release_group.mjs"
+    },
+    {
+      "id": "channel-writer-exclusive-lock",
+      "path": "tools/lib/data_release_writer_lock.mjs"
+    },
+    {
+      "id": "channel-document-group-pointer",
+      "path": "worker/src/lib/data_plane_manifest.mjs"
+    },
+    {
+      "id": "release-group-registry",
+      "path": "ops/first-class-refresh/r2-data-plane-datasets.json"
+    },
+    {
+      "id": "release-group-regressions",
+      "path": "test/data_plane_release_group.test.mjs"
+    },
+    {
+      "id": "data-plane-publisher-regressions",
+      "path": "test/data_plane_r2.test.mjs"
+    }
+  ]
+}

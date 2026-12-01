@@ -2,6 +2,30 @@
   "schema": "cityscroll.r2_data_plane_datasets.v1",
   "bucket": "cityscroll-data",
   "channel": "production",
+  "release_groups": {
+    "procurement": {
+      "description": "The shared procurement read model and the award links derived beside it. Both are produced by one warehouse run and move together; a reader sees one group or the other, never a mix.",
+      "schema_major": 1,
+      "max_vintage_skew_hours": 6,
+      "members": [
+        {
+          "dataset_id": "shared-procurement-read-model",
+          "document": "site/data/shared_procurement_read_model.json",
+          "document_schema": "cityscroll.shared_procurement_read_model.v1",
+          "vintage_field": "generated_at",
+          "source_policy_id": "contracts-procurement-rows",
+          "shard_coverage": { "field": "shards", "path_key": "path", "directory": "data/shared_procurement_read_model" }
+        },
+        {
+          "dataset_id": "money-award-links",
+          "document": "site/data/money_award_links.json",
+          "document_schema": "cityscroll.money_award_links.v1",
+          "vintage_field": "generated_at",
+          "source_policy_id": "contracts-award-links"
+        }
+      ]
+    }
+  },
   "datasets": [
     {
       "dataset_id": "open-notice-document-listings",

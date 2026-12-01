@@ -7,11 +7,20 @@
  *   objects/<sha256>                          immutable content-addressed blob
  *   releases/<dataset_id>/<release_id>.json   immutable per-dataset snapshot
  *   channels/<channel>.json                   atomic per-dataset pointer + route table
+ *   groups/<group_name>/<group_id>.json       immutable release-group descriptor
+ *   receipts/<group_name>/<receipt_id>.json   immutable stage/promotion/rollback/failure receipt
+ *
+ * A release group names one release per member dataset. The channel document
+ * carries the active group under `groups.<group_name>`; a reader that predates
+ * groups ignores that key and keeps reading `datasets` and `routes`.
  */
 
 export const CHANNEL_SCHEMA = "cityscroll.data_plane_channel.v1";
 export const RELEASE_SCHEMA = "cityscroll.data_plane_dataset_release.v1";
 export const EVENT_SCHEMA = "cityscroll.data_plane_event.v1";
+export const GROUP_SCHEMA = "cityscroll.data_plane_release_group.v1";
+export const RECEIPT_SCHEMA = "cityscroll.data_plane_group_receipt.v1";
+export const GROUP_NAME_RE = /^[a-z0-9][a-z0-9_-]{0,63}$/;
 export const SHA256_RE = /^[a-f0-9]{64}$/;
 export const DATASET_ID_RE = /^[a-z0-9][a-z0-9_-]{0,63}$/;
 export const CHANNEL_NAME_RE = /^[a-z0-9][a-z0-9_-]{0,31}$/;
@@ -56,6 +65,26 @@ export function eventKeyFor(datasetId, eventId) {
     throw new Error(`invalid event_id: ${eventId}`);
   }
   return `events/${datasetId}/${eventId}.json`;
+}
+
+export function groupKeyFor(groupName, groupId) {
+  if (!GROUP_NAME_RE.test(String(groupName || ""))) {
+    throw new Error(`invalid group name: ${groupName}`);
+  }
+  if (!/^[a-zA-Z0-9._-]{4,128}$/.test(String(groupId || ""))) {
+    throw new Error(`invalid group_id: ${groupId}`);
+  }
+  return `groups/${groupName}/${groupId}.json`;
+}
+
+export function receiptKeyFor(groupName, receiptId) {
+  if (!GROUP_NAME_RE.test(String(groupName || ""))) {
+    throw new Error(`invalid group name: ${groupName}`);
+  }
+  if (!/^[a-zA-Z0-9._-]{4,160}$/.test(String(receiptId || ""))) {
+    throw new Error(`invalid receipt_id: ${receiptId}`);
+  }
+  return `receipts/${groupName}/${receiptId}.json`;
 }
 
 export function channelKeyFor(channel = "production") {
@@ -188,5 +217,18 @@ export function applyReleaseToChannel(existingChannel, release, { updatedAt = ne
     updated_at: updatedAt,
     datasets: sortedDatasets,
     routes: sortedRoutes,
+    // A single-dataset update never rewrites the group pointer it does not own.
+    ...(base.groups && Object.keys(base.groups).length ? { groups: base.groups } : {}),
   };
+}
+
+/**
+ * The active release group, by name, that lists `datasetId` as a member (or
+ * null). A member dataset moves only with its group, never alone.
+ */
+export function activeGroupOwning(channelDoc, datasetId) {
+  for (const [name, group] of Object.entries(channelDoc?.groups || {})) {
+    if (group?.members && Object.hasOwn(group.members, datasetId)) return { name, ...group };
+  }
+  return null;
 }
