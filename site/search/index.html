@@ -122,6 +122,21 @@
   [data-primary-context="search"] .home-cta{display:none}
   [data-primary-context="search"] .ask-cityscroll,
   [data-primary-context="search"] .ask-context{display:none}
+  /* Contracts is a working list. Keep the homepage modules and the letterpress
+     nameplate off this lens so the first open solicitation starts on screen. */
+  body:has(#tab-money.active) .home-local-entry,
+  body:has(#tab-money.active) .home-topic-entry,
+  body:has(#tab-money.active) .now-entry-row,
+  body:has(#tab-money.active) .cr-rule--mid,
+  body:has(#tab-money.active) .cr-tagline,
+  body:has(#tab-money.active) .browse-facet-label{display:none}
+  body:has(#tab-money.active) .brand-lockup--masthead .brand-mark{width:28px;height:28px}
+  body:has(#tab-money.active) .brand-lockup--masthead .cr-title{font-size:1.35rem;line-height:1;margin:0}
+  body:has(#tab-money.active) .nameplate{padding:2px 0}
+  body:has(#tab-money.active) .masthead .wrap{padding-top:8px}
+  body:has(#tab-money.active) .browse-child-nav{margin-top:4px;padding:4px 8px 0}
+  body:has(#tab-money.active) .browse-child-tabs{display:flex;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto}
+  body:has(#tab-money.active) .browse-child-tabs .tabbtn{flex:0 0 auto;min-height:32px;padding:6px 10px}
   .money-domain-intro .home-cta{max-width:none;margin:12px 0 0;padding:12px 14px 10px;text-align:left}
   .money-domain-intro .home-cta-form{justify-content:flex-start}
   .home-topic-support{max-width:680px;margin:0 auto;padding:10px 0 32px;color:var(--muted);font:14px/1.5 ui-sans-serif,system-ui,sans-serif;text-align:center}
@@ -898,7 +913,8 @@
   .contracts-analytics-coverage[open]>summary::after{content:" ▴"}
   .contracts-analytics-coverage[open]{margin-top:22px;padding-top:17px;border-top:1px solid var(--rule)}
   .contracts-analytics-coverage-body{margin-top:12px}
-  .contracts-analytics-coverage h3{margin:0 0 5px;font:700 1.15rem/1.2 var(--font-display);color:var(--ink)}
+  #contracts-analytics-coverage-heading{margin:0 0 5px;font:700 1.15rem/1.2 var(--font-display);color:var(--ink)}
+  #contracts-analytics-coverage-heading:has(+ #contracts-analytics-coverage[hidden]){display:none}
   .contracts-analytics-coverage-deck,.contracts-analytics-coverage-note{margin:0;color:var(--ink-soft);font:13px/1.45 ui-sans-serif,system-ui,sans-serif}
   .contracts-analytics-coverage-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:12px 0}
   .contracts-analytics-coverage-controls .field{min-width:190px;flex:1 1 190px}
@@ -948,6 +964,19 @@
   @media(max-width:900px){.contracts-analytics-timing{grid-template-columns:repeat(3,minmax(0,1fr))}}
   @media(max-width:680px){.contracts-analytics{padding:15px 13px}.buyer-history-metrics,.buyer-history-inspect-fields{grid-template-columns:minmax(0,1fr)}.contracts-analytics-timing{grid-template-columns:repeat(2,minmax(0,1fr))}.contracts-analytics-group{grid-template-columns:minmax(0,1fr)}.contracts-analytics-group-meta{text-align:start;white-space:normal}}
   .money-method-slot{min-height:calc(var(--space-8) + var(--space-5) + var(--space-1))}
+  .lens-toolbar.money-toolbar{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(8rem,.7fr) auto;gap:var(--space-2);align-items:end}
+  .lens-toolbar.money-toolbar .field{margin:0}
+  #money-mode-rail{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:var(--space-2)}
+  #money-mode-rail .ui-filter-chip{flex:0 0 auto;white-space:nowrap}
+  .money-below-results{margin-top:var(--space-5)}
+  #contracts-market-context{margin:var(--space-2) 0}
+  .money-title-published{display:block;margin-top:2px;color:var(--ink-soft);font:400 12px/1.35 var(--font-sc)}
+  .money-connection-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+  .money-wincitywork{margin:6px 0 0;font:600 13px/1.3 var(--font-sc)}
+  @media(max-width:720px){
+    .lens-toolbar.money-toolbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .lens-toolbar.money-toolbar .field.kw{grid-column:1 / -1}
+  }
   .lens-search-state{margin:var(--space-3) 0 0}
   .lens-search-state:empty{display:none}
   .lens-resultbar{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);flex-wrap:wrap;margin:var(--space-3) 0 var(--space-1)}
@@ -960,6 +989,56 @@
     .lens-more-content{width:min(94vw,440px)}
     .money-facet-rails{grid-template-columns:minmax(0,1fr)}
     .money-method-slot{min-height:0}
+  }
+  #tab-money.tabpane{padding-top:var(--space-2)}
+  #tab-money .money-domain-intro{margin-bottom:var(--space-1);padding-bottom:var(--space-1)}
+  #tab-money .lens-intro-heading{margin-bottom:2px}
+  #tab-money .lens-intro-deck{margin:0;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  #tab-money .lens-intro-signpost{display:none}
+  #tab-money .money-facet-rail{display:flex;align-items:center;gap:6px;min-width:0}
+  #tab-money .lens-primary-label{margin:0;white-space:nowrap}
+  #tab-money #money-method-primary:not([hidden]){display:flex;align-items:center;gap:6px;min-width:0}
+  #tab-money .money-facet-rails{grid-template-columns:minmax(0,1fr) auto;margin-top:var(--space-1)}
+  #tab-money .lens-primary-rail{margin-top:2px}
+  #tab-money .money-method-slot{min-height:0}
+  #tab-money #methodfacet{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:var(--space-2)}
+  #tab-money #methodfacet .chip{flex:0 0 auto;white-space:nowrap}
+  #tab-money .ask-context{display:none}
+  #tab-money .nlbox{margin-top:var(--space-2)}
+  #tab-money .lens-resultbar{margin-top:var(--space-1);margin-bottom:0}
+  #tab-money .grid{margin-top:var(--space-2)}
+  #tab-money .panel .panelbar{padding:4px 10px;align-items:center;flex-wrap:nowrap}
+  #tab-money .panel .panelbar h2{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #tab-money .panelbar .export-actions{flex:1 1 auto;flex-wrap:nowrap;overflow-x:auto;min-width:0}
+  #tab-money #money-export-band{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;min-width:0}
+  #tab-money .panelbar .export-control{flex:0 0 auto}
+  #list .contracts-freshness-note,
+  #list .contracts-scope-receipt,
+  #list .scoped-history-note{margin:4px 8px 0;padding:4px 8px;font-size:12px;line-height:1.3}
+  #list .contracts-scope-receipt[hidden]{display:none}
+  #contracts-market-context:not([open]) > :not(summary){display:none}
+  @media(max-width:720px){
+    body:has(#tab-money.active) .masthead .lang-switcher{position:absolute;width:auto;margin:0;top:4px;inset-inline-end:8px}
+    body:has(#tab-money.active) .nameplate{padding-inline-end:11rem}
+    body:has(#tab-money.active) .brand-lockup--masthead{max-width:100%}
+    body:has(#tab-money.active) .brand-lockup--masthead .cr-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(1rem,4.6vw,1.35rem)}
+    #tab-money .lens-intro-deck,#tab-money .lens-intro-signpost{display:none}
+    #tab-money .money-domain-intro{margin:0;padding:0}
+    #tab-money .lens-toolbar.money-toolbar{gap:6px}
+    #tab-money .lens-toolbar.money-toolbar .field{display:flex;align-items:center;gap:6px;margin:0;min-width:0}
+    #tab-money .lens-toolbar.money-toolbar .field label{margin:0;white-space:nowrap}
+    #tab-money .lens-toolbar.money-toolbar :is(input,select){min-width:0;width:100%}
+    #tab-money .lens-toolbar-actions{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;overflow-x:auto;grid-column:1 / -1}
+    #tab-money .nlbox{display:none}
+    #tab-money .money-method-slot{display:none}
+    #tab-money .money-facet-rail{display:flex;align-items:center;gap:6px;min-width:0}
+    #tab-money .lens-primary-label{margin:0;white-space:nowrap}
+    #tab-money #money-method-primary{display:flex;align-items:center;gap:6px;min-width:0}
+    #tab-money .lens-resultbar{flex-wrap:nowrap;align-items:center}
+    #tab-money .lens-sort{flex-wrap:nowrap}
+    #tab-money .grid{margin-top:0}
+    #contracts-market-context{margin:0}
+    #tab-money .panel .panelbar{padding:2px 8px}
   }
   .tax-lien-panel{margin:0 0 20px;padding:18px;background:var(--card);border:1px solid var(--rule);border-inline-start:5px solid var(--oxblood);border-radius:10px;box-shadow:var(--shadow)}
   .parcel-biography-panel{margin:0 0 20px;padding:18px;background:var(--card);border:1px solid var(--rule);border-inline-start:5px solid var(--green);border-radius:10px;box-shadow:var(--shadow)}
@@ -2024,10 +2103,10 @@
       </form>
     </section>
     <div class="home-cta" id="homeCta">
-        <p class="home-cta-prompt" id="homeCtaPrompt" data-i18n="browse_cta_prompt">Want email updates on this?</p>
-        <p class="home-cta-action"><a href="/following/?onboarding=1" id="homeCtaTopics" data-i18n="home_cta_topics">Choose what to follow</a></p>
-        <p class="home-cta-session"><a id="homeCtaManage" href="/following/#your-following" data-i18n="home_cta_open_watches" hidden>Open your watches</a></p>
-      </div>
+              <p class="home-cta-prompt" id="homeCtaPrompt" data-i18n="browse_cta_prompt">Want email updates on this?</p>
+              <p class="home-cta-action"><a href="/following/?onboarding=1" id="homeCtaTopics" data-i18n="home_cta_topics">Choose what to follow</a></p>
+              <p class="home-cta-session"><a id="homeCtaManage" href="/following/#your-following" data-i18n="home_cta_open_watches" hidden>Open your watches</a></p>
+            </div>
     <div class="cr-rule cr-rule--mid"></div>
     <nav class="now-entry-row" aria-label="Primary">
       <a class="now-entry" href="/now/"><strong data-i18n="now_title">Now</strong><span data-i18n="now_entry_link">See deadlines and upcoming events</span></a>
@@ -2174,43 +2253,33 @@
       <p class="lens-intro-deck" id="money-intro-deck" data-i18n="money_intro_open">Solicitations still accepting responses. Registered contracts, including small purchases and PASSPort-only registrations, are in Recent Awards.</p>
       <p class="lens-intro-signpost" id="money-awards-signpost"><a href="/browse/contracts/?mode=award" data-i18n="money_intro_awards_cta">See registered contracts in Recent Awards</a></p>
       
-      <details class="lens-method money-method">
-        <summary class="lens-method-summary" data-i18n="property_how_it_works">How this list works</summary>
-        <p class="money-how-modes" data-i18n="money_how_modes">Open RFPs lists solicitations still accepting responses. Recent Awards lists awarded and registered contracts, including small purchases and PASSPort-only registrations.</p>
-        <div class="contract-example-list">
-          <div class="contract-example">
-            <a href="#matter/84124P0003001"><span lang="en" dir="ltr">21st Avenue bridge engineering</span><code>84124P0003001</code></a>
-            <button type="button" class="mini" data-matter-copy="84124P0003001" data-i18n="copy_link_btn">Copy link</button>
-          </div>
-          <div class="contract-example">
-            <a href="#matter/06820P8165KXLR002"><span lang="en" dir="ltr">Bronx prevention services</span><code>06820P8165KXLR002</code></a>
-            <button type="button" class="mini" data-matter-copy="06820P8165KXLR002" data-i18n="copy_link_btn">Copy link</button>
-          </div>
-          <div class="contract-example">
-            <a href="#matter/07124N0007001R001"><span lang="en" dir="ltr">Emergency hotel management</span><code>07124N0007001R001</code></a>
-            <button type="button" class="mini" data-matter-copy="07124N0007001R001" data-i18n="copy_link_btn">Copy link</button>
-          </div>
-          <div class="contract-example">
-            <a href="#matter/82626B0029001"><span lang="en" dir="ltr">Owls Head settling-system rehabilitation</span><code>82626B0029001</code></a>
-            <button type="button" class="mini" data-matter-copy="82626B0029001" data-i18n="copy_link_btn">Copy link</button>
-          </div>
-        </div>
-      </details>
+      
     </div>
     <div class="lens-toolbar money-toolbar">
       <div class="field kw">
         <label for="kw" data-i18n="keyword_label">Keyword</label>
         <input type="text" id="kw" placeholder="shelter, IT, construction, security…" data-i18n-placeholder="kw_placeholder_money">
       </div>
-      <div class="lens-toolbar-actions">
+            <div class="field">
+                      <label for="agency" data-i18n="agency_label">Agency</label>
+                      <select id="agency"><option value="" data-i18n="all_agencies_loading">All agencies — loading…</option></select>
+                    </div>
+      <div class="field" id="minwrap">
+                      <label for="minamt" data-i18n="min_award_label">Min award $</label>
+                      <select id="minamt">
+                        <option value="" data-i18n="min_award_any">Any</option>
+                        <option value="100000">$100K+</option>
+                        <option value="1000000">$1M+</option>
+                        <option value="10000000">$10M+</option>
+                        <option value="100000000">$100M+</option>
+                      </select>
+                    </div>
+<div class="lens-toolbar-actions">
         <details class="utility-overflow lens-more-filters" id="money-more-filters">
           <summary class="act mini lens-more-summary"><span data-i18n="property_more_filters">More filters</span><span class="lens-filter-badge" id="money-filter-badge" hidden></span></summary>
           <div class="utility-overflow-content lens-more-content">
             <div class="lens-controls-grid">
-              <div class="field">
-                <label for="agency" data-i18n="agency_label">Agency</label>
-                <select id="agency"><option value="" data-i18n="all_agencies_loading">All agencies — loading…</option></select>
-              </div>
+              
               <div class="field borough-scope-field">
                 <div class="field-label" id="moneyboro-label" data-i18n="borough_label">Borough</div>
                 <div id="money-borough-rail" role="group" aria-labelledby="moneyboro-label"></div>
@@ -2226,16 +2295,17 @@
                 <div id="moneycouncil-facets" class="chiprow district-facet-rail" role="group" aria-labelledby="moneycouncil-label"></div>
                 <select id="moneycouncil" hidden aria-hidden="true" tabindex="-1" aria-label="Council district" data-i18n-aria="money_council_district_label"><option value="" data-i18n="money_district_any">Any district</option></select>
               </div>
-              <div class="field" id="minwrap">
-                <label for="minamt" data-i18n="min_award_label">Min award $</label>
-                <select id="minamt">
-                  <option value="" data-i18n="min_award_any">Any</option>
-                  <option value="100000">$100K+</option>
-                  <option value="1000000">$1M+</option>
-                  <option value="10000000">$10M+</option>
-                  <option value="100000000">$100M+</option>
-                </select>
-              </div>
+              
+            
+              <div class="money-facet-rail" role="group" aria-labelledby="money-location-label">
+                      <div class="property-rail-label lens-primary-label" id="money-location-label" data-i18n="money_location_basis_label">Response location basis</div>
+                      <nav class="chiprow lens-primary-rail" id="money-location-rail" aria-labelledby="money-location-label">
+                        <button type="button" class="ui-filter-chip" data-money-location-basis="contract_action_address" data-scope-edge="money.location.contract_action_address" data-filter-href="/near-you/?v=0&amp;lens=money&amp;basis=contract_action_address&amp;facet=%7B%22mode%22%3A%22allrfp%22%7D" aria-pressed="true"><span data-i18n="money_location_basis_response">Any response address</span></button>
+                        <button type="button" class="ui-filter-chip" data-money-location-basis="submission_address" data-scope-edge="money.location.submission_address" data-filter-href="/near-you/?v=0&amp;lens=money&amp;basis=contract_action_address&amp;facet=%7B%22mode%22%3A%22allrfp%22%2C%22actionBasis%22%3A%22submission_address%22%7D" aria-pressed="false"><span data-i18n="money_location_basis_submission">Located by submission address</span></button>
+                        <button type="button" class="ui-filter-chip" data-money-location-basis="pre_bid_venue" data-scope-edge="money.location.pre_bid_venue" data-filter-href="/near-you/?v=0&amp;lens=money&amp;basis=contract_action_address&amp;facet=%7B%22mode%22%3A%22allrfp%22%2C%22actionBasis%22%3A%22pre_bid_venue%22%7D" aria-pressed="false"><span data-i18n="money_location_basis_prebid">Located by pre-bid venue</span></button>
+                        <button type="button" class="ui-filter-chip" data-money-location-basis="document_pickup" data-scope-edge="money.location.document_pickup" data-filter-href="/near-you/?v=0&amp;lens=money&amp;basis=contract_action_address&amp;facet=%7B%22mode%22%3A%22allrfp%22%2C%22actionBasis%22%3A%22document_pickup%22%7D" aria-pressed="false"><span data-i18n="money_location_basis_pickup">Located by document-pickup address</span></button>
+                      </nav>
+                    </div>
             </div>
           </div>
         </details>
@@ -2255,15 +2325,7 @@
           <button type="button" class="ui-filter-chip" data-money-mode="archive" data-scope-edge="money.mode.archive" aria-pressed="false"><span data-i18n="head_archive">Archived awards and contracts</span></button>
         </nav>
       </div>
-      <div class="money-facet-rail" role="group" aria-labelledby="money-location-label">
-        <div class="property-rail-label lens-primary-label" id="money-location-label" data-i18n="money_location_basis_label">Response location basis</div>
-        <nav class="chiprow lens-primary-rail" id="money-location-rail" aria-labelledby="money-location-label">
-          <button type="button" class="ui-filter-chip" data-money-location-basis="contract_action_address" data-scope-edge="money.location.contract_action_address" data-filter-href="/near-you/?v=0&amp;lens=money&amp;basis=contract_action_address&amp;facet=%7B%22mode%22%3A%22allrfp%22%7D" aria-pressed="true"><span data-i18n="money_location_basis_response">Any response address</span></button>
-          <button type="button" class="ui-filter-chip" data-money-location-basis="submission_address" data-scope-edge="money.location.submission_address" data-filter-href="/near-you/?v=0&amp;lens=money&amp;basis=contract_action_address&amp;facet=%7B%22mode%22%3A%22allrfp%22%2C%22actionBasis%22%3A%22submission_address%22%7D" aria-pressed="false"><span data-i18n="money_location_basis_submission">Located by submission address</span></button>
-          <button type="button" class="ui-filter-chip" data-money-location-basis="pre_bid_venue" data-scope-edge="money.location.pre_bid_venue" data-filter-href="/near-you/?v=0&amp;lens=money&amp;basis=contract_action_address&amp;facet=%7B%22mode%22%3A%22allrfp%22%2C%22actionBasis%22%3A%22pre_bid_venue%22%7D" aria-pressed="false"><span data-i18n="money_location_basis_prebid">Located by pre-bid venue</span></button>
-          <button type="button" class="ui-filter-chip" data-money-location-basis="document_pickup" data-scope-edge="money.location.document_pickup" data-filter-href="/near-you/?v=0&amp;lens=money&amp;basis=contract_action_address&amp;facet=%7B%22mode%22%3A%22allrfp%22%2C%22actionBasis%22%3A%22document_pickup%22%7D" aria-pressed="false"><span data-i18n="money_location_basis_pickup">Located by document-pickup address</span></button>
-        </nav>
-      </div>
+      
       <div class="money-facet-rail" id="moneyquick" role="group" aria-label="Contract timing">
         <nav class="chiprow lens-primary-rail" id="money-temporal-rail" aria-label="Contract timing">
           <button type="button" class="ui-filter-chip" id="closingweek" data-money-temporal="closing_week" data-scope-edge="money.time.closing_week" data-filter-href="#money?closing=week" aria-pressed="false" data-i18n="closing_this_week">Closing this week</button>
@@ -2293,7 +2355,9 @@
       </div>
     </div>
 
-    <section class="contracts-analytics" id="contracts-analytics" hidden aria-labelledby="contracts-analytics-heading">
+    <details class="money-market-context" id="contracts-market-context">
+      <summary data-i18n="money_market_context">Market context</summary>
+      <section class="contracts-analytics" id="contracts-analytics" aria-labelledby="contracts-analytics-heading">
       <div class="contracts-analytics-head">
         <p class="contracts-analytics-kicker" id="contracts-analytics-kicker" data-i18n="analytics_compare_kicker">Compare / Overview</p>
         <h2 id="contracts-analytics-heading" data-i18n="analytics_overview_heading">What is large in this population?</h2>
@@ -2313,12 +2377,12 @@
         <div class="field"><label for="analytics-max" data-i18n="analytics_max_current">Maximum current value</label><input id="analytics-max" type="number" min="0" step="1000" placeholder="No maximum" data-i18n-placeholder="analytics_no_maximum"></div>
       </div>
       <p class="contracts-analytics-fact-status" id="contracts-analytics-fact-status" role="status" hidden></p>
-      <section class="contracts-analytics-fact-comparison" id="contracts-analytics-fact-comparison" hidden aria-labelledby="contracts-analytics-fact-comparison-heading">
+      <section class="contracts-analytics-fact-comparison" id="contracts-analytics-fact-comparison" aria-labelledby="contracts-analytics-fact-comparison-heading">
         <h3 id="contracts-analytics-fact-comparison-heading" data-i18n="analytics_fact_comparison_heading">Two distinct facts for this selection</h3>
         <div class="contracts-analytics-fact-comparison-cards" id="contracts-analytics-fact-comparison-cards"></div>
         <p class="contracts-analytics-fact-comparison-note" data-i18n="analytics_fact_comparison_note">Registered value describes contract authorization. Actual payments describe cash outlays from Checkbook NYC, the Comptroller's spending ledger.</p>
       </section>
-      <section class="buyer-history" id="buyer-history" hidden aria-labelledby="buyer-history-heading">
+      <section class="buyer-history" id="buyer-history" aria-labelledby="buyer-history-heading">
         <h3 id="buyer-history-heading" data-i18n="buyer_history_heading">This buyer's registered contracting history</h3>
         <p class="buyer-history-scope" id="buyer-history-scope" role="status"></p>
         <div class="buyer-history-metrics" id="buyer-history-metrics" role="group" aria-labelledby="buyer-history-heading"></div>
@@ -2329,7 +2393,7 @@
         <div class="buyer-history-cases" id="buyer-history-cases" hidden></div>
         <section class="buyer-history-inspect" id="buyer-history-inspect" hidden aria-labelledby="buyer-history-inspect-heading"></section>
       </section>
-      <section class="contracts-analytics-concentration" id="contracts-analytics-concentration" hidden aria-labelledby="contracts-analytics-concentration-heading">
+      <section class="contracts-analytics-concentration" id="contracts-analytics-concentration" aria-labelledby="contracts-analytics-concentration-heading">
         <h3 id="contracts-analytics-concentration-heading">Who receives this contract value?</h3>
         <p class="contracts-analytics-concentration-deck" id="contracts-analytics-concentration-deck">Vendor shares within the selected agency.</p>
         <p class="contracts-analytics-concentration-denominator" id="contracts-analytics-concentration-denominator" role="status"></p>
@@ -2340,10 +2404,12 @@
       <div class="contracts-analytics-timing" id="contracts-analytics-timing" hidden role="group" aria-labelledby="contracts-analytics-heading"></div>
       <ol class="contracts-analytics-groups" id="contracts-analytics-groups"></ol>
       <p class="contracts-analytics-note" id="contracts-analytics-note"></p>
+      <h3 id="contracts-analytics-coverage-heading" data-i18n="analytics_coverage_heading">City Record match coverage</h3>
       <details class="contracts-analytics-coverage" id="contracts-analytics-coverage">
-        <summary id="contracts-analytics-coverage-disclosure" data-i18n="analytics_coverage_disclosure">Data coverage/methodology</summary>
+        <summary id="contracts-analytics-coverage-disclosure">
+          <span data-i18n="analytics_coverage_disclosure">Data coverage/methodology</span>
+        </summary>
         <div class="contracts-analytics-coverage-body">
-          <h3 id="contracts-analytics-coverage-heading" data-i18n="analytics_coverage_heading">City Record match coverage</h3>
           <p class="contracts-analytics-coverage-deck" data-i18n="analytics_coverage_deck">CityScroll found or did not find an exact City Record award notice for each registered contract. Contracts without a PIN remain a separate missing-evaluation state.</p>
           <div class="contracts-analytics-coverage-controls" role="group" aria-label="City Record coverage controls" data-i18n-aria="analytics_coverage_controls_aria">
             <div class="field"><label for="analytics-coverage-threshold" data-i18n="analytics_coverage_threshold">Minimum registered value</label><select id="analytics-coverage-threshold"><option value="100000" selected data-i18n="analytics_coverage_over_100k">$100,000 and over</option><option value="0" data-i18n="analytics_coverage_all_values">All registered values</option></select></div>
@@ -2355,7 +2421,7 @@
           <p class="contracts-analytics-coverage-note" id="contracts-analytics-coverage-note"></p>
         </div>
       </details>
-      <div class="contracts-analytics-performance-evidence" id="contracts-analytics-performance-evidence" hidden>
+      <div class="contracts-analytics-performance-evidence" id="contracts-analytics-performance-evidence">
         <h3 id="contracts-analytics-performance-evidence-heading" data-i18n="analytics_evidence_heading">What public performance evidence is available?</h3>
         <p class="contracts-analytics-performance-evidence-deck" data-i18n="analytics_evidence_deck">Financial visibility and public performance evidence are separate. This view counts qualifying public terms and evaluation documents, and it does not assess outcomes.</p>
         <dl class="contracts-analytics-performance-evidence-summary" id="contracts-analytics-performance-evidence-summary"></dl>
@@ -2366,6 +2432,7 @@
         <p class="contracts-analytics-performance-evidence-note" data-i18n="analytics_evidence_note">Coverage counts show whether declared CityScroll sources contain qualifying performance terms or evaluation documents. A no-located-evidence count identifies a source-coverage gap. Service outcomes, vendor blame, and performance scores remain unresolved.</p>
       </div>
     </section>
+    </details>
 
     <div class="grid">
       <div class="panel">
@@ -2395,6 +2462,32 @@
         <div class="detail" id="detail" translate="no"></div>
       </div>
     </div>
+    <div class="money-below-results" id="money-below-results">
+      
+      <details class="lens-method money-method">
+              <summary class="lens-method-summary" data-i18n="property_how_it_works">How this list works</summary>
+              <p class="money-how-modes" data-i18n="money_how_modes">Open RFPs lists solicitations still accepting responses. Recent Awards lists awarded and registered contracts, including small purchases and PASSPort-only registrations.</p>
+              <div class="contract-example-list">
+                <div class="contract-example">
+                  <a href="#matter/84124P0003001"><span lang="en" dir="ltr">21st Avenue bridge engineering</span><code>84124P0003001</code></a>
+                  <button type="button" class="mini" data-matter-copy="84124P0003001" data-i18n="copy_link_btn">Copy link</button>
+                </div>
+                <div class="contract-example">
+                  <a href="#matter/06820P8165KXLR002"><span lang="en" dir="ltr">Bronx prevention services</span><code>06820P8165KXLR002</code></a>
+                  <button type="button" class="mini" data-matter-copy="06820P8165KXLR002" data-i18n="copy_link_btn">Copy link</button>
+                </div>
+                <div class="contract-example">
+                  <a href="#matter/07124N0007001R001"><span lang="en" dir="ltr">Emergency hotel management</span><code>07124N0007001R001</code></a>
+                  <button type="button" class="mini" data-matter-copy="07124N0007001R001" data-i18n="copy_link_btn">Copy link</button>
+                </div>
+                <div class="contract-example">
+                  <a href="#matter/82626B0029001"><span lang="en" dir="ltr">Owls Head settling-system rehabilitation</span><code>82626B0029001</code></a>
+                  <button type="button" class="mini" data-matter-copy="82626B0029001" data-i18n="copy_link_btn">Copy link</button>
+                </div>
+              </div>
+            </details>
+    </div>
+
   </div>
 </section>
 

@@ -53,7 +53,7 @@
     "rejected"
   ],
   "existing_snapshot": {
-    "generated_at": "2026-11-30T19:00:23.633Z",
+    "generated_at": "2026-11-30T22:29:56.845Z",
     "artifacts": {
       "browse_rows": {
         "path": "site/data/procurement_browse_rows.json",
@@ -67,7 +67,7 @@
       },
       "shared_read_model": {
         "path": "site/data/shared_procurement_read_model.json",
-        "sha256": "8fdaae3ba4e8b5fbedd1791dd70ab0df02e6796b4556d3615dbf7b9bbd3dbca4",
+        "sha256": "edebb0497aac7f7462c23619e6f8a63952f0afde966ad57981d548909e5f6b74",
         "object_count": 20782
       }
     },

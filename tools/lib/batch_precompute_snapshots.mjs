@@ -4,6 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { attachOpenNoticeCommodityCategories } from "./open_notice_commodity_category.mjs";
 import { NOTICE_TEXT_FIELDS, attachOpenNoticeWorkSites } from "../../site/open_notice_work_site.mjs";
+import { attachMoneyNoticeDisplay } from "../../site/procurement_title_normalizer.mjs";
 
 // Pure builders for daily resident snapshots. Publisher requests belong to the
 // acquisition commands; browser filters read the resulting artifacts locally.
@@ -355,7 +356,7 @@ export function projectToMoneyRow(row) {
   for (const key of MONEY_DEFAULT_LIST_FIELDS) {
     if (row[key] !== undefined) out[key] = row[key];
   }
-  return out;
+  return attachMoneyNoticeDisplay(out);
 }
 
 export function buildMoneyDefaultOpenSnapshot(rows, { now = new Date() } = {}) {

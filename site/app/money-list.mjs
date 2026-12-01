@@ -1,4 +1,5 @@
 import { noticeDisplayTitle } from "../display_title.mjs";
+import { moneyCardDisplay, moneyNoticeExtrasHtml } from "../procurement_title_normalizer.mjs";
 import { resolveAgencyIdentity } from "../agency_identity.mjs";
 import { scopedHistoryGap as hasScopedHistoryGap } from "../money_scope_consistency.mjs";
 import { moneyClosingWeekHash, moneyLocationBasisHref } from "../money_scope_links.mjs";
@@ -368,6 +369,7 @@ function renderMoneyActiveFilters(){
     minAmount:filter.minAmount, ...moneyNlResolved,
   });
   box.innerHTML=interpretedSearchRowHTML("money", filter, items.map(moneyActiveFilterChip));
+  bindMoneyContractFilterChip(box, analyticalUrlFilters().contract_id, { t, esc: escUiHtml, search });
   const scopeChip=routeScopeFacetChip();
   if(scopeChip) box.insertAdjacentHTML("beforeend",`<div class="active-scope-state" role="status">${scopeChip}</div>`);
   const locationSummary=globalThis.MoneyActionLocations?.moneyLocationFilterSummaryHTML?.(moneyLocationFilter,{t,esc:escUiHtml});
@@ -846,10 +848,13 @@ function renderAnalyticalPaymentProjection(projection, allProjection, urlFilters
 async function renderAnalyticalProjection(rows){
   const panel=$("#contracts-analytics");
   if(!panel) return;
-  panel.hidden=mode!=="award";
   if(mode!=="award") return;
   const projection=Array.isArray(rows) ? { registered_contract: { rows } } : (rows || {});
   const urlFilters=analyticalUrlFilters();
+  // A link that names an analytical selection (a buyer, year, contract, or the
+  // coverage anchor) lands on that answer, so its Market context drawer opens.
+  const marketContext=$("#contracts-market-context");
+  if(marketContext&&(location.hash==="#contracts-analytics-coverage"||[...new URLSearchParams(location.search).keys()].some((key)=>key.startsWith("ap_")))) marketContext.open=true;
   const fact=urlFilters.fact === "payment" ? "payment" : "registered_contract";
   const selectedControl=$("#analytics-fact");
   if(selectedControl) selectedControl.value=fact;
@@ -1101,10 +1106,9 @@ async function search(){
   forceFullHistorySearch = false;
   moneyLoaded = true;
   mode = $("#mode").value;
-  if(mode!=="award" && $("#contracts-analytics")) $("#contracts-analytics").hidden=true;
   const agency = $("#agency").value, kw = $("#kw").value.trim();
   const sort = $("#sort").value, minamt = $("#minamt").value;
-  $("#minwrap").style.display = mode === "award" ? "" : "none";
+  if($("#minwrap")) $("#minwrap").style.display = "";
   $("#minamt").disabled = mode !== "award";
   if(mode !== "open" && closingWeek){ closingWeek = false; setClosingWeekState(false); }
   $("#moneyquick").style.display = mode === "open" ? "" : "none";
@@ -1115,7 +1119,7 @@ async function search(){
     mode="allrfp";
     $("#mode").value="allrfp";
     $("#moneyquick").style.display="none";
-    $("#minwrap").style.display="none";
+    if($("#minwrap")) $("#minwrap").style.display="";
     $("#minamt").disabled=true;
   }
   syncProcurementFacetRails();
@@ -1474,7 +1478,9 @@ function moneyRowHTML(r, i, terms){
   const lead = isAward
     ? (money(r.contract_amount) ? `<span class="tag amt">${money(r.contract_amount)}</span>` : "")
     : deadlineTag(r.due_date);
-  const title = noticeDisplayTitle(r), ev = resultMatchEvidence(title, matchText(r), terms);
+  const shown = moneyCardDisplay(r);
+  const title = shown.display_title || noticeDisplayTitle(r), ev = resultMatchEvidence(title, matchText(r), terms);
+  const extra = moneyNoticeExtrasHtml(r, shown, isAward, t, escUiHtml);
   const mwbeChips = !isAward ? solicitationListChipsHTML(r) : "";
   const actionLocationChip=globalThis.MoneyActionLocations?.moneyActionLocationChipHTML?.(r,{t,esc:escUiHtml})||"";
   const interactions=moneyListCardInteractionsHTML(r,digTitleHTML(title,ev));
@@ -1490,7 +1496,9 @@ function moneyRowHTML(r, i, terms){
       ${reportMarkup}
       <p class="rmeta">${lead}<span class="lineage-slot"></span><span class="ragency" lang="en" dir="ltr">${agencyMention}</span>${vendorMention?` · ${vendorMention}`:""}${projectMention?` · ${projectMention}`:""} · ${fdate(r.start_date)}
         ${r.category_description? " · "+r.category_description : ""}<br>
-        ${usablePin(r.pin)? `<span class="pin">PIN ${r.pin}</span>` : `<span class="pin muted">${t("no_linkable_pin")}</span>`}${typeof moneyPinCandidateChipHTML==="function"?moneyPinCandidateChipHTML(r):""}</p>
+        ${usablePin(r.pin)? `<span class="pin">PIN ${escUiHtml(r.pin)}</span>` : `<span class="pin muted">${t("no_linkable_pin")}</span>`}${extra.epin}${typeof moneyPinCandidateChipHTML==="function"?moneyPinCandidateChipHTML(r):""}
+        ${extra.published}</p>
+      ${extra.after}
       ${mwbeChips}
       ${actionLocationChip}
       ${typeof renderProcurementRowCoverageHtml === "function" ? renderProcurementRowCoverageHtml(r, { translate: t }) : ""}

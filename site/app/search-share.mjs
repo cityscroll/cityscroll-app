@@ -980,6 +980,17 @@ function interpretedSearchRowHTML(lens, filter, suppliedChips){
   return `<div class="nlunderstood searchactive${lens==="money"?" moneyactive":""}"><span role="status">${t("nl_understood_label")} ${chips.join(" ")}</span><button type="button" class="mini"${clearId} data-search-clear="${lens}">${t("clear_filters_btn")}</button></div>`;
 }
 
+function bindMoneyContractFilterChip(box, contractId, { t, esc, search }){
+  if(!contractId || !box) return;
+  box.insertAdjacentHTML("beforeend", `<span class="qchip" data-active-contract-id="${esc(contractId)}">${esc(t("money_active_contract"))} <b>${esc(contractId)}</b> <button type="button" class="mini" data-clear-ap="ap_contract_id">${esc(t("clear_filters_btn"))}</button></span>`);
+  box.querySelector("[data-clear-ap]")?.addEventListener("click", ()=>{
+    const url=new URL(location.href);
+    url.searchParams.delete("ap_contract_id");
+    history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+    search();
+  });
+}
+
 function bindClearSearchState(lens, root){
   const clear=root?.querySelector("[data-search-clear]"); if(!clear) return;
   clear.addEventListener("click",()=>{
@@ -988,7 +999,13 @@ function bindClearSearchState(lens, root){
       $("#mode").value="open"; $("#agency").value=""; $("#kw").value=""; $("#sort").value="deadline";
       forceAmountSelect(null); closingWeek=false; methodSel="";
       $("#closingweek").classList.remove("on"); $("#closingweek").setAttribute("aria-pressed", "false");
-      $("#nltrans").innerHTML=""; search(); return;
+      $("#nltrans").innerHTML="";
+      const url=new URL(location.href);
+      for(const key of [...url.searchParams.keys()]){
+        if(key.startsWith("ap_") || key==="retroactive") url.searchParams.delete(key);
+      }
+      history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+      search(); return;
     }
     if(lens==="people"){
       $("#pmode").value="role"; $("#pmode").dispatchEvent(new Event("change")); $("#pkw").value="";
@@ -1680,6 +1697,7 @@ globalThis.NL = NL;
 globalThis.NLQ_PRESET_KEY = NLQ_PRESET_KEY;
 globalThis.NL_SUGGESTIONS_FALLBACK = NL_SUGGESTIONS_FALLBACK;
 globalThis.bindClearSearchState = bindClearSearchState;
+globalThis.bindMoneyContractFilterChip = bindMoneyContractFilterChip;
 globalThis.bindNLQResolvedActions = bindNLQResolvedActions;
 globalThis.bindQRShare = bindQRShare;
 globalThis.bindSearchActions = bindSearchActions;

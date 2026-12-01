@@ -42,6 +42,7 @@ import {
   renderObjectCardCopy,
   renderObjectCardTitle,
 } from "../site/affordance_grammar.mjs";
+import { moneyCardDisplay, moneyNoticeExtrasHtml } from "../site/procurement_title_normalizer.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const src = SITE_SOURCE;
@@ -85,7 +86,7 @@ const {
   matchEvidence, resultMatchEvidence, matchText, digTitleHTML, digEvidenceHTML,
   moneyRowHTML, landRowHTML, feedCardHTML, roleRowHTML, personRowHTML,
 } = new Function(
-  "t", "tn", "fmtNumber", "window", "moneyListCardInteractionsHTML", "solicitationListChipsHTML", "landProjectDisplayTitle", "noticeDisplayTitle", "constellationLink", "officialSourceLink", "listEntityMentionHTML", "landLink", "objectCardInteractionProjection", "renderObjectCardCopy", "renderObjectCardTitle", "landProcedureLabelKey", "resolveLandProcedure", "landObservedDates", "landFamilyChipsHTML", "landRegulatoryEffectChipHTML", "renderProcurementRowCoverageHtml", "civicDayISO", "daysUntilDue",
+  "t", "tn", "fmtNumber", "window", "moneyListCardInteractionsHTML", "solicitationListChipsHTML", "landProjectDisplayTitle", "noticeDisplayTitle", "constellationLink", "officialSourceLink", "listEntityMentionHTML", "landLink", "objectCardInteractionProjection", "renderObjectCardCopy", "renderObjectCardTitle", "landProcedureLabelKey", "resolveLandProcedure", "landObservedDates", "landFamilyChipsHTML", "landRegulatoryEffectChipHTML", "renderProcurementRowCoverageHtml", "civicDayISO", "daysUntilDue", "moneyCardDisplay", "moneyNoticeExtrasHtml",
   extractDecl("JUNK_PINS") +
   extractDecl("JUNK_PIN_TEXT_RE") +
   extractFn("usablePin") +
@@ -157,6 +158,8 @@ const {
   renderProcurementRowCoverageHtml,
   civicDayISO,
   daysUntilDue,
+  moneyCardDisplay,
+  moneyNoticeExtrasHtml,
 );
 
 // Real fixture: request_id 20260709010 (see file header for provenance). additional_description_1
