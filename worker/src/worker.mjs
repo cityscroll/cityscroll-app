@@ -560,6 +560,13 @@ const worker = {
       }
       return handleMirror(request);
     }
+    // The API host serves only data-plane releases under /data/. It has no Pages
+    // fallback: the Pages edge reads a release here when it is newer than the
+    // static copy bundled with its deployment.
+    if (pathname.startsWith("/data/") && (request.method === "GET" || request.method === "HEAD")) {
+      const dataPlaneResponse = await handleDataPlaneRequest(request, env);
+      return dataPlaneResponse || new Response("Not found", { status: 404, headers: { "Cache-Control": "public, max-age=60" } });
+    }
     if (pathname === "/nl") return handleNl(request, env);
     if (pathname === "/mcp") return handleMcp(request, env);
     if (pathname === "/search/candidates") return handleSemanticCandidates(request, env);
