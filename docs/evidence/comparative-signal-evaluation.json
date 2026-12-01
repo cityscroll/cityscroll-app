@@ -23,11 +23,11 @@
     ]
   },
   "input_fingerprints": {
-    "awards": "810c6ef70f91960449f12c4b83121d37276ec396d185bd9c86b78bcd116dcb5f",
-    "source_contracts": "e32d75c265e9e74a65d0fc2aa42667c7817675e5d71ef6acb5d70a41445cf7fe",
-    "award_receipts": "394e32cfc719c8a6ebb373cff59585824fb64064479c0fd09577404281152a1b",
-    "story_signals": "7f73a66b17f4e48365a849f3bae4fd671d8985ea827bd3cfacd372b902b4e689",
-    "procurement": "12df793762a3d85fd42520d2289bfc904693c4871714cf698810f5ef240be14a",
+    "awards": "e0e4011d9a05d06a8566c291bc28f2da4a09853d362910904c13ffde7525bdb4",
+    "source_contracts": "474583003d26549e0722a78ad0a1d47389ebfe8f46027c24a6ec117e40bcd3ea",
+    "award_receipts": "9f2b5a225b2f518bae77c0c4c141feb0b74bc872d84405e4fb241ff2542f8c2e",
+    "story_signals": "cd8968f94c51dcca3e4738baa0703d8ae310c332223801fbdb018a23536b452d",
+    "procurement": "eb183927b2048de5f1075c7c4f1d70101e527be4ba8f59ff1b3ffb49db66ceef",
     "negative_control": "977d6ba5b8c45ea784a965b21b8fa7a9b142de401e14451d88873cbc6da5b8de",
     "frozen_cases": "50ed469b54a553d060529a48a21345b20ef051aa0aaf9e3dcd26ccbcad4e7844"
   },
@@ -70,8 +70,8 @@
       "definition": "Outputs supported for inspection / eligible inputs actually evaluated by each shipped pilot",
       "aggregate": {
         "numerator": 3,
-        "denominator": 9684,
-        "rate": 0.00031
+        "denominator": 9617,
+        "rate": 0.000312
       },
       "families": {
         "source_bounded_award_rank": {
@@ -84,9 +84,9 @@
         "within_contract_registered_amount_change": {
           "denominator_basis": "unique committed Checkbook observations with two positive registered amounts",
           "numerator": 2,
-          "denominator": 9683,
-          "rate": 0.000207,
-          "source_observation_context": 9684,
+          "denominator": 9616,
+          "rate": 0.000208,
+          "source_observation_context": 9617,
           "detected_changes": 110,
           "admitted_unshown": 108
         }

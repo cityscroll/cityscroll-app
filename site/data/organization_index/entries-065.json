@@ -1,4 +1,12 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":65,"first_ordinal":109728,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":65,"first_ordinal":109720,"entries":[
+{"s":"ORION STAFFING NY","n":[["Orion Staffing NY Inc",1]],"x":{"sbs":{"r":1,"i":["340907"],"z":["11801"],"p":["MBE"]}}},
+{"s":"ORION SYSTEMS INTEGRATORS","n":[["ORION SYSTEMS INTEGRATORS LLC",3]],"x":{"cbr":{"r":2,"a":410587.5,"l":"2024-09-24","i":["CTA112720257200811","CTA112720257000151"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["ORION SYSTEMS INTEGRATORS LLC"]}}},
+{"s":"ORION TRADESMEN","n":[["Orion Tradesmen LLC",1]],"d":[["Orion Tradesmen LLC",1]],"x":{"dol":{"r":2,"v":["dba","name"],"i":["26-66AGV-CR"],"z":["14712"]}}},
+{"s":"ORISHA WHOLENESS","n":[["ORISHA WHOLENESS CORP",1]],"x":{"irs":{"r":1,"i":["863667087"],"z":["10475"]}}},
+{"s":"ORISHAS PLAYGROUND","n":[["Orishas Playground LLC",1]],"x":{"sbs":{"r":1,"i":["391008"],"z":["11428"],"p":["MBE","WBE"]}}},
+{"s":"ORISKANY ALLIANCE","n":[["ORISKANY ALLIANCE INCORPORATED",1]],"x":{"irs":{"r":1,"i":["261914103"],"z":["13618"]}}},
+{"s":"ORISKANY ALUMNI ASSOCIATION","n":[["ORISKANY ALUMNI ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["161574318"],"z":["13424"]}}},
+{"s":"ORISKANY FALLS HOUSING DEVELOPMENT FUND","n":[["ORISKANY FALLS HOUSING DEVELOPMENT FUND",1]],"x":{"irs":{"r":1,"i":["161307634"],"z":["13425"]}}},
 {"s":"ORISKANY FALLS VOLUNTEER FIRE DEPARTMENT","n":[["ORISKANY FALLS VOLUNTEER FIRE DEPARTMENT INC",1]],"x":{"irs":{"r":1,"i":["161502204"],"z":["13425"]}}},
 {"s":"ORISKANY INDEPENDANT FIRE AND HOSE","n":[["ORISKANY INDEPENDANT FIRE AND HOSE COMPANY INC",1]],"x":{"irs":{"r":1,"i":["832320834"],"z":["13424"]}}},
 {"s":"ORISKANY POST 1448 THE AMERICAN LEGION","n":[["ORISKANY POST 1448 THE AMERICAN LEGION INC",1]],"x":{"irs":{"r":1,"i":["161249562"],"z":["13424"]}}},
@@ -1703,13 +1711,5 @@
 {"s":"PARKER CONSTRUCTION SERVICES","d":[["Parker Construction Services",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-651SP-CR"],"z":["13108"]}}},
 {"s":"PARKER DAVIDSON FAMILY FOUNDATION","n":[["PARKER DAVIDSON FAMILY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["463044259"],"z":["10013"]}}},
 {"s":"PARKER HAMMOND CONSTRUCTION","n":[["PARKER & HAMMOND CONSTRUCTION, LLC",1]],"x":{"dol":{"r":1,"i":["26-64C19-CR"],"z":["12804"]}}},
-{"s":"PARKER JEWISH INSTITUTE FOR HEALTH CARE AND REHABILITATION","n":[["PARKER JEWISH INSTITUTE FOR HEALTH CARE AND REHABILITATION",1]],"x":{"irs":{"r":1,"i":["132631069"],"z":["11040"]}}},
-{"s":"PARKER JEWISH INSTITUTE FOR HEALTH CARE AND REHABILITATION FOUNDATION","n":[["PARKER JEWISH INSTITUTE FOR HEALTH CARE AND REHABILITATION FOUNDATION",1]],"x":{"irs":{"r":1,"i":["113041480"],"z":["11040"]}}},
-{"s":"PARKER KENNEDY REALTY","n":[["Parker Kennedy Realty Corp.",1]],"x":{"sbs":{"r":1,"i":["325031"],"z":["11426"],"p":["MBE","WBE"]}}},
-{"s":"PARKER LINE STRIPING","n":[["Parker Line Striping, Inc.",1]],"x":{"dol":{"r":1,"i":["25-6439T-CR"],"z":["13630"]}}},
-{"s":"PARKER MAINTENANCE COATING","n":[["PARKER MAINTENANCE & COATING LLC",1]],"x":{"dol":{"r":1,"i":["25-651KX-CR"],"z":["12771"]}}},
-{"s":"PARKER SEALCOATING STRIPING","n":[["Parker Sealcoating & Striping, LLC",1]],"x":{"dol":{"r":1,"i":["25-65LUA-CR"],"z":["12979"]}}},
-{"s":"PARKER-JORDAN CHRISTIAN ACADEMY","n":[["PARKER-JORDAN CHRISTIAN ACADEMY",1]],"x":{"irs":{"r":1,"i":["872516549"],"z":["14895"]}}},
-{"s":"PARKHURST FIELD FOUNDATION","n":[["PARKHURST FIELD FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["471405768"],"z":["12078"]}}},
-{"s":"PARKING ENFORCEMENT AGENTS LOCAL 1182 CWA SECURITY BENEFIT FUND","n":[["PARKING ENFORCEMENT AGENTS LOCAL 1182 CWA SECURITY BENEFIT FUND",1]],"x":{"irs":{"r":1,"i":["136303105"],"z":["11378"]}}}
+{"s":"PARKER JEWISH INSTITUTE FOR HEALTH CARE AND REHABILITATION","n":[["PARKER JEWISH INSTITUTE FOR HEALTH CARE AND REHABILITATION",1]],"x":{"irs":{"r":1,"i":["132631069"],"z":["11040"]}}}
 ]}

@@ -1,4 +1,12 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":67,"first_ordinal":113147,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":67,"first_ordinal":113139,"entries":[
+{"s":"PERRY VETERANS MEMORIAL ASSOCIATION","n":[["PERRY VETERANS MEMORIAL ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["160717891"],"z":["14530"]}}},
+{"s":"PERRY VOLUNTEER FIRE DEPARTMENT LADIES AUXILIARY","n":[["PERRY VOLUNTEER FIRE DEPARTMENT LADIES AUXILIARY",1]],"x":{"irs":{"r":1,"i":["414674261"],"z":["14530"]}}},
+{"s":"PERRYGREEN","n":[["PERRYGREEN LTD.",1],["PerryGreen LTD.",1],["Perrygreen, LTD",1]],"x":{"sbs":{"r":1,"i":["15159"],"z":["10606"],"p":["MBE"]},"dol":{"r":1,"i":["24-64FTV-CR"],"z":["10606"]},"sca":{"r":1,"i":["PERRYGREEN LTD."],"z":["10601"]}}},
+{"s":"PERRYSBURG VOLUNTEER FIRE COMPANY 1","n":[["PERRYSBURG VOLUNTEER FIRE COMPANY 1 INC",1]],"x":{"irs":{"r":1,"i":["911924767"],"z":["14129"]}}},
+{"s":"PERSAK WURMFELD ENGINEERING DPC","n":[["PERSAK & WURMFELD ENGINEERING DPC",2]],"x":{"ocp":{"r":1,"a":678000,"l":"2021-09-30","i":["20210923107"]},"dbe":{"r":1,"i":["PERSAK & WURMFELD ENGINEERING DPC"]}}},
+{"s":"PERSAM FAMILY FOUNDATION","n":[["PERSAM FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["921445558"],"z":["11237"]}}},
+{"s":"PERSAUD AND SHAWS FOUNDATION OF HOPE","n":[["PERSAUD AND SHAWS FOUNDATION OF HOPE INC",1]],"x":{"irs":{"r":1,"i":["862476252"],"z":["11419"]}}},
+{"s":"PERSAUD COMMUNITY AFFAIRS PANTRY","n":[["PERSAUD COMMUNITY AFFAIRS PANTRY",1]],"x":{"irs":{"r":1,"i":["923733843"],"z":["11413"]}}},
 {"s":"PERSAUD DAY CARE","n":[["PERSAUD DAY CARE INC",1]],"x":{"irs":{"r":1,"i":["270428302"],"z":["11210"]}}},
 {"s":"PERSEPHONE WORKS","n":[["PERSEPHONE WORKS INC",1]],"x":{"irs":{"r":1,"i":["872874355"],"z":["11232"]}}},
 {"s":"PERSEPOLIS FOUNDATION","n":[["PERSEPOLIS FOUNDATION",1]],"x":{"irs":{"r":1,"i":["134093707"],"z":["10274"]}}},
@@ -1706,13 +1714,5 @@
 {"s":"POINTSTATE HOLDINGS","n":[["POINTSTATE HOLDINGS LLC",1]],"x":{"dbe":{"r":1,"i":["POINTSTATE HOLDINGS LLC"]}}},
 {"s":"POINTVOIP","n":[["PointVoIP, LLC.",1]],"d":[["PointVoIP",1]],"x":{"dol":{"r":2,"v":["dba","name"],"i":["26-66831-CR"],"z":["11779"]}}},
 {"s":"POINTWRIGHT ENTERTAINMENT RIGGING SPECIALISTS","n":[["PointWright Entertainment Rigging Specialists",1]],"x":{"dol":{"r":1,"i":["26-9YNU8-CR"],"z":["21156"]}}},
-{"s":"POISE NYC","n":[["Poise NYC LLC",1]],"x":{"sbs":{"r":1,"i":["368699"],"z":["11201"],"p":["MBE","WBE"]}}},
-{"s":"POISED LEADHER","n":[["POISED LEADHER INC",1]],"x":{"irs":{"r":1,"i":["842386576"],"z":["11238"]}}},
-{"s":"POKEYMAN ENVIRONMENTAL CONSULTING","n":[["pokeyman environmental consulting LLC",1]],"x":{"sbs":{"r":1,"i":["341069"],"z":["10037"],"p":["MBE"]}}},
-{"s":"POKO PARTNERS","n":[["POKO PARTNERS LLC",1]],"x":{"dbe":{"r":1,"i":["POKO PARTNERS LLC"]}}},
-{"s":"POLANCO CONSULTING","n":[["Polanco Consulting Corp",4]],"x":{"cbr":{"r":3,"a":60000,"l":"2026-10-22","i":["CT181620271405987","CT181620261404441","CT181620251410264"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-10-22","i":["CT181620271405987"],"m":["Non-M/WBE"]}}},
-{"s":"POLAND SAND GRAVEL","n":[["POLAND SAND & GRAVEL, LLC",1]],"x":{"dol":{"r":1,"i":["24-6356K-CR"],"z":["13431"]}}},
-{"s":"POLAR BEAR CLUB","n":[["POLAR BEAR CLUB USA INC",1]],"x":{"irs":{"r":1,"i":["133388299"],"z":["11224"]}}},
-{"s":"POLAR GURU","d":[["Polar Guru",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["26-66JTS-CR"],"z":["10982"]}}},
-{"s":"POLAR PROPERTY SERVICES","n":[["Polar Property Services, Inc.",1]],"x":{"dol":{"r":1,"i":["25-65Y41-CR"],"z":["11793"]}}}
+{"s":"POISE NYC","n":[["Poise NYC LLC",1]],"x":{"sbs":{"r":1,"i":["368699"],"z":["11201"],"p":["MBE","WBE"]}}}
 ]}

@@ -1,4 +1,12 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":69,"first_ordinal":116486,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":69,"first_ordinal":116478,"entries":[
+{"s":"PROACTIVE HOUSE","d":[["Proactive House",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["324739"],"z":["11101"],"p":["WBE"]}}},
+{"s":"PROACTIVE OT/PT THERAPY PLL","n":[["PROACTIVE OT/PT THERAPY PLL",1]],"x":{"dbe":{"r":1,"i":["PROACTIVE OT/PT THERAPY PLL"]}}},
+{"s":"PROACTIVE THERAPY OT PT SLP","n":[["PROACTIVE THERAPY OT PT SLP PLLC",2]],"x":{"cbr":{"r":1,"a":1182000,"l":"2026-11-19","i":["MA104020279776520"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-11-19","i":["MA104020279776520"],"m":["Non-M/WBE"]}}},
+{"s":"PROACTIVE WELLNESS LCSW P C","n":[["Proactive Wellness LCSW P.C.",1]],"x":{"sbs":{"r":1,"i":["366214"],"z":["11216"],"p":["MBE","WBE"]}}},
+{"s":"PROBE CONSULTING","n":[["Probe Consulting",1]],"x":{"ocp":{"r":1,"a":0,"l":"2007-05-24","i":["20070523006"]}}},
+{"s":"PROBE INTERNATIONAL FOUNDATION","n":[["PROBE INTERNATIONAL FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["222672894"],"z":["14202"]}}},
+{"s":"PROBLEM GAMING FOUNDATION","n":[["PROBLEM GAMING FOUNDATION",1]],"x":{"irs":{"r":1,"i":["932357169"],"z":["10576"]}}},
+{"s":"PROBLEMSOLVERS LAB","n":[["PROBLEMSOLVERS LAB INC",1]],"x":{"irs":{"r":1,"i":["934000026"],"z":["10128"]}}},
 {"s":"PROBUILD CONSULTING GROUP","n":[["ProBuild Consulting Group LLC",1]],"x":{"sbs":{"r":1,"i":["332568"],"z":["11234"],"p":["WBE"]}}},
 {"s":"PROBUILDERO","n":[["Probuildero Corp",2],["PROBUILDERO CORP",1]],"x":{"dbe":{"r":1,"i":["PROBUILDERO CORP"]},"dol":{"r":1,"i":["24-64YR1-CR"],"z":["11214"]},"sca":{"r":1,"i":["PROBUILDERO CORP"],"z":["11214"]}}},
 {"s":"PROCARE","n":[["Procare USA, LLC",1]],"x":{"sbs":{"r":1,"i":["15332"],"z":["10022"],"p":["MBE"]}}},
@@ -1563,12 +1571,5 @@
 {"s":"QUAKER WRESTLING","n":[["QUAKER WRESTLING INC",1]],"x":{"irs":{"r":1,"i":["331349356"],"z":["14127"]}}},
 {"s":"QUALCARE","n":[["QUALCARE, INC.",1]],"x":{"ocp":{"r":1,"a":11981340,"l":"2009-10-15","i":["20091008008"]}}},
 {"s":"QUALCODE","n":[["QualCode, Inc.",1]],"x":{"sbs":{"r":1,"i":["2041"],"z":["12207"],"p":["MBE","WBE"]}}},
-{"s":"QUALIANA","n":[["QUALIANA INCORPORATED",1]],"x":{"irs":{"r":1,"i":["272442092"],"z":["14094"]}}},
-{"s":"QUALIFIED CONSTRUCTION","n":[["Qualified Construction Inc.",1]],"x":{"sbs":{"r":1,"i":["323606"],"z":["11238"],"p":["MBE"]}}},
-{"s":"QUALIPAQ MEATS","n":[["QUALIPAQ MEATS INC",2],["Qualipaq Meats, Inc.",2]],"x":{"ocp":{"r":4,"a":392320,"l":"2012-08-23","i":["20120816022","20110713023","20110713032","20090708011"]}}},
-{"s":"QUALIPAQ MEATS LESS THAN","n":[["Qualipaq Meats less than  Inc.",1]],"x":{"ocp":{"r":1,"a":135044,"l":"2012-08-14","i":["20120807010"]}}},
-{"s":"QUALIS WORKFORCE","n":[["QUALIS WORKFORCE LLC",1]],"x":{"dol":{"r":1,"i":["26-69VV8-CR"],"z":["14614"]}}},
-{"s":"QUALITAS OF LIFE FOUNDATION","n":[["QUALITAS OF LIFE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["061833489"],"z":["10020"]}}},
-{"s":"QUALITY AIR ABATEMENT","n":[["QUALITY AIR ABATEMENT INC",1]],"x":{"dol":{"r":1,"i":["25-6HRYS-CR"],"z":["11372"]}}},
-{"s":"QUALITY AIR HEATING COOLING","n":[["QUALITY AIR HEATING & COOLING, INC.",1]],"x":{"dol":{"r":1,"i":["26-9YOUF-CR"],"z":["10977"]}}}
+{"s":"QUALIANA","n":[["QUALIANA INCORPORATED",1]],"x":{"irs":{"r":1,"i":["272442092"],"z":["14094"]}}}
 ]}

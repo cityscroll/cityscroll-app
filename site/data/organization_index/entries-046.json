@@ -1,4 +1,10 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":46,"first_ordinal":77368,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":46,"first_ordinal":77362,"entries":[
+{"s":"JJR FOUNDATION","n":[["JJR FOUNDATION",1],["JJR FOUNDATION INC",1]],"x":{"irs":{"r":2,"i":["133740793","882478720"],"z":["10017","14202"]}}},
+{"s":"JJS FOUNDATION","n":[["JJS FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["270520587"],"z":["11776"]}}},
+{"s":"JJS PLAYHOUSE FOUNDATION","n":[["JJS PLAYHOUSE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["883399426"],"z":["11207"]}}},
+{"s":"JJS TRANSPORTATION","n":[["Jjs Transportation Co. Inc.",1]],"x":{"ocp":{"r":1,"a":16800.01,"l":"2016-01-25","i":["20160119011"]}}},
+{"s":"JJS TRANSPORTATION CO INC DBA GRANT CITY CAR SERVICE","n":[["JJS Transportation Co Inc DBA Grant City Car Service",1],["JJS Transportation Co. Inc DBA Grant City Car Service",1]],"x":{"ocp":{"r":2,"a":80000,"l":"2016-04-05","i":["20160329006","20150202017"]}}},
+{"s":"JJS TRANSPORTATION CO INC DBA GRANT CITY CAR SERVICES","n":[["JJS TRANSPORTATION CO INC, DBA GRANT CITY CAR SERVICES",1]],"x":{"ocp":{"r":1,"a":120000,"l":"2012-04-16","i":["20120409009"]}}},
 {"s":"JJS WELDING AND CONSTRUCTION","n":[["JJS Welding and Construction LLC",1]],"x":{"dol":{"r":1,"i":["25-64T4B-CR"],"z":["12118"]}}},
 {"s":"JJWI","n":[["JJWI INC",4]],"d":[["JJWI Inc",1]],"x":{"ocp":{"r":2,"a":2000000,"l":"2024-05-23","i":["20240517111","20240517112"]},"ppt":{"r":2,"a":2500000,"l":"2024-05-15","i":["CT1-841-20248807968","CT1-841-20248808084"]},"sbs":{"r":1,"v":["dba"],"i":["344728"],"z":["11413"],"p":["MBE"]}}},
 {"s":"JK ELECTRICAL","n":[["JK ELECTRICAL INC",1],["JK Electrical Inc",1],["JK Electrical, Inc.",1]],"d":[["JK ELECTRICAL INC",1]],"x":{"sbs":{"r":1,"i":["100332"],"z":["10467"],"p":["MBE"]},"dol":{"r":2,"v":["dba","name"],"i":["25-64CNS-CR"],"z":["10467"]},"sca":{"r":1,"i":["JK ELECTRICAL, INC."],"z":["10467"]}}},
@@ -1741,10 +1747,5 @@
 {"s":"K AND G ELECTRIC MOTOR AND PUMP CORP DBA KG POWER SYSTEMS","n":[["K  and  G Electric Motor  and  Pump Corp dba KG Power Systems,",1]],"x":{"ocp":{"r":1,"a":846000,"l":"2016-02-08","i":["20160201028"]}}},
 {"s":"K AND K CONSTRUCTION OF QUEENS COUNTY","n":[["K  and  K CONSTRUCTION OF QUEENS COUNTY INC",1]],"x":{"ocp":{"r":1,"a":1326934,"l":"2004-09-29","i":["20040922006"]}}},
 {"s":"K AND K INC DBA RICHMOND","n":[["K AND K INC DBA RICHMOND",2]],"x":{"ocp":{"r":2,"a":836738.5,"l":"2006-03-14","i":["20060307004","20050110009"]}}},
-{"s":"K AND K INC DBA RICHMOND CHANDELIER","n":[["K  and  K, Inc. dba Richmond Chandelier Co.",1]],"x":{"ocp":{"r":1,"a":49612,"l":"2005-08-12","i":["20050805003"]}}},
-{"s":"K AND K INC RICHMOND CHANDELIER LIGHTING AND ELECTRICAL SUPPLY","n":[["K and K, Inc, Richmond Chandelier Lighting and Electrical Supply",1]],"x":{"ocp":{"r":1,"a":61950,"l":"2005-02-24","i":["20050216021"]}}},
-{"s":"K AND R REALTY MANAGEMENT","n":[["K AND R REALTY MANAGEMENT INC.",1]],"x":{"dbe":{"r":1,"i":["K AND R REALTY MANAGEMENT INC."]}}},
-{"s":"K AND S INDUSTRIAL","n":[["K  and  S Industrial Corp.",1]],"x":{"ocp":{"r":1,"a":100000,"l":"2019-08-23","i":["20190816024"]}}},
-{"s":"K AND V CONSTRUCTION","n":[["K  and  V Construction Inc.",3],["K and V  Construction Inc.",2],["K  and  V Construction",1],["K  and  V Construction, Inc.",1]],"x":{"ocp":{"r":7,"a":7839040.72,"l":"2021-12-27","c":7,"i":["20211217111","20200210017","20200210010","20191118006","20190724037"]}}},
-{"s":"K AND V CONSTRUCTION INC /DBA LAXMAN AND","n":[["K  and  V Construction Inc./DBA Laxman and Co.",1]],"x":{"ocp":{"r":1,"a":3755849.16,"l":"2020-02-18","i":["20200210009"]}}}
+{"s":"K AND K INC DBA RICHMOND CHANDELIER","n":[["K  and  K, Inc. dba Richmond Chandelier Co.",1]],"x":{"ocp":{"r":1,"a":49612,"l":"2005-08-12","i":["20050805003"]}}}
 ]}

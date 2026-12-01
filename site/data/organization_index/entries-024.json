@@ -1,4 +1,7 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":24,"first_ordinal":40211,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":24,"first_ordinal":40208,"entries":[
+{"s":"DALTON GREINER HARTMAN MAHER AND","n":[["DALTON, GREINER, HARTMAN, MAHER  and  CO, LLC",1],["DALTON, GREINER, HARTMAN, MAHER and CO. LLC",1],["Dalton, Greiner, Hartman, Maher  and  Co. LLC",1]],"x":{"ocp":{"r":3,"a":10498000,"l":"2019-11-29","i":["20191121013","20130204013","20100520015"]}}},
+{"s":"DALTON MANAGEMENT","n":[["DALTON MANAGEMENT",1]],"x":{"dbe":{"r":1,"i":["DALTON MANAGEMENT"]}}},
+{"s":"DALTON SCHOOLS","n":[["DALTON SCHOOLS INC",1]],"x":{"irs":{"r":1,"i":["132751872"],"z":["10128"]}}},
 {"s":"DALUBHAI GOPALBHAI PATEL FUND","n":[["DALUBHAI GOPALBHAI PATEL FUND INC",1]],"x":{"irs":{"r":1,"i":["454611761"],"z":["14845"]}}},
 {"s":"DALY 180 HOUSING DEVELOPMENT FUND","n":[["DALY 180 HOUSING DEVELOPMENT FUND CORPORATION",2]],"x":{"dbe":{"r":1,"i":["DALY 180 HOUSING DEVELOPMENT FUND CORPORATION"]},"irs":{"r":1,"i":["462496701"],"z":["10010"]}}},
 {"s":"DALY BROTHERS CONTRACTING","n":[["Daly Brothers Contracting LLC",1]],"x":{"dol":{"r":1,"i":["25-64PFJ-CR"],"z":["10941"]}}},
@@ -467,7 +470,7 @@
 {"s":"DATAMAXX APPLIED TECHNOLOGIES","n":[["Datamaxx Applied Technologies Inc.",2],["DATAMAXX APPLIED TECHNOLOGIES",1],["DATAMAXX APPLIED TECHNOLOGIES, INC",1]],"x":{"ocp":{"r":4,"a":2891892,"l":"2011-10-25","i":["20111018007","20050812005","20030131005","20030131006"]}}},
 {"s":"DATAMAXX GROUP","n":[["DATAMAXX GROUP, INC",1]],"x":{"ocp":{"r":1,"a":325139.85,"l":"2005-03-09","i":["20050303005"]}}},
 {"s":"DATAMAXX TECHNOLOGIES","n":[["Datamaxx Technologies, Inc.",1]],"x":{"ocp":{"r":1,"a":140000,"l":"2012-04-02","i":["20120326003"]}}},
-{"s":"DATAMINR","n":[["Dataminr, Inc.",21],["DATAMINR",1],["Dataminr Inc.",1]],"x":{"ocp":{"r":8,"a":10218301,"l":"2025-11-03","c":8,"i":["20251028014","20250408004","20240731104","20240711122","20240314105"]},"cbr":{"r":6,"a":3825542,"l":"2025-10-27","c":6,"i":["CT101720268801783","CT105620268802433","CT107120258805331","CT105620258804939","CT181620258800226"],"m":["Non-M/WBE"]},"ppt":{"r":7,"a":7542801,"l":"2025-10-27","c":7,"i":["CT1-017-20268801783","CT1-071-20258805331","CT1-816-20258800226","CT1-017-20248804313","CT1-056-20248805845"]},"cbv":{"r":1,"l":"2025-10-27","i":["CT101720268801783"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["DATAMINR"]}}},
+{"s":"DATAMINR","n":[["Dataminr, Inc.",20],["DATAMINR",1],["Dataminr Inc.",1]],"x":{"ocp":{"r":8,"a":10218301,"l":"2025-11-03","c":8,"i":["20251028014","20250408004","20240731104","20240711122","20240314105"]},"cbr":{"r":6,"a":3825542,"l":"2025-10-27","c":6,"i":["CT101720268801783","CT105620268802433","CT107120258805331","CT105620258804939","CT181620258800226"],"m":["Non-M/WBE"]},"ppt":{"r":7,"a":7542801,"l":"2025-10-27","c":7,"i":["CT1-017-20268801783","CT1-071-20258805331","CT1-816-20258800226","CT1-017-20248804313","CT1-056-20248805845"]},"dbe":{"r":1,"i":["DATAMINR"]}}},
 {"s":"DATATECH ENTERPRISES D/B/A ACOLYST","n":[["Datatech Enterprises d/b/a Acolyst",1]],"x":{"ocp":{"r":1,"a":894937.14,"l":"2008-12-18","i":["20081211006"]}}},
 {"s":"DATATECH ENTERPRISES INC ACOLYST","n":[["DATATECH ENTERPRISES INC ACOLYST",3]],"x":{"ocp":{"r":1,"a":315542.7,"l":"2022-10-11","i":["20221005109"]},"ppt":{"r":1,"a":315542.7,"l":"2022-10-04","i":["CT1-032-20238802861"]},"dbe":{"r":1,"i":["DATATECH ENTERPRISES INC ACOLYST"]}}},
 {"s":"DATAWORKS PLUS","n":[["DATAWORKS PLUS, LLC",1],["DataWorks Plus LLC",1]],"x":{"ocp":{"r":2,"a":2024638,"l":"2014-07-25","i":["20140715013","20030509010"]}}},
@@ -1679,8 +1682,5 @@
 {"s":"DESIGN BUILD INSTITUTE OF AMERICA","n":[["DESIGN BUILD INSTITUTE OF AMERICA",1]],"x":{"irs":{"r":1,"i":["451737185"],"z":["14625"]}}},
 {"s":"DESIGN BUILD INSTUTE OF AMERICA","n":[["DESIGN BUILD INSTUTE OF AMERICA",5]],"x":{"ocp":{"r":1,"a":37500,"l":"2023-04-21","i":["20230415102"]},"cbr":{"r":2,"a":110000,"l":"2026-08-27","i":["CT185020271401486","CT185020261402251"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":100000,"l":"2023-04-14","i":["CT1-850-20238806902"]},"cbv":{"r":1,"l":"2026-08-27","i":["CT185020271401486"],"m":["Non-M/WBE"]}}},
 {"s":"DESIGN BY NOVA","n":[["Design by Nova LLC",2],["Design by Nova",1]],"x":{"sbs":{"r":1,"i":["368964"],"z":["11373"],"p":["WBE"]},"dol":{"r":1,"i":["25-64VDE-CR"],"z":["11373"]},"sca":{"r":1,"i":["DESIGN BY NOVA LLC"],"z":["11373"]}}},
-{"s":"DESIGN CENTER","n":[["DESIGN CENTER INC.",1]],"x":{"dbe":{"r":1,"i":["DESIGN CENTER INC."]}}},
-{"s":"DESIGN CONSTRUCTION DIVISION","n":[["Design Construction Division Inc",1]],"x":{"sbs":{"r":1,"i":["338778"],"z":["10302"],"p":["MBE"]}}},
-{"s":"DESIGN CONSTRUCTS","n":[["Design Constructs",1]],"x":{"ocp":{"r":1,"a":117400,"l":"2011-08-26","i":["20110822021"]}}},
-{"s":"DESIGN ENGINEERING","n":[["Design Engineering",1]],"x":{"ocp":{"r":1,"a":42203,"l":"2003-10-15","i":["20031014011"]}}}
+{"s":"DESIGN CENTER","n":[["DESIGN CENTER INC.",1]],"x":{"dbe":{"r":1,"i":["DESIGN CENTER INC."]}}}
 ]}

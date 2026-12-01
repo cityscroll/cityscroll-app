@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":22,"first_ordinal":36980,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":22,"first_ordinal":36980,"entries":[
 {"s":"CONSELYEA STREET BLOCK ASSOCIATION","n":[["CONSELYEA STREET BLOCK ASSOCIATION, INC",1],["Conselyea Street Block Association",1],["Conselyea Street Block Association Inc.",1],["Conselyea Street Block Association, Inc.",1]],"x":{"ocp":{"r":4,"a":6576301,"l":"2019-02-22","i":["20190214015","20170302006","20131210002","20031001027"]}}},
 {"s":"CONSENSUS","n":[["Consensus LLC",2]],"x":{"ocp":{"r":1,"a":376937.02,"l":"2023-08-02","i":["20230727104"]},"ppt":{"r":1,"a":376937.02,"l":"2023-07-26","i":["CT1-856-20238806216"]}}},
 {"s":"CONSENSUS SYSTEMS TECHNOLOGIES","n":[["Consensus Systems Technologies Corporation",1]],"x":{"sbs":{"r":1,"i":["369075"],"z":["11358"],"p":["MBE"]}}},
@@ -371,7 +371,7 @@
 {"s":"COOPER TRANSPORT","n":[["COOPER TRANSPORT INC",1]],"x":{"irs":{"r":1,"i":["161594034"],"z":["13335"]}}},
 {"s":"COOPER UNION ALUMNI ASSOCIATION","n":[["COOPER UNION ALUMNI ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["131579404"],"z":["10276"]}}},
 {"s":"COOPER UNION FEDERATION OF COLLEGE TEACHERS","n":[["COOPER UNION FEDERATION OF COLLEGE TEACHERS",1]],"x":{"irs":{"r":1,"i":["261750380"],"z":["10003"]}}},
-{"s":"COOPER UNION FOR THE ADVANCEMENT OF SCIENCE AND ART","n":[["COOPER UNION FOR THE ADVANCEMENT OF SCIENCE AND ART",4],["Cooper Union for the Advancement of Science and Art",1]],"x":{"ocp":{"r":1,"a":100000,"l":"2025-06-24","i":["20250618006"]},"cbr":{"r":2,"a":350000,"l":"2026-11-23","i":["CT182720271406736","MMA185020258808204"],"m":["Individuals and Others","Non-M/WBE"]},"ppt":{"r":1,"a":2000000,"l":"2025-06-17","i":["MMA1-850-20258808204"]},"irs":{"r":1,"i":["135562985"],"z":["10003"]}}},
+{"s":"COOPER UNION FOR THE ADVANCEMENT OF SCIENCE AND ART","n":[["COOPER UNION FOR THE ADVANCEMENT OF SCIENCE AND ART",5],["Cooper Union for the Advancement of Science and Art",1]],"x":{"ocp":{"r":1,"a":100000,"l":"2025-06-24","i":["20250618006"]},"cbr":{"r":2,"a":350000,"l":"2026-11-23","i":["CT182720271406736","MMA185020258808204"],"m":["Individuals and Others","Non-M/WBE"]},"ppt":{"r":1,"a":2000000,"l":"2025-06-17","i":["MMA1-850-20258808204"]},"cbv":{"r":1,"l":"2026-11-23","i":["CT182720271406736"],"m":["Individuals and Others"]},"irs":{"r":1,"i":["135562985"],"z":["10003"]}}},
 {"s":"COOPER-HANSEN FOUNDATION","n":[["COOPER-HANSEN FOUNDATION",1]],"x":{"irs":{"r":1,"i":["870652139"],"z":["11717"]}}},
 {"s":"COOPERATIVE CHURCH OF JESUS CHRIST APOSTOLIC FAITH","n":[["COOPERATIVE CHURCH OF JESUS CHRIST APOSTOLIC FAITH INC",1]],"x":{"irs":{"r":1,"i":["113071003"],"z":["11432"]}}},
 {"s":"COOPERATIVE EXTENSION ASSN IN STATE OF NEW YORK SCHOHARIE OTSEGO","n":[["COOPERATIVE EXTENSION ASSN IN STATE OF NEW YORK SCHOHARIE & OTSEGO CO",1]],"x":{"irs":{"r":1,"i":["453680676"],"z":["12043"]}}},
@@ -1543,6 +1543,5 @@
 {"s":"CREATE INC CREATE YOUNG ADULT","n":[["Create Inc., Create Young Adult",1]],"x":{"ocp":{"r":1,"a":7041780,"l":"2006-08-01","i":["20060725018"]}}},
 {"s":"CREATE INC YOUNG ADULT","n":[["Create, Inc. Young Adult",1]],"x":{"ocp":{"r":1,"a":1317303,"l":"2018-02-07","i":["20180131020"]}}},
 {"s":"CREATE M","n":[["CREATE M LTD",1]],"x":{"irs":{"r":1,"i":["412434560"],"z":["10010"]}}},
-{"s":"CREATE THE CULTURE ENTERTAINMENT","n":[["CREATE THE CULTURE ENTERTAINMENT INCORPORATED",1]],"x":{"irs":{"r":1,"i":["991410265"],"z":["14760"]}}},
-{"s":"CREATE THE REMARKABLE","n":[["CREATE THE REMARKABLE INC",2],["Create The Remarkable, Inc.",1]],"x":{"ocp":{"r":1,"a":49000,"l":"2021-02-05","i":["20210129111"]},"ppt":{"r":1,"a":49000,"l":"2020-11-24","i":["CT1-125-20218800097"]},"sbs":{"r":1,"i":["11678"],"z":["11211"],"p":["MBE"]}}}
+{"s":"CREATE THE CULTURE ENTERTAINMENT","n":[["CREATE THE CULTURE ENTERTAINMENT INCORPORATED",1]],"x":{"irs":{"r":1,"i":["991410265"],"z":["14760"]}}}
 ]}

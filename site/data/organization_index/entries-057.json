@@ -1,4 +1,10 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":57,"first_ordinal":96367,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":57,"first_ordinal":96361,"entries":[
+{"s":"MISSIONARY BENEDICTINES OF THE POOR","n":[["MISSIONARY BENEDICTINES OF THE POOR INCORPORATED",1]],"x":{"irs":{"r":1,"i":["334741405"],"z":["11385"]}}},
+{"s":"MISSIONARY CHILDHOOD ASSOCIATION","n":[["MISSIONARY CHILDHOOD ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["160743306"],"z":["14624"]}}},
+{"s":"MISSIONARY CHRISTIAN CHURCH THE VISION OF GOD","n":[["MISSIONARY CHRISTIAN CHURCH THE VISION OF GOD INC",1]],"x":{"irs":{"r":1,"i":["133962922"],"z":["10460"]}}},
+{"s":"MISSIONARY CHURCH BETHESDA","n":[["MISSIONARY CHURCH BETHESDA",1]],"x":{"irs":{"r":1,"i":["873728662"],"z":["11358"]}}},
+{"s":"MISSIONARY CHURCH CHRISTIAN ASSEMBLY","n":[["MISSIONARY CHURCH CHRISTIAN ASSEMBLY",1]],"x":{"irs":{"r":1,"i":["133841024"],"z":["11003"]}}},
+{"s":"MISSIONARY CHURCH INTERNATIONAL","n":[["MISSIONARY CHURCH INTERNATIONAL INCORPORATED",1]],"x":{"irs":{"r":1,"i":["922971556"],"z":["11752"]}}},
 {"s":"MISSIONARY CHURCH OF CHRIST","n":[["MISSIONARY CHURCH OF CHRIST",1]],"x":{"irs":{"r":1,"i":["900817870"],"z":["12742"]}}},
 {"s":"MISSIONARY CHURCH OF EVANGELIZATION HOLY SPIRIT OF GOD COME TO ME","n":[["MISSIONARY CHURCH OF EVANGELIZATION HOLY SPIRIT OF GOD COME TO ME INC",1]],"x":{"irs":{"r":1,"i":["113458082"],"z":["11368"]}}},
 {"s":"MISSIONARY CHURCH OF GOD","n":[["MISSIONARY CHURCH OF GOD",1],["MISSIONARY CHURCH OF GOD INC",1]],"x":{"irs":{"r":2,"i":["205517799","463126048"],"z":["11003","11203"]}}},
@@ -371,7 +377,7 @@
 {"s":"MODH VANIK MANDAL OF NORTH AMERICA","n":[["MODH VANIK MANDAL OF NORTH AMERICA INC",1]],"x":{"irs":{"r":1,"i":["113514458"],"z":["11507"]}}},
 {"s":"MODIFY WELLNESS","n":[["MODIFY WELLNESS",1]],"x":{"irs":{"r":1,"i":["862578460"],"z":["11413"]}}},
 {"s":"MODIGLIANI INITIATIVE","n":[["MODIGLIANI INITIATIVE INCORPORATED",1]],"x":{"irs":{"r":1,"i":["863426908"],"z":["10001"]}}},
-{"s":"MODINE CONTRACTING","n":[["Modine Contracting Corp",5],["MODINE CONTRACTING CORP",3],["MODINE CONTRACTING INC.",2],["Modine Contracting",2],["Modine Contracting Corp.",2],["MODINE CONTRACTING CORP.",1]],"x":{"ocp":{"r":10,"a":18807649,"l":"2026-10-07","c":10,"i":["20261001010","20260519034","20240410127","20220921101","20171031007"]},"cbr":{"r":1,"a":3108900,"l":"2026-09-30","i":["CT185620278802886"],"m":["Women (Non-Minority)"]},"ppt":{"r":1,"a":5108900,"l":"2022-09-20","i":["CT1-856-20238803214"]},"dbe":{"r":1,"i":["MODINE CONTRACTING CORP"]},"sbs":{"r":1,"i":["14555"],"z":["10538"],"p":["WBE"]},"dol":{"r":1,"i":["25-65K5I-CR"],"z":["10804"]}}},
+{"s":"MODINE CONTRACTING","n":[["Modine Contracting Corp",5],["MODINE CONTRACTING CORP",4],["MODINE CONTRACTING INC.",2],["Modine Contracting",2],["Modine Contracting Corp.",2],["MODINE CONTRACTING CORP.",1]],"x":{"ocp":{"r":10,"a":18807649,"l":"2026-10-07","c":10,"i":["20261001010","20260519034","20240410127","20220921101","20171031007"]},"cbr":{"r":1,"a":3108900,"l":"2026-09-30","i":["CT185620278802886"],"m":["Women (Non-Minority)"]},"ppt":{"r":1,"a":5108900,"l":"2022-09-20","i":["CT1-856-20238803214"]},"cbv":{"r":1,"l":"2026-09-30","i":["CT185620278802886"],"m":["Women (Non-Minority)"]},"dbe":{"r":1,"i":["MODINE CONTRACTING CORP"]},"sbs":{"r":1,"i":["14555"],"z":["10538"],"p":["WBE"]},"dol":{"r":1,"i":["25-65K5I-CR"],"z":["10804"]}}},
 {"s":"MODRN","n":[["MODRN Inc.",3]],"d":[["MODRN Inc.",1]],"x":{"sbs":{"r":1,"i":["369582"],"z":["10956"],"p":["MBE"]},"dol":{"r":2,"v":["dba","name"],"i":["26-64JL1-CR"],"z":["10956"]},"sca":{"r":1,"i":["MODRN INC."],"z":["10956"]}}},
 {"s":"MODU ARCHITECTURE","n":[["MODU Architecture PLLC",1]],"x":{"sbs":{"r":1,"i":["14557"],"z":["11215"],"p":["MBE"]}}},
 {"s":"MODU STUDIO","n":[["Modu Studio LLC",1]],"x":{"sbs":{"r":1,"i":["101201"],"z":["10280"],"p":["WBE"]}}},
@@ -1728,12 +1734,5 @@
 {"s":"MOUNT VERNON YOUTH CHEERLEADING","n":[["MOUNT VERNON YOUTH CHEERLEADING INC",1]],"x":{"irs":{"r":1,"i":["334100275"],"z":["10801"]}}},
 {"s":"MOUNT VERNONS NEW AFRICA COMMUNITY DEVELOPMENT","n":[["MOUNT VERNONS NEW AFRICA COMMUNITY DEVELOPMENT CORPORATION",1]],"x":{"irs":{"r":1,"i":["883239392"],"z":["10550"]}}},
 {"s":"MOUNT VIEW CEMETERY","n":[["MOUNT VIEW CEMETERY",1]],"x":{"irs":{"r":1,"i":["160561340"],"z":["14760"]}}},
-{"s":"MOUNT VISION FIRE DEPARTMENT","n":[["MOUNT VISION FIRE DEPARTMENT",1]],"x":{"irs":{"r":1,"i":["166093031"],"z":["13810"]}}},
-{"s":"MOUNT ZION CHRISTIAN CHURCH","n":[["MOUNT ZION CHRISTIAN CHURCH",1]],"x":{"irs":{"r":1,"i":["422830301"],"z":["11720"]}}},
-{"s":"MOUNT ZION CHURCH OF CHRIST","n":[["MOUNT ZION CHURCH OF CHRIST",1]],"x":{"irs":{"r":1,"i":["841646351"],"z":["11221"]}}},
-{"s":"MOUNT ZION CHURCH OF GOD","n":[["MOUNT ZION CHURCH OF GOD",1]],"x":{"irs":{"r":1,"i":["473644631"],"z":["11426"]}}},
-{"s":"MOUNT ZION GOSPEL TABERNACLE INTERNATIONAL","n":[["MOUNT ZION GOSPEL TABERNACLE INTERNATIONAL INC",1]],"x":{"irs":{"r":1,"i":["853797954"],"z":["11701"]}}},
-{"s":"MOUNT ZION HOLINESS CHURCH","n":[["MOUNT ZION HOLINESS CHURCH INC",1]],"x":{"irs":{"r":1,"i":["237336669"],"z":["14212"]}}},
-{"s":"MOUNT ZION HOUSE OF PRAYER","n":[["MOUNT ZION HOUSE OF PRAYER",1]],"x":{"irs":{"r":1,"i":["133108778"],"z":["10801"]}}},
-{"s":"MOUNT ZION HOUSE OF PRAYER MINISTRY NATIONS WIDE OUTREACH FOR THE LO","n":[["MOUNT ZION HOUSE OF PRAYER MINISTRY NATIONS WIDE OUTREACH FOR THE LO",1]],"x":{"irs":{"r":1,"i":["301224997"],"z":["11207"]}}}
+{"s":"MOUNT VISION FIRE DEPARTMENT","n":[["MOUNT VISION FIRE DEPARTMENT",1]],"x":{"irs":{"r":1,"i":["166093031"],"z":["13810"]}}}
 ]}

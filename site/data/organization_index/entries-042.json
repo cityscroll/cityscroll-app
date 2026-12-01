@@ -1,4 +1,11 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":42,"first_ordinal":70877,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":42,"first_ordinal":70870,"entries":[
+{"s":"IGLESIA APOSTOLICIA DE JESUCRISTO","n":[["IGLESIA APOSTOLICIA DE JESUCRISTO INC",1]],"x":{"irs":{"r":1,"i":["133886514"],"z":["10452"]}}},
+{"s":"IGLESIA BAUTISTA ALIANZA CRISTIANA","n":[["IGLESIA BAUTISTA ALIANZA CRISTIANA",1]],"x":{"irs":{"r":1,"i":["452744848"],"z":["11419"]}}},
+{"s":"IGLESIA BAUTISTA CANAAN","n":[["IGLESIA BAUTISTA CANAAN",1]],"x":{"irs":{"r":1,"i":["112464392"],"z":["11368"]}}},
+{"s":"IGLESIA BAUTISTA CRISTIANA DE SOUNDVIEW","n":[["IGLESIA BAUTISTA CRISTIANA DE SOUNDVIEW",1]],"x":{"irs":{"r":1,"i":["133058897"],"z":["10460"]}}},
+{"s":"IGLESIA BAUTISTA CRISTO REY","n":[["IGLESIA BAUTISTA CRISTO REY",1]],"x":{"irs":{"r":1,"i":["931533543"],"z":["10918"]}}},
+{"s":"IGLESIA BAUTISTA DE EL VALLE","n":[["IGLESIA BAUTISTA DE EL VALLE",1]],"x":{"irs":{"r":1,"i":["112916138"],"z":["11717"]}}},
+{"s":"IGLESIA BAUTISTA DE LAS AMERICAS","n":[["IGLESIA BAUTISTA DE LAS AMERICAS LTD",1]],"x":{"irs":{"r":1,"i":["113380936"],"z":["11427"]}}},
 {"s":"IGLESIA BAUTISTA DE WASHINGTON HEIGHTS","n":[["IGLESIA BAUTISTA DE WASHINGTON HEIGHTS INC",2]],"x":{"irs":{"r":2,"i":["133804546","853252316"],"z":["10033"]}}},
 {"s":"IGLESIA BAUTISTA FARO DE LUZ CBS","n":[["IGLESIA BAUTISTA FARO DE LUZ CBS INC",1]],"x":{"irs":{"r":1,"i":["113322845"],"z":["11435"]}}},
 {"s":"IGLESIA BAUTISTA FUNDAMENTAL DE","n":[["IGLESIA BAUTISTA FUNDAMENTAL DE",1]],"x":{"irs":{"r":1,"i":["881295259"],"z":["11717"]}}},
@@ -1657,9 +1664,5 @@
 {"s":"INLIGHTENUP","n":[["INLIGHTENUP INC",1]],"x":{"irs":{"r":1,"i":["331325475"],"z":["13850"]}}},
 {"s":"INLINE CABLE TECHNOLOGIES","n":[["Inline Cable Technologies Inc.",1]],"x":{"sbs":{"r":1,"i":["330940"],"z":["10306"],"p":["MBE"]}}},
 {"s":"INLINER SOLUTIONS","n":[["INLINER SOLUTIONS, LLC",1]],"x":{"dol":{"r":1,"i":["25-67DVJ-CR"],"z":["30084"]}}},
-{"s":"INMAAT FOUNDATION","n":[["INMAAT FOUNDATION",1]],"x":{"irs":{"r":1,"i":["453814655"],"z":["10020"]}}},
-{"s":"INMAN PARK INVESTMENT GROUP","n":[["INMAN PARK INVESTMENT GROUP INC",1]],"x":{"irs":{"r":1,"i":["202515689"],"z":["10020"]}}},
-{"s":"INMARK","n":[["INMARK LLC",4]],"x":{"cbr":{"r":3,"a":57537.14,"l":"2026-07-16","i":["CT181620271400739","CT181620261400342","CT181620251400557"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-07-16","i":["CT181620271400739"],"m":["Non-M/WBE"]}}},
-{"s":"INMARSAT GOVERNMENT","n":[["INMARSAT GOVERNMENT INC",4],["Inmarsat Government, Inc.",2]],"x":{"ocp":{"r":2,"a":279060,"l":"2025-02-05","i":["20250117008","20210826106"]},"cbr":{"r":1,"a":111624,"l":"2025-01-16","i":["CT105620258804988"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":279060,"l":"2025-01-16","i":["CT1-056-20258804988","CT1-056-20228801614"]},"dbe":{"r":1,"i":["INMARSAT GOVERNMENT INC"]}}},
-{"s":"INMATE CALLING SOLUTIONS","n":[["INMATE CALLING SOLUTIONS LLC",1]],"x":{"dbe":{"r":1,"i":["INMATE CALLING SOLUTIONS LLC"]}}}
+{"s":"INMAAT FOUNDATION","n":[["INMAAT FOUNDATION",1]],"x":{"irs":{"r":1,"i":["453814655"],"z":["10020"]}}}
 ]}

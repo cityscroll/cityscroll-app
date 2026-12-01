@@ -1,4 +1,11 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":59,"first_ordinal":99849,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":59,"first_ordinal":99842,"entries":[
+{"s":"NASH WESTON ONORATO MEMORIAL FOUNDATION","n":[["NASH WESTON ONORATO MEMORIAL FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["331617176"],"z":["12020"]}}},
+{"s":"NASHON CLARK LCSW","d":[["Nashon Clark LCSW",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["390958"],"z":["11735"],"p":["MBE","WBE"]}}},
+{"s":"NASHRIN MATIN","n":[["Nashrin Matin",1]],"x":{"ocp":{"r":1,"a":1025786,"l":"2023-08-08","i":["20230802108"]}}},
+{"s":"NASHVILLE MEDICAL AND EMS PRODUCTS INC DBA NASHVILLE EMS SUPPLY","n":[["Nashville Medical  and  EMS Products Inc DBA Nashville EMS Supply",2]],"x":{"ocp":{"r":2,"a":1283335,"l":"2016-12-15","i":["20161208019","20150519008"]}}},
+{"s":"NASHVILLE MEDICAL AND EMS SUPPLY INC DBA NASHVILLE EMS SUPPLY","n":[["Nashville Medical  and  EMS Supply Inc DBA Nashville EMS Supply",1]],"x":{"ocp":{"r":1,"a":72742.5,"l":"2015-07-08","i":["20150630011"]}}},
+{"s":"NASI PROJECT","n":[["NASI PROJECT INC",1]],"x":{"irs":{"r":1,"i":["454505310"],"z":["11415"]}}},
+{"s":"NASIG","n":[["NASIG",1]],"x":{"irs":{"r":1,"i":["141706965"],"z":["14224"]}}},
 {"s":"NASRUL ILM AMERICA","n":[["NASRUL ILM AMERICA INC",1]],"x":{"irs":{"r":1,"i":["263064526"],"z":["10026"]}}},
 {"s":"NASRUL-LAHIL-L FATIH SOCIETY - NASFAT NEW YORK","n":[["NASRUL-LAHIL-L FATIH SOCIETY - NASFAT NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["843732337"],"z":["11436"]}}},
 {"s":"NASRY MICHELEN DAY CARE CENTER","n":[["Nasry Michelen Day Care Center, Inc.",5],["NASRY MICHELEN DAY CARE CENTER INC",3],["NASRY MICHELEN DAY CARE CENTER INC.",2]],"x":{"ocp":{"r":7,"a":5844047,"l":"2019-01-22","c":7,"i":["20190114018","20180316009","20161109019","20160127019","20140728004"]},"cbr":{"r":1,"a":1785740,"l":"2026-09-05","i":["CT104020279758108"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-09-05","i":["CT104020279758108"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["203108162"],"z":["10031"]}}},
@@ -1435,15 +1442,5 @@
 {"s":"NESHAMA FOUNDATION","n":[["NESHAMA FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["465596743"],"z":["10580"]}}},
 {"s":"NESHAMA KIDS","n":[["NESHAMA KIDS INC",3]],"x":{"cbr":{"r":1,"a":581400,"l":"2026-10-23","i":["CT104020279761386"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-10-23","i":["CT104020279761386"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["NESHAMA KIDS INC"]}}},
 {"s":"NESHAMA OF MANHATTAN BEACH","n":[["NESHAMA OF MANHATTAN BEACH",1]],"x":{"irs":{"r":1,"i":["463005292"],"z":["11235"]}}},
-{"s":"NESHAMOS","n":[["NESHAMOS INC",1]],"x":{"irs":{"r":1,"i":["843011523"],"z":["11225"]}}},
-{"s":"NESHOMA FOUNDATION","n":[["NESHOMA FOUNDATION",1]],"x":{"irs":{"r":1,"i":["203987941"],"z":["11204"]}}},
-{"s":"NESHUMAH","n":[["NESHUMAH INC",1]],"x":{"irs":{"r":1,"i":["833157613"],"z":["10952"]}}},
-{"s":"NESI FAMILY FOUNDATION","n":[["NESI FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["200449533"],"z":["10019"]}}},
-{"s":"NESIN CULTURAL ARTS","n":[["NESIN CULTURAL ARTS INC",1]],"x":{"irs":{"r":1,"i":["452605027"],"z":["12701"]}}},
-{"s":"NESIV HATORAH","n":[["NESIV HATORAH INC",1]],"x":{"irs":{"r":1,"i":["203916569"],"z":["11691"]}}},
-{"s":"NESIVOS BAIS YAAKOV","n":[["NESIVOS BAIS YAAKOV",1]],"x":{"irs":{"r":1,"i":["200517515"],"z":["11204"]}}},
-{"s":"NESKOWIN FIREWORKS","n":[["NESKOWIN FIREWORKS",1]],"x":{"irs":{"r":1,"i":["990620128"],"z":["10018"]}}},
-{"s":"NESRIN MIKHAEIL","n":[["NESRIN MIKHAEIL",1]],"x":{"dbe":{"r":1,"i":["NESRIN MIKHAEIL"]}}},
-{"s":"NESS CARES","n":[["NESS CARES INC",1]],"x":{"irs":{"r":1,"i":["851694794"],"z":["11590"]}}},
-{"s":"NESSIM FAMILY FOUNDATION","n":[["NESSIM FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["854344480"],"z":["11963"]}}}
+{"s":"NESHAMOS","n":[["NESHAMOS INC",1]],"x":{"irs":{"r":1,"i":["843011523"],"z":["11225"]}}}
 ]}

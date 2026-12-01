@@ -1,4 +1,9 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":52,"first_ordinal":87727,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":52,"first_ordinal":87722,"entries":[
+{"s":"LOCAL ONE RELIEF FUND","n":[["LOCAL ONE RELIEF FUND",1]],"x":{"irs":{"r":1,"i":["882366484"],"z":["13424"]}}},
+{"s":"LOCAL ONE SECURITY OFFICERS UNION","n":[["LOCAL ONE SECURITY OFFICERS UNION",1]],"x":{"irs":{"r":1,"i":["133966063"],"z":["10276"]}}},
+{"s":"LOCAL SOUND COLLABORATIVE","n":[["LOCAL SOUND COLLABORATIVE INC",1]],"x":{"irs":{"r":1,"i":["882776935"],"z":["14609"]}}},
+{"s":"LOCAL TV","n":[["LOCAL TV INC",1]],"x":{"irs":{"r":1,"i":["112669935"],"z":["11975"]}}},
+{"s":"LOCAL UNION 139 IBEW EMPLOYERS LABOR MGMT COOP TR","n":[["LOCAL UNION 139 IBEW & EMPLOYERS LABOR MGMT COOP TR",1]],"x":{"irs":{"r":1,"i":["061688589"],"z":["13851"]}}},
 {"s":"LOCAL UNION 315 BROTHERHOOD OF AMALGAMATED TRADES","n":[["LOCAL UNION 315 BROTHERHOOD OF AMALGAMATED TRADES",1]],"x":{"irs":{"r":1,"i":["473873513"],"z":["10604"]}}},
 {"s":"LOCAL UNION 325 INTL BROTHERHOOD OF ELECTRICAL WORKERS AND EMPLOYERS","n":[["LOCAL UNION 325 INTL BROTHERHOOD OF ELECTRICAL WORKERS AND EMPLOYERS",1]],"x":{"irs":{"r":1,"i":["223826646"],"z":["13851"]}}},
 {"s":"LOCAL UNION 45 U B C J A SCHOLARSHIP FUND","n":[["LOCAL UNION 45 U B C & J A SCHOLARSHIP FUND",1]],"x":{"irs":{"r":1,"i":["113556818"],"z":["11001"]}}},
@@ -1735,10 +1740,5 @@
 {"s":"LYNBROOK GRIDIRON CLUB","n":[["LYNBROOK GRIDIRON CLUB INC",1]],"x":{"irs":{"r":1,"i":["883073398"],"z":["11563"]}}},
 {"s":"LYNBROOK HOOPS CLUB","n":[["LYNBROOK HOOPS CLUB INC",1]],"x":{"irs":{"r":1,"i":["933950834"],"z":["11563"]}}},
 {"s":"LYNBROOK KICKLINE AND FRIENDS","n":[["LYNBROOK KICKLINE AND FRIENDS",1]],"x":{"irs":{"r":1,"i":["992811992"],"z":["11563"]}}},
-{"s":"LYNBROOK KNIGHTS YOUTH BASEBALL","n":[["LYNBROOK KNIGHTS YOUTH BASEBALL CORP",1]],"x":{"irs":{"r":1,"i":["831109518"],"z":["11563"]}}},
-{"s":"LYNBROOK MOMS DADS CLUB","n":[["LYNBROOK MOMS & DADS CLUB",1]],"x":{"irs":{"r":1,"i":["510167387"],"z":["11563"]}}},
-{"s":"LYNBROOK PLUMBING HEATING","n":[["Lynbrook Plumbing & Heating, Inc.",1]],"x":{"dol":{"r":1,"i":["24-648R7-CR"],"z":["11563"]}}},
-{"s":"LYNBROOK POLICE BENEVOLENT ASSOCIATION","n":[["LYNBROOK POLICE BENEVOLENT ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["116021448"],"z":["11563"]}}},
-{"s":"LYNBROOK ROLLER HOCKEY LEAGUE","n":[["LYNBROOK ROLLER HOCKEY LEAGUE INC",1]],"x":{"irs":{"r":1,"i":["113406169"],"z":["11563"]}}},
-{"s":"LYNBROOK SOCCER BOOSTER CLUB","n":[["LYNBROOK SOCCER BOOSTER CLUB",1]],"x":{"irs":{"r":1,"i":["932301958"],"z":["11563"]}}}
+{"s":"LYNBROOK KNIGHTS YOUTH BASEBALL","n":[["LYNBROOK KNIGHTS YOUTH BASEBALL CORP",1]],"x":{"irs":{"r":1,"i":["831109518"],"z":["11563"]}}}
 ]}

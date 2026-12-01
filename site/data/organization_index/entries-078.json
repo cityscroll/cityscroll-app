@@ -1,4 +1,9 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":78,"first_ordinal":131784,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":78,"first_ordinal":131779,"entries":[
+{"s":"SNAPOLOGY OF LONG ISLAND CITY","d":[["Snapology of Long Island City",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["316148"],"z":["11101"],"p":["MBE","WBE"]}}},
+{"s":"SNAPPY SOLUTIONS","n":[["SNAPPY SOLUTIONS INC",33],["Snappy Solutions Inc",10],["Snappy Solutions, Inc.",5],["SNAPPY SOLUTIONS  INC.",1],["Snappy Solutions Inc.",1],["Snappy Solutions, Inc",1]],"x":{"ocp":{"r":16,"a":4829324.66,"l":"2025-12-15","c":16,"i":["20251209019","20250122018","20241115006","20240514118","20240227114"]},"cbr":{"r":19,"a":3226224.84,"l":"2026-08-31","c":19,"i":["CT104020273008863","CT184620268807192","CT184620268807037","CT184620268806759","CT184620268806479"],"m":["Women (Non-Minority)"]},"ppt":{"r":7,"a":4057914,"l":"2025-12-08","c":7,"i":["CT1-826-20268804107","CT1-072-20258803129","CT1-126-20258802335","CT1-072-20248805445","CT1-857-20248801764"]},"cbv":{"r":7,"l":"2026-08-31","c":7,"i":["CT104020273008863","CT184620268807192","CT184620268807037","CT184620268806759","CT184620268806479"],"m":["Women (Non-Minority)"]},"dbe":{"r":1,"i":["SNAPPY SOLUTIONS  INC."]},"sbs":{"r":1,"i":["5972"],"z":["11937"],"p":["WBE"]}}},
+{"s":"SNAPSTREAM MEDIA","n":[["SNAPSTREAM MEDIA INC",2]],"x":{"cbr":{"r":1,"a":63200,"l":"2026-07-16","i":["CT185820261416141"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-07-16","i":["CT185820261416141"],"m":["Non-M/WBE"]}}},
+{"s":"SNARD CARDS","n":[["SNARD CARDS INC",1]],"x":{"irs":{"r":1,"i":["814516267"],"z":["14215"]}}},
+{"s":"SNARR ANIMAL RESCUE NORTHEAST","n":[["SNARR ANIMAL RESCUE NORTHEAST INC",1]],"x":{"irs":{"r":1,"i":["473002801"],"z":["10602"]}}},
 {"s":"SNAWANGUNK SNOWMOBILE AND RESCUE CLUB","n":[["SNAWANGUNK SNOWMOBILE AND RESCUE CLUB INC",1]],"x":{"irs":{"r":1,"i":["352297714"],"z":["12566"]}}},
 {"s":"SNAX 4 SALE","n":[["SNAX 4 SALE LLC",1]],"x":{"ocp":{"r":1,"a":60000,"l":"2010-05-27","i":["20100520029"]}}},
 {"s":"SND MANAGEMENT GROUP","n":[["SND Management Group Inc.",1]],"x":{"sbs":{"r":1,"i":["393078"],"z":["11215"],"p":["MBE","WBE"]}}},
@@ -1683,16 +1688,5 @@
 {"s":"SPARK FOUNDATION","n":[["SPARK FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["934634291"],"z":["11779"]}}},
 {"s":"SPARK HOUSE","n":[["SPARK HOUSE LLC",2],["Spark House LLC",1]],"x":{"cbr":{"r":1,"a":25000,"l":"2026-03-10","i":["CT104020263124108"],"m":["Black American"]},"cbv":{"r":1,"l":"2026-03-10","i":["CT104020263124108"],"m":["Black American"]},"sbs":{"r":1,"i":["377252"],"z":["11233"],"p":["MBE"]}}},
 {"s":"SPARK IN MEDIA AND EDUCATION","n":[["SPARK IN MEDIA AND EDUCATION INC",1]],"x":{"irs":{"r":1,"i":["204064386"],"z":["11210"]}}},
-{"s":"SPARK INSTITUTE OF RESEARCH AND INNOVATION","n":[["SPARK INSTITUTE OF RESEARCH AND INNOVATION INC",1]],"x":{"irs":{"r":1,"i":["881278681"],"z":["14850"]}}},
-{"s":"SPARK LEARNING FOR ORGANIZATIONS","n":[["SPARK LEARNING FOR ORGANIZATIONS LLC",2]],"x":{"ocp":{"r":1,"a":130000,"l":"2023-10-19","i":["20231012116"]},"ppt":{"r":1,"a":130000,"l":"2023-10-12","i":["CT1-068-20248802670"]}}},
-{"s":"SPARK LIGHTING","n":[["Spark Lighting Corp",1]],"x":{"sbs":{"r":1,"i":["252364"],"z":["11230"],"p":["EBE"]}}},
-{"s":"SPARK MICROGRANTS","n":[["SPARK MICROGRANTS",1]],"x":{"irs":{"r":1,"i":["452275630"],"z":["10044"]}}},
-{"s":"SPARK OF HUDSON FOUNDATION","n":[["SPARK OF HUDSON FOUNDATION",1]],"x":{"irs":{"r":1,"i":["853003076"],"z":["12534"]}}},
-{"s":"SPARK REPAIR","n":[["SPARK REPAIR INC",1]],"x":{"irs":{"r":1,"i":["395110496"],"z":["11221"]}}},
-{"s":"SPARK YOUTH NYC","n":[["SPARK YOUTH NYC INC",1]],"x":{"irs":{"r":1,"i":["133037380"],"z":["10007"]}}},
-{"s":"SPARKIDZ","n":[["SPARKIDZ INC",1]],"x":{"irs":{"r":1,"i":["452633539"],"z":["10022"]}}},
-{"s":"SPARKILL CREEK WATERSHED ALLIANCE","n":[["SPARKILL CREEK WATERSHED ALLIANCE INC",1]],"x":{"irs":{"r":1,"i":["471180481"],"z":["10976"]}}},
-{"s":"SPARKLE KIDS","n":[["SPARKLE KIDS INC",1]],"x":{"irs":{"r":1,"i":["810676334"],"z":["11221"]}}},
-{"s":"SPARKLE ON STAGE","n":[["SPARKLE ON STAGE INC",1]],"x":{"irs":{"r":1,"i":["823960123"],"z":["11520"]}}},
-{"s":"SPARKLE SHELTER","n":[["SPARKLE SHELTER INC",1]],"x":{"irs":{"r":1,"i":["871229189"],"z":["11776"]}}}
+{"s":"SPARK INSTITUTE OF RESEARCH AND INNOVATION","n":[["SPARK INSTITUTE OF RESEARCH AND INNOVATION INC",1]],"x":{"irs":{"r":1,"i":["881278681"],"z":["14850"]}}}
 ]}

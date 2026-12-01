@@ -1,4 +1,13 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":93,"first_ordinal":156673,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":93,"first_ordinal":156664,"entries":[
+{"s":"WIETING MEMORIAL ASSOCIATION ATTN CARMEN CAIAZZA","n":[["WIETING MEMORIAL ASSOCIATION ATTN CARMEN CAIAZZA",1]],"x":{"irs":{"r":1,"i":["146089242"],"z":["12197"]}}},
+{"s":"WIETSCHNER FAMILY FOUNDATION","n":[["WIETSCHNER FAMILY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["921691660"],"z":["11598"]}}},
+{"s":"WIFS WOMEN IN INSURANCE FINANCE LONG ISLAND CHAPTER","n":[["WIFS WOMEN IN INSURANCE & FINANCE LONG ISLAND CHAPTER",1]],"x":{"irs":{"r":1,"i":["881441089"],"z":["11547"]}}},
+{"s":"WIGGIN AND DANA","n":[["WIGGIN AND DANA LLP",2]],"x":{"cbr":{"r":1,"a":250000,"l":"2026-03-31","i":["CT102520268805552"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["WIGGIN AND DANA LLP"]}}},
+{"s":"WIGGLES GIGGLES AND SMILES","n":[["Wiggles, Giggles, and Smiles LLC",1]],"x":{"sbs":{"r":1,"i":["357242"],"z":["10027"],"p":["MBE","WBE"]}}},
+{"s":"WIGGLES GIGGLES COMMUNITY","n":[["WIGGLES & GIGGLES COMMUNITY INC",1]],"x":{"irs":{"r":1,"i":["331282029"],"z":["12307"]}}},
+{"s":"WIGHTMAN FAMILY CEMETERY","n":[["WIGHTMAN FAMILY CEMETERY",1]],"x":{"irs":{"r":1,"i":["141770635"],"z":["12116"]}}},
+{"s":"WIGS 2 LOVE","n":[["WIGS 2 LOVE INC",1]],"x":{"irs":{"r":1,"i":["883717443"],"z":["11563"]}}},
+{"s":"WIKE PAINTING","n":[["Wike Painting, Inc.",1]],"x":{"dol":{"r":1,"i":["25-6434Z-CR"],"z":["13088"]}}},
 {"s":"WIKIMEDIA NEW YORK CITY","n":[["WIKIMEDIA NEW YORK CITY",1]],"x":{"irs":{"r":1,"i":["270520584"],"z":["10019"]}}},
 {"s":"WIKITONGUES","n":[["WIKITONGUES INC",1]],"x":{"irs":{"r":1,"i":["471463955"],"z":["11201"]}}},
 {"s":"WIL GUZMAN CONSULTING","n":[["Wil Guzman Consulting LLC",1]],"x":{"sbs":{"r":1,"i":["377876"],"z":["10128"],"p":["MBE"]}}},
@@ -1738,14 +1747,5 @@
 {"s":"WORLD JOURNAL CULTURE FOUNDATION","n":[["WORLD JOURNAL CULTURE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["112948645"],"z":["11357"]}}},
 {"s":"WORLD JURIST ASSOCIATION","n":[["WORLD JURIST ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["520797920"],"z":["11570"]}}},
 {"s":"WORLD KONNECTION","n":[["WORLD KONNECTION CORP",1]],"x":{"irs":{"r":1,"i":["992723722"],"z":["11553"]}}},
-{"s":"WORLD LEADERSHIP INSTITUTE","n":[["WORLD LEADERSHIP INSTITUTE INC",1]],"x":{"irs":{"r":1,"i":["844904635"],"z":["11354"]}}},
-{"s":"WORLD LEAGUE OF SINO ESOTERIC BUDDHISM ASSOCIATIONS","n":[["WORLD LEAGUE OF SINO ESOTERIC BUDDHISM ASSOCIATIONS",1]],"x":{"irs":{"r":1,"i":["334288671"],"z":["11020"]}}},
-{"s":"WORLD LEARNING COMMUNICATION","n":[["WORLD LEARNING COMMUNICATION",1]],"x":{"irs":{"r":1,"i":["112438619"],"z":["11213"]}}},
-{"s":"WORLD LEBANESE CULTURAL UNION","n":[["WORLD LEBANESE CULTURAL UNION INC",1],["WORLD LEBANESE CULTURAL UNION OF NEW YORK INC",1]],"x":{"irs":{"r":2,"i":["450594440","510189468"],"z":["10305","12788"]}}},
-{"s":"WORLD LENS FOUNDATION","n":[["WORLD LENS FOUNDATION",1]],"x":{"irs":{"r":1,"i":["454724574"],"z":["11222"]}}},
-{"s":"WORLD LIBERTY CONGRESS","n":[["WORLD LIBERTY CONGRESS INC",1]],"x":{"irs":{"r":1,"i":["931671068"],"z":["10001"]}}},
-{"s":"WORLD LIFE INSTITUTE","n":[["WORLD LIFE INSTITUTE INC",1]],"x":{"irs":{"r":1,"i":["222901833"],"z":["14103"]}}},
-{"s":"WORLD LOGISTICS","n":[["World Logistics LLC",2]],"x":{"ocp":{"r":2,"a":8039280,"l":"2020-08-24","i":["20200812102","20200430025"]}}},
-{"s":"WORLD LONGEVITY BIOSIS ANTI-CANCER FOUNDATION","n":[["WORLD LONGEVITY BIOSIS ANTI-CANCER FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["413249742"],"z":["10122"]}}},
-{"s":"WORLD MADAM FOUNDATION","n":[["WORLD MADAM FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["933182115"],"z":["10019"]}}}
+{"s":"WORLD LEADERSHIP INSTITUTE","n":[["WORLD LEADERSHIP INSTITUTE INC",1]],"x":{"irs":{"r":1,"i":["844904635"],"z":["11354"]}}}
 ]}

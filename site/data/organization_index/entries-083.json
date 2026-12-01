@@ -1,4 +1,16 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":83,"first_ordinal":140152,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":83,"first_ordinal":140140,"entries":[
+{"s":"TEENS UNDER CONSTRUCTION","n":[["TEENS UNDER CONSTRUCTION INC",1]],"x":{"irs":{"r":1,"i":["815232070"],"z":["10604"]}}},
+{"s":"TEENS4PR","n":[["TEENS4PR INC",1]],"x":{"irs":{"r":1,"i":["824641803"],"z":["11201"]}}},
+{"s":"TEENSGIVE","n":[["TEENSGIVE",1]],"x":{"irs":{"r":1,"i":["814036422"],"z":["10577"]}}},
+{"s":"TEENSPEAK","n":[["TEENSPEAK INC",1]],"x":{"irs":{"r":1,"i":["113590163"],"z":["11743"]}}},
+{"s":"TEENTOK ORGANIZATION","n":[["TEENTOK ORGANIZATION INC",1]],"x":{"irs":{"r":1,"i":["870832727"],"z":["10002"]}}},
+{"s":"TEENUSA CONSTRUCTION","n":[["TEENUSA CONSTRUCTION CORP",1]],"x":{"sbs":{"r":1,"i":["363878"],"z":["11801"],"p":["MBE"]}}},
+{"s":"TEFERES FOUNDATION","n":[["TEFERES FOUNDATION",1]],"x":{"irs":{"r":1,"i":["205428853"],"z":["10038"]}}},
+{"s":"TEFILAH OLAMI","n":[["TEFILAH OLAMI INC",1]],"x":{"irs":{"r":1,"i":["862320779"],"z":["11218"]}}},
+{"s":"TEFILAS YISROEL","n":[["TEFILAS YISROEL",1]],"x":{"irs":{"r":1,"i":["113166383"],"z":["11210"]}}},
+{"s":"TEFILLIN FOR YOU","n":[["TEFILLIN FOR YOU",1]],"x":{"irs":{"r":1,"i":["423247518"],"z":["11229"]}}},
+{"s":"TEFILLIN INITIATIVE","n":[["TEFILLIN INITIATIVE INC",1]],"x":{"irs":{"r":1,"i":["933473581"],"z":["11581"]}}},
+{"s":"TEFILLIN TIME","n":[["TEFILLIN TIME INC",1]],"x":{"irs":{"r":1,"i":["921225276"],"z":["10065"]}}},
 {"s":"TEFLON TUFF TRUCKING","n":[["Teflon TUFF Trucking LLC",1]],"x":{"sbs":{"r":1,"i":["369185"],"z":["11510"],"p":["MBE","WBE"]}}},
 {"s":"TEHILLAH MUSIC MINISTRIES","n":[["TEHILLAH MUSIC MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["582406525"],"z":["14619"]}}},
 {"s":"TEHILLAH WORD MINISTRIES","n":[["TEHILLAH WORD MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["113468024"],"z":["11413"]}}},
@@ -1162,7 +1174,7 @@
 {"s":"THE CENTER FOR RESILIENCE","n":[["THE CENTER FOR RESILIENCE INC",1]],"x":{"irs":{"r":1,"i":["393144475"],"z":["11385"]}}},
 {"s":"THE CENTER FOR SCIENTIFIC INTEGRITY","n":[["THE CENTER FOR SCIENTIFIC INTEGRITY INC",1]],"x":{"irs":{"r":1,"i":["472485133"],"z":["10018"]}}},
 {"s":"THE CENTER FOR THE STUDY OF CIVIL AND HUMAN RIGHTS LAWS","n":[["THE CENTER FOR THE STUDY OF CIVIL AND HUMAN RIGHTS LAWS",1]],"x":{"irs":{"r":1,"i":["300447878"],"z":["14605"]}}},
-{"s":"THE CENTER FOR THE STUDY OF SOCIAL POLICY","n":[["THE CENTER FOR THE STUDY OF SOCIAL POLICY",2]],"x":{"cbr":{"r":2,"a":180000,"l":"2026-11-25","i":["CT106820271406721","CT106820261404816"],"m":["Non-M/WBE"]}}},
+{"s":"THE CENTER FOR THE STUDY OF SOCIAL POLICY","n":[["THE CENTER FOR THE STUDY OF SOCIAL POLICY",3]],"x":{"cbr":{"r":2,"a":180000,"l":"2026-11-25","i":["CT106820271406721","CT106820261404816"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-11-25","i":["CT106820271406721"],"m":["Non-M/WBE"]}}},
 {"s":"THE CENTER FOR TRANSFORMATIVE GRIEF JUSTICE","n":[["THE CENTER FOR TRANSFORMATIVE GRIEF JUSTICE INC",1]],"x":{"irs":{"r":1,"i":["934178921"],"z":["11692"]}}},
 {"s":"THE CENTER FOR URBAN PEDAGOGY","n":[["THE CENTER FOR URBAN PEDAGOGY INC",1]],"x":{"dbe":{"r":1,"i":["THE CENTER FOR URBAN PEDAGOGY INC"]}}},
 {"s":"THE CENTRAL FAMILY LIFE CENTER","n":[["THE CENTRAL FAMILY LIFE CENTER, INC",6],["The Central Family Life Center, Inc",3],["The Central Family Life Center, Inc.",2]],"x":{"ocp":{"r":5,"a":13288613,"l":"2026-06-15","i":["20260609022","20240806103","20180119006","20160802005","20140818010"]},"cbr":{"r":3,"a":12673613,"l":"2026-06-08","i":["CT126020278800695","CT104020253026835","CT126020258800637"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":12852013,"l":"2026-06-08","i":["CT1-260-20278800695","CT1-260-20258800637"]},"cbv":{"r":1,"l":"2026-06-08","i":["CT126020278800695"],"m":["Non-M/WBE"]}}},
@@ -1601,14 +1613,5 @@
 {"s":"THE ELEVATED STUDIO","n":[["THE ELEVATED STUDIO INC",1]],"x":{"irs":{"r":1,"i":["472702408"],"z":["12508"]}}},
 {"s":"THE ELIAHOU JOSEPH SHAMAH AND DAVID SHAMAH FOUNDATION","n":[["THE ELIAHOU JOSEPH SHAMAH AND DAVID SHAMAH FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["260837643"],"z":["11223"]}}},
 {"s":"THE ELIJAH INTERFAITH INSTITUTE","n":[["THE ELIJAH INTERFAITH INSTITUTE USA INC",1]],"x":{"irs":{"r":1,"i":["200515925"],"z":["11355"]}}},
-{"s":"THE ELIM KOREAN METHODIST CHURCH","n":[["THE ELIM KOREAN METHODIST CHURCH OF NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["113129726"],"z":["11590"]}}},
-{"s":"THE ELIM PRESBYTERIAN CHURCH","n":[["THE ELIM PRESBYTERIAN CHURCH OF NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["113124471"],"z":["11361"]}}},
-{"s":"THE ELIZABETH BLACKWELL FOUNDATION","n":[["THE ELIZABETH BLACKWELL FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["133344692"],"z":["10065"]}}},
-{"s":"THE ELIZABETH FOUNDATION FOR THE ARTS","n":[["THE ELIZABETH FOUNDATION FOR THE ARTS",1]],"x":{"irs":{"r":1,"i":["061313662"],"z":["10018"]}}},
-{"s":"THE ELK STREET GROUP","n":[["THE ELK STREET GROUP LLC",1]],"x":{"dbe":{"r":1,"i":["THE ELK STREET GROUP LLC"]}}},
-{"s":"THE ELLEN M VIOLETT AND MARY P R THOMAS FOUNDATION","n":[["THE ELLEN M VIOLETT AND MARY P R THOMAS FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["133767145"],"z":["10018"]}}},
-{"s":"THE ELLEN P HERMANSON FOUNDATION","n":[["THE ELLEN P HERMANSON FOUNDATION",1]],"x":{"irs":{"r":1,"i":["113384848"],"z":["11937"]}}},
-{"s":"THE ELLEN PHILIPS SCHWARZMAN KATZ FOUNDATION","n":[["THE ELLEN PHILIPS SCHWARZMAN KATZ FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["133925902"],"z":["10170"]}}},
-{"s":"THE ELLIOT PETRIE CENTER FOR WILDLIFE CONSERVATION","n":[["THE ELLIOT PETRIE CENTER FOR WILDLIFE CONSERVATION",1]],"x":{"irs":{"r":1,"i":["423970024"],"z":["13215"]}}},
-{"s":"THE ELLIOTT R ERWITT FOUNDATION","n":[["THE ELLIOTT R ERWITT FOUNDATION",1]],"x":{"irs":{"r":1,"i":["394412737"],"z":["10018"]}}}
+{"s":"THE ELIM KOREAN METHODIST CHURCH","n":[["THE ELIM KOREAN METHODIST CHURCH OF NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["113129726"],"z":["11590"]}}}
 ]}

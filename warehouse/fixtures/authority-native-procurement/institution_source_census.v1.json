@@ -53,28 +53,28 @@
     "rejected"
   ],
   "existing_snapshot": {
-    "generated_at": "2026-11-30T19:00:23.633Z",
+    "generated_at": "2026-12-01T02:34:57.518Z",
     "artifacts": {
       "browse_rows": {
         "path": "site/data/procurement_browse_rows.json",
-        "sha256": "7443c41e059538f58953a80233e0aeed49460ef0781e7d2506d5b674d33e51d2",
-        "row_count": 20782
+        "sha256": "0f280758ab97fdd08ae8344fbeb08aa571ddf414c8633d73c379c34bb1bcbf5c",
+        "row_count": 20718
       },
       "spine_sources": {
         "path": "site/data/procurement_spine_sources.json",
-        "sha256": "766f0d1bd2c5ded207ed36bb3d6bd33150bc4a1f5b8bf7d34785356c0e5c2407",
+        "sha256": "91ae01d4aaf95ba4f57ab9fa4361ed37c16f82ad1216be2d2a5a134b33e1becf",
         "passport_contract_rows": 12795
       },
       "shared_read_model": {
         "path": "site/data/shared_procurement_read_model.json",
-        "sha256": "8fdaae3ba4e8b5fbedd1791dd70ab0df02e6796b4556d3615dbf7b9bbd3dbca4",
-        "object_count": 20782
+        "sha256": "a9408c8b947e539d66729cbd9231682eda672de6f8e56277a93eab7afc21a1bc",
+        "object_count": 20718
       }
     },
     "served_source_counts": {
-      "city_record": 12762,
+      "city_record": 12685,
       "passport_public_contracts": 12771,
-      "checkbook_contracts": 9684
+      "checkbook_contracts": 9617
     },
     "interpretation": "Counts are the committed CityScroll snapshot, not a claim that any source is a complete citywide inventory."
   },
@@ -515,7 +515,7 @@
     },
     "served_measurement": {
       "artifact": "site/data/procurement_browse_rows.json",
-      "generated_at": "2026-11-30T19:00:23.633Z"
+      "generated_at": "2026-12-01T02:34:57.518Z"
     }
   },
   "production_cards": [],

@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":7,"first_ordinal":11481,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":7,"first_ordinal":11481,"entries":[
 {"s":"ART OF ADVOCACY","n":[["ART OF ADVOCACY INC",1]],"x":{"irs":{"r":1,"i":["993599620"],"z":["14075"]}}},
 {"s":"ART OF BROOKLYN FESTIVAL","n":[["ART OF BROOKLYN FESTIVAL",1]],"x":{"irs":{"r":1,"i":["453980747"],"z":["11209"]}}},
 {"s":"ART OF CANTONESE OPERA ASSOCIATION","n":[["ART OF CANTONESE OPERA ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["201327526"],"z":["10013"]}}},
@@ -1333,7 +1333,7 @@
 {"s":"ATARCH GROUP","n":[["Atarch Group LLC",1]],"x":{"dol":{"r":1,"i":["25-6HLQ5-CR"],"z":["11208"]}}},
 {"s":"ATATURKS HERITAGE","n":[["ATATURKS HERITAGE INC",1]],"x":{"irs":{"r":1,"i":["863285404"],"z":["11372"]}}},
 {"s":"ATAXIA FOUNDATION OF THE FINGER LAKES","n":[["ATAXIA FOUNDATION OF THE FINGER LAKES INC",1]],"x":{"irs":{"r":1,"i":["851442333"],"z":["13118"]}}},
-{"s":"ATB PARTY SUPPLIES","n":[["ATB Party Supplies LLC",6]],"x":{"ocp":{"r":2,"a":750000,"l":"2026-10-26","i":["20261020010","20250723037"]},"cbr":{"r":2,"a":750000,"l":"2026-10-19","i":["CT181620278803261","CT106820268801218"],"m":["Black American"]},"ppt":{"r":1,"a":250000,"l":"2025-07-23","i":["CT1-068-20268801218"]},"sbs":{"r":1,"i":["367983"],"z":["10469"],"p":["MBE","WBE"]}}},
+{"s":"ATB PARTY SUPPLIES","n":[["ATB Party Supplies LLC",7]],"x":{"ocp":{"r":2,"a":750000,"l":"2026-10-26","i":["20261020010","20250723037"]},"cbr":{"r":2,"a":750000,"l":"2026-10-19","i":["CT181620278803261","CT106820268801218"],"m":["Black American"]},"ppt":{"r":1,"a":250000,"l":"2025-07-23","i":["CT1-068-20268801218"]},"cbv":{"r":1,"l":"2026-10-19","i":["CT181620278803261"],"m":["Black American"]},"sbs":{"r":1,"i":["367983"],"z":["10469"],"p":["MBE","WBE"]}}},
 {"s":"ATBEC","d":[["ATBEC",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["24-63391-CR"],"z":["11694"]}}},
 {"s":"ATC ARCHITECTURE","n":[["ATC Architecture, Inc.",1]],"x":{"dol":{"r":1,"i":["24-648D4-CR"],"z":["10158"]}}},
 {"s":"ATC ASSOCIATES","n":[["ATC Associates, Inc",1],["ATC Associates, Inc.",1]],"x":{"ocp":{"r":2,"a":716000,"l":"2004-08-11","i":["20040805001","20030321003"]}}},
@@ -1626,6 +1626,5 @@
 {"s":"ATS","d":[["ATS",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-64Q7Z-CR"],"z":["07003"]}}},
 {"s":"ATS BUS","n":[["ATS Bus Corp.",1]],"x":{"sbs":{"r":1,"i":["331779"],"z":["11207"],"p":["WBE"]}}},
 {"s":"ATS CAULKING SUPPLY","n":[["ATS CAULKING SUPPLY, INC.",1],["ATS Caulking Supply, Inc",1]],"x":{"dol":{"r":1,"i":["25-64HPX-CR"],"z":["10973"]},"sca":{"r":1,"i":["ATS CAULKING SUPPLY, INC"],"z":["10940"]}}},
-{"s":"ATS MEMORIAL FUND","n":[["ATS MEMORIAL FUND INC",1]],"x":{"irs":{"r":1,"i":["202199114"],"z":["11433"]}}},
-{"s":"ATS+PARTNERS","d":[["ATS+PARTNERS",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["3621"],"z":["10006"],"p":["MBE","WBE"]}}}
+{"s":"ATS MEMORIAL FUND","n":[["ATS MEMORIAL FUND INC",1]],"x":{"irs":{"r":1,"i":["202199114"],"z":["11433"]}}}
 ]}

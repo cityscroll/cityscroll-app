@@ -1,4 +1,13 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":82,"first_ordinal":138444,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":82,"first_ordinal":138435,"entries":[
+{"s":"SWEC MINISTRIES","n":[["SWEC MINISTRIES",1]],"x":{"irs":{"r":1,"i":["112743889"],"z":["11213"]}}},
+{"s":"SWEDEN COMMUNITY RECREATION FOUNDATION","n":[["SWEDEN COMMUNITY RECREATION FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["203064108"],"z":["14420"]}}},
+{"s":"SWEDISH PROGRAM IN ORGANIZATIONAL STUDIES AND POLICY","n":[["SWEDISH PROGRAM IN ORGANIZATIONAL STUDIES AND POLICY INC",1]],"x":{"irs":{"r":1,"i":["042973109"],"z":["12009"]}}},
+{"s":"SWEDISH SEAMENS CHURCH","n":[["SWEDISH SEAMENS CHURCH",1]],"x":{"irs":{"r":1,"i":["136182943"],"z":["10017"]}}},
+{"s":"SWEDISH WOMENS EDUCATIONAL ASSOCIATION","n":[["SWEDISH WOMENS EDUCATIONAL ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["133529111"],"z":["11379"]}}},
+{"s":"SWEDISH-AMERICAN CHAMBER OF COMMMERCE","n":[["SWEDISH-AMERICAN CHAMBER OF COMMMERCE",1]],"x":{"irs":{"r":1,"i":["131362880"],"z":["10019"]}}},
+{"s":"SWEDISH-AMERICAN FUND","n":[["SWEDISH-AMERICAN FUND INC",1]],"x":{"irs":{"r":1,"i":["020606854"],"z":["10019"]}}},
+{"s":"SWEENEY FAMILY FOUNDATION","n":[["SWEENEY FAMILY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["872349601"],"z":["10803"]}}},
+{"s":"SWEEP-SOLID WASTE ENVIRONMENTAL EXCELLENCE PERFORMANCE STANDARD IN","n":[["SWEEP-SOLID WASTE ENVIRONMENTAL EXCELLENCE PERFORMANCE STANDARD IN",1]],"x":{"irs":{"r":1,"i":["850901801"],"z":["10075"]}}},
 {"s":"SWEET ADELINES INTERNATIONAL","n":[["SWEET ADELINES INTERNATIONAL",17]],"x":{"irs":{"r":17,"i":["116036981","116043041","116044978","116049114","141594347","146078988","166052119","166061478","237011005","237028216","237452666","300747215","510622839","521405626","521412209","581485409","742057354"],"z":["10019","10566","10918","10940","11743","11763","11795","11946","12148","12203","12528","12866","12901","13027","13672","13820","14047"]}}},
 {"s":"SWEET ANNIE MEMORIAL GOLF OUTING","n":[["SWEET ANNIE MEMORIAL GOLF OUTING INC",1]],"x":{"irs":{"r":1,"i":["923476610"],"z":["11758"]}}},
 {"s":"SWEET ASS FARM DONKEY SANCTUARY","n":[["SWEET ASS FARM DONKEY SANCTUARY INC",1]],"x":{"irs":{"r":1,"i":["823331231"],"z":["12481"]}}},
@@ -1694,17 +1703,5 @@
 {"s":"TEENS AGAINST HUNGER NEW YORK","n":[["TEENS AGAINST HUNGER NEW YORK LTD",1]],"x":{"irs":{"r":1,"i":["843420700"],"z":["11577"]}}},
 {"s":"TEENS BUILDING BRIDGES","n":[["TEENS BUILDING BRIDGES INC",1]],"x":{"irs":{"r":1,"i":["920375151"],"z":["10573"]}}},
 {"s":"TEENS FOR FOOD JUSTICE","n":[["TEENS FOR FOOD JUSTICE INC",15]],"x":{"cbr":{"r":12,"a":892250,"l":"2026-08-18","c":12,"i":["CT104020273006085","CT104020263163943","CT126020268803104","CT104020263044570","CT104020263023022"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-08-18","i":["CT104020273006085","CT104020263163943"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["453591508"],"z":["10023"]}}},
-{"s":"TEENS OF COLOR ABROAD","n":[["TEENS OF COLOR ABROAD",1]],"x":{"irs":{"r":1,"i":["843058902"],"z":["11216"]}}},
-{"s":"TEENS UNDER CONSTRUCTION","n":[["TEENS UNDER CONSTRUCTION INC",1]],"x":{"irs":{"r":1,"i":["815232070"],"z":["10604"]}}},
-{"s":"TEENS4PR","n":[["TEENS4PR INC",1]],"x":{"irs":{"r":1,"i":["824641803"],"z":["11201"]}}},
-{"s":"TEENSGIVE","n":[["TEENSGIVE",1]],"x":{"irs":{"r":1,"i":["814036422"],"z":["10577"]}}},
-{"s":"TEENSPEAK","n":[["TEENSPEAK INC",1]],"x":{"irs":{"r":1,"i":["113590163"],"z":["11743"]}}},
-{"s":"TEENTOK ORGANIZATION","n":[["TEENTOK ORGANIZATION INC",1]],"x":{"irs":{"r":1,"i":["870832727"],"z":["10002"]}}},
-{"s":"TEENUSA CONSTRUCTION","n":[["TEENUSA CONSTRUCTION CORP",1]],"x":{"sbs":{"r":1,"i":["363878"],"z":["11801"],"p":["MBE"]}}},
-{"s":"TEFERES FOUNDATION","n":[["TEFERES FOUNDATION",1]],"x":{"irs":{"r":1,"i":["205428853"],"z":["10038"]}}},
-{"s":"TEFILAH OLAMI","n":[["TEFILAH OLAMI INC",1]],"x":{"irs":{"r":1,"i":["862320779"],"z":["11218"]}}},
-{"s":"TEFILAS YISROEL","n":[["TEFILAS YISROEL",1]],"x":{"irs":{"r":1,"i":["113166383"],"z":["11210"]}}},
-{"s":"TEFILLIN FOR YOU","n":[["TEFILLIN FOR YOU",1]],"x":{"irs":{"r":1,"i":["423247518"],"z":["11229"]}}},
-{"s":"TEFILLIN INITIATIVE","n":[["TEFILLIN INITIATIVE INC",1]],"x":{"irs":{"r":1,"i":["933473581"],"z":["11581"]}}},
-{"s":"TEFILLIN TIME","n":[["TEFILLIN TIME INC",1]],"x":{"irs":{"r":1,"i":["921225276"],"z":["10065"]}}}
+{"s":"TEENS OF COLOR ABROAD","n":[["TEENS OF COLOR ABROAD",1]],"x":{"irs":{"r":1,"i":["843058902"],"z":["11216"]}}}
 ]}

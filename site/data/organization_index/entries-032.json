@@ -1,4 +1,8 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":32,"first_ordinal":53705,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":32,"first_ordinal":53701,"entries":[
+{"s":"FOREST CITY PEIRREPONT ASSOCIATES","n":[["FOREST CITY PEIRREPONT ASSOCIATES",1]],"x":{"dbe":{"r":1,"i":["FOREST CITY PEIRREPONT ASSOCIATES"]}}},
+{"s":"FOREST CITY TECH PLACE ASSOCIATES II","n":[["FOREST CITY TECH PLACE ASSOCIATES II LLC",1]],"x":{"dbe":{"r":1,"i":["FOREST CITY TECH PLACE ASSOCIATES II LLC"]}}},
+{"s":"FOREST DEFENSE","n":[["FOREST DEFENSE INC",1]],"x":{"irs":{"r":1,"i":["423329295"],"z":["12583"]}}},
+{"s":"FOREST ELECTRIC","n":[["FOREST ELECTRIC CORP.",1],["Forest Electric Corp.",1]],"x":{"dol":{"r":1,"i":["26-64BC1-CR"],"z":["10018"]},"sca":{"r":1,"i":["FOREST ELECTRIC CORP."],"z":["10018"]}}},
 {"s":"FOREST FOUNDERS","n":[["FOREST FOUNDERS INC",1]],"x":{"irs":{"r":1,"i":["824064514"],"z":["10004"]}}},
 {"s":"FOREST GOLF","n":[["FOREST GOLF CORP",1]],"x":{"dbe":{"r":1,"i":["FOREST GOLF CORP"]}}},
 {"s":"FOREST HILL CEMETERY PRESERVATION FOUNDATION","n":[["FOREST HILL CEMETERY PRESERVATION FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["934236244"],"z":["13501"]}}},
@@ -1684,10 +1688,5 @@
 {"s":"FRIENDS OF BRIDGE FOUNDATION","n":[["FRIENDS OF BRIDGE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["113152639"],"z":["11580"]}}},
 {"s":"FRIENDS OF BRIGHT MINDS COMMUNITYPREP","n":[["FRIENDS OF BRIGHT MINDS COMMUNITYPREP INC",1]],"x":{"irs":{"r":1,"i":["260549207"],"z":["11247"]}}},
 {"s":"FRIENDS OF BRINCKERHOFF COLONIAL CEMETERY","n":[["FRIENDS OF BRINCKERHOFF COLONIAL CEMETERY INC",1]],"x":{"irs":{"r":1,"i":["465312066"],"z":["11365"]}}},
-{"s":"FRIENDS OF BRISTOL VALLEY PLAYHOUSE FOUNDATION","n":[["FRIENDS OF BRISTOL VALLEY PLAYHOUSE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["222540875"],"z":["14512"]}}},
-{"s":"FRIENDS OF BROADWAY MARKET DISTRICT","n":[["FRIENDS OF BROADWAY MARKET DISTRICT INC",1]],"x":{"irs":{"r":1,"i":["813412914"],"z":["14212"]}}},
-{"s":"FRIENDS OF BRODERICK PARK","n":[["FRIENDS OF BRODERICK PARK",1]],"x":{"irs":{"r":1,"i":["871479578"],"z":["14215"]}}},
-{"s":"FRIENDS OF BRONX LAB","n":[["FRIENDS OF BRONX LAB INC",1]],"x":{"irs":{"r":1,"i":["800158339"],"z":["10467"]}}},
-{"s":"FRIENDS OF BROOKLYN COLLABORATIVE STUDIES","n":[["FRIENDS OF BROOKLYN COLLABORATIVE STUDIES INC",1]],"x":{"irs":{"r":1,"i":["842143420"],"z":["11231"]}}},
-{"s":"FRIENDS OF BROOKLYN COMMUNITY BOARD 2","n":[["FRIENDS OF BROOKLYN COMMUNITY BOARD 2 INC",1]],"x":{"irs":{"r":1,"i":["471825285"],"z":["11201"]}}}
+{"s":"FRIENDS OF BRISTOL VALLEY PLAYHOUSE FOUNDATION","n":[["FRIENDS OF BRISTOL VALLEY PLAYHOUSE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["222540875"],"z":["14512"]}}}
 ]}

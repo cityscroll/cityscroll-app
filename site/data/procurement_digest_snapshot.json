@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.procurement_digest_snapshot.v1",
-  "generated_at": "2026-11-30T19:00:23.633Z",
-  "row_count": 8020,
+  "generated_at": "2026-12-01T02:34:57.518Z",
+  "row_count": 8033,
   "rows": [
     {
       "procurement_id": "procurement:contract:8000000863",
@@ -915,41 +915,6 @@
       "type_of_notice_description": null
     },
     {
-      "procurement_id": "procurement:contract:CT100320261406408",
-      "digest_id": "procurement:contract:CT100320261406408",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT100320261406408",
-      "short_title": "Management platform Software \"vote.nyc\" for departments",
-      "agency_name": "Board of Elections",
-      "vendor_name": "CARAHSOFT TECHNOLOGY CORP",
-      "contract_amount": 690106.79,
-      "start_date": "2025-12-17",
-      "pin": "0031120252030",
-      "contract_id": "CT100320261406408",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "process_states": [
-        "registered"
-      ],
-      "process_events": [
-        {
-          "event_id": "procurement:contract:CT100320261406408:checkbook_contracts:contract:registered:CT100320261406408:CARAHSOFT TECHNOLOGY CORP:prime-vendor:2025-12-17:registered",
-          "state": "registered",
-          "effective_at": "2025-12-17",
-          "source_system": "checkbook_contracts",
-          "source_observation_ref": "checkbook_contracts:contract:registered:CT100320261406408:CARAHSOFT TECHNOLOGY CORP:prime-vendor:2025-12-17",
-          "source_receipt_ref": "materialized:contract:registered:CT100320261406408:CARAHSOFT TECHNOLOGY CORP:prime-vendor:2025-12-17",
-          "publisher_state": "registered",
-          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT100320261406408"
-        }
-      ],
-      "type_of_notice_description": null
-    },
-    {
       "procurement_id": "procurement:contract:CT100320261407217",
       "digest_id": "procurement:contract:CT100320261407217",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT100320261407217",
@@ -1120,41 +1085,6 @@
           "source_receipt_ref": "materialized:contract:registered:CT100320261409601:FORT ORANGE PRESS INC:prime-vendor:2026-03-26",
           "publisher_state": "registered",
           "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT100320261409601"
-        }
-      ],
-      "type_of_notice_description": null
-    },
-    {
-      "procurement_id": "procurement:contract:CT100320261409646",
-      "digest_id": "procurement:contract:CT100320261409646",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT100320261409646",
-      "short_title": "provide licenses for software that is used for map creation",
-      "agency_name": "Board of Elections",
-      "vendor_name": "ENVIRONMENTAL SYSTEMS RESEARCH INSTITUTE INC",
-      "contract_amount": 684927.15,
-      "start_date": "2026-03-24",
-      "pin": null,
-      "contract_id": "CT100320261409646",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "process_states": [
-        "registered"
-      ],
-      "process_events": [
-        {
-          "event_id": "procurement:contract:CT100320261409646:checkbook_contracts:contract:registered:CT100320261409646:ENVIRONMENTAL SYSTEMS RESEARCH INSTITUTE INC:prime-vendor:2026-03-24:registered",
-          "state": "registered",
-          "effective_at": "2026-03-24",
-          "source_system": "checkbook_contracts",
-          "source_observation_ref": "checkbook_contracts:contract:registered:CT100320261409646:ENVIRONMENTAL SYSTEMS RESEARCH INSTITUTE INC:prime-vendor:2026-03-24",
-          "source_receipt_ref": "materialized:contract:registered:CT100320261409646:ENVIRONMENTAL SYSTEMS RESEARCH INSTITUTE INC:prime-vendor:2026-03-24",
-          "publisher_state": "registered",
-          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT100320261409646"
         }
       ],
       "type_of_notice_description": null
@@ -1855,6 +1785,41 @@
           "source_receipt_ref": "materialized:contract:registered:CT100320271406991:QUALITY FACILITY SOLUTIONS CORP:prime-vendor:2026-11-13",
           "publisher_state": "registered",
           "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT100320271406991"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
+      "procurement_id": "procurement:contract:CT100320271407006",
+      "digest_id": "procurement:contract:CT100320271407006",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT100320271407006",
+      "short_title": "Audio visual system upgrade-for commissioners hearing room",
+      "agency_name": "Board of Elections",
+      "vendor_name": "MASON TECHNOLOGIES INC",
+      "contract_amount": 56082.11,
+      "start_date": "2026-11-25",
+      "pin": "0032027MO6537",
+      "contract_id": "CT100320271407006",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:CT100320271407006:checkbook_contracts:contract:registered:CT100320271407006:MASON TECHNOLOGIES INC:prime-vendor:2026-11-25:registered",
+          "state": "registered",
+          "effective_at": "2026-11-25",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:CT100320271407006:MASON TECHNOLOGIES INC:prime-vendor:2026-11-25",
+          "source_receipt_ref": "materialized:contract:registered:CT100320271407006:MASON TECHNOLOGIES INC:prime-vendor:2026-11-25",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT100320271407006"
         }
       ],
       "type_of_notice_description": null
@@ -162077,6 +162042,76 @@
       "type_of_notice_description": null
     },
     {
+      "procurement_id": "procurement:contract:CT105720278803587",
+      "digest_id": "procurement:contract:CT105720278803587",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT105720278803587",
+      "short_title": "Professional Mental Health Self-Defense Certification Traini",
+      "agency_name": "Fire Department",
+      "vendor_name": "Gracie Global LLC",
+      "contract_amount": 96000,
+      "start_date": "2026-11-27",
+      "pin": "05727U0003001",
+      "contract_id": "CT105720278803587",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:CT105720278803587:checkbook_contracts:contract:registered:CT105720278803587:GRACIE GLOBAL LLC:prime-vendor:2026-11-27:registered",
+          "state": "registered",
+          "effective_at": "2026-11-27",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:CT105720278803587:GRACIE GLOBAL LLC:prime-vendor:2026-11-27",
+          "source_receipt_ref": "materialized:contract:registered:CT105720278803587:GRACIE GLOBAL LLC:prime-vendor:2026-11-27",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT105720278803587"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
+      "procurement_id": "procurement:contract:CT105720278803874",
+      "digest_id": "procurement:contract:CT105720278803874",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT105720278803874",
+      "short_title": "Purchase of Various Lumber and Building Materials",
+      "agency_name": "Fire Department",
+      "vendor_name": "ALDORAY & ASSOCIATES CORP",
+      "contract_amount": 95000,
+      "start_date": "2026-11-24",
+      "pin": "05727W0025001",
+      "contract_id": "CT105720278803874",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:CT105720278803874:checkbook_contracts:contract:registered:CT105720278803874:ALDORAY & ASSOCIATES CORP:prime-vendor:2026-11-24:registered",
+          "state": "registered",
+          "effective_at": "2026-11-24",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:CT105720278803874:ALDORAY & ASSOCIATES CORP:prime-vendor:2026-11-24",
+          "source_receipt_ref": "materialized:contract:registered:CT105720278803874:ALDORAY & ASSOCIATES CORP:prime-vendor:2026-11-24",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT105720278803874"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
       "procurement_id": "procurement:contract:CT106820218801917",
       "digest_id": "procurement:contract:CT106820218801917",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT106820218801917",
@@ -162982,6 +163017,41 @@
           "source_receipt_ref": "materialized:contract:registered:CT106820271406331:CHEM RX PHARMACY:prime-vendor:2026-11-27",
           "publisher_state": "registered",
           "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT106820271406331"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
+      "procurement_id": "procurement:contract:CT106820271406721",
+      "digest_id": "procurement:contract:CT106820271406721",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT106820271406721",
+      "short_title": "CFWB Protective Factors Services",
+      "agency_name": "Administration for Children's Services",
+      "vendor_name": "THE CENTER FOR THE STUDY OF SOCIAL POLICY",
+      "contract_amount": 100000,
+      "start_date": "2026-11-25",
+      "pin": "27ACS14088",
+      "contract_id": "CT106820271406721",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:CT106820271406721:checkbook_contracts:contract:registered:CT106820271406721:THE CENTER FOR THE STUDY OF SOCIAL POLICY:prime-vendor:2026-11-25:registered",
+          "state": "registered",
+          "effective_at": "2026-11-25",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:CT106820271406721:THE CENTER FOR THE STUDY OF SOCIAL POLICY:prime-vendor:2026-11-25",
+          "source_receipt_ref": "materialized:contract:registered:CT106820271406721:THE CENTER FOR THE STUDY OF SOCIAL POLICY:prime-vendor:2026-11-25",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT106820271406721"
         }
       ],
       "type_of_notice_description": null
@@ -165152,6 +165222,41 @@
           "source_receipt_ref": "materialized:contract:registered:CT107120271403706:CENTER FOR URBAN COMMUNITY SERVICES INC:prime-vendor:2026-10-20",
           "publisher_state": "registered",
           "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT107120271403706"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
+      "procurement_id": "procurement:contract:CT107120271405282",
+      "digest_id": "procurement:contract:CT107120271405282",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT107120271405282",
+      "short_title": "Subscription to Redis Software Licenses with Business Suppor",
+      "agency_name": "Department of Homeless Services",
+      "vendor_name": "COMPULINK TECHNOLOGIES INC",
+      "contract_amount": 67078.26,
+      "start_date": "2026-11-05",
+      "pin": "26SSEIT24101",
+      "contract_id": "CT107120271405282",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:CT107120271405282:checkbook_contracts:contract:registered:CT107120271405282:COMPULINK TECHNOLOGIES INC:prime-vendor:2026-11-05:registered",
+          "state": "registered",
+          "effective_at": "2026-11-05",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:CT107120271405282:COMPULINK TECHNOLOGIES INC:prime-vendor:2026-11-05",
+          "source_receipt_ref": "materialized:contract:registered:CT107120271405282:COMPULINK TECHNOLOGIES INC:prime-vendor:2026-11-05",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT107120271405282"
         }
       ],
       "type_of_notice_description": null
@@ -167392,6 +167497,41 @@
           "source_receipt_ref": "materialized:contract:registered:CT107120278803224:BROOKLYN BUREAU OF COMMUNITY SERVICE:prime-vendor:2026-11-04",
           "publisher_state": "registered",
           "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT107120278803224"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
+      "procurement_id": "procurement:contract:CT107120278803576",
+      "digest_id": "procurement:contract:CT107120278803576",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT107120278803576",
+      "short_title": "On Call Travel Reservation and Ticketing Services",
+      "agency_name": "Department of Homeless Services",
+      "vendor_name": "Byztrav Consultants Inc",
+      "contract_amount": 442375.5,
+      "start_date": "2026-11-19",
+      "pin": "07126B0002001",
+      "contract_id": "CT107120278803576",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:CT107120278803576:checkbook_contracts:contract:registered:CT107120278803576:BYZTRAV CONSULTANTS INC:prime-vendor:2026-11-19:registered",
+          "state": "registered",
+          "effective_at": "2026-11-19",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:CT107120278803576:BYZTRAV CONSULTANTS INC:prime-vendor:2026-11-19",
+          "source_receipt_ref": "materialized:contract:registered:CT107120278803576:BYZTRAV CONSULTANTS INC:prime-vendor:2026-11-19",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT107120278803576"
         }
       ],
       "type_of_notice_description": null
@@ -175407,6 +175547,41 @@
           "source_receipt_ref": "materialized:contract:registered:CT112720271406886:COMPCITI BUSINESS SOLUTIONS, INC.:prime-vendor:2026-11-10",
           "publisher_state": "registered",
           "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT112720271406886"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
+      "procurement_id": "procurement:contract:CT112720271407531",
+      "digest_id": "procurement:contract:CT112720271407531",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT112720271407531",
+      "short_title": "RedHat Subscriptions",
+      "agency_name": "Financial Information Services Agency",
+      "vendor_name": "SHI INTERNATIONAL CORP",
+      "contract_amount": 60366.24,
+      "start_date": "2026-11-24",
+      "pin": "127FY2700039",
+      "contract_id": "CT112720271407531",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:CT112720271407531:checkbook_contracts:contract:registered:CT112720271407531:SHI INTERNATIONAL CORP:prime-vendor:2026-11-24:registered",
+          "state": "registered",
+          "effective_at": "2026-11-24",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:CT112720271407531:SHI INTERNATIONAL CORP:prime-vendor:2026-11-24",
+          "source_receipt_ref": "materialized:contract:registered:CT112720271407531:SHI INTERNATIONAL CORP:prime-vendor:2026-11-24",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT112720271407531"
         }
       ],
       "type_of_notice_description": null
@@ -200437,6 +200612,41 @@
       "type_of_notice_description": null
     },
     {
+      "procurement_id": "procurement:contract:CT181620271406466",
+      "digest_id": "procurement:contract:CT181620271406466",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620271406466",
+      "short_title": "AWWA Annual Membership Dues for Environmental Health Renewal",
+      "agency_name": "Department of Health and Mental Hygiene",
+      "vendor_name": "AMERICAN WATER WORKS ASSOCIATION",
+      "contract_amount": 2160,
+      "start_date": "2026-11-13",
+      "pin": null,
+      "contract_id": "CT181620271406466",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:CT181620271406466:checkbook_contracts:contract:registered:CT181620271406466:AMERICAN WATER WORKS ASSOCIATION:prime-vendor:2026-11-13:registered",
+          "state": "registered",
+          "effective_at": "2026-11-13",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:CT181620271406466:AMERICAN WATER WORKS ASSOCIATION:prime-vendor:2026-11-13",
+          "source_receipt_ref": "materialized:contract:registered:CT181620271406466:AMERICAN WATER WORKS ASSOCIATION:prime-vendor:2026-11-13",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT181620271406466"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
       "procurement_id": "procurement:contract:CT181620271406526",
       "digest_id": "procurement:contract:CT181620271406526",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT181620271406526",
@@ -205967,6 +206177,41 @@
       "type_of_notice_description": null
     },
     {
+      "procurement_id": "procurement:contract:CT182620271404757",
+      "digest_id": "procurement:contract:CT182620271404757",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT182620271404757",
+      "short_title": "Gas Engine and Pump Equipment Repairs",
+      "agency_name": "Department of Environmental Protection",
+      "vendor_name": "KAYMAC INDUSTRIES LLC",
+      "contract_amount": 92500,
+      "start_date": "2026-11-17",
+      "pin": null,
+      "contract_id": "CT182620271404757",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:CT182620271404757:checkbook_contracts:contract:registered:CT182620271404757:KAYMAC INDUSTRIES LLC:prime-vendor:2026-11-17:registered",
+          "state": "registered",
+          "effective_at": "2026-11-17",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:CT182620271404757:KAYMAC INDUSTRIES LLC:prime-vendor:2026-11-17",
+          "source_receipt_ref": "materialized:contract:registered:CT182620271404757:KAYMAC INDUSTRIES LLC:prime-vendor:2026-11-17",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT182620271404757"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
       "procurement_id": "procurement:contract:CT182620271405041",
       "digest_id": "procurement:contract:CT182620271405041",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT182620271405041",
@@ -206032,6 +206277,41 @@
           "source_receipt_ref": "materialized:contract:registered:CT182620278800752:ARCADIS OF NEW YORK INC:prime-vendor:2026-06-19",
           "publisher_state": "registered",
           "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT182620278800752"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
+      "procurement_id": "procurement:contract:CT182620278801225",
+      "digest_id": "procurement:contract:CT182620278801225",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT182620278801225",
+      "short_title": "Removal, Transportation and Disposal of Residuals from WRRFs",
+      "agency_name": "Department of Environmental Protection",
+      "vendor_name": "Alba Carting & Demolition Inc",
+      "contract_amount": 41254000,
+      "start_date": "2026-10-16",
+      "pin": "82626B0035002",
+      "contract_id": "CT182620278801225",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:CT182620278801225:checkbook_contracts:contract:registered:CT182620278801225:ALBA CARTING & DEMOLITION INC:prime-vendor:2026-10-16:registered",
+          "state": "registered",
+          "effective_at": "2026-10-16",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:CT182620278801225:ALBA CARTING & DEMOLITION INC:prime-vendor:2026-10-16",
+          "source_receipt_ref": "materialized:contract:registered:CT182620278801225:ALBA CARTING & DEMOLITION INC:prime-vendor:2026-10-16",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT182620278801225"
         }
       ],
       "type_of_notice_description": null
@@ -206632,6 +206912,41 @@
       "type_of_notice_description": null
     },
     {
+      "procurement_id": "procurement:contract:CT182620278803909",
+      "digest_id": "procurement:contract:CT182620278803909",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT182620278803909",
+      "short_title": "BWS AEBI Tractor 7010306X",
+      "agency_name": "Department of Environmental Protection",
+      "vendor_name": "EPAUL DYNAMICS INC",
+      "contract_amount": 462893,
+      "start_date": "2026-11-23",
+      "pin": "82627W0025001",
+      "contract_id": "CT182620278803909",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:CT182620278803909:checkbook_contracts:contract:registered:CT182620278803909:EPAUL DYNAMICS INC:prime-vendor:2026-11-23:registered",
+          "state": "registered",
+          "effective_at": "2026-11-23",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:CT182620278803909:EPAUL DYNAMICS INC:prime-vendor:2026-11-23",
+          "source_receipt_ref": "materialized:contract:registered:CT182620278803909:EPAUL DYNAMICS INC:prime-vendor:2026-11-23",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT182620278803909"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
       "procurement_id": "procurement:contract:CT182720261407924",
       "digest_id": "procurement:contract:CT182720261407924",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT182720261407924",
@@ -206907,6 +207222,41 @@
           "source_receipt_ref": "materialized:contract:registered:CT182720271405823:COMMERCE 1155 SG LLC:prime-vendor:2026-11-13",
           "publisher_state": "registered",
           "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT182720271405823"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
+      "procurement_id": "procurement:contract:CT182720271406736",
+      "digest_id": "procurement:contract:CT182720271406736",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT182720271406736",
+      "short_title": "Premises License for The Great Hall @7 East 7th Street, NYC",
+      "agency_name": "Department of Sanitation",
+      "vendor_name": "COOPER UNION FOR THE ADVANCEMENT OF SCIENCE AND ART",
+      "contract_amount": 250000,
+      "start_date": "2026-11-23",
+      "pin": "82727ACCO1",
+      "contract_id": "CT182720271406736",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:CT182720271406736:checkbook_contracts:contract:registered:CT182720271406736:COOPER UNION FOR THE ADVANCEMENT OF SCIENCE AND ART:prime-vendor:2026-11-23:registered",
+          "state": "registered",
+          "effective_at": "2026-11-23",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:CT182720271406736:COOPER UNION FOR THE ADVANCEMENT OF SCIENCE AND ART:prime-vendor:2026-11-23",
+          "source_receipt_ref": "materialized:contract:registered:CT182720271406736:COOPER UNION FOR THE ADVANCEMENT OF SCIENCE AND ART:prime-vendor:2026-11-23",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT182720271406736"
         }
       ],
       "type_of_notice_description": null
@@ -235892,6 +236242,41 @@
       "type_of_notice_description": null
     },
     {
+      "procurement_id": "procurement:contract:CT184620278803502",
+      "digest_id": "procurement:contract:CT184620278803502",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT184620278803502",
+      "short_title": "X033-121M Frisch Field Reconstruction, The Bronx",
+      "agency_name": "Department of Parks and Recreation",
+      "vendor_name": "J PIZZIRUSSO LANDSCAPING CORP",
+      "contract_amount": 4144460,
+      "start_date": "2026-11-24",
+      "pin": "84626B0067001",
+      "contract_id": "CT184620278803502",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:CT184620278803502:checkbook_contracts:contract:registered:CT184620278803502:J PIZZIRUSSO LANDSCAPING CORP:prime-vendor:2026-11-24:registered",
+          "state": "registered",
+          "effective_at": "2026-11-24",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:CT184620278803502:J PIZZIRUSSO LANDSCAPING CORP:prime-vendor:2026-11-24",
+          "source_receipt_ref": "materialized:contract:registered:CT184620278803502:J PIZZIRUSSO LANDSCAPING CORP:prime-vendor:2026-11-24",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT184620278803502"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
       "procurement_id": "procurement:contract:CT184620278803540",
       "digest_id": "procurement:contract:CT184620278803540",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT184620278803540",
@@ -238517,41 +238902,6 @@
           "source_receipt_ref": "materialized:contract:registered:CT185020261417853:ASTM:prime-vendor:2026-07-29",
           "publisher_state": "registered",
           "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT185020261417853"
-        }
-      ],
-      "type_of_notice_description": null
-    },
-    {
-      "procurement_id": "procurement:contract:CT185020268802698",
-      "digest_id": "procurement:contract:CT185020268802698",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT185020268802698",
-      "short_title": "PWSAMFIEH, Purchase of Passenger Wheelchair Accessible Van",
-      "agency_name": "Department of Design and Construction",
-      "vendor_name": "SAMUEL FIELD YM & YWHA INC",
-      "contract_amount": 112000,
-      "start_date": "2025-09-30",
-      "pin": "85026L0003002",
-      "contract_id": "CT185020268802698",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "process_states": [
-        "registered"
-      ],
-      "process_events": [
-        {
-          "event_id": "procurement:contract:CT185020268802698:checkbook_contracts:contract:registered:CT185020268802698:SAMUEL FIELD YM & YWHA INC:prime-vendor:2025-09-30:registered",
-          "state": "registered",
-          "effective_at": "2025-09-30",
-          "source_system": "checkbook_contracts",
-          "source_observation_ref": "checkbook_contracts:contract:registered:CT185020268802698:SAMUEL FIELD YM & YWHA INC:prime-vendor:2025-09-30",
-          "source_receipt_ref": "materialized:contract:registered:CT185020268802698:SAMUEL FIELD YM & YWHA INC:prime-vendor:2025-09-30",
-          "publisher_state": "registered",
-          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT185020268802698"
         }
       ],
       "type_of_notice_description": null
@@ -247605,6 +247955,41 @@
           "source_receipt_ref": "materialized:contract:registered:CTA100220278803532:MALONE CREATIVE GROUP LLC:prime-vendor:2026-11-25",
           "publisher_state": "registered",
           "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CTA100220278803532"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
+      "procurement_id": "procurement:contract:CTA100220278803549",
+      "digest_id": "procurement:contract:CTA100220278803549",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACTA100220278803549",
+      "short_title": "Uniformed Unarmed Security Guards and Related Services",
+      "agency_name": "Mayoralty",
+      "vendor_name": "UNIVERSAL PROTECTION SERVICE LLC",
+      "contract_amount": 6556283.6,
+      "start_date": "2026-11-12",
+      "pin": "00227Z0004001",
+      "contract_id": "CTA100220278803549",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:CTA100220278803549:checkbook_contracts:contract:registered:CTA100220278803549:UNIVERSAL PROTECTION SERVICE LLC:prime-vendor:2026-11-12:registered",
+          "state": "registered",
+          "effective_at": "2026-11-12",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:CTA100220278803549:UNIVERSAL PROTECTION SERVICE LLC:prime-vendor:2026-11-12",
+          "source_receipt_ref": "materialized:contract:registered:CTA100220278803549:UNIVERSAL PROTECTION SERVICE LLC:prime-vendor:2026-11-12",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CTA100220278803549"
         }
       ],
       "type_of_notice_description": null
@@ -264410,6 +264795,41 @@
       "type_of_notice_description": null
     },
     {
+      "procurement_id": "procurement:contract:CTA184620278803669",
+      "digest_id": "procurement:contract:CTA184620278803669",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACTA184620278803669",
+      "short_title": "X039-126M WO #6R Pelham Bay Pk Ballfields 4 and 5 LA Design",
+      "agency_name": "Department of Parks and Recreation",
+      "vendor_name": "QUENNELL ROTHSCHILD & PARTNERS LLP",
+      "contract_amount": 1238926.41,
+      "start_date": "2026-11-20",
+      "pin": "84626Z0114001",
+      "contract_id": "CTA184620278803669",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:CTA184620278803669:checkbook_contracts:contract:registered:CTA184620278803669:QUENNELL ROTHSCHILD & PARTNERS LLP:prime-vendor:2026-11-20:registered",
+          "state": "registered",
+          "effective_at": "2026-11-20",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:CTA184620278803669:QUENNELL ROTHSCHILD & PARTNERS LLP:prime-vendor:2026-11-20",
+          "source_receipt_ref": "materialized:contract:registered:CTA184620278803669:QUENNELL ROTHSCHILD & PARTNERS LLP:prime-vendor:2026-11-20",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CTA184620278803669"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
       "procurement_id": "procurement:contract:CTA184620278803834",
       "digest_id": "procurement:contract:CTA184620278803834",
       "canonical_href": "/procurements/procurement%3Acontract%3ACTA184620278803834",
@@ -268255,6 +268675,41 @@
           "source_receipt_ref": "materialized:contract:registered:CTA185020278803452:WSP USA BUILDINGS INC:prime-vendor:2026-11-12",
           "publisher_state": "registered",
           "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CTA185020278803452"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
+      "procurement_id": "procurement:contract:CTA185020278803511",
+      "digest_id": "procurement:contract:CTA185020278803511",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACTA185020278803511",
+      "short_title": "CM Services",
+      "agency_name": "Department of Design and Construction",
+      "vendor_name": "THE MORGANTI GROUP, INC.",
+      "contract_amount": 1993394,
+      "start_date": "2026-11-12",
+      "pin": "85027Z0009001",
+      "contract_id": "CTA185020278803511",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:CTA185020278803511:checkbook_contracts:contract:registered:CTA185020278803511:THE MORGANTI GROUP, INC.:prime-vendor:2026-11-12:registered",
+          "state": "registered",
+          "effective_at": "2026-11-12",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:CTA185020278803511:THE MORGANTI GROUP, INC.:prime-vendor:2026-11-12",
+          "source_receipt_ref": "materialized:contract:registered:CTA185020278803511:THE MORGANTI GROUP, INC.:prime-vendor:2026-11-12",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CTA185020278803511"
         }
       ],
       "type_of_notice_description": null

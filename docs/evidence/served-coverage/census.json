@@ -27,7 +27,7 @@
       "vintage_field": "generated_at",
       "vintage_basis": "single",
       "state": "measured",
-      "value": 20782,
+      "value": 20718,
       "reason": null
     },
     {
@@ -245,8 +245,8 @@
       "source_system": "checkbook_contracts",
       "source_contract_id": "checkbook-contracts",
       "registered": true,
-      "served_observations": 9684,
-      "declared_input_rows": 9684,
+      "served_observations": 9617,
+      "declared_input_rows": 9617,
       "specimen": {
         "source_observation_ref": "checkbook_contracts:contract:registered:CT100220261406692:NEW YORK STATE ASSOCIATION OF COUNTIES:prime-vendor:2025-12-03",
         "procurement_id": "procurement:contract:CT100220261406692",
@@ -277,8 +277,8 @@
       "source_system": "city_record",
       "source_contract_id": "city-record",
       "registered": true,
-      "served_observations": 12762,
-      "declared_input_rows": 13066,
+      "served_observations": 12685,
+      "declared_input_rows": 12989,
       "specimen": {
         "source_observation_ref": "city_record:20210621107",
         "procurement_id": "procurement:contract:20211201861",
@@ -451,7 +451,7 @@
             "unit_id": "exams",
             "route": "/browse/exams/",
             "served_records": 227,
-            "evidence_vintage": "2026-11-30T00:00:00.000Z"
+            "evidence_vintage": "2026-12-01T00:00:00.000Z"
           }
         ]
       }
@@ -532,7 +532,7 @@
             "unit_id": "registered-contracts",
             "route": "/browse/contracts/",
             "served_records": 30171,
-            "evidence_vintage": "2026-11-30T00:00:00.000Z"
+            "evidence_vintage": "2026-12-01T00:00:00.000Z"
           }
         ]
       }
@@ -566,7 +566,7 @@
             "unit_id": "contract-payments",
             "route": "/browse/contracts/",
             "served_records": 28607,
-            "evidence_vintage": "2026-11-28T15:52:37.415Z"
+            "evidence_vintage": "2026-12-01T02:35:04.632Z"
           }
         ]
       }

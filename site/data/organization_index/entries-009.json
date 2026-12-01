@@ -1,4 +1,5 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":9,"first_ordinal":14833,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":9,"first_ordinal":14832,"entries":[
+{"s":"BARBADOS CANCER ASSOCIATION USA INC-BACA","n":[["BARBADOS CANCER ASSOCIATION USA INC-BACA",1]],"x":{"irs":{"r":1,"i":["202104050"],"z":["11202"]}}},
 {"s":"BARBADOS DIASPORA COLLABORATIVE USA - BDC USA -","n":[["BARBADOS DIASPORA COLLABORATIVE USA - BDC USA - INC",1]],"x":{"irs":{"r":1,"i":["461694268"],"z":["10607"]}}},
 {"s":"BARBADOS NURSES ASSOCIATION OF AMERICA","n":[["BARBADOS NURSES ASSOCIATION OF AMERICA INC",1]],"x":{"irs":{"r":1,"i":["136616424"],"z":["11203"]}}},
 {"s":"BARBADOS SUPPORT GROUP","n":[["BARBADOS SUPPORT GROUP INC",1]],"x":{"irs":{"r":1,"i":["873033049"],"z":["11236"]}}},
@@ -1708,7 +1709,5 @@
 {"s":"BENT ON LEARNING","n":[["BENT ON LEARNING",2],["BENT ON LEARNING INC",1]],"x":{"cbr":{"r":1,"a":150000,"l":"2025-08-05","i":["MA104020269674665"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["BENT ON LEARNING"]},"irs":{"r":1,"i":["542154416"],"z":["10004"]}}},
 {"s":"BENTALLGREENOAK ASIA GP IV","n":[["BENTALLGREENOAK ASIA GP IV  LP",1]],"x":{"dbe":{"r":1,"i":["BENTALLGREENOAK ASIA GP IV  LP"]}}},
 {"s":"BENTEL AND BENTEL ARCHITECTS/PLANNERS","n":[["Bentel  and  Bentel Architects/Planners LLP",1]],"x":{"ocp":{"r":1,"a":4000000,"l":"2010-05-06","i":["20100429011"]}}},
-{"s":"BENTHAM FOUNDATION","n":[["BENTHAM FOUNDATION",1]],"x":{"irs":{"r":1,"i":["223282517"],"z":["13204"]}}},
-{"s":"BENTLEY FUND","n":[["BENTLEY FUND",1]],"x":{"irs":{"r":1,"i":["146018200"],"z":["12474"]}}},
-{"s":"BENTLEY HOLDEN FUND","n":[["BENTLEY HOLDEN FUND",1]],"x":{"irs":{"r":1,"i":["146018221"],"z":["12474"]}}}
+{"s":"BENTHAM FOUNDATION","n":[["BENTHAM FOUNDATION",1]],"x":{"irs":{"r":1,"i":["223282517"],"z":["13204"]}}}
 ]}

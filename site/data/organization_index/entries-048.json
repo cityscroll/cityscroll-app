@@ -1,4 +1,9 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":48,"first_ordinal":80970,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":48,"first_ordinal":80965,"entries":[
+{"s":"KIDDE FIRE TRAINERS","n":[["Kidde Fire Trainers, Inc.",1]],"x":{"ocp":{"r":1,"a":356210,"l":"2016-03-14","i":["20160307017"]}}},
+{"s":"KIDDIE - FENWAL","n":[["KIDDIE - FENWAL INC.",1]],"x":{"ocp":{"r":1,"a":3148687.5,"l":"2013-05-02","i":["20130425007"]}}},
+{"s":"KIDDIE SCIENCE","n":[["KIDDIE SCIENCE INC",1]],"x":{"irs":{"r":1,"i":["463322622"],"z":["11213"]}}},
+{"s":"KIDDIE ZONE 44","n":[["KIDDIE ZONE 44 INC",1]],"x":{"irs":{"r":1,"i":["861305797"],"z":["11219"]}}},
+{"s":"KIDDIEPRISE","n":[["KIDDIEPRISE LLC",3]],"x":{"cbr":{"r":1,"a":962736,"l":"2026-09-29","i":["CT104020279759645"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-09-29","i":["CT104020279759645"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["KIDDIEPRISE LLC"]}}},
 {"s":"KIDDIEPRISE 1512","n":[["KIDDIEPRISE 1512 LLC",4],["Kiddieprise 1512 LLC",1]],"x":{"ocp":{"r":1,"a":2050572,"l":"2022-10-18","i":["20221012117"]},"cbr":{"r":1,"a":1010286,"l":"2026-09-26","i":["CT104020279759676"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":2050572,"l":"2022-10-11","i":["CT1-040-20238803735"]},"cbv":{"r":1,"l":"2026-09-26","i":["CT104020279759676"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["Kiddieprise 1512 LLC"]}}},
 {"s":"KIDDIWORLD","n":[["KIDDIWORLD INC",1]],"x":{"irs":{"r":1,"i":["471654426"],"z":["11204"]}}},
 {"s":"KIDDOM","n":[["KIDDOM INC",4]],"x":{"cbr":{"r":2,"a":4500000,"l":"2026-05-19","i":["MA104020269676690","MA104020269676136"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-05-19","i":["MA104020269676690","MA104020269676136"],"m":["Non-M/WBE"]}}},
@@ -1712,10 +1717,5 @@
 {"s":"KRHS CONSULTING","n":[["KRHS CONSULTING LLC",1],["KRHS Consulting LLC",1]],"x":{"dbe":{"r":1,"i":["KRHS CONSULTING LLC"]},"sbs":{"r":1,"i":["343406"],"z":["10453"],"p":["MBE","WBE"]}}},
 {"s":"KRIEGEL FOUNDATION","n":[["KRIEGEL FOUNDATION",1]],"x":{"irs":{"r":1,"i":["811030203"],"z":["10017"]}}},
 {"s":"KRIMENDAHL SAINT-AMAND FOUNDATION","n":[["KRIMENDAHL SAINT-AMAND FOUNDATION",1]],"x":{"irs":{"r":1,"i":["237000391"],"z":["10021"]}}},
-{"s":"KRINOS FOODS","n":[["KRINOS FOODS LLC",1]],"x":{"dbe":{"r":1,"i":["KRINOS FOODS LLC"]}}},
-{"s":"KRINOS HOLDINGS","n":[["KRINOS HOLDINGS",1]],"x":{"dbe":{"r":1,"i":["KRINOS HOLDINGS"]}}},
-{"s":"KRINSKY FOUNDATION","n":[["KRINSKY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["463836291"],"z":["11516"]}}},
-{"s":"KRIPALU YOGA FELLOWSHIP OF NORTHERN NEW YORK","n":[["KRIPALU YOGA FELLOWSHIP OF NORTHERN NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["161054304"],"z":["13606"]}}},
-{"s":"KRIPPLEBUSH SCHOOLHOUSE MUSEUM","n":[["KRIPPLEBUSH SCHOOLHOUSE MUSEUM",1]],"x":{"irs":{"r":1,"i":["141812593"],"z":["12484"]}}},
-{"s":"KRIPPLEBUSH-LYONSVILLE FIRE","n":[["KRIPPLEBUSH-LYONSVILLE FIRE CO INC",1]],"x":{"irs":{"r":1,"i":["141641666"],"z":["12484"]}}}
+{"s":"KRINOS FOODS","n":[["KRINOS FOODS LLC",1]],"x":{"dbe":{"r":1,"i":["KRINOS FOODS LLC"]}}}
 ]}

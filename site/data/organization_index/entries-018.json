@@ -1,4 +1,6 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":18,"first_ordinal":30099,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":18,"first_ordinal":30097,"entries":[
+{"s":"CHURCH OF GOD INTERNATIONAL MEMBERS IN NEW YORK","n":[["CHURCH OF GOD INTERNATIONAL MEMBERS IN NEW YORK",1]],"x":{"irs":{"r":1,"i":["474092906"],"z":["11357"]}}},
+{"s":"CHURCH OF GOD JESUS IS COMING SOON","n":[["CHURCH OF GOD JESUS IS COMING SOON",1]],"x":{"irs":{"r":1,"i":["112674542"],"z":["11203"]}}},
 {"s":"CHURCH OF GOD LAST DAYS MINISTRIES","n":[["CHURCH OF GOD LAST DAYS MINISTRIES",1]],"x":{"irs":{"r":1,"i":["813631130"],"z":["11221"]}}},
 {"s":"CHURCH OF GOD LUKE 4-18","n":[["CHURCH OF GOD LUKE 4-18 INC",1]],"x":{"irs":{"r":1,"i":["134195802"],"z":["10458"]}}},
 {"s":"CHURCH OF GOD MISSION INTERNATIONAL SOLUTION CHAPEL","n":[["CHURCH OF GOD MISSION INTERNATIONAL SOLUTION CHAPEL",1]],"x":{"irs":{"r":1,"i":["274210930"],"z":["11435"]}}},
@@ -1562,7 +1564,5 @@
 {"s":"CLOSED FRAME PRODUCTIONS","n":[["Closed Frame Productions LLC",1]],"x":{"sbs":{"r":1,"i":["362821"],"z":["10016"],"p":["WBE"]}}},
 {"s":"CLOSED LOOP FOUNDATION","n":[["CLOSED LOOP FOUNDATION",1]],"x":{"irs":{"r":1,"i":["472452889"],"z":["10106"]}}},
 {"s":"CLOSELY CRAFTED","n":[["CLOSELY CRAFTED INC",1]],"x":{"irs":{"r":1,"i":["872043548"],"z":["10013"]}}},
-{"s":"CLOSET D REINA","n":[["CLOSET D REINA",1]],"x":{"irs":{"r":1,"i":["831482744"],"z":["10705"]}}},
-{"s":"CLOSING THE ACHIEVEMENT GAP","n":[["CLOSING THE ACHIEVEMENT GAP",1]],"x":{"irs":{"r":1,"i":["471593699"],"z":["11238"]}}},
-{"s":"CLOTH SCATTERED SITES HOUSING DEVELOPMENT FUND","n":[["CLOTH SCATTERED SITES HOUSING DEVELOPMENT FUND CORPORATION",1]],"x":{"irs":{"r":1,"i":["844105469"],"z":["10032"]}}}
+{"s":"CLOSET D REINA","n":[["CLOSET D REINA",1]],"x":{"irs":{"r":1,"i":["831482744"],"z":["10705"]}}}
 ]}

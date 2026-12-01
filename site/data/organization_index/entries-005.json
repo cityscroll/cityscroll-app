@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":5,"first_ordinal":8266,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":5,"first_ordinal":8266,"entries":[
 {"s":"AMERICAN FRIENDS OF NEFESH DOVID","n":[["AMERICAN FRIENDS OF NEFESH DOVID",1]],"x":{"irs":{"r":1,"i":["454835626"],"z":["11229"]}}},
 {"s":"AMERICAN FRIENDS OF NEHORA","n":[["AMERICAN FRIENDS OF NEHORA INC",1]],"x":{"irs":{"r":1,"i":["113391398"],"z":["11691"]}}},
 {"s":"AMERICAN FRIENDS OF NEOT KEDUMIM","n":[["AMERICAN FRIENDS OF NEOT KEDUMIM",1]],"x":{"irs":{"r":1,"i":["237149282"],"z":["10021"]}}},
@@ -845,7 +845,7 @@
 {"s":"AMERICAN VOLUNTEER CENTER FOR IMMIGRANTS","n":[["AMERICAN VOLUNTEER CENTER FOR IMMIGRANTS INC",1]],"x":{"irs":{"r":1,"i":["863184342"],"z":["11361"]}}},
 {"s":"AMERICAN WATCH ASSOCIATION","n":[["AMERICAN WATCH ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["135500944"],"z":["10020"]}}},
 {"s":"AMERICAN WATER ECOSYSTEMS RESCUE FOUNDATION","n":[["AMERICAN WATER ECOSYSTEMS RESCUE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["824767723"],"z":["11355"]}}},
-{"s":"AMERICAN WATER WORKS ASSOCIATION","n":[["AMERICAN WATER WORKS ASSOCIATION",11],["American Water Works Association",4]],"x":{"ocp":{"r":4,"a":128890,"l":"2026-07-13","i":["20260707009","20250418012","20240430103","20221224106"]},"cbr":{"r":4,"a":74426,"l":"2026-11-13","i":["CT181620271406466","CT182620268808492","CT181620261407578","CT182620258806906"],"m":["Non-M/WBE"]},"ppt":{"r":4,"a":159667,"l":"2026-07-06","i":["CT1-826-20268808492","CT1-826-20258806906","CT1-826-20248807042","CT1-826-20238804365"]},"cbv":{"r":2,"l":"2026-07-06","i":["CT182620268808492","CT181620261407578"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["116026214"],"z":["14425"]}}},
+{"s":"AMERICAN WATER WORKS ASSOCIATION","n":[["AMERICAN WATER WORKS ASSOCIATION",12],["American Water Works Association",4]],"x":{"ocp":{"r":4,"a":128890,"l":"2026-07-13","i":["20260707009","20250418012","20240430103","20221224106"]},"cbr":{"r":4,"a":74426,"l":"2026-11-13","i":["CT181620271406466","CT182620268808492","CT181620261407578","CT182620258806906"],"m":["Non-M/WBE"]},"ppt":{"r":4,"a":159667,"l":"2026-07-06","i":["CT1-826-20268808492","CT1-826-20258806906","CT1-826-20248807042","CT1-826-20238804365"]},"cbv":{"r":3,"l":"2026-11-13","i":["CT181620271406466","CT182620268808492","CT181620261407578"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["116026214"],"z":["14425"]}}},
 {"s":"AMERICAN WATERCOLOR SOCIETY","n":[["AMERICAN WATERCOLOR SOCIETY INC",1]],"x":{"irs":{"r":1,"i":["135658159"],"z":["10003"]}}},
 {"s":"AMERICAN WAX","n":[["American Wax Co., Inc.",1]],"x":{"ocp":{"r":1,"a":17500,"l":"2003-10-03","i":["20031001035"]}}},
 {"s":"AMERICAN WELL PUMP","d":[["American Well & Pump",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["26-64OHH-CR"],"z":["11735"]}}},

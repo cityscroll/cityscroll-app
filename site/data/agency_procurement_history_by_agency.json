@@ -3,12 +3,12 @@
   "schema_version": 1,
   "delivery_tier": "inline-at-build",
   "rule_version": "agency-history-v1",
-  "generated_at": "2026-11-30T18:57:47.779Z",
-  "as_of": "2026-11-30",
+  "generated_at": "2026-12-01T02:32:25.677Z",
+  "as_of": "2026-12-01",
   "window": {
     "months": 24,
-    "start_inclusive": "2024-11-30",
-    "end_exclusive": "2026-11-30"
+    "start_inclusive": "2024-12-01",
+    "end_exclusive": "2026-12-01"
   },
   "sources": {
     "city_record": {
@@ -22,7 +22,7 @@
     "registered_contracts": {
       "name": "Checkbook NYC registered contracts",
       "artifact": "site/data/analytics_registered_contracts.json",
-      "as_of": "2026-11-29"
+      "as_of": "2026-11-30"
     }
   },
   "definitions": {
@@ -73,12 +73,12 @@
   "population": {
     "state": "complete",
     "reasons": [],
-    "notice_source_count": 1868,
-    "notices_read": 1868,
-    "notices_in_window_counted": 1868,
+    "notice_source_count": 1869,
+    "notices_read": 1869,
+    "notices_in_window_counted": 1869,
     "notices_unassigned": {},
-    "contract_rows_read": 30154,
-    "contracts_in_window_counted": 25248,
+    "contract_rows_read": 30171,
+    "contracts_in_window_counted": 25265,
     "contracts_unassigned": {
       "community-boards": 6
     }
@@ -131,14 +131,14 @@
       "registered_contracts": {
         "state": "available",
         "reason": null,
-        "count": 505,
-        "amount_eligible": 505,
+        "count": 507,
+        "amount_eligible": 507,
         "missing_or_invalid_amount": 0,
         "median_original_registered_amount": 1217655.34,
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -184,7 +184,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -232,7 +232,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -278,7 +278,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -324,7 +324,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -372,7 +372,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -418,7 +418,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -464,7 +464,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -510,7 +510,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -556,7 +556,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -602,7 +602,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -648,7 +648,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -694,7 +694,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -740,7 +740,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -788,7 +788,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -834,7 +834,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -882,7 +882,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -928,7 +928,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -976,7 +976,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -1022,7 +1022,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -1070,7 +1070,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -1116,7 +1116,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -1165,7 +1165,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -1211,7 +1211,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -1257,7 +1257,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -1305,7 +1305,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -1353,7 +1353,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -1399,7 +1399,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -1445,7 +1445,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -1486,14 +1486,14 @@
       "registered_contracts": {
         "state": "available",
         "reason": null,
-        "count": 227,
-        "amount_eligible": 227,
+        "count": 228,
+        "amount_eligible": 228,
         "missing_or_invalid_amount": 0,
-        "median_original_registered_amount": 126653.51,
+        "median_original_registered_amount": 123109.255,
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -1539,7 +1539,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -1585,7 +1585,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -1631,7 +1631,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -1681,7 +1681,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -1727,7 +1727,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -1773,7 +1773,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -1789,7 +1789,7 @@
       "solicitations": {
         "state": "available",
         "reason": null,
-        "notices": 6,
+        "notices": 7,
         "source": {
           "name": "City Record Online"
         },
@@ -1798,9 +1798,9 @@
       "response_window": {
         "state": "available",
         "reason": null,
-        "median_calendar_days": 33.5,
-        "eligible_notices": 6,
-        "total_notices": 6,
+        "median_calendar_days": 35,
+        "eligible_notices": 7,
+        "total_notices": 7,
         "usable_due_date_share": 1,
         "excluded": {},
         "small_sample": false,
@@ -1819,7 +1819,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -1865,7 +1865,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -1906,14 +1906,14 @@
       "registered_contracts": {
         "state": "available",
         "reason": null,
-        "count": 8319,
-        "amount_eligible": 8319,
+        "count": 8321,
+        "amount_eligible": 8321,
         "missing_or_invalid_amount": 0,
         "median_original_registered_amount": 25000,
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -1959,7 +1959,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -2007,7 +2007,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -2055,7 +2055,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -2103,7 +2103,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -2149,7 +2149,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -2190,14 +2190,14 @@
       "registered_contracts": {
         "state": "available",
         "reason": null,
-        "count": 284,
-        "amount_eligible": 284,
+        "count": 285,
+        "amount_eligible": 285,
         "missing_or_invalid_amount": 0,
-        "median_original_registered_amount": 107994.01999999999,
+        "median_original_registered_amount": 107694.04,
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -2240,14 +2240,14 @@
       "registered_contracts": {
         "state": "available",
         "reason": null,
-        "count": 1563,
-        "amount_eligible": 1563,
+        "count": 1568,
+        "amount_eligible": 1568,
         "missing_or_invalid_amount": 0,
         "median_original_registered_amount": 19950,
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -2295,7 +2295,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -2341,7 +2341,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -2382,14 +2382,14 @@
       "registered_contracts": {
         "state": "available",
         "reason": null,
-        "count": 1122,
-        "amount_eligible": 1122,
+        "count": 1123,
+        "amount_eligible": 1123,
         "missing_or_invalid_amount": 0,
-        "median_original_registered_amount": 433971.005,
+        "median_original_registered_amount": 435327,
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -2435,7 +2435,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -2481,7 +2481,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -2529,7 +2529,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -2575,7 +2575,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -2621,7 +2621,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -2669,7 +2669,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -2715,7 +2715,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -2761,7 +2761,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -2807,7 +2807,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -2853,7 +2853,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -2899,7 +2899,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -2945,7 +2945,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -2991,7 +2991,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -3039,7 +3039,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -3087,7 +3087,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -3133,7 +3133,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -3179,7 +3179,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -3225,7 +3225,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -3271,7 +3271,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -3319,7 +3319,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -3360,14 +3360,14 @@
       "registered_contracts": {
         "state": "available",
         "reason": null,
-        "count": 2344,
-        "amount_eligible": 2344,
+        "count": 2346,
+        "amount_eligible": 2346,
         "missing_or_invalid_amount": 0,
-        "median_original_registered_amount": 11755.67,
+        "median_original_registered_amount": 11731.325,
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -3413,7 +3413,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -3454,14 +3454,14 @@
       "registered_contracts": {
         "state": "available",
         "reason": null,
-        "count": 517,
-        "amount_eligible": 517,
+        "count": 518,
+        "amount_eligible": 518,
         "missing_or_invalid_amount": 0,
-        "median_original_registered_amount": 61620,
+        "median_original_registered_amount": 61790,
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -3507,7 +3507,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -3553,7 +3553,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -3599,7 +3599,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -3645,7 +3645,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -3691,7 +3691,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -3739,7 +3739,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -3785,7 +3785,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -3826,14 +3826,14 @@
       "registered_contracts": {
         "state": "available",
         "reason": null,
-        "count": 733,
-        "amount_eligible": 733,
+        "count": 734,
+        "amount_eligible": 734,
         "missing_or_invalid_amount": 0,
         "median_original_registered_amount": 300000,
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -3879,7 +3879,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -3925,7 +3925,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -3971,7 +3971,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -4019,7 +4019,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -4065,7 +4065,7 @@
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     },
     {
@@ -4106,14 +4106,14 @@
       "registered_contracts": {
         "state": "available",
         "reason": null,
-        "count": 2485,
-        "amount_eligible": 2485,
+        "count": 2486,
+        "amount_eligible": 2486,
         "missing_or_invalid_amount": 0,
-        "median_original_registered_amount": 446138,
+        "median_original_registered_amount": 447018,
         "source": {
           "name": "Checkbook NYC registered contracts"
         },
-        "as_of": "2026-11-29"
+        "as_of": "2026-11-30"
       }
     }
   ]

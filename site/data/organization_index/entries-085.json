@@ -1,4 +1,13 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":85,"first_ordinal":143307,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":85,"first_ordinal":143298,"entries":[
+{"s":"THE NEW YORK WIND ORCHESTRA","n":[["THE NEW YORK WIND ORCHESTRA INC",1]],"x":{"irs":{"r":1,"i":["814420744"],"z":["11580"]}}},
+{"s":"THE NEWSGUILD-CWA PITTSBURGH STRIKER FUND","n":[["THE NEWSGUILD-CWA PITTSBURGH STRIKER FUND",1]],"x":{"irs":{"r":1,"i":["920758948"],"z":["14204"]}}},
+{"s":"THE NEWTOWN CIVIC ASSOCIATION","n":[["THE NEWTOWN CIVIC ASSOCIATION INC",1]],"x":{"cbr":{"r":1,"a":5000,"l":"2025-06-06","i":["CT126020258806781"],"m":["Non-M/WBE"]}}},
+{"s":"THE NEWTOWN CIVIC ASSOCIATION INC C O GERING GROSS GROSS","n":[["THE NEWTOWN CIVIC ASSOCIATION INC C O GERING GROSS & GROSS",1]],"x":{"irs":{"r":1,"i":["237446653"],"z":["11373"]}}},
+{"s":"THE NEXT ACT THEATRE","n":[["THE NEXT ACT THEATRE INC",1]],"x":{"irs":{"r":1,"i":["395144750"],"z":["12009"]}}},
+{"s":"THE NEXUS HIKE","n":[["THE NEXUS HIKE INC",1]],"x":{"irs":{"r":1,"i":["425294913"],"z":["12801"]}}},
+{"s":"THE NEYDO FOUNDATION","n":[["THE NEYDO FOUNDATION",1]],"x":{"irs":{"r":1,"i":["133989897"],"z":["10549"]}}},
+{"s":"THE NIAGARA ARTS CULTURAL CENTER","n":[["THE NIAGARA ARTS & CULTURAL CENTER INC",1]],"x":{"irs":{"r":1,"i":["141828590"],"z":["14301"]}}},
+{"s":"THE NIAGARA COUNTY MUSIC EDUCATORS ASSOCIATION","n":[["THE NIAGARA COUNTY MUSIC EDUCATORS ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["800547818"],"z":["14094"]}}},
 {"s":"THE NICHOLAS CHARITABLE TRUST","n":[["THE NICHOLAS CHARITABLE TRUST",1]],"x":{"irs":{"r":1,"i":["146197843"],"z":["13815"]}}},
 {"s":"THE NICHOLS TEAM","n":[["THE NICHOLS TEAM, INC.",1]],"x":{"dol":{"r":1,"i":["25-64UAP-CR"],"z":["14623"]}}},
 {"s":"THE NICOLAI MALKO FOUNDATION","n":[["THE NICOLAI MALKO FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["133435183"],"z":["10024"]}}},
@@ -1675,15 +1684,5 @@
 {"s":"THOMAS G VANRIPER","n":[["Thomas G VanRiper",1]],"x":{"dol":{"r":1,"i":["26-66F36-CR"],"z":["13054"]}}},
 {"s":"THOMAS GANG","n":[["THOMAS GANG INC",1]],"x":{"irs":{"r":1,"i":["141720094"],"z":["12305"]}}},
 {"s":"THOMAS GLEASON","n":[["Thomas Gleason Inc.",1]],"x":{"dol":{"r":1,"i":["24-63ZV8-CR"],"z":["12603"]}}},
-{"s":"THOMAS H SLATER CENTER","n":[["THOMAS H SLATER CENTER INC",1]],"x":{"irs":{"r":1,"i":["133058584"],"z":["10601"]}}},
-{"s":"THOMAS HART BENTON CATALOGUE RAISONNE FOUNDATION","n":[["THOMAS HART BENTON CATALOGUE RAISONNE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["134194235"],"z":["11231"]}}},
-{"s":"THOMAS HOPE FOUNDATION","n":[["THOMAS HOPE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["465277682"],"z":["11742"]}}},
-{"s":"THOMAS J ASTAFAN","n":[["THOMAS J ASTAFAN",1]],"x":{"dol":{"r":1,"i":["25-67F6C-CR"],"z":["13167"]}}},
-{"s":"THOMAS J BERLINGHOFF MEMORIAL FUND","n":[["THOMAS J BERLINGHOFF MEMORIAL FUND",1]],"x":{"irs":{"r":1,"i":["825211290"],"z":["10504"]}}},
-{"s":"THOMAS J FAXON","n":[["THOMAS J FAXON",1]],"x":{"dol":{"r":1,"i":["25-65BLI-CR"],"z":["12037"]}}},
-{"s":"THOMAS J FIORILLO II","n":[["Thomas J Fiorillo II",1]],"x":{"dol":{"r":1,"i":["25-65KXU-CR"],"z":["12839"]}}},
-{"s":"THOMAS J JUBERT","n":[["Thomas J. Jubert",1]],"x":{"dol":{"r":1,"i":["25-64QSL-CR"],"z":["12958"]}}},
-{"s":"THOMAS J KEMPTON","n":[["Thomas J. Kempton",1]],"x":{"ocp":{"r":1,"a":1047000,"l":"2006-09-26","i":["20060920008"]}}},
-{"s":"THOMAS J MARTIN","n":[["Thomas J. Martin",1]],"x":{"dol":{"r":1,"i":["26-66SV1-CR"],"z":["13208"]}}},
-{"s":"THOMAS J MARTIN TRUCKING","d":[["Thomas J. Martin Trucking",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["26-66SV1-CR"],"z":["13208"]}}}
+{"s":"THOMAS H SLATER CENTER","n":[["THOMAS H SLATER CENTER INC",1]],"x":{"irs":{"r":1,"i":["133058584"],"z":["10601"]}}}
 ]}

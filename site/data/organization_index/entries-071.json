@@ -1,4 +1,9 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":71,"first_ordinal":119748,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":71,"first_ordinal":119743,"entries":[
+{"s":"REAL CHURCH AT CHRISTIAN JOY FELLOWSHIP","n":[["REAL CHURCH AT CHRISTIAN JOY FELLOWSHIP INC",1]],"x":{"irs":{"r":1,"i":["112699455"],"z":["11710"]}}},
+{"s":"REAL CONNECT","n":[["REAL CONNECT INC",1]],"x":{"irs":{"r":1,"i":["474174216"],"z":["11233"]}}},
+{"s":"REAL DADS NETWORK","n":[["REAL DADS NETWORK",8]],"x":{"ocp":{"r":1,"a":2187500,"l":"2024-06-10","i":["20240604117"]},"cbr":{"r":2,"a":22695046,"l":"2026-07-21","i":["CT107120278801059","CT126020268806090"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":2187500,"l":"2024-06-03","i":["CT1-068-20258800128"]},"cbv":{"r":2,"l":"2026-07-21","i":["CT107120278801059","CT126020268806090"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["REAL DADS NETWORK"]},"irs":{"r":1,"i":["542187114"],"z":["10566"]}}},
+{"s":"REAL DEAL LANDSCAPING","n":[["Real Deal Landscaping, LLC",1]],"x":{"dol":{"r":1,"i":["25-65KDF-CR"],"z":["13324"]}}},
+{"s":"REAL DREAMS PREP","n":[["Real Dreams Prep",1]],"x":{"sbs":{"r":1,"i":["338310"],"z":["11233"],"p":["MBE"]}}},
 {"s":"REAL EMPATHETIC WELLNESS","n":[["REAL EMPATHETIC WELLNESS INC",1]],"x":{"irs":{"r":1,"i":["853987247"],"z":["11422"]}}},
 {"s":"REAL ESTATE BOARD","n":[["REAL ESTATE BOARD OF NEW YORK INC",2]],"x":{"dbe":{"r":1,"i":["REAL ESTATE BOARD OF NEW YORK INC"]},"irs":{"r":1,"i":["131201480"],"z":["10022"]}}},
 {"s":"REAL ESTATE CHARM SCHOOL L L C","n":[["Real Estate Charm School L.L.C.",1]],"x":{"sbs":{"r":1,"i":["103660"],"z":["10005"],"p":["MBE","WBE"]}}},
@@ -1723,13 +1728,5 @@
 {"s":"RHINEBECK WRITERS RETREAT","n":[["RHINEBECK WRITERS RETREAT INC",1]],"x":{"irs":{"r":1,"i":["320347704"],"z":["12580"]}}},
 {"s":"RHINEBECK-RHEINBACH EXCHANGE PROGRAM","n":[["RHINEBECK-RHEINBACH EXCHANGE PROGRAM",1]],"x":{"irs":{"r":1,"i":["141752248"],"z":["12572"]}}},
 {"s":"RHINECLIFF VOLUNTEER FIRE","n":[["RHINECLIFF VOLUNTEER FIRE CO",1]],"x":{"irs":{"r":1,"i":["136143552"],"z":["12574"]}}},
-{"s":"RHINEHART RAILROAD CONSTRUCTION","n":[["Rhinehart Railroad Construction, Inc.",1]],"x":{"dol":{"r":1,"i":["26-9YE85-CR"],"z":["21047"]}}},
-{"s":"RHINO FOUNDATION","n":[["RHINO FOUNDATION",1]],"x":{"irs":{"r":1,"i":["826779885"],"z":["10901"]}}},
-{"s":"RHIZA","n":[["RHIZA INC",1]],"x":{"irs":{"r":1,"i":["841871295"],"z":["11230"]}}},
-{"s":"RHIZE UP CLT","n":[["RHIZE UP CLT INC",1]],"x":{"irs":{"r":1,"i":["412467113"],"z":["14850"]}}},
-{"s":"RHIZOME COMMUNICATIONS","n":[["RHIZOME COMMUNICATIONS INC",1]],"x":{"irs":{"r":1,"i":["133995725"],"z":["10002"]}}},
-{"s":"RHL COMPANIES","n":[["RHL Companies, Inc.",1]],"x":{"dol":{"r":1,"i":["26-69JCR-CR"],"z":["18801"]}}},
-{"s":"RHOADES-ROBINSON FUND","n":[["RHOADES-ROBINSON FUND",1]],"x":{"irs":{"r":1,"i":["456633134"],"z":["10004"]}}},
-{"s":"RHOAR","n":[["RHOAR INC",1],["RHOAR INC.",1]],"x":{"dbe":{"r":1,"i":["RHOAR INC."]},"irs":{"r":1,"i":["932056972"],"z":["12207"]}}},
-{"s":"RHODA T RITGER TRUST UW 3001","n":[["RHODA T RITGER TRUST UW 3001",1]],"x":{"irs":{"r":1,"i":["066022651"],"z":["14240"]}}}
+{"s":"RHINEHART RAILROAD CONSTRUCTION","n":[["Rhinehart Railroad Construction, Inc.",1]],"x":{"dol":{"r":1,"i":["26-9YE85-CR"],"z":["21047"]}}}
 ]}

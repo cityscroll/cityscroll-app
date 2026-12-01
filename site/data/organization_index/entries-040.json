@@ -1,4 +1,9 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":40,"first_ordinal":67399,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":40,"first_ordinal":67394,"entries":[
+{"s":"HILLCREST EDUCATIONAL CENTERS","n":[["HILLCREST EDUCATIONAL CENTERS INC",4],["Hillcrest Educational Centers Inc.",3],["Hillcrest Educational Centers, Inc.",2]],"x":{"ocp":{"r":6,"a":34530733.15,"l":"2020-01-14","c":6,"i":["20200107007","20161208018","20151106015","20141113002","20140527004"]},"cbr":{"r":1,"a":6818722.9,"l":"2026-05-08","i":["CT106820268806250"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-05-08","i":["CT106820268806250"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["HILLCREST EDUCATIONAL CENTERS INC"]}}},
+{"s":"HILLCREST FIRE","n":[["HILLCREST FIRE CO INC",1]],"x":{"irs":{"r":1,"i":["161182988"],"z":["13901"]}}},
+{"s":"HILLCREST JEWISH CENTER","n":[["HILLCREST JEWISH CENTER INC",1]],"x":{"irs":{"r":1,"i":["111639813"],"z":["11366"]}}},
+{"s":"HILLCREST LAKERS COMMUNITY CLUB","n":[["HILLCREST LAKERS COMMUNITY CLUB INC",1]],"x":{"irs":{"r":1,"i":["136261719"],"z":["10707"]}}},
+{"s":"HILLCREST VOLUNTEER FIRE","n":[["HILLCREST VOLUNTEER FIRE COMPANY INC",1]],"x":{"irs":{"r":1,"i":["161214402"],"z":["14127"]}}},
 {"s":"HILLDALE FARM FOUNDATION","n":[["HILLDALE FARM FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["882192801"],"z":["12052"]}}},
 {"s":"HILLEL HEBREW ACADEMY SYNAGOGUE","n":[["HILLEL HEBREW ACADEMY & SYNAGOGUE",1]],"x":{"irs":{"r":1,"i":["112019287"],"z":["11758"]}}},
 {"s":"HILLEL OF ROCKLAND COUNTY","n":[["HILLEL OF ROCKLAND COUNTY INC",1]],"x":{"irs":{"r":1,"i":["134054768"],"z":["10901"]}}},
@@ -1772,14 +1777,5 @@
 {"s":"HOUSE OF YES","n":[["HOUSE OF YES INC",1]],"x":{"irs":{"r":1,"i":["900852610"],"z":["11237"]}}},
 {"s":"HOUSE OF YESHUA","n":[["HOUSE OF YESHUA INC",1]],"x":{"irs":{"r":1,"i":["273085924"],"z":["10940"]}}},
 {"s":"HOUSE OF ZION INTERNATIONAL MINISTRIES","n":[["HOUSE OF ZION INTERNATIONAL MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["822178174"],"z":["11225"]}}},
-{"s":"HOUSE ON THE ROCK CHRISTIAN FELLOWSHIP","n":[["HOUSE ON THE ROCK CHRISTIAN FELLOWSHIP",1]],"x":{"irs":{"r":1,"i":["133777752"],"z":["10307"]}}},
-{"s":"HOUSE SEVENTEEN","n":[["HOUSE SEVENTEEN INC",1]],"x":{"irs":{"r":1,"i":["852377058"],"z":["10003"]}}},
-{"s":"HOUSE STAFF BENEFITS PLAN OF THE CIR","n":[["HOUSE STAFF BENEFITS PLAN OF THE CIR",1]],"x":{"irs":{"r":1,"i":["136203291"],"z":["11101"]}}},
-{"s":"HOUSE THAT LOVE BUILT","n":[["HOUSE THAT LOVE BUILT",1]],"x":{"irs":{"r":1,"i":["113308199"],"z":["10027"]}}},
-{"s":"HOUSE WITH HEART","n":[["HOUSE WITH HEART INC",1]],"x":{"irs":{"r":1,"i":["472044307"],"z":["10003"]}}},
-{"s":"HOUSE-A-SOLDIER","n":[["HOUSE-A-SOLDIER INC",1]],"x":{"irs":{"r":1,"i":["462523678"],"z":["11434"]}}},
-{"s":"HOUSEHOLD OF FAITH CHURCH","n":[["HOUSEHOLD OF FAITH CHURCH",1]],"x":{"irs":{"r":1,"i":["113511132"],"z":["11432"]}}},
-{"s":"HOUSEHOLD OF LOVE INTERNATIONAL MINISTRIES","n":[["HOUSEHOLD OF LOVE INTERNATIONAL MINISTRIES",1]],"x":{"irs":{"r":1,"i":["760738706"],"z":["10301"]}}},
-{"s":"HOUSER FOUNDATION","n":[["HOUSER FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["263047089"],"z":["11201"]}}},
-{"s":"HOUSES NEW YORK","n":[["HOUSES NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["611863131"],"z":["10001"]}}}
+{"s":"HOUSE ON THE ROCK CHRISTIAN FELLOWSHIP","n":[["HOUSE ON THE ROCK CHRISTIAN FELLOWSHIP",1]],"x":{"irs":{"r":1,"i":["133777752"],"z":["10307"]}}}
 ]}

@@ -1,4 +1,5 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":8,"first_ordinal":13110,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":8,"first_ordinal":13109,"entries":[
+{"s":"ATS+PARTNERS","d":[["ATS+PARTNERS",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["3621"],"z":["10006"],"p":["MBE","WBE"]}}},
 {"s":"ATSB TUTORING","n":[["ATSB TUTORING INC",1]],"x":{"irs":{"r":1,"i":["861604341"],"z":["11581"]}}},
 {"s":"ATSQUAREONE","n":[["ATSQUAREONE INC",1]],"x":{"irs":{"r":1,"i":["991662506"],"z":["11355"]}}},
 {"s":"ATT SPORTS","n":[["ATT Sports, Inc.",1]],"x":{"dol":{"r":1,"i":["25-65OZJ-CR"],"z":["08009"]}}},
@@ -1720,6 +1721,5 @@
 {"s":"BARATTA FAMILY FOUNDATION","n":[["BARATTA FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["830767499"],"z":["12866"]}}},
 {"s":"BARB S BEER FOUNDATION","n":[["BARB S BEER FOUNDATION",1]],"x":{"irs":{"r":1,"i":["471008276"],"z":["11530"]}}},
 {"s":"BARBAD CHAMBER ORCHESTRA","n":[["BARBAD CHAMBER ORCHESTRA INC",1]],"x":{"irs":{"r":1,"i":["134164450"],"z":["10021"]}}},
-{"s":"BARBADIAN EX POLICE ASSOCIATION","n":[["BARBADIAN EX POLICE ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["850514376"],"z":["11213"]}}},
-{"s":"BARBADOS CANCER ASSOCIATION USA INC-BACA","n":[["BARBADOS CANCER ASSOCIATION USA INC-BACA",1]],"x":{"irs":{"r":1,"i":["202104050"],"z":["11202"]}}}
+{"s":"BARBADIAN EX POLICE ASSOCIATION","n":[["BARBADIAN EX POLICE ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["850514376"],"z":["11213"]}}}
 ]}

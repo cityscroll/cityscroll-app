@@ -1,4 +1,12 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":62,"first_ordinal":104447,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":62,"first_ordinal":104439,"entries":[
+{"s":"NEWMAN FOUNDATION OF OSWEGO","n":[["NEWMAN FOUNDATION OF OSWEGO INC",1]],"x":{"irs":{"r":1,"i":["150628338"],"z":["13126"]}}},
+{"s":"NEWMAN FOUNDATION OF THE STATE UNIVERSITY OF NEW YORK AT BINGHAMT","n":[["NEWMAN FOUNDATION OF THE STATE UNIVERSITY OF NEW YORK AT BINGHAMT",1]],"x":{"irs":{"r":1,"i":["237035410"],"z":["13850"]}}},
+{"s":"NEWMAN MEMORIAL UNITED METHODIST CHURCH DEVELOPMENT","n":[["NEWMAN MEMORIAL UNITED METHODIST CHURCH DEVELOPMENT CORPORATION",1]],"x":{"irs":{"r":1,"i":["141856742"],"z":["11216"]}}},
+{"s":"NEWMAN MORAN","n":[["NEWMAN MORAN LLC",1]],"x":{"dbe":{"r":1,"i":["NEWMAN MORAN LLC"]}}},
+{"s":"NEWMAN PROJECT","n":[["NEWMAN PROJECT",1]],"x":{"irs":{"r":1,"i":["452673962"],"z":["12440"]}}},
+{"s":"NEWMAN RIGA LIBRARY","n":[["NEWMAN RIGA LIBRARY",1]],"x":{"irs":{"r":1,"i":["166054814"],"z":["14428"]}}},
+{"s":"NEWMAN TRIPLETS FOUNDATION","n":[["NEWMAN TRIPLETS FOUNDATION",1]],"x":{"irs":{"r":1,"i":["813711285"],"z":["10168"]}}},
+{"s":"NEWMARK AND CO REAL ESTATE","n":[["Newmark  and  Co Real Estate",1],["Newmark and Co. Real Estate, Inc",1]],"x":{"ocp":{"r":2,"a":960000,"l":"2009-03-18","i":["20090310016","20081103016"]}}},
 {"s":"NEWMARK COMPANY REAL ESTATE","n":[["NEWMARK & COMPANY REAL ESTATE INC",1]],"x":{"dbe":{"r":1,"i":["NEWMARK & COMPANY REAL ESTATE INC"]}}},
 {"s":"NEWMARK KNIGHT FRANK VALUATION AND ADVISORY","n":[["NEWMARK KNIGHT FRANK VALUATION AND ADVISORY LLC",1]],"x":{"dbe":{"r":1,"i":["NEWMARK KNIGHT FRANK VALUATION AND ADVISORY LLC"]}}},
 {"s":"NEWMARK PARTNERS","n":[["Newmark Partners LP",4]],"x":{"ocp":{"r":1,"a":228450,"l":"2024-09-05","i":["20240829108"]},"cbr":{"r":2,"a":294450,"l":"2026-06-27","i":["CT102520268808293","CT102520248804745"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":228450,"l":"2024-08-28","i":["CT1-025-20248804745"]}}},
@@ -1731,11 +1739,5 @@
 {"s":"NORTHEAST WINDOW TINT SERVICES","n":[["NORTHEAST WINDOW TINT & SERVICES, INC.",1]],"x":{"dol":{"r":1,"i":["25-64IDH-CR"],"z":["14223"]}}},
 {"s":"NORTHEAST WOMEN IN PUBLIC FINANCE","n":[["NORTHEAST WOMEN IN PUBLIC FINANCE INC",1]],"x":{"irs":{"r":1,"i":["273563120"],"z":["10022"]}}},
 {"s":"NORTHEAST WOMENS GOLF CONFERENCE","n":[["NORTHEAST WOMENS GOLF CONFERENCE INC",1]],"x":{"irs":{"r":1,"i":["881153003"],"z":["13209"]}}},
-{"s":"NORTHEAST WOMENS HOCKEY LEAGUE","n":[["NORTHEAST WOMENS HOCKEY LEAGUE INC",1]],"x":{"irs":{"r":1,"i":["823852928"],"z":["13209"]}}},
-{"s":"NORTHEAST WORKING CANE CORSO GROUP","n":[["NORTHEAST WORKING CANE CORSO GROUP",1]],"x":{"irs":{"r":1,"i":["922898560"],"z":["12549"]}}},
-{"s":"NORTHEAST-MILLERTON LIBRARY","n":[["NORTHEAST-MILLERTON LIBRARY",1]],"x":{"irs":{"r":1,"i":["146030232"],"z":["12546"]}}},
-{"s":"NORTHEAST-WESTERN ENERGY SYSTEMS","n":[["Northeast-Western Energy Systems USA LLC",4]],"x":{"ocp":{"r":1,"a":25430,"l":"2026-08-27","i":["20260821009"]},"cbr":{"r":2,"a":12749239.09,"l":"2026-08-20","i":["CT182620278802000","CT182620268802505"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-08-20","i":["CT182620278802000"],"m":["Non-M/WBE"]}}},
-{"s":"NORTHEASTEN CONFERENCE HOUSE ANNEX HOUSING DEVELOPMENT FUND CORPORATI","n":[["NORTHEASTEN CONFERENCE HOUSE ANNEX HOUSING DEVELOPMENT FUND CORPORATI",1]],"x":{"irs":{"r":1,"i":["825247722"],"z":["11434"]}}},
-{"s":"NORTHEASTERN ACADEMY","n":[["NORTHEASTERN ACADEMY",1]],"x":{"irs":{"r":1,"i":["136007023"],"z":["11203"]}}},
-{"s":"NORTHEASTERN ADVENTIST COMMUNITY DISASTER RESPONSE","n":[["NORTHEASTERN ADVENTIST COMMUNITY DISASTER RESPONSE",1]],"x":{"irs":{"r":1,"i":["334087419"],"z":["11434"]}}}
+{"s":"NORTHEAST WOMENS HOCKEY LEAGUE","n":[["NORTHEAST WOMENS HOCKEY LEAGUE INC",1]],"x":{"irs":{"r":1,"i":["823852928"],"z":["13209"]}}}
 ]}

@@ -9960,7 +9960,7 @@
           },
           "provenance": {
             "source_system": "community_board_publisher",
-            "source_record_id": "cb6-board-members-and-staff-2026-11-24",
+            "source_record_id": "cb6-board-members-and-staff-2026-12-01",
             "source_fields": [
               "board_id",
               "person_name",
@@ -9972,7 +9972,7 @@
             ],
             "join_method": "exact_publisher_identity_date_document",
             "source_href": "https://cbsix.org/about-us/board-members-and-staff/",
-            "observed_at": "2026-11-24T18:54:49.336Z",
+            "observed_at": "2026-12-01T02:56:02.019Z",
             "cross_spine_confidence": "unmatched",
             "cross_spine_explicit": false
           },

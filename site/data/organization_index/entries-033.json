@@ -1,4 +1,9 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":33,"first_ordinal":55396,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":33,"first_ordinal":55391,"entries":[
+{"s":"FRIENDS OF BROADWAY MARKET DISTRICT","n":[["FRIENDS OF BROADWAY MARKET DISTRICT INC",1]],"x":{"irs":{"r":1,"i":["813412914"],"z":["14212"]}}},
+{"s":"FRIENDS OF BRODERICK PARK","n":[["FRIENDS OF BRODERICK PARK",1]],"x":{"irs":{"r":1,"i":["871479578"],"z":["14215"]}}},
+{"s":"FRIENDS OF BRONX LAB","n":[["FRIENDS OF BRONX LAB INC",1]],"x":{"irs":{"r":1,"i":["800158339"],"z":["10467"]}}},
+{"s":"FRIENDS OF BROOKLYN COLLABORATIVE STUDIES","n":[["FRIENDS OF BROOKLYN COLLABORATIVE STUDIES INC",1]],"x":{"irs":{"r":1,"i":["842143420"],"z":["11231"]}}},
+{"s":"FRIENDS OF BROOKLYN COMMUNITY BOARD 2","n":[["FRIENDS OF BROOKLYN COMMUNITY BOARD 2 INC",1]],"x":{"irs":{"r":1,"i":["471825285"],"z":["11201"]}}},
 {"s":"FRIENDS OF BROOKLYN COMMUNITY BOARD 8","n":[["FRIENDS OF BROOKLYN COMMUNITY BOARD 8 INC",1]],"x":{"irs":{"r":1,"i":["208842582"],"z":["11213"]}}},
 {"s":"FRIENDS OF BROOKLYN TECHKNIGHTS334 ROBOTICS","n":[["FRIENDS OF BROOKLYN TECHKNIGHTS334 ROBOTICS INC",1]],"x":{"irs":{"r":1,"i":["922685296"],"z":["10002"]}}},
 {"s":"FRIENDS OF BROOKLYN URBAN GARDEN CHARTER SCHOOL","n":[["FRIENDS OF BROOKLYN URBAN GARDEN CHARTER SCHOOL INC",1]],"x":{"irs":{"r":1,"i":["842018921"],"z":["11215"]}}},
@@ -1001,7 +1006,7 @@
 {"s":"FRIENDS OF THE HEERMANCE MEMORIAL LIBRARY","n":[["FRIENDS OF THE HEERMANCE MEMORIAL LIBRARY INC",1]],"x":{"irs":{"r":1,"i":["571185733"],"z":["12051"]}}},
 {"s":"FRIENDS OF THE HERITAGE HOME FOR WOMEN","n":[["FRIENDS OF THE HERITAGE HOME FOR WOMEN",1]],"x":{"irs":{"r":1,"i":["824337839"],"z":["12309"]}}},
 {"s":"FRIENDS OF THE HEWLETT-WOODMERE LIBRARY","n":[["FRIENDS OF THE HEWLETT-WOODMERE LIBRARY INC",1]],"x":{"irs":{"r":1,"i":["113098108"],"z":["11557"]}}},
-{"s":"FRIENDS OF THE HIGH LINE","n":[["FRIENDS OF THE HIGH LINE INC",9],["Friends of the High Line Inc.",2],["FRIENDS OF THE HIGH LINE  INC",1]],"x":{"ocp":{"r":2,"a":90000000,"l":"2026-11-25","i":["20261119009","20231116103"]},"cbr":{"r":5,"a":57444752,"l":"2026-11-24","i":["CTA184620278803834","MMA184620278803487","CTA184620278801692","CT112520258807376","CTA184620258801231"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":45000000,"l":"2023-11-15","i":["MMA1-846-20248803695"]},"cbv":{"r":2,"l":"2026-11-24","i":["CTA184620278803834","CTA184620278801692"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["FRIENDS OF THE HIGH LINE  INC"]},"irs":{"r":1,"i":["311734086"],"z":["10014"]}}},
+{"s":"FRIENDS OF THE HIGH LINE","n":[["FRIENDS OF THE HIGH LINE INC",10],["Friends of the High Line Inc.",2],["FRIENDS OF THE HIGH LINE  INC",1]],"x":{"ocp":{"r":2,"a":90000000,"l":"2026-11-25","i":["20261119009","20231116103"]},"cbr":{"r":5,"a":57444752,"l":"2026-11-24","i":["CTA184620278803834","MMA184620278803487","CTA184620278801692","CT112520258807376","CTA184620258801231"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":45000000,"l":"2023-11-15","i":["MMA1-846-20248803695"]},"cbv":{"r":3,"l":"2026-11-24","i":["CTA184620278803834","MMA184620278803487","CTA184620278801692"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["FRIENDS OF THE HIGH LINE  INC"]},"irs":{"r":1,"i":["311734086"],"z":["10014"]}}},
 {"s":"FRIENDS OF THE HIGHLAND PUBLIC LIBRARY","n":[["FRIENDS OF THE HIGHLAND PUBLIC LIBRARY INC",1]],"x":{"irs":{"r":1,"i":["273172314"],"z":["12528"]}}},
 {"s":"FRIENDS OF THE HILLS","n":[["FRIENDS OF THE HILLS",1]],"x":{"irs":{"r":1,"i":["141847187"],"z":["11429"]}}},
 {"s":"FRIENDS OF THE HILLSIDE PUBLIC LIBRARY OF NEW HYDE PARK","n":[["FRIENDS OF THE HILLSIDE PUBLIC LIBRARY OF NEW HYDE PARK",1]],"x":{"irs":{"r":1,"i":["201811695"],"z":["11040"]}}},
@@ -1781,11 +1786,5 @@
 {"s":"FULTON MONTGOMERY AND SCHOHARIE COUNTIES PRIVATE INDUSTRY COUNCIL","n":[["FULTON MONTGOMERY AND SCHOHARIE COUNTIES PRIVATE INDUSTRY COUNCIL",1]],"x":{"irs":{"r":1,"i":["141655621"],"z":["12010"]}}},
 {"s":"FULTON MONTGOMERY FARM TO TABLE TOUR","n":[["FULTON MONTGOMERY FARM TO TABLE TOUR INC",1]],"x":{"irs":{"r":1,"i":["934886582"],"z":["12137"]}}},
 {"s":"FULTON MUSIC ASSOCIATION","n":[["FULTON MUSIC ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["874109316"],"z":["13069"]}}},
-{"s":"FULTON PEAK","n":[["FULTON PEAK LLC",2],["Fulton Peak LLC",1]],"d":[["FULTON PEAK LLC",1]],"x":{"sbs":{"r":1,"i":["360017"],"z":["11230"],"p":["MBE"]},"dol":{"r":2,"v":["dba","name"],"i":["24-64BNB-CR"],"z":["11230"]},"sca":{"r":1,"i":["FULTON PEAK LLC"],"z":["11230"]}}},
-{"s":"FULTON PLAZA HDFC","n":[["FULTON PLAZA HDFC",1]],"x":{"dbe":{"r":1,"i":["FULTON PLAZA HDFC"]}}},
-{"s":"FULTON PLAZA HOUSING DEVELOPMENT FUND","n":[["FULTON PLAZA HOUSING DEVELOPMENT FUND CORPORATION",1]],"x":{"irs":{"r":1,"i":["133651524"],"z":["10456"]}}},
-{"s":"FULTON POLICE BENEVOLENT ASSOCIATION","n":[["FULTON POLICE BENEVOLENT ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["237269297"],"z":["13069"]}}},
-{"s":"FULTON POP WARNER","n":[["FULTON POP WARNER INC",1]],"x":{"irs":{"r":1,"i":["331133901"],"z":["13069"]}}},
-{"s":"FULTON PUBLIC LIBRARY","n":[["FULTON PUBLIC LIBRARY",1]],"x":{"irs":{"r":1,"i":["156000527"],"z":["13069"]}}},
-{"s":"FULTON ROTARY FOUNDATION","n":[["FULTON ROTARY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["161492090"],"z":["13027"]}}}
+{"s":"FULTON PEAK","n":[["FULTON PEAK LLC",2],["Fulton Peak LLC",1]],"d":[["FULTON PEAK LLC",1]],"x":{"sbs":{"r":1,"i":["360017"],"z":["11230"],"p":["MBE"]},"dol":{"r":2,"v":["dba","name"],"i":["24-64BNB-CR"],"z":["11230"]},"sca":{"r":1,"i":["FULTON PEAK LLC"],"z":["11230"]}}}
 ]}
