@@ -1401,7 +1401,7 @@
       },
       {
         "path": "site/search/index.html",
-        "sha256": "00cf69f7c2b36b13c80175146f505d4f209d16f126c61a342b04375373c9087e"
+        "sha256": "4f1a61306b4e93a6b10fb38f997ab9e1998ee09ff20fb91382ab0a49b8a16682"
       },
       {
         "path": "site/search_activity_receipt.mjs",
