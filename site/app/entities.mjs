@@ -347,9 +347,8 @@ function typedPivotHTML(href, text){
   return constellationLink({
     href,
     label: typed.label,
-    className: "entity-constellation-link",
+    className: "entity-constellation-link", signify: true,
     attributes: { "data-subject-ref": typed.ref },
-    signify: true,
     escape: escUiHtml,
   });
 }
@@ -1062,8 +1061,7 @@ function vendorProfileHTML(profile, details, hydrating){
       href: agencyHref(name),
       label: cleanText(name),
       count: money(a.total ?? a.t) || a.n,
-      className: "vendor-agency-link",
-      signify: true,
+      className: "vendor-agency-link", signify: true,
       escape: escUiHtml,
     });
   }).join("");
@@ -1253,8 +1251,7 @@ function vendorRecordLinkHTML(record, label){
       "data-pivot-target-id": record.request_id,
       "data-pivot-target-name": title,
     },
-    signify: true,
-    escape: escUiHtml,
+    signify: true, escape: escUiHtml,
   });
 }
 

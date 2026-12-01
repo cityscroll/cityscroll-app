@@ -1430,7 +1430,7 @@ test("build-rendered Rules cards preserve the canonical title and Copy link befo
     }],
   }));
 
-  assert.match(html, /class="ui-constellation-link ui-object-card-title"[^>]*href="\/notices\/20260804030"[^>]*><span aria-hidden="true">◆<\/span>Emergency surcharge filing rule/);
+  assert.match(html, /class="ui-constellation-link ui-object-card-title"[^>]*href="\/notices\/20260804030"[^>]*data-affordance-role="navigate"[^>]*><span class="ui-link-label">Emergency surcharge filing rule/);
   assert.match(html, /class="ui-object-card-copy"[^>]*data-object-card-copy="https:\/\/cityscroll\.org\/notices\/20260804030"[^>]*>Copy link<\/button>/);
   assert.doesNotMatch(html, /ui-object-card-action-rail|What can I do now/);
 });
@@ -1482,7 +1482,7 @@ test("build-rendered Meeting cards expose the shared canonical title, Copy, and 
     }],
   }));
 
-  assert.match(html, /class="ui-constellation-link ui-object-card-title"[^>]*href="\/meetings\/meeting%3Acommunity_board%3Aharbor-committee"[^>]*><span aria-hidden="true">◆<\/span>Harbor committee meeting/);
+  assert.match(html, /class="ui-constellation-link ui-object-card-title"[^>]*href="\/meetings\/meeting%3Acommunity_board%3Aharbor-committee"[^>]*data-affordance-role="navigate"[^>]*><span class="ui-entity-chip" data-entity-kind="meeting">Meeting<\/span><span class="ui-link-label">Harbor committee meeting/);
   assert.match(html, /class="ui-object-card-copy"[^>]*data-object-card-copy="https:\/\/cityscroll\.org\/meetings\/meeting%3Acommunity_board%3Aharbor-committee"[^>]*>Copy link<\/button>/);
   assert.match(html, /class="ui-official-source-link"[^>]*href="https:\/\/example\.gov\/meetings\/harbor"[^>]*>Community board source observed<span aria-hidden="true">↗<\/span>/);
   assert.doesNotMatch(html, /ui-object-card-action-rail|What can I do now/);
@@ -1593,7 +1593,7 @@ test("notice agency facts link only to reviewed agency pages", () => {
     type_of_notice_description: "Solicitation",
   }, "20260626002");
   assert.match(nycha, /class="ui-constellation-link notice-agency-link"[^>]*href="\/agencies\/housing-authority\/"/);
-  assert.match(nycha, /<dt>Agency<\/dt><dd[^>]*>.*aria-hidden="true">◆<\/span>Housing Authority/);
+  assert.match(nycha, /<dt>Agency<\/dt><dd[^>]*>.*<span class="ui-entity-chip" data-entity-kind="agency">Agency<\/span><span class="ui-link-label">Housing Authority/);
 
   const unresolved = renderEdgeNotice({
     request_id: "20260626003",
