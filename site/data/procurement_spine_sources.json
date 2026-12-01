@@ -2,7 +2,7 @@
   "schema_version": 2,
   "title": "Population-backed procurement spine observations for entity intelligence",
   "observed_on": "2026-11-30",
-  "generated_at": "2026-11-30T19:00:23.633Z",
+  "generated_at": "2026-11-30T23:52:31.647Z",
   "receipts": {
     "passport_join": "site/data/passport_sources/verification_receipts/passport_public_2026-07-30.json",
     "source_coverage": "entity_resolution/source_coverage.json",
@@ -54,7 +54,7 @@
       "coverage_status": "measured",
       "population_backed": true,
       "source_url": "https://www.checkbooknyc.com/api",
-      "pulled_at": "2026-11-30T19:00:23.633Z",
+      "pulled_at": "2026-11-30T23:52:31.647Z",
       "population": {
         "api_transaction_rows": 41213,
         "normalized_unique_contracts": 30171,
@@ -70,8 +70,8 @@
         "exact_overlap_buckets": {
           "passport_and_city_record": 3829,
           "passport_only": 1864,
-          "city_record_only": 1354,
-          "new_unique": 23124
+          "city_record_only": 1473,
+          "new_unique": 23005
         },
         "passport": {
           "matched_contracts": 5693,
@@ -81,14 +81,14 @@
           "denominator": "normalized Checkbook contracts in the collected fiscal-year window"
         },
         "city_record": {
-          "matched_checkbook_contracts": 5183,
-          "checkbook_rate": 0.17178747804182826,
-          "matched_modern_awards": 5131,
-          "modern_awards_with_pin": 5966,
-          "modern_award_rate": 0.8600402279584312,
+          "matched_checkbook_contracts": 5302,
+          "checkbook_rate": 0.1757316628550595,
+          "matched_modern_awards": 5251,
+          "modern_awards_with_pin": 6097,
+          "modern_award_rate": 0.8612432343775628,
           "denominator": "City Record Recent Contract Awards since 2025-01-01 with an exact PIN"
         },
-        "new_unique_contract_ids": 23124,
+        "new_unique_contract_ids": 23005,
         "acceptance_rule": "normalized exact contract_id or exact PIN/EPIN only; names are not join keys"
       },
       "section_denominator": {
@@ -98,9 +98,9 @@
         "source_population": 41213
       },
       "modern_awards": {
-        "joined": 5131,
-        "total": 5966,
-        "rate": 0.8600402279584312,
+        "joined": 5251,
+        "total": 6097,
+        "rate": 0.8612432343775628,
         "basis": "City Record Recent Contract Awards since 2025-01-01 with an exact PIN"
       },
       "failure_state": null
@@ -264804,7 +264804,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT107120278803788",
@@ -265079,7 +265079,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT126020278803566",
@@ -265134,7 +265134,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT181020278803645",
@@ -265189,7 +265189,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT181620271407279",
@@ -265519,7 +265519,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CTA103020278803720",
@@ -267389,7 +267389,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT126020278802570",
@@ -267444,7 +267444,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT126020278803509",
@@ -267499,7 +267499,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT181020278803643",
@@ -267554,7 +267554,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT181620271407201",
@@ -267664,7 +267664,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT184620278803871",
@@ -269094,7 +269094,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT181620271407129",
@@ -269809,7 +269809,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT104020273044542",
@@ -271184,7 +271184,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT126020278803548",
@@ -271239,7 +271239,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT181620271407021",
@@ -271349,7 +271349,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT184620278803802",
@@ -271459,7 +271459,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CTA105720278803580",
@@ -273164,7 +273164,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT126020278801791",
@@ -273219,7 +273219,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT180120271404726",
@@ -273494,7 +273494,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT182720271405823",
@@ -273604,7 +273604,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT184620278803592",
@@ -275254,7 +275254,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT126020278803504",
@@ -275309,7 +275309,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT180620278803639",
@@ -275529,7 +275529,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT184620278803533",
@@ -275584,7 +275584,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT185020278803527",
@@ -275694,7 +275694,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT185820278803795",
@@ -276134,7 +276134,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT104020273031661",
@@ -278225,7 +278225,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT185620278803740",
@@ -278280,7 +278280,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CTA180620277201877",
@@ -279930,7 +279930,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT105720278803484",
@@ -279985,7 +279985,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT106920278803371",
@@ -280206,7 +280206,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT126020278802823",
@@ -280261,7 +280261,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT182620278803741",
@@ -280316,7 +280316,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT184120278803364",
@@ -280371,7 +280371,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT184120278803733",
@@ -280426,7 +280426,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT184620278803738",
@@ -282846,7 +282846,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT110220270001203",
@@ -282956,7 +282956,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT126020271405746",
@@ -283121,7 +283121,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT181920271405929",
@@ -283231,7 +283231,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT184120271403858",
@@ -285101,7 +285101,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT105720278803528",
@@ -285156,7 +285156,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT105720278803547",
@@ -285211,7 +285211,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT105720278803557",
@@ -285266,7 +285266,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT107220271404577",
@@ -285486,7 +285486,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT181620271406646",
@@ -285706,7 +285706,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT183620278801188",
@@ -285761,7 +285761,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT184620271406196",
@@ -286146,7 +286146,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT185620278803085",
@@ -286201,7 +286201,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT185720278801852",
@@ -286256,7 +286256,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CTA104020279786515",
@@ -287356,7 +287356,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT107120278803198",
@@ -287411,7 +287411,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT107120278803224",
@@ -287521,7 +287521,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT182620278803696",
@@ -287576,7 +287576,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT182720278803689",
@@ -287631,7 +287631,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT184120278803671",
@@ -287686,7 +287686,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT184620278803684",
@@ -287796,7 +287796,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT185020278803078",
@@ -288072,7 +288072,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT104020273017526",
@@ -290877,7 +290877,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT181620271406526",
@@ -293407,7 +293407,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT184620278803322",
@@ -293463,7 +293463,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT184620278803648",
@@ -295388,7 +295388,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT107220278803207",
@@ -295443,7 +295443,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT110220270001202",
@@ -295553,7 +295553,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT126020278803442",
@@ -295608,7 +295608,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT182720278803377",
@@ -295718,7 +295718,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT184620278803588",
@@ -297973,7 +297973,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT181920271405641",
@@ -298138,7 +298138,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT182620278803506",
@@ -298193,7 +298193,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT184620278803581",
@@ -298523,7 +298523,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT185620278803565",
@@ -298578,7 +298578,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT185820278803562",
@@ -300173,7 +300173,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT106920278802387",
@@ -300228,7 +300228,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT110220271404968",
@@ -300338,7 +300338,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT178120271405102",
@@ -300448,7 +300448,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT182620271402776",
@@ -301054,7 +301054,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CTA105720278803100",
@@ -501710,7 +501710,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT184620278801671",
@@ -623209,7 +623209,7 @@
           "contract_id": "exact",
           "pin": "exact"
         },
-        "selection_bucket": "new_unique"
+        "selection_bucket": "city_record_only"
       },
       {
         "prime_contract_id": "CT184620268807284",
@@ -846885,8 +846885,8 @@
       "selected_buckets": {
         "passport_and_city_record": 1658,
         "passport_only": 82,
-        "city_record_only": 1053,
-        "new_unique": 7944
+        "city_record_only": 1130,
+        "new_unique": 7867
       },
       "strategy": "City Record Award publication: valid amount (0 < x < $10B) and start/registration within 365 days; no separate row cap",
       "receipt": "warehouse/receipts/proof/checkbook_contracts_population_latest.json"
