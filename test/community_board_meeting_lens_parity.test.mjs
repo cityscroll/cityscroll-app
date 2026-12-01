@@ -157,7 +157,7 @@ test("community-board cards link their exact host institution with the internal-
   const view = buildBrowseView("meetings", { rows: [board] }, new URLSearchParams(), { limit: 10 });
   const html = renderBrowseView(view);
   assert.match(html, /href="\/community-boards\/manhattan-cb-10\/"/);
-  assert.match(html, /<span aria-hidden="true">◆<\/span>Manhattan Community Board 10/);
+  assert.match(html, /<span class="ui-link-label">Manhattan Community Board 10/);
   assert.equal((html.match(/Community board source observed/g) || []).length, 1);
 });
 

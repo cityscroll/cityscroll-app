@@ -110,10 +110,10 @@ test("owner extraction preserves representative Browse HTML byte for byte", () =
     }],
   }));
 
-  assert.equal(Buffer.byteLength(examsHtml), 3767);
-  assert.equal(digest(examsHtml), "6204b3cb0cd398e54a283f705206aa1656d36b5bc7221c4e8267b5edcbe7acc7");
-  assert.equal(Buffer.byteLength(peopleHtml), 1878);
-  assert.equal(digest(peopleHtml), "2e068d6946e7a99831337abc49694fc21cad5119acc94377677496d1ff21852c");
+  assert.equal(Buffer.byteLength(examsHtml), 3891);
+  assert.equal(digest(examsHtml), "fe4e9e45068ee833cb4246ba31980011929c5e29f354966b796bced3e7d51641");
+  assert.equal(Buffer.byteLength(peopleHtml), 2002);
+  assert.equal(digest(peopleHtml), "23424b14442dfe165d4a2457054196fa79677d55d3ad5740cd2fad79d4bd655c");
 });
 
 test("visible Exams and People first paint both contain the shared Browse view", () => {

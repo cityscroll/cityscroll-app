@@ -45,10 +45,11 @@ test("build-rendered Browse cards keep the shared title and Copy grammar before 
     assert.match(
       html,
       new RegExp(
-        `class="ui-constellation-link [^"]*ui-object-card-title[^"]*"[^>]*href="${fixture.target.replaceAll("/", "\\/")}"[^>]*><span aria-hidden="true">◆<\\/span>`,
+        `class="ui-constellation-link [^"]*ui-object-card-title[^"]*"[^>]*href="${fixture.target.replaceAll("/", "\\/")}"[^>]*data-affordance-role="navigate"[^>]*>(?:<span class="ui-entity-chip"[^>]*>[^<]+<\\/span>)?(?!<span aria-hidden="true">◆)`,
       ),
-      `${fixture.lens}: first-paint title keeps the canonical internal target`,
+      `${fixture.lens}: first-paint title keeps the canonical internal target and signals navigation without the diamond`,
     );
+    assert.doesNotMatch(html, /◆/, `${fixture.lens}: the overloaded diamond prefix is retired from Browse cards`);
     assert.match(
       html,
       new RegExp(

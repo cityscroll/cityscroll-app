@@ -4,11 +4,21 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 
+import { buildBrowseView, browseCardEntityKind, renderBrowseView } from "../site/browse_view.mjs";
+import { renderEntityPivotLink } from "../site/edge_summary.mjs";
+import { buildOpenNoticeDocumentListings } from "../tools/lib/open_notice_document_listing.mjs";
+
 import {
+  AFFORDANCE_ENTITY_KINDS,
+  affordanceActionRole,
   copyObjectCardCanonicalUrl,
   constellationLink,
+  entityKindChip,
   externalActionLink,
   filterChip,
+  handoffChip,
+  hoistBasisLegends,
+  inspectPill,
   installObjectCardCopyLinks,
   objectCardInteractionProjection,
   officialSourceLink,
@@ -206,4 +216,162 @@ test("core installs the shared copy behavior and publishes the external-action r
   const core = read("site/app/core.mjs");
   assert.match(core, /installObjectCardCopyLinks\(document/);
   assert.match(core, /globalThis\.externalActionLink\s*=/);
+});
+
+/* ---------- three-role signifiers ---------- */
+
+/** The text of every call to `name(` in a source, balanced to its closing paren. */
+function callsTo(source, name) {
+  const calls = [];
+  const needle = new RegExp(`(?<![\\w.])${name}\\(`, "g");
+  for (const match of source.matchAll(needle)) {
+    let depth = 0;
+    let end = match.index + match[0].length - 1;
+    for (; end < source.length; end += 1) {
+      if (source[end] === "(") depth += 1;
+      else if (source[end] === ")" && --depth === 0) break;
+    }
+    calls.push(source.slice(match.index, end + 1));
+  }
+  return calls;
+}
+
+test("each role renders with its own control, glyph and data attribute", () => {
+  const inspect = inspectPill({ label: "Quote p. 5", controls: "quote-5" });
+  assert.match(inspect, /^<button type="button" class="ui-inspect-pill" data-affordance-role="inspect" aria-expanded="false" aria-controls="quote-5">Quote p\. 5<span class="ui-inspect-caret" aria-hidden="true">▾<\/span><\/button>$/);
+  assert.doesNotMatch(inspect, /href=|target=/, "inspect answers in place and never navigates");
+
+  const navigate = constellationLink({ href: "/agencies/example/", label: "Example", entityKind: "agency" });
+  assert.match(navigate, /data-affordance-role="navigate"/);
+  assert.match(navigate, /<span class="ui-entity-chip" data-entity-kind="agency">Agency<\/span><span class="ui-link-label">Example<\/span><span class="ui-navigate-scent" aria-hidden="true">→<\/span>/);
+  assert.doesNotMatch(navigate, /◆|target=/);
+
+  const handoff = handoffChip({ href: "https://www.example.gov/rfp/1", label: "Open on PASSPort" });
+  assert.match(handoff, /data-affordance-role="handoff"/);
+  assert.match(handoff, /<span class="ui-handoff-domain">example\.gov<\/span><span aria-hidden="true">↗<\/span>/);
+  assert.match(handoff, /target="_blank" rel="noopener noreferrer"/);
+  assert.equal(handoffChip({ href: "/notices/1", label: "Same site" }), "", "an owned destination is never dressed as a handoff");
+  assert.equal(inspectPill({ label: " " }), "");
+});
+
+test("the role attribute always agrees with affordanceActionRole for the destination", () => {
+  const external = "https://example.gov/apply";
+  const internal = "/notices/20260815001";
+  assert.equal(affordanceActionRole({ href: external }), "handoff");
+  assert.equal(affordanceActionRole({ href: internal }), "navigate");
+  assert.match(externalActionLink({ href: external, label: "Apply" }), /data-affordance-role="handoff"[^>]*>Apply<span aria-hidden="true">↗/);
+  assert.match(externalActionLink({ href: internal, label: "Open notice" }), /data-affordance-role="navigate"/);
+  assert.match(officialSourceLink({ href: external, label: "Record", signify: true }), /data-affordance-role="handoff"[^>]*>Record<span aria-hidden="true">↗/);
+  assert.doesNotMatch(officialSourceLink({ href: external, label: "Record" }), /data-affordance-role/, "a surface that has not opted in stays byte-stable");
+  assert.doesNotMatch(constellationLink({ href: internal, label: "Notice" }).replace(/<span aria-hidden="true">◆<\/span>/, ""), /data-affordance-role/);
+});
+
+test("an entity chip only names a kind the table declares", () => {
+  assert.equal(entityKindChip("contract"), '<span class="ui-entity-chip" data-entity-kind="contract">Registered Contract</span>');
+  assert.match(entityKindChip("open_rfp"), />Open RFP</);
+  for (const bad of ["constructor", "__proto__", "toString", "gift_card", "", null, undefined]) {
+    assert.equal(entityKindChip(bad), "", `${String(bad)} is not a declared kind`);
+  }
+  for (const kind of ["agency", "vendor", "open_rfp", "contract"]) assert.ok(AFFORDANCE_ENTITY_KINDS[kind]);
+});
+
+test("brand.css gives each role a visibly distinct treatment", () => {
+  const brand = read("site/brand.css");
+  const rule = (selector) => brand.match(new RegExp(`${selector.replace(/[.\\[\\]"=-]/g, "\\$&")}[^{]*\\{([^}]*)\\}`))?.[1] || "";
+  const inspect = rule(".ui-inspect-pill.ui-inspect-pill");
+  const handoff = rule(".ui-handoff-chip.ui-handoff-chip");
+  assert.match(inspect, /border-radius:var\(--radius-pill/, "inspect is a pill");
+  assert.match(inspect, /text-decoration:none/, "inspect is never underlined");
+  assert.match(handoff, /border:2px solid/, "handoff is a bordered chip");
+  assert.match(handoff, /border-radius:7px/, "handoff is squarer than the inspect pill");
+  assert.notEqual(inspect.match(/border-radius:[^;]+/)?.[0], handoff.match(/border-radius:[^;]+/)?.[0]);
+  assert.match(brand, /\.ui-navigate-scent/);
+  assert.match(brand, /\.ui-entity-chip\{/);
+  for (const control of [".ui-inspect-pill", ".ui-handoff-chip"]) {
+    assert.match(brand, new RegExp(`${control.replace(".", "\\.")}\\.${control.slice(1)}\\{[^}]*min-height:44px`), `${control} keeps a 44px target`);
+  }
+  assert.match(brand, /\[data-affordance-role\]:focus-visible\{outline:2px solid/, "every role shows a focus outline");
+});
+
+test("Data Hub renderers pass the signify opt-in at every link they emit", () => {
+  const surfaces = {
+    "site/browse_view.mjs": ["renderEntityPivotLink", "officialSourceLink", "renderObjectCardTitle", "renderObjectCardCopy"],
+    "site/pages_edge.mjs": ["renderEntityPivotLink", "constellationLink", "officialSourceLink"],
+    "site/agency_constellation_sections/category_section.mjs": ["renderEntityPivotLink", "officialSourceDisclosure"],
+    "site/agency_obligations.mjs": ["constellationLink", "officialSourceLink"],
+  };
+  let checked = 0;
+  for (const [file, names] of Object.entries(surfaces)) {
+    const source = read(file);
+    for (const name of names) {
+      for (const call of callsTo(source, name)) {
+        checked += 1;
+        assert.match(call, /\bsignify\b/, `${file}: ${name}(...) must opt into the role grammar`);
+      }
+    }
+  }
+  assert.ok(checked >= 15, `scanned ${checked} calls`);
+});
+
+test("signified pivot links and Browse cards never carry the diamond prefix", () => {
+  const pivot = renderEntityPivotLink({
+    relation_label: "published by agency",
+    target_kind: "agency",
+    target_id: "education",
+    target_name: "Department of Education",
+    canonical_href: "/agencies/education/",
+    source: { kind: "notice", id: "1", name: "Notice" },
+  }, { signify: true });
+  assert.match(pivot, /data-affordance-role="navigate"/);
+  assert.match(pivot, /ui-entity-chip" data-entity-kind="agency">Agency</);
+  assert.doesNotMatch(pivot, /◆/);
+
+  const unnamed = renderEntityPivotLink({
+    relation_label: "related", target_kind: "mystery", target_id: "x", target_name: "Thing", canonical_href: "/x/",
+    source: { kind: "notice", id: "1", name: "Notice" },
+  }, { signify: true });
+  assert.doesNotMatch(unnamed, /ui-entity-chip|◆/, "an undeclared kind gets no chip and no diamond");
+
+  const legacy = renderEntityPivotLink({
+    relation_label: "published by agency", target_kind: "agency", target_id: "education", target_name: "Department of Education", canonical_href: "/agencies/education/",
+    source: { kind: "notice", id: "1", name: "Notice" },
+  });
+  assert.match(legacy, /◆/, "surfaces that have not opted in are unchanged");
+
+  const rows = [
+    { request_id: "a", short_title: "Open solicitation", procurement_stages: ["solicitation"], agency_name: "Department of Education" },
+    { request_id: "b", short_title: "Registered contract", procurement_stages: ["registered"] },
+    { request_id: "c", short_title: "Unstaged record" },
+  ];
+  assert.equal(browseCardEntityKind("contracts", rows[0]), "open_rfp");
+  assert.equal(browseCardEntityKind("contracts", rows[1]), "contract");
+  assert.equal(browseCardEntityKind("contracts", rows[2]), null, "no stage evidence, no kind");
+  const html = renderBrowseView(buildBrowseView("contracts", { notices: rows }));
+  assert.doesNotMatch(html, /◆/);
+  assert.match(html, /data-entity-kind="open_rfp">Open RFP</);
+  assert.match(html, /data-entity-kind="contract">Registered Contract</);
+  assert.equal((html.match(/data-affordance-role="navigate"/g) || []).length >= 3, true);
+});
+
+test("identical basis legends are stated once and never repeat on consecutive sibling rows", () => {
+  const listing = buildOpenNoticeDocumentListings({
+    notices: ["1", "2", "3", "4", "5"].map((request_id) => ({ request_id, pin: `NOPE${request_id}`, short_title: "T", start_date: "2026-09-01T00:00:00.000", due_date: "2026-11-20T14:00:00.000" })),
+    rfxRows: [{ rfp_id: "1", bpm_id: "10", epin: "REALPIN", procurement_name: "T", release_date: "9/1/2026", due_date: "11/20/2026 2:00:00 PM" }],
+    asOf: "2026-11-16",
+  });
+  const rows = listing.notices.map((entry) => ({ id: entry.request_id, ...entry.coverage.documents_listed.data }));
+  assert.ok(rows.length >= 5 && rows.every((row) => row.basis_legend), "the raw rows each carry the legend");
+  assert.ok(rows.some((row, index) => index && row.basis_legend === rows[index - 1].basis_legend), "the raw rows do repeat it");
+
+  const hoisted = hoistBasisLegends(rows);
+  for (const [index, row] of hoisted.rows.entries()) {
+    assert.equal("basis_legend" in row, false, `row ${row.id} keeps no repeated legend`);
+    assert.equal(row.basis_group_id, rows[index].basis_group_id, "the row keeps its group id");
+  }
+  const legends = hoisted.groups.map((group) => group.basis_legend);
+  assert.equal(new Set(legends).size, legends.length, "each legend appears once in the section header");
+  assert.equal(hoisted.groups.reduce((sum, group) => sum + group.row_ids.length, 0), rows.length);
+
+  const untouched = hoistBasisLegends([{ id: "x" }, { id: "y", basis_legend: "Only a legend" }]);
+  assert.equal(untouched.groups.length, 0, "absence of a group id is not a shared basis");
 });

@@ -108,6 +108,23 @@
 .ui-external-action.ui-external-action.ui-external-action{display:inline-flex;align-items:center;justify-content:center;gap:.38em;min-height:44px;padding:10px 13px;border:1px solid var(--ui-external-action-bg);border-radius:7px;background:var(--ui-external-action-bg);color:var(--ui-external-action-fg);font:700 13px/1.2 var(--font-interface,ui-sans-serif,system-ui,sans-serif);text-decoration:none;cursor:pointer}
 .ui-external-action.ui-external-action.ui-external-action:hover{background:#102563;border-color:#102563;color:var(--ui-external-action-fg)}
 .ui-external-action.ui-external-action.ui-external-action:focus-visible{outline:2px solid var(--color-focus,var(--color-action,#1b3a8f));outline-offset:3px}
+/* Three-role affordance signifiers: inspect (in place, ▾), navigate (within CityScroll, →), handoff (official portal, ↗). */
+.ui-constellation-link.ui-constellation-link.ui-constellation-link[data-affordance-role="navigate"]{text-decoration-line:none}
+.ui-constellation-link[data-affordance-role="navigate"] .ui-link-label{text-decoration-line:underline;text-decoration-style:solid;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.ui-constellation-link[data-affordance-role="navigate"]:hover .ui-link-label{text-decoration-thickness:2.5px}
+.ui-entity-chip{display:inline-flex;align-items:center;flex:none;padding:1px 7px;border:1px solid var(--color-border-strong,#7a828f);border-radius:var(--radius-pill,999px);background:var(--color-surface-muted,#f3f4f7);color:var(--color-text-soft,#3e4652);font:700 11px/1.4 var(--font-interface,ui-sans-serif,system-ui,sans-serif);letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+[data-affordance-role="navigate"] .ui-entity-chip{text-decoration:none}
+.ui-navigate-scent{display:inline-block;flex:none;transition:transform .12s ease}
+[data-affordance-role="navigate"]:hover .ui-navigate-scent,[data-affordance-role="navigate"]:focus-visible .ui-navigate-scent{transform:translateX(2px)}
+.ui-inspect-pill.ui-inspect-pill{display:inline-flex;align-items:center;justify-content:center;gap:.4em;min-height:44px;max-width:100%;padding:6px 12px;border:1px solid var(--color-border-strong,#7a828f);border-radius:var(--radius-pill,999px);background:var(--color-surface-muted,#f3f4f7);color:var(--color-text,#12181f);font:650 13px/1.25 var(--font-interface,ui-sans-serif,system-ui,sans-serif);text-align:start;text-decoration:none;cursor:pointer}
+.ui-inspect-pill:hover{background:var(--color-surface,#fff);box-shadow:0 0 0 2px color-mix(in srgb,var(--color-action,#1b3a8f),transparent 82%)}
+.ui-inspect-pill .ui-inspect-caret{display:inline-block;flex:none;transition:transform .12s ease}
+.ui-inspect-pill[aria-expanded="true"] .ui-inspect-caret{transform:rotate(180deg)}
+.ui-handoff-chip.ui-handoff-chip{display:inline-flex;align-items:center;flex-wrap:wrap;gap:.2em .5em;min-height:44px;max-width:100%;padding:6px 12px;border:2px solid var(--color-text-soft,#3e4652);border-radius:7px;background:var(--color-surface,#fff);color:var(--color-text,#12181f);font:650 13px/1.25 var(--font-interface,ui-sans-serif,system-ui,sans-serif);text-decoration:none}
+.ui-handoff-chip:hover{border-color:var(--color-action,#1b3a8f);background:color-mix(in srgb,var(--color-action,#1b3a8f),transparent 94%)}
+.ui-handoff-chip .ui-handoff-domain{color:var(--color-text-muted,#606776);font-weight:500;font-size:12px;overflow-wrap:anywhere}
+.ui-inspect-pill:focus-visible,.ui-handoff-chip:focus-visible,[data-affordance-role]:focus-visible{outline:2px solid var(--color-focus,var(--color-action,#1b3a8f));outline-offset:3px}
+.basis-legend-once{margin:0 0 8px;color:var(--color-text-soft,#3e4652);font:13px/1.45 var(--font-interface,ui-sans-serif,system-ui,sans-serif);overflow-wrap:anywhere}
 .ui-object-card-primary,.ui-object-card-relations,.ui-object-card-handoffs,.ui-object-card-action-list{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .ui-object-card-copy{min-height:44px;padding:7px 11px;border:1px solid var(--color-border-strong,#7a828f);border-radius:7px;background:var(--color-surface,#fff);color:var(--color-text,#12181f);font:700 13px/1.2 var(--font-interface,ui-sans-serif,system-ui,sans-serif);cursor:pointer}
 .ui-object-card-copy:focus-visible{outline:2px solid var(--color-focus,var(--color-action,#1b3a8f));outline-offset:3px}

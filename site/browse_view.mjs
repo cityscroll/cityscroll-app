@@ -781,6 +781,23 @@ export function rowMatchesProcurementMode(row, mode) {
   return true;
 }
 
+/**
+ * The record kind a browse card can truthfully name, or null. A contracts row
+ * is an Open RFP only when its own stages (or notice type) say solicitation,
+ * and a Registered Contract only when they say it has been registered or
+ * awarded; a row that says neither is left without a kind rather than guessed.
+ */
+export function browseCardEntityKind(facet, row) {
+  if (facet === "meetings") return "meeting";
+  if (facet !== "contracts") return null;
+  const stages = procurementStages(row);
+  const type = String(row?.type_of_notice_description || "").toLocaleLowerCase();
+  const registered = stages.some((stage) => ["award", "pending", "registered", "payment", "contract"].includes(stage));
+  if (registered) return "contract";
+  if (stages.includes("solicitation") || (!stages.length && type.includes("solicitation"))) return "open_rfp";
+  return null;
+}
+
 function procurementStages(row) {
   const values = Array.isArray(row?.procurement_stages)
     ? row.procurement_stages : row?.primary_stage ? [row.primary_stage] : [];
@@ -1398,7 +1415,7 @@ function peopleOrganizationInstitutionMarkup(row, title) {
       target_name: row.institution_label,
       canonical_href: institutionHref,
       source: { kind: "people-organization", id: row.id || null, name: title, canonical_href: row.href || null },
-    }, { className: "browse-people-institution-link", escape: esc })
+    }, { className: "browse-people-institution-link", escape: esc, signify: true })
     : `<span class="browse-people-institution-label">${esc(row.institution_label)}</span>`;
   return `<span class="browse-people-institution" data-people-institution="${esc(row.institution || "")}">${institution}${row.institution_context ? ` · ${esc(row.institution_context)}` : ""}</span>`;
 }
@@ -1497,6 +1514,8 @@ export function renderBrowseView(view) {
         : objectCardInteractionProjection({ target: href ? { href, label: title } : null });
     const titleMarkup = interaction.target
       ? renderObjectCardTitle(interaction, {
+        signify: true,
+        entityKind: browseCardEntityKind(view.facet, row),
         className: ["rules", "meetings"].includes(view.facet)
           ? "ui-object-card-title"
           : "browse-record-link ui-object-card-title",
@@ -1508,7 +1527,7 @@ export function renderBrowseView(view) {
         escape: esc,
       })
       : `<span lang="en" dir="ltr">${esc(headingLabel)}</span>`;
-    const copyMarkup = renderObjectCardCopy(interaction, { label: "Copy link", escape: esc });
+    const copyMarkup = renderObjectCardCopy(interaction, { label: "Copy link", signify: true, escape: esc });
     const reportMarkup = view.facet === "contracts" && (row.procurement_id || row.canonical_href)
       ? renderReportIssueAffordance(buildContractReportTarget(row), { escape: esc })
       : "";
@@ -1517,7 +1536,7 @@ export function renderBrowseView(view) {
       ? staticFact({ label: meetingOriginLabel(row.meeting_origin), className: "browse-source-fact", escape: esc })
       : "";
     const meetingSourceDetails = sourceHandoff
-      ? `<div class="ui-object-card-handoffs">${officialSourceLink({ href: sourceHandoff.href, label: sourceHandoff.label, escape: esc })}</div>`
+      ? `<div class="ui-object-card-handoffs">${officialSourceLink({ href: sourceHandoff.href, label: sourceHandoff.label, signify: true, escape: esc })}</div>`
       : "";
     const calendarReceipt = row.meeting_origin === "official_community_board_calendar"
       ? row.observed_receipt || row.source_provenance?.observed_receipt || null
@@ -1545,7 +1564,7 @@ export function renderBrowseView(view) {
           name: title,
           canonical_href: href || null,
         },
-      }, { className: "browse-agency-link", escape: esc })
+      }, { className: "browse-agency-link", escape: esc, signify: true })
       : "";
     const boardEdge = view.facet === "meetings" ? communityBoardMeetingEdgeFromRow(row) : null;
     const boardId = view.facet === "meetings"
@@ -1568,7 +1587,7 @@ export function renderBrowseView(view) {
         target_name: boardName,
         canonical_href: boardHref,
         source: { kind: "meeting", id: row.meeting_id || rowId(view.facet, row), name: title, canonical_href: href || null },
-      }, { className: "browse-community-board-link", escape: esc })
+      }, { className: "browse-community-board-link", escape: esc, signify: true })
       : boardId
         ? `<span class="browse-community-board-reference" data-community-board-state="${esc(boardEdge?.status || "unknown")}">Hosted by ${esc(boardName || "community board")}</span>`
         : "";

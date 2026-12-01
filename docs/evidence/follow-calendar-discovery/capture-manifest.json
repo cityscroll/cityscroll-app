@@ -8,14 +8,14 @@
       "viewport": "1440x1000",
       "data_vintage": "site build",
       "assertion": "Browse keeps one Subscribe to calendar control and adds Get email updates plus feed-reader disclosure for the exact agency scope",
-      "sha256": "45faea41011eabe430aa32ee57d52777e0569ab5724cbdf3825b8e3e6892d5d4"
+      "sha256": "49033470fd7135858474681234a326fb83b31efa0b10c3d983128012af3d0b9a"
     },
     {
       "route": "/browse/meetings/?agency=City%20Planning",
       "viewport": "390x844",
       "data_vintage": "site build",
       "assertion": "Phone Browse keeps the same Subscribe to calendar control with Get email updates and no duplicate calendar subscription",
-      "sha256": "45faea41011eabe430aa32ee57d52777e0569ab5724cbdf3825b8e3e6892d5d4"
+      "sha256": "49033470fd7135858474681234a326fb83b31efa0b10c3d983128012af3d0b9a"
     },
     {
       "route": "/now/",

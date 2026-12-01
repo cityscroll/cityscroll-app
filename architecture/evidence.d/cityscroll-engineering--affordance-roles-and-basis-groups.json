@@ -1,0 +1,25 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/affordance-roles-and-basis-groups",
+  "status": "implemented",
+  "fingerprint": "affordance-roles-and-basis-groups.v1",
+  "updated_at": "2026-12-01T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "action-scent-classifier",
+      "path": "site/affordance_grammar.mjs"
+    },
+    {
+      "id": "affordance-role-drift-gate",
+      "path": "test/affordance_grammar_drift.test.mjs"
+    },
+    {
+      "id": "document-listing-basis-groups",
+      "path": "tools/lib/open_notice_document_listing.mjs"
+    },
+    {
+      "id": "document-listing-basis-group-gate",
+      "path": "test/open_notice_document_listing.test.mjs"
+    }
+  ]
+}
