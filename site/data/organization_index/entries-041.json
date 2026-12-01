@@ -1,4 +1,13 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":41,"first_ordinal":69182,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":41,"first_ordinal":69173,"entries":[
+{"s":"HOUSE SEVENTEEN","n":[["HOUSE SEVENTEEN INC",1]],"x":{"irs":{"r":1,"i":["852377058"],"z":["10003"]}}},
+{"s":"HOUSE STAFF BENEFITS PLAN OF THE CIR","n":[["HOUSE STAFF BENEFITS PLAN OF THE CIR",1]],"x":{"irs":{"r":1,"i":["136203291"],"z":["11101"]}}},
+{"s":"HOUSE THAT LOVE BUILT","n":[["HOUSE THAT LOVE BUILT",1]],"x":{"irs":{"r":1,"i":["113308199"],"z":["10027"]}}},
+{"s":"HOUSE WITH HEART","n":[["HOUSE WITH HEART INC",1]],"x":{"irs":{"r":1,"i":["472044307"],"z":["10003"]}}},
+{"s":"HOUSE-A-SOLDIER","n":[["HOUSE-A-SOLDIER INC",1]],"x":{"irs":{"r":1,"i":["462523678"],"z":["11434"]}}},
+{"s":"HOUSEHOLD OF FAITH CHURCH","n":[["HOUSEHOLD OF FAITH CHURCH",1]],"x":{"irs":{"r":1,"i":["113511132"],"z":["11432"]}}},
+{"s":"HOUSEHOLD OF LOVE INTERNATIONAL MINISTRIES","n":[["HOUSEHOLD OF LOVE INTERNATIONAL MINISTRIES",1]],"x":{"irs":{"r":1,"i":["760738706"],"z":["10301"]}}},
+{"s":"HOUSER FOUNDATION","n":[["HOUSER FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["263047089"],"z":["11201"]}}},
+{"s":"HOUSES NEW YORK","n":[["HOUSES NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["611863131"],"z":["10001"]}}},
 {"s":"HOUSES OF MALACHI","n":[["HOUSES OF MALACHI INC",1]],"x":{"irs":{"r":1,"i":["461694303"],"z":["11236"]}}},
 {"s":"HOUSES ON THE MOON THEATER","n":[["HOUSES ON THE MOON THEATER COMPANY",1]],"x":{"irs":{"r":1,"i":["204691926"],"z":["10163"]}}},
 {"s":"HOUSING ACTION COUNCIL","n":[["HOUSING ACTION COUNCIL INC",1]],"x":{"irs":{"r":1,"i":["132846967"],"z":["10591"]}}},
@@ -1686,12 +1695,5 @@
 {"s":"IGLESIA APOSTOLICA DE JESUCRISTO","n":[["IGLESIA APOSTOLICA DE JESUCRISTO",1]],"x":{"irs":{"r":1,"i":["134195728"],"z":["10462"]}}},
 {"s":"IGLESIA APOSTOLICA EDEN EFESIOS 220","n":[["IGLESIA APOSTOLICA EDEN EFESIOS 220",1]],"x":{"irs":{"r":1,"i":["113684302"],"z":["11901"]}}},
 {"s":"IGLESIA APOSTOLICA EFESIOS 2 20 SENDERO DE PAZ","n":[["IGLESIA APOSTOLICA EFESIOS 2 20 SENDERO DE PAZ INC",1]],"x":{"irs":{"r":1,"i":["113496811"],"z":["11706"]}}},
-{"s":"IGLESIA APOSTOLICA FUENTE DEL LIBANO EFESIO 220","n":[["IGLESIA APOSTOLICA FUENTE DEL LIBANO EFESIO 220",1]],"x":{"irs":{"r":1,"i":["112946844"],"z":["11717"]}}},
-{"s":"IGLESIA APOSTOLICIA DE JESUCRISTO","n":[["IGLESIA APOSTOLICIA DE JESUCRISTO INC",1]],"x":{"irs":{"r":1,"i":["133886514"],"z":["10452"]}}},
-{"s":"IGLESIA BAUTISTA ALIANZA CRISTIANA","n":[["IGLESIA BAUTISTA ALIANZA CRISTIANA",1]],"x":{"irs":{"r":1,"i":["452744848"],"z":["11419"]}}},
-{"s":"IGLESIA BAUTISTA CANAAN","n":[["IGLESIA BAUTISTA CANAAN",1]],"x":{"irs":{"r":1,"i":["112464392"],"z":["11368"]}}},
-{"s":"IGLESIA BAUTISTA CRISTIANA DE SOUNDVIEW","n":[["IGLESIA BAUTISTA CRISTIANA DE SOUNDVIEW",1]],"x":{"irs":{"r":1,"i":["133058897"],"z":["10460"]}}},
-{"s":"IGLESIA BAUTISTA CRISTO REY","n":[["IGLESIA BAUTISTA CRISTO REY",1]],"x":{"irs":{"r":1,"i":["931533543"],"z":["10918"]}}},
-{"s":"IGLESIA BAUTISTA DE EL VALLE","n":[["IGLESIA BAUTISTA DE EL VALLE",1]],"x":{"irs":{"r":1,"i":["112916138"],"z":["11717"]}}},
-{"s":"IGLESIA BAUTISTA DE LAS AMERICAS","n":[["IGLESIA BAUTISTA DE LAS AMERICAS LTD",1]],"x":{"irs":{"r":1,"i":["113380936"],"z":["11427"]}}}
+{"s":"IGLESIA APOSTOLICA FUENTE DEL LIBANO EFESIO 220","n":[["IGLESIA APOSTOLICA FUENTE DEL LIBANO EFESIO 220",1]],"x":{"irs":{"r":1,"i":["112946844"],"z":["11717"]}}}
 ]}

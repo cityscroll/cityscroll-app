@@ -1,4 +1,8 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":27,"first_ordinal":45301,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":27,"first_ordinal":45297,"entries":[
+{"s":"EAST MEADOW CHRISTIAN FELLOWSHIP","n":[["EAST MEADOW CHRISTIAN FELLOWSHIP",1]],"x":{"irs":{"r":1,"i":["112592653"],"z":["11554"]}}},
+{"s":"EAST MEADOW KIWANIS FOUNDATION","n":[["EAST MEADOW KIWANIS FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["116043790"],"z":["11554"]}}},
+{"s":"EAST MEADOW OVERSEAS VETERANS MEMORIAL ASSN","n":[["EAST MEADOW OVERSEAS VETERANS MEMORIAL ASSN INC",1]],"x":{"irs":{"r":1,"i":["116038041"],"z":["11572"]}}},
+{"s":"EAST MEADOW SOCCER CLUB","n":[["EAST MEADOW SOCCER CLUB",1]],"x":{"irs":{"r":1,"i":["510227363"],"z":["11554"]}}},
 {"s":"EAST MEADOW WRESTLING ALUMNI","n":[["EAST MEADOW WRESTLING ALUMNI INC",1]],"x":{"irs":{"r":1,"i":["882157217"],"z":["11704"]}}},
 {"s":"EAST MID-MANHATTAN DISTRICT MANAGEMENT ASSOCIATION","n":[["EAST MID-MANHATTAN DISTRICT MANAGEMENT ASSOCIATION INC",1],["EAST MID-MANHATTAN DISTRICT MANAGEMENT ASSOCIATION, INC",1]],"x":{"cbr":{"r":1,"a":435859,"l":"2026-07-10","i":["CT182720268808680"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["134171958"],"z":["10022"]}}},
 {"s":"EAST MIDWOOD JEWISH CENTER","n":[["EAST MIDWOOD JEWISH CENTER INC",1]],"x":{"irs":{"r":1,"i":["111672758"],"z":["11230"]}}},
@@ -1661,8 +1665,5 @@
 {"s":"ELEPHANT RUN DISTRICT","n":[["ELEPHANT RUN DISTRICT INC",1]],"x":{"irs":{"r":1,"i":["455192869"],"z":["10026"]}}},
 {"s":"ELEPHANT SHOES","n":[["ELEPHANT SHOES INC",1]],"x":{"irs":{"r":1,"i":["812639171"],"z":["11215"]}}},
 {"s":"ELEPHANT WATCH","n":[["ELEPHANT WATCH LIMITED",1]],"x":{"irs":{"r":1,"i":["161559297"],"z":["14850"]}}},
-{"s":"ELEPHANTS CUSTOM FURNITURE","n":[["Elephants Custom Furniture Inc.",1]],"x":{"sbs":{"r":1,"i":["12182"],"z":["11222"],"p":["MBE","WBE"]}}},
-{"s":"ELEVAATE BIOTECH","n":[["ELEVAATE BIOTECH INC",1]],"x":{"irs":{"r":1,"i":["994359759"],"z":["10025"]}}},
-{"s":"ELEVATE","n":[["Elevate USA Inc.",2]],"x":{"ocp":{"r":1,"a":38000,"l":"2019-03-22","i":["20190315023"]},"sbs":{"r":1,"i":["100415"],"z":["29936"],"p":["WBE"]}}},
-{"s":"ELEVATE 2 EMPOWER","n":[["ELEVATE 2 EMPOWER INC",1]],"x":{"irs":{"r":1,"i":["424248870"],"z":["10550"]}}}
+{"s":"ELEPHANTS CUSTOM FURNITURE","n":[["Elephants Custom Furniture Inc.",1]],"x":{"sbs":{"r":1,"i":["12182"],"z":["11222"],"p":["MBE","WBE"]}}}
 ]}

@@ -1,4 +1,11 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":58,"first_ordinal":98104,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":58,"first_ordinal":98097,"entries":[
+{"s":"MOUNT ZION CHRISTIAN CHURCH","n":[["MOUNT ZION CHRISTIAN CHURCH",1]],"x":{"irs":{"r":1,"i":["422830301"],"z":["11720"]}}},
+{"s":"MOUNT ZION CHURCH OF CHRIST","n":[["MOUNT ZION CHURCH OF CHRIST",1]],"x":{"irs":{"r":1,"i":["841646351"],"z":["11221"]}}},
+{"s":"MOUNT ZION CHURCH OF GOD","n":[["MOUNT ZION CHURCH OF GOD",1]],"x":{"irs":{"r":1,"i":["473644631"],"z":["11426"]}}},
+{"s":"MOUNT ZION GOSPEL TABERNACLE INTERNATIONAL","n":[["MOUNT ZION GOSPEL TABERNACLE INTERNATIONAL INC",1]],"x":{"irs":{"r":1,"i":["853797954"],"z":["11701"]}}},
+{"s":"MOUNT ZION HOLINESS CHURCH","n":[["MOUNT ZION HOLINESS CHURCH INC",1]],"x":{"irs":{"r":1,"i":["237336669"],"z":["14212"]}}},
+{"s":"MOUNT ZION HOUSE OF PRAYER","n":[["MOUNT ZION HOUSE OF PRAYER",1]],"x":{"irs":{"r":1,"i":["133108778"],"z":["10801"]}}},
+{"s":"MOUNT ZION HOUSE OF PRAYER MINISTRY NATIONS WIDE OUTREACH FOR THE LO","n":[["MOUNT ZION HOUSE OF PRAYER MINISTRY NATIONS WIDE OUTREACH FOR THE LO",1]],"x":{"irs":{"r":1,"i":["301224997"],"z":["11207"]}}},
 {"s":"MOUNT ZION MIRACLE LIFE FELLOWSHIP SPIRITUAL CHURCH","n":[["MOUNT ZION MIRACLE LIFE FELLOWSHIP SPIRITUAL CHURCH",1]],"x":{"irs":{"r":1,"i":["680621520"],"z":["10472"]}}},
 {"s":"MOUNT ZION OF BETH-EL HOLINESS CHURCH","n":[["MOUNT ZION OF BETH-EL HOLINESS CHURCH INC",1]],"x":{"irs":{"r":1,"i":["112461817"],"z":["11550"]}}},
 {"s":"MOUNT ZION SANCTUARY ASSEMBLY CHURCH OF GOD 7TH DAY","n":[["MOUNT ZION SANCTUARY ASSEMBLY CHURCH OF GOD 7TH DAY INC",1]],"x":{"irs":{"r":1,"i":["831339750"],"z":["10923"]}}},
@@ -1736,12 +1743,5 @@
 {"s":"NASH FAMILY FOUNDATION","n":[["NASH FAMILY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["136168559"],"z":["10020"]}}},
 {"s":"NASH HEALTHCARE CONSULTING LIMITED LIABILITY","n":[["Nash Healthcare Consulting Limited Liability Company",1]],"x":{"sbs":{"r":1,"i":["363649"],"z":["79912"],"p":["WBE"]}}},
 {"s":"NASH JEW NEW AMERICANS SELF HELP JEWISH EDUCATION WORLD","n":[["NASH JEW NEW AMERICANS SELF HELP JEWISH EDUCATION WORLD INC",1]],"x":{"irs":{"r":1,"i":["270654876"],"z":["11235"]}}},
-{"s":"NASH KESTENBAUM BIKUR CHOLIM","n":[["NASH KESTENBAUM BIKUR CHOLIM INC",1]],"x":{"irs":{"r":1,"i":["112740035"],"z":["11210"]}}},
-{"s":"NASH WESTON ONORATO MEMORIAL FOUNDATION","n":[["NASH WESTON ONORATO MEMORIAL FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["331617176"],"z":["12020"]}}},
-{"s":"NASHON CLARK LCSW","d":[["Nashon Clark LCSW",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["390958"],"z":["11735"],"p":["MBE","WBE"]}}},
-{"s":"NASHRIN MATIN","n":[["Nashrin Matin",1]],"x":{"ocp":{"r":1,"a":1025786,"l":"2023-08-08","i":["20230802108"]}}},
-{"s":"NASHVILLE MEDICAL AND EMS PRODUCTS INC DBA NASHVILLE EMS SUPPLY","n":[["Nashville Medical  and  EMS Products Inc DBA Nashville EMS Supply",2]],"x":{"ocp":{"r":2,"a":1283335,"l":"2016-12-15","i":["20161208019","20150519008"]}}},
-{"s":"NASHVILLE MEDICAL AND EMS SUPPLY INC DBA NASHVILLE EMS SUPPLY","n":[["Nashville Medical  and  EMS Supply Inc DBA Nashville EMS Supply",1]],"x":{"ocp":{"r":1,"a":72742.5,"l":"2015-07-08","i":["20150630011"]}}},
-{"s":"NASI PROJECT","n":[["NASI PROJECT INC",1]],"x":{"irs":{"r":1,"i":["454505310"],"z":["11415"]}}},
-{"s":"NASIG","n":[["NASIG",1]],"x":{"irs":{"r":1,"i":["141706965"],"z":["14224"]}}}
+{"s":"NASH KESTENBAUM BIKUR CHOLIM","n":[["NASH KESTENBAUM BIKUR CHOLIM INC",1]],"x":{"irs":{"r":1,"i":["112740035"],"z":["11210"]}}}
 ]}

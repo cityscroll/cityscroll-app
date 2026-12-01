@@ -1,4 +1,5 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":23,"first_ordinal":38526,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":23,"first_ordinal":38525,"entries":[
+{"s":"CREATE THE REMARKABLE","n":[["CREATE THE REMARKABLE INC",2],["Create The Remarkable, Inc.",1]],"x":{"ocp":{"r":1,"a":49000,"l":"2021-02-05","i":["20210129111"]},"ppt":{"r":1,"a":49000,"l":"2020-11-24","i":["CT1-125-20218800097"]},"sbs":{"r":1,"i":["11678"],"z":["11211"],"p":["MBE"]}}},
 {"s":"CREATE TO CONNECT","n":[["Create to Connect LLC",6],["Create to Connect, LLC",1]],"x":{"cbr":{"r":4,"a":100000,"l":"2026-11-09","i":["CT104020273045877","CT104020263090401","CT104020263044342","CT104020263033204"],"m":["Women (Non-Minority)"]},"cbv":{"r":2,"l":"2026-11-09","i":["CT104020273045877","CT104020263090401"],"m":["Women (Non-Minority)"]},"sbs":{"r":1,"i":["389982"],"z":["11105"],"p":["WBE"]}}},
 {"s":"CREATE TODAY","n":[["CREATE TODAY LLC",4],["Create Today LLC",3]],"x":{"ocp":{"r":2,"a":500000,"l":"2026-09-09","i":["20260901024","20230629148"]},"cbr":{"r":1,"a":350000,"l":"2026-09-01","i":["CT112620278802644"],"m":["Hispanic American"]},"ppt":{"r":1,"a":650000,"l":"2023-06-29","i":["CT1-126-20248800866"]},"cbv":{"r":1,"l":"2026-09-01","i":["CT112620278802644"],"m":["Hispanic American"]},"dbe":{"r":1,"i":["CREATE TODAY LLC"]},"sbs":{"r":1,"i":["101476"],"z":["10605"],"p":["MBE","WBE"]}}},
 {"s":"CREATE WEALTH ENTERPRISE","n":[["CREATE WEALTH ENTERPRISE LLC",6]],"x":{"cbr":{"r":4,"a":100000,"l":"2026-11-03","i":["CT104020273040387","CT104020263116552","CT104020263029644","CT104020253101394"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-11-03","i":["CT104020273040387","CT104020263116552"],"m":["Non-M/WBE"]}}},
@@ -1680,8 +1681,5 @@
 {"s":"DALTON GANG SPORTSMAN CLUB","n":[["DALTON GANG SPORTSMAN CLUB INC",1]],"x":{"irs":{"r":1,"i":["161219679"],"z":["14846"]}}},
 {"s":"DALTON GREINER HARMAN MAHER","n":[["Dalton Greiner Harman Maher Co LLC",1],["Dalton Greiner Harman Maher Co, LLC",1]],"x":{"ocp":{"r":2,"a":8004000,"l":"2018-10-10","i":["20181002021","20151130005"]}}},
 {"s":"DALTON GREINER HARMAN MAHER AND","n":[["Dalton Greiner Harman Maher  and  CO., LLC",1],["Dalton Greiner Harman Maher  and  Co LLC",1]],"x":{"ocp":{"r":2,"a":6565000,"l":"2008-06-09","i":["20080530001","20061025020"]}}},
-{"s":"DALTON GREINER HARTMAN MAHER","n":[["DALTON  GREINER  HARTMAN  MAHER & CO. LLC",1]],"x":{"dbe":{"r":1,"i":["DALTON  GREINER  HARTMAN  MAHER & CO. LLC"]}}},
-{"s":"DALTON GREINER HARTMAN MAHER AND","n":[["DALTON, GREINER, HARTMAN, MAHER  and  CO, LLC",1],["DALTON, GREINER, HARTMAN, MAHER and CO. LLC",1],["Dalton, Greiner, Hartman, Maher  and  Co. LLC",1]],"x":{"ocp":{"r":3,"a":10498000,"l":"2019-11-29","i":["20191121013","20130204013","20100520015"]}}},
-{"s":"DALTON MANAGEMENT","n":[["DALTON MANAGEMENT",1]],"x":{"dbe":{"r":1,"i":["DALTON MANAGEMENT"]}}},
-{"s":"DALTON SCHOOLS","n":[["DALTON SCHOOLS INC",1]],"x":{"irs":{"r":1,"i":["132751872"],"z":["10128"]}}}
+{"s":"DALTON GREINER HARTMAN MAHER","n":[["DALTON  GREINER  HARTMAN  MAHER & CO. LLC",1]],"x":{"dbe":{"r":1,"i":["DALTON  GREINER  HARTMAN  MAHER & CO. LLC"]}}}
 ]}

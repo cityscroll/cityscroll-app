@@ -1,4 +1,15 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":90,"first_ordinal":151690,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":90,"first_ordinal":151679,"entries":[
+{"s":"VALLEY FALLS FREE LIBRARY","n":[["VALLEY FALLS FREE LIBRARY",1]],"x":{"irs":{"r":1,"i":["146027610"],"z":["12185"]}}},
+{"s":"VALLEY FARMS","n":[["VALLEY FARMS CORPORATION",1]],"x":{"irs":{"r":1,"i":["112925405"],"z":["12589"]}}},
+{"s":"VALLEY FOLK MUSIC SOCIETY","n":[["VALLEY FOLK MUSIC SOCIETY INC",1]],"x":{"irs":{"r":1,"i":["884423037"],"z":["14870"]}}},
+{"s":"VALLEY FOODS","n":[["VALLEY FOODS INC",1]],"x":{"ocp":{"r":1,"a":5310,"l":"2008-11-25","i":["20081118009"]}}},
+{"s":"VALLEY FOR VALE","n":[["VALLEY FOR VALE INC",1]],"x":{"irs":{"r":1,"i":["923178500"],"z":["12538"]}}},
+{"s":"VALLEY HEALTH DEVELOPMENT","n":[["VALLEY HEALTH DEVELOPMENT CORPORATION",1]],"x":{"irs":{"r":1,"i":["222607657"],"z":["13350"]}}},
+{"s":"VALLEY HEALTH SERVICES","n":[["VALLEY HEALTH SERVICES INC",1]],"x":{"irs":{"r":1,"i":["222511614"],"z":["13350"]}}},
+{"s":"VALLEY HISTORICAL SOCIETY","n":[["VALLEY HISTORICAL SOCIETY",1]],"x":{"irs":{"r":1,"i":["161471726"],"z":["14782"]}}},
+{"s":"VALLEY JUNIOR ATHLETIC ASSOCIATION","n":[["VALLEY JUNIOR ATHLETIC ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["237009864"],"z":["13205"]}}},
+{"s":"VALLEY KIDS CARE FOUNDATION","n":[["VALLEY KIDS CARE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["472116462"],"z":["13456"]}}},
+{"s":"VALLEY LODGE 153 F M","n":[["VALLEY LODGE 153 F&M",1]],"x":{"irs":{"r":1,"i":["884172952"],"z":["14825"]}}},
 {"s":"VALLEY LODGE SHELTER HOUSING DEVELOPMENT FUND","n":[["VALLEY LODGE SHELTER HOUSING DEVELOPMENT FUND COMPANY INC",1]],"x":{"irs":{"r":1,"i":["830739223"],"z":["10024"]}}},
 {"s":"VALLEY MANAGEMENT ASSOC","n":[["Valley Management Assoc., Inc.",1]],"x":{"dol":{"r":1,"i":["25-65ZPS-CR"],"z":["13120"]}}},
 {"s":"VALLEY MANOR OF GREATER ROCHESTER","n":[["VALLEY MANOR OF GREATER ROCHESTER INC",1]],"x":{"irs":{"r":1,"i":["160958326"],"z":["14610"]}}},
@@ -1598,13 +1609,5 @@
 {"s":"VITAL SIGNS","n":[["Vital Signs, Inc.",1]],"d":[["Vital Signs",1]],"x":{"ocp":{"r":1,"a":45600,"l":"2004-04-12","i":["20040405015"]},"dol":{"r":1,"v":["dba"],"i":["25-65ZVN-CR"],"z":["14580"]}}},
 {"s":"VITAL STRATEGIES","n":[["VITAL STRATEGIES INC",1]],"x":{"irs":{"r":1,"i":["223419667"],"z":["10005"]}}},
 {"s":"VITAL STRATEGIES ACTION FUND","n":[["VITAL STRATEGIES ACTION FUND INC",1]],"x":{"irs":{"r":1,"i":["844533641"],"z":["10005"]}}},
-{"s":"VITAL-LIFE","n":[["VITAL-LIFE INC",1]],"x":{"irs":{"r":1,"i":["800919013"],"z":["11361"]}}},
-{"s":"VITALCHEK NETWORK","n":[["VITALCHEK NETWORK, INC.",1]],"x":{"ocp":{"r":1,"a":990000,"l":"2009-05-27","i":["20090520017"]}}},
-{"s":"VITALE READY-MIX CONCRETE","n":[["VITALE READY-MIX CONCRETE, INC.",1]],"x":{"dol":{"r":1,"i":["25-64KYF-CR"],"z":["13021"]}}},
-{"s":"VITALIZINGIMPACT","n":[["VITALIZINGIMPACT INC",1]],"x":{"irs":{"r":1,"i":["392946604"],"z":["11433"]}}},
-{"s":"VITAMIN D WORKSHOP UNIVERSITY OF CALIFORNIA RIVERSIDE","n":[["VITAMIN D WORKSHOP UNIVERSITY OF CALIFORNIA RIVERSIDE",1]],"x":{"irs":{"r":1,"i":["953173850"],"z":["12144"]}}},
-{"s":"VITAMIN VACATION FUND","n":[["VITAMIN VACATION FUND INC",1]],"x":{"irs":{"r":1,"i":["260585677"],"z":["11559"]}}},
-{"s":"VITATECH ELECTROMAGNETICS","n":[["VITATECH ELECTROMAGNETICS LLC",1]],"x":{"dol":{"r":1,"i":["25-67DP4-CR"],"z":["22406"]}}},
-{"s":"VITECH SYSTEMS GROUP","n":[["VITECH SYSTEMS GROUP INC",1],["Vitech Systems Group, Inc",1]],"x":{"ocp":{"r":1,"a":37546688,"l":"2018-01-22","i":["20180112033"]},"dbe":{"r":1,"i":["VITECH SYSTEMS GROUP INC"]}}},
-{"s":"VITELLO SEWER WATER MAIN HEATING PLMBG SERVICES","n":[["VITELLO Sewer, Water Main, Heating & Plmbg Services,Inc",1]],"x":{"sca":{"r":1,"i":["VITELLO SEWER, WATER MAIN, HEATING & PLMBG SERVICES,INC"],"z":["10464"]}}}
+{"s":"VITAL-LIFE","n":[["VITAL-LIFE INC",1]],"x":{"irs":{"r":1,"i":["800919013"],"z":["11361"]}}}
 ]}

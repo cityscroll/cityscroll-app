@@ -1,4 +1,8 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":43,"first_ordinal":72540,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":43,"first_ordinal":72536,"entries":[
+{"s":"INMAN PARK INVESTMENT GROUP","n":[["INMAN PARK INVESTMENT GROUP INC",1]],"x":{"irs":{"r":1,"i":["202515689"],"z":["10020"]}}},
+{"s":"INMARK","n":[["INMARK LLC",4]],"x":{"cbr":{"r":3,"a":57537.14,"l":"2026-07-16","i":["CT181620271400739","CT181620261400342","CT181620251400557"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-07-16","i":["CT181620271400739"],"m":["Non-M/WBE"]}}},
+{"s":"INMARSAT GOVERNMENT","n":[["INMARSAT GOVERNMENT INC",4],["Inmarsat Government, Inc.",2]],"x":{"ocp":{"r":2,"a":279060,"l":"2025-02-05","i":["20250117008","20210826106"]},"cbr":{"r":1,"a":111624,"l":"2025-01-16","i":["CT105620258804988"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":279060,"l":"2025-01-16","i":["CT1-056-20258804988","CT1-056-20228801614"]},"dbe":{"r":1,"i":["INMARSAT GOVERNMENT INC"]}}},
+{"s":"INMATE CALLING SOLUTIONS","n":[["INMATE CALLING SOLUTIONS LLC",1]],"x":{"dbe":{"r":1,"i":["INMATE CALLING SOLUTIONS LLC"]}}},
 {"s":"INMER EXPEDITIONS","n":[["INMER EXPEDITIONS",1]],"x":{"irs":{"r":1,"i":["204848207"],"z":["14052"]}}},
 {"s":"INN3R-G","n":[["INN3R-G LLC",1]],"x":{"sbs":{"r":1,"i":["397300"],"z":["10472"],"p":["MBE"]}}},
 {"s":"INNATE TRUTH","n":[["Innate truth LLC",1]],"x":{"sbs":{"r":1,"i":["366671"],"z":["10473"],"p":["MBE","WBE"]}}},
@@ -1428,11 +1432,5 @@
 {"s":"INTL BUSINESS MACHINE (IBM)","n":[["Intl. Business Machine (IBM) Corp.",1]],"x":{"ocp":{"r":1,"a":909518,"l":"2007-09-11","i":["20070904011"]}}},
 {"s":"INTL BUSINESS MACHINE CORP (IBM)","n":[["INTL BUSINESS MACHINE CORP (IBM)",1]],"x":{"ocp":{"r":1,"a":904334,"l":"2011-08-26","i":["20110822018"]}}},
 {"s":"INTL BUSINESS MACHINES","n":[["Intl Business Machines Corp.",2],["Intl Business Machines Corp",1],["Intl. Business Machines Corp.",1]],"x":{"ocp":{"r":4,"a":3070667.03,"l":"2014-06-17","i":["20140609010","20130326013","20080416012","20080310012"]}}},
-{"s":"INTL CHRISTIAN CENTER-SOUTH CAMPUS","n":[["INTL CHRISTIAN CENTER-SOUTH CAMPUS",1]],"x":{"irs":{"r":1,"i":["111813169"],"z":["10314"]}}},
-{"s":"INTL CHRISTIAN CHURCH OF UNITED BROTHERS","n":[["INTL CHRISTIAN CHURCH OF UNITED BROTHERS INC",1]],"x":{"irs":{"r":1,"i":["273742979"],"z":["11210"]}}},
-{"s":"INTL COUNCIL FOR THE ADVANCEMENT OF INDEP SCHOOL ACCREDITATION","n":[["INTL COUNCIL FOR THE ADVANCEMENT OF INDEP SCHOOL ACCREDITATION",1]],"x":{"irs":{"r":1,"i":["824673704"],"z":["12207"]}}},
-{"s":"INTL FEDERATION OF RED CROSS AND RED CRESCENT SOC AT THE U N","n":[["INTL FEDERATION OF RED CROSS AND RED CRESCENT SOC AT THE U N INC",1]],"x":{"irs":{"r":1,"i":["133682664"],"z":["10170"]}}},
-{"s":"INTL L FRANK BAUM ALL THINGS OZ HISTORICAL FOUNDATION","n":[["INTL L FRANK BAUM & ALL THINGS OZ HISTORICAL FOUNDATION",1]],"x":{"irs":{"r":1,"i":["463196967"],"z":["13037"]}}},
-{"s":"INTL NURSERY SCHOOL OF PARKWAY VILLAGE","n":[["INTL NURSERY SCHOOL OF PARKWAY VILLAGE INC",1]],"x":{"irs":{"r":1,"i":["111848879"],"z":["11358"]}}},
-{"s":"INTOCH","n":[["INTOCH INC",1]],"x":{"irs":{"r":1,"i":["471725333"],"z":["11563"]}}}
+{"s":"INTL CHRISTIAN CENTER-SOUTH CAMPUS","n":[["INTL CHRISTIAN CENTER-SOUTH CAMPUS",1]],"x":{"irs":{"r":1,"i":["111813169"],"z":["10314"]}}}
 ]}

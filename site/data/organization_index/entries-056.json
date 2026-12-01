@@ -1,4 +1,10 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":56,"first_ordinal":94646,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":56,"first_ordinal":94640,"entries":[
+{"s":"MEXICO BEYOND MARIACHI","n":[["MEXICO BEYOND MARIACHI INC",1]],"x":{"irs":{"r":1,"i":["850535709"],"z":["10036"]}}},
+{"s":"MEXICO ELEMENTARY PARENT TEACHER ORGANIZATION","n":[["MEXICO ELEMENTARY PARENT TEACHER ORGANIZATION INC",1]],"x":{"irs":{"r":1,"i":["852539266"],"z":["13114"]}}},
+{"s":"MEXICO HISTORICAL SOCIETY","n":[["MEXICO HISTORICAL SOCIETY",1]],"x":{"irs":{"r":1,"i":["222370359"],"z":["13114"]}}},
+{"s":"MEXICO LIGHTHOUSE LEAH","n":[["MEXICO LIGHTHOUSE LEAH",1]],"x":{"irs":{"r":1,"i":["994445691"],"z":["13493"]}}},
+{"s":"MEXICO LITTLE LEAGUE","n":[["MEXICO LITTLE LEAGUE",1]],"x":{"irs":{"r":1,"i":["161403941"],"z":["13114"]}}},
+{"s":"MEXICO MENNONITE BENEFIT AUCTION","n":[["MEXICO MENNONITE BENEFIT AUCTION",1]],"x":{"irs":{"r":1,"i":["364716465"],"z":["14527"]}}},
 {"s":"MEXICO PUBLIC LIBRARY","n":[["MEXICO PUBLIC LIBRARY",1]],"x":{"irs":{"r":1,"i":["611598372"],"z":["13114"]}}},
 {"s":"MEXICO TIGER SHARKS SWIM CLUB","n":[["MEXICO TIGER SHARKS SWIM CLUB INC",1]],"x":{"irs":{"r":1,"i":["205809261"],"z":["13114"]}}},
 {"s":"MEXICO TRAIL RIDERS","n":[["MEXICO TRAIL RIDERS INC",1]],"x":{"irs":{"r":1,"i":["161495906"],"z":["13114"]}}},
@@ -1713,11 +1719,5 @@
 {"s":"MISSIONARIES OF THE DIVINE PROVIDEN CE","n":[["MISSIONARIES OF THE DIVINE PROVIDEN CE INC",1]],"x":{"irs":{"r":1,"i":["423505576"],"z":["11552"]}}},
 {"s":"MISSIONARIES OF THE HEART OF JESUS","n":[["MISSIONARIES OF THE HEART OF JESUS",1]],"x":{"irs":{"r":1,"i":["200820934"],"z":["13901"]}}},
 {"s":"MISSIONARIES OF THE KINGSHIP OF CHRIST","n":[["MISSIONARIES OF THE KINGSHIP OF CHRIST",1]],"x":{"irs":{"r":1,"i":["520729007"],"z":["10023"]}}},
-{"s":"MISSIONARY BAPTIST CHURCH OF LOVE","n":[["MISSIONARY BAPTIST CHURCH OF LOVE",1]],"x":{"irs":{"r":1,"i":["136180426"],"z":["10456"]}}},
-{"s":"MISSIONARY BENEDICTINES OF THE POOR","n":[["MISSIONARY BENEDICTINES OF THE POOR INCORPORATED",1]],"x":{"irs":{"r":1,"i":["334741405"],"z":["11385"]}}},
-{"s":"MISSIONARY CHILDHOOD ASSOCIATION","n":[["MISSIONARY CHILDHOOD ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["160743306"],"z":["14624"]}}},
-{"s":"MISSIONARY CHRISTIAN CHURCH THE VISION OF GOD","n":[["MISSIONARY CHRISTIAN CHURCH THE VISION OF GOD INC",1]],"x":{"irs":{"r":1,"i":["133962922"],"z":["10460"]}}},
-{"s":"MISSIONARY CHURCH BETHESDA","n":[["MISSIONARY CHURCH BETHESDA",1]],"x":{"irs":{"r":1,"i":["873728662"],"z":["11358"]}}},
-{"s":"MISSIONARY CHURCH CHRISTIAN ASSEMBLY","n":[["MISSIONARY CHURCH CHRISTIAN ASSEMBLY",1]],"x":{"irs":{"r":1,"i":["133841024"],"z":["11003"]}}},
-{"s":"MISSIONARY CHURCH INTERNATIONAL","n":[["MISSIONARY CHURCH INTERNATIONAL INCORPORATED",1]],"x":{"irs":{"r":1,"i":["922971556"],"z":["11752"]}}}
+{"s":"MISSIONARY BAPTIST CHURCH OF LOVE","n":[["MISSIONARY BAPTIST CHURCH OF LOVE",1]],"x":{"irs":{"r":1,"i":["136180426"],"z":["10456"]}}}
 ]}

@@ -1,4 +1,5 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":21,"first_ordinal":35112,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":21,"first_ordinal":35111,"entries":[
+{"s":"CONGREGATION BELZ 5015 15 AVENUE","n":[["CONGREGATION BELZ 5015 15 AVENUE",1]],"x":{"irs":{"r":1,"i":["263652044"],"z":["11219"]}}},
 {"s":"CONGREGATION BEN BEISY","n":[["CONGREGATION BEN BEISY",1]],"x":{"irs":{"r":1,"i":["134094812"],"z":["10950"]}}},
 {"s":"CONGREGATION BEN CHESED","n":[["CONGREGATION BEN CHESED INC",1]],"x":{"irs":{"r":1,"i":["133968517"],"z":["10977"]}}},
 {"s":"CONGREGATION BEN ELUZER","n":[["CONGREGATION BEN ELUZER",1]],"x":{"irs":{"r":1,"i":["113056338"],"z":["11211"]}}},

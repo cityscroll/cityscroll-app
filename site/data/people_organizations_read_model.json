@@ -2469,9 +2469,9 @@
           "status": "matched",
           "provenance": {
             "source_system": "community_board_publisher",
-            "source_record_id": "cb6-board-members-and-staff-2026-11-24",
+            "source_record_id": "cb6-board-members-and-staff-2026-12-01",
             "source_url": "https://cbsix.org/about-us/board-members-and-staff/",
-            "observed_at": "2026-11-24T18:54:49.336Z",
+            "observed_at": "2026-12-01T17:58:51.143Z",
             "join_method": "exact_publisher_identity_date_document",
             "basis": "source-qualified, temporal board-local person relationship; it does not imply a Council official identity or voting power",
             "source_fields": [
@@ -2510,9 +2510,9 @@
         "provenance": {
           "source_identity": "community-board-person:manhattan-cb-06:jason-froimowitz",
           "source_observation_refs": [
-            "cb6-board-members-and-staff-2026-11-24"
+            "cb6-board-members-and-staff-2026-12-01"
           ],
-          "observed_at": "2026-11-24",
+          "observed_at": "2026-12-01",
           "identity_basis": "source_namespace_scope_native_key"
         }
       },
@@ -2556,9 +2556,9 @@
             "hold_reason": "This relation has no verified published destination.",
             "provenance": {
               "source_system": "community_board_publisher",
-              "source_record_id": "cb6-board-members-and-staff-2026-11-24",
+              "source_record_id": "cb6-board-members-and-staff-2026-12-01",
               "source_url": "https://cbsix.org/about-us/board-members-and-staff/",
-              "observed_at": "2026-11-24T18:54:49.336Z",
+              "observed_at": "2026-12-01T17:58:51.143Z",
               "join_method": "exact_publisher_identity_date_document",
               "basis": "source-qualified, temporal board-local person relationship; it does not imply a Council official identity or voting power",
               "source_fields": [
@@ -2672,7 +2672,7 @@
               },
               "provenance": {
                 "source_system": "community_board_publisher",
-                "source_record_id": "cb6-board-members-and-staff-2026-11-24",
+                "source_record_id": "cb6-board-members-and-staff-2026-12-01",
                 "source_fields": [
                   "board_id",
                   "committee_ref",
@@ -2685,7 +2685,7 @@
                 ],
                 "join_method": "exact_publisher_identity_date_document",
                 "source_href": "https://cbsix.org/about-us/board-members-and-staff/",
-                "observed_at": "2026-11-24T18:54:49.336Z",
+                "observed_at": "2026-12-01T17:58:51.143Z",
                 "cross_spine_confidence": "unmatched",
                 "cross_spine_explicit": false
               },
@@ -2736,9 +2736,9 @@
           "status": "matched",
           "provenance": {
             "source_system": "community_board_publisher",
-            "source_record_id": "cb6-board-members-and-staff-2026-11-24",
+            "source_record_id": "cb6-board-members-and-staff-2026-12-01",
             "source_url": "https://cbsix.org/about-us/board-members-and-staff/",
-            "observed_at": "2026-11-24T18:54:49.336Z",
+            "observed_at": "2026-12-01T17:58:51.143Z",
             "join_method": "exact_publisher_identity_date_document",
             "basis": "source-qualified, temporal board-local person relationship; it does not imply a Council official identity or voting power",
             "source_fields": [
@@ -2776,9 +2776,9 @@
         "provenance": {
           "source_identity": "community-board-person:manhattan-cb-06:jesus-perez",
           "source_observation_refs": [
-            "cb6-board-members-and-staff-2026-11-24"
+            "cb6-board-members-and-staff-2026-12-01"
           ],
-          "observed_at": "2026-11-24",
+          "observed_at": "2026-12-01",
           "identity_basis": "source_namespace_scope_native_key"
         }
       },
@@ -2822,9 +2822,9 @@
             "hold_reason": null,
             "provenance": {
               "source_system": "community_board_publisher",
-              "source_record_id": "cb6-board-members-and-staff-2026-11-24",
+              "source_record_id": "cb6-board-members-and-staff-2026-12-01",
               "source_url": "https://cbsix.org/about-us/board-members-and-staff/",
-              "observed_at": "2026-11-24T18:54:49.336Z",
+              "observed_at": "2026-12-01T17:58:51.143Z",
               "join_method": "exact_publisher_identity_date_document",
               "basis": "source-qualified, temporal board-local person relationship; it does not imply a Council official identity or voting power",
               "source_fields": [
@@ -2937,7 +2937,7 @@
               },
               "provenance": {
                 "source_system": "community_board_publisher",
-                "source_record_id": "cb6-board-members-and-staff-2026-11-24",
+                "source_record_id": "cb6-board-members-and-staff-2026-12-01",
                 "source_fields": [
                   "board_id",
                   "person_name",
@@ -2949,7 +2949,7 @@
                 ],
                 "join_method": "exact_publisher_identity_date_document",
                 "source_href": "https://cbsix.org/about-us/board-members-and-staff/",
-                "observed_at": "2026-11-24T18:54:49.336Z",
+                "observed_at": "2026-12-01T17:58:51.143Z",
                 "cross_spine_confidence": "unmatched",
                 "cross_spine_explicit": false
               },
@@ -3004,9 +3004,9 @@
           "status": "matched",
           "provenance": {
             "source_system": "community_board_publisher",
-            "source_record_id": "cb6-board-members-and-staff-2026-11-24",
+            "source_record_id": "cb6-board-members-and-staff-2026-12-01",
             "source_url": "https://cbsix.org/about-us/board-members-and-staff/",
-            "observed_at": "2026-11-24T18:54:49.336Z",
+            "observed_at": "2026-12-01T17:58:51.143Z",
             "join_method": "exact_publisher_identity_date_document",
             "basis": "source-qualified, temporal board-local person relationship; it does not imply a Council official identity or voting power",
             "source_fields": [
@@ -3045,9 +3045,9 @@
         "provenance": {
           "source_identity": "community-board-person:manhattan-cb-06:michael-cohen",
           "source_observation_refs": [
-            "cb6-board-members-and-staff-2026-11-24"
+            "cb6-board-members-and-staff-2026-12-01"
           ],
-          "observed_at": "2026-11-24",
+          "observed_at": "2026-12-01",
           "identity_basis": "source_namespace_scope_native_key"
         }
       },
@@ -3091,9 +3091,9 @@
             "hold_reason": "This relation has no verified published destination.",
             "provenance": {
               "source_system": "community_board_publisher",
-              "source_record_id": "cb6-board-members-and-staff-2026-11-24",
+              "source_record_id": "cb6-board-members-and-staff-2026-12-01",
               "source_url": "https://cbsix.org/about-us/board-members-and-staff/",
-              "observed_at": "2026-11-24T18:54:49.336Z",
+              "observed_at": "2026-12-01T17:58:51.143Z",
               "join_method": "exact_publisher_identity_date_document",
               "basis": "source-qualified, temporal board-local person relationship; it does not imply a Council official identity or voting power",
               "source_fields": [
@@ -3207,7 +3207,7 @@
               },
               "provenance": {
                 "source_system": "community_board_publisher",
-                "source_record_id": "cb6-board-members-and-staff-2026-11-24",
+                "source_record_id": "cb6-board-members-and-staff-2026-12-01",
                 "source_fields": [
                   "board_id",
                   "committee_ref",
@@ -3220,7 +3220,7 @@
                 ],
                 "join_method": "exact_publisher_identity_date_document",
                 "source_href": "https://cbsix.org/about-us/board-members-and-staff/",
-                "observed_at": "2026-11-24T18:54:49.336Z",
+                "observed_at": "2026-12-01T17:58:51.143Z",
                 "cross_spine_confidence": "unmatched",
                 "cross_spine_explicit": false
               },
@@ -3271,9 +3271,9 @@
           "status": "matched",
           "provenance": {
             "source_system": "community_board_publisher",
-            "source_record_id": "cb6-board-members-and-staff-2026-11-24",
+            "source_record_id": "cb6-board-members-and-staff-2026-12-01",
             "source_url": "https://cbsix.org/about-us/board-members-and-staff/",
-            "observed_at": "2026-11-24T18:54:49.336Z",
+            "observed_at": "2026-12-01T17:58:51.143Z",
             "join_method": "exact_publisher_identity_date_document",
             "basis": "source-qualified, temporal board-local person relationship; it does not imply a Council official identity or voting power",
             "source_fields": [
@@ -3298,9 +3298,9 @@
           "status": "matched",
           "provenance": {
             "source_system": "community_board_publisher",
-            "source_record_id": "cb6-board-members-and-staff-2026-11-24",
+            "source_record_id": "cb6-board-members-and-staff-2026-12-01",
             "source_url": "https://cbsix.org/about-us/board-members-and-staff/",
-            "observed_at": "2026-11-24T18:54:49.336Z",
+            "observed_at": "2026-12-01T17:58:51.143Z",
             "join_method": "exact_publisher_identity_date_document",
             "basis": "source-qualified, temporal board-local person relationship; it does not imply a Council official identity or voting power",
             "source_fields": [
@@ -3338,9 +3338,9 @@
         "provenance": {
           "source_identity": "community-board-person:manhattan-cb-06:sandra-mckee",
           "source_observation_refs": [
-            "cb6-board-members-and-staff-2026-11-24"
+            "cb6-board-members-and-staff-2026-12-01"
           ],
-          "observed_at": "2026-11-24",
+          "observed_at": "2026-12-01",
           "identity_basis": "source_namespace_scope_native_key"
         }
       },
@@ -3384,9 +3384,9 @@
             "hold_reason": null,
             "provenance": {
               "source_system": "community_board_publisher",
-              "source_record_id": "cb6-board-members-and-staff-2026-11-24",
+              "source_record_id": "cb6-board-members-and-staff-2026-12-01",
               "source_url": "https://cbsix.org/about-us/board-members-and-staff/",
-              "observed_at": "2026-11-24T18:54:49.336Z",
+              "observed_at": "2026-12-01T17:58:51.143Z",
               "join_method": "exact_publisher_identity_date_document",
               "basis": "source-qualified, temporal board-local person relationship; it does not imply a Council official identity or voting power",
               "source_fields": [
@@ -3411,9 +3411,9 @@
             "hold_reason": null,
             "provenance": {
               "source_system": "community_board_publisher",
-              "source_record_id": "cb6-board-members-and-staff-2026-11-24",
+              "source_record_id": "cb6-board-members-and-staff-2026-12-01",
               "source_url": "https://cbsix.org/about-us/board-members-and-staff/",
-              "observed_at": "2026-11-24T18:54:49.336Z",
+              "observed_at": "2026-12-01T17:58:51.143Z",
               "join_method": "exact_publisher_identity_date_document",
               "basis": "source-qualified, temporal board-local person relationship; it does not imply a Council official identity or voting power",
               "source_fields": [
@@ -3526,7 +3526,7 @@
               },
               "provenance": {
                 "source_system": "community_board_publisher",
-                "source_record_id": "cb6-board-members-and-staff-2026-11-24",
+                "source_record_id": "cb6-board-members-and-staff-2026-12-01",
                 "source_fields": [
                   "board_id",
                   "person_name",
@@ -3538,7 +3538,7 @@
                 ],
                 "join_method": "exact_publisher_identity_date_document",
                 "source_href": "https://cbsix.org/about-us/board-members-and-staff/",
-                "observed_at": "2026-11-24T18:54:49.336Z",
+                "observed_at": "2026-12-01T17:58:51.143Z",
                 "cross_spine_confidence": "unmatched",
                 "cross_spine_explicit": false
               },
@@ -51011,7 +51011,7 @@
         },
         "meetings": {
           "status": "matched",
-          "count": 1,
+          "count": 2,
           "method": "agency_browse_snapshot_v1"
         },
         "rules": {
@@ -51195,7 +51195,7 @@
         },
         "meetings": {
           "status": "matched",
-          "count": 4,
+          "count": 5,
           "method": "agency_browse_snapshot_v1"
         },
         "rules": {
@@ -51517,7 +51517,7 @@
         },
         "meetings": {
           "status": "matched",
-          "count": 2,
+          "count": 1,
           "method": "agency_browse_snapshot_v1"
         },
         "rules": {
@@ -51866,7 +51866,7 @@
       "href": "/agencies/finance/",
       "entity_ref": "agency:id:finance",
       "relation_state": "published",
-      "detail": "6 linked record categories",
+      "detail": "5 linked record categories",
       "institution": "agency",
       "institution_label": "",
       "institution_context": "",
@@ -51884,8 +51884,8 @@
           "method": "agency_vendor_awards_12mo_v1"
         },
         "meetings": {
-          "status": "matched",
-          "count": 1,
+          "status": "empty",
+          "count": 0,
           "method": "agency_browse_snapshot_v1"
         },
         "rules": {
@@ -52023,7 +52023,7 @@
         },
         "meetings": {
           "status": "matched",
-          "count": 9,
+          "count": 8,
           "method": "agency_browse_snapshot_v1"
         },
         "rules": {
@@ -53265,7 +53265,7 @@
         },
         "meetings": {
           "status": "matched",
-          "count": 2,
+          "count": 3,
           "method": "agency_browse_snapshot_v1"
         },
         "rules": {
@@ -53311,7 +53311,7 @@
         },
         "meetings": {
           "status": "matched",
-          "count": 12,
+          "count": 11,
           "method": "agency_browse_snapshot_v1"
         },
         "rules": {
@@ -53715,7 +53715,7 @@
       "categories": {
         "contracts": {
           "status": "matched",
-          "count": 3,
+          "count": 2,
           "method": "agency_browse_snapshot_v1"
         },
         "vendors": {
@@ -54047,7 +54047,7 @@
         },
         "meetings": {
           "status": "matched",
-          "count": 2,
+          "count": 1,
           "method": "agency_browse_snapshot_v1"
         },
         "rules": {
@@ -54139,7 +54139,7 @@
         },
         "meetings": {
           "status": "matched",
-          "count": 4,
+          "count": 5,
           "method": "agency_browse_snapshot_v1"
         },
         "rules": {
@@ -54282,7 +54282,7 @@
         },
         "rules": {
           "status": "matched",
-          "count": 1,
+          "count": 2,
           "method": "agency_canonical_v1"
         },
         "obligations": {
@@ -54323,7 +54323,7 @@
         },
         "meetings": {
           "status": "matched",
-          "count": 1,
+          "count": 2,
           "method": "agency_browse_snapshot_v1"
         },
         "rules": {

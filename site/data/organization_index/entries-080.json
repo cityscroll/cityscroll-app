@@ -1,4 +1,13 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":80,"first_ordinal":135190,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":80,"first_ordinal":135181,"entries":[
+{"s":"ST PETER S EVALENGICAL LUTHERAN CHURCH AND SCHOOL","n":[["ST. PETER'S EVALENGICAL LUTHERAN CHURCH AND SCHOOL",1]],"x":{"dbe":{"r":1,"i":["ST. PETER'S EVALENGICAL LUTHERAN CHURCH AND SCHOOL"]}}},
+{"s":"ST PETERBURG PUBLISHING","n":[["ST. PETERBURG PUBLISHING",1]],"x":{"dbe":{"r":1,"i":["ST. PETERBURG PUBLISHING"]}}},
+{"s":"ST PETERS AME ZION CHURCH","n":[["ST. PETERS AME ZION CHURCH",1]],"x":{"dbe":{"r":1,"i":["ST. PETERS AME ZION CHURCH"]}}},
+{"s":"ST PETERS AND ST PAULS MALANKARA ORTHODOX CHURCH","n":[["ST PETERS AND ST PAULS MALANKARA ORTHODOX CHURCH INC",1]],"x":{"irs":{"r":1,"i":["133496858"],"z":["10983"]}}},
+{"s":"ST PETERS AND ST PAULS MALANKARA SYRIAN ORTHODOX CHURCH","n":[["ST PETERS AND ST PAULS MALANKARA SYRIAN ORTHODOX CHURCH",1]],"x":{"irs":{"r":1,"i":["113064652"],"z":["11758"]}}},
+{"s":"ST PETERS BY THE SEA CHURCH","n":[["ST PETERS BY THE SEA CHURCH",1]],"x":{"irs":{"r":1,"i":["111677137"],"z":["11706"]}}},
+{"s":"ST PETERS CHAINS","n":[["ST PETERS CHAINS INC",1]],"x":{"irs":{"r":1,"i":["844290175"],"z":["12473"]}}},
+{"s":"ST PETERS CHAPEL","n":[["ST PETERS CHAPEL",1]],"x":{"irs":{"r":1,"i":["113026452"],"z":["11937"]}}},
+{"s":"ST PETERS CHRISTIAN CHURCH","n":[["ST PETERS CHRISTIAN CHURCH",1]],"x":{"irs":{"r":1,"i":["264582134"],"z":["14062"]}}},
 {"s":"ST PETERS CHURCH","n":[["ST PETERS CHURCH",2]],"x":{"irs":{"r":2,"i":["116024337","160939787"],"z":["11422","13664"]}}},
 {"s":"ST PETERS COMMUNITY ARTS ACADEMY","n":[["ST PETERS COMMUNITY ARTS ACADEMY INC",1]],"x":{"irs":{"r":1,"i":["824685688"],"z":["14456"]}}},
 {"s":"ST PETERS COMMUNITY OUTREACH CENTER","n":[["ST PETERS COMMUNITY OUTREACH CENTER INC",1]],"x":{"irs":{"r":1,"i":["133522127"],"z":["10566"]}}},
@@ -1584,10 +1593,5 @@
 {"s":"STRATEGIC ALARM CONCEPTS I","n":[["STRATEGIC ALARM CONCEPTS I INC.",1]],"x":{"dol":{"r":1,"i":["26-64TDF-CR"],"z":["11757"]}}},
 {"s":"STRATEGIC ALLIANCE FOR INCLUSION AND DEVELOPMENT","n":[["STRATEGIC ALLIANCE FOR INCLUSION AND DEVELOPMENT INC",1]],"x":{"irs":{"r":1,"i":["923984567"],"z":["11214"]}}},
 {"s":"STRATEGIC ALLIANCE OF ASIAN AMERICAN SAAANPO","n":[["STRATEGIC ALLIANCE OF ASIAN AMERICAN SAAANPO",1]],"x":{"irs":{"r":1,"i":["611726583"],"z":["11576"]}}},
-{"s":"STRATEGIC BLUEPRINT CONSULTING","n":[["STRATEGIC BLUEPRINT CONSULTING",1]],"x":{"ocp":{"r":1,"a":15000,"l":"2004-10-25","i":["20041018012"]}}},
-{"s":"STRATEGIC CAPITAL METROPOLITAN","n":[["STRATEGIC CAPITAL METROPOLITAN LLC",1]],"x":{"dbe":{"r":1,"i":["STRATEGIC CAPITAL METROPOLITAN LLC"]}}},
-{"s":"STRATEGIC COMMUNICATIONS","n":[["Strategic Communications LLC",4],["Strategic Communications, LLC",1]],"x":{"ocp":{"r":1,"a":471700,"l":"2026-04-30","i":["20260424013"]},"cbr":{"r":1,"a":471700,"l":"2026-04-10","i":["CT107220268805806"],"m":["Asian American"]},"ppt":{"r":1,"a":471700,"l":"2026-04-10","i":["CT1-072-20268805806"]},"cbv":{"r":1,"l":"2026-04-10","i":["CT107220268805806"],"m":["Asian American"]},"sbs":{"r":1,"i":["376146"],"z":["40243"],"p":["MBE","WBE"]}}},
-{"s":"STRATEGIC COMMUNICATIONS AND CONSULTING GROUP","n":[["Strategic Communications and Consulting Group",1]],"x":{"sbs":{"r":1,"i":["338041"],"z":["11210"],"p":["MBE"]}}},
-{"s":"STRATEGIC COMMUNICATIONS CONSULTING GROUP","n":[["STRATEGIC COMMUNICATIONS & CONSULTING GROUP",8]],"x":{"cbr":{"r":4,"a":100000,"l":"2026-04-01","i":["CT104020263146505","CT104020263124721","CT104020263120877","CT104020263119145"],"m":["Black American"]},"cbv":{"r":4,"l":"2026-04-01","i":["CT104020263146505","CT104020263124721","CT104020263120877","CT104020263119145"],"m":["Black American"]}}},
-{"s":"STRATEGIC CONNECTIONS","n":[["STRATEGIC CONNECTIONS LLC",1]],"x":{"ocp":{"r":1,"a":12864,"l":"2008-08-01","i":["20080725007"]}}}
+{"s":"STRATEGIC BLUEPRINT CONSULTING","n":[["STRATEGIC BLUEPRINT CONSULTING",1]],"x":{"ocp":{"r":1,"a":15000,"l":"2004-10-25","i":["20041018012"]}}}
 ]}

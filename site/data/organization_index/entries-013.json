@@ -1,4 +1,6 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":13,"first_ordinal":21593,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":13,"first_ordinal":21591,"entries":[
+{"s":"BROOKLYN SECTIONAL NATIONAL COUNCIL OF JEWISH WOMEN","n":[["Brooklyn Sectional National Council of Jewish Women",1]],"x":{"ocp":{"r":1,"a":1450710,"l":"2026-06-12","i":["20260608020"]}}},
+{"s":"BROOKLYN SELTZER MUSEUM","n":[["BROOKLYN SELTZER MUSEUM INC",1]],"x":{"irs":{"r":1,"i":["932597311"],"z":["11208"]}}},
 {"s":"BROOKLYN SERVICE ASSOCIATION","n":[["BROOKLYN SERVICE ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["474736310"],"z":["11215"]}}},
 {"s":"BROOKLYN SEVENTH-DAY ADVENTIST SCHOOL","n":[["BROOKLYN SEVENTH-DAY ADVENTIST SCHOOL",1]],"x":{"irs":{"r":1,"i":["113004827"],"z":["11230"]}}},
 {"s":"BROOKLYN SITE 3","n":[["Brooklyn Site 3 Corp.",1]],"x":{"ocp":{"r":1,"a":4569245,"l":"2004-09-03","i":["20040831002"]}}},
@@ -1498,7 +1500,7 @@
 {"s":"BYRON-BERGEN STEP BOOSTERS","n":[["BYRON-BERGEN STEP BOOSTERS INC",1]],"x":{"irs":{"r":1,"i":["203221332"],"z":["14416"]}}},
 {"s":"BYTE TECHNOLOGY SYSTEMS","n":[["Byte Technology Systems LLC",1]],"x":{"sbs":{"r":1,"i":["394203"],"z":["11420"],"p":["MBE"]}}},
 {"s":"BYTESPEED","n":[["ByteSpeed, LLC",1]],"x":{"dol":{"r":1,"i":["25-654V8-CR"],"z":["56560"]}}},
-{"s":"BYZTRAV CONSULTANTS","n":[["Byztrav Consultants Inc",1]],"x":{"cbr":{"r":1,"a":442375.5,"l":"2026-11-19","i":["CT107120278803576"],"m":["Non-M/WBE"]}}},
+{"s":"BYZTRAV CONSULTANTS","n":[["Byztrav Consultants Inc",2]],"x":{"cbr":{"r":1,"a":442375.5,"l":"2026-11-19","i":["CT107120278803576"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-11-19","i":["CT107120278803576"],"m":["Non-M/WBE"]}}},
 {"s":"BZ ELECTRIC","n":[["BZ Electric, Inc.",2]],"x":{"dol":{"r":1,"i":["25-65LET-CR"],"z":["11418"]},"sca":{"r":1,"i":["BZ ELECTRIC, INC."],"z":["11418"]}}},
 {"s":"BZB INVESTIGATIVE SECURITY SERVICES","n":[["BZB Investigative & Security Services LLC",1]],"x":{"dbe":{"r":1,"i":["BZB Investigative & Security Services LLC"]}}},
 {"s":"BZB INVESTIGATIVE SERVICES","n":[["BZB Investigative Services LLC",1],["BZB Investigative Services, LLC",1]],"x":{"ocp":{"r":1,"a":150000,"l":"2023-06-23","i":["20230615132"]},"sbs":{"r":1,"i":["11211"],"z":["10035"],"p":["MBE"]}}},
@@ -1720,7 +1722,5 @@
 {"s":"C-MOR","n":[["C-Mor Company",1]],"x":{"ocp":{"r":1,"a":8080,"l":"2003-03-14","i":["20030311036"]}}},
 {"s":"C-SHORE FOUNDATION","n":[["C-SHORE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["842273907"],"z":["11758"]}}},
 {"s":"C-SQUARED CONSTRUCTORS","n":[["C-Squared Constructors, LLC",1]],"x":{"dol":{"r":1,"i":["25-64ZGR-CR"],"z":["12831"]}}},
-{"s":"C-SUITE CONSULTING","n":[["C-SUITE CONSULTING INC.",1]],"x":{"sbs":{"r":1,"i":["395662"],"z":["11416"],"p":["MBE","WBE"]}}},
-{"s":"C-TEC SOLAR","n":[["C-TEC Solar, LLC",1]],"x":{"dol":{"r":1,"i":["26-66USX-CR"],"z":["06002"]}}},
-{"s":"C-TECH ASSOCIATED","n":[["C-Tech Associated, Inc",1]],"x":{"ocp":{"r":1,"a":0,"l":"2006-03-02","i":["20060228001"]}}}
+{"s":"C-SUITE CONSULTING","n":[["C-SUITE CONSULTING INC.",1]],"x":{"sbs":{"r":1,"i":["395662"],"z":["11416"],"p":["MBE","WBE"]}}}
 ]}

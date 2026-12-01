@@ -2,19 +2,19 @@
   "schema_version": 1,
   "version": "pin_family_mismatch_review_v1",
   "title": "PIN-family Checkbook ↔ PASSPort contract-id mismatches",
-  "observed_on": "2026-11-30",
-  "generated_at": "2026-11-30T19:00:23.633Z",
+  "observed_on": "2026-12-01",
+  "generated_at": "2026-12-01T17:44:00.255Z",
   "sources": {
     "crosswalk": "site/data/passport_checkbook_crosswalk.json",
     "spine": "site/data/procurement_spine_sources.json"
   },
   "metrics": {
-    "pin_family_id_mismatches": 151,
-    "auto_related_instrument": 141,
+    "pin_family_id_mismatches": 154,
+    "auto_related_instrument": 144,
     "needs_review": 10,
     "auto_same_contract": 0,
     "by_rule": {
-      "successor_term": 72,
+      "successor_term": 75,
       "later_term_renewal": 13,
       "fms_document_type_mismatch": 56
     },
@@ -4388,6 +4388,65 @@
       }
     },
     {
+      "pair_id": "pf:CT185620278802886::CT1-856-20238803214",
+      "identity_class": "related_instrument",
+      "label_source": "rule",
+      "rule": "successor_term",
+      "rationale": "Same vendor and same FMS document type, but Checkbook's term starts 1 day(s) after the PASSPort term ends. That is a newly registered successor instrument, not the same contract id.",
+      "evidence": {
+        "pin": "85621B0008001R001",
+        "epin": "85621B0008001",
+        "join_method": "pin_strip_suffix",
+        "checkbook": {
+          "contract_id": "CT185620278802886",
+          "subject_ref": "contract:CT185620278802886",
+          "source_record_id": "checkbook:contract:CT185620278802886",
+          "vendor": "MODINE CONTRACTING CORP",
+          "agency": "Department of Citywide Administrative Services",
+          "current_amount": 3108900,
+          "original_amount": 3108900,
+          "spent_amount": 0,
+          "start": "2026-12-01",
+          "end": "2030-11-30",
+          "registered": "2026-09-30",
+          "status": "registered",
+          "fms": {
+            "type": "CT1",
+            "agency": "856",
+            "form": "compact"
+          }
+        },
+        "passport": {
+          "contract_id": "CT1-856-20238803214",
+          "subject_ref": "contract:CT1-856-20238803214",
+          "source_record_id": "passport:contract:CT1-856-20238803214",
+          "vendor": "MODINE CONTRACTING CORP",
+          "agency": "DEPARTMENT OF CITYWIDE ADMINISTRATIVE SERVICES",
+          "current_amount": 5108900,
+          "award_amount": 3108900,
+          "paid_amount": 3696131.92,
+          "start": "2022-12-01",
+          "end": "2026-11-30",
+          "registered": "2022-09-20",
+          "status": "Registered",
+          "title": "CSB Interior Painting, Plastering and Patching RC",
+          "procurement_method": "Competitive Sealed Bid",
+          "fms": {
+            "type": "CT1",
+            "agency": "856",
+            "form": "hyphen"
+          }
+        },
+        "vendor_same": true,
+        "vendor_stems": {
+          "checkbook": "MODINE CONTRACTING",
+          "passport": "MODINE CONTRACTING"
+        },
+        "amount_ratio": 0.6085262972459825,
+        "term_gap_days": 1
+      }
+    },
+    {
       "pair_id": "pf:CT185620278803034::CT1-856-20268802559",
       "identity_class": "related_instrument",
       "label_source": "rule",
@@ -8341,6 +8400,65 @@
       }
     },
     {
+      "pair_id": "pf:MA185720278803392::MA1-857-20248803768",
+      "identity_class": "related_instrument",
+      "label_source": "rule",
+      "rule": "successor_term",
+      "rationale": "Same vendor and same FMS document type, but Checkbook's term starts 1 day(s) after the PASSPort term ends. That is a newly registered successor instrument, not the same contract id.",
+      "evidence": {
+        "pin": "85724B0008001R001",
+        "epin": "85724B0008001",
+        "join_method": "pin_strip_suffix",
+        "checkbook": {
+          "contract_id": "MA185720278803392",
+          "subject_ref": "contract:MA185720278803392",
+          "source_record_id": "checkbook:contract:MA185720278803392",
+          "vendor": "ARBILL INDUSTRIES, INC.",
+          "agency": "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE",
+          "current_amount": 947465.5,
+          "original_amount": 947465.5,
+          "spent_amount": 0,
+          "start": "2026-12-01",
+          "end": "2027-11-30",
+          "registered": "2026-10-28",
+          "status": "registered",
+          "fms": {
+            "type": "MA1",
+            "agency": "857",
+            "form": "compact"
+          }
+        },
+        "passport": {
+          "contract_id": "MA1-857-20248803768",
+          "subject_ref": "contract:MA1-857-20248803768",
+          "source_record_id": "passport:contract:MA1-857-20248803768",
+          "vendor": "ARBILL INDUSTRIES, INC.",
+          "agency": "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE",
+          "current_amount": 2842397.49,
+          "award_amount": 2842397.49,
+          "paid_amount": 0,
+          "start": "2023-12-01",
+          "end": "2026-11-30",
+          "registered": "2023-11-16",
+          "status": "Registered",
+          "title": "Bid 2300083 - 3M SCOTT Fire & Safety (Brand Specific) FDNY",
+          "procurement_method": "Competitive Sealed Bid",
+          "fms": {
+            "type": "MA1",
+            "agency": "857",
+            "form": "hyphen"
+          }
+        },
+        "vendor_same": true,
+        "vendor_stems": {
+          "checkbook": "ARBILL INDUSTRIES",
+          "passport": "ARBILL INDUSTRIES"
+        },
+        "amount_ratio": 0.3333332172341596,
+        "term_gap_days": 1
+      }
+    },
+    {
       "pair_id": "pf:MA185820278802612::MA1-858-20258800267",
       "identity_class": "related_instrument",
       "label_source": "rule",
@@ -8692,6 +8810,65 @@
         },
         "amount_ratio": 1,
         "term_gap_days": -811
+      }
+    },
+    {
+      "pair_id": "pf:MMA184620278803487::MMA1-846-20248803695",
+      "identity_class": "related_instrument",
+      "label_source": "rule",
+      "rule": "successor_term",
+      "rationale": "Same vendor and same FMS document type, but Checkbook's term starts 1 day(s) after the PASSPort term ends. That is a newly registered successor instrument, not the same contract id.",
+      "evidence": {
+        "pin": "84623S0008001R001",
+        "epin": "84623S0008001",
+        "join_method": "pin_strip_suffix",
+        "checkbook": {
+          "contract_id": "MMA184620278803487",
+          "subject_ref": "contract:MMA184620278803487",
+          "source_record_id": "checkbook:contract:MMA184620278803487",
+          "vendor": "FRIENDS OF THE HIGH LINE INC",
+          "agency": "Department of Parks and Recreation",
+          "current_amount": 45000000,
+          "original_amount": 45000000,
+          "spent_amount": 0,
+          "start": "2026-12-01",
+          "end": "2028-12-01",
+          "registered": "2026-11-18",
+          "status": "registered",
+          "fms": {
+            "type": "MMA1",
+            "agency": "846",
+            "form": "compact"
+          }
+        },
+        "passport": {
+          "contract_id": "MMA1-846-20248803695",
+          "subject_ref": "contract:MMA1-846-20248803695",
+          "source_record_id": "passport:contract:MMA1-846-20248803695",
+          "vendor": "FRIENDS OF THE HIGH LINE INC",
+          "agency": "DEPARTMENT OF PARKS AND RECREATION",
+          "current_amount": 45000000,
+          "award_amount": 45000000,
+          "paid_amount": 0,
+          "start": "2023-12-01",
+          "end": "2026-11-30",
+          "registered": "2023-11-15",
+          "status": "Registered",
+          "title": "Capital Reconstruction Work - High Line Park",
+          "procurement_method": "Sole Source",
+          "fms": {
+            "type": "MMA1",
+            "agency": "846",
+            "form": "hyphen"
+          }
+        },
+        "vendor_same": true,
+        "vendor_stems": {
+          "checkbook": "FRIENDS OF THE HIGH LINE",
+          "passport": "FRIENDS OF THE HIGH LINE"
+        },
+        "amount_ratio": 1,
+        "term_gap_days": 1
       }
     },
     {

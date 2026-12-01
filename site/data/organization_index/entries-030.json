@@ -1,4 +1,7 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":30,"first_ordinal":50312,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":30,"first_ordinal":50309,"entries":[
+{"s":"F G RAYBURN MASON CONTRACTORS","n":[["F. G. Rayburn Mason Contractors, Inc.",1]],"x":{"dol":{"r":1,"i":["25-64KX5-CR"],"z":["14424"]}}},
+{"s":"F H ALEXANDER","n":[["F.H. Alexander, Inc.",1]],"x":{"dol":{"r":1,"i":["26-64C1K-CR"],"z":["12154"]}}},
+{"s":"F H GALAXY CONSULTING","n":[["F&H GALAXY CONSULTING, LLC",4]],"x":{"cbr":{"r":2,"a":50000,"l":"2026-10-05","i":["CT104020273020871","CT104020273021307"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-10-05","i":["CT104020273020871","CT104020273021307"],"m":["Non-M/WBE"]}}},
 {"s":"F H MARTIN CHARITY INTERNATIONAL","n":[["F & H MARTIN CHARITY INTERNATIONAL INC",1]],"x":{"irs":{"r":1,"i":["331076722"],"z":["10466"]}}},
 {"s":"F I ELECTRICAL","n":[["F.I. Electrical Corp.",1]],"x":{"sbs":{"r":1,"i":["12388"],"z":["11213"],"p":["MBE"]}}},
 {"s":"F I T STUDENT HOUSING","n":[["F I T STUDENT HOUSING CORPORATION",1]],"x":{"irs":{"r":1,"i":["133263493"],"z":["10001"]}}},
@@ -1684,10 +1687,5 @@
 {"s":"FILIPINO AMERICAN PRESS CLUB","n":[["FILIPINO AMERICAN PRESS CLUB OF NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["473081471"],"z":["10025"]}}},
 {"s":"FILIPINO ARTS MUSIC ENSEMBLE","n":[["FILIPINO ARTS & MUSIC ENSEMBLE INC",1]],"x":{"irs":{"r":1,"i":["261181286"],"z":["11234"]}}},
 {"s":"FILIPINO ASSOCIATION OF ROCKLAND","n":[["FILIPINO ASSOCIATION OF ROCKLAND INC",1]],"x":{"irs":{"r":1,"i":["134088534"],"z":["10956"]}}},
-{"s":"FILIPINO CHILDRENS FUND","n":[["FILIPINO CHILDRENS FUND INC",1]],"x":{"irs":{"r":1,"i":["222787114"],"z":["11746"]}}},
-{"s":"FILIPINOS FIGHTING HUNGER","n":[["FILIPINOS FIGHTING HUNGER",1]],"x":{"irs":{"r":1,"i":["991779815"],"z":["10467"]}}},
-{"s":"FILIPPIDIS FOUNDATIOM","n":[["FILIPPIDIS FOUNDATIOM INC",1]],"x":{"irs":{"r":1,"i":["994725393"],"z":["11747"]}}},
-{"s":"FILLING THE GAP","n":[["FILLING THE GAP INC",1]],"x":{"irs":{"r":1,"i":["223360489"],"z":["14701"]}}},
-{"s":"FILLMORE CARES","n":[["FILLMORE CARES INC",1]],"x":{"irs":{"r":1,"i":["464835822"],"z":["11234"]}}},
-{"s":"FILLMORE CHAPEL METHODIST CHURCH","n":[["FILLMORE CHAPEL METHODIST CHURCH",1]],"x":{"irs":{"r":1,"i":["161559494"],"z":["14131"]}}}
+{"s":"FILIPINO CHILDRENS FUND","n":[["FILIPINO CHILDRENS FUND INC",1]],"x":{"irs":{"r":1,"i":["222787114"],"z":["11746"]}}}
 ]}

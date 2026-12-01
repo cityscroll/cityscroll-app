@@ -1,4 +1,5 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":16,"first_ordinal":26614,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":16,"first_ordinal":26613,"entries":[
+{"s":"CENTRAL ATLANTIC STATES ASSOC OF FOOD DRUG OFFICIALS","n":[["CENTRAL ATLANTIC STATES ASSOC OF FOOD & DRUG OFFICIALS",5]],"x":{"cbr":{"r":4,"a":16485,"l":"2026-08-24","i":["CT181620271401861","CT181620261402431","CT181620251401261","CT181620251401921"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-08-24","i":["CT181620271401861"],"m":["Non-M/WBE"]}}},
 {"s":"CENTRAL AUTO REPAIR","n":[["Central Auto Repair",1]],"x":{"ocp":{"r":1,"a":300000,"l":"2003-10-28","i":["20031017018"]}}},
 {"s":"CENTRAL BAPTIST CHURCH","n":[["CENTRAL BAPTIST CHURCH",4]],"x":{"irs":{"r":4,"i":["160951923","161564571","166092791","510141140"],"z":["11580","13778","13901","14760"]}}},
 {"s":"CENTRAL BAPTIST CHURCH OF CLINTON CORNERS","n":[["CENTRAL BAPTIST CHURCH OF CLINTON CORNERS",1]],"x":{"irs":{"r":1,"i":["141821806"],"z":["12578"]}}},
@@ -1741,6 +1742,5 @@
 {"s":"CHELSEA VIDEOS","n":[["CHELSEA VIDEOS INC",1],["Chelsea Videos Inc.",1]],"x":{"dbe":{"r":1,"i":["CHELSEA VIDEOS INC"]},"sbs":{"r":1,"i":["1596"],"z":["10011"],"p":["WBE"]}}},
 {"s":"CHELSEA WEST 28TH STREET HOUSING DEVELOPMENT FUND","n":[["CHELSEA WEST 28TH STREET HOUSING DEVELOPMENT FUND CORPORATION",1]],"x":{"irs":{"r":1,"i":["392842868"],"z":["11576"]}}},
 {"s":"CHELSEA YACHT CLUB","n":[["CHELSEA YACHT CLUB",1]],"x":{"irs":{"r":1,"i":["140561195"],"z":["12512"]}}},
-{"s":"CHELSEAS HOPE BOXER RESCUE","n":[["CHELSEAS HOPE BOXER RESCUE",1]],"x":{"irs":{"r":1,"i":["843248889"],"z":["12720"]}}},
-{"s":"CHEM RX PHARMACY","n":[["CHEM RX PHARMACY",2],["Chem Rx Pharmacy",1]],"x":{"ocp":{"r":1,"a":21000,"l":"2018-06-20","i":["20180613013"]},"cbr":{"r":1,"a":100000,"l":"2026-11-27","i":["CT106820271406331"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-11-27","i":["CT106820271406331"],"m":["Non-M/WBE"]}}}
+{"s":"CHELSEAS HOPE BOXER RESCUE","n":[["CHELSEAS HOPE BOXER RESCUE",1]],"x":{"irs":{"r":1,"i":["843248889"],"z":["12720"]}}}
 ]}

@@ -1,4 +1,5 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":17,"first_ordinal":28358,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":17,"first_ordinal":28357,"entries":[
+{"s":"CHEM RX PHARMACY","n":[["CHEM RX PHARMACY",2],["Chem Rx Pharmacy",1]],"x":{"ocp":{"r":1,"a":21000,"l":"2018-06-20","i":["20180613013"]},"cbr":{"r":1,"a":100000,"l":"2026-11-27","i":["CT106820271406331"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-11-27","i":["CT106820271406331"],"m":["Non-M/WBE"]}}},
 {"s":"CHEM RX PHARMACY SERVICES","n":[["CHEM RX PHARMACY SERVICES LLC",1]],"x":{"dbe":{"r":1,"i":["CHEM RX PHARMACY SERVICES LLC"]}}},
 {"s":"CHEM-AQUA","n":[["Chem-Aqua, Inc",1]],"x":{"dol":{"r":1,"i":["25-67OBJ-CR"],"z":["07840"]}}},
 {"s":"CHEMBIO DIAGNOSTIC SYSTEMS","n":[["CHEMBIO DIAGNOSTIC SYSTEMS INC",1]],"x":{"cbr":{"r":1,"a":8862.73,"l":"2025-04-10","i":["CT181620251414777"],"m":["Non-M/WBE"]}}},
@@ -1737,7 +1738,5 @@
 {"s":"CHURCH OF GOD IN JESUS CHRIST","n":[["CHURCH OF GOD IN JESUS CHRIST",1]],"x":{"irs":{"r":1,"i":["237311020"],"z":["14208"]}}},
 {"s":"CHURCH OF GOD IN NEW YORK","n":[["CHURCH OF GOD IN NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["061218301"],"z":["11375"]}}},
 {"s":"CHURCH OF GOD IN THE LORD JESUS CHRIST","n":[["CHURCH OF GOD IN THE LORD JESUS CHRIST INC",1]],"x":{"irs":{"r":1,"i":["113141169"],"z":["11203"]}}},
-{"s":"CHURCH OF GOD IN UNITY OF ROCHESTER NEW YORK","n":[["CHURCH OF GOD IN UNITY OF ROCHESTER NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["161458090"],"z":["14611"]}}},
-{"s":"CHURCH OF GOD INTERNATIONAL MEMBERS IN NEW YORK","n":[["CHURCH OF GOD INTERNATIONAL MEMBERS IN NEW YORK",1]],"x":{"irs":{"r":1,"i":["474092906"],"z":["11357"]}}},
-{"s":"CHURCH OF GOD JESUS IS COMING SOON","n":[["CHURCH OF GOD JESUS IS COMING SOON",1]],"x":{"irs":{"r":1,"i":["112674542"],"z":["11203"]}}}
+{"s":"CHURCH OF GOD IN UNITY OF ROCHESTER NEW YORK","n":[["CHURCH OF GOD IN UNITY OF ROCHESTER NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["161458090"],"z":["14611"]}}}
 ]}

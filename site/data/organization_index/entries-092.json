@@ -1,4 +1,14 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":92,"first_ordinal":155015,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":92,"first_ordinal":155005,"entries":[
+{"s":"WEAVERS GUILD OF ROCHESTER","n":[["WEAVERS GUILD OF ROCHESTER INC",1]],"x":{"irs":{"r":1,"i":["300062368"],"z":["14445"]}}},
+{"s":"WEB BANK","n":[["Web Bank",1]],"x":{"ocp":{"r":1,"a":2500000,"l":"2022-05-04","i":["20220427102"]}}},
+{"s":"WEB CINEMA GROUP","n":[["WEB CINEMA GROUP",1]],"x":{"irs":{"r":1,"i":["133889608"],"z":["11803"]}}},
+{"s":"WEB CONSTRUCTION","n":[["WEB CONSTRUCTION CORP.",1]],"x":{"dol":{"r":1,"i":["26-64G18-CR"],"z":["11501"]}}},
+{"s":"WEB OF LIFE FOUNDATION","n":[["WEB OF LIFE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["412994013"],"z":["10018"]}}},
+{"s":"WEBB ALUMNI ASSOCIATION INC WEBB INSTITUTE OF NAVAL ARCHITEC- TURE","n":[["WEBB ALUMNI ASSOCIATION INC WEBB INSTITUTE OF NAVAL ARCHITEC- TURE",1]],"x":{"irs":{"r":1,"i":["112390655"],"z":["11542"]}}},
+{"s":"WEBB AND BROOKER","n":[["Webb And Brooker Inc.",1]],"x":{"sbs":{"r":1,"i":["338357"],"z":["10039"],"p":["MBE"]}}},
+{"s":"WEBB FAMILY FOUNDATION","n":[["WEBB FAMILY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["650760592"],"z":["12524"]}}},
+{"s":"WEBB INSTITUTE","n":[["WEBB INSTITUTE",1]],"x":{"irs":{"r":1,"i":["111630912"],"z":["11542"]}}},
+{"s":"WEBB LARSON FAMILY FOUNDATION","n":[["WEBB LARSON FAMILY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["882606700"],"z":["12572"]}}},
 {"s":"WEBB MILLS CEMETERY ASSOCIATION","n":[["WEBB MILLS CEMETERY ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["800156266"],"z":["14871"]}}},
 {"s":"WEBB PROPERTY OWNERS ASSOCIATION","n":[["WEBB PROPERTY OWNERS ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["161296837"],"z":["13331"]}}},
 {"s":"WEBBER MORRIS MUSIC","n":[["WEBBER MORRIS MUSIC INC",1]],"x":{"irs":{"r":1,"i":["882439125"],"z":["11220"]}}},
@@ -1647,14 +1657,5 @@
 {"s":"WIEGERS FAMILY FOUNDATION","n":[["WIEGERS FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["841214070"],"z":["10016"]}}},
 {"s":"WIELAND LODGE 714 F AM","n":[["WIELAND LODGE 714 F&AM",1]],"x":{"irs":{"r":1,"i":["131739871"],"z":["11357"]}}},
 {"s":"WIENER FAMILY FOUNDATION","n":[["WIENER FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["116573488"],"z":["11725"]}}},
-{"s":"WIENER FAMILY FUTURE FOUNDATION","n":[["WIENER FAMILY FUTURE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["204372180"],"z":["11747"]}}},
-{"s":"WIETING MEMORIAL ASSOCIATION ATTN CARMEN CAIAZZA","n":[["WIETING MEMORIAL ASSOCIATION ATTN CARMEN CAIAZZA",1]],"x":{"irs":{"r":1,"i":["146089242"],"z":["12197"]}}},
-{"s":"WIETSCHNER FAMILY FOUNDATION","n":[["WIETSCHNER FAMILY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["921691660"],"z":["11598"]}}},
-{"s":"WIFS WOMEN IN INSURANCE FINANCE LONG ISLAND CHAPTER","n":[["WIFS WOMEN IN INSURANCE & FINANCE LONG ISLAND CHAPTER",1]],"x":{"irs":{"r":1,"i":["881441089"],"z":["11547"]}}},
-{"s":"WIGGIN AND DANA","n":[["WIGGIN AND DANA LLP",2]],"x":{"cbr":{"r":1,"a":250000,"l":"2026-03-31","i":["CT102520268805552"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["WIGGIN AND DANA LLP"]}}},
-{"s":"WIGGLES GIGGLES AND SMILES","n":[["Wiggles, Giggles, and Smiles LLC",1]],"x":{"sbs":{"r":1,"i":["357242"],"z":["10027"],"p":["MBE","WBE"]}}},
-{"s":"WIGGLES GIGGLES COMMUNITY","n":[["WIGGLES & GIGGLES COMMUNITY INC",1]],"x":{"irs":{"r":1,"i":["331282029"],"z":["12307"]}}},
-{"s":"WIGHTMAN FAMILY CEMETERY","n":[["WIGHTMAN FAMILY CEMETERY",1]],"x":{"irs":{"r":1,"i":["141770635"],"z":["12116"]}}},
-{"s":"WIGS 2 LOVE","n":[["WIGS 2 LOVE INC",1]],"x":{"irs":{"r":1,"i":["883717443"],"z":["11563"]}}},
-{"s":"WIKE PAINTING","n":[["Wike Painting, Inc.",1]],"x":{"dol":{"r":1,"i":["25-6434Z-CR"],"z":["13088"]}}}
+{"s":"WIENER FAMILY FUTURE FOUNDATION","n":[["WIENER FAMILY FUTURE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["204372180"],"z":["11747"]}}}
 ]}

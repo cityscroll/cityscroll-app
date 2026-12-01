@@ -1,4 +1,13 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":88,"first_ordinal":148430,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":88,"first_ordinal":148421,"entries":[
+{"s":"TURNIP TOSS","n":[["TURNIP TOSS INC",1]],"x":{"irs":{"r":1,"i":["993212819"],"z":["11213"]}}},
+{"s":"TURNITIN","n":[["TURNITIN LLC",3]],"x":{"cbr":{"r":3,"a":75000,"l":"2025-10-15","i":["CT104020263034565","CT104020253024438","CT104020253000113"],"m":["Non-M/WBE"]}}},
+{"s":"TURNKEY CONSULTING GROUP","n":[["Turnkey Consulting Group LLC",1]],"x":{"sbs":{"r":1,"i":["16899"],"z":["11550"],"p":["MBE"]}}},
+{"s":"TURNKEY CONTROL SOLUTIONS","n":[["Turnkey Control Solutions, Inc.",1]],"x":{"dol":{"r":1,"i":["25-64139-CR"],"z":["13850"]}}},
+{"s":"TURNKEY WORKPLACE SERVICES","n":[["TURNKEY WORKPLACE SERVICES INC.",1]],"x":{"dol":{"r":1,"i":["25-6HGBK-CR"],"z":["12180"]}}},
+{"s":"TURNKEYS LEMC","n":[["TURNKEYS LEMC INC",1]],"x":{"irs":{"r":1,"i":["900979559"],"z":["10980"]}}},
+{"s":"TURNPIKE APPLIANCE SERVICE OF HUNTINGTON","n":[["TURNPIKE APPLIANCE SERVICE OF HUNTINGTON, INC.",1]],"x":{"dol":{"r":1,"i":["26-67ZII-CR"],"z":["11780"]}}},
+{"s":"TURNPIKE GLASS CLOSETS","n":[["Turnpike Glass & Closets Inc.",1]],"x":{"dol":{"r":1,"i":["24-637N5-CR"],"z":["12306"]}}},
+{"s":"TURNPIKE WESLEYAN CHURCH","n":[["TURNPIKE WESLEYAN CHURCH",1]],"x":{"irs":{"r":1,"i":["222515035"],"z":["12901"]}}},
 {"s":"TURPIN FOUNDATION","n":[["TURPIN FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["141818722"],"z":["12572"]}}},
 {"s":"TURQUOISE HEALTH","n":[["Turquoise Health Co",2],["Turquoise Health Co.",1]],"x":{"ocp":{"r":1,"a":500000,"l":"2025-06-17","i":["20250611011"]},"cbr":{"r":1,"a":500000,"l":"2025-06-10","i":["CT181620258806738"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":500000,"l":"2025-06-10","i":["CT1-816-20258806738"]}}},
 {"s":"TURTLE AND HUGHES","n":[["Turtle  and  Hughes Inc",1]],"x":{"ocp":{"r":1,"a":240000,"l":"2019-08-19","i":["20190812010"]}}},
@@ -1634,10 +1643,5 @@
 {"s":"UNITED SANZ INTERNATIONAL INSTITUTIONS","n":[["UNITED SANZ INTERNATIONAL INSTITUTIONS",1]],"x":{"irs":{"r":1,"i":["112797367"],"z":["11219"]}}},
 {"s":"UNITED SATMAR INTERNATIONAL","n":[["UNITED SATMAR INTERNATIONAL",1]],"x":{"irs":{"r":1,"i":["134014055"],"z":["10950"]}}},
 {"s":"UNITED SCHMILOWITZER BENEVOLENT SOCIETY","n":[["UNITED SCHMILOWITZER BENEVOLENT SOCIETY INC",1]],"x":{"irs":{"r":1,"i":["116049028"],"z":["10977"]}}},
-{"s":"UNITED SEARCH AND RESCUE","n":[["UNITED SEARCH AND RESCUE INC",1]],"x":{"irs":{"r":1,"i":["273435962"],"z":["11204"]}}},
-{"s":"UNITED SENIOR CITIZENS OF SUNSET PARK","n":[["UNITED SENIOR CITIZENS OF SUNSET PARK INC",6],["United Senior Citizens of Sunset Park Inc",5],["UNITED SENIOR CITIZENS OF SUNSET PARK  INC.",1]],"x":{"ocp":{"r":5,"a":7592679,"l":"2026-06-23","i":["20260616029","20241206010","20220113114","20210712105","20191004009"]},"cbr":{"r":2,"a":2920374,"l":"2026-06-15","i":["CT112520278800308","CT112520258804219"],"m":["Non-M/WBE"]},"ppt":{"r":3,"a":6446704,"l":"2026-06-15","i":["CT1-125-20278800308","CT1-125-20258804219","CT1-125-20228804136"]},"cbv":{"r":1,"l":"2026-06-15","i":["CT112520278800308"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["UNITED SENIOR CITIZENS OF SUNSET PARK  INC."]}}},
-{"s":"UNITED SENIOR CITIZENS OF SUNSET PARK INC C O THOMAS J COSTELLO","n":[["UNITED SENIOR CITIZENS OF SUNSET PARK INC C O THOMAS J COSTELLO",1]],"x":{"irs":{"r":1,"i":["112358277"],"z":["11220"]}}},
-{"s":"UNITED SERVICE EMPLOYEES UNION LOCAL 1222","n":[["UNITED SERVICE EMPLOYEES UNION LOCAL 1222",1]],"x":{"irs":{"r":1,"i":["113422144"],"z":["11779"]}}},
-{"s":"UNITED SERVICE WORKERS LABOR-MANAGEMENT","n":[["UNITED SERVICE WORKERS LABOR-MANAGEMENT CORPORATION",1]],"x":{"irs":{"r":1,"i":["453022714"],"z":["10801"]}}},
-{"s":"UNITED SERVICE WORKERS OF AMERICA","n":[["UNITED SERVICE WORKERS OF AMERICA",1]],"x":{"irs":{"r":1,"i":["923788498"],"z":["10801"]}}}
+{"s":"UNITED SEARCH AND RESCUE","n":[["UNITED SEARCH AND RESCUE INC",1]],"x":{"irs":{"r":1,"i":["273435962"],"z":["11204"]}}}
 ]}

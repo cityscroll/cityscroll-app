@@ -1,4 +1,13 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":87,"first_ordinal":146760,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":87,"first_ordinal":146751,"entries":[
+{"s":"TOWNSEND HOME HOUSING DEVELOPMENT FUND","n":[["TOWNSEND HOME HOUSING DEVELOPMENT FUND COMPANY INC",1]],"x":{"irs":{"r":1,"i":["472619608"],"z":["13203"]}}},
+{"s":"TOWNSHIP COMMITTEE ON NEW LIFE","n":[["TOWNSHIP COMMITTEE ON NEW LIFE INC",1]],"x":{"irs":{"r":1,"i":["112919281"],"z":["11746"]}}},
+{"s":"TOWNSHIP OF HUNTINGTON SOFTBALL HALL OF FAME","n":[["TOWNSHIP OF HUNTINGTON SOFTBALL HALL OF FAME INC",1]],"x":{"irs":{"r":1,"i":["853275649"],"z":["11731"]}}},
+{"s":"TOWNSQUARE CARES","n":[["TOWNSQUARE CARES INC",1]],"x":{"irs":{"r":1,"i":["274657966"],"z":["10577"]}}},
+{"s":"TOWNWIDE FUND LEGACY SOCIETY","n":[["TOWNWIDE FUND LEGACY SOCIETY INC",1]],"x":{"irs":{"r":1,"i":["934054096"],"z":["11743"]}}},
+{"s":"TOWNWIDE FUND OF HUNTINGTON","n":[["TOWNWIDE FUND OF HUNTINGTON INC",1]],"x":{"irs":{"r":1,"i":["111975035"],"z":["11743"]}}},
+{"s":"TOWPATH COMMUNITY FOUNDATION","n":[["TOWPATH COMMUNITY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["474668259"],"z":["14534"]}}},
+{"s":"TOWPATH HOUSING","n":[["TOWPATH HOUSING CORP",1]],"x":{"irs":{"r":1,"i":["161013340"],"z":["13088"]}}},
+{"s":"TOWPATH LODGE ASSOCIATES","n":[["TOWPATH LODGE ASSOCIATES INC",1]],"x":{"irs":{"r":1,"i":["810588766"],"z":["14420"]}}},
 {"s":"TOWPATH QUILT GUILD","n":[["TOWPATH QUILT GUILD",1]],"x":{"irs":{"r":1,"i":["161389770"],"z":["13066"]}}},
 {"s":"TOWPATH VOLUNTEERS FIFE AND DRUM CORPS","n":[["TOWPATH VOLUNTEERS FIFE AND DRUM CORPS INC",1]],"x":{"irs":{"r":1,"i":["161493042"],"z":["14502"]}}},
 {"s":"TOY LIBRARY OF THE NORTH SHORE","n":[["TOY LIBRARY OF THE NORTH SHORE INC",1]],"x":{"irs":{"r":1,"i":["873847807"],"z":["13044"]}}},
@@ -1659,14 +1668,5 @@
 {"s":"TURNING POINT ROWING CLUB","n":[["TURNING POINT ROWING CLUB INC",1]],"x":{"irs":{"r":1,"i":["812845918"],"z":["12185"]}}},
 {"s":"TURNING POINT TRANSITIONS","n":[["TURNING POINT TRANSITIONS INC",1]],"x":{"irs":{"r":1,"i":["873929527"],"z":["13205"]}}},
 {"s":"TURNING ROCK PARTNERS","n":[["TURNING ROCK PARTNERS LP",1]],"x":{"dbe":{"r":1,"i":["TURNING ROCK PARTNERS LP"]}}},
-{"s":"TURNING STAR","n":[["Turning Star, Inc.",1]],"x":{"dol":{"r":1,"i":["26-69VK4-CR"],"z":["07605"]}}},
-{"s":"TURNIP TOSS","n":[["TURNIP TOSS INC",1]],"x":{"irs":{"r":1,"i":["993212819"],"z":["11213"]}}},
-{"s":"TURNITIN","n":[["TURNITIN LLC",3]],"x":{"cbr":{"r":3,"a":75000,"l":"2025-10-15","i":["CT104020263034565","CT104020253024438","CT104020253000113"],"m":["Non-M/WBE"]}}},
-{"s":"TURNKEY CONSULTING GROUP","n":[["Turnkey Consulting Group LLC",1]],"x":{"sbs":{"r":1,"i":["16899"],"z":["11550"],"p":["MBE"]}}},
-{"s":"TURNKEY CONTROL SOLUTIONS","n":[["Turnkey Control Solutions, Inc.",1]],"x":{"dol":{"r":1,"i":["25-64139-CR"],"z":["13850"]}}},
-{"s":"TURNKEY WORKPLACE SERVICES","n":[["TURNKEY WORKPLACE SERVICES INC.",1]],"x":{"dol":{"r":1,"i":["25-6HGBK-CR"],"z":["12180"]}}},
-{"s":"TURNKEYS LEMC","n":[["TURNKEYS LEMC INC",1]],"x":{"irs":{"r":1,"i":["900979559"],"z":["10980"]}}},
-{"s":"TURNPIKE APPLIANCE SERVICE OF HUNTINGTON","n":[["TURNPIKE APPLIANCE SERVICE OF HUNTINGTON, INC.",1]],"x":{"dol":{"r":1,"i":["26-67ZII-CR"],"z":["11780"]}}},
-{"s":"TURNPIKE GLASS CLOSETS","n":[["Turnpike Glass & Closets Inc.",1]],"x":{"dol":{"r":1,"i":["24-637N5-CR"],"z":["12306"]}}},
-{"s":"TURNPIKE WESLEYAN CHURCH","n":[["TURNPIKE WESLEYAN CHURCH",1]],"x":{"irs":{"r":1,"i":["222515035"],"z":["12901"]}}}
+{"s":"TURNING STAR","n":[["Turning Star, Inc.",1]],"x":{"dol":{"r":1,"i":["26-69VK4-CR"],"z":["07605"]}}}
 ]}

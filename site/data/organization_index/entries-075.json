@@ -1,4 +1,11 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":75,"first_ordinal":126602,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":75,"first_ordinal":126595,"entries":[
+{"s":"SARANAC LAKE VOLUNTEER FIRE","n":[["SARANAC LAKE VOLUNTEER FIRE COMPANY INC",1]],"x":{"irs":{"r":1,"i":["222530482"],"z":["12983"]}}},
+{"s":"SARANAC LAKE VOLUNTEER RESCUE SQUAD","n":[["SARANAC LAKE VOLUNTEER RESCUE SQUAD INC",1]],"x":{"irs":{"r":1,"i":["272310026"],"z":["12983"]}}},
+{"s":"SARANAC LAKE YOUTH BASEBALL","n":[["SARANAC LAKE YOUTH BASEBALL INC",1]],"x":{"irs":{"r":1,"i":["141795648"],"z":["12983"]}}},
+{"s":"SARANAC LAKE YOUTH CENTER","n":[["SARANAC LAKE YOUTH CENTER INC",1]],"x":{"irs":{"r":1,"i":["222738771"],"z":["12983"]}}},
+{"s":"SARANAC PRESCHOOL FAMILY SCHOOL ORG ANIZATION","n":[["SARANAC PRESCHOOL FAMILY SCHOOL ORG ANIZATION",1]],"x":{"irs":{"r":1,"i":["414616357"],"z":["12918"]}}},
+{"s":"SARANAC RIVER TRAIL GREENWAY","n":[["SARANAC RIVER TRAIL GREENWAY INC",1]],"x":{"irs":{"r":1,"i":["472496785"],"z":["12901"]}}},
+{"s":"SARANAC SENIOR CITIZENS CLUB","n":[["SARANAC SENIOR CITIZENS CLUB OF NEW YORK",1]],"x":{"irs":{"r":1,"i":["141646919"],"z":["12981"]}}},
 {"s":"SARANAC SOCCER CLUB","n":[["SARANAC SOCCER CLUB",1]],"x":{"irs":{"r":1,"i":["854030847"],"z":["12918"]}}},
 {"s":"SARANG MOUNTAIN FOUNDATION","n":[["SARANG MOUNTAIN FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["874266842"],"z":["10950"]}}},
 {"s":"SARAPIS FOUNDATION","n":[["SARAPIS FOUNDATION",1]],"x":{"irs":{"r":1,"i":["271074148"],"z":["10012"]}}},
@@ -1728,12 +1735,5 @@
 {"s":"SELBY SMITH","d":[["Selby & Smith",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["24-637BR-CR"],"z":["12204"]}}},
 {"s":"SELBY TRANSPORTATION","n":[["Selby Transportation Corp.",4],["Selby Transportation, Corp.",1]],"x":{"ocp":{"r":5,"a":7026106.1,"l":"2005-10-19","i":["20051013008","20051013010","20051013012","20050804016","20050804017"]}}},
 {"s":"SELDEN CIVIC ASSOCIATION","n":[["SELDEN CIVIC ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["113146250"],"z":["11784"]}}},
-{"s":"SELDEN FIRE DEPARTMENT EMERGENCY UNIT","n":[["SELDEN FIRE DEPARTMENT EMERGENCY UNIT INC",1]],"x":{"irs":{"r":1,"i":["274981753"],"z":["11784"]}}},
-{"s":"SELDEN VOLUNTEER EXEMPT FIREMENS BENEVOLENT ASSOCIATION","n":[["SELDEN VOLUNTEER EXEMPT FIREMENS BENEVOLENT ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["112665701"],"z":["11784"]}}},
-{"s":"SELDOM REST CONSTRUCTION","n":[["SELDOM REST CONSTRUCTION, INC.",1]],"x":{"dol":{"r":1,"i":["26-6797J-CR"],"z":["12566"]}}},
-{"s":"SELDOR CAPITAL","d":[["Seldor Capital",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["325030"],"z":["10005"],"p":["MBE"]}}},
-{"s":"SELECT A DEALER","d":[["Select a dealer",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-641XN-CR"],"z":["14626"]}}},
-{"s":"SELECT BUSINESS SOLUTIONS","n":[["Select Business Solutions",1],["Select Business Solutions, Inc.",1]],"x":{"ocp":{"r":2,"a":157255,"l":"2007-01-16","i":["20070110003","20060517028"]}}},
-{"s":"SELECT DEMO SERVICES","n":[["Select Demo Services, LLC",1]],"x":{"dol":{"r":1,"i":["25-64TKV-CR"],"z":["03079"]}}},
-{"s":"SELECT EQUITY GROUP FOUNDATION","n":[["SELECT EQUITY GROUP FOUNDATION",1]],"x":{"irs":{"r":1,"i":["137221529"],"z":["10003"]}}}
+{"s":"SELDEN FIRE DEPARTMENT EMERGENCY UNIT","n":[["SELDEN FIRE DEPARTMENT EMERGENCY UNIT INC",1]],"x":{"irs":{"r":1,"i":["274981753"],"z":["11784"]}}}
 ]}

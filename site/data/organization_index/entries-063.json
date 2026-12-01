@@ -1,4 +1,10 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":63,"first_ordinal":106186,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":63,"first_ordinal":106180,"entries":[
+{"s":"NORTHEAST WORKING CANE CORSO GROUP","n":[["NORTHEAST WORKING CANE CORSO GROUP",1]],"x":{"irs":{"r":1,"i":["922898560"],"z":["12549"]}}},
+{"s":"NORTHEAST-MILLERTON LIBRARY","n":[["NORTHEAST-MILLERTON LIBRARY",1]],"x":{"irs":{"r":1,"i":["146030232"],"z":["12546"]}}},
+{"s":"NORTHEAST-WESTERN ENERGY SYSTEMS","n":[["Northeast-Western Energy Systems USA LLC",4]],"x":{"ocp":{"r":1,"a":25430,"l":"2026-08-27","i":["20260821009"]},"cbr":{"r":2,"a":12749239.09,"l":"2026-08-20","i":["CT182620278802000","CT182620268802505"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-08-20","i":["CT182620278802000"],"m":["Non-M/WBE"]}}},
+{"s":"NORTHEASTEN CONFERENCE HOUSE ANNEX HOUSING DEVELOPMENT FUND CORPORATI","n":[["NORTHEASTEN CONFERENCE HOUSE ANNEX HOUSING DEVELOPMENT FUND CORPORATI",1]],"x":{"irs":{"r":1,"i":["825247722"],"z":["11434"]}}},
+{"s":"NORTHEASTERN ACADEMY","n":[["NORTHEASTERN ACADEMY",1]],"x":{"irs":{"r":1,"i":["136007023"],"z":["11203"]}}},
+{"s":"NORTHEASTERN ADVENTIST COMMUNITY DISASTER RESPONSE","n":[["NORTHEASTERN ADVENTIST COMMUNITY DISASTER RESPONSE",1]],"x":{"irs":{"r":1,"i":["334087419"],"z":["11434"]}}},
 {"s":"NORTHEASTERN AGRICULTURAL AND RESOURCE ECONOMICS ASSOCIATION","n":[["NORTHEASTERN AGRICULTURAL AND RESOURCE ECONOMICS ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["394028851"],"z":["14850"]}}},
 {"s":"NORTHEASTERN AIR QUALITY","n":[["NORTHEASTERN AIR QUALITY, INCORPORATED",1]],"d":[["Northeastern Air Quality, Inc.",1]],"x":{"dol":{"r":2,"v":["dba","name"],"i":["26-64BA3-CR"],"z":["12206"]}}},
 {"s":"NORTHEASTERN ANATHESIA OF NEW JERSEY","n":[["NORTHEASTERN ANATHESIA OF NEW JERSEY PC",1]],"x":{"irs":{"r":1,"i":["208709500"],"z":["11590"]}}},
@@ -1720,13 +1726,5 @@
 {"s":"OCULUS","n":[["OCULUS INC",1]],"x":{"cbr":{"r":1,"a":86395,"l":"2026-02-09","i":["CT181920261410441"],"m":["Non-M/WBE"]}}},
 {"s":"OCULUS 4174","n":[["OCULUS 4174 LTD",1]],"x":{"irs":{"r":1,"i":["334369229"],"z":["12401"]}}},
 {"s":"OCUNYC","n":[["OCUNYC",1]],"x":{"irs":{"r":1,"i":["921318197"],"z":["10025"]}}},
-{"s":"OD YOSEF CHAI","n":[["OD YOSEF CHAI INC",1]],"x":{"irs":{"r":1,"i":["112638620"],"z":["10952"]}}},
-{"s":"ODA PRIMARY HEALTH CARE NETWORK","n":[["ODA PRIMARY HEALTH CARE NETWORK",1],["ODA PRIMARY HEALTH CARE NETWORK INC",1]],"x":{"dbe":{"r":1,"i":["ODA PRIMARY HEALTH CARE NETWORK"]},"irs":{"r":1,"i":["112329960"],"z":["11249"]}}},
-{"s":"ODA-ARCHITECTURE P C","n":[["ODA-ARCHITECTURE P.C.",1]],"x":{"dbe":{"r":1,"i":["ODA-ARCHITECTURE P.C."]}}},
-{"s":"ODD FELLOW AND REBEKAH BENEFIT FUND","n":[["ODD FELLOW AND REBEKAH BENEFIT FUND INC",1]],"x":{"irs":{"r":1,"i":["237259398"],"z":["14094"]}}},
-{"s":"ODD FELLOWS HOME ASSOCIATION OF THE STATE","n":[["ODD FELLOWS HOME ASSOCIATION OF THE STATE OF NEW YORK",1]],"x":{"irs":{"r":1,"i":["160743101"],"z":["14051"]}}},
-{"s":"ODDIYANA INSTITUTE","n":[["ODDIYANA INSTITUTE INC",1]],"x":{"irs":{"r":1,"i":["881678366"],"z":["11377"]}}},
-{"s":"ODED HALAHMY FOUNDATION FOR THE ARTS","n":[["ODED HALAHMY FOUNDATION FOR THE ARTS INC",1]],"x":{"irs":{"r":1,"i":["134135345"],"z":["10012"]}}},
-{"s":"ODEH","n":[["ODEH INC",1]],"x":{"irs":{"r":1,"i":["884270146"],"z":["11211"]}}},
-{"s":"ODELL HOUSE ROCHAMBEAU HEADQUARTERS","n":[["ODELL HOUSE ROCHAMBEAU HEADQUARTERS",1]],"x":{"irs":{"r":1,"i":["392254748"],"z":["10530"]}}}
+{"s":"OD YOSEF CHAI","n":[["OD YOSEF CHAI INC",1]],"x":{"irs":{"r":1,"i":["112638620"],"z":["10952"]}}}
 ]}

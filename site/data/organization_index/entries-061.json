@@ -1,4 +1,11 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":61,"first_ordinal":102918,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":61,"first_ordinal":102911,"entries":[
+{"s":"NEW YORK CONFERENCE OF UNITED CHURCH OF CHRIST","n":[["NEW YORK CONFERENCE OF UNITED CHURCH OF CHRIST INC",1]],"x":{"irs":{"r":1,"i":["135563023"],"z":["13219"]}}},
+{"s":"NEW YORK CONFERENCE ON ASIAN STUDIES NYCAS","n":[["NEW YORK CONFERENCE ON ASIAN STUDIES NYCAS INC",1]],"x":{"irs":{"r":1,"i":["464008270"],"z":["11415"]}}},
+{"s":"NEW YORK CONGREGATIONAL COMMUNITY SERVICES","n":[["NEW YORK CONGREGATIONAL COMMUNITY SERVICES",1]],"x":{"irs":{"r":1,"i":["113519798"],"z":["11238"]}}},
+{"s":"NEW YORK CONGREGATIONAL NURSING CENTER","n":[["NEW YORK CONGREGATIONAL NURSING CENTER",1]],"x":{"dbe":{"r":1,"i":["NEW YORK CONGREGATIONAL NURSING CENTER"]}}},
+{"s":"NEW YORK CONGRESS","n":[["NEW YORK CONGRESS",1]],"x":{"irs":{"r":1,"i":["900519588"],"z":["12590"]}}},
+{"s":"NEW YORK CONGRESS OF PARENT TEACHERS ASSOCIATION","n":[["NEW YORK CONGRESS OF PARENT & TEACHERS ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["901673005"],"z":["12309"]}}},
+{"s":"NEW YORK CONNECTICUT FOUNDATION OF THE UNITED METHODIST CHURCH","n":[["NEW YORK CONNECTICUT FOUNDATION OF THE UNITED METHODIST CHURCH INC",1]],"x":{"irs":{"r":1,"i":["132924958"],"z":["10605"]}}},
 {"s":"NEW YORK CONSERVATION OFFICERS ASSOCIATION","n":[["NEW YORK CONSERVATION OFFICERS ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["141690350"],"z":["12404"]}}},
 {"s":"NEW YORK CONSERVATORY OF MUSIC","n":[["NEW YORK CONSERVATORY OF MUSIC INC",1]],"x":{"irs":{"r":1,"i":["061608238"],"z":["10021"]}}},
 {"s":"NEW YORK CONSORTIUM OF EVALUATORS","n":[["NEW YORK CONSORTIUM OF EVALUATORS",1]],"x":{"irs":{"r":1,"i":["474964418"],"z":["10005"]}}},
@@ -1519,13 +1526,5 @@
 {"s":"NEWLAND WOOD LADIES AUXILIARY","n":[["NEWLAND WOOD LADIES AUXILIARY",1]],"x":{"irs":{"r":1,"i":["262815968"],"z":["12170"]}}},
 {"s":"NEWLINE ELECTRICAL","n":[["NEWLINE ELECTRICAL CORPORATION",1]],"x":{"dbe":{"r":1,"i":["NEWLINE ELECTRICAL CORPORATION"]}}},
 {"s":"NEWLY RELEASED","n":[["NEWLY RELEASED INC",1]],"x":{"irs":{"r":1,"i":["830879561"],"z":["11215"]}}},
-{"s":"NEWMAN FAMILY FOUNDATION","n":[["NEWMAN FAMILY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["593560674"],"z":["11530"]}}},
-{"s":"NEWMAN FOUNDATION OF OSWEGO","n":[["NEWMAN FOUNDATION OF OSWEGO INC",1]],"x":{"irs":{"r":1,"i":["150628338"],"z":["13126"]}}},
-{"s":"NEWMAN FOUNDATION OF THE STATE UNIVERSITY OF NEW YORK AT BINGHAMT","n":[["NEWMAN FOUNDATION OF THE STATE UNIVERSITY OF NEW YORK AT BINGHAMT",1]],"x":{"irs":{"r":1,"i":["237035410"],"z":["13850"]}}},
-{"s":"NEWMAN MEMORIAL UNITED METHODIST CHURCH DEVELOPMENT","n":[["NEWMAN MEMORIAL UNITED METHODIST CHURCH DEVELOPMENT CORPORATION",1]],"x":{"irs":{"r":1,"i":["141856742"],"z":["11216"]}}},
-{"s":"NEWMAN MORAN","n":[["NEWMAN MORAN LLC",1]],"x":{"dbe":{"r":1,"i":["NEWMAN MORAN LLC"]}}},
-{"s":"NEWMAN PROJECT","n":[["NEWMAN PROJECT",1]],"x":{"irs":{"r":1,"i":["452673962"],"z":["12440"]}}},
-{"s":"NEWMAN RIGA LIBRARY","n":[["NEWMAN RIGA LIBRARY",1]],"x":{"irs":{"r":1,"i":["166054814"],"z":["14428"]}}},
-{"s":"NEWMAN TRIPLETS FOUNDATION","n":[["NEWMAN TRIPLETS FOUNDATION",1]],"x":{"irs":{"r":1,"i":["813711285"],"z":["10168"]}}},
-{"s":"NEWMARK AND CO REAL ESTATE","n":[["Newmark  and  Co Real Estate",1],["Newmark and Co. Real Estate, Inc",1]],"x":{"ocp":{"r":2,"a":960000,"l":"2009-03-18","i":["20090310016","20081103016"]}}}
+{"s":"NEWMAN FAMILY FOUNDATION","n":[["NEWMAN FAMILY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["593560674"],"z":["11530"]}}}
 ]}

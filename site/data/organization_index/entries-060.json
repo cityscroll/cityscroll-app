@@ -1,4 +1,14 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":60,"first_ordinal":101296,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":60,"first_ordinal":101286,"entries":[
+{"s":"NESHOMA FOUNDATION","n":[["NESHOMA FOUNDATION",1]],"x":{"irs":{"r":1,"i":["203987941"],"z":["11204"]}}},
+{"s":"NESHUMAH","n":[["NESHUMAH INC",1]],"x":{"irs":{"r":1,"i":["833157613"],"z":["10952"]}}},
+{"s":"NESI FAMILY FOUNDATION","n":[["NESI FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["200449533"],"z":["10019"]}}},
+{"s":"NESIN CULTURAL ARTS","n":[["NESIN CULTURAL ARTS INC",1]],"x":{"irs":{"r":1,"i":["452605027"],"z":["12701"]}}},
+{"s":"NESIV HATORAH","n":[["NESIV HATORAH INC",1]],"x":{"irs":{"r":1,"i":["203916569"],"z":["11691"]}}},
+{"s":"NESIVOS BAIS YAAKOV","n":[["NESIVOS BAIS YAAKOV",1]],"x":{"irs":{"r":1,"i":["200517515"],"z":["11204"]}}},
+{"s":"NESKOWIN FIREWORKS","n":[["NESKOWIN FIREWORKS",1]],"x":{"irs":{"r":1,"i":["990620128"],"z":["10018"]}}},
+{"s":"NESRIN MIKHAEIL","n":[["NESRIN MIKHAEIL",1]],"x":{"dbe":{"r":1,"i":["NESRIN MIKHAEIL"]}}},
+{"s":"NESS CARES","n":[["NESS CARES INC",1]],"x":{"irs":{"r":1,"i":["851694794"],"z":["11590"]}}},
+{"s":"NESSIM FAMILY FOUNDATION","n":[["NESSIM FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["854344480"],"z":["11963"]}}},
 {"s":"NEST","n":[["NEST INC",1]],"x":{"irs":{"r":1,"i":["205450672"],"z":["10003"]}}},
 {"s":"NEST AND BLOOM COMMUNITY ALLIANCE I NC","n":[["NEST AND BLOOM COMMUNITY ALLIANCE I NC",1]],"x":{"irs":{"r":1,"i":["422862582"],"z":["12180"]}}},
 {"s":"NEST FOUNDATION","n":[["NEST FOUNDATION",1]],"x":{"irs":{"r":1,"i":["201168581"],"z":["10014"]}}},
@@ -1613,12 +1623,5 @@
 {"s":"NEW YORK CONCRETE CONSTRUCTION INSTITUTE","n":[["NEW YORK CONCRETE CONSTRUCTION INSTITUTE INC",1]],"x":{"irs":{"r":1,"i":["132630325"],"z":["10036"]}}},
 {"s":"NEW YORK CONDUCTING INSTITUTE","n":[["NEW YORK CONDUCTING INSTITUTE INC",1]],"x":{"irs":{"r":1,"i":["811431603"],"z":["10033"]}}},
 {"s":"NEW YORK CONFERENCE OF ITALIAN AMERICAN STATE LEGISLATORS","n":[["NEW YORK CONFERENCE OF ITALIAN AMERICAN STATE LEGISLATORS INC",1]],"x":{"irs":{"r":1,"i":["061446884"],"z":["12224"]}}},
-{"s":"NEW YORK CONFERENCE OF THE AMERICAN ASSOC OF UNIVERSITY PROFESS","n":[["NEW YORK CONFERENCE OF THE AMERICAN ASSOC OF UNIVERSITY PROFESS INC",1]],"x":{"irs":{"r":1,"i":["161060238"],"z":["12538"]}}},
-{"s":"NEW YORK CONFERENCE OF UNITED CHURCH OF CHRIST","n":[["NEW YORK CONFERENCE OF UNITED CHURCH OF CHRIST INC",1]],"x":{"irs":{"r":1,"i":["135563023"],"z":["13219"]}}},
-{"s":"NEW YORK CONFERENCE ON ASIAN STUDIES NYCAS","n":[["NEW YORK CONFERENCE ON ASIAN STUDIES NYCAS INC",1]],"x":{"irs":{"r":1,"i":["464008270"],"z":["11415"]}}},
-{"s":"NEW YORK CONGREGATIONAL COMMUNITY SERVICES","n":[["NEW YORK CONGREGATIONAL COMMUNITY SERVICES",1]],"x":{"irs":{"r":1,"i":["113519798"],"z":["11238"]}}},
-{"s":"NEW YORK CONGREGATIONAL NURSING CENTER","n":[["NEW YORK CONGREGATIONAL NURSING CENTER",1]],"x":{"dbe":{"r":1,"i":["NEW YORK CONGREGATIONAL NURSING CENTER"]}}},
-{"s":"NEW YORK CONGRESS","n":[["NEW YORK CONGRESS",1]],"x":{"irs":{"r":1,"i":["900519588"],"z":["12590"]}}},
-{"s":"NEW YORK CONGRESS OF PARENT TEACHERS ASSOCIATION","n":[["NEW YORK CONGRESS OF PARENT & TEACHERS ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["901673005"],"z":["12309"]}}},
-{"s":"NEW YORK CONNECTICUT FOUNDATION OF THE UNITED METHODIST CHURCH","n":[["NEW YORK CONNECTICUT FOUNDATION OF THE UNITED METHODIST CHURCH INC",1]],"x":{"irs":{"r":1,"i":["132924958"],"z":["10605"]}}}
+{"s":"NEW YORK CONFERENCE OF THE AMERICAN ASSOC OF UNIVERSITY PROFESS","n":[["NEW YORK CONFERENCE OF THE AMERICAN ASSOC OF UNIVERSITY PROFESS INC",1]],"x":{"irs":{"r":1,"i":["161060238"],"z":["12538"]}}}
 ]}

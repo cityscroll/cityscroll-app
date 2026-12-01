@@ -1,4 +1,13 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":77,"first_ordinal":130102,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":77,"first_ordinal":130093,"entries":[
+{"s":"SHOP ARCHITECTS","n":[["SHoP Architects LLP",5],["SHOP ARCHITECTS PC",2],["SHOP ARCHITECTS LLP",1]],"x":{"ocp":{"r":2,"a":30000000,"l":"2024-12-13","i":["20241209003","20211230103"]},"cbr":{"r":2,"a":10078500,"l":"2026-04-22","i":["CT110220261412722","MMA185020258804032"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":10000000,"l":"2024-12-06","i":["MMA1-850-20258804032"]},"cbv":{"r":1,"l":"2026-04-22","i":["CT110220261412722"],"m":["Non-M/WBE"]},"dbe":{"r":2,"i":["SHOP ARCHITECTS LLP","SHOP ARCHITECTS PC"]}}},
+{"s":"SHOP WELL WITH YOU","n":[["SHOP WELL WITH YOU INC",1]],"x":{"irs":{"r":1,"i":["134143031"],"z":["11215"]}}},
+{"s":"SHOP-BOB CARES","n":[["SHOP-BOB CARES",1]],"x":{"irs":{"r":1,"i":["872339649"],"z":["10305"]}}},
+{"s":"SHOPINDOMIX","n":[["Shopindomix Inc",1]],"x":{"sbs":{"r":1,"i":["402340"],"z":["11101"],"p":["MBE"]}}},
+{"s":"SHOPWORX","n":[["Shopworx Inc.",2],["Shopworx Inc",1]],"x":{"ocp":{"r":3,"a":25801500,"l":"2020-10-27","i":["20201020109","20200420012","20200407007"]}}},
+{"s":"SHOQATA SHQIPTARO-AMERIKANE SKENDERBEJ","n":[["SHOQATA SHQIPTARO-AMERIKANE SKENDERBEJ INC",1]],"x":{"irs":{"r":1,"i":["320690255"],"z":["10312"]}}},
+{"s":"SHOR FINANCIAL WELLNESS","n":[["SHOR Financial Wellness, LLC",1]],"x":{"sbs":{"r":1,"i":["100939"],"z":["10028"],"p":["WBE"]}}},
+{"s":"SHOR YOSHUV","n":[["SHOR YOSHUV",1]],"x":{"irs":{"r":1,"i":["112145464"],"z":["11559"]}}},
+{"s":"SHORE ACRES POINT","n":[["SHORE ACRES POINT CORPORATION",1]],"x":{"irs":{"r":1,"i":["131866768"],"z":["10543"]}}},
 {"s":"SHORE FAMILY FOUNDATION","n":[["SHORE FAMILY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["133920312"],"z":["11721"]}}},
 {"s":"SHORE FOUNDATION","n":[["SHORE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["824233483"],"z":["14606"]}}},
 {"s":"SHORE FRONT COUNCIL HOUSING DEVELOPMENT FUND","n":[["SHORE FRONT COUNCIL HOUSING DEVELOPMENT FUND CORP",1]],"x":{"irs":{"r":1,"i":["133547688"],"z":["10004"]}}},
@@ -1675,10 +1684,5 @@
 {"s":"SNAP-ON","n":[["SNAP-ON INCORPORATED",2]],"x":{"cbr":{"r":2,"a":8455.35,"l":"2025-05-16","i":["CT184620258807918","CT184620258802818"],"m":["Non-M/WBE"]}}},
 {"s":"SNAP25 FOUNDATION","n":[["SNAP25 FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["854167489"],"z":["10025"]}}},
 {"s":"SNAPCAP","n":[["SNAPCAP INC",1]],"x":{"irs":{"r":1,"i":["471945269"],"z":["14215"]}}},
-{"s":"SNAPDRAGON PLACE","n":[["SNAPDRAGON PLACE INC",2],["Snapdragon Place Inc",1]],"x":{"ocp":{"r":1,"a":1017300,"l":"2022-10-25","i":["20221019111"]},"ppt":{"r":1,"a":1017300,"l":"2022-10-18","i":["CT1-040-20238803650"]},"dbe":{"r":1,"i":["Snapdragon Place Inc"]}}},
-{"s":"SNAPOLOGY OF LONG ISLAND CITY","d":[["Snapology of Long Island City",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["316148"],"z":["11101"],"p":["MBE","WBE"]}}},
-{"s":"SNAPPY SOLUTIONS","n":[["SNAPPY SOLUTIONS INC",33],["Snappy Solutions Inc",10],["Snappy Solutions, Inc.",5],["SNAPPY SOLUTIONS  INC.",1],["Snappy Solutions Inc.",1],["Snappy Solutions, Inc",1]],"x":{"ocp":{"r":16,"a":4829324.66,"l":"2025-12-15","c":16,"i":["20251209019","20250122018","20241115006","20240514118","20240227114"]},"cbr":{"r":19,"a":3226224.84,"l":"2026-08-31","c":19,"i":["CT104020273008863","CT184620268807192","CT184620268807037","CT184620268806759","CT184620268806479"],"m":["Women (Non-Minority)"]},"ppt":{"r":7,"a":4057914,"l":"2025-12-08","c":7,"i":["CT1-826-20268804107","CT1-072-20258803129","CT1-126-20258802335","CT1-072-20248805445","CT1-857-20248801764"]},"cbv":{"r":7,"l":"2026-08-31","c":7,"i":["CT104020273008863","CT184620268807192","CT184620268807037","CT184620268806759","CT184620268806479"],"m":["Women (Non-Minority)"]},"dbe":{"r":1,"i":["SNAPPY SOLUTIONS  INC."]},"sbs":{"r":1,"i":["5972"],"z":["11937"],"p":["WBE"]}}},
-{"s":"SNAPSTREAM MEDIA","n":[["SNAPSTREAM MEDIA INC",2]],"x":{"cbr":{"r":1,"a":63200,"l":"2026-07-16","i":["CT185820261416141"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-07-16","i":["CT185820261416141"],"m":["Non-M/WBE"]}}},
-{"s":"SNARD CARDS","n":[["SNARD CARDS INC",1]],"x":{"irs":{"r":1,"i":["814516267"],"z":["14215"]}}},
-{"s":"SNARR ANIMAL RESCUE NORTHEAST","n":[["SNARR ANIMAL RESCUE NORTHEAST INC",1]],"x":{"irs":{"r":1,"i":["473002801"],"z":["10602"]}}}
+{"s":"SNAPDRAGON PLACE","n":[["SNAPDRAGON PLACE INC",2],["Snapdragon Place Inc",1]],"x":{"ocp":{"r":1,"a":1017300,"l":"2022-10-25","i":["20221019111"]},"ppt":{"r":1,"a":1017300,"l":"2022-10-18","i":["CT1-040-20238803650"]},"dbe":{"r":1,"i":["Snapdragon Place Inc"]}}}
 ]}

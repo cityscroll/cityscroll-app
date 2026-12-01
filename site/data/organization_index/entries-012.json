@@ -1,4 +1,6 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":12,"first_ordinal":20011,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":12,"first_ordinal":20009,"entries":[
+{"s":"BRAVE NEW WORLD REPERTORY THEATRE","n":[["BRAVE NEW WORLD REPERTORY THEATRE",1]],"x":{"irs":{"r":1,"i":["200152101"],"z":["11218"]}}},
+{"s":"BRAVE PROJECT","n":[["BRAVE PROJECT INC",1]],"x":{"irs":{"r":1,"i":["821757955"],"z":["11743"]}}},
 {"s":"BRAVE WILL FOUNDATION","n":[["BRAVE WILL FOUNDATION",1]],"x":{"irs":{"r":1,"i":["264495032"],"z":["12019"]}}},
 {"s":"BRAVE WORLD MEDIA","n":[["Brave World Media, LLC",1]],"x":{"sbs":{"r":1,"i":["331171"],"z":["14873"],"p":["MBE","WBE"]}}},
 {"s":"BRAVEHEART ANIMAL SANCTUARY","n":[["BRAVEHEART ANIMAL SANCTUARY INC",1]],"x":{"irs":{"r":1,"i":["851155505"],"z":["11933"]}}},
@@ -1578,7 +1580,5 @@
 {"s":"BROOKLYN SCHOOL OF INQUIRY PTO","n":[["BROOKLYN SCHOOL OF INQUIRY PTO",1]],"x":{"irs":{"r":1,"i":["271299073"],"z":["11204"]}}},
 {"s":"BROOKLYN SCHUETZEN CORPS","n":[["BROOKLYN SCHUETZEN CORPS",1]],"x":{"irs":{"r":1,"i":["116039046"],"z":["11010"]}}},
 {"s":"BROOKLYN SECTION COMMUNITY SENIOR CITIZENS CENTER","n":[["BROOKLYN SECTION COMMUNITY SENIOR CITIZENS CENTER INC",2]],"x":{"dbe":{"r":1,"i":["BROOKLYN SECTION COMMUNITY SENIOR CITIZENS CENTER INC"]},"irs":{"r":1,"i":["237389126"],"z":["11223"]}}},
-{"s":"BROOKLYN SECTION NATIONAL COUNCIL OF JEWISH WOMEN","n":[["BROOKLYN SECTION NATIONAL COUNCIL OF JEWISH WOMEN INC",5],["Brooklyn Section National Council of Jewish Women Inc.",3],["BROOKLYN SECTION NATIONAL COUNCIL OF JEWISH WOMEN",1]],"x":{"ocp":{"r":3,"a":6401907,"l":"2025-01-14","i":["20250108017","20220113108","20191023005"]},"cbr":{"r":2,"a":3547641,"l":"2026-06-05","i":["CT112520278800365","CT112520258803863"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":6088667,"l":"2025-01-07","i":["CT1-125-20258803863","CT1-125-20228804634"]},"cbv":{"r":1,"l":"2026-06-05","i":["CT112520278800365"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["BROOKLYN SECTION NATIONAL COUNCIL OF JEWISH WOMEN"]}}},
-{"s":"BROOKLYN SECTIONAL NATIONAL COUNCIL OF JEWISH WOMEN","n":[["Brooklyn Sectional National Council of Jewish Women",1]],"x":{"ocp":{"r":1,"a":1450710,"l":"2026-06-12","i":["20260608020"]}}},
-{"s":"BROOKLYN SELTZER MUSEUM","n":[["BROOKLYN SELTZER MUSEUM INC",1]],"x":{"irs":{"r":1,"i":["932597311"],"z":["11208"]}}}
+{"s":"BROOKLYN SECTION NATIONAL COUNCIL OF JEWISH WOMEN","n":[["BROOKLYN SECTION NATIONAL COUNCIL OF JEWISH WOMEN INC",5],["Brooklyn Section National Council of Jewish Women Inc.",3],["BROOKLYN SECTION NATIONAL COUNCIL OF JEWISH WOMEN",1]],"x":{"ocp":{"r":3,"a":6401907,"l":"2025-01-14","i":["20250108017","20220113108","20191023005"]},"cbr":{"r":2,"a":3547641,"l":"2026-06-05","i":["CT112520278800365","CT112520258803863"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":6088667,"l":"2025-01-07","i":["CT1-125-20258803863","CT1-125-20228804634"]},"cbv":{"r":1,"l":"2026-06-05","i":["CT112520278800365"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["BROOKLYN SECTION NATIONAL COUNCIL OF JEWISH WOMEN"]}}}
 ]}

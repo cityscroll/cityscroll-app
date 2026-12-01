@@ -1,4 +1,15 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":79,"first_ordinal":133480,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":79,"first_ordinal":133469,"entries":[
+{"s":"SPARK LEARNING FOR ORGANIZATIONS","n":[["SPARK LEARNING FOR ORGANIZATIONS LLC",2]],"x":{"ocp":{"r":1,"a":130000,"l":"2023-10-19","i":["20231012116"]},"ppt":{"r":1,"a":130000,"l":"2023-10-12","i":["CT1-068-20248802670"]}}},
+{"s":"SPARK LIGHTING","n":[["Spark Lighting Corp",1]],"x":{"sbs":{"r":1,"i":["252364"],"z":["11230"],"p":["EBE"]}}},
+{"s":"SPARK MICROGRANTS","n":[["SPARK MICROGRANTS",1]],"x":{"irs":{"r":1,"i":["452275630"],"z":["10044"]}}},
+{"s":"SPARK OF HUDSON FOUNDATION","n":[["SPARK OF HUDSON FOUNDATION",1]],"x":{"irs":{"r":1,"i":["853003076"],"z":["12534"]}}},
+{"s":"SPARK REPAIR","n":[["SPARK REPAIR INC",1]],"x":{"irs":{"r":1,"i":["395110496"],"z":["11221"]}}},
+{"s":"SPARK YOUTH NYC","n":[["SPARK YOUTH NYC INC",1]],"x":{"irs":{"r":1,"i":["133037380"],"z":["10007"]}}},
+{"s":"SPARKIDZ","n":[["SPARKIDZ INC",1]],"x":{"irs":{"r":1,"i":["452633539"],"z":["10022"]}}},
+{"s":"SPARKILL CREEK WATERSHED ALLIANCE","n":[["SPARKILL CREEK WATERSHED ALLIANCE INC",1]],"x":{"irs":{"r":1,"i":["471180481"],"z":["10976"]}}},
+{"s":"SPARKLE KIDS","n":[["SPARKLE KIDS INC",1]],"x":{"irs":{"r":1,"i":["810676334"],"z":["11221"]}}},
+{"s":"SPARKLE ON STAGE","n":[["SPARKLE ON STAGE INC",1]],"x":{"irs":{"r":1,"i":["823960123"],"z":["11520"]}}},
+{"s":"SPARKLE SHELTER","n":[["SPARKLE SHELTER INC",1]],"x":{"irs":{"r":1,"i":["871229189"],"z":["11776"]}}},
 {"s":"SPARKLEAN JANITORIAL SERVICES","n":[["SPARKLEAN JANITORIAL SERVICES INC",9],["Sparklean Janitorial Services Inc.",5],["Sparklean Janitorial Services, Inc.",1]],"x":{"ocp":{"r":5,"a":1250000,"l":"2026-07-27","i":["20260720018","20250717007","20241213029","20240205113","20240204101"]},"cbr":{"r":3,"a":750000,"l":"2026-07-17","i":["CT106920278800880","CT106920258807474","CT106920258804857"],"m":["Black American"]},"ppt":{"r":4,"a":1000000,"l":"2026-07-20","i":["CT1-069-20278800880","CT1-069-20258807474","CT1-069-20258804857","CT1-069-20248803135"]},"cbv":{"r":1,"l":"2026-07-17","i":["CT106920278800880"],"m":["Black American"]},"dbe":{"r":1,"i":["SPARKLEAN JANITORIAL SERVICES INC"]},"sbs":{"r":1,"i":["103161"],"z":["10006"],"p":["MBE","WBE"]}}},
 {"s":"SPARKLER LEARNING","n":[["SPARKLER LEARNING INC",1]],"x":{"irs":{"r":1,"i":["834145114"],"z":["10023"]}}},
 {"s":"SPARKPLUG FOUNDATION","n":[["SPARKPLUG FOUNDATION",1]],"x":{"irs":{"r":1,"i":["331033952"],"z":["10025"]}}},
@@ -1699,14 +1710,5 @@
 {"s":"ST PETER ARMENIAN APOSTOLIC CHURCH","n":[["ST PETER ARMENIAN APOSTOLIC CHURCH",1]],"x":{"irs":{"r":1,"i":["141644272"],"z":["12189"]}}},
 {"s":"ST PETER CATHOLIC ACADEMY","n":[["ST PETER CATHOLIC ACADEMY",3]],"x":{"cbr":{"r":1,"a":3182752,"l":"2026-10-15","i":["CT104020279760732"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-10-15","i":["CT104020279760732"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["205418479"],"z":["11214"]}}},
 {"s":"ST PETER CLAVER ROMAN CATHOLIC CHURCH","n":[["ST PETER CLAVER ROMAN CATHOLIC CHURCH",1]],"x":{"irs":{"r":1,"i":["112313067"],"z":["11238"]}}},
-{"s":"ST PETER IN THE BRONX","n":[["ST PETER IN THE BRONX",1]],"x":{"irs":{"r":1,"i":["131825923"],"z":["10454"]}}},
-{"s":"ST PETER S EVALENGICAL LUTHERAN CHURCH AND SCHOOL","n":[["ST. PETER'S EVALENGICAL LUTHERAN CHURCH AND SCHOOL",1]],"x":{"dbe":{"r":1,"i":["ST. PETER'S EVALENGICAL LUTHERAN CHURCH AND SCHOOL"]}}},
-{"s":"ST PETERBURG PUBLISHING","n":[["ST. PETERBURG PUBLISHING",1]],"x":{"dbe":{"r":1,"i":["ST. PETERBURG PUBLISHING"]}}},
-{"s":"ST PETERS AME ZION CHURCH","n":[["ST. PETERS AME ZION CHURCH",1]],"x":{"dbe":{"r":1,"i":["ST. PETERS AME ZION CHURCH"]}}},
-{"s":"ST PETERS AND ST PAULS MALANKARA ORTHODOX CHURCH","n":[["ST PETERS AND ST PAULS MALANKARA ORTHODOX CHURCH INC",1]],"x":{"irs":{"r":1,"i":["133496858"],"z":["10983"]}}},
-{"s":"ST PETERS AND ST PAULS MALANKARA SYRIAN ORTHODOX CHURCH","n":[["ST PETERS AND ST PAULS MALANKARA SYRIAN ORTHODOX CHURCH",1]],"x":{"irs":{"r":1,"i":["113064652"],"z":["11758"]}}},
-{"s":"ST PETERS BY THE SEA CHURCH","n":[["ST PETERS BY THE SEA CHURCH",1]],"x":{"irs":{"r":1,"i":["111677137"],"z":["11706"]}}},
-{"s":"ST PETERS CHAINS","n":[["ST PETERS CHAINS INC",1]],"x":{"irs":{"r":1,"i":["844290175"],"z":["12473"]}}},
-{"s":"ST PETERS CHAPEL","n":[["ST PETERS CHAPEL",1]],"x":{"irs":{"r":1,"i":["113026452"],"z":["11937"]}}},
-{"s":"ST PETERS CHRISTIAN CHURCH","n":[["ST PETERS CHRISTIAN CHURCH",1]],"x":{"irs":{"r":1,"i":["264582134"],"z":["14062"]}}}
+{"s":"ST PETER IN THE BRONX","n":[["ST PETER IN THE BRONX",1]],"x":{"irs":{"r":1,"i":["131825923"],"z":["10454"]}}}
 ]}

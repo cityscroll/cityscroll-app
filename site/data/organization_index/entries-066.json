@@ -1,4 +1,12 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":66,"first_ordinal":111441,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":66,"first_ordinal":111433,"entries":[
+{"s":"PARKER JEWISH INSTITUTE FOR HEALTH CARE AND REHABILITATION FOUNDATION","n":[["PARKER JEWISH INSTITUTE FOR HEALTH CARE AND REHABILITATION FOUNDATION",1]],"x":{"irs":{"r":1,"i":["113041480"],"z":["11040"]}}},
+{"s":"PARKER KENNEDY REALTY","n":[["Parker Kennedy Realty Corp.",1]],"x":{"sbs":{"r":1,"i":["325031"],"z":["11426"],"p":["MBE","WBE"]}}},
+{"s":"PARKER LINE STRIPING","n":[["Parker Line Striping, Inc.",1]],"x":{"dol":{"r":1,"i":["25-6439T-CR"],"z":["13630"]}}},
+{"s":"PARKER MAINTENANCE COATING","n":[["PARKER MAINTENANCE & COATING LLC",1]],"x":{"dol":{"r":1,"i":["25-651KX-CR"],"z":["12771"]}}},
+{"s":"PARKER SEALCOATING STRIPING","n":[["Parker Sealcoating & Striping, LLC",1]],"x":{"dol":{"r":1,"i":["25-65LUA-CR"],"z":["12979"]}}},
+{"s":"PARKER-JORDAN CHRISTIAN ACADEMY","n":[["PARKER-JORDAN CHRISTIAN ACADEMY",1]],"x":{"irs":{"r":1,"i":["872516549"],"z":["14895"]}}},
+{"s":"PARKHURST FIELD FOUNDATION","n":[["PARKHURST FIELD FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["471405768"],"z":["12078"]}}},
+{"s":"PARKING ENFORCEMENT AGENTS LOCAL 1182 CWA SECURITY BENEFIT FUND","n":[["PARKING ENFORCEMENT AGENTS LOCAL 1182 CWA SECURITY BENEFIT FUND",1]],"x":{"irs":{"r":1,"i":["136303105"],"z":["11378"]}}},
 {"s":"PARKING SERVICES PLUS","n":[["PARKING SERVICES PLUS INC",1]],"x":{"dbe":{"r":1,"i":["PARKING SERVICES PLUS INC"]}}},
 {"s":"PARKING SYSTEM PLUS","n":[["Parking System Plus, Inc.",3]],"x":{"ocp":{"r":3,"a":6369793.87,"l":"2026-03-10","i":["20260302013","20160706036","20130703017"]}}},
 {"s":"PARKING SYSTEMS","n":[["Parking Systems, Inc",1]],"x":{"ocp":{"r":1,"a":1730596.67,"l":"2019-04-10","i":["20190404016"]}}},
@@ -1696,13 +1704,5 @@
 {"s":"PERRY ROTARY FOUNDATION","n":[["PERRY ROTARY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["166053172"],"z":["14530"]}}},
 {"s":"PERRY S ROOFING","n":[["PERRY'S ROOFING LLC",1]],"x":{"dol":{"r":1,"i":["26-66CL3-CR"],"z":["10570"]}}},
 {"s":"PERRY S TRUCKING","n":[["PERRY'S TRUCKING INC.",1]],"x":{"dol":{"r":1,"i":["26-6658O-CR"],"z":["13630"]}}},
-{"s":"PERRY TEMPLE","n":[["PERRY TEMPLE CORPORATION",1]],"x":{"irs":{"r":1,"i":["160961988"],"z":["14530"]}}},
-{"s":"PERRY VETERANS MEMORIAL ASSOCIATION","n":[["PERRY VETERANS MEMORIAL ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["160717891"],"z":["14530"]}}},
-{"s":"PERRY VOLUNTEER FIRE DEPARTMENT LADIES AUXILIARY","n":[["PERRY VOLUNTEER FIRE DEPARTMENT LADIES AUXILIARY",1]],"x":{"irs":{"r":1,"i":["414674261"],"z":["14530"]}}},
-{"s":"PERRYGREEN","n":[["PERRYGREEN LTD.",1],["PerryGreen LTD.",1],["Perrygreen, LTD",1]],"x":{"sbs":{"r":1,"i":["15159"],"z":["10606"],"p":["MBE"]},"dol":{"r":1,"i":["24-64FTV-CR"],"z":["10606"]},"sca":{"r":1,"i":["PERRYGREEN LTD."],"z":["10601"]}}},
-{"s":"PERRYSBURG VOLUNTEER FIRE COMPANY 1","n":[["PERRYSBURG VOLUNTEER FIRE COMPANY 1 INC",1]],"x":{"irs":{"r":1,"i":["911924767"],"z":["14129"]}}},
-{"s":"PERSAK WURMFELD ENGINEERING DPC","n":[["PERSAK & WURMFELD ENGINEERING DPC",2]],"x":{"ocp":{"r":1,"a":678000,"l":"2021-09-30","i":["20210923107"]},"dbe":{"r":1,"i":["PERSAK & WURMFELD ENGINEERING DPC"]}}},
-{"s":"PERSAM FAMILY FOUNDATION","n":[["PERSAM FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["921445558"],"z":["11237"]}}},
-{"s":"PERSAUD AND SHAWS FOUNDATION OF HOPE","n":[["PERSAUD AND SHAWS FOUNDATION OF HOPE INC",1]],"x":{"irs":{"r":1,"i":["862476252"],"z":["11419"]}}},
-{"s":"PERSAUD COMMUNITY AFFAIRS PANTRY","n":[["PERSAUD COMMUNITY AFFAIRS PANTRY",1]],"x":{"irs":{"r":1,"i":["923733843"],"z":["11413"]}}}
+{"s":"PERRY TEMPLE","n":[["PERRY TEMPLE CORPORATION",1]],"x":{"irs":{"r":1,"i":["160961988"],"z":["14530"]}}}
 ]}

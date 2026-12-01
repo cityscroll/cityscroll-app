@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":3,"first_ordinal":5110,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":3,"first_ordinal":5110,"entries":[
 {"s":"AIM","n":[["AIM & Co., LLC",1]],"x":{"sbs":{"r":1,"i":["379659"],"z":["06810"],"p":["MBE","WBE"]}}},
 {"s":"AIM AUTISM","n":[["AIM AUTISM INC",1]],"x":{"irs":{"r":1,"i":["871532145"],"z":["10954"]}}},
 {"s":"AIM B YISROEL","n":[["AIM B YISROEL INC",1]],"x":{"irs":{"r":1,"i":["134149817"],"z":["10977"]}}},
@@ -441,7 +441,7 @@
 {"s":"ALAYJIAH","n":[["Alayjiah Inc.",1]],"x":{"sbs":{"r":1,"i":["332910"],"z":["11208"],"p":["MBE"]}}},
 {"s":"ALAYJIAH CLEANING SERVICES","d":[["Alayjiah Cleaning Services",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["332910"],"z":["11208"],"p":["MBE"]}}},
 {"s":"ALAYNA HEATING","n":[["Alayna Heating LLC",1]],"x":{"dol":{"r":1,"i":["26-66IDV-CR"],"z":["14532"]}}},
-{"s":"ALBA CARTING DEMOLITION","n":[["ALBA CARTING & DEMOLITION INC.",1],["Alba Carting & Demolition Inc",1]],"x":{"cbr":{"r":1,"a":41254000,"l":"2026-10-16","i":["CT182620278801225"],"m":["Non-M/WBE"]},"dol":{"r":1,"i":["25-67BNQ-CR"],"z":["10019"]}}},
+{"s":"ALBA CARTING DEMOLITION","n":[["Alba Carting & Demolition Inc",2],["ALBA CARTING & DEMOLITION INC.",1]],"x":{"cbr":{"r":1,"a":41254000,"l":"2026-10-16","i":["CT182620278801225"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-10-16","i":["CT182620278801225"],"m":["Non-M/WBE"]},"dol":{"r":1,"i":["25-67BNQ-CR"],"z":["10019"]}}},
 {"s":"ALBA COATINGS","n":[["Alba Coatings, Inc.",1]],"x":{"dol":{"r":1,"i":["25-64156-CR"],"z":["14120"]}}},
 {"s":"ALBA FUEL","n":[["Alba Fuel Corporation",1]],"x":{"ocp":{"r":1,"a":4847000,"l":"2003-10-03","i":["20030926004"]}}},
 {"s":"ALBA LIFE","n":[["ALBA LIFE INC",1]],"x":{"irs":{"r":1,"i":["271684129"],"z":["10314"]}}},
@@ -756,7 +756,7 @@
 {"s":"ALDONA FIRE SECURITY","n":[["Aldona Fire Security",1]],"x":{"ocp":{"r":1,"a":437700,"l":"2005-08-24","i":["20050818011"]}}},
 {"s":"ALDORAY AND ASSOCIATES","n":[["Aldoray  and  Associates Corp.",2],["Aldoray And Associates Corp",2],["Aldoray  and  Associates Corp",1]],"x":{"ocp":{"r":5,"a":1320119,"l":"2020-10-23","i":["20201016106","20180531029","20161004028","20150908007","20150825011"]}}},
 {"s":"ALDORAY AND ASSOCIATES CORP DBA ALDORAY INDUSTRIES","n":[["Aldoray  and  Associates Corp DBA Aldoray Industries",2],["Aldoray  and  Associates Corp. DBA Aldoray Industries",1],["Aldoray and Associates Corp DBA Aldoray Industries",1]],"x":{"ocp":{"r":4,"a":2683965,"l":"2018-07-11","i":["20180703014","20170405016","20170321026","20160727012"]}}},
-{"s":"ALDORAY ASSOCIATES","n":[["ALDORAY & ASSOCIATES CORP",71],["Aldoray & Associates Corp.",33],["Aldoray & Associates Corp",8],["AldoRay & Associates Corp.",1]],"x":{"ocp":{"r":41,"a":12314205.57,"l":"2026-11-02","c":41,"i":["20261026030","20261009008","20261008010","20261001016","20260911015"]},"cbr":{"r":28,"a":7707605.49,"l":"2026-11-24","c":28,"i":["CT105720278803874","CT106920278803437","CT184120278803512","CT184120278803260","CT107220278803177"],"m":["Black American"]},"ppt":{"r":35,"a":10049606,"l":"2026-05-12","c":35,"i":["CT1-841-20268807574","CT1-841-20268804578","CT1-841-20268804056","CT1-069-20268803059","CT1-826-20268803443"]},"cbv":{"r":7,"l":"2026-11-20","c":7,"i":["CT106920278803437","CT184120278803512","CT184120278803260","CT107220278803177","CT184120278803090"],"m":["Black American"]},"dbe":{"r":1,"i":["ALDORAY & ASSOCIATES CORP"]},"sbs":{"r":1,"i":["10376"],"z":["11213"],"p":["MBE"]}}},
+{"s":"ALDORAY ASSOCIATES","n":[["ALDORAY & ASSOCIATES CORP",72],["Aldoray & Associates Corp.",33],["Aldoray & Associates Corp",8],["AldoRay & Associates Corp.",1]],"x":{"ocp":{"r":41,"a":12314205.57,"l":"2026-11-02","c":41,"i":["20261026030","20261009008","20261008010","20261001016","20260911015"]},"cbr":{"r":28,"a":7707605.49,"l":"2026-11-24","c":28,"i":["CT105720278803874","CT106920278803437","CT184120278803512","CT184120278803260","CT107220278803177"],"m":["Black American"]},"ppt":{"r":35,"a":10049606,"l":"2026-05-12","c":35,"i":["CT1-841-20268807574","CT1-841-20268804578","CT1-841-20268804056","CT1-069-20268803059","CT1-826-20268803443"]},"cbv":{"r":8,"l":"2026-11-24","c":8,"i":["CT105720278803874","CT106920278803437","CT184120278803512","CT184120278803260","CT107220278803177"],"m":["Black American"]},"dbe":{"r":1,"i":["ALDORAY & ASSOCIATES CORP"]},"sbs":{"r":1,"i":["10376"],"z":["11213"],"p":["MBE"]}}},
 {"s":"ALDORAY INDUSTRIES","d":[["AldoRay Industries",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["10376"],"z":["11213"],"p":["MBE"]}}},
 {"s":"ALDOS MASONRY","n":[["ALDOS MASONRY INC",1]],"x":{"dol":{"r":1,"i":["25-6HNIS-CR"],"z":["10308"]}}},
 {"s":"ALDRICH FAMILY CHARITABLE FOUNDATION","n":[["ALDRICH FAMILY CHARITABLE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["472365658"],"z":["12212"]}}},
@@ -1687,6 +1687,5 @@
 {"s":"ALLIED LOCKE INDUSTRIES","n":[["ALLIED LOCKE INDUSTRIES INC",2],["Allied Locke Industries Inc.",2]],"x":{"ocp":{"r":4,"a":13159343.29,"l":"2017-10-17","i":["20171010003","20161031011","20100507004","20040609008"]}}},
 {"s":"ALLIED MECHANICAL","n":[["Allied Mechanical, Inc",1]],"x":{"dol":{"r":1,"i":["26-66PG9-CR"],"z":["14213"]}}},
 {"s":"ALLIED MEDICAL RESEARCH","n":[["ALLIED MEDICAL RESEARCH",1]],"x":{"irs":{"r":1,"i":["844106332"],"z":["11729"]}}},
-{"s":"ALLIED METAL SPINNING","n":[["ALLIED METAL SPINNING CORP",1]],"x":{"dbe":{"r":1,"i":["ALLIED METAL SPINNING CORP"]}}},
-{"s":"ALLIED PAINTING","n":[["Allied Painting, Inc.",1]],"x":{"dol":{"r":1,"i":["25-659OO-CR"],"z":["08094"]}}}
+{"s":"ALLIED METAL SPINNING","n":[["ALLIED METAL SPINNING CORP",1]],"x":{"dbe":{"r":1,"i":["ALLIED METAL SPINNING CORP"]}}}
 ]}

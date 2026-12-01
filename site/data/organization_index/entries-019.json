@@ -1,4 +1,6 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":19,"first_ordinal":31665,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":19,"first_ordinal":31663,"entries":[
+{"s":"CLOSING THE ACHIEVEMENT GAP","n":[["CLOSING THE ACHIEVEMENT GAP",1]],"x":{"irs":{"r":1,"i":["471593699"],"z":["11238"]}}},
+{"s":"CLOTH SCATTERED SITES HOUSING DEVELOPMENT FUND","n":[["CLOTH SCATTERED SITES HOUSING DEVELOPMENT FUND CORPORATION",1]],"x":{"irs":{"r":1,"i":["844105469"],"z":["10032"]}}},
 {"s":"CLOTHE NEW WORLD","n":[["CLOTHE NEW WORLD INC",1]],"x":{"irs":{"r":1,"i":["453652160"],"z":["11209"]}}},
 {"s":"CLOTHED WITH LOVE","n":[["CLOTHED WITH LOVE INC",1]],"x":{"irs":{"r":1,"i":["061621793"],"z":["11221"]}}},
 {"s":"CLOTHIDE GRANT MORGAN FOUNDATION","n":[["CLOTHIDE GRANT MORGAN FOUNDATION",1]],"x":{"irs":{"r":1,"i":["414308719"],"z":["11234"]}}},
@@ -1617,6 +1619,5 @@
 {"s":"COMMUNITY IMPROVEMENT","n":[["COMMUNITY IMPROVEMENT CORPORATION",1]],"x":{"irs":{"r":1,"i":["112917169"],"z":["11206"]}}},
 {"s":"COMMUNITY IMPROVEMENT CLUB","n":[["COMMUNITY IMPROVEMENT CLUB",1]],"x":{"irs":{"r":1,"i":["872652675"],"z":["14715"]}}},
 {"s":"COMMUNITY IN ACTION WNY","n":[["COMMUNITY IN ACTION WNY INC",1]],"x":{"irs":{"r":1,"i":["364789202"],"z":["14723"]}}},
-{"s":"COMMUNITY IN PARTICULAR","n":[["COMMUNITY IN PARTICULAR INC",1]],"x":{"irs":{"r":1,"i":["934293868"],"z":["11225"]}}},
-{"s":"COMMUNITY INCLUSION","n":[["COMMUNITY INCLUSION INC",1]],"x":{"irs":{"r":1,"i":["311676018"],"z":["14701"]}}}
+{"s":"COMMUNITY IN PARTICULAR","n":[["COMMUNITY IN PARTICULAR INC",1]],"x":{"irs":{"r":1,"i":["934293868"],"z":["11225"]}}}
 ]}

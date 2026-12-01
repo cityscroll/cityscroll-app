@@ -1,4 +1,13 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":94,"first_ordinal":158422,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":94,"first_ordinal":158413,"entries":[
+{"s":"WORLD LEAGUE OF SINO ESOTERIC BUDDHISM ASSOCIATIONS","n":[["WORLD LEAGUE OF SINO ESOTERIC BUDDHISM ASSOCIATIONS",1]],"x":{"irs":{"r":1,"i":["334288671"],"z":["11020"]}}},
+{"s":"WORLD LEARNING COMMUNICATION","n":[["WORLD LEARNING COMMUNICATION",1]],"x":{"irs":{"r":1,"i":["112438619"],"z":["11213"]}}},
+{"s":"WORLD LEBANESE CULTURAL UNION","n":[["WORLD LEBANESE CULTURAL UNION INC",1],["WORLD LEBANESE CULTURAL UNION OF NEW YORK INC",1]],"x":{"irs":{"r":2,"i":["450594440","510189468"],"z":["10305","12788"]}}},
+{"s":"WORLD LENS FOUNDATION","n":[["WORLD LENS FOUNDATION",1]],"x":{"irs":{"r":1,"i":["454724574"],"z":["11222"]}}},
+{"s":"WORLD LIBERTY CONGRESS","n":[["WORLD LIBERTY CONGRESS INC",1]],"x":{"irs":{"r":1,"i":["931671068"],"z":["10001"]}}},
+{"s":"WORLD LIFE INSTITUTE","n":[["WORLD LIFE INSTITUTE INC",1]],"x":{"irs":{"r":1,"i":["222901833"],"z":["14103"]}}},
+{"s":"WORLD LOGISTICS","n":[["World Logistics LLC",2]],"x":{"ocp":{"r":2,"a":8039280,"l":"2020-08-24","i":["20200812102","20200430025"]}}},
+{"s":"WORLD LONGEVITY BIOSIS ANTI-CANCER FOUNDATION","n":[["WORLD LONGEVITY BIOSIS ANTI-CANCER FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["413249742"],"z":["10122"]}}},
+{"s":"WORLD MADAM FOUNDATION","n":[["WORLD MADAM FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["933182115"],"z":["10019"]}}},
 {"s":"WORLD MALAYALEE COUNCIL AMERICA REGION","n":[["WORLD MALAYALEE COUNCIL AMERICA REGION INC",1]],"x":{"irs":{"r":1,"i":["862391994"],"z":["11554"]}}},
 {"s":"WORLD MESSIANIC FELLOWSHIPS","n":[["WORLD MESSIANIC FELLOWSHIPS INC CO",1]],"x":{"irs":{"r":1,"i":["112453480"],"z":["11787"]}}},
 {"s":"WORLD MIRACLE OUTREACH MINISTRIES","n":[["WORLD MIRACLE OUTREACH MINISTRIES",1]],"x":{"irs":{"r":1,"i":["465062746"],"z":["11417"]}}},
@@ -1765,14 +1774,5 @@
 {"s":"YOUR OWN TABLE","n":[["Your Own Table LLC",1]],"x":{"sbs":{"r":1,"i":["402574"],"z":["11233"],"p":["MBE","WBE"]}}},
 {"s":"YOUR QUEENS","n":[["YOUR QUEENS",1]],"x":{"irs":{"r":1,"i":["842431429"],"z":["11412"]}}},
 {"s":"YOUR SAFE HAVEN","n":[["YOUR SAFE HAVEN INC",1]],"x":{"irs":{"r":1,"i":["991443936"],"z":["13820"]}}},
-{"s":"YOUR SHARES YOUR VOICE YOUR IMPACT","n":[["YOUR SHARES YOUR VOICE YOUR IMPACT INC",1]],"x":{"irs":{"r":1,"i":["412999110"],"z":["10022"]}}},
-{"s":"YOUR SOUNDING BOARD","n":[["Your Sounding Board LLC",1]],"x":{"sbs":{"r":1,"i":["361523"],"z":["12553"],"p":["MBE","WBE"]}}},
-{"s":"YOUR TIME FOR CREATIVE EMPOWERMENT","n":[["YOUR TIME FOR CREATIVE EMPOWERMENT INC",1]],"x":{"irs":{"r":1,"i":["800843278"],"z":["11793"]}}},
-{"s":"YOUR TOWN CESSPOOL PLUMBING HEATING","n":[["Your Town Cesspool Plumbing & Heating Inc.",1]],"x":{"dol":{"r":1,"i":["26-694Z1-CR"],"z":["11706"]}}},
-{"s":"YOUR VET VENTURES","n":[["YOUR VET VENTURES PLLC",4]],"x":{"cbr":{"r":2,"a":140000,"l":"2026-01-05","i":["CT107220261408461","CT107220261408656"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-01-05","i":["CT107220261408461","CT107220261408656"],"m":["Non-M/WBE"]}}},
-{"s":"YOUR WAY COMMUNITY SERVICE","n":[["Your Way Community Service Corp.",1]],"x":{"sbs":{"r":1,"i":["342746"],"z":["10466"],"p":["MBE","WBE"]}}},
-{"s":"YOUR WELLNESS CHECK","n":[["Your Wellness Check LLC",1]],"x":{"sbs":{"r":1,"i":["372532"],"z":["11364"],"p":["MBE","WBE"]}}},
-{"s":"YOUR WILL IS WELLNESS","n":[["YOUR WILL IS WELLNESS INC",1]],"x":{"irs":{"r":1,"i":["392316981"],"z":["10005"]}}},
-{"s":"YOURBAN2030","n":[["YOURBAN2030 USA CORP",1]],"x":{"irs":{"r":1,"i":["850968557"],"z":["10011"]}}},
-{"s":"YOURCARE HEALTH PLAN","n":[["YOURCARE HEALTH PLAN INC",1]],"x":{"irs":{"r":1,"i":["161500379"],"z":["14534"]}}}
+{"s":"YOUR SHARES YOUR VOICE YOUR IMPACT","n":[["YOUR SHARES YOUR VOICE YOUR IMPACT INC",1]],"x":{"irs":{"r":1,"i":["412999110"],"z":["10022"]}}}
 ]}
