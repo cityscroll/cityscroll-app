@@ -742,3 +742,20 @@ test("A3: deferred records retry copy never leaks a raw translation key", () => 
   assert.match(MAP_ISLAND_SOURCE, /translated !== "buyer_history_retry"/);
   assert.doesNotMatch(MAP_ISLAND_SOURCE, /"Try again"/);
 });
+
+test("A4: the first selected area is framed before the overlap drawer read settles", () => {
+  const start = MAP_ISLAND_SOURCE.indexOf("async function activateGeographyLayer(");
+  const end = MAP_ISLAND_SOURCE.indexOf("function wireGeographyLayerSwitcher(", start);
+  assert.ok(start > 0 && end > start, "activateGeographyLayer must be locatable");
+  const body = MAP_ISLAND_SOURCE.slice(start, end);
+  // Primary path: select, frame, then the network-bound drawer read.
+  const primary = body.slice(body.indexOf("geographyMapController.setComparisonLayer(null);"));
+  const select = primary.indexOf("geographyMapController.setSelectedKey(state.key)");
+  const fit = primary.indexOf("geographyMapController.fitSelection(");
+  const drawer = primary.indexOf("await refreshOverlapDrawer()");
+  assert.ok(select >= 0 && fit > select && drawer > fit,
+    "the camera must fit in the turn the selection is drawn, ahead of the drawer await");
+  // Boot asks for the fit; it does not fit again after the awaited activation.
+  assert.match(MAP_ISLAND_SOURCE, /activateGeographyLayer\(initialType, \{ asComparison: false, fitSelected: true \}\)/);
+  assert.doesNotMatch(MAP_ISLAND_SOURCE, /fitSelection\(\{ padding: 40, maxZoom: 14 \}\);\n\s*\}\n\s*if \(selected\?\.compare\)/);
+});

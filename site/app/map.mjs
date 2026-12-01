@@ -1211,7 +1211,7 @@ function setActiveLayerButtons(type) {
   root.dataset.geographyLayer = type;
 }
 
-async function activateGeographyLayer(type, { asComparison = null } = {}) {
+async function activateGeographyLayer(type, { asComparison = null, fitSelected = false } = {}) {
   if (!geographyMapController) return;
   markNearGeographyMapLoading();
   try {
@@ -1289,7 +1289,13 @@ async function activateGeographyLayer(type, { asComparison = null } = {}) {
     } else {
       geographyMapController.setComparisonLayer(null);
     }
-    if (state.key) geographyMapController.setSelectedKey(state.key);
+    if (state.key) {
+      geographyMapController.setSelectedKey(state.key);
+      // Frame the selection in the same turn it is drawn. The overlap drawer
+      // read below is network-bound; fitting after it left the area visible at
+      // the citywide camera until that read settled.
+      if (fitSelected) geographyMapController.fitSelection({ padding: 40, maxZoom: 14 });
+    }
     await refreshOverlapDrawer();
     markNearGeographyMapReady(layerDoc);
   } catch (error) {
@@ -1411,11 +1417,7 @@ async function initializeGeographyNavigationMap() {
     const initialType = selected?.type
       || root.dataset.geographyLayer
       || "nta2020";
-    await activateGeographyLayer(initialType, { asComparison: false });
-    if (selected?.key) {
-      geographyMapController.setSelectedKey(selected.key);
-      geographyMapController.fitSelection({ padding: 40, maxZoom: 14 });
-    }
+    await activateGeographyLayer(initialType, { asComparison: false, fitSelected: true });
     if (selected?.compare) await applyGeographyComparison(selected.compare);
     await refreshOverlapDrawer();
     wireOverlapDrawerInteractions();

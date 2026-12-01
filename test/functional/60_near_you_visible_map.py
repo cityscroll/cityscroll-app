@@ -75,6 +75,31 @@ def selected_map(page):
     return {'map': box, 'selected_boundary': geometry}
 
 
+# Slow the overlap read that follows selection. The selected area must be framed
+# by the camera on its own, not only once that later network read has settled.
+DELAY_OVERLAP_READ = """(() => {
+  const nativeFetch = window.fetch.bind(window);
+  window.fetch = (input, init) => {
+    const url = String(input?.url || input);
+    const pending = url.includes('/data/geography/crosswalks/')
+      ? new Promise(resolve => setTimeout(resolve, 2500)) : Promise.resolve();
+    return pending.then(() => nativeFetch(input, init));
+  };
+})()"""
+
+
+def framed_before_overlap_read(browser, base, width, height):
+    context = browser.new_context(viewport={'width': width, 'height': height})
+    context.add_init_script(OBSERVE_MAP)
+    context.add_init_script(DELAY_OVERLAP_READ)
+    try:
+        page = context.new_page()
+        page.goto(near_you_map_url(base) + '?geo=nta2020:MN0401')
+        return selected_map(page)
+    finally:
+        context.close()
+
+
 def hidden_boundary_control(page):
     layers = ['geography-selected-fill', 'geography-selected-line', 'geography-selected-label']
     page.evaluate("""layers => {
@@ -148,6 +173,7 @@ def main():
                 assert retained['q'] == ['rezoning']
                 assert retained['agency'] == ['Planning']
                 assert retained['when'] == ['month']
+                framed_before_overlap_read(browser, base, width, height)
                 print(json.dumps({'viewport':[width,height], 'homepage':initial,'chelsea':selected}), flush=True)
                 context.close()
             browser.close()
