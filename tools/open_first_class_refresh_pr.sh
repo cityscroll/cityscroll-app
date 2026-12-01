@@ -78,6 +78,7 @@ else
   lease="${branch}:"
 fi
 
+bash "$SCRIPT_DIR/check_refresh_mergeability.sh" main "$head_sha"
 git push "--force-with-lease=${lease}" "$remote" "HEAD:${branch}"
 
 existing="$(gh pr list --head "$branch" --state open --json number --jq '.[0].number // ""')"

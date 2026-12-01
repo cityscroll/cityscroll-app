@@ -107,6 +107,35 @@ function advanceMain(f, file) {
   git(upstream, "push", "origin", "main");
 }
 
+function prepareMainAdvance(f, file) {
+  const upstream = join(f.root, "upstream-race");
+  git(f.root, "clone", f.remote, upstream);
+  git(upstream, "config", "user.name", "Upstream");
+  git(upstream, "config", "user.email", "upstream@example.test");
+  writeFileSync(join(upstream, file), '{"vintage":"upstream"}\n');
+  git(upstream, "add", file);
+  git(upstream, "commit", "-m", "Advance main at the publication boundary");
+
+  const realGit = run("sh", ["-c", "command -v git"], f.root).stdout.trim();
+  const marker = join(f.root, "base-fetch-seen");
+  const wrapper = join(f.binDir, "git");
+  writeFileSync(
+    wrapper,
+    [
+      "#!/usr/bin/env bash",
+      '"$REAL_GIT" "$@"',
+      "status=$?",
+      'if [ "$status" -eq 0 ] && [ "$1" = "fetch" ] && [ "${*: -1}" = "refs/heads/main" ] && [ ! -e "$ADVANCE_MARKER" ]; then',
+      '  : > "$ADVANCE_MARKER"',
+      '  "$REAL_GIT" -C "$ADVANCE_MAIN_FROM" push origin main >&2 || exit 1',
+      "fi",
+      "exit \"$status\"",
+    ].join("\n") + "\n",
+  );
+  chmodSync(wrapper, 0o755);
+  return { REAL_GIT: realGit, ADVANCE_MARKER: marker, ADVANCE_MAIN_FROM: upstream };
+}
+
 test("an overlapping main update leaves an existing refresh branch and its PR untouched", () => {
   const f = fixture();
   try {
@@ -116,6 +145,25 @@ test("an overlapping main update leaves an existing refresh branch and its PR un
     advanceMain(f, "site/data/dataset.json");
 
     const result = invoke(f, { GH_OPEN_PR: "1234" });
+
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /site\/data\/dataset\.json/);
+    assert.equal(git(f.work, "ls-remote", f.remote, branch), previousHead);
+    assert.equal(ghCalls(f), "");
+  } finally {
+    rmSync(f.root, { recursive: true, force: true });
+  }
+});
+
+test("a main update after the first base fetch leaves the refresh branch untouched", () => {
+  const f = fixture();
+  try {
+    const branch = "refs/heads/data/first-class-refresh-20260906";
+    git(f.work, "push", "origin", `HEAD:${branch}`);
+    const previousHead = git(f.work, "ls-remote", f.remote, branch);
+    const raceEnv = prepareMainAdvance(f, "site/data/dataset.json");
+
+    const result = invoke(f, { GH_OPEN_PR: "1234", ...raceEnv });
 
     assert.notEqual(result.status, 0);
     assert.match(result.stderr, /site\/data\/dataset\.json/);

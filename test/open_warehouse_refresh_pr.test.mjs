@@ -6,7 +6,9 @@ import { join } from "node:path";
 import test from "node:test";
 
 const scriptPath = new URL("../tools/open_warehouse_refresh_pr.sh", import.meta.url).pathname;
-const openerScript = readFileSync(new URL("../ops/first-class-refresh/run-warehouse-refresh.sh", import.meta.url), "utf8");
+const runnerPath = new URL("../ops/first-class-refresh/run-warehouse-refresh.sh", import.meta.url).pathname;
+const preflightPath = new URL("../ops/first-class-refresh/preflight.sh", import.meta.url).pathname;
+const mergeabilityPath = new URL("../tools/check_refresh_mergeability.sh", import.meta.url).pathname;
 
 const run = (cmd, args, cwd, env = {}) => {
   const result = spawnSync(cmd, args, { cwd, encoding: "utf8", env: { ...process.env, ...env } });
@@ -212,6 +214,103 @@ test("a red existing refresh is not re-armed and leaves predecessors open", () =
   }
 });
 
-test("the warehouse refresh job publishes through the tested opener", () => {
-  assert.match(openerScript, /open_warehouse_refresh_pr\.sh" "\$DATA_BRANCH" "\$DEFAULT_BRANCH" "\$DATA_BRANCH_PREFIX"/);
+test("the warehouse runner preserves its branch when main moves after the first base fetch", () => {
+  const root = mkdtempSync(join(tmpdir(), "warehouse-refresh-runner-"));
+  try {
+    const remote = join(root, "remote.git");
+    const work = join(root, "work");
+    const upstream = join(root, "upstream");
+    const binDir = join(root, "bin");
+    const warehouse = join(root, "warehouse");
+    const marker = join(root, "base-fetch-seen");
+    const openerCalled = join(root, "opener-called");
+    const day = new Date().toISOString().slice(0, 10).replaceAll("-", "");
+    const branch = `refs/heads/data/warehouse-refresh-${day}`;
+
+    run("git", ["init", "--bare", "-b", "main", remote], root);
+    run("git", ["clone", remote, work], root);
+    git(work, "config", "user.email", "warehouse-refresh-test");
+    git(work, "config", "user.name", "Test");
+    mkdirSync(join(work, "ops", "first-class-refresh"), { recursive: true });
+    mkdirSync(join(work, "tools"), { recursive: true });
+    mkdirSync(join(work, "site", "data"), { recursive: true });
+    writeFileSync(join(work, "site", "data", "dataset.json"), '{"vintage":"first"}\n');
+    writeFileSync(join(work, "ops", "first-class-refresh", "run-warehouse-refresh.sh"), readFileSync(runnerPath));
+    writeFileSync(join(work, "ops", "first-class-refresh", "preflight.sh"), readFileSync(preflightPath));
+    writeFileSync(join(work, "tools", "check_refresh_mergeability.sh"), readFileSync(mergeabilityPath));
+    writeFileSync(join(work, "tools", "install_worker_dependencies.sh"), "#!/usr/bin/env bash\nexit 0\n");
+    writeFileSync(join(work, "tools", "with_local_a11y_python.sh"), '#!/usr/bin/env bash\n"$@"\n');
+    writeFileSync(join(work, "tools", "open_warehouse_refresh_pr.sh"), `#!/usr/bin/env bash\n: > "${openerCalled}"\n`);
+    for (const path of [
+      join(work, "ops", "first-class-refresh", "run-warehouse-refresh.sh"),
+      join(work, "tools", "check_refresh_mergeability.sh"),
+      join(work, "tools", "install_worker_dependencies.sh"),
+      join(work, "tools", "with_local_a11y_python.sh"),
+      join(work, "tools", "open_warehouse_refresh_pr.sh"),
+    ]) chmodSync(path, 0o755);
+    git(work, "add", "-A");
+    git(work, "commit", "-m", "Seed refresh runner");
+    git(work, "push", "origin", "main");
+
+    git(work, "checkout", "-b", `data/warehouse-refresh-${day}`);
+    writeFileSync(join(work, "site", "data", "dataset.json"), '{"vintage":"previous"}\n');
+    git(work, "add", "site/data/dataset.json");
+    git(work, "commit", "-m", "Previous warehouse refresh");
+    git(work, "push", "origin", "HEAD");
+    const previousHead = git(work, "ls-remote", remote, branch);
+    git(work, "checkout", "main");
+
+    git(root, "clone", remote, upstream);
+    git(upstream, "config", "user.name", "Upstream");
+    git(upstream, "config", "user.email", "upstream@example.test");
+    writeFileSync(join(upstream, "site", "data", "dataset.json"), '{"vintage":"upstream"}\n');
+    git(upstream, "add", "site/data/dataset.json");
+    git(upstream, "commit", "-m", "Advance main at the warehouse publication boundary");
+
+    mkdirSync(binDir);
+    const realGit = run("sh", ["-c", "command -v git"], root).stdout.trim();
+    writeFileSync(
+      join(binDir, "git"),
+      [
+        "#!/usr/bin/env bash",
+        '"$REAL_GIT" "$@"',
+        "status=$?",
+        'if [ "$status" -eq 0 ] && [ "$1" = "fetch" ] && [ "${*: -1}" = "refs/heads/main" ] && [ ! -e "$ADVANCE_MARKER" ]; then',
+        '  : > "$ADVANCE_MARKER"',
+        '  "$REAL_GIT" -C "$ADVANCE_MAIN_FROM" push origin main >&2 || exit 1',
+        "fi",
+        "exit \"$status\"",
+      ].join("\n") + "\n",
+    );
+    writeFileSync(
+      join(binDir, "node"),
+      [
+        "#!/usr/bin/env bash",
+        'if [[ " $* " == *" --published-paths "* ]]; then printf "site/data/dataset.json\\n"; exit 0; fi',
+        'if [[ " $* " == *" --run-due "* ]]; then printf \'{"vintage":"second"}\\n\' > site/data/dataset.json; fi',
+        "exit 0",
+      ].join("\n") + "\n",
+    );
+    chmodSync(join(binDir, "git"), 0o755);
+    chmodSync(join(binDir, "node"), 0o755);
+    mkdirSync(join(warehouse, "duckdb"), { recursive: true });
+    writeFileSync(join(warehouse, "duckdb", "cityscroll.duckdb"), "fixture");
+
+    const result = run("bash", [join(work, "ops", "first-class-refresh", "run-warehouse-refresh.sh"), "--in-worktree"], work, {
+      PATH: `${binDir}:${process.env.PATH}`,
+      REAL_GIT: realGit,
+      ADVANCE_MARKER: marker,
+      ADVANCE_MAIN_FROM: upstream,
+      CITYSCROLL_REPO: work,
+      CITYSCROLL_WAREHOUSE_ROOT: warehouse,
+    });
+
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /site\/data\/dataset\.json/);
+    assert.equal(git(work, "ls-remote", remote, branch), previousHead);
+    assert.equal(git(work, "ls-remote", remote, "refs/heads/main").split("\t")[0], git(upstream, "rev-parse", "HEAD"));
+    assert.equal(run("test", ["!", "-e", openerCalled], root).status, 0);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });
