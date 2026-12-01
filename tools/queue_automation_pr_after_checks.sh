@@ -9,6 +9,9 @@
 # cancelled required check immediately, and re-verifies the head before arming
 # auto-merge.
 #
+# Refresh callers pass the base branch as the third argument to repeat the
+# mergeability check after CI, just before queue admission.
+#
 # Environment overrides used by the regression test:
 #   AUTOMATION_CHECK_MAX_ATTEMPTS  default 60
 #   AUTOMATION_CHECK_POLL_SECONDS  default 30
@@ -21,6 +24,7 @@ set -euo pipefail
 
 pr_number="${1:-}"
 expected_head="${2:-}"
+refresh_base_branch="${3:-}"
 max_attempts="${AUTOMATION_CHECK_MAX_ATTEMPTS:-60}"
 poll_seconds="${AUTOMATION_CHECK_POLL_SECONDS:-30}"
 head_settle_attempts="${AUTOMATION_HEAD_SETTLE_ATTEMPTS:-10}"
@@ -109,6 +113,10 @@ for ((attempt = 1; attempt <= max_attempts; attempt += 1)); do
   set -e
 
   if [ "$checks_status" -eq 0 ]; then
+    if [ -n "$refresh_base_branch" ]; then
+      script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+      bash "$script_dir/check_refresh_mergeability.sh" "$refresh_base_branch" "$expected_head"
+    fi
     verify_head
     gh pr merge "$pr_number" --auto --match-head-commit "$expected_head"
     echo "Enabled automatic merge for pull request #${pr_number} at ${expected_head} after required checks passed."

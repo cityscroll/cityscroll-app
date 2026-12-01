@@ -168,7 +168,9 @@ fi
 
 git add -- "${commit_paths[@]}"
 git commit --quiet -m "Refresh warehouse-backed resident datasets"
+bash "$SCRIPT_DIR/../../tools/check_refresh_mergeability.sh" "$DEFAULT_BRANCH" HEAD
 echo "force-pushing $DATA_BRANCH (only ever the job's own dated data branch)"
+bash "$SCRIPT_DIR/../../tools/check_refresh_mergeability.sh" "$DEFAULT_BRANCH" HEAD
 git -c pack.threads=1 -c pack.windowMemory=128m -c pack.packSizeLimit=256m push --quiet --force-with-lease origin HEAD
 
 # Opens or updates the pull request on this branch, arms it for the merge

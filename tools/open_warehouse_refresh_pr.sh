@@ -40,7 +40,7 @@ fi
 # script stops and leaves every predecessor open so the next scheduled run can
 # retry without hiding the last known publication path.
 head_sha="$(git rev-parse HEAD)"
-bash "$SCRIPT_DIR/queue_automation_pr_after_checks.sh" "$current_pr" "$head_sha"
+bash "$SCRIPT_DIR/queue_automation_pr_after_checks.sh" "$current_pr" "$head_sha" "$base_branch"
 echo "Queued pull request #${current_pr} at ${head_sha}."
 
 # A dated branch is useful evidence for a particular run, but its pull request
@@ -49,8 +49,11 @@ echo "Queued pull request #${current_pr} at ${head_sha}."
 # close a predecessor that has a comment, a review, or a commit this job did
 # not make itself -- that is no longer purely this job's own output, and a
 # human may be in the middle of using it.
-while IFS= read -r older_pr; do
-  [ -n "$older_pr" ] || continue
+open_prs="$(gh pr list --state open --base "$base_branch" --limit 100 \
+  --json number,headRefName,isCrossRepository \
+  --jq '.[] | select(.isCrossRepository | not) | [.headRefName, .number] | @tsv')"
+while IFS=$'\t' read -r older_branch older_pr; do
+  [[ "$older_branch" == "$branch_prefix"* && "$older_pr" =~ ^[0-9]+$ ]] || continue
   [ "$older_pr" != "$current_pr" ] || continue
   touches="$(gh pr view "$older_pr" --json comments,reviews,commits \
     --jq '(.comments | length) + (.reviews | length) + ((.commits | length) - 1)')"
@@ -61,8 +64,4 @@ while IFS= read -r older_pr; do
   gh pr close "$older_pr" \
     --comment "Superseded by #${current_pr}, which was regenerated from the current main branch and queued for merge."
   echo "Closed superseded warehouse refresh pull request #${older_pr}."
-done < <(
-  gh pr list --state open --base "$base_branch" --limit 100 \
-    --json number,headRefName \
-    --jq --arg prefix "$branch_prefix" '.[] | select(.headRefName | startswith($prefix)) | .number'
-)
+done <<< "$open_prs"

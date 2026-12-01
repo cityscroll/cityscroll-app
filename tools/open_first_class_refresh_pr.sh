@@ -61,6 +61,8 @@ git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 git checkout -b "$branch"
 git add -- "${paths[@]}"
 git commit -m "Refresh first-class resident datasets from their publishers"
+head_sha="$(git rev-parse HEAD)"
+bash "$SCRIPT_DIR/check_refresh_mergeability.sh" main "$head_sha"
 
 # Read the branch as the remote currently holds it. An absent branch is normal
 # on the first run of the day and must not fail the step.
@@ -76,6 +78,7 @@ else
   lease="${branch}:"
 fi
 
+bash "$SCRIPT_DIR/check_refresh_mergeability.sh" main "$head_sha"
 git push "--force-with-lease=${lease}" "$remote" "HEAD:${branch}"
 
 existing="$(gh pr list --head "$branch" --state open --json number --jq '.[0].number // ""')"
@@ -105,11 +108,11 @@ fi
 # reported a problem: polling checks cannot heal the run, and on a heavy
 # acquisition day the wait was what cancelled the job at the wall-clock limit
 # before the rebuild-problem gate could fire.
-head_sha="$(git rev-parse HEAD)"
 if [ "${FIRST_CLASS_SKIP_QUEUE_WAIT:-}" = "1" ]; then
   echo "Rebuild reported a problem; opened pull request #${current_pr} at ${head_sha} without waiting to queue it."
+  exit 0
 else
-  bash "$SCRIPT_DIR/queue_automation_pr_after_checks.sh" "$current_pr" "$head_sha"
+  bash "$SCRIPT_DIR/queue_automation_pr_after_checks.sh" "$current_pr" "$head_sha" main
   echo "Queued pull request #${current_pr} at ${head_sha}."
 fi
 
