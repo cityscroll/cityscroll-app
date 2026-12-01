@@ -22,9 +22,8 @@
  *     --store-dir /tmp/r2-local \
  *     --channel production
  */
-import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -32,15 +31,27 @@ import { fileURLToPath } from "node:url";
 import {
   EVENT_SCHEMA,
   RELEASE_SCHEMA,
+  activeGroupOwning,
   applyReleaseToChannel,
   channelKeyFor,
-  contentMetadataForPath,
   eventKeyFor,
-  normalizeServedDataPath,
-  objectKeyForHash,
   releaseKeyFor,
   validateReleaseManifest,
 } from "../worker/src/lib/data_plane_manifest.mjs";
+import {
+  promoteReleaseGroup,
+  rollbackReleaseGroup,
+  stageReleaseGroup,
+} from "./lib/data_release_group.mjs";
+import { withWriterLock } from "./lib/data_release_writer_lock.mjs";
+import {
+  expandDatasetFiles,
+  hashDatasetFiles,
+  runWithConcurrency,
+  sha256Hex,
+} from "./lib/data_release_files.mjs";
+
+export { expandDatasetFiles };
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DEFAULT_CONCURRENCY = 4;
@@ -59,55 +70,6 @@ function parseRetryAfterMs(headerValue) {
   return null;
 }
 
-async function runWithConcurrency(items, concurrency, workerFn) {
-  if (!items.length) return [];
-  const results = new Array(items.length);
-  const limit = Math.min(Math.max(1, concurrency), items.length);
-  let next = 0;
-  await Promise.all(Array.from({ length: limit }, async () => {
-    while (next < items.length) {
-      const idx = next;
-      next += 1;
-      results[idx] = await workerFn(items[idx], idx);
-    }
-  }));
-  return results;
-}
-
-function sha256Hex(buffer) {
-  return createHash("sha256").update(buffer).digest("hex");
-}
-
-/**
- * Expand a list of file or directory paths (relative to rootDir, under `site/data/...`
- * or `data/...`) into deterministic sorted `{ diskPath, servedPath }` descriptors.
- */
-export function expandDatasetFiles(rootDir, rawPaths) {
-  const expanded = [];
-  const visit = (absPath) => {
-    const stat = statSync(absPath);
-    if (stat.isDirectory()) {
-      for (const entry of readdirSync(absPath, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
-        visit(path.join(absPath, entry.name));
-      }
-      return;
-    }
-    if (!stat.isFile()) return;
-    const rel = path.relative(rootDir, absPath).replaceAll("\\", "/");
-    const stripped = rel.startsWith("site/") ? rel.slice("site/".length) : rel;
-    const servedPath = normalizeServedDataPath(stripped);
-    if (!servedPath) {
-      throw new Error(`dataset path must map under data/: ${rel}`);
-    }
-    expanded.push({ diskPath: absPath, servedPath });
-  };
-  for (const input of rawPaths) {
-    const abs = path.isAbsolute(input) ? input : path.resolve(rootDir, input);
-    if (!existsSync(abs)) throw new Error(`dataset input path does not exist: ${input}`);
-    visit(abs);
-  }
-  return expanded.sort((a, b) => a.servedPath.localeCompare(b.servedPath));
-}
 
 /** Local filesystem object store implementing the same interface as R2. */
 export function createLocalObjectStore(storeDir) {
@@ -122,6 +84,7 @@ export function createLocalObjectStore(storeDir) {
   return {
     kind: "local",
     root,
+    identity: `local:${root}`,
     async has(key) {
       return existsSync(pathFor(key));
     },
@@ -200,6 +163,7 @@ export function createCloudflareR2ApiStore({
 
   return {
     kind: "r2-api",
+    identity: `r2:${accountId}:${bucketName}`,
     accountId,
     bucketName,
     async has(key) {
@@ -261,6 +225,7 @@ export function createWranglerR2Store(bucketName, { wranglerBin = "npx", cwd = R
   };
   return {
     kind: "r2",
+    identity: `r2:wrangler:${bucketName}`,
     bucketName,
     async has(key) {
       const tmp = path.join(os.tmpdir(), `r2-probe-${process.pid}-${Math.random().toString(16).slice(2, 8)}`);
@@ -300,6 +265,19 @@ export function createWranglerR2Store(bucketName, { wranglerBin = "npx", cwd = R
   };
 }
 
+/**
+ * A dataset that belongs to an active release group moves only with its group;
+ * a lone publish or rollback would split the group's coherent cohort.
+ */
+function assertNotGroupMember(channelDoc, datasetId, verb) {
+  const owner = activeGroupOwning(channelDoc, datasetId);
+  if (owner) {
+    throw new Error(
+      `cannot ${verb} ${datasetId} alone: it is a member of active release group ${owner.name}@${owner.group_id}; promote or roll back the whole group`,
+    );
+  }
+}
+
 export async function publishDatasetRelease({
   datasetId,
   paths,
@@ -315,31 +293,12 @@ export async function publishDatasetRelease({
   const expanded = expandDatasetFiles(rootDir, paths);
   if (!expanded.length) throw new Error(`no files matched for dataset ${datasetId}`);
 
-  const hashedFiles = expanded.map(({ diskPath, servedPath }) => {
-    const bytes = readFileSync(diskPath);
-    const sha256 = sha256Hex(bytes);
-    const objectKey = objectKeyForHash(sha256);
-    const meta = contentMetadataForPath(servedPath);
-    return {
-      servedPath,
-      bytes,
-      sha256,
-      objectKey,
-      meta,
-      entry: {
-        served_path: servedPath,
-        object_key: objectKey,
-        sha256,
-        bytes: bytes.byteLength,
-        content_type: meta.content_type,
-        ...(meta.content_encoding ? { content_encoding: meta.content_encoding } : {}),
-      },
-    };
-  });
+  const hashedFiles = hashDatasetFiles(expanded);
 
   const fileEntries = hashedFiles.map((item) => item.entry);
   const contentDigest = sha256Hex(Buffer.from(JSON.stringify(fileEntries)));
   const existingChannel = await store.getJson(channelKeyFor(channel));
+  assertNotGroupMember(existingChannel, datasetId, "publish");
   const previous = existingChannel?.datasets?.[datasetId] || null;
   const unchanged = previous?.manifest_sha256 === contentDigest;
 
@@ -498,6 +457,7 @@ export async function rollbackDatasetRelease({
   if (!existingChannel?.datasets?.[datasetId]) {
     throw new Error(`dataset ${datasetId} is not present in channel ${channel}`);
   }
+  assertNotGroupMember(existingChannel, datasetId, "roll back");
   const current = existingChannel.datasets[datasetId];
   const releaseId = targetReleaseId || current.previous_release_id;
   if (!releaseId) {
@@ -548,11 +508,44 @@ export async function rollbackDatasetRelease({
   };
 }
 
+/**
+ * Production-channel writes through a remote store are restricted to the one
+ * warehouse refresh host. The runner (or an operator running a manual promote
+ * or rollback on that host) names itself in CITYSCROLL_R2_PRODUCTION_WRITER;
+ * hosted CI can never be a production writer. Local stores and other channels
+ * stay callable so tests and previews can rehearse the same code.
+ */
+export function assertProductionWriterAuthority({ channel, store, env = process.env }) {
+  if (channel !== "production" || store.kind === "local") return null;
+  if (env.GITHUB_ACTIONS === "true") {
+    throw new Error("hosted CI is not a production data-plane writer; run this from the warehouse refresh host");
+  }
+  const writer = String(env.CITYSCROLL_R2_PRODUCTION_WRITER || "").trim();
+  if (!writer) {
+    throw new Error("production channel writes require CITYSCROLL_R2_PRODUCTION_WRITER (set by the warehouse refresh runner or the operator on that host)");
+  }
+  return writer;
+}
+
 function parseCli(argv) {
   const parsed = {
     datasetId: null,
     rollbackDatasetId: null,
     targetReleaseId: null,
+    rootDir: null,
+    stageGroup: null,
+    promoteGroup: null,
+    rollbackGroup: null,
+    groupId: null,
+    toGroup: null,
+    producerCommit: null,
+    runId: null,
+    appCommit: null,
+    verifyBytes: false,
+    skipGroupMembers: false,
+    receiptOut: null,
+    lockDir: null,
+    lockWaitMs: 0,
     paths: [],
     registryPath: null,
     tier: null,
@@ -571,6 +564,20 @@ function parseCli(argv) {
     if (arg === "--dataset") parsed.datasetId = argv[++i];
     else if (arg === "--rollback") parsed.rollbackDatasetId = argv[++i];
     else if (arg === "--to-release") parsed.targetReleaseId = argv[++i];
+    else if (arg === "--root-dir") parsed.rootDir = argv[++i];
+    else if (arg === "--stage-group") parsed.stageGroup = argv[++i];
+    else if (arg === "--promote-group") parsed.promoteGroup = argv[++i];
+    else if (arg === "--rollback-group") parsed.rollbackGroup = argv[++i];
+    else if (arg === "--group-id") parsed.groupId = argv[++i];
+    else if (arg === "--to-group") parsed.toGroup = argv[++i];
+    else if (arg === "--producer-commit") parsed.producerCommit = argv[++i];
+    else if (arg === "--run-id") parsed.runId = argv[++i];
+    else if (arg === "--app-commit") parsed.appCommit = argv[++i];
+    else if (arg === "--verify-bytes") parsed.verifyBytes = true;
+    else if (arg === "--skip-group-members") parsed.skipGroupMembers = true;
+    else if (arg === "--receipt-out") parsed.receiptOut = argv[++i];
+    else if (arg === "--lock-dir") parsed.lockDir = argv[++i];
+    else if (arg === "--lock-wait-ms") parsed.lockWaitMs = Number.parseInt(argv[++i], 10) || 0;
     else if (arg === "--path") parsed.paths.push(argv[++i]);
     else if (arg === "--registry") parsed.registryPath = argv[++i];
     else if (arg === "--tier") parsed.tier = argv[++i];
@@ -586,6 +593,12 @@ function parseCli(argv) {
     else throw new Error(`unexpected argument: ${arg}`);
   }
   return parsed;
+}
+
+function emit(value, receiptOut) {
+  const text = `${JSON.stringify(value, null, 2)}\n`;
+  if (receiptOut) writeFileSync(receiptOut, text);
+  process.stdout.write(text);
 }
 
 async function main() {
@@ -606,50 +619,104 @@ async function main() {
     store = createWranglerR2Store(opts.r2Bucket);
   }
   if (!store) throw new Error("specify --store-dir <dir>, --r2-api-bucket <name>, or --r2-bucket <name>");
+  const writer = assertProductionWriterAuthority({ channel: opts.channel, store });
+  const lockOptions = {
+    storeIdentity: store.identity,
+    channel: opts.channel,
+    lockDir: opts.lockDir ? path.resolve(opts.lockDir) : undefined,
+    repoRoot: ROOT,
+    waitMs: opts.lockWaitMs,
+  };
+  const rootDir = opts.rootDir ? path.resolve(opts.rootDir) : ROOT;
+  const readRegistry = () => JSON.parse(readFileSync(path.resolve(opts.registryPath), "utf8"));
+
+  // Release groups lock internally, from the first pointer read through readback.
+  if (opts.stageGroup) {
+    if (!opts.registryPath) throw new Error("--stage-group requires --registry <json>");
+    const commit = opts.producerCommit
+      || spawnSync("git", ["rev-parse", "HEAD"], { cwd: ROOT, encoding: "utf8" }).stdout.trim();
+    emit(await stageReleaseGroup({
+      store, rootDir, registry: readRegistry(), groupName: opts.stageGroup,
+      producerCommit: commit, runId: opts.runId, concurrency: opts.concurrency,
+    }), opts.receiptOut);
+    return;
+  }
+  const groupSwitch = {
+    store, channel: opts.channel, lockDir: lockOptions.lockDir, repoRoot: ROOT, waitMs: opts.lockWaitMs,
+    verifyBytes: opts.verifyBytes, concurrency: opts.concurrency, appCommit: opts.appCommit, writer,
+  };
+  if (opts.promoteGroup) {
+    if (!opts.groupId) throw new Error("--promote-group requires --group-id <id>");
+    emit(await promoteReleaseGroup({ ...groupSwitch, groupName: opts.promoteGroup, groupId: opts.groupId }), opts.receiptOut);
+    return;
+  }
+  if (opts.rollbackGroup) {
+    emit(await rollbackReleaseGroup({ ...groupSwitch, groupName: opts.rollbackGroup, targetGroupId: opts.toGroup }), opts.receiptOut);
+    return;
+  }
+
+  // Single-dataset publication and rollback write the channel pointer too, so
+  // they run under the same exclusive writer lock (a dry run changes nothing).
+  const underLock = (fn) => (opts.dryRun ? fn() : withWriterLock({ ...lockOptions, purpose: "dataset-publish" }, fn));
 
   if (opts.rollbackDatasetId) {
-    const receipt = await rollbackDatasetRelease({
+    const receipt = await underLock(() => rollbackDatasetRelease({
       datasetId: opts.rollbackDatasetId,
       targetReleaseId: opts.targetReleaseId,
       store,
       channel: opts.channel,
-    });
-    process.stdout.write(`${JSON.stringify(receipt, null, 2)}\n`);
+    }));
+    emit(receipt, opts.receiptOut);
     return;
   }
 
   if (opts.registryPath) {
-    const registry = JSON.parse(readFileSync(path.resolve(opts.registryPath), "utf8"));
+    const registry = readRegistry();
+    const grouped = new Set(Object.values(registry.release_groups || {}).flatMap((g) => g.members.map((m) => m.dataset_id)));
     const datasets = (registry.datasets || []).filter((entry) => !opts.tier || opts.tier === "all" || entry.tier === opts.tier);
-    const receipts = [];
-    for (const entry of datasets) {
-      receipts.push(await publishDatasetRelease({
-        datasetId: entry.dataset_id,
-        paths: entry.paths,
-        store,
-        channel: opts.channel,
-        observedAt: opts.observedAt || new Date().toISOString(),
-        concurrency: opts.concurrency,
-        dryRun: opts.dryRun,
-      }));
-    }
-    process.stdout.write(`${JSON.stringify({ channel: opts.channel, tier: opts.tier || "all", datasets: receipts }, null, 2)}\n`);
+    const receipts = await underLock(async () => {
+      const channelDoc = await store.getJson(channelKeyFor(opts.channel));
+      const out = [];
+      for (const entry of datasets) {
+        // A member of an active group moves only with its group. Until a group
+        // is active (or when the caller hands members to groups), members that
+        // are not claimed publish alone exactly as they always have.
+        const owner = activeGroupOwning(channelDoc, entry.dataset_id);
+        if (owner || (opts.skipGroupMembers && grouped.has(entry.dataset_id))) {
+          out.push({ dataset_id: entry.dataset_id, changed: false, skipped: "release_group_member", group: owner ? `${owner.name}@${owner.group_id}` : null });
+          continue;
+        }
+        out.push(await publishDatasetRelease({
+          datasetId: entry.dataset_id,
+          paths: entry.paths,
+          rootDir,
+          store,
+          channel: opts.channel,
+          observedAt: opts.observedAt || new Date().toISOString(),
+          concurrency: opts.concurrency,
+          dryRun: opts.dryRun,
+        }));
+      }
+      return out;
+    });
+    emit({ channel: opts.channel, tier: opts.tier || "all", datasets: receipts }, opts.receiptOut);
     return;
   }
 
   if (!opts.datasetId || !opts.paths.length) {
     throw new Error("specify --dataset <id> and at least one --path <file-or-dir>, or --registry <json>");
   }
-  const receipt = await publishDatasetRelease({
+  const receipt = await underLock(() => publishDatasetRelease({
     datasetId: opts.datasetId,
     paths: opts.paths,
+    rootDir,
     store,
     channel: opts.channel,
     observedAt: opts.observedAt || new Date().toISOString(),
     concurrency: opts.concurrency,
     dryRun: opts.dryRun,
-  });
-  process.stdout.write(`${JSON.stringify(receipt, null, 2)}\n`);
+  }));
+  emit(receipt, opts.receiptOut);
 }
 
 function isMainEntry(argv1, metaUrl) {
@@ -665,6 +732,8 @@ function isMainEntry(argv1, metaUrl) {
 if (isMainEntry(process.argv[1], import.meta.url)) {
   main().catch((error) => {
     console.error(error?.stack || error);
-    process.exitCode = 1;
+    if (error?.receipt) process.stderr.write(`${JSON.stringify(error.receipt, null, 2)}\n`);
+    // 75 (temporary failure): another writer holds the channel; staged work is kept for retry.
+    process.exitCode = error?.code === "WRITER_BLOCKED" ? 75 : 1;
   });
 }
