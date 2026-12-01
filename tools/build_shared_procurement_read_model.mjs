@@ -41,6 +41,11 @@ import {
   verifyFromCheckReceipt,
 } from "./lib/generated_artifact_check_receipt.mjs";
 import { checkNoticeProcurementSubjectsLookup } from "../site/notice_subject_projection.mjs";
+import {
+  NOTICE_SUBJECT_BUCKET_COUNT,
+  NOTICE_SUBJECT_BUCKET_SCHEMA,
+  noticeSubjectBucketPath,
+} from "../capabilities/procurement_lifecycle_spine_read.mjs";
 
 const SPINE = new URL("../site/data/procurement_spine_sources.json", import.meta.url);
 const RETAINED_FAMILIES = new URL("../site/data/passport_sources/retained_contract_families.json", import.meta.url);
@@ -49,6 +54,7 @@ const AWARDS = new URL("../site/data/ocp_awards_warehouse_lookup.json", import.m
 const MODEL_OUT = new URL("../site/data/shared_procurement_read_model.json", import.meta.url);
 const MODEL_SHARD_DIR = new URL("../site/data/shared_procurement_read_model/", import.meta.url);
 const NOTICE_SUBJECTS_OUT = new URL("../site/data/notice_procurement_subjects_lookup.json", import.meta.url);
+const NOTICE_SUBJECT_BUCKET_DIR = new URL("../site/data/notice_procurement_subjects/", import.meta.url);
 const BROWSE_OUT = new URL("../site/data/procurement_browse_rows.json", import.meta.url);
 const BROWSE_QUERY_OUT = new URL("../site/data/procurement_browse_query.json", import.meta.url);
 const BROWSE_QUERY_ROWS_OUT = new URL("../site/data/procurement_browse_query_rows.json", import.meta.url);
@@ -377,6 +383,45 @@ function shardedModelGroup(model) {
   };
 }
 
+// The same notice-to-contract relation as the lookup above, split into small
+// buckets so a Worker answering one notice reads one bucket, not the whole file.
+function noticeSubjectBucketGroup(model) {
+  const lookup = buildSharedProcurementReadModelShardArtifacts(model).noticeSubjects;
+  const buckets = new Map();
+  for (const [noticeId, subjects] of Object.entries(lookup.by_notice || {})) {
+    const path = noticeSubjectBucketPath(noticeId);
+    if (!buckets.has(path)) buckets.set(path, {});
+    buckets.get(path)[noticeId] = subjects.map((subject) => ({
+      procurement_id: subject.procurement_id,
+      href: subject.href,
+    }));
+  }
+  const outputs = [];
+  const names = new Set();
+  for (let index = 0; index < NOTICE_SUBJECT_BUCKET_COUNT; index += 1) {
+    const name = `bucket-${index.toString(16).padStart(2, "0")}.json`;
+    names.add(name);
+    const byNotice = buckets.get(`notice_procurement_subjects/${name}`) || {};
+    outputs.push([
+      new URL(name, NOTICE_SUBJECT_BUCKET_DIR),
+      `${JSON.stringify({
+        schema: NOTICE_SUBJECT_BUCKET_SCHEMA,
+        version: 1,
+        generated_at: lookup.generated_at,
+        source_model_fingerprint: lookup.source_model_fingerprint,
+        by_notice: byNotice,
+      })}\n`,
+    ]);
+  }
+  return {
+    artifactLabel: "stale notice procurement subjects bucket",
+    shardLabel: "stale notice procurement subjects bucket",
+    shardDir: NOTICE_SUBJECT_BUCKET_DIR,
+    expectedNames: names,
+    outputs,
+  };
+}
+
 function browsePopulationShardPath(descriptor) {
   return new URL(`../site/data/${descriptor.path}`, import.meta.url);
 }
@@ -600,6 +645,7 @@ function buildAndEmit() {
   );
   const groups = [
     shardedModelGroup(model),
+    noticeSubjectBucketGroup(model),
     browseCapabilityGroup(model),
     browseQueryGroup(browse, model.coherence_receipt.source_model_fingerprint),
     browsePopulationGroup(browse),

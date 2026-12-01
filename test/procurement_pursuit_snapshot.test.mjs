@@ -171,7 +171,7 @@ test("Fixture D: sparse native solicitation renders identity + agency + stage wi
   assert.ok(object, "S48020 must exist in the shared read model");
   const html = renderProcurementDocument(object, observations);
   assert.ok(html.includes("pursuit-snapshot"), "a sparse native solicitation must still render the snapshot (rule 2 extension)");
-  const snapshotHtml = html.slice(html.indexOf('<section class="pursuit-snapshot"'), html.indexOf("</section>") + "</section>".length);
+  const snapshotHtml = html.slice(html.indexOf('<section class="pursuit-snapshot"'), html.indexOf("</section>", html.indexOf('<section class="pursuit-snapshot"')) + "</section>".length);
   assert.match(snapshotHtml, /CBTC for 6th Ave Line/);
   assert.match(snapshotHtml, /MTA Construction (&amp;|&) Development/);
   assert.match(snapshotHtml, /Current opportunity/); // literal source status

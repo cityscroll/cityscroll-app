@@ -152,6 +152,26 @@ export function composeProcurementBrowseCapabilityContract(envelope, detail) {
   };
 }
 
+/**
+ * The detail shards that can carry one canonical id, found from the manifest's
+ * id ranges alone. The sort is the build's own (`localeCompare`), so a reader
+ * that cannot trust a locale difference at a range edge also gets the
+ * neighbouring shards back to check.
+ */
+export function procurementBrowseCapabilityDetailShardCandidates(manifest, procurementId) {
+  const descriptors = Array.isArray(manifest?.detail_shards) ? manifest.detail_shards : [];
+  const id = String(procurementId ?? "");
+  if (!id) return [];
+  const inRange = [];
+  descriptors.forEach((descriptor, index) => {
+    if (!descriptor?.first_procurement_id || !descriptor?.last_procurement_id) return;
+    if (descriptor.first_procurement_id.localeCompare(id) <= 0 && id.localeCompare(descriptor.last_procurement_id) <= 0) {
+      inRange.push(index);
+    }
+  });
+  return inRange;
+}
+
 function shardEntries(shard, schema) {
   return shard?.schema === schema && Array.isArray(shard?.entries) ? shard.entries : null;
 }

@@ -1,0 +1,41 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/procurement-lifecycle-spine",
+  "status": "implemented",
+  "fingerprint": "procurement-lifecycle-spine.v1",
+  "updated_at": "2026-12-01T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "procurement-lifecycle-spine-projection",
+      "path": "site/procurement_lifecycle_spine.mjs"
+    },
+    {
+      "id": "procurement-lifecycle-spine-view",
+      "path": "site/procurement_lifecycle_spine_view.mjs"
+    },
+    {
+      "id": "procurement-lifecycle-spine-boot",
+      "path": "site/procurement_lifecycle_spine_boot.mjs"
+    },
+    {
+      "id": "procurement-lifecycle-spine-style",
+      "path": "site/procurement_lifecycle_spine.css"
+    },
+    {
+      "id": "procurement-lifecycle-spine-detail-reader",
+      "path": "capabilities/procurement_lifecycle_spine_read.mjs"
+    },
+    {
+      "id": "procurement-lifecycle-spine-tests",
+      "path": "test/procurement_lifecycle_spine.test.mjs"
+    },
+    {
+      "id": "procurement-lifecycle-spine-browser-check",
+      "path": "test/functional/59_procurement_lifecycle_spine.py"
+    },
+    {
+      "id": "procurement-lifecycle-spine-browser-fixture",
+      "path": "test/functional/assets/lifecycle_spine_pages.mjs"
+    }
+  ]
+}

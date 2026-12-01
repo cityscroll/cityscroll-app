@@ -20,6 +20,11 @@ import { procurementObservationIndex, procurementProcessEvents } from "./procure
 import { buildProcurementSourceLookupProjection } from "./procurement_source_lookup_receipt.mjs";
 import { placeFactsForProcurement } from "./procurement_payment_place_context.mjs";
 import { attachProcurementObjectDisplay } from "./procurement_title_normalizer.mjs";
+import {
+  agencyContractCounts,
+  attachProcurementLifecycleSpine,
+  lifecycleAgencyName,
+} from "./procurement_lifecycle_spine.mjs";
 
 export const SHARED_PROCUREMENT_READ_MODEL_SCHEMA = "cityscroll.shared_procurement_read_model.v1";
 export const SHARED_PROCUREMENT_READ_MODEL_VERSION = 1;
@@ -122,6 +127,7 @@ export function buildSharedProcurementReadModel({
   });
   const lookupByObject = new Map(lookupProjection.rows.map((receipt) => [receipt.procurement_id, receipt]));
   const hasLookupMaterializations = Object.keys(lookupMaterializations || {}).length > 0;
+  const spineInputs = [];
   for (const object of rows) {
     const processEvents = procurementProcessEvents(object, observations, observationIndex);
     if (processEvents.length) object.process_events = processEvents;
@@ -152,6 +158,16 @@ export function buildSharedProcurementReadModel({
       (observationIndex.get(ref) || []).map((entry) => entry.observation)
     ));
     attachProcurementObjectDisplay(object, objectObservations);
+    spineInputs.push([object, objectObservations]);
+  }
+  // The lifecycle spine reads the process events and lookup receipt attached
+  // above, and counts each agency over the whole population, so it runs once
+  // every object has been projected.
+  const agencyCounts = agencyContractCounts(
+    spineInputs.map(([object, objectObservations]) => lifecycleAgencyName(object, objectObservations)),
+  );
+  for (const [object, objectObservations] of spineInputs) {
+    attachProcurementLifecycleSpine(object, objectObservations, { agencyCounts });
   }
   return {
     schema: SHARED_PROCUREMENT_READ_MODEL_SCHEMA,

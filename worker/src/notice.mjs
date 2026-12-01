@@ -13,6 +13,7 @@ import {
   NOTICE_GET_REPRESENTATIONS,
   NOTICE_GET_REQUEST_ID_PATTERN,
 } from "../../capabilities/notice_get.mjs";
+import { readNoticeProcurementSubjects, readProcurementLifecycleSpine } from "../../capabilities/procurement_lifecycle_spine_read.mjs";
 
 const CITY_RECORD_SODA = "https://data.cityofnewyork.us/resource/dg92-zbpx.json";
 const NOTICE_ID_RE = NOTICE_GET_REQUEST_ID_PATTERN;
@@ -52,6 +53,35 @@ function json(body, status = 200, cacheControl = "no-store") {
       "X-Content-Type-Options": "nosniff",
     },
   });
+}
+
+const STATIC_DATA_ORIGIN = "https://cityscroll.org";
+
+async function readStaticDataJson(path) {
+  const response = await fetch(`${STATIC_DATA_ORIGIN}${path}`, {
+    headers: { Accept: "application/json" },
+    cf: { cacheTtl: 300, cacheEverything: true },
+  });
+  if (!response.ok) throw new Error(`static data ${response.status}`);
+  return response.json();
+}
+
+/**
+ * The lifecycle spine of the one contract this notice is an accepted record of.
+ * A notice that names no contract, or more than one, carries no spine: the API
+ * never picks between candidates. Any read failure leaves the notice unchanged.
+ */
+export async function readNoticeLifecycleSpine(env, noticeId) {
+  try {
+    const fetchJson = typeof env?.NOTICE_LIFECYCLE_READ === "function" ? env.NOTICE_LIFECYCLE_READ : readStaticDataJson;
+    const subjects = await readNoticeProcurementSubjects(fetchJson, noticeId);
+    if (subjects.length !== 1) return null;
+    const procurementId = String(subjects[0]?.procurement_id || "");
+    const spine = await readProcurementLifecycleSpine(fetchJson, procurementId);
+    return spine ? { procurement_id: procurementId, ...spine } : null;
+  } catch {
+    return null;
+  }
 }
 
 function cacheKey(id) {
@@ -248,9 +278,11 @@ export async function handleNotice(request, env, {
   if (result.availability === "not_yet_public") return json({ ok: false, reason: "not-found", source: result.source, citation: null }, 404);
   if (result.availability === "unavailable") return json({ ok: false, reason: "unavailable", source: result.source, citation: null }, 503);
   const isMaterialized = result.source === "materialized";
+  const lifecycle = await readNoticeLifecycleSpine(env, id);
   const response = json({
     ok: true,
     row: result.notice,
+    ...(lifecycle ? lifecycle : {}),
     ...(isMaterialized ? { civic_time: await readCivicTimeHistory(env, id) } : {}),
     source: result.source,
     generated_at: result.generated_at,

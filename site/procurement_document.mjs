@@ -51,6 +51,8 @@ import {
 import { extractSolicitationProcurementMethod } from "./solicitation_procurement_method.mjs";
 import { buildSolicitationMwbeView } from "./mwbe_goal_surface.mjs";
 import { buildPursuitSnapshot, renderPursuitSnapshotHtml } from "./procurement_pursuit_snapshot.mjs";
+import { buildProcurementLifecycleSpine, isLifecycleStageList } from "./procurement_lifecycle_spine.mjs";
+import { lifecycleSpineAssetTags, renderProcurementLifecycleSpineHtml } from "./procurement_lifecycle_spine_view.mjs";
 import { buyerHistoryComparisonFromSolicitation } from "./buyer_history_pursuit_comparison.mjs";
 import {
   pursuitControlsAssetTags,
@@ -729,6 +731,22 @@ export function renderProcurementDocument(object = {}, observations = [], {
     surface: "procurement",
   });
   const siteLifecycleContextHtml = renderSiteLifecycleContext(siteLifecycleContext);
+  // The canonical five-stage spine. A stored projection is used as published;
+  // it is only recomputed when exact-contract payment evidence is in hand, so
+  // the payments stage and the "Contract payments" section share one figure.
+  const lifecycleSpine = isLifecycleStageList(object?.lifecycle_stages) && !paymentEvidence
+    ? { lifecycle_stages: object.lifecycle_stages, value_delta: object.value_delta || null }
+    : buildProcurementLifecycleSpine(object, observations, { paymentEvidence });
+  const lifecycleSpineHtml = renderProcurementLifecycleSpineHtml({
+    stages: lifecycleSpine.lifecycle_stages,
+    valueDelta: lifecycleSpine.value_delta,
+    events: object?.process_events,
+    entities: [
+      // Typed names only: the linked entity pivots stay in "Contract facts" below.
+      facts.agency ? { type: "Agency", html: esc(facts.agency) } : null,
+      facts.vendor ? { type: "Vendor", html: esc(facts.vendor) } : null,
+    ].filter(Boolean),
+  });
   const factRows = [
     ["Agency", facts.agency, "agency"], ["Vendor", facts.vendor, "vendor"], ["Amount", facts.amount],
     ["Original contract amount", facts.originalAmount], ["Current contract total", facts.currentAmount],
@@ -810,14 +828,15 @@ export function renderProcurementDocument(object = {}, observations = [], {
   }, object);
   const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(facts.title)} · CityScroll</title><link rel="canonical" href="https://cityscroll.org${esc(canonical)}">${renderCivicDocumentAssets("/")}${opportunityMonth ? '<link rel="stylesheet" href="/compact_calendar.css" data-route-style="compact_calendar.css">' : ""}${opportunityMonth ? renderCalendarEventPreviewScript("/") : ""}${pursuitSnapshotHtml ? '<link rel="stylesheet" href="/procurement_pursuit_snapshot.css" data-route-style="procurement_pursuit_snapshot.css">' : ""}${pursuitControlsHtml ? pursuitControlsAssetTags("/") : ""}${relatedContextHtml ? '<link rel="stylesheet" href="/procurement_related_context.css" data-route-style="procurement_related_context.css">' : ""}${projectContextHtml ? '<link rel="stylesheet" href="/procurement_project_context.css" data-route-style="procurement_project_context.css">' : ""}${contractSubstanceHtml ? '<link rel="stylesheet" href="/procurement_contract_substance.css" data-route-style="procurement_contract_substance.css">' : ""}${coverageReader ? '<link rel="stylesheet" href="/coverage_reader_projection.css" data-route-style="coverage_reader_projection.css">' : ""}<script type="module" src="/report_issue.mjs"></script></head>
+<title>${esc(facts.title)} · CityScroll</title><link rel="canonical" href="https://cityscroll.org${esc(canonical)}">${renderCivicDocumentAssets("/")}${opportunityMonth ? '<link rel="stylesheet" href="/compact_calendar.css" data-route-style="compact_calendar.css">' : ""}${opportunityMonth ? renderCalendarEventPreviewScript("/") : ""}${pursuitSnapshotHtml ? '<link rel="stylesheet" href="/procurement_pursuit_snapshot.css" data-route-style="procurement_pursuit_snapshot.css">' : ""}${lifecycleSpineHtml ? lifecycleSpineAssetTags("/") : ""}${pursuitControlsHtml ? pursuitControlsAssetTags("/") : ""}${relatedContextHtml ? '<link rel="stylesheet" href="/procurement_related_context.css" data-route-style="procurement_related_context.css">' : ""}${projectContextHtml ? '<link rel="stylesheet" href="/procurement_project_context.css" data-route-style="procurement_project_context.css">' : ""}${contractSubstanceHtml ? '<link rel="stylesheet" href="/procurement_contract_substance.css" data-route-style="procurement_contract_substance.css">' : ""}${coverageReader ? '<link rel="stylesheet" href="/coverage_reader_projection.css" data-route-style="coverage_reader_projection.css">' : ""}<script type="module" src="/report_issue.mjs"></script></head>
 <body>${renderCivicDocumentMast({ current: "browse" })}<main class="node-document" data-civic-object-kind="procurement" data-procurement-id="${esc(id)}">
 ${renderDocumentContextBack({ fallbackHref: "/browse/contracts/?mode=award", fallbackLabel: "Back to contracts", currentHref })}
 <header class="node-hero"><p class="ftype">Procurement</p><h1>${esc(facts.title)}</h1></header>
-${relatedMonitorPackHtml}
-${procurementIntentLifecycleHtml ? `${procurementIntentLifecycleHtml}\n` : ""}${pursuitSnapshotHtml}
+${lifecycleSpineHtml}
 ${pursuitControlsHtml}
 ${pursuitAliasMapHtml}
+${relatedMonitorPackHtml}
+${procurementIntentLifecycleHtml ? `${procurementIntentLifecycleHtml}\n` : ""}${pursuitSnapshotHtml}
 ${projectContextHtml}
 ${siteLifecycleContextHtml}
 ${relatedContextHtml}

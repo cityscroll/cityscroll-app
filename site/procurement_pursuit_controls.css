@@ -1,12 +1,41 @@
 /* Browser-local Passed/Pursuing note UI on procurement and notice detail pages. */
 
 .pursuit-controls {
-  margin: 1rem 0 1.25rem;
-  padding: 0.9rem 1rem;
+  margin: 0.5rem 0 1rem;
+  padding: 0 1rem;
   border: 1px solid #c9d2d6;
   border-radius: 10px;
   background: #f7fafb;
   max-width: 42rem;
+}
+
+/* A quiet utility: one line when closed, the full form when opened. */
+.pursuit-controls-disclosure > summary {
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #244048;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  list-style: none;
+}
+
+.pursuit-controls-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.pursuit-controls-disclosure > summary:focus-visible {
+  outline: 3px solid #166b70;
+  outline-offset: 2px;
+}
+
+.pursuit-controls-disclosure[open] {
+  padding-bottom: 0.9rem;
+}
+
+.pursuit-controls-disclosure[open] > summary {
+  margin-bottom: 0.5rem;
 }
 
 .pursuit-controls-header {
