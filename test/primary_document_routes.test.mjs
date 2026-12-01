@@ -264,6 +264,15 @@ test("production procurement handler composes the project materialization", asyn
   ), env);
   assert.equal(response.status, 200);
   const html = await response.text();
+  assert.match(html, /Back to contracts/);
+  assert.doesNotMatch(html, /Return to WinCityWork/);
+  const handoff = await edgeWorker.fetch(new Request(
+    `https://cityscroll.org/procurements/${encodeURIComponent(object.procurement_id)}/?from=wincitywork`,
+  ), env);
+  const handoffHtml = await handoff.text();
+  assert.match(handoffHtml, /href="\/wincitywork\/"/);
+  assert.match(handoffHtml, /← Return to WinCityWork/);
+  assert.doesNotMatch(handoffHtml, /Back to contracts/);
   assert.match(html, /BCM-HVAC Upgrades/);
   assert.match(html, /\$19,905,485\.81/);
   assert.match(html, /\$2,116,345\.32/);
@@ -302,6 +311,9 @@ test("production notice handler supplies the project materialization", async () 
     const response = await edgeWorker.fetch(new Request(`https://cityscroll.org/notices/${MUSEUM_REQUEST_ID}/`), env);
     assert.equal(response.status, 200);
     const html = await response.text();
+    assert.ok(Buffer.byteLength(html) < 35000, `notice document is ${Buffer.byteLength(html)} bytes`);
+    assert.match(html, /<h1 class="rolename"/);
+    assert.doesNotMatch(html, /Newest staffing notices|Consolidated digest \(demo\)/);
     assert.match(html, /BCM-HVAC Upgrades/);
     assert.match(html, /ACEDCA215/);
     assert.match(html, /19,905,485|19905485/);
@@ -1190,15 +1202,17 @@ test("Browse landing and every bounded child are exact build outputs with useful
   assert.ok(examCount > 0);
   assert.match(landing, new RegExp(`${examCount} civil-service exams`));
   assert.match(landing, /Choose a type of record, then search or filter that collection\./);
-  // Browse is the filter-first record-family entrance: the built document puts
-  // the family choices ahead of the secondary graph-traversal journey.
-  const landingGrid = landing.indexOf("browse-source-grid");
+  const landingBody = landing.match(/<div class="browse-landing"[\s\S]*?<footer class="browse-source-ledger"[\s\S]*?<\/footer>/)?.[0] || "";
+  assert.ok(landingBody, "the built landing is present");
+  const landingGrid = landingBody.indexOf("browse-source-grid");
   assert.ok(landingGrid > 0, "the built landing renders the record-family grid");
-  for (const traversal of ["data-browse-explore-connections", "Explore connections", "Start a walk", "Graph entry", "data-walk-entry"]) {
-    assert.ok(landing.indexOf(traversal) > landingGrid, `${traversal} follows the record families in the built landing`);
-  }
+  assert.equal((landingBody.match(/class="browse-source-grid"/g) || []).length, 1);
+  assert.equal((landingBody.match(/data-browse-freshness/g) || []).length, 1);
+  assert.match(landingBody, /href="\/guide\/reference\/sources-and-coverage\/"/);
+  assert.match(landingBody, /href="\/wincitywork\/"/);
+  assert.doesNotMatch(landingBody, /data-browse-explore-connections|Official data from|Update date unavailable|◆/);
   for (const route of ["/browse/contracts/", "/browse/zoning/", "/browse/meetings/", "/browse/people/", "/browse/rules/", "/browse/exams/"]) {
-    assert.ok(landing.indexOf(`href="${route}"`) < landing.indexOf("data-browse-explore-connections"), `${route} is reachable before any graph step`);
+    assert.equal((landingBody.match(new RegExp(`href="${route.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`, "g")) || []).length, 1, `${route} appears once`);
   }
   const exams = output("/site/browse/exams/index.html");
   assert.match(exams, /data-browse-surface="exams"/);
@@ -1212,7 +1226,7 @@ test("Browse landing and every bounded child are exact build outputs with useful
   assert.doesNotMatch(exams, /data-browse-object-family="exams"/);
   assert.doesNotMatch(exams, /Coming soon|data-browse-stub/);
 
-  assert.match(landing, /<details class="browse-source-disclosure"><summary>Official data from…<\/summary>/);
+  assert.match(landing, /data-browse-source-trail/);
   assert.doesNotMatch(landing, /every source|source view|source lenses/i);
   assert.deepEqual(detectNodePageCruft(landing), []);
   assert.doesNotMatch(landing, /data-browse-facet="contracts"/);
@@ -1350,8 +1364,9 @@ test("Browse landing counts are labeled with source dates without coverage cavea
   assert.equal(people.children[1].route, "/browse/staffing/");
   const html = renderBrowseLanding(landing);
   assert.match(html, /Updated 2026-08-03/);
-  assert.match(html, /class="ui-constellation-link browse-source-action"/);
-  assert.match(html, /class="ui-static-fact browse-card-sources"/);
+  assert.match(html, /class="browse-source-action" href="\/browse\/contracts\/"/);
+  assert.match(html, /class="browse-source-pill"/);
+  assert.doesNotMatch(html, /◆|Official data from|Update date unavailable|data-browse-explore-connections/);
   assert.doesNotMatch(html, /Counts describe|full historical history|bounded|joined by parcel/i);
 });
 

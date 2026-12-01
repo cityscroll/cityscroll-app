@@ -67,22 +67,21 @@ introduced anywhere, and the observation contract is unchanged.
 
 ## The response path, measured
 
-Measured with `node tools/measure_notice_edge_response.mjs` on this change and
-on the default branch it was cut from (`8a2fba61b`). A "dependent stage" is a
-subrequest that could not begin until an earlier one had settled; subrequests
-issued together share a stage.
+Measured with `node tools/measure_notice_edge_response.mjs`. A "dependent stage"
+is a subrequest that could not begin until an earlier one had settled;
+subrequests issued together share a stage.
 
-| Terminal | Status | Subrequests | Dependent stages before | Dependent stages after |
-| --- | ---: | ---: | ---: | ---: |
-| Record available | 200 | 4 | 2 | 1 |
-| Record absent | 404 | 4 | 2 | 1 |
-| Record unavailable | 503 | 5 | 3 | 2 |
+| Terminal | Status | Subrequests | Dependent stages |
+| --- | ---: | ---: | ---: |
+| Record available | 200 | 3 | 1 |
+| Record absent | 404 | 3 | 1 |
+| Record unavailable | 503 | 4 | 2 |
 
-The record read depends on nothing the three resident reads produce — only on
-the requested id — but it was queued behind them, so every Notice response
-walked one round trip it did not need. It is now issued alongside them. The
-subrequest count, the status, and the cache directive are unchanged on every
-terminal; only the depth of the chain is one shorter.
+The canonical notice is composed in the handler. It does not fetch the homepage
+shell. The record read depends only on the requested id and is issued alongside
+the two resident reads (meeting outcomes and mandate backlinks). The unavailable
+terminal still adds one later stage: the public-source degradation path runs
+only after the record read has failed.
 
 The remaining second stage on the unavailable terminal is real: the public-source
 degradation path runs only when the record read has already failed, so it cannot

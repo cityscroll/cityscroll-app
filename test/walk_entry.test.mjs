@@ -85,9 +85,10 @@ test("Browse landing exposes all measured entry families, including Places", () 
       { id: "places", label: "Places", primaryFacet: null, count: 1, description: "Places", children: [{ id: "near-you", label: "Near you", route: "/near-you/" }] },
     ],
   });
-  assert.match(html, /data-walk-family="money"/);
-  assert.match(html, /data-walk-family="places"/);
+  assert.match(html, /<h3>Money<\/h3>/);
+  assert.match(html, /<h3>Places<\/h3>/);
   assert.match(html, /href="\/near-you\/"/);
+  assert.equal((html.match(/<h3>Places<\/h3>/g) || []).length, 1);
 });
 
 test("the Browse record-search control submits canonical Search state, not traversal metadata", () => {
@@ -167,18 +168,14 @@ test("place labels remain human-readable and coordinate-free", () => {
 
 // --- Browse is the filter-first record-family entrance -----------------------
 
-test("the Browse landing puts record-family choices before graph traversal", () => {
+test("the Browse landing presents each record family once", () => {
   const html = landingHtml();
   const families = html.indexOf("data-browse-families");
   const grid = html.indexOf("browse-source-grid");
-  const explore = html.indexOf("data-browse-explore-connections");
   assert.ok(families >= 0 && grid > families, "the family grid is rendered as its own section");
-  assert.ok(explore > grid, "graph traversal follows the family choices");
-  // Nothing that announces traversal may precede the family choices.
-  for (const marker of ["Graph entry", "Start a walk", "data-walk-entry", "Explore connections"]) {
-    const at = html.indexOf(marker);
-    assert.ok(at > grid, `${marker} appears after the record families, not before them`);
-  }
+  assert.equal((html.match(/class="browse-source-grid"/g) || []).length, 1);
+  assert.equal((html.match(/data-browse-freshness/g) || []).length, 1);
+  assert.doesNotMatch(html, /data-browse-explore-connections|Explore connections|Graph entry|Start a walk|◆/);
 });
 
 test("the Browse landing opens with resident-task language, not graph language", () => {
@@ -209,7 +206,7 @@ test("the three named resident journeys reach their typed collection in one step
     const start = html.indexOf(`<h3>${label}</h3>`);
     const card = html.slice(start, html.indexOf("</article>", start));
     assert.ok(card.includes(`href="${route}"`), `${label} opens ${route} directly`);
-    assert.ok(card.indexOf(`href="${route}"`) < html.indexOf("data-browse-explore-connections"), `${label} needs no intermediate graph step`);
+    assert.equal((card.match(new RegExp(`href="${route}"`, "g")) || []).length, 1, `${label} links once`);
   }
 });
 
@@ -231,23 +228,20 @@ test("advertised family filters name controls the destination actually renders",
   for (const group of BROWSE_GROUPS) {
     assert.ok(html.includes(group.filters), `${group.label} shows its supported refinement`);
   }
-  // The root selects a family; it never grows a universal filter of its own.
-  const root = html.slice(0, html.indexOf("data-browse-explore-connections"));
-  assert.doesNotMatch(root, /<select|<input/, "the root page adds no filter controls of its own");
+  // The directory selects a family; the only control on the page is record search.
+  const directory = html.slice(html.indexOf("data-browse-families"));
+  assert.doesNotMatch(directory, /<select|<input/, "the directory adds no filter controls of its own");
+  assert.match(html, /href="\/wincitywork\/"/);
+  assert.match(html, /data-browse-source-trail/);
+  assert.match(html, /href="\/guide\/reference\/sources-and-coverage\/"/);
 });
 
-test("graph traversal stays reachable as a clearly secondary Explore connections journey", () => {
+test("the Browse landing keeps one source trail and one freshness footer", () => {
   const html = landingHtml();
-  const section = html.slice(html.indexOf("data-browse-explore-connections"));
-  assert.match(section, /<h2 id="browse-explore-connections-heading">Explore connections<\/h2>/);
-  assert.match(section, /Follow the relationships between civic objects/);
-  // Progressive disclosure keeps it from competing with the primary Browse task.
-  assert.match(section, /<details class="browse-explore-disclosure"[^>]*>\s*<summary>Start a walk<\/summary>/);
-  // The traversal contract itself is preserved, not rewritten.
-  assert.match(section, /data-walk-entry/);
-  assert.match(section, /Graph entry/);
-  assert.equal([...section.matchAll(/data-walk-family="/g)].length, 6);
-  assert.match(section, /data-walk-family-state="available"/);
+  assert.equal((html.match(/data-browse-source-trail/g) || []).length, 6);
+  assert.equal((html.match(/data-browse-freshness/g) || []).length, 1);
+  assert.match(html, /Bidding on a city RFP\? Open WinCityWork/);
+  assert.doesNotMatch(html, /Official data from|Update date unavailable/);
 });
 
 test("the Browse landing's Search records form never posts walk state back to Browse", () => {
@@ -266,10 +260,7 @@ test("family coverage states stay honest when a family has no measured count", (
   const html = renderBrowseLanding(buildBrowseLanding({ contracts: { open_as_of: "2026-08-03", notices: [{ request_id: "C1" }] } }));
   assert.match(html, /id="source-contracts"/);
   assert.equal([...html.matchAll(/<article class="browse-source-card"/g)].length, 1, "unmeasured families are not fabricated into cards");
-  const section = html.slice(html.indexOf("data-browse-explore-connections"));
-  assert.match(section, /data-walk-family-state="unknown"/);
-  assert.match(section, /Records not shown/);
-  assert.doesNotMatch(html, /0 records in this family/);
+  assert.doesNotMatch(html, /Records not shown|0 records in this family|Update date unavailable/);
 });
 
 test("an explicit traversal arrival opens the connections disclosure it lands in", () => {

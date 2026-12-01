@@ -3,7 +3,6 @@ import { resolveAgencyIdentity } from "./agency_identity.mjs";
 import { civicInstitutionIdForPartyValue } from "./civic_institution_party_spellings.mjs";
 import { meetingOriginLabel } from "./meeting_origin.mjs";
 import {
-  constellationLink,
   objectCardInteractionProjection,
   officialSourceLink,
   renderObjectCardCopy,
@@ -17,7 +16,7 @@ import {
 } from "./contextual_suggestions.mjs";
 import { normalizeEdgeSummaryRecords, renderEdgeSummaryRail, renderEntityPivotLink } from "./edge_summary.mjs";
 import { renderTraversalPath, traversalFromHref } from "./traversal_path.mjs";
-import { renderWalkEntry } from "./walk_entry.mjs";
+
 import { meetingCanonicalHref } from "./meeting_object_contract.mjs";
 import { meetingsCardInteractionProjection } from "./meetings_card_interaction.mjs";
 import { meetingProcessStage } from "./meetings_explorer.mjs";
@@ -1298,6 +1297,38 @@ export function browseObjectIsReady(card) {
   return typeof card?.count === "number" && Number.isFinite(card.count) && card.count > 0;
 }
 
+function browseSourceTrail(sources) {
+  const parts = String(sources || "").split(" · ").map((part) => part.trim()).filter(Boolean);
+  if (!parts.length) return "";
+  const pills = parts
+    .map((part) => `<span class="browse-source-pill">${esc(part)}</span>`)
+    .join(`<span class="browse-source-trail-join" aria-hidden="true">→</span>`);
+  return `<p class="browse-source-trail" data-browse-source-trail>${pills}</p>`;
+}
+
+function browseLandingAction(child) {
+  if (!child?.route) {
+    return `<span class="browse-child-pill" data-browse-child="${esc(child?.id || "")}">${esc(child?.label || "")}</span>`;
+  }
+  const label = child.linkLabel || `Browse ${String(child.label || "").toLowerCase()}`;
+  return `<a class="browse-source-action" href="${esc(child.route)}">${esc(label)}</a>`;
+}
+
+function browseFreshnessFooter(landing) {
+  const oldest = landing?.oldestSnapshot || "";
+  const newest = landing?.newestSnapshot || "";
+  let vintage = "";
+  if (oldest && newest && oldest !== newest) {
+    vintage = `<p>Updated dates on this page run from ${esc(oldest)} through ${esc(newest)}.</p>`;
+  } else if (newest || oldest) {
+    vintage = `<p>Newest updated date on this page: ${esc(newest || oldest)}.</p>`;
+  }
+  return `<footer class="browse-source-ledger" data-browse-freshness>
+    ${vintage}
+    <p><a href="/guide/reference/sources-and-coverage/">See where these records come from</a></p>
+  </footer>`;
+}
+
 export function renderBrowseLanding(landing) {
   const cards = (landing?.cards || []).filter(browseObjectIsReady).map((card) => {
     const facts = Array.isArray(card.facts) && card.facts.length
@@ -1309,67 +1340,39 @@ export function renderBrowseLanding(landing) {
       .filter((fact) => fact && fact.value != null && fact.label)
       .map((fact) => `${Number(fact.value).toLocaleString("en-US")} ${fact.label}${fact.asOf ? ` as of ${esc(fact.asOf)}` : ""}`)
       .join(" · ");
-    const childLinks = (card.children || []).map((child) => child.route
-      ? constellationLink({
-        href: child.route,
-        label: child.linkLabel || `Browse ${child.label.toLowerCase()}`,
-        className: "browse-source-action",
-        escape: esc,
-      })
-      : `<span class="browse-child-pill" data-browse-child="${esc(child.id)}">${esc(child.label)}</span>`).join("");
+    const childLinks = (card.children || []).map((child) => browseLandingAction(child)).join("");
     return `<article class="browse-source-card" id="source-${esc(card.facet)}">
       ${primary ? `<p class="browse-source-count">${esc(primary)}</p>` : ""}
       <h3>${esc(card.label)}</h3>
       <p class="browse-source-description">${esc(card.description)}</p>
+      ${browseSourceTrail(card.sources)}
       ${card.filters ? `<p class="browse-source-filters" data-browse-family-filters="${esc(card.id)}">${esc(card.filters)}</p>` : ""}
-      <p class="browse-source-asof">${staticFact({ label: card.asOf ? `Updated ${card.asOf}` : "Update date unavailable", className: "browse-card-date", escape: esc })}</p>
-      <details class="browse-source-disclosure"><summary>Official data from…</summary><p>${staticFact({ label: card.sources, className: "browse-card-sources", escape: esc })}</p></details>
+      ${card.asOf ? `<p class="browse-source-asof">${staticFact({ label: `Updated ${card.asOf}`, className: "browse-card-date", escape: esc })}</p>` : ""}
       <div class="browse-source-actions">${childLinks}</div>
     </article>`;
   }).join("");
   const cardGrid = cards ? `<div class="browse-source-grid">${cards}</div>` : "";
-  const walkFamilies = (landing?.cards || []).map((card) => ({
-    id: card.id,
-    label: card.label,
-    kicker: card.label,
-    description: card.description,
-    count: card.count,
-    status: card.count == null ? "unknown" : card.count > 0 ? "available" : "empty",
-    href: browseGroupEntryRoute(card),
-  }));
-  // Browse answers "I want to choose a kind of record and refine a collection",
-  // so the record families own the first viewport. Graph traversal answers a
-  // different question and follows underneath, with its own explicit context.
+  // One directory: each ready record family appears once, with its measured
+  // count and the source names already carried on the family.
   const familySection = cardGrid
     ? `<section class="browse-families" data-browse-families aria-labelledby="browse-families-heading">
       <h2 id="browse-families-heading" class="browse-families-heading">Record types</h2>
       ${cardGrid}
     </section>`
     : "";
-  const walkEntry = renderWalkEntry({
-    source: "browse",
-    families: walkFamilies,
-    actionLabel: "Search records",
-    recordSearch: true,
-    title: "Start from a record, then follow its connections",
-    description: "Search every record type at once to find a starting record, then follow the typed relationships out from it.",
-  });
   return `<div class="browse-landing" data-build-rendered="browse-landing">
     <header class="browse-landing-head">
       <p class="now-kicker">Browse</p>
       <h2>Browse NYC public records</h2>
       <p>Choose a type of record, then search or filter that collection.</p>
+      <p class="browse-product-bridge"><a href="/wincitywork/">Bidding on a city RFP? Open WinCityWork →</a></p>
     </header>
+    <form class="browse-landing-search walk-entry-form" method="get" action="/search/" data-walk-search-form data-walk-record-search="true">
+      <label for="walk-entry-query">What are you looking for?</label>
+      <div class="walk-entry-form-row"><input id="walk-entry-query" name="q" type="search" value="" maxlength="240" autocomplete="off"><button type="submit">Search records</button></div>
+    </form>
     ${familySection}
-    <section class="browse-explore-connections" data-browse-explore-connections aria-labelledby="browse-explore-connections-heading">
-      <h2 id="browse-explore-connections-heading">Explore connections</h2>
-      <p>Follow the relationships between civic objects: a vendor to its contracts, a parcel to its land-use actions, an agency to the rules it publishes.</p>
-      <details class="browse-explore-disclosure" data-browse-explore-disclosure>
-        <summary>Start a walk</summary>
-        ${walkEntry}
-      </details>
-    </section>
-    <script type="module" src="/app/walk-entry.mjs"></script>
+    ${browseFreshnessFooter(landing)}
   </div>`;
 }
 

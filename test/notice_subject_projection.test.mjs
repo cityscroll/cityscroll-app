@@ -188,7 +188,8 @@ test("edge notice render exposes View contract for the pilot and keeps the offic
   assert.match(html, /href="\/procurements\/procurement%3Acontract%3ACT107120258801626"/);
   assert.match(html, />View contract</);
   assert.match(html, /a856-cityrecord\.nyc\.gov\/RequestDetail\/20240829105/);
-  assert.doesNotMatch(html, /href="\/browse\/contracts\/\?mode=award/);
+  assert.match(html, /href="\/browse\/contracts\/\?mode=award"/);
+  assert.match(html, />Back to contracts</);
 });
 
 test("shard publication attaches the reverse-index descriptor without inventing relations", () => {
