@@ -48,6 +48,11 @@ import {
 } from "./report_issue.mjs";
 import { serializeReportTarget } from "./report_target.mjs";
 import { renderPetitionHandoff } from "./rules_petition.mjs";
+import {
+  projectAgencyDossierMap,
+  renderAgencyDossier,
+  renderAgencyPetitionDrawer,
+} from "./agency_dossier_map.mjs";
 
 const clean = (value, max = 500) => String(value ?? "")
   .replace(/[\u0000-\u001f\u007f]/g, " ")
@@ -69,15 +74,6 @@ const CONNECTION_PRESENTATION = Object.freeze({
   statute_duty: Object.freeze({ title: "Statutory mandates", noun: "mandate", action: "View mandates", relation: "requirements assigned to this agency" }),
   certified_to_agency: Object.freeze({ title: "Staffing exams", noun: "exam", action: "View staffing exams", relation: "certified to this agency" }),
 });
-
-const PRIMARY_RECORD_PRIORITY = Object.freeze([
-  "published_by_agency",
-  "hosts_meeting",
-  "issued_rule",
-  "certified_to_agency",
-  "top_vendor_by_award_12mo",
-  "statute_duty",
-]);
 
 function connectionPresentation(record) {
   const configured = CONNECTION_PRESENTATION[record.edge_type] || {};
@@ -123,24 +119,6 @@ export function renderAgencyConnectionCards(records = []) {
     </div>
     <div class="agency-connection-grid">${cards}</div>
   </section>`;
-}
-
-function primaryRecordAction(records) {
-  const connected = records.filter((record) => record?.state === "matched" && recordHref(record));
-  const selected = PRIMARY_RECORD_PRIORITY
-    .map((edgeType) => connected.find((record) => record.edge_type === edgeType))
-    .find(Boolean) || connected[0];
-  if (!selected) return null;
-  return {
-    kind: "link",
-    label: connectionPresentation(selected).action,
-    href: recordHref(selected),
-    className: "civic-object-action",
-  };
-}
-
-function readerDay(value) {
-  return String(value || "").match(/\d{4}-\d{2}-\d{2}/)?.[0] || "";
 }
 
 function agencyDeferredSectionView(view, displayView, activeClaimId, effectiveAsOf, showAsOf) {
@@ -222,6 +200,7 @@ export function renderAgencyConstellationDocument(view, options = {}) {
       ? `Explore ${matched} ${matched === 1 ? "kind" : "kinds"} of public record connected with this agency.`
       : "Public records for this agency appear here when contracts, vendors, meetings, rules, mandates, or staffing exams join to its published identity.");
   const secondaryActions = renderNodeActions([
+    { kind: "link", label: "Connection evidence", href: "#edge-provenance", className: "civic-object-action agency-evidence-action" },
     { kind: "link", label: "Interactive profile", href: view.interactive_profile_href, className: "civic-object-action" },
     { kind: "button", label: "Copy link", attrs: { "data-object-copy": true }, className: "civic-object-action" },
     { kind: "button", label: "Print / save PDF", attrs: { "data-object-print": true }, className: "civic-object-action" },
@@ -265,33 +244,8 @@ export function renderAgencyConstellationDocument(view, options = {}) {
     effectiveAsOf,
     showAsOf,
   });
-  // An exact "Petition this agency" target needs this institution's own
-  // published petition procedure. With only the City-wide form, the action stays
-  // available but is labelled as the general guidance it actually is.
-  const petitionTarget = view.petition_handoff?.action_target || null;
-  const petitionDestination = petitionTarget === "exact_petition_target"
-    ? view.petition_handoff?.official?.institution_procedure_url
-    : (view.petition_handoff?.official?.form_url
-      || view.petition_handoff?.official?.guidance_url
-      || view.petition_handoff?.official?.page_url);
-  const petitionAction = petitionDestination && petitionTarget !== "no_supported_workflow"
-    ? {
-      kind: "source",
-      label: petitionTarget === "exact_petition_target"
-        ? "Petition this agency"
-        : "How to petition a city agency",
-      href: petitionDestination,
-      primary: false,
-      className: "civic-object-action",
-      newTabLabel: "(opens the official page in a new tab)",
-      attrs: { "data-action-target": petitionTarget || "target_unknown" },
-    }
-    : null;
   const primaryActions = renderNodeActions([
     { kind: "link", label: agencyConstellationFollowLabel(view.canonical_id || view.subject_ref), href: view.follow_href, primary: true, className: "civic-object-action" },
-    petitionAction,
-    primaryRecordAction(surfaceEdgeSummary),
-    { kind: "link", label: "Connection evidence", href: "#edge-provenance", className: "civic-object-action agency-evidence-action" },
   ].filter(Boolean), {
     ariaLabel: "Primary agency actions",
     exportClass: "object_actions",
@@ -321,12 +275,11 @@ export function renderAgencyConstellationDocument(view, options = {}) {
   const profileTargetAttr = profileReportTarget ? esc(serializeReportTarget(profileReportTarget)) : "";
   const runtimeSrc = `${assetPrefix.endsWith("/") ? assetPrefix : `${assetPrefix}/`}civic_time_ledger_runtime.mjs`;
   const traversalSrc = `${assetPrefix.endsWith("/") ? assetPrefix : `${assetPrefix}/`}app/traversal.mjs`;
-  const updatedDay = readerDay(displayView.summary.generated_at || view.summary.generated_at);
-  const metadata = [
-    effectiveAsOf ? `Showing records as of ${effectiveAsOf}` : (updatedDay ? `Records updated ${updatedDay}` : ""),
-    showAsOf ? `<a href="${esc(asOfHref(view.path, DEMO_AS_OF_DAY))}" data-ctl-demo-as-of>As of ${DEMO_AS_OF_DAY}</a>` : "",
-  ].filter(Boolean).join(" <span aria-hidden=\"true\">·</span> ");
-  const petition = renderPetitionHandoff(view.petition_handoff, { mode: "agency" });
+  const timeTravel = showAsOf && !effectiveAsOf
+    ? `<p class="agency-time-travel"><a href="${esc(asOfHref(view.path, DEMO_AS_OF_DAY))}" data-ctl-demo-as-of>As of ${DEMO_AS_OF_DAY}</a></p>`
+    : "";
+  const petition = renderAgencyPetitionDrawer(renderPetitionHandoff(view.petition_handoff, { mode: "agency" }));
+  const dossier = renderAgencyDossier(projectAgencyDossierMap(displayView));
   return gateNodePageRender(`<!doctype html>
 <html lang="en">
 <head>
@@ -350,13 +303,15 @@ export function renderAgencyConstellationDocument(view, options = {}) {
       <h1>${esc(title)}</h1>
       ${view.statutory_identity
         ? renderStatutoryInstitutionIdentity(view.statutory_identity)
-        : renderResidentInstitutionIdentity(residentIdentity)}
+        : renderResidentInstitutionIdentity(residentIdentity, { formerNames: "inline" })}
       ${renderRelatedPublicBodiesFor(view.canonical_id || view.id)}
       <p class="node-lede">${esc(lead)}</p>
-      ${metadata ? `<p class="agency-hero-meta">${metadata}</p>` : ""}
     </header>
-    ${primaryActions}
-    ${petition}
+    <div class="agency-primary-bar">
+      ${primaryActions}
+      ${petition}
+    </div>
+    ${dossier}
     <div class="agency-identity-report civic-object-actions" data-agency-report="1" data-report-entity-ref="${esc(view.subject_ref || "")}" data-report-canonical-url="${esc(view.path || "")}" data-report-object-label="${esc(title || "")}"${profileTargetAttr ? ` data-report-profile-target="${profileTargetAttr}"` : ""}${activeClaimId && reportTarget ? ` data-report-claim-id="${esc(activeClaimId)}"` : ""}>${identityReport}</div>
     <script>
 (() => {
@@ -370,6 +325,7 @@ export function renderAgencyConstellationDocument(view, options = {}) {
 })();
     </script>
     ${initialLedger}
+    ${timeTravel}
     ${renderAgencyConstellationStaticSections(sectionView)}
     <div data-civic-object-deferred data-civic-object-deferred-state="loading" role="status">Loading public relationships…</div>
     ${secondaryActions}

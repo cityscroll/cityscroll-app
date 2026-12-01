@@ -516,7 +516,9 @@ test("rendered document is a parcel-shaped civic object with ER basis stamp", ()
   assert.doesNotMatch(html, /class="agency-connection-action"/);
   assert.match(deferred, /class="agency-connection-action">View mandates/);
   const actionNav = html.match(/<nav class="node-actions civic-object-actions agency-primary-actions"[\s\S]*?<\/nav>/)?.[0] || "";
-  assert.match(actionNav, /href="#edge-provenance"/);
+  assert.doesNotMatch(actionNav, /href="#edge-provenance"/);
+  const secondaryNav = html.match(/<nav class="node-actions civic-object-actions agency-secondary-actions"[\s\S]*?<\/nav>/)?.[0] || "";
+  assert.match(secondaryNav, /href="#edge-provenance"/);
   assert.doesNotMatch(html, /class="ui-constellation-link agency-pivot-link"/);
   assert.match(html, /main:not\(:has\(#mandates-conformance\)\) a\[href\$="#mandates-conformance"\]/);
   assert.match(html, /rel="canonical" href="https:\/\/cityscroll\.org\/agencies\/parks-and-recreation\//);
@@ -592,20 +594,30 @@ test("shared agency template leads with compact actions and connected-record car
   assert.match(html, /<header class="node-hero civic-object-hero agency-constellation-hero"/);
   assert.match(html, /<p class="node-kicker civic-object-kicker">Agency constellation<\/p>/);
   assert.doesNotMatch(html, /class="node-pivot civic-object-pivot"/);
-  assert.match(html, /class="agency-hero-meta"/);
+  const hero = html.match(/<header class="node-hero[\s\S]*?<\/header>/)?.[0] || "";
+  assert.doesNotMatch(hero, /class="agency-hero-meta"|Records updated|As of 2024-06-01/);
   assert.match(primaryActions, /aria-label="Primary agency actions"/);
-  assert.equal((primaryActions.match(/<a class="/g) || []).length, 4);
+  assert.equal((primaryActions.match(/<a class="/g) || []).length, 1);
   assert.match(primaryActions, />Follow Parks and Recreation<\/a>/);
-  // Parks publishes no rulemaking-petition procedure of its own, so the action
-  // offers the City's general guidance and carries external-link semantics.
-  assert.match(primaryActions, /class="ui-official-source-link node-action[^"]*"[^>]*target="_blank" rel="noopener noreferrer"/);
-  assert.match(primaryActions, /How to petition a city agency/);
-  assert.match(primaryActions, /data-action-target="action_only_guidance"/);
-  assert.match(primaryActions, /opens the official page in a new tab/);
-  assert.doesNotMatch(primaryActions, />Petition this agency<\/a>/);
-  assert.match(primaryActions, />View contracts<\/a>/);
-  assert.match(primaryActions, /href="#edge-provenance"[^>]*>Connection evidence<\/a>/);
+  // Parks publishes no rulemaking-petition procedure of its own. The guidance
+  // stays in the page, collapsed, with the official links intact.
+  const petitionDrawer = html.match(/<details class="agency-petition-drawer"[\s\S]*?<\/details>/)?.[0] || "";
+  assert.match(petitionDrawer, /<summary>Take action \/ Petition<\/summary>/);
+  assert.doesNotMatch(petitionDrawer.match(/<details[^>]*>/)?.[0] || "", /\sopen/);
+  assert.match(petitionDrawer, /How to petition a city agency/);
+  assert.match(petitionDrawer, /data-action-target="action_only_guidance"/);
+  assert.match(petitionDrawer, /opens the official page in a new tab|Open the official petition form/);
+  assert.doesNotMatch(petitionDrawer, />Petition this agency</);
+  assert.doesNotMatch(primaryActions, />View contracts<\/a>|href="#edge-provenance"/);
   assert.doesNotMatch(primaryActions, /Expected mandate events|Report mandates|Rulemaking mandates|Interactive profile|Copy link|Print|Download/);
+  assert.match(html, /data-agency-dossier-map="1"/);
+  assert.equal((html.match(/data-agency-dossier-tile="/g) || []).length, 6);
+  const mapAt = html.indexOf('data-agency-dossier-map="1"');
+  const petitionAt = html.indexOf('data-petition-drawer="1"');
+  const deferredAt = html.indexOf('data-civic-object-deferred-state="loading"');
+  assert.ok(petitionAt > 0 && mapAt > petitionAt && deferredAt > mapAt);
+  const secondaryActions = html.match(/<nav class="node-actions civic-object-actions agency-secondary-actions"[\s\S]*?<\/nav>/)?.[0] || "";
+  assert.match(secondaryActions, /href="#edge-provenance"[^>]*>Connection evidence<\/a>/);
 
   assert.match(connectedRecords, /<h2 id="agency-connections-heading"[^>]*>Connected records<\/h2>/);
   const parksRules = parksRulesWindow();
@@ -630,8 +642,9 @@ test("shared agency template selects the best available record action and degrad
   const primaryActions = html.match(/<nav class="node-actions civic-object-actions agency-primary-actions"[\s\S]*?<\/nav>/)?.[0] || "";
   const connectedRecords = deferred.match(/<section class="agency-connections"[\s\S]*?<\/section>/)?.[0] || "";
 
-  assert.match(primaryActions, />View staffing exams<\/a>/);
+  assert.doesNotMatch(primaryActions, />View staffing exams<\/a>/);
   assert.doesNotMatch(primaryActions, />View contracts<\/a>/);
+  assert.match(connectedRecords, /class="agency-connection-title">Staffing exams<\/h3>/);
   assert.match(connectedRecords, /1 kind of connected record/);
   assert.equal((connectedRecords.match(/class="agency-connection-card"/g) || []).length, 1);
   assert.match(connectedRecords, /class="agency-connection-title">Staffing exams<\/h3>/);

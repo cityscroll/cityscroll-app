@@ -76,6 +76,7 @@ export function renderAgencyTopVendorsSection(category, source = {}) {
     exportClass: "object_members",
     extraClass: "node-card civic-object-section",
     attrs: {
+      id: "agency-section-vendors",
       "data-agency-constellation-category": category.id,
       "data-status": category.status,
       "data-edge-state": category.status,

@@ -976,6 +976,43 @@ export function buildAgencyEdgeSummary(viewOrCategories, options = {}) {
   }), { source_kind: sourceKind, source_id: sourceId });
 }
 
+function measureOpenSolicitations(identity, moneyOpen, relation) {
+  if (!moneyOpen || typeof moneyOpen !== "object") {
+    return {
+      consulted: false,
+      count: null,
+      as_of: null,
+      source_system: null,
+      total: null,
+    };
+  }
+  const browse = buildAgencyBrowseContract({
+    facet: "contracts",
+    identity,
+    payload: moneyOpen,
+    relation,
+    mode: "open",
+    limit: 1,
+  });
+  if (!browse) {
+    return {
+      consulted: false,
+      count: null,
+      as_of: null,
+      source_system: moneyOpen.source?.system || moneyOpen.source?.name || null,
+      total: null,
+    };
+  }
+  const total = browse.total;
+  return {
+    consulted: true,
+    count: Number.isInteger(total) ? total : null,
+    as_of: browse.asOf || moneyOpen.open_as_of || moneyOpen.generated_at || null,
+    source_system: moneyOpen.source?.system || moneyOpen.source?.name || null,
+    total: total ?? null,
+  };
+}
+
 function categoryDerivedFeatureRollup(category) {
   const totalCount = Object.prototype.hasOwnProperty.call(category || {}, "count")
     ? category.count
@@ -1164,6 +1201,26 @@ export function buildAgencyConstellationView(idOrName, sources = {}) {
       rulesCategory.horizon = horizon;
       rulesCategory.horizon_items = horizon.items;
     }
+  }
+  const contractsCategoryForOpen = categories.find((category) => category.id === "contracts");
+  if (contractsCategoryForOpen) {
+    const openUniverse = contractsCategoryForOpen.universe === "open"
+      && Number.isInteger(contractsCategoryForOpen.count);
+    contractsCategoryForOpen.open_solicitations = openUniverse
+      ? {
+        consulted: true,
+        count: contractsCategoryForOpen.count,
+        as_of: contractsCategoryForOpen.as_of || null,
+        source_system: contractsCategoryForOpen.method || null,
+        total: Number.isInteger(contractsCategoryForOpen.total_count)
+          ? contractsCategoryForOpen.total_count
+          : contractsCategoryForOpen.count,
+      }
+      : measureOpenSolicitations(
+        identity,
+        sources.money_open,
+        contractsCategoryForOpen.relation,
+      );
   }
   const fiscalContext = sources.fiscal_context?.by_agency?.[identity.canonical_id] || null;
   for (const category of categories) {
