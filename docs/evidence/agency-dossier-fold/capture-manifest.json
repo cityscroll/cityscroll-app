@@ -1,16 +1,16 @@
 {
   "schema": "cityscroll.render_capture_manifest.v1",
   "surface": "agency dossier above the fold",
-  "condition": "Headless browser against the repository site directory. The petition drawer starts closed. The six-tile map finishes inside the viewport. No image binary is committed.",
+  "condition": "Headless browser against the repository site directory. The petition drawer starts closed. The six-tile map finishes inside the viewport. No image binary is committed. Revisions name the main commit the change was built on, which stays reachable after a squash merge; the measured documents are those this change introduces.",
   "image_binaries_committed": false,
   "local_image_dir_ignored": "task-scratch capture directory",
-  "repository_revision": "215668b0fd1788100305a8542cf74aef0824f1be",
+  "repository_revision": "3e5ce7e36a4f1ce4aba7d4a9e3c7f562035b1b82",
   "grounded_at": "3e5ce7e36a4f1ce4aba7d4a9e3c7f562035b1b82",
   "captures": [
     {
       "route": "/agencies/parks-and-recreation/",
       "viewport": { "width": 1440, "height": 900 },
-      "revision": "215668b0fd1788100305a8542cf74aef0824f1be",
+      "revision": "3e5ce7e36a4f1ce4aba7d4a9e3c7f562035b1b82",
       "data_vintage": {
         "open_solicitations": "2026-11-30",
         "registered_contracts": "2026-08-18",
@@ -25,7 +25,7 @@
     {
       "route": "/agencies/parks-and-recreation/",
       "viewport": { "width": 390, "height": 844 },
-      "revision": "215668b0fd1788100305a8542cf74aef0824f1be",
+      "revision": "3e5ce7e36a4f1ce4aba7d4a9e3c7f562035b1b82",
       "data_vintage": {
         "open_solicitations": "2026-11-30",
         "registered_contracts": "2026-08-18",
@@ -40,7 +40,7 @@
     {
       "route": "/agencies/housing-preservation-and-development/",
       "viewport": { "width": 1440, "height": 900 },
-      "revision": "215668b0fd1788100305a8542cf74aef0824f1be",
+      "revision": "3e5ce7e36a4f1ce4aba7d4a9e3c7f562035b1b82",
       "data_vintage": {
         "open_solicitations": "2026-11-30",
         "registered_contracts": "2026-08-18",
@@ -54,7 +54,7 @@
     {
       "route": "/agencies/housing-preservation-and-development/",
       "viewport": { "width": 390, "height": 844 },
-      "revision": "215668b0fd1788100305a8542cf74aef0824f1be",
+      "revision": "3e5ce7e36a4f1ce4aba7d4a9e3c7f562035b1b82",
       "data_vintage": {
         "open_solicitations": "2026-11-30",
         "registered_contracts": "2026-08-18",
