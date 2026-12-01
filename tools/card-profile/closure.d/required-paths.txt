@@ -118,6 +118,7 @@ capabilities/people_organizations.mjs
 capabilities/people_organizations_provider.mjs
 capabilities/procurement_browse_capability_read.mjs
 capabilities/procurement_detail_index.mjs
+capabilities/procurement_lifecycle_spine_read.mjs
 capabilities/registry.mjs
 capabilities/research_response_limits.mjs
 capabilities/search_activity.mjs

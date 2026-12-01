@@ -120,7 +120,7 @@ function shardPayload(schema, shardId, entries) {
  * shard that still exceeds the ceiling holds a single entry larger than a whole
  * shard, which no split can fix, so the build stops with the offending path.
  */
-function packShards(entries, { schema, maxShardBytes, pathFor, label }) {
+function packShards(entries, { schema, maxShardBytes, pathFor, label, idRange = false }) {
   const emptyBytes = serializedBytes(shardPayload(schema, "candidate", []));
   const chunks = [];
   let current = { entries: [], bytes: emptyBytes };
@@ -140,6 +140,12 @@ function packShards(entries, { schema, maxShardBytes, pathFor, label }) {
     path: pathFor(index),
     bytes: serializedBytes(shard),
     entry_count: shard.entries.length,
+    // Entries are written in canonical id order, so a shard's first and last id
+    // bracket every id it carries and a reader can find one shard by id alone.
+    ...(idRange && shard.entries.length ? {
+      first_procurement_id: shard.entries[0].procurement_id,
+      last_procurement_id: shard.entries.at(-1).procurement_id,
+    } : {}),
   }));
   for (const descriptor of descriptors) {
     if (descriptor.bytes > maxShardBytes) {
@@ -203,6 +209,12 @@ export function procurementBrowseCapabilityDetail(model, object, observationInde
     lifecycle: object.lifecycle || null,
     ...(Array.isArray(object.lifecycles) ? { lifecycles: object.lifecycles } : {}),
     compatibility: object.compatibility,
+    // Additive lifecycle spine, carried verbatim from the shared read model.
+    ...(Array.isArray(object.lifecycle_stages) ? {
+      lifecycle_stages: object.lifecycle_stages,
+      value_delta: object.value_delta ?? null,
+      related_counts: object.related_counts ?? null,
+    } : {}),
     ...(browseRow
       ? { fields: (() => { const { search_document: _searchDocument, ...fields } = browseRow; return fields; })() }
       : {}),
@@ -351,6 +363,7 @@ export function buildProcurementBrowseCapabilityIndexArtifacts(model, {
     maxShardBytes: detailShardMaxBytes,
     pathFor: procurementBrowseCapabilityDetailShardPath,
     label: "Contracts browse detail",
+    idRange: true,
   });
   // Each filter entry names the shard that carries its detail, so a page reads
   // exactly the shards it needs without the reader having to reproduce the

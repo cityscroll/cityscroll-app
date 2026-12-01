@@ -37,7 +37,7 @@ test("shards retain the read-model contract and round-trip rows and observations
     ],
     generatedAt: "2026-08-20T00:00:00Z",
   });
-  const artifacts = buildSharedProcurementReadModelShardArtifacts(model, { maxShardBytes: 2_000 });
+  const artifacts = buildSharedProcurementReadModelShardArtifacts(model, { maxShardBytes: 4_000 });
   const roundTrip = combineSharedProcurementReadModel(artifacts.manifest, artifacts.shards);
 
   assert.equal(artifacts.manifest.schema, "cityscroll.shared_procurement_read_model.v1");
@@ -48,7 +48,7 @@ test("shards retain the read-model contract and round-trip rows and observations
   assert.deepEqual(roundTrip.observations, model.observations);
   assert.deepEqual(roundTrip.coherence_receipt, model.coherence_receipt);
   for (const shard of artifacts.shards) {
-    assert.ok(Buffer.byteLength(`${JSON.stringify(shard, null, 2)}\n`) <= 2_000);
+    assert.ok(Buffer.byteLength(`${JSON.stringify(shard, null, 2)}\n`) <= 4_000);
   }
 });
 

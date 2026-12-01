@@ -4,6 +4,7 @@ import { handleNotice, prewarmNotices, workerNoticeGet } from "../src/notice.mjs
 import { executeNoticeGet } from "../../capabilities/notice_get.mjs";
 import { handleMcp, mcpNoticeGetInput } from "../src/mcp.mjs";
 import worker from "../src/worker.mjs";
+import { NOTICE_SUBJECT_BUCKET_SCHEMA, noticeSubjectBucketPath } from "../../capabilities/procurement_lifecycle_spine_read.mjs";
 
 const notice = {
   request_id: "20260807001",
@@ -332,5 +333,69 @@ test("read-only prewarm computes without writing the edge cache", async () => {
   } finally {
     if (previousCaches === undefined) delete globalThis.caches;
     else globalThis.caches = previousCaches;
+  }
+});
+
+test("notice endpoint adds the one accepted contract's lifecycle spine and nothing when there is none", async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => { throw new Error("unexpected upstream fetch"); };
+  const stages = ["plan", "solicitation", "award", "registered_contract", "payments"].map((stage) => ({
+    stage,
+    status: stage === "award" ? "observed" : "not_observed",
+    amount: null,
+    date: null,
+    source_ids: [],
+    match_key: null,
+    summary: stage === "award" ? "Award notice · City Record" : "Not observed",
+  }));
+  const procurementId = "procurement:contract:CT000";
+  const manifest = {
+    schema: "cityscroll.procurement_browse_capability_index.v1",
+    detail_shards: [{
+      path: "procurement_browse_capability/detail-000.json",
+      first_procurement_id: procurementId,
+      last_procurement_id: procurementId,
+    }],
+  };
+  const shard = {
+    schema: "cityscroll.procurement_browse_capability_detail_shard.v1",
+    entries: [{ procurement_id: procurementId, lifecycle_stages: stages, value_delta: null, related_counts: { agency_contract_count: 3 } }],
+  };
+  const read = (lookup) => async (path) => {
+    if (path.includes("notice_procurement_subjects")) {
+      return path === `/data/${noticeSubjectBucketPath("20260807001")}`
+        ? { schema: NOTICE_SUBJECT_BUCKET_SCHEMA, by_notice: lookup.by_notice }
+        : { schema: NOTICE_SUBJECT_BUCKET_SCHEMA, by_notice: {} };
+    }
+    if (path === "/data/procurement_browse_capability.json") return manifest;
+    if (path.endsWith("detail-000.json")) return shard;
+    throw new Error(`unexpected read ${path}`);
+  };
+  try {
+    const call = async (lookup) => {
+      const response = await handleNotice(
+        new Request("https://api.cityscroll.org/notice?id=20260807001"),
+        { DB: dbFor(d1Record()), NOTICE_LIFECYCLE_READ: read(lookup) },
+        { nowMs: FIXTURE_NOW, skipCache: true, skipEdgeCacheWrite: true },
+      );
+      assert.equal(response.status, 200);
+      return response.json();
+    };
+    const joined = await call({ by_notice: { 20260807001: [{ procurement_id: procurementId }] } });
+    assert.equal(joined.row.request_id, "20260807001", "the notice row is unchanged");
+    assert.equal(joined.procurement_id, procurementId);
+    assert.equal(joined.lifecycle_stages.length, 5);
+    assert.equal(joined.lifecycle_stages[2].status, "observed");
+    assert.equal(joined.value_delta, null);
+    assert.equal(joined.related_counts.agency_contract_count, 3);
+
+    for (const lookup of [{ by_notice: {} }, { by_notice: { 20260807001: [{ procurement_id: procurementId }, { procurement_id: "procurement:contract:CT111" }] } }]) {
+      const plain = await call(lookup);
+      assert.equal("lifecycle_stages" in plain, false);
+      assert.equal("procurement_id" in plain, false);
+      assert.equal(plain.row.request_id, "20260807001");
+    }
+  } finally {
+    globalThis.fetch = originalFetch;
   }
 });

@@ -24,6 +24,8 @@ export const PURSUIT_CONTROLS_ATTRIBUTE = "data-pursuit-controls";
 export const PURSUIT_CONTROLS_READY_ATTRIBUTE = "data-pursuit-controls-ready";
 export const PURSUIT_CONTROLS_STORAGE_LABEL = "Saved in this browser";
 export const PURSUIT_CONTROLS_HEADING = "Your pursuit note";
+export const PURSUIT_CONTROLS_SUMMARY_LABEL = "Add browser note";
+export const PURSUIT_CONTROLS_SUMMARY_SAVED_LABEL = "Browser note";
 export const PURSUIT_CONTROLS_UNSAVED_MESSAGE =
   "Could not save in this browser. Try again.";
 export const PURSUIT_CONTROLS_CLEARED_MESSAGE = "Cleared for this browser.";
@@ -83,30 +85,36 @@ export function renderPursuitControlsHtml({
   )).join("");
   const noticeAttr = noticeId ? ` data-pursuit-notice-id="${esc(noticeId)}"` : "";
   const aliasAttr = aliasBasis ? ` data-pursuit-alias-basis="${esc(aliasBasis)}"` : "";
+  // The note is a quiet utility: closed by default, below the lifecycle spine.
+  // The failure sentence is never part of the initial markup. Script writes it
+  // into the error slot only after a save the reader asked for did not persist.
   return `<section class="pursuit-controls" ${PURSUIT_CONTROLS_ATTRIBUTE}="1" data-pursuit-matter-ref="${esc(key)}"${noticeAttr}${aliasAttr} aria-labelledby="pursuit-controls-heading">
-  <div class="pursuit-controls-header">
-    <h2 id="pursuit-controls-heading" class="pursuit-controls-heading">${esc(heading)}</h2>
-    <p class="pursuit-controls-storage-label">${esc(storageLabel)}</p>
-  </div>
-  <div class="pursuit-controls-actions" role="group" aria-label="${esc(heading)}">
-    <button type="button" class="act pursuit-controls-decision" data-pursuit-decision="passed">Passed</button>
-    <button type="button" class="act primary pursuit-controls-decision" data-pursuit-decision="pursuing">Pursuing</button>
-    <button type="button" class="act pursuit-controls-clear" data-pursuit-clear hidden>Clear</button>
-  </div>
-  <div class="pursuit-controls-fields">
-    <label class="pursuit-controls-reason-label"><span class="pursuit-controls-field-label">Reason</span>
-      <select data-pursuit-reason>${reasonOptions}</select>
-    </label>
-    <label class="pursuit-controls-note-label"><span class="pursuit-controls-field-label">Note</span>
-      <textarea data-pursuit-note rows="2" maxlength="500" placeholder="Optional note"></textarea>
-    </label>
-  </div>
-  <div class="pursuit-controls-current" data-pursuit-current></div>
-  <p class="pursuit-controls-status" data-pursuit-status role="status" aria-live="polite"></p>
-  <p class="pursuit-controls-error" data-pursuit-error hidden>
-    <span data-pursuit-error-text>${esc(PURSUIT_CONTROLS_UNSAVED_MESSAGE)}</span>
-    <button type="button" class="act pursuit-controls-retry" data-pursuit-retry>Try again</button>
-  </p>
+  <details class="pursuit-controls-disclosure" data-pursuit-disclosure>
+    <summary class="pursuit-controls-summary" data-pursuit-summary><span data-pursuit-summary-text>${esc(PURSUIT_CONTROLS_SUMMARY_LABEL)}</span><span class="pursuit-controls-caret" aria-hidden="true"> ▾</span></summary>
+    <div class="pursuit-controls-header">
+      <h2 id="pursuit-controls-heading" class="pursuit-controls-heading">${esc(heading)}</h2>
+      <p class="pursuit-controls-storage-label">${esc(storageLabel)}</p>
+    </div>
+    <div class="pursuit-controls-actions" role="group" aria-label="${esc(heading)}">
+      <button type="button" class="act pursuit-controls-decision" data-pursuit-decision="passed">Passed</button>
+      <button type="button" class="act primary pursuit-controls-decision" data-pursuit-decision="pursuing">Pursuing</button>
+      <button type="button" class="act pursuit-controls-clear" data-pursuit-clear hidden>Clear</button>
+    </div>
+    <div class="pursuit-controls-fields">
+      <label class="pursuit-controls-reason-label"><span class="pursuit-controls-field-label">Reason</span>
+        <select data-pursuit-reason>${reasonOptions}</select>
+      </label>
+      <label class="pursuit-controls-note-label"><span class="pursuit-controls-field-label">Note</span>
+        <textarea data-pursuit-note rows="2" maxlength="500" placeholder="Optional note"></textarea>
+      </label>
+    </div>
+    <div class="pursuit-controls-current" data-pursuit-current></div>
+    <p class="pursuit-controls-status" data-pursuit-status role="status" aria-live="polite"></p>
+    <p class="pursuit-controls-error" data-pursuit-error role="alert" hidden>
+      <span data-pursuit-error-text></span>
+      <button type="button" class="act pursuit-controls-retry" data-pursuit-retry>Try again</button>
+    </p>
+  </details>
 </section>`;
 }
 
@@ -117,6 +125,8 @@ function hostParts(host) {
     status: host?.querySelector?.("[data-pursuit-status]") || null,
     error: host?.querySelector?.("[data-pursuit-error]") || null,
     errorText: host?.querySelector?.("[data-pursuit-error-text]") || null,
+    summaryText: host?.querySelector?.("[data-pursuit-summary-text]") || null,
+    disclosure: host?.querySelector?.("[data-pursuit-disclosure]") || null,
     current: host?.querySelector?.("[data-pursuit-current]") || null,
     reason: host?.querySelector?.("[data-pursuit-reason]") || null,
     note: host?.querySelector?.("[data-pursuit-note]") || null,
@@ -130,9 +140,12 @@ function setStatus(parts, message, { unsaved = false } = {}) {
   if (parts.error) {
     if (unsaved) {
       parts.error.hidden = false;
-      if (parts.errorText && message) parts.errorText.textContent = message;
+      if (parts.errorText) parts.errorText.textContent = message || PURSUIT_CONTROLS_UNSAVED_MESSAGE;
+      // A failed save the reader just asked for must be seen, not left behind a closed disclosure.
+      if (parts.disclosure) parts.disclosure.open = true;
     } else {
       parts.error.hidden = true;
+      if (parts.errorText) parts.errorText.textContent = "";
     }
   }
 }
@@ -149,6 +162,11 @@ function paintCurrent(parts, store) {
     button.setAttribute("aria-pressed", pressed ? "true" : "false");
   }
   if (parts.clear) parts.clear.hidden = !record;
+  if (parts.summaryText) {
+    parts.summaryText.textContent = badge?.label
+      ? `${PURSUIT_CONTROLS_SUMMARY_SAVED_LABEL}: ${badge.label}`
+      : PURSUIT_CONTROLS_SUMMARY_LABEL;
+  }
   if (parts.reason && record) {
     parts.reason.value = record.reason_code || "";
   }

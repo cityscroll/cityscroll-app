@@ -14,6 +14,8 @@ import { renderMeetingOutcomesFirstPaint } from "./meeting_outcomes_static.mjs";
 import { renderMeetingDocument } from "./meeting_document.mjs";
 import { stampAgendaSegmentIds } from "./meeting_agenda_segments.mjs";
 import { renderProcurementDocument } from "./procurement_document.mjs";
+import { isLifecycleStageList } from "./procurement_lifecycle_spine.mjs";
+import { lifecycleSpineAssetTags, renderProcurementLifecycleSpineHtml } from "./procurement_lifecycle_spine_view.mjs";
 import { buildProjectContextView, renderProjectContextHtml } from "./procurement_project_context.mjs";
 import procurementProjectContextMaterialization from "./data/procurement_project_context.json" with { type: "json" };
 import procurementContractLifecycleMaterialization from "./data/procurement_contract_lifecycle.json" with { type: "json" };
@@ -925,6 +927,23 @@ export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklink
       source: noticeSource,
     }, { className: "notice-vendor-link", escape: esc })
     : "";
+  // The canonical lifecycle spine sits directly beneath the title, ahead of the
+  // browser-local note, and only for a notice whose one contract is known.
+  const noticeLifecycleSpineHtml = isLifecycleStageList(options.lifecycle?.lifecycle_stages)
+    ? renderProcurementLifecycleSpineHtml({
+      stages: options.lifecycle.lifecycle_stages,
+      valueDelta: options.lifecycle.value_delta || null,
+      idPrefix: "notice-lifecycle",
+      entities: [
+        // Typed names only: the linked entity pivots stay in the facts below.
+        { type: "Agency", html: esc(agency) },
+        vendor ? { type: "Vendor", html: esc(vendor) } : null,
+      ].filter(Boolean),
+    })
+    : "";
+  const noticeLifecycleHtml = noticeLifecycleSpineHtml
+    ? `${lifecycleSpineAssetTags("/")}${noticeLifecycleSpineHtml}`
+    : "";
   const attachmentUrl = !row.additional_description_1 ? firstNoticeAttachmentUrl(row) : null;
   const facts = [
     ["Published", row.start_date], ["Event", row.event_date],
@@ -1012,6 +1031,7 @@ export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklink
     <article class="panel route-item" tabindex="-1">
       <p class="ftype">${typeLine}</p>
       <${titleTag} class="rolename" lang="en" dir="ltr">${esc(title)}</${titleTag}>
+      ${noticeLifecycleHtml}
       ${noticeSubjectLinksHTML}
       ${pursuitControlsHtml}
       ${projectPivot}
@@ -1122,7 +1142,18 @@ async function noticeRow(id, readModelOrigin = NOTICE_READ_MODEL) {
     const cacheOutcome = noticeEdgeCacheOutcome(response.headers?.get?.("cf-cache-status"));
     if (response.ok) {
       const payload = await response.json();
-      return { row: payload?.row || null, civic_time: payload?.civic_time || null, cache_outcome: cacheOutcome };
+      return {
+        row: payload?.row || null,
+        civic_time: payload?.civic_time || null,
+        cache_outcome: cacheOutcome,
+        // The same record response may carry the lifecycle of the one contract
+        // this notice belongs to; an older API simply omits it.
+        lifecycle: isLifecycleStageList(payload?.lifecycle_stages) ? {
+          procurement_id: payload.procurement_id || null,
+          lifecycle_stages: payload.lifecycle_stages,
+          value_delta: payload.value_delta || null,
+        } : null,
+      };
     }
     if (response.status === 404) return { row: null, civic_time: null, cache_outcome: cacheOutcome };
   } catch (_error) {
@@ -1287,6 +1318,7 @@ async function handleNotice(request, env, id) {
   const record = await recordRead;
   const row = record.ok ? record.result?.row || null : null;
   const civicTime = record.ok ? record.result?.civic_time || null : null;
+  const noticeLifecycle = record.ok ? record.result?.lifecycle || null : null;
   const upstreamFailed = !record.ok;
   const status = upstreamFailed ? 503 : row ? 200 : 404;
   const kind = row?.type_of_notice_description || row?.section_name || "Public record";
@@ -1319,6 +1351,7 @@ async function handleNotice(request, env, id) {
       currentHref: request.url,
       titleElement: "h1",
       civicTime,
+      lifecycle: noticeLifecycle,
       projectContextMaterialization: procurementProjectContextMaterialization,
       contractLifecycleMaterialization: procurementContractLifecycleMaterialization,
     }),
