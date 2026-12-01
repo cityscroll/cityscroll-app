@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "delivery_tier": "resident-snapshot",
-  "generated_at": "2026-11-30T19:18:04.878Z",
+  "generated_at": "2026-12-01T12:51:53.146Z",
   "source_vintages": {
-    "default_open": "2026-11-30T19:17:16.451Z",
+    "default_open": "2026-12-01T12:51:33.353Z",
     "domain_observations": "2026-08-03T22:31:10.617Z",
-    "award_warehouse": "2026-11-30T19:18:04.878Z"
+    "award_warehouse": "2026-12-01T12:51:53.146Z"
   },
   "count": 380,
   "rows": [
@@ -18,7 +18,15 @@
       "short_title": "SMPD_Materials _Heating Materials (Heating CMA & Boilers/Parts)",
       "pin": "528532",
       "due_date": "2026-12-03T12:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids"
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "SMPD_Materials _Heating Materials (Heating CMA & Boilers/Parts)",
+      "display_title": "SMPD_Materials _Heating Materials (Heating CMA & Boilers/Parts)",
+      "identifiers": {
+        "pin": "528532",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261112004"
+      }
     },
     {
       "request_id": "20261106014",
@@ -29,7 +37,15 @@
       "short_title": "Antifreeze",
       "pin": "85727B0026",
       "due_date": "2026-12-08T10:30:00.000",
-      "selection_method_description": "Competitive Sealed Bids"
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Antifreeze",
+      "display_title": "Antifreeze",
+      "identifiers": {
+        "pin": "85727B0026",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261106014"
+      }
     },
     {
       "request_id": "20261106015",
@@ -40,7 +56,15 @@
       "short_title": "85727B0003: Oil Products - Lubricating, Automotive",
       "pin": "85727B0003",
       "due_date": "2026-12-08T11:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids"
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "85727B0003: Oil Products - Lubricating, Automotive",
+      "display_title": "85727B0003: Oil Products - Lubricating, Automotive",
+      "identifiers": {
+        "pin": "85727B0003",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261106015"
+      }
     },
     {
       "request_id": "20261106025",
@@ -51,7 +75,15 @@
       "short_title": "Electrical System Replacement - 156 South 9th Street, Brooklyn",
       "pin": "80626B0039",
       "due_date": "2026-12-02T13:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids"
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Electrical System Replacement - 156 South 9th Street, Brooklyn",
+      "display_title": "Electrical System Replacement - 156 South 9th Street, Brooklyn",
+      "identifiers": {
+        "pin": "80626B0039",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261106025"
+      }
     },
     {
       "request_id": "20261106019",
@@ -62,7 +94,15 @@
       "short_title": "Request for Bids (\u001aRFB\u001a) for the Sale of Food from Mobile Food Units at Various Parks Citywide",
       "pin": "CWB-2026-A",
       "due_date": "2026-12-11T15:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids"
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Request for Bids (\u001aRFB\u001a) for the Sale of Food from Mobile Food Units at Various Parks Citywide",
+      "display_title": "Request for Bids (\u001aRFB\u001a) for the Sale of Food from Mobile Food Units at Various Parks Citywide",
+      "identifiers": {
+        "pin": "CWB-2026-A",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261106019"
+      }
     },
     {
       "request_id": "20261106026",
@@ -73,7 +113,15 @@
       "short_title": "FMC-ROLLUP DOOR-2027 - Installation and Repair of overhead roll up doors, Citywide",
       "pin": "82627B0008",
       "due_date": "2026-12-10T10:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids"
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "FMC-ROLLUP DOOR-2027 - Installation and Repair of overhead roll up doors, Citywide",
+      "display_title": "FMC-ROLLUP DOOR-2027 - Installation and Repair of overhead roll up doors, Citywide",
+      "identifiers": {
+        "pin": "82627B0008",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261106026"
+      }
     },
     {
       "request_id": "20261028017",
@@ -84,7 +132,15 @@
       "short_title": "Bid 2700023 - Truck Rack and Safety - DOT - Pre-Solicitation Conference",
       "pin": "8572700023",
       "due_date": "2026-12-07T10:30:00.000",
-      "selection_method_description": "Other"
+      "selection_method_description": "Other",
+      "raw_title": "Bid 2700023 - Truck Rack and Safety - DOT - Pre-Solicitation Conference",
+      "display_title": "Bid 2700023 - Truck Rack and Safety - DOT - Pre-Solicitation Conference",
+      "identifiers": {
+        "pin": "8572700023",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261028017"
+      }
     },
     {
       "request_id": "20261102014",
@@ -95,7 +151,15 @@
       "short_title": "Bid 2700018 - Air Conditioners (Window & In-Wall)",
       "pin": "85727B0033",
       "due_date": "2026-12-11T12:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids"
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Bid 2700018 - Air Conditioners (Window & In-Wall)",
+      "display_title": "Bid 2700018 - Air Conditioners (Window & In-Wall)",
+      "identifiers": {
+        "pin": "85727B0033",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261102014"
+      }
     },
     {
       "request_id": "20261023014",
@@ -106,7 +170,15 @@
       "short_title": "SMD Services IDIQ Contract for MAINTENANCE, SERVICE AND REPAIR OF EMERGENCY BACK-UP GENERATORS, AT VARIOUS NYCHA DEVELOPMENTS, CITYWIDE",
       "pin": "528491",
       "due_date": "2026-12-10T10:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids"
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "SMD Services IDIQ Contract for MAINTENANCE, SERVICE AND REPAIR OF EMERGENCY BACK-UP GENERATORS, AT VARIOUS NYCHA DEVELOPMENTS, CITYWIDE",
+      "display_title": "SMD Services IDIQ Contract for MAINTENANCE, SERVICE AND REPAIR OF EMERGENCY BACK-UP GENERATORS, AT VARIOUS NYCHA DEVELOPMENTS, CITYWIDE",
+      "identifiers": {
+        "pin": "528491",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261023014"
+      }
     },
     {
       "request_id": "20261030022",
@@ -117,7 +189,15 @@
       "short_title": "Request for Expressions of Interest for Broadway Malls, W96 Street Building",
       "pin": "M96-EX-2026",
       "due_date": "2026-12-11T14:00:00.000",
-      "selection_method_description": "Request for Information"
+      "selection_method_description": "Request for Information",
+      "raw_title": "Request for Expressions of Interest for Broadway Malls, W96 Street Building",
+      "display_title": "Request for Expressions of Interest for Broadway Malls, W96 Street Building",
+      "identifiers": {
+        "pin": "M96-EX-2026",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261030022"
+      }
     },
     {
       "request_id": "20261027012",
@@ -128,7 +208,15 @@
       "short_title": "Cost Allocation Assessment and Advisory Services",
       "pin": "2158",
       "due_date": "2026-12-02T17:00:00.000",
-      "selection_method_description": "Request for Quote"
+      "selection_method_description": "Request for Quote",
+      "raw_title": "Cost Allocation Assessment and Advisory Services",
+      "display_title": "Cost Allocation Assessment and Advisory Services",
+      "identifiers": {
+        "pin": "2158",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261027012"
+      }
     },
     {
       "request_id": "20261027022",
@@ -139,18 +227,34 @@
       "short_title": "PS_RFP_Mold Assessment Services - PACT/RAD Sites",
       "pin": "528444",
       "due_date": "2026-12-10T14:00:00.000",
-      "selection_method_description": "Request for Proposals"
+      "selection_method_description": "Request for Proposals",
+      "raw_title": "PS_RFP_Mold Assessment Services - PACT/RAD Sites",
+      "display_title": "PS_RFP_Mold Assessment Services - PACT/RAD Sites",
+      "identifiers": {
+        "pin": "528444",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261027022"
+      }
     },
     {
-      "request_id": "20261027023",
+      "request_id": "20261027025",
       "start_date": "2026-11-04T00:00:00.000",
-      "agency_name": "Citywide Administrative Services",
+      "agency_name": "Environmental Protection",
       "type_of_notice_description": "Solicitation",
-      "category_description": "Goods",
-      "short_title": "Pre-Solicitation - Bid# 2700028 - Truck, BEV Utility - DSNY",
-      "pin": "8572700028",
-      "due_date": "2026-11-30T09:00:00.000",
-      "selection_method_description": "Other"
+      "category_description": "Construction/Construction Services",
+      "short_title": "82627B0009-BEPA: GI-CONS-4: Installation of green infrastructure at various NYC Parks in Queens and The Bronx",
+      "pin": "82627B0009",
+      "due_date": "2026-12-15T10:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "82627B0009-BEPA: GI-CONS-4: Installation of green infrastructure at various NYC Parks in Queens and The Bronx",
+      "display_title": "82627B0009-BEPA: GI-CONS-4: Installation of green infrastructure at various NYC Parks in Queens and The Bronx",
+      "identifiers": {
+        "pin": "82627B0009",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261027025"
+      }
     },
     {
       "request_id": "20261027027",
@@ -161,7 +265,15 @@
       "short_title": "82627B0010-BEPA: GI-CONS-7: Installation of Green Infrastructure at Various NYC Parks in Queens and The Bronx",
       "pin": "82627B0010",
       "due_date": "2026-12-08T10:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids"
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "82627B0010-BEPA: GI-CONS-7: Installation of Green Infrastructure at Various NYC Parks in Queens and The Bronx",
+      "display_title": "82627B0010-BEPA: GI-CONS-7: Installation of Green Infrastructure at Various NYC Parks in Queens and The Bronx",
+      "identifiers": {
+        "pin": "82627B0010",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261027027"
+      }
     },
     {
       "request_id": "20261027028",
@@ -172,7 +284,15 @@
       "short_title": "82627B0013-BEPA: GI-CONS-9: Installation of green infrastructure along North and South Conduit in Queens",
       "pin": "82627B0013",
       "due_date": "2026-12-10T10:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids"
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "82627B0013-BEPA: GI-CONS-9: Installation of green infrastructure along North and South Conduit in Queens",
+      "display_title": "82627B0013-BEPA: GI-CONS-9: Installation of green infrastructure along North and South Conduit in Queens",
+      "identifiers": {
+        "pin": "82627B0013",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261027028"
+      }
     },
     {
       "request_id": "20261027010",
@@ -183,7 +303,15 @@
       "short_title": "Correction: Construction Management Services for the Rehabilitation of the Wallkill Blow-off Chamber",
       "pin": "82627P0005",
       "due_date": "2026-12-10T16:00:00.000",
-      "selection_method_description": "Competitive Sealed Proposals"
+      "selection_method_description": "Competitive Sealed Proposals",
+      "raw_title": "Correction: Construction Management Services for the Rehabilitation of the Wallkill Blow-off Chamber",
+      "display_title": "Correction: Construction Management Services for the Rehabilitation of the Wallkill Blow-off Chamber",
+      "identifiers": {
+        "pin": "82627P0005",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261027010"
+      }
     },
     {
       "request_id": "20261023018",
@@ -194,7 +322,15 @@
       "short_title": "06927P0001-APS Community Guardian Program (CGP) Training Services",
       "pin": "06927P0001",
       "due_date": "2026-12-11T14:00:00.000",
-      "selection_method_description": "Competitive Sealed Proposals"
+      "selection_method_description": "Competitive Sealed Proposals",
+      "raw_title": "06927P0001-APS Community Guardian Program (CGP) Training Services",
+      "display_title": "Community Guardian Program (CGP) Training Services",
+      "identifiers": {
+        "pin": "06927P0001",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261023018"
+      }
     },
     {
       "request_id": "20261019013",
@@ -205,7 +341,15 @@
       "short_title": "84127P0002-TD/CSS for Meridian Road over Stream North of Long Island Expressway, Borough of Queens",
       "pin": "84127P0002",
       "due_date": "2026-12-04T14:00:00.000",
-      "selection_method_description": "Competitive Sealed Proposals"
+      "selection_method_description": "Competitive Sealed Proposals",
+      "raw_title": "84127P0002-TD/CSS for Meridian Road over Stream North of Long Island Expressway, Borough of Queens",
+      "display_title": "for Meridian Road over Stream North of Long Island Expressway, Borough of Queens",
+      "identifiers": {
+        "pin": "84127P0002",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261019013"
+      }
     },
     {
       "request_id": "20261015017",
@@ -216,7 +360,15 @@
       "short_title": "85727B0027-2600091 APPARATUS, 100 FT TRACTOR DRAWN AERIEL -FDNY",
       "pin": "85727B0027",
       "due_date": "2026-12-02T10:30:00.000",
-      "selection_method_description": "Competitive Sealed Bids"
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "85727B0027-2600091 APPARATUS, 100 FT TRACTOR DRAWN AERIEL -FDNY",
+      "display_title": "Apparatus, 100 Ft Tractor Drawn Aeriel -FDNY",
+      "identifiers": {
+        "pin": "85727B0027",
+        "epin": "85727B0027-2600091",
+        "contract_id": null,
+        "request_id": "20261015017"
+      }
     },
     {
       "request_id": "20261016008",
@@ -227,7 +379,15 @@
       "short_title": "82627B0022-BEDC-NR-107: Structural improvements to the North River WRRF",
       "pin": "82627B0022",
       "due_date": "2026-12-09T10:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids/Pre-Qualified List"
+      "selection_method_description": "Competitive Sealed Bids/Pre-Qualified List",
+      "raw_title": "82627B0022-BEDC-NR-107: Structural improvements to the North River WRRF",
+      "display_title": "82627B0022-BEDC-NR-107: Structural improvements to the North River WRRF",
+      "identifiers": {
+        "pin": "82627B0022",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261016008"
+      }
     },
     {
       "request_id": "20261014020",
@@ -238,7 +398,15 @@
       "short_title": "82626B0015-BWT-TI-181 Replacement of the Multi-Rake Climber Screen & Degritting System Installation",
       "pin": "82626B0015",
       "due_date": "2026-12-02T10:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids"
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "82626B0015-BWT-TI-181 Replacement of the Multi-Rake Climber Screen & Degritting System Installation",
+      "display_title": "Replacement of the Multi-Rake Climber Screen & Degritting System Installation",
+      "identifiers": {
+        "pin": "82626B0015",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261014020"
+      }
     },
     {
       "request_id": "20261009017",
@@ -249,7 +417,15 @@
       "short_title": "07227P0001-Modernized Commissary Operations",
       "pin": "07227P0001",
       "due_date": "2026-12-07T15:00:00.000",
-      "selection_method_description": "Competitive Sealed Proposals"
+      "selection_method_description": "Competitive Sealed Proposals",
+      "raw_title": "07227P0001-Modernized Commissary Operations",
+      "display_title": "Commissary Operations",
+      "identifiers": {
+        "pin": "07227P0001",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261009017"
+      }
     },
     {
       "request_id": "20261009021",
@@ -260,7 +436,15 @@
       "short_title": "85027P0001-PW348-91,-94_RC for CM/Design/Build for Petroleum Storage Tank Sumps, Citywide",
       "pin": "85027P0001",
       "due_date": "2026-12-03T12:00:00.000",
-      "selection_method_description": "Competitive Sealed Proposals"
+      "selection_method_description": "Competitive Sealed Proposals",
+      "raw_title": "85027P0001-PW348-91,-94_RC for CM/Design/Build for Petroleum Storage Tank Sumps, Citywide",
+      "display_title": "85027P0001-PW348-91,-94_RC for CM/Design/Build for Petroleum Storage Tank Sumps, Citywide",
+      "identifiers": {
+        "pin": "85027P0001",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261009021"
+      }
     },
     {
       "request_id": "20261007024",
@@ -271,7 +455,15 @@
       "short_title": "Requirements Contracts for Public School Athletic League Insurance and Benefits",
       "pin": "R1894040",
       "due_date": "2026-12-09T16:00:00.000",
-      "selection_method_description": "Request for Proposals"
+      "selection_method_description": "Request for Proposals",
+      "raw_title": "Requirements Contracts for Public School Athletic League Insurance and Benefits",
+      "display_title": "Requirements Contracts for Public School Athletic League Insurance and Benefits",
+      "identifiers": {
+        "pin": "R1894040",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261007024"
+      }
     },
     {
       "request_id": "20260923005",
@@ -282,7 +474,15 @@
       "short_title": "Bid Extension: INDEFINITE DELIVERY INDEFINITE QUANTITY (IDIQ) CONTRACT FOR JOB ORDER CONTRACT (JOC) PLUMBING SERVICES AT VARIOUS NYCHA DEVELOPMENTS AND FACILITIES CITYWIDE WITH BOROUGH OF MANHATTAN NEIGHBORHOOD #9 FOCUS",
       "pin": "515813-2",
       "due_date": "2026-12-03T10:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids"
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Bid Extension: INDEFINITE DELIVERY INDEFINITE QUANTITY (IDIQ) CONTRACT FOR JOB ORDER CONTRACT (JOC) PLUMBING SERVICES AT VARIOUS NYCHA DEVELOPMENTS AND FACILITIES CITYWIDE WITH BOROUGH OF MANHATTAN NEIGHBORHOOD #9 FOCUS",
+      "display_title": "Bid Extension: INDEFINITE DELIVERY INDEFINITE QUANTITY (IDIQ) CONTRACT FOR JOB ORDER CONTRACT (JOC) PLUMBING SERVICES AT VARIOUS NYCHA DEVELOPMENTS AND FACILITIES CITYWIDE WITH BOROUGH OF MANHATTAN NEIGHBORHOOD #9 FOCUS",
+      "identifiers": {
+        "pin": "515813-2",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20260923005"
+      }
     },
     {
       "request_id": "20261005018",
@@ -293,7 +493,15 @@
       "short_title": "Bid Extension: Bid Extension #2: SMD_PS_RFP 528414_ FERAL CAT TRAP, NEUTER & RELEASE SERVICES",
       "pin": "523414",
       "due_date": "2026-12-04T14:00:00.000",
-      "selection_method_description": "Request for Proposals"
+      "selection_method_description": "Request for Proposals",
+      "raw_title": "Bid Extension: Bid Extension #2: SMD_PS_RFP 528414_ FERAL CAT TRAP, NEUTER & RELEASE SERVICES",
+      "display_title": "Bid Extension: Bid Extension #2: SMD_PS_RFP 528414_ FERAL CAT TRAP, NEUTER & RELEASE SERVICES",
+      "identifiers": {
+        "pin": "523414",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261005018"
+      }
     },
     {
       "request_id": "20261006017",
@@ -304,18 +512,15 @@
       "short_title": "Bid Extension: 85727B0029-2700014 - Stump Grinder - PARKS",
       "pin": "85727B0029",
       "due_date": "2026-12-01T10:30:00.000",
-      "selection_method_description": "Competitive Sealed Bids"
-    },
-    {
-      "request_id": "20261006031",
-      "start_date": "2026-10-13T00:00:00.000",
-      "agency_name": "NYC Health + Hospitals",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Services (other than human services)",
-      "short_title": "Bid Extension: RFP for Provider Data Management services",
-      "pin": "MHP-1125",
-      "due_date": "2026-11-30T15:00:00.000",
-      "selection_method_description": "Request for Proposals"
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Bid Extension: 85727B0029-2700014 - Stump Grinder - PARKS",
+      "display_title": "Bid Extension: 85727B0029-2700014 - Stump Grinder - PARKS",
+      "identifiers": {
+        "pin": "85727B0029",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261006017"
+      }
     },
     {
       "request_id": "20261002033",
@@ -326,7 +531,15 @@
       "short_title": "Bid Extension: 85727B0025-2600092 - Apparatus, 2000GPM Pumper - FDNY",
       "pin": "85727B0025",
       "due_date": "2026-12-03T10:30:00.000",
-      "selection_method_description": "Competitive Sealed Bids"
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Bid Extension: 85727B0025-2600092 - Apparatus, 2000GPM Pumper - FDNY",
+      "display_title": "Bid Extension: 85727B0025-2600092 - Apparatus, 2000GPM Pumper - FDNY",
+      "identifiers": {
+        "pin": "85727B0025",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261002033"
+      }
     },
     {
       "request_id": "20260929029",
@@ -337,7 +550,15 @@
       "short_title": "Bid Extension: 82627B0004-BEDC OB-144A: Total Residual Chlorine (TRC) Optimization at the Oakwood Beach Wastewater Resource Recovery Facility (WRRF)",
       "pin": "82627B0004",
       "due_date": "2026-12-08T10:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids"
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Bid Extension: 82627B0004-BEDC OB-144A: Total Residual Chlorine (TRC) Optimization at the Oakwood Beach Wastewater Resource Recovery Facility (WRRF)",
+      "display_title": "Bid Extension: 82627B0004-BEDC OB-144A: Total Residual Chlorine (TRC) Optimization at the Oakwood Beach Wastewater Resource Recovery Facility (WRRF)",
+      "identifiers": {
+        "pin": "82627B0004",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20260929029"
+      }
     },
     {
       "request_id": "20260930019",
@@ -348,7 +569,15 @@
       "short_title": "Strategic Planning Services",
       "pin": "2145",
       "due_date": "2026-12-09T17:00:00.000",
-      "selection_method_description": "Request for Proposals"
+      "selection_method_description": "Request for Proposals",
+      "raw_title": "Strategic Planning Services",
+      "display_title": "Strategic Planning Services",
+      "identifiers": {
+        "pin": "2145",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20260930019"
+      }
     },
     {
       "request_id": "20260928015",
@@ -359,7 +588,15 @@
       "short_title": "Brooklyn Navy Yard Building 203 Boiler Plant and Building 365 Substation & Boiler Projects",
       "pin": "000351",
       "due_date": "2026-12-04T12:00:00.000",
-      "selection_method_description": "Request for Proposals"
+      "selection_method_description": "Request for Proposals",
+      "raw_title": "Brooklyn Navy Yard Building 203 Boiler Plant and Building 365 Substation & Boiler Projects",
+      "display_title": "Brooklyn Navy Yard Building 203 Boiler Plant and Building 365 Substation & Boiler Projects",
+      "identifiers": {
+        "pin": "000351",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20260928015"
+      }
     },
     {
       "request_id": "20260923029",
@@ -370,7 +607,15 @@
       "short_title": "Randall's Island Sports/Recreation and Food Service Facility",
       "pin": "M104-DR-2026",
       "due_date": "2026-12-08T15:00:00.000",
-      "selection_method_description": "Competitive Sealed Proposals"
+      "selection_method_description": "Competitive Sealed Proposals",
+      "raw_title": "Randall's Island Sports/Recreation and Food Service Facility",
+      "display_title": "Randall's Island Sports/Recreation and Food Service Facility",
+      "identifiers": {
+        "pin": "M104-DR-2026",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20260923029"
+      }
     },
     {
       "request_id": "20260922020",
@@ -381,7 +626,15 @@
       "short_title": "Bid Extension: 82626B0065-BEDC - CSO-GC-SFS-OH-CP3 Construction of CSO Facilities for Gowanus Canal",
       "pin": "82626B0065",
       "due_date": "2026-12-10T10:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids/Pre-Qualified List"
+      "selection_method_description": "Competitive Sealed Bids/Pre-Qualified List",
+      "raw_title": "Bid Extension: 82626B0065-BEDC - CSO-GC-SFS-OH-CP3 Construction of CSO Facilities for Gowanus Canal",
+      "display_title": "Bid Extension: 82626B0065-BEDC - CSO-GC-SFS-OH-CP3 Construction of CSO Facilities for Gowanus Canal",
+      "identifiers": {
+        "pin": "82626B0065",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20260922020"
+      }
     },
     {
       "request_id": "20260917021",
@@ -392,7 +645,34 @@
       "short_title": "Bid Extension: NYC H+H/Queens - Dialysis Space Construction",
       "pin": "34202301_Queens Dial",
       "due_date": "2026-12-09T11:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids"
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Bid Extension: NYC H+H/Queens - Dialysis Space Construction",
+      "display_title": "Bid Extension: NYC H+H/Queens - Dialysis Space Construction",
+      "identifiers": {
+        "pin": "34202301_Queens Dial",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20260917021"
+      }
+    },
+    {
+      "request_id": "20260901018",
+      "start_date": "2026-09-14T00:00:00.000",
+      "agency_name": "Information Technology and Telecommunications",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Services (other than human services)",
+      "short_title": "Bid Extension: Leveraging Ground-Scanning Technology to Build Understanding of Underground Infrastructure in New York City",
+      "pin": "85827Y1399",
+      "due_date": "2026-12-14T17:00:00.000",
+      "selection_method_description": "Request for Information",
+      "raw_title": "Bid Extension: Leveraging Ground-Scanning Technology to Build Understanding of Underground Infrastructure in New York City",
+      "display_title": "Bid Extension: Leveraging Ground-Scanning Technology to Build Understanding of Underground Infrastructure in New York City",
+      "identifiers": {
+        "pin": "85827Y1399",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20260901018"
+      }
     },
     {
       "request_id": "20260825035",
@@ -403,7 +683,15 @@
       "short_title": "Bid Extension: Loading Dock + Morgue at South Brooklyn Health, Brooklyn, NY",
       "pin": "26202503",
       "due_date": "2026-12-03T11:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids"
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Bid Extension: Loading Dock + Morgue at South Brooklyn Health, Brooklyn, NY",
+      "display_title": "Bid Extension: Loading Dock + Morgue at South Brooklyn Health, Brooklyn, NY",
+      "identifiers": {
+        "pin": "26202503",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20260825035"
+      }
     },
     {
       "request_id": "20260826038",
@@ -414,7 +702,15 @@
       "short_title": "Bid Extension: 85625P0004-RFP Appraisal of Real Estate",
       "pin": "85625P0004",
       "due_date": "2026-12-09T14:00:00.000",
-      "selection_method_description": "Competitive Sealed Proposals"
+      "selection_method_description": "Competitive Sealed Proposals",
+      "raw_title": "Bid Extension: 85625P0004-RFP Appraisal of Real Estate",
+      "display_title": "Bid Extension: 85625P0004-RFP Appraisal of Real Estate",
+      "identifiers": {
+        "pin": "85625P0004",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20260826038"
+      }
     },
     {
       "request_id": "20260727023",
@@ -6793,7 +7089,15 @@
       "short_title": "Bid Extension: Requirement Contract for Electrical Installations and Repair",
       "pin": "B5721040",
       "due_date": "2026-12-10T16:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids"
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Bid Extension: Requirement Contract for Electrical Installations and Repair",
+      "display_title": "Bid Extension: Requirement Contract for Electrical Installations and Repair",
+      "identifiers": {
+        "pin": "B5721040",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20260319032"
+      }
     },
     {
       "request_id": "20260226026",
@@ -6817,7 +7121,15 @@
       "short_title": "Bid Extension: Requirements Contract for Central Station Monitoring of Fire Alarm Systems",
       "pin": "B5710040",
       "due_date": "2026-12-03T16:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids"
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Bid Extension: Requirements Contract for Central Station Monitoring of Fire Alarm Systems",
+      "display_title": "Bid Extension: Requirements Contract for Central Station Monitoring of Fire Alarm Systems",
+      "identifiers": {
+        "pin": "B5710040",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20260130016"
+      }
     },
     {
       "request_id": "20251001027",
@@ -6828,7 +7140,15 @@
       "short_title": "Bid Extension: Requirements Contract for Cleaning Products and Supplies",
       "pin": "B5954040",
       "due_date": "2026-12-09T16:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids"
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Bid Extension: Requirements Contract for Cleaning Products and Supplies",
+      "display_title": "Bid Extension: Requirements Contract for Cleaning Products and Supplies",
+      "identifiers": {
+        "pin": "B5954040",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20251001027"
+      }
     }
   ]
 }
