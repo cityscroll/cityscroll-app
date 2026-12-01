@@ -1,4 +1,9 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":55,"first_ordinal":92967,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":55,"first_ordinal":92962,"entries":[
+{"s":"MCCANDLESS COLLECTION","n":[["MCCANDLESS COLLECTION INC",1]],"x":{"irs":{"r":1,"i":["920525529"],"z":["10016"]}}},
+{"s":"MCCANDLISH HOLTON","n":[["MCCANDLISH HOLTON PC",2]],"x":{"cbr":{"r":1,"a":578025,"l":"2025-12-04","i":["MA104020269675445"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["MCCANDLISH HOLTON PC"]}}},
+{"s":"MCCANN CAVEN GOLF COURSES","n":[["MCCANN CAVEN GOLF COURSES INC",1]],"x":{"irs":{"r":1,"i":["141580094"],"z":["12603"]}}},
+{"s":"MCCANN CHARITABLE FOUNDATION","n":[["MCCANN CHARITABLE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["113328892"],"z":["11753"]}}},
+{"s":"MCCANN FOUNDATION","n":[["MCCANN FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["146046784"],"z":["12601"]}}},
 {"s":"MCCANN SYSTEMS","n":[["MCCANN SYSTEMS, LLC",2],["MCCANN SYSTEMS LLC",1]],"x":{"ocp":{"r":1,"a":534011,"l":"2022-07-07","i":["20220701102"]},"ppt":{"r":1,"a":969797,"l":"2022-06-30","i":["CT1-858-20238800551"]},"dbe":{"r":1,"i":["MCCANN SYSTEMS LLC"]}}},
 {"s":"MCCANN SYSTEMS L L C","n":[["MCCANN SYSTEMS, L.L.C.",1]],"x":{"dol":{"r":1,"i":["24-64NRZ-CR"],"z":["08837"]}}},
 {"s":"MCCAREY LANDSCAPING","n":[["McCarey Landscaping Inc",9],["McCarey Landscaping, Inc.",2],["MCCAREY LANDSCAPING INC.",1]],"x":{"ocp":{"r":3,"a":4501463.43,"l":"2026-08-27","i":["20260820027","20251224008","20220831103"]},"cbr":{"r":2,"a":3870296.14,"l":"2026-08-20","i":["CT182720278802435","CT182720268803119"],"m":["Women (Non-Minority)"]},"ppt":{"r":2,"a":3001463.57,"l":"2025-12-23","i":["CT1-827-20268803119","CT1-827-20238802185"]},"cbv":{"r":2,"l":"2026-08-20","i":["CT182720278802435","CT182720268803119"],"m":["Women (Non-Minority)"]},"dbe":{"r":1,"i":["MCCAREY LANDSCAPING INC."]},"sbs":{"r":1,"i":["14358"],"z":["10941"],"p":["WBE"]},"dol":{"r":1,"i":["26-63SEE-CR"],"z":["10941"]}}},
@@ -1608,7 +1613,7 @@
 {"s":"METROPOLITAN SEWER","n":[["METROPOLITAN SEWER INC.",1],["Metropolitan Sewer Inc.",1]],"x":{"dol":{"r":1,"i":["25-651AJ-CR"],"z":["10461"]},"sca":{"r":1,"i":["METROPOLITAN SEWER INC."],"z":["10461"]}}},
 {"s":"METROPOLITAN SOCIETY OF NATURAL HISTORIANS","n":[["METROPOLITAN SOCIETY OF NATURAL HISTORIANS",1]],"x":{"irs":{"r":1,"i":["473399715"],"z":["11385"]}}},
 {"s":"METROPOLITAN SOCIETY OF PSYCHOANALYTIC PSYCHOTHERAPISTS IN","n":[["METROPOLITAN SOCIETY OF PSYCHOANALYTIC PSYCHOTHERAPISTS IN",1]],"x":{"irs":{"r":1,"i":["922409420"],"z":["11103"]}}},
-{"s":"METROPOLITAN STRATEGIES AND SOLUTIONS","n":[["METROPOLITAN STRATEGIES AND SOLUTIONS LLC",3],["Metropolitan Strategies and Solutions LLC",3],["METROPOLITAN STRATEGIES AND SOLUTIONS, LLC",1]],"x":{"ocp":{"r":3,"a":4500000,"l":"2026-10-30","i":["20261023019","20240731121","20240321101"]},"cbr":{"r":2,"a":3000000,"l":"2026-10-23","i":["CT182720278803408","CT182720251401383"],"m":["Black American","Non-M/WBE"]},"dbe":{"r":1,"i":["METROPOLITAN STRATEGIES AND SOLUTIONS LLC"]},"sbs":{"r":1,"i":["338928"],"z":["11201"],"p":["MBE"]}}},
+{"s":"METROPOLITAN STRATEGIES AND SOLUTIONS","n":[["METROPOLITAN STRATEGIES AND SOLUTIONS LLC",4],["Metropolitan Strategies and Solutions LLC",3],["METROPOLITAN STRATEGIES AND SOLUTIONS, LLC",1]],"x":{"ocp":{"r":3,"a":4500000,"l":"2026-10-30","i":["20261023019","20240731121","20240321101"]},"cbr":{"r":2,"a":3000000,"l":"2026-10-23","i":["CT182720278803408","CT182720251401383"],"m":["Black American","Non-M/WBE"]},"cbv":{"r":1,"l":"2026-10-23","i":["CT182720278803408"],"m":["Black American"]},"dbe":{"r":1,"i":["METROPOLITAN STRATEGIES AND SOLUTIONS LLC"]},"sbs":{"r":1,"i":["338928"],"z":["11201"],"p":["MBE"]}}},
 {"s":"METROPOLITAN SUPPORT","n":[["METROPOLITAN SUPPORT CORPORATION",1]],"x":{"irs":{"r":1,"i":["822443831"],"z":["10452"]}}},
 {"s":"METROPOLITAN SWIMMING AND DIVING CONFERENCE","n":[["METROPOLITAN SWIMMING AND DIVING CONFERENCE INC",1]],"x":{"irs":{"r":1,"i":["933105149"],"z":["10709"]}}},
 {"s":"METROPOLITAN TABERNACLE","n":[["METROPOLITAN TABERNACLE",1]],"x":{"irs":{"r":1,"i":["412087908"],"z":["11210"]}}},
@@ -1671,11 +1676,5 @@
 {"s":"MEXICAN FOLKLORIC DANCE SOCIETY","n":[["MEXICAN FOLKLORIC DANCE SOCIETY OF NEW YORK",1]],"x":{"irs":{"r":1,"i":["113710157"],"z":["10704"]}}},
 {"s":"MEXICAN-AMERICAN SMALL BUSINESS ASSOCIATION OF YONKERS","n":[["MEXICAN-AMERICAN SMALL BUSINESS ASSOCIATION OF YONKERS INC",1]],"x":{"irs":{"r":1,"i":["832635912"],"z":["10704"]}}},
 {"s":"MEXICAN-AMERICAN SOCCER LEAGUE NY","n":[["MEXICAN-AMERICAN SOCCER LEAGUE NY INC",1]],"x":{"irs":{"r":1,"i":["474896805"],"z":["11706"]}}},
-{"s":"MEXICO ACADEMY EDUCATIONAL FOUNDATION","n":[["MEXICO ACADEMY EDUCATIONAL FOUNDATION",1]],"x":{"irs":{"r":1,"i":["161544733"],"z":["13114"]}}},
-{"s":"MEXICO BEYOND MARIACHI","n":[["MEXICO BEYOND MARIACHI INC",1]],"x":{"irs":{"r":1,"i":["850535709"],"z":["10036"]}}},
-{"s":"MEXICO ELEMENTARY PARENT TEACHER ORGANIZATION","n":[["MEXICO ELEMENTARY PARENT TEACHER ORGANIZATION INC",1]],"x":{"irs":{"r":1,"i":["852539266"],"z":["13114"]}}},
-{"s":"MEXICO HISTORICAL SOCIETY","n":[["MEXICO HISTORICAL SOCIETY",1]],"x":{"irs":{"r":1,"i":["222370359"],"z":["13114"]}}},
-{"s":"MEXICO LIGHTHOUSE LEAH","n":[["MEXICO LIGHTHOUSE LEAH",1]],"x":{"irs":{"r":1,"i":["994445691"],"z":["13493"]}}},
-{"s":"MEXICO LITTLE LEAGUE","n":[["MEXICO LITTLE LEAGUE",1]],"x":{"irs":{"r":1,"i":["161403941"],"z":["13114"]}}},
-{"s":"MEXICO MENNONITE BENEFIT AUCTION","n":[["MEXICO MENNONITE BENEFIT AUCTION",1]],"x":{"irs":{"r":1,"i":["364716465"],"z":["14527"]}}}
+{"s":"MEXICO ACADEMY EDUCATIONAL FOUNDATION","n":[["MEXICO ACADEMY EDUCATIONAL FOUNDATION",1]],"x":{"irs":{"r":1,"i":["161544733"],"z":["13114"]}}}
 ]}

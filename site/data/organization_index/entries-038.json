@@ -1,4 +1,6 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":38,"first_ordinal":63981,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":38,"first_ordinal":63979,"entries":[
+{"s":"HAITIAN GOSPEL ARTISTS FOUNDATION","n":[["HAITIAN GOSPEL ARTISTS FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["994578000"],"z":["11433"]}}},
+{"s":"HAITIAN HANDICAPS R US","n":[["HAITIAN HANDICAPS R US",1]],"x":{"irs":{"r":1,"i":["862863661"],"z":["11520"]}}},
 {"s":"HAITIAN INTERNATIONAL JAZZ FEST NYC","n":[["HAITIAN INTERNATIONAL JAZZ FEST NYC INC",1]],"x":{"irs":{"r":1,"i":["393100733"],"z":["11747"]}}},
 {"s":"HAITIAN MISSIONARY CHURCH OF GOD","n":[["HAITIAN MISSIONARY CHURCH OF GOD",2]],"x":{"irs":{"r":2,"i":["311364603","311416742"],"z":["10026","11423"]}}},
 {"s":"HAITIAN NURSES NETWORK","n":[["HAITIAN NURSES NETWORK INC",1]],"x":{"irs":{"r":1,"i":["851705457"],"z":["11210"]}}},
@@ -1729,6 +1731,5 @@
 {"s":"HEALTH METRICS","n":[["HEALTH METRICS, INC",1]],"x":{"ocp":{"r":1,"a":109500,"l":"2004-06-17","i":["20040610021"]}}},
 {"s":"HEALTH NAVIGATOR FOUNDATION","n":[["HEALTH NAVIGATOR FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["831823998"],"z":["10163"]}}},
 {"s":"HEALTH OCCUPATIONS STUDENTS OF AMERICA","n":[["HEALTH OCCUPATIONS STUDENTS OF AMERICA",1]],"x":{"irs":{"r":1,"i":["141594760"],"z":["13108"]}}},
-{"s":"HEALTH ON THE GO","n":[["HEALTH ON THE GO",1]],"x":{"irs":{"r":1,"i":["414234032"],"z":["11795"]}}},
-{"s":"HEALTH PEOPLE","n":[["HEALTH PEOPLE INC.",6],["Health People Inc.",3],["Health People, Inc.",3],["HEALTH PEOPLE INC",2],["Health People Inc",2],["Health People. Inc.",1]],"x":{"ocp":{"r":9,"a":2423341.64,"l":"2026-07-31","c":9,"i":["20260727006","20230630107","20210701126","20200701117","20190603015"]},"cbr":{"r":2,"a":2293065,"l":"2026-07-24","i":["CT178120278800537","CT181620258801321"],"m":["Non-M/WBE"]},"ppt":{"r":3,"a":1550909.7,"l":"2026-07-24","i":["CT1-781-20278800537","CT1-781-20248800829","CT1-781-20228800019"]},"cbv":{"r":1,"l":"2026-07-24","i":["CT178120278800537"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["HEALTH PEOPLE INC"]},"irs":{"r":1,"i":["510418243"],"z":["10455"]}}}
+{"s":"HEALTH ON THE GO","n":[["HEALTH ON THE GO",1]],"x":{"irs":{"r":1,"i":["414234032"],"z":["11795"]}}}
 ]}

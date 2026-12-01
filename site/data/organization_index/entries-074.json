@@ -1,4 +1,11 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":74,"first_ordinal":124872,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":74,"first_ordinal":124865,"entries":[
+{"s":"RUTH JACKSON SOCIETY","n":[["RUTH JACKSON SOCIETY INC",1]],"x":{"irs":{"r":1,"i":["521398991"],"z":["10018"]}}},
+{"s":"RUTH KAPLAN FURMAN FOUNDATION","n":[["RUTH KAPLAN FURMAN FOUNDATION",1]],"x":{"irs":{"r":1,"i":["260688576"],"z":["11577"]}}},
+{"s":"RUTH KEELER MEMORIAL LIBRARY","n":[["RUTH KEELER MEMORIAL LIBRARY",1]],"x":{"irs":{"r":1,"i":["136181407"],"z":["10560"]}}},
+{"s":"RUTH LANTZ TR UW FBO CATHARINE LANTZ","n":[["RUTH LANTZ TR UW FBO CATHARINE LANTZ",1]],"x":{"irs":{"r":1,"i":["256252577"],"z":["14240"]}}},
+{"s":"RUTH LAZARUS CHARITABLE TR","n":[["RUTH LAZARUS CHARITABLE TR",1]],"x":{"irs":{"r":1,"i":["066519554"],"z":["10128"]}}},
+{"s":"RUTH LOEWENSTEIN CHARITABLE FOUNDATION","n":[["RUTH LOEWENSTEIN CHARITABLE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["882956794"],"z":["11721"]}}},
+{"s":"RUTH MCC DAYTON FOUNDATION","n":[["RUTH MCC DAYTON FOUNDATION",1]],"x":{"irs":{"r":1,"i":["133788809"],"z":["10001"]}}},
 {"s":"RUTH MORRIS NATELSON FOUNDATION","n":[["RUTH & MORRIS NATELSON FOUNDATION",1]],"x":{"irs":{"r":1,"i":["237002929"],"z":["10016"]}}},
 {"s":"RUTH MULAN CHU AND JAMES SICHENG CHAO FOUNDATION","n":[["RUTH MULAN CHU AND JAMES SICHENG CHAO FOUNDATION",1]],"x":{"irs":{"r":1,"i":["333255269"],"z":["10165"]}}},
 {"s":"RUTH MULAN CHU JAMES SICHENG CHAO CHARITABLE FOUNDATION","n":[["RUTH MULAN CHU & JAMES SICHENG CHAO CHARITABLE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["266762017"],"z":["10165"]}}},
@@ -1369,7 +1376,7 @@
 {"s":"SAMUEL FELDMAN LUMBER C0","n":[["Samuel Feldman Lumber C0 Inc.",1]],"x":{"ocp":{"r":1,"a":978208.4,"l":"2012-08-22","i":["20120815007"]}}},
 {"s":"SAMUEL FIELD YM AND YMHA","n":[["SAMUEL FIELD YM  and  YMHA, INC.",3]],"x":{"ocp":{"r":3,"a":9139501.51,"l":"2022-11-02","i":["20221026107","20220826116","20060622040"]}}},
 {"s":"SAMUEL FIELD YM AND YWHA","n":[["Samuel Field YM  and  YWHA, Inc.",8],["Samuel Field Ym  and  Ywha Inc",3],["Samuel Field YM  and YWHA, Inc.",2],["Samuel Field YM  and  YWHA Inc.",1]],"x":{"ocp":{"r":14,"a":10290574,"l":"2020-02-21","c":14,"i":["20200213019","20190918017","20190618012","20190226023","20180625043"]}}},
-{"s":"SAMUEL FIELD YM YWHA","n":[["Samuel Field YM & YWHA Inc.",41],["SAMUEL FIELD YM & YWHA INC",25],["Samuel Field YM & YWHA Inc",3],["SAMUEL FIELD YM & YWHA  INC.",1],["SAMUEL FIELD YM & YWHA, INC.",1]],"x":{"ocp":{"r":45,"a":91104972,"l":"2026-02-26","c":45,"i":["20260220021","20260203006","20251223016","20250609016","20250609017"]},"cbr":{"r":23,"a":52850250.63,"l":"2026-04-16","c":23,"i":["CT184620261413711","CT104020268802699","CT185020268802698","CT185020268801419","CT126020268800567"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-04-16","i":["CT184620261413711","CT185020268802698"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["SAMUEL FIELD YM & YWHA  INC."]}}},
+{"s":"SAMUEL FIELD YM YWHA","n":[["Samuel Field YM & YWHA Inc.",41],["SAMUEL FIELD YM & YWHA INC",24],["Samuel Field YM & YWHA Inc",3],["SAMUEL FIELD YM & YWHA  INC.",1],["SAMUEL FIELD YM & YWHA, INC.",1]],"x":{"ocp":{"r":45,"a":91104972,"l":"2026-02-26","c":45,"i":["20260220021","20260203006","20251223016","20250609016","20250609017"]},"cbr":{"r":23,"a":52850250.63,"l":"2026-04-16","c":23,"i":["CT184620261413711","CT104020268802699","CT185020268802698","CT185020268801419","CT126020268800567"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-04-16","i":["CT184620261413711"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["SAMUEL FIELD YM & YWHA  INC."]}}},
 {"s":"SAMUEL GRAFI FOUNDATION","n":[["SAMUEL GRAFI FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["993948415"],"z":["11598"]}}},
 {"s":"SAMUEL H CHRISTENFELD FOUNDATION","n":[["SAMUEL H CHRISTENFELD FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["136157666"],"z":["10128"]}}},
 {"s":"SAMUEL H KRESS FOUNDATION","n":[["SAMUEL H KRESS FOUNDATION",1]],"x":{"irs":{"r":1,"i":["131624176"],"z":["10075"]}}},
@@ -1721,12 +1728,5 @@
 {"s":"SARANAC LAKE ROTARY FOUNDATION","n":[["SARANAC LAKE ROTARY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["141826563"],"z":["12977"]}}},
 {"s":"SARANAC LAKE TEACHERS ASSOCIATION","n":[["SARANAC LAKE TEACHERS ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["222776060"],"z":["12983"]}}},
 {"s":"SARANAC LAKE USA FOOTBALL LEAGUE","n":[["SARANAC LAKE USA FOOTBALL LEAGUE",1]],"x":{"irs":{"r":1,"i":["852458862"],"z":["12983"]}}},
-{"s":"SARANAC LAKE VOLUNTARY HEALTH ASSOCIATION","n":[["SARANAC LAKE VOLUNTARY HEALTH ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["150532253"],"z":["12983"]}}},
-{"s":"SARANAC LAKE VOLUNTEER FIRE","n":[["SARANAC LAKE VOLUNTEER FIRE COMPANY INC",1]],"x":{"irs":{"r":1,"i":["222530482"],"z":["12983"]}}},
-{"s":"SARANAC LAKE VOLUNTEER RESCUE SQUAD","n":[["SARANAC LAKE VOLUNTEER RESCUE SQUAD INC",1]],"x":{"irs":{"r":1,"i":["272310026"],"z":["12983"]}}},
-{"s":"SARANAC LAKE YOUTH BASEBALL","n":[["SARANAC LAKE YOUTH BASEBALL INC",1]],"x":{"irs":{"r":1,"i":["141795648"],"z":["12983"]}}},
-{"s":"SARANAC LAKE YOUTH CENTER","n":[["SARANAC LAKE YOUTH CENTER INC",1]],"x":{"irs":{"r":1,"i":["222738771"],"z":["12983"]}}},
-{"s":"SARANAC PRESCHOOL FAMILY SCHOOL ORG ANIZATION","n":[["SARANAC PRESCHOOL FAMILY SCHOOL ORG ANIZATION",1]],"x":{"irs":{"r":1,"i":["414616357"],"z":["12918"]}}},
-{"s":"SARANAC RIVER TRAIL GREENWAY","n":[["SARANAC RIVER TRAIL GREENWAY INC",1]],"x":{"irs":{"r":1,"i":["472496785"],"z":["12901"]}}},
-{"s":"SARANAC SENIOR CITIZENS CLUB","n":[["SARANAC SENIOR CITIZENS CLUB OF NEW YORK",1]],"x":{"irs":{"r":1,"i":["141646919"],"z":["12981"]}}}
+{"s":"SARANAC LAKE VOLUNTARY HEALTH ASSOCIATION","n":[["SARANAC LAKE VOLUNTARY HEALTH ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["150532253"],"z":["12983"]}}}
 ]}

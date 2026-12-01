@@ -35,7 +35,7 @@
         "height": 900
       },
       "served_by": "repository static build (_site) via tools/local_site_server.py",
-      "repository_revision": "d36c24a13047bab6eef33d0e69d8a0e7f862e707",
+      "repository_revision": "a19c8490eb07884280f55d814b60e7ee5564c0f9",
       "source_blob": {
         "site/committee_coservice.mjs": "d541d353333741cb66773928a4afcb2a73f75e5c",
         "site/app/entities.mjs": "dbd9c1b88529c111caa34d81701b8759708e71c0",
@@ -657,7 +657,7 @@
         "height": 900
       },
       "served_by": "repository static build (_site) via tools/local_site_server.py",
-      "repository_revision": "d36c24a13047bab6eef33d0e69d8a0e7f862e707",
+      "repository_revision": "a19c8490eb07884280f55d814b60e7ee5564c0f9",
       "source_blob": {
         "site/committee_coservice.mjs": "d541d353333741cb66773928a4afcb2a73f75e5c",
         "site/app/entities.mjs": "dbd9c1b88529c111caa34d81701b8759708e71c0",
@@ -685,7 +685,7 @@
         "tab_presses_to_colleague_link": 106,
         "colleague_link_reached_by_keyboard": true,
         "colleague_link_focus_visible": true,
-        "colleague_url": "http://127.0.0.1:62674/officials/7824/",
+        "colleague_url": "http://127.0.0.1:52123/officials/7824/",
         "reciprocal_row": {
           "official_id": "7801",
           "name": "\nChristopher Marte",
@@ -711,7 +711,7 @@
           ],
           "shared_caucuses": 3
         },
-        "committee_url": "http://127.0.0.1:62674/committees/5106/",
+        "committee_url": "http://127.0.0.1:52123/committees/5106/",
         "committee_title": "Committee on Parks and Recreation",
         "committee_member_ids": [
           "5259",
@@ -769,8 +769,8 @@
           "7824"
         ],
         "committee_render_sha256": "eca70ed8ab9dfee0c0673c70f0076dd1bbe827c02465288b5ace52b5a6a23fda",
-        "back_url": "http://127.0.0.1:62674/officials/7824/",
-        "start_url": "http://127.0.0.1:62674/officials/7801/",
+        "back_url": "http://127.0.0.1:52123/officials/7824/",
+        "start_url": "http://127.0.0.1:52123/officials/7801/",
         "render_scope": "outerHTML of [data-official-coservice] after the walk returns",
         "render_sha256": "155e16633b1a5b30183a6d8e622e8059b8577354df30352c8db1f45eb9227074"
       },
@@ -788,7 +788,7 @@
         "height": 844
       },
       "served_by": "repository static build (_site) via tools/local_site_server.py",
-      "repository_revision": "d36c24a13047bab6eef33d0e69d8a0e7f862e707",
+      "repository_revision": "a19c8490eb07884280f55d814b60e7ee5564c0f9",
       "source_blob": {
         "site/committee_coservice.mjs": "d541d353333741cb66773928a4afcb2a73f75e5c",
         "site/app/entities.mjs": "dbd9c1b88529c111caa34d81701b8759708e71c0",
@@ -1376,7 +1376,7 @@
         "height": 900
       },
       "served_by": "repository static build (_site) via tools/local_site_server.py",
-      "repository_revision": "d36c24a13047bab6eef33d0e69d8a0e7f862e707",
+      "repository_revision": "a19c8490eb07884280f55d814b60e7ee5564c0f9",
       "source_blob": {
         "site/committee_coservice.mjs": "d541d353333741cb66773928a4afcb2a73f75e5c",
         "site/app/entities.mjs": "dbd9c1b88529c111caa34d81701b8759708e71c0",

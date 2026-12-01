@@ -1,4 +1,10 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":44,"first_ordinal":73976,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":44,"first_ordinal":73970,"entries":[
+{"s":"INTL CHRISTIAN CHURCH OF UNITED BROTHERS","n":[["INTL CHRISTIAN CHURCH OF UNITED BROTHERS INC",1]],"x":{"irs":{"r":1,"i":["273742979"],"z":["11210"]}}},
+{"s":"INTL COUNCIL FOR THE ADVANCEMENT OF INDEP SCHOOL ACCREDITATION","n":[["INTL COUNCIL FOR THE ADVANCEMENT OF INDEP SCHOOL ACCREDITATION",1]],"x":{"irs":{"r":1,"i":["824673704"],"z":["12207"]}}},
+{"s":"INTL FEDERATION OF RED CROSS AND RED CRESCENT SOC AT THE U N","n":[["INTL FEDERATION OF RED CROSS AND RED CRESCENT SOC AT THE U N INC",1]],"x":{"irs":{"r":1,"i":["133682664"],"z":["10170"]}}},
+{"s":"INTL L FRANK BAUM ALL THINGS OZ HISTORICAL FOUNDATION","n":[["INTL L FRANK BAUM & ALL THINGS OZ HISTORICAL FOUNDATION",1]],"x":{"irs":{"r":1,"i":["463196967"],"z":["13037"]}}},
+{"s":"INTL NURSERY SCHOOL OF PARKWAY VILLAGE","n":[["INTL NURSERY SCHOOL OF PARKWAY VILLAGE INC",1]],"x":{"irs":{"r":1,"i":["111848879"],"z":["11358"]}}},
+{"s":"INTOCH","n":[["INTOCH INC",1]],"x":{"irs":{"r":1,"i":["471725333"],"z":["11563"]}}},
 {"s":"INTOKU NONPROFIT","n":[["INTOKU NONPROFIT INC",1]],"x":{"irs":{"r":1,"i":["425231162"],"z":["10538"]}}},
 {"s":"INTONE","d":[["Intone",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["13304"],"z":["08830"],"p":["MBE"]}}},
 {"s":"INTONE NETWORKS","n":[["Intone Networks Inc",13],["INTONE NETWORKS  INC.",1],["Intone Networks Inc.",1],["Intone Networks, Inc",1]],"x":{"ocp":{"r":6,"a":3395076,"l":"2026-04-15","c":6,"i":["20260408034","20250819002","20240321106","20230616131","20221006102"]},"cbr":{"r":2,"a":844385,"l":"2026-04-08","i":["CT184120268806795","CT184120268802063"],"m":["Asian American"]},"ppt":{"r":5,"a":3297199.5,"l":"2026-04-08","i":["CT1-841-20268806795","CT1-841-20268802063","CT1-841-20248805973","CT1-841-20238808682","MMA1-858-20238803395"]},"cbv":{"r":1,"l":"2026-04-08","i":["CT184120268806795"],"m":["Asian American"]},"dbe":{"r":1,"i":["INTONE NETWORKS  INC."]},"sbs":{"r":1,"i":["13304"],"z":["08830"],"p":["MBE"]}}},
@@ -1341,7 +1347,7 @@
 {"s":"J PETROCELLI CONTRACTING","n":[["J. PETROCELLI CONTRACTING, INC.",1]],"x":{"dol":{"r":1,"i":["25-65SQK-CR"],"z":["11779"]}}},
 {"s":"J PIZZIRUSO LANDSCAPING","n":[["J. Pizziruso Landscaping Corp",1]],"x":{"ocp":{"r":1,"a":3520792.6,"l":"2017-06-21","i":["20170614016"]}}},
 {"s":"J PIZZIRUSSO","n":[["J. Pizzirusso",1]],"x":{"ocp":{"r":1,"a":1700000,"l":"2019-07-29","i":["20190722010"]}}},
-{"s":"J PIZZIRUSSO LANDSCAPING","n":[["J PIZZIRUSSO LANDSCAPING CORP",33],["J. Pizzirusso Landscaping Corp.",20],["J Pizzirusso Landscaping Corp.",17],["J. Pizzirusso Landscaping Corporation",17],["J. Pizzirusso Landscaping Corp",10],["J.Pizzirusso Landscaping Corp.",5],["J. PIZZIRUSSO LANDSCAPING CORP",1],["J. PIZZIRUSSO LANDSCAPING CORP.",1],["J. PIZZIRUSSO LANDSCAPING, CORP.",1]],"x":{"ocp":{"r":69,"a":403700360.66,"l":"2026-11-27","c":69,"i":["20261120007","20261113005","20260506009","20250723010","20250203007"]},"cbr":{"r":12,"a":119185814.85,"l":"2026-11-24","c":12,"i":["CT184620278803502","CT185020278803634","CT182620278803545","CT185020268806881","CT184620268806116"],"m":["Non-M/WBE"]},"ppt":{"r":18,"a":150831315.37,"l":"2026-05-05","c":18,"i":["CT1-850-20268806881","CT1-846-20258809194","CT1-846-20258805212","CT1-846-20258804191","CT1-850-20258802024"]},"cbv":{"r":3,"l":"2026-11-12","i":["CT182620278803545","CT185020268806881","CT184620268806116"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["J. PIZZIRUSSO LANDSCAPING CORP"]},"dol":{"r":1,"i":["24-64JNV-CR"],"z":["11234"]},"sca":{"r":1,"i":["J. PIZZIRUSSO LANDSCAPING CORP."],"z":["11234"]}}},
+{"s":"J PIZZIRUSSO LANDSCAPING","n":[["J PIZZIRUSSO LANDSCAPING CORP",34],["J. Pizzirusso Landscaping Corp.",20],["J Pizzirusso Landscaping Corp.",17],["J. Pizzirusso Landscaping Corporation",17],["J. Pizzirusso Landscaping Corp",10],["J.Pizzirusso Landscaping Corp.",5],["J. PIZZIRUSSO LANDSCAPING CORP",1],["J. PIZZIRUSSO LANDSCAPING CORP.",1],["J. PIZZIRUSSO LANDSCAPING, CORP.",1]],"x":{"ocp":{"r":69,"a":403700360.66,"l":"2026-11-27","c":69,"i":["20261120007","20261113005","20260506009","20250723010","20250203007"]},"cbr":{"r":12,"a":119185814.85,"l":"2026-11-24","c":12,"i":["CT184620278803502","CT185020278803634","CT182620278803545","CT185020268806881","CT184620268806116"],"m":["Non-M/WBE"]},"ppt":{"r":18,"a":150831315.37,"l":"2026-05-05","c":18,"i":["CT1-850-20268806881","CT1-846-20258809194","CT1-846-20258805212","CT1-846-20258804191","CT1-850-20258802024"]},"cbv":{"r":4,"l":"2026-11-24","i":["CT184620278803502","CT182620278803545","CT185020268806881","CT184620268806116"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["J. PIZZIRUSSO LANDSCAPING CORP"]},"dol":{"r":1,"i":["24-64JNV-CR"],"z":["11234"]},"sca":{"r":1,"i":["J. PIZZIRUSSO LANDSCAPING CORP."],"z":["11234"]}}},
 {"s":"J PRIORE CONSTRUCTION","n":[["J. Priore Construction Co., Inc.",1]],"d":[["J Priore Construction Co",1]],"x":{"dol":{"r":2,"v":["dba","name"],"i":["24-64878-CR","24-64EQX-CR"],"z":["13501"]}}},
 {"s":"J R CONTRACTING AND ENVIRONMENTAL CONSULTING","n":[["J.R. CONTRACTING  and  ENVIRONMENTAL CONSULTING INC,",1],["J.R. CONTRACTING  and  ENVIRONMENTAL CONSULTING, INC.",1]],"x":{"ocp":{"r":2,"a":935000,"l":"2005-03-16","i":["20050309040","20050118013"]}}},
 {"s":"J R ELECTRIC","n":[["J&R ELECTRIC, INC",1]],"x":{"dol":{"r":1,"i":["26-6358S-CR"],"z":["13674"]}}},
@@ -1710,13 +1716,5 @@
 {"s":"JAIPUR FOOT","n":[["JAIPUR FOOT INC",1]],"x":{"irs":{"r":1,"i":["464903618"],"z":["11797"]}}},
 {"s":"JAJ CONTRACT FURNITURE","n":[["JAJ Contract Furniture, Inc",1]],"x":{"sbs":{"r":1,"i":["13409"],"z":["10550"],"p":["MBE"]}}},
 {"s":"JAJAN ASSOCIATES","n":[["Jajan & Associates, PLLC",1]],"x":{"sbs":{"r":1,"i":["100238"],"z":["10168"],"p":["MBE"]}}},
-{"s":"JAJJAS KIDS","n":[["JAJJAS KIDS INC",1]],"x":{"irs":{"r":1,"i":["471765812"],"z":["12110"]}}},
-{"s":"JAJS FOUNDATION","n":[["JAJS FOUNDATION",1]],"x":{"irs":{"r":1,"i":["843719339"],"z":["11219"]}}},
-{"s":"JAK CONSTRUCTION AND DESIGN","n":[["JAK CONSTRUCTION AND DESIGN, LLC",1]],"x":{"dol":{"r":1,"i":["26-69TZR-CR"],"z":["14225"]}}},
-{"s":"JAKE FOUNDATION","n":[["JAKE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["462418234"],"z":["10023"]}}},
-{"s":"JAKE KOENIGSDORF FOUNDATION","n":[["JAKE KOENIGSDORF FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["464002159"],"z":["11730"]}}},
-{"s":"JAKE REISH MEMORIAL FOUNDATION","n":[["JAKE REISH MEMORIAL FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["461859207"],"z":["10510"]}}},
-{"s":"JAKE SCHREIBER FOUNDATION","n":[["JAKE SCHREIBER FOUNDATION",1]],"x":{"irs":{"r":1,"i":["393247812"],"z":["10019"]}}},
-{"s":"JAKES HELP FROM HEAVEN","n":[["JAKES HELP FROM HEAVEN INC",1]],"x":{"irs":{"r":1,"i":["450974507"],"z":["12866"]}}},
-{"s":"JAKES RESCUE RANCH","n":[["JAKES RESCUE RANCH INC",1]],"x":{"irs":{"r":1,"i":["815406293"],"z":["11803"]}}}
+{"s":"JAJJAS KIDS","n":[["JAJJAS KIDS INC",1]],"x":{"irs":{"r":1,"i":["471765812"],"z":["12110"]}}}
 ]}

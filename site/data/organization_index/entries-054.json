@@ -1,4 +1,9 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":54,"first_ordinal":91220,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":54,"first_ordinal":91215,"entries":[
+{"s":"MARA SOCIETY","n":[["MARA SOCIETY INC",1]],"x":{"irs":{"r":1,"i":["460593168"],"z":["10022"]}}},
+{"s":"MARACAP CONST INDUSTRIES","n":[["Maracap Const. Industries",1]],"x":{"ocp":{"r":1,"a":129750,"l":"2003-04-21","i":["20030414014"]}}},
+{"s":"MARACAP CONSTRUCTION INDUSTRIES","n":[["Maracap Construction Industries Inc",1]],"x":{"ocp":{"r":1,"a":402200,"l":"2014-10-06","i":["20141003006"]}}},
+{"s":"MARACLE BUILDERS","n":[["Maracle Builders LLC",1]],"x":{"dol":{"r":1,"i":["25-64TYN-CR"],"z":["14612"]}}},
+{"s":"MARACON ENTERPRISES","n":[["Maracon Enterprises, Inc",1]],"x":{"dol":{"r":1,"i":["24-64DRF-CR"],"z":["14580"]}}},
 {"s":"MARAGOS PAINTING","n":[["Maragos Painting LLC",1]],"x":{"dol":{"r":1,"i":["25-64AYJ-CR"],"z":["07050"]}}},
 {"s":"MARAJ ELECTRIC","n":[["Maraj Electric, Inc.",4],["Maraj Electric, Inc",1]],"x":{"ocp":{"r":3,"a":5349222,"l":"2018-05-16","i":["20180509012","20180508026","20180508036"]},"sbs":{"r":1,"i":["14260"],"z":["11374"],"p":["MBE"]},"dol":{"r":1,"i":["26-9YYCD-CR"],"z":["11374"]}}},
 {"s":"MARAL SALES PAPER","d":[["Maral Sales & Paper Co.",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["333947"],"z":["02920"],"p":["MBE"]}}},
@@ -1023,7 +1028,7 @@
 {"s":"MASON HOLDINGS THEATRE","n":[["MASON HOLDINGS THEATRE INC",1]],"x":{"irs":{"r":1,"i":["842123087"],"z":["10024"]}}},
 {"s":"MASON JAMES OWENS FOUNDATION","n":[["MASON JAMES OWENS FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["332211266"],"z":["14886"]}}},
 {"s":"MASON S HELPING PAW","n":[["MASON S HELPING PAW INC",1]],"x":{"irs":{"r":1,"i":["853446450"],"z":["11372"]}}},
-{"s":"MASON TECHNOLOGIES","n":[["MASON TECHNOLOGIES INC",24],["Mason Technologies Inc",8],["Mason Technologies Inc.",3],["Mason Technologies, Inc.",3],["MASON TECHNOLOGIES INC.",1]],"d":[["Mason Technologies Inc",1]],"x":{"ocp":{"r":12,"a":185769034.41,"l":"2026-09-30","c":12,"i":["20260924008","20240610123","20240605102","20240313110","20191219002"]},"cbr":{"r":17,"a":57547060.41,"l":"2026-11-25","c":17,"i":["CT100320271407006","CT104020273030093","CT104220271403018","MA185820278802612","CT181920261414641"],"m":["Women (Non-Minority)"]},"ppt":{"r":3,"a":42334734.31,"l":"2024-06-07","i":["CT1-856-20248809101","MA1-858-20258800267","CT1-025-20248805243"]},"cbv":{"r":3,"l":"2026-10-22","i":["CT104020273030093","CT104220271403018","MA185820278802612"],"m":["Women (Non-Minority)"]},"dbe":{"r":1,"i":["MASON TECHNOLOGIES INC"]},"sbs":{"r":1,"i":["4563"],"z":["11729"],"p":["WBE"]},"dol":{"r":2,"v":["dba","name"],"i":["26-64GKL-CR"],"z":["11729"]},"sca":{"r":1,"i":["MASON TECHNOLOGIES INC."],"z":["11729"]}}},
+{"s":"MASON TECHNOLOGIES","n":[["MASON TECHNOLOGIES INC",25],["Mason Technologies Inc",8],["Mason Technologies Inc.",3],["Mason Technologies, Inc.",3],["MASON TECHNOLOGIES INC.",1]],"d":[["Mason Technologies Inc",1]],"x":{"ocp":{"r":12,"a":185769034.41,"l":"2026-09-30","c":12,"i":["20260924008","20240610123","20240605102","20240313110","20191219002"]},"cbr":{"r":17,"a":57547060.41,"l":"2026-11-25","c":17,"i":["CT100320271407006","CT104020273030093","CT104220271403018","MA185820278802612","CT181920261414641"],"m":["Women (Non-Minority)"]},"ppt":{"r":3,"a":42334734.31,"l":"2024-06-07","i":["CT1-856-20248809101","MA1-858-20258800267","CT1-025-20248805243"]},"cbv":{"r":4,"l":"2026-11-25","i":["CT100320271407006","CT104020273030093","CT104220271403018","MA185820278802612"],"m":["Women (Non-Minority)"]},"dbe":{"r":1,"i":["MASON TECHNOLOGIES INC"]},"sbs":{"r":1,"i":["4563"],"z":["11729"],"p":["WBE"]},"dol":{"r":2,"v":["dba","name"],"i":["26-64GKL-CR"],"z":["11729"]},"sca":{"r":1,"i":["MASON TECHNOLOGIES INC."],"z":["11729"]}}},
 {"s":"MASON TENDERS DISTRICT COUNCIL PAC","n":[["MASON TENDERS' DISTRICT COUNCIL PAC",1]],"x":{"dbe":{"r":1,"i":["MASON TENDERS' DISTRICT COUNCIL PAC"]}}},
 {"s":"MASON TENDERS DISTRICT COUNCIL WELFARE FUND","n":[["MASON TENDERS DISTRICT COUNCIL WELFARE FUND",1]],"x":{"irs":{"r":1,"i":["135537605"],"z":["10018"]}}},
 {"s":"MASON TENDERS TRAINING FUND","n":[["MASON TENDERS TRAINING FUND",1]],"x":{"irs":{"r":1,"i":["133458660"],"z":["11101"]}}},
@@ -1740,10 +1745,5 @@
 {"s":"MCCABES MECHANICALS","n":[["McCabes' Mechanicals, Inc.",1]],"x":{"dol":{"r":1,"i":["25-6H59Q-CR"],"z":["13601"]}}},
 {"s":"MCCADDIN-MCQUIRK FOUNDATION","n":[["MCCADDIN-MCQUIRK FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["136134444"],"z":["10528"]}}},
 {"s":"MCCAGG EXCAVATING","n":[["McCagg Excavating, Inc.",1]],"x":{"dol":{"r":1,"i":["25-64SJV-CR"],"z":["12075"]}}},
-{"s":"MCCAIN HERITAGE FOUNDATION","n":[["MCCAIN HERITAGE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["854395345"],"z":["10916"]}}},
-{"s":"MCCANDLESS COLLECTION","n":[["MCCANDLESS COLLECTION INC",1]],"x":{"irs":{"r":1,"i":["920525529"],"z":["10016"]}}},
-{"s":"MCCANDLISH HOLTON","n":[["MCCANDLISH HOLTON PC",2]],"x":{"cbr":{"r":1,"a":578025,"l":"2025-12-04","i":["MA104020269675445"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["MCCANDLISH HOLTON PC"]}}},
-{"s":"MCCANN CAVEN GOLF COURSES","n":[["MCCANN CAVEN GOLF COURSES INC",1]],"x":{"irs":{"r":1,"i":["141580094"],"z":["12603"]}}},
-{"s":"MCCANN CHARITABLE FOUNDATION","n":[["MCCANN CHARITABLE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["113328892"],"z":["11753"]}}},
-{"s":"MCCANN FOUNDATION","n":[["MCCANN FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["146046784"],"z":["12601"]}}}
+{"s":"MCCAIN HERITAGE FOUNDATION","n":[["MCCAIN HERITAGE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["854395345"],"z":["10916"]}}}
 ]}

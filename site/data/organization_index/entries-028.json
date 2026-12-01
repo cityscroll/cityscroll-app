@@ -1,4 +1,7 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":28,"first_ordinal":46967,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":28,"first_ordinal":46964,"entries":[
+{"s":"ELEVAATE BIOTECH","n":[["ELEVAATE BIOTECH INC",1]],"x":{"irs":{"r":1,"i":["994359759"],"z":["10025"]}}},
+{"s":"ELEVATE","n":[["Elevate USA Inc.",2]],"x":{"ocp":{"r":1,"a":38000,"l":"2019-03-22","i":["20190315023"]},"sbs":{"r":1,"i":["100415"],"z":["29936"],"p":["WBE"]}}},
+{"s":"ELEVATE 2 EMPOWER","n":[["ELEVATE 2 EMPOWER INC",1]],"x":{"irs":{"r":1,"i":["424248870"],"z":["10550"]}}},
 {"s":"ELEVATE EDUCATION","n":[["ELEVATE EDUCATION INC",4]],"x":{"cbr":{"r":2,"a":6265000,"l":"2026-07-10","i":["MA104020279775500","CT104020263058258"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-07-10","i":["MA104020279775500"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["ELEVATE EDUCATION INC"]}}},
 {"s":"ELEVATE GREAT NECK","n":[["ELEVATE GREAT NECK INC",1]],"x":{"irs":{"r":1,"i":["412811328"],"z":["11024"]}}},
 {"s":"ELEVATE IMPACT DEVELOPMENT AGENCY","n":[["ELEVATE IMPACT DEVELOPMENT AGENCY CORPORATION",1]],"x":{"irs":{"r":1,"i":["992143868"],"z":["11201"]}}},
@@ -1662,8 +1665,5 @@
 {"s":"ENVERITAS","n":[["ENVERITAS INC",1]],"x":{"irs":{"r":1,"i":["811681880"],"z":["10003"]}}},
 {"s":"ENVIRO BUSINESS","n":[["ENVIRO BUSINESS INC",1]],"x":{"dbe":{"r":1,"i":["ENVIRO BUSINESS INC"]}}},
 {"s":"ENVIRO PROBE","n":[["Enviro Probe, Inc.",6],["ENVIRO PROBE",1]],"x":{"ocp":{"r":7,"a":1559000,"l":"2005-11-04","c":7,"i":["20051031002","20051031003","20041201025","20041201027","20041112002"]}}},
-{"s":"ENVIRO-PRO UNLTD","n":[["Enviro-Pro UnLTD Corp.",2]],"x":{"dol":{"r":1,"i":["25-656R7-CR"],"z":["10018"]},"sca":{"r":1,"i":["ENVIRO-PRO UNLTD CORP."],"z":["10018"]}}},
-{"s":"ENVIRO-PROBE","n":[["Enviro-Probe, Inc.",5],["ENVIRO-PROBE",1],["ENVIRO-PROBE  INC.",1],["Enviro-Probe Inc.",1]],"x":{"ocp":{"r":7,"a":2056020.5,"l":"2019-01-18","c":7,"i":["20190114006","20150623012","20140922004","20080513045","20080501004"]},"dbe":{"r":1,"i":["ENVIRO-PROBE  INC."]}}},
-{"s":"ENVIROBUSINESS","n":[["Envirobusiness Inc",1]],"x":{"dol":{"r":1,"i":["25-6HRE6-CR"],"z":["01803"]}}},
-{"s":"ENVIRODOCS","d":[["ENVIRODOCS",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["101626"],"z":["14051"],"p":["WBE"]}}}
+{"s":"ENVIRO-PRO UNLTD","n":[["Enviro-Pro UnLTD Corp.",2]],"x":{"dol":{"r":1,"i":["25-656R7-CR"],"z":["10018"]},"sca":{"r":1,"i":["ENVIRO-PRO UNLTD CORP."],"z":["10018"]}}}
 ]}

@@ -1,4 +1,12 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":64,"first_ordinal":107916,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":64,"first_ordinal":107908,"entries":[
+{"s":"ODA PRIMARY HEALTH CARE NETWORK","n":[["ODA PRIMARY HEALTH CARE NETWORK",1],["ODA PRIMARY HEALTH CARE NETWORK INC",1]],"x":{"dbe":{"r":1,"i":["ODA PRIMARY HEALTH CARE NETWORK"]},"irs":{"r":1,"i":["112329960"],"z":["11249"]}}},
+{"s":"ODA-ARCHITECTURE P C","n":[["ODA-ARCHITECTURE P.C.",1]],"x":{"dbe":{"r":1,"i":["ODA-ARCHITECTURE P.C."]}}},
+{"s":"ODD FELLOW AND REBEKAH BENEFIT FUND","n":[["ODD FELLOW AND REBEKAH BENEFIT FUND INC",1]],"x":{"irs":{"r":1,"i":["237259398"],"z":["14094"]}}},
+{"s":"ODD FELLOWS HOME ASSOCIATION OF THE STATE","n":[["ODD FELLOWS HOME ASSOCIATION OF THE STATE OF NEW YORK",1]],"x":{"irs":{"r":1,"i":["160743101"],"z":["14051"]}}},
+{"s":"ODDIYANA INSTITUTE","n":[["ODDIYANA INSTITUTE INC",1]],"x":{"irs":{"r":1,"i":["881678366"],"z":["11377"]}}},
+{"s":"ODED HALAHMY FOUNDATION FOR THE ARTS","n":[["ODED HALAHMY FOUNDATION FOR THE ARTS INC",1]],"x":{"irs":{"r":1,"i":["134135345"],"z":["10012"]}}},
+{"s":"ODEH","n":[["ODEH INC",1]],"x":{"irs":{"r":1,"i":["884270146"],"z":["11211"]}}},
+{"s":"ODELL HOUSE ROCHAMBEAU HEADQUARTERS","n":[["ODELL HOUSE ROCHAMBEAU HEADQUARTERS",1]],"x":{"irs":{"r":1,"i":["392254748"],"z":["10530"]}}},
 {"s":"ODEOMU DESCENDANTS","n":[["ODEOMU DESCENDANTS USA INC",1]],"x":{"irs":{"r":1,"i":["824319129"],"z":["11208"]}}},
 {"s":"ODEON SECURITY","n":[["ODEON SECURITY LLC",1],["Odeon Security LLC",1]],"x":{"sbs":{"r":1,"i":["14955"],"z":["11213"],"p":["MBE"]},"sca":{"r":1,"i":["ODEON SECURITY LLC"],"z":["11213"]}}},
 {"s":"ODESSA BAPTIST CHURCH","n":[["ODESSA BAPTIST CHURCH",1]],"x":{"irs":{"r":1,"i":["331145722"],"z":["14869"]}}},
@@ -1802,13 +1810,5 @@
 {"s":"ORION INDUSTRIES","n":[["Orion Industries Corp.",1]],"x":{"sbs":{"r":1,"i":["372326"],"z":["11369"],"p":["MBE"]}}},
 {"s":"ORION INTERIORS","n":[["Orion Interiors Inc",1]],"x":{"dol":{"r":1,"i":["26-6761N-CR"],"z":["08869"]}}},
 {"s":"ORION MANAGEMENT","n":[["Orion Management, LLC",1]],"x":{"ocp":{"r":1,"a":136940.23,"l":"2015-05-08","i":["20150501008"]}}},
-{"s":"ORION NYC CONSTRUCTION","n":[["Orion NYC Construction Corp.",1]],"x":{"dol":{"r":1,"i":["25-67DI4-CR"],"z":["11369"]}}},
-{"s":"ORION STAFFING NY","n":[["Orion Staffing NY Inc",1]],"x":{"sbs":{"r":1,"i":["340907"],"z":["11801"],"p":["MBE"]}}},
-{"s":"ORION SYSTEMS INTEGRATORS","n":[["ORION SYSTEMS INTEGRATORS LLC",3]],"x":{"cbr":{"r":2,"a":410587.5,"l":"2024-09-24","i":["CTA112720257200811","CTA112720257000151"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["ORION SYSTEMS INTEGRATORS LLC"]}}},
-{"s":"ORION TRADESMEN","n":[["Orion Tradesmen LLC",1]],"d":[["Orion Tradesmen LLC",1]],"x":{"dol":{"r":2,"v":["dba","name"],"i":["26-66AGV-CR"],"z":["14712"]}}},
-{"s":"ORISHA WHOLENESS","n":[["ORISHA WHOLENESS CORP",1]],"x":{"irs":{"r":1,"i":["863667087"],"z":["10475"]}}},
-{"s":"ORISHAS PLAYGROUND","n":[["Orishas Playground LLC",1]],"x":{"sbs":{"r":1,"i":["391008"],"z":["11428"],"p":["MBE","WBE"]}}},
-{"s":"ORISKANY ALLIANCE","n":[["ORISKANY ALLIANCE INCORPORATED",1]],"x":{"irs":{"r":1,"i":["261914103"],"z":["13618"]}}},
-{"s":"ORISKANY ALUMNI ASSOCIATION","n":[["ORISKANY ALUMNI ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["161574318"],"z":["13424"]}}},
-{"s":"ORISKANY FALLS HOUSING DEVELOPMENT FUND","n":[["ORISKANY FALLS HOUSING DEVELOPMENT FUND",1]],"x":{"irs":{"r":1,"i":["161307634"],"z":["13425"]}}}
+{"s":"ORION NYC CONSTRUCTION","n":[["Orion NYC Construction Corp.",1]],"x":{"dol":{"r":1,"i":["25-67DI4-CR"],"z":["11369"]}}}
 ]}

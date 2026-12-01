@@ -1,4 +1,9 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":31,"first_ordinal":52003,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":31,"first_ordinal":51998,"entries":[
+{"s":"FILIPINOS FIGHTING HUNGER","n":[["FILIPINOS FIGHTING HUNGER",1]],"x":{"irs":{"r":1,"i":["991779815"],"z":["10467"]}}},
+{"s":"FILIPPIDIS FOUNDATIOM","n":[["FILIPPIDIS FOUNDATIOM INC",1]],"x":{"irs":{"r":1,"i":["994725393"],"z":["11747"]}}},
+{"s":"FILLING THE GAP","n":[["FILLING THE GAP INC",1]],"x":{"irs":{"r":1,"i":["223360489"],"z":["14701"]}}},
+{"s":"FILLMORE CARES","n":[["FILLMORE CARES INC",1]],"x":{"irs":{"r":1,"i":["464835822"],"z":["11234"]}}},
+{"s":"FILLMORE CHAPEL METHODIST CHURCH","n":[["FILLMORE CHAPEL METHODIST CHURCH",1]],"x":{"irs":{"r":1,"i":["161559494"],"z":["14131"]}}},
 {"s":"FILLMORE FORWARD","n":[["FILLMORE FORWARD",1]],"x":{"irs":{"r":1,"i":["811321280"],"z":["14212"]}}},
 {"s":"FILLMORE POWERHOUSE YOUTH CENTER","n":[["FILLMORE POWERHOUSE YOUTH CENTER INC",1]],"x":{"irs":{"r":1,"i":["472264715"],"z":["14735"]}}},
 {"s":"FILLMORE WESLEYAN CHURCH","n":[["FILLMORE WESLEYAN CHURCH",1]],"x":{"irs":{"r":1,"i":["222512763"],"z":["14735"]}}},
@@ -1696,9 +1701,5 @@
 {"s":"FOREST AND WATER SOLUTIONS","n":[["Forest and Water Solutions LLC",1]],"x":{"dol":{"r":1,"i":["25-6596P-CR"],"z":["14850"]}}},
 {"s":"FOREST AVENUE DISTRICT MANAGEMENT ASSOCIATION","n":[["FOREST AVENUE DISTRICT MANAGEMENT ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["141933279"],"z":["10310"]}}},
 {"s":"FOREST AVENUE DMA INC FOREST AVENUE BID","n":[["FOREST AVENUE DMA INC. FOREST AVENUE BID",2]],"x":{"cbr":{"r":2,"a":150000,"l":"2026-03-17","i":["CT182720268805813","CT180120258802810"],"m":["Non-M/WBE"]}}},
-{"s":"FOREST CITY BRIDGE STREET ASSOCIATES","n":[["FOREST CITY BRIDGE STREET ASSOCIATES",1]],"x":{"dbe":{"r":1,"i":["FOREST CITY BRIDGE STREET ASSOCIATES"]}}},
-{"s":"FOREST CITY PEIRREPONT ASSOCIATES","n":[["FOREST CITY PEIRREPONT ASSOCIATES",1]],"x":{"dbe":{"r":1,"i":["FOREST CITY PEIRREPONT ASSOCIATES"]}}},
-{"s":"FOREST CITY TECH PLACE ASSOCIATES II","n":[["FOREST CITY TECH PLACE ASSOCIATES II LLC",1]],"x":{"dbe":{"r":1,"i":["FOREST CITY TECH PLACE ASSOCIATES II LLC"]}}},
-{"s":"FOREST DEFENSE","n":[["FOREST DEFENSE INC",1]],"x":{"irs":{"r":1,"i":["423329295"],"z":["12583"]}}},
-{"s":"FOREST ELECTRIC","n":[["FOREST ELECTRIC CORP.",1],["Forest Electric Corp.",1]],"x":{"dol":{"r":1,"i":["26-64BC1-CR"],"z":["10018"]},"sca":{"r":1,"i":["FOREST ELECTRIC CORP."],"z":["10018"]}}}
+{"s":"FOREST CITY BRIDGE STREET ASSOCIATES","n":[["FOREST CITY BRIDGE STREET ASSOCIATES",1]],"x":{"dbe":{"r":1,"i":["FOREST CITY BRIDGE STREET ASSOCIATES"]}}}
 ]}

@@ -1,4 +1,12 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":72,"first_ordinal":121481,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":72,"first_ordinal":121473,"entries":[
+{"s":"RHINO FOUNDATION","n":[["RHINO FOUNDATION",1]],"x":{"irs":{"r":1,"i":["826779885"],"z":["10901"]}}},
+{"s":"RHIZA","n":[["RHIZA INC",1]],"x":{"irs":{"r":1,"i":["841871295"],"z":["11230"]}}},
+{"s":"RHIZE UP CLT","n":[["RHIZE UP CLT INC",1]],"x":{"irs":{"r":1,"i":["412467113"],"z":["14850"]}}},
+{"s":"RHIZOME COMMUNICATIONS","n":[["RHIZOME COMMUNICATIONS INC",1]],"x":{"irs":{"r":1,"i":["133995725"],"z":["10002"]}}},
+{"s":"RHL COMPANIES","n":[["RHL Companies, Inc.",1]],"x":{"dol":{"r":1,"i":["26-69JCR-CR"],"z":["18801"]}}},
+{"s":"RHOADES-ROBINSON FUND","n":[["RHOADES-ROBINSON FUND",1]],"x":{"irs":{"r":1,"i":["456633134"],"z":["10004"]}}},
+{"s":"RHOAR","n":[["RHOAR INC",1],["RHOAR INC.",1]],"x":{"dbe":{"r":1,"i":["RHOAR INC."]},"irs":{"r":1,"i":["932056972"],"z":["12207"]}}},
+{"s":"RHODA T RITGER TRUST UW 3001","n":[["RHODA T RITGER TRUST UW 3001",1]],"x":{"irs":{"r":1,"i":["066022651"],"z":["14240"]}}},
 {"s":"RHODE ISLAND LUMBER BUILDING MATERIAL DEALERS ASSOCIATION","n":[["RHODE ISLAND LUMBER & BUILDING MATERIAL DEALERS ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["160573320"],"z":["12144"]}}},
 {"s":"RHODE ISLAND LUMBER BUILDINGMATERIAL DEALERS ASSOCIATION","n":[["RHODE ISLAND LUMBER BUILDINGMATERIAL DEALERS ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["205395082"],"z":["12144"]}}},
 {"s":"RHODEBECK CHARITABLE TRUST","n":[["RHODEBECK CHARITABLE TRUST",1]],"x":{"irs":{"r":1,"i":["133413293"],"z":["10016"]}}},
@@ -1690,11 +1698,5 @@
 {"s":"ROCHESTER YOUTH MARKSMANSHIP PROGRAM","n":[["ROCHESTER YOUTH MARKSMANSHIP PROGRAM INC",1]],"x":{"irs":{"r":1,"i":["922246685"],"z":["14414"]}}},
 {"s":"ROCHESTER ZEN CENTER","n":[["ROCHESTER ZEN CENTER",1]],"x":{"irs":{"r":1,"i":["237310003"],"z":["14607"]}}},
 {"s":"ROCHESTERS LACE","n":[["ROCHESTERS LACE INC",1]],"x":{"irs":{"r":1,"i":["881255324"],"z":["14692"]}}},
-{"s":"ROCHESTERWORKS","n":[["ROCHESTERWORKS INC",1]],"x":{"irs":{"r":1,"i":["161596825"],"z":["14607"]}}},
-{"s":"ROCHLIS FAMILY FOUNDATION","n":[["ROCHLIS FAMILY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["134200739"],"z":["10024"]}}},
-{"s":"ROCINA INSTITUTE","n":[["ROCINA INSTITUTE",1]],"x":{"irs":{"r":1,"i":["262372755"],"z":["10520"]}}},
-{"s":"ROCK","n":[["ROCK OF NY",1]],"x":{"irs":{"r":1,"i":["113634928"],"z":["11103"]}}},
-{"s":"ROCK ACADEMIC SERVICES","n":[["Rock Academic Services",1]],"x":{"sbs":{"r":1,"i":["3818"],"z":["11238"],"p":["MBE"]}}},
-{"s":"ROCK ALARI STUDIOS","n":[["Rock Alari Studios, LLC",1]],"x":{"sbs":{"r":1,"i":["366380"],"z":["10710"],"p":["MBE","WBE"]}}},
-{"s":"ROCK AND SOUL FOREVER FOUNDATION","n":[["ROCK AND SOUL FOREVER FOUNDATION INC",4],["ROCK AND SOUL FOREVER FOUNDATION",1]],"x":{"cbr":{"r":3,"a":431250,"l":"2026-09-02","i":["CT126020278802030","CT126020258808902","CT126020258806425"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["ROCK AND SOUL FOREVER FOUNDATION INC"]},"irs":{"r":1,"i":["205397606"],"z":["10011"]}}}
+{"s":"ROCHESTERWORKS","n":[["ROCHESTERWORKS INC",1]],"x":{"irs":{"r":1,"i":["161596825"],"z":["14607"]}}}
 ]}

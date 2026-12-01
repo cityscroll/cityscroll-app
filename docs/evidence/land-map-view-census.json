@@ -35,7 +35,7 @@
     "property_observations": {
       "path": "site/data/property_domain_observations.json",
       "property_count": 133,
-      "sha256": "99db4369bd8c48f48d60a6a167e6ac0441b026a2f510d57350643c09f77a6564",
+      "sha256": "d5269ca9c6f3ed6decdba23e3677cfad6bbf6c4f9912ed5e5fb1d06cf65e369a",
       "consulted_for_mapping": false
     }
   },

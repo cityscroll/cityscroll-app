@@ -1,4 +1,12 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"52cc58c8020813a8","shard":91,"first_ordinal":153298,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":91,"first_ordinal":153290,"entries":[
+{"s":"VITALCHEK NETWORK","n":[["VITALCHEK NETWORK, INC.",1]],"x":{"ocp":{"r":1,"a":990000,"l":"2009-05-27","i":["20090520017"]}}},
+{"s":"VITALE READY-MIX CONCRETE","n":[["VITALE READY-MIX CONCRETE, INC.",1]],"x":{"dol":{"r":1,"i":["25-64KYF-CR"],"z":["13021"]}}},
+{"s":"VITALIZINGIMPACT","n":[["VITALIZINGIMPACT INC",1]],"x":{"irs":{"r":1,"i":["392946604"],"z":["11433"]}}},
+{"s":"VITAMIN D WORKSHOP UNIVERSITY OF CALIFORNIA RIVERSIDE","n":[["VITAMIN D WORKSHOP UNIVERSITY OF CALIFORNIA RIVERSIDE",1]],"x":{"irs":{"r":1,"i":["953173850"],"z":["12144"]}}},
+{"s":"VITAMIN VACATION FUND","n":[["VITAMIN VACATION FUND INC",1]],"x":{"irs":{"r":1,"i":["260585677"],"z":["11559"]}}},
+{"s":"VITATECH ELECTROMAGNETICS","n":[["VITATECH ELECTROMAGNETICS LLC",1]],"x":{"dol":{"r":1,"i":["25-67DP4-CR"],"z":["22406"]}}},
+{"s":"VITECH SYSTEMS GROUP","n":[["VITECH SYSTEMS GROUP INC",1],["Vitech Systems Group, Inc",1]],"x":{"ocp":{"r":1,"a":37546688,"l":"2018-01-22","i":["20180112033"]},"dbe":{"r":1,"i":["VITECH SYSTEMS GROUP INC"]}}},
+{"s":"VITELLO SEWER WATER MAIN HEATING PLMBG SERVICES","n":[["VITELLO Sewer, Water Main, Heating & Plmbg Services,Inc",1]],"x":{"sca":{"r":1,"i":["VITELLO SEWER, WATER MAIN, HEATING & PLMBG SERVICES,INC"],"z":["10464"]}}},
 {"s":"VITELLO SEWER WATER MAIN HEATING PLUMBING SERVICES","n":[["Vitello Sewer, Water Main, Heating & Plumbing Services, Inc.",1]],"x":{"dol":{"r":1,"i":["25-65JVK-CR"],"z":["10464"]}}},
 {"s":"VITO BERRETTAS CHANGE OF TOURS PROJECT","n":[["VITO BERRETTAS CHANGE OF TOURS PROJECT INC",1]],"x":{"irs":{"r":1,"i":["462918114"],"z":["11694"]}}},
 {"s":"VITYA NGINN","n":[["VITYA NGINN",1]],"x":{"dbe":{"r":1,"i":["VITYA NGINN"]}}},
@@ -1705,15 +1713,5 @@
 {"s":"WEAVE COMMUNITY","n":[["WEAVE COMMUNITY INC",1]],"x":{"irs":{"r":1,"i":["823724153"],"z":["14850"]}}},
 {"s":"WEAVE NEWS","n":[["WEAVE NEWS INC",1]],"x":{"irs":{"r":1,"i":["394732135"],"z":["14226"]}}},
 {"s":"WEAVER METAL ROOFING","n":[["Weaver Metal & Roofing, Inc.",1]],"x":{"dol":{"r":1,"i":["26-633U4-CR"],"z":["14214"]}}},
-{"s":"WEAVERLAND FINANCIAL AID OF NEWYORK","n":[["WEAVERLAND FINANCIAL AID OF NEWYORK",1]],"x":{"irs":{"r":1,"i":["205334261"],"z":["13148"]}}},
-{"s":"WEAVERS GUILD OF ROCHESTER","n":[["WEAVERS GUILD OF ROCHESTER INC",1]],"x":{"irs":{"r":1,"i":["300062368"],"z":["14445"]}}},
-{"s":"WEB BANK","n":[["Web Bank",1]],"x":{"ocp":{"r":1,"a":2500000,"l":"2022-05-04","i":["20220427102"]}}},
-{"s":"WEB CINEMA GROUP","n":[["WEB CINEMA GROUP",1]],"x":{"irs":{"r":1,"i":["133889608"],"z":["11803"]}}},
-{"s":"WEB CONSTRUCTION","n":[["WEB CONSTRUCTION CORP.",1]],"x":{"dol":{"r":1,"i":["26-64G18-CR"],"z":["11501"]}}},
-{"s":"WEB OF LIFE FOUNDATION","n":[["WEB OF LIFE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["412994013"],"z":["10018"]}}},
-{"s":"WEBB ALUMNI ASSOCIATION INC WEBB INSTITUTE OF NAVAL ARCHITEC- TURE","n":[["WEBB ALUMNI ASSOCIATION INC WEBB INSTITUTE OF NAVAL ARCHITEC- TURE",1]],"x":{"irs":{"r":1,"i":["112390655"],"z":["11542"]}}},
-{"s":"WEBB AND BROOKER","n":[["Webb And Brooker Inc.",1]],"x":{"sbs":{"r":1,"i":["338357"],"z":["10039"],"p":["MBE"]}}},
-{"s":"WEBB FAMILY FOUNDATION","n":[["WEBB FAMILY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["650760592"],"z":["12524"]}}},
-{"s":"WEBB INSTITUTE","n":[["WEBB INSTITUTE",1]],"x":{"irs":{"r":1,"i":["111630912"],"z":["11542"]}}},
-{"s":"WEBB LARSON FAMILY FOUNDATION","n":[["WEBB LARSON FAMILY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["882606700"],"z":["12572"]}}}
+{"s":"WEAVERLAND FINANCIAL AID OF NEWYORK","n":[["WEAVERLAND FINANCIAL AID OF NEWYORK",1]],"x":{"irs":{"r":1,"i":["205334261"],"z":["13148"]}}}
 ]}
