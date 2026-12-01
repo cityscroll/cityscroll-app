@@ -753,9 +753,9 @@ export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklink
   const paymentEvidenceHTML = renderProcurementPaymentEvidenceHtml(
     paymentEvidenceFromLifecycle(noticeLifecycle),
   );
-  const browseLink = constellationLink({ href: "/browse/", label: "Browse public records", className: "act primary", escape: esc });
-  const followingLink = constellationLink({ href: "/following/", label: "Follow public records", className: "act", escape: esc });
-  const sourceLink = officialSourceLink({ href: source, label: "Official record", escape: esc });
+  const browseLink = constellationLink({ href: "/browse/", label: "Browse public records", className: "act primary", signify: true, escape: esc });
+  const followingLink = constellationLink({ href: "/following/", label: "Follow public records", className: "act", signify: true, escape: esc });
+  const sourceLink = officialSourceLink({ href: source, label: "Official record", signify: true, escape: esc });
   const identity = resolveAgencyIdentity(agency);
   const vendor = String(row?.vendor_name || "").trim();
   const objectProjection = projectNoticeSubjectLinks({ ...row, request_id: id }, {
@@ -914,7 +914,7 @@ export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklink
       target_name: agency,
       canonical_href: `/agencies/${encodeURIComponent(identity.canonical_id)}/`,
       source: noticeSource,
-    }, { className: "notice-agency-link", escape: esc })
+    }, { className: "notice-agency-link", escape: esc, signify: true })
     : esc(agency);
   const vendorLink = vendor
     ? renderEntityPivotLink({
@@ -925,7 +925,7 @@ export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklink
       link_confidence: "strong",
       canonical_href: entityHref({ ref: entityRouteRef("vendor", vendor), label: vendor }),
       source: noticeSource,
-    }, { className: "notice-vendor-link", escape: esc })
+    }, { className: "notice-vendor-link", escape: esc, signify: true })
     : "";
   // The canonical lifecycle spine sits directly beneath the title, ahead of the
   // browser-local note, and only for a notice whose one contract is known.
@@ -974,7 +974,7 @@ export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklink
       target_name: row.project_name || projectId,
       canonical_href: `#land/${encodeURIComponent(projectId)}`,
       source: noticeSource,
-    }, { className: "notice-project-link", escape: esc })}${projectReport ? ` ${projectReport}` : ""}</p>`
+    }, { className: "notice-project-link", escape: esc, signify: true })}${projectReport ? ` ${projectReport}` : ""}</p>`
     : "";
   const boardEdge = communityBoardMeetingEdgeFromRow(row);
   const boardId = boardEdge?.from?.replace(/^community-board:/, "")
@@ -1000,7 +1000,7 @@ export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklink
       target_name: boardName,
       canonical_href: boardHref,
       source: { kind: "meeting", id: row.meeting_id || `meeting:city_record:${id}`, name: title, canonical_href: `/notices/${encodeURIComponent(id)}` },
-    }, { className: "notice-community-board-link", escape: esc })}${boardReport ? ` ${boardReport}` : ""}</p>`
+    }, { className: "notice-community-board-link", escape: esc, signify: true })}${boardReport ? ` ${boardReport}` : ""}</p>`
     : "";
   const relatedObjectReport = projectedTarget
     && projectedTarget.id

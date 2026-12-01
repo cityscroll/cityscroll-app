@@ -696,6 +696,7 @@ export function renderAgencyObligationsSection(view) {
           label: mandateTarget.label,
           className: "agency-edge-link",
           attributes: { "data-target-kind": "mandate" },
+          signify: true,
           escape: esc,
         })
         : esc(item.duty_text);
@@ -705,7 +706,7 @@ export function renderAgencyObligationsSection(view) {
         item.recurrence,
       ].filter(Boolean).map(esc).join(" · ");
       const source = item.href
-        ? officialSourceLink({ href: item.href, label: "Source law", className: "agency-source-link", escape: esc })
+        ? officialSourceLink({ href: item.href, label: "Source law", className: "agency-source-link", signify: true, escape: esc })
         : "Source law unavailable";
       const citation = item.citation ? ` · ${esc(item.citation)}` : "";
       return `<li class="node-record" data-obligation-id="${esc(item.obligation_id)}">

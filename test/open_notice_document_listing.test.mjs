@@ -387,3 +387,63 @@ test("strict normalized title corroboration strips framing and matched EPIN pref
   assert.deepEqual(bound.data.basis, [...BASIS]);
   assert.equal(recordFor(artifact, "20260901019").data.reason_code, "title_mismatch");
 });
+
+test("records share a basis group and one legend per outcome, composed only from checks that ran", () => {
+  const html = page({ files: [{ id: "100", name: "Scope of Work", type: "RFx Document" }] });
+  const artifact = buildOpenNoticeDocumentListings({
+    notices: [
+      notice({ request_id: "1" }),
+      notice({ request_id: "2", pin: "NOTAPIN" }),
+      notice({ request_id: "3", pin: "ALSOBAD" }),
+      notice({ request_id: "4", short_title: "A different title" }),
+    ],
+    rfxRows: [round()],
+    navigatorByRfpId: { 38224: html },
+    asOf: AS_OF,
+  });
+  const data = (id) => recordFor(artifact, id).data;
+
+  // Same outcome and same checks passed: identical group id and legend.
+  assert.equal(data("2").basis_group_id, "documents_listed:pin_not_joined");
+  assert.equal(data("3").basis_group_id, data("2").basis_group_id);
+  assert.equal(data("3").basis_legend, data("2").basis_legend);
+
+  // A different outcome is a different group, and the legend names only checks that ran.
+  assert.equal(data("4").basis_group_id, "documents_listed:title_mismatch");
+  assert.notEqual(data("4").basis_legend, data("2").basis_legend);
+  assert.match(data("4").basis_legend, /PIN equals a PASSPort EPIN/);
+  assert.doesNotMatch(data("4").basis_legend, /release days match|due dates/);
+  assert.doesNotMatch(data("2").basis_legend, /Checks passed/);
+
+  assert.equal(data("1").basis_group_id, "documents_listed:corroborated");
+  for (const token of ["PASSPort EPIN", "titles match", "release days match", "due dates and times match", "displayed id"]) {
+    assert.match(data("1").basis_legend, new RegExp(token));
+  }
+
+  // The group table states each legend once, and its counts cover every notice.
+  const ids = artifact.basis_groups.map((group) => group.basis_group_id);
+  assert.deepEqual(ids, [...new Set(ids)].sort());
+  assert.equal(artifact.basis_groups.reduce((sum, group) => sum + group.notice_count, 0), artifact.open_notices);
+  const table = Object.fromEntries(artifact.basis_groups.map((group) => [group.basis_group_id, group]));
+  assert.equal(table["documents_listed:pin_not_joined"].notice_count, 2);
+  assert.equal(table["documents_listed:pin_not_joined"].basis_legend, data("2").basis_legend);
+
+  // Raw fields stay verbatim beside the additive ones.
+  assert.deepEqual(data("1").basis, [...BASIS]);
+  assert.equal(data("2").reason_code, "pin_not_joined");
+});
+
+test("a listed file carries its handoff role, and the legend fields are present when the feed is unavailable", () => {
+  const html = page({ files: [{ id: "100", name: "Scope of Work", type: "RFx Document" }] });
+  const bound = buildOpenNoticeDocumentListings({
+    notices: [notice()], rfxRows: [round()], navigatorByRfpId: { 38224: html }, asOf: AS_OF,
+  });
+  for (const file of recordFor(bound, "20260901018").data.files) assert.equal(file.affordance_role, "handoff");
+
+  const unavailable = buildOpenNoticeDocumentListings({
+    notices: [notice()], rfxFailure: "fetch_failed", asOf: AS_OF,
+  });
+  const data = recordFor(unavailable, "20260901018").data;
+  assert.equal(data.basis_group_id, "documents_listed:rfx_unavailable");
+  assert.equal(data.basis_legend, recordFor(unavailable, "20260901018").reason);
+});

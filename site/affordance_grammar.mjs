@@ -264,14 +264,74 @@ export function objectCardInteractionProjection({
   });
 }
 
-/** Internal graph travel: same-tab, blue, solid underline, leading node glyph. */
-export function constellationLink({ href, label, labelMarkup = null, count = null, className = "", current = false, attributes = {}, escape = esc } = {}) {
-  const countMarkup = count == null ? "" : `<span class="ct">${escape(count)}</span>`;
-  const renderedLabel = labelMarkup == null ? escape(label) : String(labelMarkup);
-  return `<a class="ui-constellation-link${className ? ` ${escape(className)}` : ""}" href="${escape(href)}"${current ? ' aria-current="page"' : ""}${dataAttributes(attributes, escape)}><span aria-hidden="true">◆</span>${renderedLabel}${countMarkup}</a>`;
+/**
+ * The kinds of record a navigation link can name. A link that opts into a kind
+ * says what it leads to in words (`Agency`, `Vendor`) instead of a shared
+ * diamond glyph, which could not tell an agency from a vendor from a notice.
+ * The label comes only from this table, so a chip never states a kind the
+ * caller did not declare.
+ */
+export const AFFORDANCE_ENTITY_KINDS = Object.freeze({
+  agency: "Agency",
+  vendor: "Vendor",
+  open_rfp: "Open RFP",
+  contract: "Registered Contract",
+  notice: "Notice",
+  meeting: "Meeting",
+  person: "Person",
+  official: "Official",
+  project: "Project",
+  parcel: "Parcel",
+  place: "Place",
+});
+
+/** The kind a pivot's declared target kind names, or null when the table has no honest word for it. */
+export function affordanceEntityKindForPivot(targetKind) {
+  const kind = affordanceText(targetKind).toLowerCase();
+  return Object.prototype.hasOwnProperty.call(AFFORDANCE_ENTITY_KINDS, kind) ? kind : null;
 }
 
-/** Authoritative external record: new tab, neutral dotted underline, trailing arrow. */
+/** The `data-affordance-role` attribute for one role, or "" for an unknown role. */
+export function affordanceRoleAttribute(role) {
+  return Object.values(AFFORDANCE_ACTION_ROLES).includes(role) ? ` data-affordance-role="${role}"` : "";
+}
+
+/** The chip that names what a navigation link leads to, or "" for an undeclared kind. */
+export function entityKindChip(kind, { escape = esc } = {}) {
+  if (!Object.prototype.hasOwnProperty.call(AFFORDANCE_ENTITY_KINDS, kind)) return "";
+  const label = AFFORDANCE_ENTITY_KINDS[kind];
+  return `<span class="ui-entity-chip" data-entity-kind="${escape(kind)}">${escape(label)}</span>`;
+}
+
+/**
+ * Internal graph travel: same-tab, blue, solid underline.
+ *
+ * By default it leads with the node glyph, which keeps every existing surface
+ * byte-stable. A surface that names `entityKind` (or sets `signify`) loses the
+ * glyph, gains a trailing arrow and an explicit `data-affordance-role="navigate"`,
+ * and, when a kind is named, a semantic chip in the glyph's place.
+ */
+export function constellationLink({ href, label, labelMarkup = null, count = null, className = "", current = false, attributes = {}, entityKind = null, signify = false, escape = esc } = {}) {
+  const countMarkup = count == null ? "" : `<span class="ct">${escape(count)}</span>`;
+  const baseLabel = labelMarkup == null ? escape(label) : String(labelMarkup);
+  // Naming a kind is itself the opt-in; `signify` alone retires the glyph for a
+  // link whose kind the caller cannot truthfully name.
+  const signified = signify === true || Boolean(entityKind);
+  // The underline belongs to the destination words only: an underline on the
+  // anchor would run through the kind chip and the arrow as well.
+  const renderedLabel = signified ? `<span class="ui-link-label">${baseLabel}</span>` : baseLabel;
+  const chip = entityKind ? entityKindChip(entityKind, { escape }) : "";
+  const lead = signified ? chip : '<span aria-hidden="true">◆</span>';
+  const scent = signified ? '<span class="ui-navigate-scent" aria-hidden="true">→</span>' : "";
+  const role = signified ? affordanceRoleAttribute(AFFORDANCE_ACTION_ROLES.navigate) : "";
+  return `<a class="ui-constellation-link${className ? ` ${escape(className)}` : ""}" href="${escape(href)}"${current ? ' aria-current="page"' : ""}${role}${dataAttributes(attributes, escape)}>${lead}${renderedLabel}${countMarkup}${scent}</a>`;
+}
+
+/**
+ * Authoritative external record: new tab, neutral dotted underline, trailing arrow.
+ * `signify` adds the explicit `data-affordance-role="handoff"` marker; surfaces
+ * that have not opted in keep their existing markup byte for byte.
+ */
 export function officialSourceLink({
   href,
   label,
@@ -279,9 +339,11 @@ export function officialSourceLink({
   attributes = {},
   escape = esc,
   newTabLabel = "",
+  signify = false,
 } = {}) {
   const announcement = newTabLabel ? `<span class="sr-only"> ${escape(newTabLabel)}</span>` : "";
-  return `<a class="ui-official-source-link${className ? ` ${escape(className)}` : ""}" href="${escape(href)}" target="_blank" rel="noopener noreferrer"${dataAttributes(attributes, escape)}>${escape(label)}<span aria-hidden="true">↗</span>${announcement}</a>`;
+  const role = signify ? affordanceRoleAttribute(AFFORDANCE_ACTION_ROLES.handoff) : "";
+  return `<a class="ui-official-source-link${className ? ` ${escape(className)}` : ""}" href="${escape(href)}" target="_blank" rel="noopener noreferrer"${role}${dataAttributes(attributes, escape)}>${escape(label)}<span aria-hidden="true">↗</span>${announcement}</a>`;
 }
 
 /** Kinetic off-site handoff: visible arrow plus accessible new-tab disclosure. */
@@ -303,10 +365,10 @@ export function externalActionLink({
   const classes = [navigates ? "ui-action-link" : "ui-external-action", primary ? "primary" : "", className]
     .filter(Boolean).map((value) => escape(value)).join(" ");
   const accessibleAttrs = `${ariaLabel ? ` aria-label="${escape(ariaLabel)}"` : ""}${title ? ` title="${escape(title)}"` : ""}`;
-  return `<a class="${classes}" href="${escape(href)}"${accessibleAttrs}${presentation.attributes}${dataAttributes(attributes, escape)}>${escape(label)}${presentation.glyph}${presentation.announcement}</a>`;
+  return `<a class="${classes}" href="${escape(href)}"${accessibleAttrs}${presentation.attributes}${affordanceRoleAttribute(presentation.role)}${dataAttributes(attributes, escape)}>${escape(label)}${presentation.glyph}${presentation.announcement}</a>`;
 }
 
-export function renderObjectCardTitle(projection, { className = "ui-object-card-title", labelMarkup = null, escape = esc } = {}) {
+export function renderObjectCardTitle(projection, { className = "ui-object-card-title", labelMarkup = null, entityKind = null, signify = false, escape = esc } = {}) {
   if (!projection?.target) return "";
   return constellationLink({
     href: projection.target.href,
@@ -314,6 +376,8 @@ export function renderObjectCardTitle(projection, { className = "ui-object-card-
     labelMarkup,
     current: projection.target.current,
     className,
+    entityKind,
+    signify,
     escape,
   });
 }
@@ -322,10 +386,12 @@ export function renderObjectCardCopy(projection, {
   className = "ui-object-card-copy",
   label = "Copy link",
   attributes = {},
+  signify = false,
   escape = esc,
 } = {}) {
   if (!projection?.copy_target) return "";
-  return `<button type="button" class="${escape(className)}" data-object-card-copy="${escape(projection.copy_target)}" aria-live="polite"${dataAttributes(attributes, escape)}>${escape(label)}</button>`;
+  const role = signify ? affordanceRoleAttribute(AFFORDANCE_ACTION_ROLES.inspect) : "";
+  return `<button type="button" class="${escape(className)}" data-object-card-copy="${escape(projection.copy_target)}" aria-live="polite"${role}${dataAttributes(attributes, escape)}>${escape(label)}</button>`;
 }
 
 export function renderObjectCardRelations(projection, { escape = esc } = {}) {
@@ -416,17 +482,71 @@ export function installObjectCardCopyLinks(root = globalThis.document, options =
 }
 
 /** Keep repeated official links available without making them the object's visual rhythm. */
-export function officialSourceDisclosure({ items = [], label = "Open official sources", className = "", escape = esc } = {}) {
+export function officialSourceDisclosure({ items = [], label = "Open official sources", className = "", signify = false, escape = esc } = {}) {
   const seen = new Set();
   const links = (Array.isArray(items) ? items : []).map((item) => {
     const href = String(item?.href || "").trim();
     const text = String(item?.label || "").trim();
     if (!href || !text || seen.has(href)) return "";
     seen.add(href);
-    return `<li>${officialSourceLink({ href, label: text, className: "node-source-link", escape })}</li>`;
+    return `<li>${officialSourceLink({ href, label: text, className: "node-source-link", signify, escape })}</li>`;
   }).filter(Boolean);
   if (!links.length) return "";
-  return `<details class="node-source-disclosure${className ? ` ${escape(className)}` : ""}"><summary class="node-action">${escape(label)}</summary><ul>${links.join("")}</ul></details>`;
+  return `<details class="node-source-disclosure${className ? ` ${escape(className)}` : ""}"><summary class="node-action"${signify ? affordanceRoleAttribute(AFFORDANCE_ACTION_ROLES.inspect) : ""}>${escape(label)}</summary><ul>${links.join("")}</ul></details>`;
+}
+
+/**
+ * In-place disclosure control: a neutral pill with a down caret, never an
+ * underlined link. It answers a question on this page, so it is a button, and
+ * `controls` names the region it opens.
+ */
+export function inspectPill({ label, controls = null, expanded = false, className = "", attributes = {}, escape = esc } = {}) {
+  const text = affordanceText(label);
+  if (!text) return "";
+  const controlsAttr = controls ? ` aria-controls="${escape(controls)}"` : "";
+  return `<button type="button" class="ui-inspect-pill${className ? ` ${escape(className)}` : ""}"${affordanceRoleAttribute(AFFORDANCE_ACTION_ROLES.inspect)} aria-expanded="${expanded ? "true" : "false"}"${controlsAttr}${dataAttributes(attributes, escape)}>${escape(text)}<span class="ui-inspect-caret" aria-hidden="true">▾</span></button>`;
+}
+
+/**
+ * Bordered official-portal chip that names where the reader will land. The
+ * domain is read from the destination itself, so the chip never claims a
+ * publisher the link does not point to. Returns "" for a destination that is
+ * not a web page on another host.
+ */
+export function handoffChip({ href, label, className = "", attributes = {}, escape = esc, newTabLabel = "(opens in new tab)" } = {}) {
+  const text = affordanceText(label);
+  if (!text || affordanceDestinationKind(href) !== "external") return "";
+  let domain = "";
+  try { domain = new URL(affordanceText(href)).hostname.replace(/^www\./i, ""); }
+  catch { return ""; }
+  const announcement = newTabLabel ? `<span class="sr-only"> ${escape(newTabLabel)}</span>` : "";
+  return `<a class="ui-handoff-chip${className ? ` ${escape(className)}` : ""}" href="${escape(href)}" target="_blank" rel="noopener noreferrer"${affordanceRoleAttribute(AFFORDANCE_ACTION_ROLES.handoff)}${dataAttributes(attributes, escape)}><span class="ui-handoff-label">${escape(text)}</span><span class="ui-handoff-domain">${escape(domain)}</span><span aria-hidden="true">↗</span>${announcement}</a>`;
+}
+
+/**
+ * Hoist repeated basis text. Rows that carry the same `basis_legend` under the
+ * same `basis_group_id` are stated once, in the first group position, and each
+ * row keeps only its id and its own evidence. A row with no legend is left
+ * alone: absence is not a shared basis.
+ *
+ * Returns `{ groups, rows }`. `groups` lists each distinct legend once with the
+ * ids of the rows it covers; `rows` repeats the input order with a
+ * `basis_group_id` and no legend text.
+ */
+export function hoistBasisLegends(rows, { idOf = (row) => row?.id } = {}) {
+  const groups = new Map();
+  const out = [];
+  for (const row of Array.isArray(rows) ? rows : []) {
+    const legend = affordanceText(row?.basis_legend);
+    const groupId = affordanceText(row?.basis_group_id);
+    if (!legend || !groupId) { out.push({ ...row }); continue; }
+    const key = `${groupId}\u001f${legend}`;
+    if (!groups.has(key)) groups.set(key, { basis_group_id: groupId, basis_legend: legend, row_ids: [] });
+    groups.get(key).row_ids.push(idOf(row));
+    const { basis_legend: _legend, ...rest } = row;
+    out.push(rest);
+  }
+  return Object.freeze({ groups: Object.freeze([...groups.values()]), rows: Object.freeze(out) });
 }
 
 /** View-changing control: pill button with aria-pressed; deliberately not a link. */

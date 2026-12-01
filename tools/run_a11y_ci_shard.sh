@@ -107,6 +107,7 @@ case "$shard" in
     tools/run_a11y_functional_check.sh module-dom-equivalence python3 test/functional/21_module_dom_equivalence.py
     tools/run_a11y_functional_check.sh notice-document-features python3 test/functional/24_notice_document_features.py
     tools/run_a11y_functional_check.sh focus-visible python3 test/functional/14_focus_visible.py
+    tools/run_a11y_functional_check.sh affordance-roles python3 test/functional/affordance_roles.py
     tools/run_a11y_functional_check.sh demo-links python3 test/functional/20_demo_links.py
     tools/run_a11y_functional_check.sh staffing-consolidation python3 test/functional/22_same_consolidation.py
     tools/run_a11y_functional_check.sh property-facet-parity python3 test/functional/25_property_facet_count_parity.py

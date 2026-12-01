@@ -349,10 +349,11 @@ function typedPivotHTML(href, text){
     label: typed.label,
     className: "entity-constellation-link",
     attributes: { "data-subject-ref": typed.ref },
+    signify: true,
     escape: escUiHtml,
   });
 }
-const pivotA = (href, text) => !href ? escUiHtml(text) : globalThis.CrolEntityPivots?.entityFromHref(href,cleanText(text)) ? typedPivotHTML(href,text) : constellationLink({ href, label: text, className: "entity-constellation-link", escape: escUiHtml });
+const pivotA = (href, text) => !href ? escUiHtml(text) : globalThis.CrolEntityPivots?.entityFromHref(href,cleanText(text)) ? typedPivotHTML(href,text) : constellationLink({ href, label: text, className: "entity-constellation-link", signify: true, escape: escUiHtml });
 
 const VENDOR_SUFFIX = /\s+(INCORPORATED|INC|LLC|L\.L\.C|CORPORATION|CORP|COMPANY|CO|LTD|LIMITED|LP|LLP|PLLC|P\.C|PC|USA|OF NY|OF NEW YORK)\.?$/;
 function vendorStem(name){
@@ -1062,6 +1063,7 @@ function vendorProfileHTML(profile, details, hydrating){
       label: cleanText(name),
       count: money(a.total ?? a.t) || a.n,
       className: "vendor-agency-link",
+      signify: true,
       escape: escUiHtml,
     });
   }).join("");
@@ -1251,6 +1253,7 @@ function vendorRecordLinkHTML(record, label){
       "data-pivot-target-id": record.request_id,
       "data-pivot-target-name": title,
     },
+    signify: true,
     escape: escUiHtml,
   });
 }

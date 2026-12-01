@@ -17,6 +17,7 @@ import {
   parseNavigatorRfxHtml,
 } from "../../warehouse/lib/navigator_rfx_documents.mjs";
 import { RFX_DATA_URL } from "../../worker/src/lib/passport_parse.mjs";
+import { affordanceActionRole } from "../../site/affordance_grammar.mjs";
 
 export const LISTING_SCHEMA = "cityscroll.open_notice_document_listings.v1";
 export const LISTING_COVERAGE_SCHEMA = "cityscroll.open_notice_document_listing_coverage.v1";
@@ -62,6 +63,21 @@ const REASON_TEXT = Object.freeze({
   no_public_files: "The bound public page lists no files.",
   rfx_unavailable: "The PASSPort round list could not be read, so this count was not measured.",
   rfx_empty: "The PASSPort round list was empty, so this count was not measured.",
+});
+
+/**
+ * Plain-language phrase for each check a record passed. A legend is composed
+ * only from the tokens a record carries, so it never states a check that did
+ * not run.
+ */
+const BASIS_PHRASE = Object.freeze({
+  pin_equals_epin: "the notice PIN equals a PASSPort EPIN",
+  title_exact: "the titles match",
+  release_date_equal: "the release days match",
+  due_datetime_equal: "the due dates and times match",
+  single_feed_row_for_epin: "the EPIN has a single round",
+  navigator_round_observed: "the public file page for that round was read",
+  navigator_displayed_id_equals_bpm_id_numeric: "the page's displayed id equals the round's id",
 });
 
 const JOIN_RULE = "Strict binding: the PIN equals one EPIN, that EPIN has one round after identical rows are collapsed, the title matches verbatim or corroborates after stripping City Record framing prefixes (Bid Extension/Correction/Addendum/Rebid) and the matched EPIN prefix with strict containment or shared-token overlap, the release calendar day matches, the due wall-clock time matches, and the public Navigator page shows that round with a displayed id equal to the round's bpm id. Prefix joins are not a file-list binding. Size is bytes and page count is pages, both only when an observation supplied them. A file over the document byte cap is listed and not read.";
@@ -281,6 +297,7 @@ function publishedFile(document, observation) {
     page_unit: "pages",
     page_state: pageState,
     official_url: document.official_url,
+    affordance_role: affordanceActionRole({ href: document.official_url }),
   };
 }
 
@@ -315,10 +332,33 @@ function orderedBasis(tokens) {
   return BASIS.filter((token) => have.has(token));
 }
 
+/**
+ * The shared basis of one record: a stable group id and the one sentence that
+ * every record in the group would otherwise repeat. Records with the same
+ * outcome and the same checks passed share both, so a renderer states the
+ * sentence once at the section and keeps only the id on each row.
+ */
+export function basisGroupFor(reasonCode, basisTokens) {
+  const ordered = orderedBasis(basisTokens);
+  const phrases = ordered.map((token) => BASIS_PHRASE[token]).filter(Boolean);
+  const passed = phrases.length ? `Checks passed: ${phrases.join("; ")}.` : "";
+  if (!reasonCode) {
+    return {
+      basis_group_id: "documents_listed:corroborated",
+      basis_legend: `Public file list bound to one PASSPort round. ${passed}`.trim(),
+    };
+  }
+  return {
+    basis_group_id: `documents_listed:${reasonCode}`,
+    basis_legend: [REASON_TEXT[reasonCode], passed].filter(Boolean).join(" "),
+  };
+}
+
 function missing(notice, asOf, reasonCode, data) {
   return noticeEntry(notice, coverageRecord("missing", reasonCode, asOf, {
     binding: reasonCode === "ambiguous_epin" ? "ambiguous" : "unmatched",
     reason_code: reasonCode,
+    ...basisGroupFor(reasonCode, data.basis),
     basis: orderedBasis(data.basis),
     basis_failed: data.basis_failed || [reasonCode],
     rfp_id: data.rfp_id || null,
@@ -441,6 +481,7 @@ function bindNotice(notice, rows, pages, observations, asOf) {
   return noticeEntry(notice, coverageRecord("available", null, asOf, {
     binding: "corroborated",
     reason_code: null,
+    ...basisGroupFor(null, basis),
     basis: orderedBasis(basis),
     basis_failed: [],
     rfp_id: rfpId,
@@ -515,6 +556,13 @@ export function buildOpenNoticeDocumentListings({
       if (Object.prototype.hasOwnProperty.call(byReason, code)) byReason[code] += 1;
     }
   }
+  const groups = new Map();
+  for (const entry of entries) {
+    const { basis_group_id: id, basis_legend: legend } = entry.coverage.documents_listed.data;
+    if (!groups.has(id)) groups.set(id, { basis_group_id: id, basis_legend: legend, notice_count: 0 });
+    groups.get(id).notice_count += 1;
+  }
+  const basisGroups = [...groups.values()].sort((a, b) => a.basis_group_id.localeCompare(b.basis_group_id));
   const artifact = {
     schema: LISTING_SCHEMA,
     state: unavailable ? "unavailable" : "measured",
@@ -545,6 +593,7 @@ export function buildOpenNoticeDocumentListings({
       files_pages_measured: filesPagesMeasured,
       files_oversize: filesOversize,
     },
+    basis_groups: basisGroups,
     notices: entries,
   };
   assertListingWithinBound(artifact);

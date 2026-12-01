@@ -31,7 +31,7 @@ function itemLink(item, source = {}) {
     cross_spine_confidence: item.claim?.cross_spine?.confidence || null,
     cross_spine_explicit: item.claim?.cross_spine?.explicit || false,
     source,
-  }, { className: "agency-edge-link", escape: esc });
+  }, { className: "agency-edge-link", escape: esc, signify: true });
 }
 
 function obligationMeta(item) {
@@ -187,7 +187,7 @@ export function renderAgencyCategorySection(category, source = {}, capacities = 
     honesty,
     snapshot,
     list,
-    officialSourceDisclosure({ items: sourceItems, label: "Open source laws", escape: esc }),
+    officialSourceDisclosure({ items: sourceItems, label: "Open source laws", signify: true, escape: esc }),
     actions ? `<p class="node-inline-actions civic-object-inline-actions">${actions}</p>` : "",
   ].join("");
   return renderNodeSection({
