@@ -96,6 +96,48 @@ const ghCalls = (f) => {
   }
 };
 
+function advanceMain(f, file) {
+  const upstream = join(f.root, "upstream");
+  git(f.root, "clone", f.remote, upstream);
+  git(upstream, "config", "user.name", "Upstream");
+  git(upstream, "config", "user.email", "upstream@example.test");
+  writeFileSync(join(upstream, file), '{"vintage":"upstream"}\n');
+  git(upstream, "add", file);
+  git(upstream, "commit", "-m", "Advance main while the refresh builds");
+  git(upstream, "push", "origin", "main");
+}
+
+test("an overlapping main update leaves an existing refresh branch and its PR untouched", () => {
+  const f = fixture();
+  try {
+    const branch = "refs/heads/data/first-class-refresh-20260906";
+    git(f.work, "push", "origin", `HEAD:${branch}`);
+    const previousHead = git(f.work, "ls-remote", f.remote, branch);
+    advanceMain(f, "site/data/dataset.json");
+
+    const result = invoke(f, { GH_OPEN_PR: "1234" });
+
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /site\/data\/dataset\.json/);
+    assert.equal(git(f.work, "ls-remote", f.remote, branch), previousHead);
+    assert.equal(ghCalls(f), "");
+  } finally {
+    rmSync(f.root, { recursive: true, force: true });
+  }
+});
+
+test("a disjoint app update does not block a refresh", () => {
+  const f = fixture();
+  try {
+    advanceMain(f, "worker/index.js");
+    const result = invoke(f);
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(ghCalls(f), /pr merge 4321 --auto/);
+  } finally {
+    rmSync(f.root, { recursive: true, force: true });
+  }
+});
+
 test("first run of the day pushes a new branch and opens a pull request", () => {
   const f = fixture();
   try {

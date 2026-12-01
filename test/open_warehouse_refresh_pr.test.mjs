@@ -65,12 +65,15 @@ function fixture() {
         '  var="GH_TOUCHES_${pr}"',
         '  printf "%s" "${!var:-0}"',
         'elif [ "$1" = "pr" ] && [ "$2" = "checks" ]; then',
+        '  if [ -n "${GH_ADVANCE_MAIN_FROM:-}" ]; then git -C "$GH_ADVANCE_MAIN_FROM" push origin main >&2 || exit 1; fi',
         '  printf "%s" "${GH_CHECK_BUCKETS:-pass}"',
         '  exit "${GH_CHECK_EXIT:-0}"',
         'elif [ "$1" = "pr" ] && [ "$2" = "merge" ]; then',
         '  exit "${GH_MERGE_EXIT:-0}"',
         'elif [ "$1" = "pr" ] && [ "$2" = "list" ] && [[ " $* " == *" --base "* ]]; then',
-        '  printf "%s" "${GH_OLDER_PRS:-}"',
+        '  if [[ " $* " == *" --arg "* ]]; then exit 2; fi',
+        '  printf "feature/keep-open\\t99\\n"',
+        '  while IFS= read -r pr; do [ -z "$pr" ] || printf "data/warehouse-refresh-20260905\\t%s\\n" "$pr"; done <<< "${GH_OLDER_PRS:-}"',
         'fi',
         "exit 0",
       ].join("\n") + "\n",
@@ -136,6 +139,7 @@ test("a queued refresh closes every untouched older open refresh as superseded",
     assert.match(calls, /pr close 111 --comment Superseded by #4321/);
     assert.match(calls, /pr close 222 --comment Superseded by #4321/);
     assert.doesNotMatch(calls, /pr close 4321/);
+    assert.doesNotMatch(calls, /pr close 99/);
   } finally {
     rmSync(f.root, { recursive: true, force: true });
   }
@@ -162,6 +166,28 @@ test("a queue failure leaves predecessors open for the next bounded retry", () =
     assert.equal(result.status, 1);
     assert.match(ghCalls(f), /pr merge 4321 --auto/);
     assert.doesNotMatch(ghCalls(f), /pr close 111/);
+  } finally {
+    rmSync(f.root, { recursive: true, force: true });
+  }
+});
+
+test("a data conflict introduced during checks blocks queueing and preserves the predecessor", () => {
+  const f = fixture();
+  try {
+    const upstream = join(f.root, "upstream");
+    git(f.root, "clone", f.remote, upstream);
+    git(upstream, "config", "user.name", "Upstream");
+    git(upstream, "config", "user.email", "upstream@example.test");
+    writeFileSync(join(upstream, "site", "data", "dataset.json"), '{"vintage":"upstream"}\n');
+    git(upstream, "add", "site/data/dataset.json");
+    git(upstream, "commit", "-m", "Advance main during the refresh checks");
+
+    const result = invoke(f, { GH_OLDER_PRS: "111\n", GH_ADVANCE_MAIN_FROM: upstream });
+
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /site\/data\/dataset\.json/);
+    assert.match(ghCalls(f), /pr checks 4321 --required/);
+    assert.doesNotMatch(ghCalls(f), /pr merge|pr close/);
   } finally {
     rmSync(f.root, { recursive: true, force: true });
   }

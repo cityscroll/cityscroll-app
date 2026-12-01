@@ -401,6 +401,18 @@ the refresh loudly rather than opening a pull request that fails its own gate.
 
 ## Invariant: every run starts from the default branch's tip
 
+The hosted and warehouse refreshes check their generated commit against a
+freshly fetched base immediately before pushing the dated branch, then again
+after required checks pass and before requesting the merge queue. Disjoint
+changes can proceed. A conflict reports the two commit IDs and a bounded list
+of paths, and the job leaves predecessor PRs available. Start another refresh
+from the current default branch to regenerate those files together. The merge
+queue still checks the final combined tree if the base moves after admission.
+
+This guard covers the Git publication path. The [R2 cutover
+runbook](../../docs/runbooks/r2-data-plane-cutover.md) covers retiring datasets
+from that path once their consumers can read a verified release.
+
 Before touching anything, the script (via `preflight.sh`) fetches `origin`
 and resets the checkout to the current tip of the default branch, then opens
 that day's `data/warehouse-refresh-YYYYMMDD` branch from there. This holds on
