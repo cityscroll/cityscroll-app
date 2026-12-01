@@ -8,6 +8,10 @@
     {
       "id": "meeting-route-data-plane-release-test",
       "path": "test/meeting_route_data_plane_release.test.mjs"
+    },
+    {
+      "id": "meeting-route-data-plane-api-host-test",
+      "path": "worker/test/data_plane_api_host.test.mjs"
     }
   ]
 }

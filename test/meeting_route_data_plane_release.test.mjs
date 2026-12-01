@@ -5,8 +5,6 @@ import test from "node:test";
 import edgeWorker, { isMeetingDocumentHtml, loadNewerSharedMeetingCatalog } from "../site/pages_edge.mjs";
 import { buildSharedMeetingReadModelShardArtifacts } from "../site/shared_meeting_read_model_shards.mjs";
 import { buildSharedMeetingReadModel } from "../site/shared_meeting_read_model.mjs";
-import worker from "../worker/src/worker.mjs";
-import { CHANNEL_SCHEMA } from "../worker/src/lib/data_plane_manifest.mjs";
 
 const SCHEMA = "cityscroll.shared_meeting_read_model.v1";
 
@@ -97,38 +95,4 @@ test("a release that is not newer than the bundle is not expanded into shards", 
   });
   assert.equal(result, null);
   assert.deepEqual(calls, ["/data/shared_meeting_read_model.json"]);
-});
-
-test("the API host serves a published release and answers 404 when none is listed", async () => {
-  const sha = "b".repeat(64);
-  const body = JSON.stringify(manifest);
-  const bucket = {
-    async get(key) {
-      const files = {
-        "channels/production.json": JSON.stringify({
-          schema: CHANNEL_SCHEMA,
-          channel: "production",
-          routes: {
-            "data/shared_meeting_read_model.json": {
-              dataset_id: "shared-meeting-read-model", release_id: "r1", object_key: `objects/${sha}`,
-              sha256: sha, bytes: Buffer.byteLength(body), content_type: "application/json; charset=utf-8",
-            },
-          },
-        }),
-        [`objects/${sha}`]: body,
-      };
-      if (!(key in files)) return null;
-      return { body: files[key], async json() { return JSON.parse(files[key]); } };
-    },
-  };
-  const ctx = { waitUntil() {}, passThroughOnException() {} };
-  const workerEnv = { DATA_PLANE_ENABLED: "true", DATA_PLANE: bucket };
-  const served = await worker.fetch(new Request("https://api.cityscroll.org/data/shared_meeting_read_model.json"), workerEnv, ctx);
-  assert.equal(served.status, 200);
-  assert.equal(served.headers.get("x-cityscroll-data-plane"), "r2");
-  assert.equal((await served.json()).generated_at, released.generated_at);
-  const unlisted = await worker.fetch(new Request("https://api.cityscroll.org/data/other.json"), workerEnv, ctx);
-  assert.equal(unlisted.status, 404);
-  const disabled = await worker.fetch(new Request("https://api.cityscroll.org/data/shared_meeting_read_model.json"), {}, ctx);
-  assert.equal(disabled.status, 404);
 });
