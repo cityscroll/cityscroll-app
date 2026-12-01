@@ -279,6 +279,23 @@ test("a queue failure leaves predecessors open for the next bounded retry", () =
   }
 });
 
+test("a rebuild-problem pull request leaves predecessors open without queueing", () => {
+  const f = fixture();
+  try {
+    const result = invoke(f, {
+      FIRST_CLASS_SKIP_QUEUE_WAIT: "1",
+      GH_OLDER_PRS: "111\n",
+    });
+
+    assert.equal(result.status, 0, result.stderr);
+    const calls = ghCalls(f);
+    assert.match(calls, /pr create/);
+    assert.doesNotMatch(calls, /pr checks|pr merge|pr close/);
+  } finally {
+    rmSync(f.root, { recursive: true, force: true });
+  }
+});
+
 test("a red existing refresh is not re-armed and leaves predecessors open", () => {
   const f = fixture();
   try {

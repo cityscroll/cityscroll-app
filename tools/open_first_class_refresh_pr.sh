@@ -110,6 +110,7 @@ fi
 # before the rebuild-problem gate could fire.
 if [ "${FIRST_CLASS_SKIP_QUEUE_WAIT:-}" = "1" ]; then
   echo "Rebuild reported a problem; opened pull request #${current_pr} at ${head_sha} without waiting to queue it."
+  exit 0
 else
   bash "$SCRIPT_DIR/queue_automation_pr_after_checks.sh" "$current_pr" "$head_sha" main
   echo "Queued pull request #${current_pr} at ${head_sha}."
