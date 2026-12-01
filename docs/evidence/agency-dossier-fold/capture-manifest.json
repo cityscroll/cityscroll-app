@@ -4,13 +4,13 @@
   "condition": "Headless browser against the repository site directory. The petition drawer starts closed. The six-tile map finishes inside the viewport. No image binary is committed.",
   "image_binaries_committed": false,
   "local_image_dir_ignored": "task-scratch capture directory",
-  "repository_revision": "159ac84132476ac4aa2116b19bd22146cb61d290",
-  "grounded_at": "6e61b1a01bc8458ea6d37701a5cf2b4dbf226d01",
+  "repository_revision": "4035cca511f8c6024243b5bda2c684226864c5c7",
+  "grounded_at": "35e1c747e0a5bbae5919c056aaa36cf604eddc4e",
   "captures": [
     {
       "route": "/agencies/parks-and-recreation/",
       "viewport": { "width": 1440, "height": 900 },
-      "revision": "159ac84132476ac4aa2116b19bd22146cb61d290",
+      "revision": "4035cca511f8c6024243b5bda2c684226864c5c7",
       "data_vintage": {
         "open_solicitations": "2026-11-30",
         "registered_contracts": "2026-08-18",
@@ -25,7 +25,7 @@
     {
       "route": "/agencies/parks-and-recreation/",
       "viewport": { "width": 390, "height": 844 },
-      "revision": "159ac84132476ac4aa2116b19bd22146cb61d290",
+      "revision": "4035cca511f8c6024243b5bda2c684226864c5c7",
       "data_vintage": {
         "open_solicitations": "2026-11-30",
         "registered_contracts": "2026-08-18",
@@ -40,7 +40,7 @@
     {
       "route": "/agencies/housing-preservation-and-development/",
       "viewport": { "width": 1440, "height": 900 },
-      "revision": "159ac84132476ac4aa2116b19bd22146cb61d290",
+      "revision": "4035cca511f8c6024243b5bda2c684226864c5c7",
       "data_vintage": {
         "open_solicitations": "2026-11-30",
         "registered_contracts": "2026-08-18",
@@ -54,7 +54,7 @@
     {
       "route": "/agencies/housing-preservation-and-development/",
       "viewport": { "width": 390, "height": 844 },
-      "revision": "159ac84132476ac4aa2116b19bd22146cb61d290",
+      "revision": "4035cca511f8c6024243b5bda2c684226864c5c7",
       "data_vintage": {
         "open_solicitations": "2026-11-30",
         "registered_contracts": "2026-08-18",
