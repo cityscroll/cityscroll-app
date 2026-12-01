@@ -94,6 +94,59 @@ export function r2GitRetiredPaths(r2Registry) {
   return retired;
 }
 
+// A dataset may stop being committed to Git only while nothing else in the
+// repository reads it. The committed read models and their freshness gates are
+// re-derived in continuous integration from the tracked copy of each input, and
+// the refresh derives them from the fresh copy on its own host. Once the tracked
+// copy stops advancing, the two disagree and the gate that re-derives the read
+// model fails on the refresh's own pull request.
+//
+// This guard returns every tracked source file (outside tests, documentation and
+// data) that names a retired dataset and is not one of the owner files the
+// registry lists for it. The scan is by the dataset's file or directory name, so a
+// reader that spells the name differently is outside what it can see; the
+// registry's `owner_files` list is the reviewed statement that the named files
+// only publish or measure the dataset and derive nothing committed from it.
+const READER_SCAN_EXTENSIONS = /\.(?:mjs|js|py|sh)$/;
+const READER_SCAN_EXCLUDED = /^(?:test|worker\/test|docs|site\/data|warehouse\/fixtures)\//;
+
+export function trackedFiles(root = ROOT) {
+  const listed = spawnSync("git", ["-C", root, "ls-files", "-z"], { encoding: "utf8", maxBuffer: 1 << 28 });
+  if (listed.status !== 0) throw new Error(`git ls-files failed: ${listed.stderr}`);
+  return listed.stdout.split("\0").filter(Boolean);
+}
+
+export function retiredDatasetReaders(r2Registry, { root = ROOT, files = null } = {}) {
+  const candidates = (files ?? trackedFiles(root)).filter(
+    (file) => READER_SCAN_EXTENSIONS.test(file) && !READER_SCAN_EXCLUDED.test(file),
+  );
+  const violations = [];
+  for (const entry of r2Registry?.datasets || []) {
+    if (entry?.git_commit !== false) continue;
+    const owners = new Set(entry.owner_files || []);
+    const names = new Set(
+      (entry.paths || []).map((rel) => String(rel).replace(/\/+$/, "").split("/").pop().replace(/\.json$/, "")).filter(Boolean),
+    );
+    for (const file of candidates) {
+      if (owners.has(file)) continue;
+      const text = readFileSync(join(root, file), "utf8");
+      for (const name of names) {
+        if (new RegExp(`(?<![A-Za-z0-9_])${name}(?![A-Za-z0-9_])`).test(text)) {
+          violations.push({ dataset_id: entry.dataset_id, reader: file, name });
+          break;
+        }
+      }
+    }
+  }
+  return violations;
+}
+
+export function describeRetirementViolations(violations) {
+  return violations.map(
+    (v) => `${v.dataset_id} is marked git_commit=false but ${v.reader} reads ${v.name}; a committed artifact may derive from it, so keep committing it to Git`,
+  );
+}
+
 export function publishedGitPathspecs(registry, { r2Registry = null, excludeR2Retired = false } = {}) {
   const base = publishedPaths(registry);
   if (!excludeR2Retired || !r2Registry) return base;
@@ -515,6 +568,12 @@ async function main(argv) {
     for (const step of registry.rebuild_sequence) console.log(`rebuild  ${step.command.join(" ")}`);
     for (const entry of registry.not_rebuilt) console.log(`skip     ${entry.builder} (${entry.disposition})`);
     return;
+  }
+  const retirement = describeRetirementViolations(retiredDatasetReaders(readR2DatasetRegistry(ROOT), { root: ROOT }));
+  if (retirement.length) {
+    for (const line of retirement) console.error(line);
+    console.error("Set git_commit=true in ops/first-class-refresh/r2-data-plane-datasets.json until the dataset has no committed dependents.");
+    process.exit(1);
   }
   const drift = describeDrift(registryDrift(ROOT));
   if (drift.length) {
