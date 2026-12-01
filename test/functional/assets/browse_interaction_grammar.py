@@ -359,6 +359,25 @@ def _assert_contracts_card_grammar(page, card, lens: Lens, index: int) -> str:
     return title_path
 
 
+def assert_navigate_signifier(link, label: str) -> None:
+    """A canonical internal link shows its navigate signifier, in whichever grammar it renders.
+
+    A signified link carries data-affordance-role="navigate", drops the diamond and ends in an
+    arrow; a link that has not opted in keeps the leading diamond. A link with neither is a defect.
+    """
+    if link.get_attribute("data-affordance-role") == "navigate":
+        assert "◆" not in link.inner_text(), f"{label}: a signified link still carries the diamond"
+        scent = link.locator(":scope > .ui-navigate-scent")
+        assert scent.count() == 1 and scent.inner_text().strip() == "→", (
+            f"{label}: a signified link lacks its trailing arrow"
+        )
+        return
+    glyph = link.locator(":scope > [aria-hidden='true']").first
+    assert glyph.count() == 1 and glyph.inner_text().strip() == "◆", (
+        f"{label}: canonical link lacks a navigate signifier (neither role nor leading ◆)"
+    )
+
+
 def assert_lens_grammar(page, lens: Lens, *, verify_clipboard: bool = True) -> dict[str, object]:
     cards = page.locator(lens.card_selector)
     assert cards.count() > 0, f"{lens.name}: no cards rendered"
@@ -377,10 +396,7 @@ def assert_lens_grammar(page, lens: Lens, *, verify_clipboard: bool = True) -> d
         assert copy.count() == 1, f"{lens.name} card {index + 1}: expected one shared Copy link"
         expect(title).to_be_visible()
         expect(copy).to_be_visible()
-        glyph = title.locator(":scope > [aria-hidden='true']").first
-        assert glyph.count() == 1 and glyph.inner_text().strip() == "◆", (
-            f"{lens.name} card {index + 1}: canonical title lacks leading ◆"
-        )
+        assert_navigate_signifier(title, f"{lens.name} card {index + 1} title")
         title_path = _canonical_path(page, title.get_attribute("href") or "")
         assert lens.target_path.match(title_path), (
             f"{lens.name} card {index + 1}: non-canonical title target {title_path!r}"
@@ -409,7 +425,7 @@ def assert_lens_grammar(page, lens: Lens, *, verify_clipboard: bool = True) -> d
     for index in range(relations.count()):
         relation = relations.nth(index)
         if relation.is_visible():
-            assert "◆" in relation.inner_text(), f"{lens.name}: verified internal relation lacks ◆"
+            assert_navigate_signifier(relation, f"{lens.name}: verified internal relation")
 
     if lens.preview_title:
         preview_title = page.locator(lens.preview_title)
@@ -417,7 +433,7 @@ def assert_lens_grammar(page, lens: Lens, *, verify_clipboard: bool = True) -> d
         assert preview_path == first_target, (
             f"{lens.name}: selected preview target {preview_path!r} differs from row {first_target!r}"
         )
-        assert "◆" in preview_title.inner_text(), f"{lens.name}: selected preview title lacks ◆"
+        assert_navigate_signifier(preview_title, f"{lens.name}: selected preview title")
         preview_copy = page.locator(lens.preview_copy)
         expect(preview_copy).to_be_visible()
         if preview_copy.get_attribute("data-object-card-copy"):
