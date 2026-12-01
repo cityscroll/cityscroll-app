@@ -60,9 +60,17 @@ test("publisher 403 and timeout preserve the published meeting, original evidenc
     assert.match(html, /Transportation &amp; Health Committees/);
     assert.match(html, /The board’s website could not be checked/);
     assert.match(html, /Showing the last published meeting details/);
-    const missing = await edgeWorker.fetch(new Request(path), {
-      ASSETS: { fetch: async () => new Response(JSON.stringify({ ...model, rows: [] })) },
-    });
+    // The edge consults the data plane on a miss; keep that read off the network.
+    const realFetch = globalThis.fetch;
+    globalThis.fetch = async () => new Response("not published", { status: 404 });
+    let missing;
+    try {
+      missing = await edgeWorker.fetch(new Request(path), {
+        ASSETS: { fetch: async () => new Response(JSON.stringify({ ...model, rows: [] })) },
+      });
+    } finally {
+      globalThis.fetch = realFetch;
+    }
     assert.equal(missing.status, 404, "removing only the row reproduces the original route failure");
   }
 });

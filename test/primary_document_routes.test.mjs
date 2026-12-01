@@ -1006,7 +1006,12 @@ test("materialized City Record meetings resolve with notice richness and no requ
     const unknownId = "meeting:city_record:20990101001";
     const unknown = await edgeWorker.fetch(new Request(`https://cityscroll.org/meetings/${encodeURIComponent(unknownId)}/`), env);
     assert.equal(unknown.status, 404);
-    assert.equal(calls.length, 0, "meeting routes must not fetch the live hearings source");
+    // The only permitted read is CityScroll's own published catalog on the data
+    // plane; no publisher source is ever fetched at request time.
+    assert.ok(
+      calls.every((url) => url.origin === "https://api.cityscroll.org" && url.pathname.startsWith("/data/shared_meeting_read_model")),
+      "meeting routes must not fetch the live hearings source",
+    );
   } finally {
     globalThis.fetch = originalFetch;
   }

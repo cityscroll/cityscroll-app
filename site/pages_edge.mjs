@@ -115,6 +115,10 @@ import { safeConsultationId, buildConsultationCollection, renderConsultationColl
 const CITY_RECORD_SODA = "https://data.cityofnewyork.us/resource/dg92-zbpx.json";
 const NOTICE_READ_MODEL = "https://api.cityscroll.org/notice";
 const RULES_READ_MODEL = "https://api.cityscroll.org/rules";
+// The Worker serves the content-addressed R2 data plane on its API host. A release
+// published there can be newer than the static copy this Pages deployment ships.
+const SHARED_MEETING_DATA_ORIGIN = "https://api.cityscroll.org";
+const SHARED_MEETING_INDEX_PATH = "/data/shared_meeting_read_model.json";
 const NOTICE_FIELDS = [
   "request_id", "start_date", "event_date", "due_date", "agency_name",
   "type_of_notice_description", "section_name", "short_title", "pin",
@@ -426,6 +430,51 @@ export function attachHearingContextAgendaSegments(record, hearingContext) {
   };
 }
 
+function sharedMeetingRows(payload) {
+  return Array.isArray(payload?.rows) ? payload.rows : Array.isArray(payload?.hearings) ? payload.hearings : [];
+}
+
+/**
+ * Read the published shared meeting catalog from the data plane, but only when
+ * its release is newer than the catalog bundled with this deployment.
+ *
+ * `/data/*` is served from the newest data-plane release, while this edge reads
+ * the static copy shipped with the Pages deployment. Between a release and the
+ * next deployment the public catalog therefore lists meetings the bundled copy
+ * does not contain. The edge consults the data plane only on a miss, so an id
+ * the bundle already holds never costs an extra read, and an unreachable data
+ * plane leaves the honest not-found result.
+ */
+export async function loadNewerSharedMeetingCatalog(bundledPayload, {
+  origin = SHARED_MEETING_DATA_ORIGIN,
+  fetchImpl = (...args) => fetch(...args),
+} = {}) {
+  const manifests = new Map();
+  const fetchJson = async (path) => {
+    const url = new URL(path, origin).toString();
+    if (manifests.has(url)) return manifests.get(url);
+    let value = null;
+    try {
+      const response = await fetchImpl(url, {
+        headers: { Accept: "application/json" },
+        cf: { cacheTtl: 300, cacheEverything: true },
+      });
+      value = response.ok ? await response.json() : null;
+    } catch (_error) {
+      value = null;
+    }
+    if (path === SHARED_MEETING_INDEX_PATH) manifests.set(url, value);
+    return value;
+  };
+  const manifest = await fetchJson(SHARED_MEETING_INDEX_PATH);
+  if (manifest?.schema !== "cityscroll.shared_meeting_read_model.v1") return null;
+  const bundledAt = Date.parse(bundledPayload?.generated_at);
+  const releasedAt = Date.parse(manifest.generated_at);
+  if (Number.isFinite(bundledAt) && Number.isFinite(releasedAt) && releasedAt <= bundledAt) return null;
+  const { loadSharedMeetingReadModelDocument } = await import("./shared_meeting_read_model_shards.mjs");
+  return loadSharedMeetingReadModelDocument(SHARED_MEETING_INDEX_PATH, fetchJson);
+}
+
 async function handleMeeting(request, env, meetingId) {
   let decoded;
   try { decoded = decodeURIComponent(meetingId); } catch (_error) {
@@ -437,11 +486,22 @@ async function handleMeeting(request, env, meetingId) {
   try {
     const { loadSharedMeetingReadModelFromAssets } = await import("./shared_meeting_edge_load.mjs");
     payload = await loadSharedMeetingReadModelFromAssets(staticAsset, env, snapshotRequest);
-    const rows = Array.isArray(payload?.rows) ? payload.rows : Array.isArray(payload?.hearings) ? payload.hearings : [];
-    record = rows.find((row) => row?.meeting_id === decoded) || null;
+    record = sharedMeetingRows(payload).find((row) => row?.meeting_id === decoded) || null;
   } catch (_error) {
     record = null;
     payload = null;
+  }
+  if (!record && /^meeting:[a-z_]+:\S/.test(decoded)) {
+    try {
+      const released = await loadNewerSharedMeetingCatalog(payload);
+      const releasedRecord = sharedMeetingRows(released).find((row) => row?.meeting_id === decoded) || null;
+      if (releasedRecord) {
+        record = releasedRecord;
+        payload = released;
+      }
+    } catch (_error) {
+      // The bundled catalog's not-found result stands.
+    }
   }
   if (record) {
     record = attachHearingContextAgendaSegments(

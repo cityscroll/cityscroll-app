@@ -1,0 +1,13 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/meeting-route-data-plane-release",
+  "status": "implemented",
+  "fingerprint": "meeting-route-data-plane-release.v1",
+  "updated_at": "2026-12-01T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "meeting-route-data-plane-release-test",
+      "path": "test/meeting_route_data_plane_release.test.mjs"
+    }
+  ]
+}
