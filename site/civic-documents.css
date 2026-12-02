@@ -6916,3 +6916,243 @@ select {
   color: var(--color-text-muted, #666);
   font: 0.85rem/1.4 ui-sans-serif, system-ui, sans-serif;
 }
+
+/* ── Notice document (edge-rendered /notices/<id>) ───────────────────────
+   One reading column: kind, title, identifiers, deadline, then the official
+   record action before any facts. Scoped to the notice route. */
+
+.notice-route .notice-edge {
+  max-width: 52rem;
+  margin: 0 auto;
+}
+
+.notice-route .notice-edge > .panel,
+.notice-route .notice-edge > article {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4) 0 var(--space-6);
+}
+
+.notice-route .notice-edge .node-back {
+  padding-inline: 0;
+  padding-block-start: var(--space-3);
+}
+
+.notice-route .notice-edge .ftype {
+  margin: 0;
+  color: var(--color-text-muted);
+  font: 700 .75rem/1.3 var(--font-label);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.notice-route .notice-edge .rolename {
+  margin: 0;
+  font: 700 clamp(1.5rem, 3.2vw, 2.1rem)/1.2 var(--font-display);
+  overflow-wrap: anywhere;
+}
+
+.notice-route .notice-identifiers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: 0;
+  color: var(--color-text-soft);
+  font: 500 .8125rem/1.4 var(--font-label);
+}
+
+.notice-route .notice-identifier-label {
+  color: var(--color-text-muted);
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.notice-route .notice-identifier-value {
+  font-family: ui-monospace, Menlo, monospace;
+  overflow-wrap: anywhere;
+}
+
+.notice-route .notice-deadline {
+  justify-self: start;
+  max-width: 100%;
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--cs-action-tint-border);
+  border-radius: var(--radius-pill);
+  background: var(--cs-action-tint);
+  color: var(--color-brand);
+  font: 700 .875rem/1.4 var(--font-label);
+}
+
+.notice-route .notice-deadline-closed {
+  border-color: var(--color-border);
+  background: var(--color-canvas-subtle);
+  color: var(--color-text-soft);
+}
+
+.notice-route .notice-primary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+}
+
+.notice-route .notice-primary-actions .ui-official-source-link {
+  min-height: 44px;
+  align-items: center;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-action);
+  border-radius: var(--radius-sm);
+  background: var(--color-action);
+  color: var(--color-surface);
+  font: 700 .9375rem/1.2 var(--font-interface);
+  text-decoration: none;
+}
+
+.notice-route .notice-primary-actions .ui-official-source-link:hover,
+.notice-route .notice-primary-actions .ui-official-source-link:focus-visible {
+  background: var(--color-action-hover);
+}
+
+.notice-route .notice-fit-link {
+  color: var(--color-action);
+  font: 600 .875rem/1.4 var(--font-interface);
+  text-decoration: none;
+}
+
+.notice-route .notice-fit-link:hover,
+.notice-route .notice-fit-link:focus-visible {
+  text-decoration: underline;
+}
+
+.notice-route .notice-parties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: 0;
+}
+
+.notice-route .notice-party {
+  min-width: 0;
+}
+
+.notice-route .notice-party a {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  color: var(--color-action);
+  font: 600 1rem/1.4 var(--font-interface);
+  text-decoration: none;
+}
+
+.notice-route .notice-party a .ui-link-label {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.notice-route .notice-edge .glance {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--space-2) var(--space-5);
+  margin: 0;
+  padding: var(--space-3) 0;
+  border-block: 1px solid var(--color-border);
+}
+
+.notice-route .notice-edge .glance dt {
+  color: var(--color-text-muted);
+  font: 700 .75rem/1.6 var(--font-label);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.notice-route .notice-edge .glance dd {
+  margin: 0;
+  font: 400 .9375rem/1.5 var(--font-reading);
+  overflow-wrap: anywhere;
+}
+
+.notice-route .notice-text {
+  max-width: 44rem;
+}
+
+.notice-route .notice-text h2 {
+  margin: 0 0 var(--space-2);
+  font: 700 1.125rem/1.3 var(--font-display);
+}
+
+.notice-route .notice-text p,
+.notice-route .notice-text li {
+  font: 400 .9375rem/1.6 var(--font-reading);
+  overflow-wrap: anywhere;
+}
+
+.notice-route .notice-text p {
+  margin: 0 0 var(--space-3);
+}
+
+.notice-route .notice-text ul,
+.notice-route .notice-text ol {
+  margin: 0 0 var(--space-3);
+  padding-inline-start: var(--space-5);
+}
+
+.notice-route .notice-edge .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  margin: 0;
+}
+
+.notice-route .notice-edge .actions > a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.notice-route .notice-edge .research-tool-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+}
+
+.notice-route .notice-edge .actions a {
+  color: var(--color-action);
+  font: 600 .9375rem/1.4 var(--font-interface);
+  text-decoration: none;
+}
+
+.notice-route .notice-edge .actions a .ui-link-label {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.notice-route .notice-more-tools > summary {
+  cursor: pointer;
+  color: var(--color-text-soft);
+  font: 600 .875rem/1.4 var(--font-interface);
+}
+
+.notice-route .notice-more-tools-body {
+  margin-top: var(--space-2);
+}
+
+@media (max-width: 40rem) {
+  .notice-route .notice-edge .glance {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .notice-route .notice-edge .glance dd {
+    margin-bottom: var(--space-2);
+  }
+
+  .notice-route .notice-primary-actions .ui-official-source-link {
+    justify-content: center;
+    width: 100%;
+  }
+}

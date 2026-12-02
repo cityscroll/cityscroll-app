@@ -1545,7 +1545,7 @@ test("notice response renderer supplies semantic HTML before the enhancement isl
   }, "20240515016");
   assert.match(html, /data-edge-rendered="notice"/);
   assert.match(html, /Forest &lt;management&gt;/);
-  assert.match(html, /<dt>Responses due<\/dt>/);
+  assert.match(html, /data-notice-deadline="dated">Responses due Aug 20, 2026</);
   assert.match(html, /RequestDetail\/20240515016/);
   assert.match(html, /class="ui-constellation-link notice-agency-link"[^>]*href="\/agencies\/parks-and-recreation\/"/);
   assert.match(html, /target="_blank" rel="noopener noreferrer"/);
@@ -1598,7 +1598,7 @@ test("notice agency facts link only to reviewed agency pages", () => {
     type_of_notice_description: "Solicitation",
   }, "20260626002");
   assert.match(nycha, /class="ui-constellation-link notice-agency-link"[^>]*href="\/agencies\/housing-authority\/"/);
-  assert.match(nycha, /<dt>Agency<\/dt><dd[^>]*>.*<span class="ui-entity-chip" data-entity-kind="agency">Agency<\/span><span class="ui-link-label">Housing Authority/);
+  assert.match(nycha, /class="notice-party"[^>]*>.*<span class="ui-entity-chip" data-entity-kind="agency">Agency<\/span><span class="ui-link-label">Housing Authority<\/span>/);
 
   const unresolved = renderEdgeNotice({
     request_id: "20260626003",
@@ -1606,7 +1606,7 @@ test("notice agency facts link only to reviewed agency pages", () => {
     agency_name: "Agency Without A Profile",
     type_of_notice_description: "Solicitation",
   }, "20260626003");
-  assert.match(unresolved, /<dt>Agency<\/dt><dd[^>]*>Agency Without A Profile<\/dd>/);
+  assert.match(unresolved, /<span class="notice-party"[^>]*>Agency Without A Profile<\/span>/);
   assert.doesNotMatch(unresolved, /href="\/agencies\/agency-without-a-profile\//);
 });
 
@@ -1618,7 +1618,7 @@ test("notice edge first paint links an accepted vendor to its canonical profile"
     vendor_name: "General Dynamics Information Technology Inc",
     type_of_notice_description: "Award",
   }, "20260806014");
-  assert.match(html, /<dt>Vendor<\/dt><dd[^>]*>.*href="\/vendors\/GENERAL%20DYNAMICS%20INFORMATION%20TECHNOLOGY\/"/);
+  assert.match(html, /class="notice-party"[^>]*>.*notice-vendor-link[^>]*href="\/vendors\/GENERAL%20DYNAMICS%20INFORMATION%20TECHNOLOGY\/"/);
   assert.match(html, /data-link-confidence="strong"/);
 });
 

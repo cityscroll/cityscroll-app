@@ -2,9 +2,12 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { noticeHeading } from "../site/pages_edge.mjs";
+
 import {
   attachMoneyNoticeDisplay,
   connectionBadgesFromRecord,
+  moneyCardDisplay,
   normalizeProcurementTitle,
   procurementDisplayFromObservations,
 } from "../site/procurement_title_normalizer.mjs";
@@ -112,4 +115,50 @@ test("procurement objects take the City Record title and leave the snapshot unto
   assert.equal(display.display_title, "Apparatus, 100 Ft Tractor Drawn Aeriel -FDNY");
   assert.equal(display.identifiers.contract_id, "20211201861");
   assert.equal(display.identifiers.epin, "85727B0027-2600091");
+});
+
+test("a mixed-case status label does not hide a shouting body", () => {
+  const display = normalizeProcurementTitle(
+    "Bid Extension: INDEFINITE DELIVERY INDEFINITE QUANTITY (IDIQ) CONTRACT FOR JOB ORDER CONTRACT (JOC) PLUMBING",
+  );
+  assert.equal(
+    display.display_title,
+    "Bid Extension: Indefinite Delivery Indefinite Quantity (IDIQ) Contract for Job Order Contract (JOC) Plumbing",
+  );
+});
+
+test("an identifier after a status label moves out of the title with its separator", () => {
+  const display = normalizeProcurementTitle("Bid Extension: 85727B0025-2600092 - Apparatus, 2000GPM Pumper - FDNY");
+  assert.equal(display.display_title, "Bid Extension: Apparatus, 2000GPM Pumper - FDNY");
+  assert.equal(display.identifiers.epin, "85727B0025-2600092");
+  assert.equal(normalizeProcurementTitle("Addendum 2: 82626B0015 REPLACEMENT OF THE SCREEN SYSTEM").display_title, "Addendum 2: Replacement of the Screen System");
+});
+
+test("a PIN joined to the first title word by a hyphen leaves the whole title", () => {
+  const joined = normalizeProcurementTitle("84627B0012-Maintenance and Repair of Automated Logic WebCTRL and Carrier", { pin: "84627B0012" });
+  assert.equal(joined.display_title, "Maintenance and Repair of Automated Logic WebCTRL and Carrier");
+  assert.equal(joined.leading_identifier, "84627B0012");
+  assert.equal(normalizeProcurementTitle("84127P0002-TD/CSS for Meridian Road").display_title, "TD/CSS for Meridian Road");
+});
+
+test("ordinary headline capitalisation is not recased", () => {
+  const title = "Brooklyn Navy Yard Building 203 Boiler Plant and Building 365 Substation & Boiler Project";
+  assert.equal(normalizeProcurementTitle(title).display_title, title);
+});
+
+test("a stored display title written under earlier rules is read again from the published title", () => {
+  const shown = moneyCardDisplay({
+    short_title: "Bid Extension: INDEFINITE DELIVERY INDEFINITE QUANTITY CONTRACT FOR HVAC REPAIR",
+    display_title: "Bid Extension: INDEFINITE DELIVERY INDEFINITE QUANTITY CONTRACT FOR HVAC REPAIR",
+  });
+  assert.equal(shown.display_title, "Bid Extension: Indefinite Delivery Indefinite Quantity Contract for HVAC Repair");
+  assert.equal(moneyCardDisplay({ display_title: "Stored only" }).display_title, "Stored only");
+});
+
+test("the notice heading keeps the published title on raw_title", () => {
+  const heading = noticeHeading({ section_name: "Procurement", pin: "82626B0015", short_title: SCREEN }, "20261014020");
+  assert.equal(heading.title, "Replacement of the Multi-Rake Climber Screen & Degritting System Installation");
+  assert.equal(heading.raw_title, SCREEN);
+  assert.equal(heading.reference, "82626B0015-BWT-TI-181");
+  assert.equal(noticeHeading({ section_name: "Public Hearings", short_title: "12345-67 HEARING" }, "1").title, "12345-67 HEARING");
 });

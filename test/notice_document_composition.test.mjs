@@ -140,7 +140,8 @@ test("notice route composition uses the shared mast and removes homepage promoti
       assert.match(html, /Back to contracts/);
       assert.match(html, /a856-cityrecord\.nyc\.gov\/RequestDetail\/20260915001/);
       assert.doesNotMatch(html, /Newest staffing notices|Consolidated digest \(demo\)/);
-      assert.match(html, new RegExp(fixtureDay));
+      assert.match(html, />Sep 15, 2026</, "the published date reads as a date, not an ISO string");
+      assert.doesNotMatch(html, new RegExp(`>${fixtureDay}<`));
       const handoff = await edgeWorker.fetch(new Request("https://cityscroll.org/notices/20260915001/?from=wincitywork"), environment());
       const handoffHtml = await handoff.text();
       assert.match(handoffHtml, /href="\/wincitywork\/"/);

@@ -14,7 +14,8 @@ const ACRONYMS = new Set([
   "NYC", "FDNY", "DEP", "DCAS", "M/WBE", "MWBE", "RFP", "RFPS", "HVAC", "IT",
   "NYCHA", "MTA", "DSNY", "DOT", "DOE", "NYPD", "HPD", "DOB", "DOF", "DPR",
   "DDC", "SBS", "TLC", "OGS", "BEV", "ACS", "HRA", "DHS", "DOC", "OEM", "CUNY",
-  "DOHMH", "HHC", "OMB",
+  "DOHMH", "HHC", "OMB", "IDIQ", "JOC", "RFQ", "RFI", "RFB", "RFEI", "EPIN", "PIN",
+  "LLC", "LLP", "LED", "GPM", "HPD", "DOITT", "OTI", "MOCS", "NYS", "WRRF", "CSO",
 ]);
 
 const SMALL_WORDS = new Set([
@@ -42,10 +43,26 @@ function epinShaped(token) {
   return /^[0-9]+$/.test(token.slice(hyphen + 1).split("-")[0]) && /^[0-9]+$/.test(token.slice(hyphen + 1));
 }
 
+// Share of letters, outside acronyms and identifier-like tokens, that must be
+// uppercase before a title counts as shouting. A published title that mixes a
+// short mixed-case label ("Bid Extension:") with an uppercase body still reads
+// as shouting; ordinary headline capitalisation does not.
+const SHOUTING_SHARE = 0.75;
+
 function isShouting(text) {
-  const letters = text.match(/[A-Za-z]/g) || [];
-  if (letters.length < 8) return false;
-  return letters.every((character) => character === character.toUpperCase() && character !== character.toLowerCase());
+  let upper = 0;
+  let total = 0;
+  if ((text.match(/[A-Za-z]/g) || []).length < 8) return false;
+  for (const token of text.split(/\s+/)) {
+    const word = token.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g, "");
+    if (!word || ACRONYMS.has(word.toUpperCase()) || /[0-9]/.test(word)) continue;
+    for (const character of word) {
+      if (!/[A-Za-z]/.test(character)) continue;
+      total += 1;
+      if (character === character.toUpperCase()) upper += 1;
+    }
+  }
+  return total > 0 && upper / total >= SHOUTING_SHARE;
 }
 
 function recaseCore(core, shouting, position, count) {
@@ -53,6 +70,8 @@ function recaseCore(core, shouting, position, count) {
   const upper = core.toUpperCase();
   if (ACRONYMS.has(upper)) return upper;
   if (!shouting || !/[A-Za-z]/.test(core)) return core;
+  // A word the publisher already cased ("Bid", "McKinney") keeps its spelling.
+  if (/[a-z]/.test(core) && /[A-Z]/.test(core.slice(0, 1))) return core;
   const lower = core.toLowerCase();
   if (SMALL_WORDS.has(lower) && position > 0 && position < count - 1) return lower;
   return core.charAt(0).toUpperCase() + core.slice(1).toLowerCase();
@@ -65,6 +84,23 @@ function recaseToken(token, shouting, position, count) {
     : part)).join("");
 }
 
+// A publisher sometimes joins the identifier to the first word of the title with
+// a hyphen and no space ("84627B0012-Maintenance and Repair"). An identifier
+// segment never reads as a plain word of six or more letters or as a slashed
+// pair such as "TD/CSS", so the title
+// starts at the first such segment.
+const TITLE_WORD_SEGMENT = /^[A-Za-z]{6,}$/;
+
+function splitJoinedTitle(token, rest) {
+  const segments = token.split("-");
+  const at = segments.findIndex((segment, index) => index > 0 && (TITLE_WORD_SEGMENT.test(segment) || segment.includes("/")));
+  if (at < 1) return { token, rest };
+  return {
+    token: segments.slice(0, at).join("-"),
+    rest: `${segments.slice(at).join("-")}${rest ? ` ${rest}` : ""}`,
+  };
+}
+
 function stripLeadingIdentifier(raw) {
   const labeled = raw.match(/^(?:PIN|EPIN)\s*[:#]?\s*([A-Za-z0-9][A-Za-z0-9./-]{4,})\s+([\s\S]*)$/i);
   if (labeled && looksLikeIdentifier(labeled[1])) {
@@ -72,9 +108,19 @@ function stripLeadingIdentifier(raw) {
   }
   const match = raw.match(/^([A-Za-z0-9][A-Za-z0-9./-]{4,})(?:\s+|$)([\s\S]*)$/);
   if (match && looksLikeIdentifier(match[1])) {
-    return { token: match[1], body: match[2].replace(/^\s+/, "") };
+    const joined = splitJoinedTitle(match[1], match[2].replace(/^\s+/, ""));
+    // A separator the publisher put between the identifier and the title goes with it.
+    if (looksLikeIdentifier(joined.token)) return { token: joined.token, body: joined.rest.replace(/^[\s\-–—:]+/, "") };
   }
   return { token: null, body: raw };
+}
+
+// Status labels a publisher puts ahead of the identifier or the title.
+const LEADING_LABEL = /^((?:Bid Extension|Addendum(?: (?:No\.? ?)?\d+)?|Amendment(?: (?:No\.? ?)?\d+)?|Extension|Cancellation|Cancelled|Revised|Re-?Solicitation)):\s+([\s\S]+)$/i;
+
+function peelLeadingLabel(raw) {
+  const match = raw.match(LEADING_LABEL);
+  return match ? { label: match[1], rest: match[2] } : { label: null, rest: raw };
 }
 
 function classifyIdentifier(token, context) {
@@ -110,13 +156,16 @@ export function normalizeProcurementTitle(raw, context = {}) {
   if (typeof raw !== "string") {
     return { raw_title: null, display_title: null, identifiers };
   }
-  const { token, body } = stripLeadingIdentifier(raw);
+  const { label, rest } = peelLeadingLabel(raw);
+  const { token, body } = stripLeadingIdentifier(rest);
   const shouting = isShouting(body);
   const display = displayBody(body, shouting);
+  const labelled = label && display ? `${label.charAt(0).toUpperCase()}${label.slice(1)}: ${display}` : display;
   return {
     raw_title: raw,
-    display_title: display || (token || ""),
+    display_title: labelled || (token || ""),
     identifiers: classifyIdentifier(token, context),
+    leading_identifier: token || null,
   };
 }
 
@@ -144,22 +193,27 @@ export function connectionBadgesFromRecord(record = {}) {
   return Object.keys(badges).length ? badges : null;
 }
 
-/** Card title fields. A stored display title is kept; otherwise the published title is recased. */
+/**
+ * Card title fields. The published title is read through the current rules every
+ * time, so a snapshot written under earlier rules never keeps a shouting title
+ * or a leading PIN on screen. A stored display title stands only when the record
+ * carries no published title to read.
+ */
 export function moneyCardDisplay(row) {
   const source = typeof row?.raw_title === "string" ? row.raw_title : (row?.short_title || row?.title || "");
   const published = typeof source === "string" ? source : "";
   const stored = publishedDisplayTitle(row?.display_title);
-  const normalized = stored
-    ? { display_title: stored, raw_title: published, identifiers: row.identifiers || null }
-    : normalizeProcurementTitle(published, {
+  const normalized = published
+    ? normalizeProcurementTitle(published, {
       pin: row?.pin || null,
       epin: row?.epin || row?.identifiers?.epin || null,
       contract_id: row?.contract_id || row?.identifiers?.contract_id || null,
       request_id: row?.request_id || null,
-    });
+    })
+    : { display_title: stored, raw_title: published, identifiers: row?.identifiers || null };
   return {
     ...normalized,
-    display_title: publishedDisplayTitle(normalized.display_title) || null,
+    display_title: publishedDisplayTitle(normalized.display_title) || stored || null,
     connection_badges: row?.connection_badges || connectionBadgesFromRecord(row),
   };
 }

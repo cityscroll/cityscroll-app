@@ -67,11 +67,15 @@ import { renderEntityPivotLink } from "./edge_summary.mjs";
 import { buildLocalConstellation, renderLocalConstellationHTML } from "./local_constellation.mjs";
 import {
   filterNoticeConstellationNeighbors,
+  formatNoticeMoment,
+  noticeDeadline,
   noticeMoreToolsSummaryLabel,
   renderNoticeEnrichmentRegion,
   renderNoticeMoreToolsDisclosure,
+  renderNoticeTextHtml,
   representedNoticeRelationships,
 } from "./notice_reader_presentation.mjs";
+import { normalizeProcurementTitle } from "./procurement_title_normalizer.mjs";
 import {
   communityBoardMeetingEdgeAccepted,
   communityBoardMeetingEdgeFromRow,
@@ -803,9 +807,37 @@ function noticeRelationshipReportTarget(row, id, title, {
   });
 }
 
+/**
+ * The heading a notice is read under. A procurement title keeps the published
+ * words; a leading PIN or EPIN moves to the identifier line and a shouting
+ * title is recased. The published string stays on `raw_title`.
+ */
+export function noticeHeading(row, id) {
+  const kind = row?.type_of_notice_description || row?.section_name || "Public record";
+  const published = row?.short_title || "";
+  if (row && published && row.section_name === "Procurement") {
+    const normalized = normalizeProcurementTitle(published, { pin: row.pin, request_id: id });
+    if (normalized.display_title) {
+      return {
+        title: normalized.display_title,
+        raw_title: published,
+        reference: normalized.leading_identifier && normalized.leading_identifier !== row.pin
+          ? normalized.leading_identifier
+          : null,
+      };
+    }
+  }
+  return {
+    title: published || (row ? `${kind} ${id}` : `CityScroll public record ${id}`),
+    raw_title: published || null,
+    reference: null,
+  };
+}
+
 export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklinksLookup = null, options = {}) {
   const kind = row?.type_of_notice_description || row?.section_name || "Public record";
-  const title = row?.short_title || (row ? `${kind} ${id}` : `CityScroll public record ${id}`);
+  const heading = noticeHeading(row, id);
+  const title = heading.title;
   const titleTag = options.titleElement === "h1" ? "h1" : "h2";
   const agency = row?.agency_name || "Agency not listed";
   const source = `https://a856-cityrecord.nyc.gov/RequestDetail/${encodeURIComponent(id)}`;
@@ -957,7 +989,7 @@ export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklink
       relation_type: "published_by_agency",
       related_object_id: `agency:id:${identity.canonical_id}`,
       related_object_label: agency,
-    }))
+    }), { label: "Report agency link" })
     : "";
   const vendorReport = vendor
     ? renderReportIssueAffordance(noticeRelationshipReportTarget(row, id, title, {
@@ -965,7 +997,7 @@ export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklink
       relation_type: "named_vendor",
       related_object_id: entityRouteRef("vendor", vendor),
       related_object_label: vendor,
-    }))
+    }), { label: "Report vendor link" })
     : "";
   const noticeSource = {
     kind: "notice",
@@ -981,7 +1013,7 @@ export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklink
       target_name: agency,
       canonical_href: `/agencies/${encodeURIComponent(identity.canonical_id)}/`,
       source: noticeSource,
-    }, { className: "notice-agency-link", escape: esc, signify: true })
+    }, { className: "notice-agency-link", escape: esc, signify: true, showRelation: false })
     : esc(agency);
   const vendorLink = vendor
     ? renderEntityPivotLink({
@@ -992,7 +1024,7 @@ export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklink
       link_confidence: "strong",
       canonical_href: entityHref({ ref: entityRouteRef("vendor", vendor), label: vendor }),
       source: noticeSource,
-    }, { className: "notice-vendor-link", escape: esc, signify: true })
+    }, { className: "notice-vendor-link", escape: esc, signify: true, showRelation: false })
     : "";
   // The canonical lifecycle spine sits directly beneath the title, ahead of the
   // browser-local note, and only for a notice whose one contract is known.
@@ -1012,11 +1044,26 @@ export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklink
     ? `${lifecycleSpineAssetTags("/")}${noticeLifecycleSpineHtml}`
     : "";
   const attachmentUrl = !row.additional_description_1 ? firstNoticeAttachmentUrl(row) : null;
+  const deadline = noticeDeadline(row.due_date, options.now);
+  const identifierLine = [
+    row.pin ? ["PIN", row.pin] : null,
+    heading.reference ? ["Reference", heading.reference] : null,
+    ["Notice", id],
+  ].filter(Boolean);
   const facts = [
-    ["Published", row.start_date], ["Event", row.event_date],
-    ["Responses due", row.due_date], ["PIN", row.pin], ["Category", row.category_description],
+    ["Published", formatNoticeMoment(row.start_date) || row.start_date],
+    ["Event", formatNoticeMoment(row.event_date) || row.event_date],
+    ...(deadline ? [] : [["Responses due", formatNoticeMoment(row.due_date) || row.due_date]]),
+    ["Category", row.category_description],
     ["Selection method", row.selection_method_description], ["Address", row.street_address_1],
   ].filter(([, value]) => value);
+  const opensForResponses = deadline?.state === "open" && row.type_of_notice_description === "Solicitation";
+  const fitLink = opensForResponses
+    ? `<a class="notice-fit-link" href="/wincitywork/?request_id=${encodeURIComponent(id)}">Check bid fit in WinCityWork →</a>`
+    : "";
+  const noticeTextHtml = row.additional_description_1
+    ? renderNoticeTextHtml(row.additional_description_1, esc)
+    : "";
   const civicTimeHistoryHTML = renderNoticeBitemporalHistory({
     notice: row,
     events: options.civicTime?.events || [],
@@ -1077,7 +1124,7 @@ export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklink
       relation_type: "identified_canonical_object",
       related_object_id: projectedTarget.id,
       related_object_label: projectedTarget.label,
-    }))
+    }), { label: "Report related link" })
     : "";
   const noticeCanonicalHref = `https://cityscroll.org/notices/${encodeURIComponent(id)}`;
   const edgeEmailHref = `mailto:?subject=${encodeURIComponent(`City Record notice: ${title}`)}&body=${encodeURIComponent(`${noticeCanonicalHref}\n\nVia CityScroll — NYC’s public record, linked.`)}`;
@@ -1088,7 +1135,8 @@ export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklink
     escape: esc,
   });
   const typeLine = `${esc(kind)}${row.section_name && row.section_name !== kind ? ` · ${esc(row.section_name)}` : ""}`;
-  return `<div style="max-width:880px;margin:0 auto" data-edge-rendered="notice" data-notice-id="${esc(id)}">
+  const partiesHtml = `<p class="notice-parties"><span class="notice-party" lang="en" dir="ltr">${agencyLink}</span>${vendorLink ? `<span class="notice-party" lang="en" dir="ltr">${vendorLink}</span>` : ""}</p>`;
+  return `<div class="notice-edge" data-edge-rendered="notice" data-notice-id="${esc(id)}">
     ${renderDocumentContextBack({
       fallbackHref: "/browse/contracts/?mode=award",
       fallbackLabel: "Back to contracts",
@@ -1097,18 +1145,22 @@ export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklink
     })}
     <article class="panel route-item" tabindex="-1">
       <p class="ftype">${typeLine}</p>
-      <${titleTag} class="rolename" lang="en" dir="ltr">${esc(title)}</${titleTag}>
+      <${titleTag} class="rolename" lang="en" dir="ltr"${heading.raw_title && heading.raw_title !== title ? ` data-raw-title="${esc(heading.raw_title)}"` : ""}>${esc(title)}</${titleTag}>
+      <p class="notice-identifiers" data-notice-identifiers="1">${identifierLine.map(([label, value]) => `<span class="notice-identifier"><span class="notice-identifier-label">${esc(label)}</span> <span class="notice-identifier-value" lang="en" dir="ltr">${esc(value)}</span></span>`).join("")}</p>
+      ${deadline ? `<p class="notice-deadline notice-deadline-${deadline.state}" data-notice-deadline="${deadline.state}">${esc(deadline.text)}</p>` : ""}
+      <div class="notice-primary-actions" data-notice-primary-actions="1">${sourceLink}${fitLink}</div>
       ${noticeLifecycleHtml}
       ${noticeSubjectLinksHTML}
-      ${pursuitControlsHtml}
+      ${partiesHtml}
       ${projectPivot}
       ${boardPivot}
-      <dl class="glance" data-notice-primary-facts="1"><dt>Agency</dt><dd lang="en" dir="ltr">${agencyLink}${agencyReport ? ` ${agencyReport}` : ""}</dd>${vendorLink ? `<dt>Vendor</dt><dd lang="en" dir="ltr">${vendorLink}${vendorReport ? ` ${vendorReport}` : ""}</dd>` : ""}${facts.map(([label, value]) => `<dt>${esc(label)}</dt><dd lang="en" dir="ltr">${esc(value)}</dd>`).join("")}</dl>
+      <dl class="glance" data-notice-primary-facts="1">${facts.map(([label, value]) => `<dt>${esc(label)}</dt><dd lang="en" dir="ltr">${esc(value)}</dd>`).join("")}</dl>
       ${civicTimeHistoryHTML}
       ${renderNoticeEnrichmentRegion({ region: "project-context", bodyHtml: projectContextHTML, escape: esc })}
       ${renderNoticeEnrichmentRegion({ region: "payment-evidence", bodyHtml: paymentEvidenceHTML, escape: esc })}
       ${attachmentUrl ? `<p class="notice-attachment-fallback">The official notice content is in an attachment: <a href="${esc(attachmentUrl)}" target="_blank" rel="noopener noreferrer">Read the attachment</a>.</p>` : ""}
-      ${row.additional_description_1 ? `<details class="scope"><summary>Notice text</summary><p lang="en" dir="ltr">${esc(row.additional_description_1)}</p></details>` : ""}
+      ${noticeTextHtml ? `<section class="notice-text scope" aria-labelledby="notice-text-heading" lang="en" dir="ltr"><h2 id="notice-text-heading">Notice text</h2>${noticeTextHtml}</section>` : ""}
+      ${pursuitControlsHtml}
       ${renderNoticeEnrichmentRegion({ region: "mandate-backlinks", bodyHtml: mandateBacklinksHTML, escape: esc })}
       ${noticeLocalConstellationHTML}
       ${renderNoticeEnrichmentRegion({ region: "meeting-outcomes", bodyHtml: renderMeetingOutcomesFirstPaint(meetingOutcome, id), escape: esc })}
@@ -1125,10 +1177,10 @@ export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklink
           asOfPath: evidencePath,
         });
         const researchHtml = renderResearchNavigation(research);
-        return `<div class="actions record-action-regions" data-record-action-regions="1" data-notice-primary-actions="1">${browseLink}${followingLink}${documentReport}${relatedObjectReport}${researchHtml}</div>`;
+        return `<div class="actions record-action-regions" data-record-action-regions="1">${browseLink}${followingLink}${researchHtml}</div>
+      <div class="actions notice-report-actions" data-notice-report-actions="1">${agencyReport}${vendorReport}${documentReport}${relatedObjectReport}</div>`;
       })()}
       ${edgeMoreTools}
-      <p>${sourceLink}</p>
     </article>
   </div>`;
 }
@@ -1418,10 +1470,16 @@ async function handleNotice(request, env, id) {
   const noticeLifecycle = record.ok ? record.result?.lifecycle || null : null;
   const upstreamFailed = !record.ok;
   const status = upstreamFailed ? 503 : row ? 200 : 404;
-  const kind = row?.type_of_notice_description || row?.section_name || "Public record";
-  const title = row?.short_title || (row ? `${kind} ${id}` : `CityScroll public record ${id}`);
+  const title = noticeHeading(row, id).title;
   const canonical = `https://cityscroll.org/notices/${encodeURIComponent(id)}`;
-  const cacheControl = status === 200
+  // A response deadline is read against today in Eastern time, so a notice that
+  // is still accepting responses is kept for minutes, not a day.
+  // determinism-lint: allow clock the edge worker is the boundary that reads the day and passes it in; renderEdgeNotice() itself stays a pure function of its arguments.
+  const now = new Date();
+  const openDeadline = status === 200 && noticeDeadline(row?.due_date, now)?.state === "open";
+  const cacheControl = openDeadline
+    ? "public, max-age=60, s-maxage=900, stale-while-revalidate=900, stale-if-error=604800"
+    : status === 200
     ? "public, max-age=60, s-maxage=86400, stale-while-revalidate=604800, stale-if-error=604800"
     : "public, max-age=60, s-maxage=60, stale-while-revalidate=60, stale-if-error=60";
   const headers = {
@@ -1447,6 +1505,7 @@ async function handleNotice(request, env, id) {
     bodyHtml: renderEdgeNotice(row, id, meetingOutcome, mandateBacklinksLookup, {
       currentHref: request.url,
       titleElement: "h1",
+      now,
       civicTime,
       lifecycle: noticeLifecycle,
       projectContextMaterialization: procurementProjectContextMaterialization,

@@ -912,8 +912,16 @@ export async function handleContractLifecycle(req, env, ctx) {
   const lifecycle = await cacheGet(env, rawId);
 
   if (!lifecycle) {
-    return new Response(JSON.stringify({ id: rawId, ok: false, reason: "snapshot-unavailable" }), {
-      status: 503,
+    // No precomputed lifecycle for this id. The request is answered, so the
+    // reader's page sees an unobserved state instead of a failed request; the
+    // body carries no stages because none were observed.
+    return new Response(JSON.stringify({
+      id: rawId,
+      ok: false,
+      reason: "snapshot-unavailable",
+      stage_state: "unobserved",
+    }), {
+      status: 200,
       headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" },
     });
   }

@@ -20,6 +20,7 @@ import {
   renderObjectCardCopy,
 } from "./affordance_grammar.mjs";
 import { noticeDisplayTitle } from "./display_title.mjs";
+import { moneyCardDisplay } from "./procurement_title_normalizer.mjs";
 import { readerLabel } from "./reader_surface_labels.mjs";
 
 export const CONTRACT_RESULT_INSPECTION_SCHEMA = "cityscroll.contract_result_inspection.v1";
@@ -106,13 +107,19 @@ function lifecycleLabel(row = {}) {
   return stage;
 }
 
+// The heading a contract row is read under: the published title through the
+// shared procurement rules, falling back to the generic notice heading.
+function contractRowTitle(row) {
+  return (row?.short_title || row?.raw_title ? moneyCardDisplay(row).display_title : "") || noticeDisplayTitle(row);
+}
+
 /**
  * Source-honest inspection facts for notice-backed and source-native rows.
  * Notice request ids and procurement identities stay distinct when both exist.
  */
 export function projectContractResultInspection(row = {}) {
   const href = contractResultFullRecordHref(row);
-  const title = contractResultCleanText(noticeDisplayTitle(row), 500);
+  const title = contractResultCleanText(contractRowTitle(row), 500);
   const uid = contractResultInspectionUid(row);
   if (!href || !title || !uid) return null;
   const requestId = contractResultCleanId(row.request_id, 100);
@@ -172,7 +179,7 @@ export function projectContractResultInspection(row = {}) {
  */
 export function contractResultInteractionProjection(row = {}, options = {}) {
   const href = contractResultFullRecordHref(row);
-  const title = contractResultCleanText(noticeDisplayTitle(row), 500);
+  const title = contractResultCleanText(contractRowTitle(row), 500);
   const presentation = typeof options.primaryAction === "function"
     ? options.primaryAction(row, options.today)
     : options.primaryAction || null;

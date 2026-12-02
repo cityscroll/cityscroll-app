@@ -177,3 +177,157 @@ export function noticeMoreToolsSummaryLabel(translate) {
   }
   return translate(NOTICE_MORE_TOOLS_SUMMARY_KEY);
 }
+
+// ---------------------------------------------------------------------------
+// Readable dates, deadline state, and notice text.
+//
+// The City Record publishes local Eastern wall-clock values with no zone, as
+// `2026-12-02T10:00:00.000`. They are read as published, never converted.
+// ---------------------------------------------------------------------------
+
+const MONTH_NAMES = Object.freeze(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]);
+
+function wallClockParts(value) {
+  const match = String(value ?? "").match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/);
+  if (!match) return null;
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+  const hour = match[4] == null ? null : Number(match[4]);
+  const minute = match[5] == null ? null : Number(match[5]);
+  const hasTime = hour != null && !(hour === 0 && minute === 0);
+  return { year: Number(match[1]), month, day, hour: hasTime ? hour : null, minute: hasTime ? minute : null };
+}
+
+function dayLabel({ year, month, day }) {
+  return `${MONTH_NAMES[month - 1]} ${day}, ${year}`;
+}
+
+/**
+ * "Dec 2, 2026, 10:00 AM ET" for a published date and time, "Oct 21, 2026" for
+ * a date published without a time of day. An unreadable value yields "".
+ */
+export function formatNoticeMoment(value) {
+  const parts = wallClockParts(value);
+  if (!parts) return "";
+  if (parts.hour == null) return dayLabel(parts);
+  const hour12 = parts.hour % 12 || 12;
+  const minute = String(parts.minute).padStart(2, "0");
+  return `${dayLabel(parts)}, ${hour12}:${minute} ${parts.hour < 12 ? "AM" : "PM"} ET`;
+}
+
+function easternWallClock(now) {
+  const formatted = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/New_York",
+    year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+  }).formatToParts(now);
+  const get = (type) => formatted.find((part) => part.type === type)?.value;
+  return `${get("year")}-${get("month")}-${get("day")}T${get("hour")}:${get("minute")}`;
+}
+
+function dayNumber({ year, month, day }) {
+  return Math.floor(Date.UTC(year, month - 1, day) / 86_400_000);
+}
+
+/**
+ * The reader-facing deadline line for a response due date. `now` is passed in by
+ * the edge boundary; without it only the published moment is stated.
+ * Returns { state: "open" | "closed" | "dated", text } or null.
+ */
+export function noticeDeadline(dueValue, now = null) {
+  const due = wallClockParts(dueValue);
+  if (!due) return null;
+  const moment = formatNoticeMoment(dueValue);
+  if (!(now instanceof Date) || Number.isNaN(now.getTime())) {
+    return { state: "dated", text: `Responses due ${moment}` };
+  }
+  const current = wallClockParts(easternWallClock(now));
+  const dueKey = `${String(due.year).padStart(4, "0")}-${String(due.month).padStart(2, "0")}-${String(due.day).padStart(2, "0")}T${String(due.hour ?? 23).padStart(2, "0")}:${String(due.minute ?? 59).padStart(2, "0")}`;
+  const nowKey = easternWallClock(now);
+  if (dueKey < nowKey) return { state: "closed", text: `Closed ${dayLabel(due)}` };
+  const days = dayNumber(due) - dayNumber(current);
+  const lead = days <= 0 ? "Due today" : days === 1 ? "Due tomorrow" : `Due in ${days} days`;
+  return { state: "open", text: `${lead} · ${moment}` };
+}
+
+const NAMED_ENTITIES = Object.freeze({ amp: "&", lt: "<", gt: ">", quot: "\"", apos: "'", nbsp: " ", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“", ndash: "–", mdash: "—" });
+
+function decodeEntities(text) {
+  return text.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (whole, body) => {
+    if (body[0] === "#") {
+      const code = body[1] === "x" || body[1] === "X" ? Number.parseInt(body.slice(2), 16) : Number(body.slice(1));
+      return Number.isInteger(code) && code > 0 && code < 0x110000 ? String.fromCodePoint(code) : whole;
+    }
+    return NAMED_ENTITIES[body.toLowerCase()] ?? whole;
+  });
+}
+
+// The publisher's export replaces typographic quotes and apostrophes with the
+// ASCII substitute control character. Restore the readable mark; any other
+// control character is dropped.
+function repairControlCharacters(text) {
+  return text
+    .replace(/(^|[\s(\[“"])\u001a/g, "$1“")
+    .replace(/\u001a(?=[\s).,;:!?\]”"]|$)/g, "”")
+    .replace(/\u001a/g, "’")
+    .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "");
+}
+
+/**
+ * Reduce a published notice body to plain paragraphs and lists. Tags are read
+ * as structure and never rendered; entity-encoded markup is read once as markup;
+ * every returned string is plain text for the caller to escape.
+ * Returns [{ kind: "p", text } | { kind: "ul" | "ol", items: [text] }].
+ */
+export function noticeTextBlocks(value) {
+  let source = repairControlCharacters(String(value ?? ""));
+  if (!/<\/?[a-z][^>]*>/i.test(source) && /&lt;\/?(?:p|br|ul|ol|li|div|strong|em|b|i|span|a)\b/i.test(source)) {
+    source = decodeEntities(source);
+  }
+  const blocks = [];
+  let current = "";
+  let list = null;
+  const flush = () => {
+    const text = decodeEntities(current).replace(/[ \t ]+/g, " ").replace(/ ?\n ?/g, "\n").trim();
+    current = "";
+    if (!text) return;
+    if (list) list.items.push(text);
+    else blocks.push({ kind: "p", text });
+  };
+  const closeList = () => {
+    flush();
+    if (list && list.items.length) blocks.push(list);
+    list = null;
+  };
+  const tag = /<(\/?)([a-z][a-z0-9]*)\b[^>]*>/gi;
+  let cursor = 0;
+  let match;
+  while ((match = tag.exec(source))) {
+    current += source.slice(cursor, match.index);
+    cursor = match.index + match[0].length;
+    const closing = match[1] === "/";
+    const name = match[2].toLowerCase();
+    if (name === "br") current += "\n";
+    else if (name === "ul" || name === "ol") {
+      closeList();
+      if (!closing) list = { kind: name, items: [] };
+    } else if (name === "li") flush();
+    else if (["p", "div", "h1", "h2", "h3", "h4", "h5", "h6", "tr", "table", "blockquote"].includes(name)) {
+      if (list) flush(); else flush();
+    }
+  }
+  current += source.slice(cursor);
+  closeList();
+  return blocks;
+}
+
+/** Notice text as escaped paragraph and list markup. */
+export function renderNoticeTextHtml(value, escape) {
+  return noticeTextBlocks(value).map((block) => {
+    if (block.kind === "p") {
+      return `<p>${escape(block.text).replaceAll("\n", "<br>")}</p>`;
+    }
+    return `<${block.kind}>${block.items.map((item) => `<li>${escape(item).replaceAll("\n", "<br>")}</li>`).join("")}</${block.kind}>`;
+  }).join("");
+}
