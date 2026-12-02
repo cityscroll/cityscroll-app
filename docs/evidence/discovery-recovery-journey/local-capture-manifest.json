@@ -3,7 +3,7 @@
   "scenario": "discovery-recovery",
   "public_alias": "c94563a6bbaf3",
   "capture_mode": "headless-playwright-local-fixture-server",
-  "capture_run_id": "29f9188c-1c87-408a-9448-e4df30f1a01e",
+  "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
   "base": "local-fixture-server",
   "viewports": [
     {
@@ -18,8 +18,8 @@
     }
   ],
   "run_receipt": {
-    "started_at": "2026-12-01T02:32:39Z",
-    "finished_at": "2026-12-01T02:34:12Z"
+    "started_at": "2026-12-02T04:02:12Z",
+    "finished_at": "2026-12-02T04:04:33Z"
   },
   "identity": {
     "before": {
@@ -40,7 +40,7 @@
         "width": 390,
         "height": 844
       },
-      "capture_run_id": "29f9188c-1c87-408a-9448-e4df30f1a01e",
+      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
       "page": {
         "url": "/",
         "viewport": {
@@ -55,7 +55,7 @@
           "/traversal.css",
           "/vendor/maplibre-gl-4.7.1.css"
         ],
-        "stylesheet_rules": 1358,
+        "stylesheet_rules": 1399,
         "overflow_x": 0,
         "heading": "What's near you?",
         "surface": "map",
@@ -64,9 +64,9 @@
         "scroll_y": 0
       },
       "render": {
-        "sha256": "88ce95c4f30de5484f9765cc0fe177923ec702e89a3894a3afb5de9f52883bbf",
-        "bytes": 54056,
-        "local_image": ".artifacts/discovery-recovery-journey/29f9188c-1c87-408a-9448-e4df30f1a01e/root-category-record-phone.png",
+        "sha256": "79da670fc54dc4f14ad3a6b56b26cf70a8aeb92ef42ca0d8e7c00db8064f8842",
+        "bytes": 39684,
+        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/root-category-record-phone.png",
         "url": "/",
         "viewport": {
           "width": 390,
@@ -129,14 +129,14 @@
           "status": 200,
           "marker": "browse",
           "overflow_x": 0,
-          "record_links": 927
+          "record_links": 937
         },
-        "record_href": "/meetings/meeting%3Acommunity_board%3Arec2VVTO3Zkq4lJew",
-        "record_title": "District Needs & Budget",
+        "record_href": "/meetings/meeting%3Acommunity_board%3ArecnWu7xK8OOh9kSN",
+        "record_title": "Public Safety & Transportation",
         "destination": {
-          "url": "/meetings/meeting%3Acommunity_board%3Arec2VVTO3Zkq4lJew",
-          "record_id": "meeting:community_board:rec2VVTO3Zkq4lJew",
-          "heading": "District Needs & Budget",
+          "url": "/meetings/meeting%3Acommunity_board%3ArecnWu7xK8OOh9kSN",
+          "record_id": "meeting:community_board:recnWu7xK8OOh9kSN",
+          "heading": "Public Safety & Transportation",
           "near_you_shell": false,
           "fragment": null,
           "anchor_present": null,
@@ -168,7 +168,7 @@
           "read_model_version": null
         },
         {
-          "path": "/meetings/meeting%3Acommunity_board%3Arec2VVTO3Zkq4lJew",
+          "path": "/meetings/meeting%3Acommunity_board%3ArecnWu7xK8OOh9kSN",
           "status": 200,
           "worker": false,
           "read_model_version": null
@@ -202,7 +202,7 @@
         "width": 390,
         "height": 844
       },
-      "capture_run_id": "29f9188c-1c87-408a-9448-e4df30f1a01e",
+      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
       "page": {
         "url": "/near-you/?geo=nta2020%3ABK1403&surface=records&drawer=open&focus=geography%3Anta2020%3ABK1403",
         "viewport": {
@@ -217,18 +217,18 @@
           "/traversal.css",
           "/vendor/maplibre-gl-4.7.1.css"
         ],
-        "stylesheet_rules": 1358,
+        "stylesheet_rules": 1399,
         "overflow_x": 0,
         "heading": "Midwood",
         "surface": "records",
         "deferred_state": "ready",
         "results_count": "2",
-        "scroll_y": 5
+        "scroll_y": 0
       },
       "render": {
-        "sha256": "b04bdd9a04ab1a71078b407efa99631c9781bea3ea99935b0f05c02732ab48f9",
-        "bytes": 46040,
-        "local_image": ".artifacts/discovery-recovery-journey/29f9188c-1c87-408a-9448-e4df30f1a01e/typed-place-record-phone.png",
+        "sha256": "1f69dd1e240928599fb89edb3d078aaab4457ecfb2f9d27061562b69918514b2",
+        "bytes": 47100,
+        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/typed-place-record-phone.png",
         "url": "/near-you/?geo=nta2020%3ABK1403&surface=records&drawer=open&focus=geography%3Anta2020%3ABK1403",
         "viewport": {
           "width": 390,
@@ -251,13 +251,13 @@
             "/traversal.css",
             "/vendor/maplibre-gl-4.7.1.css"
           ],
-          "stylesheet_rules": 1358,
+          "stylesheet_rules": 1399,
           "overflow_x": 0,
           "heading": "Midwood",
           "surface": "records",
           "deferred_state": "ready",
           "results_count": "2",
-          "scroll_y": 5
+          "scroll_y": 0
         },
         "listed_ids": [
           "meeting:community_board:https://cb14brooklyn.com/meeting/housing-and-land-use-committee-meeting-september-2026/",
@@ -283,7 +283,7 @@
           "url": "/near-you/?geo=nta2020%3ABK1403&surface=records&drawer=open&focus=geography%3Anta2020%3ABK1403",
           "heading": "Midwood",
           "surface": "records",
-          "scroll_y": 3919,
+          "scroll_y": 3841,
           "focus_record_id": "meeting:community_board:https://cb14brooklyn.com/meeting/housing-and-land-use-committee-meeting-september-2026/",
           "focus_class": "near-record-full-record"
         },
@@ -301,7 +301,7 @@
           "url": "/near-you/?geo=nta2020%3ABK1403&surface=records&drawer=open&focus=geography%3Anta2020%3ABK1403",
           "heading": "Midwood",
           "surface": "records",
-          "scroll_y": 3919,
+          "scroll_y": 3841,
           "focus_record_id": "meeting:community_board:https://cb14brooklyn.com/meeting/housing-and-land-use-committee-meeting-september-2026/",
           "focus_class": "near-record-full-record"
         },
@@ -376,7 +376,7 @@
         "width": 390,
         "height": 844
       },
-      "capture_run_id": "29f9188c-1c87-408a-9448-e4df30f1a01e",
+      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
       "page": {
         "url": "/near-you/?geo=nta2020%3ABK1503&surface=records&lens=meetings",
         "viewport": {
@@ -390,7 +390,7 @@
           "/local_constellation.css",
           "/traversal.css"
         ],
-        "stylesheet_rules": 1246,
+        "stylesheet_rules": 1287,
         "overflow_x": 0,
         "heading": "Sheepshead Bay-Manhattan Beach-Gerritsen Beach",
         "surface": "records",
@@ -399,9 +399,9 @@
         "scroll_y": 0
       },
       "render": {
-        "sha256": "a123dd693aab8711e57d5845119c47c3306e3ca1dfa643ed6b895cfef9a6af2b",
-        "bytes": 54521,
-        "local_image": ".artifacts/discovery-recovery-journey/29f9188c-1c87-408a-9448-e4df30f1a01e/unsupported-place-escape-phone.png",
+        "sha256": "07fe7831b3bb06f9043236eba0c9bde119b2c75c691f9585d3e0f3b022af536d",
+        "bytes": 56381,
+        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/unsupported-place-escape-phone.png",
         "url": "/near-you/?geo=nta2020%3ABK1503&surface=records&lens=meetings",
         "viewport": {
           "width": 390,
@@ -423,7 +423,7 @@
             "/local_constellation.css",
             "/traversal.css"
           ],
-          "stylesheet_rules": 1246,
+          "stylesheet_rules": 1287,
           "overflow_x": 0,
           "heading": "Sheepshead Bay-Manhattan Beach-Gerritsen Beach",
           "surface": "records",
@@ -510,7 +510,7 @@
         "width": 390,
         "height": 844
       },
-      "capture_run_id": "29f9188c-1c87-408a-9448-e4df30f1a01e",
+      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
       "page": {
         "url": "/near-you?v=0&scope=citywide&surface=records",
         "viewport": {
@@ -524,7 +524,7 @@
           "/local_constellation.css",
           "/traversal.css"
         ],
-        "stylesheet_rules": 1246,
+        "stylesheet_rules": 1287,
         "overflow_x": 0,
         "heading": "Citywide",
         "surface": "records",
@@ -533,9 +533,9 @@
         "scroll_y": 0
       },
       "render": {
-        "sha256": "9708af077d7765cda2793ba33a65504e4f497c50aec573c007bf24de997ab80a",
-        "bytes": 41404,
-        "local_image": ".artifacts/discovery-recovery-journey/29f9188c-1c87-408a-9448-e4df30f1a01e/citywide-bucket-record-phone.png",
+        "sha256": "2877a02f3611227319fa77b47180b24699cf5273168feaece4ce342119f658b2",
+        "bytes": 43183,
+        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/citywide-bucket-record-phone.png",
         "url": "/near-you?v=0&scope=citywide&surface=records",
         "viewport": {
           "width": 390,
@@ -564,7 +564,7 @@
             "/local_constellation.css",
             "/traversal.css"
           ],
-          "stylesheet_rules": 1246,
+          "stylesheet_rules": 1287,
           "overflow_x": 0,
           "heading": "Citywide",
           "surface": "records",
@@ -614,7 +614,7 @@
           "url": "/near-you?v=0&scope=citywide&surface=records",
           "heading": "Citywide",
           "surface": "records",
-          "scroll_y": 485,
+          "scroll_y": 491,
           "focus_record_id": "meeting:nyc_legistar_events:22854",
           "focus_class": "near-record-full-record"
         },
@@ -632,7 +632,7 @@
           "url": "/near-you?v=0&scope=citywide&surface=records",
           "heading": "Citywide",
           "surface": "records",
-          "scroll_y": 485,
+          "scroll_y": 491,
           "focus_record_id": "meeting:nyc_legistar_events:22854",
           "focus_class": "near-record-full-record"
         },
@@ -707,7 +707,7 @@
         "width": 390,
         "height": 844
       },
-      "capture_run_id": "29f9188c-1c87-408a-9448-e4df30f1a01e",
+      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
       "page": {
         "url": "/",
         "viewport": {
@@ -722,7 +722,7 @@
           "/traversal.css",
           "/vendor/maplibre-gl-4.7.1.css"
         ],
-        "stylesheet_rules": 1358,
+        "stylesheet_rules": 1399,
         "overflow_x": 0,
         "heading": "What's near you?",
         "surface": "map",
@@ -731,9 +731,9 @@
         "scroll_y": 0
       },
       "render": {
-        "sha256": "81e486238011d7dbf1602e897fa142b07212ddfd75d39de523fe56221dac9a7a",
-        "bytes": 40317,
-        "local_image": ".artifacts/discovery-recovery-journey/29f9188c-1c87-408a-9448-e4df30f1a01e/suggested-place-record-phone.png",
+        "sha256": "ccb6a7c4a780a17b9d9b71664d91262b648eae73c1151ab8bc57e91f28a4ea9f",
+        "bytes": 60139,
+        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/suggested-place-record-phone.png",
         "url": "/",
         "viewport": {
           "width": 390,
@@ -776,7 +776,7 @@
               "/local_constellation.css",
               "/traversal.css"
             ],
-            "stylesheet_rules": 1246,
+            "stylesheet_rules": 1287,
             "overflow_x": 0,
             "heading": "Tribeca-Civic Center",
             "surface": "records",
@@ -827,7 +827,7 @@
               "/local_constellation.css",
               "/traversal.css"
             ],
-            "stylesheet_rules": 1246,
+            "stylesheet_rules": 1287,
             "overflow_x": 0,
             "heading": "Hell's Kitchen",
             "surface": "records",
@@ -864,7 +864,7 @@
               "/local_constellation.css",
               "/traversal.css"
             ],
-            "stylesheet_rules": 1246,
+            "stylesheet_rules": 1287,
             "overflow_x": 0,
             "heading": "Financial District-Battery Park City",
             "surface": "records",
@@ -912,7 +912,7 @@
           "url": "/near-you?geo=nta2020%3AMN0402&surface=records&lens=meetings&v=0",
           "heading": "Hell's Kitchen",
           "surface": "records",
-          "scroll_y": 1029,
+          "scroll_y": 951,
           "focus_record_id": "meeting:community_board:https://cbmanhattan.cityofnewyork.us/cb4/meeting/housing-health-human-services-committee-hhhs-53/",
           "focus_class": "near-record-full-record"
         },
@@ -930,7 +930,7 @@
           "url": "/near-you?geo=nta2020%3AMN0402&surface=records&lens=meetings&v=0",
           "heading": "Hell's Kitchen",
           "surface": "records",
-          "scroll_y": 1029,
+          "scroll_y": 951,
           "focus_record_id": "meeting:community_board:https://cbmanhattan.cityofnewyork.us/cb4/meeting/housing-health-human-services-committee-hhhs-53/",
           "focus_class": "near-record-full-record"
         },
@@ -1054,7 +1054,7 @@
         "width": 390,
         "height": 844
       },
-      "capture_run_id": "29f9188c-1c87-408a-9448-e4df30f1a01e",
+      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
       "page": {
         "url": "/near-you/",
         "viewport": {
@@ -1069,7 +1069,7 @@
           "/traversal.css",
           "/vendor/maplibre-gl-4.7.1.css"
         ],
-        "stylesheet_rules": 1358,
+        "stylesheet_rules": 1399,
         "overflow_x": 0,
         "heading": "What's near you?",
         "surface": "map",
@@ -1078,9 +1078,9 @@
         "scroll_y": 0
       },
       "render": {
-        "sha256": "c9df048c0251be42d1e56587aeb96eca09a122f554d48cd0f982024898d60091",
-        "bytes": 74228,
-        "local_image": ".artifacts/discovery-recovery-journey/29f9188c-1c87-408a-9448-e4df30f1a01e/location-denied-phone.png",
+        "sha256": "d42592a054b58ede1d53817f32f5bd5e8c1d2c8bbd7979ebc2e52bc05b266c65",
+        "bytes": 98102,
+        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/location-denied-phone.png",
         "url": "/near-you/",
         "viewport": {
           "width": 390,
@@ -1095,12 +1095,6 @@
           "status": "Location permission was not granted. Choose an area from the list.",
           "actions": [
             {
-              "action": "enter_address",
-              "tag": "button",
-              "label": "Enter an address",
-              "href": null
-            },
-            {
               "action": "browse_all",
               "tag": "a",
               "label": "Browse all NYC records",
@@ -1108,7 +1102,6 @@
             }
           ]
         },
-        "focused_after_enter_address": "near-geo-search-input",
         "browse": {
           "url": "/browse/",
           "status": 200,
@@ -1144,8 +1137,7 @@
         "status_explains": true,
         "at_most_two_actions": true,
         "scope_kept": true,
-        "offers_address_and_browse": true,
-        "enter_address_focuses_input": true,
+        "offers_browse_all": true,
         "browse_all_activated": true
       },
       "outcome": "pass"
@@ -1158,7 +1150,7 @@
         "width": 390,
         "height": 844
       },
-      "capture_run_id": "29f9188c-1c87-408a-9448-e4df30f1a01e",
+      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
       "page": {
         "url": "/near-you/",
         "viewport": {
@@ -1173,7 +1165,7 @@
           "/traversal.css",
           "/vendor/maplibre-gl-4.7.1.css"
         ],
-        "stylesheet_rules": 1358,
+        "stylesheet_rules": 1399,
         "overflow_x": 0,
         "heading": "What's near you?",
         "surface": "map",
@@ -1182,9 +1174,9 @@
         "scroll_y": 0
       },
       "render": {
-        "sha256": "220e1348ba91146486e3fd436620913e0d901f7913e3a6ab81e5a39a8cf578f1",
-        "bytes": 75009,
-        "local_image": ".artifacts/discovery-recovery-journey/29f9188c-1c87-408a-9448-e4df30f1a01e/location-timeout-phone.png",
+        "sha256": "fe7672804c36d2543e728af1415057b9af3eb7b6c797b64950cbba31125e1670",
+        "bytes": 95749,
+        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/location-timeout-phone.png",
         "url": "/near-you/",
         "viewport": {
           "width": 390,
@@ -1205,10 +1197,10 @@
               "href": null
             },
             {
-              "action": "enter_address",
-              "tag": "button",
-              "label": "Enter an address",
-              "href": null
+              "action": "browse_all",
+              "tag": "a",
+              "label": "Browse all NYC records",
+              "href": "/browse/"
             }
           ]
         },
@@ -1251,7 +1243,7 @@
         "status_explains": true,
         "at_most_two_actions": true,
         "scope_kept": true,
-        "offers_retry_and_address": true,
+        "offers_retry_and_browse": true,
         "retry_activated_second_request": true,
         "retry_reached_records": true
       },
@@ -1265,7 +1257,7 @@
         "width": 390,
         "height": 844
       },
-      "capture_run_id": "29f9188c-1c87-408a-9448-e4df30f1a01e",
+      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
       "page": {
         "url": "/near-you/?geo=nta2020%3ABX0101&surface=records&lens=meetings",
         "viewport": {
@@ -1279,7 +1271,7 @@
           "/local_constellation.css",
           "/traversal.css"
         ],
-        "stylesheet_rules": 1246,
+        "stylesheet_rules": 1287,
         "overflow_x": 0,
         "heading": "Mott Haven-Port Morris",
         "surface": "records",
@@ -1288,9 +1280,9 @@
         "scroll_y": 0
       },
       "render": {
-        "sha256": "6c959a043b98e3daca05f724de9d6a6dc087804bb42c9bb796781b792333b0e1",
-        "bytes": 51226,
-        "local_image": ".artifacts/discovery-recovery-journey/29f9188c-1c87-408a-9448-e4df30f1a01e/explicit-zero-phone.png",
+        "sha256": "dd66368fb807acb94e29e558427f7934880357b3a6558ed2cce69ad1302d30ca",
+        "bytes": 55387,
+        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/explicit-zero-phone.png",
         "url": "/near-you/?geo=nta2020%3ABX0101&surface=records&lens=meetings",
         "viewport": {
           "width": 390,
@@ -1312,7 +1304,7 @@
             "/local_constellation.css",
             "/traversal.css"
           ],
-          "stylesheet_rules": 1246,
+          "stylesheet_rules": 1287,
           "overflow_x": 0,
           "heading": "Mott Haven-Port Morris",
           "surface": "records",
@@ -1383,7 +1375,7 @@
         "width": 390,
         "height": 844
       },
-      "capture_run_id": "29f9188c-1c87-408a-9448-e4df30f1a01e",
+      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
       "page": {
         "url": "/near-you/?geo=nta2020%3ABK1403&surface=records&lens=meetings",
         "viewport": {
@@ -1397,7 +1389,7 @@
           "/local_constellation.css",
           "/traversal.css"
         ],
-        "stylesheet_rules": 1246,
+        "stylesheet_rules": 1287,
         "overflow_x": 0,
         "heading": "Midwood",
         "surface": "records",
@@ -1406,9 +1398,9 @@
         "scroll_y": 0
       },
       "render": {
-        "sha256": "50cc04d20f8a53174d5c5da35ee838fd4d78aa1c2a0312ca8c780c2f812da155",
-        "bytes": 47389,
-        "local_image": ".artifacts/discovery-recovery-journey/29f9188c-1c87-408a-9448-e4df30f1a01e/failed-section-phone.png",
+        "sha256": "4d229b43746d04e4096adf570c80601aa772a159b4901f7ad488c7507de85c94",
+        "bytes": 51610,
+        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/failed-section-phone.png",
         "url": "/near-you/?geo=nta2020%3ABK1403&surface=records&lens=meetings",
         "viewport": {
           "width": 390,
@@ -1488,7 +1480,7 @@
         "width": 390,
         "height": 844
       },
-      "capture_run_id": "29f9188c-1c87-408a-9448-e4df30f1a01e",
+      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
       "page": {
         "url": "/near-you/?geo=nta2020%3AQN0103&surface=records&lens=meetings",
         "viewport": {
@@ -1502,7 +1494,7 @@
           "/local_constellation.css",
           "/traversal.css"
         ],
-        "stylesheet_rules": 1246,
+        "stylesheet_rules": 1287,
         "overflow_x": 0,
         "heading": "Astoria (Central)",
         "surface": "records",
@@ -1511,9 +1503,9 @@
         "scroll_y": 0
       },
       "render": {
-        "sha256": "c58dfc39c3addd3bb2ec7bdbf96ca3f474ce8c3aa60e517beb1d6650cc12c15c",
-        "bytes": 50240,
-        "local_image": ".artifacts/discovery-recovery-journey/29f9188c-1c87-408a-9448-e4df30f1a01e/missing-coverage-phone.png",
+        "sha256": "eb668df2fe1d6dfb015ca29e4964ab83f4a0a64f2aaecff3365d90a7befc57a3",
+        "bytes": 54429,
+        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/missing-coverage-phone.png",
         "url": "/near-you/?geo=nta2020%3AQN0103&surface=records&lens=meetings",
         "viewport": {
           "width": 390,
@@ -1535,7 +1527,7 @@
             "/local_constellation.css",
             "/traversal.css"
           ],
-          "stylesheet_rules": 1246,
+          "stylesheet_rules": 1287,
           "overflow_x": 0,
           "heading": "Astoria (Central)",
           "surface": "records",
@@ -1607,7 +1599,7 @@
         "width": 390,
         "height": 844
       },
-      "capture_run_id": "29f9188c-1c87-408a-9448-e4df30f1a01e",
+      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
       "page": {
         "url": "/near-you/?geo=nta2020%3ABK1403&surface=records&lens=meetings",
         "viewport": {
@@ -1622,18 +1614,18 @@
           "/traversal.css",
           "/vendor/maplibre-gl-4.7.1.css"
         ],
-        "stylesheet_rules": 1358,
+        "stylesheet_rules": 1399,
         "overflow_x": 0,
         "heading": "Midwood",
         "surface": "records",
         "deferred_state": "ready",
         "results_count": "2",
-        "scroll_y": 785
+        "scroll_y": 707
       },
       "render": {
-        "sha256": "48d706bc16396598fcd7b866fa51f21de51530dfc4306aaee07569f2f9769e43",
-        "bytes": 56318,
-        "local_image": ".artifacts/discovery-recovery-journey/29f9188c-1c87-408a-9448-e4df30f1a01e/detail-failure-phone.png",
+        "sha256": "f287b4316bb2629756289912861f75e5c44d51c02585c096e1a701a6cccb6b0b",
+        "bytes": 56309,
+        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/detail-failure-phone.png",
         "url": "/near-you/?geo=nta2020%3ABK1403&surface=records&lens=meetings",
         "viewport": {
           "width": 390,
@@ -1654,7 +1646,7 @@
           "url": "/near-you/?geo=nta2020%3ABK1403&surface=records&lens=meetings",
           "heading": "Midwood",
           "surface": "records",
-          "scroll_y": 785,
+          "scroll_y": 707,
           "focus_record_id": "meeting:community_board:https://cb14brooklyn.com/meeting/housing-and-land-use-committee-meeting-september-2026/",
           "focus_class": "near-record-full-record"
         },
@@ -1663,7 +1655,7 @@
           "url": "/near-you/?geo=nta2020%3ABK1403&surface=records&lens=meetings",
           "heading": "Midwood",
           "surface": "records",
-          "scroll_y": 785,
+          "scroll_y": 707,
           "focus_record_id": "meeting:community_board:https://cb14brooklyn.com/meeting/housing-and-land-use-committee-meeting-september-2026/",
           "focus_class": "near-record-full-record"
         },
@@ -1734,7 +1726,7 @@
         "width": 1440,
         "height": 900
       },
-      "capture_run_id": "29f9188c-1c87-408a-9448-e4df30f1a01e",
+      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
       "page": {
         "url": "/",
         "viewport": {
@@ -1749,7 +1741,7 @@
           "/traversal.css",
           "/vendor/maplibre-gl-4.7.1.css"
         ],
-        "stylesheet_rules": 1358,
+        "stylesheet_rules": 1399,
         "overflow_x": 0,
         "heading": "What's near you?",
         "surface": "map",
@@ -1758,9 +1750,9 @@
         "scroll_y": 0
       },
       "render": {
-        "sha256": "5bb1a6c190f52c4b11487846d9cdcbad46e952312cf0ebf5f5995d02547f9f9a",
-        "bytes": 129832,
-        "local_image": ".artifacts/discovery-recovery-journey/29f9188c-1c87-408a-9448-e4df30f1a01e/root-category-record-desktop.png",
+        "sha256": "a6bfd0daefb2d3d382369d6338e1f663739fd7caea0e3c5a18d2008e6dcb8761",
+        "bytes": 134686,
+        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/root-category-record-desktop.png",
         "url": "/",
         "viewport": {
           "width": 1440,
@@ -1823,14 +1815,14 @@
           "status": 200,
           "marker": "browse",
           "overflow_x": 0,
-          "record_links": 927
+          "record_links": 937
         },
-        "record_href": "/meetings/meeting%3Acommunity_board%3Arec2VVTO3Zkq4lJew",
-        "record_title": "District Needs & Budget",
+        "record_href": "/meetings/meeting%3Acommunity_board%3ArecnWu7xK8OOh9kSN",
+        "record_title": "Public Safety & Transportation",
         "destination": {
-          "url": "/meetings/meeting%3Acommunity_board%3Arec2VVTO3Zkq4lJew",
-          "record_id": "meeting:community_board:rec2VVTO3Zkq4lJew",
-          "heading": "District Needs & Budget",
+          "url": "/meetings/meeting%3Acommunity_board%3ArecnWu7xK8OOh9kSN",
+          "record_id": "meeting:community_board:recnWu7xK8OOh9kSN",
+          "heading": "Public Safety & Transportation",
           "near_you_shell": false,
           "fragment": null,
           "anchor_present": null,
@@ -1862,7 +1854,7 @@
           "read_model_version": null
         },
         {
-          "path": "/meetings/meeting%3Acommunity_board%3Arec2VVTO3Zkq4lJew",
+          "path": "/meetings/meeting%3Acommunity_board%3ArecnWu7xK8OOh9kSN",
           "status": 200,
           "worker": false,
           "read_model_version": null
@@ -1896,7 +1888,7 @@
         "width": 1440,
         "height": 900
       },
-      "capture_run_id": "29f9188c-1c87-408a-9448-e4df30f1a01e",
+      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
       "page": {
         "url": "/near-you/?geo=nta2020%3ABK1403&surface=records&drawer=open&focus=geography%3Anta2020%3ABK1403",
         "viewport": {
@@ -1911,7 +1903,7 @@
           "/traversal.css",
           "/vendor/maplibre-gl-4.7.1.css"
         ],
-        "stylesheet_rules": 1358,
+        "stylesheet_rules": 1399,
         "overflow_x": 0,
         "heading": "Midwood",
         "surface": "records",
@@ -1920,9 +1912,9 @@
         "scroll_y": 0
       },
       "render": {
-        "sha256": "024cf1f4ae8a05690538459330d6a33ced243d22a7025d1832aeddc82dbf830a",
-        "bytes": 68564,
-        "local_image": ".artifacts/discovery-recovery-journey/29f9188c-1c87-408a-9448-e4df30f1a01e/typed-place-record-desktop.png",
+        "sha256": "1f515f37bda4829c46218265c2c7c29ef87a79400a16ddb047b9af20e8679df2",
+        "bytes": 76130,
+        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/typed-place-record-desktop.png",
         "url": "/near-you/?geo=nta2020%3ABK1403&surface=records&drawer=open&focus=geography%3Anta2020%3ABK1403",
         "viewport": {
           "width": 1440,
@@ -1945,7 +1937,7 @@
             "/traversal.css",
             "/vendor/maplibre-gl-4.7.1.css"
           ],
-          "stylesheet_rules": 1358,
+          "stylesheet_rules": 1399,
           "overflow_x": 0,
           "heading": "Midwood",
           "surface": "records",
@@ -1977,7 +1969,7 @@
           "url": "/near-you/?geo=nta2020%3ABK1403&surface=records&drawer=open&focus=geography%3Anta2020%3ABK1403",
           "heading": "Midwood",
           "surface": "records",
-          "scroll_y": 3154,
+          "scroll_y": 3076,
           "focus_record_id": "meeting:community_board:https://cb14brooklyn.com/meeting/housing-and-land-use-committee-meeting-september-2026/",
           "focus_class": "near-record-full-record"
         },
@@ -1995,7 +1987,7 @@
           "url": "/near-you/?geo=nta2020%3ABK1403&surface=records&drawer=open&focus=geography%3Anta2020%3ABK1403",
           "heading": "Midwood",
           "surface": "records",
-          "scroll_y": 3154,
+          "scroll_y": 3076,
           "focus_record_id": "meeting:community_board:https://cb14brooklyn.com/meeting/housing-and-land-use-committee-meeting-september-2026/",
           "focus_class": "near-record-full-record"
         },
@@ -2070,7 +2062,7 @@
         "width": 1440,
         "height": 900
       },
-      "capture_run_id": "29f9188c-1c87-408a-9448-e4df30f1a01e",
+      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
       "page": {
         "url": "/near-you/?geo=nta2020%3ABK1503&surface=records&lens=meetings",
         "viewport": {
@@ -2084,7 +2076,7 @@
           "/local_constellation.css",
           "/traversal.css"
         ],
-        "stylesheet_rules": 1246,
+        "stylesheet_rules": 1287,
         "overflow_x": 0,
         "heading": "Sheepshead Bay-Manhattan Beach-Gerritsen Beach",
         "surface": "records",
@@ -2093,9 +2085,9 @@
         "scroll_y": 0
       },
       "render": {
-        "sha256": "cb9dc502d46f03cf695b8682fe0c580b4773ede082d4169aa915e99116e92b70",
-        "bytes": 82556,
-        "local_image": ".artifacts/discovery-recovery-journey/29f9188c-1c87-408a-9448-e4df30f1a01e/unsupported-place-escape-desktop.png",
+        "sha256": "88b91071aa018c819149cd7dc89a99e470d800c69007c760fddd5e495fa7fd17",
+        "bytes": 85578,
+        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/unsupported-place-escape-desktop.png",
         "url": "/near-you/?geo=nta2020%3ABK1503&surface=records&lens=meetings",
         "viewport": {
           "width": 1440,
@@ -2117,7 +2109,7 @@
             "/local_constellation.css",
             "/traversal.css"
           ],
-          "stylesheet_rules": 1246,
+          "stylesheet_rules": 1287,
           "overflow_x": 0,
           "heading": "Sheepshead Bay-Manhattan Beach-Gerritsen Beach",
           "surface": "records",
@@ -2204,7 +2196,7 @@
         "width": 1440,
         "height": 900
       },
-      "capture_run_id": "29f9188c-1c87-408a-9448-e4df30f1a01e",
+      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
       "page": {
         "url": "/near-you?v=0&scope=citywide&surface=records",
         "viewport": {
@@ -2218,7 +2210,7 @@
           "/local_constellation.css",
           "/traversal.css"
         ],
-        "stylesheet_rules": 1246,
+        "stylesheet_rules": 1287,
         "overflow_x": 0,
         "heading": "Citywide",
         "surface": "records",
@@ -2227,9 +2219,9 @@
         "scroll_y": 0
       },
       "render": {
-        "sha256": "c84288742899c7ffdc4e60084ce5e9a821b9a42b3ed7b9b326575b7589411a0b",
-        "bytes": 59845,
-        "local_image": ".artifacts/discovery-recovery-journey/29f9188c-1c87-408a-9448-e4df30f1a01e/citywide-bucket-record-desktop.png",
+        "sha256": "2630c95f1e9531ff9d7283e700aee431eac85a4a4c9c0995fe8c7035ce48fc1b",
+        "bytes": 63142,
+        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/citywide-bucket-record-desktop.png",
         "url": "/near-you?v=0&scope=citywide&surface=records",
         "viewport": {
           "width": 1440,
@@ -2258,7 +2250,7 @@
             "/local_constellation.css",
             "/traversal.css"
           ],
-          "stylesheet_rules": 1246,
+          "stylesheet_rules": 1287,
           "overflow_x": 0,
           "heading": "Citywide",
           "surface": "records",
@@ -2308,7 +2300,7 @@
           "url": "/near-you?v=0&scope=citywide&surface=records",
           "heading": "Citywide",
           "surface": "records",
-          "scroll_y": 571,
+          "scroll_y": 546,
           "focus_record_id": "meeting:nyc_legistar_events:22854",
           "focus_class": "near-record-full-record"
         },
@@ -2326,7 +2318,7 @@
           "url": "/near-you?v=0&scope=citywide&surface=records",
           "heading": "Citywide",
           "surface": "records",
-          "scroll_y": 571,
+          "scroll_y": 546,
           "focus_record_id": "meeting:nyc_legistar_events:22854",
           "focus_class": "near-record-full-record"
         },
@@ -2401,7 +2393,7 @@
         "width": 1440,
         "height": 900
       },
-      "capture_run_id": "29f9188c-1c87-408a-9448-e4df30f1a01e",
+      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
       "page": {
         "url": "/",
         "viewport": {
@@ -2416,7 +2408,7 @@
           "/traversal.css",
           "/vendor/maplibre-gl-4.7.1.css"
         ],
-        "stylesheet_rules": 1358,
+        "stylesheet_rules": 1399,
         "overflow_x": 0,
         "heading": "What's near you?",
         "surface": "map",
@@ -2425,9 +2417,9 @@
         "scroll_y": 0
       },
       "render": {
-        "sha256": "5bb1a6c190f52c4b11487846d9cdcbad46e952312cf0ebf5f5995d02547f9f9a",
-        "bytes": 129832,
-        "local_image": ".artifacts/discovery-recovery-journey/29f9188c-1c87-408a-9448-e4df30f1a01e/suggested-place-record-desktop.png",
+        "sha256": "a6bfd0daefb2d3d382369d6338e1f663739fd7caea0e3c5a18d2008e6dcb8761",
+        "bytes": 134686,
+        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/suggested-place-record-desktop.png",
         "url": "/",
         "viewport": {
           "width": 1440,
@@ -2470,7 +2462,7 @@
               "/local_constellation.css",
               "/traversal.css"
             ],
-            "stylesheet_rules": 1246,
+            "stylesheet_rules": 1287,
             "overflow_x": 0,
             "heading": "Tribeca-Civic Center",
             "surface": "records",
@@ -2521,7 +2513,7 @@
               "/local_constellation.css",
               "/traversal.css"
             ],
-            "stylesheet_rules": 1246,
+            "stylesheet_rules": 1287,
             "overflow_x": 0,
             "heading": "Hell's Kitchen",
             "surface": "records",
@@ -2558,7 +2550,7 @@
               "/local_constellation.css",
               "/traversal.css"
             ],
-            "stylesheet_rules": 1246,
+            "stylesheet_rules": 1287,
             "overflow_x": 0,
             "heading": "Financial District-Battery Park City",
             "surface": "records",
@@ -2606,7 +2598,7 @@
           "url": "/near-you?geo=nta2020%3AMN0402&surface=records&lens=meetings&v=0",
           "heading": "Hell's Kitchen",
           "surface": "records",
-          "scroll_y": 888,
+          "scroll_y": 810,
           "focus_record_id": "meeting:community_board:https://cbmanhattan.cityofnewyork.us/cb4/meeting/housing-health-human-services-committee-hhhs-53/",
           "focus_class": "near-record-full-record"
         },
@@ -2624,7 +2616,7 @@
           "url": "/near-you?geo=nta2020%3AMN0402&surface=records&lens=meetings&v=0",
           "heading": "Hell's Kitchen",
           "surface": "records",
-          "scroll_y": 888,
+          "scroll_y": 810,
           "focus_record_id": "meeting:community_board:https://cbmanhattan.cityofnewyork.us/cb4/meeting/housing-health-human-services-committee-hhhs-53/",
           "focus_class": "near-record-full-record"
         },
@@ -2748,7 +2740,7 @@
         "width": 1440,
         "height": 900
       },
-      "capture_run_id": "29f9188c-1c87-408a-9448-e4df30f1a01e",
+      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
       "page": {
         "url": "/near-you/",
         "viewport": {
@@ -2763,7 +2755,7 @@
           "/traversal.css",
           "/vendor/maplibre-gl-4.7.1.css"
         ],
-        "stylesheet_rules": 1358,
+        "stylesheet_rules": 1399,
         "overflow_x": 0,
         "heading": "What's near you?",
         "surface": "map",
@@ -2772,9 +2764,9 @@
         "scroll_y": 0
       },
       "render": {
-        "sha256": "8cbba0fc22d0f761c51f5ab01d27dfd021ad904905bea57d6e5839acb7251798",
-        "bytes": 227011,
-        "local_image": ".artifacts/discovery-recovery-journey/29f9188c-1c87-408a-9448-e4df30f1a01e/location-denied-desktop.png",
+        "sha256": "6953fe17c772ab8cbca8b9765699b60652811a6b34d0c440c19dfd0487b6a07c",
+        "bytes": 236885,
+        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/location-denied-desktop.png",
         "url": "/near-you/",
         "viewport": {
           "width": 1440,
@@ -2789,12 +2781,6 @@
           "status": "Location permission was not granted. Choose an area from the list.",
           "actions": [
             {
-              "action": "enter_address",
-              "tag": "button",
-              "label": "Enter an address",
-              "href": null
-            },
-            {
               "action": "browse_all",
               "tag": "a",
               "label": "Browse all NYC records",
@@ -2802,7 +2788,6 @@
             }
           ]
         },
-        "focused_after_enter_address": "near-geo-search-input",
         "browse": {
           "url": "/browse/",
           "status": 200,
@@ -2838,8 +2823,7 @@
         "status_explains": true,
         "at_most_two_actions": true,
         "scope_kept": true,
-        "offers_address_and_browse": true,
-        "enter_address_focuses_input": true,
+        "offers_browse_all": true,
         "browse_all_activated": true
       },
       "outcome": "pass"
@@ -2852,7 +2836,7 @@
         "width": 1440,
         "height": 900
       },
-      "capture_run_id": "29f9188c-1c87-408a-9448-e4df30f1a01e",
+      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
       "page": {
         "url": "/near-you/",
         "viewport": {
@@ -2867,7 +2851,7 @@
           "/traversal.css",
           "/vendor/maplibre-gl-4.7.1.css"
         ],
-        "stylesheet_rules": 1358,
+        "stylesheet_rules": 1399,
         "overflow_x": 0,
         "heading": "What's near you?",
         "surface": "map",
@@ -2876,9 +2860,9 @@
         "scroll_y": 0
       },
       "render": {
-        "sha256": "6a2c4f7577e5c4592b753167a1e42aae6f6e8d83600357fadd3f1bfd7b9b0137",
-        "bytes": 213211,
-        "local_image": ".artifacts/discovery-recovery-journey/29f9188c-1c87-408a-9448-e4df30f1a01e/location-timeout-desktop.png",
+        "sha256": "9bd12a910b916868c43eca5298db01c30f531bc5020a0e8cee12a01d868875d9",
+        "bytes": 236619,
+        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/location-timeout-desktop.png",
         "url": "/near-you/",
         "viewport": {
           "width": 1440,
@@ -2899,10 +2883,10 @@
               "href": null
             },
             {
-              "action": "enter_address",
-              "tag": "button",
-              "label": "Enter an address",
-              "href": null
+              "action": "browse_all",
+              "tag": "a",
+              "label": "Browse all NYC records",
+              "href": "/browse/"
             }
           ]
         },
@@ -2945,7 +2929,7 @@
         "status_explains": true,
         "at_most_two_actions": true,
         "scope_kept": true,
-        "offers_retry_and_address": true,
+        "offers_retry_and_browse": true,
         "retry_activated_second_request": true,
         "retry_reached_records": true
       },
@@ -2959,7 +2943,7 @@
         "width": 1440,
         "height": 900
       },
-      "capture_run_id": "29f9188c-1c87-408a-9448-e4df30f1a01e",
+      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
       "page": {
         "url": "/near-you/?geo=nta2020%3ABX0101&surface=records&lens=meetings",
         "viewport": {
@@ -2973,7 +2957,7 @@
           "/local_constellation.css",
           "/traversal.css"
         ],
-        "stylesheet_rules": 1246,
+        "stylesheet_rules": 1287,
         "overflow_x": 0,
         "heading": "Mott Haven-Port Morris",
         "surface": "records",
@@ -2982,9 +2966,9 @@
         "scroll_y": 0
       },
       "render": {
-        "sha256": "a8083abd0c7ec4817fe1d78500288624b48bb87caaf0e871af91efa9c1a706a9",
-        "bytes": 71614,
-        "local_image": ".artifacts/discovery-recovery-journey/29f9188c-1c87-408a-9448-e4df30f1a01e/explicit-zero-desktop.png",
+        "sha256": "ad9c7bfe0badfefcf4a2b93667269c3a4a402ac51448632ad528c1f51f1a75bd",
+        "bytes": 73991,
+        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/explicit-zero-desktop.png",
         "url": "/near-you/?geo=nta2020%3ABX0101&surface=records&lens=meetings",
         "viewport": {
           "width": 1440,
@@ -3006,7 +2990,7 @@
             "/local_constellation.css",
             "/traversal.css"
           ],
-          "stylesheet_rules": 1246,
+          "stylesheet_rules": 1287,
           "overflow_x": 0,
           "heading": "Mott Haven-Port Morris",
           "surface": "records",
@@ -3077,7 +3061,7 @@
         "width": 1440,
         "height": 900
       },
-      "capture_run_id": "29f9188c-1c87-408a-9448-e4df30f1a01e",
+      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
       "page": {
         "url": "/near-you/?geo=nta2020%3ABK1403&surface=records&lens=meetings",
         "viewport": {
@@ -3091,7 +3075,7 @@
           "/local_constellation.css",
           "/traversal.css"
         ],
-        "stylesheet_rules": 1246,
+        "stylesheet_rules": 1287,
         "overflow_x": 0,
         "heading": "Midwood",
         "surface": "records",
@@ -3100,9 +3084,9 @@
         "scroll_y": 0
       },
       "render": {
-        "sha256": "ee7f73986d4963ce15f818fb7cd638283d09225777019acc5e658dce7e2feb3c",
-        "bytes": 67495,
-        "local_image": ".artifacts/discovery-recovery-journey/29f9188c-1c87-408a-9448-e4df30f1a01e/failed-section-desktop.png",
+        "sha256": "23a1e13e142fd2ecb4c7cd7efdc33cef3ed51e8eba0e1911cf26f1a63174683d",
+        "bytes": 71087,
+        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/failed-section-desktop.png",
         "url": "/near-you/?geo=nta2020%3ABK1403&surface=records&lens=meetings",
         "viewport": {
           "width": 1440,
@@ -3182,7 +3166,7 @@
         "width": 1440,
         "height": 900
       },
-      "capture_run_id": "29f9188c-1c87-408a-9448-e4df30f1a01e",
+      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
       "page": {
         "url": "/near-you/?geo=nta2020%3AQN0103&surface=records&lens=meetings",
         "viewport": {
@@ -3196,7 +3180,7 @@
           "/local_constellation.css",
           "/traversal.css"
         ],
-        "stylesheet_rules": 1246,
+        "stylesheet_rules": 1287,
         "overflow_x": 0,
         "heading": "Astoria (Central)",
         "surface": "records",
@@ -3205,9 +3189,9 @@
         "scroll_y": 0
       },
       "render": {
-        "sha256": "2f38aaa8ae76b94d13f43671616c2f1daa8083924ff4e6464db5f002b59d2a6e",
-        "bytes": 71227,
-        "local_image": ".artifacts/discovery-recovery-journey/29f9188c-1c87-408a-9448-e4df30f1a01e/missing-coverage-desktop.png",
+        "sha256": "6fc81fae911519b4508a43b7cffe5f9ae64c4cb60f210678b2ffd5f4fa999200",
+        "bytes": 73359,
+        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/missing-coverage-desktop.png",
         "url": "/near-you/?geo=nta2020%3AQN0103&surface=records&lens=meetings",
         "viewport": {
           "width": 1440,
@@ -3229,7 +3213,7 @@
             "/local_constellation.css",
             "/traversal.css"
           ],
-          "stylesheet_rules": 1246,
+          "stylesheet_rules": 1287,
           "overflow_x": 0,
           "heading": "Astoria (Central)",
           "surface": "records",
@@ -3301,7 +3285,7 @@
         "width": 1440,
         "height": 900
       },
-      "capture_run_id": "29f9188c-1c87-408a-9448-e4df30f1a01e",
+      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
       "page": {
         "url": "/near-you/?geo=nta2020%3ABK1403&surface=records&lens=meetings",
         "viewport": {
@@ -3316,18 +3300,18 @@
           "/traversal.css",
           "/vendor/maplibre-gl-4.7.1.css"
         ],
-        "stylesheet_rules": 1358,
+        "stylesheet_rules": 1399,
         "overflow_x": 0,
         "heading": "Midwood",
         "surface": "records",
         "deferred_state": "ready",
         "results_count": "2",
-        "scroll_y": 1067
+        "scroll_y": 989
       },
       "render": {
-        "sha256": "d66b0aeeb9c8b72a1ee4d5c568b91a689a3e21330dc8d6b5066d7fb6398239ce",
-        "bytes": 87697,
-        "local_image": ".artifacts/discovery-recovery-journey/29f9188c-1c87-408a-9448-e4df30f1a01e/detail-failure-desktop.png",
+        "sha256": "5a496c5dbb08404f9b366b874daca5ae0668bf81e3b8f916b93d06f049d9f00c",
+        "bytes": 87689,
+        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/detail-failure-desktop.png",
         "url": "/near-you/?geo=nta2020%3ABK1403&surface=records&lens=meetings",
         "viewport": {
           "width": 1440,
@@ -3348,7 +3332,7 @@
           "url": "/near-you/?geo=nta2020%3ABK1403&surface=records&lens=meetings",
           "heading": "Midwood",
           "surface": "records",
-          "scroll_y": 1067,
+          "scroll_y": 989,
           "focus_record_id": "meeting:community_board:https://cb14brooklyn.com/meeting/housing-and-land-use-committee-meeting-september-2026/",
           "focus_class": "near-record-full-record"
         },
@@ -3357,7 +3341,7 @@
           "url": "/near-you/?geo=nta2020%3ABK1403&surface=records&lens=meetings",
           "heading": "Midwood",
           "surface": "records",
-          "scroll_y": 1067,
+          "scroll_y": 989,
           "focus_record_id": "meeting:community_board:https://cb14brooklyn.com/meeting/housing-and-land-use-committee-meeting-september-2026/",
           "focus_class": "near-record-full-record"
         },
@@ -3422,7 +3406,7 @@
     }
   ],
   "provenance": {
-    "capture_revision": "6e61b1a01bc8458ea6d37701a5cf2b4dbf226d01",
+    "capture_revision": "f05a58fb0c953cc8f263abc8a5ae4d71217c7561",
     "capture_revision_rule": "merge base of the capture checkout with origin/main",
     "frozen_activity": {
       "path": "site/data/district_activity.json",
@@ -3440,7 +3424,7 @@
       },
       {
         "path": "tools/discovery_recovery_journey.py",
-        "sha256": "4586f96483196f6439bb002f213aab728e51e599d2aeae4f5fb9893b90a88adb"
+        "sha256": "76d6d226dbba868a20322916416e321c3cfdc32c1bef4d1a86c5d403e6c14451"
       },
       {
         "path": "tools/serve_near_you_capture.mjs",
@@ -3452,11 +3436,11 @@
       },
       {
         "path": "site/near_you_view.mjs",
-        "sha256": "1217278bfe1f9c32ba57e3d583e7a4cbc69c31af024f58251bbee4804fac4d01"
+        "sha256": "eff0364b9e103d85817720e2496ce2cf7a6f8db2df9862abf755088f6babdba2"
       },
       {
         "path": "site/app/map.mjs",
-        "sha256": "54e82a2855f0c16e58b34e0cada47938242db3d89d753a1d801ab0966afabcf2"
+        "sha256": "0221118f7c13f5cd7f45a008455988f27c8b257947b7d52f9c092479e3d96377"
       }
     ],
     "recapture_command": "python3 tools/capture_default_local_home_journey.py --scenario discovery-recovery --local",

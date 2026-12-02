@@ -519,14 +519,13 @@ def derive_assertions(row: dict, mode: str) -> dict[str, bool]:
         if denied:
             browse = obs.get("browse") or {}
             out.update({
-                "offers_address_and_browse": actions == ["enter_address", "browse_all"],
-                "enter_address_focuses_input": obs.get("focused_after_enter_address") == "near-geo-search-input",
+                "offers_browse_all": actions == ["browse_all"],
                 "browse_all_activated": _path(browse.get("url")) == "/browse/" and browse.get("marker") == "browse-landing",
             })
         else:
             after = _query((obs.get("after_retry") or {}).get("url"))
             out.update({
-                "offers_retry_and_address": actions == ["retry", "enter_address"],
+                "offers_retry_and_browse": actions == ["retry", "browse_all"],
                 "retry_activated_second_request": obs.get("location_requests") == 2,
                 "retry_reached_records": after.get("surface") == ["records"] and bool(after.get("geo")),
             })
@@ -1514,8 +1513,6 @@ def case_location(journey: Journey, obs: dict, *, denied: bool) -> None:
     journey.mark_principal()
     obs["state"] = page.evaluate(ENTRY_STATE_JS)
     if denied:
-        journey.activate(page.locator('[data-near-entry-recovery-action="enter_address"]'))
-        obs["focused_after_enter_address"] = page.evaluate("() => document.activeElement?.id || null")
         obs["browse"] = collection_state(journey, journey.navigate_response(page.locator('[data-near-entry-recovery-action="browse_all"]')))
     else:
         journey.activate(page.locator('[data-near-entry-recovery-action="retry"]'))
