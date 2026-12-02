@@ -110,19 +110,19 @@ const CAPABILITY_SPECS = Object.freeze([
 
 const STATE_COPY = Object.freeze({
   matched: "Joined records are on this profile.",
-  empty: "No joined records in the current snapshot. That is not proof this institution has none.",
-  unknown: "This capability has not been joined from a retained source yet.",
-  blocked: "This capability is withheld because the identity or classification is not exact.",
+  empty: "None in this snapshot.",
+  unknown: "Not joined from a retained source yet.",
+  blocked: "Withheld without an exact identity or classification.",
 });
 
 const IDENTITY_COPY = Object.freeze({
-  matched: "This profile uses a reviewed publisher identity and a stable agency route.",
+  matched: "Reviewed publisher identity and stable agency route.",
   collision: "More than one publisher identity shares this comparison key. Inspect the evidence below to see both identities.",
-  unresolved: "This route has no exact publisher-crosswalk identity. It stays on an evidence page until an exact join exists.",
-  route_only: "This route is retained without a publisher crosswalk row.",
-  source_only: "A publisher identity exists without a generated agency route.",
-  legitimate_external: "This body is retained separately. It is not merged into a parent institution.",
-  oti_only: "A publisher classification is retained as source evidence and is not an institution kind.",
+  unresolved: "No exact publisher-crosswalk identity; linked records stay withheld.",
+  route_only: "Retained route without a publisher crosswalk row.",
+  source_only: "Publisher identity without a generated agency route.",
+  legitimate_external: "Retained separately from any parent institution.",
+  oti_only: "Publisher label retained as source metadata.",
 });
 
 const BASIS_LABELS = Object.freeze({
@@ -697,10 +697,11 @@ export function renderInstitutionProfileNavigation(projection) {
     : "";
   const aliases = `${renderAliasList(projection.route_aliases?.incoming || [], "Reviewed route aliases")}
     ${renderAliasList(projection.route_aliases?.outgoing || [], "This route aliases")}`;
+  const introText = [identity.copy || "", projection.identity?.resident_description || ""]
+    .filter(Boolean)
+    .join(" ");
   const body = `${collision}${unresolved}
-    <p class="node-muted">${esc(identity.copy || "")}${projection.identity?.resident_description
-      ? ` ${esc(projection.identity.resident_description)}`
-      : " Institution kind and legal form stay unclassified until independent evidence supports them. Publisher organization type is source vocabulary only."}</p>
+    ${introText ? `<p class="node-muted">${esc(introText)}</p>` : ""}
     ${firstPaint}
     <details class="institution-nav-disclosure" id="institution-profile-navigation-details">
       <summary>Inspect coverage details</summary>

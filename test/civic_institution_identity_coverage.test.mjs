@@ -218,7 +218,7 @@ test("A3 collision and unresolved routes name evidence state, basis, and vintage
   assert.match(collision.coverage.identity.vintage, /^\d{4}-\d{2}-\d{2}$/);
   assert.equal(collision.coverage.summary.supported_count, 0);
   // A withheld identity is disclosed as withheld, never as absent activity.
-  assert.match(collision.coverage.summary.copy, /withheld instead of guessed/);
+  assert.match(collision.coverage.summary.copy, /linked records stay withheld/);
   assert.doesNotMatch(collision.coverage.summary.copy, /no activity|does not exist/i);
 
   const collisionHtml = renderAgencyIdentityCoverage(collision.coverage);
@@ -232,7 +232,7 @@ test("A3 collision and unresolved routes name evidence state, basis, and vintage
     assert.ok(coverage.identity.basis, routeId);
     assert.match(coverage.identity.vintage, /^\d{4}-\d{2}-\d{2}$/, routeId);
     assert.equal(coverage.summary.supported_count, 0, routeId);
-    assert.match(coverage.summary.copy, /withheld instead of guessed/, routeId);
+    assert.match(coverage.summary.copy, /linked records stay withheld/, routeId);
     const html = renderAgencyIdentityCoverage(coverage);
     assert.doesNotMatch(html, /<a[^>]+href="\/agencies\//, routeId);
     // Withholding is disclosed on the page, not silently omitted.
@@ -247,12 +247,14 @@ test("A3 empty categories report a snapshot gap with basis and vintage, not zero
   for (const row of empties) {
     assert.ok(row.source_basis, `${row.id} has no basis`);
     assert.match(row.vintage, /^\d{4}-\d{2}-\d{2}$/, row.id);
-    assert.match(row.copy, /not proof this institution has none/i, row.id);
+    assert.match(row.copy, /in this snapshot/i, row.id);
     assert.equal(row.href, null, `${row.id} must not link an empty category`);
   }
 
   const html = renderAgencyIdentityCoverage(coverage);
   assert.match(html, /empty in this snapshot/);
+  assert.match(html, /Rows marked empty in this snapshot have no joined records yet\./);
+  assert.doesNotMatch(html, /not proof this institution has none/i);
   assert.doesNotMatch(html, /no activity/i);
 });
 

@@ -1251,8 +1251,8 @@
             "selector": "#mandates-rules [data-bridge-side='rules'] .mandate-rules-filing"
           },
           {
-            "selector": ".agency-connection-card[data-edge-type='issued_rule']",
-            "text": "issued by this agency"
+            "selector": "#mandates-rules",
+            "text": "Follow Rules activity"
           }
         ],
         "notVisible": [

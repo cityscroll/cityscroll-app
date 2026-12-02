@@ -148,10 +148,9 @@ export function comparativeAnalysisHref({
 export function evidenceContextHref({ path = null, claimId = null } = {}) {
   const base = clean(path);
   const claim = clean(claimId);
-  if (!base) return null;
-  if (!claim) {
-    return base.includes("#") ? base : `${base}#edge-provenance`;
-  }
+  // #edge-provenance stays closed unless a real ?claim= is selected; never emit
+  // a bare fragment link that lands on a hidden, empty panel.
+  if (!base || !claim) return null;
   const url = new URL(base, "https://cityscroll.org");
   url.searchParams.set("claim", claim);
   url.hash = `claim-${encodeURIComponent(claim)}`;
@@ -380,9 +379,11 @@ export function renderEligibleRecordTools({
   moreToolsHtml = "",
   moreToolsId = null,
   evidencePath = null,
+  evidenceClaimId = null,
   comparativeAgency = null,
   comparativeVendor = null,
   asOfSupported = null,
+  asOfDay = null,
   handlers = {},
   // One disclosure carries the utilities and the research links beside the
   // primary action. A pane that cannot spare two rows of buttons above its
@@ -399,8 +400,10 @@ export function renderEligibleRecordTools({
     hasExportHandler: handlers.export === true,
     hasPrintHandler: handlers.print === true,
     evidencePath: path,
+    evidenceClaimId,
     asOfSupported: asOfSupported == null ? Boolean(path) : asOfSupported === true,
     asOfPath: path,
+    asOfDay,
     comparativeAgency,
     comparativeVendor,
   });

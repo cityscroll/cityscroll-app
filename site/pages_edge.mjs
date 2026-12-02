@@ -1151,7 +1151,11 @@ export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklink
   // Edge first paint is English; data-i18n lets the client retarget after hydrate.
   const edgeMoreTools = renderNoticeMoreToolsDisclosure({
     summary: noticeMoreToolsSummaryLabel((key) => (key === "more_tools" ? "More tools" : key)),
-    bodyHtml: `<a class="act" href="${esc(edgeEmailHref)}">Email</a>`,
+    bodyHtml: [
+      `<button type="button" class="act" data-object-copy="1" data-copy-url="${esc(noticeCanonicalHref)}">Copy link</button>`,
+      `<button type="button" class="act" data-object-print="1">Print / save PDF</button>`,
+      `<a class="act" href="${esc(edgeEmailHref)}">Email</a>`,
+    ].join(""),
     escape: esc,
   });
   const typeLine = `${esc(kind)}${row.section_name && row.section_name !== kind ? ` · ${esc(row.section_name)}` : ""}`;
@@ -1187,14 +1191,17 @@ export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklink
       ${(() => {
         // Edge keeps connect-notice "View contract" handoff as the contract entrance.
         // Do not emit comparative award-browse hrefs here; client More tools owns that.
-        const evidencePath = identity.matched
+        const agencyPath = identity.matched
           ? `/agencies/${encodeURIComponent(identity.canonical_id)}/`
           : null;
+        const publishedDay = String(row.start_date || "").match(/\d{4}-\d{2}-\d{2}/)?.[0] || null;
         const research = projectResearchTools({
           surface: "notice",
-          evidencePath,
-          asOfSupported: Boolean(evidencePath),
-          asOfPath: evidencePath,
+          // Never emit a bare #edge-provenance link without a real claimId.
+          evidencePath: null,
+          asOfSupported: Boolean(agencyPath && publishedDay),
+          asOfPath: agencyPath,
+          asOfDay: publishedDay,
         });
         const researchHtml = renderResearchNavigation(research);
         return `<div class="actions record-action-regions" data-record-action-regions="1">${browseLink}${followingLink}${researchHtml}</div>
@@ -1480,6 +1487,45 @@ ${renderCivicDocumentAssets("/")}
 <div id="noticeview">${bodyHtml}</div>
 </main>
 ${renderNodeFooter({})}
+<script>
+(() => {
+  const root = document.getElementById("noticeview");
+  if (!root) return;
+  root.addEventListener("click", async (event) => {
+    const copyBtn = event.target.closest?.("[data-object-copy]");
+    if (copyBtn) {
+      const target = copyBtn.getAttribute("data-copy-url") || location.href;
+      const orig = copyBtn.textContent;
+      let copied = false;
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(target);
+          copied = true;
+        }
+      } catch {}
+      if (!copied) {
+        let textarea = null;
+        try {
+          textarea = document.createElement("textarea");
+          textarea.value = target;
+          textarea.style.position = "fixed";
+          textarea.style.opacity = "0";
+          document.body.append(textarea);
+          textarea.select();
+          copied = document.execCommand("copy") === true;
+        } catch {} finally {
+          textarea?.remove();
+        }
+      }
+      copyBtn.setAttribute("aria-live", "polite");
+      copyBtn.textContent = copied ? "Copied" : "Copy failed";
+      setTimeout(() => { copyBtn.textContent = orig; }, 1500);
+      return;
+    }
+    if (event.target.closest?.("[data-object-print]")) window.print();
+  });
+})();
+</script>
 </body></html>`);
 }
 

@@ -201,7 +201,8 @@ test("NYCEDC project navigation is a typed link with parcel trail and empty cate
   assert.match(html, /href="\/browse\/zoning\/#land\/2024Q0135"/);
   assert.match(html, /href="\/parcels\/4018200001/);
   assert.match(html, /data-category="vendors"[^>]*data-evidence-state="empty"/);
-  assert.match(html, /not proof this institution has none/);
+  assert.match(html, /None in this snapshot\./);
+  assert.doesNotMatch(html, /not proof this institution has none/i);
   assert.doesNotMatch(html, /\/agencies\/\?q=/);
 });
 
@@ -273,7 +274,7 @@ test("EEP collision, unresolved routes, OTI buckets, and Community Boards stay u
     assert.equal(projection.role_capabilities.every((row) => row.state === "blocked" || row.id === "institution_kind" || row.id === "community_board_child"), true);
     const page = renderInstitutionUncertaintyDocument(projection);
     assert.match(page, /data-identity-state="unresolved"/);
-    assert.match(page, /stays on an evidence page/);
+    assert.match(page, /linked records stay withheld/);
     assert.doesNotMatch(page, /href="\/agencies\/taxi-and-limousine-commission\//);
   }
 

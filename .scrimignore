@@ -17,3 +17,5 @@ docs/evidence/discovery-recovery-journey/local-capture-manifest.json
 architecture/watermark.d/bindings.json
 architecture/watermark.d/canary--worker-bindings.json
 site/product-updates.json
+site/agencies/health-and-mental-hygiene/relationships.json
+site/agencies/housing-preservation-and-development/relationships.json

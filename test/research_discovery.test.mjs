@@ -26,13 +26,17 @@ import {
 } from "../site/research_discovery.mjs";
 import { GUIDE_HELP } from "../site/guide_contextual_links.mjs";
 import { CAPABILITY_DISCOVERY_MATRIX } from "../site/ai_discovery.mjs";
+import {
+  buildAgencyConstellationView,
+  renderAgencyConstellationDeferredFragment,
+  renderAgencyConstellationDocument,
+} from "../site/agency_constellation.mjs";
 
 const routing = readFileSync(new URL("../site/app/routing.mjs", import.meta.url), "utf8");
 const noticeSubjectClient = readFileSync(new URL("../site/notice_subject_client.mjs", import.meta.url), "utf8");
 const moneyHistory = readFileSync(new URL("../site/app/money-history.mjs", import.meta.url), "utf8");
 const workspace = readFileSync(new URL("../site/app/workspace.mjs", import.meta.url), "utf8");
 const entities = readFileSync(new URL("../site/app/entities.mjs", import.meta.url), "utf8");
-const agencyConstellation = readFileSync(new URL("../site/agency_constellation.mjs", import.meta.url), "utf8");
 const apiHtml = readFileSync(new URL("../site/api.html", import.meta.url), "utf8");
 const guideHome = readFileSync(new URL("../site/guide/index.html", import.meta.url), "utf8");
 const i18n = readFileSync(new URL("../site/i18n.js", import.meta.url), "utf8");
@@ -137,6 +141,7 @@ test("record action regions keep civic actions primary and compose the More tool
     researchHtml: renderResearchNavigation(projectResearchTools({
       surface: "notice",
       evidencePath: "/agencies/parks-and-recreation/",
+      evidenceClaimId: "contracts:contract:CT1-846-1",
       asOfSupported: true,
       asOfPath: "/agencies/parks-and-recreation/",
       comparativeAgency: "Department of Parks and Recreation",
@@ -187,9 +192,21 @@ test("eligible contract entity and institution surfaces mount the discovery proj
     assert.match(source, /renderEligibleRecordTools/, name);
     assert.match(source, /more-tools/, name);
   }
-  // Agency constellation remains the positive control for evidence and as-of.
-  assert.match(agencyConstellation, /Connection evidence/);
-  assert.match(agencyConstellation, /renderCivicTimeLedgerPanel|data-ctl-useful/);
+  const intelligence = JSON.parse(readFileSync(
+    new URL("../site/data/entity_intelligence_lookup.json", import.meta.url),
+    "utf8",
+  ));
+  const agencyView = buildAgencyConstellationView("parks-and-recreation", { intelligence });
+  const claimId = agencyView.claims[0]?.claim_id;
+  assert.ok(claimId, "fixture exposes a real connection claim");
+  const unscopedDocument = renderAgencyConstellationDocument(agencyView);
+  const unscopedDeferred = renderAgencyConstellationDeferredFragment(agencyView);
+  assert.doesNotMatch(unscopedDocument, /href="#edge-provenance"/);
+  assert.match(unscopedDeferred, /id="edge-provenance"[^>]*hidden/);
+  assert.match(unscopedDeferred, /data-civic-time-ledger-slot/);
+  const claimDeferred = renderAgencyConstellationDeferredFragment(agencyView, { activeClaimId: claimId });
+  assert.match(claimDeferred, new RegExp(`data-edge-claim="${claimId}"`));
+  assert.doesNotMatch(claimDeferred, /id="edge-provenance"[^>]*hidden/);
   assert.doesNotMatch(routing, /per-row toolbar|second workspace/i);
 });
 
@@ -269,15 +286,32 @@ test("browser case preserves research entrance scope by value through the shared
   assert.match(functional, /test_clock\.mjs/);
   assert.match(functional, /clock_today/);
   assert.match(functional, /ap_agency=/);
-  assert.match(functional, /#edge-provenance/);
   assert.match(functional, /as_of/);
+
+  const withoutClaim = projectResearchTools({
+    surface: "notice",
+    evidencePath: "/agencies/parks-and-recreation/",
+    asOfSupported: true,
+    asOfPath: "/agencies/parks-and-recreation/",
+    comparativeAgency: "Department of Parks and Recreation",
+  });
+  assert.equal(withoutClaim.eligible.some((tool) => tool.id === "evidence"), false);
+  const withClaim = projectResearchTools({
+    surface: "notice",
+    evidencePath: "/agencies/parks-and-recreation/",
+    evidenceClaimId: "contracts:contract:CT1-846-1",
+  });
+  assert.equal(
+    withClaim.eligible.find((tool) => tool.id === "evidence")?.href,
+    "/agencies/parks-and-recreation/?claim=contracts%3Acontract%3ACT1-846-1#claim-contracts%3Acontract%3ACT1-846-1",
+  );
 });
 
 test("comparative evidence and as-of entrances preserve scope by exact value", () => {
   // Named boundary assertion: population and measure stay on the comparative
   // address, relation identity stays on the evidence address, and only a
   // supported day may appear on the as-of address. Absence yields null rather
-  // than an empty shell.
+  // than an empty shell or bare hidden #edge-provenance fragment.
   assert.equal(
     comparativeAnalysisHref({
       agency: "Department of Parks and Recreation",
@@ -295,7 +329,7 @@ test("comparative evidence and as-of entrances preserve scope by exact value", (
   );
   assert.equal(
     evidenceContextHref({ path: "/agencies/parks-and-recreation/" }),
-    "/agencies/parks-and-recreation/#edge-provenance",
+    null,
   );
   assert.equal(
     asOfContextHref({ path: "/agencies/parks-and-recreation/", asOfDay: "2026-01-15" }),
@@ -311,6 +345,7 @@ test("a consolidated record region carries every utility and research link in on
   const html = renderEligibleRecordTools({
     surface: "notice",
     evidencePath: "/agencies/housing-authority/",
+    evidenceClaimId: "contracts:contract:CT1-996-1",
     comparativeAgency: "Housing Authority",
     handlers: { share: true, collection: true, export: true, print: true },
     consolidated: true,
