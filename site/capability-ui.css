@@ -315,3 +315,7 @@
 .vendor-directory .vendor-provenance {
   margin-block-start: 1rem;
 }
+
+.cap-main > .node-back {
+  padding-inline: 0;
+}
