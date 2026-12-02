@@ -138,11 +138,12 @@ export function buildVendorDocumentView(slug, browse) {
   if (!browse || browse.availability === "unavailable" || !Array.isArray(browse.results)) {
     return { ...base, state: "unavailable", name: stem, rows: [] };
   }
+  const matchKey = vendorStemMatchKey(stem);
   const seen = new Set();
   const rows = [];
   for (const result of browse.results) {
     const row = contractRow(result);
-    if (!row || seen.has(row.id) || vendorStem(row.vendor_name) !== stem) continue;
+    if (!row || seen.has(row.id) || vendorStemMatchKey(row.vendor_name) !== matchKey) continue;
     seen.add(row.id);
     rows.push(row);
   }
@@ -163,6 +164,40 @@ export function buildVendorDocumentView(slug, browse) {
     const present = rows.map((row) => row[key]).filter((value) => value != null);
     return present.length ? present.reduce((total, value) => total + value, 0) : null;
   };
+  const fallback = !rows.length ? registeredFallbackGroup(browse.registered_fallback, matchKey) : null;
+  if (fallback) {
+    const sampleRows = fallback.contract_sample.map((sample) => ({
+      id: sample.id,
+      href: sample.href || `/browse/contracts/?mode=award&ap_contract_id=${encodeURIComponent(sample.id)}`,
+      notice_href: "",
+      title: `Registered contract ${sample.id}`,
+      vendor_name: fallback.label,
+      agency_name: "",
+      agency_href: "",
+      stage: "registered_contract",
+      stage_label: STAGE_LABEL.registered_contract,
+      amount: null,
+      registered_amount: null,
+      award_amount: null,
+      date: null,
+    }));
+    return {
+      ...base,
+      as_of: fallback.as_of || base.as_of,
+      state: "available",
+      name: fallback.label,
+      names: [fallback.label],
+      rows: sampleRows,
+      truncated: fallback.contract_count > sampleRows.length,
+      total_matches: fallback.contract_count,
+      registered_total: fallback.value,
+      registered_count: fallback.contract_count,
+      award_total: null,
+      award_count: 0,
+      agencies: [],
+      browse_href: fallback.browse_href,
+    };
+  }
   // A page past the read limit lists the newest rows and counts only what it
   // lists; the total is the capability's own match count for the filter.
   const truncated = Boolean(browse.pagination?.truncated);
@@ -268,9 +303,9 @@ export function renderVendorKpis(view) {
 
 export function renderVendorContracts(view) {
   const shown = view.rows.slice(0, VENDOR_DOCUMENT_INLINE_LIMIT);
-  const more = view.rows.length > shown.length || view.truncated
+  const more = view.browse_href || view.rows.length > shown.length || view.truncated
     ? (() => {
-      const href = vendorFootprintScopeHref(entityRouteRef("vendor", view.stem), "awards");
+      const href = view.browse_href || vendorFootprintScopeHref(entityRouteRef("vendor", view.stem), "awards");
       return href
         ? `<p class="vendor-more"><a href="${esc(href)}">Browse all ${esc(view.total_matches.toLocaleString("en-US"))} matching contracts</a></p>`
         : "";
@@ -309,16 +344,75 @@ export function renderVendorStateBody(view) {
 }
 
 /**
- * The browse filter is a plain lower-cased substring on the published vendor
- * name, while a vendor route is a stem that has dropped suffixes and
- * punctuation. A stem whose words are all two or more letters is a substring of
- * every name it stems from; a one-letter word is what a dropped apostrophe or
- * ampersand leaves behind, so the longest word narrows the read instead. The
- * document keeps only rows whose own stem equals the route.
+ * Stem match key that folds possessive apostrophe splits (`CHILDREN S` ↔
+ * `CHILDRENS`) so CROL (`The Children's Aid Society`) and PASSPort
+ * (`THE CHILDRENS AID SOCIETY`) match the same vendor document while keeping
+ * `vendorStem()` URLs byte-stable.
+ */
+export function vendorStemMatchKey(value) {
+  return vendorStem(value).replace(/\b([A-Z]{2,})\s+S\b/g, "$1S");
+}
+
+/**
+ * Pass the full vendor stem to `contracts.browse@1` (which folds punctuation
+ * and possessive apostrophes identically) so multi-word names with dropped
+ * apostrophes, initials, or ampersands are never truncated to a single common
+ * word like `CHILDREN` or `CONSTRUCTION`.
  */
 export function vendorContractsFilter(stem) {
-  if (/^[A-Z0-9]{2,}(?: [A-Z0-9]{2,})*$/.test(stem)) return stem;
-  return stem.split(/\s+/).sort((left, right) => right.length - left.length)[0] || stem;
+  return clean(stem, 200);
+}
+
+function registeredFallbackGroup(raw, matchKey) {
+  if (!raw || typeof raw !== "object") return null;
+  const label = clean(raw.label, 200);
+  if (!label || vendorStemMatchKey(label) !== matchKey) return null;
+  const value = typeof raw.value === "number" && Number.isFinite(raw.value) ? raw.value : null;
+  const contractCount = Number.isInteger(raw.contract_count) && raw.contract_count > 0 ? raw.contract_count : 0;
+  if (value == null || !contractCount) return null;
+  const sample = (Array.isArray(raw.contract_sample) ? raw.contract_sample : [])
+    .map((item) => {
+      const id = clean(item?.id, 120);
+      const href = clean(item?.href, 600);
+      return id ? { id, href: href.startsWith("/") ? href : "" } : null;
+    })
+    .filter(Boolean);
+  const drill = clean(raw.drill_through?.href, 600);
+  return {
+    label,
+    value,
+    contract_count: contractCount,
+    contract_sample: sample,
+    browse_href: drill.startsWith("/") ? drill : "",
+    as_of: vendorDate(raw.as_of),
+  };
+}
+
+async function readVendorRegisteredFallback(origin, stem) {
+  const url = new URL(`${origin}/analysis`);
+  url.searchParams.set("group_by", "vendor");
+  url.searchParams.set("measure", "current");
+  url.searchParams.set("limit", "100");
+  url.searchParams.set("sample_limit", "10");
+  try {
+    const response = await fetch(url, {
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(6000),
+      cf: { cacheTtl: 300, cacheEverything: true },
+    });
+    if (!response.ok) return null;
+    const body = await response.json();
+    if (body?.capability_reference !== "contracts.analysis@1" || !Array.isArray(body.groups)) return null;
+    const matchKey = vendorStemMatchKey(stem);
+    const match = body.groups.find((group) => vendorStemMatchKey(clean(group?.label, 200)) === matchKey);
+    if (!match) return null;
+    return {
+      ...match,
+      as_of: body.freshness?.as_of || body.freshness?.generated_at || "",
+    };
+  } catch {
+    return null;
+  }
 }
 
 export async function readVendorContracts(env, stem) {
@@ -334,7 +428,15 @@ export async function readVendorContracts(env, stem) {
     });
     if (!response.ok) return null;
     const body = await response.json();
-    return body?.capability_reference === "contracts.browse@1" ? body : null;
+    if (body?.capability_reference !== "contracts.browse@1") return null;
+    const matchKey = vendorStemMatchKey(stem);
+    const hasDetailMatch = Array.isArray(body.results)
+      && body.results.some((result) => vendorStemMatchKey(clean(result?.fields?.vendor_name, 200)) === matchKey);
+    if (!hasDetailMatch) {
+      const registeredFallback = await readVendorRegisteredFallback(origin, stem);
+      if (registeredFallback) return { ...body, registered_fallback: registeredFallback };
+    }
+    return body;
   } catch {
     return null;
   }

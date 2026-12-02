@@ -118,11 +118,43 @@ test("money and dates format without half cents or raw timestamps", () => {
   assert.equal(vendorDate("not a date"), "");
 });
 
-test("the Contracts read narrows by the stem, or its longest word when punctuation was stemmed", () => {
+test("the Contracts read narrows by the full vendor stem instead of collapsing to one word", () => {
   assert.equal(vendorContractsFilter("ABM INDUSTRY GROUPS"), "ABM INDUSTRY GROUPS");
-  assert.equal(vendorContractsFilter("AT T"), "AT");
-  assert.equal(vendorContractsFilter("ABM-INDUSTRY GROUPS"), "ABM-INDUSTRY");
-  assert.equal(vendorContractsFilter("JOHNSON S AUTO REPAIR"), "JOHNSON");
+  assert.equal(vendorContractsFilter("THE CHILDREN S AID SOCIETY"), "THE CHILDREN S AID SOCIETY");
+  assert.equal(vendorContractsFilter("WILLIAM A GROSS CONSTRUCTION ASSOCIATES"), "WILLIAM A GROSS CONSTRUCTION ASSOCIATES");
+  assert.equal(vendorContractsFilter("HENNINGSON DURHAM RICHARDSON"), "HENNINGSON DURHAM RICHARDSON");
+  assert.equal(vendorContractsFilter("JOHNSON S AUTO REPAIR"), "JOHNSON S AUTO REPAIR");
+});
+
+test("apostrophe-stemmed vendor routes match both apostrophe and apostrophe-free published spellings", () => {
+  const casBrowse = {
+    ...browse,
+    total_matches: 2,
+    results: [
+      {
+        ...browse.results[0],
+        procurement_id: "procurement:contract:CT106820250000001",
+        fields: { ...browse.results[0].fields, vendor_name: "THE CHILDRENS AID SOCIETY" },
+      },
+      {
+        ...browse.results[0],
+        procurement_id: "procurement:contract:CT106820250000002",
+        fields: { ...browse.results[0].fields, vendor_name: "The Children's Aid Society" },
+      },
+      {
+        ...browse.results[0],
+        procurement_id: "procurement:contract:CT106820250000003",
+        fields: { ...browse.results[0].fields, vendor_name: "The Legal Aid Society" },
+      },
+    ],
+  };
+  const view = buildVendorDocumentView("THE CHILDREN S AID SOCIETY", casBrowse);
+  assert.equal(view.state, "available");
+  assert.equal(view.rows.length, 2);
+  assert.deepEqual(view.rows.map((r) => r.id).sort(), [
+    "procurement:contract:CT106820250000001",
+    "procurement:contract:CT106820250000002",
+  ]);
 });
 
 function edgeEnv() {
@@ -171,5 +203,68 @@ test("?tab= keeps the interactive profile and makes no Contracts read", async ()
     const response = await edgeWorker.fetch(new Request("https://cityscroll.org/vendors/ABM%20INDUSTRY%20GROUPS/?tab=forecast"), edgeEnv());
     assert.equal(response.status, 200);
     assert.equal(requested.length, 0);
+  });
+});
+
+test("Checkbook-only top registered vendors fall back to contracts.analysis when detail browse is empty", async () => {
+  const emptyBrowse = {
+    capability_reference: "contracts.browse@1",
+    availability: "empty",
+    results: [],
+    total_matches: 0,
+    pagination: { limit: 100, returned: 0, truncated: false, next_cursor: null },
+    freshness: { as_of: "2026-12-02T00:00:00Z" },
+  };
+  const analysisPayload = {
+    capability_reference: "contracts.analysis@1",
+    availability: "complete",
+    group_by: "vendor",
+    freshness: { as_of: "2026-12-01T00:00:00Z" },
+    groups: [
+      {
+        label: "Transformative Reform Group LLC",
+        value: 2977891839,
+        contract_count: 2,
+        contract_sample: [
+          { id: "CT185020258803144", procurement_id: null, href: null },
+          { id: "CT185020248809339", procurement_id: null, href: null },
+        ],
+        drill_through: { href: "/browse/contracts/?mode=award&ap_vendor=Transformative+Reform+Group+LLC" },
+      },
+      {
+        label: "Tutor Perini O&G A Joint Venture",
+        value: 3770251168,
+        contract_count: 2,
+        contract_sample: [
+          { id: "CT185020258806440", procurement_id: null, href: null },
+        ],
+        drill_through: { href: "/browse/contracts/?mode=award&ap_vendor=Tutor+Perini+O%26G+A+Joint+Venture" },
+      },
+    ],
+  };
+  await withContractsRead(async (input) => {
+    const u = String(input instanceof Request ? input.url : input);
+    if (u.includes("/contracts/analysis")) return Response.json(analysisPayload);
+    return Response.json(emptyBrowse);
+  }, async (requested) => {
+    const response = await edgeWorker.fetch(new Request("https://cityscroll.org/vendors/TRANSFORMATIVE%20REFORM%20GROUP/"), edgeEnv());
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    assert.match(html, /<h1>Transformative Reform Group LLC<\/h1>/);
+    assert.match(html, /\$2,977,891,839/);
+    assert.match(html, /CT185020258803144/);
+    assert.match(html, /CT185020248809339/);
+    assert.match(html, /ap_vendor=Transformative/);
+    assert.doesNotMatch(html, /No contracts match this vendor name/);
+    assertNoLeaks(html);
+    assert.equal(requested.length, 2);
+
+    const perini = await edgeWorker.fetch(new Request("https://cityscroll.org/vendors/TUTOR%20PERINI%20O%20G%20A%20JOINT%20VENTURE/"), edgeEnv());
+    assert.equal(perini.status, 200);
+    const periniHtml = await perini.text();
+    assert.match(periniHtml, /<h1>Tutor Perini O&amp;G A Joint Venture<\/h1>/);
+    assert.match(periniHtml, /\$3,770,251,168/);
+    assert.match(periniHtml, /CT185020258806440/);
+    assert.doesNotMatch(periniHtml, /No contracts match this vendor name/);
   });
 });
