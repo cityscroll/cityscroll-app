@@ -28,7 +28,7 @@ import { fileURLToPath } from "node:url";
 import edgeWorker from "../site/pages_edge.mjs";
 import { handleContractsAnalysis } from "../worker/src/contracts.mjs";
 import { handleDataPlaneRequest } from "../worker/src/lib/data_plane_origin.mjs";
-import { createLocalObjectStore } from "./publish_data_release.mjs";
+import { createCloudflareR2ApiStore, createLocalObjectStore } from "./publish_data_release.mjs";
 import { localStoreBucket } from "./hydrate_procurement_release.mjs";
 import {
   promoteReleaseGroup,
@@ -43,6 +43,27 @@ const GROUP_HEADER = "x-procurement-data-group";
 const MANIFEST_DOC = "site/data/shared_procurement_read_model.json";
 const LINKS_DOC = "site/data/money_award_links.json";
 const SHARD_DIR = "site/data/shared_procurement_read_model";
+
+/**
+ * The Worker's bucket interface (`get`, `list`) over a store's byte reads, so the
+ * group route can be exercised against a remote bucket without a Worker. `list`
+ * only serves the promotion-receipt lookup for a group that is neither active
+ * nor the head's predecessor, which the rehearsal never asks for.
+ */
+function storeBucket(store) {
+  return {
+    async get(key) {
+      const bytes = await store.getBytes(key);
+      if (!bytes) return null;
+      return {
+        body: bytes,
+        async arrayBuffer() { return bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength); },
+        async json() { return JSON.parse(bytes.toString("utf8")); },
+      };
+    },
+    async list() { return { objects: [] }; },
+  };
+}
 
 const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
@@ -84,12 +105,12 @@ function projectionFetch(sourceRoot, seen) {
   };
 }
 
-async function readBack({ label, storeDir, channel, expectedGroupId, anchorId, anchorHeading, fetchStub, assetsServed, fetchSeen }) {
+async function readBack({ label, bucket, channel, expectedGroupId, anchorId, anchorHeading, fetchStub, assetsServed, fetchSeen }) {
   const env = {
     DATA_PLANE_ENABLED: "true",
     DATA_PLANE_GROUP_READS: "true",
     DATA_PLANE_CHANNEL: channel,
-    DATA_PLANE: localStoreBucket(storeDir),
+    DATA_PLANE: bucket,
   };
   const route = (requestPath) => handleDataPlaneRequest(new Request(`${ORIGIN}${requestPath}`), env);
 
@@ -165,6 +186,8 @@ export async function rehearseProcurementRelease({
   anchorHeading = null,
   producerCommit = gitHead(sourceRoot),
   now = () => new Date(),
+  store: remoteStore = null,
+  verifyBytes = true,
 } = {}) {
   if (!scratchDir) throw new Error("scratchDir is required");
   if (channel === "production") throw new Error("the rehearsal never runs on the production channel");
@@ -179,16 +202,22 @@ export async function rehearseProcurementRelease({
   const anchor = anchorId || Object.keys(index)[0];
   assertCondition(anchor && index[anchor], `anchor ${anchor} is not in the manifest's shard index`);
 
-  const storeDir = path.join(scratch, "store");
   const lockDir = path.join(scratch, "locks");
-  const store = createLocalObjectStore(storeDir);
+  const store = remoteStore || createLocalObjectStore(path.join(scratch, "store"));
+  const bucket = remoteStore ? storeBucket(remoteStore) : localStoreBucket(path.join(scratch, "store"));
+  // A remote rehearsal must prove it never moved the production pointer.
+  const productionPointerSha = async () => {
+    const bytes = remoteStore ? await store.getBytes("channels/production.json") : null;
+    return bytes ? sha256(bytes) : null;
+  };
+  const productionBefore = await productionPointerSha();
   const fetchSeen = [];
   const assetsServed = [];
   const fetchStub = projectionFetch(source, fetchSeen);
   const writer = "procurement-rehearsal";
-  const common = { storeDir, channel, anchorId: anchor, anchorHeading, fetchStub, assetsServed, fetchSeen };
+  const common = { bucket, channel, anchorId: anchor, anchorHeading, fetchStub, assetsServed, fetchSeen };
   const promote = (groupId) => promoteReleaseGroup({
-    store, groupName: "procurement", groupId, channel, lockDir, now, appCommit: producerCommit, writer, verifyBytes: true,
+    store, groupName: "procurement", groupId, channel, lockDir, now, appCommit: producerCommit, writer, verifyBytes,
   });
   const steps = [];
 
@@ -216,6 +245,8 @@ export async function rehearseProcurementRelease({
   steps.push({ step: "roll_forward_to_b", receipt: rolledForward });
   steps.push({ step: "readback_after_roll_forward", ...await readBack({ label: "roll-forward", expectedGroupId: stagedB.group_id, ...common }) });
 
+  const productionAfter = await productionPointerSha();
+  assertCondition(productionBefore === productionAfter, "the production channel pointer changed during the rehearsal");
   assertCondition(assetsServed.length === 0, "a committed copy was consulted while a group answered");
   const publisherCalls = fetchSeen.filter((entry) => !/\/data\/analytics_registered_contracts/.test(entry));
   assertCondition(publisherCalls.length === 0, `unexpected network reads: ${publisherCalls.join(", ")}`);
@@ -225,6 +256,9 @@ export async function rehearseProcurementRelease({
     ok: true,
     channel,
     store_kind: store.kind,
+    store_identity: store.kind === "r2-api" ? `r2:<account>:${store.bucketName}` : null,
+    production_pointer_sha256: productionBefore,
+    production_pointer_unchanged: remoteStore ? true : null,
     app_commit: producerCommit,
     anchor_procurement_id: anchor,
     group_a: stagedA.group_id,
@@ -246,13 +280,25 @@ function parseCli(argv) {
     else if (arg === "--anchor-id") opts.anchorId = argv[++i];
     else if (arg === "--anchor-heading") opts.anchorHeading = argv[++i];
     else if (arg === "--receipt-out") opts.receiptOut = argv[++i];
+    else if (arg === "--r2-api-bucket") opts.r2ApiBucket = argv[++i];
+    else if (arg === "--token-file") opts.tokenFile = argv[++i];
+    else if (arg === "--account-id") opts.accountId = argv[++i];
+    else if (arg === "--skip-verify-bytes") opts.verifyBytes = false;
     else throw new Error(`unknown argument ${arg}`);
   }
   return opts;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const { receiptOut, ...opts } = parseCli(process.argv.slice(2));
+  const { receiptOut, r2ApiBucket, tokenFile, accountId, ...opts } = parseCli(process.argv.slice(2));
+  if (r2ApiBucket) {
+    // Credentials stay in process: the token is read from its file and the
+    // account id from the argument or CLOUDFLARE_ACCOUNT_ID; neither is printed.
+    const apiToken = tokenFile ? readFileSync(tokenFile, "utf8").trim() : (process.env.CLOUDFLARE_API_TOKEN || "").trim();
+    opts.store = createCloudflareR2ApiStore({
+      accountId: accountId || process.env.CLOUDFLARE_ACCOUNT_ID, bucketName: r2ApiBucket, apiToken,
+    });
+  }
   rehearseProcurementRelease(opts).then((receipt) => {
     const text = `${JSON.stringify(receipt, null, 2)}\n`;
     if (receiptOut) writeFileSync(receiptOut, text);
