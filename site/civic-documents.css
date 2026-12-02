@@ -4433,7 +4433,8 @@ select {
   box-sizing: border-box;
   width: 100%;
   max-width: none;
-  padding-block: 0;
+  margin-inline: 0;
+  padding: 0;
   border-block-start: 0;
   font: 500 .875rem/1.4 var(--font-interface);
 }
