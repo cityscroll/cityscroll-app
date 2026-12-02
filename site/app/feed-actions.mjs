@@ -50,7 +50,7 @@ const SECTIONS={
   meetings:{section:"Public Hearings and Meetings", upcoming:true}
 };
 const feedRows={}, feedLoaded={}, feedVisible={};
-const meetingsWindow=createListWindow(25,16);
+const meetingsWindow=createListWindow(24,12);
 const FEED_SELECT="request_id,start_date,event_date,agency_name,type_of_notice_description,section_name,short_title,building_name,street_address_1,street_address_2,city,state,zip_code,additional_description_1,additional_description_2,additional_description_3,other_info_1,other_info_2,other_info_3,printout_1,printout_2,printout_3";
 function goodAddr(a){ return a && !/not listed|^n\/?a$|^none$|^various|^see /i.test(a.trim()); }
 let propertyLocationToolsPromise=null;

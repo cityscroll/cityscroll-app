@@ -21,7 +21,7 @@ import { renderTraversalPath, traversalFromHref } from "./traversal_path.mjs";
 
 import { meetingCanonicalHref } from "./meeting_object_contract.mjs";
 import { meetingsCardInteractionProjection } from "./meetings_card_interaction.mjs";
-import { meetingProcessStage } from "./meetings_explorer.mjs";
+import { meetingProcessStage, orderMeetingsByUpcomingFirst } from "./meetings_explorer.mjs";
 import {
   communityBoardMeetingEdgeAccepted,
   communityBoardMeetingEdgeFromRow,
@@ -1110,11 +1110,14 @@ export function buildBrowseView(facet, payload = {}, params = new URLSearchParam
   const contractsProjection = facet === "contracts" && !Array.isArray(options.rows) && options.clock != null
     ? openContractSnapshotProjection(payload, { clock: options.clock })
     : null;
-  const baseRows = contractsProjection
+  const sourceRows = contractsProjection
     ? contractsProjection.rows
     : Array.isArray(options.rows)
       ? options.rows
       : Array.isArray(payload[config.rowsKey]) ? payload[config.rowsKey] : [];
+  // The Meetings read model is newest-first, which would open the list on the
+  // furthest-dated recurring occurrence; the document opens on what is next.
+  const baseRows = facet === "meetings" ? orderMeetingsByUpcomingFirst(sourceRows, isoDay(asOf)) : sourceRows;
   const futureAction = facet === "zoning" ? String(search.get("future") || "") : "";
   const hearingMode = futureAction === "hearing";
   const hearingRows = hearingMode

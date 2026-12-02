@@ -11,6 +11,10 @@ hydrated document). Every load must be free of:
   jammed label+count tokens and jammed identifier+action tokens in visible text,
 * duplicate identical "More tools" controls in one panel,
 * an empty traversal bar,
+* a labelled filter row with no options (a visible label whose group holds no
+  control, link or option),
+* a large blank region in the main content (a tall band in which one side of
+  the content column holds nothing painted),
 * the retired diamond glyph (``forbid_diamond``).
 
 The gate reads the page as served: it never shadows a built document and never
@@ -43,6 +47,61 @@ LEAK_PATTERNS = (
 )
 
 DIAMOND = "◆"
+
+# Blank-region rule. The content column is the horizontal extent of everything
+# painted inside <main>. The page is read in horizontal slices; a slice is
+# "open" when its widest unpainted stretch reaches both the pixel floor and the
+# share of the column. A run of open slices at least BLANK_MIN_RUN_PX tall is a
+# large blank region: half a viewport of emptiness beside the content. The share
+# is set so that a two-lane layout whose shorter lane ends early (each lane about
+# half the column) is not a blank region, while a list confined to a narrow column
+# beside empty space is.
+BLANK_SLICE_PX = 40
+BLANK_MIN_GAP_RATIO = 0.6
+PAINT_RECT_CAP = 60000
+BLANK_MIN_GAP_PX = 320
+BLANK_MIN_RUN_PX = 480
+
+
+def largest_blank_run(rects, *, slice_px: int = BLANK_SLICE_PX) -> dict:
+    """The tallest run of slices that leave a wide stretch of the column unpainted.
+
+    ``rects`` are painted boxes as ``(left, top, right, bottom)`` in page
+    coordinates. Returns ``{"height", "top", "gap", "span"}``; ``height`` is 0
+    when no slice is open.
+    """
+    boxes = [tuple(float(v) for v in r) for r in rects if r[2] > r[0] and r[3] > r[1]]
+    if not boxes:
+        return {"height": 0, "top": 0, "gap": 0, "span": 0}
+    span_left = min(b[0] for b in boxes)
+    span_right = max(b[2] for b in boxes)
+    top = min(b[1] for b in boxes)
+    bottom = max(b[3] for b in boxes)
+    span = span_right - span_left
+    floor = max(BLANK_MIN_GAP_PX, BLANK_MIN_GAP_RATIO * span)
+    best = {"height": 0, "top": 0, "gap": 0, "span": round(span)}
+    run_top = None
+    run_gap = 0.0
+    y = top
+    while y < bottom:
+        slice_boxes = sorted((b[0], b[2]) for b in boxes if b[1] < y + slice_px and b[3] > y)
+        cursor = span_left
+        gap = 0.0
+        for left, right in slice_boxes:
+            gap = max(gap, left - cursor)
+            cursor = max(cursor, right)
+        gap = max(gap, span_right - cursor)
+        if gap >= floor:
+            if run_top is None:
+                run_top, run_gap = y, 0.0
+            run_gap = max(run_gap, gap)
+            height = min(y + slice_px, bottom) - run_top
+            if height > best["height"]:
+                best = {"height": round(height), "top": round(run_top), "gap": round(run_gap), "span": round(span)}
+        else:
+            run_top = None
+        y += slice_px
+    return best
 
 _METRICS_SCRIPT = """(selector) => {
   const vis = (el) => {
@@ -83,6 +142,60 @@ _METRICS_SCRIPT = """(selector) => {
     const mt = [...panel.querySelectorAll("button, summary")].filter((e) => vis(e) && /^more tools$/i.test((e.innerText || "").trim()));
     if (mt.length > 1) dupTools.push({panel: panel.className || panel.tagName, count: mt.length});
   }
+  // Painted boxes inside <main>, in page coordinates, for the blank-region rule:
+  // text lines, replaced and form elements, and bordered or filled boxes that do
+  // not span the viewport (a full-width band would hide the very gap being looked for).
+  const paint = [];
+  const sx = window.scrollX, sy = window.scrollY;
+  let paintTruncated = false;
+  const push = (r) => {
+    // Boxes are clipped to the viewport width: content scrolled or clipped out of view is not painted.
+    const left = Math.max(0, r.left + sx), right = Math.min(window.innerWidth, r.right + sx);
+    if (right - left < 1 || r.height < 1) return;
+    if (paint.length >= 60000) { paintTruncated = true; return; }
+    paint.push([Math.round(left), Math.round(r.top + sy), Math.round(right), Math.round(r.bottom + sy)]);
+  };
+  const fixed = (el) => { for (let n = el; n && n !== document.body; n = n.parentElement) { if (getComputedStyle(n).position === "fixed") return true; } return false; };
+  const textWalker = document.createTreeWalker(mainRoot, NodeFilter.SHOW_TEXT);
+  for (let node = textWalker.nextNode(); node; node = textWalker.nextNode()) {
+    if (!/\\S/.test(node.nodeValue)) continue;
+    const parent = node.parentElement;
+    if (!parent || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(parent.tagName) || !vis(parent) || fixed(parent)) continue;
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    for (const r of range.getClientRects()) push(r);
+  }
+  for (const el of mainRoot.querySelectorAll("*")) {
+    if (!vis(el) || fixed(el)) continue;
+    const r = el.getBoundingClientRect();
+    if (/^(IMG|SVG|CANVAS|VIDEO|IFRAME|INPUT|SELECT|TEXTAREA|BUTTON|HR)$/i.test(el.tagName)) { push(r); continue; }
+    if (r.width >= window.innerWidth * 0.8) continue;
+    const st = getComputedStyle(el);
+    const bordered = ["Top", "Right", "Bottom", "Left"].some((side) => parseFloat(st["border" + side + "Width"]) > 0 && st["border" + side + "Style"] !== "none");
+    const filled = st.backgroundColor && !/^rgba\\(\\s*0,\\s*0,\\s*0,\\s*0\\s*\\)$|^transparent$/.test(st.backgroundColor);
+    if (bordered || filled) push(r);
+  }
+  // Filter rows: a visible label naming a group that holds nothing to choose.
+  const optionSel = "button, a[href], input, select, textarea, [role='button'], [role='tab'], [role='radio'], [role='option'], [role='checkbox'], summary";
+  const emptyFilterRows = [];
+  const seenRows = new Set();
+  const noteRow = (label, group) => {
+    if (!label || !vis(label) || seenRows.has(group)) return;
+    seenRows.add(group);
+    const options = [...group.querySelectorAll(optionSel)].filter(vis).length;
+    if (options === 0) {
+      emptyFilterRows.push({label: (label.innerText || "").trim().slice(0, 50), group: group.id || group.className || group.tagName});
+    }
+  };
+  for (const group of document.querySelectorAll("[aria-labelledby]")) {
+    if (!group.matches("[role='group'], [role='radiogroup'], [role='toolbar'], fieldset, nav, ul")) continue;
+    const label = document.getElementById(group.getAttribute("aria-labelledby").split(/\\s+/)[0]);
+    if (label && label !== group && !group.contains(label)) noteRow(label, group);
+  }
+  for (const label of document.querySelectorAll(".lens-primary-label, .meetings-rail-label, .field-label, .filter-label")) {
+    const next = label.nextElementSibling;
+    if (next && next.matches(".chiprow, [role='group'], [role='radiogroup'], nav")) noteRow(label, next);
+  }
   const target = selector ? document.querySelector(selector) : null;
   const text = mainRoot.innerText || "";
   const detailsText = [...mainRoot.querySelectorAll("details")].map((d) => d.textContent || "").join(" ");
@@ -108,6 +221,9 @@ _METRICS_SCRIPT = """(selector) => {
       return count;
     })(),
     emptyTrav,
+    emptyFilterRows: emptyFilterRows.slice(0, 6),
+    paint,
+    paintTruncated,
     targetY: target && vis(target) ? Math.round(target.getBoundingClientRect().top) : null,
     text,
     detailsText,
@@ -139,6 +255,15 @@ def static_failures(route: str, label: str, metrics: dict, *, forbid_diamond: bo
         failures.append(f"[{route} {label}] duplicate 'More tools': {metrics['dupTools']}")
     if metrics["emptyTrav"] > 0:
         failures.append(f"[{route} {label}] empty traversal bar rendered ({metrics['emptyTrav']})")
+    if metrics.get("emptyFilterRows"):
+        failures.append(f"[{route} {label}] filter row label with zero options: {metrics['emptyFilterRows']}")
+    # A truncated paint list is partial evidence; it is never judged.
+    blank = largest_blank_run([] if metrics.get("paintTruncated") else metrics.get("paint") or [])
+    if blank["height"] >= BLANK_MIN_RUN_PX:
+        failures.append(
+            f"[{route} {label}] large blank region: {blank['gap']}px of a {blank['span']}px column "
+            f"unpainted for {blank['height']}px from y={blank['top']}"
+        )
     if forbid_diamond and metrics["diamonds"] > 0:
         failures.append(f"[{route} {label}] {metrics['diamonds']} surviving diamond glyphs")
     for name, matched in leaks_in(metrics["text"], metrics["detailsText"]):
