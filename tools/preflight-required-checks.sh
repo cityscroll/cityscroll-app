@@ -383,6 +383,7 @@ family_static_standards() {
   run_and_fail python3 test/functional/ci_waits_test.py
   run_and_fail python3 test/functional/route_response_text_test.py
   run_and_fail python3 test/functional/land_map_visual_parity_receipt_test.py
+  run_and_fail python3 test/functional/visual_hygiene_gate_test.py
   run_and_fail python3 test/functional/detail_panel_fixture_test.py
   run_and_fail python3 test/functional/capture_committee_shared_members_walk_test.py
   run_and_fail python3 test/functional/capture_board_land_positions_overflow_test.py

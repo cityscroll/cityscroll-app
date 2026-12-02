@@ -476,7 +476,7 @@ def _primary_fact_label(page, kind: str) -> str:
           if (!dd) return '';
           const link = dd.querySelector('a');
           const raw = (link?.textContent || dd.childNodes[0]?.textContent || dd.textContent || '');
-          return raw.replace(/◆/g, '').replace(/published by agency|named vendor/ig, '').trim();
+          return raw.replace(/[◆→]/g, '').replace(/published by agency|named vendor/ig, '').trim();
         }""",
         {"kind": kind},
     )

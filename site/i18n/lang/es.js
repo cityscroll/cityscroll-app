@@ -1189,6 +1189,7 @@
     show_exact_search: "Mostrar búsqueda exacta",
     past_tag: "Pasado",
     meetings_no_upcoming_matches: "No hay coincidencias próximas",
+    list_show_more: "Mostrar {n} más ({remaining} restantes)",
     meetings_past_matches_heading: "Coincidencias anteriores",
     no_hearings_after_widening: "Amplíe la búsqueda. Esta búsqueda no tiene reuniones próximas ni recientes ya celebradas que coincidan.",
     footer_notices: "más de un millón de avisos",

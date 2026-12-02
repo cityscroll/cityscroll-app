@@ -19,7 +19,6 @@
 .local-constellation-list-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.25rem .75rem;padding:.55rem .65rem;border-block:1px solid var(--color-border,#d9dde3);min-width:0}
 .local-constellation-node-main{min-width:0;display:flex;gap:.45rem;align-items:baseline}
 .local-constellation-node-link,.local-constellation-node-held{min-width:0;overflow-wrap:anywhere}
-.local-constellation-node-dot{color:var(--color-action,#1769aa);font-size:.7rem}
 .local-constellation-relation{grid-column:1/-1;color:var(--color-text-soft,#59636f);font-size:.9rem}
 .local-constellation-held-label{color:var(--color-text-soft,#59636f);font-size:.8rem}
 .local-constellation-empty{margin:var(--space-4,20px) 0 0;color:var(--color-text-soft,#59636f)}

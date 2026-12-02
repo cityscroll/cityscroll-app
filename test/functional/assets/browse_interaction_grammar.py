@@ -360,21 +360,18 @@ def _assert_contracts_card_grammar(page, card, lens: Lens, index: int) -> str:
 
 
 def assert_navigate_signifier(link, label: str) -> None:
-    """A canonical internal link shows its navigate signifier, in whichever grammar it renders.
+    """A canonical internal link carries data-affordance-role="navigate" and ends in an arrow.
 
-    A signified link carries data-affordance-role="navigate", drops the diamond and ends in an
-    arrow; a link that has not opted in keeps the leading diamond. A link with neither is a defect.
+    There is no glyph-prefixed grammar: a link with the diamond, or without the role and arrow,
+    is a defect.
     """
-    if link.get_attribute("data-affordance-role") == "navigate":
-        assert "◆" not in link.inner_text(), f"{label}: a signified link still carries the diamond"
-        scent = link.locator(":scope > .ui-navigate-scent")
-        assert scent.count() == 1 and scent.inner_text().strip() == "→", (
-            f"{label}: a signified link lacks its trailing arrow"
-        )
-        return
-    glyph = link.locator(":scope > [aria-hidden='true']").first
-    assert glyph.count() == 1 and glyph.inner_text().strip() == "◆", (
-        f"{label}: canonical link lacks a navigate signifier (neither role nor leading ◆)"
+    assert link.get_attribute("data-affordance-role") == "navigate", (
+        f"{label}: canonical link lacks the navigate role"
+    )
+    assert "◆" not in link.inner_text(), f"{label}: a link still carries the diamond"
+    scent = link.locator(":scope > .ui-navigate-scent")
+    assert scent.count() == 1 and scent.inner_text().strip() == "→", (
+        f"{label}: a link lacks its trailing arrow"
     )
 
 

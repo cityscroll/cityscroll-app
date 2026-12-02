@@ -18,6 +18,7 @@ import {
   staticFact,
 } from "../affordance_grammar.mjs";
 import { createIncrementalList } from "../incremental_list.mjs";
+import { examStatusBadgeHTML } from "../exam_status_badge.mjs";
 import {
   examFeeWaiverCopy,
   examNoePostedLabel,
@@ -323,7 +324,7 @@ function careerFacetControlsHTML(){
   }
   installFilterChipNavigation(document);
 }
-function careerDiffLeadsHTML(exam, feeSalary){
+function careerDiffLeadsHTML(exam, feeSalary, stated={}){
   const view=CrolStaffing.examDifferentiatorView
     ? CrolStaffing.examDifferentiatorView(exam)
     : { exam_format:exam.exam_format, card_leads:exam.card_leads||[], no_experience_required:exam.no_experience_required };
@@ -357,8 +358,9 @@ function careerDiffLeadsHTML(exam, feeSalary){
   for(const lead of leads){
     if(!lead || !lead.key) continue;
     if(lead.key==="exam_format") push("exam_format", careerFormatLabel(lead.value || view.exam_format), view.exam_format);
-    else if(lead.key==="fee" && (lead.value===0 || exam.fee===0)) push("fee", t("career_diff_no_fee"), "none");
-    else if(lead.key==="fee_level" && lead.value==="none") push("fee", t("career_diff_no_fee"), "none");
+    // The fee and the salary are stated once, in the fact row; a lead chip would say them again.
+    else if(lead.key==="fee" && (lead.value===0 || exam.fee===0)){ if(!stated.fee) push("fee", t("career_diff_no_fee"), "none"); }
+    else if(lead.key==="fee_level" && lead.value==="none"){ if(!stated.fee) push("fee", t("career_diff_no_fee"), "none"); }
     else if(lead.key==="salary_min" || lead.key==="salary_max"){
       // handled after loop as one salary chip
     } else if(lead.key==="no_experience_required") push("no_experience_required", t("career_diff_no_experience"), "yes");
@@ -368,7 +370,7 @@ function careerDiffLeadsHTML(exam, feeSalary){
   }
   const min=feeSalary.salary_min ?? exam.salary_min;
   const max=feeSalary.salary_max ?? exam.salary_max;
-  if(min != null){
+  if(min != null && !stated.salary){
     const amount=max != null && Number(max) > Number(min)
       ? t("career_diff_salary_range",{min:careerMoney(min),max:careerMoney(max)})
       : t("career_diff_salary",{amount:careerMoney(min)});
@@ -756,15 +758,15 @@ function careerCardHTML(exam){
     newTabLabel:t("ext_link_new_tab_sr"),
   });
   const gapClass=feeSalary.class || (feeSalary.kind==="not_published"?"not_published":"not_yet_ingested");
-  const diffLeads=careerDiffLeadsHTML(exam, feeSalary);
   const feeText=careerMoney(feeSalary.fee ?? exam.fee, gapClass);
   const salaryText=careerSalaryHTML(feeSalary, exam, gapClass);
+  const diffLeads=careerDiffLeadsHTML(exam, feeSalary, {fee:!!feeText, salary:!!salaryText});
   const statusHref=examFacetHref(careerFacetFilters(),"window",status,{language:window.LANG||"en"});
   const factRows=[
     feeText?`<div class="career-action-fact"><b>${feeText}</b><span>${t("career_application_fee")}</span></div>`:"",
     salaryText?`<div class="career-action-fact"><b>${salaryText}</b><span>${t("career_starting_salary")}</span></div>`:"",
   ].filter(Boolean).join("");
-  const actionFacts=`${factRows?`<div class="career-action-facts">${factRows}</div>`:""}${diffLeads}${examListForecastHTML(exam)}`;
+  const actionFacts=`${factRows?`<div class="career-action-facts" data-fee-salary="${feeSalary.kind}">${factRows}</div>`:""}${diffLeads}${examListForecastHTML(exam)}`;
   const expanded=selected;
   const uiLang=window.LANG || "en";
   const testMethodCopy=examTestMethodCopy(exam, {
@@ -804,7 +806,6 @@ function careerCardHTML(exam){
     }</p>`
     : "";
   const details=hasNoeDetail ? `
-    ${factRows?`<div class="career-metrics" data-fee-salary="${feeSalary.kind}">${factRows.replaceAll("career-action-fact","career-metric")}</div>`:""}
     ${testMethodLine}
     ${qualsDetail}
     ${residencyLine}
@@ -812,23 +813,19 @@ function careerCardHTML(exam){
     ${exam.amendment?`<p class="note warn" lang="en" dir="ltr">${escUiHtml(exam.amendment)}</p>`:""}
     <p class="career-english-note">${t("career_official_english_note")}</p>`
     : "";
-  const bandLabel=openBand ? examWindowBandLabel(openBand, { lang: uiLang, t }) : "";
-  const noePosted=exam.notice_url ? examNoePostedLabel({ lang: uiLang, t }) : "";
   return `<article class="career-card${selected?" selected route-item":""}" data-status="${status}" data-exam-format="${escUiHtml(exam.exam_format||"")}" data-salary-band="${escUiHtml(exam.salary_band||"")}" data-fee-level="${escUiHtml(exam.fee_level||"")}" id="career-exam-${exam.exam_number}"${selected?' tabindex="-1"':""}>
     <div class="career-deadline-lead">
-      ${statusHref
-        ? filterChip({
-          label: careerStatusLabel(status),
-          className: `career-status-chip ${careerStatusClass(status)}`,
-          attributes: { "data-scope-edge": ["people", "window", status].join(":"), "data-filter-href": statusHref },
-          escape: escUiHtml,
-        })
-        : staticFact({ label: careerStatusLabel(status), className: `career-status-fact ${careerStatusClass(status)}`, escape: escUiHtml })}
-      ${openBand?`<span class="tag" data-open-window-band="${openBand}"${uiLang==="en"?' lang="en" dir="ltr"':""}>${escUiHtml(bandLabel)}</span>`:""}
-      ${exam.notice_url?`<span class="tag" data-noe-state="posted"${uiLang==="en"?' lang="en" dir="ltr"':""}>${escUiHtml(noePosted)}</span>`:""}
-      ${exam.eligibility==="promotion"?`<span class="tag soon">${t("career_promotion_badge")}</span>`:""}
+      ${examStatusBadgeHTML({
+        statusLabel: careerStatusLabel(status),
+        countdown,
+        statusClass: careerStatusClass(status),
+        edge: ["people", "window", status].join(":"),
+        filterHref: statusHref,
+        openBand,
+        noticePosted: !!exam.notice_url,
+        escape: escUiHtml,
+      })}
       <p class="career-deadline-primary">${careerWindowText(exam,status)}</p>
-      ${countdown?`<span class="career-deadline-countdown">${countdown}</span>`:""}
     </div>
     <div class="career-card-head">
       <p class="career-card-title" lang="en" dir="ltr">${titleLink}</p>

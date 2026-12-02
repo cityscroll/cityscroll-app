@@ -72,9 +72,10 @@ test("official 7811 diamond-marked committees are keyboard-native committee link
   assert.ok(rows.every((row) => /^\d+$/.test(row.committee_id) && row.href === `/committees/${row.committee_id}/`));
 
   const panel = renderCommitteeMembershipsHTML(bag, { escapeHtml: String });
-  const diamonds = [...panel.matchAll(/<span aria-hidden="true">◆<\/span>/g)];
+  const arrows = [...panel.matchAll(/<span class="ui-navigate-scent" aria-hidden="true">→<\/span>/g)];
   const links = [...panel.matchAll(/<a class="ui-constellation-link"[^>]*href="(\/committees\/\d+\/)"[^>]*aria-label="([^"]+)"[^>]*>/g)];
-  assert.equal(diamonds.length, rows.length);
+  assert.equal(arrows.length, rows.length);
+  assert.doesNotMatch(panel, /◆/);
   assert.equal(links.length, rows.length);
   assert.doesNotMatch(panel, /<span class="[^"]*ui-constellation-link/);
   assert.doesNotMatch(panel, /tabindex="-1"/);
@@ -83,7 +84,7 @@ test("official 7811 diamond-marked committees are keyboard-native committee link
   for (const row of rows) {
     const href = `/committees/${row.committee_id}/`;
     assert.ok(links.some((match) => match[1] === href), `${row.committee} must link to ${href}`);
-    assert.match(panel, new RegExp(`<a class="ui-constellation-link"[^>]*href="${href.replaceAll("/", "\\/")}"[^>]*>\\s*<span aria-hidden="true">◆</span>`));
+    assert.match(panel, new RegExp(`<a class="ui-constellation-link"[^>]*href="${href.replaceAll("/", "\\/")}"[^>]*>\\s*<span class="ui-link-label">`));
     assert.ok(
       links.some((match) => match[1] === href && match[2].includes(row.committee)),
       `${row.committee} needs accessible link text`,

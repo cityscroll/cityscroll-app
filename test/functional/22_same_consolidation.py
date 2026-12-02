@@ -111,7 +111,9 @@ def run(page, downloads: pathlib.Path):
     assert names.count() == 62
     first_title = names.first.locator(".staffing-appointment-title")
     assert "WORKER,01" in first_title.inner_text()
-    assert first_title.locator('[aria-hidden="true"]').text_content() == "◆"
+    assert first_title.get_attribute("data-affordance-role") == "navigate"
+    assert first_title.locator(".ui-navigate-scent").text_content() == "→"
+    assert "◆" not in first_title.inner_text()
     assert first_title.get_attribute("href") == "/notices/990001"
     first_copy = names.first.locator("[data-object-card-copy]")
     assert first_copy.is_visible()

@@ -9,7 +9,7 @@ import { constellationLink, filterChip, officialSourceLink, staticFact } from ".
 const shell = readFileSync(new URL("../site/index.html", import.meta.url), "utf8");
 
 test("shared affordance primitives keep navigation, sources, filters, and facts distinct", () => {
-  assert.match(constellationLink({ href: "/agencies/buildings/", label: "Buildings" }), /class="ui-constellation-link"[^>]*href="\/agencies\/buildings\/"[^>]*><span aria-hidden="true">◆<\/span>/);
+  assert.match(constellationLink({ href: "/agencies/buildings/", label: "Buildings" }), /class="ui-constellation-link"[^>]*href="\/agencies\/buildings\/"[^>]*data-affordance-role="navigate"[^>]*><span class="ui-link-label">Buildings<\/span>/);
   assert.match(officialSourceLink({ href: "https://example.gov/record", label: "Official record" }), /class="ui-official-source-link"[^>]*target="_blank" rel="noopener noreferrer"[^>]*>.*↗/);
   assert.match(filterChip({ label: "Anyone", pressed: true }), /<button type="button" class="ui-filter-chip" aria-pressed="true"/);
   assert.match(staticFact({ label: "Published today" }), /<span class="ui-static-fact">Published today<\/span>/);
@@ -30,7 +30,7 @@ test("small facets use inline links while large agency facets use a searchable t
   assert.match(large, /data-cardinality-facet="large"/);
   assert.match(large, /type="search"[^>]*role="combobox"[^>]*aria-autocomplete="list"/);
   assert.match(large, /placeholder="Type to filter agency"/);
-  assert.match(large, /href="\/agencies\/[^/]+\/" data-agency-entity-link=/);
+  assert.match(large, /href="\/agencies\/[^/]+\/" data-affordance-role="navigate" data-agency-entity-link=/);
   assert.match(large, /class="ui-constellation-link facet-entity-link"/);
   assert.match(large, /class="ui-filter-chip" aria-pressed=/);
   assert.match(large, /data-agency-scope-link=/);

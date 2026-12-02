@@ -88,7 +88,9 @@ def assert_shared_exam_card_grammar(page):
         expect(title).to_be_visible()
         expect(copy).to_be_visible()
         expect(source).to_be_visible()
-        assert title.locator('[aria-hidden="true"]').inner_text() == "◆"
+        assert title.get_attribute("data-affordance-role") == "navigate"
+        assert title.locator(".ui-navigate-scent").inner_text() == "→"
+        assert "◆" not in title.inner_text()
         assert title.get_attribute("href").startswith("/exams/")
         assert copy.inner_text().strip() == "Copy link"
         expected_copy = page.evaluate(

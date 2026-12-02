@@ -1,0 +1,53 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/diamond-retirement-and-windowed-lists",
+  "status": "implemented",
+  "fingerprint": "diamond-retirement-and-windowed-lists.v1",
+  "updated_at": "2026-12-02T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "diamond-retirement-contract-test",
+      "path": "test/diamond_retirement.test.mjs"
+    },
+    {
+      "id": "list-window-projection",
+      "path": "site/list_window.mjs"
+    },
+    {
+      "id": "list-window-contract-test",
+      "path": "test/list_window.test.mjs"
+    },
+    {
+      "id": "meetings-card-repeats-contract-test",
+      "path": "test/meetings_card_dedupe.test.mjs"
+    },
+    {
+      "id": "exam-status-badge-projection",
+      "path": "site/exam_status_badge.mjs"
+    },
+    {
+      "id": "exam-status-badge-contract-test",
+      "path": "test/exam_status_badge.test.mjs"
+    },
+    {
+      "id": "readable-title-projection",
+      "path": "site/readable_title.mjs"
+    },
+    {
+      "id": "readable-title-contract-test",
+      "path": "test/readable_title.test.mjs"
+    },
+    {
+      "id": "sitewide-visual-hygiene-gate",
+      "path": "test/functional/assets/visual_hygiene_gate.py"
+    },
+    {
+      "id": "sitewide-visual-hygiene-route-run",
+      "path": "test/functional/visual_hygiene_sitewide.py"
+    },
+    {
+      "id": "sitewide-visual-hygiene-detector-test",
+      "path": "test/functional/visual_hygiene_gate_test.py"
+    }
+  ]
+}

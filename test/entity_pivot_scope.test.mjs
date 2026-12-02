@@ -70,7 +70,7 @@ test("entity chips link accepted refs, band tentative matches, and suppress revi
     link_confidence: "strong",
     relation: "named_vendor",
   });
-  assert.match(strong, /<a class="ui-constellation-link pivot entity-pivot" href="\/vendors\/CAMBA\/"[^>]*><span aria-hidden="true">◆<\/span>/);
+  assert.match(strong, /<a class="ui-constellation-link pivot entity-pivot" href="\/vendors\/CAMBA\/"[^>]*data-affordance-role="navigate"[^>]*><span class="ui-link-label">CAMBA &amp; Co<\/span>/);
   assert.match(strong, /CAMBA &amp; Co/);
   assert.doesNotMatch(strong, /Possible match/);
 
@@ -151,7 +151,7 @@ test("agency display aliases resolve to the same canonical identity and never en
     link_confidence: "strong",
   });
   assert.match(html, /href="\/agencies\/design-and-construction\/"/);
-  assert.match(html, />Design and Construction \(DDC\)<\/a>/);
+  assert.match(html, />Design and Construction \(DDC\)<\/span><span class="ui-navigate-scent" aria-hidden="true">→<\/span><\/a>/);
   assert.doesNotMatch(html, /href="[^"]*DDC/);
 });
 

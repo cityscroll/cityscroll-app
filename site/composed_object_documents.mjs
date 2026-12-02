@@ -222,7 +222,7 @@ function subjectLink(ref, hrefOverride = null, source = {}) {
 function parcelRecordItem(item, view) {
   const label = readerLabel(clean(item.label || item.id), "Record");
   const href = item.href || subjectHref(item.subject_ref);
-  // Primary travel is internal (◆ constellation). Source name is omit-by-default;
+  // Primary travel is internal (the constellation link). Source name is omit-by-default;
   // a trailing ↗ opens the official record only when a genuine deep link exists.
   const main = href
     ? constellationLink({

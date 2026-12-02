@@ -42,13 +42,15 @@ import {
   renderReportIssueAffordance,
 } from "../report_issue.mjs";
 import { meetingScopedDisclosureHTML, meetingScopedKeywordState, refreshFeedScopedKeyword, startMeetingScopedKeyword } from "../feed_scoped_keyword.mjs";
-import { hearingAreaHTML, hearingAreaText, hearingVenueText } from "../meetings_card_facts.mjs";
+import { hearingAreaHTML, hearingAreaText, hearingVenueText, meetingCardRepeats } from "../meetings_card_facts.mjs";
+import { bindShowMore, createListWindow, showMoreMarkup, windowLists } from "../list_window.mjs";
 const SECTIONS={
   property:{section:"Property Disposition", showAddr:true},
   rules:{section:"Agency Rules"},
   meetings:{section:"Public Hearings and Meetings", upcoming:true}
 };
 const feedRows={}, feedLoaded={}, feedVisible={};
+const meetingsWindow=createListWindow();
 const FEED_SELECT="request_id,start_date,event_date,agency_name,type_of_notice_description,section_name,short_title,building_name,street_address_1,street_address_2,city,state,zip_code,additional_description_1,additional_description_2,additional_description_3,other_info_1,other_info_2,other_info_3,printout_1,printout_2,printout_3";
 function goodAddr(a){ return a && !/not listed|^n\/?a$|^none$|^various|^see /i.test(a.trim()); }
 let propertyLocationToolsPromise=null;
@@ -1404,12 +1406,6 @@ function meetingsExplorerCardHTML(entry, terms=[]){
       })
       : `<span class="tag place community-board-meeting-pivot" data-community-board-state="${escUiHtml(boardEdge?.status||"unknown")}">${escUiHtml(t("meetings_hosted_by_board", { board: boardName }))}</span>`)
     : "";
-  const processLine=`<div class="meetings-process-line">
-    <span class="tag open">${escUiHtml(processLabel)}</span>
-    ${chainChip}
-    ${agency?`<span class="tag place">${pivotA(agencyHref(agency), agency)}</span>`:""}
-    ${boardPivot}
-  </div>`;
   const participation=entry.participation||record.participation||{};
   const participationActions=[];
   const publishedParticipation=((participation.links||[]).map(link=>({
@@ -1471,6 +1467,13 @@ function meetingsExplorerCardHTML(entry, terms=[]){
     ? renderReportIssueAffordance(buildMeetingGroupingReportTarget(entry))
     : "";
   const title=noticeDisplayTitle({title:entry.title||record.decides||record.title,request_id:record.request_id},t("now_event_meeting"));
+  const repeats=meetingCardRepeats(record,{title,agency,guideHTML:cardAttendPack});
+  const processLine=`<div class="meetings-process-line">
+    <span class="tag open">${escUiHtml(processLabel)}</span>
+    ${chainChip}
+    ${agency&&!repeats.agencyRepeatsTitle?`<span class="tag place">${pivotA(agencyHref(agency), agency)}</span>`:""}
+    ${boardPivot}
+  </div>`;
   const interaction=meetingsCardInteractionProjection({
     meeting_id:record.meeting_id,
     request_id:record.request_id,
@@ -1514,7 +1517,7 @@ function meetingsExplorerCardHTML(entry, terms=[]){
   const areaFact=areaText
     ? `<div class="hfact"><b>${t("affected_area_label")}</b><span>${areaHTML}</span></div>`
     : "";
-  const venueFact=venueText
+  const venueFact=venueText&&!repeats.guideStatesVenue
     ? `<div class="hfact"><b>${t("venue_label")}</b><span>${escUiHtml(venueText)}</span></div>`
     : "";
   const affectsFact=record.affects&&record.affects.length
@@ -1662,7 +1665,7 @@ async function renderHearingExplorer(options){
     if(processRail){
       const stages=tools.MEETINGS_PROCESS_STAGES||[["all","stage_all"]];
       processRail.innerHTML=stages.map(([k,l])=>
-        `<button type="button" class="chip ${meetingsProcessSel===k?"on":""}" data-p="${k}" aria-pressed="${meetingsProcessSel===k?"true":"false"}">${t(l)}<span class="ct">${pc[k]||0}</span></button>`
+        `<button type="button" class="chip ${meetingsProcessSel===k?"on":""}" data-p="${k}" aria-pressed="${meetingsProcessSel===k?"true":"false"}">${t(l)} <span class="ct">${pc[k]||0}</span></button>`
       ).join("");
       processRail.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{
         meetingsProcessSel=b.dataset.p;
@@ -1689,7 +1692,7 @@ async function renderHearingExplorer(options){
     if(processRail) processRail.innerHTML="";
     const placeRail=$("#meetingsplacegrouprail");
     if(placeRail) placeRail.innerHTML="";
-    entries=rows.map(record=>({
+    const noticeEntry=record=>({
       kind:"notice",
       primary:record,
       members:[record],
@@ -1703,22 +1706,9 @@ async function renderHearingExplorer(options){
       matched_phases:[],
       participation:record.participation||{},
       sibling_notices:[],
-    }));
-    pastEntries=(selection.pastRows||[]).map(record=>({
-      kind:"notice",
-      primary:record,
-      members:[record],
-      notice_count:1,
-      process_stage:null,
-      process_filter:"unstaged",
-      action_key:"meeting_action_open_notice",
-      agency:record.agency||null,
-      title:record.decides||record.title||null,
-      place_scope:record.affected_area&&record.affected_area.scope||"unlocated",
-      matched_phases:[],
-      participation:record.participation||{},
-      sibling_notices:[],
-    }));
+    });
+    entries=rows.map(noticeEntry);
+    pastEntries=(selection.pastRows||[]).map(noticeEntry);
   }
 
   let boardRanking=null;
@@ -1801,11 +1791,15 @@ async function renderHearingExplorer(options){
   const emptyUpcomingHTML=separatesPast&&!entries.length
     ? `<h2 class="hearinggroup" data-meetings-time-group="upcoming">${escUiHtml(t("meetings_no_upcoming_matches"))}</h2>`
     : "";
-  const primaryHTML=renderEntryCollection(entries,boardRanking);
-  const pastHTML=separatesPast&&pastEntries.length
-    ? `<h2 class="hearinggroup" data-meetings-time-group="past">${escUiHtml(t("meetings_past_matches_heading"))}</h2>${renderEntryCollection(pastEntries,pastBoardRanking,true)}`
+  // Search, filters and counts read every match; only the markup is windowed.
+  const win=windowLists({upcoming:entries,past:pastEntries,upcomingRanking:boardRanking,pastRanking:pastBoardRanking},
+    meetingsWindow.resolve([key,meetingsProcessSel,groupByPlace,entries.length,pastEntries.length].join("|")));
+  const primaryHTML=renderEntryCollection(win.upcoming,win.upcomingRanking);
+  const pastHTML=separatesPast&&win.past.length
+    ? `<h2 class="hearinggroup" data-meetings-time-group="past">${escUiHtml(t("meetings_past_matches_heading"))}</h2>${renderEntryCollection(win.past,win.pastRanking,true)}`
     : "";
-  el.innerHTML=emptyUpcomingHTML+primaryHTML+pastHTML;
+  el.innerHTML=emptyUpcomingHTML+primaryHTML+pastHTML+showMoreMarkup(win,meetingsWindow.step,{t,format:fmtNumber,escape:escUiHtml,kind:"meetings"});
+  bindShowMore(el,win,meetingsWindow,()=>renderHearingExplorer({hydrateEdges:false}),"article.meetings-fcard","meetings");
   el.querySelectorAll("[data-link]").forEach(button=>button.addEventListener("click",()=>{
     const record=feedRows.meetings[button.dataset.link] || null;
     copyText(record?.meeting_id

@@ -112,7 +112,8 @@ test("materialized committee destinations are accepted and resident links stay f
   const html = renderEntityPivotLink(accepted);
   assert.match(html, /^<a class="ui-constellation-link" href="\/committees\/5261\/"/);
   assert.match(html, /data-pivot-status="accepted"/);
-  assert.match(html, /<span aria-hidden="true">◆<\/span>Subcommittee on Land Use/);
+  assert.match(html, /<span class="ui-link-label">Subcommittee on Land Use <span class="entity-pivot-relation">committee membership<\/span><\/span><span class="ui-navigate-scent" aria-hidden="true">→<\/span>/);
+  assert.doesNotMatch(html, /◆/);
   assert.match(html, /aria-label="committee membership: committee · Subcommittee on Land Use; from Member"/);
   assert.doesNotMatch(html, /tabindex=/);
   assert.doesNotMatch(html, /Provisional: destination not verified/);

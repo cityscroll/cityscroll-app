@@ -1191,6 +1191,7 @@
     show_exact_search: "عرض البحث الدقيق",
     past_tag: "سابق",
     meetings_no_upcoming_matches: "لا توجد نتائج قادمة",
+    list_show_more: "عرض {n} أخرى (المتبقي {remaining})",
     meetings_past_matches_heading: "النتائج السابقة",
     no_hearings_after_widening: "وسّع نطاق البحث. لا توجد اجتماعات مطابقة قادمة أو سابقة حديثة لهذا البحث.",
     footer_notices: "أكثر من مليون إشعار",

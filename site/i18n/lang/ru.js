@@ -1195,6 +1195,7 @@
     show_exact_search: "Показать точный поиск",
     past_tag: "Прошло",
     meetings_no_upcoming_matches: "Нет предстоящих совпадений",
+    list_show_more: "Показать ещё {n} (осталось {remaining})",
     meetings_past_matches_heading: "Прошедшие совпадения",
     no_hearings_after_widening: "Расширьте поиск. Для этого запроса нет совпадений среди предстоящих или недавних прошедших заседаний.",
     footer_notices: "более 1 млн уведомлений",

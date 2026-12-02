@@ -33,7 +33,9 @@ const read = (path) => readFileSync(join(ROOT, path), "utf8");
 test("shared primitives emit the complete four-class grammar", () => {
   const constellation = constellationLink({ href: "/agencies/example/", label: "Example" });
   assert.match(constellation, /^<a class="ui-constellation-link"/);
-  assert.match(constellation, /<span aria-hidden="true">◆<\/span>/);
+  assert.match(constellation, /data-affordance-role="navigate"/);
+  assert.match(constellation, /<span class="ui-link-label">Example<\/span><span class="ui-navigate-scent" aria-hidden="true">→<\/span>/);
+  assert.doesNotMatch(constellation, /◆/);
   assert.doesNotMatch(constellation, /target=/);
 
   const source = officialSourceLink({ href: "https://example.gov/record", label: "Official record" });
@@ -114,9 +116,10 @@ test("object-card projection keeps title, copy, relation, and handoff semantics 
 
   const html = renderObjectCardPrimitives(projection);
   assert.match(html, /^<div class="ui-object-card-interactions"/);
-  assert.match(html, /class="ui-constellation-link ui-object-card-title"[^>]*href="\/notices\/20260815001"[^>]*><span aria-hidden="true">◆<\/span>School food services/);
+  assert.match(html, /class="ui-constellation-link ui-object-card-title"[^>]*href="\/notices\/20260815001"[^>]*data-affordance-role="navigate"[^>]*><span class="ui-link-label">School food services<\/span>/);
+  assert.doesNotMatch(html, /◆/);
   assert.match(html, /<button type="button" class="ui-object-card-copy"[^>]*data-object-card-copy="https:\/\/cityscroll\.org\/notices\/20260815001"[^>]*aria-live="polite"[^>]*>Copy link<\/button>/);
-  assert.match(html, /◆<\/span>Department of Education/);
+  assert.match(html, /<span class="ui-link-label">Department of Education<\/span>/);
   assert.match(html, /class="ui-static-fact ui-object-card-relation-unresolved">Unresolved vendor<\/span>/);
   assert.doesNotMatch(html, /href="\/vendors\/guess\/"/);
   assert.match(html, /Official record<span aria-hidden="true">↗<\/span>/);
@@ -261,9 +264,9 @@ test("the role attribute always agrees with affordanceActionRole for the destina
   assert.equal(affordanceActionRole({ href: internal }), "navigate");
   assert.match(externalActionLink({ href: external, label: "Apply" }), /data-affordance-role="handoff"[^>]*>Apply<span aria-hidden="true">↗/);
   assert.match(externalActionLink({ href: internal, label: "Open notice" }), /data-affordance-role="navigate"/);
-  assert.match(officialSourceLink({ href: external, label: "Record", signify: true }), /data-affordance-role="handoff"[^>]*>Record<span aria-hidden="true">↗/);
-  assert.doesNotMatch(officialSourceLink({ href: external, label: "Record" }), /data-affordance-role/, "a surface that has not opted in stays byte-stable");
-  assert.doesNotMatch(constellationLink({ href: internal, label: "Notice" }).replace(/<span aria-hidden="true">◆<\/span>/, ""), /data-affordance-role/);
+  assert.match(officialSourceLink({ href: external, label: "Record" }), /data-affordance-role="handoff"[^>]*>Record<span aria-hidden="true">↗/);
+  assert.match(officialSourceLink({ href: external, label: "Record" }), /data-affordance-role="handoff"/, "every official source declares its role");
+  assert.match(constellationLink({ href: internal, label: "Notice" }), /data-affordance-role="navigate"/, "every constellation link declares its role");
 });
 
 test("an entity chip only names a kind the table declares", () => {
@@ -293,27 +296,21 @@ test("brand.css gives each role a visibly distinct treatment", () => {
   assert.match(brand, /\[data-affordance-role\]:focus-visible\{outline:2px solid/, "every role shows a focus outline");
 });
 
-test("Data Hub renderers pass the signify opt-in at every link they emit", () => {
-  const surfaces = {
-    "site/browse_view.mjs": ["renderEntityPivotLink", "officialSourceLink", "renderObjectCardTitle", "renderObjectCardCopy"],
-    "site/pages_edge.mjs": ["renderEntityPivotLink", "constellationLink", "officialSourceLink"],
-    "site/agency_constellation_sections/category_section.mjs": ["renderEntityPivotLink", "officialSourceDisclosure"],
-    "site/agency_obligations.mjs": ["constellationLink", "officialSourceLink"],
-  };
-  let checked = 0;
-  for (const [file, names] of Object.entries(surfaces)) {
-    const source = read(file);
-    for (const name of names) {
-      for (const call of callsTo(source, name)) {
-        checked += 1;
-        assert.match(call, /\bsignify\b/, `${file}: ${name}(...) must opt into the role grammar`);
-      }
-    }
+test("no renderer carries an opt-in flag for the role grammar, because every link already has the role", () => {
+  const surfaces = [
+    "site/browse_view.mjs",
+    "site/pages_edge.mjs",
+    "site/vendor_document.mjs",
+    "site/agency_constellation_sections/category_section.mjs",
+    "site/agency_obligations.mjs",
+    "site/app/entities.mjs",
+  ];
+  for (const file of surfaces) {
+    assert.doesNotMatch(read(file), /\bsignify\b/, `${file}: the grammar has no opt-in to pass`);
   }
-  assert.ok(checked >= 15, `scanned ${checked} calls`);
 });
 
-test("signified pivot links and Browse cards never carry the diamond prefix", () => {
+test("pivot links and Browse cards never carry the diamond prefix", () => {
   const pivot = renderEntityPivotLink({
     relation_label: "published by agency",
     target_kind: "agency",
@@ -321,7 +318,7 @@ test("signified pivot links and Browse cards never carry the diamond prefix", ()
     target_name: "Department of Education",
     canonical_href: "/agencies/education/",
     source: { kind: "notice", id: "1", name: "Notice" },
-  }, { signify: true });
+  }, { showKind: true });
   assert.match(pivot, /data-affordance-role="navigate"/);
   assert.match(pivot, /ui-entity-chip" data-entity-kind="agency">Agency</);
   assert.doesNotMatch(pivot, /◆/);
@@ -329,14 +326,15 @@ test("signified pivot links and Browse cards never carry the diamond prefix", ()
   const unnamed = renderEntityPivotLink({
     relation_label: "related", target_kind: "mystery", target_id: "x", target_name: "Thing", canonical_href: "/x/",
     source: { kind: "notice", id: "1", name: "Notice" },
-  }, { signify: true });
+  }, { showKind: true });
   assert.doesNotMatch(unnamed, /ui-entity-chip|◆/, "an undeclared kind gets no chip and no diamond");
 
   const legacy = renderEntityPivotLink({
     relation_label: "published by agency", target_kind: "agency", target_id: "education", target_name: "Department of Education", canonical_href: "/agencies/education/",
     source: { kind: "notice", id: "1", name: "Notice" },
   });
-  assert.match(legacy, /◆/, "surfaces that have not opted in are unchanged");
+  assert.doesNotMatch(legacy, /◆|ui-entity-chip/, "a pivot names its kind only where the surface asks for it");
+  assert.match(legacy, /data-affordance-role="navigate"/);
 
   const rows = [
     { request_id: "a", short_title: "Open solicitation", procurement_stages: ["solicitation"], agency_name: "Department of Education" },

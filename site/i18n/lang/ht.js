@@ -1188,6 +1188,7 @@
     show_exact_search: "Montre rechèch egzak la",
     past_tag: "Pase",
     meetings_no_upcoming_matches: "Pa gen reyinyon k ap vini ki koresponn",
+    list_show_more: "Montre {n} plis ({remaining} ki rete)",
     meetings_past_matches_heading: "Reyinyon pase ki koresponn",
     no_hearings_after_widening: "Elaji rechèch la. Rechèch sa a pa jwenn okenn reyinyon k ap vini oswa ki fèk pase.",
     footer_notices: "plis pase 1 milyon avi",
