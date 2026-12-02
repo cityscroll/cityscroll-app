@@ -7,6 +7,7 @@ import {
   decodeTraversalPath,
   encodeTraversalPath,
   emptyTraversalPath,
+  normalizeTraversalPath,
   renderTraversalPath,
   resolveTraversalBackHref,
   scopeFromTraversalHref,
@@ -110,4 +111,30 @@ test("carried back resolution consumes the first hop and shortens later hops", (
   const staticBack = renderNodeBack({ href: "/browse/contracts/", label: "Back to Browse", currentHref: first.href });
   assert.match(staticBack, /data-route-back="traversal"/);
   assert.match(staticBack, /href="\/agencies\/parks\/"/);
+});
+
+test("a trail with no hops is absent: direct loads render no traversal bar", () => {
+  for (const input of [undefined, {}, { hops: [] }, { status: "active", hops: [] }, emptyTraversalPath()]) {
+    const state = normalizeTraversalPath(input);
+    assert.equal(state.status, "empty");
+    assert.equal(renderTraversalPath(input, { currentHref: "/browse/rules/" }), "");
+  }
+  for (const href of ["/browse/rules/", "/browse/contracts/", "/now/", "/agencies/parks-and-recreation/", "/near-you/"]) {
+    const html = renderTraversalPath(traversalFromHref(href), { currentHref: href });
+    assert.equal(html, "", `${href} has no hops, so no bar`);
+    assert.doesNotMatch(html, /traversal-path-head/);
+  }
+});
+
+test("the first hop still renders the trail with a back control", () => {
+  const first = appendTraversalHop("/browse/rules/", {
+    source: { kind: "browse", id: "rules", name: "Rules", href: "/browse/rules/" },
+    relation: "agency",
+    destination: { kind: "agency", id: "dot", name: "Department of Transportation", href: "/agencies/dot/" },
+  }, emptyTraversalPath());
+  const html = renderTraversalPath(traversalFromHref(first.href), { currentHref: first.href });
+  assert.match(html, /traversal-path-head/);
+  assert.match(html, /data-traversal-hop-count="1"/);
+  assert.match(html, /Department of Transportation/);
+  assert.match(html, /aria-label="Back one step"/);
 });

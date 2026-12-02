@@ -151,6 +151,8 @@ export function normalizeTraversalPath(input = {}) {
     }
     hops.push(hop);
   }
+  // A trail with no hops is an absent trail: direct loads render no bar at all.
+  if (!hops.length) return emptyState();
   return { schema: TRAVERSAL_SCHEMA, version: 1, status: "active", hops };
 }
 
