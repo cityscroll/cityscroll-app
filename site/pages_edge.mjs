@@ -15,8 +15,8 @@ import { renderMeetingDocument } from "./meeting_document.mjs";
 import { stampAgendaSegmentIds } from "./meeting_agenda_segments.mjs";
 import { renderProcurementDocument } from "./procurement_document.mjs";
 import {
-  VENDOR_DOCUMENT_READ_LIMIT,
   buildVendorDocumentView,
+  readVendorContracts,
   renderVendorDocument,
 } from "./vendor_document.mjs";
 import { vendorStem } from "./vendor_stem.mjs";
@@ -131,7 +131,6 @@ import { safeConsultationId, buildConsultationCollection, renderConsultationColl
 
 const CITY_RECORD_SODA = "https://data.cityofnewyork.us/resource/dg92-zbpx.json";
 const NOTICE_READ_MODEL = "https://api.cityscroll.org/notice";
-const CONTRACTS_READ_MODEL = "https://api.cityscroll.org/contracts";
 const RULES_READ_MODEL = "https://api.cityscroll.org/rules";
 // The Worker serves the content-addressed R2 data plane on its API host. A release
 // published there can be newer than the static copy this Pages deployment ships.
@@ -1638,38 +1637,6 @@ function unavailableBrowseResponse(facet) {
     status: 404,
     headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=60" },
   });
-}
-
-/**
- * The browse filter is a plain lower-cased substring on the published vendor
- * name, while a vendor route is a stem that has dropped suffixes and
- * punctuation. A stem whose words are all two or more letters is a substring of
- * every name it stems from; a one-letter word is what a dropped apostrophe or
- * ampersand leaves behind, so the longest word narrows the read instead. The
- * document keeps only rows whose own stem equals the route.
- */
-export function vendorContractsFilter(stem) {
-  if (/^[A-Z0-9]{2,}(?: [A-Z0-9]{2,})*$/.test(stem)) return stem;
-  return stem.split(/\s+/).sort((left, right) => right.length - left.length)[0] || stem;
-}
-
-async function readVendorContracts(env, stem) {
-  const origin = String(env?.CONTRACTS_READ_MODEL || CONTRACTS_READ_MODEL).replace(/\/$/, "");
-  const url = new URL(origin);
-  url.searchParams.set("vendor", vendorContractsFilter(stem));
-  url.searchParams.set("limit", String(VENDOR_DOCUMENT_READ_LIMIT));
-  try {
-    const response = await fetch(url, {
-      headers: { Accept: "application/json" },
-      signal: AbortSignal.timeout(6000),
-      cf: { cacheTtl: 300, cacheEverything: true },
-    });
-    if (!response.ok) return null;
-    const body = await response.json();
-    return body?.capability_reference === "contracts.browse@1" ? body : null;
-  } catch {
-    return null;
-  }
 }
 
 async function handleVendor(request, env, id) {

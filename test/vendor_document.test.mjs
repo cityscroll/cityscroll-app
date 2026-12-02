@@ -2,11 +2,12 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import edgeWorker, { vendorContractsFilter } from "../site/pages_edge.mjs";
+import edgeWorker from "../site/pages_edge.mjs";
 import {
   VENDOR_DOCUMENT_INLINE_LIMIT,
   buildVendorDocumentView,
   renderVendorDocument,
+  vendorContractsFilter,
   vendorDate,
   vendorMoney,
 } from "../site/vendor_document.mjs";

@@ -32,6 +32,7 @@ export const VENDOR_DOCUMENT_SCHEMA = "cityscroll.vendor_document.v1";
 /** Rows requested from the capability and rows rendered inline. */
 export const VENDOR_DOCUMENT_READ_LIMIT = 100;
 export const VENDOR_DOCUMENT_INLINE_LIMIT = 40;
+const CONTRACTS_READ_MODEL = "https://api.cityscroll.org/contracts";
 
 const STAGE_LABEL = Object.freeze({
   registered_contract: "Registered",
@@ -326,4 +327,36 @@ export function renderVendorDocument(view, { currentHref = "" } = {}) {
     ? `${renderKpis(view)}${renderContracts(view)}${renderProvenance(view)}`
     : renderStateBody(view);
   return gateNodePageRender(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(view.name)} · Vendor · CityScroll</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${esc(canonical)}"><meta property="og:title" content="${esc(`${view.name} · CityScroll`)}"><meta property="og:url" content="${esc(canonical)}">${renderCivicDocumentAssets("/")}</head><body class="vendor-route"><a class="skip" href="#main">Skip to content</a>${renderCivicDocumentMast({ current: "browse", surfaceClass: "vendor-document-mast" })}<main id="main" class="node-document vendor-document" tabindex="-1" data-node-document="1" data-civic-object-kind="vendor" data-vendor-stem="${esc(view.stem)}" data-vendor-state="${esc(view.state)}">${renderBack(currentHref)}${renderHero(view, currentHref)}${body}</main>${renderNodeFooter()}</body></html>`);
+}
+
+/**
+ * The browse filter is a plain lower-cased substring on the published vendor
+ * name, while a vendor route is a stem that has dropped suffixes and
+ * punctuation. A stem whose words are all two or more letters is a substring of
+ * every name it stems from; a one-letter word is what a dropped apostrophe or
+ * ampersand leaves behind, so the longest word narrows the read instead. The
+ * document keeps only rows whose own stem equals the route.
+ */
+export function vendorContractsFilter(stem) {
+  if (/^[A-Z0-9]{2,}(?: [A-Z0-9]{2,})*$/.test(stem)) return stem;
+  return stem.split(/\s+/).sort((left, right) => right.length - left.length)[0] || stem;
+}
+
+export async function readVendorContracts(env, stem) {
+  const origin = String(env?.CONTRACTS_READ_MODEL || CONTRACTS_READ_MODEL).replace(/\/$/, "");
+  const url = new URL(origin);
+  url.searchParams.set("vendor", vendorContractsFilter(stem));
+  url.searchParams.set("limit", String(VENDOR_DOCUMENT_READ_LIMIT));
+  try {
+    const response = await fetch(url, {
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(6000),
+      cf: { cacheTtl: 300, cacheEverything: true },
+    });
+    if (!response.ok) return null;
+    const body = await response.json();
+    return body?.capability_reference === "contracts.browse@1" ? body : null;
+  } catch {
+    return null;
+  }
 }
