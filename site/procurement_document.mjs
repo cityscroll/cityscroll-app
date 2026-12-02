@@ -778,8 +778,8 @@ export function renderProcurementDocument(object = {}, observations = [], {
   // The canonical five-stage spine. A stored projection is used as published;
   // it is only recomputed when exact-contract payment evidence is in hand, so
   // the payments stage and the "Contract payments" section share one figure.
-  // A stored projection is used as published; the signals are always derived
-  // from the same facts, so they never depend on how new the stored model is.
+  // The signals are always derived from the same facts, so they never depend on
+  // how new the stored model is.
   const builtSpine = buildProcurementLifecycleSpine(object, observations, { paymentEvidence });
   const lifecycleSpine = isLifecycleStageList(object?.lifecycle_stages) && !paymentEvidence
     ? { lifecycle_stages: object.lifecycle_stages, value_delta: object.value_delta || null, contract_signals: builtSpine.contract_signals }
