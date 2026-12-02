@@ -2,8 +2,8 @@
   "schema": "cityscroll.passport_rfx_commodity_slice.v1",
   "source": "passport_public_rfx",
   "source_url": "https://a0333-passportpublic.nyc.gov/dataJs/rfxData.js",
-  "observed_at": "2026-12-01T17:52:29.451Z",
-  "as_of": "2026-12-01",
+  "observed_at": "2026-12-02T03:44:46.330Z",
+  "as_of": "2026-12-02",
   "note": "Each PASSPort Public RFx EPIN with its main commodity label exactly as published (an empty label is published as empty). Read by the open-solicitation category join only when the live dump refuses the build host.",
   "source_rows": 12660,
   "labels": [

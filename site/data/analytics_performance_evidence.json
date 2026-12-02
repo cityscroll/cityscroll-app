@@ -2,8 +2,8 @@
   "schema": "cityscroll.analytics_performance_evidence.v1",
   "projection_contract": "cityscroll.analytical_projection.v1",
   "fact": "public_performance_evidence_coverage",
-  "generated_at": "2026-12-01T17:44:00.255Z",
-  "snapshot_date": "2026-12-01",
+  "generated_at": "2026-12-02T03:32:48.833Z",
+  "snapshot_date": "2026-12-02",
   "population_definition": "Registered contracts joined to accepted public performance-evidence passages; no located passage remains explicitly unresolved.",
   "source_coverage": [
     {

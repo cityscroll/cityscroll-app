@@ -1,4 +1,7 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":40,"first_ordinal":67394,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"6602ba9b558921a0","shard":40,"first_ordinal":67414,"entries":[
+{"s":"HILLBURN COMMUNITY SCHOLARSHIP FUND","n":[["HILLBURN COMMUNITY SCHOLARSHIP FUND",1]],"x":{"irs":{"r":1,"i":["134177876"],"z":["10931"]}}},
+{"s":"HILLBURN VOLUNTEER FIRE DEPARTMENT","n":[["HILLBURN VOLUNTEER FIRE DEPARTMENT",1]],"x":{"irs":{"r":1,"i":["133570710"],"z":["10931"]}}},
+{"s":"HILLCREST BAPTIST CHURCH","n":[["HILLCREST BAPTIST CHURCH",1]],"x":{"irs":{"r":1,"i":["222502592"],"z":["14701"]}}},
 {"s":"HILLCREST EDUCATIONAL CENTERS","n":[["HILLCREST EDUCATIONAL CENTERS INC",4],["Hillcrest Educational Centers Inc.",3],["Hillcrest Educational Centers, Inc.",2]],"x":{"ocp":{"r":6,"a":34530733.15,"l":"2020-01-14","c":6,"i":["20200107007","20161208018","20151106015","20141113002","20140527004"]},"cbr":{"r":1,"a":6818722.9,"l":"2026-05-08","i":["CT106820268806250"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-05-08","i":["CT106820268806250"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["HILLCREST EDUCATIONAL CENTERS INC"]}}},
 {"s":"HILLCREST FIRE","n":[["HILLCREST FIRE CO INC",1]],"x":{"irs":{"r":1,"i":["161182988"],"z":["13901"]}}},
 {"s":"HILLCREST JEWISH CENTER","n":[["HILLCREST JEWISH CENTER INC",1]],"x":{"irs":{"r":1,"i":["111639813"],"z":["11366"]}}},
@@ -207,7 +210,7 @@
 {"s":"HIRETALENT","d":[["HireTalent, LLC",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["369134"],"z":["10036"],"p":["MBE"]}}},
 {"s":"HIRING AMERICA SERVES","n":[["HIRING AMERICA SERVES",1]],"x":{"irs":{"r":1,"i":["851343083"],"z":["10013"]}}},
 {"s":"HIRONDELLE US","n":[["HIRONDELLE US LTD",1]],"x":{"irs":{"r":1,"i":["263635953"],"z":["10007"]}}},
-{"s":"HIRSCH","n":[["HIRSCH & CO. LLC",1]],"x":{"dol":{"r":1,"i":["24-648EN-CR"],"z":["11964"]}}},
+{"s":"HIRSCH","n":[["Hirsch & Co. LLC",1]],"x":{"dol":{"r":1,"i":["26-648EN-CR"],"z":["11964"]}}},
 {"s":"HIRSCH FAMILY CHARITABLE FOUNDATION","n":[["HIRSCH FAMILY CHARITABLE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["203938833"],"z":["11516"]}}},
 {"s":"HIRSCH FAMILY KEREN FUND","n":[["HIRSCH FAMILY KEREN FUND",1]],"x":{"irs":{"r":1,"i":["844896513"],"z":["11205"]}}},
 {"s":"HIRSCH PEARL REICHMAN FOUNDATION","n":[["HIRSCH & PEARL REICHMAN FOUNDATION",1]],"x":{"irs":{"r":1,"i":["043752452"],"z":["11219"]}}},
@@ -377,7 +380,7 @@
 {"s":"HITACHI AMERICA","n":[["HITACHI AMERICA LTD",1]],"x":{"irs":{"r":1,"i":["237688845"],"z":["10573"]}}},
 {"s":"HITACHI DATA SYSTEMS","n":[["Hitachi Data Systems Corporation,",1]],"x":{"ocp":{"r":1,"a":607560,"l":"2004-06-21","i":["20040614001"]}}},
 {"s":"HITACHI RAIL GTS","n":[["Hitachi Rail GTS USA LLC",1]],"x":{"dol":{"r":1,"i":["26-9YJNK-CR"],"z":["15219"]}}},
-{"s":"HITACHI RAIL STS","n":[["Hitachi Rail STS USA, Inc.",1]],"x":{"dol":{"r":1,"i":["25-643QP-CR"],"z":["15219"]}}},
+{"s":"HITACHI RAIL STS","n":[["Hitachi Rail STS USA, Inc.",1]],"x":{"dol":{"r":1,"i":["26-643QP-CR"],"z":["15219"]}}},
 {"s":"HITCHCOCK LAW FIRM","n":[["HITCHCOCK LAW FIRM PLLC",1]],"x":{"dbe":{"r":1,"i":["HITCHCOCK LAW FIRM PLLC"]}}},
 {"s":"HITCHCOCK WELDING","n":[["Hitchcock Welding LLC",1]],"x":{"dol":{"r":1,"i":["26-674ZK-CR"],"z":["06790"]}}},
 {"s":"HITE MEMORIAL FUND","n":[["HITE MEMORIAL FUND",1]],"x":{"irs":{"r":1,"i":["256338897"],"z":["14240"]}}},
@@ -922,7 +925,7 @@
 {"s":"HOME-LIFE SERVICES","n":[["HOME-LIFE SERVICES INC",1]],"x":{"irs":{"r":1,"i":["133899699"],"z":["11209"]}}},
 {"s":"HOME-REACH FOUNDATION","n":[["HOME-REACH FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["113318000"],"z":["11580"]}}},
 {"s":"HOME-TO-HOME PET ADOPTION SERVICES","n":[["HOME-TO-HOME PET ADOPTION SERVICES INC",1]],"x":{"irs":{"r":1,"i":["721618029"],"z":["13750"]}}},
-{"s":"HOME/LIFE SERVICES","n":[["HOME/LIFE SERVICES, INC",28],["Home/Life Services Inc.",23],["Home/Life Services, Inc.",4],["Home/Life Services, Inc",3],["HOME/LIFE SERVICES INC",1]],"x":{"ocp":{"r":30,"a":1034223496,"l":"2026-08-10","c":30,"i":["20260804020","20260623028","20260121018","20250801007","20250716012"]},"cbr":{"r":7,"a":270199437,"l":"2026-08-03","c":7,"i":["CT107120278800899","CT107120278800574","CT107120268804305","CT107120268800012","CT107120268800009"],"m":["Non-M/WBE"]},"ppt":{"r":17,"a":755526069,"l":"2026-06-22","c":17,"i":["CT1-071-20278800574","CT1-071-20268804305","CT1-071-20268800012","CT1-071-20268800009","CT1-071-20268800043"]},"cbv":{"r":3,"l":"2026-08-03","i":["CT107120278800899","CT107120278800574","CT107120268804305"],"m":["Non-M/WBE"]},"cbs":{"r":1,"a":9159068,"l":"2026-08-07","i":["20270068721-1-DSB-EFT"]},"dbe":{"r":1,"i":["HOME/LIFE SERVICES INC"]}}},
+{"s":"HOME/LIFE SERVICES","n":[["HOME/LIFE SERVICES, INC",27],["Home/Life Services Inc.",23],["Home/Life Services, Inc.",4],["Home/Life Services, Inc",3],["HOME/LIFE SERVICES INC",1]],"x":{"ocp":{"r":30,"a":1034223496,"l":"2026-08-10","c":30,"i":["20260804020","20260623028","20260121018","20250801007","20250716012"]},"cbr":{"r":7,"a":270199437,"l":"2026-08-03","c":7,"i":["CT107120278800899","CT107120278800574","CT107120268804305","CT107120268800012","CT107120268800009"],"m":["Non-M/WBE"]},"ppt":{"r":17,"a":755526069,"l":"2026-06-22","c":17,"i":["CT1-071-20278800574","CT1-071-20268804305","CT1-071-20268800012","CT1-071-20268800009","CT1-071-20268800043"]},"cbv":{"r":2,"l":"2026-08-03","i":["CT107120278800899","CT107120278800574"],"m":["Non-M/WBE"]},"cbs":{"r":1,"a":9159068,"l":"2026-08-07","i":["20270068721-1-DSB-EFT"]},"dbe":{"r":1,"i":["HOME/LIFE SERVICES INC"]}}},
 {"s":"HOMEBODYNY","n":[["Homebodyny LLC",1]],"x":{"sbs":{"r":1,"i":["359601"],"z":["11434"],"p":["MBE","WBE"]}}},
 {"s":"HOMEBOUND CHESED","n":[["HOMEBOUND CHESED INC",1]],"x":{"irs":{"r":1,"i":["884402083"],"z":["11219"]}}},
 {"s":"HOMEBOUND HUMANITY","n":[["HOMEBOUND HUMANITY INC",1]],"x":{"irs":{"r":1,"i":["994408081"],"z":["10301"]}}},
@@ -1402,6 +1405,7 @@
 {"s":"HOPEWILL","n":[["HOPEWILL INC",1]],"x":{"irs":{"r":1,"i":["862495842"],"z":["11416"]}}},
 {"s":"HOPEYS HEART FOUNDATION","n":[["HOPEYS HEART FOUNDATION",1]],"x":{"irs":{"r":1,"i":["800915297"],"z":["11510"]}}},
 {"s":"HOPKINS FOODSERVICE SPECIALISTS","n":[["Hopkins Foodservice Specialists, Inc.",1]],"x":{"sbs":{"r":1,"i":["5068"],"z":["20818"],"p":["WBE"]}}},
+{"s":"HOPKINS SOLUTIONS","d":[["Hopkins Solutions LLC",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["26-9YAH4-CR"],"z":["14224"]}}},
 {"s":"HOPKINTON-FT JACKSON FIRE","n":[["HOPKINTON-FT JACKSON FIRE COMPANY INC",1]],"x":{"irs":{"r":1,"i":["141643014"],"z":["12965"]}}},
 {"s":"HOPPER HILLS WILDLIFE REHAB CENTER","n":[["HOPPER HILLS WILDLIFE REHAB CENTER INC",1]],"x":{"irs":{"r":1,"i":["922623585"],"z":["14472"]}}},
 {"s":"HOPPERS ROTARY KILN SERVICES","n":[["Hoppers Rotary Kiln Services",1]],"x":{"dol":{"r":1,"i":["25-65KXC-CR"],"z":["51104"]}}},
@@ -1773,9 +1777,5 @@
 {"s":"HOUSE OF TORAH JE","n":[["HOUSE OF TORAH JE INC",1]],"x":{"irs":{"r":1,"i":["843653707"],"z":["11432"]}}},
 {"s":"HOUSE OF WORSHIP","n":[["HOUSE OF WORSHIP",1]],"x":{"irs":{"r":1,"i":["161726866"],"z":["10701"]}}},
 {"s":"HOUSE OF WORSHIP AND PRAISE","n":[["HOUSE OF WORSHIP AND PRAISE",1]],"x":{"irs":{"r":1,"i":["113101970"],"z":["11212"]}}},
-{"s":"HOUSE OF YAHSHUA","n":[["HOUSE OF YAHSHUA",1]],"x":{"irs":{"r":1,"i":["842838100"],"z":["14215"]}}},
-{"s":"HOUSE OF YES","n":[["HOUSE OF YES INC",1]],"x":{"irs":{"r":1,"i":["900852610"],"z":["11237"]}}},
-{"s":"HOUSE OF YESHUA","n":[["HOUSE OF YESHUA INC",1]],"x":{"irs":{"r":1,"i":["273085924"],"z":["10940"]}}},
-{"s":"HOUSE OF ZION INTERNATIONAL MINISTRIES","n":[["HOUSE OF ZION INTERNATIONAL MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["822178174"],"z":["11225"]}}},
-{"s":"HOUSE ON THE ROCK CHRISTIAN FELLOWSHIP","n":[["HOUSE ON THE ROCK CHRISTIAN FELLOWSHIP",1]],"x":{"irs":{"r":1,"i":["133777752"],"z":["10307"]}}}
+{"s":"HOUSE OF YAHSHUA","n":[["HOUSE OF YAHSHUA",1]],"x":{"irs":{"r":1,"i":["842838100"],"z":["14215"]}}}
 ]}

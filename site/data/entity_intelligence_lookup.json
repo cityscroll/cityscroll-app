@@ -3,7 +3,7 @@
   "phase": "cross-domain-object-links",
   "title": "Entity intelligence — cross-domain object links",
   "version": "cross_domain_object_link_v2",
-  "generated_at": "2026-12-01T18:06:12.885Z",
+  "generated_at": "2026-12-02T03:47:14.236Z",
   "observation_count": 3454,
   "entity_count": 200,
   "multi_domain_count": 30,
@@ -36466,6 +36466,39 @@
           "note": null,
           "objects": [
             {
+              "subject_ref": "contract:CT184620278803955",
+              "domain": "money",
+              "object_kind": "contract",
+              "label": "JERE C EATON",
+              "when": "2026-12-02",
+              "amount": null,
+              "public_status": null,
+              "pin": "84627C0316001",
+              "contract_id": "CT184620278803955",
+              "document_id": null,
+              "project_id": null,
+              "request_id": null,
+              "event_id": null,
+              "ulurp_numbers": null,
+              "bbls": null,
+              "root_ref": "agency:id:parks-and-recreation",
+              "root_kind": "agency",
+              "href": null,
+              "provenance": {
+                "source_system": "checkbook-contracts",
+                "source_record_id": "checkbook-contracts:pin:84627C0316001",
+                "source_fields": [
+                  "agency_name"
+                ],
+                "basis": "money_agency_name",
+                "observed_at": "2026-12-02",
+                "input_value": "Department of Parks and Recreation"
+              },
+              "link_type": "published_by_agency",
+              "confidence": "strong",
+              "method": "agency_canonical_v1"
+            },
+            {
               "subject_ref": "contract:CT184620278803502",
               "domain": "money",
               "object_kind": "contract",
@@ -36624,39 +36657,6 @@
                 ],
                 "basis": "money_agency_name",
                 "observed_at": "2026-11-27",
-                "input_value": "Department of Parks and Recreation"
-              },
-              "link_type": "published_by_agency",
-              "confidence": "strong",
-              "method": "agency_canonical_v1"
-            },
-            {
-              "subject_ref": "contract:CT184620278803912",
-              "domain": "money",
-              "object_kind": "contract",
-              "label": "H&L HEATING SUPPLY CO",
-              "when": "2026-11-24",
-              "amount": null,
-              "public_status": null,
-              "pin": "84627C0315001",
-              "contract_id": "CT184620278803912",
-              "document_id": null,
-              "project_id": null,
-              "request_id": null,
-              "event_id": null,
-              "ulurp_numbers": null,
-              "bbls": null,
-              "root_ref": "agency:id:parks-and-recreation",
-              "root_kind": "agency",
-              "href": null,
-              "provenance": {
-                "source_system": "checkbook-contracts",
-                "source_record_id": "checkbook-contracts:pin:84627C0315001",
-                "source_fields": [
-                  "agency_name"
-                ],
-                "basis": "money_agency_name",
-                "observed_at": "2026-11-24",
                 "input_value": "Department of Parks and Recreation"
               },
               "link_type": "published_by_agency",
@@ -41368,6 +41368,78 @@
         },
         {
           "type": "published_by_agency",
+          "from": "contract:CT184620278803955",
+          "to": "agency:id:parks-and-recreation",
+          "method": "agency_canonical_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:pin:84627C0316001",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-12-02",
+            "input_value": "Department of Parks and Recreation",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:pin:84627C0316001",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-12-02",
+            "input_value": "Department of Parks and Recreation"
+          },
+          "layer": "cross_domain_object_link_v2"
+        },
+        {
+          "type": "shares_authority_key",
+          "from": "contract:CT184620278803955",
+          "to": "pin:84627C0316001",
+          "method": "pin_authority_key_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:pin:84627C0316001",
+            "source_fields": [
+              "pin"
+            ],
+            "basis": "money_pin",
+            "observed_at": "2026-12-02",
+            "input_value": "84627C0316001",
+            "join_key": "pin",
+            "join_value": "84627C0316001",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:pin:84627C0316001",
+            "source_fields": [
+              "pin"
+            ],
+            "basis": "money_pin",
+            "observed_at": "2026-12-02",
+            "input_value": "84627C0316001",
+            "join_key": "pin",
+            "join_value": "84627C0316001",
+            "match": "exact",
+            "tier": "deterministic_exact_key"
+          },
+          "layer": "cross_domain_object_link_v2",
+          "tier": "deterministic_exact_key",
+          "tier_version": "cross_spine_edge_policy_v2"
+        },
+        {
+          "type": "published_by_agency",
           "from": "contract:CTA184620278803400",
           "to": "agency:id:parks-and-recreation",
           "method": "agency_canonical_v1",
@@ -43715,7 +43787,7 @@
       ],
       "shadow_edges": [],
       "edge_routing": {
-        "deterministic": 95,
+        "deterministic": 96,
         "public_inferred": 0,
         "evidence_only": 0,
         "no_edge": 0
@@ -43727,8 +43799,8 @@
         "domains_not_yet_ingested": 0,
         "domains_empty": 4,
         "total_linked_objects": 14,
-        "link_count": 188,
-        "join_key_link_count": 95,
+        "link_count": 190,
+        "join_key_link_count": 96,
         "cross_spine_shadow_count": 0,
         "coverage_rate": 0.42857142857142855
       }
@@ -139639,38 +139711,6 @@
         },
         {
           "type": "published_by_agency",
-          "from": "contract:CT104020273044651",
-          "to": "agency:id:education",
-          "method": "agency_canonical_v1",
-          "method_version": "1",
-          "evidence": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273044651",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-06",
-            "input_value": "Department of Education",
-            "domain": "money",
-            "cross_domain": true
-          },
-          "confidence": "strong",
-          "domain": "money",
-          "provenance": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273044651",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-06",
-            "input_value": "Department of Education"
-          },
-          "layer": "cross_domain_object_link_v2"
-        },
-        {
-          "type": "published_by_agency",
           "from": "contract:CT104020273044686",
           "to": "agency:id:education",
           "method": "agency_canonical_v1",
@@ -148116,7 +148156,7 @@
         "domains_not_yet_ingested": 0,
         "domains_empty": 6,
         "total_linked_objects": 6,
-        "link_count": 379,
+        "link_count": 378,
         "join_key_link_count": 45,
         "cross_spine_shadow_count": 0,
         "coverage_rate": 0.14285714285714285
@@ -338323,13 +338363,6 @@
         "confidence": "strong"
       }
     ],
-    "contract:CT104020273044651": [
-      {
-        "entity_ref": "agency:id:education",
-        "relation": "published_by_agency",
-        "confidence": "strong"
-      }
-    ],
     "contract:CT104020273044686": [
       {
         "entity_ref": "agency:id:education",
@@ -340926,6 +340959,13 @@
       }
     ],
     "contract:CT184620278803932": [
+      {
+        "entity_ref": "agency:id:parks-and-recreation",
+        "relation": "published_by_agency",
+        "confidence": "strong"
+      }
+    ],
+    "contract:CT184620278803955": [
       {
         "entity_ref": "agency:id:parks-and-recreation",
         "relation": "published_by_agency",
@@ -350260,12 +350300,12 @@
       "numerator": "full-corpus exact vendor profile aggregate (vendor_stem_v1)",
       "precision_receipt": "warehouse/receipts/proof/wh04_er_batch_latest.json",
       "procurement_spine": "site/data/procurement_spine_sources.json",
-      "procurement_spine_observed_on": "2026-12-01"
+      "procurement_spine_observed_on": "2026-12-02"
     }
   },
   "procurement_spine": {
     "schema_version": 1,
-    "observed_on": "2026-12-01",
+    "observed_on": "2026-12-02",
     "coverage": {
       "passport_contracts": {
         "source_system": "passport-public-contracts",
@@ -350311,7 +350351,7 @@
         "coverage_status": "measured",
         "population_backed": true,
         "source_url": "https://www.checkbooknyc.com/api",
-        "pulled_at": "2026-12-01T17:44:00.255Z",
+        "pulled_at": "2026-12-02T03:32:48.833Z",
         "population": {
           "api_transaction_rows": 41213,
           "normalized_unique_contracts": 30171,
@@ -350408,7 +350448,7 @@
     },
     "row_counts": {
       "passport_contracts": 12795,
-      "checkbook_contracts": 10756,
+      "checkbook_contracts": 10586,
       "checkbook_spending": 31,
       "passport_contracts_materialization": 2,
       "checkbook_nycha_contracts": 1
@@ -350471,7 +350511,7 @@
       },
       "checkbook_contracts": {
         "population_rows": 30171,
-        "committed_slice_rows": 10756,
+        "committed_slice_rows": 10586,
         "selected_rows": 500,
         "cap": 500,
         "strategy": "population-measured Checkbook slice capped for entity intelligence; one row per exact prime_contract_id; Contracts_NYCHA rows reserve slots in the shared Checkbook budget"

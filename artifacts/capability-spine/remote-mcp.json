@@ -272,7 +272,7 @@
     },
     {
       "adapter_id": "mcp.get_person_or_organization@1",
-      "adapter_semantic_sha256": "85ee2d5242ba82c422223156d7e9a9235a6fa2725e75b5f4c1287e7572fb9396",
+      "adapter_semantic_sha256": "cbfb396fa2f9fd376a3a3758e7346c5f8c4076e17b668bd086b15102232b57ef",
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -286,7 +286,7 @@
       },
       "calls": 1,
       "capability_reference": "people.get@1",
-      "direct_semantic_sha256": "85ee2d5242ba82c422223156d7e9a9235a6fa2725e75b5f4c1287e7572fb9396",
+      "direct_semantic_sha256": "cbfb396fa2f9fd376a3a3758e7346c5f8c4076e17b668bd086b15102232b57ef",
       "name": "get_person_or_organization",
       "operation_class": "read",
       "parity": "pass",
@@ -297,7 +297,7 @@
     },
     {
       "adapter_id": "mcp.browse_organizations@1",
-      "adapter_semantic_sha256": "2b0246a433c6213a7448b4eb2baef12e89741905f4b5bcca3104dce243d90b88",
+      "adapter_semantic_sha256": "345df3731079deb6a2cc73eff01c6e2f329727c7a9959fbd7479c7874d2121e7",
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -315,7 +315,7 @@
       },
       "calls": 1,
       "capability_reference": "organizations.browse@1",
-      "direct_semantic_sha256": "2b0246a433c6213a7448b4eb2baef12e89741905f4b5bcca3104dce243d90b88",
+      "direct_semantic_sha256": "345df3731079deb6a2cc73eff01c6e2f329727c7a9959fbd7479c7874d2121e7",
       "name": "browse_organizations",
       "operation_class": "read",
       "parity": "pass",
@@ -379,7 +379,7 @@
     },
     {
       "adapter_id": "mcp.get_land_project@1",
-      "adapter_semantic_sha256": "faf64dd3258a35a68c9dd8a8737575a7a1c4c87e984d9eb843fb54208240d473",
+      "adapter_semantic_sha256": "0a709781298cdddff405b367be8fba96358fe4ba6e936766075c74868dd5aebb",
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -393,7 +393,7 @@
       },
       "calls": 1,
       "capability_reference": "land.project.get@1",
-      "direct_semantic_sha256": "faf64dd3258a35a68c9dd8a8737575a7a1c4c87e984d9eb843fb54208240d473",
+      "direct_semantic_sha256": "0a709781298cdddff405b367be8fba96358fe4ba6e936766075c74868dd5aebb",
       "name": "get_land_project",
       "operation_class": "read",
       "parity": "pass",
@@ -404,7 +404,7 @@
     },
     {
       "adapter_id": "mcp.browse_land_projects@1",
-      "adapter_semantic_sha256": "ac437e3fffe5d924ad5228659778f38c360a965fa62d575f5a0b692832c209c3",
+      "adapter_semantic_sha256": "d19b9191962c8b818dd27fbd7ed378afa978d4e2c088a80e66ec0f27cd7039f3",
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -421,7 +421,7 @@
       },
       "calls": 1,
       "capability_reference": "land.projects.browse@1",
-      "direct_semantic_sha256": "ac437e3fffe5d924ad5228659778f38c360a965fa62d575f5a0b692832c209c3",
+      "direct_semantic_sha256": "d19b9191962c8b818dd27fbd7ed378afa978d4e2c088a80e66ec0f27cd7039f3",
       "name": "browse_land_projects",
       "operation_class": "read",
       "parity": "pass",
@@ -432,7 +432,7 @@
     },
     {
       "adapter_id": "mcp.get_land_decision_path@1",
-      "adapter_semantic_sha256": "abd3770ce88a40f4285cc46c50f363d74bfa7244290584d32696305517aecfda",
+      "adapter_semantic_sha256": "920685892a459eadaa919db2314e5374cf3dda9f5d32669d7a80209a0c0b93eb",
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -446,7 +446,7 @@
       },
       "calls": 1,
       "capability_reference": "land.decision_path.get@1",
-      "direct_semantic_sha256": "abd3770ce88a40f4285cc46c50f363d74bfa7244290584d32696305517aecfda",
+      "direct_semantic_sha256": "920685892a459eadaa919db2314e5374cf3dda9f5d32669d7a80209a0c0b93eb",
       "name": "get_land_decision_path",
       "operation_class": "read",
       "parity": "pass",

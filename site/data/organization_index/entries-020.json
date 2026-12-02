@@ -1,4 +1,10 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":20,"first_ordinal":33284,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"6602ba9b558921a0","shard":20,"first_ordinal":33287,"entries":[
+{"s":"COMMUNITY HUMANITARIAN ASSOCIATION","n":[["COMMUNITY HUMANITARIAN ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["134090151"],"z":["10952"]}}},
+{"s":"COMMUNITY IMPACT","n":[["COMMUNITY IMPACT",1]],"x":{"irs":{"r":1,"i":["133386904"],"z":["10027"]}}},
+{"s":"COMMUNITY IMPROVEMENT","n":[["COMMUNITY IMPROVEMENT CORPORATION",1]],"x":{"irs":{"r":1,"i":["112917169"],"z":["11206"]}}},
+{"s":"COMMUNITY IMPROVEMENT CLUB","n":[["COMMUNITY IMPROVEMENT CLUB",1]],"x":{"irs":{"r":1,"i":["872652675"],"z":["14715"]}}},
+{"s":"COMMUNITY IN ACTION WNY","n":[["COMMUNITY IN ACTION WNY INC",1]],"x":{"irs":{"r":1,"i":["364789202"],"z":["14723"]}}},
+{"s":"COMMUNITY IN PARTICULAR","n":[["COMMUNITY IN PARTICULAR INC",1]],"x":{"irs":{"r":1,"i":["934293868"],"z":["11225"]}}},
 {"s":"COMMUNITY INCLUSION","n":[["COMMUNITY INCLUSION INC",1]],"x":{"irs":{"r":1,"i":["311676018"],"z":["14701"]}}},
 {"s":"COMMUNITY INCLUSION DEVELOPMENT ALLIANCE","n":[["COMMUNITY INCLUSION & DEVELOPMENT ALLIANCE INC",4],["COMMUNITY INCLUSION & DEVELOPMENT ALLIANCE INC.",1]],"x":{"cbr":{"r":2,"a":50000,"l":"2026-04-24","i":["CT104020263175189","CT104020253083432"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-04-24","i":["CT104020263175189"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["COMMUNITY INCLUSION & DEVELOPMENT ALLIANCE INC."]},"irs":{"r":1,"i":["814707052"],"z":["11361"]}}},
 {"s":"COMMUNITY INITIATIVE OF NC","n":[["COMMUNITY INITIATIVE OF NC",1]],"x":{"irs":{"r":1,"i":["813983435"],"z":["10030"]}}},
@@ -346,7 +352,7 @@
 {"s":"COMPLETE INSULATION AND FIRESTOPPING","n":[["Complete Insulation and Firestopping Corp",1]],"x":{"dol":{"r":1,"i":["25-64SX1-CR"],"z":["11786"]}}},
 {"s":"COMPLETE LANDSCAPING MASONRY","n":[["Complete Landscaping & Masonry Corp.",1]],"x":{"dol":{"r":1,"i":["25-65RYO-CR"],"z":["11566"]}}},
 {"s":"COMPLETE MOVING INSTALLATION SERVICES","n":[["Complete Moving & Installation Services LLC",1]],"x":{"sbs":{"r":1,"i":["359612"],"z":["11590"],"p":["MBE"]}}},
-{"s":"COMPLETE OFFICE INTERIORS","n":[["COMPLETE OFFICE INTERIORS INC.",1],["Complete Office Interiors, Inc.",1]],"x":{"dol":{"r":1,"i":["25-64AAK-CR"],"z":["11746"]},"sca":{"r":1,"i":["COMPLETE OFFICE INTERIORS, INC."],"z":["11746"]}}},
+{"s":"COMPLETE OFFICE INTERIORS","n":[["COMPLETE OFFICE INTERIORS INC.",1],["Complete Office Interiors, Inc.",1]],"x":{"dol":{"r":1,"i":["26-64AAK-CR"],"z":["11746"]},"sca":{"r":1,"i":["COMPLETE OFFICE INTERIORS, INC."],"z":["11746"]}}},
 {"s":"COMPLETE PACKAGING AND SHIPPING SUPPLIES","n":[["Complete Packaging  and  Shipping Supplies, Inc.",4],["Complete Packaging  and  Shipping Supplies Inc.",1],["Complete Packaging and Shipping Supplies Inc.",1]],"x":{"ocp":{"r":6,"a":3093607.6,"l":"2016-06-09","c":6,"i":["20160602010","20110505004","20091124018","20091029004","20061222009"]}}},
 {"s":"COMPLETE PACKAGING SHIPPING","n":[["Complete Packaging Shipping",1]],"x":{"ocp":{"r":1,"a":188991.5,"l":"2016-02-29","i":["20160222021"]}}},
 {"s":"COMPLETE PERFECTION CONSTRUCTION","n":[["Complete Perfection Construction LLC",1]],"x":{"dol":{"r":1,"i":["26-66Z6S-CR"],"z":["12202"]}}},
@@ -651,7 +657,7 @@
 {"s":"CONCRETE CONSTRUCTION","n":[["Concrete Construction Corp",1]],"x":{"dol":{"r":1,"i":["25-67G7J-CR"],"z":["07601"]}}},
 {"s":"CONCRETE CRAFT OF BAY SHORE","d":[["Concrete Craft of Bay Shore",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-65AOZ-CR"],"z":["11718"]}}},
 {"s":"CONCRETE CUTTING","n":[["Concrete Cutting Company, Inc.",1]],"x":{"dol":{"r":1,"i":["26-64YSQ-CR"],"z":["10573"]}}},
-{"s":"CONCRETE CUTTING BREAKING","n":[["Concrete Cutting & Breaking Co.",1]],"x":{"dol":{"r":1,"i":["24-6394J-CR"],"z":["49512"]}}},
+{"s":"CONCRETE CUTTING BREAKING","n":[["Concrete Cutting & Breaking Co.",1]],"x":{"dol":{"r":1,"i":["26-6394J-CR"],"z":["49512"]}}},
 {"s":"CONCRETE FIXER","n":[["Concrete Fixer Corp",1]],"x":{"dol":{"r":1,"i":["26-9YRBO-CR"],"z":["07656"]}}},
 {"s":"CONCRETE GUY","n":[["Concrete Guy LLC",1]],"x":{"sbs":{"r":1,"i":["396859"],"z":["11423"],"p":["MBE"]}}},
 {"s":"CONCRETE INDUSTRY BOARD","n":[["CONCRETE INDUSTRY BOARD INC",1]],"x":{"irs":{"r":1,"i":["131797448"],"z":["11415"]}}},
@@ -1820,10 +1826,5 @@
 {"s":"CONGREGATION BEIS SHMUEL CHABAD","n":[["CONGREGATION BEIS SHMUEL CHABAD",1]],"x":{"irs":{"r":1,"i":["820575626"],"z":["11213"]}}},
 {"s":"CONGREGATION BEIS SHULIM","n":[["CONGREGATION BEIS SHULIM INC",1]],"x":{"irs":{"r":1,"i":["861711538"],"z":["11219"]}}},
 {"s":"CONGREGATION BEIS SOFRIM","n":[["CONGREGATION BEIS SOFRIM",1]],"x":{"irs":{"r":1,"i":["870990107"],"z":["10970"]}}},
-{"s":"CONGREGATION BEIS USHER","n":[["CONGREGATION BEIS USHER INC",1]],"x":{"irs":{"r":1,"i":["271109765"],"z":["11219"]}}},
-{"s":"CONGREGATION BEIS YAKOV","n":[["CONGREGATION BEIS YAKOV",1]],"x":{"irs":{"r":1,"i":["334078896"],"z":["11211"]}}},
-{"s":"CONGREGATION BEIS YISROEL PREMISHLAN","n":[["CONGREGATION BEIS YISROEL PREMISHLAN",1]],"x":{"irs":{"r":1,"i":["922018702"],"z":["10952"]}}},
-{"s":"CONGREGATION BEIS YOEL OHEL ALTE FAIGE","n":[["CONGREGATION BEIS YOEL OHEL ALTE FAIGE INC",1]],"x":{"irs":{"r":1,"i":["134186881"],"z":["11205"]}}},
-{"s":"CONGREGATION BEIS YOSHER","n":[["CONGREGATION BEIS YOSHER",1]],"x":{"irs":{"r":1,"i":["237411096"],"z":["11210"]}}},
-{"s":"CONGREGATION BEIT SIMCHAT TORAH","n":[["CONGREGATION BEIT SIMCHAT TORAH",2]],"x":{"cbr":{"r":1,"a":187500,"l":"2026-01-15","i":["CT106920268803747"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["237406899"],"z":["10001"]}}}
+{"s":"CONGREGATION BEIS USHER","n":[["CONGREGATION BEIS USHER INC",1]],"x":{"irs":{"r":1,"i":["271109765"],"z":["11219"]}}}
 ]}

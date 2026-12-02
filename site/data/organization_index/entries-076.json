@@ -1,4 +1,13 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":76,"first_ordinal":128332,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"6602ba9b558921a0","shard":76,"first_ordinal":128368,"entries":[
+{"s":"SEL-DM","n":[["SEL-DM LLC",61],["Sel-DM LLC",1]],"x":{"cbr":{"r":40,"a":1000000,"l":"2026-11-13","c":40,"i":["CT104020273046688","CT104020273042001","CT104020273041182","CT104020273041581","CT104020273031088"],"m":["Non-M/WBE","Hispanic American"]},"cbv":{"r":21,"l":"2026-11-13","c":21,"i":["CT104020273046688","CT104020273042001","CT104020273041182","CT104020273041581","CT104020273031088"],"m":["Hispanic American","Non-M/WBE"]},"sbs":{"r":1,"i":["396894"],"z":["10956"],"p":["MBE"]}}},
+{"s":"SELAH CITY CHURCH","n":[["SELAH CITY CHURCH INC",1]],"x":{"irs":{"r":1,"i":["844956852"],"z":["11756"]}}},
+{"s":"SELAH MINISTRIES","n":[["SELAH MINISTRIES",1],["SELAH MINISTRIES INC",1]],"x":{"irs":{"r":2,"i":["113625412","200826716"],"z":["10801","11693"]}}},
+{"s":"SELANDER FAMILY FOUNDATION","n":[["SELANDER FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["271444344"],"z":["12578"]}}},
+{"s":"SELBY GROUP","n":[["SELBY GROUP LLC",1]],"x":{"dbe":{"r":1,"i":["SELBY GROUP LLC"]}}},
+{"s":"SELBY SMITH","d":[["Selby & Smith",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["24-637BR-CR"],"z":["12204"]}}},
+{"s":"SELBY TRANSPORTATION","n":[["Selby Transportation Corp.",4],["Selby Transportation, Corp.",1]],"x":{"ocp":{"r":5,"a":7026106.1,"l":"2005-10-19","i":["20051013008","20051013010","20051013012","20050804016","20050804017"]}}},
+{"s":"SELDEN CIVIC ASSOCIATION","n":[["SELDEN CIVIC ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["113146250"],"z":["11784"]}}},
+{"s":"SELDEN FIRE DEPARTMENT EMERGENCY UNIT","n":[["SELDEN FIRE DEPARTMENT EMERGENCY UNIT INC",1]],"x":{"irs":{"r":1,"i":["274981753"],"z":["11784"]}}},
 {"s":"SELDEN VOLUNTEER EXEMPT FIREMENS BENEVOLENT ASSOCIATION","n":[["SELDEN VOLUNTEER EXEMPT FIREMENS BENEVOLENT ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["112665701"],"z":["11784"]}}},
 {"s":"SELDOM REST CONSTRUCTION","n":[["SELDOM REST CONSTRUCTION, INC.",1]],"x":{"dol":{"r":1,"i":["26-6797J-CR"],"z":["12566"]}}},
 {"s":"SELDOR CAPITAL","d":[["Seldor Capital",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["325030"],"z":["10005"],"p":["MBE"]}}},
@@ -12,7 +21,7 @@
 {"s":"SELECTA HVAC","d":[["Selecta HVAC",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-65FVN-CR"],"z":["11374"]}}},
 {"s":"SELECTA PTAC","d":[["Selecta PTAC",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["341864"],"z":["11374"],"p":["MBE","WBE"]}}},
 {"s":"SELECTA SOLUTIONS","n":[["SELECTA SOLUTIONS LLC",3],["Selecta Solutions LLC",2]],"x":{"cbr":{"r":2,"a":35160,"l":"2026-09-15","i":["CT105620271404006","CT105620251405164"],"m":["Hispanic American"]},"cbv":{"r":1,"l":"2026-09-15","i":["CT105620271404006"],"m":["Hispanic American"]},"sbs":{"r":1,"i":["341864"],"z":["11374"],"p":["MBE","WBE"]},"dol":{"r":1,"i":["25-65FVN-CR"],"z":["11374"]}}},
-{"s":"SELECTIVE INSURANCE COMPANY OF AMERICA","n":[["SELECTIVE INSURANCE COMPANY OF AMERICA",40]],"x":{"cbr":{"r":28,"a":5794345.69,"l":"2026-10-27","c":28,"i":["CT100220271405626","CT100220271403842","CT100220271400151","CT100220261416606","CT100220261414986"],"m":["Non-M/WBE"]},"cbv":{"r":11,"l":"2026-10-27","c":11,"i":["CT100220271405626","CT100220271403842","CT100220271400151","CT100220261416606","CT100220261414986"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["SELECTIVE INSURANCE COMPANY OF AMERICA"]}}},
+{"s":"SELECTIVE INSURANCE COMPANY OF AMERICA","n":[["SELECTIVE INSURANCE COMPANY OF AMERICA",39]],"x":{"cbr":{"r":28,"a":5794345.69,"l":"2026-10-27","c":28,"i":["CT100220271405626","CT100220271403842","CT100220271400151","CT100220261416606","CT100220261414986"],"m":["Non-M/WBE"]},"cbv":{"r":10,"l":"2026-10-27","c":10,"i":["CT100220271405626","CT100220271403842","CT100220271400151","CT100220261416606","CT100220261414986"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["SELECTIVE INSURANCE COMPANY OF AMERICA"]}}},
 {"s":"SELECTRIC ELECTRICAL CONTRACTING","n":[["SELECTRIC ELECTRICAL CONTRACTING CO., INC.",1],["Selectric Electrical Contracting Co. Inc.",1]],"x":{"dol":{"r":1,"i":["26-64BIX-CR"],"z":["10461"]},"sca":{"r":1,"i":["SELECTRIC ELECTRICAL CONTRACTING CO., INC."],"z":["11373"]}}},
 {"s":"SELEEN T SALEH","n":[["Seleen T Saleh LLC",1]],"x":{"sbs":{"r":1,"i":["345379"],"z":["11213"],"p":["WBE"]}}},
 {"s":"SELENA S GOURMET","n":[["Selena's Gourmet LLC",1]],"x":{"sbs":{"r":1,"i":["363986"],"z":["11101"],"p":["MBE","WBE"]}}},
@@ -1754,10 +1763,5 @@
 {"s":"SHONINGER-TANENBAUM FOUNDATION","n":[["SHONINGER-TANENBAUM FOUNDATION",1]],"x":{"irs":{"r":1,"i":["263341025"],"z":["10017"]}}},
 {"s":"SHOOT 4 THE MOON","n":[["SHOOT 4 THE MOON",1]],"x":{"irs":{"r":1,"i":["843758441"],"z":["10026"]}}},
 {"s":"SHOOT FOR THE STARS FOUNDATION","n":[["SHOOT FOR THE STARS FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["844903929"],"z":["11236"]}}},
-{"s":"SHOOT HOOPS NOT GUNS BASKETBALL ASS OCIATION","n":[["SHOOT HOOPS NOT GUNS BASKETBALL ASS OCIATION INC",1]],"x":{"irs":{"r":1,"i":["300094503"],"z":["11213"]}}},
-{"s":"SHOOT HOOPS NOT GUNS BROWER PARK ASSOCIATION","n":[["SHOOT HOOPS NOT GUNS BROWER PARK ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["934576079"],"z":["11216"]}}},
-{"s":"SHOOTIN SCHOOL","n":[["SHOOTIN SCHOOL INC",11],["Shootin School Inc.",3]],"x":{"ocp":{"r":3,"a":413415,"l":"2026-06-17","i":["20260611018","20240911108","20230815104"]},"cbr":{"r":5,"a":443415,"l":"2026-10-21","i":["CT104020273035825","CT126020278800784","CT104020263082161","CT104020263082557","CT126020258800393"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":516116,"l":"2024-09-10","i":["CT1-260-20258800393"]},"cbv":{"r":4,"l":"2026-10-21","i":["CT104020273035825","CT126020278800784","CT104020263082161","CT104020263082557"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["SHOOTIN SCHOOL INC"]}}},
-{"s":"SHOOTIN STARZZ INSTITUTE","n":[["SHOOTIN STARZZ INSTITUTE INC",1]],"x":{"irs":{"r":1,"i":["422640694"],"z":["14609"]}}},
-{"s":"SHOOTING STARZ","n":[["SHOOTING STARZ CORP",1]],"x":{"irs":{"r":1,"i":["921680157"],"z":["13066"]}}},
-{"s":"SHOP ALLEN STREET","n":[["SHOP ALLEN STREET INC",1]],"x":{"irs":{"r":1,"i":["331609938"],"z":["14202"]}}}
+{"s":"SHOOT HOOPS NOT GUNS BASKETBALL ASS OCIATION","n":[["SHOOT HOOPS NOT GUNS BASKETBALL ASS OCIATION INC",1]],"x":{"irs":{"r":1,"i":["300094503"],"z":["11213"]}}}
 ]}

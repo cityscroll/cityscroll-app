@@ -27,7 +27,7 @@
       "vintage_field": "generated_at",
       "vintage_basis": "single",
       "state": "measured",
-      "value": 20718,
+      "value": 20606,
       "reason": null
     },
     {
@@ -93,7 +93,7 @@
       "vintage_field": "generated_at",
       "vintage_basis": "single",
       "state": "measured",
-      "value": 869,
+      "value": 918,
       "reason": null
     },
     {
@@ -170,7 +170,7 @@
       "vintage_field": "generated_at",
       "vintage_basis": "single",
       "state": "measured",
-      "value": 150,
+      "value": 121,
       "reason": null
     },
     {
@@ -245,8 +245,8 @@
       "source_system": "checkbook_contracts",
       "source_contract_id": "checkbook-contracts",
       "registered": true,
-      "served_observations": 9617,
-      "declared_input_rows": 9617,
+      "served_observations": 9447,
+      "declared_input_rows": 9447,
       "specimen": {
         "source_observation_ref": "checkbook_contracts:contract:registered:CT100220261406692:NEW YORK STATE ASSOCIATION OF COUNTIES:prime-vendor:2025-12-03",
         "procurement_id": "procurement:contract:CT100220261406692",
@@ -451,7 +451,7 @@
             "unit_id": "exams",
             "route": "/browse/exams/",
             "served_records": 226,
-            "evidence_vintage": "2026-12-01T00:00:00.000Z"
+            "evidence_vintage": "2026-12-02T00:00:00.000Z"
           }
         ]
       }
@@ -532,7 +532,7 @@
             "unit_id": "registered-contracts",
             "route": "/browse/contracts/",
             "served_records": 30171,
-            "evidence_vintage": "2026-12-01T00:00:00.000Z"
+            "evidence_vintage": "2026-12-02T00:00:00.000Z"
           }
         ]
       }
@@ -646,7 +646,7 @@
             "unit_id": "staffing-notices",
             "route": "/browse/staffing/",
             "served_records": 80,
-            "evidence_vintage": "2026-11-30T19:26:57.067Z"
+            "evidence_vintage": "2026-12-02T03:45:27.335Z"
           }
         ]
       }
@@ -1025,8 +1025,8 @@
           {
             "unit_id": "board-meetings",
             "route": "/browse/meetings/",
-            "served_records": 869,
-            "evidence_vintage": "2026-11-30T19:04:23.289Z"
+            "served_records": 918,
+            "evidence_vintage": "2026-12-02T03:32:57.340Z"
           }
         ]
       }
@@ -1080,7 +1080,7 @@
             "unit_id": "committee-memberships",
             "route": "/browse/people/",
             "served_records": 1193,
-            "evidence_vintage": "2026-11-28T15:50:00.000Z"
+            "evidence_vintage": "2026-12-02T03:30:04.000Z"
           }
         ]
       }
@@ -1096,13 +1096,13 @@
             "unit_id": "officials",
             "route": "/browse/people/",
             "served_records": 215,
-            "evidence_vintage": "2026-11-30T19:19:26.503Z"
+            "evidence_vintage": "2026-12-02T03:45:16.167Z"
           },
           {
             "unit_id": "organizations",
             "route": "/browse/people/",
             "served_records": 1373,
-            "evidence_vintage": "2026-11-30T19:19:26.503Z"
+            "evidence_vintage": "2026-12-02T03:45:16.167Z"
           }
         ]
       }
@@ -1240,7 +1240,7 @@
             "unit_id": "oath-trial-sessions",
             "route": "/browse/meetings/",
             "served_records": 142,
-            "evidence_vintage": "2026-11-30T19:18:22.295Z"
+            "evidence_vintage": "2026-12-02T03:45:15.068Z"
           }
         ]
       }
@@ -1432,8 +1432,8 @@
           {
             "unit_id": "land-hearings",
             "route": "/browse/zoning/",
-            "served_records": 150,
-            "evidence_vintage": "2026-11-30T19:15:51.966Z"
+            "served_records": 121,
+            "evidence_vintage": "2026-12-02T03:43:59.148Z"
           }
         ]
       }
@@ -1462,7 +1462,7 @@
             "unit_id": "land-projects",
             "route": "/browse/zoning/",
             "served_records": 237,
-            "evidence_vintage": "2026-11-30T19:27:19.144Z"
+            "evidence_vintage": "2026-12-02T03:45:56.588Z"
           }
         ]
       }
