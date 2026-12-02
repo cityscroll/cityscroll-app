@@ -766,6 +766,7 @@
     "site/universal_search_federator.mjs",
     "site/universal_search_mandate_producer.mjs",
     "site/universal_search_relevance_ux.mjs",
+    "site/vendor_document.mjs",
     "site/vendor_footprint.mjs",
     "site/vendor_phase_spine.mjs",
     "site/vendor_search_producer.mjs",

@@ -14,6 +14,12 @@ import { renderMeetingOutcomesFirstPaint } from "./meeting_outcomes_static.mjs";
 import { renderMeetingDocument } from "./meeting_document.mjs";
 import { stampAgendaSegmentIds } from "./meeting_agenda_segments.mjs";
 import { renderProcurementDocument } from "./procurement_document.mjs";
+import {
+  buildVendorDocumentView,
+  readVendorContracts,
+  renderVendorDocument,
+} from "./vendor_document.mjs";
+import { vendorStem } from "./vendor_stem.mjs";
 import { isLifecycleStageList } from "./procurement_lifecycle_spine.mjs";
 import { lifecycleSpineAssetTags, renderProcurementLifecycleSpineHtml } from "./procurement_lifecycle_spine_view.mjs";
 import { buildProjectContextView, renderProjectContextHtml } from "./procurement_project_context.mjs";
@@ -1633,6 +1639,28 @@ function unavailableBrowseResponse(facet) {
   });
 }
 
+async function handleVendor(request, env, id) {
+  const stem = vendorStem(id);
+  if (stem.length < 3) {
+    return new Response("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Vendor not found · CityScroll</title></head><body><main><h1>Vendor not found</h1><p><a href=\"/browse/contracts/\">Browse contracts</a></p></main></body></html>", {
+      status: 404,
+      headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=60" },
+    });
+  }
+  const browse = await readVendorContracts(env, stem);
+  const view = buildVendorDocumentView(stem, browse);
+  const html = renderVendorDocument(view, { currentHref: request.url });
+  const headers = {
+    "Content-Type": "text/html; charset=utf-8",
+    "Cache-Control": view.state === "unavailable"
+      ? "no-store"
+      : "public, max-age=120, s-maxage=300, stale-while-revalidate=3600",
+    "X-Content-Type-Options": "nosniff",
+  };
+  const status = view.state === "unavailable" ? 503 : 200;
+  return request.method === "HEAD" ? new Response(null, { status, headers }) : new Response(html, { status, headers });
+}
+
 async function handleEntity(request, env, entity) {
   let id = entity.id;
   try { id = decodeURIComponent(entity.id); } catch (_error) { return new Response("Invalid entity id", { status: 400 }); }
@@ -1651,6 +1679,9 @@ async function handleEntity(request, env, entity) {
     }
   }
   const wantsInteractive = url.searchParams.has("tab");
+  // A vendor document is a standalone page projected from the Contracts read;
+  // only ?tab= keeps the interactive profile for its forecast and deep tabs.
+  if (entity.family === "vendors" && !wantsInteractive) return handleVendor(request, env, id);
   // Agency constellation documents are static-first (parcel-biography shape).
   // ?tab= keeps the interactive SPA profile for forecast/deep tabs. Only treat
   // a path hit as a constellation when the body is that document — ASSETS may
