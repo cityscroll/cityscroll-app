@@ -71,6 +71,7 @@ import {
 import { buildProcurementHandoffCopy, renderProcurementHandoffCopyHtml } from "./procurement_handoff_copy.mjs";
 import { projectProcurementFacts } from "./procurement_fact_projection.mjs";
 import { entityChipHTML, entityHref, entityRouteRef } from "./entity_pivot.mjs";
+import { constellationLink } from "./affordance_grammar.mjs";
 import { procurementSourceLinkItems } from "./procurement_source_links.mjs";
 import { buildSiteLifecycleContext, renderSiteLifecycleContext } from "./site_lifecycle_context.mjs";
 import { loadCommittedSiteLifecycleDocument } from "./site_lifecycle_artifacts.mjs";
@@ -241,15 +242,27 @@ function spineDuplicatesRemoved(events, spineHtml) {
  */
 function spineEntityLink(kind, label, object) {
   const ref = entityRouteRef(kind, label);
-  if (!ref || !entityHref({ ref, label })) return esc(label);
-  return entityChipHTML({
-    ref,
+  const href = ref ? entityHref({ ref, label }) : null;
+  if (!href) return esc(label);
+  const targetId = kind === "vendor" ? ref.replace(/^vendor:stem:/, "") : ref.replace(/^agency:id:/, "");
+  return constellationLink({
+    href,
     label,
-    link_confidence: "strong",
-    relation: kind === "agency" ? "contracting agency" : "contractor",
-  }, {
     signify: true,
-    source: { kind: "procurement", id: object?.procurement_id || "", name: "Procurement" },
+    className: "pivot entity-pivot",
+    attributes: {
+      "data-entity-ref": ref,
+      "data-link-confidence": "strong",
+      "data-relation": kind === "agency" ? "contracting agency" : "contractor",
+      "data-pivot-schema": "cityscroll.edge_summary.v1",
+      "data-pivot-status": "accepted",
+      "data-pivot-relation-label": kind === "agency" ? "contracting agency" : "contractor",
+      "data-pivot-target-kind": kind,
+      "data-pivot-target-id": decodeURIComponent(targetId),
+      "data-pivot-source-kind": "procurement",
+      "data-pivot-source-id": object?.procurement_id || "",
+    },
+    escape: esc,
   });
 }
 

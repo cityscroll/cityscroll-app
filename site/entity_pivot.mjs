@@ -184,7 +184,6 @@ export function entityChipHTML(entity = {}, options = {}) {
     href,
     label: displayLabel,
     className: classes,
-    signify: options.signify === true,
     attributes: {
       "data-entity-ref": entity.ref,
       "data-link-confidence": confidence,
