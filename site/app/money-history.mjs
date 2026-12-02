@@ -1153,7 +1153,7 @@ function renderDetail(r, chain, stats, loadContext = true){
   const dp = $("#dprint"); if(dp) dp.addEventListener("click", ()=>printCurrentView("notice", detailURL));
   // Assistant handoff stays off the Notice cold-path closure; it joins the one
   // tools disclosure after paint rather than minting a second one.
-  const toolsBody = $("#detail")?.querySelector?.("#notice-detail-more-tools .more-tools-content");
+  const toolsBody = $("#notice-detail-more-tools")?.querySelector?.(".more-tools-content");
   if (toolsBody && r.request_id) {
     import("../ai_context_handoff.mjs").then(({ buildNoticeAiContextHandoff, renderAiContextHandoffLink }) => {
       if (!toolsBody.isConnected) return;
