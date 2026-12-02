@@ -25,8 +25,11 @@ const searchReadModel = {
 
 test("the procurement facts row continues into the accepted agency and vendor entities", () => {
   const html = renderProcurementDocument(fixture.object, fixture.observations);
-  assert.match(html, /<dt>Agency<\/dt><dd><a[^>]+href="\/agencies\/homeless-services\/"[^>]*>[\s\S]*Homeless Services<\/a><\/dd>/);
-  assert.match(html, /<dt>Vendor<\/dt><dd><a[^>]+href="\/vendors\/BHRAGS%20HOME%20CARE\/"[^>]*>[\s\S]*BHRAGS HOME CARE CORP<\/a><\/dd>/);
+  // The lifecycle spine header names both parties as one-click links; the facts do not restate them.
+  assert.match(html, /data-lifecycle-entity="agency"[^>]*>[\s\S]*?<a[^>]+href="\/agencies\/homeless-services\/"[^>]*data-affordance-role="navigate"[^>]*>[\s\S]*Homeless Services[\s\S]*?<\/a>/);
+  assert.match(html, /data-lifecycle-entity="vendor"[^>]*>[\s\S]*?<a[^>]+href="\/vendors\/BHRAGS%20HOME%20CARE\/"[^>]*data-affordance-role="navigate"[^>]*>[\s\S]*BHRAGS HOME CARE CORP[\s\S]*?<\/a>/);
+  assert.doesNotMatch(html, /<dt>Agency<\/dt>|<dt>Vendor<\/dt>/);
+  assert.doesNotMatch(html, /◆/);
   assert.match(html, /data-pivot-schema="cityscroll\.edge_summary\.v1"/);
 });
 
@@ -78,9 +81,14 @@ test("A6: the document renderer delegates vendor normalization to the typed pivo
 test("A8: contract-fact links are keyboard-focusable and expose their literal values", () => {
   const html = renderProcurementDocument(fixture.object, fixture.observations);
   const facts = html.match(/<dl class="node-facts">[\s\S]*?<\/dl>/)?.[0] || "";
+  const entities = html.match(/<p class="lifecycle-entities">[\s\S]*?<\/p>/)?.[0] || "";
+  for (const [type, value] of [["agency", "Homeless Services"], ["vendor", "BHRAGS HOME CARE CORP"]]) {
+    const cell = entities.match(new RegExp(`data-lifecycle-entity="${type}"[^>]*>([\\s\\S]*?)</span>\\s*(?:<span class="lifecycle-entity"|$)`))?.[1] || entities;
+    assert.match(cell, /<a\b[^>]*href=/, `${type} stays an anchor with native keyboard focus`);
+    assert.doesNotMatch(cell, /tabindex="-1"/i, `${type} is not removed from the keyboard order`);
+    assert.match(cell, new RegExp(value), `${type} remains the accessible link name`);
+  }
   for (const [label, value] of [
-    ["Agency", "Homeless Services"],
-    ["Vendor", "BHRAGS HOME CARE CORP"],
     ["Contract ID", "CT107120258801626"],
     ["PIN / EPIN", "07124E0044001"],
   ]) {

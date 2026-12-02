@@ -349,7 +349,8 @@ test("the spine renders as a labelled tab list with a panel per stage", () => {
   }
   assert.equal((html.match(/aria-selected="true"/g) || []).length, 1);
   assert.match(html, /data-lifecycle-stage="plan" data-lifecycle-status="not_observed"/);
-  assert.match(html, /Not observed\. CityScroll has no retained official record/);
+  assert.match(html, /Not observed in retained official records\./);
+  assert.doesNotMatch(html, /CityScroll has no retained official record/);
   assert.match(html, /<span class="lifecycle-entity-type">Agency<\/span>/);
   assert.match(html, /<span class="lifecycle-entity-type">Vendor<\/span>/);
   assert.equal(renderProcurementLifecycleSpineHtml({ stages: [] }), "");

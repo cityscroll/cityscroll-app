@@ -163,11 +163,17 @@ def assert_contract_evidence(page, base: str, *, label: str, java_script_enabled
     page.wait_for_selector("main.node-document, main", state="visible")
     positions = _heading_positions(page)
     assert positions["facts"] >= 0, f"{label}: missing Contract facts"
-    assert positions["events"] >= 0, f"{label}: missing Observed events/stages"
     assert positions["sources"] >= 0, f"{label}: missing Sources"
-    assert positions["facts"] < positions["events"] < positions["sources"], (
-        f"{label}: hierarchy was facts={positions['facts']} events={positions['events']} sources={positions['sources']}"
-    )
+    # The chronology list is retired when the lifecycle spine already shows every
+    # event one-for-one; when it is present it still sits between facts and sources.
+    if positions["events"] >= 0:
+        assert positions["facts"] < positions["events"] < positions["sources"], (
+            f"{label}: hierarchy was facts={positions['facts']} events={positions['events']} sources={positions['sources']}"
+        )
+    else:
+        assert positions["facts"] < positions["sources"], (
+            f"{label}: hierarchy was facts={positions['facts']} sources={positions['sources']}"
+        )
 
     closed_text = page.evaluate(
         """() => {

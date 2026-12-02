@@ -10,6 +10,7 @@ import {
   PROCUREMENT_BROWSE_CAPABILITY_INDEX_SCHEMA,
   procurementBrowseCapabilityDetailShardCandidates,
 } from "./procurement_browse_capability_read.mjs";
+import { isContractSignalList } from "./procurement_contract_signals.mjs";
 
 const LIFECYCLE_STAGE_ORDER = ["plan", "solicitation", "award", "registered_contract", "payments"];
 const LIFECYCLE_STATUSES = ["observed", "not_observed", "discrepancy"];
@@ -59,6 +60,8 @@ export function lifecycleSpineFromDetail(detail) {
     lifecycle_stages: detail.lifecycle_stages,
     value_delta: detail.value_delta ?? null,
     related_counts: detail.related_counts ?? null,
+    // Additive: an older shard predates the signals and simply omits them.
+    ...(isContractSignalList(detail.contract_signals) ? { contract_signals: detail.contract_signals } : {}),
   };
 }
 

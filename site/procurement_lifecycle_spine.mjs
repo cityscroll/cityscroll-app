@@ -13,6 +13,7 @@
 import { procurementProcessEvents } from "./procurement_process_events.mjs";
 import { projectProcurementFacts } from "./procurement_fact_projection.mjs";
 import { resolveScopedPaymentSummary } from "./procurement_payment_place_context.mjs";
+import { deriveContractSignals } from "../capabilities/procurement_contract_signals.mjs";
 
 export const LIFECYCLE_SPINE_SCHEMA = "cityscroll.procurement_lifecycle_spine.v1";
 
@@ -53,6 +54,11 @@ const STAGE_BY_PROCESS_STATE = Object.freeze({
   registered: "registered_contract",
   payment: "payments",
 });
+
+/** The spine stage that shows this process event, or null when the spine does not place it. */
+export function spineStageOfEvent(event) {
+  return event?.source_observation_ref ? STAGE_BY_PROCESS_STATE[event?.state] || null : null;
+}
 
 const STATE_LABELS = Object.freeze({
   planned: "Planned",
@@ -328,6 +334,7 @@ export function buildProcurementLifecycleSpine(object = {}, observations = [], {
   }
 
   const stages = [];
+  let paidAmount = null;
   for (const stage of LIFECYCLE_STAGE_IDS) {
     const stageEvents = eventsByStage[stage];
     const payment = stage === "payments"
@@ -337,6 +344,7 @@ export function buildProcurementLifecycleSpine(object = {}, observations = [], {
         encumberedAmount: facts.encumberedAmount,
       })
       : null;
+    if (payment) paidAmount = payment.paidAmount ?? null;
     const hasPayment = payment?.paidAmount != null;
     if (!stageEvents.length && !hasPayment) {
       stages.push(notObservedStage(stage));
@@ -442,10 +450,19 @@ export function buildProcurementLifecycleSpine(object = {}, observations = [], {
     stages.push(entry);
   }
 
+  const valueDelta = valueDeltaFrom(facts, projection.entries);
   return {
     lifecycle_stages: stages,
-    value_delta: valueDeltaFrom(facts, projection.entries),
+    value_delta: valueDelta,
     related_counts: relatedCountsFor(facts.agency, agencyCounts),
+    contract_signals: deriveContractSignals({
+      method: facts.method,
+      startDate: facts.start_date || facts.startDate,
+      registrationDate: facts.registrationDate,
+      valueDelta,
+      paidAmount,
+      currentAmount: facts.currentAmount,
+    }),
   };
 }
 
@@ -457,6 +474,16 @@ export function attachProcurementLifecycleSpine(object, observations, options = 
   object.value_delta = spine.value_delta;
   object.related_counts = spine.related_counts;
   return object;
+}
+
+/**
+ * The executive signals for one contract, derived from the same facts the spine
+ * reads. They are not stored on the shared read model: every reader derives
+ * them through this one function, so a reader of an older model gets the same
+ * answer as a reader of the newest one and the tracked model never restales.
+ */
+export function contractSignalsFor(object, observations, options = {}) {
+  return buildProcurementLifecycleSpine(object, observations, options).contract_signals;
 }
 
 /** True when a stored value is a well-formed five-stage spine. */
@@ -480,7 +507,9 @@ export function defaultLifecycleStage(stages) {
 export function formatLifecycleAmount(value) {
   const number = finite(value);
   if (number == null) return null;
-  return `$${number.toLocaleString("en-US")}`;
+  // A figure with cents always shows two digits ($253,549.70, never $253,549.7).
+  const cents = Number.isInteger(number) ? undefined : { minimumFractionDigits: 2, maximumFractionDigits: 2 };
+  return `$${number.toLocaleString("en-US", cents)}`;
 }
 
 /** Short money form for a badge: $150.8K, $272.0K, $1.2M. */

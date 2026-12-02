@@ -51,7 +51,7 @@ import {
 import { extractSolicitationProcurementMethod } from "./solicitation_procurement_method.mjs";
 import { buildSolicitationMwbeView } from "./mwbe_goal_surface.mjs";
 import { buildPursuitSnapshot, renderPursuitSnapshotHtml } from "./procurement_pursuit_snapshot.mjs";
-import { buildProcurementLifecycleSpine, isLifecycleStageList } from "./procurement_lifecycle_spine.mjs";
+import { buildProcurementLifecycleSpine, isLifecycleStageList, spineStageOfEvent } from "./procurement_lifecycle_spine.mjs";
 import { lifecycleSpineAssetTags, renderProcurementLifecycleSpineHtml } from "./procurement_lifecycle_spine_view.mjs";
 import { buyerHistoryComparisonFromSolicitation } from "./buyer_history_pursuit_comparison.mjs";
 import {
@@ -209,6 +209,48 @@ function procurementFactValue(facts, kind, value, object) {
     return `${esc(entry.value || label)} <span class="procurement-date-basis" data-date-basis="${esc(entry.date_basis)}">(basis: ${esc(entry.date_basis)})</span>`;
   }
   return esc(entry?.value || label);
+}
+
+// Stages whose date, amount and source record the spine states in full. The
+// plan and solicitation chronology (opening, questions, closing) stays below.
+const SPINE_RESTATED_STAGES = new Set(["award", "registered_contract", "payments"]);
+
+/**
+ * The process events to list below the spine. The list is a chronology, so it
+ * is kept whole or not at all: it is dropped only when every event is the sole
+ * event on an award, registration or payment stage, where the spine already
+ * shows its date, amount and source record.
+ */
+function spineDuplicatesRemoved(events, spineHtml) {
+  if (!spineHtml || !Array.isArray(events) || !events.length) return events;
+  const perStage = new Map();
+  for (const event of events) {
+    const stage = spineStageOfEvent(event);
+    perStage.set(stage, (perStage.get(stage) || 0) + 1);
+  }
+  const restated = events.every((event) => {
+    const stage = spineStageOfEvent(event);
+    return stage && SPINE_RESTATED_STAGES.has(stage) && perStage.get(stage) === 1;
+  });
+  return restated ? [] : events;
+}
+
+/**
+ * The agency or vendor named in the spine header, as a one-click link to its
+ * page. A name that resolves to no entity page stays plain text.
+ */
+function spineEntityLink(kind, label, object) {
+  const ref = entityRouteRef(kind, label);
+  if (!ref || !entityHref({ ref, label })) return esc(label);
+  return entityChipHTML({
+    ref,
+    label,
+    link_confidence: "strong",
+    relation: kind === "agency" ? "contracting agency" : "contractor",
+  }, {
+    signify: true,
+    source: { kind: "procurement", id: object?.procurement_id || "", name: "Procurement" },
+  });
 }
 
 export function procurementContractWatchHref(procurementId) {
@@ -736,23 +778,36 @@ export function renderProcurementDocument(object = {}, observations = [], {
   // The canonical five-stage spine. A stored projection is used as published;
   // it is only recomputed when exact-contract payment evidence is in hand, so
   // the payments stage and the "Contract payments" section share one figure.
+  // A stored projection is used as published; the signals are always derived
+  // from the same facts, so they never depend on how new the stored model is.
+  const builtSpine = buildProcurementLifecycleSpine(object, observations, { paymentEvidence });
   const lifecycleSpine = isLifecycleStageList(object?.lifecycle_stages) && !paymentEvidence
-    ? { lifecycle_stages: object.lifecycle_stages, value_delta: object.value_delta || null }
-    : buildProcurementLifecycleSpine(object, observations, { paymentEvidence });
+    ? { lifecycle_stages: object.lifecycle_stages, value_delta: object.value_delta || null, contract_signals: builtSpine.contract_signals }
+    : builtSpine;
   const lifecycleSpineHtml = renderProcurementLifecycleSpineHtml({
     stages: lifecycleSpine.lifecycle_stages,
     valueDelta: lifecycleSpine.value_delta,
+    signals: lifecycleSpine.contract_signals,
     events: object?.process_events,
     entities: [
-      // Typed names only: the linked entity pivots stay in "Contract facts" below.
-      facts.agency ? { type: "Agency", html: esc(facts.agency) } : null,
-      facts.vendor ? { type: "Vendor", html: esc(facts.vendor) } : null,
+      facts.agency ? { type: "Agency", html: spineEntityLink("agency", facts.agency, object) } : null,
+      facts.vendor ? { type: "Vendor", html: spineEntityLink("vendor", facts.vendor, object) } : null,
     ].filter(Boolean),
   });
-  const factRows = [
-    ["Agency", facts.agency, "agency"], ["Vendor", facts.vendor, "vendor"], ["Amount", facts.amount],
+  // The generic "Amount" row is dropped when a more specific row (original,
+  // current, action, paid or encumbered) already states the same figure.
+  const specificAmountRows = [
     ["Original contract amount", facts.originalAmount], ["Current contract total", facts.currentAmount],
-    ["Action amount", facts.actionAmount], ["Paid amount", facts.paidAmount], ["Encumbered amount", facts.encumberedAmount],
+    ["Action amount", facts.actionAmount], ["Paid amount", facts.paidAmount],
+    ["Encumbered amount", facts.encumberedAmount],
+  ].filter(([, value]) => value);
+  const factAmountRows = [
+    ...(facts.amount && !specificAmountRows.some(([, value]) => value === facts.amount) ? [["Amount", facts.amount]] : []),
+    ...specificAmountRows,
+  ];
+  const factRows = [
+    // Agency and vendor lead the lifecycle spine above as links, so they are not restated here.
+    ...factAmountRows,
     ["Award date", facts.awardDate, "award_date"], ["Award-notice publication", facts.noticePublicationDate, "notice_publication_date"],
     ["PASSPort contract number", facts.contractNumber], ["Method", facts.method], ["Contract type", facts.contractType],
     ["Program", facts.program], ["Industry", facts.industry],
@@ -869,7 +924,9 @@ ${renderNodeSection({
   heading: "Observed events",
   headingId: "procurement-process",
   extraClass: "procurement-process",
-  body: renderProcurementProcessEvents(object?.process_events),
+  // When the spine shows every event one-for-one, the list below would only
+  // repeat it; any other chronology stays whole.
+  body: renderProcurementProcessEvents(spineDuplicatesRemoved(object?.process_events, lifecycleSpineHtml)),
 })}
 ${renderNodeSection({
   heading: "Observed stages",

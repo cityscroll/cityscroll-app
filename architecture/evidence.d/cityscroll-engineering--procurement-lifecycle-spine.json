@@ -36,6 +36,14 @@
     {
       "id": "procurement-lifecycle-spine-browser-fixture",
       "path": "test/functional/assets/lifecycle_spine_pages.mjs"
+    },
+    {
+      "id": "procurement-contract-signals",
+      "path": "capabilities/procurement_contract_signals.mjs"
+    },
+    {
+      "id": "procurement-contract-signals-tests",
+      "path": "test/procurement_contract_signals.test.mjs"
     }
   ]
 }

@@ -554,7 +554,9 @@ test("served procurement route reads one bounded shard and preserves the complet
     assert.match(html, /Contract start<\/dt><dd>2023-10-11/);
     assert.match(html, /Contract end<\/dt><dd>2026-06-30/);
     assert.match(html, /Registration date<\/dt><dd>2024-08-28/);
-    assert.match(html, /Observed events[\s\S]*2024-09-05/);
+    // Both events sit alone on their spine stage, so the spine reads them and no second list restates them.
+    assert.doesNotMatch(html, /<h2[^>]*>Observed events<\/h2>/);
+    assert.match(html, /data-lifecycle-date="2024-09-05"/);
     assert.doesNotMatch(html, /Lookup not run/);
     assert.doesNotMatch(html, /NYS ABO/);
     assert.doesNotMatch(html, /procurement-opportunity-window|procurement-opportunity-month/);
