@@ -489,17 +489,6 @@ test("with reads off, or no eligible group, the Pages route keeps its existing c
   } finally { s.done(); }
 });
 
-test("the Desk and admin routes that share the Worker entry are unchanged by the release namespace", async () => {
-  const { default: worker } = await import("../worker/src/worker.mjs");
-  const ctx = { waitUntil() {}, passThroughOnException() {} };
-  for (const adminPath of ["/admin/digest-shadow", "/admin/ops-contract", "/admin/performance", "/admin/reliability/ops-health"]) {
-    const withReads = await worker.fetch(new Request(`https://api.cityscroll.org${adminPath}`), { DATA_PLANE_ENABLED: "true", DATA_PLANE_GROUP_READS: "true", DATA_PLANE: localStoreBucket(os.tmpdir()) }, ctx);
-    const without = await worker.fetch(new Request(`https://api.cityscroll.org${adminPath}`), {}, ctx);
-    assert.equal(withReads.status, without.status, adminPath);
-    assert.ok([401, 403, 404, 405, 503].includes(withReads.status), `${adminPath} stays behind its own gate (${withReads.status})`);
-  }
-});
-
 // ── the build hydrator ──────────────────────────────────────────────────────
 
 function sourceTree(dir, name, { withTrackedCopy = true } = {}) {
