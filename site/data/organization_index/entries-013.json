@@ -1,4 +1,5 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":13,"first_ordinal":21591,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"6602ba9b558921a0","shard":13,"first_ordinal":21597,"entries":[
+{"s":"BROOKLYN SECTION NATIONAL COUNCIL OF JEWISH WOMEN","n":[["BROOKLYN SECTION NATIONAL COUNCIL OF JEWISH WOMEN INC",5],["Brooklyn Section National Council of Jewish Women Inc.",3],["BROOKLYN SECTION NATIONAL COUNCIL OF JEWISH WOMEN",1]],"x":{"ocp":{"r":3,"a":6401907,"l":"2025-01-14","i":["20250108017","20220113108","20191023005"]},"cbr":{"r":2,"a":3547641,"l":"2026-06-05","i":["CT112520278800365","CT112520258803863"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":6088667,"l":"2025-01-07","i":["CT1-125-20258803863","CT1-125-20228804634"]},"cbv":{"r":1,"l":"2026-06-05","i":["CT112520278800365"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["BROOKLYN SECTION NATIONAL COUNCIL OF JEWISH WOMEN"]}}},
 {"s":"BROOKLYN SECTIONAL NATIONAL COUNCIL OF JEWISH WOMEN","n":[["Brooklyn Sectional National Council of Jewish Women",1]],"x":{"ocp":{"r":1,"a":1450710,"l":"2026-06-12","i":["20260608020"]}}},
 {"s":"BROOKLYN SELTZER MUSEUM","n":[["BROOKLYN SELTZER MUSEUM INC",1]],"x":{"irs":{"r":1,"i":["932597311"],"z":["11208"]}}},
 {"s":"BROOKLYN SERVICE ASSOCIATION","n":[["BROOKLYN SERVICE ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["474736310"],"z":["11215"]}}},
@@ -380,7 +381,7 @@
 {"s":"BRYAN GALLAGHER MEMORIAL FOUNDATION","n":[["BRYAN GALLAGHER MEMORIAL FOUNDATION",1]],"x":{"irs":{"r":1,"i":["813616458"],"z":["11716"]}}},
 {"s":"BRYAN JACOBSON FOUNDATION","n":[["BRYAN JACOBSON FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["455336027"],"z":["10150"]}}},
 {"s":"BRYAN M LAWRENCE FOUNDATION","n":[["BRYAN M LAWRENCE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["161608701"],"z":["14215"]}}},
-{"s":"BRYAN ROUNDS","n":[["Bryan Rounds",1]],"x":{"dol":{"r":1,"i":["25-65Y44-CR"],"z":["12885"]}}},
+{"s":"BRYAN ROUNDS","n":[["Bryan Rounds",1]],"x":{"dol":{"r":1,"i":["26-65Y44-CR"],"z":["12885"]}}},
 {"s":"BRYAN S EDUCATIONAL CENTER","n":[["BRYAN'S EDUCATIONAL CENTER INC",1]],"x":{"dbe":{"r":1,"i":["BRYAN'S EDUCATIONAL CENTER INC"]}}},
 {"s":"BRYAN S QUALITY PLUS","n":[["Bryan's Quality Plus LLC",1]],"x":{"sbs":{"r":1,"i":["6611"],"z":["11510"],"p":["MBE","WBE"]}}},
 {"s":"BRYAN W MARTIN SCHOLARSHIP","n":[["BRYAN W MARTIN SCHOLARSHIP",1]],"x":{"irs":{"r":1,"i":["933434522"],"z":["12020"]}}},
@@ -1616,7 +1617,7 @@
 {"s":"C JAMES PLUMBING HEATING","n":[["C. James Plumbing & Heating",2],["C JAMES PLUMBING & HEATING INC",1],["C. JAMES PLUMBING & HEATING, INC.",1],["C. James Plumbing & Heating, Inc",1],["C. James Plumbing & Heating, Inc.",1],["C.James Plumbing & Heating",1]],"x":{"ocp":{"r":5,"a":576790,"l":"2003-08-04","i":["20030725002","20030725003","20030725005","20030626030","20030626033"]},"cbr":{"r":1,"a":32900,"l":"2025-02-26","i":["CT180620251409796"],"m":["Black American"]},"dol":{"r":1,"i":["25-65KQG-CR"],"z":["10457"]}}},
 {"s":"C JAY MOORHEAD FOUNDATION","n":[["C JAY MOORHEAD FOUNDATION",1]],"x":{"irs":{"r":1,"i":["264237776"],"z":["10019"]}}},
 {"s":"C K C ONITSHA ALUMNI ASSOCIATION IN AMERICA","n":[["C K C ONITSHA ALUMNI ASSOCIATION IN AMERICA INC",1]],"x":{"irs":{"r":1,"i":["311717143"],"z":["11788"]}}},
-{"s":"C K INSULATION","n":[["C & K Insulation, Inc.",1]],"x":{"dol":{"r":1,"i":["24-637BQ-CR"],"z":["13905"]}}},
+{"s":"C K INSULATION","n":[["C&K Insulation, Inc.",1]],"x":{"dol":{"r":1,"i":["26-637BQ-CR"],"z":["13905"]}}},
 {"s":"C K UNITED SHEET METAL AND MECHANICAL","n":[["C&K United Sheet Metal and Mechanical, Inc.",1]],"x":{"dol":{"r":1,"i":["26-69B1Q-CR"],"z":["47716"]}}},
 {"s":"C KAUFFMAN TW J B KAUFFMAN LIBRARY","n":[["C KAUFFMAN TW J B KAUFFMAN LIBRARY",1]],"x":{"irs":{"r":1,"i":["256413444"],"z":["14240"]}}},
 {"s":"C KENNETH IMPORTS","n":[["C KENNETH IMPORTS INC",1]],"x":{"dbe":{"r":1,"i":["C KENNETH IMPORTS INC"]}}},
@@ -1715,12 +1716,5 @@
 {"s":"C W SITE DEVELOPMENT","n":[["C.W. SITE DEVELOPMENT, LLC",1]],"x":{"dol":{"r":1,"i":["24-64F5X-CR"],"z":["13028"]}}},
 {"s":"C Y FOUNDATION","n":[["C & Y FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["043666136"],"z":["11559"]}}},
 {"s":"C Y LIPSCHITZ FAMILY FOUNDATION","n":[["C & Y LIPSCHITZ FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["260848399"],"z":["11204"]}}},
-{"s":"C Y S PROPERTIES","n":[["C Y S PROPERTIES INC",1]],"x":{"irs":{"r":1,"i":["161457922"],"z":["14620"]}}},
-{"s":"C-DIVE L L C","n":[["C-Dive, L.L.C.",1]],"x":{"dol":{"r":1,"i":["26-9YJ9G-CR"],"z":["70361"]}}},
-{"s":"C-FAM","n":[["C-FAM INC",1]],"x":{"irs":{"r":1,"i":["133964076"],"z":["10163"]}}},
-{"s":"C-HP COVE","n":[["C-HP COVE INC",1]],"x":{"irs":{"r":1,"i":["521949584"],"z":["10168"]}}},
-{"s":"C-MOR","n":[["C-Mor Company",1]],"x":{"ocp":{"r":1,"a":8080,"l":"2003-03-14","i":["20030311036"]}}},
-{"s":"C-SHORE FOUNDATION","n":[["C-SHORE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["842273907"],"z":["11758"]}}},
-{"s":"C-SQUARED CONSTRUCTORS","n":[["C-Squared Constructors, LLC",1]],"x":{"dol":{"r":1,"i":["25-64ZGR-CR"],"z":["12831"]}}},
-{"s":"C-SUITE CONSULTING","n":[["C-SUITE CONSULTING INC.",1]],"x":{"sbs":{"r":1,"i":["395662"],"z":["11416"],"p":["MBE","WBE"]}}}
+{"s":"C Y S PROPERTIES","n":[["C Y S PROPERTIES INC",1]],"x":{"irs":{"r":1,"i":["161457922"],"z":["14620"]}}}
 ]}

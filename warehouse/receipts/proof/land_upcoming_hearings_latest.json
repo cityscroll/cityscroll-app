@@ -1,26 +1,26 @@
 {
   "schema_version": 2,
   "kind": "land_upcoming_hearings_materialization",
-  "observed_at": "2026-11-30T19:15:51.966Z",
+  "observed_at": "2026-12-02T03:43:59.148Z",
   "method": "zap_published_hearing_sweep_v2",
   "mode": "live",
   "projects_listed": 234,
   "projects_fetched": 234,
   "projects_failed": 0,
   "unavailable_project_ids": [],
-  "hearings_extracted": 392,
-  "disposition_hearings_extracted": 80,
-  "milestone_hearings_extracted": 312,
-  "before_upcoming_count": 6,
-  "milestone_upcoming_count": 144,
-  "incremental_milestone_count": 144,
+  "hearings_extracted": 395,
+  "disposition_hearings_extracted": 85,
+  "milestone_hearings_extracted": 310,
+  "before_upcoming_count": 5,
+  "milestone_upcoming_count": 116,
+  "incremental_milestone_count": 116,
   "accepted_milestone_classes": {
-    "cpc_pre_hearing_review_session": 77,
-    "cpc_public_hearing": 67
+    "cpc_pre_hearing_review_session": 50,
+    "cpc_public_hearing": 66
   },
-  "published_meeting_dates_evaluated": 823,
-  "hearing_shaped_candidates_reviewed": 797,
-  "upcoming_count": 150,
+  "published_meeting_dates_evaluated": 818,
+  "hearing_shaped_candidates_reviewed": 792,
+  "upcoming_count": 121,
   "statuses": [
     "In Public Review",
     "Noticed",
@@ -32,16 +32,16 @@
   "sample_project_ids": [
     "2019K0147",
     "2021K0261",
-    "2021Q0439",
-    "2022K0252",
     "2022Q0248",
     "2023Q0144",
-    "2023Q0303",
-    "2023Q0424",
     "2023X0140",
     "2024M0194",
     "2024Q0325",
-    "2024R0425"
+    "2024R0425",
+    "2024X0210",
+    "2025K0305",
+    "2025K0306",
+    "2025M0360"
   ],
   "reviewed_false_positive_sample": [
     {

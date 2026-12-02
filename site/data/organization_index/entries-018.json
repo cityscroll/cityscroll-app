@@ -1,4 +1,8 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":18,"first_ordinal":30097,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"6602ba9b558921a0","shard":18,"first_ordinal":30101,"entries":[
+{"s":"CHURCH OF GOD IN JESUS CHRIST","n":[["CHURCH OF GOD IN JESUS CHRIST",1]],"x":{"irs":{"r":1,"i":["237311020"],"z":["14208"]}}},
+{"s":"CHURCH OF GOD IN NEW YORK","n":[["CHURCH OF GOD IN NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["061218301"],"z":["11375"]}}},
+{"s":"CHURCH OF GOD IN THE LORD JESUS CHRIST","n":[["CHURCH OF GOD IN THE LORD JESUS CHRIST INC",1]],"x":{"irs":{"r":1,"i":["113141169"],"z":["11203"]}}},
+{"s":"CHURCH OF GOD IN UNITY OF ROCHESTER NEW YORK","n":[["CHURCH OF GOD IN UNITY OF ROCHESTER NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["161458090"],"z":["14611"]}}},
 {"s":"CHURCH OF GOD INTERNATIONAL MEMBERS IN NEW YORK","n":[["CHURCH OF GOD INTERNATIONAL MEMBERS IN NEW YORK",1]],"x":{"irs":{"r":1,"i":["474092906"],"z":["11357"]}}},
 {"s":"CHURCH OF GOD JESUS IS COMING SOON","n":[["CHURCH OF GOD JESUS IS COMING SOON",1]],"x":{"irs":{"r":1,"i":["112674542"],"z":["11203"]}}},
 {"s":"CHURCH OF GOD LAST DAYS MINISTRIES","n":[["CHURCH OF GOD LAST DAYS MINISTRIES",1]],"x":{"irs":{"r":1,"i":["813631130"],"z":["11221"]}}},
@@ -547,7 +551,7 @@
 {"s":"CITIZENS COMMITTEE FOR ANIMAL RIGHTS","n":[["CITIZENS COMMITTEE FOR ANIMAL RIGHTS INC",1]],"x":{"irs":{"r":1,"i":["113193767"],"z":["11372"]}}},
 {"s":"CITIZENS COMMITTEE FOR CHILDREN","n":[["CITIZENS COMMITTEE FOR CHILDREN OF NEW YORK",1],["CITIZENS' COMMITTEE FOR CHILDREN OF NEW YORK INC",1]],"x":{"dbe":{"r":1,"i":["CITIZENS' COMMITTEE FOR CHILDREN OF NEW YORK INC"]},"irs":{"r":1,"i":["135618593"],"z":["10005"]}}},
 {"s":"CITIZENS COMMITTEE FOR GREENWICH YOUTH","n":[["CITIZENS COMMITTEE FOR GREENWICH YOUTH INC",1]],"x":{"irs":{"r":1,"i":["271232182"],"z":["12834"]}}},
-{"s":"CITIZENS COMMITTEE FOR NEW YORK CITY","n":[["CITIZENS COMMITTEE FOR NEW YORK CITY INC",24]],"x":{"ocp":{"r":2,"a":85000000,"l":"2024-09-18","i":["20240912110","20230516103"]},"cbr":{"r":15,"a":67208020.33,"l":"2026-09-29","c":15,"i":["CTA181620277201367","CTA106320277201066","CTA185820267207021","MMA185820268807623","CTA181620267202101"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":56408700,"l":"2024-09-11","i":["CT1-017-20258802220","MMA1-017-20238803744"]},"cbv":{"r":3,"l":"2026-09-29","i":["CTA181620277201367","CTA106320277201066","MMA185820268807623"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["CITIZENS COMMITTEE FOR NEW YORK CITY INC"]},"irs":{"r":1,"i":["510171818"],"z":["10035"]}}},
+{"s":"CITIZENS COMMITTEE FOR NEW YORK CITY","n":[["CITIZENS COMMITTEE FOR NEW YORK CITY INC",23]],"x":{"ocp":{"r":2,"a":85000000,"l":"2024-09-18","i":["20240912110","20230516103"]},"cbr":{"r":15,"a":67208020.33,"l":"2026-09-29","c":15,"i":["CTA181620277201367","CTA106320277201066","CTA185820267207021","MMA185820268807623","CTA181620267202101"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":56408700,"l":"2024-09-11","i":["CT1-017-20258802220","MMA1-017-20238803744"]},"cbv":{"r":2,"l":"2026-09-29","i":["CTA181620277201367","CTA106320277201066"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["CITIZENS COMMITTEE FOR NEW YORK CITY INC"]},"irs":{"r":1,"i":["510171818"],"z":["10035"]}}},
 {"s":"CITIZENS CONCERNED FOR CHILDREN","n":[["CITIZENS CONCERNED FOR CHILDREN",1]],"x":{"irs":{"r":1,"i":["222596779"],"z":["14850"]}}},
 {"s":"CITIZENS CRIME COMMISSION OF NEW YORK CITY","n":[["CITIZENS CRIME COMMISSION OF NEW YORK CITY INC",1]],"x":{"irs":{"r":1,"i":["132954537"],"z":["10169"]}}},
 {"s":"CITIZENS EMERGENCY RESPONSE NETWORK","n":[["CITIZENS EMERGENCY RESPONSE NETWORK INC",1]],"x":{"irs":{"r":1,"i":["455191523"],"z":["10456"]}}},
@@ -815,6 +819,7 @@
 {"s":"CITYKIDS FOUNDATION","n":[["CITYKIDS FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["133453226"],"z":["10016"]}}},
 {"s":"CITYLAX","n":[["CITYLAX INC",1]],"x":{"irs":{"r":1,"i":["204531166"],"z":["10024"]}}},
 {"s":"CITYLIGHTS COMMUNITY","n":[["CITYLIGHTS COMMUNITY INC",1]],"x":{"irs":{"r":1,"i":["352532749"],"z":["10026"]}}},
+{"s":"CITYLINE CONSTRUCTION GROUP","n":[["CityLine Construction Group Inc.",1]],"x":{"dol":{"r":1,"i":["26-9YAUS-CR"],"z":["10463"]}}},
 {"s":"CITYMARK STRIPING","n":[["Citymark Striping LLC",2]],"x":{"sbs":{"r":1,"i":["388576"],"z":["12180"],"p":["WBE"]},"dol":{"r":1,"i":["25-64K57-CR"],"z":["12212"]}}},
 {"s":"CITYMART US","n":[["CityMart US, Inc.",1]],"x":{"ocp":{"r":1,"a":180000,"l":"2015-08-13","i":["20150806003"]}}},
 {"s":"CITYMD CARES","n":[["CITYMD CARES INC",1]],"x":{"irs":{"r":1,"i":["384088235"],"z":["10105"]}}},
@@ -1558,11 +1563,5 @@
 {"s":"CLOONEY FOUNDATION FOR JUSTICE","n":[["CLOONEY FOUNDATION FOR JUSTICE",1]],"x":{"irs":{"r":1,"i":["813006634"],"z":["10016"]}}},
 {"s":"CLOPAY NATIONAL ACCOUNTS","d":[["Clopay National Accounts",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-64XPV-CR"],"z":["18705"]}}},
 {"s":"CLOPONS SAVE HAVEN RESCUE","n":[["CLOPONS SAVE HAVEN RESCUE",1]],"x":{"irs":{"r":1,"i":["811654790"],"z":["12601"]}}},
-{"s":"CLOPP HOISINGTON","n":[["CLOPP & HOISINGTON, LLC",1]],"x":{"dol":{"r":1,"i":["25-6H1TB-CR"],"z":["16350"]}}},
-{"s":"CLOS","d":[["CLOS, Inc",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-65VJX-CR"],"z":["11952"]}}},
-{"s":"CLOSE ENCOUNTERS WITH MUSIC","n":[["CLOSE ENCOUNTERS WITH MUSIC INC",1]],"x":{"irs":{"r":1,"i":["141783014"],"z":["12165"]}}},
-{"s":"CLOSED FRAME PRODUCTIONS","n":[["Closed Frame Productions LLC",1]],"x":{"sbs":{"r":1,"i":["362821"],"z":["10016"],"p":["WBE"]}}},
-{"s":"CLOSED LOOP FOUNDATION","n":[["CLOSED LOOP FOUNDATION",1]],"x":{"irs":{"r":1,"i":["472452889"],"z":["10106"]}}},
-{"s":"CLOSELY CRAFTED","n":[["CLOSELY CRAFTED INC",1]],"x":{"irs":{"r":1,"i":["872043548"],"z":["10013"]}}},
-{"s":"CLOSET D REINA","n":[["CLOSET D REINA",1]],"x":{"irs":{"r":1,"i":["831482744"],"z":["10705"]}}}
+{"s":"CLOPP HOISINGTON","n":[["CLOPP & HOISINGTON, LLC",1]],"x":{"dol":{"r":1,"i":["25-6H1TB-CR"],"z":["16350"]}}}
 ]}

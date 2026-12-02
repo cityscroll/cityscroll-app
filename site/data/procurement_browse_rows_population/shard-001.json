@@ -4,1356 +4,6 @@
   "shard_id": "001",
   "rows": [
     {
-      "procurement_id": "procurement:contract:CT181620248806416",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248806416",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240322120",
-        "passport_public_contracts:contract:81624W0039001:5081414"
-      ],
-      "request_id": "20240322120",
-      "start_date": "2024-01-01",
-      "end_date": "2026-12-31",
-      "agency_id": null,
-      "agency_name": "Chief Medical Examiner",
-      "short_title": "SWARMP CONSULTANT",
-      "pin": "81624W0039001",
-      "contract_id": "CT181620248806416",
-      "contract_amount": 586854,
-      "vendor_name": "ZI ENGINEERING PC",
-      "official_url": null,
-      "selection_method_description": "MWBE Non Competitive Small Purchase",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Chief Medical Examiner · ZI ENGINEERING PC · $586,854",
-      "notice_evidence": [
-        {
-          "request_id": "20240322120",
-          "type_of_notice_description": "Award",
-          "short_title": "SWARMP CONSULTANT",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-03-29",
-          "href": "/notices/20240322120"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248806567",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248806567",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240508104",
-        "passport_public_contracts:contract:81623N0050001:4958120"
-      ],
-      "request_id": "20240508104",
-      "start_date": "2023-06-03",
-      "end_date": "2024-06-02",
-      "agency_id": null,
-      "agency_name": "Health and Mental Hygiene",
-      "short_title": "Disease Diagnostic testing in NYC SNFs",
-      "pin": "81623N0050001",
-      "contract_id": "CT181620248806567",
-      "contract_amount": 6500000,
-      "vendor_name": "HEALTHQUEST ESOTERICS INC",
-      "official_url": null,
-      "selection_method_description": "Negotiated Acquisition",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Health and Mental Hygiene · HEALTHQUEST ESOTERICS INC · $6,500,000",
-      "notice_evidence": [
-        {
-          "request_id": "20240508104",
-          "type_of_notice_description": "Award",
-          "short_title": "Disease Diagnostic testing in NYC SNFs",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-05-14",
-          "href": "/notices/20240508104"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248806725",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248806725",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240502107",
-        "passport_public_contracts:contract:81624P0007001:4657202"
-      ],
-      "request_id": "20240502107",
-      "start_date": "2024-03-01",
-      "end_date": "2033-02-28",
-      "agency_id": null,
-      "agency_name": "Health and Mental Hygiene",
-      "short_title": "NY 15/15 CONGREGATE SUPPORTIVE HOUSING SERVICES FOR SINGLE ADULTS (GROUP 28)",
-      "pin": "81624P0007001",
-      "contract_id": "CT181620248806725",
-      "contract_amount": 15946875,
-      "vendor_name": "Lantern Community Services Inc.",
-      "official_url": null,
-      "selection_method_description": "Competitive Sealed Proposal",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Health and Mental Hygiene · Lantern Community Services Inc. · $15,946,875",
-      "notice_evidence": [
-        {
-          "request_id": "20240502107",
-          "type_of_notice_description": "Award",
-          "short_title": "NY 15/15 CONGREGATE SUPPORTIVE HOUSING SERVICES FOR SINGLE ADULTS (GROUP 28)",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-05-08",
-          "href": "/notices/20240502107"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248806775",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248806775",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240429108",
-        "passport_public_contracts:contract:81624U0015001:5070817"
-      ],
-      "request_id": "20240429108",
-      "start_date": "2023-08-01",
-      "end_date": "2024-07-31",
-      "agency_id": null,
-      "agency_name": "Health and Mental Hygiene",
-      "short_title": "Politico news subscription service",
-      "pin": "81624U0015001",
-      "contract_id": "CT181620248806775",
-      "contract_amount": 71820,
-      "vendor_name": "Politico LLC",
-      "official_url": null,
-      "selection_method_description": "Subscription",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Health and Mental Hygiene · Politico LLC · $71,820",
-      "notice_evidence": [
-        {
-          "request_id": "20240429108",
-          "type_of_notice_description": "Award",
-          "short_title": "Politico news subscription service",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-05-03",
-          "href": "/notices/20240429108"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248807028",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248807028",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240627111",
-        "passport_public_contracts:contract:81624P0008001:4657229"
-      ],
-      "request_id": "20240627111",
-      "start_date": "2024-04-01",
-      "end_date": "2039-03-31",
-      "agency_id": null,
-      "agency_name": "Health and Mental Hygiene",
-      "short_title": "NY 15/15 Congregate Supp Housing (Bridge Rockaway) 52 Units",
-      "pin": "81624P0008001",
-      "contract_id": "CT181620248807028",
-      "contract_amount": 17062500,
-      "vendor_name": "The Bridge Inc.",
-      "official_url": null,
-      "selection_method_description": "Competitive Sealed Proposal",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Health and Mental Hygiene · The Bridge Inc. · $17,062,500",
-      "notice_evidence": [
-        {
-          "request_id": "20240627111",
-          "type_of_notice_description": "Award",
-          "short_title": "NY 15/15 Congregate Supp Housing (Bridge Rockaway) 52 Units",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-07-03",
-          "href": "/notices/20240627111"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248807089",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248807089",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240416119",
-        "passport_public_contracts:contract:81624W0030001:5065980"
-      ],
-      "request_id": "20240416119",
-      "start_date": "2024-03-01",
-      "end_date": "2027-02-28",
-      "agency_id": null,
-      "agency_name": "Chief Medical Examiner",
-      "short_title": "Maintenance & Repair of Mechanical Equipment",
-      "pin": "81624W0030001",
-      "contract_id": "CT181620248807089",
-      "contract_amount": 1000000,
-      "vendor_name": "Green Mechanical Corp",
-      "official_url": null,
-      "selection_method_description": "MWBE Non Competitive Small Purchase",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Chief Medical Examiner · Green Mechanical Corp · $1,000,000",
-      "notice_evidence": [
-        {
-          "request_id": "20240416119",
-          "type_of_notice_description": "Award",
-          "short_title": "Maintenance & Repair of Mechanical Equipment",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-04-23",
-          "href": "/notices/20240416119"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248807091",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248807091",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240807113",
-        "passport_public_contracts:contract:81624W0031001:5065983"
-      ],
-      "request_id": "20240807113",
-      "start_date": "2024-05-01",
-      "end_date": "2027-04-30",
-      "agency_id": null,
-      "agency_name": "Chief Medical Examiner",
-      "short_title": "Servicing Facility/Building Doors",
-      "pin": "81624W0031001",
-      "contract_id": "CT181620248807091",
-      "contract_amount": 1000000,
-      "vendor_name": "OZ Door Service Corp.",
-      "official_url": null,
-      "selection_method_description": "MWBE Non Competitive Small Purchase",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Chief Medical Examiner · OZ Door Service Corp. · $1,000,000",
-      "notice_evidence": [
-        {
-          "request_id": "20240807113",
-          "type_of_notice_description": "Award",
-          "short_title": "Servicing Facility/Building Doors",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-08-13",
-          "href": "/notices/20240807113"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248807104",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248807104",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240627110",
-        "passport_public_contracts:contract:81624U0016001:5070818"
-      ],
-      "request_id": "20240627110",
-      "start_date": "2024-01-01",
-      "end_date": "2024-06-30",
-      "agency_id": null,
-      "agency_name": "Health and Mental Hygiene",
-      "short_title": "DMSC Training",
-      "pin": "81624U0016001",
-      "contract_id": "CT181620248807104",
-      "contract_amount": 73980,
-      "vendor_name": "Learning Tree International USA Inc.",
-      "official_url": null,
-      "selection_method_description": "Subscription",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Health and Mental Hygiene · Learning Tree International USA Inc. · $73,980",
-      "notice_evidence": [
-        {
-          "request_id": "20240627110",
-          "type_of_notice_description": "Award",
-          "short_title": "DMSC Training",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-07-03",
-          "href": "/notices/20240627110"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248807115",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248807115",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240418108",
-        "passport_public_contracts:contract:81624W0032001:5065984"
-      ],
-      "request_id": "20240418108",
-      "start_date": "2024-05-01",
-      "end_date": "2027-04-30",
-      "agency_id": null,
-      "agency_name": "Chief Medical Examiner",
-      "short_title": "Roofing Services",
-      "pin": "81624W0032001",
-      "contract_id": "CT181620248807115",
-      "contract_amount": 1000000,
-      "vendor_name": "ZORIA CONSTRUCTION NY INC",
-      "official_url": null,
-      "selection_method_description": "MWBE Non Competitive Small Purchase",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Chief Medical Examiner · ZORIA CONSTRUCTION NY INC · $1,000,000",
-      "notice_evidence": [
-        {
-          "request_id": "20240418108",
-          "type_of_notice_description": "Award",
-          "short_title": "Roofing Services",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-04-24",
-          "href": "/notices/20240418108"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248807388",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248807388",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240423112",
-        "passport_public_contracts:contract:81624W0059001:5181438"
-      ],
-      "request_id": "20240423112",
-      "start_date": "2024-04-19",
-      "end_date": "2024-10-18",
-      "agency_id": null,
-      "agency_name": "Chief Medical Examiner",
-      "short_title": "Laser scanner for forensic analysis",
-      "pin": "81624W0059001",
-      "contract_id": "CT181620248807388",
-      "contract_amount": 25477.66,
-      "vendor_name": "Quality and Assurance Technology Corp.",
-      "official_url": null,
-      "selection_method_description": "MWBE Non Competitive Small Purchase",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Chief Medical Examiner · Quality and Assurance Technology Corp. · $25,477.66",
-      "notice_evidence": [
-        {
-          "request_id": "20240423112",
-          "type_of_notice_description": "Award",
-          "short_title": "Laser scanner for forensic analysis",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-04-30",
-          "href": "/notices/20240423112"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248807559",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248807559",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240501111",
-        "passport_public_contracts:contract:81624W0037001:5079771"
-      ],
-      "request_id": "20240501111",
-      "start_date": "2024-05-01",
-      "end_date": "2029-04-30",
-      "agency_id": null,
-      "agency_name": "Health and Mental Hygiene",
-      "short_title": "Design and installation services for the Active Design Placemaking Program",
-      "pin": "81624W0037001",
-      "contract_id": "CT181620248807559",
-      "contract_amount": 1000000,
-      "vendor_name": "HIVE PUBLIC SPACE INC",
-      "official_url": null,
-      "selection_method_description": "MWBE Non Competitive Small Purchase",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Health and Mental Hygiene · HIVE PUBLIC SPACE INC · $1,000,000",
-      "notice_evidence": [
-        {
-          "request_id": "20240501111",
-          "type_of_notice_description": "Award",
-          "short_title": "Design and installation services for the Active Design Placemaking Program",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-05-08",
-          "href": "/notices/20240501111"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248807628",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248807628",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240507119",
-        "passport_public_contracts:contract:81624W0034001:5075637"
-      ],
-      "request_id": "20240507119",
-      "start_date": "2024-02-01",
-      "end_date": "2030-01-31",
-      "agency_id": null,
-      "agency_name": "Health and Mental Hygiene",
-      "short_title": "Third party witness for passenger and freight elevators, wheelchair lifts and elevator door lock monitoring at DOHMH facilities",
-      "pin": "81624W0034001",
-      "contract_id": "CT181620248807628",
-      "contract_amount": 1000000,
-      "vendor_name": "JOHN MARTIN ASSOCIATES INC",
-      "official_url": null,
-      "selection_method_description": "MWBE Non Competitive Small Purchase",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Health and Mental Hygiene · JOHN MARTIN ASSOCIATES INC · $1,000,000",
-      "notice_evidence": [
-        {
-          "request_id": "20240507119",
-          "type_of_notice_description": "Award",
-          "short_title": "Third party witness for passenger and freight elevators, wheelchair lifts and elevator door lock monitoring at DOHMH facilities",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-05-14",
-          "href": "/notices/20240507119"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248807696",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248807696",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240603110",
-        "passport_public_contracts:contract:81623S0015001:4979009"
-      ],
-      "request_id": "20240603110",
-      "start_date": "2022-09-01",
-      "end_date": "2026-08-31",
-      "agency_id": null,
-      "agency_name": "Health and Mental Hygiene",
-      "short_title": "Custom Software Service",
-      "pin": "81623S0015001",
-      "contract_id": "CT181620248807696",
-      "contract_amount": 112000,
-      "vendor_name": "PRECISELY SOFTWARE INCORPORATED",
-      "official_url": null,
-      "selection_method_description": "Sole Source",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Health and Mental Hygiene · PRECISELY SOFTWARE INCORPORATED · $112,000",
-      "notice_evidence": [
-        {
-          "request_id": "20240603110",
-          "type_of_notice_description": "Award",
-          "short_title": "Custom Software Service",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-06-07",
-          "href": "/notices/20240603110"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248807699",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248807699",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240605129",
-        "passport_public_contracts:contract:81624W0029001:5063769"
-      ],
-      "request_id": "20240605129",
-      "start_date": "2024-01-01",
-      "end_date": "2029-12-31",
-      "agency_id": null,
-      "agency_name": "Health and Mental Hygiene",
-      "short_title": "Brand Specific EPIC Medical Record System Hardware/Peripherals",
-      "pin": "81624W0029001",
-      "contract_id": "CT181620248807699",
-      "contract_amount": 1000000,
-      "vendor_name": "Mougondha Acharya",
-      "official_url": null,
-      "selection_method_description": "MWBE Non Competitive Small Purchase",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Health and Mental Hygiene · Mougondha Acharya · $1,000,000",
-      "notice_evidence": [
-        {
-          "request_id": "20240605129",
-          "type_of_notice_description": "Award",
-          "short_title": "Brand Specific EPIC Medical Record System Hardware/Peripherals",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-06-12",
-          "href": "/notices/20240605129"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248807764",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248807764",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240529112",
-        "passport_public_contracts:contract:81624W0044001:5096553"
-      ],
-      "request_id": "20240529112",
-      "start_date": "2024-06-01",
-      "end_date": "2029-05-31",
-      "agency_id": null,
-      "agency_name": "Health and Mental Hygiene",
-      "short_title": "Agencywide Transcription Services",
-      "pin": "81624W0044001",
-      "contract_id": "CT181620248807764",
-      "contract_amount": 1000000,
-      "vendor_name": "Language Bank Inc.",
-      "official_url": null,
-      "selection_method_description": "MWBE Non Competitive Small Purchase",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Health and Mental Hygiene · Language Bank Inc. · $1,000,000",
-      "notice_evidence": [
-        {
-          "request_id": "20240529112",
-          "type_of_notice_description": "Award",
-          "short_title": "Agencywide Transcription Services",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-06-05",
-          "href": "/notices/20240529112"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248807788",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248807788",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240516107",
-        "passport_public_contracts:contract:81624W0050001:5143838"
-      ],
-      "request_id": "20240516107",
-      "start_date": "2024-03-01",
-      "end_date": "2027-02-28",
-      "agency_id": null,
-      "agency_name": "Health and Mental Hygiene",
-      "short_title": "Existing Cloudli Software Maintenance and Support",
-      "pin": "81624W0050001",
-      "contract_id": "CT181620248807788",
-      "contract_amount": 100000,
-      "vendor_name": "Raj Somas",
-      "official_url": null,
-      "selection_method_description": "MWBE Non Competitive Small Purchase",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Health and Mental Hygiene · Raj Somas · $100,000",
-      "notice_evidence": [
-        {
-          "request_id": "20240516107",
-          "type_of_notice_description": "Award",
-          "short_title": "Existing Cloudli Software Maintenance and Support",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-05-22",
-          "href": "/notices/20240516107"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248808078",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248808078",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240528109",
-        "passport_public_contracts:contract:81624W0065001:5190076"
-      ],
-      "request_id": "20240528109",
-      "start_date": "2024-01-01",
-      "end_date": "2024-06-30",
-      "agency_id": null,
-      "agency_name": "Chief Medical Examiner",
-      "short_title": "EXTENDED WARRANTY SERVICES FOR DELL DESKTOPS ISILON & VXRAIL",
-      "pin": "81624W0065001",
-      "contract_id": "CT181620248808078",
-      "contract_amount": 44639.69,
-      "vendor_name": "Quality and Assurance Technology Corp.",
-      "official_url": null,
-      "selection_method_description": "MWBE Non Competitive Small Purchase",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Chief Medical Examiner · Quality and Assurance Technology Corp. · $44,639.69",
-      "notice_evidence": [
-        {
-          "request_id": "20240528109",
-          "type_of_notice_description": "Award",
-          "short_title": "EXTENDED WARRANTY SERVICES FOR DELL DESKTOPS ISILON & VXRAIL",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-06-03",
-          "href": "/notices/20240528109"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248808199",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248808199",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240517119",
-        "passport_public_contracts:contract:81624W0045001:5098511"
-      ],
-      "request_id": "20240517119",
-      "start_date": "2024-05-08",
-      "end_date": "2027-05-07",
-      "agency_id": null,
-      "agency_name": "Chief Medical Examiner",
-      "short_title": "Cycle 9C Façade Inspection Services",
-      "pin": "81624W0045001",
-      "contract_id": "CT181620248808199",
-      "contract_amount": 373300,
-      "vendor_name": "ZI ENGINEERING PC",
-      "official_url": null,
-      "selection_method_description": "MWBE Non Competitive Small Purchase",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Chief Medical Examiner · ZI ENGINEERING PC · $373,300",
-      "notice_evidence": [
-        {
-          "request_id": "20240517119",
-          "type_of_notice_description": "Award",
-          "short_title": "Cycle 9C Façade Inspection Services",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-05-24",
-          "href": "/notices/20240517119"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248808243",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248808243",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240803105",
-        "passport_public_contracts:contract:81623S0002001:4810469"
-      ],
-      "request_id": "20240803105",
-      "start_date": "2023-12-01",
-      "end_date": "2029-11-30",
-      "agency_id": null,
-      "agency_name": "Health and Mental Hygiene",
-      "short_title": "Hardware and software maintenance for Q-matic system",
-      "pin": "81623S0002001",
-      "contract_id": "CT181620248808243",
-      "contract_amount": 350021.34,
-      "vendor_name": "Q-Matic Corporation",
-      "official_url": null,
-      "selection_method_description": "Sole Source",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Health and Mental Hygiene · Q-Matic Corporation · $350,021.34",
-      "notice_evidence": [
-        {
-          "request_id": "20240803105",
-          "type_of_notice_description": "Award",
-          "short_title": "Hardware and software maintenance for Q-matic system",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-08-09",
-          "href": "/notices/20240803105"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248808412",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248808412",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240627109",
-        "passport_public_contracts:contract:81624B0001001:5119677"
-      ],
-      "request_id": "20240627109",
-      "start_date": "2024-04-01",
-      "end_date": "2030-03-31",
-      "agency_id": null,
-      "agency_name": "Health and Mental Hygiene",
-      "short_title": "Pilot Services for Aerial Vector-Borne Disease Control",
-      "pin": "81624B0001001",
-      "contract_id": "CT181620248808412",
-      "contract_amount": 1006500,
-      "vendor_name": "North Fork Helicopters Ltd",
-      "official_url": null,
-      "selection_method_description": "Competitive Sealed Bid",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Health and Mental Hygiene · North Fork Helicopters Ltd · $1,006,500",
-      "notice_evidence": [
-        {
-          "request_id": "20240627109",
-          "type_of_notice_description": "Award",
-          "short_title": "Pilot Services for Aerial Vector-Borne Disease Control",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-07-03",
-          "href": "/notices/20240627109"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248808583",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248808583",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240531112",
-        "passport_public_contracts:contract:81624W0064001:5188813"
-      ],
-      "request_id": "20240531112",
-      "start_date": "2024-06-01",
-      "end_date": "2027-06-30",
-      "agency_id": null,
-      "agency_name": "Chief Medical Examiner",
-      "short_title": "24R0908LL: MORTUARY SUPPLIES",
-      "pin": "81624W0064001",
-      "contract_id": "CT181620248808583",
-      "contract_amount": 100000,
-      "vendor_name": "SALAM INTERNATIONAL INC",
-      "official_url": null,
-      "selection_method_description": "MWBE Non Competitive Small Purchase",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Chief Medical Examiner · SALAM INTERNATIONAL INC · $100,000",
-      "notice_evidence": [
-        {
-          "request_id": "20240531112",
-          "type_of_notice_description": "Award",
-          "short_title": "24R0908LL: MORTUARY SUPPLIES",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-06-07",
-          "href": "/notices/20240531112"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248808767",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248808767",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240625104",
-        "passport_public_contracts:contract:81624P0009001:4657212"
-      ],
-      "request_id": "20240625104",
-      "start_date": "2024-04-01",
-      "end_date": "2039-03-31",
-      "agency_id": null,
-      "agency_name": "Health and Mental Hygiene",
-      "short_title": "NY 15/15 Congregate Supportive Housing",
-      "pin": "81624P0009001",
-      "contract_id": "CT181620248808767",
-      "contract_amount": 19745850,
-      "vendor_name": "The Jericho Project",
-      "official_url": null,
-      "selection_method_description": "Competitive Sealed Proposal",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Health and Mental Hygiene · The Jericho Project · $19,745,850",
-      "notice_evidence": [
-        {
-          "request_id": "20240625104",
-          "type_of_notice_description": "Award",
-          "short_title": "NY 15/15 Congregate Supportive Housing",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-07-01",
-          "href": "/notices/20240625104"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248808800",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248808800",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240605116",
-        "passport_public_contracts:contract:81624W0038001:5080535"
-      ],
-      "request_id": "20240605116",
-      "start_date": "2024-05-01",
-      "end_date": "2030-04-30",
-      "agency_id": null,
-      "agency_name": "Health and Mental Hygiene",
-      "short_title": "ARCHIBUS: Consulting, Implementation, Training, and Support Services - Agency Wide Application",
-      "pin": "81624W0038001",
-      "contract_id": "CT181620248808800",
-      "contract_amount": 1000000,
-      "vendor_name": "Robotech Cad Solutions Inc.",
-      "official_url": null,
-      "selection_method_description": "MWBE Non Competitive Small Purchase",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Health and Mental Hygiene · Robotech Cad Solutions Inc. · $1,000,000",
-      "notice_evidence": [
-        {
-          "request_id": "20240605116",
-          "type_of_notice_description": "Award",
-          "short_title": "ARCHIBUS: Consulting, Implementation, Training, and Support Services - Agency Wide Application",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-06-11",
-          "href": "/notices/20240605116"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248809010",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248809010",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240703103",
-        "passport_public_contracts:contract:81624U0023001:5203471"
-      ],
-      "request_id": "20240703103",
-      "start_date": "2024-06-03",
-      "end_date": "2025-06-02",
-      "agency_id": null,
-      "agency_name": "Health and Mental Hygiene",
-      "short_title": "LinkedIn Learning Licenses and Advertising Subscription",
-      "pin": "81624U0023001",
-      "contract_id": "CT181620248809010",
-      "contract_amount": 99759.8,
-      "vendor_name": "Carahsoft Technology Corp.",
-      "official_url": null,
-      "selection_method_description": "Subscription",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Health and Mental Hygiene · Carahsoft Technology Corp. · $99,759.8",
-      "notice_evidence": [
-        {
-          "request_id": "20240703103",
-          "type_of_notice_description": "Award",
-          "short_title": "LinkedIn Learning Licenses and Advertising Subscription",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-07-10",
-          "href": "/notices/20240703103"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248809149",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248809149",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240716125",
-        "passport_public_contracts:contract:81624W0049001:5128453"
-      ],
-      "request_id": "20240716125",
-      "start_date": "2024-05-01",
-      "end_date": "2030-04-30",
-      "agency_id": null,
-      "agency_name": "Health and Mental Hygiene",
-      "short_title": "Gift cards for Division of Family Health",
-      "pin": "81624W0049001",
-      "contract_id": "CT181620248809149",
-      "contract_amount": 1500000,
-      "vendor_name": "Baychester Payment Center LLC",
-      "official_url": null,
-      "selection_method_description": "MWBE Non Competitive Small Purchase",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Health and Mental Hygiene · Baychester Payment Center LLC · $1,500,000",
-      "notice_evidence": [
-        {
-          "request_id": "20240716125",
-          "type_of_notice_description": "Award",
-          "short_title": "Gift cards for Division of Family Health",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-07-23",
-          "href": "/notices/20240716125"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248809201",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248809201",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240613120",
-        "passport_public_contracts:contract:81624W0048001:5113880"
-      ],
-      "request_id": "20240613120",
-      "start_date": "2024-05-01",
-      "end_date": "2030-04-30",
-      "agency_id": null,
-      "agency_name": "Health and Mental Hygiene",
-      "short_title": "Inspections of all elevators, freight and wheelchair lifts",
-      "pin": "81624W0048001",
-      "contract_id": "CT181620248809201",
-      "contract_amount": 1000000,
-      "vendor_name": "CBA ELEVATOR CONSULTANTS, LLC",
-      "official_url": null,
-      "selection_method_description": "MWBE Non Competitive Small Purchase",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Health and Mental Hygiene · CBA ELEVATOR CONSULTANTS, LLC · $1,000,000",
-      "notice_evidence": [
-        {
-          "request_id": "20240613120",
-          "type_of_notice_description": "Award",
-          "short_title": "Inspections of all elevators, freight and wheelchair lifts",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-06-20",
-          "href": "/notices/20240613120"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620258800092",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620258800092",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240603109",
-        "passport_public_contracts:contract:81620P8176KXLR001:5106702"
-      ],
-      "request_id": "20240603109",
-      "start_date": "2024-07-01",
-      "end_date": "2028-06-30",
-      "agency_id": null,
-      "agency_name": "Health and Mental Hygiene",
-      "short_title": "FY25 SUPPORTIVE HOUSING SERVICES, CT1-816-20201404475",
-      "pin": "81620P8176KXLR001",
-      "contract_id": "CT181620258800092",
-      "contract_amount": 8319066,
-      "vendor_name": "Bailey House, Inc.",
-      "official_url": null,
-      "selection_method_description": "Renewal",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Health and Mental Hygiene · Bailey House, Inc. · $8,319,066",
-      "notice_evidence": [
-        {
-          "request_id": "20240603109",
-          "type_of_notice_description": "Award",
-          "short_title": "FY25 SUPPORTIVE HOUSING SERVICES, CT1-816-20201404475",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-06-07",
-          "href": "/notices/20240603109"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620258800105",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620258800105",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240521111",
-        "passport_public_contracts:contract:81620P8173KXLR001:5106707"
-      ],
-      "request_id": "20240521111",
-      "start_date": "2024-07-01",
-      "end_date": "2027-06-30",
-      "agency_id": null,
-      "agency_name": "Health and Mental Hygiene",
-      "short_title": "FY 25 Renewal for Supportive Housing",
-      "pin": "81620P8173KXLR001",
-      "contract_id": "CT181620258800105",
-      "contract_amount": 6499857,
-      "vendor_name": "Bridging Access to Care Inc",
-      "official_url": null,
-      "selection_method_description": "Renewal",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Health and Mental Hygiene · Bridging Access to Care Inc · $6,499,857",
-      "notice_evidence": [
-        {
-          "request_id": "20240521111",
-          "type_of_notice_description": "Award",
-          "short_title": "FY 25 Renewal for Supportive Housing",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-05-28",
-          "href": "/notices/20240521111"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620258800107",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620258800107",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240611105",
-        "passport_public_contracts:contract:81619P8228KXLR002:5106695"
-      ],
-      "request_id": "20240611105",
-      "start_date": "2024-07-01",
-      "end_date": "2027-06-30",
-      "agency_id": null,
-      "agency_name": "Health and Mental Hygiene",
-      "short_title": "Supportive Housing - FY25",
-      "pin": "81619P8228KXLR002",
-      "contract_id": "CT181620258800107",
-      "contract_amount": 5806904,
-      "vendor_name": "BronxWorks Inc.",
-      "official_url": null,
-      "selection_method_description": "Renewal",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Health and Mental Hygiene · BronxWorks Inc. · $5,806,904",
-      "notice_evidence": [
-        {
-          "request_id": "20240611105",
-          "type_of_notice_description": "Award",
-          "short_title": "Supportive Housing - FY25",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-06-17",
-          "href": "/notices/20240611105"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ]
-    },
-    {
       "procurement_id": "procurement:contract:CT181620258800109",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT181620258800109",
       "procurement_stages": [
@@ -10387,101 +9037,6 @@
       ]
     },
     {
-      "procurement_id": "procurement:contract:CT181620261407578",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620261407578",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT181620261407578:AMERICAN WATER WORKS ASSOCIATION:prime-vendor:2025-12-10"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2026-11-30",
-      "agency_id": null,
-      "agency_name": "Department of Health and Mental Hygiene",
-      "short_title": "AWWA Annual Membership Dues for Environmental Health Renewal",
-      "pin": null,
-      "contract_id": "CT181620261407578",
-      "contract_amount": 2100,
-      "vendor_name": "AMERICAN WATER WORKS ASSOCIATION",
-      "official_url": null,
-      "selection_method_description": "PROF. MEMBERSHIP NEGOTIATION",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Health and Mental Hygiene · AMERICAN WATER WORKS ASSOCIATION · $2,100",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620261407666",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620261407666",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT181620261407666:BRONX INDEPENDENT LIVING SERVICES INC:prime-vendor:2025-11-28"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2026-06-30",
-      "agency_id": null,
-      "agency_name": "Department of Health and Mental Hygiene",
-      "short_title": "DC-1312 CRAN Consultant for Environmental Health",
-      "pin": null,
-      "contract_id": "CT181620261407666",
-      "contract_amount": 3000,
-      "vendor_name": "BRONX INDEPENDENT LIVING SERVICES INC",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Health and Mental Hygiene · BRONX INDEPENDENT LIVING SERVICES INC · $3,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_micropurchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620261407667",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620261407667",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT181620261407667:GREEN CITY FORCE:prime-vendor:2025-11-28"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2026-06-30",
-      "agency_id": null,
-      "agency_name": "Department of Health and Mental Hygiene",
-      "short_title": "DC-1312 CRAN Consultant for Environmental Health",
-      "pin": null,
-      "contract_id": "CT181620261407667",
-      "contract_amount": 3000,
-      "vendor_name": "GREEN CITY FORCE",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Health and Mental Hygiene · GREEN CITY FORCE · $3,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_micropurchase"
-    },
-    {
       "procurement_id": "procurement:contract:CT181620261407668",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT181620261407668",
       "procurement_stages": [
@@ -10642,69 +9197,6 @@
       "method_family": "ordinary_micropurchase"
     },
     {
-      "procurement_id": "procurement:contract:CT181620261407773",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620261407773",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT181620261407773:YSKOUD LLC:prime-vendor:2025-12-23"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2026-12-31",
-      "agency_id": null,
-      "agency_name": "Department of Health and Mental Hygiene",
-      "short_title": "CONEX BOXES REPAIR SERVICES",
-      "pin": null,
-      "contract_id": "CT181620261407773",
-      "contract_amount": 100000,
-      "vendor_name": "YSKOUD LLC",
-      "official_url": null,
-      "selection_method_description": "SM PURCH GOODS SERVICES 100K",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Health and Mental Hygiene · YSKOUD LLC · $100,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620261407907",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620261407907",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT181620261407907:KOREAN COMMUNITY SERVICES OF METROPOLITAN NEW YORK INC:prime-vendor:2025-12-04"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2026-06-30",
-      "agency_id": null,
-      "agency_name": "Department of Health and Mental Hygiene",
-      "short_title": "DC-1312 CRAN Consultant for Environmental Health (KCS)",
-      "pin": null,
-      "contract_id": "CT181620261407907",
-      "contract_amount": 3000,
-      "vendor_name": "KOREAN COMMUNITY SERVICES OF METROPOLITAN NEW YORK INC",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Health and Mental Hygiene · KOREAN COMMUNITY SERVICES OF METROPOLITAN NEW YORK INC · $3,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_micropurchase"
-    },
-    {
       "procurement_id": "procurement:contract:CT181620261408210",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT181620261408210",
       "procurement_stages": [
@@ -10765,38 +9257,6 @@
       "source_systems": [
         "checkbook_contracts"
       ]
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620261408311",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620261408311",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT181620261408311:M&E ENERGY CORP.:prime-vendor:2025-12-11"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2027-06-30",
-      "agency_id": null,
-      "agency_name": "Department of Health and Mental Hygiene",
-      "short_title": "Full Service Car Wash for Environmental Health",
-      "pin": null,
-      "contract_id": "CT181620261408311",
-      "contract_amount": 8840,
-      "vendor_name": "M&E ENERGY CORP.",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Health and Mental Hygiene · M&E ENERGY CORP. · $8,840",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_micropurchase"
     },
     {
       "procurement_id": "procurement:contract:CT181620261408402",
@@ -10959,102 +9419,6 @@
       "method_family": "ordinary_micropurchase"
     },
     {
-      "procurement_id": "procurement:contract:CT181620261408538",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620261408538",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT181620261408538:WOODSIDE ON THE MOVE, INC.:prime-vendor:2025-12-16"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2026-06-30",
-      "agency_id": null,
-      "agency_name": "Department of Health and Mental Hygiene",
-      "short_title": "DC-1312 CRAN Consultant for Environmental Health (WOTM)",
-      "pin": null,
-      "contract_id": "CT181620261408538",
-      "contract_amount": 3000,
-      "vendor_name": "WOODSIDE ON THE MOVE, INC.",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Health and Mental Hygiene · WOODSIDE ON THE MOVE, INC. · $3,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_micropurchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620261408808",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620261408808",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT181620261408808:WEST HARLEM ENVIRONMENTAL ACTION INC:prime-vendor:2025-12-19"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2026-06-30",
-      "agency_id": null,
-      "agency_name": "Department of Health and Mental Hygiene",
-      "short_title": "DC-1312 CRAN Consultant for Environmental Health (WEACT)",
-      "pin": null,
-      "contract_id": "CT181620261408808",
-      "contract_amount": 3000,
-      "vendor_name": "WEST HARLEM ENVIRONMENTAL ACTION INC",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Health and Mental Hygiene · WEST HARLEM ENVIRONMENTAL ACTION INC · $3,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_micropurchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620261408809",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620261408809",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT181620261408809:NEW YORK CITY ENVIRONMENTAL JUSTICE ALLIANCE:prime-vendor:2025-12-19"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2026-06-30",
-      "agency_id": null,
-      "agency_name": "Department of Health and Mental Hygiene",
-      "short_title": "DC-1312 CRAN Consultant for Environmental Health (NYCEJA)",
-      "pin": null,
-      "contract_id": "CT181620261408809",
-      "contract_amount": 3000,
-      "vendor_name": "NEW YORK CITY ENVIRONMENTAL JUSTICE ALLIANCE",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Health and Mental Hygiene · NEW YORK CITY ENVIRONMENTAL JUSTICE ALLIANCE · $3,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_micropurchase"
-    },
-    {
       "procurement_id": "procurement:contract:CT181620261408810",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT181620261408810",
       "procurement_stages": [
@@ -11183,38 +9547,6 @@
       "method_family": "ordinary_micropurchase"
     },
     {
-      "procurement_id": "procurement:contract:CT181620261409017",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620261409017",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT181620261409017:FOUNTAIN HOUSE, INC.:prime-vendor:2025-12-26"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2026-06-30",
-      "agency_id": null,
-      "agency_name": "Department of Health and Mental Hygiene",
-      "short_title": "DC-1312 CRAN Consultant for Environmental Health",
-      "pin": null,
-      "contract_id": "CT181620261409017",
-      "contract_amount": 3000,
-      "vendor_name": "FOUNTAIN HOUSE, INC.",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Health and Mental Hygiene · FOUNTAIN HOUSE, INC. · $3,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_micropurchase"
-    },
-    {
       "procurement_id": "procurement:contract:CT181620261409020",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT181620261409020",
       "procurement_stages": [
@@ -11278,38 +9610,6 @@
       "method_family": "ordinary_micropurchase"
     },
     {
-      "procurement_id": "procurement:contract:CT181620261409257",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620261409257",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT181620261409257:APOSTOLIC ASSEMBLY OF THE FAITH IN JESUS CHRIST:prime-vendor:2026-01-02"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2026-06-30",
-      "agency_id": null,
-      "agency_name": "Department of Health and Mental Hygiene",
-      "short_title": "DC-1312 CRAN Consultant for Environmental Health",
-      "pin": null,
-      "contract_id": "CT181620261409257",
-      "contract_amount": 6000,
-      "vendor_name": "APOSTOLIC ASSEMBLY OF THE FAITH IN JESUS CHRIST",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Health and Mental Hygiene · APOSTOLIC ASSEMBLY OF THE FAITH IN JESUS CHRIST · $6,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_micropurchase"
-    },
-    {
       "procurement_id": "procurement:contract:CT181620261409258",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT181620261409258",
       "procurement_stages": [
@@ -11334,38 +9634,6 @@
         "registered"
       ],
       "additional_description_1": "Department of Health and Mental Hygiene · AFAX BUSINESS MACHINES INC · $2,595",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_micropurchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620261409260",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620261409260",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT181620261409260:INNER SPACE SYSTEMS, INC.:prime-vendor:2026-01-02"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2026-06-30",
-      "agency_id": null,
-      "agency_name": "Department of Health and Mental Hygiene",
-      "short_title": "Lockers for 215 Lexington Ave - Poison Control Relocation",
-      "pin": null,
-      "contract_id": "CT181620261409260",
-      "contract_amount": 9350,
-      "vendor_name": "INNER SPACE SYSTEMS, INC.",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Health and Mental Hygiene · INNER SPACE SYSTEMS, INC. · $9,350",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -12165,38 +10433,6 @@
         "registered"
       ],
       "additional_description_1": "Department of Health and Mental Hygiene · COMPLETEBOOK & MEDIA SUPPL LLC · $19,976.84",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_micropurchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620261410862",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620261410862",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT181620261410862:NATIONAL COMMITTEE FOR QUALITY ASSURANCE:prime-vendor:2026-02-04"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2026-06-30",
-      "agency_id": null,
-      "agency_name": "Department of Health and Mental Hygiene",
-      "short_title": "NCQA Training Products",
-      "pin": null,
-      "contract_id": "CT181620261410862",
-      "contract_amount": 4844.5,
-      "vendor_name": "National Committee for Quality Assurance",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Health and Mental Hygiene · National Committee for Quality Assurance · $4,844.5",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -17093,38 +15329,6 @@
       "method_family": "ordinary_micropurchase"
     },
     {
-      "procurement_id": "procurement:contract:CT181620261417386",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620261417386",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT181620261417386:WELLINGTON VENTURES LLC:prime-vendor:2026-06-12"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2026-06-30",
-      "agency_id": null,
-      "agency_name": "Department of Health and Mental Hygiene",
-      "short_title": "Testing and examination of carriage horse equine veterinaria",
-      "pin": "26AA025001R0X00",
-      "contract_id": "CT181620261417386",
-      "contract_amount": 19850,
-      "vendor_name": "WELLINGTON VENTURES LLC",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Health and Mental Hygiene · WELLINGTON VENTURES LLC · $19,850",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_micropurchase"
-    },
-    {
       "procurement_id": "procurement:contract:CT181620261417641",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT181620261417641",
       "procurement_stages": [
@@ -20337,38 +18541,6 @@
       ]
     },
     {
-      "procurement_id": "procurement:contract:CT181620268801676",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620268801676",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT181620268801676:AVENUES INTERNATIONAL INC:prime-vendor:2025-08-26"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2028-11-30",
-      "agency_id": null,
-      "agency_name": "Department of Health and Mental Hygiene",
-      "short_title": "UVIS/CMS System Integration",
-      "pin": "81626W0002001",
-      "contract_id": "CT181620268801676",
-      "contract_amount": 1000000,
-      "vendor_name": "AVENUES INTERNATIONAL INC",
-      "official_url": null,
-      "selection_method_description": "M/WBE SMALL PURCHASE",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Health and Mental Hygiene · AVENUES INTERNATIONAL INC · $1,000,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
       "procurement_id": "procurement:contract:CT181620268801690",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT181620268801690",
       "procurement_stages": [
@@ -21027,7 +19199,6 @@
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT181620268802838:ZEBRA STRATEGIES:prime-vendor:2025-12-03",
         "city_record:20251204007",
         "passport_public_contracts:contract:81624P0025001:5465354"
       ],
@@ -21062,8 +19233,7 @@
       "source_system": "shared_procurement_read_model",
       "source_systems": [
         "city_record",
-        "passport_public_contracts",
-        "checkbook_contracts"
+        "passport_public_contracts"
       ]
     },
     {
@@ -21491,7 +19661,6 @@
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT181620268803688:AFRICAN AMERICAN PLANNING COMMISSION INC:prime-vendor:2026-01-13",
         "city_record:20260114012",
         "passport_public_contracts:contract:81625P0017001:4806831"
       ],
@@ -21526,8 +19695,7 @@
       "source_system": "shared_procurement_read_model",
       "source_systems": [
         "city_record",
-        "passport_public_contracts",
-        "checkbook_contracts"
+        "passport_public_contracts"
       ]
     },
     {
@@ -21539,7 +19707,6 @@
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT181620268803711:WEI WEI & CO LLP:prime-vendor:2025-11-26",
         "city_record:20251126035",
         "passport_public_contracts:contract:81626W0006001:5500519"
       ],
@@ -21574,8 +19741,7 @@
       "source_system": "shared_procurement_read_model",
       "source_systems": [
         "city_record",
-        "passport_public_contracts",
-        "checkbook_contracts"
+        "passport_public_contracts"
       ],
       "method_family": "mwbe_small_purchase"
     },
@@ -21819,7 +19985,6 @@
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT181620268803911:MOLA GROUP CORP:prime-vendor:2025-11-26",
         "city_record:20251126034",
         "passport_public_contracts:contract:81626W0011001:5508455"
       ],
@@ -21854,8 +20019,7 @@
       "source_system": "shared_procurement_read_model",
       "source_systems": [
         "city_record",
-        "passport_public_contracts",
-        "checkbook_contracts"
+        "passport_public_contracts"
       ],
       "method_family": "mwbe_small_purchase"
     },
@@ -21960,7 +20124,6 @@
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT181620268804120:TRANSGENDER EQUITY CONSULTING INC:prime-vendor:2025-12-10",
         "city_record:20251211013",
         "passport_public_contracts:contract:81626W0004001:5495489"
       ],
@@ -21995,8 +20158,7 @@
       "source_system": "shared_procurement_read_model",
       "source_systems": [
         "city_record",
-        "passport_public_contracts",
-        "checkbook_contracts"
+        "passport_public_contracts"
       ],
       "method_family": "mwbe_small_purchase"
     },
@@ -23716,7 +21878,6 @@
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT181620268805952:ICF MACRO INC:prime-vendor:2026-05-04",
         "city_record:20260505016",
         "passport_public_contracts:contract:81624P0025002:5465355"
       ],
@@ -23751,8 +21912,7 @@
       "source_system": "shared_procurement_read_model",
       "source_systems": [
         "city_record",
-        "passport_public_contracts",
-        "checkbook_contracts"
+        "passport_public_contracts"
       ]
     },
     {
@@ -35079,37 +33239,6 @@
       ]
     },
     {
-      "procurement_id": "procurement:contract:CT181920261409197",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181920261409197",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT181920261409197:CDE AIR CONDITIONING CO INC:prime-vendor:2026-01-20"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2028-11-30",
-      "agency_id": null,
-      "agency_name": "Health and Hospitals Corporation",
-      "short_title": "NCBH- 2G, UPGRADE OF MRI UNIT RADIOLOGY DEPT",
-      "pin": null,
-      "contract_id": "CT181920261409197",
-      "contract_amount": 8781032,
-      "vendor_name": "CDE AIR CONDITIONING CO INC",
-      "official_url": null,
-      "selection_method_description": "INTERGOVERNMENTAL PROCUREMENT",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Health and Hospitals Corporation · CDE AIR CONDITIONING CO INC · $8,781,032",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
       "procurement_id": "procurement:contract:CT181920261410306",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT181920261410306",
       "procurement_stages": [
@@ -35320,37 +33449,6 @@
         "registered"
       ],
       "additional_description_1": "Health and Hospitals Corporation · GENSLER ARCHITECTURE DESIGN & PLANNING PC · $35,390",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CT181920261415571",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181920261415571",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT181920261415571:NORTHSTAR CONTRACTING GROUP INC:prime-vendor:2026-06-02"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2028-11-30",
-      "agency_id": null,
-      "agency_name": "Health and Hospitals Corporation",
-      "short_title": "OUTPOSTED THERAPEUTIC HOUSING UNIT DEMOLITION RECONSTRUCT",
-      "pin": null,
-      "contract_id": "CT181920261415571",
-      "contract_amount": 3959648,
-      "vendor_name": "NORTHSTAR CONTRACTING GROUP INC",
-      "official_url": null,
-      "selection_method_description": "INTERGOVERNMENTAL PROCUREMENT",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Health and Hospitals Corporation · NORTHSTAR CONTRACTING GROUP INC · $3,959,648",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -67948,7 +66046,6 @@
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT182620268803245:CDM SMITH NY INC:prime-vendor:2025-10-31",
         "city_record:20251103005",
         "passport_public_contracts:contract:82625P0004001:5491881"
       ],
@@ -67983,8 +66080,7 @@
       "source_system": "shared_procurement_read_model",
       "source_systems": [
         "city_record",
-        "passport_public_contracts",
-        "checkbook_contracts"
+        "passport_public_contracts"
       ]
     },
     {
@@ -68360,37 +66456,6 @@
       "method_family": "mwbe_small_purchase"
     },
     {
-      "procurement_id": "procurement:contract:CT182620268803447",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT182620268803447",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT182620268803447:OPTIMUM CONTROL CORP:prime-vendor:2025-11-26"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2028-11-30",
-      "agency_id": null,
-      "agency_name": "Department of Environmental Protection",
-      "short_title": "1615-SCADA",
-      "pin": "82625B0017001",
-      "contract_id": "CT182620268803447",
-      "contract_amount": 1142965,
-      "vendor_name": "OPTIMUM CONTROL CORP",
-      "official_url": null,
-      "selection_method_description": "COMPETITIVE SEALED BIDDING",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Environmental Protection · OPTIMUM CONTROL CORP · $1,142,965",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
       "procurement_id": "procurement:contract:CT182620268803463",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT182620268803463",
       "procurement_stages": [
@@ -68399,7 +66464,6 @@
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT182620268803463:ALLIUM US HOLDING LLC:prime-vendor:2025-11-13",
         "city_record:20251114005",
         "passport_public_contracts:contract:82626U0004001:5521341"
       ],
@@ -68434,8 +66498,7 @@
       "source_system": "shared_procurement_read_model",
       "source_systems": [
         "city_record",
-        "passport_public_contracts",
-        "checkbook_contracts"
+        "passport_public_contracts"
       ]
     },
     {
@@ -68900,38 +66963,6 @@
       "method_family": "mwbe_small_purchase"
     },
     {
-      "procurement_id": "procurement:contract:CT182620268803850",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT182620268803850",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT182620268803850:EPAUL DYNAMICS INC:prime-vendor:2025-11-20"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2026-12-31",
-      "agency_id": null,
-      "agency_name": "Department of Environmental Protection",
-      "short_title": "BWT General Electric Marine Engine GRP 6030024X",
-      "pin": "82626W0012001",
-      "contract_id": "CT182620268803850",
-      "contract_amount": 135454,
-      "vendor_name": "EPAUL DYNAMICS INC",
-      "official_url": null,
-      "selection_method_description": "M/WBE SMALL PURCHASE",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Environmental Protection · EPAUL DYNAMICS INC · $135,454",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
       "procurement_id": "procurement:contract:CT182620268803854",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT182620268803854",
       "procurement_stages": [
@@ -69329,7 +67360,6 @@
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT182620268804051:EASTERN HORIZON CORP:prime-vendor:2025-12-03",
         "city_record:20251204030",
         "passport_public_contracts:contract:82626W0032001:5572458"
       ],
@@ -69364,8 +67394,7 @@
       "source_system": "shared_procurement_read_model",
       "source_systems": [
         "city_record",
-        "passport_public_contracts",
-        "checkbook_contracts"
+        "passport_public_contracts"
       ],
       "method_family": "mwbe_small_purchase"
     },
@@ -69417,37 +67446,6 @@
         "checkbook_contracts"
       ],
       "method_family": "mwbe_small_purchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT182620268804101",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT182620268804101",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT182620268804101:PJS MONTESANO WELKIN JV LLC:prime-vendor:2026-02-10"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2030-11-28",
-      "agency_id": null,
-      "agency_name": "Department of Environmental Protection",
-      "short_title": "CAT-399G: Hudson River Drainage Chamber Rehab, General",
-      "pin": "82624B0020001",
-      "contract_id": "CT182620268804101",
-      "contract_amount": 62568187,
-      "vendor_name": "PJS MONTESANO WELKIN JV LLC",
-      "official_url": null,
-      "selection_method_description": "COMPETITIVE SEALED BIDDING",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Environmental Protection · PJS MONTESANO WELKIN JV LLC · $62,568,187",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
     },
     {
       "procurement_id": "procurement:contract:CT182620268804107",
@@ -85296,7 +83294,6 @@
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT182720268803645:GRANT INT'L CO INC GRANT ELECTRICAL SUPPLIES:prime-vendor:2025-12-05",
         "city_record:20251222014",
         "passport_public_contracts:contract:82726W0010001:5554771"
       ],
@@ -85331,8 +83328,7 @@
       "source_system": "shared_procurement_read_model",
       "source_systems": [
         "city_record",
-        "passport_public_contracts",
-        "checkbook_contracts"
+        "passport_public_contracts"
       ],
       "method_family": "mwbe_small_purchase"
     },
@@ -85392,7 +83388,6 @@
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT182720268803719:JAMAICA HARDWARE & PAINTS INC.:prime-vendor:2025-12-03",
         "city_record:20251204014",
         "passport_public_contracts:contract:82726W0013001:5574708"
       ],
@@ -85427,8 +83422,7 @@
       "source_system": "shared_procurement_read_model",
       "source_systems": [
         "city_record",
-        "passport_public_contracts",
-        "checkbook_contracts"
+        "passport_public_contracts"
       ],
       "method_family": "mwbe_small_purchase"
     },
@@ -115054,7 +113048,6 @@
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT184120268803713:J.T. CLEARY, INC:prime-vendor:2026-01-20",
         "city_record:20260121007",
         "passport_public_contracts:contract:84123B0002001R001:5558263"
       ],
@@ -115089,8 +113082,7 @@
       "source_system": "shared_procurement_read_model",
       "source_systems": [
         "city_record",
-        "passport_public_contracts",
-        "checkbook_contracts"
+        "passport_public_contracts"
       ]
     },
     {
@@ -115477,7 +113469,6 @@
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT184120268803879:U ARIAS CORPORATION:prime-vendor:2025-11-24",
         "city_record:20251126012",
         "passport_public_contracts:contract:84126W0003001:5500532"
       ],
@@ -115512,8 +113503,7 @@
       "source_system": "shared_procurement_read_model",
       "source_systems": [
         "city_record",
-        "passport_public_contracts",
-        "checkbook_contracts"
+        "passport_public_contracts"
       ],
       "method_family": "mwbe_small_purchase"
     },
@@ -135961,7 +133951,6 @@
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT184620258807110:WESTMORELAND CONSTRUCTION INC.:prime-vendor:2025-04-28",
         "city_record:20250429010",
         "passport_public_contracts:contract:84624B0085001:5325553"
       ],
@@ -135996,8 +133985,7 @@
       "source_system": "shared_procurement_read_model",
       "source_systems": [
         "city_record",
-        "passport_public_contracts",
-        "checkbook_contracts"
+        "passport_public_contracts"
       ]
     },
     {
@@ -139190,7 +137178,6 @@
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT184620268802147:PIONEER LANDSCAPING & ASPHALT PAVING INC:prime-vendor:2025-09-18",
         "city_record:20250919009",
         "passport_public_contracts:contract:84623B0038001:5480968"
       ],
@@ -139225,8 +137212,7 @@
       "source_system": "shared_procurement_read_model",
       "source_systems": [
         "city_record",
-        "passport_public_contracts",
-        "checkbook_contracts"
+        "passport_public_contracts"
       ]
     },
     {
@@ -140238,134 +138224,6 @@
       "method_family": "ordinary_micropurchase"
     },
     {
-      "procurement_id": "procurement:contract:CT184620268803991",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT184620268803991",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT184620268803991:THE SHERWIN-WILLIAMS COMPANY:prime-vendor:2025-12-01"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2025-12-26",
-      "agency_id": null,
-      "agency_name": "Department of Parks and Recreation",
-      "short_title": "BKOPS- Painting Supplies for Brooklyn",
-      "pin": "84626C0387001",
-      "contract_id": "CT184620268803991",
-      "contract_amount": 3124.52,
-      "vendor_name": "THE SHERWIN-WILLIAMS COMPANY",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Parks and Recreation · THE SHERWIN-WILLIAMS COMPANY · $3,124.52",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_micropurchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT184620268803992",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT184620268803992",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT184620268803992:GRIFFIN GREENHOUSE SUPPLIES:prime-vendor:2025-12-01"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2026-01-09",
-      "agency_id": null,
-      "agency_name": "Department of Parks and Recreation",
-      "short_title": "QNOPS-VARIOUS PARTS AND SUPPLIES FOR QUEENS GREENHOUSE",
-      "pin": "84626C0390001",
-      "contract_id": "CT184620268803992",
-      "contract_amount": 14096.2,
-      "vendor_name": "GRIFFIN GREENHOUSE SUPPLIES",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Parks and Recreation · GRIFFIN GREENHOUSE SUPPLIES · $14,096.2",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_micropurchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT184620268803993",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT184620268803993",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT184620268803993:GARDEN WORLD INC:prime-vendor:2025-12-01"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2026-01-16",
-      "agency_id": null,
-      "agency_name": "Department of Parks and Recreation",
-      "short_title": "BXOPS-TO PURCHASE GARDEN MATERIALS FOR BRONX",
-      "pin": "84626C0393001",
-      "contract_id": "CT184620268803993",
-      "contract_amount": 3368,
-      "vendor_name": "GARDEN WORLD INC",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Parks and Recreation · GARDEN WORLD INC · $3,368",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_micropurchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT184620268803994",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT184620268803994",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT184620268803994:R J THOMAS MANUFACTURING CO INC:prime-vendor:2025-12-01"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2026-02-10",
-      "agency_id": null,
-      "agency_name": "Department of Parks and Recreation",
-      "short_title": "BKOPS-GALVANIZED STEEL TRASH RECEPTACLES",
-      "pin": "84626C0365001",
-      "contract_id": "CT184620268803994",
-      "contract_amount": 9000,
-      "vendor_name": "R J THOMAS MANUFACTURING CO INC",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Parks and Recreation · R J THOMAS MANUFACTURING CO INC · $9,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_micropurchase"
-    },
-    {
       "procurement_id": "procurement:contract:CT184620268803995",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT184620268803995",
       "procurement_stages": [
@@ -140390,70 +138248,6 @@
         "registered"
       ],
       "additional_description_1": "Department of Parks and Recreation · AIO EVENTS & MORE CORP · $9,665",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_micropurchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT184620268803997",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT184620268803997",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT184620268803997:S&S WORLDWIDE INC:prime-vendor:2025-12-01"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2026-01-30",
-      "agency_id": null,
-      "agency_name": "Department of Parks and Recreation",
-      "short_title": "QNREC-Arts and Crafts Supplies",
-      "pin": "84626C0380001",
-      "contract_id": "CT184620268803997",
-      "contract_amount": 3242.19,
-      "vendor_name": "S&S WORLDWIDE INC",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Parks and Recreation · S&S WORLDWIDE INC · $3,242.19",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_micropurchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT184620268804001",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT184620268804001",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT184620268804001:LORI'S TROPHY & SPORTING CROWN TROPHY, INC.:prime-vendor:2025-12-02"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2026-01-30",
-      "agency_id": null,
-      "agency_name": "Department of Parks and Recreation",
-      "short_title": "BREC-Trophies for Brooklyn Recreation Tournaments",
-      "pin": "84626C0335001",
-      "contract_id": "CT184620268804001",
-      "contract_amount": 9005.25,
-      "vendor_name": "LORI'S TROPHY & SPORTING CROWN TROPHY, INC.",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Parks and Recreation · LORI'S TROPHY & SPORTING CROWN TROPHY, INC. · $9,005.25",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -143473,7 +141267,6 @@
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT184620268804759:TYR SPORT INC:prime-vendor:2026-03-06",
         "city_record:20260309004",
         "passport_public_contracts:contract:84626S0007001:5555488"
       ],
@@ -143508,8 +141301,7 @@
       "source_system": "shared_procurement_read_model",
       "source_systems": [
         "city_record",
-        "passport_public_contracts",
-        "checkbook_contracts"
+        "passport_public_contracts"
       ]
     },
     {
@@ -168826,6 +166618,38 @@
       "method_family": "ordinary_micropurchase"
     },
     {
+      "procurement_id": "procurement:contract:CT184620278803955",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT184620278803955",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT184620278803955:JERE C EATON:prime-vendor:2026-11-28"
+      ],
+      "start_date": "2026-12-02",
+      "end_date": "2027-04-30",
+      "agency_id": null,
+      "agency_name": "Department of Parks and Recreation",
+      "short_title": "To Purchase Fanny Packs For Lifeguards For 2027 Season",
+      "pin": "84627C0316001",
+      "contract_id": "CT184620278803955",
+      "contract_amount": 8881.25,
+      "vendor_name": "JERE C EATON",
+      "official_url": null,
+      "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Parks and Recreation · JERE C EATON · $8,881.25",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "method_family": "ordinary_micropurchase"
+    },
+    {
       "procurement_id": "procurement:contract:CT185020228800785",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT185020228800785",
       "procurement_stages": [
@@ -182010,7 +179834,6 @@
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT185020258809313:DIFAZIO IND LLC:prime-vendor:2025-07-22",
         "city_record:20250723009",
         "passport_public_contracts:contract:85025B0005001:5481990"
       ],
@@ -182045,8 +179868,7 @@
       "source_system": "shared_procurement_read_model",
       "source_systems": [
         "city_record",
-        "passport_public_contracts",
-        "checkbook_contracts"
+        "passport_public_contracts"
       ]
     },
     {
@@ -204606,7 +202428,6 @@
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT185620268803944:NEW YORK GREEN ROOFS LLC:prime-vendor:2025-12-01",
         "city_record:20251202011",
         "passport_public_contracts:contract:85626W0018001:5573598"
       ],
@@ -204641,8 +202462,7 @@
       "source_system": "shared_procurement_read_model",
       "source_systems": [
         "city_record",
-        "passport_public_contracts",
-        "checkbook_contracts"
+        "passport_public_contracts"
       ],
       "method_family": "mwbe_small_purchase"
     },
@@ -204748,7 +202568,6 @@
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT185620268804105:NEW YORK ENVIRONMENTAL SYSTEMS INC:prime-vendor:2026-02-13",
         "city_record:20260217004",
         "passport_public_contracts:contract:85622B0006002R001:5559483"
       ],
@@ -204783,8 +202602,7 @@
       "source_system": "shared_procurement_read_model",
       "source_systems": [
         "city_record",
-        "passport_public_contracts",
-        "checkbook_contracts"
+        "passport_public_contracts"
       ]
     },
     {
@@ -204835,38 +202653,6 @@
         "checkbook_contracts"
       ],
       "method_family": "mwbe_small_purchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT185620268804573",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT185620268804573",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT185620268804573:AQA INC:prime-vendor:2026-01-08"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2026-06-30",
-      "agency_id": null,
-      "agency_name": "Department of Citywide Administrative Services",
-      "short_title": "Rodent cleanout at City Hall.",
-      "pin": "85626C0052001",
-      "contract_id": "CT185620268804573",
-      "contract_amount": 18750,
-      "vendor_name": "AQA Inc",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Citywide Administrative Services · AQA Inc · $18,750",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_micropurchase"
     },
     {
       "procurement_id": "procurement:contract:CT185620268804615",
@@ -231779,37 +229565,6 @@
       ]
     },
     {
-      "procurement_id": "procurement:contract:CT185820268804008",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT185820268804008",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT185820268804008:CABLEVISION LIGHTPATH LLC:prime-vendor:2026-03-30"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2029-11-30",
-      "agency_id": null,
-      "agency_name": "Department of Information Technology and Telecommunications",
-      "short_title": "Citywide Voice and Data Renewal #2",
-      "pin": "85817P8222KXLR002",
-      "contract_id": "CT185820268804008",
-      "contract_amount": 102649149.63,
-      "vendor_name": "CABLEVISION LIGHTPATH LLC",
-      "official_url": null,
-      "selection_method_description": "RENEWAL OF CONTRACT",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Information Technology and Telecommunications · CABLEVISION LIGHTPATH LLC · $102,649,149.63",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
       "procurement_id": "procurement:contract:CT185820268804028",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT185820268804028",
       "procurement_stages": [
@@ -232648,7 +230403,6 @@
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT185820268805568:K SYSTEMS SOLUTIONS LLC:prime-vendor:2026-03-02",
         "city_record:20260409011",
         "passport_public_contracts:contract:85826W0092001:5641303"
       ],
@@ -232683,8 +230437,7 @@
       "source_system": "shared_procurement_read_model",
       "source_systems": [
         "city_record",
-        "passport_public_contracts",
-        "checkbook_contracts"
+        "passport_public_contracts"
       ],
       "method_family": "mwbe_small_purchase"
     },
@@ -235157,38 +232910,6 @@
       "method_family": "mwbe_small_purchase"
     },
     {
-      "procurement_id": "procurement:contract:CT185820268807476",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT185820268807476",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT185820268807476:K SYSTEMS SOLUTIONS LLC:prime-vendor:2026-05-18"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2026-11-30",
-      "agency_id": null,
-      "agency_name": "Department of Information Technology and Telecommunications",
-      "short_title": "EveryAction Platform Service (FY26)",
-      "pin": "85826W0116001",
-      "contract_id": "CT185820268807476",
-      "contract_amount": 195617.13,
-      "vendor_name": "K SYSTEMS SOLUTIONS LLC",
-      "official_url": null,
-      "selection_method_description": "M/WBE SMALL PURCHASE",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Information Technology and Telecommunications · K SYSTEMS SOLUTIONS LLC · $195,617.13",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
       "procurement_id": "procurement:contract:CT185820268807564",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT185820268807564",
       "procurement_stages": [
@@ -236076,38 +233797,6 @@
         "registered"
       ],
       "additional_description_1": "Department of Information Technology and Telecommunications · UNIQUE COMP INC · $406,640",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT185820278801516",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT185820278801516",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT185820278801516:AMERICAN COMPUTER CONSULTANTS INC:prime-vendor:2026-07-15"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2026-06-30",
-      "agency_id": null,
-      "agency_name": "Department of Information Technology and Telecommunications",
-      "short_title": "DATALOCKER USB FLASH DRIVES, CAMS AND LIC",
-      "pin": "85826W0056001",
-      "contract_id": "CT185820278801516",
-      "contract_amount": 114604.3,
-      "vendor_name": "AMERICAN COMPUTER CONSULTANTS INC",
-      "official_url": null,
-      "selection_method_description": "M/WBE SMALL PURCHASE",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Information Technology and Telecommunications · AMERICAN COMPUTER CONSULTANTS INC · $114,604.3",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -240411,68 +238100,6 @@
       ]
     },
     {
-      "procurement_id": "procurement:contract:CTA100220267202716",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA100220267202716",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA100220267202716:VEOLIA ES TECHNICAL SOLUTIONS LLC:prime-vendor:2025-12-24"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2030-11-30",
-      "agency_id": null,
-      "agency_name": "Mayoralty",
-      "short_title": "Task Order for Electronic Waste Removal",
-      "pin": "00225IT12003",
-      "contract_id": "CTA100220267202716",
-      "contract_amount": 20000,
-      "vendor_name": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Mayoralty · VEOLIA ES TECHNICAL SOLUTIONS LLC · $20,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CTA100220267204051",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA100220267204051",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA100220267204051:VEOLIA ES TECHNICAL SOLUTIONS LLC:prime-vendor:2026-04-29"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2030-11-30",
-      "agency_id": null,
-      "agency_name": "Mayoralty",
-      "short_title": "safe handling waste removal",
-      "pin": "82711B8272KXLR002",
-      "contract_id": "CTA100220267204051",
-      "contract_amount": 15000,
-      "vendor_name": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Mayoralty · VEOLIA ES TECHNICAL SOLUTIONS LLC · $15,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
       "procurement_id": "procurement:contract:CTA100220267204636",
       "canonical_href": "/procurements/procurement%3Acontract%3ACTA100220267204636",
       "procurement_stages": [
@@ -240535,37 +238162,6 @@
       ]
     },
     {
-      "procurement_id": "procurement:contract:CTA100220267204832",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA100220267204832",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA100220267204832:VEOLIA ES TECHNICAL SOLUTIONS LLC:prime-vendor:2026-04-02"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2030-11-30",
-      "agency_id": null,
-      "agency_name": "Mayoralty",
-      "short_title": "Agency Safe Handling Authorized Agency Order (AAO)",
-      "pin": "00226MIS1004",
-      "contract_id": "CTA100220267204832",
-      "contract_amount": 5000,
-      "vendor_name": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Mayoralty · VEOLIA ES TECHNICAL SOLUTIONS LLC · $5,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
       "procurement_id": "procurement:contract:CTA100220267204846",
       "canonical_href": "/procurements/procurement%3Acontract%3ACTA100220267204846",
       "procurement_stages": [
@@ -240621,37 +238217,6 @@
         "registered"
       ],
       "additional_description_1": "Mayoralty · ADROIT CONSULTANTS LLC · $188,964.55",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CTA100220268803586",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA100220268803586",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA100220268803586:ARCADIS OF NEW YORK INC:prime-vendor:2025-11-25"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2026-11-26",
-      "agency_id": null,
-      "agency_name": "Mayoralty",
-      "short_title": "Assessment of repair and program needs of the Dyker Library",
-      "pin": "00226Z0006001",
-      "contract_id": "CTA100220268803586",
-      "contract_amount": 580672.93,
-      "vendor_name": "ARCADIS OF NEW YORK INC",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Mayoralty · ARCADIS OF NEW YORK INC · $580,672.93",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -241062,37 +238627,6 @@
       ]
     },
     {
-      "procurement_id": "procurement:contract:CTA101520267202356",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA101520267202356",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA101520267202356:VEOLIA ES TECHNICAL SOLUTIONS LLC:prime-vendor:2026-02-02"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2030-11-30",
-      "agency_id": null,
-      "agency_name": "Office of the Comptroller",
-      "short_title": "Salvaging and Recycling IT Equipment",
-      "pin": null,
-      "contract_id": "CTA101520267202356",
-      "contract_amount": 75000,
-      "vendor_name": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Office of the Comptroller · VEOLIA ES TECHNICAL SOLUTIONS LLC · $75,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
       "procurement_id": "procurement:contract:CTA101720268805036",
       "canonical_href": "/procurements/procurement%3Acontract%3ACTA101720268805036",
       "procurement_stages": [
@@ -241279,37 +238813,6 @@
       ]
     },
     {
-      "procurement_id": "procurement:contract:CTA103020267202671",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA103020267202671",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA103020267202671:VEOLIA ES TECHNICAL SOLUTIONS LLC:prime-vendor:2026-01-05"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2030-11-30",
-      "agency_id": null,
-      "agency_name": "Department of City Planning",
-      "short_title": "DCP Universal and Electronic Waste Disposal Program",
-      "pin": "2026030DISPOSAL",
-      "contract_id": "CTA103020267202671",
-      "contract_amount": 80000,
-      "vendor_name": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of City Planning · VEOLIA ES TECHNICAL SOLUTIONS LLC · $80,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
       "procurement_id": "procurement:contract:CTA103020278803720",
       "canonical_href": "/procurements/procurement%3Acontract%3ACTA103020278803720",
       "procurement_stages": [
@@ -241372,130 +238875,6 @@
       ]
     },
     {
-      "procurement_id": "procurement:contract:CTA104020279786515",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA104020279786515",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA104020279786515:VEOLIA ES TECHNICAL SOLUTIONS LLC:prime-vendor:2026-11-05"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2030-11-30",
-      "agency_id": null,
-      "agency_name": "Department of Education",
-      "short_title": "Safe Handling of Electronic Waste (DSNY) PIN 82710BR00006",
-      "pin": null,
-      "contract_id": "CTA104020279786515",
-      "contract_amount": 1000000,
-      "vendor_name": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-      "official_url": null,
-      "selection_method_description": "RENEWAL OF CONTRACT",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Education · VEOLIA ES TECHNICAL SOLUTIONS LLC · $1,000,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CTA105620267202506",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA105620267202506",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA105620267202506:VEOLIA ES TECHNICAL SOLUTIONS LLC:prime-vendor:2025-12-15"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2030-11-30",
-      "agency_id": null,
-      "agency_name": "Police Department",
-      "short_title": "PROPERTY CLERKS - DCMB15387",
-      "pin": "82711B8272KXLR002",
-      "contract_id": "CTA105620267202506",
-      "contract_amount": 213314,
-      "vendor_name": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Police Department · VEOLIA ES TECHNICAL SOLUTIONS LLC · $213,314",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CTA105620267202507",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA105620267202507",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA105620267202507:VEOLIA ES TECHNICAL SOLUTIONS LLC:prime-vendor:2025-12-15"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2030-11-30",
-      "agency_id": null,
-      "agency_name": "Police Department",
-      "short_title": "QuaterMaster Section (QMS)",
-      "pin": "05626Z8004KXL",
-      "contract_id": "CTA105620267202507",
-      "contract_amount": 125000,
-      "vendor_name": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Police Department · VEOLIA ES TECHNICAL SOLUTIONS LLC · $125,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CTA105620267202508",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA105620267202508",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA105620267202508:VEOLIA ES TECHNICAL SOLUTIONS LLC:prime-vendor:2025-12-22"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2030-11-30",
-      "agency_id": null,
-      "agency_name": "Police Department",
-      "short_title": "Information Tech. Bureau (ITB)",
-      "pin": "82711B8272KXLR002",
-      "contract_id": "CTA105620267202508",
-      "contract_amount": 360000,
-      "vendor_name": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Police Department · VEOLIA ES TECHNICAL SOLUTIONS LLC · $360,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
       "procurement_id": "procurement:contract:CTA105620267204111",
       "canonical_href": "/procurements/procurement%3Acontract%3ACTA105620267204111",
       "procurement_stages": [
@@ -241520,37 +238899,6 @@
         "registered"
       ],
       "additional_description_1": "Police Department · VEOLIA ES TECHNICAL SOLUTIONS LLC · $8,246,072.99",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CTA105620267204112",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA105620267204112",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA105620267204112:VEOLIA ES TECHNICAL SOLUTIONS LLC:prime-vendor:2026-03-06"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2030-11-30",
-      "agency_id": null,
-      "agency_name": "Police Department",
-      "short_title": "DCMB16839",
-      "pin": "82711B8272KXLR002",
-      "contract_id": "CTA105620267204112",
-      "contract_amount": 110000,
-      "vendor_name": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Police Department · VEOLIA ES TECHNICAL SOLUTIONS LLC · $110,000",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -241675,37 +239023,6 @@
         "registered"
       ],
       "additional_description_1": "Police Department · INTER-CON SECURITY SYSTEMS INCORPORATED · $3,000,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CTA105720267202568",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA105720267202568",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA105720267202568:VEOLIA ES TECHNICAL SOLUTIONS LLC:prime-vendor:2026-04-30"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2030-11-30",
-      "agency_id": null,
-      "agency_name": "Fire Department",
-      "short_title": "FDNY VEOLIA E-WASTE & OTHER WASTE REMOVAL TASK ORDER",
-      "pin": "82711B8272KXLR002",
-      "contract_id": "CTA105720267202568",
-      "contract_amount": 400000,
-      "vendor_name": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Fire Department · VEOLIA ES TECHNICAL SOLUTIONS LLC · $400,000",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -242426,37 +239743,6 @@
       ]
     },
     {
-      "procurement_id": "procurement:contract:CTA106820267203166",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA106820267203166",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA106820267203166:VEOLIA ES TECHNICAL SOLUTIONS LLC:prime-vendor:2026-01-29"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2030-11-30",
-      "agency_id": null,
-      "agency_name": "Administration for Children's Services",
-      "short_title": "Safe Handling Waste Disposal for Electronic Waste",
-      "pin": null,
-      "contract_id": "CTA106820267203166",
-      "contract_amount": 60000,
-      "vendor_name": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Administration for Children's Services · VEOLIA ES TECHNICAL SOLUTIONS LLC · $60,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
       "procurement_id": "procurement:contract:CTA106820267206946",
       "canonical_href": "/procurements/procurement%3Acontract%3ACTA106820267206946",
       "procurement_stages": [
@@ -242729,37 +240015,6 @@
         "registered"
       ],
       "additional_description_1": "Department of Social Services · MCKINSEY & COMPANY INC. WASHINGTON, D.C. · $6,018,363",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CTA106920267205836",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA106920267205836",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA106920267205836:VEOLIA ES TECHNICAL SOLUTIONS LLC:prime-vendor:2026-04-29"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2030-11-30",
-      "agency_id": null,
-      "agency_name": "Department of Social Services",
-      "short_title": "Removal of Electronic and Universal Waste, Citywide",
-      "pin": "26OSEGS06001",
-      "contract_id": "CTA106920267205836",
-      "contract_amount": 150000,
-      "vendor_name": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Social Services · VEOLIA ES TECHNICAL SOLUTIONS LLC · $150,000",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -243480,68 +240735,6 @@
       ]
     },
     {
-      "procurement_id": "procurement:contract:CTA112520267205791",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA112520267205791",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA112520267205791:VEOLIA ES TECHNICAL SOLUTIONS LLC:prime-vendor:2026-04-29"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2030-11-30",
-      "agency_id": null,
-      "agency_name": "Department for the Aging",
-      "short_title": "DISPOSAL OF WASTE MATERIAL",
-      "pin": "82711B8272KXLR002",
-      "contract_id": "CTA112520267205791",
-      "contract_amount": 10000,
-      "vendor_name": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department for the Aging · VEOLIA ES TECHNICAL SOLUTIONS LLC · $10,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CTA112520268806964",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA112520268806964",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA112520268806964:VENUS MEDIA LLC:prime-vendor:2026-04-29"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2026-06-30",
-      "agency_id": null,
-      "agency_name": "Department for the Aging",
-      "short_title": "Caregiver Campaign Media Placements",
-      "pin": "12526Z0003001",
-      "contract_id": "CTA112520268806964",
-      "contract_amount": 600000,
-      "vendor_name": "VENUS MEDIA LLC",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department for the Aging · VENUS MEDIA LLC · $600,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
       "procurement_id": "procurement:contract:CTA112520268807389",
       "canonical_href": "/procurements/procurement%3Acontract%3ACTA112520268807389",
       "procurement_stages": [
@@ -243604,68 +240797,6 @@
       ]
     },
     {
-      "procurement_id": "procurement:contract:CTA112620267202851",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA112620267202851",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA112620267202851:VEOLIA ES TECHNICAL SOLUTIONS LLC:prime-vendor:2026-01-05"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2030-11-30",
-      "agency_id": null,
-      "agency_name": "Department of Cultural Affairs",
-      "short_title": "AAO SAFE HANDLING",
-      "pin": null,
-      "contract_id": "CTA112620267202851",
-      "contract_amount": 100000,
-      "vendor_name": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Cultural Affairs · VEOLIA ES TECHNICAL SOLUTIONS LLC · $100,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CTA112720267201667",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA112720267201667",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA112720267201667:TRIGYN TECHNOLOGIES INC:prime-vendor:2025-11-12"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2026-06-30",
-      "agency_id": null,
-      "agency_name": "Financial Information Services Agency",
-      "short_title": "FISA-OPA CONSULTANT POOL-TOR#178-PS DEVELOPER",
-      "pin": "127FY2300031",
-      "contract_id": "CTA112720267201667",
-      "contract_amount": 127400,
-      "vendor_name": "TRIGYN TECHNOLOGIES INC",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Financial Information Services Agency · TRIGYN TECHNOLOGIES INC · $127,400",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
       "procurement_id": "procurement:contract:CTA112720267202446",
       "canonical_href": "/procurements/procurement%3Acontract%3ACTA112720267202446",
       "procurement_stages": [
@@ -243690,37 +240821,6 @@
         "registered"
       ],
       "additional_description_1": "Financial Information Services Agency · RANGAM CONSULTANTS INC · $196,560",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CTA112720267202536",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA112720267202536",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA112720267202536:VEOLIA ES TECHNICAL SOLUTIONS LLC:prime-vendor:2025-12-19"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2030-06-30",
-      "agency_id": null,
-      "agency_name": "Financial Information Services Agency",
-      "short_title": "NYC Safe Handling",
-      "pin": "82711B0002001",
-      "contract_id": "CTA112720267202536",
-      "contract_amount": 10000,
-      "vendor_name": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Financial Information Services Agency · VEOLIA ES TECHNICAL SOLUTIONS LLC · $10,000",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -244100,37 +241200,6 @@
       ]
     },
     {
-      "procurement_id": "procurement:contract:CTA115620267203211",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA115620267203211",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA115620267203211:VEOLIA ES TECHNICAL SOLUTIONS LLC:prime-vendor:2026-03-20"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2030-11-30",
-      "agency_id": null,
-      "agency_name": "NYC Taxi and Limousine Commission",
-      "short_title": "Disposal of Agency generated electronic waste",
-      "pin": "82711B8272KXLR002",
-      "contract_id": "CTA115620267203211",
-      "contract_amount": 25000,
-      "vendor_name": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "NYC Taxi and Limousine Commission · VEOLIA ES TECHNICAL SOLUTIONS LLC · $25,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
       "procurement_id": "procurement:contract:CTA122620267204786",
       "canonical_href": "/procurements/procurement%3Acontract%3ACTA122620267204786",
       "procurement_stages": [
@@ -244186,37 +241255,6 @@
         "registered"
       ],
       "additional_description_1": "Commission on Human Rights · MALONE CREATIVE GROUP LLC · $270,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CTA126020267207081",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA126020267207081",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA126020267207081:VEOLIA ES TECHNICAL SOLUTIONS LLC:prime-vendor:2026-06-22"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2030-11-30",
-      "agency_id": null,
-      "agency_name": "Department of Youth and Community Development",
-      "short_title": "Remove Agency related waste",
-      "pin": "PO202600406",
-      "contract_id": "CTA126020267207081",
-      "contract_amount": 10000,
-      "vendor_name": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Youth and Community Development · VEOLIA ES TECHNICAL SOLUTIONS LLC · $10,000",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -246365,37 +243403,6 @@
         "registered"
       ],
       "additional_description_1": "Housing Preservation and Development · NEW YORK CITY HOUSING AUTHORITY · $13,757.9",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CTA180620267203796",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA180620267203796",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA180620267203796:VEOLIA ES TECHNICAL SOLUTIONS LLC:prime-vendor:2026-02-23"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2030-11-30",
-      "agency_id": null,
-      "agency_name": "Housing Preservation and Development",
-      "short_title": "SAFE HANDLING AGENCY WASTE",
-      "pin": "80620260001",
-      "contract_id": "CTA180620267203796",
-      "contract_amount": 1000,
-      "vendor_name": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Housing Preservation and Development · VEOLIA ES TECHNICAL SOLUTIONS LLC · $1,000",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -250030,68 +247037,6 @@
       ]
     },
     {
-      "procurement_id": "procurement:contract:CTA181620267202911",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA181620267202911",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA181620267202911:VEOLIA ES TECHNICAL SOLUTIONS LLC:prime-vendor:2026-01-06"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2030-11-30",
-      "agency_id": null,
-      "agency_name": "Department of Health and Mental Hygiene",
-      "short_title": "Remove, Handle, and Process Agency-Generated Electronic, Li",
-      "pin": "26OO019401R0X00",
-      "contract_id": "CTA181620267202911",
-      "contract_amount": 30000,
-      "vendor_name": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Health and Mental Hygiene · VEOLIA ES TECHNICAL SOLUTIONS LLC · $30,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CTA181620267205461",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA181620267205461",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA181620267205461:VEOLIA ES TECHNICAL SOLUTIONS LLC:prime-vendor:2026-04-22"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2030-11-30",
-      "agency_id": null,
-      "agency_name": "Department of Health and Mental Hygiene",
-      "short_title": "Agency Safe Handling Contract - Electronic Waste Disposal",
-      "pin": "81626Z8014KXL",
-      "contract_id": "CTA181620267205461",
-      "contract_amount": 50000,
-      "vendor_name": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Health and Mental Hygiene · VEOLIA ES TECHNICAL SOLUTIONS LLC · $50,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
       "procurement_id": "procurement:contract:CTA181620268805056",
       "canonical_href": "/procurements/procurement%3Acontract%3ACTA181620268805056",
       "procurement_stages": [
@@ -250333,37 +247278,6 @@
         "registered"
       ],
       "additional_description_1": "Department of Health and Mental Hygiene · MALONE CREATIVE GROUP LLC · $250,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CTA181620277200691",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA181620277200691",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA181620277200691:VEOLIA ES TECHNICAL SOLUTIONS LLC:prime-vendor:2026-08-29"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2030-11-30",
-      "agency_id": null,
-      "agency_name": "Department of Health and Mental Hygiene",
-      "short_title": "DIT Electronic Waste removal",
-      "pin": "26MI026101R0X00",
-      "contract_id": "CTA181620277200691",
-      "contract_amount": 100000,
-      "vendor_name": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Health and Mental Hygiene · VEOLIA ES TECHNICAL SOLUTIONS LLC · $100,000",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -251425,99 +248339,6 @@
       ]
     },
     {
-      "procurement_id": "procurement:contract:CTA182020267203871",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA182020267203871",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA182020267203871:VEOLIA ES TECHNICAL SOLUTIONS LLC:prime-vendor:2026-03-13"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2030-11-30",
-      "agency_id": null,
-      "agency_name": "Office of Administrative Trials and Hearings",
-      "short_title": "ELECTRONIC WASTE DISPOSAL",
-      "pin": "82711B8272KXLR002",
-      "contract_id": "CTA182020267203871",
-      "contract_amount": 150000,
-      "vendor_name": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Office of Administrative Trials and Hearings · VEOLIA ES TECHNICAL SOLUTIONS LLC · $150,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CTA182620267202641",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA182620267202641",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA182620267202641:VEOLIA ES TECHNICAL SOLUTIONS LLC:prime-vendor:2025-12-23"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2030-11-30",
-      "agency_id": null,
-      "agency_name": "Department of Environmental Protection",
-      "short_title": "RQC1 6300067X E-WASTE DISPOSAL FOR BIT",
-      "pin": null,
-      "contract_id": "CTA182620267202641",
-      "contract_amount": 300000,
-      "vendor_name": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Environmental Protection · VEOLIA ES TECHNICAL SOLUTIONS LLC · $300,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CTA182620267202642",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA182620267202642",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA182620267202642:VEOLIA ES TECHNICAL SOLUTIONS LLC:prime-vendor:2025-12-23"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2030-11-30",
-      "agency_id": null,
-      "agency_name": "Department of Environmental Protection",
-      "short_title": "REQ# 6200123X (FY26 NEW CONTRACT ENCUMBRANCE)",
-      "pin": null,
-      "contract_id": "CTA182620267202642",
-      "contract_amount": 300000,
-      "vendor_name": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Environmental Protection · VEOLIA ES TECHNICAL SOLUTIONS LLC · $300,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
       "procurement_id": "procurement:contract:CTA182620267204666",
       "canonical_href": "/procurements/procurement%3Acontract%3ACTA182620267204666",
       "procurement_stages": [
@@ -251790,37 +248611,6 @@
         "registered"
       ],
       "additional_description_1": "Department of Environmental Protection · ARON SECURITY INC · $20,403,426",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CTA182720267202881",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA182720267202881",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA182720267202881:VEOLIA ES TECHNICAL SOLUTIONS LLC:prime-vendor:2026-01-12"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2030-11-30",
-      "agency_id": null,
-      "agency_name": "Department of Sanitation",
-      "short_title": "REMOVE, HANDLE, PROCESS AGENCY GENERATED waste streams",
-      "pin": "82720I0003001",
-      "contract_id": "CTA182720267202881",
-      "contract_amount": 150000,
-      "vendor_name": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Sanitation · VEOLIA ES TECHNICAL SOLUTIONS LLC · $150,000",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -252448,68 +249238,6 @@
       ]
     },
     {
-      "procurement_id": "procurement:contract:CTA184120267205222",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA184120267205222",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA184120267205222:VEOLIA ES TECHNICAL SOLUTIONS LLC:prime-vendor:2026-04-16"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2030-11-30",
-      "agency_id": null,
-      "agency_name": "Department of Transportation",
-      "short_title": "Remove, Handle and Process Agency Generated Electronic Waste",
-      "pin": "84126MBAD767",
-      "contract_id": "CTA184120267205222",
-      "contract_amount": 150000,
-      "vendor_name": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Transportation · VEOLIA ES TECHNICAL SOLUTIONS LLC · $150,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CTA184120267205266",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA184120267205266",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA184120267205266:VEOLIA ES TECHNICAL SOLUTIONS LLC:prime-vendor:2026-04-16"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2030-11-30",
-      "agency_id": null,
-      "agency_name": "Department of Transportation",
-      "short_title": "Remove, Handle and Process Agency Generated Electronic Waste",
-      "pin": "84126Z8033KXL",
-      "contract_id": "CTA184120267205266",
-      "contract_amount": 650000,
-      "vendor_name": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Transportation · VEOLIA ES TECHNICAL SOLUTIONS LLC · $650,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
       "procurement_id": "procurement:contract:CTA184120267206196",
       "canonical_href": "/procurements/procurement%3Acontract%3ACTA184120267206196",
       "procurement_stages": [
@@ -252689,37 +249417,6 @@
         "registered"
       ],
       "additional_description_1": "Department of Transportation · PTG-WSP ESA JV · $4,167,987.59",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CTA184120267207096",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA184120267207096",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA184120267207096:VEOLIA ES TECHNICAL SOLUTIONS LLC:prime-vendor:2026-06-22"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2030-11-30",
-      "agency_id": null,
-      "agency_name": "Department of Transportation",
-      "short_title": "Remove, Handle and Process Agency Generated Electronic Waste",
-      "pin": "84126QUTR782",
-      "contract_id": "CTA184120267207096",
-      "contract_amount": 200000,
-      "vendor_name": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Transportation · VEOLIA ES TECHNICAL SOLUTIONS LLC · $200,000",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -253610,37 +250307,6 @@
       ]
     },
     {
-      "procurement_id": "procurement:contract:CTA184620267204576",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA184620267204576",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA184620267204576:VEOLIA ES TECHNICAL SOLUTIONS LLC:prime-vendor:2026-04-15"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2030-11-30",
-      "agency_id": null,
-      "agency_name": "Department of Parks and Recreation",
-      "short_title": "REMOVE, HANDLE & PROCESS ELECTRONIC SHARP WASTE",
-      "pin": "84611B8272KXLR002",
-      "contract_id": "CTA184620267204576",
-      "contract_amount": 395293,
-      "vendor_name": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Parks and Recreation · VEOLIA ES TECHNICAL SOLUTIONS LLC · $395,293",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
       "procurement_id": "procurement:contract:CTA184620267204696",
       "canonical_href": "/procurements/procurement%3Acontract%3ACTA184620267204696",
       "procurement_stages": [
@@ -254145,37 +250811,6 @@
         "registered"
       ],
       "additional_description_1": "Department of Parks and Recreation · ARCADIS OF NEW YORK INC · $626,904",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CTA184620268803899",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA184620268803899",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA184620268803899:TRC ENGINEERS INC:prime-vendor:2025-12-24"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2026-12-01",
-      "agency_id": null,
-      "agency_name": "Department of Parks and Recreation",
-      "short_title": "CNYG-1625M - Citywide FY25 LA Subsurface Investigations and",
-      "pin": "84626Z0019001",
-      "contract_id": "CTA184620268803899",
-      "contract_amount": 2156504,
-      "vendor_name": "TRC ENGINEERS INC",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Parks and Recreation · TRC ENGINEERS INC · $2,156,504",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -255392,37 +252027,6 @@
       ]
     },
     {
-      "procurement_id": "procurement:contract:CTA184620278801692",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA184620278801692",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA184620278801692:FRIENDS OF THE HIGH LINE INC:prime-vendor:2026-08-12"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2027-03-31",
-      "agency_id": null,
-      "agency_name": "Department of Parks and Recreation",
-      "short_title": "FOH -WO 2- High Line Western Rail Yards Reconstruction",
-      "pin": "84626Z0069001",
-      "contract_id": "CTA184620278801692",
-      "contract_amount": 5326200,
-      "vendor_name": "FRIENDS OF THE HIGH LINE INC",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Parks and Recreation · FRIENDS OF THE HIGH LINE INC · $5,326,200",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
       "procurement_id": "procurement:contract:CTA184620278801708",
       "canonical_href": "/procurements/procurement%3Acontract%3ACTA184620278801708",
       "procurement_stages": [
@@ -256074,37 +252678,6 @@
       ]
     },
     {
-      "procurement_id": "procurement:contract:CTA185020258808617",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA185020258808617",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA185020258808617:JWP-YOR JV:prime-vendor:2025-07-11"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2027-09-26",
-      "agency_id": null,
-      "agency_name": "Department of Design and Construction",
-      "short_title": "REI Services",
-      "pin": "85025Z0141001",
-      "contract_id": "CTA185020258808617",
-      "contract_amount": 1166720,
-      "vendor_name": "JWP-YOR JV",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Design and Construction · JWP-YOR JV · $1,166,720",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
       "procurement_id": "procurement:contract:CTA185020258808870",
       "canonical_href": "/procurements/procurement%3Acontract%3ACTA185020258808870",
       "procurement_stages": [
@@ -256315,37 +252888,6 @@
         "registered"
       ],
       "additional_description_1": "Department of Design and Construction · STANTEC CONSULTING SERVICES INC · $2,059,586.92",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CTA185020268803659",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA185020268803659",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA185020268803659:RICARDO ZURITA ARCHITECTURE & PLANNING PC:prime-vendor:2025-11-26"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2029-03-23",
-      "agency_id": null,
-      "agency_name": "Department of Design and Construction",
-      "short_title": "Arch Dsgn Svcs for Woodside Library Major Renovation",
-      "pin": "85026Z0005001",
-      "contract_id": "CTA185020268803659",
-      "contract_amount": 1632605.92,
-      "vendor_name": "RICARDO ZURITA ARCHITECTURE & PLANNING PC",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Design and Construction · RICARDO ZURITA ARCHITECTURE & PLANNING PC · $1,632,605.92",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -259577,99 +256119,6 @@
       ]
     },
     {
-      "procurement_id": "procurement:contract:CTA185620268840016",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA185620268840016",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA185620268840016:NEW YORK POWER AUTHORITY:prime-vendor:2025-12-05"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2026-10-15",
-      "agency_id": null,
-      "agency_name": "Department of Citywide Administrative Services",
-      "short_title": "E25-DOE03 - LED fixtures and retrofits for DOE Sites",
-      "pin": "85621T0001001",
-      "contract_id": "CTA185620268840016",
-      "contract_amount": 10379268.29,
-      "vendor_name": "NEW YORK POWER AUTHORITY",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Citywide Administrative Services · NEW YORK POWER AUTHORITY · $10,379,268.29",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CTA185620268840032",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA185620268840032",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA185620268840032:NEW YORK POWER AUTHORITY:prime-vendor:2025-12-04"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2026-10-15",
-      "agency_id": null,
-      "agency_name": "Department of Citywide Administrative Services",
-      "short_title": "E25-DOE03 - LED fixtures and retrofits for DOE Sites",
-      "pin": "85621T0001001",
-      "contract_id": "CTA185620268840032",
-      "contract_amount": 4777399.24,
-      "vendor_name": "NEW YORK POWER AUTHORITY",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Citywide Administrative Services · NEW YORK POWER AUTHORITY · $4,777,399.24",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CTA185620268840046",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA185620268840046",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA185620268840046:NEW YORK POWER AUTHORITY:prime-vendor:2025-12-02"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2026-10-15",
-      "agency_id": null,
-      "agency_name": "Department of Citywide Administrative Services",
-      "short_title": "COMPREHENSIVE LED LIGHTING AND SENSOR UPGRADES",
-      "pin": "85621T0001001",
-      "contract_id": "CTA185620268840046",
-      "contract_amount": 18083004.16,
-      "vendor_name": "NEW YORK POWER AUTHORITY",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Citywide Administrative Services · NEW YORK POWER AUTHORITY · $18,083,004.16",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
       "procurement_id": "procurement:contract:CTA185620268840061",
       "canonical_href": "/procurements/procurement%3Acontract%3ACTA185620268840061",
       "procurement_stages": [
@@ -259725,37 +256174,6 @@
         "registered"
       ],
       "additional_description_1": "Department of Citywide Administrative Services · NEW YORK POWER AUTHORITY · $8,556.48",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CTA185620268840091",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA185620268840091",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA185620268840091:VEOLIA ES TECHNICAL SOLUTIONS LLC:prime-vendor:2026-02-13"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2030-11-30",
-      "agency_id": null,
-      "agency_name": "Department of Citywide Administrative Services",
-      "short_title": "Hazadous Material and Waste Services for DCAS",
-      "pin": "82711B8272KXLR002",
-      "contract_id": "CTA185620268840091",
-      "contract_amount": 125000,
-      "vendor_name": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Citywide Administrative Services · VEOLIA ES TECHNICAL SOLUTIONS LLC · $125,000",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -264153,99 +260571,6 @@
       ]
     },
     {
-      "procurement_id": "procurement:contract:MA104020269675490",
-      "canonical_href": "/procurements/procurement%3Acontract%3AMA104020269675490",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:MA104020269675490:THE GORDIAN GROUP, INC.:prime-vendor:2025-11-21"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2026-11-30",
-      "agency_id": null,
-      "agency_name": "Department of Education",
-      "short_title": "JOC Tracking Software & Construction",
-      "pin": null,
-      "contract_id": "MA104020269675490",
-      "contract_amount": 3951071,
-      "vendor_name": "THE GORDIAN GROUP, INC.",
-      "official_url": null,
-      "selection_method_description": "RENEWAL OF CONTRACT",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Education · THE GORDIAN GROUP, INC. · $3,951,071",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:MA104020269675505",
-      "canonical_href": "/procurements/procurement%3Acontract%3AMA104020269675505",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:MA104020269675505:THE GORDIAN GROUP, INC.:prime-vendor:2025-12-11"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2026-11-30",
-      "agency_id": null,
-      "agency_name": "Department of Education",
-      "short_title": "JOC Construction Management Services",
-      "pin": null,
-      "contract_id": "MA104020269675505",
-      "contract_amount": 6987856,
-      "vendor_name": "THE GORDIAN GROUP, INC.",
-      "official_url": null,
-      "selection_method_description": "RENEWAL OF CONTRACT",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Education · THE GORDIAN GROUP, INC. · $6,987,856",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:MA104020269675522",
-      "canonical_href": "/procurements/procurement%3Acontract%3AMA104020269675522",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:MA104020269675522:BEDFORD FREEMAN & WORTH PUBLISHING GROUP LLC:prime-vendor:2025-12-19"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2028-11-30",
-      "agency_id": null,
-      "agency_name": "Department of Education",
-      "short_title": "Textbooks / Ancillary Materials",
-      "pin": null,
-      "contract_id": "MA104020269675522",
-      "contract_amount": 2766979,
-      "vendor_name": "BEDFORD FREEMAN & WORTH PUBLISHING GROUP LLC",
-      "official_url": null,
-      "selection_method_description": "DEPT OF ED LISTING APPLICATION",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Education · BEDFORD FREEMAN & WORTH PUBLISHING GROUP LLC · $2,766,979",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
       "procurement_id": "procurement:contract:MA104020269675550",
       "canonical_href": "/procurements/procurement%3Acontract%3AMA104020269675550",
       "procurement_stages": [
@@ -264301,37 +260626,6 @@
         "registered"
       ],
       "additional_description_1": "Department of Education · COOKE SCHOOL AND INSTITUTE · $300,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:MA104020269675640",
-      "canonical_href": "/procurements/procurement%3Acontract%3AMA104020269675640",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:MA104020269675640:FMYI INC:prime-vendor:2026-02-06"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2028-11-30",
-      "agency_id": null,
-      "agency_name": "Department of Education",
-      "short_title": "Educational Software and Digital Content",
-      "pin": null,
-      "contract_id": "MA104020269675640",
-      "contract_amount": 337890,
-      "vendor_name": "FMYI INC",
-      "official_url": null,
-      "selection_method_description": "DEPT OF ED LISTING APPLICATION",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Education · FMYI INC · $337,890",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -264580,37 +260874,6 @@
         "registered"
       ],
       "additional_description_1": "Department of Education · PEDIATRIC OCCUPATIONAL THERAPY OF NY PC · $60,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:MA104020269676000",
-      "canonical_href": "/procurements/procurement%3Acontract%3AMA104020269676000",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:MA104020269676000:THE SYLVIA CENTER INC:prime-vendor:2026-03-13"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2030-11-30",
-      "agency_id": null,
-      "agency_name": "Department of Education",
-      "short_title": "School Wellness Services",
-      "pin": null,
-      "contract_id": "MA104020269676000",
-      "contract_amount": 150000,
-      "vendor_name": "The Sylvia Center Inc",
-      "official_url": null,
-      "selection_method_description": "REQUEST FOR PROPOSAL (RFP)",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Education · The Sylvia Center Inc · $150,000",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -267339,37 +263602,6 @@
         "registered"
       ],
       "additional_description_1": "Department of Education · GENERATION READY INC · $4,200,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:MA104020279776027",
-      "canonical_href": "/procurements/procurement%3Acontract%3AMA104020279776027",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:MA104020279776027:ALL POINTS LICENSED BEHAVIOR ANALYSTS PLLC:prime-vendor:2026-08-29"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2030-11-30",
-      "agency_id": null,
-      "agency_name": "Department of Education",
-      "short_title": "Special Education Professional Development Services",
-      "pin": null,
-      "contract_id": "MA104020279776027",
-      "contract_amount": 450000,
-      "vendor_name": "ALL POINTS LICENSED BEHAVIOR ANALYSTS PLLC",
-      "official_url": null,
-      "selection_method_description": "REQUEST FOR PROPOSAL (RFP)",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Education · ALL POINTS LICENSED BEHAVIOR ANALYSTS PLLC · $450,000",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -293556,7 +289788,6 @@
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:MA185720268803163:ARI PHOENIX INC:prime-vendor:2025-11-10",
         "city_record:20251112005",
         "passport_public_contracts:contract:85725B0104001:5532801"
       ],
@@ -293591,8 +289822,7 @@
       "source_system": "shared_procurement_read_model",
       "source_systems": [
         "city_record",
-        "passport_public_contracts",
-        "checkbook_contracts"
+        "passport_public_contracts"
       ]
     },
     {
@@ -293652,7 +289882,6 @@
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:MA185720268803397:G & H AUTO GROUP INC:prime-vendor:2025-11-20",
         "city_record:20251121005",
         "passport_public_contracts:contract:85725B0092001:5541793"
       ],
@@ -293687,8 +289916,7 @@
       "source_system": "shared_procurement_read_model",
       "source_systems": [
         "city_record",
-        "passport_public_contracts",
-        "checkbook_contracts"
+        "passport_public_contracts"
       ]
     },
     {
@@ -293700,7 +289928,6 @@
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:MA185720268803473:GABRIELLI TRUCK SALES LTD:prime-vendor:2025-11-17",
         "city_record:20251118006",
         "passport_public_contracts:contract:85725B0110001:5543576"
       ],
@@ -293735,8 +289962,7 @@
       "source_system": "shared_procurement_read_model",
       "source_systems": [
         "city_record",
-        "passport_public_contracts",
-        "checkbook_contracts"
+        "passport_public_contracts"
       ]
     },
     {
@@ -293748,7 +289974,6 @@
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:MA185720268803533:GABRIELLI TRUCK SALES LTD:prime-vendor:2025-11-25",
         "city_record:20251126002",
         "passport_public_contracts:contract:85724B0095001:5540963"
       ],
@@ -293783,8 +290008,7 @@
       "source_system": "shared_procurement_read_model",
       "source_systems": [
         "city_record",
-        "passport_public_contracts",
-        "checkbook_contracts"
+        "passport_public_contracts"
       ]
     },
     {
@@ -293796,7 +290020,6 @@
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:MA185720268803577:SEAGRAVE FIRE APPARATUS LLC:prime-vendor:2025-12-09",
         "city_record:20251210005",
         "passport_public_contracts:contract:85725B0109001:5543574"
       ],
@@ -293831,8 +290054,7 @@
       "source_system": "shared_procurement_read_model",
       "source_systems": [
         "city_record",
-        "passport_public_contracts",
-        "checkbook_contracts"
+        "passport_public_contracts"
       ]
     },
     {
@@ -294035,7 +290257,6 @@
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:MA185720268803784:GABRIELLI TRUCK SALES LTD:prime-vendor:2025-12-17",
         "city_record:20251218011",
         "passport_public_contracts:contract:85725B0043001:5556843"
       ],
@@ -294070,8 +290291,7 @@
       "source_system": "shared_procurement_read_model",
       "source_systems": [
         "city_record",
-        "passport_public_contracts",
-        "checkbook_contracts"
+        "passport_public_contracts"
       ]
     },
     {
@@ -308508,7 +304728,6 @@
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:MMA182720268802706:VEOLIA ES TECHNICAL SOLUTIONS LLC:prime-vendor:2025-11-06",
         "passport_public_contracts:contract:82711B8272KXLR002:5472906"
       ],
       "start_date": "2025-12-01",
@@ -308529,8 +304748,7 @@
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
-        "passport_public_contracts",
-        "checkbook_contracts"
+        "passport_public_contracts"
       ]
     },
     {
@@ -328079,37 +324297,6 @@
       "source_systems": [
         "city_record",
         "passport_public_contracts",
-        "checkbook_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:MMA185820268807623",
-      "canonical_href": "/procurements/procurement%3Acontract%3AMMA185820268807623",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:MMA185820268807623:CITIZENS COMMITTEE FOR NEW YORK CITY INC:prime-vendor:2026-07-09"
-      ],
-      "start_date": "2025-12-01",
-      "end_date": "2027-11-30",
-      "agency_id": null,
-      "agency_name": "Department of Information Technology and Telecommunications",
-      "short_title": "NYCEM Assignment Contract - Vendor to provide grant manageme",
-      "pin": "85826X0002001",
-      "contract_id": "MMA185820268807623",
-      "contract_amount": 28591300,
-      "vendor_name": "CITIZENS COMMITTEE FOR NEW YORK CITY INC",
-      "official_url": null,
-      "selection_method_description": "ASSIGNMENT",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Information Technology and Telecommunications · CITIZENS COMMITTEE FOR NEW YORK CITY INC · $28,591,300",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
         "checkbook_contracts"
       ]
     },

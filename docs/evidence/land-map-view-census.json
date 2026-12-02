@@ -10,9 +10,9 @@
     "land_default": {
       "path": "site/data/land_default_ulurp.json",
       "count_field": 40,
-      "generated_at": "2026-11-30T19:10:04.674Z",
+      "generated_at": "2026-12-02T03:38:18.474Z",
       "bytes": 72409,
-      "sha256": "f4234fd2fc6eabaa6695967b6f777c11dada5d9ff6b6289b94ad8f17bc23c768"
+      "sha256": "705341200040aa8b5c82d96dde1f3197101d443eb18fde159037fb4c4c9fddb9"
     },
     "zap_bbl": {
       "path": "site/data/zap_bbl_warehouse_lookup.json",

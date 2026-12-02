@@ -1,4 +1,11 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":14,"first_ordinal":23315,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"6602ba9b558921a0","shard":14,"first_ordinal":23315,"entries":[
+{"s":"C-DIVE L L C","n":[["C-Dive, L.L.C.",1]],"x":{"dol":{"r":1,"i":["26-9YJ9G-CR"],"z":["70361"]}}},
+{"s":"C-FAM","n":[["C-FAM INC",1]],"x":{"irs":{"r":1,"i":["133964076"],"z":["10163"]}}},
+{"s":"C-HP COVE","n":[["C-HP COVE INC",1]],"x":{"irs":{"r":1,"i":["521949584"],"z":["10168"]}}},
+{"s":"C-MOR","n":[["C-Mor Company",1]],"x":{"ocp":{"r":1,"a":8080,"l":"2003-03-14","i":["20030311036"]}}},
+{"s":"C-SHORE FOUNDATION","n":[["C-SHORE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["842273907"],"z":["11758"]}}},
+{"s":"C-SQUARED CONSTRUCTORS","n":[["C-Squared Constructors, LLC",1]],"x":{"dol":{"r":1,"i":["25-64ZGR-CR"],"z":["12831"]}}},
+{"s":"C-SUITE CONSULTING","n":[["C-SUITE CONSULTING INC.",1]],"x":{"sbs":{"r":1,"i":["395662"],"z":["11416"],"p":["MBE","WBE"]}}},
 {"s":"C-TEC SOLAR","n":[["C-TEC Solar, LLC",1]],"x":{"dol":{"r":1,"i":["26-66USX-CR"],"z":["06002"]}}},
 {"s":"C-TECH ASSOCIATED","n":[["C-Tech Associated, Inc",1]],"x":{"ocp":{"r":1,"a":0,"l":"2006-03-02","i":["20060228001"]}}},
 {"s":"C-TECH ASSOCIATES","n":[["C-TECH ASSOCIATES INC",2],["C-Tech Associates Inc.",1]],"x":{"ocp":{"r":2,"a":322692.05,"l":"2021-07-21","i":["20210715105","20031001051"]},"ppt":{"r":1,"a":72692.05,"l":"2021-07-14","i":["CT1-068-20218802432"]}}},
@@ -40,7 +47,7 @@
 {"s":"CABLE SERVICES","n":[["CABLE SERVICES CO., INC.",1]],"x":{"dol":{"r":1,"i":["25-6788Z-CR"],"z":["17701"]}}},
 {"s":"CABLE SYSTEMS","n":[["CABLE SYSTEMS, INC.",1]],"x":{"dol":{"r":1,"i":["26-69ZHY-CR"],"z":["14580"]}}},
 {"s":"CABLE TELECOMMUNICATIONS ASSOCIATION","n":[["CABLE TELECOMMUNICATIONS ASSOCIATION OF NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["141582932"],"z":["12207"]}}},
-{"s":"CABLEVISION LIGHTPATH","n":[["CABLEVISION LIGHTPATH LLC",2],["CABLEVISION LIGHTPATH",1],["Cablevision Lightpath, LLC",1]],"x":{"ocp":{"r":1,"a":398806,"l":"2003-05-08","i":["20030506019"]},"cbr":{"r":1,"a":102649149.63,"l":"2026-03-30","i":["CT185820268804008"],"m":["Individuals and Others"]},"cbv":{"r":1,"l":"2026-03-30","i":["CT185820268804008"],"m":["Individuals and Others"]},"dol":{"r":1,"i":["25-65DEC-CR"],"z":["11714"]}}},
+{"s":"CABLEVISION LIGHTPATH","n":[["CABLEVISION LIGHTPATH",1],["CABLEVISION LIGHTPATH LLC",1],["Cablevision Lightpath, LLC",1]],"x":{"ocp":{"r":1,"a":398806,"l":"2003-05-08","i":["20030506019"]},"cbr":{"r":1,"a":102649149.63,"l":"2026-03-30","i":["CT185820268804008"],"m":["Individuals and Others"]},"dol":{"r":1,"i":["25-65DEC-CR"],"z":["11714"]}}},
 {"s":"CABLEVISON-LIGHTPATH","n":[["Cablevison-Lightpath",1]],"x":{"ocp":{"r":1,"a":17000000,"l":"2016-12-19","i":["20161212010"]}}},
 {"s":"CABORCA","n":[["CABORCA INC",1]],"x":{"irs":{"r":1,"i":["833784953"],"z":["11216"]}}},
 {"s":"CABRAL ENTERPRISES","n":[["CABRAL ENTERPRISES LLC",7],["Cabral Enterprises LLC",3],["Cabral Enterprises, LLC",2]],"x":{"ocp":{"r":3,"a":349306.72,"l":"2026-09-15","i":["20260909007","20230301106","20210624145"]},"cbr":{"r":3,"a":269999,"l":"2026-09-08","i":["CT185620278802074","CT181620251407817","MA104020259575105"],"m":["Women (Non-Minority)"]},"ppt":{"r":2,"a":458110.58,"l":"2023-02-28","i":["CT1-856-20238804322","CT1-856-20218801844"]},"cbv":{"r":1,"l":"2026-09-08","i":["CT185620278802074"],"m":["Women (Non-Minority)"]},"dbe":{"r":1,"i":["CABRAL ENTERPRISES LLC"]},"sbs":{"r":1,"i":["11239"],"z":["13413"],"p":["WBE"]},"sca":{"r":1,"i":["CABRAL ENTERPRISES, LLC"],"z":["13413"]}}},
@@ -835,7 +842,7 @@
 {"s":"CANDACE KING WEIR FOUNDATION","n":[["CANDACE KING WEIR FOUNDATION",1]],"x":{"irs":{"r":1,"i":["133797919"],"z":["12207"]}}},
 {"s":"CANDELA CONTROLS","n":[["Candela Controls Inc",1]],"x":{"ocp":{"r":1,"a":84241,"l":"2017-09-15","i":["20170908008"]}}},
 {"s":"CANDELA S PLUMBING","n":[["CANDELA'S PLUMBING, LLC",1]],"d":[["Candela's Plumbing LLC",1]],"x":{"dol":{"r":2,"v":["dba","name"],"i":["26-64XNI-CR"],"z":["10919"]}}},
-{"s":"CANDELA SYSTEMS","n":[["CANDELA SYSTEMS CORPORATION",3],["Candela Systems Corporation",3]],"x":{"ocp":{"r":1,"a":202455,"l":"2026-08-25","i":["20260819010"]},"cbr":{"r":1,"a":202455,"l":"2026-08-18","i":["CT185620278802093"],"m":["Hispanic American"]},"cbv":{"r":1,"l":"2026-08-18","i":["CT185620278802093"],"m":["Hispanic American"]},"dbe":{"r":1,"i":["CANDELA SYSTEMS CORPORATION"]},"sbs":{"r":1,"i":["7222"],"z":["11101"],"p":["MBE"]},"dol":{"r":1,"i":["25-64PD8-CR"],"z":["10532"]}}},
+{"s":"CANDELA SYSTEMS","n":[["CANDELA SYSTEMS CORPORATION",3],["Candela Systems Corporation",3]],"x":{"ocp":{"r":1,"a":202455,"l":"2026-08-25","i":["20260819010"]},"cbr":{"r":1,"a":202455,"l":"2026-08-18","i":["CT185620278802093"],"m":["Hispanic American"]},"cbv":{"r":1,"l":"2026-08-18","i":["CT185620278802093"],"m":["Hispanic American"]},"dbe":{"r":1,"i":["CANDELA SYSTEMS CORPORATION"]},"sbs":{"r":1,"i":["7222"],"z":["11101"],"p":["MBE"]},"dol":{"r":1,"i":["26-64pd8-cr"],"z":["10532"]}}},
 {"s":"CANDELA SYSTEMS ELECTRICAL","d":[["Candela Systems Electrical",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["7222"],"z":["11101"],"p":["MBE"]}}},
 {"s":"CANDESCENT","n":[["CANDESCENT",1]],"x":{"irs":{"r":1,"i":["200515310"],"z":["11705"]}}},
 {"s":"CANDI SPRINGS RESCUE","n":[["CANDI SPRINGS RESCUE",1]],"x":{"irs":{"r":1,"i":["932575512"],"z":["12917"]}}},
@@ -1714,10 +1721,5 @@
 {"s":"CAROLS UPTOWN HAIR DESIGN","n":[["Carols Uptown Hair Design",1]],"x":{"sbs":{"r":1,"i":["332457"],"z":["10039"],"p":["MBE","WBE"]}}},
 {"s":"CAROLYN A SCHULTZ","n":[["Carolyn A. Schultz",1]],"x":{"sbs":{"r":1,"i":["100805"],"z":["11230"],"p":["WBE"]}}},
 {"s":"CAROLYN C GEORGE R ROWLAND FOUNDATION","n":[["CAROLYN C & GEORGE R ROWLAND FOUNDATION",1]],"x":{"irs":{"r":1,"i":["137097149"],"z":["10008"]}}},
-{"s":"CAROLYN RAY FOUNDATION","n":[["CAROLYN RAY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["844471042"],"z":["14420"]}}},
-{"s":"CAROLYN SULLIVAN MEMORIAL FOUNDATIO N","n":[["CAROLYN SULLIVAN MEMORIAL FOUNDATIO N",1]],"x":{"irs":{"r":1,"i":["272786906"],"z":["10965"]}}},
-{"s":"CAROLYNE E CZAP AND EUGENE A CZAP CHARITABLE FOUNDATION","n":[["CAROLYNE E CZAP AND EUGENE A CZAP CHARITABLE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["264709613"],"z":["11042"]}}},
-{"s":"CAROLYNN S KITCHEN","n":[["Carolynn's Kitchen Inc",1]],"x":{"sbs":{"r":1,"i":["365131"],"z":["11717"],"p":["MBE","WBE"]}}},
-{"s":"CARONDELET ASSOCIATES NY CSJA CHAPTERS","n":[["CARONDELET ASSOCIATES NY CSJA CHAPTERS",1]],"x":{"irs":{"r":1,"i":["413745268"],"z":["12110"]}}},
-{"s":"CARONDELET REGIONAL MEDICAL","n":[["CARONDELET REGIONAL MEDICAL PC",1]],"x":{"irs":{"r":1,"i":["814769136"],"z":["12010"]}}}
+{"s":"CAROLYN RAY FOUNDATION","n":[["CAROLYN RAY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["844471042"],"z":["14420"]}}}
 ]}

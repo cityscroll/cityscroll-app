@@ -1,4 +1,10 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":50,"first_ordinal":84399,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"6602ba9b558921a0","shard":50,"first_ordinal":84425,"entries":[
+{"s":"LAURIE LANDEAU FOUNDATION","n":[["LAURIE LANDEAU FOUNDATION",1]],"x":{"irs":{"r":1,"i":["133606717"],"z":["10016"]}}},
+{"s":"LAURISSA JANE MUSIC","n":[["LAURISSA JANE MUSIC",1],["Laurissa Jane Music",1],["Laurissa Jane Music LLC",1]],"x":{"ocp":{"r":1,"a":99000,"l":"2026-05-01","i":["20260424029"]},"ppt":{"r":1,"a":99000,"l":"2026-04-24","i":["CT1-068-20268806985"]},"sbs":{"r":1,"i":["375778"],"z":["11233"],"p":["MBE","WBE"]}}},
+{"s":"LAURISSA JANE MUSIC PERFORMING ARTS PROGRAM","n":[["LAURISSA JANE MUSIC PERFORMING ARTS PROGRAM INC",3]],"x":{"cbr":{"r":2,"a":6000,"l":"2026-06-24","i":["CT101320261417669","CT101320251418456"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["851257842"],"z":["11422"]}}},
+{"s":"LAURUS GRANT WRITING AND EVALUATION SERVICES","n":[["Laurus Grant Writing and Evaluation Services",1]],"x":{"sbs":{"r":1,"i":["13894"],"z":["07940"],"p":["WBE"]}}},
+{"s":"LAURUS GRANT WRITING EVALUATION SERVICES","n":[["LAURUS GRANT WRITING & EVALUATION SERVICES LLC",1]],"x":{"cbr":{"r":1,"a":4200000,"l":"2024-10-08","i":["CT104020259556675"],"m":["Women (Non-Minority)"]}}},
+{"s":"LAURUS GRANT-WRITING AND EVALUATION SERVICES","n":[["LAURUS GRANT-WRITING AND EVALUATION SERVICES  LLC",1]],"x":{"dbe":{"r":1,"i":["LAURUS GRANT-WRITING AND EVALUATION SERVICES  LLC"]}}},
 {"s":"LAURUS SYSTEMS","n":[["LAURUS SYSTEMS INC",14],["Laurus Systems Inc.",3],["LAURUS SYSTEMS INC.",1],["Laurus Systems Inc",1]],"x":{"ocp":{"r":4,"a":1737908.55,"l":"2026-11-16","i":["20261106021","20250624008","20240119108","20130625005"]},"cbr":{"r":8,"a":1233824,"l":"2026-11-06","c":8,"i":["CT182720278803714","CT181620271402087","CT181620271400754","CT181620261406513","CT181620261403486"],"m":["Women (Non-Minority)"]},"ppt":{"r":2,"a":723663,"l":"2025-06-23","i":["CT1-857-20258805322","CT1-057-20248804696"]},"cbv":{"r":3,"l":"2026-11-06","i":["CT182720278803714","CT181620271402087","CT181620271400754"],"m":["Women (Non-Minority)"]},"dbe":{"r":1,"i":["LAURUS SYSTEMS INC"]},"sbs":{"r":1,"i":["13895"],"z":["21043"],"p":["WBE"]}}},
 {"s":"LAUTREAMONT CONCERTS","n":[["LAUTREAMONT CONCERTS INC",1]],"x":{"irs":{"r":1,"i":["261574347"],"z":["10028"]}}},
 {"s":"LAVA VOL FIRE DEPT","n":[["LAVA VOL FIRE DEPT",1]],"x":{"irs":{"r":1,"i":["222287066"],"z":["12764"]}}},
@@ -94,7 +100,7 @@
 {"s":"LAWRENCE WOODMERE ACADEMY","n":[["LAWRENCE WOODMERE ACADEMY",1]],"x":{"irs":{"r":1,"i":["113028408"],"z":["11598"]}}},
 {"s":"LAWRENCES CONTRACTOR","n":[["Lawrences' Contractor Inc.",1]],"x":{"sbs":{"r":1,"i":["5558"],"z":["11412"],"p":["MBE"]}}},
 {"s":"LAWRENCEVILLE VOLUNTEER FIRE DEPT","n":[["LAWRENCEVILLE VOLUNTEER FIRE DEPT",1]],"x":{"irs":{"r":1,"i":["146103000"],"z":["12949"]}}},
-{"s":"LAWS CONSTRUCTION","n":[["Laws Construction Corp.",13],["LAWS CONSTRUCTION CORP.",2],["LAWS CONSTRUCTION, CORP.",1],["LAWS Construction Corp.",1],["Laws Construction Corp.,",1],["Laws Construction Corp..",1]],"x":{"ocp":{"r":16,"a":163259227.15,"l":"2024-04-23","c":16,"i":["20240417106","20220808116","20190513019","20190325035","20180717010"]},"cbr":{"r":1,"a":8915223.08,"l":"2025-03-24","i":["CT184620258806036"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":4180212.1,"l":"2024-04-16","i":["CT1-846-20248806459"]},"dol":{"r":1,"i":["24-6365S-CR"],"z":["10570"]}}},
+{"s":"LAWS CONSTRUCTION","n":[["Laws Construction Corp.",13],["LAWS CONSTRUCTION CORP.",2],["LAWS CONSTRUCTION, CORP.",1],["LAWS Construction Corp.",1],["Laws Construction Corp.,",1],["Laws Construction Corp..",1]],"x":{"ocp":{"r":16,"a":163259227.15,"l":"2024-04-23","c":16,"i":["20240417106","20220808116","20190513019","20190325035","20180717010"]},"cbr":{"r":1,"a":8915223.08,"l":"2025-03-24","i":["CT184620258806036"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":4180212.1,"l":"2024-04-16","i":["CT1-846-20248806459"]},"dol":{"r":1,"i":["26-6365S-CR"],"z":["10570"]}}},
 {"s":"LAWS MASONRY CONSTRUCTION","n":[["Laws Masonry & Construction Inc.",1]],"x":{"dol":{"r":1,"i":["26-9YL1H-CR"],"z":["13642"]}}},
 {"s":"LAWSON BOATING HERITAGE CENTER ON CHAUTAUQUA LAKE","n":[["LAWSON BOATING HERITAGE CENTER ON CHAUTAUQUA LAKE",1]],"x":{"irs":{"r":1,"i":["273571294"],"z":["14712"]}}},
 {"s":"LAWSON ROAD CHURCH OF CHRIST","n":[["LAWSON ROAD CHURCH OF CHRIST",1]],"x":{"irs":{"r":1,"i":["160978399"],"z":["14616"]}}},
@@ -1654,15 +1660,5 @@
 {"s":"LIFE IS 4 GOOD","n":[["LIFE IS 4 GOOD",1]],"x":{"irs":{"r":1,"i":["992530563"],"z":["11010"]}}},
 {"s":"LIFE IS DELEESH","n":[["Life is Deleesh, LLC",1]],"x":{"sbs":{"r":1,"i":["329222"],"z":["10035"],"p":["MBE","WBE"]}}},
 {"s":"LIFE IS MUSIC MUSIC IS LIFE","n":[["LIFE IS MUSIC MUSIC IS LIFE CORP",1]],"x":{"irs":{"r":1,"i":["814311798"],"z":["11746"]}}},
-{"s":"LIFE IS SPIRITUAL MINISTRIES","n":[["LIFE IS SPIRITUAL MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["392578371"],"z":["10013"]}}},
-{"s":"LIFE IS WASHABLE","n":[["LIFE IS WASHABLE INC",1]],"x":{"irs":{"r":1,"i":["800294816"],"z":["13903"]}}},
-{"s":"LIFE JACKET THEATRE","n":[["LIFE JACKET THEATRE COMPANY INC",1]],"x":{"irs":{"r":1,"i":["472473125"],"z":["10014"]}}},
-{"s":"LIFE JOURNEY PARTNERS","n":[["LIFE JOURNEY PARTNERS INC",1]],"x":{"irs":{"r":1,"i":["923401696"],"z":["11234"]}}},
-{"s":"LIFE LEARNING CONTINUUM","n":[["LIFE LEARNING CONTINUUM INC",1]],"x":{"irs":{"r":1,"i":["141997198"],"z":["10003"]}}},
-{"s":"LIFE LIGHT APOSTOLIC ASSEMBLY","n":[["LIFE & LIGHT APOSTOLIC ASSEMBLY",1]],"x":{"irs":{"r":1,"i":["112661791"],"z":["11203"]}}},
-{"s":"LIFE LINE COMMUNITY OUTREACH MINISTRY","n":[["LIFE LINE COMMUNITY OUTREACH MINISTRY INCORPORATED",1]],"x":{"irs":{"r":1,"i":["871376919"],"z":["11414"]}}},
-{"s":"LIFE LINE INTERNATIONAL MINISTRIES","n":[["LIFE LINE INTERNATIONAL MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["043682073"],"z":["11203"]}}},
-{"s":"LIFE LINE OF HOPE IN CHRIST","n":[["LIFE LINE OF HOPE IN CHRIST INC",1]],"x":{"irs":{"r":1,"i":["133482896"],"z":["10550"]}}},
-{"s":"LIFE LINE PREBYTERIAN CHURCH","n":[["LIFE LINE PREBYTERIAN CHURCH OF NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["263884479"],"z":["11355"]}}},
-{"s":"LIFE LITERACY","n":[["LIFE LITERACY INC",1]],"x":{"irs":{"r":1,"i":["933513154"],"z":["11385"]}}}
+{"s":"LIFE IS SPIRITUAL MINISTRIES","n":[["LIFE IS SPIRITUAL MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["392578371"],"z":["10013"]}}}
 ]}

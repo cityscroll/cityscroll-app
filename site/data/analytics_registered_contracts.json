@@ -1,8 +1,8 @@
 {
   "schema": "cityscroll.analytics_registered_contracts.v1",
   "projection_contract": "cityscroll.analytical_projection.v1",
-  "generated_at": "2026-12-01T17:44:00.255Z",
-  "snapshot_date": "2026-12-01",
+  "generated_at": "2026-12-02T03:32:48.833Z",
+  "snapshot_date": "2026-12-02",
   "population_definition": "Normalized Checkbook NYC registered expense contracts; one row per exact prime_contract_id across explicit collection fiscal-year partitions.",
   "dimensions": [
     "agency",
@@ -56,7 +56,7 @@
   },
   "source_population": {
     "source_tag": "checkbook-contracts",
-    "observed_at": "2026-12-01T17:44:00.255Z",
+    "observed_at": "2026-12-02T03:32:48.833Z",
     "observation_basis": "acquisition receipt pulled_at",
     "normalized_unique_contracts": 30171,
     "source_fiscal_years": [

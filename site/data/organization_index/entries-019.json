@@ -1,4 +1,10 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":19,"first_ordinal":31663,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"6602ba9b558921a0","shard":19,"first_ordinal":31666,"entries":[
+{"s":"CLOS","d":[["CLOS, Inc",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-65VJX-CR"],"z":["11952"]}}},
+{"s":"CLOSE ENCOUNTERS WITH MUSIC","n":[["CLOSE ENCOUNTERS WITH MUSIC INC",1]],"x":{"irs":{"r":1,"i":["141783014"],"z":["12165"]}}},
+{"s":"CLOSED FRAME PRODUCTIONS","n":[["Closed Frame Productions LLC",1]],"x":{"sbs":{"r":1,"i":["362821"],"z":["10016"],"p":["WBE"]}}},
+{"s":"CLOSED LOOP FOUNDATION","n":[["CLOSED LOOP FOUNDATION",1]],"x":{"irs":{"r":1,"i":["472452889"],"z":["10106"]}}},
+{"s":"CLOSELY CRAFTED","n":[["CLOSELY CRAFTED INC",1]],"x":{"irs":{"r":1,"i":["872043548"],"z":["10013"]}}},
+{"s":"CLOSET D REINA","n":[["CLOSET D REINA",1]],"x":{"irs":{"r":1,"i":["831482744"],"z":["10705"]}}},
 {"s":"CLOSING THE ACHIEVEMENT GAP","n":[["CLOSING THE ACHIEVEMENT GAP",1]],"x":{"irs":{"r":1,"i":["471593699"],"z":["11238"]}}},
 {"s":"CLOTH SCATTERED SITES HOUSING DEVELOPMENT FUND","n":[["CLOTH SCATTERED SITES HOUSING DEVELOPMENT FUND CORPORATION",1]],"x":{"irs":{"r":1,"i":["844105469"],"z":["10032"]}}},
 {"s":"CLOTHE NEW WORLD","n":[["CLOTHE NEW WORLD INC",1]],"x":{"irs":{"r":1,"i":["453652160"],"z":["11209"]}}},
@@ -140,7 +146,7 @@
 {"s":"CMI BUSINESS FURNITURE SERVICES GROUP","n":[["CMI BUSINESS FURNITURE SERVICES GROUP, INC.",1]],"x":{"ocp":{"r":1,"a":109500,"l":"2004-12-10","i":["20041203016"]}}},
 {"s":"CMI INSTALLATIONS","n":[["CMI Installations LLC",1]],"x":{"dol":{"r":1,"i":["24-639XG-CR"],"z":["12010"]}}},
 {"s":"CMI SERVICES","n":[["CMI Services Corp",1]],"x":{"dol":{"r":1,"i":["25-64ZT4-CR"],"z":["11566"]}}},
-{"s":"CMI STRUCTURAL SOLUTIONS","n":[["CMI Structural Solutions",1]],"x":{"dol":{"r":1,"i":["24-639JT-CR"],"z":["14519"]}}},
+{"s":"CMI STRUCTURAL SOLUTIONS","n":[["CMI Structural Solutions, Inc.",1]],"x":{"dol":{"r":1,"i":["26-639JT-CR"],"z":["14519"]}}},
 {"s":"CMJ MANAGEMENT","n":[["CMJ Management, Inc.",1]],"x":{"dol":{"r":1,"i":["26-9YI9P-CR"],"z":["11743"]}}},
 {"s":"CMK ENGINEERING","n":[["CMK Engineering, PLLC",2]],"x":{"sbs":{"r":1,"i":["369398"],"z":["11222"],"p":["MBE"]},"sca":{"r":1,"i":["CMK ENGINEERING, PLLC"],"z":["11222"]}}},
 {"s":"CMK FAMILY FOUNDATION","n":[["CMK FAMILY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["844229562"],"z":["10952"]}}},
@@ -1247,7 +1253,7 @@
 {"s":"COMMONS PROJECT FOUNDATION","n":[["COMMONS PROJECT FOUNDATION",1]],"x":{"irs":{"r":1,"i":["833933549"],"z":["10151"]}}},
 {"s":"COMMONUNITY LEARNING","n":[["COMMONUNITY LEARNING",2]],"x":{"cbr":{"r":1,"a":25000,"l":"2026-11-18","i":["CT104020273050580"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-11-18","i":["CT104020273050580"],"m":["Non-M/WBE"]}}},
 {"s":"COMMONWEAL FOUNDATION","n":[["COMMONWEAL FOUNDATION",1]],"x":{"irs":{"r":1,"i":["133174407"],"z":["10115"]}}},
-{"s":"COMMONWEALTH ELECTRICAL TECHNOLOGIES","n":[["Commonwealth Electrical Technologies, LLC",1]],"x":{"dol":{"r":1,"i":["25-65Y3I-CR"],"z":["01607"]}}},
+{"s":"COMMONWEALTH ELECTRICAL TECHNOLOGIES LIMITED LIABILITY","n":[["COMMONWEALTH ELECTRICAL TECHNOLOGIES, LIMITED LIABILITY COMPANY",1]],"x":{"dol":{"r":1,"i":["26-65Y3I-CR"],"z":["01607"]}}},
 {"s":"COMMONWEALTH FUND","n":[["COMMONWEALTH FUND",1]],"x":{"irs":{"r":1,"i":["131635260"],"z":["10021"]}}},
 {"s":"COMMONWEALTH OF DOMINICA IMPROVEMENT ASSOCIATION","n":[["COMMONWEALTH OF DOMINICA IMPROVEMENT ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["812903154"],"z":["10469"]}}},
 {"s":"COMMONWEALTH REALTY ADVISORS","n":[["COMMONWEALTH REALTY ADVISORS INC",1]],"x":{"dbe":{"r":1,"i":["COMMONWEALTH REALTY ADVISORS INC"]}}},
@@ -1613,11 +1619,5 @@
 {"s":"COMMUNITY HOUSING ADVOCACY TEAM","n":[["COMMUNITY HOUSING ADVOCACY TEAM INC",1]],"x":{"irs":{"r":1,"i":["994380977"],"z":["11801"]}}},
 {"s":"COMMUNITY HOUSING FUND","n":[["COMMUNITY HOUSING FUND LLC",1]],"x":{"irs":{"r":1,"i":["853731569"],"z":["10005"]}}},
 {"s":"COMMUNITY HOUSING INITIATIVES PROGRAMMATIC ALTERNATIVE SHELTERS","n":[["COMMUNITY HOUSING INITIATIVES & PROGRAMMATIC ALTERNATIVE SHELTERS",1]],"x":{"irs":{"r":1,"i":["475203682"],"z":["10010"]}}},
-{"s":"COMMUNITY HOUSING INNOVATIONS","n":[["COMMUNITY HOUSING INNOVATIONS INC",19],["Community Housing Innovations Inc",10]],"x":{"ocp":{"r":10,"a":285567359,"l":"2026-07-06","c":10,"i":["20260629015","20240910115","20240320106","20231116104","20230526110"]},"cbr":{"r":5,"a":291412007.25,"l":"2026-08-06","i":["CT107120278800475","CT107120278801061","CT107120278800008","CT106920258803275","CT107120258801380"],"m":["Non-M/WBE"]},"ppt":{"r":9,"a":328374674,"l":"2026-06-26","c":9,"i":["CT1-071-20278800008","CT1-071-20258801380","CT1-071-20248805258","CT1-071-20248803227","CT1-071-20238807812"]},"cbv":{"r":3,"l":"2026-08-06","i":["CT107120278800475","CT107120278801061","CT107120278800008"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["COMMUNITY HOUSING INNOVATIONS INC"]},"irs":{"r":1,"i":["133627750"],"z":["10601"]}}},
-{"s":"COMMUNITY HUMANITARIAN ASSOCIATION","n":[["COMMUNITY HUMANITARIAN ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["134090151"],"z":["10952"]}}},
-{"s":"COMMUNITY IMPACT","n":[["COMMUNITY IMPACT",1]],"x":{"irs":{"r":1,"i":["133386904"],"z":["10027"]}}},
-{"s":"COMMUNITY IMPROVEMENT","n":[["COMMUNITY IMPROVEMENT CORPORATION",1]],"x":{"irs":{"r":1,"i":["112917169"],"z":["11206"]}}},
-{"s":"COMMUNITY IMPROVEMENT CLUB","n":[["COMMUNITY IMPROVEMENT CLUB",1]],"x":{"irs":{"r":1,"i":["872652675"],"z":["14715"]}}},
-{"s":"COMMUNITY IN ACTION WNY","n":[["COMMUNITY IN ACTION WNY INC",1]],"x":{"irs":{"r":1,"i":["364789202"],"z":["14723"]}}},
-{"s":"COMMUNITY IN PARTICULAR","n":[["COMMUNITY IN PARTICULAR INC",1]],"x":{"irs":{"r":1,"i":["934293868"],"z":["11225"]}}}
+{"s":"COMMUNITY HOUSING INNOVATIONS","n":[["COMMUNITY HOUSING INNOVATIONS INC",19],["Community Housing Innovations Inc",10]],"x":{"ocp":{"r":10,"a":285567359,"l":"2026-07-06","c":10,"i":["20260629015","20240910115","20240320106","20231116104","20230526110"]},"cbr":{"r":5,"a":291412007.25,"l":"2026-08-06","i":["CT107120278800475","CT107120278801061","CT107120278800008","CT106920258803275","CT107120258801380"],"m":["Non-M/WBE"]},"ppt":{"r":9,"a":328374674,"l":"2026-06-26","c":9,"i":["CT1-071-20278800008","CT1-071-20258801380","CT1-071-20248805258","CT1-071-20248803227","CT1-071-20238807812"]},"cbv":{"r":3,"l":"2026-08-06","i":["CT107120278800475","CT107120278801061","CT107120278800008"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["COMMUNITY HOUSING INNOVATIONS INC"]},"irs":{"r":1,"i":["133627750"],"z":["10601"]}}}
 ]}

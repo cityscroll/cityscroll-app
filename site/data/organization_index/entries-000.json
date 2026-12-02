@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":0,"first_ordinal":0,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"6602ba9b558921a0","shard":0,"first_ordinal":0,"entries":[
 {"s":"(THE) LAKE GROVE SCHOOL","n":[["(THE) LAKE GROVE SCHOOL",1]],"x":{"ocp":{"r":1,"a":468602,"l":"2005-12-28","i":["20051220021"]}}},
 {"s":"000 ARCHITECTURE","n":[["000 Architecture PLLC",1]],"x":{"sbs":{"r":1,"i":["377031"],"z":["10009"],"p":["MBE"]}}},
 {"s":"031449398","d":[["031449398",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["24-64EU6-CR"],"z":["13830"]}}},
@@ -130,7 +130,7 @@
 {"s":"106TH STREET OLDTIMERS","n":[["106TH STREET OLDTIMERS INC",1]],"x":{"irs":{"r":1,"i":["133990469"],"z":["10466"]}}},
 {"s":"107 FOUNDATION NORTH AMERICA","n":[["107 FOUNDATION NORTH AMERICA INC",1]],"x":{"irs":{"r":1,"i":["853154689"],"z":["10019"]}}},
 {"s":"107 LINDEN STREET HOUSING DEVELOPMENT FUND","n":[["107 LINDEN STREET HOUSING DEVELOPMENT FUND CORPORATION",1]],"x":{"irs":{"r":1,"i":["113580996"],"z":["11428"]}}},
-{"s":"107 WEST 38TH REALTIES","n":[["107 WEST 38TH REALTIES, LLC",2]],"x":{"cbr":{"r":1,"a":9626985,"l":"2026-01-27","i":["CT106920261409031"],"m":["Individuals and Others"]},"cbv":{"r":1,"l":"2026-01-27","i":["CT106920261409031"],"m":["Individuals and Others"]}}},
+{"s":"107 WEST 38TH REALTIES","n":[["107 WEST 38TH REALTIES, LLC",1]],"x":{"cbr":{"r":1,"a":9626985,"l":"2026-01-27","i":["CT106920261409031"],"m":["Individuals and Others"]}}},
 {"s":"1070 ANDERSON HDFC","n":[["1070 ANDERSON HDFC",1]],"x":{"dbe":{"r":1,"i":["1070 ANDERSON HDFC"]}}},
 {"s":"107TH PSALM CHRISTIAN FAMILY","n":[["107TH PSALM CHRISTIAN FAMILY INC",1]],"x":{"irs":{"r":1,"i":["132986419"],"z":["13073"]}}},
 {"s":"108 219","n":[["108 & 219 LLC",1]],"x":{"dbe":{"r":1,"i":["108 & 219 LLC"]}}},
@@ -264,7 +264,7 @@
 {"s":"1228 WASHINGTON AVENUE HOUSING DEVELOPMENT FUND","n":[["1228 WASHINGTON AVENUE HOUSING DEVELOPMENT FUND COMPANY",1]],"x":{"irs":{"r":1,"i":["853047085"],"z":["10027"]}}},
 {"s":"123 BACKFLOW TESTING","n":[["123 Backflow Testing, LLC",1]],"d":[["123 BACKFLOW TESTING",1]],"x":{"dol":{"r":2,"v":["dba","name"],"i":["25-6581I-CR","25-6HGDQ-CR"],"z":["11103","11360"]}}},
 {"s":"123 BEST CLEANING","n":[["123 Best Cleaning, LLC",1]],"x":{"sbs":{"r":1,"i":["285138"],"z":["10461"],"p":["MBE"]}}},
-{"s":"123 PLAZA","n":[["123 PLAZA LLC",3]],"x":{"cbr":{"r":1,"a":3458219.46,"l":"2026-01-15","i":["CT115620261406841"],"m":["Individuals and Others"]},"cbv":{"r":1,"l":"2026-01-15","i":["CT115620261406841"],"m":["Individuals and Others"]},"dbe":{"r":1,"i":["123 PLAZA LLC"]}}},
+{"s":"123 PLAZA","n":[["123 PLAZA LLC",2]],"x":{"cbr":{"r":1,"a":3458219.46,"l":"2026-01-15","i":["CT115620261406841"],"m":["Individuals and Others"]},"dbe":{"r":1,"i":["123 PLAZA LLC"]}}},
 {"s":"1230 SPOFFOLD AVE HDFC","n":[["1230 SPOFFOLD AVE HDFC",1]],"x":{"dbe":{"r":1,"i":["1230 SPOFFOLD AVE HDFC"]}}},
 {"s":"124 FOUNDATION","n":[["124 FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["201916971"],"z":["11210"]}}},
 {"s":"1240 SHEVA REALTY ASSOCIATES","n":[["1240 SHEVA REALTY ASSOCIATES LLC",1]],"x":{"dbe":{"r":1,"i":["1240 SHEVA REALTY ASSOCIATES LLC"]}}},
@@ -516,8 +516,7 @@
 {"s":"18TH STREET FULTON EQUITIES LI","n":[["18TH STREET FULTON EQUITIES LI LLC",1]],"x":{"dbe":{"r":1,"i":["18TH STREET FULTON EQUITIES LI LLC"]}}},
 {"s":"19 PATCHEN OWNER","n":[["19 PATCHEN OWNER LLC",1]],"x":{"dbe":{"r":1,"i":["19 PATCHEN OWNER LLC"]}}},
 {"s":"19-20 BUSH TERMINAL OWNER","n":[["19-20 BUSH TERMINAL OWNER LP",3]],"x":{"cbr":{"r":1,"a":30132710.8,"l":"2026-11-05","i":["CT185620275400061"],"m":["Individuals and Others"]},"cbv":{"r":1,"l":"2026-11-05","i":["CT185620275400061"],"m":["Individuals and Others"]},"dbe":{"r":1,"i":["19-20 BUSH TERMINAL OWNER LP"]}}},
-{"s":"192 BRANCH INTERIOR SERVICE","n":[["192 Branch Interior Service, Inc.",1]],"x":{"dol":{"r":1,"i":["24-64BJ7-CR"],"z":["11779"]}}},
-{"s":"192 BRANCH INTERIOR SERVICES","n":[["192 Branch Interior Services, Inc.",1]],"x":{"sbs":{"r":1,"i":["10016"],"z":["11779"],"p":["MBE"]}}},
+{"s":"192 BRANCH INTERIOR SERVICES","n":[["192 Branch Interior Services, Inc.",2]],"x":{"sbs":{"r":1,"i":["10016"],"z":["11779"],"p":["MBE"]},"dol":{"r":1,"i":["26-64BJ7-CR"],"z":["11779"]}}},
 {"s":"1921 LIHTC","n":[["1921 LIHTC LLC",1]],"x":{"dbe":{"r":1,"i":["1921 LIHTC LLC"]}}},
 {"s":"1925 FOUNDATION","n":[["1925 FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["923410503"],"z":["10543"]}}},
 {"s":"1925 WILLIAMSBRIDGE ROAD","n":[["1925 WILLIAMSBRIDGE ROAD LLC",4]],"x":{"cbr":{"r":2,"a":525022.89,"l":"2026-02-18","i":["CT110220261409526","CT110220251405821"],"m":["Individuals and Others"]},"cbv":{"r":1,"l":"2026-02-18","i":["CT110220261409526"],"m":["Individuals and Others"]},"dbe":{"r":1,"i":["1925 WILLIAMSBRIDGE ROAD LLC"]}}},
@@ -580,7 +579,8 @@
 {"s":"2/90 SIGN SYSTEMS","d":[["2/90 Sign Systems",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-644D3-CR"],"z":["49512"]}}},
 {"s":"20 20 VISION FOR SCHOOLS","n":[["20 20 VISION FOR SCHOOLS INC",1]],"x":{"irs":{"r":1,"i":["453023036"],"z":["11209"]}}},
 {"s":"20 LAFAYETTE CONDOMINIUM","n":[["20 LAFAYETTE CONDOMINIUM",1]],"x":{"cbr":{"r":1,"a":3679146.84,"l":"2025-03-07","i":["CT112620251411399"],"m":["Individuals and Others"]}}},
-{"s":"20/20 INSPECTIONS","n":[["20/20 Inspections Inc.",2],["20/20 INSPECTIONS INC.",1]],"x":{"dbe":{"r":1,"i":["20/20 INSPECTIONS INC."]},"dol":{"r":1,"i":["24-64YI4-CR"],"z":["11218"]},"sca":{"r":1,"i":["20/20 INSPECTIONS INC."],"z":["11218"]}}},
+{"s":"20-20 INSPECTIONS","n":[["20-20 Inspections Inc",1]],"x":{"dol":{"r":1,"i":["26-64YI4-CR"],"z":["11218"]}}},
+{"s":"20/20 INSPECTIONS","n":[["20/20 INSPECTIONS INC.",1],["20/20 Inspections Inc.",1]],"x":{"dbe":{"r":1,"i":["20/20 INSPECTIONS INC."]},"sca":{"r":1,"i":["20/20 INSPECTIONS INC."],"z":["11218"]}}},
 {"s":"20/20 VISION FOR SCHOOLS","n":[["20/20 VISION FOR SCHOOLS INC.",25],["20/20 VISION FOR SCHOOLS  INC.",1]],"x":{"cbr":{"r":19,"a":712500,"l":"2026-04-15","c":19,"i":["CT104020263143897","CT104020263118841","CT104020263124675","CT104020263116265","CT104020263110157"],"m":["Non-M/WBE"]},"cbv":{"r":6,"l":"2026-04-15","c":6,"i":["CT104020263143897","CT104020263118841","CT104020263124675","CT104020263116265","CT104020263110157"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["20/20 VISION FOR SCHOOLS  INC."]}}},
 {"s":"200 BRADHURST DEVELOPERS","n":[["200 BRADHURST DEVELOPERS LLC",1]],"x":{"dbe":{"r":1,"i":["200 BRADHURST DEVELOPERS LLC"]}}},
 {"s":"200 CAMP ROAD","n":[["200 CAMP ROAD INC",1]],"x":{"irs":{"r":1,"i":["920264083"],"z":["14618"]}}},
@@ -842,7 +842,7 @@
 {"s":"2SPOUSESMINISTRY","n":[["2SPOUSESMINISTRY CORPORATION",1]],"x":{"irs":{"r":1,"i":["934522950"],"z":["11798"]}}},
 {"s":"2X4","n":[["2X4, Inc.",1]],"x":{"sbs":{"r":1,"i":["10045"],"z":["10014"],"p":["WBE"]}}},
 {"s":"2X4 FOUNDATION","n":[["2X4 FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["921117956"],"z":["10023"]}}},
-{"s":"2XPC","n":[["2XPC CORP.",1]],"x":{"dol":{"r":1,"i":["26-639zx-cr"],"z":["10562"]}}},
+{"s":"2XPC","n":[["2XPC CORP.",1]],"x":{"dol":{"r":1,"i":["26-639zx-cr"],"z":["10533"]}}},
 {"s":"3 A S MULTI SERVICES","n":[["3 A's Multi Services Inc",1]],"x":{"sbs":{"r":1,"i":["308523"],"z":["10451"],"p":["MBE","WBE"]}}},
 {"s":"3 ANGLES","n":[["3 ANGLES INCORPORATED",1]],"d":[["3 Angles",1]],"x":{"dol":{"r":2,"v":["dba","name"],"i":["25-64AX6-CR"],"z":["12208"]}}},
 {"s":"3 BEN CONSTRUCTION","d":[["3 Ben Construction",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["26-698TZ-CR"],"z":["14727"]}}},
@@ -1376,6 +1376,7 @@
 {"s":"5J S ELECTRICAL CONTRACTORS","n":[["5J's Electrical Contractors Corp.",1]],"x":{"sbs":{"r":1,"i":["103219"],"z":["11105"],"p":["MBE"]}}},
 {"s":"5JS ELECTRICAL CONTRACTORS","n":[["5Js Electrical Contractors Corp.",1]],"x":{"sca":{"r":1,"i":["5JS ELECTRICAL CONTRACTORS CORP."],"z":["11105"]}}},
 {"s":"5P MINUS RESEARCH ALLIANCE","n":[["5P MINUS RESEARCH ALLIANCE INC",1]],"x":{"irs":{"r":1,"i":["880641478"],"z":["10502"]}}},
+{"s":"5TH ALARM FIBER","n":[["5th Alarm Fiber LLC",1]],"x":{"dol":{"r":1,"i":["26-9Y38Y-CR"],"z":["12401"]}}},
 {"s":"5TH FLOOR THEATRE","n":[["5TH FLOOR THEATRE COMPANY",1]],"x":{"irs":{"r":1,"i":["820612654"],"z":["10011"]}}},
 {"s":"5TH NEW YORK REGIMENT","n":[["5TH NEW YORK REGIMENT INC",1]],"x":{"irs":{"r":1,"i":["132981865"],"z":["10913"]}}},
 {"s":"5TH VISION ART","n":[["5TH VISION ART LLC",2]],"x":{"cbr":{"r":1,"a":25000,"l":"2026-08-11","i":["CT104020273005303"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-08-11","i":["CT104020273005303"],"m":["Non-M/WBE"]}}},
@@ -1783,5 +1784,6 @@
 {"s":"A AND A LINE AND WIRE","n":[["A  and  A Line  and  Wire Corp.",1]],"x":{"ocp":{"r":1,"a":10939.5,"l":"2008-07-03","i":["20080626002"]}}},
 {"s":"A AND A MOVING AND TRUCKING","n":[["A  and  A Moving and Trucking, Inc.",2]],"x":{"ocp":{"r":2,"a":3498000,"l":"2018-06-21","i":["20180615002","20180607022"]}}},
 {"s":"A AND B INSPECTION SERVICES","n":[["A and B Inspection Services Corp.",1]],"x":{"sbs":{"r":1,"i":["10110"],"z":["11692"],"p":["MBE"]}}},
-{"s":"A AND G ACKERMAN FAMILY FUND","n":[["A AND G ACKERMAN FAMILY FUND",1]],"x":{"irs":{"r":1,"i":["204904885"],"z":["11797"]}}}
+{"s":"A AND G ACKERMAN FAMILY FUND","n":[["A AND G ACKERMAN FAMILY FUND",1]],"x":{"irs":{"r":1,"i":["204904885"],"z":["11797"]}}},
+{"s":"A AND G EARLY CHILD CARE COMMUNITY NETWORK","n":[["A and G Early Child Care Community Network, Inc.",2]],"x":{"ocp":{"r":2,"a":3612500,"l":"2016-12-06","i":["20161129009","20151208006"]}}}
 ]}

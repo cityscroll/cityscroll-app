@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.upcoming_council_meetings.v1",
   "schema_version": 1,
-  "generated_at": "2026-11-28T16:21:16.124Z",
+  "generated_at": "2026-12-02T03:45:51.149Z",
   "source": {
     "name": "NYC Council Legistar (authenticated Web API)",
     "dataset": "Events",
@@ -15,40 +15,40 @@
   "discovery": {
     "basis": "shared authenticated Events acquisition of the daily refresh (no additional Events request)",
     "horizon_days": 120,
-    "window_start": "2026-11-28",
-    "window_end": "2027-03-28",
+    "window_start": "2026-12-02",
+    "window_end": "2027-04-01",
     "events_pages": 2,
     "events_page_truncated": false,
     "item_events_max": 60,
     "item_concurrency": 6,
     "agenda_items_per_event_max": 20,
     "item_events_attempted": 60,
-    "item_events_deferred": 3,
+    "item_events_deferred": 2,
     "item_discovery_truncated": true
   },
   "source_health": {
     "status": "healthy",
     "basis": "authenticated-events-acquisition",
-    "observed_at": "2026-11-28T16:21:16.124Z",
-    "events_observed": 397,
-    "last_successful_observation": "2026-11-28T16:21:16.124Z",
-    "upcoming": 63,
-    "standalone": 63,
+    "observed_at": "2026-12-02T03:45:51.149Z",
+    "events_observed": 385,
+    "last_successful_observation": "2026-12-02T03:45:51.149Z",
+    "upcoming": 62,
+    "standalone": 62,
     "exactly_joined": 0,
     "collection_suppressed": 0,
-    "truncated": 3
+    "truncated": 2
   },
   "counts": {
-    "eligible_events": 63,
-    "meetings": 63,
-    "agenda_items": 133,
-    "agenda_items_observed": 133,
+    "eligible_events": 62,
+    "meetings": 62,
+    "agenda_items": 131,
+    "agenda_items_observed": 131,
     "events_with_items": 59,
     "events_no_published_items": 1,
-    "events_items_deferred": 3,
+    "events_items_deferred": 2,
     "events_items_unavailable": 0,
     "events_items_truncated": 0,
-    "standalone": 63,
+    "standalone": 62,
     "exactly_joined": 0
   },
   "meetings": [
@@ -92,7 +92,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhaCUw=",
         "last_modified_utc": "2026-11-11T16:37:18.277",
         "agenda_last_published_utc": "2026-11-11T16:37:18.23"
@@ -138,7 +138,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhaCR0=",
         "last_modified_utc": "2026-11-11T16:36:32.243",
         "agenda_last_published_utc": "2026-11-11T16:36:32.193"
@@ -171,11 +171,23 @@
         }
       ],
       "agenda": {
-        "status": "not_fetched",
-        "items": [],
-        "observed_items": 0,
-        "published_items": 0,
-        "search_text": null
+        "status": "items",
+        "items": [
+          {
+            "agenda_item_id": "444243",
+            "agenda_number": null,
+            "title": "Agenda - 1:30 p.m.",
+            "body_text": null,
+            "matter": null,
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          }
+        ],
+        "observed_items": 1,
+        "published_items": 1,
+        "search_text": "Agenda - 1:30 p.m."
       },
       "city_record_notice": {
         "matched_in_window": false,
@@ -184,7 +196,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhaCOE=",
         "last_modified_utc": "2026-11-11T16:34:37.54",
         "agenda_last_published_utc": "2026-11-11T16:34:37.477"
@@ -265,7 +277,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOha+rM=",
         "last_modified_utc": "2026-11-17T15:40:12.917",
         "agenda_last_published_utc": "2026-11-17T15:40:12.747"
@@ -323,7 +335,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhaCLI=",
         "last_modified_utc": "2026-11-11T16:33:35.76",
         "agenda_last_published_utc": "2026-11-11T16:33:35.667"
@@ -381,7 +393,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhaCIM=",
         "last_modified_utc": "2026-11-11T16:32:42.32",
         "agenda_last_published_utc": "2026-11-11T16:32:42.257"
@@ -439,7 +451,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhdbg4=",
         "last_modified_utc": "2026-11-25T21:01:50.173",
         "agenda_last_published_utc": "2026-11-25T21:01:50.127"
@@ -497,7 +509,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhdbes=",
         "last_modified_utc": "2026-11-25T21:01:22.167",
         "agenda_last_published_utc": "2026-11-25T21:01:22.057"
@@ -561,7 +573,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhcEeU=",
         "last_modified_utc": "2026-11-19T20:15:35.98",
         "agenda_last_published_utc": "2026-11-19T20:15:35.927"
@@ -619,7 +631,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhYlP8=",
         "last_modified_utc": "2026-11-02T15:53:20.353",
         "agenda_last_published_utc": "2026-11-02T15:53:20.2"
@@ -677,7 +689,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhaB+g=",
         "last_modified_utc": "2026-11-11T16:20:58.727",
         "agenda_last_published_utc": "2026-11-11T16:20:58.573"
@@ -735,10 +747,138 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOg7rKU=",
         "last_modified_utc": "2026-06-01T17:28:30.67",
         "agenda_last_published_utc": "2026-06-01T17:28:30.657"
+      }
+    },
+    {
+      "meeting_id": "meeting:nyc_legistar_events:22918",
+      "identity": {
+        "source_system": "nyc_legistar_events",
+        "event_id": "22918",
+        "event_guid": "6AB0543C-B5A0-4F6F-86DB-0743ED90605E"
+      },
+      "governing_body": {
+        "name": "Committee on Finance",
+        "body_id": "11"
+      },
+      "date": "2026-12-17",
+      "wall_time": "2026-12-17T11:00:00",
+      "time_zone": "America/New_York",
+      "venue": {
+        "address": "250 Broadway - 8th Floor - Hearing Room 1"
+      },
+      "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22918&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+      "agenda_status": "Final",
+      "documents": [
+        {
+          "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22918_A_Committee_on_Finance_26-12-17_Committee_Agenda.pdf",
+          "name": "Agenda",
+          "category": "Agenda"
+        }
+      ],
+      "agenda": {
+        "status": "items",
+        "items": [
+          {
+            "agenda_item_id": "444899",
+            "agenda_number": null,
+            "title": "AGENDA TO BE ANNOUNCED",
+            "body_text": null,
+            "matter": {
+              "matter_id": "76954",
+              "matter_file": "T2026-0003",
+              "matter_name": "AGENDA TO BE ANNOUNCED",
+              "matter_type": "N/A",
+              "matter_status": "Introduced"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          }
+        ],
+        "observed_items": 1,
+        "published_items": 1,
+        "search_text": "AGENDA TO BE ANNOUNCED | T2026-0003"
+      },
+      "city_record_notice": {
+        "matched_in_window": false,
+        "request_id": null,
+        "method": null
+      },
+      "source_receipt": {
+        "source_system": "nyc_legistar_events",
+        "observed_at": "2026-12-02T03:45:51.149Z",
+        "row_version": "AAAAAOheYzM=",
+        "last_modified_utc": "2026-12-01T15:42:55.713",
+        "agenda_last_published_utc": "2026-12-01T15:42:55.577"
+      }
+    },
+    {
+      "meeting_id": "meeting:nyc_legistar_events:22844",
+      "identity": {
+        "source_system": "nyc_legistar_events",
+        "event_id": "22844",
+        "event_guid": "DDCB1006-8341-42D8-989C-8926C7CE5306"
+      },
+      "governing_body": {
+        "name": "Committee on Criminal Justice",
+        "body_id": "5237"
+      },
+      "date": "2026-12-16",
+      "wall_time": "2026-12-16T10:00:00",
+      "time_zone": "America/New_York",
+      "venue": {
+        "address": "250 Broadway - 8th Floor - Hearing Room 3"
+      },
+      "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22844&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+      "agenda_status": "Final",
+      "documents": [
+        {
+          "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22844_A_Committee_on_Criminal_Justice_26-12-16_Committee_Agenda.pdf",
+          "name": "Agenda",
+          "category": "Agenda"
+        }
+      ],
+      "agenda": {
+        "status": "items",
+        "items": [
+          {
+            "agenda_item_id": "443952",
+            "agenda_number": null,
+            "title": "Oversight - Closing Rikers.",
+            "body_text": null,
+            "matter": {
+              "matter_id": "79739",
+              "matter_file": "T2026-2786",
+              "matter_name": "Oversight - Closing Rikers.",
+              "matter_type": "Oversight",
+              "matter_status": "Committee"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          }
+        ],
+        "observed_items": 1,
+        "published_items": 1,
+        "search_text": "Oversight - Closing Rikers. | T2026-2786"
+      },
+      "city_record_notice": {
+        "matched_in_window": false,
+        "request_id": null,
+        "method": null
+      },
+      "source_receipt": {
+        "source_system": "nyc_legistar_events",
+        "observed_at": "2026-12-02T03:45:51.149Z",
+        "row_version": "AAAAAOheV00=",
+        "last_modified_utc": "2026-11-30T21:25:34.447",
+        "agenda_last_published_utc": "2026-11-30T21:25:34.417"
       }
     },
     {
@@ -799,7 +939,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOha2N0=",
         "last_modified_utc": "2026-11-16T19:51:45.71",
         "agenda_last_published_utc": "2026-11-16T19:51:45.55"
@@ -820,7 +960,7 @@
       "wall_time": "2026-12-16T10:00:00",
       "time_zone": "America/New_York",
       "venue": {
-        "address": "250 Broadway - 8th Floor - Hearing Room 2"
+        "address": "250 Broadway - 8th Floor - Hearing Room 1"
       },
       "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22896&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
       "agenda_status": "Final",
@@ -897,10 +1037,10 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
-        "row_version": "AAAAAOha/kI=",
-        "last_modified_utc": "2026-11-17T16:22:37.783",
-        "agenda_last_published_utc": "2026-11-17T16:22:37.737"
+        "observed_at": "2026-12-02T03:45:51.149Z",
+        "row_version": "AAAAAOheWxY=",
+        "last_modified_utc": "2026-11-30T22:44:23.197",
+        "agenda_last_published_utc": "2026-11-30T22:44:23.087"
       }
     },
     {
@@ -961,7 +1101,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhY3dQ=",
         "last_modified_utc": "2026-11-05T14:31:16.23",
         "agenda_last_published_utc": "2026-11-05T14:31:16.073"
@@ -1025,7 +1165,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhZFz0=",
         "last_modified_utc": "2026-11-06T16:20:45.217",
         "agenda_last_published_utc": "2026-11-06T16:20:45.087"
@@ -1065,7 +1205,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhZ04M=",
         "last_modified_utc": "2026-11-10T19:02:13.97",
         "agenda_last_published_utc": "2026-11-10T19:01:11.54"
@@ -1123,7 +1263,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhccGA=",
         "last_modified_utc": "2026-11-20T17:15:45.407",
         "agenda_last_published_utc": "2026-11-20T17:15:45.377"
@@ -1181,7 +1321,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhccEo=",
         "last_modified_utc": "2026-11-20T17:15:22.353",
         "agenda_last_published_utc": "2026-11-20T17:15:22.333"
@@ -1239,7 +1379,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhccDQ=",
         "last_modified_utc": "2026-11-20T17:14:45.807",
         "agenda_last_published_utc": "2026-11-20T17:14:45.66"
@@ -1348,7 +1488,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhc8Vk=",
         "last_modified_utc": "2026-11-24T15:40:22.457",
         "agenda_last_published_utc": "2026-11-24T15:40:22.3"
@@ -1457,7 +1597,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhc8Vo=",
         "last_modified_utc": "2026-11-24T15:40:41.643",
         "agenda_last_published_utc": "2026-11-24T15:40:41.61"
@@ -1521,10 +1661,159 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhcj/c=",
         "last_modified_utc": "2026-11-20T20:19:36.15",
         "agenda_last_published_utc": "2026-11-20T20:19:36.093"
+      }
+    },
+    {
+      "meeting_id": "meeting:nyc_legistar_events:22921",
+      "identity": {
+        "source_system": "nyc_legistar_events",
+        "event_id": "22921",
+        "event_guid": "5268B399-C99A-4721-8014-1BBE6356ADC4"
+      },
+      "governing_body": {
+        "name": "Committee on Technology",
+        "body_id": "5213"
+      },
+      "date": "2026-12-15",
+      "wall_time": "2026-12-15T10:00:00",
+      "time_zone": "America/New_York",
+      "venue": {
+        "address": "250 Broadway - 8th Floor - Hearing Room 2"
+      },
+      "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22921&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+      "agenda_status": "Final",
+      "documents": [
+        {
+          "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22921_A_Committee_on_Technology_26-12-15_Committee_Agenda.pdf",
+          "name": "Agenda",
+          "category": "Agenda"
+        }
+      ],
+      "agenda": {
+        "status": "items",
+        "items": [
+          {
+            "agenda_item_id": "445034",
+            "agenda_number": null,
+            "title": "A Local Law to amend the administrative code of the city of New York, in relation to adding a 311 complaint category for dog runs",
+            "body_text": null,
+            "matter": {
+              "matter_id": "77490",
+              "matter_file": "Int 0162-2026",
+              "matter_name": "Adding a 311 complaint category for dog runs.",
+              "matter_type": "Introduction",
+              "matter_status": "Committee"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          },
+          {
+            "agenda_item_id": "445035",
+            "agenda_number": null,
+            "title": "A Local Law to amend the administrative code of the city of New York, in relation to creating a mobile application to support the efficient handling of 311 service requests by city employees",
+            "body_text": null,
+            "matter": {
+              "matter_id": "77297",
+              "matter_file": "Int 0169-2026",
+              "matter_name": "Creating a mobile application to support the efficient handling of 311 service requests by city employees.",
+              "matter_type": "Introduction",
+              "matter_status": "Committee"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          },
+          {
+            "agenda_item_id": "445036",
+            "agenda_number": null,
+            "title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring the 311 customer service center to provide live chat functionality",
+            "body_text": null,
+            "matter": {
+              "matter_id": "77300",
+              "matter_file": "Int 0170-2026",
+              "matter_name": "Requiring the 311 customer service center to provide live chat functionality.",
+              "matter_type": "Introduction",
+              "matter_status": "Committee"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          },
+          {
+            "agenda_item_id": "445037",
+            "agenda_number": null,
+            "title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring human translation of the 311 app",
+            "body_text": null,
+            "matter": {
+              "matter_id": "77097",
+              "matter_file": "Int 0487-2026",
+              "matter_name": "Requiring human translation of the 311 app.",
+              "matter_type": "Introduction",
+              "matter_status": "Committee"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          },
+          {
+            "agenda_item_id": "445038",
+            "agenda_number": null,
+            "title": "A Local Law to amend the administrative code of the city of New York, in relation to a top-level domain name requirement for websites maintained by city agencies",
+            "body_text": null,
+            "matter": {
+              "matter_id": "78210",
+              "matter_file": "Int 0720-2026",
+              "matter_name": "A top-level domain name requirement for websites maintained by city agencies.",
+              "matter_type": "Introduction",
+              "matter_status": "Committee"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          },
+          {
+            "agenda_item_id": "445039",
+            "agenda_number": null,
+            "title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring the 311 customer service center to indicate that an agency is unable to respond to a service request or complaint and implement protocols providing proof of action",
+            "body_text": null,
+            "matter": {
+              "matter_id": "78660",
+              "matter_file": "Int 0852-2026",
+              "matter_name": "Requiring the 311 customer service center to indicate that an agency is unable to respond to a service request or complaint and implement protocols providing proof of action.",
+              "matter_type": "Introduction",
+              "matter_status": "Committee"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          }
+        ],
+        "observed_items": 6,
+        "published_items": 6,
+        "search_text": "A Local Law to amend the administrative code of the city of New York, in relation to adding a 311 complaint category for dog runs | Adding a 311 complaint category for dog runs. | Int 0162-2026 | A Local Law to amend the administrative code of the city of New York, in relation to creating a mobile application to support the efficient handling of 311 service requests by city employees | Creating a mobile application to support the efficient handling of 311 service requests by city employees. | Int 0169-2026 | A Local Law to amend the administrative code of the city of New York, in relation to requiring the 311 customer service center to provide live chat functionality | Requiring the 311 customer service center to provide live chat functionality. | Int 0170-2026 | A Local Law to amend the administrative code of the city of New York, in relation to requiring human translation of the 311 app | Requiring human translation of the 311 app. | Int 0487-2026 | A Local Law to amend the administrative code of the city of New York, in relation to a top-level domain name requirement for websites maintained by city agencies | A top-level domain name requirement for websites maintained by city agencies. | Int 0720-2026 | A Local Law to amend the administrative code of the city of New York, in relation to requiring the 311 customer service center to indicate that an agency is unable to respond to a service request or complaint and implement protocols providing proof of action | Requiring the 311 customer service center to indicate that an agency is unable to respond to a service request or complaint and implement protocols providing proof of action. | Int 0852-2026"
+      },
+      "city_record_notice": {
+        "matched_in_window": false,
+        "request_id": null,
+        "method": null
+      },
+      "source_receipt": {
+        "source_system": "nyc_legistar_events",
+        "observed_at": "2026-12-02T03:45:51.149Z",
+        "row_version": "AAAAAOhelr0=",
+        "last_modified_utc": "2026-12-01T21:42:26.28",
+        "agenda_last_published_utc": "2026-12-01T21:42:26.183"
       }
     },
     {
@@ -1596,7 +1885,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhYmGY=",
         "last_modified_utc": "2026-11-02T16:56:51.7",
         "agenda_last_published_utc": "2026-11-02T16:56:51.553"
@@ -1671,7 +1960,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhYmKw=",
         "last_modified_utc": "2026-11-02T16:57:34.15",
         "agenda_last_published_utc": "2026-11-02T16:57:34.087"
@@ -1735,7 +2024,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOha1o4=",
         "last_modified_utc": "2026-11-16T19:04:34.44",
         "agenda_last_published_utc": "2026-11-16T19:04:34.347"
@@ -1753,7 +2042,7 @@
         "body_id": "9"
       },
       "date": "2026-12-14",
-      "wall_time": "2026-12-14T13:00:00",
+      "wall_time": "2026-12-14T10:00:00",
       "time_zone": "America/New_York",
       "venue": {
         "address": "250 Broadway - 8th Floor - Hearing Room 2"
@@ -1799,10 +2088,10 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
-        "row_version": "AAAAAOhc1mY=",
-        "last_modified_utc": "2026-11-23T20:05:55.847",
-        "agenda_last_published_utc": "2026-11-23T20:05:55.707"
+        "observed_at": "2026-12-02T03:45:51.149Z",
+        "row_version": "AAAAAOheVzQ=",
+        "last_modified_utc": "2026-11-30T21:25:07.613",
+        "agenda_last_published_utc": "2026-11-30T21:25:07.077"
       }
     },
     {
@@ -1874,7 +2163,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhdA3Y=",
         "last_modified_utc": "2026-11-24T17:28:35.31",
         "agenda_last_published_utc": "2026-11-24T17:28:35.213"
@@ -1949,7 +2238,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhdAsg=",
         "last_modified_utc": "2026-11-24T17:27:47.79",
         "agenda_last_published_utc": "2026-11-24T17:27:47.76"
@@ -2013,7 +2302,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhc1KQ=",
         "last_modified_utc": "2026-11-23T19:41:12.35",
         "agenda_last_published_utc": "2026-11-23T19:41:12.257"
@@ -2077,7 +2366,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhY3co=",
         "last_modified_utc": "2026-11-05T14:38:55.797",
         "agenda_last_published_utc": "2026-11-05T14:38:55.763"
@@ -2152,7 +2441,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhZFZU=",
         "last_modified_utc": "2026-11-06T15:48:56.497",
         "agenda_last_published_utc": "2026-11-06T15:48:56.403"
@@ -2227,7 +2516,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhZFbY=",
         "last_modified_utc": "2026-11-06T15:49:32.437",
         "agenda_last_published_utc": "2026-11-06T15:49:32.42"
@@ -2376,7 +2665,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhcKFw=",
         "last_modified_utc": "2026-11-19T21:56:07.957",
         "agenda_last_published_utc": "2026-11-19T21:56:07.753"
@@ -2457,7 +2746,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhYqwc=",
         "last_modified_utc": "2026-11-02T20:02:11.367",
         "agenda_last_published_utc": "2026-11-02T20:02:11.223"
@@ -2566,7 +2855,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhc6aQ=",
         "last_modified_utc": "2026-11-24T14:39:06.743",
         "agenda_last_published_utc": "2026-11-24T14:39:06.717"
@@ -2675,7 +2964,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhc6WU=",
         "last_modified_utc": "2026-11-24T14:38:24.733",
         "agenda_last_published_utc": "2026-11-24T14:38:24.627"
@@ -2784,7 +3073,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhc6eM=",
         "last_modified_utc": "2026-11-24T14:39:36.353",
         "agenda_last_published_utc": "2026-11-24T14:39:36.3"
@@ -2848,7 +3137,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOha1o8=",
         "last_modified_utc": "2026-11-16T19:00:58.18",
         "agenda_last_published_utc": "2026-11-16T19:00:58.067"
@@ -2923,7 +3212,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhcsEo=",
         "last_modified_utc": "2026-11-23T16:06:08.31",
         "agenda_last_published_utc": "2026-11-23T16:06:08.187"
@@ -2998,7 +3287,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhcsGs=",
         "last_modified_utc": "2026-11-23T16:06:38.21",
         "agenda_last_published_utc": "2026-11-23T16:06:38.17"
@@ -3107,7 +3396,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhc8iU=",
         "last_modified_utc": "2026-11-24T15:46:58.783",
         "agenda_last_published_utc": "2026-11-24T15:46:58.633"
@@ -3216,7 +3505,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhc8sU=",
         "last_modified_utc": "2026-11-24T15:49:04.357",
         "agenda_last_published_utc": "2026-11-24T15:49:04.31"
@@ -3280,7 +3569,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhaqdw=",
         "last_modified_utc": "2026-11-13T19:58:55.743",
         "agenda_last_published_utc": "2026-11-13T19:58:55.657"
@@ -3361,7 +3650,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhbdzI=",
         "last_modified_utc": "2026-11-18T18:55:32.1",
         "agenda_last_published_utc": "2026-11-18T18:55:32.053"
@@ -3453,7 +3742,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhbdN8=",
         "last_modified_utc": "2026-11-18T18:35:33.45",
         "agenda_last_published_utc": "2026-11-18T18:35:33.417"
@@ -3545,7 +3834,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhbdLw=",
         "last_modified_utc": "2026-11-18T18:35:04.81",
         "agenda_last_published_utc": "2026-11-18T18:35:04.73"
@@ -3603,7 +3892,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhYlRY=",
         "last_modified_utc": "2026-11-02T15:54:15.93",
         "agenda_last_published_utc": "2026-11-02T15:54:15.86"
@@ -3667,7 +3956,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhaZ3s=",
         "last_modified_utc": "2026-11-12T20:29:37.31",
         "agenda_last_published_utc": "2026-11-12T20:29:37.263"
@@ -3725,7 +4014,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOg7rHY=",
         "last_modified_utc": "2026-06-01T17:27:54.433",
         "agenda_last_published_utc": "2026-06-01T17:27:54.357"
@@ -3780,12 +4069,12 @@
           {
             "agenda_item_id": "444816",
             "agenda_number": null,
-            "title": "West 180th Street Associates, L.P: Block 2152, Lot 11, Manhattan, Community District 12, Council District 10.",
+            "title": "West 180th Street Associates, L.P: Block 2152, Lot 61, Manhattan, Community District 12, Council District 10",
             "body_text": null,
             "matter": {
               "matter_id": "79872",
               "matter_file": "T2026-2919",
-              "matter_name": "West 180th Street Associates, L.P: Block 2152, Lot 11, Manhattan, Community District 12, Council District 10.",
+              "matter_name": "West 180th Street Associates, L.P: Block 2152, Lot 61, Manhattan, Community District 12, Council District 10",
               "matter_type": "Land Use Application",
               "matter_status": "Introduced"
             },
@@ -3814,12 +4103,12 @@
           {
             "agenda_item_id": "444818",
             "agenda_number": null,
-            "title": "Greenacre HPO Cluster HDFC.HPO.FY27: Block 2070, Lot 47; Block 2071, Lot 21; Block 1210, Lot 10; Block 5351, Lots 1 and 4; Manhattan, Community District 9; Brooklyn, Community Districts 8 and 12; Council Districts 7, 36, and 39.",
+            "title": "Greenacre HPO Cluster HDFC.HPO.FY27: Block 2070, Lot 47 and Block 2071, Lot 21, Manhattan, Community District 9, Council District 7; Block 1210, Lot 10 and Block 5351, Lots 1 and 4, Brooklyn; Council Districts 36, and 39.",
             "body_text": null,
             "matter": {
               "matter_id": "79874",
               "matter_file": "T2026-2921",
-              "matter_name": "Greenacre HPO Cluster HDFC.HPO.FY27: Block 2070, Lot 47; Block 2071, Lot 21; Block 1210, Lot 10; Block 5351, Lots 1 and 4; Manhattan, Community District 9; Brooklyn, Community Districts 8 and 12; Council Districts 7, 36, and 39.",
+              "matter_name": "Greenacre HPO Cluster HDFC.HPO.FY27: Block 2070, Lot 47 and Block 2071, Lot 21, Manhattan, Community District 9, Council District 7; Block 1210, Lot 10 and Block 5351, Lots 1 and 4, Brooklyn; Council Districts 36, and 39.",
               "matter_type": "Land Use Application",
               "matter_status": "Introduced"
             },
@@ -3848,7 +4137,7 @@
         ],
         "observed_items": 5,
         "published_items": 5,
-        "search_text": "A Local Law to amend the administrative code of the city of New York, in relation to authorizing an increase in the amount to be expended annually in eight business improvement districts | Authorizing an increase in the amount to be expended annually in eight business improvement districts. | Int 1112-2026 | West 180th Street Associates, L.P: Block 2152, Lot 11, Manhattan, Community District 12, Council District 10. | T2026-2919 | Forest Preservation. HPO.FY27: Block 1312, Lot 10; Block 1525, Lot 30; Block 2121, Lots 21 and 51; Block 2122, Lot 28; Block 2144, Lot 15; Block 2145, Lot 28; Block 2146, Lot 28, Queens, Community Districts 4 and 6, Council Districts 24 and 25. | T2026-2920 | Greenacre HPO Cluster HDFC.HPO.FY27: Block 2070, Lot 47; Block 2071, Lot 21; Block 1210, Lot 10; Block 5351, Lots 1 and 4; Manhattan, Community District 9; Brooklyn, Community Districts 8 and 12; Council Districts 7, 36, and 39. | T2026-2921 | AND SUCH OTHER BUSINESS AS MAY BE NECESSARY | T2026-0004"
+        "search_text": "A Local Law to amend the administrative code of the city of New York, in relation to authorizing an increase in the amount to be expended annually in eight business improvement districts | Authorizing an increase in the amount to be expended annually in eight business improvement districts. | Int 1112-2026 | West 180th Street Associates, L.P: Block 2152, Lot 61, Manhattan, Community District 12, Council District 10 | T2026-2919 | Forest Preservation. HPO.FY27: Block 1312, Lot 10; Block 1525, Lot 30; Block 2121, Lots 21 and 51; Block 2122, Lot 28; Block 2144, Lot 15; Block 2145, Lot 28; Block 2146, Lot 28, Queens, Community Districts 4 and 6, Council Districts 24 and 25. | T2026-2920 | Greenacre HPO Cluster HDFC.HPO.FY27: Block 2070, Lot 47 and Block 2071, Lot 21, Manhattan, Community District 9, Council District 7; Block 1210, Lot 10 and Block 5351, Lots 1 and 4, Brooklyn; Council Districts 36, and 39. | T2026-2921 | AND SUCH OTHER BUSINESS AS MAY BE NECESSARY | T2026-0004"
       },
       "city_record_notice": {
         "matched_in_window": false,
@@ -3857,10 +4146,10 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
-        "row_version": "AAAAAOhdYJc=",
-        "last_modified_utc": "2026-11-24T19:36:07.167",
-        "agenda_last_published_utc": "2026-11-24T19:36:07.1"
+        "observed_at": "2026-12-02T03:45:51.149Z",
+        "row_version": "AAAAAOhePIg=",
+        "last_modified_utc": "2026-11-30T15:34:37.33",
+        "agenda_last_published_utc": "2026-11-30T15:34:37.19"
       }
     },
     {
@@ -3921,10 +4210,142 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhdYJg=",
         "last_modified_utc": "2026-11-25T18:33:38.987",
         "agenda_last_published_utc": "2026-11-25T18:33:38.767"
+      }
+    },
+    {
+      "meeting_id": "meeting:nyc_legistar_events:22911",
+      "identity": {
+        "source_system": "nyc_legistar_events",
+        "event_id": "22911",
+        "event_guid": "111DC276-9789-4AAD-B7E8-E03C21875DD2"
+      },
+      "governing_body": {
+        "name": "Committee on Transportation and Infrastructure",
+        "body_id": "5268"
+      },
+      "date": "2026-12-03",
+      "wall_time": "2026-12-03T11:00:00",
+      "time_zone": "America/New_York",
+      "venue": {
+        "address": "250 Broadway - 8th Floor - Hearing Room 2"
+      },
+      "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22911&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+      "agenda_status": "Final",
+      "documents": [
+        {
+          "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22911_A_Committee_on_Transportation_and_Infrastructure_26-12-03_Committee_Agenda.pdf",
+          "name": "Agenda",
+          "category": "Agenda"
+        }
+      ],
+      "agenda": {
+        "status": "items",
+        "items": [
+          {
+            "agenda_item_id": "444863",
+            "agenda_number": null,
+            "title": "A Local Law in relation to the establishment of a task force to study options for legislation and policy relating to making street design and infrastructure safer in consideration of the increased use of, and number of collisions involving, electric bicycles and electric scooters",
+            "body_text": null,
+            "matter": {
+              "matter_id": "77393",
+              "matter_file": "Int 0124-2026",
+              "matter_name": "Establishment of a task force to study options for legislation and policy relating to making street design and infrastructure safer in consideration of the increased use of, and number of collisions involving, electric bicycles and electric scooters.",
+              "matter_type": "Introduction",
+              "matter_status": "Laid Over in Committee"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          },
+          {
+            "agenda_item_id": "444864",
+            "agenda_number": null,
+            "title": "A Local Law to amend the administrative code of the city of New York, in relation to the establishment of a trade-in program concerning powered bicycles",
+            "body_text": null,
+            "matter": {
+              "matter_id": "79301",
+              "matter_file": "Int 0985-2026",
+              "matter_name": "Establishment of a trade-in program concerning powered bicycles.",
+              "matter_type": "Introduction",
+              "matter_status": "Laid Over in Committee"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          },
+          {
+            "agenda_item_id": "444865",
+            "agenda_number": null,
+            "title": "A Local Law to amend the administrative code of the city of New York, in relation to prohibiting the advertisement of limited use motorcycles, motorcycles, and motorized scooters as powered bicycles or powered mobility devices and related outreach",
+            "body_text": null,
+            "matter": {
+              "matter_id": "79300",
+              "matter_file": "Int 0988-2026",
+              "matter_name": "Prohibiting the advertisement of limited use motorcycles, motorcycles, and motorized scooters as powered bicycles or powered mobility devices and related outreach.",
+              "matter_type": "Introduction",
+              "matter_status": "Laid Over in Committee"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          },
+          {
+            "agenda_item_id": "444866",
+            "agenda_number": null,
+            "title": "A Local Law to amend the administrative code of the city of New York, in relation to prohibiting the operation of class three bicycles with electric assist",
+            "body_text": null,
+            "matter": {
+              "matter_id": "79314",
+              "matter_file": "Int 1110-2026",
+              "matter_name": "Prohibiting the operation of class three bicycles with electric assist.",
+              "matter_type": "Introduction",
+              "matter_status": "Laid Over in Committee"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          },
+          {
+            "agenda_item_id": "444896",
+            "agenda_number": null,
+            "title": "Resolution calling on the New York State Legislature to pass, and the Governor to sign, A.1699A/S.9804, in relation to increasing the penalty for leaving the scene of an accident involving an e-scooter and further calling upon the New York State Legislature to include e-bikes in such legislation",
+            "body_text": null,
+            "matter": {
+              "matter_id": "77343",
+              "matter_file": "Res 0044-2026",
+              "matter_name": "Increasing the penalty for leaving the scene of an accident involving an e-scooter and further calling upon the New York State Legislature to include e-bikes in such legislation. (A.1699A/S.9804)",
+              "matter_type": "Resolution",
+              "matter_status": "Laid Over in Committee"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          }
+        ],
+        "observed_items": 5,
+        "published_items": 5,
+        "search_text": "A Local Law in relation to the establishment of a task force to study options for legislation and policy relating to making street design and infrastructure safer in consideration of the increased use of, and number of collisions involving, electric bicycles and electric scooters | Establishment of a task force to study options for legislation and policy relating to making street design and infrastructure safer in consideration of the increased use of, and number of collisions involving, electric bicycles and electric scooters. | Int 0124-2026 | A Local Law to amend the administrative code of the city of New York, in relation to the establishment of a trade-in program concerning powered bicycles | Establishment of a trade-in program concerning powered bicycles. | Int 0985-2026 | A Local Law to amend the administrative code of the city of New York, in relation to prohibiting the advertisement of limited use motorcycles, motorcycles, and motorized scooters as powered bicycles or powered mobility devices and related outreach | Prohibiting the advertisement of limited use motorcycles, motorcycles, and motorized scooters as powered bicycles or powered mobility devices and related outreach. | Int 0988-2026 | A Local Law to amend the administrative code of the city of New York, in relation to prohibiting the operation of class three bicycles with electric assist | Prohibiting the operation of class three bicycles with electric assist. | Int 1110-2026 | Resolution calling on the New York State Legislature to pass, and the Governor to sign, A.1699A/S.9804, in relation to increasing the penalty for leaving the scene of an accident involving an e-scooter and further calling upon the New York State Legislature to include e-bikes in such legislation | Increasing the penalty for leaving the scene of an accident involving an e-scooter and further calling upon the New York State Legislature to include e-bikes in such legislation. (A.1699A/S.9804) | Res 0044-2026"
+      },
+      "city_record_notice": {
+        "matched_in_window": false,
+        "request_id": null,
+        "method": null
+      },
+      "source_receipt": {
+        "source_system": "nyc_legistar_events",
+        "observed_at": "2026-12-02T03:45:51.149Z",
+        "row_version": "AAAAAOheirc=",
+        "last_modified_utc": "2026-12-01T19:21:57.217",
+        "agenda_last_published_utc": "2026-12-01T19:21:57.117"
       }
     },
     {
@@ -3939,10 +4360,10 @@
         "body_id": "5244"
       },
       "date": "2026-12-03",
-      "wall_time": "2026-12-03T10:30:00",
+      "wall_time": "2026-12-03T11:00:00",
       "time_zone": "America/New_York",
       "venue": {
-        "address": "250 Broadway - 8th Floor - Hearing Room 1"
+        "address": "250 Broadway - 8th Floor - Hearing Room 3"
       },
       "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22913&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
       "agenda_status": "Final",
@@ -4002,10 +4423,10 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
-        "row_version": "AAAAAOhdbXo=",
-        "last_modified_utc": "2026-11-25T20:20:41.63",
-        "agenda_last_published_utc": "2026-11-25T20:20:41.387"
+        "observed_at": "2026-12-02T03:45:51.149Z",
+        "row_version": "AAAAAOhekHc=",
+        "last_modified_utc": "2026-12-01T20:48:33.743",
+        "agenda_last_published_utc": "2026-12-01T20:48:33.603"
       }
     },
     {
@@ -4162,7 +4583,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhcrDI=",
         "last_modified_utc": "2026-11-23T14:23:05.64",
         "agenda_last_published_utc": "2026-11-23T14:23:05.61"
@@ -4322,7 +4743,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhcq+k=",
         "last_modified_utc": "2026-11-23T14:22:32.633",
         "agenda_last_published_utc": "2026-11-23T14:22:32.58"
@@ -4407,45 +4828,11 @@
               "name": null,
               "passed_flag": null
             }
-          },
-          {
-            "agenda_item_id": "444857",
-            "agenda_number": null,
-            "title": "Sara Egendorf, Council candidate for appointment to the Soil and Water Conservation District Board Pursuant to Sections 6 and 7 of the New York State Soil and Water Conservation Districts Law.",
-            "body_text": null,
-            "matter": {
-              "matter_id": "79884",
-              "matter_file": "T2026-2931",
-              "matter_name": "Sara Egendorf, Soil and Water Conservation District Board.",
-              "matter_type": "Communication",
-              "matter_status": "Introduced"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          },
-          {
-            "agenda_item_id": "444858",
-            "agenda_number": null,
-            "title": "Damien Griffin, Council candidate for appointment to the Soil and Water Conservation District Board Pursuant to Sections 6 and 7 of the New York State Soil and Water Conservation Districts Law.",
-            "body_text": null,
-            "matter": {
-              "matter_id": "79885",
-              "matter_file": "T2026-2932",
-              "matter_name": "Damien Griffin, Soil and Water Conservation District Board.",
-              "matter_type": "Communication",
-              "matter_status": "Introduced"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
           }
         ],
-        "observed_items": 5,
-        "published_items": 5,
-        "search_text": "Communication from the Mayor – Submitting the name of Ms. Ligia M. Guallpa to the Council for its advice and consent regarding her appointment to the New York City Taxi and Limousine Commission, pursuant to Sections 31 and 2301 of the New York City Charter. | Ligia M. Guallpa, New York City Taxi and Limousine Commission. | M 0102-2026 | Communication from the Mayor – Submitting the name of Ms. Felicia Singh to the Council for its advice and consent regarding her appointment to the New York City Taxi and Limousine Commission, pursuant to Sections 31 and 2301 of the New York City Charter. | Felicia Singh, New York City Taxi and Limousine Commission. | M 0103-2026 | Communication from the Mayor – Submitting the name of Ms. Lorelei Salas to the Council for its advice and consent regarding her appointment to the New York City Taxi and Limousine Commission, pursuant to Sections 31 and 2301 of the New York City Charter. | Lorelei Salas, New York City Taxi and Limousine Commission. | M 0104-2026 | Sara Egendorf, Council candidate for appointment to the Soil and Water Conservation District Board Pursuant to Sections 6 and 7 of the New York State Soil and Water Conservation Districts Law. | Sara Egendorf, Soil and Water Conservation District Board. | T2026-2931 | Damien Griffin, Council candidate for appointment to the Soil and Water Conservation District Board Pursuant to Sections 6 and 7 of the New York State Soil and Water Conservation Districts Law. | Damien Griffin, Soil and Water Conservation District Board. | T2026-2932"
+        "observed_items": 3,
+        "published_items": 3,
+        "search_text": "Communication from the Mayor – Submitting the name of Ms. Ligia M. Guallpa to the Council for its advice and consent regarding her appointment to the New York City Taxi and Limousine Commission, pursuant to Sections 31 and 2301 of the New York City Charter. | Ligia M. Guallpa, New York City Taxi and Limousine Commission. | M 0102-2026 | Communication from the Mayor – Submitting the name of Ms. Felicia Singh to the Council for its advice and consent regarding her appointment to the New York City Taxi and Limousine Commission, pursuant to Sections 31 and 2301 of the New York City Charter. | Felicia Singh, New York City Taxi and Limousine Commission. | M 0103-2026 | Communication from the Mayor – Submitting the name of Ms. Lorelei Salas to the Council for its advice and consent regarding her appointment to the New York City Taxi and Limousine Commission, pursuant to Sections 31 and 2301 of the New York City Charter. | Lorelei Salas, New York City Taxi and Limousine Commission. | M 0104-2026"
       },
       "city_record_notice": {
         "matched_in_window": false,
@@ -4454,7 +4841,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhdbVA=",
         "last_modified_utc": "2026-11-25T20:07:52.533",
         "agenda_last_published_utc": "2026-11-25T20:07:52.353"
@@ -4518,34 +4905,34 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
+        "observed_at": "2026-12-02T03:45:51.149Z",
         "row_version": "AAAAAOhcDb4=",
         "last_modified_utc": "2026-11-19T19:45:16.29",
         "agenda_last_published_utc": "2026-11-19T19:45:16.213"
       }
     },
     {
-      "meeting_id": "meeting:nyc_legistar_events:22831",
+      "meeting_id": "meeting:nyc_legistar_events:22912",
       "identity": {
         "source_system": "nyc_legistar_events",
-        "event_id": "22831",
-        "event_guid": "3B0D4F0A-CB0A-468D-A25A-7C88DD4D0BAA"
+        "event_id": "22912",
+        "event_guid": "4A295077-B78E-4089-BF57-F36B309DE7F1"
       },
       "governing_body": {
-        "name": "Committee on Small Business",
-        "body_id": "5120"
+        "name": "Committee on Consumer and Worker Protection",
+        "body_id": "5269"
       },
-      "date": "2026-12-01",
-      "wall_time": "2026-12-01T13:00:00",
+      "date": "2026-12-02",
+      "wall_time": "2026-12-02T12:00:00",
       "time_zone": "America/New_York",
       "venue": {
         "address": "250 Broadway - 8th Floor - Hearing Room 2"
       },
-      "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22831&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+      "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22912&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
       "agenda_status": "Final",
       "documents": [
         {
-          "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22831_A_Committee_on_Small_Business_26-12-01_Committee_Agenda.pdf",
+          "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22912_A_Committee_on_Consumer_and_Worker_Protection_26-12-02_Committee_Agenda.pdf",
           "name": "Agenda",
           "category": "Agenda"
         }
@@ -4554,16 +4941,16 @@
         "status": "items",
         "items": [
           {
-            "agenda_item_id": "443905",
+            "agenda_item_id": "444847",
             "agenda_number": null,
-            "title": "A Local Law to amend the administrative code of the city of New York, in relation to the resignation of members of boards of directors of business improvement district management associations",
+            "title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring certain disclosures for sales, leases, or rentals of powered bicycles and powered mobility devices, and prohibiting the sale, lease and rental of class three bicycles with electric assist",
             "body_text": null,
             "matter": {
-              "matter_id": "77498",
-              "matter_file": "Int 0184-2026",
-              "matter_name": "Resignation of members of boards of directors of business improvement district management associations.",
+              "matter_id": "77806",
+              "matter_file": "Int 0244-2026",
+              "matter_name": "Requiring certain disclosures for sales, leases, or rentals of powered bicycles and powered mobility devices, and prohibiting the sale, lease and rental of class three bicycles with electric assist.",
               "matter_type": "Introduction",
-              "matter_status": "Committee"
+              "matter_status": "Laid Over in Committee"
             },
             "action": {
               "name": null,
@@ -4571,67 +4958,16 @@
             }
           },
           {
-            "agenda_item_id": "443906",
+            "agenda_item_id": "444870",
             "agenda_number": null,
-            "title": "A Local Law in relation to requiring the department of small business services to conduct a study on the economic impact of film and television production on local businesses and develop a plan to mitigate lost revenue attributable to filming",
+            "title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring delivery services to verify the use of compliant mopeds by contracted delivery workers",
             "body_text": null,
             "matter": {
-              "matter_id": "78751",
-              "matter_file": "Int 0878-2026",
-              "matter_name": "Department of SBS to conduct a study on the economic impact of film and television production on local businesses and develop a plan to mitigate lost revenue attributable to filming.",
+              "matter_id": "77855",
+              "matter_file": "Int 0389-2026",
+              "matter_name": "Requiring delivery services to verify the use of compliant mopeds by contracted delivery workers.",
               "matter_type": "Introduction",
-              "matter_status": "Committee"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          },
-          {
-            "agenda_item_id": "443907",
-            "agenda_number": null,
-            "title": "A Local Law to amend the administrative code of the city of New York, in relation to establishing a program to provide small businesses with technology literacy training",
-            "body_text": null,
-            "matter": {
-              "matter_id": "79049",
-              "matter_file": "Int 0942-2026",
-              "matter_name": "Establishing a program to provide small businesses with technology literacy training.",
-              "matter_type": "Introduction",
-              "matter_status": "Committee"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          },
-          {
-            "agenda_item_id": "444587",
-            "agenda_number": null,
-            "title": "A Local Law to amend the administrative code of the city of New York, in relation to creating a business directory for New York city housing authority tenant-owned businesses and establishing a marketing campaign to highlight the New York city housing authority tenant-owned business directory",
-            "body_text": null,
-            "matter": {
-              "matter_id": "77259",
-              "matter_file": "Int 0061-2026",
-              "matter_name": "Creating a business directory for New York city housing authority tenant-owned businesses and establishing a marketing campaign to highlight the New York city housing authority tenant-owned business directory.",
-              "matter_type": "Introduction",
-              "matter_status": "Committee"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          },
-          {
-            "agenda_item_id": "444588",
-            "agenda_number": null,
-            "title": "A Local Law in relation to a pilot program requiring the department of small business services to implement and report on small business incubators located within public housing facilities",
-            "body_text": null,
-            "matter": {
-              "matter_id": "77851",
-              "matter_file": "Int 0336-2026",
-              "matter_name": "A pilot program requiring the department of small business services to implement and report on small business incubators located within public housing facilities.",
-              "matter_type": "Introduction",
-              "matter_status": "Committee"
+              "matter_status": "Laid Over in Committee"
             },
             "action": {
               "name": null,
@@ -4639,9 +4975,9 @@
             }
           }
         ],
-        "observed_items": 5,
-        "published_items": 5,
-        "search_text": "A Local Law to amend the administrative code of the city of New York, in relation to the resignation of members of boards of directors of business improvement district management associations | Resignation of members of boards of directors of business improvement district management associations. | Int 0184-2026 | A Local Law in relation to requiring the department of small business services to conduct a study on the economic impact of film and television production on local businesses and develop a plan to mitigate lost revenue attributable to filming | Department of SBS to conduct a study on the economic impact of film and television production on local businesses and develop a plan to mitigate lost revenue attributable to filming. | Int 0878-2026 | A Local Law to amend the administrative code of the city of New York, in relation to establishing a program to provide small businesses with technology literacy training | Establishing a program to provide small businesses with technology literacy training. | Int 0942-2026 | A Local Law to amend the administrative code of the city of New York, in relation to creating a business directory for New York city housing authority tenant-owned businesses and establishing a marketing campaign to highlight the New York city housing authority tenant-owned business directory | Creating a business directory for New York city housing authority tenant-owned businesses and establishing a marketing campaign to highlight the New York city housing authority tenant-owned business directory. | Int 0061-2026 | A Local Law in relation to a pilot program requiring the department of small business services to implement and report on small business incubators located within public housing facilities | A pilot program requiring the department of small business services to implement and report on small business incubators located within public housing facilities. | Int 0336-2026"
+        "observed_items": 2,
+        "published_items": 2,
+        "search_text": "A Local Law to amend the administrative code of the city of New York, in relation to requiring certain disclosures for sales, leases, or rentals of powered bicycles and powered mobility devices, and prohibiting the sale, lease and rental of class three bicycles with electric assist | Requiring certain disclosures for sales, leases, or rentals of powered bicycles and powered mobility devices, and prohibiting the sale, lease and rental of class three bicycles with electric assist. | Int 0244-2026 | A Local Law to amend the administrative code of the city of New York, in relation to requiring delivery services to verify the use of compliant mopeds by contracted delivery workers | Requiring delivery services to verify the use of compliant mopeds by contracted delivery workers. | Int 0389-2026"
       },
       "city_record_notice": {
         "matched_in_window": false,
@@ -4650,402 +4986,10 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
-        "row_version": "AAAAAOhbfzs=",
-        "last_modified_utc": "2026-11-18T19:57:49.457",
-        "agenda_last_published_utc": "2026-11-18T19:57:49.353"
-      }
-    },
-    {
-      "meeting_id": "meeting:nyc_legistar_events:22882",
-      "identity": {
-        "source_system": "nyc_legistar_events",
-        "event_id": "22882",
-        "event_guid": "79800DEE-2A28-4FD3-82EA-DE322AFBA530"
-      },
-      "governing_body": {
-        "name": "Committee on Land Use",
-        "body_id": "17"
-      },
-      "date": "2026-12-01",
-      "wall_time": "2026-12-01T11:30:00",
-      "time_zone": "America/New_York",
-      "venue": {
-        "address": "250 Broadway - 8th Floor - Hearing Room 3"
-      },
-      "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22882&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
-      "agenda_status": "Final",
-      "documents": [
-        {
-          "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22882_A_Committee_on_Land_Use_26-12-01_Committee_Agenda.pdf",
-          "name": "Agenda",
-          "category": "Agenda"
-        }
-      ],
-      "agenda": {
-        "status": "items",
-        "items": [
-          {
-            "agenda_item_id": "444286",
-            "agenda_number": null,
-            "title": "See Land Use Calendar",
-            "body_text": null,
-            "matter": null,
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          }
-        ],
-        "observed_items": 1,
-        "published_items": 1,
-        "search_text": "See Land Use Calendar"
-      },
-      "city_record_notice": {
-        "matched_in_window": false,
-        "request_id": null,
-        "method": null
-      },
-      "source_receipt": {
-        "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
-        "row_version": "AAAAAOhaReQ=",
-        "last_modified_utc": "2026-11-12T16:38:37.88",
-        "agenda_last_published_utc": "2026-11-12T16:38:37.8"
-      }
-    },
-    {
-      "meeting_id": "meeting:nyc_legistar_events:22883",
-      "identity": {
-        "source_system": "nyc_legistar_events",
-        "event_id": "22883",
-        "event_guid": "51A89345-19EF-4F7A-BAFD-F2CC7BB56612"
-      },
-      "governing_body": {
-        "name": "Subcommittee on Landmarks, Public Sitings, Resiliency and Dispositions",
-        "body_id": "5309"
-      },
-      "date": "2026-12-01",
-      "wall_time": "2026-12-01T11:00:00",
-      "time_zone": "America/New_York",
-      "venue": {
-        "address": "250 Broadway - 8th Floor - Hearing Room 3"
-      },
-      "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22883&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
-      "agenda_status": "Final",
-      "documents": [
-        {
-          "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22883_A_Subcommittee_on_Landmarks%2C_Public_Sitings%2C_Resiliency_and_Dispositions_26-12-01_Committee_Agenda.pdf",
-          "name": "Agenda",
-          "category": "Agenda"
-        }
-      ],
-      "agenda": {
-        "status": "items",
-        "items": [
-          {
-            "agenda_item_id": "444287",
-            "agenda_number": null,
-            "title": "See Land Use Calendar",
-            "body_text": null,
-            "matter": null,
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          }
-        ],
-        "observed_items": 1,
-        "published_items": 1,
-        "search_text": "See Land Use Calendar"
-      },
-      "city_record_notice": {
-        "matched_in_window": false,
-        "request_id": null,
-        "method": null
-      },
-      "source_receipt": {
-        "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
-        "row_version": "AAAAAOhaRbw=",
-        "last_modified_utc": "2026-11-12T16:38:09.6",
-        "agenda_last_published_utc": "2026-11-12T16:38:09.43"
-      }
-    },
-    {
-      "meeting_id": "meeting:nyc_legistar_events:22824",
-      "identity": {
-        "source_system": "nyc_legistar_events",
-        "event_id": "22824",
-        "event_guid": "6817A69E-14B9-4CFE-9496-6AC7A60FB1AB"
-      },
-      "governing_body": {
-        "name": "Committee on Immigration",
-        "body_id": "5119"
-      },
-      "date": "2026-11-30",
-      "wall_time": "2026-11-30T10:00:00",
-      "time_zone": "America/New_York",
-      "venue": {
-        "address": "Council Chambers - City Hall"
-      },
-      "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22824&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
-      "agenda_status": "Final",
-      "documents": [
-        {
-          "url": "https://nyc.legistar1.com/nyc/meetings/2026/11/22824_A_Committee_on_Immigration_26-11-30_Committee_Agenda.pdf",
-          "name": "Agenda",
-          "category": "Agenda"
-        }
-      ],
-      "agenda": {
-        "status": "items",
-        "items": [
-          {
-            "agenda_item_id": "443767",
-            "agenda_number": null,
-            "title": "Oversight – Addressing the Pregnancy- and Birth-Related Health Outcomes of Immigrants in NYC.",
-            "body_text": null,
-            "matter": {
-              "matter_id": "79612",
-              "matter_file": "T2026-2659",
-              "matter_name": "Oversight – Addressing the Pregnancy- and Birth-Related Health Outcomes of Immigrants in NYC.",
-              "matter_type": "Oversight",
-              "matter_status": "Committee"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          },
-          {
-            "agenda_item_id": "443768",
-            "agenda_number": null,
-            "title": "Jointly with the Committee on Health and the Committee on Women and Gender Equity",
-            "body_text": null,
-            "matter": null,
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          },
-          {
-            "agenda_item_id": "444732",
-            "agenda_number": null,
-            "title": "A Local Law to amend the administrative code of the city of New York, in relation to prohibiting the use of city resources to enforce restrictions on reproductive care",
-            "body_text": null,
-            "matter": {
-              "matter_id": "79788",
-              "matter_file": "Int 1185-2026",
-              "matter_name": "Prohibiting the use of city resources to enforce restrictions on reproductive care.",
-              "matter_type": "Introduction",
-              "matter_status": "Committee"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          }
-        ],
-        "observed_items": 3,
-        "published_items": 3,
-        "search_text": "Oversight – Addressing the Pregnancy- and Birth-Related Health Outcomes of Immigrants in NYC. | T2026-2659 | Jointly with the Committee on Health and the Committee on Women and Gender Equity | A Local Law to amend the administrative code of the city of New York, in relation to prohibiting the use of city resources to enforce restrictions on reproductive care | Prohibiting the use of city resources to enforce restrictions on reproductive care. | Int 1185-2026"
-      },
-      "city_record_notice": {
-        "matched_in_window": false,
-        "request_id": null,
-        "method": null
-      },
-      "source_receipt": {
-        "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
-        "row_version": "AAAAAOhcilA=",
-        "last_modified_utc": "2026-11-20T19:59:35.95",
-        "agenda_last_published_utc": "2026-11-20T19:59:35.8"
-      }
-    },
-    {
-      "meeting_id": "meeting:nyc_legistar_events:22825",
-      "identity": {
-        "source_system": "nyc_legistar_events",
-        "event_id": "22825",
-        "event_guid": "05398F50-9607-442F-9E8B-C814A82F1E44"
-      },
-      "governing_body": {
-        "name": "Committee on Health",
-        "body_id": "14"
-      },
-      "date": "2026-11-30",
-      "wall_time": "2026-11-30T10:00:00",
-      "time_zone": "America/New_York",
-      "venue": {
-        "address": "Council Chambers - City Hall"
-      },
-      "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22825&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
-      "agenda_status": "Final",
-      "documents": [
-        {
-          "url": "https://nyc.legistar1.com/nyc/meetings/2026/11/22825_A_Committee_on_Health_26-11-30_Committee_Agenda.pdf",
-          "name": "Agenda",
-          "category": "Agenda"
-        }
-      ],
-      "agenda": {
-        "status": "items",
-        "items": [
-          {
-            "agenda_item_id": "443769",
-            "agenda_number": null,
-            "title": "Oversight – Addressing the Pregnancy- and Birth-Related Health Outcomes of Immigrants in NYC.",
-            "body_text": null,
-            "matter": {
-              "matter_id": "79613",
-              "matter_file": "T2026-2660",
-              "matter_name": "Oversight – Addressing the Pregnancy- and Birth-Related Health Outcomes of Immigrants in NYC.",
-              "matter_type": "Oversight",
-              "matter_status": "Committee"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          },
-          {
-            "agenda_item_id": "443770",
-            "agenda_number": null,
-            "title": "Jointly with the Committee on Immigration and the Committee on Women and Gender Equity",
-            "body_text": null,
-            "matter": null,
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          },
-          {
-            "agenda_item_id": "444734",
-            "agenda_number": null,
-            "title": "A Local Law to amend the administrative code of the city of New York, in relation to prohibiting the use of city resources to enforce restrictions on reproductive care",
-            "body_text": null,
-            "matter": {
-              "matter_id": "79788",
-              "matter_file": "Int 1185-2026",
-              "matter_name": "Prohibiting the use of city resources to enforce restrictions on reproductive care.",
-              "matter_type": "Introduction",
-              "matter_status": "Committee"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          }
-        ],
-        "observed_items": 3,
-        "published_items": 3,
-        "search_text": "Oversight – Addressing the Pregnancy- and Birth-Related Health Outcomes of Immigrants in NYC. | T2026-2660 | Jointly with the Committee on Immigration and the Committee on Women and Gender Equity | A Local Law to amend the administrative code of the city of New York, in relation to prohibiting the use of city resources to enforce restrictions on reproductive care | Prohibiting the use of city resources to enforce restrictions on reproductive care. | Int 1185-2026"
-      },
-      "city_record_notice": {
-        "matched_in_window": false,
-        "request_id": null,
-        "method": null
-      },
-      "source_receipt": {
-        "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
-        "row_version": "AAAAAOhcito=",
-        "last_modified_utc": "2026-11-20T20:01:16.447",
-        "agenda_last_published_utc": "2026-11-20T20:01:16.403"
-      }
-    },
-    {
-      "meeting_id": "meeting:nyc_legistar_events:22826",
-      "identity": {
-        "source_system": "nyc_legistar_events",
-        "event_id": "22826",
-        "event_guid": "C542E95C-5C83-4E8B-B28C-48799ED25208"
-      },
-      "governing_body": {
-        "name": "Committee on Women and Gender Equity",
-        "body_id": "5244"
-      },
-      "date": "2026-11-30",
-      "wall_time": "2026-11-30T10:00:00",
-      "time_zone": "America/New_York",
-      "venue": {
-        "address": "Council Chambers - City Hall"
-      },
-      "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22826&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
-      "agenda_status": "Final",
-      "documents": [
-        {
-          "url": "https://nyc.legistar1.com/nyc/meetings/2026/11/22826_A_Committee_on_Women_and_Gender_Equity_26-11-30_Committee_Agenda.pdf",
-          "name": "Agenda",
-          "category": "Agenda"
-        }
-      ],
-      "agenda": {
-        "status": "items",
-        "items": [
-          {
-            "agenda_item_id": "443771",
-            "agenda_number": null,
-            "title": "Oversight – Addressing the Pregnancy- and Birth-Related Health Outcomes of Immigrants in NYC.",
-            "body_text": null,
-            "matter": {
-              "matter_id": "79614",
-              "matter_file": "T2026-2661",
-              "matter_name": "Oversight – Addressing the Pregnancy- and Birth-Related Health Outcomes of Immigrants in NYC.",
-              "matter_type": "Oversight",
-              "matter_status": "Committee"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          },
-          {
-            "agenda_item_id": "443772",
-            "agenda_number": null,
-            "title": "Jointly with the Committee on Immigration and the Committee on Health",
-            "body_text": null,
-            "matter": null,
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          },
-          {
-            "agenda_item_id": "444733",
-            "agenda_number": null,
-            "title": "A Local Law to amend the administrative code of the city of New York, in relation to prohibiting the use of city resources to enforce restrictions on reproductive care",
-            "body_text": null,
-            "matter": {
-              "matter_id": "79788",
-              "matter_file": "Int 1185-2026",
-              "matter_name": "Prohibiting the use of city resources to enforce restrictions on reproductive care.",
-              "matter_type": "Introduction",
-              "matter_status": "Committee"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          }
-        ],
-        "observed_items": 3,
-        "published_items": 3,
-        "search_text": "Oversight – Addressing the Pregnancy- and Birth-Related Health Outcomes of Immigrants in NYC. | T2026-2661 | Jointly with the Committee on Immigration and the Committee on Health | A Local Law to amend the administrative code of the city of New York, in relation to prohibiting the use of city resources to enforce restrictions on reproductive care | Prohibiting the use of city resources to enforce restrictions on reproductive care. | Int 1185-2026"
-      },
-      "city_record_notice": {
-        "matched_in_window": false,
-        "request_id": null,
-        "method": null
-      },
-      "source_receipt": {
-        "source_system": "nyc_legistar_events",
-        "observed_at": "2026-11-28T16:21:16.124Z",
-        "row_version": "AAAAAOhcipE=",
-        "last_modified_utc": "2026-11-20T20:00:41.147",
-        "agenda_last_published_utc": "2026-11-20T20:00:41.113"
+        "observed_at": "2026-12-02T03:45:51.149Z",
+        "row_version": "AAAAAOheMTo=",
+        "last_modified_utc": "2026-11-30T15:08:51.643",
+        "agenda_last_published_utc": "2026-11-30T15:08:51.55"
       }
     }
   ]

@@ -1,4 +1,10 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":78,"first_ordinal":131779,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"6602ba9b558921a0","shard":78,"first_ordinal":131819,"entries":[
+{"s":"SNAP INDIGO","n":[["SNAP INDIGO LLC",4],["Snap Indigo LLC",1]],"x":{"cbr":{"r":3,"a":27300,"l":"2026-09-18","i":["CT184620278802950","CT184620268803328","CT184620258804667"],"m":["Women (Non-Minority)"]},"cbv":{"r":1,"l":"2026-09-18","i":["CT184620278802950"],"m":["Women (Non-Minority)"]},"sbs":{"r":1,"i":["276871"],"z":["48104"],"p":["WBE"]}}},
+{"s":"SNAP ON INDUSTRIAL A DIV OF IDSC HOLDING","n":[["Snap On Industrial A Div Of IDSC Holding Inc.",1]],"x":{"ocp":{"r":1,"a":70056,"l":"2003-05-09","i":["20030502001"]}}},
+{"s":"SNAP-ON","n":[["SNAP-ON INCORPORATED",2]],"x":{"cbr":{"r":2,"a":8455.35,"l":"2025-05-16","i":["CT184620258807918","CT184620258802818"],"m":["Non-M/WBE"]}}},
+{"s":"SNAP25 FOUNDATION","n":[["SNAP25 FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["854167489"],"z":["10025"]}}},
+{"s":"SNAPCAP","n":[["SNAPCAP INC",1]],"x":{"irs":{"r":1,"i":["471945269"],"z":["14215"]}}},
+{"s":"SNAPDRAGON PLACE","n":[["SNAPDRAGON PLACE INC",2],["Snapdragon Place Inc",1]],"x":{"ocp":{"r":1,"a":1017300,"l":"2022-10-25","i":["20221019111"]},"ppt":{"r":1,"a":1017300,"l":"2022-10-18","i":["CT1-040-20238803650"]},"dbe":{"r":1,"i":["Snapdragon Place Inc"]}}},
 {"s":"SNAPOLOGY OF LONG ISLAND CITY","d":[["Snapology of Long Island City",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["316148"],"z":["11101"],"p":["MBE","WBE"]}}},
 {"s":"SNAPPY SOLUTIONS","n":[["SNAPPY SOLUTIONS INC",33],["Snappy Solutions Inc",10],["Snappy Solutions, Inc.",5],["SNAPPY SOLUTIONS  INC.",1],["Snappy Solutions Inc.",1],["Snappy Solutions, Inc",1]],"x":{"ocp":{"r":16,"a":4829324.66,"l":"2025-12-15","c":16,"i":["20251209019","20250122018","20241115006","20240514118","20240227114"]},"cbr":{"r":19,"a":3226224.84,"l":"2026-08-31","c":19,"i":["CT104020273008863","CT184620268807192","CT184620268807037","CT184620268806759","CT184620268806479"],"m":["Women (Non-Minority)"]},"ppt":{"r":7,"a":4057914,"l":"2025-12-08","c":7,"i":["CT1-826-20268804107","CT1-072-20258803129","CT1-126-20258802335","CT1-072-20248805445","CT1-857-20248801764"]},"cbv":{"r":7,"l":"2026-08-31","c":7,"i":["CT104020273008863","CT184620268807192","CT184620268807037","CT184620268806759","CT184620268806479"],"m":["Women (Non-Minority)"]},"dbe":{"r":1,"i":["SNAPPY SOLUTIONS  INC."]},"sbs":{"r":1,"i":["5972"],"z":["11937"],"p":["WBE"]}}},
 {"s":"SNAPSTREAM MEDIA","n":[["SNAPSTREAM MEDIA INC",2]],"x":{"cbr":{"r":1,"a":63200,"l":"2026-07-16","i":["CT185820261416141"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-07-16","i":["CT185820261416141"],"m":["Non-M/WBE"]}}},
@@ -843,6 +849,7 @@
 {"s":"SOS GAMERS","n":[["SOS GAMERS INC",1]],"x":{"irs":{"r":1,"i":["271708283"],"z":["10001"]}}},
 {"s":"SOS SAVE OUR SODUS","n":[["SOS SAVE OUR SODUS INC",1]],"x":{"irs":{"r":1,"i":["311781915"],"z":["14555"]}}},
 {"s":"SOS STREET DOG PROJECT","n":[["SOS STREET DOG PROJECT INC",1]],"x":{"irs":{"r":1,"i":["833341252"],"z":["12901"]}}},
+{"s":"SOS XTREME COMFORT","d":[["SOS XTREME COMFORT",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["26-9Y3K8-CR"],"z":["10987"]}}},
 {"s":"SOS YOUTH TRANSFORMATION SUMMER CAMP","n":[["SOS YOUTH TRANSFORMATION SUMMER CAMP INC",1]],"x":{"irs":{"r":1,"i":["861327243"],"z":["11236"]}}},
 {"s":"SOSA","n":[["SOSA USA LLC",1]],"x":{"dbe":{"r":1,"i":["SOSA USA LLC"]}}},
 {"s":"SOSALEM","n":[["SOSALEM INC",1]],"x":{"irs":{"r":1,"i":["922048870"],"z":["12865"]}}},
@@ -1349,7 +1356,7 @@
 {"s":"SOUTHEAST MECHANICAL","n":[["Southeast Mechanical",1],["Southeast Mechanical Corp.",1],["Southeast Mechanical Corporation",1]],"x":{"ocp":{"r":2,"a":1826992,"l":"2016-04-29","i":["20160422005","20141016030"]},"dol":{"r":1,"i":["26-64BBU-CR"],"z":["10509"]}}},
 {"s":"SOUTHEAST MILITARY TRIBUTE","n":[["SOUTHEAST MILITARY TRIBUTE INC",1]],"x":{"irs":{"r":1,"i":["924014528"],"z":["10509"]}}},
 {"s":"SOUTHEAST MUSUEM ASSOCIATION","n":[["SOUTHEAST MUSUEM ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["146027345"],"z":["10509"]}}},
-{"s":"SOUTHEAST PLUMBING","n":[["Southeast Plumbing Corp.",1],["Southeast Plumbing Corporation",1]],"x":{"ocp":{"r":1,"a":457500,"l":"2016-05-13","i":["20160506026"]},"dol":{"r":1,"i":["24-64BN7-CR"],"z":["10509"]}}},
+{"s":"SOUTHEAST PLUMBING","n":[["Southeast Plumbing Corp.",1],["Southeast Plumbing Corporation",1]],"x":{"ocp":{"r":1,"a":457500,"l":"2016-05-13","i":["20160506026"]},"dol":{"r":1,"i":["26-64BN7-CR"],"z":["10509"]}}},
 {"s":"SOUTHEAST QUEENS CAMERA CLUB","n":[["SOUTHEAST QUEENS CAMERA CLUB",1]],"x":{"irs":{"r":1,"i":["202412083"],"z":["11434"]}}},
 {"s":"SOUTHEAST QUEENS CENTER FOR HISTORY CULTURE","n":[["SOUTHEAST QUEENS CENTER FOR HISTORY & CULTURE INC",1]],"x":{"irs":{"r":1,"i":["990868499"],"z":["11423"]}}},
 {"s":"SOUTHEAST QUEENS CLERGY","n":[["SOUTHEAST QUEENS CLERGY",2]],"x":{"ocp":{"r":2,"a":95000,"l":"2006-04-13","i":["20060406015","20050317003"]}}},
@@ -1680,13 +1687,5 @@
 {"s":"SPARC","n":[["SPARC INC",1]],"x":{"irs":{"r":1,"i":["133832725"],"z":["10598"]}}},
 {"s":"SPARE CHANGE","n":[["SPARE CHANGE INC",1]],"x":{"irs":{"r":1,"i":["462875392"],"z":["10018"]}}},
 {"s":"SPARECHANGEFOREDUCATION","n":[["SPARECHANGEFOREDUCATION",1]],"x":{"irs":{"r":1,"i":["824195684"],"z":["12901"]}}},
-{"s":"SPARK AND ECHO ARTS","n":[["SPARK AND ECHO ARTS INC",1]],"x":{"irs":{"r":1,"i":["272014427"],"z":["12508"]}}},
-{"s":"SPARK ARTS","n":[["SPARK ARTS INC",1]],"x":{"irs":{"r":1,"i":["920482185"],"z":["10023"]}}},
-{"s":"SPARK CREATIVE WORKS","n":[["SPARK CREATIVE WORKS INC",1]],"x":{"irs":{"r":1,"i":["830821986"],"z":["11563"]}}},
-{"s":"SPARK ENGINEERING","n":[["Spark Engineering, PC",1]],"x":{"sbs":{"r":1,"i":["377889"],"z":["11374"],"p":["MBE"]}}},
-{"s":"SPARK FILMMAKERS COLLABORATIVE","n":[["SPARK FILMMAKERS COLLABORATIVE INCORPORATED",1]],"x":{"irs":{"r":1,"i":["833163523"],"z":["14214"]}}},
-{"s":"SPARK FOUNDATION","n":[["SPARK FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["934634291"],"z":["11779"]}}},
-{"s":"SPARK HOUSE","n":[["SPARK HOUSE LLC",2],["Spark House LLC",1]],"x":{"cbr":{"r":1,"a":25000,"l":"2026-03-10","i":["CT104020263124108"],"m":["Black American"]},"cbv":{"r":1,"l":"2026-03-10","i":["CT104020263124108"],"m":["Black American"]},"sbs":{"r":1,"i":["377252"],"z":["11233"],"p":["MBE"]}}},
-{"s":"SPARK IN MEDIA AND EDUCATION","n":[["SPARK IN MEDIA AND EDUCATION INC",1]],"x":{"irs":{"r":1,"i":["204064386"],"z":["11210"]}}},
-{"s":"SPARK INSTITUTE OF RESEARCH AND INNOVATION","n":[["SPARK INSTITUTE OF RESEARCH AND INNOVATION INC",1]],"x":{"irs":{"r":1,"i":["881278681"],"z":["14850"]}}}
+{"s":"SPARK AND ECHO ARTS","n":[["SPARK AND ECHO ARTS INC",1]],"x":{"irs":{"r":1,"i":["272014427"],"z":["12508"]}}}
 ]}

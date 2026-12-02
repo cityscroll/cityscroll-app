@@ -53,7 +53,7 @@
     "rejected"
   ],
   "existing_snapshot": {
-    "generated_at": "2026-12-01T17:44:00.255Z",
+    "generated_at": "2026-12-02T03:46:49.071Z",
     "artifacts": {
       "browse_rows": {
         "path": "site/data/procurement_browse_rows.json",
@@ -62,7 +62,7 @@
       },
       "spine_sources": {
         "path": "site/data/procurement_spine_sources.json",
-        "sha256": "00bab3743391f8763cc028d9c04c5dcafa290c729b6c6ff15ddf853b859315bb",
+        "sha256": "2ac96487a9fccfeda123992172de23ca7f7a50eaff896f5f4c98ce5b3db415b1",
         "passport_contract_rows": 12795
       },
       "shared_read_model": {

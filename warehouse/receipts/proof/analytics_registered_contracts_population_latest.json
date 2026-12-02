@@ -2,12 +2,12 @@
   "schema": "cityscroll.analytics_registered_contracts_population_receipt.v1",
   "status": "complete",
   "projection_contract": "cityscroll.analytical_projection.v1",
-  "snapshot_date": "2026-12-01",
-  "generated_at": "2026-12-01T17:44:00.255Z",
+  "snapshot_date": "2026-12-02",
+  "generated_at": "2026-12-02T03:32:48.833Z",
   "population_definition": "Normalized Checkbook NYC registered expense contracts; one row per exact prime_contract_id across explicit collection fiscal-year partitions.",
   "source": {
     "source_tag": "checkbook-contracts",
-    "observed_at": "2026-12-01T17:44:00.255Z",
+    "observed_at": "2026-12-02T03:32:48.833Z",
     "observation_basis": "acquisition receipt pulled_at",
     "normalized_unique_contracts": 30171,
     "source_fiscal_years": [
@@ -19,11 +19,11 @@
   },
   "source_receipt": {
     "schema": "cityscroll.checkbook_contracts_population_receipt.v1",
-    "pulled_at": "2026-12-01T17:44:00.255Z",
+    "pulled_at": "2026-12-02T03:32:48.833Z",
     "checksums": {
-      "page_manifest_sha256": "f3c38bd045052343c23198a6d6d1265410b3285ceb940ca52d7c6c31355da8c3",
+      "page_manifest_sha256": "311c6687e22816a9505077f05961843de5f8f19044d65ca25c75fe0903556730",
       "normalized_contracts_sha256": "843fcb5ce6fc26ee3d370fc827c655a791d5793c7cd65ac802ca1bcb1c8615b3",
-      "committed_graph_slice_sha256": "2adc8e34a0fc9c7f11dd03e7c25b9039d84f0af9f24ebe0d9941e8c1a8489e23"
+      "committed_graph_slice_sha256": "4a27b488c41da04b6bfee37f4ae63bd4094c4fc4de6f3a6b17638801d67d3e01"
     },
     "population": {
       "api_transaction_rows": 41213,
@@ -419,6 +419,6 @@
     "site_artifact": "site/data/analytics_registered_contracts.json",
     "request_time_database_queries": false,
     "reproducible_input": "warehouse/raw/checkbook-contracts/normalized.json",
-    "index_sha256": "ba177f934e3f0b5d21124a7d9c74ee287dc702fc26d084dd5d6a82e0362a2639"
+    "index_sha256": "62037b6408da46f30a4413d2bd1a9f10e01091b69a6434ddf5064f4de589bc05"
   }
 }

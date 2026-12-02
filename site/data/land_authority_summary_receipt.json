@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.land_authority_summary_receipt.v1",
   "join_version": "ldp06_authority_summary_v1",
-  "generated_at": "2026-11-30T19:10:04.674Z",
+  "generated_at": "2026-12-02T03:38:18.474Z",
   "counts": {
     "universe": 40,
     "resolved": 17,
@@ -418,17 +418,17 @@
       "path": "site/data/land_default_ulurp.json",
       "count": 40,
       "vintage": {
-        "generated_at": "2026-11-30T19:10:04.674Z"
+        "generated_at": "2026-12-02T03:38:18.474Z"
       },
-      "sha256": "f4234fd2fc6eabaa6695967b6f777c11dada5d9ff6b6289b94ad8f17bc23c768"
+      "sha256": "705341200040aa8b5c82d96dde1f3197101d443eb18fde159037fb4c4c9fddb9"
     },
     "land_outcomes_seed": {
       "path": "site/data/land_outcomes_seed.json",
       "count": 28,
       "vintage": {
-        "generated_at": "2026-11-30T19:10:04.674Z"
+        "generated_at": "2026-12-02T03:38:18.474Z"
       },
-      "sha256": "61d713cc9a109a20613bd1c9dca951ba2670c8fe01c706fe2accd1c1d99146a1"
+      "sha256": "37a705b9a0e334aaa878a7c592e6bd8f3007a44b7efeaa6be5f96d4af0e91256"
     },
     "geography": {
       "path": "site/data/community_board_geography_lookup.json",
@@ -439,11 +439,11 @@
     },
     "upcoming_hearings": {
       "path": "site/data/land_upcoming_hearings.json",
-      "count": 150,
+      "count": 121,
       "vintage": {
-        "generated_at": "2026-11-30T19:15:51.966Z"
+        "generated_at": "2026-12-02T03:43:59.148Z"
       },
-      "sha256": "f87a00d5b163c59e9e4bb2ca7337e85851cac51ef95e8268ed00da08cdf9db8c"
+      "sha256": "5811c82597dfb065b71cc6bd92875f22d03f6cf1f429aa6985c0d221406b7191"
     },
     "join_keys": [
       "project_id"
@@ -452,7 +452,7 @@
   "generation": {
     "derivation": "node tools/build_land_authority_summary.mjs",
     "payload_path": "site/data/land_authority_summary.json",
-    "payload_bytes": 86518,
-    "payload_sha256": "c23429f9c52f3ff4716a0506fa55f301bfeec13dc1e612b64e6e90008120e4a4"
+    "payload_bytes": 86478,
+    "payload_sha256": "1b7fb2c0b6a663ca4ee56b2f86ab3c41cd14e3d73ce2680445e8e8d8f8854097"
   }
 }
