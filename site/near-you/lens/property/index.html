@@ -53,7 +53,7 @@
         </nav>
         <p class="near-home-email-entry" data-home-email-entry>
     <a class="near-home-email-entry-link" href="/following/?onboarding=1" data-home-email-entry-link>Get email updates</a>
-    <span class="near-home-email-entry-explain">Choose a topic and place, preview matches, then enter your email. Opening this link does not enroll you.</span>
+
   </p>
         <div class="near-place-actions near-geo-actions">
           <button type="button" class="js-only near-location-action" data-use-location hidden>Use my location</button>
@@ -103,10 +103,10 @@
     <div class="near-geo-workspace" data-geography-workspace data-geography-drawer-state="open">
       <aside class="near-geo-rail near-geo-drawer" data-geography-drawer data-geography-record-lenses="{}">
         <button type="button" class="near-geo-drawer-toggle js-only" data-geography-drawer-toggle hidden aria-expanded="true">Map details</button>
-        <div class="near-geo-rail-body" data-geography-overlap-empty="true">
-          <p class="near-kicker">Choose a place</p>
-          <p>The list shows the same places as the map.</p>
-        </div>
+        <div class="near-geo-rail-body" data-geography-overlap-empty="true"><nav class="near-place-suggestions" aria-labelledby="near-place-suggestions-heading" data-near-place-suggestions>
+      <h2 id="near-place-suggestions-heading">Neighborhoods with mapped property records</h2>
+      <ul class="near-place-suggestion-links"><li><a href="https://cityscroll.org/near-you?geo=nta2020%3ABK0503&amp;surface=records&amp;lens=property&amp;v=0" data-near-place-suggestion="BK0503" data-geography-key="geography:nta2020:BK0503" data-count="12"><span>East New York-New Lots</span> <span>(12 property records)</span></a></li><li><a href="https://cityscroll.org/near-you?geo=nta2020%3AMN0302&amp;surface=records&amp;lens=property&amp;v=0" data-near-place-suggestion="MN0302" data-geography-key="geography:nta2020:MN0302" data-count="8"><span>Lower East Side</span> <span>(8 property records)</span></a></li><li><a href="https://cityscroll.org/near-you?geo=nta2020%3AMN1002&amp;surface=records&amp;lens=property&amp;v=0" data-near-place-suggestion="MN1002" data-geography-key="geography:nta2020:MN1002" data-count="8"><span>Harlem (North)</span> <span>(8 property records)</span></a></li></ul>
+    </nav></div>
       </aside>
       <section class="near-map-section" aria-labelledby="near-map-heading" data-near-surface-panel="map">
       <div class="near-section-heading"><div><p class="near-kicker">Map view</p><h2 id="near-map-heading">Neighborhoods on the map</h2></div>
@@ -234,13 +234,9 @@
 
     </div><ul class="near-special-links" aria-label="Other collections"><li data-bag="virtual"><span>Online-only property records</span> <strong>0</strong></li><li data-bag="unlocated"><span>Property records without a mapped place</span> <strong>0</strong></li></ul>
     </section>
-    <nav class="near-place-suggestions" aria-labelledby="near-place-suggestions-heading" data-near-place-suggestions>
-      <h2 id="near-place-suggestions-heading">Neighborhoods with mapped property records</h2>
-      <ul class="near-place-suggestion-links"><li><a href="https://cityscroll.org/near-you?geo=nta2020%3ABK0503&amp;surface=records&amp;lens=property&amp;v=0" data-near-place-suggestion="BK0503" data-geography-key="geography:nta2020:BK0503" data-count="12"><span>East New York-New Lots</span> <span>(12 property records)</span></a></li><li><a href="https://cityscroll.org/near-you?geo=nta2020%3AMN0302&amp;surface=records&amp;lens=property&amp;v=0" data-near-place-suggestion="MN0302" data-geography-key="geography:nta2020:MN0302" data-count="8"><span>Lower East Side</span> <span>(8 property records)</span></a></li><li><a href="https://cityscroll.org/near-you?geo=nta2020%3AMN1002&amp;surface=records&amp;lens=property&amp;v=0" data-near-place-suggestion="MN1002" data-geography-key="geography:nta2020:MN1002" data-count="8"><span>Harlem (North)</span> <span>(8 property records)</span></a></li></ul>
-    </nav>
 
   </main>
-<footer class="near-footer">Counts and place labels reflect the listed public records. Check each record with the linked official source.</footer>
+<footer class="near-footer">Counts and place names come from the listed public records. Check each record with the linked official source.</footer>
 <script type="module" src="/legacy_hash_forward.mjs"></script>
 <script type="module" src="/analytics.js?v=1.4.0"></script>
 <script type="module" src="/app/walk-entry.mjs"></script>

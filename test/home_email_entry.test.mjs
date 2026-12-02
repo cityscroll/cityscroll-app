@@ -73,13 +73,14 @@ function entryOutsideSecondaryDetails(html) {
     /data-home-email-entry-link[^>]*href="\/following\/\?onboarding=1"|href="\/following\/\?onboarding=1"[^>]*data-home-email-entry-link/,
   );
   assert.match(entry, new RegExp(HOME_EMAIL_ENTRY_LABEL.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
-  assert.match(entry, /Choose a topic and place, preview matches/);
   return entry;
 }
 
 test("A1 [outcome] production homepage chrome exposes Get email updates above the fold", () => {
   const html = homepageHtml();
   const entry = entryOutsideSecondaryDetails(html);
+  // The link carries its own label; the page adds no sentence about enrollment.
+  assert.doesNotMatch(entry, /does not enroll you|Choose a topic and place, preview matches/);
   assert.match(entry, /<a class="near-home-email-entry-link"[^>]*data-home-email-entry-link/);
   assert.match(CSS_SOURCE, /\.near-home-email-entry-link\s*\{[^}]*min-height:\s*44px/);
   assert.match(CSS_SOURCE, /\.near-home-email-entry\s*\{/);

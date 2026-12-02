@@ -1818,17 +1818,33 @@ function renderNearYouMapSection(view) {
     </section>`;
 }
 
+/** Borough links for a fresh page whose lens has no counted neighborhoods yet. */
+function renderNearYouBoroughChoices(view) {
+  const items = BOROUGHS.map((borough) => {
+    const href = nearYouUrlFromScope(normalizeScope({
+      ...view.scope,
+      place: { ...view.scope.place, boroughs: [borough] },
+    }), { base: view.canonicalBase });
+    return `<li><a href="${esc(href)}" data-near-borough-choice="${esc(borough)}">${esc(borough)}</a></li>`;
+  }).join("");
+  return `<nav class="near-borough-choices" aria-labelledby="near-borough-choices-heading" data-near-borough-choices>
+      <h2 id="near-borough-choices-heading">Choose a borough</h2>
+      <ul class="near-place-suggestion-links">${items}</ul>
+    </nav>`;
+}
+
 function renderNearYouGeoWorkspace(view) {
   const drawerState = view.geographyState?.drawer
     || view.overlapModel?.drawer
     || "open";
   const open = drawerState !== "closed";
+  // Before a place is chosen the rail holds the places themselves, the same
+  // links the map draws, rather than a sentence pointing at them.
   const railBody = view.overlapModel && !view.overlapModel.empty
     ? renderSelectedGeographyOverlapDrawerHtml(view.overlapModel)
-    : `<div class="near-geo-rail-body" data-geography-overlap-empty="true">
-          <p class="near-kicker">Choose a place</p>
-          <p>The list shows the same places as the map.</p>
-        </div>`;
+    : `<div class="near-geo-rail-body" data-geography-overlap-empty="true">${
+      renderNearYouPlaceSuggestions(view).trim() || renderNearYouBoroughChoices(view)
+    }</div>`;
   return `<div class="near-geo-workspace" data-geography-workspace data-geography-drawer-state="${open ? "open" : "closed"}"${view.overlapModel?.focus_token ? ` data-geography-focus-restore="${esc(view.overlapModel.focus_token)}"` : ""}>
       <aside class="near-geo-rail near-geo-drawer" data-geography-drawer data-geography-record-lenses="${esc(JSON.stringify(Object.fromEntries(Object.entries(view.geographyLensCounts || {}).map(([lens, value]) => [lens, { exact: value.exact, count: value.count, state: value.state }]))))}"${view.overlapModel?.selected ? ' aria-labelledby="near-geo-overlap-heading"' : ""}>
         <button type="button" class="near-geo-drawer-toggle js-only" data-geography-drawer-toggle hidden aria-expanded="${open ? "true" : "false"}">Map details</button>
@@ -1993,7 +2009,7 @@ export function renderNearYouBody(view) {
     ${renderNearYouGeoWorkspace(view)}
     ${selectedSecondary}
     ${recordsBlock}
-    ${view.hasPlace ? "" : `${renderNearYouSpecialRecords(view, { position: "entry", shell: true })}${renderNearYouPlaceSuggestions(view)}`}
+    ${view.hasPlace ? "" : renderNearYouSpecialRecords(view, { position: "entry", shell: true })}
     ${view.hasPlace ? renderNearYouSpecialRecords(view, { position: "after-results", shell: true }) : ""}
   </main>`;
 }
@@ -2012,7 +2028,7 @@ export function renderNearYouDocument(view, options = {}) {
 <body><a class="skip" href="#main">Skip to content</a>
 ${renderCivicDocumentMast({ current: "near-you", siteBase: view.siteBase, scope: view.scope, surfaceClass: "near-mast" })}
 ${body}
-<footer class="near-footer">Counts and place labels reflect the listed public records. Check each record with the linked official source.</footer>
+<footer class="near-footer">Counts and place names come from the listed public records. Check each record with the linked official source.</footer>
 <script type="module" src="${esc(prefix)}legacy_hash_forward.mjs"></script>
 <script type="module" src="${esc(prefix)}analytics.js?v=1.4.0"></script>
 <script type="module" src="${esc(prefix)}app/walk-entry.mjs"></script>

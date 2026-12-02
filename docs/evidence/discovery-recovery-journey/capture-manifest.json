@@ -2167,6 +2167,8 @@
   "provenance": {
     "capture_revision": "f6c261e72354ff484706a546732239edab0769d9",
     "capture_revision_rule": "merge base of the capture checkout with origin/main",
+    "harness_revision": "3781d7372a5a0b52345e3d79555f786d1fa8985b",
+    "harness_revision_rule": "default-branch commit that holds the recorded measured-input bytes; the check reads those blobs, not the working tree",
     "measured_inputs": [
       {
         "path": "tools/capture_default_local_home_journey.py",

@@ -1,4 +1,5 @@
 import { renderNodeSection } from "./civic_document_chrome.mjs";
+import { formatPublisherWhen } from "./hearing_attend_pack.mjs";
 
 const esc = (value) => String(value ?? "").replace(/[<>&"']/g, (char) => ({
   "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&#39;",
@@ -44,7 +45,7 @@ function observationRow(observation, view) {
     `${fieldLabel(observation.source_field)}: “${observation.source_value}”`,
     `Method: ${method}`,
     `Confidence: ${confidenceLabel(observation.confidence)}`,
-    observation.observed_at ? `Observed ${observation.observed_at}` : "",
+    observation.observed_at ? `Observed ${formatPublisherWhen(observation.observed_at)}` : "",
     observation.oti_org_type ? `Publisher classification: ${observation.oti_org_type}` : "",
   ].filter(Boolean).join(" · ");
   return `<li class="node-record agency-source-identity-record" data-source-record-ref="${esc(observation.source_record_ref)}" data-source-field="${esc(observation.source_field)}">

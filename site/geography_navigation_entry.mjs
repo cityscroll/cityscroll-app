@@ -934,23 +934,14 @@ const RETRYABLE_ENTRY_REASONS = new Set([
 ]);
 
 /**
- * At most two inline next steps for a failed entry action: typing an address
- * and every NYC record, with Retry taking one place when it is meaningful. A
- * typed search that failed transiently already has its text in the input, so
- * its second step is the citywide collection instead.
+ * Inline next steps for a failed entry action: Retry when trying again can
+ * help, then every NYC record. The address field is already on the page beside
+ * the status, so no step restates it as a button.
  */
-export function geographyEntryRecoveryActions(reason, {
-  source = null,
-  hasAddressInput = true,
-  canRetry = true,
-} = {}) {
-  const { RETRY, ENTER_ADDRESS, BROWSE_ALL } = GEOGRAPHY_ENTRY_RECOVERY_ACTIONS;
-  const retry = canRetry && RETRYABLE_ENTRY_REASONS.has(reason);
-  const typed = source === GEOGRAPHY_ENTRY_SOURCES.ADDRESS
-    || source === GEOGRAPHY_ENTRY_SOURCES.PLACE_LABEL;
-  const actions = retry ? [RETRY] : [];
-  if (hasAddressInput && !(retry && typed)) actions.push(ENTER_ADDRESS);
-  if (actions.length < 2) actions.push(BROWSE_ALL);
+export function geographyEntryRecoveryActions(reason, { canRetry = true } = {}) {
+  const { RETRY, BROWSE_ALL } = GEOGRAPHY_ENTRY_RECOVERY_ACTIONS;
+  const actions = canRetry && RETRYABLE_ENTRY_REASONS.has(reason) ? [RETRY] : [];
+  actions.push(BROWSE_ALL);
   return Object.freeze(actions);
 }
 

@@ -4426,6 +4426,23 @@ select {
   font: inherit;
   font-weight: 700;
 }
+/* Inside the Choose a place rail the list is the card's own body, so it drops
+   the standalone block's rule and measure. */
+.near-geo-rail-body .near-place-suggestions,
+.near-borough-choices {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  padding: 0;
+  border-block-start: 0;
+  font: 500 .875rem/1.4 var(--font-interface);
+}
+.near-borough-choices h2 {
+  margin: 0 0 var(--space-1);
+  font: inherit;
+  font-weight: 700;
+}
 .near-place-suggestion-links {
   display: flex;
   flex-direction: column;
@@ -6440,6 +6457,17 @@ select {
 .board-budget-request-explanation,
 .agency-budget-request-more {
   max-width: var(--measure);
+}
+
+/* A request row never sets the width of its list: the single grid track can
+   shrink below the row's longest word, which then wraps. */
+.board-budget-request-list {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.board-budget-request {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .board-budget-request-code {

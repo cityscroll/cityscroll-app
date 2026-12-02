@@ -1,4 +1,7 @@
 import assert from "node:assert/strict";
+import { formatPublisherWhen } from "../site/hearing_attend_pack.mjs";
+import { renderAgencyIdentitySection } from "../site/agency_identity_evidence.mjs";
+import { renderAgencyCategorySection } from "../site/agency_constellation_sections/category_section.mjs";
 import { mkdtempSync, readFileSync, existsSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
@@ -998,4 +1001,51 @@ test("previously published constellation agencies are recoverable after a rollin
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
+});
+
+test("a record's publisher timestamp reads as a date and time, never as raw ISO", () => {
+  const html = renderAgencyCategorySection({
+    id: "meetings",
+    label: "Meetings and hearings",
+    status: "matched",
+    count: 2,
+    items: [
+      { id: "20261014023", subject_ref: "notice:20261014023", label: "Joint Public Hearing", date: "2026-11-09T14:30:00.000", source: "city_record", href: "/notices/20261014023" },
+      { id: "20261014026", subject_ref: "notice:20261014026", label: "Public Hearing", date: "2026-12-09", source: "city_record", href: "/notices/20261014026" },
+    ],
+  });
+  const text = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  assert.doesNotMatch(text, /\d{4}-\d{2}-\d{2}T|\.000/);
+  assert.match(text, /November 9, 2026 at 2:30 PM New York time/);
+  assert.match(text, /December 9, 2026/);
+});
+
+test("source identity rows read an observation stamp as a date, never as raw ISO", () => {
+  const html = renderAgencyIdentitySection({
+    path: "/agencies/parks-and-recreation/",
+    display_name: "Parks and Recreation",
+    identity_evidence: {
+      schema: "test",
+      observations: [{
+        source_record_ref: "source_record:city_record:20261014023",
+        source_record_id: "20261014023",
+        source_field: "agency_name",
+        source_value: "Parks and Recreation",
+        method: "exact",
+        confidence: "strong",
+        observed_at: "2026-11-09T14:30:00.000",
+      }],
+    },
+  });
+  const text = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  assert.doesNotMatch(text, /T\d\d:\d\d:\d\d\.\d{3}/);
+  assert.match(text, /Observed November 9, 2026 at 2:30 PM New York time/);
+});
+
+test("a publisher stamp at midnight reads as a date, and a non-stamp is left as written", () => {
+  assert.equal(formatPublisherWhen("2026-11-27T00:00:00.000"), "November 27, 2026");
+  assert.equal(formatPublisherWhen("2026-12-09"), "December 9, 2026");
+  assert.equal(formatPublisherWhen("2026-11-09T14:30:00.000"), "November 9, 2026 at 2:30 PM New York time");
+  assert.equal(formatPublisherWhen("Quarterly"), "Quarterly");
+  assert.equal(formatPublisherWhen(null), "");
 });

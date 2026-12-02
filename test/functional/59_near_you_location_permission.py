@@ -16,9 +16,9 @@ granted case never reaches the neighborhood.
 
 As the site owner decided, a fresh Near You load with no chosen place asks for
 location once per session: at the prompt it asks, while the browser reports a
-block it does not ask and shows the blocked message, and with a place already
-chosen it does not ask. After a refusal, pressing the button always asks the
-browser again. Pages without JavaScript are unchanged.
+block it does not ask, and with a place already chosen it does not ask. The
+load-time ask never writes a message; a refusal or a block is reported only
+when the resident presses the button, which always asks the browser again. Pages without JavaScript are unchanged.
 
 Only the load-time cases count requests, through a counter that forwards
 every call to the browser's own method. Every in-page checker is first run
@@ -48,7 +48,7 @@ SELECTED_GEO = "nta2020:MN0102"
 BLOCKED = "Location is blocked."
 BLOCKED_HOW = "set Location to Allow, then press Use my location"
 DENIED = "Location permission was not granted. Choose an area from the list."
-ALTERNATIVES = ["Enter an address", "Browse all NYC records"]
+ALTERNATIVES = ["Browse all NYC records"]
 
 # The owner's decision for a press after a refusal, named where it is asserted.
 AFTER_REFUSAL_DECISION = (
@@ -332,25 +332,32 @@ def check_press_blocked(browser: Browser, base: str, viewport: tuple[str, int, i
         visit.close()
 
 
+def settle_load(visit: Visit) -> dict:
+    visit.page.wait_for_load_state("networkidle")
+    visit.page.wait_for_timeout(1500)
+    return visit.state()
+
+
 def check_load_prompt(browser: Browser, base: str) -> dict:
     visit = Visit(browser, base, "prompt", count_asks=True)
     try:
         visit.open(base + "/near-you/")
         assert visit.permission_state() == "prompt"
-        # Headless Chromium answers the prompt as a refusal; only an ask can produce it.
-        state = visit.await_status(DENIED)
+        # Headless Chromium answers the prompt as a refusal; the load-time ask
+        # is made once and the refusal stays silent.
+        state = settle_load(visit)
         assert state["asks"] == 1, state
-        assert state["actions"] == ALTERNATIVES, state
+        assert state["status"] == "", f"the load-time ask wrote a message: {state}"
+        assert state["actions"] == [], state
         assert visit.permission_state() == "prompt", "a refusal at the prompt must not become a block"
-        # After that refusal a press asks again.
-        visit.clear_status()
+        # A press after that refusal asks again and then says so.
         visit.press()
         pressed = visit.await_status(DENIED)
         assert pressed["asks"] == 2, pressed
+        assert pressed["actions"] == ALTERNATIVES, pressed
         # A later load in the same session does not ask on its own.
         visit.open(base + "/near-you/")
-        visit.page.wait_for_load_state("networkidle")
-        repeat = visit.state()
+        repeat = settle_load(visit)
         assert repeat["asks"] == 0 and repeat["status"] == "", repeat
         return {"case": "load-prompt-asks-once-per-session", "decision": AFTER_REFUSAL_DECISION}
     finally:
@@ -362,16 +369,16 @@ def check_load_blocked(browser: Browser, base: str) -> dict:
     try:
         visit.open(base + "/near-you/")
         assert visit.permission_state() == "denied"
-        state = visit.await_status(BLOCKED)
+        state = settle_load(visit)
         assert state["asks"] == 0, f"the load called the location API while the browser blocks it: {state}"
-        problems = blocked_problems(state)
-        assert not problems, f"load blocked: {problems}"
-        # The button stays the retry, and asks the browser.
-        visit.clear_status()
+        assert state["status"] == "", f"the load wrote a message nobody asked for: {state}"
+        # The button is the explicit request, and it asks the browser.
         visit.press()
         pressed = visit.await_status(BLOCKED)
         assert pressed["asks"] == 1, pressed
-        return {"case": "load-blocked-does-not-ask", "status": state["status"]}
+        problems = blocked_problems(pressed)
+        assert not problems, f"press blocked: {problems}"
+        return {"case": "load-blocked-does-not-ask", "status": pressed["status"]}
     finally:
         visit.close()
 

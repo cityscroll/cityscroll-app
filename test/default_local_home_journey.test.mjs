@@ -1116,14 +1116,17 @@ PIN = "c" * 40
 
 class Oracle:
     """Accepts everything except the pairs a case names."""
-    def __init__(self, deny=(), changed=()):
-        self.deny, self.changed = set(deny), set(changed)
+    def __init__(self, deny=(), changed=(), bad_at=()):
+        self.deny, self.changed, self.bad_at = set(deny), set(changed), set(bad_at)
     def resolve(self, ref):
         return "a" * 40 if ref in ("HEAD", d.DEFAULT_BRANCH_REF) else None
     def is_ancestor(self, ancestor, descendant):
         return (ancestor, descendant) not in self.deny
     def file_sha256(self, path):
         return "0" * 64 if path in self.changed else next(
+            item["sha256"] for item in LOCAL["provenance"]["measured_inputs"] if item["path"] == path)
+    def file_sha256_at(self, revision, path):
+        return "0" * 64 if (revision, path) in self.bad_at else next(
             item["sha256"] for item in LOCAL["provenance"]["measured_inputs"] if item["path"] == path)
 
 def rederive(manifest, mode):
@@ -1312,6 +1315,20 @@ refused("wrong-pin", lambda: served_ok(m))
 # Harness bytes changed after the capture, or an undeclared input set.
 error = refused("stale-inputs", lambda: served_ok(served(), Oracle(changed={"tools/discovery_recovery_journey.py"})))
 assert d.SERVED_RECAPTURE_COMMAND in error.message, error.message
+# A moved harness is accepted only through the exact committed bytes at a named
+# default-branch commit that contains the landed delivery.
+HARNESS = "f" * 40
+moved = Oracle(changed={"tools/discovery_recovery_journey.py"})
+m = served(); m["provenance"]["harness_revision"] = HARNESS
+assert served_ok(m, moved) == "pass"
+m = served(); m["provenance"]["harness_revision"] = HARNESS
+refused("stale-inputs", lambda: served_ok(m, Oracle(changed={"tools/discovery_recovery_journey.py"}, bad_at={(HARNESS, "tools/discovery_recovery_journey.py")})))
+m = served(); m["provenance"]["harness_revision"] = HARNESS
+refused("wrong-pin", lambda: served_ok(m, Oracle(changed={"tools/discovery_recovery_journey.py"}, deny={(PIN, HARNESS)})))
+m = served(); m["provenance"]["harness_revision"] = HARNESS
+refused("wrong-pin", lambda: served_ok(m, Oracle(changed={"tools/discovery_recovery_journey.py"}, deny={(HARNESS, "a" * 40)})))
+m = served(); m["provenance"]["harness_revision"] = "HEAD"
+refused("stale-inputs", lambda: served_ok(m, moved))
 m = served(); m["provenance"]["measured_inputs"] = m["provenance"]["measured_inputs"][:1]
 refused("stale-inputs", lambda: served_ok(m))
 # Product owners are identified by the served revisions, not by bytes in this tree.

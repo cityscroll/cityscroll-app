@@ -121,6 +121,8 @@ the built documents plus route, tab, facet, scope, and detail states, and fails 
 vocabulary or default debug copy across that set—not only on pages changed by a patch. Changes to
 resident renderers must keep this invariant and its full built-site sweep green.
 
+A default surface states each fact once and only when it applies. A source list names the publishers this record is in, matched by the record's own observation references, so another record's rows in the same shard never add a source ([ledger test](test/cross_source_coverage_ledger.test.mjs)). A figure the publisher did not report is absent, not zero, so a later year with no figure never replaces the latest reported one ([fiscal strip test](test/agency_dossier_map.test.mjs)). A reading that holds across a whole register is said in the section header, and its rows repeat nothing ([budget request test](test/community_board_request_responses.test.mjs)). Near You asks for location once on load but speaks only after the resident presses the button, and its place list sits in the rail that asks for a place ([Near You test](test/near_you_static.test.mjs), [recovery plan test](test/geography_navigation_entry.test.mjs)).
+
 ## Data Hub routes open on records
 
 Browse, each record-type lens and Now share one slim masthead: brand, one row of primary links, one

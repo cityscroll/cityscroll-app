@@ -5,6 +5,7 @@ import {
 } from "../graph_edge_provenance.mjs";
 import { renderMandatesConformanceSection } from "../process_conformance.mjs";
 import { constellationLink, officialSourceDisclosure } from "../affordance_grammar.mjs";
+import { formatPublisherWhen } from "../hearing_attend_pack.mjs";
 import {
   EDGE_SUMMARY_STATE_MEANINGS,
   edgeSummaryStateCopy,
@@ -34,12 +35,17 @@ function itemLink(item, source = {}) {
   }, { className: "agency-edge-link", escape: esc, signify: true });
 }
 
+/** A publisher stamp reads as a date, with a time only when it carries one. */
+function whenLabel(value) {
+  return formatPublisherWhen(value);
+}
+
 function obligationMeta(item) {
   return [
     item.observation_label || null,
     item.expected_event_label || null,
     item.deliverable_type,
-    item.date ? `deadline ${item.date}` : (item.deadline_text ? `deadline: ${item.deadline_text}` : null),
+    item.date ? `deadline ${whenLabel(item.date)}` : (item.deadline_text ? `deadline: ${item.deadline_text}` : null),
     item.recurrence,
     item.source,
   ].filter(Boolean).join(" · ");
@@ -135,7 +141,7 @@ export function renderAgencyCategorySection(category, source = {}, capacities = 
         <span class="muted node-muted">${esc(obligationMeta(item))}</span>
       </li>`;
     }
-    const meta = [item.operating_entity_name || sourceSystemReaderLabel(item.source) || item.source, item.date]
+    const meta = [item.operating_entity_name || sourceSystemReaderLabel(item.source) || item.source, item.date ? whenLabel(item.date) : null]
       .filter(Boolean).join(" · ");
     return `<li class="node-record" data-edge-claim-row="${esc(item.claim?.claim_id || item.subject_ref || item.id)}" data-warrant-class="${esc(warrant)}">
       <div class="node-record-main">${itemLink(item, source)}${why ? ` ${why}` : ""}</div>${capacityLine(item, capacities)}

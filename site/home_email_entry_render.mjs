@@ -32,11 +32,13 @@ function esc(value) {
  * @param {object} [options]
  * @param {string} [options.href]
  * @param {(value: string) => string} [options.escape]
+ * @param {boolean} [options.explain] Add the sentence under the link; Near You omits it.
  * @returns {string}
  */
 export function renderHomeEmailEntryHtml({
   href = HOME_FOLLOWING_ONBOARDING_HREF,
   escape = esc,
+  explain = true,
 } = {}) {
   const destination = String(href || HOME_FOLLOWING_ONBOARDING_HREF);
   const safeHref = /[?&]email=/i.test(destination)
@@ -44,7 +46,7 @@ export function renderHomeEmailEntryHtml({
     : destination || HOME_FOLLOWING_ONBOARDING_HREF;
   return `<p class="near-home-email-entry" data-home-email-entry>
     <a class="near-home-email-entry-link" href="${escape(safeHref)}" data-home-email-entry-link>${escape(HOME_EMAIL_ENTRY_LABEL)}</a>
-    <span class="near-home-email-entry-explain">${escape(HOME_EMAIL_ENTRY_EXPLAIN)}</span>
+    ${explain ? `<span class="near-home-email-entry-explain">${escape(HOME_EMAIL_ENTRY_EXPLAIN)}</span>` : ""}
   </p>`;
 }
 

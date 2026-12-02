@@ -207,6 +207,7 @@ site/data/rules_sources/verification_receipts/rulemaking_sibling_stitch_2026-08-
 site/data/sbs_certified_businesses.json
 site/data/sbs_certified_businesses/rows-000.json
 site/data/sbs_certified_businesses/rows-006.json
+site/data/shared_procurement_read_model/shard-000.json
 site/data/source_health_observations.json
 site/data/source_vintage_alternates.json
 site/data/source_vintage_observations.json

@@ -54,6 +54,9 @@ import { resolveAnalyticsSurface } from "./analytics_surface_taxonomy.mjs";
     // keeps an unregistered route from spending a request to be rejected, and keeps the
     // rejection counter meaning "a producer sent something the taxonomy does not allow".
     if (!dimensions || !dimensions.surface) return;
+    // A page served from this machine reports nothing to the production API,
+    // which refuses its origin; an explicit API origin still sends.
+    if (!window.CROL_API_ORIGIN && ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) return;
     const payload = JSON.stringify({ event, ...dimensions });
     try {
       // The browser treats an optional short-lived developer token as opaque. Only the Worker

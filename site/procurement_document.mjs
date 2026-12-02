@@ -116,7 +116,9 @@ function formatAmount(value) {
   const raw = clean(value);
   if (!raw && value !== 0 && value !== "0") return null;
   const number = Number(String(value).replace(/[$,]/g, ""));
-  return Number.isFinite(number) ? `$${number.toLocaleString("en-US")}` : (raw || null);
+  // A figure with cents always shows two digits ($253,549.70, never $253,549.7).
+  const cents = Number.isInteger(number) ? undefined : { minimumFractionDigits: 2, maximumFractionDigits: 2 };
+  return Number.isFinite(number) ? `$${number.toLocaleString("en-US", cents)}` : (raw || null);
 }
 
 function numericAmount(formatted) {

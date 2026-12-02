@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import functools
 import json
+import re
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import sys
@@ -90,12 +91,18 @@ def main() -> None:
                 )
                 if route == "near-you/":
                     # Near You's own load-time request, answered by the probe's refusal.
+                    # An automatic request that is refused stays silent: no denial banner.
                     wait_for_function(
                         page,
-                        "() => /not granted/.test(document.querySelector('[data-map-status]')?.textContent || '')",
+                        "() => window.__geoCalls === 1",
                         label="near-you load-time request answered",
                     )
                     assert page.evaluate("window.__geoCalls") == 1, route
+                    assert not re.search(
+                        r"not granted|denied|blocked",
+                        page.locator("[data-map-status]").text_content() or "",
+                        re.I,
+                    ), route
                 else:
                     assert page.evaluate("window.__geoCalls") == 0, route
                 context.close()

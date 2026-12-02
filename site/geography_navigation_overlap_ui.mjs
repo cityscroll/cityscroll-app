@@ -657,15 +657,11 @@ function renderImmaterialDetails(rows) {
 /**
  * Render drawer body markup. Desktop sidebar and mobile bottom drawer share this order.
  */
-export function renderSelectedGeographyOverlapDrawerHtml(model, {
-  includeUnselectedHint = true,
-} = {}) {
+export function renderSelectedGeographyOverlapDrawerHtml(model) {
   if (!model || model.empty || !model.selected) {
-    if (!includeUnselectedHint) return "";
-    return `<div class="near-geo-rail-body" data-geography-overlap-empty="true">
-      <p class="near-kicker">Choose a place</p>
-      <p>The list shows the same places as the map.</p>
-    </div>`;
+    // With nothing selected the rail carries the page's own place list, which
+    // the page renders; this module adds no placeholder sentence beside it.
+    return "";
   }
 
   const selected = model.selected;

@@ -53,6 +53,17 @@ export function formatMeetingWhen(value) {
   return `${dateLabel} at ${hour12}:${minute} ${suffix} New York time`;
 }
 
+/**
+ * A publisher stamp as a resident reads it: a date, with a time only when the
+ * stamp carries one. Midnight is how publishers write "no time", so it stays
+ * a date. A value that is not a stamp is returned as written.
+ */
+export function formatPublisherWhen(value) {
+  const text = String(value ?? "").trim();
+  if (!text) return "";
+  return formatMeetingWhen(text.replace(/T00:00(?::00(?:\.0+)?)?$/, "")) || text;
+}
+
 function stamp(parts) {
   const pad = value => String(value).padStart(2, "0");
   return `${parts.year}${pad(parts.month)}${pad(parts.day)}T${pad(parts.hour)}${pad(parts.minute)}${pad(parts.second)}`;

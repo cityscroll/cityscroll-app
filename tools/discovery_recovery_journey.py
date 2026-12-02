@@ -286,6 +286,13 @@ class GitOracle:
         except (OSError, ValueError):
             return None
 
+    def file_sha256_at(self, revision: str, path: str) -> str | None:
+        """The sha256 of ``path`` as committed at ``revision``, or None when it is not there."""
+        if not re.fullmatch(r"[0-9a-f]{40}", str(revision or "")):
+            return None
+        result = subprocess.run(["git", "-C", str(self.cwd), "show", f"{revision}:{path}"], capture_output=True, check=False)
+        return sha256_bytes(result.stdout) if result.returncode == 0 else None
+
     def merge_base(self, ref: str = DEFAULT_BRANCH_REF) -> str | None:
         result = self._git("merge-base", "HEAD", ref)
         sha = result.stdout.strip()
@@ -519,14 +526,13 @@ def derive_assertions(row: dict, mode: str) -> dict[str, bool]:
         if denied:
             browse = obs.get("browse") or {}
             out.update({
-                "offers_address_and_browse": actions == ["enter_address", "browse_all"],
-                "enter_address_focuses_input": obs.get("focused_after_enter_address") == "near-geo-search-input",
+                "offers_browse_all": actions == ["browse_all"],
                 "browse_all_activated": _path(browse.get("url")) == "/browse/" and browse.get("marker") == "browse-landing",
             })
         else:
             after = _query((obs.get("after_retry") or {}).get("url"))
             out.update({
-                "offers_retry_and_address": actions == ["retry", "enter_address"],
+                "offers_retry_and_browse": actions == ["retry", "browse_all"],
                 "retry_activated_second_request": obs.get("location_requests") == 2,
                 "retry_reached_records": after.get("surface") == ["records"] and bool(after.get("geo")),
             })
@@ -776,6 +782,36 @@ def require_unchanged_inputs(provenance: dict, git: GitOracle, declared: tuple[s
         refuse("stale-inputs", f"measured inputs changed after capture: {changed}; recapture with {recapture}")
 
 
+def require_served_inputs(provenance: dict, git: GitOracle, pin: str) -> None:
+    """The served proof's harness bytes are the bytes it recorded.
+
+    A working tree that still holds those bytes is enough. A tree whose harness
+    has moved on is accepted only when the manifest names the default-branch
+    commit that holds the recorded bytes, that commit contains the landed
+    delivery, and the blob committed there hashes to the recorded value. The
+    check is therefore tied to exact committed bytes, never to what the working
+    tree happens to hold.
+    """
+    inputs = provenance.get("measured_inputs") or []
+    if sorted(str(item.get("path")) for item in inputs) != sorted(SERVED_MEASURED_INPUTS):
+        refuse("stale-inputs", "measured inputs do not match the declared input set")
+    changed = [item["path"] for item in inputs if git.file_sha256(item["path"]) != item.get("sha256")]
+    if not changed:
+        return
+    revision = str(provenance.get("harness_revision") or "")
+    if not re.fullmatch(r"[0-9a-f]{40}", revision):
+        refuse("stale-inputs", f"measured inputs changed after capture: {changed}; recapture with {SERVED_RECAPTURE_COMMAND}")
+    main = git.resolve(DEFAULT_BRANCH_REF)
+    if not git.is_ancestor(pin, revision) or not main or not git.is_ancestor(revision, main):
+        refuse("wrong-pin", f"harness revision {revision} is not a default-branch commit containing the landed delivery {pin}")
+    differing = [item["path"] for item in inputs if git.file_sha256_at(revision, item["path"]) != item.get("sha256")]
+    if differing:
+        refuse(
+            "stale-inputs",
+            f"the harness bytes at {revision} differ from the recorded bytes for {differing}; recapture with {SERVED_RECAPTURE_COMMAND}",
+        )
+
+
 def validate_local_provenance(manifest: dict, git: GitOracle) -> None:
     provenance = manifest.get("provenance") or {}
     require_capture_revision(provenance, git)
@@ -834,7 +870,7 @@ def validate_served_provenance(manifest: dict, git: GitOracle, delivery: dict) -
             refuse("wrong-pin", f"served {surface} {identity[surface]} is not an ancestor of the checked tree")
     provenance = manifest.get("provenance") or {}
     require_capture_revision(provenance, git)
-    require_unchanged_inputs(provenance, git, SERVED_MEASURED_INPUTS, SERVED_RECAPTURE_COMMAND)
+    require_served_inputs(provenance, git, pin)
     for key in ("pages_artifact_hash", "pages_data_receipt_sha256"):
         if not re.fullmatch(r"[0-9a-f]{64}", str(identity.get(key) or "")):
             refuse("missing-data", f"served identity lacks {key}")
@@ -1514,8 +1550,6 @@ def case_location(journey: Journey, obs: dict, *, denied: bool) -> None:
     journey.mark_principal()
     obs["state"] = page.evaluate(ENTRY_STATE_JS)
     if denied:
-        journey.activate(page.locator('[data-near-entry-recovery-action="enter_address"]'))
-        obs["focused_after_enter_address"] = page.evaluate("() => document.activeElement?.id || null")
         obs["browse"] = collection_state(journey, journey.navigate_response(page.locator('[data-near-entry-recovery-action="browse_all"]')))
     else:
         journey.activate(page.locator('[data-near-entry-recovery-action="retry"]'))

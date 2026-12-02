@@ -73,10 +73,25 @@ function sourceName(system) {
   return CROSS_SOURCE_EVIDENCE_SOURCE_LABELS[system] || system || "Source";
 }
 
+/**
+ * The served read model carries one observation list per shard, so the list
+ * holds rows that belong to other objects. Only a row this object names, or
+ * one carrying this object's id, says anything about which publishers it is
+ * recorded in.
+ */
+function observationsOfObject(object, observations = []) {
+  const refs = new Set(Array.isArray(object?.source_observation_refs) ? object.source_observation_refs : []);
+  const objectId = text(object?.procurement_id || object?.meeting_id || object?.object_ref);
+  return (Array.isArray(observations) ? observations : []).filter((row) => (
+    (row?.source_observation_ref && refs.has(row.source_observation_ref))
+    || (objectId && (row?.procurement_id === objectId || row?.meeting_id === objectId))
+  ));
+}
+
 function isNativeProcurement(object, observations = []) {
   const refs = [
     ...(Array.isArray(object?.source_observation_refs) ? object.source_observation_refs : []),
-    ...(Array.isArray(observations) ? observations.map((row) => row?.source_system) : []),
+    ...observationsOfObject(object, observations).map((row) => row?.source_system),
   ];
   return refs.some((ref) => NATIVE_PROCUREMENT_SOURCES.includes(String(ref || "").split(":")[0]));
 }
