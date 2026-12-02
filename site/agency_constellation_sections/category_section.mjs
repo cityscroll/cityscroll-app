@@ -32,7 +32,7 @@ function itemLink(item, source = {}) {
     cross_spine_confidence: item.claim?.cross_spine?.confidence || null,
     cross_spine_explicit: item.claim?.cross_spine?.explicit || false,
     source,
-  }, { className: "agency-edge-link", escape: esc, signify: true });
+  }, { className: "agency-edge-link", escape: esc, showKind: true });
 }
 
 /** A publisher stamp reads as a date, with a time only when it carries one. */
@@ -193,7 +193,7 @@ export function renderAgencyCategorySection(category, source = {}, capacities = 
     honesty,
     snapshot,
     list,
-    officialSourceDisclosure({ items: sourceItems, label: "Open source laws", signify: true, escape: esc }),
+    officialSourceDisclosure({ items: sourceItems, label: "Open source laws", escape: esc }),
     actions ? `<p class="node-inline-actions civic-object-inline-actions">${actions}</p>` : "",
   ].join("");
   return renderNodeSection({

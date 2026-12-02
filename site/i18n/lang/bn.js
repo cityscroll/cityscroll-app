@@ -1189,6 +1189,7 @@
     show_exact_search: "সঠিক অনুসন্ধান দেখান",
     past_tag: "অতীত",
     meetings_no_upcoming_matches: "আসন্ন কোনো মিল নেই",
+    list_show_more: "আরও {n}টি দেখান (বাকি {remaining})",
     meetings_past_matches_heading: "অতীতের মিল",
     no_hearings_after_widening: "অনুসন্ধানের পরিসর বাড়ান। এই অনুসন্ধানে আসন্ন বা সাম্প্রতিক অতীতের কোনো সভা মেলেনি।",
     footer_notices: "১০ লক্ষের বেশি নোটিশ",

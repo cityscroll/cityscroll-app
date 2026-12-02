@@ -291,7 +291,7 @@ export function renderEntityPivotLink(pivotInput = {}, {
   className = "",
   escape = escapeHTML,
   showRelation = true,
-  signify = false,
+  showKind = false,
 } = {}) {
   const pivot = normalizeEntityPivot(pivotInput);
   const crossSpineConfidence = normalizeCrossSpineConfidence(
@@ -330,13 +330,12 @@ export function renderEntityPivotLink(pivotInput = {}, {
     return `<span class="${escape(heldClasses)}" ${attrs} aria-label="${escape(`${accessible}${accessibleReason}`)}">${name}${relationMarkup}${reasonMarkup}</span>`;
   }
   const classes = ["ui-constellation-link", className].filter(Boolean).join(" ");
-  // A signifying surface drops the shared diamond for a chip naming the target
-  // kind the pivot itself declares, an arrow, and the explicit navigate role.
-  if (signify) {
-    const chip = entityKindChip(affordanceEntityKindForPivot(pivot.target_kind), { escape });
-    return `<a class="${escape(classes)}" href="${escape(pivot.canonical_href)}"${affordanceRoleAttribute(AFFORDANCE_ACTION_ROLES.navigate)} ${attrs} aria-label="${escape(accessible)}">${chip}<span class="ui-link-label">${name}${relationMarkup}</span><span class="ui-navigate-scent" aria-hidden="true">→</span></a>`;
-  }
-  return `<a class="${escape(classes)}" href="${escape(pivot.canonical_href)}" ${attrs} aria-label="${escape(accessible)}"><span aria-hidden="true">◆</span>${name}${relationMarkup}</a>`;
+  // A pivot closes with an arrow and declares the navigate role; there is no
+  // glyph-prefixed form. A surface that benefits from naming the record kind
+  // opts in with `showKind`, so a dense list is not prefixed by the same word
+  // on every row.
+  const chip = !showKind ? "" : entityKindChip(affordanceEntityKindForPivot(pivot.target_kind), { escape });
+  return `<a class="${escape(classes)}" href="${escape(pivot.canonical_href)}"${affordanceRoleAttribute(AFFORDANCE_ACTION_ROLES.navigate)} ${attrs} aria-label="${escape(accessible)}">${chip}<span class="ui-link-label">${name}${relationMarkup}</span><span class="ui-navigate-scent" aria-hidden="true">→</span></a>`;
 }
 
 export function renderEntityPivotRail(records, options = {}) {

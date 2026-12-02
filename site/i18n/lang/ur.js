@@ -1191,6 +1191,7 @@
     show_exact_search: "عین تلاش دکھائیں",
     past_tag: "گزشتہ",
     meetings_no_upcoming_matches: "کوئی آئندہ مماثلت نہیں",
+    list_show_more: "{n} مزید دکھائیں ({remaining} باقی)",
     meetings_past_matches_heading: "گزشتہ مماثلتیں",
     no_hearings_after_widening: "تلاش کو وسیع کریں۔ اس تلاش میں آنے والی یا حالیہ گزشتہ کوئی مماثل میٹنگ نہیں ہے۔",
     footer_notices: "10 لاکھ سے زیادہ نوٹسز",

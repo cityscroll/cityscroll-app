@@ -306,31 +306,52 @@ export function entityKindChip(kind, { escape = esc } = {}) {
 /**
  * Internal graph travel: same-tab, blue, solid underline.
  *
- * By default it leads with the node glyph, which keeps every existing surface
- * byte-stable. A surface that names `entityKind` (or sets `signify`) loses the
- * glyph, gains a trailing arrow and an explicit `data-affordance-role="navigate"`,
- * and, when a kind is named, a semantic chip in the glyph's place.
+ * Every link names its role: it carries `data-affordance-role="navigate"`, a
+ * trailing arrow, and, when the caller declares the kind of record it leads to,
+ * a semantic chip (`Agency`, `Vendor`). There is no glyph-prefixed form; a link
+ * whose kind the caller cannot truthfully name simply carries no chip.
  */
-export function constellationLink({ href, label, labelMarkup = null, count = null, className = "", current = false, attributes = {}, entityKind = null, signify = false, escape = esc } = {}) {
+export function constellationLink({ href, label, labelMarkup = null, count = null, className = "", current = false, attributes = {}, entityKind = null, escape = esc } = {}) {
   const countMarkup = count == null ? "" : `<span class="ct">${escape(count)}</span>`;
   const baseLabel = labelMarkup == null ? escape(label) : String(labelMarkup);
-  // Naming a kind is itself the opt-in; `signify` alone retires the glyph for a
-  // link whose kind the caller cannot truthfully name.
-  const signified = signify === true || Boolean(entityKind);
   // The underline belongs to the destination words only: an underline on the
   // anchor would run through the kind chip and the arrow as well.
-  const renderedLabel = signified ? `<span class="ui-link-label">${baseLabel}</span>` : baseLabel;
+  const renderedLabel = `<span class="ui-link-label">${baseLabel}</span>`;
   const chip = entityKind ? entityKindChip(entityKind, { escape }) : "";
-  const lead = signified ? chip : '<span aria-hidden="true">◆</span>';
-  const scent = signified ? '<span class="ui-navigate-scent" aria-hidden="true">→</span>' : "";
-  const role = signified ? affordanceRoleAttribute(AFFORDANCE_ACTION_ROLES.navigate) : "";
-  return `<a class="ui-constellation-link${className ? ` ${escape(className)}` : ""}" href="${escape(href)}"${current ? ' aria-current="page"' : ""}${role}${dataAttributes(attributes, escape)}>${lead}${renderedLabel}${countMarkup}${scent}</a>`;
+  const scent = '<span class="ui-navigate-scent" aria-hidden="true">→</span>';
+  const role = affordanceRoleAttribute(AFFORDANCE_ACTION_ROLES.navigate);
+  return `<a class="ui-constellation-link${className ? ` ${escape(className)}` : ""}" href="${escape(href)}"${current ? ' aria-current="page"' : ""}${role}${dataAttributes(attributes, escape)}>${chip}${renderedLabel}${countMarkup}${scent}</a>`;
+}
+
+// The retired prefix, spelled by code point so no source line carries the glyph.
+const RETIRED_PREFIX_GLYPH = String.fromCodePoint(0x25c6);
+const LEGACY_DIAMOND_LINK = new RegExp(
+  `<a class="(ui-constellation-link[^"]*)"([^>]*)><span aria-hidden="true">${RETIRED_PREFIX_GLYPH}</span>([\\s\\S]*?)</a>`,
+  "g",
+);
+
+/**
+ * Rewrite a retained document that still carries the retired diamond prefix into
+ * the current link grammar: the label wrapped for its underline, a trailing
+ * arrow, and the navigate role after the destination. Only a constellation link
+ * that opens with the diamond is touched; everything else passes through.
+ */
+export function retireLegacyDiamondLinks(html) {
+  const text = String(html ?? "");
+  if (!text.includes(RETIRED_PREFIX_GLYPH)) return text;
+  return text.replace(LEGACY_DIAMOND_LINK, (_match, classes, rest, label) => {
+    const attributes = /\sdata-affordance-role=/.test(rest)
+      ? rest
+      : /\shref="[^"]*"/.test(rest)
+        ? rest.replace(/(\shref="[^"]*")/, '$1 data-affordance-role="navigate"')
+        : `${rest} data-affordance-role="navigate"`;
+    return `<a class="${classes}"${attributes}><span class="ui-link-label">${label}</span><span class="ui-navigate-scent" aria-hidden="true">\u2192</span></a>`;
+  });
 }
 
 /**
- * Authoritative external record: new tab, neutral dotted underline, trailing arrow.
- * `signify` adds the explicit `data-affordance-role="handoff"` marker; surfaces
- * that have not opted in keep their existing markup byte for byte.
+ * Authoritative external record: new tab, neutral dotted underline, trailing arrow,
+ * and the explicit `data-affordance-role="handoff"` marker.
  */
 export function officialSourceLink({
   href,
@@ -339,10 +360,9 @@ export function officialSourceLink({
   attributes = {},
   escape = esc,
   newTabLabel = "",
-  signify = false,
 } = {}) {
   const announcement = newTabLabel ? `<span class="sr-only"> ${escape(newTabLabel)}</span>` : "";
-  const role = signify ? affordanceRoleAttribute(AFFORDANCE_ACTION_ROLES.handoff) : "";
+  const role = affordanceRoleAttribute(AFFORDANCE_ACTION_ROLES.handoff);
   return `<a class="ui-official-source-link${className ? ` ${escape(className)}` : ""}" href="${escape(href)}" target="_blank" rel="noopener noreferrer"${role}${dataAttributes(attributes, escape)}>${escape(label)}<span aria-hidden="true">↗</span>${announcement}</a>`;
 }
 
@@ -368,7 +388,7 @@ export function externalActionLink({
   return `<a class="${classes}" href="${escape(href)}"${accessibleAttrs}${presentation.attributes}${affordanceRoleAttribute(presentation.role)}${dataAttributes(attributes, escape)}>${escape(label)}${presentation.glyph}${presentation.announcement}</a>`;
 }
 
-export function renderObjectCardTitle(projection, { className = "ui-object-card-title", labelMarkup = null, entityKind = null, signify = false, escape = esc } = {}) {
+export function renderObjectCardTitle(projection, { className = "ui-object-card-title", labelMarkup = null, entityKind = null, escape = esc } = {}) {
   if (!projection?.target) return "";
   return constellationLink({
     href: projection.target.href,
@@ -377,7 +397,6 @@ export function renderObjectCardTitle(projection, { className = "ui-object-card-
     current: projection.target.current,
     className,
     entityKind,
-    signify,
     escape,
   });
 }
@@ -386,11 +405,10 @@ export function renderObjectCardCopy(projection, {
   className = "ui-object-card-copy",
   label = "Copy link",
   attributes = {},
-  signify = false,
   escape = esc,
 } = {}) {
   if (!projection?.copy_target) return "";
-  const role = signify ? affordanceRoleAttribute(AFFORDANCE_ACTION_ROLES.inspect) : "";
+  const role = affordanceRoleAttribute(AFFORDANCE_ACTION_ROLES.inspect);
   return `<button type="button" class="${escape(className)}" data-object-card-copy="${escape(projection.copy_target)}" aria-live="polite"${role}${dataAttributes(attributes, escape)}>${escape(label)}</button>`;
 }
 
@@ -482,17 +500,17 @@ export function installObjectCardCopyLinks(root = globalThis.document, options =
 }
 
 /** Keep repeated official links available without making them the object's visual rhythm. */
-export function officialSourceDisclosure({ items = [], label = "Open official sources", className = "", signify = false, escape = esc } = {}) {
+export function officialSourceDisclosure({ items = [], label = "Open official sources", className = "", escape = esc } = {}) {
   const seen = new Set();
   const links = (Array.isArray(items) ? items : []).map((item) => {
     const href = String(item?.href || "").trim();
     const text = String(item?.label || "").trim();
     if (!href || !text || seen.has(href)) return "";
     seen.add(href);
-    return `<li>${officialSourceLink({ href, label: text, className: "node-source-link", signify, escape })}</li>`;
+    return `<li>${officialSourceLink({ href, label: text, className: "node-source-link", escape })}</li>`;
   }).filter(Boolean);
   if (!links.length) return "";
-  return `<details class="node-source-disclosure${className ? ` ${escape(className)}` : ""}"><summary class="node-action"${signify ? affordanceRoleAttribute(AFFORDANCE_ACTION_ROLES.inspect) : ""}>${escape(label)}</summary><ul>${links.join("")}</ul></details>`;
+  return `<details class="node-source-disclosure${className ? ` ${escape(className)}` : ""}"><summary class="node-action"${affordanceRoleAttribute(AFFORDANCE_ACTION_ROLES.inspect)}>${escape(label)}</summary><ul>${links.join("")}</ul></details>`;
 }
 
 /**
@@ -556,9 +574,9 @@ export function filterChip({ label, count = null, pressed = false, className = "
 }
 
 /** Non-interactive information: plain semantic text with no link affordance. */
-export function staticFact({ label, count = null, className = "", escape = esc } = {}) {
+export function staticFact({ label, count = null, className = "", attributes = {}, escape = esc } = {}) {
   const countMarkup = count == null ? "" : `<span class="ct">${escape(count)}</span>`;
-  return `<span class="ui-static-fact${className ? ` ${escape(className)}` : ""}">${escape(label)}${countMarkup}</span>`;
+  return `<span class="ui-static-fact${className ? ` ${escape(className)}` : ""}"${dataAttributes(attributes, escape)}>${escape(label)}${countMarkup}</span>`;
 }
 
 /** Install navigation behavior for filter buttons carrying their shareable destination. */

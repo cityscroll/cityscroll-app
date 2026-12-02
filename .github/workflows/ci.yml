@@ -508,6 +508,9 @@ jobs:
       - name: Land visual-parity receipt regression proof
         if: matrix.family == 'static-standards'
         run: python3 test/functional/land_map_visual_parity_receipt_test.py
+      - name: Sitewide visual hygiene detector regression proof
+        if: matrix.family == 'static-standards'
+        run: python3 test/functional/visual_hygiene_gate_test.py
       - name: Temp-directory cleanup helper regression proof
         if: matrix.family == 'static-standards'
         run: python3 -m unittest discover -s test -p 'temp_workspace_guard_test.py'

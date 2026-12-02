@@ -1,4 +1,4 @@
-import { noticeDisplayTitle } from "../display_title.mjs";
+import { noticeDisplayTitle } from "../display_title.mjs"; import { readableTitle } from "../readable_title.mjs";
 import { boroughScopeLinksHTML, normalizeBoroughScope } from "../borough_scope_links.mjs";
 import {
   installFilterChipNavigation,
@@ -87,7 +87,7 @@ function rulesExplorerCardHTML(entry, terms){
   const processStage=entry.process_stage;
   const processLabel=rulesProcessPhaseLabel(processStage);
   const fineStage=entry.fine_stage||null;
-  const title=entry.title||cleanText(r.short_title)||"";
+  const title=readableTitle(entry.title||cleanText(r.short_title)||"");
   const mev=resultMatchEvidence(title, matchText(r), terms);
   const agency=entry.agency||r.agency_name||"";
   const agencyMention=agency?listEntityMentionHTML({kind:"agency",value:agency,escape:escUiHtml,relation:"publishes_record"}):"";
@@ -168,7 +168,7 @@ function rulesActionBandTools(){
 
 function rulesProcessControlHTML(model){
   if(!model) return "";
-  const button=(item,cls)=>`<button type="button" class="${cls}${item.pressed?" on":""}" data-rules-process="${escUiHtml(item.id)}" aria-pressed="${item.pressed?"true":"false"}">${escUiHtml(t(item.label_key))}<span class="ct">${item.count}</span></button>`;
+  const button=(item,cls)=>`<button type="button" class="${cls}${item.pressed?" on":""}" data-rules-process="${escUiHtml(item.id)}" aria-pressed="${item.pressed?"true":"false"}">${escUiHtml(t(item.label_key))} <span class="ct">${item.count}</span></button>`;
   const phases=[model.anticipated?button(model.anticipated,["chip","rules-stage-filter","rules-stage-anticipated"].join(" ")):"",...model.lifecycle.map(item=>button(item,["chip","rules-stage-filter"].join(" ")))].join("");
   return `<div class="chiprow rules-stage-facets rules-stage-control">
     ${button(model.all,["chip","rules-stage-all"].join(" "))}
@@ -327,7 +327,7 @@ async function renderRulesExplorer(){
             effective_date:g.effective_date,
           }, (key, vars)=>t(key, vars))
         : t(g.label_key);
-      html+=`<div class="rules-action-band" data-band="${escUiHtml(g.band_id)}" role="heading" aria-level="3">${escUiHtml(label)}<span class="band-count">${escUiHtml(t("rule_band_count",{n:String(g.count)}))}</span></div>`;
+      html+=`<div class="rules-action-band" data-band="${escUiHtml(g.band_id)}" role="heading" aria-level="3">${escUiHtml(label)} <span class="band-count">${escUiHtml(t("rule_band_count",{n:String(g.count)}))}</span></div>`;
       html+=g.entries.map(e=>rulesExplorerCardHTML(e, terms)).join("");
     }
   } else {

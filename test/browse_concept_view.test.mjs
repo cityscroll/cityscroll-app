@@ -115,7 +115,7 @@ test("committee cards list members once without graph-edge labels", () => {
   };
   const html = renderBrowseConceptLanding(buildBrowseConceptLanding("people", { people, committees }));
   const section = html.match(/<section[^>]+id="committees"[\s\S]*?<\/section>/)?.[0] || "";
-  const visibleText = section.replace(/<[^>]+>/g, " ").replace(/◆/g, "").replace(/\s+/g, " ").replace(/\s+([,.])/g, "$1").trim();
+  const visibleText = section.replace(/<[^>]+>/g, " ").replace(/→/g, "").replace(/\s+/g, " ").replace(/\s+([,.])/g, "$1").trim();
 
   assert.match(visibleText, /Committee on Housing\. Members: Christopher Marte, Gale A\. Brewer\./);
   assert.doesNotMatch(visibleText, /has member|member of|Local connections|connected records/i);

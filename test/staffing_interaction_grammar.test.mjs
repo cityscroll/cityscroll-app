@@ -50,7 +50,7 @@ const helpers = {
   fdt: (value) => value,
   fdate: (value) => String(value).slice(0, 10),
   REQ_URL: (id) => `https://example.test/${id}`,
-  listEntityMentionHTML: () => '<a class="ui-constellation-link" href="/agencies/board-of-election-poll-workers/"><span aria-hidden="true">◆</span>Board of Election Poll Workers</a>',
+  listEntityMentionHTML: () => '<a class="ui-constellation-link" href="/agencies/board-of-election-poll-workers/" data-affordance-role="navigate"><span class="ui-link-label">Board of Election Poll Workers</span><span class="ui-navigate-scent" aria-hidden="true">→</span></a>',
 };
 
 test("Exams cards consume the shared object-card grammar", () => {
@@ -75,7 +75,8 @@ test("appointment rows open and copy the internal notice while separating the of
   const html = createStaffingConsolidationUI(helpers).rowHTML(appointment());
 
   assert.match(html, /class="ui-constellation-link ui-object-card-title staffing-appointment-title" href="\/notices\/1"/);
-  assert.match(html, /<span aria-hidden="true">◆<\/span>DOE,JANE/);
+  assert.match(html, /<span class="ui-link-label">DOE,JANE<\/span>/);
+  assert.doesNotMatch(html, /◆/);
   assert.match(html, /data-object-card-copy="https:\/\/cityscroll\.org\/notices\/1"[^>]*>Copy link<\/button>/);
   assert.match(html, /class="ui-official-source-link staffing-appointment-source" href="https:\/\/example\.test\/1"[^>]*>View in City Record<span aria-hidden="true">↗<\/span>/);
   assert.match(html, /<span class="sr-only"> \(opens in new tab\)<\/span>/);

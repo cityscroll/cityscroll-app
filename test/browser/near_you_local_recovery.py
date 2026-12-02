@@ -675,7 +675,7 @@ def check_record_journeys(browser, base: str, expected: list[dict]) -> list[dict
                   return (titled?.getAttribute('data-source-title') || '').trim();
                 }"""
             )
-            listed = " ".join((record_link.inner_text() or "").replace("◆", " ").split())
+            listed = " ".join((record_link.inner_text() or "").replace("◆", " ").replace("→", " ").split())
             title = source_title or listed
             with page.expect_navigation(timeout=30_000) as navigation:
                 record_link.click()

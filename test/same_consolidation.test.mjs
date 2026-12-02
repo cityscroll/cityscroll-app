@@ -178,7 +178,7 @@ test("appointment archive rows expose six labeled fields and separate object nav
 
   assert.match(html, /<dl class="staffing-hire-fields"/);
   assert.equal((html.match(/class="staffing-hire-field(?: |")/g) || []).length, 6);
-  assert.match(html, /<dt>Name<\/dt><dd><span[^>]*><a class="ui-constellation-link ui-object-card-title staffing-appointment-title" href="\/notices\/1"><span aria-hidden="true">◆<\/span>DOE,JANE<\/a>/);
+  assert.match(html, /<dt>Name<\/dt><dd><span[^>]*><a class="ui-constellation-link ui-object-card-title staffing-appointment-title" href="\/notices\/1" data-affordance-role="navigate"><span class="ui-link-label">DOE,JANE<\/span><span class="ui-navigate-scent" aria-hidden="true">→<\/span><\/a>/);
   assert.match(html, /<dt>Title code<\/dt><dd>/);
   assert.match(html, /<dt>Agency<\/dt><dd>/);
   assert.match(html, /<dt>Effective<\/dt><dd>/);

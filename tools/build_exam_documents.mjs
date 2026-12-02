@@ -4,6 +4,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createRequire } from "node:module";
 
+import { retireLegacyDiamondLinks } from "../site/affordance_grammar.mjs";
 import { buildExamProcessSpine } from "../site/exam_process_spine.mjs";
 import { buildExamPhaseView } from "../site/exam_phase_spine.mjs";
 import { renderExamDocument, examDocumentPath, ELIGIBLE_LIST_GUIDE_HREF } from "../site/exam_document.mjs";
@@ -85,7 +86,9 @@ export function refreshRetainedExamListTiming(html) {
   );
 }
 
-export function refreshRetainedExamNavigation(html) {
+export function refreshRetainedExamNavigation(retained) {
+  // A retained page keeps its published facts, but never the retired link prefix.
+  const html = retireLegacyDiamondLinks(retained);
   const oldHref = "/about.html#staffing-list-establishment-formula";
   if (!html.includes(oldHref) && !html.includes(ELIGIBLE_LIST_GUIDE_HREF)
       && !html.includes("Expect the eligible list about")) return html;

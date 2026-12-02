@@ -10,7 +10,7 @@
 
 import { publishedDisplayTitle } from "./display_title.mjs";
 
-const ACRONYMS = new Set([
+export const ACRONYMS = new Set([
   "NYC", "FDNY", "DEP", "DCAS", "M/WBE", "MWBE", "RFP", "RFPS", "HVAC", "IT",
   "NYCHA", "MTA", "DSNY", "DOT", "DOE", "NYPD", "HPD", "DOB", "DOF", "DPR",
   "DDC", "SBS", "TLC", "OGS", "BEV", "ACS", "HRA", "DHS", "DOC", "OEM", "CUNY",
@@ -18,7 +18,7 @@ const ACRONYMS = new Set([
   "LLC", "LLP", "LED", "GPM", "HPD", "DOITT", "OTI", "MOCS", "NYS", "WRRF", "CSO",
 ]);
 
-const SMALL_WORDS = new Set([
+export const SMALL_WORDS = new Set([
   "a", "an", "the", "and", "or", "of", "for", "to", "in", "on", "at", "by",
   "with", "from", "as",
 ]);
@@ -49,7 +49,7 @@ function epinShaped(token) {
 // as shouting; ordinary headline capitalisation does not.
 const SHOUTING_SHARE = 0.75;
 
-function isShouting(text) {
+export function isShouting(text) {
   let upper = 0;
   let total = 0;
   if ((text.match(/[A-Za-z]/g) || []).length < 8) return false;

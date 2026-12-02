@@ -1259,6 +1259,7 @@ const STRINGS = {
     show_exact_search: "Show exact search",
     past_tag: "Past",
     meetings_no_upcoming_matches: "No upcoming matches",
+    list_show_more: "Show {n} more ({remaining} remaining)",
     meetings_past_matches_heading: "Past matches",
     no_hearings_after_widening: "Try a broader search. This search has no matching upcoming or recent past meetings.",
     footer_notices: "1M+ notices",

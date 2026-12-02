@@ -50,7 +50,8 @@ test("top-vendor section renders bounded rollup rows as diamond entity nodes", (
   });
   assert.match(html, /Top vendors by award \$ \(last 12 mo\)/);
   assert.match(html, /href="\/vendors\/GENERAL%20DYNAMICS%20INFORMATION%20TECHNOLOGY\/"/);
-  assert.match(html, /aria-hidden="true">◆<\/span>/);
+  assert.match(html, /data-affordance-role="navigate"/);
+  assert.doesNotMatch(html, /◆/);
   assert.match(html, /\$150/);
   assert.match(html, /Open all agency contracts/);
   assert.match(html, /data-edge-summary-schema="cityscroll\.edge_summary\.v1"/);

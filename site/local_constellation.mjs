@@ -231,7 +231,7 @@ function nodeMarkup(view, node) {
     ? `<a class="local-constellation-node-link" href="${esc(node.href)}" aria-label="${esc(`${node.node_name}, ${relation}`)}" data-pivot-schema="cityscroll.edge_summary.v1" data-pivot-status="accepted" data-pivot-relation-label="${esc(relation)}" data-pivot-target-kind="${esc(node.target_kind || "record")}" data-pivot-target-id="${esc(node.target_id || "")}">${esc(node.node_name)}</a>`
     : `<span class="local-constellation-node-held" data-pivot-status="held" aria-label="${esc(`${node.node_name}, ${relation}`)}">${esc(node.node_name)}</span>`;
   return `<li class="local-constellation-list-item" data-local-node-state="${esc(node.state)}" data-edge-type="${esc(node.edge_type || "")}">
-    <div class="local-constellation-node-main"><span class="local-constellation-node-dot" aria-hidden="true">◆</span>${destination}</div>
+    <div class="local-constellation-node-main">${destination}</div>
     <span class="local-constellation-relation">${esc(relation)}</span>
   </li>`;
 }

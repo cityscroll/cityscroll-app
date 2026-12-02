@@ -228,7 +228,6 @@ function agencyLink(agency) {
     label: agency.name,
     className: "vendor-agency-pill",
     attributes: { "data-pivot-target-kind": "agency" },
-    signify: true,
     escape: esc,
   });
 }
@@ -240,13 +239,12 @@ function renderContractRow(row) {
       label: row.title,
       className: "vendor-contract-link",
       attributes: { "data-pivot-target-kind": "procurement" },
-      signify: true,
       escape: esc,
     }),
   ].join("");
   const agency = row.agency_name
     ? (row.agency_href
-      ? constellationLink({ href: row.agency_href, label: row.agency_name, signify: true, escape: esc })
+      ? constellationLink({ href: row.agency_href, label: row.agency_name, escape: esc })
       : esc(row.agency_name))
     : "";
   const facts = [

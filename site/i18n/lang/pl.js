@@ -1203,6 +1203,7 @@
     show_exact_search: "Pokaż dokładne wyszukiwanie",
     past_tag: "Minione",
     meetings_no_upcoming_matches: "Brak nadchodzących wyników",
+    list_show_more: "Pokaż {n} więcej (pozostało {remaining})",
     meetings_past_matches_heading: "Minione wyniki",
     no_hearings_after_widening: "Rozszerz wyszukiwanie. To wyszukiwanie nie ma pasujących nadchodzących ani niedawno zakończonych spotkań.",
     footer_notices: "ponad 1 mln ogłoszeń",
