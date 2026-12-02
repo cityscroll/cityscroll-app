@@ -17,7 +17,8 @@ import { extname, join, normalize, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 import edgeWorker, { edgeRequestKind } from "../site/pages_edge.mjs";
-import { handleContractsBrowse } from "../worker/src/contracts.mjs";
+import { handleContractsAnalysis, handleContractsBrowse } from "../worker/src/contracts.mjs";
+import { handlePeopleOrganizations } from "../worker/src/people_organizations.mjs";
 
 const CONTENT_TYPES = Object.freeze({
   ".css": "text/css; charset=utf-8",
@@ -95,10 +96,19 @@ export function createBuiltSiteServer({ siteDir }) {
         await send(response, await handleContractsBrowse(new Request(url, { method: request.method }), {}), request.method);
         return;
       }
+      if (url.pathname === "/contracts/analysis") {
+        await send(response, await handleContractsAnalysis(new Request(url, { method: request.method }), {}), request.method);
+        return;
+      }
+      if (url.pathname === "/people-organizations") {
+        await send(response, await handlePeopleOrganizations(new Request(url, { method: request.method }), {}), request.method);
+        return;
+      }
       if (edgeRequestKind(url.href) !== "asset") {
         const upstream = await edgeWorker.fetch(new Request(url, { method: request.method }), {
           ASSETS,
           CONTRACTS_READ_MODEL: `${base}/contracts`,
+          PEOPLE_ORGANIZATIONS_READ_MODEL: `${base}/people-organizations`,
         });
         await send(response, upstream, request.method);
         return;

@@ -3,10 +3,10 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import edgeWorker from "../site/pages_edge.mjs";
+import { renderVendorCapabilityPage } from "../site/vendor_capability_page.mjs";
 import {
   VENDOR_DOCUMENT_INLINE_LIMIT,
   buildVendorDocumentView,
-  renderVendorDocument,
   vendorContractsFilter,
   vendorDate,
   vendorMoney,
@@ -51,7 +51,7 @@ test("the vendor view keeps only rows whose own stem equals the route stem", () 
 });
 
 test("the vendor document leads with the vendor name and lists the contracts inline", () => {
-  const html = renderVendorDocument(buildVendorDocumentView("ABM INDUSTRY GROUPS", browse), {
+  const html = renderVendorCapabilityPage(buildVendorDocumentView("ABM INDUSTRY GROUPS", browse), {
     currentHref: "https://cityscroll.org/vendors/ABM%20INDUSTRY%20GROUPS/",
   });
   assert.match(html, /<h1>ABM INDUSTRY GROUPS LLC<\/h1>/);
@@ -70,7 +70,7 @@ test("the vendor document leads with the vendor name and lists the contracts inl
 });
 
 test("the kicker, totals and provenance state facts without narration", () => {
-  const html = renderVendorDocument(buildVendorDocumentView("ABM INDUSTRY GROUPS", browse));
+  const html = renderVendorCapabilityPage(buildVendorDocumentView("ABM INDUSTRY GROUPS", browse));
   assert.match(html, /<dt>Registered total<\/dt><dd class="vendor-kpi-value">\$330,787\.46/);
   assert.match(html, /<dt>Agencies<\/dt><dd class="vendor-kpi-value">1/);
   assert.match(html, /Contracts are grouped by the vendor name as published\./);
@@ -79,18 +79,18 @@ test("the kicker, totals and provenance state facts without narration", () => {
 
 test("the WinCityWork handoff renders the return link and nothing else changes", () => {
   const view = buildVendorDocumentView("ABM INDUSTRY GROUPS", browse);
-  const plain = renderVendorDocument(view, { currentHref: "https://cityscroll.org/vendors/ABM%20INDUSTRY%20GROUPS/" });
-  const handoff = renderVendorDocument(view, { currentHref: "https://cityscroll.org/vendors/ABM%20INDUSTRY%20GROUPS/?from=wincitywork" });
+  const plain = renderVendorCapabilityPage(view, { currentHref: "https://cityscroll.org/vendors/ABM%20INDUSTRY%20GROUPS/" });
+  const handoff = renderVendorCapabilityPage(view, { currentHref: "https://cityscroll.org/vendors/ABM%20INDUSTRY%20GROUPS/?from=wincitywork" });
   assert.match(handoff, /href="\/wincitywork\/">← Return to WinCityWork<\/a>/);
   assert.doesNotMatch(plain, /Return to WinCityWork/);
-  assert.match(plain, /Browse contracts/);
+  assert.match(plain, /All vendors/);
 });
 
 test("an unreadable or empty Contracts read is a plain state, never a blank page", () => {
-  const unavailable = renderVendorDocument(buildVendorDocumentView("ABM INDUSTRY GROUPS", null));
+  const unavailable = renderVendorCapabilityPage(buildVendorDocumentView("ABM INDUSTRY GROUPS", null));
   assert.match(unavailable, /<h1>ABM INDUSTRY GROUPS<\/h1>/);
   assert.match(unavailable, /could not be read/);
-  const empty = renderVendorDocument(buildVendorDocumentView("NOT A REAL VENDOR", { ...browse, results: [], total_matches: 0 }));
+  const empty = renderVendorCapabilityPage(buildVendorDocumentView("NOT A REAL VENDOR", { ...browse, results: [], total_matches: 0 }));
   assert.match(empty, /No contracts match this vendor name/);
   assert.equal(buildVendorDocumentView("ab", browse), null);
 });
@@ -104,7 +104,7 @@ test("a long vendor list caps the inline rows and links to the full set", () => 
   }));
   many.total_matches = 300;
   many.pagination = { ...many.pagination, truncated: true };
-  const html = renderVendorDocument(buildVendorDocumentView("ABM INDUSTRY GROUPS", many));
+  const html = renderVendorCapabilityPage(buildVendorDocumentView("ABM INDUSTRY GROUPS", many));
   assert.equal((html.match(/<li class="node-record vendor-contract"/g) || []).length, VENDOR_DOCUMENT_INLINE_LIMIT);
   assert.match(html, /Browse all 300 matching contracts/);
   assert.match(html, /Latest 48 of 300 contracts/);

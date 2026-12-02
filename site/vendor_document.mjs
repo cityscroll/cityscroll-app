@@ -1,4 +1,7 @@
-// Canonical vendor document: /vendors/<name>/ rendered as one standalone page.
+// Canonical vendor view: /vendors/<name>/ projected from one Contracts read.
+// The page itself is composed in site/vendor_capability_page.mjs inside the
+// shared capability shell; this module owns the read, the stem identity, the
+// row projection and the fragments the page is built from.
 //
 // The view is a pure projection of one `contracts.browse@1` result
 // (capabilities/contracts.mjs), the capability that owns contract rows by
@@ -10,18 +13,10 @@
 // browse filter is a substring match, so the stem check is what keeps a longer
 // or different name out of the page.
 //
-// The document runs no script and makes no network request in the browser.
+// The page runs no script and makes no network request in the browser.
 
 import { constellationLink } from "./affordance_grammar.mjs";
-import {
-  gateNodePageRender,
-  renderCivicDocumentAssets,
-  renderCivicDocumentMast,
-  renderDocumentContextBack,
-  renderNodeActions,
-  renderNodeFooter,
-  renderNodeSection,
-} from "./civic_document_chrome.mjs";
+import { renderNodeActions, renderNodeSection } from "./civic_document_chrome.mjs";
 import { entityHref, entityRouteRef } from "./entity_pivot.mjs";
 import { normalizeProcurementTitle } from "./procurement_title_normalizer.mjs";
 import { procurementVendorFollowHref } from "./procurement_document.mjs";
@@ -234,7 +229,7 @@ function kpiTile(label, value, detail = "") {
   return `<div class="vendor-kpi"><dt>${esc(label)}</dt><dd class="vendor-kpi-value">${esc(value)}</dd>${detail ? `<dd class="vendor-kpi-detail">${esc(detail)}</dd>` : ""}</div>`;
 }
 
-function subtitle(view) {
+export function vendorSubtitle(view) {
   const count = view.truncated
     ? `Latest ${view.rows.length.toLocaleString("en-US")} of ${view.total_matches.toLocaleString("en-US")} contracts`
     : plural(view.rows.length, "contract");
@@ -243,7 +238,7 @@ function subtitle(view) {
   return count;
 }
 
-function renderHero(view, currentHref) {
+export function renderVendorHero(view) {
   const follow = procurementVendorFollowHref(view.name);
   const actions = follow
     ? renderNodeActions([{
@@ -255,15 +250,11 @@ function renderHero(view, currentHref) {
       attrs: { "data-follow": "vendor", "data-name": view.name },
     }], { ariaLabel: "Vendor actions", extraClass: "civic-object-actions" })
     : "";
-  const lede = view.state === "available" ? `<p class="node-lede">${esc(subtitle(view))}</p>` : "";
+  const lede = view.state === "available" ? `<p class="node-lede">${esc(vendorSubtitle(view))}</p>` : "";
   return `<header class="node-hero civic-object-hero vendor-hero"><p class="node-kicker civic-object-kicker">Vendor</p><h1>${esc(view.name)}</h1>${lede}${actions}</header>`;
 }
 
-function renderBack(currentHref) {
-  return renderDocumentContextBack({ fallbackHref: "/browse/contracts/", fallbackLabel: "Browse contracts", currentHref });
-}
-
-function renderKpis(view) {
+export function renderVendorKpis(view) {
   const tiles = [];
   if (view.registered_total != null) tiles.push(kpiTile("Registered total", vendorMoney(view.registered_total), plural(view.registered_count, "contract")));
   if (view.award_total != null) tiles.push(kpiTile("Awards total", vendorMoney(view.award_total), plural(view.award_count, "award")));
@@ -275,7 +266,7 @@ function renderKpis(view) {
   return `<section class="vendor-summary" aria-label="Vendor totals"><dl class="vendor-kpis">${tiles.join("")}</dl>${pills}</section>`;
 }
 
-function renderContracts(view) {
+export function renderVendorContracts(view) {
   const shown = view.rows.slice(0, VENDOR_DOCUMENT_INLINE_LIMIT);
   const more = view.rows.length > shown.length || view.truncated
     ? (() => {
@@ -296,7 +287,7 @@ function renderContracts(view) {
 
 const SOURCE_LINE = "City Record award notices, PASSPort Public contracts and Checkbook contracts";
 
-function renderProvenance(view) {
+export function renderVendorProvenance(view) {
   const spellings = (view.names || []).length > 1
     ? ` Published spellings: ${view.names.map(esc).join("; ")}.`
     : "";
@@ -304,7 +295,7 @@ function renderProvenance(view) {
   return `<aside class="vendor-provenance" aria-label="Sources"><p>Contracts are grouped by the vendor name as published.${spellings} Sources: ${SOURCE_LINE}.${asOf}</p></aside>`;
 }
 
-function renderStateBody(view) {
+export function renderVendorStateBody(view) {
   if (view.state === "unavailable") {
     return renderNodeSection({
       body: `<p class="vendor-state">Contract records for this vendor could not be read. <a href="${esc(view.canonical_href)}">Reload this page</a> to try again.</p>`,
@@ -315,18 +306,6 @@ function renderStateBody(view) {
     body: `<p class="vendor-state">No contracts match this vendor name. <a href="/browse/contracts/">Browse contracts</a> to search by another name.</p>`,
     extraClass: "vendor-contracts",
   });
-}
-
-export function renderVendorDocument(view, { currentHref = "" } = {}) {
-  if (!view || view.schema !== VENDOR_DOCUMENT_SCHEMA) return "";
-  const canonical = `https://cityscroll.org${view.canonical_href}`;
-  const description = view.state === "available"
-    ? `${subtitle(view)} published under the vendor name ${view.name}.`
-    : `Contracts and awards published under the vendor name ${view.name}.`;
-  const body = view.state === "available"
-    ? `${renderKpis(view)}${renderContracts(view)}${renderProvenance(view)}`
-    : renderStateBody(view);
-  return gateNodePageRender(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(view.name)} · Vendor · CityScroll</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${esc(canonical)}"><meta property="og:title" content="${esc(`${view.name} · CityScroll`)}"><meta property="og:url" content="${esc(canonical)}">${renderCivicDocumentAssets("/")}</head><body class="vendor-route"><a class="skip" href="#main">Skip to content</a>${renderCivicDocumentMast({ current: "browse", surfaceClass: "vendor-document-mast" })}<main id="main" class="node-document vendor-document" tabindex="-1" data-node-document="1" data-civic-object-kind="vendor" data-vendor-stem="${esc(view.stem)}" data-vendor-state="${esc(view.state)}">${renderBack(currentHref)}${renderHero(view, currentHref)}${body}</main>${renderNodeFooter()}</body></html>`);
 }
 
 /**

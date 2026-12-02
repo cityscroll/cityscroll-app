@@ -7185,8 +7185,6 @@ select {
   }
 }
 
-}
-
 /* ── Vendor document ──────────────────────────────────────────────────────
    One flat dossier: name and action, three totals, the contracts themselves,
    then a single provenance line. Contract rows sit directly under the totals
@@ -7233,6 +7231,7 @@ select {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   background: var(--color-surface);
+}
 
 .vendor-kpi dt {
   color: var(--color-text-muted);

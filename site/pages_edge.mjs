@@ -14,11 +14,8 @@ import { renderMeetingOutcomesFirstPaint } from "./meeting_outcomes_static.mjs";
 import { renderMeetingDocument } from "./meeting_document.mjs";
 import { stampAgendaSegmentIds } from "./meeting_agenda_segments.mjs";
 import { renderProcurementDocument } from "./procurement_document.mjs";
-import {
-  buildVendorDocumentView,
-  readVendorContracts,
-  renderVendorDocument,
-} from "./vendor_document.mjs";
+import { buildVendorDocumentView, readVendorContracts } from "./vendor_document.mjs";
+import { handleVendorDirectory, vendorPageResponse } from "./vendor_capability_page.mjs";
 import { vendorStem } from "./vendor_stem.mjs";
 import { isLifecycleStageList } from "./procurement_lifecycle_spine.mjs";
 import { lifecycleSpineAssetTags, renderProcurementLifecycleSpineHtml } from "./procurement_lifecycle_spine_view.mjs";
@@ -293,6 +290,11 @@ export function browseRoute(pathname) {
   return facet ? { kind: "facet", facet } : { kind: "unknown", facet: match[1] };
 }
 
+/** The bare vendor directory, with or without its trailing slash. */
+export function isVendorDirectoryPath(pathname) {
+  return /^\/vendors\/?$/.test(String(pathname || ""));
+}
+
 function entityDocument(pathname) {
   const match = pathname.match(/^\/(agencies|vendors|officials)\/([^/]{1,320})\/?$/);
   return match ? { family: match[1], id: match[2] } : null;
@@ -317,6 +319,7 @@ export function edgeRequestKind(urlValue) {
   if (safeConsultations(url.pathname)) return "consultation";
   if (browseFacet(url.pathname) || browseConcept(url.pathname) || browseObject(url.pathname)) return "browse";
   if (entityDocument(url.pathname)) return "entity";
+  if (isVendorDirectoryPath(url.pathname)) return "vendor-directory";
   if (isDataHealthPath(url.pathname)) return "data-health";
   return "asset";
 }
@@ -1648,17 +1651,7 @@ async function handleVendor(request, env, id) {
     });
   }
   const browse = await readVendorContracts(env, stem);
-  const view = buildVendorDocumentView(stem, browse);
-  const html = renderVendorDocument(view, { currentHref: request.url });
-  const headers = {
-    "Content-Type": "text/html; charset=utf-8",
-    "Cache-Control": view.state === "unavailable"
-      ? "no-store"
-      : "public, max-age=120, s-maxage=300, stale-while-revalidate=3600",
-    "X-Content-Type-Options": "nosniff",
-  };
-  const status = view.state === "unavailable" ? 503 : 200;
-  return request.method === "HEAD" ? new Response(null, { status, headers }) : new Response(html, { status, headers });
+  return vendorPageResponse(request, buildVendorDocumentView(stem, browse));
 }
 
 async function handleEntity(request, env, entity) {
@@ -1881,6 +1874,15 @@ export default {
     if (browse.kind === "unknown") {
       if (browse.facet === "land") return Response.redirect(new URL("/browse/zoning/", request.url), 302);
       return unavailableBrowseResponse(browse.facet);
+    }
+    if (isVendorDirectoryPath(url.pathname)) {
+      // /vendors and /vendors/ are the canonical directory; the old interactive
+      // profile keeps ?tab=.
+      if (url.pathname === "/vendors") {
+        url.pathname = "/vendors/";
+        return Response.redirect(url.toString(), 301);
+      }
+      return handleVendorDirectory(request, env);
     }
     const entity = entityDocument(url.pathname);
     if (entity) return handleEntity(request, env, entity);
