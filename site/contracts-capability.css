@@ -49,8 +49,18 @@
   font-size: 0.9375rem;
 }
 
+.cap-field-action {
+  justify-content: flex-end;
+}
+
+.cap-header .cap-mode-bar {
+  margin: 0;
+  padding: 0;
+  border-bottom: 0;
+}
+
 .cap-more-filters {
-  margin-top: 0.6rem;
+  margin-top: 0.4rem;
 }
 
 .cap-more-filters > summary {
@@ -64,10 +74,6 @@
 
 .cap-more-filters > .cap-filter-grid {
   margin-top: 0.4rem;
-}
-
-.cap-contracts-form .cap-action-bar {
-  margin-top: 0.7rem;
 }
 
 .cap-button {

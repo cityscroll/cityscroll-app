@@ -153,6 +153,9 @@ test("agency and ap_agency are one filter, so a link written either way selects 
 test("a list kind this page does not serve redirects instead of showing another list under its address", () => {
   assert.equal(canonicalContractsPath("https://cityscroll.org/browse/contracts/?mode=allrfp&q=bridge"), "/browse/contracts/?q=bridge");
   assert.equal(canonicalContractsPath("https://cityscroll.org/browse/contracts/?mode=archive"), "/browse/contracts/");
+  assert.equal(canonicalContractsPath("https://cityscroll.org/browse/contracts/?min_amount=1000000&agency=Aging"), "/browse/contracts/?agency=Aging");
+  assert.equal(canonicalContractsPath("https://cityscroll.org/browse/contracts/?ap_agency=Aging"), "/browse/contracts/");
+  assert.equal(canonicalContractsPath("https://cityscroll.org/browse/contracts/?mode=award&ap_min=1"), null);
   assert.equal(canonicalContractsPath("https://cityscroll.org/browse/contracts/?mode=award"), null);
   assert.equal(canonicalContractsPath("https://cityscroll.org/browse/contracts/"), null);
 });
@@ -246,13 +249,17 @@ test("market context is a collapsed disclosure unless the link asks for it open"
 });
 
 test("every select carries its current value and a closed filter set leaves no control showing a stale default", async () => {
-  const open = openPage("agency=Aging&min_amount=1000000");
+  const open = openPage("agency=Aging");
   assert.match(open.html, /<select id="contracts-agency" name="agency"><option value="">All agencies<\/option>[\s\S]*<option selected>Aging<\/option>/);
-  assert.match(open.html, /<option value="1000000" selected>\$1M or more<\/option>/);
-  assert.deepEqual(activeFilterChips(open.state).map((chip) => chip.key), ["agency", "min_amount"]);
+  assert.doesNotMatch(open.html, /contracts-min/, "no open solicitation publishes an amount, so the open list offers no value floor");
+  assert.deepEqual(activeFilterChips(open.state).map((chip) => chip.key), ["agency"]);
   const unknown = openPage("agency=Not+A+Listed+Agency");
   assert.match(unknown.html, /<option selected>Not A Listed Agency<\/option>/);
   assert.match(visible(unknown.html), /No open RFPs match this selection/);
+  const awards = await awardPage("mode=award&ap_min=1000000");
+  assert.match(awards.html, /<option value="1000000" selected>\$1M or more<\/option>/);
+  assert.deepEqual(awards.result.results.map((row) => row.id), ["CT103"]);
+  assert.deepEqual(activeFilterChips(awards.state).map((chip) => chip.key), ["mode", "min_amount"]);
 });
 
 test("the edge serves the capability document, its XML view, and a plain redirect for a retired list kind", async () => {

@@ -158,7 +158,9 @@ export function parseContractsQuery(input) {
     mode,
     q: first(params, "q", "kw"),
     agency: award ? first(params, "ap_agency", "agency") : first(params, "agency"),
-    min_amount: positiveNumber(first(params, award ? "ap_min" : "min_amount", "min_amount", "minamt")),
+    // No open solicitation publishes an amount, so a value floor belongs to the
+    // awards list alone; an open-list address that carries one is redirected.
+    min_amount: award ? positiveNumber(first(params, "ap_min", "min_amount", "minamt")) : null,
     page: Math.max(1, Math.floor(Number(first(params, "page")) || 1)),
     after: first(params, "after"),
     context: params.get("context") === "1",
@@ -219,17 +221,27 @@ export function contractsHref(state, { drop = [], set = {}, route = CONTRACTS_PA
   return `${route}${query ? `?${query}` : ""}`;
 }
 
+const OPEN_LIST_UNSUPPORTED = new Set(["min_amount", "minamt", "after", "retroactive"]);
+
 /**
  * The address a request should be redirected to when it names a list this page
- * does not serve, or null. A removed `mode` value would otherwise show the open
- * list under a URL that claims something else.
+ * does not serve or a filter the open list cannot apply, or null. Showing the
+ * open list under a URL that claims something else would hide the difference.
  */
 export function canonicalContractsPath(url) {
   const parsed = url instanceof URL ? url : new URL(String(url), "https://cityscroll.org");
   const mode = parsed.searchParams.get("mode");
-  if (mode === null || mode === "award") return null;
+  if (mode === "award") return null;
   const params = new URLSearchParams(parsed.searchParams);
+  let changed = mode !== null;
   params.delete("mode");
+  for (const key of [...params.keys()]) {
+    if (OPEN_LIST_UNSUPPORTED.has(key) || key.startsWith("ap_")) {
+      params.delete(key);
+      changed = true;
+    }
+  }
+  if (!changed) return null;
   const query = params.toString();
   return `${parsed.pathname}${query ? `?${query}` : ""}`;
 }
@@ -327,7 +339,6 @@ export function buildOpenContractsResult(snapshot, state, { clock, agencies = []
   const matched = projection.rows.map(openRow).filter(Boolean).filter((row) => {
     if (terms.length && !terms.every((term) => openCorpus(row).includes(term))) return false;
     if (state.agency && (row.agency || "").toLowerCase() !== state.agency.toLowerCase()) return false;
-    if (state.min_amount != null && !(row.amount != null && row.amount >= state.min_amount)) return false;
     if (state.closing) {
       const due = Date.parse(`${(row.due_date || "").slice(0, 19)}Z`);
       if (!Number.isFinite(due) || !Number.isFinite(nowMs) || due - nowMs > weekMs + 5 * 3_600_000) return false;
@@ -596,7 +607,7 @@ function renderFilterForm(state, options) {
   });
   const core = `<div class="cap-field cap-field-wide"><label for="contracts-q">Keyword</label><input id="contracts-q" type="search" name="q" value="${esc(state.q)}" placeholder="shelter, IT, construction, security"></div>${renderSelect({
     id: "contracts-agency", name: award ? "ap_agency" : "agency", label: "Agency", current: state.agency, any: "All agencies", values: agencies,
-  })}${minSelect}`;
+  })}${award ? minSelect : ""}`;
   const extras = award
     ? `<details class="cap-more-filters"${state.fiscal_year || state.award_method || state.industry || state.amount_band || state.vendor ? " open" : ""}><summary>More filters</summary><div class="cap-filter-grid">${
       renderSelect({ id: "contracts-fy", name: "ap_fy", label: "Registration year", current: state.fiscal_year ?? "", any: "All years", values: options.fiscal_years || [], labelOf: (value) => `FY${value}` })
@@ -612,7 +623,7 @@ function renderFilterForm(state, options) {
     award && state.city_record_match ? `<input type="hidden" name="ap_city_record_match" value="${esc(state.city_record_match)}">` : "",
     !award && state.closing ? `<input type="hidden" name="closing" value="week">` : "",
   ].join("");
-  return `<form class="cap-filter-bar cap-contracts-form" method="get" action="${CONTRACTS_PAGE_ROUTE}" role="search" aria-label="Filter contracts" data-contracts-filters>${hidden}<div class="cap-filter-grid">${core}</div>${extras}<div class="cap-action-bar"><button type="submit" class="cap-button">Apply filters</button></div></form>`;
+  return `<form class="cap-filter-bar cap-contracts-form" method="get" action="${CONTRACTS_PAGE_ROUTE}" role="search" aria-label="Filter contracts" data-contracts-filters>${hidden}<div class="cap-filter-grid">${core}<div class="cap-field cap-field-action"><button type="submit" class="cap-button">Apply filters</button></div></div>${extras}</form>`;
 }
 
 function renderModeBar(state) {
@@ -726,7 +737,7 @@ export function renderContractsCapabilityPage(browseResult, opts = {}) {
   const deck = state.mode === "award"
     ? "Registered contracts, including small purchases and PASSPort-only registrations."
     : "Solicitations still accepting responses. Registered contracts are in Recent awards.";
-  const body = `<link rel="stylesheet" href="${esc(`${opts.assetPrefix || "/"}contracts-capability.css`)}"><header class="cap-header"><div><h1>Contracts</h1><p class="cap-subtitle">${esc(deck)}</p></div></header>${renderModeBar(state)}<div data-contracts-region data-browse-facet="contracts">${renderFilterForm(state, options)}${renderChips(state, chips)}${renderStaleNote(browseResult)}${resultCount(state, browseResult)}${list}${rows.length ? renderMarketContext(state, browseResult) : ""}${renderPagination(state, browseResult)}${renderProvenance(state, browseResult)}</div>`;
+  const body = `<link rel="stylesheet" href="${esc(`${opts.assetPrefix || "/"}contracts-capability.css`)}"><header class="cap-header"><div><h1>Contracts</h1><p class="cap-subtitle">${esc(deck)}</p></div>${renderModeBar(state)}</header><div data-contracts-region data-browse-facet="contracts">${renderFilterForm(state, options)}${renderChips(state, chips)}${renderStaleNote(browseResult)}${resultCount(state, browseResult)}${list}${rows.length ? renderMarketContext(state, browseResult) : ""}${renderPagination(state, browseResult)}${renderProvenance(state, browseResult)}</div>`;
   return renderCapabilityPageShell({
     route: CONTRACTS_PAGE_ROUTE,
     title: state.mode === "award" ? "Recent awards · Contracts" : "Open RFPs · Contracts",
