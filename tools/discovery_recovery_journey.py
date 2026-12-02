@@ -286,6 +286,13 @@ class GitOracle:
         except (OSError, ValueError):
             return None
 
+    def file_sha256_at(self, revision: str, path: str) -> str | None:
+        """The sha256 of ``path`` as committed at ``revision``, or None when it is not there."""
+        if not re.fullmatch(r"[0-9a-f]{40}", str(revision or "")):
+            return None
+        result = subprocess.run(["git", "-C", str(self.cwd), "show", f"{revision}:{path}"], capture_output=True, check=False)
+        return sha256_bytes(result.stdout) if result.returncode == 0 else None
+
     def merge_base(self, ref: str = DEFAULT_BRANCH_REF) -> str | None:
         result = self._git("merge-base", "HEAD", ref)
         sha = result.stdout.strip()
@@ -775,6 +782,36 @@ def require_unchanged_inputs(provenance: dict, git: GitOracle, declared: tuple[s
         refuse("stale-inputs", f"measured inputs changed after capture: {changed}; recapture with {recapture}")
 
 
+def require_served_inputs(provenance: dict, git: GitOracle, pin: str) -> None:
+    """The served proof's harness bytes are the bytes it recorded.
+
+    A working tree that still holds those bytes is enough. A tree whose harness
+    has moved on is accepted only when the manifest names the default-branch
+    commit that holds the recorded bytes, that commit contains the landed
+    delivery, and the blob committed there hashes to the recorded value. The
+    check is therefore tied to exact committed bytes, never to what the working
+    tree happens to hold.
+    """
+    inputs = provenance.get("measured_inputs") or []
+    if sorted(str(item.get("path")) for item in inputs) != sorted(SERVED_MEASURED_INPUTS):
+        refuse("stale-inputs", "measured inputs do not match the declared input set")
+    changed = [item["path"] for item in inputs if git.file_sha256(item["path"]) != item.get("sha256")]
+    if not changed:
+        return
+    revision = str(provenance.get("harness_revision") or "")
+    if not re.fullmatch(r"[0-9a-f]{40}", revision):
+        refuse("stale-inputs", f"measured inputs changed after capture: {changed}; recapture with {SERVED_RECAPTURE_COMMAND}")
+    main = git.resolve(DEFAULT_BRANCH_REF)
+    if not git.is_ancestor(pin, revision) or not main or not git.is_ancestor(revision, main):
+        refuse("wrong-pin", f"harness revision {revision} is not a default-branch commit containing the landed delivery {pin}")
+    differing = [item["path"] for item in inputs if git.file_sha256_at(revision, item["path"]) != item.get("sha256")]
+    if differing:
+        refuse(
+            "stale-inputs",
+            f"the harness bytes at {revision} differ from the recorded bytes for {differing}; recapture with {SERVED_RECAPTURE_COMMAND}",
+        )
+
+
 def validate_local_provenance(manifest: dict, git: GitOracle) -> None:
     provenance = manifest.get("provenance") or {}
     require_capture_revision(provenance, git)
@@ -833,7 +870,7 @@ def validate_served_provenance(manifest: dict, git: GitOracle, delivery: dict) -
             refuse("wrong-pin", f"served {surface} {identity[surface]} is not an ancestor of the checked tree")
     provenance = manifest.get("provenance") or {}
     require_capture_revision(provenance, git)
-    require_unchanged_inputs(provenance, git, SERVED_MEASURED_INPUTS, SERVED_RECAPTURE_COMMAND)
+    require_served_inputs(provenance, git, pin)
     for key in ("pages_artifact_hash", "pages_data_receipt_sha256"):
         if not re.fullmatch(r"[0-9a-f]{64}", str(identity.get(key) or "")):
             refuse("missing-data", f"served identity lacks {key}")
