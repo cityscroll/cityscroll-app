@@ -594,11 +594,11 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "8fc4994e7426c4d424ffc6eb365431302159397f",
+      "revision": "f3417ddcd2ffa09e820bdaa9ef039aa9a20d4e32",
       "data_vintage": "relations, roles, and temporal states generated 2026-09-26T00:00:00.000Z",
       "assertion": "Chromium measured set scope, inspect, dismiss, open, Back, and continue behavior with the exact query retained.",
       "sha256": "b4b6104fc98ac1046b6d3ad179266f8a546458bdd20467acce766441a1213248",
-      "local_capture_sha256": "69e6abc6ab126eb05683f91fe30817a112587d0f6e66c3e6ec76ca1fc4605349"
+      "local_capture_sha256": "29752005ea2fe8bec7cbb2db57580334b803503cf5417ab0c5bea32b11dd2f2d"
     },
     {
       "case": "franklin-avenue-desktop-keyboard",
@@ -608,11 +608,11 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "8fc4994e7426c4d424ffc6eb365431302159397f",
+      "revision": "f3417ddcd2ffa09e820bdaa9ef039aa9a20d4e32",
       "data_vintage": "relations, roles, and temporal states generated 2026-09-26T00:00:00.000Z",
       "assertion": "Chromium measured set scope, inspect, dismiss, open, Back, and continue behavior with the exact query retained.",
       "sha256": "f95a845f29828f840c880ff9dd1276672bcabc3c30363df6398949dcfbaf8c8e",
-      "local_capture_sha256": "adca806a6cd622c8d9052bd37d09743010702364393152fb9fcfbbcc84421363"
+      "local_capture_sha256": "8b47ba9c16ffc25076bcb26ee855b3a7f41253d13a3db6fff529f64936474030"
     },
     {
       "case": "kingsbridge-armory-desktop-keyboard",
@@ -622,11 +622,11 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "8fc4994e7426c4d424ffc6eb365431302159397f",
+      "revision": "f3417ddcd2ffa09e820bdaa9ef039aa9a20d4e32",
       "data_vintage": "relations, roles, and temporal states generated 2026-09-26T00:00:00.000Z",
       "assertion": "Chromium measured set scope, inspect, dismiss, open, Back, and continue behavior with the exact query retained.",
       "sha256": "6e92e7e4439ff27fc562d130ec29f8f23e7ba50afd949b49aefb51b023d21eee",
-      "local_capture_sha256": "815d310789a8e10039c85970cb36679ebee21ac26bfed440406061b1095a9602"
+      "local_capture_sha256": "a9236643505efb416fe1321b0d31bf0ee22f7118042858638ba8f632d9447627"
     },
     {
       "case": "sixth-avenue-desktop-keyboard",
@@ -636,11 +636,11 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "8fc4994e7426c4d424ffc6eb365431302159397f",
+      "revision": "f3417ddcd2ffa09e820bdaa9ef039aa9a20d4e32",
       "data_vintage": "relations, roles, and temporal states generated 2026-09-26T00:00:00.000Z",
       "assertion": "Chromium measured set scope, inspect, dismiss, open, Back, and continue behavior with the exact query retained.",
       "sha256": "a5135465d20eeb8cd045f5c77b6aec15f893d31459fedb8da688cf5ac4ff374b",
-      "local_capture_sha256": "c37eac5b5e507fa9d164fc0b2187723bd4c6fe3d851c14d0549380de7d8eebef"
+      "local_capture_sha256": "2138c33cf4e898dd8e660f8dfa1e49639e8d3710d735492d7c204b3cca4e2480"
     },
     {
       "case": "thirty-first-avenue-desktop-keyboard",
@@ -650,11 +650,11 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "8fc4994e7426c4d424ffc6eb365431302159397f",
+      "revision": "f3417ddcd2ffa09e820bdaa9ef039aa9a20d4e32",
       "data_vintage": "relations, roles, and temporal states generated 2026-09-26T00:00:00.000Z",
       "assertion": "Chromium measured set scope, inspect, dismiss, open, Back, and continue behavior with the exact query retained.",
       "sha256": "a4408d522f345dd5629bebb7f7ed7678b505f37b0e1371768245056de76a8c6f",
-      "local_capture_sha256": "5f0ab0760cd5135565dae969d71c1283c9dadf3827e7c25b12d386f5ee4df5e5"
+      "local_capture_sha256": "79a9bb0636bf704f2773f5aa14cabd5a5aa724fff3db44151b1caae50470f1cf"
     },
     {
       "case": "lighthouse-point-desktop-keyboard",
@@ -664,11 +664,11 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "8fc4994e7426c4d424ffc6eb365431302159397f",
+      "revision": "f3417ddcd2ffa09e820bdaa9ef039aa9a20d4e32",
       "data_vintage": "relations, roles, and temporal states generated 2026-09-26T00:00:00.000Z",
       "assertion": "Chromium measured set scope, inspect, dismiss, open, Back, and continue behavior with the exact query retained.",
       "sha256": "ed4e1f0b13ab69428a75e8cacc7398654c254bd3dd8068509ecf55b36097bf6b",
-      "local_capture_sha256": "7cbfea3739dc65bc5a5d96efc704ea8fe33ea29b90cf20b992aee69dfa5e2517"
+      "local_capture_sha256": "64e4063ddd2a916e1da23c760abecefc27643c2d7ba3382648eb3c144d0dbb31"
     },
     {
       "case": "coyle-narrow-touch",
@@ -678,11 +678,11 @@
         "width": 390,
         "height": 844
       },
-      "revision": "8fc4994e7426c4d424ffc6eb365431302159397f",
+      "revision": "f3417ddcd2ffa09e820bdaa9ef039aa9a20d4e32",
       "data_vintage": "relations, roles, and temporal states generated 2026-09-26T00:00:00.000Z",
       "assertion": "Chromium measured set scope, inspect, dismiss, open, Back, and continue behavior with the exact query retained.",
       "sha256": "b4b6104fc98ac1046b6d3ad179266f8a546458bdd20467acce766441a1213248",
-      "local_capture_sha256": "a67f35ca08a4436c6184a5cb3ec0d1addac29839dd06b219f57e35241ed24904"
+      "local_capture_sha256": "dc235de1320b3a345de511fe6b0030b503f318150d9678538cfd73a02ae73a3c"
     },
     {
       "case": "franklin-avenue-narrow-touch",
@@ -692,11 +692,11 @@
         "width": 390,
         "height": 844
       },
-      "revision": "8fc4994e7426c4d424ffc6eb365431302159397f",
+      "revision": "f3417ddcd2ffa09e820bdaa9ef039aa9a20d4e32",
       "data_vintage": "relations, roles, and temporal states generated 2026-09-26T00:00:00.000Z",
       "assertion": "Chromium measured set scope, inspect, dismiss, open, Back, and continue behavior with the exact query retained.",
       "sha256": "f95a845f29828f840c880ff9dd1276672bcabc3c30363df6398949dcfbaf8c8e",
-      "local_capture_sha256": "96ac5f41bdd1e48c31b93406f81dbdbf9e8ff9c641004281511f5b00b535d787"
+      "local_capture_sha256": "0902ef4540694a89df5c5ec8acba6358a0558640fb5741521a2ea270887523b5"
     },
     {
       "case": "kingsbridge-armory-narrow-touch",
@@ -706,11 +706,11 @@
         "width": 390,
         "height": 844
       },
-      "revision": "8fc4994e7426c4d424ffc6eb365431302159397f",
+      "revision": "f3417ddcd2ffa09e820bdaa9ef039aa9a20d4e32",
       "data_vintage": "relations, roles, and temporal states generated 2026-09-26T00:00:00.000Z",
       "assertion": "Chromium measured set scope, inspect, dismiss, open, Back, and continue behavior with the exact query retained.",
       "sha256": "6e92e7e4439ff27fc562d130ec29f8f23e7ba50afd949b49aefb51b023d21eee",
-      "local_capture_sha256": "2e7b7f8a782cbbab8eb2b4b1122b06815bfab204273ae5405b9317d79ead9caf"
+      "local_capture_sha256": "b1faa162085e61467c7a7b5130634d59062658c83b909f8b3f32fed35d52c0d3"
     },
     {
       "case": "sixth-avenue-narrow-touch",
@@ -720,11 +720,11 @@
         "width": 390,
         "height": 844
       },
-      "revision": "8fc4994e7426c4d424ffc6eb365431302159397f",
+      "revision": "f3417ddcd2ffa09e820bdaa9ef039aa9a20d4e32",
       "data_vintage": "relations, roles, and temporal states generated 2026-09-26T00:00:00.000Z",
       "assertion": "Chromium measured set scope, inspect, dismiss, open, Back, and continue behavior with the exact query retained.",
       "sha256": "a5135465d20eeb8cd045f5c77b6aec15f893d31459fedb8da688cf5ac4ff374b",
-      "local_capture_sha256": "0791a5ad7d12c5f219cb78d340c818033402c1a17c7181101c28b52d9a026925"
+      "local_capture_sha256": "bca6dd424c9a13b70c0b68a8ccf4eba42d955a3da72c0ecc4d20a63bfc1eb5cf"
     },
     {
       "case": "thirty-first-avenue-narrow-touch",
@@ -734,11 +734,11 @@
         "width": 390,
         "height": 844
       },
-      "revision": "8fc4994e7426c4d424ffc6eb365431302159397f",
+      "revision": "f3417ddcd2ffa09e820bdaa9ef039aa9a20d4e32",
       "data_vintage": "relations, roles, and temporal states generated 2026-09-26T00:00:00.000Z",
       "assertion": "Chromium measured set scope, inspect, dismiss, open, Back, and continue behavior with the exact query retained.",
       "sha256": "a4408d522f345dd5629bebb7f7ed7678b505f37b0e1371768245056de76a8c6f",
-      "local_capture_sha256": "495f5e194ad74c2ffef44b182b787efc1f94a65ddf4f68cff0f1bf3fc16e1342"
+      "local_capture_sha256": "419d7d247f59c014cf33271f5e29a40916e5da89ff333e670df39558bf519214"
     },
     {
       "case": "lighthouse-point-narrow-touch",
@@ -748,11 +748,11 @@
         "width": 390,
         "height": 844
       },
-      "revision": "8fc4994e7426c4d424ffc6eb365431302159397f",
+      "revision": "f3417ddcd2ffa09e820bdaa9ef039aa9a20d4e32",
       "data_vintage": "relations, roles, and temporal states generated 2026-09-26T00:00:00.000Z",
       "assertion": "Chromium measured set scope, inspect, dismiss, open, Back, and continue behavior with the exact query retained.",
       "sha256": "ed4e1f0b13ab69428a75e8cacc7398654c254bd3dd8068509ecf55b36097bf6b",
-      "local_capture_sha256": "6b98a06575f94f2577f6633f904bf90cffc547d561cc39a6003acc1a22021204"
+      "local_capture_sha256": "b4256cf73aa54b41f1d79c6d8fc72da589479d2ee50099422ba0913662714e41"
     },
     {
       "case": "coyle-no-javascript",
@@ -762,7 +762,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "8fc4994e7426c4d424ffc6eb365431302159397f",
+      "revision": "f3417ddcd2ffa09e820bdaa9ef039aa9a20d4e32",
       "data_vintage": "relations, roles, and temporal states generated 2026-09-26T00:00:00.000Z",
       "assertion": "Chromium with scripting disabled retains the exact query and ordinary official-source navigation.",
       "sha256": "b1fdd455497d76048976e02ff3f820ab778dc626624bdda32e4585f26b9d4e55"
@@ -775,7 +775,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "8fc4994e7426c4d424ffc6eb365431302159397f",
+      "revision": "f3417ddcd2ffa09e820bdaa9ef039aa9a20d4e32",
       "data_vintage": "relations, roles, and temporal states generated 2026-09-26T00:00:00.000Z",
       "assertion": "Chromium with scripting disabled retains the exact query and ordinary official-source navigation.",
       "sha256": "b1fdd455497d76048976e02ff3f820ab778dc626624bdda32e4585f26b9d4e55"
@@ -788,7 +788,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "8fc4994e7426c4d424ffc6eb365431302159397f",
+      "revision": "f3417ddcd2ffa09e820bdaa9ef039aa9a20d4e32",
       "data_vintage": "relations, roles, and temporal states generated 2026-09-26T00:00:00.000Z",
       "assertion": "Chromium with scripting disabled retains the exact query and ordinary official-source navigation.",
       "sha256": "b1fdd455497d76048976e02ff3f820ab778dc626624bdda32e4585f26b9d4e55"
@@ -801,7 +801,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "8fc4994e7426c4d424ffc6eb365431302159397f",
+      "revision": "f3417ddcd2ffa09e820bdaa9ef039aa9a20d4e32",
       "data_vintage": "relations, roles, and temporal states generated 2026-09-26T00:00:00.000Z",
       "assertion": "Chromium with scripting disabled retains the exact query and ordinary official-source navigation.",
       "sha256": "b1fdd455497d76048976e02ff3f820ab778dc626624bdda32e4585f26b9d4e55"
@@ -814,7 +814,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "8fc4994e7426c4d424ffc6eb365431302159397f",
+      "revision": "f3417ddcd2ffa09e820bdaa9ef039aa9a20d4e32",
       "data_vintage": "relations, roles, and temporal states generated 2026-09-26T00:00:00.000Z",
       "assertion": "Chromium with scripting disabled retains the exact query and ordinary official-source navigation.",
       "sha256": "b1fdd455497d76048976e02ff3f820ab778dc626624bdda32e4585f26b9d4e55"
@@ -827,7 +827,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "8fc4994e7426c4d424ffc6eb365431302159397f",
+      "revision": "f3417ddcd2ffa09e820bdaa9ef039aa9a20d4e32",
       "data_vintage": "relations, roles, and temporal states generated 2026-09-26T00:00:00.000Z",
       "assertion": "Chromium with scripting disabled retains the exact query and ordinary official-source navigation.",
       "sha256": "b1fdd455497d76048976e02ff3f820ab778dc626624bdda32e4585f26b9d4e55"
@@ -840,11 +840,11 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "8fc4994e7426c4d424ffc6eb365431302159397f",
+      "revision": "f3417ddcd2ffa09e820bdaa9ef039aa9a20d4e32",
       "data_vintage": "relations, roles, and temporal states generated 2026-09-26T00:00:00.000Z",
       "assertion": "Injected materialization failure preserves the exact query and exposes retry plus an official source without claiming a successful empty result.",
       "sha256": "4e2a5d2f38b2cf574599bd62d52568ecef19d74bbc4362d0f8c4e46810d359b2",
-      "local_capture_sha256": "01a7e8b101cdf995ca8b08faf434ba2590ca5ab9c0c46d70f6f49212e16c6be6"
+      "local_capture_sha256": "73270afa98894c1c2b4e4c19128a4f4d8f2b500cbd956d284fb10609c274a00c"
     }
   ],
   "measurement_provenance": {
@@ -1181,7 +1181,7 @@
     ]
   },
   "hermetic_measurement_provenance": {
-    "revision": "8fc4994e7426c4d424ffc6eb365431302159397f",
+    "revision": "f3417ddcd2ffa09e820bdaa9ef039aa9a20d4e32",
     "inputs": [
       {
         "path": "capabilities/federated_search.mjs",
@@ -1405,7 +1405,7 @@
       },
       {
         "path": "site/search/index.html",
-        "sha256": "1f7f22775ec5ce00decef8a580e6665260f0b30b852c215e68a31f72f8a58532"
+        "sha256": "033be955b26b91289de0179037123f814cf3e7d4dcafc1cdd37c61eb53dc818e"
       },
       {
         "path": "site/search_activity_receipt.mjs",
@@ -1485,7 +1485,7 @@
       },
       {
         "path": "site/traversal_path.mjs",
-        "sha256": "f8d8a91de78fef5163897bedf9e8b145be34f6065fce480efb3c3a7aed88d52e"
+        "sha256": "551abc8aa38de7f2d974fb7aa3ee8abb54c9e0c6316d5bdb689c9d7caf979b6a"
       },
       {
         "path": "site/universal_search_coverage_receipt.mjs",
