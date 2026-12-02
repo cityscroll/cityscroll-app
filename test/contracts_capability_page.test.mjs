@@ -349,3 +349,11 @@ test("a stale open-solicitation snapshot is named and never reported as an empty
     assert.doesNotMatch(visible(html), /No open RFPs match/);
   }
 });
+
+test("a page number past the end answers the last page instead of an empty list", () => {
+  const state = parseContractsQuery("page=99");
+  const { result } = buildOpenContractsResult(SNAPSHOT, state, { clock: CLOCK, agencies: AGENCIES });
+  assert.equal(state.page, Math.ceil(result.total_matches / CONTRACTS_PAGE_LIMIT));
+  assert.ok(result.results.length > 0);
+  assert.equal(result.pagination.truncated, false);
+});

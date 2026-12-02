@@ -345,6 +345,9 @@ export function buildOpenContractsResult(snapshot, state, { clock, agencies = []
     }
     return true;
   });
+  // A page number past the end answers the last page, never an empty list that
+  // claims nothing matched.
+  state.page = Math.max(1, Math.min(state.page, Math.ceil(matched.length / CONTRACTS_PAGE_LIMIT)));
   const start = (state.page - 1) * CONTRACTS_PAGE_LIMIT;
   const results = matched.slice(start, start + CONTRACTS_PAGE_LIMIT);
   const truncated = start + results.length < matched.length;
