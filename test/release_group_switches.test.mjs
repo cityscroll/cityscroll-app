@@ -23,12 +23,13 @@ const shipped = JSON.parse(readFileSync(DEFAULT_SWITCHES_PATH, "utf8"));
 const make = (stage, activate) => ({ schema: SWITCHES_SCHEMA, groups: { procurement: { stage, activate } } });
 const resolve = (switches, env = {}) => resolveGroupSwitches({ switches, registry, group: "procurement", env });
 
-test("the shipped switches stage the procurement group and never activate it", () => {
+test("the shipped switches stage and activate the procurement group", () => {
   assert.deepEqual(Object.keys(shipped.groups).sort(), Object.keys(registry.release_groups).sort());
-  assert.deepEqual(shipped.groups.procurement, { stage: true, activate: false });
-  assert.deepEqual(resolve(shipped), { stage: true, activate: false });
-  // An operator's explicit off still wins over the file.
+  assert.deepEqual(shipped.groups.procurement, { stage: true, activate: true });
+  assert.deepEqual(resolve(shipped), { stage: true, activate: true });
+  // An operator's explicit off still wins over the file, and activation alone is the next level down.
   assert.deepEqual(resolve(shipped, { CITYSCROLL_R2_STAGE_GROUPS: "0" }), { stage: false, activate: false });
+  assert.deepEqual(resolve(shipped, { CITYSCROLL_R2_ACTIVATE_GROUPS: "0" }), { stage: true, activate: false });
 });
 
 test("the file decides, the environment overrides only with an explicit 0 or 1, and activation needs staging", () => {
@@ -56,7 +57,7 @@ test("the CLI prints one line for the refresh script and exits non-zero on a bad
   });
   const shippedState = run({});
   assert.equal(shippedState.status, 0);
-  assert.equal(shippedState.stdout, "stage=1 activate=0\n");
+  assert.equal(shippedState.stdout, "stage=1 activate=1\n");
   assert.equal(run({ CITYSCROLL_R2_STAGE_GROUPS: "0" }).stdout, "stage=0 activate=0\n");
   assert.equal(run({ CITYSCROLL_R2_STAGE_GROUPS: "1", CITYSCROLL_R2_ACTIVATE_GROUPS: "1" }).stdout, "stage=1 activate=1\n");
   const bad = run({ CITYSCROLL_R2_STAGE_GROUPS: "maybe" });
