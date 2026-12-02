@@ -5,8 +5,8 @@
   "dataset_id": "qyyg-4tf5",
   "table_name": "ocp_recent_contract_awards",
   "mode": "bulk_warehouse",
-  "materialized_at": "2026-11-30T19:18:04.878Z",
-  "row_count": 54123,
+  "materialized_at": "2026-12-02T12:35:11.350Z",
+  "row_count": 54133,
   "replaces_live_fetch": {
     "worker": "worker/src/checkbook_lifecycle.mjs#fetchOcpAwardRows",
     "soda_dataset": "qyyg-4tf5",
@@ -406691,7 +406691,7 @@
       "short_title": "Media Buying Services",
       "pin": "81622O0007001",
       "contract_amount": "243545240",
-      "vendor_name": "OpAD Media Solutions LLC"
+      "vendor_name": "Opad Media Solutions LLC"
     },
     {
       "request_id": "20220812110",
@@ -447561,7 +447561,7 @@
       "short_title": "Media Buying Services for Correction Officer Recruitment",
       "pin": "07224W0010001",
       "contract_amount": "750000",
-      "vendor_name": "OpAD Media Solutions LLC"
+      "vendor_name": "Opad Media Solutions LLC"
     },
     {
       "request_id": "20231201102",
@@ -448971,7 +448971,7 @@
       "short_title": "Correction: Media Buying Services for NYC Correction Officer Recruitment",
       "pin": "07224W0010001",
       "contract_amount": "750000",
-      "vendor_name": "OpAD Media Solutions LLC"
+      "vendor_name": "Opad Media Solutions LLC"
     },
     {
       "request_id": "20240105110",
@@ -514361,7 +514361,7 @@
       "short_title": "MEDIA BUYING SERVICES",
       "pin": "81625O0006001",
       "contract_amount": "9500000",
-      "vendor_name": "OpAD Media Solutions LLC"
+      "vendor_name": "Opad Media Solutions LLC"
     },
     {
       "request_id": "20260310009",
@@ -541242,14 +541242,114 @@
       "pin": "06927W0015001",
       "contract_amount": "50000",
       "vendor_name": "Kemlot Global Associates Inc"
+    },
+    {
+      "request_id": "20261124020",
+      "start_date": "2026-12-01",
+      "agency_name": "Citywide Administrative Services",
+      "type_of_notice_description": "Award",
+      "short_title": "Snow Removal Vehicles",
+      "pin": "85627O0001001",
+      "contract_amount": "408457",
+      "vendor_name": "Clark Equipment Company"
+    },
+    {
+      "request_id": "20261124021",
+      "start_date": "2026-12-01",
+      "agency_name": "Citywide Administrative Services",
+      "type_of_notice_description": "Award",
+      "short_title": "Professional Development Off-the-Shelf Training",
+      "pin": "85627U0011001",
+      "contract_amount": "99999",
+      "vendor_name": "C Global Consulting LLC"
+    },
+    {
+      "request_id": "20261124022",
+      "start_date": "2026-12-01",
+      "agency_name": "Environmental Protection",
+      "type_of_notice_description": "Award",
+      "short_title": "Construction Management Services",
+      "pin": "82626P0016001",
+      "contract_amount": "13093970",
+      "vendor_name": "Jacobs Civil Consultants"
+    },
+    {
+      "request_id": "20261124023",
+      "start_date": "2026-12-01",
+      "agency_name": "Youth and Community Development",
+      "type_of_notice_description": "Award",
+      "short_title": "CMS Violence Prevention",
+      "pin": "26024N0499029R001",
+      "contract_amount": "8123103",
+      "vendor_name": "Street Corner Resources Inc"
+    },
+    {
+      "request_id": "20261124024",
+      "start_date": "2026-12-01",
+      "agency_name": "Dept. of Social Svcs/Human Resources Administration",
+      "type_of_notice_description": "Award",
+      "short_title": "IT Consulting Services for CurRent NYC Project",
+      "pin": "06926G0027001",
+      "contract_amount": "186000",
+      "vendor_name": "Innovee Consulting LLC"
+    },
+    {
+      "request_id": "20261124025",
+      "start_date": "2026-12-01",
+      "agency_name": "Dept. of Social Svcs/Human Resources Administration",
+      "type_of_notice_description": "Award",
+      "short_title": "IT Consulting Services for the SNAP Project",
+      "pin": "06926G0052001",
+      "contract_amount": "374646",
+      "vendor_name": "SVAM International Inc"
+    },
+    {
+      "request_id": "20261124026",
+      "start_date": "2026-12-01",
+      "agency_name": "Police Department",
+      "type_of_notice_description": "Award",
+      "short_title": "License Plate Recognition(LPR) and LEARN Licenses",
+      "pin": "05623S0002001R001",
+      "contract_amount": "564828",
+      "vendor_name": "Vigilant Solutions"
+    },
+    {
+      "request_id": "20261124027",
+      "start_date": "2026-12-01",
+      "agency_name": "Police Department",
+      "type_of_notice_description": "Award",
+      "short_title": "BERLA Certification Training",
+      "pin": "05626U0005001",
+      "contract_amount": "70000",
+      "vendor_name": "Berla Corporation"
+    },
+    {
+      "request_id": "20261124028",
+      "start_date": "2026-12-01",
+      "agency_name": "Citywide Administrative Services",
+      "type_of_notice_description": "Award",
+      "short_title": "EV Mechanical Training",
+      "pin": "85627U0022001",
+      "contract_amount": "19645",
+      "vendor_name": "Automotive Video Innovations"
+    },
+    {
+      "request_id": "20261124029",
+      "start_date": "2026-12-01",
+      "agency_name": "Environmental Protection",
+      "type_of_notice_description": "Award",
+      "short_title": "82627Y0898-BWS AEBI Tractor 7010306X",
+      "pin": "82627W0025001",
+      "contract_amount": "462893",
+      "vendor_name": "ePaul Dynamics Inc"
     }
   ],
   "source_snapshot": {
-    "snapshot_date": "2026-11-30",
-    "source_snapshot_hash": "2da7847a869b9420eb9411e6301ef5189ed69fca43cf89f99dbea59e5a76b2be",
-    "source_row_count": 54129,
-    "source_receipt": "ocp-recent-contract-awards_2026-11-30.json",
-    "exported_row_count": 54129,
+    "snapshot_date": "2026-12-02",
+    "source_snapshot_hash": "dd631a83e10935e0543937c9c638af9fefe36bb0a427089205379cd3d2ead8bd",
+    "source_row_count": 54139,
+    "source_receipt": "ocp-recent-contract-awards_2026-12-02.json",
+    "exported_row_count": 54139,
     "limited": false
   }
 }

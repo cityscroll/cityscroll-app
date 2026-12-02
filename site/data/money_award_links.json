@@ -3,8 +3,8 @@
   "schema_version": 1,
   "delivery_tier": "inline-at-build",
   "rule_version": "pin-stem-agency-v1",
-  "generated_at": "2026-12-01T18:05:52.237Z",
-  "as_of": "2026-12-01",
+  "generated_at": "2026-12-02T12:53:30.888Z",
+  "as_of": "2026-12-02",
   "source": {
     "name": "City Record Online",
     "dataset": "dg92-zbpx",
@@ -37,8 +37,8 @@
     "usable": true,
     "unusable_reason": null,
     "snapshot_age_days": 0,
-    "fetched_at": "2026-12-01T17:52:05.462Z",
-    "checked_at": "2026-12-01T17:52:05.462Z",
+    "fetched_at": "2026-12-02T12:33:57.090Z",
+    "checked_at": "2026-12-02T12:33:57.090Z",
     "fallback_reason": null,
     "fallback_text": null,
     "max_fallback_age_days": 30,
@@ -81517,7 +81517,7 @@
           "contract_number": "2508860",
           "rfq_number": "503232",
           "vendor_name": "JEMCO ELECTRICAL CONTRACTORS, INC.",
-          "award_amount": 7012999.94
+          "award_amount": 7052563.46
         }
       ],
       "linked_award": {
@@ -81529,7 +81529,7 @@
         "contract_number": "2508860",
         "rfq_number": "503232",
         "vendor_name": "JEMCO ELECTRICAL CONTRACTORS, INC.",
-        "award_amount": 7012999.94
+        "award_amount": 7052563.46
       },
       "other_awards": [],
       "other_awards_label": null,

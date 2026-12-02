@@ -1,4 +1,6 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":4,"first_ordinal":6799,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"a8794d9cf51bc536","shard":4,"first_ordinal":6799,"entries":[
+{"s":"ALLIED MEDICAL RESEARCH","n":[["ALLIED MEDICAL RESEARCH",1]],"x":{"irs":{"r":1,"i":["844106332"],"z":["11729"]}}},
+{"s":"ALLIED METAL SPINNING","n":[["ALLIED METAL SPINNING CORP",1]],"x":{"dbe":{"r":1,"i":["ALLIED METAL SPINNING CORP"]}}},
 {"s":"ALLIED PAINTING","n":[["Allied Painting, Inc.",1]],"x":{"dol":{"r":1,"i":["25-659OO-CR"],"z":["08094"]}}},
 {"s":"ALLIED PERSONNEL SERVICES","n":[["Allied Personnel Services, Inc",3],["ALLIED PERSONNEL SERVICES INC",1],["ALLIED PERSONNEL SERVICES, INC",1],["Allied Personnel Services, Inc.",1]],"x":{"ocp":{"r":3,"a":1197575,"l":"2024-05-16","i":["20240509114","20230708147","20190718035"]},"ppt":{"r":1,"a":175700,"l":"2023-07-07","i":["CT1-068-20238807518"]},"dbe":{"r":1,"i":["ALLIED PERSONNEL SERVICES INC"]},"sbs":{"r":1,"i":["339"],"z":["11426"],"p":["MBE","WBE"]}}},
 {"s":"ALLIED PRODUCTIONS","n":[["ALLIED PRODUCTIONS INC",1]],"x":{"irs":{"r":1,"i":["133123525"],"z":["10009"]}}},
@@ -31,7 +33,7 @@
 {"s":"ALLISON FOUNDATION","n":[["ALLISON FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["134011223"],"z":["10524"]}}},
 {"s":"ALLISON ROSEN FAMILY FOUNDATION","n":[["ALLISON ROSEN FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["926217824"],"z":["10010"]}}},
 {"s":"ALLISON TREE CONSULTING","n":[["Allison Tree Consulting LLC",1]],"x":{"sbs":{"r":1,"i":["103626"],"z":["10312"],"p":["WBE"]}}},
-{"s":"ALLIUM US HOLDING","n":[["ALLIUM US HOLDING LLC",5],["Allium US Holding LLC",2]],"x":{"ocp":{"r":2,"a":161956,"l":"2025-11-20","i":["20251114005","20250131004"]},"cbr":{"r":2,"a":161956.08,"l":"2025-11-13","i":["CT182620268803463","CT182620258805213"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":161956.08,"l":"2025-11-13","i":["CT1-826-20268803463","CT1-826-20258805213"]},"cbv":{"r":1,"l":"2025-11-13","i":["CT182620268803463"],"m":["Non-M/WBE"]}}},
+{"s":"ALLIUM US HOLDING","n":[["ALLIUM US HOLDING LLC",4],["Allium US Holding LLC",2]],"x":{"ocp":{"r":2,"a":161956,"l":"2025-11-20","i":["20251114005","20250131004"]},"cbr":{"r":2,"a":161956.08,"l":"2025-11-13","i":["CT182620268803463","CT182620258805213"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":161956.08,"l":"2025-11-13","i":["CT1-826-20268803463","CT1-826-20258805213"]}}},
 {"s":"ALLMAN ENVIRONMENTAL SERVICES PHOTOGRAPHY","n":[["ALLMAN ENVIRONMENTAL SERVICES PHOTOGRAPHY LLC",1],["Allman Environmental Services Photography",1]],"x":{"sbs":{"r":1,"i":["103704"],"z":["10591"],"p":["WBE"]},"dol":{"r":1,"i":["26-63H61-CR"],"z":["10591"]}}},
 {"s":"ALLMARK DOOR","n":[["ALLMARK DOOR COMPANY LLC",1]],"x":{"dol":{"r":1,"i":["25-6H3EF-CR"],"z":["19380"]}}},
 {"s":"ALLMARK SERVICES","n":[["ALLMARK SERVICES, INC.",1]],"x":{"dol":{"r":1,"i":["25-64Z14-CR"],"z":["12033"]}}},
@@ -296,6 +298,7 @@
 {"s":"ALRAN SALES","n":[["Alran Sales Co.,Inc.",1]],"x":{"ocp":{"r":1,"a":112320,"l":"2004-03-16","i":["20040309010"]}}},
 {"s":"ALRASOOL MOSQUE INCORPRATED","n":[["ALRASOOL MOSQUE INCORPRATED",1]],"x":{"irs":{"r":1,"i":["994873687"],"z":["14450"]}}},
 {"s":"ALREADY MINE","d":[["ALREADY MINE",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["305918"],"z":["11375"],"p":["MBE","WBE"]}}},
+{"s":"ALROSE CONSTRUCTION","n":[["Alrose Construction Inc.",1]],"x":{"dol":{"r":1,"i":["26-9YA7F-CR"],"z":["11219"]}}},
 {"s":"ALS ENVIRONMENTAL","d":[["ALS Environmental",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["26-66DRE-CR"],"z":["77024"]}}},
 {"s":"ALS GROUP","n":[["ALS Group USA, Corp.",1]],"x":{"dol":{"r":1,"i":["26-66DRE-CR"],"z":["77024"]}}},
 {"s":"ALS OF UTICA","n":[["ALS OF UTICA",1]],"x":{"irs":{"r":1,"i":["412096774"],"z":["13403"]}}},
@@ -1044,7 +1047,7 @@
 {"s":"AMERICAN COMPOSERS ALLIANCE","n":[["AMERICAN COMPOSERS ALLIANCE",1]],"x":{"irs":{"r":1,"i":["131550544"],"z":["10001"]}}},
 {"s":"AMERICAN COMPOSERS ORCHESTRA","n":[["AMERICAN COMPOSERS ORCHESTRA INC",2]],"x":{"dbe":{"r":1,"i":["AMERICAN COMPOSERS ORCHESTRA INC"]},"irs":{"r":1,"i":["132838450"],"z":["10001"]}}},
 {"s":"AMERICAN COMPUTER CONSULTAN","n":[["American Computer Consultan",1]],"x":{"ocp":{"r":1,"a":72918,"l":"2018-07-16","i":["20180709019"]}}},
-{"s":"AMERICAN COMPUTER CONSULTANTS","n":[["AMERICAN COMPUTER CONSULTANTS INC",46],["American Computer Consultants Inc.",15],["American Computer Consultants Inc",5],["American Computer Consultants, Inc.",2],["AMERICAN COMPUTER CONSULTANTS  INC",1],["American Computer Consultants",1]],"x":{"ocp":{"r":22,"a":2244387.47,"l":"2026-08-10","c":22,"i":["20260803023","20260415036","20260413012","20260306021","20260107014"]},"cbr":{"r":21,"a":2133170.13,"l":"2026-09-04","c":21,"i":["CT181620271403646","CT105720278801981","CT185820278801516","CT185820268807143","CT182020268806955"],"m":["Black American"]},"ppt":{"r":16,"a":2152449.19,"l":"2026-04-14","c":16,"i":["CT1-820-20268806955","CT1-856-20268806896","CT1-126-20268805588","CT1-826-20268804542","CT1-841-20258808890"]},"cbv":{"r":9,"l":"2026-09-04","c":9,"i":["CT181620271403646","CT105720278801981","CT185820278801516","CT182020268806955","CT185620268806896"],"m":["Black American"]},"dbe":{"r":1,"i":["AMERICAN COMPUTER CONSULTANTS  INC"]},"sbs":{"r":1,"i":["1697"],"z":["11428"],"p":["MBE"]}}},
+{"s":"AMERICAN COMPUTER CONSULTANTS","n":[["AMERICAN COMPUTER CONSULTANTS INC",45],["American Computer Consultants Inc.",15],["American Computer Consultants Inc",5],["American Computer Consultants, Inc.",2],["AMERICAN COMPUTER CONSULTANTS  INC",1],["American Computer Consultants",1]],"x":{"ocp":{"r":22,"a":2244387.47,"l":"2026-08-10","c":22,"i":["20260803023","20260415036","20260413012","20260306021","20260107014"]},"cbr":{"r":21,"a":2133170.13,"l":"2026-09-04","c":21,"i":["CT181620271403646","CT105720278801981","CT185820278801516","CT185820268807143","CT182020268806955"],"m":["Black American"]},"ppt":{"r":16,"a":2152449.19,"l":"2026-04-14","c":16,"i":["CT1-820-20268806955","CT1-856-20268806896","CT1-126-20268805588","CT1-826-20268804542","CT1-841-20258808890"]},"cbv":{"r":8,"l":"2026-09-04","c":8,"i":["CT181620271403646","CT105720278801981","CT182020268806955","CT185620268806896","CT112620268805588"],"m":["Black American"]},"dbe":{"r":1,"i":["AMERICAN COMPUTER CONSULTANTS  INC"]},"sbs":{"r":1,"i":["1697"],"z":["11428"],"p":["MBE"]}}},
 {"s":"AMERICAN COMPUTER CONSUTLANTS","n":[["American Computer Consutlants Inc",1]],"x":{"ocp":{"r":1,"a":58906.92,"l":"2020-01-17","i":["20200110009"]}}},
 {"s":"AMERICAN CONCRETE CASTING","d":[["American Concrete Casting",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-65ENK-CR"],"z":["13421"]}}},
 {"s":"AMERICAN CONCRETE INSTITUTE OF CENTRAL NEW YORK","n":[["AMERICAN CONCRETE INSTITUTE OF CENTRAL NEW YORK",1]],"x":{"irs":{"r":1,"i":["263023120"],"z":["13057"]}}},
@@ -1104,7 +1107,7 @@
 {"s":"AMERICAN DREAM COMMUNITY PARTNERSHIP","n":[["AMERICAN DREAM COMMUNITY PARTNERSHIP INC",1]],"x":{"irs":{"r":1,"i":["861506421"],"z":["12047"]}}},
 {"s":"AMERICAN DREAM FUND NEW YORK","n":[["AMERICAN DREAM FUND NEW YORK CORP",1]],"x":{"irs":{"r":1,"i":["812870183"],"z":["10598"]}}},
 {"s":"AMERICAN DREAM JAPANESE NETWORK","n":[["AMERICAN DREAM JAPANESE NETWORK INC",1]],"x":{"irs":{"r":1,"i":["263136301"],"z":["11377"]}}},
-{"s":"AMERICAN DRYWALL","d":[["American Drywall",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["24-64FPX-CR"],"z":["10974"]}}},
+{"s":"AMERICAN DRYWALL","d":[["American Drywall",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["26-64FPX-CR"],"z":["10974"]}}},
 {"s":"AMERICAN EAGLE ELECTRIC","n":[["American Eagle Electric Co., Inc.",1]],"x":{"dol":{"r":1,"i":["24-64N9X-CR"],"z":["12550"]}}},
 {"s":"AMERICAN EAGLES 2","n":[["AMERICAN EAGLES 2 INC",1],["American Eagles 2 Inc",1]],"x":{"sbs":{"r":1,"i":["371791"],"z":["11580"],"p":["MBE"]},"dol":{"r":1,"i":["25-67EJ8-CR"],"z":["11580"]}}},
 {"s":"AMERICAN EAST WEST ARTS AND CULTURAL EXCHANGE","n":[["AMERICAN EAST WEST ARTS AND CULTURAL EXCHANGE INC",1]],"x":{"irs":{"r":1,"i":["863919615"],"z":["10013"]}}},
@@ -1463,7 +1466,5 @@
 {"s":"AMERICAN FRIENDS OF MOSDOS HARAV KOPPEL REICH BUDAPEST","n":[["AMERICAN FRIENDS OF MOSDOS HARAV KOPPEL REICH BUDAPEST",1]],"x":{"irs":{"r":1,"i":["300137021"],"z":["11219"]}}},
 {"s":"AMERICAN FRIENDS OF MOSDOS KERESTIR","n":[["AMERICAN FRIENDS OF MOSDOS KERESTIR INC",1]],"x":{"irs":{"r":1,"i":["880975723"],"z":["11219"]}}},
 {"s":"AMERICAN FRIENDS OF MOSDOT BEER YITZCHAK","n":[["AMERICAN FRIENDS OF MOSDOT BEER YITZCHAK INC",1]],"x":{"irs":{"r":1,"i":["113117797"],"z":["11223"]}}},
-{"s":"AMERICAN FRIENDS OF MOSDOT MEIR OF ISRAEL","n":[["AMERICAN FRIENDS OF MOSDOT MEIR OF ISRAEL INC",1]],"x":{"irs":{"r":1,"i":["113527819"],"z":["11230"]}}},
-{"s":"AMERICAN FRIENDS OF MOSDOT ZERA YITZCHAK","n":[["AMERICAN FRIENDS OF MOSDOT ZERA YITZCHAK INC",1]],"x":{"irs":{"r":1,"i":["200793026"],"z":["11230"]}}},
-{"s":"AMERICAN FRIENDS OF NATAL","n":[["AMERICAN FRIENDS OF NATAL INC",1]],"x":{"irs":{"r":1,"i":["201914370"],"z":["10036"]}}}
+{"s":"AMERICAN FRIENDS OF MOSDOT MEIR OF ISRAEL","n":[["AMERICAN FRIENDS OF MOSDOT MEIR OF ISRAEL INC",1]],"x":{"irs":{"r":1,"i":["113527819"],"z":["11230"]}}}
 ]}

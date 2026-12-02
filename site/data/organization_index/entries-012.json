@@ -1,4 +1,9 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":12,"first_ordinal":20009,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"a8794d9cf51bc536","shard":12,"first_ordinal":20013,"entries":[
+{"s":"BRAVE HOUSE","n":[["BRAVE HOUSE INC",1]],"x":{"irs":{"r":1,"i":["833670811"],"z":["11201"]}}},
+{"s":"BRAVE INDUSTRIAL PAINT","n":[["Brave Industrial Paint LLC",1]],"d":[["Brave Industrial Paint LLC",1]],"x":{"dol":{"r":2,"v":["dba","name"],"i":["25-64L7C-CR"],"z":["07740"]}}},
+{"s":"BRAVE LITTLE FIGHTERS FOUNDATION","n":[["BRAVE LITTLE FIGHTERS FOUNDATION",1]],"x":{"irs":{"r":1,"i":["831799101"],"z":["14052"]}}},
+{"s":"BRAVE LITTLE WARRIORS","n":[["BRAVE LITTLE WARRIORS INCORPORATED",1]],"x":{"irs":{"r":1,"i":["932985951"],"z":["14227"]}}},
+{"s":"BRAVE MINISTRIES","n":[["BRAVE MINISTRIES",1]],"x":{"irs":{"r":1,"i":["422986148"],"z":["12122"]}}},
 {"s":"BRAVE NEW WORLD REPERTORY THEATRE","n":[["BRAVE NEW WORLD REPERTORY THEATRE",1]],"x":{"irs":{"r":1,"i":["200152101"],"z":["11218"]}}},
 {"s":"BRAVE PROJECT","n":[["BRAVE PROJECT INC",1]],"x":{"irs":{"r":1,"i":["821757955"],"z":["11743"]}}},
 {"s":"BRAVE WILL FOUNDATION","n":[["BRAVE WILL FOUNDATION",1]],"x":{"irs":{"r":1,"i":["264495032"],"z":["12019"]}}},
@@ -157,7 +162,7 @@
 {"s":"BREEN BROS TOWING","n":[["Breen Bros Towing, Inc.",1],["Breen Bros. Towing, Inc.",1]],"x":{"ocp":{"r":1,"a":368180,"l":"2017-12-07","i":["20171129009"]},"sbs":{"r":1,"i":["11098"],"z":["10309"],"p":["WBE"]}}},
 {"s":"BREEN BROTHERS TOWING","n":[["BREEN BROTHERS TOWING",16],["Breen Brothers Towing",9],["BREEN BROTHERS TOWING  INC.",1]],"x":{"ocp":{"r":9,"a":11499430.02,"l":"2026-08-05","c":9,"i":["20260730020","20260730021","20260409021","20251223014","20250317033"]},"cbr":{"r":5,"a":9979177.35,"l":"2026-07-29","i":["CT184120278801882","CT184120278801883","CT182720268805045","CT182720268803106","CT105720258806496"],"m":["Women (Non-Minority)"]},"ppt":{"r":7,"a":9812777.57,"l":"2026-04-09","c":7,"i":["CT1-827-20268805045","CT1-827-20268803106","CT1-057-20258806496","CT1-057-20258800705","CT1-826-20248809384"]},"cbv":{"r":4,"l":"2026-07-29","i":["CT184120278801882","CT184120278801883","CT182720268805045","CT182720268803106"],"m":["Women (Non-Minority)"]},"dbe":{"r":1,"i":["BREEN BROTHERS TOWING  INC."]}}},
 {"s":"BREEZE CONCRETE","n":[["Breeze Concrete Corp.",1]],"x":{"dol":{"r":1,"i":["26-9YJC4-CR"],"z":["11763"]}}},
-{"s":"BREEZE NATIONAL","n":[["Breeze National Inc",4],["Breeze National, Inc.",2],["BREEZE NATIONAL INC",1],["Breeze National Inc.",1]],"d":[["BREEZE NATIONAL INC",1]],"x":{"ocp":{"r":6,"a":8134136,"l":"2023-05-04","c":6,"i":["20230428106","20191004015","20191004016","20161117024","20130509026"]},"ppt":{"r":1,"a":296800,"l":"2023-04-27","i":["CT1-806-20238806639"]},"dol":{"r":2,"v":["dba","name"],"i":["25-64KOF-CR"],"z":["11520"]}}},
+{"s":"BREEZE NATIONAL","n":[["Breeze National Inc",4],["Breeze National, Inc.",2],["BREEZE NATIONAL INC",1],["Breeze National Inc.",1]],"x":{"ocp":{"r":6,"a":8134136,"l":"2023-05-04","c":6,"i":["20230428106","20191004015","20191004016","20161117024","20130509026"]},"ppt":{"r":1,"a":296800,"l":"2023-04-27","i":["CT1-806-20238806639"]},"dol":{"r":1,"i":["26-64KOF-CR"],"z":["11520"]}}},
 {"s":"BREEZECO","n":[["BREEZECO INC.",1]],"x":{"dol":{"r":1,"i":["26-67AZV-CR"],"z":["10901"]}}},
 {"s":"BREEZIN H V A C","n":[["Breezin H.V.A.C Inc.",1]],"x":{"dol":{"r":1,"i":["26-64G1C-CR"],"z":["10309"]}}},
 {"s":"BREEZY POINT DISASTER RELIEF FUND","n":[["BREEZY POINT DISASTER RELIEF FUND INC",1]],"x":{"irs":{"r":1,"i":["461331625"],"z":["10528"]}}},
@@ -180,7 +185,7 @@
 {"s":"BRENDAN YAN","n":[["Brendan Yan",1]],"x":{"dol":{"r":1,"i":["26-69CNA-CR"],"z":["10009"]}}},
 {"s":"BRENDAN YAN ARCHITECT","n":[["Brendan Yan Architect",1]],"d":[["Brendan Yan Architect",1]],"x":{"sbs":{"r":1,"i":["391230"],"z":["10009"],"p":["MBE"]},"dol":{"r":1,"v":["dba"],"i":["26-69CNA-CR"],"z":["10009"]}}},
 {"s":"BRENMAN FAMILY CHARITABLE FOUNDATION TR AGREEMENT","n":[["BRENMAN FAMILY CHARITABLE FOUNDATION TR AGREEMENT",1]],"x":{"irs":{"r":1,"i":["477335956"],"z":["11365"]}}},
-{"s":"BRENMAR","n":[["Brenmar, Inc.",1]],"x":{"dol":{"r":1,"i":["25-64ZFS-CR"],"z":["10549"]}}},
+{"s":"BRENMAR","n":[["Brenmar, Inc.",1]],"x":{"dol":{"r":1,"i":["26-64ZFS-CR"],"z":["10549"]}}},
 {"s":"BRENNA ENGLE FOUNDATION","n":[["BRENNA ENGLE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["203616474"],"z":["12538"]}}},
 {"s":"BRENNAN CENTER STRATEGIC FUND","n":[["BRENNAN CENTER STRATEGIC FUND INC",1]],"x":{"irs":{"r":1,"i":["030593698"],"z":["10271"]}}},
 {"s":"BRENNAN CHARITABLE FOUNDATION","n":[["BRENNAN CHARITABLE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["113374432"],"z":["11001"]}}},
@@ -1031,7 +1036,7 @@
 {"s":"BRONX HOUSEHOLD OF FAITH","n":[["BRONX HOUSEHOLD OF FAITH INC",1]],"x":{"irs":{"r":1,"i":["510201807"],"z":["10453"]}}},
 {"s":"BRONX IGLESIA DE CRISTO","n":[["BRONX IGLESIA DE CRISTO INC",1]],"x":{"irs":{"r":1,"i":["134145703"],"z":["10458"]}}},
 {"s":"BRONX INDEPENDENT CINEMA CENTER","n":[["BRONX INDEPENDENT CINEMA CENTER INC",1]],"x":{"irs":{"r":1,"i":["920975367"],"z":["10451"]}}},
-{"s":"BRONX INDEPENDENT LIVING SERVICES","n":[["BRONX INDEPENDENT LIVING SERVICES INC",6]],"x":{"cbr":{"r":3,"a":9000,"l":"2026-08-26","i":["CT181620271403124","CT181620261407666","CT181620251407141"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-08-26","i":["CT181620271403124","CT181620261407666"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["133238733"],"z":["10457"]}}},
+{"s":"BRONX INDEPENDENT LIVING SERVICES","n":[["BRONX INDEPENDENT LIVING SERVICES INC",5]],"x":{"cbr":{"r":3,"a":9000,"l":"2026-08-26","i":["CT181620271403124","CT181620261407666","CT181620251407141"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-08-26","i":["CT181620271403124"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["133238733"],"z":["10457"]}}},
 {"s":"BRONX INSTITUTE FOR URBAN SYSTEMS","n":[["BRONX INSTITUTE FOR URBAN SYSTEMS INC",1]],"x":{"irs":{"r":1,"i":["823009981"],"z":["10454"]}}},
 {"s":"BRONX INTERNATIONAL PENTECOSTAL CIT Y MISSION","n":[["BRONX INTERNATIONAL PENTECOSTAL CIT Y MISSION",1]],"x":{"irs":{"r":1,"i":["394885949"],"z":["10469"]}}},
 {"s":"BRONX IS BLOOMING","n":[["BRONX IS BLOOMING",1]],"x":{"irs":{"r":1,"i":["463141885"],"z":["10451"]}}},
@@ -1579,6 +1584,5 @@
 {"s":"BROOKLYN SCHOOL OF EXCELLENCE","n":[["BROOKLYN SCHOOL OF EXCELLENCE",1]],"x":{"irs":{"r":1,"i":["931411250"],"z":["11235"]}}},
 {"s":"BROOKLYN SCHOOL OF INQUIRY PTO","n":[["BROOKLYN SCHOOL OF INQUIRY PTO",1]],"x":{"irs":{"r":1,"i":["271299073"],"z":["11204"]}}},
 {"s":"BROOKLYN SCHUETZEN CORPS","n":[["BROOKLYN SCHUETZEN CORPS",1]],"x":{"irs":{"r":1,"i":["116039046"],"z":["11010"]}}},
-{"s":"BROOKLYN SECTION COMMUNITY SENIOR CITIZENS CENTER","n":[["BROOKLYN SECTION COMMUNITY SENIOR CITIZENS CENTER INC",2]],"x":{"dbe":{"r":1,"i":["BROOKLYN SECTION COMMUNITY SENIOR CITIZENS CENTER INC"]},"irs":{"r":1,"i":["237389126"],"z":["11223"]}}},
-{"s":"BROOKLYN SECTION NATIONAL COUNCIL OF JEWISH WOMEN","n":[["BROOKLYN SECTION NATIONAL COUNCIL OF JEWISH WOMEN INC",5],["Brooklyn Section National Council of Jewish Women Inc.",3],["BROOKLYN SECTION NATIONAL COUNCIL OF JEWISH WOMEN",1]],"x":{"ocp":{"r":3,"a":6401907,"l":"2025-01-14","i":["20250108017","20220113108","20191023005"]},"cbr":{"r":2,"a":3547641,"l":"2026-06-05","i":["CT112520278800365","CT112520258803863"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":6088667,"l":"2025-01-07","i":["CT1-125-20258803863","CT1-125-20228804634"]},"cbv":{"r":1,"l":"2026-06-05","i":["CT112520278800365"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["BROOKLYN SECTION NATIONAL COUNCIL OF JEWISH WOMEN"]}}}
+{"s":"BROOKLYN SECTION COMMUNITY SENIOR CITIZENS CENTER","n":[["BROOKLYN SECTION COMMUNITY SENIOR CITIZENS CENTER INC",2]],"x":{"dbe":{"r":1,"i":["BROOKLYN SECTION COMMUNITY SENIOR CITIZENS CENTER INC"]},"irs":{"r":1,"i":["237389126"],"z":["11223"]}}}
 ]}

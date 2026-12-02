@@ -1,8 +1,8 @@
 {
   "schema": "cityscroll.nycha_awarded_contracts_snapshot.v1",
   "schema_version": 1,
-  "as_of": "2026-12-01",
-  "generated_at": "2026-12-01T17:52:05.462Z",
+  "as_of": "2026-12-02",
+  "generated_at": "2026-12-02T12:33:57.090Z",
   "source": {
     "id": "nycha_awarded_contracts",
     "name": "NYCHA Awarded Contracts",
@@ -16,8 +16,8 @@
   },
   "feed": {
     "state": "live",
-    "fetched_at": "2026-12-01T17:52:05.462Z",
-    "checked_at": "2026-12-01T17:52:05.462Z",
+    "fetched_at": "2026-12-02T12:33:57.090Z",
+    "checked_at": "2026-12-02T12:33:57.090Z",
     "fallback_reason": null,
     "fallback_text": null,
     "shape_problems": [],
@@ -25,39 +25,39 @@
       {
         "year": 2023,
         "url": "https://my.nycha.info/PublicSite/Transparency/GetAwardedContracts?ContractYear=2023",
-        "fetched_at": "2026-12-01T17:52:05.462Z",
-        "bytes": 513981,
-        "sha256": "dc8dc259d4fb4ca01970089d565da89ae1ca8e1263ae129b8fb56af0e8b1ffad",
+        "fetched_at": "2026-12-02T12:33:57.090Z",
+        "bytes": 513977,
+        "sha256": "03d82487c65d7b86b48c7a81e04e817c3f741a946cf1f57d3be99f4a1495d344",
         "row_count": 657
       },
       {
         "year": 2024,
         "url": "https://my.nycha.info/PublicSite/Transparency/GetAwardedContracts?ContractYear=2024",
-        "fetched_at": "2026-12-01T17:52:05.462Z",
-        "bytes": 319849,
-        "sha256": "df39f1d331b6c88ddce97027f493c20f4977755bd9f73ab5c0a56aadbcd32808",
+        "fetched_at": "2026-12-02T12:33:57.090Z",
+        "bytes": 319848,
+        "sha256": "fc34e9d2b74e214f1a62463821e56b6a4a9079caabb29a381006a527bd4ce241",
         "row_count": 400
       },
       {
         "year": 2025,
         "url": "https://my.nycha.info/PublicSite/Transparency/GetAwardedContracts?ContractYear=2025",
-        "fetched_at": "2026-12-01T17:52:05.462Z",
-        "bytes": 274560,
-        "sha256": "664b396c0a535abddd57604d901a58072ce0f4b9117451984d2caf14af000f3b",
+        "fetched_at": "2026-12-02T12:33:57.090Z",
+        "bytes": 274559,
+        "sha256": "2bcc86bc24c1199eb5561148d9202d1276371b271fe8d972724992f892feca20",
         "row_count": 353
       },
       {
         "year": 2026,
         "url": "https://my.nycha.info/PublicSite/Transparency/GetAwardedContracts?ContractYear=2026",
-        "fetched_at": "2026-12-01T17:52:05.462Z",
-        "bytes": 232433,
-        "sha256": "1e64909d570064ccf924a210083bee12123ff30ae2b01e2bcef4d2cfa761dd23",
+        "fetched_at": "2026-12-02T12:33:57.090Z",
+        "bytes": 232462,
+        "sha256": "a9c2d28cb6736e139351151cabec9541fe6cf5ae8fb7d5f8ff7d673d44cf8fbd",
         "row_count": 300
       },
       {
         "year": 2027,
         "url": "https://my.nycha.info/PublicSite/Transparency/GetAwardedContracts?ContractYear=2027",
-        "fetched_at": "2026-12-01T17:52:05.462Z",
+        "fetched_at": "2026-12-02T12:33:57.090Z",
         "bytes": 888,
         "sha256": "3b38eba728cd2fd719fb6d26c54a39fad25990275705955f570e5c6ba5fe5025",
         "row_count": 1
@@ -6327,7 +6327,7 @@
       "start_date": "2023-10-31",
       "contract_year": 2023,
       "procurement_method": "GOVERMENT LIST",
-      "contract_status": "Expired"
+      "contract_status": "Active"
     },
     {
       "contract_number": "2312470",
@@ -6338,7 +6338,7 @@
       "start_date": "2023-10-31",
       "contract_year": 2023,
       "procurement_method": "GOVERMENT LIST",
-      "contract_status": "Expired"
+      "contract_status": "Active"
     },
     {
       "contract_number": "2312471",
@@ -6349,7 +6349,7 @@
       "start_date": "2023-10-31",
       "contract_year": 2023,
       "procurement_method": "GOVERMENT LIST",
-      "contract_status": "Expired"
+      "contract_status": "Active"
     },
     {
       "contract_number": "2328275",
@@ -13429,11 +13429,11 @@
       "rfq_number_printed": "503232-2,1",
       "rfq_number": "503232",
       "vendor_name": "JEMCO ELECTRICAL CONTRACTORS, INC.",
-      "total_amount": 7012999.94,
+      "total_amount": 7052563.46,
       "start_date": "2025-06-06",
       "contract_year": 2025,
       "procurement_method": "SEALED BID",
-      "contract_status": "Expired"
+      "contract_status": "Active"
     },
     {
       "contract_number": "2434479",
@@ -13708,7 +13708,7 @@
       "start_date": "2025-07-02",
       "contract_year": 2025,
       "procurement_method": "NON-COMP -  Sole Source",
-      "contract_status": "Active"
+      "contract_status": "Expired"
     },
     {
       "contract_number": "2507055",

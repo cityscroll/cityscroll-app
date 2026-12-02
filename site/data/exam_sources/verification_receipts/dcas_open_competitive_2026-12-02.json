@@ -1,0 +1,298 @@
+{
+  "schema_version": 1,
+  "source_contract_id": "dcas-exam-notices",
+  "authoritative_feed": {
+    "name": "DCAS Open Competitive Exams for Anyone",
+    "url": "https://www.nyc.gov/site/dcas/employment/exam-schedules-open-competitive-exams.page",
+    "role": "Authoritative public schedule table for currently open application windows and linked Notices of Examination (NOE) PDFs."
+  },
+  "cross_check": {
+    "id": "oasys-active-exams",
+    "url": "https://a856-exams.nyc.gov/OASysWeb/api/Exam/GetActiveExams",
+    "rows": 10,
+    "role": "Independent structured listing of open filing windows and application fees; disagreements are recorded, and the published schedule page wins."
+  },
+  "verified_at": "2026-12-02",
+  "http_status": 200,
+  "page_bytes": 26764,
+  "page_sha256": "03d36fdbcabc0de4864969575c3a04a93760e52688d8273e3e539f2b7b59d695",
+  "observed_exams": [
+    {
+      "exam_number": "7000",
+      "title": "Addiction Counselor (NYC H+H)",
+      "present_on_page": true,
+      "live_application_start": "2026-11-05",
+      "live_application_end": "2026-12-22",
+      "schedule_status": "scheduled",
+      "noe_path_present": true,
+      "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277000000.pdf",
+      "oasys_present": true,
+      "oasys_filing_start": "2026-11-05",
+      "oasys_filing_end": "2026-12-22",
+      "oasys_agrees": true,
+      "previous_application_start": "2026-11-05",
+      "previous_application_end": "2026-12-22",
+      "changed_since_previous": false
+    },
+    {
+      "exam_number": "7019",
+      "title": "City Tax Auditor",
+      "present_on_page": true,
+      "live_application_start": "2026-12-02",
+      "live_application_end": "2026-12-22",
+      "schedule_status": "scheduled",
+      "noe_path_present": true,
+      "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277019000.pdf",
+      "oasys_present": false,
+      "oasys_filing_start": null,
+      "oasys_filing_end": null,
+      "oasys_agrees": null,
+      "previous_application_start": null,
+      "previous_application_end": null,
+      "changed_since_previous": null
+    },
+    {
+      "exam_number": "7020",
+      "title": "Civil Engineer",
+      "present_on_page": true,
+      "live_application_start": "2026-12-02",
+      "live_application_end": "2026-12-22",
+      "schedule_status": "scheduled",
+      "noe_path_present": true,
+      "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277020000.pdf",
+      "oasys_present": true,
+      "oasys_filing_start": "2026-12-02",
+      "oasys_filing_end": "2026-12-22",
+      "oasys_agrees": true,
+      "previous_application_start": null,
+      "previous_application_end": null,
+      "changed_since_previous": null
+    },
+    {
+      "exam_number": "7305",
+      "title": "Environmental Police Officer",
+      "present_on_page": true,
+      "live_application_start": "2026-12-02",
+      "live_application_end": "2026-12-22",
+      "schedule_status": "scheduled",
+      "noe_path_present": true,
+      "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277305000.pdf",
+      "oasys_present": true,
+      "oasys_filing_start": "2026-12-02",
+      "oasys_filing_end": "2026-12-22",
+      "oasys_agrees": true,
+      "previous_application_start": null,
+      "previous_application_end": null,
+      "changed_since_previous": null
+    },
+    {
+      "exam_number": "7038",
+      "title": "Housing Development Specialist",
+      "present_on_page": true,
+      "live_application_start": "2026-12-02",
+      "live_application_end": "2026-12-22",
+      "schedule_status": "scheduled",
+      "noe_path_present": true,
+      "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277038000.pdf",
+      "oasys_present": true,
+      "oasys_filing_start": "2026-12-02",
+      "oasys_filing_end": "2026-12-22",
+      "oasys_agrees": true,
+      "previous_application_start": null,
+      "previous_application_end": null,
+      "changed_since_previous": null
+    },
+    {
+      "exam_number": "7039",
+      "title": "Inspector (Boilers)",
+      "present_on_page": true,
+      "live_application_start": "2026-12-02",
+      "live_application_end": "2026-12-22",
+      "schedule_status": "scheduled",
+      "noe_path_present": true,
+      "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277039000.pdf",
+      "oasys_present": false,
+      "oasys_filing_start": null,
+      "oasys_filing_end": null,
+      "oasys_agrees": null,
+      "previous_application_start": null,
+      "previous_application_end": null,
+      "changed_since_previous": null
+    },
+    {
+      "exam_number": "7308",
+      "title": "Police Communications Technician",
+      "present_on_page": true,
+      "live_application_start": "2026-12-02",
+      "live_application_end": "2027-01-12",
+      "schedule_status": "scheduled",
+      "noe_path_present": true,
+      "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277308000.pdf",
+      "oasys_present": true,
+      "oasys_filing_start": "2026-12-02",
+      "oasys_filing_end": "2027-01-12",
+      "oasys_agrees": true,
+      "previous_application_start": null,
+      "previous_application_end": null,
+      "changed_since_previous": null
+    },
+    {
+      "exam_number": "7316",
+      "title": "Police Officer",
+      "present_on_page": true,
+      "live_application_start": "2026-12-01",
+      "live_application_end": "2026-12-14",
+      "schedule_status": "scheduled",
+      "noe_path_present": true,
+      "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277316000.pdf",
+      "oasys_present": true,
+      "oasys_filing_start": "2026-12-01",
+      "oasys_filing_end": "2026-12-14",
+      "oasys_agrees": true,
+      "previous_application_start": "2026-12-01",
+      "previous_application_end": "2026-12-14",
+      "changed_since_previous": false
+    },
+    {
+      "exam_number": "7061",
+      "title": "Quality Assurance Specialist (Building Repairs)",
+      "present_on_page": true,
+      "live_application_start": "2026-12-02",
+      "live_application_end": "2026-12-22",
+      "schedule_status": "scheduled",
+      "noe_path_present": true,
+      "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277061000.pdf",
+      "oasys_present": false,
+      "oasys_filing_start": null,
+      "oasys_filing_end": null,
+      "oasys_agrees": null,
+      "previous_application_start": null,
+      "previous_application_end": null,
+      "changed_since_previous": null
+    },
+    {
+      "exam_number": "7068",
+      "title": "Supervisor of Radio Repair Operations",
+      "present_on_page": true,
+      "live_application_start": "2026-12-02",
+      "live_application_end": "2026-12-22",
+      "schedule_status": "scheduled",
+      "noe_path_present": true,
+      "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277068000.pdf",
+      "oasys_present": true,
+      "oasys_filing_start": "2026-12-02",
+      "oasys_filing_end": "2026-12-22",
+      "oasys_agrees": true,
+      "previous_application_start": null,
+      "previous_application_end": null,
+      "changed_since_previous": null
+    },
+    {
+      "exam_number": "7332",
+      "title": "Traffic Enforcement Agent",
+      "present_on_page": true,
+      "live_application_start": "2026-11-05",
+      "live_application_end": "2026-12-22",
+      "schedule_status": "scheduled",
+      "noe_path_present": true,
+      "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277332000.pdf",
+      "oasys_present": true,
+      "oasys_filing_start": "2026-11-05",
+      "oasys_filing_end": "2026-12-22",
+      "oasys_agrees": true,
+      "previous_application_start": "2026-11-05",
+      "previous_application_end": "2026-12-22",
+      "changed_since_previous": false
+    },
+    {
+      "exam_number": "7069",
+      "title": "Water Use Inspector",
+      "present_on_page": true,
+      "live_application_start": "2026-12-02",
+      "live_application_end": "2026-12-22",
+      "schedule_status": "scheduled",
+      "noe_path_present": true,
+      "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277069000.pdf",
+      "oasys_present": false,
+      "oasys_filing_start": null,
+      "oasys_filing_end": null,
+      "oasys_agrees": null,
+      "previous_application_start": null,
+      "previous_application_end": null,
+      "changed_since_previous": null
+    }
+  ],
+  "carried_detail_fields": [
+    {
+      "exam_number": "7000",
+      "fields": [
+        "salary_min",
+        "salary_note",
+        "test_method"
+      ],
+      "same_cycle": true
+    },
+    {
+      "exam_number": "7316",
+      "fields": [
+        "salary_max",
+        "salary_min",
+        "salary_note"
+      ],
+      "same_cycle": true
+    },
+    {
+      "exam_number": "7332",
+      "fields": [
+        "salary_min",
+        "salary_note",
+        "test_method"
+      ],
+      "same_cycle": true
+    }
+  ],
+  "added_exam_numbers": [
+    "7019",
+    "7020",
+    "7038",
+    "7039",
+    "7061",
+    "7068",
+    "7069",
+    "7305",
+    "7308"
+  ],
+  "dropped_exam_numbers": [],
+  "unstated_annual_salary": [
+    {
+      "exam_number": "7019",
+      "title": "City Tax Auditor",
+      "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277019000.pdf",
+      "fee": null,
+      "reason": "The notice does not state a minimum annual salary for this title."
+    },
+    {
+      "exam_number": "7039",
+      "title": "Inspector (Boilers)",
+      "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277039000.pdf",
+      "fee": null,
+      "reason": "The notice does not state a minimum annual salary for this title."
+    },
+    {
+      "exam_number": "7061",
+      "title": "Quality Assurance Specialist (Building Repairs)",
+      "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277061000.pdf",
+      "fee": null,
+      "reason": "The notice does not state a minimum annual salary for this title."
+    },
+    {
+      "exam_number": "7069",
+      "title": "Water Use Inspector",
+      "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277069000.pdf",
+      "fee": null,
+      "reason": "The notice does not state a minimum annual salary for this title."
+    }
+  ],
+  "notices_read": 10,
+  "oasys_disagreements": []
+}

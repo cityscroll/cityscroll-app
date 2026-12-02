@@ -48,12 +48,12 @@ test('refresh accepts the re-reviewed DOE count and refuses a different one', ()
   if (section.re_review.removed_contract_ids) {
     assert.deepEqual([...section.re_review.added_contract_ids].sort(), reviewedAdditions);
     assert.deepEqual([...section.re_review.removed_contract_ids].sort(), reviewedExpirations);
-    assert.equal(section.re_review.previous_doe_canonical_rows, 4677);
+    assert.equal(section.re_review.previous_doe_canonical_rows, 4678);
     assert.equal(
       section.doe_canonical_rows,
-      4677 + reviewedAdditions.length - reviewedExpirations.length,
+      4678 + reviewedAdditions.length - reviewedExpirations.length,
     );
-    assert.match(section.re_review.reason, /2 newly observed Department of Education Checkbook contracts registered 2026-11-27, and 1 expiration at the 365-day lower cutoff/);
+    assert.match(section.re_review.reason, /15 newly observed Department of Education Checkbook contracts, and 25 expirations at the 365-day lower cutoff/);
     for (const id of reviewedAdditions) assert.equal(servedIds.has(id), true);
     for (const id of reviewedExpirations) assert.equal(servedIds.has(id), false);
   } else if (section.re_review.added_contract_ids) {
@@ -121,7 +121,7 @@ test('DOE census count moves only for the reviewed Checkbook additions', () => {
   assert.equal(additionRecord.previous_doe_canonical_rows, applied.count - applied.added.length);
   assert.equal(additionRecord.evidence_artifact, 'docs/evidence/authority-native-procurement/doe-census-2026-11-29/additions.csv');
   assert.equal(additionRecord.removed_contract_ids, undefined);
-  assert.match(additionRecord.reason, /2 newly observed Department of Education Checkbook contracts registered 2026-11-27, inside the 365-day award window/);
+  assert.match(additionRecord.reason, /15 newly observed Department of Education Checkbook contracts, inside the 365-day award window/);
 });
 
 test('DOE census count moves for the reviewed additions together with the reviewed expiration', () => {
@@ -156,21 +156,21 @@ test('DOE census count moves for the reviewed additions together with the review
 
   const record = doeCensusReviewRecord({
     decision: applied,
-    previous: { reviewed_at: '2026-11-29' },
-    reviewedAt: '2026-11-30',
+    previous: { reviewed_at: '2026-11-30' },
+    reviewedAt: '2026-12-02',
   });
-  assert.equal(record.reviewed_at, '2026-11-30');
+  assert.equal(record.reviewed_at, '2026-12-02');
   assert.equal(record.previous_doe_canonical_rows, applied.count - applied.added.length + applied.removed.length);
   assert.deepEqual(record.added_contract_ids, additions);
   assert.deepEqual(record.removed_contract_ids, expirations);
-  assert.equal(record.evidence_artifact, 'docs/evidence/authority-native-procurement/doe-census-2026-11-30/movement.csv');
-  assert.match(record.reason, /2 newly observed Department of Education Checkbook contracts registered 2026-11-27, and 1 expiration at the 365-day lower cutoff/);
+  assert.equal(record.evidence_artifact, 'docs/evidence/authority-native-procurement/doe-census-2026-12-02/movement.csv');
+  assert.match(record.reason, /15 newly observed Department of Education Checkbook contracts, and 25 expirations at the 365-day lower cutoff/);
 
   const evidence = readFileSync(
-    fileURLToPath(new URL('../docs/evidence/authority-native-procurement/doe-census-2026-11-30/movement.csv', import.meta.url)),
+    fileURLToPath(new URL('../docs/evidence/authority-native-procurement/doe-census-2026-12-02/movement.csv', import.meta.url)),
     'utf8',
   );
   for (const id of [...additions, ...expirations]) assert.match(evidence, new RegExp(id));
-  assert.match(evidence, /2025-11-30/);
+  assert.match(evidence, /2025-12-02/);
   assert.match(evidence, /expired_before_floor/);
 });

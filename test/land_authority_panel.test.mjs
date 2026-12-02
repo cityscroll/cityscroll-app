@@ -238,8 +238,14 @@ test("A3 provenance DOM keeps profile, phase, geography, and published opportuni
   assert.match(html, /data-source-type="affected_review_body_for"/);
   assert.match(html, new RegExp(GEOGRAPHY_LEGAL_BASIS.citation.replace("§", "§")));
   assert.match(html, /data-land-authority-published-next="published"/);
-  assert.match(html, /data-source-id="7cfc36ab-cecd-ef11-b8e9-001dd809b68c"/);
-  assert.match(html, /Review Session - Pre-Hearing Review \/ Post Referral \(2026-11-30\)/);
+  // The published opportunity is the next hearing the live hearings artifact lists for
+  // this project; it rotates with every refresh, so the panel is checked against the
+  // summary it renders rather than against a named upstream record.
+  const published = summary.published_next_opportunity;
+  assert.equal(published.status, "published");
+  assert.ok(published.source_id && published.label && published.date, "the published opportunity names its source, label and date");
+  assert.ok(html.includes(`data-source-id="${published.source_id}"`), "the publisher row carries the summary's source id");
+  assert.ok(html.includes(`${published.label} (${published.date})`), "the publisher row names the summary's label and date");
   const profileItems = html.match(/data-land-authority-provenance="profile"/g) || [];
   const phaseItems = html.match(/data-land-authority-provenance="phase"/g) || [];
   const geoItems = html.match(/data-land-authority-provenance="geography"/g) || [];

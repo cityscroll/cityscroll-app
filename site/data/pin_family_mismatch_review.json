@@ -2,21 +2,21 @@
   "schema_version": 1,
   "version": "pin_family_mismatch_review_v1",
   "title": "PIN-family Checkbook ↔ PASSPort contract-id mismatches",
-  "observed_on": "2026-12-01",
-  "generated_at": "2026-12-01T17:44:00.255Z",
+  "observed_on": "2026-12-02",
+  "generated_at": "2026-12-02T12:14:34.554Z",
   "sources": {
     "crosswalk": "site/data/passport_checkbook_crosswalk.json",
     "spine": "site/data/procurement_spine_sources.json"
   },
   "metrics": {
-    "pin_family_id_mismatches": 154,
-    "auto_related_instrument": 144,
+    "pin_family_id_mismatches": 146,
+    "auto_related_instrument": 136,
     "needs_review": 10,
     "auto_same_contract": 0,
     "by_rule": {
-      "successor_term": 75,
+      "successor_term": 76,
       "later_term_renewal": 13,
-      "fms_document_type_mismatch": 56
+      "fms_document_type_mismatch": 47
     },
     "public_same_contract_rule": "contract_id_exact only; PIN-family id mismatches are not sold as the same contract"
   },
@@ -3166,7 +3166,7 @@
           "agency": "Department of Probation",
           "current_amount": 262500,
           "original_amount": 262500,
-          "spent_amount": 138921.27,
+          "spent_amount": 163616.61,
           "start": "2026-07-01",
           "end": "2027-06-30",
           "registered": "2026-08-20",
@@ -3676,6 +3676,65 @@
           "passport": "EH FIRE SUPPRESSION"
         },
         "amount_ratio": 0.26348281411607594,
+        "term_gap_days": 1
+      }
+    },
+    {
+      "pair_id": "pf:CT182720278802514::CT1-827-20238805071",
+      "identity_class": "related_instrument",
+      "label_source": "rule",
+      "rule": "successor_term",
+      "rationale": "Same vendor and same FMS document type, but Checkbook's term starts 1 day(s) after the PASSPort term ends. That is a newly registered successor instrument, not the same contract id.",
+      "evidence": {
+        "pin": "82722N0004001R001",
+        "epin": "82722N0004001",
+        "join_method": "pin_strip_suffix",
+        "checkbook": {
+          "contract_id": "CT182720278802514",
+          "subject_ref": "contract:CT182720278802514",
+          "source_record_id": "checkbook:contract:CT182720278802514",
+          "vendor": "THE GORDIAN GROUP, INC.",
+          "agency": "Department of Sanitation",
+          "current_amount": 3000000,
+          "original_amount": 3000000,
+          "spent_amount": 0,
+          "start": "2026-12-02",
+          "end": "2030-12-01",
+          "registered": "2026-10-15",
+          "status": "registered",
+          "fms": {
+            "type": "CT1",
+            "agency": "827",
+            "form": "compact"
+          }
+        },
+        "passport": {
+          "contract_id": "CT1-827-20238805071",
+          "subject_ref": "contract:CT1-827-20238805071",
+          "source_record_id": "passport:contract:CT1-827-20238805071",
+          "vendor": "THE GORDIAN GROUP, INC.",
+          "agency": "DEPARTMENT OF SANITATION",
+          "current_amount": 3000000,
+          "award_amount": 3000000,
+          "paid_amount": 382838.57,
+          "start": "2022-12-01",
+          "end": "2026-12-01",
+          "registered": "2024-01-31",
+          "status": "Registered",
+          "title": "Gordian NA",
+          "procurement_method": "Negotiated Acquisition",
+          "fms": {
+            "type": "CT1",
+            "agency": "827",
+            "form": "hyphen"
+          }
+        },
+        "vendor_same": true,
+        "vendor_stems": {
+          "checkbook": "THE GORDIAN GROUP",
+          "passport": "THE GORDIAN GROUP"
+        },
+        "amount_ratio": 1,
         "term_gap_days": 1
       }
     },
@@ -4641,7 +4700,7 @@
           "agency": "Department of Information Technology and Telecommunications",
           "current_amount": 57928898,
           "original_amount": 57928898,
-          "spent_amount": 25953622.33,
+          "spent_amount": 26087495.93,
           "start": "2026-01-01",
           "end": "2029-12-31",
           "registered": "2026-07-15",
@@ -4700,7 +4759,7 @@
           "agency": "Department of Information Technology and Telecommunications",
           "current_amount": 96500000,
           "original_amount": 96500000,
-          "spent_amount": 10145617.27,
+          "spent_amount": 10168657.78,
           "start": "2026-07-01",
           "end": "2030-06-30",
           "registered": "2026-09-18",
@@ -4857,65 +4916,6 @@
         },
         "amount_ratio": 1,
         "term_gap_days": 731
-      }
-    },
-    {
-      "pair_id": "pf:CTA100220267204051::MMA1-827-20268802706",
-      "identity_class": "related_instrument",
-      "label_source": "rule",
-      "rule": "fms_document_type_mismatch",
-      "rationale": "Checkbook CTA1 and PASSPort MMA1 are different FMS document types sharing a PIN (requirement contract / task order vs master agreement, or another instrument pair). They are related, not the same registered contract.",
-      "evidence": {
-        "pin": "82711B8272KXLR002",
-        "epin": "82711B8272KXLR002",
-        "join_method": "pin_epin_exact",
-        "checkbook": {
-          "contract_id": "CTA100220267204051",
-          "subject_ref": "contract:CTA100220267204051",
-          "source_record_id": "checkbook:contract:CTA100220267204051",
-          "vendor": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-          "agency": "Mayoralty",
-          "current_amount": 15000,
-          "original_amount": 15000,
-          "spent_amount": 416.46,
-          "start": "2025-12-01",
-          "end": "2030-11-30",
-          "registered": "2026-04-29",
-          "status": "registered",
-          "fms": {
-            "type": "CTA1",
-            "agency": "002",
-            "form": "compact"
-          }
-        },
-        "passport": {
-          "contract_id": "MMA1-827-20268802706",
-          "subject_ref": "contract:MMA1-827-20268802706",
-          "source_record_id": "passport:contract:MMA1-827-20268802706",
-          "vendor": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-          "agency": "DEPARTMENT OF SANITATION",
-          "current_amount": 18100000,
-          "award_amount": 18100000,
-          "paid_amount": 0,
-          "start": "2025-12-01",
-          "end": "2030-11-30",
-          "registered": "2025-11-06",
-          "status": "Registered",
-          "title": "VEOLIA ES TECHINAL SOLUTIONS Renewal #2",
-          "procurement_method": "Renewal",
-          "fms": {
-            "type": "MMA1",
-            "agency": "827",
-            "form": "hyphen"
-          }
-        },
-        "vendor_same": true,
-        "vendor_stems": {
-          "checkbook": "VEOLIA ES TECHNICAL SOLUTIONS",
-          "passport": "VEOLIA ES TECHNICAL SOLUTIONS"
-        },
-        "amount_ratio": 0.0008287292817679558,
-        "term_gap_days": -1825
       }
     },
     {
@@ -5093,242 +5093,6 @@
         },
         "amount_ratio": 0.18896454999999998,
         "term_gap_days": -160
-      }
-    },
-    {
-      "pair_id": "pf:CTA105620267202506::MMA1-827-20268802706",
-      "identity_class": "related_instrument",
-      "label_source": "rule",
-      "rule": "fms_document_type_mismatch",
-      "rationale": "Checkbook CTA1 and PASSPort MMA1 are different FMS document types sharing a PIN (requirement contract / task order vs master agreement, or another instrument pair). They are related, not the same registered contract.",
-      "evidence": {
-        "pin": "82711B8272KXLR002",
-        "epin": "82711B8272KXLR002",
-        "join_method": "pin_epin_exact",
-        "checkbook": {
-          "contract_id": "CTA105620267202506",
-          "subject_ref": "contract:CTA105620267202506",
-          "source_record_id": "checkbook:contract:CTA105620267202506",
-          "vendor": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-          "agency": "Police Department",
-          "current_amount": 213314,
-          "original_amount": 213314,
-          "spent_amount": 236161.95,
-          "start": "2025-12-01",
-          "end": "2030-11-30",
-          "registered": "2025-12-15",
-          "status": "registered",
-          "fms": {
-            "type": "CTA1",
-            "agency": "056",
-            "form": "compact"
-          }
-        },
-        "passport": {
-          "contract_id": "MMA1-827-20268802706",
-          "subject_ref": "contract:MMA1-827-20268802706",
-          "source_record_id": "passport:contract:MMA1-827-20268802706",
-          "vendor": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-          "agency": "DEPARTMENT OF SANITATION",
-          "current_amount": 18100000,
-          "award_amount": 18100000,
-          "paid_amount": 0,
-          "start": "2025-12-01",
-          "end": "2030-11-30",
-          "registered": "2025-11-06",
-          "status": "Registered",
-          "title": "VEOLIA ES TECHINAL SOLUTIONS Renewal #2",
-          "procurement_method": "Renewal",
-          "fms": {
-            "type": "MMA1",
-            "agency": "827",
-            "form": "hyphen"
-          }
-        },
-        "vendor_same": true,
-        "vendor_stems": {
-          "checkbook": "VEOLIA ES TECHNICAL SOLUTIONS",
-          "passport": "VEOLIA ES TECHNICAL SOLUTIONS"
-        },
-        "amount_ratio": 0.011785303867403315,
-        "term_gap_days": -1825
-      }
-    },
-    {
-      "pair_id": "pf:CTA105620267202508::MMA1-827-20268802706",
-      "identity_class": "related_instrument",
-      "label_source": "rule",
-      "rule": "fms_document_type_mismatch",
-      "rationale": "Checkbook CTA1 and PASSPort MMA1 are different FMS document types sharing a PIN (requirement contract / task order vs master agreement, or another instrument pair). They are related, not the same registered contract.",
-      "evidence": {
-        "pin": "82711B8272KXLR002",
-        "epin": "82711B8272KXLR002",
-        "join_method": "pin_epin_exact",
-        "checkbook": {
-          "contract_id": "CTA105620267202508",
-          "subject_ref": "contract:CTA105620267202508",
-          "source_record_id": "checkbook:contract:CTA105620267202508",
-          "vendor": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-          "agency": "Police Department",
-          "current_amount": 360000,
-          "original_amount": 360000,
-          "spent_amount": 104161.68,
-          "start": "2025-12-01",
-          "end": "2030-11-30",
-          "registered": "2025-12-22",
-          "status": "registered",
-          "fms": {
-            "type": "CTA1",
-            "agency": "056",
-            "form": "compact"
-          }
-        },
-        "passport": {
-          "contract_id": "MMA1-827-20268802706",
-          "subject_ref": "contract:MMA1-827-20268802706",
-          "source_record_id": "passport:contract:MMA1-827-20268802706",
-          "vendor": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-          "agency": "DEPARTMENT OF SANITATION",
-          "current_amount": 18100000,
-          "award_amount": 18100000,
-          "paid_amount": 0,
-          "start": "2025-12-01",
-          "end": "2030-11-30",
-          "registered": "2025-11-06",
-          "status": "Registered",
-          "title": "VEOLIA ES TECHINAL SOLUTIONS Renewal #2",
-          "procurement_method": "Renewal",
-          "fms": {
-            "type": "MMA1",
-            "agency": "827",
-            "form": "hyphen"
-          }
-        },
-        "vendor_same": true,
-        "vendor_stems": {
-          "checkbook": "VEOLIA ES TECHNICAL SOLUTIONS",
-          "passport": "VEOLIA ES TECHNICAL SOLUTIONS"
-        },
-        "amount_ratio": 0.019889502762430938,
-        "term_gap_days": -1825
-      }
-    },
-    {
-      "pair_id": "pf:CTA105620267204112::MMA1-827-20268802706",
-      "identity_class": "related_instrument",
-      "label_source": "rule",
-      "rule": "fms_document_type_mismatch",
-      "rationale": "Checkbook CTA1 and PASSPort MMA1 are different FMS document types sharing a PIN (requirement contract / task order vs master agreement, or another instrument pair). They are related, not the same registered contract.",
-      "evidence": {
-        "pin": "82711B8272KXLR002",
-        "epin": "82711B8272KXLR002",
-        "join_method": "pin_epin_exact",
-        "checkbook": {
-          "contract_id": "CTA105620267204112",
-          "subject_ref": "contract:CTA105620267204112",
-          "source_record_id": "checkbook:contract:CTA105620267204112",
-          "vendor": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-          "agency": "Police Department",
-          "current_amount": 110000,
-          "original_amount": 110000,
-          "spent_amount": 221.75,
-          "start": "2025-12-01",
-          "end": "2030-11-30",
-          "registered": "2026-03-06",
-          "status": "registered",
-          "fms": {
-            "type": "CTA1",
-            "agency": "056",
-            "form": "compact"
-          }
-        },
-        "passport": {
-          "contract_id": "MMA1-827-20268802706",
-          "subject_ref": "contract:MMA1-827-20268802706",
-          "source_record_id": "passport:contract:MMA1-827-20268802706",
-          "vendor": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-          "agency": "DEPARTMENT OF SANITATION",
-          "current_amount": 18100000,
-          "award_amount": 18100000,
-          "paid_amount": 0,
-          "start": "2025-12-01",
-          "end": "2030-11-30",
-          "registered": "2025-11-06",
-          "status": "Registered",
-          "title": "VEOLIA ES TECHINAL SOLUTIONS Renewal #2",
-          "procurement_method": "Renewal",
-          "fms": {
-            "type": "MMA1",
-            "agency": "827",
-            "form": "hyphen"
-          }
-        },
-        "vendor_same": true,
-        "vendor_stems": {
-          "checkbook": "VEOLIA ES TECHNICAL SOLUTIONS",
-          "passport": "VEOLIA ES TECHNICAL SOLUTIONS"
-        },
-        "amount_ratio": 0.0060773480662983425,
-        "term_gap_days": -1825
-      }
-    },
-    {
-      "pair_id": "pf:CTA105720267202568::MMA1-827-20268802706",
-      "identity_class": "related_instrument",
-      "label_source": "rule",
-      "rule": "fms_document_type_mismatch",
-      "rationale": "Checkbook CTA1 and PASSPort MMA1 are different FMS document types sharing a PIN (requirement contract / task order vs master agreement, or another instrument pair). They are related, not the same registered contract.",
-      "evidence": {
-        "pin": "82711B8272KXLR002",
-        "epin": "82711B8272KXLR002",
-        "join_method": "pin_epin_exact",
-        "checkbook": {
-          "contract_id": "CTA105720267202568",
-          "subject_ref": "contract:CTA105720267202568",
-          "source_record_id": "checkbook:contract:CTA105720267202568",
-          "vendor": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-          "agency": "Fire Department",
-          "current_amount": 400000,
-          "original_amount": 400000,
-          "spent_amount": 4364.28,
-          "start": "2025-12-01",
-          "end": "2030-11-30",
-          "registered": "2026-04-30",
-          "status": "registered",
-          "fms": {
-            "type": "CTA1",
-            "agency": "057",
-            "form": "compact"
-          }
-        },
-        "passport": {
-          "contract_id": "MMA1-827-20268802706",
-          "subject_ref": "contract:MMA1-827-20268802706",
-          "source_record_id": "passport:contract:MMA1-827-20268802706",
-          "vendor": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-          "agency": "DEPARTMENT OF SANITATION",
-          "current_amount": 18100000,
-          "award_amount": 18100000,
-          "paid_amount": 0,
-          "start": "2025-12-01",
-          "end": "2030-11-30",
-          "registered": "2025-11-06",
-          "status": "Registered",
-          "title": "VEOLIA ES TECHINAL SOLUTIONS Renewal #2",
-          "procurement_method": "Renewal",
-          "fms": {
-            "type": "MMA1",
-            "agency": "827",
-            "form": "hyphen"
-          }
-        },
-        "vendor_same": true,
-        "vendor_stems": {
-          "checkbook": "VEOLIA ES TECHNICAL SOLUTIONS",
-          "passport": "VEOLIA ES TECHNICAL SOLUTIONS"
-        },
-        "amount_ratio": 0.022099447513812154,
-        "term_gap_days": -1825
       }
     },
     {
@@ -5627,124 +5391,6 @@
       }
     },
     {
-      "pair_id": "pf:CTA112520267205791::MMA1-827-20268802706",
-      "identity_class": "related_instrument",
-      "label_source": "rule",
-      "rule": "fms_document_type_mismatch",
-      "rationale": "Checkbook CTA1 and PASSPort MMA1 are different FMS document types sharing a PIN (requirement contract / task order vs master agreement, or another instrument pair). They are related, not the same registered contract.",
-      "evidence": {
-        "pin": "82711B8272KXLR002",
-        "epin": "82711B8272KXLR002",
-        "join_method": "pin_epin_exact",
-        "checkbook": {
-          "contract_id": "CTA112520267205791",
-          "subject_ref": "contract:CTA112520267205791",
-          "source_record_id": "checkbook:contract:CTA112520267205791",
-          "vendor": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-          "agency": "Department for the Aging",
-          "current_amount": 10000,
-          "original_amount": 10000,
-          "spent_amount": 260.18,
-          "start": "2025-12-01",
-          "end": "2030-11-30",
-          "registered": "2026-04-29",
-          "status": "registered",
-          "fms": {
-            "type": "CTA1",
-            "agency": "125",
-            "form": "compact"
-          }
-        },
-        "passport": {
-          "contract_id": "MMA1-827-20268802706",
-          "subject_ref": "contract:MMA1-827-20268802706",
-          "source_record_id": "passport:contract:MMA1-827-20268802706",
-          "vendor": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-          "agency": "DEPARTMENT OF SANITATION",
-          "current_amount": 18100000,
-          "award_amount": 18100000,
-          "paid_amount": 0,
-          "start": "2025-12-01",
-          "end": "2030-11-30",
-          "registered": "2025-11-06",
-          "status": "Registered",
-          "title": "VEOLIA ES TECHINAL SOLUTIONS Renewal #2",
-          "procurement_method": "Renewal",
-          "fms": {
-            "type": "MMA1",
-            "agency": "827",
-            "form": "hyphen"
-          }
-        },
-        "vendor_same": true,
-        "vendor_stems": {
-          "checkbook": "VEOLIA ES TECHNICAL SOLUTIONS",
-          "passport": "VEOLIA ES TECHNICAL SOLUTIONS"
-        },
-        "amount_ratio": 0.0005524861878453039,
-        "term_gap_days": -1825
-      }
-    },
-    {
-      "pair_id": "pf:CTA115620267203211::MMA1-827-20268802706",
-      "identity_class": "related_instrument",
-      "label_source": "rule",
-      "rule": "fms_document_type_mismatch",
-      "rationale": "Checkbook CTA1 and PASSPort MMA1 are different FMS document types sharing a PIN (requirement contract / task order vs master agreement, or another instrument pair). They are related, not the same registered contract.",
-      "evidence": {
-        "pin": "82711B8272KXLR002",
-        "epin": "82711B8272KXLR002",
-        "join_method": "pin_epin_exact",
-        "checkbook": {
-          "contract_id": "CTA115620267203211",
-          "subject_ref": "contract:CTA115620267203211",
-          "source_record_id": "checkbook:contract:CTA115620267203211",
-          "vendor": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-          "agency": "NYC Taxi and Limousine Commission",
-          "current_amount": 25000,
-          "original_amount": 25000,
-          "spent_amount": 1853.68,
-          "start": "2025-12-01",
-          "end": "2030-11-30",
-          "registered": "2026-03-20",
-          "status": "registered",
-          "fms": {
-            "type": "CTA1",
-            "agency": "156",
-            "form": "compact"
-          }
-        },
-        "passport": {
-          "contract_id": "MMA1-827-20268802706",
-          "subject_ref": "contract:MMA1-827-20268802706",
-          "source_record_id": "passport:contract:MMA1-827-20268802706",
-          "vendor": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-          "agency": "DEPARTMENT OF SANITATION",
-          "current_amount": 18100000,
-          "award_amount": 18100000,
-          "paid_amount": 0,
-          "start": "2025-12-01",
-          "end": "2030-11-30",
-          "registered": "2025-11-06",
-          "status": "Registered",
-          "title": "VEOLIA ES TECHINAL SOLUTIONS Renewal #2",
-          "procurement_method": "Renewal",
-          "fms": {
-            "type": "MMA1",
-            "agency": "827",
-            "form": "hyphen"
-          }
-        },
-        "vendor_same": true,
-        "vendor_stems": {
-          "checkbook": "VEOLIA ES TECHNICAL SOLUTIONS",
-          "passport": "VEOLIA ES TECHNICAL SOLUTIONS"
-        },
-        "amount_ratio": 0.0013812154696132596,
-        "term_gap_days": -1825
-      }
-    },
-    {
       "pair_id": "pf:CTA122620267204786::MMA1-827-20268802706",
       "identity_class": "related_instrument",
       "label_source": "rule",
@@ -5801,65 +5447,6 @@
         },
         "amount_ratio": 0.0001341099447513812,
         "term_gap_days": -1794
-      }
-    },
-    {
-      "pair_id": "pf:CTA182020267203871::MMA1-827-20268802706",
-      "identity_class": "related_instrument",
-      "label_source": "rule",
-      "rule": "fms_document_type_mismatch",
-      "rationale": "Checkbook CTA1 and PASSPort MMA1 are different FMS document types sharing a PIN (requirement contract / task order vs master agreement, or another instrument pair). They are related, not the same registered contract.",
-      "evidence": {
-        "pin": "82711B8272KXLR002",
-        "epin": "82711B8272KXLR002",
-        "join_method": "pin_epin_exact",
-        "checkbook": {
-          "contract_id": "CTA182020267203871",
-          "subject_ref": "contract:CTA182020267203871",
-          "source_record_id": "checkbook:contract:CTA182020267203871",
-          "vendor": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-          "agency": "Office of Administrative Trials and Hearings",
-          "current_amount": 150000,
-          "original_amount": 150000,
-          "spent_amount": 2156.65,
-          "start": "2025-12-01",
-          "end": "2030-11-30",
-          "registered": "2026-03-13",
-          "status": "registered",
-          "fms": {
-            "type": "CTA1",
-            "agency": "820",
-            "form": "compact"
-          }
-        },
-        "passport": {
-          "contract_id": "MMA1-827-20268802706",
-          "subject_ref": "contract:MMA1-827-20268802706",
-          "source_record_id": "passport:contract:MMA1-827-20268802706",
-          "vendor": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-          "agency": "DEPARTMENT OF SANITATION",
-          "current_amount": 18100000,
-          "award_amount": 18100000,
-          "paid_amount": 0,
-          "start": "2025-12-01",
-          "end": "2030-11-30",
-          "registered": "2025-11-06",
-          "status": "Registered",
-          "title": "VEOLIA ES TECHINAL SOLUTIONS Renewal #2",
-          "procurement_method": "Renewal",
-          "fms": {
-            "type": "MMA1",
-            "agency": "827",
-            "form": "hyphen"
-          }
-        },
-        "vendor_same": true,
-        "vendor_stems": {
-          "checkbook": "VEOLIA ES TECHNICAL SOLUTIONS",
-          "passport": "VEOLIA ES TECHNICAL SOLUTIONS"
-        },
-        "amount_ratio": 0.008287292817679558,
-        "term_gap_days": -1825
       }
     },
     {
@@ -7571,65 +7158,6 @@
         },
         "amount_ratio": 0.736529195157345,
         "term_gap_days": -70
-      }
-    },
-    {
-      "pair_id": "pf:CTA185620268840091::MMA1-827-20268802706",
-      "identity_class": "related_instrument",
-      "label_source": "rule",
-      "rule": "fms_document_type_mismatch",
-      "rationale": "Checkbook CTA1 and PASSPort MMA1 are different FMS document types sharing a PIN (requirement contract / task order vs master agreement, or another instrument pair). They are related, not the same registered contract.",
-      "evidence": {
-        "pin": "82711B8272KXLR002",
-        "epin": "82711B8272KXLR002",
-        "join_method": "pin_epin_exact",
-        "checkbook": {
-          "contract_id": "CTA185620268840091",
-          "subject_ref": "contract:CTA185620268840091",
-          "source_record_id": "checkbook:contract:CTA185620268840091",
-          "vendor": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-          "agency": "Department of Citywide Administrative Services",
-          "current_amount": 125000,
-          "original_amount": 125000,
-          "spent_amount": 16266.02,
-          "start": "2025-12-01",
-          "end": "2030-11-30",
-          "registered": "2026-02-13",
-          "status": "registered",
-          "fms": {
-            "type": "CTA1",
-            "agency": "856",
-            "form": "compact"
-          }
-        },
-        "passport": {
-          "contract_id": "MMA1-827-20268802706",
-          "subject_ref": "contract:MMA1-827-20268802706",
-          "source_record_id": "passport:contract:MMA1-827-20268802706",
-          "vendor": "VEOLIA ES TECHNICAL SOLUTIONS LLC",
-          "agency": "DEPARTMENT OF SANITATION",
-          "current_amount": 18100000,
-          "award_amount": 18100000,
-          "paid_amount": 0,
-          "start": "2025-12-01",
-          "end": "2030-11-30",
-          "registered": "2025-11-06",
-          "status": "Registered",
-          "title": "VEOLIA ES TECHINAL SOLUTIONS Renewal #2",
-          "procurement_method": "Renewal",
-          "fms": {
-            "type": "MMA1",
-            "agency": "827",
-            "form": "hyphen"
-          }
-        },
-        "vendor_same": true,
-        "vendor_stems": {
-          "checkbook": "VEOLIA ES TECHNICAL SOLUTIONS",
-          "passport": "VEOLIA ES TECHNICAL SOLUTIONS"
-        },
-        "amount_ratio": 0.006906077348066298,
-        "term_gap_days": -1825
       }
     },
     {

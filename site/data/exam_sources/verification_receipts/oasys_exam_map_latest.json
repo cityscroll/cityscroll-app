@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "source_id": "oasys-active-exams",
-  "verified_at": "2026-12-01",
-  "verified_at_utc": "2026-12-01T17:58:31.112Z",
+  "verified_at": "2026-12-02",
+  "verified_at_utc": "2026-12-02T12:44:28.935Z",
   "http_status": 200,
   "api_url": "https://a856-exams.nyc.gov/OASysWeb/api/Exam/GetActiveExams",
   "summary": {
-    "input_rows": 61,
-    "mapped": 61,
+    "input_rows": 68,
+    "mapped": 68,
     "skipped": 0
   },
   "golden_cases": {

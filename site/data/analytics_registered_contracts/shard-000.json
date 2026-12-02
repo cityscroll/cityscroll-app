@@ -4,6 +4,1005 @@
   "shard_id": "000",
   "rows": [
     {
+      "prime_contract_id": "CT104020273031518",
+      "agency": "Department of Education",
+      "prime_vendor": "SUCCESS IN MOTION 4U LLC",
+      "pin": null,
+      "registration_date": "2026-11-30",
+      "start_date": "2026-11-30",
+      "registration_fiscal_year": 2027,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "SMALL PURCHASE - WRITTEN",
+      "prime_vendor_mwbe_category": "Black American",
+      "industry": "Human Services",
+      "contract_purpose": "MWBE-SERVICES",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 0,
+      "registration_timing": "early_on_time",
+      "current_registered_amount": 25000,
+      "original_registered_amount": 25000,
+      "source_fiscal_years": [
+        "2027"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2026-11-30"
+        ],
+        "registration_date_observations": [
+          "2026-11-30"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "CT104020273038467",
+      "agency": "Department of Education",
+      "prime_vendor": "NAF",
+      "pin": null,
+      "registration_date": "2026-11-30",
+      "start_date": "2026-11-30",
+      "registration_fiscal_year": 2027,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "SMALL PURCHASE - WRITTEN",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Not Classified",
+      "contract_purpose": "3 BIDS-SERVICES",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 0,
+      "registration_timing": "early_on_time",
+      "current_registered_amount": 25000,
+      "original_registered_amount": 25000,
+      "source_fiscal_years": [
+        "2027"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2026-11-30"
+        ],
+        "registration_date_observations": [
+          "2026-11-30"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "CT104020273040872",
+      "agency": "Department of Education",
+      "prime_vendor": "MathSavvy Advisors Inc",
+      "pin": null,
+      "registration_date": "2026-11-30",
+      "start_date": "2026-11-30",
+      "registration_fiscal_year": 2027,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "SMALL PURCHASE - WRITTEN",
+      "prime_vendor_mwbe_category": "Black American",
+      "industry": "Not Classified",
+      "contract_purpose": "MWBE-SERVICES",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 0,
+      "registration_timing": "early_on_time",
+      "current_registered_amount": 25000,
+      "original_registered_amount": 25000,
+      "source_fiscal_years": [
+        "2027"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2026-11-30"
+        ],
+        "registration_date_observations": [
+          "2026-11-30"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "CT104020273045487",
+      "agency": "Department of Education",
+      "prime_vendor": "FUND FOR THE CITY OF NEW YORK, INC.",
+      "pin": null,
+      "registration_date": "2026-11-30",
+      "start_date": "2026-11-30",
+      "registration_fiscal_year": 2027,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "SMALL PURCHASE - WRITTEN",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Human Services",
+      "contract_purpose": "3 BIDS-SERVICES",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 0,
+      "registration_timing": "early_on_time",
+      "current_registered_amount": 25000,
+      "original_registered_amount": 25000,
+      "source_fiscal_years": [
+        "2027"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2026-11-30"
+        ],
+        "registration_date_observations": [
+          "2026-11-30"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "CT104020273048502",
+      "agency": "Department of Education",
+      "prime_vendor": "SIMPLY GREAT CONSULTING LLC",
+      "pin": null,
+      "registration_date": "2026-11-30",
+      "start_date": "2026-11-30",
+      "registration_fiscal_year": 2027,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "SMALL PURCHASE - WRITTEN",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Not Classified",
+      "contract_purpose": "3 BIDS-SERVICES",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 0,
+      "registration_timing": "early_on_time",
+      "current_registered_amount": 25000,
+      "original_registered_amount": 25000,
+      "source_fiscal_years": [
+        "2027"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2026-11-30"
+        ],
+        "registration_date_observations": [
+          "2026-11-30"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "CT104020273052664",
+      "agency": "Department of Education",
+      "prime_vendor": "ONEGOAL",
+      "pin": null,
+      "registration_date": "2026-11-30",
+      "start_date": "2026-11-30",
+      "registration_fiscal_year": 2027,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "SMALL PURCHASE - WRITTEN",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Human Services",
+      "contract_purpose": "NEGOTIATED SERVICES-SERVICES",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 0,
+      "registration_timing": "early_on_time",
+      "current_registered_amount": 25000,
+      "original_registered_amount": 25000,
+      "source_fiscal_years": [
+        "2027"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2026-11-30"
+        ],
+        "registration_date_observations": [
+          "2026-11-30"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "CT104020273053420",
+      "agency": "Department of Education",
+      "prime_vendor": "EVENTS BY YUDY INC",
+      "pin": null,
+      "registration_date": "2026-11-30",
+      "start_date": "2026-11-30",
+      "registration_fiscal_year": 2027,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "SMALL PURCHASE - WRITTEN",
+      "prime_vendor_mwbe_category": "Hispanic American",
+      "industry": "Human Services",
+      "contract_purpose": "MWBE-SERVICES",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 0,
+      "registration_timing": "early_on_time",
+      "current_registered_amount": 25000,
+      "original_registered_amount": 25000,
+      "source_fiscal_years": [
+        "2027"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2026-11-30"
+        ],
+        "registration_date_observations": [
+          "2026-11-30"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "CT104020273053947",
+      "agency": "Department of Education",
+      "prime_vendor": "ENRICHEDNYC LLC",
+      "pin": null,
+      "registration_date": "2026-11-30",
+      "start_date": "2026-11-30",
+      "registration_fiscal_year": 2027,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "SMALL PURCHASE - WRITTEN",
+      "prime_vendor_mwbe_category": "Women (Non-Minority)",
+      "industry": "Human Services",
+      "contract_purpose": "MWBE-SERVICES",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 0,
+      "registration_timing": "early_on_time",
+      "current_registered_amount": 25000,
+      "original_registered_amount": 25000,
+      "source_fiscal_years": [
+        "2027"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2026-11-30"
+        ],
+        "registration_date_observations": [
+          "2026-11-30"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "CT104020273055066",
+      "agency": "Department of Education",
+      "prime_vendor": "GREENLIGHT FITNESS LLC",
+      "pin": null,
+      "registration_date": "2026-11-30",
+      "start_date": "2026-11-30",
+      "registration_fiscal_year": 2027,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "SMALL PURCHASE - WRITTEN",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Human Services",
+      "contract_purpose": "SOLE VENDOR-COMMODITIES",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 0,
+      "registration_timing": "early_on_time",
+      "current_registered_amount": 25000,
+      "original_registered_amount": 25000,
+      "source_fiscal_years": [
+        "2027"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2026-11-30"
+        ],
+        "registration_date_observations": [
+          "2026-11-30"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "CT104020273055084",
+      "agency": "Department of Education",
+      "prime_vendor": "2 GIFTED LLC",
+      "pin": null,
+      "registration_date": "2026-11-30",
+      "start_date": "2026-11-30",
+      "registration_fiscal_year": 2027,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "SMALL PURCHASE - WRITTEN",
+      "prime_vendor_mwbe_category": "Black American",
+      "industry": "Not Classified",
+      "contract_purpose": "COMPETITIVE GRANT-SERVICES",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 0,
+      "registration_timing": "early_on_time",
+      "current_registered_amount": 25000,
+      "original_registered_amount": 25000,
+      "source_fiscal_years": [
+        "2027"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2026-11-30"
+        ],
+        "registration_date_observations": [
+          "2026-11-30"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "CT104020273055120",
+      "agency": "Department of Education",
+      "prime_vendor": "KELEIDOSCOPE MULTI MEDIA LLC",
+      "pin": null,
+      "registration_date": "2026-11-30",
+      "start_date": "2026-11-30",
+      "registration_fiscal_year": 2027,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "SMALL PURCHASE - WRITTEN",
+      "prime_vendor_mwbe_category": "Black American",
+      "industry": "Not Classified",
+      "contract_purpose": "COMPETITIVE GRANT-SERVICES",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 0,
+      "registration_timing": "early_on_time",
+      "current_registered_amount": 25000,
+      "original_registered_amount": 25000,
+      "source_fiscal_years": [
+        "2027"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2026-11-30"
+        ],
+        "registration_date_observations": [
+          "2026-11-30"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "CT104020273056024",
+      "agency": "Department of Education",
+      "prime_vendor": "TREV CN LLC",
+      "pin": null,
+      "registration_date": "2026-11-30",
+      "start_date": "2026-11-30",
+      "registration_fiscal_year": 2027,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "SMALL PURCHASE - WRITTEN",
+      "prime_vendor_mwbe_category": "Black American",
+      "industry": "Human Services",
+      "contract_purpose": "MWBE-SERVICES",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 0,
+      "registration_timing": "early_on_time",
+      "current_registered_amount": 25000,
+      "original_registered_amount": 25000,
+      "source_fiscal_years": [
+        "2027"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2026-11-30"
+        ],
+        "registration_date_observations": [
+          "2026-11-30"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "CT104020279762630",
+      "agency": "Department of Education",
+      "prime_vendor": "THE GUILD FOR EXCEPTIONAL CHILDREN INC",
+      "pin": null,
+      "registration_date": "2026-11-30",
+      "start_date": "2026-07-01",
+      "registration_fiscal_year": 2027,
+      "contract_amount_band": "$100,000–$999,999",
+      "award_method": "RENEWAL OF CONTRACT",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Human Services",
+      "contract_purpose": "UPK-BTF",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 152,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 520384,
+      "original_registered_amount": 520384,
+      "source_fiscal_years": [
+        "2027"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2026-07-01"
+        ],
+        "registration_date_observations": [
+          "2026-11-30"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "CT106920278801875",
+      "agency": "Department of Social Services",
+      "prime_vendor": "COUNCIL OF PEOPLES ORGANIZATION INC",
+      "pin": "06926L0060001",
+      "registration_date": "2026-11-30",
+      "start_date": "2025-07-01",
+      "registration_fiscal_year": 2027,
+      "contract_amount_band": "$1 million–$9.99 million",
+      "award_method": "BORO NEEDS/DISCRETIONARY FUND",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Human Services",
+      "contract_purpose": "Immigrant Legal Services - AAPI, School-Based Rapid Response",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 517,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 2275000,
+      "original_registered_amount": 2275000,
+      "source_fiscal_years": [
+        "2027"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2025-07-01"
+        ],
+        "registration_date_observations": [
+          "2026-11-30"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CT106920278803501",
+      "agency": "Department of Social Services",
+      "prime_vendor": "SAFE HORIZON INC",
+      "pin": "06927N0002001",
+      "registration_date": "2026-11-30",
+      "start_date": "2027-01-01",
+      "registration_fiscal_year": 2027,
+      "contract_amount_band": "$1 million–$9.99 million",
+      "award_method": "NEG ACQUISITSION EXTN AND DOE NEGOTIATED SERVICES EXTN",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Human Services",
+      "contract_purpose": "Prov. of Advocate Program for Crime Victims",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": -32,
+      "registration_timing": "early_on_time",
+      "current_registered_amount": 9527801.88,
+      "original_registered_amount": 9527801.88,
+      "source_fiscal_years": [
+        "2027"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2027-01-01"
+        ],
+        "registration_date_observations": [
+          "2026-11-30"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CT106920278803824",
+      "agency": "Department of Social Services",
+      "prime_vendor": "ALL SOUTH SHORE MEDICAL SUPPLY INC",
+      "pin": "06927W0011001",
+      "registration_date": "2026-11-30",
+      "start_date": "2026-07-01",
+      "registration_fiscal_year": 2027,
+      "contract_amount_band": "$100,000–$999,999",
+      "award_method": "M/WBE SMALL PURCHASE",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Goods",
+      "contract_purpose": "BPO Sit to Stand desks",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 152,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 100000,
+      "original_registered_amount": 100000,
+      "source_fiscal_years": [
+        "2027"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2026-07-01"
+        ],
+        "registration_date_observations": [
+          "2026-11-30"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CT107220278803945",
+      "agency": "Department of Correction",
+      "prime_vendor": "OPAD MEDIA SOLUTIONS LLC",
+      "pin": "07227W0026001",
+      "registration_date": "2026-11-30",
+      "start_date": "2026-11-02",
+      "registration_fiscal_year": 2027,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "M/WBE SMALL PURCHASE",
+      "prime_vendor_mwbe_category": "Women (Non-Minority)",
+      "industry": "Not Classified",
+      "contract_purpose": "Pre-Exam Communications",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 28,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 30000,
+      "original_registered_amount": 30000,
+      "source_fiscal_years": [
+        "2027"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2026-11-02"
+        ],
+        "registration_date_observations": [
+          "2026-11-30"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CT126020278802880",
+      "agency": "Department of Youth and Community Development",
+      "prime_vendor": "RETHINK FOOD NYC INC",
+      "pin": "26024L0210001",
+      "registration_date": "2026-11-30",
+      "start_date": "2023-07-01",
+      "registration_fiscal_year": 2027,
+      "contract_amount_band": "$100,000–$999,999",
+      "award_method": "BORO NEEDS/DISCRETIONARY FUND",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Human Services",
+      "contract_purpose": "Funding supports food and hygiene product purchases",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 1248,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 304750,
+      "original_registered_amount": 304750,
+      "source_fiscal_years": [
+        "2027"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2023-07-01"
+        ],
+        "registration_date_observations": [
+          "2026-11-30"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CT181620271407682",
+      "agency": "Department of Health and Mental Hygiene",
+      "prime_vendor": "Frontier media",
+      "pin": null,
+      "registration_date": "2026-11-30",
+      "start_date": "2026-11-19",
+      "registration_fiscal_year": 2027,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "SMALL PURCHASE - UNDER $5,000",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Standardized Services",
+      "contract_purpose": "Open access manuscripts",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 11,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 2362.5,
+      "original_registered_amount": 2362.5,
+      "source_fiscal_years": [
+        "2027"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2026-11-19"
+        ],
+        "registration_date_observations": [
+          "2026-11-30"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "CT182620278803701",
+      "agency": "Department of Environmental Protection",
+      "prime_vendor": "RJ INDUSTRIES, INC",
+      "pin": "82626B0047001",
+      "registration_date": "2026-11-30",
+      "start_date": "2026-10-01",
+      "registration_fiscal_year": 2027,
+      "contract_amount_band": "$1 million–$9.99 million",
+      "award_method": "COMPETITIVE SEALED BIDDING",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Standardized Services",
+      "contract_purpose": "TI-182 Chlorination System Upgrade at Tallman Island Waste",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 60,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 4237700,
+      "original_registered_amount": 4237700,
+      "source_fiscal_years": [
+        "2027"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2026-10-01"
+        ],
+        "registration_date_observations": [
+          "2026-11-30"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CT184620278803496",
+      "agency": "Department of Parks and Recreation",
+      "prime_vendor": "Antonio Natale Landscaping Inc",
+      "pin": "84626B0080001",
+      "registration_date": "2026-11-30",
+      "start_date": "2026-12-14",
+      "registration_fiscal_year": 2027,
+      "contract_amount_band": "$1 million–$9.99 million",
+      "award_method": "PQVL COMPETITVE BID LIST",
+      "prime_vendor_mwbe_category": "Women (Non-Minority)",
+      "industry": "Construction Services",
+      "contract_purpose": "B049-124M Irving Square Park Dog Run Construction, Brooklyn",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": -14,
+      "registration_timing": "early_on_time",
+      "current_registered_amount": 1487806,
+      "original_registered_amount": 1487806,
+      "source_fiscal_years": [
+        "2027"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2026-12-14"
+        ],
+        "registration_date_observations": [
+          "2026-11-30"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CT184620278803950",
+      "agency": "Department of Parks and Recreation",
+      "prime_vendor": "AIR ENGINEERING FILTERS INC",
+      "pin": "84627C0314001",
+      "registration_date": "2026-11-30",
+      "start_date": "2026-11-23",
+      "registration_fiscal_year": 2027,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "SMALL PURCHASE - UNDER $5,000",
+      "prime_vendor_mwbe_category": "Women (Non-Minority)",
+      "industry": "Goods",
+      "contract_purpose": "HVAC filters for Citywide use",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 7,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 16304.8,
+      "original_registered_amount": 16304.8,
+      "source_fiscal_years": [
+        "2027"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2026-11-23"
+        ],
+        "registration_date_observations": [
+          "2026-11-30"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CTA180620277202191",
+      "agency": "Housing Preservation and Development",
+      "prime_vendor": "NEW YORK CITY HOUSING AUTHORITY",
+      "pin": null,
+      "registration_date": "2026-11-30",
+      "start_date": "2026-09-15",
+      "registration_fiscal_year": 2027,
+      "contract_amount_band": "$1 million–$9.99 million",
+      "award_method": "MULTIPLE AWARDS",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Construction Services",
+      "contract_purpose": "Waste Yards Construction at Gowanus Houses",
+      "document_code": "CTA1",
+      "contract_version": "1",
+      "parent_contract_id": "MMA180620266200709",
+      "registration_lag_days": 76,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 2947733.3,
+      "original_registered_amount": 2947733.3,
+      "source_fiscal_years": [
+        "2027"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2026-09-15"
+        ],
+        "registration_date_observations": [
+          "2026-11-30"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "CTA185020278803731",
+      "agency": "Department of Design and Construction",
+      "prime_vendor": "CDB PRODUCTIONS LLC",
+      "pin": "85025Z0185001",
+      "registration_date": "2026-11-30",
+      "start_date": "2026-06-26",
+      "registration_fiscal_year": 2027,
+      "contract_amount_band": "$100,000–$999,999",
+      "award_method": "MULTIPLE AWARDS",
+      "prime_vendor_mwbe_category": "Women (Non-Minority)",
+      "industry": "Professional Services",
+      "contract_purpose": "HWM12AVE - CCL - 12th Ave Accessibility Improvements",
+      "document_code": "CTA1",
+      "contract_version": "1",
+      "parent_contract_id": "MMA185020248806140",
+      "registration_lag_days": 157,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 444040,
+      "original_registered_amount": 444040,
+      "source_fiscal_years": [
+        "2027"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2026-06-26"
+        ],
+        "registration_date_observations": [
+          "2026-11-30"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "MA104020279776670",
+      "agency": "Department of Education",
+      "prime_vendor": "EDWARDS ORTON-GILLINGHAM INC",
+      "pin": null,
+      "registration_date": "2026-11-30",
+      "start_date": "2026-10-15",
+      "registration_fiscal_year": 2027,
+      "contract_amount_band": "$1 million–$9.99 million",
+      "award_method": "RENEWAL OF CONTRACT",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Standardized Services",
+      "contract_purpose": "Literacy Professional Development and Coaching Services",
+      "document_code": "MA1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 46,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 2100000,
+      "original_registered_amount": 2100000,
+      "source_fiscal_years": [
+        "2027"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2026-10-15"
+        ],
+        "registration_date_observations": [
+          "2026-11-30"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "MA104020279776730",
+      "agency": "Department of Education",
+      "prime_vendor": "STUDIO IN A SCHOOL ASSOCIATION INC",
+      "pin": null,
+      "registration_date": "2026-11-30",
+      "start_date": "2026-09-01",
+      "registration_fiscal_year": 2027,
+      "contract_amount_band": "$1 million–$9.99 million",
+      "award_method": "REQUEST FOR PROPOSAL (RFP)",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Human Services",
+      "contract_purpose": "Arts Education Services",
+      "document_code": "MA1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 90,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 7000000,
+      "original_registered_amount": 7000000,
+      "source_fiscal_years": [
+        "2027"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2026-09-01"
+        ],
+        "registration_date_observations": [
+          "2026-11-30"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "MMA185820278802973",
+      "agency": "Department of Information Technology and Telecommunications",
+      "prime_vendor": "DELOITTE & TOUCHE LLP",
+      "pin": "85821P0004008R001",
+      "registration_date": "2026-11-30",
+      "start_date": "2027-04-01",
+      "registration_fiscal_year": 2027,
+      "contract_amount_band": "$1 million–$9.99 million",
+      "award_method": "RENEWAL OF CONTRACT",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Professional Services",
+      "contract_purpose": "DELOITTE SECURITY CLASS I RENEWAL",
+      "document_code": "MMA1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": -122,
+      "registration_timing": "early_on_time",
+      "current_registered_amount": 4000000,
+      "original_registered_amount": 4000000,
+      "source_fiscal_years": [
+        "2027"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2027-04-01"
+        ],
+        "registration_date_observations": [
+          "2026-11-30"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
       "prime_contract_id": "CT184620278803903",
       "agency": "Department of Parks and Recreation",
       "prime_vendor": "Our Temenos LLC",
@@ -350,7 +1349,7 @@
       "industry": "Human Services",
       "contract_purpose": "Food Pantry Services",
       "document_code": "CT1",
-      "contract_version": "1",
+      "contract_version": "2",
       "parent_contract_id": null,
       "registration_lag_days": 879,
       "registration_timing": "retroactive",
@@ -572,7 +1571,7 @@
       "industry": "Professional Services",
       "contract_purpose": "Media placements for NYC0140 Health Insurance",
       "document_code": "CTA1",
-      "contract_version": "1",
+      "contract_version": "2",
       "parent_contract_id": "MMA185720248804005",
       "registration_lag_days": 25,
       "registration_timing": "retroactive",
@@ -5366,7 +6365,7 @@
         "conflicting_start_date_observations": false,
         "conflicting_registration_date_observations": false
       },
-      "city_record_match": "none"
+      "city_record_match": "exact"
     },
     {
       "prime_contract_id": "CT105620278803385",
@@ -5403,7 +6402,7 @@
         "conflicting_start_date_observations": false,
         "conflicting_registration_date_observations": false
       },
-      "city_record_match": "none"
+      "city_record_match": "exact"
     },
     {
       "prime_contract_id": "CT106920278802482",
@@ -5440,7 +6439,7 @@
         "conflicting_start_date_observations": false,
         "conflicting_registration_date_observations": false
       },
-      "city_record_match": "none"
+      "city_record_match": "exact"
     },
     {
       "prime_contract_id": "CT106920278803500",
@@ -5477,7 +6476,7 @@
         "conflicting_start_date_observations": false,
         "conflicting_registration_date_observations": false
       },
-      "city_record_match": "none"
+      "city_record_match": "exact"
     },
     {
       "prime_contract_id": "CT107220271406541",
@@ -5551,7 +6550,7 @@
         "conflicting_start_date_observations": false,
         "conflicting_registration_date_observations": false
       },
-      "city_record_match": "none"
+      "city_record_match": "exact"
     },
     {
       "prime_contract_id": "CT126020278803302",
@@ -5847,7 +6846,7 @@
         "conflicting_start_date_observations": false,
         "conflicting_registration_date_observations": false
       },
-      "city_record_match": "none"
+      "city_record_match": "exact"
     },
     {
       "prime_contract_id": "CT182620278803909",
@@ -5884,7 +6883,7 @@
         "conflicting_start_date_observations": false,
         "conflicting_registration_date_observations": false
       },
-      "city_record_match": "none"
+      "city_record_match": "exact"
     },
     {
       "prime_contract_id": "CT182720271406736",
@@ -6069,7 +7068,7 @@
         "conflicting_start_date_observations": false,
         "conflicting_registration_date_observations": false
       },
-      "city_record_match": "none"
+      "city_record_match": "exact"
     },
     {
       "prime_contract_id": "CT185620278803772",
@@ -6106,7 +7105,7 @@
         "conflicting_start_date_observations": false,
         "conflicting_registration_date_observations": false
       },
-      "city_record_match": "none"
+      "city_record_match": "exact"
     },
     {
       "prime_contract_id": "CT185620278803894",
@@ -6143,7 +7142,7 @@
         "conflicting_start_date_observations": false,
         "conflicting_registration_date_observations": false
       },
-      "city_record_match": "none"
+      "city_record_match": "exact"
     },
     {
       "prime_contract_id": "CTA181920277202132",
@@ -10636,7 +11635,7 @@
       "industry": "Human Services",
       "contract_purpose": "FY24 - FY26 Discretionary Contract",
       "document_code": "CT1",
-      "contract_version": "3",
+      "contract_version": "4",
       "parent_contract_id": null,
       "registration_lag_days": 1236,
       "registration_timing": "retroactive",
@@ -12005,7 +13004,7 @@
       "industry": "Professional Services",
       "contract_purpose": "Technical Assistance Services for Organizational Dev Renewal",
       "document_code": "CT1",
-      "contract_version": "1",
+      "contract_version": "2",
       "parent_contract_id": null,
       "registration_lag_days": 139,
       "registration_timing": "retroactive",
@@ -48931,7 +49930,7 @@
       "industry": "Professional Services",
       "contract_purpose": "Technical Assistance for Dev. Safe & Supportive Envi Renewal",
       "document_code": "CT1",
-      "contract_version": "2",
+      "contract_version": "3",
       "parent_contract_id": null,
       "registration_lag_days": 110,
       "registration_timing": "retroactive",
@@ -139581,7 +140580,7 @@
       "industry": "Human Services",
       "contract_purpose": "For provision of housing and tenant support services.",
       "document_code": "CT1",
-      "contract_version": "1",
+      "contract_version": "2",
       "parent_contract_id": null,
       "registration_lag_days": 1152,
       "registration_timing": "retroactive",
@@ -155707,17 +156706,17 @@
       "registration_date": "2026-08-13",
       "start_date": "2026-08-18",
       "registration_fiscal_year": 2027,
-      "contract_amount_band": "Under $100,000",
+      "contract_amount_band": "$100,000–$999,999",
       "award_method": "SM PURCH GOODS SERVICES 100K",
       "prime_vendor_mwbe_category": "Non-M/WBE",
       "industry": "Not Classified",
       "contract_purpose": "Oxygen Tank Maintenance and Services Citywide",
       "document_code": "CT1",
-      "contract_version": "1",
+      "contract_version": "2",
       "parent_contract_id": null,
       "registration_lag_days": -5,
       "registration_timing": "early_on_time",
-      "current_registered_amount": 50000,
+      "current_registered_amount": 100000,
       "original_registered_amount": 50000,
       "source_fiscal_years": [
         "2027"
@@ -166998,7 +167997,7 @@
       "industry": "Human Services",
       "contract_purpose": "Miscellaneous Operational Goods and Electronic Equipment",
       "document_code": "CT1",
-      "contract_version": "1",
+      "contract_version": "2",
       "parent_contract_id": null,
       "registration_lag_days": 3,
       "registration_timing": "retroactive",
@@ -177062,7 +178061,7 @@
       "industry": "Human Services",
       "contract_purpose": "Summer Youth Employment NAQ",
       "document_code": "CT1",
-      "contract_version": "6",
+      "contract_version": "7",
       "parent_contract_id": null,
       "registration_lag_days": 138,
       "registration_timing": "retroactive",
@@ -200372,7 +201371,7 @@
       "industry": "Goods",
       "contract_purpose": "Security Guards and Related Services MN and QNS",
       "document_code": "CTA1",
-      "contract_version": "5",
+      "contract_version": "6",
       "parent_contract_id": "MMA185720268804924",
       "registration_lag_days": 5,
       "registration_timing": "retroactive",
@@ -201149,7 +202148,7 @@
       "industry": "Human Services",
       "contract_purpose": "Enhanced Family Foster Care (EFFC)",
       "document_code": "CT1",
-      "contract_version": "16",
+      "contract_version": "17",
       "parent_contract_id": null,
       "registration_lag_days": 1,
       "registration_timing": "retroactive",
@@ -230673,7 +231672,7 @@
       "prime_contract_id": "CT112520278800308",
       "agency": "Department for the Aging",
       "prime_vendor": "UNITED SENIOR CITIZENS OF SUNSET PARK INC",
-      "pin": "12521P0019097R002",
+      "pin": "12521P0019097A005",
       "registration_date": "2026-06-15",
       "start_date": "2026-07-01",
       "registration_fiscal_year": 2026,
@@ -230704,7 +231703,7 @@
         "conflicting_start_date_observations": false,
         "conflicting_registration_date_observations": false
       },
-      "city_record_match": "exact"
+      "city_record_match": "none"
     },
     {
       "prime_contract_id": "CT112520278800352",
@@ -250697,7 +251696,7 @@
       "registration_fiscal_year": 2026,
       "contract_amount_band": "$100,000–$999,999",
       "award_method": "RENEWAL OF CONTRACT",
-      "prime_vendor_mwbe_category": "Women (Non-Minority)",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
       "industry": "Human Services",
       "contract_purpose": "TRANSPORTATION",
       "document_code": "CT1",
@@ -412778,7 +413777,7 @@
       "award_method": "SMALL PURCHASE - WRITTEN",
       "prime_vendor_mwbe_category": "Non-M/WBE",
       "industry": "Human Services",
-      "contract_purpose": "COMPETITIVE GRANT-SERVICES",
+      "contract_purpose": "CANCEL FY26 BALANCE",
       "document_code": "CT1",
       "contract_version": "1",
       "parent_contract_id": null,
@@ -430382,7 +431381,7 @@
       "prime_contract_id": "CT106920268803747",
       "agency": "Department of Social Services",
       "prime_vendor": "CONGREGATION BEIT SIMCHAT TORAH",
-      "pin": "06925L0155001",
+      "pin": "06925L0155001A001",
       "registration_date": "2026-01-15",
       "start_date": "2024-07-01",
       "registration_fiscal_year": 2026,
@@ -430390,7 +431389,7 @@
       "award_method": "BORO NEEDS/DISCRETIONARY FUND",
       "prime_vendor_mwbe_category": "Non-M/WBE",
       "industry": "Human Services",
-      "contract_purpose": "Prov. of pro se asylum legal clinic for LGBTQ and HIV cl.",
+      "contract_purpose": "Provision of Immigrant Opportunities Initiative and Speaker'",
       "document_code": "CT1",
       "contract_version": "1",
       "parent_contract_id": null,
@@ -531123,1005 +532122,6 @@
         ],
         "registration_date_observations": [
           "2025-10-15"
-        ],
-        "conflicting_start_date_observations": false,
-        "conflicting_registration_date_observations": false
-      },
-      "city_record_match": "cannot_evaluate_missing_pin"
-    },
-    {
-      "prime_contract_id": "CT184620268802853",
-      "agency": "Department of Parks and Recreation",
-      "prime_vendor": "TRANSDEV FLEET SERVICES INC",
-      "pin": "84625B0085001",
-      "registration_date": "2025-10-15",
-      "start_date": "2025-11-03",
-      "registration_fiscal_year": 2026,
-      "contract_amount_band": "$10 million or more",
-      "award_method": "COMPETITIVE SEALED BIDDING",
-      "prime_vendor_mwbe_category": "Non-M/WBE",
-      "industry": "Standardized Services",
-      "contract_purpose": "Maintenance & Repair of Bronx & Brooklyn Fleets",
-      "document_code": "CT1",
-      "contract_version": "2",
-      "parent_contract_id": null,
-      "registration_lag_days": -19,
-      "registration_timing": "early_on_time",
-      "current_registered_amount": 27049151.16,
-      "original_registered_amount": 27049151.16,
-      "source_fiscal_years": [
-        "2026"
-      ],
-      "source": "checkbook-contracts",
-      "date_ownership": {
-        "owner": "prime_vendor_slice",
-        "start_date_observations": [
-          "2025-11-03"
-        ],
-        "registration_date_observations": [
-          "2025-10-15"
-        ],
-        "conflicting_start_date_observations": false,
-        "conflicting_registration_date_observations": false
-      },
-      "city_record_match": "exact"
-    },
-    {
-      "prime_contract_id": "CT184620268803307",
-      "agency": "Department of Parks and Recreation",
-      "prime_vendor": "BSN SPORTS LLC",
-      "pin": "84626C0289001",
-      "registration_date": "2025-10-15",
-      "start_date": "2025-10-14",
-      "registration_fiscal_year": 2026,
-      "contract_amount_band": "Under $100,000",
-      "award_method": "SMALL PURCHASE - UNDER $5,000",
-      "prime_vendor_mwbe_category": "Non-M/WBE",
-      "industry": "Goods",
-      "contract_purpose": "CREC-Sports equipment for Citywide Football Event",
-      "document_code": "CT1",
-      "contract_version": "1",
-      "parent_contract_id": null,
-      "registration_lag_days": 1,
-      "registration_timing": "retroactive",
-      "current_registered_amount": 3127.85,
-      "original_registered_amount": 3127.85,
-      "source_fiscal_years": [
-        "2026"
-      ],
-      "source": "checkbook-contracts",
-      "date_ownership": {
-        "owner": "prime_vendor_slice",
-        "start_date_observations": [
-          "2025-10-14"
-        ],
-        "registration_date_observations": [
-          "2025-10-15"
-        ],
-        "conflicting_start_date_observations": false,
-        "conflicting_registration_date_observations": false
-      },
-      "city_record_match": "none"
-    },
-    {
-      "prime_contract_id": "CT184620268803310",
-      "agency": "Department of Parks and Recreation",
-      "prime_vendor": "AIR ENGINEERING FILTERS INC",
-      "pin": "84626C0237001",
-      "registration_date": "2025-10-15",
-      "start_date": "2025-10-15",
-      "registration_fiscal_year": 2026,
-      "contract_amount_band": "Under $100,000",
-      "award_method": "SMALL PURCHASE - UNDER $5,000",
-      "prime_vendor_mwbe_category": "Women (Non-Minority)",
-      "industry": "Goods",
-      "contract_purpose": "5BTECH-Air Filters for the HVAC System",
-      "document_code": "CT1",
-      "contract_version": "1",
-      "parent_contract_id": null,
-      "registration_lag_days": 0,
-      "registration_timing": "early_on_time",
-      "current_registered_amount": 4437.4,
-      "original_registered_amount": 4437.4,
-      "source_fiscal_years": [
-        "2026"
-      ],
-      "source": "checkbook-contracts",
-      "date_ownership": {
-        "owner": "prime_vendor_slice",
-        "start_date_observations": [
-          "2025-10-15"
-        ],
-        "registration_date_observations": [
-          "2025-10-15"
-        ],
-        "conflicting_start_date_observations": false,
-        "conflicting_registration_date_observations": false
-      },
-      "city_record_match": "none"
-    },
-    {
-      "prime_contract_id": "CT184620268803324",
-      "agency": "Department of Parks and Recreation",
-      "prime_vendor": "NCS PEARSON INC",
-      "pin": "84626C0243001",
-      "registration_date": "2025-10-15",
-      "start_date": "2025-10-15",
-      "registration_fiscal_year": 2026,
-      "contract_amount_band": "Under $100,000",
-      "award_method": "SMALL PURCHASE - UNDER $5,000",
-      "prime_vendor_mwbe_category": "Non-M/WBE",
-      "industry": "Goods",
-      "contract_purpose": "CCRC- Certiport Renewal FY26",
-      "document_code": "CT1",
-      "contract_version": "1",
-      "parent_contract_id": null,
-      "registration_lag_days": 0,
-      "registration_timing": "early_on_time",
-      "current_registered_amount": 14073.84,
-      "original_registered_amount": 14073.84,
-      "source_fiscal_years": [
-        "2026"
-      ],
-      "source": "checkbook-contracts",
-      "date_ownership": {
-        "owner": "prime_vendor_slice",
-        "start_date_observations": [
-          "2025-10-15"
-        ],
-        "registration_date_observations": [
-          "2025-10-15"
-        ],
-        "conflicting_start_date_observations": false,
-        "conflicting_registration_date_observations": false
-      },
-      "city_record_match": "none"
-    },
-    {
-      "prime_contract_id": "CT185620268802572",
-      "agency": "Department of Citywide Administrative Services",
-      "prime_vendor": "DOW JONES & COMPANY INC",
-      "pin": "85626U0007001",
-      "registration_date": "2025-10-15",
-      "start_date": "2025-07-01",
-      "registration_fiscal_year": 2026,
-      "contract_amount_band": "Under $100,000",
-      "award_method": "SUBSCRIPTION ETC PER PPB",
-      "prime_vendor_mwbe_category": "Non-M/WBE",
-      "industry": "Not Classified",
-      "contract_purpose": "Annual subscription renewal of MAS-Global Chlor-Alkali",
-      "document_code": "CT1",
-      "contract_version": "1",
-      "parent_contract_id": null,
-      "registration_lag_days": 106,
-      "registration_timing": "retroactive",
-      "current_registered_amount": 31800,
-      "original_registered_amount": 31800,
-      "source_fiscal_years": [
-        "2026"
-      ],
-      "source": "checkbook-contracts",
-      "date_ownership": {
-        "owner": "prime_vendor_slice",
-        "start_date_observations": [
-          "2025-07-01"
-        ],
-        "registration_date_observations": [
-          "2025-10-15"
-        ],
-        "conflicting_start_date_observations": false,
-        "conflicting_registration_date_observations": false
-      },
-      "city_record_match": "exact"
-    },
-    {
-      "prime_contract_id": "CTA105720268803000",
-      "agency": "Fire Department",
-      "prime_vendor": "ZHL GROUP INC",
-      "pin": "05726Z0009001",
-      "registration_date": "2025-10-15",
-      "start_date": "2025-07-01",
-      "registration_fiscal_year": 2026,
-      "contract_amount_band": "Under $100,000",
-      "award_method": "MULTIPLE AWARDS",
-      "prime_vendor_mwbe_category": "Non-M/WBE",
-      "industry": "Standardized Services",
-      "contract_purpose": "TO74064 ZHLBK-15",
-      "document_code": "CTA1",
-      "contract_version": "1",
-      "parent_contract_id": "MMA105720258802802",
-      "registration_lag_days": 106,
-      "registration_timing": "retroactive",
-      "current_registered_amount": 15341.85,
-      "original_registered_amount": 15341.85,
-      "source_fiscal_years": [
-        "2026"
-      ],
-      "source": "checkbook-contracts",
-      "date_ownership": {
-        "owner": "prime_vendor_slice",
-        "start_date_observations": [
-          "2025-07-01"
-        ],
-        "registration_date_observations": [
-          "2025-10-15"
-        ],
-        "conflicting_start_date_observations": false,
-        "conflicting_registration_date_observations": false
-      },
-      "city_record_match": "none"
-    },
-    {
-      "prime_contract_id": "CTA107220267201336",
-      "agency": "Department of Correction",
-      "prime_vendor": "AWL INDUSTRIES INC",
-      "pin": "07219P8149KXLR001",
-      "registration_date": "2025-10-15",
-      "start_date": "2023-11-17",
-      "registration_fiscal_year": 2026,
-      "contract_amount_band": "$100,000–$999,999",
-      "award_method": "MULTIPLE AWARDS",
-      "prime_vendor_mwbe_category": "Non-M/WBE",
-      "industry": "Standardized Services",
-      "contract_purpose": "West Facility Fire Alarm Replacement Supplemental",
-      "document_code": "CTA1",
-      "contract_version": "2",
-      "parent_contract_id": "MMA107220238804161",
-      "registration_lag_days": 698,
-      "registration_timing": "retroactive",
-      "current_registered_amount": 149858.1,
-      "original_registered_amount": 149858.1,
-      "source_fiscal_years": [
-        "2026"
-      ],
-      "source": "checkbook-contracts",
-      "date_ownership": {
-        "owner": "prime_vendor_slice",
-        "start_date_observations": [
-          "2023-11-17"
-        ],
-        "registration_date_observations": [
-          "2025-10-15"
-        ],
-        "conflicting_start_date_observations": false,
-        "conflicting_registration_date_observations": false
-      },
-      "city_record_match": "none"
-    },
-    {
-      "prime_contract_id": "CTA180120267200647",
-      "agency": "Department of Small Business Services",
-      "prime_vendor": "NEW YORK CITY ECONOMIC DEVELOPMENT CORPORATION",
-      "pin": "12679HPFDC",
-      "registration_date": "2025-10-15",
-      "start_date": "2020-08-02",
-      "registration_fiscal_year": 2026,
-      "contract_amount_band": "$1 million–$9.99 million",
-      "award_method": "MULTIPLE AWARDS",
-      "prime_vendor_mwbe_category": "Non-M/WBE",
-      "industry": "Construction Services",
-      "contract_purpose": "Hunts Point FDC Resiliency (61110004)",
-      "document_code": "CTA1",
-      "contract_version": "1",
-      "parent_contract_id": "MMA180120258803455",
-      "registration_lag_days": 1900,
-      "registration_timing": "retroactive",
-      "current_registered_amount": 1500000,
-      "original_registered_amount": 1500000,
-      "source_fiscal_years": [
-        "2026"
-      ],
-      "source": "checkbook-contracts",
-      "date_ownership": {
-        "owner": "prime_vendor_slice",
-        "start_date_observations": [
-          "2020-08-02"
-        ],
-        "registration_date_observations": [
-          "2025-10-15"
-        ],
-        "conflicting_start_date_observations": false,
-        "conflicting_registration_date_observations": false
-      },
-      "city_record_match": "none"
-    },
-    {
-      "prime_contract_id": "CT104020263017090",
-      "agency": "Department of Education",
-      "prime_vendor": "INSPIRE LEADERSHIP LLC",
-      "pin": null,
-      "registration_date": "2025-10-14",
-      "start_date": "2025-10-14",
-      "registration_fiscal_year": 2026,
-      "contract_amount_band": "Under $100,000",
-      "award_method": "SMALL PURCHASE - WRITTEN",
-      "prime_vendor_mwbe_category": "Non-M/WBE",
-      "industry": "Not Classified",
-      "contract_purpose": "NEGOTIATED SERVICES-SERVICES",
-      "document_code": "CT1",
-      "contract_version": "1",
-      "parent_contract_id": null,
-      "registration_lag_days": 0,
-      "registration_timing": "early_on_time",
-      "current_registered_amount": 25000,
-      "original_registered_amount": 25000,
-      "source_fiscal_years": [
-        "2026"
-      ],
-      "source": "checkbook-contracts",
-      "date_ownership": {
-        "owner": "prime_vendor_slice",
-        "start_date_observations": [
-          "2025-10-14"
-        ],
-        "registration_date_observations": [
-          "2025-10-14"
-        ],
-        "conflicting_start_date_observations": false,
-        "conflicting_registration_date_observations": false
-      },
-      "city_record_match": "cannot_evaluate_missing_pin"
-    },
-    {
-      "prime_contract_id": "CT104020263023277",
-      "agency": "Department of Education",
-      "prime_vendor": "VICTORY MUSIC & DANCE COMPANY INC",
-      "pin": null,
-      "registration_date": "2025-10-14",
-      "start_date": "2025-10-14",
-      "registration_fiscal_year": 2026,
-      "contract_amount_band": "Under $100,000",
-      "award_method": "SMALL PURCHASE - WRITTEN",
-      "prime_vendor_mwbe_category": "Non-M/WBE",
-      "industry": "Human Services",
-      "contract_purpose": "3 BIDS-SERVICES",
-      "document_code": "CT1",
-      "contract_version": "1",
-      "parent_contract_id": null,
-      "registration_lag_days": 0,
-      "registration_timing": "early_on_time",
-      "current_registered_amount": 25000,
-      "original_registered_amount": 25000,
-      "source_fiscal_years": [
-        "2026"
-      ],
-      "source": "checkbook-contracts",
-      "date_ownership": {
-        "owner": "prime_vendor_slice",
-        "start_date_observations": [
-          "2025-10-14"
-        ],
-        "registration_date_observations": [
-          "2025-10-14"
-        ],
-        "conflicting_start_date_observations": false,
-        "conflicting_registration_date_observations": false
-      },
-      "city_record_match": "cannot_evaluate_missing_pin"
-    },
-    {
-      "prime_contract_id": "CT104020263025268",
-      "agency": "Department of Education",
-      "prime_vendor": "G8 CONSULTING GROUP INC",
-      "pin": null,
-      "registration_date": "2025-10-14",
-      "start_date": "2025-10-14",
-      "registration_fiscal_year": 2026,
-      "contract_amount_band": "Under $100,000",
-      "award_method": "SMALL PURCHASE - WRITTEN",
-      "prime_vendor_mwbe_category": "Hispanic American",
-      "industry": "Human Services",
-      "contract_purpose": "MWBE-SERVICES",
-      "document_code": "CT1",
-      "contract_version": "1",
-      "parent_contract_id": null,
-      "registration_lag_days": 0,
-      "registration_timing": "early_on_time",
-      "current_registered_amount": 25000,
-      "original_registered_amount": 25000,
-      "source_fiscal_years": [
-        "2026"
-      ],
-      "source": "checkbook-contracts",
-      "date_ownership": {
-        "owner": "prime_vendor_slice",
-        "start_date_observations": [
-          "2025-10-14"
-        ],
-        "registration_date_observations": [
-          "2025-10-14"
-        ],
-        "conflicting_start_date_observations": false,
-        "conflicting_registration_date_observations": false
-      },
-      "city_record_match": "cannot_evaluate_missing_pin"
-    },
-    {
-      "prime_contract_id": "CT104020263027893",
-      "agency": "Department of Education",
-      "prime_vendor": "MINDFULNESS & SOCIAL EMOTIONAL WELLNESS CONSULTING LLC",
-      "pin": null,
-      "registration_date": "2025-10-14",
-      "start_date": "2025-10-14",
-      "registration_fiscal_year": 2026,
-      "contract_amount_band": "Under $100,000",
-      "award_method": "SMALL PURCHASE - WRITTEN",
-      "prime_vendor_mwbe_category": "Asian American",
-      "industry": "Human Services",
-      "contract_purpose": "MWBE-SERVICES",
-      "document_code": "CT1",
-      "contract_version": "1",
-      "parent_contract_id": null,
-      "registration_lag_days": 0,
-      "registration_timing": "early_on_time",
-      "current_registered_amount": 25000,
-      "original_registered_amount": 25000,
-      "source_fiscal_years": [
-        "2026"
-      ],
-      "source": "checkbook-contracts",
-      "date_ownership": {
-        "owner": "prime_vendor_slice",
-        "start_date_observations": [
-          "2025-10-14"
-        ],
-        "registration_date_observations": [
-          "2025-10-14"
-        ],
-        "conflicting_start_date_observations": false,
-        "conflicting_registration_date_observations": false
-      },
-      "city_record_match": "cannot_evaluate_missing_pin"
-    },
-    {
-      "prime_contract_id": "CT104020263029033",
-      "agency": "Department of Education",
-      "prime_vendor": "FIVE4FIVE FILMS LLC",
-      "pin": null,
-      "registration_date": "2025-10-14",
-      "start_date": "2025-10-14",
-      "registration_fiscal_year": 2026,
-      "contract_amount_band": "Under $100,000",
-      "award_method": "SMALL PURCHASE - WRITTEN",
-      "prime_vendor_mwbe_category": "Black American",
-      "industry": "Human Services",
-      "contract_purpose": "3 BIDS-SERVICES",
-      "document_code": "CT1",
-      "contract_version": "1",
-      "parent_contract_id": null,
-      "registration_lag_days": 0,
-      "registration_timing": "early_on_time",
-      "current_registered_amount": 25000,
-      "original_registered_amount": 25000,
-      "source_fiscal_years": [
-        "2026"
-      ],
-      "source": "checkbook-contracts",
-      "date_ownership": {
-        "owner": "prime_vendor_slice",
-        "start_date_observations": [
-          "2025-10-14"
-        ],
-        "registration_date_observations": [
-          "2025-10-14"
-        ],
-        "conflicting_start_date_observations": false,
-        "conflicting_registration_date_observations": false
-      },
-      "city_record_match": "cannot_evaluate_missing_pin"
-    },
-    {
-      "prime_contract_id": "CT104020263031970",
-      "agency": "Department of Education",
-      "prime_vendor": "RING OF HOPE CORPORATION",
-      "pin": null,
-      "registration_date": "2025-10-14",
-      "start_date": "2025-10-14",
-      "registration_fiscal_year": 2026,
-      "contract_amount_band": "Under $100,000",
-      "award_method": "SMALL PURCHASE - WRITTEN",
-      "prime_vendor_mwbe_category": "Non-M/WBE",
-      "industry": "Human Services",
-      "contract_purpose": "3 BIDS-SERVICES",
-      "document_code": "CT1",
-      "contract_version": "1",
-      "parent_contract_id": null,
-      "registration_lag_days": 0,
-      "registration_timing": "early_on_time",
-      "current_registered_amount": 25000,
-      "original_registered_amount": 25000,
-      "source_fiscal_years": [
-        "2026"
-      ],
-      "source": "checkbook-contracts",
-      "date_ownership": {
-        "owner": "prime_vendor_slice",
-        "start_date_observations": [
-          "2025-10-14"
-        ],
-        "registration_date_observations": [
-          "2025-10-14"
-        ],
-        "conflicting_start_date_observations": false,
-        "conflicting_registration_date_observations": false
-      },
-      "city_record_match": "cannot_evaluate_missing_pin"
-    },
-    {
-      "prime_contract_id": "CT104020263032075",
-      "agency": "Department of Education",
-      "prime_vendor": "BADJI NY LLC",
-      "pin": null,
-      "registration_date": "2025-10-14",
-      "start_date": "2025-10-14",
-      "registration_fiscal_year": 2026,
-      "contract_amount_band": "Under $100,000",
-      "award_method": "SMALL PURCHASE - WRITTEN",
-      "prime_vendor_mwbe_category": "Black American",
-      "industry": "Human Services",
-      "contract_purpose": "MWBE-SERVICES",
-      "document_code": "CT1",
-      "contract_version": "1",
-      "parent_contract_id": null,
-      "registration_lag_days": 0,
-      "registration_timing": "early_on_time",
-      "current_registered_amount": 25000,
-      "original_registered_amount": 25000,
-      "source_fiscal_years": [
-        "2026"
-      ],
-      "source": "checkbook-contracts",
-      "date_ownership": {
-        "owner": "prime_vendor_slice",
-        "start_date_observations": [
-          "2025-10-14"
-        ],
-        "registration_date_observations": [
-          "2025-10-14"
-        ],
-        "conflicting_start_date_observations": false,
-        "conflicting_registration_date_observations": false
-      },
-      "city_record_match": "cannot_evaluate_missing_pin"
-    },
-    {
-      "prime_contract_id": "CT104020263032091",
-      "agency": "Department of Education",
-      "prime_vendor": "LEAP EDUCATIONAL CONSULTING INC",
-      "pin": null,
-      "registration_date": "2025-10-14",
-      "start_date": "2025-10-14",
-      "registration_fiscal_year": 2026,
-      "contract_amount_band": "Under $100,000",
-      "award_method": "SMALL PURCHASE - WRITTEN",
-      "prime_vendor_mwbe_category": "Hispanic American",
-      "industry": "Not Classified",
-      "contract_purpose": "MWBE-SERVICES",
-      "document_code": "CT1",
-      "contract_version": "1",
-      "parent_contract_id": null,
-      "registration_lag_days": 0,
-      "registration_timing": "early_on_time",
-      "current_registered_amount": 25000,
-      "original_registered_amount": 25000,
-      "source_fiscal_years": [
-        "2026"
-      ],
-      "source": "checkbook-contracts",
-      "date_ownership": {
-        "owner": "prime_vendor_slice",
-        "start_date_observations": [
-          "2025-10-14"
-        ],
-        "registration_date_observations": [
-          "2025-10-14"
-        ],
-        "conflicting_start_date_observations": false,
-        "conflicting_registration_date_observations": false
-      },
-      "city_record_match": "cannot_evaluate_missing_pin"
-    },
-    {
-      "prime_contract_id": "CT104020263032181",
-      "agency": "Department of Education",
-      "prime_vendor": "FYREZONE ENTERTAINMENT INC",
-      "pin": null,
-      "registration_date": "2025-10-14",
-      "start_date": "2025-10-14",
-      "registration_fiscal_year": 2026,
-      "contract_amount_band": "Under $100,000",
-      "award_method": "SMALL PURCHASE - WRITTEN",
-      "prime_vendor_mwbe_category": "Black American",
-      "industry": "Human Services",
-      "contract_purpose": "MWBE-SERVICES",
-      "document_code": "CT1",
-      "contract_version": "1",
-      "parent_contract_id": null,
-      "registration_lag_days": 0,
-      "registration_timing": "early_on_time",
-      "current_registered_amount": 25000,
-      "original_registered_amount": 25000,
-      "source_fiscal_years": [
-        "2026"
-      ],
-      "source": "checkbook-contracts",
-      "date_ownership": {
-        "owner": "prime_vendor_slice",
-        "start_date_observations": [
-          "2025-10-14"
-        ],
-        "registration_date_observations": [
-          "2025-10-14"
-        ],
-        "conflicting_start_date_observations": false,
-        "conflicting_registration_date_observations": false
-      },
-      "city_record_match": "cannot_evaluate_missing_pin"
-    },
-    {
-      "prime_contract_id": "CT104020263032278",
-      "agency": "Department of Education",
-      "prime_vendor": "JEM GAMES LLC",
-      "pin": null,
-      "registration_date": "2025-10-14",
-      "start_date": "2025-10-14",
-      "registration_fiscal_year": 2026,
-      "contract_amount_band": "Under $100,000",
-      "award_method": "SMALL PURCHASE - WRITTEN",
-      "prime_vendor_mwbe_category": "Hispanic American",
-      "industry": "Human Services",
-      "contract_purpose": "MWBE-SERVICES",
-      "document_code": "CT1",
-      "contract_version": "1",
-      "parent_contract_id": null,
-      "registration_lag_days": 0,
-      "registration_timing": "early_on_time",
-      "current_registered_amount": 25000,
-      "original_registered_amount": 25000,
-      "source_fiscal_years": [
-        "2026"
-      ],
-      "source": "checkbook-contracts",
-      "date_ownership": {
-        "owner": "prime_vendor_slice",
-        "start_date_observations": [
-          "2025-10-14"
-        ],
-        "registration_date_observations": [
-          "2025-10-14"
-        ],
-        "conflicting_start_date_observations": false,
-        "conflicting_registration_date_observations": false
-      },
-      "city_record_match": "cannot_evaluate_missing_pin"
-    },
-    {
-      "prime_contract_id": "CT104020263032323",
-      "agency": "Department of Education",
-      "prime_vendor": "TBDG LLC",
-      "pin": null,
-      "registration_date": "2025-10-14",
-      "start_date": "2025-10-14",
-      "registration_fiscal_year": 2026,
-      "contract_amount_band": "Under $100,000",
-      "award_method": "SMALL PURCHASE - WRITTEN",
-      "prime_vendor_mwbe_category": "Black American",
-      "industry": "Human Services",
-      "contract_purpose": "MWBE-SERVICES",
-      "document_code": "CT1",
-      "contract_version": "1",
-      "parent_contract_id": null,
-      "registration_lag_days": 0,
-      "registration_timing": "early_on_time",
-      "current_registered_amount": 25000,
-      "original_registered_amount": 25000,
-      "source_fiscal_years": [
-        "2026"
-      ],
-      "source": "checkbook-contracts",
-      "date_ownership": {
-        "owner": "prime_vendor_slice",
-        "start_date_observations": [
-          "2025-10-14"
-        ],
-        "registration_date_observations": [
-          "2025-10-14"
-        ],
-        "conflicting_start_date_observations": false,
-        "conflicting_registration_date_observations": false
-      },
-      "city_record_match": "cannot_evaluate_missing_pin"
-    },
-    {
-      "prime_contract_id": "CT104020263032355",
-      "agency": "Department of Education",
-      "prime_vendor": "RESEARCH FOUNDATION OF THE CITY UNIVERSITY OF NEW YORK",
-      "pin": null,
-      "registration_date": "2025-10-14",
-      "start_date": "2025-10-14",
-      "registration_fiscal_year": 2026,
-      "contract_amount_band": "Under $100,000",
-      "award_method": "SMALL PURCHASE - WRITTEN",
-      "prime_vendor_mwbe_category": "Non-M/WBE",
-      "industry": "Not Classified",
-      "contract_purpose": "COMPETITIVE GRANT-SERVICES",
-      "document_code": "CT1",
-      "contract_version": "1",
-      "parent_contract_id": null,
-      "registration_lag_days": 0,
-      "registration_timing": "early_on_time",
-      "current_registered_amount": 25000,
-      "original_registered_amount": 25000,
-      "source_fiscal_years": [
-        "2026"
-      ],
-      "source": "checkbook-contracts",
-      "date_ownership": {
-        "owner": "prime_vendor_slice",
-        "start_date_observations": [
-          "2025-10-14"
-        ],
-        "registration_date_observations": [
-          "2025-10-14"
-        ],
-        "conflicting_start_date_observations": false,
-        "conflicting_registration_date_observations": false
-      },
-      "city_record_match": "cannot_evaluate_missing_pin"
-    },
-    {
-      "prime_contract_id": "CT104020263032470",
-      "agency": "Department of Education",
-      "prime_vendor": "HNGEATS LLC",
-      "pin": null,
-      "registration_date": "2025-10-14",
-      "start_date": "2025-10-14",
-      "registration_fiscal_year": 2026,
-      "contract_amount_band": "Under $100,000",
-      "award_method": "SMALL PURCHASE - WRITTEN",
-      "prime_vendor_mwbe_category": "Non-M/WBE",
-      "industry": "Human Services",
-      "contract_purpose": "NEGOTIATED SERVICES-SERVICES",
-      "document_code": "CT1",
-      "contract_version": "1",
-      "parent_contract_id": null,
-      "registration_lag_days": 0,
-      "registration_timing": "early_on_time",
-      "current_registered_amount": 25000,
-      "original_registered_amount": 25000,
-      "source_fiscal_years": [
-        "2026"
-      ],
-      "source": "checkbook-contracts",
-      "date_ownership": {
-        "owner": "prime_vendor_slice",
-        "start_date_observations": [
-          "2025-10-14"
-        ],
-        "registration_date_observations": [
-          "2025-10-14"
-        ],
-        "conflicting_start_date_observations": false,
-        "conflicting_registration_date_observations": false
-      },
-      "city_record_match": "cannot_evaluate_missing_pin"
-    },
-    {
-      "prime_contract_id": "CT104020263032628",
-      "agency": "Department of Education",
-      "prime_vendor": "MASTERMIND CONNECT",
-      "pin": null,
-      "registration_date": "2025-10-14",
-      "start_date": "2025-10-14",
-      "registration_fiscal_year": 2026,
-      "contract_amount_band": "Under $100,000",
-      "award_method": "SMALL PURCHASE - WRITTEN",
-      "prime_vendor_mwbe_category": "Hispanic American",
-      "industry": "Human Services",
-      "contract_purpose": "MWBE-SERVICES",
-      "document_code": "CT1",
-      "contract_version": "1",
-      "parent_contract_id": null,
-      "registration_lag_days": 0,
-      "registration_timing": "early_on_time",
-      "current_registered_amount": 25000,
-      "original_registered_amount": 25000,
-      "source_fiscal_years": [
-        "2026"
-      ],
-      "source": "checkbook-contracts",
-      "date_ownership": {
-        "owner": "prime_vendor_slice",
-        "start_date_observations": [
-          "2025-10-14"
-        ],
-        "registration_date_observations": [
-          "2025-10-14"
-        ],
-        "conflicting_start_date_observations": false,
-        "conflicting_registration_date_observations": false
-      },
-      "city_record_match": "cannot_evaluate_missing_pin"
-    },
-    {
-      "prime_contract_id": "CT104020263032802",
-      "agency": "Department of Education",
-      "prime_vendor": "EPS OPERATIONS LLC",
-      "pin": null,
-      "registration_date": "2025-10-14",
-      "start_date": "2025-10-14",
-      "registration_fiscal_year": 2026,
-      "contract_amount_band": "Under $100,000",
-      "award_method": "SMALL PURCHASE - WRITTEN",
-      "prime_vendor_mwbe_category": "Non-M/WBE",
-      "industry": "Human Services",
-      "contract_purpose": "SOLE VENDOR-COMMODITIES",
-      "document_code": "CT1",
-      "contract_version": "1",
-      "parent_contract_id": null,
-      "registration_lag_days": 0,
-      "registration_timing": "early_on_time",
-      "current_registered_amount": 25000,
-      "original_registered_amount": 25000,
-      "source_fiscal_years": [
-        "2026"
-      ],
-      "source": "checkbook-contracts",
-      "date_ownership": {
-        "owner": "prime_vendor_slice",
-        "start_date_observations": [
-          "2025-10-14"
-        ],
-        "registration_date_observations": [
-          "2025-10-14"
-        ],
-        "conflicting_start_date_observations": false,
-        "conflicting_registration_date_observations": false
-      },
-      "city_record_match": "cannot_evaluate_missing_pin"
-    },
-    {
-      "prime_contract_id": "CT104020263033080",
-      "agency": "Department of Education",
-      "prime_vendor": "CADET HOOPS BASKEBALL",
-      "pin": null,
-      "registration_date": "2025-10-14",
-      "start_date": "2025-10-14",
-      "registration_fiscal_year": 2026,
-      "contract_amount_band": "Under $100,000",
-      "award_method": "SMALL PURCHASE - WRITTEN",
-      "prime_vendor_mwbe_category": "Non-M/WBE",
-      "industry": "Human Services",
-      "contract_purpose": "3 BIDS-SERVICES",
-      "document_code": "CT1",
-      "contract_version": "1",
-      "parent_contract_id": null,
-      "registration_lag_days": 0,
-      "registration_timing": "early_on_time",
-      "current_registered_amount": 25000,
-      "original_registered_amount": 25000,
-      "source_fiscal_years": [
-        "2026"
-      ],
-      "source": "checkbook-contracts",
-      "date_ownership": {
-        "owner": "prime_vendor_slice",
-        "start_date_observations": [
-          "2025-10-14"
-        ],
-        "registration_date_observations": [
-          "2025-10-14"
-        ],
-        "conflicting_start_date_observations": false,
-        "conflicting_registration_date_observations": false
-      },
-      "city_record_match": "cannot_evaluate_missing_pin"
-    },
-    {
-      "prime_contract_id": "CT104020263033109",
-      "agency": "Department of Education",
-      "prime_vendor": "SPANISH STUDY ABROAD LLC",
-      "pin": null,
-      "registration_date": "2025-10-14",
-      "start_date": "2025-10-14",
-      "registration_fiscal_year": 2026,
-      "contract_amount_band": "Under $100,000",
-      "award_method": "SMALL PURCHASE - WRITTEN",
-      "prime_vendor_mwbe_category": "Non-M/WBE",
-      "industry": "Not Classified",
-      "contract_purpose": "3 BIDS-SERVICES",
-      "document_code": "CT1",
-      "contract_version": "1",
-      "parent_contract_id": null,
-      "registration_lag_days": 0,
-      "registration_timing": "early_on_time",
-      "current_registered_amount": 25000,
-      "original_registered_amount": 25000,
-      "source_fiscal_years": [
-        "2026"
-      ],
-      "source": "checkbook-contracts",
-      "date_ownership": {
-        "owner": "prime_vendor_slice",
-        "start_date_observations": [
-          "2025-10-14"
-        ],
-        "registration_date_observations": [
-          "2025-10-14"
-        ],
-        "conflicting_start_date_observations": false,
-        "conflicting_registration_date_observations": false
-      },
-      "city_record_match": "cannot_evaluate_missing_pin"
-    },
-    {
-      "prime_contract_id": "CT104020263033204",
-      "agency": "Department of Education",
-      "prime_vendor": "Create to Connect LLC",
-      "pin": null,
-      "registration_date": "2025-10-14",
-      "start_date": "2025-10-14",
-      "registration_fiscal_year": 2026,
-      "contract_amount_band": "Under $100,000",
-      "award_method": "SMALL PURCHASE - WRITTEN",
-      "prime_vendor_mwbe_category": "Women (Non-Minority)",
-      "industry": "Human Services",
-      "contract_purpose": "3 BIDS-SERVICES",
-      "document_code": "CT1",
-      "contract_version": "1",
-      "parent_contract_id": null,
-      "registration_lag_days": 0,
-      "registration_timing": "early_on_time",
-      "current_registered_amount": 25000,
-      "original_registered_amount": 25000,
-      "source_fiscal_years": [
-        "2026"
-      ],
-      "source": "checkbook-contracts",
-      "date_ownership": {
-        "owner": "prime_vendor_slice",
-        "start_date_observations": [
-          "2025-10-14"
-        ],
-        "registration_date_observations": [
-          "2025-10-14"
-        ],
-        "conflicting_start_date_observations": false,
-        "conflicting_registration_date_observations": false
-      },
-      "city_record_match": "cannot_evaluate_missing_pin"
-    },
-    {
-      "prime_contract_id": "CT104020263033231",
-      "agency": "Department of Education",
-      "prime_vendor": "ABADA- CAPOEIRA",
-      "pin": null,
-      "registration_date": "2025-10-14",
-      "start_date": "2025-10-14",
-      "registration_fiscal_year": 2026,
-      "contract_amount_band": "Under $100,000",
-      "award_method": "SMALL PURCHASE - WRITTEN",
-      "prime_vendor_mwbe_category": "Non-M/WBE",
-      "industry": "Human Services",
-      "contract_purpose": "NEGOTIATED SERVICES-SERVICES",
-      "document_code": "CT1",
-      "contract_version": "1",
-      "parent_contract_id": null,
-      "registration_lag_days": 0,
-      "registration_timing": "early_on_time",
-      "current_registered_amount": 25000,
-      "original_registered_amount": 25000,
-      "source_fiscal_years": [
-        "2026"
-      ],
-      "source": "checkbook-contracts",
-      "date_ownership": {
-        "owner": "prime_vendor_slice",
-        "start_date_observations": [
-          "2025-10-14"
-        ],
-        "registration_date_observations": [
-          "2025-10-14"
         ],
         "conflicting_start_date_observations": false,
         "conflicting_registration_date_observations": false

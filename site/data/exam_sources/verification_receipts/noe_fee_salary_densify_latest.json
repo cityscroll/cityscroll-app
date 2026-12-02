@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "source_contract_id": "dcas-noe-fee-salary-densify",
-  "verified_at": "2026-12-01",
-  "verified_at_utc": "2026-12-01T18:06:11.156Z",
+  "verified_at": "2026-12-02",
+  "verified_at_utc": "2026-12-02T14:54:55.400Z",
   "fee_salary_non_null_before": {
-    "total": 226,
-    "both": 34,
-    "rate": 0.1504424778761062
-  },
-  "fee_salary_non_null_after": {
     "total": 226,
     "both": 43,
     "rate": 0.1902654867256637
+  },
+  "fee_salary_non_null_after": {
+    "total": 226,
+    "both": 52,
+    "rate": 0.23008849557522124
   },
   "densify_records": 19,
   "densify_applied": 9,

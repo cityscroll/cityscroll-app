@@ -1,4 +1,6 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":9,"first_ordinal":14832,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"a8794d9cf51bc536","shard":9,"first_ordinal":14837,"entries":[
+{"s":"BARBAD CHAMBER ORCHESTRA","n":[["BARBAD CHAMBER ORCHESTRA INC",1]],"x":{"irs":{"r":1,"i":["134164450"],"z":["10021"]}}},
+{"s":"BARBADIAN EX POLICE ASSOCIATION","n":[["BARBADIAN EX POLICE ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["850514376"],"z":["11213"]}}},
 {"s":"BARBADOS CANCER ASSOCIATION USA INC-BACA","n":[["BARBADOS CANCER ASSOCIATION USA INC-BACA",1]],"x":{"irs":{"r":1,"i":["202104050"],"z":["11202"]}}},
 {"s":"BARBADOS DIASPORA COLLABORATIVE USA - BDC USA -","n":[["BARBADOS DIASPORA COLLABORATIVE USA - BDC USA - INC",1]],"x":{"irs":{"r":1,"i":["461694268"],"z":["10607"]}}},
 {"s":"BARBADOS NURSES ASSOCIATION OF AMERICA","n":[["BARBADOS NURSES ASSOCIATION OF AMERICA INC",1]],"x":{"irs":{"r":1,"i":["136616424"],"z":["11203"]}}},
@@ -163,7 +165,7 @@
 {"s":"BARRACKS ROAD PRIMARY SCHOOL ALUMNI ASSOCIATION","n":[["BARRACKS ROAD PRIMARY SCHOOL ALUMNI ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["922730837"],"z":["11590"]}}},
 {"s":"BARRCREST CONSULTING","n":[["Barrcrest Consulting, LLC",1]],"x":{"sbs":{"r":1,"i":["101516"],"z":["11743"],"p":["WBE"]}}},
 {"s":"BARRE CENTER PRESBYTERIAN CHURCH","n":[["BARRE CENTER PRESBYTERIAN CHURCH",1]],"x":{"irs":{"r":1,"i":["161174563"],"z":["14411"]}}},
-{"s":"BARRE STONE PRODUCTS","n":[["Barre Stone Products, Inc.",1]],"x":{"dol":{"r":1,"i":["25-646ZN-CR"],"z":["14411"]}}},
+{"s":"BARRE STONE PRODUCTS","n":[["Barre Stone Products, Inc.",1]],"x":{"dol":{"r":1,"i":["26-646ZN-CR"],"z":["14411"]}}},
 {"s":"BARREL RACERS OF WESTERN NEW YORK","n":[["BARREL RACERS OF WESTERN NEW YORK",1]],"x":{"irs":{"r":1,"i":["260002701"],"z":["14057"]}}},
 {"s":"BARRELNATION MINISTRIES INTERNATIONAL","n":[["BARRELNATION MINISTRIES INTERNATIONAL USA INC",1]],"x":{"irs":{"r":1,"i":["882357690"],"z":["11411"]}}},
 {"s":"BARRELS OF JOY","n":[["BARRELS OF JOY INC",1]],"x":{"irs":{"r":1,"i":["334310239"],"z":["11552"]}}},
@@ -176,7 +178,7 @@
 {"s":"BARRETT ENTERPRISES","n":[["BARRETT ENTERPRISES",1]],"x":{"dol":{"r":1,"i":["25-65BEC-CR"],"z":["12010"]}}},
 {"s":"BARRETT LENDING","n":[["BARRETT LENDING CORPORATION",1]],"x":{"irs":{"r":1,"i":["273314095"],"z":["10512"]}}},
 {"s":"BARRETT PAVING MATERIALS","n":[["Barrett Paving Materials Inc.",1]],"x":{"dol":{"r":1,"i":["24-63HCP-CR"],"z":["45015"]}}},
-{"s":"BARRETT ROOFS","n":[["BARRETT ROOFS, INC.",1]],"x":{"dol":{"r":1,"i":["25-64S85-CR"],"z":["07033"]}}},
+{"s":"BARRETT ROOFS","n":[["BARRETT ROOFS, INC.",1]],"x":{"dol":{"r":1,"i":["26-64S85-CR"],"z":["07033"]}}},
 {"s":"BARRIE A DEEDEE WIGMORE FOUNDATION","n":[["BARRIE A & DEEDEE WIGMORE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["132967487"],"z":["10023"]}}},
 {"s":"BARRIE AND MARK HANDELMAN FAMILY FOUNDATION","n":[["BARRIE AND MARK HANDELMAN FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["222782416"],"z":["12309"]}}},
 {"s":"BARRIER BEACH ASSOCIATION","n":[["BARRIER BEACH ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["112612232"],"z":["11702"]}}},
@@ -247,7 +249,7 @@
 {"s":"BARTLETT FOUNDATION","n":[["BARTLETT FOUNDATION INC",2],["BARTLETT FOUNDATION",1]],"x":{"cbr":{"r":1,"a":176250,"l":"2024-10-22","i":["CT112520258803160"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["BARTLETT FOUNDATION"]},"irs":{"r":1,"i":["900952784"],"z":["11412"]}}},
 {"s":"BARTLETT LAWN AND LANDSCAPE","n":[["BARTLETT LAWN AND LANDSCAPE",1]],"x":{"dol":{"r":1,"i":["25-65YAG-CR"],"z":["14612"]}}},
 {"s":"BARTLETT SERVICES","n":[["Bartlett Services, Inc.",1]],"x":{"ocp":{"r":1,"a":214275,"l":"2005-09-15","i":["20050908018"]}}},
-{"s":"BARTLETT TREE EXPERTS","d":[["Bartlett Tree Experts",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-64JHR-CR"],"z":["06902"]}}},
+{"s":"BARTLETT TREE EXPERTS","d":[["Bartlett Tree Experts",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["26-64JHR-CR"],"z":["06902"]}}},
 {"s":"BARTLETT WELL DRILLING","n":[["Bartlett Well Drilling LLC",1]],"x":{"dol":{"r":1,"i":["26-69G5S-CR"],"z":["14505"]}}},
 {"s":"BARTON COMMUNITY CLUB","n":[["BARTON COMMUNITY CLUB INC",1]],"x":{"irs":{"r":1,"i":["237312609"],"z":["13734"]}}},
 {"s":"BARTON HOSE","n":[["BARTON HOSE COMPANY",1]],"x":{"irs":{"r":1,"i":["261363786"],"z":["13328"]}}},
@@ -416,7 +418,7 @@
 {"s":"BATTERY DANCE","n":[["BATTERY DANCE CORPORATION",4]],"x":{"cbr":{"r":1,"a":90000,"l":"2026-05-19","i":["MA104020269676660"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-05-19","i":["MA104020269676660"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["BATTERY DANCE CORPORATION"]},"irs":{"r":1,"i":["237418859"],"z":["10013"]}}},
 {"s":"BATTERY PARK CITY DAY NURSERY","n":[["BATTERY PARK CITY DAY NURSERY INC",3]],"x":{"cbr":{"r":1,"a":2300270,"l":"2026-09-09","i":["CT104020279758415"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-09-09","i":["CT104020279758415"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["BATTERY PARK CITY DAY NURSERY INC"]}}},
 {"s":"BATTERY PARK CITY PARKS CONSERVANCY","n":[["BATTERY PARK CITY PARKS CONSERVANCY CORPORATION",1]],"x":{"irs":{"r":1,"i":["133449909"],"z":["10280"]}}},
-{"s":"BATTERY PARK CONSTRUCTORS","n":[["BATTERY PARK CONSTRUCTORS LLC",1]],"x":{"dol":{"r":1,"i":["24-64NDI-CR"],"z":["10004"]}}},
+{"s":"BATTERY PARK CONSTRUCTORS","n":[["Battery Park Constructors LLC",1]],"x":{"dol":{"r":1,"i":["26-64NDI-CR"],"z":["10004"]}}},
 {"s":"BATTERY PARK RESIDENTS ACTION","n":[["BATTERY PARK RESIDENTS ACTION CORPORATION",1]],"x":{"irs":{"r":1,"i":["465296396"],"z":["10038"]}}},
 {"s":"BATTERY RESEARCH TESTING","n":[["Battery Research & Testing, Inc.",1]],"x":{"dol":{"r":1,"i":["26-66CFI-CR"],"z":["13126"]}}},
 {"s":"BATTERY TO BRIDGES COALITION","n":[["BATTERY TO BRIDGES COALITION INC",1]],"x":{"irs":{"r":1,"i":["852522079"],"z":["10009"]}}},
@@ -1032,7 +1034,7 @@
 {"s":"BEDFORD FIRE CO I","n":[["BEDFORD FIRE CO I",1]],"x":{"irs":{"r":1,"i":["134154086"],"z":["10506"]}}},
 {"s":"BEDFORD FOUNDATION","n":[["BEDFORD FOUNDATION",1]],"x":{"irs":{"r":1,"i":["451496360"],"z":["10012"]}}},
 {"s":"BEDFORD FREE LIBRARY","n":[["BEDFORD FREE LIBRARY",1]],"x":{"irs":{"r":1,"i":["131739918"],"z":["10506"]}}},
-{"s":"BEDFORD FREEMAN WORTH PUBLISHING GROUP","n":[["BEDFORD FREEMAN & WORTH PUBLISHING GROUP LLC",4]],"x":{"cbr":{"r":2,"a":2791979,"l":"2026-08-10","i":["CT104020273006098","MA104020269675522"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-08-10","i":["CT104020273006098","MA104020269675522"],"m":["Non-M/WBE"]}}},
+{"s":"BEDFORD FREEMAN WORTH PUBLISHING GROUP","n":[["BEDFORD FREEMAN & WORTH PUBLISHING GROUP LLC",3]],"x":{"cbr":{"r":2,"a":2791979,"l":"2026-08-10","i":["CT104020273006098","MA104020269675522"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-08-10","i":["CT104020273006098"],"m":["Non-M/WBE"]}}},
 {"s":"BEDFORD GARDEN CLUB","n":[["BEDFORD GARDEN CLUB",1]],"x":{"irs":{"r":1,"i":["136137227"],"z":["10506"]}}},
 {"s":"BEDFORD GOLF AND TENNIS CLUB","n":[["BEDFORD GOLF AND TENNIS CLUB",1]],"x":{"irs":{"r":1,"i":["131767014"],"z":["10506"]}}},
 {"s":"BEDFORD HARRISON DAY CARE CENTER","n":[["Bedford Harrison Day Care Center, Inc.",1]],"x":{"ocp":{"r":1,"a":1869315,"l":"2003-10-03","i":["20030925019"]}}},
@@ -1707,7 +1709,5 @@
 {"s":"BENSONHURST REDEVELOPMENT","n":[["Bensonhurst Redevelopment Corporation",1]],"x":{"ocp":{"r":1,"a":34750,"l":"2004-05-03","i":["20040426004"]}}},
 {"s":"BENSONS CARES","n":[["BENSONS CARES INC",1]],"x":{"irs":{"r":1,"i":["464729112"],"z":["12065"]}}},
 {"s":"BENT ON LEARNING","n":[["BENT ON LEARNING",2],["BENT ON LEARNING INC",1]],"x":{"cbr":{"r":1,"a":150000,"l":"2025-08-05","i":["MA104020269674665"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["BENT ON LEARNING"]},"irs":{"r":1,"i":["542154416"],"z":["10004"]}}},
-{"s":"BENTALLGREENOAK ASIA GP IV","n":[["BENTALLGREENOAK ASIA GP IV  LP",1]],"x":{"dbe":{"r":1,"i":["BENTALLGREENOAK ASIA GP IV  LP"]}}},
-{"s":"BENTEL AND BENTEL ARCHITECTS/PLANNERS","n":[["Bentel  and  Bentel Architects/Planners LLP",1]],"x":{"ocp":{"r":1,"a":4000000,"l":"2010-05-06","i":["20100429011"]}}},
-{"s":"BENTHAM FOUNDATION","n":[["BENTHAM FOUNDATION",1]],"x":{"irs":{"r":1,"i":["223282517"],"z":["13204"]}}}
+{"s":"BENTALLGREENOAK ASIA GP IV","n":[["BENTALLGREENOAK ASIA GP IV  LP",1]],"x":{"dbe":{"r":1,"i":["BENTALLGREENOAK ASIA GP IV  LP"]}}}
 ]}

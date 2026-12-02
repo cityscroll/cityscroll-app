@@ -3,11 +3,11 @@
     "id": "dcas-open-competitive",
     "name": "DCAS Open Competitive Exams for Anyone",
     "url": "https://www.nyc.gov/site/dcas/employment/exam-schedules-open-competitive-exams.page",
-    "verified_at": "2026-12-01",
+    "verified_at": "2026-12-02",
     "refresh_cadence": "Check daily while an application window is open; DCAS publishes a monthly schedule and may amend individual NOEs between releases.",
     "stale_after_days": 35,
     "method": "The published schedule table is read directly and cross-checked against the OASys active-exam listing. Reviewed Notice of Examination prose from the previous snapshot is carried forward only while the exam and its filing window are unchanged.",
-    "fetched_at": "2026-12-01"
+    "fetched_at": "2026-12-02"
   },
   "records": [
     {
@@ -23,6 +23,79 @@
       "test_method": "Education and experience exam"
     },
     {
+      "exam_number": "7019",
+      "title": "City Tax Auditor",
+      "eligibility": "open_competitive",
+      "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277019000.pdf",
+      "application_start": "2026-12-02",
+      "application_end": "2026-12-22",
+      "fee": 68,
+      "salary_min": 52791,
+      "salary_note": "Current minimum annual salary",
+      "test_method": "Education and experience exam"
+    },
+    {
+      "exam_number": "7020",
+      "title": "Civil Engineer",
+      "eligibility": "open_competitive",
+      "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277020000.pdf",
+      "application_start": "2026-12-02",
+      "application_end": "2026-12-22",
+      "fee": 91,
+      "salary_min": 83610,
+      "salary_note": "Current minimum annual salary",
+      "test_method": "Education and experience exam"
+    },
+    {
+      "exam_number": "7305",
+      "title": "Environmental Police Officer",
+      "eligibility": "open_competitive",
+      "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277305000.pdf",
+      "application_start": "2026-12-02",
+      "application_end": "2026-12-22",
+      "fee": 68,
+      "salary_min": 52333,
+      "salary_max": 80391,
+      "salary_note": "Current minimum annual salary",
+      "test_method": "Multiple-choice test"
+    },
+    {
+      "exam_number": "7038",
+      "title": "Housing Development Specialist",
+      "eligibility": "open_competitive",
+      "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277038000.pdf",
+      "application_start": "2026-12-02",
+      "application_end": "2026-12-22",
+      "fee": 82,
+      "salary_min": 66330,
+      "salary_note": "Current minimum annual salary",
+      "test_method": "Education and experience exam"
+    },
+    {
+      "exam_number": "7039",
+      "title": "Inspector (Boilers)",
+      "eligibility": "open_competitive",
+      "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277039000.pdf",
+      "application_start": "2026-12-02",
+      "application_end": "2026-12-22",
+      "fee": 68,
+      "salary_min": 62244,
+      "salary_note": "Current minimum annual salary",
+      "test_method": "Education and experience exam"
+    },
+    {
+      "exam_number": "7308",
+      "title": "Police Communications Technician",
+      "eligibility": "open_competitive",
+      "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277308000.pdf",
+      "application_start": "2026-12-02",
+      "application_end": "2027-01-12",
+      "fee": 68,
+      "salary_min": 51790,
+      "salary_note": "Current minimum annual salary",
+      "test_method": "Multiple-choice test"
+    },
+    {
       "exam_number": "7316",
       "title": "Police Officer",
       "eligibility": "open_competitive",
@@ -35,6 +108,30 @@
       "salary_note": "Current minimum annual salary"
     },
     {
+      "exam_number": "7061",
+      "title": "Quality Assurance Specialist (Building Repairs)",
+      "eligibility": "open_competitive",
+      "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277061000.pdf",
+      "application_start": "2026-12-02",
+      "application_end": "2026-12-22",
+      "fee": 68,
+      "salary_min": 52453,
+      "salary_note": "Current minimum annual salary",
+      "test_method": "Education and experience exam"
+    },
+    {
+      "exam_number": "7068",
+      "title": "Supervisor of Radio Repair Operations",
+      "eligibility": "open_competitive",
+      "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277068000.pdf",
+      "application_start": "2026-12-02",
+      "application_end": "2026-12-22",
+      "fee": 101,
+      "salary_min": 142273,
+      "salary_note": "Current minimum annual salary",
+      "test_method": "Education and experience exam"
+    },
+    {
       "exam_number": "7332",
       "title": "Traffic Enforcement Agent",
       "eligibility": "open_competitive",
@@ -45,6 +142,18 @@
       "salary_min": 48719,
       "salary_note": "Current minimum annual salary",
       "test_method": "Multiple-choice test"
+    },
+    {
+      "exam_number": "7069",
+      "title": "Water Use Inspector",
+      "eligibility": "open_competitive",
+      "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277069000.pdf",
+      "application_start": "2026-12-02",
+      "application_end": "2026-12-22",
+      "fee": 54,
+      "salary_min": 39301,
+      "salary_note": "Current minimum annual salary",
+      "test_method": "Education and experience exam"
     }
   ]
 }
