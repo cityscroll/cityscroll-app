@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { formatPublisherWhen } from "../site/hearing_attend_pack.mjs";
 import { renderAgencyIdentitySection } from "../site/agency_identity_evidence.mjs";
 import { renderAgencyCategorySection } from "../site/agency_constellation_sections/category_section.mjs";
 import { mkdtempSync, readFileSync, existsSync, rmSync, writeFileSync } from "node:fs";
@@ -1039,4 +1040,12 @@ test("source identity rows read an observation stamp as a date, never as raw ISO
   const text = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
   assert.doesNotMatch(text, /T\d\d:\d\d:\d\d\.\d{3}/);
   assert.match(text, /Observed November 9, 2026 at 2:30 PM New York time/);
+});
+
+test("a publisher stamp at midnight reads as a date, and a non-stamp is left as written", () => {
+  assert.equal(formatPublisherWhen("2026-11-27T00:00:00.000"), "November 27, 2026");
+  assert.equal(formatPublisherWhen("2026-12-09"), "December 9, 2026");
+  assert.equal(formatPublisherWhen("2026-11-09T14:30:00.000"), "November 9, 2026 at 2:30 PM New York time");
+  assert.equal(formatPublisherWhen("Quarterly"), "Quarterly");
+  assert.equal(formatPublisherWhen(null), "");
 });

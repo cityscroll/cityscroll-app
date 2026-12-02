@@ -5,7 +5,7 @@ import {
 } from "../graph_edge_provenance.mjs";
 import { renderMandatesConformanceSection } from "../process_conformance.mjs";
 import { constellationLink, officialSourceDisclosure } from "../affordance_grammar.mjs";
-import { formatMeetingWhen } from "../hearing_attend_pack.mjs";
+import { formatPublisherWhen } from "../hearing_attend_pack.mjs";
 import {
   EDGE_SUMMARY_STATE_MEANINGS,
   edgeSummaryStateCopy,
@@ -37,7 +37,7 @@ function itemLink(item, source = {}) {
 
 /** A publisher stamp reads as a date, with a time only when it carries one. */
 function whenLabel(value) {
-  return formatMeetingWhen(value) || value;
+  return formatPublisherWhen(value);
 }
 
 function obligationMeta(item) {
