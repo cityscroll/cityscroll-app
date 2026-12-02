@@ -15,7 +15,8 @@ import { createLocalObjectStore } from "../tools/publish_data_release.mjs";
 import { rehearseProcurementRelease } from "../tools/rehearse_procurement_release.mjs";
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const NOW = new Date("2026-11-30T20:00:00.000Z");
+const NOW = new Date();
+const isoAt = (offsetMinutes) => new Date(NOW.getTime() + offsetMinutes * 60_000).toISOString();
 const parity = JSON.parse(readFileSync(path.join(REPO, "test/fixtures/procurement-detail-parity/ct107120258801626.json"), "utf8"));
 const PROCUREMENT_ID = parity.object.procurement_id;
 
@@ -36,19 +37,19 @@ function writeSourceRoot(root) {
   writeFileSync(path.join(root, "site/data/shared_procurement_read_model.json"), JSON.stringify({
     schema: "cityscroll.shared_procurement_read_model.v1",
     version: 1,
-    generated_at: "2026-11-30T19:00:00.000Z",
+    generated_at: isoAt(-60),
     sources: [],
     representation: "sharded",
     shards,
     procurement_shard_by_id: { [PROCUREMENT_ID]: shards[0].path },
   }));
   writeFileSync(path.join(root, "site/data/money_award_links.json"), JSON.stringify({
-    schema: "cityscroll.money_award_links.v1", generated_at: "2026-11-30T19:30:00.000Z", count: 1, solicitations: [{ request_id: "r-1" }],
+    schema: "cityscroll.money_award_links.v1", generated_at: isoAt(-30), count: 1, solicitations: [{ request_id: "r-1" }],
   }));
   writeFileSync(path.join(root, "site/data/analytics_registered_contracts.json"), JSON.stringify({
     schema: "cityscroll.analytical_projection.v1",
-    generated_at: "2026-11-30T19:00:00Z",
-    snapshot_date: "2026-11-30",
+    generated_at: isoAt(-60),
+    snapshot_date: isoAt(-60).slice(0, 10),
     population_definition: "fixture",
     source_population: { normalized_unique_contracts: 1, source_tag: "fixture" },
     rows: [{

@@ -52,7 +52,8 @@ import {
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CHANNEL = "staging";
 const APP_COMMIT = "b".repeat(40);
-const NOW = new Date("2026-11-30T20:00:00.000Z");
+const NOW = new Date();
+const isoAt = (offsetMinutes) => new Date(NOW.getTime() + offsetMinutes * 60_000).toISOString();
 const POLICY = { id: "fixture-policy", vintage_fields: ["generated_at"], hard_maximum_age_hours: 36 };
 const parity = JSON.parse(readFileSync(path.join(REPO, "test/fixtures/procurement-detail-parity/ct107120258801626.json"), "utf8"));
 const PROCUREMENT_ID = parity.object.procurement_id;
@@ -98,7 +99,7 @@ function scratch() {
  * 0 and carries `tag` in its notice title, so a reader's answer names the
  * cohort it came from.
  */
-function writeRun(root, { tag, vintage = "2026-11-30T19:00:00.000Z", linksVintage = "2026-11-30T19:30:00.000Z" }) {
+function writeRun(root, { tag, vintage = isoAt(-60), linksVintage = isoAt(-30) }) {
   const shardDir = path.join(root, "site/data/shared_procurement_read_model");
   rmSync(shardDir, { recursive: true, force: true });
   mkdirSync(shardDir, { recursive: true });
@@ -140,7 +141,7 @@ async function twoCohortStore(dir, { promoteB = true } = {}) {
   const rootA = path.join(dir, "run-a");
   const rootB = path.join(dir, "run-b");
   writeRun(rootA, { tag: "A" });
-  writeRun(rootB, { tag: "B", vintage: "2026-11-30T19:10:00.000Z", linksVintage: "2026-11-30T19:40:00.000Z" });
+  writeRun(rootB, { tag: "B", vintage: isoAt(-50), linksVintage: isoAt(-20) });
   const stage = (root) => stageReleaseGroup({
     store, rootDir: root, registry: REGISTRY, groupName: "procurement", producerCommit: APP_COMMIT,
     runId: "internal-run-id", now: () => NOW, policyFor,
@@ -245,7 +246,7 @@ test("only promoted groups of the published id shape resolve, and only registere
     // A group the channel moved on from stays readable by id, via its promotion receipt.
     await promote(stagedB.group_id);
     const writerRoot = path.join(s.dir, "run-c");
-    writeRun(writerRoot, { tag: "C", vintage: "2026-11-30T19:20:00.000Z", linksVintage: "2026-11-30T19:50:00.000Z" });
+    writeRun(writerRoot, { tag: "C", vintage: isoAt(-40), linksVintage: isoAt(-10) });
     const stagedC = await stageReleaseGroup({ store, rootDir: writerRoot, registry: REGISTRY, groupName: "procurement", producerCommit: APP_COMMIT, now: () => NOW, policyFor });
     await promote(stagedC.group_id);
     const head = await (await routeFetch(env, "/data/releases/procurement/head.json")).json();
@@ -513,7 +514,7 @@ test("the Pages procurement document and the contracts API read the same publish
 
       // The contracts API names the same group for the same moment.
       const apiEnv = groupEnv(storeDir, { PROCUREMENT_GROUP_READS: "true" });
-      const projection = { schema: "cityscroll.analytical_projection.v1", generated_at: "2026-11-30T19:00:00Z", snapshot_date: "2026-11-30",
+      const projection = { schema: "cityscroll.analytical_projection.v1", generated_at: isoAt(-60), snapshot_date: isoAt(-60).slice(0, 10),
         population_definition: "fixture", source_population: { normalized_unique_contracts: 1, source_tag: "fixture" },
         rows: [{ prime_contract_id: "CT107120258801626", agency: "Agency A", prime_vendor: "Vendor", registration_fiscal_year: 2027, contract_amount_band: "$100,000–$999,999", current_registered_amount: 120000, original_registered_amount: 120000, city_record_match: "exact" }] };
       globalThis.fetch = async (url) => {
@@ -543,7 +544,7 @@ test("with reads off, or no eligible group, the Pages route keeps its existing c
   try {
     const { storeDir } = await twoCohortStore(s.dir);
     const shardPath = "shared_procurement_read_model/shard-000.json";
-    const committedManifest = { schema: "cityscroll.shared_procurement_read_model.v1", generated_at: "2026-11-30T00:00:00.000Z", sources: [], procurement_shard_by_id: { [PROCUREMENT_ID]: shardPath } };
+    const committedManifest = { schema: "cityscroll.shared_procurement_read_model.v1", generated_at: isoAt(-1200), sources: [], procurement_shard_by_id: { [PROCUREMENT_ID]: shardPath } };
     const committedShard = { rows: [parity.object], observations: parity.observations.map((o) => (o.source_system === "city_record" ? { ...o, snapshot: { ...o.snapshot, short_title: "Fixture committed specimen" } } : o)) };
     const assetsServed = [];
     const assets = { async fetch(request) {
@@ -667,11 +668,11 @@ test("the hydrator CLI requires the disposable-tree acknowledgement and exits 3 
     const run = (args) => spawnSync(process.execPath, [path.join(REPO, "tools/hydrate_procurement_release.mjs"), ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
     const common = ["--store-dir", storeDir, "--channel", CHANNEL, "--source-dir", tree, "--app-commit", APP_COMMIT];
 
-    const refused = run([...common, "--group-id", stagedA.group_id, "--now", "2026-11-30T21:00:00.000Z"]);
+    const refused = run([...common, "--group-id", stagedA.group_id, "--now", isoAt(60)]);
     assert.equal(refused.status, 2);
     assert.match(refused.stderr, /--disposable-tree is required/);
 
-    const ok = run([...common, "--group-id", stagedA.group_id, "--now", "2026-11-30T21:00:00.000Z", "--disposable-tree"]);
+    const ok = run([...common, "--group-id", stagedA.group_id, "--now", isoAt(60), "--disposable-tree"]);
     assert.equal(ok.status, 0, ok.stderr);
     const receipt = JSON.parse(readFileSync(path.join(tree, ".artifacts/procurement-release-input-receipt.json"), "utf8"));
     assert.equal(receipt.group_id, stagedA.group_id);
