@@ -442,3 +442,25 @@ test("procurement browse capability read helpers stay aligned", () => {
     siteBrowse.procurementBrowseCapabilityEnvelope(envelopeModel),
   );
 });
+
+test("procurementBrowseCapabilityEntryMatches folds vendor punctuation and possessive apostrophes identically in engine and site", () => {
+  const cases = [
+    ["the childrens aid society", "THE CHILDREN S AID SOCIETY", true],
+    ["the children's aid society", "THE CHILDREN S AID SOCIETY", true],
+    ["the children's village", "THE CHILDREN S VILLAGE", true],
+    ["william a. gross construction associates inc.", "WILLIAM A GROSS CONSTRUCTION ASSOCIATES", true],
+    ["henningson durham & richardson pc", "HENNINGSON DURHAM RICHARDSON", true],
+    ["leon d. dematteis construction corp", "LEON D DEMATTEIS CONSTRUCTION", true],
+    ["at&t corp.", "AT T", true],
+    ["a & s construction", "A S CONSTRUCTION", true],
+    ["the legal aid society", "THE CHILDREN S AID SOCIETY", false],
+  ];
+  for (const [entryVendor, queryVendor, expected] of cases) {
+    const entry = { ...BROWSE_ENTRY, vendor: entryVendor };
+    const input = { vendor: queryVendor };
+    const engineRes = engineBrowseRead.procurementBrowseCapabilityEntryMatches(entry, input);
+    const siteRes = siteBrowse.procurementBrowseCapabilityEntryMatches(entry, input);
+    assert.equal(engineRes, expected, `engine mismatch for ${entryVendor} vs ${queryVendor}`);
+    assert.equal(siteRes, expected, `site mismatch for ${entryVendor} vs ${queryVendor}`);
+  }
+});

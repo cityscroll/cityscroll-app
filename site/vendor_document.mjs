@@ -138,11 +138,12 @@ export function buildVendorDocumentView(slug, browse) {
   if (!browse || browse.availability === "unavailable" || !Array.isArray(browse.results)) {
     return { ...base, state: "unavailable", name: stem, rows: [] };
   }
+  const matchKey = vendorStemMatchKey(stem);
   const seen = new Set();
   const rows = [];
   for (const result of browse.results) {
     const row = contractRow(result);
-    if (!row || seen.has(row.id) || vendorStem(row.vendor_name) !== stem) continue;
+    if (!row || seen.has(row.id) || vendorStemMatchKey(row.vendor_name) !== matchKey) continue;
     seen.add(row.id);
     rows.push(row);
   }
@@ -309,16 +310,23 @@ export function renderVendorStateBody(view) {
 }
 
 /**
- * The browse filter is a plain lower-cased substring on the published vendor
- * name, while a vendor route is a stem that has dropped suffixes and
- * punctuation. A stem whose words are all two or more letters is a substring of
- * every name it stems from; a one-letter word is what a dropped apostrophe or
- * ampersand leaves behind, so the longest word narrows the read instead. The
- * document keeps only rows whose own stem equals the route.
+ * Stem match key that folds possessive apostrophe splits (`CHILDREN S` ↔
+ * `CHILDRENS`) so CROL (`The Children's Aid Society`) and PASSPort
+ * (`THE CHILDRENS AID SOCIETY`) match the same vendor document while keeping
+ * `vendorStem()` URLs byte-stable.
+ */
+export function vendorStemMatchKey(value) {
+  return vendorStem(value).replace(/\b([A-Z]{2,})\s+S\b/g, "$1S");
+}
+
+/**
+ * Pass the full vendor stem to `contracts.browse@1` (which folds punctuation
+ * and possessive apostrophes identically) so multi-word names with dropped
+ * apostrophes, initials, or ampersands are never truncated to a single common
+ * word like `CHILDREN` or `CONSTRUCTION`.
  */
 export function vendorContractsFilter(stem) {
-  if (/^[A-Z0-9]{2,}(?: [A-Z0-9]{2,})*$/.test(stem)) return stem;
-  return stem.split(/\s+/).sort((left, right) => right.length - left.length)[0] || stem;
+  return clean(stem, 200);
 }
 
 export async function readVendorContracts(env, stem) {

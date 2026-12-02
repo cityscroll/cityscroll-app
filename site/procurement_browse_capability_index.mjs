@@ -88,6 +88,15 @@ function normalizedText(value) {
   return String(value ?? "").replace(/\s+/g, " ").trim().toLowerCase();
 }
 
+function foldVendorSearchText(value) {
+  return normalizedText(value)
+    .replace(/([a-z0-9]{2,})['’]s\b/g, "$1s")
+    .replace(/[.,'’&/:-]+/g, " ")
+    .replace(/\s+/g, " ")
+    .replace(/\b([a-z]{2,})\s+s\b/g, "$1s")
+    .trim();
+}
+
 // Both tiers are read by machines on a request path and never by eye, so they
 // are serialized compactly. The measurement here is the file that is written.
 export function serializedProcurementBrowseCapabilityShard(value) {
@@ -466,7 +475,14 @@ export function procurementBrowseCapabilityEntryMatches(entry, input) {
   const query = normalizedText(input.query);
   if (query && !query.split(" ").filter(Boolean).every((term) => entry.search_text.includes(term))) return false;
   if (input.agency && !entry.agency.includes(normalizedText(input.agency))) return false;
-  if (input.vendor && !entry.vendor.includes(normalizedText(input.vendor))) return false;
+  if (input.vendor) {
+    const rawVendor = normalizedText(input.vendor);
+    const foldedVendor = foldVendorSearchText(input.vendor);
+    if (!entry.vendor.includes(rawVendor)
+      && (!foldedVendor || !foldVendorSearchText(entry.vendor).includes(foldedVendor))) {
+      return false;
+    }
+  }
   if (input.stage && !entry.stages.includes(input.stage)) return false;
   if (input.sourceSystem && !entry.source_systems.includes(input.sourceSystem)) return false;
   if (input.minAmount !== undefined && (!entry.amount_valid || entry.amount_value < input.minAmount)) return false;

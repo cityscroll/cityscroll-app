@@ -118,11 +118,43 @@ test("money and dates format without half cents or raw timestamps", () => {
   assert.equal(vendorDate("not a date"), "");
 });
 
-test("the Contracts read narrows by the stem, or its longest word when punctuation was stemmed", () => {
+test("the Contracts read narrows by the full vendor stem instead of collapsing to one word", () => {
   assert.equal(vendorContractsFilter("ABM INDUSTRY GROUPS"), "ABM INDUSTRY GROUPS");
-  assert.equal(vendorContractsFilter("AT T"), "AT");
-  assert.equal(vendorContractsFilter("ABM-INDUSTRY GROUPS"), "ABM-INDUSTRY");
-  assert.equal(vendorContractsFilter("JOHNSON S AUTO REPAIR"), "JOHNSON");
+  assert.equal(vendorContractsFilter("THE CHILDREN S AID SOCIETY"), "THE CHILDREN S AID SOCIETY");
+  assert.equal(vendorContractsFilter("WILLIAM A GROSS CONSTRUCTION ASSOCIATES"), "WILLIAM A GROSS CONSTRUCTION ASSOCIATES");
+  assert.equal(vendorContractsFilter("HENNINGSON DURHAM RICHARDSON"), "HENNINGSON DURHAM RICHARDSON");
+  assert.equal(vendorContractsFilter("JOHNSON S AUTO REPAIR"), "JOHNSON S AUTO REPAIR");
+});
+
+test("apostrophe-stemmed vendor routes match both apostrophe and apostrophe-free published spellings", () => {
+  const casBrowse = {
+    ...browse,
+    total_matches: 2,
+    results: [
+      {
+        ...browse.results[0],
+        procurement_id: "procurement:contract:CT106820250000001",
+        fields: { ...browse.results[0].fields, vendor_name: "THE CHILDRENS AID SOCIETY" },
+      },
+      {
+        ...browse.results[0],
+        procurement_id: "procurement:contract:CT106820250000002",
+        fields: { ...browse.results[0].fields, vendor_name: "The Children's Aid Society" },
+      },
+      {
+        ...browse.results[0],
+        procurement_id: "procurement:contract:CT106820250000003",
+        fields: { ...browse.results[0].fields, vendor_name: "The Legal Aid Society" },
+      },
+    ],
+  };
+  const view = buildVendorDocumentView("THE CHILDREN S AID SOCIETY", casBrowse);
+  assert.equal(view.state, "available");
+  assert.equal(view.rows.length, 2);
+  assert.deepEqual(view.rows.map((r) => r.id).sort(), [
+    "procurement:contract:CT106820250000001",
+    "procurement:contract:CT106820250000002",
+  ]);
 });
 
 function edgeEnv() {
