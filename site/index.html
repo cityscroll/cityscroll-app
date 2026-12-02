@@ -383,8 +383,9 @@
   #list .money-row-card .money-row-title-cluster{flex:1 1 auto;min-width:0}
   #list .money-row-card .money-row-title-link,#list .money-row-card .money-row-inspect{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;font-size:15px;line-height:1.3}
   #list .money-row-card .money-row-inspect{display:none}
-  #list .money-row-card [data-contract-result-inspect-ready] .money-row-title-link{display:none}
-  #list .money-row-card [data-contract-result-inspect-ready] .money-row-inspect{display:-webkit-box}
+  #list[data-contract-result-inspect-ready] .money-row-card .money-row-title-link{display:none}
+  #list[data-contract-result-inspect-ready] .money-row-card .money-row-inspect{display:-webkit-box}
+  @media print{#list[data-contract-result-inspect-ready] .money-row-card .money-row-title-link{display:-webkit-box}#list[data-contract-result-inspect-ready] .money-row-card .money-row-inspect{display:none}}
   #list .money-row-card .ui-object-card-copy{flex:0 0 auto;min-height:30px;padding:3px 9px;font-size:12px}
   #list .money-row-card .ui-object-card-handoffs{flex:0 0 auto}
   #list .money-row-card .ui-object-card-action-rail{flex:0 0 auto;margin:0}
