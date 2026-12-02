@@ -3,12 +3,12 @@
   "note": "Textual capture manifest. No image binaries are committed; local captures stay under the ignored .artifacts/ path. Each viewport is measured against the built site with JavaScript off and on.",
   "route": "/browse/contracts/",
   "surface": "Contracts browse shell. At least three open solicitations sit above the fold in both the static and hydrated list, titles read in sentence case, and a contract filter clears in one click.",
-  "revision": "79f79c44d615d90df4caf85bc175cd9daa7231f5",
+  "revision": "f3417ddcd2ffa09e820bdaa9ef039aa9a20d4e32",
   "runner": "test/functional/contracts_open_rfp_fold.py",
   "data_vintage": "2026-12-01T17:52:20.728Z",
   "captures": [
     {
-      "assertion": "At 1440 by 900 the static document shows at least three Open RFP cards above the fold; the first starts at y=575 and the first six measure 100, 100, 100, 100, 100, 100 px tall.",
+      "assertion": "At 1440 by 900 the static document shows at least three Open RFP cards above the fold; the first starts at y=572 and the first six measure 96, 96, 96, 96, 96, 96 px tall.",
       "population": "measured",
       "mode": "ssr",
       "viewport": {
@@ -16,10 +16,10 @@
         "height": 900
       },
       "route": "/browse/contracts/",
-      "sha256": "b7c1c7ff836f851b96c225dd06fbb1083a8da24476b935848c64f7969f16ffe8"
+      "sha256": "db6612bc9bbdb0c6e92aff9572e838ce0636f21d68b86fe58daea0bee3837847"
     },
     {
-      "assertion": "At 1440 by 900 the hydrated list shows at least three Open RFP cards above the fold; the first starts at y=492 and the first six measure 125, 112, 125, 125, 125, 125 px tall.",
+      "assertion": "At 1440 by 900 the hydrated list shows at least three Open RFP cards above the fold; the first starts at y=524 and the first six measure 125, 112, 125, 125, 125, 125 px tall.",
       "population": "measured",
       "mode": "hydrated",
       "viewport": {
@@ -27,10 +27,10 @@
         "height": 900
       },
       "route": "/browse/contracts/",
-      "sha256": "44ffa4d167fa4b7488264bf043895083163d35b538b2d8120d69a1c4e69b8623"
+      "sha256": "f178fdc9c40fcbcb67c01d57ac79bd77ff145967594e665c7d6246c6ef25998f"
     },
     {
-      "assertion": "At 390 by 844 the static document first Open RFP card starts at y=923 with no clipped controls.",
+      "assertion": "At 390 by 844 the static document first Open RFP card starts at y=1010 with no clipped controls.",
       "population": "measured",
       "mode": "ssr",
       "viewport": {
@@ -38,10 +38,10 @@
         "height": 844
       },
       "route": "/browse/contracts/",
-      "sha256": "06179ba755b4cc94a24e17f75ec2c2a674e2f2361414c5478859ee86e2ec3efa"
+      "sha256": "2717fae229c1f8a61d0da7fe1580d237b4c06ea20ef224fd995e82f781a14339"
     },
     {
-      "assertion": "At 390 by 844 the hydrated list first Open RFP card starts at y=808 with no clipped controls.",
+      "assertion": "At 390 by 844 the hydrated list first Open RFP card starts at y=895 with no clipped controls.",
       "population": "measured",
       "mode": "hydrated",
       "viewport": {
@@ -49,7 +49,7 @@
         "height": 844
       },
       "route": "/browse/contracts/",
-      "sha256": "ed772fd4e96a819b9a69f19769a8c80cc71058817cc960f56250bdbb4fd02f3a"
+      "sha256": "2a60151881a469eae8ac12c58044cf0660e785930a7f06d2ed4e09b7b95bb6e0"
     },
     {
       "assertion": "A deep link with mode=award and ap_contract_id shows a contract chip, and one click removes that parameter.",
@@ -59,7 +59,7 @@
         "height": 900
       },
       "route": "/browse/contracts/?mode=award&ap_contract_id=CT184620268807153",
-      "sha256": "fb6fb02d846f17c75115fe9867e20d61af9550df0a6b6d18617eddbdce4c2135"
+      "sha256": "7c88e4b458fbe0802b00a79305feaa5fdd009e73756757439d8d9d002a298bca"
     }
   ]
 }
