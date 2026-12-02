@@ -86,6 +86,7 @@ test("Exams owner produces and filters only civil_service_exam rows", () => {
 });
 
 test("owner extraction preserves representative Browse HTML byte for byte", () => {
+  // A path with no steps renders no traversal bar, so neither document carries one.
   const examsHtml = renderBrowseView(buildExamsBrowseView({
     data_current_as_of: "2026-08-14",
     exams: [{

@@ -910,9 +910,9 @@ SUGGESTION_STATE_JS = """() => {
       };
     }),
     in_disclosure: Boolean(nav?.closest('details, [data-near-surface-panel]')),
-    after_citywide: Boolean(nav && citywide && top(citywide) < top(nav)),
-    // Map-first: neighborhood suggestions follow the map with citywide specials.
-    after_map: Boolean(nav && workspace && top(workspace) < top(nav)),
+    // The list is the Choose a place rail's body, inside the map workspace.
+    in_rail: Boolean(nav && nav.closest('.near-geo-rail')),
+    in_workspace: Boolean(nav && workspace && workspace.contains(nav)),
     inner_width: window.innerWidth,
     overflow_x: Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth),
   };
@@ -932,8 +932,8 @@ def suggestion_state_problems(state: dict) -> list[str]:
         problems.append(f"{len(links)} links")
     if state.get("heading") != "Neighborhoods with mapped meetings":
         problems.append(f"heading {state.get('heading')!r}")
-    if state.get("in_disclosure") or not state.get("after_citywide") or not state.get("after_map"):
-        problems.append("not after the citywide preview and the map, outside disclosures")
+    if state.get("in_disclosure") or not state.get("in_rail") or not state.get("in_workspace"):
+        problems.append("not in the Choose a place rail beside the map, outside disclosures")
     if state.get("overflow_x"):
         problems.append(f"page scrolls sideways by {state['overflow_x']}px")
     for link in links:
@@ -958,13 +958,14 @@ def assert_suggestion_checker_can_fail() -> None:
     link = {"href": "/near-you?geo=nta2020%3AMN0102&surface=records", "id": "MN0102", "count": 26,
             "text": "Tribeca-Civic Center (26 meetings)", "height": 24, "left": 16, "right": 300}
     good = {"present": True, "visible": True, "heading": "Neighborhoods with mapped meetings", "links": [link],
-            "in_disclosure": False, "after_citywide": True, "after_map": True, "inner_width": 390, "overflow_x": 0}
+            "in_disclosure": False, "in_rail": True, "in_workspace": True, "inner_width": 390, "overflow_x": 0}
     assert suggestion_state_problems(good) == [], suggestion_state_problems(good)
     for broken in (
         {**good, "links": [link] * 4},
         {**good, "links": []},
         {**good, "in_disclosure": True},
-        {**good, "after_map": False},
+        {**good, "in_rail": False},
+        {**good, "in_workspace": False},
         {**good, "overflow_x": 12},
         {**good, "links": [{**link, "text": "Tribeca-Civic Center"}]},
         {**good, "links": [{**link, "href": "/near-you?geo=nta2020%3AMN0102&surface=map"}]},

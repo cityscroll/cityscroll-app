@@ -750,13 +750,12 @@ def shell_snapshot(page) -> dict:
             map_area: mapRect ? { width: mapRect.width, height: mapRect.height } : { width: 0, height: 0 },
             visible_map_height: mapRect ? Math.max(0, Math.min(innerHeight, mapRect.bottom) - Math.max(0, mapRect.top)) : 0,
             map_top: mapRect?.top ?? null,
-            // The last block before the map on the entry: neighborhood
-            // suggestions when shown, otherwise the citywide records.
+            // The citywide records block that follows the map on the entry. The
+            // neighborhood list is the Choose a place rail's body, beside the
+            // map rather than in the flow after it, so it is not measured here.
             entry_special_bottom: (() => {
               const special = document.querySelector('.near-special-records[data-near-special-records="entry"]');
-              const suggestions = document.querySelector('.near-place-suggestions');
-              const last = visible(suggestions) ? suggestions : special;
-              return visible(last) ? last.getBoundingClientRect().bottom : null;
+              return visible(special) ? special.getBoundingClientRect().bottom : null;
             })(),
             place_choice_visible: visible(placeChoice),
             map_runtime: root?.dataset.nearMapRuntime || 'server-svg',
