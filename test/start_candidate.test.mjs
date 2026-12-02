@@ -21,7 +21,7 @@ test("the promoted homepage gives each visitor intent one route and stays synced
   assert.match(html, /<a href="\/about\.html">About<\/a>/);
   assert.match(html, /<a href="\/about\.html\?intent=general#fbmessage">Contact<\/a>/);
   assert.match(html, />Live</);
-  assert.match(html, /Open the WinCityWork Demo/);
+  assert.match(html, /<a class="start-button" href="\/wincitywork\/lab\?walkthrough=stage&amp;example=housing#discover">Open the WinCityWork Demo<\/a>/);
   assert.match(html, /The Demo uses sample data/);
   assert.match(html, />Research</);
   assert.match(html, /intent=inquiry&amp;topic=civil-service-exams#fbmessage/);
