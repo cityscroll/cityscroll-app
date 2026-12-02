@@ -1,9 +1,9 @@
 {
   "schema": "cityscroll.release_group_switches.v1",
-  "description": "Whether the warehouse refresh stages and activates each release group. Both are off until the group's readers and production readback have been verified; a change to this file is reviewed like any other code change.",
+  "description": "Whether the warehouse refresh stages and activates each release group. Staging is on, since it reads and writes no pointer and nothing can read a staged group; activation stays off until a day of inert staging has been verified; a change to this file is reviewed like any other code change.",
   "groups": {
     "procurement": {
-      "stage": false,
+      "stage": true,
       "activate": false
     }
   }
