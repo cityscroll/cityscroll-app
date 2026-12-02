@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { renderAgencyIdentitySection } from "../site/agency_identity_evidence.mjs";
 import { renderAgencyCategorySection } from "../site/agency_constellation_sections/category_section.mjs";
 import { mkdtempSync, readFileSync, existsSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -1016,4 +1017,26 @@ test("a record's publisher timestamp reads as a date and time, never as raw ISO"
   assert.doesNotMatch(text, /\d{4}-\d{2}-\d{2}T|\.000/);
   assert.match(text, /November 9, 2026 at 2:30 PM New York time/);
   assert.match(text, /December 9, 2026/);
+});
+
+test("source identity rows read an observation stamp as a date, never as raw ISO", () => {
+  const html = renderAgencyIdentitySection({
+    path: "/agencies/parks-and-recreation/",
+    display_name: "Parks and Recreation",
+    identity_evidence: {
+      schema: "test",
+      observations: [{
+        source_record_ref: "source_record:city_record:20261014023",
+        source_record_id: "20261014023",
+        source_field: "agency_name",
+        source_value: "Parks and Recreation",
+        method: "exact",
+        confidence: "strong",
+        observed_at: "2026-11-09T14:30:00.000",
+      }],
+    },
+  });
+  const text = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  assert.doesNotMatch(text, /T\d\d:\d\d:\d\d\.\d{3}/);
+  assert.match(text, /Observed November 9, 2026 at 2:30 PM New York time/);
 });
