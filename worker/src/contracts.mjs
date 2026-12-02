@@ -44,6 +44,7 @@ import {
   executeContractsAnalysis,
 } from "../../capabilities/contracts_analysis.mjs";
 
+import { serializeCapabilityXml, wantsSemanticXml, SEMANTIC_VIEW_XML_CONTENT_TYPE } from "../../capabilities/semantic_view_projection.mjs";
 import { handleDataPlaneRequest } from "./lib/data_plane_origin.mjs";
 import {
   PROCUREMENT_GROUP_ORIGIN,
@@ -194,6 +195,67 @@ function decodeCursor(cursor) {
   return decoded || null;
 }
 
+/**
+ * Display facts for one registered contract, taken from the analytical
+ * projection row the reference already names. Additive: the reference keeps its
+ * `id`, `procurement_id`, and `href` contract, and a consumer that ignores
+ * `summary` reads exactly what it read before.
+ */
+function registeredContractSummary(row) {
+  const amount = Number(row.current_registered_amount);
+  return {
+    title: clean(row.contract_purpose) || null,
+    vendor: clean(row.prime_vendor) || null,
+    agency: clean(row.agency) || null,
+    pin: clean(row.pin) || null,
+    amount: Number.isFinite(amount) ? amount : null,
+    registration_date: clean(row.registration_date) || null,
+    fiscal_year: Number.isInteger(row.registration_fiscal_year) ? row.registration_fiscal_year : null,
+    award_method: clean(row.award_method) || null,
+    industry: clean(row.industry) || null,
+    amount_band: clean(row.contract_amount_band) || null,
+  };
+}
+
+/** Distinct, sorted filter values the whole registered population carries. */
+function registeredFilterOptions(rows) {
+  const list = Array.isArray(rows) ? rows : [];
+  const distinct = (field) => [...new Set(list.map((row) => clean(row?.[field])).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+  return {
+    agency: distinct("agency"),
+    award_method: distinct("award_method"),
+    industry: distinct("industry"),
+    fiscal_year: [...new Set(list.map((row) => row?.registration_fiscal_year).filter(Number.isInteger))].sort((a, b) => b - a),
+    amount_band: distinct("contract_amount_band"),
+  };
+}
+
+/**
+ * Adapter-level refinements for the registered population. The capability
+ * input stays exactly the declared one; award method, industry, a keyword and a
+ * recency order narrow or order the same population before the page is cut, so
+ * `total_matches` and the cursor describe what the reader sees.
+ */
+function registeredPageRefinement(env) {
+  const refinement = env?.REGISTERED_PAGE_REFINEMENT || {};
+  const method = clean(refinement.awardMethod);
+  const industry = clean(refinement.industry);
+  const terms = clean(refinement.query).toLowerCase().split(" ").filter(Boolean);
+  const keep = (row) => {
+    if (method && clean(row.award_method) !== method) return false;
+    if (industry && clean(row.industry) !== industry) return false;
+    if (terms.length) {
+      const text = `${row.contract_purpose || ""} ${row.prime_vendor || ""} ${row.agency || ""} ${row.pin || ""} ${row.prime_contract_id || ""}`.toLowerCase();
+      if (!terms.every((term) => text.includes(term))) return false;
+    }
+    return true;
+  };
+  const compare = refinement.order === "recent"
+    ? (a, b) => clean(b.registration_date).localeCompare(clean(a.registration_date)) || a.prime_contract_id.localeCompare(b.prime_contract_id)
+    : (a, b) => a.prime_contract_id.localeCompare(b.prime_contract_id);
+  return { keep, compare };
+}
+
 export function workerContractGet(env) {
   return Object.freeze({
     capabilityReference: CONTRACT_GET_CAPABILITY_REFERENCE,
@@ -239,18 +301,29 @@ export function workerContractsBrowse(env) {
         if (input.population === "registered") {
           const detailIndex = await readProcurementDetailIndex(env);
           const projection = await readAnalyticalProjection(env);
-          const matches = [...new Map(registeredGroupRows(projection.rows, input).map((row) => [row.prime_contract_id, row])).values()]
-            .sort((a, b) => a.prime_contract_id.localeCompare(b.prime_contract_id));
+          const refine = registeredPageRefinement(env);
+          const matches = [...new Map(registeredGroupRows(projection.rows, input).filter(refine.keep).map((row) => [row.prime_contract_id, row])).values()]
+            .sort(refine.compare);
           const cursorId = decodeCursor(input.cursor);
           const after = cursorId ? matches.findIndex((row) => `registered:${row.prime_contract_id}` === cursorId) : -1;
           if (input.cursor && (!cursorId || after < 0)) throw new TypeError("invalid registered cursor");
           const limit = input.limit || CONTRACTS_BROWSE_LIMITS.default;
-          const results = matches.slice(after + 1, after + 1 + limit).map((row) => registeredContractReference(row.prime_contract_id, detailIndex));
+          const results = matches.slice(after + 1, after + 1 + limit).map((row) => ({
+            ...registeredContractReference(row.prime_contract_id, detailIndex),
+            summary: registeredContractSummary(row),
+          }));
           const result = {
             capability_reference: CONTRACTS_BROWSE_CAPABILITY_REFERENCE,
             availability: results.length ? "complete" : "empty", results, total_matches: matches.length,
             pagination: { limit, returned: results.length, truncated: false, next_cursor: null },
-            coverage: { population: "registered", identity: "exact prime_contract_id", detail_resolution: detailIndex?.resolution || "not_resolved", not_retrievable_reason: "A null procurement_id and href mean no individual detail record is published." },
+            coverage: {
+              population: "registered",
+              identity: "exact prime_contract_id",
+              detail_resolution: detailIndex?.resolution || "not_resolved",
+              not_retrievable_reason: "A null procurement_id and href mean no individual detail record is published.",
+              matched_current_registered_amount: matches.reduce((sum, row) => sum + (Number.isFinite(Number(row.current_registered_amount)) ? Number(row.current_registered_amount) : 0), 0),
+              filter_options: registeredFilterOptions(projection.rows),
+            },
             freshness: { as_of: projection.generated_at || projection.snapshot_date || "unknown" }, error: null,
           };
           const paginate = () => {
@@ -582,10 +655,29 @@ export async function handleContractsBrowse(request, env) {
   const url = new URL(request.url);
   const args = Object.fromEntries(url.searchParams);
   if (args.q !== undefined && args.query === undefined) args.query = args.q;
+  const registered = args.population === "registered";
+  // A registered read cannot carry a keyword, award method, or industry through
+  // the declared input, so the adapter hands them to the provider separately.
+  const refinement = registered
+    ? { awardMethod: args.award_method, industry: args.industry, query: args.query, order: args.order }
+    : null;
+  if (registered) {
+    delete args.query;
+    delete args.award_method;
+    delete args.industry;
+    delete args.order;
+  }
   const input = mcpContractsBrowseInput(args);
   try {
-    const result = await executeContractsBrowse(providerForBrowse(env), input);
+    const scopedEnv = refinement ? { ...env, REGISTERED_PAGE_REFINEMENT: refinement } : env;
+    const result = await executeContractsBrowse(providerForBrowse(scopedEnv), input);
     if (result.availability === "unavailable") return json(result, 503);
+    if (wantsSemanticXml(request)) {
+      return new Response(serializeCapabilityXml(CONTRACTS_BROWSE_CAPABILITY_REFERENCE, result, { route: "/contracts" }), {
+        status: 200,
+        headers: { ...corsHeaders(), "Content-Type": SEMANTIC_VIEW_XML_CONTENT_TYPE, "Cache-Control": "public, max-age=60, s-maxage=300, stale-while-revalidate=3600", Vary: "Accept", "X-Content-Type-Options": "nosniff" },
+      });
+    }
     if (formatRequested(request)) return new Response(formatContractsBrowseText(result), { status: 200, headers: { ...corsHeaders(), "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=60" } });
     return json(result, 200, "public, max-age=60, s-maxage=300, stale-while-revalidate=3600");
   } catch (error) {

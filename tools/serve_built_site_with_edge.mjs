@@ -9,7 +9,10 @@
 // same `_site/` bytes. A route the edge worker does not own is served from
 // `_site/` as a plain file. The base URL is printed on one line when ready.
 //
-//   node tools/serve_built_site_with_edge.mjs [--site-dir _site] [--port 0]
+//   node tools/serve_built_site_with_edge.mjs [--site-dir _site] [--port 0] [--pin-time <iso>]
+//
+// `--pin-time` fixes the clock the edge worker reads, so a document that decides
+// what is still open from a committed snapshot answers the same on any day.
 
 import http from "node:http";
 import { readFile, stat } from "node:fs/promises";
@@ -105,7 +108,8 @@ export function createBuiltSiteServer({ siteDir }) {
         return;
       }
       if (edgeRequestKind(url.href) !== "asset") {
-        const upstream = await edgeWorker.fetch(new Request(url, { method: request.method }), {
+        const accept = request.headers.accept;
+        const upstream = await edgeWorker.fetch(new Request(url, { method: request.method, ...(accept ? { headers: { accept } } : {}) }), {
           ASSETS,
           CONTRACTS_READ_MODEL: `${base}/contracts`,
           PEOPLE_ORGANIZATIONS_READ_MODEL: `${base}/people-organizations`,
@@ -122,6 +126,16 @@ export function createBuiltSiteServer({ siteDir }) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const pin = argument("pin-time", "");
+  if (pin) {
+    const pinned = Date.parse(pin);
+    if (!Number.isFinite(pinned)) throw new Error(`--pin-time is not a timestamp: ${pin}`);
+    const RealDate = globalThis.Date;
+    globalThis.Date = class extends RealDate {
+      constructor(...args) { super(...(args.length ? args : [pinned])); }
+      static now() { return pinned; }
+    };
+  }
   const server = createBuiltSiteServer({ siteDir: argument("site-dir", "_site") });
   server.listen(Number(argument("port", "0")), "127.0.0.1", () => {
     console.log(`http://127.0.0.1:${server.address().port}`);

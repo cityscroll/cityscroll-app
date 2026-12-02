@@ -146,6 +146,24 @@ paragraphs and lists; markup in the published text is read as structure and neve
 [`test/procurement_title_normalizer.test.mjs`](test/procurement_title_normalizer.test.mjs) check
 both.
 
+The Contracts list at `/browse/contracts/` is a server-rendered document, not the browser
+application shell. [`site/contracts_capability_page.mjs`](site/contracts_capability_page.mjs) turns one
+query into one result shaped like `contracts.browse@1`, and that single object feeds the HTML, the
+semantic XML view (`?format=xml` or an XML `Accept`) and the parity checks, so a title, count or
+identifier cannot differ between them. Open RFPs read the committed open-solicitation snapshot,
+because the browse capability's own population holds almost no solicitation rows; Recent awards read
+the registered population through the Worker `contracts.browse@1` adapter, newest registration first.
+Every active URL filter is one removable chip and one selected control, and `agency` and `ap_agency`
+are one filter, so a list is never narrowed by a filter the page does not show. An agency with no
+registered Checkbook contracts, such as a public authority, gets a plain reason and links to its City
+Record solicitations and agency page instead of a zero total, and Market context stays a closed
+disclosure unless the link opens it. The progressive-enhancement island
+([`site/contracts_island.mjs`](site/contracts_island.mjs)) swaps only the results region and falls
+back to a normal navigation. [`test/contracts_capability_page.test.mjs`](test/contracts_capability_page.test.mjs)
+holds the projection, the chips, the empty states and the edge route, and
+`node tools/verify_capability_ui_tier1.mjs` audits the emitted document's byte budget and leak classes
+without a browser.
+
 ## Home cold-load wire budget
 
 This section records the current measured ceiling and its operational tradeoff. Its canonical

@@ -88,11 +88,18 @@ function submittedHref(html, typed) {
   return `${url.pathname}${url.search}`;
 }
 
+const OPEN_SOLICITATION_SNAPSHOT = readFileSync(new URL("../site/data/money_default_open.json", import.meta.url), "utf8");
+
 function assetEnv() {
   return {
     ASSETS: {
       async fetch(request) {
-        return new Response(`asset:${new URL(request.url).pathname}`, {
+        const { pathname } = new URL(request.url);
+        // The Contracts list reads the committed open-solicitation snapshot itself.
+        if (pathname === "/data/money_default_open.json") {
+          return new Response(OPEN_SOLICITATION_SNAPSHOT, { status: 200, headers: { "Content-Type": "application/json" } });
+        }
+        return new Response(`asset:${pathname}`, {
           status: 200,
           headers: { "Content-Type": "text/html; charset=utf-8" },
         });
