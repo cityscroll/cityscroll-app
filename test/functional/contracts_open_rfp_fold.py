@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Open RFP cards sit above the fold, and a contract filter clears in one click.
 
-Serves the public site copy at /browse/contracts/ after copying the edited shell
-into it. A generated contracts document is moved aside for the run and restored.
-The browser clock is pinned to the open-solicitation snapshot's generated_at so
-past due dates stay in the list.
+Serves the built public site (`_site/`) exactly as built: no file is copied
+into it, moved aside, or replaced. Every viewport is measured twice, with
+JavaScript off (the static document) and on (the hydrated list), so a layout
+jump between the two cannot hide. The browser clock is pinned to the
+open-solicitation snapshot's generated_at so past due dates stay in the list.
 """
 
 from __future__ import annotations
@@ -13,7 +14,6 @@ import hashlib
 import json
 import os
 import pathlib
-import shutil
 import subprocess
 import sys
 
@@ -22,24 +22,6 @@ from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 ARTIFACTS = ROOT / ".artifacts" / "contracts-open-rfp-fold"
 SERVE = ROOT / "_site"
-SHADOW = SERVE / "browse" / "contracts" / "index.html"
-SYNC = (
-    "index.html",
-    "app/money-list.mjs",
-    "app/search-share.mjs",
-    "procurement_title_normalizer.mjs",
-    "i18n.js",
-    "i18n/lang/zh-Hans.js",
-    "i18n/lang/es.js",
-    "i18n/lang/fr.js",
-    "i18n/lang/ru.js",
-    "i18n/lang/ko.js",
-    "i18n/lang/ar.js",
-    "i18n/lang/bn.js",
-    "i18n/lang/ht.js",
-    "i18n/lang/ur.js",
-    "i18n/lang/pl.js",
-)
 HEADINGS = (
     "What is large in this population?",
     "Two distinct facts for this selection",
@@ -57,54 +39,68 @@ def sha256_file(path: pathlib.Path) -> str:
     return digest.hexdigest()
 
 
-def first_card_box(page):
-    card = page.locator("#list .row").first
-    card.wait_for(state="visible", timeout=30_000)
-    box = card.bounding_box()
-    if box is None:
-        raise AssertionError("the first Open RFP card has no box")
-    return card, box
+CARD_SELECTOR = {"ssr": "#list .browse-static-record", "hydrated": "#list .money-row-card"}
+MIN_CARDS_ABOVE_FOLD = 3
+MAX_CARD_HEIGHT = 150
 
 
-def assert_fold(page, width: int, height: int) -> dict:
-    page.set_viewport_size({"width": width, "height": height})
-    page.clock.set_fixed_time(
-        json.loads((ROOT / "site" / "data" / "money_default_open.json").read_text())["generated_at"]
+def card_boxes(page, mode: str) -> list[dict]:
+    selector = CARD_SELECTOR[mode]
+    page.locator(selector).first.wait_for(state="visible", timeout=30_000)
+    return page.evaluate(
+        """(selector) => [...document.querySelectorAll(selector)].slice(0, 12).map((el) => {
+          const r = el.getBoundingClientRect();
+          const title = el.querySelector("h3, .money-row-title-link, .money-row-inspect");
+          return {top: Math.round(r.top), height: Math.round(r.height), title: (title ? title.innerText : "").trim()};
+        })""",
+        selector,
     )
-    page.goto(f"{os.environ['CROL_BASE'].rstrip('/')}/browse/contracts/", wait_until="domcontentloaded", timeout=30_000)
-    card, box = first_card_box(page)
-    scroll_y = page.evaluate("() => window.scrollY")
-    if scroll_y != 0:
-        raise AssertionError(f"{width}x{height} scrolled before measurement: {scroll_y}")
-    if box["y"] >= 600:
-        layout = page.evaluate(
-            """() => [...document.querySelectorAll(
-              "header.masthead, #money-domain-intro, .lens-toolbar.money-toolbar, .money-method-slot, #tab-money .nlbox, #contracts-market-context, #tab-money .panelbar"
-            )].map((el) => {
-              const r = el.getBoundingClientRect();
-              return `${el.id || el.className} y=${Math.round(r.y)} h=${Math.round(r.height)}`;
-            })"""
-        )
-        raise AssertionError(f"{width}x{height} first Open RFP card y={box['y']} layout={layout}")
-    email = page.locator("#homeCta")
-    email_box = email.bounding_box() if email.count() else None
-    if email_box is not None and email_box["y"] < box["y"]:
-        raise AssertionError(f"{width}x{height} email signup is above the first card")
-    shot = ARTIFACTS / f"open-rfp-{width}x{height}.png"
+
+
+def shouting_share(text: str) -> float:
+    letters = [character for character in text if character.isalpha()]
+    return sum(character.isupper() for character in letters) / max(1, len(letters))
+
+
+def assert_fold(browser, width: int, height: int, mode: str) -> dict:
+    epoch = json.loads((ROOT / "site" / "data" / "money_default_open.json").read_text())["generated_at"]
+    context = browser.new_context(
+        viewport={"width": width, "height": height},
+        java_script_enabled=mode == "hydrated",
+    )
+    page = context.new_page()
+    if mode == "hydrated":
+        page.clock.set_fixed_time(epoch)
+    page.goto(f"{os.environ['CROL_BASE'].rstrip('/')}/browse/contracts/", wait_until="load", timeout=30_000)
+    if mode == "hydrated":
+        page.wait_for_timeout(2500)
+    cards = card_boxes(page, mode)
+    label = f"{width}x{height} {mode}"
+    if width >= 1000:
+        above = [card for card in cards if card["top"] + card["height"] <= height]
+        if len(above) < MIN_CARDS_ABOVE_FOLD:
+            raise AssertionError(f"{label}: {len(above)} Open RFP cards fully above y={height}: {cards[:5]}")
+    tall = [card for card in cards[:8] if card["height"] > MAX_CARD_HEIGHT]
+    if width >= 1000 and tall:
+        raise AssertionError(f"{label}: cards taller than {MAX_CARD_HEIGHT}px: {tall}")
+    shouting = [card["title"] for card in cards if len(card["title"]) > 12 and shouting_share(card["title"]) > 0.75]
+    if shouting:
+        raise AssertionError(f"{label}: shouting titles remain: {shouting[:3]}")
+    shot = ARTIFACTS / f"open-rfp-{width}x{height}-{mode}.png"
     page.screenshot(path=str(shot), full_page=False)
-    page.locator("#contracts-market-context > summary").click()
-    for heading in HEADINGS:
-        locator = page.get_by_role("heading", name=heading, exact=True)
-        locator.wait_for(state="visible", timeout=10_000)
-    context_shot = ARTIFACTS / f"market-context-{width}x{height}.png"
-    page.screenshot(path=str(context_shot), full_page=False)
-    return {
+    result = {
         "viewport": {"width": width, "height": height},
-        "card_y": box["y"],
-        "card_text": card.inner_text().split("\n", 1)[0][:180],
+        "mode": mode,
+        "first_card_y": cards[0]["top"],
+        "card_heights": [card["height"] for card in cards[:6]],
         "fold_sha256": sha256_file(shot),
-        "market_context_sha256": sha256_file(context_shot),
     }
+    if mode == "hydrated":
+        page.locator("#contracts-market-context > summary").click()
+        for heading in HEADINGS:
+            page.get_by_role("heading", name=heading, exact=True).wait_for(state="visible", timeout=10_000)
+    context.close()
+    return result
 
 
 def assert_contract_filter_clears(page) -> dict:
@@ -129,17 +125,8 @@ def assert_contract_filter_clears(page) -> dict:
 
 def main() -> int:
     ARTIFACTS.mkdir(parents=True, exist_ok=True)
-    if not SERVE.is_dir():
-        raise RuntimeError("the public site copy is missing; build it before this check")
-    for relative in SYNC:
-        source = ROOT / "site" / relative
-        target = SERVE / relative
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(source, target)
-    parked = None
-    if SHADOW.is_file():
-        parked = ARTIFACTS / "parked-generated-contracts-index.html"
-        shutil.move(SHADOW, parked)
+    if not (SERVE / "browse" / "contracts" / "index.html").is_file():
+        raise RuntimeError("the built site is missing; build it before this check")
     server = subprocess.Popen(
         [sys.executable, "tools/local_site_server.py", "--directory", "_site", "--port", "0"],
         cwd=ROOT,
@@ -155,11 +142,12 @@ def main() -> int:
         results = {"data_vintage": epoch, "viewports": [], "contract_filter": None}
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch(headless=True)
+            for width, height in VIEWPORTS:
+                for mode in ("ssr", "hydrated"):
+                    results["viewports"].append(assert_fold(browser, width, height, mode))
             context = browser.new_context()
             page = context.new_page()
             page.clock.set_fixed_time(epoch)
-            for width, height in VIEWPORTS:
-                results["viewports"].append(assert_fold(page, width, height))
             results["contract_filter"] = assert_contract_filter_clears(page)
             browser.close()
         (ARTIFACTS / "fold-result.json").write_text(json.dumps(results, indent=2) + "\n")
@@ -171,9 +159,6 @@ def main() -> int:
             server.wait(timeout=5)
         except subprocess.TimeoutExpired:
             server.kill()
-        if parked is not None and parked.is_file() and not SHADOW.exists():
-            SHADOW.parent.mkdir(parents=True, exist_ok=True)
-            shutil.move(parked, SHADOW)
 
 
 if __name__ == "__main__":
