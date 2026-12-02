@@ -371,7 +371,7 @@ export function renderAgencyRoleEdgeSection(view = {}) {
     headingId: "agency-institution-office-roles-heading",
     sectionId: "agency-institution-office-roles",
     extraClass: "agency-institution-office-roles",
-    intro: "These office roles use the retained leadership record and exact City Record proceedings. Appointment authority appears only from an official source that names the board and scope; a missing source stays an evidence gap.",
+    intro: "Leadership and appointment roles from published official records.",
     evidence,
   })}${renderRoleGroup({
     rows: rows.filter((edge) => PROJECT_RELATIONS.has(edge.relation_id)),
@@ -379,7 +379,7 @@ export function renderAgencyRoleEdgeSection(view = {}) {
     headingId: "agency-institution-projects-heading",
     sectionId: "agency-institution-projects",
     extraClass: "agency-institution-projects",
-    intro: "These applicant roles use the exact retained land-use source spelling and keep parcel joins on the project.",
+    intro: "Land-use applicant roles linked from published project records.",
     evidence,
   })}${renderRoleGroup({
     rows: rows.filter((edge) => PROCUREMENT_RELATIONS.has(edge.relation_id)),
@@ -387,7 +387,7 @@ export function renderAgencyRoleEdgeSection(view = {}) {
     headingId: "agency-institution-procurement-heading",
     sectionId: "agency-institution-procurement",
     extraClass: "agency-institution-procurement",
-    intro: "These contractor roles use exact contract party fields. Inverse links return to the contracting institution.",
+    intro: "Contractor roles from published contract party fields.",
     evidence,
   })}${renderRoleGroup({
     rows: rows.filter((edge) => PROCEEDING_RELATIONS.has(edge.relation_id)),
@@ -395,7 +395,7 @@ export function renderAgencyRoleEdgeSection(view = {}) {
     headingId: "agency-institution-proceedings-heading",
     sectionId: "agency-institution-proceedings",
     extraClass: "agency-institution-proceedings",
-    intro: "A Borough Board transaction role appears only when the exact notice, date, quote, and retained source passage prove the selection.",
+    intro: "Borough Board proceedings linked from published City Record notices.",
     evidence,
   })}${renderGovernanceGroup(rows, evidence)}${renderRoleGroup({
     rows: rows.filter((edge) => COMMITTEE_RELATIONS.has(edge.relation_id) && !isGovernanceEdge(edge)),
@@ -403,7 +403,7 @@ export function renderAgencyRoleEdgeSection(view = {}) {
     headingId: "agency-institution-committees-heading",
     sectionId: "agency-institution-committees",
     extraClass: "agency-institution-committees",
-    intro: "These committee links use exact Legistar body ids. A similar name, a Council publisher label, or a nearby meeting date does not create a committee.",
+    intro: "Committees linked by Legistar body ID.",
     evidence,
   })}${renderAccountabilityGroup(rows, evidence)}${institutionRows.length ? renderRoleGroup({
     rows: institutionRows,
@@ -411,7 +411,7 @@ export function renderAgencyRoleEdgeSection(view = {}) {
     headingId: "agency-institution-roles-heading",
     sectionId: "agency-institution-roles",
     extraClass: "agency-institution-roles",
-    intro: "These roles are institution-to-institution and keep exact source evidence. Missing, held, and unresolved roles stay unlinked.",
+    intro: "Institution-to-institution roles from published source records.",
     evidence,
   }) : ""}`;
 }
@@ -422,11 +422,14 @@ export function renderAgencyIdentitySection(view = {}) {
   const observations = Array.isArray(evidence?.observations) ? evidence.observations : [];
   const identityHtml = observations.length ? (() => {
     const kind = evidence.institution?.institution_kind;
-    const kindCopy = kind
-      ? ` Independently grounded institution kind: ${kind}.`
-      : " Institution classification: unclassified until independent evidence supports a kind.";
-    const body = `<p class="node-muted">These source observations resolve to this profile through exact publisher identity evidence. Source spellings and publisher classifications remain separate from institution classification.${kindCopy}</p>
-    <ul class="node-record-list">${observations.map((observation) => observationRow(observation, view)).join("")}</ul>`;
+    const kindLine = kind
+      ? `<p class="node-muted">Institution kind: ${esc(kind)}.</p>`
+      : "";
+    const countLabel = `${observations.length} ${observations.length === 1 ? "source observation" : "source observations"}`;
+    const body = `${kindLine}<details class="agency-source-identity-disclosure" data-source-identity-disclosure="1">
+      <summary>Source observations (${esc(countLabel)})</summary>
+      <ul class="node-record-list">${observations.map((observation) => observationRow(observation, view)).join("")}</ul>
+    </details>`;
     return renderNodeSection({
       heading: "Source identity",
       headingId: "agency-source-identity-heading",

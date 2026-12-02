@@ -46,6 +46,7 @@ import {
 } from "./fixtures/procurement_project_context_fixtures.mjs";
 import { withPinnedClock } from "./helpers/test_clock.mjs";
 import { spawnSync } from "node:child_process";
+import { runInNewContext } from "node:vm";
 
 const museumNotice = {
   request_id: "20260810048",
@@ -1843,4 +1844,129 @@ test("the historical Bronx CB6 meeting still resolves through its exact canonica
   assert.ok(isMeetingDocumentHtml(await response.text(), id));
   const missing = await edgeWorker.fetch(new Request("https://cityscroll.org/meetings/unknown-historical-meeting/"), env);
   assert.equal(missing.status, 404);
+});
+
+test("edge notice omits bare #edge-provenance, scopes as-of to published day, and exposes copy/print/email tools", () => {
+  const html = renderEdgeNotice({
+    request_id: "20261002033",
+    short_title: "Apparatus, 2000GPM Pumper - FDNY",
+    section_name: "Procurement",
+    type_of_notice_description: "Solicitation",
+    agency_name: "Citywide Administrative Services",
+    start_date: "2026-10-08T00:00:00.000",
+    pin: "85727B0025",
+  }, "20261002033");
+  assert.doesNotMatch(html, /#edge-provenance/);
+  assert.doesNotMatch(html, /Check connection evidence/);
+  assert.match(html, /href="\/agencies\/citywide-administrative-services\/\?as_of=2026-10-08"/);
+  assert.match(html, /data-object-copy="1"[^>]*>Copy link<\/button>/);
+  assert.match(html, /data-object-print="1"[^>]*>Print \/ save PDF<\/button>/);
+  assert.match(html, /href="mailto:[^>]*>Email<\/a>/);
+});
+
+test("edge notice copy and print handlers report clipboard and fallback outcomes", async () => {
+  const row = {
+    request_id: "20261002033",
+    short_title: "Apparatus, 2000GPM Pumper - FDNY",
+    section_name: "Procurement",
+    type_of_notice_description: "Solicitation",
+    agency_name: "Citywide Administrative Services",
+    start_date: "2026-10-08T00:00:00.000",
+    pin: "85727B0025",
+  };
+  const originalFetch = globalThis.fetch;
+  let html;
+  globalThis.fetch = async (request) => {
+    const url = new URL(request.url || request);
+    if (url.hostname === "api.cityscroll.org" && url.pathname === "/notice") {
+      return Response.json({ row, civic_time: null });
+    }
+    throw new Error(`unexpected notice source request: ${url}`);
+  };
+  try {
+    const response = await edgeWorker.fetch(
+      new Request("https://cityscroll.org/notices/20261002033/"),
+      noticeAssetEnv().env,
+    );
+    assert.equal(response.status, 200);
+    html = await response.text();
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+  const inlineScripts = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)];
+  const clientScript = inlineScripts.at(-1)?.[1];
+  assert.ok(clientScript, "notice document emits its delegated client handler");
+
+  const runHandler = async ({ clipboard, execCommand = () => false, target }) => {
+    let clickHandler = null;
+    let printed = 0;
+    const appended = [];
+    const root = {
+      addEventListener(type, handler) {
+        if (type === "click") clickHandler = handler;
+      },
+    };
+    const document = {
+      getElementById(id) { return id === "noticeview" ? root : null; },
+      createElement() {
+        return {
+          style: {},
+          select() {},
+          remove() { this.removed = true; },
+        };
+      },
+      body: { append(node) { appended.push(node); } },
+      execCommand,
+    };
+    runInNewContext(clientScript, {
+      document,
+      navigator: { clipboard },
+      location: { href: "https://cityscroll.org/notices/20261002033/" },
+      setTimeout() {},
+      window: { print() { printed += 1; } },
+    });
+    assert.equal(typeof clickHandler, "function");
+    await clickHandler({ target });
+    return { appended, printed };
+  };
+
+  const copyButton = (overrides = {}) => ({
+    textContent: "Copy link",
+    attributes: {},
+    closest(selector) { return selector === "[data-object-copy]" ? this : null; },
+    getAttribute(name) { return name === "data-copy-url" ? "/notices/20261002033/" : null; },
+    setAttribute(name, value) { this.attributes[name] = value; },
+    ...overrides,
+  });
+
+  const primary = copyButton();
+  const writes = [];
+  const primaryResult = await runHandler({
+    clipboard: { async writeText(value) { writes.push(value); } },
+    target: primary,
+  });
+  assert.deepEqual(writes, ["/notices/20261002033/"]);
+  assert.equal(primary.textContent, "Copied");
+  assert.equal(primary.attributes["aria-live"], "polite");
+  assert.equal(primaryResult.appended.length, 0);
+
+  const fallback = copyButton();
+  const fallbackResult = await runHandler({
+    clipboard: { async writeText() { throw new Error("denied"); } },
+    execCommand: (command) => command === "copy",
+    target: fallback,
+  });
+  assert.equal(fallback.textContent, "Copied");
+  assert.equal(fallbackResult.appended[0].value, "/notices/20261002033/");
+  assert.equal(fallbackResult.appended[0].removed, true);
+
+  const failed = copyButton();
+  await runHandler({ clipboard: undefined, target: failed });
+  assert.equal(failed.textContent, "Copy failed");
+
+  const printButton = {
+    closest(selector) { return selector === "[data-object-print]" ? this : null; },
+  };
+  const printResult = await runHandler({ clipboard: undefined, target: printButton });
+  assert.equal(printResult.printed, 1);
 });

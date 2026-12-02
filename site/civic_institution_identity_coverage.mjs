@@ -28,9 +28,9 @@ export const AGENCY_IDENTITY_COVERAGE_ANCHOR = "agency-identity-and-coverage";
  * "blocked" is a disclosed withholding rather than a silent omission.
  */
 const SUMMARY_COPY = Object.freeze({
-  some: "These capabilities have joined records on this profile. Inspect the coverage details for the source basis behind each one.",
-  none: "No capability is joined from a retained source in this snapshot. That is a gap in what has been joined, not a finding that this institution does nothing.",
-  withheld: "This route has no exact source identity, so capabilities stay withheld instead of guessed. The details below name the source report, basis, and vintage behind that decision.",
+  some: "",
+  none: "No public records are joined to this profile in this snapshot.",
+  withheld: "No exact publisher identity match; linked records stay withheld.",
 });
 
 /** Identity states that withhold capabilities rather than report a snapshot gap. */
@@ -170,13 +170,21 @@ function renderIdentityRow(identity) {
 
 function renderStateRows(rows, { kind }) {
   if (!rows.length) return "";
+  const defaultStateCopies = new Set([
+    "Joined records are on this profile.",
+    "None in this snapshot.",
+    "No joined records in the current snapshot. That is not proof this institution has none.",
+  ]);
   return `<ul class="agency-coverage-list">${rows.map((row) => {
     const label = row.href
       ? `<a class="ui-constellation-link agency-edge-link" href="${esc(row.href)}">${esc(row.label || row.id)}</a>`
       : `<span class="agency-coverage-label">${esc(row.label || row.id)}</span>`;
+    const copy = row.copy && !defaultStateCopies.has(row.copy)
+      ? `<span class="muted node-muted">${esc(row.copy)}</span>`
+      : "";
     return `<li class="agency-coverage-item" data-${esc(kind)}="${esc(row.id)}" data-evidence-state="${esc(row.state)}">
       <div class="agency-coverage-main">${label}<span class="agency-coverage-state" data-evidence-state="${esc(row.state)}">${esc(STATE_SUMMARY_LABELS[row.state] || row.state)}</span></div>
-      ${row.copy ? `<span class="muted node-muted">${esc(row.copy)}</span>` : ""}
+      ${copy}
       ${metaLine([
         row.source_basis ? `Basis ${institutionReaderToken(row.source_basis)}` : "",
         row.vintage ? `As of ${row.vintage}` : "",
@@ -211,12 +219,21 @@ export function renderAgencyIdentityCoverage(projection) {
   const { summary, identity } = projection;
   const aliases = `${renderAliasRows(projection.route_aliases?.incoming || [], "Routes that alias to this profile")}
     ${renderAliasRows(projection.route_aliases?.outgoing || [], "This route aliases to")}`;
+  const hasEmpty = [...(projection.capability_states || []), ...(projection.category_states || [])]
+    .some((row) => row?.state === "empty");
+  const snapshotNote = hasEmpty
+    ? `<p class="muted node-muted agency-coverage-note">Rows marked empty in this snapshot have no joined records yet.</p>`
+    : "";
+  const copyHtml = summary.copy
+    ? `<p class="muted node-muted agency-coverage-copy">${esc(summary.copy)}</p>`
+    : "";
   return `<div class="agency-identity-coverage" id="${esc(AGENCY_IDENTITY_COVERAGE_ANCHOR)}" data-coverage-schema="${esc(projection.schema)}" data-identity-state="${esc(identity.status)}" data-supported-count="${esc(String(summary.supported_count))}">
     <p class="agency-coverage-headline" data-coverage-headline="1">${esc(summary.headline)}</p>
-    <p class="muted node-muted agency-coverage-copy">${esc(summary.copy)}</p>
+    ${copyHtml}
     ${renderSupported(projection.supported_capabilities)}
     <details class="agency-coverage-disclosure" data-coverage-disclosure="1">
       <summary>Identity and coverage details</summary>
+      ${snapshotNote}
       <h4 class="agency-coverage-subhead">Source identity</h4>
       ${renderIdentityRow(identity)}
       <h4 class="agency-coverage-subhead">Capabilities</h4>

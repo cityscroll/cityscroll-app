@@ -340,7 +340,7 @@ test("connection evidence is readable, finite, and keeps raw provenance opt-in",
   assert.doesNotMatch(html, /NaN|Exact match|Evidence details|Join method|Share this claim|>unmatched</);
   assert.match(html, /Matched by a published record/);
   assert.match(html, />Related record<\/a>/);
-  assert.match(html, /Matched using the agency code in the published staffing record/);
+  assert.match(html, /Named by agency code in the published staffing record/);
   assert.match(html, /href="https:\/\/data\.cityofnewyork\.us\/d\/a9md-ynri"/);
   assert.match(html, />NYC Open Data<span aria-hidden="true">↗<\/span>/);
   assert.doesNotMatch(html, /Technical details|Source record|Source fields|Matching method|Link record|Resolution run|a9md-ynri:exam:7002:agency:816|exam_no|list_agency_code/);

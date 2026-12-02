@@ -49,7 +49,8 @@ test("DSNY profile exposes the retained source value and both relation endpoints
   assert.match(html, /href="\/notices\/20260708002"/);
   assert.match(html, /href="\/agencies\/sanitation\/"/);
   assert.match(html, /Publisher classification: Mayoral Agency/);
-  assert.match(html, /Institution classification: unclassified/);
+  assert.match(html, /data-source-identity-disclosure="1"/);
+  assert.doesNotMatch(html, /Institution classification: unclassified/);
   assert.doesNotMatch(html, /institution kind: Mayoral Agency/i);
 });
 

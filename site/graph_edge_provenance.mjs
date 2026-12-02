@@ -101,11 +101,11 @@ function crossSpineReaderLabel(value) {
 
 function connectionHowCopy(claim) {
   const method = clean(claim?.how?.method?.value || claim?.how?.method || "", 120).toLowerCase();
-  if (method.includes("publisher_certification")) return "Matched using the agency code in the published staffing record.";
-  if (method.includes("agency_browse_snapshot")) return "Matched using the agency named in the published record.";
-  if (method.includes("passport_ei_graph")) return "Matched from the precomputed PASSPort contract graph.";
-  if (method.includes("agency_canonical")) return "Matched to the agency's published name.";
-  return "Matched using information in the published record.";
+  if (method.includes("publisher_certification")) return "Named by agency code in the published staffing record.";
+  if (method.includes("agency_browse_snapshot")) return "Named as the agency in the published record.";
+  if (method.includes("passport_ei_graph")) return "Published in PASSPort public contracts.";
+  if (method.includes("agency_canonical")) return "Named in the published agency record.";
+  return "Named in the published record.";
 }
 
 const esc = (value) => String(value ?? "").replace(/[<>&"']/g, (char) => ({

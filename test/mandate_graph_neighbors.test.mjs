@@ -302,19 +302,15 @@ test("Parks constellation document wires honest section-level agency neighbors",
   assert.doesNotMatch(html, /Rulemaking mandates · Rules activity/);
   assert.match(html, /Report mandates/);
   assert.match(html, /Rulemaking mandates/);
-  // Agency-wide browse lives in the typed connected-record cards, not a
-  // second undifferentiated route group.
+  // Agency-wide browse lives in the hero + per-section Open-in links, not a
+  // duplicated below-the-fold connected-record card grid.
   assert.doesNotMatch(html, /aria-label="Explore this agency"|Browse agency /);
-  const parksRules = parksRulesWindow();
-  for (const edgeType of ["issued_rule", "hosts_meeting", "published_by_agency"]) {
-    const expected = edgeType === "issued_rule" ? parksRules.issuedRuleCards : 1;
-    assert.equal((html.match(new RegExp(`class="agency-connection-card" data-edge-type="${edgeType}"`, "g")) || []).length, expected);
-  }
+  assert.doesNotMatch(html, /<section class="agency-connections"/);
   assert.match(html, /data-mandate-edge="source_law"/);
   assert.deepEqual(detectNodePageCruft(initialHtml), []);
 });
 
-test("EPA page keeps one connected-record grid and distinct mandate section actions", () => {
+test("EPA page omits duplicate connected-record grid and keeps distinct mandate section actions", () => {
   assert.ok(obligations, "agency_obligations_lookup.json required");
   const view = buildAgencyConstellationView(EPA, {
     intelligence,
@@ -323,16 +319,12 @@ test("EPA page keeps one connected-record grid and distinct mandate section acti
     process_conformance: processConformance,
   });
   const html = renderAgencyConstellationDeferredFragment(view);
-  assert.equal((html.match(/<section class="agency-connections"/g) || []).length, 1);
+  assert.equal((html.match(/<section class="agency-connections"/g) || []).length, 0);
   assert.doesNotMatch(html, /aria-label="Explore this agency"|Browse agency /);
-  // A connection can disappear when its last notice leaves the rolling corpus.
   const matchedTypes = new Set(view.edge_summary
     .filter((record) => record.state === "matched" && (record.canonical_href || record.href))
     .map((record) => record.edge_type));
   assert.ok(matchedTypes.has("statute_duty"));
-  const renderedTypes = [...html.matchAll(/class="agency-connection-card" data-edge-type="([^"]+)"/g)]
-    .map((match) => match[1]);
-  assert.deepEqual(renderedTypes.sort(), [...matchedTypes].sort());
   assert.match(html, /Share this view/);
   assert.match(html, /Watch expected mandate events|Watch report mandates|Watch rulemaking mandates|Follow Rules activity/);
   if (html.includes('id="mandates-conformance"')) {

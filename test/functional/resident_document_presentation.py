@@ -1072,7 +1072,7 @@ def research_navigation_defects(
         defects.append("comparative-lost-agency-population")
     if "evidence" in census_ids:
         evidence_href = rendered_by_id.get("evidence", "")
-        if not evidence_href.startswith("/agencies/") or "#edge-provenance" not in evidence_href:
+        if not evidence_href.startswith("/agencies/") or "claim=" not in evidence_href:
             defects.append("evidence-lost-identity-or-source")
     if "asOf" in census_ids:
         as_of_day = (
@@ -1234,12 +1234,12 @@ def run_research_tools_self_tests() -> None:
     census_ids = [str(row.get("id")) for row in nav]
 
     # The fixture matrix only proves scope shapes when the census exposes the
-    # scoped entrances; say so loudly instead of passing vacuously.
-    assert "evidence" in census_ids, "census must expose the evidence entrance"
+    # scoped entrances; bare #edge-provenance without ?claim= is omitted on
+    # notices, so asOf and comparative are the notice-level census entrances.
+    assert "evidence" not in census_ids, "notice without claimId must not emit bare #edge-provenance"
     assert "asOf" in census_ids, "census must expose the as-of entrance"
     assert "comparative" in census_ids, "census must expose the comparative entrance"
     assert "ap_agency=" in next(row["href"] for row in nav if row["id"] == "comparative")
-    assert "#edge-provenance" in next(row["href"] for row in nav if row["id"] == "evidence")
 
     # A navigation that matches the census passes, in these words.
     assert research_navigation_defects(nav, nav, clock_today=clock_today) == []
@@ -1273,18 +1273,22 @@ def run_research_tools_self_tests() -> None:
     defects = research_navigation_defects(reordered, nav, clock_today=clock_today)
     assert any(str(d).startswith("research-navigation-order:") for d in defects), defects
 
-    # A drifted address fails by name with every family in order.
-    drifted = _research_fixture_rows(nav, "evidence", href="/notices/elsewhere/")
-    defects = research_navigation_defects(drifted, nav, clock_today=clock_today)
+    # A claim-scoped evidence entrance that drifts off its claim query fails by name.
+    claim_nav = [
+        {"id": "evidence", "href": "/agencies/parks-and-recreation/?claim=claim-1#claim-claim-1"},
+        *copy.deepcopy(nav),
+    ]
+    drifted = _research_fixture_rows(claim_nav, "evidence", href="/notices/elsewhere/")
+    defects = research_navigation_defects(drifted, claim_nav, clock_today=clock_today)
     assert "research-navigation-address:evidence" in defects, defects
     assert "evidence-lost-identity-or-source" in defects, defects
 
     # An off-site address fails by name over whatever rendered — this check
     # may not sit behind a rendered-count conditional.
-    off_site = [dict(row, href=f"https://example.test/{row['id']}") for row in nav]
-    defects = research_navigation_defects(off_site, nav, clock_today=clock_today)
+    off_site = [dict(row, href=f"https://example.test/{row['id']}") for row in claim_nav]
+    defects = research_navigation_defects(off_site, claim_nav, clock_today=clock_today)
     assert "research-navigation-off-site:evidence (hrefs must stay on-site)" in defects, defects
-    defects = research_navigation_defects(off_site[:1], nav, clock_today=clock_today)
+    defects = research_navigation_defects(off_site[:1], claim_nav, clock_today=clock_today)
     assert "research-navigation-off-site:evidence (hrefs must stay on-site)" in defects, defects
 
     # A comparative entrance that lost its agency population fails by name.
@@ -1295,11 +1299,11 @@ def run_research_tools_self_tests() -> None:
     defects = research_navigation_defects(unscaled, nav, clock_today=clock_today)
     assert "comparative-lost-agency-population" in defects, defects
 
-    # An evidence entrance without its provenance anchor loses the source.
-    anchorless = _research_fixture_rows(
-        nav, "evidence", href=str(next(row["href"] for row in nav if row["id"] == "evidence")).split("#")[0],
+    # An evidence entrance without its ?claim= query (bare #edge-provenance) fails by name.
+    bare_evidence = _research_fixture_rows(
+        claim_nav, "evidence", href="/agencies/parks-and-recreation/#edge-provenance",
     )
-    defects = research_navigation_defects(anchorless, nav, clock_today=clock_today)
+    defects = research_navigation_defects(bare_evidence, claim_nav, clock_today=clock_today)
     assert "evidence-lost-identity-or-source" in defects, defects
 
     # An as-of entrance carrying an unsupported spelling fails by name rather

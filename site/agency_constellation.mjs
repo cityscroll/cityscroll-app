@@ -75,6 +75,29 @@ const CONNECTION_PRESENTATION = Object.freeze({
   certified_to_agency: Object.freeze({ title: "Staffing exams", noun: "exam", action: "View staffing exams", relation: "certified to this agency" }),
 });
 
+const PRIMARY_RECORD_PRIORITY = Object.freeze([
+  "published_by_agency",
+  "hosts_meeting",
+  "issued_rule",
+  "certified_to_agency",
+  "top_vendor_by_award_12mo",
+  "statute_duty",
+]);
+
+function primaryRecordAction(records = []) {
+  const connected = records.filter((record) => record?.state === "matched" && recordHref(record));
+  const selected = PRIMARY_RECORD_PRIORITY
+    .map((edgeType) => connected.find((record) => record.edge_type === edgeType))
+    .find(Boolean) || connected[0];
+  if (!selected) return null;
+  return {
+    kind: "link",
+    label: connectionPresentation(selected).action,
+    href: recordHref(selected),
+    className: "civic-object-action",
+  };
+}
+
 function connectionPresentation(record) {
   const configured = CONNECTION_PRESENTATION[record.edge_type] || {};
   const title = configured.title || clean(record.target_name || record.label || "Connected records", 120);
@@ -158,7 +181,10 @@ export function renderAgencyConstellationDeferredFragment(view, options = {}) {
     showAsOf,
   );
   const ledgerSlot = showAsOf ? '<div data-civic-time-ledger-slot></div>' : '';
-  return `${renderAgencyConnectionCards(surfaceEdgeSummary)}${ledgerSlot}${sections}`;
+  // The above-the-fold Connected public records dossier map and per-section
+  // "Open in <Category>" links own category navigation; omit the duplicate
+  // below-the-fold Connected records card grid.
+  return `${ledgerSlot}${sections}`;
 }
 
 export function agencyConstellationSharePath(viewPath, { claim = null, asOf = null } = {}) {
@@ -200,7 +226,6 @@ export function renderAgencyConstellationDocument(view, options = {}) {
       ? `Explore ${matched} ${matched === 1 ? "kind" : "kinds"} of public record connected with this agency.`
       : "Public records for this agency appear here when contracts, vendors, meetings, rules, mandates, or staffing exams join to its published identity.");
   const secondaryActions = renderNodeActions([
-    { kind: "link", label: "Connection evidence", href: "#edge-provenance", className: "civic-object-action agency-evidence-action" },
     { kind: "link", label: "Interactive profile", href: view.interactive_profile_href, className: "civic-object-action" },
     { kind: "button", label: "Copy link", attrs: { "data-object-copy": true }, className: "civic-object-action" },
     { kind: "button", label: "Print / save PDF", attrs: { "data-object-print": true }, className: "civic-object-action" },
@@ -244,8 +269,25 @@ export function renderAgencyConstellationDocument(view, options = {}) {
     effectiveAsOf,
     showAsOf,
   });
+  const petitionTarget = view.petition_handoff?.action_target || null;
+  const exactPetitionUrl = petitionTarget === "exact_petition_target"
+    ? view.petition_handoff?.official?.institution_procedure_url || null
+    : null;
+  const directPetitionAction = exactPetitionUrl
+    ? {
+      kind: "source",
+      label: "Petition this agency",
+      href: exactPetitionUrl,
+      primary: false,
+      className: "civic-object-action",
+      newTabLabel: "(opens the official page in a new tab)",
+      attrs: { "data-action-target": "exact_petition_target" },
+    }
+    : null;
   const primaryActions = renderNodeActions([
     { kind: "link", label: agencyConstellationFollowLabel(view.canonical_id || view.subject_ref), href: view.follow_href, primary: true, className: "civic-object-action" },
+    primaryRecordAction(surfaceEdgeSummary),
+    directPetitionAction,
   ].filter(Boolean), {
     ariaLabel: "Primary agency actions",
     exportClass: "object_actions",
