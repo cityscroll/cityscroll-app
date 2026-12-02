@@ -1829,6 +1829,7 @@ tools/governance_cutover_receipt.mjs
 tools/governance_evidence_placement.mjs
 tools/governance_semantic_owner_receipt.mjs
 tools/home_cold_load.mjs
+tools/hydrate_procurement_release.mjs
 tools/intelligence_flywheel.mjs
 tools/intelligence_receipt.mjs
 tools/inverse_control_plane_guard.mjs

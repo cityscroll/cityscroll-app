@@ -65,6 +65,10 @@ import {
   publicPayloadFindings,
   publicRecords,
 } from "./lib/public_payload_integrity.mjs";
+import {
+  OBSERVED_SNAPSHOT_ARTIFACTS,
+  observationFromLookup,
+} from "./warehouse_snapshot_observation.mjs";
 
 const ROOT = REPO_ROOT;
 const OUT_SITE = path.join(ROOT, "site", "data", "ocp_awards_warehouse_lookup.json");
@@ -82,41 +86,22 @@ const BENCH_RECEIPT = path.join(
   "proof",
   "wh03_ocp_lookup_speed.json"
 );
-const SOURCE_CONTRACTS = path.join(ROOT, "site", "data", "source_contracts.json");
-const SNAPSHOT_RECEIPT_PATTERN = new RegExp(
-  '("warehouse_snapshot": \\{\\s*\n'
-  + '\\s*"status": "materialized",\\s*\n'
-  + '\\s*"artifact": "site/data/ocp_awards_warehouse_lookup\\.json",\\s*\n'
-  + '\\s*"materialized_at": ")[^"]*("[,\\s]*\n\\s*"row_count": )\\d+',
-);
-
 /**
- * The registry carries a warehouse_snapshot receipt for this artifact, and the
- * comparative read models refuse to publish unless it matches the artifact's
- * materialized_at and row_count exactly. Only this materializer knows those
- * values, so it restamps the receipt whenever it writes a new artifact.
+ * The registry declares only this artifact's path and delivery policy. The
+ * observed materialized_at and row_count live in the lookup itself, and every
+ * reader resolves them from there (tools/warehouse_snapshot_observation.mjs),
+ * so writing a new lookup never edits site/data/source_contracts.json.
  */
-function stampSourceContractSnapshot(doc) {
-  const text = readFileSync(SOURCE_CONTRACTS, "utf8");
-  const matches = text.match(new RegExp(SNAPSHOT_RECEIPT_PATTERN, "g")) || [];
-  assert.equal(
-    matches.length,
-    1,
-    "expected exactly one OCP warehouse_snapshot receipt in site/data/source_contracts.json",
-  );
-  const updated = text.replace(
-    SNAPSHOT_RECEIPT_PATTERN,
-    (_match, head, middle) => `${head}${doc.materialized_at}${middle}${doc.row_count}`,
-  );
-  if (updated === text) return { status: "current" };
-  // determinism-lint: allow write non-check materialization output
-  writeFileSync(SOURCE_CONTRACTS, updated);
+function resolvedSourceContractObservation(doc) {
+  const observed = observationFromLookup(doc, OBSERVED_SNAPSHOT_ARTIFACTS["ocp-recent-contract-awards"]);
+  assert.deepEqual(observed.problems, [], "the written OCP lookup must carry a valid observation");
   return {
-    status: "stamped",
-    materialized_at: doc.materialized_at,
-    row_count: doc.row_count,
+    status: "observed-from-lookup",
+    materialized_at: observed.materialized_at,
+    row_count: observed.row_count,
   };
 }
+
 
 const SAMPLE_CSV = path.join(
   WAREHOUSE_DIR,
@@ -660,7 +645,7 @@ async function main() {
   const result = writeOutputs(doc, args.check);
   console.log(JSON.stringify(result, null, 2));
   if (!args.check) {
-    console.log("source_contract_snapshot:", JSON.stringify(stampSourceContractSnapshot(doc)));
+    console.log("source_contract_observation:", JSON.stringify(resolvedSourceContractObservation(doc)));
   }
 
   if (args.bench || !args.check) {

@@ -203,24 +203,9 @@ test("award-rank stability follows a reorder of the current lookup, and a new pe
       contract_amount: "1000",
     }],
   };
-  const grownContracts = {
-    ...inputs.sourceContracts,
-    contracts: inputs.sourceContracts.contracts.map((entry) => (
-      entry.id === "ocp-recent-contract-awards"
-        ? {
-          ...entry,
-          warehouse_snapshot: {
-            ...entry.warehouse_snapshot,
-            row_count: entry.warehouse_snapshot.row_count + 1,
-          },
-        }
-        : entry
-    )),
-  };
   const measured = buildComparativeSignalEvaluation({
     ...inputs,
     awards: grownAwards,
-    sourceContracts: grownContracts,
   });
   assert.equal(measured.dimensions.stability.rate, 1);
   assert.equal(measured.gates.passed, true);
@@ -228,7 +213,6 @@ test("award-rank stability follows a reorder of the current lookup, and a new pe
   const refreshed = refreshedComparativeInputs({
     ...inputs,
     awards: grownAwards,
-    sourceContracts: grownContracts,
   });
   assert.equal(
     refreshed.awardReceipts.coverage_receipt.eligible_count,
@@ -258,24 +242,9 @@ test("a peer-count movement is recorded and any other award-measurement change i
     row_count: inputs.awards.row_count + extraRows.length,
     rows: [...inputs.awards.rows, ...extraRows],
   };
-  const grownContracts = {
-    ...inputs.sourceContracts,
-    contracts: inputs.sourceContracts.contracts.map((entry) => (
-      entry.id === "ocp-recent-contract-awards"
-        ? {
-          ...entry,
-          warehouse_snapshot: {
-            ...entry.warehouse_snapshot,
-            row_count: entry.warehouse_snapshot.row_count + extraRows.length,
-          },
-        }
-        : entry
-    )),
-  };
   const grown = refreshedComparativeInputs({
     ...inputs,
     awards: grownAwards,
-    sourceContracts: grownContracts,
   });
   const signal = grown.storySignals.signals[0];
   const before = review.expected.observed_count;

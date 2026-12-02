@@ -1,16 +1,22 @@
-import { mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { AWARD_SOURCE_REGISTRY } from "../site/external_awards.js";
 import { checkGeneratedSourceFiles } from "../tools/generate_source_docs.mjs";
+import { withTempDirSync } from "../tools/lib/with_temp_dir.mjs";
+import {
+  OBSERVED_SNAPSHOT_ARTIFACTS,
+  resolveWarehouseSnapshotObservation,
+} from "../tools/warehouse_snapshot_observation.mjs";
 import {
   awardCoverage,
   classifyMocsFieldCase,
   loadSourceContractFixtures,
   loadSourceContracts,
   readRetainedVintage,
+  REGISTRY_PATH,
   resolveProbeEndpoint,
   validateSourceContractFixtures,
   validateSourceContracts,
@@ -37,8 +43,9 @@ test("source-contract registry is valid and its generated public docs are curren
 
 test("OCP and ZAP contracts record their warehouse product snapshots", () => {
   const registry = loadSourceContracts();
-  // The OCP snapshot advances with every warehouse ingest, so the receipt is
-  // verified against the artifact it names rather than one frozen row count.
+  // The OCP snapshot advances with every warehouse ingest, so the registry
+  // declares only its artifact path and the vintage and count are observed
+  // from the lookup the entry names.
   const ocpArtifact = "site/data/ocp_awards_warehouse_lookup.json";
   const ocpLookup = JSON.parse(readFileSync(new URL(`../${ocpArtifact}`, import.meta.url), "utf8"));
   const expected = {
@@ -46,6 +53,7 @@ test("OCP and ZAP contracts record their warehouse product snapshots", () => {
       artifact: ocpArtifact,
       row_count: ocpLookup.row_count,
       materialized_at: ocpLookup.materialized_at,
+      observed: true,
     },
     "zap-projects": {
       artifact: "site/data/zap_projects_warehouse_lookup.json",
@@ -62,13 +70,113 @@ test("OCP and ZAP contracts record their warehouse product snapshots", () => {
     assert.equal(contract.delivery_tier, "edge-materialized");
     assert.equal(contract.warehouse_snapshot.status, "materialized");
     assert.equal(contract.warehouse_snapshot.artifact, snapshot.artifact);
-    assert.equal(contract.warehouse_snapshot.row_count, snapshot.row_count);
-    if (snapshot.materialized_at) {
-      assert.equal(contract.warehouse_snapshot.materialized_at, snapshot.materialized_at);
+    const resolved = resolveWarehouseSnapshotObservation(contract);
+    assert.deepEqual(resolved.problems, []);
+    assert.equal(resolved.row_count, snapshot.row_count);
+    if (snapshot.observed) {
+      assert.equal(contract.warehouse_snapshot.row_count, undefined);
+      assert.equal(contract.warehouse_snapshot.materialized_at, undefined);
+      assert.equal(resolved.basis, "lookup");
+      assert.equal(resolved.materialized_at, snapshot.materialized_at);
     } else {
+      assert.equal(resolved.basis, "registry");
+      assert.equal(contract.warehouse_snapshot.row_count, snapshot.row_count);
       assert.match(contract.warehouse_snapshot.materialized_at, /^\d{4}-\d{2}-\d{2}T/);
     }
   }
+});
+
+test("a refreshed OCP lookup moves the resolved observation and leaves the registry bytes alone", () => {
+  withTempDirSync("ocp-observation", (root) => {
+    const registryBytes = readFileSync(REGISTRY_PATH, "utf8");
+    const registry = JSON.parse(registryBytes);
+    const contract = registry.contracts.find((entry) => entry.id === "ocp-recent-contract-awards");
+    const lookup = (materializedAt, count) => ({
+      dataset_id: "qyyg-4tf5",
+      materialized_at: materializedAt,
+      row_count: count,
+      rows: Array.from({ length: count }, (_, index) => ({ request_id: String(index) })),
+    });
+    const artifactPath = join(root, contract.warehouse_snapshot.artifact);
+    mkdirSync(dirname(artifactPath), { recursive: true });
+
+    writeFileSync(artifactPath, JSON.stringify(lookup("2026-12-01T00:00:00.000Z", 3)));
+    const first = resolveWarehouseSnapshotObservation(contract, { root });
+    assert.deepEqual(first.problems, []);
+    assert.deepEqual([first.materialized_at, first.row_count], ["2026-12-01T00:00:00.000Z", 3]);
+
+    // A refresh that produces a new lookup (new vintage, new count).
+    writeFileSync(artifactPath, JSON.stringify(lookup("2026-12-02T09:30:00.000Z", 5)));
+    const second = resolveWarehouseSnapshotObservation(contract, { root });
+    assert.deepEqual(second.problems, []);
+    assert.deepEqual([second.materialized_at, second.row_count], ["2026-12-02T09:30:00.000Z", 5]);
+
+    // Nothing in the refresh path wrote the policy registry.
+    assert.equal(readFileSync(REGISTRY_PATH, "utf8"), registryBytes);
+    assert.equal(JSON.stringify(registry.contracts.find((entry) => entry.id === contract.id).warehouse_snapshot),
+      JSON.stringify({ status: "materialized", artifact: contract.warehouse_snapshot.artifact }));
+  });
+});
+
+test("the OCP materializer never writes the policy registry", () => {
+  const source = readFileSync(new URL("../tools/build_ocp_warehouse_lookup.mjs", import.meta.url), "utf8");
+  const code = source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+  assert.doesNotMatch(code, /source_contracts/);
+  assert.doesNotMatch(code, /SOURCE_CONTRACTS|stampSourceContractSnapshot/);
+});
+
+test("OCP snapshot resolution fails loudly on an untrusted lookup or a re-stamped registry", () => {
+  const registry = loadSourceContracts();
+  const contract = registry.contracts.find((entry) => entry.id === "ocp-recent-contract-awards");
+  withTempDirSync("ocp-observation-bad", (root) => {
+    const artifactPath = join(root, contract.warehouse_snapshot.artifact);
+    mkdirSync(dirname(artifactPath), { recursive: true });
+
+    // Count that disagrees with the rows the lookup carries.
+    writeFileSync(artifactPath, JSON.stringify({
+      dataset_id: "qyyg-4tf5", materialized_at: "2026-12-01T00:00:00.000Z", row_count: 9, rows: [{}],
+    }));
+    assert.match(resolveWarehouseSnapshotObservation(contract, { root }).problems.join("\n"), /row_count/);
+
+    // A lookup for a different dataset.
+    writeFileSync(artifactPath, JSON.stringify({
+      dataset_id: "other", materialized_at: "2026-12-01T00:00:00.000Z", row_count: 1, rows: [{}],
+    }));
+    assert.match(resolveWarehouseSnapshotObservation(contract, { root }).problems.join("\n"), /dataset_id/);
+
+    // A registry that goes back to declaring the observation.
+    writeFileSync(artifactPath, JSON.stringify({
+      dataset_id: "qyyg-4tf5", materialized_at: "2026-12-01T00:00:00.000Z", row_count: 1, rows: [{}],
+    }));
+    const restamped = {
+      ...contract,
+      warehouse_snapshot: { ...contract.warehouse_snapshot, materialized_at: "2026-12-01T00:00:00.000Z", row_count: 1 },
+    };
+    assert.match(resolveWarehouseSnapshotObservation(restamped, { root }).problems.join("\n"), /must not declare/);
+    assert.ok(validateSourceContracts({
+      ...registry,
+      contracts: registry.contracts.map((entry) => (entry.id === contract.id ? restamped : entry)),
+    }).some((error) => /must not declare/.test(error)));
+
+    // Missing lookup.
+    rmSync(artifactPath);
+    assert.match(resolveWarehouseSnapshotObservation(contract, { root }).problems.join("\n"), /missing/);
+  });
+});
+
+test("legacy warehouse snapshots still declare their own observation", () => {
+  const registry = loadSourceContracts();
+  const legacy = registry.contracts.filter((entry) => entry.warehouse_snapshot && !OBSERVED_SNAPSHOT_ARTIFACTS[entry.id]);
+  assert.ok(legacy.length >= 2);
+  for (const contract of legacy) {
+    assert.ok(contract.warehouse_snapshot.materialized_at, `${contract.id} keeps materialized_at`);
+    assert.ok(contract.warehouse_snapshot.row_count > 0, `${contract.id} keeps row_count`);
+  }
+  const stripped = { ...legacy[0], warehouse_snapshot: { status: "materialized", artifact: legacy[0].warehouse_snapshot.artifact } };
+  assert.ok(validateSourceContracts({
+    ...registry,
+    contracts: registry.contracts.map((entry) => (entry.id === stripped.id ? stripped : entry)),
+  }).some((error) => /needs artifact and materialized_at/.test(error)));
 });
 
 test("LL48 contract records the exact-BBL graph-slice measurement", () => {

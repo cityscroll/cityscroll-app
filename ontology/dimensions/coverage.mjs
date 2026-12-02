@@ -32,6 +32,8 @@ const CONTRACT_TO_COVERAGE = Object.freeze({
  * @param {object} input.source_contracts — site/data/source_contracts.json
  * @param {object} input.source_coverage — entity_resolution/source_coverage.json
  * @param {object} [input.gap_taxonomy]
+ * @param {object} [input.warehouse_observations] — resolved snapshot observations by contract id
+ *   (tools/warehouse_snapshot_observation.mjs) for policy-only registry snapshots
  */
 export function evaluateCoverage(input = {}) {
   const contracts = Array.isArray(input.source_contracts?.contracts)
@@ -70,7 +72,12 @@ export function evaluateCoverage(input = {}) {
 
     const coverageId = CONTRACT_TO_COVERAGE[id] || id;
     const coverage = coverageById.get(coverageId);
-    const sourceState = normalizeSourceState({ contract, coverage, coverageId });
+    const sourceState = normalizeSourceState({
+      contract,
+      coverage,
+      coverageId,
+      warehouseObservation: input.warehouse_observations?.[id] || null,
+    });
     if (isProductMaterialized(sourceState)) metrics.product_materialized += 1;
     const after = sourceState.source_records_coverage.dual_write_status;
     const knownGap = Boolean(sourceState.source_records_coverage.known_gap);

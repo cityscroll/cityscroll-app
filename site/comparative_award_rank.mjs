@@ -66,10 +66,13 @@ function sourceReceiptProblems(lookup, sourceContract) {
     || sourceContract?.delivery_tier !== "edge-materialized") {
     problems.push("incomplete_source_contract");
   }
+  // The registry declares only the artifact path. The observed vintage and
+  // count are the lookup's own, validated above; a registry that still
+  // declares either must agree with the lookup exactly.
   if (snapshot?.status !== "materialized"
     || snapshot?.artifact !== "site/data/ocp_awards_warehouse_lookup.json"
-    || snapshot?.materialized_at !== lookup?.materialized_at
-    || snapshot?.row_count !== lookup?.row_count) {
+    || (snapshot.materialized_at !== undefined && snapshot.materialized_at !== lookup?.materialized_at)
+    || (snapshot.row_count !== undefined && snapshot.row_count !== lookup?.row_count)) {
     problems.push("incomplete_source_snapshot_receipt");
   }
   return [...new Set(problems)].sort();
