@@ -267,3 +267,51 @@
     align-items: flex-start;
   }
 }
+
+/* Vendor directory: search form and ranked lists (wrapping, never clipped). */
+.vendor-directory-search {
+  align-items: flex-end;
+}
+
+.vendor-directory-field {
+  display: flex;
+  flex: 1 1 14rem;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.vendor-directory-field input,
+.vendor-directory-field select {
+  min-width: 0;
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.6rem;
+  font: inherit;
+  font-weight: 400;
+}
+
+.vendor-directory-search button {
+  min-height: 2.5rem;
+  padding: 0.4rem 1rem;
+}
+
+.vendor-directory-section {
+  margin: 0 0 1.5rem;
+}
+
+.vendor-directory-section h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.1rem;
+}
+
+.vendor-directory-value {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.vendor-directory .vendor-provenance {
+  margin-block-start: 1rem;
+}

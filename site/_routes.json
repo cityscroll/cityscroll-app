@@ -10,6 +10,7 @@
     "/meetings/*",
     "/procurements/*",
     "/agencies/*",
+    "/vendors",
     "/vendors/*",
     "/officials/*",
     "/committees/*",

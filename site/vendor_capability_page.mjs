@@ -1,0 +1,421 @@
+// Vendor pages composed on the shared capability shell.
+//
+// /vendors/ is the directory: it is a pure projection of `organizations.browse@1`
+// (the vendor rows that carry linked awards and agencies), with the largest
+// registered values from `contracts.analysis@1` beside it. /vendors/<name>/ is
+// the per-vendor page: a projection of one `contracts.browse@1` read, built by
+// site/vendor_document.mjs (the entity dossier and relationship capabilities
+// answer `not_yet_public` for a vendor name, so they are not a source).
+//
+// Both pages render the same objects the capabilities return and serialize the
+// same objects as semantic XML, so the HTML and `?format=xml` cannot drift. The
+// pages run no script and make no browser request to a data host.
+
+import { serializeCapabilityXml, wantsSemanticXml } from "../capabilities/semantic_view_projection.mjs";
+import { renderCapabilityPageShell } from "./capability_ui_shell.mjs";
+import {
+  VENDOR_DOCUMENT_SCHEMA,
+  renderVendorContracts,
+  renderVendorHero,
+  renderVendorKpis,
+  renderVendorProvenance,
+  renderVendorStateBody,
+  vendorDate,
+  vendorMoney,
+  vendorSubtitle,
+} from "./vendor_document.mjs";
+import { vendorStem } from "./vendor_stem.mjs";
+
+export const VENDOR_DIRECTORY_SCHEMA = "cityscroll.vendor_directory.v1";
+export const VENDOR_DIRECTORY_PAGE_SIZE = 25;
+export const VENDOR_DIRECTORY_REGISTERED_SIZE = 10;
+const ORGANIZATIONS_READ_MODEL = "https://api.cityscroll.org/people-organizations";
+const ORGANIZATIONS_PAGE = 100;
+const ORGANIZATIONS_MAX_PAGES = 5;
+const QUERY_MAX = 80;
+const STEM_PREFIX = "vendor:stem:";
+
+const clean = (value, max = 300) => String(value ?? "")
+  .replace(/[\u0000-\u001f\u007f]/g, " ")
+  .replace(/\s+/g, " ")
+  .trim()
+  .slice(0, max);
+
+const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+}[char]));
+
+const count = (value) => Number(value).toLocaleString("en-US");
+
+function plural(value, one, many = `${one}s`) {
+  return `${count(value)} ${value === 1 ? one : many}`;
+}
+
+function wantsWincityworkReturn(currentHref) {
+  try {
+    return new URL(String(currentHref || ""), "https://cityscroll.org").searchParams.get("from") === "wincitywork";
+  } catch {
+    return false;
+  }
+}
+
+function vendorHref(stem) {
+  return `/vendors/${encodeURIComponent(stem)}/`;
+}
+
+function stemOfRef(ref) {
+  const value = clean(ref, 400);
+  if (!value.startsWith(STEM_PREFIX)) return "";
+  try {
+    return vendorStem(decodeURIComponent(value.slice(STEM_PREFIX.length)));
+  } catch {
+    return "";
+  }
+}
+
+// ── Reads ────────────────────────────────────────────────────────────────
+
+async function readJson(url, capabilityReference) {
+  try {
+    const response = await fetch(url, {
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(6000),
+      cf: { cacheTtl: 300, cacheEverything: true },
+    });
+    if (!response.ok) return null;
+    const body = await response.json();
+    return body?.capability_reference === capabilityReference ? body : null;
+  } catch {
+    return null;
+  }
+}
+
+function organizationsUrl(env, params) {
+  const url = new URL(String(env?.PEOPLE_ORGANIZATIONS_READ_MODEL || ORGANIZATIONS_READ_MODEL).replace(/\/$/, ""));
+  for (const [key, value] of Object.entries(params)) if (value !== "" && value != null) url.searchParams.set(key, String(value));
+  return url;
+}
+
+async function readVendorRows(env, query) {
+  const rows = [];
+  let cursor = "";
+  let first = null;
+  for (let page = 0; page < ORGANIZATIONS_MAX_PAGES; page += 1) {
+    const result = await readJson(
+      organizationsUrl(env, { kind: "vendor", q: query, limit: ORGANIZATIONS_PAGE, cursor }),
+      "organizations.browse@1",
+    );
+    if (!result || !Array.isArray(result.results)) return page === 0 ? null : { ...first, results: rows };
+    first ||= result;
+    rows.push(...result.results);
+    cursor = clean(result.pagination?.next_cursor, 400);
+    if (!result.pagination?.truncated || !cursor) break;
+  }
+  return { ...first, results: rows };
+}
+
+function analysisUrl(env) {
+  const base = String(env?.CONTRACTS_READ_MODEL || "https://api.cityscroll.org/contracts").replace(/\/$/, "");
+  const url = new URL(`${base}/analysis`);
+  url.searchParams.set("group_by", "vendor");
+  url.searchParams.set("measure", "current");
+  url.searchParams.set("limit", String(VENDOR_DIRECTORY_REGISTERED_SIZE));
+  url.searchParams.set("sample_limit", "1");
+  return url;
+}
+
+/**
+ * One directory read: the vendor rows (narrowed by the query when given), the
+ * agency rows that name the agency filter, and, for the unfiltered directory,
+ * the largest registered values.
+ */
+export async function readVendorDirectory(env, { query = "", agency = "" } = {}) {
+  const wantsRegistered = !query && !agency;
+  const [vendors, agencies, registered] = await Promise.all([
+    readVendorRows(env, query),
+    readJson(organizationsUrl(env, { kind: "agency", limit: ORGANIZATIONS_PAGE }), "organizations.browse@1"),
+    wantsRegistered ? readJson(analysisUrl(env), "contracts.analysis@1") : Promise.resolve(null),
+  ]);
+  return { vendors, agencies, registered };
+}
+
+// ── View ─────────────────────────────────────────────────────────────────
+
+function vendorRow(row) {
+  const stem = stemOfRef(row?.entity_ref || row?.id);
+  const label = clean(row?.label, 200);
+  if (!stem || !label) return null;
+  return {
+    id: clean(row.entity_ref || row.id, 400),
+    title: label,
+    stem,
+    href: vendorHref(stem),
+    award_count: Number.isInteger(row.award_count) ? row.award_count : 0,
+    agency_count: Number.isInteger(row.agency_count) ? row.agency_count : 0,
+    agency_ids: Array.isArray(row.agency_ids) ? row.agency_ids.map((id) => clean(id, 200)).filter(Boolean) : [],
+  };
+}
+
+function registeredRows(result) {
+  if (!result || result.availability !== "complete" || !Array.isArray(result.groups)) return [];
+  const seen = new Set();
+  const rows = [];
+  for (const group of result.groups) {
+    const stem = vendorStem(clean(group?.label, 200));
+    if (stem.length < 3 || seen.has(stem) || typeof group.value !== "number" || !Number.isFinite(group.value)) continue;
+    seen.add(stem);
+    rows.push({
+      title: clean(group.label, 200),
+      stem,
+      href: vendorHref(stem),
+      value: Math.round(group.value * 100) / 100,
+      contract_count: Number.isInteger(group.contract_count) ? group.contract_count : 0,
+    });
+  }
+  return rows;
+}
+
+/**
+ * @param {{query?: string, agency?: string, page?: number}} request the reader's filters
+ * @param {{vendors: object|null, agencies: object|null, registered: object|null}} reads
+ */
+export function buildVendorDirectoryView({ query = "", agency = "", page = 1 } = {}, reads = {}) {
+  const base = {
+    schema: VENDOR_DIRECTORY_SCHEMA,
+    name: "Vendors",
+    canonical_href: "/vendors/",
+    query: clean(query, QUERY_MAX),
+  };
+  const browse = reads.vendors;
+  if (!browse || browse.availability === "unavailable" || !Array.isArray(browse.results)) {
+    return { ...base, state: "unavailable", agency: "", agencies: [], items: [], total_count: 0, registered: [], page: 1, page_count: 1 };
+  }
+  const agencyLabels = new Map();
+  for (const row of Array.isArray(reads.agencies?.results) ? reads.agencies.results : []) {
+    const id = clean(row?.id, 200);
+    const label = clean(row?.label, 200);
+    if (id && label) agencyLabels.set(id, label);
+  }
+  const seen = new Set();
+  const all = [];
+  for (const row of browse.results) {
+    const vendor = vendorRow(row);
+    if (!vendor || seen.has(vendor.stem)) continue;
+    seen.add(vendor.stem);
+    all.push(vendor);
+  }
+  const agencyIds = new Set(all.flatMap((vendor) => vendor.agency_ids));
+  const agencies = [...agencyIds]
+    .filter((id) => agencyLabels.has(id))
+    .map((id) => ({ id, label: agencyLabels.get(id) }))
+    .sort((left, right) => left.label.localeCompare(right.label));
+  const selected = agencies.some((entry) => entry.id === agency) ? agency : "";
+  const matched = (selected ? all.filter((vendor) => vendor.agency_ids.includes(selected)) : all)
+    .sort((left, right) => right.award_count - left.award_count
+      || right.agency_count - left.agency_count
+      || left.title.localeCompare(right.title));
+  const pageCount = Math.max(1, Math.ceil(matched.length / VENDOR_DIRECTORY_PAGE_SIZE));
+  const current = Math.min(Math.max(1, Math.trunc(Number(page)) || 1), pageCount);
+  const items = matched.slice((current - 1) * VENDOR_DIRECTORY_PAGE_SIZE, current * VENDOR_DIRECTORY_PAGE_SIZE)
+    .map(({ agency_ids: _agencyIds, ...vendor }) => vendor);
+  return {
+    ...base,
+    state: matched.length ? "available" : "empty",
+    agency: selected,
+    agency_label: selected ? agencyLabels.get(selected) : "",
+    agencies,
+    items,
+    total_count: matched.length,
+    page: current,
+    page_count: pageCount,
+    registered: registeredRows(reads.registered),
+    as_of: vendorDate(browse.freshness?.as_of || browse.freshness?.generated_at),
+  };
+}
+
+/** The object the semantic XML view serializes; the HTML renders the same view. */
+export function vendorDirectoryXmlPayload(view) {
+  return {
+    schema: view.schema,
+    name: view.name,
+    state: view.state,
+    query: view.query,
+    agency: view.agency_label || "",
+    total_count: view.total_count,
+    page: view.page,
+    page_count: view.page_count,
+    as_of: view.as_of || "",
+    items: view.items,
+    registered: view.registered,
+  };
+}
+
+/** The object the vendor page's semantic XML view serializes. */
+export function vendorPageXmlPayload(view) {
+  return {
+    schema: view.schema,
+    name: view.name,
+    state: view.state,
+    stem: view.stem,
+    total_count: view.rows.length,
+    total_matches: view.total_matches ?? view.rows.length,
+    registered_total: view.registered_total ?? null,
+    award_total: view.award_total ?? null,
+    as_of: view.as_of || "",
+    agencies: (view.agencies || []).map((entry) => ({ name: entry.name, count: entry.count })),
+    items: view.rows.map((row) => ({
+      id: row.id,
+      title: row.title,
+      agency: row.agency_name,
+      stage: row.stage_label,
+      amount: row.amount,
+      date: row.date,
+      href: row.href,
+    })),
+  };
+}
+
+// ── Pages ────────────────────────────────────────────────────────────────
+
+function directoryHref({ query = "", agency = "", page = 1 } = {}) {
+  const params = new URLSearchParams();
+  if (query) params.set("q", query);
+  if (agency) params.set("agency", agency);
+  if (page > 1) params.set("page", String(page));
+  const search = params.toString();
+  return `/vendors/${search ? `?${search}` : ""}`;
+}
+
+function renderSearch(view) {
+  const options = [`<option value="">All agencies</option>`]
+    .concat(view.agencies.map((entry) => `<option value="${esc(entry.id)}"${entry.id === view.agency ? " selected" : ""}>${esc(entry.label)}</option>`))
+    .join("");
+  const clear = view.query || view.agency
+    ? `<a class="vendor-directory-clear" href="/vendors/">Clear filters</a>`
+    : "";
+  return `<form class="cap-filter-bar vendor-directory-search" method="get" action="/vendors/" role="search"><label class="vendor-directory-field">Vendor name <input type="search" name="q" value="${esc(view.query)}" maxlength="${QUERY_MAX}" autocomplete="off"></label><label class="vendor-directory-field">Agency <select name="agency">${options}</select></label><button type="submit">Search</button>${clear}</form>`;
+}
+
+function renderVendorItem(item) {
+  const awards = item.award_count ? plural(item.award_count, "linked award") : "";
+  const agencies = item.agency_count ? plural(item.agency_count, "agency", "agencies") : "";
+  const meta = [awards, agencies].filter(Boolean).join(" · ");
+  return `<li class="cap-row vendor-directory-row" data-entity-ref="${esc(item.id)}"><div class="cap-row-main"><h3 class="cap-row-title"><a href="${esc(item.href)}">${esc(item.title)}</a></h3>${meta ? `<p class="cap-row-meta">${esc(meta)}</p>` : ""}</div></li>`;
+}
+
+function renderRegisteredItem(item) {
+  return `<li class="cap-row vendor-directory-row"><div class="cap-row-main"><h3 class="cap-row-title"><a href="${esc(item.href)}">${esc(item.title)}</a></h3><p class="cap-row-meta">${esc(plural(item.contract_count, "registered contract"))}</p></div><div class="cap-row-aside"><span class="vendor-directory-value">${esc(vendorMoney(item.value))}</span></div></li>`;
+}
+
+function renderPagination(view) {
+  if (view.page_count <= 1) return "";
+  const filters = { query: view.query, agency: view.agency };
+  const previous = view.page > 1 ? `<a href="${esc(directoryHref({ ...filters, page: view.page - 1 }))}" rel="prev">Previous ${VENDOR_DIRECTORY_PAGE_SIZE}</a>` : "<span></span>";
+  const next = view.page < view.page_count ? `<a href="${esc(directoryHref({ ...filters, page: view.page + 1 }))}" rel="next">Next ${VENDOR_DIRECTORY_PAGE_SIZE}</a>` : "";
+  return `<nav class="cap-pagination" aria-label="Vendor pages">${previous}<span>Page ${count(view.page)} of ${count(view.page_count)}</span>${next}</nav>`;
+}
+
+function directoryLede(view) {
+  if (view.state === "unavailable") return "";
+  const scope = [view.query ? `matching “${view.query}”` : "", view.agency_label ? `with ${view.agency_label}` : ""].filter(Boolean).join(" ");
+  return `${plural(view.total_count, "vendor")}${scope ? ` ${scope}` : ""}`;
+}
+
+function directoryBody(view) {
+  const lede = directoryLede(view);
+  const header = `<header class="cap-header"><div><h1>${esc(view.name)}</h1>${lede ? `<p class="cap-subtitle">${esc(lede)}</p>` : ""}</div></header>`;
+  if (view.state === "unavailable") {
+    return `${header}${renderSearch(view)}<p class="vendor-state">The vendor directory could not be read. <a href="/vendors/">Reload this page</a> to try again.</p>`;
+  }
+  const ranked = view.state === "available"
+    ? `<section class="vendor-directory-section" aria-labelledby="vendor-awards"><h2 id="vendor-awards">${view.query || view.agency ? "Matching vendors" : "Most linked awards"}</h2><ol class="cap-list vendor-directory-list">${view.items.map(renderVendorItem).join("")}</ol>${renderPagination(view)}</section>`
+    : `<p class="vendor-state">No vendors match these filters. <a href="/vendors/">Clear filters</a> to see every vendor.</p>`;
+  const registered = view.registered.length
+    ? `<section class="vendor-directory-section" aria-labelledby="vendor-registered"><h2 id="vendor-registered">Largest registered value</h2><ol class="cap-list vendor-directory-list">${view.registered.map(renderRegisteredItem).join("")}</ol></section>`
+    : "";
+  const asOf = view.as_of ? ` As of ${esc(view.as_of)}.` : "";
+  const provenance = `<aside class="vendor-provenance" aria-label="Sources"><p>Vendors are grouped by the name published in City Record award notices. Registered values are Checkbook contract registrations.${asOf}</p></aside>`;
+  return `${header}${renderSearch(view)}${ranked}${registered}${provenance}`;
+}
+
+export function renderVendorDirectoryPage(view, { currentHref = "" } = {}) {
+  if (!view || view.schema !== VENDOR_DIRECTORY_SCHEMA) return "";
+  const filters = { query: view.query, agency: view.agency, page: view.page };
+  const xmlSearch = new URLSearchParams(directoryHref(filters).split("?")[1] || "");
+  xmlSearch.set("format", "xml");
+  return renderCapabilityPageShell({
+    route: "/vendors/",
+    title: "Vendors",
+    description: "City vendors by linked awards and registered contract value, with each vendor's contracts and agencies.",
+    capabilityRef: "organizations.browse@1",
+    activeNav: "browse",
+    canonicalHref: `https://cityscroll.org${directoryHref(filters)}`,
+    currentHref,
+    returnToWincitywork: wantsWincityworkReturn(currentHref),
+    bodyHtml: `<div class="vendor-directory" data-vendor-directory-state="${esc(view.state)}">${directoryBody(view)}</div>`,
+    xmlHref: `/vendors/?${xmlSearch.toString()}`,
+  });
+}
+
+/**
+ * @param {object} view from buildVendorDocumentView (site/vendor_document.mjs)
+ */
+export function renderVendorCapabilityPage(view, { currentHref = "" } = {}) {
+  if (!view || view.schema !== VENDOR_DOCUMENT_SCHEMA) return "";
+  const description = view.state === "available"
+    ? `${vendorSubtitle(view)} published under the vendor name ${view.name}.`
+    : `Contracts and awards published under the vendor name ${view.name}.`;
+  const body = view.state === "available"
+    ? `${renderVendorKpis(view)}${renderVendorContracts(view)}${renderVendorProvenance(view)}`
+    : renderVendorStateBody(view);
+  return renderCapabilityPageShell({
+    route: view.canonical_href,
+    title: `${view.name} · Vendor`,
+    description,
+    capabilityRef: "contracts.browse@1",
+    activeNav: "browse",
+    canonicalHref: `https://cityscroll.org${view.canonical_href}`,
+    currentHref,
+    fallbackBackHref: "/vendors/",
+    fallbackBackLabel: "All vendors",
+    returnToWincitywork: wantsWincityworkReturn(currentHref),
+    bodyHtml: `<div class="vendor-document" data-civic-object-kind="vendor" data-vendor-stem="${esc(view.stem)}" data-vendor-state="${esc(view.state)}">${renderVendorHero(view)}${body}</div>`,
+    xmlHref: `${view.canonical_href}?format=xml`,
+  });
+}
+
+// ── Responses ────────────────────────────────────────────────────────────
+
+const HTML_HEADERS = Object.freeze({ "Content-Type": "text/html; charset=utf-8", "X-Content-Type-Options": "nosniff" });
+const XML_HEADERS = Object.freeze({ "Content-Type": "application/xml; charset=utf-8", "X-Content-Type-Options": "nosniff", Vary: "Accept" });
+const OK_CACHE = "public, max-age=120, s-maxage=300, stale-while-revalidate=3600";
+
+function respond(request, { html, xml, unavailable }) {
+  const asXml = wantsSemanticXml(request);
+  const status = unavailable ? 503 : 200;
+  const headers = { ...(asXml ? XML_HEADERS : HTML_HEADERS), "Cache-Control": unavailable ? "no-store" : OK_CACHE };
+  if (request.method === "HEAD") return new Response(null, { status, headers });
+  return new Response(asXml ? xml() : html(), { status, headers });
+}
+
+export function vendorPageResponse(request, view) {
+  return respond(request, {
+    unavailable: view.state === "unavailable",
+    html: () => renderVendorCapabilityPage(view, { currentHref: request.url }),
+    xml: () => serializeCapabilityXml("contracts.browse@1", vendorPageXmlPayload(view), { route: view.canonical_href }),
+  });
+}
+
+export async function handleVendorDirectory(request, env) {
+  const url = new URL(request.url);
+  const query = clean(url.searchParams.get("q"), QUERY_MAX);
+  const agency = clean(url.searchParams.get("agency"), 200);
+  const page = Number.parseInt(url.searchParams.get("page") || "1", 10);
+  const reads = await readVendorDirectory(env, { query, agency });
+  const view = buildVendorDirectoryView({ query, agency, page }, reads);
+  return respond(request, {
+    unavailable: view.state === "unavailable",
+    html: () => renderVendorDirectoryPage(view, { currentHref: request.url }),
+    xml: () => serializeCapabilityXml("organizations.browse@1", vendorDirectoryXmlPayload(view), { route: "/vendors/" }),
+  });
+}
