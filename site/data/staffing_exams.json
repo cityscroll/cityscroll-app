@@ -705,13 +705,13 @@
       "densify_applied": 9,
       "fee_salary_non_null_before": {
         "total": 226,
-        "both": 39,
-        "rate": 0.17256637168141592
+        "both": 43,
+        "rate": 0.1902654867256637
       },
       "fee_salary_non_null_after": {
         "total": 226,
-        "both": 48,
-        "rate": 0.21238938053097345
+        "both": 52,
+        "rate": 0.23008849557522124
       }
     },
     "oasys_exam_map": {
@@ -723,7 +723,7 @@
     "noe_differentiators": {
       "densify_records": 9,
       "densify_applied": 7,
-      "exams_with_format": 44,
+      "exams_with_format": 48,
       "corpus": {
         "field_stats": {
           "exam_format": {
@@ -36767,10 +36767,27 @@
       ],
       "interest_area": "administration-finance",
       "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277019000.pdf",
-      "salary_publication": "The notice does not state a minimum annual salary for this title.",
-      "card_leads": [],
-      "salary_band": "unknown",
-      "fee_level": "unknown",
+      "fee": 68,
+      "salary_min": 52791,
+      "salary_note": "Current minimum annual salary",
+      "test_method": "Education and experience exam",
+      "exam_format": "education_experience",
+      "card_leads": [
+        {
+          "key": "exam_format",
+          "value": "education_experience"
+        },
+        {
+          "key": "fee",
+          "value": 68
+        },
+        {
+          "key": "salary_min",
+          "value": 52791
+        }
+      ],
+      "salary_band": "45k_60k",
+      "fee_level": "mid",
       "outcome": null,
       "outcome_gap": {
         "class": "not_yet_ingested",
@@ -36781,14 +36798,7 @@
         ]
       },
       "list_aggregate": null,
-      "fee_salary_gap": {
-        "class": "not_published",
-        "missing": [
-          "fee",
-          "salary_min"
-        ],
-        "would_appear_in": "the Notice of Examination if DCAS stated the amount"
-      },
+      "fee_salary_gap": null,
       "official_application_url": "https://www.nyc.gov/examsforjobs",
       "application_handoff_mode": "landing",
       "list_establishment_forecast": {
@@ -37103,10 +37113,27 @@
       ],
       "interest_area": "engineering-construction",
       "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277039000.pdf",
-      "salary_publication": "The notice does not state a minimum annual salary for this title.",
-      "card_leads": [],
-      "salary_band": "unknown",
-      "fee_level": "unknown",
+      "fee": 68,
+      "salary_min": 62244,
+      "salary_note": "Current minimum annual salary",
+      "test_method": "Education and experience exam",
+      "exam_format": "education_experience",
+      "card_leads": [
+        {
+          "key": "exam_format",
+          "value": "education_experience"
+        },
+        {
+          "key": "fee",
+          "value": 68
+        },
+        {
+          "key": "salary_min",
+          "value": 62244
+        }
+      ],
+      "salary_band": "60k_80k",
+      "fee_level": "mid",
       "outcome": null,
       "outcome_gap": {
         "class": "not_yet_ingested",
@@ -37117,14 +37144,7 @@
         ]
       },
       "list_aggregate": null,
-      "fee_salary_gap": {
-        "class": "not_published",
-        "missing": [
-          "fee",
-          "salary_min"
-        ],
-        "would_appear_in": "the Notice of Examination if DCAS stated the amount"
-      },
+      "fee_salary_gap": null,
       "official_application_url": "https://www.nyc.gov/examsforjobs",
       "application_handoff_mode": "landing",
       "list_establishment_forecast": {
@@ -37282,10 +37302,27 @@
       ],
       "interest_area": "engineering-construction",
       "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277061000.pdf",
-      "salary_publication": "The notice does not state a minimum annual salary for this title.",
-      "card_leads": [],
-      "salary_band": "unknown",
-      "fee_level": "unknown",
+      "fee": 68,
+      "salary_min": 52453,
+      "salary_note": "Current minimum annual salary",
+      "test_method": "Education and experience exam",
+      "exam_format": "education_experience",
+      "card_leads": [
+        {
+          "key": "exam_format",
+          "value": "education_experience"
+        },
+        {
+          "key": "fee",
+          "value": 68
+        },
+        {
+          "key": "salary_min",
+          "value": 52453
+        }
+      ],
+      "salary_band": "45k_60k",
+      "fee_level": "mid",
       "outcome": null,
       "outcome_gap": {
         "class": "not_yet_ingested",
@@ -37296,14 +37333,7 @@
         ]
       },
       "list_aggregate": null,
-      "fee_salary_gap": {
-        "class": "not_published",
-        "missing": [
-          "fee",
-          "salary_min"
-        ],
-        "would_appear_in": "the Notice of Examination if DCAS stated the amount"
-      },
+      "fee_salary_gap": null,
       "official_application_url": "https://www.nyc.gov/examsforjobs",
       "application_handoff_mode": "landing",
       "list_establishment_forecast": {
@@ -37457,10 +37487,27 @@
       ],
       "interest_area": "engineering-construction",
       "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277069000.pdf",
-      "salary_publication": "The notice does not state a minimum annual salary for this title.",
-      "card_leads": [],
-      "salary_band": "unknown",
-      "fee_level": "unknown",
+      "fee": 54,
+      "salary_min": 39301,
+      "salary_note": "Current minimum annual salary",
+      "test_method": "Education and experience exam",
+      "exam_format": "education_experience",
+      "card_leads": [
+        {
+          "key": "exam_format",
+          "value": "education_experience"
+        },
+        {
+          "key": "fee",
+          "value": 54
+        },
+        {
+          "key": "salary_min",
+          "value": 39301
+        }
+      ],
+      "salary_band": "under_45k",
+      "fee_level": "mid",
       "outcome": null,
       "outcome_gap": {
         "class": "not_yet_ingested",
@@ -37471,14 +37518,7 @@
         ]
       },
       "list_aggregate": null,
-      "fee_salary_gap": {
-        "class": "not_published",
-        "missing": [
-          "fee",
-          "salary_min"
-        ],
-        "would_appear_in": "the Notice of Examination if DCAS stated the amount"
-      },
+      "fee_salary_gap": null,
       "official_application_url": "https://www.nyc.gov/examsforjobs",
       "application_handoff_mode": "landing",
       "list_establishment_forecast": {
