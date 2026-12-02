@@ -682,7 +682,7 @@ function renderMarketContext(state, result) {
   const summary = value != null
     ? `${count} registered contracts with ${esc(contractsCompactMoney(value))} in current registered value for this selection.`
     : `${count} registered contracts for this selection.`;
-  return `<details class="cap-market"${state.context ? " open" : ""}><summary>Market context</summary><p>${summary} Registered value is the amount a contract authorizes, not money paid. Counts come from the complete Checkbook NYC registered population.</p></details>`;
+  return `<details class="cap-market"${state.context ? " open" : ""}><summary>Market context</summary><p>${summary} Registered value is the amount each contract authorizes. Counts come from the complete Checkbook NYC registered population.</p></details>`;
 }
 
 function renderPagination(state, result) {
