@@ -3,7 +3,7 @@
   "scenario": "discovery-recovery",
   "public_alias": "c94563a6bbaf3",
   "capture_mode": "headless-playwright-local-fixture-server",
-  "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
+  "capture_run_id": "b49c0d25-6fd8-4e78-83db-3818040be0f9",
   "base": "local-fixture-server",
   "viewports": [
     {
@@ -18,8 +18,8 @@
     }
   ],
   "run_receipt": {
-    "started_at": "2026-12-02T04:02:12Z",
-    "finished_at": "2026-12-02T04:04:33Z"
+    "started_at": "2026-12-02T04:39:44Z",
+    "finished_at": "2026-12-02T04:41:36Z"
   },
   "identity": {
     "before": {
@@ -40,7 +40,7 @@
         "width": 390,
         "height": 844
       },
-      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
+      "capture_run_id": "b49c0d25-6fd8-4e78-83db-3818040be0f9",
       "page": {
         "url": "/",
         "viewport": {
@@ -64,9 +64,9 @@
         "scroll_y": 0
       },
       "render": {
-        "sha256": "79da670fc54dc4f14ad3a6b56b26cf70a8aeb92ef42ca0d8e7c00db8064f8842",
-        "bytes": 39684,
-        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/root-category-record-phone.png",
+        "sha256": "ccb6a7c4a780a17b9d9b71664d91262b648eae73c1151ab8bc57e91f28a4ea9f",
+        "bytes": 60139,
+        "local_image": ".artifacts/discovery-recovery-journey/b49c0d25-6fd8-4e78-83db-3818040be0f9/root-category-record-phone.png",
         "url": "/",
         "viewport": {
           "width": 390,
@@ -202,7 +202,7 @@
         "width": 390,
         "height": 844
       },
-      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
+      "capture_run_id": "b49c0d25-6fd8-4e78-83db-3818040be0f9",
       "page": {
         "url": "/near-you/?geo=nta2020%3ABK1403&surface=records&drawer=open&focus=geography%3Anta2020%3ABK1403",
         "viewport": {
@@ -228,7 +228,7 @@
       "render": {
         "sha256": "1f69dd1e240928599fb89edb3d078aaab4457ecfb2f9d27061562b69918514b2",
         "bytes": 47100,
-        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/typed-place-record-phone.png",
+        "local_image": ".artifacts/discovery-recovery-journey/b49c0d25-6fd8-4e78-83db-3818040be0f9/typed-place-record-phone.png",
         "url": "/near-you/?geo=nta2020%3ABK1403&surface=records&drawer=open&focus=geography%3Anta2020%3ABK1403",
         "viewport": {
           "width": 390,
@@ -376,7 +376,7 @@
         "width": 390,
         "height": 844
       },
-      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
+      "capture_run_id": "b49c0d25-6fd8-4e78-83db-3818040be0f9",
       "page": {
         "url": "/near-you/?geo=nta2020%3ABK1503&surface=records&lens=meetings",
         "viewport": {
@@ -401,7 +401,7 @@
       "render": {
         "sha256": "07fe7831b3bb06f9043236eba0c9bde119b2c75c691f9585d3e0f3b022af536d",
         "bytes": 56381,
-        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/unsupported-place-escape-phone.png",
+        "local_image": ".artifacts/discovery-recovery-journey/b49c0d25-6fd8-4e78-83db-3818040be0f9/unsupported-place-escape-phone.png",
         "url": "/near-you/?geo=nta2020%3ABK1503&surface=records&lens=meetings",
         "viewport": {
           "width": 390,
@@ -510,7 +510,7 @@
         "width": 390,
         "height": 844
       },
-      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
+      "capture_run_id": "b49c0d25-6fd8-4e78-83db-3818040be0f9",
       "page": {
         "url": "/near-you?v=0&scope=citywide&surface=records",
         "viewport": {
@@ -535,7 +535,7 @@
       "render": {
         "sha256": "2877a02f3611227319fa77b47180b24699cf5273168feaece4ce342119f658b2",
         "bytes": 43183,
-        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/citywide-bucket-record-phone.png",
+        "local_image": ".artifacts/discovery-recovery-journey/b49c0d25-6fd8-4e78-83db-3818040be0f9/citywide-bucket-record-phone.png",
         "url": "/near-you?v=0&scope=citywide&surface=records",
         "viewport": {
           "width": 390,
@@ -707,7 +707,7 @@
         "width": 390,
         "height": 844
       },
-      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
+      "capture_run_id": "b49c0d25-6fd8-4e78-83db-3818040be0f9",
       "page": {
         "url": "/",
         "viewport": {
@@ -733,7 +733,7 @@
       "render": {
         "sha256": "ccb6a7c4a780a17b9d9b71664d91262b648eae73c1151ab8bc57e91f28a4ea9f",
         "bytes": 60139,
-        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/suggested-place-record-phone.png",
+        "local_image": ".artifacts/discovery-recovery-journey/b49c0d25-6fd8-4e78-83db-3818040be0f9/suggested-place-record-phone.png",
         "url": "/",
         "viewport": {
           "width": 390,
@@ -1054,7 +1054,7 @@
         "width": 390,
         "height": 844
       },
-      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
+      "capture_run_id": "b49c0d25-6fd8-4e78-83db-3818040be0f9",
       "page": {
         "url": "/near-you/",
         "viewport": {
@@ -1078,9 +1078,9 @@
         "scroll_y": 0
       },
       "render": {
-        "sha256": "d42592a054b58ede1d53817f32f5bd5e8c1d2c8bbd7979ebc2e52bc05b266c65",
-        "bytes": 98102,
-        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/location-denied-phone.png",
+        "sha256": "d4559ebf8ed54443e207ca5b586319ba7628cd5593b61eed0673bf53c2a1a5d2",
+        "bytes": 98100,
+        "local_image": ".artifacts/discovery-recovery-journey/b49c0d25-6fd8-4e78-83db-3818040be0f9/location-denied-phone.png",
         "url": "/near-you/",
         "viewport": {
           "width": 390,
@@ -1150,7 +1150,7 @@
         "width": 390,
         "height": 844
       },
-      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
+      "capture_run_id": "b49c0d25-6fd8-4e78-83db-3818040be0f9",
       "page": {
         "url": "/near-you/",
         "viewport": {
@@ -1174,9 +1174,9 @@
         "scroll_y": 0
       },
       "render": {
-        "sha256": "fe7672804c36d2543e728af1415057b9af3eb7b6c797b64950cbba31125e1670",
-        "bytes": 95749,
-        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/location-timeout-phone.png",
+        "sha256": "7f91e05e77a5206d8524af1e87c5905e448822e48132739320525503c59a6502",
+        "bytes": 95745,
+        "local_image": ".artifacts/discovery-recovery-journey/b49c0d25-6fd8-4e78-83db-3818040be0f9/location-timeout-phone.png",
         "url": "/near-you/",
         "viewport": {
           "width": 390,
@@ -1257,7 +1257,7 @@
         "width": 390,
         "height": 844
       },
-      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
+      "capture_run_id": "b49c0d25-6fd8-4e78-83db-3818040be0f9",
       "page": {
         "url": "/near-you/?geo=nta2020%3ABX0101&surface=records&lens=meetings",
         "viewport": {
@@ -1282,7 +1282,7 @@
       "render": {
         "sha256": "dd66368fb807acb94e29e558427f7934880357b3a6558ed2cce69ad1302d30ca",
         "bytes": 55387,
-        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/explicit-zero-phone.png",
+        "local_image": ".artifacts/discovery-recovery-journey/b49c0d25-6fd8-4e78-83db-3818040be0f9/explicit-zero-phone.png",
         "url": "/near-you/?geo=nta2020%3ABX0101&surface=records&lens=meetings",
         "viewport": {
           "width": 390,
@@ -1375,7 +1375,7 @@
         "width": 390,
         "height": 844
       },
-      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
+      "capture_run_id": "b49c0d25-6fd8-4e78-83db-3818040be0f9",
       "page": {
         "url": "/near-you/?geo=nta2020%3ABK1403&surface=records&lens=meetings",
         "viewport": {
@@ -1400,7 +1400,7 @@
       "render": {
         "sha256": "4d229b43746d04e4096adf570c80601aa772a159b4901f7ad488c7507de85c94",
         "bytes": 51610,
-        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/failed-section-phone.png",
+        "local_image": ".artifacts/discovery-recovery-journey/b49c0d25-6fd8-4e78-83db-3818040be0f9/failed-section-phone.png",
         "url": "/near-you/?geo=nta2020%3ABK1403&surface=records&lens=meetings",
         "viewport": {
           "width": 390,
@@ -1480,7 +1480,7 @@
         "width": 390,
         "height": 844
       },
-      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
+      "capture_run_id": "b49c0d25-6fd8-4e78-83db-3818040be0f9",
       "page": {
         "url": "/near-you/?geo=nta2020%3AQN0103&surface=records&lens=meetings",
         "viewport": {
@@ -1505,7 +1505,7 @@
       "render": {
         "sha256": "eb668df2fe1d6dfb015ca29e4964ab83f4a0a64f2aaecff3365d90a7befc57a3",
         "bytes": 54429,
-        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/missing-coverage-phone.png",
+        "local_image": ".artifacts/discovery-recovery-journey/b49c0d25-6fd8-4e78-83db-3818040be0f9/missing-coverage-phone.png",
         "url": "/near-you/?geo=nta2020%3AQN0103&surface=records&lens=meetings",
         "viewport": {
           "width": 390,
@@ -1599,7 +1599,7 @@
         "width": 390,
         "height": 844
       },
-      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
+      "capture_run_id": "b49c0d25-6fd8-4e78-83db-3818040be0f9",
       "page": {
         "url": "/near-you/?geo=nta2020%3ABK1403&surface=records&lens=meetings",
         "viewport": {
@@ -1625,7 +1625,7 @@
       "render": {
         "sha256": "f287b4316bb2629756289912861f75e5c44d51c02585c096e1a701a6cccb6b0b",
         "bytes": 56309,
-        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/detail-failure-phone.png",
+        "local_image": ".artifacts/discovery-recovery-journey/b49c0d25-6fd8-4e78-83db-3818040be0f9/detail-failure-phone.png",
         "url": "/near-you/?geo=nta2020%3ABK1403&surface=records&lens=meetings",
         "viewport": {
           "width": 390,
@@ -1726,7 +1726,7 @@
         "width": 1440,
         "height": 900
       },
-      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
+      "capture_run_id": "b49c0d25-6fd8-4e78-83db-3818040be0f9",
       "page": {
         "url": "/",
         "viewport": {
@@ -1752,7 +1752,7 @@
       "render": {
         "sha256": "a6bfd0daefb2d3d382369d6338e1f663739fd7caea0e3c5a18d2008e6dcb8761",
         "bytes": 134686,
-        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/root-category-record-desktop.png",
+        "local_image": ".artifacts/discovery-recovery-journey/b49c0d25-6fd8-4e78-83db-3818040be0f9/root-category-record-desktop.png",
         "url": "/",
         "viewport": {
           "width": 1440,
@@ -1888,7 +1888,7 @@
         "width": 1440,
         "height": 900
       },
-      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
+      "capture_run_id": "b49c0d25-6fd8-4e78-83db-3818040be0f9",
       "page": {
         "url": "/near-you/?geo=nta2020%3ABK1403&surface=records&drawer=open&focus=geography%3Anta2020%3ABK1403",
         "viewport": {
@@ -1914,7 +1914,7 @@
       "render": {
         "sha256": "1f515f37bda4829c46218265c2c7c29ef87a79400a16ddb047b9af20e8679df2",
         "bytes": 76130,
-        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/typed-place-record-desktop.png",
+        "local_image": ".artifacts/discovery-recovery-journey/b49c0d25-6fd8-4e78-83db-3818040be0f9/typed-place-record-desktop.png",
         "url": "/near-you/?geo=nta2020%3ABK1403&surface=records&drawer=open&focus=geography%3Anta2020%3ABK1403",
         "viewport": {
           "width": 1440,
@@ -2062,7 +2062,7 @@
         "width": 1440,
         "height": 900
       },
-      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
+      "capture_run_id": "b49c0d25-6fd8-4e78-83db-3818040be0f9",
       "page": {
         "url": "/near-you/?geo=nta2020%3ABK1503&surface=records&lens=meetings",
         "viewport": {
@@ -2087,7 +2087,7 @@
       "render": {
         "sha256": "88b91071aa018c819149cd7dc89a99e470d800c69007c760fddd5e495fa7fd17",
         "bytes": 85578,
-        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/unsupported-place-escape-desktop.png",
+        "local_image": ".artifacts/discovery-recovery-journey/b49c0d25-6fd8-4e78-83db-3818040be0f9/unsupported-place-escape-desktop.png",
         "url": "/near-you/?geo=nta2020%3ABK1503&surface=records&lens=meetings",
         "viewport": {
           "width": 1440,
@@ -2196,7 +2196,7 @@
         "width": 1440,
         "height": 900
       },
-      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
+      "capture_run_id": "b49c0d25-6fd8-4e78-83db-3818040be0f9",
       "page": {
         "url": "/near-you?v=0&scope=citywide&surface=records",
         "viewport": {
@@ -2221,7 +2221,7 @@
       "render": {
         "sha256": "2630c95f1e9531ff9d7283e700aee431eac85a4a4c9c0995fe8c7035ce48fc1b",
         "bytes": 63142,
-        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/citywide-bucket-record-desktop.png",
+        "local_image": ".artifacts/discovery-recovery-journey/b49c0d25-6fd8-4e78-83db-3818040be0f9/citywide-bucket-record-desktop.png",
         "url": "/near-you?v=0&scope=citywide&surface=records",
         "viewport": {
           "width": 1440,
@@ -2393,7 +2393,7 @@
         "width": 1440,
         "height": 900
       },
-      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
+      "capture_run_id": "b49c0d25-6fd8-4e78-83db-3818040be0f9",
       "page": {
         "url": "/",
         "viewport": {
@@ -2417,9 +2417,9 @@
         "scroll_y": 0
       },
       "render": {
-        "sha256": "a6bfd0daefb2d3d382369d6338e1f663739fd7caea0e3c5a18d2008e6dcb8761",
-        "bytes": 134686,
-        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/suggested-place-record-desktop.png",
+        "sha256": "573a63b09b06c67e281141b84d91415cb323de80f0a06edcd4e20a67adfa80d5",
+        "bytes": 134684,
+        "local_image": ".artifacts/discovery-recovery-journey/b49c0d25-6fd8-4e78-83db-3818040be0f9/suggested-place-record-desktop.png",
         "url": "/",
         "viewport": {
           "width": 1440,
@@ -2740,7 +2740,7 @@
         "width": 1440,
         "height": 900
       },
-      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
+      "capture_run_id": "b49c0d25-6fd8-4e78-83db-3818040be0f9",
       "page": {
         "url": "/near-you/",
         "viewport": {
@@ -2764,9 +2764,9 @@
         "scroll_y": 0
       },
       "render": {
-        "sha256": "6953fe17c772ab8cbca8b9765699b60652811a6b34d0c440c19dfd0487b6a07c",
-        "bytes": 236885,
-        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/location-denied-desktop.png",
+        "sha256": "e77d7bf3c9bb6765ab817a728f60c6dc8852d99245ed695c722a4533a0e86cb6",
+        "bytes": 199631,
+        "local_image": ".artifacts/discovery-recovery-journey/b49c0d25-6fd8-4e78-83db-3818040be0f9/location-denied-desktop.png",
         "url": "/near-you/",
         "viewport": {
           "width": 1440,
@@ -2836,7 +2836,7 @@
         "width": 1440,
         "height": 900
       },
-      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
+      "capture_run_id": "b49c0d25-6fd8-4e78-83db-3818040be0f9",
       "page": {
         "url": "/near-you/",
         "viewport": {
@@ -2862,7 +2862,7 @@
       "render": {
         "sha256": "9bd12a910b916868c43eca5298db01c30f531bc5020a0e8cee12a01d868875d9",
         "bytes": 236619,
-        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/location-timeout-desktop.png",
+        "local_image": ".artifacts/discovery-recovery-journey/b49c0d25-6fd8-4e78-83db-3818040be0f9/location-timeout-desktop.png",
         "url": "/near-you/",
         "viewport": {
           "width": 1440,
@@ -2943,7 +2943,7 @@
         "width": 1440,
         "height": 900
       },
-      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
+      "capture_run_id": "b49c0d25-6fd8-4e78-83db-3818040be0f9",
       "page": {
         "url": "/near-you/?geo=nta2020%3ABX0101&surface=records&lens=meetings",
         "viewport": {
@@ -2968,7 +2968,7 @@
       "render": {
         "sha256": "ad9c7bfe0badfefcf4a2b93667269c3a4a402ac51448632ad528c1f51f1a75bd",
         "bytes": 73991,
-        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/explicit-zero-desktop.png",
+        "local_image": ".artifacts/discovery-recovery-journey/b49c0d25-6fd8-4e78-83db-3818040be0f9/explicit-zero-desktop.png",
         "url": "/near-you/?geo=nta2020%3ABX0101&surface=records&lens=meetings",
         "viewport": {
           "width": 1440,
@@ -3061,7 +3061,7 @@
         "width": 1440,
         "height": 900
       },
-      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
+      "capture_run_id": "b49c0d25-6fd8-4e78-83db-3818040be0f9",
       "page": {
         "url": "/near-you/?geo=nta2020%3ABK1403&surface=records&lens=meetings",
         "viewport": {
@@ -3086,7 +3086,7 @@
       "render": {
         "sha256": "23a1e13e142fd2ecb4c7cd7efdc33cef3ed51e8eba0e1911cf26f1a63174683d",
         "bytes": 71087,
-        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/failed-section-desktop.png",
+        "local_image": ".artifacts/discovery-recovery-journey/b49c0d25-6fd8-4e78-83db-3818040be0f9/failed-section-desktop.png",
         "url": "/near-you/?geo=nta2020%3ABK1403&surface=records&lens=meetings",
         "viewport": {
           "width": 1440,
@@ -3166,7 +3166,7 @@
         "width": 1440,
         "height": 900
       },
-      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
+      "capture_run_id": "b49c0d25-6fd8-4e78-83db-3818040be0f9",
       "page": {
         "url": "/near-you/?geo=nta2020%3AQN0103&surface=records&lens=meetings",
         "viewport": {
@@ -3191,7 +3191,7 @@
       "render": {
         "sha256": "6fc81fae911519b4508a43b7cffe5f9ae64c4cb60f210678b2ffd5f4fa999200",
         "bytes": 73359,
-        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/missing-coverage-desktop.png",
+        "local_image": ".artifacts/discovery-recovery-journey/b49c0d25-6fd8-4e78-83db-3818040be0f9/missing-coverage-desktop.png",
         "url": "/near-you/?geo=nta2020%3AQN0103&surface=records&lens=meetings",
         "viewport": {
           "width": 1440,
@@ -3285,7 +3285,7 @@
         "width": 1440,
         "height": 900
       },
-      "capture_run_id": "4946e90a-3b5b-4e0c-9df1-71a96c3098d1",
+      "capture_run_id": "b49c0d25-6fd8-4e78-83db-3818040be0f9",
       "page": {
         "url": "/near-you/?geo=nta2020%3ABK1403&surface=records&lens=meetings",
         "viewport": {
@@ -3311,7 +3311,7 @@
       "render": {
         "sha256": "5a496c5dbb08404f9b366b874daca5ae0668bf81e3b8f916b93d06f049d9f00c",
         "bytes": 87689,
-        "local_image": ".artifacts/discovery-recovery-journey/4946e90a-3b5b-4e0c-9df1-71a96c3098d1/detail-failure-desktop.png",
+        "local_image": ".artifacts/discovery-recovery-journey/b49c0d25-6fd8-4e78-83db-3818040be0f9/detail-failure-desktop.png",
         "url": "/near-you/?geo=nta2020%3ABK1403&surface=records&lens=meetings",
         "viewport": {
           "width": 1440,
@@ -3406,7 +3406,7 @@
     }
   ],
   "provenance": {
-    "capture_revision": "f05a58fb0c953cc8f263abc8a5ae4d71217c7561",
+    "capture_revision": "d393d0175791bb04bb8329cafec2f9388dd3876b",
     "capture_revision_rule": "merge base of the capture checkout with origin/main",
     "frozen_activity": {
       "path": "site/data/district_activity.json",
@@ -3424,7 +3424,7 @@
       },
       {
         "path": "tools/discovery_recovery_journey.py",
-        "sha256": "76d6d226dbba868a20322916416e321c3cfdc32c1bef4d1a86c5d403e6c14451"
+        "sha256": "c26e1327713d17343bcbf7161121365ce2ec68d55a237c530bfe55db56b43221"
       },
       {
         "path": "tools/serve_near_you_capture.mjs",
