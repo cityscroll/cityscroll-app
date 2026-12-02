@@ -647,7 +647,8 @@ function isPublicAuthority(name) {
 export function renderEmptyState(state, result, options, chips) {
   if (result.availability === "unavailable") {
     const again = esc(contractsHref(state));
-    return `<section class="cap-empty" aria-labelledby="contracts-empty-title"><h2 id="contracts-empty-title">${state.mode === "award" ? "Recent awards could not be read" : "Open RFPs could not be read"}</h2><p>The list is not available right now. <a href="${again}">Reload this page</a>${state.mode === "award" ? ` or <a href="${CONTRACTS_PAGE_ROUTE}">view open RFPs</a>` : ""}.</p></section>`;
+    const unavailableMark = state.mode === "award" ? "" : ' data-contracts-freshness="unavailable"';
+    return `<section class="cap-empty" aria-labelledby="contracts-empty-title"${unavailableMark}><h2 id="contracts-empty-title">${state.mode === "award" ? "Recent awards could not be read" : "Open RFPs could not be read"}</h2><p>The list is not available right now. <a href="${again}">Reload this page</a>${state.mode === "award" ? ` or <a href="${CONTRACTS_PAGE_ROUTE}">view open RFPs</a>` : ""}.</p></section>`;
   }
   const removals = chips.filter((chip) => chip.key !== "mode");
   const removeLinks = removals.length
@@ -670,7 +671,7 @@ export function renderEmptyState(state, result, options, chips) {
     return `<section class="cap-empty" aria-labelledby="contracts-empty-title" data-empty-reason="no-match"><h2 id="contracts-empty-title">No registered contracts match this selection</h2><p>The registered contracts list has no contract with every filter shown above.${state.q ? " Try a broader keyword or remove the keyword." : " Remove a filter to widen the list."}</p>${removeLinks}</section>`;
   }
   if (result.freshness && result.freshness.empty_state_eligible === false) {
-    return `<section class="cap-empty" aria-labelledby="contracts-empty-title" data-empty-reason="stale"><h2 id="contracts-empty-title">Open RFPs cannot be confirmed</h2><p>The open-solicitation data is out of date, so CityScroll cannot confirm which RFPs are accepting responses. <a href="/browse/contracts/?mode=award">Recent awards</a> is current.</p></section>`;
+    return `<section class="cap-empty" aria-labelledby="contracts-empty-title" data-empty-reason="stale" data-contracts-freshness="stale"><h2 id="contracts-empty-title">Open RFPs cannot be confirmed</h2><p>The open-solicitation data is out of date, so CityScroll cannot confirm which RFPs are accepting responses. <a href="/browse/contracts/?mode=award">Recent awards</a> is current.</p></section>`;
   }
   return `<section class="cap-empty" aria-labelledby="contracts-empty-title" data-empty-reason="no-match"><h2 id="contracts-empty-title">No open RFPs match this selection</h2><p>No solicitation accepting responses matches every filter shown above.${state.q ? " Try a broader keyword or remove the keyword." : ""}</p>${removeLinks}</section>`;
 }
@@ -722,7 +723,7 @@ function renderProvenance(state, result) {
 function renderStaleNote(result) {
   if (result.mode !== "open" || result.freshness?.state !== "stale") return "";
   const label = contractsDay(result.freshness.as_of);
-  return `<p class="cap-note" role="status">Open-RFP data is out of date. CityScroll cannot confirm the complete set currently accepting responses.${label ? ` Last updated ${esc(label)}.` : ""}</p>`;
+  return `<p class="cap-note" role="status" data-contracts-freshness="stale">Open-RFP data is out of date. CityScroll cannot confirm the complete set currently accepting responses.${label ? ` Last updated ${esc(label)}.` : ""}</p>`;
 }
 
 /**

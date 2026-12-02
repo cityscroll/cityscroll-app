@@ -344,12 +344,23 @@ test("a stale open-solicitation snapshot is named and never reported as an empty
   const state = parseContractsQuery("");
   const { result, options } = buildOpenContractsResult(stale, state, { clock: CLOCK, agencies: AGENCIES });
   const html = renderContractsCapabilityPage(result, { state, options });
+  // The post-deploy freshness smoke reads this marker; a stale page must carry it.
+  assert.match(html, /data-contracts-freshness="stale"/);
   if (result.results.length) {
     assert.match(visible(html), /Open-RFP data is out of date/);
   } else {
     assert.match(visible(html), /cannot be confirmed|out of date/);
     assert.doesNotMatch(visible(html), /No open RFPs match/);
   }
+});
+
+test("a current open-solicitation snapshot carries no freshness warning marker and states its day", () => {
+  const state = parseContractsQuery("");
+  const { result, options } = buildOpenContractsResult(SNAPSHOT, state, { clock: CLOCK, agencies: AGENCIES });
+  const html = renderContractsCapabilityPage(result, { state, options });
+  assert.doesNotMatch(html, /data-contracts-freshness/);
+  assert.match(html, /<p class="cap-provenance">[^<]*As of [^<]*\.<\/p>/);
+  assert.match(html, /<li class="cap-row"/);
 });
 
 test("a page number past the end answers the last page instead of an empty list", () => {
