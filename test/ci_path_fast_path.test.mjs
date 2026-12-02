@@ -107,10 +107,13 @@ test("shared browser artifact starts with path detection while unit remains a re
   assert.match(browser, /needs\.changes\.outputs\.frontend/);
   assert.match(browser, /needs\.changes\.outputs\.perf/);
 
+  const unitSiteNodeShards = jobBlock(ci, "unit-site-node-shards");
   assert.match(unitFamily, /family: \[static-standards, site-node, contract, worker\]/);
-  assert.match(unitFamily, /if: matrix\.family == 'site-node'[\s\S]*?run: node --test test\/\*\.test\.mjs/);
-  assert.match(unit, /needs: \[changes, unit-family, merge-group-preflight\]/);
-  assert.match(unit, /Fail when a Unit family fails or is missing[\s\S]*?needs\.unit-family\.result != 'success'[\s\S]*?exit 1/);
+  assert.match(unitFamily, /if: matrix\.family == 'site-node'[\s\S]*?index % 4 == 0[\s\S]*?node --test "\$\{shard_files\[@\]\}"/);
+  assert.match(unitSiteNodeShards, /shard: \[2, 3, 4\]/);
+  assert.match(unitSiteNodeShards, /index % 4 == \$\{\{ matrix\.shard \}\} - 1[\s\S]*?node --test "\$\{shard_files\[@\]\}"/);
+  assert.match(unit, /needs: \[changes, unit-family, unit-site-node-shards, merge-group-preflight\]/);
+  assert.match(unit, /Fail when a Unit family fails or is missing[\s\S]*?needs\.unit-family\.result != 'success' \|\| needs\.unit-site-node-shards\.result != 'success'[\s\S]*?exit 1/);
   // The merge-group preflight is folded into the required Unit verdict so a
   // branch that would poison the queue's combined tree turns red pre-queue.
   assert.match(unit, /Fail when the merge-group preflight is not green[\s\S]*?needs\.merge-group-preflight\.result != 'success'[\s\S]*?exit 1/);

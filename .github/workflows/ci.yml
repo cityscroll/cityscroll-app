@@ -264,10 +264,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          # Full history so the legacy-name guard can resolve a merge-base with
-          # main and check whether a new allowlist entry covers pre-existing
-          # content or content the same change just introduced.
-          fetch-depth: 0
+          # Only static-standards runs the legacy-name guard (which needs merge-base
+          # history); the other unit families use a fast shallow checkout.
+          fetch-depth: ${{ matrix.family == 'static-standards' && 0 || 2 }}
       - uses: pnpm/action-setup@v4
         if: matrix.family == 'worker'
         with:
@@ -526,9 +525,23 @@ jobs:
           # no-op when swept up here, so this required, always-on gate stays
           # fast and network-independent.
           CS10_SKIP_LIVE_CANARY: "true"
-        # Scoped to test/ — a bare `node --test` also recurses into worker/test/,
-        # which needs worker/node_modules (installed in the next step).
-        run: node --test test/*.test.mjs
+        # Scoped to test/ — shard 1/4 runs here while shards 2-4 run in parallel
+        # under unit-site-node-shards, matching time-travel.yml round-robin partitioning.
+        run: |
+          set -euo pipefail
+          mapfile -t test_files < <(printf '%s\n' test/*.test.mjs | sort)
+          shard_files=()
+          for index in "${!test_files[@]}"; do
+            if (( index % 4 == 0 )); then
+              shard_files+=("${test_files[$index]}")
+            fi
+          done
+          if (( ${#shard_files[@]} == 0 )); then
+            echo "site-node shard 1/4 selected no test files" >&2
+            exit 1
+          fi
+          echo "Running site-node shard 1/4: ${#shard_files[@]} of ${#test_files[@]} test files"
+          node --test "${shard_files[@]}"
       - name: Community Board ontology regression gates
         if: matrix.family == 'site-node'
         # Keep this family named and independently visible in CI as the contract
@@ -614,6 +627,88 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
+  unit-site-node-shards:
+    name: Unit family (site-node shard ${{ matrix.shard }}/4)
+    needs: changes
+    if: needs.changes.outputs.unit_full == 'true'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [2, 3, 4]
+    steps:
+      - name: Start Unit family timer
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/unit-family-site-node-shard-${{ matrix.shard }}"
+          date +%s > "$RUNNER_TEMP/unit-family-site-node-shard-${{ matrix.shard }}/started_epoch"
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - uses: ./.github/actions/setup-playwright
+      - name: Snapshot temp-dir state before this shard's tests
+        run: node tools/check_temp_leaks.mjs snapshot --out "$RUNNER_TEMP/temp-leak-site-node-shard-${{ matrix.shard }}.json"
+      - name: Install source verification dependencies
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          python3 -m pip install --requirement tools/source_verification_requirements.txt
+      - name: Site unit tests (shard ${{ matrix.shard }}/4)
+        env:
+          CS10_SKIP_LIVE_CANARY: "true"
+        run: |
+          set -euo pipefail
+          mapfile -t test_files < <(printf '%s\n' test/*.test.mjs | sort)
+          shard_files=()
+          for index in "${!test_files[@]}"; do
+            if (( index % 4 == ${{ matrix.shard }} - 1 )); then
+              shard_files+=("${test_files[$index]}")
+            fi
+          done
+          if (( ${#shard_files[@]} == 0 )); then
+            echo "site-node shard ${{ matrix.shard }}/4 selected no test files" >&2
+            exit 1
+          fi
+          echo "Running site-node shard ${{ matrix.shard }}/4: ${#shard_files[@]} of ${#test_files[@]} test files"
+          node --test "${shard_files[@]}"
+      - name: Fail closed on leaked temp directories
+        if: always()
+        run: node tools/check_temp_leaks.mjs check --in "$RUNNER_TEMP/temp-leak-site-node-shard-${{ matrix.shard }}.json" --label "site-node-shard-${{ matrix.shard }}"
+      - name: Write Unit family timing receipt
+        if: always()
+        run: |
+          set -euo pipefail
+          family_dir="$RUNNER_TEMP/unit-family-site-node-shard-${{ matrix.shard }}"
+          started_epoch="$(<"$family_dir/started_epoch")"
+          finished_epoch="$(date +%s)"
+          python3 - "$family_dir/site-node-shard-${{ matrix.shard }}.timing.json" "$started_epoch" "$finished_epoch" <<'PY'
+          import json
+          import sys
+
+          path, started, finished = sys.argv[1:]
+          payload = {
+              "schema": "cityscroll.unit-family-timing.v1",
+              "family": path.rsplit("/", 1)[-1].removesuffix(".timing.json"),
+              "started_epoch": int(started),
+              "finished_epoch": int(finished),
+              "duration_seconds": int(finished) - int(started),
+          }
+          with open(path, "w", encoding="utf-8") as handle:
+              json.dump(payload, handle, indent=2, sort_keys=True)
+              handle.write("\n")
+          PY
+      - name: Upload Unit family timing receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-family-site-node-shard-${{ matrix.shard }}-timing-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/unit-family-site-node-shard-${{ matrix.shard }}/site-node-shard-${{ matrix.shard }}.timing.json
+          if-no-files-found: error
+          retention-days: 1
+
   # The merge queue validates a branch against the tip of main it is combined
   # with, not the base it was cut from. A branch cut before a required global
   # gate landed can stay green on its own head yet fail the moment a merge group
@@ -649,7 +744,7 @@ jobs:
 
   unit:
     name: Unit tests (site + worker)
-    needs: [changes, unit-family, merge-group-preflight]
+    needs: [changes, unit-family, unit-site-node-shards, merge-group-preflight]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -688,7 +783,7 @@ jobs:
           import pathlib
           import statistics
 
-          expected = {"static-standards", "site-node", "contract", "worker"}
+          expected = {"static-standards", "site-node", "site-node-shard-2", "site-node-shard-3", "site-node-shard-4", "contract", "worker"}
           receipts = sorted(pathlib.Path("unit-family-timings").glob("*.timing.json"))
           parsed = [json.loads(path.read_text(encoding="utf-8")) for path in receipts]
           actual = {item.get("family") for item in parsed}
@@ -709,9 +804,9 @@ jobs:
               summary.write(f"### Unit family timing\n\n{message}\n")
           PY
       - name: Fail when a Unit family fails or is missing
-        if: always() && needs.changes.outputs.unit_full == 'true' && needs.unit-family.result != 'success'
+        if: always() && needs.changes.outputs.unit_full == 'true' && (needs.unit-family.result != 'success' || needs.unit-site-node-shards.result != 'success')
         run: |
-          echo "Unit family aggregate is not green: ${{ needs.unit-family.result }}"
+          echo "Unit family aggregate is not green: unit-family=${{ needs.unit-family.result }}, unit-site-node-shards=${{ needs.unit-site-node-shards.result }}"
           exit 1
       - name: Fail when the merge-group preflight is not green
         if: always() && needs.merge-group-preflight.result != 'success'
@@ -720,7 +815,7 @@ jobs:
           echo "The branch would poison the merge queue's combined tree; see the 'Merge-group inventory preflight' job."
           exit 1
       - name: Report all Unit families green
-        if: always() && needs.changes.outputs.unit_full == 'true' && needs.unit-family.result == 'success'
+        if: always() && needs.changes.outputs.unit_full == 'true' && needs.unit-family.result == 'success' && needs.unit-site-node-shards.result == 'success'
         run: echo "All Unit families passed."
 
   internal-path-guard:

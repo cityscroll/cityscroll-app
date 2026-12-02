@@ -93,6 +93,12 @@ function parityKey(command) {
   if (/^python3 test\/standards\/no_disclaimer_slop\.py\b/.test(command)) {
     return "python3 test/standards/no_disclaimer_slop.py";
   }
+  // Hosted CI shards test/*.test.mjs across four parallel runners (unit-family
+  // shard 1/4 + unit-site-node-shards 2/4..4/4), while local preflight runs the
+  // unsharded glob. Both cover the exact same sorted test/*.test.mjs set.
+  if (command === 'node --test "${shard_files[@]}"') {
+    return "node --test test/*.test.mjs";
+  }
   return command;
 }
 
