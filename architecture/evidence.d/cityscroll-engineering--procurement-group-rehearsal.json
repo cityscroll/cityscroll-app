@@ -1,0 +1,17 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/procurement-group-rehearsal",
+  "status": "implemented",
+  "fingerprint": "procurement-group-rehearsal.v1-off-production-stage-promote-readback-rollback",
+  "updated_at": "2026-12-02T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "off-production-group-rehearsal",
+      "path": "tools/rehearse_procurement_release.mjs"
+    },
+    {
+      "id": "off-production-group-rehearsal-regressions",
+      "path": "test/rehearse_procurement_release.test.mjs"
+    }
+  ]
+}
