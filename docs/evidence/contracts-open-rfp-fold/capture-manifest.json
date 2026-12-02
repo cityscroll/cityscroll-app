@@ -3,7 +3,7 @@
   "note": "Textual capture manifest. No image binaries are committed; local captures stay under the ignored .artifacts/ path. Each viewport is measured against the built site with JavaScript off and on.",
   "route": "/browse/contracts/",
   "surface": "Contracts browse shell. At least three open solicitations sit above the fold in both the static and hydrated list, titles read in sentence case, and a contract filter clears in one click.",
-  "revision": "68fcbc67907a20b7964175e9a4375d51e7bb8a14",
+  "revision": "d7e59844d5fcd58addb9c7aff58becc8d0387e2b",
   "runner": "test/functional/contracts_open_rfp_fold.py",
   "data_vintage": "2026-12-01T17:52:20.728Z",
   "captures": [
@@ -38,7 +38,7 @@
         "height": 844
       },
       "route": "/browse/contracts/",
-      "sha256": "a317b538f4feaaee6958a550deaa037595cf632e7890fd794dca770c5eb72611"
+      "sha256": "a14cfffa874347bc897a16cbaf2eca155c167bd4ba49a2a3c8d4a51fed6c293c"
     },
     {
       "assertion": "At 390 by 844 the hydrated list first Open RFP card starts at y=704 with no clipped controls.",
@@ -49,7 +49,7 @@
         "height": 844
       },
       "route": "/browse/contracts/",
-      "sha256": "682ca19592f20f42b99ea120eb5465058a7cf99924c2c1b0c53d70e8e1e55b83"
+      "sha256": "aa8cf8373279016b2dfde381d10904183ddd86fa5f26da1e4014c25d51604655"
     },
     {
       "assertion": "A deep link with mode=award and ap_contract_id shows a contract chip, and one click removes that parameter.",
@@ -59,7 +59,7 @@
         "height": 900
       },
       "route": "/browse/contracts/?mode=award&ap_contract_id=CT184620268807153",
-      "sha256": "bbcd2bb8466c04689deda3f612c9f9a6366873af696e171587d46b0a3c00c473"
+      "sha256": "fb6fb02d846f17c75115fe9867e20d61af9550df0a6b6d18617eddbdce4c2135"
     }
   ]
 }
