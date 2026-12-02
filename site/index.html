@@ -122,21 +122,37 @@
   [data-primary-context="search"] .home-cta{display:none}
   [data-primary-context="search"] .ask-cityscroll,
   [data-primary-context="search"] .ask-context{display:none}
-  /* Contracts is a working list. Keep the homepage modules and the letterpress
-     nameplate off this lens so the first open solicitation starts on screen. */
-  body:has(#tab-money.active) .home-local-entry,
+  /* Data Hub routes (Browse, its record-type lenses, and Now) open on records, not on the
+     homepage shell. One slim masthead serves all of them: brand + inline search, one row of
+     primary links, one row of record-type tabs. Contracts and its lens keep their own search. */
+  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;padding:8px 22px 0}
+  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .wrap>:is(.cr-rule,.now-entry-row,.browse-child-nav,.lang-notice,.session-banner){grid-column:1/-1}
+  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .home-local-entry,
+  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .cr-rule--mid,
+  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .cr-tagline,
+  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .browse-facet-label,
+  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .now-entry span,
+  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .home-topic-entry :is(h2,p),
   body:has(#tab-money.active) .home-topic-entry,
-  body:has(#tab-money.active) .now-entry-row,
-  body:has(#tab-money.active) .cr-rule--mid,
-  body:has(#tab-money.active) .cr-tagline,
-  body:has(#tab-money.active) .browse-facet-label{display:none}
-  body:has(#tab-money.active) .brand-lockup--masthead .brand-mark{width:28px;height:28px}
-  body:has(#tab-money.active) .brand-lockup--masthead .cr-title{font-size:1.35rem;line-height:1;margin:0}
-  body:has(#tab-money.active) .nameplate{padding:2px 0}
-  body:has(#tab-money.active) .masthead .wrap{padding-top:8px}
-  body:has(#tab-money.active) .browse-child-nav{margin-top:4px;padding:4px 8px 0}
-  body:has(#tab-money.active) .browse-child-tabs{display:flex;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto}
-  body:has(#tab-money.active) .browse-child-tabs .tabbtn{flex:0 0 auto;min-height:32px;padding:6px 10px}
+  body:has(.browse-landing-search) .home-topic-entry{display:none}
+  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .brand-lockup--masthead{gap:8px}
+  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .brand-lockup--masthead .brand-mark{width:28px;height:28px}
+  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .brand-lockup--masthead .cr-title{font-size:1.35rem;line-height:1;margin:0}
+  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .nameplate{padding:2px 0}
+  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .home-topic-entry{justify-self:end;width:min(100%,520px);max-width:none;margin:0 9rem 0 0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .home-topic-form{margin:0}
+  @media(min-width:721px){body:has(#tab-money.active) .masthead .nameplate,body:has(.browse-landing-search) .masthead .nameplate{grid-column:1/-1;justify-self:center}}
+  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .home-topic-form-row{flex-wrap:nowrap;gap:6px}
+  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .home-topic-form input{flex:1 1 auto;min-height:34px;padding:4px 10px;font-size:14px}
+  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .home-topic-form button{min-height:34px;padding:4px 12px;font-size:13px}
+  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .now-entry-row{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:none;padding:6px 0 0}
+  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .now-entry{flex-direction:row;gap:0;min-height:32px;padding:4px 14px;box-shadow:none}
+  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .now-entry strong{font-size:13px}
+  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .browse-child-nav{margin-top:6px;padding:4px 8px 0}
+  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .browse-child-tabs{display:flex;flex-wrap:wrap;justify-content:center}
+  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .browse-child-tabs .tabbtn{flex:0 0 auto;min-height:32px;padding:6px 12px}
+  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .cr-rule--bottom{margin-top:0}
+  :is([data-primary-context="browse"],[data-primary-context="now"]) .tabpane{padding-top:12px}
   .money-domain-intro .home-cta{max-width:none;margin:12px 0 0;padding:12px 14px 10px;text-align:left}
   .money-domain-intro .home-cta-form{justify-content:flex-start}
   .home-topic-support{max-width:680px;margin:0 auto;padding:10px 0 32px;color:var(--muted);font:14px/1.5 ui-sans-serif,system-ui,sans-serif;text-align:center}
@@ -1018,10 +1034,18 @@
   #list .contracts-scope-receipt[hidden]{display:none}
   #contracts-market-context:not([open]) > :not(summary){display:none}
   @media(max-width:720px){
-    body:has(#tab-money.active) .masthead .lang-switcher{position:absolute;width:auto;margin:0;top:4px;inset-inline-end:8px}
-    body:has(#tab-money.active) .nameplate{padding-inline-end:11rem}
-    body:has(#tab-money.active) .brand-lockup--masthead{max-width:100%}
-    body:has(#tab-money.active) .brand-lockup--masthead .cr-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(1rem,4.6vw,1.35rem)}
+    :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .wrap{grid-template-columns:minmax(0,1fr);padding-inline:14px}
+    :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .lang-switcher{position:absolute;width:auto;margin:0;top:12px;inset-inline-end:8px}
+    :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .nameplate{display:flex;align-items:center;min-height:46px;padding-inline-end:11rem;text-align:start}
+    :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .brand-lockup--masthead{max-width:100%}
+    :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .brand-lockup--masthead .cr-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(1rem,4.6vw,1.35rem)}
+    :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .home-topic-entry{justify-self:stretch;width:auto;margin:4px 0 0}
+    :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .home-topic-form :is(input,button){min-height:44px}
+    :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .now-entry-row{gap:4px}
+    :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .now-entry{flex-direction:row;padding:4px 9px}
+    :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .now-entry strong{font-size:12px}
+    :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .browse-child-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+    :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .browse-child-tabs .tabbtn{min-width:0;padding-inline:4px;font-size:10.5px}
     #tab-money .lens-intro-deck,#tab-money .lens-intro-signpost{display:none}
     #tab-money .money-domain-intro{margin:0;padding:0}
     #tab-money .lens-toolbar.money-toolbar{gap:6px}
@@ -1409,7 +1433,7 @@
   .career-step::before{content:counter(careerstep);display:block;font:700 12px/1 var(--font-display);color:var(--oxblood);margin-bottom:5px}
   .career-step b{display:block;font-size:14px;line-height:1.2;margin-bottom:3px}
   .career-step span{display:block;font:12px/1.35 ui-sans-serif,system-ui,sans-serif;color:var(--muted)}
-  .career-browser{border-block:3px double var(--ink);padding:18px 0 24px}
+  .career-browser{border-bottom:3px double var(--ink);padding:8px 0 24px}
   .career-browser-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .career-browser-head h2{font:700 clamp(2rem,5vw,3.35rem)/1 var(--font-display);letter-spacing:-.025em;margin:0;max-width:760px}
   .career-browser-head p{font:13px/1.45 ui-sans-serif,system-ui,sans-serif;color:var(--muted);margin:0}

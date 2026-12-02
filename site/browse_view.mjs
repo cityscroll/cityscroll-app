@@ -150,8 +150,8 @@ export const BROWSE_GROUPS = Object.freeze([
     id: "money",
     label: "Contracts",
     primaryFacet: "contracts",
-    description: "Solicitations, awards, payment trails, and the vendors and agencies connected to them.",
-    sources: "Award census · open solicitation snapshot",
+    description: "Who is the city paying, and what is open for bids?",
+    sources: "Contract awards · open solicitations",
     filters: "Filter by keyword, agency, and minimum award amount.",
     filterControls: ["kw", "agency", "minamt"],
     children: [
@@ -163,8 +163,8 @@ export const BROWSE_GROUPS = Object.freeze([
     id: "people-organizations",
     label: "People + organizations",
     primaryFacet: null,
-    description: "Community Boards, City Council, agencies, and vendors, each labeled by institution.",
-    sources: "Community Board people and roles · person hub · committee graph · agency constellation",
+    description: "Who serves on a board, committee, or agency, and who do they work with?",
+    sources: "Community Board rosters · Council committees · agency records",
     filters: "Filter by record type, institution, and people subtype.",
     filterControls: ["people-organizations-type", "people-organizations-institution", "people-organizations-role"],
     children: [
@@ -179,8 +179,8 @@ export const BROWSE_GROUPS = Object.freeze([
     id: "land-property",
     label: "Land",
     primaryFacet: "zoning",
-    description: "Land-use projects, parcels, dispositions, sales, and exact BBL connections.",
-    sources: "ZAP · property observations · parcel joins",
+    description: "What is being built, rezoned, or sold on a given lot?",
+    sources: "Land-use applications · property records",
     filters: "Filter by keyword, action type, review procedure, and stage.",
     filterControls: ["lkw", "lfamily", "lprocedure", "lstage"],
     children: [
@@ -192,8 +192,8 @@ export const BROWSE_GROUPS = Object.freeze([
     id: "rules-mandates",
     label: "Rules",
     primaryFacet: "rules",
-    description: "Rules, mandates, deadlines, and the records that implement them.",
-    sources: "Agency Rules · agency mandate registry",
+    description: "Which rules and deadlines apply, and which agency enforces them?",
+    sources: "Agency rules · agency mandates",
     filters: "Filter by keyword and agency.",
     filterControls: ["ruleskw"],
     children: [
@@ -205,8 +205,8 @@ export const BROWSE_GROUPS = Object.freeze([
     id: "meetings-decisions",
     label: "Meetings",
     primaryFacet: "meetings",
-    description: "Agendas, hearings, testimony, outcomes, and published roll calls.",
-    sources: "Meeting snapshot · outcome snapshot · roll-call view",
+    description: "What is being decided, when, and how did members vote?",
+    sources: "Meeting schedules · outcomes · roll calls",
     filters: "Filter by keyword, date window, borough, and agency.",
     filterControls: ["meetingskw", "meetingswhen", "meetingsboro", "meetingsagency"],
     children: [
@@ -218,7 +218,7 @@ export const BROWSE_GROUPS = Object.freeze([
     id: "exams",
     label: "Exams",
     primaryFacet: null,
-    description: "Civil-service exam schedules, applications, eligible lists, and outcomes.",
+    description: "Which civil-service exams are scheduled, and how do I apply?",
     sources: "DCAS exam schedules · published exam records",
     filters: "Filter by job or exam number, eligibility, interest area, and exam window.",
     filterControls: ["career-query", "career-eligibility", "career-interest-facets", "career-window-facets"],
@@ -1319,7 +1319,7 @@ function browseSourceTrail(sources) {
   if (!parts.length) return "";
   const pills = parts
     .map((part) => `<span class="browse-source-pill">${esc(part)}</span>`)
-    .join(`<span class="browse-source-trail-join" aria-hidden="true">→</span>`);
+    .join("");
   return `<p class="browse-source-trail" data-browse-source-trail>${pills}</p>`;
 }
 
