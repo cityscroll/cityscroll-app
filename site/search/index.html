@@ -393,22 +393,25 @@
   #list[data-contract-result-inspect-ready] .money-row-card .money-row-title-link{display:none}
   #list[data-contract-result-inspect-ready] .money-row-card .money-row-inspect{display:-webkit-box}
   @media print{#list[data-contract-result-inspect-ready] .money-row-card .money-row-title-link{display:-webkit-box}#list[data-contract-result-inspect-ready] .money-row-card .money-row-inspect{display:none}}
-  #list .money-row-card .ui-object-card-copy{flex:0 0 auto;min-height:30px;padding:3px 9px;font-size:12px}
-  #list .money-row-card .ui-action-link,#list .money-row-card .ui-external-action.ui-external-action.ui-external-action{min-height:26px;padding:2px 10px;font-size:12.5px}
   #list .money-row-card .ui-object-card-action-rail h3{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   /* Filter rails: chips stay readable and wrap; the timing chip joins the Show row. */
   #tab-money .money-facet-rails{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
-  #tab-money .money-facet-rails .ui-filter-chip{min-height:28px;padding:2px 9px;font-size:12px}
   #tab-money #methodfacet{gap:var(--space-1)}
-  #tab-money #methodfacet .chip{padding:3px 8px;font-size:11px}
   #tab-money .lens-sort{white-space:nowrap}
   #tab-money .money-facet-rails .property-rail-label,#tab-money #money-method-primary .property-rail-label{font-size:12px}
   #tab-money #contracts-market-context>summary{padding:0;font-size:14px}
-  #tab-money .lens-sort select{min-height:32px;padding:3px 8px;font-size:13.5px}
-  #tab-money .panelbar .export-control,#tab-money .panelbar summary.act{min-height:28px;padding:3px 9px;font-size:12px}
   #tab-money .panel .panelbar h2{padding:0}
   #list .browse-build-view{gap:3px}
   #list .browse-static-summary,#list .browse-contracts-discovery{margin:0;font-size:12px;line-height:1.35}
+  /* Compact controls apply where a pointer is expected; touch layouts keep 44px targets. */
+  @media(min-width:721px){
+    #list .money-row-card .ui-object-card-copy{flex:0 0 auto;min-height:30px;padding:3px 9px;font-size:12px}
+    #list .money-row-card .ui-action-link,#list .money-row-card .ui-external-action.ui-external-action.ui-external-action{min-height:26px;padding:2px 10px;font-size:12.5px}
+    #tab-money .money-facet-rails .ui-filter-chip{min-height:28px;padding:2px 9px;font-size:12px}
+    #tab-money #methodfacet .chip{padding:3px 8px;font-size:11px}
+    #tab-money .lens-sort select{min-height:32px;padding:3px 8px;font-size:13.5px}
+    #tab-money .panelbar .export-control,#tab-money .panelbar summary.act{min-height:28px;padding:3px 9px;font-size:12px}
+  }
   @media(min-width:821px){
     #tab-money .grid{grid-template-columns:minmax(300px,460px) 1fr;gap:16px}
     #tab-money .lens-intro-deck{display:none}
