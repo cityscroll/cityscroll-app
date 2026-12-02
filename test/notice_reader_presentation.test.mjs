@@ -125,8 +125,10 @@ test("edge notice presents each agency/vendor role once and closes optional tool
   assert.doesNotMatch(html, /notice-local-constellation-heading/);
   assert.equal((html.match(/notice-agency-link/g) || []).length, 1);
   assert.equal((html.match(/notice-vendor-link/g) || []).length, 1);
-  assert.match(html, /<dt>Agency<\/dt>/);
-  assert.match(html, /<dt>Vendor<\/dt>/);
+  // The kind chip names each party, so no "Agency" label repeats beside it.
+  assert.match(html, /class="notice-parties"/);
+  assert.doesNotMatch(html, /<dt>Agency<\/dt>|<dt>Vendor<\/dt>/);
+  assert.doesNotMatch(html.replace(/<[^>]+>/g, " "), /published by agency|named vendor/);
   assert.match(html, /Shelter operations for families with children/);
   assert.match(html, /a856-cityrecord\.nyc\.gov\/RequestDetail\/20240829105/);
 });

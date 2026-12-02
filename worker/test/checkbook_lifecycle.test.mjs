@@ -866,6 +866,18 @@ test("GET /contract-lifecycle: unresolvable id → ok:false", withMockedFetch({
   assert.equal(res.headers.get("Cache-Control"), "no-store");
 }));
 
+test("GET /contract-lifecycle: an id with no precomputed lifecycle is answered with an unobserved state", async () => {
+  const res = await handleContractLifecycle(req("?id=20260923005"), { DB: fakeDB() });
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get("Cache-Control"), "no-store");
+  assert.deepEqual(await res.json(), {
+    id: "20260923005",
+    ok: false,
+    reason: "snapshot-unavailable",
+    stage_state: "unobserved",
+  });
+});
+
 // ===========================================================================
 // 10. AMBIGUOUS: multiple pending contracts → ambiguous status
 // ===========================================================================

@@ -384,6 +384,10 @@ export function renderEligibleRecordTools({
   comparativeVendor = null,
   asOfSupported = null,
   handlers = {},
+  // One disclosure carries the utilities and the research links beside the
+  // primary action. A pane that cannot spare two rows of buttons above its
+  // title asks for this shape; the default composition is unchanged.
+  consolidated = false,
   translate: translateFn = globalThis.window?.t,
 } = {}) {
   const path = clean(evidencePath);
@@ -400,6 +404,14 @@ export function renderEligibleRecordTools({
     comparativeAgency,
     comparativeVendor,
   });
+  if (consolidated) {
+    const body = `${String(moreToolsHtml ?? "").trim()}${renderResearchNavigation(research, { translate: translateFn })}`;
+    const region = renderMoreToolsRegion({ content: body, id: moreToolsId, translate: translateFn });
+    const primary = String(primaryHtml ?? "").trim();
+    return primary || region
+      ? `<div class="actions record-action-regions record-tools-consolidated" data-record-action-regions="1">${primary}${region}</div>`
+      : "";
+  }
   return renderRecordActionRegions({
     primaryHtml,
     moreToolsHtml,

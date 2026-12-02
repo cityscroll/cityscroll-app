@@ -374,7 +374,7 @@ test("A1: notice-backed and source-native rows inspect through the same host wit
 
   click(inspectButton(list, nativeUid));
   assert.equal(selected.index, 1);
-  assert.match(detail.textContent, /SHELTER FACILITIES FOR HOMELESS SINGLE ADULTS/);
+  assert.match(detail.textContent, /Shelter Facilities for Homeless Single Adults/);
   assert.match(detail.textContent, /Department of Homeless Services/);
   assert.match(detail.textContent, /procurement:07122P0012063/);
   assert.equal(
@@ -393,7 +393,7 @@ test("A1: keyboard activation of inspect reaches the same selection behavior", (
   const button = inspectButton(list, projectContractResultInspection(SOURCE_NATIVE).uid);
   keydown(button, "Enter");
   assert.equal(selected.count, 1);
-  assert.match(detail.textContent, /SHELTER FACILITIES/);
+  assert.match(detail.textContent, /Shelter Facilities/);
   keydown(button, " ");
   assert.equal(selected.count, 2);
 });
@@ -511,7 +511,7 @@ test("A4: opening inspection never fetches a publisher and preserves the collect
     const { list, detail } = mountContractsList(rows);
     assert.equal(list.querySelectorAll(".money-row-card").length, 2);
     click(inspectButton(list, projectContractResultInspection(SOURCE_NATIVE).uid));
-    assert.match(detail.textContent, /SHELTER FACILITIES/);
+    assert.match(detail.textContent, /Shelter Facilities/);
     assert.equal(list.querySelectorAll(".money-row-card").length, 2);
     assert.equal(requests.length, 0);
   } finally {
@@ -536,7 +536,7 @@ test("A4: rapid selection and failed detail keep the coherent summary and record
     projectContractResultInspection(SOURCE_NATIVE),
     { failed: true },
   );
-  assert.match(failed, /SHELTER FACILITIES FOR HOMELESS SINGLE ADULTS/);
+  assert.match(failed, /Shelter Facilities for Homeless Single Adults/);
   assert.match(failed, /Department of Homeless Services/);
   assert.match(failed, new RegExp(contractResultDetailFailureStatus().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   assert.match(failed, /href="\/procurements\/procurement%3A07122P0012063"/);

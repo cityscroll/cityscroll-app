@@ -1,4 +1,5 @@
 import { entityHref, parseEntityRef } from "./entity_pivot.mjs";
+import { moneyCardDisplay } from "./procurement_title_normalizer.mjs";
 import { resolveAgencyIdentity } from "./agency_identity.mjs";
 import { civicInstitutionIdForPartyValue } from "./civic_institution_party_spellings.mjs";
 import { meetingOriginLabel } from "./meeting_origin.mjs";
@@ -535,6 +536,12 @@ function rowId(facet, row) {
 function rowTitle(facet, row) {
   if (row?.civic_object?.label) return row.civic_object.label;
   if (facet === "zoning") return row.project_name || row.project_id;
+  // A contract card reads the published title through the same rules as the
+  // hydrated list, so the static and hydrated cards carry one heading.
+  if (facet === "contracts" && (row.short_title || row.raw_title)) {
+    const shown = moneyCardDisplay(row).display_title;
+    if (shown) return shown;
+  }
   return row.short_title || row.title || row.label || row.request_id;
 }
 
@@ -1564,7 +1571,7 @@ export function renderBrowseView(view) {
           name: title,
           canonical_href: href || null,
         },
-      }, { className: "browse-agency-link", escape: esc, signify: true })
+      }, { className: "browse-agency-link", escape: esc, signify: true, showRelation: view.facet !== "contracts" })
       : "";
     const boardEdge = view.facet === "meetings" ? communityBoardMeetingEdgeFromRow(row) : null;
     const boardId = view.facet === "meetings"
@@ -1660,7 +1667,17 @@ export function renderBrowseView(view) {
       })[key] || key,
     })
     : "";
-  return `<div class="browse-build-view" data-build-rendered="browse" data-browse-facet="${esc(view.facet)}">${traversal}${summary}${contractsDiscoveryHtml(view)}${contractsFreshnessNoticeHtml(view)}${procurementCoverage}${asOfMismatch}${scopeChip}${calendarSubscription}${followDiscovery}${boardInstitutionPivot}${boardDisambiguation}${edgeRail}${contextualSuggestions}${disclosure}${semanticLane}${cards}</div>`;
+  // A contracts list leads with its records. The follow panel repeats the Follow
+  // control the toolbar already carries, and the related-records rail is a
+  // long reference list: it follows the records, closed, instead of pushing
+  // the first solicitation down the page.
+  const contractsFirst = view.facet === "contracts";
+  const leadFollow = contractsFirst ? "" : followDiscovery;
+  const leadRail = contractsFirst ? "" : edgeRail;
+  const trailRail = contractsFirst && edgeRail
+    ? `<details class="browse-edge-disclosure" data-browse-edge-disclosure><summary>Related agencies</summary>${edgeRail}</details>`
+    : "";
+  return `<div class="browse-build-view" data-build-rendered="browse" data-browse-facet="${esc(view.facet)}">${traversal}${summary}${contractsDiscoveryHtml(view)}${contractsFreshnessNoticeHtml(view)}${procurementCoverage}${asOfMismatch}${scopeChip}${calendarSubscription}${leadFollow}${boardInstitutionPivot}${boardDisambiguation}${leadRail}${contextualSuggestions}${disclosure}${semanticLane}${cards}${trailRail}</div>`;
 }
 
 export function browseAssetPath(facet) {

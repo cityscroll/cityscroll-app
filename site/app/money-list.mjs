@@ -1497,7 +1497,7 @@ function moneyRowHTML(r, i, terms){
       <p class="rmeta">${lead}<span class="lineage-slot"></span><span class="ragency" lang="en" dir="ltr">${agencyMention}</span>${vendorMention?` · ${vendorMention}`:""}${projectMention?` · ${projectMention}`:""} · ${fdate(r.start_date)}
         ${r.category_description? " · "+r.category_description : ""}<br>
         ${usablePin(r.pin)? `<span class="pin">PIN ${escUiHtml(r.pin)}</span>` : `<span class="pin muted">${t("no_linkable_pin")}</span>`}${extra.epin}${typeof moneyPinCandidateChipHTML==="function"?moneyPinCandidateChipHTML(r):""}
-        ${extra.published}</p>
+        </p>
       ${extra.after}
       ${mwbeChips}
       ${actionLocationChip}

@@ -2,6 +2,7 @@ import { propertyReaderActionsFromTimedEvents } from "./property_reader_actions.
 import { classifyPropertyActionCharacter } from "./property_action_character.mjs";
 import { projectPropertyRecord } from "./property_action_projection.mjs";
 import { landProjectDisplayTitle, noticeDisplayTitle } from "./display_title.mjs";
+import { normalizeProcurementTitle } from "./procurement_title_normalizer.mjs";
 import { recordIsCancelled } from "./calendar_occurrence.mjs";
 import { meetingCanonicalHref } from "./meeting_object_contract.mjs";
 import { consultationNowItems } from "./consultation_place_time.mjs";
@@ -131,7 +132,9 @@ function moneyActions(payload, options) {
       id: `money:${row.request_id}`,
       lane: "act_by",
       kind: "bid",
-      title: row.short_title || "Untitled solicitation",
+      title: normalizeProcurementTitle(row.short_title, { pin: row.pin, request_id: row.request_id }).display_title
+        || "Untitled solicitation",
+      raw_title: row.short_title || null,
       agency: row.agency_name || null,
       // Overview fields for the shared Now inspection projection (cards + calendar).
       request_id: row.request_id || null,

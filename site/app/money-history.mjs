@@ -208,6 +208,7 @@ async function loadExternalAward(params){
 
 import { solicitationResponseContextReady } from "../solicitation_response_context.mjs";
 import { noticeDisplayTitle } from "../display_title.mjs";
+import { moneyCardDisplay } from "../procurement_title_normalizer.mjs";
 import { renderObjectCardTitle } from "../affordance_grammar.mjs";
 import { buildContractReportTarget, renderReportIssueAffordance } from "../report_issue.mjs";
 import { buildPursuitSnapshot, renderPursuitSnapshotHtml } from "../procurement_pursuit_snapshot.mjs";
@@ -1045,7 +1046,7 @@ function solicitationContextHeadingHTML(r){
   ].filter(Boolean).join(" · ");
   const projection=globalThis.contractResultInteractionProjection?.(r);
   const linkedTitle=renderObjectCardTitle(projection,{className:"money-detail-object-title",escape:escUiHtml})
-    || escUiHtml(noticeDisplayTitle(r));
+    || escUiHtml(moneyCardDisplay(r).display_title || noticeDisplayTitle(r));
   return `<header class="notice-context-heading"${ready?' data-solicitation-context-ready="true"':""}>
     <div class="ftype" style="margin-bottom:6px">${context}</div>
     <h2 class="rolename" lang="en" dir="ltr">${linkedTitle}</h2>
@@ -1079,11 +1080,11 @@ function renderDetail(r, chain, stats, loadContext = true){
     evidencePath: agencyEvidencePath(detailAgencyIdentity),
     comparativeAgency: r.agency_name || null,
     handlers: { share: true, collection: true, export: true, print: true },
-    primaryHtml: `<button class="act" type="button" id="dcopy">${t("copy_link_notice")}</button>${(r.procurement_id || r.canonical_href) ? renderReportIssueAffordance(buildContractReportTarget(r), { escape: escUiHtml }) : ""}`,
-    moreToolsHtml: `${qrButtonHTML("dqr","act")}<button class="act export-control" type="button" id="dxlsx"${pending?' disabled aria-busy="true"':""}>${t("export_xlsx")}</button><button class="act export-control" type="button" id="dprint">${t("print_save_pdf")}</button>${pinBtn("notice", r.request_id, cleanText(r.short_title)||r.request_id, [r.type_of_notice_description, r.agency_name, fdate(r.start_date)].filter(Boolean).join(" · "))}`,
+    consolidated: true,
+    primaryHtml: `<button class="act" type="button" id="dcopy">${t("copy_link_notice")}</button>`,
+    moreToolsHtml: `${(r.procurement_id || r.canonical_href) ? renderReportIssueAffordance(buildContractReportTarget(r), { escape: escUiHtml }) : ""}${qrButtonHTML("dqr","act")}<button class="act export-control" type="button" id="dxlsx"${pending?' disabled aria-busy="true"':""}>${t("export_xlsx")}</button><button class="act export-control" type="button" id="dprint">${t("print_save_pdf")}</button>${pinBtn("notice", r.request_id, cleanText(r.short_title)||r.request_id, [r.type_of_notice_description, r.agency_name, fdate(r.start_date)].filter(Boolean).join(" · "))}`,
     moreToolsId: "notice-detail-more-tools",
   });
-  html += `<div data-ai-context-notice-mount="1" data-request-id="${escUiHtml(r.request_id||"")}"></div>`;
   html += solicitationContextHeadingHTML(r);
   html += pursuitSnapshotHTML(r);
   // Pursuit-note controls load after paint through a dynamic import so the
@@ -1150,16 +1151,19 @@ function renderDetail(r, chain, stats, loadContext = true){
   bindQRShare($("#dqr"), detailURL);
   const dx = $("#dxlsx"); if(dx && !pending) dx.addEventListener("click", ()=>exportNoticeXlsx(r, chain));
   const dp = $("#dprint"); if(dp) dp.addEventListener("click", ()=>printCurrentView("notice", detailURL));
-  // Assistant handoff stays off the Notice cold-path closure; mount after paint.
-  const aiMount = $("#detail")?.querySelector?.("[data-ai-context-notice-mount]");
-  if (aiMount && r.request_id) {
-    import("../ai_context_handoff.mjs").then(({ buildNoticeAiContextHandoff, renderMoreToolsRegion }) => {
-      if (!aiMount.isConnected) return;
+  // Assistant handoff stays off the Notice cold-path closure; it joins the one
+  // tools disclosure after paint rather than minting a second one.
+  const toolsBody = $("#notice-detail-more-tools")?.querySelector?.(".more-tools-content");
+  if (toolsBody && r.request_id) {
+    import("../ai_context_handoff.mjs").then(({ buildNoticeAiContextHandoff, renderAiContextHandoffLink }) => {
+      if (!toolsBody.isConnected) return;
       const handoff = buildNoticeAiContextHandoff({
         request_id: r.request_id,
         canonical_href: `/notices/${encodeURIComponent(r.request_id)}/`,
       });
-      aiMount.outerHTML = handoff.status === "ok" ? renderMoreToolsRegion({ handoff }) : "";
+      if (handoff.status === "ok") {
+        toolsBody.insertAdjacentHTML("beforeend", renderAiContextHandoffLink(handoff, { className: "act ai-context-handoff" }));
+      }
     }).catch(() => { /* optional assistant handoff stays absent on load failure */ });
   }
   if(pending) return; // context/dollars fetch once, on the hydrated render

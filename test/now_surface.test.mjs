@@ -478,3 +478,29 @@ test("Now is promoted as a document route while browse-by-type groups remain", (
   assert.match(nowView, /Promise\.race\(\[request, timeout\]\)/);
   assert.doesNotMatch(model, /extractPropertyTimedEvents|extractPropertyReaderActions/);
 });
+
+test("open solicitation titles on Now read through the shared procurement rules", () => {
+  const sources = fixtureSources();
+  sources.money.notices = [{
+    request_id: "bid-shout",
+    short_title: "Bid Extension: INDEFINITE DELIVERY INDEFINITE QUANTITY (IDIQ) CONTRACT FOR HVAC REPAIR",
+    agency_name: "Transportation",
+    type_of_notice_description: "Solicitation",
+    due_date: "2026-08-10T10:00:00.000",
+    pin: "84127P0002",
+  }, {
+    request_id: "bid-pin",
+    short_title: "84127P0003-Bridge Inspection Services",
+    agency_name: "Transportation",
+    type_of_notice_description: "Solicitation",
+    due_date: "2026-08-11T10:00:00.000",
+    pin: "84127P0003",
+  }];
+  const surface = buildNowSurface(sources, { today: TODAY, compileActionRail: CrolActions.compileActionRail });
+  const items = [...surface.act_by.dated, ...surface.act_by.open_without_date].filter((item) => item?.domain === "money");
+  const titles = items.map((item) => item.title);
+  assert.ok(titles.includes("Bid Extension: Indefinite Delivery Indefinite Quantity (IDIQ) Contract for HVAC Repair"), titles.join(" | "));
+  assert.ok(titles.includes("Bridge Inspection Services"), titles.join(" | "));
+  const shouted = items.find((item) => item.request_id === "bid-shout");
+  assert.match(shouted.raw_title, /INDEFINITE DELIVERY/, "the published title stays inspectable");
+});

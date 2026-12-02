@@ -425,7 +425,7 @@ test("the browser note starts closed and shows a failure only after a save the r
   assert.equal(host.querySelector("[data-pursuit-error-text]").textContent, PURSUIT_CONTROLS_UNSAVED_MESSAGE);
 });
 
-test("the Notice document shows the spine under its title and above the browser note", () => {
+test("the Notice document shows the spine under its title, then the facts, then the browser note", () => {
   const observations = [awardNotice(), registeredContract()];
   const spine = buildProcurementLifecycleSpine(object(observations), observations);
   const row = { ...awardNotice().snapshot, section_name: "Procurement" };
@@ -448,7 +448,7 @@ test("the Notice document shows the spine under its title and above the browser 
   const track = withSpine.indexOf("data-lifecycle-spine");
   const note = withSpine.indexOf("data-pursuit-controls=");
   const facts = withSpine.indexOf("data-notice-primary-facts");
-  assert.ok(title > 0 && track > title && note > track && facts > note, "title, spine, note, facts");
+  assert.ok(title > 0 && track > title && facts > track && note > facts, "title, spine, facts, note");
   assert.match(withSpine, /id="notice-lifecycle-tab-award"/);
   assert.match(withSpine, /Value \+80%/);
   assert.doesNotMatch(withSpine, /Could not save in this browser/);

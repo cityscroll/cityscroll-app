@@ -132,6 +132,18 @@ trail, so a direct load renders no traversal bar ([`site/traversal_path.mjs`](si
 [`test/data_hub_masthead.test.mjs`](test/data_hub_masthead.test.mjs) reads the emitted documents to hold
 both, and the browser geometry gate runs against the built site.
 
+Procurement headings follow the same rule. A solicitation is shown under the title the publisher
+wrote with a leading PIN or EPIN moved into an identifier line and a mostly-uppercase title
+recased; the published string stays on `raw_title`. Every surface that shows a solicitation (the
+static and hydrated Contracts list, the contract detail, the Notice document, and Now) reads the
+title through [`normalizeProcurementTitle`](site/procurement_title_normalizer.mjs) at display time,
+so a snapshot written under earlier rules never keeps a shouting title on screen. The Notice
+document states the response deadline in Eastern time and shows the notice text inline as plain
+paragraphs and lists; markup in the published text is read as structure and never displayed.
+[`test/notice_edge_reader_polish.test.mjs`](test/notice_edge_reader_polish.test.mjs) and
+[`test/procurement_title_normalizer.test.mjs`](test/procurement_title_normalizer.test.mjs) check
+both.
+
 ## Home cold-load wire budget
 
 This section records the current measured ceiling and its operational tradeoff. Its canonical

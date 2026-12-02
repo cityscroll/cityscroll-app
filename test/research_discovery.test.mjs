@@ -305,3 +305,25 @@ test("comparative evidence and as-of entrances preserve scope by exact value", (
   assert.equal(comparativeAnalysisHref({ measure: "current" }), null);
   assert.equal(evidenceContextHref({ claimId: "claim-1" }), null);
 });
+
+test("a consolidated record region carries every utility and research link in one disclosure", async () => {
+  const { renderEligibleRecordTools } = await import("../site/research_discovery.mjs");
+  const html = renderEligibleRecordTools({
+    surface: "notice",
+    evidencePath: "/agencies/housing-authority/",
+    comparativeAgency: "Housing Authority",
+    handlers: { share: true, collection: true, export: true, print: true },
+    consolidated: true,
+    primaryHtml: `<button id="dcopy">Copy notice link</button>`,
+    moreToolsHtml: `<button id="dxlsx">Export Excel</button>`,
+    moreToolsId: "notice-detail-more-tools",
+    translate: (_key, fallback) => fallback,
+  });
+  assert.equal((html.match(/<summary[^>]*>/g) || []).length, 1, "one disclosure");
+  assert.equal((html.match(/More tools/g) || []).length, 1);
+  const open = html.indexOf('id="notice-detail-more-tools"');
+  assert.ok(html.indexOf('id="dcopy"') < open, "the primary action stays visible");
+  for (const inside of ['id="dxlsx"', 'data-research-tool="evidence"', 'data-research-tool="asOf"']) {
+    assert.ok(html.indexOf(inside) > open, `${inside} sits inside the disclosure`);
+  }
+});

@@ -375,6 +375,61 @@
   .money-row-card>.money-row-action[data-money-row-action="award"]~.row .rtitle{padding-inline-end:142px}
   .money-row-card:has(>.row.sel){background:#eef2ff;box-shadow:inset 3px 0 var(--blue)}
   .money-row-card:has(>.row.sel)>.row{background:transparent;box-shadow:none}
+  /* Compact contract card: title, one actions line, one facts line. A reader sees several
+     solicitations at once instead of one expanded card. */
+  #list .money-row-card>.row{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;padding:8px 14px}
+  #list .money-row-card>.row>*{order:6}
+  #list .money-row-card .ui-object-card-interactions{display:contents}
+  #list .money-row-card .ui-object-card-primary{order:1;flex:1 1 100%;align-items:flex-start;flex-wrap:nowrap;gap:10px;min-width:0}
+  #list .money-row-card .rmeta{order:2;flex:1 1 100%;margin:0}
+  #list .money-row-card .rmeta br{display:none}
+  #list .money-row-card .rmeta .pin{margin-inline-start:8px}
+  #list .money-row-card .ui-object-card-handoffs{order:3;flex:0 0 auto}
+  #list .money-row-card .ui-object-card-action-rail{order:4;flex:0 0 auto;margin:0}
+  #list .money-row-card .money-wincitywork{order:5;margin:0;font-size:12px}
+  #list .money-row-card .money-row-title-cluster{flex:1 1 auto;min-width:0}
+  #list .money-row-card .money-row-title-link,#list .money-row-card .money-row-inspect{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;font-size:15px;line-height:1.3}
+  #list .money-row-card .money-row-inspect{display:none}
+  #list[data-contract-result-inspect-ready] .money-row-card .money-row-title-link{display:none}
+  #list[data-contract-result-inspect-ready] .money-row-card .money-row-inspect{display:-webkit-box}
+  @media print{#list[data-contract-result-inspect-ready] .money-row-card .money-row-title-link{display:-webkit-box}#list[data-contract-result-inspect-ready] .money-row-card .money-row-inspect{display:none}}
+  #list .money-row-card .ui-object-card-action-rail h3{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  /* Filter rails: chips stay readable and wrap; the timing chip joins the Show row. */
+  #tab-money .money-facet-rails{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+  #tab-money #methodfacet{gap:var(--space-1)}
+  #tab-money .lens-sort{white-space:nowrap}
+  #tab-money .money-facet-rails .property-rail-label,#tab-money #money-method-primary .property-rail-label{font-size:12px}
+  #tab-money #contracts-market-context>summary{padding:0;font-size:14px}
+  #tab-money .panel .panelbar h2{padding:0}
+  #list .browse-build-view{gap:3px}
+  #list .browse-static-summary,#list .browse-contracts-discovery{margin:0;font-size:12px;line-height:1.35}
+  /* Compact controls apply where a pointer is expected; touch layouts keep 44px targets. */
+  @media(min-width:721px){
+    #list .money-row-card .ui-object-card-copy{flex:0 0 auto;min-height:30px;padding:3px 9px;font-size:12px}
+    #list .money-row-card .ui-action-link,#list .money-row-card .ui-external-action.ui-external-action.ui-external-action{min-height:26px;padding:2px 10px;font-size:12.5px}
+    #tab-money .money-facet-rails .ui-filter-chip{min-height:28px;padding:2px 9px;font-size:12px}
+    #tab-money #methodfacet .chip{padding:3px 8px;font-size:11px}
+    #tab-money .lens-sort select{min-height:32px;padding:3px 8px;font-size:13.5px}
+    #tab-money .panelbar .export-control,#tab-money .panelbar summary.act{min-height:28px;padding:3px 9px;font-size:12px}
+  }
+  @media(min-width:821px){
+    #tab-money .grid{grid-template-columns:minmax(300px,460px) 1fr;gap:16px}
+    #tab-money .lens-intro-deck{display:none}
+    #list .browse-contracts-discovery{display:none}
+  }
+  #tab-money .nlbox{margin-top:var(--space-1)}
+  #tab-money .nlbox>summary{padding-block:6px}
+  #tab-money .lens-resultbar{margin:2px 0 0}
+  #tab-money #contracts-market-context{margin:2px 0}
+  #list .browse-static-record{padding:7px 14px;border-radius:0}
+  #list .browse-static-record .browse-record-action{margin:0 0 2px;font-size:12px}
+  #list .browse-static-record .ui-object-card-primary{display:flex;align-items:flex-start;gap:10px;flex-wrap:nowrap}
+  #list .browse-static-record h3{flex:1 1 auto;min-width:0;font-size:15px;line-height:1.3}
+  #list .browse-static-record h3 a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  #list .browse-static-record .ui-object-card-copy{flex:0 0 auto;min-height:30px;padding:3px 9px;font-size:12px}
+  #list .browse-static-record .browse-static-meta{margin:3px 0 0}
+  #list .browse-edge-disclosure{margin:10px 14px}
+  #list .browse-edge-disclosure>summary{cursor:pointer;font:700 13px/1.3 ui-sans-serif,system-ui,sans-serif;color:var(--ink-soft)}
   .pin{font:11px/1 ui-monospace,Menlo,monospace;background:#eceef2;border:1px solid var(--rule);border-radius:5px;padding:2px 6px;color:#5b6470}
   .pin.muted{color:var(--muted);border-style:dashed}
   .tag{display:inline-block;font:700 11px/1 ui-sans-serif,system-ui,sans-serif;padding:3px 7px;border-radius:999px;margin-inline-end:6px}
@@ -511,6 +566,9 @@
   .record-action-regions{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin-top:14px}
   .more-tools{margin:0}
   .more-tools-content{margin-top:8px}
+  .record-tools-consolidated{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px}
+  .record-tools-consolidated>.more-tools{margin-inline-start:auto}
+  .record-tools-consolidated>.more-tools .more-tools-content{justify-content:flex-end}
   .research-tool-links{display:flex;flex-wrap:wrap;gap:8px;width:100%;margin-top:4px}
   .notice-more-tools{margin:12px 0 0;max-width:100%}
   .notice-more-tools > summary{cursor:pointer;font:600 14px/1.4 ui-sans-serif,system-ui,sans-serif;color:var(--ink-soft,var(--muted))}
@@ -982,8 +1040,8 @@
   .money-method-slot{min-height:calc(var(--space-8) + var(--space-5) + var(--space-1))}
   .lens-toolbar.money-toolbar{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(8rem,.7fr) auto;gap:var(--space-2);align-items:end}
   .lens-toolbar.money-toolbar .field{margin:0}
-  #money-mode-rail{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:var(--space-2)}
-  #money-mode-rail .ui-filter-chip{flex:0 0 auto;white-space:nowrap}
+  #money-mode-rail{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+  #money-mode-rail .ui-filter-chip{flex:0 1 auto;min-width:0;max-width:100%;text-align:start}
   .money-below-results{margin-top:var(--space-5)}
   #contracts-market-context{margin:var(--space-2) 0}
   .money-title-published{display:block;margin-top:2px;color:var(--ink-soft);font:400 12px/1.35 var(--font-sc)}
@@ -1017,16 +1075,17 @@
   #tab-money .money-facet-rails{grid-template-columns:minmax(0,1fr) auto;margin-top:var(--space-1)}
   #tab-money .lens-primary-rail{margin-top:2px}
   #tab-money .money-method-slot{min-height:0}
-  #tab-money #methodfacet{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:var(--space-2)}
-  #tab-money #methodfacet .chip{flex:0 0 auto;white-space:nowrap}
+  #tab-money #methodfacet{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+  #tab-money #methodfacet .chip{flex:0 1 auto;min-width:0;max-width:100%}
   #tab-money .ask-context{display:none}
   #tab-money .nlbox{margin-top:var(--space-2)}
   #tab-money .lens-resultbar{margin-top:var(--space-1);margin-bottom:0}
   #tab-money .grid{margin-top:var(--space-2)}
-  #tab-money .panel .panelbar{padding:4px 10px;align-items:center;flex-wrap:nowrap}
-  #tab-money .panel .panelbar h2{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  #tab-money .panelbar .export-actions{flex:1 1 auto;flex-wrap:nowrap;overflow-x:auto;min-width:0}
-  #tab-money #money-export-band{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;min-width:0}
+  #tab-money .panel .panelbar{padding:6px 10px;align-items:center;flex-wrap:wrap}
+  #tab-money .panel .panelbar h2{min-width:0;overflow-wrap:anywhere}
+  #tab-money .panelbar .export-actions{flex:1 1 auto;flex-wrap:wrap;justify-content:flex-end;min-width:0}
+  #tab-money #money-export-band{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+  #tab-money #money-export-band[hidden],#tab-money #money-export-overflow[hidden]{display:none}
   #tab-money .panelbar .export-control{flex:0 0 auto}
   #list .contracts-freshness-note,
   #list .contracts-scope-receipt,
@@ -1052,7 +1111,7 @@
     #tab-money .lens-toolbar.money-toolbar .field{display:flex;align-items:center;gap:6px;margin:0;min-width:0}
     #tab-money .lens-toolbar.money-toolbar .field label{margin:0;white-space:nowrap}
     #tab-money .lens-toolbar.money-toolbar :is(input,select){min-width:0;width:100%}
-    #tab-money .lens-toolbar-actions{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;overflow-x:auto;grid-column:1 / -1}
+    #tab-money .lens-toolbar-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px;grid-column:1 / -1}
     #tab-money .nlbox{display:none}
     #tab-money .money-method-slot{display:none}
     #tab-money .money-facet-rail{display:flex;align-items:center;gap:6px;min-width:0}
@@ -1338,6 +1397,7 @@
 
   /* people lens */
   .rolename{font:700 22px/1.15 var(--font-display);margin-bottom:8px}
+  .panel .detail h2.rolename{display:block;padding:0;border:0;color:var(--ink);font:700 20px/1.25 var(--font-display);letter-spacing:0;text-transform:none;overflow-wrap:anywhere}
   .badges{margin-bottom:14px}
   .ladder{display:flex;flex-direction:column;gap:7px}
   .lrow{display:grid;grid-template-columns:1fr 120px auto;gap:12px;align-items:center;font-size:13px}

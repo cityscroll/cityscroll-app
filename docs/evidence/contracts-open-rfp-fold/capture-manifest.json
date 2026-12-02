@@ -1,46 +1,65 @@
 {
   "schema": "cityscroll.contracts-open-rfp-fold.capture.v1",
-  "note": "Textual capture manifest. No image binaries are committed; local captures stay under the ignored .artifacts/ path.",
+  "note": "Textual capture manifest. No image binaries are committed; local captures stay under the ignored .artifacts/ path. Each viewport is measured against the built site with JavaScript off and on.",
   "route": "/browse/contracts/",
-  "surface": "Contracts browse shell. The first open solicitation is above the fold, market context stays closed until asked, and a contract filter clears in one click.",
-  "revision": "391a930bccd7684e5de410e4470fd491f652d19a",
+  "surface": "Contracts browse shell. At least three open solicitations sit above the fold in both the static and hydrated list, titles read in sentence case, and a contract filter clears in one click.",
+  "revision": "f3417ddcd2ffa09e820bdaa9ef039aa9a20d4e32",
   "runner": "test/functional/contracts_open_rfp_fold.py",
-  "data_vintage": "2026-11-30T19:17:16.451Z",
+  "data_vintage": "2026-12-01T17:52:20.728Z",
   "captures": [
     {
-      "assertion": "At 1440 by 900 the first open solicitation card starts at y=515, above the fold, with the weekly email signup below the list.",
+      "assertion": "At 1440 by 900 the static document shows at least three Open RFP cards above the fold; the first starts at y=572 and the first six measure 96, 96, 96, 96, 96, 96 px tall.",
       "population": "measured",
-      "viewport": {"width": 1440, "height": 900},
+      "mode": "ssr",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
       "route": "/browse/contracts/",
-      "sha256": "9535512eaa7f890ae49b4a6f69431770ef868b4e2e2cefb2df6cd0f13cd9b7fd"
+      "sha256": "db6612bc9bbdb0c6e92aff9572e838ce0636f21d68b86fe58daea0bee3837847"
     },
     {
-      "assertion": "Opening Market context shows the five population headings: what is large, two distinct facts, this buyer's registered contracting history, who receives this contract value, and City Record match coverage.",
+      "assertion": "At 1440 by 900 the hydrated list shows at least three Open RFP cards above the fold; the first starts at y=524 and the first six measure 125, 112, 125, 125, 125, 125 px tall.",
       "population": "measured",
-      "viewport": {"width": 1440, "height": 900},
+      "mode": "hydrated",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
       "route": "/browse/contracts/",
-      "sha256": "63ce0096240e3b2b633d95344475767317c3f33928764d64ebaf641d788aaeca"
+      "sha256": "f178fdc9c40fcbcb67c01d57ac79bd77ff145967594e665c7d6246c6ef25998f"
     },
     {
-      "assertion": "At 390 by 844 the first open solicitation card starts at y=537, above the fold.",
+      "assertion": "At 390 by 844 the static document first Open RFP card starts at y=1010 with no clipped controls.",
       "population": "measured",
-      "viewport": {"width": 390, "height": 844},
+      "mode": "ssr",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
       "route": "/browse/contracts/",
-      "sha256": "e5c81bd7ded8e4440203f007ba04254d61b9fceaa19ee4f38449494440fd69ca"
+      "sha256": "2717fae229c1f8a61d0da7fe1580d237b4c06ea20ef224fd995e82f781a14339"
     },
     {
-      "assertion": "On a narrow screen, Market context still opens onto the same five population headings.",
+      "assertion": "At 390 by 844 the hydrated list first Open RFP card starts at y=895 with no clipped controls.",
       "population": "measured",
-      "viewport": {"width": 390, "height": 844},
+      "mode": "hydrated",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
       "route": "/browse/contracts/",
-      "sha256": "b8f08298461b0716e1a379561aa8c15ce337e29bf5935a0f55fd2adf4d7af0ce"
+      "sha256": "2a60151881a469eae8ac12c58044cf0660e785930a7f06d2ed4e09b7b95bb6e0"
     },
     {
       "assertion": "A deep link with mode=award and ap_contract_id shows a contract chip, and one click removes that parameter.",
       "population": "measured",
-      "viewport": {"width": 1440, "height": 900},
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
       "route": "/browse/contracts/?mode=award&ap_contract_id=CT184620268807153",
-      "sha256": "07622d00e3092354e22134945297f9842bacdcf51e66cb116166430c60269347"
+      "sha256": "7c88e4b458fbe0802b00a79305feaa5fdd009e73756757439d8d9d002a298bca"
     }
   ]
 }

@@ -274,6 +274,8 @@ function nodeLabel(node) {
 export function renderTraversalPath(input = {}, { currentHref = "" } = {}) {
   const state = normalizeTraversalPath(input);
   if (state.status === "empty") return "";
+  // A walk with no hops has nothing to retrace: no bar, not an empty one.
+  if (state.status !== "held" && !state.hops.length) return "";
   const currentRoute = routeWithoutWalk(currentHref);
   const restartHref = traversalRestartHref(state, currentRoute);
   if (state.status === "held") {

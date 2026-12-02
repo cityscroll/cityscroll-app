@@ -157,7 +157,12 @@ test("snapshot-only handlers make zero publisher requests for fresh, stale, and 
     const lifecycleFresh = await handleContractLifecycle(lifecycleRequest, { DB: lifecycleDb(lifecycle) });
     assert.equal(lifecycleFresh.status, 200, "contract lifecycle cached snapshot");
     const lifecycleMissing = await handleContractLifecycle(lifecycleRequest, { DB: lifecycleDb(null) });
-    assert.equal(lifecycleMissing.status, 503, "contract lifecycle missing snapshot");
+    assert.equal(lifecycleMissing.status, 200, "contract lifecycle missing snapshot is answered, not failed");
+    const lifecycleMissingBody = await lifecycleMissing.json();
+    assert.equal(lifecycleMissingBody.ok, false);
+    assert.equal(lifecycleMissingBody.reason, "snapshot-unavailable");
+    assert.equal(lifecycleMissingBody.stage_state, "unobserved");
+    assert.equal(lifecycleMissing.headers.get("Cache-Control"), "no-store");
     assert.equal(attempts, 0);
   } finally {
     globalThis.fetch = originalFetch;
