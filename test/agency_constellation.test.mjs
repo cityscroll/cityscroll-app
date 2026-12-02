@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { renderAgencyCategorySection } from "../site/agency_constellation_sections/category_section.mjs";
 import { mkdtempSync, readFileSync, existsSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
@@ -998,4 +999,21 @@ test("previously published constellation agencies are recoverable after a rollin
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
+});
+
+test("a record's publisher timestamp reads as a date and time, never as raw ISO", () => {
+  const html = renderAgencyCategorySection({
+    id: "meetings",
+    label: "Meetings and hearings",
+    status: "matched",
+    count: 2,
+    items: [
+      { id: "20261014023", subject_ref: "notice:20261014023", label: "Joint Public Hearing", date: "2026-11-09T14:30:00.000", source: "city_record", href: "/notices/20261014023" },
+      { id: "20261014026", subject_ref: "notice:20261014026", label: "Public Hearing", date: "2026-12-09", source: "city_record", href: "/notices/20261014026" },
+    ],
+  });
+  const text = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  assert.doesNotMatch(text, /\d{4}-\d{2}-\d{2}T|\.000/);
+  assert.match(text, /November 9, 2026 at 2:30 PM New York time/);
+  assert.match(text, /December 9, 2026/);
 });

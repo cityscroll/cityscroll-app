@@ -427,6 +427,23 @@ test("an MTA-native object still declares the native source set", () => {
   assert.ok(!ledger.sources.some((row) => row.source_system === "city_record"));
 });
 
+test("the committed Law Department contract renders its own City sources and whole-cent amounts", () => {
+  const shard = JSON.parse(readFileSync(new URL("../site/data/shared_procurement_read_model/shard-000.json", import.meta.url)));
+  const manifest = JSON.parse(readFileSync(new URL("../site/data/shared_procurement_read_model.json", import.meta.url)));
+  const object = shard.rows.find((row) => row.procurement_id === "procurement:contract:CT102520258802328");
+  assert.ok(object, "the contract is in its committed shard");
+  const html = renderProcurementDocument(object, shard.observations, {
+    sourceStatus: manifest.sources,
+    lookupReceipt: object.procurement_source_lookup_receipt,
+  });
+  const text = html.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  assert.doesNotMatch(text, /MTA|NYS Contract Reporter|Lookup not run/);
+  assert.match(text, /City Record/);
+  assert.match(text, /PASSPort/);
+  assert.equal(/\$\d[\d,]*\.\d(?![\dKMBkmb])/.exec(text), null);
+  assert.match(text, /Encumbered amount \$253,549\.70/);
+});
+
 test("ledger HTML stays compact across the required fixture set and is 390px-safe", () => {
   const html = renderCrossSourceCoverageLedger(buildCrossSourceCoverageLedger({
     object: { procurement_id: "procurement:contract:CT-1", source_observation_refs: [passport.source_observation_ref] },

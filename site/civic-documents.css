@@ -6458,6 +6458,17 @@ select {
   max-width: var(--measure);
 }
 
+/* A request row never sets the width of its list: the single grid track can
+   shrink below the row's longest word, which then wraps. */
+.board-budget-request-list {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.board-budget-request {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .board-budget-request-code {
   color: var(--color-text-muted);
   font-weight: 400;
