@@ -53,6 +53,10 @@ test("the window grows by a page on request and restarts when the filters change
   assert.equal(list.more(), 50);
   assert.equal(list.resolve("all"), 50, "the same filters keep the revealed rows");
   assert.equal(list.resolve("agency=parks"), 25, "new filters start at the first page");
+  const smaller = createListWindow(25, 16);
+  assert.equal(smaller.resolve("a"), 16, "a first page can be smaller than a step");
+  assert.equal(smaller.more(), 41);
+  assert.equal(smaller.resolve("b"), 16);
 });
 
 test("the show-more label counts what is left and names the next page", () => {
@@ -97,6 +101,7 @@ test("the Meetings renderer windows only its markup and reads every match for co
   const exported = source.indexOf("setExportBandVisibility(visibleEntries.length");
   assert.ok(counted > 0 && counted < windowed, "the result count is taken before the window");
   assert.ok(exported > 0 && exported < windowed, "export reads the whole result");
+  assert.match(source, /const meetingsWindow=createListWindow\(25,16\)/);
   assert.match(source, /renderEntryCollection\(win\.upcoming,win\.upcomingRanking\)/);
   assert.doesNotMatch(source, /renderEntryCollection\(entries,boardRanking\)/);
 });

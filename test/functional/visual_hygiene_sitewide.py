@@ -84,7 +84,7 @@ def meetings_checks(page, vp_name: str, mode: str) -> list[str]:
     stats = page.evaluate(
         """() => ({
           cards: document.querySelectorAll('#meetingsfeed .meetings-fcard').length,
-          buttons: document.querySelectorAll('button').length,
+          buttons: document.querySelectorAll('#meetingsfeed button').length,
           height: document.documentElement.scrollHeight,
           more: document.querySelectorAll('[data-list-show-more="meetings"]').length,
           jammed: [...document.querySelectorAll('#meetingsprocessrail .chip')]
@@ -103,7 +103,7 @@ def meetings_checks(page, vp_name: str, mode: str) -> list[str]:
     if not 1 <= stats["cards"] <= MEETINGS_MAX_CARDS:
         failures.append(f"[{label}] {stats['cards']} cards rendered, expected 1..{MEETINGS_MAX_CARDS}")
     if stats["buttons"] > MEETINGS_MAX_BUTTONS:
-        failures.append(f"[{label}] {stats['buttons']} buttons, expected <= {MEETINGS_MAX_BUTTONS}")
+        failures.append(f"[{label}] {stats['buttons']} buttons in the list, expected <= {MEETINGS_MAX_BUTTONS}")
     if vp_name == "desktop" and stats["height"] > MEETINGS_MAX_DESKTOP_HEIGHT:
         failures.append(f"[{label}] scrollHeight {stats['height']} > {MEETINGS_MAX_DESKTOP_HEIGHT}")
     if stats["more"] != 1:

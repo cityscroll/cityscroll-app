@@ -10,16 +10,19 @@
 
 export const LIST_WINDOW_STEP = 25;
 
-/** One window per list. `resolve(key)` restarts it when the filters change. */
-export function createListWindow(step = LIST_WINDOW_STEP) {
+/**
+ * One window per list. The first page is `first` rows (default one step) and each
+ * request for more adds `step`; `resolve(key)` restarts it when the filters change.
+ */
+export function createListWindow(step = LIST_WINDOW_STEP, first = step) {
   let current = null;
-  let shown = step;
+  let shown = first;
   return {
     step,
     resolve(key) {
       if (key !== current) {
         current = key;
-        shown = step;
+        shown = first;
       }
       return shown;
     },

@@ -6,6 +6,10 @@
  */
 
 import { communityBoardPageHref } from "./community_board_links.mjs";
+import { communityBoardShortLabel } from "./community_board_search.mjs";
+
+// A board id such as "manhattan-cb-11" reads as "Manhattan CB11"; any other place keeps its own words.
+const areaLabel=value=>communityBoardShortLabel(value)||value;
 
 // Words as a reader sees them: case, punctuation and spacing are not distinctions.
 function words(value){
@@ -47,7 +51,7 @@ export function hearingAreaText(record){
   const area=record.affected_area||{};
   if(area.scope==="citywide") return t("citywide");
   if(area.scope==="unlocated") return "";
-  return areaValues(record).join(" · ");
+  return areaValues(record).map(areaLabel).join(" · ");
 }
 
 export function hearingAreaHTML(record){
@@ -57,7 +61,7 @@ export function hearingAreaHTML(record){
   return areaValues(record).map(value=>{
     const href=communityBoardPageHref(value);
     return href
-      ? `<a class="community-board-reference" href="${escUiHtml(href)}">${escUiHtml(value)}</a>`
+      ? `<a class="community-board-reference" href="${escUiHtml(href)}">${escUiHtml(areaLabel(value))}</a>`
       : escUiHtml(value);
   }).join(" · ");
 }
@@ -73,6 +77,9 @@ export function meetingCardRepeats(record,{title,agency,guideHTML=""}){
   const stated=[venue.building,venue.address].filter(Boolean);
   return {
     agencyRepeatsTitle:sameWords(agency,title),
+    // A board or Council record without a description of its own carries its keyword blob
+    // (heading, venue and body names, repeated) as one; that is search text, not a summary.
+    descriptionIsSearchText:sameWords(record.description,record.search_text),
     guideStatesVenue:stated.length>0&&stated.every(part=>words(guideText).includes(words(part))),
   };
 }

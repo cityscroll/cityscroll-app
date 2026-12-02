@@ -327,7 +327,7 @@ async function renderRulesExplorer(){
             effective_date:g.effective_date,
           }, (key, vars)=>t(key, vars))
         : t(g.label_key);
-      html+=`<div class="rules-action-band" data-band="${escUiHtml(g.band_id)}" role="heading" aria-level="3">${escUiHtml(label)}<span class="band-count">${escUiHtml(t("rule_band_count",{n:String(g.count)}))}</span></div>`;
+      html+=`<div class="rules-action-band" data-band="${escUiHtml(g.band_id)}" role="heading" aria-level="3">${escUiHtml(label)} <span class="band-count">${escUiHtml(t("rule_band_count",{n:String(g.count)}))}</span></div>`;
       html+=g.entries.map(e=>rulesExplorerCardHTML(e, terms)).join("");
     }
   } else {

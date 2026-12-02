@@ -98,12 +98,13 @@ _METRICS_SCRIPT = """(selector) => {
     dupTools: dupTools.slice(0, 4),
     diamonds: (() => {
       // Every text node in the document, including closed details and hidden panels.
-      const walker = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT, {
-        acceptNode: (node) => /^(SCRIPT|STYLE|NOSCRIPT)$/.test(node.parentElement?.tagName || "")
-          ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
-      });
+      // No filter callback: a callback cannot run in a document loaded with scripting off.
+      const walker = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT);
       let count = 0;
-      for (let node = walker.nextNode(); node; node = walker.nextNode()) count += (node.nodeValue.match(/\u25c6/g) || []).length;
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        if (/^(SCRIPT|STYLE|NOSCRIPT)$/.test(node.parentElement?.tagName || "")) continue;
+        count += (node.nodeValue.match(/\u25c6/g) || []).length;
+      }
       return count;
     })(),
     emptyTrav,
@@ -175,11 +176,11 @@ def check_route(
             page_errors: list[str] = []
             bad_responses: list[str] = []
 
-            def abort_third_party(request):
-                if _first_party(request.url, base):
-                    request.continue_()
+            def abort_third_party(route):
+                if _first_party(route.request.url, base):
+                    route.continue_()
                 else:
-                    request.abort()
+                    route.abort()
 
             page.route("**/*", abort_third_party)
             page.on("console", lambda m, sink=console_errors: sink.append(m.text) if m.type == "error" else None)
