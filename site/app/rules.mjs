@@ -1,5 +1,4 @@
-import { noticeDisplayTitle } from "../display_title.mjs";
-import { readableTitle } from "../readable_title.mjs";
+import { noticeDisplayTitle } from "../display_title.mjs"; import { readableTitle } from "../readable_title.mjs";
 import { boroughScopeLinksHTML, normalizeBoroughScope } from "../borough_scope_links.mjs";
 import {
   installFilterChipNavigation,
