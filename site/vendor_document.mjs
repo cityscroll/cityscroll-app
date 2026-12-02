@@ -301,7 +301,7 @@ function renderProvenance(view) {
     ? ` Published spellings: ${view.names.map(esc).join("; ")}.`
     : "";
   const asOf = view.as_of ? ` As of ${esc(view.as_of)}.` : "";
-  return `<aside class="vendor-provenance" aria-label="Sources"><p>Grouped by published vendor name, not a legal entity.${spellings} Sources: ${SOURCE_LINE}.${asOf}</p></aside>`;
+  return `<aside class="vendor-provenance" aria-label="Sources"><p>Contracts are grouped by the vendor name as published.${spellings} Sources: ${SOURCE_LINE}.${asOf}</p></aside>`;
 }
 
 function renderStateBody(view) {

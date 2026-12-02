@@ -66,14 +66,14 @@ test("the vendor document leads with the vendor name and lists the contracts inl
   assert.ok(Buffer.byteLength(html) <= 35_000, `document is ${Buffer.byteLength(html)} bytes`);
   // No self-referential link back to the vendor being read.
   assert.doesNotMatch(html, /Back to ABM/i);
-  assert.doesNotMatch(visibleText(html), /not a legal entity\.\s*Grouped/);
+  assert.doesNotMatch(visibleText(html), /legal entity/);
 });
 
 test("the kicker, totals and provenance state facts without narration", () => {
   const html = renderVendorDocument(buildVendorDocumentView("ABM INDUSTRY GROUPS", browse));
   assert.match(html, /<dt>Registered total<\/dt><dd class="vendor-kpi-value">\$330,787\.46/);
   assert.match(html, /<dt>Agencies<\/dt><dd class="vendor-kpi-value">1/);
-  assert.match(html, /Grouped by published vendor name, not a legal entity\./);
+  assert.match(html, /Contracts are grouped by the vendor name as published\./);
   assert.match(html, /As of Dec 2, 2026\./);
 });
 
