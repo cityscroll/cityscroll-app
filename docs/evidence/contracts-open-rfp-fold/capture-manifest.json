@@ -3,7 +3,7 @@
   "note": "Textual capture manifest. No image binaries are committed; local captures stay under the ignored .artifacts/ path. Each viewport is measured against the built site with JavaScript off and on.",
   "route": "/browse/contracts/",
   "surface": "Contracts browse shell. At least three open solicitations sit above the fold in both the static and hydrated list, titles read in sentence case, and a contract filter clears in one click.",
-  "revision": "f2fb16462b98b2b48b78b0e939af6c74d5016c0b",
+  "revision": "79f79c44d615d90df4caf85bc175cd9daa7231f5",
   "runner": "test/functional/contracts_open_rfp_fold.py",
   "data_vintage": "2026-12-01T17:52:20.728Z",
   "captures": [
