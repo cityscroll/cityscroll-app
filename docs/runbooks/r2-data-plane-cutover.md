@@ -95,6 +95,18 @@ Readers (`site/procurement_release_reader.mjs`) select one group per request: re
 | Pages procurement document | `PROCUREMENT_GROUP_READS` = `"true"` on the Pages project | reads over HTTP from the fixed apex data origin; names the group in `X-Procurement-Data-Group` |
 | Contracts API (shared model read) | `PROCUREMENT_GROUP_READS` = `"true"` in `worker/wrangler.toml` | reads in process over the `DATA_PLANE` binding; names the group in `X-Procurement-Data-Group` |
 
+### Rehearsal off the production channel
+
+Before any production activation, run the whole sequence on a local store and a non-production channel:
+
+```bash
+node tools/rehearse_procurement_release.mjs --source-root . --scratch-dir <dir outside the checkout> \
+  --channel staging --anchor-id <procurement id> --anchor-heading "<heading text>" \
+  --receipt-out <receipt.json>
+```
+
+It stages the checkout's materialized procurement files as a first group, promotes it, and reads it back through the group route (every registered file, by GET, against the descriptor's digest and length), the Pages procurement document and the contracts API. It then stages a second group from a later run of the same files, promotes it, rolls the whole group back, and rolls forward again. After every step the route head, the Pages document and the contracts API must name the same group id, no committed copy may be consulted, and the only network read allowed is the contracts API's analytical projection. The tool refuses the production channel and never opens a remote store. The second group differs from the first in group id and vintage; its bytes are the first group's re-stamped, so it proves the switch, not new content.
+
 ### Activation order (not done by this change)
 
 1. Stage a group with `CITYSCROLL_R2_STAGE_GROUPS=1`, then promote with `CITYSCROLL_R2_ACTIVATE_GROUPS=1` on the warehouse host and confirm the promotion receipt.
