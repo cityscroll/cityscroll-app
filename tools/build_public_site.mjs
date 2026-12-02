@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -36,11 +37,25 @@ function parseArgs(argv) {
 function copyTree(sourceRoot, destinationRoot) {
   rmSync(destinationRoot, { recursive: true, force: true });
   mkdirSync(destinationRoot, { recursive: true });
-  walkPublicSitePayload(sourceRoot, ({ sourcePath, relativePath }) => {
+  const largeFilesByDirectory = new Map();
+  walkPublicSitePayload(sourceRoot, ({ sourcePath, relativePath, entry }) => {
     const destinationPath = join(destinationRoot, relativePath.replaceAll("/", sep));
-    mkdirSync(dirname(destinationPath), { recursive: true });
-    cpSync(sourcePath, destinationPath, { dereference: false });
+    const directory = dirname(destinationPath);
+    mkdirSync(directory, { recursive: true });
+    if (process.platform === "darwin" && entry.isFile() && statSync(sourcePath).size >= 256 * 1024) {
+      if (!largeFilesByDirectory.has(directory)) largeFilesByDirectory.set(directory, []);
+      largeFilesByDirectory.get(directory).push(sourcePath);
+    } else {
+      cpSync(sourcePath, destinationPath, { dereference: false });
+    }
   });
+  // Apple's cp clones APFS extents and falls back to copying across volumes.
+  // Keep the existing file selection and symlink handling in the payload walker.
+  for (const [directory, files] of largeFilesByDirectory) {
+    for (let index = 0; index < files.length; index += 32) {
+      execFileSync("/bin/cp", ["-c", ...files.slice(index, index + 32), directory]);
+    }
+  }
 }
 
 function publishClientCapabilityModules(sourceDir, siteSource, siteDir) {
