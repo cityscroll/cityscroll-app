@@ -53,28 +53,28 @@
     "rejected"
   ],
   "existing_snapshot": {
-    "generated_at": "2026-12-01T17:44:00.255Z",
+    "generated_at": "2026-12-02T12:14:34.554Z",
     "artifacts": {
       "browse_rows": {
         "path": "site/data/procurement_browse_rows.json",
-        "sha256": "479adfb1dc85151800ee92684fba79039045e05e2fbe90fe47e6422533e71490",
-        "row_count": 20718
+        "sha256": "4776d6700b7a5ff719c9c89acf0606fe40e10c2e62d2e93d94a59bf1645992f1",
+        "row_count": 20628
       },
       "spine_sources": {
         "path": "site/data/procurement_spine_sources.json",
-        "sha256": "00bab3743391f8763cc028d9c04c5dcafa290c729b6c6ff15ddf853b859315bb",
+        "sha256": "6cb15360773c37aa1be7cd9e0f6249e6efbdcc2ad6b80b55aa423f9adb0667da",
         "passport_contract_rows": 12795
       },
       "shared_read_model": {
         "path": "site/data/shared_procurement_read_model.json",
-        "sha256": "7417b93d80fc9b016ff774ce3cac5cf440f0f3c64a73341a444a7626385685ad",
-        "object_count": 20718
+        "sha256": "5b92efe54fde9f8cbc88046192ea17ad9bf63a32b6637ade6ecd5db411003ffa",
+        "object_count": 20628
       }
     },
     "served_source_counts": {
-      "city_record": 12685,
+      "city_record": 12693,
       "passport_public_contracts": 12771,
-      "checkbook_contracts": 9617
+      "checkbook_contracts": 9469
     },
     "interpretation": "Counts are the committed CityScroll snapshot, not a claim that any source is a complete citywide inventory."
   },
@@ -475,47 +475,84 @@
       "passport_public_contracts": 12782,
       "checkbook_contracts": 9807
     },
-    "doe_canonical_rows": 4678,
+    "doe_canonical_rows": 4668,
     "doe_rows_by_source": {
       "city_record": 431,
       "passport_public_contracts": 438,
-      "checkbook_contracts": 4240
+      "checkbook_contracts": 4230
     },
     "doe_source_combinations": {
       "city_record+passport_public_contracts": 431,
       "passport_public_contracts": 7,
-      "checkbook_contracts": 4240
+      "checkbook_contracts": 4230
     },
     "already_served_rows": {
-      "checkbook_only": 4240,
+      "checkbook_only": 4230,
       "passport_only": 7,
       "city_record_and_passport": 431,
       "all_three": 0,
-      "total": 4678
+      "total": 4668
     },
     "demonstrated_missing_rows": 0,
     "production_card_proposed": false,
-    "conclusion": "The reviewed snapshot serves all 4,678 observed DOE canonical rows through City Record, PASSPort, and Checkbook. The census found zero records demonstrating a distinct missing DOE corpus.",
+    "conclusion": "The reviewed snapshot serves all 4,668 observed DOE canonical rows through City Record, PASSPort, and Checkbook. The census found zero records demonstrating a distinct missing DOE corpus.",
     "review_note": "Re-reviewed after the DOE canonical row count moved from 3856 to 4412 on the 2026-10-09 Checkbook/OCP browse rematerialization. Counts by source before -> after: city_record 436 -> 433, passport_public_contracts 438 -> 438, checkbook_contracts 3418 -> 3974. New combination keys: none. No DOE row is left without a recognised source family. The added rows are served Checkbook/PASSPort/City Record records rather than a newly discovered distinct DOE corpus, so the finding is unchanged in substance: no distinct public DOE corpus is demonstrated missing, and no production card is proposed.",
     "re_review": {
-      "reviewed_at": "2026-11-30",
+      "reviewed_at": "2026-12-02",
       "reviewer": "delegated reviewer",
       "authority": "standing site-owner direction",
-      "previous_reviewed_at": "2026-11-29",
-      "previous_doe_canonical_rows": 4677,
-      "reason": "2 newly observed Department of Education Checkbook contracts registered 2026-11-27, and 1 expiration at the 365-day lower cutoff",
+      "previous_reviewed_at": "2026-11-30",
+      "previous_doe_canonical_rows": 4678,
+      "reason": "15 newly observed Department of Education Checkbook contracts, and 25 expirations at the 365-day lower cutoff",
       "added_contract_ids": [
-        "CT104020279762496",
-        "CT104020279762526"
+        "CT104020273031518",
+        "CT104020273038467",
+        "CT104020273040872",
+        "CT104020273045487",
+        "CT104020273048502",
+        "CT104020273052664",
+        "CT104020273053420",
+        "CT104020273053947",
+        "CT104020273055066",
+        "CT104020273055084",
+        "CT104020273055120",
+        "CT104020273056024",
+        "CT104020279762630",
+        "MA104020279776670",
+        "MA104020279776730"
       ],
       "removed_contract_ids": [
-        "CT104020263051489"
+        "CT104020263051668",
+        "CT104020263055199",
+        "CT104020263055446",
+        "CT104020263056726",
+        "CT104020263056869",
+        "CT104020263057405",
+        "CT104020263057639",
+        "CT104020263058250",
+        "CT104020263058279",
+        "CT104020263058359",
+        "CT104020263058371",
+        "CT104020263058485",
+        "CT104020263058616",
+        "CT104020263058802",
+        "CT104020263058870",
+        "CT104020263059061",
+        "CT104020263059125",
+        "CT104020263059289",
+        "CTA104020279786515",
+        "MA104020269675490",
+        "MA104020269675505",
+        "MA104020269675522",
+        "MA104020269675640",
+        "MA104020269676000",
+        "MA104020279776027"
       ],
-      "evidence_artifact": "docs/evidence/authority-native-procurement/doe-census-2026-11-30/movement.csv"
+      "evidence_artifact": "docs/evidence/authority-native-procurement/doe-census-2026-12-02/movement.csv"
     },
     "served_measurement": {
       "artifact": "site/data/procurement_browse_rows.json",
-      "generated_at": "2026-12-01T17:44:00.255Z"
+      "generated_at": "2026-12-02T12:14:34.554Z"
     }
   },
   "production_cards": [],
