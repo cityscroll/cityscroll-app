@@ -1,0 +1,25 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/contracts-capability-document",
+  "status": "implemented",
+  "fingerprint": "contracts-capability-document.v1",
+  "updated_at": "2026-12-02T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "contracts-capability-page-projection",
+      "path": "site/contracts_capability_page.mjs"
+    },
+    {
+      "id": "contracts-capability-page-island",
+      "path": "site/contracts_island.mjs"
+    },
+    {
+      "id": "contracts-capability-page-styles",
+      "path": "site/contracts-capability.css"
+    },
+    {
+      "id": "contracts-capability-page-contract-test",
+      "path": "test/contracts_capability_page.test.mjs"
+    }
+  ]
+}

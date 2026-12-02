@@ -105,7 +105,8 @@ export function createBuiltSiteServer({ siteDir }) {
         return;
       }
       if (edgeRequestKind(url.href) !== "asset") {
-        const upstream = await edgeWorker.fetch(new Request(url, { method: request.method }), {
+        const accept = request.headers.accept;
+        const upstream = await edgeWorker.fetch(new Request(url, { method: request.method, ...(accept ? { headers: { accept } } : {}) }), {
           ASSETS,
           CONTRACTS_READ_MODEL: `${base}/contracts`,
           PEOPLE_ORGANIZATIONS_READ_MODEL: `${base}/people-organizations`,

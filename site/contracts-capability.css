@@ -1,0 +1,227 @@
+/* Contracts list controls and states (/browse/contracts/).
+ *
+ * Builds on the shared Capability-Driven UI primitives in capability-ui.css.
+ * Controls wrap and size to their text: no pill or heading here pairs
+ * `white-space: nowrap` with `overflow: hidden`, and every select takes the
+ * full width of its field so an option is never cut at the control's edge.
+ */
+
+.cap-contracts-form {
+  display: block;
+}
+
+.cap-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.6rem 0.9rem;
+  min-width: 0;
+}
+
+.cap-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.cap-field-wide {
+  grid-column: span 2;
+}
+
+.cap-field label {
+  color: var(--color-text-soft, #37414d);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.cap-field input,
+.cap-field select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--color-border-strong, #b8c0cb);
+  border-radius: 8px;
+  background: var(--color-surface, #ffffff);
+  color: var(--color-text, #12181f);
+  font: inherit;
+  font-size: 0.9375rem;
+}
+
+.cap-more-filters {
+  margin-top: 0.6rem;
+}
+
+.cap-more-filters > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--color-action, #1a44e0);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cap-more-filters > .cap-filter-grid {
+  margin-top: 0.4rem;
+}
+
+.cap-contracts-form .cap-action-bar {
+  margin-top: 0.7rem;
+}
+
+.cap-button {
+  min-height: 2.75rem;
+  padding: 0.45rem 1.1rem;
+  border: 1px solid var(--color-action, #1a44e0);
+  border-radius: 8px;
+  background: var(--color-action, #1a44e0);
+  color: var(--cs-white, #ffffff);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cap-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.5rem;
+  margin: 0 0 0.9rem;
+  padding: 0;
+  list-style: none;
+}
+
+.cap-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--color-action, #1a44e0);
+  border-radius: 999px;
+  background: var(--color-surface, #ffffff);
+  color: var(--color-action, #1a44e0);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.cap-chip:hover,
+.cap-chip:focus-visible {
+  background: var(--color-action, #1a44e0);
+  color: var(--cs-white, #ffffff);
+}
+
+.cap-chip-clear {
+  border-color: var(--color-border, #dde1e7);
+  color: var(--color-text-soft, #37414d);
+}
+
+.cap-result-count {
+  margin: 0 0 0.6rem;
+  color: var(--color-text-muted, #5b6470);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.cap-note,
+.cap-provenance {
+  margin: 0.9rem 0 0;
+  color: var(--color-text-muted, #5b6470);
+  font-size: 0.8125rem;
+}
+
+.cap-note {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--cs-caution-border, #e6c88a);
+  border-radius: 8px;
+  background: var(--cs-caution-tint, #fbf1d8);
+  color: var(--cs-caution, #8a5a00);
+}
+
+.cap-market {
+  margin-top: 1rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--color-border, #dde1e7);
+  border-radius: 10px;
+  background: var(--color-surface, #ffffff);
+}
+
+.cap-market > summary {
+  min-height: 2.5rem;
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cap-empty {
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--color-border, #dde1e7);
+  border-radius: 10px;
+  background: var(--color-surface, #ffffff);
+}
+
+.cap-empty h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+.cap-empty p {
+  margin: 0.3rem 0;
+}
+
+.cap-empty-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cap-empty-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+}
+
+.cap-pagination a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 700;
+}
+
+.cap-trail-toggle {
+  margin-top: 0.35rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-action, #1a44e0);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cap-trail-drawer {
+  margin: 0.35rem 0 0;
+  padding: 0.4rem 0.8rem;
+  border-left: 3px solid var(--color-border, #dde1e7);
+  color: var(--color-text-soft, #37414d);
+  font-size: 0.8125rem;
+  list-style: none;
+}
+
+.cap-contracts-busy {
+  opacity: 0.6;
+}
+
+@media (max-width: 680px) {
+  .cap-field-wide {
+    grid-column: auto;
+  }
+}

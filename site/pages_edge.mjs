@@ -17,6 +17,14 @@ import { renderProcurementDocument } from "./procurement_document.mjs";
 import { buildVendorDocumentView, readVendorContracts } from "./vendor_document.mjs";
 import { handleVendorDirectory, vendorPageResponse } from "./vendor_capability_page.mjs";
 import { vendorStem } from "./vendor_stem.mjs";
+import {
+  canonicalContractsPath,
+  loadContractsPage,
+  parseContractsQuery,
+  renderContractsCapabilityPage,
+  renderContractsCapabilityXml,
+} from "./contracts_capability_page.mjs";
+import { wantsSemanticXml } from "../capabilities/semantic_view_projection.mjs";
 import { isLifecycleStageList } from "./procurement_lifecycle_spine.mjs";
 import { lifecycleSpineAssetTags, renderProcurementLifecycleSpineHtml } from "./procurement_lifecycle_spine_view.mjs";
 import { buildProjectContextView, renderProjectContextHtml } from "./procurement_project_context.mjs";
@@ -90,6 +98,7 @@ import {
   renderCivicDocumentMast,
   renderDocumentContextBack,
   renderNodeFooter,
+  wincityworkReturnRequested,
 } from "./civic_document_chrome.mjs";
 import {
   buildCanonicalDocumentReportTarget,
@@ -1575,11 +1584,51 @@ function hasBrowseFilters(url) {
   return [...url.searchParams].some(([key]) => key !== "lang");
 }
 
+/**
+ * /browse/contracts/ is a server-rendered projection of one Contracts read, not
+ * the browser application shell: Open RFPs from the committed open-solicitation
+ * snapshot, Recent awards from `contracts.browse@1`. The same result is served
+ * as semantic XML for `?format=xml` or an explicit XML Accept header.
+ */
+async function handleContractsPage(request, env, url) {
+  const state = parseContractsQuery(url.searchParams);
+  const data = await loadContractsPage(state, {
+    env,
+    readAsset: (path) => staticAsset(env, request, path),
+    // determinism-lint: allow clock the edge worker is the boundary that reads the day and passes it in; the page module stays a pure function of its arguments.
+    clock: new Date(),
+  });
+  const unavailable = data.result.availability === "unavailable";
+  const status = unavailable ? 503 : 200;
+  const cacheControl = unavailable ? "no-store" : "public, max-age=120, s-maxage=300, stale-while-revalidate=3600";
+  const xml = wantsSemanticXml(request);
+  const headers = {
+    "Content-Type": xml ? "application/xml; charset=utf-8" : "text/html; charset=utf-8",
+    "Cache-Control": cacheControl,
+    Vary: "Accept",
+    "X-Content-Type-Options": "nosniff",
+  };
+  if (request.method === "HEAD") return new Response(null, { status, headers });
+  const body = xml
+    ? renderContractsCapabilityXml(data.result, { state })
+    : renderContractsCapabilityPage(data.result, {
+      state,
+      options: data.options,
+      returnToWincitywork: wincityworkReturnRequested(url.href),
+    });
+  return new Response(body, { status, headers });
+}
+
 async function handleBrowse(request, env, facet) {
   const url = new URL(request.url);
   const canonical = canonicalizeBrowseUrl(url.href);
   if (canonical !== `${url.pathname}${url.search}`) {
     return Response.redirect(new URL(canonical, url.origin), 302);
+  }
+  if (facet === "contracts") {
+    const target = canonicalContractsPath(url);
+    if (target) return Response.redirect(new URL(target, url.origin), 302);
+    return handleContractsPage(request, env, url);
   }
   const asset = await staticAsset(env, request, browseAssetPath(facet, url.pathname));
   if (!hasBrowseFilters(url) || request.method === "HEAD") return asset;
