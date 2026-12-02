@@ -386,7 +386,7 @@ export function renderVendorCapabilityPage(view, { currentHref = "" } = {}) {
 
 // ── Responses ────────────────────────────────────────────────────────────
 
-const HTML_HEADERS = Object.freeze({ "Content-Type": "text/html; charset=utf-8", "X-Content-Type-Options": "nosniff" });
+const HTML_HEADERS = Object.freeze({ "Content-Type": "text/html; charset=utf-8", "X-Content-Type-Options": "nosniff", Vary: "Accept" });
 const XML_HEADERS = Object.freeze({ "Content-Type": "application/xml; charset=utf-8", "X-Content-Type-Options": "nosniff", Vary: "Accept" });
 const OK_CACHE = "public, max-age=120, s-maxage=300, stale-while-revalidate=3600";
 

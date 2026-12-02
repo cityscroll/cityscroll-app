@@ -178,6 +178,7 @@ test("the edge answers /vendors/ with the directory and never falls through to t
     assert.equal(response.status, 200);
     assert.match(response.headers.get("content-type"), /text\/html/);
     assert.match(response.headers.get("cache-control"), /s-maxage=300/);
+    assert.equal(response.headers.get("vary"), "Accept");
     const html = await response.text();
     assert.match(html, /<h1>Vendors<\/h1>/);
     assert.doesNotMatch(html, /What's near you|track RFPs/);
