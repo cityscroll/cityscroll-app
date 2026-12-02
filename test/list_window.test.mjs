@@ -40,11 +40,12 @@ test("a ranked list is cut group by group and never writes an empty group", () =
     { bodyId: "b", label: "B", rows: entries.slice(20, 40) },
     { bodyId: "c", label: "C", rows: entries.slice(40, 60) },
   ];
+  const heldBefore = groups.map((group) => group.rows.length);
   const ranking = { rows: entries.slice(0, 60), groups };
   const win = windowLists({ upcoming: ranking.rows, upcomingRanking: ranking }, 25);
   assert.deepEqual(win.upcomingRanking.groups.map((group) => [group.bodyId, group.rows.length]), [["a", 20], ["b", 5]]);
   assert.equal(win.upcomingRanking.groups.reduce((sum, group) => sum + group.rows.length, 0), win.upcoming.length);
-  assert.equal(groups[1].rows.length, 20, "the full ranking is not mutated");
+  assert.deepEqual(groups.map((group) => group.rows.length), heldBefore, "the full ranking is not mutated");
 });
 
 test("the window grows by a page on request and restarts when the filters change", () => {

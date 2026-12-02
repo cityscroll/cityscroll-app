@@ -79,6 +79,7 @@ export const NOTICE_MODULE_PRELOADS = Object.freeze([
   "/land_use_action_type.mjs",
   "/feed_scoped_keyword.mjs",
   "/meetings_card_facts.mjs",
+  "/list_window.mjs",
   "/civic_institution_classification.mjs",
   "/meeting_object_contract.mjs",
   "/legislative_matter_availability.mjs",
