@@ -22,6 +22,9 @@ import path from "node:path";
 
 import {
   GROUP_SCHEMA,
+  canonicalJson,
+  groupDerivationText,
+  groupIdFor,
   RECEIPT_SCHEMA,
   RELEASE_SCHEMA,
   applyReleaseToChannel,
@@ -52,33 +55,15 @@ export class GroupReleaseError extends Error {
   }
 }
 
-function canonicalJson(value) {
-  if (Array.isArray(value)) return `[${value.map(canonicalJson).join(",")}]`;
-  if (value && typeof value === "object") {
-    return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${canonicalJson(value[key])}`).join(",")}}`;
-  }
-  return JSON.stringify(value);
-}
-
 const jsonBytes = (value) => Buffer.from(`${JSON.stringify(value, null, 2)}\n`, "utf8");
 const stampOf = (date) => date.toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
 
 /** The hash that makes a group distinguishable: what it is made of, not when it was staged. */
-export function groupDerivationHash({ groupName, schemaMajor, producerCommit, members }) {
-  return sha256Hex(Buffer.from(canonicalJson({
-    group_name: groupName,
-    schema_major: schemaMajor,
-    producer_commit: producerCommit,
-    members: members
-      .map((m) => ({ dataset_id: m.dataset_id, manifest_sha256: m.manifest_sha256, observed_at: m.observed_at }))
-      .sort((a, b) => a.dataset_id.localeCompare(b.dataset_id)),
-  })));
+export function groupDerivationHash(parts) {
+  return sha256Hex(Buffer.from(groupDerivationText(parts)));
 }
 
-export function groupIdFor({ derivationHash, members }) {
-  const newest = members.map((m) => Date.parse(m.observed_at)).reduce((a, b) => Math.max(a, b), 0);
-  return `${stampOf(new Date(newest))}-${derivationHash.slice(0, 12)}`;
-}
+export { groupIdFor };
 
 export function validateGroupDescriptor(descriptor, { groupName } = {}) {
   const fail = (message) => new GroupReleaseError("invalid_descriptor", message);

@@ -112,6 +112,16 @@ SOURCE_VAULT_ENABLED = "false"
 # Public content-addressed R2 data plane for /data/* (progressive cutover with
 # automatic fallback to Cloudflare Pages for any dataset not yet in R2).
 DATA_PLANE_ENABLED = "true"
+# Immutable release-group reads under /data/releases/procurement/ (the mutable
+# head, a bounded descriptor, and registered member files of one promoted group).
+# Off until a group has been staged, promoted and read back on the channel; the
+# rest of the data plane is unaffected either way.
+DATA_PLANE_GROUP_READS = "false"
+# The contracts API reads the shared procurement manifest from one release group
+# (in process, over the DATA_PLANE binding) instead of the static copy. Off until
+# DATA_PLANE_GROUP_READS is on and a group is active; with no eligible group the
+# API keeps its static read either way.
+PROCUREMENT_GROUP_READS = "false"
 # One-switch rollback for the typed candidate endpoint. When false, the route
 # returns the existing lexical /search response unchanged.
 SEMANTIC_CANDIDATES_ENABLED = "true"

@@ -845,6 +845,7 @@
 /site/procurement_read_model_shards.mjs
 /site/procurement_related_context.css
 /site/procurement_related_context.mjs
+/site/procurement_release_reader.mjs
 /site/procurement_research_lanes.json
 /site/procurement_route.mjs
 /site/procurement_search_aliases.mjs

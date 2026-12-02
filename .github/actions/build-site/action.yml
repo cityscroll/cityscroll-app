@@ -27,6 +27,19 @@ inputs:
     description: Refresh every due first-class resident dataset and its declared downstream artifacts.
     required: false
     default: "false"
+  procurement-group-id:
+    description: >-
+      Immutable procurement release group the build reads as its data input
+      (a promoted group id, or `head` to resolve the active group once). Empty
+      keeps the committed copy as the input. The build never acquires
+      procurement data from a publisher; an expired or incompatible group fails
+      the build as a data condition.
+    required: false
+    default: ""
+  procurement-origin:
+    description: Public origin that serves the release-group routes. Empty uses the default apex data origin.
+    required: false
+    default: ""
   legistar-api-token:
     description: >-
       Credential for the authenticated committee-membership sample. Without it
@@ -69,6 +82,8 @@ runs:
         REFRESH_DECISION_OUTCOMES: ${{ inputs.refresh-decision-outcomes }}
         REFRESH_RESIDENT_SNAPSHOTS: ${{ inputs.refresh-resident-snapshots }}
         LEGISTAR_API_TOKEN: ${{ inputs.legistar-api-token }}
+        CITYSCROLL_PROCUREMENT_GROUP_ID: ${{ inputs.procurement-group-id }}
+        CITYSCROLL_PROCUREMENT_ORIGIN: ${{ inputs.procurement-origin }}
         CARTO_BASEMAP_API_KEY: ${{ inputs.carto-basemap-api-key }}
         REQUIRE_CARTO_BASEMAP_API_KEY: ${{ inputs.require-carto-basemap-api-key }}
       run: |

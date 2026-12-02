@@ -1,0 +1,41 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/procurement-group-readers-and-hydration",
+  "status": "implemented",
+  "fingerprint": "procurement-group-readers-and-hydration.v1-one-group-per-request-and-build",
+  "updated_at": "2026-12-02T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "release-group-read-route",
+      "path": "worker/src/lib/data_plane_groups.mjs"
+    },
+    {
+      "id": "data-plane-origin-release-namespace",
+      "path": "worker/src/lib/data_plane_origin.mjs"
+    },
+    {
+      "id": "single-group-request-reader",
+      "path": "site/procurement_release_reader.mjs"
+    },
+    {
+      "id": "build-hydrator",
+      "path": "tools/hydrate_procurement_release.mjs"
+    },
+    {
+      "id": "hydrated-input-receipt",
+      "path": "tools/lib/procurement_release_input.mjs"
+    },
+    {
+      "id": "release-group-read-regressions",
+      "path": "test/procurement_release_reads.test.mjs"
+    },
+    {
+      "id": "hydrated-derivation-regressions",
+      "path": "test/procurement_hydrated_derivation.test.mjs"
+    },
+    {
+      "id": "delivery-owner-partition-regressions",
+      "path": "test/procurement_delivery_partition.test.mjs"
+    }
+  ]
+}

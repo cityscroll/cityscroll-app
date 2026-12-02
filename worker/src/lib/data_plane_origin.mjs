@@ -12,12 +12,19 @@ import {
   channelKeyFor,
   normalizeServedDataPath,
 } from "./data_plane_manifest.mjs";
+import { handleGroupReadRequest, isGroupReadPath } from "./data_plane_groups.mjs";
 
 const DEFAULT_CHANNEL_CACHE_TTL_MS = 30_000;
 
 export function isDataPlaneEnabled(env) {
   return (env?.DATA_PLANE_ENABLED === "true" || env?.DATA_PLANE_R2_ENABLED === "true") && Boolean(env?.DATA_PLANE);
 }
+
+/**
+ * The mutable head of the active release group must revalidate on every read,
+ * so it uses a loader with no memo of its own.
+ */
+const loadFreshChannel = (...args) => createChannelManifestLoader({ ttlMs: 0 })(...args);
 
 export function createChannelManifestLoader({ ttlMs = DEFAULT_CHANNEL_CACHE_TTL_MS, now = () => Date.now() } = {}) {
   let cached = null;
@@ -51,7 +58,10 @@ const defaultLoadChannel = createChannelManifestLoader();
  * or `null` if the data plane is disabled, the path is not a `/data/` route,
  * or the dataset has not yet been migrated (caller falls back to Pages).
  */
-export async function handleDataPlaneRequest(request, env, { loadChannel = defaultLoadChannel } = {}) {
+export async function handleDataPlaneRequest(request, env, {
+  loadChannel = defaultLoadChannel,
+  groupLoadChannel = loadFreshChannel,
+} = {}) {
   if (!isDataPlaneEnabled(env)) return null;
   if (request.method !== "GET" && request.method !== "HEAD") return null;
 
@@ -59,6 +69,12 @@ export async function handleDataPlaneRequest(request, env, { loadChannel = defau
   if (!url.pathname.startsWith("/data/")) return null;
   const servedPath = normalizeServedDataPath(url.pathname);
   if (!servedPath) return new Response("Invalid data path", { status: 400 });
+
+  // The release namespace is answered here and never falls through to the
+  // static mirror: a path in it is a group read or an honest 404.
+  if (isGroupReadPath(servedPath)) {
+    return handleGroupReadRequest(request, env, servedPath, { loadChannel: groupLoadChannel });
+  }
 
   const channel = env.DATA_PLANE_CHANNEL || "production";
   const manifest = await loadChannel(env.DATA_PLANE, channel);

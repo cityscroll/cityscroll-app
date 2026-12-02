@@ -134,6 +134,8 @@ export function validateReleaseManifest(release) {
   for (const file of release.files) {
     const normalized = normalizeServedDataPath(file?.served_path);
     if (!normalized) throw new Error(`invalid served_path in release: ${file?.served_path}`);
+    // `data/releases/` is the read namespace for release groups; no dataset may own a route in it.
+    if (normalized.startsWith("data/releases/")) throw new Error(`served_path is in the reserved release namespace: ${normalized}`);
     if (seen.has(normalized)) throw new Error(`duplicate served_path in release: ${normalized}`);
     seen.add(normalized);
     if (!SHA256_RE.test(String(file.sha256 || ""))) {
@@ -221,6 +223,43 @@ export function applyReleaseToChannel(existingChannel, release, { updatedAt = ne
     ...(base.groups && Object.keys(base.groups).length ? { groups: base.groups } : {}),
   };
 }
+
+/** Deterministic JSON text: object keys sorted at every level. */
+export function canonicalJson(value) {
+  if (Array.isArray(value)) return `[${value.map(canonicalJson).join(",")}]`;
+  if (value && typeof value === "object") {
+    return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${canonicalJson(value[key])}`).join(",")}}`;
+  }
+  return JSON.stringify(value);
+}
+
+/**
+ * The text a group's derivation hash is taken over: what the group is made of
+ * (members' manifest digests and vintages, schema major, producer commit), not
+ * when it was staged. The publisher hashes it with Node, the Worker with Web
+ * Crypto; both must see this exact text.
+ */
+export function groupDerivationText({ groupName, schemaMajor, producerCommit, members }) {
+  return canonicalJson({
+    group_name: groupName,
+    schema_major: schemaMajor,
+    producer_commit: producerCommit,
+    members: members
+      .map((m) => ({ dataset_id: m.dataset_id, manifest_sha256: m.manifest_sha256, observed_at: m.observed_at }))
+      .sort((a, b) => a.dataset_id.localeCompare(b.dataset_id)),
+  });
+}
+
+const compactStamp = (date) => date.toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+
+/** `<newest member vintage>-<first 12 hex of the derivation hash>`. */
+export function groupIdFor({ derivationHash, members }) {
+  const newest = members.map((m) => Date.parse(m.observed_at)).reduce((a, b) => Math.max(a, b), 0);
+  return `${compactStamp(new Date(newest))}-${derivationHash.slice(0, 12)}`;
+}
+
+/** The only shape a public group id can take; anything else is never a group. */
+export const PUBLIC_GROUP_ID_RE = /^\d{8}T\d{6}Z-[a-f0-9]{12}$/;
 
 /**
  * The active release group, by name, that lists `datasetId` as a member (or

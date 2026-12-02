@@ -17,7 +17,10 @@ import { passportActionFields } from "../worker/src/lib/passport_parse.mjs";
 import { buildProcurementDigestSnapshot } from "../site/procurement_digest_compile.mjs";
 import { buildProcurementSearchDocuments } from "../site/procurement_search_producer.mjs";
 import { buildSharedProcurementReadModel } from "../site/shared_procurement_read_model.mjs";
-import { buildSharedProcurementReadModelShardArtifacts } from "../site/procurement_read_model_shards.mjs";
+import {
+  buildSharedProcurementReadModelShardArtifacts,
+  combineSharedProcurementReadModel,
+} from "../site/procurement_read_model_shards.mjs";
 import { buildProcurementBrowseQueryArtifacts } from "../site/procurement_browse_query.mjs";
 import { buildProcurementBrowsePopulationShardArtifacts } from "../site/procurement_browse_population_shards.mjs";
 import {
@@ -41,6 +44,7 @@ import {
   verifyFromCheckReceipt,
 } from "./lib/generated_artifact_check_receipt.mjs";
 import { checkNoticeProcurementSubjectsLookup } from "../site/notice_subject_projection.mjs";
+import { readHydratedInput } from "./lib/procurement_release_input.mjs";
 import {
   NOTICE_SUBJECT_BUCKET_COUNT,
   NOTICE_SUBJECT_BUCKET_SCHEMA,
@@ -332,7 +336,13 @@ export function buildProcurementArtifacts(spine, awards, options = {}) {
     advertisedRefs: corpus.documents.map((document) => document.object_ref),
     selectedRowCount: sourceRecords.length,
   });
-  const browse = {
+  const browse = browseRowsFromCorpus(model, corpus, publication);
+  const digest = buildProcurementDigestSnapshot(model);
+  return { model, browse, digest };
+}
+
+function browseRowsFromCorpus(model, corpus, publication) {
+  return {
     schema: "cityscroll.procurement_browse_rows.v1",
     generated_at: model.generated_at,
     source_model_schema: model.schema,
@@ -344,8 +354,21 @@ export function buildProcurementArtifacts(spine, awards, options = {}) {
       return publicRow;
     }),
   };
-  const digest = buildProcurementDigestSnapshot(model);
-  return { model, browse, digest };
+}
+
+/**
+ * The derived artifacts of an already-built model: everything the build
+ * writes except the model and its shards. This is the half of the build a
+ * hydrated release group still needs, because the Browse rows, the Contracts
+ * capability index, the notice-subject buckets and the digest are derived
+ * from the model rather than carried by the group.
+ */
+export function deriveFromModel(model) {
+  const corpus = buildProcurementSearchDocuments(model);
+  return {
+    browse: browseRowsFromCorpus(model, corpus, model.publication),
+    digest: buildProcurementDigestSnapshot(model),
+  };
 }
 
 function serialized(value) {
@@ -623,6 +646,52 @@ function checkFromReceipt() {
   return verified;
 }
 
+/** The model reassembled from the hydrated manifest and shards on disk. */
+function loadHydratedModel() {
+  const manifest = JSON.parse(readFileSync(MODEL_OUT, "utf8"));
+  const shards = (manifest.shards || []).map((descriptor) => JSON.parse(readFileSync(shardPath(descriptor), "utf8")));
+  return combineSharedProcurementReadModel(manifest, shards);
+}
+
+/**
+ * Derive from a hydrated release group instead of rebuilding the model from
+ * the committed inputs. The model, its shards and the award links are the
+ * group's bytes and are never rewritten here; what is derived from them is.
+ */
+function deriveFromHydratedGroup(receipt) {
+  const model = loadHydratedModel();
+  const { browse, digest } = deriveFromModel(model);
+  const artifacts = buildSharedProcurementReadModelShardArtifacts(model);
+  const groups = [
+    {
+      artifactLabel: "stale procurement artifact",
+      shardLabel: null,
+      shardDir: null,
+      expectedNames: null,
+      outputs: [[NOTICE_SUBJECTS_OUT, serialized(artifacts.noticeSubjects)]],
+    },
+    noticeSubjectBucketGroup(model),
+    browseCapabilityGroup(model),
+    browseQueryGroup(browse, model.coherence_receipt.source_model_fingerprint),
+    browsePopulationGroup(browse),
+    {
+      artifactLabel: "stale procurement artifact",
+      shardLabel: null,
+      shardDir: null,
+      expectedNames: null,
+      outputs: [[DIGEST_OUT, serialized(digest)]],
+    },
+  ];
+  if (process.argv.includes("--check")) {
+    if (!checkGroups(groups)) process.exitCode = 1;
+    if (!checkNoticeSubjectsProjection(model)) process.exitCode = 1;
+    if (!process.exitCode) console.log(`procurement artifacts current for group ${receipt.group_id} (${model.rows.length} objects)`);
+    return;
+  }
+  writeGroups(groups);
+  console.log(`derived procurement artifacts from group ${receipt.group_id} (${model.rows.length} objects, ${browse.rows.length} Browse rows, ${digest.row_count} CROL-negative digest rows)`);
+}
+
 function buildAndEmit() {
   const spineBytes = readFileSync(SPINE);
   const awardsBytes = readFileSync(AWARDS);
@@ -693,6 +762,19 @@ function checkCommittedNoticeSubjectsAgainstModelFingerprint() {
 }
 
 function main() {
+  // A build that hydrated a release group derives from that group. The probe
+  // that would let the boundary skip a rebuild never applies to it: the check
+  // receipt records the committed inputs, which are not this build's input.
+  const hydrated = readHydratedInput(fileURLToPath(ROOT));
+  if (hydrated) {
+    if (process.argv.includes("--receipt-only")) {
+      console.error("procurement artifacts derive from a hydrated release group; rebuild required");
+      process.exitCode = 1;
+      return;
+    }
+    deriveFromHydratedGroup(hydrated);
+    return;
+  }
   if (process.argv.includes("--check")) {
     const verified = checkFromReceipt();
     if (verified) {

@@ -44,6 +44,14 @@ import {
   executeContractsAnalysis,
 } from "../../capabilities/contracts_analysis.mjs";
 
+import { handleDataPlaneRequest } from "./lib/data_plane_origin.mjs";
+import {
+  PROCUREMENT_GROUP_ORIGIN,
+  ProcurementGroupError,
+  procurementGroupReadsEnabled,
+  withProcurementGroup,
+} from "../../site/procurement_release_reader.mjs";
+
 const SHARED_MODEL_ORIGIN = "https://cityscroll.org";
 const SHARED_MODEL_PATH = "/data/shared_procurement_read_model.json";
 const ANALYTICAL_PROJECTION_ORIGIN = "https://cityscroll.org";
@@ -87,11 +95,12 @@ function corsHeaders() {
   };
 }
 
-function json(body, status = 200, cacheControl = "no-store") {
+function json(body, status = 200, cacheControl = "no-store", extraHeaders = {}) {
   return new Response(JSON.stringify(body), {
     status,
     headers: {
       ...corsHeaders(),
+      ...extraHeaders,
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": cacheControl,
       "X-Content-Type-Options": "nosniff",
@@ -383,6 +392,29 @@ function analyticalHref(input, groupBy, label) {
  * against the published detail read model would compare two different
  * snapshots, which is the drift the resolution exists to rule out.
  */
+/**
+ * Read the shared procurement manifest from one immutable release group, in
+ * process over the data-plane binding (no subrequest, same resolver the Pages
+ * edge uses over HTTP). Returns null when no group is eligible so the caller
+ * keeps its existing static read; a group that answered is recorded on
+ * `env.PROCUREMENT_GROUP_USE` so the response can name it.
+ */
+async function readGroupedProcurementManifest(env) {
+  if (!procurementGroupReadsEnabled(env)) return null;
+  try {
+    const { group_id: groupId, value } = await withProcurementGroup({
+      transport: env.PROCUREMENT_GROUP_TRANSPORT
+        || ((path) => handleDataPlaneRequest(new Request(new URL(path, PROCUREMENT_GROUP_ORIGIN)), env)),
+      now: () => Date.now(),
+    }, (group) => group.readDataPath(SHARED_MODEL_PATH));
+    if (env.PROCUREMENT_GROUP_USE) env.PROCUREMENT_GROUP_USE.group_id = groupId;
+    return value;
+  } catch (error) {
+    if (error instanceof ProcurementGroupError && error.code === "no_eligible_group") return null;
+    throw error;
+  }
+}
+
 async function readProcurementDetailIndex(env) {
   const injected = env?.PROCUREMENT_READ_MODEL
     || (env?.schema === "cityscroll.shared_procurement_read_model.v1" ? env : null);
@@ -390,7 +422,8 @@ async function readProcurementDetailIndex(env) {
   if (env?.ANALYTICAL_PROJECTION || env?.ANALYTICAL_REGISTERED_CONTRACTS
     || env?.schema === ANALYTICAL_PROJECTION_SCHEMA) return null;
   try {
-    return procurementDetailIndex(await readStaticJson(SHARED_MODEL_PATH));
+    const grouped = await readGroupedProcurementManifest(env);
+    return procurementDetailIndex(grouped || await readStaticJson(SHARED_MODEL_PATH));
   } catch (error) {
     // A missing detail index never fails the aggregate; the answer simply
     // stops claiming that any contributing contract can be fetched.
@@ -584,10 +617,13 @@ export async function handleContractsAnalysis(request, env) {
     ...(url.searchParams.has("limit") ? { limit: Number(url.searchParams.get("limit")) } : {}),
   };
   try {
-    const result = await executeContractsAnalysis(workerProcurementContracts(env).analysis, input);
+    const groupUse = { group_id: null };
+    const scopedEnv = procurementGroupReadsEnabled(env) ? { ...env, PROCUREMENT_GROUP_USE: groupUse } : env;
+    const result = await executeContractsAnalysis(workerProcurementContracts(scopedEnv).analysis, input);
+    const groupHeader = groupUse.group_id ? { "X-Procurement-Data-Group": groupUse.group_id } : {};
     if (result.availability === "unavailable") return json(result, 503);
-    if (formatRequested(request)) return new Response(formatContractsAnalysisText(result), { status: 200, headers: { ...corsHeaders(), "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=60" } });
-    return json(result, 200, "public, max-age=60, s-maxage=300, stale-while-revalidate=3600");
+    if (formatRequested(request)) return new Response(formatContractsAnalysisText(result), { status: 200, headers: { ...corsHeaders(), ...groupHeader, "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=60" } });
+    return json(result, 200, "public, max-age=60, s-maxage=300, stale-while-revalidate=3600", groupHeader);
   } catch (error) {
     const invalid = /(?:field|bounded|string|finite|integer|measure|group|fiscal|amount|cityRecord|does not accept)/i.test(String(error?.message || error));
     return json({ ok: false, reason: invalid ? "invalid-request" : "unavailable" }, invalid ? 400 : 503);

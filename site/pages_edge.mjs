@@ -25,6 +25,13 @@ import {
   renderProcurementPaymentEvidenceHtml,
 } from "./procurement_payment_place_context.mjs";
 import { procurementShardPathForId } from "./procurement_read_model_shards.mjs";
+import {
+  ProcurementGroupError,
+  createHttpGroupTransport,
+  procurementGroupReadsEnabled,
+  readProcurementObject,
+  withProcurementGroup,
+} from "./procurement_release_reader.mjs";
 import { meetingCalendarICS } from "./hearing_attend_pack.mjs";
 import rulesSemanticLaneArtifact from "./data/rules_semantic_lane.json" with { type: "json" };
 import { NOTICE_MODULE_PRELOADS } from "./notice_module_preload.mjs";
@@ -1172,6 +1179,31 @@ async function procurementObjectFromAsset(env, request, id) {
   }
 }
 
+/**
+ * Read one procurement record for a request. With group reads on, the request
+ * selects one immutable release group (its mutable head resolves once), reads
+ * the manifest and the shard from that group, and reports the group id. When
+ * no group is eligible the committed copy this deployment ships answers, which
+ * is the existing behavior and its existing unavailable state. Neither path
+ * contacts a publisher.
+ */
+async function procurementObjectForRequest(env, request, id) {
+  if (!procurementGroupReadsEnabled(env)) return procurementObjectFromAsset(env, request, id);
+  try {
+    const { group_id: groupId, value } = await withProcurementGroup({
+      transport: env.PROCUREMENT_GROUP_TRANSPORT || createHttpGroupTransport(),
+      // determinism-lint: allow clock the request instant bounds how old a selected group's vintage may be; this runs per request at the edge, never at build time.
+      now: () => Date.now(),
+    }, (group) => readProcurementObject(group, id));
+    return value ? { ...value, group_id: groupId } : null;
+  } catch (error) {
+    if (error instanceof ProcurementGroupError && error.code === "no_eligible_group") {
+      return procurementObjectFromAsset(env, request, id);
+    }
+    throw error;
+  }
+}
+
 function rewrittenResponse(asset, status, cacheControl) {
   const headers = new Headers(asset.headers);
   headers.delete("Content-Length");
@@ -1301,7 +1333,7 @@ async function handleProcurement(request, env, encodedId) {
   let id;
   try { id = decodeURIComponent(encodedId); } catch { return new Response("Invalid procurement link", { status: 400 }); }
   let html = null;
-  const result = await procurementObjectFromAsset(env, request, id);
+  const result = await procurementObjectForRequest(env, request, id);
   if (result) {
     html = renderProcurementDocument(result.object, result.observations, {
       currentHref: request.url,
@@ -1319,8 +1351,13 @@ async function handleProcurement(request, env, encodedId) {
   }
   const headers = {
     "Content-Type": "text/html; charset=utf-8",
-    "Cache-Control": "public, max-age=300, s-maxage=1800, stale-while-revalidate=86400",
+    // A document chosen from a release group re-resolves the head soon, so a newly
+    // promoted compatible group reaches residents without a deployment.
+    "Cache-Control": result.group_id
+      ? "public, max-age=60, s-maxage=300, stale-while-revalidate=3600"
+      : "public, max-age=300, s-maxage=1800, stale-while-revalidate=86400",
     "X-Content-Type-Options": "nosniff",
+    ...(result.group_id ? { "X-Procurement-Data-Group": result.group_id } : {}),
   };
   return request.method === "HEAD" ? new Response(null, { status: 200, headers }) : new Response(html, { status: 200, headers });
 }

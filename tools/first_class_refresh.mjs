@@ -355,14 +355,19 @@ export function orderFirstClassArtifacts(artifacts = []) {
   return ordered;
 }
 
-export function buildScheduledRefreshPlan(registry) {
-  const artifacts = orderFirstClassArtifacts(registry?.first_class_artifacts || []);
+export function buildScheduledRefreshPlan(registry, { r2Registry = null } = {}) {
+  const partition = partitionByDeliveryOwner(registry, r2Registry);
+  // The hosted plan holds only what the hosted rails own. A release group's
+  // artifacts are listed beside it, with their owner, and scheduled nowhere here.
+  const artifacts = orderFirstClassArtifacts(partition.legacy);
+  const ownedKeys = ownedCommandKeys(registry, releaseGroupDeliveryOwners(registry, r2Registry));
   const groups = [];
   for (const cadence of [...new Set(artifacts.map((artifact) => Number(artifact.normal_refresh_cadence_hours)))].sort((a, b) => a - b)) {
     const members = artifacts.filter((artifact) => Number(artifact.normal_refresh_cadence_hours) === cadence);
     const acquisitions = [...new Map(members.map((artifact) => [commandKey(artifact.acquisition_command), artifact.acquisition_command])).values()];
     const builders = [...new Map(members.map((artifact) => [commandKey(artifact.builder_command), artifact.builder_command])).values()];
-    const materializers = [...new Set(members.flatMap((artifact) => artifact.dependent_materializers))];
+    const materializers = [...new Set(members.flatMap((artifact) => artifact.dependent_materializers))]
+      .filter((path) => !ownedKeys.has(commandKey(["node", path])));
     groups.push({
       cadence_hours: cadence,
       artifacts: members.map((artifact) => artifact.public_artifact_path),
@@ -379,6 +384,14 @@ export function buildScheduledRefreshPlan(registry) {
     resident_reads_contact_publishers: false,
     scheduled_acquisition_may_contact_publishers: true,
     groups,
+    ...(partition.release_group.length ? {
+      release_group_owned: partition.release_group.map(({ owner, artifacts: members }) => ({
+        owner,
+        artifacts: members.map((artifact) => artifact.public_artifact_path).sort(),
+        scheduled_by: "warehouse-backed refresh rail",
+        hosted_rail_acquisition: false,
+      })),
+    } : {}),
   };
 }
 
@@ -498,6 +511,71 @@ export function railSkippedArtifacts(artifacts, rail) {
   return (artifacts || []).filter((artifact) => artifact?.hosted_refresh_required === false);
 }
 
+export const R2_REGISTRY_PATH = "ops/first-class-refresh/r2-data-plane-datasets.json";
+
+/**
+ * The delivery owner of every artifact an R2 release group publishes.
+ *
+ * A release group's members name the source policies (first-class artifacts)
+ * that bound them. Those artifacts, and any artifact built by the same
+ * acquisition or builder command, are produced by the warehouse publisher and
+ * delivered to readers as a staged, activated group. The hosted Pages rails
+ * (scheduled, push and manual) neither acquire nor commit them; the
+ * warehouse-backed rail still does. Every other artifact keeps the legacy
+ * owner, so a family leaves the hosted list only when its own group is
+ * declared in the registry with its own cutover proof.
+ *
+ * @returns {Map<string, string>} artifact id → `r2-release-group:<name>`
+ */
+export function releaseGroupDeliveryOwners(registry, r2Registry) {
+  const owners = new Map();
+  const artifacts = registry?.first_class_artifacts || [];
+  for (const [groupName, group] of Object.entries(r2Registry?.release_groups || {})) {
+    const policyIds = new Set((group.members || []).map((member) => member.source_policy_id));
+    const keys = new Set(artifacts
+      .filter((artifact) => policyIds.has(artifact.id))
+      .flatMap((artifact) => [commandKey(artifact.acquisition_command), commandKey(artifact.builder_command)]));
+    for (const artifact of artifacts) {
+      if (keys.has(commandKey(artifact.acquisition_command)) || keys.has(commandKey(artifact.builder_command))) {
+        owners.set(artifact.id, `r2-release-group:${groupName}`);
+      }
+    }
+  }
+  return owners;
+}
+
+/** Split the registry into the artifacts the hosted rails own and the ones a release group owns. */
+export function partitionByDeliveryOwner(registry, r2Registry) {
+  const owners = releaseGroupDeliveryOwners(registry, r2Registry);
+  const artifacts = registry?.first_class_artifacts || [];
+  const byOwner = new Map();
+  for (const artifact of artifacts) {
+    if (!owners.has(artifact.id)) continue;
+    const owner = owners.get(artifact.id);
+    if (!byOwner.has(owner)) byOwner.set(owner, []);
+    byOwner.get(owner).push(artifact);
+  }
+  return {
+    legacy: artifacts.filter((artifact) => !owners.has(artifact.id)),
+    release_group: [...byOwner.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([owner, members]) => ({ owner, artifacts: members })),
+  };
+}
+
+/** Command key → delivery owner for every command a release group's artifacts run. The hosted rails run none of them, as an acquisition or as a dependent step. */
+function ownedCommandKeys(registry, owners) {
+  const keys = new Map();
+  for (const artifact of registry?.first_class_artifacts || []) {
+    if (!owners.has(artifact.id)) continue;
+    for (const command of [artifact.acquisition_command, artifact.builder_command]) keys.set(commandKey(command), owners.get(artifact.id));
+  }
+  return keys;
+}
+
+function loadDeliveryOwners(registry, root) {
+  const file = join(root, R2_REGISTRY_PATH);
+  return existsSync(file) ? releaseGroupDeliveryOwners(registry, readJson(file)) : new Map();
+}
+
 export function runRefreshCommands(registry, options = {}) {
   const root = options.root || ROOT;
   const now = validInstant(options.now || new Date().toISOString());
@@ -508,7 +586,12 @@ export function runRefreshCommands(registry, options = {}) {
   const selected = orderFirstClassArtifacts(
     selectedArtifactsForRun(registry, root, now, options.all === true),
   );
-  const skippedForRail = railSkippedArtifacts(selected, rail);
+  const owners = options.deliveryOwners || loadDeliveryOwners(registry, root);
+  // The hosted rails (Pages scheduled, push and manual refresh, and the hosted
+  // refresh workflow) never acquire what a release group delivers.
+  const ownerSkipped = rail === "hosted" ? selected.filter((artifact) => owners.has(artifact.id)) : [];
+  const skippedForRail = [...new Map([...railSkippedArtifacts(selected, rail), ...ownerSkipped]
+    .map((artifact) => [artifact.id, artifact])).values()];
   const skippedIds = new Set(skippedForRail.map((artifact) => artifact.id));
   const runnable = selected.filter((artifact) => !skippedIds.has(artifact.id));
   const commands = [];
@@ -521,6 +604,7 @@ export function runRefreshCommands(registry, options = {}) {
     if (seenRailSkip.has(key)) continue;
     seenRailSkip.add(key);
     const declared = skippedForRail.filter((candidate) => commandKey(candidate.acquisition_command) === key);
+    const deliveryOwner = declared.map((candidate) => owners.get(candidate.id)).find(Boolean) || null;
     commands.push({
       kind: "acquisition",
       command: artifact.acquisition_command,
@@ -528,7 +612,10 @@ export function runRefreshCommands(registry, options = {}) {
       artifact_paths: declared.map((candidate) => candidate.public_artifact_path).sort(),
       status: "skipped",
       exit_code: null,
-      reason: "not hosted-required (hosted_refresh_required: false); the warehouse-backed refresh rail owns this acquisition",
+      ...(deliveryOwner ? { delivery_owner: deliveryOwner } : {}),
+      reason: deliveryOwner
+        ? `delivered by ${deliveryOwner}: the warehouse publisher stages and activates this cohort and builds read it as a pinned group; the hosted rail neither acquires nor commits it`
+        : "not hosted-required (hosted_refresh_required: false); the warehouse-backed refresh rail owns this acquisition",
     });
   }
   const seen = new Set();
@@ -579,8 +666,25 @@ export function runRefreshCommands(registry, options = {}) {
       materializerConsumers.get(materializer).push(artifact);
     }
   }
+  const hostedOwnedKeys = rail === "hosted" ? ownedCommandKeys(registry, owners) : new Map();
   for (const [materializerPath, declaredConsumers] of materializerConsumers) {
     const command = ["node", materializerPath];
+    if (hostedOwnedKeys.has(commandKey(command))) {
+      // A legacy family's dependent step that would rebuild a release group's
+      // cohort from committed inputs is the same acquisition by another name.
+      const deliveryOwner = hostedOwnedKeys.get(commandKey(command));
+      commands.push({
+        kind: "dependent-materializer",
+        command,
+        source_contract_ids: [...new Set(declaredConsumers.map((candidate) => candidate.source_contract_id))].sort(),
+        artifact_paths: declaredConsumers.map((candidate) => candidate.public_artifact_path).sort(),
+        status: "skipped",
+        exit_code: null,
+        delivery_owner: deliveryOwner,
+        reason: `delivered by ${deliveryOwner}: the hosted rail neither acquires nor commits this cohort, and builds derive from the pinned group instead`,
+      });
+      continue;
+    }
     const consumers = declaredConsumers.filter((candidate) => !acquisitionFailed.has(candidate.id));
     if (!consumers.length) {
       commands.push({
@@ -646,7 +750,10 @@ function main(argv = process.argv.slice(2)) {
   if (argv.includes("--check-registry")) console.log(`first-class refresh registry complete: ${registry.first_class_artifacts.length} artifacts`);
   if (argv.includes("--write-plan")) {
     const output = resolve(root, option(argv, "--plan-out", relative(root, PLAN_PATH)));
-    writeJson(output, buildScheduledRefreshPlan(registry));
+    const r2RegistryFile = join(root, R2_REGISTRY_PATH);
+    writeJson(output, buildScheduledRefreshPlan(registry, {
+      r2Registry: existsSync(r2RegistryFile) ? readJson(r2RegistryFile) : null,
+    }));
     console.log(`wrote ${relative(root, output)}`);
   }
   if (argv.includes("--list-due")) {
