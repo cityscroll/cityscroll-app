@@ -261,6 +261,16 @@ export function activeFilterChips(state) {
 // ---------------------------------------------------------------------------
 // Reads
 
+const TITLE_LIMIT = 220;
+
+/** One bounded heading: a long publisher title cuts at a word and ends in an ellipsis. */
+function boundedTitle(value) {
+  const text = clean(value, 1000);
+  if (text.length <= TITLE_LIMIT) return text;
+  const cut = text.slice(0, TITLE_LIMIT - 1);
+  return `${cut.slice(0, Math.max(cut.lastIndexOf(" "), TITLE_LIMIT / 2))}…`;
+}
+
 function agencyLink(name) {
   const label = clean(name, 200);
   const ref = label ? entityRouteRef("agency", label) : "";
@@ -276,7 +286,7 @@ function openRow(notice) {
     contract_id: identifiers.contract_id,
     request_id: requestId,
   });
-  const displayTitle = clean(notice.display_title, 400) || normalized.display_title || clean(notice.short_title, 400) || "Untitled solicitation";
+  const displayTitle = boundedTitle(notice.display_title || normalized.display_title || notice.short_title) || "Untitled solicitation";
   const agency = agencyLink(notice.agency_name);
   return {
     id: requestId,
@@ -362,7 +372,7 @@ function awardRow(entry) {
   const href = clean(entry.href, 600).replace(/^https:\/\/cityscroll\.org/, "");
   return {
     id,
-    display_title: normalized.display_title || clean(summary.title, 400) || "Untitled contract",
+    display_title: boundedTitle(normalized.display_title || summary.title) || "Untitled contract",
     pin: clean(summary.pin, 60) || null,
     vendor: clean(summary.vendor, 200) || null,
     agency: agency.label || null,
@@ -716,7 +726,7 @@ export function renderContractsCapabilityPage(browseResult, opts = {}) {
   const deck = state.mode === "award"
     ? "Registered contracts, including small purchases and PASSPort-only registrations."
     : "Solicitations still accepting responses. Registered contracts are in Recent awards.";
-  const body = `<link rel="stylesheet" href="${esc(`${opts.assetPrefix || "/"}contracts-capability.css`)}"><header class="cap-header"><div><h1>Contracts</h1><p class="cap-subtitle">${esc(deck)}</p></div></header>${renderModeBar(state)}<div data-contracts-region>${renderFilterForm(state, options)}${renderChips(state, chips)}${renderStaleNote(browseResult)}${resultCount(state, browseResult)}${list}${rows.length ? renderMarketContext(state, browseResult) : ""}${renderPagination(state, browseResult)}${renderProvenance(state, browseResult)}</div>`;
+  const body = `<link rel="stylesheet" href="${esc(`${opts.assetPrefix || "/"}contracts-capability.css`)}"><header class="cap-header"><div><h1>Contracts</h1><p class="cap-subtitle">${esc(deck)}</p></div></header>${renderModeBar(state)}<div data-contracts-region data-browse-facet="contracts">${renderFilterForm(state, options)}${renderChips(state, chips)}${renderStaleNote(browseResult)}${resultCount(state, browseResult)}${list}${rows.length ? renderMarketContext(state, browseResult) : ""}${renderPagination(state, browseResult)}${renderProvenance(state, browseResult)}</div>`;
   return renderCapabilityPageShell({
     route: CONTRACTS_PAGE_ROUTE,
     title: state.mode === "award" ? "Recent awards · Contracts" : "Open RFPs · Contracts",

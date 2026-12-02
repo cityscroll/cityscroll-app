@@ -123,6 +123,7 @@ capabilities/registry.mjs
 capabilities/research_response_limits.mjs
 capabilities/search_activity.mjs
 capabilities/search_history.mjs
+capabilities/semantic_view_projection.mjs
 data/desk-contract-fixtures/desk-consumer-contract.v1.json
 docs/adr/attachment-tables-storage.md
 docs/adr/attachment-text-embeddings.md

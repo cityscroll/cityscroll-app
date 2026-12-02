@@ -311,3 +311,34 @@ test("when the registered read cannot answer, recent awards say so with a 503 th
     globalThis.fetch = realFetch;
   }
 });
+
+test("a very long publisher title is cut at a word so the document keeps its byte budget", () => {
+  const long = `${"Citywide emergency generator maintenance and repair services ".repeat(30)}end`;
+  const snapshot = { ...SNAPSHOT, notices: [{ ...SNAPSHOT.notices[0], display_title: long, short_title: long }] };
+  const state = parseContractsQuery("");
+  const { result } = buildOpenContractsResult(snapshot, state, { clock: CLOCK, agencies: AGENCIES });
+  const title = result.results[0].display_title;
+  assert.ok(title.length <= 220 && title.endsWith("…"));
+  assert.ok(!/\s…$/.test(title));
+});
+
+test("a WinCityWork arrival keeps its return link and the document stays a capability view", () => {
+  const state = parseContractsQuery("");
+  const { result, options } = buildOpenContractsResult(SNAPSHOT, state, { clock: CLOCK, agencies: AGENCIES });
+  const html = renderContractsCapabilityPage(result, { state, options, returnToWincitywork: true });
+  assert.match(html, /← Return to WinCityWork/);
+  assert.match(html, /<link rel="alternate" type="application\/xml"[^>]*href="\/browse\/contracts\/\?format=xml"/);
+});
+
+test("a stale open-solicitation snapshot is named and never reported as an empty list", () => {
+  const stale = { ...SNAPSHOT, generated_at: "2026-11-01T00:00:00.000Z", open_as_of: "2026-11-01" };
+  const state = parseContractsQuery("");
+  const { result, options } = buildOpenContractsResult(stale, state, { clock: CLOCK, agencies: AGENCIES });
+  const html = renderContractsCapabilityPage(result, { state, options });
+  if (result.results.length) {
+    assert.match(visible(html), /Open-RFP data is out of date/);
+  } else {
+    assert.match(visible(html), /cannot be confirmed|out of date/);
+    assert.doesNotMatch(visible(html), /No open RFPs match/);
+  }
+});
