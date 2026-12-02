@@ -141,6 +141,37 @@ export function retiredDatasetReaders(r2Registry, { root = ROOT, files = null } 
   return violations;
 }
 
+// The production freshness gate reads each first-class artifact's tracked copy,
+// not the release the Worker serves. A dataset the gate blocks on therefore must
+// keep its Git commits: once the tracked copy stops advancing, the next Pages
+// deploy fails as soon as the copy passes its hard maximum age, whatever the
+// served release says. A gate set to `report_only` records the surface without
+// failing the build, so it does not need the tracked copy to advance. Lift this
+// rule only together with a gate that reads the served release's vintage.
+export function retiredDatasetsGatedOnTrackedCopy(r2Registry, sourceContracts) {
+  const gated = new Map();
+  for (const artifact of sourceContracts?.first_class_artifacts || []) {
+    if (artifact?.production_freshness_gate === "report_only" || !artifact?.public_artifact_path) continue;
+    gated.set(String(artifact.public_artifact_path).replace(/^\/+/, ""), artifact.id);
+  }
+  const violations = [];
+  for (const entry of r2Registry?.datasets || []) {
+    if (entry?.git_commit !== false) continue;
+    for (const rel of entry.paths || []) {
+      const clean = String(rel || "").replace(/^\/+/, "").replace(/\/+$/, "");
+      const gateId = gated.get(clean);
+      if (gateId) violations.push({ dataset_id: entry.dataset_id, artifact_id: gateId, path: clean });
+    }
+  }
+  return violations;
+}
+
+export function describeGatedRetirementViolations(violations) {
+  return violations.map(
+    (v) => `${v.dataset_id} is marked git_commit=false but the production freshness gate blocks on the tracked copy of ${v.path} (${v.artifact_id}); keep committing it to Git until the gate reads the served release`,
+  );
+}
+
 export function describeRetirementViolations(violations) {
   return violations.map(
     (v) => `${v.dataset_id} is marked git_commit=false but ${v.reader} reads ${v.name}; a committed artifact may derive from it, so keep committing it to Git`,
@@ -569,7 +600,11 @@ async function main(argv) {
     for (const entry of registry.not_rebuilt) console.log(`skip     ${entry.builder} (${entry.disposition})`);
     return;
   }
-  const retirement = describeRetirementViolations(retiredDatasetReaders(readR2DatasetRegistry(ROOT), { root: ROOT }));
+  const sourceContracts = JSON.parse(readFileSync(join(ROOT, "site/data/source_contracts.json"), "utf8"));
+  const retirement = [
+    ...describeRetirementViolations(retiredDatasetReaders(readR2DatasetRegistry(ROOT), { root: ROOT })),
+    ...describeGatedRetirementViolations(retiredDatasetsGatedOnTrackedCopy(readR2DatasetRegistry(ROOT), sourceContracts)),
+  ];
   if (retirement.length) {
     for (const line of retirement) console.error(line);
     console.error("Set git_commit=true in ops/first-class-refresh/r2-data-plane-datasets.json until the dataset has no committed dependents.");
