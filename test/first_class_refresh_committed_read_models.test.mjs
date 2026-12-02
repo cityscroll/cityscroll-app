@@ -27,6 +27,8 @@ import {
   verificationSpawnArgs,
   describeRetirementViolations,
   retiredDatasetReaders,
+  retiredDatasetsGatedOnTrackedCopy,
+  describeGatedRetirementViolations,
 } from "../ops/first-class-refresh/rebuild-committed-read-models.mjs";
 import { meetingPublicationFindings, missingAttachmentProof, unboundRollCalls } from "../ops/first-class-refresh/guard-publication.mjs";
 
@@ -693,6 +695,35 @@ test("flipping any dataset that committed read models derive from to git_commit=
     assert.ok(violations.length > 0, `retiring ${id} must be refused: tracked files still read it`);
     assert.ok(violations.every((violation) => violation.dataset_id === id));
   }
+});
+
+test("no dataset is retired from Git while the production freshness gate reads its tracked copy", () => {
+  const live = readR2DatasetRegistry(REPO_ROOT);
+  const contracts = JSON.parse(readFileSync(path.join(REPO_ROOT, "site/data/source_contracts.json"), "utf8"));
+  assert.deepEqual(describeGatedRetirementViolations(retiredDatasetsGatedOnTrackedCopy(live, contracts)), []);
+
+  // The dataset whose tracked copy went stale after retirement: flipping it is refused.
+  const entry = live.datasets.find((dataset) => dataset.dataset_id === "open-notice-document-listings");
+  assert.ok(entry, "open-notice-document-listings is registered");
+  assert.equal(entry.git_commit, true, "the gate blocks on its tracked copy, so it keeps its Git commits");
+  const flipped = retiredDatasetsGatedOnTrackedCopy({ datasets: [{ ...entry, git_commit: false }] }, contracts);
+  assert.deepEqual(flipped.map((v) => [v.dataset_id, v.path]), [["open-notice-document-listings", "site/data/open_notice_document_listings.json"]]);
+  assert.match(describeGatedRetirementViolations(flipped)[0], /production freshness gate blocks on the tracked copy/);
+});
+
+test("a report-only gate or an ungated path may be retired from Git; a blocking gate may not", () => {
+  const registry = { datasets: [
+    { dataset_id: "blocked", git_commit: false, paths: ["site/data/blocked.json"] },
+    { dataset_id: "reported", git_commit: false, paths: ["site/data/reported.json"] },
+    { dataset_id: "ungated", git_commit: false, paths: ["site/data/ungated.json"] },
+    { dataset_id: "committed", git_commit: true, paths: ["site/data/committed.json"] },
+  ] };
+  const contracts = { first_class_artifacts: [
+    { id: "a-blocked", public_artifact_path: "site/data/blocked.json" },
+    { id: "a-block-explicit", public_artifact_path: "site/data/committed.json", production_freshness_gate: "block" },
+    { id: "a-reported", public_artifact_path: "site/data/reported.json", production_freshness_gate: "report_only" },
+  ] };
+  assert.deepEqual(retiredDatasetsGatedOnTrackedCopy(registry, contracts).map((v) => v.dataset_id), ["blocked"]);
 });
 
 test("the retirement guard names a reader, exempts only listed owner files, and ignores tests and data", () => {

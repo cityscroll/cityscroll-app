@@ -30,7 +30,7 @@
     {
       "dataset_id": "open-notice-document-listings",
       "tier": "pilot",
-      "git_commit": false,
+      "git_commit": true,
       "paths": [
         "site/data/open_notice_document_listings.json"
       ],
