@@ -53,7 +53,7 @@
         </nav>
         <p class="near-home-email-entry" data-home-email-entry>
     <a class="near-home-email-entry-link" href="/following/?onboarding=1" data-home-email-entry-link>Get email updates</a>
-    <span class="near-home-email-entry-explain">Choose a topic and place, preview matches, then enter your email. Opening this link does not enroll you.</span>
+
   </p>
         <div class="near-place-actions near-geo-actions">
           <button type="button" class="js-only near-location-action" data-use-location hidden>Use my location</button>
@@ -92,10 +92,10 @@
     <div class="near-geo-workspace" data-geography-workspace data-geography-drawer-state="open">
       <aside class="near-geo-rail near-geo-drawer" data-geography-drawer data-geography-record-lenses="{}">
         <button type="button" class="near-geo-drawer-toggle js-only" data-geography-drawer-toggle hidden aria-expanded="true">Map details</button>
-        <div class="near-geo-rail-body" data-geography-overlap-empty="true">
-          <p class="near-kicker">Choose a place</p>
-          <p>The list shows the same places as the map.</p>
-        </div>
+        <div class="near-geo-rail-body" data-geography-overlap-empty="true"><nav class="near-place-suggestions" aria-labelledby="near-place-suggestions-heading" data-near-place-suggestions>
+      <h2 id="near-place-suggestions-heading">Neighborhoods with mapped meetings</h2>
+      <ul class="near-place-suggestion-links"><li><a href="https://cityscroll.org/near-you?geo=nta2020%3AMN1001&amp;surface=records&amp;lens=meetings&amp;v=0" data-near-place-suggestion="MN1001" data-geography-key="geography:nta2020:MN1001" data-count="54"><span>Harlem (South)</span> <span>(54 meetings)</span></a></li><li><a href="https://cityscroll.org/near-you?geo=nta2020%3ABK1503&amp;surface=records&amp;lens=meetings&amp;v=0" data-near-place-suggestion="BK1503" data-geography-key="geography:nta2020:BK1503" data-count="32"><span>Sheepshead Bay-Manhattan Beach-Gerritsen Beach</span> <span>(32 meetings)</span></a></li><li><a href="https://cityscroll.org/near-you?geo=nta2020%3AMN0402&amp;surface=records&amp;lens=meetings&amp;v=0" data-near-place-suggestion="MN0402" data-geography-key="geography:nta2020:MN0402" data-count="29"><span>Hell&#39;s Kitchen</span> <span>(29 meetings)</span></a></li></ul>
+    </nav></div>
       </aside>
       <section class="near-map-section" aria-labelledby="near-map-heading" data-near-surface-panel="map">
       <div class="near-section-heading"><div><p class="near-kicker">Map view</p><h2 id="near-map-heading">Neighborhoods on the map</h2></div>
@@ -280,10 +280,6 @@
       <p class="near-citywide-all"><a href="https://cityscroll.org/near-you?v=0&amp;scope=citywide&amp;surface=records" data-near-special-link="citywide">View all 11 citywide meetings</a></p>
     </div><ul class="near-special-links" aria-label="Other collections"><li data-bag="virtual"><a href="https://cityscroll.org/near-you?v=0&amp;scope=virtual&amp;surface=records" data-near-special-link="virtual">Online-only meetings</a> <strong>1</strong></li><li data-bag="unlocated"><a href="https://cityscroll.org/near-you?v=0&amp;scope=unlocated&amp;surface=records" data-near-special-link="unlocated">Meetings without a mapped place</a> <strong>77</strong></li></ul>
     </section>
-    <nav class="near-place-suggestions" aria-labelledby="near-place-suggestions-heading" data-near-place-suggestions>
-      <h2 id="near-place-suggestions-heading">Neighborhoods with mapped meetings</h2>
-      <ul class="near-place-suggestion-links"><li><a href="https://cityscroll.org/near-you?geo=nta2020%3AMN1001&amp;surface=records&amp;lens=meetings&amp;v=0" data-near-place-suggestion="MN1001" data-geography-key="geography:nta2020:MN1001" data-count="54"><span>Harlem (South)</span> <span>(54 meetings)</span></a></li><li><a href="https://cityscroll.org/near-you?geo=nta2020%3ABK1503&amp;surface=records&amp;lens=meetings&amp;v=0" data-near-place-suggestion="BK1503" data-geography-key="geography:nta2020:BK1503" data-count="32"><span>Sheepshead Bay-Manhattan Beach-Gerritsen Beach</span> <span>(32 meetings)</span></a></li><li><a href="https://cityscroll.org/near-you?geo=nta2020%3AMN0402&amp;surface=records&amp;lens=meetings&amp;v=0" data-near-place-suggestion="MN0402" data-geography-key="geography:nta2020:MN0402" data-count="29"><span>Hell&#39;s Kitchen</span> <span>(29 meetings)</span></a></li></ul>
-    </nav>
 
   </main>
 <footer class="near-footer">Counts and place labels reflect the listed public records. Check each record with the linked official source. · <a href="/privacy">Privacy policy</a></footer>

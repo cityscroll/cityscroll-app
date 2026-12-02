@@ -61,7 +61,6 @@ import {
   GEOGRAPHY_ENTRY_RECOVERY,
   GEOGRAPHY_ENTRY_RECOVERY_ACTIONS,
   GEOGRAPHY_ENTRY_SOURCES,
-  geographyEntryBlockedLocationResult,
   geographyEntryRecoveryActions,
   geographyEntryRecoveryResult,
   geographyEntrySelectionState,
@@ -550,8 +549,6 @@ function showGeographyEntryFailure(entry, { reason = entry?.recovery?.reason, me
   const statusNode = root?.querySelector("[data-map-status]");
   if (!statusNode) return;
   const actions = geographyEntryRecoveryActions(reason, {
-    source: entry?.source || null,
-    hasAddressInput: Boolean(root.querySelector("#near-geo-search-input")),
     canRetry: typeof retry === "function",
   });
   statusNode.insertAdjacentHTML("afterend", geographyShellEntryRecoveryHtml(actions));
@@ -706,15 +703,14 @@ async function requestGeographyEntryLocation(button, { automatic = false } = {})
   // Retry repeats this explicit request through the same button.
   const retry = () => button.click();
   rememberLocationAsked();
+  // The load-time ask is a courtesy, not a request from the resident: when it
+  // goes unanswered (no API, blocked, refused, timed out) the page stays as it
+  // was. A message appears only for a press of the button.
   if (!navigator.geolocation) {
-    showGeographyEntryFailure(geographyEntryUnavailableApiResult());
+    if (!automatic) showGeographyEntryFailure(geographyEntryUnavailableApiResult());
     return;
   }
-  if (automatic && await geolocationPermissionState() === "denied") {
-    if (!isGeographyEntryCurrent(generation)) return;
-    showGeographyEntryFailure(geographyEntryBlockedLocationResult(), { retry });
-    return;
-  }
+  if (automatic && await geolocationPermissionState() === "denied") return;
   if (!automatic) {
     button.disabled = true;
     status(copy("messageLocationFinding"));
@@ -754,6 +750,7 @@ async function requestGeographyEntryLocation(button, { automatic = false } = {})
     button.disabled = false;
     if (!isGeographyEntryCurrent(generation)) return;
     // A refusal with no prompt is a remembered block; say so and where to lift it.
+    if (automatic) return;
     const permission = Number(error?.code) === 1 ? await geolocationPermissionState() : null;
     if (!isGeographyEntryCurrent(generation)) return;
     showGeographyEntryFailure(resolveGeographyEntryFromGeolocationError(error, { permission }), { retry });
@@ -926,6 +923,8 @@ function wireGeographyDrawer() {
   });
 }
 
+let unselectedRailHtml = "";
+
 function replaceOverlapRailBody(html) {
   const aside = root.querySelector("[data-geography-drawer]");
   if (!aside) return;
@@ -945,8 +944,12 @@ async function refreshOverlapDrawer({
   const generation = documentAdoptionGeneration;
   const state = parseGeographyNavigationState(location.search);
   if (!state?.key) {
-    // Empty-rail copy lives in the shared overlap module (outside site/app scan).
-    replaceOverlapRailBody(renderSelectedGeographyOverlapDrawerHtml(null));
+    // Nothing selected: the rail keeps the page's own place list. A selection
+    // being cleared restores the list the document first carried.
+    const rail = root.querySelector("[data-geography-drawer]");
+    const empty = rail?.querySelector("[data-geography-overlap-empty]");
+    if (empty) unselectedRailHtml = empty.outerHTML;
+    else replaceOverlapRailBody(unselectedRailHtml || renderSelectedGeographyOverlapDrawerHtml(null));
     return null;
   }
   overlapPointBundle = pointBundle || overlapPointBundle;

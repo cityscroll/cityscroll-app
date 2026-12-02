@@ -405,6 +405,26 @@ test("the shared renderer emits exact server-owned records, counts, map paths, a
   assert.match(html, /id="near-area-list"/);
 });
 
+test("a fresh Near You page lists its places in the rail and carries no placeholder or enrollment lecture", () => {
+  const scope = scopeFromLensState("meetings", {});
+  const view = buildNearYouViewModel(scope, fixtureActivity(), fixtureBoundaries);
+  assert.equal(view.hasPlace, false);
+  const html = renderNearYouDocument(view, { canonicalBase: "https://cityscroll.org/near-you" });
+  const text = html.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  assert.doesNotMatch(text, /The list shows the same places as the map/);
+  assert.doesNotMatch(text, /does not enroll you/);
+  assert.doesNotMatch(html, /<p[^>]*data-map-status[^>]*>[^<]*Location permission/);
+  const rail = html.match(/<div class="near-geo-rail-body" data-geography-overlap-empty="true">([\s\S]*?)<\/nav>\s*<\/div>/);
+  assert.ok(rail, "the rail holds a place list");
+  assert.match(rail[1], /<a href="[^"]+"/);
+  // One list: with no counted neighborhoods the rail offers the boroughs, and
+  // the places are never repeated in a second block below the map.
+  assert.equal((html.match(/data-near-borough-choices/g) || []).length, 1);
+  assert.equal((rail[1].match(/data-near-borough-choice="/g) || []).length, 5);
+  assert.equal((html.match(/data-near-place-suggestions/g) || []).length, 0);
+  assert.equal((html.match(/data-near-entry-recovery-action="enter_address"/g) || []).length, 0);
+});
+
 test("deferred Near-you parts preserve records, empty copy, and error-state hooks", () => {
   const scope = scopeWithPlace(scopeFromLensState("meetings"), { borough: "Queens" });
   const view = buildNearYouViewModel(scope, fixtureActivity(), fixtureBoundaries);
@@ -1342,7 +1362,7 @@ test("A4: a failed or partial records read offers no ranked suggestions while se
   assert.equal(suggestionView(`${SUGGESTION_BASE}/`, rows).placeSuggestions.length, 3);
 });
 
-test("A6: suggestions are at most three plain document links after the map and citywide preview", () => {
+test("A6: suggestions are at most three plain document links in the Choose a place rail", () => {
   // Add the frozen citywide bucket so the entry shows both sections.
   const rows = suggestionRows();
   const citywide = readSectionIsolationFixture();
@@ -1354,9 +1374,11 @@ test("A6: suggestions are at most three plain document links after the map and c
   assert.ok(html.indexOf('data-near-special-records="entry"') >= 0, "the citywide preview is rendered");
   assert.doesNotMatch(nav, /<(?:script|button|form|input|img)\b|\bhidden\b|js-only|data-near-deferred|\.json/);
   const at = html.indexOf(nav);
-  assert.ok(html.indexOf('data-near-special-records="entry"') < at, "after the citywide preview");
-  assert.ok(at > html.indexOf('class="near-geo-workspace"'), "after the map and area directory");
+  // The links are the Choose a place rail's body, inside the workspace beside the map.
+  assert.ok(at > html.indexOf('class="near-geo-workspace"'), "inside the map workspace");
+  assert.ok(at > html.indexOf('data-geography-overlap-empty="true"'), "in the Choose a place rail");
   assert.ok(at < html.indexOf("<script"), "in the document before any script");
+  assert.equal((html.match(/data-near-place-suggestions/g) || []).length, 1, "listed once");
   // The committed root document carries the same bounded, count-labeled row.
   const committed = renderedSuggestions(readFileSync(new URL("../site/near-you/index.html", import.meta.url), "utf8"));
   assert.ok(committed.links.length > 0 && committed.links.length <= 3);

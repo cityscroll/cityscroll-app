@@ -153,7 +153,8 @@ function latestRegisteredYear(fiscal) {
   const years = Array.isArray(fiscal?.years) ? fiscal.years : [];
   let best = null;
   for (const row of years) {
-    const value = Number.isFinite(Number(row?.current_registered_value)) ? Number(row.current_registered_value) : null;
+    const value = row?.current_registered_value != null && Number.isFinite(Number(row.current_registered_value))
+      ? Number(row.current_registered_value) : null;
     const count = integerOrNull(row?.registered_contract_count);
     if (value === null && count === null) continue;
     if (!best || Number(row.fiscal_year) > Number(best.fiscal_year)) {
@@ -426,7 +427,9 @@ function budgetRequestsTile(budget) {
 function latestFiscalRow(years, key) {
   let best = null;
   for (const row of years) {
-    if (!Number.isFinite(Number(row?.[key]))) continue;
+    // A missing figure is null, and Number(null) is 0: test the raw value so a
+    // year the publisher did not report never reads as a measured zero.
+    if (row?.[key] == null || !Number.isFinite(Number(row[key]))) continue;
     if (!best || Number(row.fiscal_year) > Number(best.fiscal_year)) best = row;
   }
   return best;

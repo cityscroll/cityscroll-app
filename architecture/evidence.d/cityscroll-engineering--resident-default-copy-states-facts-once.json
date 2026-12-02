@@ -1,0 +1,33 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/resident-default-copy-states-facts-once",
+  "status": "implemented",
+  "fingerprint": "resident-default-copy-states-facts-once.v1",
+  "updated_at": "2026-12-02T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "coverage-ledger-record-scoped-sources",
+      "path": "site/cross_source_coverage_ledger.mjs"
+    },
+    {
+      "id": "coverage-ledger-scope-regressions",
+      "path": "test/cross_source_coverage_ledger.test.mjs"
+    },
+    {
+      "id": "agency-fiscal-strip-latest-reported-year",
+      "path": "site/agency_dossier_map.mjs"
+    },
+    {
+      "id": "agency-fiscal-strip-regressions",
+      "path": "test/agency_dossier_map.test.mjs"
+    },
+    {
+      "id": "agency-budget-requests-compact-rows",
+      "path": "site/community_board_budget_requests.mjs"
+    },
+    {
+      "id": "agency-budget-requests-regressions",
+      "path": "test/community_board_request_responses.test.mjs"
+    }
+  ]
+}

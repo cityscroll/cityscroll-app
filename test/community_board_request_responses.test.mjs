@@ -596,6 +596,41 @@ test("the agency page states the whole population and hands off for the rest", (
   assert.ok(textOf(rendered).includes("are listed on the board's own page"));
 });
 
+test("the agency page states unchanged answers once and keeps its rows free of repeated boilerplate", () => {
+  const view = agencyView("parks-and-recreation");
+  const rendered = agencySection("parks-and-recreation");
+  const text = textOf(rendered);
+  const rows = (rendered.match(/class="node-record board-budget-request"/g) || []).length;
+  assert.ok(rows > 1, "the fixture agency lists several rows");
+  // A reading that holds for the whole register is said once, in the header.
+  if (view.changed_answer_count === 0) {
+    assert.equal(
+      (text.match(/No request here carries an answer that reads differently/g) || []).length,
+      1,
+    );
+  }
+  assert.equal(/This answer reads the same/.exec(text), null);
+  assert.equal(/gave no location/.exec(text), null);
+  assert.equal(/Answers published for this request/.exec(text), null);
+  // The agency's own page does not echo its own name on every row.
+  assert.equal(rendered.includes("board-budget-request-answered-by"), false);
+  // The long boundary sentences sit behind one disclosure, not in the page flow.
+  const about = rendered.match(/<details class="agency-budget-requests-about"[^>]*>([\s\S]*?)<\/details>/);
+  assert.ok(about, "the register notes sit inside one disclosure");
+  assert.match(about[1], /<summary>About this register<\/summary>/);
+  assert.ok(textOf(about[1]).includes("A request is what the board asked for."));
+  assert.doesNotMatch(textOf(rendered.replace(about[0], "")), /A request is what the board asked for\./);
+});
+
+test("a request row separates its tracking code from the inspect control", () => {
+  for (const rendered of [boardSection(BROOKLYN_CB14), agencySection("transportation")]) {
+    const codes = rendered.match(/board-budget-request-code"[^>]*>[^<]*<\/span>\s*<button/g) || [];
+    assert.ok(codes.length > 0);
+    // Whitespace, not margin alone: the rendered text reads "code Inspect".
+    assert.equal(codes.filter((match) => !/<\/span>\s+<button/.test(match)).length, 0);
+  }
+});
+
 /* ---------- states ---------- */
 
 test("a board the register holds nothing for says that about the register", () => {

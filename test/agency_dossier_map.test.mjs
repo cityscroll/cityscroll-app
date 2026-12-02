@@ -285,6 +285,25 @@ test("fiscal strip cites IBO measures and does not label them as an expense budg
   assert.doesNotMatch(strip, /OMB/);
 });
 
+test("fiscal strip reads the latest year the publisher reported, never a later year with no figure", () => {
+  const strip = renderAgencyDossier(projectAgencyDossierMap(view({
+    fiscal_context: {
+      status: "matched",
+      fiscal_history: { years: [2021, 2022] },
+      years: [
+        { fiscal_year: 2021, ibo_actual_expenditures: 10, ibo_staffing: 3 },
+        { fiscal_year: 2022, ibo_actual_expenditures: 2500, ibo_staffing: 40 },
+        // Procurement-only years carry no IBO figure; they are null, not zero.
+        { fiscal_year: 2026, ibo_actual_expenditures: null, ibo_staffing: null, current_registered_value: 99 },
+        { fiscal_year: 2027, ibo_actual_expenditures: null, ibo_staffing: null, registered_contract_count: 4 },
+      ],
+    },
+  })));
+  assert.match(strip, /IBO actual expenditures, FY2022: \$2,500\./);
+  assert.match(strip, /IBO staffing, FY2022: 40 positions\./);
+  assert.doesNotMatch(strip, /FY202[67]: \$0|FY202[67]: 0 positions/);
+});
+
 test("petition guidance stays intact inside a closed drawer", () => {
   const petition = '<section id="agency-petition"><h2>How to petition a city agency</h2><a href="https://rules.cityofnewyork.us/">official petition form</a><p>CityScroll does not save, submit, or track a petition draft.</p></section>';
   const drawer = renderAgencyPetitionDrawer(petition);

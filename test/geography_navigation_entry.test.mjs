@@ -361,40 +361,34 @@ test("entry action: search and location preserve the chosen surface; a map click
   assert.equal(geographyEntrySelectionState(current, resolveGeographyEntryFromGeolocationError({ code: 1 })), null);
 });
 
-test("entry recovery: at most two working next steps, Retry only when trying again can help", () => {
+test("entry recovery: Retry only when trying again can help, then every NYC record", () => {
   const { RETRY, ENTER_ADDRESS, BROWSE_ALL } = GEOGRAPHY_ENTRY_RECOVERY_ACTIONS;
   const plan = (reason, options) => [...geographyEntryRecoveryActions(reason, options)];
-  const location = { source: GEOGRAPHY_ENTRY_SOURCES.GEOLOCATION };
-  const typed = { source: GEOGRAPHY_ENTRY_SOURCES.ADDRESS };
   for (const reason of [
     GEOGRAPHY_ENTRY_RECOVERY.GEOLOCATION_DENIED,
     GEOGRAPHY_ENTRY_RECOVERY.GEOLOCATION_UNAVAILABLE,
     GEOGRAPHY_ENTRY_RECOVERY.OUTSIDE_COVERED_LAND,
-  ]) {
-    assert.deepEqual(plan(reason, location), [ENTER_ADDRESS, BROWSE_ALL], reason);
-  }
-  assert.deepEqual(plan(GEOGRAPHY_ENTRY_RECOVERY.GEOLOCATION_TIMEOUT, location), [RETRY, ENTER_ADDRESS]);
-  assert.deepEqual(plan(GEOGRAPHY_ENTRY_RECOVERY.LOOKUP_FAILURE, location), [RETRY, ENTER_ADDRESS]);
-  assert.deepEqual(plan(GEOGRAPHY_ENTRY_ADOPTION_FAILURE, location), [RETRY, ENTER_ADDRESS]);
-  // A typed search keeps its text in the input, so its second step is every NYC record.
-  assert.deepEqual(plan(GEOGRAPHY_ENTRY_RECOVERY.LOOKUP_FAILURE, typed), [RETRY, BROWSE_ALL]);
-  assert.deepEqual(plan(GEOGRAPHY_ENTRY_ADOPTION_FAILURE, typed), [RETRY, BROWSE_ALL]);
-  for (const reason of [
     GEOGRAPHY_ENTRY_RECOVERY.NO_RESULT,
     GEOGRAPHY_ENTRY_RECOVERY.AMBIGUOUS_ADDRESS,
     GEOGRAPHY_ENTRY_RECOVERY.PARCEL_GEOGRAPHY_UNAVAILABLE,
   ]) {
-    assert.deepEqual(plan(reason, typed), [ENTER_ADDRESS, BROWSE_ALL], reason);
+    assert.deepEqual(plan(reason), [BROWSE_ALL], reason);
   }
-  // Without a retry path or an address field the plan never offers a dead control.
-  assert.deepEqual(plan(GEOGRAPHY_ENTRY_RECOVERY.GEOLOCATION_TIMEOUT, { ...location, canRetry: false }), [ENTER_ADDRESS, BROWSE_ALL]);
-  assert.deepEqual(plan(GEOGRAPHY_ENTRY_RECOVERY.GEOLOCATION_DENIED, { ...location, hasAddressInput: false }), [BROWSE_ALL]);
-  assert.deepEqual(plan(GEOGRAPHY_ENTRY_RECOVERY.GEOLOCATION_TIMEOUT, { ...location, hasAddressInput: false }), [RETRY, BROWSE_ALL]);
+  for (const reason of [
+    GEOGRAPHY_ENTRY_RECOVERY.GEOLOCATION_TIMEOUT,
+    GEOGRAPHY_ENTRY_RECOVERY.LOOKUP_FAILURE,
+    GEOGRAPHY_ENTRY_ADOPTION_FAILURE,
+  ]) {
+    assert.deepEqual(plan(reason), [RETRY, BROWSE_ALL], reason);
+    assert.deepEqual(plan(reason, { canRetry: false }), [BROWSE_ALL], reason);
+  }
+  // The address field sits beside the status, so no step restates it as a button.
   for (const reason of [...Object.values(GEOGRAPHY_ENTRY_RECOVERY), GEOGRAPHY_ENTRY_ADOPTION_FAILURE]) {
-    for (const options of [location, typed, { hasAddressInput: false }, { canRetry: false }]) {
+    for (const options of [undefined, { canRetry: false }]) {
       const actions = plan(reason, options);
       assert.ok(actions.length >= 1 && actions.length <= 2, `${reason} ${JSON.stringify(options)}`);
       assert.equal(new Set(actions).size, actions.length);
+      assert.ok(!actions.includes(ENTER_ADDRESS), reason);
     }
   }
 
@@ -641,8 +635,8 @@ test("a refusal while the browser reports a block is its own recovery, naming ho
   assert.match(copy, /choose an area from the list/i);
   // Only the button retries a block, once the resident has lifted it.
   assert.deepEqual(
-    geographyEntryRecoveryActions(GEOGRAPHY_ENTRY_RECOVERY.GEOLOCATION_BLOCKED, { source: "geolocation" }),
-    [GEOGRAPHY_ENTRY_RECOVERY_ACTIONS.ENTER_ADDRESS, GEOGRAPHY_ENTRY_RECOVERY_ACTIONS.BROWSE_ALL],
+    geographyEntryRecoveryActions(GEOGRAPHY_ENTRY_RECOVERY.GEOLOCATION_BLOCKED),
+    [GEOGRAPHY_ENTRY_RECOVERY_ACTIONS.BROWSE_ALL],
   );
 });
 

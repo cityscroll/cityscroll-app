@@ -4426,6 +4426,22 @@ select {
   font: inherit;
   font-weight: 700;
 }
+/* Inside the Choose a place rail the list is the card's own body, so it drops
+   the standalone block's rule and measure. */
+.near-geo-rail-body .near-place-suggestions,
+.near-borough-choices {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  padding-block: 0;
+  border-block-start: 0;
+  font: 500 .875rem/1.4 var(--font-interface);
+}
+.near-borough-choices h2 {
+  margin: 0 0 var(--space-1);
+  font: inherit;
+  font-weight: 700;
+}
 .near-place-suggestion-links {
   display: flex;
   flex-direction: column;

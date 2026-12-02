@@ -540,6 +540,7 @@ const BUDGET_REQUEST_STRINGS = {
     abr_heading: "Community board budget requests this agency answers",
     abr_lede_one: "One community board budget request for fiscal year {fy} names this agency as the one responsible for answering it.",
     abr_lede: "{count} community board budget requests for fiscal year {fy} name this agency as the one responsible for answering them. They come from {boards} community boards.",
+    abr_about: "About this register",
     abr_scope: "Each request keeps the district that made it and that board's own priority order. Nothing here is a citywide ranking, and none of it scores how the agency answered.",
     abr_board_open: "Open this board's requests to this agency",
     abr_overflow_one: "Show the other board",
@@ -596,6 +597,7 @@ const BUDGET_REQUEST_STRINGS = {
     abr_heading: "Solicitudes presupuestarias de juntas comunitarias que responde esta agencia",
     abr_lede_one: "Una solicitud presupuestaria de junta comunitaria para el año fiscal {fy} señala a esta agencia como la responsable de contestarla.",
     abr_lede: "{count} solicitudes presupuestarias de juntas comunitarias para el año fiscal {fy} señalan a esta agencia como la responsable de contestarlas. Provienen de {boards} juntas comunitarias.",
+    abr_about: "Acerca de este registro",
     abr_scope: "Cada solicitud conserva el distrito que la hizo y el orden de prioridad propio de esa junta. Aquí no hay ninguna clasificación de toda la ciudad, y nada de esto puntúa cómo respondió la agencia.",
     abr_board_open: "Abrir las solicitudes de esta junta a esta agencia",
     abr_overflow_one: "Mostrar la otra junta",
@@ -652,6 +654,7 @@ const BUDGET_REQUEST_STRINGS = {
     abr_heading: "Demandes budgétaires des conseils de quartier auxquelles cette agence répond",
     abr_lede_one: "Une demande budgétaire de conseil de quartier pour l'exercice {fy} désigne cette agence comme responsable d'y répondre.",
     abr_lede: "{count} demandes budgétaires de conseils de quartier pour l'exercice {fy} désignent cette agence comme responsable d'y répondre. Elles proviennent de {boards} conseils de quartier.",
+    abr_about: "À propos de ce registre",
     abr_scope: "Chaque demande conserve le district qui l'a faite et l'ordre de priorité propre à ce conseil. Rien ici n'est un classement à l'échelle de la ville, et rien n'y note la manière dont l'agence a répondu.",
     abr_board_open: "Ouvrir les demandes de ce conseil à cette agence",
     abr_overflow_one: "Afficher l'autre conseil",
@@ -708,6 +711,7 @@ const BUDGET_REQUEST_STRINGS = {
     abr_heading: "Demann bidjè konsèy kominotè ajans sa a reponn",
     abr_lede_one: "Yon demann bidjè konsèy kominotè pou ane fiskal {fy} nonmen ajans sa a kòm sa ki responsab pou reponn li.",
     abr_lede: "{count} demann bidjè konsèy kominotè pou ane fiskal {fy} nonmen ajans sa a kòm sa ki responsab pou reponn yo. Yo soti nan {boards} konsèy kominotè.",
+    abr_about: "Konsènan rejis sa a",
     abr_scope: "Chak demann kenbe distrik ki te fè l la ak pwòp lòd priyorite konsèy sa a. Anyen isit la se pa yon klasman pou tout vil la, epi anyen ladan l pa bay yon nòt sou fason ajans lan te reponn.",
     abr_board_open: "Louvri demann konsèy sa a bay ajans sa a",
     abr_overflow_one: "Montre lòt konsèy la",
@@ -764,6 +768,7 @@ const BUDGET_REQUEST_STRINGS = {
     abr_heading: "Бюджетные запросы общественных советов, на которые отвечает это ведомство",
     abr_lede_one: "Один бюджетный запрос общественного совета на {fy} финансовый год называет это ведомство ответственным за ответ.",
     abr_lede: "Бюджетных запросов общественных советов на {fy} финансовый год, называющих это ведомство ответственным за ответ: {count}. Они поступили от общественных советов: {boards}.",
+    abr_about: "Об этом реестре",
     abr_scope: "Каждый запрос сохраняет округ, который его подал, и собственный порядок приоритетов этого совета. Ничто здесь не является общегородским рейтингом и не оценивает то, как ведомство ответило.",
     abr_board_open: "Открыть запросы этого совета к этому ведомству",
     abr_overflow_one: "Показать ещё один совет",
@@ -820,6 +825,7 @@ const BUDGET_REQUEST_STRINGS = {
     abr_heading: "এই সংস্থা যে কমিউনিটি বোর্ড বাজেট অনুরোধের উত্তর দেয়",
     abr_lede_one: "{fy} অর্থবছরের একটি কমিউনিটি বোর্ড বাজেট অনুরোধ এই সংস্থাকে উত্তর দেওয়ার দায়িত্বপ্রাপ্ত হিসেবে উল্লেখ করে।",
     abr_lede: "{fy} অর্থবছরের {count}টি কমিউনিটি বোর্ড বাজেট অনুরোধ এই সংস্থাকে উত্তর দেওয়ার দায়িত্বপ্রাপ্ত হিসেবে উল্লেখ করে। সেগুলি {boards}টি কমিউনিটি বোর্ড থেকে এসেছে।",
+    abr_about: "এই রেজিস্টার সম্পর্কে",
     abr_scope: "প্রতিটি অনুরোধ যে জেলা তা করেছে এবং সেই বোর্ডের নিজস্ব অগ্রাধিকার ক্রম ধরে রাখে। এখানে শহরব্যাপী কোনো ক্রম নেই, এবং সংস্থা কীভাবে উত্তর দিয়েছে তার কোনো স্কোরও নেই।",
     abr_board_open: "এই সংস্থার কাছে এই বোর্ডের অনুরোধগুলি খুলুন",
     abr_overflow_one: "অন্য বোর্ডটি দেখান",
@@ -876,6 +882,7 @@ const BUDGET_REQUEST_STRINGS = {
     abr_heading: "该机构答复的社区委员会预算请求",
     abr_lede_one: "{fy} 财政年度有 1 项社区委员会预算请求指明由该机构负责答复。",
     abr_lede: "{fy} 财政年度有 {count} 项社区委员会预算请求指明由该机构负责答复，来自 {boards} 个社区委员会。",
+    abr_about: "关于此登记册",
     abr_scope: "每项请求都保留提出它的辖区以及该委员会自己的优先顺序。此处没有任何全市排名，也没有对该机构答复情况的评分。",
     abr_board_open: "打开该委员会向该机构提出的请求",
     abr_overflow_one: "显示另外 1 个委员会",
@@ -932,6 +939,7 @@ const BUDGET_REQUEST_STRINGS = {
     abr_heading: "이 기관이 답변하는 커뮤니티 위원회 예산 요청",
     abr_lede_one: "{fy} 회계연도 커뮤니티 위원회 예산 요청 1건이 이 기관을 답변 책임 기관으로 지목합니다.",
     abr_lede: "{fy} 회계연도 커뮤니티 위원회 예산 요청 {count}건이 이 기관을 답변 책임 기관으로 지목하며, {boards}개 커뮤니티 위원회에서 왔습니다.",
+    abr_about: "이 등록부 정보",
     abr_scope: "각 요청은 그것을 제출한 지구와 그 위원회 자체의 우선순위를 그대로 유지합니다. 여기에 시 전체 순위는 없으며, 기관이 어떻게 답변했는지를 점수로 매기지도 않습니다.",
     abr_board_open: "이 위원회가 이 기관에 제출한 요청 열기",
     abr_overflow_one: "다른 위원회 1곳 보기",
@@ -988,6 +996,7 @@ const BUDGET_REQUEST_STRINGS = {
     abr_heading: "طلبات ميزانية المجالس المحلية التي تجيب عنها هذه الوكالة",
     abr_lede_one: "يذكر طلب ميزانية واحد من مجلس محلي للسنة المالية {fy} هذه الوكالة بوصفها الجهة المسؤولة عن الإجابة عنه.",
     abr_lede: "تذكر {count} من طلبات ميزانية المجالس المحلية للسنة المالية {fy} هذه الوكالة بوصفها الجهة المسؤولة عن الإجابة عنها، وهي واردة من {boards} مجلسًا محليًا.",
+    abr_about: "حول هذا السجل",
     abr_scope: "يحتفظ كل طلب بالحي الذي قدّمه وبترتيب الأولوية الخاص بذلك المجلس. ولا يوجد هنا أي ترتيب على مستوى المدينة، ولا تقييم لطريقة إجابة الوكالة.",
     abr_board_open: "فتح طلبات هذا المجلس الموجهة إلى هذه الوكالة",
     abr_overflow_one: "إظهار المجلس الآخر",
@@ -1044,6 +1053,7 @@ const BUDGET_REQUEST_STRINGS = {
     abr_heading: "کمیونٹی بورڈ کی وہ بجٹ درخواستیں جن کا جواب یہ ادارہ دیتا ہے",
     abr_lede_one: "مالی سال {fy} کی ایک کمیونٹی بورڈ بجٹ درخواست اس ادارے کو جواب دینے کا ذمہ دار قرار دیتی ہے۔",
     abr_lede: "مالی سال {fy} کی {count} کمیونٹی بورڈ بجٹ درخواستیں اس ادارے کو جواب دینے کا ذمہ دار قرار دیتی ہیں۔ یہ {boards} کمیونٹی بورڈز سے آئی ہیں۔",
+    abr_about: "اس رجسٹر کے بارے میں",
     abr_scope: "ہر درخواست اُس ضلع اور اُس بورڈ کی اپنی ترجیحی ترتیب برقرار رکھتی ہے جس نے وہ کی۔ یہاں شہر بھر کی کوئی درجہ بندی نہیں، اور نہ ہی ادارے کے جواب دینے کے انداز کا کوئی اسکور۔",
     abr_board_open: "اس ادارے کو دی گئی اس بورڈ کی درخواستیں کھولیں",
     abr_overflow_one: "دوسرا بورڈ دکھائیں",
@@ -1100,6 +1110,7 @@ const BUDGET_REQUEST_STRINGS = {
     abr_heading: "Wnioski budżetowe rad osiedli, na które odpowiada ta agencja",
     abr_lede_one: "Jeden wniosek budżetowy rady osiedla na rok budżetowy {fy} wskazuje tę agencję jako odpowiedzialną za odpowiedź.",
     abr_lede: "Wniosków budżetowych rad osiedli na rok budżetowy {fy} wskazujących tę agencję jako odpowiedzialną za odpowiedź: {count}. Pochodzą z rad osiedli: {boards}.",
+    abr_about: "O tym rejestrze",
     abr_scope: "Każdy wniosek zachowuje dzielnicę, która go złożyła, i własną kolejność priorytetów tej rady. Nic tutaj nie jest rankingiem ogólnomiejskim ani oceną tego, jak agencja odpowiedziała.",
     abr_board_open: "Otwórz wnioski tej rady do tej agencji",
     abr_overflow_one: "Pokaż drugą radę",
@@ -1174,8 +1185,11 @@ function budgetRequestRankSentence(request, t) {
  * nothing changed at all. The middle case is the one that would otherwise be
  * reported as a new civic outcome when a budget stage label moved.
  */
-function budgetRequestAnswerNote(answer, t, lang) {
+function budgetRequestAnswerNote(answer, t, lang, { compact = false } = {}) {
   if (answer.changed === null) return null;
+  // A compact row reports only a difference. An unchanged answer is stated once
+  // in the section header, not again on every row.
+  if (compact && answer.changed !== true) return null;
   const previous = budgetRequestFormatDay(answer.previous_publication_date, lang);
   if (!previous) return null;
   if (answer.changed) return t("cbbr_answer_changed", { date: previous });
@@ -1183,9 +1197,9 @@ function budgetRequestAnswerNote(answer, t, lang) {
   return t("cbbr_answer_same", { date: previous });
 }
 
-function budgetRequestAnswerMarkup(answer, t, lang) {
+function budgetRequestAnswerMarkup(answer, t, lang, { compact = false } = {}) {
   const day = budgetRequestFormatDay(answer.publication_date, lang);
-  const note = budgetRequestAnswerNote(answer, t, lang);
+  const note = budgetRequestAnswerNote(answer, t, lang, { compact });
   const state = answer.changed === true ? "changed" : (answer.wrapper_only === true ? "wrapper_only" : "same");
   return `<li class="board-budget-request-answer" data-publication="${budgetRequestEsc(answer.publication)}"`
     + ` data-answer-state="${budgetRequestEsc(state)}">`
@@ -1249,11 +1263,16 @@ function budgetRequestMarkup(request, t, lang, { reciprocalHref = null, compact 
   if (Number.isInteger(request.fiscal_year)) {
     facts.push(`<span class="board-budget-request-fact board-budget-request-fiscal-year">${budgetRequestEsc(t("cbbr_fiscal_year", { year: String(request.fiscal_year) }))}</span>`);
   }
-  facts.push(`<span class="board-budget-request-fact board-budget-request-location">${
-    request.location
-      ? budgetRequestSentence(t, "cbbr_location", "location", request.location)
-      : budgetRequestEsc(t("cbbr_location_absent"))
-  }</span>`);
+  // The compact agency rows say nothing for a request without a location: a
+  // sentence repeated on most rows reports no fact the reader can use, and the
+  // board's own page carries the full statement.
+  if (request.location || !compact) {
+    facts.push(`<span class="board-budget-request-fact board-budget-request-location">${
+      request.location
+        ? budgetRequestSentence(t, "cbbr_location", "location", request.location)
+        : budgetRequestEsc(t("cbbr_location_absent"))
+    }</span>`);
+  }
   const support = request.support_by.length && !compact
     ? `<p class="muted node-muted board-budget-request-support">${budgetRequestSentence(t, "cbbr_supported_by", "names", request.support_by.join(", "))}</p>`
     : "";
@@ -1282,18 +1301,20 @@ function budgetRequestMarkup(request, t, lang, { reciprocalHref = null, compact 
     + ` data-changed-answer="${request.changed_answer ? "1" : "0"}">`
     + `<div class="node-record-main">`
     + `<strong class="board-budget-request-title" lang="en" dir="ltr">${budgetRequestEsc(request.title)}</strong> `
-    + `<span class="board-budget-request-code" lang="en" dir="ltr">${budgetRequestEsc(request.tracking_code)}</span>`
+    + `<span class="board-budget-request-code" lang="en" dir="ltr">${budgetRequestEsc(request.tracking_code)}</span> `
     + `<button class="board-budget-request-inspect" type="button"`
     + ` ${BUDGET_REQUEST_ATTRIBUTE}="${budgetRequestEsc(request.tracking_code)}"`
     + ` aria-label="${budgetRequestEsc(t("cbbr_inspect_label", { code: request.tracking_code }))}">`
     + `${budgetRequestEsc(t("cbbr_inspect"))}</button>`
     + `</div>`
     + `<span class="muted node-muted board-budget-request-facts">${facts.join(" · ")}</span>`
-    + `<p class="muted node-muted board-budget-request-answered-by">${destination}</p>`
+    // On the agency's own page the row sits under the board that made it, so
+    // naming the agency again on every row adds nothing the heading lacks.
+    + (compact ? "" : `<p class="muted node-muted board-budget-request-answered-by">${destination}</p>`)
     + explanation
     + support
-    + `<p class="muted node-muted board-budget-request-answers-heading">${budgetRequestEsc(t("cbbr_answers_heading"))}</p>`
-    + `<ol class="board-budget-request-answers">${answers.map((answer) => budgetRequestAnswerMarkup(answer, t, lang)).join("")}</ol>`
+    + (compact ? "" : `<p class="muted node-muted board-budget-request-answers-heading">${budgetRequestEsc(t("cbbr_answers_heading"))}</p>`)
+    + `<ol class="board-budget-request-answers">${answers.map((answer) => budgetRequestAnswerMarkup(answer, t, lang, { compact })).join("")}</ol>`
     + projects
     + `</li>`;
 }
@@ -1582,9 +1603,12 @@ export function renderAgencyBudgetRequestsSection(view, options = {}) {
       [BUDGET_REQUEST_LABELS_ATTRIBUTE]: budgetRequestLabels(t),
     }),
     body: `<p class="node-lede">${budgetRequestEsc(lede)}</p>`
+      + budgetRequestChangedLine(view, t, lang, "agency-budget-requests")
+      + `<details class="agency-budget-requests-about" data-agency-budget-requests-about="1">`
+      + `<summary>${budgetRequestEsc(t("abr_about"))}</summary>`
       + `<p class="muted node-muted agency-budget-requests-boundary">${budgetRequestEsc(t("cbbr_boundary"))}</p>`
       + `<p class="muted node-muted agency-budget-requests-scope">${budgetRequestEsc(t("abr_scope"))}</p>`
-      + budgetRequestChangedLine(view, t, lang, "agency-budget-requests")
+      + `</details>`
       + view.boards.map((board) => budgetRequestBoardMarkup(board, t, lang)).join("")
       + budgetRequestSourceMarkup(view, t, lang, "agency-budget-requests"),
   });

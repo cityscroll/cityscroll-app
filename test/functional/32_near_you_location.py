@@ -434,19 +434,20 @@ def assert_recovery_checker_can_fail() -> None:
     )
     good = {
         "status": DENIED, "group_after_status": True, "group_gap": 4,
-        "actions": [enter, browse], "button_disabled": False, "overflow_x": 0,
+        "actions": [browse], "button_disabled": False, "overflow_x": 0,
     }
-    assert_recovery(good, label="control", status=DENIED, actions=["enter_address", "browse_all"], touch=True)
+    assert_recovery(good, label="control", status=DENIED, actions=["browse_all"], touch=True)
     for broken in (
         {**good, "actions": [retry, enter, browse]},
+        {**good, "actions": [enter, browse]},
         {**good, "button_disabled": True},
         {**good, "group_after_status": False},
-        {**good, "actions": [{**enter, "height": 20}, browse]},
-        {**good, "actions": [enter, {**browse, "href": "/near-you/"}]},
+        {**good, "actions": [{**browse, "height": 20}]},
+        {**good, "actions": [{**browse, "href": "/near-you/"}]},
     ):
         try:
             assert_recovery(broken, label="control", status=DENIED,
-                            actions=["enter_address", "browse_all"], touch=True)
+                            actions=["browse_all"], touch=True)
         except AssertionError:
             continue
         raise AssertionError(f"recovery checker accepted a broken state: {broken}")
@@ -460,14 +461,6 @@ def await_status(journey: Journey, prefix: str) -> dict:
         timeout=30_000,
     )
     return journey.entry_state()
-
-
-def check_enter_address_focuses_input(journey: Journey, *, label: str, typed: str | None = None) -> None:
-    journey.activate(journey.page.locator('[data-near-entry-recovery-action="enter_address"]'))
-    focused = journey.page.evaluate("() => document.activeElement?.id")
-    assert focused == "near-geo-search-input", f"{label}: Enter an address focused {focused!r}"
-    if typed is not None:
-        assert journey.page.locator("#near-geo-search-input").input_value() == typed, f"{label}: typed text lost"
 
 
 def check_typed_entries(browser: Browser, base: str, viewport: tuple[str, int, int]) -> list[dict]:
@@ -1119,12 +1112,12 @@ def check_location_failures(browser: Browser, base: str, viewport: tuple[str, in
     touch = width < 500
     results = []
     cases = (
-        ("denied", {"steps": [{"kind": "deny"}]}, DENIED, ["enter_address", "browse_all"]),
-        ("unsupported", {"unsupported": True}, UNAVAILABLE, ["enter_address", "browse_all"]),
+        ("denied", {"steps": [{"kind": "deny"}]}, DENIED, ["browse_all"]),
+        ("unsupported", {"unsupported": True}, UNAVAILABLE, ["browse_all"]),
         ("outside", {"steps": [{"kind": "grant", "coords": OUTSIDE_NYC}]}, OUTSIDE,
-         ["enter_address", "browse_all"]),
+         ["browse_all"]),
         ("timeout", {"steps": [{"kind": "timeout"}, {"kind": "grant", "coords": ASTORIA}]}, TIMED_OUT,
-         ["retry", "enter_address"]),
+         ["retry", "browse_all"]),
     )
     for case, plan, status, actions in cases:
         label = f"{case}-{name}"
@@ -1141,8 +1134,6 @@ def check_location_failures(browser: Browser, base: str, viewport: tuple[str, in
                 journey.activate(journey.page.locator('[data-near-entry-recovery-action="retry"]'))
                 journey.wait_map(ASTORIA_GEO)
                 assert len(journey.requests) == 2, journey.requests
-            else:
-                check_enter_address_focuses_input(journey, label=label)
             if case == "denied":
                 journey.activate(journey.page.locator('[data-near-entry-recovery-action="browse_all"]'))
                 journey.page.wait_for_url("**/browse/", timeout=30_000)
@@ -1170,9 +1161,8 @@ def check_entry_failures(browser: Browser, base: str, viewport: tuple[str, int, 
         journey.search(MIDWOOD_ADDRESS)
         state = await_status(journey, PARCEL_UNAVAILABLE)
         assert_recovery(state, label=f"parcel-{name}", status=PARCEL_UNAVAILABLE,
-                        actions=["enter_address", "browse_all"], touch=touch)
+                        actions=["browse_all"], touch=touch)
         assert journey.page.url == before and state["input_value"] == MIDWOOD_ADDRESS, state
-        check_enter_address_focuses_input(journey, label=f"parcel-{name}", typed=MIDWOOD_ADDRESS)
         results.append({"case": f"missing-parcel-shard-{name}"})
     finally:
         journey.close()
@@ -1199,7 +1189,7 @@ def check_entry_failures(browser: Browser, base: str, viewport: tuple[str, int, 
         journey.use_location()
         state = await_status(journey, "Location matched Astoria (Central), but the page could not update.")
         assert_recovery(state, label=f"adoption-{name}", status="Location matched Astoria (Central)",
-                        actions=["retry", "enter_address"], touch=touch)
+                        actions=["retry", "browse_all"], touch=touch)
         assert page.url == before and state["heading"] == "Midwood", state
         assert page.locator(SEPT23_CARD).count() == 1, "prior Midwood records were lost"
         page.unroute("**/near-you/?*", broken_document)

@@ -385,6 +385,48 @@ test("NYCHA-native objects keep the ledger on Checkbook NYCHA and off City Recor
   assert.doesNotMatch(renderCrossSourceCoverageLedger(ledger), /City Record/);
 });
 
+test("a City contract keeps its City source set when its shard carries other publishers' observations", () => {
+  // The served read model ships one observation list per shard, so native
+  // MTA and NYS rows that belong to other objects sit beside this contract's.
+  const cityRecord = observation("city_record", "20241021007", { request_id: "20241021007" });
+  const mtaAnnual = observation("mta_annual_contracts", "annual:MTA-1", { contract_id: "MTA-1" });
+  const mtaAwards = observation("mta_cd_awards", "award:MTA-2", { contract_id: "MTA-2" });
+  const object = {
+    procurement_id: "procurement:contract:CT-1",
+    source_observation_refs: [cityRecord.source_observation_ref, passport.source_observation_ref],
+  };
+  const ledger = buildCrossSourceCoverageLedger({
+    object,
+    observations: [cityRecord, passport, mtaAnnual, mtaAwards],
+    sourceCoverage: null,
+    aboResidual: { bridge: { status: "accepted" } },
+    kind: "procurement",
+  });
+  const systems = ledger.sources.map((row) => row.source_system);
+  assert.ok(systems.includes("city_record"));
+  assert.ok(systems.includes("passport_public_contracts"));
+  assert.deepEqual(systems.filter((system) => /^(mta_|nys_contract_reporter)/.test(system)), []);
+  const html = renderProcurementDocument(object, [cityRecord, passport, mtaAnnual, mtaAwards], {
+    sourceCoverage: null,
+    aboResidual: { bridge: { status: "accepted" } },
+  });
+  assert.doesNotMatch(html, /MTA (current|bid|annual|Construction)|NYS Contract Reporter/);
+});
+
+test("an MTA-native object still declares the native source set", () => {
+  const mtaAnnual = observation("mta_annual_contracts", "annual:MTA-1", { contract_id: "MTA-1" });
+  const city = observation("city_record", "20241021007", { request_id: "20241021007" });
+  const ledger = buildCrossSourceCoverageLedger({
+    object: { procurement_id: "procurement:contract:MTA-1", source_observation_refs: [mtaAnnual.source_observation_ref] },
+    observations: [mtaAnnual, city],
+    sourceCoverage: null,
+    aboResidual: { bridge: { status: "accepted" } },
+    kind: "procurement",
+  });
+  assert.ok(ledger.sources.some((row) => row.source_system === "mta_annual_contracts"));
+  assert.ok(!ledger.sources.some((row) => row.source_system === "city_record"));
+});
+
 test("ledger HTML stays compact across the required fixture set and is 390px-safe", () => {
   const html = renderCrossSourceCoverageLedger(buildCrossSourceCoverageLedger({
     object: { procurement_id: "procurement:contract:CT-1", source_observation_refs: [passport.source_observation_ref] },

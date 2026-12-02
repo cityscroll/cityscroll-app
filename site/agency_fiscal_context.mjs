@@ -36,6 +36,7 @@ function clean(value) {
 }
 
 function finite(value) {
+  if (value == null || value === "") return null;
   return Number.isFinite(Number(value)) ? Number(value) : null;
 }
 
