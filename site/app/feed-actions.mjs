@@ -1799,7 +1799,7 @@ async function renderHearingExplorer(options){
     ? `<h2 class="hearinggroup" data-meetings-time-group="past">${escUiHtml(t("meetings_past_matches_heading"))}</h2>${renderEntryCollection(win.past,win.pastRanking,true)}`
     : "";
   el.innerHTML=emptyUpcomingHTML+primaryHTML+pastHTML+showMoreMarkup(win,meetingsWindow.step,{t,format:fmtNumber,escape:escUiHtml,kind:"meetings"});
-  bindShowMore(el,win,meetingsWindow,()=>renderHearingExplorer({hydrateEdges:false}),"article.meetings-fcard","meetings");
+  bindShowMore(el,win,meetingsWindow,()=>renderHearingExplorer({hydrateEdges:false}),".meetings-fcard","meetings");
   el.querySelectorAll("[data-link]").forEach(button=>button.addEventListener("click",()=>{
     const record=feedRows.meetings[button.dataset.link] || null;
     copyText(record?.meeting_id
