@@ -124,12 +124,15 @@ fi
 # per-bucket-and-channel lock (outside this disposable checkout) from the first
 # pointer read through readback; a blocked run exits before any pointer I/O.
 #
-# Release groups (the procurement pilot) stage separately from activation:
-#   CITYSCROLL_R2_STAGE_GROUPS=1     stage each group's cohort from this run;
-#                                    no pointer is read or written.
-#   CITYSCROLL_R2_ACTIVATE_GROUPS=1  also promote the staged cohort on the
-#                                    channel and leave group members to the
-#                                    group. Unset by default.
+# Release groups (the procurement pilot) stage separately from activation. The
+# switches are reviewed repository configuration, so no host environment edit is
+# needed to turn a group on or off:
+#   release-group-switches.json   per group: stage (stage each cohort from this
+#                                 run; no pointer is read or written) and
+#                                 activate (also promote the staged cohort and
+#                                 leave group members to the group). Both off.
+#   CITYSCROLL_R2_STAGE_GROUPS / CITYSCROLL_R2_ACTIVATE_GROUPS = 0 or 1 in the
+#                                 environment override the file for one run.
 r2_published=0
 if [ -n "${CITYSCROLL_R2_PUBLISH_BUCKET:-}" ]; then
   export CITYSCROLL_R2_PRODUCTION_WRITER="${CITYSCROLL_R2_PRODUCTION_WRITER:-mini-warehouse-refresh}"
@@ -143,7 +146,9 @@ if [ -n "${CITYSCROLL_R2_PUBLISH_BUCKET:-}" ]; then
     r2_args+=(--token-file "$CITYSCROLL_R2_TOKEN_FILE")
   fi
   group_extra_flags=()
-  if [ "${CITYSCROLL_R2_STAGE_GROUPS:-0}" = "1" ]; then
+  # A malformed switches file is a failed run, never a quiet "off".
+  group_switches="$(node tools/release_group_switches.mjs --group procurement)" || exit 1
+  if [[ "$group_switches" == stage=1* ]]; then
     mkdir -p .artifacts
     set +e
     node tools/publish_data_release.mjs "${r2_args[@]}" --stage-group procurement \
@@ -151,7 +156,7 @@ if [ -n "${CITYSCROLL_R2_PUBLISH_BUCKET:-}" ]; then
       --receipt-out .artifacts/r2-group-stage-receipt.json
     group_status=$?
     set -e
-    if [ "$group_status" -eq 0 ] && [ "${CITYSCROLL_R2_ACTIVATE_GROUPS:-0}" = "1" ]; then
+    if [ "$group_status" -eq 0 ] && [[ "$group_switches" == *"activate=1" ]]; then
       staged_group_id="$(node -e 'process.stdout.write(JSON.parse(require("fs").readFileSync(".artifacts/r2-group-stage-receipt.json","utf8")).group_id)')"
       set +e
       node tools/publish_data_release.mjs "${r2_args[@]}" --promote-group procurement \

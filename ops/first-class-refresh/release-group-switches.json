@@ -1,0 +1,10 @@
+{
+  "schema": "cityscroll.release_group_switches.v1",
+  "description": "Whether the warehouse refresh stages and activates each release group. Both are off until the group's readers and production readback have been verified; a change to this file is reviewed like any other code change.",
+  "groups": {
+    "procurement": {
+      "stage": false,
+      "activate": false
+    }
+  }
+}
