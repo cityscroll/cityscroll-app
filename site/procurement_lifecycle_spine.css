@@ -303,3 +303,69 @@
     font-size: 0.6rem;
   }
 }
+
+/* Executive signal strip: one wrapping row of short readings above the track. */
+.lifecycle-signals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2, 0.5rem);
+  margin: 0 0 var(--space-3, 0.75rem);
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+
+.lifecycle-signal {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--color-border, #cfd6de);
+  border-radius: var(--radius-pill, 999px);
+  background: var(--color-surface-subtle, #f4f6f8);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.lifecycle-signal-label {
+  font-weight: 700;
+}
+
+.lifecycle-signal-detail {
+  color: var(--color-text-muted, #5b6470);
+}
+
+/* The entity header links lead with their destination, so keep the pair on one line. */
+.lifecycle-entity .ui-constellation-link {
+  white-space: normal;
+}
+
+/* One quiet drawer for match keys, record ids and source fields. */
+.lifecycle-provenance-drawer {
+  margin: var(--space-3, 0.75rem) 0 0;
+  color: var(--color-text-muted, #5b6470);
+  font-size: 0.85rem;
+}
+
+.lifecycle-provenance-drawer > summary {
+  cursor: pointer;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.lifecycle-provenance-drawer > summary::after {
+  content: " ▾";
+}
+
+.lifecycle-provenance-drawer[open] > summary::after {
+  content: " ▴";
+}
+
+.lifecycle-provenance-stage h4 {
+  margin: var(--space-2, 0.5rem) 0 var(--space-1, 0.25rem);
+  font-size: 0.85rem;
+}

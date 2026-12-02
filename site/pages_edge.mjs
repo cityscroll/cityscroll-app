@@ -16,6 +16,7 @@ import { stampAgendaSegmentIds } from "./meeting_agenda_segments.mjs";
 import { renderProcurementDocument } from "./procurement_document.mjs";
 import { buildVendorDocumentView, readVendorContracts } from "./vendor_document.mjs";
 import { handleVendorDirectory, vendorPageResponse } from "./vendor_capability_page.mjs";
+import { procurementCanonicalHref } from "./procurement_object_contract.mjs";
 import { vendorStem } from "./vendor_stem.mjs";
 import {
   canonicalContractsPath,
@@ -1050,6 +1051,7 @@ export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklink
     ? renderProcurementLifecycleSpineHtml({
       stages: options.lifecycle.lifecycle_stages,
       valueDelta: options.lifecycle.value_delta || null,
+      signals: Array.isArray(options.lifecycle.contract_signals) ? options.lifecycle.contract_signals : null,
       idPrefix: "notice-lifecycle",
       entities: [
         // Typed names only: the linked entity pivots stay in the facts below.
@@ -1314,6 +1316,7 @@ async function noticeRow(id, readModelOrigin = NOTICE_READ_MODEL) {
           procurement_id: payload.procurement_id || null,
           lifecycle_stages: payload.lifecycle_stages,
           value_delta: payload.value_delta || null,
+          ...(Array.isArray(payload.contract_signals) ? { contract_signals: payload.contract_signals } : {}),
         } : null,
       };
     }
@@ -1399,11 +1402,40 @@ async function handleRegulatoryAgendaItem(request, encodedId) {
   return request.method === "HEAD" ? new Response(null, { status: 200, headers }) : new Response(html, { status: 200, headers });
 }
 
+// A contract number as people copy it from a notice or a contract portal
+// (CT1025..., A37703, 20211201861). It is only ever tried as the tail of an
+// exact canonical contract id, so a miss stays a 404.
+const SHORT_CONTRACT_NUMBER = /^[A-Za-z0-9][A-Za-z0-9._-]{2,79}$/;
+
 async function handleProcurement(request, env, encodedId) {
   let id;
   try { id = decodeURIComponent(encodedId); } catch { return new Response("Invalid procurement link", { status: 400 }); }
   let html = null;
-  const result = await procurementObjectForRequest(env, request, id);
+  let result = await procurementObjectForRequest(env, request, id);
+  // A short contract number (what a person copies from a notice or a contract
+  // portal) is not the canonical id. When it names exactly one retained
+  // contract, answer with a permanent redirect to that contract's canonical
+  // address so a shared short link never dead-ends.
+  if (!result && SHORT_CONTRACT_NUMBER.test(id)) {
+    let canonicalId = `procurement:contract:${id}`;
+    let canonical = await procurementObjectForRequest(env, request, canonicalId);
+    if (!canonical && id !== id.toUpperCase()) {
+      canonicalId = `procurement:contract:${id.toUpperCase()}`;
+      canonical = await procurementObjectForRequest(env, request, canonicalId);
+    }
+    if (canonical?.object?.procurement_id === canonicalId) {
+      const target = new URL(request.url);
+      target.pathname = procurementCanonicalHref(canonical.object);
+      return new Response(null, {
+        status: 301,
+        headers: {
+          Location: `${target.pathname}${target.search}`,
+          "Cache-Control": "public, max-age=3600, s-maxage=86400",
+          "X-Content-Type-Options": "nosniff",
+        },
+      });
+    }
+  }
   if (result) {
     html = renderProcurementDocument(result.object, result.observations, {
       currentHref: request.url,

@@ -266,6 +266,8 @@ test("the contract read carries the spine fields beside the existing envelope", 
   assert.equal(contract.lifecycle_stages.length, 5);
   assert.ok("value_delta" in contract);
   assert.ok(contract.related_counts);
+  // The signals the page shows ride the same published detail: one derivation, every reader.
+  assert.ok(contract.contract_signals.some((signal) => signal.id === "value_change" && signal.label === "+80%"));
   // Existing consumers keep every field they read today.
   for (const key of ["procurement_id", "provenance", "coverage", "freshness", "amount", "stages", "identity_keys"]) {
     assert.ok(key in contract, `${key} is unchanged`);
@@ -304,6 +306,7 @@ test("a single contract's spine is read from the manifest plus one detail shard"
   const id = model.rows[0].procurement_id;
   const spine = await readProcurementLifecycleSpine(fetchJson, id);
   assert.equal(spine.lifecycle_stages.length, 5);
+  assert.ok(spine.contract_signals.some((signal) => signal.label === "+80%"), "the capability read carries the signals");
   assert.equal(requested.length, 2, "manifest plus exactly one shard");
   assert.equal(await readProcurementLifecycleSpine(fetchJson, "procurement:contract:ABSENT"), null);
   assert.equal(await readProcurementLifecycleSpine(async () => { throw new Error("offline"); }, id), null);
@@ -321,6 +324,7 @@ test("a single contract's spine is read from the manifest plus one detail shard"
   const notice = await readNoticeLifecycleSpine({ NOTICE_LIFECYCLE_READ: noticeFetch }, "20241021007");
   assert.equal(notice.procurement_id, id);
   assert.equal(notice.lifecycle_stages.length, 5);
+  assert.deepEqual(notice.contract_signals, spine.contract_signals, "the Notice API answers with the same signals");
   assert.equal(await readNoticeLifecycleSpine({ NOTICE_LIFECYCLE_READ: noticeFetch }, "99"), null, "two candidate contracts: no spine");
   assert.equal(await readNoticeLifecycleSpine({ NOTICE_LIFECYCLE_READ: noticeFetch }, "7"), null, "no accepted contract: no spine");
 });
@@ -349,7 +353,8 @@ test("the spine renders as a labelled tab list with a panel per stage", () => {
   }
   assert.equal((html.match(/aria-selected="true"/g) || []).length, 1);
   assert.match(html, /data-lifecycle-stage="plan" data-lifecycle-status="not_observed"/);
-  assert.match(html, /Not observed\. CityScroll has no retained official record/);
+  assert.match(html, /Not observed in retained official records\./);
+  assert.doesNotMatch(html, /CityScroll has no retained official record/);
   assert.match(html, /<span class="lifecycle-entity-type">Agency<\/span>/);
   assert.match(html, /<span class="lifecycle-entity-type">Vendor<\/span>/);
   assert.equal(renderProcurementLifecycleSpineHtml({ stages: [] }), "");

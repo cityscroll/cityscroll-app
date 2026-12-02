@@ -40,6 +40,7 @@
 import { materializeProcurementSearchDocument } from "./procurement_search_producer.mjs";
 import { contractSearchDocumentToMoneyRow } from "./contract_search_bridge.mjs";
 import { publicProcurementAmount } from "./checkbook_passport_corroboration.mjs";
+import { contractSignalsFor } from "./procurement_lifecycle_spine.mjs";
 
 export const PROCUREMENT_BROWSE_CAPABILITY_INDEX_SCHEMA = "cityscroll.procurement_browse_capability_index.v1";
 export const PROCUREMENT_BROWSE_CAPABILITY_FILTER_SHARD_SCHEMA = "cityscroll.procurement_browse_capability_filter_shard.v1";
@@ -214,6 +215,7 @@ export function procurementBrowseCapabilityDetail(model, object, observationInde
       lifecycle_stages: object.lifecycle_stages,
       value_delta: object.value_delta ?? null,
       related_counts: object.related_counts ?? null,
+      contract_signals: contractSignalsFor(object, observations),
     } : {}),
     ...(browseRow
       ? { fields: (() => { const { search_document: _searchDocument, ...fields } = browseRow; return fields; })() }

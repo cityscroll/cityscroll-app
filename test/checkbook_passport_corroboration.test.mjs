@@ -280,7 +280,8 @@ test("shared read model and search/document projection keep the PASSPort amount"
   assert.equal(document.provenance.browse_record.contract_amount, 49689.78);
   assert.doesNotMatch(document.summary, /208,687/);
   const html = renderProcurementDocument(object, model.observations);
-  assert.match(html, /<dt>Amount<\/dt><dd>\$49,689\.78<\/dd>/);
+  // The PASSPort figure is stated once in the facts, under its most specific label.
+  assert.equal((html.match(/<dt>[^<]+<\/dt><dd>\$49,689\.78<\/dd>/g) || []).length, 1);
   assert.match(html, /49,689\.78/);
   assert.match(html, /208,687\.62/);
   assert.match(html, /PASSPort Public contracts/);

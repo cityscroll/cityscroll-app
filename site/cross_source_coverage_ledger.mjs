@@ -10,7 +10,7 @@
 import { CROSS_SOURCE_EVIDENCE_SOURCE_LABELS } from "./cross_source_evidence_receipt.mjs";
 import defaultAboResidual from "./data/abo_award_residual_lookup.json" with { type: "json" };
 import defaultSourceCoverage from "../entity_resolution/source_coverage.json" with { type: "json" };
-import { officialSourceLink } from "./affordance_grammar.mjs";
+import { affordanceDestinationKind, constellationLink, officialSourceLink } from "./affordance_grammar.mjs";
 import { procurementSourceLinkDescriptors } from "./procurement_source_links.mjs";
 
 const MEETING_DECLARED_SOURCES = Object.freeze(["city_record", "community_board"]);
@@ -634,21 +634,29 @@ export function projectCoverageForReaders(ledger) {
   });
 }
 
+/**
+ * A source link by where it leads: a page of this site navigates in the same
+ * tab and ends in an arrow; only a publisher address is a new-tab hand-off.
+ */
+function readerSourceLink({ href, label, className }) {
+  return affordanceDestinationKind(href) === "internal"
+    ? constellationLink({ href, label, className, signify: true, escape: esc })
+    : officialSourceLink({ href, label, className, escape: esc });
+}
+
 function readerSourceAction(source) {
   if (source.official_href) {
-    return officialSourceLink({
+    return readerSourceLink({
       href: source.official_href,
       label: source.official_label || "Open official record",
       className: "coverage-reader-action",
-      escape: esc,
     });
   }
   if (source.search_href) {
-    return officialSourceLink({
+    return readerSourceLink({
       href: source.search_href,
       label: source.search_label || "Search official source",
       className: "coverage-reader-action",
-      escape: esc,
     });
   }
   return "";
@@ -656,11 +664,10 @@ function readerSourceAction(source) {
 
 function readerSourceName(source) {
   if (source.record_href) {
-    return officialSourceLink({
+    return readerSourceLink({
       href: source.record_href,
       label: source.source_name,
       className: "coverage-reader-name",
-      escape: esc,
     });
   }
   return `<span class="coverage-reader-name">${esc(source.source_name)}</span>`;
