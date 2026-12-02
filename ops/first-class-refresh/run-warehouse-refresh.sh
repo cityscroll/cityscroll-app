@@ -130,7 +130,7 @@ fi
 #   release-group-switches.json   per group: stage (stage each cohort from this
 #                                 run; no pointer is read or written) and
 #                                 activate (also promote the staged cohort and
-#                                 leave group members to the group). Both off.
+#                                 leave group members to the group). Staging on, activation off.
 #   CITYSCROLL_R2_STAGE_GROUPS / CITYSCROLL_R2_ACTIVATE_GROUPS = 0 or 1 in the
 #                                 environment override the file for one run.
 r2_published=0

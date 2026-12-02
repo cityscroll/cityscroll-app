@@ -23,12 +23,12 @@ const shipped = JSON.parse(readFileSync(DEFAULT_SWITCHES_PATH, "utf8"));
 const make = (stage, activate) => ({ schema: SWITCHES_SCHEMA, groups: { procurement: { stage, activate } } });
 const resolve = (switches, env = {}) => resolveGroupSwitches({ switches, registry, group: "procurement", env });
 
-test("the shipped switches are off for every declared release group", () => {
+test("the shipped switches stage the procurement group and never activate it", () => {
   assert.deepEqual(Object.keys(shipped.groups).sort(), Object.keys(registry.release_groups).sort());
-  for (const [name, entry] of Object.entries(shipped.groups)) {
-    assert.deepEqual(entry, { stage: false, activate: false }, name);
-  }
-  assert.deepEqual(resolve(shipped), { stage: false, activate: false });
+  assert.deepEqual(shipped.groups.procurement, { stage: true, activate: false });
+  assert.deepEqual(resolve(shipped), { stage: true, activate: false });
+  // An operator's explicit off still wins over the file.
+  assert.deepEqual(resolve(shipped, { CITYSCROLL_R2_STAGE_GROUPS: "0" }), { stage: false, activate: false });
 });
 
 test("the file decides, the environment overrides only with an explicit 0 or 1, and activation needs staging", () => {
@@ -54,9 +54,10 @@ test("the CLI prints one line for the refresh script and exits non-zero on a bad
   const run = (env) => spawnSync(process.execPath, ["tools/release_group_switches.mjs", "--group", "procurement"], {
     cwd: REPO, encoding: "utf8", env: { PATH: process.env.PATH, ...env },
   });
-  const off = run({});
-  assert.equal(off.status, 0);
-  assert.equal(off.stdout, "stage=0 activate=0\n");
+  const shippedState = run({});
+  assert.equal(shippedState.status, 0);
+  assert.equal(shippedState.stdout, "stage=1 activate=0\n");
+  assert.equal(run({ CITYSCROLL_R2_STAGE_GROUPS: "0" }).stdout, "stage=0 activate=0\n");
   assert.equal(run({ CITYSCROLL_R2_STAGE_GROUPS: "1", CITYSCROLL_R2_ACTIVATE_GROUPS: "1" }).stdout, "stage=1 activate=1\n");
   const bad = run({ CITYSCROLL_R2_STAGE_GROUPS: "maybe" });
   assert.equal(bad.status, 2);
