@@ -1,0 +1,33 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/source-policy-observation-split",
+  "status": "implemented",
+  "fingerprint": "source-policy-observation-split.v1-ocp-lookup-resolved",
+  "updated_at": "2026-12-01T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "ocp-snapshot-observation-resolver",
+      "path": "tools/warehouse_snapshot_observation.mjs"
+    },
+    {
+      "id": "ocp-lookup-materializer",
+      "path": "tools/build_ocp_warehouse_lookup.mjs"
+    },
+    {
+      "id": "source-contract-validator",
+      "path": "tools/source_contracts.mjs"
+    },
+    {
+      "id": "award-rank-materialization-reader",
+      "path": "site/comparative_award_rank.mjs"
+    },
+    {
+      "id": "source-state-observation-input",
+      "path": "ontology/source_state.mjs"
+    },
+    {
+      "id": "source-policy-observation-regressions",
+      "path": "test/source_contracts.test.mjs"
+    }
+  ]
+}

@@ -45,8 +45,6 @@ function sourceContract(rows) {
     warehouse_snapshot: {
       status: "materialized",
       artifact: "site/data/ocp_awards_warehouse_lookup.json",
-      materialized_at: MATERIALIZED_AT,
-      row_count: rows.length,
     },
   };
 }
@@ -152,6 +150,36 @@ test("each award-rank fact carries the comparison, observation, evidence, and pr
   assert.equal(fact.evidence[0].source_row_id, "police-01");
   assert.equal(fact.provenance.source_contract.id, "ocp-recent-contract-awards");
   assert.equal(fact.generated_at, MATERIALIZED_AT);
+});
+
+test("a policy-only receipt takes its vintage and count from the lookup, and a declared one must match exactly", () => {
+  const rows = Array.from({ length: 10 }, (_, index) => award(`police-${index}`, "Police Department", 100 - index));
+  const policyOnly = sourceContract(rows);
+  assert.equal(policyOnly.warehouse_snapshot.materialized_at, undefined);
+  assert.equal(policyOnly.warehouse_snapshot.row_count, undefined);
+  const model = buildAwardRankComparativeReadModel(lookup(rows), { sourceContract: policyOnly });
+  assert.equal(model.coverage_receipt.state === "unavailable", false);
+  assert.equal(model.source_artifact.materialized_at, MATERIALIZED_AT);
+  assert.equal(model.source_artifact.row_count, rows.length);
+
+  const declared = (extra) => ({ ...policyOnly, warehouse_snapshot: { ...policyOnly.warehouse_snapshot, ...extra } });
+  const matching = buildAwardRankComparativeReadModel(lookup(rows), {
+    sourceContract: declared({ materialized_at: MATERIALIZED_AT, row_count: rows.length }),
+  });
+  assert.equal(matching.coverage_receipt.state === "unavailable", false);
+  for (const extra of [
+    { row_count: rows.length + 1 },
+    { materialized_at: "2026-01-01T00:00:00.000Z" },
+  ]) {
+    const stale = buildAwardRankComparativeReadModel(lookup(rows), { sourceContract: declared(extra) });
+    assert.deepEqual(stale.facts, []);
+    assert.equal(stale.coverage_receipt.state, "unavailable");
+    assert.ok(stale.coverage_receipt.reasons.includes("incomplete_source_snapshot_receipt"));
+  }
+  const wrongArtifact = buildAwardRankComparativeReadModel(lookup(rows), {
+    sourceContract: declared({ artifact: "site/data/other.json" }),
+  });
+  assert.ok(wrongArtifact.coverage_receipt.reasons.includes("incomplete_source_snapshot_receipt"));
 });
 
 test("invalid or incomplete source receipts fail closed before producing facts", () => {

@@ -25,6 +25,7 @@ import {
   measureActionabilitySample,
 } from "./actionability_sample.mjs";
 import { collectActionPathCoverageRows } from "../tools/lib/action_path_coverage.mjs";
+import { resolveWarehouseSnapshotObservations } from "../tools/warehouse_snapshot_observation.mjs";
 import { createRequire } from "node:module";
 
 export { QUEUE_SCHEMA, MULTI_FLYWHEEL_POLICY_VERSION };
@@ -134,6 +135,7 @@ export function loadDefaultInputs(root, { mode = "fixture", surfaceLoadPath = nu
     civic_graph_capability_ladder,
     source_coverage,
     source_contracts,
+    warehouse_observations: resolveWarehouseSnapshotObservations(source_contracts, { root }),
     staffing_exams,
     exams: staffing_exams?.exams || [],
     registry_sync,

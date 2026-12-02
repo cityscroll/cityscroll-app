@@ -20,6 +20,7 @@ import { evaluateReadability, scoreView } from "../ontology/dimensions/readabili
 import { evaluateOntologyEnrichment } from "../ontology/dimensions/ontology_enrichment.mjs";
 import { evaluateCoverage } from "../ontology/dimensions/coverage.mjs";
 import { normalizeSourceState } from "../ontology/source_state.mjs";
+import { resolveWarehouseSnapshotObservations } from "../tools/warehouse_snapshot_observation.mjs";
 import { evaluateCrossSourceConsistency } from "../ontology/dimensions/cross_source_consistency.mjs";
 import { evaluateLocationResolution } from "../ontology/dimensions/location_resolution.mjs";
 import {
@@ -556,6 +557,35 @@ test("coverage emits for dual-write gaps and undeclared source-record coverage",
     assert.ok(card.verify);
     assert.ok(card.demo_win);
   }
+});
+
+test("coverage carries the resolved OCP snapshot observation, not a registry stamp", () => {
+  const source_contracts = loadJson("site/data/source_contracts.json");
+  const source_coverage = loadJson("entity_resolution/source_coverage.json");
+  const contract = source_contracts.contracts.find((entry) => entry.id === "ocp-recent-contract-awards");
+  const warehouse_observations = resolveWarehouseSnapshotObservations(source_contracts);
+  const observed = warehouse_observations["ocp-recent-contract-awards"];
+  assert.deepEqual(observed.problems, []);
+
+  const bare = normalizeSourceState({ contract });
+  assert.equal(bare.warehouse_snapshot.materialized_at, null);
+  assert.equal(bare.warehouse_snapshot.row_count, null);
+
+  const state = normalizeSourceState({ contract, warehouseObservation: observed });
+  assert.equal(state.warehouse_snapshot.status, "materialized");
+  assert.equal(state.warehouse_snapshot.materialized_at, observed.materialized_at);
+  assert.equal(state.warehouse_snapshot.row_count, observed.row_count);
+
+  const result = evaluateCoverage({ source_contracts, source_coverage, warehouse_observations });
+  const card = result.cards.find((entry) => entry.evidence?.source_id === "ocp-recent-contract-awards");
+  assert.ok(card);
+  assert.equal(card.evidence.source_state.warehouse_snapshot.materialized_at, observed.materialized_at);
+  assert.equal(card.evidence.source_state.warehouse_snapshot.row_count, observed.row_count);
+
+  // A legacy entry's own declared observation is untouched by a passed observation.
+  const zap = source_contracts.contracts.find((entry) => entry.id === "zap-projects");
+  const zapState = normalizeSourceState({ contract: zap, warehouseObservation: observed });
+  assert.equal(zapState.warehouse_snapshot.row_count, zap.warehouse_snapshot.row_count);
 });
 
 test("coverage separates product materialization from immutable source-record coverage", () => {

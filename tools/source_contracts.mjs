@@ -3,6 +3,10 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { validateFirstClassRefreshContracts } from "./first_class_refresh.mjs";
+import {
+  OBSERVED_SNAPSHOT_ARTIFACTS,
+  resolveWarehouseSnapshotObservation,
+} from "./warehouse_snapshot_observation.mjs";
 
 export const ROOT = fileURLToPath(new URL("../", import.meta.url));
 export const REGISTRY_PATH = fileURLToPath(new URL("../site/data/source_contracts.json", import.meta.url));
@@ -340,11 +344,19 @@ export function validateSourceContracts(registry) {
       if (!ALLOWED_WAREHOUSE_SNAPSHOT_STATUS.has(snapshot.status)) {
         errors.push(`${label}: invalid warehouse_snapshot status ${snapshot.status}`);
       }
-      if (!snapshot.artifact || !snapshot.materialized_at) {
-        errors.push(`${label}: warehouse_snapshot needs artifact and materialized_at`);
-      }
-      if (!(Number(snapshot.row_count) > 0)) {
-        errors.push(`${label}: warehouse_snapshot row_count must be positive`);
+      if (OBSERVED_SNAPSHOT_ARTIFACTS[contract.id]) {
+        // Policy-only receipt: the observation is read from the validated lookup.
+        if (!snapshot.artifact) {
+          errors.push(`${label}: warehouse_snapshot needs artifact`);
+        }
+        errors.push(...resolveWarehouseSnapshotObservation(contract).problems);
+      } else {
+        if (!snapshot.artifact || !snapshot.materialized_at) {
+          errors.push(`${label}: warehouse_snapshot needs artifact and materialized_at`);
+        }
+        if (!(Number(snapshot.row_count) > 0)) {
+          errors.push(`${label}: warehouse_snapshot row_count must be positive`);
+        }
       }
       if (contract.delivery_tier !== "edge-materialized") {
         errors.push(`${label}: warehouse_snapshot requires edge-materialized delivery`);
