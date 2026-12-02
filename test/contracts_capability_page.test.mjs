@@ -19,6 +19,7 @@ import {
   renderContractsCapabilityPage,
   renderContractsCapabilityXml,
 } from "../site/contracts_capability_page.mjs";
+import { normalizeProcurementTitle } from "../site/procurement_title_normalizer.mjs";
 import { assertCapabilityParity, auditCapabilityHtml, DEFAULT_MAX_HTML_BYTES } from "../tools/verify_capability_ui_tier1.mjs";
 import { handleContractsBrowse } from "../worker/src/contracts.mjs";
 
@@ -103,7 +104,8 @@ test("the island stays under its byte budget and never reads another origin", ()
 test("open rows carry the capability's titles, identifiers, deadlines and agency links, and pass the Tier 1 audit", () => {
   const { html, result } = openPage();
   const first = result.results[0];
-  assert.equal(first.display_title, SNAPSHOT.notices[0].display_title);
+  assert.equal(first.display_title, normalizeProcurementTitle(SNAPSHOT.notices[0].short_title, { pin: SNAPSHOT.notices[0].pin }).display_title);
+  assert.ok(result.results.every((row) => !/^[^a-z]{40,}$/.test(row.display_title)), "no heading is all capitals");
   assert.match(html, new RegExp(`PIN ${first.pin}`));
   assert.match(html, /Responses due Dec 2, 2026, 10:00 AM ET/);
   assert.match(html, /href="\/agencies\/environmental-protection\/"/);

@@ -293,12 +293,14 @@ function openRow(notice) {
   const identifiers = notice?.identifiers || {};
   const requestId = clean(notice?.request_id, 80);
   if (!requestId) return null;
-  const normalized = normalizeProcurementTitle(clean(notice.short_title, 400) || null, {
+  // Every surface reads the published title through the shared rules at display
+  // time, so a snapshot written under earlier rules never keeps a shouting title.
+  const normalized = normalizeProcurementTitle(clean(notice.short_title || notice.raw_title || notice.display_title, 600) || null, {
     pin: notice.pin,
     contract_id: identifiers.contract_id,
     request_id: requestId,
   });
-  const displayTitle = boundedTitle(notice.display_title || normalized.display_title || notice.short_title) || "Untitled solicitation";
+  const displayTitle = boundedTitle(normalized.display_title || notice.display_title || notice.short_title) || "Untitled solicitation";
   const agency = agencyLink(notice.agency_name);
   return {
     id: requestId,
@@ -587,11 +589,11 @@ function option(value, label, selected) {
 }
 
 /** A select that always carries its current value, even when the list does not. */
-function renderSelect({ id, name, label, current, any, values, labelOf = (value) => value }) {
+function renderSelect({ id, name, label, current, any, values, labelOf = (value) => value, long = false }) {
   const known = new Set(values.map(String));
   const extra = current !== "" && current != null && !known.has(String(current)) ? [current] : [];
   const options = [option("", any, current === "" || current == null), ...[...extra, ...values].map((value) => option(value, labelOf(value), String(value) === String(current)))];
-  return `<div class="cap-field"><label for="${id}">${esc(label)}</label><select id="${id}" name="${esc(name)}">${options.join("")}</select></div>`;
+  return `<div class="cap-field${long ? " cap-field-long" : ""}"><label for="${id}">${esc(label)}</label><select id="${id}" name="${esc(name)}">${options.join("")}</select></div>`;
 }
 
 function renderFilterForm(state, options) {
@@ -608,14 +610,14 @@ function renderFilterForm(state, options) {
     values: minPresets,
     labelOf: (value) => (MIN_AMOUNTS.find(([amount]) => String(amount) === value)?.[1]) || `${contractsMoney(Number(value))} or more`,
   });
-  const core = `<div class="cap-field cap-field-wide"><label for="contracts-q">Keyword</label><input id="contracts-q" type="search" name="q" value="${esc(state.q)}" placeholder="shelter, IT, construction, security"></div>${renderSelect({
-    id: "contracts-agency", name: award ? "ap_agency" : "agency", label: "Agency", current: state.agency, any: "All agencies", values: agencies,
+  const core = `<div class="cap-field cap-field-wide"><label for="contracts-q">Keyword</label><input id="contracts-q" type="search" name="q" value="${esc(state.q)}" placeholder="shelter, security, IT"></div>${renderSelect({
+    id: "contracts-agency", name: award ? "ap_agency" : "agency", label: "Agency", current: state.agency, any: "All agencies", values: agencies, long: true,
   })}${award ? minSelect : ""}`;
   const extras = award
     ? `<details class="cap-more-filters"${state.fiscal_year || state.award_method || state.industry || state.amount_band || state.vendor ? " open" : ""}><summary>More filters</summary><div class="cap-filter-grid">${
       renderSelect({ id: "contracts-fy", name: "ap_fy", label: "Registration year", current: state.fiscal_year ?? "", any: "All years", values: options.fiscal_years || [], labelOf: (value) => `FY${value}` })
     }${renderSelect({ id: "contracts-industry", name: "ap_industry", label: "Industry", current: state.industry, any: "All industries", values: options.industries || [] })
-    }${renderSelect({ id: "contracts-method", name: "ap_award_method", label: "Award method", current: state.award_method, any: "All award methods", values: options.award_methods || [], labelOf: readableLabel })
+    }${renderSelect({ id: "contracts-method", name: "ap_award_method", label: "Award method", current: state.award_method, any: "All award methods", values: options.award_methods || [], labelOf: readableLabel, long: true })
     }${renderSelect({ id: "contracts-band", name: "ap_amount_band", label: "Amount", current: state.amount_band, any: "All amounts", values: options.amount_bands || [] })
     }${state.vendor ? `<input type="hidden" name="ap_vendor" value="${esc(state.vendor)}">` : ""}</div></details>`
     : "";

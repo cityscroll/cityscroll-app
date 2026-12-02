@@ -102,22 +102,26 @@ def assert_fold(browser, width: int, height: int, mode: str) -> dict:
     return result
 
 
-def clipped_options(page) -> list[dict]:
+def clipped_options(page, every_option: bool) -> list[dict]:
+    """Options the control would cut. A closed select shows only its selected
+    option, so a narrow viewport is held to that one; a wide one to every option."""
     return page.evaluate(
-        """() => {
+        """(everyOption) => {
           const canvas = document.createElement("canvas").getContext("2d");
           const clipped = [];
           for (const select of document.querySelectorAll("select")) {
             const style = getComputedStyle(select);
             canvas.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
             const room = select.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - 28;
-            for (const option of select.options) {
+            const options = everyOption ? [...select.options] : [select.options[select.selectedIndex]];
+            for (const option of options) {
               const width = canvas.measureText(option.text).width;
               if (width > room) clipped.push({select: select.id, option: option.text, width: Math.round(width), room: Math.round(room)});
             }
           }
           return clipped;
-        }"""
+        }""",
+        every_option,
     )
 
 
@@ -143,7 +147,7 @@ def assert_empty_award_selection(browser, width: int, height: int) -> dict:
     for href in ("/agencies/housing-authority/", "/browse/contracts/?agency=Housing+Authority"):
         if page.locator(f"a[href='{href}']").count() == 0:
             raise AssertionError(f"{label}: no link to {href}")
-    clipped = clipped_options(page)
+    clipped = clipped_options(page, width >= 1000)
     if clipped:
         raise AssertionError(f"{label}: clipped select options: {clipped[:3]}")
     shot = ARTIFACTS / f"empty-award-{width}x{height}.png"
