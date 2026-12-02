@@ -1002,6 +1002,7 @@
 /site/universal_search_relevance_ux.mjs
 /site/use-with-ai/
 /site/vendor/
+/site/vendor_document.mjs
 /site/vendor_footprint.mjs
 /site/vendor_phase_spine.mjs
 /site/vendor_search_producer.mjs

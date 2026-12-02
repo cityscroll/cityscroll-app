@@ -1,0 +1,694 @@
+{
+ "capability_reference": "contracts.browse@1",
+ "availability": "complete",
+ "results": [
+  {
+   "object_type": "procurement",
+   "schema": "cityscroll.procurement_object.v1",
+   "procurement_id": "procurement:contract:CT102520248802814",
+   "canonical_id": "procurement:contract:CT102520248802814",
+   "source_observation_refs": [
+    "city_record:20240106109",
+    "passport_public_contracts:contract:02524S0002001:5007273"
+   ],
+   "stages": [
+    {
+     "stage": "award",
+     "source_observation_refs": [
+      "city_record:20240106109"
+     ]
+    },
+    {
+     "stage": "registered",
+     "source_observation_refs": [
+      "passport_public_contracts:contract:02524S0002001:5007273"
+     ]
+    }
+   ],
+   "identity_keys": {
+    "contract_ids": [
+     "CT102520248802814"
+    ],
+    "epins": [
+     "02524S0002001"
+    ]
+   },
+   "identity_edges": [
+    {
+     "schema": "cityscroll.procurement_identity_edge.v1",
+     "status": "accepted",
+     "source_observation_ref": "passport_public_contracts:contract:02524S0002001:5007273",
+     "procurement_id": "procurement:contract:CT102520248802814",
+     "basis": "exact_contract_id",
+     "matched_value": "CT102520248802814"
+    }
+   ],
+   "lifecycle": null,
+   "compatibility": {
+    "canonical_href": "/procurements/procurement%3Acontract%3ACT102520248802814",
+    "city_record_notice_hrefs": [
+     "/notices/20240106109"
+    ]
+   },
+   "lifecycle_stages": [
+    {
+     "stage": "plan",
+     "status": "not_observed",
+     "amount": null,
+     "date": null,
+     "source_ids": [],
+     "match_key": null,
+     "summary": "Not observed"
+    },
+    {
+     "stage": "solicitation",
+     "status": "not_observed",
+     "amount": null,
+     "date": null,
+     "source_ids": [],
+     "match_key": null,
+     "summary": "Not observed"
+    },
+    {
+     "stage": "award",
+     "status": "observed",
+     "amount": 58826,
+     "date": "2024-01-12",
+     "source_ids": [
+      "city_record:20240106109"
+     ],
+     "match_key": "epin:02524S0002001",
+     "summary": "Award notice \u00b7 City Record",
+     "observed_at": "2026-11-30T19:18:04.878Z"
+    },
+    {
+     "stage": "registered_contract",
+     "status": "observed",
+     "amount": 58826,
+     "date": "2024-01-05",
+     "source_ids": [
+      "passport_public_contracts:contract:02524S0002001:5007273"
+     ],
+     "match_key": "contract:CT102520248802814",
+     "summary": "Registered \u00b7 PASSPort Public contracts",
+     "observed_at": "2026-12-02T02:10:04.344Z"
+    },
+    {
+     "stage": "payments",
+     "status": "observed",
+     "amount": 58826,
+     "date": null,
+     "source_ids": [
+      "passport_public_contracts:contract:02524S0002001:5007273"
+     ],
+     "match_key": "contract:CT102520248802814",
+     "summary": "Payments \u00b7 PASSPort Public contracts",
+     "observed_at": "2026-12-02T02:10:04.344Z"
+    }
+   ],
+   "value_delta": null,
+   "related_counts": {
+    "agency_contract_count": 133,
+    "vendor_standing": {
+     "doing_business": "not_yet_joined",
+     "sbs_mwbe": "not_yet_joined",
+     "sca": "not_yet_joined",
+     "nys_dol": "not_yet_joined"
+    }
+   },
+   "fields": {
+    "procurement_id": "procurement:contract:CT102520248802814",
+    "canonical_href": "/procurements/procurement%3Acontract%3ACT102520248802814",
+    "procurement_stages": [
+     "award",
+     "registered"
+    ],
+    "primary_stage": "registered",
+    "source_observation_refs": [
+     "city_record:20240106109",
+     "passport_public_contracts:contract:02524S0002001:5007273"
+    ],
+    "request_id": "20240106109",
+    "start_date": "2022-11-01",
+    "end_date": "2023-06-30",
+    "agency_id": null,
+    "agency_name": "Law Department",
+    "short_title": "Janitorial Services",
+    "pin": "02524S0002001",
+    "contract_id": "CT102520248802814",
+    "contract_amount": 58826,
+    "vendor_name": "ABM INDUSTRY GROUPS LLC",
+    "official_url": null,
+    "selection_method_description": "Sole Source",
+    "process_states": [
+     "award",
+     "registered"
+    ],
+    "additional_description_1": "Law Department \u00b7 ABM INDUSTRY GROUPS LLC \u00b7 $58,826",
+    "notice_evidence": [
+     {
+      "request_id": "20240106109",
+      "type_of_notice_description": "Award",
+      "short_title": "Janitorial Services",
+      "additional_description_1": null,
+      "contact_name": null,
+      "start_date": "2024-01-12",
+      "href": "/notices/20240106109"
+     }
+    ],
+    "source_system": "shared_procurement_read_model",
+    "source_systems": [
+     "city_record",
+     "passport_public_contracts"
+    ]
+   },
+   "provenance": {
+    "identity": {
+     "exact": true,
+     "basis": "site/procurement_object_contract.mjs exact identity gate",
+     "canonical_id": "procurement:contract:CT102520248802814",
+     "prime_contract_ids": [
+      "CT102520248802814"
+     ],
+     "epins": [
+      "02524S0002001"
+     ]
+    },
+    "source_observations": [
+     {
+      "source_observation_ref": "city_record:20240106109",
+      "source_system": "city_record",
+      "source_id": "20240106109",
+      "ingested_at": "2026-11-30T19:18:04.878Z"
+     },
+     {
+      "source_observation_ref": "passport_public_contracts:contract:02524S0002001:5007273",
+      "source_system": "passport_public_contracts",
+      "source_id": "contract:02524S0002001:5007273",
+      "ingested_at": "2026-12-02T02:10:04.344Z"
+     }
+    ]
+   },
+   "coverage": {
+    "state": "observed",
+    "source_envelopes": {
+     "passport_public_contracts": {
+      "state": "observed",
+      "status": "available",
+      "generated_at": "2026-12-02T02:10:04.344Z",
+      "reason": null,
+      "source_row_count": 12795
+     },
+     "passport_public_rfx": {
+      "state": "not_published",
+      "status": "available",
+      "generated_at": "2026-12-02T02:10:04.344Z",
+      "reason": null,
+      "source_row_count": 0
+     },
+     "checkbook_contracts": {
+      "state": "not_published",
+      "status": "available",
+      "generated_at": "2026-12-02T02:10:04.344Z",
+      "reason": null,
+      "source_row_count": 9447
+     },
+     "checkbook_nycha_contracts": {
+      "state": "not_published",
+      "status": "available",
+      "generated_at": "2026-12-02T02:10:04.344Z",
+      "reason": null,
+      "source_row_count": 1
+     },
+     "checkbook_spending": {
+      "state": "not_published",
+      "status": "available",
+      "generated_at": "2026-12-02T02:10:04.344Z",
+      "reason": null,
+      "source_row_count": 0
+     },
+     "nys_contract_reporter": {
+      "state": "not_published",
+      "status": "available",
+      "generated_at": "2026-12-02T02:10:04.344Z",
+      "reason": null,
+      "source_row_count": 1
+     },
+     "mta_current_opportunities": {
+      "state": "not_published",
+      "status": "available",
+      "generated_at": "2026-12-02T02:10:04.344Z",
+      "reason": null,
+      "source_row_count": 1
+     },
+     "mta_bid_results": {
+      "state": "not_published",
+      "status": "available",
+      "generated_at": "2026-12-02T02:10:04.344Z",
+      "reason": null,
+      "source_row_count": 1
+     },
+     "mta_annual_contracts": {
+      "state": "not_published",
+      "status": "available",
+      "generated_at": "2026-12-02T02:10:04.344Z",
+      "reason": null,
+      "source_row_count": 1
+     },
+     "mta_cd_awards": {
+      "state": "not_published",
+      "status": "available",
+      "generated_at": "2026-12-02T02:10:04.344Z",
+      "reason": null,
+      "source_row_count": 1
+     },
+     "city_record": {
+      "state": "observed",
+      "status": "available",
+      "generated_at": "2026-12-02T02:10:04.344Z",
+      "reason": null,
+      "source_row_count": 12989
+     }
+    },
+    "not_published": [
+     "passport_public_rfx",
+     "checkbook_contracts",
+     "checkbook_nycha_contracts",
+     "checkbook_spending",
+     "nys_contract_reporter",
+     "mta_current_opportunities",
+     "mta_bid_results",
+     "mta_annual_contracts",
+     "mta_cd_awards"
+    ],
+    "not_observed": [],
+    "not_yet_joined": [],
+    "publication": {
+     "policy": "crol_notice_award_publication_v1",
+     "lookback_days": 365,
+     "amount_min_exclusive": 0,
+     "amount_max_exclusive": 10000000000,
+     "as_of": "2026-12-02",
+     "floor": "2025-12-02",
+     "row_cap": null,
+     "coverage": "City Record Award window (valid amount, last 365 days); not a citywide inventory",
+     "selected_rows": 35237,
+     "census_rows": {
+      "passport_contracts": 12795,
+      "checkbook_contracts": 10586,
+      "checkbook_nycha_contracts": 1
+     }
+    }
+   },
+   "freshness": {
+    "as_of": "2026-12-02T02:10:04.344Z",
+    "generated_at": "2026-12-02T02:10:04.344Z",
+    "checked_at": "2026-12-02T02:10:04.344Z",
+    "sources": {
+     "passport_public_contracts": "available",
+     "passport_public_rfx": "available",
+     "checkbook_contracts": "available",
+     "checkbook_nycha_contracts": "available",
+     "checkbook_spending": "available",
+     "nys_contract_reporter": "available",
+     "mta_current_opportunities": "available",
+     "mta_bid_results": "available",
+     "mta_annual_contracts": "available",
+     "mta_cd_awards": "available",
+     "city_record": "available"
+    }
+   },
+   "amount": {
+    "value": 58826,
+    "valid": true,
+    "validity_rule": "finite amount greater than 0 and less than $10,000,000,000"
+   }
+  },
+  {
+   "object_type": "procurement",
+   "schema": "cityscroll.procurement_object.v1",
+   "procurement_id": "procurement:contract:CT102520258802328",
+   "canonical_id": "procurement:contract:CT102520258802328",
+   "source_observation_refs": [
+    "city_record:20241021007",
+    "passport_public_contracts:contract:02524S0005001:5227918"
+   ],
+   "stages": [
+    {
+     "stage": "award",
+     "source_observation_refs": [
+      "city_record:20241021007"
+     ]
+    },
+    {
+     "stage": "registered",
+     "source_observation_refs": [
+      "passport_public_contracts:contract:02524S0005001:5227918"
+     ]
+    }
+   ],
+   "identity_keys": {
+    "contract_ids": [
+     "CT102520258802328"
+    ],
+    "epins": [
+     "02524S0005001"
+    ]
+   },
+   "identity_edges": [
+    {
+     "schema": "cityscroll.procurement_identity_edge.v1",
+     "status": "accepted",
+     "source_observation_ref": "passport_public_contracts:contract:02524S0005001:5227918",
+     "procurement_id": "procurement:contract:CT102520258802328",
+     "basis": "exact_contract_id",
+     "matched_value": "CT102520258802328"
+    }
+   ],
+   "lifecycle": null,
+   "compatibility": {
+    "canonical_href": "/procurements/procurement%3Acontract%3ACT102520258802328",
+    "city_record_notice_hrefs": [
+     "/notices/20241021007"
+    ]
+   },
+   "lifecycle_stages": [
+    {
+     "stage": "plan",
+     "status": "not_observed",
+     "amount": null,
+     "date": null,
+     "source_ids": [],
+     "match_key": null,
+     "summary": "Not observed"
+    },
+    {
+     "stage": "solicitation",
+     "status": "not_observed",
+     "amount": null,
+     "date": null,
+     "source_ids": [],
+     "match_key": null,
+     "summary": "Not observed"
+    },
+    {
+     "stage": "award",
+     "status": "observed",
+     "amount": 150772,
+     "date": "2024-10-25",
+     "source_ids": [
+      "city_record:20241021007"
+     ],
+     "match_key": "epin:02524S0005001",
+     "summary": "Award notice \u00b7 City Record",
+     "observed_at": "2026-11-30T19:18:04.878Z"
+    },
+    {
+     "stage": "registered_contract",
+     "status": "observed",
+     "amount": 271961.46,
+     "date": "2024-10-18",
+     "source_ids": [
+      "passport_public_contracts:contract:02524S0005001:5227918"
+     ],
+     "match_key": "contract:CT102520258802328",
+     "summary": "Registered \u00b7 PASSPort Public contracts",
+     "observed_at": "2026-12-02T02:10:04.344Z"
+    },
+    {
+     "stage": "payments",
+     "status": "observed",
+     "amount": 243448.82,
+     "date": null,
+     "source_ids": [
+      "passport_public_contracts:contract:02524S0005001:5227918"
+     ],
+     "match_key": "contract:CT102520258802328",
+     "summary": "Payments \u00b7 PASSPort Public contracts",
+     "observed_at": "2026-12-02T02:10:04.344Z"
+    }
+   ],
+   "value_delta": {
+    "original_amount": 150772,
+    "current_amount": 271961.46,
+    "change_amount": 121189.46,
+    "change_percent": 80.38,
+    "direction": "increase",
+    "original": {
+     "source_system": "city_record",
+     "source_id": "city_record:20241021007",
+     "source_field": "contract_amount",
+     "observed_at": "2026-11-30T19:18:04.878Z"
+    },
+    "current": {
+     "source_system": "passport_public_contracts",
+     "source_id": "passport_public_contracts:contract:02524S0005001:5227918",
+     "source_field": "current_amount",
+     "observed_at": "2026-12-02T02:10:04.344Z"
+    }
+   },
+   "related_counts": {
+    "agency_contract_count": 133,
+    "vendor_standing": {
+     "doing_business": "not_yet_joined",
+     "sbs_mwbe": "not_yet_joined",
+     "sca": "not_yet_joined",
+     "nys_dol": "not_yet_joined"
+    }
+   },
+   "fields": {
+    "procurement_id": "procurement:contract:CT102520258802328",
+    "canonical_href": "/procurements/procurement%3Acontract%3ACT102520258802328",
+    "procurement_stages": [
+     "award",
+     "registered"
+    ],
+    "primary_stage": "registered",
+    "source_observation_refs": [
+     "city_record:20241021007",
+     "passport_public_contracts:contract:02524S0005001:5227918"
+    ],
+    "request_id": "20241021007",
+    "start_date": "2023-07-01",
+    "end_date": "2025-12-31",
+    "agency_id": null,
+    "agency_name": "Law Department",
+    "short_title": "Janitorial and Cleaning Services",
+    "pin": "02524S0005001",
+    "contract_id": "CT102520258802328",
+    "contract_amount": 271961.46,
+    "vendor_name": "ABM INDUSTRY GROUPS LLC",
+    "official_url": null,
+    "selection_method_description": "Sole Source",
+    "process_states": [
+     "award",
+     "registered"
+    ],
+    "additional_description_1": "Law Department \u00b7 ABM INDUSTRY GROUPS LLC \u00b7 $271,961.46",
+    "notice_evidence": [
+     {
+      "request_id": "20241021007",
+      "type_of_notice_description": "Award",
+      "short_title": "Janitorial and Cleaning Services",
+      "additional_description_1": null,
+      "contact_name": null,
+      "start_date": "2024-10-25",
+      "href": "/notices/20241021007"
+     }
+    ],
+    "source_system": "shared_procurement_read_model",
+    "source_systems": [
+     "city_record",
+     "passport_public_contracts"
+    ]
+   },
+   "provenance": {
+    "identity": {
+     "exact": true,
+     "basis": "site/procurement_object_contract.mjs exact identity gate",
+     "canonical_id": "procurement:contract:CT102520258802328",
+     "prime_contract_ids": [
+      "CT102520258802328"
+     ],
+     "epins": [
+      "02524S0005001"
+     ]
+    },
+    "source_observations": [
+     {
+      "source_observation_ref": "city_record:20241021007",
+      "source_system": "city_record",
+      "source_id": "20241021007",
+      "ingested_at": "2026-11-30T19:18:04.878Z"
+     },
+     {
+      "source_observation_ref": "passport_public_contracts:contract:02524S0005001:5227918",
+      "source_system": "passport_public_contracts",
+      "source_id": "contract:02524S0005001:5227918",
+      "ingested_at": "2026-12-02T02:10:04.344Z"
+     }
+    ]
+   },
+   "coverage": {
+    "state": "observed",
+    "source_envelopes": {
+     "passport_public_contracts": {
+      "state": "observed",
+      "status": "available",
+      "generated_at": "2026-12-02T02:10:04.344Z",
+      "reason": null,
+      "source_row_count": 12795
+     },
+     "passport_public_rfx": {
+      "state": "not_published",
+      "status": "available",
+      "generated_at": "2026-12-02T02:10:04.344Z",
+      "reason": null,
+      "source_row_count": 0
+     },
+     "checkbook_contracts": {
+      "state": "not_published",
+      "status": "available",
+      "generated_at": "2026-12-02T02:10:04.344Z",
+      "reason": null,
+      "source_row_count": 9447
+     },
+     "checkbook_nycha_contracts": {
+      "state": "not_published",
+      "status": "available",
+      "generated_at": "2026-12-02T02:10:04.344Z",
+      "reason": null,
+      "source_row_count": 1
+     },
+     "checkbook_spending": {
+      "state": "not_published",
+      "status": "available",
+      "generated_at": "2026-12-02T02:10:04.344Z",
+      "reason": null,
+      "source_row_count": 0
+     },
+     "nys_contract_reporter": {
+      "state": "not_published",
+      "status": "available",
+      "generated_at": "2026-12-02T02:10:04.344Z",
+      "reason": null,
+      "source_row_count": 1
+     },
+     "mta_current_opportunities": {
+      "state": "not_published",
+      "status": "available",
+      "generated_at": "2026-12-02T02:10:04.344Z",
+      "reason": null,
+      "source_row_count": 1
+     },
+     "mta_bid_results": {
+      "state": "not_published",
+      "status": "available",
+      "generated_at": "2026-12-02T02:10:04.344Z",
+      "reason": null,
+      "source_row_count": 1
+     },
+     "mta_annual_contracts": {
+      "state": "not_published",
+      "status": "available",
+      "generated_at": "2026-12-02T02:10:04.344Z",
+      "reason": null,
+      "source_row_count": 1
+     },
+     "mta_cd_awards": {
+      "state": "not_published",
+      "status": "available",
+      "generated_at": "2026-12-02T02:10:04.344Z",
+      "reason": null,
+      "source_row_count": 1
+     },
+     "city_record": {
+      "state": "observed",
+      "status": "available",
+      "generated_at": "2026-12-02T02:10:04.344Z",
+      "reason": null,
+      "source_row_count": 12989
+     }
+    },
+    "not_published": [
+     "passport_public_rfx",
+     "checkbook_contracts",
+     "checkbook_nycha_contracts",
+     "checkbook_spending",
+     "nys_contract_reporter",
+     "mta_current_opportunities",
+     "mta_bid_results",
+     "mta_annual_contracts",
+     "mta_cd_awards"
+    ],
+    "not_observed": [],
+    "not_yet_joined": [],
+    "publication": {
+     "policy": "crol_notice_award_publication_v1",
+     "lookback_days": 365,
+     "amount_min_exclusive": 0,
+     "amount_max_exclusive": 10000000000,
+     "as_of": "2026-12-02",
+     "floor": "2025-12-02",
+     "row_cap": null,
+     "coverage": "City Record Award window (valid amount, last 365 days); not a citywide inventory",
+     "selected_rows": 35237,
+     "census_rows": {
+      "passport_contracts": 12795,
+      "checkbook_contracts": 10586,
+      "checkbook_nycha_contracts": 1
+     }
+    }
+   },
+   "freshness": {
+    "as_of": "2026-12-02T02:10:04.344Z",
+    "generated_at": "2026-12-02T02:10:04.344Z",
+    "checked_at": "2026-12-02T02:10:04.344Z",
+    "sources": {
+     "passport_public_contracts": "available",
+     "passport_public_rfx": "available",
+     "checkbook_contracts": "available",
+     "checkbook_nycha_contracts": "available",
+     "checkbook_spending": "available",
+     "nys_contract_reporter": "available",
+     "mta_current_opportunities": "available",
+     "mta_bid_results": "available",
+     "mta_annual_contracts": "available",
+     "mta_cd_awards": "available",
+     "city_record": "available"
+    }
+   },
+   "amount": {
+    "value": 150772,
+    "valid": true,
+    "validity_rule": "finite amount greater than 0 and less than $10,000,000,000"
+   }
+  }
+ ],
+ "total_matches": 2,
+ "pagination": {
+  "limit": 50,
+  "returned": 2,
+  "truncated": false,
+  "next_cursor": null
+ },
+ "freshness": {
+  "as_of": "2026-12-02T02:10:04.344Z",
+  "generated_at": "2026-12-02T02:10:04.344Z",
+  "checked_at": "2026-12-02T02:10:04.344Z",
+  "sources": {
+   "passport_public_contracts": "available",
+   "passport_public_rfx": "available",
+   "checkbook_contracts": "available",
+   "checkbook_nycha_contracts": "available",
+   "checkbook_spending": "available",
+   "nys_contract_reporter": "available",
+   "mta_current_opportunities": "available",
+   "mta_bid_results": "available",
+   "mta_annual_contracts": "available",
+   "mta_cd_awards": "available",
+   "city_record": "available"
+  }
+ },
+ "error": null
+}

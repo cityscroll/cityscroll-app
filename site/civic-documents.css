@@ -7156,3 +7156,165 @@ select {
     width: 100%;
   }
 }
+
+}
+
+/* ── Vendor document ──────────────────────────────────────────────────────
+   One flat dossier: name and action, three totals, the contracts themselves,
+   then a single provenance line. Contract rows sit directly under the totals
+   so the first record is visible without scrolling. */
+.vendor-document .node-back {
+  padding-inline: 0;
+}
+
+.vendor-document .vendor-hero {
+  padding-block: var(--space-4);
+}
+
+.vendor-document .vendor-hero h1 {
+  max-width: none;
+  font-size: clamp(1.75rem, 4.2vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -.02em;
+}
+
+.vendor-document .vendor-hero .node-lede {
+  margin-block-start: var(--space-2);
+}
+
+.vendor-document .vendor-hero .node-actions {
+  margin: 0;
+  padding-block: var(--space-3) 0;
+  border: 0;
+}
+
+.vendor-summary {
+  margin-block-start: var(--space-4);
+}
+
+.vendor-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.vendor-kpi {
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+
+.vendor-kpi dt {
+  color: var(--color-text-muted);
+  font: 700 .75rem/1.3 var(--font-label);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.vendor-kpi dd {
+  margin: 0;
+}
+
+.vendor-kpi .vendor-kpi-value {
+  margin-block-start: var(--space-1);
+  font: 600 1.5rem/1.2 var(--font-label);
+  overflow-wrap: anywhere;
+}
+
+.vendor-kpi .vendor-kpi-detail {
+  color: var(--color-text-muted);
+  font-size: .875rem;
+}
+
+.vendor-agency-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vendor-agency-list > li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-canvas);
+  font: 600 .9375rem/1.3 var(--font-label);
+}
+
+.vendor-agency-count {
+  color: var(--color-text-muted);
+  font-size: .8125rem;
+}
+
+.vendor-contracts {
+  margin-block-start: var(--space-5);
+}
+
+.vendor-contract-list {
+  max-width: none;
+}
+
+.vendor-contract-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-4);
+  margin-block-start: var(--space-1);
+  color: var(--color-text-soft);
+  font: 400 .9375rem/1.4 var(--font-label);
+}
+
+.vendor-contract-meta .vendor-amount {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.vendor-contract-meta .vendor-stage {
+  font-weight: 600;
+}
+
+.vendor-more,
+.vendor-state {
+  margin: var(--space-3) 0 0;
+  font: 600 .9375rem/1.4 var(--font-label);
+}
+
+.vendor-provenance {
+  max-width: var(--measure);
+  margin-block: var(--space-5) var(--space-6);
+  color: var(--color-text-muted);
+  font: 400 .8125rem/1.5 var(--font-label);
+}
+
+.vendor-provenance p {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .vendor-kpis {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .vendor-kpi {
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .vendor-kpi dt {
+    letter-spacing: .04em;
+  }
+
+  .vendor-kpi .vendor-kpi-value {
+    font-size: .875rem;
+    overflow-wrap: normal;
+    white-space: nowrap;
+  }
+}
