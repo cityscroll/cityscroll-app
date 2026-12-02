@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.city_record_meeting_notice_materialization.v1",
-  "generated_at": "2026-12-01T17:52:00.501Z",
-  "as_of": "2026-12-01",
+  "generated_at": "2026-12-02T12:33:56.261Z",
+  "as_of": "2026-12-02",
   "source": {
     "system": "city_record",
     "dataset_id": "dg92-zbpx",
@@ -17,49 +17,8 @@
     "agency_rules_type": "Public Hearings",
     "requires_event_date": true
   },
-  "row_count": 37,
+  "row_count": 34,
   "rows": [
-    {
-      "request_id": "20261109032",
-      "start_date": "2026-11-17T00:00:00.000",
-      "event_date": "2026-12-01T09:00:00.000",
-      "agency_name": "Landmarks Preservation Commission",
-      "type_of_notice_description": "Public Hearings",
-      "section_name": "Public Hearings and Meetings",
-      "short_title": "December 1, 2026, Public Hearing Agenda CR",
-      "street_address_1": "253 Broadway",
-      "street_address_2": "2nd Floor",
-      "city": "New York",
-      "state": "NY",
-      "zip_code": "10007",
-      "additional_description_1": "Title: December 1, 2026, Public Hearing Agenda CR Public Hearings and Meetings Section Landmarks Preservation Commission (LPC) Agency Name Preservation Agency Division 253 Broadway New York, NY 10007 Event Location 12/1/2026 9:00 AM Event Date and Time Current Status 11/17/2026 - 12/1/2026 Publication Date Public Hearings Notice Type Attachments 1 December 1 2026, Public Hearing Agenda CR",
-      "source_links": [
-        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=1&requestId=20261109032&requestStatus=Current&documentId=44903"
-      ],
-      "document_links": [
-        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=1&requestId=20261109032&requestStatus=Current&documentId=44903"
-      ]
-    },
-    {
-      "request_id": "20261118006",
-      "start_date": "2026-11-24T00:00:00.000",
-      "event_date": "2026-12-01T10:00:00.000",
-      "agency_name": "Borough President - Bronx",
-      "type_of_notice_description": "Public Hearings",
-      "section_name": "Public Hearings and Meetings",
-      "short_title": "Bronx Borough President Public Hearing Notice \u001a ELURP Application: HPD 270002 PPX \u001a 1605 Nelson Avenue (HPD ELURP)",
-      "additional_description_1": "<p style='text-align:justify'><span style='font-size:12pt'><strong><span style='font-size:9.0pt'>A VIRTUAL PUBLIC HEARING IS BEING CALLED </span></strong><span style='font-size:9.0pt'>by the President of the Borough of The Bronx, Honorable Vanessa L. Gibson. This public hearing will be held on Tuesday, December 1, 2026 commencing at 10:00 a.m.  The public hearing may be accessed virtually using the link provided:</span></span></p><p> </p><p><span style='font-size:12pt'><span style='font-size:9.0pt'>https://bit.ly/1605Nelson</span></span></p><p><span style='font-size:12pt'><span style='font-size:9.0pt'>Meeting ID: 271 492 632 764 742  </span></span></p><p><span style='font-size:12pt'><span style='font-size:9.0pt'>Passcode: Ks7pN7hE</span></span></p><p> </p><p style='text-align:justify'><span style='font-size:12pt'><span style='font-size:9.0pt'>Or call in: 646-561-8032</span></span></p><p style='text-align:justify'><span style='font-size:12pt'><span style='font-size:9.0pt'>Conference ID: 468 601 675#</span></span></p><p> </p><p style='text-align:justify'><span style='font-size:12pt'><span style='font-size:9.0pt'>Please submit any written testimony to: publictestimony@bronxbp.nyc.gov. Written testimony will always be accepted, but only testimony received by Friday, December 4<sup>th</sup> will be considered for the Borough President\u001as recommendation.</span></span></p><p style='text-align:justify'> </p><p style='text-align:justify'><span style='font-size:12pt'><strong><span style='font-size:9.0pt'>APPLICATION NO: HPD 270002 PPX \u001a 1605 Nelson Avenue (HPD ELURP)</span></strong></span></p><p style='text-align:justify'> </p><p style='text-align:justify'><span style='font-size:12pt'><strong><span style='font-size:9.0pt'>IN THE MATTER OF</span></strong><span style='font-size:9.0pt'> an application submitted by the Department of Housing Preservation and Development (HPD) pursuant to Section 197-e of the New York City Charter for the disposition of city-owned property located at 1605 Nelson Avenue (Block 2876, Lot 55) to facilitate an affordable housing project, Borough of The Bronx, Community District 5.</span></span></p><p style='text-align:justify'> </p><p style='text-align:justify'><span style='font-size:12pt'><span style='font-size:9.0pt'>The full proposal can be accessed on the Zoning Application Portal: </span></span><span style='font-size:12pt'><span style='font-size:9.0pt'>https://zap.planning.nyc.gov/projects/2027X0226 </span></span></p><p style='text-align:justify'> </p><p style='text-align:justify'><span style='font-size:12pt'><span style='font-size:9.0pt'>Please direct any questions concerning this hearing to the Office of The Bronx Borough President: bxbpplanning@bronxbp.nyc.gov.</span></span></p>"
-    },
-    {
-      "request_id": "20261118007",
-      "start_date": "2026-11-24T00:00:00.000",
-      "event_date": "2026-12-01T10:00:00.000",
-      "agency_name": "Borough President - Bronx",
-      "type_of_notice_description": "Public Hearings",
-      "section_name": "Public Hearings and Meetings",
-      "short_title": "Bronx Borough President Public Hearing Notice \u001a ELURP Application: HPD 260002 PPX \u001a The Stemma (HPD ELURP)",
-      "additional_description_1": "<p style='text-align:justify'><span style='font-size:12pt'><span style='font-family:' times='' new='' roman',serif'=''><strong><span style='font-size:9.0pt'>A VIRTUAL PUBLIC HEARING IS BEING CALLED </span></strong><span style='font-size:9.0pt'>by the President of the Borough of The Bronx, Honorable Vanessa L. Gibson. This public hearing will be held on Tuesday, December 1, 2026, commencing at 11:00 a.m.  The public hearing may be accessed virtually using the link provided:</span></span></span></p><p> </p><p><span style='font-size:12pt'><span style='font-family:' times='' new='' roman',serif'=''><span style='font-size:9.0pt'>https://bit.ly/TheStemma </span></span></span></p><p><span style='font-size:12pt'><span style='font-family:' times='' new='' roman',serif'=''><span style='font-size:9.0pt'>Meeting ID: 255 068 706 514 731 4 </span></span></span></p><p><span style='font-size:12pt'><span style='font-family:' times='' new='' roman',serif'=''><span style='font-size:9.0pt'>Passcode: D6Dx3Zw9</span></span></span></p><p> </p><p style='text-align:justify'><span style='font-size:12pt'><span style='font-family:' times='' new='' roman',serif'=''><span style='font-size:9.0pt'>Or call in: 646-561-8032</span></span></span></p><p style='text-align:justify'><span style='font-size:12pt'><span style='font-family:' times='' new='' roman',serif'=''><span style='font-size:9.0pt'>Conference ID: 443 709 789#</span></span></span></p><p> </p><p style='text-align:justify'><span style='font-size:12pt'><span style='font-family:' times='' new='' roman',serif'=''><span style='font-size:9.0pt'>Please submit any written testimony to: publictestimony@bronxbp.nyc.gov. Written testimony will always be accepted, but only testimony received by Friday, December 4<sup>th</sup> will be considered for the Borough President\u001as recommendation.</span></span></span></p><p style='text-align:justify'> </p><p style='text-align:justify'><span style='font-size:12pt'><span style='font-family:' times='' new='' roman',serif'=''><strong><span style='font-size:9.0pt'>APPLICATION NO: HPD 260002 PPX \u001a The Stemma (HPD ELURP)</span></strong></span></span></p><p style='text-align:justify'> </p><p style='text-align:justify'><span style='font-size:12pt'><span style='font-family:' times='' new='' roman',serif'=''><strong><span style='font-size:9.0pt'>IN THE MATTER OF</span></strong><span style='font-size:9.0pt'> an application submitted by the Department of Housing Preservation and Development (HPD) pursuant to Section 197-e of the New York City Charter for the disposition of city-owned property located at 1400 Stebbins Avenue (Block 2965, Lots 6, 7, 8, and 13) to facilitate an affordable housing project, Borough of The Bronx, Community District 3.</span></span></span></p><p style='text-align:justify'> </p><p style='text-align:justify'><span style='font-size:12pt'><span style='font-family:' times='' new='' roman',serif'=''><span style='font-size:9.0pt'>The full proposal can be accessed on the Zoning Application Portal: </span></span></span><span style='font-size:12pt'><span style='font-family:' times='' new='' roman',serif'=''><span style='font-size:9.0pt'>https://zap.planning.nyc.gov/projects/2027X0198</span></span></span></p><p style='text-align:justify'> </p><p style='text-align:justify'><span style='font-size:12pt'><span style='font-family:' times='' new='' roman',serif'=''><span style='font-size:9.0pt'>Please direct any questions concerning this hearing to the Office of The Bronx Borough President: bxbpplanning@bronxbp.nyc.gov.</span></span></span></p>"
-    },
     {
       "request_id": "20261020014",
       "start_date": "2026-11-24T00:00:00.000",
@@ -296,12 +255,12 @@
       "city": "New York",
       "state": "NY",
       "zip_code": "10007",
-      "additional_description_1": "Title: BUSINESS INTEGRITY COMMISSION MEETING Public Hearings and Meetings Section Business Integrity Commission (BIC) Agency Name 100 Church Street New York, NY 10007 Event Location 12/8/2026 11:00 AM Event Date and Time Current Status 12/1/2026 Publication Date Meeting Notice Type Attachments 1 December 8 2026 BIC Commission Meeting City Record Notice",
+      "additional_description_1": "Title: BUSINESS INTEGRITY COMMISSION MEETING Public Hearings and Meetings Section Business Integrity Commission (BIC) Agency Name 100 Church Street New York, NY 10007 Event Location 12/8/2026 11:00 AM Event Date and Time Archived Status 12/1/2026 Publication Date Meeting Notice Type Attachments 1 December 8 2026 BIC Commission Meeting City Record Notice",
       "source_links": [
-        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=1&requestId=20261123014&requestStatus=Current&documentId=44955"
+        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=1&requestId=20261123014&requestStatus=Archived&documentId=44955"
       ],
       "document_links": [
-        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=1&requestId=20261123014&requestStatus=Current&documentId=44955"
+        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=1&requestId=20261123014&requestStatus=Archived&documentId=44955"
       ]
     },
     {
@@ -545,12 +504,12 @@
       "type_of_notice_description": "Public Hearings",
       "section_name": "Agency Rules",
       "short_title": "DSNY Proposed Rule Relating to Commercial Organics",
-      "additional_description_1": "Title: DSNY Proposed Rule Relating to Commercial Organics Agency Rules Section Sanitation (DSNY) Agency Name Legal Affairs Agency Division 1/5/2027 10:00 AM Event Date and Time Accessibility questions: Edna Luna, 646-884-4996, eluna@dsny.nyc.gov, by Tuesday, December 29, 2026 5:00 PM Accessibility Current Status 12/1/2026 Publication Date Public Hearings Notice Type Attachments 1 DSNY Proposed Rule Relating to Commercial Organics",
+      "additional_description_1": "Title: DSNY Proposed Rule Relating to Commercial Organics Agency Rules Section Sanitation (DSNY) Agency Name Legal Affairs Agency Division 1/5/2027 10:00 AM Event Date and Time Accessibility questions: Edna Luna, 646-884-4996, eluna@dsny.nyc.gov, by Tuesday, December 29, 2026 5:00 PM Accessibility Archived Status 12/1/2026 Publication Date Public Hearings Notice Type Attachments 1 DSNY Proposed Rule Relating to Commercial Organics",
       "source_links": [
-        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=4&requestId=20261123015&requestStatus=Current&documentId=44956"
+        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=4&requestId=20261123015&requestStatus=Archived&documentId=44956"
       ],
       "document_links": [
-        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=4&requestId=20261123015&requestStatus=Current&documentId=44956"
+        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=4&requestId=20261123015&requestStatus=Archived&documentId=44956"
       ]
     },
     {

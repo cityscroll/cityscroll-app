@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "delivery_tier": "resident-snapshot",
-  "generated_at": "2026-12-01T17:52:20.728Z",
+  "generated_at": "2026-12-02T12:35:11.350Z",
   "source_vintages": {
-    "default_open": "2026-12-01T17:52:20.728Z",
+    "default_open": "2026-12-02T12:34:14.044Z",
     "domain_observations": "2026-08-03T22:31:10.617Z",
-    "award_warehouse": "2026-11-30T19:18:04.878Z"
+    "award_warehouse": "2026-12-02T12:35:11.350Z"
   },
   "count": 380,
   "rows": [
@@ -172,7 +172,7 @@
       "due_date": "2026-12-10T10:00:00.000",
       "selection_method_description": "Competitive Sealed Bids",
       "raw_title": "SMD Services IDIQ Contract for MAINTENANCE, SERVICE AND REPAIR OF EMERGENCY BACK-UP GENERATORS, AT VARIOUS NYCHA DEVELOPMENTS, CITYWIDE",
-      "display_title": "SMD Services IDIQ Contract for MAINTENANCE, SERVICE AND REPAIR OF EMERGENCY BACK-UP GENERATORS, AT VARIOUS NYCHA DEVELOPMENTS, CITYWIDE",
+      "display_title": "Smd Services IDIQ Contract for Maintenance, Service and Repair of Emergency Back-Up Generators, at Various NYCHA Developments, Citywide",
       "identifiers": {
         "pin": "528491",
         "epin": null,
@@ -343,7 +343,7 @@
       "due_date": "2026-12-04T14:00:00.000",
       "selection_method_description": "Competitive Sealed Proposals",
       "raw_title": "84127P0002-TD/CSS for Meridian Road over Stream North of Long Island Expressway, Borough of Queens",
-      "display_title": "for Meridian Road over Stream North of Long Island Expressway, Borough of Queens",
+      "display_title": "TD/CSS for Meridian Road over Stream North of Long Island Expressway, Borough of Queens",
       "identifiers": {
         "pin": "84127P0002",
         "epin": null,
@@ -419,7 +419,7 @@
       "due_date": "2026-12-07T15:00:00.000",
       "selection_method_description": "Competitive Sealed Proposals",
       "raw_title": "07227P0001-Modernized Commissary Operations",
-      "display_title": "Commissary Operations",
+      "display_title": "Modernized Commissary Operations",
       "identifiers": {
         "pin": "07227P0001",
         "epin": null,
@@ -476,7 +476,7 @@
       "due_date": "2026-12-03T10:00:00.000",
       "selection_method_description": "Competitive Sealed Bids",
       "raw_title": "Bid Extension: INDEFINITE DELIVERY INDEFINITE QUANTITY (IDIQ) CONTRACT FOR JOB ORDER CONTRACT (JOC) PLUMBING SERVICES AT VARIOUS NYCHA DEVELOPMENTS AND FACILITIES CITYWIDE WITH BOROUGH OF MANHATTAN NEIGHBORHOOD #9 FOCUS",
-      "display_title": "Bid Extension: INDEFINITE DELIVERY INDEFINITE QUANTITY (IDIQ) CONTRACT FOR JOB ORDER CONTRACT (JOC) PLUMBING SERVICES AT VARIOUS NYCHA DEVELOPMENTS AND FACILITIES CITYWIDE WITH BOROUGH OF MANHATTAN NEIGHBORHOOD #9 FOCUS",
+      "display_title": "Bid Extension: Indefinite Delivery Indefinite Quantity (IDIQ) Contract for Job Order Contract (JOC) Plumbing Services at Various NYCHA Developments and Facilities Citywide with Borough of Manhattan Neighborhood #9 Focus",
       "identifiers": {
         "pin": "515813-2",
         "epin": null,
@@ -495,7 +495,7 @@
       "due_date": "2026-12-04T14:00:00.000",
       "selection_method_description": "Request for Proposals",
       "raw_title": "Bid Extension: Bid Extension #2: SMD_PS_RFP 528414_ FERAL CAT TRAP, NEUTER & RELEASE SERVICES",
-      "display_title": "Bid Extension: Bid Extension #2: SMD_PS_RFP 528414_ FERAL CAT TRAP, NEUTER & RELEASE SERVICES",
+      "display_title": "Bid Extension: Bid Extension #2: Smd_Ps_RFP 528414_ Feral Cat Trap, Neuter & Release Services",
       "identifiers": {
         "pin": "523414",
         "epin": null,
@@ -514,10 +514,10 @@
       "due_date": "2026-12-10T10:30:00.000",
       "selection_method_description": "Competitive Sealed Bids",
       "raw_title": "Bid Extension: 85727B0029-2700014 - Stump Grinder - PARKS",
-      "display_title": "Bid Extension: 85727B0029-2700014 - Stump Grinder - PARKS",
+      "display_title": "Bid Extension: Stump Grinder - PARKS",
       "identifiers": {
         "pin": "85727B0029",
-        "epin": null,
+        "epin": "85727B0029-2700014",
         "contract_id": null,
         "request_id": "20261006017"
       }
@@ -533,10 +533,10 @@
       "due_date": "2026-12-03T10:30:00.000",
       "selection_method_description": "Competitive Sealed Bids",
       "raw_title": "Bid Extension: 85727B0025-2600092 - Apparatus, 2000GPM Pumper - FDNY",
-      "display_title": "Bid Extension: 85727B0025-2600092 - Apparatus, 2000GPM Pumper - FDNY",
+      "display_title": "Bid Extension: Apparatus, 2000GPM Pumper - FDNY",
       "identifiers": {
         "pin": "85727B0025",
-        "epin": null,
+        "epin": "85727B0025-2600092",
         "contract_id": null,
         "request_id": "20261002033"
       }
@@ -552,7 +552,7 @@
       "due_date": "2026-12-08T10:00:00.000",
       "selection_method_description": "Competitive Sealed Bids",
       "raw_title": "Bid Extension: 82627B0004-BEDC OB-144A: Total Residual Chlorine (TRC) Optimization at the Oakwood Beach Wastewater Resource Recovery Facility (WRRF)",
-      "display_title": "Bid Extension: 82627B0004-BEDC OB-144A: Total Residual Chlorine (TRC) Optimization at the Oakwood Beach Wastewater Resource Recovery Facility (WRRF)",
+      "display_title": "Bid Extension: OB-144A: Total Residual Chlorine (TRC) Optimization at the Oakwood Beach Wastewater Resource Recovery Facility (WRRF)",
       "identifiers": {
         "pin": "82627B0004",
         "epin": null,
@@ -628,7 +628,7 @@
       "due_date": "2026-12-10T10:00:00.000",
       "selection_method_description": "Competitive Sealed Bids/Pre-Qualified List",
       "raw_title": "Bid Extension: 82626B0065-BEDC - CSO-GC-SFS-OH-CP3 Construction of CSO Facilities for Gowanus Canal",
-      "display_title": "Bid Extension: 82626B0065-BEDC - CSO-GC-SFS-OH-CP3 Construction of CSO Facilities for Gowanus Canal",
+      "display_title": "Bid Extension: CSO-GC-SFS-OH-CP3 Construction of CSO Facilities for Gowanus Canal",
       "identifiers": {
         "pin": "82626B0065",
         "epin": null,
@@ -704,7 +704,7 @@
       "due_date": "2026-12-09T14:00:00.000",
       "selection_method_description": "Competitive Sealed Proposals",
       "raw_title": "Bid Extension: 85625P0004-RFP Appraisal of Real Estate",
-      "display_title": "Bid Extension: 85625P0004-RFP Appraisal of Real Estate",
+      "display_title": "Bid Extension: Appraisal of Real Estate",
       "identifiers": {
         "pin": "85625P0004",
         "epin": null,

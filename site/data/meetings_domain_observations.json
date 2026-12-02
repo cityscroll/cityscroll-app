@@ -14,7 +14,7 @@
   "domain": "meetings",
   "title": "Meetings domain observations for entity intelligence",
   "description": "City Record Public Hearings and Meetings rows (and Agency Rules public hearings with event_date) for offline meeting and entity-intelligence materialization. Meeting notice fields are retained for the canonical read model; bounded person-level votes live in the people domain snapshot (by_person from meeting-outcomes).",
-  "retrieved_at": "2026-12-01T18:05:39.873Z",
+  "retrieved_at": "2026-12-02T12:53:21.200Z",
   "window_days": 180,
   "source": {
     "system": "city_record",
@@ -25,54 +25,6 @@
   "row_count": 120,
   "agency_count": 36,
   "rows": [
-    {
-      "request_id": "20261104028",
-      "meeting_id": "meeting:city_record:20261104028",
-      "agency_name": "Comptroller",
-      "short_title": "CITY OF NEW YORK AUDIT COMMITTEE MEETING",
-      "start_date": "2026-12-01T00:00:00.000",
-      "event_date": "2027-12-08T09:30:00.000",
-      "type_of_notice_description": "Meeting",
-      "section_name": "Public Hearings and Meetings",
-      "street_address_1": "1 Centre Street",
-      "street_address_2": "10th Floor North, Room 1005",
-      "city": "New York",
-      "state": "NY",
-      "zip_code": "10007",
-      "building_name": "The David N. Dinkins Municipal Building",
-      "source_system": "city_record",
-      "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261104028",
-      "matter_subject": {
-        "schema": "cityscroll.meeting_matter_stamp.v1",
-        "subject_tokens": [],
-        "matter_ids": []
-      },
-      "affected_area": {
-        "scope": "local",
-        "boroughs": [
-          "Manhattan"
-        ],
-        "addresses": [
-          "30 A.M. at 1 Centre Street",
-          "1 Centre Street, 10th Floor North, Room 1005, New York, NY, 10007"
-        ],
-        "derivation": {
-          "methods": [
-            "venue_line",
-            "venue_column"
-          ],
-          "confidence": 0.7,
-          "role": "venue",
-          "evidence": [
-            "30 A.M. at 1 Centre Street",
-            "1 Centre Street, 10th Floor North, Room 1005, New York, NY, 10007"
-          ]
-        },
-        "confidence_tier": "derived",
-        "source": "venue"
-      }
-    },
     {
       "request_id": "20261124015",
       "meeting_id": "meeting:city_record:20261124015",
@@ -111,6 +63,116 @@
           "role": "venue",
           "evidence": [
             "253 Broadway, 2nd Floor, New York, NY, 10007"
+          ]
+        },
+        "confidence_tier": "derived",
+        "source": "venue"
+      }
+    },
+    {
+      "request_id": "20261123015",
+      "meeting_id": "meeting:city_record:20261123015",
+      "agency_name": "Sanitation",
+      "short_title": "DSNY Proposed Rule Relating to Commercial Organics",
+      "start_date": "2026-12-01T00:00:00.000",
+      "event_date": "2027-01-05T10:00:00.000",
+      "type_of_notice_description": "Public Hearings",
+      "section_name": "Agency Rules",
+      "source_system": "city_record",
+      "meeting_origin": "city_record_notice",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261123015",
+      "matter_subject": {
+        "schema": "cityscroll.meeting_matter_stamp.v1",
+        "subject_tokens": [],
+        "matter_ids": []
+      },
+      "affected_area": {
+        "scope": "unlocated",
+        "unlocated_reason": "body_place_omitted",
+        "virtual_only": false
+      }
+    },
+    {
+      "request_id": "20261123014",
+      "meeting_id": "meeting:city_record:20261123014",
+      "agency_name": "Business Integrity Commission",
+      "short_title": "BUSINESS INTEGRITY COMMISSION MEETING",
+      "start_date": "2026-12-01T00:00:00.000",
+      "event_date": "2026-12-08T11:00:00.000",
+      "type_of_notice_description": "Meeting",
+      "section_name": "Public Hearings and Meetings",
+      "street_address_1": "100 Church Street",
+      "city": "New York",
+      "state": "NY",
+      "zip_code": "10007",
+      "source_system": "city_record",
+      "meeting_origin": "city_record_notice",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261123014",
+      "matter_subject": {
+        "schema": "cityscroll.meeting_matter_stamp.v1",
+        "subject_tokens": [],
+        "matter_ids": []
+      },
+      "affected_area": {
+        "scope": "local",
+        "boroughs": [
+          "Manhattan"
+        ],
+        "addresses": [
+          "100 Church Street, New York, NY, 10007"
+        ],
+        "derivation": {
+          "methods": [
+            "venue_column"
+          ],
+          "confidence": 0.65,
+          "role": "venue",
+          "evidence": [
+            "100 Church Street, New York, NY, 10007"
+          ]
+        },
+        "confidence_tier": "derived",
+        "source": "venue"
+      }
+    },
+    {
+      "request_id": "20261124049",
+      "meeting_id": "meeting:city_record:20261124049",
+      "agency_name": "City Planning Commission",
+      "short_title": "City Planning Commission Public Hearing Ad",
+      "start_date": "2026-12-01T00:00:00.000",
+      "event_date": "2026-12-16T10:00:00.000",
+      "type_of_notice_description": "Public Hearings",
+      "section_name": "Public Hearings and Meetings",
+      "street_address_1": "120 Broadway",
+      "street_address_2": "Lower Level",
+      "city": "New York",
+      "state": "NY",
+      "zip_code": "10271",
+      "source_system": "city_record",
+      "meeting_origin": "city_record_notice",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261124049",
+      "matter_subject": {
+        "schema": "cityscroll.meeting_matter_stamp.v1",
+        "subject_tokens": [],
+        "matter_ids": []
+      },
+      "affected_area": {
+        "scope": "local",
+        "boroughs": [
+          "Manhattan"
+        ],
+        "addresses": [
+          "120 Broadway, Lower Level, New York, NY, 10271"
+        ],
+        "derivation": {
+          "methods": [
+            "venue_column"
+          ],
+          "confidence": 0.65,
+          "role": "venue",
+          "evidence": [
+            "120 Broadway, Lower Level, New York, NY, 10271"
           ]
         },
         "confidence_tier": "derived",
@@ -194,6 +256,54 @@
       }
     },
     {
+      "request_id": "20261104028",
+      "meeting_id": "meeting:city_record:20261104028",
+      "agency_name": "Comptroller",
+      "short_title": "CITY OF NEW YORK AUDIT COMMITTEE MEETING",
+      "start_date": "2026-12-01T00:00:00.000",
+      "event_date": "2027-12-08T09:30:00.000",
+      "type_of_notice_description": "Meeting",
+      "section_name": "Public Hearings and Meetings",
+      "street_address_1": "1 Centre Street",
+      "street_address_2": "10th Floor North, Room 1005",
+      "city": "New York",
+      "state": "NY",
+      "zip_code": "10007",
+      "building_name": "The David N. Dinkins Municipal Building",
+      "source_system": "city_record",
+      "meeting_origin": "city_record_notice",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261104028",
+      "matter_subject": {
+        "schema": "cityscroll.meeting_matter_stamp.v1",
+        "subject_tokens": [],
+        "matter_ids": []
+      },
+      "affected_area": {
+        "scope": "local",
+        "boroughs": [
+          "Manhattan"
+        ],
+        "addresses": [
+          "30 A.M. at 1 Centre Street",
+          "1 Centre Street, 10th Floor North, Room 1005, New York, NY, 10007"
+        ],
+        "derivation": {
+          "methods": [
+            "venue_line",
+            "venue_column"
+          ],
+          "confidence": 0.7,
+          "role": "venue",
+          "evidence": [
+            "30 A.M. at 1 Centre Street",
+            "1 Centre Street, 10th Floor North, Room 1005, New York, NY, 10007"
+          ]
+        },
+        "confidence_tier": "derived",
+        "source": "venue"
+      }
+    },
+    {
       "request_id": "20261124019",
       "meeting_id": "meeting:city_record:20261124019",
       "agency_name": "Health and Mental Hygiene",
@@ -245,116 +355,6 @@
         },
         "confidence_tier": "derived",
         "source": "venue"
-      }
-    },
-    {
-      "request_id": "20261124049",
-      "meeting_id": "meeting:city_record:20261124049",
-      "agency_name": "City Planning Commission",
-      "short_title": "City Planning Commission Public Hearing Ad",
-      "start_date": "2026-12-01T00:00:00.000",
-      "event_date": "2026-12-16T10:00:00.000",
-      "type_of_notice_description": "Public Hearings",
-      "section_name": "Public Hearings and Meetings",
-      "street_address_1": "120 Broadway",
-      "street_address_2": "Lower Level",
-      "city": "New York",
-      "state": "NY",
-      "zip_code": "10271",
-      "source_system": "city_record",
-      "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261124049",
-      "matter_subject": {
-        "schema": "cityscroll.meeting_matter_stamp.v1",
-        "subject_tokens": [],
-        "matter_ids": []
-      },
-      "affected_area": {
-        "scope": "local",
-        "boroughs": [
-          "Manhattan"
-        ],
-        "addresses": [
-          "120 Broadway, Lower Level, New York, NY, 10271"
-        ],
-        "derivation": {
-          "methods": [
-            "venue_column"
-          ],
-          "confidence": 0.65,
-          "role": "venue",
-          "evidence": [
-            "120 Broadway, Lower Level, New York, NY, 10271"
-          ]
-        },
-        "confidence_tier": "derived",
-        "source": "venue"
-      }
-    },
-    {
-      "request_id": "20261123014",
-      "meeting_id": "meeting:city_record:20261123014",
-      "agency_name": "Business Integrity Commission",
-      "short_title": "BUSINESS INTEGRITY COMMISSION MEETING",
-      "start_date": "2026-12-01T00:00:00.000",
-      "event_date": "2026-12-08T11:00:00.000",
-      "type_of_notice_description": "Meeting",
-      "section_name": "Public Hearings and Meetings",
-      "street_address_1": "100 Church Street",
-      "city": "New York",
-      "state": "NY",
-      "zip_code": "10007",
-      "source_system": "city_record",
-      "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261123014",
-      "matter_subject": {
-        "schema": "cityscroll.meeting_matter_stamp.v1",
-        "subject_tokens": [],
-        "matter_ids": []
-      },
-      "affected_area": {
-        "scope": "local",
-        "boroughs": [
-          "Manhattan"
-        ],
-        "addresses": [
-          "100 Church Street, New York, NY, 10007"
-        ],
-        "derivation": {
-          "methods": [
-            "venue_column"
-          ],
-          "confidence": 0.65,
-          "role": "venue",
-          "evidence": [
-            "100 Church Street, New York, NY, 10007"
-          ]
-        },
-        "confidence_tier": "derived",
-        "source": "venue"
-      }
-    },
-    {
-      "request_id": "20261123015",
-      "meeting_id": "meeting:city_record:20261123015",
-      "agency_name": "Sanitation",
-      "short_title": "DSNY Proposed Rule Relating to Commercial Organics",
-      "start_date": "2026-12-01T00:00:00.000",
-      "event_date": "2027-01-05T10:00:00.000",
-      "type_of_notice_description": "Public Hearings",
-      "section_name": "Agency Rules",
-      "source_system": "city_record",
-      "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261123015",
-      "matter_subject": {
-        "schema": "cityscroll.meeting_matter_stamp.v1",
-        "subject_tokens": [],
-        "matter_ids": []
-      },
-      "affected_area": {
-        "scope": "unlocated",
-        "unlocated_reason": "body_place_omitted",
-        "virtual_only": false
       }
     },
     {
@@ -428,6 +428,37 @@
         },
         "confidence_tier": "strong",
         "source": "matter"
+      }
+    },
+    {
+      "request_id": "20261110021",
+      "meeting_id": "meeting:city_record:20261110021",
+      "agency_name": "Independent Budget Office",
+      "short_title": "IBO Advisory Committee Meeting",
+      "start_date": "2026-11-30T00:00:00.000",
+      "event_date": "2026-12-16T08:00:00.000",
+      "type_of_notice_description": "Meeting",
+      "section_name": "Public Hearings and Meetings",
+      "source_system": "city_record",
+      "meeting_origin": "city_record_notice",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261110021",
+      "matter_subject": {
+        "schema": "cityscroll.meeting_matter_stamp.v1",
+        "subject_tokens": [
+          "advisory",
+          "meets",
+          "every",
+          "quarter",
+          "discuss",
+          "fiscal",
+          "conditions"
+        ],
+        "matter_ids": []
+      },
+      "affected_area": {
+        "scope": "unlocated",
+        "unlocated_reason": "virtual_only",
+        "virtual_only": true
       }
     },
     {
@@ -569,37 +600,6 @@
         },
         "confidence_tier": "strong",
         "source": "matter"
-      }
-    },
-    {
-      "request_id": "20261110021",
-      "meeting_id": "meeting:city_record:20261110021",
-      "agency_name": "Independent Budget Office",
-      "short_title": "IBO Advisory Committee Meeting",
-      "start_date": "2026-11-30T00:00:00.000",
-      "event_date": "2026-12-16T08:00:00.000",
-      "type_of_notice_description": "Meeting",
-      "section_name": "Public Hearings and Meetings",
-      "source_system": "city_record",
-      "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261110021",
-      "matter_subject": {
-        "schema": "cityscroll.meeting_matter_stamp.v1",
-        "subject_tokens": [
-          "advisory",
-          "meets",
-          "every",
-          "quarter",
-          "discuss",
-          "fiscal",
-          "conditions"
-        ],
-        "matter_ids": []
-      },
-      "affected_area": {
-        "scope": "unlocated",
-        "unlocated_reason": "virtual_only",
-        "virtual_only": true
       }
     },
     {
@@ -849,6 +849,53 @@
       }
     },
     {
+      "request_id": "20261117022",
+      "meeting_id": "meeting:city_record:20261117022",
+      "agency_name": "Procurement Policy Board",
+      "short_title": "Procurement Policy Board (PPB) Meeting Notice",
+      "start_date": "2026-11-24T00:00:00.000",
+      "event_date": "2026-12-10T14:00:00.000",
+      "type_of_notice_description": "Meeting",
+      "section_name": "Public Hearings and Meetings",
+      "street_address_1": "255 Greenwich Street",
+      "street_address_2": "9th Floor",
+      "city": "New York",
+      "state": "NY",
+      "zip_code": "10007",
+      "source_system": "city_record",
+      "meeting_origin": "city_record_notice",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261117022",
+      "matter_subject": {
+        "schema": "cityscroll.meeting_matter_stamp.v1",
+        "subject_tokens": [],
+        "matter_ids": []
+      },
+      "affected_area": {
+        "scope": "local",
+        "boroughs": [
+          "Manhattan"
+        ],
+        "addresses": [
+          "255 Greenwich Street",
+          "255 Greenwich Street, 9th Floor, New York, NY, 10007"
+        ],
+        "derivation": {
+          "methods": [
+            "venue_line",
+            "venue_column"
+          ],
+          "confidence": 0.7,
+          "role": "venue",
+          "evidence": [
+            "255 Greenwich Street",
+            "255 Greenwich Street, 9th Floor, New York, NY, 10007"
+          ]
+        },
+        "confidence_tier": "derived",
+        "source": "venue"
+      }
+    },
+    {
       "request_id": "20261118007",
       "meeting_id": "meeting:city_record:20261118007",
       "agency_name": "Borough President - Bronx",
@@ -934,93 +981,6 @@
         },
         "confidence_tier": "strong",
         "source": "matter"
-      }
-    },
-    {
-      "request_id": "20261020014",
-      "meeting_id": "meeting:city_record:20261020014",
-      "agency_name": "Office of Labor Relations",
-      "short_title": "City of New York Deferred Compensation Plan Board Meeting",
-      "start_date": "2026-11-24T00:00:00.000",
-      "event_date": "2026-12-02T10:00:00.000",
-      "type_of_notice_description": "Meeting",
-      "section_name": "Public Hearings and Meetings",
-      "source_system": "city_record",
-      "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261020014",
-      "matter_subject": {
-        "schema": "cityscroll.meeting_matter_stamp.v1",
-        "subject_tokens": [],
-        "matter_ids": []
-      },
-      "affected_area": {
-        "scope": "local",
-        "boroughs": [
-          "Manhattan"
-        ],
-        "addresses": [
-          "22 Cortlandt Street, 15th Floor, New York, NY 10007"
-        ],
-        "derivation": {
-          "methods": [
-            "venue_line"
-          ],
-          "confidence": 0.7,
-          "role": "venue",
-          "evidence": [
-            "meeting will be held at 22 Cortlandt Street, 15th Floor, New York, NY 10007",
-            "held at 22 Cortlandt Street, 15th Floor, New York, NY 10007"
-          ]
-        },
-        "confidence_tier": "derived",
-        "source": "venue"
-      }
-    },
-    {
-      "request_id": "20261117022",
-      "meeting_id": "meeting:city_record:20261117022",
-      "agency_name": "Procurement Policy Board",
-      "short_title": "Procurement Policy Board (PPB) Meeting Notice",
-      "start_date": "2026-11-24T00:00:00.000",
-      "event_date": "2026-12-10T14:00:00.000",
-      "type_of_notice_description": "Meeting",
-      "section_name": "Public Hearings and Meetings",
-      "street_address_1": "255 Greenwich Street",
-      "street_address_2": "9th Floor",
-      "city": "New York",
-      "state": "NY",
-      "zip_code": "10007",
-      "source_system": "city_record",
-      "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261117022",
-      "matter_subject": {
-        "schema": "cityscroll.meeting_matter_stamp.v1",
-        "subject_tokens": [],
-        "matter_ids": []
-      },
-      "affected_area": {
-        "scope": "local",
-        "boroughs": [
-          "Manhattan"
-        ],
-        "addresses": [
-          "255 Greenwich Street",
-          "255 Greenwich Street, 9th Floor, New York, NY, 10007"
-        ],
-        "derivation": {
-          "methods": [
-            "venue_line",
-            "venue_column"
-          ],
-          "confidence": 0.7,
-          "role": "venue",
-          "evidence": [
-            "255 Greenwich Street",
-            "255 Greenwich Street, 9th Floor, New York, NY, 10007"
-          ]
-        },
-        "confidence_tier": "derived",
-        "source": "venue"
       }
     },
     {
@@ -1112,6 +1072,92 @@
       }
     },
     {
+      "request_id": "20261020014",
+      "meeting_id": "meeting:city_record:20261020014",
+      "agency_name": "Office of Labor Relations",
+      "short_title": "City of New York Deferred Compensation Plan Board Meeting",
+      "start_date": "2026-11-24T00:00:00.000",
+      "event_date": "2026-12-02T10:00:00.000",
+      "type_of_notice_description": "Meeting",
+      "section_name": "Public Hearings and Meetings",
+      "source_system": "city_record",
+      "meeting_origin": "city_record_notice",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261020014",
+      "matter_subject": {
+        "schema": "cityscroll.meeting_matter_stamp.v1",
+        "subject_tokens": [],
+        "matter_ids": []
+      },
+      "affected_area": {
+        "scope": "local",
+        "boroughs": [
+          "Manhattan"
+        ],
+        "addresses": [
+          "22 Cortlandt Street, 15th Floor, New York, NY 10007"
+        ],
+        "derivation": {
+          "methods": [
+            "venue_line"
+          ],
+          "confidence": 0.7,
+          "role": "venue",
+          "evidence": [
+            "meeting will be held at 22 Cortlandt Street, 15th Floor, New York, NY 10007",
+            "held at 22 Cortlandt Street, 15th Floor, New York, NY 10007"
+          ]
+        },
+        "confidence_tier": "derived",
+        "source": "venue"
+      }
+    },
+    {
+      "request_id": "20261104001",
+      "meeting_id": "meeting:city_record:20261104001",
+      "agency_name": "Board of Education Retirement System",
+      "short_title": "BERS EXECUTIVE COMMITTEE MEETING",
+      "start_date": "2026-11-23T00:00:00.000",
+      "event_date": "2026-12-02T13:00:00.000",
+      "type_of_notice_description": "Meeting",
+      "section_name": "Public Hearings and Meetings",
+      "street_address_1": "55 Water Street",
+      "city": "New York",
+      "state": "NY",
+      "zip_code": "10041",
+      "source_system": "city_record",
+      "meeting_origin": "city_record_notice",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261104001",
+      "matter_subject": {
+        "schema": "cityscroll.meeting_matter_stamp.v1",
+        "subject_tokens": [],
+        "matter_ids": []
+      },
+      "affected_area": {
+        "scope": "local",
+        "boroughs": [
+          "Manhattan"
+        ],
+        "addresses": [
+          "55 Water Street",
+          "55 Water Street, New York, NY, 10041"
+        ],
+        "derivation": {
+          "methods": [
+            "venue_line",
+            "venue_column"
+          ],
+          "confidence": 0.7,
+          "role": "venue",
+          "evidence": [
+            "55 Water Street",
+            "55 Water Street, New York, NY, 10041"
+          ]
+        },
+        "confidence_tier": "derived",
+        "source": "venue"
+      }
+    },
+    {
       "request_id": "20261118005",
       "meeting_id": "meeting:city_record:20261118005",
       "agency_name": "Borough President - Bronx",
@@ -1191,29 +1237,6 @@
         },
         "confidence_tier": "strong",
         "source": "matter"
-      }
-    },
-    {
-      "request_id": "20260819015",
-      "meeting_id": "meeting:city_record:20260819015",
-      "agency_name": "Board Meetings",
-      "short_title": "BOARD MEETINGS",
-      "start_date": "2026-11-23T00:00:00.000",
-      "event_date": null,
-      "type_of_notice_description": "Meeting",
-      "section_name": "Public Hearings and Meetings",
-      "source_system": "city_record",
-      "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260819015",
-      "matter_subject": {
-        "schema": "cityscroll.meeting_matter_stamp.v1",
-        "subject_tokens": [],
-        "matter_ids": []
-      },
-      "affected_area": {
-        "scope": "unlocated",
-        "unlocated_reason": "external_board_page_needed",
-        "virtual_only": false
       }
     },
     {
@@ -1318,49 +1341,26 @@
       }
     },
     {
-      "request_id": "20261104001",
-      "meeting_id": "meeting:city_record:20261104001",
-      "agency_name": "Board of Education Retirement System",
-      "short_title": "BERS EXECUTIVE COMMITTEE MEETING",
+      "request_id": "20260819015",
+      "meeting_id": "meeting:city_record:20260819015",
+      "agency_name": "Board Meetings",
+      "short_title": "BOARD MEETINGS",
       "start_date": "2026-11-23T00:00:00.000",
-      "event_date": "2026-12-02T13:00:00.000",
+      "event_date": null,
       "type_of_notice_description": "Meeting",
       "section_name": "Public Hearings and Meetings",
-      "street_address_1": "55 Water Street",
-      "city": "New York",
-      "state": "NY",
-      "zip_code": "10041",
       "source_system": "city_record",
       "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261104001",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260819015",
       "matter_subject": {
         "schema": "cityscroll.meeting_matter_stamp.v1",
         "subject_tokens": [],
         "matter_ids": []
       },
       "affected_area": {
-        "scope": "local",
-        "boroughs": [
-          "Manhattan"
-        ],
-        "addresses": [
-          "55 Water Street",
-          "55 Water Street, New York, NY, 10041"
-        ],
-        "derivation": {
-          "methods": [
-            "venue_line",
-            "venue_column"
-          ],
-          "confidence": 0.7,
-          "role": "venue",
-          "evidence": [
-            "55 Water Street",
-            "55 Water Street, New York, NY, 10041"
-          ]
-        },
-        "confidence_tier": "derived",
-        "source": "venue"
+        "scope": "unlocated",
+        "unlocated_reason": "external_board_page_needed",
+        "virtual_only": false
       }
     },
     {
@@ -1523,42 +1523,26 @@
       }
     },
     {
-      "request_id": "20261112015",
-      "meeting_id": "meeting:city_record:20261112015",
-      "agency_name": "Housing Authority",
-      "short_title": "NYCHA Audit and Finance Committee Meeting.",
+      "request_id": "20261112013",
+      "meeting_id": "meeting:city_record:20261112013",
+      "agency_name": "Sanitation",
+      "short_title": "DSNY Proposed Amendment of Rules Relating to Recycling by City Agencies and Institutions",
       "start_date": "2026-11-19T00:00:00.000",
-      "event_date": "2026-12-03T10:00:00.000",
-      "type_of_notice_description": "Meeting",
-      "section_name": "Public Hearings and Meetings",
+      "event_date": "2026-12-21T10:00:00.000",
+      "type_of_notice_description": "Public Hearings",
+      "section_name": "Agency Rules",
       "source_system": "city_record",
       "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261112015",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261112013",
       "matter_subject": {
         "schema": "cityscroll.meeting_matter_stamp.v1",
         "subject_tokens": [],
         "matter_ids": []
       },
       "affected_area": {
-        "scope": "local",
-        "boroughs": [
-          "Manhattan"
-        ],
-        "addresses": [
-          "5 th Floor of 90 Church Street"
-        ],
-        "derivation": {
-          "methods": [
-            "venue_line"
-          ],
-          "confidence": 0.7,
-          "role": "venue",
-          "evidence": [
-            "5 th Floor of 90 Church Street"
-          ]
-        },
-        "confidence_tier": "derived",
-        "source": "venue"
+        "scope": "unlocated",
+        "unlocated_reason": "body_place_omitted",
+        "virtual_only": false
       }
     },
     {
@@ -1601,17 +1585,102 @@
       }
     },
     {
-      "request_id": "20261112013",
-      "meeting_id": "meeting:city_record:20261112013",
-      "agency_name": "Sanitation",
-      "short_title": "DSNY Proposed Amendment of Rules Relating to Recycling by City Agencies and Institutions",
+      "request_id": "20261112015",
+      "meeting_id": "meeting:city_record:20261112015",
+      "agency_name": "Housing Authority",
+      "short_title": "NYCHA Audit and Finance Committee Meeting.",
       "start_date": "2026-11-19T00:00:00.000",
-      "event_date": "2026-12-21T10:00:00.000",
-      "type_of_notice_description": "Public Hearings",
-      "section_name": "Agency Rules",
+      "event_date": "2026-12-03T10:00:00.000",
+      "type_of_notice_description": "Meeting",
+      "section_name": "Public Hearings and Meetings",
       "source_system": "city_record",
       "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261112013",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261112015",
+      "matter_subject": {
+        "schema": "cityscroll.meeting_matter_stamp.v1",
+        "subject_tokens": [],
+        "matter_ids": []
+      },
+      "affected_area": {
+        "scope": "local",
+        "boroughs": [
+          "Manhattan"
+        ],
+        "addresses": [
+          "5 th Floor of 90 Church Street"
+        ],
+        "derivation": {
+          "methods": [
+            "venue_line"
+          ],
+          "confidence": 0.7,
+          "role": "venue",
+          "evidence": [
+            "5 th Floor of 90 Church Street"
+          ]
+        },
+        "confidence_tier": "derived",
+        "source": "venue"
+      }
+    },
+    {
+      "request_id": "20261112005",
+      "meeting_id": "meeting:city_record:20261112005",
+      "agency_name": "Citywide Administrative Services",
+      "short_title": "List Appropriations, Fraud Investigator (31113) to Investigator (31105)",
+      "start_date": "2026-11-18T00:00:00.000",
+      "event_date": "2026-12-11T10:00:00.000",
+      "type_of_notice_description": "Public Hearings",
+      "section_name": "Public Hearings and Meetings",
+      "source_system": "city_record",
+      "meeting_origin": "city_record_notice",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261112005",
+      "matter_subject": {
+        "schema": "cityscroll.meeting_matter_stamp.v1",
+        "subject_tokens": [],
+        "matter_ids": []
+      },
+      "affected_area": {
+        "scope": "unlocated",
+        "unlocated_reason": "body_place_omitted",
+        "virtual_only": false
+      }
+    },
+    {
+      "request_id": "20261110024",
+      "meeting_id": "meeting:city_record:20261110024",
+      "agency_name": "Citywide Administrative Services",
+      "short_title": "Conflict of Interest Board, NYS Civil Service Commission Proposal",
+      "start_date": "2026-11-18T00:00:00.000",
+      "event_date": "2026-12-03T10:00:00.000",
+      "type_of_notice_description": "Public Hearings",
+      "section_name": "Public Hearings and Meetings",
+      "source_system": "city_record",
+      "meeting_origin": "city_record_notice",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261110024",
+      "matter_subject": {
+        "schema": "cityscroll.meeting_matter_stamp.v1",
+        "subject_tokens": [],
+        "matter_ids": []
+      },
+      "affected_area": {
+        "scope": "unlocated",
+        "unlocated_reason": "body_place_omitted",
+        "virtual_only": false
+      }
+    },
+    {
+      "request_id": "20261110022",
+      "meeting_id": "meeting:city_record:20261110022",
+      "agency_name": "Citywide Administrative Services",
+      "short_title": "Department of Citywide Administrative Services (868) - Urban Fellows",
+      "start_date": "2026-11-18T00:00:00.000",
+      "event_date": "2026-12-04T10:00:00.000",
+      "type_of_notice_description": "Public Hearings",
+      "section_name": "Public Hearings and Meetings",
+      "source_system": "city_record",
+      "meeting_origin": "city_record_notice",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261110022",
       "matter_subject": {
         "schema": "cityscroll.meeting_matter_stamp.v1",
         "subject_tokens": [],
@@ -1690,52 +1759,6 @@
       }
     },
     {
-      "request_id": "20261110022",
-      "meeting_id": "meeting:city_record:20261110022",
-      "agency_name": "Citywide Administrative Services",
-      "short_title": "Department of Citywide Administrative Services (868) - Urban Fellows",
-      "start_date": "2026-11-18T00:00:00.000",
-      "event_date": "2026-12-04T10:00:00.000",
-      "type_of_notice_description": "Public Hearings",
-      "section_name": "Public Hearings and Meetings",
-      "source_system": "city_record",
-      "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261110022",
-      "matter_subject": {
-        "schema": "cityscroll.meeting_matter_stamp.v1",
-        "subject_tokens": [],
-        "matter_ids": []
-      },
-      "affected_area": {
-        "scope": "unlocated",
-        "unlocated_reason": "body_place_omitted",
-        "virtual_only": false
-      }
-    },
-    {
-      "request_id": "20261110024",
-      "meeting_id": "meeting:city_record:20261110024",
-      "agency_name": "Citywide Administrative Services",
-      "short_title": "Conflict of Interest Board, NYS Civil Service Commission Proposal",
-      "start_date": "2026-11-18T00:00:00.000",
-      "event_date": "2026-12-03T10:00:00.000",
-      "type_of_notice_description": "Public Hearings",
-      "section_name": "Public Hearings and Meetings",
-      "source_system": "city_record",
-      "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261110024",
-      "matter_subject": {
-        "schema": "cityscroll.meeting_matter_stamp.v1",
-        "subject_tokens": [],
-        "matter_ids": []
-      },
-      "affected_area": {
-        "scope": "unlocated",
-        "unlocated_reason": "body_place_omitted",
-        "virtual_only": false
-      }
-    },
-    {
       "request_id": "20261109027",
       "meeting_id": "meeting:city_record:20261109027",
       "agency_name": "City Council",
@@ -1780,29 +1803,6 @@
       }
     },
     {
-      "request_id": "20261112005",
-      "meeting_id": "meeting:city_record:20261112005",
-      "agency_name": "Citywide Administrative Services",
-      "short_title": "List Appropriations, Fraud Investigator (31113) to Investigator (31105)",
-      "start_date": "2026-11-18T00:00:00.000",
-      "event_date": "2026-12-11T10:00:00.000",
-      "type_of_notice_description": "Public Hearings",
-      "section_name": "Public Hearings and Meetings",
-      "source_system": "city_record",
-      "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261112005",
-      "matter_subject": {
-        "schema": "cityscroll.meeting_matter_stamp.v1",
-        "subject_tokens": [],
-        "matter_ids": []
-      },
-      "affected_area": {
-        "scope": "unlocated",
-        "unlocated_reason": "body_place_omitted",
-        "virtual_only": false
-      }
-    },
-    {
       "request_id": "20261112003",
       "meeting_id": "meeting:city_record:20261112003",
       "agency_name": "Citywide Administrative Services",
@@ -1823,6 +1823,50 @@
         "scope": "unlocated",
         "unlocated_reason": "body_place_omitted",
         "virtual_only": false
+      }
+    },
+    {
+      "request_id": "20261109032",
+      "meeting_id": "meeting:city_record:20261109032",
+      "agency_name": "Landmarks Preservation Commission",
+      "short_title": "December 1, 2026, Public Hearing Agenda CR",
+      "start_date": "2026-11-17T00:00:00.000",
+      "event_date": "2026-12-01T09:00:00.000",
+      "type_of_notice_description": "Public Hearings",
+      "section_name": "Public Hearings and Meetings",
+      "street_address_1": "253 Broadway",
+      "street_address_2": "2nd Floor",
+      "city": "New York",
+      "state": "NY",
+      "zip_code": "10007",
+      "source_system": "city_record",
+      "meeting_origin": "city_record_notice",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261109032",
+      "matter_subject": {
+        "schema": "cityscroll.meeting_matter_stamp.v1",
+        "subject_tokens": [],
+        "matter_ids": []
+      },
+      "affected_area": {
+        "scope": "local",
+        "boroughs": [
+          "Manhattan"
+        ],
+        "addresses": [
+          "253 Broadway, 2nd Floor, New York, NY, 10007"
+        ],
+        "derivation": {
+          "methods": [
+            "venue_column"
+          ],
+          "confidence": 0.65,
+          "role": "venue",
+          "evidence": [
+            "253 Broadway, 2nd Floor, New York, NY, 10007"
+          ]
+        },
+        "confidence_tier": "derived",
+        "source": "venue"
       }
     },
     {
@@ -1870,47 +1914,26 @@
       }
     },
     {
-      "request_id": "20261109032",
-      "meeting_id": "meeting:city_record:20261109032",
-      "agency_name": "Landmarks Preservation Commission",
-      "short_title": "December 1, 2026, Public Hearing Agenda CR",
-      "start_date": "2026-11-17T00:00:00.000",
-      "event_date": "2026-12-01T09:00:00.000",
-      "type_of_notice_description": "Public Hearings",
+      "request_id": "20260819014",
+      "meeting_id": "meeting:city_record:20260819014",
+      "agency_name": "Board Meetings",
+      "short_title": "BOARD MEETINGS",
+      "start_date": "2026-11-16T00:00:00.000",
+      "event_date": null,
+      "type_of_notice_description": "Meeting",
       "section_name": "Public Hearings and Meetings",
-      "street_address_1": "253 Broadway",
-      "street_address_2": "2nd Floor",
-      "city": "New York",
-      "state": "NY",
-      "zip_code": "10007",
       "source_system": "city_record",
       "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261109032",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260819014",
       "matter_subject": {
         "schema": "cityscroll.meeting_matter_stamp.v1",
         "subject_tokens": [],
         "matter_ids": []
       },
       "affected_area": {
-        "scope": "local",
-        "boroughs": [
-          "Manhattan"
-        ],
-        "addresses": [
-          "253 Broadway, 2nd Floor, New York, NY, 10007"
-        ],
-        "derivation": {
-          "methods": [
-            "venue_column"
-          ],
-          "confidence": 0.65,
-          "role": "venue",
-          "evidence": [
-            "253 Broadway, 2nd Floor, New York, NY, 10007"
-          ]
-        },
-        "confidence_tier": "derived",
-        "source": "venue"
+        "scope": "unlocated",
+        "unlocated_reason": "external_board_page_needed",
+        "virtual_only": false
       }
     },
     {
@@ -1961,29 +1984,6 @@
       }
     },
     {
-      "request_id": "20260819014",
-      "meeting_id": "meeting:city_record:20260819014",
-      "agency_name": "Board Meetings",
-      "short_title": "BOARD MEETINGS",
-      "start_date": "2026-11-16T00:00:00.000",
-      "event_date": null,
-      "type_of_notice_description": "Meeting",
-      "section_name": "Public Hearings and Meetings",
-      "source_system": "city_record",
-      "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260819014",
-      "matter_subject": {
-        "schema": "cityscroll.meeting_matter_stamp.v1",
-        "subject_tokens": [],
-        "matter_ids": []
-      },
-      "affected_area": {
-        "scope": "unlocated",
-        "unlocated_reason": "external_board_page_needed",
-        "virtual_only": false
-      }
-    },
-    {
       "request_id": "20261106002",
       "meeting_id": "meeting:city_record:20261106002",
       "agency_name": "Transportation",
@@ -2023,73 +2023,6 @@
           "role": "venue",
           "evidence": [
             "30 P.M. at 255 Greenwich Street",
-            "255 Greenwich Street, 8th Floor, New York, NY, 10007"
-          ]
-        },
-        "confidence_tier": "derived",
-        "source": "venue"
-      }
-    },
-    {
-      "request_id": "20261104022",
-      "meeting_id": "meeting:city_record:20261104022",
-      "agency_name": "Information Technology and Telecommunications",
-      "short_title": "NOTICE OF A FRANCHISE AND CONCESSION REVIEW COMMITTEE (\u001aFCRC\u001a) PUBLIC HEARING",
-      "start_date": "2026-11-13T00:00:00.000",
-      "event_date": "2026-12-07T14:30:00.000",
-      "type_of_notice_description": "Public Hearings",
-      "section_name": "Public Hearings and Meetings",
-      "street_address_1": "255 Greenwich Street",
-      "street_address_2": "8th Floor",
-      "city": "New York",
-      "state": "NY",
-      "zip_code": "10007",
-      "source_system": "city_record",
-      "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261104022",
-      "matter_subject": {
-        "schema": "cityscroll.meeting_matter_stamp.v1",
-        "subject_tokens": [
-          "amendment",
-          "would",
-          "extend",
-          "term",
-          "franchise",
-          "agreement",
-          "while",
-          "also",
-          "amending",
-          "various",
-          "terms",
-          "including",
-          "modification",
-          "minimum",
-          "number",
-          "structures",
-          "must",
-          "deployed",
-          "increase"
-        ],
-        "matter_ids": []
-      },
-      "affected_area": {
-        "scope": "local",
-        "boroughs": [
-          "Manhattan"
-        ],
-        "addresses": [
-          "2:30PM at 255 Greenwich Street, 8 th Floor, New York, NY 10007 relativ",
-          "255 Greenwich Street, 8th Floor, New York, NY, 10007"
-        ],
-        "derivation": {
-          "methods": [
-            "venue_line",
-            "venue_column"
-          ],
-          "confidence": 0.7,
-          "role": "venue",
-          "evidence": [
-            "PUBLIC HEARING to be held on 12/7/2026, at 2:30PM at 255 Greenwich Street, 8 th Floor, New York, NY 10007 relativ",
             "255 Greenwich Street, 8th Floor, New York, NY, 10007"
           ]
         },
@@ -2172,88 +2105,70 @@
       }
     },
     {
-      "request_id": "20261105025",
-      "meeting_id": "meeting:city_record:20261105025",
-      "agency_name": "Community Boards",
-      "short_title": "November 18, 2026 Public Hearing",
-      "start_date": "2026-11-12T00:00:00.000",
-      "event_date": "2026-11-18T17:00:00.000",
+      "request_id": "20261104022",
+      "meeting_id": "meeting:city_record:20261104022",
+      "agency_name": "Information Technology and Telecommunications",
+      "short_title": "NOTICE OF A FRANCHISE AND CONCESSION REVIEW COMMITTEE (\u001aFCRC\u001a) PUBLIC HEARING",
+      "start_date": "2026-11-13T00:00:00.000",
+      "event_date": "2026-12-07T14:30:00.000",
       "type_of_notice_description": "Public Hearings",
       "section_name": "Public Hearings and Meetings",
+      "street_address_1": "255 Greenwich Street",
+      "street_address_2": "8th Floor",
+      "city": "New York",
+      "state": "NY",
+      "zip_code": "10007",
       "source_system": "city_record",
       "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261105025",
-      "ulurp_keys": [
-        "270002PPX",
-        "D270002PPX"
-      ],
-      "zap_project_ids": [
-        "2027X0226"
-      ],
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261104022",
       "matter_subject": {
         "schema": "cityscroll.meeting_matter_stamp.v1",
         "subject_tokens": [
-          "wednesday",
-          "davidson",
-          "community",
-          "center",
-          "avenue",
-          "bronx",
-          "elurp",
-          "nelson",
-          "housing",
-          "preservation",
-          "development",
-          "seeks",
-          "approval",
-          "disposition",
-          "owned",
-          "land",
-          "facilitate",
-          "substantial",
-          "rehabilitation",
-          "story",
-          "building",
-          "formerly",
-          "occupied",
-          "unit",
-          "homeless",
-          "shelter",
-          "addition",
-          "seventh",
-          "floor",
-          "create",
-          "total",
-          "affordable"
+          "amendment",
+          "would",
+          "extend",
+          "term",
+          "franchise",
+          "agreement",
+          "while",
+          "also",
+          "amending",
+          "various",
+          "terms",
+          "including",
+          "modification",
+          "minimum",
+          "number",
+          "structures",
+          "must",
+          "deployed",
+          "increase"
         ],
-        "matter_ids": [
-          "ulurp:270002PPX",
-          "ulurp:D270002PPX",
-          "zap:2027X0226"
-        ]
+        "matter_ids": []
       },
       "affected_area": {
         "scope": "local",
         "boroughs": [
-          "Bronx"
+          "Manhattan"
         ],
-        "community_boards": [
-          "Community Board 5, Bronx"
+        "addresses": [
+          "2:30PM at 255 Greenwich Street, 8 th Floor, New York, NY 10007 relativ",
+          "255 Greenwich Street, 8th Floor, New York, NY, 10007"
         ],
         "derivation": {
           "methods": [
-            "matter_body_borough",
-            "community_board"
+            "venue_line",
+            "venue_column"
           ],
-          "confidence": 0.9,
-          "role": "matter",
+          "confidence": 0.7,
+          "role": "venue",
           "evidence": [
-            "BOROUGH OF THE BRONX",
-            "Community Board 5, Bronx"
+            "PUBLIC HEARING to be held on 12/7/2026, at 2:30PM at 255 Greenwich Street, 8 th Floor, New York, NY 10007 relativ",
+            "255 Greenwich Street, 8th Floor, New York, NY, 10007"
           ]
         },
-        "confidence_tier": "strong",
-        "source": "matter"
+        "confidence_tier": "derived",
+        "source": "venue"
       }
     },
     {
@@ -2357,6 +2272,91 @@
           "evidence": [
             "Hutchinson River Parkway",
             "Flushing"
+          ]
+        },
+        "confidence_tier": "strong",
+        "source": "matter"
+      }
+    },
+    {
+      "request_id": "20261105025",
+      "meeting_id": "meeting:city_record:20261105025",
+      "agency_name": "Community Boards",
+      "short_title": "November 18, 2026 Public Hearing",
+      "start_date": "2026-11-12T00:00:00.000",
+      "event_date": "2026-11-18T17:00:00.000",
+      "type_of_notice_description": "Public Hearings",
+      "section_name": "Public Hearings and Meetings",
+      "source_system": "city_record",
+      "meeting_origin": "city_record_notice",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261105025",
+      "ulurp_keys": [
+        "270002PPX",
+        "D270002PPX"
+      ],
+      "zap_project_ids": [
+        "2027X0226"
+      ],
+      "matter_subject": {
+        "schema": "cityscroll.meeting_matter_stamp.v1",
+        "subject_tokens": [
+          "wednesday",
+          "davidson",
+          "community",
+          "center",
+          "avenue",
+          "bronx",
+          "elurp",
+          "nelson",
+          "housing",
+          "preservation",
+          "development",
+          "seeks",
+          "approval",
+          "disposition",
+          "owned",
+          "land",
+          "facilitate",
+          "substantial",
+          "rehabilitation",
+          "story",
+          "building",
+          "formerly",
+          "occupied",
+          "unit",
+          "homeless",
+          "shelter",
+          "addition",
+          "seventh",
+          "floor",
+          "create",
+          "total",
+          "affordable"
+        ],
+        "matter_ids": [
+          "ulurp:270002PPX",
+          "ulurp:D270002PPX",
+          "zap:2027X0226"
+        ]
+      },
+      "affected_area": {
+        "scope": "local",
+        "boroughs": [
+          "Bronx"
+        ],
+        "community_boards": [
+          "Community Board 5, Bronx"
+        ],
+        "derivation": {
+          "methods": [
+            "matter_body_borough",
+            "community_board"
+          ],
+          "confidence": 0.9,
+          "role": "matter",
+          "evidence": [
+            "BOROUGH OF THE BRONX",
+            "Community Board 5, Bronx"
           ]
         },
         "confidence_tier": "strong",
@@ -2589,6 +2589,63 @@
       }
     },
     {
+      "request_id": "20261102024",
+      "meeting_id": "meeting:city_record:20261102024",
+      "agency_name": "Community Boards",
+      "short_title": "FY'28 STATEMENT OF DISTRICT NEEDS CAPITAL AND EXPENSE BUDGET REQUESTS PRIORITIES",
+      "start_date": "2026-11-06T00:00:00.000",
+      "event_date": "2026-11-10T18:00:00.000",
+      "type_of_notice_description": "Public Hearings",
+      "section_name": "Public Hearings and Meetings",
+      "source_system": "city_record",
+      "meeting_origin": "city_record_notice",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261102024",
+      "matter_subject": {
+        "schema": "cityscroll.meeting_matter_stamp.v1",
+        "subject_tokens": [
+          "capital",
+          "expense",
+          "budget",
+          "requests",
+          "bronx",
+          "community",
+          "three",
+          "welcomes",
+          "residents",
+          "based",
+          "organizations",
+          "interested",
+          "parties",
+          "district",
+          "needs"
+        ],
+        "matter_ids": []
+      },
+      "affected_area": {
+        "scope": "local",
+        "boroughs": [
+          "Bronx"
+        ],
+        "community_boards": [
+          "Community Board 3, Bronx"
+        ],
+        "derivation": {
+          "methods": [
+            "matter_body_borough",
+            "community_board"
+          ],
+          "confidence": 0.9,
+          "role": "matter",
+          "evidence": [
+            "BOROUGH OF THE BRONX",
+            "Community Board 3, Bronx"
+          ]
+        },
+        "confidence_tier": "strong",
+        "source": "matter"
+      }
+    },
+    {
       "request_id": "20261102029",
       "meeting_id": "meeting:city_record:20261102029",
       "agency_name": "Community Boards",
@@ -2667,63 +2724,6 @@
       }
     },
     {
-      "request_id": "20261102024",
-      "meeting_id": "meeting:city_record:20261102024",
-      "agency_name": "Community Boards",
-      "short_title": "FY'28 STATEMENT OF DISTRICT NEEDS CAPITAL AND EXPENSE BUDGET REQUESTS PRIORITIES",
-      "start_date": "2026-11-06T00:00:00.000",
-      "event_date": "2026-11-10T18:00:00.000",
-      "type_of_notice_description": "Public Hearings",
-      "section_name": "Public Hearings and Meetings",
-      "source_system": "city_record",
-      "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261102024",
-      "matter_subject": {
-        "schema": "cityscroll.meeting_matter_stamp.v1",
-        "subject_tokens": [
-          "capital",
-          "expense",
-          "budget",
-          "requests",
-          "bronx",
-          "community",
-          "three",
-          "welcomes",
-          "residents",
-          "based",
-          "organizations",
-          "interested",
-          "parties",
-          "district",
-          "needs"
-        ],
-        "matter_ids": []
-      },
-      "affected_area": {
-        "scope": "local",
-        "boroughs": [
-          "Bronx"
-        ],
-        "community_boards": [
-          "Community Board 3, Bronx"
-        ],
-        "derivation": {
-          "methods": [
-            "matter_body_borough",
-            "community_board"
-          ],
-          "confidence": 0.9,
-          "role": "matter",
-          "evidence": [
-            "BOROUGH OF THE BRONX",
-            "Community Board 3, Bronx"
-          ]
-        },
-        "confidence_tier": "strong",
-        "source": "matter"
-      }
-    },
-    {
       "request_id": "20261023017",
       "meeting_id": "meeting:city_record:20261023017",
       "agency_name": "Teachers' Retirement System",
@@ -2770,53 +2770,25 @@
       }
     },
     {
-      "request_id": "20261026022",
-      "meeting_id": "meeting:city_record:20261026022",
-      "agency_name": "Housing Preservation and Development",
-      "short_title": "El Barrio",
+      "request_id": "20261021032",
+      "meeting_id": "meeting:city_record:20261021032",
+      "agency_name": "Transportation",
+      "short_title": "NOVEMBER 25, 2026 PUBLIC HEARING",
       "start_date": "2026-11-04T00:00:00.000",
-      "event_date": "2026-11-19T11:30:00.000",
+      "event_date": "2026-11-25T11:00:00.000",
       "type_of_notice_description": "Public Hearings",
       "section_name": "Public Hearings and Meetings",
+      "street_address_1": "55 Water Street",
+      "street_address_2": "9th Floor",
+      "city": "New York",
+      "state": "NY",
+      "zip_code": "10041",
       "source_system": "city_record",
       "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261026022",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261021032",
       "matter_subject": {
         "schema": "cityscroll.meeting_matter_stamp.v1",
-        "subject_tokens": [
-          "street",
-          "library",
-          "east",
-          "manhattan",
-          "soon",
-          "thereafter",
-          "reached",
-          "which",
-          "place",
-          "wishing",
-          "heard",
-          "opportunity",
-          "amendments",
-          "deed",
-          "land",
-          "disposition",
-          "agreement",
-          "identified",
-          "below",
-          "general",
-          "municipal",
-          "charter",
-          "housing",
-          "preservation",
-          "development",
-          "terms",
-          "conditions",
-          "sale",
-          "certain",
-          "real",
-          "property",
-          "previously"
-        ],
+        "subject_tokens": [],
         "matter_ids": []
       },
       "affected_area": {
@@ -2824,29 +2796,60 @@
         "boroughs": [
           "Manhattan"
         ],
-        "community_districts": [
-          "53"
-        ],
         "addresses": [
-          "53 East 110 th Street",
-          "123 11 304 East 126 th Street",
-          "47 11 201 East 120 th Street",
-          "1 11 204 West 121 st"
+          "55 Water Street, 9th Floor, New York, NY, 10041"
         ],
         "derivation": {
           "methods": [
-            "matter_body_borough",
-            "matter_title_place"
+            "venue_column"
           ],
-          "confidence": 0.9,
-          "role": "matter",
+          "confidence": 0.65,
+          "role": "venue",
           "evidence": [
-            "Borough of Manhattan",
-            "Harlem"
+            "55 Water Street, 9th Floor, New York, NY, 10041"
           ]
         },
-        "confidence_tier": "strong",
-        "source": "matter"
+        "confidence_tier": "derived",
+        "source": "venue"
+      }
+    },
+    {
+      "request_id": "20261019007",
+      "meeting_id": "meeting:city_record:20261019007",
+      "agency_name": "Housing Authority",
+      "short_title": "New York City Housing Authority Board Meeting",
+      "start_date": "2026-11-04T00:00:00.000",
+      "event_date": "2026-11-18T10:00:00.000",
+      "type_of_notice_description": "Meeting",
+      "section_name": "Public Hearings and Meetings",
+      "source_system": "city_record",
+      "meeting_origin": "city_record_notice",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261019007",
+      "matter_subject": {
+        "schema": "cityscroll.meeting_matter_stamp.v1",
+        "subject_tokens": [],
+        "matter_ids": []
+      },
+      "affected_area": {
+        "scope": "local",
+        "boroughs": [
+          "Manhattan"
+        ],
+        "addresses": [
+          "90 Church Street"
+        ],
+        "derivation": {
+          "methods": [
+            "venue_line"
+          ],
+          "confidence": 0.7,
+          "role": "venue",
+          "evidence": [
+            "90 Church Street"
+          ]
+        },
+        "confidence_tier": "derived",
+        "source": "venue"
       }
     },
     {
@@ -2941,132 +2944,6 @@
       }
     },
     {
-      "request_id": "20261029019",
-      "meeting_id": "meeting:city_record:20261029019",
-      "agency_name": "Borough President - Queens",
-      "short_title": "QBP Land Use Public Hearing",
-      "start_date": "2026-11-04T00:00:00.000",
-      "event_date": "2026-11-05T09:30:00.000",
-      "type_of_notice_description": "Public Hearings",
-      "section_name": "Public Hearings and Meetings",
-      "street_address_1": "120-55 Queens Boulevard",
-      "city": "Kew Gardens",
-      "state": "NY",
-      "zip_code": "11424",
-      "source_system": "city_record",
-      "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261029019",
-      "matter_subject": {
-        "schema": "cityscroll.meeting_matter_stamp.v1",
-        "subject_tokens": [],
-        "matter_ids": []
-      },
-      "affected_area": {
-        "scope": "local",
-        "boroughs": [
-          "Queens"
-        ],
-        "addresses": [
-          "120-55 Queens Boulevard, Kew Gardens, NY, 11424"
-        ],
-        "derivation": {
-          "methods": [
-            "venue_column"
-          ],
-          "confidence": 0.65,
-          "role": "venue",
-          "evidence": [
-            "120-55 Queens Boulevard, Kew Gardens, NY, 11424"
-          ]
-        },
-        "confidence_tier": "derived",
-        "source": "venue"
-      }
-    },
-    {
-      "request_id": "20261019007",
-      "meeting_id": "meeting:city_record:20261019007",
-      "agency_name": "Housing Authority",
-      "short_title": "New York City Housing Authority Board Meeting",
-      "start_date": "2026-11-04T00:00:00.000",
-      "event_date": "2026-11-18T10:00:00.000",
-      "type_of_notice_description": "Meeting",
-      "section_name": "Public Hearings and Meetings",
-      "source_system": "city_record",
-      "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261019007",
-      "matter_subject": {
-        "schema": "cityscroll.meeting_matter_stamp.v1",
-        "subject_tokens": [],
-        "matter_ids": []
-      },
-      "affected_area": {
-        "scope": "local",
-        "boroughs": [
-          "Manhattan"
-        ],
-        "addresses": [
-          "90 Church Street"
-        ],
-        "derivation": {
-          "methods": [
-            "venue_line"
-          ],
-          "confidence": 0.7,
-          "role": "venue",
-          "evidence": [
-            "90 Church Street"
-          ]
-        },
-        "confidence_tier": "derived",
-        "source": "venue"
-      }
-    },
-    {
-      "request_id": "20261021032",
-      "meeting_id": "meeting:city_record:20261021032",
-      "agency_name": "Transportation",
-      "short_title": "NOVEMBER 25, 2026 PUBLIC HEARING",
-      "start_date": "2026-11-04T00:00:00.000",
-      "event_date": "2026-11-25T11:00:00.000",
-      "type_of_notice_description": "Public Hearings",
-      "section_name": "Public Hearings and Meetings",
-      "street_address_1": "55 Water Street",
-      "street_address_2": "9th Floor",
-      "city": "New York",
-      "state": "NY",
-      "zip_code": "10041",
-      "source_system": "city_record",
-      "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261021032",
-      "matter_subject": {
-        "schema": "cityscroll.meeting_matter_stamp.v1",
-        "subject_tokens": [],
-        "matter_ids": []
-      },
-      "affected_area": {
-        "scope": "local",
-        "boroughs": [
-          "Manhattan"
-        ],
-        "addresses": [
-          "55 Water Street, 9th Floor, New York, NY, 10041"
-        ],
-        "derivation": {
-          "methods": [
-            "venue_column"
-          ],
-          "confidence": 0.65,
-          "role": "venue",
-          "evidence": [
-            "55 Water Street, 9th Floor, New York, NY, 10041"
-          ]
-        },
-        "confidence_tier": "derived",
-        "source": "venue"
-      }
-    },
-    {
       "request_id": "20261027029",
       "meeting_id": "meeting:city_record:20261027029",
       "agency_name": "Board of Education Retirement System",
@@ -3113,26 +2990,126 @@
       }
     },
     {
-      "request_id": "20260819012",
-      "meeting_id": "meeting:city_record:20260819012",
-      "agency_name": "Board Meetings",
-      "short_title": "BOARD MEETINGS",
-      "start_date": "2026-11-02T00:00:00.000",
-      "event_date": null,
-      "type_of_notice_description": "Meeting",
+      "request_id": "20261029019",
+      "meeting_id": "meeting:city_record:20261029019",
+      "agency_name": "Borough President - Queens",
+      "short_title": "QBP Land Use Public Hearing",
+      "start_date": "2026-11-04T00:00:00.000",
+      "event_date": "2026-11-05T09:30:00.000",
+      "type_of_notice_description": "Public Hearings",
       "section_name": "Public Hearings and Meetings",
+      "street_address_1": "120-55 Queens Boulevard",
+      "city": "Kew Gardens",
+      "state": "NY",
+      "zip_code": "11424",
       "source_system": "city_record",
       "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260819012",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261029019",
       "matter_subject": {
         "schema": "cityscroll.meeting_matter_stamp.v1",
         "subject_tokens": [],
         "matter_ids": []
       },
       "affected_area": {
-        "scope": "unlocated",
-        "unlocated_reason": "external_board_page_needed",
-        "virtual_only": false
+        "scope": "local",
+        "boroughs": [
+          "Queens"
+        ],
+        "addresses": [
+          "120-55 Queens Boulevard, Kew Gardens, NY, 11424"
+        ],
+        "derivation": {
+          "methods": [
+            "venue_column"
+          ],
+          "confidence": 0.65,
+          "role": "venue",
+          "evidence": [
+            "120-55 Queens Boulevard, Kew Gardens, NY, 11424"
+          ]
+        },
+        "confidence_tier": "derived",
+        "source": "venue"
+      }
+    },
+    {
+      "request_id": "20261026022",
+      "meeting_id": "meeting:city_record:20261026022",
+      "agency_name": "Housing Preservation and Development",
+      "short_title": "El Barrio",
+      "start_date": "2026-11-04T00:00:00.000",
+      "event_date": "2026-11-19T11:30:00.000",
+      "type_of_notice_description": "Public Hearings",
+      "section_name": "Public Hearings and Meetings",
+      "source_system": "city_record",
+      "meeting_origin": "city_record_notice",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261026022",
+      "matter_subject": {
+        "schema": "cityscroll.meeting_matter_stamp.v1",
+        "subject_tokens": [
+          "street",
+          "library",
+          "east",
+          "manhattan",
+          "soon",
+          "thereafter",
+          "reached",
+          "which",
+          "place",
+          "wishing",
+          "heard",
+          "opportunity",
+          "amendments",
+          "deed",
+          "land",
+          "disposition",
+          "agreement",
+          "identified",
+          "below",
+          "general",
+          "municipal",
+          "charter",
+          "housing",
+          "preservation",
+          "development",
+          "terms",
+          "conditions",
+          "sale",
+          "certain",
+          "real",
+          "property",
+          "previously"
+        ],
+        "matter_ids": []
+      },
+      "affected_area": {
+        "scope": "local",
+        "boroughs": [
+          "Manhattan"
+        ],
+        "community_districts": [
+          "53"
+        ],
+        "addresses": [
+          "53 East 110 th Street",
+          "123 11 304 East 126 th Street",
+          "47 11 201 East 120 th Street",
+          "1 11 204 West 121 st"
+        ],
+        "derivation": {
+          "methods": [
+            "matter_body_borough",
+            "matter_title_place"
+          ],
+          "confidence": 0.9,
+          "role": "matter",
+          "evidence": [
+            "Borough of Manhattan",
+            "Harlem"
+          ]
+        },
+        "confidence_tier": "strong",
+        "source": "matter"
       }
     },
     {
@@ -3226,17 +3203,17 @@
       }
     },
     {
-      "request_id": "20261028015",
-      "meeting_id": "meeting:city_record:20261028015",
-      "agency_name": "Office of the Mayor",
-      "short_title": "Mayoral Pubic Hearing",
-      "start_date": "2026-10-30T00:00:00.000",
+      "request_id": "20260819012",
+      "meeting_id": "meeting:city_record:20260819012",
+      "agency_name": "Board Meetings",
+      "short_title": "BOARD MEETINGS",
+      "start_date": "2026-11-02T00:00:00.000",
       "event_date": null,
-      "type_of_notice_description": "Public Hearings",
+      "type_of_notice_description": "Meeting",
       "section_name": "Public Hearings and Meetings",
       "source_system": "city_record",
       "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261028015",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260819012",
       "matter_subject": {
         "schema": "cityscroll.meeting_matter_stamp.v1",
         "subject_tokens": [],
@@ -3244,8 +3221,129 @@
       },
       "affected_area": {
         "scope": "unlocated",
-        "unlocated_reason": "body_place_omitted",
+        "unlocated_reason": "external_board_page_needed",
         "virtual_only": false
+      }
+    },
+    {
+      "request_id": "20261023010",
+      "meeting_id": "meeting:city_record:20261023010",
+      "agency_name": "Landmarks Preservation Commission",
+      "short_title": "Correction: November 17, 2026, Public Hearing Agenda",
+      "start_date": "2026-10-30T00:00:00.000",
+      "event_date": "2026-11-17T09:00:00.000",
+      "type_of_notice_description": "Public Hearings",
+      "section_name": "Public Hearings and Meetings",
+      "street_address_1": "253 Broadway",
+      "street_address_2": "2nd Floor",
+      "city": "New York",
+      "state": "NY",
+      "zip_code": "10007",
+      "source_system": "city_record",
+      "meeting_origin": "city_record_notice",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261023010",
+      "matter_subject": {
+        "schema": "cityscroll.meeting_matter_stamp.v1",
+        "subject_tokens": [],
+        "matter_ids": []
+      },
+      "affected_area": {
+        "scope": "local",
+        "boroughs": [
+          "Manhattan"
+        ],
+        "addresses": [
+          "253 Broadway, 2nd Floor, New York, NY, 10007"
+        ],
+        "derivation": {
+          "methods": [
+            "venue_column"
+          ],
+          "confidence": 0.65,
+          "role": "venue",
+          "evidence": [
+            "253 Broadway, 2nd Floor, New York, NY, 10007"
+          ]
+        },
+        "confidence_tier": "derived",
+        "source": "venue"
+      }
+    },
+    {
+      "request_id": "20261015024",
+      "meeting_id": "meeting:city_record:20261015024",
+      "agency_name": "Transportation",
+      "short_title": "Dining Out NYC Public Hearings",
+      "start_date": "2026-10-30T00:00:00.000",
+      "event_date": "2026-11-19T11:00:00.000",
+      "type_of_notice_description": "Public Hearings",
+      "section_name": "Public Hearings and Meetings",
+      "source_system": "city_record",
+      "meeting_origin": "city_record_notice",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261015024",
+      "matter_subject": {
+        "schema": "cityscroll.meeting_matter_stamp.v1",
+        "subject_tokens": [
+          "draft",
+          "copy",
+          "revocable",
+          "consent",
+          "agreement",
+          "obtained",
+          "cost",
+          "submitting",
+          "request",
+          "diningoutnyc",
+          "info",
+          "requestcopy",
+          "zoom",
+          "commencing",
+          "19th",
+          "authorizing",
+          "saint",
+          "marks",
+          "maintain",
+          "operate",
+          "year",
+          "round",
+          "roadway",
+          "cafe",
+          "term",
+          "four",
+          "years",
+          "adjacent",
+          "place",
+          "borough",
+          "manhattan",
+          "linda"
+        ],
+        "matter_ids": []
+      },
+      "affected_area": {
+        "scope": "local",
+        "boroughs": [
+          "Manhattan",
+          "Brooklyn"
+        ],
+        "addresses": [
+          "97 Saint Marks Place",
+          "44 East 92 Street",
+          "90 South 4 Street",
+          "534 East 9 Street"
+        ],
+        "derivation": {
+          "methods": [
+            "matter_body_borough"
+          ],
+          "confidence": 0.9,
+          "role": "matter",
+          "evidence": [
+            "Borough of Manhattan",
+            "Borough of Brooklyn"
+          ]
+        },
+        "confidence_tier": "strong",
+        "source": "matter"
       }
     },
     {
@@ -3330,47 +3428,26 @@
       }
     },
     {
-      "request_id": "20261023010",
-      "meeting_id": "meeting:city_record:20261023010",
-      "agency_name": "Landmarks Preservation Commission",
-      "short_title": "Correction: November 17, 2026, Public Hearing Agenda",
+      "request_id": "20261028015",
+      "meeting_id": "meeting:city_record:20261028015",
+      "agency_name": "Office of the Mayor",
+      "short_title": "Mayoral Pubic Hearing",
       "start_date": "2026-10-30T00:00:00.000",
-      "event_date": "2026-11-17T09:00:00.000",
+      "event_date": null,
       "type_of_notice_description": "Public Hearings",
       "section_name": "Public Hearings and Meetings",
-      "street_address_1": "253 Broadway",
-      "street_address_2": "2nd Floor",
-      "city": "New York",
-      "state": "NY",
-      "zip_code": "10007",
       "source_system": "city_record",
       "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261023010",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261028015",
       "matter_subject": {
         "schema": "cityscroll.meeting_matter_stamp.v1",
         "subject_tokens": [],
         "matter_ids": []
       },
       "affected_area": {
-        "scope": "local",
-        "boroughs": [
-          "Manhattan"
-        ],
-        "addresses": [
-          "253 Broadway, 2nd Floor, New York, NY, 10007"
-        ],
-        "derivation": {
-          "methods": [
-            "venue_column"
-          ],
-          "confidence": 0.65,
-          "role": "venue",
-          "evidence": [
-            "253 Broadway, 2nd Floor, New York, NY, 10007"
-          ]
-        },
-        "confidence_tier": "derived",
-        "source": "venue"
+        "scope": "unlocated",
+        "unlocated_reason": "body_place_omitted",
+        "virtual_only": false
       }
     },
     {
@@ -3496,83 +3573,6 @@
         },
         "confidence_tier": "derived",
         "source": "venue"
-      }
-    },
-    {
-      "request_id": "20261015024",
-      "meeting_id": "meeting:city_record:20261015024",
-      "agency_name": "Transportation",
-      "short_title": "Dining Out NYC Public Hearings",
-      "start_date": "2026-10-30T00:00:00.000",
-      "event_date": "2026-11-19T11:00:00.000",
-      "type_of_notice_description": "Public Hearings",
-      "section_name": "Public Hearings and Meetings",
-      "source_system": "city_record",
-      "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261015024",
-      "matter_subject": {
-        "schema": "cityscroll.meeting_matter_stamp.v1",
-        "subject_tokens": [
-          "draft",
-          "copy",
-          "revocable",
-          "consent",
-          "agreement",
-          "obtained",
-          "cost",
-          "submitting",
-          "request",
-          "diningoutnyc",
-          "info",
-          "requestcopy",
-          "zoom",
-          "commencing",
-          "19th",
-          "authorizing",
-          "saint",
-          "marks",
-          "maintain",
-          "operate",
-          "year",
-          "round",
-          "roadway",
-          "cafe",
-          "term",
-          "four",
-          "years",
-          "adjacent",
-          "place",
-          "borough",
-          "manhattan",
-          "linda"
-        ],
-        "matter_ids": []
-      },
-      "affected_area": {
-        "scope": "local",
-        "boroughs": [
-          "Manhattan",
-          "Brooklyn"
-        ],
-        "addresses": [
-          "97 Saint Marks Place",
-          "44 East 92 Street",
-          "90 South 4 Street",
-          "534 East 9 Street"
-        ],
-        "derivation": {
-          "methods": [
-            "matter_body_borough"
-          ],
-          "confidence": 0.9,
-          "role": "matter",
-          "evidence": [
-            "Borough of Manhattan",
-            "Borough of Brooklyn"
-          ]
-        },
-        "confidence_tier": "strong",
-        "source": "matter"
       }
     },
     {
@@ -3715,52 +3715,59 @@
       }
     },
     {
-      "request_id": "20261020021",
-      "meeting_id": "meeting:city_record:20261020021",
+      "request_id": "20261021009",
+      "meeting_id": "meeting:city_record:20261021009",
       "agency_name": "Community Boards",
-      "short_title": "Bronx CB7 FY2028 Statement of Needs and Budget Requests.",
+      "short_title": "November 2, 2026 Public Hearing",
       "start_date": "2026-10-27T00:00:00.000",
-      "event_date": "2026-10-27T17:30:00.000",
+      "event_date": "2026-11-02T19:30:00.000",
       "type_of_notice_description": "Public Hearings",
       "section_name": "Public Hearings and Meetings",
       "source_system": "city_record",
       "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261020021",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261021009",
       "matter_subject": {
         "schema": "cityscroll.meeting_matter_stamp.v1",
         "subject_tokens": [
-          "overview",
+          "monday",
+          "bayside",
+          "high",
+          "school",
+          "corporal",
+          "kennedy",
+          "street",
+          "capital",
+          "expense",
+          "budget",
+          "adoption",
           "fiscal",
           "year",
-          "statement",
-          "needs",
-          "budget",
-          "requests",
-          "bronx",
-          "community"
+          "review",
+          "priorities",
+          "queens",
+          "cd11"
         ],
         "matter_ids": []
       },
       "affected_area": {
         "scope": "local",
         "boroughs": [
-          "Bronx"
+          "Queens",
+          "QUEENS"
         ],
         "community_boards": [
-          "Community Board 7, Bronx"
+          "Community Board 11, Queens"
         ],
         "derivation": {
           "methods": [
             "matter_body_borough",
-            "matter_title_place",
             "community_board"
           ],
           "confidence": 0.9,
           "role": "matter",
           "evidence": [
-            "BOROUGH OF THE BRONX",
-            "Bronx CB7 FY2028 Statement of Needs and Budget Requests.",
-            "Community Board 7, Bronx"
+            "BOROUGH OF QUEENS",
+            "Community Board 11, Queens"
           ]
         },
         "confidence_tier": "strong",
@@ -3848,86 +3855,56 @@
       }
     },
     {
-      "request_id": "20261021009",
-      "meeting_id": "meeting:city_record:20261021009",
+      "request_id": "20261020021",
+      "meeting_id": "meeting:city_record:20261020021",
       "agency_name": "Community Boards",
-      "short_title": "November 2, 2026 Public Hearing",
+      "short_title": "Bronx CB7 FY2028 Statement of Needs and Budget Requests.",
       "start_date": "2026-10-27T00:00:00.000",
-      "event_date": "2026-11-02T19:30:00.000",
+      "event_date": "2026-10-27T17:30:00.000",
       "type_of_notice_description": "Public Hearings",
       "section_name": "Public Hearings and Meetings",
       "source_system": "city_record",
       "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261021009",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261020021",
       "matter_subject": {
         "schema": "cityscroll.meeting_matter_stamp.v1",
         "subject_tokens": [
-          "monday",
-          "bayside",
-          "high",
-          "school",
-          "corporal",
-          "kennedy",
-          "street",
-          "capital",
-          "expense",
-          "budget",
-          "adoption",
+          "overview",
           "fiscal",
           "year",
-          "review",
-          "priorities",
-          "queens",
-          "cd11"
+          "statement",
+          "needs",
+          "budget",
+          "requests",
+          "bronx",
+          "community"
         ],
         "matter_ids": []
       },
       "affected_area": {
         "scope": "local",
         "boroughs": [
-          "Queens",
-          "QUEENS"
+          "Bronx"
         ],
         "community_boards": [
-          "Community Board 11, Queens"
+          "Community Board 7, Bronx"
         ],
         "derivation": {
           "methods": [
             "matter_body_borough",
+            "matter_title_place",
             "community_board"
           ],
           "confidence": 0.9,
           "role": "matter",
           "evidence": [
-            "BOROUGH OF QUEENS",
-            "Community Board 11, Queens"
+            "BOROUGH OF THE BRONX",
+            "Bronx CB7 FY2028 Statement of Needs and Budget Requests.",
+            "Community Board 7, Bronx"
           ]
         },
         "confidence_tier": "strong",
         "source": "matter"
-      }
-    },
-    {
-      "request_id": "20260701035",
-      "meeting_id": "meeting:city_record:20260701035",
-      "agency_name": "Board Meetings",
-      "short_title": "BOARD MEETINGS",
-      "start_date": "2026-10-26T00:00:00.000",
-      "event_date": null,
-      "type_of_notice_description": "Meeting",
-      "section_name": "Public Hearings and Meetings",
-      "source_system": "city_record",
-      "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260701035",
-      "matter_subject": {
-        "schema": "cityscroll.meeting_matter_stamp.v1",
-        "subject_tokens": [],
-        "matter_ids": []
-      },
-      "affected_area": {
-        "scope": "unlocated",
-        "unlocated_reason": "external_board_page_needed",
-        "virtual_only": false
       }
     },
     {
@@ -4033,6 +4010,91 @@
           "evidence": [
             "BOROUGH OF THE BRONX",
             "Community Board 5, Bronx"
+          ]
+        },
+        "confidence_tier": "strong",
+        "source": "matter"
+      }
+    },
+    {
+      "request_id": "20260701035",
+      "meeting_id": "meeting:city_record:20260701035",
+      "agency_name": "Board Meetings",
+      "short_title": "BOARD MEETINGS",
+      "start_date": "2026-10-26T00:00:00.000",
+      "event_date": null,
+      "type_of_notice_description": "Meeting",
+      "section_name": "Public Hearings and Meetings",
+      "source_system": "city_record",
+      "meeting_origin": "city_record_notice",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260701035",
+      "matter_subject": {
+        "schema": "cityscroll.meeting_matter_stamp.v1",
+        "subject_tokens": [],
+        "matter_ids": []
+      },
+      "affected_area": {
+        "scope": "unlocated",
+        "unlocated_reason": "external_board_page_needed",
+        "virtual_only": false
+      }
+    },
+    {
+      "request_id": "20261014026",
+      "meeting_id": "meeting:city_record:20261014026",
+      "agency_name": "Parks and Recreation",
+      "short_title": "Notice of Joint Public Hearing: 11/9/2026; for the Renovation, Operation and Maintenance of two (2) Parking Facilities at Maimonides Park, Coney Island, Brooklyn (Solicitation # B369-PL1,B369-PL2)",
+      "start_date": "2026-10-23T00:00:00.000",
+      "event_date": "2026-10-23T14:30:00.000",
+      "type_of_notice_description": "Public Hearings",
+      "section_name": "Public Hearings and Meetings",
+      "street_address_1": "255 Greenwich Street",
+      "street_address_2": "8th Floor",
+      "city": "New York",
+      "state": "NY",
+      "zip_code": "10007",
+      "source_system": "city_record",
+      "meeting_origin": "city_record_notice",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261014026",
+      "matter_subject": {
+        "schema": "cityscroll.meeting_matter_stamp.v1",
+        "subject_tokens": [
+          "permitee",
+          "renovation",
+          "operation",
+          "maintenance",
+          "parking",
+          "facilities",
+          "maimonides",
+          "park",
+          "coney",
+          "island",
+          "brooklyn",
+          "solicitation",
+          "b369",
+          "permit",
+          "provide",
+          "year",
+          "term",
+          "renewal",
+          "options"
+        ],
+        "matter_ids": []
+      },
+      "affected_area": {
+        "scope": "local",
+        "boroughs": [
+          "Brooklyn"
+        ],
+        "derivation": {
+          "methods": [
+            "matter_title_place"
+          ],
+          "confidence": 0.88,
+          "role": "matter",
+          "evidence": [
+            "Notice of Joint Public Hearing: 11/9/2026; for the Renovation, Operation and Maintenance of two (2) Parking Facilities at Maimonides Park, Coney Island, Brookly",
+            "Coney Island"
           ]
         },
         "confidence_tier": "strong",
@@ -4190,68 +4252,6 @@
           "role": "matter",
           "evidence": [
             "Borough of Manhattan"
-          ]
-        },
-        "confidence_tier": "strong",
-        "source": "matter"
-      }
-    },
-    {
-      "request_id": "20261014026",
-      "meeting_id": "meeting:city_record:20261014026",
-      "agency_name": "Parks and Recreation",
-      "short_title": "Notice of Joint Public Hearing: 11/9/2026; for the Renovation, Operation and Maintenance of two (2) Parking Facilities at Maimonides Park, Coney Island, Brooklyn (Solicitation # B369-PL1,B369-PL2)",
-      "start_date": "2026-10-23T00:00:00.000",
-      "event_date": "2026-10-23T14:30:00.000",
-      "type_of_notice_description": "Public Hearings",
-      "section_name": "Public Hearings and Meetings",
-      "street_address_1": "255 Greenwich Street",
-      "street_address_2": "8th Floor",
-      "city": "New York",
-      "state": "NY",
-      "zip_code": "10007",
-      "source_system": "city_record",
-      "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261014026",
-      "matter_subject": {
-        "schema": "cityscroll.meeting_matter_stamp.v1",
-        "subject_tokens": [
-          "permitee",
-          "renovation",
-          "operation",
-          "maintenance",
-          "parking",
-          "facilities",
-          "maimonides",
-          "park",
-          "coney",
-          "island",
-          "brooklyn",
-          "solicitation",
-          "b369",
-          "permit",
-          "provide",
-          "year",
-          "term",
-          "renewal",
-          "options"
-        ],
-        "matter_ids": []
-      },
-      "affected_area": {
-        "scope": "local",
-        "boroughs": [
-          "Brooklyn"
-        ],
-        "derivation": {
-          "methods": [
-            "matter_title_place"
-          ],
-          "confidence": 0.88,
-          "role": "matter",
-          "evidence": [
-            "Notice of Joint Public Hearing: 11/9/2026; for the Renovation, Operation and Maintenance of two (2) Parking Facilities at Maimonides Park, Coney Island, Brookly",
-            "Coney Island"
           ]
         },
         "confidence_tier": "strong",
@@ -4481,85 +4481,26 @@
       }
     },
     {
-      "request_id": "20261013022",
-      "meeting_id": "meeting:city_record:20261013022",
-      "agency_name": "Housing Preservation and Development",
-      "short_title": "1678 Park Avenue",
+      "request_id": "20261009010",
+      "meeting_id": "meeting:city_record:20261009010",
+      "agency_name": "Sanitation",
+      "short_title": "DSNY Proposed Rule Expanding Containerization Program",
       "start_date": "2026-10-20T00:00:00.000",
-      "event_date": "2026-11-18T11:00:00.000",
+      "event_date": "2026-11-20T11:00:00.000",
       "type_of_notice_description": "Public Hearings",
-      "section_name": "Public Hearings and Meetings",
+      "section_name": "Agency Rules",
       "source_system": "city_record",
       "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261013022",
-      "ulurp_keys": [
-        "920139HUM",
-        "C920139HUM"
-      ],
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261009010",
       "matter_subject": {
         "schema": "cityscroll.meeting_matter_stamp.v1",
-        "subject_tokens": [
-          "harlem",
-          "library",
-          "east",
-          "street",
-          "manhattan",
-          "which",
-          "place",
-          "wishing",
-          "heard",
-          "opportunity",
-          "deed",
-          "land",
-          "disposition",
-          "agreement",
-          "amendments",
-          "described",
-          "below",
-          "charter",
-          "housing",
-          "preservation",
-          "development",
-          "terms",
-          "conditions",
-          "sale",
-          "certain",
-          "real",
-          "property",
-          "previously",
-          "conveyed",
-          "located",
-          "borough",
-          "known"
-        ],
-        "matter_ids": [
-          "ulurp:920139HUM",
-          "ulurp:C920139HUM"
-        ]
+        "subject_tokens": [],
+        "matter_ids": []
       },
       "affected_area": {
-        "scope": "local",
-        "boroughs": [
-          "Manhattan"
-        ],
-        "addresses": [
-          "1678 Park Avenue"
-        ],
-        "derivation": {
-          "methods": [
-            "matter_body_borough",
-            "matter_address"
-          ],
-          "confidence": 0.9,
-          "role": "matter",
-          "evidence": [
-            "Borough of Manhattan",
-            "located in the Borough of Manhattan",
-            "1678 Park Avenue"
-          ]
-        },
-        "confidence_tier": "strong",
-        "source": "matter"
+        "scope": "unlocated",
+        "unlocated_reason": "body_place_omitted",
+        "virtual_only": false
       }
     },
     {
@@ -4632,29 +4573,6 @@
         },
         "confidence_tier": "strong",
         "source": "matter"
-      }
-    },
-    {
-      "request_id": "20261009010",
-      "meeting_id": "meeting:city_record:20261009010",
-      "agency_name": "Sanitation",
-      "short_title": "DSNY Proposed Rule Expanding Containerization Program",
-      "start_date": "2026-10-20T00:00:00.000",
-      "event_date": "2026-11-20T11:00:00.000",
-      "type_of_notice_description": "Public Hearings",
-      "section_name": "Agency Rules",
-      "source_system": "city_record",
-      "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261009010",
-      "matter_subject": {
-        "schema": "cityscroll.meeting_matter_stamp.v1",
-        "subject_tokens": [],
-        "matter_ids": []
-      },
-      "affected_area": {
-        "scope": "unlocated",
-        "unlocated_reason": "body_place_omitted",
-        "virtual_only": false
       }
     },
     {
@@ -4740,6 +4658,88 @@
       }
     },
     {
+      "request_id": "20261013022",
+      "meeting_id": "meeting:city_record:20261013022",
+      "agency_name": "Housing Preservation and Development",
+      "short_title": "1678 Park Avenue",
+      "start_date": "2026-10-20T00:00:00.000",
+      "event_date": "2026-11-18T11:00:00.000",
+      "type_of_notice_description": "Public Hearings",
+      "section_name": "Public Hearings and Meetings",
+      "source_system": "city_record",
+      "meeting_origin": "city_record_notice",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261013022",
+      "ulurp_keys": [
+        "920139HUM",
+        "C920139HUM"
+      ],
+      "matter_subject": {
+        "schema": "cityscroll.meeting_matter_stamp.v1",
+        "subject_tokens": [
+          "harlem",
+          "library",
+          "east",
+          "street",
+          "manhattan",
+          "which",
+          "place",
+          "wishing",
+          "heard",
+          "opportunity",
+          "deed",
+          "land",
+          "disposition",
+          "agreement",
+          "amendments",
+          "described",
+          "below",
+          "charter",
+          "housing",
+          "preservation",
+          "development",
+          "terms",
+          "conditions",
+          "sale",
+          "certain",
+          "real",
+          "property",
+          "previously",
+          "conveyed",
+          "located",
+          "borough",
+          "known"
+        ],
+        "matter_ids": [
+          "ulurp:920139HUM",
+          "ulurp:C920139HUM"
+        ]
+      },
+      "affected_area": {
+        "scope": "local",
+        "boroughs": [
+          "Manhattan"
+        ],
+        "addresses": [
+          "1678 Park Avenue"
+        ],
+        "derivation": {
+          "methods": [
+            "matter_body_borough",
+            "matter_address"
+          ],
+          "confidence": 0.9,
+          "role": "matter",
+          "evidence": [
+            "Borough of Manhattan",
+            "located in the Borough of Manhattan",
+            "1678 Park Avenue"
+          ]
+        },
+        "confidence_tier": "strong",
+        "source": "matter"
+      }
+    },
+    {
       "request_id": "20261009014",
       "meeting_id": "meeting:city_record:20261009014",
       "agency_name": "Consumer and Worker Protection",
@@ -4759,29 +4759,6 @@
       "affected_area": {
         "scope": "unlocated",
         "unlocated_reason": "body_place_omitted",
-        "virtual_only": false
-      }
-    },
-    {
-      "request_id": "20260701034",
-      "meeting_id": "meeting:city_record:20260701034",
-      "agency_name": "Board Meetings",
-      "short_title": "BOARD MEETINGS",
-      "start_date": "2026-10-19T00:00:00.000",
-      "event_date": null,
-      "type_of_notice_description": "Meeting",
-      "section_name": "Public Hearings and Meetings",
-      "source_system": "city_record",
-      "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260701034",
-      "matter_subject": {
-        "schema": "cityscroll.meeting_matter_stamp.v1",
-        "subject_tokens": [],
-        "matter_ids": []
-      },
-      "affected_area": {
-        "scope": "unlocated",
-        "unlocated_reason": "external_board_page_needed",
         "virtual_only": false
       }
     },
@@ -4822,6 +4799,52 @@
           "role": "venue",
           "evidence": [
             "100 Church Street, New York, NY, 10007"
+          ]
+        },
+        "confidence_tier": "derived",
+        "source": "venue"
+      }
+    },
+    {
+      "request_id": "20260922017",
+      "meeting_id": "meeting:city_record:20260922017",
+      "agency_name": "Board of Education Retirement System",
+      "short_title": "BERS EXECUTIVE COMMITTEE MEETING",
+      "start_date": "2026-10-19T00:00:00.000",
+      "event_date": "2026-10-27T10:30:00.000",
+      "type_of_notice_description": "Meeting",
+      "section_name": "Public Hearings and Meetings",
+      "street_address_1": "55 Water Street",
+      "city": "New York",
+      "state": "NY",
+      "zip_code": "10041",
+      "source_system": "city_record",
+      "meeting_origin": "city_record_notice",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260922017",
+      "matter_subject": {
+        "schema": "cityscroll.meeting_matter_stamp.v1",
+        "subject_tokens": [],
+        "matter_ids": []
+      },
+      "affected_area": {
+        "scope": "local",
+        "boroughs": [
+          "Manhattan"
+        ],
+        "addresses": [
+          "55 Water Street",
+          "55 Water Street, New York, NY, 10041"
+        ],
+        "derivation": {
+          "methods": [
+            "venue_line",
+            "venue_column"
+          ],
+          "confidence": 0.7,
+          "role": "venue",
+          "evidence": [
+            "55 Water Street",
+            "55 Water Street, New York, NY, 10041"
           ]
         },
         "confidence_tier": "derived",
@@ -4930,49 +4953,137 @@
       }
     },
     {
-      "request_id": "20260922017",
-      "meeting_id": "meeting:city_record:20260922017",
-      "agency_name": "Board of Education Retirement System",
-      "short_title": "BERS EXECUTIVE COMMITTEE MEETING",
+      "request_id": "20260701034",
+      "meeting_id": "meeting:city_record:20260701034",
+      "agency_name": "Board Meetings",
+      "short_title": "BOARD MEETINGS",
       "start_date": "2026-10-19T00:00:00.000",
-      "event_date": "2026-10-27T10:30:00.000",
+      "event_date": null,
       "type_of_notice_description": "Meeting",
       "section_name": "Public Hearings and Meetings",
-      "street_address_1": "55 Water Street",
-      "city": "New York",
-      "state": "NY",
-      "zip_code": "10041",
       "source_system": "city_record",
       "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260922017",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260701034",
       "matter_subject": {
         "schema": "cityscroll.meeting_matter_stamp.v1",
         "subject_tokens": [],
         "matter_ids": []
       },
       "affected_area": {
-        "scope": "local",
+        "scope": "unlocated",
+        "unlocated_reason": "external_board_page_needed",
+        "virtual_only": false
+      }
+    },
+    {
+      "request_id": "20261013035",
+      "meeting_id": "meeting:city_record:20261013035",
+      "agency_name": "Public Design Commission",
+      "short_title": "Design Commission Meeting Agenda, Tuesday, October 20, 2026",
+      "start_date": "2026-10-16T00:00:00.000",
+      "event_date": "2026-10-20T09:20:00.000",
+      "type_of_notice_description": "Meeting",
+      "section_name": "Public Hearings and Meetings",
+      "street_address_1": "City Hall Park",
+      "city": "New York",
+      "state": "NY",
+      "zip_code": "10007",
+      "building_name": "City Hall",
+      "source_system": "city_record",
+      "meeting_origin": "city_record_notice",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261013035",
+      "matter_subject": {
+        "schema": "cityscroll.meeting_matter_stamp.v1",
+        "subject_tokens": [
+          "renovation",
+          "pacific",
+          "library",
+          "including",
+          "construction",
+          "addition",
+          "garden",
+          "fourth",
+          "avenue",
+          "brooklyn",
+          "preliminary",
+          "reinstallation",
+          "four",
+          "artworks",
+          "clemente",
+          "spampinato",
+          "walt",
+          "whitman",
+          "saint",
+          "edwards",
+          "street",
+          "final",
+          "reconstruction",
+          "trail",
+          "south",
+          "forest",
+          "riverwalk",
+          "seating",
+          "areas",
+          "pathways",
+          "botanical",
+          "river"
+        ],
+        "matter_ids": [
+          "pdc:30559",
+          "pdc:30560",
+          "pdc:30561",
+          "pdc:30562",
+          "pdc:30563",
+          "pdc:30564",
+          "pdc:30565",
+          "pdc:30566",
+          "pdc:30567",
+          "pdc:30568",
+          "pdc:30569",
+          "pdc:30570",
+          "pdc:30571",
+          "pdc:30572",
+          "pdc:30573",
+          "pdc:30574",
+          "pdc:30575",
+          "pdc:30576",
+          "pdc:30577",
+          "pdc:30578",
+          "pdc:30579",
+          "pdc:30580",
+          "pdc:30581",
+          "pdc:30582"
+        ]
+      },
+      "affected_area": {
+        "scope": "citywide",
         "boroughs": [
-          "Manhattan"
+          "Manhattan",
+          "Bronx",
+          "Brooklyn",
+          "Queens"
         ],
         "addresses": [
-          "55 Water Street",
-          "55 Water Street, New York, NY, 10041"
+          "25 Fourth Avenue",
+          "93 Saint Edwards Street",
+          "17 Bristol Street",
+          "355 Food Center Drive"
         ],
         "derivation": {
           "methods": [
-            "venue_line",
-            "venue_column"
+            "matter_title_place"
           ],
-          "confidence": 0.7,
-          "role": "venue",
+          "confidence": 0.88,
+          "role": "matter",
           "evidence": [
-            "55 Water Street",
-            "55 Water Street, New York, NY, 10041"
+            "Hutchinson River Parkway",
+            "Hunts Point",
+            "Fordham",
+            "Coney Island"
           ]
         },
-        "confidence_tier": "derived",
-        "source": "venue"
+        "confidence_tier": "strong",
+        "source": "matter"
       }
     },
     {
@@ -5108,117 +5219,6 @@
       }
     },
     {
-      "request_id": "20261013035",
-      "meeting_id": "meeting:city_record:20261013035",
-      "agency_name": "Public Design Commission",
-      "short_title": "Design Commission Meeting Agenda, Tuesday, October 20, 2026",
-      "start_date": "2026-10-16T00:00:00.000",
-      "event_date": "2026-10-20T09:20:00.000",
-      "type_of_notice_description": "Meeting",
-      "section_name": "Public Hearings and Meetings",
-      "street_address_1": "City Hall Park",
-      "city": "New York",
-      "state": "NY",
-      "zip_code": "10007",
-      "building_name": "City Hall",
-      "source_system": "city_record",
-      "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261013035",
-      "matter_subject": {
-        "schema": "cityscroll.meeting_matter_stamp.v1",
-        "subject_tokens": [
-          "renovation",
-          "pacific",
-          "library",
-          "including",
-          "construction",
-          "addition",
-          "garden",
-          "fourth",
-          "avenue",
-          "brooklyn",
-          "preliminary",
-          "reinstallation",
-          "four",
-          "artworks",
-          "clemente",
-          "spampinato",
-          "walt",
-          "whitman",
-          "saint",
-          "edwards",
-          "street",
-          "final",
-          "reconstruction",
-          "trail",
-          "south",
-          "forest",
-          "riverwalk",
-          "seating",
-          "areas",
-          "pathways",
-          "botanical",
-          "river"
-        ],
-        "matter_ids": [
-          "pdc:30559",
-          "pdc:30560",
-          "pdc:30561",
-          "pdc:30562",
-          "pdc:30563",
-          "pdc:30564",
-          "pdc:30565",
-          "pdc:30566",
-          "pdc:30567",
-          "pdc:30568",
-          "pdc:30569",
-          "pdc:30570",
-          "pdc:30571",
-          "pdc:30572",
-          "pdc:30573",
-          "pdc:30574",
-          "pdc:30575",
-          "pdc:30576",
-          "pdc:30577",
-          "pdc:30578",
-          "pdc:30579",
-          "pdc:30580",
-          "pdc:30581",
-          "pdc:30582"
-        ]
-      },
-      "affected_area": {
-        "scope": "citywide",
-        "boroughs": [
-          "Manhattan",
-          "Bronx",
-          "Brooklyn",
-          "Queens"
-        ],
-        "addresses": [
-          "25 Fourth Avenue",
-          "93 Saint Edwards Street",
-          "17 Bristol Street",
-          "355 Food Center Drive"
-        ],
-        "derivation": {
-          "methods": [
-            "matter_title_place"
-          ],
-          "confidence": 0.88,
-          "role": "matter",
-          "evidence": [
-            "Hutchinson River Parkway",
-            "Hunts Point",
-            "Fordham",
-            "Coney Island"
-          ]
-        },
-        "confidence_tier": "strong",
-        "source": "matter"
-      }
-    },
-    {
       "request_id": "20261008001",
       "meeting_id": "meeting:city_record:20261008001",
       "agency_name": "Buildings",
@@ -5303,169 +5303,73 @@
       }
     },
     {
-      "request_id": "20261006004",
-      "meeting_id": "meeting:city_record:20261006004",
-      "agency_name": "City Council",
-      "short_title": "10-20-26 Subcommittee on Zoning and Franchises meeting",
+      "request_id": "20261007005",
+      "meeting_id": "meeting:city_record:20261007005",
+      "agency_name": "Environmental Protection",
+      "short_title": "New York City Indirect Source Rule 'WISER' Program",
       "start_date": "2026-10-14T00:00:00.000",
-      "event_date": "2026-10-20T11:00:00.000",
-      "type_of_notice_description": "Public Hearings",
-      "section_name": "Public Hearings and Meetings",
-      "street_address_1": "250 Broadway",
-      "street_address_2": "Conference Room 3, 8th Floor",
-      "city": "New York",
-      "state": "NY",
-      "zip_code": "10007",
-      "source_system": "city_record",
-      "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261006004",
-      "matter_subject": {
-        "schema": "cityscroll.meeting_matter_stamp.v1",
-        "subject_tokens": [],
-        "matter_ids": []
-      },
-      "affected_area": {
-        "scope": "local",
-        "boroughs": [
-          "Manhattan"
-        ],
-        "addresses": [
-          "250 Broadway, Conference Room 3, 8th Floor, New York, NY, 10007"
-        ],
-        "derivation": {
-          "methods": [
-            "venue_column"
-          ],
-          "confidence": 0.65,
-          "role": "venue",
-          "evidence": [
-            "250 Broadway, Conference Room 3, 8th Floor, New York, NY, 10007"
-          ]
-        },
-        "confidence_tier": "derived",
-        "source": "venue"
-      }
-    },
-    {
-      "request_id": "20261008024",
-      "meeting_id": "meeting:city_record:20261008024",
-      "agency_name": "Housing Preservation and Development",
-      "short_title": "511 West 171",
-      "start_date": "2026-10-14T00:00:00.000",
-      "event_date": "2026-11-10T10:00:00.000",
-      "type_of_notice_description": "Public Hearings",
+      "event_date": "2026-11-17T16:00:00.000",
+      "type_of_notice_description": "Meeting",
       "section_name": "Public Hearings and Meetings",
       "source_system": "city_record",
       "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261008024",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261007005",
       "matter_subject": {
         "schema": "cityscroll.meeting_matter_stamp.v1",
         "subject_tokens": [
-          "please",
-          "soon",
-          "thereafter",
-          "reached",
+          "draft",
+          "scope",
+          "work",
           "which",
-          "wishing",
-          "heard",
-          "opportunity",
-          "disposition",
-          "real",
-          "property",
-          "identified",
-          "below",
-          "access",
-          "code",
-          "general",
-          "municipal",
-          "charter",
-          "housing",
-          "preservation",
-          "development",
-          "sale",
-          "owned",
-          "collectively",
-          "area",
-          "borough",
-          "bronx",
-          "address",
-          "block",
-          "west",
-          "street",
-          "affordable"
+          "provides",
+          "summary",
+          "description",
+          "program",
+          "methodologies",
+          "used",
+          "preparing",
+          "impact",
+          "analyses",
+          "available",
+          "register",
+          "virtual",
+          "comments",
+          "presented",
+          "submitted",
+          "writing",
+          "dana",
+          "taplin",
+          "project",
+          "manager",
+          "environmental",
+          "protection",
+          "bureau",
+          "planning",
+          "analysis",
+          "junction",
+          "boulevard",
+          "floor"
         ],
         "matter_ids": []
       },
       "affected_area": {
         "scope": "local",
         "boroughs": [
-          "Bronx"
-        ],
-        "addresses": [
-          "501 West 174 th Street",
-          "50 511 West 171 st",
-          "55 522 West 174 th Street"
+          "Queens"
         ],
         "derivation": {
           "methods": [
-            "matter_body_borough",
-            "matter_address"
+            "matter_title_place"
           ],
-          "confidence": 0.9,
+          "confidence": 0.88,
           "role": "matter",
           "evidence": [
-            "Borough of The Bronx",
-            "511 West 171"
+            "Flushing"
           ]
         },
         "confidence_tier": "strong",
+        "virtual_only": true,
         "source": "matter"
-      }
-    },
-    {
-      "request_id": "20260909022",
-      "meeting_id": "meeting:city_record:20260909022",
-      "agency_name": "Board of Education Retirement System",
-      "short_title": "DISABILITY COMMITTEE MEETING",
-      "start_date": "2026-10-14T00:00:00.000",
-      "event_date": "2026-10-22T13:00:00.000",
-      "type_of_notice_description": "Meeting",
-      "section_name": "Public Hearings and Meetings",
-      "street_address_1": "55 Water Street",
-      "city": "New York",
-      "state": "NY",
-      "zip_code": "10041",
-      "source_system": "city_record",
-      "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260909022",
-      "matter_subject": {
-        "schema": "cityscroll.meeting_matter_stamp.v1",
-        "subject_tokens": [],
-        "matter_ids": []
-      },
-      "affected_area": {
-        "scope": "local",
-        "boroughs": [
-          "Manhattan"
-        ],
-        "addresses": [
-          "55 Water Street",
-          "55 Water Street, New York, NY, 10041"
-        ],
-        "derivation": {
-          "methods": [
-            "venue_line",
-            "venue_column"
-          ],
-          "confidence": 0.7,
-          "role": "venue",
-          "evidence": [
-            "55 Water Street",
-            "55 Water Street, New York, NY, 10041"
-          ]
-        },
-        "confidence_tier": "derived",
-        "source": "venue"
       }
     },
     {
@@ -5720,73 +5624,169 @@
       }
     },
     {
-      "request_id": "20261007005",
-      "meeting_id": "meeting:city_record:20261007005",
-      "agency_name": "Environmental Protection",
-      "short_title": "New York City Indirect Source Rule 'WISER' Program",
+      "request_id": "20261008024",
+      "meeting_id": "meeting:city_record:20261008024",
+      "agency_name": "Housing Preservation and Development",
+      "short_title": "511 West 171",
       "start_date": "2026-10-14T00:00:00.000",
-      "event_date": "2026-11-17T16:00:00.000",
-      "type_of_notice_description": "Meeting",
+      "event_date": "2026-11-10T10:00:00.000",
+      "type_of_notice_description": "Public Hearings",
       "section_name": "Public Hearings and Meetings",
       "source_system": "city_record",
       "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261007005",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261008024",
       "matter_subject": {
         "schema": "cityscroll.meeting_matter_stamp.v1",
         "subject_tokens": [
-          "draft",
-          "scope",
-          "work",
+          "please",
+          "soon",
+          "thereafter",
+          "reached",
           "which",
-          "provides",
-          "summary",
-          "description",
-          "program",
-          "methodologies",
-          "used",
-          "preparing",
-          "impact",
-          "analyses",
-          "available",
-          "register",
-          "virtual",
-          "comments",
-          "presented",
-          "submitted",
-          "writing",
-          "dana",
-          "taplin",
-          "project",
-          "manager",
-          "environmental",
-          "protection",
-          "bureau",
-          "planning",
-          "analysis",
-          "junction",
-          "boulevard",
-          "floor"
+          "wishing",
+          "heard",
+          "opportunity",
+          "disposition",
+          "real",
+          "property",
+          "identified",
+          "below",
+          "access",
+          "code",
+          "general",
+          "municipal",
+          "charter",
+          "housing",
+          "preservation",
+          "development",
+          "sale",
+          "owned",
+          "collectively",
+          "area",
+          "borough",
+          "bronx",
+          "address",
+          "block",
+          "west",
+          "street",
+          "affordable"
         ],
         "matter_ids": []
       },
       "affected_area": {
         "scope": "local",
         "boroughs": [
-          "Queens"
+          "Bronx"
+        ],
+        "addresses": [
+          "501 West 174 th Street",
+          "50 511 West 171 st",
+          "55 522 West 174 th Street"
         ],
         "derivation": {
           "methods": [
-            "matter_title_place"
+            "matter_body_borough",
+            "matter_address"
           ],
-          "confidence": 0.88,
+          "confidence": 0.9,
           "role": "matter",
           "evidence": [
-            "Flushing"
+            "Borough of The Bronx",
+            "511 West 171"
           ]
         },
         "confidence_tier": "strong",
-        "virtual_only": true,
         "source": "matter"
+      }
+    },
+    {
+      "request_id": "20260909022",
+      "meeting_id": "meeting:city_record:20260909022",
+      "agency_name": "Board of Education Retirement System",
+      "short_title": "DISABILITY COMMITTEE MEETING",
+      "start_date": "2026-10-14T00:00:00.000",
+      "event_date": "2026-10-22T13:00:00.000",
+      "type_of_notice_description": "Meeting",
+      "section_name": "Public Hearings and Meetings",
+      "street_address_1": "55 Water Street",
+      "city": "New York",
+      "state": "NY",
+      "zip_code": "10041",
+      "source_system": "city_record",
+      "meeting_origin": "city_record_notice",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260909022",
+      "matter_subject": {
+        "schema": "cityscroll.meeting_matter_stamp.v1",
+        "subject_tokens": [],
+        "matter_ids": []
+      },
+      "affected_area": {
+        "scope": "local",
+        "boroughs": [
+          "Manhattan"
+        ],
+        "addresses": [
+          "55 Water Street",
+          "55 Water Street, New York, NY, 10041"
+        ],
+        "derivation": {
+          "methods": [
+            "venue_line",
+            "venue_column"
+          ],
+          "confidence": 0.7,
+          "role": "venue",
+          "evidence": [
+            "55 Water Street",
+            "55 Water Street, New York, NY, 10041"
+          ]
+        },
+        "confidence_tier": "derived",
+        "source": "venue"
+      }
+    },
+    {
+      "request_id": "20261006004",
+      "meeting_id": "meeting:city_record:20261006004",
+      "agency_name": "City Council",
+      "short_title": "10-20-26 Subcommittee on Zoning and Franchises meeting",
+      "start_date": "2026-10-14T00:00:00.000",
+      "event_date": "2026-10-20T11:00:00.000",
+      "type_of_notice_description": "Public Hearings",
+      "section_name": "Public Hearings and Meetings",
+      "street_address_1": "250 Broadway",
+      "street_address_2": "Conference Room 3, 8th Floor",
+      "city": "New York",
+      "state": "NY",
+      "zip_code": "10007",
+      "source_system": "city_record",
+      "meeting_origin": "city_record_notice",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261006004",
+      "matter_subject": {
+        "schema": "cityscroll.meeting_matter_stamp.v1",
+        "subject_tokens": [],
+        "matter_ids": []
+      },
+      "affected_area": {
+        "scope": "local",
+        "boroughs": [
+          "Manhattan"
+        ],
+        "addresses": [
+          "250 Broadway, Conference Room 3, 8th Floor, New York, NY, 10007"
+        ],
+        "derivation": {
+          "methods": [
+            "venue_column"
+          ],
+          "confidence": 0.65,
+          "role": "venue",
+          "evidence": [
+            "250 Broadway, Conference Room 3, 8th Floor, New York, NY, 10007"
+          ]
+        },
+        "confidence_tier": "derived",
+        "source": "venue"
       }
     },
     {
@@ -5900,6 +5900,44 @@
       }
     },
     {
+      "request_id": "20261002028",
+      "meeting_id": "meeting:city_record:20261002028",
+      "agency_name": "Citywide Administrative Services",
+      "short_title": "Notice of a Public Hearing in the matter of DCAS consenting to a proposed option to renew a lease in the borough of Manhattan.",
+      "start_date": "2026-10-09T00:00:00.000",
+      "event_date": "2026-11-10T10:00:00.000",
+      "type_of_notice_description": "Public Hearings",
+      "section_name": "Public Hearings and Meetings",
+      "source_system": "city_record",
+      "meeting_origin": "city_record_notice",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261002028",
+      "matter_subject": {
+        "schema": "cityscroll.meeting_matter_stamp.v1",
+        "subject_tokens": [],
+        "matter_ids": []
+      },
+      "affected_area": {
+        "scope": "local",
+        "boroughs": [
+          "Manhattan"
+        ],
+        "derivation": {
+          "methods": [
+            "matter_body_borough",
+            "matter_title_place"
+          ],
+          "confidence": 0.9,
+          "role": "matter",
+          "evidence": [
+            "borough of Manhattan",
+            "Notice of a Public Hearing in the matter of DCAS consenting to a proposed option to renew a lease in the borough of Manhattan."
+          ]
+        },
+        "confidence_tier": "strong",
+        "source": "matter"
+      }
+    },
+    {
       "request_id": "20261006029",
       "meeting_id": "meeting:city_record:20261006029",
       "agency_name": "Transportation",
@@ -5991,44 +6029,6 @@
           "evidence": [
             "Borough of Manhattan",
             "Borough of Queens"
-          ]
-        },
-        "confidence_tier": "strong",
-        "source": "matter"
-      }
-    },
-    {
-      "request_id": "20261002028",
-      "meeting_id": "meeting:city_record:20261002028",
-      "agency_name": "Citywide Administrative Services",
-      "short_title": "Notice of a Public Hearing in the matter of DCAS consenting to a proposed option to renew a lease in the borough of Manhattan.",
-      "start_date": "2026-10-09T00:00:00.000",
-      "event_date": "2026-11-10T10:00:00.000",
-      "type_of_notice_description": "Public Hearings",
-      "section_name": "Public Hearings and Meetings",
-      "source_system": "city_record",
-      "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261002028",
-      "matter_subject": {
-        "schema": "cityscroll.meeting_matter_stamp.v1",
-        "subject_tokens": [],
-        "matter_ids": []
-      },
-      "affected_area": {
-        "scope": "local",
-        "boroughs": [
-          "Manhattan"
-        ],
-        "derivation": {
-          "methods": [
-            "matter_body_borough",
-            "matter_title_place"
-          ],
-          "confidence": 0.9,
-          "role": "matter",
-          "evidence": [
-            "borough of Manhattan",
-            "Notice of a Public Hearing in the matter of DCAS consenting to a proposed option to renew a lease in the borough of Manhattan."
           ]
         },
         "confidence_tier": "strong",
@@ -6381,29 +6381,6 @@
       }
     },
     {
-      "request_id": "20260701033",
-      "meeting_id": "meeting:city_record:20260701033",
-      "agency_name": "Board Meetings",
-      "short_title": "BOARD MEETINGS",
-      "start_date": "2026-10-05T00:00:00.000",
-      "event_date": null,
-      "type_of_notice_description": "Meeting",
-      "section_name": "Public Hearings and Meetings",
-      "source_system": "city_record",
-      "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260701033",
-      "matter_subject": {
-        "schema": "cityscroll.meeting_matter_stamp.v1",
-        "subject_tokens": [],
-        "matter_ids": []
-      },
-      "affected_area": {
-        "scope": "unlocated",
-        "unlocated_reason": "external_board_page_needed",
-        "virtual_only": false
-      }
-    },
-    {
       "request_id": "20260924006",
       "meeting_id": "meeting:city_record:20260924006",
       "agency_name": "Health and Mental Hygiene",
@@ -6427,74 +6404,60 @@
       }
     },
     {
-      "request_id": "20260923002",
-      "meeting_id": "meeting:city_record:20260923002",
-      "agency_name": "Transportation",
-      "short_title": "Dining Out NYC Public Hearings",
-      "start_date": "2026-10-02T00:00:00.000",
-      "event_date": "2026-10-22T11:00:00.000",
-      "type_of_notice_description": "Public Hearings",
+      "request_id": "20260701033",
+      "meeting_id": "meeting:city_record:20260701033",
+      "agency_name": "Board Meetings",
+      "short_title": "BOARD MEETINGS",
+      "start_date": "2026-10-05T00:00:00.000",
+      "event_date": null,
+      "type_of_notice_description": "Meeting",
       "section_name": "Public Hearings and Meetings",
       "source_system": "city_record",
       "meeting_origin": "city_record_notice",
-      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260923002",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260701033",
       "matter_subject": {
         "schema": "cityscroll.meeting_matter_stamp.v1",
-        "subject_tokens": [
-          "draft",
-          "copy",
-          "revocable",
-          "consent",
-          "agreement",
-          "obtained",
-          "cost",
-          "submitting",
-          "request",
-          "diningoutnyc",
-          "info",
-          "requestcopy",
-          "zoom",
-          "commencing",
-          "22nd",
-          "authorizing",
-          "west",
-          "hospitality",
-          "maintain",
-          "operate",
-          "year",
-          "round",
-          "roadway",
-          "cafe",
-          "term",
-          "four",
-          "years",
-          "adjacent",
-          "street",
-          "borough",
-          "brooklyn",
-          "ideal"
-        ],
+        "subject_tokens": [],
+        "matter_ids": []
+      },
+      "affected_area": {
+        "scope": "unlocated",
+        "unlocated_reason": "external_board_page_needed",
+        "virtual_only": false
+      }
+    },
+    {
+      "request_id": "20261001007",
+      "meeting_id": "meeting:city_record:20261001007",
+      "agency_name": "Transportation",
+      "short_title": "Draft Scope of Work for an Environmental Impact Statement (EIS) Brooklyn-Queens Expressway/Interstate 278 (\u001aBQE\u001a) from Atlantic Avenue to Nassau Street Project (BQE Central Project), Kings County (Brooklyn), New York",
+      "start_date": "2026-10-02T00:00:00.000",
+      "event_date": "2026-11-10T18:30:00.000",
+      "type_of_notice_description": "Public Hearings",
+      "section_name": "Public Hearings and Meetings",
+      "street_address_1": "Address Not Listed In The Dropdown",
+      "source_system": "city_record",
+      "meeting_origin": "city_record_notice",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261001007",
+      "matter_subject": {
+        "schema": "cityscroll.meeting_matter_stamp.v1",
+        "subject_tokens": [],
         "matter_ids": []
       },
       "affected_area": {
         "scope": "local",
         "boroughs": [
-          "Manhattan",
-          "Brooklyn"
-        ],
-        "addresses": [
-          "180 West Street",
-          "346 East 59th Street"
+          "Brooklyn",
+          "Queens"
         ],
         "derivation": {
           "methods": [
-            "matter_body_borough"
+            "matter_title_place"
           ],
-          "confidence": 0.9,
+          "confidence": 0.88,
           "role": "matter",
           "evidence": [
-            "Borough of Brooklyn",
-            "Borough of Manhattan"
+            "Draft Scope of Work for an Environmental Impact Statement (EIS) Brooklyn-Queens Expressway/Interstate 278 ( BQE ) from Atlantic Avenue to Nassau Street Project"
           ]
         },
         "confidence_tier": "strong",

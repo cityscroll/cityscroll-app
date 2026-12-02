@@ -6,14 +6,14 @@
     "url": "https://a856-exams.nyc.gov/OASysWeb/api/Exam/GetActiveExams",
     "listing_page": "https://a856-exams.nyc.gov/OASysWeb/exams",
     "noe_url_pattern": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=:examId",
-    "fetched_at": "2026-12-01",
+    "fetched_at": "2026-12-02",
     "refresh_cadence": "Rebuild with staffing exams while application windows are open.",
     "stale_after_days": 3,
     "note": "OASys examId is not the DCAS exam number; join on examNumber from this listing."
   },
   "summary": {
-    "input_rows": 61,
-    "mapped": 61,
+    "input_rows": 68,
+    "mapped": 68,
     "skipped": 0
   },
   "records": [
@@ -198,6 +198,18 @@
       "official_application_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9631"
     },
     {
+      "exam_number": "7020",
+      "oasys_exam_id": "9695",
+      "title": "Civil Engineer",
+      "is_promotional": false,
+      "filing_start": "2026-12-02",
+      "filing_end": "2026-12-22",
+      "filing_fee": 91,
+      "noe_page_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9695",
+      "noe_pdf_url": "https://a856-exams.nyc.gov/OASysWeb/noe/20277020000.pdf",
+      "official_application_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9695"
+    },
+    {
       "exam_number": "7023",
       "oasys_exam_id": "9638",
       "title": "Contract Specialist",
@@ -330,6 +342,18 @@
       "official_application_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9659"
     },
     {
+      "exam_number": "7038",
+      "oasys_exam_id": "9698",
+      "title": "Housing Development Specialist",
+      "is_promotional": false,
+      "filing_start": "2026-12-02",
+      "filing_end": "2026-12-22",
+      "filing_fee": 82,
+      "noe_page_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9698",
+      "noe_pdf_url": "https://a856-exams.nyc.gov/OASysWeb/noe/20277038000.pdf",
+      "official_application_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9698"
+    },
+    {
       "exam_number": "7040",
       "oasys_exam_id": "9687",
       "title": "Inspector (Construction)",
@@ -438,6 +462,18 @@
       "official_application_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9662"
     },
     {
+      "exam_number": "7068",
+      "oasys_exam_id": "9704",
+      "title": "Supervisor of Radio Repair Operations",
+      "is_promotional": false,
+      "filing_start": "2026-12-02",
+      "filing_end": "2026-12-22",
+      "filing_fee": 101,
+      "noe_page_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9704",
+      "noe_pdf_url": "https://a856-exams.nyc.gov/OASysWeb/noe/20277068000.pdf",
+      "official_application_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9704"
+    },
+    {
       "exam_number": "7070",
       "oasys_exam_id": "9645",
       "title": "Plant Maintainer (Hospitals)/Tender (NYC H+H)",
@@ -486,6 +522,18 @@
       "official_application_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9656"
     },
     {
+      "exam_number": "7305",
+      "oasys_exam_id": "9697",
+      "title": "Environmental Police Officer",
+      "is_promotional": false,
+      "filing_start": "2026-12-02",
+      "filing_end": "2026-12-22",
+      "filing_fee": 68,
+      "noe_page_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9697",
+      "noe_pdf_url": "https://a856-exams.nyc.gov/OASysWeb/noe/20277305000.pdf",
+      "official_application_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9697"
+    },
+    {
       "exam_number": "7307",
       "oasys_exam_id": "9661",
       "title": "Police Communications Technician",
@@ -496,6 +544,18 @@
       "noe_page_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9661",
       "noe_pdf_url": "https://a856-exams.nyc.gov/OASysWeb/noe/20277307000.pdf",
       "official_application_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9661"
+    },
+    {
+      "exam_number": "7308",
+      "oasys_exam_id": "9700",
+      "title": "Police Communications Technician",
+      "is_promotional": false,
+      "filing_start": "2026-12-02",
+      "filing_end": "2027-01-12",
+      "filing_fee": 68,
+      "noe_page_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9700",
+      "noe_pdf_url": "https://a856-exams.nyc.gov/OASysWeb/noe/20277308000.pdf",
+      "official_application_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9700"
     },
     {
       "exam_number": "7312",
@@ -702,6 +762,18 @@
       "official_application_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9678"
     },
     {
+      "exam_number": "7515",
+      "oasys_exam_id": "9696",
+      "title": "Civil Engineer (Prom)",
+      "is_promotional": true,
+      "filing_start": "2026-12-02",
+      "filing_end": "2026-12-22",
+      "filing_fee": 91,
+      "noe_page_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9696",
+      "noe_pdf_url": "https://a856-exams.nyc.gov/OASysWeb/noe/20277515000.pdf",
+      "official_application_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9696"
+    },
+    {
       "exam_number": "7522",
       "oasys_exam_id": "9642",
       "title": "Marine Engineer (Uniformed - Fire Department) (Prom)",
@@ -736,6 +808,18 @@
       "noe_page_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9644",
       "noe_pdf_url": "https://a856-exams.nyc.gov/OASysWeb/noe/20277527000.pdf",
       "official_application_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9644"
+    },
+    {
+      "exam_number": "7538",
+      "oasys_exam_id": "9705",
+      "title": "Supervisor of Radio Repair Operations (Prom)",
+      "is_promotional": true,
+      "filing_start": "2026-12-02",
+      "filing_end": "2026-12-22",
+      "filing_fee": 101,
+      "noe_page_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9705",
+      "noe_pdf_url": "https://a856-exams.nyc.gov/OASysWeb/noe/20277538000.pdf",
+      "official_application_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9705"
     },
     {
       "exam_number": "7539",

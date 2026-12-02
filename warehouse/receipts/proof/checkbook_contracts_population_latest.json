@@ -6,7 +6,7 @@
     "publisher": "Office of the New York City Comptroller",
     "landing_page": "https://www.checkbooknyc.com/data-feeds/api",
     "endpoint": "https://www.checkbooknyc.com/api",
-    "pulled_at": "2026-12-01T17:44:00.255Z",
+    "pulled_at": "2026-12-02T12:14:34.554Z",
     "type_of_data": "Contracts",
     "status": "registered",
     "category": "expense",
@@ -30,21 +30,21 @@
     "source_snapshot_token": "not_provided_by_publisher"
   },
   "population": {
-    "api_transaction_rows": 41213,
+    "api_transaction_rows": 41282,
     "by_fiscal_year": {
-      "2025": 19766,
-      "2026": 15274,
-      "2027": 6173
+      "2025": 19773,
+      "2026": 15289,
+      "2027": 6220
     },
-    "normalized_unique_contracts": 30171,
-    "duplicate_slices_collapsed": 11042,
-    "prime_slices": 30171,
-    "subvendor_slices": 11042,
+    "normalized_unique_contracts": 30198,
+    "duplicate_slices_collapsed": 11084,
+    "prime_slices": 30198,
+    "subvendor_slices": 11084,
     "other_slices": 0,
     "blocked": {
       "missing_contract_id_slices": 0,
       "ambiguous_pin_contracts": 0,
-      "missing_pin_contracts": 12998,
+      "missing_pin_contracts": 13015,
       "ambiguous_prime_vendor_contracts": 19,
       "missing_prime_vendor_contracts": 0,
       "ambiguous_agency_contracts": 0,
@@ -60,44 +60,44 @@
     }
   },
   "checksums": {
-    "page_manifest_sha256": "f3c38bd045052343c23198a6d6d1265410b3285ceb940ca52d7c6c31355da8c3",
-    "normalized_contracts_sha256": "843fcb5ce6fc26ee3d370fc827c655a791d5793c7cd65ac802ca1bcb1c8615b3",
-    "committed_graph_slice_sha256": "2adc8e34a0fc9c7f11dd03e7c25b9039d84f0af9f24ebe0d9941e8c1a8489e23"
+    "page_manifest_sha256": "eac6d00ca498267edc80412eb0d9867797d0e5acefcc29e249479e37d3581e67",
+    "normalized_contracts_sha256": "41f2fb5b286a8bcb8a011379d120874a1b619fcf3e0d46ecb6d78a2d93fa56e5",
+    "committed_graph_slice_sha256": "c1a3452d2abd449bcdb82cfd766bb0c5607dda53e0193a3b914ea5085b0a27c7"
   },
   "overlap_before_graph_selection": {
-    "checkbook_contracts": 30171,
+    "checkbook_contracts": 30198,
     "exact_overlap_buckets": {
-      "passport_and_city_record": 3829,
-      "passport_only": 1864,
+      "passport_and_city_record": 3828,
+      "passport_only": 1865,
       "city_record_only": 1473,
-      "new_unique": 23005
+      "new_unique": 23032
     },
     "passport": {
       "matched_contracts": 5693,
       "by_contract_id": 5562,
-      "by_pin_epin": 4952,
-      "rate": 0.18869112724139073,
+      "by_pin_epin": 4951,
+      "rate": 0.1885224187032254,
       "denominator": "normalized Checkbook contracts in the collected fiscal-year window"
     },
     "city_record": {
-      "matched_checkbook_contracts": 5302,
-      "checkbook_rate": 0.1757316628550595,
-      "matched_modern_awards": 5251,
+      "matched_checkbook_contracts": 5301,
+      "checkbook_rate": 0.17554142658454203,
+      "matched_modern_awards": 5250,
       "modern_awards_with_pin": 6097,
-      "modern_award_rate": 0.8612432343775628,
+      "modern_award_rate": 0.8610792192881745,
       "denominator": "City Record Recent Contract Awards since 2025-01-01 with an exact PIN"
     },
-    "new_unique_contract_ids": 23005,
+    "new_unique_contract_ids": 23032,
     "acceptance_rule": "normalized exact contract_id or exact PIN/EPIN only; names are not join keys"
   },
   "graph_slice": {
     "cap": null,
-    "row_count": 10756,
+    "row_count": 10608,
     "selected_buckets": {
-      "passport_and_city_record": 1655,
-      "passport_only": 82,
+      "passport_and_city_record": 1592,
+      "passport_only": 78,
       "city_record_only": 1139,
-      "new_unique": 7880
+      "new_unique": 7799
     },
     "strategy": "City Record Award publication: valid amount (0 < x < $10B) and start/registration within 365 days; no separate row cap",
     "source": "normalized unique contracts from the measured fiscal-year population"

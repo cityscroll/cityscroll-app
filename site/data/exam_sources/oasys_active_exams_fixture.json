@@ -1,6 +1,6 @@
 {
-  "fetched_at": "2026-12-01",
-  "fetched_at_utc": "2026-12-01T17:58:31.112Z",
+  "fetched_at": "2026-12-02",
+  "fetched_at_utc": "2026-12-02T12:44:28.935Z",
   "http_status": 200,
   "payload": [
     {
@@ -181,6 +181,43 @@
       "noeUrl": "https://a856-exams.nyc.gov/OASysWeb/noe/20277018000.pdf"
     },
     {
+      "examId": 9695,
+      "title": "Civil Engineer",
+      "examNumber": "7020",
+      "filingStart": "2026-12-02T00:00:00",
+      "filingEnd": "2026-12-22T00:00:00",
+      "filingFee": 91,
+      "isPromotional": false,
+      "noeUrl": "https://a856-exams.nyc.gov/OASysWeb/noe/20277020000.pdf",
+      "examParts": [
+        {
+          "examId": 9695,
+          "examPartId": 5236,
+          "partNo": 1,
+          "partTypeCode": "EEE",
+          "title": "EEE Test",
+          "examPartType": {
+            "partTypeCode": "EEE",
+            "partTypeDescription": "EEE Test",
+            "allowScheduling": false,
+            "allowOnlineEvaluation": true,
+            "allowAdmissionNotice": false,
+            "active": true,
+            "scheduleRequired": false
+          },
+          "examPartStatusId": 2,
+          "systemScheduled": false,
+          "candidateReschedule": false,
+          "qualifyingIncumbent": false,
+          "isSelfSchedulable": false
+        }
+      ],
+      "examDesignationId": 1,
+      "isSelfSchedulable": false,
+      "updatedOn": "2026-12-02T01:35:50.88",
+      "isAddedToTop": false
+    },
+    {
       "examId": 9638,
       "title": "Contract Specialist",
       "examNumber": "7023",
@@ -291,6 +328,43 @@
       "noeUrl": "https://a856-exams.nyc.gov/OASysWeb/noe/20277036000.pdf"
     },
     {
+      "examId": 9698,
+      "title": "Housing Development Specialist",
+      "examNumber": "7038",
+      "filingStart": "2026-12-02T00:00:00",
+      "filingEnd": "2026-12-22T00:00:00",
+      "filingFee": 82,
+      "isPromotional": false,
+      "noeUrl": "https://a856-exams.nyc.gov/OASysWeb/noe/20277038000.pdf",
+      "examParts": [
+        {
+          "examId": 9698,
+          "examPartId": 5240,
+          "partNo": 1,
+          "partTypeCode": "EEE",
+          "title": "EEE Test",
+          "examPartType": {
+            "partTypeCode": "EEE",
+            "partTypeDescription": "EEE Test",
+            "allowScheduling": false,
+            "allowOnlineEvaluation": true,
+            "allowAdmissionNotice": false,
+            "active": true,
+            "scheduleRequired": false
+          },
+          "examPartStatusId": 2,
+          "systemScheduled": false,
+          "candidateReschedule": false,
+          "qualifyingIncumbent": false,
+          "isSelfSchedulable": false
+        }
+      ],
+      "examDesignationId": 1,
+      "isSelfSchedulable": false,
+      "updatedOn": "2026-12-02T02:57:08.86",
+      "isAddedToTop": false
+    },
+    {
       "examId": 9687,
       "title": "Inspector (Construction)",
       "examNumber": "7040",
@@ -381,6 +455,43 @@
       "noeUrl": "https://a856-exams.nyc.gov/OASysWeb/noe/20277065000.pdf"
     },
     {
+      "examId": 9704,
+      "title": "Supervisor of Radio Repair Operations",
+      "examNumber": "7068",
+      "filingStart": "2026-12-02T00:00:00",
+      "filingEnd": "2026-12-22T00:00:00",
+      "filingFee": 101,
+      "isPromotional": false,
+      "noeUrl": "https://a856-exams.nyc.gov/OASysWeb/noe/20277068000.pdf",
+      "examParts": [
+        {
+          "examId": 9704,
+          "examPartId": 5245,
+          "partNo": 1,
+          "partTypeCode": "EEE",
+          "title": "EEE Test",
+          "examPartType": {
+            "partTypeCode": "EEE",
+            "partTypeDescription": "EEE Test",
+            "allowScheduling": false,
+            "allowOnlineEvaluation": true,
+            "allowAdmissionNotice": false,
+            "active": true,
+            "scheduleRequired": false
+          },
+          "examPartStatusId": 2,
+          "systemScheduled": false,
+          "candidateReschedule": false,
+          "qualifyingIncumbent": false,
+          "isSelfSchedulable": false
+        }
+      ],
+      "examDesignationId": 1,
+      "isSelfSchedulable": false,
+      "updatedOn": "2026-12-02T02:36:09.38",
+      "isAddedToTop": false
+    },
+    {
       "examId": 9645,
       "title": "Plant Maintainer (Hospitals)/Tender (NYC H+H)",
       "examNumber": "7070",
@@ -421,6 +532,43 @@
       "noeUrl": "https://a856-exams.nyc.gov/OASysWeb/noe/20277302000.pdf"
     },
     {
+      "examId": 9697,
+      "title": "Environmental Police Officer",
+      "examNumber": "7305",
+      "filingStart": "2026-12-02T00:00:00",
+      "filingEnd": "2026-12-22T00:00:00",
+      "filingFee": 68,
+      "isPromotional": false,
+      "noeUrl": "https://a856-exams.nyc.gov/OASysWeb/noe/20277305000.pdf",
+      "examParts": [
+        {
+          "examId": 9697,
+          "examPartId": 5239,
+          "partNo": 1,
+          "partTypeCode": "MC",
+          "title": "Multiple Choice Test",
+          "examPartType": {
+            "partTypeCode": "MC",
+            "partTypeDescription": "Multiple Choice Test",
+            "allowScheduling": true,
+            "allowOnlineEvaluation": false,
+            "allowAdmissionNotice": true,
+            "active": true,
+            "scheduleRequired": true
+          },
+          "examPartStatusId": 2,
+          "systemScheduled": true,
+          "candidateReschedule": false,
+          "qualifyingIncumbent": false,
+          "isSelfSchedulable": false
+        }
+      ],
+      "examDesignationId": 1,
+      "isSelfSchedulable": false,
+      "updatedOn": "2026-12-02T00:37:51.62",
+      "isAddedToTop": false
+    },
+    {
       "examId": 9661,
       "title": "Police Communications Technician",
       "examNumber": "7307",
@@ -429,6 +577,43 @@
       "filingFee": 68,
       "isPromotional": false,
       "noeUrl": "https://a856-exams.nyc.gov/OASysWeb/noe/20277307000.pdf"
+    },
+    {
+      "examId": 9700,
+      "title": "Police Communications Technician",
+      "examNumber": "7308",
+      "filingStart": "2026-12-02T00:00:00",
+      "filingEnd": "2027-01-12T00:00:00",
+      "filingFee": 68,
+      "isPromotional": false,
+      "noeUrl": "https://a856-exams.nyc.gov/OASysWeb/noe/20277308000.pdf",
+      "examParts": [
+        {
+          "examId": 9700,
+          "examPartId": 5242,
+          "partNo": 1,
+          "partTypeCode": "MC",
+          "title": "Multiple Choice Test",
+          "examPartType": {
+            "partTypeCode": "MC",
+            "partTypeDescription": "Multiple Choice Test",
+            "allowScheduling": true,
+            "allowOnlineEvaluation": false,
+            "allowAdmissionNotice": true,
+            "active": true,
+            "scheduleRequired": true
+          },
+          "examPartStatusId": 2,
+          "systemScheduled": true,
+          "candidateReschedule": true,
+          "qualifyingIncumbent": false,
+          "isSelfSchedulable": false
+        }
+      ],
+      "examDesignationId": 1,
+      "isSelfSchedulable": false,
+      "updatedOn": "2026-12-02T00:35:47.567",
+      "isAddedToTop": false
     },
     {
       "examId": 9646,
@@ -655,6 +840,64 @@
       "noeUrl": "https://a856-exams.nyc.gov/OASysWeb/noe/20277513000.pdf"
     },
     {
+      "examId": 9696,
+      "title": "Civil Engineer (Prom)",
+      "examNumber": "7515",
+      "filingStart": "2026-12-02T00:00:00",
+      "filingEnd": "2026-12-22T00:00:00",
+      "filingFee": 91,
+      "isPromotional": true,
+      "noeUrl": "https://a856-exams.nyc.gov/OASysWeb/noe/20277515000.pdf",
+      "examParts": [
+        {
+          "examId": 9696,
+          "examPartId": 5237,
+          "partNo": 1,
+          "partTypeCode": "EEE",
+          "title": "EEE Test",
+          "examPartType": {
+            "partTypeCode": "EEE",
+            "partTypeDescription": "EEE Test",
+            "allowScheduling": false,
+            "allowOnlineEvaluation": true,
+            "allowAdmissionNotice": false,
+            "active": true,
+            "scheduleRequired": false
+          },
+          "examPartStatusId": 2,
+          "systemScheduled": false,
+          "candidateReschedule": false,
+          "qualifyingIncumbent": false,
+          "isSelfSchedulable": false
+        },
+        {
+          "examId": 9696,
+          "examPartId": 5238,
+          "partNo": 2,
+          "partTypeCode": "EL",
+          "title": "Eligibility Check",
+          "examPartType": {
+            "partTypeCode": "EL",
+            "partTypeDescription": "Eligibility Check",
+            "allowScheduling": false,
+            "allowOnlineEvaluation": false,
+            "allowAdmissionNotice": false,
+            "active": true,
+            "scheduleRequired": false
+          },
+          "examPartStatusId": 2,
+          "systemScheduled": false,
+          "candidateReschedule": false,
+          "qualifyingIncumbent": false,
+          "isSelfSchedulable": false
+        }
+      ],
+      "examDesignationId": 1,
+      "isSelfSchedulable": false,
+      "updatedOn": "2026-12-02T00:58:42.233",
+      "isAddedToTop": false
+    },
+    {
       "examId": 9642,
       "title": "Marine Engineer (Uniformed - Fire Department) (Prom)",
       "examNumber": "7522",
@@ -683,6 +926,64 @@
       "filingFee": 91,
       "isPromotional": true,
       "noeUrl": "https://a856-exams.nyc.gov/OASysWeb/noe/20277527000.pdf"
+    },
+    {
+      "examId": 9705,
+      "title": "Supervisor of Radio Repair Operations (Prom)",
+      "examNumber": "7538",
+      "filingStart": "2026-12-02T00:00:00",
+      "filingEnd": "2026-12-22T00:00:00",
+      "filingFee": 101,
+      "isPromotional": true,
+      "noeUrl": "https://a856-exams.nyc.gov/OASysWeb/noe/20277538000.pdf",
+      "examParts": [
+        {
+          "examId": 9705,
+          "examPartId": 5246,
+          "partNo": 1,
+          "partTypeCode": "EEE",
+          "title": "EEE Test",
+          "examPartType": {
+            "partTypeCode": "EEE",
+            "partTypeDescription": "EEE Test",
+            "allowScheduling": false,
+            "allowOnlineEvaluation": true,
+            "allowAdmissionNotice": false,
+            "active": true,
+            "scheduleRequired": false
+          },
+          "examPartStatusId": 2,
+          "systemScheduled": false,
+          "candidateReschedule": false,
+          "qualifyingIncumbent": false,
+          "isSelfSchedulable": false
+        },
+        {
+          "examId": 9705,
+          "examPartId": 5247,
+          "partNo": 2,
+          "partTypeCode": "EL",
+          "title": "Eligibility Check",
+          "examPartType": {
+            "partTypeCode": "EL",
+            "partTypeDescription": "Eligibility Check",
+            "allowScheduling": false,
+            "allowOnlineEvaluation": false,
+            "allowAdmissionNotice": false,
+            "active": true,
+            "scheduleRequired": false
+          },
+          "examPartStatusId": 2,
+          "systemScheduled": false,
+          "candidateReschedule": false,
+          "qualifyingIncumbent": false,
+          "isSelfSchedulable": false
+        }
+      ],
+      "examDesignationId": 1,
+      "isSelfSchedulable": false,
+      "updatedOn": "2026-12-02T02:17:58.45",
+      "isAddedToTop": false
     },
     {
       "examId": 9665,

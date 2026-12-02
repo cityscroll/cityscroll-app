@@ -1,4 +1,9 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":17,"first_ordinal":28357,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"a8794d9cf51bc536","shard":17,"first_ordinal":28364,"entries":[
+{"s":"CHELSEA TENANTS ASSOCIATION HISTORIC PRESERVATION CHARITABLE T","n":[["CHELSEA TENANTS ASSOCIATION HISTORIC PRESERVATION CHARITABLE T",1]],"x":{"irs":{"r":1,"i":["456715799"],"z":["10011"]}}},
+{"s":"CHELSEA VIDEOS","n":[["CHELSEA VIDEOS INC",1],["Chelsea Videos Inc.",1]],"x":{"dbe":{"r":1,"i":["CHELSEA VIDEOS INC"]},"sbs":{"r":1,"i":["1596"],"z":["10011"],"p":["WBE"]}}},
+{"s":"CHELSEA WEST 28TH STREET HOUSING DEVELOPMENT FUND","n":[["CHELSEA WEST 28TH STREET HOUSING DEVELOPMENT FUND CORPORATION",1]],"x":{"irs":{"r":1,"i":["392842868"],"z":["11576"]}}},
+{"s":"CHELSEA YACHT CLUB","n":[["CHELSEA YACHT CLUB",1]],"x":{"irs":{"r":1,"i":["140561195"],"z":["12512"]}}},
+{"s":"CHELSEAS HOPE BOXER RESCUE","n":[["CHELSEAS HOPE BOXER RESCUE",1]],"x":{"irs":{"r":1,"i":["843248889"],"z":["12720"]}}},
 {"s":"CHEM RX PHARMACY","n":[["CHEM RX PHARMACY",2],["Chem Rx Pharmacy",1]],"x":{"ocp":{"r":1,"a":21000,"l":"2018-06-20","i":["20180613013"]},"cbr":{"r":1,"a":100000,"l":"2026-11-27","i":["CT106820271406331"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-11-27","i":["CT106820271406331"],"m":["Non-M/WBE"]}}},
 {"s":"CHEM RX PHARMACY SERVICES","n":[["CHEM RX PHARMACY SERVICES LLC",1]],"x":{"dbe":{"r":1,"i":["CHEM RX PHARMACY SERVICES LLC"]}}},
 {"s":"CHEM-AQUA","n":[["Chem-Aqua, Inc",1]],"x":{"dol":{"r":1,"i":["25-67OBJ-CR"],"z":["07840"]}}},
@@ -1732,11 +1737,5 @@
 {"s":"CHURCH OF GOD FAITH IN JESUS CHRISTTRAINING CENTER","n":[["CHURCH OF GOD FAITH IN JESUS CHRISTTRAINING CENTER",1]],"x":{"irs":{"r":1,"i":["205641027"],"z":["11203"]}}},
 {"s":"CHURCH OF GOD FOUNTAIN OF LIFE","n":[["CHURCH OF GOD FOUNTAIN OF LIFE",1]],"x":{"irs":{"r":1,"i":["161244146"],"z":["14213"]}}},
 {"s":"CHURCH OF GOD IN ACTION","n":[["CHURCH OF GOD IN ACTION INC",1]],"x":{"irs":{"r":1,"i":["201228440"],"z":["11385"]}}},
-{"s":"CHURCH OF GOD IN CHRIST GOOD SAMARITAN MINISTRIES","n":[["CHURCH OF GOD IN CHRIST GOOD SAMARITAN MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["113120842"],"z":["11701"]}}},
-{"s":"CHURCH OF GOD IN CHRIST GUATAMALA JURISDICTION","n":[["CHURCH OF GOD IN CHRIST GUATAMALA JURISDICTION",1]],"x":{"irs":{"r":1,"i":["203218506"],"z":["11763"]}}},
-{"s":"CHURCH OF GOD IN CHRIST JESUS OF THE APOSTLES FAITH","n":[["CHURCH OF GOD IN CHRIST JESUS OF THE APOSTLES FAITH CORP",1]],"x":{"irs":{"r":1,"i":["113071928"],"z":["11433"]}}},
-{"s":"CHURCH OF GOD IN JESUS CHRIST","n":[["CHURCH OF GOD IN JESUS CHRIST",1]],"x":{"irs":{"r":1,"i":["237311020"],"z":["14208"]}}},
-{"s":"CHURCH OF GOD IN NEW YORK","n":[["CHURCH OF GOD IN NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["061218301"],"z":["11375"]}}},
-{"s":"CHURCH OF GOD IN THE LORD JESUS CHRIST","n":[["CHURCH OF GOD IN THE LORD JESUS CHRIST INC",1]],"x":{"irs":{"r":1,"i":["113141169"],"z":["11203"]}}},
-{"s":"CHURCH OF GOD IN UNITY OF ROCHESTER NEW YORK","n":[["CHURCH OF GOD IN UNITY OF ROCHESTER NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["161458090"],"z":["14611"]}}}
+{"s":"CHURCH OF GOD IN CHRIST GOOD SAMARITAN MINISTRIES","n":[["CHURCH OF GOD IN CHRIST GOOD SAMARITAN MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["113120842"],"z":["11701"]}}}
 ]}

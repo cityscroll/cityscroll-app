@@ -1,4 +1,6 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":10,"first_ordinal":16543,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"a8794d9cf51bc536","shard":10,"first_ordinal":16548,"entries":[
+{"s":"BENTEL AND BENTEL ARCHITECTS/PLANNERS","n":[["Bentel  and  Bentel Architects/Planners LLP",1]],"x":{"ocp":{"r":1,"a":4000000,"l":"2010-05-06","i":["20100429011"]}}},
+{"s":"BENTHAM FOUNDATION","n":[["BENTHAM FOUNDATION",1]],"x":{"irs":{"r":1,"i":["223282517"],"z":["13204"]}}},
 {"s":"BENTLEY FUND","n":[["BENTLEY FUND",1]],"x":{"irs":{"r":1,"i":["146018200"],"z":["12474"]}}},
 {"s":"BENTLEY HOLDEN FUND","n":[["BENTLEY HOLDEN FUND",1]],"x":{"irs":{"r":1,"i":["146018221"],"z":["12474"]}}},
 {"s":"BENTLEY INITIATIVE","n":[["BENTLEY INITIATIVE LLC",1]],"x":{"dol":{"r":1,"i":["25-67EVU-CR"],"z":["14787"]}}},
@@ -68,6 +70,7 @@
 {"s":"BERGHOLZ GERMAN BAND","n":[["BERGHOLZ GERMAN BAND INC",1]],"x":{"irs":{"r":1,"i":["161368290"],"z":["14120"]}}},
 {"s":"BERGMAN CUSTOM CASEWORK","n":[["Bergman Custom Casework, LLC",1]],"x":{"dol":{"r":1,"i":["26-64DDZ-CR"],"z":["12804"]}}},
 {"s":"BERIAN CHURCH OF GOD","n":[["BERIAN CHURCH OF GOD INC",1]],"x":{"irs":{"r":1,"i":["113102159"],"z":["11207"]}}},
+{"s":"BERISHA MECHANICAL GROUP","n":[["Berisha Mechanical Group Inc",1]],"x":{"dol":{"r":1,"i":["26-9Y3O5-CR"],"z":["10710"]}}},
 {"s":"BERIT CHURCH","n":[["BERIT CHURCH INC",1]],"x":{"irs":{"r":1,"i":["465156295"],"z":["10026"]}}},
 {"s":"BERIT SHALOM","n":[["BERIT SHALOM INC",1]],"x":{"irs":{"r":1,"i":["871538095"],"z":["10001"]}}},
 {"s":"BERKELEY-CARROLL STREET SCHOOL","n":[["BERKELEY-CARROLL STREET SCHOOL",1]],"x":{"irs":{"r":1,"i":["112611384"],"z":["11217"]}}},
@@ -86,7 +89,7 @@
 {"s":"BERKSHIRE SPUR CHINESE SHAR PEI CLUB","n":[["BERKSHIRE SPUR CHINESE SHAR PEI CLUB INC",1]],"x":{"irs":{"r":1,"i":["010570709"],"z":["12158"]}}},
 {"s":"BERKSHIRE TACONIC BRANCH OF THE ANTHROPOSOPHICAL SOCIETY","n":[["BERKSHIRE TACONIC BRANCH OF THE ANTHROPOSOPHICAL SOCIETY INC",1]],"x":{"irs":{"r":1,"i":["392070931"],"z":["12565"]}}},
 {"s":"BERKSHIRE VOLUNTEER FIRE","n":[["BERKSHIRE VOLUNTEER FIRE COMPANY INC",1]],"x":{"irs":{"r":1,"i":["161556233"],"z":["13736"]}}},
-{"s":"BERLA","n":[["Berla Corporation",6]],"x":{"ocp":{"r":2,"a":204310,"l":"2023-09-19","i":["20230913109","20210630122"]},"cbr":{"r":1,"a":70000,"l":"2026-11-23","i":["CT105620278803308"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":204310,"l":"2023-09-12","i":["CT1-056-20248802639","CT1-056-20218801697"]},"cbv":{"r":1,"l":"2026-11-23","i":["CT105620278803308"],"m":["Non-M/WBE"]}}},
+{"s":"BERLA","n":[["Berla Corporation",7]],"x":{"ocp":{"r":3,"a":274310,"l":"2026-12-01","i":["20261124027","20230913109","20210630122"]},"cbr":{"r":1,"a":70000,"l":"2026-11-23","i":["CT105620278803308"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":204310,"l":"2023-09-12","i":["CT1-056-20248802639","CT1-056-20218801697"]},"cbv":{"r":1,"l":"2026-11-23","i":["CT105620278803308"],"m":["Non-M/WBE"]}}},
 {"s":"BERLEY FAMILY FOUNDATION","n":[["BERLEY FAMILY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["113445775"],"z":["10021"]}}},
 {"s":"BERLIN ATHLETICS BOOSTER CLUB","n":[["BERLIN ATHLETICS BOOSTER CLUB",1]],"x":{"irs":{"r":1,"i":["822503133"],"z":["12040"]}}},
 {"s":"BERLIN FREE TOWN LIBRARY","n":[["BERLIN FREE TOWN LIBRARY",1]],"x":{"irs":{"r":1,"i":["146021854"],"z":["12022"]}}},
@@ -237,7 +240,7 @@
 {"s":"BEST MATCH CONSTRUCTION","d":[["Best Match Construction",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["26-694VB-CR"],"z":["10465"]}}},
 {"s":"BEST MEDIA","n":[["BEST MEDIA INC",1]],"x":{"irs":{"r":1,"i":["113454327"],"z":["11423"]}}},
 {"s":"BEST MEDICAL WEAR","n":[["Best Medical Wear, LTD",1]],"x":{"sbs":{"r":1,"i":["10928"],"z":["11205"],"p":["WBE"]}}},
-{"s":"BEST NY CONSTRUCTION","n":[["BEST NY CONSTRUCTION INC.",1],["Best NY Construction Inc.",1]],"x":{"sbs":{"r":1,"i":["360709"],"z":["11001"],"p":["MBE"]},"dol":{"r":1,"i":["24-64EUY-CR"],"z":["11001"]}}},
+{"s":"BEST NY CONSTRUCTION","n":[["BEST NY CONSTRUCTION INC.",1],["Best NY Construction Inc.",1]],"x":{"sbs":{"r":1,"i":["360709"],"z":["11001"],"p":["MBE"]},"dol":{"r":1,"i":["26-64EUY-CR"],"z":["11001"]}}},
 {"s":"BEST OF BROOKL YN","n":[["BEST OF BROOKL,YN, INC.",1]],"x":{"ocp":{"r":1,"a":25000,"l":"2006-04-19","i":["20060412022"]}}},
 {"s":"BEST OF NEW YORK SISTERS","n":[["BEST OF NEW YORK SISTERS",1]],"x":{"irs":{"r":1,"i":["843044307"],"z":["11221"]}}},
 {"s":"BEST PAINT","d":[["Best Paint",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["367860"],"z":["11428"],"p":["MBE"]}}},
@@ -1678,6 +1681,7 @@
 {"s":"BLACK ARTISTS DESIGNERS GUILD","n":[["BLACK ARTISTS & DESIGNERS GUILD INC",1]],"x":{"irs":{"r":1,"i":["833767873"],"z":["11216"]}}},
 {"s":"BLACK BALL PROJECTS - NFP","n":[["BLACK BALL PROJECTS - NFP INC",1]],"x":{"irs":{"r":1,"i":["833072725"],"z":["11249"]}}},
 {"s":"BLACK BEAR FUEL OIL PLUMBING HEATING AND AC","d":[["Black Bear Fuel Oil, Plumbing, Heating and AC",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["26-66AQZ-CR"],"z":["12742"]}}},
+{"s":"BLACK BEAR STEEL","n":[["Black Bear Steel Inc.",1]],"x":{"dol":{"r":1,"i":["26-9YAAV-CR"],"z":["12207"]}}},
 {"s":"BLACK BIGLAW PIPELINE","n":[["BLACK BIGLAW PIPELINE INC",1]],"x":{"irs":{"r":1,"i":["834662446"],"z":["10044"]}}},
 {"s":"BLACK BOX ENGINEERING","n":[["Black Box Engineering, PLLC",2],["BLACK BOX ENGINEERING, PLLC",1]],"x":{"sbs":{"r":1,"i":["308409"],"z":["11206"],"p":["MBE"]},"dol":{"r":1,"i":["25-64348-CR"],"z":["11206"]},"sca":{"r":1,"i":["BLACK BOX ENGINEERING, PLLC"],"z":["11206"]}}},
 {"s":"BLACK BOX NETWORK SERVICES (NEXTIRAONE LLC)","n":[["Black Box Network Services (NextiraOne LLC)",1]],"x":{"ocp":{"r":1,"a":16836679.6,"l":"2014-06-20","i":["20140613017"]}}},
@@ -1756,9 +1760,5 @@
 {"s":"BLACK HAWK FIRE SUPPRESSION","n":[["BLACK HAWK FIRE SUPPRESSION, LLC",1]],"x":{"dol":{"r":1,"i":["25-64KZ5-CR"],"z":["12550"]}}},
 {"s":"BLACK HAWK RESTORATION","n":[["Black Hawk Restoration Inc",1]],"x":{"dol":{"r":1,"i":["25-6HO3Z-CR"],"z":["11385"]}}},
 {"s":"BLACK HEALTH CONNECT","n":[["BLACK HEALTH CONNECT INC",1]],"x":{"irs":{"r":1,"i":["874786768"],"z":["11234"]}}},
-{"s":"BLACK HERITAGE CLUB","n":[["BLACK HERITAGE CLUB INC",1]],"x":{"irs":{"r":1,"i":["473046157"],"z":["12601"]}}},
-{"s":"BLACK HISTORY CLASS","n":[["BLACK HISTORY CLASS INC",1]],"x":{"irs":{"r":1,"i":["334310097"],"z":["11207"]}}},
-{"s":"BLACK HISTORY UNDERGROUND","n":[["BLACK HISTORY UNDERGROUND INC",1]],"x":{"irs":{"r":1,"i":["332132377"],"z":["10027"]}}},
-{"s":"BLACK HORSE GROUP L L C","n":[["BLACK HORSE GROUP L.L.C.",1]],"d":[["Black Horse Group L.L.C.",1]],"x":{"dol":{"r":2,"v":["dba","name"],"i":["26-636J1-CR"],"z":["13601"]}}},
-{"s":"BLACK HOUSE GROUP","n":[["Black House Group, Inc.",1]],"x":{"sbs":{"r":1,"i":["308608"],"z":["10001"],"p":["MBE","WBE"]}}}
+{"s":"BLACK HERITAGE CLUB","n":[["BLACK HERITAGE CLUB INC",1]],"x":{"irs":{"r":1,"i":["473046157"],"z":["12601"]}}}
 ]}

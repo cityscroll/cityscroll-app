@@ -3,14 +3,14 @@
   "phase": "cross-domain-object-links",
   "title": "Entity intelligence — cross-domain object links",
   "version": "cross_domain_object_link_v2",
-  "generated_at": "2026-12-01T18:06:12.885Z",
+  "generated_at": "2026-12-02T12:53:43.038Z",
   "observation_count": 3454,
   "entity_count": 200,
   "multi_domain_count": 30,
   "selection": {
     "strategy": "multi_domain_then_mandate_agency_reserve_then_richness_fill",
     "cap": 200,
-    "candidate_count": 1668,
+    "candidate_count": 1670,
     "reason_counts": {
       "multi_domain": 30,
       "mandate_agency_reserve": 22,
@@ -159,6 +159,39 @@
               "method": "agency_canonical_v1"
             },
             {
+              "subject_ref": "contract:CTA180620277202191",
+              "domain": "money",
+              "object_kind": "contract",
+              "label": "NEW YORK CITY HOUSING AUTHORITY",
+              "when": "2026-09-15",
+              "amount": null,
+              "public_status": null,
+              "pin": null,
+              "contract_id": "CTA180620277202191",
+              "document_id": null,
+              "project_id": null,
+              "request_id": null,
+              "event_id": null,
+              "ulurp_numbers": null,
+              "bbls": null,
+              "root_ref": "agency:id:housing-preservation-and-development",
+              "root_kind": "agency",
+              "href": null,
+              "provenance": {
+                "source_system": "checkbook-contracts",
+                "source_record_id": "checkbook-contracts:ct:CTA180620277202191",
+                "source_fields": [
+                  "agency_name"
+                ],
+                "basis": "money_agency_name",
+                "observed_at": "2026-09-15",
+                "input_value": "Housing Preservation and Development"
+              },
+              "link_type": "published_by_agency",
+              "confidence": "strong",
+              "method": "agency_canonical_v1"
+            },
+            {
               "subject_ref": "contract:CT180620278803639",
               "domain": "money",
               "object_kind": "contract",
@@ -251,39 +284,6 @@
                 ],
                 "basis": "money_agency_name",
                 "observed_at": "2026-08-21",
-                "input_value": "Housing Preservation and Development"
-              },
-              "link_type": "published_by_agency",
-              "confidence": "strong",
-              "method": "agency_canonical_v1"
-            },
-            {
-              "subject_ref": "contract:MMA180620276200451",
-              "domain": "money",
-              "object_kind": "contract",
-              "label": "NEW YORK CITY HOUSING AUTHORITY",
-              "when": "2026-08-20",
-              "amount": null,
-              "public_status": null,
-              "pin": null,
-              "contract_id": "MMA180620276200451",
-              "document_id": null,
-              "project_id": null,
-              "request_id": null,
-              "event_id": null,
-              "ulurp_numbers": null,
-              "bbls": null,
-              "root_ref": "agency:id:housing-preservation-and-development",
-              "root_kind": "agency",
-              "href": null,
-              "provenance": {
-                "source_system": "checkbook-contracts",
-                "source_record_id": "checkbook-contracts:ct:MMA180620276200451",
-                "source_fields": [
-                  "agency_name"
-                ],
-                "basis": "money_agency_name",
-                "observed_at": "2026-08-20",
                 "input_value": "Housing Preservation and Development"
               },
               "link_type": "published_by_agency",
@@ -1042,10 +1042,10 @@
               "method": "agency_canonical_v1"
             },
             {
-              "subject_ref": "notice:20261013022",
+              "subject_ref": "notice:20261013024",
               "domain": "meetings",
               "object_kind": "hearing",
-              "label": "1678 Park Avenue",
+              "label": "1700 Park Ave",
               "when": "2026-11-18T11:00:00.000",
               "amount": null,
               "public_status": null,
@@ -1053,16 +1053,16 @@
               "contract_id": null,
               "document_id": null,
               "project_id": null,
-              "request_id": "20261013022",
+              "request_id": "20261013024",
               "event_id": null,
               "ulurp_numbers": null,
               "bbls": null,
               "root_ref": "agency:id:housing-preservation-and-development",
               "root_kind": "agency",
-              "href": "#notice/20261013022",
+              "href": "#notice/20261013024",
               "provenance": {
                 "source_system": "city_record",
-                "source_record_id": "city_record:20261013022",
+                "source_record_id": "city_record:20261013024",
                 "source_fields": [
                   "agency_name"
                 ],
@@ -4407,38 +4407,6 @@
         },
         {
           "type": "published_by_agency",
-          "from": "contract:CTA180620277201876",
-          "to": "agency:id:housing-preservation-and-development",
-          "method": "agency_canonical_v1",
-          "method_version": "1",
-          "evidence": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CTA180620277201876",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-06-23",
-            "input_value": "Housing Preservation and Development",
-            "domain": "money",
-            "cross_domain": true
-          },
-          "confidence": "strong",
-          "domain": "money",
-          "provenance": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CTA180620277201876",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-06-23",
-            "input_value": "Housing Preservation and Development"
-          },
-          "layer": "cross_domain_object_link_v2"
-        },
-        {
-          "type": "published_by_agency",
           "from": "contract:CTA180620277201877",
           "to": "agency:id:housing-preservation-and-development",
           "method": "agency_canonical_v1",
@@ -4593,6 +4561,38 @@
             ],
             "basis": "money_agency_name",
             "observed_at": "2026-08-21",
+            "input_value": "Housing Preservation and Development"
+          },
+          "layer": "cross_domain_object_link_v2"
+        },
+        {
+          "type": "published_by_agency",
+          "from": "contract:CTA180620277202191",
+          "to": "agency:id:housing-preservation-and-development",
+          "method": "agency_canonical_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CTA180620277202191",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-09-15",
+            "input_value": "Housing Preservation and Development",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CTA180620277202191",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-09-15",
             "input_value": "Housing Preservation and Development"
           },
           "layer": "cross_domain_object_link_v2"
@@ -17082,26 +17082,6 @@
         },
         {
           "type": "hosts_meeting",
-          "from": "notice:20260923002",
-          "to": "agency:id:transportation",
-          "domain": "meetings",
-          "confidence": "strong",
-          "method": "agency_canonical_v1",
-          "method_version": "1",
-          "provenance": {
-            "source_system": "city_record",
-            "source_record_id": "city_record:20260923002",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "meetings_agency_name",
-            "observed_at": "2026-10-22T11:00:00.000",
-            "input_value": "Transportation"
-          },
-          "layer": "cross_domain_object_link_v2"
-        },
-        {
-          "type": "hosts_meeting",
           "from": "notice:20260929022",
           "to": "agency:id:transportation",
           "domain": "meetings",
@@ -17116,6 +17096,26 @@
             ],
             "basis": "meetings_agency_name",
             "observed_at": "2026-10-29T11:00:00.000",
+            "input_value": "Transportation"
+          },
+          "layer": "cross_domain_object_link_v2"
+        },
+        {
+          "type": "hosts_meeting",
+          "from": "notice:20261001007",
+          "to": "agency:id:transportation",
+          "domain": "meetings",
+          "confidence": "strong",
+          "method": "agency_canonical_v1",
+          "method_version": "1",
+          "provenance": {
+            "source_system": "city_record",
+            "source_record_id": "city_record:20261001007",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "meetings_agency_name",
+            "observed_at": "2026-11-10T18:30:00.000",
             "input_value": "Transportation"
           },
           "layer": "cross_domain_object_link_v2"
@@ -25769,15 +25769,15 @@
               "method": "agency_canonical_v1"
             },
             {
-              "subject_ref": "contract:CT181620271407354",
+              "subject_ref": "contract:CT181620271407682",
               "domain": "money",
               "object_kind": "contract",
-              "label": "T ROC RIDGE ENTERPRISE INC",
+              "label": "Frontier media",
               "when": "2026-11-19",
               "amount": null,
               "public_status": null,
               "pin": null,
-              "contract_id": "CT181620271407354",
+              "contract_id": "CT181620271407682",
               "document_id": null,
               "project_id": null,
               "request_id": null,
@@ -25789,7 +25789,7 @@
               "href": null,
               "provenance": {
                 "source_system": "checkbook-contracts",
-                "source_record_id": "checkbook-contracts:ct:CT181620271407354",
+                "source_record_id": "checkbook-contracts:ct:CT181620271407682",
                 "source_fields": [
                   "agency_name"
                 ],
@@ -25824,39 +25824,6 @@
           "note": null,
           "objects": [
             {
-              "subject_ref": "notice:20260929001",
-              "domain": "rules",
-              "object_kind": "rule",
-              "label": "Amendment of Rules Relating to Lead Dust",
-              "when": "2026-10-05T00:00:00.000",
-              "amount": null,
-              "public_status": null,
-              "pin": null,
-              "contract_id": null,
-              "document_id": null,
-              "project_id": null,
-              "request_id": "20260929001",
-              "event_id": null,
-              "ulurp_numbers": null,
-              "bbls": null,
-              "root_ref": "agency:id:health-and-mental-hygiene",
-              "root_kind": "agency",
-              "href": "#notice/20260929001",
-              "provenance": {
-                "source_system": "city_record",
-                "source_record_id": "city_record:20260929001",
-                "source_fields": [
-                  "agency_name"
-                ],
-                "basis": "rules_agency_name",
-                "observed_at": "2026-10-05T00:00:00.000",
-                "input_value": "Health and Mental Hygiene"
-              },
-              "link_type": "issued_rule",
-              "confidence": "strong",
-              "method": "agency_canonical_v1"
-            },
-            {
               "subject_ref": "notice:20260924006",
               "domain": "rules",
               "object_kind": "rule",
@@ -25878,6 +25845,39 @@
               "provenance": {
                 "source_system": "city_record",
                 "source_record_id": "city_record:20260924006",
+                "source_fields": [
+                  "agency_name"
+                ],
+                "basis": "rules_agency_name",
+                "observed_at": "2026-10-05T00:00:00.000",
+                "input_value": "Health and Mental Hygiene"
+              },
+              "link_type": "issued_rule",
+              "confidence": "strong",
+              "method": "agency_canonical_v1"
+            },
+            {
+              "subject_ref": "notice:20260929001",
+              "domain": "rules",
+              "object_kind": "rule",
+              "label": "Amendment of Rules Relating to Lead Dust",
+              "when": "2026-10-05T00:00:00.000",
+              "amount": null,
+              "public_status": null,
+              "pin": null,
+              "contract_id": null,
+              "document_id": null,
+              "project_id": null,
+              "request_id": "20260929001",
+              "event_id": null,
+              "ulurp_numbers": null,
+              "bbls": null,
+              "root_ref": "agency:id:health-and-mental-hygiene",
+              "root_kind": "agency",
+              "href": "#notice/20260929001",
+              "provenance": {
+                "source_system": "city_record",
+                "source_record_id": "city_record:20260929001",
                 "source_fields": [
                   "agency_name"
                 ],
@@ -30222,6 +30222,38 @@
             ],
             "basis": "money_agency_name",
             "observed_at": "2026-10-19",
+            "input_value": "Department of Health and Mental Hygiene"
+          },
+          "layer": "cross_domain_object_link_v2"
+        },
+        {
+          "type": "published_by_agency",
+          "from": "contract:CT181620271407682",
+          "to": "agency:id:health-and-mental-hygiene",
+          "method": "agency_canonical_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CT181620271407682",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-11-19",
+            "input_value": "Department of Health and Mental Hygiene",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CT181620271407682",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-11-19",
             "input_value": "Department of Health and Mental Hygiene"
           },
           "layer": "cross_domain_object_link_v2"
@@ -36440,7 +36472,7 @@
         "domains_not_yet_ingested": 0,
         "domains_empty": 4,
         "total_linked_objects": 14,
-        "link_count": 281,
+        "link_count": 282,
         "join_key_link_count": 147,
         "cross_spine_shadow_count": 0,
         "coverage_rate": 0.42857142857142855
@@ -36465,6 +36497,39 @@
           "gap_class": null,
           "note": null,
           "objects": [
+            {
+              "subject_ref": "contract:CT184620278803955",
+              "domain": "money",
+              "object_kind": "contract",
+              "label": "JERE C EATON",
+              "when": "2026-12-02",
+              "amount": null,
+              "public_status": null,
+              "pin": "84627C0316001",
+              "contract_id": "CT184620278803955",
+              "document_id": null,
+              "project_id": null,
+              "request_id": null,
+              "event_id": null,
+              "ulurp_numbers": null,
+              "bbls": null,
+              "root_ref": "agency:id:parks-and-recreation",
+              "root_kind": "agency",
+              "href": null,
+              "provenance": {
+                "source_system": "checkbook-contracts",
+                "source_record_id": "checkbook-contracts:pin:84627C0316001",
+                "source_fields": [
+                  "agency_name"
+                ],
+                "basis": "money_agency_name",
+                "observed_at": "2026-12-02",
+                "input_value": "Department of Parks and Recreation"
+              },
+              "link_type": "published_by_agency",
+              "confidence": "strong",
+              "method": "agency_canonical_v1"
+            },
             {
               "subject_ref": "contract:CT184620278803502",
               "domain": "money",
@@ -36624,39 +36689,6 @@
                 ],
                 "basis": "money_agency_name",
                 "observed_at": "2026-11-27",
-                "input_value": "Department of Parks and Recreation"
-              },
-              "link_type": "published_by_agency",
-              "confidence": "strong",
-              "method": "agency_canonical_v1"
-            },
-            {
-              "subject_ref": "contract:CT184620278803912",
-              "domain": "money",
-              "object_kind": "contract",
-              "label": "H&L HEATING SUPPLY CO",
-              "when": "2026-11-24",
-              "amount": null,
-              "public_status": null,
-              "pin": "84627C0315001",
-              "contract_id": "CT184620278803912",
-              "document_id": null,
-              "project_id": null,
-              "request_id": null,
-              "event_id": null,
-              "ulurp_numbers": null,
-              "bbls": null,
-              "root_ref": "agency:id:parks-and-recreation",
-              "root_kind": "agency",
-              "href": null,
-              "provenance": {
-                "source_system": "checkbook-contracts",
-                "source_record_id": "checkbook-contracts:pin:84627C0315001",
-                "source_fields": [
-                  "agency_name"
-                ],
-                "basis": "money_agency_name",
-                "observed_at": "2026-11-24",
                 "input_value": "Department of Parks and Recreation"
               },
               "link_type": "published_by_agency",
@@ -40144,78 +40176,6 @@
         },
         {
           "type": "published_by_agency",
-          "from": "contract:CT184620278803751",
-          "to": "agency:id:parks-and-recreation",
-          "method": "agency_canonical_v1",
-          "method_version": "1",
-          "evidence": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:pin:84627C0305001",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-12",
-            "input_value": "Department of Parks and Recreation",
-            "domain": "money",
-            "cross_domain": true
-          },
-          "confidence": "strong",
-          "domain": "money",
-          "provenance": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:pin:84627C0305001",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-12",
-            "input_value": "Department of Parks and Recreation"
-          },
-          "layer": "cross_domain_object_link_v2"
-        },
-        {
-          "type": "shares_authority_key",
-          "from": "contract:CT184620278803751",
-          "to": "pin:84627C0305001",
-          "method": "pin_authority_key_v1",
-          "method_version": "1",
-          "evidence": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:pin:84627C0305001",
-            "source_fields": [
-              "pin"
-            ],
-            "basis": "money_pin",
-            "observed_at": "2026-11-12",
-            "input_value": "84627C0305001",
-            "join_key": "pin",
-            "join_value": "84627C0305001",
-            "domain": "money",
-            "cross_domain": true
-          },
-          "confidence": "strong",
-          "domain": "money",
-          "provenance": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:pin:84627C0305001",
-            "source_fields": [
-              "pin"
-            ],
-            "basis": "money_pin",
-            "observed_at": "2026-11-12",
-            "input_value": "84627C0305001",
-            "join_key": "pin",
-            "join_value": "84627C0305001",
-            "match": "exact",
-            "tier": "deterministic_exact_key"
-          },
-          "layer": "cross_domain_object_link_v2",
-          "tier": "deterministic_exact_key",
-          "tier_version": "cross_spine_edge_policy_v2"
-        },
-        {
-          "type": "published_by_agency",
           "from": "contract:CT184620278803762",
           "to": "agency:id:parks-and-recreation",
           "method": "agency_canonical_v1",
@@ -41359,6 +41319,150 @@
             "input_value": "84627C0226001",
             "join_key": "pin",
             "join_value": "84627C0226001",
+            "match": "exact",
+            "tier": "deterministic_exact_key"
+          },
+          "layer": "cross_domain_object_link_v2",
+          "tier": "deterministic_exact_key",
+          "tier_version": "cross_spine_edge_policy_v2"
+        },
+        {
+          "type": "published_by_agency",
+          "from": "contract:CT184620278803950",
+          "to": "agency:id:parks-and-recreation",
+          "method": "agency_canonical_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:pin:84627C0314001",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-11-23",
+            "input_value": "Department of Parks and Recreation",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:pin:84627C0314001",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-11-23",
+            "input_value": "Department of Parks and Recreation"
+          },
+          "layer": "cross_domain_object_link_v2"
+        },
+        {
+          "type": "shares_authority_key",
+          "from": "contract:CT184620278803950",
+          "to": "pin:84627C0314001",
+          "method": "pin_authority_key_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:pin:84627C0314001",
+            "source_fields": [
+              "pin"
+            ],
+            "basis": "money_pin",
+            "observed_at": "2026-11-23",
+            "input_value": "84627C0314001",
+            "join_key": "pin",
+            "join_value": "84627C0314001",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:pin:84627C0314001",
+            "source_fields": [
+              "pin"
+            ],
+            "basis": "money_pin",
+            "observed_at": "2026-11-23",
+            "input_value": "84627C0314001",
+            "join_key": "pin",
+            "join_value": "84627C0314001",
+            "match": "exact",
+            "tier": "deterministic_exact_key"
+          },
+          "layer": "cross_domain_object_link_v2",
+          "tier": "deterministic_exact_key",
+          "tier_version": "cross_spine_edge_policy_v2"
+        },
+        {
+          "type": "published_by_agency",
+          "from": "contract:CT184620278803955",
+          "to": "agency:id:parks-and-recreation",
+          "method": "agency_canonical_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:pin:84627C0316001",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-12-02",
+            "input_value": "Department of Parks and Recreation",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:pin:84627C0316001",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-12-02",
+            "input_value": "Department of Parks and Recreation"
+          },
+          "layer": "cross_domain_object_link_v2"
+        },
+        {
+          "type": "shares_authority_key",
+          "from": "contract:CT184620278803955",
+          "to": "pin:84627C0316001",
+          "method": "pin_authority_key_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:pin:84627C0316001",
+            "source_fields": [
+              "pin"
+            ],
+            "basis": "money_pin",
+            "observed_at": "2026-12-02",
+            "input_value": "84627C0316001",
+            "join_key": "pin",
+            "join_value": "84627C0316001",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:pin:84627C0316001",
+            "source_fields": [
+              "pin"
+            ],
+            "basis": "money_pin",
+            "observed_at": "2026-12-02",
+            "input_value": "84627C0316001",
+            "join_key": "pin",
+            "join_value": "84627C0316001",
             "match": "exact",
             "tier": "deterministic_exact_key"
           },
@@ -43715,7 +43819,7 @@
       ],
       "shadow_edges": [],
       "edge_routing": {
-        "deterministic": 95,
+        "deterministic": 96,
         "public_inferred": 0,
         "evidence_only": 0,
         "no_edge": 0
@@ -43727,8 +43831,8 @@
         "domains_not_yet_ingested": 0,
         "domains_empty": 4,
         "total_linked_objects": 14,
-        "link_count": 188,
-        "join_key_link_count": 95,
+        "link_count": 190,
+        "join_key_link_count": 96,
         "cross_spine_shadow_count": 0,
         "coverage_rate": 0.42857142857142855
       }
@@ -62684,39 +62788,6 @@
               "method": "agency_canonical_v1"
             },
             {
-              "subject_ref": "contract:CT101520270000018",
-              "domain": "money",
-              "object_kind": "contract",
-              "label": "Loop Capital Asset Management TCH LLC",
-              "when": "2026-10-01",
-              "amount": null,
-              "public_status": null,
-              "pin": null,
-              "contract_id": "CT101520270000018",
-              "document_id": null,
-              "project_id": null,
-              "request_id": null,
-              "event_id": null,
-              "ulurp_numbers": null,
-              "bbls": null,
-              "root_ref": "agency:id:comptroller",
-              "root_kind": "agency",
-              "href": null,
-              "provenance": {
-                "source_system": "checkbook-contracts",
-                "source_record_id": "checkbook-contracts:ct:CT101520270000018",
-                "source_fields": [
-                  "agency_name"
-                ],
-                "basis": "money_agency_name",
-                "observed_at": "2026-10-01",
-                "input_value": "Office of the Comptroller"
-              },
-              "link_type": "published_by_agency",
-              "confidence": "strong",
-              "method": "agency_canonical_v1"
-            },
-            {
               "subject_ref": "contract:CT101520271401352",
               "domain": "money",
               "object_kind": "contract",
@@ -62750,7 +62821,7 @@
               "method": "agency_canonical_v1"
             }
           ],
-          "count": 3
+          "count": 2
         },
         "land": {
           "status": "empty",
@@ -62931,38 +63002,6 @@
         },
         {
           "type": "published_by_agency",
-          "from": "contract:CT101520270000018",
-          "to": "agency:id:comptroller",
-          "method": "agency_canonical_v1",
-          "method_version": "1",
-          "evidence": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT101520270000018",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-10-01",
-            "input_value": "Office of the Comptroller",
-            "domain": "money",
-            "cross_domain": true
-          },
-          "confidence": "strong",
-          "domain": "money",
-          "provenance": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT101520270000018",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-10-01",
-            "input_value": "Office of the Comptroller"
-          },
-          "layer": "cross_domain_object_link_v2"
-        },
-        {
-          "type": "published_by_agency",
           "from": "contract:CT101520271401352",
           "to": "agency:id:comptroller",
           "method": "agency_canonical_v1",
@@ -63067,8 +63106,8 @@
         "domains_matched": 3,
         "domains_not_yet_ingested": 0,
         "domains_empty": 4,
-        "total_linked_objects": 6,
-        "link_count": 6,
+        "total_linked_objects": 5,
+        "link_count": 5,
         "join_key_link_count": 0,
         "cross_spine_shadow_count": 0,
         "coverage_rate": 0.42857142857142855
@@ -98432,6 +98471,78 @@
         },
         {
           "type": "published_by_agency",
+          "from": "contract:CT182620278803701",
+          "to": "agency:id:environmental-protection",
+          "method": "agency_canonical_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:pin:82626B0047001",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-10-01",
+            "input_value": "Department of Environmental Protection",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:pin:82626B0047001",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-10-01",
+            "input_value": "Department of Environmental Protection"
+          },
+          "layer": "cross_domain_object_link_v2"
+        },
+        {
+          "type": "shares_authority_key",
+          "from": "contract:CT182620278803701",
+          "to": "pin:82626B0047001",
+          "method": "pin_authority_key_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:pin:82626B0047001",
+            "source_fields": [
+              "pin"
+            ],
+            "basis": "money_pin",
+            "observed_at": "2026-10-01",
+            "input_value": "82626B0047001",
+            "join_key": "pin",
+            "join_value": "82626B0047001",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:pin:82626B0047001",
+            "source_fields": [
+              "pin"
+            ],
+            "basis": "money_pin",
+            "observed_at": "2026-10-01",
+            "input_value": "82626B0047001",
+            "join_key": "pin",
+            "join_value": "82626B0047001",
+            "match": "exact",
+            "tier": "deterministic_exact_key"
+          },
+          "layer": "cross_domain_object_link_v2",
+          "tier": "deterministic_exact_key",
+          "tier_version": "cross_spine_edge_policy_v2"
+        },
+        {
+          "type": "published_by_agency",
           "from": "contract:CT182620278803741",
           "to": "agency:id:environmental-protection",
           "method": "agency_canonical_v1",
@@ -100747,7 +100858,7 @@
       ],
       "shadow_edges": [],
       "edge_routing": {
-        "deterministic": 87,
+        "deterministic": 88,
         "public_inferred": 0,
         "evidence_only": 0,
         "no_edge": 0
@@ -100759,8 +100870,8 @@
         "domains_not_yet_ingested": 0,
         "domains_empty": 5,
         "total_linked_objects": 7,
-        "link_count": 160,
-        "join_key_link_count": 87,
+        "link_count": 162,
+        "join_key_link_count": 88,
         "cross_spine_shadow_count": 0,
         "coverage_rate": 0.2857142857142857
       }
@@ -100884,39 +100995,6 @@
               "method": "agency_canonical_v1"
             },
             {
-              "subject_ref": "contract:CT185820271403286",
-              "domain": "money",
-              "object_kind": "contract",
-              "label": "NYI-SIRIUS LLC",
-              "when": "2026-05-01",
-              "amount": null,
-              "public_status": null,
-              "pin": "20260151245",
-              "contract_id": "CT185820271403286",
-              "document_id": null,
-              "project_id": null,
-              "request_id": null,
-              "event_id": null,
-              "ulurp_numbers": null,
-              "bbls": null,
-              "root_ref": "agency:id:information-technology-and-telecommunications",
-              "root_kind": "agency",
-              "href": null,
-              "provenance": {
-                "source_system": "checkbook-contracts",
-                "source_record_id": "checkbook-contracts:pin:20260151245",
-                "source_fields": [
-                  "agency_name"
-                ],
-                "basis": "money_agency_name",
-                "observed_at": "2026-05-01",
-                "input_value": "Department of Information Technology and Telecommunications"
-              },
-              "link_type": "published_by_agency",
-              "confidence": "strong",
-              "method": "agency_canonical_v1"
-            },
-            {
               "subject_ref": "contract:CT185820278803923",
               "domain": "money",
               "object_kind": "contract",
@@ -100971,6 +101049,39 @@
               "provenance": {
                 "source_system": "warehouse",
                 "source_record_id": "warehouse:20210929102",
+                "source_fields": [
+                  "agency_name"
+                ],
+                "basis": "money_agency_name",
+                "observed_at": "2021-10-05",
+                "input_value": "Information Technology and Telecommunications"
+              },
+              "link_type": "published_by_agency",
+              "confidence": "strong",
+              "method": "agency_canonical_v1"
+            },
+            {
+              "subject_ref": "notice:20210929103",
+              "domain": "money",
+              "object_kind": "award",
+              "label": "iWise Telecom Portal Maintenance - Extension",
+              "when": "2021-10-05",
+              "amount": 344940,
+              "public_status": null,
+              "pin": "85821N0021001",
+              "contract_id": null,
+              "document_id": null,
+              "project_id": null,
+              "request_id": "20210929103",
+              "event_id": null,
+              "ulurp_numbers": null,
+              "bbls": null,
+              "root_ref": "agency:id:information-technology-and-telecommunications",
+              "root_kind": "agency",
+              "href": "#notice/20210929103",
+              "provenance": {
+                "source_system": "warehouse",
+                "source_record_id": "warehouse:20210929103",
                 "source_fields": [
                   "agency_name"
                 ],
@@ -103576,78 +103687,6 @@
             "input_value": "85821S0005001A001",
             "join_key": "epin",
             "join_value": "85821S0005001A001",
-            "match": "exact",
-            "tier": "deterministic_exact_key"
-          },
-          "layer": "cross_domain_object_link_v2",
-          "tier": "deterministic_exact_key",
-          "tier_version": "cross_spine_edge_policy_v2"
-        },
-        {
-          "type": "published_by_agency",
-          "from": "contract:CT185820271403286",
-          "to": "agency:id:information-technology-and-telecommunications",
-          "method": "agency_canonical_v1",
-          "method_version": "1",
-          "evidence": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:pin:20260151245",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-05-01",
-            "input_value": "Department of Information Technology and Telecommunications",
-            "domain": "money",
-            "cross_domain": true
-          },
-          "confidence": "strong",
-          "domain": "money",
-          "provenance": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:pin:20260151245",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-05-01",
-            "input_value": "Department of Information Technology and Telecommunications"
-          },
-          "layer": "cross_domain_object_link_v2"
-        },
-        {
-          "type": "shares_authority_key",
-          "from": "contract:CT185820271403286",
-          "to": "pin:20260151245",
-          "method": "pin_authority_key_v1",
-          "method_version": "1",
-          "evidence": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:pin:20260151245",
-            "source_fields": [
-              "pin"
-            ],
-            "basis": "money_pin",
-            "observed_at": "2026-05-01",
-            "input_value": "20260151245",
-            "join_key": "pin",
-            "join_value": "20260151245",
-            "domain": "money",
-            "cross_domain": true
-          },
-          "confidence": "strong",
-          "domain": "money",
-          "provenance": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:pin:20260151245",
-            "source_fields": [
-              "pin"
-            ],
-            "basis": "money_pin",
-            "observed_at": "2026-05-01",
-            "input_value": "20260151245",
-            "join_key": "pin",
-            "join_value": "20260151245",
             "match": "exact",
             "tier": "deterministic_exact_key"
           },
@@ -106338,7 +106377,7 @@
       ],
       "shadow_edges": [],
       "edge_routing": {
-        "deterministic": 78,
+        "deterministic": 77,
         "public_inferred": 0,
         "evidence_only": 0,
         "no_edge": 0
@@ -106350,8 +106389,8 @@
         "domains_not_yet_ingested": 0,
         "domains_empty": 5,
         "total_linked_objects": 7,
-        "link_count": 143,
-        "join_key_link_count": 78,
+        "link_count": 141,
+        "join_key_link_count": 77,
         "cross_spine_shadow_count": 0,
         "coverage_rate": 0.2857142857142857
       }
@@ -124199,6 +124238,39 @@
               "method": "agency_canonical_v1"
             },
             {
+              "subject_ref": "contract:CT107220278803945",
+              "domain": "money",
+              "object_kind": "contract",
+              "label": "OPAD MEDIA SOLUTIONS LLC",
+              "when": "2026-11-02",
+              "amount": null,
+              "public_status": null,
+              "pin": "07227W0026001",
+              "contract_id": "CT107220278803945",
+              "document_id": null,
+              "project_id": null,
+              "request_id": null,
+              "event_id": null,
+              "ulurp_numbers": null,
+              "bbls": null,
+              "root_ref": "agency:id:correction",
+              "root_kind": "agency",
+              "href": null,
+              "provenance": {
+                "source_system": "checkbook-contracts",
+                "source_record_id": "checkbook-contracts:pin:07227W0026001",
+                "source_fields": [
+                  "agency_name"
+                ],
+                "basis": "money_agency_name",
+                "observed_at": "2026-11-02",
+                "input_value": "Department of Correction"
+              },
+              "link_type": "published_by_agency",
+              "confidence": "strong",
+              "method": "agency_canonical_v1"
+            },
+            {
               "subject_ref": "contract:CT107220278803555",
               "domain": "money",
               "object_kind": "contract",
@@ -124258,39 +124330,6 @@
                 ],
                 "basis": "money_agency_name",
                 "observed_at": "2026-10-28",
-                "input_value": "Department of Correction"
-              },
-              "link_type": "published_by_agency",
-              "confidence": "strong",
-              "method": "agency_canonical_v1"
-            },
-            {
-              "subject_ref": "contract:CT107220278803281",
-              "domain": "money",
-              "object_kind": "contract",
-              "label": "JM MERCY INC.",
-              "when": "2026-07-01",
-              "amount": null,
-              "public_status": null,
-              "pin": "07226U0007002",
-              "contract_id": "CT107220278803281",
-              "document_id": null,
-              "project_id": null,
-              "request_id": null,
-              "event_id": null,
-              "ulurp_numbers": null,
-              "bbls": null,
-              "root_ref": "agency:id:correction",
-              "root_kind": "agency",
-              "href": null,
-              "provenance": {
-                "source_system": "checkbook-contracts",
-                "source_record_id": "checkbook-contracts:pin:07226U0007002",
-                "source_fields": [
-                  "agency_name"
-                ],
-                "basis": "money_agency_name",
-                "observed_at": "2026-07-01",
                 "input_value": "Department of Correction"
               },
               "link_type": "published_by_agency",
@@ -127682,6 +127721,78 @@
         },
         {
           "type": "published_by_agency",
+          "from": "contract:CT107220278803945",
+          "to": "agency:id:correction",
+          "method": "agency_canonical_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:pin:07227W0026001",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-11-02",
+            "input_value": "Department of Correction",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:pin:07227W0026001",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-11-02",
+            "input_value": "Department of Correction"
+          },
+          "layer": "cross_domain_object_link_v2"
+        },
+        {
+          "type": "shares_authority_key",
+          "from": "contract:CT107220278803945",
+          "to": "pin:07227W0026001",
+          "method": "pin_authority_key_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:pin:07227W0026001",
+            "source_fields": [
+              "pin"
+            ],
+            "basis": "money_pin",
+            "observed_at": "2026-11-02",
+            "input_value": "07227W0026001",
+            "join_key": "pin",
+            "join_value": "07227W0026001",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:pin:07227W0026001",
+            "source_fields": [
+              "pin"
+            ],
+            "basis": "money_pin",
+            "observed_at": "2026-11-02",
+            "input_value": "07227W0026001",
+            "join_key": "pin",
+            "join_value": "07227W0026001",
+            "match": "exact",
+            "tier": "deterministic_exact_key"
+          },
+          "layer": "cross_domain_object_link_v2",
+          "tier": "deterministic_exact_key",
+          "tier_version": "cross_spine_edge_policy_v2"
+        },
+        {
+          "type": "published_by_agency",
           "from": "contract:MMA1-072-20228802194",
           "to": "agency:id:correction",
           "method": "agency_canonical_v1",
@@ -129315,7 +129426,7 @@
       ],
       "shadow_edges": [],
       "edge_routing": {
-        "deterministic": 72,
+        "deterministic": 73,
         "public_inferred": 0,
         "evidence_only": 0,
         "no_edge": 0
@@ -129327,8 +129438,8 @@
         "domains_not_yet_ingested": 0,
         "domains_empty": 6,
         "total_linked_objects": 6,
-        "link_count": 135,
-        "join_key_link_count": 72,
+        "link_count": 137,
+        "join_key_link_count": 73,
         "cross_spine_shadow_count": 0,
         "coverage_rate": 0.14285714285714285
       }
@@ -131340,6 +131451,39 @@
           "note": null,
           "objects": [
             {
+              "subject_ref": "contract:CT106920278803824",
+              "domain": "money",
+              "object_kind": "contract",
+              "label": "ALL SOUTH SHORE MEDICAL SUPPLY INC",
+              "when": "2026-07-01",
+              "amount": null,
+              "public_status": null,
+              "pin": "06927W0011001",
+              "contract_id": "CT106920278803824",
+              "document_id": null,
+              "project_id": null,
+              "request_id": null,
+              "event_id": null,
+              "ulurp_numbers": null,
+              "bbls": null,
+              "root_ref": "agency:id:department-of-social-services",
+              "root_kind": "agency",
+              "href": null,
+              "provenance": {
+                "source_system": "checkbook-contracts",
+                "source_record_id": "checkbook-contracts:pin:06927W0011001",
+                "source_fields": [
+                  "agency_name"
+                ],
+                "basis": "money_agency_name",
+                "observed_at": "2026-07-01",
+                "input_value": "Department of Social Services"
+              },
+              "link_type": "published_by_agency",
+              "confidence": "strong",
+              "method": "agency_canonical_v1"
+            },
+            {
               "subject_ref": "contract:CT106920278803437",
               "domain": "money",
               "object_kind": "contract",
@@ -131498,39 +131642,6 @@
                 ],
                 "basis": "money_agency_name",
                 "observed_at": "2026-05-11",
-                "input_value": "Department of Social Services"
-              },
-              "link_type": "published_by_agency",
-              "confidence": "strong",
-              "method": "agency_canonical_v1"
-            },
-            {
-              "subject_ref": "contract:CT106920278801301",
-              "domain": "money",
-              "object_kind": "contract",
-              "label": "SETTLEMENT HOUSING FUND, INC,",
-              "when": "2026-04-01",
-              "amount": null,
-              "public_status": null,
-              "pin": "06923P0027024",
-              "contract_id": "CT106920278801301",
-              "document_id": null,
-              "project_id": null,
-              "request_id": null,
-              "event_id": null,
-              "ulurp_numbers": null,
-              "bbls": null,
-              "root_ref": "agency:id:department-of-social-services",
-              "root_kind": "agency",
-              "href": null,
-              "provenance": {
-                "source_system": "checkbook-contracts",
-                "source_record_id": "checkbook-contracts:pin:06923P0027024",
-                "source_fields": [
-                  "agency_name"
-                ],
-                "basis": "money_agency_name",
-                "observed_at": "2026-04-01",
                 "input_value": "Department of Social Services"
               },
               "link_type": "published_by_agency",
@@ -135258,6 +135369,78 @@
         },
         {
           "type": "published_by_agency",
+          "from": "contract:CT106920278803824",
+          "to": "agency:id:department-of-social-services",
+          "method": "agency_canonical_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:pin:06927W0011001",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-07-01",
+            "input_value": "Department of Social Services",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:pin:06927W0011001",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-07-01",
+            "input_value": "Department of Social Services"
+          },
+          "layer": "cross_domain_object_link_v2"
+        },
+        {
+          "type": "shares_authority_key",
+          "from": "contract:CT106920278803824",
+          "to": "pin:06927W0011001",
+          "method": "pin_authority_key_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:pin:06927W0011001",
+            "source_fields": [
+              "pin"
+            ],
+            "basis": "money_pin",
+            "observed_at": "2026-07-01",
+            "input_value": "06927W0011001",
+            "join_key": "pin",
+            "join_value": "06927W0011001",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:pin:06927W0011001",
+            "source_fields": [
+              "pin"
+            ],
+            "basis": "money_pin",
+            "observed_at": "2026-07-01",
+            "input_value": "06927W0011001",
+            "join_key": "pin",
+            "join_value": "06927W0011001",
+            "match": "exact",
+            "tier": "deterministic_exact_key"
+          },
+          "layer": "cross_domain_object_link_v2",
+          "tier": "deterministic_exact_key",
+          "tier_version": "cross_spine_edge_policy_v2"
+        },
+        {
+          "type": "published_by_agency",
           "from": "contract:CTA106920278802183",
           "to": "agency:id:department-of-social-services",
           "method": "agency_canonical_v1",
@@ -135331,7 +135514,7 @@
       ],
       "shadow_edges": [],
       "edge_routing": {
-        "deterministic": 52,
+        "deterministic": 53,
         "public_inferred": 0,
         "evidence_only": 0,
         "no_edge": 0
@@ -135343,8 +135526,8 @@
         "domains_not_yet_ingested": 0,
         "domains_empty": 6,
         "total_linked_objects": 6,
-        "link_count": 104,
-        "join_key_link_count": 52,
+        "link_count": 106,
+        "join_key_link_count": 53,
         "cross_spine_shadow_count": 0,
         "coverage_rate": 0.14285714285714285
       }
@@ -135369,15 +135552,15 @@
           "note": null,
           "objects": [
             {
-              "subject_ref": "contract:CT104020273047342",
+              "subject_ref": "contract:CT104020273031518",
               "domain": "money",
               "object_kind": "contract",
-              "label": "3CS SOLUTIONS LLC",
-              "when": "2026-11-25",
+              "label": "SUCCESS IN MOTION 4U LLC",
+              "when": "2026-11-30",
               "amount": null,
               "public_status": null,
               "pin": null,
-              "contract_id": "CT104020273047342",
+              "contract_id": "CT104020273031518",
               "document_id": null,
               "project_id": null,
               "request_id": null,
@@ -135389,12 +135572,12 @@
               "href": null,
               "provenance": {
                 "source_system": "checkbook-contracts",
-                "source_record_id": "checkbook-contracts:ct:CT104020273047342",
+                "source_record_id": "checkbook-contracts:ct:CT104020273031518",
                 "source_fields": [
                   "agency_name"
                 ],
                 "basis": "money_agency_name",
-                "observed_at": "2026-11-25",
+                "observed_at": "2026-11-30",
                 "input_value": "Department of Education"
               },
               "link_type": "published_by_agency",
@@ -135402,15 +135585,15 @@
               "method": "agency_canonical_v1"
             },
             {
-              "subject_ref": "contract:CT104020273047412",
+              "subject_ref": "contract:CT104020273038467",
               "domain": "money",
               "object_kind": "contract",
-              "label": "PARTY PERFECT RENTALS LLC",
-              "when": "2026-11-25",
+              "label": "NAF",
+              "when": "2026-11-30",
               "amount": null,
               "public_status": null,
               "pin": null,
-              "contract_id": "CT104020273047412",
+              "contract_id": "CT104020273038467",
               "document_id": null,
               "project_id": null,
               "request_id": null,
@@ -135422,12 +135605,12 @@
               "href": null,
               "provenance": {
                 "source_system": "checkbook-contracts",
-                "source_record_id": "checkbook-contracts:ct:CT104020273047412",
+                "source_record_id": "checkbook-contracts:ct:CT104020273038467",
                 "source_fields": [
                   "agency_name"
                 ],
                 "basis": "money_agency_name",
-                "observed_at": "2026-11-25",
+                "observed_at": "2026-11-30",
                 "input_value": "Department of Education"
               },
               "link_type": "published_by_agency",
@@ -135435,15 +135618,15 @@
               "method": "agency_canonical_v1"
             },
             {
-              "subject_ref": "contract:CT104020273051684",
+              "subject_ref": "contract:CT104020273040872",
               "domain": "money",
               "object_kind": "contract",
-              "label": "LOCOMOTION NJ",
-              "when": "2026-11-25",
+              "label": "MathSavvy Advisors Inc",
+              "when": "2026-11-30",
               "amount": null,
               "public_status": null,
               "pin": null,
-              "contract_id": "CT104020273051684",
+              "contract_id": "CT104020273040872",
               "document_id": null,
               "project_id": null,
               "request_id": null,
@@ -135455,12 +135638,12 @@
               "href": null,
               "provenance": {
                 "source_system": "checkbook-contracts",
-                "source_record_id": "checkbook-contracts:ct:CT104020273051684",
+                "source_record_id": "checkbook-contracts:ct:CT104020273040872",
                 "source_fields": [
                   "agency_name"
                 ],
                 "basis": "money_agency_name",
-                "observed_at": "2026-11-25",
+                "observed_at": "2026-11-30",
                 "input_value": "Department of Education"
               },
               "link_type": "published_by_agency",
@@ -135468,15 +135651,15 @@
               "method": "agency_canonical_v1"
             },
             {
-              "subject_ref": "contract:CT104020273052265",
+              "subject_ref": "contract:CT104020273045487",
               "domain": "money",
               "object_kind": "contract",
-              "label": "BIG BIG ENERGY LLC",
-              "when": "2026-11-25",
+              "label": "FUND FOR THE CITY OF NEW YORK, INC.",
+              "when": "2026-11-30",
               "amount": null,
               "public_status": null,
               "pin": null,
-              "contract_id": "CT104020273052265",
+              "contract_id": "CT104020273045487",
               "document_id": null,
               "project_id": null,
               "request_id": null,
@@ -135488,12 +135671,12 @@
               "href": null,
               "provenance": {
                 "source_system": "checkbook-contracts",
-                "source_record_id": "checkbook-contracts:ct:CT104020273052265",
+                "source_record_id": "checkbook-contracts:ct:CT104020273045487",
                 "source_fields": [
                   "agency_name"
                 ],
                 "basis": "money_agency_name",
-                "observed_at": "2026-11-25",
+                "observed_at": "2026-11-30",
                 "input_value": "Department of Education"
               },
               "link_type": "published_by_agency",
@@ -135501,15 +135684,15 @@
               "method": "agency_canonical_v1"
             },
             {
-              "subject_ref": "contract:CT104020273052660",
+              "subject_ref": "contract:CT104020273048502",
               "domain": "money",
               "object_kind": "contract",
-              "label": "STEM IN ACTION",
-              "when": "2026-11-25",
+              "label": "SIMPLY GREAT CONSULTING LLC",
+              "when": "2026-11-30",
               "amount": null,
               "public_status": null,
               "pin": null,
-              "contract_id": "CT104020273052660",
+              "contract_id": "CT104020273048502",
               "document_id": null,
               "project_id": null,
               "request_id": null,
@@ -135521,12 +135704,12 @@
               "href": null,
               "provenance": {
                 "source_system": "checkbook-contracts",
-                "source_record_id": "checkbook-contracts:ct:CT104020273052660",
+                "source_record_id": "checkbook-contracts:ct:CT104020273048502",
                 "source_fields": [
                   "agency_name"
                 ],
                 "basis": "money_agency_name",
-                "observed_at": "2026-11-25",
+                "observed_at": "2026-11-30",
                 "input_value": "Department of Education"
               },
               "link_type": "published_by_agency",
@@ -135534,15 +135717,15 @@
               "method": "agency_canonical_v1"
             },
             {
-              "subject_ref": "contract:CT104020273052725",
+              "subject_ref": "contract:CT104020273052664",
               "domain": "money",
               "object_kind": "contract",
-              "label": "The Sylvia Center Inc",
-              "when": "2026-11-25",
+              "label": "ONEGOAL",
+              "when": "2026-11-30",
               "amount": null,
               "public_status": null,
               "pin": null,
-              "contract_id": "CT104020273052725",
+              "contract_id": "CT104020273052664",
               "document_id": null,
               "project_id": null,
               "request_id": null,
@@ -135554,12 +135737,12 @@
               "href": null,
               "provenance": {
                 "source_system": "checkbook-contracts",
-                "source_record_id": "checkbook-contracts:ct:CT104020273052725",
+                "source_record_id": "checkbook-contracts:ct:CT104020273052664",
                 "source_fields": [
                   "agency_name"
                 ],
                 "basis": "money_agency_name",
-                "observed_at": "2026-11-25",
+                "observed_at": "2026-11-30",
                 "input_value": "Department of Education"
               },
               "link_type": "published_by_agency",
@@ -137591,102 +137774,6 @@
         },
         {
           "type": "published_by_agency",
-          "from": "contract:CT104020273009032",
-          "to": "agency:id:education",
-          "method": "agency_canonical_v1",
-          "method_version": "1",
-          "evidence": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273009032",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-06",
-            "input_value": "Department of Education",
-            "domain": "money",
-            "cross_domain": true
-          },
-          "confidence": "strong",
-          "domain": "money",
-          "provenance": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273009032",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-06",
-            "input_value": "Department of Education"
-          },
-          "layer": "cross_domain_object_link_v2"
-        },
-        {
-          "type": "published_by_agency",
-          "from": "contract:CT104020273018000",
-          "to": "agency:id:education",
-          "method": "agency_canonical_v1",
-          "method_version": "1",
-          "evidence": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273018000",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-06",
-            "input_value": "Department of Education",
-            "domain": "money",
-            "cross_domain": true
-          },
-          "confidence": "strong",
-          "domain": "money",
-          "provenance": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273018000",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-06",
-            "input_value": "Department of Education"
-          },
-          "layer": "cross_domain_object_link_v2"
-        },
-        {
-          "type": "published_by_agency",
-          "from": "contract:CT104020273020240",
-          "to": "agency:id:education",
-          "method": "agency_canonical_v1",
-          "method_version": "1",
-          "evidence": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273020240",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-06",
-            "input_value": "Department of Education",
-            "domain": "money",
-            "cross_domain": true
-          },
-          "confidence": "strong",
-          "domain": "money",
-          "provenance": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273020240",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-06",
-            "input_value": "Department of Education"
-          },
-          "layer": "cross_domain_object_link_v2"
-        },
-        {
-          "type": "published_by_agency",
           "from": "contract:CT104020273027513",
           "to": "agency:id:education",
           "method": "agency_canonical_v1",
@@ -137751,6 +137838,38 @@
         },
         {
           "type": "published_by_agency",
+          "from": "contract:CT104020273031518",
+          "to": "agency:id:education",
+          "method": "agency_canonical_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CT104020273031518",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-11-30",
+            "input_value": "Department of Education",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CT104020273031518",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-11-30",
+            "input_value": "Department of Education"
+          },
+          "layer": "cross_domain_object_link_v2"
+        },
+        {
+          "type": "published_by_agency",
           "from": "contract:CT104020273031661",
           "to": "agency:id:education",
           "method": "agency_canonical_v1",
@@ -137777,38 +137896,6 @@
             ],
             "basis": "money_agency_name",
             "observed_at": "2026-11-10",
-            "input_value": "Department of Education"
-          },
-          "layer": "cross_domain_object_link_v2"
-        },
-        {
-          "type": "published_by_agency",
-          "from": "contract:CT104020273032423",
-          "to": "agency:id:education",
-          "method": "agency_canonical_v1",
-          "method_version": "1",
-          "evidence": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273032423",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-06",
-            "input_value": "Department of Education",
-            "domain": "money",
-            "cross_domain": true
-          },
-          "confidence": "strong",
-          "domain": "money",
-          "provenance": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273032423",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-06",
             "input_value": "Department of Education"
           },
           "layer": "cross_domain_object_link_v2"
@@ -138167,6 +138254,38 @@
         },
         {
           "type": "published_by_agency",
+          "from": "contract:CT104020273038467",
+          "to": "agency:id:education",
+          "method": "agency_canonical_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CT104020273038467",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-11-30",
+            "input_value": "Department of Education",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CT104020273038467",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-11-30",
+            "input_value": "Department of Education"
+          },
+          "layer": "cross_domain_object_link_v2"
+        },
+        {
+          "type": "published_by_agency",
           "from": "contract:CT104020273039219",
           "to": "agency:id:education",
           "method": "agency_canonical_v1",
@@ -138455,6 +138574,38 @@
         },
         {
           "type": "published_by_agency",
+          "from": "contract:CT104020273040872",
+          "to": "agency:id:education",
+          "method": "agency_canonical_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CT104020273040872",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-11-30",
+            "input_value": "Department of Education",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CT104020273040872",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-11-30",
+            "input_value": "Department of Education"
+          },
+          "layer": "cross_domain_object_link_v2"
+        },
+        {
+          "type": "published_by_agency",
           "from": "contract:CT104020273040941",
           "to": "agency:id:education",
           "method": "agency_canonical_v1",
@@ -138673,38 +138824,6 @@
             ],
             "basis": "money_agency_name",
             "observed_at": "2026-11-17",
-            "input_value": "Department of Education"
-          },
-          "layer": "cross_domain_object_link_v2"
-        },
-        {
-          "type": "published_by_agency",
-          "from": "contract:CT104020273042672",
-          "to": "agency:id:education",
-          "method": "agency_canonical_v1",
-          "method_version": "1",
-          "evidence": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273042672",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-06",
-            "input_value": "Department of Education",
-            "domain": "money",
-            "cross_domain": true
-          },
-          "confidence": "strong",
-          "domain": "money",
-          "provenance": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273042672",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-06",
             "input_value": "Department of Education"
           },
           "layer": "cross_domain_object_link_v2"
@@ -138935,102 +139054,6 @@
         },
         {
           "type": "published_by_agency",
-          "from": "contract:CT104020273043447",
-          "to": "agency:id:education",
-          "method": "agency_canonical_v1",
-          "method_version": "1",
-          "evidence": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273043447",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-06",
-            "input_value": "Department of Education",
-            "domain": "money",
-            "cross_domain": true
-          },
-          "confidence": "strong",
-          "domain": "money",
-          "provenance": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273043447",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-06",
-            "input_value": "Department of Education"
-          },
-          "layer": "cross_domain_object_link_v2"
-        },
-        {
-          "type": "published_by_agency",
-          "from": "contract:CT104020273043469",
-          "to": "agency:id:education",
-          "method": "agency_canonical_v1",
-          "method_version": "1",
-          "evidence": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273043469",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-06",
-            "input_value": "Department of Education",
-            "domain": "money",
-            "cross_domain": true
-          },
-          "confidence": "strong",
-          "domain": "money",
-          "provenance": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273043469",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-06",
-            "input_value": "Department of Education"
-          },
-          "layer": "cross_domain_object_link_v2"
-        },
-        {
-          "type": "published_by_agency",
-          "from": "contract:CT104020273043522",
-          "to": "agency:id:education",
-          "method": "agency_canonical_v1",
-          "method_version": "1",
-          "evidence": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273043522",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-07",
-            "input_value": "Department of Education",
-            "domain": "money",
-            "cross_domain": true
-          },
-          "confidence": "strong",
-          "domain": "money",
-          "provenance": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273043522",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-07",
-            "input_value": "Department of Education"
-          },
-          "layer": "cross_domain_object_link_v2"
-        },
-        {
-          "type": "published_by_agency",
           "from": "contract:CT104020273043577",
           "to": "agency:id:education",
           "method": "agency_canonical_v1",
@@ -139127,70 +139150,6 @@
         },
         {
           "type": "published_by_agency",
-          "from": "contract:CT104020273043842",
-          "to": "agency:id:education",
-          "method": "agency_canonical_v1",
-          "method_version": "1",
-          "evidence": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273043842",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-06",
-            "input_value": "Department of Education",
-            "domain": "money",
-            "cross_domain": true
-          },
-          "confidence": "strong",
-          "domain": "money",
-          "provenance": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273043842",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-06",
-            "input_value": "Department of Education"
-          },
-          "layer": "cross_domain_object_link_v2"
-        },
-        {
-          "type": "published_by_agency",
-          "from": "contract:CT104020273043904",
-          "to": "agency:id:education",
-          "method": "agency_canonical_v1",
-          "method_version": "1",
-          "evidence": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273043904",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-06",
-            "input_value": "Department of Education",
-            "domain": "money",
-            "cross_domain": true
-          },
-          "confidence": "strong",
-          "domain": "money",
-          "provenance": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273043904",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-06",
-            "input_value": "Department of Education"
-          },
-          "layer": "cross_domain_object_link_v2"
-        },
-        {
-          "type": "published_by_agency",
           "from": "contract:CT104020273043966",
           "to": "agency:id:education",
           "method": "agency_canonical_v1",
@@ -139217,38 +139176,6 @@
             ],
             "basis": "money_agency_name",
             "observed_at": "2026-11-09",
-            "input_value": "Department of Education"
-          },
-          "layer": "cross_domain_object_link_v2"
-        },
-        {
-          "type": "published_by_agency",
-          "from": "contract:CT104020273043977",
-          "to": "agency:id:education",
-          "method": "agency_canonical_v1",
-          "method_version": "1",
-          "evidence": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273043977",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-06",
-            "input_value": "Department of Education",
-            "domain": "money",
-            "cross_domain": true
-          },
-          "confidence": "strong",
-          "domain": "money",
-          "provenance": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273043977",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-06",
             "input_value": "Department of Education"
           },
           "layer": "cross_domain_object_link_v2"
@@ -139345,102 +139272,6 @@
             ],
             "basis": "money_agency_name",
             "observed_at": "2026-11-10",
-            "input_value": "Department of Education"
-          },
-          "layer": "cross_domain_object_link_v2"
-        },
-        {
-          "type": "published_by_agency",
-          "from": "contract:CT104020273044267",
-          "to": "agency:id:education",
-          "method": "agency_canonical_v1",
-          "method_version": "1",
-          "evidence": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273044267",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-06",
-            "input_value": "Department of Education",
-            "domain": "money",
-            "cross_domain": true
-          },
-          "confidence": "strong",
-          "domain": "money",
-          "provenance": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273044267",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-06",
-            "input_value": "Department of Education"
-          },
-          "layer": "cross_domain_object_link_v2"
-        },
-        {
-          "type": "published_by_agency",
-          "from": "contract:CT104020273044361",
-          "to": "agency:id:education",
-          "method": "agency_canonical_v1",
-          "method_version": "1",
-          "evidence": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273044361",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-06",
-            "input_value": "Department of Education",
-            "domain": "money",
-            "cross_domain": true
-          },
-          "confidence": "strong",
-          "domain": "money",
-          "provenance": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273044361",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-06",
-            "input_value": "Department of Education"
-          },
-          "layer": "cross_domain_object_link_v2"
-        },
-        {
-          "type": "published_by_agency",
-          "from": "contract:CT104020273044427",
-          "to": "agency:id:education",
-          "method": "agency_canonical_v1",
-          "method_version": "1",
-          "evidence": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273044427",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-06",
-            "input_value": "Department of Education",
-            "domain": "money",
-            "cross_domain": true
-          },
-          "confidence": "strong",
-          "domain": "money",
-          "provenance": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273044427",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-06",
             "input_value": "Department of Education"
           },
           "layer": "cross_domain_object_link_v2"
@@ -139601,70 +139432,6 @@
             ],
             "basis": "money_agency_name",
             "observed_at": "2026-11-23",
-            "input_value": "Department of Education"
-          },
-          "layer": "cross_domain_object_link_v2"
-        },
-        {
-          "type": "published_by_agency",
-          "from": "contract:CT104020273044611",
-          "to": "agency:id:education",
-          "method": "agency_canonical_v1",
-          "method_version": "1",
-          "evidence": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273044611",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-06",
-            "input_value": "Department of Education",
-            "domain": "money",
-            "cross_domain": true
-          },
-          "confidence": "strong",
-          "domain": "money",
-          "provenance": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273044611",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-06",
-            "input_value": "Department of Education"
-          },
-          "layer": "cross_domain_object_link_v2"
-        },
-        {
-          "type": "published_by_agency",
-          "from": "contract:CT104020273044651",
-          "to": "agency:id:education",
-          "method": "agency_canonical_v1",
-          "method_version": "1",
-          "evidence": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273044651",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-06",
-            "input_value": "Department of Education",
-            "domain": "money",
-            "cross_domain": true
-          },
-          "confidence": "strong",
-          "domain": "money",
-          "provenance": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273044651",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-06",
             "input_value": "Department of Education"
           },
           "layer": "cross_domain_object_link_v2"
@@ -140081,6 +139848,38 @@
             ],
             "basis": "money_agency_name",
             "observed_at": "2026-11-10",
+            "input_value": "Department of Education"
+          },
+          "layer": "cross_domain_object_link_v2"
+        },
+        {
+          "type": "published_by_agency",
+          "from": "contract:CT104020273045487",
+          "to": "agency:id:education",
+          "method": "agency_canonical_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CT104020273045487",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-11-30",
+            "input_value": "Department of Education",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CT104020273045487",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-11-30",
             "input_value": "Department of Education"
           },
           "layer": "cross_domain_object_link_v2"
@@ -141751,6 +141550,38 @@
         },
         {
           "type": "published_by_agency",
+          "from": "contract:CT104020273048502",
+          "to": "agency:id:education",
+          "method": "agency_canonical_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CT104020273048502",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-11-30",
+            "input_value": "Department of Education",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CT104020273048502",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-11-30",
+            "input_value": "Department of Education"
+          },
+          "layer": "cross_domain_object_link_v2"
+        },
+        {
+          "type": "published_by_agency",
           "from": "contract:CT104020273048592",
           "to": "agency:id:education",
           "method": "agency_canonical_v1",
@@ -143095,6 +142926,38 @@
         },
         {
           "type": "published_by_agency",
+          "from": "contract:CT104020273052664",
+          "to": "agency:id:education",
+          "method": "agency_canonical_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CT104020273052664",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-11-30",
+            "input_value": "Department of Education",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CT104020273052664",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-11-30",
+            "input_value": "Department of Education"
+          },
+          "layer": "cross_domain_object_link_v2"
+        },
+        {
+          "type": "published_by_agency",
           "from": "contract:CT104020273052687",
           "to": "agency:id:education",
           "method": "agency_canonical_v1",
@@ -143153,6 +143016,38 @@
             ],
             "basis": "money_agency_name",
             "observed_at": "2026-11-25",
+            "input_value": "Department of Education"
+          },
+          "layer": "cross_domain_object_link_v2"
+        },
+        {
+          "type": "published_by_agency",
+          "from": "contract:CT104020273053420",
+          "to": "agency:id:education",
+          "method": "agency_canonical_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CT104020273053420",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-11-30",
+            "input_value": "Department of Education",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CT104020273053420",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-11-30",
             "input_value": "Department of Education"
           },
           "layer": "cross_domain_object_link_v2"
@@ -143409,6 +143304,38 @@
             ],
             "basis": "money_agency_name",
             "observed_at": "2026-11-25",
+            "input_value": "Department of Education"
+          },
+          "layer": "cross_domain_object_link_v2"
+        },
+        {
+          "type": "published_by_agency",
+          "from": "contract:CT104020273053947",
+          "to": "agency:id:education",
+          "method": "agency_canonical_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CT104020273053947",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-11-30",
+            "input_value": "Department of Education",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CT104020273053947",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-11-30",
             "input_value": "Department of Education"
           },
           "layer": "cross_domain_object_link_v2"
@@ -143863,6 +143790,102 @@
         },
         {
           "type": "published_by_agency",
+          "from": "contract:CT104020273055066",
+          "to": "agency:id:education",
+          "method": "agency_canonical_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CT104020273055066",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-11-30",
+            "input_value": "Department of Education",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CT104020273055066",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-11-30",
+            "input_value": "Department of Education"
+          },
+          "layer": "cross_domain_object_link_v2"
+        },
+        {
+          "type": "published_by_agency",
+          "from": "contract:CT104020273055084",
+          "to": "agency:id:education",
+          "method": "agency_canonical_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CT104020273055084",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-11-30",
+            "input_value": "Department of Education",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CT104020273055084",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-11-30",
+            "input_value": "Department of Education"
+          },
+          "layer": "cross_domain_object_link_v2"
+        },
+        {
+          "type": "published_by_agency",
+          "from": "contract:CT104020273055120",
+          "to": "agency:id:education",
+          "method": "agency_canonical_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CT104020273055120",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-11-30",
+            "input_value": "Department of Education",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CT104020273055120",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-11-30",
+            "input_value": "Department of Education"
+          },
+          "layer": "cross_domain_object_link_v2"
+        },
+        {
+          "type": "published_by_agency",
           "from": "contract:CT104020273055351",
           "to": "agency:id:education",
           "method": "agency_canonical_v1",
@@ -143889,6 +143912,38 @@
             ],
             "basis": "money_agency_name",
             "observed_at": "2026-11-25",
+            "input_value": "Department of Education"
+          },
+          "layer": "cross_domain_object_link_v2"
+        },
+        {
+          "type": "published_by_agency",
+          "from": "contract:CT104020273056024",
+          "to": "agency:id:education",
+          "method": "agency_canonical_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CT104020273056024",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-11-30",
+            "input_value": "Department of Education",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CT104020273056024",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-11-30",
             "input_value": "Department of Education"
           },
           "layer": "cross_domain_object_link_v2"
@@ -146583,6 +146638,38 @@
         },
         {
           "type": "published_by_agency",
+          "from": "contract:CT104020279762630",
+          "to": "agency:id:education",
+          "method": "agency_canonical_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CT104020279762630",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-07-01",
+            "input_value": "Department of Education",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CT104020279762630",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-07-01",
+            "input_value": "Department of Education"
+          },
+          "layer": "cross_domain_object_link_v2"
+        },
+        {
+          "type": "published_by_agency",
           "from": "contract:MA1-040-20228806043",
           "to": "agency:id:education",
           "method": "agency_canonical_v1",
@@ -148071,18 +148158,18 @@
         },
         {
           "type": "published_by_agency",
-          "from": "contract:MA104020279776595",
+          "from": "contract:MA104020279776670",
           "to": "agency:id:education",
           "method": "agency_canonical_v1",
           "method_version": "1",
           "evidence": {
             "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:MA104020279776595",
+            "source_record_id": "checkbook-contracts:ct:MA104020279776670",
             "source_fields": [
               "agency_name"
             ],
             "basis": "money_agency_name",
-            "observed_at": "2026-07-01",
+            "observed_at": "2026-10-15",
             "input_value": "Department of Education",
             "domain": "money",
             "cross_domain": true
@@ -148091,12 +148178,44 @@
           "domain": "money",
           "provenance": {
             "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:MA104020279776595",
+            "source_record_id": "checkbook-contracts:ct:MA104020279776670",
             "source_fields": [
               "agency_name"
             ],
             "basis": "money_agency_name",
-            "observed_at": "2026-07-01",
+            "observed_at": "2026-10-15",
+            "input_value": "Department of Education"
+          },
+          "layer": "cross_domain_object_link_v2"
+        },
+        {
+          "type": "published_by_agency",
+          "from": "contract:MA104020279776730",
+          "to": "agency:id:education",
+          "method": "agency_canonical_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:MA104020279776730",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-09-01",
+            "input_value": "Department of Education",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:MA104020279776730",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-09-01",
             "input_value": "Department of Education"
           },
           "layer": "cross_domain_object_link_v2"
@@ -148116,7 +148235,7 @@
         "domains_not_yet_ingested": 0,
         "domains_empty": 6,
         "total_linked_objects": 6,
-        "link_count": 379,
+        "link_count": 377,
         "join_key_link_count": 45,
         "cross_spine_shadow_count": 0,
         "coverage_rate": 0.14285714285714285
@@ -188426,39 +188545,6 @@
               "method": "agency_canonical_v1"
             },
             {
-              "subject_ref": "notice:20261102029",
-              "domain": "meetings",
-              "object_kind": "hearing",
-              "label": "1701 Boone Avenue Rezoning",
-              "when": "2026-11-10T18:00:00.000",
-              "amount": null,
-              "public_status": null,
-              "pin": null,
-              "contract_id": null,
-              "document_id": null,
-              "project_id": null,
-              "request_id": "20261102029",
-              "event_id": null,
-              "ulurp_numbers": null,
-              "bbls": null,
-              "root_ref": "agency:id:community-boards",
-              "root_kind": "agency",
-              "href": "#notice/20261102029",
-              "provenance": {
-                "source_system": "city_record",
-                "source_record_id": "city_record:20261102029",
-                "source_fields": [
-                  "agency_name"
-                ],
-                "basis": "meetings_agency_name",
-                "observed_at": "2026-11-10T18:00:00.000",
-                "input_value": "Community Boards"
-              },
-              "link_type": "hosts_meeting",
-              "confidence": "strong",
-              "method": "agency_canonical_v1"
-            },
-            {
               "subject_ref": "notice:20261102024",
               "domain": "meetings",
               "object_kind": "hearing",
@@ -188480,6 +188566,39 @@
               "provenance": {
                 "source_system": "city_record",
                 "source_record_id": "city_record:20261102024",
+                "source_fields": [
+                  "agency_name"
+                ],
+                "basis": "meetings_agency_name",
+                "observed_at": "2026-11-10T18:00:00.000",
+                "input_value": "Community Boards"
+              },
+              "link_type": "hosts_meeting",
+              "confidence": "strong",
+              "method": "agency_canonical_v1"
+            },
+            {
+              "subject_ref": "notice:20261102029",
+              "domain": "meetings",
+              "object_kind": "hearing",
+              "label": "1701 Boone Avenue Rezoning",
+              "when": "2026-11-10T18:00:00.000",
+              "amount": null,
+              "public_status": null,
+              "pin": null,
+              "contract_id": null,
+              "document_id": null,
+              "project_id": null,
+              "request_id": "20261102029",
+              "event_id": null,
+              "ulurp_numbers": null,
+              "bbls": null,
+              "root_ref": "agency:id:community-boards",
+              "root_kind": "agency",
+              "href": "#notice/20261102029",
+              "provenance": {
+                "source_system": "city_record",
+                "source_record_id": "city_record:20261102029",
                 "source_fields": [
                   "agency_name"
                 ],
@@ -189247,72 +189366,6 @@
               "method": "agency_canonical_v1"
             },
             {
-              "subject_ref": "contract:MA185720278803173",
-              "domain": "money",
-              "object_kind": "contract",
-              "label": "Dobbs Malvese Equipment LLC",
-              "when": "2026-11-01",
-              "amount": null,
-              "public_status": null,
-              "pin": "85727X0166001",
-              "contract_id": "MA185720278803173",
-              "document_id": null,
-              "project_id": null,
-              "request_id": null,
-              "event_id": null,
-              "ulurp_numbers": null,
-              "bbls": null,
-              "root_ref": "agency:id:dcasdivision-of-municipal-supply-service",
-              "root_kind": "agency",
-              "href": null,
-              "provenance": {
-                "source_system": "checkbook-contracts",
-                "source_record_id": "checkbook-contracts:pin:85727X0166001",
-                "source_fields": [
-                  "agency_name"
-                ],
-                "basis": "money_agency_name",
-                "observed_at": "2026-11-01",
-                "input_value": "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE"
-              },
-              "link_type": "published_by_agency",
-              "confidence": "strong",
-              "method": "agency_canonical_v1"
-            },
-            {
-              "subject_ref": "contract:MA185720278803278",
-              "domain": "money",
-              "object_kind": "contract",
-              "label": "Dobbs Malvese Equipment LLC",
-              "when": "2026-11-01",
-              "amount": null,
-              "public_status": null,
-              "pin": "85727X0025001",
-              "contract_id": "MA185720278803278",
-              "document_id": null,
-              "project_id": null,
-              "request_id": null,
-              "event_id": null,
-              "ulurp_numbers": null,
-              "bbls": null,
-              "root_ref": "agency:id:dcasdivision-of-municipal-supply-service",
-              "root_kind": "agency",
-              "href": null,
-              "provenance": {
-                "source_system": "checkbook-contracts",
-                "source_record_id": "checkbook-contracts:pin:85727X0025001",
-                "source_fields": [
-                  "agency_name"
-                ],
-                "basis": "money_agency_name",
-                "observed_at": "2026-11-01",
-                "input_value": "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE"
-              },
-              "link_type": "published_by_agency",
-              "confidence": "strong",
-              "method": "agency_canonical_v1"
-            },
-            {
               "subject_ref": "contract:CT185720278803304",
               "domain": "money",
               "object_kind": "contract",
@@ -189405,6 +189458,72 @@
                 ],
                 "basis": "money_agency_name",
                 "observed_at": "12/16/2021",
+                "input_value": "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE"
+              },
+              "link_type": "published_by_agency",
+              "confidence": "strong",
+              "method": "agency_canonical_v1"
+            },
+            {
+              "subject_ref": "contract:MA1-857-20228805353",
+              "domain": "money",
+              "object_kind": "contract",
+              "label": "GENERAL SALES ADMINISTRATION T/A MAJOR POLICE SUPPLY",
+              "when": "12/15/2021",
+              "amount": null,
+              "public_status": null,
+              "pin": null,
+              "contract_id": "MA1-857-20228805353",
+              "document_id": null,
+              "project_id": null,
+              "request_id": null,
+              "event_id": null,
+              "ulurp_numbers": null,
+              "bbls": null,
+              "root_ref": "agency:id:dcasdivision-of-municipal-supply-service",
+              "root_kind": "agency",
+              "href": null,
+              "provenance": {
+                "source_system": "passport-public-contracts",
+                "source_record_id": "passport-public-contracts:ct:MA1-857-20228805353",
+                "source_fields": [
+                  "agency_name"
+                ],
+                "basis": "money_agency_name",
+                "observed_at": "12/15/2021",
+                "input_value": "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE"
+              },
+              "link_type": "published_by_agency",
+              "confidence": "strong",
+              "method": "agency_canonical_v1"
+            },
+            {
+              "subject_ref": "contract:MA1-857-20228805019",
+              "domain": "money",
+              "object_kind": "contract",
+              "label": "KEMIRA WATER SOLUTIONS INC",
+              "when": "12/01/2021",
+              "amount": null,
+              "public_status": null,
+              "pin": null,
+              "contract_id": "MA1-857-20228805019",
+              "document_id": null,
+              "project_id": null,
+              "request_id": null,
+              "event_id": null,
+              "ulurp_numbers": null,
+              "bbls": null,
+              "root_ref": "agency:id:dcasdivision-of-municipal-supply-service",
+              "root_kind": "agency",
+              "href": null,
+              "provenance": {
+                "source_system": "passport-public-contracts",
+                "source_record_id": "passport-public-contracts:ct:MA1-857-20228805019",
+                "source_fields": [
+                  "agency_name"
+                ],
+                "basis": "money_agency_name",
+                "observed_at": "12/01/2021",
                 "input_value": "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE"
               },
               "link_type": "published_by_agency",
@@ -192841,155 +192960,11 @@
           "layer": "cross_domain_object_link_v2",
           "tier": "deterministic_exact_key",
           "tier_version": "cross_spine_edge_policy_v2"
-        },
-        {
-          "type": "published_by_agency",
-          "from": "contract:MA185720278803173",
-          "to": "agency:id:dcasdivision-of-municipal-supply-service",
-          "method": "agency_canonical_v1",
-          "method_version": "1",
-          "evidence": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:pin:85727X0166001",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-01",
-            "input_value": "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE",
-            "domain": "money",
-            "cross_domain": true
-          },
-          "confidence": "strong",
-          "domain": "money",
-          "provenance": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:pin:85727X0166001",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-01",
-            "input_value": "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE"
-          },
-          "layer": "cross_domain_object_link_v2"
-        },
-        {
-          "type": "shares_authority_key",
-          "from": "contract:MA185720278803173",
-          "to": "pin:85727X0166001",
-          "method": "pin_authority_key_v1",
-          "method_version": "1",
-          "evidence": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:pin:85727X0166001",
-            "source_fields": [
-              "pin"
-            ],
-            "basis": "money_pin",
-            "observed_at": "2026-11-01",
-            "input_value": "85727X0166001",
-            "join_key": "pin",
-            "join_value": "85727X0166001",
-            "domain": "money",
-            "cross_domain": true
-          },
-          "confidence": "strong",
-          "domain": "money",
-          "provenance": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:pin:85727X0166001",
-            "source_fields": [
-              "pin"
-            ],
-            "basis": "money_pin",
-            "observed_at": "2026-11-01",
-            "input_value": "85727X0166001",
-            "join_key": "pin",
-            "join_value": "85727X0166001",
-            "match": "exact",
-            "tier": "deterministic_exact_key"
-          },
-          "layer": "cross_domain_object_link_v2",
-          "tier": "deterministic_exact_key",
-          "tier_version": "cross_spine_edge_policy_v2"
-        },
-        {
-          "type": "published_by_agency",
-          "from": "contract:MA185720278803278",
-          "to": "agency:id:dcasdivision-of-municipal-supply-service",
-          "method": "agency_canonical_v1",
-          "method_version": "1",
-          "evidence": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:pin:85727X0025001",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-01",
-            "input_value": "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE",
-            "domain": "money",
-            "cross_domain": true
-          },
-          "confidence": "strong",
-          "domain": "money",
-          "provenance": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:pin:85727X0025001",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "money_agency_name",
-            "observed_at": "2026-11-01",
-            "input_value": "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE"
-          },
-          "layer": "cross_domain_object_link_v2"
-        },
-        {
-          "type": "shares_authority_key",
-          "from": "contract:MA185720278803278",
-          "to": "pin:85727X0025001",
-          "method": "pin_authority_key_v1",
-          "method_version": "1",
-          "evidence": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:pin:85727X0025001",
-            "source_fields": [
-              "pin"
-            ],
-            "basis": "money_pin",
-            "observed_at": "2026-11-01",
-            "input_value": "85727X0025001",
-            "join_key": "pin",
-            "join_value": "85727X0025001",
-            "domain": "money",
-            "cross_domain": true
-          },
-          "confidence": "strong",
-          "domain": "money",
-          "provenance": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:pin:85727X0025001",
-            "source_fields": [
-              "pin"
-            ],
-            "basis": "money_pin",
-            "observed_at": "2026-11-01",
-            "input_value": "85727X0025001",
-            "join_key": "pin",
-            "join_value": "85727X0025001",
-            "match": "exact",
-            "tier": "deterministic_exact_key"
-          },
-          "layer": "cross_domain_object_link_v2",
-          "tier": "deterministic_exact_key",
-          "tier_version": "cross_spine_edge_policy_v2"
         }
       ],
       "shadow_edges": [],
       "edge_routing": {
-        "deterministic": 49,
+        "deterministic": 47,
         "public_inferred": 0,
         "evidence_only": 0,
         "no_edge": 0
@@ -193001,8 +192976,8 @@
         "domains_not_yet_ingested": 0,
         "domains_empty": 6,
         "total_linked_objects": 6,
-        "link_count": 98,
-        "join_key_link_count": 49,
+        "link_count": 94,
+        "join_key_link_count": 47,
         "cross_spine_shadow_count": 0,
         "coverage_rate": 0.14285714285714285
       }
@@ -195136,6 +195111,78 @@
             "input_value": "85026Z0105001",
             "join_key": "pin",
             "join_value": "85026Z0105001",
+            "match": "exact",
+            "tier": "deterministic_exact_key"
+          },
+          "layer": "cross_domain_object_link_v2",
+          "tier": "deterministic_exact_key",
+          "tier_version": "cross_spine_edge_policy_v2"
+        },
+        {
+          "type": "published_by_agency",
+          "from": "contract:CTA185020278803731",
+          "to": "agency:id:design-and-construction",
+          "method": "agency_canonical_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:pin:85025Z0185001",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-06-26",
+            "input_value": "Department of Design and Construction",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:pin:85025Z0185001",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "money_agency_name",
+            "observed_at": "2026-06-26",
+            "input_value": "Department of Design and Construction"
+          },
+          "layer": "cross_domain_object_link_v2"
+        },
+        {
+          "type": "shares_authority_key",
+          "from": "contract:CTA185020278803731",
+          "to": "pin:85025Z0185001",
+          "method": "pin_authority_key_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:pin:85025Z0185001",
+            "source_fields": [
+              "pin"
+            ],
+            "basis": "money_pin",
+            "observed_at": "2026-06-26",
+            "input_value": "85025Z0185001",
+            "join_key": "pin",
+            "join_value": "85025Z0185001",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:pin:85025Z0185001",
+            "source_fields": [
+              "pin"
+            ],
+            "basis": "money_pin",
+            "observed_at": "2026-06-26",
+            "input_value": "85025Z0185001",
+            "join_key": "pin",
+            "join_value": "85025Z0185001",
             "match": "exact",
             "tier": "deterministic_exact_key"
           },
@@ -197306,7 +197353,7 @@
       ],
       "shadow_edges": [],
       "edge_routing": {
-        "deterministic": 56,
+        "deterministic": 57,
         "public_inferred": 0,
         "evidence_only": 0,
         "no_edge": 0
@@ -197318,8 +197365,8 @@
         "domains_not_yet_ingested": 0,
         "domains_empty": 6,
         "total_linked_objects": 6,
-        "link_count": 112,
-        "join_key_link_count": 56,
+        "link_count": 114,
+        "join_key_link_count": 57,
         "cross_spine_shadow_count": 0,
         "coverage_rate": 0.14285714285714285
       }
@@ -235401,6 +235448,39 @@
           "note": null,
           "objects": [
             {
+              "subject_ref": "contract:CT104020273053947",
+              "domain": "money",
+              "object_kind": "contract",
+              "label": "ENRICHEDNYC LLC",
+              "when": "2026-11-30",
+              "amount": null,
+              "public_status": null,
+              "pin": null,
+              "contract_id": "CT104020273053947",
+              "document_id": null,
+              "project_id": null,
+              "request_id": null,
+              "event_id": null,
+              "ulurp_numbers": null,
+              "bbls": null,
+              "root_ref": "vendor:stem:ENRICHEDNYC",
+              "root_kind": "vendor",
+              "href": null,
+              "provenance": {
+                "source_system": "checkbook-contracts",
+                "source_record_id": "checkbook-contracts:ct:CT104020273053947",
+                "source_fields": [
+                  "vendor_name"
+                ],
+                "basis": "money_vendor_name",
+                "observed_at": "2026-11-30",
+                "input_value": "ENRICHEDNYC LLC"
+              },
+              "link_type": "named_vendor",
+              "confidence": "strong",
+              "method": "vendor_stem_v1"
+            },
+            {
               "subject_ref": "contract:CT104020273044581",
               "domain": "money",
               "object_kind": "contract",
@@ -235564,39 +235644,6 @@
               "link_type": "named_vendor",
               "confidence": "strong",
               "method": "vendor_stem_v1"
-            },
-            {
-              "subject_ref": "contract:CT104020273043522",
-              "domain": "money",
-              "object_kind": "contract",
-              "label": "ENRICHEDNYC LLC",
-              "when": "2026-11-07",
-              "amount": null,
-              "public_status": null,
-              "pin": null,
-              "contract_id": "CT104020273043522",
-              "document_id": null,
-              "project_id": null,
-              "request_id": null,
-              "event_id": null,
-              "ulurp_numbers": null,
-              "bbls": null,
-              "root_ref": "vendor:stem:ENRICHEDNYC",
-              "root_kind": "vendor",
-              "href": null,
-              "provenance": {
-                "source_system": "checkbook-contracts",
-                "source_record_id": "checkbook-contracts:ct:CT104020273043522",
-                "source_fields": [
-                  "vendor_name"
-                ],
-                "basis": "money_vendor_name",
-                "observed_at": "2026-11-07",
-                "input_value": "ENRICHEDNYC LLC"
-              },
-              "link_type": "named_vendor",
-              "confidence": "strong",
-              "method": "vendor_stem_v1"
             }
           ],
           "count": 6
@@ -235647,38 +235694,6 @@
       "links": [
         {
           "type": "named_vendor",
-          "from": "contract:CT104020273043522",
-          "to": "vendor:stem:ENRICHEDNYC",
-          "method": "vendor_stem_v1",
-          "method_version": "1",
-          "evidence": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273043522",
-            "source_fields": [
-              "vendor_name"
-            ],
-            "basis": "money_vendor_name",
-            "observed_at": "2026-11-07",
-            "input_value": "ENRICHEDNYC LLC",
-            "domain": "money",
-            "cross_domain": true
-          },
-          "confidence": "strong",
-          "domain": "money",
-          "provenance": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273043522",
-            "source_fields": [
-              "vendor_name"
-            ],
-            "basis": "money_vendor_name",
-            "observed_at": "2026-11-07",
-            "input_value": "ENRICHEDNYC LLC"
-          },
-          "layer": "cross_domain_object_link_v2"
-        },
-        {
-          "type": "named_vendor",
           "from": "contract:CT104020273044581",
           "to": "vendor:stem:ENRICHEDNYC",
           "method": "vendor_stem_v1",
@@ -235705,38 +235720,6 @@
             ],
             "basis": "money_vendor_name",
             "observed_at": "2026-11-24",
-            "input_value": "ENRICHEDNYC LLC"
-          },
-          "layer": "cross_domain_object_link_v2"
-        },
-        {
-          "type": "named_vendor",
-          "from": "contract:CT104020273044611",
-          "to": "vendor:stem:ENRICHEDNYC",
-          "method": "vendor_stem_v1",
-          "method_version": "1",
-          "evidence": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273044611",
-            "source_fields": [
-              "vendor_name"
-            ],
-            "basis": "money_vendor_name",
-            "observed_at": "2026-11-06",
-            "input_value": "ENRICHEDNYC LLC",
-            "domain": "money",
-            "cross_domain": true
-          },
-          "confidence": "strong",
-          "domain": "money",
-          "provenance": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273044611",
-            "source_fields": [
-              "vendor_name"
-            ],
-            "basis": "money_vendor_name",
-            "observed_at": "2026-11-06",
             "input_value": "ENRICHEDNYC LLC"
           },
           "layer": "cross_domain_object_link_v2"
@@ -235868,6 +235851,38 @@
             "input_value": "ENRICHEDNYC LLC"
           },
           "layer": "cross_domain_object_link_v2"
+        },
+        {
+          "type": "named_vendor",
+          "from": "contract:CT104020273053947",
+          "to": "vendor:stem:ENRICHEDNYC",
+          "method": "vendor_stem_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CT104020273053947",
+            "source_fields": [
+              "vendor_name"
+            ],
+            "basis": "money_vendor_name",
+            "observed_at": "2026-11-30",
+            "input_value": "ENRICHEDNYC LLC",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CT104020273053947",
+            "source_fields": [
+              "vendor_name"
+            ],
+            "basis": "money_vendor_name",
+            "observed_at": "2026-11-30",
+            "input_value": "ENRICHEDNYC LLC"
+          },
+          "layer": "cross_domain_object_link_v2"
         }
       ],
       "shadow_edges": [],
@@ -235884,7 +235899,7 @@
         "domains_not_yet_ingested": 0,
         "domains_empty": 6,
         "total_linked_objects": 6,
-        "link_count": 7,
+        "link_count": 6,
         "join_key_link_count": 0,
         "cross_spine_shadow_count": 0,
         "coverage_rate": 0.14285714285714285
@@ -251229,6 +251244,39 @@
               "method": "vendor_stem_v1"
             },
             {
+              "subject_ref": "contract:CTA180620277202191",
+              "domain": "money",
+              "object_kind": "contract",
+              "label": "NEW YORK CITY HOUSING AUTHORITY",
+              "when": "2026-09-15",
+              "amount": null,
+              "public_status": null,
+              "pin": null,
+              "contract_id": "CTA180620277202191",
+              "document_id": null,
+              "project_id": null,
+              "request_id": null,
+              "event_id": null,
+              "ulurp_numbers": null,
+              "bbls": null,
+              "root_ref": "vendor:stem:NEW%20YORK%20CITY%20HOUSING%20AUTHORITY",
+              "root_kind": "vendor",
+              "href": null,
+              "provenance": {
+                "source_system": "checkbook-contracts",
+                "source_record_id": "checkbook-contracts:ct:CTA180620277202191",
+                "source_fields": [
+                  "vendor_name"
+                ],
+                "basis": "money_vendor_name",
+                "observed_at": "2026-09-15",
+                "input_value": "NEW YORK CITY HOUSING AUTHORITY"
+              },
+              "link_type": "named_vendor",
+              "confidence": "strong",
+              "method": "vendor_stem_v1"
+            },
+            {
               "subject_ref": "contract:CTA180620277201981",
               "domain": "money",
               "object_kind": "contract",
@@ -251326,39 +251374,6 @@
               "link_type": "named_vendor",
               "confidence": "strong",
               "method": "vendor_stem_v1"
-            },
-            {
-              "subject_ref": "contract:CTA180620277201877",
-              "domain": "money",
-              "object_kind": "contract",
-              "label": "NEW YORK CITY HOUSING AUTHORITY",
-              "when": "2026-06-23",
-              "amount": null,
-              "public_status": null,
-              "pin": null,
-              "contract_id": "CTA180620277201877",
-              "document_id": null,
-              "project_id": null,
-              "request_id": null,
-              "event_id": null,
-              "ulurp_numbers": null,
-              "bbls": null,
-              "root_ref": "vendor:stem:NEW%20YORK%20CITY%20HOUSING%20AUTHORITY",
-              "root_kind": "vendor",
-              "href": null,
-              "provenance": {
-                "source_system": "checkbook-contracts",
-                "source_record_id": "checkbook-contracts:ct:CTA180620277201877",
-                "source_fields": [
-                  "vendor_name"
-                ],
-                "basis": "money_vendor_name",
-                "observed_at": "2026-06-23",
-                "input_value": "NEW YORK CITY HOUSING AUTHORITY"
-              },
-              "link_type": "named_vendor",
-              "confidence": "strong",
-              "method": "vendor_stem_v1"
             }
           ],
           "count": 6
@@ -251407,38 +251422,6 @@
         }
       },
       "links": [
-        {
-          "type": "named_vendor",
-          "from": "contract:CTA180620277201876",
-          "to": "vendor:stem:NEW%20YORK%20CITY%20HOUSING%20AUTHORITY",
-          "method": "vendor_stem_v1",
-          "method_version": "1",
-          "evidence": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CTA180620277201876",
-            "source_fields": [
-              "vendor_name"
-            ],
-            "basis": "money_vendor_name",
-            "observed_at": "2026-06-23",
-            "input_value": "NEW YORK CITY HOUSING AUTHORITY",
-            "domain": "money",
-            "cross_domain": true
-          },
-          "confidence": "strong",
-          "domain": "money",
-          "provenance": {
-            "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CTA180620277201876",
-            "source_fields": [
-              "vendor_name"
-            ],
-            "basis": "money_vendor_name",
-            "observed_at": "2026-06-23",
-            "input_value": "NEW YORK CITY HOUSING AUTHORITY"
-          },
-          "layer": "cross_domain_object_link_v2"
-        },
         {
           "type": "named_vendor",
           "from": "contract:CTA180620277201877",
@@ -251595,6 +251578,38 @@
             ],
             "basis": "money_vendor_name",
             "observed_at": "2026-08-21",
+            "input_value": "NEW YORK CITY HOUSING AUTHORITY"
+          },
+          "layer": "cross_domain_object_link_v2"
+        },
+        {
+          "type": "named_vendor",
+          "from": "contract:CTA180620277202191",
+          "to": "vendor:stem:NEW%20YORK%20CITY%20HOUSING%20AUTHORITY",
+          "method": "vendor_stem_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CTA180620277202191",
+            "source_fields": [
+              "vendor_name"
+            ],
+            "basis": "money_vendor_name",
+            "observed_at": "2026-09-15",
+            "input_value": "NEW YORK CITY HOUSING AUTHORITY",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CTA180620277202191",
+            "source_fields": [
+              "vendor_name"
+            ],
+            "basis": "money_vendor_name",
+            "observed_at": "2026-09-15",
             "input_value": "NEW YORK CITY HOUSING AUTHORITY"
           },
           "layer": "cross_domain_object_link_v2"
@@ -288171,15 +288186,15 @@
           "note": null,
           "objects": [
             {
-              "subject_ref": "contract:CT104020273044427",
+              "subject_ref": "contract:CT104020273045487",
               "domain": "money",
               "object_kind": "contract",
               "label": "FUND FOR THE CITY OF NEW YORK, INC.",
-              "when": "2026-11-06",
+              "when": "2026-11-30",
               "amount": null,
               "public_status": null,
               "pin": null,
-              "contract_id": "CT104020273044427",
+              "contract_id": "CT104020273045487",
               "document_id": null,
               "project_id": null,
               "request_id": null,
@@ -288191,12 +288206,12 @@
               "href": null,
               "provenance": {
                 "source_system": "checkbook-contracts",
-                "source_record_id": "checkbook-contracts:ct:CT104020273044427",
+                "source_record_id": "checkbook-contracts:ct:CT104020273045487",
                 "source_fields": [
                   "vendor_name"
                 ],
                 "basis": "money_vendor_name",
-                "observed_at": "2026-11-06",
+                "observed_at": "2026-11-30",
                 "input_value": "FUND FOR THE CITY OF NEW YORK, INC."
               },
               "link_type": "named_vendor",
@@ -288600,18 +288615,18 @@
         },
         {
           "type": "named_vendor",
-          "from": "contract:CT104020273044427",
+          "from": "contract:CT104020273045487",
           "to": "vendor:stem:FUND%20FOR%20THE%20CITY",
           "method": "vendor_stem_v1",
           "method_version": "1",
           "evidence": {
             "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273044427",
+            "source_record_id": "checkbook-contracts:ct:CT104020273045487",
             "source_fields": [
               "vendor_name"
             ],
             "basis": "money_vendor_name",
-            "observed_at": "2026-11-06",
+            "observed_at": "2026-11-30",
             "input_value": "FUND FOR THE CITY OF NEW YORK, INC.",
             "domain": "money",
             "cross_domain": true
@@ -288620,12 +288635,12 @@
           "domain": "money",
           "provenance": {
             "source_system": "checkbook-contracts",
-            "source_record_id": "checkbook-contracts:ct:CT104020273044427",
+            "source_record_id": "checkbook-contracts:ct:CT104020273045487",
             "source_fields": [
               "vendor_name"
             ],
             "basis": "money_vendor_name",
-            "observed_at": "2026-11-06",
+            "observed_at": "2026-11-30",
             "input_value": "FUND FOR THE CITY OF NEW YORK, INC."
           },
           "layer": "cross_domain_object_link_v2"
@@ -320343,6 +320358,352 @@
         "coverage_rate": 0.14285714285714285
       }
     },
+    "vendor:stem:SUCCESS%20IN%20MOTION%204U": {
+      "ok": true,
+      "version": "cross_domain_object_link_v2",
+      "method": "cross_domain_identity_v2",
+      "method_version": "2.0.0",
+      "root": {
+        "kind": "vendor",
+        "ref": "vendor:stem:SUCCESS%20IN%20MOTION%204U",
+        "id": "stem:SUCCESS%20IN%20MOTION%204U",
+        "stem": "SUCCESS IN MOTION 4U",
+        "display_name": "SUCCESS IN MOTION 4U LLC"
+      },
+      "domains": {
+        "money": {
+          "status": "matched",
+          "gap_class": null,
+          "note": null,
+          "objects": [
+            {
+              "subject_ref": "contract:CT104020273031518",
+              "domain": "money",
+              "object_kind": "contract",
+              "label": "SUCCESS IN MOTION 4U LLC",
+              "when": "2026-11-30",
+              "amount": null,
+              "public_status": null,
+              "pin": null,
+              "contract_id": "CT104020273031518",
+              "document_id": null,
+              "project_id": null,
+              "request_id": null,
+              "event_id": null,
+              "ulurp_numbers": null,
+              "bbls": null,
+              "root_ref": "vendor:stem:SUCCESS%20IN%20MOTION%204U",
+              "root_kind": "vendor",
+              "href": null,
+              "provenance": {
+                "source_system": "checkbook-contracts",
+                "source_record_id": "checkbook-contracts:ct:CT104020273031518",
+                "source_fields": [
+                  "vendor_name"
+                ],
+                "basis": "money_vendor_name",
+                "observed_at": "2026-11-30",
+                "input_value": "SUCCESS IN MOTION 4U LLC"
+              },
+              "link_type": "named_vendor",
+              "confidence": "strong",
+              "method": "vendor_stem_v1"
+            },
+            {
+              "subject_ref": "contract:CT104020273054270",
+              "domain": "money",
+              "object_kind": "contract",
+              "label": "SUCCESS IN MOTION 4U LLC",
+              "when": "2026-11-24",
+              "amount": null,
+              "public_status": null,
+              "pin": null,
+              "contract_id": "CT104020273054270",
+              "document_id": null,
+              "project_id": null,
+              "request_id": null,
+              "event_id": null,
+              "ulurp_numbers": null,
+              "bbls": null,
+              "root_ref": "vendor:stem:SUCCESS%20IN%20MOTION%204U",
+              "root_kind": "vendor",
+              "href": null,
+              "provenance": {
+                "source_system": "checkbook-contracts",
+                "source_record_id": "checkbook-contracts:ct:CT104020273054270",
+                "source_fields": [
+                  "vendor_name"
+                ],
+                "basis": "money_vendor_name",
+                "observed_at": "2026-11-24",
+                "input_value": "SUCCESS IN MOTION 4U LLC"
+              },
+              "link_type": "named_vendor",
+              "confidence": "strong",
+              "method": "vendor_stem_v1"
+            },
+            {
+              "subject_ref": "contract:CT104020273039981",
+              "domain": "money",
+              "object_kind": "contract",
+              "label": "SUCCESS IN MOTION 4U LLC",
+              "when": "2026-11-23",
+              "amount": null,
+              "public_status": null,
+              "pin": null,
+              "contract_id": "CT104020273039981",
+              "document_id": null,
+              "project_id": null,
+              "request_id": null,
+              "event_id": null,
+              "ulurp_numbers": null,
+              "bbls": null,
+              "root_ref": "vendor:stem:SUCCESS%20IN%20MOTION%204U",
+              "root_kind": "vendor",
+              "href": null,
+              "provenance": {
+                "source_system": "checkbook-contracts",
+                "source_record_id": "checkbook-contracts:ct:CT104020273039981",
+                "source_fields": [
+                  "vendor_name"
+                ],
+                "basis": "money_vendor_name",
+                "observed_at": "2026-11-23",
+                "input_value": "SUCCESS IN MOTION 4U LLC"
+              },
+              "link_type": "named_vendor",
+              "confidence": "strong",
+              "method": "vendor_stem_v1"
+            },
+            {
+              "subject_ref": "contract:CT104020273045812",
+              "domain": "money",
+              "object_kind": "contract",
+              "label": "SUCCESS IN MOTION 4U LLC",
+              "when": "2026-11-13",
+              "amount": null,
+              "public_status": null,
+              "pin": null,
+              "contract_id": "CT104020273045812",
+              "document_id": null,
+              "project_id": null,
+              "request_id": null,
+              "event_id": null,
+              "ulurp_numbers": null,
+              "bbls": null,
+              "root_ref": "vendor:stem:SUCCESS%20IN%20MOTION%204U",
+              "root_kind": "vendor",
+              "href": null,
+              "provenance": {
+                "source_system": "checkbook-contracts",
+                "source_record_id": "checkbook-contracts:ct:CT104020273045812",
+                "source_fields": [
+                  "vendor_name"
+                ],
+                "basis": "money_vendor_name",
+                "observed_at": "2026-11-13",
+                "input_value": "SUCCESS IN MOTION 4U LLC"
+              },
+              "link_type": "named_vendor",
+              "confidence": "strong",
+              "method": "vendor_stem_v1"
+            }
+          ],
+          "count": 4
+        },
+        "land": {
+          "status": "empty",
+          "gap_class": "empty_in_corpus",
+          "note": "No land objects in the linked corpus resolved to this entity.",
+          "objects": [],
+          "count": 0
+        },
+        "property": {
+          "status": "empty",
+          "gap_class": "empty_in_corpus",
+          "note": "No property objects in the linked corpus resolved to this entity.",
+          "objects": [],
+          "count": 0
+        },
+        "rules": {
+          "status": "empty",
+          "gap_class": "empty_in_corpus",
+          "note": "No rules objects in the linked corpus resolved to this entity.",
+          "objects": [],
+          "count": 0
+        },
+        "meetings": {
+          "status": "empty",
+          "gap_class": "empty_in_corpus",
+          "note": "No meetings objects in the linked corpus resolved to this entity.",
+          "objects": [],
+          "count": 0
+        },
+        "people": {
+          "status": "empty",
+          "gap_class": "empty_in_corpus",
+          "note": "No people objects in the linked corpus resolved to this entity.",
+          "objects": [],
+          "count": 0
+        },
+        "franchise": {
+          "status": "empty",
+          "gap_class": "empty_in_corpus",
+          "note": "No franchise objects in the linked corpus resolved to this entity.",
+          "objects": [],
+          "count": 0
+        }
+      },
+      "links": [
+        {
+          "type": "named_vendor",
+          "from": "contract:CT104020273031518",
+          "to": "vendor:stem:SUCCESS%20IN%20MOTION%204U",
+          "method": "vendor_stem_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CT104020273031518",
+            "source_fields": [
+              "vendor_name"
+            ],
+            "basis": "money_vendor_name",
+            "observed_at": "2026-11-30",
+            "input_value": "SUCCESS IN MOTION 4U LLC",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CT104020273031518",
+            "source_fields": [
+              "vendor_name"
+            ],
+            "basis": "money_vendor_name",
+            "observed_at": "2026-11-30",
+            "input_value": "SUCCESS IN MOTION 4U LLC"
+          },
+          "layer": "cross_domain_object_link_v2"
+        },
+        {
+          "type": "named_vendor",
+          "from": "contract:CT104020273039981",
+          "to": "vendor:stem:SUCCESS%20IN%20MOTION%204U",
+          "method": "vendor_stem_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CT104020273039981",
+            "source_fields": [
+              "vendor_name"
+            ],
+            "basis": "money_vendor_name",
+            "observed_at": "2026-11-23",
+            "input_value": "SUCCESS IN MOTION 4U LLC",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CT104020273039981",
+            "source_fields": [
+              "vendor_name"
+            ],
+            "basis": "money_vendor_name",
+            "observed_at": "2026-11-23",
+            "input_value": "SUCCESS IN MOTION 4U LLC"
+          },
+          "layer": "cross_domain_object_link_v2"
+        },
+        {
+          "type": "named_vendor",
+          "from": "contract:CT104020273045812",
+          "to": "vendor:stem:SUCCESS%20IN%20MOTION%204U",
+          "method": "vendor_stem_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CT104020273045812",
+            "source_fields": [
+              "vendor_name"
+            ],
+            "basis": "money_vendor_name",
+            "observed_at": "2026-11-13",
+            "input_value": "SUCCESS IN MOTION 4U LLC",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CT104020273045812",
+            "source_fields": [
+              "vendor_name"
+            ],
+            "basis": "money_vendor_name",
+            "observed_at": "2026-11-13",
+            "input_value": "SUCCESS IN MOTION 4U LLC"
+          },
+          "layer": "cross_domain_object_link_v2"
+        },
+        {
+          "type": "named_vendor",
+          "from": "contract:CT104020273054270",
+          "to": "vendor:stem:SUCCESS%20IN%20MOTION%204U",
+          "method": "vendor_stem_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CT104020273054270",
+            "source_fields": [
+              "vendor_name"
+            ],
+            "basis": "money_vendor_name",
+            "observed_at": "2026-11-24",
+            "input_value": "SUCCESS IN MOTION 4U LLC",
+            "domain": "money",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "money",
+          "provenance": {
+            "source_system": "checkbook-contracts",
+            "source_record_id": "checkbook-contracts:ct:CT104020273054270",
+            "source_fields": [
+              "vendor_name"
+            ],
+            "basis": "money_vendor_name",
+            "observed_at": "2026-11-24",
+            "input_value": "SUCCESS IN MOTION 4U LLC"
+          },
+          "layer": "cross_domain_object_link_v2"
+        }
+      ],
+      "shadow_edges": [],
+      "edge_routing": {
+        "deterministic": 0,
+        "public_inferred": 0,
+        "evidence_only": 0,
+        "no_edge": 0
+      },
+      "metrics": {
+        "metric": "cross_domain_object_link_coverage",
+        "domains_total": 7,
+        "domains_matched": 1,
+        "domains_not_yet_ingested": 0,
+        "domains_empty": 6,
+        "total_linked_objects": 4,
+        "link_count": 4,
+        "join_key_link_count": 0,
+        "cross_spine_shadow_count": 0,
+        "coverage_rate": 0.14285714285714285
+      }
+    },
     "vendor:stem:SYSTEMS%20ENGINEERING%20TECHNOLOGIES": {
       "ok": true,
       "version": "cross_domain_object_link_v2",
@@ -324667,279 +325028,6 @@
         "total_linked_objects": 3,
         "link_count": 3,
         "join_key_link_count": 0,
-        "cross_spine_shadow_count": 0,
-        "coverage_rate": 0.14285714285714285
-      }
-    },
-    "agency:id:edc-economic-development-corporation-for-nyc": {
-      "ok": true,
-      "version": "cross_domain_object_link_v2",
-      "method": "cross_domain_identity_v2",
-      "method_version": "2.0.0",
-      "root": {
-        "kind": "agency",
-        "ref": "agency:id:edc-economic-development-corporation-for-nyc",
-        "id": "id:edc-economic-development-corporation-for-nyc",
-        "canonical_id": "edc-economic-development-corporation-for-nyc",
-        "canonical_name": "EDC - Economic Development Corporation for NYC",
-        "display_name": "EDC - Economic Development Corporation for NYC"
-      },
-      "domains": {
-        "money": {
-          "status": "empty",
-          "gap_class": "empty_in_corpus",
-          "note": "No money objects in the linked corpus resolved to this entity.",
-          "objects": [],
-          "count": 0
-        },
-        "land": {
-          "status": "matched",
-          "gap_class": null,
-          "note": null,
-          "objects": [
-            {
-              "subject_ref": "project:2025Q0403",
-              "domain": "land",
-              "object_kind": "project",
-              "label": "Willets Point Non-ULURP Modification",
-              "when": "2026-09-18T00:00:00.000",
-              "amount": null,
-              "public_status": "Filed",
-              "pin": null,
-              "contract_id": null,
-              "document_id": null,
-              "project_id": "2025Q0403",
-              "request_id": null,
-              "event_id": null,
-              "ulurp_numbers": null,
-              "bbls": null,
-              "root_ref": "agency:id:edc-economic-development-corporation-for-nyc",
-              "root_kind": "agency",
-              "href": "#land?project=2025Q0403",
-              "provenance": {
-                "source_system": "soda",
-                "source_record_id": "soda:2025Q0403",
-                "source_fields": [
-                  "primary_applicant"
-                ],
-                "basis": "land_primary_applicant",
-                "observed_at": "2026-09-18T00:00:00.000",
-                "input_value": "EDC - Economic Development Corporation for NYC"
-              },
-              "link_type": "applicant_agency",
-              "confidence": "tentative",
-              "method": "agency_canonical_v1"
-            },
-            {
-              "subject_ref": "project:2020M0487",
-              "domain": "land",
-              "object_kind": "project",
-              "label": "Alexandria Center P2 - Phase 2 New Open Space Cert",
-              "when": "2020-09-11T00:00:00.000",
-              "amount": null,
-              "public_status": "Filed",
-              "pin": null,
-              "contract_id": null,
-              "document_id": null,
-              "project_id": "2020M0487",
-              "request_id": null,
-              "event_id": null,
-              "ulurp_numbers": "M210012LDM; F210013LDM",
-              "bbls": [
-                "1009620098"
-              ],
-              "root_ref": "agency:id:edc-economic-development-corporation-for-nyc",
-              "root_kind": "agency",
-              "href": "#land?project=2020M0487",
-              "provenance": {
-                "source_system": "soda",
-                "source_record_id": "soda:2020M0487",
-                "source_fields": [
-                  "primary_applicant"
-                ],
-                "basis": "land_primary_applicant",
-                "observed_at": "2020-09-11T00:00:00.000",
-                "input_value": "EDC - Economic Development Corporation for NYC"
-              },
-              "link_type": "applicant_agency",
-              "confidence": "tentative",
-              "method": "agency_canonical_v1"
-            },
-            {
-              "subject_ref": "project:2024Q0135",
-              "domain": "land",
-              "object_kind": "project",
-              "label": "Willets Point Phase II Mapping Actions",
-              "when": null,
-              "amount": null,
-              "public_status": "Completed",
-              "pin": null,
-              "contract_id": null,
-              "document_id": null,
-              "project_id": "2024Q0135",
-              "request_id": null,
-              "event_id": null,
-              "ulurp_numbers": "240058MMQ",
-              "bbls": null,
-              "root_ref": "agency:id:edc-economic-development-corporation-for-nyc",
-              "root_kind": "agency",
-              "href": "#land?project=2024Q0135",
-              "provenance": {
-                "source_system": "Zoning Application Portal projects (Open Data)",
-                "source_record_id": "Zoning Application Portal projects (Open Data):2024Q0135",
-                "source_fields": [
-                  "primary_applicant"
-                ],
-                "basis": "land_primary_applicant",
-                "input_value": "EDC - Economic Development Corporation for NYC"
-              },
-              "link_type": "applicant_agency",
-              "confidence": "tentative",
-              "method": "agency_canonical_v1"
-            }
-          ],
-          "count": 3
-        },
-        "property": {
-          "status": "empty",
-          "gap_class": "empty_in_corpus",
-          "note": "No property objects in the linked corpus resolved to this entity.",
-          "objects": [],
-          "count": 0
-        },
-        "rules": {
-          "status": "empty",
-          "gap_class": "empty_in_corpus",
-          "note": "No rules objects in the linked corpus resolved to this entity.",
-          "objects": [],
-          "count": 0
-        },
-        "meetings": {
-          "status": "empty",
-          "gap_class": "empty_in_corpus",
-          "note": "No meetings objects in the linked corpus resolved to this entity.",
-          "objects": [],
-          "count": 0
-        },
-        "people": {
-          "status": "empty",
-          "gap_class": "empty_in_corpus",
-          "note": "No people objects in the linked corpus resolved to this entity.",
-          "objects": [],
-          "count": 0
-        },
-        "franchise": {
-          "status": "empty",
-          "gap_class": "empty_in_corpus",
-          "note": "No franchise objects in the linked corpus resolved to this entity.",
-          "objects": [],
-          "count": 0
-        }
-      },
-      "links": [
-        {
-          "type": "applicant_agency",
-          "from": "project:2020M0487",
-          "to": "agency:id:edc-economic-development-corporation-for-nyc",
-          "domain": "land",
-          "confidence": "tentative",
-          "method": "agency_canonical_v1",
-          "method_version": "1",
-          "provenance": {
-            "source_system": "soda",
-            "source_record_id": "soda:2020M0487",
-            "source_fields": [
-              "primary_applicant"
-            ],
-            "basis": "land_primary_applicant",
-            "observed_at": "2020-09-11T00:00:00.000",
-            "input_value": "EDC - Economic Development Corporation for NYC"
-          },
-          "layer": "cross_domain_object_link_v2"
-        },
-        {
-          "type": "sited_on_parcel",
-          "from": "project:2020M0487",
-          "to": "parcel:1009620098",
-          "domain": "land",
-          "confidence": "strong",
-          "method": "zap_bbl_project_id_v1",
-          "method_version": "1",
-          "provenance": {
-            "source_system": "soda",
-            "source_record_id": "soda:2020M0487:1009620098",
-            "source_fields": [
-              "bbl",
-              "project_id"
-            ],
-            "basis": "land_project_bbl",
-            "observed_at": "2020-09-11T00:00:00.000",
-            "input_value": "1009620098",
-            "join_key": "bbl",
-            "join_value": "1009620098",
-            "match": "exact",
-            "tier": "deterministic_exact_key"
-          },
-          "layer": "cross_domain_object_link_v2",
-          "tier": "deterministic_exact_key",
-          "tier_version": "cross_spine_edge_policy_v2"
-        },
-        {
-          "type": "applicant_agency",
-          "from": "project:2024Q0135",
-          "to": "agency:id:edc-economic-development-corporation-for-nyc",
-          "domain": "land",
-          "confidence": "tentative",
-          "method": "agency_canonical_v1",
-          "method_version": "1",
-          "provenance": {
-            "source_system": "Zoning Application Portal projects (Open Data)",
-            "source_record_id": "Zoning Application Portal projects (Open Data):2024Q0135",
-            "source_fields": [
-              "primary_applicant"
-            ],
-            "basis": "land_primary_applicant",
-            "input_value": "EDC - Economic Development Corporation for NYC"
-          },
-          "layer": "cross_domain_object_link_v2"
-        },
-        {
-          "type": "applicant_agency",
-          "from": "project:2025Q0403",
-          "to": "agency:id:edc-economic-development-corporation-for-nyc",
-          "domain": "land",
-          "confidence": "tentative",
-          "method": "agency_canonical_v1",
-          "method_version": "1",
-          "provenance": {
-            "source_system": "soda",
-            "source_record_id": "soda:2025Q0403",
-            "source_fields": [
-              "primary_applicant"
-            ],
-            "basis": "land_primary_applicant",
-            "observed_at": "2026-09-18T00:00:00.000",
-            "input_value": "EDC - Economic Development Corporation for NYC"
-          },
-          "layer": "cross_domain_object_link_v2"
-        }
-      ],
-      "shadow_edges": [],
-      "edge_routing": {
-        "deterministic": 1,
-        "public_inferred": 0,
-        "evidence_only": 0,
-        "no_edge": 0
-      },
-      "metrics": {
-        "metric": "cross_domain_object_link_coverage",
-        "domains_total": 7,
-        "domains_matched": 1,
-        "domains_not_yet_ingested": 0,
-        "domains_empty": 6,
-        "total_linked_objects": 3,
-        "link_count": 4,
-        "join_key_link_count": 1,
         "cross_spine_shadow_count": 0,
         "coverage_rate": 0.14285714285714285
       }
@@ -337768,13 +337856,6 @@
         "confidence": "strong"
       }
     ],
-    "contract:CT101520270000018": [
-      {
-        "entity_ref": "agency:id:comptroller",
-        "relation": "published_by_agency",
-        "confidence": "strong"
-      }
-    ],
     "contract:CT101520271401352": [
       {
         "entity_ref": "agency:id:comptroller",
@@ -337855,27 +337936,6 @@
         "confidence": "strong"
       }
     ],
-    "contract:CT104020273009032": [
-      {
-        "entity_ref": "agency:id:education",
-        "relation": "published_by_agency",
-        "confidence": "strong"
-      }
-    ],
-    "contract:CT104020273018000": [
-      {
-        "entity_ref": "agency:id:education",
-        "relation": "published_by_agency",
-        "confidence": "strong"
-      }
-    ],
-    "contract:CT104020273020240": [
-      {
-        "entity_ref": "agency:id:education",
-        "relation": "published_by_agency",
-        "confidence": "strong"
-      }
-    ],
     "contract:CT104020273027513": [
       {
         "entity_ref": "agency:id:education",
@@ -337890,14 +337950,19 @@
         "confidence": "strong"
       }
     ],
-    "contract:CT104020273031661": [
+    "contract:CT104020273031518": [
       {
         "entity_ref": "agency:id:education",
         "relation": "published_by_agency",
         "confidence": "strong"
+      },
+      {
+        "entity_ref": "vendor:stem:SUCCESS%20IN%20MOTION%204U",
+        "relation": "named_vendor",
+        "confidence": "strong"
       }
     ],
-    "contract:CT104020273032423": [
+    "contract:CT104020273031661": [
       {
         "entity_ref": "agency:id:education",
         "relation": "published_by_agency",
@@ -337981,6 +338046,13 @@
         "confidence": "strong"
       }
     ],
+    "contract:CT104020273038467": [
+      {
+        "entity_ref": "agency:id:education",
+        "relation": "published_by_agency",
+        "confidence": "strong"
+      }
+    ],
     "contract:CT104020273039219": [
       {
         "entity_ref": "agency:id:education",
@@ -338014,6 +338086,11 @@
         "entity_ref": "agency:id:education",
         "relation": "published_by_agency",
         "confidence": "strong"
+      },
+      {
+        "entity_ref": "vendor:stem:SUCCESS%20IN%20MOTION%204U",
+        "relation": "named_vendor",
+        "confidence": "strong"
       }
     ],
     "contract:CT104020273040062": [
@@ -338038,6 +338115,13 @@
       }
     ],
     "contract:CT104020273040610": [
+      {
+        "entity_ref": "agency:id:education",
+        "relation": "published_by_agency",
+        "confidence": "strong"
+      }
+    ],
+    "contract:CT104020273040872": [
       {
         "entity_ref": "agency:id:education",
         "relation": "published_by_agency",
@@ -338093,13 +338177,6 @@
         "confidence": "strong"
       }
     ],
-    "contract:CT104020273042672": [
-      {
-        "entity_ref": "agency:id:education",
-        "relation": "published_by_agency",
-        "confidence": "strong"
-      }
-    ],
     "contract:CT104020273042740": [
       {
         "entity_ref": "agency:id:education",
@@ -338149,32 +338226,6 @@
         "confidence": "strong"
       }
     ],
-    "contract:CT104020273043447": [
-      {
-        "entity_ref": "agency:id:education",
-        "relation": "published_by_agency",
-        "confidence": "strong"
-      }
-    ],
-    "contract:CT104020273043469": [
-      {
-        "entity_ref": "agency:id:education",
-        "relation": "published_by_agency",
-        "confidence": "strong"
-      }
-    ],
-    "contract:CT104020273043522": [
-      {
-        "entity_ref": "agency:id:education",
-        "relation": "published_by_agency",
-        "confidence": "strong"
-      },
-      {
-        "entity_ref": "vendor:stem:ENRICHEDNYC",
-        "relation": "named_vendor",
-        "confidence": "strong"
-      }
-    ],
     "contract:CT104020273043577": [
       {
         "entity_ref": "agency:id:education",
@@ -338196,28 +338247,7 @@
         "confidence": "strong"
       }
     ],
-    "contract:CT104020273043842": [
-      {
-        "entity_ref": "agency:id:education",
-        "relation": "published_by_agency",
-        "confidence": "strong"
-      }
-    ],
-    "contract:CT104020273043904": [
-      {
-        "entity_ref": "agency:id:education",
-        "relation": "published_by_agency",
-        "confidence": "strong"
-      }
-    ],
     "contract:CT104020273043966": [
-      {
-        "entity_ref": "agency:id:education",
-        "relation": "published_by_agency",
-        "confidence": "strong"
-      }
-    ],
-    "contract:CT104020273043977": [
       {
         "entity_ref": "agency:id:education",
         "relation": "published_by_agency",
@@ -338242,32 +338272,6 @@
       {
         "entity_ref": "agency:id:education",
         "relation": "published_by_agency",
-        "confidence": "strong"
-      }
-    ],
-    "contract:CT104020273044267": [
-      {
-        "entity_ref": "agency:id:education",
-        "relation": "published_by_agency",
-        "confidence": "strong"
-      }
-    ],
-    "contract:CT104020273044361": [
-      {
-        "entity_ref": "agency:id:education",
-        "relation": "published_by_agency",
-        "confidence": "strong"
-      }
-    ],
-    "contract:CT104020273044427": [
-      {
-        "entity_ref": "agency:id:education",
-        "relation": "published_by_agency",
-        "confidence": "strong"
-      },
-      {
-        "entity_ref": "vendor:stem:FUND%20FOR%20THE%20CITY",
-        "relation": "named_vendor",
         "confidence": "strong"
       }
     ],
@@ -338305,25 +338309,6 @@
       }
     ],
     "contract:CT104020273044589": [
-      {
-        "entity_ref": "agency:id:education",
-        "relation": "published_by_agency",
-        "confidence": "strong"
-      }
-    ],
-    "contract:CT104020273044611": [
-      {
-        "entity_ref": "agency:id:education",
-        "relation": "published_by_agency",
-        "confidence": "strong"
-      },
-      {
-        "entity_ref": "vendor:stem:ENRICHEDNYC",
-        "relation": "named_vendor",
-        "confidence": "strong"
-      }
-    ],
-    "contract:CT104020273044651": [
       {
         "entity_ref": "agency:id:education",
         "relation": "published_by_agency",
@@ -338426,6 +338411,18 @@
         "confidence": "strong"
       }
     ],
+    "contract:CT104020273045487": [
+      {
+        "entity_ref": "agency:id:education",
+        "relation": "published_by_agency",
+        "confidence": "strong"
+      },
+      {
+        "entity_ref": "vendor:stem:FUND%20FOR%20THE%20CITY",
+        "relation": "named_vendor",
+        "confidence": "strong"
+      }
+    ],
     "contract:CT104020273045573": [
       {
         "entity_ref": "agency:id:education",
@@ -338451,6 +338448,11 @@
       {
         "entity_ref": "agency:id:education",
         "relation": "published_by_agency",
+        "confidence": "strong"
+      },
+      {
+        "entity_ref": "vendor:stem:SUCCESS%20IN%20MOTION%204U",
+        "relation": "named_vendor",
         "confidence": "strong"
       }
     ],
@@ -338810,6 +338812,13 @@
         "confidence": "strong"
       }
     ],
+    "contract:CT104020273048502": [
+      {
+        "entity_ref": "agency:id:education",
+        "relation": "published_by_agency",
+        "confidence": "strong"
+      }
+    ],
     "contract:CT104020273048592": [
       {
         "entity_ref": "agency:id:education",
@@ -339104,6 +339113,13 @@
         "confidence": "strong"
       }
     ],
+    "contract:CT104020273052664": [
+      {
+        "entity_ref": "agency:id:education",
+        "relation": "published_by_agency",
+        "confidence": "strong"
+      }
+    ],
     "contract:CT104020273052687": [
       {
         "entity_ref": "agency:id:education",
@@ -339112,6 +339128,13 @@
       }
     ],
     "contract:CT104020273052725": [
+      {
+        "entity_ref": "agency:id:education",
+        "relation": "published_by_agency",
+        "confidence": "strong"
+      }
+    ],
+    "contract:CT104020273053420": [
       {
         "entity_ref": "agency:id:education",
         "relation": "published_by_agency",
@@ -339179,6 +339202,18 @@
         "confidence": "strong"
       }
     ],
+    "contract:CT104020273053947": [
+      {
+        "entity_ref": "agency:id:education",
+        "relation": "published_by_agency",
+        "confidence": "strong"
+      },
+      {
+        "entity_ref": "vendor:stem:ENRICHEDNYC",
+        "relation": "named_vendor",
+        "confidence": "strong"
+      }
+    ],
     "contract:CT104020273053967": [
       {
         "entity_ref": "agency:id:education",
@@ -339218,6 +339253,11 @@
       {
         "entity_ref": "agency:id:education",
         "relation": "published_by_agency",
+        "confidence": "strong"
+      },
+      {
+        "entity_ref": "vendor:stem:SUCCESS%20IN%20MOTION%204U",
+        "relation": "named_vendor",
         "confidence": "strong"
       }
     ],
@@ -339277,7 +339317,35 @@
         "confidence": "strong"
       }
     ],
+    "contract:CT104020273055066": [
+      {
+        "entity_ref": "agency:id:education",
+        "relation": "published_by_agency",
+        "confidence": "strong"
+      }
+    ],
+    "contract:CT104020273055084": [
+      {
+        "entity_ref": "agency:id:education",
+        "relation": "published_by_agency",
+        "confidence": "strong"
+      }
+    ],
+    "contract:CT104020273055120": [
+      {
+        "entity_ref": "agency:id:education",
+        "relation": "published_by_agency",
+        "confidence": "strong"
+      }
+    ],
     "contract:CT104020273055351": [
+      {
+        "entity_ref": "agency:id:education",
+        "relation": "published_by_agency",
+        "confidence": "strong"
+      }
+    ],
+    "contract:CT104020273056024": [
       {
         "entity_ref": "agency:id:education",
         "relation": "published_by_agency",
@@ -339912,6 +339980,13 @@
         "confidence": "strong"
       }
     ],
+    "contract:CT104020279762630": [
+      {
+        "entity_ref": "agency:id:education",
+        "relation": "published_by_agency",
+        "confidence": "strong"
+      }
+    ],
     "contract:CT104320271407188": [
       {
         "entity_ref": "agency:id:city-university-construction-fund",
@@ -340073,6 +340148,13 @@
         "confidence": "strong"
       }
     ],
+    "contract:CT106920278803824": [
+      {
+        "entity_ref": "agency:id:department-of-social-services",
+        "relation": "published_by_agency",
+        "confidence": "strong"
+      }
+    ],
     "contract:CT107120278800557": [
       {
         "entity_ref": "agency:id:homeless-services",
@@ -340140,6 +340222,13 @@
       }
     ],
     "contract:CT107220278803673": [
+      {
+        "entity_ref": "agency:id:correction",
+        "relation": "published_by_agency",
+        "confidence": "strong"
+      }
+    ],
+    "contract:CT107220278803945": [
       {
         "entity_ref": "agency:id:correction",
         "relation": "published_by_agency",
@@ -340576,6 +340665,13 @@
         "confidence": "strong"
       }
     ],
+    "contract:CT181620271407682": [
+      {
+        "entity_ref": "agency:id:health-and-mental-hygiene",
+        "relation": "published_by_agency",
+        "confidence": "strong"
+      }
+    ],
     "contract:CT181620278800553": [
       {
         "entity_ref": "agency:id:health-and-mental-hygiene",
@@ -340673,6 +340769,13 @@
       }
     ],
     "contract:CT182620278803663": [
+      {
+        "entity_ref": "agency:id:environmental-protection",
+        "relation": "published_by_agency",
+        "confidence": "strong"
+      }
+    ],
+    "contract:CT182620278803701": [
       {
         "entity_ref": "agency:id:environmental-protection",
         "relation": "published_by_agency",
@@ -340813,13 +340916,6 @@
         "confidence": "strong"
       }
     ],
-    "contract:CT184620278803751": [
-      {
-        "entity_ref": "agency:id:parks-and-recreation",
-        "relation": "published_by_agency",
-        "confidence": "strong"
-      }
-    ],
     "contract:CT184620278803762": [
       {
         "entity_ref": "agency:id:parks-and-recreation",
@@ -340932,6 +341028,20 @@
         "confidence": "strong"
       }
     ],
+    "contract:CT184620278803950": [
+      {
+        "entity_ref": "agency:id:parks-and-recreation",
+        "relation": "published_by_agency",
+        "confidence": "strong"
+      }
+    ],
+    "contract:CT184620278803955": [
+      {
+        "entity_ref": "agency:id:parks-and-recreation",
+        "relation": "published_by_agency",
+        "confidence": "strong"
+      }
+    ],
     "contract:CT185020278803243": [
       {
         "entity_ref": "agency:id:design-and-construction",
@@ -341034,13 +341144,6 @@
     "contract:CT185720278803304": [
       {
         "entity_ref": "agency:id:dcasdivision-of-municipal-supply-service",
-        "relation": "published_by_agency",
-        "confidence": "strong"
-      }
-    ],
-    "contract:CT185820271403286": [
-      {
-        "entity_ref": "agency:id:information-technology-and-telecommunications",
         "relation": "published_by_agency",
         "confidence": "strong"
       }
@@ -341155,18 +341258,6 @@
         "confidence": "strong"
       }
     ],
-    "contract:CTA180620277201876": [
-      {
-        "entity_ref": "agency:id:housing-preservation-and-development",
-        "relation": "published_by_agency",
-        "confidence": "strong"
-      },
-      {
-        "entity_ref": "vendor:stem:NEW%20YORK%20CITY%20HOUSING%20AUTHORITY",
-        "relation": "named_vendor",
-        "confidence": "strong"
-      }
-    ],
     "contract:CTA180620277201877": [
       {
         "entity_ref": "agency:id:housing-preservation-and-development",
@@ -341216,6 +341307,18 @@
       }
     ],
     "contract:CTA180620277202086": [
+      {
+        "entity_ref": "agency:id:housing-preservation-and-development",
+        "relation": "published_by_agency",
+        "confidence": "strong"
+      },
+      {
+        "entity_ref": "vendor:stem:NEW%20YORK%20CITY%20HOUSING%20AUTHORITY",
+        "relation": "named_vendor",
+        "confidence": "strong"
+      }
+    ],
+    "contract:CTA180620277202191": [
       {
         "entity_ref": "agency:id:housing-preservation-and-development",
         "relation": "published_by_agency",
@@ -341354,6 +341457,13 @@
       }
     ],
     "contract:CTA185020278803535": [
+      {
+        "entity_ref": "agency:id:design-and-construction",
+        "relation": "published_by_agency",
+        "confidence": "strong"
+      }
+    ],
+    "contract:CTA185020278803731": [
       {
         "entity_ref": "agency:id:design-and-construction",
         "relation": "published_by_agency",
@@ -341864,7 +341974,14 @@
         "confidence": "strong"
       }
     ],
-    "contract:MA104020279776595": [
+    "contract:MA104020279776670": [
+      {
+        "entity_ref": "agency:id:education",
+        "relation": "published_by_agency",
+        "confidence": "strong"
+      }
+    ],
+    "contract:MA104020279776730": [
       {
         "entity_ref": "agency:id:education",
         "relation": "published_by_agency",
@@ -341872,20 +341989,6 @@
       }
     ],
     "contract:MA185720278802648": [
-      {
-        "entity_ref": "agency:id:dcasdivision-of-municipal-supply-service",
-        "relation": "published_by_agency",
-        "confidence": "strong"
-      }
-    ],
-    "contract:MA185720278803173": [
-      {
-        "entity_ref": "agency:id:dcasdivision-of-municipal-supply-service",
-        "relation": "published_by_agency",
-        "confidence": "strong"
-      }
-    ],
-    "contract:MA185720278803278": [
       {
         "entity_ref": "agency:id:dcasdivision-of-municipal-supply-service",
         "relation": "published_by_agency",
@@ -349011,13 +349114,6 @@
         "confidence": "strong"
       }
     ],
-    "notice:20260923002": [
-      {
-        "entity_ref": "agency:id:transportation",
-        "relation": "hosts_meeting",
-        "confidence": "strong"
-      }
-    ],
     "notice:20260923003": [
       {
         "entity_ref": "agency:id:health-and-mental-hygiene",
@@ -349097,6 +349193,13 @@
       {
         "entity_ref": "agency:id:housing-preservation-and-development",
         "relation": "issued_rule",
+        "confidence": "strong"
+      }
+    ],
+    "notice:20261001007": [
+      {
+        "entity_ref": "agency:id:transportation",
+        "relation": "hosts_meeting",
         "confidence": "strong"
       }
     ],
@@ -349873,13 +349976,6 @@
         "confidence": "tentative"
       }
     ],
-    "project:2020M0487": [
-      {
-        "entity_ref": "agency:id:edc-economic-development-corporation-for-nyc",
-        "relation": "applicant_agency",
-        "confidence": "tentative"
-      }
-    ],
     "project:2022M0258": [
       {
         "entity_ref": "agency:id:housing-preservation-and-development",
@@ -349915,13 +350011,6 @@
         "confidence": "tentative"
       }
     ],
-    "project:2024Q0135": [
-      {
-        "entity_ref": "agency:id:edc-economic-development-corporation-for-nyc",
-        "relation": "applicant_agency",
-        "confidence": "tentative"
-      }
-    ],
     "project:2024X0217": [
       {
         "entity_ref": "agency:id:housing-preservation-and-development",
@@ -349939,13 +350028,6 @@
     "project:2025Q0314": [
       {
         "entity_ref": "agency:id:parks-and-recreation",
-        "relation": "applicant_agency",
-        "confidence": "tentative"
-      }
-    ],
-    "project:2025Q0403": [
-      {
-        "entity_ref": "agency:id:edc-economic-development-corporation-for-nyc",
         "relation": "applicant_agency",
         "confidence": "tentative"
       }
@@ -350146,13 +350228,13 @@
       "not_scored"
     ],
     "summary": {
-      "known_awards": 54123,
-      "named_awards": 52690,
-      "linked_awards": 52690,
+      "known_awards": 54133,
+      "named_awards": 52700,
+      "linked_awards": 52700,
       "award_linkage_rate": 0.9735,
       "no_name_awards": 1429,
       "normalization_blocked_awards": 4,
-      "vendor_roots": 14577,
+      "vendor_roots": 14578,
       "multi_domain_vendor_roots": 2,
       "multi_domain_vendor_rate": 0.0001,
       "multi_kind_vendor_roots": 3683,
@@ -350160,7 +350242,7 @@
       "section_denominators": {
         "awards": {
           "status": "measured",
-          "rows": 54123,
+          "rows": 54133,
           "basis": "full OCP award census"
         },
         "contracts": {
@@ -350235,11 +350317,11 @@
     "census": {
       "strategy": "full_corpus_vendor_profile_aggregate",
       "survival": {
-        "observed": 54123,
-        "normalized": 52690,
+        "observed": 54133,
+        "normalized": 52700,
         "blocked": 1433,
-        "scored": 52690,
-        "published": 52690
+        "scored": 52700,
+        "published": 52700
       },
       "blockers": {
         "missing_vendor_name": 1429,
@@ -350255,17 +350337,17 @@
     "provenance": {
       "denominator": "site/data/ocp_awards_warehouse_lookup.json",
       "denominator_dataset_id": "qyyg-4tf5",
-      "denominator_materialized_at": "2026-11-30T19:18:04.878Z",
-      "denominator_row_count": 54123,
+      "denominator_materialized_at": "2026-12-02T12:35:11.350Z",
+      "denominator_row_count": 54133,
       "numerator": "full-corpus exact vendor profile aggregate (vendor_stem_v1)",
       "precision_receipt": "warehouse/receipts/proof/wh04_er_batch_latest.json",
       "procurement_spine": "site/data/procurement_spine_sources.json",
-      "procurement_spine_observed_on": "2026-12-01"
+      "procurement_spine_observed_on": "2026-12-02"
     }
   },
   "procurement_spine": {
     "schema_version": 1,
-    "observed_on": "2026-12-01",
+    "observed_on": "2026-12-02",
     "coverage": {
       "passport_contracts": {
         "source_system": "passport-public-contracts",
@@ -350311,53 +350393,53 @@
         "coverage_status": "measured",
         "population_backed": true,
         "source_url": "https://www.checkbooknyc.com/api",
-        "pulled_at": "2026-12-01T17:44:00.255Z",
+        "pulled_at": "2026-12-02T12:14:34.554Z",
         "population": {
-          "api_transaction_rows": 41213,
-          "normalized_unique_contracts": 30171,
+          "api_transaction_rows": 41282,
+          "normalized_unique_contracts": 30198,
           "fiscal_years": [
             2025,
             2026,
             2027
           ],
-          "sha256": "843fcb5ce6fc26ee3d370fc827c655a791d5793c7cd65ac802ca1bcb1c8615b3"
+          "sha256": "41f2fb5b286a8bcb8a011379d120874a1b619fcf3e0d46ecb6d78a2d93fa56e5"
         },
         "overlap": {
-          "checkbook_contracts": 30171,
+          "checkbook_contracts": 30198,
           "exact_overlap_buckets": {
-            "passport_and_city_record": 3829,
-            "passport_only": 1864,
+            "passport_and_city_record": 3828,
+            "passport_only": 1865,
             "city_record_only": 1473,
-            "new_unique": 23005
+            "new_unique": 23032
           },
           "passport": {
             "matched_contracts": 5693,
             "by_contract_id": 5562,
-            "by_pin_epin": 4952,
-            "rate": 0.18869112724139073,
+            "by_pin_epin": 4951,
+            "rate": 0.1885224187032254,
             "denominator": "normalized Checkbook contracts in the collected fiscal-year window"
           },
           "city_record": {
-            "matched_checkbook_contracts": 5302,
-            "checkbook_rate": 0.1757316628550595,
-            "matched_modern_awards": 5251,
+            "matched_checkbook_contracts": 5301,
+            "checkbook_rate": 0.17554142658454203,
+            "matched_modern_awards": 5250,
             "modern_awards_with_pin": 6097,
-            "modern_award_rate": 0.8612432343775628,
+            "modern_award_rate": 0.8610792192881745,
             "denominator": "City Record Recent Contract Awards since 2025-01-01 with an exact PIN"
           },
-          "new_unique_contract_ids": 23005,
+          "new_unique_contract_ids": 23032,
           "acceptance_rule": "normalized exact contract_id or exact PIN/EPIN only; names are not join keys"
         },
         "section_denominator": {
           "status": "measured",
           "denominator": "normalized unique Checkbook contracts in the collected fiscal-year population",
-          "rows": 30171,
-          "source_population": 41213
+          "rows": 30198,
+          "source_population": 41282
         },
         "modern_awards": {
-          "joined": 5251,
+          "joined": 5250,
           "total": 6097,
-          "rate": 0.8612432343775628,
+          "rate": 0.8610792192881745,
           "basis": "City Record Recent Contract Awards since 2025-01-01 with an exact PIN"
         },
         "failure_state": null
@@ -350408,7 +350490,7 @@
     },
     "row_counts": {
       "passport_contracts": 12795,
-      "checkbook_contracts": 10756,
+      "checkbook_contracts": 10608,
       "checkbook_spending": 31,
       "passport_contracts_materialization": 2,
       "checkbook_nycha_contracts": 1
@@ -350470,8 +350552,8 @@
         "strategy": "population-backed census (rows.passport_contracts) capped for entity-intelligence; compatibility examples included first, then agency-stratified round-robin within the remaining cap"
       },
       "checkbook_contracts": {
-        "population_rows": 30171,
-        "committed_slice_rows": 10756,
+        "population_rows": 30198,
+        "committed_slice_rows": 10608,
         "selected_rows": 500,
         "cap": 500,
         "strategy": "population-measured Checkbook slice capped for entity intelligence; one row per exact prime_contract_id; Contracts_NYCHA rows reserve slots in the shared Checkbook budget"
@@ -350588,7 +350670,7 @@
       "kind": "agency",
       "display_name": "Comptroller",
       "domains_matched": 3,
-      "total_linked_objects": 6,
+      "total_linked_objects": 5,
       "coverage_rate": 0.42857142857142855
     },
     {
@@ -351992,6 +352074,14 @@
       "coverage_rate": 0.14285714285714285
     },
     {
+      "ref": "vendor:stem:SUCCESS%20IN%20MOTION%204U",
+      "kind": "vendor",
+      "display_name": "SUCCESS IN MOTION 4U LLC",
+      "domains_matched": 1,
+      "total_linked_objects": 4,
+      "coverage_rate": 0.14285714285714285
+    },
+    {
       "ref": "vendor:stem:SYSTEMS%20ENGINEERING%20TECHNOLOGIES",
       "kind": "vendor",
       "display_name": "SYSTEMS ENGINEERING TECHNOLOGIES CORPORATION",
@@ -352051,14 +352141,6 @@
       "ref": "agency:id:city-university",
       "kind": "agency",
       "display_name": "City University",
-      "domains_matched": 1,
-      "total_linked_objects": 3,
-      "coverage_rate": 0.14285714285714285
-    },
-    {
-      "ref": "agency:id:edc-economic-development-corporation-for-nyc",
-      "kind": "agency",
-      "display_name": "EDC - Economic Development Corporation for NYC",
       "domains_matched": 1,
       "total_linked_objects": 3,
       "coverage_rate": 0.14285714285714285

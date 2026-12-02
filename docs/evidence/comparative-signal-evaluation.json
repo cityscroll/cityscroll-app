@@ -15,19 +15,19 @@
         "metric_family": "within_contract_registered_amount_change",
         "basis": "frozen_inspection_receipt",
         "rule": "a detected change is shown only where the frozen receipt carries an inspection verdict for it",
-        "detected": 110,
+        "detected": 106,
         "shown": 2,
-        "admitted_unshown": 108,
+        "admitted_unshown": 104,
         "unshown_reason": "awaiting_extended_inspection_sample"
       }
     ]
   },
   "input_fingerprints": {
-    "awards": "810c6ef70f91960449f12c4b83121d37276ec396d185bd9c86b78bcd116dcb5f",
+    "awards": "d1d3bdd4fedb46f700e17c0a8d40f5c8304f1a33659e8a1a6c7b1d4342e9afac",
     "source_contracts": "4ac26d0345ac63c14f90311912c2a1d0b31e2064d904f2003404a244213bd89b",
-    "award_receipts": "394e32cfc719c8a6ebb373cff59585824fb64064479c0fd09577404281152a1b",
-    "story_signals": "7f73a66b17f4e48365a849f3bae4fd671d8985ea827bd3cfacd372b902b4e689",
-    "procurement": "a2cd3022d17cb02cfd3731c05f03ca46d1aa258f842b23977d5a94d14a8b336b",
+    "award_receipts": "5dab5a2bad227120fa41e361a2a2db361d025f55c270eab25de08c0983d26f01",
+    "story_signals": "022be1e1e880157192f58218d02f5b60f4b871630a41516a5d29c6bdfae01826",
+    "procurement": "2958b70004544d6c627956a3dd69d781c7990e6862a5b498be5b8296f948265d",
     "negative_control": "977d6ba5b8c45ea784a965b21b8fa7a9b142de401e14451d88873cbc6da5b8de",
     "frozen_cases": "50ed469b54a553d060529a48a21345b20ef051aa0aaf9e3dcd26ccbcad4e7844"
   },
@@ -70,8 +70,8 @@
       "definition": "Outputs supported for inspection / eligible inputs actually evaluated by each shipped pilot",
       "aggregate": {
         "numerator": 3,
-        "denominator": 9617,
-        "rate": 0.000312
+        "denominator": 9469,
+        "rate": 0.000317
       },
       "families": {
         "source_bounded_award_rank": {
@@ -79,16 +79,16 @@
           "numerator": 1,
           "denominator": 1,
           "rate": 1,
-          "peer_population_context": 9271
+          "peer_population_context": 9281
         },
         "within_contract_registered_amount_change": {
           "denominator_basis": "unique committed Checkbook observations with two positive registered amounts",
           "numerator": 2,
-          "denominator": 9616,
-          "rate": 0.000208,
-          "source_observation_context": 9617,
-          "detected_changes": 110,
-          "admitted_unshown": 108
+          "denominator": 9468,
+          "rate": 0.000211,
+          "source_observation_context": 9469,
+          "detected_changes": 106,
+          "admitted_unshown": 104
         }
       }
     },

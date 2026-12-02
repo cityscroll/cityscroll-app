@@ -1,10 +1,10 @@
 {
   "schema_version": 6,
-  "generated_at": "2026-12-01",
-  "sources_retrieved_as_of": "2026-12-01",
+  "generated_at": "2026-12-02",
+  "sources_retrieved_as_of": "2026-12-02",
   "data_current_as_of": "2026-11-25",
   "list_current_as_of": "2026-11-25",
-  "open_window_as_of": "2026-12-01",
+  "open_window_as_of": "2026-12-02",
   "annual_schedule_current_as_of": "2026-07-22",
   "interest_areas": [
     "public-safety",
@@ -93,8 +93,8 @@
       "public-safety": {
         "id": "public-safety",
         "exam_count": 60,
-        "open_count": 2,
-        "upcoming_count": 27,
+        "open_count": 5,
+        "upcoming_count": 24,
         "closed_count": 31,
         "canceled_count": 0,
         "postponed_count": 0,
@@ -102,15 +102,16 @@
         "continuous_count": 0,
         "actionable_count": 29,
         "open_exam_numbers": [
+          "7305",
+          "7308",
           "7316",
-          "7332"
+          "7332",
+          "7528"
         ],
         "upcoming_exam_numbers": [
           "7303",
           "7304",
-          "7305",
           "7306",
-          "7308",
           "7309",
           "7310",
           "7317",
@@ -129,7 +130,6 @@
           "7510",
           "7517",
           "7520",
-          "7528",
           "7529",
           "7534",
           "7535"
@@ -244,25 +244,26 @@
       "engineering-construction": {
         "id": "engineering-construction",
         "exam_count": 42,
-        "open_count": 0,
-        "upcoming_count": 12,
+        "open_count": 5,
+        "upcoming_count": 7,
         "closed_count": 30,
         "canceled_count": 0,
         "postponed_count": 0,
         "unscheduled_count": 0,
         "continuous_count": 0,
         "actionable_count": 12,
-        "open_exam_numbers": [],
-        "upcoming_exam_numbers": [
+        "open_exam_numbers": [
           "7020",
-          "7022",
           "7039",
+          "7061",
+          "7069",
+          "7515"
+        ],
+        "upcoming_exam_numbers": [
+          "7022",
           "7042",
           "7043",
-          "7061",
           "7063",
-          "7069",
-          "7515",
           "7516",
           "7523",
           "7532"
@@ -316,19 +317,20 @@
       "technology-science": {
         "id": "technology-science",
         "exam_count": 7,
-        "open_count": 0,
-        "upcoming_count": 3,
+        "open_count": 2,
+        "upcoming_count": 1,
         "closed_count": 4,
         "canceled_count": 0,
         "postponed_count": 0,
         "unscheduled_count": 0,
         "continuous_count": 0,
         "actionable_count": 3,
-        "open_exam_numbers": [],
-        "upcoming_exam_numbers": [
-          "7062",
+        "open_exam_numbers": [
           "7068",
           "7538"
+        ],
+        "upcoming_exam_numbers": [
+          "7062"
         ],
         "continuous_exam_numbers": [],
         "exam_numbers": [
@@ -344,18 +346,19 @@
       "community-social-services": {
         "id": "community-social-services",
         "exam_count": 24,
-        "open_count": 0,
-        "upcoming_count": 9,
+        "open_count": 1,
+        "upcoming_count": 8,
         "closed_count": 15,
         "canceled_count": 0,
         "postponed_count": 0,
         "unscheduled_count": 0,
         "continuous_count": 0,
         "actionable_count": 9,
-        "open_exam_numbers": [],
+        "open_exam_numbers": [
+          "7038"
+        ],
         "upcoming_exam_numbers": [
           "7037",
-          "7038",
           "7071",
           "7072",
           "7073",
@@ -395,19 +398,20 @@
       "administration-finance": {
         "id": "administration-finance",
         "exam_count": 29,
-        "open_count": 0,
-        "upcoming_count": 12,
+        "open_count": 1,
+        "upcoming_count": 11,
         "closed_count": 17,
         "canceled_count": 0,
         "postponed_count": 0,
         "unscheduled_count": 0,
         "continuous_count": 0,
         "actionable_count": 12,
-        "open_exam_numbers": [],
+        "open_exam_numbers": [
+          "7019"
+        ],
         "upcoming_exam_numbers": [
           "7004",
           "7005",
-          "7019",
           "7057",
           "7060",
           "7067",
@@ -550,8 +554,8 @@
       "exam_count": 226,
       "area_count": 8,
       "tagged_non_other": 226,
-      "open_count": 3,
-      "upcoming_count": 82
+      "open_count": 15,
+      "upcoming_count": 70
     }
   },
   "sources": [
@@ -559,11 +563,11 @@
       "id": "dcas-open-competitive",
       "name": "DCAS Open Competitive Exams for Anyone",
       "url": "https://www.nyc.gov/site/dcas/employment/exam-schedules-open-competitive-exams.page",
-      "verified_at": "2026-12-01",
+      "verified_at": "2026-12-02",
       "refresh_cadence": "Check daily while an application window is open; DCAS publishes a monthly schedule and may amend individual NOEs between releases.",
       "stale_after_days": 35,
       "method": "The published schedule table is read directly and cross-checked against the OASys active-exam listing. Reviewed Notice of Examination prose from the previous snapshot is carried forward only while the exam and its filing window are unchanged.",
-      "fetched_at": "2026-12-01"
+      "fetched_at": "2026-12-02"
     },
     {
       "id": "dcas-annual-schedule",
@@ -571,7 +575,7 @@
       "dataset_id": "4ptz-hmtc",
       "url": "https://data.cityofnewyork.us/resource/4ptz-hmtc.json",
       "landing_page": "https://data.cityofnewyork.us/d/4ptz-hmtc",
-      "fetched_at": "2026-12-01",
+      "fetched_at": "2026-12-02",
       "data_current_as_of": "2026-07-22",
       "refresh_cadence": "DCAS says the public schedule is updated monthly; Open Data metadata says annual updates and quarterly data changes.",
       "stale_after_days": 500
@@ -581,7 +585,7 @@
       "name": "Civil Service List (Active)",
       "dataset_id": "vx8i-nprf",
       "url": "https://data.cityofnewyork.us/resource/vx8i-nprf.json",
-      "fetched_at": "2026-12-01",
+      "fetched_at": "2026-12-02",
       "refresh_cadence": "Daily",
       "stale_after_days": 3,
       "privacy": "Only aggregate counts are retained; candidate records and names are not copied."
@@ -592,7 +596,7 @@
       "dataset_id": "dg92-zbpx",
       "url": "https://data.cityofnewyork.us/resource/dg92-zbpx.json",
       "landing_page": "https://data.cityofnewyork.us/d/dg92-zbpx",
-      "fetched_at": "2026-12-01",
+      "fetched_at": "2026-12-02",
       "refresh_cadence": "Daily",
       "stale_after_days": 3,
       "role": "Negative control: keyword candidates are reviewed so unrelated contracts and uses of “examination” are not presented as civil-service exam announcements."
@@ -657,7 +661,7 @@
       "url": "https://a856-exams.nyc.gov/OASysWeb/api/Exam/GetActiveExams",
       "listing_page": "https://a856-exams.nyc.gov/OASysWeb/exams",
       "noe_url_pattern": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=:examId",
-      "fetched_at": "2026-12-01",
+      "fetched_at": "2026-12-02",
       "refresh_cadence": "Rebuild with staffing exams while application windows are open.",
       "stale_after_days": 3,
       "note": "OASys examId is not the DCAS exam number; join on examNumber from this listing."
@@ -701,25 +705,25 @@
       "densify_applied": 9,
       "fee_salary_non_null_before": {
         "total": 226,
-        "both": 34,
-        "rate": 0.1504424778761062
+        "both": 39,
+        "rate": 0.17256637168141592
       },
       "fee_salary_non_null_after": {
         "total": 226,
-        "both": 43,
-        "rate": 0.1902654867256637
+        "both": 48,
+        "rate": 0.21238938053097345
       }
     },
     "oasys_exam_map": {
       "source_id": "oasys-active-exams",
-      "map_records": 61,
-      "exams_deep_linked": 58,
-      "exams_landing": 168
+      "map_records": 68,
+      "exams_deep_linked": 65,
+      "exams_landing": 161
     },
     "noe_differentiators": {
       "densify_records": 9,
       "densify_applied": 7,
-      "exams_with_format": 39,
+      "exams_with_format": 44,
       "corpus": {
         "field_stats": {
           "exam_format": {
@@ -858,7 +862,7 @@
       "name": "Civil Service List (Active) — exam-level aggregates only",
       "dataset_id": "vx8i-nprf",
       "landing_page": "https://data.cityofnewyork.us/d/vx8i-nprf",
-      "fetched_at": "2026-12-01",
+      "fetched_at": "2026-12-02",
       "privacy": "Only exam-level counts and list dates are retained; candidate records and names are not copied."
     },
     "summary": {
@@ -36757,9 +36761,13 @@
       "eligibility": "open_competitive",
       "schedule_status": "scheduled",
       "sources": [
-        "dcas-annual-schedule"
+        "dcas-annual-schedule",
+        "dcas-open-competitive",
+        "dcas-noe"
       ],
       "interest_area": "administration-finance",
+      "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277019000.pdf",
+      "salary_publication": "The notice does not state a minimum annual salary for this title.",
       "card_leads": [],
       "salary_band": "unknown",
       "fee_level": "unknown",
@@ -36774,16 +36782,12 @@
       },
       "list_aggregate": null,
       "fee_salary_gap": {
-        "class": "not_yet_ingested",
+        "class": "not_published",
         "missing": [
           "fee",
           "salary_min"
         ],
-        "public_source": {
-          "name": "DCAS open-competitive exam schedule and Notices of Examination",
-          "access": "Open-competitive schedule page + linked Notice of Examination PDFs",
-          "landing_page": "https://www.nyc.gov/site/dcas/employment/exam-schedules-open-competitive-exams.page"
-        }
+        "would_appear_in": "the Notice of Examination if DCAS stated the amount"
       },
       "official_application_url": "https://www.nyc.gov/examsforjobs",
       "application_handoff_mode": "landing",
@@ -36817,12 +36821,34 @@
       "eligibility": "open_competitive",
       "schedule_status": "scheduled",
       "sources": [
-        "dcas-annual-schedule"
+        "dcas-annual-schedule",
+        "dcas-open-competitive",
+        "dcas-noe",
+        "oasys-active-exams"
       ],
       "interest_area": "engineering-construction",
-      "card_leads": [],
-      "salary_band": "unknown",
-      "fee_level": "unknown",
+      "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277020000.pdf",
+      "fee": 91,
+      "salary_min": 83610,
+      "salary_note": "Current minimum annual salary",
+      "test_method": "Education and experience exam",
+      "exam_format": "education_experience",
+      "card_leads": [
+        {
+          "key": "exam_format",
+          "value": "education_experience"
+        },
+        {
+          "key": "fee",
+          "value": 91
+        },
+        {
+          "key": "salary_min",
+          "value": 83610
+        }
+      ],
+      "salary_band": "80k_plus",
+      "fee_level": "high",
       "outcome": null,
       "outcome_gap": {
         "class": "not_yet_ingested",
@@ -36833,20 +36859,11 @@
         ]
       },
       "list_aggregate": null,
-      "fee_salary_gap": {
-        "class": "not_yet_ingested",
-        "missing": [
-          "fee",
-          "salary_min"
-        ],
-        "public_source": {
-          "name": "DCAS open-competitive exam schedule and Notices of Examination",
-          "access": "Open-competitive schedule page + linked Notice of Examination PDFs",
-          "landing_page": "https://www.nyc.gov/site/dcas/employment/exam-schedules-open-competitive-exams.page"
-        }
-      },
-      "official_application_url": "https://www.nyc.gov/examsforjobs",
-      "application_handoff_mode": "landing",
+      "fee_salary_gap": null,
+      "oasys_exam_id": "9695",
+      "oasys_noe_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9695",
+      "application_handoff_mode": "deep",
+      "official_application_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9695",
       "list_establishment_forecast": {
         "method": "phase_duration_ecdf",
         "target_event_kind": "staffing.list_established",
@@ -36870,7 +36887,8 @@
       "eligibility": "promotion",
       "schedule_status": "scheduled",
       "sources": [
-        "dcas-annual-schedule"
+        "dcas-annual-schedule",
+        "oasys-active-exams"
       ],
       "interest_area": "engineering-construction",
       "card_leads": [],
@@ -36898,8 +36916,10 @@
           "landing_page": "https://www.nyc.gov/site/dcas/employment/exam-schedules-open-competitive-exams.page"
         }
       },
-      "official_application_url": "https://www.nyc.gov/examsforjobs",
-      "application_handoff_mode": "landing",
+      "oasys_exam_id": "9696",
+      "oasys_noe_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9696",
+      "application_handoff_mode": "deep",
+      "official_application_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9696",
       "list_establishment_forecast": {
         "method": "phase_duration_ecdf",
         "target_event_kind": "staffing.list_established",
@@ -36930,12 +36950,35 @@
       "eligibility": "open_competitive",
       "schedule_status": "scheduled",
       "sources": [
-        "dcas-annual-schedule"
+        "dcas-annual-schedule",
+        "dcas-open-competitive",
+        "dcas-noe",
+        "oasys-active-exams"
       ],
       "interest_area": "public-safety",
-      "card_leads": [],
-      "salary_band": "unknown",
-      "fee_level": "unknown",
+      "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277305000.pdf",
+      "fee": 68,
+      "salary_min": 52333,
+      "salary_max": 80391,
+      "salary_note": "Current minimum annual salary",
+      "test_method": "Multiple-choice test",
+      "exam_format": "multiple_choice",
+      "card_leads": [
+        {
+          "key": "exam_format",
+          "value": "multiple_choice"
+        },
+        {
+          "key": "fee",
+          "value": 68
+        },
+        {
+          "key": "salary_min",
+          "value": 52333
+        }
+      ],
+      "salary_band": "45k_60k",
+      "fee_level": "mid",
       "outcome": null,
       "outcome_gap": {
         "class": "not_yet_ingested",
@@ -36946,20 +36989,11 @@
         ]
       },
       "list_aggregate": null,
-      "fee_salary_gap": {
-        "class": "not_yet_ingested",
-        "missing": [
-          "fee",
-          "salary_min"
-        ],
-        "public_source": {
-          "name": "DCAS open-competitive exam schedule and Notices of Examination",
-          "access": "Open-competitive schedule page + linked Notice of Examination PDFs",
-          "landing_page": "https://www.nyc.gov/site/dcas/employment/exam-schedules-open-competitive-exams.page"
-        }
-      },
-      "official_application_url": "https://www.nyc.gov/examsforjobs",
-      "application_handoff_mode": "landing",
+      "fee_salary_gap": null,
+      "oasys_exam_id": "9697",
+      "oasys_noe_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9697",
+      "application_handoff_mode": "deep",
+      "official_application_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9697",
       "list_establishment_forecast": {
         "method": "phase_duration_ecdf",
         "target_event_kind": "staffing.list_established",
@@ -36990,12 +37024,34 @@
       "eligibility": "open_competitive",
       "schedule_status": "scheduled",
       "sources": [
-        "dcas-annual-schedule"
+        "dcas-annual-schedule",
+        "dcas-open-competitive",
+        "dcas-noe",
+        "oasys-active-exams"
       ],
       "interest_area": "community-social-services",
-      "card_leads": [],
-      "salary_band": "unknown",
-      "fee_level": "unknown",
+      "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277038000.pdf",
+      "fee": 82,
+      "salary_min": 66330,
+      "salary_note": "Current minimum annual salary",
+      "test_method": "Education and experience exam",
+      "exam_format": "education_experience",
+      "card_leads": [
+        {
+          "key": "exam_format",
+          "value": "education_experience"
+        },
+        {
+          "key": "fee",
+          "value": 82
+        },
+        {
+          "key": "salary_min",
+          "value": 66330
+        }
+      ],
+      "salary_band": "60k_80k",
+      "fee_level": "high",
       "outcome": null,
       "outcome_gap": {
         "class": "not_yet_ingested",
@@ -37006,20 +37062,11 @@
         ]
       },
       "list_aggregate": null,
-      "fee_salary_gap": {
-        "class": "not_yet_ingested",
-        "missing": [
-          "fee",
-          "salary_min"
-        ],
-        "public_source": {
-          "name": "DCAS open-competitive exam schedule and Notices of Examination",
-          "access": "Open-competitive schedule page + linked Notice of Examination PDFs",
-          "landing_page": "https://www.nyc.gov/site/dcas/employment/exam-schedules-open-competitive-exams.page"
-        }
-      },
-      "official_application_url": "https://www.nyc.gov/examsforjobs",
-      "application_handoff_mode": "landing",
+      "fee_salary_gap": null,
+      "oasys_exam_id": "9698",
+      "oasys_noe_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9698",
+      "application_handoff_mode": "deep",
+      "official_application_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9698",
       "list_establishment_forecast": {
         "method": "phase_duration_ecdf",
         "target_event_kind": "staffing.list_established",
@@ -37050,9 +37097,13 @@
       "eligibility": "open_competitive",
       "schedule_status": "scheduled",
       "sources": [
-        "dcas-annual-schedule"
+        "dcas-annual-schedule",
+        "dcas-open-competitive",
+        "dcas-noe"
       ],
       "interest_area": "engineering-construction",
+      "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277039000.pdf",
+      "salary_publication": "The notice does not state a minimum annual salary for this title.",
       "card_leads": [],
       "salary_band": "unknown",
       "fee_level": "unknown",
@@ -37067,16 +37118,12 @@
       },
       "list_aggregate": null,
       "fee_salary_gap": {
-        "class": "not_yet_ingested",
+        "class": "not_published",
         "missing": [
           "fee",
           "salary_min"
         ],
-        "public_source": {
-          "name": "DCAS open-competitive exam schedule and Notices of Examination",
-          "access": "Open-competitive schedule page + linked Notice of Examination PDFs",
-          "landing_page": "https://www.nyc.gov/site/dcas/employment/exam-schedules-open-competitive-exams.page"
-        }
+        "would_appear_in": "the Notice of Examination if DCAS stated the amount"
       },
       "official_application_url": "https://www.nyc.gov/examsforjobs",
       "application_handoff_mode": "landing",
@@ -37099,16 +37146,38 @@
       "title_code": "71012",
       "title": "Police Communications Technician",
       "application_start": "2026-12-02",
-      "application_end": "2026-12-22",
+      "application_end": "2027-01-12",
       "eligibility": "open_competitive",
       "schedule_status": "scheduled",
       "sources": [
-        "dcas-annual-schedule"
+        "dcas-annual-schedule",
+        "dcas-open-competitive",
+        "dcas-noe",
+        "oasys-active-exams"
       ],
       "interest_area": "public-safety",
-      "card_leads": [],
-      "salary_band": "unknown",
-      "fee_level": "unknown",
+      "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277308000.pdf",
+      "fee": 68,
+      "salary_min": 51790,
+      "salary_note": "Current minimum annual salary",
+      "test_method": "Multiple-choice test",
+      "exam_format": "multiple_choice",
+      "card_leads": [
+        {
+          "key": "exam_format",
+          "value": "multiple_choice"
+        },
+        {
+          "key": "fee",
+          "value": 68
+        },
+        {
+          "key": "salary_min",
+          "value": 51790
+        }
+      ],
+      "salary_band": "45k_60k",
+      "fee_level": "mid",
       "outcome": null,
       "outcome_gap": {
         "class": "not_yet_ingested",
@@ -37119,20 +37188,11 @@
         ]
       },
       "list_aggregate": null,
-      "fee_salary_gap": {
-        "class": "not_yet_ingested",
-        "missing": [
-          "fee",
-          "salary_min"
-        ],
-        "public_source": {
-          "name": "DCAS open-competitive exam schedule and Notices of Examination",
-          "access": "Open-competitive schedule page + linked Notice of Examination PDFs",
-          "landing_page": "https://www.nyc.gov/site/dcas/employment/exam-schedules-open-competitive-exams.page"
-        }
-      },
-      "official_application_url": "https://www.nyc.gov/examsforjobs",
-      "application_handoff_mode": "landing",
+      "fee_salary_gap": null,
+      "oasys_exam_id": "9700",
+      "oasys_noe_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9700",
+      "application_handoff_mode": "deep",
+      "official_application_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9700",
       "list_establishment_forecast": {
         "method": "phase_duration_ecdf",
         "target_event_kind": "staffing.list_established",
@@ -37216,9 +37276,13 @@
       "eligibility": "open_competitive",
       "schedule_status": "scheduled",
       "sources": [
-        "dcas-annual-schedule"
+        "dcas-annual-schedule",
+        "dcas-open-competitive",
+        "dcas-noe"
       ],
       "interest_area": "engineering-construction",
+      "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277061000.pdf",
+      "salary_publication": "The notice does not state a minimum annual salary for this title.",
       "card_leads": [],
       "salary_band": "unknown",
       "fee_level": "unknown",
@@ -37233,16 +37297,12 @@
       },
       "list_aggregate": null,
       "fee_salary_gap": {
-        "class": "not_yet_ingested",
+        "class": "not_published",
         "missing": [
           "fee",
           "salary_min"
         ],
-        "public_source": {
-          "name": "DCAS open-competitive exam schedule and Notices of Examination",
-          "access": "Open-competitive schedule page + linked Notice of Examination PDFs",
-          "landing_page": "https://www.nyc.gov/site/dcas/employment/exam-schedules-open-competitive-exams.page"
-        }
+        "would_appear_in": "the Notice of Examination if DCAS stated the amount"
       },
       "official_application_url": "https://www.nyc.gov/examsforjobs",
       "application_handoff_mode": "landing",
@@ -37269,12 +37329,34 @@
       "eligibility": "open_competitive",
       "schedule_status": "scheduled",
       "sources": [
-        "dcas-annual-schedule"
+        "dcas-annual-schedule",
+        "dcas-open-competitive",
+        "dcas-noe",
+        "oasys-active-exams"
       ],
       "interest_area": "technology-science",
-      "card_leads": [],
-      "salary_band": "unknown",
-      "fee_level": "unknown",
+      "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277068000.pdf",
+      "fee": 101,
+      "salary_min": 142273,
+      "salary_note": "Current minimum annual salary",
+      "test_method": "Education and experience exam",
+      "exam_format": "education_experience",
+      "card_leads": [
+        {
+          "key": "exam_format",
+          "value": "education_experience"
+        },
+        {
+          "key": "fee",
+          "value": 101
+        },
+        {
+          "key": "salary_min",
+          "value": 142273
+        }
+      ],
+      "salary_band": "80k_plus",
+      "fee_level": "high",
       "outcome": null,
       "outcome_gap": {
         "class": "not_yet_ingested",
@@ -37285,20 +37367,11 @@
         ]
       },
       "list_aggregate": null,
-      "fee_salary_gap": {
-        "class": "not_yet_ingested",
-        "missing": [
-          "fee",
-          "salary_min"
-        ],
-        "public_source": {
-          "name": "DCAS open-competitive exam schedule and Notices of Examination",
-          "access": "Open-competitive schedule page + linked Notice of Examination PDFs",
-          "landing_page": "https://www.nyc.gov/site/dcas/employment/exam-schedules-open-competitive-exams.page"
-        }
-      },
-      "official_application_url": "https://www.nyc.gov/examsforjobs",
-      "application_handoff_mode": "landing",
+      "fee_salary_gap": null,
+      "oasys_exam_id": "9704",
+      "oasys_noe_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9704",
+      "application_handoff_mode": "deep",
+      "official_application_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9704",
       "list_establishment_forecast": {
         "method": "phase_duration_ecdf",
         "target_event_kind": "staffing.list_established",
@@ -37322,7 +37395,8 @@
       "eligibility": "promotion",
       "schedule_status": "scheduled",
       "sources": [
-        "dcas-annual-schedule"
+        "dcas-annual-schedule",
+        "oasys-active-exams"
       ],
       "interest_area": "technology-science",
       "card_leads": [],
@@ -37350,8 +37424,10 @@
           "landing_page": "https://www.nyc.gov/site/dcas/employment/exam-schedules-open-competitive-exams.page"
         }
       },
-      "official_application_url": "https://www.nyc.gov/examsforjobs",
-      "application_handoff_mode": "landing",
+      "oasys_exam_id": "9705",
+      "oasys_noe_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9705",
+      "application_handoff_mode": "deep",
+      "official_application_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9705",
       "list_establishment_forecast": {
         "method": "phase_duration_ecdf",
         "target_event_kind": "staffing.list_established",
@@ -37375,9 +37451,13 @@
       "eligibility": "open_competitive",
       "schedule_status": "scheduled",
       "sources": [
-        "dcas-annual-schedule"
+        "dcas-annual-schedule",
+        "dcas-open-competitive",
+        "dcas-noe"
       ],
       "interest_area": "engineering-construction",
+      "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277069000.pdf",
+      "salary_publication": "The notice does not state a minimum annual salary for this title.",
       "card_leads": [],
       "salary_band": "unknown",
       "fee_level": "unknown",
@@ -37392,16 +37472,12 @@
       },
       "list_aggregate": null,
       "fee_salary_gap": {
-        "class": "not_yet_ingested",
+        "class": "not_published",
         "missing": [
           "fee",
           "salary_min"
         ],
-        "public_source": {
-          "name": "DCAS open-competitive exam schedule and Notices of Examination",
-          "access": "Open-competitive schedule page + linked Notice of Examination PDFs",
-          "landing_page": "https://www.nyc.gov/site/dcas/employment/exam-schedules-open-competitive-exams.page"
-        }
+        "would_appear_in": "the Notice of Examination if DCAS stated the amount"
       },
       "official_application_url": "https://www.nyc.gov/examsforjobs",
       "application_handoff_mode": "landing",

@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"bbf31278a8fd6069","shard":2,"first_ordinal":3431,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"a8794d9cf51bc536","shard":2,"first_ordinal":3432,"entries":[
 {"s":"ACTION CARTING ENVIRONMENTAL SERVICES","n":[["ACTION CARTING ENVIRONMENTAL SERVICES INC",5],["Action Carting Environmental Services, Inc.",3],["ACTION CARTING ENVIRONMENTAL SERVICES, INC",2],["ACTION CARTING ENVIRONMENTAL SERVICES  INC.",1],["Action Carting Environmental Services Inc.",1]],"x":{"ocp":{"r":5,"a":74608901,"l":"2024-01-30","i":["20240126114","20160718003","20150806023","20141125011","20120817013"]},"cbr":{"r":3,"a":26276.04,"l":"2026-06-12","i":["CT107120270000783","CT184620268801115","CT184620258803328"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":1,"i":["82724P0001007"]},"cbv":{"r":1,"l":"2026-06-12","i":["CT107120270000783"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["ACTION CARTING ENVIRONMENTAL SERVICES  INC."]},"dol":{"r":1,"i":["25-64KB8-CR"],"z":["07666"]}}},
 {"s":"ACTION CENTER FOR EDUCATION COMMUNITY DEVELOPMENT","n":[["ACTION CENTER FOR EDUCATION & COMMUNITY DEVELOPMENT INC",1]],"x":{"irs":{"r":1,"i":["753014243"],"z":["11693"]}}},
 {"s":"ACTION CHUTES","n":[["Action Chutes, Inc.",1]],"x":{"dol":{"r":1,"i":["25-65BFP-CR"],"z":["12563"]}}},
@@ -64,6 +64,7 @@
 {"s":"ACTIVE PLUS","n":[["ACTIVE PLUS",1]],"x":{"irs":{"r":1,"i":["474146731"],"z":["10031"]}}},
 {"s":"ACTIVE RETIREMENT COMMUNITY","n":[["ACTIVE RETIREMENT COMMUNITY INC",1]],"x":{"irs":{"r":1,"i":["311631439"],"z":["11720"]}}},
 {"s":"ACTIVE SOLAR DEVELOPMENT","n":[["Active Solar Development LLC",1]],"x":{"dol":{"r":1,"i":["26-64DKU-CR"],"z":["12020"]}}},
+{"s":"ACTIVE WORKFORCE","n":[["Active Workforce, Inc.",1]],"x":{"dol":{"r":1,"i":["26-9Y379-CR"],"z":["14150"]}}},
 {"s":"ACTIVE WORLD SCHOLASTIC","n":[["ACTIVE WORLD SCHOLASTIC",1]],"x":{"dbe":{"r":1,"i":["ACTIVE WORLD SCHOLASTIC"]}}},
 {"s":"ACTIVE WORLD SOLUTIONS","n":[["ACTIVE WORLD SOLUTIONS INC",73],["Active World Solutions Inc",7],["Active World Solutions, Inc.",1]],"x":{"ocp":{"r":7,"a":702358.65,"l":"2026-09-18","c":7,"i":["20260911030","20260511013","20260211032","20250513011","20240520116"]},"cbr":{"r":49,"a":1099892.84,"l":"2026-10-13","c":49,"i":["CT184620278803362","CT184120278802807","CT184620278802416","CT184620278802424","CT184620278802164"],"m":["Hispanic American"]},"ppt":{"r":5,"a":352567.95,"l":"2026-04-10","i":["CT1-260-20268806863","CT1-068-20268805034","CT1-260-20258807751","CT1-260-20248808164","CT1-260-20248808165"]},"cbv":{"r":18,"l":"2026-10-13","c":18,"i":["CT184620278803362","CT184120278802807","CT184620278802416","CT184620278802424","CT184620278802164"],"m":["Hispanic American"]},"dbe":{"r":1,"i":["ACTIVE WORLD SOLUTIONS INC"]},"sbs":{"r":1,"i":["5475"],"z":["11558"],"p":["MBE"]}}},
 {"s":"ACTIVECARE PHYSICAL THERAPY","n":[["ActiveCare Physical Therapy, PC",1]],"x":{"sbs":{"r":1,"i":["317289"],"z":["10018"],"p":["MBE","WBE"]}}},
@@ -718,7 +719,7 @@
 {"s":"ADVANCED GARAGE DOOR","n":[["Advanced Garage Door Inc",1]],"x":{"dol":{"r":1,"i":["26-664VF-CR"],"z":["11940"]}}},
 {"s":"ADVANCED HEALTH NETWORK","n":[["ADVANCED HEALTH NETWORK INC",1]],"x":{"irs":{"r":1,"i":["461083277"],"z":["11704"]}}},
 {"s":"ADVANCED HEATING AIR CONDITIONING SERVICES","n":[["Advanced Heating & Air Conditioning Services LLC",1]],"x":{"dol":{"r":1,"i":["25-643OV-CR"],"z":["13849"]}}},
-{"s":"ADVANCED HOOD CLEANING SOLUTIONS","d":[["ADVANCED HOOD CLEANING SOLUTIONS",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-64OIR-CR"],"z":["14487"]}}},
+{"s":"ADVANCED HOOD CLEANING SOLUTIONS","d":[["ADVANCED HOOD CLEANING SOLUTIONS",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["26-64OIR-CR"],"z":["14487"]}}},
 {"s":"ADVANCED INFRASTRUCTURE DESIGN","n":[["Advanced Infrastructure Design, Inc.",1]],"x":{"sbs":{"r":1,"i":["10285"],"z":["08691"],"p":["WBE"]}}},
 {"s":"ADVANCED INSTRUMENTS","n":[["ADVANCED INSTRUMENTS LLC",1]],"x":{"cbr":{"r":1,"a":99981.99,"l":"2024-12-13","i":["CT181620251406752"],"m":["Non-M/WBE"]}}},
 {"s":"ADVANCED INSULATION SOLUTIONS","n":[["Advanced Insulation Solutions, INC.",1]],"x":{"dol":{"r":1,"i":["26-66AV7-CR"],"z":["16415"]}}},
@@ -1082,7 +1083,7 @@
 {"s":"AFRICAN AMERICAN JAZZ CAUCUS","n":[["AFRICAN AMERICAN JAZZ CAUCUS",1]],"x":{"irs":{"r":1,"i":["134111751"],"z":["10009"]}}},
 {"s":"AFRICAN AMERICAN MAYORS ASSOCIATION","n":[["AFRICAN AMERICAN MAYORS ASSOCIATION",1]],"x":{"cbr":{"r":1,"a":25000,"l":"2025-01-23","i":["CT100220251410518"],"m":["Non-M/WBE"]}}},
 {"s":"AFRICAN AMERICAN PICKLEBALL ASSOCIATION","n":[["AFRICAN AMERICAN PICKLEBALL ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["991575428"],"z":["11520"]}}},
-{"s":"AFRICAN AMERICAN PLANNING COMMISSION","n":[["AFRICAN AMERICAN PLANNING COMMISSION INC",15],["African American Planning Commission Inc",9],["African American Planning Commission",4],["AFRICAN AMERICAN PLANNING COMMISSION INC.",1]],"x":{"ocp":{"r":13,"a":653333342.61,"l":"2026-07-15","c":13,"i":["20260709016","20260706022","20260114012","20240919112","20230722112"]},"cbr":{"r":4,"a":98177630.75,"l":"2026-07-08","i":["CT107120278800009","CT106920278800550","CT181620268803688","CT107120258802145"],"m":["Non-M/WBE"]},"ppt":{"r":6,"a":381562413.4,"l":"2026-07-08","c":6,"i":["CT1-071-20278800009","CT1-816-20268803688","CT1-071-20258802145","CT1-071-20248801143","CT1-069-20228806537"]},"cbv":{"r":3,"l":"2026-07-08","i":["CT107120278800009","CT106920278800550","CT181620268803688"],"m":["Non-M/WBE"]},"cbs":{"r":1,"a":4834836.5,"l":"2026-07-13","i":["20270023969-1-DSB-EFT"]},"dbe":{"r":1,"i":["AFRICAN AMERICAN PLANNING COMMISSION INC."]},"irs":{"r":1,"i":["113305070"],"z":["11233"]}}},
+{"s":"AFRICAN AMERICAN PLANNING COMMISSION","n":[["AFRICAN AMERICAN PLANNING COMMISSION INC",14],["African American Planning Commission Inc",9],["African American Planning Commission",4],["AFRICAN AMERICAN PLANNING COMMISSION INC.",1]],"x":{"ocp":{"r":13,"a":653333342.61,"l":"2026-07-15","c":13,"i":["20260709016","20260706022","20260114012","20240919112","20230722112"]},"cbr":{"r":4,"a":98177630.75,"l":"2026-07-08","i":["CT107120278800009","CT106920278800550","CT181620268803688","CT107120258802145"],"m":["Non-M/WBE"]},"ppt":{"r":6,"a":381562413.4,"l":"2026-07-08","c":6,"i":["CT1-071-20278800009","CT1-816-20268803688","CT1-071-20258802145","CT1-071-20248801143","CT1-069-20228806537"]},"cbv":{"r":2,"l":"2026-07-08","i":["CT107120278800009","CT106920278800550"],"m":["Non-M/WBE"]},"cbs":{"r":1,"a":4834836.5,"l":"2026-07-13","i":["20270023969-1-DSB-EFT"]},"dbe":{"r":1,"i":["AFRICAN AMERICAN PLANNING COMMISSION INC."]},"irs":{"r":1,"i":["113305070"],"z":["11233"]}}},
 {"s":"AFRICAN AMERICAN POLICY FORUM","n":[["AFRICAN AMERICAN POLICY FORUM",1]],"x":{"irs":{"r":1,"i":["061597874"],"z":["10027"]}}},
 {"s":"AFRICAN AMERICAN REAL ESTATE PROFESSIONALS","n":[["AFRICAN AMERICAN REAL ESTATE PROFESSIONALS OF NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["205892424"],"z":["10004"]}}},
 {"s":"AFRICAN AMERICAN SMALL BUSINESS FOUNDATION","n":[["AFRICAN AMERICAN SMALL BUSINESS FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["863221027"],"z":["11530"]}}},
@@ -1555,7 +1556,7 @@
 {"s":"AHEPA ROCHESTER FOUNDATION","n":[["AHEPA ROCHESTER FOUNDATION",1]],"x":{"irs":{"r":1,"i":["161448695"],"z":["14580"]}}},
 {"s":"AHEPA SYRACUSE FOUNDATION","n":[["AHEPA SYRACUSE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["161538634"],"z":["13215"]}}},
 {"s":"AHERN PAINTING","n":[["Ahern Painting",1]],"x":{"ocp":{"r":1,"a":7508420,"l":"2015-06-01","i":["20150526005"]}}},
-{"s":"AHERN PAINTING CONTRACTORS","n":[["Ahern Painting Contractors, Inc.",2],["AHERN PAINTING CONTRACTORS, INC",1],["AHERN PAINTING CONTRACTORS, INC.",1]],"x":{"ocp":{"r":2,"a":3429000,"l":"2018-07-10","i":["20180702029","20131231001"]},"dol":{"r":1,"i":["24-64YIH-CR"],"z":["11050"]},"sca":{"r":1,"i":["AHERN PAINTING CONTRACTORS, INC."],"z":["11050"]}}},
+{"s":"AHERN PAINTING CONTRACTORS","n":[["Ahern Painting Contractors, Inc.",2],["AHERN PAINTING CONTRACTORS, INC",1],["AHERN PAINTING CONTRACTORS, INC.",1]],"x":{"ocp":{"r":2,"a":3429000,"l":"2018-07-10","i":["20180702029","20131231001"]},"dol":{"r":1,"i":["26-64YIH-CR"],"z":["11050"]},"sca":{"r":1,"i":["AHERN PAINTING CONTRACTORS, INC."],"z":["11050"]}}},
 {"s":"AHERN PAINTING CONTRACTORS INC NORTHEAST STRUCTURAL STEEL INC JOINT VENTURE","n":[["Ahern Painting Contractors, Inc. Northeast Structural Steel, Inc. Joint Venture",1]],"x":{"dol":{"r":1,"i":["25-671DO-CR"],"z":["10509"]}}},
 {"s":"AHG CONSTRUCTION","n":[["AHG CONSTRUCTION INC.",1]],"x":{"sbs":{"r":1,"i":["377216"],"z":["10314"],"p":["MBE"]}}},
 {"s":"AHHABROADWAY","n":[["AHHABROADWAY INC",2]],"x":{"cbr":{"r":1,"a":18750,"l":"2026-04-02","i":["CT126020268805856"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["852492020"],"z":["10040"]}}},
@@ -1676,6 +1677,5 @@
 {"s":"AIKENKAI SHOTOKAN KARATEDO FEDERATION","n":[["AIKENKAI SHOTOKAN KARATEDO FEDERATION INC",1]],"x":{"irs":{"r":1,"i":["113588723"],"z":["11969"]}}},
 {"s":"AIKIDO OF PARK SLOPE","n":[["AIKIDO OF PARK SLOPE INC",1]],"x":{"irs":{"r":1,"i":["454943949"],"z":["11215"]}}},
 {"s":"AILEEN AVERY HDFC","n":[["AILEEN AVERY HDFC",1]],"x":{"irs":{"r":1,"i":["133835943"],"z":["10031"]}}},
-{"s":"AILEEN AVERY HOUSING DEVELOPMENT FUND","n":[["AILEEN AVERY HOUSING DEVELOPMENT FUND CORPORATION",1]],"x":{"dbe":{"r":1,"i":["AILEEN AVERY HOUSING DEVELOPMENT FUND CORPORATION"]}}},
-{"s":"AILEEN OCONNELL MEMORIAL SCHOLARSHIP","n":[["AILEEN OCONNELL MEMORIAL SCHOLARSHIP INC",1]],"x":{"irs":{"r":1,"i":["883873611"],"z":["11545"]}}}
+{"s":"AILEEN AVERY HOUSING DEVELOPMENT FUND","n":[["AILEEN AVERY HOUSING DEVELOPMENT FUND CORPORATION",1]],"x":{"dbe":{"r":1,"i":["AILEEN AVERY HOUSING DEVELOPMENT FUND CORPORATION"]}}}
 ]}
