@@ -2,7 +2,7 @@
   "schema": "cityscroll.architecture-evidence-entry.v1",
   "id": "cityscroll-engineering/procurement-group-rehearsal",
   "status": "implemented",
-  "fingerprint": "procurement-group-rehearsal.v1-off-production-stage-promote-readback-rollback",
+  "fingerprint": "procurement-group-rehearsal.v2-remote-store-channel-scoped-receipts-repo-switches",
   "updated_at": "2026-12-02T00:00:00.000Z",
   "projections": [
     {
@@ -12,6 +12,18 @@
     {
       "id": "off-production-group-rehearsal-regressions",
       "path": "test/rehearse_procurement_release.test.mjs"
+    },
+    {
+      "id": "release-group-switches-config",
+      "path": "ops/first-class-refresh/release-group-switches.json"
+    },
+    {
+      "id": "release-group-switches-resolver",
+      "path": "tools/release_group_switches.mjs"
+    },
+    {
+      "id": "release-group-switches-regressions",
+      "path": "test/release_group_switches.test.mjs"
     }
   ]
 }

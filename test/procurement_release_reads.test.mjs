@@ -255,6 +255,83 @@ test("only promoted groups of the published id shape resolve, and only registere
   } finally { s.done(); }
 });
 
+test("a group promoted only on a rehearsal channel is not readable on the production route", async () => {
+  const s = scratch();
+  try {
+    const { storeDir, store, locks, stagedA, stagedB } = await twoCohortStore(s.dir);
+    const productionEnv = groupEnv(storeDir, { DATA_PLANE_CHANNEL: undefined });
+    const stagingEnv = groupEnv(storeDir);
+    const memberPath = GROUP_PATH(stagedA.group_id, "shared_procurement_read_model/shard-000.json");
+
+    // Both groups are promoted on the staging channel and resolve there.
+    assert.equal((await routeFetch(stagingEnv, GROUP_PATH(stagedB.group_id, "descriptor.json"))).status, 200);
+    assert.equal((await routeFetch(stagingEnv, GROUP_PATH(stagedA.group_id, "descriptor.json"))).status, 200);
+
+    // Production has no head, and neither staging group resolves there: not the descriptor, not a member.
+    const noHead = await routeFetch(productionEnv, "/data/releases/procurement/head.json");
+    assert.equal(noHead.status, 404);
+    for (const requestPath of [GROUP_PATH(stagedA.group_id, "descriptor.json"), GROUP_PATH(stagedB.group_id, "descriptor.json"), memberPath]) {
+      const response = await routeFetch(productionEnv, requestPath);
+      assert.equal(response.status, 404, requestPath);
+      assert.equal((await response.json()).error, "group_not_promoted", requestPath);
+    }
+
+    // Promoting A on production makes exactly A public there; B stays rehearsal-only.
+    await promoteReleaseGroup({
+      store, groupName: "procurement", groupId: stagedA.group_id, channel: "production", lockDir: locks, now: () => NOW, appCommit: APP_COMMIT, writer: "test",
+    });
+    assert.equal((await routeFetch(productionEnv, GROUP_PATH(stagedA.group_id, "descriptor.json"))).status, 200);
+    assert.equal((await routeFetch(productionEnv, memberPath)).status, 200);
+    assert.equal((await routeFetch(productionEnv, GROUP_PATH(stagedB.group_id, "descriptor.json"))).status, 404);
+    assert.equal((await (await routeFetch(productionEnv, "/data/releases/procurement/head.json")).json()).group_id, stagedA.group_id);
+  } finally { s.done(); }
+});
+
+test("the route reads the receipt: only a promote receipt of the route's own channel makes a group public", async () => {
+  // The receipt shape the real-bucket rehearsal wrote for its two staging groups.
+  const GROUP_A = "20261201T180552Z-51c3a18c7fe3";
+  const GROUP_B = "20261202T025227Z-9dd6e0cfff4a";
+  const receipt = (groupId, overrides = {}) => ({
+    schema: "cityscroll.data_plane_group_receipt.v1", kind: "promote", status: "promoted", activated: true, resolution: "applied",
+    group_name: "procurement", group_id: groupId, previous_group_id: null, channel: "staging", schema_major: 1,
+    at: "2026-12-02T02:51:46.923Z", ...overrides,
+  });
+  const objects = new Map([
+    [`receipts/procurement/${GROUP_A}-promoted-20261202T025146Z.json`, receipt(GROUP_A)],
+    [`receipts/procurement/${GROUP_B}-promoted-20261202T025227Z.json`, receipt(GROUP_B)],
+    [`channels/production.json`, { schema: "cityscroll.data_plane_channel.v1", channel: "production", datasets: {}, routes: {} }],
+  ]);
+  const bucket = {
+    async get(key) {
+      if (!objects.has(key)) return null;
+      const value = objects.get(key);
+      return { async json() { return value; }, async arrayBuffer() { return new TextEncoder().encode(JSON.stringify(value)).buffer; }, body: null };
+    },
+    async list({ prefix = "", limit = 1000 } = {}) {
+      return { objects: [...objects.keys()].filter((key) => key.startsWith(prefix)).slice(0, limit).map((key) => ({ key })) };
+    },
+  };
+  const env = { DATA_PLANE_ENABLED: "true", DATA_PLANE_GROUP_READS: "true", DATA_PLANE: bucket };
+  for (const groupId of [GROUP_A, GROUP_B]) {
+    const onProduction = await routeFetch(env, GROUP_PATH(groupId, "descriptor.json"));
+    assert.equal(onProduction.status, 404, groupId);
+    assert.equal((await onProduction.json()).error, "group_not_promoted");
+    // The same receipt does make the group public on the channel it was written for.
+    const onStaging = await routeFetch({ ...env, DATA_PLANE_CHANNEL: "staging" }, GROUP_PATH(groupId, "descriptor.json"));
+    assert.equal((await onStaging.json()).error, "group_unavailable", "promoted there; the fixture bucket holds no descriptor");
+  }
+  // A receipt that is not a successful promotion, or is malformed, never counts.
+  objects.set(`receipts/procurement/${GROUP_A}-promoted-20261202T030000Z.json`, receipt(GROUP_A, { channel: "production", status: "failed" }));
+  objects.set(`receipts/procurement/${GROUP_B}-promoted-20261202T030000Z.json`, receipt(GROUP_B, { channel: "production", group_id: GROUP_A }));
+  for (const groupId of [GROUP_A, GROUP_B]) {
+    assert.equal((await routeFetch(env, GROUP_PATH(groupId, "descriptor.json"))).status, 404, groupId);
+  }
+  // A genuine production promotion receipt does.
+  objects.set(`receipts/procurement/${GROUP_A}-promoted-20261202T031500Z.json`, receipt(GROUP_A, { channel: "production" }));
+  assert.equal((await (await routeFetch(env, GROUP_PATH(GROUP_A, "descriptor.json"))).json()).error, "group_unavailable");
+  assert.equal((await routeFetch(env, GROUP_PATH(GROUP_B, "descriptor.json"))).status, 404);
+});
+
 test("a tampered descriptor, a missing release and a missing object are never served as data", async () => {
   const s = scratch();
   try {

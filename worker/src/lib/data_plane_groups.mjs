@@ -31,6 +31,7 @@
 import {
   GROUP_SCHEMA,
   PUBLIC_GROUP_ID_RE,
+  RECEIPT_SCHEMA,
   RELEASE_SCHEMA,
   groupDerivationText,
   groupIdFor,
@@ -201,11 +202,31 @@ async function readActiveGroup(bucket, channel, loadChannel) {
   return entry && PUBLIC_GROUP_ID_RE.test(String(entry.group_id || "")) ? entry : null;
 }
 
-/** A group is public once the channel has promoted it: active, retained as the predecessor, or receipted. */
-async function isPromotedGroup(bucket, groupId, active) {
+/** Promotion receipts examined for one group; a group is promoted a handful of times, never hundreds. */
+const MAX_RECEIPTS_PER_GROUP = 25;
+
+/**
+ * A group is public on a channel once that channel has promoted it: it is the
+ * active group, it is the retained predecessor, or a promotion receipt for this
+ * very channel names it. The receipt is read, not just listed: receipts of every
+ * channel share one prefix, so a group promoted only on a rehearsal channel must
+ * not become readable on the production route.
+ */
+async function isPromotedGroup(bucket, groupId, active, channel) {
   if (active?.group_id === groupId || active?.previous_group_id === groupId) return true;
-  const listed = await bucket.list({ prefix: `receipts/${PROCUREMENT_GROUP_NAME}/${groupId}-promoted-`, limit: 1 });
-  return Array.isArray(listed?.objects) && listed.objects.length > 0;
+  const listed = await bucket.list({ prefix: `receipts/${PROCUREMENT_GROUP_NAME}/${groupId}-promoted-`, limit: MAX_RECEIPTS_PER_GROUP });
+  for (const object of Array.isArray(listed?.objects) ? listed.objects : []) {
+    const stored = await bucket.get(object.key);
+    let receipt = null;
+    try { receipt = stored ? await stored.json() : null; } catch { receipt = null; }
+    if (receipt?.schema === RECEIPT_SCHEMA
+      && receipt.kind === "promote"
+      && receipt.status === "promoted"
+      && receipt.group_name === PROCUREMENT_GROUP_NAME
+      && receipt.group_id === groupId
+      && receipt.channel === channel) return true;
+  }
+  return false;
 }
 
 function jsonResponse(body, status, headers) {
@@ -268,7 +289,7 @@ export async function handleGroupReadRequest(request, env, servedPath, { loadCha
       "public, max-age=0, must-revalidate");
   }
 
-  if (!await isPromotedGroup(env.DATA_PLANE, parsed.groupId, active)) return notFound("group_not_promoted");
+  if (!await isPromotedGroup(env.DATA_PLANE, parsed.groupId, active, channel)) return notFound("group_not_promoted");
   const group = await loadView(env.DATA_PLANE, parsed.groupId);
   if (!group) return notFound("group_unavailable");
 

@@ -11,6 +11,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 
+import { createLocalObjectStore } from "../tools/publish_data_release.mjs";
 import { rehearseProcurementRelease } from "../tools/rehearse_procurement_release.mjs";
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -90,4 +91,31 @@ test("two groups promote, read back and roll back with every surface naming the 
 test("the rehearsal refuses the production channel and a scratch directory inside the checkout", async () => {
   await assert.rejects(rehearseProcurementRelease({ scratchDir: "/tmp/x", channel: "production" }), /never runs on the production channel/);
   await assert.rejects(rehearseProcurementRelease({ scratchDir: path.join(REPO, ".artifacts/rehearsal") }), /outside the checkout/);
+});
+
+test("a rehearsal against a supplied store leaves the production pointer byte-identical", async () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), "cityscroll-rehearsal-store-test-"));
+  try {
+    const source = path.join(dir, "source");
+    writeSourceRoot(source);
+    const store = createLocalObjectStore(path.join(dir, "remote-like"));
+    const production = Buffer.from(`${JSON.stringify({ schema: "cityscroll.data_plane_channel.v1", channel: "production", datasets: {}, routes: {} })}\n`);
+    await store.put("channels/production.json", production);
+    const receipt = await rehearseProcurementRelease({
+      sourceRoot: source,
+      scratchDir: path.join(dir, "scratch"),
+      channel: "staging",
+      anchorId: PROCUREMENT_ID,
+      producerCommit: "c".repeat(40),
+      now: () => new Date(NOW),
+      store,
+      verifyBytes: false,
+    });
+    assert.equal(receipt.ok, true);
+    assert.equal(receipt.production_pointer_unchanged, true);
+    assert.deepEqual(await store.getBytes("channels/production.json"), production);
+    assert.ok(await store.getBytes("channels/staging.json"), "the staging pointer was written");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
