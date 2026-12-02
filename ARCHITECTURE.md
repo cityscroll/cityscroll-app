@@ -176,9 +176,16 @@ Record solicitations and agency page instead of a zero total, and Market context
 disclosure unless the link opens it. The progressive-enhancement island
 ([`site/contracts_island.mjs`](site/contracts_island.mjs)) swaps only the results region and falls
 back to a normal navigation. [`test/contracts_capability_page.test.mjs`](test/contracts_capability_page.test.mjs)
-holds the projection, the chips, the empty states and the edge route, and
+holds the projection, the chips, the empty states, the freshness markers and the edge route, and
 `node tools/verify_capability_ui_tier1.mjs` audits the emitted document's byte budget and leak classes
 without a browser.
+
+The document always states the snapshot day it was read from (the `As of` provenance line), and an
+open-solicitation list that is out of date or unreadable carries `data-contracts-freshness="stale"`
+or `"unavailable"` on the note or empty state that says so, so a stale list is never presented as
+current or as an ordinary empty result. The post-deploy smoke
+[`test/functional/48_contracts_freshness_live.py`](test/functional/48_contracts_freshness_live.py)
+reads that visible signal and the served snapshot's vintage, and fails when either is stale.
 
 ## Home cold-load wire budget
 

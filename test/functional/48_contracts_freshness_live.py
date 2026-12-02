@@ -34,8 +34,14 @@ STRICT = os.environ.get("CROL_CONTRACTS_FRESHNESS_STRICT") == "1"
 # Mirrors OPEN_CONTRACTS_MAX_SNAPSHOT_AGE_MS in site/resident_snapshot_queries.mjs.
 MAX_SNAPSHOT_AGE_MS = 36 * 60 * 60 * 1000
 
-ROW_MARKER = "money-row-card"
-NOTHING_FOUND_MARKER = "Nothing found"
+# The Contracts list is a server-rendered capability document
+# (site/contracts_capability_page.mjs): one `li.cap-row` per record inside
+# `[data-contracts-list]`, an `.cap-empty` section when nothing is listed, and a
+# visible `.cap-provenance` line naming the snapshot day ("As of <date>.").
+ROW_MARKER = 'class="cap-row"'
+ROW_SELECTOR = "[data-contracts-list] .cap-row"
+EMPTY_SELECTOR = ".cap-empty"
+PROVENANCE_SELECTOR = ".cap-provenance"
 
 
 def _parse_iso(value):
@@ -91,13 +97,22 @@ def main() -> None:
                 "even though the pre-deploy freshness guard should have prevented a stale deploy"
             )
 
-        final_row_count = page.locator(".money-row-card").count()
-        settled_text = page.locator("#list").inner_text()
+        final_row_count = page.locator(ROW_SELECTOR).count()
 
-        if initial_row_count > 0 and NOTHING_FOUND_MARKER in settled_text:
+        if initial_row_count > 0 and page.locator(EMPTY_SELECTOR).count():
             raise AssertionError(
                 "Contracts direct route transitioned from a populated server-rendered list "
-                "to the generic empty state during hydration"
+                "to the empty state during hydration"
+            )
+
+        # The visible freshness signal: the page must state the snapshot day it
+        # was read from, so a reader can see how current the list is.
+        provenance = page.locator(PROVENANCE_SELECTOR)
+        provenance_text = provenance.first.inner_text() if provenance.count() else ""
+        if "As of" not in provenance_text:
+            raise AssertionError(
+                "deployed Contracts page shows no visible 'As of' snapshot day "
+                f"(provenance text: {provenance_text!r})"
             )
 
         if final_row_count < 1:
