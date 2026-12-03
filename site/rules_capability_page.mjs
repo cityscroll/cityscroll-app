@@ -105,10 +105,18 @@ export async function loadRulesPage(state, { readAsset } = {}) {
 
 const STAGE_TONE = Object.freeze({ proposal: "", public_process: "", adoption: "success", effective: "success", other: "" });
 
+/** The boroughs a rule affects; a citywide rule has none, so no empty label. */
+function renderPlaces(row) {
+  const places = Array.isArray(row.places) ? row.places : [];
+  return places.length
+    ? `<p class="cap-row-meta cap-places">Affects ${places.map((name) => `<span class="cap-signal cap-place">${esc(name)}</span>`).join(" ")}</p>`
+    : "";
+}
+
 function renderRow(row) {
   const tone = STAGE_TONE[row.stage] ? ` cap-signal-${STAGE_TONE[row.stage]}` : "";
   const meta = [esc(row.agency || ""), row.published_on ? `Published ${esc(rulesDay(row.published_on))}` : ""].filter(Boolean).join(" · ");
-  return `<li class="cap-row" data-id="${esc(row.id)}" data-stage="${esc(row.stage)}"><div class="cap-row-main"><h2 class="cap-row-title"><a href="${esc(row.notice_href)}">${esc(row.display_title)}</a></h2><p class="cap-row-meta">${meta}</p></div><div class="cap-row-aside"><span class="cap-signal${tone}">${esc(row.stage_label)}</span></div></li>`;
+  return `<li class="cap-row" data-id="${esc(row.id)}" data-stage="${esc(row.stage)}"><div class="cap-row-main"><h2 class="cap-row-title"><a href="${esc(row.notice_href)}">${esc(row.display_title)}</a></h2><p class="cap-row-meta">${meta}</p>${renderPlaces(row)}</div><div class="cap-row-aside"><span class="cap-signal${tone}">${esc(row.stage_label)}</span></div></li>`;
 }
 
 function renderStageBar(state, result) {

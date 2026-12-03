@@ -494,33 +494,30 @@
     },
     {
       "id": "rules-hearing-affected-area",
-      "url": "#rules?q=BRONX+CURB",
+      "url": "#rules?q=CWZ",
       "feature": "rules-hearing-location",
-      "description": "Show a rule hearing with its affected borough rather than its Manhattan venue.",
+      "description": "Show a rule with the boroughs it affects (Brooklyn, Manhattan and Queens commercial waste zone dates) rather than only the agency's office.",
       "expectations": {
         "visible": [
           {
-            "selector": "#rulesfeed .fcard",
-            "text": "BRONX CURB MANAGEMENT"
+            "selector": "[data-rules-list] .cap-row",
+            "text": "CWZ"
           },
           {
-            "selector": "#rulesfeed .tag.place",
-            "text": "Bronx"
+            "selector": "[data-rules-list] .cap-place",
+            "text": "Brooklyn"
           }
         ],
         "notVisible": [
           {
-            "selector": "#rulesfeed .empty"
-          },
-          {
-            "selector": "#rulesfeed .loading"
+            "selector": ".cap-empty"
           }
         ],
         "states": [
           {
-            "selector": "#ruleskw",
+            "selector": "#rules-q",
             "property": "value",
-            "equals": "BRONX CURB"
+            "equals": "CWZ"
           }
         ]
       }

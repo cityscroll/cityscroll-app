@@ -228,7 +228,11 @@ agency-to-facet rewrite does not apply to the route. The Exams document is the p
 exam guide, so it keeps the stable `#career-guide` anchor around the guide and `#career-results` around
 its exam cards (`.career-card[data-status]`), the selectors the public demo-link contract and the
 post-deploy smoke wait on; nothing else of the browser application comes with them, and the Rules
-demo link reads `[data-rules-list]` rows instead of the retired feed.
+demo link reads `[data-rules-list]` rows instead of the retired feed. A rule notice that carries a stamped
+affected area returns its boroughs as `places` in `rules.browse@1`, so the Rules document, the XML view
+and the MCP tool all name them ("Affects Brooklyn"), and a citywide rule names none; the
+`rules-hearing-affected-area` demo link opens the commercial waste zone notices, whose affected boroughs
+differ from the agency's office.
 [`test/rules_exams_capability_pages.test.mjs`](test/rules_exams_capability_pages.test.mjs)
 holds the projections, the parity, the byte budgets and the edge routes, and
 `node tools/verify_capability_ui_tier1.mjs --base <built-site-server> --routes /browse/rules/ /browse/exams/`

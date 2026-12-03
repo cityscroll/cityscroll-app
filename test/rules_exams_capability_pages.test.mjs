@@ -161,6 +161,26 @@ test("Rules ids, titles and counts are the same in the capability result, the XM
   }
 });
 
+test("a rule that affects named boroughs carries them in the capability result, the XML view and the document", async () => {
+  const { result, html, xml } = await rulesPage("q=CWZ");
+  assert.ok(result.results.length > 0, "the committed rules window holds a commercial waste zone notice");
+  const local = result.results.filter((row) => row.places.length > 0);
+  assert.ok(local.length > 0, "a notice with a stamped affected area names its boroughs");
+  for (const row of local) {
+    const card = rowsOf(html).find((item) => item.includes(`data-id="${row.id}"`));
+    for (const place of row.places) {
+      assert.match(card, new RegExp(`<span class="cap-signal cap-place">${place}</span>`));
+      assert.match(xml, new RegExp(`<item index="\\d+">${place}</item>`));
+    }
+  }
+  const all = (await rulesPage("")).result.results;
+  assert.ok(all.every((row) => Array.isArray(row.places)));
+  for (const row of all.filter((item) => item.places.length === 0)) {
+    assert.doesNotMatch(rowsOf((await rulesPage("")).html).find((item) => item.includes(`data-id="${row.id}"`)) || "", /cap-place/, "a citywide rule shows no place");
+    break;
+  }
+});
+
 test("Rules paging is bounded to 25, links both ways, and keeps every filter", async () => {
   const first = await rulesPage("");
   assert.equal(first.result.results.length, 25);
