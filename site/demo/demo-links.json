@@ -405,6 +405,29 @@
       "expectations": {
         "visible": [
           {
+            "selector": "#rulesfeed .fcard",
+            "text": "ELEVATOR INSPECTIONS"
+          }
+        ],
+        "notVisible": [
+          {
+            "selector": "#rulesfeed .empty"
+          },
+          {
+            "selector": "#rulesfeed .loading"
+          }
+        ]
+      },
+      "localOnly": true
+    },
+    {
+      "id": "scenario-hearings-document",
+      "url": "#rules",
+      "feature": "scenario-hearings",
+      "description": "Start the hearings path with published agency rules ready to review.",
+      "expectations": {
+        "visible": [
+          {
             "selector": "[data-rules-list] .cap-row .cap-row-title a"
           }
         ],
@@ -413,7 +436,8 @@
             "selector": ".cap-empty"
           }
         ]
-      }
+      },
+      "productionOnly": true
     },
     {
       "id": "scenario-city-career",
@@ -494,6 +518,40 @@
     },
     {
       "id": "rules-hearing-affected-area",
+      "url": "#rules?q=BRONX+CURB",
+      "feature": "rules-hearing-location",
+      "description": "Show a rule hearing with its affected borough rather than its Manhattan venue.",
+      "expectations": {
+        "visible": [
+          {
+            "selector": "#rulesfeed .fcard",
+            "text": "BRONX CURB MANAGEMENT"
+          },
+          {
+            "selector": "#rulesfeed .tag.place",
+            "text": "Bronx"
+          }
+        ],
+        "notVisible": [
+          {
+            "selector": "#rulesfeed .empty"
+          },
+          {
+            "selector": "#rulesfeed .loading"
+          }
+        ],
+        "states": [
+          {
+            "selector": "#ruleskw",
+            "property": "value",
+            "equals": "BRONX CURB"
+          }
+        ]
+      },
+      "localOnly": true
+    },
+    {
+      "id": "rules-hearing-affected-area-document",
       "url": "#rules?q=CWZ",
       "feature": "rules-hearing-location",
       "description": "Show a rule with the boroughs it affects (Brooklyn, Manhattan and Queens commercial waste zone dates) rather than only the agency's office.",
@@ -520,7 +578,8 @@
             "equals": "CWZ"
           }
         ]
-      }
+      },
+      "productionOnly": true
     },
     {
       "id": "rules-lifecycle-spine",
