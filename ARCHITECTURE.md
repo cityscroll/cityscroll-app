@@ -262,6 +262,34 @@ longer the answer to that route: `site/pages_edge.mjs` serves the document, and
 projection, the order, the paging, the edge route and the parity with the XML view, while
 `node tools/verify_capability_ui_tier1.mjs` audits the emitted document without a browser.
 
+The Browse directory at `/browse/` is a server-rendered document of about 9 KB, not the application
+shell ([`site/browse_capability_page.mjs`](site/browse_capability_page.mjs)). It prints one card per
+record family from `BROWSE_GROUPS`, with every collection link the earlier landing carried, and a
+search box that submits to the record search `search.federated@1` answers; a search handed off to
+Browse keeps its words in the box. A family's count is read through the same capability execution its
+own collection page runs (`contracts.browse@1`, `meetings.browse@1`, `rules.browse@1`,
+`exams.browse@1`), so the directory and the collection cannot disagree; a family without a capability
+keeps its card and links and prints no count rather than a figure from another read, and a family whose
+read fails says so and stays linked. Every path in the projected families (`/browse/`, `/notices/`,
+`/procurements/`, `/vendors/`) that no edge handler answers gets a redirect from a copied `index.html`
+address or a plain not-found page ([`retiredFallbackResponse`](site/pages_edge.mjs)), never the static
+host's application-shell fallback. Two routes keep their earlier document on purpose, because content
+on them has no capability to project from: Now at `/now/` (property sale and auction events, the
+month calendar and place-scoped filtering) and the interactive vendor profile behind `?tab=`.
+
+Capability routes are verified in two tiers. Tier 1 is
+`node tools/verify_capability_ui_tier1.mjs --all` ([`tools/capability_ui_route_matrix.mjs`](tools/capability_ui_route_matrix.mjs)):
+it renders every capability route and record family through the real edge worker in process over the
+committed read models, replays the three Worker API reads from recorded fixtures, refuses any other
+network read, and fails on the byte budget, a leak class, a missing parity token between the
+capability payload, the XML view and the HTML, or a retired path that reaches the application shell.
+It needs no browser and no package install, and runs in the static-standards Unit family and the local
+preflight. Tier 2 is [`test/functional/visual_gate_serialized.py`](test/functional/visual_gate_serialized.py):
+one Chromium behind a host-wide lock runs the sitewide hygiene gate and the Browse fold check over the
+built site and writes viewport captures with a hash manifest to an ignored directory.
+[`test/capability_ui_parity_all.test.mjs`](test/capability_ui_parity_all.test.mjs) holds the directory,
+the fallbacks and the matrix.
+
 ## Home cold-load wire budget
 
 This section records the current measured ceiling and its operational tradeoff. Its canonical

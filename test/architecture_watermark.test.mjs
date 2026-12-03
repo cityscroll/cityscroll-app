@@ -102,7 +102,7 @@ test("reviewed watermark shards have deterministic ids, owners, and paths", () =
   const rendered = `${JSON.stringify(committed, null, 2)}\n`;
   // The digest is the reviewed handoff: advancing any shard has to be stated
   // here as well, so a baseline cannot move without someone naming it.
-  assert.equal(createHash("sha256").update(rendered).digest("hex"), "4874f3ecdf170853bba0bce18b15aba8063487b1c93c4ab43a3e62b370648629");
+  assert.equal(createHash("sha256").update(rendered).digest("hex"), "fa496a5052ca7378fb0314139116c9ad47f2acd64136c188d9e9e017c988c952");
 });
 
 test("same-key candidates fail instead of resolving by order", () => {

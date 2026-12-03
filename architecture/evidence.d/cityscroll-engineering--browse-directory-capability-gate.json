@@ -1,0 +1,25 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/browse-directory-capability-gate",
+  "status": "implemented",
+  "fingerprint": "browse-directory-capability-gate.v1",
+  "updated_at": "2026-12-03T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "browse-directory-capability-page",
+      "path": "site/browse_capability_page.mjs"
+    },
+    {
+      "id": "capability-ui-tier1-route-matrix",
+      "path": "tools/capability_ui_route_matrix.mjs"
+    },
+    {
+      "id": "capability-ui-tier1-route-matrix-contract-test",
+      "path": "test/capability_ui_parity_all.test.mjs"
+    },
+    {
+      "id": "capability-ui-tier2-serialized-browser-gate",
+      "path": "test/functional/visual_gate_serialized.py"
+    }
+  ]
+}

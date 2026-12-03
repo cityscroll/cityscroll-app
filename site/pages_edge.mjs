@@ -1792,6 +1792,70 @@ async function handleMeetingsPage(request, env, url) {
   });
 }
 
+/**
+ * /browse/ is a server-rendered directory: every record family with its links,
+ * and a count for each family read through the capability its own collection
+ * page runs. A search that handed off to Browse keeps its words in the box.
+ */
+async function handleBrowseDirectory(request, env, url) {
+  const page = await import("./browse_capability_page.mjs");
+  const snapshotRequest = request.method === "HEAD" ? new Request(request, { method: "GET" }) : request;
+  const directory = await page.loadBrowseDirectory({
+    env,
+    readAsset: (path) => staticAsset(env, snapshotRequest, path),
+    // determinism-lint: allow clock the edge worker is the boundary that reads the day and passes it in; the page module stays a pure function of its arguments.
+    clock: new Date(),
+    loadMeetingsModel: async () => {
+      try {
+        const { loadSharedMeetingReadModelFromAssets } = await import("./shared_meeting_edge_load.mjs");
+        return await loadSharedMeetingReadModelFromAssets(staticAsset, env, snapshotRequest);
+      } catch (_error) {
+        return null;
+      }
+    },
+  });
+  const query = url.searchParams.get("q") || url.searchParams.get("walk_query") || "";
+  return capabilityDocumentResponse(request, url, directory, {
+    html: (extra) => page.renderBrowseCapabilityPage(directory, { query, ...extra }),
+    xml: () => page.renderBrowseCapabilityXml(directory),
+  });
+}
+
+/**
+ * Path families whose documents are all projected at the edge. A path in one
+ * of them that no handler answered must not reach the static host, whose
+ * fallback for an unknown path is the browser application shell.
+ */
+export const RETIRED_FALLBACK_FAMILIES = Object.freeze([
+  Object.freeze({ prefix: "/browse/", label: "Browse", href: "/browse/" }),
+  Object.freeze({ prefix: "/notices/", label: "Search records", href: "/search/" }),
+  Object.freeze({ prefix: "/procurements/", label: "Browse contracts", href: "/browse/contracts/" }),
+  Object.freeze({ prefix: "/vendors/", label: "Browse vendors", href: "/vendors/" }),
+]);
+
+/**
+ * The answer for a retired-family path no handler matched: a copied
+ * `index.html` address redirects to its document, anything else is a plain
+ * not-found page that links back to the family's collection. Null for paths
+ * outside the retired families.
+ */
+export function retiredFallbackResponse(request, url) {
+  const family = RETIRED_FALLBACK_FAMILIES.find((entry) => url.pathname === entry.prefix.slice(0, -1) || url.pathname.startsWith(entry.prefix));
+  if (!family) return null;
+  if (/\/index\.html?$/i.test(url.pathname)) {
+    const target = new URL(url);
+    target.pathname = url.pathname.replace(/index\.html?$/i, "");
+    return Response.redirect(target.toString(), 301);
+  }
+  const body = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found · CityScroll</title></head><body><main><h1>Page not found</h1><p>CityScroll has no page at this address.</p><p><a href="${family.href}">${family.label}</a></p></main></body></html>`;
+  const headers = {
+    "Content-Type": "text/html; charset=utf-8",
+    "Cache-Control": "public, max-age=60, s-maxage=60",
+    "X-Content-Type-Options": "nosniff",
+  };
+  return request.method === "HEAD" ? new Response(null, { status: 404, headers }) : new Response(body, { status: 404, headers });
+}
+
 async function handleBrowse(request, env, facet) {
   const url = new URL(request.url);
   // The Rules document owns its own address: its agency filter is a display name,
@@ -2088,12 +2152,22 @@ export default {
     if (adminCode) return handleAdminCode(request, env, adminCode);
     const consultation = safeConsultations(url.pathname);
     if (consultation) return handleConsultation(request, env, consultation);
+    if (/\/index\.html?$/i.test(url.pathname)) {
+      // A copied file address inside a projected family opens its document.
+      const retiredIndex = retiredFallbackResponse(request, url);
+      if (retiredIndex) return retiredIndex;
+    }
     const browse = browseRoute(url.pathname);
     if (browse.kind === "landing") {
       // A record search that was posted back to Browse as traversal metadata is
       // canonically a Search request.
       const recordSearch = legacyBrowseRecordSearchTarget(url.href);
       if (recordSearch) return Response.redirect(new URL(recordSearch, url.origin), 302);
+      if (url.pathname === "/browse") {
+        url.pathname = "/browse/";
+        return Response.redirect(url.toString(), 301);
+      }
+      return handleBrowseDirectory(request, env, url);
     }
     if (browse.kind === "facet") return handleBrowse(request, env, browse.facet);
     if (browse.kind === "concept") return handleBrowseConcept(request, env, browse.concept);
@@ -2114,6 +2188,8 @@ export default {
     const entity = entityDocument(url.pathname);
     if (entity) return handleEntity(request, env, entity);
     if (isDataHealthPath(url.pathname)) return handleDataHealth(request, env);
+    const retired = retiredFallbackResponse(request, url);
+    if (retired) return retired;
     return env.ASSETS.fetch(request);
   },
 };
