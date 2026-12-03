@@ -15,6 +15,7 @@ export const RULES_PAGE_ROUTE = "/browse/rules/";
 export const RULES_PAGE_CAPABILITY = RULES_BROWSE_CAPABILITY_REFERENCE;
 export const RULES_PAGE_LIMIT = RULES_BROWSE_LIMITS.default;
 const RULES_MODEL_PATH = "/data/rules_domain_observations.json";
+const RULES_LANE_PATH = "/data/rules_semantic_lane.json";
 const MONTHS = Object.freeze(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]);
 
 const clean = (value, max = 240) => String(value ?? "")
@@ -81,7 +82,14 @@ export async function loadRulesPage(state, { readAsset } = {}) {
   const provider = rulesBrowseProvider(async () => {
     const response = await readAsset(RULES_MODEL_PATH);
     if (!response?.ok) throw new Error(`rules read model ${response?.status}`);
-    return response.json();
+    const model = await response.json();
+    // The reviewed related-language pilot is optional: without it the keyword list stands alone.
+    let semanticLane = null;
+    try {
+      const lane = await readAsset(RULES_LANE_PATH);
+      semanticLane = lane?.ok ? await lane.json() : null;
+    } catch { semanticLane = null; }
+    return semanticLane ? { ...model, semantic_lane: semanticLane } : model;
   });
   try {
     return { state, result: await executeRulesBrowse(provider, rulesCapabilityInput(state)) };
@@ -145,6 +153,16 @@ function renderEmpty(state, result) {
   return `<section class="cap-empty" aria-labelledby="rules-empty-title" data-empty-reason="no-match"><h2 id="rules-empty-title">No rule notices match this selection</h2><p>No notice in the current list matches every filter shown above.</p>${removals ? `<ul class="cap-empty-links">${removals}</ul>` : ""}</section>`;
 }
 
+function renderRelatedLanguage(result) {
+  const related = result.related_language;
+  if (!related?.candidates?.length) return "";
+  const cards = related.candidates.map((row) => {
+    const meta = [esc(row.agency || ""), row.published_on ? `Published ${esc(rulesDay(row.published_on))}` : ""].filter(Boolean).join(" · ");
+    return `<li class="cap-row" data-id="${esc(row.id)}" data-record-type="rule"><div class="cap-row-main"><h3 class="cap-row-title"><a href="${esc(row.notice_href)}">${esc(row.display_title)}</a></h3>${meta ? `<p class="cap-row-meta">${meta}</p>` : ""}<blockquote class="cap-passage" lang="en" translate="no">${esc(row.source_passage)}</blockquote></div></li>`;
+  }).join("");
+  return `<section class="rules-semantic-lane" data-rules-semantic-lane="matched" aria-labelledby="rules-related-title"><h2 id="rules-related-title">Related to your search</h2><ul class="cap-list">${cards}</ul></section>`;
+}
+
 function renderPagination(state, result) {
   const page = result.pagination;
   if (!page) return "";
@@ -172,7 +190,7 @@ export function renderRulesCapabilityPage(result, opts = {}) {
   const xmlHref = `${href}${href.includes("?") ? "&" : "?"}format=xml`;
   const asOf = rulesDay(result.freshness?.as_of);
   const provenance = `<p class="cap-provenance">City Record Agency Rules${asOf ? `, read ${esc(asOf)}` : ""}.</p>`;
-  const body = `<link rel="stylesheet" href="${esc(`${opts.assetPrefix || "/"}contracts-capability.css`)}"><header class="cap-header"><div><h1>Rules</h1><p class="cap-subtitle">Agency rulemaking notices from the City Record, newest first.</p></div></header><div data-rules-region data-browse-facet="rules">${result.availability === "unavailable" ? "" : `${renderStageBar(state, result)}${renderFilterForm(state, result)}${renderChips(state)}${renderCount(result)}`}${rows.length ? `<ul class="cap-list" data-rules-list>${rows.map(renderRow).join("")}</ul>` : renderEmpty(state, result)}${renderPagination(state, result)}${provenance}</div>`;
+  const body = `<link rel="stylesheet" href="${esc(`${opts.assetPrefix || "/"}contracts-capability.css`)}"><header class="cap-header"><div><h1>Rules</h1><p class="cap-subtitle">Agency rulemaking notices from the City Record, newest first.</p></div></header><div data-rules-region data-browse-facet="rules">${result.availability === "unavailable" ? "" : `${renderStageBar(state, result)}${renderFilterForm(state, result)}${renderChips(state)}${renderCount(result)}`}${rows.length ? `<ul class="cap-list" data-rules-list>${rows.map(renderRow).join("")}</ul>` : renderEmpty(state, result)}${renderRelatedLanguage(result)}${renderPagination(state, result)}${provenance}</div>`;
   return renderCapabilityPageShell({
     route: RULES_PAGE_ROUTE,
     title: "Rules",

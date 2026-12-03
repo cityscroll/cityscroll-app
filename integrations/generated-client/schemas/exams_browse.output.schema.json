@@ -50,6 +50,15 @@
         "null"
       ]
     },
+    "interests": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "object"
+      }
+    },
     "pagination": {
       "type": [
         "object",

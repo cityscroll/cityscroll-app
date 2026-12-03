@@ -1,4 +1,5 @@
 import { classifyCityRecordRuleStage } from "../site/rule_stage.mjs";
+import { resolveRulesSemanticLane } from "../site/rules_semantic_lane.mjs";
 
 // Transport-neutral contract for browsing agency rulemaking notices from the
 // materialized Rules read model (City Record "Agency Rules" rows, reduced to
@@ -57,11 +58,11 @@ export const RULES_BROWSE_CAPABILITY = deepFreeze({
   },
   output: {
     schema: "cityscroll.capability.rules_browse.output.v1",
-    fields: ["capability_reference", "availability", "results", "total_matches", "stage_counts", "agencies", "pagination", "filters", "coverage", "freshness", "error"],
+    fields: ["capability_reference", "availability", "results", "total_matches", "stage_counts", "agencies", "related_language", "pagination", "filters", "coverage", "freshness", "error"],
     availability: RULES_BROWSE_AVAILABILITY,
     stages: RULES_BROWSE_STAGES,
     representations: RULES_BROWSE_REPRESENTATIONS,
-    recordStates: "display_title is the readable form of raw_title; stage is derived from the notice type and title, then from the published lifecycle stamp, and is other when neither names a stage",
+    recordStates: "related_language is present only when the model carries the reviewed related-language pilot and a keyword matches one of its records the keyword list does not already return; display_title is the readable form of raw_title; stage is derived from the notice type and title, then from the published lifecycle stamp, and is other when neither names a stage",
   },
   provenance: {
     identity: "result.id (City Record request id)",
@@ -315,11 +316,46 @@ function byNewest(left, right) {
   return right.id.localeCompare(left.id, "en", { numeric: true });
 }
 
+const LANE_PROCESS = Object.freeze({ other: "unstaged" });
+
+/**
+ * Records the reviewed related-language pilot ties to a keyword although their
+ * text does not contain it. Only a matched projection is returned: an uncovered
+ * keyword has nothing to show, and the page states nothing about the pilot then.
+ */
+function relatedLanguage(artifact, normalized, lexicalIds) {
+  if (!artifact || !normalized.query) return null;
+  const projection = resolveRulesSemanticLane(artifact, {
+    query: normalized.query,
+    agency: normalized.agency,
+    process: normalized.stage ? (LANE_PROCESS[normalized.stage] || normalized.stage) : null,
+    lexical_request_ids: lexicalIds,
+  });
+  if (projection.state !== "matched") return null;
+  return {
+    state: "matched",
+    candidates: projection.candidates.map((candidate) => {
+      const { stage } = ruleStageForRow({ title: candidate.rule.title, rule_evidence: { lifecycle_status: candidate.rule.lifecycle_status } });
+      return {
+        id: String(candidate.rule.request_id),
+        display_title: readableRuleTitle(candidate.rule.title) || "Untitled rule notice",
+        raw_title: candidate.rule.title,
+        agency: clean(candidate.rule.agency, 200) || null,
+        stage,
+        stage_label: RULES_BROWSE_STAGE_LABELS[stage],
+        published_on: day(candidate.rule.published_at),
+        notice_href: candidate.rule.canonical_url,
+        source_passage: clean(candidate.source_passage?.text, 400),
+      };
+    }),
+  };
+}
+
 export function rulesBrowseFromModel(model, input = {}) {
   const normalized = normalizeRulesBrowseInput(input);
   let rows;
   try { rows = modelRows(model); } catch {
-    return { capability_reference: RULES_BROWSE_CAPABILITY_REFERENCE, availability: "unavailable", results: null, total_matches: null, stage_counts: null, agencies: null, pagination: null, filters: null, coverage: null, freshness: null, error: "unavailable" };
+    return { capability_reference: RULES_BROWSE_CAPABILITY_REFERENCE, availability: "unavailable", results: null, total_matches: null, stage_counts: null, agencies: null, related_language: null, pagination: null, filters: null, coverage: null, freshness: null, error: "unavailable" };
   }
   const retrievedAt = typeof model.retrieved_at === "string" ? model.retrieved_at : null;
   const stamp = fingerprint({ retrievedAt, count: rows.length, first: rows[0]?.request_id || null });
@@ -358,6 +394,7 @@ export function rulesBrowseFromModel(model, input = {}) {
     total_matches: matched.length,
     stage_counts: stageCounts,
     agencies,
+    related_language: relatedLanguage(model.semantic_lane, normalized, matched.map((result) => result.id)),
     pagination: {
       limit: normalized.limit,
       returned: page.length,

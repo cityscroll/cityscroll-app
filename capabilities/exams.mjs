@@ -26,7 +26,7 @@ export const EXAMS_BROWSE_REPRESENTATIONS = Object.freeze([
   Object.freeze({ id: "text-summary", mediaType: "text/plain", projection: "bounded exam browse summary" }),
 ]);
 
-const EXAMS_BROWSE_INPUT_FIELDS = new Set(["query", "status", "eligibility", "asOf", "limit", "cursor"]);
+const EXAMS_BROWSE_INPUT_FIELDS = new Set(["query", "status", "eligibility", "interest", "asOf", "limit", "cursor"]);
 const OPEN_COMPETITIVE_SOURCE_ID = "dcas-open-competitive";
 const MONTHS = Object.freeze(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]);
 const DAY_MS = 86_400_000;
@@ -48,13 +48,13 @@ export const EXAMS_BROWSE_CAPABILITY = deepFreeze({
   bounds: { input: EXAMS_BROWSE_LIMITS, output: { maximumResults: EXAMS_BROWSE_LIMITS.maximum } },
   input: {
     schema: "cityscroll.capability.exams_browse.input.v1",
-    filters: "bounded keyword, application status, eligibility, and an optional civil day the status is read on",
+    filters: "bounded keyword, application status, eligibility, job area, and an optional civil day the status is read on",
     pagination: "opaque cursor bound to the normalized filters and read-model vintage",
     limits: EXAMS_BROWSE_LIMITS,
   },
   output: {
     schema: "cityscroll.capability.exams_browse.output.v1",
-    fields: ["capability_reference", "availability", "results", "total_matches", "status_counts", "pagination", "filters", "source_check", "coverage", "freshness", "error"],
+    fields: ["capability_reference", "availability", "results", "total_matches", "status_counts", "interests", "pagination", "filters", "source_check", "coverage", "freshness", "error"],
     availability: EXAMS_BROWSE_AVAILABILITY,
     statuses: EXAMS_BROWSE_ROW_STATUSES,
     representations: EXAMS_BROWSE_REPRESENTATIONS,
@@ -215,6 +215,7 @@ function resultRow(exam, asOf) {
     application_start: start,
     application_end: end,
     application_window: applicationWindowLabel(start, end),
+    interest: typeof exam.interest_area === "string" && exam.interest_area ? exam.interest_area : null,
     eligibility: exam.eligibility === "promotion" ? "promotion" : "open_competitive",
     eligibility_label: ELIGIBILITY_LABEL[exam.eligibility === "promotion" ? "promotion" : "open_competitive"],
     fee,
@@ -232,6 +233,18 @@ function byStatusThenDate(left, right) {
   const leftKey = left.status === "open" ? left.application_end : left.application_start;
   const rightKey = right.status === "open" ? right.application_end : right.application_start;
   return (leftKey || "9999").localeCompare(rightKey || "9999") || left.id.localeCompare(right.id);
+}
+
+/** Job areas the read model names, each with how many exams the other filters leave in it. */
+function interestFacet(model, rows) {
+  const labels = new Map((Array.isArray(model.interest_taxonomy?.areas) ? model.interest_taxonomy.areas : [])
+    .filter((area) => typeof area?.id === "string" && typeof area?.label === "string")
+    .map((area) => [area.id, area.label]));
+  const counts = new Map();
+  for (const row of rows) if (row.interest) counts.set(row.interest, (counts.get(row.interest) || 0) + 1);
+  return [...counts]
+    .map(([id, count]) => ({ id, label: labels.get(id) || id, count }))
+    .sort((a, b) => a.label.localeCompare(b.label));
 }
 
 function sourceCheck(model, asOf) {
@@ -272,11 +285,17 @@ export function normalizeExamsBrowseInput(input = {}) {
   if (!EXAMS_BROWSE_STATUS_FILTERS.includes(status)) throw new TypeError("status is unsupported");
   const eligibility = input.eligibility == null || input.eligibility === "" ? null : input.eligibility;
   if (eligibility !== null && !EXAMS_BROWSE_ELIGIBILITY.includes(eligibility)) throw new TypeError("eligibility is unsupported");
+  let interest = null;
+  if (input.interest != null && input.interest !== "") {
+    if (typeof input.interest !== "string" || input.interest.length > EXAMS_BROWSE_LIMITS.filterMaximumLength) throw new TypeError("interest must be a bounded string");
+    interest = input.interest.trim() || null;
+  }
   if (input.asOf != null && input.asOf !== "" && !day(input.asOf)) throw new TypeError("asOf must be a valid ISO date");
   const normalized = {
     query,
     status,
     eligibility,
+    interest,
     asOf: input.asOf ? day(input.asOf) : null,
     limit: input.limit == null ? EXAMS_BROWSE_LIMITS.default : input.limit,
     cursor: input.cursor == null ? null : input.cursor,
@@ -346,25 +365,31 @@ export function examsBrowseFromModel(model, input = {}) {
   const normalized = normalizeExamsBrowseInput(input);
   let exams;
   try { exams = modelExams(model); } catch {
-    return { capability_reference: EXAMS_BROWSE_CAPABILITY_REFERENCE, availability: "unavailable", results: null, total_matches: null, status_counts: null, pagination: null, filters: null, source_check: null, coverage: null, freshness: null, error: "unavailable" };
+    return { capability_reference: EXAMS_BROWSE_CAPABILITY_REFERENCE, availability: "unavailable", results: null, total_matches: null, status_counts: null, interests: null, pagination: null, filters: null, source_check: null, coverage: null, freshness: null, error: "unavailable" };
   }
   // The status is read on the day the caller names, else the day the schedule
   // was last read; both are named in `freshness`.
   const asOf = normalized.asOf || day(model.open_window_as_of) || day(model.generated_at);
   const stamp = fingerprint({ generated: model.generated_at || null, open: model.open_window_as_of || null, count: exams.length, first: exams[0]?.exam_number });
-  const filters = { query: normalized.query, status: normalized.status, eligibility: normalized.eligibility, as_of: asOf };
+  const filters = { query: normalized.query, status: normalized.status, eligibility: normalized.eligibility, interest: normalized.interest, as_of: asOf };
   const filterKey = fingerprint(filters);
 
   const rows = exams.map((exam) => resultRow(exam, asOf)).sort(byStatusThenDate);
   const terms = normalized.query ? normalized.query.toLowerCase().split(/\s+/).filter(Boolean) : [];
   const scoped = rows.filter((row) => (
     (!normalized.eligibility || row.eligibility === normalized.eligibility)
+    && (!normalized.interest || row.interest === normalized.interest)
     && terms.every((term) => `${row.display_title} ${row.id}`.toLowerCase().includes(term))
   ));
   const statusCounts = { all: scoped.length, current: 0 };
   for (const status of EXAMS_BROWSE_ROW_STATUSES) statusCounts[status] = scoped.filter((row) => row.status === status).length;
   statusCounts.current = statusCounts.open + statusCounts.upcoming;
   const matched = scoped.filter((row) => STATUS_SELECTS[normalized.status](row.status));
+  const interests = interestFacet(model, rows.filter((row) => (
+    (!normalized.eligibility || row.eligibility === normalized.eligibility)
+    && STATUS_SELECTS[normalized.status](row.status)
+    && terms.every((term) => `${row.display_title} ${row.id}`.toLowerCase().includes(term))
+  )));
 
   let offset = 0;
   if (normalized.cursor) {
@@ -381,6 +406,7 @@ export function examsBrowseFromModel(model, input = {}) {
     results: page,
     total_matches: matched.length,
     status_counts: statusCounts,
+    interests,
     pagination: {
       limit: normalized.limit,
       returned: page.length,

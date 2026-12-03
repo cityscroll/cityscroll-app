@@ -27,17 +27,20 @@ import { assertCapabilityParity, auditCapabilityHtml } from "../tools/verify_cap
 import { handleMcp, workerExamsBrowse, workerRulesBrowse } from "../worker/src/mcp.mjs";
 
 const RULES_MODEL = JSON.parse(fs.readFileSync("site/data/rules_domain_observations.json", "utf8"));
+const LANE = JSON.parse(fs.readFileSync("site/data/rules_semantic_lane.json", "utf8"));
+const LANE_QUERY = "rules for keeping pedestrians safe around construction scaffolding";
 const EXAMS_MODEL = JSON.parse(fs.readFileSync("site/data/staffing_exams.json", "utf8"));
 const PAGE_BUDGET = 30 * 1024;
 
 const readAssetFrom = (assets) => async (path) => (
   assets[path] ? new Response(JSON.stringify(assets[path]), { status: 200 }) : new Response("missing", { status: 404 })
 );
+const RULES_ASSETS = { "/data/rules_semantic_lane.json": LANE };
 const visible = (html) => html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 const rowsOf = (html) => [...html.matchAll(/<li class="cap-row"[\s\S]*?<\/li>/g)].map((match) => match[0]);
 
 async function rulesPage(query = "", model = RULES_MODEL) {
-  const { state, result } = await loadRulesPage(parseRulesQuery(query), { readAsset: readAssetFrom({ "/data/rules_domain_observations.json": model }) });
+  const { state, result } = await loadRulesPage(parseRulesQuery(query), { readAsset: readAssetFrom({ ...RULES_ASSETS, "/data/rules_domain_observations.json": model }) });
   return { state, result, html: renderRulesCapabilityPage(result, { state }), xml: renderRulesCapabilityXml(result, { state }) };
 }
 
@@ -426,4 +429,37 @@ test("when the read model cannot be read, the edge answers 503 that is never cac
 test("the semantic XML view is deterministic for a capability result", async () => {
   const { result } = await rulesPage("stage=adoption");
   assert.equal(serializeCapabilityXml("rules.browse@1", result), serializeCapabilityXml("rules.browse@1", result));
+});
+
+test("a keyword the reviewed related-language pilot covers shows its matches, and an uncovered one shows nothing about it", async () => {
+  const covered = await rulesPage(`q=${encodeURIComponent(LANE_QUERY)}`);
+  assert.equal(covered.result.related_language.state, "matched");
+  assert.deepEqual(covered.result.related_language.candidates.map((row) => row.id), ["20260707025"]);
+  assert.match(covered.html, /data-rules-semantic-lane="matched"/);
+  assert.match(visible(covered.html), /Related to your search/);
+  assert.match(covered.xml, /<related_language>/);
+  assert.deepEqual(auditCapabilityHtml(covered.html, { route: "/browse/rules/", maxBytes: PAGE_BUDGET, requireShellMarker: true }).failures, []);
+  const plain = await rulesPage("q=organics");
+  assert.equal(plain.result.related_language, null);
+  assert.doesNotMatch(plain.html, /rules-semantic-lane/);
+  assert.doesNotMatch(visible(plain.html), /pilot|related-language/i);
+  const withoutArtifact = rulesBrowseFromModel(RULES_MODEL, { query: LANE_QUERY });
+  assert.equal(withoutArtifact.related_language, null);
+});
+
+test("Exams can be narrowed to one job area, and the earlier window and interest addresses still apply", async () => {
+  const area = await examsPage("interest=public-safety&status=all");
+  assert.ok(area.result.total_matches > 0);
+  assert.ok(area.result.results.every((row) => row.interest === "public-safety"));
+  assert.match(area.html, /<option value="public-safety" selected>Public safety<\/option>/);
+  assert.match(visible(area.html), /Job area: Public safety/);
+  assert.deepEqual(auditCapabilityHtml(area.html, { route: "/browse/exams/", maxBytes: PAGE_BUDGET, requireShellMarker: true }).failures, []);
+  const earlier = parseExamsQuery("interest=public-safety&window=all");
+  assert.equal(earlier.status, "all");
+  assert.equal(earlier.interest, "public-safety");
+  assert.equal(parseExamsQuery("window=actionable").status, "current");
+  assert.equal(parseExamsQuery("interest=a,b").interest, "", "a multi-selection is not one job area");
+  assert.equal(examsHref(earlier), "/browse/exams/?status=all&interest=public-safety");
+  const facet = examsBrowseFromModel(EXAMS_MODEL, { status: "all" }).interests;
+  assert.ok(facet.length >= 5 && facet.every((entry) => entry.label && entry.count > 0));
 });

@@ -275,6 +275,7 @@ export function mcpMeetingsBrowseInput(args = {}) {
 }
 
 const RULES_MODEL_URL = "https://cityscroll.org/data/rules_domain_observations.json";
+const RULES_LANE_URL = "https://cityscroll.org/data/rules_semantic_lane.json";
 
 /**
  * Explicit provider for the Rules browse capability. It reads the committed Rules
@@ -285,9 +286,14 @@ export function workerRulesBrowse(env, modelOverride = null) {
   return rulesBrowseProvider(async () => {
     if (modelOverride) return modelOverride;
     if (env?.RULES_DOMAIN_MODEL && typeof env.RULES_DOMAIN_MODEL === "object") return env.RULES_DOMAIN_MODEL;
-    const response = await fetch(RULES_MODEL_URL, { headers: { Accept: "application/json" }, cf: { cacheTtl: 300, cacheEverything: true } });
+    const read = (url) => fetch(url, { headers: { Accept: "application/json" }, cf: { cacheTtl: 300, cacheEverything: true } });
+    const [response, lane] = await Promise.all([read(RULES_MODEL_URL), read(RULES_LANE_URL).catch(() => null)]);
     if (!response.ok) throw new Error(`rules read model ${response.status}`);
-    return response.json();
+    const model = await response.json();
+    // The reviewed related-language pilot is optional: without it the keyword list stands alone.
+    let semanticLane = null;
+    try { semanticLane = lane?.ok ? await lane.json() : null; } catch { semanticLane = null; }
+    return semanticLane ? { ...model, semantic_lane: semanticLane } : model;
   });
 }
 
@@ -313,10 +319,10 @@ export function mcpRulesBrowseInput(args = {}) {
 }
 
 export function mcpExamsBrowseInput(args = {}) {
-  const allowed = new Set(["query", "status", "eligibility", "as_of", "limit", "cursor", "identifier_path", "identifier_offset", "identifier_limit"]);
+  const allowed = new Set(["query", "status", "eligibility", "interest", "as_of", "limit", "cursor", "identifier_path", "identifier_offset", "identifier_limit"]);
   for (const field of Object.keys(args || {})) if (!allowed.has(field)) throw new TypeError(`browse_exams does not accept field: ${field}`);
   const input = {};
-  for (const field of ["query", "status", "eligibility", "limit", "cursor"]) if (Object.hasOwn(args, field)) input[field] = args[field];
+  for (const field of ["query", "status", "eligibility", "interest", "limit", "cursor"]) if (Object.hasOwn(args, field)) input[field] = args[field];
   if (Object.hasOwn(args, "as_of")) input.asOf = args.as_of;
   return input;
 }

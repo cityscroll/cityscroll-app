@@ -59,6 +59,12 @@
         "type": "object"
       }
     },
+    "related_language": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
     "pagination": {
       "type": [
         "object",

@@ -52,12 +52,17 @@ export function examsDay(value) {
 
 export function parseExamsQuery(input) {
   const params = input instanceof URLSearchParams ? input : new URLSearchParams(String(input || ""));
-  const status = clean(params.get("status"), 40);
+  // `window` is the earlier name for the status control, with `actionable` for open and upcoming.
+  const window = clean(params.get("window"), 40);
+  const status = clean(params.get("status"), 40) || (window === "actionable" ? DEFAULT_STATUS : window);
   const eligibility = clean(params.get("eligibility"), 40);
+  const interest = clean(params.get("interest"), 80);
   return {
     q: clean(params.get("q")),
     status: EXAMS_BROWSE_STATUS_FILTERS.includes(status) ? status : DEFAULT_STATUS,
     eligibility: EXAMS_BROWSE_ELIGIBILITY.includes(eligibility) ? eligibility : "",
+    // One job area; the earlier comma-separated multi-selection is not a filter this list applies.
+    interest: /^[a-z0-9-]+$/.test(interest) && interest !== "all" ? interest : "",
     cursor: clean(params.get("cursor"), EXAMS_BROWSE_LIMITS.cursorMaximumLength),
   };
 }
@@ -69,6 +74,7 @@ export function examsHref(state, { set = {}, drop = [] } = {}) {
   if (next.q) params.set("q", next.q);
   if (next.status && next.status !== DEFAULT_STATUS) params.set("status", next.status);
   if (next.eligibility) params.set("eligibility", next.eligibility);
+  if (next.interest) params.set("interest", next.interest);
   if (next.cursor) params.set("cursor", next.cursor);
   const query = params.toString();
   return `${EXAMS_PAGE_ROUTE}${query ? `?${query}` : ""}`;
@@ -79,6 +85,7 @@ export function examsCapabilityInput(state, { asOf } = {}) {
     ...(state.q ? { query: state.q } : {}),
     status: state.status || DEFAULT_STATUS,
     ...(state.eligibility ? { eligibility: state.eligibility } : {}),
+    ...(state.interest ? { interest: state.interest } : {}),
     ...(asOf ? { asOf } : {}),
     ...(state.cursor ? { cursor: state.cursor } : {}),
   };
@@ -131,19 +138,27 @@ function renderStatusBar(state, result) {
   return `<nav class="cap-hub-tabs cap-stage-bar" aria-label="Application status">${items.join("")}</nav>`;
 }
 
-function renderFilterForm(state) {
-  const options = [`<option value="">Anyone</option>`, ...EXAMS_BROWSE_ELIGIBILITY.map((value) => `<option value="${esc(value)}"${state.eligibility === value ? " selected" : ""}>${esc(ELIGIBILITY_LABELS[value])}</option>`)].join("");
-  return `<form class="cap-filter-bar cap-contracts-form" method="get" action="${EXAMS_PAGE_ROUTE}" role="search" aria-label="Filter exams">${state.status !== DEFAULT_STATUS ? `<input type="hidden" name="status" value="${esc(state.status)}">` : ""}<div class="cap-filter-grid"><div class="cap-field cap-field-wide"><label for="exams-q">Keyword</label><input id="exams-q" type="search" name="q" value="${esc(state.q)}" placeholder="nurse, inspector, 7316"></div><div class="cap-field"><label for="exams-eligibility">Who can apply</label><select id="exams-eligibility" name="eligibility">${options}</select></div><div class="cap-field cap-field-action"><button type="submit" class="cap-button">Apply filters</button></div></div></form>`;
+function renderFilterForm(state, result) {
+  const options = [`<option value="">All exams</option>`, ...EXAMS_BROWSE_ELIGIBILITY.map((value) => `<option value="${esc(value)}"${state.eligibility === value ? " selected" : ""}>${esc(ELIGIBILITY_LABELS[value])}</option>`)].join("");
+  const areas = [...(result.interests || [])];
+  if (state.interest && !areas.some((area) => area.id === state.interest)) areas.push({ id: state.interest, label: state.interest });
+  const interestOptions = [`<option value="">All job areas</option>`, ...areas.map((area) => `<option value="${esc(area.id)}"${state.interest === area.id ? " selected" : ""}>${esc(area.label)}</option>`)].join("");
+  return `<form class="cap-filter-bar cap-contracts-form" method="get" action="${EXAMS_PAGE_ROUTE}" role="search" aria-label="Filter exams">${state.status !== DEFAULT_STATUS ? `<input type="hidden" name="status" value="${esc(state.status)}">` : ""}<div class="cap-filter-grid"><div class="cap-field cap-field-wide"><label for="exams-q">Keyword</label><input id="exams-q" type="search" name="q" value="${esc(state.q)}" placeholder="nurse, inspector, 7316"></div><div class="cap-field"><label for="exams-eligibility">Who can apply</label><select id="exams-eligibility" name="eligibility">${options}</select></div><div class="cap-field cap-field-long"><label for="exams-interest">Job area</label><select id="exams-interest" name="interest">${interestOptions}</select></div><div class="cap-field cap-field-action"><button type="submit" class="cap-button">Apply filters</button></div></div></form>`;
 }
 
-function renderChips(state) {
+function interestLabel(result, id) {
+  return (result.interests || []).find((area) => area.id === id)?.label || id;
+}
+
+function renderChips(state, result) {
   const chips = [
     state.q ? { label: `Keyword: ${state.q}`, href: examsHref(state, { drop: ["q", "cursor"] }) } : null,
     state.eligibility ? { label: `Who can apply: ${ELIGIBILITY_LABELS[state.eligibility]}`, href: examsHref(state, { drop: ["eligibility", "cursor"] }) } : null,
+    state.interest ? { label: `Job area: ${interestLabel(result, state.interest)}`, href: examsHref(state, { drop: ["interest", "cursor"] }) } : null,
   ].filter(Boolean);
   if (!chips.length) return "";
   const items = chips.map((chip) => `<li><a class="cap-chip" href="${esc(chip.href)}" aria-label="${esc(`Remove filter: ${chip.label}`)}">${esc(chip.label)}<span class="cap-chip-x" aria-hidden="true"> ×</span></a></li>`).join("");
-  const clear = chips.length > 1 ? `<li><a class="cap-chip cap-chip-clear" href="${esc(examsHref(state, { drop: ["q", "eligibility", "cursor"] }))}">Clear all filters</a></li>` : "";
+  const clear = chips.length > 1 ? `<li><a class="cap-chip cap-chip-clear" href="${esc(examsHref(state, { drop: ["q", "eligibility", "interest", "cursor"] }))}">Clear all filters</a></li>` : "";
   return `<ul class="cap-chip-row" aria-label="Active filters">${items}${clear}</ul>`;
 }
 
@@ -154,6 +169,7 @@ function renderEmpty(state, result) {
   const removals = [
     state.q ? `<li><a href="${esc(examsHref(state, { drop: ["q", "cursor"] }))}">Remove keyword ${esc(state.q)}</a></li>` : "",
     state.eligibility ? `<li><a href="${esc(examsHref(state, { drop: ["eligibility", "cursor"] }))}">Remove who can apply</a></li>` : "",
+    state.interest ? `<li><a href="${esc(examsHref(state, { drop: ["interest", "cursor"] }))}">Remove job area</a></li>` : "",
     state.status !== "all" ? `<li><a href="${esc(examsHref(state, { set: { status: "all" }, drop: ["cursor"] }))}">Show every exam</a></li>` : "",
   ].join("");
   return `<section class="cap-empty" aria-labelledby="exams-empty-title" data-empty-reason="no-match"><h2 id="exams-empty-title">No exams match this selection</h2><p>No exam in this list matches every filter shown above.</p>${removals ? `<ul class="cap-empty-links">${removals}</ul>` : ""}</section>`;
@@ -200,7 +216,7 @@ export function renderExamsCapabilityPage(result, opts = {}) {
   const href = examsHref(state);
   const xmlHref = `${href}${href.includes("?") ? "&" : "?"}format=xml`;
   const unavailable = result.availability === "unavailable";
-  const body = `<link rel="stylesheet" href="${esc(`${opts.assetPrefix || "/"}contracts-capability.css`)}"><header class="cap-header"><div><h1>Exams</h1><p class="cap-subtitle">Civil-service exams from DCAS, soonest deadline first.</p></div></header><div data-exams-region data-browse-facet="exams">${unavailable ? "" : `${renderStatusBar(state, result)}${renderFilterForm(state)}${renderChips(state)}${renderCount(result)}`}${rows.length ? `<ul class="cap-list" data-exams-list>${rows.map(renderRow).join("")}</ul>` : renderEmpty(state, result)}${renderPagination(state, result)}${unavailable ? "" : renderSourceCheck(result)}</div>`;
+  const body = `<link rel="stylesheet" href="${esc(`${opts.assetPrefix || "/"}contracts-capability.css`)}"><header class="cap-header"><div><h1>Exams</h1><p class="cap-subtitle">Civil-service exams from DCAS, soonest deadline first.</p></div></header><div data-exams-region data-browse-facet="exams">${unavailable ? "" : `${renderStatusBar(state, result)}${renderFilterForm(state, result)}${renderChips(state, result)}${renderCount(result)}`}${rows.length ? `<ul class="cap-list" data-exams-list>${rows.map(renderRow).join("")}</ul>` : renderEmpty(state, result)}${renderPagination(state, result)}${unavailable ? "" : renderSourceCheck(result)}</div>`;
   return renderCapabilityPageShell({
     route: EXAMS_PAGE_ROUTE,
     title: "Exams",

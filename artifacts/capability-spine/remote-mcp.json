@@ -379,7 +379,7 @@
     },
     {
       "adapter_id": "mcp.browse_rules@1",
-      "adapter_semantic_sha256": "b5f082734e5497b67f8590f2d5acddfa8d2a15fae07fc07645ce7c7e31adde79",
+      "adapter_semantic_sha256": "3420f9e1e0f53d5bd0f1291aeed4a610488bcbda0c0b36c7e49dcb28eaaba902",
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -396,7 +396,7 @@
       },
       "calls": 1,
       "capability_reference": "rules.browse@1",
-      "direct_semantic_sha256": "b5f082734e5497b67f8590f2d5acddfa8d2a15fae07fc07645ce7c7e31adde79",
+      "direct_semantic_sha256": "3420f9e1e0f53d5bd0f1291aeed4a610488bcbda0c0b36c7e49dcb28eaaba902",
       "name": "browse_rules",
       "operation_class": "read",
       "parity": "pass",
@@ -407,7 +407,7 @@
     },
     {
       "adapter_id": "mcp.browse_exams@1",
-      "adapter_semantic_sha256": "460794f375957bcebbc621b1fab3940b9008be03474b8caa734c514bc6b64115",
+      "adapter_semantic_sha256": "61addefa547e2c89e32198a096300dc6ec0d784d62dfb5ec66566c0d722ee5e0",
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -424,7 +424,7 @@
       },
       "calls": 1,
       "capability_reference": "exams.browse@1",
-      "direct_semantic_sha256": "460794f375957bcebbc621b1fab3940b9008be03474b8caa734c514bc6b64115",
+      "direct_semantic_sha256": "61addefa547e2c89e32198a096300dc6ec0d784d62dfb5ec66566c0d722ee5e0",
       "name": "browse_exams",
       "operation_class": "read",
       "parity": "pass",

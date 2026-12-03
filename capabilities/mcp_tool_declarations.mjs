@@ -360,6 +360,7 @@ const RULES_BROWSE_OUTPUT_SCHEMA = Object.freeze({
     total_matches: { type: ["integer", "null"], minimum: 0 },
     stage_counts: { type: ["object", "null"] },
     agencies: { type: ["array", "null"], items: { type: "object" } },
+    related_language: { type: ["object", "null"] },
     pagination: { type: ["object", "null"] },
     filters: { type: ["object", "null"] },
     coverage: { type: ["object", "null"] },
@@ -376,6 +377,7 @@ const EXAMS_BROWSE_OUTPUT_SCHEMA = Object.freeze({
     results: { type: ["array", "null"], maxItems: EXAMS_BROWSE_LIMITS.maximum, items: { type: "object" } },
     total_matches: { type: ["integer", "null"], minimum: 0 },
     status_counts: { type: ["object", "null"] },
+    interests: { type: ["array", "null"], items: { type: "object" } },
     pagination: { type: ["object", "null"] },
     filters: { type: ["object", "null"] },
     source_check: { type: ["object", "null"] },
@@ -744,7 +746,7 @@ const MCP_REGISTERED_AND_PILOT_TOOLS = [
   },
   {
     name: "browse_rules",
-    description: "Browse agency rulemaking notices from the committed Rules read model, newest first. Titles are returned readable with the publisher's raw_title retained; each notice carries a rulemaking stage (proposal, public_process, adoption, effective, other), stage counts describe the selection, and results are paged by an opaque cursor.",
+    description: "Browse agency rulemaking notices from the committed Rules read model, newest first. Titles are returned readable with the publisher's raw_title retained; each notice carries a rulemaking stage (proposal, public_process, adoption, effective, other), stage counts describe the selection, reviewed related-language matches are returned for a keyword they cover, and results are paged by an opaque cursor.",
     inputSchema: {
       type: "object", additionalProperties: false,
       properties: {
@@ -767,6 +769,7 @@ const MCP_REGISTERED_AND_PILOT_TOOLS = [
         query: { type: "string", maxLength: EXAMS_BROWSE_LIMITS.filterMaximumLength, description: "Keywords that must all appear in the exam title or number." },
         status: { type: "string", enum: [...EXAMS_BROWSE_STATUS_FILTERS], default: "current", description: "current is open plus upcoming." },
         eligibility: { type: "string", enum: [...EXAMS_BROWSE_ELIGIBILITY] },
+        interest: { type: "string", maxLength: EXAMS_BROWSE_LIMITS.filterMaximumLength, description: "Job area id as listed in the interests facet, for example public-safety." },
         as_of: { type: "string", pattern: "^\\d{4}-\\d{2}-\\d{2}$", description: "Civil day the status is read on; defaults to the day the schedule was last read." },
         limit: { type: "integer", minimum: EXAMS_BROWSE_LIMITS.minimum, maximum: EXAMS_BROWSE_LIMITS.maximum, default: EXAMS_BROWSE_LIMITS.default },
         cursor: { type: "string", maxLength: EXAMS_BROWSE_LIMITS.cursorMaximumLength, description: "Opaque cursor returned by the previous page; repeat the same filters." },
