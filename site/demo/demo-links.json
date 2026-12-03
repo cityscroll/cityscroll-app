@@ -417,7 +417,27 @@
             "selector": "#rulesfeed .loading"
           }
         ]
-      }
+      },
+      "localOnly": true
+    },
+    {
+      "id": "scenario-hearings-document",
+      "url": "#rules",
+      "feature": "scenario-hearings",
+      "description": "Start the hearings path with published agency rules ready to review.",
+      "expectations": {
+        "visible": [
+          {
+            "selector": "[data-rules-list] .cap-row .cap-row-title a"
+          }
+        ],
+        "notVisible": [
+          {
+            "selector": ".cap-empty"
+          }
+        ]
+      },
+      "productionOnly": true
     },
     {
       "id": "scenario-city-career",
@@ -527,13 +547,45 @@
             "equals": "BRONX CURB"
           }
         ]
-      }
+      },
+      "localOnly": true
+    },
+    {
+      "id": "rules-hearing-affected-area-document",
+      "url": "#rules?q=CWZ",
+      "feature": "rules-hearing-location",
+      "description": "Show a rule with the boroughs it affects (Brooklyn, Manhattan and Queens commercial waste zone dates) rather than only the agency's office.",
+      "expectations": {
+        "visible": [
+          {
+            "selector": "[data-rules-list] .cap-row",
+            "text": "CWZ"
+          },
+          {
+            "selector": "[data-rules-list] .cap-place",
+            "text": "Brooklyn"
+          }
+        ],
+        "notVisible": [
+          {
+            "selector": ".cap-empty"
+          }
+        ],
+        "states": [
+          {
+            "selector": "#rules-q",
+            "property": "value",
+            "equals": "CWZ"
+          }
+        ]
+      },
+      "productionOnly": true
     },
     {
       "id": "rules-lifecycle-spine",
       "url": "#notice/20260714029",
       "feature": "rules-lifecycle-spine",
-      "description": "Show the phase-grouped rule lifecycle (proposal \u2192 public process \u2192 adoption \u2192 effective) on a commercial-meter parking rule notice.",
+      "description": "Show the phase-grouped rule lifecycle (proposal → public process → adoption → effective) on a commercial-meter parking rule notice.",
       "expectations": {
         "visible": [
           {
@@ -1080,7 +1132,7 @@
       "id": "mwbe-goal-chips-solicitation",
       "url": "#notice/20260720022",
       "feature": "mwbe-goal-chips",
-      "description": "DOT REI solicitation with Admin Code \u00a76-129 M/WBE goal 30% and 27-day response floor chips on notice detail.",
+      "description": "DOT REI solicitation with Admin Code §6-129 M/WBE goal 30% and 27-day response floor chips on notice detail.",
       "expectations": {
         "visible": [
           {

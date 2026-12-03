@@ -1,0 +1,21 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/meetings-capability-document",
+  "status": "implemented",
+  "fingerprint": "meetings-capability-document.v1",
+  "updated_at": "2026-12-02T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "meetings-capability-page-projection",
+      "path": "site/meetings_capability_page.mjs"
+    },
+    {
+      "id": "meetings-capability-page-island",
+      "path": "site/meetings_island.mjs"
+    },
+    {
+      "id": "meetings-capability-page-contract-test",
+      "path": "test/meetings_capability_page.test.mjs"
+    }
+  ]
+}

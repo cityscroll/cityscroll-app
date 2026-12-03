@@ -134,10 +134,12 @@ trail, so a direct load renders no traversal bar ([`site/traversal_path.mjs`](si
 [`test/data_hub_masthead.test.mjs`](test/data_hub_masthead.test.mjs) reads the emitted documents to hold
 both, and the browser geometry gate runs against the built site.
 
-Long lists open on a bounded page. The hydrated Meetings list writes 12 cards and a native
-"Show 24 more" button; both counts are multiples of 12 so a card grid of one to four columns ends
-on a whole row and never leaves one tall card beside an empty column. Search, filters, counts and
-export keep reading every match, and the window restarts when the filters change ([`site/list_window.mjs`](site/list_window.mjs),
+Long lists open on a bounded page. The Meetings list at `/browse/meetings/` is one page of 25 rows
+and a "Next 25" link (the Meetings document below). The hydrated Meetings lens that remains in the
+application shell writes 12 cards and a native "Show 24 more" button; both counts are multiples of 12
+so a card grid of one to four columns ends on a whole row and never leaves one tall card beside an
+empty column. Search, filters, counts and export keep reading every match, and the window restarts
+when the filters change ([`site/list_window.mjs`](site/list_window.mjs),
 [`test/list_window.test.mjs`](test/list_window.test.mjs)). A card states a fact once: a Meetings card
 leaves out an agency tag that repeats its heading and a venue line the attend guide already carries,
 and an Exams card carries one status badge ("Open now · 12 days left") with the fee and salary in
@@ -152,14 +154,18 @@ leaked tag or timestamp, a jammed label and count, a labelled filter row that ho
 large blank region (half a viewport of one side of the content column left unpainted); entity routes
 are chosen by rule from the read models, so a record leaving its publisher window cannot fail it.
 
-The static Meetings document opens on what is next. The shared read model is newest-first, and a
-community calendar can publish a recurring series years ahead, so the document orders its rows
-soonest first within one year of the as-of day, then held meetings most recent first, then meetings
-dated beyond that year, then undated rows ([`orderMeetingsByUpcomingFirst`](site/meetings_explorer.mjs),
-[`test/meetings_default_order.test.mjs`](test/meetings_default_order.test.mjs)). No row is dropped or
-re-dated, so counts and calendar export still read every occurrence the publisher lists; the browser
-gate fails a list whose first meeting is dated more than a year out. A static list document spans
-the content column and flows its records as the hydrated card grid does
+Meetings open on what is next. The shared read model is newest-first, and a community calendar can
+publish a recurring series years ahead, so a list orders its rows soonest first within one year of
+the as-of day, then held meetings most recent first, then meetings dated beyond that year, then
+undated rows. The `/browse/meetings/` document gets that order from the `upcoming_first` order of
+`meetings.browse@1` ([`orderMeetingsUpcomingFirst`](capabilities/meetings.mjs)); the static browse
+document and the agency constellation edge lists keep using
+[`orderMeetingsByUpcomingFirst`](site/meetings_explorer.mjs), and a test holds the two equal on the
+same rows ([`test/meetings_default_order.test.mjs`](test/meetings_default_order.test.mjs),
+[`test/meetings_capability_page.test.mjs`](test/meetings_capability_page.test.mjs)). No row is dropped
+or re-dated, so counts and calendar export still read every occurrence the publisher lists; the
+browser gate fails a list whose first meeting is dated more than a year out. A static list document
+spans the content column and flows its records as the hydrated card grid does
 ([`site/browse.css`](site/browse.css)), and a filter label stays hidden until its row has options, so
 a document with scripting off never shows a label over an empty row.
 
@@ -218,10 +224,43 @@ one pay line built only from a published fee and salary (an unpublished one is o
 zero), and one application window. No date is supplied that DCAS did not publish. The date the DCAS
 open-exam schedule was last checked is always on the page and is marked stale once it is older than that
 source's own refresh window. The Rules agency filter is a display name served as written; the legacy
-agency-to-facet rewrite does not apply to the route. [`test/rules_exams_capability_pages.test.mjs`](test/rules_exams_capability_pages.test.mjs)
+agency-to-facet rewrite does not apply to the route. The Exams document is the published civil-service
+exam guide, so it keeps the stable `#career-guide` anchor around the guide and `#career-results` around
+its exam cards (`.career-card[data-status]`), the selectors the public demo-link contract and the
+post-deploy smoke wait on; nothing else of the browser application comes with them, and the Rules
+demo link reads `[data-rules-list]` rows instead of the retired feed. A rule notice that carries a stamped
+affected area returns its boroughs as `places` in `rules.browse@1`, so the Rules document, the XML view
+and the MCP tool all name them ("Affects Brooklyn"), and a citywide rule names none; the
+`rules-hearing-affected-area` demo link opens the commercial waste zone notices, whose affected boroughs
+differ from the agency's office.
+[`test/rules_exams_capability_pages.test.mjs`](test/rules_exams_capability_pages.test.mjs)
 holds the projections, the parity, the byte budgets and the edge routes, and
 `node tools/verify_capability_ui_tier1.mjs --base <built-site-server> --routes /browse/rules/ /browse/exams/`
 audits the served documents without a browser.
+
+The Meetings list at `/browse/meetings/` is a server-rendered document projected from one
+`meetings.browse@1` read over the committed shared meeting read model
+([`site/meetings_capability_page.mjs`](site/meetings_capability_page.mjs)). The capability owns every
+fact the page prints: it pages 25 meetings by default with an opaque `next_cursor`, the `total_count`
+and the `offset` of the page, and it reduces each row to one `display_title`, one `venue_display` and
+one observed `process_stage`, so a title typed twice or a venue that restates its own address is
+emitted once to the MCP tool, the semantic XML view and the page alike. The page asks for the
+whole read model, past community-board meetings kept as retained details included, so the page total
+equals the count of every row the read model holds, and the stage pills count that same list under
+every other filter (`coverage.stage_counts`), so "Scheduled · 59" and the page total cannot disagree.
+The published read model is built without the Board of Standards and Appeals calendar that the earlier
+document was built with, so the edge appends the committed calendar's sessions through the model's own
+normalizer ([`withBsaSessions`](site/meetings_capability_page.mjs)), never twice, and the same sessions
+open at their `/meetings/` address; the MCP tool still reads the published model alone. The initial
+document holds at most 25 rows and 30 KB; a cursor the read model has outgrown answers with the first
+page and says so. Every active URL filter is one removable chip and one selected control, and a
+parameter the page cannot apply is named rather than dropped. The island
+([`site/meetings_island.mjs`](site/meetings_island.mjs)) swaps the results region or appends the next
+25 in place and falls back to a normal navigation. The static `_site/browse/meetings/` file is no
+longer the answer to that route: `site/pages_edge.mjs` serves the document, and
+[`test/meetings_capability_page.test.mjs`](test/meetings_capability_page.test.mjs) holds the
+projection, the order, the paging, the edge route and the parity with the XML view, while
+`node tools/verify_capability_ui_tier1.mjs` audits the emitted document without a browser.
 
 ## Home cold-load wire budget
 

@@ -37,7 +37,7 @@ const readAssetFrom = (assets) => async (path) => (
 );
 const RULES_ASSETS = { "/data/rules_semantic_lane.json": LANE };
 const visible = (html) => html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-const rowsOf = (html) => [...html.matchAll(/<li class="cap-row"[\s\S]*?<\/li>/g)].map((match) => match[0]);
+const rowsOf = (html) => [...html.matchAll(/<li class="cap-row[ "][\s\S]*?<\/li>/g)].map((match) => match[0]);
 
 async function rulesPage(query = "", model = RULES_MODEL) {
   const { state, result } = await loadRulesPage(parseRulesQuery(query), { readAsset: readAssetFrom({ ...RULES_ASSETS, "/data/rules_domain_observations.json": model }) });
@@ -161,6 +161,26 @@ test("Rules ids, titles and counts are the same in the capability result, the XM
   }
 });
 
+test("a rule that affects named boroughs carries them in the capability result, the XML view and the document", async () => {
+  const { result, html, xml } = await rulesPage("q=CWZ");
+  assert.ok(result.results.length > 0, "the committed rules window holds a commercial waste zone notice");
+  const local = result.results.filter((row) => row.places.length > 0);
+  assert.ok(local.length > 0, "a notice with a stamped affected area names its boroughs");
+  for (const row of local) {
+    const card = rowsOf(html).find((item) => item.includes(`data-id="${row.id}"`));
+    for (const place of row.places) {
+      assert.match(card, new RegExp(`<span class="cap-signal cap-place">${place}</span>`));
+      assert.match(xml, new RegExp(`<item index="\\d+">${place}</item>`));
+    }
+  }
+  const all = (await rulesPage("")).result.results;
+  assert.ok(all.every((row) => Array.isArray(row.places)));
+  for (const row of all.filter((item) => item.places.length === 0)) {
+    assert.doesNotMatch(rowsOf((await rulesPage("")).html).find((item) => item.includes(`data-id="${row.id}"`)) || "", /cap-place/, "a citywide rule shows no place");
+    break;
+  }
+});
+
 test("Rules paging is bounded to 25, links both ways, and keeps every filter", async () => {
   const first = await rulesPage("");
   assert.equal(first.result.results.length, 25);
@@ -261,9 +281,23 @@ test("the Exams document passes the Tier 1 audit within 30 KB, in one capability
     assert.ok(!html.includes("◆"));
     assert.match(html, /data-capability-ref="exams\.browse@1"/);
     assert.match(html, /data-browse-surface="exams"/, "the Browse collection marker the entry links check for");
-    assert.doesNotMatch(html, /id="career-|app\/main\.mjs/);
+    // The published guide anchors stay; nothing else of the browser application comes with them.
+    assert.deepEqual([...html.matchAll(/id="(career-[a-z-]+)"/g)].map((m) => m[1]).sort(), ["career-guide", "career-results"], query);
+    assert.doesNotMatch(html, /app\/main\.mjs/);
     assert.doesNotMatch(html, /<script\b/);
   }
+});
+
+test("the civil-service exam guide stays reachable: #career-guide holds #career-results and its exam cards", async () => {
+  const { html } = await examsPage("");
+  assert.match(html, /<div id="career-guide" data-exams-region/);
+  const results = html.match(/<div id="career-results">([\s\S]*?)<\/div>(?=<nav class="cap-pagination"|<p class="cap-(?:provenance|note)"|<\/div>)/)?.[1] || "";
+  const cards = results.match(/<li class="cap-row career-card" data-id="[^"]+" data-status="[a-z_]+">/g) || [];
+  assert.ok(cards.length > 0 && cards.length <= 25, `${cards.length} cards in #career-results`);
+  assert.doesNotMatch(results, /career-empty|class="loading"/);
+  const empty = (await examsPage("q=zzzz-no-match")).html;
+  assert.match(empty, /<div id="career-results"><section class="cap-empty"/);
+  assert.doesNotMatch(empty, /career-card/);
 });
 
 test("Exam ids, titles and counts are the same in the capability result, the XML view and the document", async () => {

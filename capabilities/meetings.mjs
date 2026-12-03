@@ -1,6 +1,7 @@
 import { evaluateMeetingAvailabilityRows } from "./meeting_availability.mjs";
 import { attendanceModeForRecord, MEETINGS_ATTENDANCE_MODES } from "./meetings_attendance.mjs";
 import { scheduleHasExactTime } from "../site/meeting_temporal_evidence.mjs";
+import { meetingObservedState, observedMeetingStage } from "./meeting_process_profile.mjs";
 
 // Transport-neutral contract for one source-qualified meeting from the
 // materialized shared meeting read model. The UI, HTTP, and MCP adapters all
@@ -36,6 +37,10 @@ export const MEETINGS_BROWSE_LIMITS = Object.freeze({
   default: 25,
 });
 export const MEETINGS_BROWSE_AVAILABILITY = Object.freeze(["complete", "empty", "unavailable"]);
+export const MEETINGS_BROWSE_ORDERS = Object.freeze(["date", "upcoming_first"]);
+export const MEETINGS_BROWSE_STAGES = Object.freeze(["scheduled", "agenda", "held", "outcomes", "unstaged"]);
+/** How far past the as-of day a dated meeting still counts as upcoming (recurring calendars publish years ahead). */
+export const MEETINGS_UPCOMING_HORIZON_DAYS = 366;
 export const MEETINGS_BROWSE_ACTIVITY = Object.freeze(["observe", "attend", "speak"]);
 export const MEETINGS_BROWSE_SPEAKING_RIGHTS = Object.freeze(["allowed", "not_allowed", "requires_registration", "unknown"]);
 export const MEETINGS_BROWSE_OBSERVER_ACCESS = Object.freeze(["remote", "in_person", "watch_only", "unknown"]);
@@ -44,13 +49,19 @@ export const MEETINGS_BROWSE_REPRESENTATIONS = Object.freeze([
   Object.freeze({ id: "text-summary", mediaType: "text/plain", projection: "bounded meeting browse summary" }),
 ]);
 
+// Inputs beyond the public MCP schema, used by the server-rendered Meetings page
+// (site/meetings_capability_page.mjs) and documented in ARCHITECTURE.md:
+//   order       "date" (oldest first, default) or "upcoming_first"
+//   stage       observed process stage; coverage.stage_counts reports every stage
+// Output rows additionally carry display_title, venue_display and process_stage, and
+// pagination carries total_count and offset.
 // Keep the helper names scoped to this capability's public module. The legacy
 // inline reconstruction flattens helper modules into one classic script.
 const MEETING_INPUT_FIELDS = new Set(["meetingId"]);
 const MEETINGS_BROWSE_INPUT_FIELDS = new Set([
   "from", "to", "dateFrom", "dateTo", "availability", "attendanceModes", "attendance",
   "activity", "speakingRights", "observerAccess", "sourceContractId", "sourceSystem",
-  "institution", "body", "agency", "communityBoard", "geography", "placeScope", "query", "textQuery", "status", "limit", "cursor",
+  "institution", "body", "agency", "communityBoard", "geography", "placeScope", "query", "textQuery", "status", "stage", "order", "limit", "cursor",
 ]);
 const MEETING_SHARED_READ_MODEL_SCHEMA = "cityscroll.shared_meeting_read_model.v1";
 
@@ -217,11 +228,117 @@ function rowText(row) {
     .filter(Boolean).join(" ").toLowerCase();
 }
 
+// A meeting's structured affected area names its boroughs and districts even
+// when its free text does not (a City Record notice gives only a street address).
+function affectedAreaText(row) {
+  const area = row?.affected_area;
+  if (!area || typeof area !== "object") return "";
+  return [area.boroughs, area.neighborhoods, area.community_districts, area.community_boards]
+    .flatMap((list) => (Array.isArray(list) ? list : []))
+    .filter((value) => typeof value === "string")
+    .join(" ")
+    .toLowerCase();
+}
+
 function observerAccessForRow(row) {
   if (row?.observer_access?.remote_join_url || row?.remote_join_url) return "remote";
   if (row?.observer_access?.watch_url) return "watch_only";
   if (row?.venue?.name || row?.venue?.address) return "in_person";
   return "unknown";
+}
+
+// ---------------------------------------------------------------------------
+// Row normalization shared by every consumer of meetings.browse@1.
+//
+// A publisher row can carry the same words in several fields: a calendar title
+// typed twice, a venue name that already contains the street address. Each
+// result row therefore carries one canonical `display_title`, one canonical
+// `venue_display` and one `process_stage`, so the MCP tool, the semantic XML
+// view and the server-rendered page each print a title and a venue once.
+
+const collapse = (value) => String(value ?? "").replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim();
+const fold = (value) => collapse(value).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+/** One readable title: whitespace collapsed and a title typed twice in a row reduced to one. */
+export function meetingDisplayTitle(row) {
+  const text = collapse(row?.title || row?.short_title || "");
+  if (!text) return "";
+  const doubled = text.match(/^(.{4,}?)\s*(?:[-–—:|/]\s*)?\1$/i);
+  return doubled ? doubled[1].trim() : text;
+}
+
+/**
+ * One venue line. The name and the address are kept only as far as each adds
+ * words the other lacks: an address inside the name (or the reverse) collapses
+ * to the longer text, and a street already named in the venue name is not
+ * repeated when the rest of the address is appended.
+ */
+export function meetingVenueDisplay(row) {
+  const venue = row?.venue && typeof row.venue === "object" ? row.venue : {};
+  const street = [row?.street_address_1, row?.street_address_2].map(collapse).filter(Boolean).join(", ");
+  const address = collapse(venue.address) || [street, collapse(row?.city), collapse(row?.state), collapse(row?.zip_code)].filter(Boolean).join(", ");
+  const name = collapse(venue.name || venue.building || row?.building_name);
+  const title = fold(meetingDisplayTitle(row));
+  let line;
+  if (!name) line = address;
+  else if (!address) line = name;
+  else {
+    const n = fold(name);
+    const a = fold(address);
+    if (n === a || n.includes(a)) line = name;
+    else if (a.includes(n)) line = address;
+    else {
+      const [first, ...rest] = address.split(/\s*,\s*/);
+      line = n.includes(fold(first)) ? [name, ...rest].join(", ") : `${name}, ${address}`;
+    }
+  }
+  return line && fold(line) !== title ? line : "";
+}
+
+/** Observed process stage of one meeting: scheduled, agenda, held, outcomes, or unstaged. */
+export function meetingStageKey(row) {
+  return observedMeetingStage(meetingObservedState(row)) || "unstaged";
+}
+
+function isoDayOf(value) {
+  const match = String(value ?? "").match(/^(\d{4}-\d{2}-\d{2})/);
+  return match ? match[1] : null;
+}
+
+/**
+ * Default reading order for a list: meetings within the upcoming horizon
+ * soonest first, then meetings already held most recent first, then meetings
+ * dated beyond the horizon, then undated rows. Rows are never dropped and ties
+ * keep their incoming order. Without an as-of day the rows are returned as given.
+ */
+export function orderMeetingsUpcomingFirst(rows, asOf) {
+  const list = Array.isArray(rows) ? rows : [];
+  const today = isoDayOf(asOf);
+  if (!today) return list;
+  const horizon = new Date(`${today}T00:00:00Z`);
+  horizon.setUTCDate(horizon.getUTCDate() + MEETINGS_UPCOMING_HORIZON_DAYS);
+  const horizonDay = horizon.toISOString().slice(0, 10);
+  const band = (day) => (!day ? 3 : day < today ? 1 : day <= horizonDay ? 0 : 2);
+  return list
+    .map((row, index) => {
+      const day = isoDayOf(row?.event_date);
+      return { row, index, day, band: band(day) };
+    })
+    .sort((a, b) => {
+      if (a.band !== b.band) return a.band - b.band;
+      if (a.day !== b.day && a.day && b.day) return a.band === 1 ? b.day.localeCompare(a.day) : a.day.localeCompare(b.day);
+      return a.index - b.index;
+    })
+    .map((item) => item.row);
+}
+
+function withDisplayFields(row) {
+  return {
+    ...row,
+    display_title: meetingDisplayTitle(row) || "Meeting",
+    venue_display: meetingVenueDisplay(row) || null,
+    process_stage: meetingStageKey(row),
+  };
 }
 
 function browseModelRows(model) {
@@ -263,6 +380,8 @@ function browseFilters(input) {
     geography: input.geography,
     query: input.query,
     status: input.status,
+    ...(input.stage ? { stage: input.stage } : {}),
+    ...(input.order && input.order !== "date" ? { order: input.order } : {}),
   };
 }
 
@@ -300,6 +419,8 @@ export function normalizeMeetingsBrowseInput(input = {}) {
     geography: browseString(input.geography ?? input.placeScope, "geography"),
     query: browseString(input.query ?? input.textQuery, "query"),
     status: browseString(input.status, "status"),
+    stage: browseEnum(input.stage, "stage", MEETINGS_BROWSE_STAGES),
+    order: browseEnum(input.order, "order", MEETINGS_BROWSE_ORDERS) || "date",
     limit: input.limit == null ? MEETINGS_BROWSE_LIMITS.default : input.limit,
     cursor: input.cursor == null ? null : input.cursor,
   };
@@ -418,7 +539,8 @@ export function meetingsBrowseFromModel(model, input = {}) {
     if (normalized.body && (row.board_name || row.source_system || row.agency) !== normalized.body) return false;
     if (normalized.agency && row.agency !== normalized.agency) return false;
     if (normalized.communityBoard && String(row.board_id || "") !== normalized.communityBoard.replace(/^community-board:/, "")) return false;
-    if (normalized.geography && !rowText(row).includes(normalized.geography.toLowerCase())) return false;
+    if (normalized.geography && !rowText(row).includes(normalized.geography.toLowerCase())
+      && !affectedAreaText(row).includes(normalized.geography.toLowerCase())) return false;
     if (normalized.query && !rowText(row).includes(normalized.query.toLowerCase())) return false;
     if (normalized.activity && row.activity !== normalized.activity) return false;
     if (normalized.speakingRights && (row.speaking_rights || "unknown") !== normalized.speakingRights) return false;
@@ -428,12 +550,20 @@ export function meetingsBrowseFromModel(model, input = {}) {
     return true;
   }).sort((left, right) => dateForRow(left).localeCompare(dateForRow(right)) || left.meeting_id.localeCompare(right.meeting_id));
   const modelAsOf = model.freshness?.checked_at || model.generated_at || "1900-01-01";
-  const availability = evaluateMeetingAvailabilityRows(candidates, normalized.availability, { asOf: String(modelAsOf).slice(0, 10) });
-  const matched = availability.rows;
+  const asOfDay = String(modelAsOf).slice(0, 10);
+  const availability = evaluateMeetingAvailabilityRows(candidates, normalized.availability, { asOf: asOfDay });
+  const available = normalized.order === "upcoming_first"
+    ? orderMeetingsUpcomingFirst(availability.rows, asOfDay)
+    : availability.rows;
+  // Stage counts describe the list before the stage filter, so a reader sees
+  // how many meetings each stage holds under every other filter.
+  const stageCounts = Object.fromEntries(MEETINGS_BROWSE_STAGES.map((stage) => [stage, 0]));
+  for (const row of available) stageCounts[meetingStageKey(row)] += 1;
+  const matched = normalized.stage ? available.filter((row) => meetingStageKey(row) === normalized.stage) : available;
   const unknownStart = normalized.availability
     ? availability.counts.unknown_start
     : candidates.filter((row) => !scheduleHasExactTime(row.schedule)).length;
-  const pageRows = matched.slice(offset, offset + normalized.limit);
+  const pageRows = matched.slice(offset, offset + normalized.limit).map(withDisplayFields);
   const nextOffset = offset + pageRows.length;
   const nextCursor = nextOffset < matched.length
     ? encodeCursor({ version: 1, query_key: queryKey, offset: nextOffset })
@@ -444,7 +574,7 @@ export function meetingsBrowseFromModel(model, input = {}) {
     availability: pageRows.length ? "complete" : "empty",
     results: pageRows,
     total_matches: matched.length,
-    pagination: { limit: normalized.limit, returned: pageRows.length, truncated: nextCursor !== null, next_cursor: nextCursor },
+    pagination: { limit: normalized.limit, returned: pageRows.length, truncated: nextCursor !== null, next_cursor: nextCursor, total_count: matched.length, offset },
     filters,
     applied_filters: filters,
     coverage: {
@@ -454,6 +584,7 @@ export function meetingsBrowseFromModel(model, input = {}) {
       matched_rows: matched.length,
       exclusions: { ...availability.counts, unknown_start: unknownStart },
       unknown_start_exclusions: unknownStart,
+      stage_counts: stageCounts,
     },
     freshness: { ...(model.freshness || {}), as_of: model.generated_at || model.freshness?.generated_at || "unknown" },
     error: null,

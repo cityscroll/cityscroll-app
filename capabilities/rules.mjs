@@ -300,9 +300,17 @@ function resultRow(row) {
     stage_source: source,
     notice_type: clean(row.type_of_notice_description, 120) || null,
     published_on: day(row.start_date) || day(row.schedule?.raw_date),
+    // The boroughs a rule affects, from its stamped affected area; a citywide rule names none.
+    places: affectedBoroughs(row),
     notice_href: `/notices/${encodeURIComponent(id)}`,
     source_url: typeof row.source_url === "string" ? row.source_url : null,
   };
+}
+
+function affectedBoroughs(row) {
+  const area = row?.affected_area;
+  if (!area || area.scope === "citywide" || !Array.isArray(area.boroughs)) return [];
+  return [...new Set(area.boroughs.filter((name) => typeof name === "string").map((name) => clean(name, 40)).filter(Boolean))];
 }
 
 function matchesQuery(result, row, query) {
