@@ -12,7 +12,8 @@
     "warehouse:land:documents": "node tools/check_land_filing_document_collector.mjs",
     "warehouse:land:rer": "node tools/check_land_filing_report_extractor.mjs",
     "warehouse:seqra:ingest": "node tools/build_seqra_structured_adapters.mjs && node tools/build_seqra_institutional_signal_adapters.mjs",
-    "backtest:land:filing-evidence": "node tools/build_land_filing_evidence_backtest.mjs --check"
+    "backtest:land:filing-evidence": "node tools/build_land_filing_evidence_backtest.mjs --check",
+    "test:tier1-ui": "node tools/verify_capability_ui_tier1.mjs --self-test && node tools/verify_capability_ui_tier1.mjs --all && node --test test/capability_ui_parity_all.test.mjs"
   },
   "devDependencies": {
     "acorn": "8.19.0"

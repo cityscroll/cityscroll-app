@@ -511,6 +511,15 @@ jobs:
       - name: Sitewide visual hygiene detector regression proof
         if: matrix.family == 'static-standards'
         run: python3 test/functional/visual_hygiene_gate_test.py
+      - name: Capability UI Tier 1 (every capability route, parity, budgets; no browser)
+        if: matrix.family == 'static-standards'
+        # Renders each capability route through the edge worker in process over
+        # the committed read models. This family installs no browser; the one-browser
+        # Tier 2 pass is test/functional/visual_gate_serialized.py on a built site.
+        run: |
+          node tools/verify_capability_ui_tier1.mjs --self-test
+          node tools/verify_capability_ui_tier1.mjs --all
+          python3 test/functional/visual_gate_serialized.py --self-test
       - name: Temp-directory cleanup helper regression proof
         if: matrix.family == 'static-standards'
         run: python3 -m unittest discover -s test -p 'temp_workspace_guard_test.py'

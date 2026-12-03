@@ -152,7 +152,8 @@ test("the Pages edge adds persistent navigation on Browse without a cookie and r
   assert.equal(startRedirect.status, 301);
   assert.equal(startRedirect.headers.get("location"), "/");
 
-  const browse = await pagesEdge.fetch(new Request("https://cityscroll.org/browse/", {
+  // A Browse collection still served as a built file passes through with its own caching.
+  const browse = await pagesEdge.fetch(new Request("https://cityscroll.org/browse/people/", {
     headers: { "If-None-Match": "public" },
   }), env);
   assert.equal(requests[0].headers.get("if-none-match"), null);
@@ -160,4 +161,13 @@ test("the Pages edge adds persistent navigation on Browse without a cookie and r
   const html = await browse.text();
   assert.match(html, /src="\/start\/preview\.mjs"/);
   assert.match(html, /Browse civic records/);
+
+  // The Browse directory is rendered at the edge and gets the same navigation.
+  const directory = await pagesEdge.fetch(new Request("https://cityscroll.org/browse/", {
+    headers: { "If-None-Match": "public" },
+  }), env);
+  assert.equal(directory.status, 200);
+  const directoryHtml = await directory.text();
+  assert.match(directoryHtml, /src="\/start\/preview\.mjs"/);
+  assert.match(directoryHtml, /data-build-rendered="browse-landing"/);
 });

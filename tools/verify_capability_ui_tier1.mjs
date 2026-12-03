@@ -259,11 +259,27 @@ async function main(argv) {
     console.log(JSON.stringify(res, null, 2));
     process.exit(res.ok ? 0 : 1);
   }
+  if (argv.includes("--all")) {
+    const { verifyAllCapabilityRoutes } = await import("./capability_ui_route_matrix.mjs");
+    const res = await verifyAllCapabilityRoutes({ assertCapabilityParity, auditCapabilityHtml, DEFAULT_MAX_HTML_BYTES });
+    const failures = res.routes.flatMap((route) => route.failures);
+    if (argv.includes("--json")) {
+      console.log(JSON.stringify(res, null, 2));
+    } else {
+      for (const route of res.routes) {
+        console.log(`${route.ok ? "ok  " : "FAIL"} ${String(route.status).padEnd(3)} ${String(route.bytes).padStart(6)}B  ${route.route}${route.capability ? `  [${route.capability}]` : ""}`);
+      }
+      for (const retained of res.retained) console.log(`kept ${retained.route}: ${retained.reason}`);
+      for (const failure of failures) console.error(failure);
+      console.log(`${res.routes.length} routes, ${failures.length} failures, ${res.elapsed_ms} ms, network reads: 0, browser: none`);
+    }
+    process.exit(res.ok ? 0 : 1);
+  }
 
   const baseIdx = argv.indexOf("--base");
   const routesIdx = argv.indexOf("--routes");
   if (baseIdx === -1 || routesIdx === -1) {
-    console.error("Usage: node tools/verify_capability_ui_tier1.mjs --self-test | --base <url> --routes <r1> [r2...]");
+    console.error("Usage: node tools/verify_capability_ui_tier1.mjs --self-test | --all [--json] | --base <url> --routes <r1> [r2...]");
     process.exit(2);
   }
   const base = argv[baseIdx + 1].replace(/\/$/, "");
