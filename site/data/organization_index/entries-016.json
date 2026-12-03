@@ -1,4 +1,8 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"a8794d9cf51bc536","shard":16,"first_ordinal":26621,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":16,"first_ordinal":26618,"entries":[
+{"s":"CENTRAL ASHLAG ORGANIZATION","n":[["CENTRAL ASHLAG ORGANIZATION INC",1]],"x":{"irs":{"r":1,"i":["883224233"],"z":["11204"]}}},
+{"s":"CENTRAL ASIAN FOUNDATION","n":[["CENTRAL ASIAN FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["474611888"],"z":["11218"]}}},
+{"s":"CENTRAL ASSEMBLY OF GOD","n":[["CENTRAL ASSEMBLY OF GOD",1]],"x":{"irs":{"r":1,"i":["161479439"],"z":["14845"]}}},
+{"s":"CENTRAL ASSOCIATION FOR THE BLIND","n":[["CENTRAL ASSOCIATION FOR THE BLIND INC",1]],"x":{"irs":{"r":1,"i":["150543587"],"z":["13501"]}}},
 {"s":"CENTRAL ASTORIA LOCAL DEVELOPMENT COALITION","n":[["CENTRAL ASTORIA LOCAL DEVELOPMENT COALITION INCORPORATED",4],["CENTRAL ASTORIA LOCAL DEVELOPMENT COALITION INC.",1]],"x":{"cbr":{"r":3,"a":358933.5,"l":"2024-10-31","i":["CT180620258803097","CT180620258801953","CT180120258801070"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["CENTRAL ASTORIA LOCAL DEVELOPMENT COALITION INC."]},"irs":{"r":1,"i":["112652331"],"z":["11103"]}}},
 {"s":"CENTRAL ASTORIA LOCAL DEVELOPMENT COALITION INCORP","n":[["CENTRAL ASTORIA LOCAL DEVELOPMENT COALITION INCORP",1]],"x":{"ocp":{"r":1,"a":57500,"l":"2021-02-11","i":["20210205114"]}}},
 {"s":"CENTRAL ASTORIA LOCAL DEVELOPMENT COALITION INCORPORATION","n":[["CENTRAL ASTORIA LOCAL DEVELOPMENT COALITION INCORPORATION",1]],"x":{"ocp":{"r":1,"a":26000,"l":"2013-12-27","i":["20131220020"]}}},
@@ -1737,9 +1741,5 @@
 {"s":"CHELSEA OFFICE SYSTEMS","n":[["Chelsea Office Systems, Inc.",1]],"x":{"sbs":{"r":1,"i":["1990"],"z":["10010"],"p":["WBE"]}}},
 {"s":"CHELSEA OPERA","n":[["CHELSEA OPERA INC",1]],"x":{"irs":{"r":1,"i":["201965815"],"z":["10113"]}}},
 {"s":"CHELSEA PIERS FOUNDATION","n":[["CHELSEA PIERS FOUNDATION",1]],"x":{"irs":{"r":1,"i":["133991838"],"z":["10011"]}}},
-{"s":"CHELSEA PIERS L P","n":[["CHELSEA PIERS L.P.",1]],"x":{"dbe":{"r":1,"i":["CHELSEA PIERS L.P."]}}},
-{"s":"CHELSEA POLICY INSTITUTE","n":[["CHELSEA POLICY INSTITUTE",1]],"x":{"irs":{"r":1,"i":["873197935"],"z":["10001"]}}},
-{"s":"CHELSEA RESIDENCE","n":[["CHELSEA RESIDENCE LP",1]],"x":{"dbe":{"r":1,"i":["CHELSEA RESIDENCE LP"]}}},
-{"s":"CHELSEA SCHOOL OF FINE ART","n":[["CHELSEA SCHOOL OF FINE ART",1]],"x":{"irs":{"r":1,"i":["510152330"],"z":["12720"]}}},
-{"s":"CHELSEA SYMPHONY","n":[["CHELSEA SYMPHONY INC",1]],"x":{"irs":{"r":1,"i":["205689445"],"z":["10011"]}}}
+{"s":"CHELSEA PIERS L P","n":[["CHELSEA PIERS L.P.",1]],"x":{"dbe":{"r":1,"i":["CHELSEA PIERS L.P."]}}}
 ]}

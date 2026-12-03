@@ -38,9 +38,7 @@
           "borough-board:brooklyn"
         ],
         "observed_status": "draft_only",
-        "expected_next_stage_id": "ulurp_197c.community_board_review",
-        "published_next_status": "published",
-        "published_next_body": "agency:id:city-planning-commission"
+        "expected_next_stage_id": "ulurp_197c.community_board_review"
       }
     },
     "cpc-vs-observed-2025M0252": {

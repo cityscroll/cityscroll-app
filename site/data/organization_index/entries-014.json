@@ -1,4 +1,7 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"a8794d9cf51bc536","shard":14,"first_ordinal":23317,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":14,"first_ordinal":23314,"entries":[
+{"s":"C Y FOUNDATION","n":[["C & Y FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["043666136"],"z":["11559"]}}},
+{"s":"C Y LIPSCHITZ FAMILY FOUNDATION","n":[["C & Y LIPSCHITZ FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["260848399"],"z":["11204"]}}},
+{"s":"C Y S PROPERTIES","n":[["C Y S PROPERTIES INC",1]],"x":{"irs":{"r":1,"i":["161457922"],"z":["14620"]}}},
 {"s":"C-DIVE L L C","n":[["C-Dive, L.L.C.",1]],"x":{"dol":{"r":1,"i":["26-9YJ9G-CR"],"z":["70361"]}}},
 {"s":"C-FAM","n":[["C-FAM INC",1]],"x":{"irs":{"r":1,"i":["133964076"],"z":["10163"]}}},
 {"s":"C-HP COVE","n":[["C-HP COVE INC",1]],"x":{"irs":{"r":1,"i":["521949584"],"z":["10168"]}}},
@@ -1719,8 +1722,5 @@
 {"s":"CAROLLO ENGINEERS P C","n":[["CAROLLO ENGINEERS P.C.",1]],"x":{"dbe":{"r":1,"i":["CAROLLO ENGINEERS P.C."]}}},
 {"s":"CAROLS KIDS","n":[["CAROLS KIDS",1]],"x":{"irs":{"r":1,"i":["413664649"],"z":["11740"]}}},
 {"s":"CAROLS SENIOR PET SANCTUARY","n":[["CAROLS SENIOR PET SANCTUARY CORP",1]],"x":{"irs":{"r":1,"i":["933084301"],"z":["11705"]}}},
-{"s":"CAROLS UPTOWN HAIR DESIGN","n":[["Carols Uptown Hair Design",1]],"x":{"sbs":{"r":1,"i":["332457"],"z":["10039"],"p":["MBE","WBE"]}}},
-{"s":"CAROLYN A SCHULTZ","n":[["Carolyn A. Schultz",1]],"x":{"sbs":{"r":1,"i":["100805"],"z":["11230"],"p":["WBE"]}}},
-{"s":"CAROLYN C GEORGE R ROWLAND FOUNDATION","n":[["CAROLYN C & GEORGE R ROWLAND FOUNDATION",1]],"x":{"irs":{"r":1,"i":["137097149"],"z":["10008"]}}},
-{"s":"CAROLYN RAY FOUNDATION","n":[["CAROLYN RAY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["844471042"],"z":["14420"]}}}
+{"s":"CAROLS UPTOWN HAIR DESIGN","n":[["Carols Uptown Hair Design",1]],"x":{"sbs":{"r":1,"i":["332457"],"z":["10039"],"p":["MBE","WBE"]}}}
 ]}

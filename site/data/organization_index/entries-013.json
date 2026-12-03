@@ -1,4 +1,5 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"a8794d9cf51bc536","shard":13,"first_ordinal":21599,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":13,"first_ordinal":21598,"entries":[
+{"s":"BROOKLYN SECTION COMMUNITY SENIOR CITIZENS CENTER","n":[["BROOKLYN SECTION COMMUNITY SENIOR CITIZENS CENTER INC",2]],"x":{"dbe":{"r":1,"i":["BROOKLYN SECTION COMMUNITY SENIOR CITIZENS CENTER INC"]},"irs":{"r":1,"i":["237389126"],"z":["11223"]}}},
 {"s":"BROOKLYN SECTION NATIONAL COUNCIL OF JEWISH WOMEN","n":[["BROOKLYN SECTION NATIONAL COUNCIL OF JEWISH WOMEN INC",5],["Brooklyn Section National Council of Jewish Women Inc.",3],["BROOKLYN SECTION NATIONAL COUNCIL OF JEWISH WOMEN",1]],"x":{"ocp":{"r":3,"a":6401907,"l":"2025-01-14","i":["20250108017","20220113108","20191023005"]},"cbr":{"r":2,"a":3547641,"l":"2026-06-05","i":["CT112520278800365","CT112520258803863"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":6088667,"l":"2025-01-07","i":["CT1-125-20258803863","CT1-125-20228804634"]},"cbv":{"r":1,"l":"2026-06-05","i":["CT112520278800365"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["BROOKLYN SECTION NATIONAL COUNCIL OF JEWISH WOMEN"]}}},
 {"s":"BROOKLYN SECTIONAL NATIONAL COUNCIL OF JEWISH WOMEN","n":[["Brooklyn Sectional National Council of Jewish Women",1]],"x":{"ocp":{"r":1,"a":1450710,"l":"2026-06-12","i":["20260608020"]}}},
 {"s":"BROOKLYN SELTZER MUSEUM","n":[["BROOKLYN SELTZER MUSEUM INC",1]],"x":{"irs":{"r":1,"i":["932597311"],"z":["11208"]}}},
@@ -338,7 +339,7 @@
 {"s":"BRUNO GMC TRUCK SALES CORP DBA BRUNO PONTIAC BUICK GMC","n":[["Bruno GMC Truck Sales Corp.DBA Bruno Pontiac Buick GMC",4],["Bruno GMC Truck Sales Corp. dba Bruno Pontiac Buick GMC",2],["Bruno GMC Truck Sales Corp dba Bruno Pontiac Buick GMC",1],["Bruno GMC Truck Sales Corp,dba Bruno  Pontiac Buick GMC",1],["Bruno GMC Truck Sales Corp.,DBA Bruno Pontiac Buick GMC",1]],"x":{"ocp":{"r":9,"a":3656033,"l":"2007-11-02","c":9,"i":["20071026004","20060106011","20050523035","20041028012","20040102007"]}}},
 {"s":"BRUNO GMC TRUCK SALES CORP DBA PONTIAC BUICK GMC","n":[["Bruno GMC Truck Sales, corp. dba Pontiac Buick GMC .",1]],"x":{"ocp":{"r":1,"a":851580,"l":"2005-12-30","i":["20051222012"]}}},
 {"s":"BRUNO GMCTRUCK SALES CORP DBA BRUNO PONTIAC BUICK GMC","n":[["Bruno GMCTruck, Sales, Corp. dba Bruno Pontiac Buick GMC",1]],"x":{"ocp":{"r":1,"a":1429812,"l":"2006-01-30","i":["20060123002"]}}},
-{"s":"BRUNO SPECIALTY FOODS","n":[["BRUNO SPECIALTY FOODS INC",9],["Bruno Specialty Foods, Inc.",5],["Bruno Specialty Foods Inc.",3],["Bruno Specialty Foods Inc,",1]],"x":{"ocp":{"r":17,"a":4419669.28,"l":"2024-07-09","c":17,"i":["20240701102","20190523042","20180508039","20170907004","20170531009"]},"ppt":{"r":1,"a":918702.2,"l":"2024-06-25","i":["MA1-857-20248809448"]}}},
+{"s":"BRUNO SPECIALTY FOODS","n":[["BRUNO SPECIALTY FOODS INC",10],["Bruno Specialty Foods, Inc.",5],["Bruno Specialty Foods Inc.",3],["Bruno Specialty Foods Inc,",1]],"x":{"ocp":{"r":17,"a":4419669.28,"l":"2024-07-09","c":17,"i":["20240701102","20190523042","20180508039","20170907004","20170531009"]},"cbr":{"r":1,"a":1253539.4,"l":"2026-12-01","i":["MA185720278803927"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":918702.2,"l":"2024-06-25","i":["MA1-857-20248809448"]}}},
 {"s":"BRUNO SPECIALTY FUNDS","n":[["BRUNO SPECIALTY FUNDS",1]],"x":{"ocp":{"r":1,"a":230418.27,"l":"2012-06-19","i":["20120612010"]}}},
 {"s":"BRUNOS CAFE","n":[["BRUNOS CAFE INC",1]],"x":{"irs":{"r":1,"i":["992116731"],"z":["10019"]}}},
 {"s":"BRUNS OF SEGUR FOUNDATION","n":[["BRUNS OF SEGUR FOUNDATION",1]],"x":{"irs":{"r":1,"i":["414394331"],"z":["11580"]}}},
@@ -1713,8 +1714,5 @@
 {"s":"C W A STAFF UNION","n":[["C W A STAFF UNION",1]],"x":{"irs":{"r":1,"i":["560935635"],"z":["14222"]}}},
 {"s":"C W CLARK MEMORIAL LIBRARY","n":[["C W CLARK MEMORIAL LIBRARY",1]],"x":{"irs":{"r":1,"i":["161405050"],"z":["13425"]}}},
 {"s":"C W CLEANING SERVICE","n":[["C&W Cleaning Service, Inc.",1]],"x":{"ocp":{"r":1,"a":76579.5,"l":"2009-05-14","i":["20090511031"]}}},
-{"s":"C W SITE DEVELOPMENT","n":[["C.W. SITE DEVELOPMENT, LLC",1]],"x":{"dol":{"r":1,"i":["24-64F5X-CR"],"z":["13028"]}}},
-{"s":"C Y FOUNDATION","n":[["C & Y FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["043666136"],"z":["11559"]}}},
-{"s":"C Y LIPSCHITZ FAMILY FOUNDATION","n":[["C & Y LIPSCHITZ FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["260848399"],"z":["11204"]}}},
-{"s":"C Y S PROPERTIES","n":[["C Y S PROPERTIES INC",1]],"x":{"irs":{"r":1,"i":["161457922"],"z":["14620"]}}}
+{"s":"C W SITE DEVELOPMENT","n":[["C.W. SITE DEVELOPMENT, LLC",1]],"x":{"dol":{"r":1,"i":["24-64F5X-CR"],"z":["13028"]}}}
 ]}

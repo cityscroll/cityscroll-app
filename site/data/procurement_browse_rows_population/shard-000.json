@@ -14193,37 +14193,6 @@
       "method_family": "mwbe_small_purchase"
     },
     {
-      "procurement_id": "procurement:contract:CT100420261412376",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT100420261412376",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT100420261412376:MIND OVER MACHINES INC:prime-vendor:2026-03-31"
-      ],
-      "start_date": "2025-12-02",
-      "end_date": "2026-12-01",
-      "agency_id": null,
-      "agency_name": "Campaign Finance Board",
-      "short_title": "Voter Guide Submission Application Enhancement",
-      "pin": "004202500008N2",
-      "contract_id": "CT100420261412376",
-      "contract_amount": 625000,
-      "vendor_name": "MIND OVER MACHINES INC",
-      "official_url": null,
-      "selection_method_description": "NEG ACQUISITSION EXTN AND DOE NEGOTIATED SERVICES EXTN",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Campaign Finance Board · MIND OVER MACHINES INC · $625,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
       "procurement_id": "procurement:contract:CT100420261413726",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT100420261413726",
       "procurement_stages": [
@@ -47024,38 +46993,6 @@
       "method_family": "ordinary_5_plus_10"
     },
     {
-      "procurement_id": "procurement:contract:CT104020263048509",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020263048509",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT104020263048509:TREV CN LLC:prime-vendor:2025-12-02"
-      ],
-      "start_date": "2025-12-02",
-      "end_date": "2026-06-30",
-      "agency_id": null,
-      "agency_name": "Department of Education",
-      "short_title": "3 BIDS-SERVICES",
-      "pin": null,
-      "contract_id": "CT104020263048509",
-      "contract_amount": 25000,
-      "vendor_name": "TREV CN LLC",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - WRITTEN",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Education · TREV CN LLC · $25,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_5_plus_10"
-    },
-    {
       "procurement_id": "procurement:contract:CT104020263050082",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT104020263050082",
       "procurement_stages": [
@@ -47112,38 +47049,6 @@
         "registered"
       ],
       "additional_description_1": "Department of Education · ONE PLANET EDUCATIONAL NETWORK (OPEN) LLC · $25,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_5_plus_10"
-    },
-    {
-      "procurement_id": "procurement:contract:CT104020263051662",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020263051662",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT104020263051662:STRUCK BY LOVE CLOTHING CO:prime-vendor:2025-12-02"
-      ],
-      "start_date": "2025-12-02",
-      "end_date": "2026-06-30",
-      "agency_id": null,
-      "agency_name": "Department of Education",
-      "short_title": "3 BIDS-SERVICES-2026K992",
-      "pin": null,
-      "contract_id": "CT104020263051662",
-      "contract_amount": 25000,
-      "vendor_name": "STRUCK BY LOVE CLOTHING CO",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - WRITTEN",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Education · STRUCK BY LOVE CLOTHING CO · $25,000",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -47728,70 +47633,6 @@
       "method_family": "ordinary_5_plus_10"
     },
     {
-      "procurement_id": "procurement:contract:CT104020263056863",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020263056863",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT104020263056863:U1SPORTS LLC:prime-vendor:2025-12-02"
-      ],
-      "start_date": "2025-12-02",
-      "end_date": "2026-06-30",
-      "agency_id": null,
-      "agency_name": "Department of Education",
-      "short_title": "MWBE-SERVICES",
-      "pin": null,
-      "contract_id": "CT104020263056863",
-      "contract_amount": 25000,
-      "vendor_name": "U1SPORTS LLC",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - WRITTEN",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Education · U1SPORTS LLC · $25,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_5_plus_10"
-    },
-    {
-      "procurement_id": "procurement:contract:CT104020263058091",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020263058091",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT104020263058091:WORLDCAST LIVE INC:prime-vendor:2025-12-02"
-      ],
-      "start_date": "2025-12-02",
-      "end_date": "2026-06-30",
-      "agency_id": null,
-      "agency_name": "Department of Education",
-      "short_title": "MWBE-SERVICES",
-      "pin": null,
-      "contract_id": "CT104020263058091",
-      "contract_amount": 25000,
-      "vendor_name": "WORLDCAST LIVE INC",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - WRITTEN",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Education · WORLDCAST LIVE INC · $25,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_5_plus_10"
-    },
-    {
       "procurement_id": "procurement:contract:CT104020263058109",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT104020263058109",
       "procurement_stages": [
@@ -47880,38 +47721,6 @@
         "registered"
       ],
       "additional_description_1": "Department of Education · INDIESPACE INC · $25,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_5_plus_10"
-    },
-    {
-      "procurement_id": "procurement:contract:CT104020263058470",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020263058470",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT104020263058470:META LOGIC STRATEGIC CONSULTING:prime-vendor:2025-12-02"
-      ],
-      "start_date": "2025-12-02",
-      "end_date": "2026-06-30",
-      "agency_id": null,
-      "agency_name": "Department of Education",
-      "short_title": "MWBE-SERVICES",
-      "pin": null,
-      "contract_id": "CT104020263058470",
-      "contract_amount": 25000,
-      "vendor_name": "META LOGIC STRATEGIC CONSULTING",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - WRITTEN",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Education · META LOGIC STRATEGIC CONSULTING · $25,000",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -48040,70 +47849,6 @@
         "registered"
       ],
       "additional_description_1": "Department of Education · PROJECT PAWN, LLC · $25,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_5_plus_10"
-    },
-    {
-      "procurement_id": "procurement:contract:CT104020263058782",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020263058782",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT104020263058782:META LOGIC STRATEGIC CONSULTING:prime-vendor:2025-12-02"
-      ],
-      "start_date": "2025-12-02",
-      "end_date": "2026-06-30",
-      "agency_id": null,
-      "agency_name": "Department of Education",
-      "short_title": "MWBE-SERVICES",
-      "pin": null,
-      "contract_id": "CT104020263058782",
-      "contract_amount": 25000,
-      "vendor_name": "META LOGIC STRATEGIC CONSULTING",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - WRITTEN",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Education · META LOGIC STRATEGIC CONSULTING · $25,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_5_plus_10"
-    },
-    {
-      "procurement_id": "procurement:contract:CT104020263058785",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020263058785",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT104020263058785:DISTRICT 51 STUDIOS LLC:prime-vendor:2025-12-02"
-      ],
-      "start_date": "2025-12-02",
-      "end_date": "2026-06-30",
-      "agency_id": null,
-      "agency_name": "Department of Education",
-      "short_title": "NEGOTIATED SERVICES-SERVICES",
-      "pin": null,
-      "contract_id": "CT104020263058785",
-      "contract_amount": 25000,
-      "vendor_name": "DISTRICT 51 STUDIOS LLC",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - WRITTEN",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Education · DISTRICT 51 STUDIOS LLC · $25,000",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -48272,38 +48017,6 @@
       "method_family": "ordinary_5_plus_10"
     },
     {
-      "procurement_id": "procurement:contract:CT104020263059165",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020263059165",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT104020263059165:BOWLERS BAR CORP.:prime-vendor:2025-12-02"
-      ],
-      "start_date": "2025-12-02",
-      "end_date": "2026-06-30",
-      "agency_id": null,
-      "agency_name": "Department of Education",
-      "short_title": "BALANCE NO LONGER NEEDED",
-      "pin": null,
-      "contract_id": "CT104020263059165",
-      "contract_amount": 25000,
-      "vendor_name": "BOWLERS BAR CORP.",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - WRITTEN",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Education · BOWLERS BAR CORP. · $25,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_5_plus_10"
-    },
-    {
       "procurement_id": "procurement:contract:CT104020263059207",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT104020263059207",
       "procurement_stages": [
@@ -48360,38 +48073,6 @@
         "registered"
       ],
       "additional_description_1": "Department of Education · CIRCULATE GLOBAL CONSULTING INC · $25,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_5_plus_10"
-    },
-    {
-      "procurement_id": "procurement:contract:CT104020263059230",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020263059230",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT104020263059230:NCS PEARSON INC:prime-vendor:2025-12-02"
-      ],
-      "start_date": "2025-12-02",
-      "end_date": "2026-06-30",
-      "agency_id": null,
-      "agency_name": "Department of Education",
-      "short_title": "SOLE VENDOR-COMMODITIES",
-      "pin": null,
-      "contract_id": "CT104020263059230",
-      "contract_amount": 25000,
-      "vendor_name": "NCS PEARSON INC",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - WRITTEN",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Education · NCS PEARSON INC · $25,000",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -48560,102 +48241,6 @@
       "method_family": "ordinary_5_plus_10"
     },
     {
-      "procurement_id": "procurement:contract:CT104020263059578",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020263059578",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT104020263059578:MUSICAL IQ LLC:prime-vendor:2025-12-02"
-      ],
-      "start_date": "2025-12-02",
-      "end_date": "2026-06-30",
-      "agency_id": null,
-      "agency_name": "Department of Education",
-      "short_title": "MWBE-SERVICES",
-      "pin": null,
-      "contract_id": "CT104020263059578",
-      "contract_amount": 25000,
-      "vendor_name": "MUSICAL IQ LLC",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - WRITTEN",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Education · MUSICAL IQ LLC · $25,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_5_plus_10"
-    },
-    {
-      "procurement_id": "procurement:contract:CT104020263059580",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020263059580",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT104020263059580:BOXER INC:prime-vendor:2025-12-02"
-      ],
-      "start_date": "2025-12-02",
-      "end_date": "2026-06-30",
-      "agency_id": null,
-      "agency_name": "Department of Education",
-      "short_title": "3 BIDS-SERVICES",
-      "pin": null,
-      "contract_id": "CT104020263059580",
-      "contract_amount": 25000,
-      "vendor_name": "BOXER INC",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - WRITTEN",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Education · BOXER INC · $25,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_5_plus_10"
-    },
-    {
-      "procurement_id": "procurement:contract:CT104020263059592",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020263059592",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT104020263059592:DANCE EMPOWERMENT LLC:prime-vendor:2025-12-02"
-      ],
-      "start_date": "2025-12-02",
-      "end_date": "2026-06-30",
-      "agency_id": null,
-      "agency_name": "Department of Education",
-      "short_title": "NEGOTIATED SERVICES-SERVICES",
-      "pin": null,
-      "contract_id": "CT104020263059592",
-      "contract_amount": 25000,
-      "vendor_name": "DANCE EMPOWERMENT LLC",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - WRITTEN",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Education · DANCE EMPOWERMENT LLC · $25,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_5_plus_10"
-    },
-    {
       "procurement_id": "procurement:contract:CT104020263059730",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT104020263059730",
       "procurement_stages": [
@@ -48680,102 +48265,6 @@
         "registered"
       ],
       "additional_description_1": "Department of Education · ELEVATED YOUTH INC · $25,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_5_plus_10"
-    },
-    {
-      "procurement_id": "procurement:contract:CT104020263059737",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020263059737",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT104020263059737:GROUP GORDON INC:prime-vendor:2025-12-02"
-      ],
-      "start_date": "2025-12-02",
-      "end_date": "2026-06-30",
-      "agency_id": null,
-      "agency_name": "Department of Education",
-      "short_title": "NEGOTIATED SERVICES-SERVICES",
-      "pin": null,
-      "contract_id": "CT104020263059737",
-      "contract_amount": 25000,
-      "vendor_name": "Group Gordon Inc",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - WRITTEN",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Education · Group Gordon Inc · $25,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_5_plus_10"
-    },
-    {
-      "procurement_id": "procurement:contract:CT104020263059792",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020263059792",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT104020263059792:NEW YORK CHINESE CULTURAL CENTER:prime-vendor:2025-12-02"
-      ],
-      "start_date": "2025-12-02",
-      "end_date": "2026-06-30",
-      "agency_id": null,
-      "agency_name": "Department of Education",
-      "short_title": "3 BIDS-SERVICES-2025-2026",
-      "pin": null,
-      "contract_id": "CT104020263059792",
-      "contract_amount": 25000,
-      "vendor_name": "NEW YORK CHINESE CULTURAL CENTER",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - WRITTEN",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Education · NEW YORK CHINESE CULTURAL CENTER · $25,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_5_plus_10"
-    },
-    {
-      "procurement_id": "procurement:contract:CT104020263059795",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020263059795",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT104020263059795:IDEAL FILM PRODUCTION LLC:prime-vendor:2025-12-02"
-      ],
-      "start_date": "2025-12-02",
-      "end_date": "2026-06-30",
-      "agency_id": null,
-      "agency_name": "Department of Education",
-      "short_title": "NEGOTIATED SERVICES-SERVICES",
-      "pin": null,
-      "contract_id": "CT104020263059795",
-      "contract_amount": 25000,
-      "vendor_name": "IDEAL FILM PRODUCTION LLC",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - WRITTEN",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Education · IDEAL FILM PRODUCTION LLC · $25,000",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -131835,11 +131324,11 @@
       "source_observation_refs": [
         "checkbook_contracts:contract:registered:CT104020273038467:NAF:prime-vendor:2026-11-30"
       ],
-      "start_date": "2026-11-30",
+      "start_date": "2026-12-01",
       "end_date": "2027-06-30",
       "agency_id": null,
       "agency_name": "Department of Education",
-      "short_title": "3 BIDS-SERVICES",
+      "short_title": "FMS INTEGRATION",
       "pin": null,
       "contract_id": "CT104020273038467",
       "contract_amount": 25000,
@@ -133586,6 +133075,38 @@
       "method_family": "ordinary_5_plus_10"
     },
     {
+      "procurement_id": "procurement:contract:CT104020273041109",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020273041109",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT104020273041109:MCGRAW HILL LLC:prime-vendor:2026-12-01"
+      ],
+      "start_date": "2026-12-01",
+      "end_date": "2027-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Education",
+      "short_title": "3 BIDS-SERVICES",
+      "pin": null,
+      "contract_id": "CT104020273041109",
+      "contract_amount": 25000,
+      "vendor_name": "MCGRAW HILL LLC",
+      "official_url": null,
+      "selection_method_description": "SMALL PURCHASE - WRITTEN",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Education · MCGRAW HILL LLC · $25,000",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "method_family": "ordinary_5_plus_10"
+    },
+    {
       "procurement_id": "procurement:contract:CT104020273041115",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT104020273041115",
       "procurement_stages": [
@@ -133706,6 +133227,38 @@
         "registered"
       ],
       "additional_description_1": "Department of Education · AMAZING DESTINATIONS LTD · $25,000",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "method_family": "ordinary_5_plus_10"
+    },
+    {
+      "procurement_id": "procurement:contract:CT104020273041261",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020273041261",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT104020273041261:AWARENESS IN MOTION LLC:prime-vendor:2026-12-01"
+      ],
+      "start_date": "2026-12-01",
+      "end_date": "2027-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Education",
+      "short_title": "3 BIDS-SERVICES-91826",
+      "pin": null,
+      "contract_id": "CT104020273041261",
+      "contract_amount": 25000,
+      "vendor_name": "AWARENESS IN MOTION LLC",
+      "official_url": null,
+      "selection_method_description": "SMALL PURCHASE - WRITTEN",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Education · AWARENESS IN MOTION LLC · $25,000",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -137074,6 +136627,38 @@
       "method_family": "ordinary_5_plus_10"
     },
     {
+      "procurement_id": "procurement:contract:CT104020273046803",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020273046803",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT104020273046803:ACCEPTOURTHANKS LLC:prime-vendor:2026-12-01"
+      ],
+      "start_date": "2026-12-01",
+      "end_date": "2027-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Education",
+      "short_title": "MWBE-SERVICES",
+      "pin": null,
+      "contract_id": "CT104020273046803",
+      "contract_amount": 25000,
+      "vendor_name": "ACCEPTOURTHANKS LLC",
+      "official_url": null,
+      "selection_method_description": "SMALL PURCHASE - WRITTEN",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Education · ACCEPTOURTHANKS LLC · $25,000",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "method_family": "ordinary_5_plus_10"
+    },
+    {
       "procurement_id": "procurement:contract:CT104020273046859",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT104020273046859",
       "procurement_stages": [
@@ -138034,6 +137619,38 @@
       "method_family": "ordinary_5_plus_10"
     },
     {
+      "procurement_id": "procurement:contract:CT104020273048320",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020273048320",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT104020273048320:4 WINDS GLOBAL INC:prime-vendor:2026-12-01"
+      ],
+      "start_date": "2026-12-01",
+      "end_date": "2027-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Education",
+      "short_title": "MWBE-SERVICES",
+      "pin": null,
+      "contract_id": "CT104020273048320",
+      "contract_amount": 25000,
+      "vendor_name": "4 WINDS GLOBAL INC",
+      "official_url": null,
+      "selection_method_description": "SMALL PURCHASE - WRITTEN",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Education · 4 WINDS GLOBAL INC · $25,000",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "method_family": "ordinary_5_plus_10"
+    },
+    {
       "procurement_id": "procurement:contract:CT104020273048337",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT104020273048337",
       "procurement_stages": [
@@ -138834,6 +138451,38 @@
       "method_family": "ordinary_5_plus_10"
     },
     {
+      "procurement_id": "procurement:contract:CT104020273050553",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020273050553",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT104020273050553:VISION 2 VISION ORGANIZING LLC:prime-vendor:2026-12-01"
+      ],
+      "start_date": "2026-12-01",
+      "end_date": "2027-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Education",
+      "short_title": "MWBE-SERVICES",
+      "pin": null,
+      "contract_id": "CT104020273050553",
+      "contract_amount": 25000,
+      "vendor_name": "VISION 2 VISION ORGANIZING LLC",
+      "official_url": null,
+      "selection_method_description": "SMALL PURCHASE - WRITTEN",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Education · VISION 2 VISION ORGANIZING LLC · $25,000",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "method_family": "ordinary_5_plus_10"
+    },
+    {
       "procurement_id": "procurement:contract:CT104020273050580",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT104020273050580",
       "procurement_stages": [
@@ -139410,6 +139059,38 @@
       "method_family": "ordinary_5_plus_10"
     },
     {
+      "procurement_id": "procurement:contract:CT104020273052472",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020273052472",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT104020273052472:LOTUS CONNECT LLC:prime-vendor:2026-12-01"
+      ],
+      "start_date": "2026-12-01",
+      "end_date": "2027-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Education",
+      "short_title": "MWBE-SERVICES",
+      "pin": null,
+      "contract_id": "CT104020273052472",
+      "contract_amount": 25000,
+      "vendor_name": "LOTUS CONNECT LLC",
+      "official_url": null,
+      "selection_method_description": "SMALL PURCHASE - WRITTEN",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Education · LOTUS CONNECT LLC · $25,000",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "method_family": "ordinary_5_plus_10"
+    },
+    {
       "procurement_id": "procurement:contract:CT104020273052637",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT104020273052637",
       "procurement_stages": [
@@ -139562,6 +139243,38 @@
         "registered"
       ],
       "additional_description_1": "Department of Education · The Sylvia Center Inc · $25,000",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "method_family": "ordinary_5_plus_10"
+    },
+    {
+      "procurement_id": "procurement:contract:CT104020273052958",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020273052958",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT104020273052958:JV DANCE COLLECTIVE LLC:prime-vendor:2026-12-01"
+      ],
+      "start_date": "2026-12-01",
+      "end_date": "2027-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Education",
+      "short_title": "3 BIDS-SERVICES-0606",
+      "pin": null,
+      "contract_id": "CT104020273052958",
+      "contract_amount": 25000,
+      "vendor_name": "JV DANCE COLLECTIVE LLC",
+      "official_url": null,
+      "selection_method_description": "SMALL PURCHASE - WRITTEN",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Education · JV DANCE COLLECTIVE LLC · $25,000",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -139794,6 +139507,38 @@
       "method_family": "ordinary_5_plus_10"
     },
     {
+      "procurement_id": "procurement:contract:CT104020273053738",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020273053738",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT104020273053738:CCCENTRIC LLC:prime-vendor:2026-12-01"
+      ],
+      "start_date": "2026-12-01",
+      "end_date": "2027-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Education",
+      "short_title": "3 BIDS-SERVICES-CCCENTRIC",
+      "pin": null,
+      "contract_id": "CT104020273053738",
+      "contract_amount": 25000,
+      "vendor_name": "CCCentric LLC",
+      "official_url": null,
+      "selection_method_description": "SMALL PURCHASE - WRITTEN",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Education · CCCentric LLC · $25,000",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "method_family": "ordinary_5_plus_10"
+    },
+    {
       "procurement_id": "procurement:contract:CT104020273053859",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT104020273053859",
       "procurement_stages": [
@@ -139882,6 +139627,38 @@
         "registered"
       ],
       "additional_description_1": "Department of Education · ENRICHEDNYC LLC · $25,000",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "method_family": "ordinary_5_plus_10"
+    },
+    {
+      "procurement_id": "procurement:contract:CT104020273053950",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020273053950",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT104020273053950:ELITE PATHWAYS GROUP INC:prime-vendor:2026-12-01"
+      ],
+      "start_date": "2026-12-01",
+      "end_date": "2027-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Education",
+      "short_title": "3 BIDS-SERVICES",
+      "pin": null,
+      "contract_id": "CT104020273053950",
+      "contract_amount": 25000,
+      "vendor_name": "ELITE PATHWAYS GROUP INC",
+      "official_url": null,
+      "selection_method_description": "SMALL PURCHASE - WRITTEN",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Education · ELITE PATHWAYS GROUP INC · $25,000",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -140082,6 +139859,38 @@
       "method_family": "ordinary_5_plus_10"
     },
     {
+      "procurement_id": "procurement:contract:CT104020273054389",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020273054389",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT104020273054389:TEAM FIRST INC.:prime-vendor:2026-12-01"
+      ],
+      "start_date": "2026-12-01",
+      "end_date": "2027-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Education",
+      "short_title": "NEGOTIATED SERVICES-SERVICES",
+      "pin": null,
+      "contract_id": "CT104020273054389",
+      "contract_amount": 25000,
+      "vendor_name": "TEAM FIRST INC.",
+      "official_url": null,
+      "selection_method_description": "SMALL PURCHASE - WRITTEN",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Education · TEAM FIRST INC. · $25,000",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "method_family": "ordinary_5_plus_10"
+    },
+    {
       "procurement_id": "procurement:contract:CT104020273054416",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT104020273054416",
       "procurement_stages": [
@@ -140106,6 +139915,38 @@
         "registered"
       ],
       "additional_description_1": "Department of Education · THE M IN STEM COACHING AND CONSULTING · $25,000",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "method_family": "ordinary_5_plus_10"
+    },
+    {
+      "procurement_id": "procurement:contract:CT104020273054541",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020273054541",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT104020273054541:SPANGLISH VOCES INC:prime-vendor:2026-12-01"
+      ],
+      "start_date": "2026-12-01",
+      "end_date": "2027-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Education",
+      "short_title": "COMPETITIVE GRANT-SERVICES",
+      "pin": null,
+      "contract_id": "CT104020273054541",
+      "contract_amount": 25000,
+      "vendor_name": "SPANGLISH VOCES INC",
+      "official_url": null,
+      "selection_method_description": "SMALL PURCHASE - WRITTEN",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Education · SPANGLISH VOCES INC · $25,000",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -140434,6 +140275,38 @@
       "method_family": "ordinary_5_plus_10"
     },
     {
+      "procurement_id": "procurement:contract:CT104020273055139",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020273055139",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT104020273055139:FUSING MARKETING SOLUTIONS INC:prime-vendor:2026-12-01"
+      ],
+      "start_date": "2026-12-01",
+      "end_date": "2027-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Education",
+      "short_title": "MWBE-SERVICES",
+      "pin": null,
+      "contract_id": "CT104020273055139",
+      "contract_amount": 25000,
+      "vendor_name": "FUSING MARKETING SOLUTIONS INC",
+      "official_url": null,
+      "selection_method_description": "SMALL PURCHASE - WRITTEN",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Education · FUSING MARKETING SOLUTIONS INC · $25,000",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "method_family": "ordinary_5_plus_10"
+    },
+    {
       "procurement_id": "procurement:contract:CT104020273055351",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT104020273055351",
       "procurement_stages": [
@@ -140466,6 +140339,134 @@
       "method_family": "ordinary_5_plus_10"
     },
     {
+      "procurement_id": "procurement:contract:CT104020273055577",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020273055577",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT104020273055577:THE CIPHER GROUP INC:prime-vendor:2026-12-01"
+      ],
+      "start_date": "2026-12-01",
+      "end_date": "2027-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Education",
+      "short_title": "MWBE-SERVICES",
+      "pin": null,
+      "contract_id": "CT104020273055577",
+      "contract_amount": 25000,
+      "vendor_name": "THE CIPHER GROUP INC",
+      "official_url": null,
+      "selection_method_description": "SMALL PURCHASE - WRITTEN",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Education · THE CIPHER GROUP INC · $25,000",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "method_family": "ordinary_5_plus_10"
+    },
+    {
+      "procurement_id": "procurement:contract:CT104020273055732",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020273055732",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT104020273055732:ALL THE WORLD COLLECTIVE LLC:prime-vendor:2026-12-01"
+      ],
+      "start_date": "2026-12-01",
+      "end_date": "2027-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Education",
+      "short_title": "3 BIDS-SERVICES",
+      "pin": null,
+      "contract_id": "CT104020273055732",
+      "contract_amount": 25000,
+      "vendor_name": "ALL THE WORLD COLLECTIVE LLC",
+      "official_url": null,
+      "selection_method_description": "SMALL PURCHASE - WRITTEN",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Education · ALL THE WORLD COLLECTIVE LLC · $25,000",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "method_family": "ordinary_5_plus_10"
+    },
+    {
+      "procurement_id": "procurement:contract:CT104020273055819",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020273055819",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT104020273055819:LEGIONAIRE GREYS CADETS INC.:prime-vendor:2026-12-01"
+      ],
+      "start_date": "2026-12-01",
+      "end_date": "2027-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Education",
+      "short_title": "NEGOTIATED SERVICES-SERVICES",
+      "pin": null,
+      "contract_id": "CT104020273055819",
+      "contract_amount": 25000,
+      "vendor_name": "LEGIONAIRE GREYS CADETS INC.",
+      "official_url": null,
+      "selection_method_description": "SMALL PURCHASE - WRITTEN",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Education · LEGIONAIRE GREYS CADETS INC. · $25,000",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "method_family": "ordinary_5_plus_10"
+    },
+    {
+      "procurement_id": "procurement:contract:CT104020273055915",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020273055915",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT104020273055915:NAUTIC BRANDS LLC:prime-vendor:2026-12-01"
+      ],
+      "start_date": "2026-12-01",
+      "end_date": "2027-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Education",
+      "short_title": "MWBE-SERVICES",
+      "pin": null,
+      "contract_id": "CT104020273055915",
+      "contract_amount": 25000,
+      "vendor_name": "NAUTIC BRANDS LLC",
+      "official_url": null,
+      "selection_method_description": "SMALL PURCHASE - WRITTEN",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Education · NAUTIC BRANDS LLC · $25,000",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "method_family": "ordinary_5_plus_10"
+    },
+    {
       "procurement_id": "procurement:contract:CT104020273056024",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT104020273056024",
       "procurement_stages": [
@@ -140490,6 +140491,102 @@
         "registered"
       ],
       "additional_description_1": "Department of Education · TREV CN LLC · $25,000",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "method_family": "ordinary_5_plus_10"
+    },
+    {
+      "procurement_id": "procurement:contract:CT104020273056060",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020273056060",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT104020273056060:TREV CN LLC:prime-vendor:2026-12-01"
+      ],
+      "start_date": "2026-12-01",
+      "end_date": "2027-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Education",
+      "short_title": "MWBE-SERVICES",
+      "pin": null,
+      "contract_id": "CT104020273056060",
+      "contract_amount": 25000,
+      "vendor_name": "TREV CN LLC",
+      "official_url": null,
+      "selection_method_description": "SMALL PURCHASE - WRITTEN",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Education · TREV CN LLC · $25,000",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "method_family": "ordinary_5_plus_10"
+    },
+    {
+      "procurement_id": "procurement:contract:CT104020273056364",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020273056364",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT104020273056364:SOCIETY OF THE THIRD STREET MUSIC SCHOOL SETTLEMENT INC:prime-vendor:2026-12-01"
+      ],
+      "start_date": "2026-12-01",
+      "end_date": "2027-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Education",
+      "short_title": "3 BIDS-SERVICES",
+      "pin": null,
+      "contract_id": "CT104020273056364",
+      "contract_amount": 25000,
+      "vendor_name": "SOCIETY OF THE THIRD STREET MUSIC SCHOOL SETTLEMENT INC",
+      "official_url": null,
+      "selection_method_description": "SMALL PURCHASE - WRITTEN",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Education · SOCIETY OF THE THIRD STREET MUSIC SCHOOL SETTLEMENT INC · $25,000",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "method_family": "ordinary_5_plus_10"
+    },
+    {
+      "procurement_id": "procurement:contract:CT104020273056473",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020273056473",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT104020273056473:THE VANDERBILT REPUBLIC LLC:prime-vendor:2026-12-01"
+      ],
+      "start_date": "2026-12-01",
+      "end_date": "2027-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Education",
+      "short_title": "NEGOTIATED SERVICES-SERVICES",
+      "pin": null,
+      "contract_id": "CT104020273056473",
+      "contract_amount": 25000,
+      "vendor_name": "THE VANDERBILT REPUBLIC LLC",
+      "official_url": null,
+      "selection_method_description": "SMALL PURCHASE - WRITTEN",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Education · THE VANDERBILT REPUBLIC LLC · $25,000",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -149829,6 +149926,37 @@
         "registered"
       ],
       "additional_description_1": "Department of Education · NYC EARLY LEARNING COMPANY INC · $2,092,920",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
+    },
+    {
+      "procurement_id": "procurement:contract:CT104020279758253",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020279758253",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT104020279758253:ST. NICKS ALLIANCE CORP.:prime-vendor:2026-12-01"
+      ],
+      "start_date": "2026-07-01",
+      "end_date": "2028-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Education",
+      "short_title": "UPK-BTF",
+      "pin": null,
+      "contract_id": "CT104020279758253",
+      "contract_amount": 4667256,
+      "vendor_name": "ST. NICKS ALLIANCE CORP.",
+      "official_url": null,
+      "selection_method_description": "RENEWAL OF CONTRACT",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Education · ST. NICKS ALLIANCE CORP. · $4,667,256",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -170978,6 +171106,37 @@
       ]
     },
     {
+      "procurement_id": "procurement:contract:CT104020279760875",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020279760875",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT104020279760875:INNER FORCE TOTS INC:prime-vendor:2026-12-01"
+      ],
+      "start_date": "2026-07-01",
+      "end_date": "2028-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Education",
+      "short_title": "UPK-BTF",
+      "pin": null,
+      "contract_id": "CT104020279760875",
+      "contract_amount": 13937952,
+      "vendor_name": "INNER FORCE TOTS INC",
+      "official_url": null,
+      "selection_method_description": "RENEWAL OF CONTRACT",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Education · INNER FORCE TOTS INC · $13,937,952",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
+    },
+    {
       "procurement_id": "procurement:contract:CT104020279760905",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT104020279760905",
       "procurement_stages": [
@@ -173954,6 +174113,37 @@
       ]
     },
     {
+      "procurement_id": "procurement:contract:CT104020279761567",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020279761567",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT104020279761567:UNITED FEDERATION OF TEACHERS EDUCATIONAL FOUNDATION INC:prime-vendor:2026-12-01"
+      ],
+      "start_date": "2026-07-01",
+      "end_date": "2027-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Education",
+      "short_title": "Dial-A-Teacher Services",
+      "pin": null,
+      "contract_id": "CT104020279761567",
+      "contract_amount": 209546,
+      "vendor_name": "UNITED FEDERATION OF TEACHERS EDUCATIONAL FOUNDATION INC",
+      "official_url": null,
+      "selection_method_description": "RENEWAL OF CONTRACT",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Education · UNITED FEDERATION OF TEACHERS EDUCATIONAL FOUNDATION INC · $209,546",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
+    },
+    {
       "procurement_id": "procurement:contract:CT104020279761580",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT104020279761580",
       "procurement_stages": [
@@ -174773,7 +174963,7 @@
       "end_date": "2028-06-30",
       "agency_id": null,
       "agency_name": "Department of Education",
-      "short_title": "UPK- BTF",
+      "short_title": "UPK-BTF",
       "pin": null,
       "contract_id": "CT104020279761805",
       "contract_amount": 2292794,
@@ -174804,7 +174994,7 @@
       "end_date": "2028-06-30",
       "agency_id": null,
       "agency_name": "Department of Education",
-      "short_title": "UPK- BTF",
+      "short_title": "UPK-BTF",
       "pin": null,
       "contract_id": "CT104020279761806",
       "contract_amount": 1205404,
@@ -176527,6 +176717,37 @@
       ]
     },
     {
+      "procurement_id": "procurement:contract:CT104020279762375",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020279762375",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT104020279762375:CONGREGATION LUMINOUS INC:prime-vendor:2026-12-01"
+      ],
+      "start_date": "2026-07-01",
+      "end_date": "2028-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Education",
+      "short_title": "UPK-BTF",
+      "pin": null,
+      "contract_id": "CT104020279762375",
+      "contract_amount": 3173904,
+      "vendor_name": "CONGREGATION LUMINOUS INC",
+      "official_url": null,
+      "selection_method_description": "RENEWAL OF CONTRACT",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Education · CONGREGATION LUMINOUS INC · $3,173,904",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
+    },
+    {
       "procurement_id": "procurement:contract:CT104020279762390",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT104020279762390",
       "procurement_stages": [
@@ -176806,6 +177027,68 @@
       ]
     },
     {
+      "procurement_id": "procurement:contract:CT104020279762573",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020279762573",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT104020279762573:YMCA OF GREATER NEW YORK:prime-vendor:2026-12-01"
+      ],
+      "start_date": "2026-07-01",
+      "end_date": "2028-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Education",
+      "short_title": "UPK-BTF",
+      "pin": null,
+      "contract_id": "CT104020279762573",
+      "contract_amount": 1848336,
+      "vendor_name": "YMCA OF GREATER NEW YORK",
+      "official_url": null,
+      "selection_method_description": "RENEWAL OF CONTRACT",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Education · YMCA OF GREATER NEW YORK · $1,848,336",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
+    },
+    {
+      "procurement_id": "procurement:contract:CT104020279762600",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020279762600",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT104020279762600:MAGIC MOMENTS BROOKLYN LLC:prime-vendor:2026-12-01"
+      ],
+      "start_date": "2026-07-01",
+      "end_date": "2028-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Education",
+      "short_title": "UPK-CIN",
+      "pin": null,
+      "contract_id": "CT104020279762600",
+      "contract_amount": 1091974,
+      "vendor_name": "MAGIC MOMENTS BROOKLYN LLC",
+      "official_url": null,
+      "selection_method_description": "RENEWAL OF CONTRACT",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Education · MAGIC MOMENTS BROOKLYN LLC · $1,091,974",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
+    },
+    {
       "procurement_id": "procurement:contract:CT104020279762630",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT104020279762630",
       "procurement_stages": [
@@ -176830,6 +177113,37 @@
         "registered"
       ],
       "additional_description_1": "Department of Education · THE GUILD FOR EXCEPTIONAL CHILDREN INC · $520,384",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
+    },
+    {
+      "procurement_id": "procurement:contract:CT104020279762750",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT104020279762750",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT104020279762750:BNOS MENACHEM INC:prime-vendor:2026-12-01"
+      ],
+      "start_date": "2026-07-01",
+      "end_date": "2028-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Education",
+      "short_title": "UPK-BTF",
+      "pin": null,
+      "contract_id": "CT104020279762750",
+      "contract_amount": 1920540,
+      "vendor_name": "BNOS MENACHEM INC",
+      "official_url": null,
+      "selection_method_description": "RENEWAL OF CONTRACT",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Education · BNOS MENACHEM INC · $1,920,540",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -195316,6 +195630,37 @@
       "method_family": "ordinary_5_plus_10"
     },
     {
+      "procurement_id": "procurement:contract:CT105620271406931",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT105620271406931",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT105620271406931:READY DATA INC:prime-vendor:2026-12-01"
+      ],
+      "start_date": "2026-09-16",
+      "end_date": "2027-06-30",
+      "agency_id": null,
+      "agency_name": "Police Department",
+      "short_title": "MAGNET AXIOM RENEWAL, QMS 1288",
+      "pin": null,
+      "contract_id": "CT105620271406931",
+      "contract_amount": 89547.5,
+      "vendor_name": "READY DATA INC",
+      "official_url": null,
+      "selection_method_description": "SM PURCH GOODS SERVICES 100K",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Police Department · READY DATA INC · $89,547.5",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
+    },
+    {
       "procurement_id": "procurement:contract:CT105620278800968",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT105620278800968",
       "procurement_stages": [
@@ -195642,52 +195987,6 @@
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CT105620278803308",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT105620278803308",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT105620278803308:BERLA CORPORATION:prime-vendor:2026-11-23",
-        "city_record:20261124027"
-      ],
-      "request_id": "20261124027",
-      "start_date": "2026-11-30",
-      "end_date": "2027-11-29",
-      "agency_id": null,
-      "agency_name": "Police Department",
-      "short_title": "BERLA Certification Training",
-      "pin": "05626U0005001",
-      "contract_id": "CT105620278803308",
-      "contract_amount": 70000,
-      "vendor_name": "Berla Corporation",
-      "official_url": null,
-      "selection_method_description": "SUBSCRIPTION ETC PER PPB",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Police Department · Berla Corporation · $70,000",
-      "notice_evidence": [
-        {
-          "request_id": "20261124027",
-          "type_of_notice_description": "Award",
-          "short_title": "BERLA Certification Training",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2026-12-01",
-          "href": "/notices/20261124027"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
         "checkbook_contracts"
       ]
     },
@@ -206119,7 +206418,6 @@
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT105720268803174:PARK SALES AND SERVICE INC.:prime-vendor:2025-10-29",
         "city_record:20251103025",
         "passport_public_contracts:contract:05726W0017001:5533588"
       ],
@@ -206154,8 +206452,7 @@
       "source_system": "shared_procurement_read_model",
       "source_systems": [
         "city_record",
-        "passport_public_contracts",
-        "checkbook_contracts"
+        "passport_public_contracts"
       ],
       "method_family": "mwbe_small_purchase"
     },
@@ -252840,6 +253137,70 @@
         "registered"
       ],
       "additional_description_1": "Administration for Children's Services · BUFFALO PROVISIONS DISTRIBUTORS INC · $1,480,626.45",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "method_family": "mwbe_small_purchase"
+    },
+    {
+      "procurement_id": "procurement:contract:CT106820278802125",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT106820278802125",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT106820278802125:BENS DISTRIBUTION CENTER INC:prime-vendor:2026-08-04"
+      ],
+      "start_date": "2026-08-01",
+      "end_date": "2028-06-30",
+      "agency_id": null,
+      "agency_name": "Administration for Children's Services",
+      "short_title": "Miscellaneous Operational Goods and Electronic Equipment",
+      "pin": "06827W0004001A001",
+      "contract_id": "CT106820278802125",
+      "contract_amount": 450000,
+      "vendor_name": "BENS DISTRIBUTION CENTER INC",
+      "official_url": null,
+      "selection_method_description": "M/WBE SMALL PURCHASE",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Administration for Children's Services · BENS DISTRIBUTION CENTER INC · $450,000",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "method_family": "mwbe_small_purchase"
+    },
+    {
+      "procurement_id": "procurement:contract:CT106820278803968",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT106820278803968",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT106820278803968:PRIORITY ENTERPRISE INC:prime-vendor:2026-12-01"
+      ],
+      "start_date": "2026-12-01",
+      "end_date": "2029-06-30",
+      "agency_id": null,
+      "agency_name": "Administration for Children's Services",
+      "short_title": "Promotional Goods and Swag for ACS",
+      "pin": "06827W0020001",
+      "contract_id": "CT106820278803968",
+      "contract_amount": 348000,
+      "vendor_name": "PRIORITY ENTERPRISE INC",
+      "official_url": null,
+      "selection_method_description": "M/WBE SMALL PURCHASE",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Administration for Children's Services · PRIORITY ENTERPRISE INC · $348,000",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -308279,52 +308640,6 @@
       ]
     },
     {
-      "procurement_id": "procurement:contract:CT106920278802482",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT106920278802482",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT106920278802482:SVAM INTERNATIONAL INC:prime-vendor:2026-11-23",
-        "city_record:20261124025"
-      ],
-      "request_id": "20261124025",
-      "start_date": "2026-05-11",
-      "end_date": "2029-05-10",
-      "agency_id": null,
-      "agency_name": "Dept. of Social Svcs/Human Resources Administration",
-      "short_title": "IT Consulting Services for the SNAP Project",
-      "pin": "06926G0052001",
-      "contract_id": "CT106920278802482",
-      "contract_amount": 374646.4,
-      "vendor_name": "SVAM International Inc",
-      "official_url": null,
-      "selection_method_description": "INTERGOVERNMENTAL PROCUREMENT",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Dept. of Social Svcs/Human Resources Administration · SVAM International Inc · $374,646.4",
-      "notice_evidence": [
-        {
-          "request_id": "20261124025",
-          "type_of_notice_description": "Award",
-          "short_title": "IT Consulting Services for the SNAP Project",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2026-12-01",
-          "href": "/notices/20261124025"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "checkbook_contracts"
-      ]
-    },
-    {
       "procurement_id": "procurement:contract:CT106920278802563",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT106920278802563",
       "procurement_stages": [
@@ -351735,6 +352050,38 @@
       "method_family": "mwbe_small_purchase"
     },
     {
+      "procurement_id": "procurement:contract:CT107220278803153",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT107220278803153",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT107220278803153:INCQBATE LLC:prime-vendor:2026-12-01"
+      ],
+      "start_date": "2026-10-13",
+      "end_date": "2029-10-12",
+      "agency_id": null,
+      "agency_name": "Department of Correction",
+      "short_title": "OJMS Business Process Reengineering",
+      "pin": "07227W0004001",
+      "contract_id": "CT107220278803153",
+      "contract_amount": 1497066,
+      "vendor_name": "IncQbate LLC",
+      "official_url": null,
+      "selection_method_description": "M/WBE SMALL PURCHASE",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Correction · IncQbate LLC · $1,497,066",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "method_family": "mwbe_small_purchase"
+    },
+    {
       "procurement_id": "procurement:contract:CT107220278803281",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT107220278803281",
       "procurement_stages": [
@@ -385095,6 +385442,68 @@
         "registered"
       ],
       "additional_description_1": "Department for the Aging · COUNCIL OF SENIOR CENTERS AND SERVICES OF NYC INC · $450,000",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
+    },
+    {
+      "procurement_id": "procurement:contract:CT112520278803866",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT112520278803866",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT112520278803866:EAST RIVER DEVELOPMENT ALLIANCE, INC.:prime-vendor:2026-12-01"
+      ],
+      "start_date": "2026-07-01",
+      "end_date": "2029-06-30",
+      "agency_id": null,
+      "agency_name": "Department for the Aging",
+      "short_title": "4X5",
+      "pin": "12527L0166001",
+      "contract_id": "CT112520278803866",
+      "contract_amount": 187500,
+      "vendor_name": "EAST RIVER DEVELOPMENT ALLIANCE, INC.",
+      "official_url": null,
+      "selection_method_description": "BORO NEEDS/DISCRETIONARY FUND",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department for the Aging · EAST RIVER DEVELOPMENT ALLIANCE, INC. · $187,500",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
+    },
+    {
+      "procurement_id": "procurement:contract:CT112520278803867",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT112520278803867",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT112520278803867:DOULA PROGRAM TO ACCOMPANY AND COMFORT INC:prime-vendor:2026-12-01"
+      ],
+      "start_date": "2026-07-01",
+      "end_date": "2029-06-30",
+      "agency_id": null,
+      "agency_name": "Department for the Aging",
+      "short_title": "TO SUPPORT OLDER ADULT SERVICES",
+      "pin": "12527L0150001",
+      "contract_id": "CT112520278803867",
+      "contract_amount": 375000,
+      "vendor_name": "DOULA PROGRAM TO ACCOMPANY AND COMFORT INC",
+      "official_url": null,
+      "selection_method_description": "BORO NEEDS/DISCRETIONARY FUND",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department for the Aging · DOULA PROGRAM TO ACCOMPANY AND COMFORT INC · $375,000",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -447755,52 +448164,6 @@
       ]
     },
     {
-      "procurement_id": "procurement:contract:CT126020278801972",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT126020278801972",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT126020278801972:STREET CORNER RESOURCES INC:prime-vendor:2026-11-23",
-        "city_record:20261124023"
-      ],
-      "request_id": "20261124023",
-      "start_date": "2026-07-01",
-      "end_date": "2028-06-30",
-      "agency_id": null,
-      "agency_name": "Youth and Community Development",
-      "short_title": "CMS Violence Prevention",
-      "pin": "26024N0499029R001",
-      "contract_id": "CT126020278801972",
-      "contract_amount": 8123103,
-      "vendor_name": "Street Corner Resources Inc",
-      "official_url": null,
-      "selection_method_description": "RENEWAL OF CONTRACT",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Youth and Community Development · Street Corner Resources Inc · $8,123,103",
-      "notice_evidence": [
-        {
-          "request_id": "20261124023",
-          "type_of_notice_description": "Award",
-          "short_title": "CMS Violence Prevention",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2026-12-01",
-          "href": "/notices/20261124023"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "checkbook_contracts"
-      ]
-    },
-    {
       "procurement_id": "procurement:contract:CT126020278802008",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT126020278802008",
       "procurement_stages": [
@@ -448570,6 +448933,37 @@
         "registered"
       ],
       "additional_description_1": "Department of Youth and Community Development · HONEY ART ACADEMY INC · $9,608,400",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
+    },
+    {
+      "procurement_id": "procurement:contract:CT126020278803577",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT126020278803577",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT126020278803577:I HAVE A DREAM FOUNDATION:prime-vendor:2026-12-01"
+      ],
+      "start_date": "2026-08-01",
+      "end_date": "2032-08-31",
+      "agency_id": null,
+      "agency_name": "Department of Youth and Community Development",
+      "short_title": "COMPASS programs in public schools - Elementary",
+      "pin": "26026P0003218",
+      "contract_id": "CT126020278803577",
+      "contract_amount": 7344000,
+      "vendor_name": "I HAVE A DREAM FOUNDATION",
+      "official_url": null,
+      "selection_method_description": "REQUEST FOR PROPOSAL (RFP)",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Youth and Community Development · I HAVE A DREAM FOUNDATION · $7,344,000",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -454683,38 +455077,6 @@
         "city_record",
         "passport_public_contracts"
       ]
-    },
-    {
-      "procurement_id": "procurement:contract:CT178120261407381",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT178120261407381",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT178120261407381:SAFO GROUP LLC:prime-vendor:2025-11-24"
-      ],
-      "start_date": "2025-12-02",
-      "end_date": "2026-06-30",
-      "agency_id": null,
-      "agency_name": "Department of Probation",
-      "short_title": "ER220-781-26-0220 FY26 BOXING TRAINING PROGRAM NEON QUEENS",
-      "pin": null,
-      "contract_id": "CT178120261407381",
-      "contract_amount": 2500,
-      "vendor_name": "SAFO Group LLC",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - WRITTEN",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Probation · SAFO Group LLC · $2,500",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_5_plus_10"
     },
     {
       "procurement_id": "procurement:contract:CT178120261408732",
@@ -516315,381 +516677,6 @@
           "contact_name": null,
           "start_date": "2024-04-24",
           "href": "/notices/20240418108"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248807388",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248807388",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240423112",
-        "passport_public_contracts:contract:81624W0059001:5181438"
-      ],
-      "request_id": "20240423112",
-      "start_date": "2024-04-19",
-      "end_date": "2024-10-18",
-      "agency_id": null,
-      "agency_name": "Chief Medical Examiner",
-      "short_title": "Laser scanner for forensic analysis",
-      "pin": "81624W0059001",
-      "contract_id": "CT181620248807388",
-      "contract_amount": 25477.66,
-      "vendor_name": "Quality and Assurance Technology Corp.",
-      "official_url": null,
-      "selection_method_description": "MWBE Non Competitive Small Purchase",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Chief Medical Examiner · Quality and Assurance Technology Corp. · $25,477.66",
-      "notice_evidence": [
-        {
-          "request_id": "20240423112",
-          "type_of_notice_description": "Award",
-          "short_title": "Laser scanner for forensic analysis",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-04-30",
-          "href": "/notices/20240423112"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248807559",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248807559",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240501111",
-        "passport_public_contracts:contract:81624W0037001:5079771"
-      ],
-      "request_id": "20240501111",
-      "start_date": "2024-05-01",
-      "end_date": "2029-04-30",
-      "agency_id": null,
-      "agency_name": "Health and Mental Hygiene",
-      "short_title": "Design and installation services for the Active Design Placemaking Program",
-      "pin": "81624W0037001",
-      "contract_id": "CT181620248807559",
-      "contract_amount": 1000000,
-      "vendor_name": "HIVE PUBLIC SPACE INC",
-      "official_url": null,
-      "selection_method_description": "MWBE Non Competitive Small Purchase",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Health and Mental Hygiene · HIVE PUBLIC SPACE INC · $1,000,000",
-      "notice_evidence": [
-        {
-          "request_id": "20240501111",
-          "type_of_notice_description": "Award",
-          "short_title": "Design and installation services for the Active Design Placemaking Program",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-05-08",
-          "href": "/notices/20240501111"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248807628",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248807628",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240507119",
-        "passport_public_contracts:contract:81624W0034001:5075637"
-      ],
-      "request_id": "20240507119",
-      "start_date": "2024-02-01",
-      "end_date": "2030-01-31",
-      "agency_id": null,
-      "agency_name": "Health and Mental Hygiene",
-      "short_title": "Third party witness for passenger and freight elevators, wheelchair lifts and elevator door lock monitoring at DOHMH facilities",
-      "pin": "81624W0034001",
-      "contract_id": "CT181620248807628",
-      "contract_amount": 1000000,
-      "vendor_name": "JOHN MARTIN ASSOCIATES INC",
-      "official_url": null,
-      "selection_method_description": "MWBE Non Competitive Small Purchase",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Health and Mental Hygiene · JOHN MARTIN ASSOCIATES INC · $1,000,000",
-      "notice_evidence": [
-        {
-          "request_id": "20240507119",
-          "type_of_notice_description": "Award",
-          "short_title": "Third party witness for passenger and freight elevators, wheelchair lifts and elevator door lock monitoring at DOHMH facilities",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-05-14",
-          "href": "/notices/20240507119"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248807696",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248807696",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240603110",
-        "passport_public_contracts:contract:81623S0015001:4979009"
-      ],
-      "request_id": "20240603110",
-      "start_date": "2022-09-01",
-      "end_date": "2026-08-31",
-      "agency_id": null,
-      "agency_name": "Health and Mental Hygiene",
-      "short_title": "Custom Software Service",
-      "pin": "81623S0015001",
-      "contract_id": "CT181620248807696",
-      "contract_amount": 112000,
-      "vendor_name": "PRECISELY SOFTWARE INCORPORATED",
-      "official_url": null,
-      "selection_method_description": "Sole Source",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Health and Mental Hygiene · PRECISELY SOFTWARE INCORPORATED · $112,000",
-      "notice_evidence": [
-        {
-          "request_id": "20240603110",
-          "type_of_notice_description": "Award",
-          "short_title": "Custom Software Service",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-06-07",
-          "href": "/notices/20240603110"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248807699",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248807699",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240605129",
-        "passport_public_contracts:contract:81624W0029001:5063769"
-      ],
-      "request_id": "20240605129",
-      "start_date": "2024-01-01",
-      "end_date": "2029-12-31",
-      "agency_id": null,
-      "agency_name": "Health and Mental Hygiene",
-      "short_title": "Brand Specific EPIC Medical Record System Hardware/Peripherals",
-      "pin": "81624W0029001",
-      "contract_id": "CT181620248807699",
-      "contract_amount": 1000000,
-      "vendor_name": "Mougondha Acharya",
-      "official_url": null,
-      "selection_method_description": "MWBE Non Competitive Small Purchase",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Health and Mental Hygiene · Mougondha Acharya · $1,000,000",
-      "notice_evidence": [
-        {
-          "request_id": "20240605129",
-          "type_of_notice_description": "Award",
-          "short_title": "Brand Specific EPIC Medical Record System Hardware/Peripherals",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-06-12",
-          "href": "/notices/20240605129"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248807764",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248807764",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240529112",
-        "passport_public_contracts:contract:81624W0044001:5096553"
-      ],
-      "request_id": "20240529112",
-      "start_date": "2024-06-01",
-      "end_date": "2029-05-31",
-      "agency_id": null,
-      "agency_name": "Health and Mental Hygiene",
-      "short_title": "Agencywide Transcription Services",
-      "pin": "81624W0044001",
-      "contract_id": "CT181620248807764",
-      "contract_amount": 1000000,
-      "vendor_name": "Language Bank Inc.",
-      "official_url": null,
-      "selection_method_description": "MWBE Non Competitive Small Purchase",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Health and Mental Hygiene · Language Bank Inc. · $1,000,000",
-      "notice_evidence": [
-        {
-          "request_id": "20240529112",
-          "type_of_notice_description": "Award",
-          "short_title": "Agencywide Transcription Services",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-06-05",
-          "href": "/notices/20240529112"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248807788",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248807788",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240516107",
-        "passport_public_contracts:contract:81624W0050001:5143838"
-      ],
-      "request_id": "20240516107",
-      "start_date": "2024-03-01",
-      "end_date": "2027-02-28",
-      "agency_id": null,
-      "agency_name": "Health and Mental Hygiene",
-      "short_title": "Existing Cloudli Software Maintenance and Support",
-      "pin": "81624W0050001",
-      "contract_id": "CT181620248807788",
-      "contract_amount": 100000,
-      "vendor_name": "Raj Somas",
-      "official_url": null,
-      "selection_method_description": "MWBE Non Competitive Small Purchase",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Health and Mental Hygiene · Raj Somas · $100,000",
-      "notice_evidence": [
-        {
-          "request_id": "20240516107",
-          "type_of_notice_description": "Award",
-          "short_title": "Existing Cloudli Software Maintenance and Support",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-05-22",
-          "href": "/notices/20240516107"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248808078",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248808078",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240528109",
-        "passport_public_contracts:contract:81624W0065001:5190076"
-      ],
-      "request_id": "20240528109",
-      "start_date": "2024-01-01",
-      "end_date": "2024-06-30",
-      "agency_id": null,
-      "agency_name": "Chief Medical Examiner",
-      "short_title": "EXTENDED WARRANTY SERVICES FOR DELL DESKTOPS ISILON & VXRAIL",
-      "pin": "81624W0065001",
-      "contract_id": "CT181620248808078",
-      "contract_amount": 44639.69,
-      "vendor_name": "Quality and Assurance Technology Corp.",
-      "official_url": null,
-      "selection_method_description": "MWBE Non Competitive Small Purchase",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Chief Medical Examiner · Quality and Assurance Technology Corp. · $44,639.69",
-      "notice_evidence": [
-        {
-          "request_id": "20240528109",
-          "type_of_notice_description": "Award",
-          "short_title": "EXTENDED WARRANTY SERVICES FOR DELL DESKTOPS ISILON & VXRAIL",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-06-03",
-          "href": "/notices/20240528109"
         }
       ],
       "source_system": "shared_procurement_read_model",

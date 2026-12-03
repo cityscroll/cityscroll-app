@@ -1,4 +1,6 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"a8794d9cf51bc536","shard":31,"first_ordinal":52008,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":31,"first_ordinal":52008,"entries":[
+{"s":"FILCO CARTING","n":[["Filco Carting Corp.",8],["FILCO CARTING CORP",2],["FILCO CARTING CORP.",1]],"x":{"ocp":{"r":8,"a":5383488.16,"l":"2024-01-30","c":8,"i":["20240126122","20180620018","20130924004","20130806010","20110729016"]},"cbr":{"r":1,"a":64243.44,"l":"2025-03-10","i":["CT107120251411761"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":1,"i":["82724P0001005"]},"dbe":{"r":1,"i":["FILCO CARTING CORP."]}}},
+{"s":"FILE SUKAJ","n":[["FILE SUKAJ CORP",1]],"x":{"irs":{"r":1,"i":["932326003"],"z":["10462"]}}},
 {"s":"FILEBANK","n":[["FILEBANK INC",5],["FILEBANK INC.",1]],"x":{"ocp":{"r":2,"a":241527.9,"l":"2024-08-08","i":["20240802103","20230304106"]},"cbr":{"r":1,"a":128374.72,"l":"2024-08-01","i":["CT181620258800574"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":241527.9,"l":"2024-08-01","i":["CT1-816-20258800574","CT1-816-20238804572"]},"dbe":{"r":1,"i":["FILEBANK INC."]}}},
 {"s":"FILENET","n":[["Filenet Corporation",2],["Filenet Corp.",1]],"x":{"ocp":{"r":3,"a":483142,"l":"2005-06-21","i":["20050614002","20041026005","20031118015"]}}},
 {"s":"FILINGERI ELECTRICAL CONTRACTING","n":[["Filingeri Electrical Contracting Corp.",2]],"x":{"ocp":{"r":1,"a":4851095,"l":"2018-07-24","i":["20180717030"]},"dol":{"r":1,"i":["24-639DU-CR"],"z":["10547"]}}},
@@ -1701,9 +1703,5 @@
 {"s":"FORENSIC AND CLINICAL PSYCHOLOGY ASSOCIATES","n":[["FORENSIC AND CLINICAL PSYCHOLOGY ASSOCIATES",2]],"x":{"ocp":{"r":1,"a":36000,"l":"2022-09-02","i":["20220830110"]},"ppt":{"r":1,"a":36000,"l":"2022-08-26","i":["CT1-025-20238802842"]}}},
 {"s":"FORENSIC CERTIFIED PUBLIC ACCOUNTANTS ASSOCIATION","n":[["FORENSIC CERTIFIED PUBLIC ACCOUNTANTS ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["461802678"],"z":["10036"]}}},
 {"s":"FORENSIC HEALTH SERVICES","n":[["FORENSIC HEALTH SERVICES, INC.",1]],"x":{"ocp":{"r":1,"a":929720,"l":"2008-05-06","i":["20080501028"]}}},
-{"s":"FORENSIC INTELLIGENCE","n":[["FORENSIC INTELLIGENCE LLC",1],["Forensic Intelligence, LLC",1]],"x":{"dbe":{"r":1,"i":["FORENSIC INTELLIGENCE LLC"]},"sbs":{"r":1,"i":["339015"],"z":["06117"],"p":["WBE"]}}},
-{"s":"FORENSIC RADIOLOGY GROUP","n":[["FORENSIC RADIOLOGY GROUP LLC",3],["Forensic Radiology Group LLC",1]],"x":{"ocp":{"r":1,"a":31200,"l":"2026-07-21","i":["20260715012"]},"cbr":{"r":1,"a":31200,"l":"2026-07-14","i":["CT181620268808644"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":31200,"l":"2026-07-14","i":["CT1-816-20268808644"]},"cbv":{"r":1,"l":"2026-07-14","i":["CT181620268808644"],"m":["Non-M/WBE"]}}},
-{"s":"FORENSIC TECHNOLOGY WAI","n":[["Forensic Technology Wai, Inc.",1]],"x":{"ocp":{"r":1,"a":163892,"l":"2013-11-26","i":["20131119006"]}}},
-{"s":"FORENSIC TRAINING FOUNDATION","n":[["FORENSIC TRAINING FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["991638367"],"z":["06390"]}}},
-{"s":"FORENZI","n":[["FORENZI INC.",1]],"x":{"sbs":{"r":1,"i":["12517"],"z":["11101"],"p":["MBE","WBE"]}}}
+{"s":"FORENSIC INTELLIGENCE","n":[["FORENSIC INTELLIGENCE LLC",1],["Forensic Intelligence, LLC",1]],"x":{"dbe":{"r":1,"i":["FORENSIC INTELLIGENCE LLC"]},"sbs":{"r":1,"i":["339015"],"z":["06117"],"p":["WBE"]}}}
 ]}

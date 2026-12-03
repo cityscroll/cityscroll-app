@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"a8794d9cf51bc536","shard":3,"first_ordinal":5111,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":3,"first_ordinal":5111,"entries":[
 {"s":"AILEEN OCONNELL MEMORIAL SCHOLARSHIP","n":[["AILEEN OCONNELL MEMORIAL SCHOLARSHIP INC",1]],"x":{"irs":{"r":1,"i":["883873611"],"z":["11545"]}}},
 {"s":"AIM","n":[["AIM & Co., LLC",1]],"x":{"sbs":{"r":1,"i":["379659"],"z":["06810"],"p":["MBE","WBE"]}}},
 {"s":"AIM AUTISM","n":[["AIM AUTISM INC",1]],"x":{"irs":{"r":1,"i":["871532145"],"z":["10954"]}}},
@@ -1359,7 +1359,7 @@
 {"s":"ALL TEAM STAFFING","d":[["All Team Staffing",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["371137"],"z":["11580"],"p":["MBE","WBE"]}}},
 {"s":"ALL TECH CONSTRUCTION","n":[["ALL TECH CONSTRUCTION CORP",2]],"x":{"sbs":{"r":1,"i":["369681"],"z":["07662"],"p":["MBE"]},"dol":{"r":1,"i":["25-6HJ5S-CR"],"z":["07662"]}}},
 {"s":"ALL TEMPERATURE SERVICES","n":[["ALL TEMPERATURE SERVICES INC.",1]],"x":{"dol":{"r":1,"i":["25-67U5C-CR"],"z":["12533"]}}},
-{"s":"ALL THE WORLD COLLECTIVE","n":[["ALL THE WORLD COLLECTIVE LLC",3]],"x":{"cbr":{"r":2,"a":50000,"l":"2026-03-26","i":["CT104020263135379","CT104020263044398"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-03-26","i":["CT104020263135379"],"m":["Non-M/WBE"]}}},
+{"s":"ALL THE WORLD COLLECTIVE","n":[["ALL THE WORLD COLLECTIVE LLC",5]],"x":{"cbr":{"r":3,"a":75000,"l":"2026-12-01","i":["CT104020273055732","CT104020263135379","CT104020263044398"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-12-01","i":["CT104020273055732","CT104020263135379"],"m":["Non-M/WBE"]}}},
 {"s":"ALL THIGS AIKIDO","n":[["ALL THIGS AIKIDO INC",1]],"x":{"irs":{"r":1,"i":["993559554"],"z":["11235"]}}},
 {"s":"ALL THINGS HOME CARE","n":[["ALL THINGS HOME CARE INC",1]],"x":{"irs":{"r":1,"i":["833185975"],"z":["11762"]}}},
 {"s":"ALL THINGS NEW","n":[["ALL THINGS NEW",1]],"x":{"irs":{"r":1,"i":["562435944"],"z":["12431"]}}},

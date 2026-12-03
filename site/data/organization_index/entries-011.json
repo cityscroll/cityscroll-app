@@ -1,4 +1,5 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"a8794d9cf51bc536","shard":11,"first_ordinal":18310,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":11,"first_ordinal":18309,"entries":[
+{"s":"BLACK HERITAGE CLUB","n":[["BLACK HERITAGE CLUB INC",1]],"x":{"irs":{"r":1,"i":["473046157"],"z":["12601"]}}},
 {"s":"BLACK HISTORY CLASS","n":[["BLACK HISTORY CLASS INC",1]],"x":{"irs":{"r":1,"i":["334310097"],"z":["11207"]}}},
 {"s":"BLACK HISTORY UNDERGROUND","n":[["BLACK HISTORY UNDERGROUND INC",1]],"x":{"irs":{"r":1,"i":["332132377"],"z":["10027"]}}},
 {"s":"BLACK HORSE GROUP L L C","n":[["BLACK HORSE GROUP L.L.C.",1]],"d":[["Black Horse Group L.L.C.",1]],"x":{"dol":{"r":2,"v":["dba","name"],"i":["26-636J1-CR"],"z":["13601"]}}},
@@ -816,7 +817,7 @@
 {"s":"BNOS LEAH SEMINARY","n":[["BNOS LEAH SEMINARY",1]],"x":{"irs":{"r":1,"i":["113081484"],"z":["11229"]}}},
 {"s":"BNOS MALKA ACADEMY","n":[["BNOS MALKA ACADEMY",4]],"x":{"cbr":{"r":1,"a":1022112,"l":"2026-10-09","i":["CT104020279759962"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-10-09","i":["CT104020279759962"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["BNOS MALKA ACADEMY"]},"irs":{"r":1,"i":["113331303"],"z":["11375"]}}},
 {"s":"BNOS MALKE BELZ","n":[["BNOS MALKE BELZ",1]],"x":{"irs":{"r":1,"i":["113246448"],"z":["11218"]}}},
-{"s":"BNOS MENACHEM","n":[["BNOS MENACHEM INC",2]],"x":{"dbe":{"r":1,"i":["BNOS MENACHEM INC"]},"irs":{"r":1,"i":["113612050"],"z":["11203"]}}},
+{"s":"BNOS MENACHEM","n":[["BNOS MENACHEM INC",4]],"x":{"cbr":{"r":1,"a":1920540,"l":"2026-12-01","i":["CT104020279762750"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-12-01","i":["CT104020279762750"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["BNOS MENACHEM INC"]},"irs":{"r":1,"i":["113612050"],"z":["11203"]}}},
 {"s":"BNOS ROCHEL","n":[["BNOS ROCHEL",1]],"x":{"irs":{"r":1,"i":["204177871"],"z":["11219"]}}},
 {"s":"BNOS RUCHEL","n":[["BNOS RUCHEL",1]],"x":{"irs":{"r":1,"i":["237348763"],"z":["11204"]}}},
 {"s":"BNOS SANZ","n":[["BNOS SANZ",1]],"x":{"irs":{"r":1,"i":["113618207"],"z":["11204"]}}},
@@ -1412,7 +1413,7 @@
 {"s":"BOWERY RESIDENT`S COMMITTEE","n":[["Bowery Resident`s Committee, Inc.",9],["Bowery  Resident`s Committee, Inc.",2],["Bowery Resident`s Committee",1]],"x":{"ocp":{"r":12,"a":163625965,"l":"2022-08-08","c":12,"i":["20220802102","20110520012","20110301011","20100923008","20100924001"]}}},
 {"s":"BOWERY RESIDENT`S COMMITTEE INC BRC HUMAN SERVICES","n":[["Bowery Resident`s Committee Inc. BRC Human Services Corp.",3]],"x":{"ocp":{"r":3,"a":71951432,"l":"2021-08-24","i":["20210816117","20201020108","20191025016"]}}},
 {"s":"BOWHALL TRUCKING","n":[["BOWHALL TRUCKING LLC",1]],"x":{"dol":{"r":1,"i":["26-69TFN-CR"],"z":["13681"]}}},
-{"s":"BOWLERS BAR","n":[["BOWLERS BAR CORP.",4]],"x":{"cbr":{"r":2,"a":50000,"l":"2026-11-10","i":["CT104020273045678","CT104020263059165"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-11-10","i":["CT104020273045678","CT104020263059165"],"m":["Non-M/WBE"]}}},
+{"s":"BOWLERS BAR","n":[["BOWLERS BAR CORP.",3]],"x":{"cbr":{"r":2,"a":50000,"l":"2026-11-10","i":["CT104020273045678","CT104020263059165"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-11-10","i":["CT104020273045678"],"m":["Non-M/WBE"]}}},
 {"s":"BOWLING GREEN ASSOCIATION","n":[["BOWLING GREEN ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["133496442"],"z":["10004"]}}},
 {"s":"BOWMAN CONSULTING GROUP","n":[["Bowman Consulting Group Ltd.",1]],"x":{"dol":{"r":1,"i":["25-64CCX-CR"],"z":["20191"]}}},
 {"s":"BOWMAN6","n":[["BOWMAN6 INC",1]],"x":{"irs":{"r":1,"i":["471739708"],"z":["10027"]}}},
@@ -1428,7 +1429,7 @@
 {"s":"BOX OUT PRODUCTIONS","n":[["BOX OUT PRODUCTIONS LLC",3]],"x":{"cbr":{"r":2,"a":50000,"l":"2026-01-21","i":["CT104020263084964","CT104020253159949"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-01-21","i":["CT104020263084964"],"m":["Non-M/WBE"]}}},
 {"s":"BOX STREET CHARITABLE FOUNDATIONTRUST","n":[["BOX STREET CHARITABLE FOUNDATIONTRUST",1]],"x":{"irs":{"r":1,"i":["207175112"],"z":["11206"]}}},
 {"s":"BOX TURTLE PRESS","n":[["BOX TURTLE PRESS INC",1]],"x":{"irs":{"r":1,"i":["884197026"],"z":["10013"]}}},
-{"s":"BOXER","n":[["BOXER INC",16],["Boxer Inc",1]],"x":{"ocp":{"r":1,"a":3231900,"l":"2026-08-31","i":["20260825008"]},"cbr":{"r":10,"a":3456900,"l":"2026-10-16","c":10,"i":["CT104020273030488","CT104020273017101","CT126020278802171","CT104020263060585","CT104020263059580"],"m":["Non-M/WBE"]},"cbv":{"r":5,"l":"2026-10-16","i":["CT104020273030488","CT104020273017101","CT126020278802171","CT104020263060585","CT104020263059580"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["BOXER INC"]}}},
+{"s":"BOXER","n":[["BOXER INC",15],["Boxer Inc",1]],"x":{"ocp":{"r":1,"a":3231900,"l":"2026-08-31","i":["20260825008"]},"cbr":{"r":10,"a":3456900,"l":"2026-10-16","c":10,"i":["CT104020273030488","CT104020273017101","CT126020278802171","CT104020263060585","CT104020263059580"],"m":["Non-M/WBE"]},"cbv":{"r":4,"l":"2026-10-16","i":["CT104020273030488","CT104020273017101","CT126020278802171","CT104020263060585"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["BOXER INC"]}}},
 {"s":"BOXING AGAINST BOREDOM","n":[["BOXING AGAINST BOREDOM",1]],"x":{"irs":{"r":1,"i":["422215388"],"z":["11507"]}}},
 {"s":"BOXING IQ","n":[["BOXING IQ INC",1]],"x":{"irs":{"r":1,"i":["934155851"],"z":["12801"]}}},
 {"s":"BOXINGOLOGY","n":[["Boxingology LLC",4]],"x":{"cbr":{"r":3,"a":75000,"l":"2026-11-12","i":["CT104020273045239","CT104020263013812","CT104020253032898"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-11-12","i":["CT104020273045239"],"m":["Non-M/WBE"]}}},
@@ -1700,6 +1701,5 @@
 {"s":"BRAVE CHURCH","n":[["BRAVE CHURCH",1]],"x":{"irs":{"r":1,"i":["331303012"],"z":["10033"]}}},
 {"s":"BRAVE DIMENSION GLOBAL","n":[["BRAVE DIMENSION GLOBAL",1]],"x":{"irs":{"r":1,"i":["332682091"],"z":["14215"]}}},
 {"s":"BRAVE GENERATION","n":[["BRAVE GENERATION INC",1]],"x":{"irs":{"r":1,"i":["931717971"],"z":["10023"]}}},
-{"s":"BRAVE HEARTS AND SAFE SPACES FOUNDA TION","n":[["BRAVE HEARTS AND SAFE SPACES FOUNDA TION INC",1]],"x":{"irs":{"r":1,"i":["424543859"],"z":["12020"]}}},
-{"s":"BRAVE HEARTS FOUNDATION","n":[["Brave Hearts Foundation INC",2]],"x":{"cbr":{"r":1,"a":25000,"l":"2026-02-11","i":["CT104020263100877"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-02-11","i":["CT104020263100877"],"m":["Non-M/WBE"]}}}
+{"s":"BRAVE HEARTS AND SAFE SPACES FOUNDA TION","n":[["BRAVE HEARTS AND SAFE SPACES FOUNDA TION INC",1]],"x":{"irs":{"r":1,"i":["424543859"],"z":["12020"]}}}
 ]}

@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.legislative_matter_index.v1",
-  "generated_at": "2026-12-02T10:25:26.001Z",
+  "generated_at": "2026-12-03T10:26:06.610Z",
   "source": {
     "system": "legistar",
     "input_artifact": "site/data/meeting_outcomes_snapshot.json",
@@ -380,6 +380,12 @@
       "matter_href": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79579",
       "appearance_count": 1
     },
+    "79762": {
+      "matter_id": "79762",
+      "matter_ref": "legistar:nyc:matter:79762",
+      "matter_href": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79762",
+      "appearance_count": 1
+    },
     "79800": {
       "matter_id": "79800",
       "matter_ref": "legistar:nyc:matter:79800",
@@ -408,6 +414,72 @@
       "matter_id": "79806",
       "matter_ref": "legistar:nyc:matter:79806",
       "matter_href": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79806",
+      "appearance_count": 1
+    },
+    "79902": {
+      "matter_id": "79902",
+      "matter_ref": "legistar:nyc:matter:79902",
+      "matter_href": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79902",
+      "appearance_count": 1
+    },
+    "79903": {
+      "matter_id": "79903",
+      "matter_ref": "legistar:nyc:matter:79903",
+      "matter_href": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79903",
+      "appearance_count": 1
+    },
+    "79904": {
+      "matter_id": "79904",
+      "matter_ref": "legistar:nyc:matter:79904",
+      "matter_href": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79904",
+      "appearance_count": 1
+    },
+    "79905": {
+      "matter_id": "79905",
+      "matter_ref": "legistar:nyc:matter:79905",
+      "matter_href": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79905",
+      "appearance_count": 1
+    },
+    "79906": {
+      "matter_id": "79906",
+      "matter_ref": "legistar:nyc:matter:79906",
+      "matter_href": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79906",
+      "appearance_count": 1
+    },
+    "79907": {
+      "matter_id": "79907",
+      "matter_ref": "legistar:nyc:matter:79907",
+      "matter_href": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79907",
+      "appearance_count": 1
+    },
+    "79908": {
+      "matter_id": "79908",
+      "matter_ref": "legistar:nyc:matter:79908",
+      "matter_href": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79908",
+      "appearance_count": 1
+    },
+    "79909": {
+      "matter_id": "79909",
+      "matter_ref": "legistar:nyc:matter:79909",
+      "matter_href": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79909",
+      "appearance_count": 1
+    },
+    "79910": {
+      "matter_id": "79910",
+      "matter_ref": "legistar:nyc:matter:79910",
+      "matter_href": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79910",
+      "appearance_count": 1
+    },
+    "79911": {
+      "matter_id": "79911",
+      "matter_ref": "legistar:nyc:matter:79911",
+      "matter_href": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79911",
+      "appearance_count": 1
+    },
+    "79912": {
+      "matter_id": "79912",
+      "matter_ref": "legistar:nyc:matter:79912",
+      "matter_href": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79912",
       "appearance_count": 1
     }
   }

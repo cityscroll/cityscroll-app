@@ -1,16 +1,16 @@
 {
   "coverage": {
-    "eligible_rows": 103,
-    "matched": 52,
+    "eligible_rows": 115,
+    "matched": 63,
     "rejected": 0,
     "rejected_reasons": {},
-    "unresolved": 51,
+    "unresolved": 52,
     "unresolved_reasons": {
-      "no_exact_land_key": 51
+      "no_exact_land_key": 52
     }
   },
   "gate": {
-    "rationale": "52 of 103 eligible Council matter appearances (50.49%) carry a retained exact land identifier.",
+    "rationale": "63 of 115 eligible Council matter appearances (54.78%) carry a retained exact land identifier.",
     "resident_ingestion_committed": false,
     "result": "GO",
     "thresholds": {
@@ -23,9 +23,9 @@
   "join_measurement": {
     "rates": {
       "exact_land_identifier": {
-        "joined": 52,
-        "rate": 0.504854,
-        "total": 103
+        "joined": 63,
+        "rate": 0.547826,
+        "total": 115
       }
     },
     "strategy": "exact_ulurp_token | exact_zap_project_id",
@@ -33,6 +33,666 @@
     "verdict": "Above usefulness threshold (>=30%). Ship Council matter edge materialization."
   },
   "materialized_edges": [
+    {
+      "compatibility_relation": "decides_land_project",
+      "council_depth": {
+        "actions": [
+          "Introduced"
+        ],
+        "documents": [
+          {
+            "name": "Agenda",
+            "scope": "event",
+            "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_A_Subcommittee_on_Zoning_and_Franchises_26-12-08_Committee_Agenda.pdf"
+          },
+          {
+            "name": "Legistar matter detail",
+            "scope": "matter",
+            "url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79902"
+          }
+        ],
+        "event": {
+          "date": "2026-12-08",
+          "event_id": "22837",
+          "name": "Subcommittee on Zoning and Franchises",
+          "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3"
+        },
+        "matter": {
+          "matter_file": "T2026-2949",
+          "matter_id": "79902",
+          "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79902",
+          "title": "Zoning, 150 Noll Street, Brooklyn (C 260269 ZMK)."
+        },
+        "outcome": "Introduced",
+        "votes": null
+      },
+      "from": "legistar-event:22837:matter:79902",
+      "is_decision": false,
+      "negative_rule": "Exact matter identity supports an observed review/concern record at most; a committee action or roll-call vote here is never equated with a documented land decision.",
+      "proceeding_relation": "reviews_project",
+      "project_id": "2023K0231",
+      "provenance": {
+        "confidence": "strong",
+        "join_key": "ulurp_number",
+        "join_value": "260269ZMK",
+        "method": "exact_ulurp_token",
+        "method_version": "1",
+        "observed_time": "2026-12-08",
+        "project_id": "2023K0231",
+        "retained_identifier": "260269ZMK",
+        "source_fields": [
+          "matter_file",
+          "title"
+        ],
+        "source_record_id": "legistar:matter:79902",
+        "source_system": "legistar",
+        "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79902",
+        "tier": "deterministic_exact_key"
+      },
+      "relation": "about_project",
+      "schema": "cityscroll.council_land_matter_edge.v1",
+      "to": "project:2023K0231"
+    },
+    {
+      "compatibility_relation": "decides_land_project",
+      "council_depth": {
+        "actions": [
+          "Introduced"
+        ],
+        "documents": [
+          {
+            "name": "Agenda",
+            "scope": "event",
+            "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_A_Subcommittee_on_Zoning_and_Franchises_26-12-08_Committee_Agenda.pdf"
+          },
+          {
+            "name": "Legistar matter detail",
+            "scope": "matter",
+            "url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79903"
+          }
+        ],
+        "event": {
+          "date": "2026-12-08",
+          "event_id": "22837",
+          "name": "Subcommittee on Zoning and Franchises",
+          "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3"
+        },
+        "matter": {
+          "matter_file": "T2026-2950",
+          "matter_id": "79903",
+          "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79903",
+          "title": "Zoning, 9818 Fort Hamilton Parkway Rezoning, Brooklyn (C 260115 ZMK)."
+        },
+        "outcome": "Introduced",
+        "votes": null
+      },
+      "from": "legistar-event:22837:matter:79903",
+      "is_decision": false,
+      "negative_rule": "Exact matter identity supports an observed review/concern record at most; a committee action or roll-call vote here is never equated with a documented land decision.",
+      "proceeding_relation": "reviews_project",
+      "project_id": "2024K0274",
+      "provenance": {
+        "confidence": "strong",
+        "join_key": "ulurp_number",
+        "join_value": "260115ZMK",
+        "method": "exact_ulurp_token",
+        "method_version": "1",
+        "observed_time": "2026-12-08",
+        "project_id": "2024K0274",
+        "retained_identifier": "260115ZMK",
+        "source_fields": [
+          "matter_file",
+          "title"
+        ],
+        "source_record_id": "legistar:matter:79903",
+        "source_system": "legistar",
+        "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79903",
+        "tier": "deterministic_exact_key"
+      },
+      "relation": "about_project",
+      "schema": "cityscroll.council_land_matter_edge.v1",
+      "to": "project:2024K0274"
+    },
+    {
+      "compatibility_relation": "decides_land_project",
+      "council_depth": {
+        "actions": [
+          "Introduced"
+        ],
+        "documents": [
+          {
+            "name": "Agenda",
+            "scope": "event",
+            "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_A_Subcommittee_on_Zoning_and_Franchises_26-12-08_Committee_Agenda.pdf"
+          },
+          {
+            "name": "Legistar matter detail",
+            "scope": "matter",
+            "url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79904"
+          }
+        ],
+        "event": {
+          "date": "2026-12-08",
+          "event_id": "22837",
+          "name": "Subcommittee on Zoning and Franchises",
+          "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3"
+        },
+        "matter": {
+          "matter_file": "T2026-2951",
+          "matter_id": "79904",
+          "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79904",
+          "title": "Zoning, 9818 Fort Hamilton Parkway Rezoning, Brooklyn (N 260116 ZRK)."
+        },
+        "outcome": "Introduced",
+        "votes": null
+      },
+      "from": "legistar-event:22837:matter:79904",
+      "is_decision": false,
+      "negative_rule": "Exact matter identity supports an observed review/concern record at most; a committee action or roll-call vote here is never equated with a documented land decision.",
+      "proceeding_relation": "reviews_project",
+      "project_id": "2024K0274",
+      "provenance": {
+        "confidence": "strong",
+        "join_key": "ulurp_number",
+        "join_value": "260116ZRK",
+        "method": "exact_ulurp_token",
+        "method_version": "1",
+        "observed_time": "2026-12-08",
+        "project_id": "2024K0274",
+        "retained_identifier": "260116ZRK",
+        "source_fields": [
+          "matter_file",
+          "title"
+        ],
+        "source_record_id": "legistar:matter:79904",
+        "source_system": "legistar",
+        "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79904",
+        "tier": "deterministic_exact_key"
+      },
+      "relation": "about_project",
+      "schema": "cityscroll.council_land_matter_edge.v1",
+      "to": "project:2024K0274"
+    },
+    {
+      "compatibility_relation": "decides_land_project",
+      "council_depth": {
+        "actions": [
+          "Introduced"
+        ],
+        "documents": [
+          {
+            "name": "Agenda",
+            "scope": "event",
+            "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_A_Subcommittee_on_Zoning_and_Franchises_26-12-08_Committee_Agenda.pdf"
+          },
+          {
+            "name": "Legistar matter detail",
+            "scope": "matter",
+            "url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79905"
+          }
+        ],
+        "event": {
+          "date": "2026-12-08",
+          "event_id": "22837",
+          "name": "Subcommittee on Zoning and Franchises",
+          "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3"
+        },
+        "matter": {
+          "matter_file": "T2026-2952",
+          "matter_id": "79905",
+          "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79905",
+          "title": "Zoning, 364 Coney Island Avenue Rezoning, Brooklyn (C 260132 ZMK)."
+        },
+        "outcome": "Introduced",
+        "votes": null
+      },
+      "from": "legistar-event:22837:matter:79905",
+      "is_decision": false,
+      "negative_rule": "Exact matter identity supports an observed review/concern record at most; a committee action or roll-call vote here is never equated with a documented land decision.",
+      "proceeding_relation": "reviews_project",
+      "project_id": "2024K0369",
+      "provenance": {
+        "confidence": "strong",
+        "join_key": "ulurp_number",
+        "join_value": "260132ZMK",
+        "method": "exact_ulurp_token",
+        "method_version": "1",
+        "observed_time": "2026-12-08",
+        "project_id": "2024K0369",
+        "retained_identifier": "260132ZMK",
+        "source_fields": [
+          "matter_file",
+          "title"
+        ],
+        "source_record_id": "legistar:matter:79905",
+        "source_system": "legistar",
+        "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79905",
+        "tier": "deterministic_exact_key"
+      },
+      "relation": "about_project",
+      "schema": "cityscroll.council_land_matter_edge.v1",
+      "to": "project:2024K0369"
+    },
+    {
+      "compatibility_relation": "decides_land_project",
+      "council_depth": {
+        "actions": [
+          "Introduced"
+        ],
+        "documents": [
+          {
+            "name": "Agenda",
+            "scope": "event",
+            "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_A_Subcommittee_on_Zoning_and_Franchises_26-12-08_Committee_Agenda.pdf"
+          },
+          {
+            "name": "Legistar matter detail",
+            "scope": "matter",
+            "url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79906"
+          }
+        ],
+        "event": {
+          "date": "2026-12-08",
+          "event_id": "22837",
+          "name": "Subcommittee on Zoning and Franchises",
+          "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3"
+        },
+        "matter": {
+          "matter_file": "T2026-2953",
+          "matter_id": "79906",
+          "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79906",
+          "title": "Zoning, 364 Coney Island Avenue Rezoning, Brooklyn (N 260133 ZRK)."
+        },
+        "outcome": "Introduced",
+        "votes": null
+      },
+      "from": "legistar-event:22837:matter:79906",
+      "is_decision": false,
+      "negative_rule": "Exact matter identity supports an observed review/concern record at most; a committee action or roll-call vote here is never equated with a documented land decision.",
+      "proceeding_relation": "reviews_project",
+      "project_id": "2024K0369",
+      "provenance": {
+        "confidence": "strong",
+        "join_key": "ulurp_number",
+        "join_value": "260133ZRK",
+        "method": "exact_ulurp_token",
+        "method_version": "1",
+        "observed_time": "2026-12-08",
+        "project_id": "2024K0369",
+        "retained_identifier": "260133ZRK",
+        "source_fields": [
+          "matter_file",
+          "title"
+        ],
+        "source_record_id": "legistar:matter:79906",
+        "source_system": "legistar",
+        "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79906",
+        "tier": "deterministic_exact_key"
+      },
+      "relation": "about_project",
+      "schema": "cityscroll.council_land_matter_edge.v1",
+      "to": "project:2024K0369"
+    },
+    {
+      "compatibility_relation": "decides_land_project",
+      "council_depth": {
+        "actions": [
+          "Introduced"
+        ],
+        "documents": [
+          {
+            "name": "Agenda",
+            "scope": "event",
+            "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_A_Subcommittee_on_Zoning_and_Franchises_26-12-08_Committee_Agenda.pdf"
+          },
+          {
+            "name": "Legistar matter detail",
+            "scope": "matter",
+            "url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79907"
+          }
+        ],
+        "event": {
+          "date": "2026-12-08",
+          "event_id": "22837",
+          "name": "Subcommittee on Zoning and Franchises",
+          "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3"
+        },
+        "matter": {
+          "matter_file": "T2026-2954",
+          "matter_id": "79907",
+          "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79907",
+          "title": "Zoning, 44-17 Greenpoint Avenue Rezoning, Queens (C 260348 ZMQ )."
+        },
+        "outcome": "Introduced",
+        "votes": null
+      },
+      "from": "legistar-event:22837:matter:79907",
+      "is_decision": false,
+      "negative_rule": "Exact matter identity supports an observed review/concern record at most; a committee action or roll-call vote here is never equated with a documented land decision.",
+      "proceeding_relation": "reviews_project",
+      "project_id": "2025Q0331",
+      "provenance": {
+        "confidence": "strong",
+        "join_key": "ulurp_number",
+        "join_value": "260348ZMQ",
+        "method": "exact_ulurp_token",
+        "method_version": "1",
+        "observed_time": "2026-12-08",
+        "project_id": "2025Q0331",
+        "retained_identifier": "260348ZMQ",
+        "source_fields": [
+          "matter_file",
+          "title"
+        ],
+        "source_record_id": "legistar:matter:79907",
+        "source_system": "legistar",
+        "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79907",
+        "tier": "deterministic_exact_key"
+      },
+      "relation": "about_project",
+      "schema": "cityscroll.council_land_matter_edge.v1",
+      "to": "project:2025Q0331"
+    },
+    {
+      "compatibility_relation": "decides_land_project",
+      "council_depth": {
+        "actions": [
+          "Introduced"
+        ],
+        "documents": [
+          {
+            "name": "Agenda",
+            "scope": "event",
+            "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_A_Subcommittee_on_Zoning_and_Franchises_26-12-08_Committee_Agenda.pdf"
+          },
+          {
+            "name": "Legistar matter detail",
+            "scope": "matter",
+            "url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79908"
+          }
+        ],
+        "event": {
+          "date": "2026-12-08",
+          "event_id": "22837",
+          "name": "Subcommittee on Zoning and Franchises",
+          "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3"
+        },
+        "matter": {
+          "matter_file": "T2026-2955",
+          "matter_id": "79908",
+          "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79908",
+          "title": "Zoning, 44-17 Greenpoint Avenue Rezoning, Queens (N 260349 ZRQ )."
+        },
+        "outcome": "Introduced",
+        "votes": null
+      },
+      "from": "legistar-event:22837:matter:79908",
+      "is_decision": false,
+      "negative_rule": "Exact matter identity supports an observed review/concern record at most; a committee action or roll-call vote here is never equated with a documented land decision.",
+      "proceeding_relation": "reviews_project",
+      "project_id": "2025Q0331",
+      "provenance": {
+        "confidence": "strong",
+        "join_key": "ulurp_number",
+        "join_value": "260349ZRQ",
+        "method": "exact_ulurp_token",
+        "method_version": "1",
+        "observed_time": "2026-12-08",
+        "project_id": "2025Q0331",
+        "retained_identifier": "260349ZRQ",
+        "source_fields": [
+          "matter_file",
+          "title"
+        ],
+        "source_record_id": "legistar:matter:79908",
+        "source_system": "legistar",
+        "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79908",
+        "tier": "deterministic_exact_key"
+      },
+      "relation": "about_project",
+      "schema": "cityscroll.council_land_matter_edge.v1",
+      "to": "project:2025Q0331"
+    },
+    {
+      "compatibility_relation": "decides_land_project",
+      "council_depth": {
+        "actions": [
+          "Introduced"
+        ],
+        "documents": [
+          {
+            "name": "Agenda",
+            "scope": "event",
+            "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_A_Subcommittee_on_Zoning_and_Franchises_26-12-08_Committee_Agenda.pdf"
+          },
+          {
+            "name": "Legistar matter detail",
+            "scope": "matter",
+            "url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79909"
+          }
+        ],
+        "event": {
+          "date": "2026-12-08",
+          "event_id": "22837",
+          "name": "Subcommittee on Zoning and Franchises",
+          "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3"
+        },
+        "matter": {
+          "matter_file": "T2026-2956",
+          "matter_id": "79909",
+          "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79909",
+          "title": "Zoning, 50-01 Queens Boulevard Rezoning, Queens ( C 260267 ZMQ)."
+        },
+        "outcome": "Introduced",
+        "votes": null
+      },
+      "from": "legistar-event:22837:matter:79909",
+      "is_decision": false,
+      "negative_rule": "Exact matter identity supports an observed review/concern record at most; a committee action or roll-call vote here is never equated with a documented land decision.",
+      "proceeding_relation": "reviews_project",
+      "project_id": "2025Q0304",
+      "provenance": {
+        "confidence": "strong",
+        "join_key": "ulurp_number",
+        "join_value": "260267ZMQ",
+        "method": "exact_ulurp_token",
+        "method_version": "1",
+        "observed_time": "2026-12-08",
+        "project_id": "2025Q0304",
+        "retained_identifier": "260267ZMQ",
+        "source_fields": [
+          "matter_file",
+          "title"
+        ],
+        "source_record_id": "legistar:matter:79909",
+        "source_system": "legistar",
+        "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79909",
+        "tier": "deterministic_exact_key"
+      },
+      "relation": "about_project",
+      "schema": "cityscroll.council_land_matter_edge.v1",
+      "to": "project:2025Q0304"
+    },
+    {
+      "compatibility_relation": "decides_land_project",
+      "council_depth": {
+        "actions": [
+          "Introduced"
+        ],
+        "documents": [
+          {
+            "name": "Agenda",
+            "scope": "event",
+            "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_A_Subcommittee_on_Zoning_and_Franchises_26-12-08_Committee_Agenda.pdf"
+          },
+          {
+            "name": "Legistar matter detail",
+            "scope": "matter",
+            "url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79910"
+          }
+        ],
+        "event": {
+          "date": "2026-12-08",
+          "event_id": "22837",
+          "name": "Subcommittee on Zoning and Franchises",
+          "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3"
+        },
+        "matter": {
+          "matter_file": "T2026-2957",
+          "matter_id": "79910",
+          "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79910",
+          "title": "Zoning, 50-01 Queens Boulevard Rezoning, Queens (N 260268 ZRQ)."
+        },
+        "outcome": "Introduced",
+        "votes": null
+      },
+      "from": "legistar-event:22837:matter:79910",
+      "is_decision": false,
+      "negative_rule": "Exact matter identity supports an observed review/concern record at most; a committee action or roll-call vote here is never equated with a documented land decision.",
+      "proceeding_relation": "reviews_project",
+      "project_id": "2025Q0304",
+      "provenance": {
+        "confidence": "strong",
+        "join_key": "ulurp_number",
+        "join_value": "260268ZRQ",
+        "method": "exact_ulurp_token",
+        "method_version": "1",
+        "observed_time": "2026-12-08",
+        "project_id": "2025Q0304",
+        "retained_identifier": "260268ZRQ",
+        "source_fields": [
+          "matter_file",
+          "title"
+        ],
+        "source_record_id": "legistar:matter:79910",
+        "source_system": "legistar",
+        "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79910",
+        "tier": "deterministic_exact_key"
+      },
+      "relation": "about_project",
+      "schema": "cityscroll.council_land_matter_edge.v1",
+      "to": "project:2025Q0304"
+    },
+    {
+      "compatibility_relation": "decides_land_project",
+      "council_depth": {
+        "actions": [
+          "Introduced"
+        ],
+        "documents": [
+          {
+            "name": "Agenda",
+            "scope": "event",
+            "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_A_Subcommittee_on_Zoning_and_Franchises_26-12-08_Committee_Agenda.pdf"
+          },
+          {
+            "name": "Legistar matter detail",
+            "scope": "matter",
+            "url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79911"
+          }
+        ],
+        "event": {
+          "date": "2026-12-08",
+          "event_id": "22837",
+          "name": "Subcommittee on Zoning and Franchises",
+          "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3"
+        },
+        "matter": {
+          "matter_file": "T2026-2958",
+          "matter_id": "79911",
+          "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79911",
+          "title": "Zoning, 50-02 Queens Boulevard Rezoning, Queens (C 240316 ZMQ )."
+        },
+        "outcome": "Introduced",
+        "votes": null
+      },
+      "from": "legistar-event:22837:matter:79911",
+      "is_decision": false,
+      "negative_rule": "Exact matter identity supports an observed review/concern record at most; a committee action or roll-call vote here is never equated with a documented land decision.",
+      "proceeding_relation": "reviews_project",
+      "project_id": "2023Q0177",
+      "provenance": {
+        "confidence": "strong",
+        "join_key": "ulurp_number",
+        "join_value": "240316ZMQ",
+        "method": "exact_ulurp_token",
+        "method_version": "1",
+        "observed_time": "2026-12-08",
+        "project_id": "2023Q0177",
+        "retained_identifier": "240316ZMQ",
+        "source_fields": [
+          "matter_file",
+          "title"
+        ],
+        "source_record_id": "legistar:matter:79911",
+        "source_system": "legistar",
+        "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79911",
+        "tier": "deterministic_exact_key"
+      },
+      "relation": "about_project",
+      "schema": "cityscroll.council_land_matter_edge.v1",
+      "to": "project:2023Q0177"
+    },
+    {
+      "compatibility_relation": "decides_land_project",
+      "council_depth": {
+        "actions": [
+          "Introduced"
+        ],
+        "documents": [
+          {
+            "name": "Agenda",
+            "scope": "event",
+            "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_A_Subcommittee_on_Zoning_and_Franchises_26-12-08_Committee_Agenda.pdf"
+          },
+          {
+            "name": "Legistar matter detail",
+            "scope": "matter",
+            "url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79912"
+          }
+        ],
+        "event": {
+          "date": "2026-12-08",
+          "event_id": "22837",
+          "name": "Subcommittee on Zoning and Franchises",
+          "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3"
+        },
+        "matter": {
+          "matter_file": "T2026-2959",
+          "matter_id": "79912",
+          "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79912",
+          "title": "Zoning, 50-02 Queens Boulevard Rezoning, Queens (N 240317 ZRQ)."
+        },
+        "outcome": "Introduced",
+        "votes": null
+      },
+      "from": "legistar-event:22837:matter:79912",
+      "is_decision": false,
+      "negative_rule": "Exact matter identity supports an observed review/concern record at most; a committee action or roll-call vote here is never equated with a documented land decision.",
+      "proceeding_relation": "reviews_project",
+      "project_id": "2023Q0177",
+      "provenance": {
+        "confidence": "strong",
+        "join_key": "ulurp_number",
+        "join_value": "240317ZRQ",
+        "method": "exact_ulurp_token",
+        "method_version": "1",
+        "observed_time": "2026-12-08",
+        "project_id": "2023Q0177",
+        "retained_identifier": "240317ZRQ",
+        "source_fields": [
+          "matter_file",
+          "title"
+        ],
+        "source_record_id": "legistar:matter:79912",
+        "source_system": "legistar",
+        "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79912",
+        "tier": "deterministic_exact_key"
+      },
+      "relation": "about_project",
+      "schema": "cityscroll.council_land_matter_edge.v1",
+      "to": "project:2023Q0177"
+    },
     {
       "compatibility_relation": "decides_land_project",
       "council_depth": {
@@ -4488,104 +5148,104 @@
   ],
   "precision_sample": [
     {
-      "event_id": "22797",
-      "join_key": "260190ZSX",
+      "event_id": "22837",
+      "join_key": "260269ZMK",
       "join_method": "exact_ulurp_token",
-      "matter_file": "LU 0161-2026",
-      "matter_id": "79800",
-      "project_id": "2022X0393",
-      "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79800"
+      "matter_file": "T2026-2949",
+      "matter_id": "79902",
+      "project_id": "2023K0231",
+      "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79902"
     },
     {
-      "event_id": "22797",
-      "join_key": "260193HAX",
+      "event_id": "22837",
+      "join_key": "260115ZMK",
       "join_method": "exact_ulurp_token",
-      "matter_file": "LU 0162-2026",
-      "matter_id": "79802",
-      "project_id": "2022X0393",
-      "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79802"
+      "matter_file": "T2026-2950",
+      "matter_id": "79903",
+      "project_id": "2024K0274",
+      "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79903"
     },
     {
-      "event_id": "22797",
-      "join_key": "260336ZAX",
+      "event_id": "22837",
+      "join_key": "260116ZRK",
       "join_method": "exact_ulurp_token",
-      "matter_file": "LU 0163-2026",
-      "matter_id": "79803",
-      "project_id": "2022X0393",
-      "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79803"
+      "matter_file": "T2026-2951",
+      "matter_id": "79904",
+      "project_id": "2024K0274",
+      "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79904"
     },
     {
-      "event_id": "22701",
-      "join_key": "220449ZMK",
+      "event_id": "22837",
+      "join_key": "260132ZMK",
       "join_method": "exact_ulurp_token",
-      "matter_file": "LU 0142-2026",
-      "matter_id": "79529",
-      "project_id": "2020K0276",
-      "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79529"
+      "matter_file": "T2026-2952",
+      "matter_id": "79905",
+      "project_id": "2024K0369",
+      "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79905"
     },
     {
-      "event_id": "22701",
-      "join_key": "220450ZRK",
+      "event_id": "22837",
+      "join_key": "260133ZRK",
       "join_method": "exact_ulurp_token",
-      "matter_file": "LU 0143-2026",
-      "matter_id": "79530",
-      "project_id": "2020K0276",
-      "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79530"
+      "matter_file": "T2026-2953",
+      "matter_id": "79906",
+      "project_id": "2024K0369",
+      "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79906"
     },
     {
-      "event_id": "22701",
-      "join_key": "250329ZMQ",
+      "event_id": "22837",
+      "join_key": "260348ZMQ",
       "join_method": "exact_ulurp_token",
-      "matter_file": "LU 0144-2026",
-      "matter_id": "79531",
-      "project_id": "2024Q0219",
-      "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79531"
+      "matter_file": "T2026-2954",
+      "matter_id": "79907",
+      "project_id": "2025Q0331",
+      "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79907"
     },
     {
-      "event_id": "22701",
-      "join_key": "250330ZRQ",
+      "event_id": "22837",
+      "join_key": "260349ZRQ",
       "join_method": "exact_ulurp_token",
-      "matter_file": "LU 0145-2026",
-      "matter_id": "79532",
-      "project_id": "2024Q0219",
-      "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79532"
+      "matter_file": "T2026-2955",
+      "matter_id": "79908",
+      "project_id": "2025Q0331",
+      "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79908"
     },
     {
-      "event_id": "22701",
-      "join_key": "260211ZRM",
+      "event_id": "22837",
+      "join_key": "260267ZMQ",
       "join_method": "exact_ulurp_token",
-      "matter_file": "LU 0153-2026",
-      "matter_id": "79578",
-      "project_id": "2024M0193",
-      "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79578"
+      "matter_file": "T2026-2956",
+      "matter_id": "79909",
+      "project_id": "2025Q0304",
+      "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79909"
     },
     {
-      "event_id": "22701",
-      "join_key": "260212ZSM",
+      "event_id": "22837",
+      "join_key": "260268ZRQ",
       "join_method": "exact_ulurp_token",
-      "matter_file": "LU 0154-2026",
-      "matter_id": "79579",
-      "project_id": "2024M0193",
-      "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79579"
+      "matter_file": "T2026-2957",
+      "matter_id": "79910",
+      "project_id": "2025Q0304",
+      "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79910"
     },
     {
-      "event_id": "22615",
-      "join_key": "260234ZMQ",
+      "event_id": "22837",
+      "join_key": "240316ZMQ",
       "join_method": "exact_ulurp_token",
-      "matter_file": "LU 0148-2026",
-      "matter_id": "79573",
-      "project_id": "2024Q0292",
-      "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79573"
+      "matter_file": "T2026-2958",
+      "matter_id": "79911",
+      "project_id": "2023Q0177",
+      "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79911"
     }
   ],
   "schema": "cityscroll.council_land_bridge_measurement.v1",
   "source_vintage": {
     "meeting_outcomes_snapshot_counts": {
-      "absent_count": 291,
-      "present_count": 14,
-      "record_count": 305
+      "absent_count": 296,
+      "present_count": 15,
+      "record_count": 311
     },
-    "meeting_outcomes_snapshot_generated_at": "2026-12-02T10:25:26.001Z",
-    "zap_projects_warehouse_lookup_materialized_at": "2026-12-02T12:44:36.998Z"
+    "meeting_outcomes_snapshot_generated_at": "2026-12-03T10:26:06.610Z",
+    "zap_projects_warehouse_lookup_materialized_at": "2026-12-03T14:41:22.317Z"
   }
 }

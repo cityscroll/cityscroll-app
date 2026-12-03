@@ -1,4 +1,11 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"a8794d9cf51bc536","shard":35,"first_ordinal":58867,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":35,"first_ordinal":58862,"entries":[
+{"s":"GENEVA WORLDWIDE","n":[["GENEVA WORLDWIDE, INC.",9],["Geneva Worldwide, Inc.",5],["GENEVA WORLDWIDE, INC",4],["Geneva Worldwide Inc.",2],["GENEVA WORLDWIDE INC",1]],"x":{"ocp":{"r":11,"a":29475282.67,"l":"2024-10-07","c":11,"i":["20241001113","20240906106","20221129102","20180606014","20180516027"]},"cbr":{"r":6,"a":12442145.25,"l":"2026-10-08","c":6,"i":["MA104020279776190","MA104020269674830","CT105420261400514","CT182020258801382","MA104020259575570"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":5552320.42,"l":"2024-09-30","i":["CT1-820-20258801382","CT1-820-20238804436"]},"cbv":{"r":1,"l":"2026-10-08","i":["MA104020279776190"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["GENEVA WORLDWIDE INC"]}}},
+{"s":"GENEVA WORLDWIDE INC DBA GENEVA STAFFING SERVICES","n":[["GENEVA WORLDWIDE, INC. DBA GENEVA STAFFING SERVICES",1],["Geneva Worldwide, Inc dba Geneva Staffing Services",1]],"x":{"ocp":{"r":2,"a":2831500,"l":"2013-05-23","i":["20130516006","20071015001"]}}},
+{"s":"GENEVA WORLWIDE","n":[["GENEVA WORLWIDE, INC",1]],"x":{"ocp":{"r":1,"a":7871340,"l":"2013-07-08","i":["20130628002"]}}},
+{"s":"GENEVA-ARK LODGE 33","n":[["GENEVA-ARK LODGE 33",1]],"x":{"irs":{"r":1,"i":["882299441"],"z":["14456"]}}},
+{"s":"GENEVAN OF CHANGE SCHOLARSHIP","n":[["GENEVAN OF CHANGE SCHOLARSHIP",1]],"x":{"irs":{"r":1,"i":["873013475"],"z":["14456"]}}},
+{"s":"GENIALITALY ASSOCIATION","n":[["GENIALITALY ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["872568749"],"z":["11201"]}}},
+{"s":"GENIUS 100 FOUNDATION US","n":[["GENIUS 100 FOUNDATION US",1]],"x":{"irs":{"r":1,"i":["853186425"],"z":["10017"]}}},
 {"s":"GENIUS POTENTIAL","n":[["GENIUS POTENTIAL INCORPORATED",1],["Genius Potential Inc.",1]],"x":{"cbr":{"r":1,"a":25000,"l":"2024-11-26","i":["CT104020253049022"],"m":["Non-M/WBE"]},"sbs":{"r":1,"i":["378324"],"z":["11203"],"p":["MBE"]}}},
 {"s":"GENIX GROUP","n":[["Genix Group LLC",1]],"x":{"sbs":{"r":1,"i":["369984"],"z":["10035"],"p":["MBE","WBE"]}}},
 {"s":"GENMAR ELECTRICAL CONTRACTING","n":[["GENMAR ELECTRICAL CONTRACTING CORP.",1]],"x":{"dol":{"r":1,"i":["24-633ZL-CR"],"z":["11590"]}}},
@@ -1718,17 +1725,5 @@
 {"s":"GODS DELIVERANCE CENTER","n":[["GODS DELIVERANCE CENTER INC",1]],"x":{"irs":{"r":1,"i":["161073966"],"z":["14214"]}}},
 {"s":"GODS DELIVERANCE TEMPLE INC REAP KEEP EDUCATIONAL SERVICES","n":[["GODS DELIVERANCE TEMPLE INC REAP & KEEP EDUCATIONAL SERVICES",1]],"x":{"irs":{"r":1,"i":["510174981"],"z":["11233"]}}},
 {"s":"GODS DELIVERENCE FOR PURPOSE MIN","n":[["GODS DELIVERENCE FOR PURPOSE MIN",1]],"x":{"irs":{"r":1,"i":["061623741"],"z":["11434"]}}},
-{"s":"GODS DESIRE MUSIC","n":[["Gods Desire Music LLC",1]],"x":{"sbs":{"r":1,"i":["12748"],"z":["07003"],"p":["MBE","WBE"]}}},
-{"s":"GODS DEVINE HEALING TEMPLE","n":[["GODS DEVINE HEALING TEMPLE INC",1]],"x":{"irs":{"r":1,"i":["112706211"],"z":["11218"]}}},
-{"s":"GODS DIVINE PRAYER TABERNACLE","n":[["GODS DIVINE PRAYER TABERNACLE",1]],"x":{"irs":{"r":1,"i":["112836782"],"z":["11801"]}}},
-{"s":"GODS DIVINE PRAYER TABERNACLE II","n":[["GODS DIVINE PRAYER TABERNACLE II",1]],"x":{"irs":{"r":1,"i":["470902508"],"z":["11416"]}}},
-{"s":"GODS DIVINE PURPOSE AND DELIVERANCE MINISTRIES","n":[["GODS DIVINE PURPOSE AND DELIVERANCE MINISTRIES",1]],"x":{"irs":{"r":1,"i":["332457111"],"z":["14609"]}}},
-{"s":"GODS EARTH ANGELS","n":[["GODS EARTH ANGELS CORP",1]],"x":{"irs":{"r":1,"i":["473227887"],"z":["11720"]}}},
-{"s":"GODS FEMALE SERVANT MINISTRIES WORLDWIDE","n":[["GODS FEMALE SERVANT MINISTRIES WORLDWIDE INC",1]],"x":{"irs":{"r":1,"i":["832245617"],"z":["14621"]}}},
-{"s":"GODS GIFT OF UNITY MINISTRY","n":[["GODS GIFT OF UNITY MINISTRY",1]],"x":{"irs":{"r":1,"i":["901030060"],"z":["11225"]}}},
-{"s":"GODS GLORY WILDLIFE FOUNDATION","n":[["GODS GLORY WILDLIFE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["823073761"],"z":["13101"]}}},
-{"s":"GODS GOVERNMENT","n":[["GODS GOVERNMENT",1]],"x":{"irs":{"r":1,"i":["841772953"],"z":["13760"]}}},
-{"s":"GODS GRACE CHRISTIAN CENTER MINISTRIES","n":[["GODS GRACE CHRISTIAN CENTER MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["264652635"],"z":["11551"]}}},
-{"s":"GODS GRACE CHURCH","n":[["GODS GRACE CHURCH INC",1]],"x":{"irs":{"r":1,"i":["113566983"],"z":["11224"]}}},
-{"s":"GODS GRACE MINISTRY","n":[["GODS GRACE MINISTRY INC",1]],"x":{"irs":{"r":1,"i":["872036209"],"z":["10801"]}}}
+{"s":"GODS DESIRE MUSIC","n":[["Gods Desire Music LLC",1]],"x":{"sbs":{"r":1,"i":["12748"],"z":["07003"],"p":["MBE","WBE"]}}}
 ]}

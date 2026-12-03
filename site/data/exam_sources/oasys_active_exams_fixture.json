@@ -1,6 +1,6 @@
 {
-  "fetched_at": "2026-12-02",
-  "fetched_at_utc": "2026-12-02T12:44:28.935Z",
+  "fetched_at": "2026-12-03",
+  "fetched_at_utc": "2026-12-03T14:40:55.829Z",
   "http_status": 200,
   "payload": [
     {
@@ -179,6 +179,43 @@
       "filingFee": 68,
       "isPromotional": false,
       "noeUrl": "https://a856-exams.nyc.gov/OASysWeb/noe/20277018000.pdf"
+    },
+    {
+      "examId": 9694,
+      "title": "City Tax Auditor",
+      "examNumber": "7019",
+      "filingStart": "2026-12-02T00:00:00",
+      "filingEnd": "2026-12-22T00:00:00",
+      "filingFee": 68,
+      "isPromotional": false,
+      "noeUrl": "https://a856-exams.nyc.gov/OASysWeb/noe/20277019000.pdf",
+      "examParts": [
+        {
+          "examId": 9694,
+          "examPartId": 5235,
+          "partNo": 1,
+          "partTypeCode": "EEE",
+          "title": "EEE Test",
+          "examPartType": {
+            "partTypeCode": "EEE",
+            "partTypeDescription": "EEE Test",
+            "allowScheduling": false,
+            "allowOnlineEvaluation": true,
+            "allowAdmissionNotice": false,
+            "active": true,
+            "scheduleRequired": false
+          },
+          "examPartStatusId": 2,
+          "systemScheduled": false,
+          "candidateReschedule": false,
+          "qualifyingIncumbent": false,
+          "isSelfSchedulable": false
+        }
+      ],
+      "examDesignationId": 1,
+      "isSelfSchedulable": false,
+      "updatedOn": "2026-12-02T10:02:35.117",
+      "isAddedToTop": false
     },
     {
       "examId": 9695,
@@ -365,6 +402,43 @@
       "isAddedToTop": false
     },
     {
+      "examId": 9699,
+      "title": "Inspector (Boilers)",
+      "examNumber": "7039",
+      "filingStart": "2026-12-02T00:00:00",
+      "filingEnd": "2026-12-22T00:00:00",
+      "filingFee": 68,
+      "isPromotional": false,
+      "noeUrl": "https://a856-exams.nyc.gov/OASysWeb/noe/20277039000.pdf",
+      "examParts": [
+        {
+          "examId": 9699,
+          "examPartId": 5241,
+          "partNo": 1,
+          "partTypeCode": "EEE",
+          "title": "EEE Test",
+          "examPartType": {
+            "partTypeCode": "EEE",
+            "partTypeDescription": "EEE Test",
+            "allowScheduling": false,
+            "allowOnlineEvaluation": true,
+            "allowAdmissionNotice": false,
+            "active": true,
+            "scheduleRequired": false
+          },
+          "examPartStatusId": 2,
+          "systemScheduled": false,
+          "candidateReschedule": false,
+          "qualifyingIncumbent": false,
+          "isSelfSchedulable": false
+        }
+      ],
+      "examDesignationId": 1,
+      "isSelfSchedulable": false,
+      "updatedOn": "2026-12-02T11:01:16.737",
+      "isAddedToTop": false
+    },
+    {
       "examId": 9687,
       "title": "Inspector (Construction)",
       "examNumber": "7040",
@@ -445,6 +519,43 @@
       "noeUrl": "https://a856-exams.nyc.gov/OASysWeb/noe/20277058000.pdf"
     },
     {
+      "examId": 9703,
+      "title": "Quality Assurance Specialist (Building Repairs)",
+      "examNumber": "7061",
+      "filingStart": "2026-12-02T00:00:00",
+      "filingEnd": "2026-12-22T00:00:00",
+      "filingFee": 68,
+      "isPromotional": false,
+      "noeUrl": "https://a856-exams.nyc.gov/OASysWeb/noe/20277061000.pdf",
+      "examParts": [
+        {
+          "examId": 9703,
+          "examPartId": 5354,
+          "partNo": 1,
+          "partTypeCode": "EEE",
+          "title": "EEE Test",
+          "examPartType": {
+            "partTypeCode": "EEE",
+            "partTypeDescription": "EEE Test",
+            "allowScheduling": false,
+            "allowOnlineEvaluation": true,
+            "allowAdmissionNotice": false,
+            "active": true,
+            "scheduleRequired": false
+          },
+          "examPartStatusId": 2,
+          "systemScheduled": false,
+          "candidateReschedule": false,
+          "qualifyingIncumbent": false,
+          "isSelfSchedulable": false
+        }
+      ],
+      "examDesignationId": 1,
+      "isSelfSchedulable": false,
+      "updatedOn": "2026-12-02T14:59:15.543",
+      "isAddedToTop": false
+    },
+    {
       "examId": 9662,
       "title": "Scientist (Water Ecology)",
       "examNumber": "7065",
@@ -489,6 +600,43 @@
       "examDesignationId": 1,
       "isSelfSchedulable": false,
       "updatedOn": "2026-12-02T02:36:09.38",
+      "isAddedToTop": false
+    },
+    {
+      "examId": 9706,
+      "title": "Water Use Inspector",
+      "examNumber": "7069",
+      "filingStart": "2026-12-02T00:00:00",
+      "filingEnd": "2026-12-22T00:00:00",
+      "filingFee": 54,
+      "isPromotional": false,
+      "noeUrl": "https://a856-exams.nyc.gov/OASysWeb/noe/20277069000.pdf",
+      "examParts": [
+        {
+          "examId": 9706,
+          "examPartId": 5248,
+          "partNo": 1,
+          "partTypeCode": "EEE",
+          "title": "EEE Test",
+          "examPartType": {
+            "partTypeCode": "EEE",
+            "partTypeDescription": "EEE Test",
+            "allowScheduling": false,
+            "allowOnlineEvaluation": true,
+            "allowAdmissionNotice": false,
+            "active": true,
+            "scheduleRequired": false
+          },
+          "examPartStatusId": 2,
+          "systemScheduled": false,
+          "candidateReschedule": false,
+          "qualifyingIncumbent": false,
+          "isSelfSchedulable": false
+        }
+      ],
+      "examDesignationId": 1,
+      "isSelfSchedulable": false,
+      "updatedOn": "2026-12-02T14:17:03.087",
       "isAddedToTop": false
     },
     {
@@ -926,6 +1074,64 @@
       "filingFee": 91,
       "isPromotional": true,
       "noeUrl": "https://a856-exams.nyc.gov/OASysWeb/noe/20277527000.pdf"
+    },
+    {
+      "examId": 9702,
+      "title": "Police Officer (Prom)",
+      "examNumber": "7528",
+      "filingStart": "2026-12-02T00:00:00",
+      "filingEnd": "2026-12-22T00:00:00",
+      "filingFee": 68,
+      "isPromotional": true,
+      "noeUrl": "https://a856-exams.nyc.gov/OASysWeb/noe/20277528000.pdf",
+      "examParts": [
+        {
+          "examId": 9702,
+          "examPartId": 5244,
+          "partNo": 1,
+          "partTypeCode": "MC",
+          "title": "Multiple Choice Test",
+          "examPartType": {
+            "partTypeCode": "MC",
+            "partTypeDescription": "Multiple Choice Test",
+            "allowScheduling": true,
+            "allowOnlineEvaluation": false,
+            "allowAdmissionNotice": true,
+            "active": true,
+            "scheduleRequired": true
+          },
+          "examPartStatusId": 2,
+          "systemScheduled": true,
+          "candidateReschedule": false,
+          "qualifyingIncumbent": false,
+          "isSelfSchedulable": false
+        },
+        {
+          "examId": 9702,
+          "examPartId": 5358,
+          "partNo": 2,
+          "partTypeCode": "EL",
+          "title": "Eligibility Check",
+          "examPartType": {
+            "partTypeCode": "EL",
+            "partTypeDescription": "Eligibility Check",
+            "allowScheduling": false,
+            "allowOnlineEvaluation": false,
+            "allowAdmissionNotice": false,
+            "active": true,
+            "scheduleRequired": false
+          },
+          "examPartStatusId": 2,
+          "systemScheduled": false,
+          "candidateReschedule": false,
+          "qualifyingIncumbent": false,
+          "isSelfSchedulable": false
+        }
+      ],
+      "examDesignationId": 1,
+      "isSelfSchedulable": false,
+      "updatedOn": "2026-12-02T13:02:31.933",
+      "isAddedToTop": false
     },
     {
       "examId": 9705,

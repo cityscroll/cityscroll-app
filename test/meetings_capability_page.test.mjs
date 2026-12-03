@@ -254,7 +254,10 @@ test("no card prints its title or its venue more than once", () => {
   const blocks = xml.split(/<item index="\d+">/).slice(1);
   const items = meetingsViewPayload(FIRST.result).items;
   assert.equal(blocks.length, items.length);
-  const xmlText = (value) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  // Mirror the XML renderer's escape table: a title or venue with a quote or an apostrophe is
+  // escaped too, and which rows carry one changes with every refresh.
+  const xmlText = (value) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&apos;");
   for (const [index, item] of items.entries()) {
     assert.equal(occurrences(blocks[index], xmlText(item.display_title)), 1, `XML title of ${item.meeting_id}`);
     if (item.venue_display) assert.equal(occurrences(blocks[index], xmlText(item.venue_display)), 1, `XML venue of ${item.meeting_id}`);

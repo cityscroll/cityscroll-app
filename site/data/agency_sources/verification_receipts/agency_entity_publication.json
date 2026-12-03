@@ -2,9 +2,9 @@
   "schema": "cityscroll.agency_entity_publication_receipt.v1",
   "publication_schema": "cityscroll.agency_entity_publication.v1",
   "method": "agency_entity_publication_v1",
-  "generated_at": "2026-12-02T12:14:34.554Z",
-  "input_digest": "sha256:c1037832dedd4ea3ecc072849ffefd0dd2f0b7447aa4d3cef406d2aaeb62bcf4",
-  "publication_digest": "sha256:894e4360fe6ad2e23bef04c6b6488488f7fa86eb535db5bb1006eab42c4cf102",
+  "generated_at": "2026-12-03T14:14:22.720Z",
+  "input_digest": "sha256:96096fff54739a8388f1a931b70d1039fbad1d7a4a83b9bbbda942793272caf1",
+  "publication_digest": "sha256:989a66435a47b5bf149d620ec768f7521fa94ef4df2899b0b637d70b0f2dcb76",
   "sources": [
     {
       "system": "nyc_open_data",
@@ -33,7 +33,7 @@
     {
       "system": "passport-public-contracts",
       "id": "by_agency.preview",
-      "observed_on": "2026-12-02",
+      "observed_on": "2026-12-03",
       "provides": [
         "published_by_agency"
       ]

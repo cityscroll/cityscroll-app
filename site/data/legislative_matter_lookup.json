@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.legislative_matter_lookup.v1",
-  "generated_at": "2026-12-02T10:25:26.001Z",
+  "generated_at": "2026-12-03T10:26:06.610Z",
   "source": {
     "system": "legistar",
     "input_artifact": "site/data/meeting_outcomes_snapshot.json",
@@ -90,7 +90,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22567&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         },
         {
@@ -310,7 +310,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22526&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -395,7 +395,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22567&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         },
         {
@@ -615,7 +615,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22526&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -700,7 +700,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22567&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         },
         {
@@ -920,7 +920,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22526&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -1005,7 +1005,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22437&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -1090,7 +1090,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22437&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -1175,7 +1175,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22437&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -1260,7 +1260,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22437&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -1345,7 +1345,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22437&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -1430,7 +1430,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22437&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -1515,7 +1515,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22566&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -1600,7 +1600,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22566&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -1685,7 +1685,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22566&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -1770,7 +1770,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22566&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -1855,7 +1855,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22566&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -1940,7 +1940,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22566&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -2025,7 +2025,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22566&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -2110,7 +2110,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22566&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -2195,7 +2195,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22566&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -2280,7 +2280,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22566&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -2365,7 +2365,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22567&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         },
         {
@@ -2585,7 +2585,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22526&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -2670,7 +2670,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22567&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         },
         {
@@ -2890,7 +2890,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22526&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -3123,7 +3123,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22526&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -3208,7 +3208,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22526&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -3293,7 +3293,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22509&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -3378,7 +3378,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22502&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         },
         {
@@ -3634,7 +3634,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22528&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -3719,7 +3719,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22502&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         },
         {
@@ -3975,7 +3975,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22528&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -4060,7 +4060,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22502&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         },
         {
@@ -4316,7 +4316,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22528&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -4401,7 +4401,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22502&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         },
         {
@@ -4657,7 +4657,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22528&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -4742,7 +4742,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22502&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         },
         {
@@ -4998,7 +4998,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22528&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -5083,7 +5083,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22528&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         },
         {
@@ -5331,7 +5331,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22617&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -5416,7 +5416,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22528&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         },
         {
@@ -5664,7 +5664,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22617&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -5749,7 +5749,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22528&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         },
         {
@@ -5997,7 +5997,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22617&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -6082,7 +6082,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22528&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         },
         {
@@ -6154,7 +6154,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22617&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         },
         {
@@ -6218,7 +6218,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22613&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -6303,7 +6303,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22528&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         },
         {
@@ -6375,7 +6375,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22617&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         },
         {
@@ -6439,7 +6439,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22613&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -6524,7 +6524,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22528&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         },
         {
@@ -6772,7 +6772,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22617&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -6857,7 +6857,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22528&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         },
         {
@@ -7105,7 +7105,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22617&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -7190,7 +7190,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22617&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         },
         {
@@ -7254,7 +7254,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22613&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -7339,7 +7339,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22617&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         },
         {
@@ -7403,7 +7403,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22613&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -7488,7 +7488,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22619&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -7573,7 +7573,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22619&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -7658,7 +7658,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22617&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         },
         {
@@ -7898,7 +7898,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22615&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -7983,7 +7983,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22617&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         },
         {
@@ -8223,7 +8223,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22615&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -8308,7 +8308,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22617&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         },
         {
@@ -8548,7 +8548,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22615&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -8633,7 +8633,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22617&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         },
         {
@@ -8873,7 +8873,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22615&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -8958,7 +8958,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22617&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         },
         {
@@ -9206,7 +9206,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22615&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -9291,7 +9291,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22617&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         },
         {
@@ -9539,7 +9539,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22615&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -9624,7 +9624,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22617&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         },
         {
@@ -9696,7 +9696,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22615&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -9781,7 +9781,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22617&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         },
         {
@@ -9853,7 +9853,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22615&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -9938,7 +9938,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22617&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         },
         {
@@ -10010,7 +10010,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22615&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -10095,7 +10095,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22617&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         },
         {
@@ -10167,7 +10167,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22615&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -10252,7 +10252,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22729&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         },
         {
@@ -10316,7 +10316,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22613&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -10401,7 +10401,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22613&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         },
         {
@@ -10641,7 +10641,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22701&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -10726,7 +10726,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22613&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         },
         {
@@ -10966,7 +10966,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22701&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -11051,7 +11051,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22613&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         },
         {
@@ -11291,7 +11291,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22701&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -11376,7 +11376,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22613&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         },
         {
@@ -11616,7 +11616,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22701&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -11701,7 +11701,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22615&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -11786,7 +11786,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22615&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -11871,7 +11871,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22615&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -11956,7 +11956,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22615&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -12041,7 +12041,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22615&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -12126,7 +12126,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22701&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -12211,7 +12211,80 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22701&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
+          }
+        }
+      ]
+    },
+    "79762": {
+      "matter_id": "79762",
+      "matter_ref": "legistar:nyc:matter:79762",
+      "publisher_tenant": "nyc",
+      "matter_file": "LU 0158-2026",
+      "title": "Zoning, Cozy Corner, Queens (D 2650082809 SWQ).",
+      "matter_type": null,
+      "matter_status": null,
+      "matter_href": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79762",
+      "label_revisions": [],
+      "appearances": [
+        {
+          "request_id": "20261124031",
+          "notice_references": [
+            {
+              "request_id": "20261124031",
+              "notice_href": "/notices/20261124031/",
+              "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3"
+            }
+          ],
+          "event": {
+            "event_id": "22837",
+            "name": "Subcommittee on Zoning and Franchises",
+            "date": "2026-12-08",
+            "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+            "body_id": null,
+            "documents": [
+              {
+                "name": "Agenda",
+                "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_A_Subcommittee_on_Zoning_and_Franchises_26-12-08_Committee_Agenda.pdf"
+              }
+            ]
+          },
+          "committee": {
+            "label": "Subcommittee on Zoning and Franchises",
+            "body_id": null,
+            "join_state": "unresolved_no_explicit_body_id"
+          },
+          "matter_id": "79762",
+          "matter_ref": "legistar:nyc:matter:79762",
+          "matter_file": "LU 0158-2026",
+          "actions": [
+            "Committee"
+          ],
+          "outcome": "Committee",
+          "matter_type": null,
+          "matter_status": null,
+          "votes": null,
+          "item_actions": [
+            {
+              "event_item_id": "445082",
+              "action": "Committee",
+              "vote_state": "no_roll_call_recorded",
+              "votes": null
+            }
+          ],
+          "source_receipt": {
+            "source_system": "legistar",
+            "request_id": "20261124031",
+            "request_ids": [
+              "20261124031"
+            ],
+            "event_id": "22837",
+            "event_item_ids": [
+              "445082"
+            ],
+            "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+            "input_artifact": "site/data/meeting_outcomes_snapshot.json",
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -12296,7 +12369,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22797&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -12381,7 +12454,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22797&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -12466,7 +12539,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22797&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -12551,7 +12624,7 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22797&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]
@@ -12636,7 +12709,810 @@
             ],
             "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22797&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
             "input_artifact": "site/data/meeting_outcomes_snapshot.json",
-            "snapshot_generated_at": "2026-12-02T10:25:26.001Z"
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
+          }
+        }
+      ]
+    },
+    "79902": {
+      "matter_id": "79902",
+      "matter_ref": "legistar:nyc:matter:79902",
+      "publisher_tenant": "nyc",
+      "matter_file": "T2026-2949",
+      "title": "Zoning, 150 Noll Street, Brooklyn (C 260269 ZMK).",
+      "matter_type": null,
+      "matter_status": null,
+      "matter_href": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79902",
+      "label_revisions": [],
+      "appearances": [
+        {
+          "request_id": "20261124031",
+          "notice_references": [
+            {
+              "request_id": "20261124031",
+              "notice_href": "/notices/20261124031/",
+              "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3"
+            }
+          ],
+          "event": {
+            "event_id": "22837",
+            "name": "Subcommittee on Zoning and Franchises",
+            "date": "2026-12-08",
+            "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+            "body_id": null,
+            "documents": [
+              {
+                "name": "Agenda",
+                "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_A_Subcommittee_on_Zoning_and_Franchises_26-12-08_Committee_Agenda.pdf"
+              }
+            ]
+          },
+          "committee": {
+            "label": "Subcommittee on Zoning and Franchises",
+            "body_id": null,
+            "join_state": "unresolved_no_explicit_body_id"
+          },
+          "matter_id": "79902",
+          "matter_ref": "legistar:nyc:matter:79902",
+          "matter_file": "T2026-2949",
+          "actions": [
+            "Introduced"
+          ],
+          "outcome": "Introduced",
+          "matter_type": null,
+          "matter_status": null,
+          "votes": null,
+          "item_actions": [
+            {
+              "event_item_id": "445101",
+              "action": "Introduced",
+              "vote_state": "no_roll_call_recorded",
+              "votes": null
+            }
+          ],
+          "source_receipt": {
+            "source_system": "legistar",
+            "request_id": "20261124031",
+            "request_ids": [
+              "20261124031"
+            ],
+            "event_id": "22837",
+            "event_item_ids": [
+              "445101"
+            ],
+            "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+            "input_artifact": "site/data/meeting_outcomes_snapshot.json",
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
+          }
+        }
+      ]
+    },
+    "79903": {
+      "matter_id": "79903",
+      "matter_ref": "legistar:nyc:matter:79903",
+      "publisher_tenant": "nyc",
+      "matter_file": "T2026-2950",
+      "title": "Zoning, 9818 Fort Hamilton Parkway Rezoning, Brooklyn (C 260115 ZMK).",
+      "matter_type": null,
+      "matter_status": null,
+      "matter_href": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79903",
+      "label_revisions": [],
+      "appearances": [
+        {
+          "request_id": "20261124031",
+          "notice_references": [
+            {
+              "request_id": "20261124031",
+              "notice_href": "/notices/20261124031/",
+              "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3"
+            }
+          ],
+          "event": {
+            "event_id": "22837",
+            "name": "Subcommittee on Zoning and Franchises",
+            "date": "2026-12-08",
+            "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+            "body_id": null,
+            "documents": [
+              {
+                "name": "Agenda",
+                "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_A_Subcommittee_on_Zoning_and_Franchises_26-12-08_Committee_Agenda.pdf"
+              }
+            ]
+          },
+          "committee": {
+            "label": "Subcommittee on Zoning and Franchises",
+            "body_id": null,
+            "join_state": "unresolved_no_explicit_body_id"
+          },
+          "matter_id": "79903",
+          "matter_ref": "legistar:nyc:matter:79903",
+          "matter_file": "T2026-2950",
+          "actions": [
+            "Introduced"
+          ],
+          "outcome": "Introduced",
+          "matter_type": null,
+          "matter_status": null,
+          "votes": null,
+          "item_actions": [
+            {
+              "event_item_id": "445103",
+              "action": "Introduced",
+              "vote_state": "no_roll_call_recorded",
+              "votes": null
+            }
+          ],
+          "source_receipt": {
+            "source_system": "legistar",
+            "request_id": "20261124031",
+            "request_ids": [
+              "20261124031"
+            ],
+            "event_id": "22837",
+            "event_item_ids": [
+              "445103"
+            ],
+            "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+            "input_artifact": "site/data/meeting_outcomes_snapshot.json",
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
+          }
+        }
+      ]
+    },
+    "79904": {
+      "matter_id": "79904",
+      "matter_ref": "legistar:nyc:matter:79904",
+      "publisher_tenant": "nyc",
+      "matter_file": "T2026-2951",
+      "title": "Zoning, 9818 Fort Hamilton Parkway Rezoning, Brooklyn (N 260116 ZRK).",
+      "matter_type": null,
+      "matter_status": null,
+      "matter_href": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79904",
+      "label_revisions": [],
+      "appearances": [
+        {
+          "request_id": "20261124031",
+          "notice_references": [
+            {
+              "request_id": "20261124031",
+              "notice_href": "/notices/20261124031/",
+              "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3"
+            }
+          ],
+          "event": {
+            "event_id": "22837",
+            "name": "Subcommittee on Zoning and Franchises",
+            "date": "2026-12-08",
+            "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+            "body_id": null,
+            "documents": [
+              {
+                "name": "Agenda",
+                "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_A_Subcommittee_on_Zoning_and_Franchises_26-12-08_Committee_Agenda.pdf"
+              }
+            ]
+          },
+          "committee": {
+            "label": "Subcommittee on Zoning and Franchises",
+            "body_id": null,
+            "join_state": "unresolved_no_explicit_body_id"
+          },
+          "matter_id": "79904",
+          "matter_ref": "legistar:nyc:matter:79904",
+          "matter_file": "T2026-2951",
+          "actions": [
+            "Introduced"
+          ],
+          "outcome": "Introduced",
+          "matter_type": null,
+          "matter_status": null,
+          "votes": null,
+          "item_actions": [
+            {
+              "event_item_id": "445104",
+              "action": "Introduced",
+              "vote_state": "no_roll_call_recorded",
+              "votes": null
+            }
+          ],
+          "source_receipt": {
+            "source_system": "legistar",
+            "request_id": "20261124031",
+            "request_ids": [
+              "20261124031"
+            ],
+            "event_id": "22837",
+            "event_item_ids": [
+              "445104"
+            ],
+            "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+            "input_artifact": "site/data/meeting_outcomes_snapshot.json",
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
+          }
+        }
+      ]
+    },
+    "79905": {
+      "matter_id": "79905",
+      "matter_ref": "legistar:nyc:matter:79905",
+      "publisher_tenant": "nyc",
+      "matter_file": "T2026-2952",
+      "title": "Zoning, 364 Coney Island Avenue Rezoning, Brooklyn (C 260132 ZMK).",
+      "matter_type": null,
+      "matter_status": null,
+      "matter_href": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79905",
+      "label_revisions": [],
+      "appearances": [
+        {
+          "request_id": "20261124031",
+          "notice_references": [
+            {
+              "request_id": "20261124031",
+              "notice_href": "/notices/20261124031/",
+              "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3"
+            }
+          ],
+          "event": {
+            "event_id": "22837",
+            "name": "Subcommittee on Zoning and Franchises",
+            "date": "2026-12-08",
+            "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+            "body_id": null,
+            "documents": [
+              {
+                "name": "Agenda",
+                "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_A_Subcommittee_on_Zoning_and_Franchises_26-12-08_Committee_Agenda.pdf"
+              }
+            ]
+          },
+          "committee": {
+            "label": "Subcommittee on Zoning and Franchises",
+            "body_id": null,
+            "join_state": "unresolved_no_explicit_body_id"
+          },
+          "matter_id": "79905",
+          "matter_ref": "legistar:nyc:matter:79905",
+          "matter_file": "T2026-2952",
+          "actions": [
+            "Introduced"
+          ],
+          "outcome": "Introduced",
+          "matter_type": null,
+          "matter_status": null,
+          "votes": null,
+          "item_actions": [
+            {
+              "event_item_id": "445105",
+              "action": "Introduced",
+              "vote_state": "no_roll_call_recorded",
+              "votes": null
+            }
+          ],
+          "source_receipt": {
+            "source_system": "legistar",
+            "request_id": "20261124031",
+            "request_ids": [
+              "20261124031"
+            ],
+            "event_id": "22837",
+            "event_item_ids": [
+              "445105"
+            ],
+            "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+            "input_artifact": "site/data/meeting_outcomes_snapshot.json",
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
+          }
+        }
+      ]
+    },
+    "79906": {
+      "matter_id": "79906",
+      "matter_ref": "legistar:nyc:matter:79906",
+      "publisher_tenant": "nyc",
+      "matter_file": "T2026-2953",
+      "title": "Zoning, 364 Coney Island Avenue Rezoning, Brooklyn (N 260133 ZRK).",
+      "matter_type": null,
+      "matter_status": null,
+      "matter_href": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79906",
+      "label_revisions": [],
+      "appearances": [
+        {
+          "request_id": "20261124031",
+          "notice_references": [
+            {
+              "request_id": "20261124031",
+              "notice_href": "/notices/20261124031/",
+              "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3"
+            }
+          ],
+          "event": {
+            "event_id": "22837",
+            "name": "Subcommittee on Zoning and Franchises",
+            "date": "2026-12-08",
+            "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+            "body_id": null,
+            "documents": [
+              {
+                "name": "Agenda",
+                "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_A_Subcommittee_on_Zoning_and_Franchises_26-12-08_Committee_Agenda.pdf"
+              }
+            ]
+          },
+          "committee": {
+            "label": "Subcommittee on Zoning and Franchises",
+            "body_id": null,
+            "join_state": "unresolved_no_explicit_body_id"
+          },
+          "matter_id": "79906",
+          "matter_ref": "legistar:nyc:matter:79906",
+          "matter_file": "T2026-2953",
+          "actions": [
+            "Introduced"
+          ],
+          "outcome": "Introduced",
+          "matter_type": null,
+          "matter_status": null,
+          "votes": null,
+          "item_actions": [
+            {
+              "event_item_id": "445106",
+              "action": "Introduced",
+              "vote_state": "no_roll_call_recorded",
+              "votes": null
+            }
+          ],
+          "source_receipt": {
+            "source_system": "legistar",
+            "request_id": "20261124031",
+            "request_ids": [
+              "20261124031"
+            ],
+            "event_id": "22837",
+            "event_item_ids": [
+              "445106"
+            ],
+            "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+            "input_artifact": "site/data/meeting_outcomes_snapshot.json",
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
+          }
+        }
+      ]
+    },
+    "79907": {
+      "matter_id": "79907",
+      "matter_ref": "legistar:nyc:matter:79907",
+      "publisher_tenant": "nyc",
+      "matter_file": "T2026-2954",
+      "title": "Zoning, 44-17 Greenpoint Avenue Rezoning, Queens (C 260348 ZMQ ).",
+      "matter_type": null,
+      "matter_status": null,
+      "matter_href": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79907",
+      "label_revisions": [],
+      "appearances": [
+        {
+          "request_id": "20261124031",
+          "notice_references": [
+            {
+              "request_id": "20261124031",
+              "notice_href": "/notices/20261124031/",
+              "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3"
+            }
+          ],
+          "event": {
+            "event_id": "22837",
+            "name": "Subcommittee on Zoning and Franchises",
+            "date": "2026-12-08",
+            "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+            "body_id": null,
+            "documents": [
+              {
+                "name": "Agenda",
+                "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_A_Subcommittee_on_Zoning_and_Franchises_26-12-08_Committee_Agenda.pdf"
+              }
+            ]
+          },
+          "committee": {
+            "label": "Subcommittee on Zoning and Franchises",
+            "body_id": null,
+            "join_state": "unresolved_no_explicit_body_id"
+          },
+          "matter_id": "79907",
+          "matter_ref": "legistar:nyc:matter:79907",
+          "matter_file": "T2026-2954",
+          "actions": [
+            "Introduced"
+          ],
+          "outcome": "Introduced",
+          "matter_type": null,
+          "matter_status": null,
+          "votes": null,
+          "item_actions": [
+            {
+              "event_item_id": "445107",
+              "action": "Introduced",
+              "vote_state": "no_roll_call_recorded",
+              "votes": null
+            }
+          ],
+          "source_receipt": {
+            "source_system": "legistar",
+            "request_id": "20261124031",
+            "request_ids": [
+              "20261124031"
+            ],
+            "event_id": "22837",
+            "event_item_ids": [
+              "445107"
+            ],
+            "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+            "input_artifact": "site/data/meeting_outcomes_snapshot.json",
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
+          }
+        }
+      ]
+    },
+    "79908": {
+      "matter_id": "79908",
+      "matter_ref": "legistar:nyc:matter:79908",
+      "publisher_tenant": "nyc",
+      "matter_file": "T2026-2955",
+      "title": "Zoning, 44-17 Greenpoint Avenue Rezoning, Queens (N 260349 ZRQ ).",
+      "matter_type": null,
+      "matter_status": null,
+      "matter_href": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79908",
+      "label_revisions": [],
+      "appearances": [
+        {
+          "request_id": "20261124031",
+          "notice_references": [
+            {
+              "request_id": "20261124031",
+              "notice_href": "/notices/20261124031/",
+              "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3"
+            }
+          ],
+          "event": {
+            "event_id": "22837",
+            "name": "Subcommittee on Zoning and Franchises",
+            "date": "2026-12-08",
+            "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+            "body_id": null,
+            "documents": [
+              {
+                "name": "Agenda",
+                "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_A_Subcommittee_on_Zoning_and_Franchises_26-12-08_Committee_Agenda.pdf"
+              }
+            ]
+          },
+          "committee": {
+            "label": "Subcommittee on Zoning and Franchises",
+            "body_id": null,
+            "join_state": "unresolved_no_explicit_body_id"
+          },
+          "matter_id": "79908",
+          "matter_ref": "legistar:nyc:matter:79908",
+          "matter_file": "T2026-2955",
+          "actions": [
+            "Introduced"
+          ],
+          "outcome": "Introduced",
+          "matter_type": null,
+          "matter_status": null,
+          "votes": null,
+          "item_actions": [
+            {
+              "event_item_id": "445108",
+              "action": "Introduced",
+              "vote_state": "no_roll_call_recorded",
+              "votes": null
+            }
+          ],
+          "source_receipt": {
+            "source_system": "legistar",
+            "request_id": "20261124031",
+            "request_ids": [
+              "20261124031"
+            ],
+            "event_id": "22837",
+            "event_item_ids": [
+              "445108"
+            ],
+            "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+            "input_artifact": "site/data/meeting_outcomes_snapshot.json",
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
+          }
+        }
+      ]
+    },
+    "79909": {
+      "matter_id": "79909",
+      "matter_ref": "legistar:nyc:matter:79909",
+      "publisher_tenant": "nyc",
+      "matter_file": "T2026-2956",
+      "title": "Zoning, 50-01 Queens Boulevard Rezoning, Queens ( C 260267 ZMQ).",
+      "matter_type": null,
+      "matter_status": null,
+      "matter_href": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79909",
+      "label_revisions": [],
+      "appearances": [
+        {
+          "request_id": "20261124031",
+          "notice_references": [
+            {
+              "request_id": "20261124031",
+              "notice_href": "/notices/20261124031/",
+              "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3"
+            }
+          ],
+          "event": {
+            "event_id": "22837",
+            "name": "Subcommittee on Zoning and Franchises",
+            "date": "2026-12-08",
+            "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+            "body_id": null,
+            "documents": [
+              {
+                "name": "Agenda",
+                "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_A_Subcommittee_on_Zoning_and_Franchises_26-12-08_Committee_Agenda.pdf"
+              }
+            ]
+          },
+          "committee": {
+            "label": "Subcommittee on Zoning and Franchises",
+            "body_id": null,
+            "join_state": "unresolved_no_explicit_body_id"
+          },
+          "matter_id": "79909",
+          "matter_ref": "legistar:nyc:matter:79909",
+          "matter_file": "T2026-2956",
+          "actions": [
+            "Introduced"
+          ],
+          "outcome": "Introduced",
+          "matter_type": null,
+          "matter_status": null,
+          "votes": null,
+          "item_actions": [
+            {
+              "event_item_id": "445109",
+              "action": "Introduced",
+              "vote_state": "no_roll_call_recorded",
+              "votes": null
+            }
+          ],
+          "source_receipt": {
+            "source_system": "legistar",
+            "request_id": "20261124031",
+            "request_ids": [
+              "20261124031"
+            ],
+            "event_id": "22837",
+            "event_item_ids": [
+              "445109"
+            ],
+            "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+            "input_artifact": "site/data/meeting_outcomes_snapshot.json",
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
+          }
+        }
+      ]
+    },
+    "79910": {
+      "matter_id": "79910",
+      "matter_ref": "legistar:nyc:matter:79910",
+      "publisher_tenant": "nyc",
+      "matter_file": "T2026-2957",
+      "title": "Zoning, 50-01 Queens Boulevard Rezoning, Queens (N 260268 ZRQ).",
+      "matter_type": null,
+      "matter_status": null,
+      "matter_href": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79910",
+      "label_revisions": [],
+      "appearances": [
+        {
+          "request_id": "20261124031",
+          "notice_references": [
+            {
+              "request_id": "20261124031",
+              "notice_href": "/notices/20261124031/",
+              "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3"
+            }
+          ],
+          "event": {
+            "event_id": "22837",
+            "name": "Subcommittee on Zoning and Franchises",
+            "date": "2026-12-08",
+            "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+            "body_id": null,
+            "documents": [
+              {
+                "name": "Agenda",
+                "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_A_Subcommittee_on_Zoning_and_Franchises_26-12-08_Committee_Agenda.pdf"
+              }
+            ]
+          },
+          "committee": {
+            "label": "Subcommittee on Zoning and Franchises",
+            "body_id": null,
+            "join_state": "unresolved_no_explicit_body_id"
+          },
+          "matter_id": "79910",
+          "matter_ref": "legistar:nyc:matter:79910",
+          "matter_file": "T2026-2957",
+          "actions": [
+            "Introduced"
+          ],
+          "outcome": "Introduced",
+          "matter_type": null,
+          "matter_status": null,
+          "votes": null,
+          "item_actions": [
+            {
+              "event_item_id": "445110",
+              "action": "Introduced",
+              "vote_state": "no_roll_call_recorded",
+              "votes": null
+            }
+          ],
+          "source_receipt": {
+            "source_system": "legistar",
+            "request_id": "20261124031",
+            "request_ids": [
+              "20261124031"
+            ],
+            "event_id": "22837",
+            "event_item_ids": [
+              "445110"
+            ],
+            "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+            "input_artifact": "site/data/meeting_outcomes_snapshot.json",
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
+          }
+        }
+      ]
+    },
+    "79911": {
+      "matter_id": "79911",
+      "matter_ref": "legistar:nyc:matter:79911",
+      "publisher_tenant": "nyc",
+      "matter_file": "T2026-2958",
+      "title": "Zoning, 50-02 Queens Boulevard Rezoning, Queens (C 240316 ZMQ ).",
+      "matter_type": null,
+      "matter_status": null,
+      "matter_href": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79911",
+      "label_revisions": [],
+      "appearances": [
+        {
+          "request_id": "20261124031",
+          "notice_references": [
+            {
+              "request_id": "20261124031",
+              "notice_href": "/notices/20261124031/",
+              "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3"
+            }
+          ],
+          "event": {
+            "event_id": "22837",
+            "name": "Subcommittee on Zoning and Franchises",
+            "date": "2026-12-08",
+            "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+            "body_id": null,
+            "documents": [
+              {
+                "name": "Agenda",
+                "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_A_Subcommittee_on_Zoning_and_Franchises_26-12-08_Committee_Agenda.pdf"
+              }
+            ]
+          },
+          "committee": {
+            "label": "Subcommittee on Zoning and Franchises",
+            "body_id": null,
+            "join_state": "unresolved_no_explicit_body_id"
+          },
+          "matter_id": "79911",
+          "matter_ref": "legistar:nyc:matter:79911",
+          "matter_file": "T2026-2958",
+          "actions": [
+            "Introduced"
+          ],
+          "outcome": "Introduced",
+          "matter_type": null,
+          "matter_status": null,
+          "votes": null,
+          "item_actions": [
+            {
+              "event_item_id": "445111",
+              "action": "Introduced",
+              "vote_state": "no_roll_call_recorded",
+              "votes": null
+            }
+          ],
+          "source_receipt": {
+            "source_system": "legistar",
+            "request_id": "20261124031",
+            "request_ids": [
+              "20261124031"
+            ],
+            "event_id": "22837",
+            "event_item_ids": [
+              "445111"
+            ],
+            "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+            "input_artifact": "site/data/meeting_outcomes_snapshot.json",
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
+          }
+        }
+      ]
+    },
+    "79912": {
+      "matter_id": "79912",
+      "matter_ref": "legistar:nyc:matter:79912",
+      "publisher_tenant": "nyc",
+      "matter_file": "T2026-2959",
+      "title": "Zoning, 50-02 Queens Boulevard Rezoning, Queens (N 240317 ZRQ).",
+      "matter_type": null,
+      "matter_status": null,
+      "matter_href": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79912",
+      "label_revisions": [],
+      "appearances": [
+        {
+          "request_id": "20261124031",
+          "notice_references": [
+            {
+              "request_id": "20261124031",
+              "notice_href": "/notices/20261124031/",
+              "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3"
+            }
+          ],
+          "event": {
+            "event_id": "22837",
+            "name": "Subcommittee on Zoning and Franchises",
+            "date": "2026-12-08",
+            "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+            "body_id": null,
+            "documents": [
+              {
+                "name": "Agenda",
+                "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_A_Subcommittee_on_Zoning_and_Franchises_26-12-08_Committee_Agenda.pdf"
+              }
+            ]
+          },
+          "committee": {
+            "label": "Subcommittee on Zoning and Franchises",
+            "body_id": null,
+            "join_state": "unresolved_no_explicit_body_id"
+          },
+          "matter_id": "79912",
+          "matter_ref": "legistar:nyc:matter:79912",
+          "matter_file": "T2026-2959",
+          "actions": [
+            "Introduced"
+          ],
+          "outcome": "Introduced",
+          "matter_type": null,
+          "matter_status": null,
+          "votes": null,
+          "item_actions": [
+            {
+              "event_item_id": "445112",
+              "action": "Introduced",
+              "vote_state": "no_roll_call_recorded",
+              "votes": null
+            }
+          ],
+          "source_receipt": {
+            "source_system": "legistar",
+            "request_id": "20261124031",
+            "request_ids": [
+              "20261124031"
+            ],
+            "event_id": "22837",
+            "event_item_ids": [
+              "445112"
+            ],
+            "source_url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+            "input_artifact": "site/data/meeting_outcomes_snapshot.json",
+            "snapshot_generated_at": "2026-12-03T10:26:06.610Z"
           }
         }
       ]

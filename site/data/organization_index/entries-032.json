@@ -1,4 +1,8 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"a8794d9cf51bc536","shard":32,"first_ordinal":53715,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":32,"first_ordinal":53713,"entries":[
+{"s":"FORENSIC RADIOLOGY GROUP","n":[["FORENSIC RADIOLOGY GROUP LLC",3],["Forensic Radiology Group LLC",1]],"x":{"ocp":{"r":1,"a":31200,"l":"2026-07-21","i":["20260715012"]},"cbr":{"r":1,"a":31200,"l":"2026-07-14","i":["CT181620268808644"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":31200,"l":"2026-07-14","i":["CT1-816-20268808644"]},"cbv":{"r":1,"l":"2026-07-14","i":["CT181620268808644"],"m":["Non-M/WBE"]}}},
+{"s":"FORENSIC TECHNOLOGY WAI","n":[["Forensic Technology Wai, Inc.",1]],"x":{"ocp":{"r":1,"a":163892,"l":"2013-11-26","i":["20131119006"]}}},
+{"s":"FORENSIC TRAINING FOUNDATION","n":[["FORENSIC TRAINING FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["991638367"],"z":["06390"]}}},
+{"s":"FORENZI","n":[["FORENZI INC.",1]],"x":{"sbs":{"r":1,"i":["12517"],"z":["11101"],"p":["MBE","WBE"]}}},
 {"s":"FORERUNNER MINISTRIES","n":[["FORERUNNER MINISTRIES",1]],"x":{"irs":{"r":1,"i":["273615538"],"z":["12780"]}}},
 {"s":"FORERUNNER TECHNOLOGIES","n":[["FORERUNNER TECHNOLOGIES INC",2],["Forerunner Technologies Inc.",2],["FORERUNNER TECHNOLOGIES INC.",1],["Forerunner Technologies, Inc",1],["Forerunner Technologies, Inc.",1]],"x":{"ocp":{"r":3,"a":570000,"l":"2016-03-30","i":["20160323035","20151015012","20150327008"]},"cbr":{"r":2,"a":4987985.35,"l":"2026-03-26","i":["MA104020269676105","CT182620268802771"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["FORERUNNER TECHNOLOGIES INC."]},"dol":{"r":1,"i":["25-64HOJ-CR"],"z":["11717"]}}},
 {"s":"FORERUNNERS INTERNATIONAL MINISTRIES","n":[["FORERUNNERS INTERNATIONAL MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["550895833"],"z":["11423"]}}},
@@ -1676,11 +1680,5 @@
 {"s":"FRIENDS OF BIKUR CHOLIM EZRAT ACHIM","n":[["FRIENDS OF BIKUR CHOLIM EZRAT ACHIM INC",1]],"x":{"irs":{"r":1,"i":["271664693"],"z":["11204"]}}},
 {"s":"FRIENDS OF BILL MICCIULLI","n":[["FRIENDS OF BILL MICCIULLI INC",1]],"x":{"irs":{"r":1,"i":["161637290"],"z":["10306"]}}},
 {"s":"FRIENDS OF BINYAN HAOLAM","n":[["FRIENDS OF BINYAN HAOLAM",1]],"x":{"irs":{"r":1,"i":["522311729"],"z":["11219"]}}},
-{"s":"FRIENDS OF BIRDLIFE INTERNATIONAL","n":[["FRIENDS OF BIRDLIFE INTERNATIONAL INC",1]],"x":{"irs":{"r":1,"i":["300265343"],"z":["10036"]}}},
-{"s":"FRIENDS OF BLACK LITERATURE RESEARCH CULTURE THE ARTS","n":[["FRIENDS OF BLACK LITERATURE RESEARCH CULTURE & THE ARTS INC",1]],"x":{"irs":{"r":1,"i":["920898087"],"z":["11205"]}}},
-{"s":"FRIENDS OF BLESSED SACRAMENT OF TONAWANDA","n":[["FRIENDS OF BLESSED SACRAMENT OF TONAWANDA INC",1]],"x":{"irs":{"r":1,"i":["334709888"],"z":["14228"]}}},
-{"s":"FRIENDS OF BLIND BROOK VOLLEY","n":[["FRIENDS OF BLIND BROOK VOLLEY CORPORATION",1]],"x":{"irs":{"r":1,"i":["991810604"],"z":["10573"]}}},
-{"s":"FRIENDS OF BLODGETT MEMORIAL LIBRAR Y FOUNDATION","n":[["FRIENDS OF BLODGETT MEMORIAL LIBRAR Y FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["414083546"],"z":["12524"]}}},
-{"s":"FRIENDS OF BLUE HERON PARK","n":[["FRIENDS OF BLUE HERON PARK INC",1]],"x":{"irs":{"r":1,"i":["133073882"],"z":["10313"]}}},
-{"s":"FRIENDS OF BNEI ANOUSIM","n":[["FRIENDS OF BNEI ANOUSIM INC",1]],"x":{"irs":{"r":1,"i":["843086034"],"z":["11213"]}}}
+{"s":"FRIENDS OF BIRDLIFE INTERNATIONAL","n":[["FRIENDS OF BIRDLIFE INTERNATIONAL INC",1]],"x":{"irs":{"r":1,"i":["300265343"],"z":["10036"]}}}
 ]}

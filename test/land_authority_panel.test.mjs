@@ -237,15 +237,18 @@ test("A3 provenance DOM keeps profile, phase, geography, and published opportuni
   assert.match(html, /MM - Review Filed Land Use Application/);
   assert.match(html, /data-source-type="affected_review_body_for"/);
   assert.match(html, new RegExp(GEOGRAPHY_LEGAL_BASIS.citation.replace("§", "§")));
-  assert.match(html, /data-land-authority-published-next="published"/);
   // The published opportunity is the next hearing the live hearings artifact lists for
-  // this project; it rotates with every refresh, so the panel is checked against the
-  // summary it renders rather than against a named upstream record.
+  // this project; it rotates with every refresh and is empty once the hearing passes, so
+  // the panel is checked against the summary it renders rather than against a named
+  // upstream record or a fixed status.
   const published = summary.published_next_opportunity;
-  assert.equal(published.status, "published");
-  assert.ok(published.source_id && published.label && published.date, "the published opportunity names its source, label and date");
-  assert.ok(html.includes(`data-source-id="${published.source_id}"`), "the publisher row carries the summary's source id");
-  assert.ok(html.includes(`${published.label} (${published.date})`), "the publisher row names the summary's label and date");
+  assert.ok(["published", "none"].includes(published.status), "the published opportunity is source-explicit");
+  assert.match(html, new RegExp(`data-land-authority-published-next="${published.status}"`));
+  if (published.status === "published") {
+    assert.ok(published.source_id && published.label && published.date, "the published opportunity names its source, label and date");
+    assert.ok(html.includes(`data-source-id="${published.source_id}"`), "the publisher row carries the summary's source id");
+    assert.ok(html.includes(`${published.label} (${published.date})`), "the publisher row names the summary's label and date");
+  }
   const profileItems = html.match(/data-land-authority-provenance="profile"/g) || [];
   const phaseItems = html.match(/data-land-authority-provenance="phase"/g) || [];
   const geoItems = html.match(/data-land-authority-provenance="geography"/g) || [];
@@ -262,9 +265,13 @@ test("A4 unknown copy, no publisher fetch, and legacy Land detail seams stay int
   assert.match(unknown, /The procedure is not resolved from retained project facts/);
   assert.match(unknown, /data-status="unknown"/);
   assert.match(unknown, /The procedure is not resolved from retained project facts/);
-  // 2026K0123 has a real published next opportunity even though its
-  // procedure is unresolved — "unchecked" and "not found" never coexist.
-  assert.match(unknown, /data-land-authority-published-next="published"/);
+  // Whether 2026K0123 has a published next opportunity rotates with the hearings
+  // artifact. Either way the panel reports the summary's own state, and an unresolved
+  // procedure never makes the publisher row read "unchecked": "unchecked" and
+  // "not found" never coexist.
+  const unknownSummary = summarize("2026K0123").published_next_opportunity;
+  assert.match(unknown, new RegExp(`data-land-authority-published-next="${unknownSummary.status}"`));
+  assert.match(unknown, /data-land-authority-published-checked="true"/);
   assert.doesNotMatch(unknown, /land_authority_provenance_publisher: Not found in checked materializations/);
 
   assert.equal(/zap-api-production|hgx4-8ukb|socrata/i.test(viewSrc), false);

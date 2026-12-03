@@ -1,4 +1,6 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"a8794d9cf51bc536","shard":19,"first_ordinal":31667,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":19,"first_ordinal":31666,"entries":[
+{"s":"CLNY ALLIANCE","n":[["CLNY ALLIANCE INC",1]],"x":{"irs":{"r":1,"i":["463146870"],"z":["11590"]}}},
+{"s":"CLOE LUV","n":[["Cloe Luv LLC",1]],"x":{"sbs":{"r":1,"i":["104021"],"z":["11217"],"p":["MBE","WBE"]}}},
 {"s":"CLOONEY FOUNDATION FOR JUSTICE","n":[["CLOONEY FOUNDATION FOR JUSTICE",1]],"x":{"irs":{"r":1,"i":["813006634"],"z":["10016"]}}},
 {"s":"CLOPAY NATIONAL ACCOUNTS","d":[["Clopay National Accounts",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-64XPV-CR"],"z":["18705"]}}},
 {"s":"CLOPONS SAVE HAVEN RESCUE","n":[["CLOPONS SAVE HAVEN RESCUE",1]],"x":{"irs":{"r":1,"i":["811654790"],"z":["12601"]}}},

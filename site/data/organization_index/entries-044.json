@@ -1,4 +1,16 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"a8794d9cf51bc536","shard":44,"first_ordinal":73994,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":44,"first_ordinal":73984,"entries":[
+{"s":"INTERVAL PROJECTS","n":[["INTERVAL PROJECTS INC",1]],"x":{"irs":{"r":1,"i":["464335287"],"z":["10030"]}}},
+{"s":"INTERVALE OWNERS","n":[["INTERVALE OWNERS LLC",1]],"x":{"dbe":{"r":1,"i":["INTERVALE OWNERS LLC"]}}},
+{"s":"INTERVENE K-12","n":[["INTERVENE K-12",14]],"x":{"cbr":{"r":11,"a":400000,"l":"2026-11-25","c":11,"i":["CT104020273054685","CT104020263100182","MA104020269675325","CT104020253156036","CT104020253154675"],"m":["Non-M/WBE","Black American"]},"cbv":{"r":2,"l":"2026-11-25","i":["CT104020273054685","CT104020263100182"],"m":["Black American"]},"dbe":{"r":1,"i":["INTERVENE K-12"]}}},
+{"s":"INTERVENE K12","n":[["Intervene K12, Inc.",1]],"x":{"sbs":{"r":1,"i":["394873"],"z":["77057"],"p":["MBE"]}}},
+{"s":"INTERVENTIONAL PULMONARY OUTCOMES GROUP","n":[["INTERVENTIONAL PULMONARY OUTCOMES GROUP INC",1]],"x":{"irs":{"r":1,"i":["851665749"],"z":["10021"]}}},
+{"s":"INTERVENTIONS MINISTRY","n":[["INTERVENTIONS MINISTRY INC",1]],"x":{"irs":{"r":1,"i":["465465238"],"z":["10304"]}}},
+{"s":"INTERVID","n":[["INTERVID, INC.",1]],"d":[["INTERVID INC",1]],"x":{"dol":{"r":2,"v":["dba","name"],"i":["25-657U6-CR"],"z":["21703"]}}},
+{"s":"INTERVOL","n":[["INTERVOL INC",1]],"x":{"irs":{"r":1,"i":["161347201"],"z":["14617"]}}},
+{"s":"INTERWOVEN MUSIC","n":[["INTERWOVEN MUSIC INC",1]],"x":{"irs":{"r":1,"i":["872735999"],"z":["10033"]}}},
+{"s":"INTEX COMMERCIAL DOOR SYSTEMS LIMITED LIABILITY","n":[["Intex Commercial Door Systems Limited Liability Company",1]],"x":{"dol":{"r":1,"i":["26-9YDEB-CR"],"z":["07869"]}}},
+{"s":"INTEX CONSTRUCTION","n":[["Intex Construction Inc.",1]],"x":{"sbs":{"r":1,"i":["398283"],"z":["10002"],"p":["MBE"]}}},
+{"s":"INTIKANA","n":[["Intikana",1]],"x":{"sbs":{"r":1,"i":["368725"],"z":["19801"],"p":["MBE"]}}},
 {"s":"INTIMATE CO NY","n":[["INTIMATE & CO NY INC",1]],"x":{"irs":{"r":1,"i":["981409169"],"z":["10016"]}}},
 {"s":"INTIMATE SPECTACLE THEATER","n":[["INTIMATE SPECTACLE THEATER COMPANY INC",1]],"x":{"irs":{"r":1,"i":["921292393"],"z":["10025"]}}},
 {"s":"INTIVITY","n":[["INTIVITY INC",67],["Intivity Inc.",6],["Intivity Inc",2],["Intivity, Inc.",1]],"x":{"ocp":{"r":7,"a":451356,"l":"2026-05-07","c":7,"i":["20260430031","20260323010","20250617034","20250610026","20240611112"]},"cbr":{"r":40,"a":588214.02,"l":"2026-10-29","c":40,"i":["CT184620278803590","CT184620278803550","CT184620278802850","CT184620278802509","CT184620278802467"],"m":["Hispanic American","Non-M/WBE"]},"ppt":{"r":6,"a":416655.73,"l":"2026-04-30","c":6,"i":["CT1-068-20268806234","CT1-810-20268805524","CT1-841-20258808951","CT1-846-20258808869","CT1-856-20248809138"]},"cbv":{"r":20,"l":"2026-10-29","c":20,"i":["CT184620278803590","CT184620278803550","CT184620278802850","CT184620278802509","CT184620278802467"],"m":["Hispanic American","Non-M/WBE"]},"dbe":{"r":1,"i":["INTIVITY INC"]},"sbs":{"r":1,"i":["12504"],"z":["11201"],"p":["MBE"]},"dol":{"r":1,"i":["26-64ROB-CR"],"z":["14445"]}}},
@@ -1696,16 +1708,5 @@
 {"s":"JAGUAR CONTRACTING","n":[["JAGUAR CONTRACTING INC.",1]],"x":{"dol":{"r":1,"i":["24-64JJO-CR"],"z":["11580"]}}},
 {"s":"JAGUARS ACADEMY ELITE","n":[["JAGUARS ACADEMY ELITE INC",1]],"x":{"irs":{"r":1,"i":["861183866"],"z":["10475"]}}},
 {"s":"JAGUARS VOLLEYBALL CLUB","n":[["JAGUARS VOLLEYBALL CLUB",1]],"x":{"irs":{"r":1,"i":["475338812"],"z":["12085"]}}},
-{"s":"JAH BLESS HVAC/R","n":[["Jah Bless HVAC/R Inc.",1],["Jah Bless HVAC/R, Inc.",1]],"x":{"sbs":{"r":1,"i":["394575"],"z":["11434"],"p":["MBE"]},"dol":{"r":1,"i":["26-69U8G-CR"],"z":["11434"]}}},
-{"s":"JAH JERRY","n":[["JAH JERRY INC",1]],"x":{"irs":{"r":1,"i":["455543099"],"z":["10466"]}}},
-{"s":"JAH RAS TAFARI EMPEROR HAILE SELASSIE I T R I O N","n":[["JAH RAS TAFARI EMPEROR HAILE SELASSIE I T R I O N INC",1]],"x":{"irs":{"r":1,"i":["832245290"],"z":["11203"]}}},
-{"s":"JAH THE SOCIETY ORDER OF CHERUBIM SERAFIM CHURCH INC 8510","n":[["JAH THE SOCIETY ORDER OF CHERUBIM&SERAFIM CHURCH INC 8510",1]],"x":{"irs":{"r":1,"i":["461716626"],"z":["11224"]}}},
-{"s":"JAHAN CONTRACTING","n":[["Jahan Contracting Inc.",1]],"x":{"sbs":{"r":1,"i":["13408"],"z":["11208"],"p":["MBE"]}}},
-{"s":"JAHANGIRNAGAR ALUMNI ASSOCIATION OF AMERICA NY","n":[["JAHANGIRNAGAR ALUMNI ASSOCIATION OF AMERICA NY INC",1]],"x":{"irs":{"r":1,"i":["882094792"],"z":["11427"]}}},
-{"s":"JAHANGIRNAGAR UNIVERSITY ALUMNI ASSOCIATION OF NORTH AMERICA","n":[["JAHANGIRNAGAR UNIVERSITY ALUMNI ASSOCIATION OF NORTH AMERICA",1]],"x":{"irs":{"r":1,"i":["932690197"],"z":["11433"]}}},
-{"s":"JAHJAHFOUNDATION","n":[["JAHJAHFOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["471027867"],"z":["11203"]}}},
-{"s":"JAHN AND SABRINA LEVIN CHARITABLE FOUNDATION","n":[["JAHN AND SABRINA LEVIN CHARITABLE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["273696238"],"z":["11568"]}}},
-{"s":"JAHNKE SONS CONSTRUCTION","n":[["Jahnke & Sons Construction, Inc.",1]],"x":{"dol":{"r":1,"i":["25-6595S-CR"],"z":["64030"]}}},
-{"s":"JAID CONSTRUCTION","n":[["Jaid Construction Inc",1]],"x":{"sca":{"r":1,"i":["JAID CONSTRUCTION INC"],"z":["11801"]}}},
-{"s":"JAIDAN INDUSTRIES","n":[["JAIDAN INDUSTRIES, INC.",3],["JAIDAN INDUSTRIES INC",1],["JAIDAN INDUSTRIES INC.",1]],"x":{"ocp":{"r":5,"a":5328882,"l":"2009-12-18","i":["20091214003","20091204026","20080114028","20060608017","20031029032"]}}}
+{"s":"JAH BLESS HVAC/R","n":[["Jah Bless HVAC/R Inc.",1],["Jah Bless HVAC/R, Inc.",1]],"x":{"sbs":{"r":1,"i":["394575"],"z":["11434"],"p":["MBE"]},"dol":{"r":1,"i":["26-69U8G-CR"],"z":["11434"]}}}
 ]}

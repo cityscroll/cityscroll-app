@@ -1,11 +1,11 @@
 {
   "bridge": {
-    "eligible_appearances": 103,
+    "eligible_appearances": 115,
     "gate": "GO",
-    "linked_matters": 30,
-    "linked_projects": 15,
-    "matched_appearances": 52,
-    "matched_rate": 0.504854
+    "linked_matters": 41,
+    "linked_projects": 21,
+    "matched_appearances": 63,
+    "matched_rate": 0.547826
   },
   "generated_at": "2026-09-05T00:00:00.000Z",
   "matters": {
@@ -936,6 +936,248 @@
       "project_id": "2022X0393",
       "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79803",
       "title": "Landmarks, 110 East 138th Street/63 Exterior Street, Bronx (N 260336 ZAX)."
+    },
+    "79902": {
+      "appearances": [
+        {
+          "actions": [
+            "Introduced"
+          ],
+          "event_date": "2026-12-08",
+          "event_id": "22837",
+          "event_name": "Subcommittee on Zoning and Franchises",
+          "named_votes": null,
+          "outcome": "Introduced"
+        }
+      ],
+      "join_key": "ulurp_number",
+      "join_method": "exact_ulurp_token",
+      "join_value": "260269ZMK",
+      "matter_file": "T2026-2949",
+      "matter_id": "79902",
+      "project_id": "2023K0231",
+      "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79902",
+      "title": "Zoning, 150 Noll Street, Brooklyn (C 260269 ZMK)."
+    },
+    "79903": {
+      "appearances": [
+        {
+          "actions": [
+            "Introduced"
+          ],
+          "event_date": "2026-12-08",
+          "event_id": "22837",
+          "event_name": "Subcommittee on Zoning and Franchises",
+          "named_votes": null,
+          "outcome": "Introduced"
+        }
+      ],
+      "join_key": "ulurp_number",
+      "join_method": "exact_ulurp_token",
+      "join_value": "260115ZMK",
+      "matter_file": "T2026-2950",
+      "matter_id": "79903",
+      "project_id": "2024K0274",
+      "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79903",
+      "title": "Zoning, 9818 Fort Hamilton Parkway Rezoning, Brooklyn (C 260115 ZMK)."
+    },
+    "79904": {
+      "appearances": [
+        {
+          "actions": [
+            "Introduced"
+          ],
+          "event_date": "2026-12-08",
+          "event_id": "22837",
+          "event_name": "Subcommittee on Zoning and Franchises",
+          "named_votes": null,
+          "outcome": "Introduced"
+        }
+      ],
+      "join_key": "ulurp_number",
+      "join_method": "exact_ulurp_token",
+      "join_value": "260116ZRK",
+      "matter_file": "T2026-2951",
+      "matter_id": "79904",
+      "project_id": "2024K0274",
+      "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79904",
+      "title": "Zoning, 9818 Fort Hamilton Parkway Rezoning, Brooklyn (N 260116 ZRK)."
+    },
+    "79905": {
+      "appearances": [
+        {
+          "actions": [
+            "Introduced"
+          ],
+          "event_date": "2026-12-08",
+          "event_id": "22837",
+          "event_name": "Subcommittee on Zoning and Franchises",
+          "named_votes": null,
+          "outcome": "Introduced"
+        }
+      ],
+      "join_key": "ulurp_number",
+      "join_method": "exact_ulurp_token",
+      "join_value": "260132ZMK",
+      "matter_file": "T2026-2952",
+      "matter_id": "79905",
+      "project_id": "2024K0369",
+      "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79905",
+      "title": "Zoning, 364 Coney Island Avenue Rezoning, Brooklyn (C 260132 ZMK)."
+    },
+    "79906": {
+      "appearances": [
+        {
+          "actions": [
+            "Introduced"
+          ],
+          "event_date": "2026-12-08",
+          "event_id": "22837",
+          "event_name": "Subcommittee on Zoning and Franchises",
+          "named_votes": null,
+          "outcome": "Introduced"
+        }
+      ],
+      "join_key": "ulurp_number",
+      "join_method": "exact_ulurp_token",
+      "join_value": "260133ZRK",
+      "matter_file": "T2026-2953",
+      "matter_id": "79906",
+      "project_id": "2024K0369",
+      "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79906",
+      "title": "Zoning, 364 Coney Island Avenue Rezoning, Brooklyn (N 260133 ZRK)."
+    },
+    "79907": {
+      "appearances": [
+        {
+          "actions": [
+            "Introduced"
+          ],
+          "event_date": "2026-12-08",
+          "event_id": "22837",
+          "event_name": "Subcommittee on Zoning and Franchises",
+          "named_votes": null,
+          "outcome": "Introduced"
+        }
+      ],
+      "join_key": "ulurp_number",
+      "join_method": "exact_ulurp_token",
+      "join_value": "260348ZMQ",
+      "matter_file": "T2026-2954",
+      "matter_id": "79907",
+      "project_id": "2025Q0331",
+      "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79907",
+      "title": "Zoning, 44-17 Greenpoint Avenue Rezoning, Queens (C 260348 ZMQ )."
+    },
+    "79908": {
+      "appearances": [
+        {
+          "actions": [
+            "Introduced"
+          ],
+          "event_date": "2026-12-08",
+          "event_id": "22837",
+          "event_name": "Subcommittee on Zoning and Franchises",
+          "named_votes": null,
+          "outcome": "Introduced"
+        }
+      ],
+      "join_key": "ulurp_number",
+      "join_method": "exact_ulurp_token",
+      "join_value": "260349ZRQ",
+      "matter_file": "T2026-2955",
+      "matter_id": "79908",
+      "project_id": "2025Q0331",
+      "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79908",
+      "title": "Zoning, 44-17 Greenpoint Avenue Rezoning, Queens (N 260349 ZRQ )."
+    },
+    "79909": {
+      "appearances": [
+        {
+          "actions": [
+            "Introduced"
+          ],
+          "event_date": "2026-12-08",
+          "event_id": "22837",
+          "event_name": "Subcommittee on Zoning and Franchises",
+          "named_votes": null,
+          "outcome": "Introduced"
+        }
+      ],
+      "join_key": "ulurp_number",
+      "join_method": "exact_ulurp_token",
+      "join_value": "260267ZMQ",
+      "matter_file": "T2026-2956",
+      "matter_id": "79909",
+      "project_id": "2025Q0304",
+      "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79909",
+      "title": "Zoning, 50-01 Queens Boulevard Rezoning, Queens ( C 260267 ZMQ)."
+    },
+    "79910": {
+      "appearances": [
+        {
+          "actions": [
+            "Introduced"
+          ],
+          "event_date": "2026-12-08",
+          "event_id": "22837",
+          "event_name": "Subcommittee on Zoning and Franchises",
+          "named_votes": null,
+          "outcome": "Introduced"
+        }
+      ],
+      "join_key": "ulurp_number",
+      "join_method": "exact_ulurp_token",
+      "join_value": "260268ZRQ",
+      "matter_file": "T2026-2957",
+      "matter_id": "79910",
+      "project_id": "2025Q0304",
+      "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79910",
+      "title": "Zoning, 50-01 Queens Boulevard Rezoning, Queens (N 260268 ZRQ)."
+    },
+    "79911": {
+      "appearances": [
+        {
+          "actions": [
+            "Introduced"
+          ],
+          "event_date": "2026-12-08",
+          "event_id": "22837",
+          "event_name": "Subcommittee on Zoning and Franchises",
+          "named_votes": null,
+          "outcome": "Introduced"
+        }
+      ],
+      "join_key": "ulurp_number",
+      "join_method": "exact_ulurp_token",
+      "join_value": "240316ZMQ",
+      "matter_file": "T2026-2958",
+      "matter_id": "79911",
+      "project_id": "2023Q0177",
+      "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79911",
+      "title": "Zoning, 50-02 Queens Boulevard Rezoning, Queens (C 240316 ZMQ )."
+    },
+    "79912": {
+      "appearances": [
+        {
+          "actions": [
+            "Introduced"
+          ],
+          "event_date": "2026-12-08",
+          "event_id": "22837",
+          "event_name": "Subcommittee on Zoning and Franchises",
+          "named_votes": null,
+          "outcome": "Introduced"
+        }
+      ],
+      "join_key": "ulurp_number",
+      "join_method": "exact_ulurp_token",
+      "join_value": "240317ZRQ",
+      "matter_file": "T2026-2959",
+      "matter_id": "79912",
+      "project_id": "2023Q0177",
+      "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79912",
+      "title": "Zoning, 50-02 Queens Boulevard Rezoning, Queens (N 240317 ZRQ)."
     }
   },
   "projects": {
@@ -964,6 +1206,13 @@
       "project_id": "2022X0393",
       "project_name": "110 East 138th Street/63 Exterior Street"
     },
+    "2023K0231": {
+      "matter_ids": [
+        "79902"
+      ],
+      "project_id": "2023K0231",
+      "project_name": "150 Noll Street"
+    },
     "2023Q0125": {
       "matter_ids": [
         "79331",
@@ -971,6 +1220,14 @@
       ],
       "project_id": "2023Q0125",
       "project_name": "21-31 46th Ave Rezoning"
+    },
+    "2023Q0177": {
+      "matter_ids": [
+        "79911",
+        "79912"
+      ],
+      "project_id": "2023Q0177",
+      "project_name": "50-02 Queens Blvd Rezoning"
     },
     "2023Q0450": {
       "matter_ids": [
@@ -1003,6 +1260,22 @@
       ],
       "project_id": "2024K0240",
       "project_name": "289 Kent Avenue Rezoning"
+    },
+    "2024K0274": {
+      "matter_ids": [
+        "79903",
+        "79904"
+      ],
+      "project_id": "2024K0274",
+      "project_name": "9818 Fort Hamilton Parkway Rezoning"
+    },
+    "2024K0369": {
+      "matter_ids": [
+        "79905",
+        "79906"
+      ],
+      "project_id": "2024K0369",
+      "project_name": "364 Coney Island Avenue Rezoning"
     },
     "2024M0193": {
       "matter_ids": [
@@ -1052,6 +1325,22 @@
       "project_id": "2025Q0247",
       "project_name": "69-67 108th Street Rezoning"
     },
+    "2025Q0304": {
+      "matter_ids": [
+        "79909",
+        "79910"
+      ],
+      "project_id": "2025Q0304",
+      "project_name": "50-01 Queens Boulevard Rezoning"
+    },
+    "2025Q0331": {
+      "matter_ids": [
+        "79907",
+        "79908"
+      ],
+      "project_id": "2025Q0331",
+      "project_name": "44-17 Greenpoint Avenue Rezoning"
+    },
     "2026R0319": {
       "matter_ids": [
         "79577"
@@ -1070,11 +1359,11 @@
   "schema": "cityscroll.council_land_matter_links.v1",
   "source_vintage": {
     "meeting_outcomes_snapshot_counts": {
-      "absent_count": 291,
-      "present_count": 14,
-      "record_count": 305
+      "absent_count": 296,
+      "present_count": 15,
+      "record_count": 311
     },
-    "meeting_outcomes_snapshot_generated_at": "2026-12-02T10:25:26.001Z",
-    "zap_projects_warehouse_lookup_materialized_at": "2026-12-02T12:44:36.998Z"
+    "meeting_outcomes_snapshot_generated_at": "2026-12-03T10:26:06.610Z",
+    "zap_projects_warehouse_lookup_materialized_at": "2026-12-03T14:41:22.317Z"
   }
 }

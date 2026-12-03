@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"a8794d9cf51bc536","shard":25,"first_ordinal":41900,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":25,"first_ordinal":41901,"entries":[
 {"s":"DESIGN AIDD ARCHITECTURE DPC","n":[["DESIGN AIDD ARCHITECTURE DPC",1],["Design AIDD Architecture DPC",1],["Design AIDD Architecture, DPC",1]],"x":{"dbe":{"r":1,"i":["DESIGN AIDD ARCHITECTURE DPC"]},"sbs":{"r":1,"i":["11905"],"z":["10001"],"p":["MBE","WBE"]},"sca":{"r":1,"i":["DESIGN AIDD ARCHITECTURE, DPC"],"z":["10001"]}}},
 {"s":"DESIGN AMERICA IMPORT","n":[["Design America Import Corp.",1]],"x":{"sbs":{"r":1,"i":["1087"],"z":["10016"],"p":["WBE"]}}},
 {"s":"DESIGN ART","d":[["DeSign Art",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["26-691TY-CR"],"z":["14009"]}}},
@@ -855,7 +855,7 @@
 {"s":"DISTRICT 3 WRESTLING","n":[["DISTRICT 3 WRESTLING",1]],"x":{"irs":{"r":1,"i":["920583945"],"z":["13340"]}}},
 {"s":"DISTRICT 30 PRE-K PTA","n":[["DISTRICT 30 PRE-K PTA",1]],"x":{"irs":{"r":1,"i":["814443564"],"z":["11369"]}}},
 {"s":"DISTRICT 4 COGIC","n":[["DISTRICT 4 COGIC",1]],"x":{"irs":{"r":1,"i":["473053053"],"z":["14215"]}}},
-{"s":"DISTRICT 51 STUDIOS","n":[["DISTRICT 51 STUDIOS LLC",7]],"x":{"cbr":{"r":4,"a":100000,"l":"2026-03-11","i":["CT104020263107881","CT104020263096527","CT104020263058785","CT104020253105305"],"m":["Non-M/WBE"]},"cbv":{"r":3,"l":"2026-03-11","i":["CT104020263107881","CT104020263096527","CT104020263058785"],"m":["Non-M/WBE"]}}},
+{"s":"DISTRICT 51 STUDIOS","n":[["DISTRICT 51 STUDIOS LLC",6]],"x":{"cbr":{"r":4,"a":100000,"l":"2026-03-11","i":["CT104020263107881","CT104020263096527","CT104020263058785","CT104020253105305"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-03-11","i":["CT104020263107881","CT104020263096527"],"m":["Non-M/WBE"]}}},
 {"s":"DISTRICT 6 HEALTH PLAN","n":[["DISTRICT 6 HEALTH PLAN",1]],"x":{"irs":{"r":1,"i":["133449870"],"z":["10604"]}}},
 {"s":"DISTRICT 8 LITTLE LEAGUE FOUNDATION","n":[["DISTRICT 8 LITTLE LEAGUE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["204056212"],"z":["13212"]}}},
 {"s":"DISTRICT ATTORNEYS ASSOCIATION OF THE STATE","n":[["DISTRICT ATTORNEYS ASSOCIATION OF THE STATE OF NEW YORK",1]],"x":{"irs":{"r":1,"i":["113155699"],"z":["11501"]}}},
