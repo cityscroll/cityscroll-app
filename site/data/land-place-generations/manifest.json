@@ -32,7 +32,7 @@
   "consumers": {
     "index": {
       "generation_id": "01789648a70c8db1f3eab047ec5b33b85458189c2aa9dad1da5a422c7eb62bd8",
-      "content_sha256": "480e9f6dd6a726b06ddb739f53826c514d0482c39eb0cbc59dcc5394c5ade1ff"
+      "content_sha256": "fde557c5a4d1bb4b73edcfe96417f0d9791aac135a8de3b2438c4be0ee37a8b1"
     },
     "evidence": {
       "generation_id": "01789648a70c8db1f3eab047ec5b33b85458189c2aa9dad1da5a422c7eb62bd8",
