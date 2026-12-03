@@ -235,6 +235,47 @@ export function meetingMatterSubjectKey(record) {
 }
 
 /**
+ * How far past the as-of day a dated meeting is still treated as upcoming.
+ * Recurring-series calendars publish occurrences years ahead; those rows are
+ * kept and counted, but they cannot lead the default list.
+ */
+export const MEETINGS_UPCOMING_HORIZON_DAYS = 366;
+
+/**
+ * Default order of a meetings list read on one as-of day: meetings within the
+ * upcoming horizon, soonest first; then meetings already held, most recent
+ * first; then meetings dated beyond the horizon, soonest first; then undated
+ * rows. Rows are never dropped and ties keep their incoming order. Without a
+ * usable as-of day the rows are returned as given.
+ * @param {object[]} rows
+ * @param {string|null} asOf — the day the list is read on
+ */
+export function orderMeetingsByUpcomingFirst(rows, asOf) {
+  const list = Array.isArray(rows) ? rows : [];
+  const today = isoDate(asOf);
+  if (!today) return list;
+  const horizon = new Date(`${today}T00:00:00Z`);
+  horizon.setUTCDate(horizon.getUTCDate() + MEETINGS_UPCOMING_HORIZON_DAYS);
+  const horizonDay = horizon.toISOString().slice(0, 10);
+  const band = (day) => {
+    if (!day) return 3;
+    if (day < today) return 1;
+    return day <= horizonDay ? 0 : 2;
+  };
+  return list
+    .map((row, index) => ({ row, index, day: isoDate(row?.event_date) }))
+    .map((item) => ({ ...item, band: band(item.day) }))
+    .sort((a, b) => {
+      if (a.band !== b.band) return a.band - b.band;
+      if (a.day !== b.day && a.day && b.day) {
+        return a.band === 1 ? b.day.localeCompare(a.day) : a.day.localeCompare(b.day);
+      }
+      return a.index - b.index;
+    })
+    .map((item) => item.row);
+}
+
+/**
  * Prefer local scope when merging multi-notice cards (preserve place strength).
  * @param {object[]} members
  */

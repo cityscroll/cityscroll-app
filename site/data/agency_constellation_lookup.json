@@ -15044,14 +15044,14 @@
             },
             "spans": {
               "valid": {
-                "start": "2026-10-27",
+                "start": "2026-10-28",
                 "end": "2026-12-08"
               },
               "observed": {
                 "start": null,
                 "end": null
               },
-              "valid_days": "42",
+              "valid_days": "41",
               "observed_days": null
             },
             "lifecycle": {

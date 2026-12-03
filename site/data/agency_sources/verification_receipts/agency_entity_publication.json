@@ -3,7 +3,7 @@
   "publication_schema": "cityscroll.agency_entity_publication.v1",
   "method": "agency_entity_publication_v1",
   "generated_at": "2026-12-02T12:14:34.554Z",
-  "input_digest": "sha256:bc7da32d76122dadc6f48503488e695d1495975dff6591c7a23236e39be45374",
+  "input_digest": "sha256:c1037832dedd4ea3ecc072849ffefd0dd2f0b7447aa4d3cef406d2aaeb62bcf4",
   "publication_digest": "sha256:894e4360fe6ad2e23bef04c6b6488488f7fa86eb535db5bb1006eab42c4cf102",
   "sources": [
     {

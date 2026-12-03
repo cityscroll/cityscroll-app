@@ -1,0 +1,13 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/meetings-default-order-and-static-list-layout",
+  "status": "implemented",
+  "fingerprint": "meetings-default-order-and-static-list-layout.v1",
+  "updated_at": "2026-12-02T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "meetings-default-order-contract-test",
+      "path": "test/meetings_default_order.test.mjs"
+    }
+  ]
+}

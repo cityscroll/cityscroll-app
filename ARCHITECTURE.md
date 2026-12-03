@@ -134,9 +134,10 @@ trail, so a direct load renders no traversal bar ([`site/traversal_path.mjs`](si
 [`test/data_hub_masthead.test.mjs`](test/data_hub_masthead.test.mjs) reads the emitted documents to hold
 both, and the browser geometry gate runs against the built site.
 
-Long lists open on a bounded page. The hydrated Meetings list writes 25 cards and a native
-"Show 25 more" button; search, filters, counts and export keep reading every match, and the window
-restarts when the filters change ([`site/list_window.mjs`](site/list_window.mjs),
+Long lists open on a bounded page. The hydrated Meetings list writes 12 cards and a native
+"Show 24 more" button; both counts are multiples of 12 so a card grid of one to four columns ends
+on a whole row and never leaves one tall card beside an empty column. Search, filters, counts and
+export keep reading every match, and the window restarts when the filters change ([`site/list_window.mjs`](site/list_window.mjs),
 [`test/list_window.test.mjs`](test/list_window.test.mjs)). A card states a fact once: a Meetings card
 leaves out an agency tag that repeats its heading and a venue line the attend guide already carries,
 and an Exams card carries one status badge ("Open now · 12 days left") with the fee and salary in
@@ -147,8 +148,20 @@ capitals is recased and a lost apostrophe restored at display time
 [`test/functional/visual_hygiene_sitewide.py`](test/functional/visual_hygiene_sitewide.py) loads every hub
 and entity route of the built site through the real edge worker at 1440x900 and 390x844, scripting off
 and on, and fails on a diamond, overflow, a clipped or mashed control, a console or network error, a
-leaked tag or timestamp, or a jammed label and count; entity routes are chosen by rule from the read
-models, so a record leaving its publisher window cannot fail it.
+leaked tag or timestamp, a jammed label and count, a labelled filter row that holds no option, or a
+large blank region (half a viewport of one side of the content column left unpainted); entity routes
+are chosen by rule from the read models, so a record leaving its publisher window cannot fail it.
+
+The static Meetings document opens on what is next. The shared read model is newest-first, and a
+community calendar can publish a recurring series years ahead, so the document orders its rows
+soonest first within one year of the as-of day, then held meetings most recent first, then meetings
+dated beyond that year, then undated rows ([`orderMeetingsByUpcomingFirst`](site/meetings_explorer.mjs),
+[`test/meetings_default_order.test.mjs`](test/meetings_default_order.test.mjs)). No row is dropped or
+re-dated, so counts and calendar export still read every occurrence the publisher lists; the browser
+gate fails a list whose first meeting is dated more than a year out. A static list document spans
+the content column and flows its records as the hydrated card grid does
+([`site/browse.css`](site/browse.css)), and a filter label stays hidden until its row has options, so
+a document with scripting off never shows a label over an empty row.
 
 Procurement headings follow the same rule. A solicitation is shown under the title the publisher
 wrote with a leading PIN or EPIN moved into an identifier line and a mostly-uppercase title

@@ -14,8 +14,9 @@ that names a vendor, and that row's vendor.
 
 Beyond the shared gate, the Meetings and Exams routes carry their own
 assertions: Meetings opens with one bounded page of cards and a show-more
-button, and prints each card's title and venue once; an Exams card carries one
-status badge and states its fee and salary once.
+button, prints each card's title and venue once, and never leads with a meeting
+dated more than a year past the as-of day; an Exams card carries one status
+badge and states its fee and salary once.
 
 Usage:  python3 test/functional/visual_hygiene_sitewide.py [--out-dir DIR] [--routes ROUTE ...]
 Env:    CROL_SITE_DIR (built tree, default ``_site``)
@@ -24,6 +25,7 @@ Env:    CROL_SITE_DIR (built tree, default ``_site``)
 from __future__ import annotations
 
 import argparse
+import datetime
 import json
 import pathlib
 import subprocess
@@ -36,11 +38,13 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(pathlib.Path(__file__).parent / "assets"))
 from visual_hygiene_gate import check_route  # noqa: E402
 
-# A first page of Meetings is bounded by construction: 25 cards plus the
+# A first page of Meetings is bounded by construction: 12 cards plus the
 # groupings' own headings. The packet's ceilings are asserted, not approximated.
 MEETINGS_MAX_CARDS = 35
 MEETINGS_MAX_BUTTONS = 120
 MEETINGS_MAX_DESKTOP_HEIGHT = 6000
+# The first listed meeting is dated within this many days of the as-of day.
+MEETINGS_FIRST_HORIZON_DAYS = 366
 
 HUB_ROUTES = (
     "/browse/",
@@ -77,10 +81,34 @@ def entity_routes() -> list[str]:
     return routes
 
 
+def first_meeting_failures(page, vp_name: str, mode: str) -> list[str]:
+    """The list opens on what is next: a far-dated recurring occurrence never leads it."""
+    first = page.evaluate(
+        """() => {
+          const summary = document.querySelector('.browse-static-summary[data-as-of]');
+          const asOf = summary?.dataset.asOf || new Date().toISOString().slice(0, 10);
+          const card = document.querySelector('#meetingsfeed .browse-static-record, #meetingsfeed .meetings-fcard');
+          if (!card) return { asOf, day: null };
+          const stamp = card.querySelector('time[datetime]')?.getAttribute('datetime');
+          if (stamp) return { asOf, day: stamp.slice(0, 10) };
+          const spoken = (card.querySelector('.ftype b')?.innerText || '').match(/([A-Za-z]+) (\\d{1,2}), (\\d{4})/);
+          const parsed = spoken ? new Date(`${spoken[1]} ${spoken[2]}, ${spoken[3]} 12:00:00 UTC`) : null;
+          return { asOf, day: parsed && !Number.isNaN(parsed.getTime()) ? parsed.toISOString().slice(0, 10) : null };
+        }"""
+    )
+    label = f"/browse/meetings/ {vp_name} {mode}"
+    if not first["day"]:
+        return [f"[{label}] the first listed meeting has no readable date"]
+    limit = (datetime.date.fromisoformat(first["asOf"]) + datetime.timedelta(days=MEETINGS_FIRST_HORIZON_DAYS)).isoformat()
+    if first["day"] > limit:
+        return [f"[{label}] the list leads with a meeting dated {first['day']}, beyond {limit}"]
+    return []
+
+
 def meetings_checks(page, vp_name: str, mode: str) -> list[str]:
+    failures = first_meeting_failures(page, vp_name, mode)
     if mode != "hydrated":
-        return []
-    failures = []
+        return failures
     stats = page.evaluate(
         """() => ({
           cards: document.querySelectorAll('#meetingsfeed .meetings-fcard').length,

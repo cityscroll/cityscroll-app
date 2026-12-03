@@ -102,7 +102,7 @@ test("the Meetings renderer windows only its markup and reads every match for co
   const exported = source.indexOf("setExportBandVisibility(visibleEntries.length");
   assert.ok(counted > 0 && counted < windowed, "the result count is taken before the window");
   assert.ok(exported > 0 && exported < windowed, "export reads the whole result");
-  assert.match(source, /const meetingsWindow=createListWindow\(25,16\)/);
+  assert.match(source, /const meetingsWindow=createListWindow\(24,12\)/);
   assert.match(source, /renderEntryCollection\(win\.upcoming,win\.upcomingRanking\)/);
   assert.doesNotMatch(source, /renderEntryCollection\(entries,boardRanking\)/);
 });

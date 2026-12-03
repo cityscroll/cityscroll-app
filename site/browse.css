@@ -40,3 +40,8 @@
 .browse-landing-search{width:100%;max-width:none;margin:0 0 12px}
 .browse-families{margin-bottom:18px}.browse-families-heading{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 }
+/* A static list document fills the content column and flows its records as the hydrated card grid does; the prose around them keeps the full width. */
+.feed>.browse-build-view{grid-column:1/-1;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+.feed>.browse-build-view>:not(.browse-static-record),.feed>.list-show-more{grid-column:1/-1}
+/* A filter label stays hidden until its row has options to choose. */
+.lens-primary-label:has(+ .lens-primary-rail:empty),.meetings-rail-label:has(+ .chiprow:empty){display:none}
