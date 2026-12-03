@@ -53,13 +53,12 @@ export const NEIGHBORHOOD_PUBLICATION_ANCHORS = Object.freeze({
     expected_role: "venue",
   }),
   worth_street: Object.freeze({
-    // City Record retention rolled the original anchor (request 20260106034)
-    // out of the shared read model; request 20260106035 (Board of Correction,
-    // same day) names the identical venue address (125 Worth Street, 2nd
-    // Floor Auditorium, New York, NY, 10013), so the expected BBL/NTA/CD below
-    // -- properties of that physical address, not of either specific meeting
-    // record -- are unchanged.
-    meeting_id: "meeting:city_record:20260106035",
+    // City Record retention rolls individual meetings out of the shared read model
+    // (request 20260106034, then 20260106035), so this anchor resolves by venue
+    // address like forest_hills: whichever retained City Record meeting names the
+    // venue below. The expected BBL/NTA/CD are properties of that physical address,
+    // not of any specific meeting record.
+    venue_address: "125 Worth Street, 2nd Floor Auditorium, New York, NY, 10013",
     expected_bbl: "1001680032",
     expected_nta2020: "MN0102",
     expected_community_district: "M01",

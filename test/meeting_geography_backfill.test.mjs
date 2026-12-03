@@ -534,7 +534,11 @@ test("A4 [verification] retained-corpus interrupt/resume and exact per-id outcom
       const row = shared.rows.find((candidate) => candidate.meeting_id === outcome.meeting_id);
       return row?.source_system === "oath_trial_calendar";
     });
-    assert.ok(oathOutcomes.length >= 140);
+    // The OATH trial calendar window rolls, so its size is not pinned: every OATH row of the
+    // corpus is accounted for by exactly one outcome, and the population is not empty.
+    const oathRows = shared.rows.filter((candidate) => candidate.source_system === "oath_trial_calendar");
+    assert.ok(oathOutcomes.length > 0);
+    assert.equal(oathOutcomes.length, oathRows.length);
     assert.equal(
       oathOutcomes.filter((outcome) => outcome.outcome === BACKFILL_OUTCOME.PHYSICAL_VENUE).length,
       0,
@@ -1015,11 +1019,13 @@ test("neighborhood publication A1/A2 [outcome] recovered venues publish into exa
     anchors.forest_hills,
     sharedCorpus.rows,
   );
+  const worthStreetId = resolveNeighborhoodPublicationAnchorId(anchors.worth_street, sharedCorpus.rows);
+  assert.ok(worthStreetId, "Worth Street anchor must resolve from shared corpus");
   assert.ok(forestHillsId, "Forest Hills anchor must resolve from shared corpus");
   const rows = [
     sharedRow(anchors.cb15_sept29.meeting_id),
     sharedRow(forestHillsId),
-    sharedRow(anchors.worth_street.meeting_id),
+    sharedRow(worthStreetId),
   ];
   // Drop any previously stamped memberships so publication depends on this run.
   for (const row of rows) {
@@ -1057,7 +1063,7 @@ test("neighborhood publication A1/A2 [outcome] recovered venues publish into exa
     anchors.forest_hills.expected_nta2020,
   );
 
-  const worth = result.outcomes.find((row) => row.meeting_id === anchors.worth_street.meeting_id);
+  const worth = result.outcomes.find((row) => row.meeting_id === worthStreetId);
   assert.equal(worth.outcome, BACKFILL_OUTCOME.PHYSICAL_VENUE);
   assert.equal(
     worth.memberships.find((membership) => membership.role === LOCATION_ROLES.VENUE)?.memberships?.nta2020,
@@ -1089,7 +1095,7 @@ test("neighborhood publication A1/A2 [outcome] recovered venues publish into exa
   );
   // City Record list cards key on request_id while the canonical meeting_id
   // remains on the shared row and meeting-detail route.
-  const worthListId = rows[2].request_id || anchors.worth_street.meeting_id;
+  const worthListId = rows[2].request_id || worthStreetId;
   assert.ok(
     activity.geography_items.by_key["geography:nta2020:MN0102"]?.meetings
       ?.includes(worthListId),
@@ -1105,8 +1111,8 @@ test("neighborhood publication A1/A2 [outcome] recovered venues publish into exa
   assert.equal(worthRecord.id, worthListId);
   assert.match(String(worthRecord.route || ""), new RegExp(String(worthListId)));
   assert.equal(
-    stamped.find((row) => row.meeting_id === anchors.worth_street.meeting_id)?.meeting_id,
-    anchors.worth_street.meeting_id,
+    stamped.find((row) => row.meeting_id === worthStreetId)?.meeting_id,
+    worthStreetId,
     "canonical City Record meeting_id remains on the stamped shared row",
   );
 

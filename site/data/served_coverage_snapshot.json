@@ -252,7 +252,7 @@
           "source_name": "NYC Council Members (1999 to Present)",
           "state": "measured",
           "value": 215,
-          "evidence_vintage": "2026-12-03T14:31:12.570Z",
+          "evidence_vintage": "2026-12-02T12:36:19.750Z",
           "vintage_field": "retrieved_at",
           "vintage_basis": "single"
         },
@@ -314,7 +314,7 @@
           "source_name": "Zoning Application Portal — projects",
           "state": "measured",
           "value": 237,
-          "evidence_vintage": "2026-12-03T14:41:22.317Z",
+          "evidence_vintage": "2026-12-02T12:44:36.998Z",
           "vintage_field": "materialized_at",
           "vintage_basis": "single"
         },

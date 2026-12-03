@@ -1096,7 +1096,7 @@
             "unit_id": "officials",
             "route": "/browse/people/",
             "served_records": 215,
-            "evidence_vintage": "2026-12-03T14:31:12.570Z"
+            "evidence_vintage": "2026-12-02T12:36:19.750Z"
           },
           {
             "unit_id": "organizations",
@@ -1462,7 +1462,7 @@
             "unit_id": "land-projects",
             "route": "/browse/zoning/",
             "served_records": 237,
-            "evidence_vintage": "2026-12-03T14:41:22.317Z"
+            "evidence_vintage": "2026-12-02T12:44:36.998Z"
           }
         ]
       }

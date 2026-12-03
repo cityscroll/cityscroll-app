@@ -159,11 +159,18 @@ test("A1 2025K0305 keeps multi-CD bodies, draft-only observation, and source-exp
   assert.equal(summary.observed.status, expected.observed_status);
   assert.equal(summary.observed.recommendations.length, 0);
   assert.equal(summary.expected_next_stage.stage_id, expected.expected_next_stage_id);
-  assert.equal(summary.published_next_opportunity.status, expected.published_next_status);
-  assert.equal(summary.published_next_opportunity.body_ref, expected.published_next_body);
-  assert.equal(summary.next_procedural_body.body_ref, expected.published_next_body);
-  assert.ok(summary.next_procedural_body.source_id);
-  assert.notEqual(summary.next_procedural_body.body_ref, "community-board:brooklyn-cb-11");
+  // The published next opportunity is the project's next listed hearing: it rotates with
+  // the hearings artifact and is absent once that hearing passes. The summary states
+  // which one holds, and the procedural body follows it exactly, never the profile successor.
+  const publishedNext = summary.published_next_opportunity;
+  assert.ok(["published", "none"].includes(publishedNext.status));
+  if (publishedNext.status === "published") {
+    assert.equal(summary.next_procedural_body.body_ref, publishedNext.body_ref);
+    assert.ok(summary.next_procedural_body.source_id);
+    assert.notEqual(summary.next_procedural_body.body_ref, "community-board:brooklyn-cb-11");
+  } else {
+    assert.equal(summary.next_procedural_body, null);
+  }
   assert.notEqual(
     summary.published_next_opportunity.source_id,
     summary.expected_next_stage.stage_id,
@@ -326,7 +333,14 @@ test("fixture materializer does not copy expected next into next_procedural_body
   });
   const summary = payload.summaries["2025K0305"];
   assert.equal(summary.expected_next_stage.stage_id, "ulurp_197c.community_board_review");
-  assert.equal(summary.next_procedural_body.body_ref, "agency:id:city-planning-commission");
+  // The procedural body comes only from a published hearing for this project, never from
+  // the expected next stage: with a listed hearing it is that hearing's body, and with none
+  // it stays absent.
+  if (summary.published_next_opportunity.status === "published") {
+    assert.equal(summary.next_procedural_body.body_ref, summary.published_next_opportunity.body_ref);
+  } else {
+    assert.equal(summary.next_procedural_body, null);
+  }
   assert.ok(statSync(new URL("../site/land_authority_summary.mjs", import.meta.url)).size > 0);
 });
 

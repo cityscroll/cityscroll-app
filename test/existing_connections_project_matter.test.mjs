@@ -59,16 +59,19 @@ function significantWords(text) {
 /**
  * The first (by project id, then matter id) published matter whose own title
  * shares a significant word with some joined project's published name, while
- * that matter is not among that project's own matter_ids — a genuine
- * resembling-title negative control rather than a chosen one.
+ * that matter is not among that project's own matter_ids and is joined to no
+ * project at all (a matter that joins some other project by its application
+ * number is a real join, not a negative control) — a genuine resembling-title
+ * negative control rather than a chosen one.
  */
 function findResemblingTitleCase() {
+  const joinedMatterIds = new Set(Object.values(LOOKUP.projects).flatMap((project) => project.matter_ids));
   const candidates = [];
   for (const [projectId, project] of Object.entries(LOOKUP.projects)) {
     const projectWords = new Set(significantWords(project.project_name));
     if (!projectWords.size) continue;
     for (const [matterId, matter] of Object.entries(MATTER_LOOKUP.matters)) {
-      if (project.matter_ids.includes(matterId)) continue;
+      if (project.matter_ids.includes(matterId) || joinedMatterIds.has(matterId)) continue;
       if (significantWords(matter.title).some((word) => projectWords.has(word))) {
         candidates.push({ projectId, matterId });
       }
