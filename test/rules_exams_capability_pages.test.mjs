@@ -260,6 +260,7 @@ test("the Exams document passes the Tier 1 audit within 30 KB, in one capability
     assert.deepEqual(audit.failures, [], query);
     assert.ok(!html.includes("◆"));
     assert.match(html, /data-capability-ref="exams\.browse@1"/);
+    assert.match(html, /data-browse-surface="exams"/, "the Browse collection marker the entry links check for");
     assert.doesNotMatch(html, /id="career-|app\/main\.mjs/);
     assert.doesNotMatch(html, /<script\b/);
   }

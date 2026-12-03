@@ -216,7 +216,7 @@ export function renderExamsCapabilityPage(result, opts = {}) {
   const href = examsHref(state);
   const xmlHref = `${href}${href.includes("?") ? "&" : "?"}format=xml`;
   const unavailable = result.availability === "unavailable";
-  const body = `<link rel="stylesheet" href="${esc(`${opts.assetPrefix || "/"}contracts-capability.css`)}"><header class="cap-header"><div><h1>Exams</h1><p class="cap-subtitle">Civil-service exams from DCAS, soonest deadline first.</p></div></header><div data-exams-region data-browse-facet="exams">${unavailable ? "" : `${renderStatusBar(state, result)}${renderFilterForm(state, result)}${renderChips(state, result)}${renderCount(result)}`}${rows.length ? `<ul class="cap-list" data-exams-list>${rows.map(renderRow).join("")}</ul>` : renderEmpty(state, result)}${renderPagination(state, result)}${unavailable ? "" : renderSourceCheck(result)}</div>`;
+  const body = `<link rel="stylesheet" href="${esc(`${opts.assetPrefix || "/"}contracts-capability.css`)}"><header class="cap-header"><div><h1>Exams</h1><p class="cap-subtitle">Civil-service exams from DCAS, soonest deadline first.</p></div></header><div data-exams-region data-browse-surface="exams">${unavailable ? "" : `${renderStatusBar(state, result)}${renderFilterForm(state, result)}${renderChips(state, result)}${renderCount(result)}`}${rows.length ? `<ul class="cap-list" data-exams-list>${rows.map(renderRow).join("")}</ul>` : renderEmpty(state, result)}${renderPagination(state, result)}${unavailable ? "" : renderSourceCheck(result)}</div>`;
   return renderCapabilityPageShell({
     route: EXAMS_PAGE_ROUTE,
     title: "Exams",
