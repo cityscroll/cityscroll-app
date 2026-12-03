@@ -7,7 +7,7 @@ import { resolve, sep } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
-import edgeWorker, { RETIRED_FALLBACK_FAMILIES, retiredFallbackResponse } from "../site/pages_edge.mjs";
+import edgeWorker, { edgeRequestKind, RETIRED_FALLBACK_FAMILIES, retiredFallbackResponse } from "../site/pages_edge.mjs";
 import { BROWSE_FACETS, BROWSE_GROUPS } from "../site/browse_view.mjs";
 import {
   BROWSE_DIRECTORY_COUNTED,
@@ -150,6 +150,10 @@ test("a path in a retired family that no handler answers is a redirect or a plai
   assert.equal(index.status, 301);
   assert.equal(index.headers.get("location"), "https://cityscroll.org/browse/meetings/?when=past");
   assert.equal(retiredFallbackResponse(new Request("https://cityscroll.org/agencies/x/y/"), new URL("https://cityscroll.org/agencies/x/y/")), null);
+  // The local built-site server routes by request kind, as production routes these families to the worker.
+  assert.equal(edgeRequestKind("https://cityscroll.org/browse/"), "browse");
+  assert.equal(edgeRequestKind("https://cityscroll.org/procurements/"), "retired-fallback");
+  assert.equal(edgeRequestKind("https://cityscroll.org/now/"), "asset");
   const head = retiredFallbackResponse(new Request("https://cityscroll.org/notices/", { method: "HEAD" }), new URL("https://cityscroll.org/notices/"));
   assert.equal(head.status, 404);
   assert.equal(await head.text(), "");

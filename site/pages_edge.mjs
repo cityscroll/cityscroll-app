@@ -329,10 +329,12 @@ export function edgeRequestKind(urlValue) {
   if (safeCommittee(url.pathname)) return "committee";
   if (safeAdminCode(url.pathname)) return "legal-code";
   if (safeConsultations(url.pathname)) return "consultation";
-  if (browseFacet(url.pathname) || browseConcept(url.pathname) || browseObject(url.pathname)) return "browse";
+  if (browseFacet(url.pathname) || browseConcept(url.pathname) || browseObject(url.pathname) || browseRoute(url.pathname).kind === "landing") return "browse";
   if (entityDocument(url.pathname)) return "entity";
   if (isVendorDirectoryPath(url.pathname)) return "vendor-directory";
   if (isDataHealthPath(url.pathname)) return "data-health";
+  // Production routes every path in these families to the worker (site/_routes.json).
+  if (RETIRED_FALLBACK_FAMILIES.some((family) => url.pathname === family.prefix.slice(0, -1) || url.pathname.startsWith(family.prefix))) return "retired-fallback";
   return "asset";
 }
 

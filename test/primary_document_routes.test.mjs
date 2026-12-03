@@ -1655,7 +1655,8 @@ test("notice response renderer includes a known meeting outcome or honest absenc
 });
 
 test("Pages edge routing is a narrow waist and explicitly excludes the public Stats document", () => {
-  assert.equal(edgeRequestKind("https://cityscroll.org/browse/"), "asset");
+  // The Browse directory is projected at the edge (site/browse_capability_page.mjs), not served as a file.
+  assert.equal(edgeRequestKind("https://cityscroll.org/browse/"), "browse");
   assert.equal(edgeRequestKind("https://cityscroll.org/notices/20240515016"), "notice");
   assert.equal(edgeRequestKind("https://cityscroll.org/rules/rulemaking%3Adot%3Abicycle-racks"), "rulemaking");
   assert.equal(edgeRequestKind("https://cityscroll.org/browse/rules/?q=air"), "browse");
