@@ -121,7 +121,7 @@ test('DOE census count moves only for the reviewed Checkbook additions', () => {
   assert.equal(additionRecord.previous_doe_canonical_rows, applied.count - applied.added.length);
   assert.equal(additionRecord.evidence_artifact, 'docs/evidence/authority-native-procurement/doe-census-2026-11-29/additions.csv');
   assert.equal(additionRecord.removed_contract_ids, undefined);
-  assert.match(additionRecord.reason, /15 newly observed Department of Education Checkbook contracts, inside the 365-day award window/);
+  assert.equal(additionRecord.reason, `${applied.added.length} newly observed Department of Education Checkbook contracts, inside the 365-day award window`);
 });
 
 test('DOE census count moves for the reviewed additions together with the reviewed expiration', () => {
