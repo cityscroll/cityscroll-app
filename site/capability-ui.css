@@ -319,3 +319,36 @@
 .cap-main > .node-back {
   padding-inline: 0;
 }
+
+/* Rules and Exams documents: stage and status bars, the row action link, and
+   the reviewed related-language matches. Controls wrap; nothing is clipped. */
+.cap-stage-bar {
+  margin-bottom: 0.75rem;
+}
+
+.cap-row-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.cap-passage {
+  margin: 0.5rem 0 0;
+  padding: 0.4rem 0.8rem;
+  border-left: 3px solid var(--color-border, #dde1e7);
+  color: var(--color-text-soft, #37414d);
+  font-size: 0.875rem;
+  white-space: pre-line;
+}
+
+.rules-semantic-lane {
+  margin: 1.25rem 0 0;
+}
+
+.rules-semantic-lane > h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.1rem;
+}
