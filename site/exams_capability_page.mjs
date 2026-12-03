@@ -129,7 +129,7 @@ function renderRow(row) {
   const action = row.status === "open" && row.application_url
     ? `<a class="cap-row-link" href="${esc(row.application_url)}">Apply on the official site</a>`
     : (row.notice_url ? `<a class="cap-row-link" href="${esc(row.notice_url)}">Notice of Examination</a>` : "");
-  return `<li class="cap-row" data-id="${esc(row.id)}" data-status="${esc(row.status)}"><div class="cap-row-main"><h2 class="cap-row-title"><a href="${esc(row.exam_href)}">${esc(row.display_title)}</a></h2><p class="cap-row-meta">${meta}</p>${lines}</div><div class="cap-row-aside"><span class="cap-signal${STATUS_TONE[row.status] || ""}">${esc(row.status_label)}</span>${action}</div></li>`;
+  return `<li class="cap-row career-card" data-id="${esc(row.id)}" data-status="${esc(row.status)}"><div class="cap-row-main"><h2 class="cap-row-title"><a href="${esc(row.exam_href)}">${esc(row.display_title)}</a></h2><p class="cap-row-meta">${meta}</p>${lines}</div><div class="cap-row-aside"><span class="cap-signal${STATUS_TONE[row.status] || ""}">${esc(row.status_label)}</span>${action}</div></li>`;
 }
 
 function renderStatusBar(state, result) {
@@ -216,7 +216,7 @@ export function renderExamsCapabilityPage(result, opts = {}) {
   const href = examsHref(state);
   const xmlHref = `${href}${href.includes("?") ? "&" : "?"}format=xml`;
   const unavailable = result.availability === "unavailable";
-  const body = `<link rel="stylesheet" href="${esc(`${opts.assetPrefix || "/"}contracts-capability.css`)}"><header class="cap-header"><div><h1>Exams</h1><p class="cap-subtitle">Civil-service exams from DCAS, soonest deadline first.</p></div></header><div data-exams-region data-browse-surface="exams">${unavailable ? "" : `${renderStatusBar(state, result)}${renderFilterForm(state, result)}${renderChips(state, result)}${renderCount(result)}`}${rows.length ? `<ul class="cap-list" data-exams-list>${rows.map(renderRow).join("")}</ul>` : renderEmpty(state, result)}${renderPagination(state, result)}${unavailable ? "" : renderSourceCheck(result)}</div>`;
+  const body = `<link rel="stylesheet" href="${esc(`${opts.assetPrefix || "/"}contracts-capability.css`)}"><header class="cap-header"><div><h1>Exams</h1><p class="cap-subtitle">Civil-service exams from DCAS, soonest deadline first.</p></div></header><div id="career-guide" data-exams-region data-browse-surface="exams">${unavailable ? "" : `${renderStatusBar(state, result)}${renderFilterForm(state, result)}${renderChips(state, result)}${renderCount(result)}`}<div id="career-results">${rows.length ? `<ul class="cap-list" data-exams-list>${rows.map(renderRow).join("")}</ul>` : renderEmpty(state, result)}</div>${renderPagination(state, result)}${unavailable ? "" : renderSourceCheck(result)}</div>`;
   return renderCapabilityPageShell({
     route: EXAMS_PAGE_ROUTE,
     title: "Exams",

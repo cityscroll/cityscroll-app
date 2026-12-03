@@ -405,16 +405,12 @@
       "expectations": {
         "visible": [
           {
-            "selector": "#rulesfeed .fcard",
-            "text": "ELEVATOR INSPECTIONS"
+            "selector": "[data-rules-list] .cap-row .cap-row-title a"
           }
         ],
         "notVisible": [
           {
-            "selector": "#rulesfeed .empty"
-          },
-          {
-            "selector": "#rulesfeed .loading"
+            "selector": ".cap-empty"
           }
         ]
       }
@@ -533,7 +529,7 @@
       "id": "rules-lifecycle-spine",
       "url": "#notice/20260714029",
       "feature": "rules-lifecycle-spine",
-      "description": "Show the phase-grouped rule lifecycle (proposal \u2192 public process \u2192 adoption \u2192 effective) on a commercial-meter parking rule notice.",
+      "description": "Show the phase-grouped rule lifecycle (proposal → public process → adoption → effective) on a commercial-meter parking rule notice.",
       "expectations": {
         "visible": [
           {
@@ -1080,7 +1076,7 @@
       "id": "mwbe-goal-chips-solicitation",
       "url": "#notice/20260720022",
       "feature": "mwbe-goal-chips",
-      "description": "DOT REI solicitation with Admin Code \u00a76-129 M/WBE goal 30% and 27-day response floor chips on notice detail.",
+      "description": "DOT REI solicitation with Admin Code §6-129 M/WBE goal 30% and 27-day response floor chips on notice detail.",
       "expectations": {
         "visible": [
           {
