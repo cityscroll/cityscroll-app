@@ -89,6 +89,7 @@ function submittedHref(html, typed) {
 }
 
 const OPEN_SOLICITATION_SNAPSHOT = readFileSync(new URL("../site/data/money_default_open.json", import.meta.url), "utf8");
+const SHARED_MEETING_ASSET = /^\/data\/shared_meeting_read_model(?:\/shard-\d+)?\.json$/;
 
 function assetEnv() {
   return {
@@ -98,6 +99,10 @@ function assetEnv() {
         // The Contracts list reads the committed open-solicitation snapshot itself.
         if (pathname === "/data/money_default_open.json") {
           return new Response(OPEN_SOLICITATION_SNAPSHOT, { status: 200, headers: { "Content-Type": "application/json" } });
+        }
+        // The Meetings list reads the committed shared meeting read model itself.
+        if (SHARED_MEETING_ASSET.test(pathname)) {
+          return new Response(readFileSync(new URL(`../site${pathname}`, import.meta.url), "utf8"), { status: 200, headers: { "Content-Type": "application/json" } });
         }
         return new Response(`asset:${pathname}`, {
           status: 200,

@@ -699,9 +699,11 @@
 /site/meeting_temporal_evidence.mjs
 /site/meeting_venue_street_span.mjs
 /site/meetings_attendance.mjs
+/site/meetings_capability_page.mjs
 /site/meetings_card_facts.mjs
 /site/meetings_card_interaction.mjs
 /site/meetings_explorer.mjs
+/site/meetings_island.mjs
 /site/money-freshness.mjs
 /site/money_action_location_ui.mjs
 /site/money_scope_consistency.mjs

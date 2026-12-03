@@ -13,8 +13,8 @@ gate: the first notice of the open-solicitations read, the first procurement row
 that names a vendor, and that row's vendor.
 
 Beyond the shared gate, the Meetings and Exams routes carry their own
-assertions: Meetings opens with one bounded page of cards and a show-more
-button, prints each card's title and venue once, and never leads with a meeting
+assertions: Meetings opens with one bounded page of 25 rows and a next-page
+control, prints each card's title and venue once, and never leads with a meeting
 dated more than a year past the as-of day; an Exams card carries one status
 badge and states its fee and salary once.
 
@@ -38,9 +38,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(pathlib.Path(__file__).parent / "assets"))
 from visual_hygiene_gate import check_route  # noqa: E402
 
-# A first page of Meetings is bounded by construction: 12 cards plus the
-# groupings' own headings. The packet's ceilings are asserted, not approximated.
-MEETINGS_MAX_CARDS = 35
+# A first page of Meetings is bounded by construction: one page of 25 rows from
+# the capability read. The packet's ceilings are asserted, not approximated.
+MEETINGS_MAX_CARDS = 25
 MEETINGS_MAX_BUTTONS = 120
 MEETINGS_MAX_DESKTOP_HEIGHT = 6000
 # The first listed meeting is dated within this many days of the as-of day.
@@ -85,15 +85,12 @@ def first_meeting_failures(page, vp_name: str, mode: str) -> list[str]:
     """The list opens on what is next: a far-dated recurring occurrence never leads it."""
     first = page.evaluate(
         """() => {
-          const summary = document.querySelector('.browse-static-summary[data-as-of]');
-          const asOf = summary?.dataset.asOf || new Date().toISOString().slice(0, 10);
-          const card = document.querySelector('#meetingsfeed .browse-static-record, #meetingsfeed .meetings-fcard');
+          const count = document.querySelector('.cap-result-count[data-as-of]');
+          const asOf = count?.dataset.asOf || new Date().toISOString().slice(0, 10);
+          const card = document.querySelector('[data-meetings-list] > li');
           if (!card) return { asOf, day: null };
           const stamp = card.querySelector('time[datetime]')?.getAttribute('datetime');
-          if (stamp) return { asOf, day: stamp.slice(0, 10) };
-          const spoken = (card.querySelector('.ftype b')?.innerText || '').match(/([A-Za-z]+) (\\d{1,2}), (\\d{4})/);
-          const parsed = spoken ? new Date(`${spoken[1]} ${spoken[2]}, ${spoken[3]} 12:00:00 UTC`) : null;
-          return { asOf, day: parsed && !Number.isNaN(parsed.getTime()) ? parsed.toISOString().slice(0, 10) : null };
+          return { asOf, day: stamp ? stamp.slice(0, 10) : null };
         }"""
     )
     label = f"/browse/meetings/ {vp_name} {mode}"
@@ -106,23 +103,20 @@ def first_meeting_failures(page, vp_name: str, mode: str) -> list[str]:
 
 
 def meetings_checks(page, vp_name: str, mode: str) -> list[str]:
+    """The Meetings document is the same page with scripting off and on, so both modes are held to it."""
     failures = first_meeting_failures(page, vp_name, mode)
-    if mode != "hydrated":
-        return failures
     stats = page.evaluate(
         """() => ({
-          cards: document.querySelectorAll('#meetingsfeed .meetings-fcard').length,
-          buttons: document.querySelectorAll('#meetingsfeed button').length,
+          cards: document.querySelectorAll('[data-meetings-list] > li').length,
+          buttons: document.querySelectorAll('main button').length,
           height: document.documentElement.scrollHeight,
-          more: document.querySelectorAll('[data-list-show-more="meetings"]').length,
-          jammed: [...document.querySelectorAll('#meetingsprocessrail .chip')]
+          more: document.querySelectorAll('a[data-meetings-more]').length,
+          jammed: [...document.querySelectorAll('.cap-stage-rail .cap-hub-tab')]
             .map((el) => el.innerText.trim()).filter((text) => /[A-Za-z]\\d+$/.test(text)),
-          repeats: [...document.querySelectorAll('#meetingsfeed .meetings-fcard')].map((card) => {
+          repeats: [...document.querySelectorAll('[data-meetings-list] > li')].map((card) => {
             const count = (needle) => needle ? (card.innerText.split(needle).length - 1) : 0;
-            const title = card.querySelector('.ftitle')?.innerText.trim() || '';
-            // The venue is whichever labelled field names it: the card's own fact or the attend guide's.
-            const label = [...card.querySelectorAll('.hfact b, dt')].find((el) => /^venue\\b/i.test(el.innerText.trim()));
-            const venue = (label?.nextElementSibling?.innerText || '').trim();
+            const title = card.querySelector('.cap-row-title')?.innerText.trim() || '';
+            const venue = card.querySelector('.cap-meeting-venue')?.innerText.trim() || '';
             return { title, titleCount: count(title), venue, venueCount: count(venue) };
           }),
         })"""
@@ -135,9 +129,9 @@ def meetings_checks(page, vp_name: str, mode: str) -> list[str]:
     if vp_name == "desktop" and stats["height"] > MEETINGS_MAX_DESKTOP_HEIGHT:
         failures.append(f"[{label}] scrollHeight {stats['height']} > {MEETINGS_MAX_DESKTOP_HEIGHT}")
     if stats["more"] != 1:
-        failures.append(f"[{label}] expected one show-more button, found {stats['more']}")
+        failures.append(f"[{label}] expected one next-page control, found {stats['more']}")
     if stats["jammed"]:
-        failures.append(f"[{label}] stage chips with no gap before the count: {stats['jammed'][:3]}")
+        failures.append(f"[{label}] stage pills with no gap before the count: {stats['jammed'][:3]}")
     for card in stats["repeats"]:
         if card["title"] and card["titleCount"] > 1:
             failures.append(f"[{label}] title printed {card['titleCount']}x: {card['title'][:60]!r}")

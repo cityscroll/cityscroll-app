@@ -523,6 +523,20 @@ async function handleMeeting(request, env, meetingId) {
     record = null;
     payload = null;
   }
+  if (!record && payload && decoded.startsWith("meeting:bsa_calendar:")) {
+    // The published model is built without the BSA calendar; a session the Meetings list shows resolves here.
+    try {
+      const bsa = await staticAsset(env, snapshotRequest, "/data/bsa_calendar.json");
+      if (bsa.ok) {
+        const { withBsaSessions } = await import("./meetings_capability_page.mjs");
+        const withSessions = withBsaSessions(payload, await bsa.json());
+        record = sharedMeetingRows(withSessions).find((row) => row?.meeting_id === decoded) || null;
+        if (record) payload = withSessions;
+      }
+    } catch (_error) {
+      record = null;
+    }
+  }
   if (!record && /^meeting:[a-z_]+:\S/.test(decoded)) {
     try {
       const released = await loadNewerSharedMeetingCatalog(payload);
@@ -1747,6 +1761,37 @@ async function handleExamsPage(request, env, url) {
   });
 }
 
+/**
+ * /browse/meetings/ is a server-rendered projection of one `meetings.browse@1`
+ * read over the committed shared meeting read model: 25 meetings, what is next
+ * first. The committed BSA calendar's sessions, which the published model is
+ * built without, are appended so the list holds every meeting the earlier
+ * document did.
+ */
+async function handleMeetingsPage(request, env, url) {
+  const page = await import("./meetings_capability_page.mjs");
+  const state = page.parseMeetingsQuery(url.searchParams);
+  const snapshotRequest = request.method === "HEAD" ? new Request(request, { method: "GET" }) : request;
+  let model = null;
+  try {
+    const { loadSharedMeetingReadModelFromAssets } = await import("./shared_meeting_edge_load.mjs");
+    model = await loadSharedMeetingReadModelFromAssets(staticAsset, env, snapshotRequest);
+  } catch (_error) {
+    model = null;
+  }
+  try {
+    const bsa = await staticAsset(env, snapshotRequest, "/data/bsa_calendar.json");
+    if (bsa.ok) model = page.withBsaSessions(model, await bsa.json());
+  } catch (_error) {
+    // The list stands on the published model alone.
+  }
+  const { result, expiredCursor } = page.buildMeetingsResult(model, state);
+  return capabilityDocumentResponse(request, url, result, {
+    html: (extra) => page.renderMeetingsCapabilityPage(result, { state, expiredCursor, ...extra }),
+    xml: () => page.renderMeetingsCapabilityXml(result, { state }),
+  });
+}
+
 async function handleBrowse(request, env, facet) {
   const url = new URL(request.url);
   // The Rules document owns its own address: its agency filter is a display name,
@@ -1756,6 +1801,7 @@ async function handleBrowse(request, env, facet) {
   if (canonical !== `${url.pathname}${url.search}`) {
     return Response.redirect(new URL(canonical, url.origin), 302);
   }
+  if (facet === "meetings") return handleMeetingsPage(request, env, url);
   if (facet === "contracts") {
     const target = canonicalContractsPath(url);
     if (target) return Response.redirect(new URL(target, url.origin), 302);
