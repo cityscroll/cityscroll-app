@@ -1,0 +1,93 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "capability_reference",
+    "availability",
+    "results",
+    "total_matches",
+    "stage_counts",
+    "agencies",
+    "pagination",
+    "filters",
+    "coverage",
+    "freshness",
+    "error"
+  ],
+  "properties": {
+    "capability_reference": {
+      "type": "string",
+      "const": "rules.browse@1"
+    },
+    "availability": {
+      "type": "string",
+      "enum": [
+        "complete",
+        "empty",
+        "unavailable"
+      ]
+    },
+    "results": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "maxItems": 25,
+      "items": {
+        "type": "object"
+      }
+    },
+    "total_matches": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "stage_counts": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "agencies": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "object"
+      }
+    },
+    "pagination": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "filters": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "coverage": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "freshness": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "error": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

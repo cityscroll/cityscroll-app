@@ -31,6 +31,10 @@ import schema14Input from "./schemas/land_decision_path_get.input.schema.json" w
 import schema14Output from "./schemas/land_decision_path_get.output.schema.json" with { type: "json" };
 import schema15Input from "./schemas/meetings_browse.input.schema.json" with { type: "json" };
 import schema15Output from "./schemas/meetings_browse.output.schema.json" with { type: "json" };
+import schema16Input from "./schemas/rules_browse.input.schema.json" with { type: "json" };
+import schema16Output from "./schemas/rules_browse.output.schema.json" with { type: "json" };
+import schema17Input from "./schemas/exams_browse.input.schema.json" with { type: "json" };
+import schema17Output from "./schemas/exams_browse.output.schema.json" with { type: "json" };
 import manifest from "./manifest.json" with { type: "json" };
 
 const SCHEMAS = new Map([
@@ -50,6 +54,8 @@ const SCHEMAS = new Map([
   ["land.projects.browse@1", { input: schema13Input, output: schema13Output }],
   ["land.decision_path.get@1", { input: schema14Input, output: schema14Output }],
   ["meetings.browse@1", { input: schema15Input, output: schema15Output }],
+  ["rules.browse@1", { input: schema16Input, output: schema16Output }],
+  ["exams.browse@1", { input: schema17Input, output: schema17Output }],
 ]);
 const OPERATIONS = new Map(manifest.capabilities.map((operation) => [operation.reference, operation]));
 
@@ -196,6 +202,14 @@ export class IntegrationClient {
 
   async meetingsBrowse(input) {
     return this.#invoke("meetings.browse@1", input);
+  }
+
+  async rulesBrowse(input) {
+    return this.#invoke("rules.browse@1", input);
+  }
+
+  async examsBrowse(input) {
+    return this.#invoke("exams.browse@1", input);
   }
 
   async #invoke(reference, input) {

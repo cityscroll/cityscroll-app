@@ -18,7 +18,9 @@
     "land.project.get@1",
     "land.projects.browse@1",
     "land.decision_path.get@1",
-    "meetings.browse@1"
+    "meetings.browse@1",
+    "rules.browse@1",
+    "exams.browse@1"
   ],
   "tools": [
     {
@@ -3071,6 +3073,429 @@
             "coverage": {
               "unknown_start_exclusions": 0
             }
+          }
+        }
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "store_access": "provider-only"
+    },
+    {
+      "name": "browse_rules",
+      "operation_class": "read",
+      "research_response": {
+        "maximum_bytes": 65536,
+        "byte_basis": "UTF-8 JSON tool result, including content and structuredContent",
+        "identifier_default": 10,
+        "identifier_maximum": 50,
+        "continuation": "Analysis: group.browse and filters.pagination. Other identifier arrays: counts and replay arguments in content, with identifier_offset/identifier_limit.",
+        "overflow": "An explicit tool error asks for a smaller page or narrower filters; civic facts are never silently removed."
+      },
+      "authority_class": "public_read",
+      "description": "Browse agency rulemaking notices from the committed Rules read model, newest first. Titles are returned readable with the publisher's raw_title retained; each notice carries a rulemaking stage (proposal, public_process, adoption, effective, other), stage counts describe the selection, and results are paged by an opaque cursor.",
+      "schema_reference": "rules.browse@1",
+      "capability_reference": "rules.browse@1",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 240,
+            "description": "Keywords that must all appear in the notice title, agency, or City Record request id."
+          },
+          "agency": {
+            "type": "string",
+            "maxLength": 240,
+            "description": "Exact agency name as listed in the agencies facet."
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "proposal",
+              "public_process",
+              "adoption",
+              "effective",
+              "other"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 25
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 512,
+            "description": "Opaque cursor returned by the previous page; repeat the same filters."
+          },
+          "identifier_path": {
+            "type": "string",
+            "maxLength": 1024,
+            "description": "JSON Pointer to the identifier array named by a continuation."
+          },
+          "identifier_offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Offset for identifier arrays only; use the returned continuation with unchanged result filters."
+          },
+          "identifier_limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10,
+            "description": "Maximum identifiers per array; counts and replay continuations accompany sampled arrays."
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "capability_reference",
+          "availability",
+          "results",
+          "total_matches",
+          "stage_counts",
+          "agencies",
+          "pagination",
+          "filters",
+          "coverage",
+          "freshness",
+          "error"
+        ],
+        "properties": {
+          "capability_reference": {
+            "type": "string",
+            "const": "rules.browse@1"
+          },
+          "availability": {
+            "type": "string",
+            "enum": [
+              "complete",
+              "empty",
+              "unavailable"
+            ]
+          },
+          "results": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "maxItems": 25,
+            "items": {
+              "type": "object"
+            }
+          },
+          "total_matches": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "stage_counts": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "agencies": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "object"
+            }
+          },
+          "pagination": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "filters": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "coverage": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "freshness": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "bounds": {
+        "input": {
+          "filterMaximumLength": 240,
+          "cursorMaximumLength": 512,
+          "minimum": 1,
+          "maximum": 25,
+          "default": 25
+        },
+        "output": {
+          "maximumResults": 25
+        }
+      },
+      "examples": [
+        {
+          "input": {
+            "stage": "public_process",
+            "limit": 10
+          },
+          "output": {
+            "availability": "complete",
+            "pagination": {
+              "limit": 10
+            },
+            "coverage": {
+              "state": "observed"
+            }
+          }
+        },
+        {
+          "input": {
+            "agency": "Sanitation",
+            "query": "organics"
+          },
+          "output": {
+            "availability": "complete",
+            "total_matches": 1
+          }
+        }
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "store_access": "provider-only"
+    },
+    {
+      "name": "browse_exams",
+      "operation_class": "read",
+      "research_response": {
+        "maximum_bytes": 65536,
+        "byte_basis": "UTF-8 JSON tool result, including content and structuredContent",
+        "identifier_default": 10,
+        "identifier_maximum": 50,
+        "continuation": "Analysis: group.browse and filters.pagination. Other identifier arrays: counts and replay arguments in content, with identifier_offset/identifier_limit.",
+        "overflow": "An explicit tool error asks for a smaller page or narrower filters; civic facts are never silently removed."
+      },
+      "authority_class": "public_read",
+      "description": "Browse civil-service exams from the committed staffing-exams read model: one status per exam, one pay line built from the published fee and salary, the application window, and the date DCAS's open-exam schedule was last checked, flagged when stale. Exam dates are never supplied when DCAS did not publish them.",
+      "schema_reference": "exams.browse@1",
+      "capability_reference": "exams.browse@1",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 240,
+            "description": "Keywords that must all appear in the exam title or number."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "current",
+              "open",
+              "upcoming",
+              "closed",
+              "all"
+            ],
+            "default": "current",
+            "description": "current is open plus upcoming."
+          },
+          "eligibility": {
+            "type": "string",
+            "enum": [
+              "open_competitive",
+              "promotion"
+            ]
+          },
+          "as_of": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Civil day the status is read on; defaults to the day the schedule was last read."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 25
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 512,
+            "description": "Opaque cursor returned by the previous page; repeat the same filters."
+          },
+          "identifier_path": {
+            "type": "string",
+            "maxLength": 1024,
+            "description": "JSON Pointer to the identifier array named by a continuation."
+          },
+          "identifier_offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Offset for identifier arrays only; use the returned continuation with unchanged result filters."
+          },
+          "identifier_limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10,
+            "description": "Maximum identifiers per array; counts and replay continuations accompany sampled arrays."
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "capability_reference",
+          "availability",
+          "results",
+          "total_matches",
+          "status_counts",
+          "pagination",
+          "filters",
+          "source_check",
+          "coverage",
+          "freshness",
+          "error"
+        ],
+        "properties": {
+          "capability_reference": {
+            "type": "string",
+            "const": "exams.browse@1"
+          },
+          "availability": {
+            "type": "string",
+            "enum": [
+              "complete",
+              "empty",
+              "unavailable"
+            ]
+          },
+          "results": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "maxItems": 25,
+            "items": {
+              "type": "object"
+            }
+          },
+          "total_matches": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "status_counts": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "pagination": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "filters": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "source_check": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "coverage": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "freshness": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "bounds": {
+        "input": {
+          "filterMaximumLength": 240,
+          "cursorMaximumLength": 512,
+          "minimum": 1,
+          "maximum": 25,
+          "default": 25
+        },
+        "output": {
+          "maximumResults": 25
+        }
+      },
+      "examples": [
+        {
+          "input": {
+            "status": "open",
+            "limit": 10
+          },
+          "output": {
+            "availability": "complete",
+            "pagination": {
+              "limit": 10
+            },
+            "source_check": {
+              "stale": false
+            }
+          }
+        },
+        {
+          "input": {
+            "status": "upcoming",
+            "query": "nurse"
+          },
+          "output": {
+            "availability": "complete"
           }
         }
       ],

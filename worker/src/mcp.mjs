@@ -65,6 +65,8 @@ import {
   executeMeetingsBrowse,
   MEETINGS_BROWSE_LIMITS,
 } from "../../capabilities/meetings.mjs";
+import { executeRulesBrowse, rulesBrowseProvider, RULES_BROWSE_LIMITS } from "../../capabilities/rules.mjs";
+import { executeExamsBrowse, examsBrowseProvider, EXAMS_BROWSE_LIMITS } from "../../capabilities/exams.mjs";
 import {
   executeLandProjectGet,
   executeLandProjectsBrowse,
@@ -270,6 +272,69 @@ export function mcpMeetingsBrowseInput(args = {}) {
   ];
   for (const [wire, field] of copy) if (Object.hasOwn(args, wire)) input[field] = args[wire];
   return input;
+}
+
+const RULES_MODEL_URL = "https://cityscroll.org/data/rules_domain_observations.json";
+
+/**
+ * Explicit provider for the Rules browse capability. It reads the committed Rules
+ * read model from the public asset origin (or the model a caller injects) and
+ * never reaches a publisher.
+ */
+export function workerRulesBrowse(env, modelOverride = null) {
+  return rulesBrowseProvider(async () => {
+    if (modelOverride) return modelOverride;
+    if (env?.RULES_DOMAIN_MODEL && typeof env.RULES_DOMAIN_MODEL === "object") return env.RULES_DOMAIN_MODEL;
+    const response = await fetch(RULES_MODEL_URL, { headers: { Accept: "application/json" }, cf: { cacheTtl: 300, cacheEverything: true } });
+    if (!response.ok) throw new Error(`rules read model ${response.status}`);
+    return response.json();
+  });
+}
+
+/**
+ * Explicit provider for the Exams browse capability over the staffing-exams record
+ * (KV, with the committed artifact as its floor) or a model a caller injects.
+ */
+export function workerExamsBrowse(env, modelOverride = null) {
+  return examsBrowseProvider(async () => {
+    if (modelOverride) return modelOverride;
+    if (env?.EXAMS_READ_MODEL && typeof env.EXAMS_READ_MODEL === "object") return env.EXAMS_READ_MODEL;
+    const { loadStaffingExams } = await import("./lib/staffing_exams_kv.mjs");
+    return (await loadStaffingExams(env)).record;
+  });
+}
+
+export function mcpRulesBrowseInput(args = {}) {
+  const allowed = new Set(["query", "agency", "stage", "limit", "cursor", "identifier_path", "identifier_offset", "identifier_limit"]);
+  for (const field of Object.keys(args || {})) if (!allowed.has(field)) throw new TypeError(`browse_rules does not accept field: ${field}`);
+  const input = {};
+  for (const field of ["query", "agency", "stage", "limit", "cursor"]) if (Object.hasOwn(args, field)) input[field] = args[field];
+  return input;
+}
+
+export function mcpExamsBrowseInput(args = {}) {
+  const allowed = new Set(["query", "status", "eligibility", "as_of", "limit", "cursor", "identifier_path", "identifier_offset", "identifier_limit"]);
+  for (const field of Object.keys(args || {})) if (!allowed.has(field)) throw new TypeError(`browse_exams does not accept field: ${field}`);
+  const input = {};
+  for (const field of ["query", "status", "eligibility", "limit", "cursor"]) if (Object.hasOwn(args, field)) input[field] = args[field];
+  if (Object.hasOwn(args, "as_of")) input.asOf = args.as_of;
+  return input;
+}
+
+function formatRulesBrowseText(result) {
+  if (result.availability === "unavailable") return "Rules browse is unavailable right now.";
+  if (!result.results.length) return "No rulemaking notices match the bounded filters in the Rules read model.";
+  const rows = result.results.map((row, index) => `${index + 1}. ${row.published_on || "date not published"} · ${row.agency || "agency not published"} · ${row.display_title} (${row.stage_label})`);
+  return `Returned ${result.results.length} of ${result.total_matches} matching rule notices. Use structuredContent for stage counts, raw titles, source coverage, freshness, and pagination.\n\n${rows.join("\n")}`;
+}
+
+function formatExamsBrowseText(result) {
+  if (result.availability === "unavailable") return "Exams browse is unavailable right now.";
+  const check = result.source_check;
+  const checked = check?.checked_on ? ` DCAS open-exam schedule last checked ${check.checked_on}${check.stale ? " (past its refresh window)" : ""}.` : "";
+  if (!result.results.length) return `No exams match the bounded filters in the staffing-exams read model.${checked}`;
+  const rows = result.results.map((row, index) => `${index + 1}. ${row.id} · ${row.display_title} · ${row.status_label}${row.application_window ? ` · Applications ${row.application_window}` : ""}${row.pay_line ? ` · ${row.pay_line}` : ""}`);
+  return `Returned ${result.results.length} of ${result.total_matches} matching exams.${checked}\n\n${rows.join("\n")}`;
 }
 
 function formatMeetingText(result) {
@@ -491,6 +556,30 @@ async function callTool(env, req, name, args, { federatedProvider = null } = {})
         return structuredResult(result, formatMeetingsBrowseText(result));
       } catch (error) {
         return toolError(error?.message || "Meeting browse request is invalid.");
+      }
+    }
+    case "browse_rules": {
+      try {
+        const input = mcpRulesBrowseInput(args);
+        if (input.limit != null && (input.limit < RULES_BROWSE_LIMITS.minimum || input.limit > RULES_BROWSE_LIMITS.maximum)) {
+          return toolError(`limit must be a whole number from ${RULES_BROWSE_LIMITS.minimum} through ${RULES_BROWSE_LIMITS.maximum}.`);
+        }
+        const result = await executeRulesBrowse(workerRulesBrowse(env), input);
+        return structuredResult(result, formatRulesBrowseText(result));
+      } catch (error) {
+        return toolError(error?.message || "Rules browse request is invalid.");
+      }
+    }
+    case "browse_exams": {
+      try {
+        const input = mcpExamsBrowseInput(args);
+        if (input.limit != null && (input.limit < EXAMS_BROWSE_LIMITS.minimum || input.limit > EXAMS_BROWSE_LIMITS.maximum)) {
+          return toolError(`limit must be a whole number from ${EXAMS_BROWSE_LIMITS.minimum} through ${EXAMS_BROWSE_LIMITS.maximum}.`);
+        }
+        const result = await executeExamsBrowse(workerExamsBrowse(env), input);
+        return structuredResult(result, formatExamsBrowseText(result));
+      } catch (error) {
+        return toolError(error?.message || "Exams browse request is invalid.");
       }
     }
     case "get_land_project": {

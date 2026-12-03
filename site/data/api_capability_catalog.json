@@ -2715,6 +2715,344 @@
           ]
         }
       ]
+    },
+    {
+      "reference": "rules.browse@1",
+      "id": "rules.browse",
+      "version": "1.0.0",
+      "title": "Rules Browse",
+      "description": "Browse agency rulemaking notices from the committed Rules read model, newest first. Titles are returned readable with the publisher's raw_title retained; each notice carries a rulemaking stage (proposal, public_process, adoption, effective, other), stage counts describe the selection, and results are paged by an opaque cursor.",
+      "owner": "rules",
+      "operation": "read",
+      "authority": {
+        "class": "public-read",
+        "sideEffect": "none",
+        "approval": "none"
+      },
+      "cost": {
+        "class": "bounded-static-read-model",
+        "machineFanOut": "one-materialized-model"
+      },
+      "input_schema": "cityscroll.capability.rules_browse.input.v1",
+      "input_contract": {
+        "schema": "cityscroll.capability.rules_browse.input.v1",
+        "filters": "bounded keyword, agency name, and rulemaking stage",
+        "pagination": "opaque cursor bound to the normalized filters and read-model vintage",
+        "limits": {
+          "filterMaximumLength": 240,
+          "cursorMaximumLength": 512,
+          "minimum": 1,
+          "maximum": 25,
+          "default": 25
+        }
+      },
+      "output_schema": "cityscroll.capability.rules_browse.output.v1",
+      "output_contract": {
+        "schema": "cityscroll.capability.rules_browse.output.v1",
+        "fields": [
+          "capability_reference",
+          "availability",
+          "results",
+          "total_matches",
+          "stage_counts",
+          "agencies",
+          "pagination",
+          "filters",
+          "coverage",
+          "freshness",
+          "error"
+        ],
+        "availability": [
+          "complete",
+          "empty",
+          "unavailable"
+        ],
+        "stages": [
+          "proposal",
+          "public_process",
+          "adoption",
+          "effective",
+          "other"
+        ],
+        "representations": [
+          {
+            "id": "json",
+            "mediaType": "application/json",
+            "projection": "paged rulemaking notices, stage counts, and coverage"
+          },
+          {
+            "id": "text-summary",
+            "mediaType": "text/plain",
+            "projection": "bounded rulemaking browse summary"
+          }
+        ],
+        "recordStates": "display_title is the readable form of raw_title; stage is derived from the notice type and title, then from the published lifecycle stamp, and is other when neither names a stage"
+      },
+      "bounds": {
+        "input": {
+          "filterMaximumLength": 240,
+          "cursorMaximumLength": 512,
+          "minimum": 1,
+          "maximum": 25,
+          "default": 25
+        },
+        "output": {
+          "maximumResults": 25
+        }
+      },
+      "examples": [
+        {
+          "input": {
+            "stage": "public_process",
+            "limit": 10
+          },
+          "output": {
+            "availability": "complete",
+            "pagination": {
+              "limit": 10
+            },
+            "coverage": {
+              "state": "observed"
+            }
+          }
+        },
+        {
+          "input": {
+            "agency": "Sanitation",
+            "query": "organics"
+          },
+          "output": {
+            "availability": "complete",
+            "total_matches": 1
+          }
+        }
+      ],
+      "provenance": {
+        "identity": "result.id (City Record request id)",
+        "sourceObservation": "result.source_url and the City Record dataset named in coverage.source",
+        "coverage": "row_count, agency_count and window_days from the committed Rules read model"
+      },
+      "freshness": {
+        "owner": "committed Rules domain observations",
+        "projection": "retrieved_at and the day it names"
+      },
+      "provider": {
+        "id": "worker-static.rules-observations.browse",
+        "module": "worker/src/mcp.mjs",
+        "export": "workerRulesBrowse",
+        "store": "committed Rules domain observations artifact",
+        "readModel": "cityscroll.rule_evidence_stamp.v1"
+      },
+      "transports": [
+        {
+          "id": "pages-edge.rules-browse@1",
+          "module": "site/rules_capability_page.mjs",
+          "kind": "http-route",
+          "route": "GET /browse/rules/",
+          "surface": "Rules browse",
+          "representations": [
+            {
+              "id": "html",
+              "mediaType": "text/html",
+              "projection": "server-rendered rulemaking list"
+            },
+            {
+              "id": "xml",
+              "mediaType": "application/xml",
+              "projection": "semantic XML view"
+            }
+          ]
+        },
+        {
+          "id": "mcp.browse_rules@1",
+          "module": "worker/src/mcp.mjs",
+          "kind": "mcp-tool",
+          "tool": "browse_rules",
+          "route": "POST /mcp",
+          "surface": "MCP",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "paged rulemaking notices, stage counts, and coverage"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "bounded rulemaking browse summary"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "reference": "exams.browse@1",
+      "id": "exams.browse",
+      "version": "1.0.0",
+      "title": "Exams Browse",
+      "description": "Browse civil-service exams from the committed staffing-exams read model: one status per exam, one pay line built from the published fee and salary, the application window, and the date DCAS's open-exam schedule was last checked, flagged when stale. Exam dates are never supplied when DCAS did not publish them.",
+      "owner": "staffing",
+      "operation": "read",
+      "authority": {
+        "class": "public-read",
+        "sideEffect": "none",
+        "approval": "none"
+      },
+      "cost": {
+        "class": "bounded-static-read-model",
+        "machineFanOut": "one-materialized-model"
+      },
+      "input_schema": "cityscroll.capability.exams_browse.input.v1",
+      "input_contract": {
+        "schema": "cityscroll.capability.exams_browse.input.v1",
+        "filters": "bounded keyword, application status, eligibility, and an optional civil day the status is read on",
+        "pagination": "opaque cursor bound to the normalized filters and read-model vintage",
+        "limits": {
+          "filterMaximumLength": 240,
+          "cursorMaximumLength": 512,
+          "minimum": 1,
+          "maximum": 25,
+          "default": 25
+        }
+      },
+      "output_schema": "cityscroll.capability.exams_browse.output.v1",
+      "output_contract": {
+        "schema": "cityscroll.capability.exams_browse.output.v1",
+        "fields": [
+          "capability_reference",
+          "availability",
+          "results",
+          "total_matches",
+          "status_counts",
+          "pagination",
+          "filters",
+          "source_check",
+          "coverage",
+          "freshness",
+          "error"
+        ],
+        "availability": [
+          "complete",
+          "empty",
+          "unavailable"
+        ],
+        "statuses": [
+          "open",
+          "upcoming",
+          "closed",
+          "canceled",
+          "postponed",
+          "unscheduled"
+        ],
+        "representations": [
+          {
+            "id": "json",
+            "mediaType": "application/json",
+            "projection": "paged civil-service exams, status counts, and source check"
+          },
+          {
+            "id": "text-summary",
+            "mediaType": "text/plain",
+            "projection": "bounded exam browse summary"
+          }
+        ],
+        "recordStates": "status_label is the one status of an exam; fee and salary each carry a state of published or not_published and are never zero-filled; source_check carries the date DCAS's open-exam schedule was last checked and whether that date is past its refresh window"
+      },
+      "bounds": {
+        "input": {
+          "filterMaximumLength": 240,
+          "cursorMaximumLength": 512,
+          "minimum": 1,
+          "maximum": 25,
+          "default": 25
+        },
+        "output": {
+          "maximumResults": 25
+        }
+      },
+      "examples": [
+        {
+          "input": {
+            "status": "open",
+            "limit": 10
+          },
+          "output": {
+            "availability": "complete",
+            "pagination": {
+              "limit": 10
+            },
+            "source_check": {
+              "stale": false
+            }
+          }
+        },
+        {
+          "input": {
+            "status": "upcoming",
+            "query": "nurse"
+          },
+          "output": {
+            "availability": "complete"
+          }
+        }
+      ],
+      "provenance": {
+        "identity": "result.id (four-digit DCAS exam number)",
+        "sourceObservation": "result.notice_url and result.application_url as published by DCAS",
+        "coverage": "source_check and coverage from the committed staffing-exams read model"
+      },
+      "freshness": {
+        "owner": "committed staffing-exams read model",
+        "projection": "open_window_as_of, the open-exam check date, and the annual schedule and list vintages"
+      },
+      "provider": {
+        "id": "worker-static.staffing-exams.browse",
+        "module": "worker/src/mcp.mjs",
+        "export": "workerExamsBrowse",
+        "store": "staffing exams record (KV with the committed artifact as its floor)",
+        "readModel": "cityscroll.staffing_exams.v6"
+      },
+      "transports": [
+        {
+          "id": "pages-edge.exams-browse@1",
+          "module": "site/exams_capability_page.mjs",
+          "kind": "http-route",
+          "route": "GET /browse/exams/",
+          "surface": "Exams browse",
+          "representations": [
+            {
+              "id": "html",
+              "mediaType": "text/html",
+              "projection": "server-rendered exam list"
+            },
+            {
+              "id": "xml",
+              "mediaType": "application/xml",
+              "projection": "semantic XML view"
+            }
+          ]
+        },
+        {
+          "id": "mcp.browse_exams@1",
+          "module": "worker/src/mcp.mjs",
+          "kind": "mcp-tool",
+          "tool": "browse_exams",
+          "route": "POST /mcp",
+          "surface": "MCP",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "paged civil-service exams, status counts, and source check"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "bounded exam browse summary"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

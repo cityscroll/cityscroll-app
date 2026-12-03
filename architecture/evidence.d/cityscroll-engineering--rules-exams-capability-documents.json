@@ -1,0 +1,29 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/rules-exams-capability-documents",
+  "status": "implemented",
+  "fingerprint": "rules-exams-capability-documents.v1",
+  "updated_at": "2026-12-02T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "rules-browse-capability",
+      "path": "capabilities/rules.mjs"
+    },
+    {
+      "id": "exams-browse-capability",
+      "path": "capabilities/exams.mjs"
+    },
+    {
+      "id": "rules-capability-page-projection",
+      "path": "site/rules_capability_page.mjs"
+    },
+    {
+      "id": "exams-capability-page-projection",
+      "path": "site/exams_capability_page.mjs"
+    },
+    {
+      "id": "rules-exams-capability-pages-contract-test",
+      "path": "test/rules_exams_capability_pages.test.mjs"
+    }
+  ]
+}

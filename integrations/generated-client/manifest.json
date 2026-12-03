@@ -472,6 +472,64 @@
       ],
       "canonical_link_fields": [],
       "canonical_link_policy": "Validated responses are returned without projection; canonical links remain in their public response fields."
+    },
+    {
+      "reference": "rules.browse@1",
+      "id": "rules.browse",
+      "version": "1.0.0",
+      "family": "rules",
+      "method": "rulesBrowse",
+      "tool": "browse_rules",
+      "input_schema_file": "schemas/rules_browse.input.schema.json",
+      "output_schema_file": "schemas/rules_browse.output.schema.json",
+      "bounds": {
+        "input": {
+          "filterMaximumLength": 240,
+          "cursorMaximumLength": 512,
+          "minimum": 1,
+          "maximum": 25,
+          "default": 25
+        },
+        "output": {
+          "maximumResults": 25
+        }
+      },
+      "availability": [
+        "complete",
+        "empty",
+        "unavailable"
+      ],
+      "canonical_link_fields": [],
+      "canonical_link_policy": "Validated responses are returned without projection; canonical links remain in their public response fields."
+    },
+    {
+      "reference": "exams.browse@1",
+      "id": "exams.browse",
+      "version": "1.0.0",
+      "family": "staffing",
+      "method": "examsBrowse",
+      "tool": "browse_exams",
+      "input_schema_file": "schemas/exams_browse.input.schema.json",
+      "output_schema_file": "schemas/exams_browse.output.schema.json",
+      "bounds": {
+        "input": {
+          "filterMaximumLength": 240,
+          "cursorMaximumLength": 512,
+          "minimum": 1,
+          "maximum": 25,
+          "default": 25
+        },
+        "output": {
+          "maximumResults": 25
+        }
+      },
+      "availability": [
+        "complete",
+        "empty",
+        "unavailable"
+      ],
+      "canonical_link_fields": [],
+      "canonical_link_policy": "Validated responses are returned without projection; canonical links remain in their public response fields."
     }
   ]
 }
