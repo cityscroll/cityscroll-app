@@ -82,6 +82,19 @@
       }
     },
     {
+      "id": "rules-question",
+      "question": "Which public records answer this rules question?",
+      "answer": {
+        "recipe_id": "rules.capability-recipe",
+        "methods": [
+          "rulesBrowse"
+        ],
+        "capability_references": [
+          "rules.browse@1"
+        ]
+      }
+    },
+    {
       "id": "semantic-retrieval-question",
       "question": "Which source passages support a resident's terms?",
       "answer": {
@@ -91,6 +104,19 @@
         ],
         "capability_references": [
           "cited.passages.retrieve@1"
+        ]
+      }
+    },
+    {
+      "id": "staffing-question",
+      "question": "Which public records answer this staffing question?",
+      "answer": {
+        "recipe_id": "staffing.capability-recipe",
+        "methods": [
+          "examsBrowse"
+        ],
+        "capability_references": [
+          "exams.browse@1"
         ]
       }
     },

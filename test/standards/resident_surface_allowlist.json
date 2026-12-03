@@ -51,6 +51,10 @@
         "browse_organizations",
         "browse_contracts",
         "browse_meetings",
+        "browse_rules",
+        "browse_exams",
+        "public_process",
+        "raw_title",
         "retrieve_cited_passages",
         "search_federated",
         "search_notices"

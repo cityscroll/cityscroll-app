@@ -18,7 +18,7 @@
   "policy_boundary": {
     "mutation_capabilities": 0,
     "raw_store_bindings_exposed": 0,
-    "registered_public_tools": 16,
+    "registered_public_tools": 18,
     "unregistered_public_tools": 0
   },
   "protocol": {
@@ -378,6 +378,62 @@
       "store_rows_read": 0
     },
     {
+      "adapter_id": "mcp.browse_rules@1",
+      "adapter_semantic_sha256": "3420f9e1e0f53d5bd0f1291aeed4a610488bcbda0c0b36c7e49dcb28eaaba902",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "authority_class": "public_read",
+      "bounds": {
+        "cursorMaximumLength": 512,
+        "default": 25,
+        "filterMaximumLength": 240,
+        "maximum": 25,
+        "minimum": 1
+      },
+      "calls": 1,
+      "capability_reference": "rules.browse@1",
+      "direct_semantic_sha256": "3420f9e1e0f53d5bd0f1291aeed4a610488bcbda0c0b36c7e49dcb28eaaba902",
+      "name": "browse_rules",
+      "operation_class": "read",
+      "parity": "pass",
+      "provider_id": "worker-static.rules-observations.browse",
+      "store_access": "provider-only",
+      "store_read_operations": 0,
+      "store_rows_read": 0
+    },
+    {
+      "adapter_id": "mcp.browse_exams@1",
+      "adapter_semantic_sha256": "61addefa547e2c89e32198a096300dc6ec0d784d62dfb5ec66566c0d722ee5e0",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "authority_class": "public_read",
+      "bounds": {
+        "cursorMaximumLength": 512,
+        "default": 25,
+        "filterMaximumLength": 240,
+        "maximum": 25,
+        "minimum": 1
+      },
+      "calls": 1,
+      "capability_reference": "exams.browse@1",
+      "direct_semantic_sha256": "61addefa547e2c89e32198a096300dc6ec0d784d62dfb5ec66566c0d722ee5e0",
+      "name": "browse_exams",
+      "operation_class": "read",
+      "parity": "pass",
+      "provider_id": "worker-static.staffing-exams.browse",
+      "store_access": "provider-only",
+      "store_read_operations": 0,
+      "store_rows_read": 0
+    },
+    {
       "adapter_id": "mcp.get_land_project@1",
       "adapter_semantic_sha256": "13f45d450134b41351c916a1e37a3f4b2e287df26af3a0c6472ad9a5680d7c65",
       "annotations": {
@@ -457,11 +513,11 @@
     }
   ],
   "request_counts": {
-    "capability_calls": 16,
+    "capability_calls": 18,
     "initialize": 1,
     "list_tools": 1,
     "optional_get_probe": 1,
-    "post_requests": 19
+    "post_requests": 21
   },
   "schema": "cityscroll.remote_mcp_public_adapter_receipt.v1",
   "source_scan": {

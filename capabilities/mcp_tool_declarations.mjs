@@ -79,6 +79,21 @@ import {
   MEETINGS_BROWSE_REPRESENTATIONS,
 } from "./meetings.mjs";
 import {
+  RULES_BROWSE_CAPABILITY_REFERENCE,
+  RULES_BROWSE_LIMITS,
+  RULES_BROWSE_PROVIDER_ID,
+  RULES_BROWSE_REPRESENTATIONS,
+  RULES_BROWSE_STAGES,
+} from "./rules.mjs";
+import {
+  EXAMS_BROWSE_CAPABILITY_REFERENCE,
+  EXAMS_BROWSE_ELIGIBILITY,
+  EXAMS_BROWSE_LIMITS,
+  EXAMS_BROWSE_PROVIDER_ID,
+  EXAMS_BROWSE_REPRESENTATIONS,
+  EXAMS_BROWSE_STATUS_FILTERS,
+} from "./exams.mjs";
+import {
   LAND_FAMILY_FILTER_VALUES,
   LAND_PROCEDURE_FILTER_VALUES,
   LAND_PROJECT_GET_CAPABILITY_REFERENCE,
@@ -209,6 +224,8 @@ export const MCP_PEOPLE_GET_ADAPTER = Object.freeze({ id: "mcp.get_person_or_org
 export const MCP_ORGANIZATIONS_BROWSE_ADAPTER = Object.freeze({ id: "mcp.browse_organizations@1", capabilityReference: ORGANIZATIONS_BROWSE_CAPABILITY_REFERENCE, providerId: ORGANIZATIONS_BROWSE_PROVIDER_ID, route: "POST /mcp", tool: "browse_organizations", surface: "MCP" });
 export const MCP_MEETING_GET_ADAPTER = Object.freeze({ id: "mcp.get_meeting@1", capabilityReference: MEETING_GET_CAPABILITY_REFERENCE, providerId: MEETING_GET_PROVIDER_ID, route: "POST /mcp", tool: "get_meeting", surface: "MCP", representations: MEETING_GET_REPRESENTATIONS });
 export const MCP_MEETINGS_BROWSE_ADAPTER = Object.freeze({ id: "mcp.browse_meetings@1", capabilityReference: MEETINGS_BROWSE_CAPABILITY_REFERENCE, providerId: MEETINGS_BROWSE_PROVIDER_ID, route: "POST /mcp", tool: "browse_meetings", surface: "MCP", representations: MEETINGS_BROWSE_REPRESENTATIONS });
+export const MCP_RULES_BROWSE_ADAPTER = Object.freeze({ id: "mcp.browse_rules@1", capabilityReference: RULES_BROWSE_CAPABILITY_REFERENCE, providerId: RULES_BROWSE_PROVIDER_ID, route: "POST /mcp", tool: "browse_rules", surface: "MCP", representations: RULES_BROWSE_REPRESENTATIONS });
+export const MCP_EXAMS_BROWSE_ADAPTER = Object.freeze({ id: "mcp.browse_exams@1", capabilityReference: EXAMS_BROWSE_CAPABILITY_REFERENCE, providerId: EXAMS_BROWSE_PROVIDER_ID, route: "POST /mcp", tool: "browse_exams", surface: "MCP", representations: EXAMS_BROWSE_REPRESENTATIONS });
 export const MCP_LAND_PROJECT_GET_ADAPTER = Object.freeze({ id: "mcp.get_land_project@1", capabilityReference: LAND_PROJECT_GET_CAPABILITY_REFERENCE, providerId: LAND_PROJECT_GET_PROVIDER_ID, route: "POST /mcp", tool: "get_land_project", surface: "MCP" });
 export const MCP_LAND_PROJECTS_BROWSE_ADAPTER = Object.freeze({ id: "mcp.browse_land_projects@1", capabilityReference: LAND_PROJECTS_BROWSE_CAPABILITY_REFERENCE, providerId: LAND_PROJECTS_BROWSE_PROVIDER_ID, route: "POST /mcp", tool: "browse_land_projects", surface: "MCP" });
 export const MCP_LAND_DECISION_PATH_GET_ADAPTER = Object.freeze({ id: "mcp.get_land_decision_path@1", capabilityReference: LAND_DECISION_PATH_GET_CAPABILITY_REFERENCE, providerId: LAND_DECISION_PATH_GET_PROVIDER_ID, route: "POST /mcp", tool: "get_land_decision_path", surface: "MCP" });
@@ -328,6 +345,42 @@ const MEETINGS_BROWSE_OUTPUT_SCHEMA = Object.freeze({
     pagination: { type: ["object", "null"] },
     filters: { type: ["object", "null"] },
     applied_filters: { type: ["object", "null"] },
+    coverage: { type: ["object", "null"] },
+    freshness: { type: ["object", "null"] },
+    error: { type: ["string", "null"] },
+  },
+});
+const RULES_BROWSE_OUTPUT_SCHEMA = Object.freeze({
+  type: "object", additionalProperties: false,
+  required: ["capability_reference", "availability", "results", "total_matches", "stage_counts", "agencies", "pagination", "filters", "coverage", "freshness", "error"],
+  properties: {
+    capability_reference: { type: "string", const: RULES_BROWSE_CAPABILITY_REFERENCE },
+    availability: { type: "string", enum: ["complete", "empty", "unavailable"] },
+    results: { type: ["array", "null"], maxItems: RULES_BROWSE_LIMITS.maximum, items: { type: "object" } },
+    total_matches: { type: ["integer", "null"], minimum: 0 },
+    stage_counts: { type: ["object", "null"] },
+    agencies: { type: ["array", "null"], items: { type: "object" } },
+    related_language: { type: ["object", "null"] },
+    pagination: { type: ["object", "null"] },
+    filters: { type: ["object", "null"] },
+    coverage: { type: ["object", "null"] },
+    freshness: { type: ["object", "null"] },
+    error: { type: ["string", "null"] },
+  },
+});
+const EXAMS_BROWSE_OUTPUT_SCHEMA = Object.freeze({
+  type: "object", additionalProperties: false,
+  required: ["capability_reference", "availability", "results", "total_matches", "status_counts", "pagination", "filters", "source_check", "coverage", "freshness", "error"],
+  properties: {
+    capability_reference: { type: "string", const: EXAMS_BROWSE_CAPABILITY_REFERENCE },
+    availability: { type: "string", enum: ["complete", "empty", "unavailable"] },
+    results: { type: ["array", "null"], maxItems: EXAMS_BROWSE_LIMITS.maximum, items: { type: "object" } },
+    total_matches: { type: ["integer", "null"], minimum: 0 },
+    status_counts: { type: ["object", "null"] },
+    interests: { type: ["array", "null"], items: { type: "object" } },
+    pagination: { type: ["object", "null"] },
+    filters: { type: ["object", "null"] },
+    source_check: { type: ["object", "null"] },
     coverage: { type: ["object", "null"] },
     freshness: { type: ["object", "null"] },
     error: { type: ["string", "null"] },
@@ -692,6 +745,40 @@ const MCP_REGISTERED_AND_PILOT_TOOLS = [
     annotations: MCP_PUBLIC_READ_ANNOTATIONS,
   },
   {
+    name: "browse_rules",
+    description: "Browse agency rulemaking notices from the committed Rules read model, newest first. Titles are returned readable with the publisher's raw_title retained; each notice carries a rulemaking stage (proposal, public_process, adoption, effective, other), stage counts describe the selection, reviewed related-language matches are returned for a keyword they cover, and results are paged by an opaque cursor.",
+    inputSchema: {
+      type: "object", additionalProperties: false,
+      properties: {
+        query: { type: "string", maxLength: RULES_BROWSE_LIMITS.filterMaximumLength, description: "Keywords that must all appear in the notice title, agency, or City Record request id." },
+        agency: { type: "string", maxLength: RULES_BROWSE_LIMITS.filterMaximumLength, description: "Exact agency name as listed in the agencies facet." },
+        stage: { type: "string", enum: [...RULES_BROWSE_STAGES] },
+        limit: { type: "integer", minimum: RULES_BROWSE_LIMITS.minimum, maximum: RULES_BROWSE_LIMITS.maximum, default: RULES_BROWSE_LIMITS.default },
+        cursor: { type: "string", maxLength: RULES_BROWSE_LIMITS.cursorMaximumLength, description: "Opaque cursor returned by the previous page; repeat the same filters." },
+      },
+    },
+    outputSchema: RULES_BROWSE_OUTPUT_SCHEMA,
+    annotations: MCP_PUBLIC_READ_ANNOTATIONS,
+  },
+  {
+    name: "browse_exams",
+    description: "Browse civil-service exams from the committed staffing-exams read model: one status per exam, one pay line built from the published fee and salary, the application window, and the date DCAS's open-exam schedule was last checked, flagged when stale. Exam dates are never supplied when DCAS did not publish them.",
+    inputSchema: {
+      type: "object", additionalProperties: false,
+      properties: {
+        query: { type: "string", maxLength: EXAMS_BROWSE_LIMITS.filterMaximumLength, description: "Keywords that must all appear in the exam title or number." },
+        status: { type: "string", enum: [...EXAMS_BROWSE_STATUS_FILTERS], default: "current", description: "current is open plus upcoming." },
+        eligibility: { type: "string", enum: [...EXAMS_BROWSE_ELIGIBILITY] },
+        interest: { type: "string", maxLength: EXAMS_BROWSE_LIMITS.filterMaximumLength, description: "Job area id as listed in the interests facet, for example public-safety." },
+        as_of: { type: "string", pattern: "^\\d{4}-\\d{2}-\\d{2}$", description: "Civil day the status is read on; defaults to the day the schedule was last read." },
+        limit: { type: "integer", minimum: EXAMS_BROWSE_LIMITS.minimum, maximum: EXAMS_BROWSE_LIMITS.maximum, default: EXAMS_BROWSE_LIMITS.default },
+        cursor: { type: "string", maxLength: EXAMS_BROWSE_LIMITS.cursorMaximumLength, description: "Opaque cursor returned by the previous page; repeat the same filters." },
+      },
+    },
+    outputSchema: EXAMS_BROWSE_OUTPUT_SCHEMA,
+    annotations: MCP_PUBLIC_READ_ANNOTATIONS,
+  },
+  {
     name: "get_land_project",
     description: "Get one exact Land (ZAP) project by its ZAP project id. Includes its deep link, status, geography, applicant, review procedure, exact actions and ids, environmental facts, milestones, outcomes, sources, and any conflicts, when known.",
     inputSchema: {
@@ -876,6 +963,8 @@ const MCP_REGISTERED_AND_PILOT_TOOL_BINDINGS = Object.freeze([
   Object.freeze({ name: "browse_organizations", operationClass: "read", schemaReference: ORGANIZATIONS_BROWSE_CAPABILITY_REFERENCE, capabilityReference: ORGANIZATIONS_BROWSE_CAPABILITY_REFERENCE, adapterId: MCP_ORGANIZATIONS_BROWSE_ADAPTER.id, authorityClass: "public_read", storeAccess: "provider-only", bounds: ORGANIZATIONS_BROWSE_LIMITS, annotations: MCP_PUBLIC_READ_ANNOTATIONS }),
   Object.freeze({ name: "get_meeting", operationClass: "read", schemaReference: MEETING_GET_CAPABILITY_REFERENCE, capabilityReference: MEETING_GET_CAPABILITY_REFERENCE, adapterId: MCP_MEETING_GET_ADAPTER.id, authorityClass: "public_read", storeAccess: "provider-only", bounds: MEETING_GET_LIMITS, annotations: MCP_PUBLIC_READ_ANNOTATIONS }),
   Object.freeze({ name: "browse_meetings", operationClass: "read", schemaReference: MEETINGS_BROWSE_CAPABILITY_REFERENCE, capabilityReference: MEETINGS_BROWSE_CAPABILITY_REFERENCE, adapterId: MCP_MEETINGS_BROWSE_ADAPTER.id, authorityClass: "public_read", storeAccess: "provider-only", bounds: MEETINGS_BROWSE_LIMITS, annotations: MCP_PUBLIC_READ_ANNOTATIONS }),
+  Object.freeze({ name: "browse_rules", operationClass: "read", schemaReference: RULES_BROWSE_CAPABILITY_REFERENCE, capabilityReference: RULES_BROWSE_CAPABILITY_REFERENCE, adapterId: MCP_RULES_BROWSE_ADAPTER.id, authorityClass: "public_read", storeAccess: "provider-only", bounds: RULES_BROWSE_LIMITS, annotations: MCP_PUBLIC_READ_ANNOTATIONS }),
+  Object.freeze({ name: "browse_exams", operationClass: "read", schemaReference: EXAMS_BROWSE_CAPABILITY_REFERENCE, capabilityReference: EXAMS_BROWSE_CAPABILITY_REFERENCE, adapterId: MCP_EXAMS_BROWSE_ADAPTER.id, authorityClass: "public_read", storeAccess: "provider-only", bounds: EXAMS_BROWSE_LIMITS, annotations: MCP_PUBLIC_READ_ANNOTATIONS }),
   Object.freeze({ name: "get_land_project", operationClass: "read", schemaReference: LAND_PROJECT_GET_CAPABILITY_REFERENCE, capabilityReference: LAND_PROJECT_GET_CAPABILITY_REFERENCE, adapterId: MCP_LAND_PROJECT_GET_ADAPTER.id, authorityClass: "public_read", storeAccess: "provider-only", bounds: LAND_PROJECT_GET_LIMITS, annotations: MCP_PUBLIC_READ_ANNOTATIONS }),
   Object.freeze({ name: "browse_land_projects", operationClass: "read", schemaReference: LAND_PROJECTS_BROWSE_CAPABILITY_REFERENCE, capabilityReference: LAND_PROJECTS_BROWSE_CAPABILITY_REFERENCE, adapterId: MCP_LAND_PROJECTS_BROWSE_ADAPTER.id, authorityClass: "public_read", storeAccess: "provider-only", bounds: LAND_PROJECTS_BROWSE_LIMITS, annotations: MCP_PUBLIC_READ_ANNOTATIONS }),
   Object.freeze({ name: "get_land_decision_path", operationClass: "read", schemaReference: LAND_DECISION_PATH_GET_CAPABILITY_REFERENCE, capabilityReference: LAND_DECISION_PATH_GET_CAPABILITY_REFERENCE, adapterId: MCP_LAND_DECISION_PATH_GET_ADAPTER.id, authorityClass: "public_read", storeAccess: "provider-only", bounds: LAND_DECISION_PATH_GET_LIMITS, annotations: MCP_PUBLIC_READ_ANNOTATIONS }),

@@ -14,12 +14,14 @@ import { executeContractsAnalysis } from "../../capabilities/contracts_analysis.
 import { executeMeetingGet, executeMeetingsBrowse } from "../../capabilities/meetings.mjs";
 import { executePeopleGet, executeOrganizationsBrowse } from "../../capabilities/people_organizations.mjs";
 import { executeLandProjectGet, executeLandProjectsBrowse } from "../../capabilities/land_projects.mjs";
+import { executeRulesBrowse } from "../../capabilities/rules.mjs";
+import { executeExamsBrowse } from "../../capabilities/exams.mjs";
 import { executeLandDecisionPathGet } from "../../capabilities/land_decision_path.mjs";
 import { buildSharedProcurementReadModel } from "../../site/shared_procurement_read_model.mjs";
 import { workerCitedPassages } from "../src/cited_retrieval.mjs";
 import { workerD1EntityDossier } from "../src/entity_dossier.mjs";
 import { workerD1NoticeSearch } from "../src/lib/notices.mjs";
-import { mcpCitedPassagesInput, mcpFederatedSearchInput, mcpMeetingsBrowseInput, mcpNoticeGetInput, mcpNoticeSearchInput } from "../src/mcp.mjs";
+import { mcpCitedPassagesInput, mcpExamsBrowseInput, mcpFederatedSearchInput, mcpMeetingsBrowseInput, mcpNoticeGetInput, mcpNoticeSearchInput, mcpRulesBrowseInput, workerExamsBrowse, workerRulesBrowse } from "../src/mcp.mjs";
 import { mcpContractsAnalysisInput } from "../src/contracts.mjs";
 import { workerNoticeGet } from "../src/notice.mjs";
 import { workerD1EntityRelationships } from "../src/public_relationship_graph.mjs";
@@ -109,6 +111,16 @@ export const CAPABILITY_TOOL_CASES = Object.freeze([
     arguments: Object.freeze({ from: "2026-08-17", to: "2026-08-18", limit: 1 }),
   }),
   Object.freeze({
+    capabilityReference: "rules.browse@1",
+    name: "browse_rules",
+    arguments: Object.freeze({ stage: "public_process", limit: 5 }),
+  }),
+  Object.freeze({
+    capabilityReference: "exams.browse@1",
+    name: "browse_exams",
+    arguments: Object.freeze({ status: "open", as_of: "2026-08-18", limit: 5 }),
+  }),
+  Object.freeze({
     capabilityReference: "land.project.get@1",
     name: "get_land_project",
     arguments: Object.freeze({ project_id: "2024Q0356" }),
@@ -140,6 +152,52 @@ const PEOPLE_ORGANIZATIONS_MODEL = JSON.parse(readFileSync(
   new URL("../../site/data/people_organizations_read_model.json", import.meta.url),
   "utf8",
 ));
+const RULES_READ_MODEL = Object.freeze({
+  domain: "rules",
+  retrieved_at: "2026-08-18T20:00:00.000Z",
+  window_days: 180,
+  source: Object.freeze({ system: "city_record", dataset_id: "dg92-zbpx" }),
+  rows: Object.freeze([
+    Object.freeze({
+      request_id: "20260801001",
+      title: "REMOTE FIXTURE PROPOSED RULE RELATING TO SIDEWALK SHEDS",
+      agency: "Buildings",
+      type_of_notice_description: "Public Hearings",
+      start_date: "2026-08-01",
+      source_url: "https://a856-cityrecord.nyc.gov/RequestDetail/20260801001",
+      rule_evidence: Object.freeze({ lifecycle_status: "proposal" }),
+    }),
+    Object.freeze({
+      request_id: "20260802002",
+      title: "Notice of Adoption of Remote Fixture Rule",
+      agency: "Sanitation",
+      type_of_notice_description: "Notice",
+      start_date: "2026-08-02",
+      source_url: "https://a856-cityrecord.nyc.gov/RequestDetail/20260802002",
+      rule_evidence: Object.freeze({ lifecycle_status: "adopted" }),
+    }),
+  ]),
+});
+
+const EXAMS_READ_MODEL = Object.freeze({
+  generated_at: "2026-08-18",
+  open_window_as_of: "2026-08-18",
+  sources: Object.freeze([Object.freeze({ id: "dcas-open-competitive", verified_at: "2026-08-18", stale_after_days: 35 })]),
+  exams: Object.freeze([
+    Object.freeze({
+      exam_number: "7000",
+      title: "Remote Fixture Analyst",
+      application_start: "2026-08-10",
+      application_end: "2026-09-10",
+      eligibility: "open_competitive",
+      schedule_status: "scheduled",
+      fee: 0,
+      salary_min: 50000,
+      official_application_url: "https://www.nyc.gov/examsforjobs",
+    }),
+  ]),
+});
+
 const MEETING_READ_MODEL = Object.freeze({
   schema: "cityscroll.shared_meeting_read_model.v1",
   version: 1,
@@ -310,6 +368,8 @@ export function createRemoteMcpFixtureEnv() {
         ],
       },
       PEOPLE_ORGANIZATIONS_READ_MODEL: PEOPLE_ORGANIZATIONS_MODEL,
+      RULES_DOMAIN_MODEL: RULES_READ_MODEL,
+      EXAMS_READ_MODEL,
     },
     reads,
     close() { sqlite.close(); },
@@ -391,6 +451,14 @@ export async function directCapabilityResults(env) {
   results.set("browse_meetings", await executeMeetingsBrowse(
     workerMeetingsBrowse(env),
     mcpMeetingsBrowseInput(meetingsBrowseArgs),
+  ));
+  results.set("browse_rules", await executeRulesBrowse(
+    workerRulesBrowse(env),
+    mcpRulesBrowseInput(argsFor("browse_rules")),
+  ));
+  results.set("browse_exams", await executeExamsBrowse(
+    workerExamsBrowse(env),
+    mcpExamsBrowseInput(argsFor("browse_exams")),
   ));
   const landGetArgs = argsFor("get_land_project");
   results.set("get_land_project", await executeLandProjectGet(

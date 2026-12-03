@@ -200,6 +200,29 @@ current or as an ordinary empty result. The post-deploy smoke
 [`test/functional/48_contracts_freshness_live.py`](test/functional/48_contracts_freshness_live.py)
 reads that visible signal and the served snapshot's vintage, and fails when either is stale.
 
+Rules at `/browse/rules/` and Exams at `/browse/exams/` are the same shape: each is a server-rendered
+document over one registered capability, not the browser application shell. `rules.browse@1`
+([`capabilities/rules.mjs`](capabilities/rules.mjs)) and `exams.browse@1`
+([`capabilities/exams.mjs`](capabilities/exams.mjs)) read the committed Rules and staffing-exams read
+models, page by an opaque cursor bound to the filters and the read-model vintage, and are bounded to
+25 rows a page; both are public read-only MCP tools (`browse_rules`, `browse_exams`), which is what
+brings `POST /mcp` to 18 public tools. The Pages edge executes the capability and hands that one result
+to [`site/rules_capability_page.mjs`](site/rules_capability_page.mjs) or
+[`site/exams_capability_page.mjs`](site/exams_capability_page.mjs), so the HTML, the semantic XML view
+and the MCP JSON carry the same ids, titles and counts. The capability, not the page, does the
+normalizing. A rulemaking title the City Record publishes in capitals is returned in title case with
+agency acronyms and apostrophes kept and the published string on `raw_title`; each notice carries a
+stage, and the stage counts are structured numbers the page prints with a space (`All stages 88`).
+An exam carries one status label (`Open · N days left`, `Upcoming`, `Closed`, or `Dates not published`),
+one pay line built only from a published fee and salary (an unpublished one is omitted, never shown as
+zero), and one application window. No date is supplied that DCAS did not publish. The date the DCAS
+open-exam schedule was last checked is always on the page and is marked stale once it is older than that
+source's own refresh window. The Rules agency filter is a display name served as written; the legacy
+agency-to-facet rewrite does not apply to the route. [`test/rules_exams_capability_pages.test.mjs`](test/rules_exams_capability_pages.test.mjs)
+holds the projections, the parity, the byte budgets and the edge routes, and
+`node tools/verify_capability_ui_tier1.mjs --base <built-site-server> --routes /browse/rules/ /browse/exams/`
+audits the served documents without a browser.
+
 ## Home cold-load wire budget
 
 This section records the current measured ceiling and its operational tradeoff. Its canonical

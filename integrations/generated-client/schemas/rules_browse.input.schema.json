@@ -1,0 +1,54 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "query": {
+      "type": "string",
+      "maxLength": 240,
+      "description": "Keywords that must all appear in the notice title, agency, or City Record request id."
+    },
+    "agency": {
+      "type": "string",
+      "maxLength": 240,
+      "description": "Exact agency name as listed in the agencies facet."
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "proposal",
+        "public_process",
+        "adoption",
+        "effective",
+        "other"
+      ]
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 25,
+      "default": 25
+    },
+    "cursor": {
+      "type": "string",
+      "maxLength": 512,
+      "description": "Opaque cursor returned by the previous page; repeat the same filters."
+    },
+    "identifier_path": {
+      "type": "string",
+      "maxLength": 1024,
+      "description": "JSON Pointer to the identifier array named by a continuation."
+    },
+    "identifier_offset": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Offset for identifier arrays only; use the returned continuation with unchanged result filters."
+    },
+    "identifier_limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "default": 10,
+      "description": "Maximum identifiers per array; counts and replay continuations accompany sampled arrays."
+    }
+  }
+}

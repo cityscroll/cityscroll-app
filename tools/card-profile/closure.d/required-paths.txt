@@ -104,6 +104,7 @@ capabilities/contracts_analysis.mjs
 capabilities/contracts_analysis_projection.mjs
 capabilities/entity_dossier.mjs
 capabilities/entity_relationships.mjs
+capabilities/exams.mjs
 capabilities/federated_search.mjs
 capabilities/land_decision_path.mjs
 capabilities/land_projects.mjs
@@ -121,6 +122,7 @@ capabilities/procurement_detail_index.mjs
 capabilities/procurement_lifecycle_spine_read.mjs
 capabilities/registry.mjs
 capabilities/research_response_limits.mjs
+capabilities/rules.mjs
 capabilities/search_activity.mjs
 capabilities/search_history.mjs
 capabilities/semantic_view_projection.mjs

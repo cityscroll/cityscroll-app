@@ -150,13 +150,13 @@ def exams_checks(page, vp_name: str, mode: str) -> list[str]:
     if mode != "hydrated":
         return []
     cards = page.evaluate(
-        """() => [...document.querySelectorAll('.career-card')].slice(0, 25).map((card) => {
+        """() => [...document.querySelectorAll('[data-exams-list] .cap-row')].slice(0, 25).map((card) => {
           const text = card.innerText;
           const money = text.match(/\\$[\\d,]+(?:\\s*[\\u2013-]\\s*\\$[\\d,]+)?/g) || [];
           return {
-            title: card.querySelector('.career-card-title')?.innerText.trim() || '',
-            badges: card.querySelectorAll('.career-status-chip, .career-status-fact').length,
-            noticeTags: card.querySelectorAll('.tag[data-noe-state], .tag[data-open-window-band]').length,
+            title: card.querySelector('.cap-row-title')?.innerText.trim() || '',
+            badges: card.querySelectorAll('.cap-signal').length,
+            noticeTags: card.querySelectorAll('.tag[data-noe-state], .tag[data-open-window-band], .career-status-chip, .career-status-fact').length,
             repeatedMoney: money.filter((value, index) => money.indexOf(value) !== index),
             noFeeTwice: (text.match(/no application fee/gi) || []).length > 1,
           };

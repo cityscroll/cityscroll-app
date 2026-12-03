@@ -76,6 +76,8 @@ test("initialize + tools/list expose retrieval and action tools", async () => {
     "browse_organizations",
     "get_meeting",
     "browse_meetings",
+    "browse_rules",
+    "browse_exams",
     "get_land_project",
     "browse_land_projects",
     "get_land_decision_path",

@@ -25,6 +25,8 @@ import {
   renderContractsCapabilityPage,
   renderContractsCapabilityXml,
 } from "./contracts_capability_page.mjs";
+import { loadRulesPage, parseRulesQuery, renderRulesCapabilityPage, renderRulesCapabilityXml } from "./rules_capability_page.mjs";
+import { loadExamsPage, parseExamsQuery, renderExamsCapabilityPage, renderExamsCapabilityXml } from "./exams_capability_page.mjs";
 import { wantsSemanticXml } from "../capabilities/semantic_view_projection.mjs";
 import { isLifecycleStageList } from "./procurement_lifecycle_spine.mjs";
 import { lifecycleSpineAssetTags, renderProcurementLifecycleSpineHtml } from "./procurement_lifecycle_spine_view.mjs";
@@ -1697,8 +1699,59 @@ async function handleContractsPage(request, env, url) {
   return new Response(body, { status, headers });
 }
 
+/**
+ * One response for a capability document: the HTML page, or its semantic XML view
+ * for `?format=xml` or an explicit XML Accept header. Both render the same result.
+ */
+function capabilityDocumentResponse(request, url, result, { html, xml }) {
+  const unavailable = result.availability === "unavailable";
+  const status = unavailable ? 503 : 200;
+  const wantsXml = wantsSemanticXml(request);
+  const headers = {
+    "Content-Type": wantsXml ? "application/xml; charset=utf-8" : "text/html; charset=utf-8",
+    "Cache-Control": unavailable ? "no-store" : "public, max-age=120, s-maxage=300, stale-while-revalidate=3600",
+    Vary: "Accept",
+    "X-Content-Type-Options": "nosniff",
+  };
+  if (request.method === "HEAD") return new Response(null, { status, headers });
+  return new Response(wantsXml ? xml() : html({ returnToWincitywork: wincityworkReturnRequested(url.href) }), { status, headers });
+}
+
+/**
+ * /browse/rules/ is a server-rendered projection of one `rules.browse@1` read
+ * over the committed Rules read model, not the browser application shell.
+ */
+async function handleRulesPage(request, env, url) {
+  const parsed = parseRulesQuery(url.searchParams);
+  const { state, result } = await loadRulesPage(parsed, { readAsset: (path) => staticAsset(env, request, path) });
+  return capabilityDocumentResponse(request, url, result, {
+    html: (extra) => renderRulesCapabilityPage(result, { state, ...extra }),
+    xml: () => renderRulesCapabilityXml(result, { state }),
+  });
+}
+
+/**
+ * /browse/exams/ is a server-rendered projection of one `exams.browse@1` read
+ * over the committed staffing-exams read model, not the browser application shell.
+ */
+async function handleExamsPage(request, env, url) {
+  const parsed = parseExamsQuery(url.searchParams);
+  const { state, result } = await loadExamsPage(parsed, {
+    readAsset: (path) => staticAsset(env, request, path),
+    // determinism-lint: allow clock the edge worker is the boundary that reads the day and passes it in; the page module stays a pure function of its arguments.
+    clock: new Date(),
+  });
+  return capabilityDocumentResponse(request, url, result, {
+    html: (extra) => renderExamsCapabilityPage(result, { state, ...extra }),
+    xml: () => renderExamsCapabilityXml(result, { state }),
+  });
+}
+
 async function handleBrowse(request, env, facet) {
   const url = new URL(request.url);
+  // The Rules document owns its own address: its agency filter is a display name,
+  // which the legacy agency-to-scope rewrite below would turn into a facet it ignores.
+  if (facet === "rules") return handleRulesPage(request, env, url);
   const canonical = canonicalizeBrowseUrl(url.href);
   if (canonical !== `${url.pathname}${url.search}`) {
     return Response.redirect(new URL(canonical, url.origin), 302);
@@ -1755,6 +1808,7 @@ async function handleBrowseConcept(request, env, concept) {
 }
 
 async function handleBrowseObject(request, env, object) {
+  if (object === "exams") return handleExamsPage(request, env, new URL(request.url));
   return staticAsset(env, request, BROWSE_OBJECTS[object].route);
 }
 

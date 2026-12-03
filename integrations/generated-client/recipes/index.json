@@ -147,6 +147,35 @@
     },
     {
       "schema": "cityscroll.integration_recipe.v1",
+      "id": "rules.capability-recipe",
+      "family": "rules",
+      "capability_reference": "rules.browse@1",
+      "method": "rulesBrowse",
+      "input": {
+        "stage": "public_process",
+        "limit": 10
+      },
+      "bounded_output": {
+        "availability": "complete",
+        "pagination": {
+          "limit": 10
+        },
+        "coverage": {
+          "state": "observed"
+        }
+      },
+      "output_schema": "schemas/rules_browse.output.schema.json",
+      "availability": [
+        "complete",
+        "empty",
+        "unavailable"
+      ],
+      "canonical_link_fields": [],
+      "canonical_link_policy": "Validated responses are returned without projection; canonical links remain in their public response fields.",
+      "evidence_class": "local_contract"
+    },
+    {
+      "schema": "cityscroll.integration_recipe.v1",
       "id": "semantic-retrieval.capability-recipe",
       "family": "semantic-retrieval",
       "capability_reference": "cited.passages.retrieve@1",
@@ -171,6 +200,35 @@
         "citations[].source.canonical_href",
         "citations[].source.url"
       ],
+      "canonical_link_policy": "Validated responses are returned without projection; canonical links remain in their public response fields.",
+      "evidence_class": "local_contract"
+    },
+    {
+      "schema": "cityscroll.integration_recipe.v1",
+      "id": "staffing.capability-recipe",
+      "family": "staffing",
+      "capability_reference": "exams.browse@1",
+      "method": "examsBrowse",
+      "input": {
+        "status": "open",
+        "limit": 10
+      },
+      "bounded_output": {
+        "availability": "complete",
+        "pagination": {
+          "limit": 10
+        },
+        "source_check": {
+          "stale": false
+        }
+      },
+      "output_schema": "schemas/exams_browse.output.schema.json",
+      "availability": [
+        "complete",
+        "empty",
+        "unavailable"
+      ],
+      "canonical_link_fields": [],
       "canonical_link_policy": "Validated responses are returned without projection; canonical links remain in their public response fields.",
       "evidence_class": "local_contract"
     },
@@ -653,6 +711,64 @@
         }
       },
       "output_schema": "schemas/meetings_browse.output.schema.json",
+      "availability": [
+        "complete",
+        "empty",
+        "unavailable"
+      ],
+      "canonical_link_fields": [],
+      "canonical_link_policy": "Validated responses are returned without projection; canonical links remain in their public response fields.",
+      "evidence_class": "local_contract"
+    },
+    {
+      "schema": "cityscroll.integration_recipe.v1",
+      "id": "rules.capability-recipe",
+      "family": "rules",
+      "capability_reference": "rules.browse@1",
+      "method": "rulesBrowse",
+      "input": {
+        "stage": "public_process",
+        "limit": 10
+      },
+      "bounded_output": {
+        "availability": "complete",
+        "pagination": {
+          "limit": 10
+        },
+        "coverage": {
+          "state": "observed"
+        }
+      },
+      "output_schema": "schemas/rules_browse.output.schema.json",
+      "availability": [
+        "complete",
+        "empty",
+        "unavailable"
+      ],
+      "canonical_link_fields": [],
+      "canonical_link_policy": "Validated responses are returned without projection; canonical links remain in their public response fields.",
+      "evidence_class": "local_contract"
+    },
+    {
+      "schema": "cityscroll.integration_recipe.v1",
+      "id": "staffing.capability-recipe",
+      "family": "staffing",
+      "capability_reference": "exams.browse@1",
+      "method": "examsBrowse",
+      "input": {
+        "status": "open",
+        "limit": 10
+      },
+      "bounded_output": {
+        "availability": "complete",
+        "pagination": {
+          "limit": 10
+        },
+        "source_check": {
+          "stale": false
+        }
+      },
+      "output_schema": "schemas/exams_browse.output.schema.json",
       "availability": [
         "complete",
         "empty",
