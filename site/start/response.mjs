@@ -33,7 +33,7 @@ export const START_HOMEPAGE_HTML = `<!doctype html>
         <p class="start-eyebrow">Live</p>
         <h2 id="start-procurement">Procurement</h2>
         <p>WinCityWork is ready to use. This review opens its Demo. The Demo uses sample data. It is not a public record.</p>
-        <a class="start-button" href="/wincitywork/">Open the WinCityWork Demo</a>
+        <a class="start-button" href="/wincitywork/lab?walkthrough=stage&amp;example=housing#discover">Open the WinCityWork Demo</a>
       </section>
       <section class="start-card" aria-labelledby="start-exams">
         <p class="start-eyebrow">Research</p>
