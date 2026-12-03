@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.source_vintage_observations.v1",
-  "generated_at": "2026-12-02T12:44:36.998Z",
+  "generated_at": "2026-12-03T14:41:22.317Z",
   "contract_count": 76,
   "observations": [
     {
@@ -329,7 +329,7 @@
       "publisher_last_update_basis": null,
       "cityscroll_retrieval": {
         "status": "succeeded",
-        "retrieved_at": "2026-12-02T12:14:34.554Z",
+        "retrieved_at": "2026-12-03T14:14:22.720Z",
         "receipt_ref": null,
         "receipt_schema": "cityscroll.source_acquisition_receipt.v1",
         "run_id": "warehouse/receipts/proof/checkbook_contracts_population_latest.json"
@@ -1517,10 +1517,10 @@
       "publisher_last_update_basis": null,
       "cityscroll_retrieval": {
         "status": "failed",
-        "retrieved_at": "2026-12-02T12:10:24.619Z",
+        "retrieved_at": "2026-12-03T14:11:51.592Z",
         "receipt_ref": null,
         "receipt_schema": "cityscroll.source_acquisition_receipt.v1",
-        "run_id": "warehouse-priority-source-observer:nyc-council-legistar:2026-12-02T12:10:24.619Z"
+        "run_id": "warehouse-priority-source-observer:nyc-council-legistar:2026-12-03T14:11:51.592Z"
       },
       "expected_cadence": "Updated as meetings, agenda items, and votes change",
       "expected_lag_tolerance_days": 7,
@@ -1672,10 +1672,10 @@
       "publisher_last_update_basis": null,
       "cityscroll_retrieval": {
         "status": "succeeded",
-        "retrieved_at": "2026-12-02T12:10:24.814Z",
+        "retrieved_at": "2026-12-03T14:11:51.972Z",
         "receipt_ref": null,
         "receipt_schema": "cityscroll.source_acquisition_receipt.v1",
-        "run_id": "warehouse-priority-source-observer:nyc-rules-rss:2026-12-02T12:10:24.814Z"
+        "run_id": "warehouse-priority-source-observer:nyc-rules-rss:2026-12-03T14:11:51.972Z"
       },
       "expected_cadence": "Updated as rules are proposed, heard, adopted, or made effective",
       "expected_lag_tolerance_days": 45,

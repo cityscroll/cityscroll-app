@@ -1,9 +1,9 @@
 {
   "schema": "cityscroll.land_place_generation_manifest.v1",
-  "generation_id": "cae533e35660aacdd63181bc0d0c09728295e1fb9edc5c71b3826753708fe9cf",
-  "built_at": "2026-12-03T14:41:22.317Z",
+  "generation_id": "01789648a70c8db1f3eab047ec5b33b85458189c2aa9dad1da5a422c7eb62bd8",
+  "built_at": "2026-12-02T12:44:36.998Z",
   "input_hashes": {
-    "aggregate": "8af11f141a0b77a8fefe034b1feb8b003aee25e87b241ac56f260cfa42be6ea3",
+    "aggregate": "5c485d681b23f97b07ca0b46abd6705ef784b83bdc3faca6e4a5f48af8372c7f",
     "boundary_vintages": {
       "borough": "2026-05-26",
       "community_district": "2026-05-26",
@@ -15,10 +15,10 @@
     "address_index_identity": "4810b3c2b71206ce6bfa4877c08c20b3973ee57109bbcb6eb24dbd5556c9b21f"
   },
   "source_dates": {
-    "catalog_content_id": "fnv1a32:b2d42df2:243",
-    "catalog_materialized_at": "2026-12-03T14:41:22.317Z",
-    "catalog_generated_at": "2026-12-03T14:23:18.953Z",
-    "bbl_materialized_at": "2026-12-03T14:41:20.640Z",
+    "catalog_content_id": "fnv1a32:dd0775bc:243",
+    "catalog_materialized_at": "2026-12-02T12:44:36.998Z",
+    "catalog_generated_at": "2026-12-02T12:28:51.266Z",
+    "bbl_materialized_at": "2026-12-02T12:44:36.364Z",
     "parcel_coordinate_vintage": "pluto_25v4",
     "boundary_vintages": {
       "borough": "2026-05-26",
@@ -31,17 +31,17 @@
   "project_count": 243,
   "consumers": {
     "index": {
-      "generation_id": "cae533e35660aacdd63181bc0d0c09728295e1fb9edc5c71b3826753708fe9cf",
-      "content_sha256": "240c6f7243bbf3ba9689c222b66a2fef207e6e845c3bf6032d403f2f9a12e28a"
+      "generation_id": "01789648a70c8db1f3eab047ec5b33b85458189c2aa9dad1da5a422c7eb62bd8",
+      "content_sha256": "fde557c5a4d1bb4b73edcfe96417f0d9791aac135a8de3b2438c4be0ee37a8b1"
     },
     "evidence": {
-      "generation_id": "cae533e35660aacdd63181bc0d0c09728295e1fb9edc5c71b3826753708fe9cf",
-      "content_sha256": "4f8a8a850712331d23e09f8e4b5dd2c4a30ff738ce724dcc7360256639b194c0"
+      "generation_id": "01789648a70c8db1f3eab047ec5b33b85458189c2aa9dad1da5a422c7eb62bd8",
+      "content_sha256": "7d66a03e032a6e14c69f08202097393eaaa8bd493e8ab0a5df3b523d37ba62b2"
     },
     "reverse": {
-      "generation_id": "cae533e35660aacdd63181bc0d0c09728295e1fb9edc5c71b3826753708fe9cf",
+      "generation_id": "01789648a70c8db1f3eab047ec5b33b85458189c2aa9dad1da5a422c7eb62bd8",
       "content_sha256": "aea22054a045118496d9fc2975107e4f2355adbe850522fbcd426af66b69c1da"
     }
   },
-  "active_generation": "cae533e35660aacdd63181bc0d0c09728295e1fb9edc5c71b3826753708fe9cf"
+  "active_generation": "01789648a70c8db1f3eab047ec5b33b85458189c2aa9dad1da5a422c7eb62bd8"
 }
