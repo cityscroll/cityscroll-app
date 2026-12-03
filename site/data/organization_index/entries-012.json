@@ -1,4 +1,5 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"a8794d9cf51bc536","shard":12,"first_ordinal":20013,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":12,"first_ordinal":20012,"entries":[
+{"s":"BRAVE HEARTS FOUNDATION","n":[["Brave Hearts Foundation INC",2]],"x":{"cbr":{"r":1,"a":25000,"l":"2026-02-11","i":["CT104020263100877"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-02-11","i":["CT104020263100877"],"m":["Non-M/WBE"]}}},
 {"s":"BRAVE HOUSE","n":[["BRAVE HOUSE INC",1]],"x":{"irs":{"r":1,"i":["833670811"],"z":["11201"]}}},
 {"s":"BRAVE INDUSTRIAL PAINT","n":[["Brave Industrial Paint LLC",1]],"d":[["Brave Industrial Paint LLC",1]],"x":{"dol":{"r":2,"v":["dba","name"],"i":["25-64L7C-CR"],"z":["07740"]}}},
 {"s":"BRAVE LITTLE FIGHTERS FOUNDATION","n":[["BRAVE LITTLE FIGHTERS FOUNDATION",1]],"x":{"irs":{"r":1,"i":["831799101"],"z":["14052"]}}},
@@ -1583,6 +1584,5 @@
 {"s":"BROOKLYN SCHOOL FOR MEDICALLY FRAIL CHILDREN","n":[["BROOKLYN SCHOOL FOR MEDICALLY FRAIL CHILDREN",1]],"x":{"irs":{"r":1,"i":["461788428"],"z":["11226"]}}},
 {"s":"BROOKLYN SCHOOL OF EXCELLENCE","n":[["BROOKLYN SCHOOL OF EXCELLENCE",1]],"x":{"irs":{"r":1,"i":["931411250"],"z":["11235"]}}},
 {"s":"BROOKLYN SCHOOL OF INQUIRY PTO","n":[["BROOKLYN SCHOOL OF INQUIRY PTO",1]],"x":{"irs":{"r":1,"i":["271299073"],"z":["11204"]}}},
-{"s":"BROOKLYN SCHUETZEN CORPS","n":[["BROOKLYN SCHUETZEN CORPS",1]],"x":{"irs":{"r":1,"i":["116039046"],"z":["11010"]}}},
-{"s":"BROOKLYN SECTION COMMUNITY SENIOR CITIZENS CENTER","n":[["BROOKLYN SECTION COMMUNITY SENIOR CITIZENS CENTER INC",2]],"x":{"dbe":{"r":1,"i":["BROOKLYN SECTION COMMUNITY SENIOR CITIZENS CENTER INC"]},"irs":{"r":1,"i":["237389126"],"z":["11223"]}}}
+{"s":"BROOKLYN SCHUETZEN CORPS","n":[["BROOKLYN SCHUETZEN CORPS",1]],"x":{"irs":{"r":1,"i":["116039046"],"z":["11010"]}}}
 ]}

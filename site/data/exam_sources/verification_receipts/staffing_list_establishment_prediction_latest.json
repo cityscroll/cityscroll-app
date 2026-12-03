@@ -4,17 +4,17 @@
     "annual-examination-schedule",
     "active-civil-service-list"
   ],
-  "verified_at": "2026-12-02",
+  "verified_at": "2026-12-03",
   "join": {
     "method": "exact_exam_number_zero_pad",
     "schedule_rows": 1271,
     "distinct_schedule_exams": 1271,
-    "distinct_list_aggregate_exams": 879,
-    "matched_pairs": 459,
+    "distinct_list_aggregate_exams": 883,
+    "matched_pairs": 461,
     "misses": {
-      "no_list_aggregate": 755,
+      "no_list_aggregate": 752,
       "missing_application_close": 10,
-      "missing_established_date": 47,
+      "missing_established_date": 48,
       "established_before_application_close": 0
     },
     "privacy": "Exam-level aggregates only; no applicant rows, names, scores, or ranks."
@@ -27,38 +27,38 @@
       "citywide": {
         "key": "citywide",
         "label": "citywide",
-        "n": 459,
+        "n": 461,
         "eligible": true,
         "p10_days": 106,
         "p50_days": 274,
-        "p90_days": 834,
+        "p90_days": 757,
         "median_months": 9,
         "train_from": "2021-05-05",
-        "train_to": "2026-11-25"
+        "train_to": "2026-12-02"
       },
       "open_competitive": {
         "key": "open_competitive",
         "label": "open competitive",
-        "n": 321,
+        "n": 322,
         "eligible": true,
         "p10_days": 99,
         "p50_days": 239,
         "p90_days": 953,
         "median_months": 8,
         "train_from": "2021-05-05",
-        "train_to": "2026-11-25"
+        "train_to": "2026-12-02"
       },
       "promotion": {
         "key": "promotion",
         "label": "promotion",
-        "n": 138,
+        "n": 139,
         "eligible": true,
         "p10_days": 113,
         "p50_days": 351,
         "p90_days": 617,
         "median_months": 12,
         "train_from": "2021-08-04",
-        "train_to": "2026-11-25"
+        "train_to": "2026-12-02"
       }
     }
   },

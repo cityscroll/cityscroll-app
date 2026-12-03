@@ -1,4 +1,6 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"a8794d9cf51bc536","shard":9,"first_ordinal":14837,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":9,"first_ordinal":14835,"entries":[
+{"s":"BARATTA FAMILY FOUNDATION","n":[["BARATTA FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["830767499"],"z":["12866"]}}},
+{"s":"BARB S BEER FOUNDATION","n":[["BARB S BEER FOUNDATION",1]],"x":{"irs":{"r":1,"i":["471008276"],"z":["11530"]}}},
 {"s":"BARBAD CHAMBER ORCHESTRA","n":[["BARBAD CHAMBER ORCHESTRA INC",1]],"x":{"irs":{"r":1,"i":["134164450"],"z":["10021"]}}},
 {"s":"BARBADIAN EX POLICE ASSOCIATION","n":[["BARBADIAN EX POLICE ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["850514376"],"z":["11213"]}}},
 {"s":"BARBADOS CANCER ASSOCIATION USA INC-BACA","n":[["BARBADOS CANCER ASSOCIATION USA INC-BACA",1]],"x":{"irs":{"r":1,"i":["202104050"],"z":["11202"]}}},
@@ -1692,7 +1694,7 @@
 {"s":"BENOIT ELECTRICAL CONTRACTING","n":[["Benoit Electrical Contracting, LLC",1]],"x":{"dol":{"r":1,"i":["26-6766I-CR"],"z":["14067"]}}},
 {"s":"BENOIT TRUST","n":[["BENOIT TRUST",1]],"x":{"irs":{"r":1,"i":["226484710"],"z":["10466"]}}},
 {"s":"BENOS MELUCHIM","n":[["BENOS MELUCHIM",1]],"x":{"irs":{"r":1,"i":["134135340"],"z":["10950"]}}},
-{"s":"BENS DISTRIBUTION CENTER","n":[["BENS DISTRIBUTION CENTER INC",69],["Bens Distribution Center Inc.",11],["Bens Distribution Center Inc",1],["Bens Distribution Center, Inc.",1]],"x":{"ocp":{"r":13,"a":1258491.06,"l":"2026-08-11","c":13,"i":["20260805026","20250603025","20250524008","20241118015","20241016069"]},"cbr":{"r":39,"a":3310540.58,"l":"2026-09-25","c":39,"i":["CT112520278803067","CT104020273018348","CT104020273012074","CT184620278802493","CT106820278802125"],"m":["Black American"]},"ppt":{"r":12,"a":1103663.01,"l":"2025-06-02","c":12,"i":["CT1-068-20268800632","CT1-841-20258808344","CT1-841-20258804213","CT1-841-20258803418","CT1-827-20248809330"]},"cbv":{"r":18,"l":"2026-09-25","c":18,"i":["CT112520278803067","CT104020273018348","CT104020273012074","CT184620278802493","CT106820278802125"],"m":["Black American"]}}},
+{"s":"BENS DISTRIBUTION CENTER","n":[["BENS DISTRIBUTION CENTER INC",69],["Bens Distribution Center Inc.",11],["Bens Distribution Center Inc",1],["Bens Distribution Center, Inc.",1]],"x":{"ocp":{"r":13,"a":1258491.06,"l":"2026-08-11","c":13,"i":["20260805026","20250603025","20250524008","20241118015","20241016069"]},"cbr":{"r":39,"a":3510540.58,"l":"2026-09-25","c":39,"i":["CT112520278803067","CT104020273018348","CT104020273012074","CT184620278802493","CT106820278802125"],"m":["Black American"]},"ppt":{"r":12,"a":1103663.01,"l":"2025-06-02","c":12,"i":["CT1-068-20268800632","CT1-841-20258808344","CT1-841-20258804213","CT1-841-20258803418","CT1-827-20248809330"]},"cbv":{"r":18,"l":"2026-09-25","c":18,"i":["CT112520278803067","CT104020273018348","CT104020273012074","CT184620278802493","CT106820278802125"],"m":["Black American"]}}},
 {"s":"BENS PLACE SENIOR DOG SANCTUARY","n":[["BENS PLACE SENIOR DOG SANCTUARY",1]],"x":{"irs":{"r":1,"i":["994752333"],"z":["13068"]}}},
 {"s":"BENSIN CONTRACTING","n":[["Bensin Contracting, Inc.",1]],"x":{"dol":{"r":1,"i":["26-64KX8-CR"],"z":["11742"]}}},
 {"s":"BENSOL TECH","n":[["BEnSol Tech LLC",1]],"x":{"sbs":{"r":1,"i":["10915"],"z":["11213"],"p":["MBE"]}}},
@@ -1708,6 +1710,5 @@
 {"s":"BENSONHURST HOUSING FOR THE ELDERLY","n":[["BENSONHURST HOUSING FOR THE ELDERLY",1]],"x":{"irs":{"r":1,"i":["112947221"],"z":["10041"]}}},
 {"s":"BENSONHURST REDEVELOPMENT","n":[["Bensonhurst Redevelopment Corporation",1]],"x":{"ocp":{"r":1,"a":34750,"l":"2004-05-03","i":["20040426004"]}}},
 {"s":"BENSONS CARES","n":[["BENSONS CARES INC",1]],"x":{"irs":{"r":1,"i":["464729112"],"z":["12065"]}}},
-{"s":"BENT ON LEARNING","n":[["BENT ON LEARNING",2],["BENT ON LEARNING INC",1]],"x":{"cbr":{"r":1,"a":150000,"l":"2025-08-05","i":["MA104020269674665"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["BENT ON LEARNING"]},"irs":{"r":1,"i":["542154416"],"z":["10004"]}}},
-{"s":"BENTALLGREENOAK ASIA GP IV","n":[["BENTALLGREENOAK ASIA GP IV  LP",1]],"x":{"dbe":{"r":1,"i":["BENTALLGREENOAK ASIA GP IV  LP"]}}}
+{"s":"BENT ON LEARNING","n":[["BENT ON LEARNING",2],["BENT ON LEARNING INC",1]],"x":{"cbr":{"r":1,"a":150000,"l":"2025-08-05","i":["MA104020269674665"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["BENT ON LEARNING"]},"irs":{"r":1,"i":["542154416"],"z":["10004"]}}}
 ]}

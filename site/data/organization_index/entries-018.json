@@ -1,4 +1,6 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"a8794d9cf51bc536","shard":18,"first_ordinal":30103,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":18,"first_ordinal":30102,"entries":[
+{"s":"CHURCH OF GOD IN ACTION","n":[["CHURCH OF GOD IN ACTION INC",1]],"x":{"irs":{"r":1,"i":["201228440"],"z":["11385"]}}},
+{"s":"CHURCH OF GOD IN CHRIST GOOD SAMARITAN MINISTRIES","n":[["CHURCH OF GOD IN CHRIST GOOD SAMARITAN MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["113120842"],"z":["11701"]}}},
 {"s":"CHURCH OF GOD IN CHRIST GUATAMALA JURISDICTION","n":[["CHURCH OF GOD IN CHRIST GUATAMALA JURISDICTION",1]],"x":{"irs":{"r":1,"i":["203218506"],"z":["11763"]}}},
 {"s":"CHURCH OF GOD IN CHRIST JESUS OF THE APOSTLES FAITH","n":[["CHURCH OF GOD IN CHRIST JESUS OF THE APOSTLES FAITH CORP",1]],"x":{"irs":{"r":1,"i":["113071928"],"z":["11433"]}}},
 {"s":"CHURCH OF GOD IN JESUS CHRIST","n":[["CHURCH OF GOD IN JESUS CHRIST",1]],"x":{"irs":{"r":1,"i":["237311020"],"z":["14208"]}}},
@@ -1560,7 +1562,5 @@
 {"s":"CLIQUISH ACADEMIC ENRICHMENT","n":[["CLIQUISH ACADEMIC ENRICHMENT CORP",1]],"x":{"irs":{"r":1,"i":["993654265"],"z":["11236"]}}},
 {"s":"CLIVE BARNES FOUNDATION","n":[["CLIVE BARNES FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["271350106"],"z":["10150"]}}},
 {"s":"CLIVE J DAVIS FOUNDATION","n":[["CLIVE J DAVIS FOUNDATION",1]],"x":{"irs":{"r":1,"i":["137079336"],"z":["10019"]}}},
-{"s":"CLM VENTURE CAPITAL","n":[["CLM Venture Capital Corporation",1]],"x":{"sbs":{"r":1,"i":["395191"],"z":["11422"],"p":["MBE"]}}},
-{"s":"CLNY ALLIANCE","n":[["CLNY ALLIANCE INC",1]],"x":{"irs":{"r":1,"i":["463146870"],"z":["11590"]}}},
-{"s":"CLOE LUV","n":[["Cloe Luv LLC",1]],"x":{"sbs":{"r":1,"i":["104021"],"z":["11217"],"p":["MBE","WBE"]}}}
+{"s":"CLM VENTURE CAPITAL","n":[["CLM Venture Capital Corporation",1]],"x":{"sbs":{"r":1,"i":["395191"],"z":["11422"],"p":["MBE"]}}}
 ]}

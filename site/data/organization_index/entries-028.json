@@ -1,4 +1,5 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"a8794d9cf51bc536","shard":28,"first_ordinal":46969,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":28,"first_ordinal":46969,"entries":[
+{"s":"ELEMENTS CHURCH BRONX NY","n":[["ELEMENTS CHURCH BRONX NY",1]],"x":{"irs":{"r":1,"i":["264137061"],"z":["10470"]}}},
 {"s":"ELEMENTS FOR TRAVEL","n":[["Elements for Travel, Inc.",1]],"x":{"sbs":{"r":1,"i":["261041"],"z":["10037"],"p":["MBE","WBE"]}}},
 {"s":"ELEMINT","n":[["Elemint LLC",1]],"x":{"sbs":{"r":1,"i":["375446"],"z":["10029"],"p":["MBE"]}}},
 {"s":"ELENA OLIVO PHOTOGRAPHY","n":[["Elena Olivo Photography",1]],"x":{"sbs":{"r":1,"i":["3500"],"z":["10280"],"p":["MBE","WBE"]}}},
@@ -187,6 +188,7 @@
 {"s":"ELITE OFFICE INTERIORS","d":[["Elite Office Interiors",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["365949"],"z":["07080"],"p":["MBE","WBE"]}}},
 {"s":"ELITE ONES ORGANIZATION","n":[["ELITE ONES ORGANIZATION",1]],"x":{"irs":{"r":1,"i":["452389380"],"z":["11207"]}}},
 {"s":"ELITE PARKING AREA MAINTENANCE","n":[["Elite Parking Area Maintenance, Inc.",1]],"x":{"dol":{"r":1,"i":["26-66DYN-CR"],"z":["11751"]}}},
+{"s":"ELITE PATHWAYS GROUP","n":[["ELITE PATHWAYS GROUP INC",2]],"x":{"cbr":{"r":1,"a":25000,"l":"2026-12-01","i":["CT104020273053950"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-12-01","i":["CT104020273053950"],"m":["Non-M/WBE"]}}},
 {"s":"ELITE PROFESSIONAL CONSTRUCTION","n":[["Elite Professional Construction Inc.",1]],"x":{"sbs":{"r":1,"i":["357412"],"z":["11231"],"p":["MBE"]}}},
 {"s":"ELITE PROPERTY MANAGEMENT RESTORATION","d":[["Elite Property Management & Restoration",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-65VND-CR"],"z":["13088"]}}},
 {"s":"ELITE PROSERVICES","n":[["ELITE PROSERVICES LLC",1]],"x":{"dol":{"r":1,"i":["25-65VNP-CR"],"z":["10037"]}}},
@@ -1669,7 +1671,5 @@
 {"s":"ENTRENET THE PROGRESSIVE PROVIDERS CHILD CARE NETWORK","n":[["ENTRENET THE PROGRESSIVE PROVIDERS CHILD CARE NETWORK INC",1]],"x":{"irs":{"r":1,"i":["113184052"],"z":["11368"]}}},
 {"s":"ENTREPRENEURIAL INSTITUTE FOUNDATION","n":[["ENTREPRENEURIAL INSTITUTE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["113635616"],"z":["11743"]}}},
 {"s":"ENTREPRENEURS ACROSS BORDERS","n":[["ENTREPRENEURS ACROSS BORDERS INC",1]],"x":{"irs":{"r":1,"i":["833130254"],"z":["13365"]}}},
-{"s":"ENTREPRENEURS DIRECT LINK","n":[["Entrepreneurs Direct Link LLC",1]],"x":{"sbs":{"r":1,"i":["373680"],"z":["11206"],"p":["MBE","WBE"]}}},
-{"s":"ENTREPRENEURS FOR GLOBAL CHANGE","n":[["ENTREPRENEURS FOR GLOBAL CHANGE INC",1]],"x":{"irs":{"r":1,"i":["933182112"],"z":["10018"]}}},
-{"s":"ENTREPRENEURS ORGANIZATION","n":[["ENTREPRENEURS ORGANIZATION",4]],"x":{"irs":{"r":4,"i":["043728111","760726140","811414756","831601865"],"z":["10011","11797","12205","14231"]}}}
+{"s":"ENTREPRENEURS DIRECT LINK","n":[["Entrepreneurs Direct Link LLC",1]],"x":{"sbs":{"r":1,"i":["373680"],"z":["11206"],"p":["MBE","WBE"]}}}
 ]}

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "version": "property_cross_domain_v1",
-  "generated_at": "2026-12-01T17:58:27.814Z",
+  "generated_at": "2026-12-03T14:40:35.169Z",
   "property_observation_count": 133,
   "by_bbl": {
     "1000730008": {
@@ -10251,20 +10251,6 @@
           "href": "#notice/20140206104"
         },
         {
-          "request_id": "20140128114",
-          "subject_ref": "notice:20140128114",
-          "label": "property disposition",
-          "when": "2014-03-12T01:00:00.000",
-          "date_basis": "City Record event/start date",
-          "agency_name": "Housing Preservation and Development",
-          "disposition_stage": "hearing",
-          "source": "City Record Online",
-          "relation": "sits_on_parcel",
-          "confidence": "strong",
-          "method": "exact_bbl_v1",
-          "href": "#notice/20140128114"
-        },
-        {
           "request_id": "20140128115",
           "subject_ref": "notice:20140128115",
           "label": "Property Disposition",
@@ -10277,6 +10263,20 @@
           "confidence": "strong",
           "method": "exact_bbl_v1",
           "href": "#notice/20140128115"
+        },
+        {
+          "request_id": "20140128114",
+          "subject_ref": "notice:20140128114",
+          "label": "property disposition",
+          "when": "2014-03-12T01:00:00.000",
+          "date_basis": "City Record event/start date",
+          "agency_name": "Housing Preservation and Development",
+          "disposition_stage": "hearing",
+          "source": "City Record Online",
+          "relation": "sits_on_parcel",
+          "confidence": "strong",
+          "method": "exact_bbl_v1",
+          "href": "#notice/20140128114"
         }
       ],
       "land_projects": [
@@ -15010,6 +15010,462 @@
     },
     {
       "type": "parcel_links_project",
+      "from": "notice:20170801105",
+      "to": "project:P2007X0180",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "bbl": "2023810043",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P2007X0180:2023810043",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P2007X0180",
+        "input_value": "2023810043",
+        "join_key": "bbl",
+        "join_value": "2023810043",
+        "match": "exact",
+        "tier": "deterministic_exact_key",
+        "via_parcel": "bbl:2023810043",
+        "property_request_id": "20170801105"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "project:P2007X0180",
+      "to": "bbl:2023810043",
+      "domain": "land",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P2007X0180:2023810043",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P2007X0180",
+        "input_value": "2023810043",
+        "join_key": "bbl",
+        "join_value": "2023810043",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "parcel_links_project",
+      "from": "notice:20170801105",
+      "to": "project:P2007X0180",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "bbl": "2024180006",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P2007X0180:2024180006",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P2007X0180",
+        "input_value": "2024180006",
+        "join_key": "bbl",
+        "join_value": "2024180006",
+        "match": "exact",
+        "tier": "deterministic_exact_key",
+        "via_parcel": "bbl:2024180006",
+        "property_request_id": "20170801105"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "project:P2007X0180",
+      "to": "bbl:2024180006",
+      "domain": "land",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P2007X0180:2024180006",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P2007X0180",
+        "input_value": "2024180006",
+        "join_key": "bbl",
+        "join_value": "2024180006",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "parcel_links_project",
+      "from": "notice:20170801105",
+      "to": "project:P2002X0112",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "bbl": "2026470043",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P2002X0112:2026470043",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P2002X0112",
+        "input_value": "2026470043",
+        "join_key": "bbl",
+        "join_value": "2026470043",
+        "match": "exact",
+        "tier": "deterministic_exact_key",
+        "via_parcel": "bbl:2026470043",
+        "property_request_id": "20170801105"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "project:P2002X0112",
+      "to": "bbl:2026470043",
+      "domain": "land",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P2002X0112:2026470043",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P2002X0112",
+        "input_value": "2026470043",
+        "join_key": "bbl",
+        "join_value": "2026470043",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "parcel_links_project",
+      "from": "notice:20170801105",
+      "to": "project:P2002X0382",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "bbl": "2026470043",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P2002X0382:2026470043",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P2002X0382",
+        "input_value": "2026470043",
+        "join_key": "bbl",
+        "join_value": "2026470043",
+        "match": "exact",
+        "tier": "deterministic_exact_key",
+        "via_parcel": "bbl:2026470043",
+        "property_request_id": "20170801105"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "project:P2002X0382",
+      "to": "bbl:2026470043",
+      "domain": "land",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P2002X0382:2026470043",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P2002X0382",
+        "input_value": "2026470043",
+        "join_key": "bbl",
+        "join_value": "2026470043",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "parcel_links_project",
+      "from": "notice:20170801105",
+      "to": "project:P2007X0180",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "bbl": "2026470043",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P2007X0180:2026470043",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P2007X0180",
+        "input_value": "2026470043",
+        "join_key": "bbl",
+        "join_value": "2026470043",
+        "match": "exact",
+        "tier": "deterministic_exact_key",
+        "via_parcel": "bbl:2026470043",
+        "property_request_id": "20170801105"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "project:P2007X0180",
+      "to": "bbl:2026470043",
+      "domain": "land",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P2007X0180:2026470043",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P2007X0180",
+        "input_value": "2026470043",
+        "join_key": "bbl",
+        "join_value": "2026470043",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "parcel_links_project",
+      "from": "notice:20170801105",
+      "to": "project:P2002X0112",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "bbl": "2026470044",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P2002X0112:2026470044",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P2002X0112",
+        "input_value": "2026470044",
+        "join_key": "bbl",
+        "join_value": "2026470044",
+        "match": "exact",
+        "tier": "deterministic_exact_key",
+        "via_parcel": "bbl:2026470044",
+        "property_request_id": "20170801105"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "project:P2002X0112",
+      "to": "bbl:2026470044",
+      "domain": "land",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P2002X0112:2026470044",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P2002X0112",
+        "input_value": "2026470044",
+        "join_key": "bbl",
+        "join_value": "2026470044",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "parcel_links_project",
+      "from": "notice:20170801105",
+      "to": "project:P2002X0382",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "bbl": "2026470044",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P2002X0382:2026470044",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P2002X0382",
+        "input_value": "2026470044",
+        "join_key": "bbl",
+        "join_value": "2026470044",
+        "match": "exact",
+        "tier": "deterministic_exact_key",
+        "via_parcel": "bbl:2026470044",
+        "property_request_id": "20170801105"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "project:P2002X0382",
+      "to": "bbl:2026470044",
+      "domain": "land",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P2002X0382:2026470044",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P2002X0382",
+        "input_value": "2026470044",
+        "join_key": "bbl",
+        "join_value": "2026470044",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "parcel_links_project",
+      "from": "notice:20170801105",
+      "to": "project:P2007X0180",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "bbl": "2026470044",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P2007X0180:2026470044",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P2007X0180",
+        "input_value": "2026470044",
+        "join_key": "bbl",
+        "join_value": "2026470044",
+        "match": "exact",
+        "tier": "deterministic_exact_key",
+        "via_parcel": "bbl:2026470044",
+        "property_request_id": "20170801105"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "project:P2007X0180",
+      "to": "bbl:2026470044",
+      "domain": "land",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P2007X0180:2026470044",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P2007X0180",
+        "input_value": "2026470044",
+        "join_key": "bbl",
+        "join_value": "2026470044",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "parcel_links_project",
       "from": "notice:20170801103",
       "to": "project:2022M0210",
       "domain": "property",
@@ -15514,462 +15970,6 @@
         "input_value": "3016990043",
         "join_key": "bbl",
         "join_value": "3016990043",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "parcel_links_project",
-      "from": "notice:20170801105",
-      "to": "project:P2007X0180",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "bbl": "2023810043",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P2007X0180:2023810043",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P2007X0180",
-        "input_value": "2023810043",
-        "join_key": "bbl",
-        "join_value": "2023810043",
-        "match": "exact",
-        "tier": "deterministic_exact_key",
-        "via_parcel": "bbl:2023810043",
-        "property_request_id": "20170801105"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "project:P2007X0180",
-      "to": "bbl:2023810043",
-      "domain": "land",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P2007X0180:2023810043",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P2007X0180",
-        "input_value": "2023810043",
-        "join_key": "bbl",
-        "join_value": "2023810043",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "parcel_links_project",
-      "from": "notice:20170801105",
-      "to": "project:P2007X0180",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "bbl": "2024180006",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P2007X0180:2024180006",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P2007X0180",
-        "input_value": "2024180006",
-        "join_key": "bbl",
-        "join_value": "2024180006",
-        "match": "exact",
-        "tier": "deterministic_exact_key",
-        "via_parcel": "bbl:2024180006",
-        "property_request_id": "20170801105"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "project:P2007X0180",
-      "to": "bbl:2024180006",
-      "domain": "land",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P2007X0180:2024180006",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P2007X0180",
-        "input_value": "2024180006",
-        "join_key": "bbl",
-        "join_value": "2024180006",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "parcel_links_project",
-      "from": "notice:20170801105",
-      "to": "project:P2002X0112",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "bbl": "2026470043",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P2002X0112:2026470043",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P2002X0112",
-        "input_value": "2026470043",
-        "join_key": "bbl",
-        "join_value": "2026470043",
-        "match": "exact",
-        "tier": "deterministic_exact_key",
-        "via_parcel": "bbl:2026470043",
-        "property_request_id": "20170801105"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "project:P2002X0112",
-      "to": "bbl:2026470043",
-      "domain": "land",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P2002X0112:2026470043",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P2002X0112",
-        "input_value": "2026470043",
-        "join_key": "bbl",
-        "join_value": "2026470043",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "parcel_links_project",
-      "from": "notice:20170801105",
-      "to": "project:P2002X0382",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "bbl": "2026470043",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P2002X0382:2026470043",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P2002X0382",
-        "input_value": "2026470043",
-        "join_key": "bbl",
-        "join_value": "2026470043",
-        "match": "exact",
-        "tier": "deterministic_exact_key",
-        "via_parcel": "bbl:2026470043",
-        "property_request_id": "20170801105"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "project:P2002X0382",
-      "to": "bbl:2026470043",
-      "domain": "land",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P2002X0382:2026470043",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P2002X0382",
-        "input_value": "2026470043",
-        "join_key": "bbl",
-        "join_value": "2026470043",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "parcel_links_project",
-      "from": "notice:20170801105",
-      "to": "project:P2007X0180",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "bbl": "2026470043",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P2007X0180:2026470043",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P2007X0180",
-        "input_value": "2026470043",
-        "join_key": "bbl",
-        "join_value": "2026470043",
-        "match": "exact",
-        "tier": "deterministic_exact_key",
-        "via_parcel": "bbl:2026470043",
-        "property_request_id": "20170801105"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "project:P2007X0180",
-      "to": "bbl:2026470043",
-      "domain": "land",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P2007X0180:2026470043",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P2007X0180",
-        "input_value": "2026470043",
-        "join_key": "bbl",
-        "join_value": "2026470043",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "parcel_links_project",
-      "from": "notice:20170801105",
-      "to": "project:P2002X0112",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "bbl": "2026470044",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P2002X0112:2026470044",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P2002X0112",
-        "input_value": "2026470044",
-        "join_key": "bbl",
-        "join_value": "2026470044",
-        "match": "exact",
-        "tier": "deterministic_exact_key",
-        "via_parcel": "bbl:2026470044",
-        "property_request_id": "20170801105"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "project:P2002X0112",
-      "to": "bbl:2026470044",
-      "domain": "land",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P2002X0112:2026470044",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P2002X0112",
-        "input_value": "2026470044",
-        "join_key": "bbl",
-        "join_value": "2026470044",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "parcel_links_project",
-      "from": "notice:20170801105",
-      "to": "project:P2002X0382",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "bbl": "2026470044",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P2002X0382:2026470044",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P2002X0382",
-        "input_value": "2026470044",
-        "join_key": "bbl",
-        "join_value": "2026470044",
-        "match": "exact",
-        "tier": "deterministic_exact_key",
-        "via_parcel": "bbl:2026470044",
-        "property_request_id": "20170801105"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "project:P2002X0382",
-      "to": "bbl:2026470044",
-      "domain": "land",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P2002X0382:2026470044",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P2002X0382",
-        "input_value": "2026470044",
-        "join_key": "bbl",
-        "join_value": "2026470044",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "parcel_links_project",
-      "from": "notice:20170801105",
-      "to": "project:P2007X0180",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "bbl": "2026470044",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P2007X0180:2026470044",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P2007X0180",
-        "input_value": "2026470044",
-        "join_key": "bbl",
-        "join_value": "2026470044",
-        "match": "exact",
-        "tier": "deterministic_exact_key",
-        "via_parcel": "bbl:2026470044",
-        "property_request_id": "20170801105"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "project:P2007X0180",
-      "to": "bbl:2026470044",
-      "domain": "land",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P2007X0180:2026470044",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P2007X0180",
-        "input_value": "2026470044",
-        "join_key": "bbl",
-        "join_value": "2026470044",
         "match": "exact",
         "tier": "deterministic_exact_key"
       },
@@ -17062,29 +17062,29 @@
     },
     {
       "type": "parcel_links_project",
-      "from": "notice:20170515104",
-      "to": "project:P2012M0292",
+      "from": "notice:20170512109",
+      "to": "project:P2017M0068",
       "domain": "property",
       "confidence": "strong",
       "method": "exact_bbl_v1",
       "method_version": "1.0.0",
-      "bbl": "1003540001",
+      "bbl": "1016350001",
       "provenance": {
         "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P2012M0292:1003540001",
+        "source_record_id": "zap-bbl:P2017M0068:1016350001",
         "source_fields": [
           "bbl",
           "project_id"
         ],
         "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P2012M0292",
-        "input_value": "1003540001",
+        "source_url": "https://zap.planning.nyc.gov/projects/P2017M0068",
+        "input_value": "1016350001",
         "join_key": "bbl",
-        "join_value": "1003540001",
+        "join_value": "1016350001",
         "match": "exact",
         "tier": "deterministic_exact_key",
-        "via_parcel": "bbl:1003540001",
-        "property_request_id": "20170515104"
+        "via_parcel": "bbl:1016350001",
+        "property_request_id": "20170512109"
       },
       "tier": "deterministic_exact_key",
       "tier_version": "1",
@@ -17092,24 +17092,24 @@
     },
     {
       "type": "sits_on_parcel",
-      "from": "project:P2012M0292",
-      "to": "bbl:1003540001",
+      "from": "project:P2017M0068",
+      "to": "bbl:1016350001",
       "domain": "land",
       "confidence": "strong",
       "method": "exact_bbl_v1",
       "method_version": "1.0.0",
       "provenance": {
         "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P2012M0292:1003540001",
+        "source_record_id": "zap-bbl:P2017M0068:1016350001",
         "source_fields": [
           "bbl",
           "project_id"
         ],
         "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P2012M0292",
-        "input_value": "1003540001",
+        "source_url": "https://zap.planning.nyc.gov/projects/P2017M0068",
+        "input_value": "1016350001",
         "join_key": "bbl",
-        "join_value": "1003540001",
+        "join_value": "1016350001",
         "match": "exact",
         "tier": "deterministic_exact_key"
       },
@@ -17290,29 +17290,29 @@
     },
     {
       "type": "parcel_links_project",
-      "from": "notice:20170512109",
-      "to": "project:P2017M0068",
+      "from": "notice:20170515104",
+      "to": "project:P2012M0292",
       "domain": "property",
       "confidence": "strong",
       "method": "exact_bbl_v1",
       "method_version": "1.0.0",
-      "bbl": "1016350001",
+      "bbl": "1003540001",
       "provenance": {
         "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P2017M0068:1016350001",
+        "source_record_id": "zap-bbl:P2012M0292:1003540001",
         "source_fields": [
           "bbl",
           "project_id"
         ],
         "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P2017M0068",
-        "input_value": "1016350001",
+        "source_url": "https://zap.planning.nyc.gov/projects/P2012M0292",
+        "input_value": "1003540001",
         "join_key": "bbl",
-        "join_value": "1016350001",
+        "join_value": "1003540001",
         "match": "exact",
         "tier": "deterministic_exact_key",
-        "via_parcel": "bbl:1016350001",
-        "property_request_id": "20170512109"
+        "via_parcel": "bbl:1003540001",
+        "property_request_id": "20170515104"
       },
       "tier": "deterministic_exact_key",
       "tier_version": "1",
@@ -17320,24 +17320,24 @@
     },
     {
       "type": "sits_on_parcel",
-      "from": "project:P2017M0068",
-      "to": "bbl:1016350001",
+      "from": "project:P2012M0292",
+      "to": "bbl:1003540001",
       "domain": "land",
       "confidence": "strong",
       "method": "exact_bbl_v1",
       "method_version": "1.0.0",
       "provenance": {
         "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P2017M0068:1016350001",
+        "source_record_id": "zap-bbl:P2012M0292:1003540001",
         "source_fields": [
           "bbl",
           "project_id"
         ],
         "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P2017M0068",
-        "input_value": "1016350001",
+        "source_url": "https://zap.planning.nyc.gov/projects/P2012M0292",
+        "input_value": "1003540001",
         "join_key": "bbl",
-        "join_value": "1016350001",
+        "join_value": "1003540001",
         "match": "exact",
         "tier": "deterministic_exact_key"
       },
@@ -18259,234 +18259,6 @@
     },
     {
       "type": "parcel_links_project",
-      "from": "notice:20170126112",
-      "to": "project:P1991M0242",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "bbl": "1019550016",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P1991M0242:1019550016",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P1991M0242",
-        "input_value": "1019550016",
-        "join_key": "bbl",
-        "join_value": "1019550016",
-        "match": "exact",
-        "tier": "deterministic_exact_key",
-        "via_parcel": "bbl:1019550016",
-        "property_request_id": "20170126112"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "project:P1991M0242",
-      "to": "bbl:1019550016",
-      "domain": "land",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P1991M0242:1019550016",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P1991M0242",
-        "input_value": "1019550016",
-        "join_key": "bbl",
-        "join_value": "1019550016",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "parcel_links_project",
-      "from": "notice:20170126112",
-      "to": "project:P1993M0176",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "bbl": "1019550016",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P1993M0176:1019550016",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P1993M0176",
-        "input_value": "1019550016",
-        "join_key": "bbl",
-        "join_value": "1019550016",
-        "match": "exact",
-        "tier": "deterministic_exact_key",
-        "via_parcel": "bbl:1019550016",
-        "property_request_id": "20170126112"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "project:P1993M0176",
-      "to": "bbl:1019550016",
-      "domain": "land",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P1993M0176:1019550016",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P1993M0176",
-        "input_value": "1019550016",
-        "join_key": "bbl",
-        "join_value": "1019550016",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "parcel_links_project",
-      "from": "notice:20170126112",
-      "to": "project:P2015M0428",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "bbl": "1019550016",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P2015M0428:1019550016",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P2015M0428",
-        "input_value": "1019550016",
-        "join_key": "bbl",
-        "join_value": "1019550016",
-        "match": "exact",
-        "tier": "deterministic_exact_key",
-        "via_parcel": "bbl:1019550016",
-        "property_request_id": "20170126112"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "project:P2015M0428",
-      "to": "bbl:1019550016",
-      "domain": "land",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P2015M0428:1019550016",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P2015M0428",
-        "input_value": "1019550016",
-        "join_key": "bbl",
-        "join_value": "1019550016",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "parcel_links_project",
-      "from": "notice:20170126112",
-      "to": "project:2022M0363",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "bbl": "1019557503",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:2022M0363:1019557503",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/2022M0363",
-        "input_value": "1019557503",
-        "join_key": "bbl",
-        "join_value": "1019557503",
-        "match": "exact",
-        "tier": "deterministic_exact_key",
-        "via_parcel": "bbl:1019557503",
-        "property_request_id": "20170126112"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "project:2022M0363",
-      "to": "bbl:1019557503",
-      "domain": "land",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:2022M0363:1019557503",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/2022M0363",
-        "input_value": "1019557503",
-        "join_key": "bbl",
-        "join_value": "1019557503",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "parcel_links_project",
       "from": "notice:20170126108",
       "to": "project:P1999M0005",
       "domain": "property",
@@ -18763,6 +18535,234 @@
         "input_value": "1019150036",
         "join_key": "bbl",
         "join_value": "1019150036",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "parcel_links_project",
+      "from": "notice:20170126112",
+      "to": "project:P1991M0242",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "bbl": "1019550016",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P1991M0242:1019550016",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P1991M0242",
+        "input_value": "1019550016",
+        "join_key": "bbl",
+        "join_value": "1019550016",
+        "match": "exact",
+        "tier": "deterministic_exact_key",
+        "via_parcel": "bbl:1019550016",
+        "property_request_id": "20170126112"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "project:P1991M0242",
+      "to": "bbl:1019550016",
+      "domain": "land",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P1991M0242:1019550016",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P1991M0242",
+        "input_value": "1019550016",
+        "join_key": "bbl",
+        "join_value": "1019550016",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "parcel_links_project",
+      "from": "notice:20170126112",
+      "to": "project:P1993M0176",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "bbl": "1019550016",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P1993M0176:1019550016",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P1993M0176",
+        "input_value": "1019550016",
+        "join_key": "bbl",
+        "join_value": "1019550016",
+        "match": "exact",
+        "tier": "deterministic_exact_key",
+        "via_parcel": "bbl:1019550016",
+        "property_request_id": "20170126112"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "project:P1993M0176",
+      "to": "bbl:1019550016",
+      "domain": "land",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P1993M0176:1019550016",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P1993M0176",
+        "input_value": "1019550016",
+        "join_key": "bbl",
+        "join_value": "1019550016",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "parcel_links_project",
+      "from": "notice:20170126112",
+      "to": "project:P2015M0428",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "bbl": "1019550016",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P2015M0428:1019550016",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P2015M0428",
+        "input_value": "1019550016",
+        "join_key": "bbl",
+        "join_value": "1019550016",
+        "match": "exact",
+        "tier": "deterministic_exact_key",
+        "via_parcel": "bbl:1019550016",
+        "property_request_id": "20170126112"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "project:P2015M0428",
+      "to": "bbl:1019550016",
+      "domain": "land",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P2015M0428:1019550016",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P2015M0428",
+        "input_value": "1019550016",
+        "join_key": "bbl",
+        "join_value": "1019550016",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "parcel_links_project",
+      "from": "notice:20170126112",
+      "to": "project:2022M0363",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "bbl": "1019557503",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:2022M0363:1019557503",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/2022M0363",
+        "input_value": "1019557503",
+        "join_key": "bbl",
+        "join_value": "1019557503",
+        "match": "exact",
+        "tier": "deterministic_exact_key",
+        "via_parcel": "bbl:1019557503",
+        "property_request_id": "20170126112"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "project:2022M0363",
+      "to": "bbl:1019557503",
+      "domain": "land",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:2022M0363:1019557503",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/2022M0363",
+        "input_value": "1019557503",
+        "join_key": "bbl",
+        "join_value": "1019557503",
         "match": "exact",
         "tier": "deterministic_exact_key"
       },
@@ -22249,63 +22249,6 @@
     },
     {
       "type": "parcel_links_project",
-      "from": "notice:20150814106",
-      "to": "project:P2004K0080",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "bbl": "3003890028",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P2004K0080:3003890028",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P2004K0080",
-        "input_value": "3003890028",
-        "join_key": "bbl",
-        "join_value": "3003890028",
-        "match": "exact",
-        "tier": "deterministic_exact_key",
-        "via_parcel": "bbl:3003890028",
-        "property_request_id": "20150814106"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "project:P2004K0080",
-      "to": "bbl:3003890028",
-      "domain": "land",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P2004K0080:3003890028",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P2004K0080",
-        "input_value": "3003890028",
-        "join_key": "bbl",
-        "join_value": "3003890028",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "parcel_links_project",
       "from": "notice:20150814110",
       "to": "project:P2014M0451",
       "domain": "property",
@@ -22354,6 +22297,63 @@
         "input_value": "1003470071",
         "join_key": "bbl",
         "join_value": "1003470071",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "parcel_links_project",
+      "from": "notice:20150814106",
+      "to": "project:P2004K0080",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "bbl": "3003890028",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P2004K0080:3003890028",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P2004K0080",
+        "input_value": "3003890028",
+        "join_key": "bbl",
+        "join_value": "3003890028",
+        "match": "exact",
+        "tier": "deterministic_exact_key",
+        "via_parcel": "bbl:3003890028",
+        "property_request_id": "20150814106"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "project:P2004K0080",
+      "to": "bbl:3003890028",
+      "domain": "land",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P2004K0080:3003890028",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P2004K0080",
+        "input_value": "3003890028",
+        "join_key": "bbl",
+        "join_value": "3003890028",
         "match": "exact",
         "tier": "deterministic_exact_key"
       },
@@ -22933,6 +22933,63 @@
     },
     {
       "type": "parcel_links_project",
+      "from": "notice:20150421105",
+      "to": "project:P2011X0142",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "bbl": "2030140045",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P2011X0142:2030140045",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P2011X0142",
+        "input_value": "2030140045",
+        "join_key": "bbl",
+        "join_value": "2030140045",
+        "match": "exact",
+        "tier": "deterministic_exact_key",
+        "via_parcel": "bbl:2030140045",
+        "property_request_id": "20150421105"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "project:P2011X0142",
+      "to": "bbl:2030140045",
+      "domain": "land",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P2011X0142:2030140045",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P2011X0142",
+        "input_value": "2030140045",
+        "join_key": "bbl",
+        "join_value": "2030140045",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "parcel_links_project",
       "from": "notice:20150421106",
       "to": "project:P1998X0391",
       "domain": "property",
@@ -23038,63 +23095,6 @@
         "input_value": "2025180031",
         "join_key": "bbl",
         "join_value": "2025180031",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "parcel_links_project",
-      "from": "notice:20150421105",
-      "to": "project:P2011X0142",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "bbl": "2030140045",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P2011X0142:2030140045",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P2011X0142",
-        "input_value": "2030140045",
-        "join_key": "bbl",
-        "join_value": "2030140045",
-        "match": "exact",
-        "tier": "deterministic_exact_key",
-        "via_parcel": "bbl:2030140045",
-        "property_request_id": "20150421105"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "project:P2011X0142",
-      "to": "bbl:2030140045",
-      "domain": "land",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P2011X0142:2030140045",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P2011X0142",
-        "input_value": "2030140045",
-        "join_key": "bbl",
-        "join_value": "2030140045",
         "match": "exact",
         "tier": "deterministic_exact_key"
       },
@@ -23332,63 +23332,6 @@
     },
     {
       "type": "parcel_links_project",
-      "from": "notice:20150416111",
-      "to": "project:P2014M0451",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "bbl": "1003520001",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P2014M0451:1003520001",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P2014M0451",
-        "input_value": "1003520001",
-        "join_key": "bbl",
-        "join_value": "1003520001",
-        "match": "exact",
-        "tier": "deterministic_exact_key",
-        "via_parcel": "bbl:1003520001",
-        "property_request_id": "20150416111"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "project:P2014M0451",
-      "to": "bbl:1003520001",
-      "domain": "land",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P2014M0451:1003520001",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P2014M0451",
-        "input_value": "1003520001",
-        "join_key": "bbl",
-        "join_value": "1003520001",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "parcel_links_project",
       "from": "notice:20150416112",
       "to": "project:2019M0197",
       "domain": "property",
@@ -23494,6 +23437,63 @@
         "input_value": "1003467501",
         "join_key": "bbl",
         "join_value": "1003467501",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "parcel_links_project",
+      "from": "notice:20150416111",
+      "to": "project:P2014M0451",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "bbl": "1003520001",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P2014M0451:1003520001",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P2014M0451",
+        "input_value": "1003520001",
+        "join_key": "bbl",
+        "join_value": "1003520001",
+        "match": "exact",
+        "tier": "deterministic_exact_key",
+        "via_parcel": "bbl:1003520001",
+        "property_request_id": "20150416111"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "project:P2014M0451",
+      "to": "bbl:1003520001",
+      "domain": "land",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P2014M0451:1003520001",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P2014M0451",
+        "input_value": "1003520001",
+        "join_key": "bbl",
+        "join_value": "1003520001",
         "match": "exact",
         "tier": "deterministic_exact_key"
       },
@@ -28975,6 +28975,348 @@
     },
     {
       "type": "parcel_links_project",
+      "from": "notice:20140128115",
+      "to": "project:P1992K0274",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "bbl": "3052950004",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P1992K0274:3052950004",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P1992K0274",
+        "input_value": "3052950004",
+        "join_key": "bbl",
+        "join_value": "3052950004",
+        "match": "exact",
+        "tier": "deterministic_exact_key",
+        "via_parcel": "bbl:3052950004",
+        "property_request_id": "20140128115"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "project:P1992K0274",
+      "to": "bbl:3052950004",
+      "domain": "land",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P1992K0274:3052950004",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P1992K0274",
+        "input_value": "3052950004",
+        "join_key": "bbl",
+        "join_value": "3052950004",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "parcel_links_project",
+      "from": "notice:20140128115",
+      "to": "project:P2000K0076",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "bbl": "3052950004",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P2000K0076:3052950004",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P2000K0076",
+        "input_value": "3052950004",
+        "join_key": "bbl",
+        "join_value": "3052950004",
+        "match": "exact",
+        "tier": "deterministic_exact_key",
+        "via_parcel": "bbl:3052950004",
+        "property_request_id": "20140128115"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "project:P2000K0076",
+      "to": "bbl:3052950004",
+      "domain": "land",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P2000K0076:3052950004",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P2000K0076",
+        "input_value": "3052950004",
+        "join_key": "bbl",
+        "join_value": "3052950004",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "parcel_links_project",
+      "from": "notice:20140128115",
+      "to": "project:P2001K0116",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "bbl": "3052950004",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P2001K0116:3052950004",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P2001K0116",
+        "input_value": "3052950004",
+        "join_key": "bbl",
+        "join_value": "3052950004",
+        "match": "exact",
+        "tier": "deterministic_exact_key",
+        "via_parcel": "bbl:3052950004",
+        "property_request_id": "20140128115"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "project:P2001K0116",
+      "to": "bbl:3052950004",
+      "domain": "land",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P2001K0116:3052950004",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P2001K0116",
+        "input_value": "3052950004",
+        "join_key": "bbl",
+        "join_value": "3052950004",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "parcel_links_project",
+      "from": "notice:20140128114",
+      "to": "project:P1992K0274",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "bbl": "3052950004",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P1992K0274:3052950004",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P1992K0274",
+        "input_value": "3052950004",
+        "join_key": "bbl",
+        "join_value": "3052950004",
+        "match": "exact",
+        "tier": "deterministic_exact_key",
+        "via_parcel": "bbl:3052950004",
+        "property_request_id": "20140128114"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "project:P1992K0274",
+      "to": "bbl:3052950004",
+      "domain": "land",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P1992K0274:3052950004",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P1992K0274",
+        "input_value": "3052950004",
+        "join_key": "bbl",
+        "join_value": "3052950004",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "parcel_links_project",
+      "from": "notice:20140128114",
+      "to": "project:P2000K0076",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "bbl": "3052950004",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P2000K0076:3052950004",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P2000K0076",
+        "input_value": "3052950004",
+        "join_key": "bbl",
+        "join_value": "3052950004",
+        "match": "exact",
+        "tier": "deterministic_exact_key",
+        "via_parcel": "bbl:3052950004",
+        "property_request_id": "20140128114"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "project:P2000K0076",
+      "to": "bbl:3052950004",
+      "domain": "land",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P2000K0076:3052950004",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P2000K0076",
+        "input_value": "3052950004",
+        "join_key": "bbl",
+        "join_value": "3052950004",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "parcel_links_project",
+      "from": "notice:20140128114",
+      "to": "project:P2001K0116",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "bbl": "3052950004",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P2001K0116:3052950004",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P2001K0116",
+        "input_value": "3052950004",
+        "join_key": "bbl",
+        "join_value": "3052950004",
+        "match": "exact",
+        "tier": "deterministic_exact_key",
+        "via_parcel": "bbl:3052950004",
+        "property_request_id": "20140128114"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "project:P2001K0116",
+      "to": "bbl:3052950004",
+      "domain": "land",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "zap-bbl",
+        "source_record_id": "zap-bbl:P2001K0116:3052950004",
+        "source_fields": [
+          "bbl",
+          "project_id"
+        ],
+        "basis": "exact_bbl",
+        "source_url": "https://zap.planning.nyc.gov/projects/P2001K0116",
+        "input_value": "3052950004",
+        "join_key": "bbl",
+        "join_value": "3052950004",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "property_cross_domain_v1"
+    },
+    {
+      "type": "parcel_links_project",
       "from": "notice:20140128113",
       "to": "project:P2014K0044",
       "domain": "property",
@@ -29023,348 +29365,6 @@
         "input_value": "3014470001",
         "join_key": "bbl",
         "join_value": "3014470001",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "parcel_links_project",
-      "from": "notice:20140128114",
-      "to": "project:P1992K0274",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "bbl": "3052950004",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P1992K0274:3052950004",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P1992K0274",
-        "input_value": "3052950004",
-        "join_key": "bbl",
-        "join_value": "3052950004",
-        "match": "exact",
-        "tier": "deterministic_exact_key",
-        "via_parcel": "bbl:3052950004",
-        "property_request_id": "20140128114"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "project:P1992K0274",
-      "to": "bbl:3052950004",
-      "domain": "land",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P1992K0274:3052950004",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P1992K0274",
-        "input_value": "3052950004",
-        "join_key": "bbl",
-        "join_value": "3052950004",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "parcel_links_project",
-      "from": "notice:20140128114",
-      "to": "project:P2000K0076",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "bbl": "3052950004",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P2000K0076:3052950004",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P2000K0076",
-        "input_value": "3052950004",
-        "join_key": "bbl",
-        "join_value": "3052950004",
-        "match": "exact",
-        "tier": "deterministic_exact_key",
-        "via_parcel": "bbl:3052950004",
-        "property_request_id": "20140128114"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "project:P2000K0076",
-      "to": "bbl:3052950004",
-      "domain": "land",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P2000K0076:3052950004",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P2000K0076",
-        "input_value": "3052950004",
-        "join_key": "bbl",
-        "join_value": "3052950004",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "parcel_links_project",
-      "from": "notice:20140128114",
-      "to": "project:P2001K0116",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "bbl": "3052950004",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P2001K0116:3052950004",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P2001K0116",
-        "input_value": "3052950004",
-        "join_key": "bbl",
-        "join_value": "3052950004",
-        "match": "exact",
-        "tier": "deterministic_exact_key",
-        "via_parcel": "bbl:3052950004",
-        "property_request_id": "20140128114"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "project:P2001K0116",
-      "to": "bbl:3052950004",
-      "domain": "land",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P2001K0116:3052950004",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P2001K0116",
-        "input_value": "3052950004",
-        "join_key": "bbl",
-        "join_value": "3052950004",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "parcel_links_project",
-      "from": "notice:20140128115",
-      "to": "project:P1992K0274",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "bbl": "3052950004",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P1992K0274:3052950004",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P1992K0274",
-        "input_value": "3052950004",
-        "join_key": "bbl",
-        "join_value": "3052950004",
-        "match": "exact",
-        "tier": "deterministic_exact_key",
-        "via_parcel": "bbl:3052950004",
-        "property_request_id": "20140128115"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "project:P1992K0274",
-      "to": "bbl:3052950004",
-      "domain": "land",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P1992K0274:3052950004",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P1992K0274",
-        "input_value": "3052950004",
-        "join_key": "bbl",
-        "join_value": "3052950004",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "parcel_links_project",
-      "from": "notice:20140128115",
-      "to": "project:P2000K0076",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "bbl": "3052950004",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P2000K0076:3052950004",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P2000K0076",
-        "input_value": "3052950004",
-        "join_key": "bbl",
-        "join_value": "3052950004",
-        "match": "exact",
-        "tier": "deterministic_exact_key",
-        "via_parcel": "bbl:3052950004",
-        "property_request_id": "20140128115"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "project:P2000K0076",
-      "to": "bbl:3052950004",
-      "domain": "land",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P2000K0076:3052950004",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P2000K0076",
-        "input_value": "3052950004",
-        "join_key": "bbl",
-        "join_value": "3052950004",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "parcel_links_project",
-      "from": "notice:20140128115",
-      "to": "project:P2001K0116",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "bbl": "3052950004",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P2001K0116:3052950004",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P2001K0116",
-        "input_value": "3052950004",
-        "join_key": "bbl",
-        "join_value": "3052950004",
-        "match": "exact",
-        "tier": "deterministic_exact_key",
-        "via_parcel": "bbl:3052950004",
-        "property_request_id": "20140128115"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "property_cross_domain_v1"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "project:P2001K0116",
-      "to": "bbl:3052950004",
-      "domain": "land",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "zap-bbl",
-        "source_record_id": "zap-bbl:P2001K0116:3052950004",
-        "source_fields": [
-          "bbl",
-          "project_id"
-        ],
-        "basis": "exact_bbl",
-        "source_url": "https://zap.planning.nyc.gov/projects/P2001K0116",
-        "input_value": "3052950004",
-        "join_key": "bbl",
-        "join_value": "3052950004",
         "match": "exact",
         "tier": "deterministic_exact_key"
       },
@@ -32833,6 +32833,53 @@
     },
     {
       "type": "published_by_agency",
+      "from": "notice:20170901115",
+      "to": "agency:id:housing-preservation-and-development",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "agency_canonical_v1",
+      "method_version": "1",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20170901115",
+        "source_fields": [
+          "agency_name"
+        ],
+        "basis": "property_agency_name",
+        "observed_at": "2017-10-11T10:00:00.000",
+        "input_value": "Housing Preservation and Development"
+      },
+      "layer": "cross_domain_object_link_v2"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "notice:20170901115",
+      "to": "bbl:4104110006",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20170901115",
+        "source_fields": [
+          "property_location.bbls",
+          "tax_lots"
+        ],
+        "basis": "exact_bbl",
+        "observed_at": "2017-10-11T10:00:00.000",
+        "input_value": "4104110006",
+        "join_key": "bbl",
+        "join_value": "4104110006",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "cross_domain_object_link_v2"
+    },
+    {
+      "type": "published_by_agency",
       "from": "notice:20170901116",
       "to": "agency:id:housing-preservation-and-development",
       "domain": "property",
@@ -32907,7 +32954,7 @@
     },
     {
       "type": "published_by_agency",
-      "from": "notice:20170901115",
+      "from": "notice:20170807103",
       "to": "agency:id:housing-preservation-and-development",
       "domain": "property",
       "confidence": "strong",
@@ -32915,19 +32962,19 @@
       "method_version": "1",
       "provenance": {
         "source_system": "city_record",
-        "source_record_id": "city_record:20170901115",
+        "source_record_id": "city_record:20170807103",
         "source_fields": [
           "agency_name"
         ],
         "basis": "property_agency_name",
-        "observed_at": "2017-10-11T10:00:00.000",
+        "observed_at": "2017-09-13T10:00:00.000",
         "input_value": "Housing Preservation and Development"
       },
       "layer": "cross_domain_object_link_v2"
     },
     {
       "type": "sits_on_parcel",
-      "from": "notice:20170901115",
+      "from": "notice:20170807103",
       "to": "bbl:4104110006",
       "domain": "property",
       "confidence": "strong",
@@ -32935,13 +32982,13 @@
       "method_version": "1.0.0",
       "provenance": {
         "source_system": "city_record",
-        "source_record_id": "city_record:20170901115",
+        "source_record_id": "city_record:20170807103",
         "source_fields": [
           "property_location.bbls",
           "tax_lots"
         ],
         "basis": "exact_bbl",
-        "observed_at": "2017-10-11T10:00:00.000",
+        "observed_at": "2017-09-13T10:00:00.000",
         "input_value": "4104110006",
         "join_key": "bbl",
         "join_value": "4104110006",
@@ -33019,181 +33066,6 @@
         "input_value": "4119760045",
         "join_key": "bbl",
         "join_value": "4119760045",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "cross_domain_object_link_v2"
-    },
-    {
-      "type": "published_by_agency",
-      "from": "notice:20170807103",
-      "to": "agency:id:housing-preservation-and-development",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "agency_canonical_v1",
-      "method_version": "1",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20170807103",
-        "source_fields": [
-          "agency_name"
-        ],
-        "basis": "property_agency_name",
-        "observed_at": "2017-09-13T10:00:00.000",
-        "input_value": "Housing Preservation and Development"
-      },
-      "layer": "cross_domain_object_link_v2"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "notice:20170807103",
-      "to": "bbl:4104110006",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20170807103",
-        "source_fields": [
-          "property_location.bbls",
-          "tax_lots"
-        ],
-        "basis": "exact_bbl",
-        "observed_at": "2017-09-13T10:00:00.000",
-        "input_value": "4104110006",
-        "join_key": "bbl",
-        "join_value": "4104110006",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "cross_domain_object_link_v2"
-    },
-    {
-      "type": "published_by_agency",
-      "from": "notice:20170801103",
-      "to": "agency:id:housing-preservation-and-development",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "agency_canonical_v1",
-      "method_version": "1",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20170801103",
-        "source_fields": [
-          "agency_name"
-        ],
-        "basis": "property_agency_name",
-        "observed_at": "2017-09-13T10:00:00.000",
-        "input_value": "Housing Preservation and Development"
-      },
-      "layer": "cross_domain_object_link_v2"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "notice:20170801103",
-      "to": "bbl:1000750001",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20170801103",
-        "source_fields": [
-          "property_location.bbls",
-          "tax_lots"
-        ],
-        "basis": "exact_bbl",
-        "observed_at": "2017-09-13T10:00:00.000",
-        "input_value": "1000750001",
-        "join_key": "bbl",
-        "join_value": "1000750001",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "cross_domain_object_link_v2"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "notice:20170801103",
-      "to": "bbl:3016990035",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20170801103",
-        "source_fields": [
-          "property_location.bbls",
-          "tax_lots"
-        ],
-        "basis": "exact_bbl",
-        "observed_at": "2017-09-13T10:00:00.000",
-        "input_value": "3016990035",
-        "join_key": "bbl",
-        "join_value": "3016990035",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "cross_domain_object_link_v2"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "notice:20170801103",
-      "to": "bbl:3016990039",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20170801103",
-        "source_fields": [
-          "property_location.bbls",
-          "tax_lots"
-        ],
-        "basis": "exact_bbl",
-        "observed_at": "2017-09-13T10:00:00.000",
-        "input_value": "3016990039",
-        "join_key": "bbl",
-        "join_value": "3016990039",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "cross_domain_object_link_v2"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "notice:20170801103",
-      "to": "bbl:3016990043",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20170801103",
-        "source_fields": [
-          "property_location.bbls",
-          "tax_lots"
-        ],
-        "basis": "exact_bbl",
-        "observed_at": "2017-09-13T10:00:00.000",
-        "input_value": "3016990043",
-        "join_key": "bbl",
-        "join_value": "3016990043",
         "match": "exact",
         "tier": "deterministic_exact_key"
       },
@@ -33349,6 +33221,134 @@
         "input_value": "2026470044",
         "join_key": "bbl",
         "join_value": "2026470044",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "cross_domain_object_link_v2"
+    },
+    {
+      "type": "published_by_agency",
+      "from": "notice:20170801103",
+      "to": "agency:id:housing-preservation-and-development",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "agency_canonical_v1",
+      "method_version": "1",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20170801103",
+        "source_fields": [
+          "agency_name"
+        ],
+        "basis": "property_agency_name",
+        "observed_at": "2017-09-13T10:00:00.000",
+        "input_value": "Housing Preservation and Development"
+      },
+      "layer": "cross_domain_object_link_v2"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "notice:20170801103",
+      "to": "bbl:1000750001",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20170801103",
+        "source_fields": [
+          "property_location.bbls",
+          "tax_lots"
+        ],
+        "basis": "exact_bbl",
+        "observed_at": "2017-09-13T10:00:00.000",
+        "input_value": "1000750001",
+        "join_key": "bbl",
+        "join_value": "1000750001",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "cross_domain_object_link_v2"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "notice:20170801103",
+      "to": "bbl:3016990035",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20170801103",
+        "source_fields": [
+          "property_location.bbls",
+          "tax_lots"
+        ],
+        "basis": "exact_bbl",
+        "observed_at": "2017-09-13T10:00:00.000",
+        "input_value": "3016990035",
+        "join_key": "bbl",
+        "join_value": "3016990035",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "cross_domain_object_link_v2"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "notice:20170801103",
+      "to": "bbl:3016990039",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20170801103",
+        "source_fields": [
+          "property_location.bbls",
+          "tax_lots"
+        ],
+        "basis": "exact_bbl",
+        "observed_at": "2017-09-13T10:00:00.000",
+        "input_value": "3016990039",
+        "join_key": "bbl",
+        "join_value": "3016990039",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "cross_domain_object_link_v2"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "notice:20170801103",
+      "to": "bbl:3016990043",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20170801103",
+        "source_fields": [
+          "property_location.bbls",
+          "tax_lots"
+        ],
+        "basis": "exact_bbl",
+        "observed_at": "2017-09-13T10:00:00.000",
+        "input_value": "3016990043",
+        "join_key": "bbl",
+        "join_value": "3016990043",
         "match": "exact",
         "tier": "deterministic_exact_key"
       },
@@ -33884,7 +33884,7 @@
     },
     {
       "type": "published_by_agency",
-      "from": "notice:20170515104",
+      "from": "notice:20170512109",
       "to": "agency:id:housing-preservation-and-development",
       "domain": "property",
       "confidence": "strong",
@@ -33892,7 +33892,7 @@
       "method_version": "1",
       "provenance": {
         "source_system": "city_record",
-        "source_record_id": "city_record:20170515104",
+        "source_record_id": "city_record:20170512109",
         "source_fields": [
           "agency_name"
         ],
@@ -33904,24 +33904,24 @@
     },
     {
       "type": "sits_on_parcel",
-      "from": "notice:20170515104",
-      "to": "bbl:1003540001",
+      "from": "notice:20170512109",
+      "to": "bbl:1016350001",
       "domain": "property",
       "confidence": "strong",
       "method": "exact_bbl_v1",
       "method_version": "1.0.0",
       "provenance": {
         "source_system": "city_record",
-        "source_record_id": "city_record:20170515104",
+        "source_record_id": "city_record:20170512109",
         "source_fields": [
           "property_location.bbls",
           "tax_lots"
         ],
         "basis": "exact_bbl",
         "observed_at": "2017-06-21T10:00:00.000",
-        "input_value": "1003540001",
+        "input_value": "1016350001",
         "join_key": "bbl",
-        "join_value": "1003540001",
+        "join_value": "1016350001",
         "match": "exact",
         "tier": "deterministic_exact_key"
       },
@@ -33931,71 +33931,24 @@
     },
     {
       "type": "sits_on_parcel",
-      "from": "notice:20170515104",
-      "to": "bbl:1003547502",
+      "from": "notice:20170512109",
+      "to": "bbl:1016357501",
       "domain": "property",
       "confidence": "strong",
       "method": "exact_bbl_v1",
       "method_version": "1.0.0",
       "provenance": {
         "source_system": "city_record",
-        "source_record_id": "city_record:20170515104",
+        "source_record_id": "city_record:20170512109",
         "source_fields": [
           "property_location.bbls",
           "tax_lots"
         ],
         "basis": "exact_bbl",
         "observed_at": "2017-06-21T10:00:00.000",
-        "input_value": "1003547502",
+        "input_value": "1016357501",
         "join_key": "bbl",
-        "join_value": "1003547502",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "cross_domain_object_link_v2"
-    },
-    {
-      "type": "published_by_agency",
-      "from": "notice:20170512101",
-      "to": "agency:id:housing-preservation-and-development",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "agency_canonical_v1",
-      "method_version": "1",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20170512101",
-        "source_fields": [
-          "agency_name"
-        ],
-        "basis": "property_agency_name",
-        "observed_at": "2017-06-21T10:00:00.000",
-        "input_value": "Housing Preservation and Development"
-      },
-      "layer": "cross_domain_object_link_v2"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "notice:20170512101",
-      "to": "bbl:1019540055",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20170512101",
-        "source_fields": [
-          "property_location.bbls",
-          "tax_lots"
-        ],
-        "basis": "exact_bbl",
-        "observed_at": "2017-06-21T10:00:00.000",
-        "input_value": "1019540055",
-        "join_key": "bbl",
-        "join_value": "1019540055",
+        "join_value": "1016357501",
         "match": "exact",
         "tier": "deterministic_exact_key"
       },
@@ -34153,7 +34106,7 @@
     },
     {
       "type": "published_by_agency",
-      "from": "notice:20170512109",
+      "from": "notice:20170512101",
       "to": "agency:id:housing-preservation-and-development",
       "domain": "property",
       "confidence": "strong",
@@ -34161,7 +34114,7 @@
       "method_version": "1",
       "provenance": {
         "source_system": "city_record",
-        "source_record_id": "city_record:20170512109",
+        "source_record_id": "city_record:20170512101",
         "source_fields": [
           "agency_name"
         ],
@@ -34173,24 +34126,71 @@
     },
     {
       "type": "sits_on_parcel",
-      "from": "notice:20170512109",
-      "to": "bbl:1016350001",
+      "from": "notice:20170512101",
+      "to": "bbl:1019540055",
       "domain": "property",
       "confidence": "strong",
       "method": "exact_bbl_v1",
       "method_version": "1.0.0",
       "provenance": {
         "source_system": "city_record",
-        "source_record_id": "city_record:20170512109",
+        "source_record_id": "city_record:20170512101",
         "source_fields": [
           "property_location.bbls",
           "tax_lots"
         ],
         "basis": "exact_bbl",
         "observed_at": "2017-06-21T10:00:00.000",
-        "input_value": "1016350001",
+        "input_value": "1019540055",
         "join_key": "bbl",
-        "join_value": "1016350001",
+        "join_value": "1019540055",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "cross_domain_object_link_v2"
+    },
+    {
+      "type": "published_by_agency",
+      "from": "notice:20170515104",
+      "to": "agency:id:housing-preservation-and-development",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "agency_canonical_v1",
+      "method_version": "1",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20170515104",
+        "source_fields": [
+          "agency_name"
+        ],
+        "basis": "property_agency_name",
+        "observed_at": "2017-06-21T10:00:00.000",
+        "input_value": "Housing Preservation and Development"
+      },
+      "layer": "cross_domain_object_link_v2"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "notice:20170515104",
+      "to": "bbl:1003540001",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20170515104",
+        "source_fields": [
+          "property_location.bbls",
+          "tax_lots"
+        ],
+        "basis": "exact_bbl",
+        "observed_at": "2017-06-21T10:00:00.000",
+        "input_value": "1003540001",
+        "join_key": "bbl",
+        "join_value": "1003540001",
         "match": "exact",
         "tier": "deterministic_exact_key"
       },
@@ -34200,24 +34200,24 @@
     },
     {
       "type": "sits_on_parcel",
-      "from": "notice:20170512109",
-      "to": "bbl:1016357501",
+      "from": "notice:20170515104",
+      "to": "bbl:1003547502",
       "domain": "property",
       "confidence": "strong",
       "method": "exact_bbl_v1",
       "method_version": "1.0.0",
       "provenance": {
         "source_system": "city_record",
-        "source_record_id": "city_record:20170512109",
+        "source_record_id": "city_record:20170515104",
         "source_fields": [
           "property_location.bbls",
           "tax_lots"
         ],
         "basis": "exact_bbl",
         "observed_at": "2017-06-21T10:00:00.000",
-        "input_value": "1016357501",
+        "input_value": "1003547502",
         "join_key": "bbl",
-        "join_value": "1016357501",
+        "join_value": "1003547502",
         "match": "exact",
         "tier": "deterministic_exact_key"
       },
@@ -34732,80 +34732,6 @@
     },
     {
       "type": "published_by_agency",
-      "from": "notice:20170126112",
-      "to": "agency:id:housing-preservation-and-development",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "agency_canonical_v1",
-      "method_version": "1",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20170126112",
-        "source_fields": [
-          "agency_name"
-        ],
-        "basis": "property_agency_name",
-        "observed_at": "2017-03-08T10:00:00.000",
-        "input_value": "Housing Preservation and Development"
-      },
-      "layer": "cross_domain_object_link_v2"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "notice:20170126112",
-      "to": "bbl:1019550016",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20170126112",
-        "source_fields": [
-          "property_location.bbls",
-          "tax_lots"
-        ],
-        "basis": "exact_bbl",
-        "observed_at": "2017-03-08T10:00:00.000",
-        "input_value": "1019550016",
-        "join_key": "bbl",
-        "join_value": "1019550016",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "cross_domain_object_link_v2"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "notice:20170126112",
-      "to": "bbl:1019557503",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20170126112",
-        "source_fields": [
-          "property_location.bbls",
-          "tax_lots"
-        ],
-        "basis": "exact_bbl",
-        "observed_at": "2017-03-08T10:00:00.000",
-        "input_value": "1019557503",
-        "join_key": "bbl",
-        "join_value": "1019557503",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "cross_domain_object_link_v2"
-    },
-    {
-      "type": "published_by_agency",
       "from": "notice:20170126108",
       "to": "agency:id:housing-preservation-and-development",
       "domain": "property",
@@ -34925,6 +34851,80 @@
         "input_value": "1019157501",
         "join_key": "bbl",
         "join_value": "1019157501",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "cross_domain_object_link_v2"
+    },
+    {
+      "type": "published_by_agency",
+      "from": "notice:20170126112",
+      "to": "agency:id:housing-preservation-and-development",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "agency_canonical_v1",
+      "method_version": "1",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20170126112",
+        "source_fields": [
+          "agency_name"
+        ],
+        "basis": "property_agency_name",
+        "observed_at": "2017-03-08T10:00:00.000",
+        "input_value": "Housing Preservation and Development"
+      },
+      "layer": "cross_domain_object_link_v2"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "notice:20170126112",
+      "to": "bbl:1019550016",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20170126112",
+        "source_fields": [
+          "property_location.bbls",
+          "tax_lots"
+        ],
+        "basis": "exact_bbl",
+        "observed_at": "2017-03-08T10:00:00.000",
+        "input_value": "1019550016",
+        "join_key": "bbl",
+        "join_value": "1019550016",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "cross_domain_object_link_v2"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "notice:20170126112",
+      "to": "bbl:1019557503",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20170126112",
+        "source_fields": [
+          "property_location.bbls",
+          "tax_lots"
+        ],
+        "basis": "exact_bbl",
+        "observed_at": "2017-03-08T10:00:00.000",
+        "input_value": "1019557503",
+        "join_key": "bbl",
+        "join_value": "1019557503",
         "match": "exact",
         "tier": "deterministic_exact_key"
       },
@@ -35251,6 +35251,80 @@
     },
     {
       "type": "published_by_agency",
+      "from": "notice:20161115104",
+      "to": "agency:id:housing-preservation-and-development",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "agency_canonical_v1",
+      "method_version": "1",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20161115104",
+        "source_fields": [
+          "agency_name"
+        ],
+        "basis": "property_agency_name",
+        "observed_at": "2016-12-21T10:00:00.000",
+        "input_value": "Housing Preservation and Development"
+      },
+      "layer": "cross_domain_object_link_v2"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "notice:20161115104",
+      "to": "bbl:3038670008",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20161115104",
+        "source_fields": [
+          "property_location.bbls",
+          "tax_lots"
+        ],
+        "basis": "exact_bbl",
+        "observed_at": "2016-12-21T10:00:00.000",
+        "input_value": "3038670008",
+        "join_key": "bbl",
+        "join_value": "3038670008",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "cross_domain_object_link_v2"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "notice:20161115104",
+      "to": "bbl:3038670009",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20161115104",
+        "source_fields": [
+          "property_location.bbls",
+          "tax_lots"
+        ],
+        "basis": "exact_bbl",
+        "observed_at": "2016-12-21T10:00:00.000",
+        "input_value": "3038670009",
+        "join_key": "bbl",
+        "join_value": "3038670009",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "cross_domain_object_link_v2"
+    },
+    {
+      "type": "published_by_agency",
       "from": "notice:20161115105",
       "to": "agency:id:housing-preservation-and-development",
       "domain": "property",
@@ -35451,80 +35525,6 @@
         "input_value": "3042950072",
         "join_key": "bbl",
         "join_value": "3042950072",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "cross_domain_object_link_v2"
-    },
-    {
-      "type": "published_by_agency",
-      "from": "notice:20161115104",
-      "to": "agency:id:housing-preservation-and-development",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "agency_canonical_v1",
-      "method_version": "1",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20161115104",
-        "source_fields": [
-          "agency_name"
-        ],
-        "basis": "property_agency_name",
-        "observed_at": "2016-12-21T10:00:00.000",
-        "input_value": "Housing Preservation and Development"
-      },
-      "layer": "cross_domain_object_link_v2"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "notice:20161115104",
-      "to": "bbl:3038670008",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20161115104",
-        "source_fields": [
-          "property_location.bbls",
-          "tax_lots"
-        ],
-        "basis": "exact_bbl",
-        "observed_at": "2016-12-21T10:00:00.000",
-        "input_value": "3038670008",
-        "join_key": "bbl",
-        "join_value": "3038670008",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "cross_domain_object_link_v2"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "notice:20161115104",
-      "to": "bbl:3038670009",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20161115104",
-        "source_fields": [
-          "property_location.bbls",
-          "tax_lots"
-        ],
-        "basis": "exact_bbl",
-        "observed_at": "2016-12-21T10:00:00.000",
-        "input_value": "3038670009",
-        "join_key": "bbl",
-        "join_value": "3038670009",
         "match": "exact",
         "tier": "deterministic_exact_key"
       },
@@ -37549,6 +37549,80 @@
     },
     {
       "type": "published_by_agency",
+      "from": "notice:20160502102",
+      "to": "agency:id:housing-preservation-and-development",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "agency_canonical_v1",
+      "method_version": "1",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20160502102",
+        "source_fields": [
+          "agency_name"
+        ],
+        "basis": "property_agency_name",
+        "observed_at": "2016-06-08T10:00:00.000",
+        "input_value": "Housing Preservation and Development"
+      },
+      "layer": "cross_domain_object_link_v2"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "notice:20160502102",
+      "to": "bbl:3037990045",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20160502102",
+        "source_fields": [
+          "property_location.bbls",
+          "tax_lots"
+        ],
+        "basis": "exact_bbl",
+        "observed_at": "2016-06-08T10:00:00.000",
+        "input_value": "3037990045",
+        "join_key": "bbl",
+        "join_value": "3037990045",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "cross_domain_object_link_v2"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "notice:20160502102",
+      "to": "bbl:3037997501",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20160502102",
+        "source_fields": [
+          "property_location.bbls",
+          "tax_lots"
+        ],
+        "basis": "exact_bbl",
+        "observed_at": "2016-06-08T10:00:00.000",
+        "input_value": "3037997501",
+        "join_key": "bbl",
+        "join_value": "3037997501",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "cross_domain_object_link_v2"
+    },
+    {
+      "type": "published_by_agency",
       "from": "notice:20160429109",
       "to": "agency:id:housing-preservation-and-development",
       "domain": "property",
@@ -37823,80 +37897,6 @@
         "input_value": "3018520009",
         "join_key": "bbl",
         "join_value": "3018520009",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "cross_domain_object_link_v2"
-    },
-    {
-      "type": "published_by_agency",
-      "from": "notice:20160502102",
-      "to": "agency:id:housing-preservation-and-development",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "agency_canonical_v1",
-      "method_version": "1",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20160502102",
-        "source_fields": [
-          "agency_name"
-        ],
-        "basis": "property_agency_name",
-        "observed_at": "2016-06-08T10:00:00.000",
-        "input_value": "Housing Preservation and Development"
-      },
-      "layer": "cross_domain_object_link_v2"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "notice:20160502102",
-      "to": "bbl:3037990045",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20160502102",
-        "source_fields": [
-          "property_location.bbls",
-          "tax_lots"
-        ],
-        "basis": "exact_bbl",
-        "observed_at": "2016-06-08T10:00:00.000",
-        "input_value": "3037990045",
-        "join_key": "bbl",
-        "join_value": "3037990045",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "cross_domain_object_link_v2"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "notice:20160502102",
-      "to": "bbl:3037997501",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20160502102",
-        "source_fields": [
-          "property_location.bbls",
-          "tax_lots"
-        ],
-        "basis": "exact_bbl",
-        "observed_at": "2016-06-08T10:00:00.000",
-        "input_value": "3037997501",
-        "join_key": "bbl",
-        "join_value": "3037997501",
         "match": "exact",
         "tier": "deterministic_exact_key"
       },
@@ -39382,6 +39382,80 @@
     },
     {
       "type": "published_by_agency",
+      "from": "notice:20150814110",
+      "to": "agency:id:housing-preservation-and-development",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "agency_canonical_v1",
+      "method_version": "1",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20150814110",
+        "source_fields": [
+          "agency_name"
+        ],
+        "basis": "property_agency_name",
+        "observed_at": "2015-09-21T01:00:00.000",
+        "input_value": "Housing Preservation and Development"
+      },
+      "layer": "cross_domain_object_link_v2"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "notice:20150814110",
+      "to": "bbl:1003470071",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20150814110",
+        "source_fields": [
+          "property_location.bbls",
+          "tax_lots"
+        ],
+        "basis": "exact_bbl",
+        "observed_at": "2015-09-21T01:00:00.000",
+        "input_value": "1003470071",
+        "join_key": "bbl",
+        "join_value": "1003470071",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "cross_domain_object_link_v2"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "notice:20150814110",
+      "to": "bbl:1003477501",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20150814110",
+        "source_fields": [
+          "property_location.bbls",
+          "tax_lots"
+        ],
+        "basis": "exact_bbl",
+        "observed_at": "2015-09-21T01:00:00.000",
+        "input_value": "1003477501",
+        "join_key": "bbl",
+        "join_value": "1003477501",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "cross_domain_object_link_v2"
+    },
+    {
+      "type": "published_by_agency",
       "from": "notice:20150814106",
       "to": "agency:id:housing-preservation-and-development",
       "domain": "property",
@@ -39483,127 +39557,6 @@
     },
     {
       "type": "published_by_agency",
-      "from": "notice:20150814110",
-      "to": "agency:id:housing-preservation-and-development",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "agency_canonical_v1",
-      "method_version": "1",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20150814110",
-        "source_fields": [
-          "agency_name"
-        ],
-        "basis": "property_agency_name",
-        "observed_at": "2015-09-21T01:00:00.000",
-        "input_value": "Housing Preservation and Development"
-      },
-      "layer": "cross_domain_object_link_v2"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "notice:20150814110",
-      "to": "bbl:1003470071",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20150814110",
-        "source_fields": [
-          "property_location.bbls",
-          "tax_lots"
-        ],
-        "basis": "exact_bbl",
-        "observed_at": "2015-09-21T01:00:00.000",
-        "input_value": "1003470071",
-        "join_key": "bbl",
-        "join_value": "1003470071",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "cross_domain_object_link_v2"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "notice:20150814110",
-      "to": "bbl:1003477501",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20150814110",
-        "source_fields": [
-          "property_location.bbls",
-          "tax_lots"
-        ],
-        "basis": "exact_bbl",
-        "observed_at": "2015-09-21T01:00:00.000",
-        "input_value": "1003477501",
-        "join_key": "bbl",
-        "join_value": "1003477501",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "cross_domain_object_link_v2"
-    },
-    {
-      "type": "published_by_agency",
-      "from": "notice:20150731102",
-      "to": "agency:id:housing-preservation-and-development",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "agency_canonical_v1",
-      "method_version": "1",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20150731102",
-        "source_fields": [
-          "agency_name"
-        ],
-        "basis": "property_agency_name",
-        "observed_at": "2015-09-09T10:00:00.000",
-        "input_value": "Housing Preservation and Development"
-      },
-      "layer": "cross_domain_object_link_v2"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "notice:20150731102",
-      "to": "bbl:4159050001",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20150731102",
-        "source_fields": [
-          "property_location.bbls",
-          "tax_lots"
-        ],
-        "basis": "exact_bbl",
-        "observed_at": "2015-09-09T10:00:00.000",
-        "input_value": "4159050001",
-        "join_key": "bbl",
-        "join_value": "4159050001",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "cross_domain_object_link_v2"
-    },
-    {
-      "type": "published_by_agency",
       "from": "notice:20150804106",
       "to": "agency:id:housing-preservation-and-development",
       "domain": "property",
@@ -39669,6 +39622,53 @@
         "input_value": "1004097502",
         "join_key": "bbl",
         "join_value": "1004097502",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "cross_domain_object_link_v2"
+    },
+    {
+      "type": "published_by_agency",
+      "from": "notice:20150731102",
+      "to": "agency:id:housing-preservation-and-development",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "agency_canonical_v1",
+      "method_version": "1",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20150731102",
+        "source_fields": [
+          "agency_name"
+        ],
+        "basis": "property_agency_name",
+        "observed_at": "2015-09-09T10:00:00.000",
+        "input_value": "Housing Preservation and Development"
+      },
+      "layer": "cross_domain_object_link_v2"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "notice:20150731102",
+      "to": "bbl:4159050001",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20150731102",
+        "source_fields": [
+          "property_location.bbls",
+          "tax_lots"
+        ],
+        "basis": "exact_bbl",
+        "observed_at": "2015-09-09T10:00:00.000",
+        "input_value": "4159050001",
+        "join_key": "bbl",
+        "join_value": "4159050001",
         "match": "exact",
         "tier": "deterministic_exact_key"
       },
@@ -39893,6 +39893,53 @@
     },
     {
       "type": "published_by_agency",
+      "from": "notice:20150609104",
+      "to": "agency:id:housing-preservation-and-development",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "agency_canonical_v1",
+      "method_version": "1",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20150609104",
+        "source_fields": [
+          "agency_name"
+        ],
+        "basis": "property_agency_name",
+        "observed_at": "2015-06-10T00:00:00.000",
+        "input_value": "Housing Preservation and Development"
+      },
+      "layer": "cross_domain_object_link_v2"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "notice:20150609104",
+      "to": "bbl:2025180031",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20150609104",
+        "source_fields": [
+          "property_location.bbls",
+          "tax_lots"
+        ],
+        "basis": "exact_bbl",
+        "observed_at": "2015-06-10T00:00:00.000",
+        "input_value": "2025180031",
+        "join_key": "bbl",
+        "join_value": "2025180031",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "cross_domain_object_link_v2"
+    },
+    {
+      "type": "published_by_agency",
       "from": "notice:20150609101",
       "to": "agency:id:housing-preservation-and-development",
       "domain": "property",
@@ -39967,53 +40014,6 @@
     },
     {
       "type": "published_by_agency",
-      "from": "notice:20150609104",
-      "to": "agency:id:housing-preservation-and-development",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "agency_canonical_v1",
-      "method_version": "1",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20150609104",
-        "source_fields": [
-          "agency_name"
-        ],
-        "basis": "property_agency_name",
-        "observed_at": "2015-06-10T00:00:00.000",
-        "input_value": "Housing Preservation and Development"
-      },
-      "layer": "cross_domain_object_link_v2"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "notice:20150609104",
-      "to": "bbl:2025180031",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20150609104",
-        "source_fields": [
-          "property_location.bbls",
-          "tax_lots"
-        ],
-        "basis": "exact_bbl",
-        "observed_at": "2015-06-10T00:00:00.000",
-        "input_value": "2025180031",
-        "join_key": "bbl",
-        "join_value": "2025180031",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "cross_domain_object_link_v2"
-    },
-    {
-      "type": "published_by_agency",
       "from": "notice:20150506104",
       "to": "agency:id:housing-preservation-and-development",
       "domain": "property",
@@ -40052,6 +40052,80 @@
         "input_value": "2028620008",
         "join_key": "bbl",
         "join_value": "2028620008",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "cross_domain_object_link_v2"
+    },
+    {
+      "type": "published_by_agency",
+      "from": "notice:20150421105",
+      "to": "agency:id:housing-preservation-and-development",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "agency_canonical_v1",
+      "method_version": "1",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20150421105",
+        "source_fields": [
+          "agency_name"
+        ],
+        "basis": "property_agency_name",
+        "observed_at": "2015-06-10T10:00:00.000",
+        "input_value": "Housing Preservation and Development"
+      },
+      "layer": "cross_domain_object_link_v2"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "notice:20150421105",
+      "to": "bbl:2027510010",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20150421105",
+        "source_fields": [
+          "property_location.bbls",
+          "tax_lots"
+        ],
+        "basis": "exact_bbl",
+        "observed_at": "2015-06-10T10:00:00.000",
+        "input_value": "2027510010",
+        "join_key": "bbl",
+        "join_value": "2027510010",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "cross_domain_object_link_v2"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "notice:20150421105",
+      "to": "bbl:2030140045",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20150421105",
+        "source_fields": [
+          "property_location.bbls",
+          "tax_lots"
+        ],
+        "basis": "exact_bbl",
+        "observed_at": "2015-06-10T10:00:00.000",
+        "input_value": "2030140045",
+        "join_key": "bbl",
+        "join_value": "2030140045",
         "match": "exact",
         "tier": "deterministic_exact_key"
       },
@@ -40303,80 +40377,6 @@
     },
     {
       "type": "published_by_agency",
-      "from": "notice:20150421105",
-      "to": "agency:id:housing-preservation-and-development",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "agency_canonical_v1",
-      "method_version": "1",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20150421105",
-        "source_fields": [
-          "agency_name"
-        ],
-        "basis": "property_agency_name",
-        "observed_at": "2015-06-10T10:00:00.000",
-        "input_value": "Housing Preservation and Development"
-      },
-      "layer": "cross_domain_object_link_v2"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "notice:20150421105",
-      "to": "bbl:2027510010",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20150421105",
-        "source_fields": [
-          "property_location.bbls",
-          "tax_lots"
-        ],
-        "basis": "exact_bbl",
-        "observed_at": "2015-06-10T10:00:00.000",
-        "input_value": "2027510010",
-        "join_key": "bbl",
-        "join_value": "2027510010",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "cross_domain_object_link_v2"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "notice:20150421105",
-      "to": "bbl:2030140045",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20150421105",
-        "source_fields": [
-          "property_location.bbls",
-          "tax_lots"
-        ],
-        "basis": "exact_bbl",
-        "observed_at": "2015-06-10T10:00:00.000",
-        "input_value": "2030140045",
-        "join_key": "bbl",
-        "join_value": "2030140045",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "cross_domain_object_link_v2"
-    },
-    {
-      "type": "published_by_agency",
       "from": "notice:20150420101",
       "to": "agency:id:housing-preservation-and-development",
       "domain": "property",
@@ -40532,6 +40532,53 @@
     },
     {
       "type": "published_by_agency",
+      "from": "notice:20150416112",
+      "to": "agency:id:housing-preservation-and-development",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "agency_canonical_v1",
+      "method_version": "1",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20150416112",
+        "source_fields": [
+          "agency_name"
+        ],
+        "basis": "property_agency_name",
+        "observed_at": "2015-05-27T10:00:00.000",
+        "input_value": "Housing Preservation and Development"
+      },
+      "layer": "cross_domain_object_link_v2"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "notice:20150416112",
+      "to": "bbl:1003467501",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20150416112",
+        "source_fields": [
+          "property_location.bbls",
+          "tax_lots"
+        ],
+        "basis": "exact_bbl",
+        "observed_at": "2015-05-27T10:00:00.000",
+        "input_value": "1003467501",
+        "join_key": "bbl",
+        "join_value": "1003467501",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "cross_domain_object_link_v2"
+    },
+    {
+      "type": "published_by_agency",
       "from": "notice:20150416111",
       "to": "agency:id:housing-preservation-and-development",
       "domain": "property",
@@ -40597,53 +40644,6 @@
         "input_value": "1003527501",
         "join_key": "bbl",
         "join_value": "1003527501",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "cross_domain_object_link_v2"
-    },
-    {
-      "type": "published_by_agency",
-      "from": "notice:20150416112",
-      "to": "agency:id:housing-preservation-and-development",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "agency_canonical_v1",
-      "method_version": "1",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20150416112",
-        "source_fields": [
-          "agency_name"
-        ],
-        "basis": "property_agency_name",
-        "observed_at": "2015-05-27T10:00:00.000",
-        "input_value": "Housing Preservation and Development"
-      },
-      "layer": "cross_domain_object_link_v2"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "notice:20150416112",
-      "to": "bbl:1003467501",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20150416112",
-        "source_fields": [
-          "property_location.bbls",
-          "tax_lots"
-        ],
-        "basis": "exact_bbl",
-        "observed_at": "2015-05-27T10:00:00.000",
-        "input_value": "1003467501",
-        "join_key": "bbl",
-        "join_value": "1003467501",
         "match": "exact",
         "tier": "deterministic_exact_key"
       },
@@ -43211,7 +43211,7 @@
     },
     {
       "type": "published_by_agency",
-      "from": "notice:20140128113",
+      "from": "notice:20140128115",
       "to": "agency:id:housing-preservation-and-development",
       "domain": "property",
       "confidence": "strong",
@@ -43219,7 +43219,7 @@
       "method_version": "1",
       "provenance": {
         "source_system": "city_record",
-        "source_record_id": "city_record:20140128113",
+        "source_record_id": "city_record:20140128115",
         "source_fields": [
           "agency_name"
         ],
@@ -43231,24 +43231,51 @@
     },
     {
       "type": "sits_on_parcel",
-      "from": "notice:20140128113",
-      "to": "bbl:3014470001",
+      "from": "notice:20140128115",
+      "to": "bbl:3052950004",
       "domain": "property",
       "confidence": "strong",
       "method": "exact_bbl_v1",
       "method_version": "1.0.0",
       "provenance": {
         "source_system": "city_record",
-        "source_record_id": "city_record:20140128113",
+        "source_record_id": "city_record:20140128115",
         "source_fields": [
           "property_location.bbls",
           "tax_lots"
         ],
         "basis": "exact_bbl",
         "observed_at": "2014-03-12T01:00:00.000",
-        "input_value": "3014470001",
+        "input_value": "3052950004",
         "join_key": "bbl",
-        "join_value": "3014470001",
+        "join_value": "3052950004",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "cross_domain_object_link_v2"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "notice:20140128115",
+      "to": "bbl:3052950110",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20140128115",
+        "source_fields": [
+          "property_location.bbls",
+          "tax_lots"
+        ],
+        "basis": "exact_bbl",
+        "observed_at": "2014-03-12T01:00:00.000",
+        "input_value": "3052950110",
+        "join_key": "bbl",
+        "join_value": "3052950110",
         "match": "exact",
         "tier": "deterministic_exact_key"
       },
@@ -43332,80 +43359,6 @@
     },
     {
       "type": "published_by_agency",
-      "from": "notice:20140128115",
-      "to": "agency:id:housing-preservation-and-development",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "agency_canonical_v1",
-      "method_version": "1",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20140128115",
-        "source_fields": [
-          "agency_name"
-        ],
-        "basis": "property_agency_name",
-        "observed_at": "2014-03-12T01:00:00.000",
-        "input_value": "Housing Preservation and Development"
-      },
-      "layer": "cross_domain_object_link_v2"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "notice:20140128115",
-      "to": "bbl:3052950004",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20140128115",
-        "source_fields": [
-          "property_location.bbls",
-          "tax_lots"
-        ],
-        "basis": "exact_bbl",
-        "observed_at": "2014-03-12T01:00:00.000",
-        "input_value": "3052950004",
-        "join_key": "bbl",
-        "join_value": "3052950004",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "cross_domain_object_link_v2"
-    },
-    {
-      "type": "sits_on_parcel",
-      "from": "notice:20140128115",
-      "to": "bbl:3052950110",
-      "domain": "property",
-      "confidence": "strong",
-      "method": "exact_bbl_v1",
-      "method_version": "1.0.0",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20140128115",
-        "source_fields": [
-          "property_location.bbls",
-          "tax_lots"
-        ],
-        "basis": "exact_bbl",
-        "observed_at": "2014-03-12T01:00:00.000",
-        "input_value": "3052950110",
-        "join_key": "bbl",
-        "join_value": "3052950110",
-        "match": "exact",
-        "tier": "deterministic_exact_key"
-      },
-      "tier": "deterministic_exact_key",
-      "tier_version": "1",
-      "layer": "cross_domain_object_link_v2"
-    },
-    {
-      "type": "published_by_agency",
       "from": "notice:20140128110",
       "to": "agency:id:housing-preservation-and-development",
       "domain": "property",
@@ -43444,6 +43397,53 @@
         "input_value": "3053000114",
         "join_key": "bbl",
         "join_value": "3053000114",
+        "match": "exact",
+        "tier": "deterministic_exact_key"
+      },
+      "tier": "deterministic_exact_key",
+      "tier_version": "1",
+      "layer": "cross_domain_object_link_v2"
+    },
+    {
+      "type": "published_by_agency",
+      "from": "notice:20140128113",
+      "to": "agency:id:housing-preservation-and-development",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "agency_canonical_v1",
+      "method_version": "1",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20140128113",
+        "source_fields": [
+          "agency_name"
+        ],
+        "basis": "property_agency_name",
+        "observed_at": "2014-03-12T01:00:00.000",
+        "input_value": "Housing Preservation and Development"
+      },
+      "layer": "cross_domain_object_link_v2"
+    },
+    {
+      "type": "sits_on_parcel",
+      "from": "notice:20140128113",
+      "to": "bbl:3014470001",
+      "domain": "property",
+      "confidence": "strong",
+      "method": "exact_bbl_v1",
+      "method_version": "1.0.0",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20140128113",
+        "source_fields": [
+          "property_location.bbls",
+          "tax_lots"
+        ],
+        "basis": "exact_bbl",
+        "observed_at": "2014-03-12T01:00:00.000",
+        "input_value": "3014470001",
+        "join_key": "bbl",
+        "join_value": "3014470001",
         "match": "exact",
         "tier": "deterministic_exact_key"
       },
@@ -44923,6 +44923,34 @@
       "method": "agency_canonical_v1"
     },
     {
+      "subject_ref": "notice:20170901115",
+      "domain": "property",
+      "object_kind": "disposition",
+      "label": "Southeastern Queens Small Homes Cluster RUN II-27",
+      "when": "2017-10-11T10:00:00.000",
+      "request_id": "20170901115",
+      "bbls": [
+        "4104110006"
+      ],
+      "primary_bbl": "4104110006",
+      "root_ref": "agency:id:housing-preservation-and-development",
+      "root_kind": "agency",
+      "href": "#notice/20170901115",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20170901115",
+        "source_fields": [
+          "agency_name"
+        ],
+        "basis": "property_agency_name",
+        "observed_at": "2017-10-11T10:00:00.000",
+        "input_value": "Housing Preservation and Development"
+      },
+      "link_type": "published_by_agency",
+      "confidence": "strong",
+      "method": "agency_canonical_v1"
+    },
+    {
       "subject_ref": "notice:20170901116",
       "domain": "property",
       "object_kind": "disposition",
@@ -44952,27 +44980,27 @@
       "method": "agency_canonical_v1"
     },
     {
-      "subject_ref": "notice:20170901115",
+      "subject_ref": "notice:20170807103",
       "domain": "property",
       "object_kind": "disposition",
-      "label": "Southeastern Queens Small Homes Cluster RUN II-27",
-      "when": "2017-10-11T10:00:00.000",
-      "request_id": "20170901115",
+      "label": "Disposition",
+      "when": "2017-09-13T10:00:00.000",
+      "request_id": "20170807103",
       "bbls": [
         "4104110006"
       ],
       "primary_bbl": "4104110006",
       "root_ref": "agency:id:housing-preservation-and-development",
       "root_kind": "agency",
-      "href": "#notice/20170901115",
+      "href": "#notice/20170807103",
       "provenance": {
         "source_system": "city_record",
-        "source_record_id": "city_record:20170901115",
+        "source_record_id": "city_record:20170807103",
         "source_fields": [
           "agency_name"
         ],
         "basis": "property_agency_name",
-        "observed_at": "2017-10-11T10:00:00.000",
+        "observed_at": "2017-09-13T10:00:00.000",
         "input_value": "Housing Preservation and Development"
       },
       "link_type": "published_by_agency",
@@ -45009,22 +45037,26 @@
       "method": "agency_canonical_v1"
     },
     {
-      "subject_ref": "notice:20170807103",
+      "subject_ref": "notice:20170801105",
       "domain": "property",
       "object_kind": "disposition",
       "label": "Disposition",
       "when": "2017-09-13T10:00:00.000",
-      "request_id": "20170807103",
+      "request_id": "20170801105",
       "bbls": [
-        "4104110006"
+        "2023810043",
+        "2024180006",
+        "2026460041",
+        "2026470043",
+        "2026470044"
       ],
-      "primary_bbl": "4104110006",
+      "primary_bbl": "2023810043",
       "root_ref": "agency:id:housing-preservation-and-development",
       "root_kind": "agency",
-      "href": "#notice/20170807103",
+      "href": "#notice/20170801105",
       "provenance": {
         "source_system": "city_record",
-        "source_record_id": "city_record:20170807103",
+        "source_record_id": "city_record:20170801105",
         "source_fields": [
           "agency_name"
         ],
@@ -45056,38 +45088,6 @@
       "provenance": {
         "source_system": "city_record",
         "source_record_id": "city_record:20170801103",
-        "source_fields": [
-          "agency_name"
-        ],
-        "basis": "property_agency_name",
-        "observed_at": "2017-09-13T10:00:00.000",
-        "input_value": "Housing Preservation and Development"
-      },
-      "link_type": "published_by_agency",
-      "confidence": "strong",
-      "method": "agency_canonical_v1"
-    },
-    {
-      "subject_ref": "notice:20170801105",
-      "domain": "property",
-      "object_kind": "disposition",
-      "label": "Disposition",
-      "when": "2017-09-13T10:00:00.000",
-      "request_id": "20170801105",
-      "bbls": [
-        "2023810043",
-        "2024180006",
-        "2026460041",
-        "2026470043",
-        "2026470044"
-      ],
-      "primary_bbl": "2023810043",
-      "root_ref": "agency:id:housing-preservation-and-development",
-      "root_kind": "agency",
-      "href": "#notice/20170801105",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20170801105",
         "source_fields": [
           "agency_name"
         ],
@@ -45172,51 +45172,23 @@
       "method": "agency_canonical_v1"
     },
     {
-      "subject_ref": "notice:20170515104",
-      "domain": "property",
-      "object_kind": "disposition",
-      "label": "Essex Crossing Site 5",
-      "when": "2017-06-21T10:00:00.000",
-      "request_id": "20170515104",
-      "bbls": [
-        "1003540001",
-        "1003547502"
-      ],
-      "primary_bbl": "1003540001",
-      "root_ref": "agency:id:housing-preservation-and-development",
-      "root_kind": "agency",
-      "href": "#notice/20170515104",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20170515104",
-        "source_fields": [
-          "agency_name"
-        ],
-        "basis": "property_agency_name",
-        "observed_at": "2017-06-21T10:00:00.000",
-        "input_value": "Housing Preservation and Development"
-      },
-      "link_type": "published_by_agency",
-      "confidence": "strong",
-      "method": "agency_canonical_v1"
-    },
-    {
-      "subject_ref": "notice:20170512101",
+      "subject_ref": "notice:20170512109",
       "domain": "property",
       "object_kind": "disposition",
       "label": "Disposition",
       "when": "2017-06-21T10:00:00.000",
-      "request_id": "20170512101",
+      "request_id": "20170512109",
       "bbls": [
-        "1019540055"
+        "1016350001",
+        "1016357501"
       ],
-      "primary_bbl": "1019540055",
+      "primary_bbl": "1016350001",
       "root_ref": "agency:id:housing-preservation-and-development",
       "root_kind": "agency",
-      "href": "#notice/20170512101",
+      "href": "#notice/20170512109",
       "provenance": {
         "source_system": "city_record",
-        "source_record_id": "city_record:20170512101",
+        "source_record_id": "city_record:20170512109",
         "source_fields": [
           "agency_name"
         ],
@@ -45287,23 +45259,51 @@
       "method": "agency_canonical_v1"
     },
     {
-      "subject_ref": "notice:20170512109",
+      "subject_ref": "notice:20170512101",
       "domain": "property",
       "object_kind": "disposition",
       "label": "Disposition",
       "when": "2017-06-21T10:00:00.000",
-      "request_id": "20170512109",
+      "request_id": "20170512101",
       "bbls": [
-        "1016350001",
-        "1016357501"
+        "1019540055"
       ],
-      "primary_bbl": "1016350001",
+      "primary_bbl": "1019540055",
       "root_ref": "agency:id:housing-preservation-and-development",
       "root_kind": "agency",
-      "href": "#notice/20170512109",
+      "href": "#notice/20170512101",
       "provenance": {
         "source_system": "city_record",
-        "source_record_id": "city_record:20170512109",
+        "source_record_id": "city_record:20170512101",
+        "source_fields": [
+          "agency_name"
+        ],
+        "basis": "property_agency_name",
+        "observed_at": "2017-06-21T10:00:00.000",
+        "input_value": "Housing Preservation and Development"
+      },
+      "link_type": "published_by_agency",
+      "confidence": "strong",
+      "method": "agency_canonical_v1"
+    },
+    {
+      "subject_ref": "notice:20170515104",
+      "domain": "property",
+      "object_kind": "disposition",
+      "label": "Essex Crossing Site 5",
+      "when": "2017-06-21T10:00:00.000",
+      "request_id": "20170515104",
+      "bbls": [
+        "1003540001",
+        "1003547502"
+      ],
+      "primary_bbl": "1003540001",
+      "root_ref": "agency:id:housing-preservation-and-development",
+      "root_kind": "agency",
+      "href": "#notice/20170515104",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20170515104",
         "source_fields": [
           "agency_name"
         ],
@@ -45466,35 +45466,6 @@
       "method": "agency_canonical_v1"
     },
     {
-      "subject_ref": "notice:20170126112",
-      "domain": "property",
-      "object_kind": "disposition",
-      "label": "Disposition",
-      "when": "2017-03-08T10:00:00.000",
-      "request_id": "20170126112",
-      "bbls": [
-        "1019550016",
-        "1019557503"
-      ],
-      "primary_bbl": "1019550016",
-      "root_ref": "agency:id:housing-preservation-and-development",
-      "root_kind": "agency",
-      "href": "#notice/20170126112",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20170126112",
-        "source_fields": [
-          "agency_name"
-        ],
-        "basis": "property_agency_name",
-        "observed_at": "2017-03-08T10:00:00.000",
-        "input_value": "Housing Preservation and Development"
-      },
-      "link_type": "published_by_agency",
-      "confidence": "strong",
-      "method": "agency_canonical_v1"
-    },
-    {
       "subject_ref": "notice:20170126108",
       "domain": "property",
       "object_kind": "disposition",
@@ -45519,6 +45490,35 @@
         ],
         "basis": "property_agency_name",
         "observed_at": "2017-03-08T01:10:00.000",
+        "input_value": "Housing Preservation and Development"
+      },
+      "link_type": "published_by_agency",
+      "confidence": "strong",
+      "method": "agency_canonical_v1"
+    },
+    {
+      "subject_ref": "notice:20170126112",
+      "domain": "property",
+      "object_kind": "disposition",
+      "label": "Disposition",
+      "when": "2017-03-08T10:00:00.000",
+      "request_id": "20170126112",
+      "bbls": [
+        "1019550016",
+        "1019557503"
+      ],
+      "primary_bbl": "1019550016",
+      "root_ref": "agency:id:housing-preservation-and-development",
+      "root_kind": "agency",
+      "href": "#notice/20170126112",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20170126112",
+        "source_fields": [
+          "agency_name"
+        ],
+        "basis": "property_agency_name",
+        "observed_at": "2017-03-08T10:00:00.000",
         "input_value": "Housing Preservation and Development"
       },
       "link_type": "published_by_agency",
@@ -45564,6 +45564,35 @@
       "method": "agency_canonical_v1"
     },
     {
+      "subject_ref": "notice:20161115104",
+      "domain": "property",
+      "object_kind": "disposition",
+      "label": "Disposition",
+      "when": "2016-12-21T10:00:00.000",
+      "request_id": "20161115104",
+      "bbls": [
+        "3038670008",
+        "3038670009"
+      ],
+      "primary_bbl": "3038670008",
+      "root_ref": "agency:id:housing-preservation-and-development",
+      "root_kind": "agency",
+      "href": "#notice/20161115104",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20161115104",
+        "source_fields": [
+          "agency_name"
+        ],
+        "basis": "property_agency_name",
+        "observed_at": "2016-12-21T10:00:00.000",
+        "input_value": "Housing Preservation and Development"
+      },
+      "link_type": "published_by_agency",
+      "confidence": "strong",
+      "method": "agency_canonical_v1"
+    },
+    {
       "subject_ref": "notice:20161115105",
       "domain": "property",
       "object_kind": "disposition",
@@ -45586,35 +45615,6 @@
       "provenance": {
         "source_system": "city_record",
         "source_record_id": "city_record:20161115105",
-        "source_fields": [
-          "agency_name"
-        ],
-        "basis": "property_agency_name",
-        "observed_at": "2016-12-21T10:00:00.000",
-        "input_value": "Housing Preservation and Development"
-      },
-      "link_type": "published_by_agency",
-      "confidence": "strong",
-      "method": "agency_canonical_v1"
-    },
-    {
-      "subject_ref": "notice:20161115104",
-      "domain": "property",
-      "object_kind": "disposition",
-      "label": "Disposition",
-      "when": "2016-12-21T10:00:00.000",
-      "request_id": "20161115104",
-      "bbls": [
-        "3038670008",
-        "3038670009"
-      ],
-      "primary_bbl": "3038670008",
-      "root_ref": "agency:id:housing-preservation-and-development",
-      "root_kind": "agency",
-      "href": "#notice/20161115104",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20161115104",
         "source_fields": [
           "agency_name"
         ],
@@ -46043,6 +46043,35 @@
       "method": "agency_canonical_v1"
     },
     {
+      "subject_ref": "notice:20160502102",
+      "domain": "property",
+      "object_kind": "disposition",
+      "label": "Livonia Phase II HELP USA",
+      "when": "2016-06-08T10:00:00.000",
+      "request_id": "20160502102",
+      "bbls": [
+        "3037990045",
+        "3037997501"
+      ],
+      "primary_bbl": "3037990045",
+      "root_ref": "agency:id:housing-preservation-and-development",
+      "root_kind": "agency",
+      "href": "#notice/20160502102",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20160502102",
+        "source_fields": [
+          "agency_name"
+        ],
+        "basis": "property_agency_name",
+        "observed_at": "2016-06-08T10:00:00.000",
+        "input_value": "Housing Preservation and Development"
+      },
+      "link_type": "published_by_agency",
+      "confidence": "strong",
+      "method": "agency_canonical_v1"
+    },
+    {
       "subject_ref": "notice:20160429109",
       "domain": "property",
       "object_kind": "disposition",
@@ -46094,35 +46123,6 @@
       "provenance": {
         "source_system": "city_record",
         "source_record_id": "city_record:20160429106",
-        "source_fields": [
-          "agency_name"
-        ],
-        "basis": "property_agency_name",
-        "observed_at": "2016-06-08T10:00:00.000",
-        "input_value": "Housing Preservation and Development"
-      },
-      "link_type": "published_by_agency",
-      "confidence": "strong",
-      "method": "agency_canonical_v1"
-    },
-    {
-      "subject_ref": "notice:20160502102",
-      "domain": "property",
-      "object_kind": "disposition",
-      "label": "Livonia Phase II HELP USA",
-      "when": "2016-06-08T10:00:00.000",
-      "request_id": "20160502102",
-      "bbls": [
-        "3037990045",
-        "3037997501"
-      ],
-      "primary_bbl": "3037990045",
-      "root_ref": "agency:id:housing-preservation-and-development",
-      "root_kind": "agency",
-      "href": "#notice/20160502102",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20160502102",
         "source_fields": [
           "agency_name"
         ],
@@ -46426,6 +46426,35 @@
       "method": "agency_canonical_v1"
     },
     {
+      "subject_ref": "notice:20150814110",
+      "domain": "property",
+      "object_kind": "disposition",
+      "label": "Dispositions",
+      "when": "2015-09-21T01:00:00.000",
+      "request_id": "20150814110",
+      "bbls": [
+        "1003470071",
+        "1003477501"
+      ],
+      "primary_bbl": "1003470071",
+      "root_ref": "agency:id:housing-preservation-and-development",
+      "root_kind": "agency",
+      "href": "#notice/20150814110",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20150814110",
+        "source_fields": [
+          "agency_name"
+        ],
+        "basis": "property_agency_name",
+        "observed_at": "2015-09-21T01:00:00.000",
+        "input_value": "Housing Preservation and Development"
+      },
+      "link_type": "published_by_agency",
+      "confidence": "strong",
+      "method": "agency_canonical_v1"
+    },
+    {
       "subject_ref": "notice:20150814106",
       "domain": "property",
       "object_kind": "disposition",
@@ -46456,28 +46485,28 @@
       "method": "agency_canonical_v1"
     },
     {
-      "subject_ref": "notice:20150814110",
+      "subject_ref": "notice:20150804106",
       "domain": "property",
       "object_kind": "disposition",
-      "label": "Dispositions",
-      "when": "2015-09-21T01:00:00.000",
-      "request_id": "20150814110",
+      "label": "Essex Site 1",
+      "when": "2015-09-09T10:00:00.000",
+      "request_id": "20150804106",
       "bbls": [
-        "1003470071",
-        "1003477501"
+        "1004090056",
+        "1004097502"
       ],
-      "primary_bbl": "1003470071",
+      "primary_bbl": "1004090056",
       "root_ref": "agency:id:housing-preservation-and-development",
       "root_kind": "agency",
-      "href": "#notice/20150814110",
+      "href": "#notice/20150804106",
       "provenance": {
         "source_system": "city_record",
-        "source_record_id": "city_record:20150814110",
+        "source_record_id": "city_record:20150804106",
         "source_fields": [
           "agency_name"
         ],
         "basis": "property_agency_name",
-        "observed_at": "2015-09-21T01:00:00.000",
+        "observed_at": "2015-09-09T10:00:00.000",
         "input_value": "Housing Preservation and Development"
       },
       "link_type": "published_by_agency",
@@ -46501,35 +46530,6 @@
       "provenance": {
         "source_system": "city_record",
         "source_record_id": "city_record:20150731102",
-        "source_fields": [
-          "agency_name"
-        ],
-        "basis": "property_agency_name",
-        "observed_at": "2015-09-09T10:00:00.000",
-        "input_value": "Housing Preservation and Development"
-      },
-      "link_type": "published_by_agency",
-      "confidence": "strong",
-      "method": "agency_canonical_v1"
-    },
-    {
-      "subject_ref": "notice:20150804106",
-      "domain": "property",
-      "object_kind": "disposition",
-      "label": "Essex Site 1",
-      "when": "2015-09-09T10:00:00.000",
-      "request_id": "20150804106",
-      "bbls": [
-        "1004090056",
-        "1004097502"
-      ],
-      "primary_bbl": "1004090056",
-      "root_ref": "agency:id:housing-preservation-and-development",
-      "root_kind": "agency",
-      "href": "#notice/20150804106",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20150804106",
         "source_fields": [
           "agency_name"
         ],
@@ -46655,6 +46655,34 @@
       "method": "agency_canonical_v1"
     },
     {
+      "subject_ref": "notice:20150609104",
+      "domain": "property",
+      "object_kind": "disposition",
+      "label": "Excelsior II",
+      "when": "2015-06-10T00:00:00.000",
+      "request_id": "20150609104",
+      "bbls": [
+        "2025180031"
+      ],
+      "primary_bbl": "2025180031",
+      "root_ref": "agency:id:housing-preservation-and-development",
+      "root_kind": "agency",
+      "href": "#notice/20150609104",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20150609104",
+        "source_fields": [
+          "agency_name"
+        ],
+        "basis": "property_agency_name",
+        "observed_at": "2015-06-10T00:00:00.000",
+        "input_value": "Housing Preservation and Development"
+      },
+      "link_type": "published_by_agency",
+      "confidence": "strong",
+      "method": "agency_canonical_v1"
+    },
+    {
       "subject_ref": "notice:20150609101",
       "domain": "property",
       "object_kind": "disposition",
@@ -46672,34 +46700,6 @@
       "provenance": {
         "source_system": "city_record",
         "source_record_id": "city_record:20150609101",
-        "source_fields": [
-          "agency_name"
-        ],
-        "basis": "property_agency_name",
-        "observed_at": "2015-06-10T00:00:00.000",
-        "input_value": "Housing Preservation and Development"
-      },
-      "link_type": "published_by_agency",
-      "confidence": "strong",
-      "method": "agency_canonical_v1"
-    },
-    {
-      "subject_ref": "notice:20150609104",
-      "domain": "property",
-      "object_kind": "disposition",
-      "label": "Excelsior II",
-      "when": "2015-06-10T00:00:00.000",
-      "request_id": "20150609104",
-      "bbls": [
-        "2025180031"
-      ],
-      "primary_bbl": "2025180031",
-      "root_ref": "agency:id:housing-preservation-and-development",
-      "root_kind": "agency",
-      "href": "#notice/20150609104",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20150609104",
         "source_fields": [
           "agency_name"
         ],
@@ -46733,6 +46733,35 @@
         ],
         "basis": "property_agency_name",
         "observed_at": "2015-05-27T01:00:00.000",
+        "input_value": "Housing Preservation and Development"
+      },
+      "link_type": "published_by_agency",
+      "confidence": "strong",
+      "method": "agency_canonical_v1"
+    },
+    {
+      "subject_ref": "notice:20150421105",
+      "domain": "property",
+      "object_kind": "disposition",
+      "label": "Compass Residence 2A",
+      "when": "2015-06-10T10:00:00.000",
+      "request_id": "20150421105",
+      "bbls": [
+        "2027510010",
+        "2030140045"
+      ],
+      "primary_bbl": "2027510010",
+      "root_ref": "agency:id:housing-preservation-and-development",
+      "root_kind": "agency",
+      "href": "#notice/20150421105",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20150421105",
+        "source_fields": [
+          "agency_name"
+        ],
+        "basis": "property_agency_name",
+        "observed_at": "2015-06-10T10:00:00.000",
         "input_value": "Housing Preservation and Development"
       },
       "link_type": "published_by_agency",
@@ -46854,35 +46883,6 @@
       "method": "agency_canonical_v1"
     },
     {
-      "subject_ref": "notice:20150421105",
-      "domain": "property",
-      "object_kind": "disposition",
-      "label": "Compass Residence 2A",
-      "when": "2015-06-10T10:00:00.000",
-      "request_id": "20150421105",
-      "bbls": [
-        "2027510010",
-        "2030140045"
-      ],
-      "primary_bbl": "2027510010",
-      "root_ref": "agency:id:housing-preservation-and-development",
-      "root_kind": "agency",
-      "href": "#notice/20150421105",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20150421105",
-        "source_fields": [
-          "agency_name"
-        ],
-        "basis": "property_agency_name",
-        "observed_at": "2015-06-10T10:00:00.000",
-        "input_value": "Housing Preservation and Development"
-      },
-      "link_type": "published_by_agency",
-      "confidence": "strong",
-      "method": "agency_canonical_v1"
-    },
-    {
       "subject_ref": "notice:20150420101",
       "domain": "property",
       "object_kind": "disposition",
@@ -46915,6 +46915,34 @@
       "method": "agency_canonical_v1"
     },
     {
+      "subject_ref": "notice:20150416112",
+      "domain": "property",
+      "object_kind": "disposition",
+      "label": "disposition",
+      "when": "2015-05-27T10:00:00.000",
+      "request_id": "20150416112",
+      "bbls": [
+        "1003467501"
+      ],
+      "primary_bbl": "1003467501",
+      "root_ref": "agency:id:housing-preservation-and-development",
+      "root_kind": "agency",
+      "href": "#notice/20150416112",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20150416112",
+        "source_fields": [
+          "agency_name"
+        ],
+        "basis": "property_agency_name",
+        "observed_at": "2015-05-27T10:00:00.000",
+        "input_value": "Housing Preservation and Development"
+      },
+      "link_type": "published_by_agency",
+      "confidence": "strong",
+      "method": "agency_canonical_v1"
+    },
+    {
       "subject_ref": "notice:20150416111",
       "domain": "property",
       "object_kind": "disposition",
@@ -46932,34 +46960,6 @@
       "provenance": {
         "source_system": "city_record",
         "source_record_id": "city_record:20150416111",
-        "source_fields": [
-          "agency_name"
-        ],
-        "basis": "property_agency_name",
-        "observed_at": "2015-05-27T10:00:00.000",
-        "input_value": "Housing Preservation and Development"
-      },
-      "link_type": "published_by_agency",
-      "confidence": "strong",
-      "method": "agency_canonical_v1"
-    },
-    {
-      "subject_ref": "notice:20150416112",
-      "domain": "property",
-      "object_kind": "disposition",
-      "label": "disposition",
-      "when": "2015-05-27T10:00:00.000",
-      "request_id": "20150416112",
-      "bbls": [
-        "1003467501"
-      ],
-      "primary_bbl": "1003467501",
-      "root_ref": "agency:id:housing-preservation-and-development",
-      "root_kind": "agency",
-      "href": "#notice/20150416112",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20150416112",
         "source_fields": [
           "agency_name"
         ],
@@ -47802,22 +47802,23 @@
       "method": "agency_canonical_v1"
     },
     {
-      "subject_ref": "notice:20140128113",
+      "subject_ref": "notice:20140128115",
       "domain": "property",
       "object_kind": "disposition",
-      "label": "PROPERTY DISPOSITION",
+      "label": "Property Disposition",
       "when": "2014-03-12T01:00:00.000",
-      "request_id": "20140128113",
+      "request_id": "20140128115",
       "bbls": [
-        "3014470001"
+        "3052950004",
+        "3052950110"
       ],
-      "primary_bbl": "3014470001",
+      "primary_bbl": "3052950004",
       "root_ref": "agency:id:housing-preservation-and-development",
       "root_kind": "agency",
-      "href": "#notice/20140128113",
+      "href": "#notice/20140128115",
       "provenance": {
         "source_system": "city_record",
-        "source_record_id": "city_record:20140128113",
+        "source_record_id": "city_record:20140128115",
         "source_fields": [
           "agency_name"
         ],
@@ -47859,35 +47860,6 @@
       "method": "agency_canonical_v1"
     },
     {
-      "subject_ref": "notice:20140128115",
-      "domain": "property",
-      "object_kind": "disposition",
-      "label": "Property Disposition",
-      "when": "2014-03-12T01:00:00.000",
-      "request_id": "20140128115",
-      "bbls": [
-        "3052950004",
-        "3052950110"
-      ],
-      "primary_bbl": "3052950004",
-      "root_ref": "agency:id:housing-preservation-and-development",
-      "root_kind": "agency",
-      "href": "#notice/20140128115",
-      "provenance": {
-        "source_system": "city_record",
-        "source_record_id": "city_record:20140128115",
-        "source_fields": [
-          "agency_name"
-        ],
-        "basis": "property_agency_name",
-        "observed_at": "2014-03-12T01:00:00.000",
-        "input_value": "Housing Preservation and Development"
-      },
-      "link_type": "published_by_agency",
-      "confidence": "strong",
-      "method": "agency_canonical_v1"
-    },
-    {
       "subject_ref": "notice:20140128110",
       "domain": "property",
       "object_kind": "disposition",
@@ -47904,6 +47876,34 @@
       "provenance": {
         "source_system": "city_record",
         "source_record_id": "city_record:20140128110",
+        "source_fields": [
+          "agency_name"
+        ],
+        "basis": "property_agency_name",
+        "observed_at": "2014-03-12T01:00:00.000",
+        "input_value": "Housing Preservation and Development"
+      },
+      "link_type": "published_by_agency",
+      "confidence": "strong",
+      "method": "agency_canonical_v1"
+    },
+    {
+      "subject_ref": "notice:20140128113",
+      "domain": "property",
+      "object_kind": "disposition",
+      "label": "PROPERTY DISPOSITION",
+      "when": "2014-03-12T01:00:00.000",
+      "request_id": "20140128113",
+      "bbls": [
+        "3014470001"
+      ],
+      "primary_bbl": "3014470001",
+      "root_ref": "agency:id:housing-preservation-and-development",
+      "root_kind": "agency",
+      "href": "#notice/20140128113",
+      "provenance": {
+        "source_system": "city_record",
+        "source_record_id": "city_record:20140128113",
         "source_fields": [
           "agency_name"
         ],
@@ -48195,7 +48195,7 @@
       "path": "site/data/property_domain_observations.json",
       "bbl_count": 320,
       "property_count": 133,
-      "source_generated_at": "2026-12-01T13:38:06.000Z"
+      "source_generated_at": "2026-12-03T13:32:51.000Z"
     }
   },
   "demos": {

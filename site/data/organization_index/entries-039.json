@@ -1,4 +1,13 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"a8794d9cf51bc536","shard":39,"first_ordinal":65727,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":39,"first_ordinal":65720,"entries":[
+{"s":"HEALTH GLOBAL ACCESS PROJECT","n":[["HEALTH GLOBAL ACCESS PROJECT INCORPORATED",1]],"x":{"irs":{"r":1,"i":["205053765"],"z":["10001"]}}},
+{"s":"HEALTH HOUSING CONSORTIUM","n":[["HEALTH & HOUSING CONSORTIUM",1]],"x":{"irs":{"r":1,"i":["821004887"],"z":["10001"]}}},
+{"s":"HEALTH IN AGING FOUNDATION","n":[["HEALTH IN AGING FOUNDATION",1]],"x":{"irs":{"r":1,"i":["311622556"],"z":["10038"]}}},
+{"s":"HEALTH IN THE HEIGHTS","n":[["HEALTH IN THE HEIGHTS INC",1]],"x":{"irs":{"r":1,"i":["463379693"],"z":["10029"]}}},
+{"s":"HEALTH INDUSTRY RESOURCES ENTERPRISES","n":[["HEALTH INDUSTRY RESOURCES ENTERPRISES, INC.",3],["HEALTH INDUSTRY RESOURCES ENTERPRISES,INC.",1]],"x":{"ocp":{"r":4,"a":29146936,"l":"2004-12-20","i":["20041213005","20040715011","20040707005","20030127013"]}}},
+{"s":"HEALTH INDUSTRY RESOURCES ENTERPRISES (HIRE II)","n":[["Health Industry Resources Enterprises  (HIRE II), Inc.",1]],"x":{"ocp":{"r":1,"a":5803185,"l":"2004-05-17","i":["20040510007"]}}},
+{"s":"HEALTH INFORMATION MANAGEMENT ASSOCIATION OF NEW YORK CITY","n":[["HEALTH INFORMATION MANAGEMENT ASSOCIATION OF NEW YORK CITY INC",1]],"x":{"irs":{"r":1,"i":["136184637"],"z":["10116"]}}},
+{"s":"HEALTH INSURANCE PLAN OF GREATER NEW YORK","n":[["HEALTH INSURANCE PLAN OF GREATER NEW YORK",2],["HEALTH INSURANCE PLAN OF GREATER  NEW YORK",1]],"x":{"ocp":{"r":1,"a":1738500,"l":"2021-12-20","i":["20211213113"]},"cbr":{"r":1,"a":37500,"l":"2024-07-29","i":["CT112520258800985"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["131828429"],"z":["10041"]}}},
+{"s":"HEALTH IS HOT FOUNDATION","n":[["HEALTH IS HOT FOUNDATION",1]],"x":{"irs":{"r":1,"i":["393568438"],"z":["11042"]}}},
 {"s":"HEALTH IS OUR LEGACY","n":[["HEALTH IS OUR LEGACY CORPORATION",1]],"x":{"irs":{"r":1,"i":["413922446"],"z":["10303"]}}},
 {"s":"HEALTH IT 2 BUSINESS SOLUTIONS","n":[["Health IT 2 Business Solutions, LLC",1]],"x":{"sbs":{"r":1,"i":["339089"],"z":["20005"],"p":["MBE"]}}},
 {"s":"HEALTH IT SERVICES","n":[["HEALTH IT SERVICES INC",1]],"x":{"irs":{"r":1,"i":["462123915"],"z":["12159"]}}},
@@ -1676,14 +1685,5 @@
 {"s":"HILL AND DALE SERVICE","n":[["HILL AND DALE SERVICE, LLC",1]],"x":{"dol":{"r":1,"i":["25-64UJN-CR"],"z":["14472"]}}},
 {"s":"HILL AND HOLLOW MUSIC","n":[["HILL AND HOLLOW MUSIC INC",1]],"x":{"irs":{"r":1,"i":["141788915"],"z":["12981"]}}},
 {"s":"HILL AND VALLEY RIDERS","n":[["HILL AND VALLEY RIDERS INC",1]],"x":{"irs":{"r":1,"i":["311720757"],"z":["14471"]}}},
-{"s":"HILL BUTLER ATHLETIC CLUB","n":[["HILL BUTLER ATHLETIC CLUB INC",1]],"x":{"irs":{"r":1,"i":["383904765"],"z":["14208"]}}},
-{"s":"HILL CHARITABLE FOUNDATION","n":[["HILL CHARITABLE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["472560846"],"z":["11413"]}}},
-{"s":"HILL CONSTRUCTION AND EXCAVATING","n":[["Hill Construction and Excavating LLC",1]],"x":{"dol":{"r":1,"i":["26-9YVKJ-CR"],"z":["10541"]}}},
-{"s":"HILL COUNTRY CLOGGERS OF HOOSICK NY","n":[["HILL COUNTRY CLOGGERS OF HOOSICK NY INC",1]],"x":{"irs":{"r":1,"i":["141725122"],"z":["12052"]}}},
-{"s":"HILL CREST CEMETERY OF LAWRENCEVILLE NEW YORK ASSN","n":[["HILL CREST CEMETERY OF LAWRENCEVILLE NEW YORK ASSN INC",1]],"x":{"irs":{"r":1,"i":["160870773"],"z":["12967"]}}},
-{"s":"HILL DATA MANAGAMENT","n":[["Hill Data Managament",1]],"x":{"ocp":{"r":1,"a":95680,"l":"2020-07-07","i":["20200629107"]}}},
-{"s":"HILL DATA MANAGEMENT","n":[["HILL DATA MANAGEMENT",1],["Hill Data Management",1]],"x":{"dbe":{"r":1,"i":["HILL DATA MANAGEMENT"]},"sbs":{"r":1,"i":["2324"],"z":["11234"],"p":["MBE","WBE"]}}},
-{"s":"HILL FAMILY FOUNDATION","n":[["HILL FAMILY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["133436852"],"z":["10038"]}}},
-{"s":"HILL HIGH EXCAVATION","n":[["HILL HIGH EXCAVATION LLC",1]],"x":{"dol":{"r":1,"i":["24-64F16-CR"],"z":["13624"]}}},
-{"s":"HILL HOUSING DEVELOPMENT FUND","n":[["HILL HOUSING DEVELOPMENT FUND CORPORATION",1]],"x":{"dbe":{"r":1,"i":["HILL HOUSING DEVELOPMENT FUND CORPORATION"]}}}
+{"s":"HILL BUTLER ATHLETIC CLUB","n":[["HILL BUTLER ATHLETIC CLUB INC",1]],"x":{"irs":{"r":1,"i":["383904765"],"z":["14208"]}}}
 ]}

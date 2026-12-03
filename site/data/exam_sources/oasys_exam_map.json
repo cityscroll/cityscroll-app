@@ -6,14 +6,14 @@
     "url": "https://a856-exams.nyc.gov/OASysWeb/api/Exam/GetActiveExams",
     "listing_page": "https://a856-exams.nyc.gov/OASysWeb/exams",
     "noe_url_pattern": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=:examId",
-    "fetched_at": "2026-12-02",
+    "fetched_at": "2026-12-03",
     "refresh_cadence": "Rebuild with staffing exams while application windows are open.",
     "stale_after_days": 3,
     "note": "OASys examId is not the DCAS exam number; join on examNumber from this listing."
   },
   "summary": {
-    "input_rows": 68,
-    "mapped": 68,
+    "input_rows": 73,
+    "mapped": 73,
     "skipped": 0
   },
   "records": [
@@ -198,6 +198,18 @@
       "official_application_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9631"
     },
     {
+      "exam_number": "7019",
+      "oasys_exam_id": "9694",
+      "title": "City Tax Auditor",
+      "is_promotional": false,
+      "filing_start": "2026-12-02",
+      "filing_end": "2026-12-22",
+      "filing_fee": 68,
+      "noe_page_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9694",
+      "noe_pdf_url": "https://a856-exams.nyc.gov/OASysWeb/noe/20277019000.pdf",
+      "official_application_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9694"
+    },
+    {
       "exam_number": "7020",
       "oasys_exam_id": "9695",
       "title": "Civil Engineer",
@@ -354,6 +366,18 @@
       "official_application_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9698"
     },
     {
+      "exam_number": "7039",
+      "oasys_exam_id": "9699",
+      "title": "Inspector (Boilers)",
+      "is_promotional": false,
+      "filing_start": "2026-12-02",
+      "filing_end": "2026-12-22",
+      "filing_fee": 68,
+      "noe_page_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9699",
+      "noe_pdf_url": "https://a856-exams.nyc.gov/OASysWeb/noe/20277039000.pdf",
+      "official_application_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9699"
+    },
+    {
       "exam_number": "7040",
       "oasys_exam_id": "9687",
       "title": "Inspector (Construction)",
@@ -450,6 +474,18 @@
       "official_application_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9691"
     },
     {
+      "exam_number": "7061",
+      "oasys_exam_id": "9703",
+      "title": "Quality Assurance Specialist (Building Repairs)",
+      "is_promotional": false,
+      "filing_start": "2026-12-02",
+      "filing_end": "2026-12-22",
+      "filing_fee": 68,
+      "noe_page_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9703",
+      "noe_pdf_url": "https://a856-exams.nyc.gov/OASysWeb/noe/20277061000.pdf",
+      "official_application_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9703"
+    },
+    {
       "exam_number": "7065",
       "oasys_exam_id": "9662",
       "title": "Scientist (Water Ecology)",
@@ -472,6 +508,18 @@
       "noe_page_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9704",
       "noe_pdf_url": "https://a856-exams.nyc.gov/OASysWeb/noe/20277068000.pdf",
       "official_application_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9704"
+    },
+    {
+      "exam_number": "7069",
+      "oasys_exam_id": "9706",
+      "title": "Water Use Inspector",
+      "is_promotional": false,
+      "filing_start": "2026-12-02",
+      "filing_end": "2026-12-22",
+      "filing_fee": 54,
+      "noe_page_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9706",
+      "noe_pdf_url": "https://a856-exams.nyc.gov/OASysWeb/noe/20277069000.pdf",
+      "official_application_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9706"
     },
     {
       "exam_number": "7070",
@@ -808,6 +856,18 @@
       "noe_page_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9644",
       "noe_pdf_url": "https://a856-exams.nyc.gov/OASysWeb/noe/20277527000.pdf",
       "official_application_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9644"
+    },
+    {
+      "exam_number": "7528",
+      "oasys_exam_id": "9702",
+      "title": "Police Officer (Prom)",
+      "is_promotional": true,
+      "filing_start": "2026-12-02",
+      "filing_end": "2026-12-22",
+      "filing_fee": 68,
+      "noe_page_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9702",
+      "noe_pdf_url": "https://a856-exams.nyc.gov/OASysWeb/noe/20277528000.pdf",
+      "official_application_url": "https://a856-exams.nyc.gov/OASysWeb/noe?examId=9702"
     },
     {
       "exam_number": "7538",

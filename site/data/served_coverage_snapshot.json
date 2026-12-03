@@ -53,7 +53,7 @@
   ],
   "evidence_vintage": {
     "oldest": "2026-05-26T00:00:00.000Z",
-    "newest": "2026-12-02T12:53:21.200Z"
+    "newest": "2026-12-03T14:50:19.008Z"
   },
   "domains": [
     {
@@ -69,15 +69,15 @@
           "source_id": null,
           "source_name": null,
           "state": "measured",
-          "value": 20628,
-          "evidence_vintage": "2026-12-02T12:14:34.554Z",
+          "value": 20641,
+          "evidence_vintage": "2026-12-03T14:14:22.720Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single",
           "sources": [
             {
               "source_id": "checkbook-contracts",
               "source_name": "Checkbook NYC registered contracts",
-              "served_records": 9469,
+              "served_records": 9479,
               "state": "measured"
             },
             {
@@ -95,7 +95,7 @@
             {
               "source_id": "city-record",
               "source_name": "City Record Online",
-              "served_records": 12693,
+              "served_records": 12685,
               "state": "measured"
             },
             {
@@ -139,8 +139,8 @@
           "source_id": "checkbook-contracts",
           "source_name": "Checkbook NYC registered contracts",
           "state": "measured",
-          "value": 30198,
-          "evidence_vintage": "2026-12-02T00:00:00.000Z",
+          "value": 30251,
+          "evidence_vintage": "2026-12-03T00:00:00.000Z",
           "vintage_field": "snapshot_date",
           "vintage_basis": "single"
         },
@@ -202,8 +202,8 @@
           "source_id": "oath-trial-calendar",
           "source_name": "NYC OATH trial calendar",
           "state": "measured",
-          "value": 142,
-          "evidence_vintage": "2026-12-02T12:35:13.109Z",
+          "value": 133,
+          "evidence_vintage": "2026-12-03T14:29:40.692Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single"
         },
@@ -216,8 +216,8 @@
           "source_id": "non-council-board-minutes",
           "source_name": "Community board and borough president minutes",
           "state": "measured",
-          "value": 918,
-          "evidence_vintage": "2026-12-02T12:14:36.419Z",
+          "value": 927,
+          "evidence_vintage": "2026-12-03T14:14:26.257Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single"
         },
@@ -230,11 +230,11 @@
           "source_id": "nyc-council-legistar",
           "source_name": "NYC Council Legistar API",
           "state": "measured",
-          "value": 14,
-          "evidence_vintage": "2026-12-02T10:25:26.001Z",
+          "value": 15,
+          "evidence_vintage": "2026-12-03T10:26:06.610Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single",
-          "records_considered": 305
+          "records_considered": 311
         }
       ]
     },
@@ -252,7 +252,7 @@
           "source_name": "NYC Council Members (1999 to Present)",
           "state": "measured",
           "value": 215,
-          "evidence_vintage": "2026-12-02T12:36:19.750Z",
+          "evidence_vintage": "2026-12-03T14:31:12.570Z",
           "vintage_field": "retrieved_at",
           "vintage_basis": "single"
         },
@@ -266,7 +266,7 @@
           "source_name": "NYC Council Members (1999 to Present)",
           "state": "measured",
           "value": 1372,
-          "evidence_vintage": "2026-12-02T12:36:19.750Z",
+          "evidence_vintage": "2026-12-03T14:31:12.570Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single"
         },
@@ -314,7 +314,7 @@
           "source_name": "Zoning Application Portal — projects",
           "state": "measured",
           "value": 237,
-          "evidence_vintage": "2026-12-02T12:44:36.998Z",
+          "evidence_vintage": "2026-12-03T14:41:22.317Z",
           "vintage_field": "materialized_at",
           "vintage_basis": "single"
         },
@@ -327,8 +327,8 @@
           "source_id": "zap-api-outcomes",
           "source_name": "Zoning Application Portal — project outcomes (Planning Labs API)",
           "state": "measured",
-          "value": 121,
-          "evidence_vintage": "2026-12-02T12:33:54.828Z",
+          "value": 101,
+          "evidence_vintage": "2026-12-03T14:29:04.770Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single"
         }
@@ -348,7 +348,7 @@
           "source_name": "City Record Online",
           "state": "measured",
           "value": 133,
-          "evidence_vintage": "2026-12-01T13:38:06.000Z",
+          "evidence_vintage": "2026-12-03T13:32:51.000Z",
           "vintage_field": "source_generated_at",
           "vintage_basis": "single"
         }
@@ -367,8 +367,8 @@
           "source_id": "city-record",
           "source_name": "City Record Online",
           "state": "measured",
-          "value": 88,
-          "evidence_vintage": "2026-12-02T12:53:21.200Z",
+          "value": 91,
+          "evidence_vintage": "2026-12-03T14:50:19.008Z",
           "vintage_field": "retrieved_at",
           "vintage_basis": "single"
         }
@@ -388,7 +388,7 @@
           "source_name": "City Record Online",
           "state": "measured",
           "value": 80,
-          "evidence_vintage": "2026-12-02T12:44:16.107Z",
+          "evidence_vintage": "2026-12-03T14:40:36.096Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single"
         }
@@ -408,7 +408,7 @@
           "source_name": "Annual Examination Schedule",
           "state": "measured",
           "value": 226,
-          "evidence_vintage": "2026-12-02T00:00:00.000Z",
+          "evidence_vintage": "2026-12-03T00:00:00.000Z",
           "vintage_field": "sources_retrieved_as_of",
           "vintage_basis": "single"
         }

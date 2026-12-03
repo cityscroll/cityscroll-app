@@ -4,6 +4,1930 @@
   "shard_id": "002",
   "rows": [
     {
+      "prime_contract_id": "CT104020253004772",
+      "agency": "Department of Education",
+      "prime_vendor": "KIDD SOLUTIONS INC",
+      "pin": null,
+      "registration_date": "2024-08-13",
+      "start_date": "2024-08-13",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "SMALL PURCHASE - WRITTEN",
+      "prime_vendor_mwbe_category": "Asian American",
+      "industry": "Not Classified",
+      "contract_purpose": "FMS INTEGRATION",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 0,
+      "registration_timing": "early_on_time",
+      "current_registered_amount": 25000,
+      "original_registered_amount": 25000,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-08-13"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "CT104020253004802",
+      "agency": "Department of Education",
+      "prime_vendor": "YONDR INC",
+      "pin": null,
+      "registration_date": "2024-08-13",
+      "start_date": "2024-08-13",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "SMALL PURCHASE - WRITTEN",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Human Services",
+      "contract_purpose": "SOLE VENDOR-COMMODITIES",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 0,
+      "registration_timing": "early_on_time",
+      "current_registered_amount": 25000,
+      "original_registered_amount": 25000,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-08-13"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "CT104020253004822",
+      "agency": "Department of Education",
+      "prime_vendor": "ALL POINTS LICENSED BEHAVIOR ANALYSTS PLLC",
+      "pin": null,
+      "registration_date": "2024-08-13",
+      "start_date": "2024-08-13",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "SMALL PURCHASE - WRITTEN",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Human Services",
+      "contract_purpose": "NEGOTIATED SERVICES-SERVICES",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 0,
+      "registration_timing": "early_on_time",
+      "current_registered_amount": 25000,
+      "original_registered_amount": 25000,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-08-13"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "CT104320251401562",
+      "agency": "City University Construction Fund",
+      "prime_vendor": "GEM-QUALITY CORPORATION",
+      "pin": null,
+      "registration_date": "2024-08-13",
+      "start_date": "2024-07-08",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "$1 million–$9.99 million",
+      "award_method": "COMPETITIVE SEALED BIDDING",
+      "prime_vendor_mwbe_category": "Asian American",
+      "industry": "Construction Services",
+      "contract_purpose": "CUNY Central Office W57th St 16th Floor Reno GC-07",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 36,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 3465371,
+      "original_registered_amount": 3465371,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-07-08"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "CT104320251401593",
+      "agency": "City University Construction Fund",
+      "prime_vendor": "AKS INTERNATIONAL INC",
+      "pin": null,
+      "registration_date": "2024-08-13",
+      "start_date": "2024-07-08",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "$1 million–$9.99 million",
+      "award_method": "COMPETITIVE SEALED BIDDING",
+      "prime_vendor_mwbe_category": "Women (Non-Minority)",
+      "industry": "Construction Services",
+      "contract_purpose": "Central Office W57th St 16th Fl Reno MC-01",
+      "document_code": "CT1",
+      "contract_version": "2",
+      "parent_contract_id": null,
+      "registration_lag_days": 36,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 3279205.4,
+      "original_registered_amount": 2140000,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-07-08"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "CT104320251401594",
+      "agency": "City University Construction Fund",
+      "prime_vendor": "CRESCENT CONTRACTING CORP.",
+      "pin": null,
+      "registration_date": "2024-08-13",
+      "start_date": "2024-07-08",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "$100,000–$999,999",
+      "award_method": "COMPETITIVE SEALED BIDDING",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Construction Services",
+      "contract_purpose": "Central Office W57th St 16th FL Reno PL-01",
+      "document_code": "CT1",
+      "contract_version": "2",
+      "parent_contract_id": null,
+      "registration_lag_days": 36,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 725326.74,
+      "original_registered_amount": 695784,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-07-08"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "CT104320251401606",
+      "agency": "City University Construction Fund",
+      "prime_vendor": "ARK SYSTEMS ELECTROC CORP.",
+      "pin": null,
+      "registration_date": "2024-08-13",
+      "start_date": "2024-07-08",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "$1 million–$9.99 million",
+      "award_method": "COMPETITIVE SEALED BIDDING",
+      "prime_vendor_mwbe_category": "Asian American",
+      "industry": "Construction Services",
+      "contract_purpose": "Central Office W57th St 16th Floor Reno El-01",
+      "document_code": "CT1",
+      "contract_version": "4",
+      "parent_contract_id": null,
+      "registration_lag_days": 36,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 6123563.94,
+      "original_registered_amount": 3510000,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-07-08"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "CT104320251401997",
+      "agency": "City University Construction Fund",
+      "prime_vendor": "GILBANE BUILDING COMPANY",
+      "pin": null,
+      "registration_date": "2024-08-13",
+      "start_date": "2024-08-01",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "$1 million–$9.99 million",
+      "award_method": "REQUEST FOR PROPOSAL (RFP)",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Construction Services",
+      "contract_purpose": "CMB-04 Amendment 2 Hunter College CENTRO Expansion",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 12,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 2292657,
+      "original_registered_amount": 2292657,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-08-01"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "CT106820258802044",
+      "agency": "Administration for Children's Services",
+      "prime_vendor": "VCloud Tech Inc",
+      "pin": "06825W0002001",
+      "registration_date": "2024-08-13",
+      "start_date": "2024-06-01",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "M/WBE SMALL PURCHASE",
+      "prime_vendor_mwbe_category": "Asian American",
+      "industry": "Professional Services",
+      "contract_purpose": "Citrix NetScaler",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 73,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 66131.52,
+      "original_registered_amount": 66131.52,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-06-01"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CT106920258801229",
+      "agency": "Department of Social Services",
+      "prime_vendor": "MVP CONSULTING PLUS INC",
+      "pin": "06923O0001001",
+      "registration_date": "2024-08-13",
+      "start_date": "2022-11-01",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "$100,000–$999,999",
+      "award_method": "INTERGOVERNMENTAL PROCUREMENT",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Professional Services",
+      "contract_purpose": "Subscription and Support of Services for BIS Software Licen",
+      "document_code": "CT1",
+      "contract_version": "2",
+      "parent_contract_id": null,
+      "registration_lag_days": 651,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 102223.68,
+      "original_registered_amount": 102223.68,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2022-11-01"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CT106920258801485",
+      "agency": "Department of Social Services",
+      "prime_vendor": "SOUTHSIDE UNITED HOUSING DEVELOPMENT FUND CORPORATION",
+      "pin": "06924P0012001",
+      "registration_date": "2024-08-13",
+      "start_date": "2023-11-01",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "$100,000–$999,999",
+      "award_method": "RFP FROM A PQVL",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Human Services",
+      "contract_purpose": "Prov of senior affordable housing services (28 Units)",
+      "document_code": "CT1",
+      "contract_version": "5",
+      "parent_contract_id": null,
+      "registration_lag_days": 286,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 875000,
+      "original_registered_amount": 875000,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2023-11-01"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CT107120258800564",
+      "agency": "Department of Homeless Services",
+      "prime_vendor": "COMUNILIFE INC",
+      "pin": "07125P8001KXL",
+      "registration_date": "2024-08-13",
+      "start_date": "2024-07-01",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "$10 million or more",
+      "award_method": "RFP FROM A PQVL",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Human Services",
+      "contract_purpose": "Safe Haven for Street Homeless clients @ 1660 Monroe Ave BX",
+      "document_code": "CT1",
+      "contract_version": "6",
+      "parent_contract_id": null,
+      "registration_lag_days": 43,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 16530850,
+      "original_registered_amount": 16530850,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-07-01"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CT107120258800696",
+      "agency": "Department of Homeless Services",
+      "prime_vendor": "BRONXWORKS INC",
+      "pin": "07120P8187KXLR001",
+      "registration_date": "2024-08-13",
+      "start_date": "2024-07-01",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "$10 million or more",
+      "award_method": "RENEWAL OF CONTRACT",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Human Services",
+      "contract_purpose": "Safe Haven shelter Services for Homeless Adults at Lafayette",
+      "document_code": "CT1",
+      "contract_version": "3",
+      "parent_contract_id": null,
+      "registration_lag_days": 43,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 15845265,
+      "original_registered_amount": 15845265,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-07-01"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CT112520258801774",
+      "agency": "Department for the Aging",
+      "prime_vendor": "COUNCIL ON THE ENVIRONMENT INC",
+      "pin": "12524L0181001",
+      "registration_date": "2024-08-13",
+      "start_date": "2023-07-01",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "$100,000–$999,999",
+      "award_method": "BORO NEEDS/DISCRETIONARY FUND",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Human Services",
+      "contract_purpose": "3CY - support district based senior services",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 409,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 187500,
+      "original_registered_amount": 187500,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2023-07-01"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CT112520258802031",
+      "agency": "Department for the Aging",
+      "prime_vendor": "HARLEM WEEK INC",
+      "pin": "12523L1798001",
+      "registration_date": "2024-08-13",
+      "start_date": "2022-07-01",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "SM PURCHASE COUNCIL & BP NEEDS",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Human Services",
+      "contract_purpose": "3V9",
+      "document_code": "CT1",
+      "contract_version": "2",
+      "parent_contract_id": null,
+      "registration_lag_days": 774,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 10000,
+      "original_registered_amount": 10000,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2022-07-01"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CT112520258802032",
+      "agency": "Department for the Aging",
+      "prime_vendor": "MANAN LLC",
+      "pin": "12525W0001001A003",
+      "registration_date": "2024-08-13",
+      "start_date": "2024-07-01",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "Under $100,000",
+      "award_method": null,
+      "prime_vendor_mwbe_category": "Asian American",
+      "industry": "Professional Services",
+      "contract_purpose": "Learning Management System",
+      "document_code": "CT1",
+      "contract_version": "2",
+      "parent_contract_id": null,
+      "registration_lag_days": 43,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 56466,
+      "original_registered_amount": 54466,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-07-01"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CT112820258801205",
+      "agency": "OFFICE OF CRIMINAL JUSTICE",
+      "prime_vendor": "CENTER FOR FAMILY REPRESENTATION INC",
+      "pin": "00224P0001001",
+      "registration_date": "2024-08-13",
+      "start_date": "2024-07-01",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "RFP FROM A PQVL",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Human Services",
+      "contract_purpose": "Article 10 Family Court for Legal services",
+      "document_code": "CT1",
+      "contract_version": "2",
+      "parent_contract_id": null,
+      "registration_lag_days": 43,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 1,
+      "original_registered_amount": 12197416,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-07-01"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CT112820258801208",
+      "agency": "OFFICE OF CRIMINAL JUSTICE",
+      "prime_vendor": "CENTER FOR FAMILY REPRESENTATION INC",
+      "pin": "00224P0001004A001",
+      "registration_date": "2024-08-13",
+      "start_date": "2024-07-01",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "$10 million or more",
+      "award_method": "RFP FROM A PQVL",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Human Services",
+      "contract_purpose": "Article 10 Family Court for Legal services (Lower Manhattan)",
+      "document_code": "CT1",
+      "contract_version": "12",
+      "parent_contract_id": null,
+      "registration_lag_days": 43,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 88362787,
+      "original_registered_amount": 30074775,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-07-01"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CT112820258801230",
+      "agency": "OFFICE OF CRIMINAL JUSTICE",
+      "prime_vendor": "CENTER FOR FAMILY REPRESENTATION INC",
+      "pin": "00224P0001008",
+      "registration_date": "2024-08-13",
+      "start_date": "2024-07-01",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "RFP FROM A PQVL",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Human Services",
+      "contract_purpose": "Article 10 Family Court for Legal Services - Bronx",
+      "document_code": "CT1",
+      "contract_version": "2",
+      "parent_contract_id": null,
+      "registration_lag_days": 43,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 1,
+      "original_registered_amount": 16015821,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-07-01"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CT112820258801233",
+      "agency": "OFFICE OF CRIMINAL JUSTICE",
+      "prime_vendor": "CENTER FOR FAMILY REPRESENTATION INC",
+      "pin": "00224P0001002",
+      "registration_date": "2024-08-13",
+      "start_date": "2024-07-01",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "RFP FROM A PQVL",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Human Services",
+      "contract_purpose": "Article 10 Family Court for Legal services (QUEENS)",
+      "document_code": "CT1",
+      "contract_version": "2",
+      "parent_contract_id": null,
+      "registration_lag_days": 43,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 1,
+      "original_registered_amount": 30074775,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-07-01"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CT126020258800367",
+      "agency": "Department of Youth and Community Development",
+      "prime_vendor": "YOUTH JUSTICE NETWORK INC",
+      "pin": "26024N0503003A001",
+      "registration_date": "2024-08-13",
+      "start_date": "2024-07-01",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "$100,000–$999,999",
+      "award_method": "NEG ACQUISITSION EXTN AND DOE NEGOTIATED SERVICES EXTN",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Human Services",
+      "contract_purpose": "Fatherhood Program",
+      "document_code": "CT1",
+      "contract_version": "4",
+      "parent_contract_id": null,
+      "registration_lag_days": 43,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 822742,
+      "original_registered_amount": 530106,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-07-01"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CT126020258801638",
+      "agency": "Department of Youth and Community Development",
+      "prime_vendor": "THE CHILDRENS AID SOCIETY",
+      "pin": "26024N0504021A002",
+      "registration_date": "2024-08-13",
+      "start_date": "2024-07-01",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "$1 million–$9.99 million",
+      "award_method": "NEG ACQUISITSION EXTN AND DOE NEGOTIATED SERVICES EXTN",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Human Services",
+      "contract_purpose": "Beacon Program",
+      "document_code": "CT1",
+      "contract_version": "6",
+      "parent_contract_id": null,
+      "registration_lag_days": 43,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 1608613,
+      "original_registered_amount": 1608613,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-07-01"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CT126020258801680",
+      "agency": "Department of Youth and Community Development",
+      "prime_vendor": "KINGS AGAINST VIOLENCE INITIATIVE INC",
+      "pin": "26024L0239001A001",
+      "registration_date": "2024-08-13",
+      "start_date": "2023-07-01",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "$100,000–$999,999",
+      "award_method": "BORO NEEDS/DISCRETIONARY FUND",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Human Services",
+      "contract_purpose": "Funds will be KAVI's hospital-based violence interruption",
+      "document_code": "CT1",
+      "contract_version": "7",
+      "parent_contract_id": null,
+      "registration_lag_days": 409,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 225000,
+      "original_registered_amount": 225000,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2023-07-01"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CT126020258801957",
+      "agency": "Department of Youth and Community Development",
+      "prime_vendor": "CROSSROADS UNLIMITED INC",
+      "pin": "26021L1518001",
+      "registration_date": "2024-08-13",
+      "start_date": "2020-07-01",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "SM PURCHASE COUNCIL & BP NEEDS",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Human Services",
+      "contract_purpose": "Funding to support programming/services.",
+      "document_code": "CT1",
+      "contract_version": "3",
+      "parent_contract_id": null,
+      "registration_lag_days": 1504,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 8000,
+      "original_registered_amount": 8000,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2020-07-01"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CT126020258802035",
+      "agency": "Department of Youth and Community Development",
+      "prime_vendor": "Theater 2020 Inc",
+      "pin": "26024L1273002",
+      "registration_date": "2024-08-13",
+      "start_date": "2023-07-01",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "SM PURCHASE COUNCIL & BP NEEDS",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Human Services",
+      "contract_purpose": "Support the presentation of \"Shakespeare at Sunset\" in CD 33",
+      "document_code": "CT1",
+      "contract_version": "5",
+      "parent_contract_id": null,
+      "registration_lag_days": 409,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 18750,
+      "original_registered_amount": 18750,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2023-07-01"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CT181620251402461",
+      "agency": "Department of Health and Mental Hygiene",
+      "prime_vendor": "COLE-PARMER INSTRUMENT CO",
+      "pin": null,
+      "registration_date": "2024-08-13",
+      "start_date": "2024-07-01",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "SMALL PURCHASE - UNDER $5,000",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Standardized Services",
+      "contract_purpose": "THERMOMOMETER CALIBRATION AND CERTIFICATION",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 43,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 20000,
+      "original_registered_amount": 20000,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-07-01"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "CT181620251402462",
+      "agency": "Department of Health and Mental Hygiene",
+      "prime_vendor": "CONTRACT TRAINERS INC",
+      "pin": null,
+      "registration_date": "2024-08-13",
+      "start_date": "2024-08-07",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "SMALL PURCHASE - UNDER $5,000",
+      "prime_vendor_mwbe_category": "Hispanic American",
+      "industry": "Standardized Services",
+      "contract_purpose": "Virtual Trainings for Environmental Health - Bureau of Child",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 6,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 12000,
+      "original_registered_amount": 12000,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-08-07"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "CT181620251402463",
+      "agency": "Department of Health and Mental Hygiene",
+      "prime_vendor": "CPI USA Inc",
+      "pin": null,
+      "registration_date": "2024-08-13",
+      "start_date": "2024-08-06",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "SMALL PURCHASE - UNDER $5,000",
+      "prime_vendor_mwbe_category": "Asian American",
+      "industry": "Goods",
+      "contract_purpose": "Computer supplies and equipment for Environmental Health -",
+      "document_code": "CT1",
+      "contract_version": "2",
+      "parent_contract_id": null,
+      "registration_lag_days": 7,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 19997.75,
+      "original_registered_amount": 17675,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-08-06"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "CT181620251402464",
+      "agency": "Department of Health and Mental Hygiene",
+      "prime_vendor": "SAUERMANN NA CORP",
+      "pin": null,
+      "registration_date": "2024-08-13",
+      "start_date": "2024-07-22",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "SMALL PURCHASE - UNDER $5,000",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Goods",
+      "contract_purpose": "Photoionization Detectors (PIDS) AQ Expert for Environmental",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 22,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 19996,
+      "original_registered_amount": 19996,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-07-22"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "CT184120258801143",
+      "agency": "Department of Transportation",
+      "prime_vendor": "PROPARK AMERICA NEW YORK LLC",
+      "pin": "84121B8029KXLR001",
+      "registration_date": "2024-08-13",
+      "start_date": "2024-04-01",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "$1 million–$9.99 million",
+      "award_method": "RENEWAL OF CONTRACT",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Standardized Services",
+      "contract_purpose": "Management and Operations of Bayridge Municipal Parking Gara",
+      "document_code": "CT1",
+      "contract_version": "4",
+      "parent_contract_id": null,
+      "registration_lag_days": 134,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 2144960.6,
+      "original_registered_amount": 2100000.6,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-04-01"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CT184620258802026",
+      "agency": "Department of Parks and Recreation",
+      "prime_vendor": "DEALERS INDUSTRIAL EQUIPMENT LLC",
+      "pin": "84625C0093001",
+      "registration_date": "2024-08-13",
+      "start_date": "2024-08-13",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "SMALL PURCHASE - UNDER $5,000",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Goods",
+      "contract_purpose": "Replacement Motor needed for Chiller at Abe Stark",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 0,
+      "registration_timing": "early_on_time",
+      "current_registered_amount": 8652,
+      "original_registered_amount": 8652,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-08-13"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CT185020258801712",
+      "agency": "Department of Design and Construction",
+      "prime_vendor": "NORTHSIDE CENTER FOR CHILD DEVELOPMENT DAY SCHOOL",
+      "pin": "85024L0046001",
+      "registration_date": "2024-08-13",
+      "start_date": "2024-09-14",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "$100,000–$999,999",
+      "award_method": "BORO NEEDS/DISCRETIONARY FUND",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Goods",
+      "contract_purpose": "NORTHSCHO, Purchase of Classroom Furniture and Tech Equipmt",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": -32,
+      "registration_timing": "early_on_time",
+      "current_registered_amount": 637291,
+      "original_registered_amount": 637291,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-09-14"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CT185620258801291",
+      "agency": "Department of Citywide Administrative Services",
+      "prime_vendor": "FIVE STAR CONTRACTING CO., INC",
+      "pin": "85623B0003001C003",
+      "registration_date": "2024-08-13",
+      "start_date": "2024-07-15",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "$1 million–$9.99 million",
+      "award_method": "COMPETITIVE SEALED BIDDING",
+      "prime_vendor_mwbe_category": "Asian American",
+      "industry": "Construction Services",
+      "contract_purpose": "209 Joralemon Elevator Modernization",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 29,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 2150000,
+      "original_registered_amount": 2150000,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-07-15"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CT185620258801989",
+      "agency": "Department of Citywide Administrative Services",
+      "prime_vendor": "BUREAU VERITAS INSPECTION AND INSURANCE COMPANY",
+      "pin": "85625C0008001",
+      "registration_date": "2024-08-13",
+      "start_date": "2024-07-01",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "SMALL PURCHASE - UNDER $5,000",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Not Classified",
+      "contract_purpose": "Annual Internal and External High Pressure",
+      "document_code": "CT1",
+      "contract_version": "2",
+      "parent_contract_id": null,
+      "registration_lag_days": 43,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 14476.91,
+      "original_registered_amount": 10000,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-07-01"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CT185820258801629",
+      "agency": "Department of Information Technology and Telecommunications",
+      "prime_vendor": "COMPULINK TECHNOLOGIES INC",
+      "pin": "85825W0019001A001",
+      "registration_date": "2024-08-13",
+      "start_date": "2024-04-18",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "$100,000–$999,999",
+      "award_method": "M/WBE SMALL PURCHASE",
+      "prime_vendor_mwbe_category": "Hispanic American",
+      "industry": "Goods",
+      "contract_purpose": "SEAMLESSDOCS RENEWAL",
+      "document_code": "CT1",
+      "contract_version": "4",
+      "parent_contract_id": null,
+      "registration_lag_days": 117,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 240767.43,
+      "original_registered_amount": 116672.4,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-04-18"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CT185820258801985",
+      "agency": "Department of Information Technology and Telecommunications",
+      "prime_vendor": "ITEGIX LLC",
+      "pin": "85825W0024001",
+      "registration_date": "2024-08-13",
+      "start_date": "2024-07-01",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "M/WBE SMALL PURCHASE",
+      "prime_vendor_mwbe_category": "Hispanic American",
+      "industry": "Professional Services",
+      "contract_purpose": "FME SERVER / FME DESKTOP SW MAINTENANCE FY 25",
+      "document_code": "CT1",
+      "contract_version": "2",
+      "parent_contract_id": null,
+      "registration_lag_days": 43,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 22761,
+      "original_registered_amount": 22761,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-07-01"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CT185820258802028",
+      "agency": "Department of Information Technology and Telecommunications",
+      "prime_vendor": "PRUTECH SOLUTIONS, INC",
+      "pin": "85825W0013001",
+      "registration_date": "2024-08-13",
+      "start_date": "2024-08-12",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "$100,000–$999,999",
+      "award_method": "M/WBE SMALL PURCHASE",
+      "prime_vendor_mwbe_category": "Asian American",
+      "industry": "Professional Services",
+      "contract_purpose": "MYCITY AI WRTING PLATFORM",
+      "document_code": "CT1",
+      "contract_version": "2",
+      "parent_contract_id": null,
+      "registration_lag_days": 1,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 107835,
+      "original_registered_amount": 107835,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-08-12"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CT186620258800347",
+      "agency": "Department of Consumer & Worker Protection",
+      "prime_vendor": "NEW YORK STATE INDUSTRIES FOR THE DISABLED INC",
+      "pin": "86623M0001001",
+      "registration_date": "2024-08-13",
+      "start_date": "2024-07-01",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "DETERMINED BY GOV'T MANDATE",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Standardized Services",
+      "contract_purpose": "Janitorial / Cleaning Services",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 43,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 60854.18,
+      "original_registered_amount": 60854.18,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-07-01"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CTA100220257200046",
+      "agency": "Mayoralty",
+      "prime_vendor": "ARCADIS OF NEW YORK INC",
+      "pin": "00222P0006001",
+      "registration_date": "2024-08-13",
+      "start_date": "2024-06-14",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "$100,000–$999,999",
+      "award_method": "MULTIPLE AWARDS",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Professional Services",
+      "contract_purpose": "Value Engineering Services/Value Mgmt./Analysis Services",
+      "document_code": "CTA1",
+      "contract_version": "1",
+      "parent_contract_id": "MMA100220238808392",
+      "registration_lag_days": 60,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 249693.74,
+      "original_registered_amount": 249693.74,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-06-14"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CTA106920257200466",
+      "agency": "Department of Social Services",
+      "prime_vendor": "MDRC",
+      "pin": "24OPEMO00201",
+      "registration_date": "2024-08-13",
+      "start_date": "2023-07-17",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "$100,000–$999,999",
+      "award_method": "MULTIPLE AWARDS",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Professional Services",
+      "contract_purpose": "Evaluation of the Advance and Earn Program",
+      "document_code": "CTA1",
+      "contract_version": "1",
+      "parent_contract_id": "MMA106920238802124",
+      "registration_lag_days": 393,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 359777,
+      "original_registered_amount": 359777,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2023-07-17"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CTA107220257000181",
+      "agency": "Department of Correction",
+      "prime_vendor": "AWL INDUSTRIES INC",
+      "pin": "07225Z8005KXL",
+      "registration_date": "2024-08-13",
+      "start_date": "2023-07-20",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "$100,000–$999,999",
+      "award_method": "MULTIPLE AWARDS",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Construction Services",
+      "contract_purpose": "OBCC Main Entry Concrete Replacement Supplemental",
+      "document_code": "CTA1",
+      "contract_version": "3",
+      "parent_contract_id": "MMA107220238803923",
+      "registration_lag_days": 390,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 339674.76,
+      "original_registered_amount": 339674.76,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2023-07-20"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CTA180620257200137",
+      "agency": "Housing Preservation and Development",
+      "prime_vendor": "NEW YORK CITY HOUSING AUTHORITY",
+      "pin": null,
+      "registration_date": "2024-08-13",
+      "start_date": "2024-07-13",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "MULTIPLE AWARDS",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Standardized Services",
+      "contract_purpose": "Investigation any hazard materials@Throggs Neck Addition-BX",
+      "document_code": "CTA1",
+      "contract_version": "1",
+      "parent_contract_id": "MMA180620246201727",
+      "registration_lag_days": 31,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 12765,
+      "original_registered_amount": 12765,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-07-13"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "CTA181920257200481",
+      "agency": "Health and Hospitals Corporation",
+      "prime_vendor": "BUREAU VERITAS NORTH AMERICA INC",
+      "pin": null,
+      "registration_date": "2024-08-13",
+      "start_date": "2024-03-11",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "$100,000–$999,999",
+      "award_method": "MULTIPLE AWARDS",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Standardized Services",
+      "contract_purpose": "INSPECTIONS BOILER PJ#13202104",
+      "document_code": "CTA1",
+      "contract_version": "1",
+      "parent_contract_id": "MMA181920246201936",
+      "registration_lag_days": 155,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 159022,
+      "original_registered_amount": 159022,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-03-11"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "CTA184120257200091",
+      "agency": "Department of Transportation",
+      "prime_vendor": "WSP USA INC",
+      "pin": "84118M0005001",
+      "registration_date": "2024-08-13",
+      "start_date": "2021-10-01",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "$100,000–$999,999",
+      "award_method": "MULTIPLE AWARDS",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Professional Services",
+      "contract_purpose": "ESA-T/O #18B-6S: FD+CSS Services -Flood Gates for BPU &W. St",
+      "document_code": "CTA1",
+      "contract_version": "1",
+      "parent_contract_id": "MMA184120206200691",
+      "registration_lag_days": 1047,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 490179.95,
+      "original_registered_amount": 490179.95,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2021-10-01"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CTA184120257200526",
+      "agency": "Department of Transportation",
+      "prime_vendor": "Sam Schwartz Engineering, DPC",
+      "pin": "84117MBTP086",
+      "registration_date": "2024-08-13",
+      "start_date": "2024-05-08",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "$100,000–$999,999",
+      "award_method": "MULTIPLE AWARDS",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Professional Services",
+      "contract_purpose": "Task Order #24 - Speed & Reliability Improv for Brooklyn Bus",
+      "document_code": "CTA1",
+      "contract_version": "2",
+      "parent_contract_id": "MMA184120238802162",
+      "registration_lag_days": 97,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 779887.74,
+      "original_registered_amount": 779887.74,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-05-08"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CTA184620258801153",
+      "agency": "Department of Parks and Recreation",
+      "prime_vendor": "NV5 NEW YORK-ENGINEERS ARCHITECTS LANDSCAPE ARCHITECTS AND",
+      "pin": "84624Z0014001",
+      "registration_date": "2024-08-13",
+      "start_date": "2024-07-30",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "$100,000–$999,999",
+      "award_method": "MULTIPLE AWARDS",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Professional Services",
+      "contract_purpose": "Enginering Design Services",
+      "document_code": "CTA1",
+      "contract_version": "1",
+      "parent_contract_id": "MMA184620238806112",
+      "registration_lag_days": 14,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 753910.47,
+      "original_registered_amount": 753910.47,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-07-30"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CTA184620258801604",
+      "agency": "Department of Parks and Recreation",
+      "prime_vendor": "LIRO ENGINEERS INC",
+      "pin": "84624Z0095001",
+      "registration_date": "2024-08-13",
+      "start_date": "2024-09-02",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "$100,000–$999,999",
+      "award_method": "MULTIPLE AWARDS",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Professional Services",
+      "contract_purpose": "Engineering Design Services",
+      "document_code": "CTA1",
+      "contract_version": "1",
+      "parent_contract_id": "MMA184620238806179",
+      "registration_lag_days": -20,
+      "registration_timing": "early_on_time",
+      "current_registered_amount": 678396.69,
+      "original_registered_amount": 678396.69,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-09-02"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "MA104020259575000",
+      "agency": "Department of Education",
+      "prime_vendor": "RESEARCH FOUNDATION OF THE CITY UNIVERSITY OF NEW YORK",
+      "pin": null,
+      "registration_date": "2024-08-13",
+      "start_date": "2024-01-01",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "RENEWAL OF CONTRACT",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Standardized Services",
+      "contract_purpose": "Professional Development for School Leaders and Teachers",
+      "document_code": "MA1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 225,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 90000,
+      "original_registered_amount": 90000,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-01-01"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "MA185720258801553",
+      "agency": "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE",
+      "prime_vendor": "SID TOOL CO INC",
+      "pin": "85724B0064002",
+      "registration_date": "2024-08-13",
+      "start_date": "2024-09-01",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "$100,000–$999,999",
+      "award_method": "COMPETITIVE SEALED BIDDING",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Goods",
+      "contract_purpose": "TO PROCURE MRO: ELECTRICAL EQUIPMENT & POWER TOOLS FOR THE C",
+      "document_code": "MA1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": -19,
+      "registration_timing": "early_on_time",
+      "current_registered_amount": 894063.12,
+      "original_registered_amount": 894063.12,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-09-01"
+        ],
+        "registration_date_observations": [
+          "2024-08-13"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
+      "prime_contract_id": "CT104020253004236",
+      "agency": "Department of Education",
+      "prime_vendor": "AKIBA AM LP",
+      "pin": null,
+      "registration_date": "2024-08-12",
+      "start_date": "2024-08-12",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "SMALL PURCHASE - WRITTEN",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Not Classified",
+      "contract_purpose": "3 BIDS-SERVICES",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 0,
+      "registration_timing": "early_on_time",
+      "current_registered_amount": 25000,
+      "original_registered_amount": 25000,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-08-12"
+        ],
+        "registration_date_observations": [
+          "2024-08-12"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "CT104020253004525",
+      "agency": "Department of Education",
+      "prime_vendor": "Pathful Inc",
+      "pin": null,
+      "registration_date": "2024-08-12",
+      "start_date": "2024-08-12",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "Under $100,000",
+      "award_method": "SMALL PURCHASE - WRITTEN",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Goods",
+      "contract_purpose": "SOLE VENDOR-COMMODITIES",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 0,
+      "registration_timing": "early_on_time",
+      "current_registered_amount": 25000,
+      "original_registered_amount": 25000,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-08-12"
+        ],
+        "registration_date_observations": [
+          "2024-08-12"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "cannot_evaluate_missing_pin"
+    },
+    {
+      "prime_contract_id": "CT105720258800763",
+      "agency": "Fire Department",
+      "prime_vendor": "Lion Totalcare, Inc",
+      "pin": "05724B0005001",
+      "registration_date": "2024-08-12",
+      "start_date": "2024-08-01",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "$10 million or more",
+      "award_method": "COMPETITIVE SEALED BIDDING",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Not Classified",
+      "contract_purpose": "Cleaning, Inspection, and Repair Services for FF & EMS PPG",
+      "document_code": "CT1",
+      "contract_version": "3",
+      "parent_contract_id": null,
+      "registration_lag_days": 11,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 12741925.95,
+      "original_registered_amount": 12741925.95,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-08-01"
+        ],
+        "registration_date_observations": [
+          "2024-08-12"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
       "prime_contract_id": "CT105720258801942",
       "agency": "Fire Department",
       "prime_vendor": "KOP COMMUNICATIONS LLC",
@@ -23132,7 +25056,7 @@
       "prime_contract_id": "CT185020248809719",
       "agency": "Department of Design and Construction",
       "prime_vendor": "P&T II CONTRACTING CORP",
-      "pin": "85024B0056001C002",
+      "pin": "85024B0056001C003",
       "registration_date": "2024-07-24",
       "start_date": "2025-01-06",
       "registration_fiscal_year": 2025,

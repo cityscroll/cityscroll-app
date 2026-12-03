@@ -2,14 +2,14 @@
   "schema": "cityscroll.analytics_registered_contracts_population_receipt.v1",
   "status": "complete",
   "projection_contract": "cityscroll.analytical_projection.v1",
-  "snapshot_date": "2026-12-02",
-  "generated_at": "2026-12-02T12:14:34.554Z",
+  "snapshot_date": "2026-12-03",
+  "generated_at": "2026-12-03T14:14:22.720Z",
   "population_definition": "Normalized Checkbook NYC registered expense contracts; one row per exact prime_contract_id across explicit collection fiscal-year partitions.",
   "source": {
     "source_tag": "checkbook-contracts",
-    "observed_at": "2026-12-02T12:14:34.554Z",
+    "observed_at": "2026-12-03T14:14:22.720Z",
     "observation_basis": "acquisition receipt pulled_at",
-    "normalized_unique_contracts": 30198,
+    "normalized_unique_contracts": 30251,
     "source_fiscal_years": [
       2025,
       2026,
@@ -19,28 +19,28 @@
   },
   "source_receipt": {
     "schema": "cityscroll.checkbook_contracts_population_receipt.v1",
-    "pulled_at": "2026-12-02T12:14:34.554Z",
+    "pulled_at": "2026-12-03T14:14:22.720Z",
     "checksums": {
-      "page_manifest_sha256": "eac6d00ca498267edc80412eb0d9867797d0e5acefcc29e249479e37d3581e67",
-      "normalized_contracts_sha256": "41f2fb5b286a8bcb8a011379d120874a1b619fcf3e0d46ecb6d78a2d93fa56e5",
-      "committed_graph_slice_sha256": "c1a3452d2abd449bcdb82cfd766bb0c5607dda53e0193a3b914ea5085b0a27c7"
+      "page_manifest_sha256": "0c14140c7e6d3440769f4afdad90482ec7a3e847c5c6ca2fd0e6881421e40591",
+      "normalized_contracts_sha256": "08c3467566f8603e75bef601f1a56321e439de7188936d87dbb83d07df9332dd",
+      "committed_graph_slice_sha256": "b0349803200e8b1b1d386baf155ebe116fae02fffba15af53454121eff82d2c5"
     },
     "population": {
-      "api_transaction_rows": 41282,
+      "api_transaction_rows": 41352,
       "by_fiscal_year": {
-        "2025": 19773,
-        "2026": 15289,
-        "2027": 6220
+        "2025": 19775,
+        "2026": 15296,
+        "2027": 6281
       },
-      "normalized_unique_contracts": 30198,
-      "duplicate_slices_collapsed": 11084,
-      "prime_slices": 30198,
-      "subvendor_slices": 11084,
+      "normalized_unique_contracts": 30251,
+      "duplicate_slices_collapsed": 11101,
+      "prime_slices": 30251,
+      "subvendor_slices": 11101,
       "other_slices": 0,
       "blocked": {
         "missing_contract_id_slices": 0,
         "ambiguous_pin_contracts": 0,
-        "missing_pin_contracts": 13015,
+        "missing_pin_contracts": 13046,
         "ambiguous_prime_vendor_contracts": 19,
         "missing_prime_vendor_contracts": 0,
         "ambiguous_agency_contracts": 0,
@@ -57,19 +57,19 @@
     }
   },
   "date_retention": {
-    "source_dated_contract_count": 30198,
+    "source_dated_contract_count": 30251,
     "lost_contract_count": 0
   },
   "materialization_findings": [],
   "population": {
-    "normalized_unique_contracts": 30198,
-    "distinct_prime_contract_ids": 30198,
+    "normalized_unique_contracts": 30251,
+    "distinct_prime_contract_ids": 30251,
     "duplicate_contract_ids": 0,
-    "duplicate_slices_collapsed": 11084,
+    "duplicate_slices_collapsed": 11101,
     "blocked": {
       "missing_contract_id_slices": 0,
       "ambiguous_pin_contracts": 0,
-      "missing_pin_contracts": 13015,
+      "missing_pin_contracts": 13046,
       "ambiguous_prime_vendor_contracts": 19,
       "missing_prime_vendor_contracts": 0,
       "ambiguous_agency_contracts": 0,
@@ -84,12 +84,12 @@
       "ambiguous_includes_subvendors_contracts": 0
     },
     "registration_timing": {
-      "total_contract_count": 30198,
-      "eligible_contract_count": 30198,
+      "total_contract_count": 30251,
+      "eligible_contract_count": 30251,
       "missing_date_contract_count": 0,
-      "retroactive_contract_count": 16613,
-      "early_on_time_contract_count": 13585,
-      "retroactive_share": 0.5501357705808332,
+      "retroactive_contract_count": 16637,
+      "early_on_time_contract_count": 13614,
+      "retroactive_share": 0.5499652904036231,
       "missing_date_share": 0,
       "median_lag_days": 7,
       "p75_lag_days": 109,
@@ -101,9 +101,9 @@
       "city_record_input": "site/data/ocp_awards_warehouse_lookup.json",
       "pin_enrichment": null,
       "buckets": {
-        "exact": 5311,
-        "none": 11872,
-        "cannot_evaluate_missing_pin": 13015
+        "exact": 5309,
+        "none": 11896,
+        "cannot_evaluate_missing_pin": 13046
       }
     }
   },
@@ -113,30 +113,30 @@
       "source_tag": "prime_contracting_agency",
       "field": "agency",
       "usefulness": "required by AP-04",
-      "row_count": 30198,
+      "row_count": 30251,
       "distinct_count": 70,
       "null_count": 0,
       "null_rate": 0,
       "top_values": [
         {
           "value": "Department of Education",
-          "count": 9551
+          "count": 9577
         },
         {
           "value": "Department of Youth and Community Development",
-          "count": 3132
+          "count": 3135
         },
         {
           "value": "Department of Parks and Recreation",
-          "count": 2799
+          "count": 2800
         },
         {
           "value": "Department of Health and Mental Hygiene",
-          "count": 1935
+          "count": 1938
         },
         {
           "value": "Housing Preservation and Development",
-          "count": 1334
+          "count": 1336
         }
       ]
     },
@@ -145,18 +145,18 @@
       "source_tag": "prime_vendor",
       "field": "prime_vendor",
       "usefulness": "required by AP-04",
-      "row_count": 30198,
-      "distinct_count": 8519,
+      "row_count": 30251,
+      "distinct_count": 8530,
       "null_count": 19,
-      "null_rate": 0.0006291807404463872,
+      "null_rate": 0.0006280784106310535,
       "top_values": [
         {
           "value": "NEW YORK CITY HOUSING AUTHORITY",
-          "count": 840
+          "count": 841
         },
         {
           "value": "NEW YORK CITY ECONOMIC DEVELOPMENT CORPORATION",
-          "count": 589
+          "count": 591
         },
         {
           "value": "COMPULINK TECHNOLOGIES INC",
@@ -164,7 +164,7 @@
         },
         {
           "value": "FUSING MARKETING SOLUTIONS INC",
-          "count": 182
+          "count": 183
         },
         {
           "value": "K SYSTEMS SOLUTIONS LLC",
@@ -177,7 +177,7 @@
       "source_tag": "prime_contract_registration_date",
       "field": "registration_fiscal_year",
       "usefulness": "required by AP-04; derived",
-      "row_count": 30198,
+      "row_count": 30251,
       "distinct_count": 3,
       "null_count": 0,
       "null_rate": 0,
@@ -192,7 +192,7 @@
         },
         {
           "value": "2027",
-          "count": 5513
+          "count": 5566
         }
       ]
     },
@@ -201,26 +201,26 @@
       "source_tag": "prime_contract_current_amount",
       "field": "contract_amount_band",
       "usefulness": "required by AP-04; derived",
-      "row_count": 30198,
+      "row_count": 30251,
       "distinct_count": 4,
       "null_count": 0,
       "null_rate": 0,
       "top_values": [
         {
           "value": "Under $100,000",
-          "count": 15552
+          "count": 15576
         },
         {
           "value": "$100,000–$999,999",
-          "count": 6685
+          "count": 6698
         },
         {
           "value": "$1 million–$9.99 million",
-          "count": 6186
+          "count": 6199
         },
         {
           "value": "$10 million or more",
-          "count": 1775
+          "count": 1778
         }
       ]
     },
@@ -229,30 +229,30 @@
       "source_tag": "prime_contract_award_method",
       "field": "award_method",
       "usefulness": "retained when published",
-      "row_count": 30198,
+      "row_count": 30251,
       "distinct_count": 53,
       "null_count": 146,
-      "null_rate": 0.004834757268693291,
+      "null_rate": 0.0048262867343228325,
       "top_values": [
         {
           "value": "SMALL PURCHASE - WRITTEN",
-          "count": 7219
+          "count": 7238
         },
         {
           "value": "RENEWAL OF CONTRACT",
-          "count": 3815
+          "count": 3823
         },
         {
           "value": "SMALL PURCHASE - UNDER $5,000",
-          "count": 3481
+          "count": 3483
         },
         {
           "value": "M/WBE SMALL PURCHASE",
-          "count": 2284
+          "count": 2289
         },
         {
           "value": "MULTIPLE AWARDS",
-          "count": 2075
+          "count": 2077
         }
       ]
     },
@@ -261,30 +261,30 @@
       "source_tag": "prime_contract_industry",
       "field": "industry",
       "usefulness": "buyer-history comparison control",
-      "row_count": 30198,
+      "row_count": 30251,
       "distinct_count": 6,
       "null_count": 0,
       "null_rate": 0,
       "top_values": [
         {
           "value": "Human Services",
-          "count": 11962
+          "count": 11988
         },
         {
           "value": "Goods",
-          "count": 5869
+          "count": 5882
         },
         {
           "value": "Not Classified",
-          "count": 4469
+          "count": 4478
         },
         {
           "value": "Professional Services",
-          "count": 3601
+          "count": 3603
         },
         {
           "value": "Standardized Services",
-          "count": 2923
+          "count": 2924
         }
       ]
     },
@@ -293,26 +293,26 @@
       "source_tag": "prime_contract_purpose",
       "field": "contract_purpose",
       "usefulness": "case inspection",
-      "row_count": 30198,
-      "distinct_count": 17672,
+      "row_count": 30251,
+      "distinct_count": 17695,
       "null_count": 0,
       "null_rate": 0,
       "top_values": [
         {
           "value": "MWBE-SERVICES",
-          "count": 2265
+          "count": 2273
         },
         {
           "value": "NEGOTIATED SERVICES-SERVICES",
-          "count": 1307
+          "count": 1309
         },
         {
           "value": "3 BIDS-SERVICES",
-          "count": 1155
+          "count": 1158
         },
         {
           "value": "UPK-BTF",
-          "count": 990
+          "count": 997
         },
         {
           "value": "SOLE VENDOR-COMMODITIES",
@@ -325,22 +325,22 @@
       "source_tag": "document_code",
       "field": "document_code",
       "usefulness": "instrument boundary",
-      "row_count": 30198,
+      "row_count": 30251,
       "distinct_count": 4,
       "null_count": 0,
       "null_rate": 0,
       "top_values": [
         {
           "value": "CT1",
-          "count": 26258
+          "count": 26304
         },
         {
           "value": "CTA1",
-          "count": 2390
+          "count": 2393
         },
         {
           "value": "MA1",
-          "count": 883
+          "count": 887
         },
         {
           "value": "MMA1",
@@ -353,26 +353,26 @@
       "source_tag": "prime_contract_version",
       "field": "contract_version",
       "usefulness": "current source version semantics",
-      "row_count": 30198,
-      "distinct_count": 24,
+      "row_count": 30251,
+      "distinct_count": 23,
       "null_count": 0,
       "null_rate": 0,
       "top_values": [
         {
           "value": "1",
-          "count": 20324
+          "count": 20340
         },
         {
           "value": "2",
-          "count": 5068
+          "count": 5092
         },
         {
           "value": "3",
-          "count": 2320
+          "count": 2332
         },
         {
           "value": "4",
-          "count": 1028
+          "count": 1029
         },
         {
           "value": "5",
@@ -385,9 +385,9 @@
       "source_tag": "prime_vendor_mwbe_category",
       "field": "mwbe_category",
       "usefulness": "deferred reader control",
-      "row_count": 30198,
+      "row_count": 30251,
       "distinct_count": 0,
-      "null_count": 30198,
+      "null_count": 30251,
       "null_rate": 1,
       "top_values": []
     },
@@ -396,9 +396,9 @@
       "source_tag": "prime_contract_duration|prime_contract_term",
       "field": "duration",
       "usefulness": "deferred reader control",
-      "row_count": 30198,
+      "row_count": 30251,
       "distinct_count": 0,
-      "null_count": 30198,
+      "null_count": 30251,
       "null_rate": 1,
       "top_values": []
     },
@@ -407,9 +407,9 @@
       "source_tag": "contract_includes_sub_vendors",
       "field": "includes_subvendors",
       "usefulness": "deferred reader control",
-      "row_count": 30198,
+      "row_count": 30251,
       "distinct_count": 0,
-      "null_count": 30198,
+      "null_count": 30251,
       "null_rate": 1,
       "top_values": []
     }
@@ -419,6 +419,6 @@
     "site_artifact": "site/data/analytics_registered_contracts.json",
     "request_time_database_queries": false,
     "reproducible_input": "warehouse/raw/checkbook-contracts/normalized.json",
-    "index_sha256": "175d50602a9d05161ecf9d6961f10f86cfedacb506f6c0946f72ffc53322d176"
+    "index_sha256": "728ec773c8e7224390b7aba6821fcba2c50c78ef65ee8553b7ac1f1f3e10f2b4"
   }
 }

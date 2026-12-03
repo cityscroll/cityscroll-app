@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "delivery_tier": "inline-at-build",
-  "generated_at": "2026-12-02T12:34:14.044Z",
-  "open_as_of": "2026-12-02",
+  "generated_at": "2026-12-03T14:29:32.316Z",
+  "open_as_of": "2026-12-03",
   "source": {
     "name": "City Record Online",
     "dataset": "dg92-zbpx",
@@ -10,89 +10,13 @@
   },
   "query": {
     "$select": "request_id,start_date,agency_name,type_of_notice_description,category_description,short_title,pin,contract_amount,vendor_name,due_date,selection_method_description",
-    "$where": "type_of_notice_description='Solicitation' AND due_date > '2026-12-02'",
+    "$where": "type_of_notice_description='Solicitation' AND due_date > '2026-12-03'",
     "$order": "due_date ASC",
     "$limit": "40",
     "note": "Default Money tab acquisition: open solicitations, all agencies, no keyword/method. Resident reads filter the committed snapshot."
   },
   "count": 40,
   "notices": [
-    {
-      "request_id": "20261014020",
-      "start_date": "2026-10-21T00:00:00.000",
-      "agency_name": "Environmental Protection",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction/Construction Services",
-      "short_title": "82626B0015-BWT-TI-181 Replacement of the Multi-Rake Climber Screen & Degritting System Installation",
-      "pin": "82626B0015",
-      "due_date": "2026-12-02T10:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "82626B0015-BWT-TI-181 Replacement of the Multi-Rake Climber Screen & Degritting System Installation",
-      "display_title": "Replacement of the Multi-Rake Climber Screen & Degritting System Installation",
-      "identifiers": {
-        "pin": "82626B0015",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261014020"
-      }
-    },
-    {
-      "request_id": "20261015017",
-      "start_date": "2026-10-22T00:00:00.000",
-      "agency_name": "Citywide Administrative Services",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Goods",
-      "short_title": "85727B0027-2600091 APPARATUS, 100 FT TRACTOR DRAWN AERIEL -FDNY",
-      "pin": "85727B0027",
-      "due_date": "2026-12-02T10:30:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "85727B0027-2600091 APPARATUS, 100 FT TRACTOR DRAWN AERIEL -FDNY",
-      "display_title": "Apparatus, 100 Ft Tractor Drawn Aeriel -FDNY",
-      "identifiers": {
-        "pin": "85727B0027",
-        "epin": "85727B0027-2600091",
-        "contract_id": null,
-        "request_id": "20261015017"
-      }
-    },
-    {
-      "request_id": "20261106025",
-      "start_date": "2026-11-16T00:00:00.000",
-      "agency_name": "Housing Preservation and Development",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction/Construction Services",
-      "short_title": "Electrical System Replacement - 156 South 9th Street, Brooklyn",
-      "pin": "80626B0039",
-      "due_date": "2026-12-02T13:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "Electrical System Replacement - 156 South 9th Street, Brooklyn",
-      "display_title": "Electrical System Replacement - 156 South 9th Street, Brooklyn",
-      "identifiers": {
-        "pin": "80626B0039",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261106025"
-      }
-    },
-    {
-      "request_id": "20261027012",
-      "start_date": "2026-11-04T00:00:00.000",
-      "agency_name": "Teachers' Retirement System",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Services (other than human services)",
-      "short_title": "Cost Allocation Assessment and Advisory Services",
-      "pin": "2158",
-      "due_date": "2026-12-02T17:00:00.000",
-      "selection_method_description": "Request for Quote",
-      "raw_title": "Cost Allocation Assessment and Advisory Services",
-      "display_title": "Cost Allocation Assessment and Advisory Services",
-      "identifiers": {
-        "pin": "2158",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261027012"
-      }
-    },
     {
       "request_id": "20260923005",
       "start_date": "2026-10-13T00:00:00.000",
@@ -148,25 +72,6 @@
         "epin": null,
         "contract_id": null,
         "request_id": "20260825035"
-      }
-    },
-    {
-      "request_id": "20261112004",
-      "start_date": "2026-11-19T00:00:00.000",
-      "agency_name": "Housing Authority",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Goods",
-      "short_title": "SMPD_Materials _Heating Materials (Heating CMA & Boilers/Parts)",
-      "pin": "528532",
-      "due_date": "2026-12-03T12:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "SMPD_Materials _Heating Materials (Heating CMA & Boilers/Parts)",
-      "display_title": "SMPD_Materials _Heating Materials (Heating CMA & Boilers/Parts)",
-      "identifiers": {
-        "pin": "528532",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261112004"
       }
     },
     {
@@ -227,25 +132,6 @@
       }
     },
     {
-      "request_id": "20261019013",
-      "start_date": "2026-10-26T00:00:00.000",
-      "agency_name": "Transportation",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction Related Services",
-      "short_title": "84127P0002-TD/CSS for Meridian Road over Stream North of Long Island Expressway, Borough of Queens",
-      "pin": "84127P0002",
-      "due_date": "2026-12-04T14:00:00.000",
-      "selection_method_description": "Competitive Sealed Proposals",
-      "raw_title": "84127P0002-TD/CSS for Meridian Road over Stream North of Long Island Expressway, Borough of Queens",
-      "display_title": "TD/CSS for Meridian Road over Stream North of Long Island Expressway, Borough of Queens",
-      "identifiers": {
-        "pin": "84127P0002",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261019013"
-      }
-    },
-    {
       "request_id": "20261005018",
       "start_date": "2026-10-13T00:00:00.000",
       "agency_name": "Housing Authority",
@@ -262,6 +148,25 @@
         "epin": null,
         "contract_id": null,
         "request_id": "20261005018"
+      }
+    },
+    {
+      "request_id": "20261019013",
+      "start_date": "2026-10-26T00:00:00.000",
+      "agency_name": "Transportation",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction Related Services",
+      "short_title": "84127P0002-TD/CSS for Meridian Road over Stream North of Long Island Expressway, Borough of Queens",
+      "pin": "84127P0002",
+      "due_date": "2026-12-04T14:00:00.000",
+      "selection_method_description": "Competitive Sealed Proposals",
+      "raw_title": "84127P0002-TD/CSS for Meridian Road over Stream North of Long Island Expressway, Borough of Queens",
+      "display_title": "TD/CSS for Meridian Road over Stream North of Long Island Expressway, Borough of Queens",
+      "identifiers": {
+        "pin": "84127P0002",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261019013"
       }
     },
     {
@@ -303,25 +208,6 @@
       }
     },
     {
-      "request_id": "20260929029",
-      "start_date": "2026-10-07T00:00:00.000",
-      "agency_name": "Environmental Protection",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction/Construction Services",
-      "short_title": "Bid Extension: 82627B0004-BEDC OB-144A: Total Residual Chlorine (TRC) Optimization at the Oakwood Beach Wastewater Resource Recovery Facility (WRRF)",
-      "pin": "82627B0004",
-      "due_date": "2026-12-08T10:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "Bid Extension: 82627B0004-BEDC OB-144A: Total Residual Chlorine (TRC) Optimization at the Oakwood Beach Wastewater Resource Recovery Facility (WRRF)",
-      "display_title": "Bid Extension: OB-144A: Total Residual Chlorine (TRC) Optimization at the Oakwood Beach Wastewater Resource Recovery Facility (WRRF)",
-      "identifiers": {
-        "pin": "82627B0004",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20260929029"
-      }
-    },
-    {
       "request_id": "20261027027",
       "start_date": "2026-11-04T00:00:00.000",
       "agency_name": "Environmental Protection",
@@ -338,6 +224,25 @@
         "epin": null,
         "contract_id": null,
         "request_id": "20261027027"
+      }
+    },
+    {
+      "request_id": "20260929029",
+      "start_date": "2026-10-07T00:00:00.000",
+      "agency_name": "Environmental Protection",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "Bid Extension: 82627B0004-BEDC OB-144A: Total Residual Chlorine (TRC) Optimization at the Oakwood Beach Wastewater Resource Recovery Facility (WRRF)",
+      "pin": "82627B0004",
+      "due_date": "2026-12-08T10:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Bid Extension: 82627B0004-BEDC OB-144A: Total Residual Chlorine (TRC) Optimization at the Oakwood Beach Wastewater Resource Recovery Facility (WRRF)",
+      "display_title": "Bid Extension: OB-144A: Total Residual Chlorine (TRC) Optimization at the Oakwood Beach Wastewater Resource Recovery Facility (WRRF)",
+      "identifiers": {
+        "pin": "82627B0004",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20260929029"
       }
     },
     {
@@ -417,44 +322,6 @@
       }
     },
     {
-      "request_id": "20260917021",
-      "start_date": "2026-09-24T00:00:00.000",
-      "agency_name": "NYC Health + Hospitals",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction/Construction Services",
-      "short_title": "Bid Extension: NYC H+H/Queens - Dialysis Space Construction",
-      "pin": "34202301_Queens Dial",
-      "due_date": "2026-12-09T11:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "Bid Extension: NYC H+H/Queens - Dialysis Space Construction",
-      "display_title": "Bid Extension: NYC H+H/Queens - Dialysis Space Construction",
-      "identifiers": {
-        "pin": "34202301_Queens Dial",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20260917021"
-      }
-    },
-    {
-      "request_id": "20260826038",
-      "start_date": "2026-09-02T00:00:00.000",
-      "agency_name": "Citywide Administrative Services",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Services (other than human services)",
-      "short_title": "Bid Extension: 85625P0004-RFP Appraisal of Real Estate",
-      "pin": "85625P0004",
-      "due_date": "2026-12-09T14:00:00.000",
-      "selection_method_description": "Competitive Sealed Proposals",
-      "raw_title": "Bid Extension: 85625P0004-RFP Appraisal of Real Estate",
-      "display_title": "Bid Extension: Appraisal of Real Estate",
-      "identifiers": {
-        "pin": "85625P0004",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20260826038"
-      }
-    },
-    {
       "request_id": "20261007024",
       "start_date": "2026-10-15T00:00:00.000",
       "agency_name": "Education",
@@ -471,25 +338,6 @@
         "epin": null,
         "contract_id": null,
         "request_id": "20261007024"
-      }
-    },
-    {
-      "request_id": "20251001027",
-      "start_date": "2025-10-08T00:00:00.000",
-      "agency_name": "Education",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Goods and Services",
-      "short_title": "Bid Extension: Requirements Contract for Cleaning Products and Supplies",
-      "pin": "B5954040",
-      "due_date": "2026-12-09T16:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "Bid Extension: Requirements Contract for Cleaning Products and Supplies",
-      "display_title": "Bid Extension: Requirements Contract for Cleaning Products and Supplies",
-      "identifiers": {
-        "pin": "B5954040",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20251001027"
       }
     },
     {
@@ -512,41 +360,22 @@
       }
     },
     {
-      "request_id": "20261106026",
-      "start_date": "2026-11-13T00:00:00.000",
-      "agency_name": "Environmental Protection",
+      "request_id": "20261125003",
+      "start_date": "2026-12-02T00:00:00.000",
+      "agency_name": "School Construction Authority",
       "type_of_notice_description": "Solicitation",
-      "category_description": "Construction Related Services",
-      "short_title": "FMC-ROLLUP DOOR-2027 - Installation and Repair of overhead roll up doors, Citywide",
-      "pin": "82627B0008",
-      "due_date": "2026-12-10T10:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "FMC-ROLLUP DOOR-2027 - Installation and Repair of overhead roll up doors, Citywide",
-      "display_title": "FMC-ROLLUP DOOR-2027 - Installation and Repair of overhead roll up doors, Citywide",
+      "category_description": "Goods and Services",
+      "short_title": "RFP 27-00041R - Information Technology Services in Connection with Contingent and Temporary Staffing",
+      "pin": "27-00041R",
+      "due_date": "2026-12-09T23:59:00.000",
+      "selection_method_description": "Request for Proposals",
+      "raw_title": "RFP 27-00041R - Information Technology Services in Connection with Contingent and Temporary Staffing",
+      "display_title": "RFP 27-00041R - Information Technology Services in Connection with Contingent and Temporary Staffing",
       "identifiers": {
-        "pin": "82627B0008",
+        "pin": "27-00041R",
         "epin": null,
         "contract_id": null,
-        "request_id": "20261106026"
-      }
-    },
-    {
-      "request_id": "20260922020",
-      "start_date": "2026-09-30T00:00:00.000",
-      "agency_name": "Environmental Protection",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction/Construction Services",
-      "short_title": "Bid Extension: 82626B0065-BEDC - CSO-GC-SFS-OH-CP3 Construction of CSO Facilities for Gowanus Canal",
-      "pin": "82626B0065",
-      "due_date": "2026-12-10T10:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids/Pre-Qualified List",
-      "raw_title": "Bid Extension: 82626B0065-BEDC - CSO-GC-SFS-OH-CP3 Construction of CSO Facilities for Gowanus Canal",
-      "display_title": "Bid Extension: CSO-GC-SFS-OH-CP3 Construction of CSO Facilities for Gowanus Canal",
-      "identifiers": {
-        "pin": "82626B0065",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20260922020"
+        "request_id": "20261125003"
       }
     },
     {
@@ -588,6 +417,44 @@
       }
     },
     {
+      "request_id": "20261106026",
+      "start_date": "2026-11-13T00:00:00.000",
+      "agency_name": "Environmental Protection",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction Related Services",
+      "short_title": "FMC-ROLLUP DOOR-2027 - Installation and Repair of overhead roll up doors, Citywide",
+      "pin": "82627B0008",
+      "due_date": "2026-12-10T10:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "FMC-ROLLUP DOOR-2027 - Installation and Repair of overhead roll up doors, Citywide",
+      "display_title": "FMC-ROLLUP DOOR-2027 - Installation and Repair of overhead roll up doors, Citywide",
+      "identifiers": {
+        "pin": "82627B0008",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261106026"
+      }
+    },
+    {
+      "request_id": "20260922020",
+      "start_date": "2026-09-30T00:00:00.000",
+      "agency_name": "Environmental Protection",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "Bid Extension: 82626B0065-BEDC - CSO-GC-SFS-OH-CP3 Construction of CSO Facilities for Gowanus Canal",
+      "pin": "82626B0065",
+      "due_date": "2026-12-10T10:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids/Pre-Qualified List",
+      "raw_title": "Bid Extension: 82626B0065-BEDC - CSO-GC-SFS-OH-CP3 Construction of CSO Facilities for Gowanus Canal",
+      "display_title": "Bid Extension: CSO-GC-SFS-OH-CP3 Construction of CSO Facilities for Gowanus Canal",
+      "identifiers": {
+        "pin": "82626B0065",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20260922020"
+      }
+    },
+    {
       "request_id": "20261006017",
       "start_date": "2026-10-13T00:00:00.000",
       "agency_name": "Citywide Administrative Services",
@@ -604,6 +471,25 @@
         "epin": "85727B0029-2700014",
         "contract_id": null,
         "request_id": "20261006017"
+      }
+    },
+    {
+      "request_id": "20261112004",
+      "start_date": "2026-11-19T00:00:00.000",
+      "agency_name": "Housing Authority",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Goods",
+      "short_title": "Bid Extension: SMPD_Materials _Heating Materials (Heating CMA & Boilers/Parts)",
+      "pin": "528532",
+      "due_date": "2026-12-10T12:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Bid Extension: SMPD_Materials _Heating Materials (Heating CMA & Boilers/Parts)",
+      "display_title": "Bid Extension: SMPD_Materials _Heating Materials (Heating CMA & Boilers/Parts)",
+      "identifiers": {
+        "pin": "528532",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261112004"
       }
     },
     {
@@ -669,12 +555,12 @@
       "agency_name": "Citywide Administrative Services",
       "type_of_notice_description": "Solicitation",
       "category_description": "Goods",
-      "short_title": "Bid 2700018 - Air Conditioners (Window & In-Wall)",
+      "short_title": "Correction: Bid 2700018 - Air Conditioners (Window & In-Wall)",
       "pin": "85727B0033",
       "due_date": "2026-12-11T12:00:00.000",
       "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "Bid 2700018 - Air Conditioners (Window & In-Wall)",
-      "display_title": "Bid 2700018 - Air Conditioners (Window & In-Wall)",
+      "raw_title": "Correction: Bid 2700018 - Air Conditioners (Window & In-Wall)",
+      "display_title": "Correction: Bid 2700018 - Air Conditioners (Window & In-Wall)",
       "identifiers": {
         "pin": "85727B0033",
         "epin": null,
@@ -718,6 +604,25 @@
         "epin": null,
         "contract_id": null,
         "request_id": "20261030022"
+      }
+    },
+    {
+      "request_id": "20261124043",
+      "start_date": "2026-12-02T00:00:00.000",
+      "agency_name": "NYC Health + Hospitals",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Services (other than human services)",
+      "short_title": "Request for Bids for Varonis Software Licensing",
+      "pin": "MHP-111",
+      "due_date": "2026-12-11T15:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Request for Bids for Varonis Software Licensing",
+      "display_title": "Request for Bids for Varonis Software Licensing",
+      "identifiers": {
+        "pin": "MHP-111",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261124043"
       }
     },
     {
@@ -775,6 +680,101 @@
         "epin": null,
         "contract_id": null,
         "request_id": "20261027025"
+      }
+    },
+    {
+      "request_id": "20261119035",
+      "start_date": "2026-12-02T00:00:00.000",
+      "agency_name": "Housing Authority",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Goods",
+      "short_title": "SMPD_Materials_Tee (Pipes & Reducing Made In the USA)",
+      "pin": "528551",
+      "due_date": "2026-12-15T12:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "SMPD_Materials_Tee (Pipes & Reducing Made In the USA)",
+      "display_title": "SMPD_Materials_Tee (Pipes & Reducing Made In the USA)",
+      "identifiers": {
+        "pin": "528551",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261119035"
+      }
+    },
+    {
+      "request_id": "20261117005",
+      "start_date": "2026-11-23T00:00:00.000",
+      "agency_name": "Educational Construction Fund",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Services (other than human services)",
+      "short_title": "NYC Educational Construction Fund RFP for Audit and Accounting Advisory Services",
+      "pin": "250116",
+      "due_date": "2026-12-15T15:00:00.000",
+      "selection_method_description": "Request for Proposals",
+      "raw_title": "NYC Educational Construction Fund RFP for Audit and Accounting Advisory Services",
+      "display_title": "NYC Educational Construction Fund RFP for Audit and Accounting Advisory Services",
+      "identifiers": {
+        "pin": "250116",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261117005"
+      }
+    },
+    {
+      "request_id": "20261014040",
+      "start_date": "2026-10-21T00:00:00.000",
+      "agency_name": "Environmental Protection",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction Related Services",
+      "short_title": "82626B0054-BEDC-PS-318 Reconstruction of Paerdegat Pumping Station",
+      "pin": "82626B0054",
+      "due_date": "2026-12-16T10:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids/Pre-Qualified List",
+      "raw_title": "82626B0054-BEDC-PS-318 Reconstruction of Paerdegat Pumping Station",
+      "display_title": "Reconstruction of Paerdegat Pumping Station",
+      "identifiers": {
+        "pin": "82626B0054",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261014040"
+      }
+    },
+    {
+      "request_id": "20261104019",
+      "start_date": "2026-11-12T00:00:00.000",
+      "agency_name": "Environmental Protection",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "82627B0019-BEDC-CSO-FC-DF Flushing Creek CSO Disinfection Project",
+      "pin": "82627B0019",
+      "due_date": "2026-12-16T10:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "82627B0019-BEDC-CSO-FC-DF Flushing Creek CSO Disinfection Project",
+      "display_title": "Flushing Creek CSO Disinfection Project",
+      "identifiers": {
+        "pin": "82627B0019",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261104019"
+      }
+    },
+    {
+      "request_id": "20261104013",
+      "start_date": "2026-11-12T00:00:00.000",
+      "agency_name": "Housing Authority",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "SMD_A&CM_RFQ #518113 - Elevator Rehabilitation and Maintenance for Haber Houses, Coney Island Site 8 and O\u001aDwyer Gardens",
+      "pin": "518113",
+      "due_date": "2026-12-16T11:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "SMD_A&CM_RFQ #518113 - Elevator Rehabilitation and Maintenance for Haber Houses, Coney Island Site 8 and O\u001aDwyer Gardens",
+      "display_title": "SMD_A&CM_RFQ #518113 - Elevator Rehabilitation and Maintenance for Haber Houses, Coney Island Site 8 and O\u001aDwyer Gardens",
+      "identifiers": {
+        "pin": "518113",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261104013"
       }
     }
   ]

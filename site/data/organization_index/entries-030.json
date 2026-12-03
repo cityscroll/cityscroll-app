@@ -1,4 +1,7 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"a8794d9cf51bc536","shard":30,"first_ordinal":50315,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":30,"first_ordinal":50314,"entries":[
+{"s":"F AND W PLASTICS DBA DAXWELL DISTRIBUTION","n":[["F And W Plastics DBA Daxwell Distribution",1]],"x":{"ocp":{"r":1,"a":431520,"l":"2014-10-20","i":["20141014002"]}}},
+{"s":"F B RUGS","n":[["F B Rugs Inc",1]],"x":{"dol":{"r":1,"i":["24-64JDR-CR"],"z":["10461"]}}},
+{"s":"F BITES","n":[["F BITES INC",1]],"x":{"irs":{"r":1,"i":["474954148"],"z":["14201"]}}},
 {"s":"F C C CONSTRUCTION ENTERPRISES","n":[["F. C. & C. Construction Enterprises, Inc.",1]],"x":{"dol":{"r":1,"i":["24-633EH-CR"],"z":["10928"]}}},
 {"s":"F C I EMPLOYEES CLUB","n":[["F C I EMPLOYEES CLUB",1]],"x":{"irs":{"r":1,"i":["141768601"],"z":["12977"]}}},
 {"s":"F C MANAGEMENT","n":[["F & C MANAGEMENT LTD",1]],"x":{"dbe":{"r":1,"i":["F & C MANAGEMENT LTD"]}}},
@@ -1689,7 +1692,5 @@
 {"s":"FII SADAKAH","n":[["FII SADAKAH INC",1]],"x":{"irs":{"r":1,"i":["425071885"],"z":["10457"]}}},
 {"s":"FIJI THEATER","n":[["FIJI THEATER COMPANY INC",3]],"x":{"cbr":{"r":1,"a":25000,"l":"2025-11-24","i":["CT104020263056678"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2025-11-24","i":["CT104020263056678"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["132874863"],"z":["10012"]}}},
 {"s":"FIL-AM COMMUNITY OF UPSTATE NEW YORK","n":[["FIL-AM COMMUNITY OF UPSTATE NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["832654981"],"z":["13041"]}}},
-{"s":"FIL0365","n":[["FIL0365 INC.",1]],"x":{"sbs":{"r":1,"i":["391631"],"z":["11230"],"p":["MBE"]}}},
-{"s":"FILCO CARTING","n":[["Filco Carting Corp.",8],["FILCO CARTING CORP",2],["FILCO CARTING CORP.",1]],"x":{"ocp":{"r":8,"a":5383488.16,"l":"2024-01-30","c":8,"i":["20240126122","20180620018","20130924004","20130806010","20110729016"]},"cbr":{"r":1,"a":64243.44,"l":"2025-03-10","i":["CT107120251411761"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":1,"i":["82724P0001005"]},"dbe":{"r":1,"i":["FILCO CARTING CORP."]}}},
-{"s":"FILE SUKAJ","n":[["FILE SUKAJ CORP",1]],"x":{"irs":{"r":1,"i":["932326003"],"z":["10462"]}}}
+{"s":"FIL0365","n":[["FIL0365 INC.",1]],"x":{"sbs":{"r":1,"i":["391631"],"z":["11230"],"p":["MBE"]}}}
 ]}

@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"a8794d9cf51bc536","shard":23,"first_ordinal":38531,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":23,"first_ordinal":38532,"entries":[
 {"s":"CREATE CAPACITY","n":[["CREATE CAPACITY LLC",3]],"x":{"cbr":{"r":2,"a":50000,"l":"2026-02-12","i":["CT104020263103251","CT104020253005445"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-02-12","i":["CT104020263103251"],"m":["Non-M/WBE"]}}},
 {"s":"CREATE COLLABORATE","n":[["CREATE & COLLABORATE INC",1]],"x":{"irs":{"r":1,"i":["993112827"],"z":["11377"]}}},
 {"s":"CREATE FORWARD","n":[["CREATE FORWARD LLC",2],["Create Forward LLC",1]],"x":{"cbr":{"r":1,"a":12500,"l":"2026-03-19","i":["CT103020261412062"],"m":["Black American"]},"cbv":{"r":1,"l":"2026-03-19","i":["CT103020261412062"],"m":["Black American"]},"sbs":{"r":1,"i":["100032"],"z":["12550"],"p":["MBE","WBE"]}}},

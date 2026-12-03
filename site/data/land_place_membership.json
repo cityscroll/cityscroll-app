@@ -12,10 +12,10 @@
   "bbl_source": {
     "status": "present",
     "path": "site/data/zap_bbl_warehouse_lookup.json",
-    "materialized_at": "2026-12-02T12:44:36.364Z",
+    "materialized_at": "2026-12-03T14:41:20.640Z",
     "project_count": 24575,
     "bbl_row_count": 50630,
-    "sha256": "0391d44a7820c6f8750e09c0659e611a133e6fddfae0e8800ab798a42125c70b"
+    "sha256": "b090a45b384b970d10dc2b074c0d38d1ab878c2bc54bef7f6e3bad7ae80627a7"
   },
   "by_project": {
     "2018X0438": {
@@ -16556,13 +16556,13 @@
   "sources": {
     "catalog": {
       "path": "site/data/land_project_catalog.json",
-      "content_id": "fnv1a32:dd0775bc:243",
-      "sha256": "e1ad581b1dc5d8fa90cfaa2d0504b11a1498327ff3c0f97c661111cd5876850e"
+      "content_id": "fnv1a32:b2d42df2:243",
+      "sha256": "825b20a12d7d3858cba429d2ad4a4dfc7fe25ab0473c48a0c308bb2b5145c981"
     },
     "bbl_index": {
       "path": "site/data/zap_bbl_warehouse_lookup.json",
       "status": "present",
-      "sha256": "0391d44a7820c6f8750e09c0659e611a133e6fddfae0e8800ab798a42125c70b"
+      "sha256": "b090a45b384b970d10dc2b074c0d38d1ab878c2bc54bef7f6e3bad7ae80627a7"
     },
     "parcel_geography": {
       "path": "site/data/parcel-geography/manifest.json",
@@ -16578,10 +16578,10 @@
     }
   },
   "source_dates": {
-    "catalog_content_id": "fnv1a32:dd0775bc:243",
-    "catalog_materialized_at": "2026-12-02T12:44:36.998Z",
-    "catalog_generated_at": "2026-12-02T12:28:51.266Z",
-    "bbl_materialized_at": "2026-12-02T12:44:36.364Z",
+    "catalog_content_id": "fnv1a32:b2d42df2:243",
+    "catalog_materialized_at": "2026-12-03T14:41:22.317Z",
+    "catalog_generated_at": "2026-12-03T14:23:18.953Z",
+    "bbl_materialized_at": "2026-12-03T14:41:20.640Z",
     "parcel_coordinate_vintage": "pluto_25v4",
     "boundary_vintages": {
       "borough": "2026-05-26",
@@ -16593,8 +16593,8 @@
   },
   "generation": {
     "derivation": "node tools/build_land_place_membership.mjs",
-    "content_id": "fnv1a32:84c0a34e:243",
-    "id": "01789648a70c8db1f3eab047ec5b33b85458189c2aa9dad1da5a422c7eb62bd8",
-    "built_at": "2026-12-02T12:44:36.998Z"
+    "content_id": "fnv1a32:4c0e3316:243",
+    "id": "cae533e35660aacdd63181bc0d0c09728295e1fb9edc5c71b3826753708fe9cf",
+    "built_at": "2026-12-03T14:41:22.317Z"
   }
 }

@@ -1,4 +1,13 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"a8794d9cf51bc536","shard":38,"first_ordinal":63992,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":38,"first_ordinal":63985,"entries":[
+{"s":"HAITIAN BAPTIST CHURCH OF MOUNT VERNON NEW YORK","n":[["HAITIAN BAPTIST CHURCH OF MOUNT VERNON NEW YORK",1]],"x":{"irs":{"r":1,"i":["611585663"],"z":["10552"]}}},
+{"s":"HAITIAN BAPTIST CHURCH OF SALVATION","n":[["HAITIAN BAPTIST CHURCH OF SALVATION INC",1]],"x":{"irs":{"r":1,"i":["113632324"],"z":["11691"]}}},
+{"s":"HAITIAN BAPTIST CHURCH-BROOKLYN","n":[["HAITIAN BAPTIST CHURCH-BROOKLYN",1]],"x":{"irs":{"r":1,"i":["237411940"],"z":["11238"]}}},
+{"s":"HAITIAN BELLES","n":[["HAITIAN BELLES INC",1]],"x":{"irs":{"r":1,"i":["331291514"],"z":["11422"]}}},
+{"s":"HAITIAN CENTERS COUNCIL","n":[["HAITIAN CENTERS COUNCIL INC",6],["Haitian Centers Council, Inc.",2],["HAITIAN CENTERS COUNCIL",1],["Haitian Centers Council, Inc",1]],"x":{"ocp":{"r":6,"a":7234044,"l":"2023-02-28","c":6,"i":["20230217116","20230213105","20210916120","20161117020","20150728015"]},"cbr":{"r":1,"a":10000,"l":"2025-08-15","i":["CT126020268802029"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":3924607,"l":"2023-02-10","i":["CT1-816-20238804754","CT1-069-20228800304"]},"dbe":{"r":1,"i":["HAITIAN CENTERS COUNCIL INC"]}}},
+{"s":"HAITIAN CHURCH OF GOD","n":[["HAITIAN CHURCH OF GOD",1]],"x":{"irs":{"r":1,"i":["113180556"],"z":["11704"]}}},
+{"s":"HAITIAN COALITION TO SUPPORT HAITI","n":[["HAITIAN COALITION TO SUPPORT HAITI INC",1]],"x":{"irs":{"r":1,"i":["811122544"],"z":["11225"]}}},
+{"s":"HAITIAN COMMUNITY BAPTIST CHURCH","n":[["HAITIAN COMMUNITY BAPTIST CHURCH INC",1]],"x":{"irs":{"r":1,"i":["510524840"],"z":["10977"]}}},
+{"s":"HAITIAN COMMUNITY DEVELOPMENT PROJECT","n":[["HAITIAN COMMUNITY DEVELOPMENT PROJECT",1]],"x":{"irs":{"r":1,"i":["421636860"],"z":["12534"]}}},
 {"s":"HAITIAN CONSERVATIVE NETWORK","n":[["HAITIAN CONSERVATIVE NETWORK",1]],"x":{"irs":{"r":1,"i":["993288548"],"z":["11429"]}}},
 {"s":"HAITIAN CREOLE LANGUAGE INSTITUTE","d":[["Haitian Creole Language Institute",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["16594"],"z":["11236"],"p":["MBE","WBE"]}}},
 {"s":"HAITIAN CULTURAL HERITAGE MOVEMENT","n":[["HAITIAN CULTURAL HERITAGE MOVEMENT",1]],"x":{"irs":{"r":1,"i":["991988258"],"z":["11786"]}}},
@@ -1724,14 +1733,5 @@
 {"s":"HEALTH FORWARD FOUNDATION","n":[["HEALTH FORWARD FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["156018016"],"z":["13492"]}}},
 {"s":"HEALTH FOUNDATION FOR WESTERN CENTRAL NEW YORK","n":[["HEALTH FOUNDATION FOR WESTERN & CENTRAL NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["223804398"],"z":["14204"]}}},
 {"s":"HEALTH FUND 917","n":[["HEALTH FUND 917",1]],"x":{"irs":{"r":1,"i":["136129427"],"z":["11001"]}}},
-{"s":"HEALTH GARDEN OF WESTURY","n":[["HEALTH GARDEN OF WESTURY",1]],"x":{"sbs":{"r":1,"i":["369370"],"z":["11590"],"p":["MBE","WBE"]}}},
-{"s":"HEALTH GLOBAL ACCESS PROJECT","n":[["HEALTH GLOBAL ACCESS PROJECT INCORPORATED",1]],"x":{"irs":{"r":1,"i":["205053765"],"z":["10001"]}}},
-{"s":"HEALTH HOUSING CONSORTIUM","n":[["HEALTH & HOUSING CONSORTIUM",1]],"x":{"irs":{"r":1,"i":["821004887"],"z":["10001"]}}},
-{"s":"HEALTH IN AGING FOUNDATION","n":[["HEALTH IN AGING FOUNDATION",1]],"x":{"irs":{"r":1,"i":["311622556"],"z":["10038"]}}},
-{"s":"HEALTH IN THE HEIGHTS","n":[["HEALTH IN THE HEIGHTS INC",1]],"x":{"irs":{"r":1,"i":["463379693"],"z":["10029"]}}},
-{"s":"HEALTH INDUSTRY RESOURCES ENTERPRISES","n":[["HEALTH INDUSTRY RESOURCES ENTERPRISES, INC.",3],["HEALTH INDUSTRY RESOURCES ENTERPRISES,INC.",1]],"x":{"ocp":{"r":4,"a":29146936,"l":"2004-12-20","i":["20041213005","20040715011","20040707005","20030127013"]}}},
-{"s":"HEALTH INDUSTRY RESOURCES ENTERPRISES (HIRE II)","n":[["Health Industry Resources Enterprises  (HIRE II), Inc.",1]],"x":{"ocp":{"r":1,"a":5803185,"l":"2004-05-17","i":["20040510007"]}}},
-{"s":"HEALTH INFORMATION MANAGEMENT ASSOCIATION OF NEW YORK CITY","n":[["HEALTH INFORMATION MANAGEMENT ASSOCIATION OF NEW YORK CITY INC",1]],"x":{"irs":{"r":1,"i":["136184637"],"z":["10116"]}}},
-{"s":"HEALTH INSURANCE PLAN OF GREATER NEW YORK","n":[["HEALTH INSURANCE PLAN OF GREATER NEW YORK",2],["HEALTH INSURANCE PLAN OF GREATER  NEW YORK",1]],"x":{"ocp":{"r":1,"a":1738500,"l":"2021-12-20","i":["20211213113"]},"cbr":{"r":1,"a":37500,"l":"2024-07-29","i":["CT112520258800985"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["131828429"],"z":["10041"]}}},
-{"s":"HEALTH IS HOT FOUNDATION","n":[["HEALTH IS HOT FOUNDATION",1]],"x":{"irs":{"r":1,"i":["393568438"],"z":["11042"]}}}
+{"s":"HEALTH GARDEN OF WESTURY","n":[["HEALTH GARDEN OF WESTURY",1]],"x":{"sbs":{"r":1,"i":["369370"],"z":["11590"],"p":["MBE","WBE"]}}}
 ]}

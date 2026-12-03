@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"a8794d9cf51bc536","shard":4,"first_ordinal":6799,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":4,"first_ordinal":6799,"entries":[
 {"s":"ALLIED MEDICAL RESEARCH","n":[["ALLIED MEDICAL RESEARCH",1]],"x":{"irs":{"r":1,"i":["844106332"],"z":["11729"]}}},
 {"s":"ALLIED METAL SPINNING","n":[["ALLIED METAL SPINNING CORP",1]],"x":{"dbe":{"r":1,"i":["ALLIED METAL SPINNING CORP"]}}},
 {"s":"ALLIED PAINTING","n":[["Allied Painting, Inc.",1]],"x":{"dol":{"r":1,"i":["25-659OO-CR"],"z":["08094"]}}},
@@ -212,7 +212,7 @@
 {"s":"ALPHA LIGHT FUND","n":[["ALPHA LIGHT FUND INCORPORATED",1]],"x":{"irs":{"r":1,"i":["822440761"],"z":["14850"]}}},
 {"s":"ALPHA MEDICAL DISTRIBUTOR","n":[["ALPHA MEDICAL DISTRIBUTOR INC",2],["Alpha Medical Distributor, Inc.",2]],"x":{"ocp":{"r":4,"a":1263648,"l":"2016-11-15","i":["20161104014","20120313011","20080411008","20031024004"]}}},
 {"s":"ALPHA MEDICAL EQUIPMENT","n":[["ALPHA MEDICAL EQUIPMENT OF NY  INC",1],["ALPHA MEDICAL EQUIPMENT OF NY, INC.",1],["Alpha Medical Equipment Of NY Inc.",1]],"x":{"ocp":{"r":2,"a":515157.5,"l":"2010-02-23","i":["20100216007","20061027020"]},"dbe":{"r":1,"i":["ALPHA MEDICAL EQUIPMENT OF NY  INC"]}}},
-{"s":"ALPHA MEDICAL EQUIPMENT OF N Y","n":[["ALPHA MEDICAL EQUIPMENT OF N.Y INC",4],["Alpha Medical Equipment of N.Y Inc.",1]],"x":{"ocp":{"r":3,"a":1707461.66,"l":"2022-11-29","i":["20221123104","20211106103","20200124029"]},"ppt":{"r":2,"a":352147.3,"l":"2026-04-09","i":["CT1-816-20238803956","CT1-816-20228801764"]}}},
+{"s":"ALPHA MEDICAL EQUIPMENT OF N Y","n":[["ALPHA MEDICAL EQUIPMENT OF N.Y INC",5],["Alpha Medical Equipment of N.Y Inc.",1]],"x":{"ocp":{"r":3,"a":1707461.66,"l":"2022-11-29","i":["20221123104","20211106103","20200124029"]},"cbr":{"r":1,"a":499800,"l":"2026-12-01","i":["CT181920271407202"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":352147.3,"l":"2026-04-09","i":["CT1-816-20238803956","CT1-816-20228801764"]}}},
 {"s":"ALPHA MEDICAL WASTE REMOVAL","n":[["Alpha Medical Waste Removal Inc",1]],"x":{"sbs":{"r":1,"i":["362238"],"z":["10306"],"p":["MBE"]}}},
 {"s":"ALPHA MINISTRY","n":[["ALPHA MINISTRY INC",1]],"x":{"irs":{"r":1,"i":["582596903"],"z":["11225"]}}},
 {"s":"ALPHA OMEGA 1-7 THEATRICAL DANCE","n":[["ALPHA OMEGA 1-7 THEATRICAL DANCE",1]],"x":{"irs":{"r":1,"i":["237456182"],"z":["10003"]}}},
@@ -1465,6 +1465,5 @@
 {"s":"AMERICAN FRIENDS OF MOSDOS HAKEREM","n":[["AMERICAN FRIENDS OF MOSDOS HAKEREM INC",1]],"x":{"irs":{"r":1,"i":["133047558"],"z":["10956"]}}},
 {"s":"AMERICAN FRIENDS OF MOSDOS HARAV KOPPEL REICH BUDAPEST","n":[["AMERICAN FRIENDS OF MOSDOS HARAV KOPPEL REICH BUDAPEST",1]],"x":{"irs":{"r":1,"i":["300137021"],"z":["11219"]}}},
 {"s":"AMERICAN FRIENDS OF MOSDOS KERESTIR","n":[["AMERICAN FRIENDS OF MOSDOS KERESTIR INC",1]],"x":{"irs":{"r":1,"i":["880975723"],"z":["11219"]}}},
-{"s":"AMERICAN FRIENDS OF MOSDOT BEER YITZCHAK","n":[["AMERICAN FRIENDS OF MOSDOT BEER YITZCHAK INC",1]],"x":{"irs":{"r":1,"i":["113117797"],"z":["11223"]}}},
-{"s":"AMERICAN FRIENDS OF MOSDOT MEIR OF ISRAEL","n":[["AMERICAN FRIENDS OF MOSDOT MEIR OF ISRAEL INC",1]],"x":{"irs":{"r":1,"i":["113527819"],"z":["11230"]}}}
+{"s":"AMERICAN FRIENDS OF MOSDOT BEER YITZCHAK","n":[["AMERICAN FRIENDS OF MOSDOT BEER YITZCHAK INC",1]],"x":{"irs":{"r":1,"i":["113117797"],"z":["11223"]}}}
 ]}

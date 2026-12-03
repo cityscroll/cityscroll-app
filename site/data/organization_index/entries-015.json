@@ -1,4 +1,7 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"a8794d9cf51bc536","shard":15,"first_ordinal":25041,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":15,"first_ordinal":25038,"entries":[
+{"s":"CAROLYN A SCHULTZ","n":[["Carolyn A. Schultz",1]],"x":{"sbs":{"r":1,"i":["100805"],"z":["11230"],"p":["WBE"]}}},
+{"s":"CAROLYN C GEORGE R ROWLAND FOUNDATION","n":[["CAROLYN C & GEORGE R ROWLAND FOUNDATION",1]],"x":{"irs":{"r":1,"i":["137097149"],"z":["10008"]}}},
+{"s":"CAROLYN RAY FOUNDATION","n":[["CAROLYN RAY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["844471042"],"z":["14420"]}}},
 {"s":"CAROLYN SULLIVAN MEMORIAL FOUNDATIO N","n":[["CAROLYN SULLIVAN MEMORIAL FOUNDATIO N",1]],"x":{"irs":{"r":1,"i":["272786906"],"z":["10965"]}}},
 {"s":"CAROLYNE E CZAP AND EUGENE A CZAP CHARITABLE FOUNDATION","n":[["CAROLYNE E CZAP AND EUGENE A CZAP CHARITABLE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["264709613"],"z":["11042"]}}},
 {"s":"CAROLYNN S KITCHEN","n":[["Carolynn's Kitchen Inc",1]],"x":{"sbs":{"r":1,"i":["365131"],"z":["11717"],"p":["MBE","WBE"]}}},
@@ -933,6 +936,7 @@
 {"s":"CCC OF GREATER NEW YORK","n":[["CCC OF GREATER NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["134086793"],"z":["10001"]}}},
 {"s":"CCC OF SYRACUSE","n":[["CCC OF SYRACUSE INC",1]],"x":{"irs":{"r":1,"i":["274216079"],"z":["13203"]}}},
 {"s":"CCC PARTS CO DBA TRUCK PARTS SPEC","n":[["CCC Parts Co., dba Truck Parts, Spec.",1]],"x":{"ocp":{"r":1,"a":462000,"l":"2011-06-27","i":["20110620007"]}}},
+{"s":"CCCENTRIC","n":[["CCCentric LLC",2]],"x":{"cbr":{"r":1,"a":25000,"l":"2026-12-01","i":["CT104020273053738"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-12-01","i":["CT104020273053738"],"m":["Non-M/WBE"]}}},
 {"s":"CCE KILLORAN-CLANCY-WHELAN BRANCH","n":[["CCE KILLORAN-CLANCY-WHELAN BRANCH INC",1]],"x":{"irs":{"r":1,"i":["990570903"],"z":["10467"]}}},
 {"s":"CCF NEW YORK JEWISH FRENCH COMMUNITY CENTER","n":[["CCF NEW YORK JEWISH FRENCH COMMUNITY CENTER OF NY INC",1]],"x":{"irs":{"r":1,"i":["204388251"],"z":["11213"]}}},
 {"s":"CCFM LEADERSHIP ALLIANCE","n":[["CCFM LEADERSHIP ALLIANCE INC",1]],"x":{"irs":{"r":1,"i":["208255992"],"z":["11221"]}}},
@@ -1574,9 +1578,5 @@
 {"s":"CENTRAL AMERICAN REFUGEE CENTER CARECEN NY","n":[["CENTRAL AMERICAN REFUGEE CENTER CARECEN NY",1]],"x":{"irs":{"r":1,"i":["112705005"],"z":["11550"]}}},
 {"s":"CENTRAL AMUSEMENT INTERNATIONAL","n":[["CENTRAL AMUSEMENT INTERNATIONAL INC",5],["CENTRAL AMUSEMENT INTERNATIONAL INC.",1],["Central Amusement International Inc.",1]],"x":{"ocp":{"r":1,"a":2054437,"l":"2025-03-10","i":["20250228024"]},"cbr":{"r":4,"a":97095,"l":"2026-08-07","i":["CT184620278802198","CT184620268801365","CT105620251400841","CT184620258801239"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-08-07","i":["CT184620278802198"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["CENTRAL AMUSEMENT INTERNATIONAL INC."]}}},
 {"s":"CENTRAL AND EASTERN NEW YORK COOPERATIVE TRUST","n":[["CENTRAL AND EASTERN NEW YORK COOPERATIVE TRUST",1]],"x":{"irs":{"r":1,"i":["161556922"],"z":["13204"]}}},
-{"s":"CENTRAL AND SOUTH EAST BROOKLYN COMMUNITY DEVELOPMENT","n":[["CENTRAL AND SOUTH EAST BROOKLYN COMMUNITY DEVELOPMENT CORPORATION",1]],"x":{"irs":{"r":1,"i":["923979406"],"z":["11210"]}}},
-{"s":"CENTRAL ASHLAG ORGANIZATION","n":[["CENTRAL ASHLAG ORGANIZATION INC",1]],"x":{"irs":{"r":1,"i":["883224233"],"z":["11204"]}}},
-{"s":"CENTRAL ASIAN FOUNDATION","n":[["CENTRAL ASIAN FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["474611888"],"z":["11218"]}}},
-{"s":"CENTRAL ASSEMBLY OF GOD","n":[["CENTRAL ASSEMBLY OF GOD",1]],"x":{"irs":{"r":1,"i":["161479439"],"z":["14845"]}}},
-{"s":"CENTRAL ASSOCIATION FOR THE BLIND","n":[["CENTRAL ASSOCIATION FOR THE BLIND INC",1]],"x":{"irs":{"r":1,"i":["150543587"],"z":["13501"]}}}
+{"s":"CENTRAL AND SOUTH EAST BROOKLYN COMMUNITY DEVELOPMENT","n":[["CENTRAL AND SOUTH EAST BROOKLYN COMMUNITY DEVELOPMENT CORPORATION",1]],"x":{"irs":{"r":1,"i":["923979406"],"z":["11210"]}}}
 ]}

@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.board_land_position_capture.v1",
-  "captured_at": "2026-12-02T14:25:39.044131+00:00",
-  "revision": "70bdcfaa2d4cd695dee3a0ebe7ab229b9375dce4",
+  "captured_at": "2026-12-03T14:52:49.844047+00:00",
+  "revision": "2c4ed746a16fbfb978a19b1e4d890a4a59658bed",
   "data_vintage": {
     "community_board_land_positions": "2026-09-09T06:46:42.537Z",
     "community_board_geography_lookup": "2026-05-26",
@@ -32,7 +32,7 @@
         "width": 390,
         "height": 844
       },
-      "revision": "70bdcfaa2d4cd695dee3a0ebe7ab229b9375dce4",
+      "revision": "2c4ed746a16fbfb978a19b1e4d890a4a59658bed",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -87,7 +87,7 @@
       },
       "assertion": "/community-boards/manhattan-cb-04/ at 390x844: Two applications this board recorded on one date with one identical tally render as two rows with two project destinations and two source records, and the copy states that they are two applications rather than two meetings.",
       "screenshot": ".artifacts/board-land-positions/board-land-positions-shared-date-390x844.png",
-      "screenshot_sha256": "bcb2bd6fac1967733efdc764218b111c3ac2c89b58856183bcc1a710c76f7bfb",
+      "screenshot_sha256": "321ceee31025088f522a96fd2e4c9d6ceed788a4345284855d5e018e4994897d",
       "render_sha256": "61516b36f5bd2109ad3cfc05c5a339cfcc4c2c1bb1e22fc693f48d2e76200b02"
     },
     {
@@ -98,7 +98,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "70bdcfaa2d4cd695dee3a0ebe7ab229b9375dce4",
+      "revision": "2c4ed746a16fbfb978a19b1e4d890a4a59658bed",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -153,7 +153,7 @@
       },
       "assertion": "/community-boards/manhattan-cb-04/ at 1440x900: Two applications this board recorded on one date with one identical tally render as two rows with two project destinations and two source records, and the copy states that they are two applications rather than two meetings.",
       "screenshot": ".artifacts/board-land-positions/board-land-positions-shared-date-1440x900.png",
-      "screenshot_sha256": "6886ba2b49f32aadead29ffe424242968896dfd9da036c608e057f71a17b553e",
+      "screenshot_sha256": "89e9fc187e1c08e1733a766bcbee41830a4b52d0c5292a9ce207eee57f5d0320",
       "render_sha256": "61516b36f5bd2109ad3cfc05c5a339cfcc4c2c1bb1e22fc693f48d2e76200b02"
     },
     {
@@ -164,7 +164,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "70bdcfaa2d4cd695dee3a0ebe7ab229b9375dce4",
+      "revision": "2c4ed746a16fbfb978a19b1e4d890a4a59658bed",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -220,7 +220,7 @@
         "width": 390,
         "height": 844
       },
-      "revision": "70bdcfaa2d4cd695dee3a0ebe7ab229b9375dce4",
+      "revision": "2c4ed746a16fbfb978a19b1e4d890a4a59658bed",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -276,7 +276,7 @@
       },
       "assertion": "/community-boards/staten-island-cb-01/ at 390x844: A waiver of recommendation keeps its own published label and its absent tally, and the copy says it is neither support nor opposition.",
       "screenshot": ".artifacts/board-land-positions/board-land-positions-waiver-390x844.png",
-      "screenshot_sha256": "1ae551348e119d44cc361e2b9504003b5c300eb0f809237314123ad0c80235f6",
+      "screenshot_sha256": "d31bef6d5d96686d70a9f1690e0a71ccae2ef231e44b906d9bab69e320060198",
       "render_sha256": "fa1cc5da7fd94ae4b5903c7a921f822375d2f8cd7f744f0dc641541c98b2994f"
     },
     {
@@ -287,7 +287,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "70bdcfaa2d4cd695dee3a0ebe7ab229b9375dce4",
+      "revision": "2c4ed746a16fbfb978a19b1e4d890a4a59658bed",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -343,7 +343,7 @@
       },
       "assertion": "/community-boards/staten-island-cb-01/ at 1440x900: A waiver of recommendation keeps its own published label and its absent tally, and the copy says it is neither support nor opposition.",
       "screenshot": ".artifacts/board-land-positions/board-land-positions-waiver-1440x900.png",
-      "screenshot_sha256": "672b42afa4f7c5f95fb7e509b57d065fbcdaa9265f82da78b6710133e8d84c90",
+      "screenshot_sha256": "fb02bdf9add3c15b1b9f24aac52224bd9f11ae9361e14d81a2c3b3c06fe46cb3",
       "render_sha256": "fa1cc5da7fd94ae4b5903c7a921f822375d2f8cd7f744f0dc641541c98b2994f"
     },
     {
@@ -354,7 +354,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "70bdcfaa2d4cd695dee3a0ebe7ab229b9375dce4",
+      "revision": "2c4ed746a16fbfb978a19b1e4d890a4a59658bed",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -411,7 +411,7 @@
         "width": 390,
         "height": 844
       },
-      "revision": "70bdcfaa2d4cd695dee3a0ebe7ab229b9375dce4",
+      "revision": "2c4ed746a16fbfb978a19b1e4d890a4a59658bed",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -452,7 +452,7 @@
       },
       "assertion": "/community-boards/manhattan-cb-04/ at 390x844: a reader inspects one recorded position in place, dismisses it with Escape and gets focus back on the control, then opens the project and returns with the browser's own Back to the board with their scroll position, the list and the board calendar as they left them",
       "screenshot": ".artifacts/board-land-positions/board-position-inspect-journey-390x844.png",
-      "screenshot_sha256": "003187c27aab3a32e1a9056210cb74729b66bbe87cde43206905038736aa9f5c",
+      "screenshot_sha256": "cccaec25df4d5bafff43528676b0da989c3859d5916d353e8cc12bc1ce9633d5",
       "render_sha256": "61516b36f5bd2109ad3cfc05c5a339cfcc4c2c1bb1e22fc693f48d2e76200b02"
     },
     {
@@ -463,7 +463,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "70bdcfaa2d4cd695dee3a0ebe7ab229b9375dce4",
+      "revision": "2c4ed746a16fbfb978a19b1e4d890a4a59658bed",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -504,7 +504,7 @@
       },
       "assertion": "/community-boards/manhattan-cb-04/ at 1440x900: a reader inspects one recorded position in place, dismisses it with Escape and gets focus back on the control, then opens the project and returns with the browser's own Back to the board with their scroll position, the list and the board calendar as they left them",
       "screenshot": ".artifacts/board-land-positions/board-position-inspect-journey-1440x900.png",
-      "screenshot_sha256": "263f1697b33b5268e5e80902e3f440bfab59c5e3bedad6e9fc0b30f142eb8525",
+      "screenshot_sha256": "a661cdb68f39cff355c22088d97985b1c365a9d5a9c2cf4c7f32af2391a9dfe2",
       "render_sha256": "61516b36f5bd2109ad3cfc05c5a339cfcc4c2c1bb1e22fc693f48d2e76200b02"
     },
     {
@@ -515,7 +515,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "70bdcfaa2d4cd695dee3a0ebe7ab229b9375dce4",
+      "revision": "2c4ed746a16fbfb978a19b1e4d890a4a59658bed",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -539,7 +539,7 @@
       },
       "assertion": "/community-boards/manhattan-cb-04/ by keyboard alone: Tab reaches the inspect control, Enter opens the record with focus inside it, Tab stays inside, and Escape dismisses it and returns focus to the control it was opened from",
       "screenshot": ".artifacts/board-land-positions/board-position-keyboard-1440x900.png",
-      "screenshot_sha256": "e52d00d3a95b203574b1a72c05c58be5bf9b14c338fa5000ccfd80c88fc65e97",
+      "screenshot_sha256": "24426a5db712dae4592743ce032f595afc5cf9d4c12aa89e0af1ce4ddf6a798e",
       "render_sha256": "61516b36f5bd2109ad3cfc05c5a339cfcc4c2c1bb1e22fc693f48d2e76200b02"
     },
     {
@@ -550,7 +550,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "70bdcfaa2d4cd695dee3a0ebe7ab229b9375dce4",
+      "revision": "2c4ed746a16fbfb978a19b1e4d890a4a59658bed",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -587,7 +587,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "70bdcfaa2d4cd695dee3a0ebe7ab229b9375dce4",
+      "revision": "2c4ed746a16fbfb978a19b1e4d890a4a59658bed",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -624,7 +624,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "70bdcfaa2d4cd695dee3a0ebe7ab229b9375dce4",
+      "revision": "2c4ed746a16fbfb978a19b1e4d890a4a59658bed",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -661,7 +661,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "70bdcfaa2d4cd695dee3a0ebe7ab229b9375dce4",
+      "revision": "2c4ed746a16fbfb978a19b1e4d890a4a59658bed",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -698,7 +698,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "70bdcfaa2d4cd695dee3a0ebe7ab229b9375dce4",
+      "revision": "2c4ed746a16fbfb978a19b1e4d890a4a59658bed",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -735,7 +735,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "70bdcfaa2d4cd695dee3a0ebe7ab229b9375dce4",
+      "revision": "2c4ed746a16fbfb978a19b1e4d890a4a59658bed",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -772,7 +772,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "70bdcfaa2d4cd695dee3a0ebe7ab229b9375dce4",
+      "revision": "2c4ed746a16fbfb978a19b1e4d890a4a59658bed",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -809,7 +809,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "70bdcfaa2d4cd695dee3a0ebe7ab229b9375dce4",
+      "revision": "2c4ed746a16fbfb978a19b1e4d890a4a59658bed",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -846,7 +846,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "70bdcfaa2d4cd695dee3a0ebe7ab229b9375dce4",
+      "revision": "2c4ed746a16fbfb978a19b1e4d890a4a59658bed",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -883,7 +883,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "70bdcfaa2d4cd695dee3a0ebe7ab229b9375dce4",
+      "revision": "2c4ed746a16fbfb978a19b1e4d890a4a59658bed",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -920,7 +920,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "70bdcfaa2d4cd695dee3a0ebe7ab229b9375dce4",
+      "revision": "2c4ed746a16fbfb978a19b1e4d890a4a59658bed",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -957,7 +957,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "70bdcfaa2d4cd695dee3a0ebe7ab229b9375dce4",
+      "revision": "2c4ed746a16fbfb978a19b1e4d890a4a59658bed",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",
@@ -993,7 +993,7 @@
         "width": 1440,
         "height": 900
       },
-      "revision": "70bdcfaa2d4cd695dee3a0ebe7ab229b9375dce4",
+      "revision": "2c4ed746a16fbfb978a19b1e4d890a4a59658bed",
       "data_vintage": {
         "community_board_land_positions": "2026-09-09T06:46:42.537Z",
         "community_board_geography_lookup": "2026-05-26",

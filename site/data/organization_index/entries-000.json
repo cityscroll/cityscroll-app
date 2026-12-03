@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"a8794d9cf51bc536","shard":0,"first_ordinal":0,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":0,"first_ordinal":0,"entries":[
 {"s":"(THE) LAKE GROVE SCHOOL","n":[["(THE) LAKE GROVE SCHOOL",1]],"x":{"ocp":{"r":1,"a":468602,"l":"2005-12-28","i":["20051220021"]}}},
 {"s":"000 ARCHITECTURE","n":[["000 Architecture PLLC",1]],"x":{"sbs":{"r":1,"i":["377031"],"z":["10009"],"p":["MBE"]}}},
 {"s":"031449398","d":[["031449398",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["24-64EU6-CR"],"z":["13830"]}}},
@@ -160,7 +160,7 @@
 {"s":"11 WEST 103RD STREET","n":[["11 WEST 103RD STREET CORP",1]],"x":{"irs":{"r":1,"i":["133797468"],"z":["10027"]}}},
 {"s":"11-17 ASSOCIATES","n":[["11-17 ASSOCIATES LLC",1]],"x":{"dbe":{"r":1,"i":["11-17 ASSOCIATES LLC"]}}},
 {"s":"110 MAD DEV","n":[["110 MAD DEV LLC",1]],"x":{"dbe":{"r":1,"i":["110 MAD DEV LLC"]}}},
-{"s":"110 PRECINCT COMMUNITY COUNCIL","n":[["110 PRECINCT COMMUNITY COUNCIL",2]],"x":{"cbr":{"r":2,"a":15000,"l":"2025-04-03","i":["CT126020258806883","CT126020258806291"],"m":["Non-M/WBE"]}}},
+{"s":"110 PRECINCT COMMUNITY COUNCIL","n":[["110 PRECINCT COMMUNITY COUNCIL",3]],"x":{"cbr":{"r":3,"a":33750,"l":"2026-12-01","i":["CT126020278803900","CT126020258806883","CT126020258806291"],"m":["Non-M/WBE"]}}},
 {"s":"110 ROD AND GUN CLUB","n":[["110 ROD AND GUN CLUB INC",1]],"x":{"irs":{"r":1,"i":["141741194"],"z":["12585"]}}},
 {"s":"110 TRANSPORTATION MANAGEMENT ASSOCIATION","n":[["110 TRANSPORTATION MANAGEMENT ASSOCIATION CORP",1]],"x":{"irs":{"r":1,"i":["113075152"],"z":["11743"]}}},
 {"s":"110 WILLIAM PROPERTY INVESTORS III","n":[["110 WILLIAM PROPERTY INVESTORS III  LLC",1],["110 WILLIAM PROPERTY INVESTORS III LLC",1]],"x":{"cbr":{"r":1,"a":1298274959.51,"l":"2025-04-09","i":["CT185620255400226"],"m":["Individuals and Others"]},"dbe":{"r":1,"i":["110 WILLIAM PROPERTY INVESTORS III  LLC"]}}},
@@ -1069,7 +1069,7 @@
 {"s":"4 WALL ENTERPRISES INC DBA 4 WALL WEST","n":[["4 Wall Enterprises Inc, DBA 4 Wall West",1]],"x":{"ocp":{"r":1,"a":174041.75,"l":"2008-11-21","i":["20081114003"]}}},
 {"s":"4 WALL ENTERTAINMENT","n":[["4 Wall Entertainment Inc",1]],"x":{"ocp":{"r":1,"a":81374,"l":"2017-09-15","i":["20170908038"]}}},
 {"s":"4 WHEELING FOR HEALING","n":[["4 WHEELING FOR HEALING INC",1]],"x":{"irs":{"r":1,"i":["261878508"],"z":["12009"]}}},
-{"s":"4 WINDS GLOBAL","n":[["4 WINDS GLOBAL INC",50],["4 Winds Global, Inc.",1]],"x":{"cbr":{"r":34,"a":850000,"l":"2026-10-22","c":34,"i":["CT104020273036895","CT104020273021534","CT104020263176293","CT104020263170626","CT104020263173747"],"m":["Asian American"]},"cbv":{"r":16,"l":"2026-10-22","c":16,"i":["CT104020273036895","CT104020273021534","CT104020263176293","CT104020263170626","CT104020263173747"],"m":["Asian American"]},"sbs":{"r":1,"i":["100681"],"z":["11791"],"p":["MBE","WBE"]}}},
+{"s":"4 WINDS GLOBAL","n":[["4 WINDS GLOBAL INC",52],["4 Winds Global, Inc.",1]],"x":{"cbr":{"r":35,"a":875000,"l":"2026-12-01","c":35,"i":["CT104020273048320","CT104020273036895","CT104020273021534","CT104020263176293","CT104020263170626"],"m":["Asian American"]},"cbv":{"r":17,"l":"2026-12-01","c":17,"i":["CT104020273048320","CT104020273036895","CT104020273021534","CT104020263176293","CT104020263170626"],"m":["Asian American"]},"sbs":{"r":1,"i":["100681"],"z":["11791"],"p":["MBE","WBE"]}}},
 {"s":"4 WOMEN UNITED","n":[["4 WOMEN UNITED INC",1]],"x":{"irs":{"r":1,"i":["931463154"],"z":["11239"]}}},
 {"s":"4-12 GOUVERNEUR PLACE HOUSING DEVELOPMENT FUND","n":[["4-12 GOUVERNEUR PLACE HOUSING DEVELOPMENT FUND CORPORATION",1]],"x":{"irs":{"r":1,"i":["273437725"],"z":["10701"]}}},
 {"s":"4-SHO PRODUCTIONS","n":[["4-SHO PRODUCTIONS",1]],"x":{"irs":{"r":1,"i":["300509015"],"z":["10977"]}}},
@@ -1784,6 +1784,5 @@
 {"s":"A AND A LINE AND WIRE","n":[["A  and  A Line  and  Wire Corp.",1]],"x":{"ocp":{"r":1,"a":10939.5,"l":"2008-07-03","i":["20080626002"]}}},
 {"s":"A AND A MOVING AND TRUCKING","n":[["A  and  A Moving and Trucking, Inc.",2]],"x":{"ocp":{"r":2,"a":3498000,"l":"2018-06-21","i":["20180615002","20180607022"]}}},
 {"s":"A AND B INSPECTION SERVICES","n":[["A and B Inspection Services Corp.",1]],"x":{"sbs":{"r":1,"i":["10110"],"z":["11692"],"p":["MBE"]}}},
-{"s":"A AND G ACKERMAN FAMILY FUND","n":[["A AND G ACKERMAN FAMILY FUND",1]],"x":{"irs":{"r":1,"i":["204904885"],"z":["11797"]}}},
-{"s":"A AND G EARLY CHILD CARE COMMUNITY NETWORK","n":[["A and G Early Child Care Community Network, Inc.",2]],"x":{"ocp":{"r":2,"a":3612500,"l":"2016-12-06","i":["20161129009","20151208006"]}}}
+{"s":"A AND G ACKERMAN FAMILY FUND","n":[["A AND G ACKERMAN FAMILY FUND",1]],"x":{"irs":{"r":1,"i":["204904885"],"z":["11797"]}}}
 ]}

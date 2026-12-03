@@ -1,4 +1,10 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"a8794d9cf51bc536","shard":33,"first_ordinal":55399,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":33,"first_ordinal":55395,"entries":[
+{"s":"FRIENDS OF BLACK LITERATURE RESEARCH CULTURE THE ARTS","n":[["FRIENDS OF BLACK LITERATURE RESEARCH CULTURE & THE ARTS INC",1]],"x":{"irs":{"r":1,"i":["920898087"],"z":["11205"]}}},
+{"s":"FRIENDS OF BLESSED SACRAMENT OF TONAWANDA","n":[["FRIENDS OF BLESSED SACRAMENT OF TONAWANDA INC",1]],"x":{"irs":{"r":1,"i":["334709888"],"z":["14228"]}}},
+{"s":"FRIENDS OF BLIND BROOK VOLLEY","n":[["FRIENDS OF BLIND BROOK VOLLEY CORPORATION",1]],"x":{"irs":{"r":1,"i":["991810604"],"z":["10573"]}}},
+{"s":"FRIENDS OF BLODGETT MEMORIAL LIBRAR Y FOUNDATION","n":[["FRIENDS OF BLODGETT MEMORIAL LIBRAR Y FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["414083546"],"z":["12524"]}}},
+{"s":"FRIENDS OF BLUE HERON PARK","n":[["FRIENDS OF BLUE HERON PARK INC",1]],"x":{"irs":{"r":1,"i":["133073882"],"z":["10313"]}}},
+{"s":"FRIENDS OF BNEI ANOUSIM","n":[["FRIENDS OF BNEI ANOUSIM INC",1]],"x":{"irs":{"r":1,"i":["843086034"],"z":["11213"]}}},
 {"s":"FRIENDS OF BOB AND CHRIS","n":[["FRIENDS OF BOB AND CHRIS INC",1]],"x":{"irs":{"r":1,"i":["832156491"],"z":["14450"]}}},
 {"s":"FRIENDS OF BOBOV TORONTO","n":[["FRIENDS OF BOBOV TORONTO INC",1]],"x":{"irs":{"r":1,"i":["463308535"],"z":["11204"]}}},
 {"s":"FRIENDS OF BOCCONI UNIVERSITY","n":[["FRIENDS OF BOCCONI UNIVERSITY INC",1]],"x":{"irs":{"r":1,"i":["364769050"],"z":["10022"]}}},
@@ -1781,12 +1787,5 @@
 {"s":"FULTON COUNTY REGIONAL SPCA","n":[["FULTON COUNTY REGIONAL SPCA INC",1]],"x":{"irs":{"r":1,"i":["834654060"],"z":["12078"]}}},
 {"s":"FULTON COUNTY SHERIFFS ASSN","n":[["FULTON COUNTY SHERIFFS ASSN",1]],"x":{"irs":{"r":1,"i":["222332558"],"z":["12095"]}}},
 {"s":"FULTON FAMILY YMCA","n":[["FULTON FAMILY YMCA",1]],"x":{"irs":{"r":1,"i":["150619561"],"z":["13069"]}}},
-{"s":"FULTON FIGURE SKATING CLUB","n":[["FULTON FIGURE SKATING CLUB INC",1]],"x":{"irs":{"r":1,"i":["161595006"],"z":["13069"]}}},
-{"s":"FULTON FISH FOR THE ARTS","n":[["FULTON FISH FOR THE ARTS INC",1]],"x":{"irs":{"r":1,"i":["332129728"],"z":["10474"]}}},
-{"s":"FULTON FISH MARKET WELFARE FUND","n":[["FULTON FISH MARKET WELFARE FUND",1]],"x":{"irs":{"r":1,"i":["135562786"],"z":["10018"]}}},
-{"s":"FULTON FOURSQUARE SIMPLE CHURCH NETWORK","n":[["FULTON FOURSQUARE SIMPLE CHURCH NETWORK",1]],"x":{"irs":{"r":1,"i":["830495714"],"z":["13069"]}}},
-{"s":"FULTON FRANKLIN HOUSING DEVELOPMENT FUND","n":[["FULTON FRANKLIN HOUSING DEVELOPMENT FUND CORPORATION",1]],"x":{"irs":{"r":1,"i":["474346190"],"z":["10022"]}}},
-{"s":"FULTON FRIENDS CLUB","n":[["FULTON FRIENDS CLUB INC",1]],"x":{"irs":{"r":1,"i":["331501949"],"z":["11216"]}}},
-{"s":"FULTON FURY","n":[["FULTON FURY INC",1]],"x":{"irs":{"r":1,"i":["831932707"],"z":["13069"]}}},
-{"s":"FULTON GAUCHOS ALUMNI AND FRIENDS","n":[["FULTON GAUCHOS ALUMNI AND FRIENDS INC",1]],"x":{"irs":{"r":1,"i":["992013903"],"z":["13069"]}}}
+{"s":"FULTON FIGURE SKATING CLUB","n":[["FULTON FIGURE SKATING CLUB INC",1]],"x":{"irs":{"r":1,"i":["161595006"],"z":["13069"]}}}
 ]}

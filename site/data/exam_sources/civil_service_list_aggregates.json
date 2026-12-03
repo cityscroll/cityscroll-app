@@ -5,15 +5,15 @@
     "dataset_id": "vx8i-nprf",
     "url": "https://data.cityofnewyork.us/resource/vx8i-nprf.json",
     "landing_page": "https://data.cityofnewyork.us/d/vx8i-nprf",
-    "fetched_at": "2026-12-02",
+    "fetched_at": "2026-12-03",
     "refresh_cadence": "Daily",
     "stale_after_days": 3,
     "privacy": "Per-applicant rows and names are never retained. Only exam-level counts and list dates from group-by."
   },
   "summary": {
-    "distinct_exams": 879,
-    "total_list_rows_sum": 411735,
-    "latest_established": "2026-11-25"
+    "distinct_exams": 883,
+    "total_list_rows_sum": 413488,
+    "latest_established": "2026-12-02"
   },
   "records": [
     {
@@ -2339,7 +2339,7 @@
     {
       "exam_number": "3607",
       "exam_no_raw": "3607",
-      "list_count": 1038,
+      "list_count": 1039,
       "established_date": "2026-04-22",
       "extension_date": null,
       "title_count": 1
@@ -4476,7 +4476,7 @@
       "exam_number": "5052",
       "exam_no_raw": "5052",
       "list_count": 622,
-      "established_date": null,
+      "established_date": "2026-12-02",
       "extension_date": null,
       "title_count": 1
     },
@@ -5577,6 +5577,14 @@
       "title_count": 1
     },
     {
+      "exam_number": "5614",
+      "exam_no_raw": "5614",
+      "list_count": 595,
+      "established_date": "2026-12-02",
+      "extension_date": null,
+      "title_count": 1
+    },
+    {
       "exam_number": "5620",
       "exam_no_raw": "5620",
       "list_count": 21,
@@ -5997,6 +6005,14 @@
       "exam_no_raw": "6037",
       "list_count": 879,
       "established_date": "2026-04-15",
+      "extension_date": null,
+      "title_count": 1
+    },
+    {
+      "exam_number": "6039",
+      "exam_no_raw": "6039",
+      "list_count": 74,
+      "established_date": null,
       "extension_date": null,
       "title_count": 1
     },
@@ -6611,7 +6627,7 @@
     {
       "exam_number": "6504",
       "exam_no_raw": "6504",
-      "list_count": 20,
+      "list_count": 21,
       "established_date": "2026-09-23",
       "extension_date": null,
       "title_count": 1
@@ -6801,6 +6817,14 @@
       "title_count": 1
     },
     {
+      "exam_number": "6559",
+      "exam_no_raw": "6559",
+      "list_count": 99,
+      "established_date": "2026-12-02",
+      "extension_date": null,
+      "title_count": 1
+    },
+    {
       "exam_number": "6601",
       "exam_no_raw": "6601",
       "list_count": 32285,
@@ -6853,6 +6877,14 @@
       "exam_no_raw": "7007",
       "list_count": 119,
       "established_date": "2026-11-25",
+      "extension_date": null,
+      "title_count": 1
+    },
+    {
+      "exam_number": "7311",
+      "exam_no_raw": "7311",
+      "list_count": 983,
+      "established_date": "2026-12-02",
       "extension_date": null,
       "title_count": 1
     },

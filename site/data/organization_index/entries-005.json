@@ -1,4 +1,5 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"a8794d9cf51bc536","shard":5,"first_ordinal":8267,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":5,"first_ordinal":8266,"entries":[
+{"s":"AMERICAN FRIENDS OF MOSDOT MEIR OF ISRAEL","n":[["AMERICAN FRIENDS OF MOSDOT MEIR OF ISRAEL INC",1]],"x":{"irs":{"r":1,"i":["113527819"],"z":["11230"]}}},
 {"s":"AMERICAN FRIENDS OF MOSDOT ZERA YITZCHAK","n":[["AMERICAN FRIENDS OF MOSDOT ZERA YITZCHAK INC",1]],"x":{"irs":{"r":1,"i":["200793026"],"z":["11230"]}}},
 {"s":"AMERICAN FRIENDS OF NATAL","n":[["AMERICAN FRIENDS OF NATAL INC",1]],"x":{"irs":{"r":1,"i":["201914370"],"z":["10036"]}}},
 {"s":"AMERICAN FRIENDS OF NEFESH DOVID","n":[["AMERICAN FRIENDS OF NEFESH DOVID",1]],"x":{"irs":{"r":1,"i":["454835626"],"z":["11229"]}}},
@@ -1545,7 +1546,5 @@
 {"s":"ANGELA MOSES CONSULTANT ENTERPRISE","n":[["Angela Moses Consultant Enterprise",1]],"x":{"sbs":{"r":1,"i":["10550"],"z":["11221"],"p":["MBE","WBE"]}}},
 {"s":"ANGELA SALADINO-HEIL MINISTRIES","n":[["ANGELA SALADINO-HEIL MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["770614347"],"z":["11727"]}}},
 {"s":"ANGELA SCOTT JAGGAR FOUNDATION","n":[["ANGELA & SCOTT JAGGAR FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["208512223"],"z":["11793"]}}},
-{"s":"ANGELAKIS CONST","n":[["Angelakis Const. Corp.",2]],"x":{"ocp":{"r":2,"a":7491000,"l":"2007-02-06","i":["20070130018","20060619010"]}}},
-{"s":"ANGELAKIS CONSTRUCTION","n":[["Angelakis Construction Corp.",1]],"x":{"ocp":{"r":1,"a":1240000,"l":"2007-11-07","i":["20071031026"]}}},
-{"s":"ANGELAS FELINES","n":[["ANGELAS FELINES",1]],"x":{"irs":{"r":1,"i":["943465240"],"z":["11377"]}}}
+{"s":"ANGELAKIS CONST","n":[["Angelakis Const. Corp.",2]],"x":{"ocp":{"r":2,"a":7491000,"l":"2007-02-06","i":["20070130018","20060619010"]}}}
 ]}

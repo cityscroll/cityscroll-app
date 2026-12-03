@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.community_board_graph_census.v1",
   "version": 1,
-  "observed_on": "2026-12-02",
+  "observed_on": "2026-12-03",
   "policy": {
     "source_registry": "site/data/non_council_outcome_sources/source_registry.json",
     "source_inventory": "site/data/non_council_outcome_sources/board_source_inventory.json",
@@ -142,16 +142,16 @@
     }
   },
   "meeting_measurements": {
-    "record_count": 918,
+    "record_count": 927,
     "boards_with_records": 31,
-    "records_explicitly_identifying_committee": 444,
+    "records_explicitly_identifying_committee": 451,
     "records_with_structured_committee_field": 54,
     "records_whose_title_exactly_matches_known_local_committee": 0,
-    "full_board_records": 138,
+    "full_board_records": 140,
     "explicit_public_hearing_records": 26,
     "joint_committee_records": 12,
-    "records_without_typed_institution_host": 918,
-    "committee_records_with_unresolved_host_body": 444,
+    "records_without_typed_institution_host": 927,
+    "committee_records_with_unresolved_host_body": 451,
     "known_local_committee_registry": {
       "path": "not present in Card 1; reviewed board-local registry is a later card deliverable",
       "known_committee_count": 0,
@@ -736,8 +736,8 @@
           "publisher_kind": "board_owned_official",
           "fetch_mode": "machine-fetchable",
           "inventory_status": "verified",
-          "collection_state": "indexed",
-          "collection_state_reason": null,
+          "collection_state": "unavailable",
+          "collection_state_reason": "http_error",
           "current_record_count": 29
         },
         "minutes": {
@@ -747,8 +747,8 @@
           "publisher_kind": "board_owned_official",
           "fetch_mode": "machine-fetchable",
           "inventory_status": "verified",
-          "collection_state": "unavailable",
-          "collection_state_reason": "http_error",
+          "collection_state": "indexed",
+          "collection_state_reason": null,
           "current_record_count": 96
         }
       },
@@ -855,7 +855,7 @@
           "inventory_status": "verified",
           "collection_state": "indexed",
           "collection_state_reason": null,
-          "current_record_count": 1
+          "current_record_count": 2
         },
         "minutes": {
           "url": "https://www.nyc.gov/site/bronxcb7/committees/general-board.page",
@@ -909,7 +909,7 @@
         "upcoming_meetings": {
           "status": "already modeled",
           "basis": "indexed_meeting_records",
-          "evidence_count": 1,
+          "evidence_count": 2,
           "note": null
         },
         "minutes": {
@@ -938,14 +938,14 @@
         }
       },
       "meeting_measurements": {
-        "record_count": 1,
+        "record_count": 2,
         "records_explicitly_identifying_committee": 0,
         "records_with_structured_committee_field": 0,
         "records_whose_title_exactly_matches_known_local_committee": 0,
-        "full_board_records": 1,
+        "full_board_records": 2,
         "explicit_public_hearing_records": 0,
         "joint_committee_records": 0,
-        "records_without_typed_institution_host": 1,
+        "records_without_typed_institution_host": 2,
         "committee_records_with_unresolved_host_body": 0,
         "explicit_committee_title_samples": []
       }
@@ -2213,7 +2213,7 @@
           "inventory_status": "verified",
           "collection_state": "indexed",
           "collection_state_reason": null,
-          "current_record_count": 6
+          "current_record_count": 11
         },
         "minutes": {
           "url": "https://cbbrooklyn.cityofnewyork.us/cb7/meetings/board-meeting-minutes/",
@@ -2237,7 +2237,7 @@
         "committee_identity_in_calendar_or_source_data": {
           "status": "already present in source but discarded",
           "basis": "meeting_title_explicit_committee_signal",
-          "evidence_count": 4,
+          "evidence_count": 8,
           "note": "The publisher title names a committee, but the current materialized row has no typed committee identity."
         },
         "board_roster": {
@@ -2267,7 +2267,7 @@
         "upcoming_meetings": {
           "status": "already modeled",
           "basis": "indexed_meeting_records",
-          "evidence_count": 6,
+          "evidence_count": 11,
           "note": null
         },
         "minutes": {
@@ -2296,18 +2296,22 @@
         }
       },
       "meeting_measurements": {
-        "record_count": 6,
-        "records_explicitly_identifying_committee": 4,
+        "record_count": 11,
+        "records_explicitly_identifying_committee": 8,
         "records_with_structured_committee_field": 0,
         "records_whose_title_exactly_matches_known_local_committee": 0,
-        "full_board_records": 2,
+        "full_board_records": 3,
         "explicit_public_hearing_records": 1,
         "joint_committee_records": 0,
-        "records_without_typed_institution_host": 6,
-        "committee_records_with_unresolved_host_body": 4,
+        "records_without_typed_institution_host": 11,
+        "committee_records_with_unresolved_host_body": 8,
         "explicit_committee_title_samples": [
+          "CB7 Ad Hoc Member Handbook Committee Meeting – December 8",
+          "CB7 Economic Development & Small Businesses Committee meeting – December 22",
+          "CB7 Education and Youth Committee meeting – December 10",
           "CB7 Parks and Environment Committee meeting – November 10",
           "CB7 Public Hearing & Land Use/Landmarks Committee Meeting – September 30",
+          "CB7 Public Safety Committee Meeting – December 14",
           "CB7 Transportation Committee meeting – October 1",
           "Joint CB7 Executive and Transportation Committee meeting – November 16"
         ]
@@ -2552,8 +2556,8 @@
           "publisher_kind": "board_owned_official",
           "fetch_mode": "machine-fetchable",
           "inventory_status": "verified",
-          "collection_state": "indexed",
-          "collection_state_reason": null,
+          "collection_state": "unavailable",
+          "collection_state_reason": "http_error",
           "current_record_count": 22
         },
         "minutes": {
@@ -4197,7 +4201,7 @@
           "inventory_status": "verified",
           "collection_state": "indexed",
           "collection_state_reason": null,
-          "current_record_count": 92
+          "current_record_count": 93
         },
         "minutes": {
           "url": "https://airtable.com/appgK5bKw7rWMRJEh/shrBzfHDWat4YMTHL/tblpioBcj0BVp5hBw",
@@ -4221,7 +4225,7 @@
         "committee_identity_in_calendar_or_source_data": {
           "status": "already present in source but discarded",
           "basis": "meeting_title_explicit_committee_signal",
-          "evidence_count": 89,
+          "evidence_count": 90,
           "note": "The publisher title names a committee, but the current materialized row has no typed committee identity."
         },
         "board_roster": {
@@ -4251,7 +4255,7 @@
         "upcoming_meetings": {
           "status": "already modeled",
           "basis": "indexed_meeting_records",
-          "evidence_count": 92,
+          "evidence_count": 93,
           "note": null
         },
         "minutes": {
@@ -4280,15 +4284,15 @@
         }
       },
       "meeting_measurements": {
-        "record_count": 92,
-        "records_explicitly_identifying_committee": 89,
+        "record_count": 93,
+        "records_explicitly_identifying_committee": 90,
         "records_with_structured_committee_field": 54,
         "records_whose_title_exactly_matches_known_local_committee": 0,
         "full_board_records": 3,
         "explicit_public_hearing_records": 0,
         "joint_committee_records": 0,
-        "records_without_typed_institution_host": 92,
-        "committee_records_with_unresolved_host_body": 89,
+        "records_without_typed_institution_host": 93,
+        "committee_records_with_unresolved_host_body": 90,
         "explicit_committee_title_samples": [
           "Budget & Governmental Affairs Committee Meeting",
           "Business Affairs & Licensing Committee Meeting",
@@ -4668,7 +4672,7 @@
           "inventory_status": "verified",
           "collection_state": "indexed",
           "collection_state_reason": null,
-          "current_record_count": 66
+          "current_record_count": 68
         },
         "minutes": {
           "url": "https://cbmanhattan.cityofnewyork.us/cb10/meetings/minutes/",
@@ -4692,7 +4696,7 @@
         "committee_identity_in_calendar_or_source_data": {
           "status": "already present in source but discarded",
           "basis": "meeting_title_explicit_committee_signal",
-          "evidence_count": 47,
+          "evidence_count": 49,
           "note": "The publisher title names a committee, but the current materialized row has no typed committee identity."
         },
         "board_roster": {
@@ -4722,7 +4726,7 @@
         "upcoming_meetings": {
           "status": "already modeled",
           "basis": "indexed_meeting_records",
-          "evidence_count": 66,
+          "evidence_count": 68,
           "note": null
         },
         "minutes": {
@@ -4751,15 +4755,15 @@
         }
       },
       "meeting_measurements": {
-        "record_count": 66,
-        "records_explicitly_identifying_committee": 47,
+        "record_count": 68,
+        "records_explicitly_identifying_committee": 49,
         "records_with_structured_committee_field": 0,
         "records_whose_title_exactly_matches_known_local_committee": 0,
         "full_board_records": 9,
         "explicit_public_hearing_records": 0,
         "joint_committee_records": 0,
-        "records_without_typed_institution_host": 66,
-        "committee_records_with_unresolved_host_body": 47,
+        "records_without_typed_institution_host": 68,
+        "committee_records_with_unresolved_host_body": 49,
         "explicit_committee_title_samples": [
           "Committee Meeting – Executive",
           "Committee Meeting – Government & Budget Committee",

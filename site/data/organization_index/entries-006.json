@@ -1,4 +1,6 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"a8794d9cf51bc536","shard":6,"first_ordinal":9816,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":6,"first_ordinal":9814,"entries":[
+{"s":"ANGELAKIS CONSTRUCTION","n":[["Angelakis Construction Corp.",1]],"x":{"ocp":{"r":1,"a":1240000,"l":"2007-11-07","i":["20071031026"]}}},
+{"s":"ANGELAS FELINES","n":[["ANGELAS FELINES",1]],"x":{"irs":{"r":1,"i":["943465240"],"z":["11377"]}}},
 {"s":"ANGELAS HOUSE FOUNDATION","n":[["ANGELAS HOUSE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["273470531"],"z":["11949"]}}},
 {"s":"ANGELEYES ANIMAL RESCUE WILDLIFE REHABILITATION","n":[["ANGELEYES ANIMAL RESCUE & WILDLIFE REHABILITATION",1]],"x":{"irs":{"r":1,"i":["900999299"],"z":["13864"]}}},
 {"s":"ANGELIC KREATIONS","n":[["Angelic Kreations Inc.",1]],"x":{"sbs":{"r":1,"i":["308384"],"z":["10001"],"p":["MBE","WBE"]}}},
@@ -1665,7 +1667,5 @@
 {"s":"ART LOISAIDA FOUNDATION","n":[["ART LOISAIDA FOUNDATION",1]],"x":{"irs":{"r":1,"i":["262583736"],"z":["10009"]}}},
 {"s":"ART MATTERS","n":[["ART MATTERS INC",1]],"x":{"irs":{"r":1,"i":["133271577"],"z":["10012"]}}},
 {"s":"ART MOB","n":[["ART MOB INC",1]],"x":{"irs":{"r":1,"i":["133984751"],"z":["10009"]}}},
-{"s":"ART MONEY MATTERS","n":[["Art & Money Matters, LLC",1]],"x":{"sbs":{"r":1,"i":["10653"],"z":["11691"],"p":["MBE","WBE"]}}},
-{"s":"ART MORE","n":[["ART MORE INC",1]],"x":{"irs":{"r":1,"i":["873996684"],"z":["10128"]}}},
-{"s":"ART NIGHT SCHENECTADY","n":[["ART NIGHT SCHENECTADY LTD",1]],"x":{"irs":{"r":1,"i":["392213297"],"z":["12305"]}}}
+{"s":"ART MONEY MATTERS","n":[["Art & Money Matters, LLC",1]],"x":{"sbs":{"r":1,"i":["10653"],"z":["11691"],"p":["MBE","WBE"]}}}
 ]}
