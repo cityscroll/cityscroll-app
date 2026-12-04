@@ -20,11 +20,11 @@ import {
   LAND_PROJECT_MAP_POINTS_RECEIPT_SCHEMA,
   LAND_PROJECT_MAP_POINTS_RESOLVER_VERSION,
   LAND_PROJECT_MAP_POINTS_SCHEMA,
-  LAND_PROJECT_MAP_POINT_SPECIMENS,
   assertLandProjectMapPoints,
   landProjectMapPointsFindings,
   materializeLandProjectMapPoints,
 } from "../site/land_project_map_points.mjs";
+import { LAND_PROJECT_MAP_POINT_SPECIMENS, landUnmappedReason } from "./helpers/land_map_specimens.mjs";
 import {
   PAYLOAD_JSON,
   RECEIPT_JSON,
@@ -201,12 +201,12 @@ test("materializer and builder have no fetch or geocoder dependency", () => {
   }
 });
 
-test("committed projection maps 2025K0284 and anchors 2023Q0351 on a retained centroid", () => {
-  // 2026R0127 (single_bbl) and 2025K0305 (multi_bbl) were the prior specimens
-  // until a refresh retired/rotated them out of the live catalog; this file
-  // reads committed site/data directly rather than a frozen fixture, so the
-  // specimens are expected to need re-pinning periodically (see
-  // LAND_PROJECT_MAP_POINT_SPECIMENS in site/land_project_map_points.mjs).
+test("committed projection places a single-parcel project exactly and anchors a multi-parcel project on a retained centroid", () => {
+  // The specimens are chosen by shape from the committed snapshot (see
+  // test/helpers/land_map_specimens.mjs), so a refresh that rotates projects
+  // does not need a re-pin; the properties below hold for any project of the shape.
+  assert.ok(LAND_PROJECT_MAP_POINT_SPECIMENS.single_bbl, "the snapshot has a single-parcel project");
+  assert.ok(LAND_PROJECT_MAP_POINT_SPECIMENS.multi_bbl, "the snapshot has a multi-parcel project");
   const built = buildLandProjectMapPointsFromRepo();
   const census = requireJson("../docs/evidence/land-map-view-census.json");
   const payload = JSON.parse(readFileSync(new URL(`../${PAYLOAD_JSON}`, import.meta.url), "utf8"));
@@ -229,7 +229,8 @@ test("committed projection maps 2025K0284 and anchors 2023Q0351 on a retained ce
   const multi = payload.points[LAND_PROJECT_MAP_POINT_SPECIMENS.multi_bbl];
   assert.equal(multi.method, KNOWN_LAND_POINT_METHODS.MULTI_BBL_ANCHOR);
   assert.equal(multi.precision, KNOWN_LAND_POINT_PRECISIONS.ANCHOR);
-  assert.equal(multi.bbl_count, 24);
+  assert.ok(multi.bbl_count > 1, "an anchored project spans more than one parcel");
+  assert.equal(multi.bbl_count, multiRow.unique_matched_centroid_count);
   assert.equal(multi.lat, expected.lat);
   assert.equal(multi.lon, expected.lon);
   assert.equal(
@@ -240,19 +241,20 @@ test("committed projection maps 2025K0284 and anchors 2023Q0351 on a retained ce
   assert.notEqual(multi.lon, expected.mean.lon);
 });
 
-test("committed receipt keeps 2026X0180 and exact-BBL misses out of the payload", () => {
-  // 2025M0252 was the prior no_retained_bbl specimen until a refresh rotated
-  // it out of the 40-row Default Land snapshot; 2026X0180 must stay inside
-  // both that snapshot and the full admitted catalog (same re-pinning
-  // expectation as above).
+test("committed receipt keeps an unmapped project and exact-BBL misses out of the payload", () => {
+  // An unmapped project is chosen by rule from the committed snapshot; the
+  // no_retained_bbl reason itself is proven on a synthetic project above.
+  assert.ok(LAND_PROJECT_MAP_POINT_SPECIMENS.no_retained_bbl, "the snapshot has an unmapped project");
   const payload = JSON.parse(readFileSync(new URL(`../${PAYLOAD_JSON}`, import.meta.url), "utf8"));
   const receipt = JSON.parse(readFileSync(new URL(`../${RECEIPT_JSON}`, import.meta.url), "utf8"));
   assert.equal(LAND_PROJECT_MAP_POINT_SPECIMENS.no_retained_bbl in payload.points, false);
   assert.equal(LAND_PROJECT_MAP_POINT_SPECIMENS.no_retained_bbl in payload.unmapped, true);
-  assert.equal(receipt.source_missing_project_ids.includes("2026X0180"), true);
-  const missingBbl = receipt.outcomes.find((row) => row.project_id === "2026X0180");
+  const unmappedId = LAND_PROJECT_MAP_POINT_SPECIMENS.no_retained_bbl;
+  assert.equal(receipt.source_missing_project_ids.includes(unmappedId), true);
+  const missingBbl = receipt.outcomes.find((row) => row.project_id === unmappedId);
   assert.equal(missingBbl.status, "source_missing");
-  assert.equal(missingBbl.reason, "no_retained_bbl");
+  assert.equal(missingBbl.reason, landUnmappedReason(unmappedId));
+  assert.ok(["no_retained_bbl", "exact_bbl_missing_centroid"].includes(missingBbl.reason));
   // The exact set of exact-BBL misses is a live population that rotates on
   // every refresh; the preceding test already proves the committed receipt
   // matches a fresh rebuild (built.receipt deepEquals receipt), so read the

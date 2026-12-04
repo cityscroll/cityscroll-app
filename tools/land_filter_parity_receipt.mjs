@@ -46,50 +46,102 @@ const ACTION_ROWS = Array.isArray(hearings.hearings) ? hearings.hearings : [];
 /* A fixed date, because a receipt that moves with the wall clock is not a receipt. */
 const TODAY = "2026-08-31";
 
+const PROJECT_IDS = landDefault.projects.map((project) => project.project_id).sort();
+const hasPoint = (id) => Object.hasOwn(points.points || {}, id);
+const BASELINE = {
+  total: PROJECT_IDS.length,
+  mapped: PROJECT_IDS.filter(hasPoint).length,
+  unmapped: PROJECT_IDS.filter((id) => !hasPoint(id)).length,
+};
+
+/** Counts the canonical query and the map model produce for one route. */
+function countsFor(route) {
+  const state = landFilterStateFromRouteParams(route);
+  const query = landSnapshotQueryFromState(state, { actionRows: ACTION_ROWS, today: TODAY, limit: null });
+  const rows = filterLandSnapshot(landDefault.projects, query);
+  return buildLandMapModel({ rows, pointLookup: points, filters: query }).counts;
+}
+
+const sorted = (values) => [...new Set(values.filter(Boolean))].sort();
+const CDS = sorted(landDefault.projects.flatMap((row) => String(row.community_district || "").split(",").map((s) => s.trim())));
+const BOROUGHS = sorted(landDefault.projects.map((row) => row.borough));
+const firstRoute = (routes, predicate) => routes.find((route) => predicate(countsFor(route))) ?? null;
+
+/**
+ * Scopes whose shape the fixture matrix needs, picked by rule from the committed snapshot. The
+ * snapshot rotates with each refresh, so a literal community district or keyword here would become a
+ * stale fixture the day a project moves. Each entry is the first route, in sorted order, whose current
+ * counts have the shape, or null while no scope in the snapshot has it.
+ */
+export function landParityScopes() {
+  const cdRoute = (cd) => `#land?status=all&stage=any&cd=${cd}&view=map`;
+  const mappedNameRoutes = PROJECT_IDS.filter(hasPoint).map((id) => {
+    const name = landDefault.projects.find((row) => row.project_id === id).project_name;
+    return `#land?status=all&stage=any&q=${encodeURIComponent(name)}&view=map`;
+  });
+  const unmappedPlural = [];
+  for (const stage of ["completed", "public_review", "city_council", "any"]) {
+    unmappedPlural.push(`#land?status=all&stage=${stage}&view=map`);
+    for (const boro of BOROUGHS) unmappedPlural.push(`#land?status=all&stage=${stage}&boro=${encodeURIComponent(boro)}&view=map`);
+    for (const cd of CDS) unmappedPlural.push(`#land?status=all&stage=${stage}&cd=${cd}&view=map`);
+  }
+  const combined = [];
+  for (const stage of ["city_council", "public_review", "completed", "any"]) {
+    for (const boro of BOROUGHS) combined.push(`#land?status=all&stage=${stage}&boro=${encodeURIComponent(boro)}&family=rezoning`);
+  }
+  return {
+    combined: firstRoute(combined, (c) => c.total > 0),
+    mapped_only: firstRoute(mappedNameRoutes, (c) => c.total === 1 && c.mapped === 1),
+    unmapped_only: firstRoute(CDS.map(cdRoute), (c) => c.total === 1 && c.unmapped === 1),
+    all_unmapped: firstRoute(unmappedPlural, (c) => c.mapped === 0 && c.total > 1),
+    mixed: firstRoute(CDS.map(cdRoute), (c) => c.mapped > 0 && c.unmapped > 0),
+  };
+}
+
 /**
  * The fixture matrix. Every entry is a route a resident could actually be on, chosen to cover a
  * population shape that a count-only test would pass: a single mapped result, a single result
  * with no published location, an entirely unmapped scope, an empty one, a mixed one, and the
- * limit boundaries around a known population.
+ * limit boundaries around the current population. Scopes that depend on the population's shape come
+ * from `landParityScopes`; a shape with no member in the snapshot is left out, not faked.
  */
-const FIXTURES = [
-  ["default-list", "#land?status=all&stage=any", null,
-    "The whole filtered population in List: the 40/26/14 arithmetic."],
-  ["default-map", "#land?status=all&stage=any&view=map", null,
-    "The same population in Map. Only `view` differs, so nothing else may."],
-  ["combined-list", "#land?status=all&stage=city_council&boro=Queens&family=rezoning", null,
-    "A combined scope in List: stage, borough, and family together."],
-  ["combined-map", "#land?status=all&stage=city_council&boro=Queens&family=rezoning&view=map", null,
-    "The same combined scope in Map."],
-  ["regulatory-effect-map", `#land?status=all&stage=any&view=map&facet=${encodeURIComponent(JSON.stringify({ regulatoryEffect: "upzone" }))}`, null,
-    "The dimension with no route key of its own, carried in the typed facet blob."],
-  // "Bud Place" replaced "Westshore" when a refresh rotated the latter's
-  // sole matching project out of the Default Land snapshot.
-  ["mapped-only", "#land?status=all&stage=any&q=Bud%20Place&view=map", null,
-    "A scope whose only result is on the map."],
-  // M06 (sole member 2025M0399, unmapped) replaced Q07 once a refresh moved
-  // the mapped-only specimen (2023Q0351) into Q07 too.
-  ["unmapped-only", "#land?status=all&stage=any&cd=M06&view=map", null,
-    "A scope whose only result has no published location. It stays a result."],
-  ["all-unmapped", "#land?status=all&stage=completed&view=map", null,
-    "Every result lacks a point. The map has no markers and the search is not empty."],
-  // K01 (one mapped, one unmapped) replaced M05 once a refresh resolved both
-  // of M05's projects as mapped.
-  ["mixed", "#land?status=all&stage=any&cd=K01&view=map", null,
-    "Both sides of the partition are populated."],
-  ["empty", "#land?status=all&stage=any&q=zzzznotathing&view=map", null,
-    "No matching rows. Both renderings are empty and neither invents one."],
-  ["limit-below", "#land?status=all&stage=any&view=map", 39,
-    "Limit below the matching population: the canonical order is truncated, not re-picked."],
-  ["limit-equal", "#land?status=all&stage=any&view=map", 40,
-    "Limit equal to the matching population."],
-  ["limit-above", "#land?status=all&stage=any&view=map", 45,
-    "Limit above the matching population: no padding, no change."],
-  ["legacy-status", "#land?status=public:In Public Review", null,
-    "A legacy status spelling still adopts the stage it always did."],
-  ["invalid-values", "#land?status=all&stage=sideways&family=not_a_family&boro=Atlantis&council=77", null,
-    "Unrecognized values fall back to their defaults instead of narrowing to nothing."],
-];
+function fixtureMatrix() {
+  const scopes = landParityScopes();
+  return [
+    ["default-list", "#land?status=all&stage=any", null,
+      "The whole filtered population in List: the total/mapped/unmapped arithmetic."],
+    ["default-map", "#land?status=all&stage=any&view=map", null,
+      "The same population in Map. Only `view` differs, so nothing else may."],
+    ...(scopes.combined ? [
+      ["combined-list", scopes.combined, null,
+        "A combined scope in List: stage, borough, and family together."],
+      ["combined-map", `${scopes.combined}&view=map`, null,
+        "The same combined scope in Map."],
+    ] : []),
+    ["regulatory-effect-map", `#land?status=all&stage=any&view=map&facet=${encodeURIComponent(JSON.stringify({ regulatoryEffect: "upzone" }))}`, null,
+      "The dimension with no route key of its own, carried in the typed facet blob."],
+    scopes.mapped_only && ["mapped-only", scopes.mapped_only, null,
+      "A scope whose only result is on the map."],
+    scopes.unmapped_only && ["unmapped-only", scopes.unmapped_only, null,
+      "A scope whose only result has no published location. It stays a result."],
+    scopes.all_unmapped && ["all-unmapped", scopes.all_unmapped, null,
+      "Every result lacks a point. The map has no markers and the search is not empty."],
+    scopes.mixed && ["mixed", scopes.mixed, null,
+      "Both sides of the partition are populated."],
+    ["empty", "#land?status=all&stage=any&q=zzzznotathing&view=map", null,
+      "No matching rows. Both renderings are empty and neither invents one."],
+    ["limit-below", "#land?status=all&stage=any&view=map", BASELINE.total - 1,
+      "Limit below the matching population: the canonical order is truncated, not re-picked."],
+    ["limit-equal", "#land?status=all&stage=any&view=map", BASELINE.total,
+      "Limit equal to the matching population."],
+    ["limit-above", "#land?status=all&stage=any&view=map", BASELINE.total + 5,
+      "Limit above the matching population: no padding, no change."],
+    ["legacy-status", "#land?status=public:In Public Review", null,
+      "A legacy status spelling still adopts the stage it always did."],
+    ["invalid-values", "#land?status=all&stage=sideways&family=not_a_family&boro=Atlantis&council=77", null,
+      "Unrecognized values fall back to their defaults instead of narrowing to nothing."],
+  ].filter(Boolean);
+}
 
 function receiptFor([id, route, limit, proves]) {
   const state = landFilterStateFromRouteParams(route);
@@ -134,7 +186,7 @@ function receiptFor([id, route, limit, proves]) {
 }
 
 export function buildParityEvidence() {
-  const fixtures = FIXTURES.map(receiptFor);
+  const fixtures = fixtureMatrix().map(receiptFor);
   for (const fixture of fixtures) {
     assert.deepEqual(fixture.violations, [], `${fixture.id}: ${fixture.violations.join(", ")}`);
   }
@@ -151,7 +203,7 @@ export function buildParityEvidence() {
       ],
       note: "No clock, network, or randomness. The same tree writes the same bytes.",
     },
-    baseline: { total: 40, mapped: 26, unmapped: 14 },
+    baseline: BASELINE,
     inventory: {
       query_dimensions: LAND_FILTER_DIMENSIONS.map((dimension) => ({
         id: dimension.id,

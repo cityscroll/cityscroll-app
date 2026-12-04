@@ -7,7 +7,7 @@ import {
   BBL_MAPPLUTO_CENTROID_CANARIES,
   normalizeBbl,
 } from "../site/bbl_mappluto_centroids.mjs";
-import { LAND_PROJECT_MAP_POINT_SPECIMENS } from "../site/land_project_map_points.mjs";
+import { LAND_PROJECT_MAP_POINT_SPECIMENS, landNoRetainedBblSpecimen } from "./helpers/land_map_specimens.mjs";
 import {
   LAND_MAPABILITY_CENSUS_SCHEMA,
   LAND_MAPABILITY_DENOMINATOR,
@@ -58,21 +58,27 @@ test("committed census matches a fresh join of the pinned artifacts", () => {
   assertLandMapabilityContract(rebuilt);
 });
 
-test("aggregations preserve the 40-row denominator and named counts", () => {
+test("aggregations preserve the 40-row denominator and stay internally consistent", () => {
   const agg = committed.aggregations;
   assert.equal(committed.schema, LAND_MAPABILITY_CENSUS_SCHEMA);
   assert.equal(committed.join_version, LAND_MAPABILITY_JOIN_VERSION);
   assert.equal(agg.denominator, 40);
-  assert.equal(agg.mapped, 26);
-  assert.equal(agg.unmapped, 14);
-  assert.equal(agg.coverage_percent, 65);
-  assert.equal(agg.exact_bbl_projects, 32);
-  assert.equal(agg.bbl_occurrences, 220);
-  assert.equal(agg.unique_bbl_keys, 220);
-  assert.equal(agg.matched_centroid_occurrences, 170);
-  assert.equal(agg.unique_centroid_keys, 170);
-  assert.equal(agg.methods.single_bbl_centroid, 3);
-  assert.equal(agg.methods.multi_bbl_anchor, 23);
+  // Tallies move with each refresh, so assert the relations between them and a
+  // floor, not yesterday's counts.
+  assert.equal(agg.mapped + agg.unmapped, agg.denominator);
+  assert.equal(agg.coverage_percent, Number(((agg.mapped / agg.denominator) * 100).toFixed(1)));
+  assert.ok(agg.coverage_percent >= 50, `at least half of the Land rows place on the map (got ${agg.coverage_percent}%)`);
+  assert.ok(agg.mapped <= agg.exact_bbl_projects && agg.exact_bbl_projects <= agg.denominator);
+  assert.ok(agg.unique_bbl_keys <= agg.bbl_occurrences);
+  assert.ok(agg.unique_centroid_keys <= agg.unique_bbl_keys);
+  assert.ok(agg.matched_centroid_occurrences <= agg.bbl_occurrences);
+  assert.equal(
+    agg.methods.single_bbl_centroid + agg.methods.multi_bbl_anchor,
+    agg.mapped,
+    "every placed row is a single-centroid or an anchored multi-BBL placement",
+  );
+  assert.ok(agg.methods.single_bbl_centroid + agg.methods.multi_bbl_anchor > 0);
+  assert.equal(committed.projects.filter((row) => row.mapped).length, agg.mapped);
   assert.equal(agg.list_baseline.bytes, committed.artifacts.land_default.bytes);
   assert.equal(committed.projects.length, LAND_MAPABILITY_DENOMINATOR);
   assert.equal(committed.new_publisher_work, false);
@@ -80,23 +86,10 @@ test("aggregations preserve the 40-row denominator and named counts", () => {
   assert.equal(committed.geocoder_input, false);
 });
 
-test("all 14 unmapped projects stay named and without markers", () => {
-  assert.deepEqual(committed.unmapped_project_ids, [
-    "2023M0452",
-    "2020Q0317",
-    "P2009K0185",
-    "2020K0444",
-    "P2012X0048",
-    "2024Q0135",
-    "2026X0180",
-    "2025M0399",
-    "2024X0217",
-    "2024M0148",
-    "2026X0270",
-    "2026Q0371",
-    "2026K0322",
-    "2025Q0494",
-  ]);
+test("every unmapped project stays named and without a marker", () => {
+  const unmappedRows = committed.projects.filter((row) => !row.mapped);
+  assert.deepEqual([...committed.unmapped_project_ids].sort(), unmappedRows.map((row) => row.project_id).sort());
+  assert.equal(committed.unmapped_project_ids.length, committed.aggregations.unmapped);
   for (const id of committed.unmapped_project_ids) {
     const row = committed.projects.find((item) => item.project_id === id);
     assert.equal(row.mapped, false);
@@ -106,35 +99,47 @@ test("all 14 unmapped projects stay named and without markers", () => {
   }
 });
 
-test(`${LAND_PROJECT_MAP_POINT_SPECIMENS.multi_bbl} is a 24-centroid multi-BBL specimen`, () => {
-  // This exact centroid count is a measured fact about the committed,
-  // builder-rebuilt artifact above (verified reproducible by the
-  // "committed census matches a fresh join" test); it needs re-pinning
-  // whenever that artifact's multi-BBL specimen changes shape, same as the
-  // reproducibility check it travels with. The specimen id itself is shared
-  // with LAND_PROJECT_MAP_POINT_SPECIMENS so it only needs updating in one
-  // place when a refresh rotates it out.
+test("a multi-BBL specimen is anchored on its retained centroids", () => {
+  // The specimen is chosen by shape from the committed snapshot
+  // (test/helpers/land_map_specimens.mjs); its centroid count is read from the
+  // row, not pinned, because it changes whenever the project's parcels do.
+  assert.ok(LAND_PROJECT_MAP_POINT_SPECIMENS.multi_bbl, "the snapshot has a multi-BBL project");
   const row = committed.projects.find(
     (item) => item.project_id === LAND_PROJECT_MAP_POINT_SPECIMENS.multi_bbl,
   );
   assert.equal(row.mapped, true);
   assert.equal(row.method, LAND_MAPABILITY_METHODS.MULTI_BBL_ANCHOR);
-  assert.equal(row.exact_bbl_count, 24);
-  assert.equal(row.unique_matched_centroid_count, 24);
+  assert.ok(row.exact_bbl_count > 1);
+  assert.ok(row.unique_matched_centroid_count > 1);
+  assert.ok(row.unique_matched_centroid_count <= row.exact_bbl_count);
   assert.equal(row.point_role, "existence_proof");
   assert.equal(Number.isFinite(row.point.lat), true);
   assert.equal(Number.isFinite(row.point.lon), true);
   assert.equal(row.join_version, LAND_MAPABILITY_JOIN_VERSION);
 });
 
-test(`negative specimen ${LAND_PROJECT_MAP_POINT_SPECIMENS.no_retained_bbl} stays unmapped`, () => {
-  const row = committed.projects.find(
-    (item) => item.project_id === LAND_PROJECT_MAP_POINT_SPECIMENS.no_retained_bbl,
-  );
+test("an unmapped specimen stays unmapped, and a project with no retained BBL has no point", () => {
+  const unmappedId = LAND_PROJECT_MAP_POINT_SPECIMENS.no_retained_bbl;
+  assert.ok(unmappedId, "the snapshot has an unmapped project");
+  const row = committed.projects.find((item) => item.project_id === unmappedId);
   assert.equal(row.mapped, false);
-  assert.equal(row.exact_bbl_count, 0);
-  assert.equal(row.unmapped_reason, "no_retained_bbl");
   assert.equal(row.point, null);
+  assert.ok(["no_retained_bbl", "exact_bbl_missing_centroid"].includes(row.unmapped_reason));
+  // The no-retained-BBL reason is proven on a synthetic project, so the
+  // assertion holds whether or not today's snapshot has such a row.
+  const placed = committed.projects.find((item) => item.mapped);
+  const stripped = census({
+    zapBbl: { ...zapBbl, rows: zapBbl.rows.filter((item) => item.project_id !== placed.project_id) },
+  });
+  const noBbl = stripped.projects.find((item) => item.project_id === placed.project_id);
+  assert.equal(noBbl.mapped, false);
+  assert.equal(noBbl.exact_bbl_count, 0);
+  assert.equal(noBbl.unmapped_reason, "no_retained_bbl");
+  assert.equal(noBbl.point, null);
+  if (landNoRetainedBblSpecimen) {
+    const real = committed.projects.find((item) => item.project_id === landNoRetainedBblSpecimen);
+    assert.equal(real.exact_bbl_count, 0);
+  }
 });
 
 test("the 2026K0123 MapPLUTO centroid canary keeps its pinned BBL's centroid retained", () => {
@@ -160,6 +165,7 @@ test("geocoded points, district guesses, neighboring parcels, and outcome points
     if (project.project_id !== unmappedSpecimen) return project;
     return { ...project, latitude: 40.694, longitude: -73.986, lat: 40.694, lon: -73.986 };
   });
+  const neighborTarget = baseline.unmapped_project_ids[1] ?? unmappedSpecimen;
   const neighborBbl = Object.keys(mapplutoCentroids.by_bbl)[0];
   const mutatedBbl = {
     ...zapBbl,
@@ -173,17 +179,17 @@ test("geocoded points, district guesses, neighboring parcels, and outcome points
     zapBbl: mutatedBbl,
     geocode: () => ({ status: "matched", lat: 40.71, lon: -74.01, method: "address_geocode" }),
     districtCentroids: { Brooklyn: { lat: 40.65, lon: -73.95 } },
-    neighborParcels: { "2023M0452": [neighborBbl] },
+    neighborParcels: { [neighborTarget]: [neighborBbl] },
   });
   assert.deepEqual(polluted.unmapped_project_ids, baseline.unmapped_project_ids);
-  assert.equal(polluted.aggregations.mapped, 26);
-  assert.equal(polluted.aggregations.unmapped, 14);
-  const k0123 = polluted.projects.find((row) => row.project_id === unmappedSpecimen);
-  assert.equal(k0123.mapped, false);
-  assert.equal(k0123.point, null);
-  const m0452 = polluted.projects.find((row) => row.project_id === "2023M0452");
-  assert.equal(m0452.mapped, false);
-  assert.equal(m0452.exact_bbl_keys.includes(neighborBbl), false);
+  assert.equal(polluted.aggregations.mapped, baseline.aggregations.mapped);
+  assert.equal(polluted.aggregations.unmapped, baseline.aggregations.unmapped);
+  const polluteTarget = polluted.projects.find((row) => row.project_id === unmappedSpecimen);
+  assert.equal(polluteTarget.mapped, false);
+  assert.equal(polluteTarget.point, null);
+  const neighbor = polluted.projects.find((row) => row.project_id === neighborTarget);
+  assert.equal(neighbor.mapped, false);
+  assert.equal(neighbor.exact_bbl_keys.includes(neighborBbl), false);
   for (const method of REJECTED_PLACEMENT_METHODS) {
     assert.equal(polluted.projects.some((row) => row.method === method), false);
   }
@@ -254,7 +260,10 @@ test("census module does not fetch, geocode, or call a live GIS service", () => 
 
 test("markdown receipt names coverage and the unmapped set", () => {
   const markdown = readFileSync(new URL(`../${CENSUS_MD}`, import.meta.url), "utf8");
-  assert.match(markdown, /26 of 40 projects \(65 percent\)/);
+  assert.match(
+    markdown,
+    new RegExp(`${committed.aggregations.mapped} of ${committed.aggregations.denominator} projects \\(${committed.aggregations.coverage_percent} percent\\)`),
+  );
   assert.match(markdown, new RegExp(LAND_PROJECT_MAP_POINT_SPECIMENS.multi_bbl));
   assert.match(markdown, new RegExp(LAND_PROJECT_MAP_POINT_SPECIMENS.no_retained_bbl));
   assert.match(markdown, new RegExp(String(committed.aggregations.list_baseline.bytes)));

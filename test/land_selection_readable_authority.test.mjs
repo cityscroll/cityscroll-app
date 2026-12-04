@@ -31,7 +31,6 @@ import { landProjectPath } from "../site/land_project_route.mjs";
 import {
   BROWSE_INSPECTION_SURFACES,
 } from "../site/browse_inspection_contract.mjs";
-import { LAND_PROJECT_MAP_POINT_SPECIMENS } from "../site/land_project_map_points.mjs";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const read = (...parts) => readFileSync(join(ROOT, "..", ...parts), "utf8");
@@ -71,7 +70,7 @@ function t(key, values = {}) {
  * KENT_ID identifier is kept for minimal diff; it may no longer name a Kent
  * Avenue project.
  */
-const KENT_ID = LAND_PROJECT_MAP_POINT_SPECIMENS.single_bbl;
+const KENT_ID = "2025K0284";
 const KENT_PROJECT_NAME = String(
   landDefault.projects.find((row) => row.project_id === KENT_ID)?.project_name || "",
 );

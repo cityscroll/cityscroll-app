@@ -28,9 +28,9 @@
       "path": "site/data/bbl_mappluto_centroids_lookup.json",
       "source": "mappluto",
       "mode": "mappluto_pluto_csv",
-      "materialized_at": "2026-10-09T18:54:04.150Z",
-      "bbl_count": 1203,
-      "sha256": "d81945e19d2549be8ff619912c1c051238ee50ad6da4df677c93875dc35781c5"
+      "materialized_at": "2026-12-04T14:06:18.883Z",
+      "bbl_count": 1276,
+      "sha256": "3dce8320c8fbbe99532f0af0928dcfcb68c5b3bf620aff42302ee301e3af15fa"
     },
     "property_observations": {
       "path": "site/data/property_domain_observations.json",
@@ -41,17 +41,17 @@
   },
   "aggregations": {
     "denominator": 40,
-    "mapped": 26,
-    "unmapped": 14,
-    "coverage_percent": 65,
+    "mapped": 35,
+    "unmapped": 5,
+    "coverage_percent": 87.5,
     "exact_bbl_projects": 40,
     "bbl_occurrences": 286,
     "unique_bbl_keys": 286,
-    "matched_centroid_occurrences": 170,
-    "unique_centroid_keys": 170,
+    "matched_centroid_occurrences": 242,
+    "unique_centroid_keys": 242,
     "methods": {
-      "single_bbl_centroid": 3,
-      "multi_bbl_anchor": 23,
+      "single_bbl_centroid": 4,
+      "multi_bbl_anchor": 31,
       "publisher_point": 0,
       "property_coordinate": 0,
       "geometry_representative_point": 0
@@ -66,32 +66,14 @@
     "2020Q0317",
     "P2009K0185",
     "2020K0444",
-    "P2012X0048",
-    "2024Q0135",
-    "2026X0180",
-    "2025M0399",
-    "2024X0217",
-    "2024M0148",
-    "2026X0270",
-    "2026Q0371",
-    "2026K0322",
-    "2025Q0494"
+    "P2012X0048"
   ],
   "unmapped_exact_bbl_missing_centroid": [
     "2023M0452",
     "2020Q0317",
     "P2009K0185",
     "2020K0444",
-    "P2012X0048",
-    "2024Q0135",
-    "2026X0180",
-    "2025M0399",
-    "2024X0217",
-    "2024M0148",
-    "2026X0270",
-    "2026Q0371",
-    "2026K0322",
-    "2025Q0494"
+    "P2012X0048"
   ],
   "unmapped_no_retained_bbl": [],
   "projects": [
@@ -372,9 +354,9 @@
     {
       "project_id": "2024Q0135",
       "project_name": "Willets Point Phase II Mapping Actions",
-      "mapped": false,
-      "method": "unmapped",
-      "unmapped_reason": "exact_bbl_missing_centroid",
+      "mapped": true,
+      "method": "multi_bbl_anchor",
+      "unmapped_reason": null,
       "exact_bbl_count": 25,
       "unique_exact_bbl_count": 25,
       "exact_bbl_keys": [
@@ -404,19 +386,54 @@
         "4018230005",
         "4018230007"
       ],
-      "matched_centroid_count": 0,
-      "unique_matched_centroid_count": 0,
-      "matched_centroids": [],
-      "point": null,
-      "point_role": null,
+      "matched_centroid_count": 6,
+      "unique_matched_centroid_count": 6,
+      "matched_centroids": [
+        {
+          "bbl": "4018200001",
+          "lat": 40.7602168,
+          "lon": -73.8453779
+        },
+        {
+          "bbl": "4018200009",
+          "lat": 40.7605452,
+          "lon": -73.8446588
+        },
+        {
+          "bbl": "4018200018",
+          "lat": 40.760943,
+          "lon": -73.844546
+        },
+        {
+          "bbl": "4018200034",
+          "lat": 40.7602161,
+          "lon": -73.8448328
+        },
+        {
+          "bbl": "4018200108",
+          "lat": 40.7602548,
+          "lon": -73.8450674
+        },
+        {
+          "bbl": "4018220017",
+          "lat": 40.759751,
+          "lon": -73.8439387
+        }
+      ],
+      "point": {
+        "bbl": "4018200001",
+        "lat": 40.7602168,
+        "lon": -73.8453779
+      },
+      "point_role": "existence_proof",
       "join_version": "exact_project_id_wh06_bbl_mappluto_centroid_v1"
     },
     {
       "project_id": "2026X0180",
       "project_name": "1701 Boone Avenue Rezoning",
-      "mapped": false,
-      "method": "unmapped",
-      "unmapped_reason": "exact_bbl_missing_centroid",
+      "mapped": true,
+      "method": "multi_bbl_anchor",
+      "unmapped_reason": null,
       "exact_bbl_count": 3,
       "unique_exact_bbl_count": 3,
       "exact_bbl_keys": [
@@ -424,29 +441,59 @@
         "2030100026",
         "2030100029"
       ],
-      "matched_centroid_count": 0,
-      "unique_matched_centroid_count": 0,
-      "matched_centroids": [],
-      "point": null,
-      "point_role": null,
+      "matched_centroid_count": 3,
+      "unique_matched_centroid_count": 3,
+      "matched_centroids": [
+        {
+          "bbl": "2030100025",
+          "lat": 40.8357668,
+          "lon": -73.8838376
+        },
+        {
+          "bbl": "2030100026",
+          "lat": 40.8357062,
+          "lon": -73.8836606
+        },
+        {
+          "bbl": "2030100029",
+          "lat": 40.8355006,
+          "lon": -73.8839429
+        }
+      ],
+      "point": {
+        "bbl": "2030100025",
+        "lat": 40.8357668,
+        "lon": -73.8838376
+      },
+      "point_role": "existence_proof",
       "join_version": "exact_project_id_wh06_bbl_mappluto_centroid_v1"
     },
     {
       "project_id": "2025M0399",
       "project_name": "140 East 41st Street POPS",
-      "mapped": false,
-      "method": "unmapped",
-      "unmapped_reason": "exact_bbl_missing_centroid",
+      "mapped": true,
+      "method": "single_bbl_centroid",
+      "unmapped_reason": null,
       "exact_bbl_count": 1,
       "unique_exact_bbl_count": 1,
       "exact_bbl_keys": [
         "1012950033"
       ],
-      "matched_centroid_count": 0,
-      "unique_matched_centroid_count": 0,
-      "matched_centroids": [],
-      "point": null,
-      "point_role": null,
+      "matched_centroid_count": 1,
+      "unique_matched_centroid_count": 1,
+      "matched_centroids": [
+        {
+          "bbl": "1012950033",
+          "lat": 40.7500801,
+          "lon": -73.9758764
+        }
+      ],
+      "point": {
+        "bbl": "1012950033",
+        "lat": 40.7500801,
+        "lon": -73.9758764
+      },
+      "point_role": "single_bbl_centroid",
       "join_version": "exact_project_id_wh06_bbl_mappluto_centroid_v1"
     },
     {
@@ -544,28 +591,43 @@
     {
       "project_id": "2024X0217",
       "project_name": "Melrose Cornerstone B2",
-      "mapped": false,
-      "method": "unmapped",
-      "unmapped_reason": "exact_bbl_missing_centroid",
+      "mapped": true,
+      "method": "multi_bbl_anchor",
+      "unmapped_reason": null,
       "exact_bbl_count": 2,
       "unique_exact_bbl_count": 2,
       "exact_bbl_keys": [
         "2023640046",
         "2023640056"
       ],
-      "matched_centroid_count": 0,
-      "unique_matched_centroid_count": 0,
-      "matched_centroids": [],
-      "point": null,
-      "point_role": null,
+      "matched_centroid_count": 2,
+      "unique_matched_centroid_count": 2,
+      "matched_centroids": [
+        {
+          "bbl": "2023640046",
+          "lat": 40.8215845,
+          "lon": -73.911289
+        },
+        {
+          "bbl": "2023640056",
+          "lat": 40.8219221,
+          "lon": -73.9112488
+        }
+      ],
+      "point": {
+        "bbl": "2023640046",
+        "lat": 40.8215845,
+        "lon": -73.911289
+      },
+      "point_role": "existence_proof",
       "join_version": "exact_project_id_wh06_bbl_mappluto_centroid_v1"
     },
     {
       "project_id": "2024M0148",
       "project_name": "22 East 119th Street Rezoning",
-      "mapped": false,
-      "method": "unmapped",
-      "unmapped_reason": "exact_bbl_missing_centroid",
+      "mapped": true,
+      "method": "multi_bbl_anchor",
+      "unmapped_reason": null,
       "exact_bbl_count": 9,
       "unique_exact_bbl_count": 9,
       "exact_bbl_keys": [
@@ -579,19 +641,69 @@
         "1017457502",
         "1017457503"
       ],
-      "matched_centroid_count": 0,
-      "unique_matched_centroid_count": 0,
-      "matched_centroids": [],
-      "point": null,
-      "point_role": null,
+      "matched_centroid_count": 9,
+      "unique_matched_centroid_count": 9,
+      "matched_centroids": [
+        {
+          "bbl": "1017450001",
+          "lat": 40.8019451,
+          "lon": -73.9451485
+        },
+        {
+          "bbl": "1017450005",
+          "lat": 40.8019283,
+          "lon": -73.9443792
+        },
+        {
+          "bbl": "1017450007",
+          "lat": 40.8018461,
+          "lon": -73.9446285
+        },
+        {
+          "bbl": "1017450014",
+          "lat": 40.8014972,
+          "lon": -73.9440798
+        },
+        {
+          "bbl": "1017450055",
+          "lat": 40.8018539,
+          "lon": -73.9437977
+        },
+        {
+          "bbl": "1017450071",
+          "lat": 40.8022058,
+          "lon": -73.9449027
+        },
+        {
+          "bbl": "1017450168",
+          "lat": 40.8022743,
+          "lon": -73.9446751
+        },
+        {
+          "bbl": "1017457502",
+          "lat": 40.8020384,
+          "lon": -73.9450112
+        },
+        {
+          "bbl": "1017457503",
+          "lat": 40.8016426,
+          "lon": -73.9439713
+        }
+      ],
+      "point": {
+        "bbl": "1017450001",
+        "lat": 40.8019451,
+        "lon": -73.9451485
+      },
+      "point_role": "existence_proof",
       "join_version": "exact_project_id_wh06_bbl_mappluto_centroid_v1"
     },
     {
       "project_id": "2026X0270",
       "project_name": "3400 Park Avenue Rezoning",
-      "mapped": false,
-      "method": "unmapped",
-      "unmapped_reason": "exact_bbl_missing_centroid",
+      "mapped": true,
+      "method": "multi_bbl_anchor",
+      "unmapped_reason": null,
       "exact_bbl_count": 11,
       "unique_exact_bbl_count": 11,
       "exact_bbl_keys": [
@@ -607,11 +719,71 @@
         "2023880071",
         "2023880074"
       ],
-      "matched_centroid_count": 0,
-      "unique_matched_centroid_count": 0,
-      "matched_centroids": [],
-      "point": null,
-      "point_role": null,
+      "matched_centroid_count": 11,
+      "unique_matched_centroid_count": 11,
+      "matched_centroids": [
+        {
+          "bbl": "2023880001",
+          "lat": 40.828868,
+          "lon": -73.9100001
+        },
+        {
+          "bbl": "2023880002",
+          "lat": 40.8288404,
+          "lon": -73.9098592
+        },
+        {
+          "bbl": "2023880003",
+          "lat": 40.8287964,
+          "lon": -73.9097292
+        },
+        {
+          "bbl": "2023880005",
+          "lat": 40.8289499,
+          "lon": -73.9094219
+        },
+        {
+          "bbl": "2023880008",
+          "lat": 40.8291145,
+          "lon": -73.9093638
+        },
+        {
+          "bbl": "2023880010",
+          "lat": 40.8292463,
+          "lon": -73.9094576
+        },
+        {
+          "bbl": "2023880011",
+          "lat": 40.8293012,
+          "lon": -73.9094178
+        },
+        {
+          "bbl": "2023880012",
+          "lat": 40.8293643,
+          "lon": -73.9093707
+        },
+        {
+          "bbl": "2023880013",
+          "lat": 40.8294274,
+          "lon": -73.9093236
+        },
+        {
+          "bbl": "2023880071",
+          "lat": 40.8286313,
+          "lon": -73.9092272
+        },
+        {
+          "bbl": "2023880074",
+          "lat": 40.8287358,
+          "lon": -73.9094872
+        }
+      ],
+      "point": {
+        "bbl": "2023880001",
+        "lat": 40.828868,
+        "lon": -73.9100001
+      },
+      "point_role": "existence_proof",
       "join_version": "exact_project_id_wh06_bbl_mappluto_centroid_v1"
     },
     {
@@ -657,20 +829,35 @@
     {
       "project_id": "2026Q0371",
       "project_name": "106-03 Sutphin Blvd FRESH Certification",
-      "mapped": false,
-      "method": "unmapped",
-      "unmapped_reason": "exact_bbl_missing_centroid",
+      "mapped": true,
+      "method": "multi_bbl_anchor",
+      "unmapped_reason": null,
       "exact_bbl_count": 2,
       "unique_exact_bbl_count": 2,
       "exact_bbl_keys": [
         "4100600002",
         "4100600006"
       ],
-      "matched_centroid_count": 0,
-      "unique_matched_centroid_count": 0,
-      "matched_centroids": [],
-      "point": null,
-      "point_role": null,
+      "matched_centroid_count": 2,
+      "unique_matched_centroid_count": 2,
+      "matched_centroids": [
+        {
+          "bbl": "4100600002",
+          "lat": 40.6951526,
+          "lon": -73.8025357
+        },
+        {
+          "bbl": "4100600006",
+          "lat": 40.6952676,
+          "lon": -73.8023587
+        }
+      ],
+      "point": {
+        "bbl": "4100600002",
+        "lat": 40.6951526,
+        "lon": -73.8025357
+      },
+      "point_role": "existence_proof",
       "join_version": "exact_project_id_wh06_bbl_mappluto_centroid_v1"
     },
     {
@@ -1500,9 +1687,9 @@
     {
       "project_id": "2026K0322",
       "project_name": "1571 McDonald Avenue Rezoning II",
-      "mapped": false,
-      "method": "unmapped",
-      "unmapped_reason": "exact_bbl_missing_centroid",
+      "mapped": true,
+      "method": "multi_bbl_anchor",
+      "unmapped_reason": null,
       "exact_bbl_count": 25,
       "unique_exact_bbl_count": 25,
       "exact_bbl_keys": [
@@ -1532,11 +1719,141 @@
         "3065640085",
         "3065640086"
       ],
-      "matched_centroid_count": 0,
-      "unique_matched_centroid_count": 0,
-      "matched_centroids": [],
-      "point": null,
-      "point_role": null,
+      "matched_centroid_count": 25,
+      "unique_matched_centroid_count": 25,
+      "matched_centroids": [
+        {
+          "bbl": "3065640001",
+          "lat": 40.6162419,
+          "lon": -73.9738284
+        },
+        {
+          "bbl": "3065640014",
+          "lat": 40.6160991,
+          "lon": -73.9735871
+        },
+        {
+          "bbl": "3065640015",
+          "lat": 40.6160442,
+          "lon": -73.9735763
+        },
+        {
+          "bbl": "3065640016",
+          "lat": 40.6159646,
+          "lon": -73.973562
+        },
+        {
+          "bbl": "3065640049",
+          "lat": 40.6143424,
+          "lon": -73.9734221
+        },
+        {
+          "bbl": "3065640050",
+          "lat": 40.6143314,
+          "lon": -73.9735122
+        },
+        {
+          "bbl": "3065640052",
+          "lat": 40.6141997,
+          "lon": -73.9736959
+        },
+        {
+          "bbl": "3065640053",
+          "lat": 40.6142574,
+          "lon": -73.9737067
+        },
+        {
+          "bbl": "3065640054",
+          "lat": 40.6143095,
+          "lon": -73.9737175
+        },
+        {
+          "bbl": "3065640055",
+          "lat": 40.6143644,
+          "lon": -73.9737283
+        },
+        {
+          "bbl": "3065640056",
+          "lat": 40.6144769,
+          "lon": -73.9737426
+        },
+        {
+          "bbl": "3065640057",
+          "lat": 40.6145318,
+          "lon": -73.973667
+        },
+        {
+          "bbl": "3065640058",
+          "lat": 40.6146169,
+          "lon": -73.9737282
+        },
+        {
+          "bbl": "3065640060",
+          "lat": 40.6150506,
+          "lon": -73.9738037
+        },
+        {
+          "bbl": "3065640075",
+          "lat": 40.6154871,
+          "lon": -73.9738863
+        },
+        {
+          "bbl": "3065640077",
+          "lat": 40.6155667,
+          "lon": -73.9739007
+        },
+        {
+          "bbl": "3065640078",
+          "lat": 40.6156216,
+          "lon": -73.9739115
+        },
+        {
+          "bbl": "3065640079",
+          "lat": 40.6156737,
+          "lon": -73.9739223
+        },
+        {
+          "bbl": "3065640080",
+          "lat": 40.6157286,
+          "lon": -73.9739331
+        },
+        {
+          "bbl": "3065640081",
+          "lat": 40.6157863,
+          "lon": -73.9739438
+        },
+        {
+          "bbl": "3065640082",
+          "lat": 40.6158412,
+          "lon": -73.9739546
+        },
+        {
+          "bbl": "3065640083",
+          "lat": 40.6158933,
+          "lon": -73.9739654
+        },
+        {
+          "bbl": "3065640084",
+          "lat": 40.6159482,
+          "lon": -73.9739762
+        },
+        {
+          "bbl": "3065640085",
+          "lat": 40.6160004,
+          "lon": -73.973987
+        },
+        {
+          "bbl": "3065640086",
+          "lat": 40.616058,
+          "lon": -73.9739942
+        }
+      ],
+      "point": {
+        "bbl": "3065640001",
+        "lat": 40.6162419,
+        "lon": -73.9738284
+      },
+      "point_role": "existence_proof",
       "join_version": "exact_project_id_wh06_bbl_mappluto_centroid_v1"
     },
     {
@@ -2014,9 +2331,9 @@
     {
       "project_id": "2025Q0494",
       "project_name": "120-27 84th Avenue Rezoning",
-      "mapped": false,
-      "method": "unmapped",
-      "unmapped_reason": "exact_bbl_missing_centroid",
+      "mapped": true,
+      "method": "multi_bbl_anchor",
+      "unmapped_reason": null,
       "exact_bbl_count": 13,
       "unique_exact_bbl_count": 13,
       "exact_bbl_keys": [
@@ -2034,11 +2351,81 @@
         "4092310041",
         "4092317502"
       ],
-      "matched_centroid_count": 0,
-      "unique_matched_centroid_count": 0,
-      "matched_centroids": [],
-      "point": null,
-      "point_role": null,
+      "matched_centroid_count": 13,
+      "unique_matched_centroid_count": 13,
+      "matched_centroids": [
+        {
+          "bbl": "4092310020",
+          "lat": 40.7053417,
+          "lon": -73.8303893
+        },
+        {
+          "bbl": "4092310023",
+          "lat": 40.7054153,
+          "lon": -73.8300248
+        },
+        {
+          "bbl": "4092310028",
+          "lat": 40.7052507,
+          "lon": -73.830101
+        },
+        {
+          "bbl": "4092310029",
+          "lat": 40.7051574,
+          "lon": -73.8301445
+        },
+        {
+          "bbl": "4092310031",
+          "lat": 40.7050614,
+          "lon": -73.8301916
+        },
+        {
+          "bbl": "4092310032",
+          "lat": 40.7049654,
+          "lon": -73.8302352
+        },
+        {
+          "bbl": "4092310034",
+          "lat": 40.7048694,
+          "lon": -73.8302787
+        },
+        {
+          "bbl": "4092310035",
+          "lat": 40.7047431,
+          "lon": -73.8302574
+        },
+        {
+          "bbl": "4092310036",
+          "lat": 40.7047076,
+          "lon": -73.8303621
+        },
+        {
+          "bbl": "4092310038",
+          "lat": 40.7047462,
+          "lon": -73.8304738
+        },
+        {
+          "bbl": "4092310039",
+          "lat": 40.7048753,
+          "lon": -73.8305492
+        },
+        {
+          "bbl": "4092310041",
+          "lat": 40.7049084,
+          "lon": -73.8306898
+        },
+        {
+          "bbl": "4092317502",
+          "lat": 40.7053779,
+          "lon": -73.8307391
+        }
+      ],
+      "point": {
+        "bbl": "4092310020",
+        "lat": 40.7053417,
+        "lon": -73.8303893
+      },
+      "point_role": "existence_proof",
       "join_version": "exact_project_id_wh06_bbl_mappluto_centroid_v1"
     }
   ],

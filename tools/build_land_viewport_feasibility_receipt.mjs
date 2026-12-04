@@ -39,9 +39,11 @@ function currentLoadedModel() {
   const defaultSnapshot = readJson(LAND_DEFAULT_ULURP);
   const mapPoints = readJson(LAND_MAP_POINTS);
   const totalIds = (defaultSnapshot?.projects || []).map((project) => String(project.project_id));
-  const mappedIds = Object.keys(mapPoints?.points || {});
-  const mappedSet = new Set(mappedIds);
-  const unmappedIds = totalIds.filter((id) => !mappedSet.has(id));
+  // The point artifact covers the whole admitted catalog, so only the snapshot's own ids count
+  // as mapped here; otherwise mapped plus unmapped overshoots the snapshot total.
+  const points = mapPoints?.points || {};
+  const mappedIds = totalIds.filter((id) => Object.hasOwn(points, id));
+  const unmappedIds = totalIds.filter((id) => !Object.hasOwn(points, id));
   return { totalIds, mappedIds, unmappedIds };
 }
 

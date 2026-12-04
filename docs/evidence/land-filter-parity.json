@@ -13,8 +13,8 @@
   },
   "baseline": {
     "total": 40,
-    "mapped": 26,
-    "unmapped": 14
+    "mapped": 35,
+    "unmapped": 5
   },
   "inventory": {
     "query_dimensions": [
@@ -171,7 +171,7 @@
   "fixtures": [
     {
       "id": "default-list",
-      "proves": "The whole filtered population in List: the 40/26/14 arithmetic.",
+      "proves": "The whole filtered population in List: the total/mapped/unmapped arithmetic.",
       "route": "#land?status=all&stage=any",
       "view": "list",
       "state": {
@@ -307,9 +307,15 @@
         "2024Q0135"
       ],
       "marker_ids": [
+        "2026X0180",
+        "2025M0399",
         "2024M0194",
         "2023Q0177",
+        "2024X0217",
+        "2024M0148",
+        "2026X0270",
         "2024M0193",
+        "2026Q0371",
         "2022Q0214",
         "2023K0400",
         "2026Q0128",
@@ -325,6 +331,7 @@
         "2024K0240",
         "2025K0306",
         "2025K0470",
+        "2026K0322",
         "2023K0357",
         "2025K0232",
         "2025M0338",
@@ -332,28 +339,21 @@
         "2024Q0325",
         "2024Q0324",
         "2022Q0160",
-        "2023Q0351"
+        "2025Q0494",
+        "2023Q0351",
+        "2024Q0135"
       ],
       "unmapped_ids": [
-        "2026X0180",
-        "2025M0399",
-        "2024X0217",
-        "2024M0148",
-        "2026X0270",
-        "2026Q0371",
-        "2026K0322",
-        "2025Q0494",
         "2023M0452",
         "2020Q0317",
         "P2009K0185",
         "2020K0444",
-        "P2012X0048",
-        "2024Q0135"
+        "P2012X0048"
       ],
       "counts": {
         "total": 40,
-        "mapped": 26,
-        "unmapped": 14
+        "mapped": 35,
+        "unmapped": 5
       },
       "partition": {
         "disjoint": true,
@@ -501,9 +501,15 @@
         "2024Q0135"
       ],
       "marker_ids": [
+        "2026X0180",
+        "2025M0399",
         "2024M0194",
         "2023Q0177",
+        "2024X0217",
+        "2024M0148",
+        "2026X0270",
         "2024M0193",
+        "2026Q0371",
         "2022Q0214",
         "2023K0400",
         "2026Q0128",
@@ -519,6 +525,7 @@
         "2024K0240",
         "2025K0306",
         "2025K0470",
+        "2026K0322",
         "2023K0357",
         "2025K0232",
         "2025M0338",
@@ -526,28 +533,21 @@
         "2024Q0325",
         "2024Q0324",
         "2022Q0160",
-        "2023Q0351"
+        "2025Q0494",
+        "2023Q0351",
+        "2024Q0135"
       ],
       "unmapped_ids": [
-        "2026X0180",
-        "2025M0399",
-        "2024X0217",
-        "2024M0148",
-        "2026X0270",
-        "2026Q0371",
-        "2026K0322",
-        "2025Q0494",
         "2023M0452",
         "2020Q0317",
         "P2009K0185",
         "2020K0444",
-        "P2012X0048",
-        "2024Q0135"
+        "P2012X0048"
       ],
       "counts": {
         "total": 40,
-        "mapped": 26,
-        "unmapped": 14
+        "mapped": 35,
+        "unmapped": 5
       },
       "partition": {
         "disjoint": true,
@@ -560,7 +560,7 @@
     {
       "id": "combined-list",
       "proves": "A combined scope in List: stage, borough, and family together.",
-      "route": "#land?status=all&stage=city_council&boro=Queens&family=rezoning",
+      "route": "#land?status=all&stage=city_council&boro=Manhattan&family=rezoning",
       "view": "list",
       "state": {
         "status": "all",
@@ -570,7 +570,7 @@
         "family": "rezoning",
         "regulatoryEffect": "any",
         "filingEvidence": "any",
-        "borough": "Queens",
+        "borough": "Manhattan",
         "communityDistrict": "",
         "councilDistrict": "",
         "keyword": "",
@@ -588,7 +588,7 @@
         "family": "rezoning",
         "regulatoryEffect": "any",
         "filingEvidence": "any",
-        "borough": "Queens",
+        "borough": "Manhattan",
         "communityDistrict": "",
         "councilDistrict": "",
         "keyword": "",
@@ -603,25 +603,31 @@
         "status": "all",
         "stage": "city_council",
         "family": "rezoning",
-        "borough": "Queens"
+        "borough": "Manhattan"
       },
       "watch_scope": {
         "filter": {
-          "boro": "Queens",
-          "borough": "Queens",
+          "boro": "Manhattan",
+          "borough": "Manhattan",
           "family": "rezoning",
           "stage": "city_council",
           "status": "all"
         },
         "lens": "land"
       },
-      "canonical_ids": [],
-      "list_ids": [],
-      "marker_ids": [],
+      "canonical_ids": [
+        "2024M0193"
+      ],
+      "list_ids": [
+        "2024M0193"
+      ],
+      "marker_ids": [
+        "2024M0193"
+      ],
       "unmapped_ids": [],
       "counts": {
-        "total": 0,
-        "mapped": 0,
+        "total": 1,
+        "mapped": 1,
         "unmapped": 0
       },
       "partition": {
@@ -635,7 +641,7 @@
     {
       "id": "combined-map",
       "proves": "The same combined scope in Map.",
-      "route": "#land?status=all&stage=city_council&boro=Queens&family=rezoning&view=map",
+      "route": "#land?status=all&stage=city_council&boro=Manhattan&family=rezoning&view=map",
       "view": "map",
       "state": {
         "status": "all",
@@ -645,7 +651,7 @@
         "family": "rezoning",
         "regulatoryEffect": "any",
         "filingEvidence": "any",
-        "borough": "Queens",
+        "borough": "Manhattan",
         "communityDistrict": "",
         "councilDistrict": "",
         "keyword": "",
@@ -663,7 +669,7 @@
         "family": "rezoning",
         "regulatoryEffect": "any",
         "filingEvidence": "any",
-        "borough": "Queens",
+        "borough": "Manhattan",
         "communityDistrict": "",
         "councilDistrict": "",
         "keyword": "",
@@ -678,25 +684,31 @@
         "status": "all",
         "stage": "city_council",
         "family": "rezoning",
-        "borough": "Queens"
+        "borough": "Manhattan"
       },
       "watch_scope": {
         "filter": {
-          "boro": "Queens",
-          "borough": "Queens",
+          "boro": "Manhattan",
+          "borough": "Manhattan",
           "family": "rezoning",
           "stage": "city_council",
           "status": "all"
         },
         "lens": "land"
       },
-      "canonical_ids": [],
-      "list_ids": [],
-      "marker_ids": [],
+      "canonical_ids": [
+        "2024M0193"
+      ],
+      "list_ids": [
+        "2024M0193"
+      ],
+      "marker_ids": [
+        "2024M0193"
+      ],
       "unmapped_ids": [],
       "counts": {
-        "total": 0,
-        "mapped": 0,
+        "total": 1,
+        "mapped": 1,
         "unmapped": 0
       },
       "partition": {
@@ -783,21 +795,20 @@
         "2025Q0494"
       ],
       "marker_ids": [
+        "2026X0180",
         "2023K0400",
         "2022K0416",
         "2026K0233",
         "2025K0284",
         "2025Q0247",
-        "2024Q0325"
-      ],
-      "unmapped_ids": [
-        "2026X0180",
+        "2024Q0325",
         "2025Q0494"
       ],
+      "unmapped_ids": [],
       "counts": {
         "total": 8,
-        "mapped": 6,
-        "unmapped": 2
+        "mapped": 8,
+        "unmapped": 0
       },
       "partition": {
         "disjoint": true,
@@ -810,7 +821,7 @@
     {
       "id": "mapped-only",
       "proves": "A scope whose only result is on the map.",
-      "route": "#land?status=all&stage=any&q=Bud%20Place&view=map",
+      "route": "#land?status=all&stage=any&q=1584%20Flatbush%20Avenue%20Rezoning&view=map",
       "view": "map",
       "state": {
         "status": "all",
@@ -823,7 +834,7 @@
         "borough": "",
         "communityDistrict": "",
         "councilDistrict": "",
-        "keyword": "Bud Place",
+        "keyword": "1584 Flatbush Avenue Rezoning",
         "geographies": null,
         "attendance": "",
         "closingWeek": false,
@@ -841,7 +852,7 @@
         "borough": "",
         "communityDistrict": "",
         "councilDistrict": "",
-        "keyword": "Bud Place",
+        "keyword": "1584 Flatbush Avenue Rezoning",
         "geographies": null,
         "projectIds": null,
         "placeMembership": null,
@@ -852,12 +863,12 @@
       "semantic_scope": {
         "status": "all",
         "stage": "any",
-        "keyword": "Bud Place"
+        "keyword": "1584 Flatbush Avenue Rezoning"
       },
       "watch_scope": {
         "filter": {
           "keywords": [
-            "Bud Place"
+            "1584 Flatbush Avenue Rezoning"
           ],
           "stage": "any",
           "status": "all"
@@ -865,13 +876,13 @@
         "lens": "land"
       },
       "canonical_ids": [
-        "2023Q0351"
+        "2022K0416"
       ],
       "list_ids": [
-        "2023Q0351"
+        "2022K0416"
       ],
       "marker_ids": [
-        "2023Q0351"
+        "2022K0416"
       ],
       "unmapped_ids": [],
       "counts": {
@@ -890,7 +901,7 @@
     {
       "id": "unmapped-only",
       "proves": "A scope whose only result has no published location. It stays a result.",
-      "route": "#land?status=all&stage=any&cd=M06&view=map",
+      "route": "#land?status=all&stage=any&cd=X04&view=map",
       "view": "map",
       "state": {
         "status": "all",
@@ -901,7 +912,7 @@
         "regulatoryEffect": "any",
         "filingEvidence": "any",
         "borough": "",
-        "communityDistrict": "M06",
+        "communityDistrict": "X04",
         "councilDistrict": "",
         "keyword": "",
         "geographies": null,
@@ -919,7 +930,7 @@
         "regulatoryEffect": "any",
         "filingEvidence": "any",
         "borough": "",
-        "communityDistrict": "M06",
+        "communityDistrict": "X04",
         "councilDistrict": "",
         "keyword": "",
         "geographies": null,
@@ -932,25 +943,25 @@
       "semantic_scope": {
         "status": "all",
         "stage": "any",
-        "communityDistrict": "M06"
+        "communityDistrict": "X04"
       },
       "watch_scope": {
         "filter": {
-          "communityDistrict": "M06",
+          "communityDistrict": "X04",
           "stage": "any",
           "status": "all"
         },
         "lens": "land"
       },
       "canonical_ids": [
-        "2025M0399"
+        "P2012X0048"
       ],
       "list_ids": [
-        "2025M0399"
+        "P2012X0048"
       ],
       "marker_ids": [],
       "unmapped_ids": [
-        "2025M0399"
+        "P2012X0048"
       ],
       "counts": {
         "total": 1,
@@ -968,7 +979,7 @@
     {
       "id": "all-unmapped",
       "proves": "Every result lacks a point. The map has no markers and the search is not empty.",
-      "route": "#land?status=all&stage=completed&view=map",
+      "route": "#land?status=all&stage=completed&boro=Brooklyn&view=map",
       "view": "map",
       "state": {
         "status": "all",
@@ -978,7 +989,7 @@
         "family": "any",
         "regulatoryEffect": "any",
         "filingEvidence": "any",
-        "borough": "",
+        "borough": "Brooklyn",
         "communityDistrict": "",
         "councilDistrict": "",
         "keyword": "",
@@ -996,7 +1007,7 @@
         "family": "any",
         "regulatoryEffect": "any",
         "filingEvidence": "any",
-        "borough": "",
+        "borough": "Brooklyn",
         "communityDistrict": "",
         "councilDistrict": "",
         "keyword": "",
@@ -1009,44 +1020,35 @@
       },
       "semantic_scope": {
         "status": "all",
-        "stage": "completed"
+        "stage": "completed",
+        "borough": "Brooklyn"
       },
       "watch_scope": {
         "filter": {
+          "boro": "Brooklyn",
+          "borough": "Brooklyn",
           "stage": "completed",
           "status": "all"
         },
         "lens": "land"
       },
       "canonical_ids": [
-        "2023M0452",
-        "2020Q0317",
         "P2009K0185",
-        "2020K0444",
-        "P2012X0048",
-        "2024Q0135"
+        "2020K0444"
       ],
       "list_ids": [
-        "2023M0452",
-        "2020Q0317",
         "P2009K0185",
-        "2020K0444",
-        "P2012X0048",
-        "2024Q0135"
+        "2020K0444"
       ],
       "marker_ids": [],
       "unmapped_ids": [
-        "2023M0452",
-        "2020Q0317",
         "P2009K0185",
-        "2020K0444",
-        "P2012X0048",
-        "2024Q0135"
+        "2020K0444"
       ],
       "counts": {
-        "total": 6,
+        "total": 2,
         "mapped": 0,
-        "unmapped": 6
+        "unmapped": 2
       },
       "partition": {
         "disjoint": true,
@@ -1348,9 +1350,15 @@
         "P2012X0048"
       ],
       "marker_ids": [
+        "2026X0180",
+        "2025M0399",
         "2024M0194",
         "2023Q0177",
+        "2024X0217",
+        "2024M0148",
+        "2026X0270",
         "2024M0193",
+        "2026Q0371",
         "2022Q0214",
         "2023K0400",
         "2026Q0128",
@@ -1366,6 +1374,7 @@
         "2024K0240",
         "2025K0306",
         "2025K0470",
+        "2026K0322",
         "2023K0357",
         "2025K0232",
         "2025M0338",
@@ -1373,17 +1382,10 @@
         "2024Q0325",
         "2024Q0324",
         "2022Q0160",
+        "2025Q0494",
         "2023Q0351"
       ],
       "unmapped_ids": [
-        "2026X0180",
-        "2025M0399",
-        "2024X0217",
-        "2024M0148",
-        "2026X0270",
-        "2026Q0371",
-        "2026K0322",
-        "2025Q0494",
         "2023M0452",
         "2020Q0317",
         "P2009K0185",
@@ -1392,8 +1394,8 @@
       ],
       "counts": {
         "total": 39,
-        "mapped": 26,
-        "unmapped": 13
+        "mapped": 34,
+        "unmapped": 5
       },
       "partition": {
         "disjoint": true,
@@ -1541,9 +1543,15 @@
         "2024Q0135"
       ],
       "marker_ids": [
+        "2026X0180",
+        "2025M0399",
         "2024M0194",
         "2023Q0177",
+        "2024X0217",
+        "2024M0148",
+        "2026X0270",
         "2024M0193",
+        "2026Q0371",
         "2022Q0214",
         "2023K0400",
         "2026Q0128",
@@ -1559,6 +1567,7 @@
         "2024K0240",
         "2025K0306",
         "2025K0470",
+        "2026K0322",
         "2023K0357",
         "2025K0232",
         "2025M0338",
@@ -1566,28 +1575,21 @@
         "2024Q0325",
         "2024Q0324",
         "2022Q0160",
-        "2023Q0351"
+        "2025Q0494",
+        "2023Q0351",
+        "2024Q0135"
       ],
       "unmapped_ids": [
-        "2026X0180",
-        "2025M0399",
-        "2024X0217",
-        "2024M0148",
-        "2026X0270",
-        "2026Q0371",
-        "2026K0322",
-        "2025Q0494",
         "2023M0452",
         "2020Q0317",
         "P2009K0185",
         "2020K0444",
-        "P2012X0048",
-        "2024Q0135"
+        "P2012X0048"
       ],
       "counts": {
         "total": 40,
-        "mapped": 26,
-        "unmapped": 14
+        "mapped": 35,
+        "unmapped": 5
       },
       "partition": {
         "disjoint": true,
@@ -1735,9 +1737,15 @@
         "2024Q0135"
       ],
       "marker_ids": [
+        "2026X0180",
+        "2025M0399",
         "2024M0194",
         "2023Q0177",
+        "2024X0217",
+        "2024M0148",
+        "2026X0270",
         "2024M0193",
+        "2026Q0371",
         "2022Q0214",
         "2023K0400",
         "2026Q0128",
@@ -1753,6 +1761,7 @@
         "2024K0240",
         "2025K0306",
         "2025K0470",
+        "2026K0322",
         "2023K0357",
         "2025K0232",
         "2025M0338",
@@ -1760,28 +1769,21 @@
         "2024Q0325",
         "2024Q0324",
         "2022Q0160",
-        "2023Q0351"
+        "2025Q0494",
+        "2023Q0351",
+        "2024Q0135"
       ],
       "unmapped_ids": [
-        "2026X0180",
-        "2025M0399",
-        "2024X0217",
-        "2024M0148",
-        "2026X0270",
-        "2026Q0371",
-        "2026K0322",
-        "2025Q0494",
         "2023M0452",
         "2020Q0317",
         "P2009K0185",
         "2020K0444",
-        "P2012X0048",
-        "2024Q0135"
+        "P2012X0048"
       ],
       "counts": {
         "total": 40,
-        "mapped": 26,
-        "unmapped": 14
+        "mapped": 35,
+        "unmapped": 5
       },
       "partition": {
         "disjoint": true,
@@ -1896,7 +1898,10 @@
         "2025Q0494"
       ],
       "marker_ids": [
+        "2026X0180",
         "2023Q0177",
+        "2024X0217",
+        "2024M0148",
         "2024M0193",
         "2023K0400",
         "2022K0416",
@@ -1915,18 +1920,14 @@
         "2025X0283",
         "2024Q0325",
         "2024Q0324",
-        "2022Q0160"
-      ],
-      "unmapped_ids": [
-        "2026X0180",
-        "2024X0217",
-        "2024M0148",
+        "2022Q0160",
         "2025Q0494"
       ],
+      "unmapped_ids": [],
       "counts": {
         "total": 24,
-        "mapped": 20,
-        "unmapped": 4
+        "mapped": 24,
+        "unmapped": 0
       },
       "partition": {
         "disjoint": true,
@@ -2075,9 +2076,15 @@
         "2024Q0135"
       ],
       "marker_ids": [
+        "2026X0180",
+        "2025M0399",
         "2024M0194",
         "2023Q0177",
+        "2024X0217",
+        "2024M0148",
+        "2026X0270",
         "2024M0193",
+        "2026Q0371",
         "2022Q0214",
         "2023K0400",
         "2026Q0128",
@@ -2093,6 +2100,7 @@
         "2024K0240",
         "2025K0306",
         "2025K0470",
+        "2026K0322",
         "2023K0357",
         "2025K0232",
         "2025M0338",
@@ -2100,28 +2108,21 @@
         "2024Q0325",
         "2024Q0324",
         "2022Q0160",
-        "2023Q0351"
+        "2025Q0494",
+        "2023Q0351",
+        "2024Q0135"
       ],
       "unmapped_ids": [
-        "2026X0180",
-        "2025M0399",
-        "2024X0217",
-        "2024M0148",
-        "2026X0270",
-        "2026Q0371",
-        "2026K0322",
-        "2025Q0494",
         "2023M0452",
         "2020Q0317",
         "P2009K0185",
         "2020K0444",
-        "P2012X0048",
-        "2024Q0135"
+        "P2012X0048"
       ],
       "counts": {
         "total": 40,
-        "mapped": 26,
-        "unmapped": 14
+        "mapped": 35,
+        "unmapped": 5
       },
       "partition": {
         "disjoint": true,

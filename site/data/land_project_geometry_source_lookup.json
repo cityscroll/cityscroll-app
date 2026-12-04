@@ -4,14 +4,77 @@
     "publisher": "NYC Department of City Planning MapPLUTO/PLUTO"
   },
   "mode": "mappluto_arcgis_batch",
-  "materialized_at": "2026-11-25T16:20:00.687Z",
+  "materialized_at": "2026-12-04T14:58:24.049Z",
   "max_age_days": 120,
   "replaces_live_fetch": {
     "resident": "site/land_project_geometry.mjs",
     "description": "Committed MapPLUTO parcel polygons for the exact single-BBL Land geometry candidates; no live ArcGIS on resident reads"
   },
-  "bbl_count": 3,
+  "bbl_count": 4,
   "by_bbl": {
+    "1012950033": {
+      "rings": [
+        [
+          [
+            -73.975455,
+            40.750243
+          ],
+          [
+            -73.975676,
+            40.749941
+          ],
+          [
+            -73.975343,
+            40.7498
+          ],
+          [
+            -73.975482,
+            40.74961
+          ],
+          [
+            -73.976288,
+            40.749951
+          ],
+          [
+            -73.976149,
+            40.750141
+          ],
+          [
+            -73.976305,
+            40.750206
+          ],
+          [
+            -73.976262,
+            40.750265
+          ],
+          [
+            -73.976374,
+            40.750313
+          ],
+          [
+            -73.976406,
+            40.750326
+          ],
+          [
+            -73.976373,
+            40.75037
+          ],
+          [
+            -73.97632,
+            40.750348
+          ],
+          [
+            -73.976174,
+            40.750547
+          ],
+          [
+            -73.975455,
+            40.750243
+          ]
+        ]
+      ],
+      "source_area": 48628.450775146484
+    },
     "3061090001": {
       "rings": [
         [

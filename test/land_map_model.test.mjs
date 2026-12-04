@@ -19,7 +19,7 @@ import {
   buildLandMapModel,
   indexLandMapPoints,
 } from "../site/land_map_model.mjs";
-import { LAND_PROJECT_MAP_POINT_SPECIMENS } from "../site/land_project_map_points.mjs";
+import { LAND_PROJECT_MAP_POINT_SPECIMENS } from "./helpers/land_map_specimens.mjs";
 import {
   landProjectGeometryShardPath,
   shapeFromGeometryShard,
@@ -207,17 +207,31 @@ test("A1 default filtered Land rows keep the published population", () => {
   frozen.forEach((row, index) => assertNoMutation(row, snapshots[index]));
 });
 
+/** First borough (sorted) whose rows include both a placed project and an unmapped one. */
+function boroughWithBothShapes() {
+  const boroughs = [...new Set(landDefault.projects.map((row) => row.borough).filter(Boolean))].sort();
+  const found = boroughs.find((borough) => {
+    const rows = defaultRows({ borough });
+    const placed = rows.some((row) => row.project_id in pointArtifact.points);
+    return placed && rows.some((row) => !(row.project_id in pointArtifact.points));
+  });
+  if (!found) throw new Error("no borough in the live corpus has both a placed and an unmapped project");
+  return found;
+}
+
 test("A3 borough and keyword-plus-stage fixtures keep List/Map set equality", () => {
-  // 2025K0305 was the prior Brooklyn marker specimen until a refresh rotated
-  // it out of the 40-row Default Land snapshot; LAND_PROJECT_MAP_POINT_SPECIMENS
-  // .single_bbl (2025K0284, also Brooklyn) is its replacement. The unmapped
-  // Brooklyn specimen is computed fresh (see firstUnmappedBoroughSpecimen) so
-  // it is not re-pinned to a fixed id that the rotating 40-row Default Land
-  // snapshot could drop next refresh.
-  const boroughRows = defaultRows({ borough: "Brooklyn" });
-  assert.equal(boroughRows.length < 40, true);
-  assert.equal(boroughRows.some((row) => row.project_id === LAND_PROJECT_MAP_POINT_SPECIMENS.single_bbl), true);
-  const unmappedBoroughSpecimen = firstUnmappedBoroughSpecimen("Brooklyn");
+  // The borough is chosen by rule (the first with both a placed and an unmapped project), and
+  // both specimens come from its live rows, so a refresh that rotates projects does not need a
+  // re-pin: the property is that List and Map agree on a borough scope with both shapes.
+  const borough = boroughWithBothShapes();
+  const boroughRows = defaultRows({ borough });
+  assert.equal(boroughRows.length < landDefault.projects.length, true);
+  const placedBoroughSpecimen = [...boroughRows]
+    .map((row) => row.project_id)
+    .sort()
+    .find((id) => id in pointArtifact.points);
+  const unmappedBoroughSpecimen = firstUnmappedBoroughSpecimen(borough);
+  assert.equal(boroughRows.some((row) => row.project_id === placedBoroughSpecimen), true);
   assert.equal(boroughRows.some((row) => row.project_id === unmappedBoroughSpecimen), true);
   const boroughModel = buildLandMapModel({
     rows: boroughRows,
@@ -225,7 +239,7 @@ test("A3 borough and keyword-plus-stage fixtures keep List/Map set equality", ()
   });
   assertParity(boroughRows, boroughModel);
   assert.equal(
-    boroughModel.markers.some((item) => item.projectId === LAND_PROJECT_MAP_POINT_SPECIMENS.single_bbl),
+    boroughModel.markers.some((item) => item.projectId === placedBoroughSpecimen),
     true,
   );
   assert.equal(
@@ -248,9 +262,14 @@ test("A3 borough and keyword-plus-stage fixtures keep List/Map set equality", ()
     pointLookup: pointLookupWithExtra(),
   });
   assertParity(keywordStageRows, keywordModel);
-  assert.equal(keywordModel.counts.mapped, 1);
-  assert.equal(keywordModel.counts.unmapped, 0);
-  assert.equal(keywordModel.markers[0].projectId, keywordStageProjectId);
+  // One project: it is on the map or unmapped according to the point lookup, never both.
+  const keywordPlaced = keywordStageProjectId in pointArtifact.points;
+  assert.equal(keywordModel.counts.mapped, keywordPlaced ? 1 : 0);
+  assert.equal(keywordModel.counts.unmapped, keywordPlaced ? 0 : 1);
+  assert.deepEqual(
+    (keywordPlaced ? keywordModel.markers : keywordModel.unmapped).map((item) => item.projectId),
+    [keywordStageProjectId],
+  );
 });
 
 test("empty results stay empty without inventing point-only projects", () => {
