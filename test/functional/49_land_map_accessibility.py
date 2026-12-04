@@ -35,7 +35,7 @@ from playwright.sync_api import Route, sync_playwright
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "test" / "functional" / "assets"))
 from a11y_gate import failing_violations  # noqa: E402
-from land_map_specimens import find_marker_by_method  # noqa: E402
+from land_map_specimens import find_marker_by_method, find_unmapped_project_id, install_point_masking  # noqa: E402
 
 BASE = os.environ.get("CROL_BASE", "http://127.0.0.1:8000/").rstrip("/")
 MAP_ROUTE = "/browse/zoning/?view=map"
@@ -77,6 +77,8 @@ def install_routes(page, *, block_projection: bool = False, delay_projection_ms:
             route.fulfill(status=404, body="")
 
     page.route(f"{BASE}/capabilities/*", capability_module)
+    # Registered before the block and delay routes below, so those later routes take precedence.
+    install_point_masking(page)
     if block_projection:
         page.route(f"**/*{PROJECTION}*", lambda route: route.abort("failed"))
     elif delay_projection_ms:
@@ -203,8 +205,11 @@ def find_unmapped_specimen(page) -> dict:
 
     Which rows the committed point projection leaves unplaced moves with the projection's
     source vintage, so this reads the actual List/Map split on the page rather than pinning
-    a specimen id that a later data refresh can quietly turn mapped.
+    a specimen id that a later data refresh can quietly turn mapped. When every List row has a
+    marker, the shared helper masks one row's point (see land_map_specimens) so the no-marker
+    path is still exercised.
     """
+    find_unmapped_project_id(page)
     return page.evaluate(
         """() => {
           const mapped = new Set([...document.querySelectorAll(
