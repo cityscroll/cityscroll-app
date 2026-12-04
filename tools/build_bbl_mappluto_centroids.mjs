@@ -28,7 +28,13 @@ import {
   sellFacingProjectIds,
 } from "../site/bbl_mappluto_centroids.mjs";
 import { publicPayloadFindings } from "./lib/public_payload_integrity.mjs";
-import { MAPPLUTO_QUERY, fetchArcgisChunk, parseCsvLine } from "./lib/mappluto_acquisition.mjs";
+import {
+  BBL_MAPPLUTO_CENTROID_REMOVALS,
+  MAPPLUTO_QUERY,
+  fetchArcgisChunk,
+  parseCsvLine,
+  reconcileCentroidGenerations,
+} from "./lib/mappluto_acquisition.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT_SITE = path.join(ROOT, "site", "data", "bbl_mappluto_centroids_lookup.json");
@@ -221,6 +227,14 @@ async function main() {
   });
   // Always request canaries even when absent from WH-06.
   wanted = [...new Set([...wanted, ...Object.keys(BBL_MAPPLUTO_CENTROID_CANARIES)])].sort();
+  // Lots mapped by the committed generation stay requested: Land keeps resolving
+  // projects that have left the retained ZAP window, so the previous lookup, not
+  // only the current window, defines which lots a regenerate must still try.
+  const previousByBbl =
+    !args.fixture && existsSync(OUT_SITE) ? readJson(OUT_SITE).by_bbl || {} : {};
+  if (!Number.isFinite(args.limit) || !(args.limit > 0)) {
+    wanted = [...new Set([...wanted, ...Object.keys(previousByBbl)])].sort();
+  }
   if (Number.isFinite(args.limit) && args.limit > 0) {
     wanted = wanted.slice(0, args.limit);
     for (const bbl of Object.keys(BBL_MAPPLUTO_CENTROID_CANARIES)) {
@@ -243,8 +257,21 @@ async function main() {
     extracted = await extractCentroidsFromPlutoCsv(csvPath, wanted);
   }
 
+  // Prefer fresh coordinates; carry forward any previously mapped lot the
+  // publisher extract did not return unless it is listed as a real removal.
+  const reconciled = args.fixture
+    ? { byBbl: extracted.byBbl, carriedForward: [], removed: [] }
+    : reconcileCentroidGenerations(previousByBbl, extracted.byBbl, BBL_MAPPLUTO_CENTROID_REMOVALS);
+  if (!args.fixture) {
+    extracted.source = {
+      ...extracted.source,
+      carried_forward_bbls: reconciled.carriedForward.length,
+      removed_bbls: reconciled.removed,
+    };
+  }
+
   const doc = buildBblMapplutoCentroidsDoc({
-    byBbl: extracted.byBbl,
+    byBbl: reconciled.byBbl,
     sellFacingBbls: sellFacingUniverse,
     mode: extracted.mode,
     materializedAt: new Date().toISOString(),

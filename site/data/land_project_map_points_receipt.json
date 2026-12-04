@@ -45,13 +45,13 @@
     },
     "mappluto_centroids": {
       "path": "site/data/bbl_mappluto_centroids_lookup.json",
-      "count": 1276,
+      "count": 1458,
       "vintage": {
         "source": "mappluto",
         "mode": "mappluto_pluto_csv",
-        "materialized_at": "2026-12-04T14:06:18.883Z"
+        "materialized_at": "2026-12-04T18:32:01.496Z"
       },
-      "sha256": "3dce8320c8fbbe99532f0af0928dcfcb68c5b3bf620aff42302ee301e3af15fa"
+      "sha256": "6d77fb91fa1e8df5c77e92b844596387a8be8297f055e0d3dc0ca8b9d4162ebb"
     },
     "join_keys": [
       "project_id",

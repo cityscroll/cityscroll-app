@@ -17,6 +17,11 @@ import {
   sellFacingProjectIds,
 } from "../site/bbl_mappluto_centroids.mjs";
 
+import {
+  BBL_MAPPLUTO_CENTROID_REMOVALS,
+  reconcileCentroidGenerations,
+} from "../tools/lib/mappluto_acquisition.mjs";
+
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 // Point resolution moved to the activation-gated map runtime; land.mjs no longer owns it.
 const landSrc = readFileSync(new URL("../site/app/map_runtime.mjs", import.meta.url), "utf8");
@@ -329,4 +334,67 @@ test("committed centroid lookup covers >=95% of sell-facing BBLs and keeps canar
   assert.equal(doc.coverage.canaries["3012660036"].status, "matched");
   assert.ok(doc.by_bbl["5017800015"], "2025R0257 MapPLUTO canary 5017800015 must stay in the centroid table");
   assert.equal(doc.coverage.canaries["5017800015"].status, "matched");
+});
+
+// Regression: a regenerate rebuilt the lookup from the current ZAP window only and
+// dropped lots that Land pages for older projects still resolve (/browse/zoning/
+// #land/2026R0127 lost its map). These lots are mapped by the committed lookup and
+// stay mapped unless an explicit removal names them.
+test("committed lookup keeps lots that earlier generations mapped for Land projects", () => {
+  const doc = JSON.parse(readFileSync(join(ROOT, BBL_MAPPLUTO_CENTROIDS_ARTIFACT), "utf8"));
+  const removed = new Set(BBL_MAPPLUTO_CENTROID_REMOVALS.map((entry) => normalizeBbl(entry.bbl)));
+  for (const [bbl, projectId] of [
+    ["5007087501", "2026R0127"],
+    ["5000920001", "2026R0137"],
+  ]) {
+    assert.ok(
+      doc.by_bbl[bbl] || removed.has(bbl),
+      `lot ${bbl} (project ${projectId}) dropped from the centroid lookup without an explicit removal`,
+    );
+  }
+  assert.ok(
+    Number(doc.source_receipt?.carried_forward_bbls) >= 0,
+    "the lookup receipt records how many previously mapped lots were carried forward",
+  );
+});
+
+test("regenerate keeps every previously mapped lot unless an explicit removal names it", () => {
+  const previous = {
+    "5007087501": { lat: 40.5, lon: -74.1 },
+    "3012660036": { lat: 40.6696224, lon: -73.9557834 },
+    "1017670001": { lat: 40.7995, lon: -73.9412 },
+  };
+  // The fresh extract only covers the current window and moved one lot.
+  const fresh = { "3012660036": { lat: 40.67, lon: -73.956 } };
+  const merged = reconcileCentroidGenerations(previous, fresh, []);
+  assert.deepEqual(Object.keys(merged.byBbl), ["1017670001", "3012660036", "5007087501"]);
+  assert.deepEqual(merged.byBbl["3012660036"], { lat: 40.67, lon: -73.956 }, "fresh coordinates win");
+  assert.deepEqual(merged.byBbl["5007087501"], previous["5007087501"]);
+  assert.deepEqual(merged.carriedForward, ["1017670001", "5007087501"]);
+  assert.deepEqual(merged.removed, []);
+
+  const withRemoval = reconcileCentroidGenerations(
+    previous,
+    fresh,
+    [{ bbl: "1017670001", reason: "lot merged out of the publisher release" }],
+  );
+  assert.equal("1017670001" in withRemoval.byBbl, false);
+  assert.deepEqual(withRemoval.removed, ["1017670001"]);
+  assert.deepEqual(withRemoval.carriedForward, ["5007087501"]);
+});
+
+test("a removal needs a reason, a previously mapped lot, and a lot the publisher dropped", () => {
+  const previous = { "5007087501": { lat: 40.5, lon: -74.1 } };
+  assert.throws(
+    () => reconcileCentroidGenerations(previous, {}, [{ bbl: "5007087501", reason: "" }]),
+    /needs a bbl and a reason/,
+  );
+  assert.throws(
+    () => reconcileCentroidGenerations(previous, {}, [{ bbl: "1017670001", reason: "gone" }]),
+    /never mapped/,
+  );
+  assert.throws(
+    () => reconcileCentroidGenerations(previous, previous, [{ bbl: "5007087501", reason: "gone" }]),
+    /still returns/,
+  );
 });

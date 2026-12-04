@@ -207,3 +207,65 @@ export async function fetchArcgisObjectBatch(objectIds, opts = {}) {
   }
   throw new Error(`MapPLUTO ArcGIS object-ID batch failed: ${lastError?.message || lastError}`);
 }
+
+/**
+ * Lots deliberately retired from the committed Land centroid lookup because the
+ * publisher no longer carries them. Each entry is `{ bbl, reason }`. A lot that
+ * was mapped by the previous generation may leave the lookup only through this
+ * list; a regenerate that silently shrinks the lookup is refused.
+ */
+export const BBL_MAPPLUTO_CENTROID_REMOVALS = Object.freeze([]);
+
+/**
+ * Reconcile a freshly extracted centroid set with the previously committed one.
+ *
+ * Fresh coordinates win. A previously mapped lot that the fresh extract did not
+ * return is carried forward unchanged, because the wanted universe moves with
+ * the retained ZAP windows while Land pages keep resolving the lots of projects
+ * that have left it. The only way a previously mapped lot leaves the lookup is an
+ * explicit removal entry; a removal that names a lot the fresh extract still
+ * returns, or one that was never mapped, is a mistake and throws.
+ *
+ * @param {Record<string,{lat:number,lon:number}>} previous committed by_bbl
+ * @param {Record<string,{lat:number,lon:number}>} fresh newly extracted by_bbl
+ * @param {ReadonlyArray<{bbl:string, reason:string}>} [removals]
+ * @returns {{ byBbl: Record<string,{lat:number,lon:number}>, carriedForward: string[], removed: string[] }}
+ */
+export function reconcileCentroidGenerations(previous, fresh, removals = BBL_MAPPLUTO_CENTROID_REMOVALS) {
+  const prev = previous && typeof previous === "object" ? previous : {};
+  const next = fresh && typeof fresh === "object" ? fresh : {};
+  const removalIds = new Map();
+  for (const entry of removals || []) {
+    const bbl = normalizeBbl(entry?.bbl);
+    if (!bbl || !String(entry?.reason || "").trim()) {
+      throw new Error(`BBL MapPLUTO centroid removal needs a bbl and a reason: ${JSON.stringify(entry)}`);
+    }
+    if (!Object.prototype.hasOwnProperty.call(prev, bbl)) {
+      throw new Error(`BBL MapPLUTO centroid removal ${bbl} names a lot the previous lookup never mapped`);
+    }
+    if (Object.prototype.hasOwnProperty.call(next, bbl)) {
+      throw new Error(`BBL MapPLUTO centroid removal ${bbl} names a lot the publisher still returns`);
+    }
+    removalIds.set(bbl, String(entry.reason));
+  }
+  const merged = Object.create(null);
+  const carriedForward = [];
+  for (const bbl of Object.keys(prev).sort()) {
+    if (Object.prototype.hasOwnProperty.call(next, bbl) || removalIds.has(bbl)) continue;
+    merged[bbl] = prev[bbl];
+    carriedForward.push(bbl);
+  }
+  for (const bbl of Object.keys(next)) merged[bbl] = next[bbl];
+  // Sorted keys keep the committed lookup byte-stable across extract orders.
+  const byBbl = Object.create(null);
+  for (const bbl of Object.keys(merged).sort()) byBbl[bbl] = merged[bbl];
+  const dropped = Object.keys(prev).filter(
+    (bbl) => !Object.prototype.hasOwnProperty.call(byBbl, bbl) && !removalIds.has(bbl),
+  );
+  if (dropped.length) {
+    throw new Error(
+      `BBL MapPLUTO centroid regenerate would drop ${dropped.length} previously mapped lot(s) without an explicit removal: ${dropped.slice(0, 5).join(", ")}`,
+    );
+  }
+  return { byBbl, carriedForward, removed: [...removalIds.keys()].sort() };
+}
