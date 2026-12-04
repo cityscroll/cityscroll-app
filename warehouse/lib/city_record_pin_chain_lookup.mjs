@@ -222,6 +222,9 @@ export function lookupPinChainRowsFromWarehouse(pin) {
  * Empty materializations fail closed. verified_seed is allowed for the offline
  * CI path; bulk_warehouse requires the warehouse-scale floor.
  */
+// Mirrors MAX_PAGES_FILE_BYTES in tools/check_pages_bundle_sizes.mjs (a test keeps them equal).
+export const CITY_RECORD_PIN_CHAIN_PAGES_FILE_LIMIT_BYTES = 24 * 1024 * 1024;
+
 export function cityRecordPinChainServeGateFindings(doc, opts = {}) {
   const findings = servePublishFindings(
     doc,
@@ -265,6 +268,10 @@ export function cityRecordPinChainServeGateFindings(doc, opts = {}) {
       `City Record PIN-chain serve mode ${JSON.stringify(mode)} is not verified_seed|warehouse|bulk_warehouse`,
     );
   }
+  // The committed lookup is one Pages file, so a rebuild over the Pages file limit
+  // fails this gate and the builder keeps the last-known-good twins.
+  const pagesLimit = opts.pagesFileLimitBytes ?? CITY_RECORD_PIN_CHAIN_PAGES_FILE_LIMIT_BYTES;
+  findings.push(...pagesFileSizeFindings(Buffer.byteLength(`${JSON.stringify(doc, null, 2)}\n`), pagesLimit));
   return findings;
 }
 

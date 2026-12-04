@@ -119,4 +119,16 @@ describe("WH-07 City Record lookup Pages size guard", () => {
     assert.match(findings[0], /38\.0 MiB, over the 24\.0 MiB Pages file limit/);
     assert.throws(() => pagesFileSizeFindings(1, 0), /positive Pages file limit/);
   });
+
+  it("fails the serve gate for a committed-shape lookup over the limit, so the builder keeps the last-known-good twins", async () => {
+    const lib = await import("../warehouse/lib/city_record_pin_chain_lookup.mjs");
+    const { MAX_PAGES_FILE_BYTES } = await import("../tools/check_pages_bundle_sizes.mjs");
+    assert.equal(lib.CITY_RECORD_PIN_CHAIN_PAGES_FILE_LIMIT_BYTES, MAX_PAGES_FILE_BYTES);
+    const committed = JSON.parse(readFileSync(join(ROOT, "site/data/city_record_pin_chain_warehouse_lookup.json"), "utf8"));
+    assert.deepEqual(lib.cityRecordPinChainServeGateFindings(committed), []);
+    const tiny = lib.cityRecordPinChainServeGateFindings(committed, { pagesFileLimitBytes: 1024 });
+    assert.equal(tiny.length, 1);
+    assert.match(tiny[0], /over the .* Pages file limit/);
+    assert.throws(() => lib.assertCityRecordPinChainServeGate(committed, { pagesFileLimitBytes: 1024 }), /Pages file limit/);
+  });
 });
