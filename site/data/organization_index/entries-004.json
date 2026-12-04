@@ -1,4 +1,6 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":4,"first_ordinal":6799,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":4,"first_ordinal":6797,"entries":[
+{"s":"ALLIED LOCKE INDUSTRIES","n":[["ALLIED LOCKE INDUSTRIES INC",2],["Allied Locke Industries Inc.",2]],"x":{"ocp":{"r":4,"a":13159343.29,"l":"2017-10-17","i":["20171010003","20161031011","20100507004","20040609008"]}}},
+{"s":"ALLIED MECHANICAL","n":[["Allied Mechanical, Inc",1]],"x":{"dol":{"r":1,"i":["26-66PG9-CR"],"z":["14213"]}}},
 {"s":"ALLIED MEDICAL RESEARCH","n":[["ALLIED MEDICAL RESEARCH",1]],"x":{"irs":{"r":1,"i":["844106332"],"z":["11729"]}}},
 {"s":"ALLIED METAL SPINNING","n":[["ALLIED METAL SPINNING CORP",1]],"x":{"dbe":{"r":1,"i":["ALLIED METAL SPINNING CORP"]}}},
 {"s":"ALLIED PAINTING","n":[["Allied Painting, Inc.",1]],"x":{"dol":{"r":1,"i":["25-659OO-CR"],"z":["08094"]}}},
@@ -290,7 +292,7 @@
 {"s":"ALPLAUS RESIDENTS ASSOCIATION","n":[["ALPLAUS RESIDENTS ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["300078891"],"z":["12008"]}}},
 {"s":"ALPS MECHANICAL","n":[["ALPS Mechanical Inc",1]],"x":{"ocp":{"r":1,"a":282000,"l":"2003-05-28","i":["20030520016"]}}},
 {"s":"ALR DIVERSIFIED SUPPLY CHAIN MANAGEMENT","n":[["ALR Diversified Supply Chain Management, LLC",1]],"x":{"sbs":{"r":1,"i":["308861"],"z":["14225"],"p":["WBE"]}}},
-{"s":"ALRA ENGINEERS","n":[["ALRA ENGINEERS PC",4]],"x":{"ocp":{"r":1,"a":5000000,"l":"2024-02-28","i":["20240222104"]},"cbr":{"r":1,"a":350254.08,"l":"2024-07-17","i":["CTA185020248809408"],"m":["Hispanic American"]},"ppt":{"r":1,"a":5000000,"l":"2024-02-21","i":["MMA1-850-20248805234"]},"dbe":{"r":1,"i":["ALRA ENGINEERS PC"]}}},
+{"s":"ALRA ENGINEERS","n":[["ALRA ENGINEERS PC",5]],"x":{"ocp":{"r":1,"a":5000000,"l":"2024-02-28","i":["20240222104"]},"cbr":{"r":2,"a":2012132.48,"l":"2026-12-02","i":["CTA185020278803774","CTA185020248809408"],"m":["Hispanic American"]},"ppt":{"r":1,"a":5000000,"l":"2024-02-21","i":["MMA1-850-20248805234"]},"dbe":{"r":1,"i":["ALRA ENGINEERS PC"]}}},
 {"s":"ALRA ENGINEERS P C","n":[["ALRA Engineers, P.C",1],["ALRA Engineers, P.C.",1]],"x":{"ocp":{"r":1,"a":15000000,"l":"2021-04-09","i":["20210402118"]},"sbs":{"r":1,"i":["103682"],"z":["10965"],"p":["MBE"]}}},
 {"s":"ALRA-NAIK ENGINEERS JV","n":[["ALRA-NAIK ENGINEERS JV",3],["Alra-Naik Engineers JV",1]],"x":{"ocp":{"r":1,"a":50000000,"l":"2025-06-05","i":["20250530021"]},"cbr":{"r":1,"a":50000000,"l":"2025-05-29","i":["MMA185020258807695"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":50000000,"l":"2025-05-29","i":["MMA1-850-20258807695"]},"dbe":{"r":1,"i":["ALRA-NAIK ENGINEERS JV"]}}},
 {"s":"ALRAC ELEVATOR","d":[["Alrac Elevator",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-65GJ9-CR"],"z":["11222"]}}},
@@ -626,7 +628,7 @@
 {"s":"AMAZING CAR AND LIMO SERVICE","n":[["Amazing Car and Limo Service Inc",1]],"x":{"sbs":{"r":1,"i":["100804"],"z":["10460"],"p":["MBE"]}}},
 {"s":"AMAZING CHURCH OF GOD","n":[["AMAZING CHURCH OF GOD INC",1]],"x":{"irs":{"r":1,"i":["451199199"],"z":["11229"]}}},
 {"s":"AMAZING DEEP CLEAN","n":[["Amazing Deep Clean Corp.",1]],"x":{"sbs":{"r":1,"i":["346798"],"z":["10469"],"p":["MBE","WBE"]}}},
-{"s":"AMAZING DESTINATIONS","n":[["AMAZING DESTINATIONS LTD",21],["Amazing Destinations, Ltd",1]],"x":{"cbr":{"r":12,"a":300000,"l":"2026-11-02","c":12,"i":["CT104020273041252","CT104020273017694","CT104020263146740","CT104020263135920","CT104020263123800"],"m":["Women (Non-Minority)"]},"cbv":{"r":8,"l":"2026-11-02","c":8,"i":["CT104020273041252","CT104020273017694","CT104020263146740","CT104020263135920","CT104020263123800"],"m":["Women (Non-Minority)"]},"dbe":{"r":1,"i":["AMAZING DESTINATIONS LTD"]},"sbs":{"r":1,"i":["10480"],"z":["11772"],"p":["WBE"]}}},
+{"s":"AMAZING DESTINATIONS","n":[["AMAZING DESTINATIONS LTD",23],["Amazing Destinations, Ltd",1]],"x":{"cbr":{"r":13,"a":325000,"l":"2026-12-02","c":13,"i":["CT104020273057007","CT104020273041252","CT104020273017694","CT104020263146740","CT104020263135920"],"m":["Women (Non-Minority)"]},"cbv":{"r":9,"l":"2026-12-02","c":9,"i":["CT104020273057007","CT104020273041252","CT104020273017694","CT104020263146740","CT104020263135920"],"m":["Women (Non-Minority)"]},"dbe":{"r":1,"i":["AMAZING DESTINATIONS LTD"]},"sbs":{"r":1,"i":["10480"],"z":["11772"],"p":["WBE"]}}},
 {"s":"AMAZING GRACE AFRICA","n":[["AMAZING GRACE AFRICA INC",1]],"x":{"irs":{"r":1,"i":["113747654"],"z":["14001"]}}},
 {"s":"AMAZING GRACE APOSTOLIC FAITH CHURCH","n":[["AMAZING GRACE APOSTOLIC FAITH CHURCH INC",1]],"x":{"irs":{"r":1,"i":["141713297"],"z":["12550"]}}},
 {"s":"AMAZING GRACE ASSEMBLY OF GOD","n":[["AMAZING GRACE ASSEMBLY OF GOD",1]],"x":{"irs":{"r":1,"i":["222533293"],"z":["12180"]}}},
@@ -1463,7 +1465,5 @@
 {"s":"AMERICAN FRIENDS OF MOSDOS BET SHEMESH","n":[["AMERICAN FRIENDS OF MOSDOS BET SHEMESH",1]],"x":{"irs":{"r":1,"i":["113295174"],"z":["11204"]}}},
 {"s":"AMERICAN FRIENDS OF MOSDOS BOSTON IN ISRAEL","n":[["AMERICAN FRIENDS OF MOSDOS BOSTON IN ISRAEL INC",1]],"x":{"irs":{"r":1,"i":["113365229"],"z":["11230"]}}},
 {"s":"AMERICAN FRIENDS OF MOSDOS HAKEREM","n":[["AMERICAN FRIENDS OF MOSDOS HAKEREM INC",1]],"x":{"irs":{"r":1,"i":["133047558"],"z":["10956"]}}},
-{"s":"AMERICAN FRIENDS OF MOSDOS HARAV KOPPEL REICH BUDAPEST","n":[["AMERICAN FRIENDS OF MOSDOS HARAV KOPPEL REICH BUDAPEST",1]],"x":{"irs":{"r":1,"i":["300137021"],"z":["11219"]}}},
-{"s":"AMERICAN FRIENDS OF MOSDOS KERESTIR","n":[["AMERICAN FRIENDS OF MOSDOS KERESTIR INC",1]],"x":{"irs":{"r":1,"i":["880975723"],"z":["11219"]}}},
-{"s":"AMERICAN FRIENDS OF MOSDOT BEER YITZCHAK","n":[["AMERICAN FRIENDS OF MOSDOT BEER YITZCHAK INC",1]],"x":{"irs":{"r":1,"i":["113117797"],"z":["11223"]}}}
+{"s":"AMERICAN FRIENDS OF MOSDOS HARAV KOPPEL REICH BUDAPEST","n":[["AMERICAN FRIENDS OF MOSDOS HARAV KOPPEL REICH BUDAPEST",1]],"x":{"irs":{"r":1,"i":["300137021"],"z":["11219"]}}}
 ]}

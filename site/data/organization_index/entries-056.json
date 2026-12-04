@@ -1,4 +1,5 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":56,"first_ordinal":94648,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":56,"first_ordinal":94648,"entries":[
+{"s":"METROPOLITIAN SOCIETY OF KARDAMYLIANS","n":[["METROPOLITIAN SOCIETY OF KARDAMYLIANS INC",1]],"x":{"irs":{"r":1,"i":["132932563"],"z":["11209"]}}},
 {"s":"METROPOOL","n":[["METROPOOL INC",1]],"x":{"irs":{"r":1,"i":["061025641"],"z":["10594"]}}},
 {"s":"METROSCOUT NEW YORK","n":[["METROSCOUT NEW YORK",1]],"x":{"irs":{"r":1,"i":["413739364"],"z":["10005"]}}},
 {"s":"METROSPEEDY","d":[["Metrospeedy",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["326735"],"z":["10001"],"p":["WBE"]}}},
@@ -17,7 +18,7 @@
 {"s":"METTAWEE THEATRE","n":[["METTAWEE THEATRE CO INC",1]],"x":{"irs":{"r":1,"i":["510137811"],"z":["12865"]}}},
 {"s":"METTLER TOLEDO INTERNATIONAL","n":[["METTLER TOLEDO INTERNATIONAL INC",3]],"x":{"cbr":{"r":2,"a":63892,"l":"2025-12-17","i":["CT105620261405506","CT105620251406691"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2025-12-17","i":["CT105620261405506"],"m":["Non-M/WBE"]}}},
 {"s":"METTLER-TOLEDO","n":[["METTLER-TOLEDO, LLC",1],["Mettler-Toledo, LLC.",1]],"x":{"ocp":{"r":1,"a":371620.48,"l":"2014-11-17","i":["20141107005"]},"dol":{"r":1,"i":["25-6H96Z-CR"],"z":["43240"]}}},
-{"s":"METTLER-TOLEDO RAININ","n":[["Mettler-Toledo Rainin, LLC",6],["METTLER-TOLEDO RAININ LLC",1]],"x":{"ocp":{"r":2,"a":262195.43,"l":"2023-12-01","i":["20231125102","20161207014"]},"cbr":{"r":2,"a":199369.18,"l":"2026-03-27","i":["CT181620261411476","CT181620251412856"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":113268.48,"l":"2023-11-24","i":["CT1-816-20248802673"]},"cbv":{"r":1,"l":"2026-03-27","i":["CT181620261411476"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["METTLER-TOLEDO RAININ LLC"]}}},
+{"s":"METTLER-TOLEDO RAININ","n":[["Mettler-Toledo Rainin, LLC",8],["METTLER-TOLEDO RAININ LLC",1]],"x":{"ocp":{"r":2,"a":262195.43,"l":"2023-12-01","i":["20231125102","20161207014"]},"cbr":{"r":3,"a":299369.18,"l":"2026-12-02","i":["CT181620271406481","CT181620261411476","CT181620251412856"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":113268.48,"l":"2023-11-24","i":["CT1-816-20248802673"]},"cbv":{"r":2,"l":"2026-12-02","i":["CT181620271406481","CT181620261411476"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["METTLER-TOLEDO RAININ LLC"]}}},
 {"s":"METTOWEE VALLEY CEMETERY ASSOCIATION","n":[["METTOWEE VALLEY CEMETERY ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["141366760"],"z":["12832"]}}},
 {"s":"METTOWEE VALLEY MANAGEMENT SERVICES","n":[["METTOWEE VALLEY MANAGEMENT SERVICES INC",1]],"x":{"irs":{"r":1,"i":["113649350"],"z":["11237"]}}},
 {"s":"METTOWEE VALLEY SENIOR CITIZENS OF GRANVILLE","n":[["METTOWEE VALLEY SENIOR CITIZENS OF GRANVILLE INC",1]],"x":{"irs":{"r":1,"i":["882475013"],"z":["12832"]}}},
@@ -1712,7 +1713,5 @@
 {"s":"MISSION FOR CHRIST CARING FOR THE WHOLE MAN","n":[["MISSION FOR CHRIST CARING FOR THE WHOLE MAN INC",1]],"x":{"irs":{"r":1,"i":["880653060"],"z":["11417"]}}},
 {"s":"MISSION FOR GOD EVANGELICAL MINISTRIES","n":[["MISSION FOR GOD EVANGELICAL MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["874222956"],"z":["11213"]}}},
 {"s":"MISSION FOR SOULS CHURCH OF THE LIVING GOD","n":[["MISSION FOR SOULS CHURCH OF THE LIVING GOD INC",1]],"x":{"irs":{"r":1,"i":["113037436"],"z":["14211"]}}},
-{"s":"MISSION FOR TODAY HOLY TABERNACLE","n":[["MISSION FOR TODAY HOLY TABERNACLE",1]],"x":{"irs":{"r":1,"i":["237236533"],"z":["11215"]}}},
-{"s":"MISSION FOR VISION FOUNDATION","n":[["MISSION FOR VISION FOUNDATION USA INC",1]],"x":{"irs":{"r":1,"i":["203874612"],"z":["11373"]}}},
-{"s":"MISSION FUEL","n":[["MISSION FUEL INC",1]],"x":{"irs":{"r":1,"i":["821103717"],"z":["10573"]}}}
+{"s":"MISSION FOR TODAY HOLY TABERNACLE","n":[["MISSION FOR TODAY HOLY TABERNACLE",1]],"x":{"irs":{"r":1,"i":["237236533"],"z":["11215"]}}}
 ]}

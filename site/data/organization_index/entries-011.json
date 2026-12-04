@@ -1,4 +1,11 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":11,"first_ordinal":18309,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":11,"first_ordinal":18303,"entries":[
+{"s":"BLACK GOLD PAVING","n":[["Black Gold Paving Corp.",2]],"x":{"sbs":{"r":1,"i":["10999"],"z":["11370"],"p":["WBE"]},"dol":{"r":1,"i":["24-64FIG-CR"],"z":["11370"]}}},
+{"s":"BLACK HALL DENTAL","n":[["BLACK HALL DENTAL PC",1]],"x":{"irs":{"r":1,"i":["873777395"],"z":["11590"]}}},
+{"s":"BLACK HAMMER CONSTRUCTION","n":[["Black Hammer Construction Inc.",1]],"x":{"sbs":{"r":1,"i":["11000"],"z":["11413"],"p":["MBE"]}}},
+{"s":"BLACK HAWK","n":[["Black Hawk Inc.",1]],"x":{"dol":{"r":1,"i":["24-64JY6-CR"],"z":["11801"]}}},
+{"s":"BLACK HAWK FIRE SUPPRESSION","n":[["BLACK HAWK FIRE SUPPRESSION, LLC",1]],"x":{"dol":{"r":1,"i":["25-64KZ5-CR"],"z":["12550"]}}},
+{"s":"BLACK HAWK RESTORATION","n":[["Black Hawk Restoration Inc",1]],"x":{"dol":{"r":1,"i":["25-6HO3Z-CR"],"z":["11385"]}}},
+{"s":"BLACK HEALTH CONNECT","n":[["BLACK HEALTH CONNECT INC",1]],"x":{"irs":{"r":1,"i":["874786768"],"z":["11234"]}}},
 {"s":"BLACK HERITAGE CLUB","n":[["BLACK HERITAGE CLUB INC",1]],"x":{"irs":{"r":1,"i":["473046157"],"z":["12601"]}}},
 {"s":"BLACK HISTORY CLASS","n":[["BLACK HISTORY CLASS INC",1]],"x":{"irs":{"r":1,"i":["334310097"],"z":["11207"]}}},
 {"s":"BLACK HISTORY UNDERGROUND","n":[["BLACK HISTORY UNDERGROUND INC",1]],"x":{"irs":{"r":1,"i":["332132377"],"z":["10027"]}}},
@@ -798,7 +805,7 @@
 {"s":"BNOIS PENINIM","n":[["BNOIS PENINIM",1]],"x":{"irs":{"r":1,"i":["991752659"],"z":["11219"]}}},
 {"s":"BNOIS SPINKA","n":[["BNOIS SPINKA",1]],"x":{"irs":{"r":1,"i":["113039741"],"z":["11206"]}}},
 {"s":"BNOS ALTA FEIGE","n":[["BNOS ALTA FEIGE",1]],"x":{"irs":{"r":1,"i":["920525907"],"z":["10982"]}}},
-{"s":"BNOS BAIS YAAKOV OF FAR ROCKAWAY","n":[["BNOS BAIS YAAKOV OF FAR ROCKAWAY",2]],"x":{"dbe":{"r":1,"i":["BNOS BAIS YAAKOV OF FAR ROCKAWAY"]},"irs":{"r":1,"i":["113220788"],"z":["11691"]}}},
+{"s":"BNOS BAIS YAAKOV OF FAR ROCKAWAY","n":[["BNOS BAIS YAAKOV OF FAR ROCKAWAY",4]],"x":{"cbr":{"r":1,"a":1442460,"l":"2026-12-02","i":["CT104020279761852"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-12-02","i":["CT104020279761852"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["BNOS BAIS YAAKOV OF FAR ROCKAWAY"]},"irs":{"r":1,"i":["113220788"],"z":["11691"]}}},
 {"s":"BNOS CHANA","n":[["BNOS CHANA",1],["BNOS CHANA INC",1]],"x":{"irs":{"r":2,"i":["113612963","833492744"],"z":["11205","11211"]}}},
 {"s":"BNOS CHAYA CHANA","n":[["BNOS CHAYA CHANA",1]],"x":{"irs":{"r":1,"i":["413158771"],"z":["10956"]}}},
 {"s":"BNOS CHAYA EFRAIM FOUNDATION","n":[["BNOS CHAYA EFRAIM FOUNDATION",1]],"x":{"irs":{"r":1,"i":["333140913"],"z":["11230"]}}},
@@ -1693,13 +1700,5 @@
 {"s":"BRASILCONNECTS","n":[["BRASILCONNECTS",1]],"x":{"irs":{"r":1,"i":["134102999"],"z":["10017"]}}},
 {"s":"BRASS CITY MEDIA","n":[["Brass City Media Inc",4],["Brass City Media, Inc.",1]],"x":{"ocp":{"r":1,"a":247500,"l":"2026-05-05","i":["20260429011"]},"cbr":{"r":1,"a":247500,"l":"2026-04-28","i":["CT106920268805884"],"m":["Black American"]},"ppt":{"r":1,"a":247500,"l":"2026-04-28","i":["CT1-069-20268805884"]},"cbv":{"r":1,"l":"2026-04-28","i":["CT106920268805884"],"m":["Black American"]},"sbs":{"r":1,"i":["11092"],"z":["11238"],"p":["MBE","WBE"]}}},
 {"s":"BRASS FOUNDATION","n":[["BRASS FOUNDATION INCORPORATED",1]],"x":{"irs":{"r":1,"i":["873790352"],"z":["14214"]}}},
-{"s":"BRAUN FAMILY FOUNDATION","n":[["BRAUN FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["133932398"],"z":["10018"]}}},
-{"s":"BRAUNSCHEIDEL LGS","d":[["Braunscheidel LGS Inc",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-6HEFX-CR"],"z":["14031"]}}},
-{"s":"BRAUNSCHEIDEL LGS PROPERTY SERVICES","n":[["BRAUNSCHEIDEL LGS PROPERTY SERVICES, INC.",1]],"x":{"dol":{"r":1,"i":["25-6HEFX-CR"],"z":["14031"]}}},
-{"s":"BRAUNSTEIN CHARITABLE FOUNDATION","n":[["BRAUNSTEIN CHARITABLE FOUNDATION LTD",1]],"x":{"irs":{"r":1,"i":["392964857"],"z":["12207"]}}},
-{"s":"BRAVE BIRD CONSULTING","n":[["Brave Bird Consulting LLC",1]],"x":{"sbs":{"r":1,"i":["369877"],"z":["10591"],"p":["WBE"]}}},
-{"s":"BRAVE CHURCH","n":[["BRAVE CHURCH",1]],"x":{"irs":{"r":1,"i":["331303012"],"z":["10033"]}}},
-{"s":"BRAVE DIMENSION GLOBAL","n":[["BRAVE DIMENSION GLOBAL",1]],"x":{"irs":{"r":1,"i":["332682091"],"z":["14215"]}}},
-{"s":"BRAVE GENERATION","n":[["BRAVE GENERATION INC",1]],"x":{"irs":{"r":1,"i":["931717971"],"z":["10023"]}}},
-{"s":"BRAVE HEARTS AND SAFE SPACES FOUNDA TION","n":[["BRAVE HEARTS AND SAFE SPACES FOUNDA TION INC",1]],"x":{"irs":{"r":1,"i":["424543859"],"z":["12020"]}}}
+{"s":"BRAUN FAMILY FOUNDATION","n":[["BRAUN FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["133932398"],"z":["10018"]}}}
 ]}

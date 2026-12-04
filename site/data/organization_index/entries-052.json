@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":52,"first_ordinal":87730,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":52,"first_ordinal":87731,"entries":[
 {"s":"LOCAL 896 CITY OF BATAVIA PROFESSIONAL FIREFIGHTERS","n":[["LOCAL 896 CITY OF BATAVIA PROFESSIONAL FIREFIGHTERS",1]],"x":{"irs":{"r":1,"i":["166053621"],"z":["14020"]}}},
 {"s":"LOCAL 8A-28A WELFARE FUND","n":[["LOCAL 8A-28A WELFARE FUND",1]],"x":{"irs":{"r":1,"i":["135624028"],"z":["11106"]}}},
 {"s":"LOCAL 918 LIFE","n":[["LOCAL 918 LIFE",1]],"x":{"irs":{"r":1,"i":["833201972"],"z":["11209"]}}},

@@ -53,7 +53,7 @@
   ],
   "evidence_vintage": {
     "oldest": "2026-05-26T00:00:00.000Z",
-    "newest": "2026-12-03T14:50:19.008Z"
+    "newest": "2026-12-04T12:38:35.324Z"
   },
   "domains": [
     {
@@ -69,15 +69,15 @@
           "source_id": null,
           "source_name": null,
           "state": "measured",
-          "value": 20641,
-          "evidence_vintage": "2026-12-03T14:14:22.720Z",
+          "value": 20657,
+          "evidence_vintage": "2026-12-04T12:15:06.625Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single",
           "sources": [
             {
               "source_id": "checkbook-contracts",
               "source_name": "Checkbook NYC registered contracts",
-              "served_records": 9479,
+              "served_records": 9494,
               "state": "measured"
             },
             {
@@ -95,7 +95,7 @@
             {
               "source_id": "city-record",
               "source_name": "City Record Online",
-              "served_records": 12685,
+              "served_records": 12693,
               "state": "measured"
             },
             {
@@ -139,8 +139,8 @@
           "source_id": "checkbook-contracts",
           "source_name": "Checkbook NYC registered contracts",
           "state": "measured",
-          "value": 30251,
-          "evidence_vintage": "2026-12-03T00:00:00.000Z",
+          "value": 30291,
+          "evidence_vintage": "2026-12-04T00:00:00.000Z",
           "vintage_field": "snapshot_date",
           "vintage_basis": "single"
         },
@@ -153,8 +153,8 @@
           "source_id": "checkbook-spending",
           "source_name": "Checkbook NYC spending transactions",
           "state": "measured",
-          "value": 28607,
-          "evidence_vintage": "2026-12-01T17:44:06.415Z",
+          "value": 28608,
+          "evidence_vintage": "2026-12-04T12:15:15.108Z",
           "vintage_field": "snapshot_date",
           "vintage_basis": "single"
         },
@@ -167,8 +167,8 @@
           "source_id": "ocp-recent-contract-awards",
           "source_name": "Recent Contract Awards (OCP)",
           "state": "measured",
-          "value": 54133,
-          "evidence_vintage": "2026-12-02T00:00:00.000Z",
+          "value": 54149,
+          "evidence_vintage": "2026-12-04T00:00:00.000Z",
           "vintage_field": "source_snapshot.snapshot_date",
           "vintage_basis": "single"
         }
@@ -231,10 +231,10 @@
           "source_name": "NYC Council Legistar API",
           "state": "measured",
           "value": 15,
-          "evidence_vintage": "2026-12-03T10:26:06.610Z",
+          "evidence_vintage": "2026-12-04T10:28:34.377Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single",
-          "records_considered": 311
+          "records_considered": 312
         }
       ]
     },
@@ -252,7 +252,7 @@
           "source_name": "NYC Council Members (1999 to Present)",
           "state": "measured",
           "value": 215,
-          "evidence_vintage": "2026-12-02T12:36:19.750Z",
+          "evidence_vintage": "2026-12-04T12:29:11.809Z",
           "vintage_field": "retrieved_at",
           "vintage_basis": "single"
         },
@@ -265,8 +265,8 @@
           "source_id": "nyc-council-members",
           "source_name": "NYC Council Members (1999 to Present)",
           "state": "measured",
-          "value": 1372,
-          "evidence_vintage": "2026-12-03T14:31:12.570Z",
+          "value": 1373,
+          "evidence_vintage": "2026-12-04T12:29:11.809Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single"
         },
@@ -314,7 +314,7 @@
           "source_name": "Zoning Application Portal — projects",
           "state": "measured",
           "value": 237,
-          "evidence_vintage": "2026-12-02T12:44:36.998Z",
+          "evidence_vintage": "2026-12-04T12:38:35.324Z",
           "vintage_field": "materialized_at",
           "vintage_basis": "single"
         },
@@ -408,7 +408,7 @@
           "source_name": "Annual Examination Schedule",
           "state": "measured",
           "value": 226,
-          "evidence_vintage": "2026-12-03T00:00:00.000Z",
+          "evidence_vintage": "2026-12-04T00:00:00.000Z",
           "vintage_field": "sources_retrieved_as_of",
           "vintage_basis": "single"
         }

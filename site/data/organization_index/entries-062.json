@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":62,"first_ordinal":104440,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":62,"first_ordinal":104441,"entries":[
 {"s":"NEWBURGH LGBTQIA CENTER","n":[["NEWBURGH LGBTQIA CENTER",1]],"x":{"irs":{"r":1,"i":["823338305"],"z":["12550"]}}},
 {"s":"NEWBURGH LOAVES FISHES","n":[["NEWBURGH LOAVES & FISHES",1]],"x":{"irs":{"r":1,"i":["141804151"],"z":["12550"]}}},
 {"s":"NEWBURGH MINISTRY","n":[["NEWBURGH MINISTRY INC",1]],"x":{"irs":{"r":1,"i":["141706558"],"z":["12550"]}}},
@@ -539,7 +539,7 @@
 {"s":"NIEVES WINGS OF HOPE FOUNDATION","n":[["NIEVES WINGS OF HOPE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["425259097"],"z":["10469"]}}},
 {"s":"NIFTY ARCHIVE ALLIANCE","n":[["NIFTY ARCHIVE ALLIANCE INC",1]],"x":{"irs":{"r":1,"i":["311737358"],"z":["10605"]}}},
 {"s":"NIFTY CONCEPT","n":[["NIFTY CONCEPT INC.",1],["Nifty Concept, Inc.",1]],"x":{"dbe":{"r":1,"i":["NIFTY CONCEPT INC."]},"sbs":{"r":1,"i":["14825"],"z":["10801"],"p":["MBE"]}}},
-{"s":"NIFTY CONCEPTS","n":[["NIFTY CONCEPTS INC",35],["Nifty Concepts, Inc.",13],["Nifty Concepts Inc",4],["Nifty Concepts Inc.",2]],"x":{"ocp":{"r":19,"a":3868024.18,"l":"2026-08-28","c":19,"i":["20260821024","20260603046","20260522016","20260123025","20250416012"]},"cbr":{"r":15,"a":3800920.13,"l":"2026-08-20","c":15,"i":["CT105720278802045","CT107220268807162","CT184620268807390","CT107220261407847","CT107220268804556"],"m":["Black American"]},"ppt":{"r":15,"a":5351506.36,"l":"2026-05-29","c":15,"i":["CT1-072-20268807162","CT1-846-20268807390","CT1-072-20268804556","CT1-816-20258807190","CT1-072-20258806851"]},"cbv":{"r":5,"l":"2026-08-20","i":["CT105720278802045","CT107220268807162","CT184620268807390","CT107220261407847","CT107220268804556"],"m":["Black American"]}}},
+{"s":"NIFTY CONCEPTS","n":[["NIFTY CONCEPTS INC",34],["Nifty Concepts, Inc.",13],["Nifty Concepts Inc",4],["Nifty Concepts Inc.",2]],"x":{"ocp":{"r":19,"a":3868024.18,"l":"2026-08-28","c":19,"i":["20260821024","20260603046","20260522016","20260123025","20250416012"]},"cbr":{"r":15,"a":3800920.13,"l":"2026-08-20","c":15,"i":["CT105720278802045","CT107220268807162","CT184620268807390","CT107220261407847","CT107220268804556"],"m":["Black American"]},"ppt":{"r":15,"a":5351506.36,"l":"2026-05-29","c":15,"i":["CT1-072-20268807162","CT1-846-20268807390","CT1-072-20268804556","CT1-816-20258807190","CT1-072-20258806851"]},"cbv":{"r":4,"l":"2026-08-20","i":["CT105720278802045","CT107220268807162","CT184620268807390","CT107220268804556"],"m":["Black American"]}}},
 {"s":"NIFTY THRIFTY SHOP","n":[["NIFTY THRIFTY SHOP LTD",1]],"x":{"irs":{"r":1,"i":["472229915"],"z":["12524"]}}},
 {"s":"NIGEL SYLVESTER FOUNDATION","n":[["NIGEL SYLVESTER FOUNDATION",1]],"x":{"irs":{"r":1,"i":["870931546"],"z":["12207"]}}},
 {"s":"NIGER DELTA CARE","n":[["NIGER DELTA CARE INC",1]],"x":{"irs":{"r":1,"i":["463264182"],"z":["11510"]}}},
@@ -1749,5 +1749,6 @@
 {"s":"NORTHEAST NEW YORK COALITION FOR OCCUPATIONAL SAFETY AND HEALTH","n":[["NORTHEAST NEW YORK COALITION FOR OCCUPATIONAL SAFETY AND HEALTH INC",1]],"x":{"irs":{"r":1,"i":["471936436"],"z":["12203"]}}},
 {"s":"NORTHEAST NURSES ASSOCIATION","n":[["NORTHEAST NURSES ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["472493227"],"z":["10281"]}}},
 {"s":"NORTHEAST OFFROAD VEHICLE ALLIANCE","n":[["NORTHEAST OFFROAD VEHICLE ALLIANCE",1]],"x":{"irs":{"r":1,"i":["800493423"],"z":["12732"]}}},
-{"s":"NORTHEAST ORGANIC FARMING ASSOCIATION","n":[["NORTHEAST ORGANIC FARMING ASSOCIATION OF NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["030259137"],"z":["13905"]}}}
+{"s":"NORTHEAST ORGANIC FARMING ASSOCIATION","n":[["NORTHEAST ORGANIC FARMING ASSOCIATION OF NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["030259137"],"z":["13905"]}}},
+{"s":"NORTHEAST PARENT AND CHILD SOCIETY","n":[["NORTHEAST PARENT AND CHILD SOCIETY INC",1],["Northeast Parent and Child Society",1]],"x":{"ocp":{"r":1,"a":45699.15,"l":"2019-03-22","i":["20190315017"]},"irs":{"r":1,"i":["141646198"],"z":["12208"]}}}
 ]}

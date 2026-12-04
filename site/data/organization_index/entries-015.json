@@ -1,4 +1,12 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":15,"first_ordinal":25038,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":15,"first_ordinal":25031,"entries":[
+{"s":"CAROLINE WAMBUI MUNGAI FOUNDATION","n":[["CAROLINE WAMBUI MUNGAI FOUNDATION",1]],"x":{"irs":{"r":1,"i":["383712448"],"z":["11510"]}}},
+{"s":"CAROLINE YI","n":[["Caroline Yi LLC",1]],"x":{"sbs":{"r":1,"i":["367766"],"z":["10010"],"p":["MBE","WBE"]}}},
+{"s":"CAROLINES CHILDREN","n":[["CAROLINES CHILDREN",1]],"x":{"irs":{"r":1,"i":["933207652"],"z":["14564"]}}},
+{"s":"CAROLLO ENGINEERS","n":[["CAROLLO ENGINEERS",1],["CAROLLO ENGINEERS PC",1]],"x":{"ocp":{"r":1,"a":12000000,"l":"2024-03-19","i":["20240313105"]},"ppt":{"r":1,"a":12000000,"l":"2024-03-12","i":["CT1-826-20248805624"]}}},
+{"s":"CAROLLO ENGINEERS P C","n":[["CAROLLO ENGINEERS P.C.",1]],"x":{"dbe":{"r":1,"i":["CAROLLO ENGINEERS P.C."]}}},
+{"s":"CAROLS KIDS","n":[["CAROLS KIDS",1]],"x":{"irs":{"r":1,"i":["413664649"],"z":["11740"]}}},
+{"s":"CAROLS SENIOR PET SANCTUARY","n":[["CAROLS SENIOR PET SANCTUARY CORP",1]],"x":{"irs":{"r":1,"i":["933084301"],"z":["11705"]}}},
+{"s":"CAROLS UPTOWN HAIR DESIGN","n":[["Carols Uptown Hair Design",1]],"x":{"sbs":{"r":1,"i":["332457"],"z":["10039"],"p":["MBE","WBE"]}}},
 {"s":"CAROLYN A SCHULTZ","n":[["Carolyn A. Schultz",1]],"x":{"sbs":{"r":1,"i":["100805"],"z":["11230"],"p":["WBE"]}}},
 {"s":"CAROLYN C GEORGE R ROWLAND FOUNDATION","n":[["CAROLYN C & GEORGE R ROWLAND FOUNDATION",1]],"x":{"irs":{"r":1,"i":["137097149"],"z":["10008"]}}},
 {"s":"CAROLYN RAY FOUNDATION","n":[["CAROLYN RAY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["844471042"],"z":["14420"]}}},
@@ -1132,7 +1140,7 @@
 {"s":"CELL THEATRE","n":[["CELL THEATRE COMPANY LTD",1]],"x":{"irs":{"r":1,"i":["205899131"],"z":["10011"]}}},
 {"s":"CELL-CRETE","n":[["Cell-Crete Corporation",1]],"x":{"dol":{"r":1,"i":["25-644ZO-CR"],"z":["91016"]}}},
 {"s":"CELLCO PARTNERSHIP","n":[["CELLCO PARTNERSHIP",10]],"x":{"cbr":{"r":7,"a":100312366.56,"l":"2026-09-10","c":7,"i":["CT110220271402461","CT184620278802705","CT110220261402521","CT185820258807650","CT184620268801655"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-09-10","i":["CT110220271402461","CT184620278802705"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["CELLCO PARTNERSHIP"]}}},
-{"s":"CELLEBRITE","n":[["CELLEBRITE  INC.",1]],"x":{"dbe":{"r":1,"i":["CELLEBRITE  INC."]}}},
+{"s":"CELLEBRITE","n":[["Cellebrite Inc.",2],["CELLEBRITE  INC.",1]],"x":{"cbr":{"r":1,"a":19999,"l":"2026-12-02","i":["CT105620271406287"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-12-02","i":["CT105620271406287"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["CELLEBRITE  INC."]}}},
 {"s":"CELLECTRIC ELECTRICAL","n":[["Cellectric Electrical, LLC",1]],"x":{"dol":{"r":1,"i":["25-64V4C-CR"],"z":["13057"]}}},
 {"s":"CELLGAIN WIRELESS","n":[["Cellgain Wireless, LLC",2]],"d":[["Cellgain Wireless",1]],"x":{"sbs":{"r":1,"i":["100568"],"z":["08846"],"p":["MBE","WBE"]},"dol":{"r":2,"v":["dba","name"],"i":["26-69N5X-CR"],"z":["08846"]}}},
 {"s":"CELLINI CHARITABLE FOUNDATION","n":[["CELLINI CHARITABLE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["113099545"],"z":["11040"]}}},
@@ -1297,7 +1305,7 @@
 {"s":"CENTER FOR ELDER LAW AND JUSTICE","n":[["CENTER FOR ELDER LAW AND JUSTICE INC",1]],"x":{"irs":{"r":1,"i":["161118282"],"z":["14202"]}}},
 {"s":"CENTER FOR ELIMINATION OF VIOLENCE IN THE FAMILY","n":[["Center for Elimination of Violence in the Family, Inc.",1]],"x":{"ocp":{"r":1,"a":2932840.7,"l":"2018-05-25","i":["20180518021"]}}},
 {"s":"CENTER FOR EMOTIONAL DEVELOPMENT","n":[["Center For Emotional Development",4]],"x":{"ocp":{"r":2,"a":146582.2,"l":"2023-02-03","i":["20230130104","20210616102"]},"ppt":{"r":2,"a":146582.2,"l":"2023-01-27","i":["CT1-856-20238804689","CT1-856-20218801665"]}}},
-{"s":"CENTER FOR EMPLOYMENT OPPORTUNITIES","n":[["CENTER FOR EMPLOYMENT OPPORTUNITIES INC",15],["Center for Employment Opportunities Inc",8],["Center for Employment Opportunities",2],["Center for Employment Opportunities Inc.",2],["CENTER FOR EMPLOYMENT OPPORTUNITIES  INC.",1],["Center for Employment Opportunities, Inc.",1]],"x":{"ocp":{"r":13,"a":22066349.33,"l":"2026-02-24","c":13,"i":["20260218010","20250221017","20230717108","20230504108","20211116108"]},"cbr":{"r":8,"a":12506189.35,"l":"2026-05-30","c":8,"i":["CT112520268807605","CT178120268804795","CT126020268801948","CT178120258805693","CT178120258803222"],"m":["Non-M/WBE"]},"ppt":{"r":6,"a":16749614,"l":"2026-02-17","c":6,"i":["CT1-781-20268804795","CT1-781-20258803222","CT1-781-20238808198","CT1-781-20238807366","CT1-781-20228802054"]},"dbe":{"r":1,"i":["CENTER FOR EMPLOYMENT OPPORTUNITIES  INC."]},"irs":{"r":1,"i":["133843322"],"z":["10004"]}}},
+{"s":"CENTER FOR EMPLOYMENT OPPORTUNITIES","n":[["CENTER FOR EMPLOYMENT OPPORTUNITIES INC",16],["Center for Employment Opportunities Inc",8],["Center for Employment Opportunities",2],["Center for Employment Opportunities Inc.",2],["CENTER FOR EMPLOYMENT OPPORTUNITIES  INC.",1],["Center for Employment Opportunities, Inc.",1]],"x":{"ocp":{"r":13,"a":22066349.33,"l":"2026-02-24","c":13,"i":["20260218010","20250221017","20230717108","20230504108","20211116108"]},"cbr":{"r":9,"a":12615865.35,"l":"2026-12-02","c":9,"i":["CT182720278803845","CT112520268807605","CT178120268804795","CT126020268801948","CT178120258805693"],"m":["Non-M/WBE"]},"ppt":{"r":6,"a":16749614,"l":"2026-02-17","c":6,"i":["CT1-781-20268804795","CT1-781-20258803222","CT1-781-20238808198","CT1-781-20238807366","CT1-781-20228802054"]},"dbe":{"r":1,"i":["CENTER FOR EMPLOYMENT OPPORTUNITIES  INC."]},"irs":{"r":1,"i":["133843322"],"z":["10004"]}}},
 {"s":"CENTER FOR EMPLOYMENT OPPORTUNITY","n":[["CENTER FOR EMPLOYMENT OPPORTUNITY",1]],"x":{"ocp":{"r":1,"a":2651801,"l":"2008-09-19","i":["20080916013"]}}},
 {"s":"CENTER FOR EMPLOYMENT SERVICES","n":[["Center for Employment Services, Inc.",2]],"x":{"ocp":{"r":2,"a":792720,"l":"2020-07-08","i":["20200701120","20190206013"]}}},
 {"s":"CENTER FOR ENTREPRENEURIAL JEWISH PHILANTHROPY","n":[["CENTER FOR ENTREPRENEURIAL JEWISH PHILANTHROPY",1]],"x":{"irs":{"r":1,"i":["141925345"],"z":["10804"]}}},
@@ -1573,10 +1581,5 @@
 {"s":"CENTIMARK","n":[["CENTIMARK CORPORATION",1]],"d":[["CentiMark Corporation",1]],"x":{"dol":{"r":2,"v":["dba","name"],"i":["25-6HAFF-CR"],"z":["15317"]}}},
 {"s":"CENTRAL ADIRONDACK ASSOCIATION","n":[["CENTRAL ADIRONDACK ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["166054304"],"z":["13420"]}}},
 {"s":"CENTRAL ADIRONDACK PARTNERSHIP FOR THE 21ST CENTURY","n":[["CENTRAL ADIRONDACK PARTNERSHIP FOR THE 21ST CENTURY INC",1]],"x":{"irs":{"r":1,"i":["161611972"],"z":["13420"]}}},
-{"s":"CENTRAL AIR","n":[["Central Air Corporation",1]],"x":{"dol":{"r":1,"i":["25-64OH4-CR"],"z":["11577"]}}},
-{"s":"CENTRAL AMERICAN LEGAL ASSISTANCE","n":[["Central American Legal Assistance",3],["CENTRAL AMERICAN LEGAL ASSISTANCE",2]],"x":{"ocp":{"r":3,"a":876667,"l":"2019-01-28","i":["20190118020","20181210021","20160720010"]},"dbe":{"r":1,"i":["CENTRAL AMERICAN LEGAL ASSISTANCE"]},"irs":{"r":1,"i":["112859151"],"z":["11211"]}}},
-{"s":"CENTRAL AMERICAN REFUGEE CENTER CARECEN NY","n":[["CENTRAL AMERICAN REFUGEE CENTER CARECEN NY",1]],"x":{"irs":{"r":1,"i":["112705005"],"z":["11550"]}}},
-{"s":"CENTRAL AMUSEMENT INTERNATIONAL","n":[["CENTRAL AMUSEMENT INTERNATIONAL INC",5],["CENTRAL AMUSEMENT INTERNATIONAL INC.",1],["Central Amusement International Inc.",1]],"x":{"ocp":{"r":1,"a":2054437,"l":"2025-03-10","i":["20250228024"]},"cbr":{"r":4,"a":97095,"l":"2026-08-07","i":["CT184620278802198","CT184620268801365","CT105620251400841","CT184620258801239"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-08-07","i":["CT184620278802198"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["CENTRAL AMUSEMENT INTERNATIONAL INC."]}}},
-{"s":"CENTRAL AND EASTERN NEW YORK COOPERATIVE TRUST","n":[["CENTRAL AND EASTERN NEW YORK COOPERATIVE TRUST",1]],"x":{"irs":{"r":1,"i":["161556922"],"z":["13204"]}}},
-{"s":"CENTRAL AND SOUTH EAST BROOKLYN COMMUNITY DEVELOPMENT","n":[["CENTRAL AND SOUTH EAST BROOKLYN COMMUNITY DEVELOPMENT CORPORATION",1]],"x":{"irs":{"r":1,"i":["923979406"],"z":["11210"]}}}
+{"s":"CENTRAL AIR","n":[["Central Air Corporation",1]],"x":{"dol":{"r":1,"i":["25-64OH4-CR"],"z":["11577"]}}}
 ]}

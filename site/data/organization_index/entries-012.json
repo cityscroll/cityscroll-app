@@ -1,4 +1,12 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":12,"first_ordinal":20012,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":12,"first_ordinal":20005,"entries":[
+{"s":"BRAUNSCHEIDEL LGS","d":[["Braunscheidel LGS Inc",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-6HEFX-CR"],"z":["14031"]}}},
+{"s":"BRAUNSCHEIDEL LGS PROPERTY SERVICES","n":[["BRAUNSCHEIDEL LGS PROPERTY SERVICES, INC.",1]],"x":{"dol":{"r":1,"i":["25-6HEFX-CR"],"z":["14031"]}}},
+{"s":"BRAUNSTEIN CHARITABLE FOUNDATION","n":[["BRAUNSTEIN CHARITABLE FOUNDATION LTD",1]],"x":{"irs":{"r":1,"i":["392964857"],"z":["12207"]}}},
+{"s":"BRAVE BIRD CONSULTING","n":[["Brave Bird Consulting LLC",1]],"x":{"sbs":{"r":1,"i":["369877"],"z":["10591"],"p":["WBE"]}}},
+{"s":"BRAVE CHURCH","n":[["BRAVE CHURCH",1]],"x":{"irs":{"r":1,"i":["331303012"],"z":["10033"]}}},
+{"s":"BRAVE DIMENSION GLOBAL","n":[["BRAVE DIMENSION GLOBAL",1]],"x":{"irs":{"r":1,"i":["332682091"],"z":["14215"]}}},
+{"s":"BRAVE GENERATION","n":[["BRAVE GENERATION INC",1]],"x":{"irs":{"r":1,"i":["931717971"],"z":["10023"]}}},
+{"s":"BRAVE HEARTS AND SAFE SPACES FOUNDA TION","n":[["BRAVE HEARTS AND SAFE SPACES FOUNDA TION INC",1]],"x":{"irs":{"r":1,"i":["424543859"],"z":["12020"]}}},
 {"s":"BRAVE HEARTS FOUNDATION","n":[["Brave Hearts Foundation INC",2]],"x":{"cbr":{"r":1,"a":25000,"l":"2026-02-11","i":["CT104020263100877"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-02-11","i":["CT104020263100877"],"m":["Non-M/WBE"]}}},
 {"s":"BRAVE HOUSE","n":[["BRAVE HOUSE INC",1]],"x":{"irs":{"r":1,"i":["833670811"],"z":["11201"]}}},
 {"s":"BRAVE INDUSTRIAL PAINT","n":[["Brave Industrial Paint LLC",1]],"d":[["Brave Industrial Paint LLC",1]],"x":{"dol":{"r":2,"v":["dba","name"],"i":["25-64L7C-CR"],"z":["07740"]}}},
@@ -480,7 +488,7 @@
 {"s":"BRIDGES FOR MUSIC","n":[["BRIDGES FOR MUSIC",1]],"x":{"irs":{"r":1,"i":["474427719"],"z":["10009"]}}},
 {"s":"BRIDGES FOR NEW BEGINNINGS","n":[["BRIDGES FOR NEW BEGINNINGS INC",1]],"x":{"irs":{"r":1,"i":["201165852"],"z":["14221"]}}},
 {"s":"BRIDGES FROM BORDERS","n":[["BRIDGES FROM BORDERS INC",1]],"x":{"irs":{"r":1,"i":["852121098"],"z":["14051"]}}},
-{"s":"BRIDGES FROM SCHOOL TO WORK","n":[["BRIDGES FROM SCHOOL TO WORK INC",3]],"x":{"cbr":{"r":2,"a":50000,"l":"2025-12-16","i":["CT104020263067577","CT104020263047562"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2025-12-16","i":["CT104020263067577"],"m":["Non-M/WBE"]}}},
+{"s":"BRIDGES FROM SCHOOL TO WORK","n":[["BRIDGES FROM SCHOOL TO WORK INC",5]],"x":{"cbr":{"r":3,"a":75000,"l":"2026-12-02","i":["CT104020273054540","CT104020263067577","CT104020263047562"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-12-02","i":["CT104020273054540","CT104020263067577"],"m":["Non-M/WBE"]}}},
 {"s":"BRIDGES NOT WALLS","n":[["BRIDGES NOT WALLS",1]],"x":{"irs":{"r":1,"i":["933611539"],"z":["10035"]}}},
 {"s":"BRIDGES OF HOPE AND UNITY","n":[["BRIDGES OF HOPE AND UNITY INC",1]],"x":{"irs":{"r":1,"i":["331477471"],"z":["11598"]}}},
 {"s":"BRIDGES OF JUSTICE","n":[["BRIDGES OF JUSTICE INC",1]],"x":{"irs":{"r":1,"i":["395072152"],"z":["10456"]}}},
@@ -1335,7 +1343,7 @@
 {"s":"BROOKLYN CHINESE AMERICAN ASSOCIATION","n":[["Brooklyn Chinese American Association",3]],"x":{"ocp":{"r":3,"a":10159112.06,"l":"2018-11-27","i":["20181119021","20160913007","20140731014"]}}},
 {"s":"BROOKLYN CHINESE CHRISTIAN CHURCH","n":[["BROOKLYN CHINESE CHRISTIAN CHURCH",1]],"x":{"irs":{"r":1,"i":["112574486"],"z":["11229"]}}},
 {"s":"BROOKLYN CHINESE VOLLEYBALL ASSOCIATION","n":[["BROOKLYN CHINESE VOLLEYBALL ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["465497709"],"z":["11214"]}}},
-{"s":"BROOKLYN CHINESE-AMERICAN ASSOCIATION","n":[["BROOKLYN CHINESE-AMERICAN ASSOCIATION INC",44],["Brooklyn Chinese-American Association Inc.",11],["Brooklyn Chinese-American Association Inc",2],["BROOKLYN CHINESE-AMERICAN ASSOCIATION INC.",1]],"x":{"ocp":{"r":13,"a":87434934,"l":"2026-09-02","c":13,"i":["20260827012","20260623022","20250611022","20241216011","20240926110"]},"cbr":{"r":26,"a":106310436,"l":"2026-10-16","c":26,"i":["CT104020279760306","CT104020279761075","CT104020279757936","CT104020279758029","CT104020279758178"],"m":["Non-M/WBE"]},"ppt":{"r":7,"a":15268423.25,"l":"2026-06-22","c":7,"i":["CT1-125-20278800364","CT1-260-20268800437","CT1-125-20258803862","CT1-260-20258802324","CT1-260-20238800356"]},"cbv":{"r":10,"l":"2026-10-16","c":10,"i":["CT104020279760306","CT104020279761075","CT104020279757936","CT104020279758029","CT104020279758178"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["BROOKLYN CHINESE-AMERICAN ASSOCIATION INC."]},"irs":{"r":1,"i":["113065859"],"z":["11220"]}}},
+{"s":"BROOKLYN CHINESE-AMERICAN ASSOCIATION","n":[["BROOKLYN CHINESE-AMERICAN ASSOCIATION INC",46],["Brooklyn Chinese-American Association Inc.",11],["Brooklyn Chinese-American Association Inc",2],["BROOKLYN CHINESE-AMERICAN ASSOCIATION INC.",1]],"x":{"ocp":{"r":13,"a":87434934,"l":"2026-09-02","c":13,"i":["20260827012","20260623022","20250611022","20241216011","20240926110"]},"cbr":{"r":27,"a":107539592,"l":"2026-12-02","c":27,"i":["CT104020279762435","CT104020279760306","CT104020279761075","CT104020279757936","CT104020279758029"],"m":["Non-M/WBE"]},"ppt":{"r":7,"a":15268423.25,"l":"2026-06-22","c":7,"i":["CT1-125-20278800364","CT1-260-20268800437","CT1-125-20258803862","CT1-260-20258802324","CT1-260-20238800356"]},"cbv":{"r":11,"l":"2026-12-02","c":11,"i":["CT104020279762435","CT104020279760306","CT104020279761075","CT104020279757936","CT104020279758029"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["BROOKLYN CHINESE-AMERICAN ASSOCIATION INC."]},"irs":{"r":1,"i":["113065859"],"z":["11220"]}}},
 {"s":"BROOKLYN CHRISTIAN CENTER INC EVANGELISTIC DELIVERANCE MINISTE","n":[["BROOKLYN CHRISTIAN CENTER INC EVANGELISTIC & DELIVERANCE MINISTE",1]],"x":{"irs":{"r":1,"i":["113613962"],"z":["11225"]}}},
 {"s":"BROOKLYN CHRISTIAN TEMPLE","n":[["BROOKLYN CHRISTIAN TEMPLE INC",1]],"x":{"irs":{"r":1,"i":["112838271"],"z":["11720"]}}},
 {"s":"BROOKLYN CHURCH","n":[["BROOKLYN CHURCH INC",1]],"x":{"irs":{"r":1,"i":["871321276"],"z":["11231"]}}},
@@ -1577,12 +1585,5 @@
 {"s":"BROOKLYN ROBOT FOUNDRY","n":[["BROOKLYN ROBOT FOUNDRY",1]],"x":{"cbr":{"r":1,"a":25000,"l":"2025-11-19","i":["CT104020263049127"],"m":["Non-M/WBE"]}}},
 {"s":"BROOKLYN ROOTS MUSIC FESTIVAL CORPO RATION","n":[["BROOKLYN ROOTS MUSIC FESTIVAL CORPO RATION",1]],"x":{"irs":{"r":1,"i":["990412512"],"z":["11210"]}}},
 {"s":"BROOKLYN SAINTS FOOTBALL ORGANIZATION","n":[["BROOKLYN SAINTS FOOTBALL ORGANIZATION",1]],"x":{"irs":{"r":1,"i":["271894472"],"z":["11411"]}}},
-{"s":"BROOKLYN SANDBOX","n":[["BROOKLYN SANDBOX LLC",5]],"x":{"ocp":{"r":1,"a":2130268,"l":"2022-10-20","i":["20221014116"]},"cbr":{"r":1,"a":1059634,"l":"2026-09-18","i":["CT104020279758971"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":2130268,"l":"2022-10-13","i":["CT1-040-20238803704"]},"cbv":{"r":1,"l":"2026-09-18","i":["CT104020279758971"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["BROOKLYN SANDBOX LLC"]}}},
-{"s":"BROOKLYN SCHOLAR ATHLETES","n":[["BROOKLYN SCHOLAR ATHLETES INC",1]],"x":{"irs":{"r":1,"i":["474064306"],"z":["11216"]}}},
-{"s":"BROOKLYN SCHOLARS CHARTER SCHOOL","n":[["BROOKLYN SCHOLARS CHARTER SCHOOL",1]],"x":{"irs":{"r":1,"i":["611591986"],"z":["11208"]}}},
-{"s":"BROOKLYN SCHOLARSHIP FUND","n":[["BROOKLYN SCHOLARSHIP FUND INC",1]],"x":{"irs":{"r":1,"i":["473258610"],"z":["11219"]}}},
-{"s":"BROOKLYN SCHOOL FOR MEDICALLY FRAIL CHILDREN","n":[["BROOKLYN SCHOOL FOR MEDICALLY FRAIL CHILDREN",1]],"x":{"irs":{"r":1,"i":["461788428"],"z":["11226"]}}},
-{"s":"BROOKLYN SCHOOL OF EXCELLENCE","n":[["BROOKLYN SCHOOL OF EXCELLENCE",1]],"x":{"irs":{"r":1,"i":["931411250"],"z":["11235"]}}},
-{"s":"BROOKLYN SCHOOL OF INQUIRY PTO","n":[["BROOKLYN SCHOOL OF INQUIRY PTO",1]],"x":{"irs":{"r":1,"i":["271299073"],"z":["11204"]}}},
-{"s":"BROOKLYN SCHUETZEN CORPS","n":[["BROOKLYN SCHUETZEN CORPS",1]],"x":{"irs":{"r":1,"i":["116039046"],"z":["11010"]}}}
+{"s":"BROOKLYN SANDBOX","n":[["BROOKLYN SANDBOX LLC",5]],"x":{"ocp":{"r":1,"a":2130268,"l":"2022-10-20","i":["20221014116"]},"cbr":{"r":1,"a":1059634,"l":"2026-09-18","i":["CT104020279758971"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":2130268,"l":"2022-10-13","i":["CT1-040-20238803704"]},"cbv":{"r":1,"l":"2026-09-18","i":["CT104020279758971"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["BROOKLYN SANDBOX LLC"]}}}
 ]}

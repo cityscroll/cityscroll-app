@@ -2,7 +2,7 @@
   "schema": "cityscroll.land_place_evidence_shard.v1",
   "key": "b5",
   "association_kind": "published_project_lot",
-  "generation_id": "01789648a70c8db1f3eab047ec5b33b85458189c2aa9dad1da5a422c7eb62bd8",
+  "generation_id": "81fb305315584db7122a96112ac660ea58ac014cfe296b56913f90678665e992",
   "project_count": 6,
   "projects": {
     "2024K0214": {
@@ -205,16 +205,113 @@
     },
     "2024X0217": {
       "association_kind": "published_project_lot",
-      "bbl_association_state": "absent_from_index",
-      "valid_bbls": [],
+      "bbl_association_state": "present",
+      "valid_bbls": [
+        "2023640046",
+        "2023640056"
+      ],
       "invalid_bbls": [],
-      "bbls": {},
+      "bbls": {
+        "2023640046": {
+          "layers": {
+            "borough": {
+              "status": "matched",
+              "ids": [
+                "2"
+              ]
+            },
+            "community_district": {
+              "status": "matched",
+              "ids": [
+                "X01"
+              ]
+            },
+            "council_district": {
+              "status": "matched",
+              "ids": [
+                "17"
+              ]
+            },
+            "nta2020": {
+              "status": "matched",
+              "ids": [
+                "BX0102"
+              ]
+            },
+            "police_precinct": {
+              "status": "matched",
+              "ids": [
+                "40"
+              ]
+            }
+          }
+        },
+        "2023640056": {
+          "layers": {
+            "borough": {
+              "status": "matched",
+              "ids": [
+                "2"
+              ]
+            },
+            "community_district": {
+              "status": "matched",
+              "ids": [
+                "X01"
+              ]
+            },
+            "council_district": {
+              "status": "matched",
+              "ids": [
+                "17"
+              ]
+            },
+            "nta2020": {
+              "status": "matched",
+              "ids": [
+                "BX0102"
+              ]
+            },
+            "police_precinct": {
+              "status": "matched",
+              "ids": [
+                "40"
+              ]
+            }
+          }
+        }
+      },
       "places": {
-        "borough": {},
-        "community_district": {},
-        "council_district": {},
-        "nta2020": {},
-        "police_precinct": {}
+        "borough": {
+          "2": [
+            "2023640046",
+            "2023640056"
+          ]
+        },
+        "community_district": {
+          "X01": [
+            "2023640046",
+            "2023640056"
+          ]
+        },
+        "council_district": {
+          "17": [
+            "2023640046",
+            "2023640056"
+          ]
+        },
+        "nta2020": {
+          "BX0102": [
+            "2023640046",
+            "2023640056"
+          ]
+        },
+        "police_precinct": {
+          "40": [
+            "2023640046",
+            "2023640056"
+          ]
+        }
       },
       "publisher_geography": {
         "borough": "Bronx",

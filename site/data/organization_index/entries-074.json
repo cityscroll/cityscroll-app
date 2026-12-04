@@ -1,4 +1,6 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":74,"first_ordinal":124886,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":74,"first_ordinal":124885,"entries":[
+{"s":"RUSSIAN-AMERICAN CULTURAL EXCHANGE ASSOCIATION-SPUTNIK","n":[["RUSSIAN-AMERICAN CULTURAL EXCHANGE ASSOCIATION-SPUTNIK INC",1]],"x":{"irs":{"r":1,"i":["200063119"],"z":["12110"]}}},
+{"s":"RUSSIAN-AMERICAN SOCIETY FOR THE PROTECTION OF ANIMALS","n":[["RUSSIAN-AMERICAN SOCIETY FOR THE PROTECTION OF ANIMALS INC",1]],"x":{"irs":{"r":1,"i":["133860152"],"z":["10075"]}}},
 {"s":"RUSSIAN-ORTHODOX THEOLOGICAL FUND","n":[["RUSSIAN-ORTHODOX THEOLOGICAL FUND INC",1]],"x":{"irs":{"r":1,"i":["510142499"],"z":["10012"]}}},
 {"s":"RUSSIAN-SPEAKING COMMUNITY COUNCIL","n":[["RUSSIAN-SPEAKING COMMUNITY COUNCIL INC",1]],"x":{"irs":{"r":1,"i":["453368569"],"z":["10040"]}}},
 {"s":"RUSSO AND TONER","n":[["Russo  and  Toner LLP",1]],"x":{"ocp":{"r":1,"a":750000,"l":"2017-10-27","i":["20171023005"]}}},
@@ -1713,7 +1715,5 @@
 {"s":"SARA MOSELE INTERIORS","n":[["Sara Mosele Interiors LLC",1]],"x":{"sbs":{"r":1,"i":["339676"],"z":["10010"],"p":["WBE"]}}},
 {"s":"SARA ROBERT SAVAGE CHARITABLE FOUNDATION UA 12-28-04","n":[["SARA & ROBERT SAVAGE CHARITABLE FOUNDATION UA 12-28-04",1]],"x":{"irs":{"r":1,"i":["202057938"],"z":["10014"]}}},
 {"s":"SARAB HOLDINGS","n":[["SARAB Holdings LLC",1]],"x":{"dol":{"r":1,"i":["25-64KCA-CR"],"z":["13204"]}}},
-{"s":"SARACINO CONSTRUCTION","n":[["Saracino Construction Corp.",1]],"x":{"dol":{"r":1,"i":["25-64PTC-CR"],"z":["11772"]}}},
-{"s":"SARADA RAMAKRISHNA VIVEKANANDA ASSOCIATION OF AMERICA","n":[["SARADA RAMAKRISHNA VIVEKANANDA ASSOCIATION OF AMERICA",1]],"x":{"irs":{"r":1,"i":["133240952"],"z":["12083"]}}},
-{"s":"SARAFIAN CHARITABLE FUND","n":[["SARAFIAN CHARITABLE FUND",1]],"x":{"irs":{"r":1,"i":["866446260"],"z":["10023"]}}}
+{"s":"SARACINO CONSTRUCTION","n":[["Saracino Construction Corp.",1]],"x":{"dol":{"r":1,"i":["25-64PTC-CR"],"z":["11772"]}}}
 ]}

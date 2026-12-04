@@ -2245,7 +2245,7 @@
       "schema": "cityscroll.e_designation_project_digest.v1",
       "project_id": "2024K0215",
       "coverage": "partial",
-      "eligible_lot_count": 20,
+      "eligible_lot_count": 25,
       "matched_lot_count": 7,
       "matched_lots": [
         "3043530012",
@@ -2257,6 +2257,10 @@
         "3043530026"
       ],
       "unmatched_lots": [
+        "3043530027",
+        "3043540001",
+        "3043540008",
+        "3043540010",
         "3043540012",
         "3043540013",
         "3043540014",
@@ -2269,7 +2273,8 @@
         "3043540056",
         "3043540057",
         "3043540058",
-        "3043540059"
+        "3043540059",
+        "3043540060"
       ],
       "conditions": [
         {
@@ -3668,6 +3673,82 @@
           "join_method": "exact_bbl_intersection",
           "join_method_version": "ldp15_exact_keys_v1",
           "join_key": "1012840021",
+          "join_basis": {
+            "exact_ulurp": false,
+            "exact_ceqr": false,
+            "exact_bbl_intersection": true
+          }
+        }
+      ]
+    },
+    "2026Q0184": {
+      "schema": "cityscroll.e_designation_project_digest.v1",
+      "project_id": "2026Q0184",
+      "coverage": "complete",
+      "eligible_lot_count": 1,
+      "matched_lot_count": 1,
+      "matched_lots": [
+        "4013190021"
+      ],
+      "unmatched_lots": [],
+      "conditions": [
+        {
+          "project_id": "2026Q0184",
+          "bbl": "4013190021",
+          "designation_number": "E-163",
+          "condition_category": "air_quality",
+          "condition_value": "Air quality requirements",
+          "condition_description": "Air Quality - HVAC fuel limited to natural gas;Underground Gasoline Storage Tanks* Testing Protocol.;Window Wall Attenuation & Alternate Ventilation",
+          "source_dataset": "hxm3-23vy",
+          "source_row_id": "row-9mdg-pfyf-ai7a",
+          "source_date": "2006-06-29T00:00:00.000",
+          "source_vintage": "2026-08-12",
+          "source_url": "https://data.cityofnewyork.us/resource/hxm3-23vy.json?$where=:id='row-9mdg-pfyf-ai7a'",
+          "join_method": "exact_bbl_intersection",
+          "join_method_version": "ldp15_exact_keys_v1",
+          "join_key": "4013190021",
+          "join_basis": {
+            "exact_ulurp": false,
+            "exact_ceqr": false,
+            "exact_bbl_intersection": true
+          }
+        },
+        {
+          "project_id": "2026Q0184",
+          "bbl": "4013190021",
+          "designation_number": "E-163",
+          "condition_category": "hazardous_materials",
+          "condition_value": "Hazardous materials requirements",
+          "condition_description": "Air Quality - HVAC fuel limited to natural gas;Underground Gasoline Storage Tanks* Testing Protocol.;Window Wall Attenuation & Alternate Ventilation",
+          "source_dataset": "hxm3-23vy",
+          "source_row_id": "row-9mdg-pfyf-ai7a",
+          "source_date": "2006-06-29T00:00:00.000",
+          "source_vintage": "2026-08-12",
+          "source_url": "https://data.cityofnewyork.us/resource/hxm3-23vy.json?$where=:id='row-9mdg-pfyf-ai7a'",
+          "join_method": "exact_bbl_intersection",
+          "join_method_version": "ldp15_exact_keys_v1",
+          "join_key": "4013190021",
+          "join_basis": {
+            "exact_ulurp": false,
+            "exact_ceqr": false,
+            "exact_bbl_intersection": true
+          }
+        },
+        {
+          "project_id": "2026Q0184",
+          "bbl": "4013190021",
+          "designation_number": "E-163",
+          "condition_category": "noise",
+          "condition_value": "Noise requirements",
+          "condition_description": "Air Quality - HVAC fuel limited to natural gas;Underground Gasoline Storage Tanks* Testing Protocol.;Window Wall Attenuation & Alternate Ventilation",
+          "source_dataset": "hxm3-23vy",
+          "source_row_id": "row-9mdg-pfyf-ai7a",
+          "source_date": "2006-06-29T00:00:00.000",
+          "source_vintage": "2026-08-12",
+          "source_url": "https://data.cityofnewyork.us/resource/hxm3-23vy.json?$where=:id='row-9mdg-pfyf-ai7a'",
+          "join_method": "exact_bbl_intersection",
+          "join_method_version": "ldp15_exact_keys_v1",
+          "join_key": "4013190021",
           "join_basis": {
             "exact_ulurp": false,
             "exact_ceqr": false,

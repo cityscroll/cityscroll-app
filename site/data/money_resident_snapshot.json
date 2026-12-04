@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "delivery_tier": "resident-snapshot",
-  "generated_at": "2026-12-03T14:29:32.316Z",
+  "generated_at": "2026-12-04T12:29:05.271Z",
   "source_vintages": {
-    "default_open": "2026-12-03T14:29:32.316Z",
+    "default_open": "2026-12-04T12:28:56.340Z",
     "domain_observations": "2026-08-03T22:31:10.617Z",
-    "award_warehouse": "2026-12-02T12:35:11.350Z"
+    "award_warehouse": "2026-12-04T12:29:05.271Z"
   },
   "count": 380,
   "rows": [
@@ -83,6 +83,25 @@
         "epin": null,
         "contract_id": null,
         "request_id": "20261117005"
+      }
+    },
+    {
+      "request_id": "20261116019",
+      "start_date": "2026-11-20T00:00:00.000",
+      "agency_name": "Design and Construction",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction Related Services",
+      "short_title": "HWXPRATT - RECONSTRUCTION OF PRATT AVENUE RETAINING WALL, THE BRONX",
+      "pin": "85027B0023",
+      "due_date": "2026-12-16T14:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "HWXPRATT - RECONSTRUCTION OF PRATT AVENUE RETAINING WALL, THE BRONX",
+      "display_title": "Hwxpratt - Reconstruction of Pratt Avenue Retaining Wall, the Bronx",
+      "identifiers": {
+        "pin": "85027B0023",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261116019"
       }
     },
     {
@@ -238,6 +257,44 @@
       }
     },
     {
+      "request_id": "20261105022",
+      "start_date": "2026-11-12T00:00:00.000",
+      "agency_name": "Transportation",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "When & Where Structural and Miscellaneous Repairs - Manhattan and Queens",
+      "pin": "84126B0028",
+      "due_date": "2026-12-16T11:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids/Pre-Qualified List",
+      "raw_title": "When & Where Structural and Miscellaneous Repairs - Manhattan and Queens",
+      "display_title": "When & Where Structural and Miscellaneous Repairs - Manhattan and Queens",
+      "identifiers": {
+        "pin": "84126B0028",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261105022"
+      }
+    },
+    {
+      "request_id": "20261105023",
+      "start_date": "2026-11-12T00:00:00.000",
+      "agency_name": "Transportation",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "When & Where Structural and Miscellaneous Repair Brooklyn, Bronx and Staten Island",
+      "pin": "84126B0029",
+      "due_date": "2026-12-16T11:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "When & Where Structural and Miscellaneous Repair Brooklyn, Bronx and Staten Island",
+      "display_title": "When & Where Structural and Miscellaneous Repair Brooklyn, Bronx and Staten Island",
+      "identifiers": {
+        "pin": "84126B0029",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261105023"
+      }
+    },
+    {
       "request_id": "20261102014",
       "start_date": "2026-11-10T00:00:00.000",
       "agency_name": "Citywide Administrative Services",
@@ -292,6 +349,44 @@
         "epin": null,
         "contract_id": null,
         "request_id": "20261030022"
+      }
+    },
+    {
+      "request_id": "20261102019",
+      "start_date": "2026-11-06T00:00:00.000",
+      "agency_name": "NYC Health + Hospitals",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "Correction: CT Scanner Suite Renovation - GC & MISC MEP Trades",
+      "pin": "37202341",
+      "due_date": "2026-12-16T11:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Correction: CT Scanner Suite Renovation - GC & MISC MEP Trades",
+      "display_title": "Correction: CT Scanner Suite Renovation - GC & MISC MEP Trades",
+      "identifiers": {
+        "pin": "37202341",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261102019"
+      }
+    },
+    {
+      "request_id": "20261102020",
+      "start_date": "2026-11-06T00:00:00.000",
+      "agency_name": "NYC Health + Hospitals",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "Correction: Metropolitan - Nuclear Camera Suite Renovation GC Work and MISC MEP Trades",
+      "pin": "37202041",
+      "due_date": "2026-12-16T11:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Correction: Metropolitan - Nuclear Camera Suite Renovation GC Work and MISC MEP Trades",
+      "display_title": "Correction: Metropolitan - Nuclear Camera Suite Renovation GC Work and MISC MEP Trades",
+      "identifiers": {
+        "pin": "37202041",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261102020"
       }
     },
     {
@@ -485,25 +580,6 @@
       }
     },
     {
-      "request_id": "20261009021",
-      "start_date": "2026-10-19T00:00:00.000",
-      "agency_name": "Design and Construction",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction Related Services",
-      "short_title": "85027P0001-PW348-91,-94_RC for CM/Design/Build for Petroleum Storage Tank Sumps, Citywide",
-      "pin": "85027P0001",
-      "due_date": "2026-12-03T12:00:00.000",
-      "selection_method_description": "Competitive Sealed Proposals",
-      "raw_title": "85027P0001-PW348-91,-94_RC for CM/Design/Build for Petroleum Storage Tank Sumps, Citywide",
-      "display_title": "85027P0001-PW348-91,-94_RC for CM/Design/Build for Petroleum Storage Tank Sumps, Citywide",
-      "identifiers": {
-        "pin": "85027P0001",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261009021"
-      }
-    },
-    {
       "request_id": "20261007024",
       "start_date": "2026-10-15T00:00:00.000",
       "agency_name": "Education",
@@ -520,25 +596,6 @@
         "epin": null,
         "contract_id": null,
         "request_id": "20261007024"
-      }
-    },
-    {
-      "request_id": "20260923005",
-      "start_date": "2026-10-13T00:00:00.000",
-      "agency_name": "Housing Authority",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction Related Services",
-      "short_title": "Bid Extension: INDEFINITE DELIVERY INDEFINITE QUANTITY (IDIQ) CONTRACT FOR JOB ORDER CONTRACT (JOC) PLUMBING SERVICES AT VARIOUS NYCHA DEVELOPMENTS AND FACILITIES CITYWIDE WITH BOROUGH OF MANHATTAN NEIGHBORHOOD #9 FOCUS",
-      "pin": "515813-2",
-      "due_date": "2026-12-03T10:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "Bid Extension: INDEFINITE DELIVERY INDEFINITE QUANTITY (IDIQ) CONTRACT FOR JOB ORDER CONTRACT (JOC) PLUMBING SERVICES AT VARIOUS NYCHA DEVELOPMENTS AND FACILITIES CITYWIDE WITH BOROUGH OF MANHATTAN NEIGHBORHOOD #9 FOCUS",
-      "display_title": "Bid Extension: Indefinite Delivery Indefinite Quantity (IDIQ) Contract for Job Order Contract (JOC) Plumbing Services at Various NYCHA Developments and Facilities Citywide with Borough of Manhattan Neighborhood #9 Focus",
-      "identifiers": {
-        "pin": "515813-2",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20260923005"
       }
     },
     {
@@ -577,25 +634,6 @@
         "epin": "85727B0029-2700014",
         "contract_id": null,
         "request_id": "20261006017"
-      }
-    },
-    {
-      "request_id": "20261002033",
-      "start_date": "2026-10-08T00:00:00.000",
-      "agency_name": "Citywide Administrative Services",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Goods",
-      "short_title": "Bid Extension: 85727B0025-2600092 - Apparatus, 2000GPM Pumper - FDNY",
-      "pin": "85727B0025",
-      "due_date": "2026-12-03T10:30:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "Bid Extension: 85727B0025-2600092 - Apparatus, 2000GPM Pumper - FDNY",
-      "display_title": "Bid Extension: Apparatus, 2000GPM Pumper - FDNY",
-      "identifiers": {
-        "pin": "85727B0025",
-        "epin": "85727B0025-2600092",
-        "contract_id": null,
-        "request_id": "20261002033"
       }
     },
     {
@@ -710,25 +748,6 @@
         "epin": null,
         "contract_id": null,
         "request_id": "20260901018"
-      }
-    },
-    {
-      "request_id": "20260825035",
-      "start_date": "2026-09-02T00:00:00.000",
-      "agency_name": "NYC Health + Hospitals",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction Related Services",
-      "short_title": "Bid Extension: Loading Dock + Morgue at South Brooklyn Health, Brooklyn, NY",
-      "pin": "26202503",
-      "due_date": "2026-12-03T11:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "Bid Extension: Loading Dock + Morgue at South Brooklyn Health, Brooklyn, NY",
-      "display_title": "Bid Extension: Loading Dock + Morgue at South Brooklyn Health, Brooklyn, NY",
-      "identifiers": {
-        "pin": "26202503",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20260825035"
       }
     },
     {
@@ -7129,25 +7148,6 @@
         "scope": "unlocated",
         "unlocated_reason": "no_place_signal",
         "virtual_only": false
-      }
-    },
-    {
-      "request_id": "20260130016",
-      "start_date": "2026-02-06T00:00:00.000",
-      "agency_name": "Education",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Goods and Services",
-      "short_title": "Bid Extension: Requirements Contract for Central Station Monitoring of Fire Alarm Systems",
-      "pin": "B5710040",
-      "due_date": "2026-12-03T16:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "Bid Extension: Requirements Contract for Central Station Monitoring of Fire Alarm Systems",
-      "display_title": "Bid Extension: Requirements Contract for Central Station Monitoring of Fire Alarm Systems",
-      "identifiers": {
-        "pin": "B5710040",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20260130016"
       }
     }
   ]

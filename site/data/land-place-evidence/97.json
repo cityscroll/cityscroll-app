@@ -2,7 +2,7 @@
   "schema": "cityscroll.land_place_evidence_shard.v1",
   "key": "97",
   "association_kind": "published_project_lot",
-  "generation_id": "01789648a70c8db1f3eab047ec5b33b85458189c2aa9dad1da5a422c7eb62bd8",
+  "generation_id": "81fb305315584db7122a96112ac660ea58ac014cfe296b56913f90678665e992",
   "project_count": 3,
   "projects": {
     "2022X0150": {
@@ -1359,16 +1359,113 @@
     },
     "2026Q0371": {
       "association_kind": "published_project_lot",
-      "bbl_association_state": "absent_from_index",
-      "valid_bbls": [],
+      "bbl_association_state": "present",
+      "valid_bbls": [
+        "4100600002",
+        "4100600006"
+      ],
       "invalid_bbls": [],
-      "bbls": {},
+      "bbls": {
+        "4100600002": {
+          "layers": {
+            "borough": {
+              "status": "matched",
+              "ids": [
+                "4"
+              ]
+            },
+            "community_district": {
+              "status": "matched",
+              "ids": [
+                "Q12"
+              ]
+            },
+            "council_district": {
+              "status": "matched",
+              "ids": [
+                "28"
+              ]
+            },
+            "nta2020": {
+              "status": "matched",
+              "ids": [
+                "QN1201"
+              ]
+            },
+            "police_precinct": {
+              "status": "matched",
+              "ids": [
+                "103"
+              ]
+            }
+          }
+        },
+        "4100600006": {
+          "layers": {
+            "borough": {
+              "status": "matched",
+              "ids": [
+                "4"
+              ]
+            },
+            "community_district": {
+              "status": "matched",
+              "ids": [
+                "Q12"
+              ]
+            },
+            "council_district": {
+              "status": "matched",
+              "ids": [
+                "28"
+              ]
+            },
+            "nta2020": {
+              "status": "matched",
+              "ids": [
+                "QN1201"
+              ]
+            },
+            "police_precinct": {
+              "status": "matched",
+              "ids": [
+                "103"
+              ]
+            }
+          }
+        }
+      },
       "places": {
-        "borough": {},
-        "community_district": {},
-        "council_district": {},
-        "nta2020": {},
-        "police_precinct": {}
+        "borough": {
+          "4": [
+            "4100600002",
+            "4100600006"
+          ]
+        },
+        "community_district": {
+          "Q12": [
+            "4100600002",
+            "4100600006"
+          ]
+        },
+        "council_district": {
+          "28": [
+            "4100600002",
+            "4100600006"
+          ]
+        },
+        "nta2020": {
+          "QN1201": [
+            "4100600002",
+            "4100600006"
+          ]
+        },
+        "police_precinct": {
+          "103": [
+            "4100600002",
+            "4100600006"
+          ]
+        }
       },
       "publisher_geography": {
         "borough": "Queens",

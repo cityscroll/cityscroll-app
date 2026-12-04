@@ -1,4 +1,7 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":8,"first_ordinal":13112,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":8,"first_ordinal":13109,"entries":[
+{"s":"ATROCITIES WATCH","n":[["ATROCITIES WATCH INCORPORATED",1]],"x":{"irs":{"r":1,"i":["824180675"],"z":["10075"]}}},
+{"s":"ATS","d":[["ATS",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-64Q7Z-CR"],"z":["07003"]}}},
+{"s":"ATS BUS","n":[["ATS Bus Corp.",1]],"x":{"sbs":{"r":1,"i":["331779"],"z":["11207"],"p":["WBE"]}}},
 {"s":"ATS CAULKING SUPPLY","n":[["ATS CAULKING SUPPLY, INC.",1],["ATS Caulking Supply, Inc",1]],"x":{"dol":{"r":1,"i":["25-64HPX-CR"],"z":["10973"]},"sca":{"r":1,"i":["ATS CAULKING SUPPLY, INC"],"z":["10940"]}}},
 {"s":"ATS MEMORIAL FUND","n":[["ATS MEMORIAL FUND INC",1]],"x":{"irs":{"r":1,"i":["202199114"],"z":["11433"]}}},
 {"s":"ATS+PARTNERS","d":[["ATS+PARTNERS",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["3621"],"z":["10006"],"p":["MBE","WBE"]}}},
@@ -1600,7 +1603,7 @@
 {"s":"BANDWIDTH PICTURES","n":[["BANDWIDTH PICTURES INC",1]],"x":{"irs":{"r":1,"i":["393204135"],"z":["11205"]}}},
 {"s":"BANEINU","n":[["BANEINU INC",1]],"x":{"irs":{"r":1,"i":["923981305"],"z":["11691"]}}},
 {"s":"BANFI VINTNERS FOUNDATION","n":[["BANFI VINTNERS FOUNDATION",1]],"x":{"irs":{"r":1,"i":["112622792"],"z":["11747"]}}},
-{"s":"BANFIELD SERVICES","n":[["BANFIELD SERVICES",1]],"x":{"cbr":{"r":1,"a":25000,"l":"2025-11-29","i":["CT104020263051489"],"m":["Non-M/WBE"]}}},
+{"s":"BANFIELD SERVICES","n":[["BANFIELD SERVICES",3]],"x":{"cbr":{"r":2,"a":50000,"l":"2026-12-02","i":["CT104020273055442","CT104020263051489"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-12-02","i":["CT104020273055442"],"m":["Non-M/WBE"]}}},
 {"s":"BANG GROUP","n":[["BANG GROUP INC",1]],"x":{"irs":{"r":1,"i":["133836585"],"z":["10014"]}}},
 {"s":"BANG ON A CAN","n":[["BANG ON A CAN INC",1]],"x":{"irs":{"r":1,"i":["133392963"],"z":["11217"]}}},
 {"s":"BANGA AMERICA","n":[["Banga America Inc.",1]],"x":{"dol":{"r":1,"i":["25-6HAJ4-CR"],"z":["11040"]}}},
@@ -1718,8 +1721,5 @@
 {"s":"BARA SAPIR ASSOCIATES","n":[["BARA SAPIR & ASSOCIATES INC",2]],"x":{"cbr":{"r":1,"a":25000,"l":"2026-04-14","i":["CT104020263153323"],"m":["Women (Non-Minority)"]},"cbv":{"r":1,"l":"2026-04-14","i":["CT104020263153323"],"m":["Women (Non-Minority)"]}}},
 {"s":"BARACOENOS AUSENTES","n":[["BARACOENOS AUSENTES INC",1]],"x":{"irs":{"r":1,"i":["461092435"],"z":["10032"]}}},
 {"s":"BARAHONA SOFTBALL LEAGUE","n":[["BARAHONA SOFTBALL LEAGUE",1]],"x":{"irs":{"r":1,"i":["272256389"],"z":["10458"]}}},
-{"s":"BARAKAH MUSLIM CHARITY","n":[["BARAKAH MUSLIM CHARITY INC",1]],"x":{"irs":{"r":1,"i":["464478039"],"z":["14692"]}}},
-{"s":"BARAKAH RELIEF ORGANIZATION OF HUDSON VALLEY","n":[["BARAKAH RELIEF ORGANIZATION OF HUDSON VALLEY INC",1]],"x":{"irs":{"r":1,"i":["393481114"],"z":["12603"]}}},
-{"s":"BARAKAH YIELDS","n":[["BARAKAH YIELDS INC",1]],"x":{"irs":{"r":1,"i":["882401384"],"z":["12207"]}}},
-{"s":"BARASCH MCGARRY CHARITABLE FOUNDA TION","n":[["BARASCH & MCGARRY CHARITABLE FOUNDA TION INC",1]],"x":{"irs":{"r":1,"i":["415203563"],"z":["10007"]}}}
+{"s":"BARAKAH MUSLIM CHARITY","n":[["BARAKAH MUSLIM CHARITY INC",1]],"x":{"irs":{"r":1,"i":["464478039"],"z":["14692"]}}}
 ]}

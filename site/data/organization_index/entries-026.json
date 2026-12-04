@@ -1,4 +1,13 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":26,"first_ordinal":43590,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":26,"first_ordinal":43582,"entries":[
+{"s":"DOROTHY O MILLS 1993 CHARITABLE TR","n":[["DOROTHY O MILLS 1993 CHARITABLE TR",1]],"x":{"irs":{"r":1,"i":["133740795"],"z":["10008"]}}},
+{"s":"DOROTHY RUSSELL HAVEMEYER FOUNDATION","n":[["DOROTHY RUSSELL HAVEMEYER FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["133022482"],"z":["10165"]}}},
+{"s":"DOROTHY S AND RICHARD F GOODMAN FAMILY FOUNDATION","n":[["DOROTHY S AND RICHARD F GOODMAN FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["271290015"],"z":["10128"]}}},
+{"s":"DOROTHY TAPPER GOLDMAN FOUNDATION","n":[["DOROTHY TAPPER GOLDMAN FOUNDATION",1]],"x":{"irs":{"r":1,"i":["061635177"],"z":["10016"]}}},
+{"s":"DOROTHY TAUBMAN INSTITUTE OF PIANO","n":[["DOROTHY TAUBMAN INSTITUTE OF PIANO INC",1]],"x":{"irs":{"r":1,"i":["222400665"],"z":["12120"]}}},
+{"s":"DOROTHY WELKER TUW TR FBO SAINT MARKS LUTHERAN CHURCH 2001109","n":[["DOROTHY WELKER TUW TR FBO SAINT MARKS LUTHERAN CHURCH 2001109",1]],"x":{"irs":{"r":1,"i":["166551582"],"z":["14240"]}}},
+{"s":"DORR MARINE EXCAVATION","n":[["Dorr Marine & Excavation Inc",1]],"x":{"dol":{"r":1,"i":["25-654CH-CR"],"z":["13624"]}}},
+{"s":"DORRANCE DANCE","n":[["DORRANCE DANCE INCORPORATED",1]],"x":{"irs":{"r":1,"i":["814741774"],"z":["10018"]}}},
+{"s":"DORRENCE BROOKS POST NO 528 VFW","n":[["DORRENCE BROOKS POST NO 528 VFW",1]],"x":{"irs":{"r":1,"i":["264045973"],"z":["10027"]}}},
 {"s":"DORRENCE BROOKS PROPERTY OWNERS RESIDENTS ASSOC","n":[["DORRENCE BROOKS PROPERTY OWNERS & RESIDENTS ASSOC",1]],"x":{"irs":{"r":1,"i":["271571818"],"z":["10030"]}}},
 {"s":"DORSEY WHITNEY","n":[["Dorsey & Whitney LLP",1]],"x":{"ocp":{"r":1,"a":90000,"l":"2003-11-25","i":["20031118009"]}}},
 {"s":"DORSHEI EMUNAH","n":[["DORSHEI EMUNAH INC",1]],"x":{"irs":{"r":1,"i":["462585350"],"z":["12742"]}}},
@@ -1702,14 +1711,5 @@
 {"s":"EAST ISLIP ICE HOCKEY CHILDRENS FUND","n":[["EAST ISLIP ICE HOCKEY CHILDRENS FUND",1]],"x":{"irs":{"r":1,"i":["472714996"],"z":["11730"]}}},
 {"s":"EAST ISLIP MUSIC AND ARTS PROGRAM SUPPORT","n":[["EAST ISLIP MUSIC AND ARTS PROGRAM SUPPORT INC",1]],"x":{"irs":{"r":1,"i":["364737822"],"z":["11739"]}}},
 {"s":"EAST ISLIP RED AND WHITE LACROSSE","n":[["EAST ISLIP RED AND WHITE LACROSSE INC",1]],"x":{"irs":{"r":1,"i":["922001921"],"z":["11730"]}}},
-{"s":"EAST ISLIP SOCCER CLUB","n":[["EAST ISLIP SOCCER CLUB",1]],"x":{"irs":{"r":1,"i":["112646309"],"z":["11730"]}}},
-{"s":"EAST ISLIP SPECIAL EDUCATION PARENT TEACHER ORGANIZATION","n":[["EAST ISLIP SPECIAL EDUCATION PARENT TEACHER ORGANIZATION",1]],"x":{"irs":{"r":1,"i":["472214970"],"z":["11752"]}}},
-{"s":"EAST ISLIP TEACHERS ASSOC WELFARE TRUST FUND","n":[["EAST ISLIP TEACHERS ASSOC WELFARE TRUST FUND",1]],"x":{"irs":{"r":1,"i":["112392215"],"z":["11739"]}}},
-{"s":"EAST ISLIP VOLUNTEER EXEMPT FIREMENS BENEVOLENT ASSOCIATION","n":[["EAST ISLIP VOLUNTEER EXEMPT FIREMENS BENEVOLENT ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["113261019"],"z":["11730"]}}},
-{"s":"EAST ISLIP YOUTH FOOTBALL FLAG","n":[["EAST ISLIP YOUTH FOOTBALL & FLAG",1]],"x":{"irs":{"r":1,"i":["424245606"],"z":["11730"]}}},
-{"s":"EAST ISLIP YOUTH FOOTBALL LEAGUE","n":[["EAST ISLIP YOUTH FOOTBALL LEAGUE INC",1]],"x":{"irs":{"r":1,"i":["113712183"],"z":["11752"]}}},
-{"s":"EAST ISLIP YOUTH LA CROSSE LEAGUE","n":[["EAST ISLIP YOUTH LA CROSSE LEAGUE INC",1]],"x":{"irs":{"r":1,"i":["412057288"],"z":["11730"]}}},
-{"s":"EAST ISLIP YOUTH TRACK","n":[["EAST ISLIP YOUTH TRACK INC",1]],"x":{"irs":{"r":1,"i":["822585804"],"z":["11739"]}}},
-{"s":"EAST ITHACA PRESCHOOL","n":[["EAST ITHACA PRESCHOOL",1]],"x":{"irs":{"r":1,"i":["161055068"],"z":["14850"]}}},
-{"s":"EAST JEWETT FIRE DEPARTMENT","n":[["EAST JEWETT FIRE DEPARTMENT INC",1]],"x":{"irs":{"r":1,"i":["141590292"],"z":["12485"]}}}
+{"s":"EAST ISLIP SOCCER CLUB","n":[["EAST ISLIP SOCCER CLUB",1]],"x":{"irs":{"r":1,"i":["112646309"],"z":["11730"]}}}
 ]}

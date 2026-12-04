@@ -1,4 +1,14 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":22,"first_ordinal":36985,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":22,"first_ordinal":36976,"entries":[
+{"s":"CONRAD CUSTOM CREATIONS","n":[["Conrad Custom Creations",1]],"x":{"sbs":{"r":1,"i":["394285"],"z":["10509"],"p":["MBE","WBE"]}}},
+{"s":"CONRAD E FOGELSANGER TRUST NO 2 UW","n":[["CONRAD E FOGELSANGER TRUST NO 2 UW",1]],"x":{"irs":{"r":1,"i":["256185547"],"z":["14240"]}}},
+{"s":"CONRAD E FOGELSANGER TRUST NO 3 UW","n":[["CONRAD E FOGELSANGER TRUST NO 3 UW",1]],"x":{"irs":{"r":1,"i":["256185339"],"z":["14240"]}}},
+{"s":"CONRAD ELECTRIC","n":[["Conrad Electric Corp.",1]],"x":{"dol":{"r":1,"i":["26-6756Q-CR"],"z":["07055"]}}},
+{"s":"CONRAD H AND ANNA BELLE GILLEN SCHOLARSHIP FUND","n":[["CONRAD H AND ANNA BELLE GILLEN SCHOLARSHIP FUND",1]],"x":{"irs":{"r":1,"i":["146016128"],"z":["13815"]}}},
+{"s":"CONRAD POPPENHUSEN ASSOCIATION","n":[["CONRAD POPPENHUSEN ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["111633524"],"z":["11356"]}}},
+{"s":"CONRON CAMP FOUNDATION","n":[["CONRON CAMP FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["116047860"],"z":["11357"]}}},
+{"s":"CONROY HOUSING DEVELOPMENT FUND","n":[["CONROY HOUSING DEVELOPMENT FUND INC",1]],"x":{"irs":{"r":1,"i":["141748257"],"z":["12203"]}}},
+{"s":"CONROY JEZ MEADE FOUNDATION","n":[["CONROY JEZ MEADE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["333185185"],"z":["11432"]}}},
+{"s":"CONSCIENCE HUMAINE MOTIVEE COHUMO","n":[["CONSCIENCE HUMAINE MOTIVEE COHUMO INC",1]],"x":{"irs":{"r":1,"i":["460542086"],"z":["11210"]}}},
 {"s":"CONSCIENCE POINT SHELLFISH HATCHERY","n":[["CONSCIENCE POINT SHELLFISH HATCHERY",1]],"x":{"irs":{"r":1,"i":["463179524"],"z":["11968"]}}},
 {"s":"CONSCIENTIOUS MUSICAL REVUES","n":[["CONSCIENTIOUS MUSICAL REVUES",5]],"x":{"ocp":{"r":2,"a":2670384,"l":"2022-08-05","i":["20220801116","20220801117"]},"ppt":{"r":2,"a":3337980,"l":"2022-07-29","i":["CT1-260-20238800653","CT1-260-20238800699"]},"dbe":{"r":1,"i":["CONSCIENTIOUS MUSICAL REVUES"]}}},
 {"s":"CONSCIOUS CONCEPTS","n":[["Conscious Concepts Inc.",1]],"x":{"sbs":{"r":1,"i":["367576"],"z":["10039"],"p":["MBE"]}}},
@@ -35,7 +45,7 @@
 {"s":"CONSOLIDATED BUS TRANSIT","n":[["CONSOLIDATED BUS TRANSIT INC",1]],"x":{"dbe":{"r":1,"i":["CONSOLIDATED BUS TRANSIT INC"]}}},
 {"s":"CONSOLIDATED CHEMICAL CORP TRI-CHEM","n":[["Consolidated Chemical Corp Tri-Chem Corporation",1]],"x":{"ocp":{"r":1,"a":1672344,"l":"2020-08-04","i":["20200729113"]}}},
 {"s":"CONSOLIDATED DAIRIES","n":[["Consolidated Dairies, Inc.",1]],"x":{"ocp":{"r":1,"a":3820,"l":"2007-07-09","i":["20070629012"]}}},
-{"s":"CONSOLIDATED EDISON","n":[["CONSOLIDATED EDISON COMPANY OF NEW YORK INC",47],["CONSOLIDATED EDISON CO. OF NEW YORK INC.",1],["CONSOLIDATED EDISON COMPANY OF NEW YORK INC.",1],["CONSOLIDATED EDISON OF NY INC",1]],"x":{"ocp":{"r":1,"a":4074525.96,"l":"2011-04-25","i":["20110418024"]},"cbr":{"r":33,"a":742303722.89,"l":"2026-07-22","c":33,"i":["CT182620270001366","CT185620275000105","CT185620275000005","CT185620275000033","CT185620275000034"],"m":["Individuals and Others"]},"cbv":{"r":14,"l":"2026-07-22","c":14,"i":["CT182620270001366","CT185620275000105","CT185620275000005","CT185620275000033","CT185620275000034"],"m":["Individuals and Others"]},"dbe":{"r":1,"i":["CONSOLIDATED EDISON COMPANY OF NEW YORK INC."]},"irs":{"r":1,"i":["133717976"],"z":["10003"]}}},
+{"s":"CONSOLIDATED EDISON","n":[["CONSOLIDATED EDISON COMPANY OF NEW YORK INC",46],["CONSOLIDATED EDISON CO. OF NEW YORK INC.",1],["CONSOLIDATED EDISON COMPANY OF NEW YORK INC.",1],["CONSOLIDATED EDISON OF NY INC",1]],"x":{"ocp":{"r":1,"a":4074525.96,"l":"2011-04-25","i":["20110418024"]},"cbr":{"r":33,"a":742303722.89,"l":"2026-07-22","c":33,"i":["CT182620270001366","CT185620275000105","CT185620275000005","CT185620275000033","CT185620275000034"],"m":["Individuals and Others"]},"cbv":{"r":13,"l":"2026-07-22","c":13,"i":["CT182620270001366","CT185620275000105","CT185620275000005","CT185620275000033","CT185620275000034"],"m":["Individuals and Others"]},"dbe":{"r":1,"i":["CONSOLIDATED EDISON COMPANY OF NEW YORK INC."]},"irs":{"r":1,"i":["133717976"],"z":["10003"]}}},
 {"s":"CONSOLIDATED EDISON FOUNDATION","n":[["CONSOLIDATED EDISON FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["934767892"],"z":["10003"]}}},
 {"s":"CONSOLIDATED EDISON MASTER VEBA RET HEALTH TR FOR WEEKLY EMPLOYEES","n":[["CONSOLIDATED EDISON MASTER VEBA RET HEALTH TR FOR WEEKLY EMPLOYEES",1]],"x":{"irs":{"r":1,"i":["134059113"],"z":["10003"]}}},
 {"s":"CONSOLIDATED EDISON MASTER WELFARE BENEFIT PLAN TRUST","n":[["CONSOLIDATED EDISON MASTER WELFARE BENEFIT PLAN TRUST",1]],"x":{"irs":{"r":1,"i":["133329253"],"z":["10003"]}}},
@@ -1535,15 +1545,5 @@
 {"s":"CRCDD HOUSING","n":[["CRCDD HOUSING COMPANY INC",1]],"x":{"irs":{"r":1,"i":["133220579"],"z":["10461"]}}},
 {"s":"CRCS FRIENDS OF MUSIC","n":[["CRCS FRIENDS OF MUSIC INC",1]],"x":{"irs":{"r":1,"i":["471493741"],"z":["12035"]}}},
 {"s":"CRE8IVE SPACE NETWORK","n":[["CRE8IVE SPACE NETWORK",1]],"x":{"irs":{"r":1,"i":["991711063"],"z":["11428"]}}},
-{"s":"CREAM O LAND DAIRIES","n":[["CREAM O LAND DAIRIES LLC",17],["Cream O Land Dairies, LLC",3],["Cream o Land Dairies, LLC.",1]],"x":{"ocp":{"r":17,"a":20059958.23,"l":"2025-07-11","c":17,"i":["20250703022","20240124143","20230719115","20210630130","20210521108"]},"cbr":{"r":1,"a":673680,"l":"2025-06-27","i":["MA185720268801085"],"m":["Non-M/WBE"]},"ppt":{"r":3,"a":1966836.1,"l":"2025-06-27","i":["MA1-857-20268801085","MA1-857-20248804461","MA1-857-20248801054"]}}},
-{"s":"CREAM-O-LAND DAIRIES","n":[["CREAM-O-LAND DAIRIES LLC",1]],"x":{"dbe":{"r":1,"i":["CREAM-O-LAND DAIRIES LLC"]}}},
-{"s":"CREAMER ENVIRONMENTAL","n":[["CREAMER ENVIRONMENTAL, INC.",1],["Creamer Environmental, Inc.",1]],"x":{"dol":{"r":1,"i":["26-64FO5-CR"],"z":["07004"]},"sca":{"r":1,"i":["CREAMER ENVIRONMENTAL, INC."],"z":["07004"]}}},
-{"s":"CREAMER RUBERTON A JOINT VENTURE","n":[["Creamer Ruberton A Joint Venture",1]],"x":{"dol":{"r":1,"i":["26-63AKE-CR"],"z":["07601"]}}},
-{"s":"CREAMOLAND DAIRY","n":[["CREAMOLAND DAIRY",1]],"x":{"ocp":{"r":1,"a":1191994.3,"l":"2005-06-20","i":["20050613011"]}}},
-{"s":"CREARTBOX","n":[["CREARTBOX",1]],"x":{"irs":{"r":1,"i":["921153309"],"z":["11101"]}}},
-{"s":"CREASE HVAC","n":[["Crease HVAC Inc.",1]],"x":{"dol":{"r":1,"i":["26-634BK-CR"],"z":["14623"]}}},
-{"s":"CREATE","n":[["Create, Inc.",3],["CREATE INC",1]],"x":{"ocp":{"r":3,"a":10963535,"l":"2017-06-29","i":["20170622007","20110627034","20110112006"]},"irs":{"r":1,"i":["132739938"],"z":["10456"]}}},
-{"s":"CREATE 4 PEACE","n":[["CREATE 4 PEACE INC",1]],"x":{"irs":{"r":1,"i":["822063882"],"z":["10031"]}}},
-{"s":"CREATE A HEALTHIER NIAGARA FALLS COLLABORATIVE","n":[["CREATE A HEALTHIER NIAGARA FALLS COLLABORATIVE INC",1]],"x":{"irs":{"r":1,"i":["471151617"],"z":["14301"]}}},
-{"s":"CREATE A MINI-BOOK","n":[["CREATE A MINI-BOOK INC",1]],"x":{"irs":{"r":1,"i":["812748901"],"z":["14201"]}}}
+{"s":"CREAM O LAND DAIRIES","n":[["CREAM O LAND DAIRIES LLC",17],["Cream O Land Dairies, LLC",3],["Cream o Land Dairies, LLC.",1]],"x":{"ocp":{"r":17,"a":20059958.23,"l":"2025-07-11","c":17,"i":["20250703022","20240124143","20230719115","20210630130","20210521108"]},"cbr":{"r":1,"a":673680,"l":"2025-06-27","i":["MA185720268801085"],"m":["Non-M/WBE"]},"ppt":{"r":3,"a":1966836.1,"l":"2025-06-27","i":["MA1-857-20268801085","MA1-857-20248804461","MA1-857-20248801054"]}}}
 ]}

@@ -1,4 +1,14 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":25,"first_ordinal":41901,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":25,"first_ordinal":41892,"entries":[
+{"s":"DESHI FOUNDATION","n":[["DESHI FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["923598320"],"z":["14211"]}}},
+{"s":"DESHI WORKS","n":[["DESHI WORKS INC",1]],"x":{"irs":{"r":1,"i":["990615075"],"z":["11735"]}}},
+{"s":"DESHIS HOPE INTERNATIONAL","n":[["DESHIS HOPE INTERNATIONAL",1]],"x":{"irs":{"r":1,"i":["464325765"],"z":["11218"]}}},
+{"s":"DESI AMERICAN MOM","n":[["DESI AMERICAN MOM INC",1]],"x":{"irs":{"r":1,"i":["474437564"],"z":["11427"]}}},
+{"s":"DESI LIONS CRICKET CLUB","n":[["DESI LIONS CRICKET CLUB",1]],"x":{"irs":{"r":1,"i":["862325211"],"z":["11714"]}}},
+{"s":"DESI PARENTS ASSOCIATION OF HALF HOLLOW HILLS","n":[["DESI PARENTS ASSOCIATION OF HALF HOLLOW HILLS INC",1]],"x":{"irs":{"r":1,"i":["393386209"],"z":["11746"]}}},
+{"s":"DESI S EXCAVATING AND TRUCKING","d":[["Desi's Excavating and Trucking",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-651LX-CR"],"z":["12822"]}}},
+{"s":"DESIGN + IMPLEMENTATION GROUP","d":[["Design + Implementation Group",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["371458"],"z":["10607"],"p":["WBE"]}}},
+{"s":"DESIGN 2147","n":[["Design 2147, Ltd.",1]],"x":{"dol":{"r":1,"i":["25-64KBO-CR"],"z":["11222"]}}},
+{"s":"DESIGN AIDD ARCHITECTURE D P C","n":[["DESIGN AIDD ARCHITECTURE, D.P.C.",1]],"x":{"dol":{"r":1,"i":["25-65YVY-CR"],"z":["10001"]}}},
 {"s":"DESIGN AIDD ARCHITECTURE DPC","n":[["DESIGN AIDD ARCHITECTURE DPC",1],["Design AIDD Architecture DPC",1],["Design AIDD Architecture, DPC",1]],"x":{"dbe":{"r":1,"i":["DESIGN AIDD ARCHITECTURE DPC"]},"sbs":{"r":1,"i":["11905"],"z":["10001"],"p":["MBE","WBE"]},"sca":{"r":1,"i":["DESIGN AIDD ARCHITECTURE, DPC"],"z":["10001"]}}},
 {"s":"DESIGN AMERICA IMPORT","n":[["Design America Import Corp.",1]],"x":{"sbs":{"r":1,"i":["1087"],"z":["10016"],"p":["WBE"]}}},
 {"s":"DESIGN ART","d":[["DeSign Art",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["26-691TY-CR"],"z":["14009"]}}},
@@ -1678,14 +1688,5 @@
 {"s":"DOROTHY M HAMILTON FRED HAMILTON FOUNDATION","n":[["DOROTHY M HAMILTON & FRED HAMILTON FOUNDATION",1]],"x":{"irs":{"r":1,"i":["451158121"],"z":["11210"]}}},
 {"s":"DOROTHY M LEAMAN TRUST","n":[["DOROTHY M LEAMAN TRUST",1]],"x":{"irs":{"r":1,"i":["256363126"],"z":["14240"]}}},
 {"s":"DOROTHY M OLDS COLLEGE SCHOLARSHIP TR FOR GRADUATING F-M H SCHOOL SR","n":[["DOROTHY M OLDS COLLEGE SCHOLARSHIP TR FOR GRADUATING F-M H SCHOOL SR",1]],"x":{"irs":{"r":1,"i":["166494431"],"z":["14240"]}}},
-{"s":"DOROTHY NOLAN HOME SCHOOL ASSOCIATION","n":[["DOROTHY NOLAN HOME SCHOOL ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["141813595"],"z":["12866"]}}},
-{"s":"DOROTHY O MILLS 1993 CHARITABLE TR","n":[["DOROTHY O MILLS 1993 CHARITABLE TR",1]],"x":{"irs":{"r":1,"i":["133740795"],"z":["10008"]}}},
-{"s":"DOROTHY RUSSELL HAVEMEYER FOUNDATION","n":[["DOROTHY RUSSELL HAVEMEYER FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["133022482"],"z":["10165"]}}},
-{"s":"DOROTHY S AND RICHARD F GOODMAN FAMILY FOUNDATION","n":[["DOROTHY S AND RICHARD F GOODMAN FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["271290015"],"z":["10128"]}}},
-{"s":"DOROTHY TAPPER GOLDMAN FOUNDATION","n":[["DOROTHY TAPPER GOLDMAN FOUNDATION",1]],"x":{"irs":{"r":1,"i":["061635177"],"z":["10016"]}}},
-{"s":"DOROTHY TAUBMAN INSTITUTE OF PIANO","n":[["DOROTHY TAUBMAN INSTITUTE OF PIANO INC",1]],"x":{"irs":{"r":1,"i":["222400665"],"z":["12120"]}}},
-{"s":"DOROTHY WELKER TUW TR FBO SAINT MARKS LUTHERAN CHURCH 2001109","n":[["DOROTHY WELKER TUW TR FBO SAINT MARKS LUTHERAN CHURCH 2001109",1]],"x":{"irs":{"r":1,"i":["166551582"],"z":["14240"]}}},
-{"s":"DORR MARINE EXCAVATION","n":[["Dorr Marine & Excavation Inc",1]],"x":{"dol":{"r":1,"i":["25-654CH-CR"],"z":["13624"]}}},
-{"s":"DORRANCE DANCE","n":[["DORRANCE DANCE INCORPORATED",1]],"x":{"irs":{"r":1,"i":["814741774"],"z":["10018"]}}},
-{"s":"DORRENCE BROOKS POST NO 528 VFW","n":[["DORRENCE BROOKS POST NO 528 VFW",1]],"x":{"irs":{"r":1,"i":["264045973"],"z":["10027"]}}}
+{"s":"DOROTHY NOLAN HOME SCHOOL ASSOCIATION","n":[["DOROTHY NOLAN HOME SCHOOL ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["141813595"],"z":["12866"]}}}
 ]}

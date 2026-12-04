@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":43,"first_ordinal":72542,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":43,"first_ordinal":72543,"entries":[
 {"s":"INITIAL RESEARCH","n":[["INITIAL RESEARCH INC",1]],"x":{"irs":{"r":1,"i":["333790282"],"z":["10013"]}}},
 {"s":"INITIAL STEPS CHILD DEVELOPMENT","n":[["INITIAL STEPS CHILD DEVELOPMENT INC",4]],"x":{"cbr":{"r":2,"a":2150700,"l":"2026-11-23","i":["CT104020279761910","CT104020279759263"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-11-23","i":["CT104020279761910","CT104020279759263"],"m":["Non-M/WBE"]}}},
 {"s":"INITIAL STEPS CHILD DEVELOPMENT CENTER","n":[["INITIAL STEPS CHILD DEVELOPMENT CENTER INC.",1]],"x":{"dbe":{"r":1,"i":["INITIAL STEPS CHILD DEVELOPMENT CENTER INC."]}}},

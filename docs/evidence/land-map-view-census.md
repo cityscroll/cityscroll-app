@@ -17,9 +17,9 @@ Unmapped project ids: 2023M0452, 2020Q0317, P2009K0185, 2020K0444, P2012X0048, 2
 | Default Land projects (denominator) | 40 |
 | Deterministically mapped | 26 |
 | Unmapped | 14 |
-| Exact-BBL projects | 32 |
-| BBL occurrences | 220 |
-| Unique BBL keys | 220 |
+| Exact-BBL projects | 40 |
+| BBL occurrences | 286 |
+| Unique BBL keys | 286 |
 | Matched centroid occurrences | 170 |
 | Unique centroid keys | 170 |
 | single_bbl_centroid | 3 |
@@ -30,8 +30,8 @@ Unmapped project ids: 2023M0452, 2020Q0317, P2009K0185, 2020K0444, P2012X0048, 2
 | List snapshot bytes | 72409 |
 | New publisher work | false |
 
-Exact-BBL projects without a retained centroid: 2023M0452, 2020Q0317, P2009K0185, 2020K0444, P2012X0048, 2024Q0135.
-Projects with no retained WH-06 BBL: 2026X0180, 2025M0399, 2024X0217, 2024M0148, 2026X0270, 2026Q0371, 2026K0322, 2025Q0494.
+Exact-BBL projects without a retained centroid: 2023M0452, 2020Q0317, P2009K0185, 2020K0444, P2012X0048, 2024Q0135, 2026X0180, 2025M0399, 2024X0217, 2024M0148, 2026X0270, 2026Q0371, 2026K0322, 2025Q0494.
+Projects with no retained WH-06 BBL: .
 
 ## Specimens
 
@@ -42,8 +42,8 @@ Projects with no retained WH-06 BBL: 2026X0180, 2025M0399, 2024X0217, 2024M0148,
 
 | Artifact | Vintage / identity | SHA-256 |
 | --- | --- | --- |
-| `site/data/land_default_ulurp.json` | 2026-12-02T12:28:51.266Z | `24db34a35e9e6692f8b0f80fca759a68dd8b5aa5a420a1d2e5390c0f14697ab7` |
-| `site/data/zap_bbl_warehouse_lookup.json` | 2026-12-02T12:44:36.364Z (WH-06, 2iga-a6mk) | `0391d44a7820c6f8750e09c0659e611a133e6fddfae0e8800ab798a42125c70b` |
+| `site/data/land_default_ulurp.json` | 2026-12-04T12:27:58.225Z | `a60bded395b8182d80dd7006c14ebdf24324136dfbb8f70fae9eeec4e20dd8aa` |
+| `site/data/zap_bbl_warehouse_lookup.json` | 2026-12-04T12:38:32.058Z (WH-06, 2iga-a6mk) | `2b00ec3db53339f03d9ab88336243c337f8e8ad07c83d51c14cfa4a958089082` |
 | `site/data/bbl_mappluto_centroids_lookup.json` | 2026-10-09T18:54:04.150Z (mappluto_pluto_csv) | `d81945e19d2549be8ff619912c1c051238ee50ad6da4df677c93875dc35781c5` |
 
 Join version: `exact_project_id_wh06_bbl_mappluto_centroid_v1`. Rebuild with `node tools/build_land_mapability_census.mjs` or check the committed bytes with `node tools/build_land_mapability_census.mjs --check`.
@@ -59,15 +59,15 @@ Join version: `exact_project_id_wh06_bbl_mappluto_centroid_v1`. Rebuild with `no
 | `2023Q0351` | yes | multi_bbl_anchor | 24 | 24 | — |
 | `P2012X0048` | no | unmapped | 11 | 0 | exact_bbl_missing_centroid |
 | `2024Q0135` | no | unmapped | 25 | 0 | exact_bbl_missing_centroid |
-| `2026X0180` | no | unmapped | 0 | 0 | no_retained_bbl |
-| `2025M0399` | no | unmapped | 0 | 0 | no_retained_bbl |
+| `2026X0180` | no | unmapped | 3 | 0 | exact_bbl_missing_centroid |
+| `2025M0399` | no | unmapped | 1 | 0 | exact_bbl_missing_centroid |
 | `2024M0194` | yes | multi_bbl_anchor | 3 | 3 | — |
 | `2023Q0177` | yes | multi_bbl_anchor | 5 | 5 | — |
-| `2024X0217` | no | unmapped | 0 | 0 | no_retained_bbl |
-| `2024M0148` | no | unmapped | 0 | 0 | no_retained_bbl |
-| `2026X0270` | no | unmapped | 0 | 0 | no_retained_bbl |
+| `2024X0217` | no | unmapped | 2 | 0 | exact_bbl_missing_centroid |
+| `2024M0148` | no | unmapped | 9 | 0 | exact_bbl_missing_centroid |
+| `2026X0270` | no | unmapped | 11 | 0 | exact_bbl_missing_centroid |
 | `2024M0193` | yes | multi_bbl_anchor | 3 | 3 | — |
-| `2026Q0371` | no | unmapped | 0 | 0 | no_retained_bbl |
+| `2026Q0371` | no | unmapped | 2 | 0 | exact_bbl_missing_centroid |
 | `2022Q0214` | yes | multi_bbl_anchor | 14 | 14 | — |
 | `2023K0400` | yes | multi_bbl_anchor | 4 | 4 | — |
 | `2026Q0128` | yes | multi_bbl_anchor | 6 | 6 | — |
@@ -83,7 +83,7 @@ Join version: `exact_project_id_wh06_bbl_mappluto_centroid_v1`. Rebuild with `no
 | `2024K0240` | yes | multi_bbl_anchor | 7 | 7 | — |
 | `2025K0306` | yes | multi_bbl_anchor | 3 | 3 | — |
 | `2025K0470` | yes | single_bbl_centroid | 1 | 1 | — |
-| `2026K0322` | no | unmapped | 0 | 0 | no_retained_bbl |
+| `2026K0322` | no | unmapped | 25 | 0 | exact_bbl_missing_centroid |
 | `2023K0357` | yes | multi_bbl_anchor | 12 | 12 | — |
 | `2025K0232` | yes | multi_bbl_anchor | 5 | 5 | — |
 | `2025M0338` | yes | multi_bbl_anchor | 6 | 6 | — |
@@ -91,7 +91,7 @@ Join version: `exact_project_id_wh06_bbl_mappluto_centroid_v1`. Rebuild with `no
 | `2024Q0325` | yes | multi_bbl_anchor | 12 | 12 | — |
 | `2024Q0324` | yes | multi_bbl_anchor | 7 | 7 | — |
 | `2022Q0160` | yes | multi_bbl_anchor | 8 | 8 | — |
-| `2025Q0494` | no | unmapped | 0 | 0 | no_retained_bbl |
+| `2025Q0494` | no | unmapped | 13 | 0 | exact_bbl_missing_centroid |
 
 ## Boundary
 

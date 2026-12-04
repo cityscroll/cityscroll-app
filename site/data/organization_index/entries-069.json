@@ -1,4 +1,5 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":69,"first_ordinal":116486,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":69,"first_ordinal":116486,"entries":[
+{"s":"PRO CARPET","n":[["Pro Carpet, Inc.",1]],"d":[["Pro Carpet Inc",1]],"x":{"dol":{"r":2,"v":["dba","name"],"i":["24-64NCQ-CR","26-635K7-CR"],"z":["14559"]}}},
 {"s":"PRO CLASSIC","n":[["Pro Classic Corp.",1]],"x":{"sbs":{"r":1,"i":["393563"],"z":["10952"],"p":["WBE"]}}},
 {"s":"PRO CON GROUP","n":[["PRO CON GROUP INC.",9],["Pro Con Group, Inc.",4],["Pro Con Group Inc.",3],["PRO CON GROUP  INC.",1]],"x":{"ocp":{"r":4,"a":10000000,"l":"2026-07-10","i":["20260706033","20221007105","20200316021","20151218010"]},"cbr":{"r":6,"a":57412602,"l":"2026-07-04","c":6,"i":["CT182620268807765","CT104020263011127","CT182620268801494","CT182620258808266","CT104020259558655"],"m":["Women (Non-Minority)"]},"ppt":{"r":2,"a":4000000,"l":"2026-07-04","i":["CT1-826-20268807765","CT1-826-20238803536"]},"cbv":{"r":1,"l":"2026-07-04","i":["CT182620268807765"],"m":["Women (Non-Minority)"]},"dbe":{"r":1,"i":["PRO CON GROUP  INC."]},"sbs":{"r":1,"i":["15328"],"z":["10309"],"p":["WBE"]},"dol":{"r":1,"i":["26-64BGG-CR"],"z":["10309"]},"sca":{"r":1,"i":["PRO CON GROUP INC."],"z":["10309"]}}},
 {"s":"PRO DOCK AND DOOR","n":[["Pro Dock and Door, LLC",1]],"x":{"dol":{"r":1,"i":["26-64GZF-CR"],"z":["14111"]}}},
@@ -415,7 +416,7 @@
 {"s":"PROJECT ORBIS INTERNATIONAL","n":[["PROJECT ORBIS INTERNATIONAL INC",1]],"x":{"irs":{"r":1,"i":["237297651"],"z":["10017"]}}},
 {"s":"PROJECT PALS","n":[["PROJECT PALS INC",1]],"x":{"dbe":{"r":1,"i":["PROJECT PALS INC"]}}},
 {"s":"PROJECT PATRIOT 22","n":[["PROJECT PATRIOT 22 INC",1]],"x":{"irs":{"r":1,"i":["923607944"],"z":["11754"]}}},
-{"s":"PROJECT PAWN","n":[["PROJECT PAWN, LLC",55],["PROJECT PAWN LLC",1],["Project Pawn LLC",1]],"x":{"cbr":{"r":39,"a":975000,"l":"2026-11-19","c":39,"i":["CT104020273039219","CT104020273041305","CT104020273038647","CT104020273041390","CT104020273035513"],"m":["Black American"]},"cbv":{"r":16,"l":"2026-11-19","c":16,"i":["CT104020273039219","CT104020273041305","CT104020273038647","CT104020273041390","CT104020273035513"],"m":["Black American"]},"dbe":{"r":1,"i":["PROJECT PAWN LLC"]},"sbs":{"r":1,"i":["369030"],"z":["10473"],"p":["MBE"]}}},
+{"s":"PROJECT PAWN","n":[["PROJECT PAWN, LLC",54],["PROJECT PAWN LLC",1],["Project Pawn LLC",1]],"x":{"cbr":{"r":39,"a":975000,"l":"2026-11-19","c":39,"i":["CT104020273039219","CT104020273041305","CT104020273038647","CT104020273041390","CT104020273035513"],"m":["Black American"]},"cbv":{"r":15,"l":"2026-11-19","c":15,"i":["CT104020273039219","CT104020273041305","CT104020273038647","CT104020273041390","CT104020273035513"],"m":["Black American"]},"dbe":{"r":1,"i":["PROJECT PAWN LLC"]},"sbs":{"r":1,"i":["369030"],"z":["10473"],"p":["MBE"]}}},
 {"s":"PROJECT PEOPLE FOUNDATION","n":[["PROJECT PEOPLE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["133826597"],"z":["10022"]}}},
 {"s":"PROJECT PERFORMING ARTS","n":[["PROJECT PERFORMING ARTS INC",1]],"x":{"irs":{"r":1,"i":["464643602"],"z":["10471"]}}},
 {"s":"PROJECT PERICLES","n":[["PROJECT PERICLES INC",1]],"x":{"irs":{"r":1,"i":["134097541"],"z":["10001"]}}},
@@ -1573,7 +1574,5 @@
 {"s":"QNA CONTRACTING","n":[["QNA Contracting LLC",1]],"x":{"dol":{"r":1,"i":["25-67KJA-CR"],"z":["10308"]}}},
 {"s":"QNA TECH","d":[["QNA Tech",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["4207"],"z":["11961"],"p":["MBE"]}}},
 {"s":"QNSY","d":[["QNSY",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["369416"],"z":["11375"],"p":["WBE"]}}},
-{"s":"QOC","n":[["QOC Corp.",1]],"x":{"sbs":{"r":1,"i":["103913"],"z":["10576"],"p":["WBE"]}}},
-{"s":"QOOL KIDS","n":[["QOOL KIDS",2]],"x":{"cbr":{"r":1,"a":25000,"l":"2026-02-24","i":["CT104020263107379"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-02-24","i":["CT104020263107379"],"m":["Non-M/WBE"]}}},
-{"s":"QRTQ","n":[["QRTQ INC",1]],"x":{"irs":{"r":1,"i":["393122556"],"z":["10022"]}}}
+{"s":"QOC","n":[["QOC Corp.",1]],"x":{"sbs":{"r":1,"i":["103913"],"z":["10576"],"p":["WBE"]}}}
 ]}

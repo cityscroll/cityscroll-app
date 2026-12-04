@@ -1075,6 +1075,13 @@
       "precision": "anchor",
       "bbl_count": 20
     },
+    "2025X0147": {
+      "lat": 40.8504137,
+      "lon": -73.8471707,
+      "method": "multi_bbl_anchor",
+      "precision": "anchor",
+      "bbl_count": 14
+    },
     "2025X0283": {
       "lat": 40.8617913,
       "lon": -73.9143047,
@@ -1165,6 +1172,13 @@
       "method": "multi_bbl_anchor",
       "precision": "anchor",
       "bbl_count": 6
+    },
+    "2026Q0184": {
+      "lat": 40.7430846,
+      "lon": -73.9142553,
+      "method": "single_bbl_centroid",
+      "precision": "exact",
+      "bbl_count": 1
     },
     "2026Q0320": {
       "lat": 40.7300034,
@@ -1311,7 +1325,7 @@
     },
     "2022K0366": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2022Y0395": {
       "status": "source_missing",
@@ -1323,15 +1337,15 @@
     },
     "2023Q0144": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2023R0259": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2024M0148": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2024M0278": {
       "status": "source_missing",
@@ -1343,47 +1357,47 @@
     },
     "2024Q0434": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2024X0217": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2024X0309": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2025K0234": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2025K0356": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2025K0417": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2025K0434": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2025M0399": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2025M0464": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2025Q0144": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2025Q0230": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2025Q0288": {
       "status": "source_missing",
@@ -1391,35 +1405,31 @@
     },
     "2025Q0403": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2025Q0476": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2025Q0494": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2025X0147": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2025X0256": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2025X0264": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2025X0296": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2025X0462": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2025Y0279": {
       "status": "source_missing",
@@ -1427,87 +1437,83 @@
     },
     "2026K0117": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2026K0322": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2026M0108": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2026M0163": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2026M0208": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2026M0250": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2026M0382": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2026M0454": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2026M0455": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2026M0515": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2026Q0184": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2026Q0198": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2026Q0371": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2026Q0460": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2026R0299": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2026R0327": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2026R0338": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2026R0368": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2026X0180": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2026X0270": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2026X0514": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2026Y0360": {
       "status": "source_missing",
@@ -1515,11 +1521,11 @@
     },
     "2027K0210": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "2027Q0181": {
       "status": "source_missing",
-      "reason": "no_retained_bbl"
+      "reason": "exact_bbl_missing_centroid"
     },
     "P2009K0185": {
       "status": "source_missing",

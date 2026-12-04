@@ -2,24 +2,24 @@
   "schema": "cityscroll.source_acquisition_receipt.v1",
   "source_contract_id": "nyc-rules-rss",
   "source_url": "https://rules.cityofnewyork.us/feed/",
-  "attempt_at": "2026-12-03T14:11:51.670Z",
-  "result_at": "2026-12-03T14:11:51.972Z",
-  "observed_at": "2026-12-03T14:11:51.972Z",
+  "attempt_at": "2026-12-04T12:10:23.666Z",
+  "result_at": "2026-12-04T12:10:23.899Z",
+  "observed_at": "2026-12-04T12:10:23.899Z",
   "status": "succeeded",
-  "run_id": "warehouse-priority-source-observer:nyc-rules-rss:2026-12-03T14:11:51.972Z",
+  "run_id": "warehouse-priority-source-observer:nyc-rules-rss:2026-12-04T12:10:23.899Z",
   "producer": "warehouse-priority-source-observer",
   "adapter": "warehouse-priority-source-observer",
   "publisher_clock_basis": null,
   "publisher_updated_at": null,
   "clock_kind": "acquisition",
   "event_kind": "bounded-acquisition",
-  "input_vintage": "2026-12-03T00:39:41.000Z",
-  "content_hash": "sha256:33bafd4e381197a6d664115cf64e4581a98f20dd2f42c07f6b8e843355d07f40",
+  "input_vintage": "2026-12-03T23:56:19.000Z",
+  "content_hash": "sha256:12cb3dbe9012b645f4ce3d016c14492a078817829f8df9fa20eb56553ddf577a",
   "provenance": {
     "schema": "cityscroll.priority_source_observation_provenance.v1",
     "evidence_class": "scheduled-rail",
     "isolated": false,
-    "observed_at": "2026-12-03T14:11:51.972Z",
+    "observed_at": "2026-12-04T12:10:23.899Z",
     "producer": "warehouse-priority-source-observer",
     "source": "https://rules.cityofnewyork.us/feed/",
     "bounds": {
@@ -29,7 +29,7 @@
     "response": {
       "status": 200,
       "row_count": 50,
-      "content_sha256": "sha256:33bafd4e381197a6d664115cf64e4581a98f20dd2f42c07f6b8e843355d07f40"
+      "content_sha256": "sha256:12cb3dbe9012b645f4ce3d016c14492a078817829f8df9fa20eb56553ddf577a"
     }
   }
 }

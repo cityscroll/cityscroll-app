@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":53,"first_ordinal":89469,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":53,"first_ordinal":89470,"entries":[
 {"s":"LYDIA K SMITH CONSULTING","n":[["LYDIA K SMITH CONSULTING",2]],"x":{"cbr":{"r":2,"a":50000,"l":"2025-11-19","i":["CT104020263052488","CT104020253047672"],"m":["Non-M/WBE"]}}},
 {"s":"LYDIA MUTUAL","n":[["LYDIA MUTUAL",1]],"x":{"irs":{"r":1,"i":["823717500"],"z":["12564"]}}},
 {"s":"LYDIA ROB PETTY FAMILY FOUNDATION","n":[["LYDIA & ROB PETTY FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["208411971"],"z":["10016"]}}},
@@ -885,7 +885,7 @@
 {"s":"MAHABODHI BUDDHA VIHARA ASSOCIATION","n":[["MAHABODHI BUDDHA VIHARA ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["995000238"],"z":["12304"]}}},
 {"s":"MAHABODHI TEMPLE","n":[["MAHABODHI TEMPLE INC",1]],"x":{"irs":{"r":1,"i":["994787780"],"z":["10013"]}}},
 {"s":"MAHAICONY SECONDARY ALUMNI ASSOCIATION","n":[["MAHAICONY SECONDARY ALUMNI ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["262024728"],"z":["11203"]}}},
-{"s":"MAHALLA","n":[["MAHALLA USA INC",1]],"x":{"irs":{"r":1,"i":["842552292"],"z":["11235"]}}},
+{"s":"MAHALLA","n":[["MAHALLA USA INC",1],["Mahalla USA Inc",1]],"x":{"cbr":{"r":1,"a":9000,"l":"2026-12-02","i":["CT126020278804001"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["842552292"],"z":["11235"]}}},
 {"s":"MAHAMEVNAWA BUDDHIST MEDITATION CENTER","n":[["MAHAMEVNAWA BUDDHIST MEDITATION CENTER OF NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["474241899"],"z":["10302"]}}},
 {"s":"MAHANAIM CHURCH OF GOD","n":[["MAHANAIM CHURCH OF GOD",1]],"x":{"irs":{"r":1,"i":["113200789"],"z":["11223"]}}},
 {"s":"MAHANAIM INTERNATIONAL TRIBAL MINISTRY","n":[["MAHANAIM INTERNATIONAL TRIBAL MINISTRY INC",1]],"x":{"irs":{"r":1,"i":["861851140"],"z":["10573"]}}},
@@ -1751,6 +1751,5 @@
 {"s":"MAPLE RIDGE CIVIL","n":[["MAPLE RIDGE CIVIL, LLC",1]],"x":{"dol":{"r":1,"i":["26-63AJP-CR"],"z":["13319"]}}},
 {"s":"MAPLE RIDGE TRUCKING","d":[["Maple Ridge Trucking",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-65QA1-CR"],"z":["12827"]}}},
 {"s":"MAPLE ROCK CAPITAL PARTNERS","n":[["MAPLE ROCK CAPITAL PARTNERS INC.",1]],"x":{"dbe":{"r":1,"i":["MAPLE ROCK CAPITAL PARTNERS INC."]}}},
-{"s":"MAPLE SHADE MILLWORK","n":[["Maple Shade Millwork LLC",1]],"x":{"dol":{"r":1,"i":["26-69BXD-CR"],"z":["14845"]}}},
-{"s":"MAPLE SPRINGS FIRE","n":[["MAPLE SPRINGS FIRE COMPANY INC",1]],"x":{"irs":{"r":1,"i":["884086132"],"z":["14712"]}}}
+{"s":"MAPLE SHADE MILLWORK","n":[["Maple Shade Millwork LLC",1]],"x":{"dol":{"r":1,"i":["26-69BXD-CR"],"z":["14845"]}}}
 ]}

@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":47,"first_ordinal":79119,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":47,"first_ordinal":79120,"entries":[
 {"s":"JWP ENGINEERS AND LAND SURVEYOR P C","n":[["JWP Engineers, and Land Surveyor, P.C.",1]],"x":{"ocp":{"r":1,"a":747558,"l":"2010-11-26","i":["20101119021"]}}},
 {"s":"JWP-YOR JV","n":[["Jwp-yor Jv",4],["JWP-YOR JV",3]],"x":{"ocp":{"r":4,"a":31694871.68,"l":"2024-02-27","i":["20240221103","20210402114","20210205109","20180131010"]},"cbr":{"r":1,"a":1166720,"l":"2025-07-11","i":["CTA185020258808617"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":5000000,"l":"2024-02-20","i":["MMA1-850-20248805236"]},"dbe":{"r":1,"i":["JWP-YOR JV"]}}},
 {"s":"JY MECHANICAL","n":[["JY Mechanical Inc.",2],["JY MECHANICAL INC.",1]],"x":{"sbs":{"r":1,"i":["338496"],"z":["11356"],"p":["MBE"]},"dol":{"r":1,"i":["26-635LT-CR"],"z":["11356"]},"sca":{"r":1,"i":["JY MECHANICAL INC."],"z":["11356"]}}},
@@ -165,7 +165,7 @@
 {"s":"K5","n":[["K5 Corporation",2]],"x":{"sbs":{"r":1,"i":["13006"],"z":["10310"],"p":["WBE"]},"dol":{"r":1,"i":["25-64HJ3-CR"],"z":["02370"]}}},
 {"s":"K9 AQUA SPORTS CLUB","n":[["K9 AQUA SPORTS CLUB",1]],"x":{"irs":{"r":1,"i":["472647891"],"z":["12546"]}}},
 {"s":"K9 CONSTRUCTION","d":[["K9 Construction",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["26-67ZGR-CR"],"z":["13118"]}}},
-{"s":"K9 GUILD","n":[["K9 Guild",2]],"x":{"cbr":{"r":1,"a":15996.22,"l":"2026-03-05","i":["CT105620261412317"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-03-05","i":["CT105620261412317"],"m":["Non-M/WBE"]}}},
+{"s":"K9 GUILD","n":[["K9 Guild",4]],"x":{"cbr":{"r":2,"a":111324.99,"l":"2026-12-02","i":["CT105620271405914","CT105620261412317"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-12-02","i":["CT105620271405914","CT105620261412317"],"m":["Non-M/WBE"]}}},
 {"s":"K9 ORPHANS","n":[["K9 ORPHANS INCORPORATED",1]],"x":{"irs":{"r":1,"i":["463301670"],"z":["14626"]}}},
 {"s":"K9 RESCUE AND REHAB","n":[["K9 RESCUE AND REHAB INC",1]],"x":{"irs":{"r":1,"i":["415070514"],"z":["13032"]}}},
 {"s":"K9 WORKING DOGS INTERNATIONAL","n":[["K9 Working Dogs International LLC",4],["K9 Working Dogs International  LLC",2]],"x":{"ocp":{"r":1,"a":33720,"l":"2024-04-25","i":["20240418111"]},"cbr":{"r":2,"a":129659.99,"l":"2026-01-14","i":["CT182620261408584","CT107220251410413"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":33720,"l":"2024-04-18","i":["CT1-826-20248807290"]},"cbv":{"r":1,"l":"2026-01-14","i":["CT182620261408584"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["K9 Working Dogs International LLC"]}}},
@@ -1633,7 +1633,7 @@
 {"s":"KEYLOM","n":[["KEYLOM",1]],"x":{"irs":{"r":1,"i":["922571974"],"z":["10952"]}}},
 {"s":"KEYMENTOR ADVISORY","n":[["KEYMENTOR ADVISORY CORPORATION",1]],"x":{"irs":{"r":1,"i":["413006994"],"z":["10940"]}}},
 {"s":"KEYNOTE CHORUS","n":[["KEYNOTE CHORUS",1]],"x":{"irs":{"r":1,"i":["311803609"],"z":["14770"]}}},
-{"s":"KEYOWNER ENGINEERING P C","n":[["Keyowner Engineering, P.C.",9]],"x":{"cbr":{"r":4,"a":32300,"l":"2026-08-17","i":["CT181620271402611","CT181620271402521","CT181620261415631","CT181620261414029"],"m":["Black American"]},"cbv":{"r":4,"l":"2026-08-17","i":["CT181620271402611","CT181620271402521","CT181620261415631","CT181620261414029"],"m":["Black American"]},"sbs":{"r":1,"i":["13724"],"z":["10502"],"p":["MBE"]}}},
+{"s":"KEYOWNER ENGINEERING P C","n":[["Keyowner Engineering, P.C.",11]],"x":{"cbr":{"r":5,"a":39700,"l":"2026-12-02","i":["CT181620271407876","CT181620271402611","CT181620271402521","CT181620261415631","CT181620261414029"],"m":["Black American"]},"cbv":{"r":5,"l":"2026-12-02","i":["CT181620271407876","CT181620271402611","CT181620271402521","CT181620261415631","CT181620261414029"],"m":["Black American"]},"sbs":{"r":1,"i":["13724"],"z":["10502"],"p":["MBE"]}}},
 {"s":"KEYS","n":[["KEYS CORP",1]],"x":{"irs":{"r":1,"i":["161609790"],"z":["13461"]}}},
 {"s":"KEYS 2 STABILITY","n":[["KEYS 2 STABILITY INC",1]],"x":{"irs":{"r":1,"i":["612328516"],"z":["14606"]}}},
 {"s":"KEYS 4 SUCCESS FOUNDATION","n":[["KEYS 4 SUCCESS FOUNDATION INC",1]],"x":{"cbr":{"r":1,"a":25000,"l":"2025-01-13","i":["CT104020253062019"],"m":["Non-M/WBE"]}}},

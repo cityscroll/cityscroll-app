@@ -16,32 +16,32 @@
       "vintage": {
         "schema": "cityscroll.land_project_catalog.v1",
         "project_count": 243,
-        "warehouse_materialized_at": "2026-12-02T12:44:36.998Z",
-        "defaults_generated_at": "2026-12-02T12:28:51.266Z",
-        "content_id": "fnv1a32:dd0775bc:243"
+        "warehouse_materialized_at": "2026-12-04T12:38:35.324Z",
+        "defaults_generated_at": "2026-12-04T12:27:58.225Z",
+        "content_id": "fnv1a32:73b6aeba:243"
       },
-      "sha256": "e1ad581b1dc5d8fa90cfaa2d0504b11a1498327ff3c0f97c661111cd5876850e"
+      "sha256": "b2e79273b0858b278741d5256f4d6311ed1aaa55b9cb40995d0cb27925ce4682"
     },
     "land_default": {
       "path": "site/data/land_default_ulurp.json",
       "count": 40,
       "vintage": {
-        "generated_at": "2026-12-02T12:28:51.266Z",
+        "generated_at": "2026-12-04T12:27:58.225Z",
         "schema_version": 1,
         "delivery_tier": "inline-at-build"
       },
-      "sha256": "24db34a35e9e6692f8b0f80fca759a68dd8b5aa5a420a1d2e5390c0f14697ab7"
+      "sha256": "a60bded395b8182d80dd7006c14ebdf24324136dfbb8f70fae9eeec4e20dd8aa"
     },
     "zap_bbl": {
       "path": "site/data/zap_bbl_warehouse_lookup.json",
-      "count": 24575,
+      "count": 24625,
       "vintage": {
         "phase": "WH-06",
         "dataset_id": "2iga-a6mk",
         "mode": "bulk_warehouse",
-        "materialized_at": "2026-12-02T12:44:36.364Z"
+        "materialized_at": "2026-12-04T12:38:32.058Z"
       },
-      "sha256": "0391d44a7820c6f8750e09c0659e611a133e6fddfae0e8800ab798a42125c70b"
+      "sha256": "2b00ec3db53339f03d9ab88336243c337f8e8ad07c83d51c14cfa4a958089082"
     },
     "mappluto_centroids": {
       "path": "site/data/bbl_mappluto_centroids_lookup.json",
@@ -60,16 +60,16 @@
   },
   "counts": {
     "universe": 243,
-    "mapped": 185,
+    "mapped": 187,
     "unmapped": 0,
     "rejected": 0,
-    "source_missing": 58
+    "source_missing": 56
   },
   "output": {
-    "mapped": 185,
+    "mapped": 187,
     "unmapped": 0,
     "rejected": 0,
-    "source_missing": 58
+    "source_missing": 56
   },
   "mapped_project_ids": [
     "2018X0438",
@@ -225,6 +225,7 @@
     "2025R0312",
     "2025X0116",
     "2025X0143",
+    "2025X0147",
     "2025X0283",
     "2025X0385",
     "2026K0123",
@@ -238,6 +239,7 @@
     "2026M0247",
     "2026M0275",
     "2026Q0128",
+    "2026Q0184",
     "2026Q0320",
     "2026R0145",
     "2026R0319",
@@ -286,7 +288,6 @@
     "2025Q0403",
     "2025Q0476",
     "2025Q0494",
-    "2025X0147",
     "2025X0256",
     "2025X0264",
     "2025X0296",
@@ -302,7 +303,6 @@
     "2026M0454",
     "2026M0455",
     "2026M0515",
-    "2026Q0184",
     "2026Q0198",
     "2026Q0371",
     "2026Q0460",
@@ -323,19 +323,13 @@
   "unmapped_exact_bbl_missing_centroid": [
     "2020K0444",
     "2020Q0317",
-    "2023M0452",
-    "2024M0278",
-    "2024Q0135",
-    "P2009K0185",
-    "P2009M0029",
-    "P2012X0048"
-  ],
-  "unmapped_no_retained_bbl": [
     "2022K0366",
-    "2022Y0395",
+    "2023M0452",
     "2023Q0144",
     "2023R0259",
     "2024M0148",
+    "2024M0278",
+    "2024Q0135",
     "2024Q0434",
     "2024X0217",
     "2024X0309",
@@ -347,16 +341,13 @@
     "2025M0464",
     "2025Q0144",
     "2025Q0230",
-    "2025Q0288",
     "2025Q0403",
     "2025Q0476",
     "2025Q0494",
-    "2025X0147",
     "2025X0256",
     "2025X0264",
     "2025X0296",
     "2025X0462",
-    "2025Y0279",
     "2026K0117",
     "2026K0322",
     "2026M0108",
@@ -367,7 +358,6 @@
     "2026M0454",
     "2026M0455",
     "2026M0515",
-    "2026Q0184",
     "2026Q0198",
     "2026Q0371",
     "2026Q0460",
@@ -378,9 +368,17 @@
     "2026X0180",
     "2026X0270",
     "2026X0514",
-    "2026Y0360",
     "2027K0210",
-    "2027Q0181"
+    "2027Q0181",
+    "P2009K0185",
+    "P2009M0029",
+    "P2012X0048"
+  ],
+  "unmapped_no_retained_bbl": [
+    "2022Y0395",
+    "2025Q0288",
+    "2025Y0279",
+    "2026Y0360"
   ],
   "outcomes": [
     {
@@ -816,11 +814,11 @@
     {
       "project_id": "2022K0366",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 2,
       "selected_bbl": null
     },
     {
@@ -1146,11 +1144,11 @@
     {
       "project_id": "2023Q0144",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 15,
       "selected_bbl": null
     },
     {
@@ -1276,11 +1274,11 @@
     {
       "project_id": "2023R0259",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 1,
       "selected_bbl": null
     },
     {
@@ -1390,7 +1388,7 @@
       "method": "multi_bbl_anchor",
       "precision": "anchor",
       "bbl_count": 20,
-      "exact_bbl_count": 20,
+      "exact_bbl_count": 25,
       "selected_bbl": "3043540056"
     },
     {
@@ -1496,11 +1494,11 @@
     {
       "project_id": "2024M0148",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 9,
       "selected_bbl": null
     },
     {
@@ -1620,7 +1618,7 @@
       "method": "multi_bbl_anchor",
       "precision": "anchor",
       "bbl_count": 2,
-      "exact_bbl_count": 2,
+      "exact_bbl_count": 4,
       "selected_bbl": "4063910024"
     },
     {
@@ -1656,11 +1654,11 @@
     {
       "project_id": "2024Q0434",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 5,
       "selected_bbl": null
     },
     {
@@ -1706,21 +1704,21 @@
     {
       "project_id": "2024X0217",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 2,
       "selected_bbl": null
     },
     {
       "project_id": "2024X0309",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 1,
       "selected_bbl": null
     },
     {
@@ -1766,11 +1764,11 @@
     {
       "project_id": "2025K0234",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 6,
       "selected_bbl": null
     },
     {
@@ -1836,11 +1834,11 @@
     {
       "project_id": "2025K0356",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 1,
       "selected_bbl": null
     },
     {
@@ -1856,21 +1854,21 @@
     {
       "project_id": "2025K0417",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 1,
       "selected_bbl": null
     },
     {
       "project_id": "2025K0434",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 1,
       "selected_bbl": null
     },
     {
@@ -1956,11 +1954,11 @@
     {
       "project_id": "2025M0399",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 1,
       "selected_bbl": null
     },
     {
@@ -1976,11 +1974,11 @@
     {
       "project_id": "2025M0464",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 1,
       "selected_bbl": null
     },
     {
@@ -1996,11 +1994,11 @@
     {
       "project_id": "2025Q0144",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 21,
       "selected_bbl": null
     },
     {
@@ -2016,11 +2014,11 @@
     {
       "project_id": "2025Q0230",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 6,
       "selected_bbl": null
     },
     {
@@ -2086,31 +2084,31 @@
     {
       "project_id": "2025Q0403",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 15,
       "selected_bbl": null
     },
     {
       "project_id": "2025Q0476",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 2,
       "selected_bbl": null
     },
     {
       "project_id": "2025Q0494",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 13,
       "selected_bbl": null
     },
     {
@@ -2165,32 +2163,32 @@
     },
     {
       "project_id": "2025X0147",
-      "status": "source_missing",
-      "reason": "no_retained_bbl",
-      "method": "unmapped",
-      "precision": null,
-      "bbl_count": 0,
-      "exact_bbl_count": 0,
-      "selected_bbl": null
+      "status": "mapped",
+      "reason": null,
+      "method": "multi_bbl_anchor",
+      "precision": "anchor",
+      "bbl_count": 14,
+      "exact_bbl_count": 14,
+      "selected_bbl": "2041200016"
     },
     {
       "project_id": "2025X0256",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 9,
       "selected_bbl": null
     },
     {
       "project_id": "2025X0264",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 7,
       "selected_bbl": null
     },
     {
@@ -2206,11 +2204,11 @@
     {
       "project_id": "2025X0296",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 1,
       "selected_bbl": null
     },
     {
@@ -2220,17 +2218,17 @@
       "method": "single_bbl_centroid",
       "precision": "exact",
       "bbl_count": 1,
-      "exact_bbl_count": 1,
+      "exact_bbl_count": 4,
       "selected_bbl": "2025970001"
     },
     {
       "project_id": "2025X0462",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 1,
       "selected_bbl": null
     },
     {
@@ -2246,11 +2244,11 @@
     {
       "project_id": "2026K0117",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 4,
       "selected_bbl": null
     },
     {
@@ -2286,21 +2284,21 @@
     {
       "project_id": "2026K0322",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 25,
       "selected_bbl": null
     },
     {
       "project_id": "2026M0108",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 11,
       "selected_bbl": null
     },
     {
@@ -2326,11 +2324,11 @@
     {
       "project_id": "2026M0163",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 1,
       "selected_bbl": null
     },
     {
@@ -2356,11 +2354,11 @@
     {
       "project_id": "2026M0208",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 8,
       "selected_bbl": null
     },
     {
@@ -2386,11 +2384,11 @@
     {
       "project_id": "2026M0250",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 15,
       "selected_bbl": null
     },
     {
@@ -2406,41 +2404,41 @@
     {
       "project_id": "2026M0382",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 1,
       "selected_bbl": null
     },
     {
       "project_id": "2026M0454",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 1,
       "selected_bbl": null
     },
     {
       "project_id": "2026M0455",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 1,
       "selected_bbl": null
     },
     {
       "project_id": "2026M0515",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 1,
       "selected_bbl": null
     },
     {
@@ -2455,22 +2453,22 @@
     },
     {
       "project_id": "2026Q0184",
-      "status": "source_missing",
-      "reason": "no_retained_bbl",
-      "method": "unmapped",
-      "precision": null,
-      "bbl_count": 0,
-      "exact_bbl_count": 0,
-      "selected_bbl": null
+      "status": "mapped",
+      "reason": null,
+      "method": "single_bbl_centroid",
+      "precision": "exact",
+      "bbl_count": 1,
+      "exact_bbl_count": 1,
+      "selected_bbl": "4013190021"
     },
     {
       "project_id": "2026Q0198",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 6,
       "selected_bbl": null
     },
     {
@@ -2486,21 +2484,21 @@
     {
       "project_id": "2026Q0371",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 2,
       "selected_bbl": null
     },
     {
       "project_id": "2026Q0460",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 1,
       "selected_bbl": null
     },
     {
@@ -2516,11 +2514,11 @@
     {
       "project_id": "2026R0299",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 1,
       "selected_bbl": null
     },
     {
@@ -2536,51 +2534,51 @@
     {
       "project_id": "2026R0327",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 2,
       "selected_bbl": null
     },
     {
       "project_id": "2026R0338",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 1,
       "selected_bbl": null
     },
     {
       "project_id": "2026R0368",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 1,
       "selected_bbl": null
     },
     {
       "project_id": "2026X0180",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 3,
       "selected_bbl": null
     },
     {
       "project_id": "2026X0270",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 11,
       "selected_bbl": null
     },
     {
@@ -2590,7 +2588,7 @@
       "method": "single_bbl_centroid",
       "precision": "exact",
       "bbl_count": 1,
-      "exact_bbl_count": 1,
+      "exact_bbl_count": 2,
       "selected_bbl": "2059240600"
     },
     {
@@ -2616,11 +2614,11 @@
     {
       "project_id": "2026X0514",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 1,
       "selected_bbl": null
     },
     {
@@ -2636,21 +2634,21 @@
     {
       "project_id": "2027K0210",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 25,
       "selected_bbl": null
     },
     {
       "project_id": "2027Q0181",
       "status": "source_missing",
-      "reason": "no_retained_bbl",
+      "reason": "exact_bbl_missing_centroid",
       "method": "unmapped",
       "precision": null,
       "bbl_count": 0,
-      "exact_bbl_count": 0,
+      "exact_bbl_count": 1,
       "selected_bbl": null
     },
     {
@@ -2819,8 +2817,8 @@
     "resolver_version": "cityscroll.land_project_geography.v1",
     "join_version": "exact_project_id_wh06_bbl_mappluto_centroid_v1",
     "payload_path": "site/data/land_project_map_points.json",
-    "payload_bytes": 36012,
-    "payload_sha256": "efeeb9ad88805dabb99afe4dab74d4081fda6a421a7acf50e47e5ec73a25532e",
+    "payload_bytes": 36637,
+    "payload_sha256": "35718913ec88b631b14aa1ff31507060e1eae1a1a5731650bfab95e04b1d6469",
     "geometry_shard_dir": "site/data/land-project-geometry",
     "geometry_shard_keys": [
       "3d",

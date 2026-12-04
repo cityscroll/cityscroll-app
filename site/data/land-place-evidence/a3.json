@@ -2,21 +2,78 @@
   "schema": "cityscroll.land_place_evidence_shard.v1",
   "key": "a3",
   "association_kind": "published_project_lot",
-  "generation_id": "01789648a70c8db1f3eab047ec5b33b85458189c2aa9dad1da5a422c7eb62bd8",
+  "generation_id": "81fb305315584db7122a96112ac660ea58ac014cfe296b56913f90678665e992",
   "project_count": 1,
   "projects": {
     "2025X0296": {
       "association_kind": "published_project_lot",
-      "bbl_association_state": "absent_from_index",
-      "valid_bbls": [],
+      "bbl_association_state": "present",
+      "valid_bbls": [
+        "2031320001"
+      ],
       "invalid_bbls": [],
-      "bbls": {},
+      "bbls": {
+        "2031320001": {
+          "layers": {
+            "borough": {
+              "status": "matched",
+              "ids": [
+                "2"
+              ]
+            },
+            "community_district": {
+              "status": "matched",
+              "ids": [
+                "X06"
+              ]
+            },
+            "council_district": {
+              "status": "matched",
+              "ids": [
+                "15"
+              ]
+            },
+            "nta2020": {
+              "status": "matched",
+              "ids": [
+                "BX0601"
+              ]
+            },
+            "police_precinct": {
+              "status": "matched",
+              "ids": [
+                "48"
+              ]
+            }
+          }
+        }
+      },
       "places": {
-        "borough": {},
-        "community_district": {},
-        "council_district": {},
-        "nta2020": {},
-        "police_precinct": {}
+        "borough": {
+          "2": [
+            "2031320001"
+          ]
+        },
+        "community_district": {
+          "X06": [
+            "2031320001"
+          ]
+        },
+        "council_district": {
+          "15": [
+            "2031320001"
+          ]
+        },
+        "nta2020": {
+          "BX0601": [
+            "2031320001"
+          ]
+        },
+        "police_precinct": {
+          "48": [
+            "2031320001"
+          ]
+        }
       },
       "publisher_geography": {
         "borough": "Bronx",

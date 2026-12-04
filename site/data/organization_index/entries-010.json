@@ -1,4 +1,9 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":10,"first_ordinal":16547,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":10,"first_ordinal":16543,"entries":[
+{"s":"BENSONHURST ENERGY STORAGE 1","n":[["BENSONHURST ENERGY STORAGE 1 LLC",1]],"x":{"dbe":{"r":1,"i":["BENSONHURST ENERGY STORAGE 1 LLC"]}}},
+{"s":"BENSONHURST HOUSING FOR THE ELDERLY","n":[["BENSONHURST HOUSING FOR THE ELDERLY",1]],"x":{"irs":{"r":1,"i":["112947221"],"z":["10041"]}}},
+{"s":"BENSONHURST REDEVELOPMENT","n":[["Bensonhurst Redevelopment Corporation",1]],"x":{"ocp":{"r":1,"a":34750,"l":"2004-05-03","i":["20040426004"]}}},
+{"s":"BENSONS CARES","n":[["BENSONS CARES INC",1]],"x":{"irs":{"r":1,"i":["464729112"],"z":["12065"]}}},
+{"s":"BENT ON LEARNING","n":[["BENT ON LEARNING",2],["BENT ON LEARNING INC",1]],"x":{"cbr":{"r":1,"a":150000,"l":"2025-08-05","i":["MA104020269674665"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["BENT ON LEARNING"]},"irs":{"r":1,"i":["542154416"],"z":["10004"]}}},
 {"s":"BENTALLGREENOAK ASIA GP IV","n":[["BENTALLGREENOAK ASIA GP IV  LP",1]],"x":{"dbe":{"r":1,"i":["BENTALLGREENOAK ASIA GP IV  LP"]}}},
 {"s":"BENTEL AND BENTEL ARCHITECTS/PLANNERS","n":[["Bentel  and  Bentel Architects/Planners LLP",1]],"x":{"ocp":{"r":1,"a":4000000,"l":"2010-05-06","i":["20100429011"]}}},
 {"s":"BENTHAM FOUNDATION","n":[["BENTHAM FOUNDATION",1]],"x":{"irs":{"r":1,"i":["223282517"],"z":["13204"]}}},
@@ -1753,12 +1758,5 @@
 {"s":"BLACK GIRLS ROCK","n":[["BLACK GIRLS ROCK INC",1]],"x":{"irs":{"r":1,"i":["680635936"],"z":["11238"]}}},
 {"s":"BLACK GIRLS WILL GET LOVE","n":[["BLACK GIRLS WILL GET LOVE INC",1]],"x":{"irs":{"r":1,"i":["921261055"],"z":["13215"]}}},
 {"s":"BLACK GIRLZ DESIGNER CLUB","n":[["BLACK GIRLZ DESIGNER CLUB INC",1]],"x":{"irs":{"r":1,"i":["871893967"],"z":["11233"]}}},
-{"s":"BLACK GOLD ATHLETICS CLUB","n":[["BLACK & GOLD ATHLETICS CLUB",1]],"x":{"irs":{"r":1,"i":["933942112"],"z":["13219"]}}},
-{"s":"BLACK GOLD PAVING","n":[["Black Gold Paving Corp.",2]],"x":{"sbs":{"r":1,"i":["10999"],"z":["11370"],"p":["WBE"]},"dol":{"r":1,"i":["24-64FIG-CR"],"z":["11370"]}}},
-{"s":"BLACK HALL DENTAL","n":[["BLACK HALL DENTAL PC",1]],"x":{"irs":{"r":1,"i":["873777395"],"z":["11590"]}}},
-{"s":"BLACK HAMMER CONSTRUCTION","n":[["Black Hammer Construction Inc.",1]],"x":{"sbs":{"r":1,"i":["11000"],"z":["11413"],"p":["MBE"]}}},
-{"s":"BLACK HAWK","n":[["Black Hawk Inc.",1]],"x":{"dol":{"r":1,"i":["24-64JY6-CR"],"z":["11801"]}}},
-{"s":"BLACK HAWK FIRE SUPPRESSION","n":[["BLACK HAWK FIRE SUPPRESSION, LLC",1]],"x":{"dol":{"r":1,"i":["25-64KZ5-CR"],"z":["12550"]}}},
-{"s":"BLACK HAWK RESTORATION","n":[["Black Hawk Restoration Inc",1]],"x":{"dol":{"r":1,"i":["25-6HO3Z-CR"],"z":["11385"]}}},
-{"s":"BLACK HEALTH CONNECT","n":[["BLACK HEALTH CONNECT INC",1]],"x":{"irs":{"r":1,"i":["874786768"],"z":["11234"]}}}
+{"s":"BLACK GOLD ATHLETICS CLUB","n":[["BLACK & GOLD ATHLETICS CLUB",1]],"x":{"irs":{"r":1,"i":["933942112"],"z":["13219"]}}}
 ]}

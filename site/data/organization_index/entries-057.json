@@ -1,4 +1,6 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":57,"first_ordinal":96364,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":57,"first_ordinal":96363,"entries":[
+{"s":"MISSION FOR VISION FOUNDATION","n":[["MISSION FOR VISION FOUNDATION USA INC",1]],"x":{"irs":{"r":1,"i":["203874612"],"z":["11373"]}}},
+{"s":"MISSION FUEL","n":[["MISSION FUEL INC",1]],"x":{"irs":{"r":1,"i":["821103717"],"z":["10573"]}}},
 {"s":"MISSION GENESEE VALLEY","n":[["MISSION GENESEE VALLEY INC",1]],"x":{"irs":{"r":1,"i":["161456486"],"z":["14895"]}}},
 {"s":"MISSION GETTING TO NEXT","n":[["MISSION GETTING TO NEXT INC",1]],"x":{"irs":{"r":1,"i":["811069305"],"z":["10016"]}}},
 {"s":"MISSION GOD BLESS YOU INTERNATIONAL","n":[["MISSION GOD BLESS YOU INTERNATIONAL",1]],"x":{"irs":{"r":1,"i":["333549318"],"z":["11003"]}}},
@@ -159,7 +161,7 @@
 {"s":"MIZUHO CORPORATE BANK","n":[["MIZUHO CORPORATE BANK LTD",1]],"x":{"dbe":{"r":1,"i":["MIZUHO CORPORATE BANK LTD"]}}},
 {"s":"MIZUHO USA FOUNDATION","n":[["MIZUHO USA FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["133550008"],"z":["10020"]}}},
 {"s":"MIZUNO GROUP","n":[["MIZUNO GROUP INC",1]],"x":{"irs":{"r":1,"i":["921672168"],"z":["10023"]}}},
-{"s":"MIZZ P POST SECONDARY SUCCESS CONSULTING","n":[["MIZZ P POST Secondary Success Consulting LLC",14],["MIZZ P POST SECONDARY SUCCESS CONSULTING LLC",1]],"x":{"cbr":{"r":9,"a":225000,"l":"2026-10-29","c":9,"i":["CT104020273040720","CT104020273017288","CT104020263125860","CT104020263123550","CT104020263074973"],"m":["Black American"]},"cbv":{"r":5,"l":"2026-10-29","i":["CT104020273040720","CT104020273017288","CT104020263125860","CT104020263123550","CT104020263074973"],"m":["Black American"]},"dbe":{"r":1,"i":["MIZZ P POST SECONDARY SUCCESS CONSULTING LLC"]}}},
+{"s":"MIZZ P POST SECONDARY SUCCESS CONSULTING","n":[["MIZZ P POST Secondary Success Consulting LLC",16],["MIZZ P POST SECONDARY SUCCESS CONSULTING LLC",1]],"x":{"cbr":{"r":10,"a":250000,"l":"2026-12-02","c":10,"i":["CT104020273056961","CT104020273040720","CT104020273017288","CT104020263125860","CT104020263123550"],"m":["Black American"]},"cbv":{"r":6,"l":"2026-12-02","c":6,"i":["CT104020273056961","CT104020273040720","CT104020273017288","CT104020263125860","CT104020263123550"],"m":["Black American"]},"dbe":{"r":1,"i":["MIZZ P POST SECONDARY SUCCESS CONSULTING LLC"]}}},
 {"s":"MIZZ P POST-SECONDARY SUCCESS CONSULTING","n":[["Mizz P. Post-Secondary Success Consulting LLC",1]],"x":{"sbs":{"r":1,"i":["100978"],"z":["10452"],"p":["MBE","WBE"]}}},
 {"s":"MIZZENTOP DAY SCHOOL","n":[["MIZZENTOP DAY SCHOOL",1]],"x":{"irs":{"r":1,"i":["141803878"],"z":["12564"]}}},
 {"s":"MIZZENTOP DAY SCHOOL ENDOWMENT FUND","n":[["MIZZENTOP DAY SCHOOL ENDOWMENT FUND INC",1]],"x":{"irs":{"r":1,"i":["874239485"],"z":["12564"]}}},
@@ -1738,6 +1740,5 @@
 {"s":"MOUNT SINAI MUSLIM CENTER","n":[["MOUNT SINAI MUSLIM CENTER INC",1]],"x":{"irs":{"r":1,"i":["263697004"],"z":["11766"]}}},
 {"s":"MOUNT SINAI PENTECOSTAL CHURCH OF HICKSVILLE NY","n":[["MOUNT SINAI PENTECOSTAL CHURCH OF HICKSVILLE NY",1]],"x":{"irs":{"r":1,"i":["113445996"],"z":["11798"]}}},
 {"s":"MOUNT SINAI PENTECOSTAL GOSPEL TABERNACLE","n":[["MOUNT SINAI PENTECOSTAL GOSPEL TABERNACLE",1]],"x":{"irs":{"r":1,"i":["112424962"],"z":["11233"]}}},
-{"s":"MOUNT SINAI SAILING ASSOCIATION","n":[["MOUNT SINAI SAILING ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["113320207"],"z":["11766"]}}},
-{"s":"MOUNT SINAI SCHOOL OF MEDICINE","n":[["MOUNT SINAI SCHOOL OF MEDICINE",4]],"x":{"ocp":{"r":4,"a":229900,"l":"2008-04-29","i":["20080422007","20060818014","20060818016","20050316012"]}}}
+{"s":"MOUNT SINAI SAILING ASSOCIATION","n":[["MOUNT SINAI SAILING ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["113320207"],"z":["11766"]}}}
 ]}

@@ -1,4 +1,7 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":82,"first_ordinal":138449,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":82,"first_ordinal":138447,"entries":[
+{"s":"SW GRAFIX","n":[["SW GRAFIX INC",1]],"x":{"cbr":{"r":1,"a":3800,"l":"2024-08-26","i":["CT184620258801797"],"m":["Non-M/WBE"]}}},
+{"s":"SW JD","n":[["SW JD Inc",1]],"x":{"dol":{"r":1,"i":["25-65VJO-CR"],"z":["02891"]}}},
+{"s":"SW24","d":[["SW24",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-65GXR-CR"],"z":["07074"]}}},
 {"s":"SWA BALSLEY LANDSCAPE ARCHITECTS","n":[["SWA BALSLEY LANDSCAPE ARCHITECTS PC",5]],"x":{"ocp":{"r":1,"a":9000000,"l":"2022-10-21","i":["20221017112"]},"cbr":{"r":3,"a":10316430.06,"l":"2025-10-28","i":["MMA184620268803178","CTA184620258805260","CTA184620258801046"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":9000000,"l":"2022-10-14","i":["MMA1-846-20238803725"]}}},
 {"s":"SWA/BALSLEY LANDSCAPE ARCHITECTS P C","n":[["SWA/BALSLEY LANDSCAPE ARCHITECTS P.C.",1]],"x":{"dbe":{"r":1,"i":["SWA/BALSLEY LANDSCAPE ARCHITECTS P.C."]}}},
 {"s":"SWAADES INTERNATIONAL","n":[["SWAADES INTERNATIONAL INCORPORATED",1]],"x":{"irs":{"r":1,"i":["822396545"],"z":["10466"]}}},
@@ -236,7 +239,7 @@
 {"s":"SYNAGOGUE YESHIVA KOLEL DIVREI CHAIM","n":[["SYNAGOGUE YESHIVA & KOLEL DIVREI CHAIM",1]],"x":{"irs":{"r":1,"i":["113556329"],"z":["11219"]}}},
 {"s":"SYNAPSE BUSINESS SYSTEMS","n":[["Synapse Business Systems Inc",4]],"x":{"ocp":{"r":1,"a":812760,"l":"2026-01-21","i":["20260114014"]},"cbr":{"r":1,"a":812760,"l":"2026-01-13","i":["CT106920268803738"],"m":["Asian American"]},"ppt":{"r":1,"a":812760,"l":"2026-01-13","i":["CT1-069-20268803738"]},"sbs":{"r":1,"i":["392931"],"z":["20170"],"p":["MBE","WBE"]}}},
 {"s":"SYNAPSE SUSTAINABILITY TRUST","n":[["SYNAPSE SUSTAINABILITY TRUST INC",1]],"x":{"irs":{"r":1,"i":["432013922"],"z":["13202"]}}},
-{"s":"SYNAPTEIN SOLUTIONS","n":[["SYNAPTEIN SOLUTIONS INC",7],["Synaptein Solutions Inc",3]],"x":{"ocp":{"r":3,"a":2872720,"l":"2026-02-25","i":["20260219015","20250429011","20230828103"]},"cbr":{"r":3,"a":2892720,"l":"2026-11-25","i":["CT106920278803522","CT106920268803412","CT106920258805664"],"m":["Non-M/WBE"]},"ppt":{"r":3,"a":2872720,"l":"2026-02-18","i":["CT1-069-20268803412","CT1-069-20258805664","CT1-071-20248802129"]},"dbe":{"r":1,"i":["SYNAPTEIN SOLUTIONS INC"]}}},
+{"s":"SYNAPTEIN SOLUTIONS","n":[["SYNAPTEIN SOLUTIONS INC",7],["Synaptein Solutions Inc",4]],"x":{"ocp":{"r":4,"a":3252720,"l":"2026-12-03","i":["20261125041","20260219015","20250429011","20230828103"]},"cbr":{"r":3,"a":2892720,"l":"2026-11-25","i":["CT106920278803522","CT106920268803412","CT106920258805664"],"m":["Non-M/WBE"]},"ppt":{"r":3,"a":2872720,"l":"2026-02-18","i":["CT1-069-20268803412","CT1-069-20258805664","CT1-071-20248802129"]},"dbe":{"r":1,"i":["SYNAPTEIN SOLUTIONS INC"]}}},
 {"s":"SYNC PSYCHOLOGICAL SERVICES","n":[["SYNC PSYCHOLOGICAL SERVICES, PLLC",1]],"x":{"sbs":{"r":1,"i":["271334"],"z":["10010"],"p":["WBE"]}}},
 {"s":"SYNCHRON","n":[["SYNCHRON INC.",1]],"x":{"dbe":{"r":1,"i":["SYNCHRON INC."]}}},
 {"s":"SYNCOPATED MEDIA","n":[["SYNCOPATED MEDIA INC",1]],"x":{"irs":{"r":1,"i":["331391769"],"z":["13502"]}}},
@@ -724,7 +727,7 @@
 {"s":"TABLADA FAMILY FOUNDATION","n":[["TABLADA FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["813724302"],"z":["10022"]}}},
 {"s":"TABLE AT WOODSTOCK","n":[["TABLE AT WOODSTOCK INC",1]],"x":{"irs":{"r":1,"i":["831672989"],"z":["12498"]}}},
 {"s":"TABLE FOR TWO","n":[["TABLE FOR TWO USA",1]],"x":{"irs":{"r":1,"i":["262512855"],"z":["10163"]}}},
-{"s":"TABLE OF KINGZ","n":[["TABLE OF KINGZ",10],["TABLE OF KINGZ INC",1]],"x":{"cbr":{"r":6,"a":150000,"l":"2026-10-06","c":6,"i":["CT104020273026474","CT104020263084085","CT104020263060188","CT104020263038092","CT104020253064108"],"m":["Non-M/WBE"]},"cbv":{"r":3,"l":"2026-10-06","i":["CT104020273026474","CT104020263084085","CT104020263060188"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["TABLE OF KINGZ"]},"irs":{"r":1,"i":["841734182"],"z":["10452"]}}},
+{"s":"TABLE OF KINGZ","n":[["TABLE OF KINGZ",9],["TABLE OF KINGZ INC",1]],"x":{"cbr":{"r":6,"a":150000,"l":"2026-10-06","c":6,"i":["CT104020273026474","CT104020263084085","CT104020263060188","CT104020263038092","CT104020253064108"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-10-06","i":["CT104020273026474","CT104020263084085"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["TABLE OF KINGZ"]},"irs":{"r":1,"i":["841734182"],"z":["10452"]}}},
 {"s":"TABLE POUNDING MUSIC","n":[["TABLE POUNDING MUSIC INC",1]],"x":{"irs":{"r":1,"i":["931977795"],"z":["10025"]}}},
 {"s":"TABLE READ","n":[["TABLE READ CORP",1]],"x":{"irs":{"r":1,"i":["393244621"],"z":["10036"]}}},
 {"s":"TABLEAUX MULTIMEDIA","n":[["Tableaux Multimedia Inc",1],["Tableaux Multimedia, Inc",1]],"d":[["Tableaux Multimedia",1]],"x":{"cbr":{"r":1,"a":25000,"l":"2024-12-16","i":["CT104020253056000"],"m":["Hispanic American"]},"sbs":{"r":2,"v":["dba","name"],"i":["16446"],"z":["10461"],"p":["MBE"]}}},

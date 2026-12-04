@@ -1,4 +1,5 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":78,"first_ordinal":131795,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":78,"first_ordinal":131795,"entries":[
+{"s":"SMITHTOWN TOWNSHIP EMERGENCY FOOD PANTRY","n":[["SMITHTOWN TOWNSHIP EMERGENCY FOOD PANTRY",1]],"x":{"irs":{"r":1,"i":["112725555"],"z":["11787"]}}},
 {"s":"SMITHTOWN TOWNSHIP LACROSSE","n":[["SMITHTOWN TOWNSHIP LACROSSE INC",1]],"x":{"irs":{"r":1,"i":["113414656"],"z":["11787"]}}},
 {"s":"SMITHTOWN VOLUNTEER EXEMPT FIREMANS BENEVOLENT ASSOCIATION","n":[["SMITHTOWN VOLUNTEER EXEMPT FIREMANS BENEVOLENT ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["237401870"],"z":["11787"]}}},
 {"s":"SMITHVILLE BAPTIST CHURCH","n":[["SMITHVILLE BAPTIST CHURCH",1]],"x":{"irs":{"r":1,"i":["311532908"],"z":["13650"]}}},
@@ -1689,6 +1690,5 @@
 {"s":"SPALLINA MATERIALS","n":[["Spallina Materials, Inc.",1]],"x":{"dol":{"r":1,"i":["26-64896-CR"],"z":["14585"]}}},
 {"s":"SPANGLISH VOCES","n":[["SPANGLISH VOCES INC",4]],"x":{"cbr":{"r":2,"a":50000,"l":"2026-12-01","i":["CT104020273054541","CT104020253159225"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-12-01","i":["CT104020273054541"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["851204644"],"z":["10033"]}}},
 {"s":"SPANIER BUILDING MAINTENANCE","n":[["Spanier Building Maintenance Corp",1]],"x":{"sbs":{"r":1,"i":["4241"],"z":["11791"],"p":["WBE"]}}},
-{"s":"SPANISH ACTION LEAGUE OF ONONDAGA COUNTY","n":[["SPANISH ACTION LEAGUE OF ONONDAGA COUNTY INC",1]],"x":{"irs":{"r":1,"i":["161023352"],"z":["13204"]}}},
-{"s":"SPANISH AMERICAN CHRISTIAN CHURCH","n":[["SPANISH AMERICAN CHRISTIAN CHURCH INC",1]],"x":{"irs":{"r":1,"i":["112687729"],"z":["11233"]}}}
+{"s":"SPANISH ACTION LEAGUE OF ONONDAGA COUNTY","n":[["SPANISH ACTION LEAGUE OF ONONDAGA COUNTY INC",1]],"x":{"irs":{"r":1,"i":["161023352"],"z":["13204"]}}}
 ]}

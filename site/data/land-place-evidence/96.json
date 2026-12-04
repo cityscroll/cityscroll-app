@@ -2,7 +2,7 @@
   "schema": "cityscroll.land_place_evidence_shard.v1",
   "key": "96",
   "association_kind": "published_project_lot",
-  "generation_id": "01789648a70c8db1f3eab047ec5b33b85458189c2aa9dad1da5a422c7eb62bd8",
+  "generation_id": "81fb305315584db7122a96112ac660ea58ac014cfe296b56913f90678665e992",
   "project_count": 3,
   "projects": {
     "2020Q0240": {
@@ -210,11 +210,81 @@
       "bbl_association_state": "present",
       "valid_bbls": [
         "4063910001",
+        "4063910003",
+        "4063910022",
         "4063910024"
       ],
       "invalid_bbls": [],
       "bbls": {
         "4063910001": {
+          "layers": {
+            "borough": {
+              "status": "matched",
+              "ids": [
+                "4"
+              ]
+            },
+            "community_district": {
+              "status": "matched",
+              "ids": [
+                "Q07"
+              ]
+            },
+            "council_district": {
+              "status": "matched",
+              "ids": [
+                "20"
+              ]
+            },
+            "nta2020": {
+              "status": "matched",
+              "ids": [
+                "QN0706"
+              ]
+            },
+            "police_precinct": {
+              "status": "matched",
+              "ids": [
+                "109"
+              ]
+            }
+          }
+        },
+        "4063910003": {
+          "layers": {
+            "borough": {
+              "status": "matched",
+              "ids": [
+                "4"
+              ]
+            },
+            "community_district": {
+              "status": "matched",
+              "ids": [
+                "Q07"
+              ]
+            },
+            "council_district": {
+              "status": "matched",
+              "ids": [
+                "20"
+              ]
+            },
+            "nta2020": {
+              "status": "matched",
+              "ids": [
+                "QN0706"
+              ]
+            },
+            "police_precinct": {
+              "status": "matched",
+              "ids": [
+                "109"
+              ]
+            }
+          }
+        },
+        "4063910022": {
           "layers": {
             "borough": {
               "status": "matched",
@@ -287,30 +357,40 @@
         "borough": {
           "4": [
             "4063910001",
+            "4063910003",
+            "4063910022",
             "4063910024"
           ]
         },
         "community_district": {
           "Q07": [
             "4063910001",
+            "4063910003",
+            "4063910022",
             "4063910024"
           ]
         },
         "council_district": {
           "20": [
             "4063910001",
+            "4063910003",
+            "4063910022",
             "4063910024"
           ]
         },
         "nta2020": {
           "QN0706": [
             "4063910001",
+            "4063910003",
+            "4063910022",
             "4063910024"
           ]
         },
         "police_precinct": {
           "109": [
             "4063910001",
+            "4063910003",
+            "4063910022",
             "4063910024"
           ]
         }

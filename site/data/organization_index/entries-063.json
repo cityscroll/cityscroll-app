@@ -1,5 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":63,"first_ordinal":106191,"entries":[
-{"s":"NORTHEAST PARENT AND CHILD SOCIETY","n":[["NORTHEAST PARENT AND CHILD SOCIETY INC",1],["Northeast Parent and Child Society",1]],"x":{"ocp":{"r":1,"a":45699.15,"l":"2019-03-22","i":["20190315017"]},"irs":{"r":1,"i":["141646198"],"z":["12208"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":63,"first_ordinal":106193,"entries":[
 {"s":"NORTHEAST PAVING AND SEALCOAT","d":[["Northeast Paving and Sealcoat",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-65GID-CR"],"z":["12428"]}}},
 {"s":"NORTHEAST PIT RESCUE AND SANCTUARY","n":[["NORTHEAST PIT RESCUE AND SANCTUARY INC",1]],"x":{"irs":{"r":1,"i":["462866781"],"z":["13850"]}}},
 {"s":"NORTHEAST PLANNING GROUP","n":[["Northeast Planning Group Inc",1]],"x":{"sbs":{"r":1,"i":["101894"],"z":["11042"],"p":["MBE"]}}},
@@ -788,7 +787,7 @@
 {"s":"NV5 NEW YORK-ENGINEERS ARCHITECTS LANDSCAPE ARCHITECTS AND SURVEYORS","n":[["NV5 New York-Engineers, Architects, Landscape Architects and Surveyors",2]],"x":{"ocp":{"r":2,"a":53850000,"l":"2019-04-19","i":["20190412011","20180918025"]}}},
 {"s":"NV5 NEW YORK-ENGINEERS ARCHITECTS LANDSCAPE ARCHITECTURE","n":[["NV5 New York-Engineers Architects Landscape Architecture",1]],"x":{"ocp":{"r":1,"a":50000000,"l":"2025-06-25","i":["20250620003"]}}},
 {"s":"NV5 NEW YORK-ENGS ARCHS LANDSCAPE ARCHS AND SURVEYORS","n":[["NV5 New York-Engs, Archs, Landscape Archs and Surveyors",1]],"x":{"sca":{"r":1,"i":["NV5 NEW YORK-ENGS, ARCHS, LANDSCAPE ARCHS AND SURVEYORS"],"z":["10005"]}}},
-{"s":"NV5-MRCE JV","n":[["NV5-MRCE JV",4]],"x":{"ocp":{"r":1,"a":4000000,"l":"2024-04-29","i":["20240423103"]},"cbr":{"r":1,"a":2000000,"l":"2026-11-24","i":["CT185020278803476"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":5501500,"l":"2024-04-22","i":["CT1-850-20248806919"]},"dbe":{"r":1,"i":["NV5-MRCE JV"]}}},
+{"s":"NV5-MRCE JV","n":[["NV5-MRCE JV",5]],"x":{"ocp":{"r":2,"a":6000000,"l":"2026-12-02","i":["20261125015","20240423103"]},"cbr":{"r":1,"a":2000000,"l":"2026-11-24","i":["CT185020278803476"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":5501500,"l":"2024-04-22","i":["CT1-850-20248806919"]},"dbe":{"r":1,"i":["NV5-MRCE JV"]}}},
 {"s":"NV5-NAIK ENGINEERING JV","n":[["NV5-NAIK ENGINEERING JV",1]],"x":{"dbe":{"r":1,"i":["NV5-NAIK ENGINEERING JV"]}}},
 {"s":"NV5-NEW YORK ENGINEERS ARCHITECTS AND SURVEYORS","n":[["NV5-New York Engineers, Architects and Surveyors",1]],"x":{"ocp":{"r":1,"a":1000000,"l":"2017-10-12","i":["20171004013"]}}},
 {"s":"NV5-ZOFS JOINT VENTURE","n":[["NV5-ZOFS Joint Venture",3],["NV5-ZOFS JOINT VENTURE",1],["NV5-Zofs Joint Venture",1]],"x":{"ocp":{"r":3,"a":39988381.6,"l":"2023-07-19","i":["20230713110","20190204003","20180612005"]},"ppt":{"r":1,"a":16014314.96,"l":"2023-07-12","i":["CT1-826-20238808670"]},"dbe":{"r":1,"i":["NV5-ZOFS JOINT VENTURE"]}}},
@@ -1714,5 +1713,6 @@
 {"s":"OCEANVIEW 1 OWNER","n":[["OCEANVIEW 1 OWNER LLC",1]],"x":{"dbe":{"r":1,"i":["OCEANVIEW 1 OWNER LLC"]}}},
 {"s":"OCEANVIEW 2 OWNER","n":[["OCEANVIEW 2 OWNER LLC",1]],"x":{"dbe":{"r":1,"i":["OCEANVIEW 2 OWNER LLC"]}}},
 {"s":"OCEANVIEW BANGLADESH COMMUNITY","n":[["OCEANVIEW BANGLADESH COMMUNITY",1]],"x":{"irs":{"r":1,"i":["413577663"],"z":["11692"]}}},
-{"s":"OCEANVIEW HEYSON DEVELOPERS","n":[["OCEANVIEW HEYSON DEVELOPERS LLC",1]],"x":{"dbe":{"r":1,"i":["OCEANVIEW HEYSON DEVELOPERS LLC"]}}}
+{"s":"OCEANVIEW HEYSON DEVELOPERS","n":[["OCEANVIEW HEYSON DEVELOPERS LLC",1]],"x":{"dbe":{"r":1,"i":["OCEANVIEW HEYSON DEVELOPERS LLC"]}}},
+{"s":"OCEANVIEW HEYSON GP","n":[["OCEANVIEW HEYSON GP LLC",1]],"x":{"dbe":{"r":1,"i":["OCEANVIEW HEYSON GP LLC"]}}}
 ]}
