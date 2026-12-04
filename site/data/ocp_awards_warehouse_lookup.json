@@ -5,8 +5,8 @@
   "dataset_id": "qyyg-4tf5",
   "table_name": "ocp_recent_contract_awards",
   "mode": "bulk_warehouse",
-  "materialized_at": "2026-12-02T12:35:11.350Z",
-  "row_count": 54133,
+  "materialized_at": "2026-12-04T12:29:05.271Z",
+  "row_count": 54149,
   "replaces_live_fetch": {
     "worker": "worker/src/checkbook_lifecycle.mjs#fetchOcpAwardRows",
     "soda_dataset": "qyyg-4tf5",
@@ -158021,7 +158021,7 @@
       "short_title": "ENTREES, FRESH  AND  FROZEN, GENERAL POPULATION - DOC",
       "pin": "85701000702",
       "contract_amount": "104594.4",
-      "vendor_name": "BRUNO SPECIALTY FOODS INC"
+      "vendor_name": "Bruno Specialty Foods Inc"
     },
     {
       "request_id": "20100714027",
@@ -177871,7 +177871,7 @@
       "short_title": "KOSHER DINNERS FOR DOC",
       "pin": "8571100658",
       "contract_amount": "198085",
-      "vendor_name": "BRUNO SPECIALTY FOODS INC"
+      "vendor_name": "Bruno Specialty Foods Inc"
     },
     {
       "request_id": "20110803013",
@@ -238311,7 +238311,7 @@
       "short_title": "DINNERS, KOSHER, GLATT-DOC, SHELF STABLE",
       "pin": "8571500404",
       "contract_amount": "363834.99",
-      "vendor_name": "BRUNO SPECIALTY FOODS INC"
+      "vendor_name": "Bruno Specialty Foods Inc"
     },
     {
       "request_id": "20150416002",
@@ -257211,7 +257211,7 @@
       "short_title": "KOSHER  AND  PASSOVER FOODS",
       "pin": "8571600320",
       "contract_amount": "9392",
-      "vendor_name": "BRUNO SPECIALTY FOODS INC"
+      "vendor_name": "Bruno Specialty Foods Inc"
     },
     {
       "request_id": "20160502008",
@@ -258591,7 +258591,7 @@
       "short_title": "PROCESSED FRESH  AND  FROZEN MEATS, VEGETABLES, OTHER",
       "pin": "8571600305",
       "contract_amount": "27945",
-      "vendor_name": "BRUNO SPECIALTY FOODS INC"
+      "vendor_name": "Bruno Specialty Foods Inc"
     },
     {
       "request_id": "20160525024",
@@ -277761,7 +277761,7 @@
       "short_title": "KOSHER  AND  PASSOVER FOODS",
       "pin": "8571700232",
       "contract_amount": "359931.75",
-      "vendor_name": "BRUNO SPECIALTY FOODS INC"
+      "vendor_name": "Bruno Specialty Foods Inc"
     },
     {
       "request_id": "20170601007",
@@ -284371,7 +284371,7 @@
       "short_title": "SHELF - STABLE FOOD PRODUCTS II",
       "pin": "8571800019",
       "contract_amount": "28035",
-      "vendor_name": "BRUNO SPECIALTY FOODS INC"
+      "vendor_name": "Bruno Specialty Foods Inc"
     },
     {
       "request_id": "20170907007",
@@ -453831,7 +453831,7 @@
       "short_title": "85824Y0662: LOCALYTICS ANNUAL RENEWAL FY24",
       "pin": "85824W0073001",
       "contract_amount": "40286.37",
-      "vendor_name": "PrinceTech Incorporated"
+      "vendor_name": "Princetech Incorporated"
     },
     {
       "request_id": "20240318111",
@@ -457601,7 +457601,7 @@
       "short_title": "GrayKey Premier Licenses",
       "pin": "05624W0013001",
       "contract_amount": "214382.26",
-      "vendor_name": "PrinceTech Incorporated"
+      "vendor_name": "Princetech Incorporated"
     },
     {
       "request_id": "20240508116",
@@ -464221,7 +464221,7 @@
       "short_title": "DOC - Kosher - Passover Foods",
       "pin": "85724B0081003",
       "contract_amount": "918702.2",
-      "vendor_name": "BRUNO SPECIALTY FOODS INC"
+      "vendor_name": "Bruno Specialty Foods Inc"
     },
     {
       "request_id": "20240701103",
@@ -509541,7 +509541,7 @@
       "short_title": "GRAY KEY AND MAGNET LICENSES",
       "pin": "05626W0009001",
       "contract_amount": "231704",
-      "vendor_name": "PrinceTech Incorporated"
+      "vendor_name": "Princetech Incorporated"
     },
     {
       "request_id": "20251217031",
@@ -541342,14 +541342,174 @@
       "pin": "82627W0025001",
       "contract_amount": "462893",
       "vendor_name": "ePaul Dynamics Inc"
+    },
+    {
+      "request_id": "20261124036",
+      "start_date": "2026-12-02",
+      "agency_name": "Financial Information Services Agency",
+      "type_of_notice_description": "Award",
+      "short_title": "RedHat Subscriptions",
+      "pin": "127FY2700039",
+      "contract_amount": "60366.24",
+      "vendor_name": "SHI  International  Corp."
+    },
+    {
+      "request_id": "20261124051",
+      "start_date": "2026-12-02",
+      "agency_name": "Parks and Recreation",
+      "type_of_notice_description": "Award",
+      "short_title": "B073-125M Prospect Park, Brooklyn Lookout Hill Forest Restoration - Phase 1",
+      "pin": "84627W0007001",
+      "contract_amount": "752211",
+      "vendor_name": "Deborah Bradley Construction and Management Services, Inc."
+    },
+    {
+      "request_id": "20261125006",
+      "start_date": "2026-12-02",
+      "agency_name": "Financial Information Services Agency",
+      "type_of_notice_description": "Award",
+      "short_title": "RED SEAL SOFTWARE MAINTENANCE & SUPPORT SERVICES",
+      "pin": "127FY2700035",
+      "contract_amount": "25714",
+      "vendor_name": "CompCiti Business Solutions, Inc."
+    },
+    {
+      "request_id": "20261125015",
+      "start_date": "2026-12-02",
+      "agency_name": "Design and Construction",
+      "type_of_notice_description": "Award",
+      "short_title": "PW311S20A, RC for Geotechnical Engineering for Various Projects, Citywide",
+      "pin": "85023P0008001R001",
+      "contract_amount": "2000000",
+      "vendor_name": "NV5-MRCE JV"
+    },
+    {
+      "request_id": "20261125016",
+      "start_date": "2026-12-02",
+      "agency_name": "Design and Construction",
+      "type_of_notice_description": "Award",
+      "short_title": "EC-SEC27 Citywide Emergency Reconstruction of Sewers (PQL) ",
+      "pin": "85026B0097001",
+      "contract_amount": "25000000",
+      "vendor_name": "JLJ IV Enterprises Inc"
+    },
+    {
+      "request_id": "20261125017",
+      "start_date": "2026-12-02",
+      "agency_name": "Transportation",
+      "type_of_notice_description": "Award",
+      "short_title": "Furnish & Install Dynamic Message Signs",
+      "pin": "84126B0005001",
+      "contract_amount": "9473912",
+      "vendor_name": "Hylan Datacom & Electrical LLC"
+    },
+    {
+      "request_id": "20261125018",
+      "start_date": "2026-12-02",
+      "agency_name": "Dept. of Social Svcs/Human Resources Administration",
+      "type_of_notice_description": "Award",
+      "short_title": "Affordable Housing DSS Referred Households",
+      "pin": "06923P0027024",
+      "contract_amount": "567214935",
+      "vendor_name": "Settlement Housing Fund, Inc,"
+    },
+    {
+      "request_id": "20261125019",
+      "start_date": "2026-12-02",
+      "agency_name": "Administration for Children's Services",
+      "type_of_notice_description": "Award",
+      "short_title": "Homemaker Services",
+      "pin": "06821P8329KXLR002",
+      "contract_amount": "20486889",
+      "vendor_name": "The Dennelisse Corp"
+    },
+    {
+      "request_id": "20261125020",
+      "start_date": "2026-12-02",
+      "agency_name": "Administration for Children's Services",
+      "type_of_notice_description": "Award",
+      "short_title": "Homemaker Services",
+      "pin": "06821P8324KXLR002",
+      "contract_amount": "20746074",
+      "vendor_name": "CHDFS Inc"
+    },
+    {
+      "request_id": "20261125021",
+      "start_date": "2026-12-02",
+      "agency_name": "Administration for Children's Services",
+      "type_of_notice_description": "Award",
+      "short_title": "Community Partnerships Est New York Brooklyn 05",
+      "pin": "06826P0001006",
+      "contract_amount": "1537500",
+      "vendor_name": "Good Shepherd Services"
+    },
+    {
+      "request_id": "20261125022",
+      "start_date": "2026-12-02",
+      "agency_name": "Dept. of Social Svcs/Human Resources Administration",
+      "type_of_notice_description": "Award",
+      "short_title": "BPO Paint Supplies",
+      "pin": "06927W0013001",
+      "contract_amount": "50000",
+      "vendor_name": "Simbio USA Inc"
+    },
+    {
+      "request_id": "20261125023",
+      "start_date": "2026-12-02",
+      "agency_name": "Transportation",
+      "type_of_notice_description": "Award",
+      "short_title": "Steel Posts",
+      "pin": "84127W0010001",
+      "contract_amount": "1500000",
+      "vendor_name": "General Foundries Inc"
+    },
+    {
+      "request_id": "20261125029",
+      "start_date": "2026-12-03",
+      "agency_name": "Fire Department",
+      "type_of_notice_description": "Award",
+      "short_title": "Various Lumber and Building Materials - Randall's Island Fire Academy",
+      "pin": "05727W0025001",
+      "contract_amount": "95000",
+      "vendor_name": "Aldoray & Associates Corp"
+    },
+    {
+      "request_id": "20261125041",
+      "start_date": "2026-12-03",
+      "agency_name": "Dept. of Social Svcs/Human Resources Administration",
+      "type_of_notice_description": "Award",
+      "short_title": "Consulting Services",
+      "pin": "06925G0019001R001",
+      "contract_amount": "380000",
+      "vendor_name": "Synaptein Solutions Inc"
+    },
+    {
+      "request_id": "20261127007",
+      "start_date": "2026-12-03",
+      "agency_name": "Administration for Children's Services",
+      "type_of_notice_description": "Award",
+      "short_title": "Homemaker Services Renewal #2",
+      "pin": "06821P8327KXLR002",
+      "contract_amount": "20944239",
+      "vendor_name": "Richmond Home Need Services Inc"
+    },
+    {
+      "request_id": "20261127009",
+      "start_date": "2026-12-03",
+      "agency_name": "Police Department",
+      "type_of_notice_description": "Award",
+      "short_title": "Electrical Installations and Repairs for the Bronx",
+      "pin": "05626W0019001",
+      "contract_amount": "722702",
+      "vendor_name": "Empire State Electric Maintenance & Data Corp"
     }
   ],
   "source_snapshot": {
-    "snapshot_date": "2026-12-02",
-    "source_snapshot_hash": "dd631a83e10935e0543937c9c638af9fefe36bb0a427089205379cd3d2ead8bd",
-    "source_row_count": 54139,
-    "source_receipt": "ocp-recent-contract-awards_2026-12-02.json",
-    "exported_row_count": 54139,
+    "snapshot_date": "2026-12-04",
+    "source_snapshot_hash": "5589b730d3b1644dcbd13d7a5a8ecca9a178a6b69c430aff1d09faf005ea762c",
+    "source_row_count": 54155,
+    "source_receipt": "ocp-recent-contract-awards_2026-12-04.json",
+    "exported_row_count": 54155,
     "limited": false
   }
 }

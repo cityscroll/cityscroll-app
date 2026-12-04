@@ -52,6 +52,7 @@ from playwright.sync_api import Page, Route, sync_playwright
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "test" / "functional" / "assets"))
 from a11y_gate import failing_violations  # noqa: E402
+from land_map_specimens import find_unmapped_project_id, install_point_masking  # noqa: E402
 from land_map_visual_parity_receipt import diff_receipts, normalize_receipt  # noqa: E402
 
 BASE = os.environ.get("CROL_BASE", "http://127.0.0.1:8000/").rstrip("/")
@@ -79,6 +80,8 @@ def install_routes(page: Page, *, block_projection: bool = False) -> None:
             route.fulfill(status=404, body="")
 
     page.route(f"{BASE}/capabilities/*", capability_module)
+    # Registered before the block route below, so a blocked projection stays blocked.
+    install_point_masking(page)
     if block_projection:
         page.route(f"**/*{PROJECTION}*", lambda route: route.abort("failed"))
     page.route(
@@ -407,6 +410,14 @@ def main() -> None:
     failures: list[str] = []
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True)
+        # The fixtures need an unmapped project in the default scope. When every row has a
+        # marker, this masks one row's point for every page of the run (see land_map_specimens).
+        context, probe = new_page(browser, "wide")
+        try:
+            visit(probe, "/browse/zoning/?view=map")
+            find_unmapped_project_id(probe)
+        finally:
+            context.close()
         baseline_total = default_total(browser)
         fixtures = [capture_fixture(browser, fixture, baseline_total, failures) for fixture in MANIFEST["fixtures"]]
         browser.close()

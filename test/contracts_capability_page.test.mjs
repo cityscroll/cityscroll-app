@@ -110,8 +110,11 @@ test("open rows carry the capability's titles, identifiers, deadlines and agency
   // The first open row is whichever solicitation currently closes soonest, so its deadline
   // and agency are read from the snapshot rather than pinned to one record.
   assert.match(html, new RegExp(`Responses due ${contractsDeadline(SNAPSHOT.notices[0].due_date).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`));
-  assert.ok(first.agency_href, "the first open row links its agency");
-  assert.ok(html.includes(`href="${first.agency_href}"`));
+  // Whether a given solicitation's agency resolves to a registered agency page rotates with the
+  // open population, so assert the property over the rows rather than over the first one.
+  const linked = result.results.filter((row) => row.agency_href);
+  assert.ok(linked.length > 0, "open rows link the agencies the registry resolves");
+  for (const row of linked) assert.ok(html.includes(`href="${row.agency_href}"`));
   const audit = auditCapabilityHtml(html, { route: "/browse/contracts/", requireShellMarker: true });
   assert.deepEqual(audit.failures, []);
   assert.ok(audit.bytes <= DEFAULT_MAX_HTML_BYTES);

@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":51,"first_ordinal":86068,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":51,"first_ordinal":86069,"entries":[
 {"s":"LIFE FORCE ARTS","n":[["LIFE FORCE ARTS INC",1]],"x":{"irs":{"r":1,"i":["461908996"],"z":["11217"]}}},
 {"s":"LIFE FORCE MEDIA FOR YOUTH","n":[["LIFE FORCE MEDIA FOR YOUTH INC",1]],"x":{"irs":{"r":1,"i":["133721136"],"z":["10031"]}}},
 {"s":"LIFE FORCE WOMEN FIGHTING AIDS","n":[["LIFE FORCE WOMEN FIGHTING AIDS, INC.",1]],"x":{"ocp":{"r":1,"a":47000,"l":"2005-03-16","i":["20050309009"]}}},

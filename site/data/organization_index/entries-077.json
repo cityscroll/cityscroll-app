@@ -1,4 +1,6 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":77,"first_ordinal":130108,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":77,"first_ordinal":130107,"entries":[
+{"s":"SHOE DISCOUNT","n":[["SHOE DISCOUNT CORP",1]],"x":{"irs":{"r":1,"i":["474797015"],"z":["11206"]}}},
+{"s":"SHOE4AFRICA","n":[["SHOE4AFRICA INC",1]],"x":{"irs":{"r":1,"i":["020766269"],"z":["10008"]}}},
 {"s":"SHOEMARS","d":[["Shoemars",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["368610"],"z":["11746"],"p":["MBE"]}}},
 {"s":"SHOES FOR ALL","n":[["SHOES FOR ALL",1]],"x":{"irs":{"r":1,"i":["274615288"],"z":["11561"]}}},
 {"s":"SHOES OFF MEDIA","n":[["Shoes Off Media LLC",1]],"x":{"sbs":{"r":1,"i":["373564"],"z":["10025"],"p":["MBE","WBE"]}}},
@@ -631,7 +633,7 @@
 {"s":"SIMASOH-NANI INTERNATIONAL","n":[["SIMASOH-NANI INTERNATIONAL",1]],"x":{"irs":{"r":1,"i":["271462287"],"z":["10468"]}}},
 {"s":"SIMBA SIMBI","n":[["SIMBA SIMBI LLC",1]],"x":{"dbe":{"r":1,"i":["SIMBA SIMBI LLC"]}}},
 {"s":"SIMBAT FOUNDATION","n":[["SIMBAT FOUNDATION",1]],"x":{"irs":{"r":1,"i":["272852979"],"z":["10018"]}}},
-{"s":"SIMBIO","n":[["SIMBIO USA INC",77],["Simbio USA Inc.",27],["Simbio USA Inc",8],["SimBio USA, Inc.",1],["Simbio USA, Inc.",1]],"x":{"ocp":{"r":36,"a":7639536.11,"l":"2026-10-27","c":36,"i":["20261020026","20260922030","20260915023","20260824045","20260821018"]},"cbr":{"r":35,"a":6488370.28,"l":"2026-11-18","c":35,"i":["CT106920278803625","MA185720278803428","CT106920278803050","CT181620278802699","CT181620278802475"],"m":["Hispanic American"]},"ppt":{"r":29,"a":5755794.18,"l":"2026-05-23","c":29,"i":["CT1-068-20268807551","CT1-057-20268804645","CT1-846-20268804656","CT1-057-20268803522","CT1-069-20268803095"]},"cbv":{"r":12,"l":"2026-11-18","c":12,"i":["CT106920278803625","MA185720278803428","CT106920278803050","CT181620278802699","CT181620278802475"],"m":["Hispanic American"]},"dbe":{"r":1,"i":["SIMBIO USA INC"]},"sbs":{"r":1,"i":["1159"],"z":["33129"],"p":["MBE","WBE"]}}},
+{"s":"SIMBIO","n":[["SIMBIO USA INC",77],["Simbio USA Inc.",27],["Simbio USA Inc",9],["SimBio USA, Inc.",1],["Simbio USA, Inc.",1]],"x":{"ocp":{"r":37,"a":7689536.11,"l":"2026-12-02","c":37,"i":["20261125022","20261020026","20260922030","20260915023","20260824045"]},"cbr":{"r":35,"a":6488370.28,"l":"2026-11-18","c":35,"i":["CT106920278803625","MA185720278803428","CT106920278803050","CT181620278802699","CT181620278802475"],"m":["Hispanic American"]},"ppt":{"r":29,"a":5755794.18,"l":"2026-05-23","c":29,"i":["CT1-068-20268807551","CT1-057-20268804645","CT1-846-20268804656","CT1-057-20268803522","CT1-069-20268803095"]},"cbv":{"r":12,"l":"2026-11-18","c":12,"i":["CT106920278803625","MA185720278803428","CT106920278803050","CT181620278802699","CT181620278802475"],"m":["Hispanic American"]},"dbe":{"r":1,"i":["SIMBIO USA INC"]},"sbs":{"r":1,"i":["1159"],"z":["33129"],"p":["MBE","WBE"]}}},
 {"s":"SIMCHA AND RACHEL HYMAN FOUNDATION","n":[["SIMCHA AND RACHEL HYMAN FOUNDATION",1]],"x":{"irs":{"r":1,"i":["846780179"],"z":["10901"]}}},
 {"s":"SIMCHA AND SHAINDY REGAL FOUNDATION","n":[["SIMCHA AND SHAINDY REGAL FOUNDATION",1]],"x":{"irs":{"r":1,"i":["844786186"],"z":["10314"]}}},
 {"s":"SIMCHA BINEM","n":[["SIMCHA BINEM INC",1]],"x":{"irs":{"r":1,"i":["472786148"],"z":["11219"]}}},
@@ -1684,6 +1686,5 @@
 {"s":"SMITHTOWN SCHOOLS ADMINISTRATORS ASSOCIATION","n":[["SMITHTOWN SCHOOLS ADMINISTRATORS ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["263536601"],"z":["11780"]}}},
 {"s":"SMITHTOWN STITCHERS","n":[["SMITHTOWN STITCHERS INC",1]],"x":{"irs":{"r":1,"i":["112814524"],"z":["11787"]}}},
 {"s":"SMITHTOWN TEACHERS ASSOCIATION BENEFIT FUND","n":[["SMITHTOWN TEACHERS ASSOCIATION BENEFIT FUND",1]],"x":{"irs":{"r":1,"i":["112475224"],"z":["11787"]}}},
-{"s":"SMITHTOWN TOWNSHIP ARTS COUNCIL","n":[["SMITHTOWN TOWNSHIP ARTS COUNCIL INC",1]],"x":{"irs":{"r":1,"i":["112266741"],"z":["11780"]}}},
-{"s":"SMITHTOWN TOWNSHIP EMERGENCY FOOD PANTRY","n":[["SMITHTOWN TOWNSHIP EMERGENCY FOOD PANTRY",1]],"x":{"irs":{"r":1,"i":["112725555"],"z":["11787"]}}}
+{"s":"SMITHTOWN TOWNSHIP ARTS COUNCIL","n":[["SMITHTOWN TOWNSHIP ARTS COUNCIL INC",1]],"x":{"irs":{"r":1,"i":["112266741"],"z":["11780"]}}}
 ]}

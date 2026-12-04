@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":50,"first_ordinal":84409,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":50,"first_ordinal":84410,"entries":[
 {"s":"LAUREN LOVETTE STUDIO","n":[["LAUREN LOVETTE STUDIO INC",1]],"x":{"irs":{"r":1,"i":["871941351"],"z":["10520"]}}},
 {"s":"LAUREN MEDIA GROUP","n":[["Lauren Media Group, LLC",1]],"x":{"sbs":{"r":1,"i":["308676"],"z":["11434"],"p":["MBE","WBE"]}}},
 {"s":"LAUREN PEYTON LOVE FOR LIFE FOUNDATION","n":[["LAUREN PEYTON LOVE FOR LIFE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["383673239"],"z":["10310"]}}},

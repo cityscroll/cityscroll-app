@@ -14,11 +14,11 @@
   ],
   "denominator": {
     "eligible_projects": 237,
-    "eligible_project_lots": 50630
+    "eligible_project_lots": 50918
   },
   "counts": {
-    "projects_with_conditions": 34,
-    "conditions": 158,
+    "projects_with_conditions": 35,
+    "conditions": 161,
     "rejected": 4
   },
   "specimens": {

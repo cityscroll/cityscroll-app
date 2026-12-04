@@ -1,4 +1,14 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":17,"first_ordinal":28361,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":17,"first_ordinal":28352,"entries":[
+{"s":"CHELSEA FUND FOR EDUCATION","n":[["CHELSEA FUND FOR EDUCATION INC",1]],"x":{"irs":{"r":1,"i":["133547520"],"z":["10011"]}}},
+{"s":"CHELSEA LEAF NORTH HOUSING DEVELOPMENT FUND","n":[["CHELSEA LEAF NORTH HOUSING DEVELOPMENT FUND CORPORATION",1]],"x":{"irs":{"r":1,"i":["611712514"],"z":["10010"]}}},
+{"s":"CHELSEA LEAF SOUTH HOUSING DEVELOPMENT FUND","n":[["CHELSEA LEAF SOUTH HOUSING DEVELOPMENT FUND CORPORATION",1]],"x":{"irs":{"r":1,"i":["472812918"],"z":["10010"]}}},
+{"s":"CHELSEA LIGHTING NYC","n":[["Chelsea Lighting NYC, LLC",1]],"x":{"dol":{"r":1,"i":["26-64a41-cr"],"z":["10122"]}}},
+{"s":"CHELSEA LOVE COLLECTIVE","n":[["CHELSEA LOVE COLLECTIVE INC",1]],"x":{"irs":{"r":1,"i":["422036419"],"z":["10001"]}}},
+{"s":"CHELSEA MUSIC FESTIVAL","n":[["CHELSEA MUSIC FESTIVAL CORPORATION",1]],"x":{"irs":{"r":1,"i":["452473321"],"z":["10025"]}}},
+{"s":"CHELSEA OFFICE SYSTEMS","n":[["Chelsea Office Systems, Inc.",1]],"x":{"sbs":{"r":1,"i":["1990"],"z":["10010"],"p":["WBE"]}}},
+{"s":"CHELSEA OPERA","n":[["CHELSEA OPERA INC",1]],"x":{"irs":{"r":1,"i":["201965815"],"z":["10113"]}}},
+{"s":"CHELSEA PIERS FOUNDATION","n":[["CHELSEA PIERS FOUNDATION",1]],"x":{"irs":{"r":1,"i":["133991838"],"z":["10011"]}}},
+{"s":"CHELSEA PIERS L P","n":[["CHELSEA PIERS L.P.",1]],"x":{"dbe":{"r":1,"i":["CHELSEA PIERS L.P."]}}},
 {"s":"CHELSEA POLICY INSTITUTE","n":[["CHELSEA POLICY INSTITUTE",1]],"x":{"irs":{"r":1,"i":["873197935"],"z":["10001"]}}},
 {"s":"CHELSEA RESIDENCE","n":[["CHELSEA RESIDENCE LP",1]],"x":{"dbe":{"r":1,"i":["CHELSEA RESIDENCE LP"]}}},
 {"s":"CHELSEA SCHOOL OF FINE ART","n":[["CHELSEA SCHOOL OF FINE ART",1]],"x":{"irs":{"r":1,"i":["510152330"],"z":["12720"]}}},
@@ -1730,14 +1740,5 @@
 {"s":"CHURCH OF GOD AND SAINTS OF CHRIST","n":[["CHURCH OF GOD AND SAINTS OF CHRIST",7]],"x":{"irs":{"r":7,"i":["112589280","141766881","237295693","237295703","237295705","237295707","450489850"],"z":["11203","11220","11225","13903","14212","14609","14612"]}}},
 {"s":"CHURCH OF GOD BLESSED SHILOH","n":[["CHURCH OF GOD BLESSED SHILOH INC",1]],"x":{"irs":{"r":1,"i":["205090381"],"z":["10459"]}}},
 {"s":"CHURCH OF GOD BY FAITH","n":[["CHURCH OF GOD BY FAITH",4]],"x":{"irs":{"r":4,"i":["581901489","581901490","581901494","581901495"],"z":["12550","14456","14551"]}}},
-{"s":"CHURCH OF GOD BY FAITH 1","n":[["CHURCH OF GOD BY FAITH 1",1]],"x":{"irs":{"r":1,"i":["581901491"],"z":["14608"]}}},
-{"s":"CHURCH OF GOD CHRIST IS MY SHEPHERD","n":[["CHURCH OF GOD CHRIST IS MY SHEPHERD INC",1]],"x":{"irs":{"r":1,"i":["262492488"],"z":["11236"]}}},
-{"s":"CHURCH OF GOD DELIVERANCE IN CHRIST JESUS","n":[["CHURCH OF GOD DELIVERANCE IN CHRIST JESUS INCORPORATED",1]],"x":{"irs":{"r":1,"i":["113232329"],"z":["11226"]}}},
-{"s":"CHURCH OF GOD DELIVERANCE TEMPLE OF LIVING GOD","n":[["CHURCH OF GOD DELIVERANCE TEMPLE OF LIVING GOD INC",1]],"x":{"irs":{"r":1,"i":["371606147"],"z":["11212"]}}},
-{"s":"CHURCH OF GOD DELIVERANCE THROUGH CHRIST CHURCH","n":[["CHURCH OF GOD DELIVERANCE THROUGH CHRIST CHURCH",1]],"x":{"irs":{"r":1,"i":["141737234"],"z":["12206"]}}},
-{"s":"CHURCH OF GOD DIVINE OUTREACH","n":[["CHURCH OF GOD DIVINE OUTREACH INC",1]],"x":{"irs":{"r":1,"i":["113319362"],"z":["11206"]}}},
-{"s":"CHURCH OF GOD FAITH IN CHRIST","n":[["CHURCH OF GOD FAITH IN CHRIST",1]],"x":{"irs":{"r":1,"i":["113382239"],"z":["11226"]}}},
-{"s":"CHURCH OF GOD FAITH IN CHRIST OF NAPLES","n":[["CHURCH OF GOD FAITH IN CHRIST OF NAPLES",1]],"x":{"irs":{"r":1,"i":["920192111"],"z":["11226"]}}},
-{"s":"CHURCH OF GOD FAITH IN JESUS CHRISTTRAINING CENTER","n":[["CHURCH OF GOD FAITH IN JESUS CHRISTTRAINING CENTER",1]],"x":{"irs":{"r":1,"i":["205641027"],"z":["11203"]}}},
-{"s":"CHURCH OF GOD FOUNTAIN OF LIFE","n":[["CHURCH OF GOD FOUNTAIN OF LIFE",1]],"x":{"irs":{"r":1,"i":["161244146"],"z":["14213"]}}}
+{"s":"CHURCH OF GOD BY FAITH 1","n":[["CHURCH OF GOD BY FAITH 1",1]],"x":{"irs":{"r":1,"i":["581901491"],"z":["14608"]}}}
 ]}

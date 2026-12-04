@@ -1,4 +1,16 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":19,"first_ordinal":31666,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":19,"first_ordinal":31655,"entries":[
+{"s":"CLINTON YOUTH FOUNDATION","n":[["CLINTON YOUTH FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["150590837"],"z":["13323"]}}},
+{"s":"CLINTON YOUTH SOFTBALL","n":[["CLINTON YOUTH SOFTBALL INC",1]],"x":{"irs":{"r":1,"i":["932171772"],"z":["13323"]}}},
+{"s":"CLINTON-HENRY HOUSING DEVELOPMENT FUND","n":[["CLINTON-HENRY HOUSING DEVELOPMENT FUND CORP",1]],"x":{"irs":{"r":1,"i":["133619108"],"z":["10009"]}}},
+{"s":"CLIO FILM","n":[["CLIO FILM LTD",1]],"x":{"irs":{"r":1,"i":["133160002"],"z":["10023"]}}},
+{"s":"CLIO PRODUCTIONS","n":[["CLIO PRODUCTIONS INC",1]],"x":{"irs":{"r":1,"i":["871304682"],"z":["14221"]}}},
+{"s":"CLIONAS FOUNDATION","n":[["CLIONAS FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["993621740"],"z":["10024"]}}},
+{"s":"CLIPLIGHT THEATER","n":[["CLIPLIGHT THEATER COMPANY INC",1]],"x":{"irs":{"r":1,"i":["262560102"],"z":["10036"]}}},
+{"s":"CLIPMODE CONNECT","n":[["CLIPMODE CONNECT INCORPORATED",1]],"x":{"irs":{"r":1,"i":["852654677"],"z":["11691"]}}},
+{"s":"CLIQUISH ACADEMIC ENRICHMENT","n":[["CLIQUISH ACADEMIC ENRICHMENT CORP",1]],"x":{"irs":{"r":1,"i":["993654265"],"z":["11236"]}}},
+{"s":"CLIVE BARNES FOUNDATION","n":[["CLIVE BARNES FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["271350106"],"z":["10150"]}}},
+{"s":"CLIVE J DAVIS FOUNDATION","n":[["CLIVE J DAVIS FOUNDATION",1]],"x":{"irs":{"r":1,"i":["137079336"],"z":["10019"]}}},
+{"s":"CLM VENTURE CAPITAL","n":[["CLM Venture Capital Corporation",1]],"x":{"sbs":{"r":1,"i":["395191"],"z":["11422"],"p":["MBE"]}}},
 {"s":"CLNY ALLIANCE","n":[["CLNY ALLIANCE INC",1]],"x":{"irs":{"r":1,"i":["463146870"],"z":["11590"]}}},
 {"s":"CLOE LUV","n":[["Cloe Luv LLC",1]],"x":{"sbs":{"r":1,"i":["104021"],"z":["11217"],"p":["MBE","WBE"]}}},
 {"s":"CLOONEY FOUNDATION FOR JUSTICE","n":[["CLOONEY FOUNDATION FOR JUSTICE",1]],"x":{"irs":{"r":1,"i":["813006634"],"z":["10016"]}}},
@@ -1617,12 +1629,5 @@
 {"s":"COMMUNITY HOPE BUILDERS SUPPORT COR PORATION","n":[["COMMUNITY HOPE BUILDERS SUPPORT COR PORATION",1]],"x":{"irs":{"r":1,"i":["881620102"],"z":["14204"]}}},
 {"s":"COMMUNITY HOPE FOUNDATION","n":[["COMMUNITY HOPE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["853783524"],"z":["11413"]}}},
 {"s":"COMMUNITY HOPE HOUSE","n":[["COMMUNITY HOPE HOUSE INC",1]],"x":{"irs":{"r":1,"i":["832179836"],"z":["12144"]}}},
-{"s":"COMMUNITY HOSE COMPANY OF CLINTON HEIGHTS NEW YORK","n":[["COMMUNITY HOSE COMPANY OF CLINTON HEIGHTS NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["146017794"],"z":["12144"]}}},
-{"s":"COMMUNITY HOSPICE FOUNDATION","n":[["COMMUNITY HOSPICE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["222692940"],"z":["12205"]}}},
-{"s":"COMMUNITY HOUSE HDFC","n":[["COMMUNITY HOUSE HDFC INC",1]],"x":{"dbe":{"r":1,"i":["COMMUNITY HOUSE HDFC INC"]}}},
-{"s":"COMMUNITY HOUSE HOUSING DEVELOPMENT FUND","n":[["COMMUNITY HOUSE HOUSING DEVELOPMENT FUND COMPANY INC",3],["Community House Housing Development Fund Company Inc",2]],"x":{"ocp":{"r":2,"a":4225728,"l":"2025-07-10","i":["20250707008","20190627021"]},"cbr":{"r":1,"a":2570237.5,"l":"2025-07-03","i":["CT106920268800066"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":2570237.5,"l":"2025-07-03","i":["CT1-069-20268800066"]},"irs":{"r":1,"i":["113401318"],"z":["11215"]}}},
-{"s":"COMMUNITY HOUSE OF PRAYER OF APOSTOLIC FAITH","n":[["COMMUNITY HOUSE OF PRAYER OF APOSTOLIC FAITH INC",1]],"x":{"irs":{"r":1,"i":["113032826"],"z":["11212"]}}},
-{"s":"COMMUNITY HOUSING ADVOCACY TEAM","n":[["COMMUNITY HOUSING ADVOCACY TEAM INC",1]],"x":{"irs":{"r":1,"i":["994380977"],"z":["11801"]}}},
-{"s":"COMMUNITY HOUSING FUND","n":[["COMMUNITY HOUSING FUND LLC",1]],"x":{"irs":{"r":1,"i":["853731569"],"z":["10005"]}}},
-{"s":"COMMUNITY HOUSING INITIATIVES PROGRAMMATIC ALTERNATIVE SHELTERS","n":[["COMMUNITY HOUSING INITIATIVES & PROGRAMMATIC ALTERNATIVE SHELTERS",1]],"x":{"irs":{"r":1,"i":["475203682"],"z":["10010"]}}}
+{"s":"COMMUNITY HOSE COMPANY OF CLINTON HEIGHTS NEW YORK","n":[["COMMUNITY HOSE COMPANY OF CLINTON HEIGHTS NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["146017794"],"z":["12144"]}}}
 ]}

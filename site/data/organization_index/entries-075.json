@@ -1,4 +1,6 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":75,"first_ordinal":126603,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":75,"first_ordinal":126602,"entries":[
+{"s":"SARADA RAMAKRISHNA VIVEKANANDA ASSOCIATION OF AMERICA","n":[["SARADA RAMAKRISHNA VIVEKANANDA ASSOCIATION OF AMERICA",1]],"x":{"irs":{"r":1,"i":["133240952"],"z":["12083"]}}},
+{"s":"SARAFIAN CHARITABLE FUND","n":[["SARAFIAN CHARITABLE FUND",1]],"x":{"irs":{"r":1,"i":["866446260"],"z":["10023"]}}},
 {"s":"SARAH ABDALLAH DESIGNS","n":[["Sarah Abdallah Designs, LLC",1]],"x":{"sbs":{"r":1,"i":["332168"],"z":["10010"],"p":["WBE"]}}},
 {"s":"SARAH AND DANIEL RUEVEN FOUNDATION","n":[["SARAH AND DANIEL RUEVEN FOUNDATION",1]],"x":{"irs":{"r":1,"i":["833943012"],"z":["10022"]}}},
 {"s":"SARAH AND SAM GINSBERG FOUNDATION","n":[["SARAH AND SAM GINSBERG FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["510295401"],"z":["11559"]}}},
@@ -306,7 +308,7 @@
 {"s":"SAVANNAH PIG RESCUE","n":[["SAVANNAH PIG RESCUE",1]],"x":{"irs":{"r":1,"i":["822037843"],"z":["13146"]}}},
 {"s":"SAVANNAH SERVICES","n":[["Savannah Services LLC",1]],"x":{"sbs":{"r":1,"i":["387289"],"z":["11705"],"p":["MBE"]}}},
 {"s":"SAVANNAHS ANIMAL RESCUE FOUNDATION","n":[["SAVANNAHS ANIMAL RESCUE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["334091381"],"z":["12306"]}}},
-{"s":"SAVANT FINANCIAL TECHNOLOGIES","n":[["SAVANT FINANCIAL TECHNOLOGIES INC",52],["Savant Financial Technologies Inc.",20],["SAVANT FINANCIAL TECHNOLOGIES INC.",1],["Savant Financial Technologies, Inc.",1]],"x":{"ocp":{"r":20,"a":12742703.5,"l":"2026-10-20","c":20,"i":["20261013033","20260824028","20260523014","20260514015","20260420047"]},"cbr":{"r":23,"a":4394306.07,"l":"2026-10-13","c":23,"i":["CT105620278803358","CT126020278802481","CT106820278802073","CT184620268807857","CT106920268806731"],"m":["Asian American"]},"ppt":{"r":18,"a":13021103.58,"l":"2026-05-21","c":18,"i":["CT1-846-20268807857","CT1-069-20268806731","CT1-057-20268807074","CT1-069-20268805755","CT1-069-20268804191"]},"cbv":{"r":11,"l":"2026-10-13","c":11,"i":["CT105620278803358","CT126020278802481","CT106820278802073","CT184620268807857","CT106920268806731"],"m":["Asian American"]},"dbe":{"r":1,"i":["SAVANT FINANCIAL TECHNOLOGIES INC."]},"sbs":{"r":1,"i":["360684"],"z":["10018"],"p":["MBE","WBE"]}}},
+{"s":"SAVANT FINANCIAL TECHNOLOGIES","n":[["SAVANT FINANCIAL TECHNOLOGIES INC",54],["Savant Financial Technologies Inc.",20],["SAVANT FINANCIAL TECHNOLOGIES INC.",1],["Savant Financial Technologies, Inc.",1]],"x":{"ocp":{"r":20,"a":12742703.5,"l":"2026-10-20","c":20,"i":["20261013033","20260824028","20260523014","20260514015","20260420047"]},"cbr":{"r":24,"a":4842949.27,"l":"2026-12-02","c":24,"i":["CT106920278803132","CT105620278803358","CT126020278802481","CT106820278802073","CT184620268807857"],"m":["Asian American"]},"ppt":{"r":18,"a":13021103.58,"l":"2026-05-21","c":18,"i":["CT1-846-20268807857","CT1-069-20268806731","CT1-057-20268807074","CT1-069-20268805755","CT1-069-20268804191"]},"cbv":{"r":12,"l":"2026-12-02","c":12,"i":["CT106920278803132","CT105620278803358","CT126020278802481","CT106820278802073","CT184620268807857"],"m":["Asian American"]},"dbe":{"r":1,"i":["SAVANT FINANCIAL TECHNOLOGIES INC."]},"sbs":{"r":1,"i":["360684"],"z":["10018"],"p":["MBE","WBE"]}}},
 {"s":"SAVANT GARDE INSTITUTE","n":[["SAVANT GARDE INSTITUTE LTD",1]],"x":{"irs":{"r":1,"i":["112532145"],"z":["11901"]}}},
 {"s":"SAVATREE","n":[["SAVATREE LLC",1],["Savatree, LLC",1]],"x":{"cbr":{"r":1,"a":212284,"l":"2025-08-20","i":["CT184620268800850"],"m":["Non-M/WBE"]},"dol":{"r":1,"i":["24-64E7F-CR"],"z":["10507"]}}},
 {"s":"SAVE 1 MORE 4 CHRIST - ALL NATIONS REHOBOTH","n":[["SAVE 1 MORE 4 CHRIST - ALL NATIONS REHOBOTH INC",1]],"x":{"irs":{"r":1,"i":["204587392"],"z":["10459"]}}},
@@ -1737,7 +1739,5 @@
 {"s":"SEGEL FAMILY FOUNDATION","n":[["SEGEL FAMILY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["833478993"],"z":["11210"]}}},
 {"s":"SEGER COMMUNICATIONS","n":[["Seger Communications, Inc.",1]],"x":{"dol":{"r":1,"i":["25-64KXJ-CR"],"z":["14221"]}}},
 {"s":"SEGILAS YISROEL","n":[["SEGILAS YISROEL",1]],"x":{"irs":{"r":1,"i":["141810395"],"z":["11211"]}}},
-{"s":"SEGUE FOUNDATION","n":[["SEGUE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["132918236"],"z":["10012"]}}},
-{"s":"SEGUIDORES DE JESUS","n":[["SEGUIDORES DE JESUS",1]],"x":{"irs":{"r":1,"i":["204575353"],"z":["11722"]}}},
-{"s":"SEGUIN LAND SURVEYING","n":[["SeGuin Land Surveying, PLLC",1]],"x":{"dol":{"r":1,"i":["26-668KZ-CR"],"z":["13037"]}}}
+{"s":"SEGUE FOUNDATION","n":[["SEGUE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["132918236"],"z":["10012"]}}}
 ]}

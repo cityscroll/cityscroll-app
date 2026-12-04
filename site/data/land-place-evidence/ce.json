@@ -2,7 +2,7 @@
   "schema": "cityscroll.land_place_evidence_shard.v1",
   "key": "ce",
   "association_kind": "published_project_lot",
-  "generation_id": "01789648a70c8db1f3eab047ec5b33b85458189c2aa9dad1da5a422c7eb62bd8",
+  "generation_id": "81fb305315584db7122a96112ac660ea58ac014cfe296b56913f90678665e992",
   "project_count": 2,
   "projects": {
     "2020K0444": {
@@ -363,16 +363,73 @@
     },
     "2023R0259": {
       "association_kind": "published_project_lot",
-      "bbl_association_state": "absent_from_index",
-      "valid_bbls": [],
+      "bbl_association_state": "present",
+      "valid_bbls": [
+        "5008660382"
+      ],
       "invalid_bbls": [],
-      "bbls": {},
+      "bbls": {
+        "5008660382": {
+          "layers": {
+            "borough": {
+              "status": "matched",
+              "ids": [
+                "5"
+              ]
+            },
+            "community_district": {
+              "status": "matched",
+              "ids": [
+                "R02"
+              ]
+            },
+            "council_district": {
+              "status": "matched",
+              "ids": [
+                "50"
+              ]
+            },
+            "nta2020": {
+              "status": "matched",
+              "ids": [
+                "SI0203"
+              ]
+            },
+            "police_precinct": {
+              "status": "matched",
+              "ids": [
+                "122"
+              ]
+            }
+          }
+        }
+      },
       "places": {
-        "borough": {},
-        "community_district": {},
-        "council_district": {},
-        "nta2020": {},
-        "police_precinct": {}
+        "borough": {
+          "5": [
+            "5008660382"
+          ]
+        },
+        "community_district": {
+          "R02": [
+            "5008660382"
+          ]
+        },
+        "council_district": {
+          "50": [
+            "5008660382"
+          ]
+        },
+        "nta2020": {
+          "SI0203": [
+            "5008660382"
+          ]
+        },
+        "police_precinct": {
+          "122": [
+            "5008660382"
+          ]
+        }
       },
       "publisher_geography": {
         "borough": "Staten Island",

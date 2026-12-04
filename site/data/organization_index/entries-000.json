@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":0,"first_ordinal":0,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":0,"first_ordinal":0,"entries":[
 {"s":"(THE) LAKE GROVE SCHOOL","n":[["(THE) LAKE GROVE SCHOOL",1]],"x":{"ocp":{"r":1,"a":468602,"l":"2005-12-28","i":["20051220021"]}}},
 {"s":"000 ARCHITECTURE","n":[["000 Architecture PLLC",1]],"x":{"sbs":{"r":1,"i":["377031"],"z":["10009"],"p":["MBE"]}}},
 {"s":"031449398","d":[["031449398",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["24-64EU6-CR"],"z":["13830"]}}},
@@ -1598,7 +1598,7 @@
 {"s":"800 ROCKAWAY HOUSING DEVELOPMENT FUND","n":[["800 ROCKAWAY HOUSING DEVELOPMENT FUND CORPORATION",1]],"x":{"irs":{"r":1,"i":["884348367"],"z":["10029"]}}},
 {"s":"803/05 EAST 182ND ST HOUSING DEVELOPMENT FUND","n":[["803/05 EAST 182ND ST HOUSING DEVELOPMENT FUND CORPORATION",1]],"x":{"dbe":{"r":1,"i":["803/05 EAST 182ND ST HOUSING DEVELOPMENT FUND CORPORATION"]}}},
 {"s":"8060 MAXIE ROAD","n":[["8060 MAXIE ROAD INC",1]],"x":{"irs":{"r":1,"i":["834365020"],"z":["11372"]}}},
-{"s":"808 E16 AM","n":[["808 E16 AM LLC",2]],"x":{"cbr":{"r":1,"a":94925.65,"l":"2026-03-13","i":["CT148420261411251"],"m":["Individuals and Others"]},"cbv":{"r":1,"l":"2026-03-13","i":["CT148420261411251"],"m":["Individuals and Others"]}}},
+{"s":"808 E16 AM","n":[["808 E16 AM LLC",1]],"x":{"cbr":{"r":1,"a":94925.65,"l":"2026-03-13","i":["CT148420261411251"],"m":["Individuals and Others"]}}},
 {"s":"809 SOLUTIONS","n":[["809 Solutions LLC",2],["809 SOLUTIONS LLC",1]],"x":{"sbs":{"r":1,"i":["10088"],"z":["10456"],"p":["MBE"]},"dol":{"r":1,"i":["26-9YFST-CR"],"z":["10461"]},"sca":{"r":1,"i":["809 SOLUTIONS LLC"],"z":["18015"]}}},
 {"s":"81 OLIVE","n":[["81 OLIVE INC",1]],"x":{"irs":{"r":1,"i":["395036619"],"z":["11211"]}}},
 {"s":"810 RIVER PARTNERES","n":[["810 RIVER PARTNERES LLC",1]],"x":{"dbe":{"r":1,"i":["810 RIVER PARTNERES LLC"]}}},
@@ -1784,5 +1784,6 @@
 {"s":"A AND A LINE AND WIRE","n":[["A  and  A Line  and  Wire Corp.",1]],"x":{"ocp":{"r":1,"a":10939.5,"l":"2008-07-03","i":["20080626002"]}}},
 {"s":"A AND A MOVING AND TRUCKING","n":[["A  and  A Moving and Trucking, Inc.",2]],"x":{"ocp":{"r":2,"a":3498000,"l":"2018-06-21","i":["20180615002","20180607022"]}}},
 {"s":"A AND B INSPECTION SERVICES","n":[["A and B Inspection Services Corp.",1]],"x":{"sbs":{"r":1,"i":["10110"],"z":["11692"],"p":["MBE"]}}},
-{"s":"A AND G ACKERMAN FAMILY FUND","n":[["A AND G ACKERMAN FAMILY FUND",1]],"x":{"irs":{"r":1,"i":["204904885"],"z":["11797"]}}}
+{"s":"A AND G ACKERMAN FAMILY FUND","n":[["A AND G ACKERMAN FAMILY FUND",1]],"x":{"irs":{"r":1,"i":["204904885"],"z":["11797"]}}},
+{"s":"A AND G EARLY CHILD CARE COMMUNITY NETWORK","n":[["A and G Early Child Care Community Network, Inc.",2]],"x":{"ocp":{"r":2,"a":3612500,"l":"2016-12-06","i":["20161129009","20151208006"]}}}
 ]}

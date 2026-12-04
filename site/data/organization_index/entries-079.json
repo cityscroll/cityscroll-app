@@ -1,4 +1,5 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":79,"first_ordinal":133487,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":79,"first_ordinal":133487,"entries":[
+{"s":"SPANISH AMERICAN CHRISTIAN CHURCH","n":[["SPANISH AMERICAN CHRISTIAN CHURCH INC",1]],"x":{"irs":{"r":1,"i":["112687729"],"z":["11233"]}}},
 {"s":"SPANISH AMERICAN GOSPEL FOUNDATION","n":[["SPANISH AMERICAN GOSPEL FOUNDATION",1]],"x":{"irs":{"r":1,"i":["136154604"],"z":["10029"]}}},
 {"s":"SPANISH BENEVOLENT SOCIETY- LA NACIONAL","n":[["SPANISH BENEVOLENT SOCIETY- LA NACIONAL",1]],"x":{"irs":{"r":1,"i":["135540230"],"z":["10011"]}}},
 {"s":"SPANISH CHRISTIAN CHURCH","n":[["SPANISH CHRISTIAN CHURCH INC",1]],"x":{"irs":{"r":1,"i":["133114967"],"z":["10035"]}}},
@@ -616,7 +617,7 @@
 {"s":"SPRINGBROOK NY","n":[["SPRINGBROOK NY INC",1]],"x":{"irs":{"r":1,"i":["150539129"],"z":["13820"]}}},
 {"s":"SPRINGBROOK PARTNERS","n":[["SPRINGBROOK PARTNERS INC",1]],"x":{"irs":{"r":1,"i":["992397806"],"z":["13820"]}}},
 {"s":"SPRINGBROOK WELLNESS","n":[["SPRINGBROOK WELLNESS INC",1]],"x":{"irs":{"r":1,"i":["414100107"],"z":["13820"]}}},
-{"s":"SPRINGER NATURE CUSTOMER SERVICE CENTER","n":[["Springer Nature Customer Service Center LLC",1]],"x":{"cbr":{"r":1,"a":3165,"l":"2024-11-01","i":["CT181620251406454"],"m":["Non-M/WBE"]}}},
+{"s":"SPRINGER NATURE CUSTOMER SERVICE CENTER","n":[["Springer Nature Customer Service Center LLC",3]],"x":{"cbr":{"r":2,"a":8930,"l":"2026-12-02","i":["CT181620271407921","CT181620251406454"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-12-02","i":["CT181620271407921"],"m":["Non-M/WBE"]}}},
 {"s":"SPRINGFIELD ASSEMBLY CHURCH","n":[["SPRINGFIELD ASSEMBLY CHURCH",1]],"x":{"irs":{"r":1,"i":["900035609"],"z":["11413"]}}},
 {"s":"SPRINGFIELD BAPTIST CHURCH","n":[["SPRINGFIELD BAPTIST CHURCH INC",1]],"x":{"irs":{"r":1,"i":["261500107"],"z":["12508"]}}},
 {"s":"SPRINGFIELD CEMETERY ASSN","n":[["SPRINGFIELD CEMETERY ASSN",1]],"x":{"irs":{"r":1,"i":["150568579"],"z":["13468"]}}},
@@ -1705,7 +1706,5 @@
 {"s":"ST PAUL BELIEVERS HOLINESS CHURCH OF ROCHESTER NY","n":[["ST PAUL BELIEVERS HOLINESS CHURCH OF ROCHESTER NY INC",1]],"x":{"irs":{"r":1,"i":["161073271"],"z":["14603"]}}},
 {"s":"ST PAUL BOULEVARD EXEMPT FIREMENS ASSOCIATION","n":[["ST PAUL BOULEVARD EXEMPT FIREMENS ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["160620935"],"z":["14617"]}}},
 {"s":"ST PAUL BOULEVARD EXEMPT FIREMENS CLUB","n":[["ST PAUL BOULEVARD EXEMPT FIREMENS CLUB INC",1]],"x":{"irs":{"r":1,"i":["160919401"],"z":["14617"]}}},
-{"s":"ST PAUL BOULEVARD FIRE ASSOCIATION","n":[["ST PAUL BOULEVARD FIRE ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["461325143"],"z":["14617"]}}},
-{"s":"ST PAUL CHURCH OF CHRIST DISCIPLES OF CHRIST","n":[["ST PAUL CHURCH OF CHRIST DISCIPLES OF CHRIST INC",1]],"x":{"irs":{"r":1,"i":["112843831"],"z":["11221"]}}},
-{"s":"ST PAUL COMMUNITY BAPTIST CHURCH","n":[["ST PAUL COMMUNITY BAPTIST CHURCH INC",1]],"x":{"irs":{"r":1,"i":["112453951"],"z":["11207"]}}}
+{"s":"ST PAUL BOULEVARD FIRE ASSOCIATION","n":[["ST PAUL BOULEVARD FIRE ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["461325143"],"z":["14617"]}}}
 ]}

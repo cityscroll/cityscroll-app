@@ -1,9 +1,9 @@
 {
   "schema": "cityscroll.shared_meeting_read_model.v1",
   "version": 1,
-  "generated_at": "2026-12-03T14:29:06.268Z",
+  "generated_at": "2026-12-04T12:28:10.864Z",
   "freshness": {
-    "generated_at": "2026-12-03T14:29:06.268Z",
+    "generated_at": "2026-12-04T12:28:10.864Z",
     "checked_at": "2026-12-03T14:14:26.257Z",
     "sources": {
       "city_record": "available",
@@ -18,7 +18,7 @@
       "source_system": "city_record",
       "status": "available",
       "available": true,
-      "generated_at": "2026-12-03T14:29:06.268Z",
+      "generated_at": "2026-12-04T12:28:10.864Z",
       "max_age_ms": null,
       "row_count": 120,
       "reason": null,
@@ -1642,13 +1642,13 @@
   "shards": [
     {
       "path": "shared_meeting_read_model/shard-000.json",
-      "bytes": 12558946,
-      "row_count": 1023
+      "bytes": 12555103,
+      "row_count": 984
     },
     {
       "path": "shared_meeting_read_model/shard-001.json",
-      "bytes": 3334586,
-      "row_count": 233
+      "bytes": 4273161,
+      "row_count": 272
     }
   ]
 }

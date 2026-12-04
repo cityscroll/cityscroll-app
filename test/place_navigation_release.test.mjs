@@ -74,7 +74,8 @@ const WATCH_PREVIEW_PERTURBATION_ID = "1999Z9999";
 // catalog: fdny/si0105 (was 2026R0127/SI0105), dewitt (was 2023M0213/MN0401
 // /MN0402 — no live Manhattan project currently spans two NTAs, so this now
 // uses a Queens multi-NTA project), queens/bronxHoldout (were 2025Q0142/
-// QN0402 and 2019X0255/BX0902), noBblManhattan (was 2025M0252). See the
+// QN0402 and 2019X0255/BX0902); the no-BBL named-borough project is picked by
+// rule inside the A2 test. See the
 // matching re-pin in tools/capture_place_navigation_release.py and
 // site/place_navigation_continuity.mjs's placeNavigationSi0105BoardJourney
 // (name kept for minimal diff). westshore/citywide/springCreek are unchanged.
@@ -89,7 +90,6 @@ const ANCHORS = Object.freeze({
   queensHoldoutNta: "nta2020:QN1403",
   bronxHoldoutProject: "2025X0143",
   bronxHoldoutNta: "nta2020:BX1102",
-  noBblManhattan: "2025M0464",
   citywide: "2022Y0395",
   springCreek: "nta2020:BK0504",
 });
@@ -268,13 +268,20 @@ test("A2: Queens/Bronx holdouts share general paths; no-BBL, citywide, special d
     new RegExp(String.raw`if\s*\(.*${ANCHORS.queensHoldoutProject}.*\)\s*\{[^}]*override`, "s"),
   );
 
-  const noBbl = landDetailPlaceMembershipForProject(
-    shared.membership,
-    ANCHORS.noBblManhattan,
-  );
+  // A no-BBL project in a named borough, picked by rule from the committed membership index
+  // (first by project id): the shape rotates with the live population, so the property asserted is
+  // that it carries a publisher district and no neighborhood view, not which project fills it.
+  const noBblId = Object.keys(shared.membership.by_project).sort().find((id) => {
+    const entry = shared.membership.by_project[id];
+    return entry.bbl_association_state === "absent_from_index"
+      && entry.publisher_geography?.borough
+      && entry.publisher_geography.borough !== "Citywide";
+  });
+  assert.ok(noBblId, "the committed index has a no-BBL project in a named borough");
+  const noBbl = landDetailPlaceMembershipForProject(shared.membership, noBblId);
   assert.equal(noBbl.bbl_association_state, "absent_from_index");
-  assert.equal(placeView(shared, ANCHORS.noBblManhattan), null);
-  assert.equal(noBbl.publisher_geography?.community_district, "M05");
+  assert.equal(placeView(shared, noBblId), null);
+  assert.match(String(noBbl.publisher_geography?.community_district || ""), /^[MBXQR]\d{2}/);
 
   const citywide = landDetailPlaceMembershipForProject(shared.membership, ANCHORS.citywide);
   assert.equal(citywide.bbl_association_state, "absent_from_index");

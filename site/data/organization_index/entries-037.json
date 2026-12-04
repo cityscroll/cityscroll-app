@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":37,"first_ordinal":62267,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":37,"first_ordinal":62268,"entries":[
 {"s":"GREATER NEW YORK AL ANON FAMILY","n":[["GREATER NEW YORK AL ANON FAMILY",1]],"x":{"irs":{"r":1,"i":["132531274"],"z":["10018"]}}},
 {"s":"GREATER NEW YORK ASSOCIATION OF IMAGO RELATIONSHIP THERAPISTS","n":[["GREATER NEW YORK ASSOCIATION OF IMAGO RELATIONSHIP THERAPISTS INC",1]],"x":{"irs":{"r":1,"i":["274522652"],"z":["10003"]}}},
 {"s":"GREATER NEW YORK AUTOMOBILE DEALERS ASSOCIATION","n":[["GREATER NEW YORK AUTOMOBILE DEALERS ASSOCIATION",2]],"x":{"dbe":{"r":1,"i":["GREATER NEW YORK AUTOMOBILE DEALERS ASSOCIATION"]},"irs":{"r":1,"i":["110578480"],"z":["11357"]}}},

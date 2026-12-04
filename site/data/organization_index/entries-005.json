@@ -1,4 +1,6 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":5,"first_ordinal":8266,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":5,"first_ordinal":8264,"entries":[
+{"s":"AMERICAN FRIENDS OF MOSDOS KERESTIR","n":[["AMERICAN FRIENDS OF MOSDOS KERESTIR INC",1]],"x":{"irs":{"r":1,"i":["880975723"],"z":["11219"]}}},
+{"s":"AMERICAN FRIENDS OF MOSDOT BEER YITZCHAK","n":[["AMERICAN FRIENDS OF MOSDOT BEER YITZCHAK INC",1]],"x":{"irs":{"r":1,"i":["113117797"],"z":["11223"]}}},
 {"s":"AMERICAN FRIENDS OF MOSDOT MEIR OF ISRAEL","n":[["AMERICAN FRIENDS OF MOSDOT MEIR OF ISRAEL INC",1]],"x":{"irs":{"r":1,"i":["113527819"],"z":["11230"]}}},
 {"s":"AMERICAN FRIENDS OF MOSDOT ZERA YITZCHAK","n":[["AMERICAN FRIENDS OF MOSDOT ZERA YITZCHAK INC",1]],"x":{"irs":{"r":1,"i":["200793026"],"z":["11230"]}}},
 {"s":"AMERICAN FRIENDS OF NATAL","n":[["AMERICAN FRIENDS OF NATAL INC",1]],"x":{"irs":{"r":1,"i":["201914370"],"z":["10036"]}}},
@@ -1544,7 +1546,5 @@
 {"s":"ANGELA DI MICHELE LALOR CONSULTING","n":[["ANGELA DI MICHELE LALOR CONSULTING LLC",6]],"x":{"cbr":{"r":5,"a":125000,"l":"2026-09-01","i":["CT104020273008913","CT104020263019811","CT104020263002895","CT104020253116445","CT104020253074944"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-09-01","i":["CT104020273008913"],"m":["Non-M/WBE"]}}},
 {"s":"ANGELA MENDEZ CLEANING SERVICE","n":[["ANGELA MENDEZ CLEANING SERVICE CORPORATION",1]],"x":{"dol":{"r":1,"i":["25-64ZNB-CR"],"z":["10471"]}}},
 {"s":"ANGELA MOSES CONSULTANT ENTERPRISE","n":[["Angela Moses Consultant Enterprise",1]],"x":{"sbs":{"r":1,"i":["10550"],"z":["11221"],"p":["MBE","WBE"]}}},
-{"s":"ANGELA SALADINO-HEIL MINISTRIES","n":[["ANGELA SALADINO-HEIL MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["770614347"],"z":["11727"]}}},
-{"s":"ANGELA SCOTT JAGGAR FOUNDATION","n":[["ANGELA & SCOTT JAGGAR FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["208512223"],"z":["11793"]}}},
-{"s":"ANGELAKIS CONST","n":[["Angelakis Const. Corp.",2]],"x":{"ocp":{"r":2,"a":7491000,"l":"2007-02-06","i":["20070130018","20060619010"]}}}
+{"s":"ANGELA SALADINO-HEIL MINISTRIES","n":[["ANGELA SALADINO-HEIL MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["770614347"],"z":["11727"]}}}
 ]}

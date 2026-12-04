@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.city_record_meeting_notice_materialization.v1",
-  "generated_at": "2026-12-03T14:29:06.268Z",
-  "as_of": "2026-12-03",
+  "generated_at": "2026-12-04T12:28:10.864Z",
+  "as_of": "2026-12-04",
   "source": {
     "system": "city_record",
     "dataset_id": "dg92-zbpx",
@@ -17,94 +17,8 @@
     "agency_rules_type": "Public Hearings",
     "requires_event_date": true
   },
-  "row_count": 37,
+  "row_count": 31,
   "rows": [
-    {
-      "request_id": "20261102015",
-      "start_date": "2026-11-16T00:00:00.000",
-      "event_date": "2026-12-03T09:30:00.000",
-      "agency_name": "Environmental Control Board",
-      "type_of_notice_description": "Meeting",
-      "section_name": "Public Hearings and Meetings",
-      "short_title": "New York City Environmental Control Board Meeting December 3, 2026",
-      "street_address_1": "100 Church Street",
-      "street_address_2": "12th Floor",
-      "city": "New York",
-      "state": "NY",
-      "zip_code": "10007",
-      "additional_description_1": "<p><span style='font-size:16px'><span style='font-family:Times New Roman,Times,serif'>The New York City Environmental Control Board (\u001aBoard\u001a) meeting scheduled for Thursday, December 3, 2026<u>,</u> at 9:30 A.M., will be accessible both in person and remotely. The meeting will be held in person at the Office of Administrative Trials and Hearings (\u001aOATH\u001a), 100 Church Street, 12th Floor, multipurpose training room.  Members of the public may alternatively view the Board meeting electronically by connecting through Webex with meeting number (access code) 2347 913 6932 and password PYdriTt7t65. Minutes of the Board meeting will be transcribed and posted on the OATH website.</span></span></p>"
-    },
-    {
-      "request_id": "20261119036",
-      "start_date": "2026-11-30T00:00:00.000",
-      "event_date": "2026-12-03T09:30:00.000",
-      "agency_name": "Borough President - Queens",
-      "type_of_notice_description": "Public Hearings",
-      "section_name": "Public Hearings and Meetings",
-      "short_title": "Queens Borough President's Land Use Public Hearing",
-      "street_address_1": "120-55 Queens Boulevard",
-      "street_address_2": "Conference Room",
-      "city": "Kew Gardens",
-      "state": "NY",
-      "zip_code": "11424",
-      "additional_description_1": "Title: Queens Borough President's Land Use Public Hearing Public Hearings and Meetings Section Borough President - Queens (QBP) Agency Name Planning and Development Agency Division 120-55 Queens Boulevard Kew Gardens, NY 11424 Event Location 12/3/2026 9:30 AM Event Date and Time Accessibility questions: Accessibility Current Status 11/30/2026 - 12/3/2026 Publication Date Public Hearings Notice Type Attachments 1 QBPO LUPH City Record 12.3.2026",
-      "source_links": [
-        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=1&requestId=20261119036&requestStatus=Current&documentId=44957"
-      ],
-      "document_links": [
-        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=1&requestId=20261119036&requestStatus=Current&documentId=44957"
-      ]
-    },
-    {
-      "request_id": "20261110024",
-      "start_date": "2026-11-18T00:00:00.000",
-      "event_date": "2026-12-03T10:00:00.000",
-      "agency_name": "Citywide Administrative Services",
-      "type_of_notice_description": "Public Hearings",
-      "section_name": "Public Hearings and Meetings",
-      "short_title": "Conflict of Interest Board, NYS Civil Service Commission Proposal",
-      "additional_description_1": "Title: Conflict of Interest Board, NYS Civil Service Commission Proposal Public Hearings and Meetings Section Citywide Administrative Services (DCAS) Agency Name Classification and Compensation Agency Division 12/3/2026 10:00 AM Event Date and Time Accessibility questions: 212-386-0256, accessibility@dcas.nyc.gov, by Monday, November 23, 2026 5:00 PM Accessibility Archived Status 11/18/2026 - 11/20/2026 Publication Date Public Hearings Notice Type Attachments 1 Public Hearing - (COIB)",
-      "source_links": [
-        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=1&requestId=20261110024&requestStatus=Archived&documentId=44918"
-      ],
-      "document_links": [
-        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=1&requestId=20261110024&requestStatus=Archived&documentId=44918"
-      ]
-    },
-    {
-      "request_id": "20261112015",
-      "start_date": "2026-11-19T00:00:00.000",
-      "event_date": "2026-12-03T10:00:00.000",
-      "agency_name": "Housing Authority",
-      "type_of_notice_description": "Meeting",
-      "section_name": "Public Hearings and Meetings",
-      "short_title": "NYCHA Audit and Finance Committee Meeting.",
-      "additional_description_1": "<p><span style='font-size:12pt'><span style='font-family:Aptos,sans-serif'><span style='font-size:11.0pt'>The next Audit & Finance Committee Meeting of the New York City Housing Authority is scheduled for Thursday, December 3, 2026, at 10:00 A.M. in the Ceremonial Room on the 5<sup>th</sup> Floor of 90 Church Street, New York, New York. Copies of the Agenda will be available on NYCHA\u001as Website or may be picked up at the Department of Internal Audit and Assessment at 90 Church Street, 9th Floor, New York, NY, no earlier than twenty-four (24) hours before the upcoming Audit & Finance Committee Meeting. Copies of the draft Minutes are available on this web page or can be picked up at the Department of Internal Audit and Assessment no earlier than 3:00 P.M. on Thursday, two weeks after the Audit & Finance Committee Meeting.</span></span></span></p><p><span style='font-size:12pt'><span style='font-family:Aptos,sans-serif'><span style='font-size:11.0pt'>Any changes to the schedule will be posted here and on NYCHA\u001as website at </span>https://www.nyc.gov/site/nycha/about/audit-committee-meetings.page<span style='font-size:11.0pt'> to the extent practicable at a reasonable time before the meeting.</span></span></span></p><p><span style='font-size:12pt'><span style='font-family:Aptos,sans-serif'><span style='font-size:11.0pt'>The meeting will be streamed live on YouTube Channel and on NYCHA's Website, at </span>https://www.nyc.gov/site/nycha/about/audit-committee-meetings.page<span style='font-size:11.0pt'> for public access.</span></span></span></p><p><span style='font-size:12pt'><span style='font-family:Aptos,sans-serif'><span style='font-size:11.0pt'>The meeting is open to the public.  For those wishing to provide public comment, pre-registration is required, at least 45 minutes before the scheduled Committee Meeting. Comments are limited to the items on the Agenda.<br><br>Speaking time will be limited to three minutes. Speakers will provide comments in the order in which the requests to comment are received. The public comment period will conclude upon all speakers being heard or at the expiration of 30 minutes allotted for public comment, whichever occurs first.</span></span></span></p><p><span style='font-size:12pt'><span style='font-family:Aptos,sans-serif'><span style='font-size:11.0pt'>Any person requiring a reasonable accommodation in order to participate in the Audit & Finance Committee Meeting should contact the Department of Internal Audit and Assessment by phone at 212-306-3441 or by e-mail at audit@nycha.nyc.gov, no later than Friday November 27, 2026, 5:00 P.M.</span></span></span></p><p><span style='font-size:12pt'><span style='font-family:Aptos,sans-serif'><span style='font-size:11.0pt'>For additional information regarding the Audit & Finance Committee Meeting, please visit NYCHA's Website, contact by phone, at (212) 306-3441, or by email, at audit@nycha.nyc.gov</span></span></span></p>"
-    },
-    {
-      "request_id": "20261124019",
-      "start_date": "2026-12-01T00:00:00.000",
-      "event_date": "2026-12-03T10:00:00.000",
-      "agency_name": "Health and Mental Hygiene",
-      "type_of_notice_description": "Meeting",
-      "section_name": "Public Hearings and Meetings",
-      "short_title": "NYC BOARD OF HEALTH MEETING ANNOUNCEMENT",
-      "street_address_1": "42-09 28th Street",
-      "city": "Long Island City",
-      "state": "NY",
-      "zip_code": "11101",
-      "additional_description_1": "<p><span style='font-size:11pt'><span style='font-family:Calibri,sans-serif'><strong><span style='font-size:12.0pt'><span style='font-family:' arial',sans-serif'=''>NOTICE IS HEREBY GIVEN</span></span></strong> <span style='font-size:12.0pt'><span style='font-family:' arial',sans-serif'=''>that the Board of Health will hold a meeting on Thursday, December 3, 2026 at 10:00 A.M. The meeting will be held at Gotham Center, 42-09 28th Street, Room 14-43, Long Island City, NY. The meeting will be also live-streamed and can be viewed on the NYC DOHMH YouTube channel: https://www.youtube.com/nychealth. Members of the public can attend the meeting at Gotham Center or virtually via the NYC DOHMH YouTube channel. Documents and/or records from the meeting will be posted on the NYC DOHMH\u001as webpage at https://www.nyc.gov/site/doh/about/hearings-and-notices/official-notices.page</span></span></span></span></p>"
-    },
-    {
-      "request_id": "20261027031",
-      "start_date": "2026-11-13T00:00:00.000",
-      "event_date": "2026-12-03T11:00:00.000",
-      "agency_name": "Transportation",
-      "type_of_notice_description": "Public Hearings",
-      "section_name": "Public Hearings and Meetings",
-      "short_title": "DINING OUT NYC PUBLIC HEARINGS",
-      "additional_description_1": "<p>NOTICE IS HEREBY GIVEN, PURSUANT TO LAW, that the following revocable consent has been schedules for a public hearing by the New York City Department of Transportation. A draft copy of the revocable consent agreement(s) may be obtained at no cost by submitting a request at diningoutnyc.info/requestcopy</p><p>The public hearing will be held remotely via Zoom, commencing on December 3rd, 2026, at 11:00 am, in the matter of a proposed revocable consent authorizing the following:</p><ol>\t<li>\t<p>C&K Grocery Corporation to modify a license issued to maintain, operate, and use a sidewalk cafe for a term of four years adjacent to 362 2 Avenue in the Borough of Manhattan.</p>\t</li>\t<li>\t<p>AURORA FG INC to modify a license issued to maintain, operate, and use a year-round roadway cafe for a term of four years adjacent to 362 2 Avenue in the Borough of Manhattan.</p>\t</li>\t<li>\t<p>MANSIONS OF GLORY HOSPITALITY LLC to maintain, operate and use a year-round roadway cafe for a term of four years adjacent to 53 Spring Street in the Borough of Manhattan.</p>\t</li>\t<li>\t<p>SHOO SHOO EAST LLC to maintain, operate and use a year-round roadway cafe for a term of four years adjacent to 1477 2 Avenue in the Borough of Manhattan.</p>\t</li></ol><p>To join the hearing enter the following URL link into your browser\u001as address bar: zoom.us/j/91467302621 Meeting ID: 914 6730 2621</p><p>To join the hearing only by phone, use the following information to connect: Phone: +1-929-205-6099 Meeting ID: 914 6730 2621</p>"
-    },
     {
       "request_id": "20261110022",
       "start_date": "2026-11-18T00:00:00.000",

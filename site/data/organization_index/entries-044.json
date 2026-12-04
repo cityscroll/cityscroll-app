@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":44,"first_ordinal":73984,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":44,"first_ordinal":73985,"entries":[
 {"s":"INTERVAL PROJECTS","n":[["INTERVAL PROJECTS INC",1]],"x":{"irs":{"r":1,"i":["464335287"],"z":["10030"]}}},
 {"s":"INTERVALE OWNERS","n":[["INTERVALE OWNERS LLC",1]],"x":{"dbe":{"r":1,"i":["INTERVALE OWNERS LLC"]}}},
 {"s":"INTERVENE K-12","n":[["INTERVENE K-12",14]],"x":{"cbr":{"r":11,"a":400000,"l":"2026-11-25","c":11,"i":["CT104020273054685","CT104020263100182","MA104020269675325","CT104020253156036","CT104020253154675"],"m":["Non-M/WBE","Black American"]},"cbv":{"r":2,"l":"2026-11-25","i":["CT104020273054685","CT104020263100182"],"m":["Black American"]},"dbe":{"r":1,"i":["INTERVENE K-12"]}}},

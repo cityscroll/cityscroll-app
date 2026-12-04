@@ -2,19 +2,19 @@
   "schema_version": 1,
   "version": "pin_family_mismatch_review_v1",
   "title": "PIN-family Checkbook ↔ PASSPort contract-id mismatches",
-  "observed_on": "2026-12-03",
-  "generated_at": "2026-12-03T14:14:22.720Z",
+  "observed_on": "2026-12-04",
+  "generated_at": "2026-12-04T12:15:06.625Z",
   "sources": {
     "crosswalk": "site/data/passport_checkbook_crosswalk.json",
     "spine": "site/data/procurement_spine_sources.json"
   },
   "metrics": {
-    "pin_family_id_mismatches": 146,
-    "auto_related_instrument": 136,
+    "pin_family_id_mismatches": 147,
+    "auto_related_instrument": 137,
     "needs_review": 10,
     "auto_same_contract": 0,
     "by_rule": {
-      "successor_term": 76,
+      "successor_term": 77,
       "later_term_renewal": 13,
       "fms_document_type_mismatch": 47
     },
@@ -1042,7 +1042,7 @@
           "agency": "Department of Social Services",
           "current_amount": 8152305,
           "original_amount": 8152305,
-          "spent_amount": 579294.81,
+          "spent_amount": 674448.66,
           "start": "2026-07-01",
           "end": "2027-06-30",
           "registered": "2026-08-03",
@@ -2694,7 +2694,7 @@
           "agency": "Department of Youth and Community Development",
           "current_amount": 1103028,
           "original_amount": 1103028,
-          "spent_amount": 10341.06,
+          "spent_amount": 27067.26,
           "start": "2026-07-01",
           "end": "2029-06-30",
           "registered": "2026-08-19",
@@ -2871,7 +2871,7 @@
           "agency": "Department of Youth and Community Development",
           "current_amount": 5500000,
           "original_amount": 5500000,
-          "spent_amount": 1430415.65,
+          "spent_amount": 1520037.25,
           "start": "2026-07-01",
           "end": "2027-06-30",
           "registered": "2026-09-14",
@@ -3558,6 +3558,65 @@
           "passport": "CONTROL SYSTEMS SERVICES"
         },
         "amount_ratio": 1,
+        "term_gap_days": 1
+      }
+    },
+    {
+      "pair_id": "pf:CT182620278803686::CT1-826-20238805966",
+      "identity_class": "related_instrument",
+      "label_source": "rule",
+      "rule": "successor_term",
+      "rationale": "Same vendor and same FMS document type, but Checkbook's term starts 1 day(s) after the PASSPort term ends. That is a newly registered successor instrument, not the same contract id.",
+      "evidence": {
+        "pin": "82622B0045001R001",
+        "epin": "82622B0045001",
+        "join_method": "pin_strip_suffix",
+        "checkbook": {
+          "contract_id": "CT182620278803686",
+          "subject_ref": "contract:CT182620278803686",
+          "source_record_id": "checkbook:contract:CT182620278803686",
+          "vendor": "ELEGANT LAWNS & LANDSCAPING INC",
+          "agency": "Department of Environmental Protection",
+          "current_amount": 544856,
+          "original_amount": 544856,
+          "spent_amount": 0,
+          "start": "2026-04-30",
+          "end": "2027-04-29",
+          "registered": "2026-12-02",
+          "status": "registered",
+          "fms": {
+            "type": "CT1",
+            "agency": "826",
+            "form": "compact"
+          }
+        },
+        "passport": {
+          "contract_id": "CT1-826-20238805966",
+          "subject_ref": "contract:CT1-826-20238805966",
+          "source_record_id": "passport:contract:CT1-826-20238805966",
+          "vendor": "ELEGANT LAWNS & LANDSCAPING INC",
+          "agency": "DEPARTMENT OF ENVIRONMENTAL PROTECTION",
+          "current_amount": 1634568,
+          "award_amount": 1634568,
+          "paid_amount": 1356307.06,
+          "start": "2023-05-01",
+          "end": "2026-04-29",
+          "registered": "2023-03-28",
+          "status": "Registered",
+          "title": "GI-LIT-BK",
+          "procurement_method": "Competitive Sealed Bid",
+          "fms": {
+            "type": "CT1",
+            "agency": "826",
+            "form": "hyphen"
+          }
+        },
+        "vendor_same": true,
+        "vendor_stems": {
+          "checkbook": "ELEGANT LAWNS LANDSCAPING",
+          "passport": "ELEGANT LAWNS LANDSCAPING"
+        },
+        "amount_ratio": 0.3333333333333333,
         "term_gap_days": 1
       }
     },
@@ -4759,7 +4818,7 @@
           "agency": "Department of Information Technology and Telecommunications",
           "current_amount": 96500000,
           "original_amount": 96500000,
-          "spent_amount": 10168657.78,
+          "spent_amount": 10182828.24,
           "start": "2026-07-01",
           "end": "2030-06-30",
           "registered": "2026-09-18",
@@ -7355,7 +7414,7 @@
           "agency": "Department of Information Technology and Telecommunications",
           "current_amount": 494268.4,
           "original_amount": 494268.4,
-          "spent_amount": 26375,
+          "spent_amount": 52750,
           "start": "2026-03-09",
           "end": "2029-03-08",
           "registered": "2026-04-23",
@@ -7709,7 +7768,7 @@
           "agency": "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE",
           "current_amount": 37720544.89,
           "original_amount": 37720544.89,
-          "spent_amount": 10598077.54,
+          "spent_amount": 10700685.06,
           "start": "2026-05-01",
           "end": "2028-04-30",
           "registered": "2026-03-09",
@@ -7827,7 +7886,7 @@
           "agency": "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE",
           "current_amount": 66867092.43,
           "original_amount": 66867092.43,
-          "spent_amount": 3676038.92,
+          "spent_amount": 3735903.57,
           "start": "2026-08-01",
           "end": "2027-07-31",
           "registered": "2026-07-28",

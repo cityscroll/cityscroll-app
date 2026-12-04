@@ -1,4 +1,6 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":80,"first_ordinal":135196,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":80,"first_ordinal":135195,"entries":[
+{"s":"ST PAUL CHURCH OF CHRIST DISCIPLES OF CHRIST","n":[["ST PAUL CHURCH OF CHRIST DISCIPLES OF CHRIST INC",1]],"x":{"irs":{"r":1,"i":["112843831"],"z":["11221"]}}},
+{"s":"ST PAUL COMMUNITY BAPTIST CHURCH","n":[["ST PAUL COMMUNITY BAPTIST CHURCH INC",1]],"x":{"irs":{"r":1,"i":["112453951"],"z":["11207"]}}},
 {"s":"ST PAUL DELIVERANCE CHURCH OF THE LIVING GOD","n":[["ST PAUL DELIVERANCE CHURCH OF THE LIVING GOD",1]],"x":{"irs":{"r":1,"i":["113094508"],"z":["11221"]}}},
 {"s":"ST PAUL EVANGELICAL LUTHERAN CHURCH","n":[["ST PAUL EVANGELICAL LUTHERAN CHURCH",1]],"x":{"irs":{"r":1,"i":["166002724"],"z":["14221"]}}},
 {"s":"ST PAUL GREATER FAITH CHURCH","n":[["ST PAUL GREATER FAITH CHURCH INC",1]],"x":{"irs":{"r":1,"i":["113511799"],"z":["11520"]}}},
@@ -1296,7 +1298,7 @@
 {"s":"STEWART PARK HOUSING DEVELOPMENT FUND","n":[["STEWART PARK HOUSING DEVELOPMENT FUND CO INC",1]],"x":{"irs":{"r":1,"i":["510180570"],"z":["14830"]}}},
 {"s":"STEWART PARK RESERVE COALITION","n":[["STEWART PARK & RESERVE COALITION INC",1]],"x":{"irs":{"r":1,"i":["300507040"],"z":["10914"]}}},
 {"s":"STEWART STEVENSON POWER","n":[["STEWART & STEVENSON POWER",1]],"x":{"ocp":{"r":1,"a":200000,"l":"2022-05-12","i":["20220506101"]}}},
-{"s":"STEWART STEVENSON POWER PRODUCTS","n":[["STEWART & STEVENSON POWER PRODUCTS LLC",6],["Stewart & Stevenson Power Products LLC",4]],"x":{"ocp":{"r":3,"a":2788595,"l":"2025-12-16","i":["20251210013","20230922103","20230818102"]},"cbr":{"r":1,"a":745301,"l":"2025-12-09","i":["CT105720268803672"],"m":["Non-M/WBE"]},"ppt":{"r":3,"a":2910301,"l":"2025-12-09","i":["CT1-057-20268803672","MA1-857-20248802739","MA1-857-20248801971"]},"cbv":{"r":1,"l":"2025-12-09","i":["CT105720268803672"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["STEWART & STEVENSON POWER PRODUCTS LLC"]},"dol":{"r":1,"i":["24-64JBQ-CR"],"z":["07644"]}}},
+{"s":"STEWART STEVENSON POWER PRODUCTS","n":[["STEWART & STEVENSON POWER PRODUCTS LLC",5],["Stewart & Stevenson Power Products LLC",4]],"x":{"ocp":{"r":3,"a":2788595,"l":"2025-12-16","i":["20251210013","20230922103","20230818102"]},"cbr":{"r":1,"a":745301,"l":"2025-12-09","i":["CT105720268803672"],"m":["Non-M/WBE"]},"ppt":{"r":3,"a":2910301,"l":"2025-12-09","i":["CT1-057-20268803672","MA1-857-20248802739","MA1-857-20248801971"]},"dbe":{"r":1,"i":["STEWART & STEVENSON POWER PRODUCTS LLC"]},"dol":{"r":1,"i":["24-64JBQ-CR"],"z":["07644"]}}},
 {"s":"STEWART TITLE GUARANTY","n":[["STEWART TITLE GUARANTY COMPANY",4]],"x":{"cbr":{"r":2,"a":17000001,"l":"2026-10-13","i":["CT104320271405446","CT104320271405193"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-10-13","i":["CT104320271405446","CT104320271405193"],"m":["Non-M/WBE"]}}},
 {"s":"STEWART TOWN COMMUNITY UPLIFTMENT PROJECT JAMAICA","n":[["STEWART TOWN COMMUNITY UPLIFTMENT PROJECT JAMAICA INCORPORATED",1]],"x":{"irs":{"r":1,"i":["921693345"],"z":["11422"]}}},
 {"s":"STEWART W WILLMA C HOYT FOUNDATION","n":[["STEWART W & WILLMA C HOYT FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["223209342"],"z":["13905"]}}},
@@ -1593,7 +1595,5 @@
 {"s":"STOW OBYWATELI DOMU POLSKIEGO","n":[["STOW OBYWATELI DOMU POLSKIEGO INC",1]],"x":{"irs":{"r":1,"i":["160592963"],"z":["14120"]}}},
 {"s":"STOWE BASKETRY FESTIVAL","n":[["STOWE BASKETRY FESTIVAL INC",1]],"x":{"irs":{"r":1,"i":["883931867"],"z":["14534"]}}},
 {"s":"STOWE FAMILY FOUNDATION","n":[["STOWE FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["137104307"],"z":["11963"]}}},
-{"s":"STPAULS EVANGELICAL LUTHERAN CHURCH","n":[["STPAULS EVANGELICAL LUTHERAN CHURCH",1]],"x":{"irs":{"r":1,"i":["141431820"],"z":["12149"]}}},
-{"s":"STPCV TENANTS ASSOCIATION FOUNDATION","n":[["STPCV Tenants Association Foundation Inc",3],["STPCV TENANTS ASSOCIATION FOUNDATION INC",1]],"x":{"cbr":{"r":3,"a":380000,"l":"2026-02-18","i":["CT180620268804345","CT180620268804178","CT180620268804342"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["274554330"],"z":["10009"]}}},
-{"s":"STPPNY","n":[["STPPNY INC",1]],"x":{"irs":{"r":1,"i":["473536848"],"z":["10469"]}}}
+{"s":"STPAULS EVANGELICAL LUTHERAN CHURCH","n":[["STPAULS EVANGELICAL LUTHERAN CHURCH",1]],"x":{"irs":{"r":1,"i":["141431820"],"z":["12149"]}}}
 ]}

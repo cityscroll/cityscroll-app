@@ -19,7 +19,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
 import { buildLandMapModel } from "../site/land_map_model.mjs";
-import { LAND_PROJECT_MAP_POINT_SPECIMENS } from "../site/land_project_map_points.mjs";
+import { LAND_PROJECT_MAP_POINT_SPECIMENS } from "./helpers/land_map_specimens.mjs";
 import { filterLandSnapshot } from "../site/resident_snapshot_queries.mjs";
 import {
   landMapListHandoff,
@@ -67,12 +67,17 @@ const modelFor = (selectedProjectId, overrides = {}) => buildLandMapModel({
 const panelFor = (selectedProjectId, currentHash = "#land") =>
   landMapPanelHTML(modelFor(selectedProjectId), { t, sourceVintage: points.schema, currentHash });
 
-test("the default 40-row corpus keeps its documented mapped/unmapped split", () => {
+test("the default 40-row corpus keeps its mapped/unmapped partition", () => {
   const model = modelFor(null);
-  assert.equal(model.counts.total, 40);
-  assert.equal(model.counts.mapped, 26);
-  assert.equal(model.counts.unmapped, 14);
   const rows = rowsFor();
+  // The split moves with each refresh, so it is derived independently from the point lookup
+  // and compared with what the model reports, instead of pinned to yesterday's counts.
+  const expectedMapped = rows.filter((row) => Object.hasOwn(points.points, row.project_id)).length;
+  assert.equal(model.counts.total, 40);
+  assert.equal(model.counts.total, rows.length);
+  assert.equal(model.counts.mapped, expectedMapped);
+  assert.equal(model.counts.unmapped, rows.length - expectedMapped);
+  assert.ok(model.counts.mapped > 0, "no project in the default corpus is placed on the map");
   assert.ok(rows.some((row) => row.project_id === ANCHOR_SPECIMEN), "anchor specimen left the corpus");
   assert.ok(rows.some((row) => row.project_id === UNMAPPED_SPECIMEN), "unmapped specimen left the corpus");
   assert.ok(

@@ -1,4 +1,5 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":68,"first_ordinal":114861,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":68,"first_ordinal":114861,"entries":[
+{"s":"POIEMA HOME AND PROPERTIES","n":[["POIEMA HOME AND PROPERTIES INC",1]],"x":{"irs":{"r":1,"i":["331878832"],"z":["12454"]}}},
 {"s":"POIESIS THEATRE PROJECT","n":[["POIESIS THEATRE PROJECT",1]],"x":{"irs":{"r":1,"i":["270742474"],"z":["11217"]}}},
 {"s":"POINT BLANK BODY ARMOR","n":[["Point Blank Body Armor Inc.",1]],"x":{"ocp":{"r":1,"a":24888.5,"l":"2003-08-18","i":["20030818003"]}}},
 {"s":"POINT BLANK ENTEPRISES","n":[["Point Blank Enteprises, Inc.",1]],"x":{"ocp":{"r":1,"a":260000,"l":"2017-05-05","i":["20170428017"]}}},
@@ -1508,7 +1509,7 @@
 {"s":"PRINCESS FOR A LIFETIME","n":[["PRINCESS FOR A LIFETIME",1]],"x":{"irs":{"r":1,"i":["272377179"],"z":["10473"]}}},
 {"s":"PRINCESS GRACE FOUNDATION","n":[["PRINCESS GRACE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["232218331"],"z":["10017"]}}},
 {"s":"PRINCESS M BOYD SCHOLARSHIP FOUNDATION","n":[["PRINCESS M BOYD SCHOLARSHIP FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["262238117"],"z":["11236"]}}},
-{"s":"PRINCETECH","n":[["PRINCETECH INCORPORATED",7],["PrinceTech Incorporated",3],["PrinceTech Inc",1]],"x":{"ocp":{"r":3,"a":486372.63,"l":"2025-12-24","i":["20251217030","20240508114","20240318110"]},"cbr":{"r":2,"a":311506.28,"l":"2026-11-24","i":["CT185820278803923","CT105620268804289"],"m":["Black American"]},"ppt":{"r":3,"a":486372.87,"l":"2025-12-17","i":["CT1-056-20268804289","CT1-056-20248807719","CT1-858-20248806222"]},"cbv":{"r":2,"l":"2026-11-24","i":["CT185820278803923","CT105620268804289"],"m":["Black American"]},"sbs":{"r":1,"i":["103901"],"z":["10310"],"p":["MBE"]}}},
+{"s":"PRINCETECH","n":[["PRINCETECH INCORPORATED",7],["Princetech Incorporated",3],["PrinceTech Inc",1]],"x":{"ocp":{"r":3,"a":486372.63,"l":"2025-12-24","i":["20251217030","20240508114","20240318110"]},"cbr":{"r":2,"a":311506.28,"l":"2026-11-24","i":["CT185820278803923","CT105620268804289"],"m":["Black American"]},"ppt":{"r":3,"a":486372.87,"l":"2025-12-17","i":["CT1-056-20268804289","CT1-056-20248807719","CT1-858-20248806222"]},"cbv":{"r":2,"l":"2026-11-24","i":["CT185820278803923","CT105620268804289"],"m":["Black American"]},"sbs":{"r":1,"i":["103901"],"z":["10310"],"p":["MBE"]}}},
 {"s":"PRINCETON CAMPUS CLUB","n":[["PRINCETON CAMPUS CLUB",1]],"x":{"irs":{"r":1,"i":["210540480"],"z":["11201"]}}},
 {"s":"PRINCETON CLUB OF ROCHESTER","n":[["PRINCETON CLUB OF ROCHESTER",1]],"x":{"irs":{"r":1,"i":["237226139"],"z":["14534"]}}},
 {"s":"PRINCETON ENGINEERING SERVICES","n":[["Princeton Engineering Services, PC",2],["PRINCETON ENGINEERING SERVICES PC",1]],"x":{"dbe":{"r":1,"i":["PRINCETON ENGINEERING SERVICES PC"]},"sbs":{"r":1,"i":["15320"],"z":["08536"],"p":["MBE"]},"sca":{"r":1,"i":["PRINCETON ENGINEERING SERVICES, PC"],"z":["08536"]}}},
@@ -1622,6 +1623,5 @@
 {"s":"PRO BONO PARTNERSHIP","n":[["PRO BONO PARTNERSHIP INC",1]],"x":{"irs":{"r":1,"i":["061264823"],"z":["10605"]}}},
 {"s":"PRO BUILD INTERIORS","n":[["PRO BUILD INTERIORS INC.",1]],"x":{"dol":{"r":1,"i":["25-643HS-CR"],"z":["11105"]}}},
 {"s":"PRO BUILD RESTORATION","n":[["PRO BUILD RESTORATION INC",1],["Pro Build Restoration Inc",1]],"x":{"sbs":{"r":1,"i":["338359"],"z":["11235"],"p":["MBE"]},"dol":{"r":1,"i":["25-67EOQ-CR"],"z":["11235"]}}},
-{"s":"PRO BUILDERS MATERIAL","n":[["PRO BUILDERS MATERIAL",4],["Pro Builders Material Inc",1]],"x":{"ocp":{"r":1,"a":95412,"l":"2024-04-30","i":["20240424112"]},"cbr":{"r":1,"a":60000,"l":"2026-05-22","i":["CT105620261415064"],"m":["Asian American"]},"ppt":{"r":1,"a":95412,"l":"2024-04-23","i":["CT1-856-20248807347"]},"cbv":{"r":1,"l":"2026-05-22","i":["CT105620261415064"],"m":["Asian American"]},"sbs":{"r":1,"i":["343266"],"z":["11218"],"p":["MBE"]}}},
-{"s":"PRO CARPET","n":[["Pro Carpet, Inc.",1]],"d":[["Pro Carpet Inc",1]],"x":{"dol":{"r":2,"v":["dba","name"],"i":["24-64NCQ-CR","26-635K7-CR"],"z":["14559"]}}}
+{"s":"PRO BUILDERS MATERIAL","n":[["PRO BUILDERS MATERIAL",4],["Pro Builders Material Inc",1]],"x":{"ocp":{"r":1,"a":95412,"l":"2024-04-30","i":["20240424112"]},"cbr":{"r":1,"a":60000,"l":"2026-05-22","i":["CT105620261415064"],"m":["Asian American"]},"ppt":{"r":1,"a":95412,"l":"2024-04-23","i":["CT1-856-20248807347"]},"cbv":{"r":1,"l":"2026-05-22","i":["CT105620261415064"],"m":["Asian American"]},"sbs":{"r":1,"i":["343266"],"z":["11218"],"p":["MBE"]}}}
 ]}

@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":94,"first_ordinal":158425,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":94,"first_ordinal":158426,"entries":[
 {"s":"WORLD EVANGELISM NETWORK ROYAL WORD ASSEMBLY","n":[["WORLD EVANGELISM NETWORK ROYAL WORD ASSEMBLY INC",1]],"x":{"irs":{"r":1,"i":["113231195"],"z":["11225"]}}},
 {"s":"WORLD EXCHANGE","n":[["WORLD EXCHANGE LTD",1]],"x":{"irs":{"r":1,"i":["141670279"],"z":["10579"]}}},
 {"s":"WORLD EXPLORERS FOUNDATION","n":[["WORLD EXPLORERS FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["923713206"],"z":["11217"]}}},
@@ -1043,7 +1043,7 @@
 {"s":"YESHIVA MESIVTA MENACHEM","n":[["YESHIVA MESIVTA MENACHEM",1]],"x":{"irs":{"r":1,"i":["522453993"],"z":["10706"]}}},
 {"s":"YESHIVA MESIVTA TORAH TEMIMAH","n":[["YESHIVA & MESIVTA TORAH TEMIMAH INC",5]],"x":{"ocp":{"r":1,"a":5082400,"l":"2022-12-23","i":["20221217107"]},"cbr":{"r":1,"a":2455200,"l":"2026-09-17","i":["CT104020279759047"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":5082400,"l":"2022-12-16","i":["CT1-040-20238803603"]},"cbv":{"r":1,"l":"2026-09-17","i":["CT104020279759047"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["YESHIVA & MESIVTA TORAH TEMIMAH INC"]}}},
 {"s":"YESHIVA MESIVTA TORAH VYIRAH MAHARIT DSATMAR","n":[["YESHIVA MESIVTA TORAH VYIRAH MAHARIT DSATMAR",1]],"x":{"irs":{"r":1,"i":["871649819"],"z":["10950"]}}},
-{"s":"YESHIVA MESIVTA TORAS EMES KAMENITZ","n":[["YESHIVA & MESIVTA TORAS EMES KAMENITZ",4]],"x":{"ocp":{"r":1,"a":2339972,"l":"2022-11-10","i":["20221104115"]},"ppt":{"r":1,"a":3182957,"l":"2022-11-03","i":["CT1-040-20238803973"]},"dbe":{"r":1,"i":["YESHIVA & MESIVTA TORAS EMES KAMENITZ"]},"irs":{"r":1,"i":["116038935"],"z":["11230"]}}},
+{"s":"YESHIVA MESIVTA TORAS EMES KAMENITZ","n":[["YESHIVA & MESIVTA TORAS EMES KAMENITZ",6]],"x":{"ocp":{"r":1,"a":2339972,"l":"2022-11-10","i":["20221104115"]},"cbr":{"r":1,"a":1685976,"l":"2026-12-02","i":["CT104020279762480"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":3182957,"l":"2022-11-03","i":["CT1-040-20238803973"]},"cbv":{"r":1,"l":"2026-12-02","i":["CT104020279762480"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["YESHIVA & MESIVTA TORAS EMES KAMENITZ"]},"irs":{"r":1,"i":["116038935"],"z":["11230"]}}},
 {"s":"YESHIVA MESIVTA VAYOEL MOSHE","n":[["YESHIVA MESIVTA VAYOEL MOSHE",1]],"x":{"irs":{"r":1,"i":["200363542"],"z":["11211"]}}},
 {"s":"YESHIVA MESIVTA WIZNITZ OF U S A","n":[["YESHIVA & MESIVTA WIZNITZ OF U S A",1]],"x":{"irs":{"r":1,"i":["113291522"],"z":["11219"]}}},
 {"s":"YESHIVA MIGDAL HATORA","n":[["YESHIVA MIGDAL HATORA",1]],"x":{"irs":{"r":1,"i":["113071966"],"z":["11210"]}}},
@@ -1781,6 +1781,5 @@
 {"s":"YOUNG URBAN CHRISTIANS ARTISTS","n":[["YOUNG URBAN CHRISTIANS & ARTISTS INC",1]],"x":{"irs":{"r":1,"i":["201633483"],"z":["10451"]}}},
 {"s":"YOUNG VOICES BIG SOUNDS","n":[["YOUNG VOICES BIG SOUNDS INC.",4]],"x":{"cbr":{"r":2,"a":50000,"l":"2026-11-06","i":["CT104020273044655","CT104020273037174"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-11-06","i":["CT104020273044655","CT104020273037174"],"m":["Non-M/WBE"]}}},
 {"s":"YOUNG VOICES OF ART","n":[["YOUNG VOICES OF ART INC",1]],"x":{"irs":{"r":1,"i":["412955047"],"z":["10463"]}}},
-{"s":"YOUNG WILD AND FREE","n":[["YOUNG WILD AND FREE",1]],"x":{"irs":{"r":1,"i":["991217181"],"z":["11733"]}}},
-{"s":"YOUNG WOMEN INTO FINANCE","n":[["YOUNG WOMEN INTO FINANCE USA INC",1]],"x":{"irs":{"r":1,"i":["934166636"],"z":["10022"]}}}
+{"s":"YOUNG WILD AND FREE","n":[["YOUNG WILD AND FREE",1]],"x":{"irs":{"r":1,"i":["991217181"],"z":["11733"]}}}
 ]}

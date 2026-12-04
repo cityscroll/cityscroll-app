@@ -5241,11 +5241,11 @@
   "schema": "cityscroll.council_land_bridge_measurement.v1",
   "source_vintage": {
     "meeting_outcomes_snapshot_counts": {
-      "absent_count": 296,
+      "absent_count": 297,
       "present_count": 15,
-      "record_count": 311
+      "record_count": 312
     },
-    "meeting_outcomes_snapshot_generated_at": "2026-12-03T10:26:06.610Z",
-    "zap_projects_warehouse_lookup_materialized_at": "2026-12-03T14:41:22.317Z"
+    "meeting_outcomes_snapshot_generated_at": "2026-12-04T10:28:34.377Z",
+    "zap_projects_warehouse_lookup_materialized_at": "2026-12-04T12:38:35.324Z"
   }
 }

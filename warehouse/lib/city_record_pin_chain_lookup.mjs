@@ -222,6 +222,9 @@ export function lookupPinChainRowsFromWarehouse(pin) {
  * Empty materializations fail closed. verified_seed is allowed for the offline
  * CI path; bulk_warehouse requires the warehouse-scale floor.
  */
+// Mirrors MAX_PAGES_FILE_BYTES in tools/check_pages_bundle_sizes.mjs (a test keeps them equal).
+export const CITY_RECORD_PIN_CHAIN_PAGES_FILE_LIMIT_BYTES = 24 * 1024 * 1024;
+
 export function cityRecordPinChainServeGateFindings(doc, opts = {}) {
   const findings = servePublishFindings(
     doc,
@@ -265,6 +268,10 @@ export function cityRecordPinChainServeGateFindings(doc, opts = {}) {
       `City Record PIN-chain serve mode ${JSON.stringify(mode)} is not verified_seed|warehouse|bulk_warehouse`,
     );
   }
+  // The committed lookup is one Pages file, so a rebuild over the Pages file limit
+  // fails this gate and the builder keeps the last-known-good twins.
+  const pagesLimit = opts.pagesFileLimitBytes ?? CITY_RECORD_PIN_CHAIN_PAGES_FILE_LIMIT_BYTES;
+  findings.push(...pagesFileSizeFindings(Buffer.byteLength(`${JSON.stringify(doc, null, 2)}\n`), pagesLimit));
   return findings;
 }
 
@@ -272,6 +279,19 @@ export function assertCityRecordPinChainServeGate(doc, opts = {}) {
   const findings = cityRecordPinChainServeGateFindings(doc, opts);
   if (findings.length) throw new Error(findings.join("; "));
   return true;
+}
+
+/**
+ * A committed lookup is published as one Pages file, and Cloudflare Pages
+ * rejects files over 25 MiB. Refuse a rendered lookup over the caller's limit
+ * so the builder keeps the last-known-good twins instead of shipping a bundle
+ * that fails the deploy. The limit is the repository's Pages file guard.
+ */
+export function pagesFileSizeFindings(byteLength, limitBytes) {
+  if (!Number.isFinite(limitBytes) || limitBytes <= 0) throw new Error("a positive Pages file limit is required");
+  if (byteLength <= limitBytes) return [];
+  const mib = (n) => (n / (1024 * 1024)).toFixed(1);
+  return [`City Record PIN-chain lookup is ${mib(byteLength)} MiB, over the ${mib(limitBytes)} MiB Pages file limit`];
 }
 
 /**

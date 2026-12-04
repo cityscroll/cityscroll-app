@@ -30,7 +30,7 @@ from playwright.sync_api import Route, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "test" / "functional" / "assets"))
-from land_map_specimens import find_marker_by_method, find_unmapped_project_ids  # noqa: E402
+from land_map_specimens import install_point_masking, find_marker_by_method, find_unmapped_project_ids  # noqa: E402
 
 BASE = os.environ.get("CROL_BASE", "http://127.0.0.1:8000/").rstrip("/")
 
@@ -118,6 +118,7 @@ def install_routes(page) -> None:
         "https://data.cityofnewyork.us/**",
         lambda route: route.fulfill(status=200, content_type="application/json", body="[]"),
     )
+    install_point_masking(page)
     page.route("https://**", lambda route: route.abort())
 
 

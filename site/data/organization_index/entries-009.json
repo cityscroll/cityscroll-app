@@ -1,4 +1,7 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":9,"first_ordinal":14835,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":9,"first_ordinal":14832,"entries":[
+{"s":"BARAKAH RELIEF ORGANIZATION OF HUDSON VALLEY","n":[["BARAKAH RELIEF ORGANIZATION OF HUDSON VALLEY INC",1]],"x":{"irs":{"r":1,"i":["393481114"],"z":["12603"]}}},
+{"s":"BARAKAH YIELDS","n":[["BARAKAH YIELDS INC",1]],"x":{"irs":{"r":1,"i":["882401384"],"z":["12207"]}}},
+{"s":"BARASCH MCGARRY CHARITABLE FOUNDA TION","n":[["BARASCH & MCGARRY CHARITABLE FOUNDA TION INC",1]],"x":{"irs":{"r":1,"i":["415203563"],"z":["10007"]}}},
 {"s":"BARATTA FAMILY FOUNDATION","n":[["BARATTA FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["830767499"],"z":["12866"]}}},
 {"s":"BARB S BEER FOUNDATION","n":[["BARB S BEER FOUNDATION",1]],"x":{"irs":{"r":1,"i":["471008276"],"z":["11530"]}}},
 {"s":"BARBAD CHAMBER ORCHESTRA","n":[["BARBAD CHAMBER ORCHESTRA INC",1]],"x":{"irs":{"r":1,"i":["134164450"],"z":["10021"]}}},
@@ -515,7 +518,7 @@
 {"s":"BAY RIDGE WINDOW FASHIONS; AMERICAN WINDOW FASHIONS; AWF INDUSTRIES","d":[["Bay Ridge Window Fashions; American Window Fashions;  AWF Industries",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["24-648S4-CR"],"z":["11209"]}}},
 {"s":"BAY RIDGE WINDOW SHADE","n":[["Bay Ridge Window Shade Corp.",2],["BAY RIDGE WINDOW SHADE CORP",1]],"x":{"ocp":{"r":1,"a":1132923.23,"l":"2003-03-14","i":["20030311035"]},"dbe":{"r":1,"i":["BAY RIDGE WINDOW SHADE CORP"]},"dol":{"r":1,"i":["24-648S4-CR"],"z":["11209"]}}},
 {"s":"BAY RIDGE WINDOW SHADE CORP AMERICAN WINDOW FASHION","n":[["Bay Ridge Window Shade Corp. American Window Fashion",1]],"x":{"ocp":{"r":1,"a":100000,"l":"2025-08-19","i":["20250812013"]}}},
-{"s":"BAY RIDGE WINDOW SHADE CORP AMERICAN WINDOW FASHIONS","n":[["BAY RIDGE WINDOW SHADE CORP AMERICAN WINDOW FASHIONS",59]],"x":{"ocp":{"r":1,"a":133257.85,"l":"2005-12-30","i":["20051222016"]},"cbr":{"r":42,"a":1125000,"l":"2026-11-02","c":42,"i":["CT104020273041518","CT104020273036914","CT104020273035127","CT104020273032250","CT104020273031549"],"m":["Non-M/WBE"]},"cbv":{"r":16,"l":"2026-11-02","c":16,"i":["CT104020273041518","CT104020273036914","CT104020273035127","CT104020273032250","CT104020273031549"],"m":["Non-M/WBE"]}}},
+{"s":"BAY RIDGE WINDOW SHADE CORP AMERICAN WINDOW FASHIONS","n":[["BAY RIDGE WINDOW SHADE CORP AMERICAN WINDOW FASHIONS",58]],"x":{"ocp":{"r":1,"a":133257.85,"l":"2005-12-30","i":["20051222016"]},"cbr":{"r":42,"a":1125000,"l":"2026-11-02","c":42,"i":["CT104020273041518","CT104020273036914","CT104020273035127","CT104020273032250","CT104020273031549"],"m":["Non-M/WBE"]},"cbv":{"r":15,"l":"2026-11-02","c":15,"i":["CT104020273041518","CT104020273036914","CT104020273035127","CT104020273032250","CT104020273031549"],"m":["Non-M/WBE"]}}},
 {"s":"BAY ROAD PRESBYTERIAN CHURCH","n":[["BAY ROAD PRESBYTERIAN CHURCH INC",1]],"x":{"irs":{"r":1,"i":["141638240"],"z":["12845"]}}},
 {"s":"BAY SHORE BEAUTIFICATION SOCIETY","n":[["BAY SHORE BEAUTIFICATION SOCIETY INC",1]],"x":{"irs":{"r":1,"i":["113552266"],"z":["11706"]}}},
 {"s":"BAY SHORE BOOSTER CLUB","n":[["BAY SHORE BOOSTER CLUB",1]],"x":{"irs":{"r":1,"i":["422667635"],"z":["11706"]}}},
@@ -702,6 +705,7 @@
 {"s":"BD ENGINEERING","n":[["BD Engineering LLC",1]],"x":{"sca":{"r":1,"i":["BD ENGINEERING LLC"],"z":["07727"]}}},
 {"s":"BD ERECTORS","d":[["BD Erectors",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["24-635VA-CR"],"z":["08558"]}}},
 {"s":"BD FENCE SOLUTIONS","n":[["BD Fence Solutions LLC",1]],"x":{"dol":{"r":1,"i":["24-6376V-CR"],"z":["13365"]}}},
+{"s":"BD OF COOPERATIVE EDUCATIONAL SER","n":[["BD OF COOPERATIVE EDUCATIONAL SER",2]],"x":{"cbr":{"r":1,"a":5868502.99,"l":"2026-12-02","i":["MA104020279776145"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-12-02","i":["MA104020279776145"],"m":["Non-M/WBE"]}}},
 {"s":"BD PROS","n":[["BD PROS INC",1]],"x":{"irs":{"r":1,"i":["881814447"],"z":["11710"]}}},
 {"s":"BD UPSTATE CONSTRUCTION","n":[["BD Upstate Construction, Inc.",1]],"x":{"dol":{"r":1,"i":["26-63HKT-CR"],"z":["12306"]}}},
 {"s":"BDADANCERS BK","n":[["BDADANCERS BK INC",1]],"x":{"irs":{"r":1,"i":["991225431"],"z":["11207"]}}},
@@ -1705,10 +1709,5 @@
 {"s":"BENSONHOURST HOUSING L P","n":[["BENSONHOURST HOUSING  L.P.",1]],"x":{"dbe":{"r":1,"i":["BENSONHOURST HOUSING  L.P."]}}},
 {"s":"BENSONHURST CHINESE CHRISTIAN CHURCH","n":[["BENSONHURST CHINESE CHRISTIAN CHURCH",1]],"x":{"irs":{"r":1,"i":["112984876"],"z":["11214"]}}},
 {"s":"BENSONHURST COUNCIL OF JEW- ISH ORGANIZATION","n":[["BENSONHURST COUNCIL OF JEW- ISH ORGANIZATION INC",2]],"x":{"cbr":{"r":2,"a":159375,"l":"2026-02-11","i":["CT126020268804350","CT112520258801888"],"m":["Non-M/WBE"]}}},
-{"s":"BENSONHURST COUNCIL OF JEWISH ORGANIZATIONS","n":[["BENSONHURST COUNCIL OF JEWISH ORGANIZATIONS INC",1]],"x":{"irs":{"r":1,"i":["112568013"],"z":["11214"]}}},
-{"s":"BENSONHURST ENERGY STORAGE 1","n":[["BENSONHURST ENERGY STORAGE 1 LLC",1]],"x":{"dbe":{"r":1,"i":["BENSONHURST ENERGY STORAGE 1 LLC"]}}},
-{"s":"BENSONHURST HOUSING FOR THE ELDERLY","n":[["BENSONHURST HOUSING FOR THE ELDERLY",1]],"x":{"irs":{"r":1,"i":["112947221"],"z":["10041"]}}},
-{"s":"BENSONHURST REDEVELOPMENT","n":[["Bensonhurst Redevelopment Corporation",1]],"x":{"ocp":{"r":1,"a":34750,"l":"2004-05-03","i":["20040426004"]}}},
-{"s":"BENSONS CARES","n":[["BENSONS CARES INC",1]],"x":{"irs":{"r":1,"i":["464729112"],"z":["12065"]}}},
-{"s":"BENT ON LEARNING","n":[["BENT ON LEARNING",2],["BENT ON LEARNING INC",1]],"x":{"cbr":{"r":1,"a":150000,"l":"2025-08-05","i":["MA104020269674665"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["BENT ON LEARNING"]},"irs":{"r":1,"i":["542154416"],"z":["10004"]}}}
+{"s":"BENSONHURST COUNCIL OF JEWISH ORGANIZATIONS","n":[["BENSONHURST COUNCIL OF JEWISH ORGANIZATIONS INC",1]],"x":{"irs":{"r":1,"i":["112568013"],"z":["11214"]}}}
 ]}

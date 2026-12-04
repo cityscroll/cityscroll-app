@@ -1,4 +1,10 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":34,"first_ordinal":57184,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":34,"first_ordinal":57179,"entries":[
+{"s":"FULTON COUNTY REGIONAL CHAMBER OF COMMERCE AND INDUSTRY","n":[["FULTON COUNTY REGIONAL CHAMBER OF COMMERCE AND INDUSTRY INC",1]],"x":{"irs":{"r":1,"i":["140697900"],"z":["12078"]}}},
+{"s":"FULTON COUNTY REGIONAL CHAMBER OF COMMERCE INDUSTRY FOUNDATION","n":[["FULTON COUNTY REGIONAL CHAMBER OF COMMERCE & INDUSTRY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["223235646"],"z":["12078"]}}},
+{"s":"FULTON COUNTY REGIONAL SPCA","n":[["FULTON COUNTY REGIONAL SPCA INC",1]],"x":{"irs":{"r":1,"i":["834654060"],"z":["12078"]}}},
+{"s":"FULTON COUNTY SHERIFFS ASSN","n":[["FULTON COUNTY SHERIFFS ASSN",1]],"x":{"irs":{"r":1,"i":["222332558"],"z":["12095"]}}},
+{"s":"FULTON FAMILY YMCA","n":[["FULTON FAMILY YMCA",1]],"x":{"irs":{"r":1,"i":["150619561"],"z":["13069"]}}},
+{"s":"FULTON FIGURE SKATING CLUB","n":[["FULTON FIGURE SKATING CLUB INC",1]],"x":{"irs":{"r":1,"i":["161595006"],"z":["13069"]}}},
 {"s":"FULTON FISH FOR THE ARTS","n":[["FULTON FISH FOR THE ARTS INC",1]],"x":{"irs":{"r":1,"i":["332129728"],"z":["10474"]}}},
 {"s":"FULTON FISH MARKET WELFARE FUND","n":[["FULTON FISH MARKET WELFARE FUND",1]],"x":{"irs":{"r":1,"i":["135562786"],"z":["10018"]}}},
 {"s":"FULTON FOURSQUARE SIMPLE CHURCH NETWORK","n":[["FULTON FOURSQUARE SIMPLE CHURCH NETWORK",1]],"x":{"irs":{"r":1,"i":["830495714"],"z":["13069"]}}},
@@ -196,7 +202,7 @@
 {"s":"FUSED CONSULTING","n":[["FUSED CONSULTING LLC",1]],"x":{"cbr":{"r":1,"a":25000,"l":"2024-10-07","i":["CT104020253022619"],"m":["Non-M/WBE"]}}},
 {"s":"FUSEMACHINES","n":[["FUSEMACHINES INC.",1],["Fusemachines Inc.",1]],"x":{"cbr":{"r":1,"a":1000000,"l":"2024-11-15","i":["CT100420251401669"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["FUSEMACHINES INC."]}}},
 {"s":"FUSIA COMMUNICATIONS","n":[["Fusia Communications, Inc.",1]],"x":{"sbs":{"r":1,"i":["5454"],"z":["11360"],"p":["WBE"]}}},
-{"s":"FUSING MARKETING SOLUTIONS","n":[["FUSING MARKETING SOLUTIONS INC",272]],"x":{"cbr":{"r":183,"a":4575000,"l":"2026-12-01","c":183,"i":["CT104020273055139","CT104020273049703","CT104020273048592","CT104020273039019","CT104020273030501"],"m":["Hispanic American","Non-M/WBE"]},"cbv":{"r":88,"l":"2026-12-01","c":88,"i":["CT104020273055139","CT104020273049703","CT104020273048592","CT104020273039019","CT104020273030501"],"m":["Hispanic American","Non-M/WBE"]},"dbe":{"r":1,"i":["FUSING MARKETING SOLUTIONS INC"]}}},
+{"s":"FUSING MARKETING SOLUTIONS","n":[["FUSING MARKETING SOLUTIONS INC",274]],"x":{"cbr":{"r":184,"a":4600000,"l":"2026-12-02","c":184,"i":["CT104020273057147","CT104020273055139","CT104020273049703","CT104020273048592","CT104020273039019"],"m":["Hispanic American","Non-M/WBE"]},"cbv":{"r":89,"l":"2026-12-02","c":89,"i":["CT104020273057147","CT104020273055139","CT104020273049703","CT104020273048592","CT104020273039019"],"m":["Hispanic American","Non-M/WBE"]},"dbe":{"r":1,"i":["FUSING MARKETING SOLUTIONS INC"]}}},
 {"s":"FUSION ARCHITECTURE","n":[["Fusion Architecture PLLC",1]],"x":{"sbs":{"r":1,"i":["102177"],"z":["11803"],"p":["MBE"]}}},
 {"s":"FUSION CHURCH","n":[["FUSION CHURCH",1]],"x":{"irs":{"r":1,"i":["141751754"],"z":["12524"]}}},
 {"s":"FUSION COMMUNITY CHURCH","n":[["FUSION COMMUNITY CHURCH",1]],"x":{"irs":{"r":1,"i":["141715196"],"z":["12043"]}}},
@@ -443,7 +449,7 @@
 {"s":"G TECTS ARCHITECTURE","n":[["G Tects Architecture PC",2]],"x":{"ocp":{"r":2,"a":6000000,"l":"2019-07-12","i":["20190705020","20160627010"]}}},
 {"s":"G UNGER VETLESEN FOUNDATION","n":[["G UNGER VETLESEN FOUNDATION",1]],"x":{"irs":{"r":1,"i":["131982695"],"z":["10020"]}}},
 {"s":"G V C","n":[["G.V.C., Ltd.",1]],"x":{"ocp":{"r":1,"a":13767013.44,"l":"2005-08-05","i":["20050802001"]}}},
-{"s":"G V P CATERERS INC EL CARIBE COUNTRY CLUB CATERER","n":[["G.V.P. CATERERS INC. EL CARIBE COUNTRY CLUB CATERER",4]],"x":{"cbr":{"r":2,"a":50000,"l":"2026-01-27","i":["CT104020263085699","CT104020263060159"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-01-27","i":["CT104020263085699","CT104020263060159"],"m":["Non-M/WBE"]}}},
+{"s":"G V P CATERERS INC EL CARIBE COUNTRY CLUB CATERER","n":[["G.V.P. CATERERS INC. EL CARIBE COUNTRY CLUB CATERER",3]],"x":{"cbr":{"r":2,"a":50000,"l":"2026-01-27","i":["CT104020263085699","CT104020263060159"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-01-27","i":["CT104020263085699"],"m":["Non-M/WBE"]}}},
 {"s":"G V ROOFING","d":[["G&V Roofing",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["26-666LG-CR"],"z":["11566"]}}},
 {"s":"G W ELECTRIC","n":[["G&W Electric Company",1]],"x":{"dol":{"r":1,"i":["26-66GR1-CR"],"z":["60440"]}}},
 {"s":"G W FUDGE CONSTRUCTION","n":[["G.W. Fudge Construction LLC",1]],"x":{"dol":{"r":1,"i":["26-696X8-CR"],"z":["12144"]}}},
@@ -1427,7 +1433,7 @@
 {"s":"GENERAL DEVELOPMENT ORIENTATION COUNCIL","n":[["GENERAL DEVELOPMENT & ORIENTATION COUNCIL INC",1]],"x":{"irs":{"r":1,"i":["133333051"],"z":["10457"]}}},
 {"s":"GENERAL DYNAMICS INFORMATION TECHNOLOGY","n":[["GENERAL DYNAMICS INFORMATION TECHNOLOGY INC",1],["General Dynamics Information Technology Inc",1]],"x":{"ocp":{"r":1,"a":1390319,"l":"2026-08-12","i":["20260806014"]},"cbr":{"r":1,"a":1390319.04,"l":"2026-08-05","i":["CT105620278801843"],"m":["Non-M/WBE"]}}},
 {"s":"GENERAL EDUCATION BOARD","n":[["GENERAL EDUCATION BOARD",1]],"x":{"irs":{"r":1,"i":["131659622"],"z":["10018"]}}},
-{"s":"GENERAL FOUNDRIES","n":[["General Foundries Inc",12],["GENERAL FOUNDRIES INC",10],["General Foundries, Inc.",8],["General Foundries Inc.",7],["GENERAL FOUNDRIES, INC.",1]],"x":{"ocp":{"r":26,"a":46075017.06,"l":"2024-04-29","c":26,"i":["20240423101","20240402115","20230906102","20230728101","20230622101"]},"cbr":{"r":2,"a":3652962,"l":"2026-11-24","i":["CT184120278803899","CT184120268803404"],"m":["Asian American"]},"ppt":{"r":6,"a":26742526.25,"l":"2024-04-22","c":6,"i":["MA1-857-20248806629","CT1-826-20248806856","MA1-857-20248802480","MA1-857-20248801205","MA1-857-20248800784"]},"cbv":{"r":1,"l":"2026-11-24","i":["CT184120278803899"],"m":["Asian American"]},"dbe":{"r":1,"i":["GENERAL FOUNDRIES INC"]},"sbs":{"r":1,"i":["12655"],"z":["08902"],"p":["MBE"]},"dol":{"r":1,"i":["24-64R8C-CR"],"z":["08902"]}}},
+{"s":"GENERAL FOUNDRIES","n":[["General Foundries Inc",13],["GENERAL FOUNDRIES INC",10],["General Foundries, Inc.",8],["General Foundries Inc.",7],["GENERAL FOUNDRIES, INC.",1]],"x":{"ocp":{"r":27,"a":47575017.06,"l":"2026-12-02","c":27,"i":["20261125023","20240423101","20240402115","20230906102","20230728101"]},"cbr":{"r":2,"a":3652962,"l":"2026-11-24","i":["CT184120278803899","CT184120268803404"],"m":["Asian American"]},"ppt":{"r":6,"a":26742526.25,"l":"2024-04-22","c":6,"i":["MA1-857-20248806629","CT1-826-20248806856","MA1-857-20248802480","MA1-857-20248801205","MA1-857-20248800784"]},"cbv":{"r":1,"l":"2026-11-24","i":["CT184120278803899"],"m":["Asian American"]},"dbe":{"r":1,"i":["GENERAL FOUNDRIES INC"]},"sbs":{"r":1,"i":["12655"],"z":["08902"],"p":["MBE"]},"dol":{"r":1,"i":["24-64R8C-CR"],"z":["08902"]}}},
 {"s":"GENERAL HUMAN OUTREACH IN THE COMMUNITY","n":[["GENERAL HUMAN OUTREACH IN THE COMMUNITY INC",1]],"x":{"irs":{"r":1,"i":["113134570"],"z":["11415"]}}},
 {"s":"GENERAL INTERIOR SYSTEMS","n":[["GENERAL INTERIOR SYSTEMS, INC.",1]],"x":{"dol":{"r":1,"i":["24-63739-CR"],"z":["13029"]}}},
 {"s":"GENERAL ISRAEL ORPHAN HOME FOR GIRLS JERUSALEM","n":[["GENERAL ISRAEL ORPHAN HOME FOR GIRLS JERUSALEM INC",1]],"x":{"irs":{"r":1,"i":["135640819"],"z":["10038"]}}},
@@ -1674,7 +1680,5 @@
 {"s":"GENEVA READS","n":[["GENEVA READS INC",1]],"x":{"irs":{"r":1,"i":["455433635"],"z":["14456"]}}},
 {"s":"GENEVA RISING ARTS FOUNDATION","n":[["GENEVA RISING ARTS FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["161577148"],"z":["14456"]}}},
 {"s":"GENEVA ROD GUN CLUB","n":[["GENEVA ROD & GUN CLUB INC",1]],"x":{"irs":{"r":1,"i":["160447147"],"z":["14456"]}}},
-{"s":"GENEVA ROTARY FOUNDATION","n":[["GENEVA ROTARY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["263308645"],"z":["14456"]}}},
-{"s":"GENEVA SCHOOL OF MANHATTAN","n":[["GENEVA SCHOOL OF MANHATTAN",1]],"x":{"irs":{"r":1,"i":["133887484"],"z":["10024"]}}},
-{"s":"GENEVA THEATER GUILD","n":[["GENEVA THEATER GUILD INCORPORATED",1]],"x":{"irs":{"r":1,"i":["222238109"],"z":["14456"]}}}
+{"s":"GENEVA ROTARY FOUNDATION","n":[["GENEVA ROTARY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["263308645"],"z":["14456"]}}}
 ]}

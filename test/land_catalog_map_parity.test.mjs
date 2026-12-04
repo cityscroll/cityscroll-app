@@ -30,11 +30,11 @@ import {
 } from "../site/land_project_geometry.mjs";
 import {
   LAND_PROJECT_MAP_POINTS_MAX_BYTES,
-  LAND_PROJECT_MAP_POINT_SPECIMENS,
   assertLandProjectMapPoints,
   landProjectMapPointsFindings,
   materializeLandProjectMapPoints,
 } from "../site/land_project_map_points.mjs";
+import { LAND_PROJECT_MAP_POINT_SPECIMENS } from "./helpers/land_map_specimens.mjs";
 import {
   landMapInitialPointIndexUrls,
   loadSelectedLandMapGeometry,

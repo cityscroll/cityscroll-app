@@ -288,6 +288,13 @@
       "precision": "anchor",
       "bbl_count": 3
     },
+    "2022K0366": {
+      "lat": 40.6652525,
+      "lon": -73.9374715,
+      "method": "multi_bbl_anchor",
+      "precision": "anchor",
+      "bbl_count": 2
+    },
     "2022K0416": {
       "lat": 40.6321196,
       "lon": -73.9473273,
@@ -499,6 +506,13 @@
       "bbl_count": 1,
       "geometry_shard": "3d"
     },
+    "2023Q0144": {
+      "lat": 40.7727121,
+      "lon": -73.93189,
+      "method": "multi_bbl_anchor",
+      "precision": "anchor",
+      "bbl_count": 15
+    },
     "2023Q0177": {
       "lat": 40.7420336,
       "lon": -73.9145814,
@@ -583,6 +597,13 @@
       "precision": "exact",
       "bbl_count": 1
     },
+    "2023R0259": {
+      "lat": 40.5974036,
+      "lon": -74.1046641,
+      "method": "single_bbl_centroid",
+      "precision": "exact",
+      "bbl_count": 1
+    },
     "2023R0281": {
       "lat": 40.5726466,
       "lon": -74.1419745,
@@ -658,7 +679,7 @@
       "lon": -73.8841789,
       "method": "multi_bbl_anchor",
       "precision": "anchor",
-      "bbl_count": 20
+      "bbl_count": 25
     },
     "2024K0233": {
       "lat": 40.6881524,
@@ -730,6 +751,13 @@
       "precision": "exact",
       "bbl_count": 1
     },
+    "2024M0148": {
+      "lat": 40.8019283,
+      "lon": -73.9443792,
+      "method": "multi_bbl_anchor",
+      "precision": "anchor",
+      "bbl_count": 9
+    },
     "2024M0193": {
       "lat": 40.7643185,
       "lon": -73.9838022,
@@ -772,6 +800,13 @@
       "precision": "exact",
       "bbl_count": 1
     },
+    "2024Q0135": {
+      "lat": 40.7602161,
+      "lon": -73.8448328,
+      "method": "multi_bbl_anchor",
+      "precision": "anchor",
+      "bbl_count": 6
+    },
     "2024Q0189": {
       "lat": 40.7396147,
       "lon": -73.7944722,
@@ -794,11 +829,11 @@
       "bbl_count": 2
     },
     "2024Q0297": {
-      "lat": 40.7397814,
-      "lon": -73.8312218,
+      "lat": 40.7400393,
+      "lon": -73.8310913,
       "method": "multi_bbl_anchor",
       "precision": "anchor",
-      "bbl_count": 2
+      "bbl_count": 4
     },
     "2024Q0324": {
       "lat": 40.7670249,
@@ -820,6 +855,13 @@
       "method": "multi_bbl_anchor",
       "precision": "anchor",
       "bbl_count": 2
+    },
+    "2024Q0434": {
+      "lat": 40.7685805,
+      "lon": -73.935212,
+      "method": "multi_bbl_anchor",
+      "precision": "anchor",
+      "bbl_count": 5
     },
     "2024R0289": {
       "lat": 40.5291508,
@@ -845,6 +887,20 @@
     "2024X0210": {
       "lat": 40.8266051,
       "lon": -73.8954813,
+      "method": "single_bbl_centroid",
+      "precision": "exact",
+      "bbl_count": 1
+    },
+    "2024X0217": {
+      "lat": 40.8215845,
+      "lon": -73.911289,
+      "method": "multi_bbl_anchor",
+      "precision": "anchor",
+      "bbl_count": 2
+    },
+    "2024X0309": {
+      "lat": 40.8416459,
+      "lon": -73.9047604,
       "method": "single_bbl_centroid",
       "precision": "exact",
       "bbl_count": 1
@@ -876,6 +932,13 @@
       "method": "multi_bbl_anchor",
       "precision": "anchor",
       "bbl_count": 5
+    },
+    "2025K0234": {
+      "lat": 40.6419826,
+      "lon": -73.9935284,
+      "method": "multi_bbl_anchor",
+      "precision": "anchor",
+      "bbl_count": 6
     },
     "2025K0250": {
       "lat": 40.5788513,
@@ -920,12 +983,33 @@
       "precision": "anchor",
       "bbl_count": 23
     },
+    "2025K0356": {
+      "lat": 40.7161782,
+      "lon": -73.9606513,
+      "method": "single_bbl_centroid",
+      "precision": "exact",
+      "bbl_count": 1
+    },
     "2025K0374": {
       "lat": 40.596926,
       "lon": -73.9847791,
       "method": "multi_bbl_anchor",
       "precision": "anchor",
       "bbl_count": 7
+    },
+    "2025K0417": {
+      "lat": 40.6770884,
+      "lon": -73.9947977,
+      "method": "single_bbl_centroid",
+      "precision": "exact",
+      "bbl_count": 1
+    },
+    "2025K0434": {
+      "lat": 40.6391463,
+      "lon": -73.9538111,
+      "method": "single_bbl_centroid",
+      "precision": "exact",
+      "bbl_count": 1
     },
     "2025K0470": {
       "lat": 40.612361,
@@ -984,12 +1068,27 @@
       "precision": "exact",
       "bbl_count": 1
     },
+    "2025M0399": {
+      "lat": 40.7500801,
+      "lon": -73.9758764,
+      "method": "single_bbl_centroid",
+      "precision": "exact",
+      "bbl_count": 1,
+      "geometry_shard": "46"
+    },
     "2025M0441": {
       "lat": 40.7512626,
       "lon": -73.9923737,
       "method": "multi_bbl_anchor",
       "precision": "anchor",
       "bbl_count": 3
+    },
+    "2025M0464": {
+      "lat": 40.7397481,
+      "lon": -73.9887412,
+      "method": "single_bbl_centroid",
+      "precision": "exact",
+      "bbl_count": 1
     },
     "2025Q0124": {
       "lat": 40.7565776,
@@ -998,12 +1097,26 @@
       "precision": "anchor",
       "bbl_count": 4
     },
+    "2025Q0144": {
+      "lat": 40.7071803,
+      "lon": -73.7887039,
+      "method": "multi_bbl_anchor",
+      "precision": "anchor",
+      "bbl_count": 21
+    },
     "2025Q0155": {
       "lat": 40.7628813,
       "lon": -73.806775,
       "method": "multi_bbl_anchor",
       "precision": "anchor",
       "bbl_count": 3
+    },
+    "2025Q0230": {
+      "lat": 40.7737973,
+      "lon": -73.8450214,
+      "method": "multi_bbl_anchor",
+      "precision": "anchor",
+      "bbl_count": 6
     },
     "2025Q0247": {
       "lat": 40.7232627,
@@ -1040,6 +1153,27 @@
       "precision": "exact",
       "bbl_count": 1
     },
+    "2025Q0403": {
+      "lat": 40.7582872,
+      "lon": -73.843296,
+      "method": "multi_bbl_anchor",
+      "precision": "anchor",
+      "bbl_count": 15
+    },
+    "2025Q0476": {
+      "lat": 40.7536339,
+      "lon": -73.9087049,
+      "method": "multi_bbl_anchor",
+      "precision": "anchor",
+      "bbl_count": 2
+    },
+    "2025Q0494": {
+      "lat": 40.7049654,
+      "lon": -73.8302352,
+      "method": "multi_bbl_anchor",
+      "precision": "anchor",
+      "bbl_count": 13
+    },
     "2025R0222": {
       "lat": 40.5255405,
       "lon": -74.1771867,
@@ -1075,6 +1209,27 @@
       "precision": "anchor",
       "bbl_count": 20
     },
+    "2025X0147": {
+      "lat": 40.8504137,
+      "lon": -73.8471707,
+      "method": "multi_bbl_anchor",
+      "precision": "anchor",
+      "bbl_count": 14
+    },
+    "2025X0256": {
+      "lat": 40.8073645,
+      "lon": -73.9275234,
+      "method": "multi_bbl_anchor",
+      "precision": "anchor",
+      "bbl_count": 9
+    },
+    "2025X0264": {
+      "lat": 40.8243545,
+      "lon": -73.8594215,
+      "method": "multi_bbl_anchor",
+      "precision": "anchor",
+      "bbl_count": 7
+    },
     "2025X0283": {
       "lat": 40.8617913,
       "lon": -73.9143047,
@@ -1082,12 +1237,33 @@
       "precision": "anchor",
       "bbl_count": 3
     },
-    "2025X0385": {
-      "lat": 40.8021971,
-      "lon": -73.9060088,
+    "2025X0296": {
+      "lat": 40.8424538,
+      "lon": -73.8793805,
       "method": "single_bbl_centroid",
       "precision": "exact",
       "bbl_count": 1
+    },
+    "2025X0385": {
+      "lat": 40.8027895,
+      "lon": -73.9054445,
+      "method": "multi_bbl_anchor",
+      "precision": "anchor",
+      "bbl_count": 4
+    },
+    "2025X0462": {
+      "lat": 40.9044865,
+      "lon": -73.9127592,
+      "method": "single_bbl_centroid",
+      "precision": "exact",
+      "bbl_count": 1
+    },
+    "2026K0117": {
+      "lat": 40.6970694,
+      "lon": -73.9846733,
+      "method": "multi_bbl_anchor",
+      "precision": "anchor",
+      "bbl_count": 4
     },
     "2026K0123": {
       "lat": 40.6696224,
@@ -1110,6 +1286,20 @@
       "precision": "anchor",
       "bbl_count": 2
     },
+    "2026K0322": {
+      "lat": 40.6154871,
+      "lon": -73.9738863,
+      "method": "multi_bbl_anchor",
+      "precision": "anchor",
+      "bbl_count": 25
+    },
+    "2026M0108": {
+      "lat": 40.7200357,
+      "lon": -73.9945418,
+      "method": "multi_bbl_anchor",
+      "precision": "anchor",
+      "bbl_count": 11
+    },
     "2026M0120": {
       "lat": 40.7052441,
       "lon": -74.0067554,
@@ -1120,6 +1310,13 @@
     "2026M0136": {
       "lat": 40.7655046,
       "lon": -73.9714269,
+      "method": "single_bbl_centroid",
+      "precision": "exact",
+      "bbl_count": 1
+    },
+    "2026M0163": {
+      "lat": 40.7229997,
+      "lon": -74.0101737,
       "method": "single_bbl_centroid",
       "precision": "exact",
       "bbl_count": 1
@@ -1138,6 +1335,13 @@
       "precision": "anchor",
       "bbl_count": 4
     },
+    "2026M0208": {
+      "lat": 40.7311681,
+      "lon": -73.9890926,
+      "method": "multi_bbl_anchor",
+      "precision": "anchor",
+      "bbl_count": 8
+    },
     "2026M0211": {
       "lat": 40.7540823,
       "lon": -73.9777157,
@@ -1152,9 +1356,44 @@
       "precision": "anchor",
       "bbl_count": 3
     },
+    "2026M0250": {
+      "lat": 40.7747039,
+      "lon": -73.9589017,
+      "method": "multi_bbl_anchor",
+      "precision": "anchor",
+      "bbl_count": 15
+    },
     "2026M0275": {
       "lat": 40.7566621,
       "lon": -73.9760581,
+      "method": "single_bbl_centroid",
+      "precision": "exact",
+      "bbl_count": 1
+    },
+    "2026M0382": {
+      "lat": 40.7635113,
+      "lon": -73.9822718,
+      "method": "single_bbl_centroid",
+      "precision": "exact",
+      "bbl_count": 1
+    },
+    "2026M0454": {
+      "lat": 40.7357136,
+      "lon": -74.0080611,
+      "method": "single_bbl_centroid",
+      "precision": "exact",
+      "bbl_count": 1
+    },
+    "2026M0455": {
+      "lat": 40.7772644,
+      "lon": -73.9773721,
+      "method": "single_bbl_centroid",
+      "precision": "exact",
+      "bbl_count": 1
+    },
+    "2026M0515": {
+      "lat": 40.7082086,
+      "lon": -74.0026799,
       "method": "single_bbl_centroid",
       "precision": "exact",
       "bbl_count": 1
@@ -1166,9 +1405,37 @@
       "precision": "anchor",
       "bbl_count": 6
     },
+    "2026Q0184": {
+      "lat": 40.7430846,
+      "lon": -73.9142553,
+      "method": "single_bbl_centroid",
+      "precision": "exact",
+      "bbl_count": 1
+    },
+    "2026Q0198": {
+      "lat": 40.7554929,
+      "lon": -73.9210503,
+      "method": "multi_bbl_anchor",
+      "precision": "anchor",
+      "bbl_count": 6
+    },
     "2026Q0320": {
       "lat": 40.7300034,
       "lon": -73.8439975,
+      "method": "single_bbl_centroid",
+      "precision": "exact",
+      "bbl_count": 1
+    },
+    "2026Q0371": {
+      "lat": 40.6951526,
+      "lon": -73.8025357,
+      "method": "multi_bbl_anchor",
+      "precision": "anchor",
+      "bbl_count": 2
+    },
+    "2026Q0460": {
+      "lat": 40.7772688,
+      "lon": -73.9325172,
       "method": "single_bbl_centroid",
       "precision": "exact",
       "bbl_count": 1
@@ -1180,6 +1447,13 @@
       "precision": "exact",
       "bbl_count": 1
     },
+    "2026R0299": {
+      "lat": 40.6034985,
+      "lon": -74.1089519,
+      "method": "single_bbl_centroid",
+      "precision": "exact",
+      "bbl_count": 1
+    },
     "2026R0319": {
       "lat": 40.5506677,
       "lon": -74.1764545,
@@ -1187,12 +1461,47 @@
       "precision": "anchor",
       "bbl_count": 25
     },
-    "2026X0282": {
-      "lat": 40.8942456,
-      "lon": -73.9121541,
+    "2026R0327": {
+      "lat": 40.626173,
+      "lon": -74.1033691,
+      "method": "multi_bbl_anchor",
+      "precision": "anchor",
+      "bbl_count": 2
+    },
+    "2026R0338": {
+      "lat": 40.5895329,
+      "lon": -74.1090191,
       "method": "single_bbl_centroid",
       "precision": "exact",
       "bbl_count": 1
+    },
+    "2026R0368": {
+      "lat": 40.5878261,
+      "lon": -74.1055636,
+      "method": "single_bbl_centroid",
+      "precision": "exact",
+      "bbl_count": 1
+    },
+    "2026X0180": {
+      "lat": 40.8357668,
+      "lon": -73.8838376,
+      "method": "multi_bbl_anchor",
+      "precision": "anchor",
+      "bbl_count": 3
+    },
+    "2026X0270": {
+      "lat": 40.8289499,
+      "lon": -73.9094219,
+      "method": "multi_bbl_anchor",
+      "precision": "anchor",
+      "bbl_count": 11
+    },
+    "2026X0282": {
+      "lat": 40.894375,
+      "lon": -73.9125844,
+      "method": "multi_bbl_anchor",
+      "precision": "anchor",
+      "bbl_count": 2
     },
     "2026X0354": {
       "lat": 40.8925631,
@@ -1204,6 +1513,27 @@
     "2026X0362": {
       "lat": 40.8080595,
       "lon": -73.9125785,
+      "method": "single_bbl_centroid",
+      "precision": "exact",
+      "bbl_count": 1
+    },
+    "2026X0514": {
+      "lat": 40.8850194,
+      "lon": -73.9177285,
+      "method": "single_bbl_centroid",
+      "precision": "exact",
+      "bbl_count": 1
+    },
+    "2027K0210": {
+      "lat": 40.6942013,
+      "lon": -73.986614,
+      "method": "multi_bbl_anchor",
+      "precision": "anchor",
+      "bbl_count": 25
+    },
+    "2027Q0181": {
+      "lat": 40.7669208,
+      "lon": -73.9368453,
       "method": "single_bbl_centroid",
       "precision": "exact",
       "bbl_count": 1
@@ -1309,10 +1639,6 @@
       "status": "source_missing",
       "reason": "exact_bbl_missing_centroid"
     },
-    "2022K0366": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
     "2022Y0395": {
       "status": "source_missing",
       "reason": "no_retained_bbl"
@@ -1321,103 +1647,11 @@
       "status": "source_missing",
       "reason": "exact_bbl_missing_centroid"
     },
-    "2023Q0144": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2023R0259": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2024M0148": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
     "2024M0278": {
       "status": "source_missing",
       "reason": "exact_bbl_missing_centroid"
     },
-    "2024Q0135": {
-      "status": "source_missing",
-      "reason": "exact_bbl_missing_centroid"
-    },
-    "2024Q0434": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2024X0217": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2024X0309": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2025K0234": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2025K0356": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2025K0417": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2025K0434": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2025M0399": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2025M0464": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2025Q0144": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2025Q0230": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
     "2025Q0288": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2025Q0403": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2025Q0476": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2025Q0494": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2025X0147": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2025X0256": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2025X0264": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2025X0296": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2025X0462": {
       "status": "source_missing",
       "reason": "no_retained_bbl"
     },
@@ -1425,99 +1659,7 @@
       "status": "source_missing",
       "reason": "no_retained_bbl"
     },
-    "2026K0117": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2026K0322": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2026M0108": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2026M0163": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2026M0208": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2026M0250": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2026M0382": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2026M0454": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2026M0455": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2026M0515": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2026Q0184": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2026Q0198": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2026Q0371": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2026Q0460": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2026R0299": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2026R0327": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2026R0338": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2026R0368": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2026X0180": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2026X0270": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2026X0514": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
     "2026Y0360": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2027K0210": {
-      "status": "source_missing",
-      "reason": "no_retained_bbl"
-    },
-    "2027Q0181": {
       "status": "source_missing",
       "reason": "no_retained_bbl"
     },

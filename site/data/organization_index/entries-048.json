@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":48,"first_ordinal":80975,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":48,"first_ordinal":80976,"entries":[
 {"s":"KI PALLAS TEXTILES","d":[["KI, PALLAS TEXTILES",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-6HDJC-CR"],"z":["54302"]}}},
 {"s":"KI@LOLAM CHASDO","n":[["KI@LOLAM CHASDO INC",1]],"x":{"irs":{"r":1,"i":["833762782"],"z":["11204"]}}},
 {"s":"KIA KARES","n":[["KIA KARES",1]],"x":{"irs":{"r":1,"i":["334888478"],"z":["10456"]}}},

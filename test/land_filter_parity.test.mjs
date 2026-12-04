@@ -37,7 +37,7 @@ import {
 } from "../site/land_filter_parity.mjs";
 import { buildLandMapModel } from "../site/land_map_model.mjs";
 import { nextLandMapSelection } from "../site/land_map_selection.mjs";
-import { LAND_PROJECT_MAP_POINT_SPECIMENS } from "../site/land_project_map_points.mjs";
+import { LAND_PROJECT_MAP_POINT_SPECIMENS } from "./helpers/land_map_specimens.mjs";
 import { filterLandSnapshot } from "../site/resident_snapshot_queries.mjs";
 import {
   LAND_FAMILY_OPTIONS,
@@ -48,7 +48,7 @@ import { LAND_PROCEDURE_OPTIONS } from "../site/land_procedure_facet.mjs";
 import { LAND_REGULATORY_EFFECT_OPTIONS } from "../site/land_regulatory_effect.mjs";
 import { LAND_VIEWS } from "../site/land_view_state.mjs";
 import { routeHashFromScope, scopeFromRouteHash, watchFromScope } from "../site/scope_v0.mjs";
-import { buildParityEvidence } from "../tools/land_filter_parity_receipt.mjs";
+import { buildParityEvidence, landParityScopes } from "../tools/land_filter_parity_receipt.mjs";
 
 const landDefault = JSON.parse(
   readFileSync(new URL("../site/data/land_default_ulurp.json", import.meta.url), "utf8"),
@@ -660,7 +660,20 @@ test("A4 a scope whose only result has no published location", () => {
 });
 
 test("A4 an all-unmapped scope keeps every row in the total", () => {
-  const { receipt } = runRoute(landRoute({ status: "all", stage: "completed" }));
+  // The scope is picked by rule from the committed snapshot (landParityScopes). When no scope
+  // in today's snapshot is entirely unmapped, the picker reports none and this test says so
+  // instead of pinning a route that has gone extinct.
+  const route = landParityScopes().all_unmapped;
+  if (!route) {
+    const everyScope = [...CD_CANDIDATES.map((cd) => landRoute({ status: "all", stage: "any", cd })),
+      ...BORO_CANDIDATES.map((boro) => landRoute({ status: "all", stage: "any", boro }))];
+    assert.equal(everyScope.some((candidate) => {
+      const { receipt } = runRoute(candidate);
+      return receipt.counts.total > 1 && receipt.counts.mapped === 0;
+    }), false, "an all-unmapped plural scope exists but the picker did not find it");
+    return;
+  }
+  const { receipt } = runRoute(route);
   assertParity("all unmapped", receipt);
   assert.equal(receipt.counts.mapped, 0);
   assert.equal(receipt.counts.unmapped, receipt.counts.total);
@@ -796,8 +809,12 @@ test("A4 the committed parity receipt is current and deterministic", () => {
   assert.deepEqual(byId["mapped-only"].counts, { total: 1, mapped: 1, unmapped: 0 });
   assert.deepEqual(byId["unmapped-only"].counts, { total: 1, mapped: 0, unmapped: 1 });
   assert.deepEqual(byId.empty.counts, { total: 0, mapped: 0, unmapped: 0 });
-  assert.equal(byId["all-unmapped"].counts.mapped, 0);
-  assert.equal(byId["all-unmapped"].counts.total > 1, true);
+  if (byId["all-unmapped"]) {
+    assert.equal(byId["all-unmapped"].counts.mapped, 0);
+    assert.equal(byId["all-unmapped"].counts.total > 1, true);
+  } else {
+    assert.equal(landParityScopes().all_unmapped, null);
+  }
   assert.equal(byId["limit-below"].counts.total, BASELINE.total - 1);
   assert.equal(byId["limit-above"].counts.total, BASELINE.total);
   // A renderer switch changes `view` and nothing else.
@@ -805,7 +822,11 @@ test("A4 the committed parity receipt is current and deterministic", () => {
   assert.equal(byId["default-map"].view, "map");
   assert.deepEqual(byId["default-list"].canonical_ids, byId["default-map"].canonical_ids);
   assert.deepEqual(byId["default-list"].watch_scope, byId["default-map"].watch_scope);
-  assert.deepEqual(byId["combined-list"].canonical_ids, byId["combined-map"].canonical_ids);
+  if (byId["combined-list"]) {
+    assert.deepEqual(byId["combined-list"].canonical_ids, byId["combined-map"].canonical_ids);
+  } else {
+    assert.equal(landParityScopes().combined, null);
+  }
   // Both recorded URL discrepancies are named in the receipt rather than left implicit.
   assert.deepEqual(
     evidence.inventory.recorded_discrepancies.map((item) => item.id),

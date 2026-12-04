@@ -101,7 +101,7 @@ if (reviewedAction) {
   measured.re_review = doeCensusReviewRecord({
     decision,
     previous,
-    reviewedAt: decision.action === "apply_reviewed_window_movement" ? "2026-12-03" : "2026-11-29",
+    reviewedAt: decision.action === "apply_reviewed_window_movement" ? "2026-12-04" : "2026-11-29",
   });
 }
 

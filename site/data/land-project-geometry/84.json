@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.land_project_geometry_shard.v1",
   "key": "84",
-  "generation_id": "fnv1a32:dd0775bc:243",
+  "generation_id": "fnv1a32:73b6aeba:243",
   "shape_count": 1,
   "shapes": {
     "2025K0470": {
@@ -51,7 +51,7 @@
       "source": {
         "publisher": "NYC Department of City Planning MapPLUTO/PLUTO"
       },
-      "vintage": "2026-11-25T16:20:00.687Z",
+      "vintage": "2026-12-04T14:58:24.049Z",
       "materialization_version": "exact_single_bbl_wh06_mappluto_parcel_polygon_v1"
     }
   }

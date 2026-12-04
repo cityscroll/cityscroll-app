@@ -114,12 +114,18 @@ function findPartialTwoNtaBblCountSpecimen(index, count) {
   throw new Error(`no partial two-NTA ${count}-BBL specimen found in the committed index`);
 }
 
-/** First project with the given publisher borough and no retained BBL association. */
+/**
+ * First project with no retained BBL association in the given publisher borough, or in any
+ * named borough (not Citywide) when `borough` is null. The shape rotates with the live
+ * population, so callers that do not need one borough pass null.
+ */
 function findNoBblBoroughSpecimen(index, borough) {
   for (const projectId of sortedProjectIds(index)) {
     const entry = index.by_project[projectId];
     if (
-      entry.publisher_geography?.borough === borough &&
+      (borough
+        ? entry.publisher_geography?.borough === borough
+        : Boolean(entry.publisher_geography?.borough) && entry.publisher_geography.borough !== "Citywide") &&
       entry.valid_bbl_count === 0 &&
       (entry.bbl_association_state === LAND_PLACE_BBL_ASSOCIATION_STATES.ABSENT_FROM_INDEX
         || entry.bbl_association_state === LAND_PLACE_BBL_ASSOCIATION_STATES.EMPTY) &&
@@ -128,7 +134,7 @@ function findNoBblBoroughSpecimen(index, borough) {
       return projectId;
     }
   }
-  throw new Error(`no no-BBL ${borough} specimen found in the committed index`);
+  throw new Error(`no no-BBL ${borough || "named-borough"} specimen found in the committed index`);
 }
 
 /** First project with the given publisher borough, absent from the BBL source entirely. */
@@ -149,7 +155,7 @@ const ANCHORS = Object.freeze({
   fdny: findSingleBblSpecimen(DISCOVERY_INDEX),
   westshore: findPartialTwoNtaBblCountSpecimen(DISCOVERY_INDEX, 25),
   dewitt: findFullyMatchedBblCountSpecimen(DISCOVERY_INDEX, 7),
-  noBblManhattan: findNoBblBoroughSpecimen(DISCOVERY_INDEX, "Manhattan"),
+  noBblBorough: findNoBblBoroughSpecimen(DISCOVERY_INDEX, null),
   citywide: findAbsentFromIndexBoroughSpecimen(DISCOVERY_INDEX, "Citywide"),
 });
 
@@ -333,7 +339,7 @@ describe("land_place_membership", () => {
 
   it("A3 no-BBL projects receive no physical NTA membership; publisher districts stay separate", () => {
     const index = readJson(INDEX_PATH);
-    for (const projectId of [ANCHORS.noBblManhattan, ANCHORS.citywide]) {
+    for (const projectId of [ANCHORS.noBblBorough, ANCHORS.citywide]) {
       const entry = index.by_project[projectId];
       assert.ok(entry, projectId);
       assert.ok(
@@ -347,8 +353,8 @@ describe("land_place_membership", () => {
 
       // Publisher geography is retained and never copied into by_geography.
       assert.ok(entry.publisher_geography);
-      if (projectId === ANCHORS.noBblManhattan) {
-        assert.equal(entry.publisher_geography.borough, "Manhattan");
+      if (projectId === ANCHORS.noBblBorough) {
+        assert.equal(entry.publisher_geography.borough, catalogRowFor(projectId)?.borough);
         // Cross-checked against the independent catalog row, not a pinned value.
         assert.equal(entry.publisher_geography.community_district, catalogRowFor(projectId)?.community_district);
       }
@@ -359,7 +365,7 @@ describe("land_place_membership", () => {
 
     for (const [type, places] of Object.entries(index.by_geography)) {
       for (const [placeId, projectIds] of Object.entries(places)) {
-        assert.ok(!projectIds.includes(ANCHORS.noBblManhattan), `${type}:${placeId}`);
+        assert.ok(!projectIds.includes(ANCHORS.noBblBorough), `${type}:${placeId}`);
         assert.ok(!projectIds.includes(ANCHORS.citywide), `${type}:${placeId}`);
       }
     }
@@ -437,7 +443,7 @@ describe("land_place_membership", () => {
         { project_id: ANCHORS.westshore, borough: "Brooklyn", community_district: "K13,K11", cc_district: "47" },
         { project_id: ANCHORS.dewitt, borough: "Manhattan", community_district: "M04", cc_district: "36" },
         { project_id: ANCHORS.fdny, borough: "Staten Island", community_district: "R01", cc_district: "49" },
-        { project_id: ANCHORS.noBblManhattan, borough: "Manhattan", community_district: "M05", cc_district: "3" },
+        { project_id: ANCHORS.noBblBorough, borough: "Manhattan", community_district: "M05", cc_district: "3" },
         { project_id: ANCHORS.citywide, borough: "Citywide", community_district: null, cc_district: null },
         { project_id: "MISSINGSHARD", borough: "Queens", community_district: "Q01", cc_district: "21" },
       ]);
@@ -445,7 +451,7 @@ describe("land_place_membership", () => {
         { project_id: ANCHORS.westshore, bbls: westBbls },
         { project_id: ANCHORS.dewitt, bbls: dewittBbls },
         { project_id: ANCHORS.fdny, bbls: fdnyBbls },
-        { project_id: ANCHORS.noBblManhattan, bbls: [] },
+        { project_id: ANCHORS.noBblBorough, bbls: [] },
         // citywide absent from index
         { project_id: "MISSINGSHARD", bbls: ["4010000001"] },
       ]);
@@ -481,14 +487,14 @@ describe("land_place_membership", () => {
       );
 
       assert.equal(
-        built.index.by_project[ANCHORS.noBblManhattan].bbl_association_state,
+        built.index.by_project[ANCHORS.noBblBorough].bbl_association_state,
         LAND_PLACE_BBL_ASSOCIATION_STATES.EMPTY,
       );
       assert.equal(
         built.index.by_project[ANCHORS.citywide].bbl_association_state,
         LAND_PLACE_BBL_ASSOCIATION_STATES.ABSENT_FROM_INDEX,
       );
-      assert.deepEqual(built.index.by_project[ANCHORS.noBblManhattan].layers.nta2020.places, []);
+      assert.deepEqual(built.index.by_project[ANCHORS.noBblBorough].layers.nta2020.places, []);
       assert.deepEqual(built.index.by_project[ANCHORS.citywide].layers.nta2020.places, []);
 
       const missing = built.index.by_project.MISSINGSHARD;

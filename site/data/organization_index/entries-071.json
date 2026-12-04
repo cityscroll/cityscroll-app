@@ -1,4 +1,5 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":71,"first_ordinal":119753,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":71,"first_ordinal":119753,"entries":[
+{"s":"READ CENTER - RESTORATION - EMPOWERMENT AND DEVELOPMENT CENTER","n":[["READ CENTER - RESTORATION - EMPOWERMENT AND DEVELOPMENT CENTER",1]],"x":{"irs":{"r":1,"i":["990714623"],"z":["10523"]}}},
 {"s":"READ IT AND LEAVE IT","n":[["READ IT AND LEAVE IT INC",1]],"x":{"irs":{"r":1,"i":["834694226"],"z":["10026"]}}},
 {"s":"READ LEARN GROW","n":[["READ LEARN GROW INC",1]],"x":{"irs":{"r":1,"i":["861219122"],"z":["11368"]}}},
 {"s":"READ NATION","n":[["READ NATION INC",1]],"x":{"irs":{"r":1,"i":["863193017"],"z":["11365"]}}},
@@ -1403,7 +1404,7 @@
 {"s":"RESTART A HEART ASSOCIATION RAHA","n":[["RESTART A HEART ASSOCIATION RAHA INC",1]],"x":{"irs":{"r":1,"i":["262578183"],"z":["11598"]}}},
 {"s":"RESTART SOLUTIONS","n":[["Restart Solutions LLC",1]],"x":{"dol":{"r":1,"i":["24-6397D-CR"],"z":["14589"]}}},
 {"s":"RESTAURANT AFTER HOURS","n":[["RESTAURANT AFTER HOURS INC",1]],"x":{"irs":{"r":1,"i":["371921395"],"z":["11215"]}}},
-{"s":"RESTAURANT EVENTS","n":[["Restaurant Events LLC",2]],"x":{"cbr":{"r":2,"a":34400,"l":"2025-10-30","i":["CT181620261406196","CT181620251412256"],"m":["Non-M/WBE"]}}},
+{"s":"RESTAURANT EVENTS","n":[["Restaurant Events LLC",4]],"x":{"cbr":{"r":3,"a":52600,"l":"2026-12-02","i":["CT181620271407878","CT181620261406196","CT181620251412256"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-12-02","i":["CT181620271407878"],"m":["Non-M/WBE"]}}},
 {"s":"RESTAURANT OPPORTUNITIES CENTER","n":[["Restaurant Opportunities Center of New York",2]],"x":{"ocp":{"r":2,"a":1000000.6,"l":"2010-01-21","i":["20100114021","20100104016"]}}},
 {"s":"RESTAURANT WORKER HEALTH ACCESS INI TIATIVE","n":[["RESTAURANT WORKER HEALTH ACCESS INI TIATIVE INC",1]],"x":{"irs":{"r":1,"i":["393973531"],"z":["11363"]}}},
 {"s":"RESTAURANT WORKERS COMMUNITY FOUNDATION","n":[["RESTAURANT WORKERS COMMUNITY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["822737963"],"z":["10159"]}}},
@@ -1721,7 +1722,5 @@
 {"s":"RGR CONSULTING SOLUTIONS","n":[["RGR Consulting Solutions LLC",1]],"x":{"sbs":{"r":1,"i":["365455"],"z":["11378"],"p":["MBE"]}}},
 {"s":"RGR LANDSCAPE ARCHITECTURE ARCHITECTURE","n":[["RGR LANDSCAPE ARCHITECTURE & ARCHITECTURE PLLC",1],["RGR Landscape Architecture & Architecture, PLLC",1]],"x":{"dbe":{"r":1,"i":["RGR LANDSCAPE ARCHITECTURE & ARCHITECTURE PLLC"]},"sca":{"r":1,"i":["RGR LANDSCAPE ARCHITECTURE & ARCHITECTURE, PLLC"],"z":["10003"]}}},
 {"s":"RH ATLANTIC-PACIFIC","n":[["RH ATLANTIC-PACIFIC LLC",1]],"x":{"dbe":{"r":1,"i":["RH ATLANTIC-PACIFIC LLC"]}}},
-{"s":"RH BRONX RIDER","n":[["RH BRONX RIDER LLC",1]],"x":{"dbe":{"r":1,"i":["RH BRONX RIDER LLC"]}}},
-{"s":"RH CONSTRUCTION","d":[["RH Construction",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["26-66LTL-CR"],"z":["14485"]}}},
-{"s":"RH EXPERT","n":[["RH EXPERT CORP",2]],"x":{"sbs":{"r":1,"i":["391016"],"z":["11417"],"p":["MBE","WBE"]},"dol":{"r":1,"i":["25-65QAT-CR"],"z":["11420"]}}}
+{"s":"RH BRONX RIDER","n":[["RH BRONX RIDER LLC",1]],"x":{"dbe":{"r":1,"i":["RH BRONX RIDER LLC"]}}}
 ]}

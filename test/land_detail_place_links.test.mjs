@@ -42,11 +42,11 @@ function readJson(relative) {
   return JSON.parse(readFileSync(join(ROOT, relative), "utf8"));
 }
 
-// fdny, dewitt, noBblManhattan, and citywide are selected by rule against the
+// fdny, dewitt, noBblBorough, and citywide are selected by rule against the
 // live committed place-membership index (same shapes the prior fixed-id
 // specimens demonstrated: a single-lot/single-NTA/single-CD catalog project
 // for "fdny", a two-NTA project with a partial-coverage display anchor for
-// "dewitt", a no-retained-BBL Manhattan project for "noBblManhattan", and a
+// "dewitt", a no-retained-BBL project in a named borough for "noBblBorough", and a
 // no-retained-BBL Citywide project for "citywide"), so a refresh that
 // retires whichever project currently fills each role cannot re-break this
 // file the way it already broke the prior fixed ids (2026R0127, 2023M0213,
@@ -92,17 +92,17 @@ const CITYWIDE_SPECIMEN = pickMembershipSpecimen(
   new Set([WESTSHORE_SPECIMEN, DEWITT_SPECIMEN, FDNY_SPECIMEN]),
   (id, entry) => entry.publisher_geography?.borough === "Citywide" && entry.bbl_association_state === "absent_from_index",
 );
-const NO_BBL_MANHATTAN_SPECIMEN = pickMembershipSpecimen(
+const NO_BBL_BOROUGH_SPECIMEN = pickMembershipSpecimen(
   SPECIMEN_MEMBERSHIP_INDEX,
   new Set([WESTSHORE_SPECIMEN, DEWITT_SPECIMEN, FDNY_SPECIMEN, CITYWIDE_SPECIMEN]),
-  (id, entry) => entry.publisher_geography?.borough === "Manhattan" && entry.bbl_association_state === "absent_from_index",
+  (id, entry) => Boolean(entry.publisher_geography?.borough) && entry.publisher_geography.borough !== "Citywide" && entry.bbl_association_state === "absent_from_index",
 );
 
 const ANCHORS = Object.freeze({
   fdny: FDNY_SPECIMEN,
   westshore: WESTSHORE_SPECIMEN,
   dewitt: DEWITT_SPECIMEN,
-  noBblManhattan: NO_BBL_MANHATTAN_SPECIMEN,
+  noBblBorough: NO_BBL_BOROUGH_SPECIMEN,
   citywide: CITYWIDE_SPECIMEN,
 });
 
@@ -282,7 +282,7 @@ describe("land_detail_place_links", () => {
   it("A3: no-BBL projects keep publisher districts without fabricated neighborhoods", () => {
     const shared = loadShared();
 
-    for (const projectId of [ANCHORS.noBblManhattan, ANCHORS.citywide]) {
+    for (const projectId of [ANCHORS.noBblBorough, ANCHORS.citywide]) {
       const membership = landDetailPlaceMembershipForProject(shared.index, projectId);
       assert.ok(membership, `${projectId} membership row present`);
       assert.equal(membership.bbl_association_state, "absent_from_index");
@@ -301,12 +301,12 @@ describe("land_detail_place_links", () => {
       assert.equal(renderLandDetailPlaceLinksSection(view), "");
     }
 
-    const manhattan = landDetailPlaceMembershipForProject(shared.index, ANCHORS.noBblManhattan);
-    // A real Manhattan community district, not a specific pinned number: the
-    // no-retained-BBL specimen is picked by rule and its exact district is
+    const manhattan = landDetailPlaceMembershipForProject(shared.index, ANCHORS.noBblBorough);
+    // A real community district in a named borough, not a pinned borough or number: the
+    // no-retained-BBL specimen is picked by rule and its borough and district are
     // free to move with the live population.
-    assert.match(manhattan.publisher_geography.community_district, /^M\d{2}$/);
-    assert.equal(manhattan.publisher_geography.borough, "Manhattan");
+    assert.match(manhattan.publisher_geography.community_district, /^[MBXQR]\d{2}/);
+    assert.notEqual(manhattan.publisher_geography.borough, "Citywide");
 
     const citywide = landDetailPlaceMembershipForProject(shared.index, ANCHORS.citywide);
     assert.equal(citywide.publisher_geography.borough, "Citywide");
@@ -317,8 +317,8 @@ describe("land_detail_place_links", () => {
 
     const forged = {
       schema: LAND_DETAIL_PLACE_LINKS_SCHEMA,
-      project_id: ANCHORS.noBblManhattan,
-      project_path: landProjectPath(ANCHORS.noBblManhattan),
+      project_id: ANCHORS.noBblBorough,
+      project_path: landProjectPath(ANCHORS.noBblBorough),
       heading: LAND_DETAIL_PLACE_LINKS_HEADING,
       note: LAND_DETAIL_PLACE_LINKS_NOTE,
       association_kind: "published_project_lot",

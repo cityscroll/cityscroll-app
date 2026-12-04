@@ -1,4 +1,14 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":21,"first_ordinal":35115,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":21,"first_ordinal":35106,"entries":[
+{"s":"CONGREGATION BEIS MELECH","n":[["CONGREGATION BEIS MELECH",1]],"x":{"irs":{"r":1,"i":["061489424"],"z":["10950"]}}},
+{"s":"CONGREGATION BEIS MENACHEM MENDEL","n":[["CONGREGATION BEIS MENACHEM MENDEL",1]],"x":{"irs":{"r":1,"i":["542069126"],"z":["11203"]}}},
+{"s":"CONGREGATION BEIS MENACHEM ZEV","n":[["CONGREGATION BEIS MENACHEM ZEV",1]],"x":{"irs":{"r":1,"i":["883226084"],"z":["10950"]}}},
+{"s":"CONGREGATION BEIS MORDCHE OF CLASSON","n":[["CONGREGATION BEIS MORDCHE OF CLASSON",1]],"x":{"irs":{"r":1,"i":["113449458"],"z":["11205"]}}},
+{"s":"CONGREGATION BEIS MORDECHAI SEMIHAI","n":[["CONGREGATION BEIS MORDECHAI SEMIHAI INC",1]],"x":{"irs":{"r":1,"i":["113530791"],"z":["11204"]}}},
+{"s":"CONGREGATION BEIS NAFTULY","n":[["CONGREGATION BEIS NAFTULY",1]],"x":{"irs":{"r":1,"i":["133184196"],"z":["10950"]}}},
+{"s":"CONGREGATION BEIS PINCHUS TR","n":[["CONGREGATION BEIS PINCHUS TR",1]],"x":{"irs":{"r":1,"i":["134035647"],"z":["10952"]}}},
+{"s":"CONGREGATION BEIS RABBIENU","n":[["CONGREGATION BEIS RABBIENU",1]],"x":{"irs":{"r":1,"i":["394095711"],"z":["10952"]}}},
+{"s":"CONGREGATION BEIS RATZFERT","n":[["CONGREGATION BEIS RATZFERT",1]],"x":{"irs":{"r":1,"i":["473583838"],"z":["10952"]}}},
+{"s":"CONGREGATION BEIS SHLOIME","n":[["CONGREGATION BEIS SHLOIME",1]],"x":{"irs":{"r":1,"i":["473232788"],"z":["11219"]}}},
 {"s":"CONGREGATION BEIS SHMIEL","n":[["CONGREGATION BEIS SHMIEL",1]],"x":{"irs":{"r":1,"i":["932906916"],"z":["10950"]}}},
 {"s":"CONGREGATION BEIS SHMUEL","n":[["CONGREGATION BEIS SHMUEL",1]],"x":{"irs":{"r":1,"i":["113529899"],"z":["11211"]}}},
 {"s":"CONGREGATION BEIS SHMUEL CHABAD","n":[["CONGREGATION BEIS SHMUEL CHABAD",1]],"x":{"irs":{"r":1,"i":["820575626"],"z":["11213"]}}},
@@ -1858,15 +1868,5 @@
 {"s":"CONQUEST FIRE","n":[["CONQUEST FIRE COMPANY INC",1]],"x":{"irs":{"r":1,"i":["161249350"],"z":["13140"]}}},
 {"s":"CONQUEST SECURITY","n":[["Conquest Security Inc.",1]],"x":{"ocp":{"r":1,"a":221950,"l":"2008-09-17","i":["20080910036"]}}},
 {"s":"CONQUISTADORS PERFORMING ARTS ASSOCIATION","n":[["CONQUISTADORS PERFORMING ARTS ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["272143039"],"z":["13827"]}}},
-{"s":"CONRAD AND VIRGINIA KLEE FDN","n":[["CONRAD AND VIRGINIA KLEE FDN INC",1]],"x":{"irs":{"r":1,"i":["156019821"],"z":["13901"]}}},
-{"s":"CONRAD CUSTOM CREATIONS","n":[["Conrad Custom Creations",1]],"x":{"sbs":{"r":1,"i":["394285"],"z":["10509"],"p":["MBE","WBE"]}}},
-{"s":"CONRAD E FOGELSANGER TRUST NO 2 UW","n":[["CONRAD E FOGELSANGER TRUST NO 2 UW",1]],"x":{"irs":{"r":1,"i":["256185547"],"z":["14240"]}}},
-{"s":"CONRAD E FOGELSANGER TRUST NO 3 UW","n":[["CONRAD E FOGELSANGER TRUST NO 3 UW",1]],"x":{"irs":{"r":1,"i":["256185339"],"z":["14240"]}}},
-{"s":"CONRAD ELECTRIC","n":[["Conrad Electric Corp.",1]],"x":{"dol":{"r":1,"i":["26-6756Q-CR"],"z":["07055"]}}},
-{"s":"CONRAD H AND ANNA BELLE GILLEN SCHOLARSHIP FUND","n":[["CONRAD H AND ANNA BELLE GILLEN SCHOLARSHIP FUND",1]],"x":{"irs":{"r":1,"i":["146016128"],"z":["13815"]}}},
-{"s":"CONRAD POPPENHUSEN ASSOCIATION","n":[["CONRAD POPPENHUSEN ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["111633524"],"z":["11356"]}}},
-{"s":"CONRON CAMP FOUNDATION","n":[["CONRON CAMP FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["116047860"],"z":["11357"]}}},
-{"s":"CONROY HOUSING DEVELOPMENT FUND","n":[["CONROY HOUSING DEVELOPMENT FUND INC",1]],"x":{"irs":{"r":1,"i":["141748257"],"z":["12203"]}}},
-{"s":"CONROY JEZ MEADE FOUNDATION","n":[["CONROY JEZ MEADE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["333185185"],"z":["11432"]}}},
-{"s":"CONSCIENCE HUMAINE MOTIVEE COHUMO","n":[["CONSCIENCE HUMAINE MOTIVEE COHUMO INC",1]],"x":{"irs":{"r":1,"i":["460542086"],"z":["11210"]}}}
+{"s":"CONRAD AND VIRGINIA KLEE FDN","n":[["CONRAD AND VIRGINIA KLEE FDN INC",1]],"x":{"irs":{"r":1,"i":["156019821"],"z":["13901"]}}}
 ]}

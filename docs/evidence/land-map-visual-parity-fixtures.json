@@ -4,7 +4,7 @@
   "manifest": "test/fixtures/land_map_visual_parity_fixtures/manifest.v1.json",
   "browser_mode": "headless chromium (playwright), remote hosts blocked",
   "provenance": {
-    "app_commit": "bcbac8ca2b4b72f6a1aeffbc13f97edcdd364822",
+    "app_commit": "f06b0443d98c7ea46761061bc1f3381299684903",
     "default_snapshot_schema": 1,
     "default_snapshot_count": 40,
     "point_projection_schema": "cityscroll.land_project_map_points.v1",
@@ -27,11 +27,11 @@
             "boundary_evidence_present": true,
             "counts": {
               "total": 40,
-              "mapped": 30,
-              "unmapped": 10
+              "mapped": 39,
+              "unmapped": 1
             },
-            "unmapped_note": "10 have no published location, so they stay in the list only.",
-            "summary_text": "30 of 40 projects are on the map.",
+            "unmapped_note": "1 have no published location, so they stay in the list only.",
+            "summary_text": "39 of 40 projects are on the map.",
             "list_empty": false,
             "list_rows": 40,
             "list_ids": [
@@ -77,9 +77,14 @@
               "2024K0369"
             ],
             "marker_ids": [
+              "2026X0180",
               "2023Q0177",
+              "2024M0148",
               "2024M0194",
+              "2024X0217",
+              "2025M0399",
               "2024M0193",
+              "2026Q0371",
               "2022Q0214",
               "2023K0400",
               "2026Q0128",
@@ -95,6 +100,7 @@
               "2026K0233",
               "2025K0306",
               "2025K0470",
+              "2026K0322",
               "2023K0357",
               "2025K0232",
               "2022Q0160",
@@ -102,8 +108,11 @@
               "2024Q0325",
               "2025M0338",
               "2025X0283",
+              "2025Q0494",
               "2024Q0297",
               "2024R0332",
+              "2026M0108",
+              "2026Q0198",
               "2023Q0211",
               "2023Q0450",
               "2024K0369"
@@ -136,11 +145,11 @@
             "boundary_evidence_present": true,
             "counts": {
               "total": 40,
-              "mapped": 30,
-              "unmapped": 10
+              "mapped": 39,
+              "unmapped": 1
             },
-            "unmapped_note": "10 have no published location, so they stay in the list only.",
-            "summary_text": "30 of 40 projects are on the map.",
+            "unmapped_note": "1 have no published location, so they stay in the list only.",
+            "summary_text": "39 of 40 projects are on the map.",
             "list_empty": false,
             "list_rows": 40,
             "list_ids": [
@@ -186,9 +195,14 @@
               "2024K0369"
             ],
             "marker_ids": [
+              "2026X0180",
               "2023Q0177",
+              "2024M0148",
               "2024M0194",
+              "2024X0217",
+              "2025M0399",
               "2024M0193",
+              "2026Q0371",
               "2022Q0214",
               "2023K0400",
               "2026Q0128",
@@ -204,6 +218,7 @@
               "2026K0233",
               "2025K0306",
               "2025K0470",
+              "2026K0322",
               "2023K0357",
               "2025K0232",
               "2022Q0160",
@@ -211,8 +226,11 @@
               "2024Q0325",
               "2025M0338",
               "2025X0283",
+              "2025Q0494",
               "2024Q0297",
               "2024R0332",
+              "2026M0108",
+              "2026Q0198",
               "2023Q0211",
               "2023Q0450",
               "2024K0369"
@@ -240,23 +258,23 @@
       "files": [
         {
           "path": ".artifacts/land-map-visual-parity-fixtures/screenshots/default-list-narrow.png",
-          "bytes": 71465,
-          "sha256": "aa2e6db44107ea593c5ed1141668b4dddc967a1a43e30b35a6a2f07c77106f22"
+          "bytes": 71207,
+          "sha256": "75b03025c952633608385bca6f8cf87abb7b5ecbb9de4430e8833c148cd4937e"
         },
         {
           "path": ".artifacts/land-map-visual-parity-fixtures/screenshots/default-map-narrow.png",
-          "bytes": 102082,
-          "sha256": "14333eb796c23d43c749b25e5795058d099857a1c2c3f2ee89a6d138095be898"
+          "bytes": 102675,
+          "sha256": "94c7bdc3b39a62cc61b23ab76b3368542568980b89b4eaf974cf00e65a89cfa3"
         },
         {
           "path": ".artifacts/land-map-visual-parity-fixtures/screenshots/default-list-wide.png",
-          "bytes": 168211,
-          "sha256": "54b3d48e41c81b51907b12be814d8f05e13fc96a944fd2cbdcfdd2a149e8ad9c"
+          "bytes": 170454,
+          "sha256": "12d92cd6a0a32c5a5f9a4307db173c714df72bcb8c9a0efaea30609add780c6b"
         },
         {
           "path": ".artifacts/land-map-visual-parity-fixtures/screenshots/default-map-wide.png",
-          "bytes": 122855,
-          "sha256": "85e08fd8f23ca24924e89a84321b2452791b8f8310241f653cae1660da5e893d"
+          "bytes": 123585,
+          "sha256": "aa3ea7c45b8ae244857101178380556ad03764983d36ce69efb38107ac69edc0"
         }
       ]
     },
@@ -341,23 +359,23 @@
       "files": [
         {
           "path": ".artifacts/land-map-visual-parity-fixtures/screenshots/unmapped-honesty-list-narrow.png",
-          "bytes": 28371,
-          "sha256": "a8a05aa70ccc832c567863b9bc47cf63ebc12a02a963da52601a9b3c79b8530d"
+          "bytes": 28404,
+          "sha256": "f316b265e16fef19b6d36c0bb9641cfd05bf051835f144e14f213f6d244f1533"
         },
         {
           "path": ".artifacts/land-map-visual-parity-fixtures/screenshots/unmapped-honesty-map-narrow.png",
-          "bytes": 93148,
-          "sha256": "effc8a5035f6f9c0f31b66d3aee7df1aa0209d27b1a60999beb122f9eb6a82ae"
+          "bytes": 93378,
+          "sha256": "b93008479ed017a7136e72f5ef18bb0b11fa0d329cf78eae181e5370938e71d9"
         },
         {
           "path": ".artifacts/land-map-visual-parity-fixtures/screenshots/unmapped-honesty-list-wide.png",
-          "bytes": 40980,
-          "sha256": "4c3a8335edd0b60fea1f46213d1a2e1fb91c41354ce611868857200677c64b93"
+          "bytes": 41055,
+          "sha256": "92879fa2a2e3779f8e05896f6490ceb06ff691684747580ea4ad4af210440aea"
         },
         {
           "path": ".artifacts/land-map-visual-parity-fixtures/screenshots/unmapped-honesty-map-wide.png",
-          "bytes": 115372,
-          "sha256": "618bf2d34e3c799a73508d6fa08533078b9e519d74d74e2d415f77ae9516a666"
+          "bytes": 115441,
+          "sha256": "e977283a81f4299ec866fab21c9a5046fe22e3a6b876b515758dbeef2eba20bb"
         }
       ]
     },
@@ -375,11 +393,11 @@
             "boundary_evidence_present": true,
             "counts": {
               "total": 40,
-              "mapped": 30,
-              "unmapped": 10
+              "mapped": 39,
+              "unmapped": 1
             },
-            "unmapped_note": "10 have no published location, so they stay in the list only.",
-            "summary_text": "30 of 40 projects are on the map.",
+            "unmapped_note": "1 have no published location, so they stay in the list only.",
+            "summary_text": "39 of 40 projects are on the map.",
             "list_empty": false,
             "list_rows": 40,
             "list_ids": [
@@ -425,9 +443,14 @@
               "2024K0369"
             ],
             "marker_ids": [
+              "2026X0180",
               "2023Q0177",
+              "2024M0148",
               "2024M0194",
+              "2024X0217",
+              "2025M0399",
               "2024M0193",
+              "2026Q0371",
               "2022Q0214",
               "2023K0400",
               "2026Q0128",
@@ -443,6 +466,7 @@
               "2026K0233",
               "2025K0306",
               "2025K0470",
+              "2026K0322",
               "2023K0357",
               "2025K0232",
               "2022Q0160",
@@ -450,8 +474,11 @@
               "2024Q0325",
               "2025M0338",
               "2025X0283",
+              "2025Q0494",
               "2024Q0297",
               "2024R0332",
+              "2026M0108",
+              "2026Q0198",
               "2023Q0211",
               "2023Q0450",
               "2024K0369"
@@ -484,11 +511,11 @@
             "boundary_evidence_present": true,
             "counts": {
               "total": 40,
-              "mapped": 30,
-              "unmapped": 10
+              "mapped": 39,
+              "unmapped": 1
             },
-            "unmapped_note": "10 have no published location, so they stay in the list only.",
-            "summary_text": "30 of 40 projects are on the map.",
+            "unmapped_note": "1 have no published location, so they stay in the list only.",
+            "summary_text": "39 of 40 projects are on the map.",
             "list_empty": false,
             "list_rows": 40,
             "list_ids": [
@@ -534,9 +561,14 @@
               "2024K0369"
             ],
             "marker_ids": [
+              "2026X0180",
               "2023Q0177",
+              "2024M0148",
               "2024M0194",
+              "2024X0217",
+              "2025M0399",
               "2024M0193",
+              "2026Q0371",
               "2022Q0214",
               "2023K0400",
               "2026Q0128",
@@ -552,6 +584,7 @@
               "2026K0233",
               "2025K0306",
               "2025K0470",
+              "2026K0322",
               "2023K0357",
               "2025K0232",
               "2022Q0160",
@@ -559,8 +592,11 @@
               "2024Q0325",
               "2025M0338",
               "2025X0283",
+              "2025Q0494",
               "2024Q0297",
               "2024R0332",
+              "2026M0108",
+              "2026Q0198",
               "2023Q0211",
               "2023Q0450",
               "2024K0369"
@@ -588,23 +624,23 @@
       "files": [
         {
           "path": ".artifacts/land-map-visual-parity-fixtures/screenshots/selected-list-narrow.png",
-          "bytes": 71465,
-          "sha256": "aa2e6db44107ea593c5ed1141668b4dddc967a1a43e30b35a6a2f07c77106f22"
+          "bytes": 71207,
+          "sha256": "75b03025c952633608385bca6f8cf87abb7b5ecbb9de4430e8833c148cd4937e"
         },
         {
           "path": ".artifacts/land-map-visual-parity-fixtures/screenshots/selected-map-narrow.png",
-          "bytes": 137002,
-          "sha256": "c5be3873f6f4aefcb68beb41a0b7a1fbecb072e64b6d2e971822e4170bb4632e"
+          "bytes": 137552,
+          "sha256": "5fac29f3a17084d924983cb415a25685362cf6feeb9285657c7135c86697fe17"
         },
         {
           "path": ".artifacts/land-map-visual-parity-fixtures/screenshots/selected-list-wide.png",
-          "bytes": 168211,
-          "sha256": "54b3d48e41c81b51907b12be814d8f05e13fc96a944fd2cbdcfdd2a149e8ad9c"
+          "bytes": 170454,
+          "sha256": "12d92cd6a0a32c5a5f9a4307db173c714df72bcb8c9a0efaea30609add780c6b"
         },
         {
           "path": ".artifacts/land-map-visual-parity-fixtures/screenshots/selected-map-wide.png",
-          "bytes": 160724,
-          "sha256": "34dc7f5e488ce21aea29d8ed2219bf454187f788f180ad81102071409dc3fdb7"
+          "bytes": 161448,
+          "sha256": "8b410d9d2807123175558b51188cc9006e9a734d0ca9a641dad48be7bb386276"
         }
       ]
     },
@@ -622,11 +658,11 @@
             "boundary_evidence_present": true,
             "counts": {
               "total": 39,
-              "mapped": 34,
-              "unmapped": 5
+              "mapped": 39,
+              "unmapped": 0
             },
-            "unmapped_note": "5 have no published location, so they stay in the list only.",
-            "summary_text": "34 of 39 projects are on the map.",
+            "unmapped_note": "",
+            "summary_text": "39 of 39 projects are on the map.",
             "list_empty": false,
             "list_rows": 39,
             "list_ids": [
@@ -680,20 +716,25 @@
               "2026K0233",
               "2025K0306",
               "2025K0470",
+              "2026K0322",
               "2023K0357",
               "2025K0232",
               "2024K0369",
+              "2025K0234",
               "2020K0276",
               "2023K0231",
               "2024K0274",
               "2019K0147",
               "2023K0368",
               "2026K0123",
+              "2025K0417",
+              "2026K0117",
               "2019K0383",
               "2023K0148",
               "2024K0233",
               "2021K0261",
               "2025K0250",
+              "2022K0366",
               "2025K0305",
               "2024K0214",
               "2025K0226",
@@ -734,11 +775,11 @@
             "boundary_evidence_present": true,
             "counts": {
               "total": 39,
-              "mapped": 34,
-              "unmapped": 5
+              "mapped": 39,
+              "unmapped": 0
             },
-            "unmapped_note": "5 have no published location, so they stay in the list only.",
-            "summary_text": "34 of 39 projects are on the map.",
+            "unmapped_note": "",
+            "summary_text": "39 of 39 projects are on the map.",
             "list_empty": false,
             "list_rows": 39,
             "list_ids": [
@@ -792,20 +833,25 @@
               "2026K0233",
               "2025K0306",
               "2025K0470",
+              "2026K0322",
               "2023K0357",
               "2025K0232",
               "2024K0369",
+              "2025K0234",
               "2020K0276",
               "2023K0231",
               "2024K0274",
               "2019K0147",
               "2023K0368",
               "2026K0123",
+              "2025K0417",
+              "2026K0117",
               "2019K0383",
               "2023K0148",
               "2024K0233",
               "2021K0261",
               "2025K0250",
+              "2022K0366",
               "2025K0305",
               "2024K0214",
               "2025K0226",
@@ -841,23 +887,23 @@
       "files": [
         {
           "path": ".artifacts/land-map-visual-parity-fixtures/screenshots/boundary-context-list-narrow.png",
-          "bytes": 76289,
-          "sha256": "406a524b7da79925a46fff8abe0c29b4b152986c857dba92715d3c73e0f498f5"
+          "bytes": 73530,
+          "sha256": "b6f6b4391664d298db75902b2c18f33ae6d62b06629aa513340ea0e48c1ea5fd"
         },
         {
           "path": ".artifacts/land-map-visual-parity-fixtures/screenshots/boundary-context-map-narrow.png",
-          "bytes": 108137,
-          "sha256": "2aad96441eb6bfce4139fedefbd556eb2ef424e146ee2ded85d7e57269b06fd6"
+          "bytes": 103963,
+          "sha256": "d921c1b586d31ffe95070108a719f9cc8a42bf74360e5d1d9df3d9792cd26299"
         },
         {
           "path": ".artifacts/land-map-visual-parity-fixtures/screenshots/boundary-context-list-wide.png",
-          "bytes": 169327,
-          "sha256": "d6f4ecff3d3452280943a7077818df2d32aca8815a5a137d23c3b5d307fab5ad"
+          "bytes": 166194,
+          "sha256": "7b82d92bfe676c5ee2a0b42dea85534ddef15dfe3aaba6c183a95683f6f6cc83"
         },
         {
           "path": ".artifacts/land-map-visual-parity-fixtures/screenshots/boundary-context-map-wide.png",
-          "bytes": 178903,
-          "sha256": "4dab7f6aa5bf6da5e6a85491f089593c9aa5c4b625a3815e52cefa04deeeedaf"
+          "bytes": 173941,
+          "sha256": "9c4b2acd9ae7834b9d54597d38b270346e10bce5a64ac5161090859f3df4b333"
         }
       ]
     },
@@ -875,18 +921,22 @@
             "boundary_evidence_present": true,
             "counts": {
               "total": 1,
-              "mapped": 0,
-              "unmapped": 1
+              "mapped": 1,
+              "unmapped": 0
             },
-            "unmapped_note": "1 have no published location, so they stay in the list only.",
-            "summary_text": "0 of 1 projects are on the map.",
+            "unmapped_note": "",
+            "summary_text": "1 of 1 projects are on the map.",
             "list_empty": false,
             "list_rows": 1,
             "list_ids": [
               "2025K0417"
             ],
-            "marker_ids": [],
-            "marker_precisions": [],
+            "marker_ids": [
+              "2025K0417"
+            ],
+            "marker_precisions": [
+              "exact"
+            ],
             "marker_labels_all_present": true,
             "selected": null,
             "selected_method": null,
@@ -911,18 +961,22 @@
             "boundary_evidence_present": true,
             "counts": {
               "total": 1,
-              "mapped": 0,
-              "unmapped": 1
+              "mapped": 1,
+              "unmapped": 0
             },
-            "unmapped_note": "1 have no published location, so they stay in the list only.",
-            "summary_text": "0 of 1 projects are on the map.",
+            "unmapped_note": "",
+            "summary_text": "1 of 1 projects are on the map.",
             "list_empty": false,
             "list_rows": 1,
             "list_ids": [
               "2025K0417"
             ],
-            "marker_ids": [],
-            "marker_precisions": [],
+            "marker_ids": [
+              "2025K0417"
+            ],
+            "marker_precisions": [
+              "exact"
+            ],
             "marker_labels_all_present": true,
             "selected": null,
             "selected_method": null,
@@ -942,23 +996,23 @@
       "files": [
         {
           "path": ".artifacts/land-map-visual-parity-fixtures/screenshots/filtered-single-result-list-narrow.png",
-          "bytes": 28004,
-          "sha256": "b646995ef4b779c26f3a400a6ea530f41922b54f63523109f495d7bcd9a51af3"
+          "bytes": 27859,
+          "sha256": "11682aa42a4624de0619e6aac96bd2a8e9521b9aa6255c126814ff894ea66a28"
         },
         {
           "path": ".artifacts/land-map-visual-parity-fixtures/screenshots/filtered-single-result-map-narrow.png",
-          "bytes": 86239,
-          "sha256": "02388c9f281c11e3d67ce6813f1be316527c6dd35bab2c6ec43f65fedb6371b7"
+          "bytes": 82912,
+          "sha256": "23a27b77f840cbf9759a88cbc87a3a2e19e6942d90661252d61e1fa456a5d092"
         },
         {
           "path": ".artifacts/land-map-visual-parity-fixtures/screenshots/filtered-single-result-list-wide.png",
-          "bytes": 44666,
-          "sha256": "537a16a8824ab633694be1d884b12608a4b5a01641acad3453e72e936f920a7e"
+          "bytes": 44694,
+          "sha256": "37904b86c78f86878d7e2524bd70bb7c09a6cd27fd21b291ce1fbd5d76505bdd"
         },
         {
           "path": ".artifacts/land-map-visual-parity-fixtures/screenshots/filtered-single-result-map-wide.png",
-          "bytes": 108956,
-          "sha256": "1abcae678ccb57e1c12d8f5c413ec68872c0cc95d14c550508debbb903a4b778"
+          "bytes": 175752,
+          "sha256": "1085d6410c8ab4909a15a095a17bd5b4d30778aae320421309706d78ebb38b56"
         }
       ]
     },
@@ -1039,23 +1093,23 @@
       "files": [
         {
           "path": ".artifacts/land-map-visual-parity-fixtures/screenshots/zero-result-list-narrow.png",
-          "bytes": 30070,
-          "sha256": "59199f84fcb6b3bd85ff90dc6cf6bbdb59b5d80a8ae81256335afdcc4d47ba81"
+          "bytes": 30136,
+          "sha256": "abc25c8e54b74f8f1a7cc7a1753bd68889d395bf4c16a27b2e69069805101fae"
         },
         {
           "path": ".artifacts/land-map-visual-parity-fixtures/screenshots/zero-result-map-narrow.png",
-          "bytes": 89524,
-          "sha256": "a9a2e7a13b15fc3579e1dce0056c9bc64ac30ad0f43d4c7030980df10791d023"
+          "bytes": 89670,
+          "sha256": "2a31275b33b5dc370abc995e0857020fc528e86e8f7fd7bd1b2a0b23672f8114"
         },
         {
           "path": ".artifacts/land-map-visual-parity-fixtures/screenshots/zero-result-list-wide.png",
-          "bytes": 34932,
-          "sha256": "fce5ae5018f3d6195238e1e2689aabba6342bb8303d076a1c2d96835ee5151a3"
+          "bytes": 34957,
+          "sha256": "520a77f8cbbdc65751648bb4114d4b885ce046649168cf279173efa7f513c2c0"
         },
         {
           "path": ".artifacts/land-map-visual-parity-fixtures/screenshots/zero-result-map-wide.png",
-          "bytes": 110612,
-          "sha256": "98b9a9fcf70a0158a100d57a0526937ac7d38eeeeb3162deca23a910aee369e5"
+          "bytes": 110680,
+          "sha256": "12fa87ba4c6de66d9049b8a591bb50f7dfebbae61bf3650dc57341a76923d835"
         }
       ]
     },
@@ -1073,11 +1127,11 @@
             "boundary_evidence_present": true,
             "counts": {
               "total": 40,
-              "mapped": 30,
-              "unmapped": 10
+              "mapped": 39,
+              "unmapped": 1
             },
-            "unmapped_note": "10 have no published location, so they stay in the list only.",
-            "summary_text": "30 of 40 projects are on the map.",
+            "unmapped_note": "1 have no published location, so they stay in the list only.",
+            "summary_text": "39 of 40 projects are on the map.",
             "list_empty": false,
             "list_rows": 40,
             "list_ids": [
@@ -1123,9 +1177,14 @@
               "2024K0369"
             ],
             "marker_ids": [
+              "2026X0180",
               "2023Q0177",
+              "2024M0148",
               "2024M0194",
+              "2024X0217",
+              "2025M0399",
               "2024M0193",
+              "2026Q0371",
               "2022Q0214",
               "2023K0400",
               "2026Q0128",
@@ -1141,6 +1200,7 @@
               "2026K0233",
               "2025K0306",
               "2025K0470",
+              "2026K0322",
               "2023K0357",
               "2025K0232",
               "2022Q0160",
@@ -1148,8 +1208,11 @@
               "2024Q0325",
               "2025M0338",
               "2025X0283",
+              "2025Q0494",
               "2024Q0297",
               "2024R0332",
+              "2026M0108",
+              "2026Q0198",
               "2023Q0211",
               "2023Q0450",
               "2024K0369"
@@ -1182,11 +1245,11 @@
             "boundary_evidence_present": true,
             "counts": {
               "total": 40,
-              "mapped": 30,
-              "unmapped": 10
+              "mapped": 39,
+              "unmapped": 1
             },
-            "unmapped_note": "10 have no published location, so they stay in the list only.",
-            "summary_text": "30 of 40 projects are on the map.",
+            "unmapped_note": "1 have no published location, so they stay in the list only.",
+            "summary_text": "39 of 40 projects are on the map.",
             "list_empty": false,
             "list_rows": 40,
             "list_ids": [
@@ -1232,9 +1295,14 @@
               "2024K0369"
             ],
             "marker_ids": [
+              "2026X0180",
               "2023Q0177",
+              "2024M0148",
               "2024M0194",
+              "2024X0217",
+              "2025M0399",
               "2024M0193",
+              "2026Q0371",
               "2022Q0214",
               "2023K0400",
               "2026Q0128",
@@ -1250,6 +1318,7 @@
               "2026K0233",
               "2025K0306",
               "2025K0470",
+              "2026K0322",
               "2023K0357",
               "2025K0232",
               "2022Q0160",
@@ -1257,8 +1326,11 @@
               "2024Q0325",
               "2025M0338",
               "2025X0283",
+              "2025Q0494",
               "2024Q0297",
               "2024R0332",
+              "2026M0108",
+              "2026Q0198",
               "2023Q0211",
               "2023Q0450",
               "2024K0369"
@@ -1291,11 +1363,11 @@
             "boundary_evidence_present": true,
             "counts": {
               "total": 40,
-              "mapped": 30,
-              "unmapped": 10
+              "mapped": 39,
+              "unmapped": 1
             },
-            "unmapped_note": "10 have no published location, so they stay in the list only.",
-            "summary_text": "30 of 40 projects are on the map.",
+            "unmapped_note": "1 have no published location, so they stay in the list only.",
+            "summary_text": "39 of 40 projects are on the map.",
             "list_empty": false,
             "list_rows": 40,
             "list_ids": [
@@ -1341,9 +1413,14 @@
               "2024K0369"
             ],
             "marker_ids": [
+              "2026X0180",
               "2023Q0177",
+              "2024M0148",
               "2024M0194",
+              "2024X0217",
+              "2025M0399",
               "2024M0193",
+              "2026Q0371",
               "2022Q0214",
               "2023K0400",
               "2026Q0128",
@@ -1359,6 +1436,7 @@
               "2026K0233",
               "2025K0306",
               "2025K0470",
+              "2026K0322",
               "2023K0357",
               "2025K0232",
               "2022Q0160",
@@ -1366,8 +1444,11 @@
               "2024Q0325",
               "2025M0338",
               "2025X0283",
+              "2025Q0494",
               "2024Q0297",
               "2024R0332",
+              "2026M0108",
+              "2026Q0198",
               "2023Q0211",
               "2023Q0450",
               "2024K0369"
@@ -1395,33 +1476,33 @@
       "files": [
         {
           "path": ".artifacts/land-map-visual-parity-fixtures/screenshots/mobile-list-mobile.png",
-          "bytes": 66941,
-          "sha256": "919717c4fec209fee723b08f3b5d7ed8b32995441d04419c988de6e697506a22"
+          "bytes": 66244,
+          "sha256": "296a5b0985209f5b4ad4f9311fe1a6e5fbb066d1ff729d49bed18bfdb7b3be05"
         },
         {
           "path": ".artifacts/land-map-visual-parity-fixtures/screenshots/mobile-map-mobile.png",
-          "bytes": 113052,
-          "sha256": "6130fbf14eab469b85c5487966e609327cd3a1a135dde5a64726fa98887b1c73"
+          "bytes": 112978,
+          "sha256": "85300dd632c13be885fb2fd24edd0b85e7124a5daa5c5e406f60a23e4b2ca57a"
         },
         {
           "path": ".artifacts/land-map-visual-parity-fixtures/screenshots/mobile-list-narrow.png",
-          "bytes": 71465,
-          "sha256": "aa2e6db44107ea593c5ed1141668b4dddc967a1a43e30b35a6a2f07c77106f22"
+          "bytes": 71207,
+          "sha256": "75b03025c952633608385bca6f8cf87abb7b5ecbb9de4430e8833c148cd4937e"
         },
         {
           "path": ".artifacts/land-map-visual-parity-fixtures/screenshots/mobile-map-narrow.png",
-          "bytes": 137002,
-          "sha256": "c5be3873f6f4aefcb68beb41a0b7a1fbecb072e64b6d2e971822e4170bb4632e"
+          "bytes": 137552,
+          "sha256": "5fac29f3a17084d924983cb415a25685362cf6feeb9285657c7135c86697fe17"
         },
         {
           "path": ".artifacts/land-map-visual-parity-fixtures/screenshots/mobile-list-wide.png",
-          "bytes": 168211,
-          "sha256": "54b3d48e41c81b51907b12be814d8f05e13fc96a944fd2cbdcfdd2a149e8ad9c"
+          "bytes": 170454,
+          "sha256": "12d92cd6a0a32c5a5f9a4307db173c714df72bcb8c9a0efaea30609add780c6b"
         },
         {
           "path": ".artifacts/land-map-visual-parity-fixtures/screenshots/mobile-map-wide.png",
-          "bytes": 160724,
-          "sha256": "34dc7f5e488ce21aea29d8ed2219bf454187f788f180ad81102071409dc3fdb7"
+          "bytes": 161448,
+          "sha256": "8b410d9d2807123175558b51188cc9006e9a734d0ca9a641dad48be7bb386276"
         }
       ]
     },
@@ -1576,23 +1657,23 @@
       "files": [
         {
           "path": ".artifacts/land-map-visual-parity-fixtures/screenshots/dependency-failure-list-narrow.png",
-          "bytes": 71465,
-          "sha256": "aa2e6db44107ea593c5ed1141668b4dddc967a1a43e30b35a6a2f07c77106f22"
+          "bytes": 71207,
+          "sha256": "75b03025c952633608385bca6f8cf87abb7b5ecbb9de4430e8833c148cd4937e"
         },
         {
           "path": ".artifacts/land-map-visual-parity-fixtures/screenshots/dependency-failure-map-narrow.png",
-          "bytes": 21360,
-          "sha256": "9edbe50dc3f5d30873008516a925bf10f5e1a1ac3146ebba2b668901fdd9b518"
+          "bytes": 21364,
+          "sha256": "12a297bee80ef9abc72973d0afde5aa64d30306e91b60e1a8e1d232a08dfcd05"
         },
         {
           "path": ".artifacts/land-map-visual-parity-fixtures/screenshots/dependency-failure-list-wide.png",
-          "bytes": 168211,
-          "sha256": "54b3d48e41c81b51907b12be814d8f05e13fc96a944fd2cbdcfdd2a149e8ad9c"
+          "bytes": 171785,
+          "sha256": "b87e995df79b1eb8f644a187a13d25d975ab953894bee34aacef88063020f034"
         },
         {
           "path": ".artifacts/land-map-visual-parity-fixtures/screenshots/dependency-failure-map-wide.png",
-          "bytes": 23948,
-          "sha256": "31afb3d27efbd52dcd4d90c9df266e1bc13bb7c82eaab9747ea4ce99f111a91c"
+          "bytes": 23938,
+          "sha256": "7b3668fab70412d4e831114ea0e3b0ed248fbc00fb0cfd3919f8559c600542f3"
         }
       ]
     }

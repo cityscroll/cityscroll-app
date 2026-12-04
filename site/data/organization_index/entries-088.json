@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":88,"first_ordinal":148439,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":88,"first_ordinal":148440,"entries":[
 {"s":"TURKISH INTERNATIONAL MUSIC ENSEMBLE","n":[["TURKISH & INTERNATIONAL MUSIC ENSEMBLE",1]],"x":{"irs":{"r":1,"i":["462126763"],"z":["10065"]}}},
 {"s":"TURKISH ISLAMIC CULTURAL CENTER OF QUEENS","n":[["TURKISH ISLAMIC CULTURAL CENTER OF QUEENS INC",1]],"x":{"irs":{"r":1,"i":["113362054"],"z":["11104"]}}},
 {"s":"TURKISH MOMS","n":[["TURKISH MOMS INC",1]],"x":{"irs":{"r":1,"i":["922207352"],"z":["10543"]}}},
@@ -757,7 +757,7 @@
 {"s":"ULTIMATE SACRIFICE FOUNDATION","n":[["ULTIMATE SACRIFICE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["873818902"],"z":["10989"]}}},
 {"s":"ULTIMATE SEARCH INITIATIVE","n":[["ULTIMATE SEARCH INITIATIVE INC",1]],"x":{"irs":{"r":1,"i":["453735770"],"z":["12495"]}}},
 {"s":"ULTIMATE SHOTCRETE STEEL","n":[["Ultimate Shotcrete & Steel LLC",1]],"x":{"dol":{"r":1,"i":["26-69VOH-CR"],"z":["20833"]}}},
-{"s":"ULTIMATE TRAINING MUNITIONS","n":[["ULTIMATE TRAINING MUNITIONS INC",7]],"x":{"ocp":{"r":1,"a":2434901.35,"l":"2021-03-04","i":["20210225109"]},"cbr":{"r":4,"a":251417.1,"l":"2026-03-13","i":["CT105620261411552","CT105620261406768","CT105620251412661","CT105620251402553"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-03-13","i":["CT105620261411552","CT105620261406768"],"m":["Non-M/WBE"]}}},
+{"s":"ULTIMATE TRAINING MUNITIONS","n":[["ULTIMATE TRAINING MUNITIONS INC",6]],"x":{"ocp":{"r":1,"a":2434901.35,"l":"2021-03-04","i":["20210225109"]},"cbr":{"r":4,"a":251417.1,"l":"2026-03-13","i":["CT105620261411552","CT105620261406768","CT105620251412661","CT105620251402553"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-03-13","i":["CT105620261411552"],"m":["Non-M/WBE"]}}},
 {"s":"ULTIMATE VOLUNTARY INTERNATIONAL ORGANIZATION","n":[["ULTIMATE VOLUNTARY INTERNATIONAL ORGANIZATION INC",1]],"x":{"irs":{"r":1,"i":["824424801"],"z":["10475"]}}},
 {"s":"ULTRA PLUMBING","n":[["Ultra Plumbing Inc.",1]],"x":{"dol":{"r":1,"i":["26-67979-CR"],"z":["10461"]}}},
 {"s":"ULTRA POWER","n":[["Ultra Power Corp.",1]],"x":{"ocp":{"r":1,"a":50000,"l":"2017-07-11","i":["20170630024"]}}},

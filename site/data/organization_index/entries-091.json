@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"30c05d1509b7e5f5","shard":91,"first_ordinal":153302,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":91,"first_ordinal":153303,"entries":[
 {"s":"VISTA EQUITY PARTNERS FUND VIII GP L P","n":[["VISTA EQUITY PARTNERS FUND VIII GP L.P.",1]],"x":{"dbe":{"r":1,"i":["VISTA EQUITY PARTNERS FUND VIII GP L.P."]}}},
 {"s":"VISTA EQUITY PARTNERS III","n":[["VISTA EQUITY PARTNERS III LLC",1]],"x":{"dbe":{"r":1,"i":["VISTA EQUITY PARTNERS III LLC"]}}},
 {"s":"VISTA FIRE DEPARTMENT","n":[["VISTA FIRE DEPARTMENT INCORPORATED",1]],"x":{"irs":{"r":1,"i":["133690770"],"z":["10590"]}}},
@@ -86,7 +86,7 @@
 {"s":"VIVIANS HOPE","n":[["VIVIANS HOPE",1]],"x":{"irs":{"r":1,"i":["474822253"],"z":["11433"]}}},
 {"s":"VIVIANS HOUSE","n":[["VIVIANS HOUSE INC",1]],"x":{"irs":{"r":1,"i":["852191002"],"z":["11207"]}}},
 {"s":"VIVID HEALTH","d":[["Vivid Health",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["17113"],"z":["11413"],"p":["MBE"]}}},
-{"s":"VIVID IMAGINATION","n":[["VIVID IMAGINATION INC",64],["Vivid Imagination, Inc.",1]],"x":{"cbr":{"r":45,"a":1125000,"l":"2026-11-16","c":45,"i":["CT104020273044824","CT104020273049177","CT104020263167548","CT104020263168411","CT104020263139213"],"m":["Black American"]},"cbv":{"r":18,"l":"2026-11-16","c":18,"i":["CT104020273044824","CT104020273049177","CT104020263167548","CT104020263168411","CT104020263139213"],"m":["Black American"]},"dbe":{"r":1,"i":["VIVID IMAGINATION INC"]},"sbs":{"r":1,"i":["101700"],"z":["10468"],"p":["MBE"]}}},
+{"s":"VIVID IMAGINATION","n":[["VIVID IMAGINATION INC",66],["Vivid Imagination, Inc.",1]],"x":{"cbr":{"r":46,"a":1150000,"l":"2026-12-02","c":46,"i":["CT104020273055853","CT104020273044824","CT104020273049177","CT104020263167548","CT104020263168411"],"m":["Black American"]},"cbv":{"r":19,"l":"2026-12-02","c":19,"i":["CT104020273055853","CT104020273044824","CT104020273049177","CT104020263167548","CT104020263168411"],"m":["Black American"]},"dbe":{"r":1,"i":["VIVID IMAGINATION INC"]},"sbs":{"r":1,"i":["101700"],"z":["10468"],"p":["MBE"]}}},
 {"s":"VIVID MARKETING GROUP","n":[["VIVID MARKETING GROUP LLC",5],["Vivid Marketing Group, LLC",1]],"x":{"ocp":{"r":1,"a":119592,"l":"2023-08-11","i":["20230804120"]},"cbr":{"r":1,"a":9036.4,"l":"2026-09-02","i":["CT112520278802684"],"m":["Black American"]},"ppt":{"r":1,"a":196330.2,"l":"2023-08-04","i":["CT1-125-20248802108"]},"cbv":{"r":1,"l":"2026-09-02","i":["CT112520278802684"],"m":["Black American"]},"dbe":{"r":1,"i":["VIVID MARKETING GROUP LLC"]},"sbs":{"r":1,"i":["17113"],"z":["11413"],"p":["MBE"]}}},
 {"s":"VIVID VOICES","n":[["VIVID VOICES INC",1]],"x":{"irs":{"r":1,"i":["422225424"],"z":["12401"]}}},
 {"s":"VIVO BAYSIDE CORP ( GIETO NICAJ)","n":[["Vivo Bayside Corp. ( Gieto Nicaj)",2]],"x":{"ocp":{"r":2,"a":15400000,"l":"2025-05-09","i":["20250502021","20180402008"]}}},

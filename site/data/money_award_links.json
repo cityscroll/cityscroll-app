@@ -3,8 +3,8 @@
   "schema_version": 1,
   "delivery_tier": "inline-at-build",
   "rule_version": "pin-stem-agency-v1",
-  "generated_at": "2026-12-03T14:50:22.642Z",
-  "as_of": "2026-12-03",
+  "generated_at": "2026-12-04T12:47:31.520Z",
+  "as_of": "2026-12-04",
   "source": {
     "name": "City Record Online",
     "dataset": "dg92-zbpx",
@@ -37,13 +37,13 @@
     "usable": true,
     "unusable_reason": null,
     "snapshot_age_days": 0,
-    "fetched_at": "2026-12-03T14:29:20.325Z",
-    "checked_at": "2026-12-03T14:29:20.325Z",
+    "fetched_at": "2026-12-04T12:28:39.822Z",
+    "checked_at": "2026-12-04T12:28:39.822Z",
     "fallback_reason": null,
     "fallback_text": null,
     "max_fallback_age_days": 30,
-    "contracts_read": 1712,
-    "contracts_with_rfq_number": 850
+    "contracts_read": 1713,
+    "contracts_with_rfq_number": 851
   },
   "reasons": {
     "linked_pin_stem": {
@@ -149,7 +149,7 @@
       "rfq_numbered": 449,
       "no_award_yet": 751,
       "cannot_link": 1759,
-      "multi_award": 214,
+      "multi_award": 215,
       "by_reason": {
         "linked_pin_stem": 1017,
         "linked_pin_exact": 18,
@@ -172,9 +172,9 @@
       "median_lag_days": 192,
       "at_least_median_lag_old": {
         "min_age_days": 192,
-        "stem_shaped": 1541,
-        "linked": 1004,
-        "linked_pct_of_stem_shaped": 65.2
+        "stem_shaped": 1544,
+        "linked": 1005,
+        "linked_pct_of_stem_shaped": 65.1
       }
     },
     "median_lag_days": 192,
@@ -265,7 +265,7 @@
         "rfq_numbered": 117,
         "no_award_yet": 192,
         "cannot_link": 462,
-        "multi_award": 53,
+        "multi_award": 54,
         "by_reason": {
           "linked_pin_stem": 262,
           "linked_pin_exact": 7,
@@ -326,9 +326,9 @@
         "median_lag_days": 116,
         "at_least_median_lag_old": {
           "min_age_days": 192,
-          "stem_shaped": 159,
-          "linked": 62,
-          "linked_pct_of_stem_shaped": 39
+          "stem_shaped": 162,
+          "linked": 63,
+          "linked_pct_of_stem_shaped": 38.9
         }
       }
     },
@@ -345,7 +345,7 @@
         "rfq_numbered": 449,
         "no_award_yet": 58,
         "cannot_link": 252,
-        "multi_award": 58,
+        "multi_award": 59,
         "by_reason": {
           "linked_pin_stem": 0,
           "linked_pin_exact": 0,
@@ -408,8 +408,8 @@
         "median_lag_days": 111,
         "at_least_median_lag_old": {
           "min_age_days": 192,
-          "stem_shaped": 389,
-          "linked": 317,
+          "stem_shaped": 390,
+          "linked": 318,
           "linked_pct_of_stem_shaped": 81.5
         }
       },
@@ -448,9 +448,9 @@
         "median_lag_days": 250,
         "at_least_median_lag_old": {
           "min_age_days": 192,
-          "stem_shaped": 317,
+          "stem_shaped": 318,
           "linked": 182,
-          "linked_pct_of_stem_shaped": 57.4
+          "linked_pct_of_stem_shaped": 57.2
         }
       },
       {
@@ -1968,7 +1968,7 @@
         "median_lag_days": null,
         "at_least_median_lag_old": {
           "min_age_days": 192,
-          "stem_shaped": 1,
+          "stem_shaped": 2,
           "linked": 0,
           "linked_pct_of_stem_shaped": 0
         }
@@ -2821,7 +2821,7 @@
         "linked": 272,
         "linked_pct_of_all": 46.7,
         "linked_pct_of_rfq_numbered": 60.6,
-        "linked_with_several_contracts": 58,
+        "linked_with_several_contracts": 59,
         "not_on_list_yet": 58,
         "not_on_list": 119,
         "award_before_notice": 0,
@@ -2885,7 +2885,7 @@
           "linked": 78,
           "linked_pct_of_all": 53.8,
           "linked_pct_of_rfq_numbered": 66.7,
-          "linked_with_several_contracts": 18,
+          "linked_with_several_contracts": 19,
           "not_on_list_yet": 0,
           "not_on_list": 39,
           "award_before_notice": 0,
@@ -8797,7 +8797,7 @@
           "contract_number": "2316072",
           "rfq_number": "407995",
           "vendor_name": "JAMAICA HARDWARE & PAINTS, INC",
-          "award_amount": 1000000
+          "award_amount": 1145934.39
         },
         {
           "source": "nycha_awarded_contracts",
@@ -8843,7 +8843,7 @@
           "contract_number": "2316072",
           "rfq_number": "407995",
           "vendor_name": "JAMAICA HARDWARE & PAINTS, INC",
-          "award_amount": 1000000
+          "award_amount": 1145934.39
         },
         {
           "source": "nycha_awarded_contracts",
@@ -25166,7 +25166,7 @@
           "contract_number": "2335662",
           "rfq_number": "387932",
           "vendor_name": "CENTENNIAL ELEVATOR INDUSTRIES INC.",
-          "award_amount": 2314899
+          "award_amount": 2464899
         }
       ],
       "linked_award": {
@@ -25178,7 +25178,7 @@
         "contract_number": "2335662",
         "rfq_number": "387932",
         "vendor_name": "CENTENNIAL ELEVATOR INDUSTRIES INC.",
-        "award_amount": 2314899
+        "award_amount": 2464899
       },
       "other_awards": [],
       "other_awards_label": null,
@@ -41963,7 +41963,7 @@
           "contract_number": "2426862",
           "rfq_number": "469034",
           "vendor_name": "SLSCO, LP",
-          "award_amount": 33527724
+          "award_amount": 33584482.8
         }
       ],
       "linked_award": {
@@ -41975,7 +41975,7 @@
         "contract_number": "2426862",
         "rfq_number": "469034",
         "vendor_name": "SLSCO, LP",
-        "award_amount": 33527724
+        "award_amount": 33584482.8
       },
       "other_awards": [],
       "other_awards_label": null,
@@ -82338,7 +82338,7 @@
           "contract_number": "2511450",
           "rfq_number": "503250",
           "vendor_name": "BHAGHIANA GENERAL CONSTRUCTION INC",
-          "award_amount": 8393859.48
+          "award_amount": 8427718.58
         }
       ],
       "linked_award": {
@@ -82350,7 +82350,7 @@
         "contract_number": "2511450",
         "rfq_number": "503250",
         "vendor_name": "BHAGHIANA GENERAL CONSTRUCTION INC",
-        "award_amount": 8393859.48
+        "award_amount": 8427718.58
       },
       "other_awards": [],
       "other_awards_label": null,
@@ -106047,7 +106047,7 @@
       "link_state": "linked",
       "reason": "linked_nycha_rfq",
       "link_basis": "nycha_rfq_number",
-      "award_count": 1,
+      "award_count": 2,
       "first_award_lag_days": 349,
       "awards": [
         {
@@ -106059,6 +106059,17 @@
           "contract_number": "2617126",
           "rfq_number": "514558",
           "vendor_name": "CURTIS + GINSBERG ARCHITECTS, LLP",
+          "award_amount": 5000000
+        },
+        {
+          "source": "nycha_awarded_contracts",
+          "request_id": null,
+          "award_date": "2026-11-25",
+          "date_kind": "contract_start",
+          "contract_pin": null,
+          "contract_number": "2617131",
+          "rfq_number": "514558",
+          "vendor_name": "MARVEL ARCHITECTS, LANDSCAPE ARCHITECTS, URBAN DESIGNERS, PLLC",
           "award_amount": 5000000
         }
       ],
@@ -106073,8 +106084,20 @@
         "vendor_name": "CURTIS + GINSBERG ARCHITECTS, LLP",
         "award_amount": 5000000
       },
-      "other_awards": [],
-      "other_awards_label": null,
+      "other_awards": [
+        {
+          "source": "nycha_awarded_contracts",
+          "request_id": null,
+          "award_date": "2026-11-25",
+          "date_kind": "contract_start",
+          "contract_pin": null,
+          "contract_number": "2617131",
+          "rfq_number": "514558",
+          "vendor_name": "MARVEL ARCHITECTS, LANDSCAPE ARCHITECTS, URBAN DESIGNERS, PLLC",
+          "award_amount": 5000000
+        }
+      ],
+      "other_awards_label": "other awards on the same contract number",
       "other_awards_omitted": 0
     },
     {

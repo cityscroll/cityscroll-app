@@ -2,7 +2,7 @@
   "schema": "cityscroll.land_place_evidence_shard.v1",
   "key": "79",
   "association_kind": "published_project_lot",
-  "generation_id": "01789648a70c8db1f3eab047ec5b33b85458189c2aa9dad1da5a422c7eb62bd8",
+  "generation_id": "81fb305315584db7122a96112ac660ea58ac014cfe296b56913f90678665e992",
   "project_count": 3,
   "projects": {
     "2023M0271": {
@@ -83,16 +83,73 @@
     },
     "2025K0356": {
       "association_kind": "published_project_lot",
-      "bbl_association_state": "absent_from_index",
-      "valid_bbls": [],
+      "bbl_association_state": "present",
+      "valid_bbls": [
+        "3023517501"
+      ],
       "invalid_bbls": [],
-      "bbls": {},
+      "bbls": {
+        "3023517501": {
+          "layers": {
+            "borough": {
+              "status": "matched",
+              "ids": [
+                "3"
+              ]
+            },
+            "community_district": {
+              "status": "matched",
+              "ids": [
+                "K01"
+              ]
+            },
+            "council_district": {
+              "status": "matched",
+              "ids": [
+                "34"
+              ]
+            },
+            "nta2020": {
+              "status": "matched",
+              "ids": [
+                "BK0102"
+              ]
+            },
+            "police_precinct": {
+              "status": "matched",
+              "ids": [
+                "94"
+              ]
+            }
+          }
+        }
+      },
       "places": {
-        "borough": {},
-        "community_district": {},
-        "council_district": {},
-        "nta2020": {},
-        "police_precinct": {}
+        "borough": {
+          "3": [
+            "3023517501"
+          ]
+        },
+        "community_district": {
+          "K01": [
+            "3023517501"
+          ]
+        },
+        "council_district": {
+          "34": [
+            "3023517501"
+          ]
+        },
+        "nta2020": {
+          "BK0102": [
+            "3023517501"
+          ]
+        },
+        "police_precinct": {
+          "94": [
+            "3023517501"
+          ]
+        }
       },
       "publisher_geography": {
         "borough": "Brooklyn",
@@ -104,10 +161,45 @@
       "association_kind": "published_project_lot",
       "bbl_association_state": "present",
       "valid_bbls": [
+        "2059240585",
         "2059240600"
       ],
       "invalid_bbls": [],
       "bbls": {
+        "2059240585": {
+          "layers": {
+            "borough": {
+              "status": "matched",
+              "ids": [
+                "2"
+              ]
+            },
+            "community_district": {
+              "status": "matched",
+              "ids": [
+                "X08"
+              ]
+            },
+            "council_district": {
+              "status": "matched",
+              "ids": [
+                "11"
+              ]
+            },
+            "nta2020": {
+              "status": "matched",
+              "ids": [
+                "BX0803"
+              ]
+            },
+            "police_precinct": {
+              "status": "matched",
+              "ids": [
+                "50"
+              ]
+            }
+          }
+        },
         "2059240600": {
           "layers": {
             "borough": {
@@ -146,26 +238,31 @@
       "places": {
         "borough": {
           "2": [
+            "2059240585",
             "2059240600"
           ]
         },
         "community_district": {
           "X08": [
+            "2059240585",
             "2059240600"
           ]
         },
         "council_district": {
           "11": [
+            "2059240585",
             "2059240600"
           ]
         },
         "nta2020": {
           "BX0803": [
+            "2059240585",
             "2059240600"
           ]
         },
         "police_precinct": {
           "50": [
+            "2059240585",
             "2059240600"
           ]
         }
