@@ -853,7 +853,7 @@
           "max_date": null
         },
         "publisher_vintage": null,
-        "retrieved_at": "2026-08-05T10:41:44.000Z",
+        "retrieved_at": "2026-12-04T05:27:59.000Z",
         "expected_lag_tolerance_days": 7,
         "current_lag": {
           "value": null,
@@ -2340,7 +2340,7 @@
           "max_date": null
         },
         "publisher_vintage": null,
-        "retrieved_at": "2026-12-03T14:11:51.592Z",
+        "retrieved_at": "2026-12-02T12:10:24.619Z",
         "expected_lag_tolerance_days": 7,
         "current_lag": {
           "value": null,
@@ -2948,7 +2948,7 @@
           "max_date": null
         },
         "publisher_vintage": null,
-        "retrieved_at": "2026-11-04T04:21:39.000Z",
+        "retrieved_at": "2026-12-04T05:05:03.000Z",
         "expected_lag_tolerance_days": 14,
         "current_lag": {
           "value": null,
@@ -3556,7 +3556,7 @@
           "max_date": null
         },
         "publisher_vintage": null,
-        "retrieved_at": "2026-10-05T17:34:21.000Z",
+        "retrieved_at": "2026-12-04T05:14:59.000Z",
         "expected_lag_tolerance_days": 120,
         "current_lag": {
           "value": null,
@@ -3605,7 +3605,7 @@
           "max_date": null
         },
         "publisher_vintage": null,
-        "retrieved_at": "2026-10-05T17:34:45.000Z",
+        "retrieved_at": "2026-12-04T05:08:00.000Z",
         "expected_lag_tolerance_days": 120,
         "current_lag": {
           "value": null,
