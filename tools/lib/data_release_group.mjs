@@ -176,29 +176,49 @@ async function putIfAbsentOrSame(store, key, bytes, what) {
   return true;
 }
 
+/** Extra reads of an object whose bytes came back wrong, before it counts as a problem. */
+export const VERIFY_REREADS_ON_MISMATCH = 2;
+
 /**
  * Prove each object by reading its bytes back: present, the digest it is named
  * for, and the length the release declares. Covers objects that were skipped
  * as already present, so a corrupt or vanished earlier blob is not trusted.
+ *
+ * A read that comes back with the wrong digest or length is read again, up to
+ * `rereads` more times, because one bad transfer must not fail a whole stage.
+ * Verification stays strict: an object is a problem only when every read is wrong,
+ * and the problem carries what the last read looked like.
  */
-export async function verifyObjectBytes(store, entries, concurrency = DEFAULT_CONCURRENCY) {
+export async function verifyObjectBytes(store, entries, concurrency = DEFAULT_CONCURRENCY, { rereads = VERIFY_REREADS_ON_MISMATCH } = {}) {
   const unique = new Map();
   for (const entry of entries) unique.set(entry.object_key, entry);
   const list = [...unique.values()];
   const results = await runWithConcurrency(list, concurrency, async (entry) => {
-    const bytes = await store.getBytes(entry.object_key);
-    if (!bytes) return { entry, problem: "missing" };
-    if (sha256Hex(bytes) !== entry.sha256) return { entry, problem: "digest_mismatch" };
-    if (bytes.byteLength !== entry.bytes) return { entry, problem: "length_mismatch" };
-    return { entry, problem: null };
+    let last = null;
+    for (let attempt = 1; attempt <= 1 + rereads; attempt += 1) {
+      const bytes = await store.getBytes(entry.object_key);
+      if (!bytes) return { entry, problem: "missing" };
+      const digest = sha256Hex(bytes);
+      if (digest === entry.sha256 && bytes.byteLength === entry.bytes) return { entry, problem: null };
+      last = {
+        problem: digest !== entry.sha256 ? "digest_mismatch" : "length_mismatch",
+        detail: `expected ${entry.bytes} bytes sha256 ${entry.sha256}, received ${bytes.byteLength} bytes sha256 ${digest} on read ${attempt} of ${1 + rereads}`,
+      };
+    }
+    return { entry, ...last };
   });
   const bad = results.filter((r) => r.problem);
   return {
     mode: "bytes",
     objects: list.length,
     bytes: list.reduce((sum, e) => sum + e.bytes, 0),
-    problems: bad.map((r) => ({ object_key: r.entry.object_key, problem: r.problem })),
+    problems: bad.map((r) => ({ object_key: r.entry.object_key, problem: r.problem, ...(r.detail ? { detail: r.detail } : {}) })),
   };
+}
+
+/** One line per problem for an error message, with its read detail when it has one. */
+function describeProblems(problems) {
+  return problems.slice(0, 3).map((p) => `${p.object_key} ${p.problem}${p.detail ? ` (${p.detail})` : ""}`).join(", ");
 }
 
 async function verifyObjectPresence(store, entries, concurrency = DEFAULT_CONCURRENCY) {
@@ -328,7 +348,7 @@ export async function stageReleaseGroup({
   const verification = await verifyObjectBytes(store, allEntries, concurrency);
   if (verification.problems.length) {
     throw await failure(store, groupName, "object_verification_failed",
-      `${verification.problems.length} object(s) failed readback: ${verification.problems.slice(0, 3).map((p) => `${p.object_key} ${p.problem}`).join(", ")}`, base);
+      `${verification.problems.length} object(s) failed readback: ${describeProblems(verification.problems)}`, base);
   }
 
   memberRecords.sort((a, b) => a.dataset_id.localeCompare(b.dataset_id));
@@ -409,7 +429,7 @@ async function loadVerifiedGroup(store, groupName, groupId, { verifyBytes, concu
     : await verifyObjectPresence(store, entries, concurrency);
   if (verification.problems.length) {
     throw new GroupReleaseError("missing_object",
-      `${verification.problems.length} object(s) failed ${verification.mode} verification: ${verification.problems.slice(0, 3).map((p) => `${p.object_key} ${p.problem}`).join(", ")}`);
+      `${verification.problems.length} object(s) failed ${verification.mode} verification: ${describeProblems(verification.problems)}`);
   }
   return { descriptor, descriptorSha256: sha256Hex(descriptorBytes), descriptorKey, releases, verification };
 }
