@@ -2,21 +2,37 @@
   "bulk": true,
   "cpu_discipline": {
     "duckdb_threads": 1,
-    "execution_policy": "dedicated_compute_host_unthrottled",
-    "headroom_gated": false,
+    "headroom_gated": true,
     "sequential_one_dataset": true,
     "single_job_lock": true,
-    "taskpolicy_or_nice_wrap": false
+    "taskpolicy_or_nice_wrap": true
   },
   "dataset_id": "city-record",
   "headroom": {
-    "note": "Dedicated compute host; unthrottled execution was explicitly selected.",
-    "status": "not_applied"
+    "constrained": false,
+    "ok": true,
+    "post_ingest": {
+      "constrained": false,
+      "ok": true,
+      "problems": [],
+      "returncode": 1,
+      "status": "ok"
+    },
+    "pre_convert": {
+      "constrained": false,
+      "ok": true,
+      "problems": [],
+      "returncode": 1,
+      "status": "ok"
+    },
+    "problems": [],
+    "returncode": 1,
+    "status": "ok"
   },
   "limit": null,
-  "observed_at": "2026-08-05T10:41:44Z",
+  "observed_at": "2026-12-04T05:27:59Z",
   "parquet": {
-    "bytes": 53893686,
+    "bytes": 55044213,
     "column_map_applied": true,
     "column_map_size": 74,
     "columns": [
@@ -59,43 +75,45 @@
       "zip_code",
       "snapshot_date"
     ],
-    "parquet_path": "warehouse/parquet/city-record/snapshot_date=2026-08-05/part-000.parquet",
-    "row_count": 1098994,
+    "parquet_path": "warehouse/parquet/city-record/snapshot_date=2026-12-04/part-000.parquet",
+    "parquet_sha256": "8677d98b7eeb95f71065399dafb845626ab0c1dae41ce880ef590530d55004dd",
+    "row_count": 1121958,
+    "source_sha256": "65f2e8cddd9b8b8865c6d89df432efd7928542eedc5425f960458bfbb6c7f0ca",
     "threads": 1
   },
   "phase": "WH-07",
   "raw": {
-    "bytes": 541304627,
+    "bytes": 552283048,
     "column_map_entries": 74,
-    "column_map_path": "warehouse/raw/city-record/snapshot_date=2026-08-05/column_map.json",
-    "elapsed_s": 319.28,
+    "column_map_path": "warehouse/raw/city-record/snapshot_date=2026-12-04/column_map.json",
+    "elapsed_s": 659.9,
     "http_status": 200,
     "mode": "soda_bulk",
     "paging": {
-      "checkpoint_path": "warehouse/raw/city-record/snapshot_date=2026-08-05/dg92-zbpx_bulk.checkpoint.json",
+      "checkpoint_path": "warehouse/raw/city-record/snapshot_date=2026-12-04/dg92-zbpx_bulk.checkpoint.json",
       "order": "start_date DESC, request_id DESC",
-      "page_count": 22,
+      "page_count": 23,
       "page_size": 50000,
       "polite_delay_s": 0.5,
       "resumable": true,
       "strategy": "soda_offset"
     },
-    "path": "warehouse/raw/city-record/snapshot_date=2026-08-05/dg92-zbpx_bulk.csv",
-    "row_count": 1098994,
-    "sha256": "d9200a960e7bfa3458dff85b5b6df266b556d8f4fea5a86dfe9f52310c08a845",
+    "path": "warehouse/raw/city-record/snapshot_date=2026-12-04/dg92-zbpx_bulk.csv",
+    "row_count": 1121958,
+    "sha256": "65f2e8cddd9b8b8865c6d89df432efd7928542eedc5425f960458bfbb6c7f0ca",
     "snapshot_profile": {
       "section_counts": {
-        "Agency Rules": 3062,
-        "Changes in Personnel": 961832,
-        "Contract Award Hearings": 10506,
-        "Court Notices": 155,
-        "Procurement": 105158,
-        "Property Disposition": 243,
-        "Public Comment on Contract Awards": 955,
-        "Public Hearings and Meetings": 8938,
-        "Special Materials": 8145
+        "Agency Rules": 3121,
+        "Changes in Personnel": 982441,
+        "Contract Award Hearings": 10510,
+        "Court Notices": 159,
+        "Procurement": 106439,
+        "Property Disposition": 244,
+        "Public Comment on Contract Awards": 1485,
+        "Public Hearings and Meetings": 9136,
+        "Special Materials": 8423
       },
-      "start_date_max": "2026-08-04T00:00:00.000",
+      "start_date_max": "2026-12-03T00:00:00.000",
       "start_date_min": "2003-01-02T00:00:00.000"
     },
     "url": "https://data.cityofnewyork.us/resource/dg92-zbpx.csv"
@@ -142,45 +160,45 @@
       "zip_code",
       "snapshot_date"
     ],
-    "parquet_glob": "warehouse/parquet/city-record/snapshot_date=2026-08-05/*.parquet",
-    "row_count": 1098994,
+    "parquet_glob": "warehouse/parquet/city-record/snapshot_date=2026-12-04/*.parquet",
+    "row_count": 1121958,
     "table": "city_record"
   },
   "schema_version": 1,
-  "snapshot_date": "2026-08-05",
+  "snapshot_date": "2026-12-04",
   "snapshot_profile": {
     "section_counts": {
-      "Agency Rules": 3062,
-      "Changes in Personnel": 961832,
-      "Contract Award Hearings": 10506,
-      "Court Notices": 155,
-      "Procurement": 105158,
-      "Property Disposition": 243,
-      "Public Comment on Contract Awards": 955,
-      "Public Hearings and Meetings": 8938,
-      "Special Materials": 8145
+      "Agency Rules": 3121,
+      "Changes in Personnel": 982441,
+      "Contract Award Hearings": 10510,
+      "Court Notices": 159,
+      "Procurement": 106439,
+      "Property Disposition": 244,
+      "Public Comment on Contract Awards": 1485,
+      "Public Hearings and Meetings": 9136,
+      "Special Materials": 8423
     },
-    "start_date_max": "2026-08-04T00:00:00.000",
+    "start_date_max": "2026-12-03T00:00:00.000",
     "start_date_min": "2003-01-02T00:00:00.000"
-  },
-  "source_summary": {
-    "row_count": 1098994,
-    "start_date_min": "2003-01-02T00:00:00.000",
-    "start_date_max": "2026-08-04T00:00:00.000",
-    "section_counts": {
-      "Agency Rules": 3062,
-      "Changes in Personnel": 961832,
-      "Contract Award Hearings": 10506,
-      "Court Notices": 155,
-      "Procurement": 105158,
-      "Property Disposition": 243,
-      "Public Comment on Contract Awards": 955,
-      "Public Hearings and Meetings": 8938,
-      "Special Materials": 8145
-    }
   },
   "socrata_dataset_id": "dg92-zbpx",
   "source_contract_id": "city-record",
+  "source_summary": {
+    "row_count": 1121958,
+    "section_counts": {
+      "Agency Rules": 3121,
+      "Changes in Personnel": 982441,
+      "Contract Award Hearings": 10510,
+      "Court Notices": 159,
+      "Procurement": 106439,
+      "Property Disposition": 244,
+      "Public Comment on Contract Awards": 1485,
+      "Public Hearings and Meetings": 9136,
+      "Special Materials": 8423
+    },
+    "start_date_max": "2026-12-03T00:00:00.000",
+    "start_date_min": "2003-01-02T00:00:00.000"
+  },
   "table_name": "city_record",
   "warehouse_root": "warehouse"
 }
