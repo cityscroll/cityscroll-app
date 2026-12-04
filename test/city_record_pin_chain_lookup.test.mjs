@@ -108,3 +108,15 @@ describe("WH-07 City Record PIN-chain serve lookup", () => {
     assertCityRecordPinChainServeGate(site, { now });
   });
 });
+
+describe("WH-07 City Record lookup Pages size guard", () => {
+  it("refuses a lookup over the Pages file limit and accepts one at it", async () => {
+    const { pagesFileSizeFindings } = await import("../warehouse/lib/city_record_pin_chain_lookup.mjs");
+    const limit = 24 * 1024 * 1024;
+    assert.deepEqual(pagesFileSizeFindings(limit, limit), []);
+    const findings = pagesFileSizeFindings(38 * 1024 * 1024, limit);
+    assert.equal(findings.length, 1);
+    assert.match(findings[0], /38\.0 MiB, over the 24\.0 MiB Pages file limit/);
+    assert.throws(() => pagesFileSizeFindings(1, 0), /positive Pages file limit/);
+  });
+});

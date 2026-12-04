@@ -275,6 +275,19 @@ export function assertCityRecordPinChainServeGate(doc, opts = {}) {
 }
 
 /**
+ * A committed lookup is published as one Pages file, and Cloudflare Pages
+ * rejects files over 25 MiB. Refuse a rendered lookup over the caller's limit
+ * so the builder keeps the last-known-good twins instead of shipping a bundle
+ * that fails the deploy. The limit is the repository's Pages file guard.
+ */
+export function pagesFileSizeFindings(byteLength, limitBytes) {
+  if (!Number.isFinite(limitBytes) || limitBytes <= 0) throw new Error("a positive Pages file limit is required");
+  if (byteLength <= limitBytes) return [];
+  const mib = (n) => (n / (1024 * 1024)).toFixed(1);
+  return [`City Record PIN-chain lookup is ${mib(byteLength)} MiB, over the ${mib(limitBytes)} MiB Pages file limit`];
+}
+
+/**
  * Build the committed materialization document.
  */
 export function buildMaterializationDoc(rows, opts = {}) {

@@ -23,11 +23,13 @@ import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { performance } from "node:perf_hooks";
 
+import { MAX_PAGES_FILE_BYTES } from "./check_pages_bundle_sizes.mjs";
 import { catalogExists, WAREHOUSE_DIR, REPO_ROOT } from "../warehouse/lib/catalog.mjs";
 import {
   assertCityRecordPinChainServeGate,
   buildMaterializationDoc,
   buildPinChainLookupIndex,
+  pagesFileSizeFindings,
   exportPinChainRowsFromWarehouse,
   loadLastKnownGoodDoc,
   loadProductSeedRows,
@@ -368,6 +370,8 @@ async function main() {
 
   try {
     assertCityRecordPinChainServeGate(doc);
+    const sizeFindings = pagesFileSizeFindings(Buffer.byteLength(stableStringify(doc)), MAX_PAGES_FILE_BYTES);
+    if (sizeFindings.length) throw new Error(sizeFindings.join("; "));
   } catch (e) {
     const lkg = loadLastKnownGoodDoc(OUT_SITE, OUT_WORKER);
     if (lkg) {

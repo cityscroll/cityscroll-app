@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.land_authority_summary_receipt.v1",
   "join_version": "ldp06_authority_summary_v1",
-  "generated_at": "2026-12-02T12:28:51.266Z",
+  "generated_at": "2026-12-04T12:27:58.225Z",
   "counts": {
     "universe": 40,
     "resolved": 17,
@@ -418,17 +418,17 @@
       "path": "site/data/land_default_ulurp.json",
       "count": 40,
       "vintage": {
-        "generated_at": "2026-12-02T12:28:51.266Z"
+        "generated_at": "2026-12-04T12:27:58.225Z"
       },
-      "sha256": "24db34a35e9e6692f8b0f80fca759a68dd8b5aa5a420a1d2e5390c0f14697ab7"
+      "sha256": "a60bded395b8182d80dd7006c14ebdf24324136dfbb8f70fae9eeec4e20dd8aa"
     },
     "land_outcomes_seed": {
       "path": "site/data/land_outcomes_seed.json",
       "count": 28,
       "vintage": {
-        "generated_at": "2026-12-02T12:28:51.266Z"
+        "generated_at": "2026-12-04T12:27:58.225Z"
       },
-      "sha256": "29f2da39fc5158ee4731337c254fd39d1f543f718bfcf303858d71ad21507718"
+      "sha256": "0fa5c0026979a7a704c408bf6b90f3d3f47ca710e9a0c79eedd6724841a5d490"
     },
     "geography": {
       "path": "site/data/community_board_geography_lookup.json",
@@ -453,6 +453,6 @@
     "derivation": "node tools/build_land_authority_summary.mjs",
     "payload_path": "site/data/land_authority_summary.json",
     "payload_bytes": 85188,
-    "payload_sha256": "60788435cf09cfa20b9dd96d0cfd9e4818fc7c4f5e66146bcbabb90c98a02d13"
+    "payload_sha256": "b7a7fc366887197d94b9a4d2d2626ddad0b916aed892a803691e052f9c0dc350"
   }
 }
