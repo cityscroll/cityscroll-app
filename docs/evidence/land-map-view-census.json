@@ -28,9 +28,9 @@
       "path": "site/data/bbl_mappluto_centroids_lookup.json",
       "source": "mappluto",
       "mode": "mappluto_pluto_csv",
-      "materialized_at": "2026-12-04T14:06:18.883Z",
-      "bbl_count": 1276,
-      "sha256": "3dce8320c8fbbe99532f0af0928dcfcb68c5b3bf620aff42302ee301e3af15fa"
+      "materialized_at": "2026-12-04T18:32:01.496Z",
+      "bbl_count": 1458,
+      "sha256": "6d77fb91fa1e8df5c77e92b844596387a8be8297f055e0d3dc0ca8b9d4162ebb"
     },
     "property_observations": {
       "path": "site/data/property_domain_observations.json",

@@ -44,7 +44,7 @@ Projects with no retained WH-06 BBL: .
 | --- | --- | --- |
 | `site/data/land_default_ulurp.json` | 2026-12-04T12:27:58.225Z | `a60bded395b8182d80dd7006c14ebdf24324136dfbb8f70fae9eeec4e20dd8aa` |
 | `site/data/zap_bbl_warehouse_lookup.json` | 2026-12-04T12:38:32.058Z (WH-06, 2iga-a6mk) | `2b00ec3db53339f03d9ab88336243c337f8e8ad07c83d51c14cfa4a958089082` |
-| `site/data/bbl_mappluto_centroids_lookup.json` | 2026-12-04T14:06:18.883Z (mappluto_pluto_csv) | `3dce8320c8fbbe99532f0af0928dcfcb68c5b3bf620aff42302ee301e3af15fa` |
+| `site/data/bbl_mappluto_centroids_lookup.json` | 2026-12-04T18:32:01.496Z (mappluto_pluto_csv) | `6d77fb91fa1e8df5c77e92b844596387a8be8297f055e0d3dc0ca8b9d4162ebb` |
 
 Join version: `exact_project_id_wh06_bbl_mappluto_centroid_v1`. Rebuild with `node tools/build_land_mapability_census.mjs` or check the committed bytes with `node tools/build_land_mapability_census.mjs --check`.
 
