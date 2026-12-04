@@ -15,24 +15,24 @@
       "constrained": false,
       "ok": true,
       "problems": [],
-      "returncode": 0,
+      "returncode": 1,
       "status": "ok"
     },
     "pre_convert": {
       "constrained": false,
       "ok": true,
       "problems": [],
-      "returncode": 0,
+      "returncode": 1,
       "status": "ok"
     },
     "problems": [],
-    "returncode": 0,
+    "returncode": 1,
     "status": "ok"
   },
   "limit": null,
-  "observed_at": "2026-10-05T17:34:21Z",
+  "observed_at": "2026-12-04T05:14:59Z",
   "parquet": {
-    "bytes": 1049034,
+    "bytes": 1056810,
     "column_map_applied": true,
     "column_map_size": 10,
     "columns": [
@@ -48,25 +48,25 @@
       "unverified_lot",
       "snapshot_date"
     ],
-    "parquet_path": "warehouse/parquet/zap-bbl/snapshot_date=2026-10-05/part-000.parquet",
-    "parquet_sha256": "c32861ee4bece27fb848b98bd8efc3a8b5cb8be4a1497905c611f0a4ba02ae2a",
-    "row_count": 132090,
-    "source_sha256": "332262f20a45ebe42fc4e7b35c8fb2e0628a86aba33af53f8b7807212b52375f",
+    "parquet_path": "warehouse/parquet/zap-bbl/snapshot_date=2026-12-04/part-000.parquet",
+    "parquet_sha256": "e50863673d562220f8270c8fe1808fe6f063a60fe05579fa2a8756e990101dab",
+    "row_count": 135938,
+    "source_sha256": "ea4fe976f66f399ccecd7c32d7e40313fd5d561aa2c91dd89e4e2ca71c0a50c0",
     "threads": 1
   },
   "phase": "WH-02",
   "raw": {
-    "bytes": 9708312,
+    "bytes": 9988591,
     "column_map_entries": 10,
-    "column_map_path": "warehouse/raw/zap-bbl/snapshot_date=2026-10-05/column_map.json",
+    "column_map_path": "warehouse/raw/zap-bbl/snapshot_date=2026-12-04/column_map.json",
     "content_type": "text/csv; charset=utf-8",
-    "elapsed_s": 41.98,
+    "elapsed_s": 69.89,
     "http_status": 200,
-    "last_modified": "Wed, 12 Aug 2026 14:45:08 GMT",
+    "last_modified": "Thu, 05 Nov 2026 15:54:04 GMT",
     "mode": "soda_bulk",
-    "path": "warehouse/raw/zap-bbl/snapshot_date=2026-10-05/2iga-a6mk_bulk.csv",
-    "row_count": 132090,
-    "sha256": "332262f20a45ebe42fc4e7b35c8fb2e0628a86aba33af53f8b7807212b52375f",
+    "path": "warehouse/raw/zap-bbl/snapshot_date=2026-12-04/2iga-a6mk_bulk.csv",
+    "row_count": 135938,
+    "sha256": "ea4fe976f66f399ccecd7c32d7e40313fd5d561aa2c91dd89e4e2ca71c0a50c0",
     "url": "https://data.cityofnewyork.us/api/views/2iga-a6mk/rows.csv?accessType=DOWNLOAD"
   },
   "register": {
@@ -84,17 +84,17 @@
       "unverified_lot",
       "snapshot_date"
     ],
-    "parquet_glob": "warehouse/parquet/zap-bbl/snapshot_date=2026-10-05/*.parquet",
-    "row_count": 132090,
+    "parquet_glob": "warehouse/parquet/zap-bbl/snapshot_date=2026-12-04/*.parquet",
+    "row_count": 135938,
     "table": "zap_bbl"
   },
   "schema_version": 1,
-  "snapshot_date": "2026-10-05",
+  "snapshot_date": "2026-12-04",
   "snapshot_profile": null,
   "socrata_dataset_id": "2iga-a6mk",
   "source_contract_id": "zap-bbl",
   "source_summary": {
-    "row_count": 132090,
+    "row_count": 135938,
     "section_counts": {},
     "start_date_max": null,
     "start_date_min": null

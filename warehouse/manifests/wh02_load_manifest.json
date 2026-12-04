@@ -2,7 +2,7 @@
   "schema_version": 1,
   "phase": "WH-02",
   "title": "First bulk pack into the warehouse (CPU-capped, incremental)",
-  "updated_at": "2026-11-04T04:21:54Z",
+  "updated_at": "2026-12-04T05:29:19Z",
   "strategy": "smallest_or_most_valuable_first_sequential",
   "first_pick": "ocp-recent-contract-awards",
   "first_pick_rationale": "Named on the WH-02 card, already WH-01 fixture-proven, ~53k rows \u2014 real bulk volume without City Record's ~1.1M row surface. Money-spine value high.",
@@ -24,20 +24,20 @@
     "commit_small_samples": false,
     "note": "Bulk lives under warehouse/raw|parquet|duckdb (gitignored) or CITYSCROLL_WAREHOUSE_ROOT; bulk_sample.csv is local-only"
   },
-  "headroom_evidence_line": "headroom OK \u00b7 load 6.8/4c \u00b7 cpu 41% \u00b7 runq 4 \u00b7 mem 82% \u00b7 swap 53%/score 100 \u00b7 mem_fit 13 \u00b7 agents 8 \u00b7 disk 27.1GB \u00b7 local=2 api=13",
+  "headroom_evidence_line": "re-ingest 2026-12-04: ocp-recent-contract-awards, zap-projects, zap-bbl, city-record bulk",
   "loaded": [
     {
       "dataset_id": "ocp-recent-contract-awards",
       "socrata_dataset_id": "qyyg-4tf5",
       "table_name": "ocp_recent_contract_awards",
-      "snapshot_date": "2026-11-04",
-      "observed_at": "2026-11-04T04:21:39Z",
+      "snapshot_date": "2026-12-04",
+      "observed_at": "2026-12-04T05:05:03Z",
       "mode": "soda_bulk",
-      "row_count": 53998,
-      "raw_bytes": 37315663,
-      "raw_sha256": "d0622223e29fd260590880f5ebce401c41e38831761faa11cf522c74c277c66d",
-      "parquet_bytes": 5928614,
-      "parquet_row_count": 53998,
+      "row_count": 54155,
+      "raw_bytes": 37431943,
+      "raw_sha256": "5589b730d3b1644dcbd13d7a5a8ecca9a178a6b69c430aff1d09faf005ea762c",
+      "parquet_bytes": 5940040,
+      "parquet_row_count": 54155,
       "headroom": {
         "constrained": false,
         "ok": true,
@@ -45,18 +45,18 @@
           "constrained": false,
           "ok": true,
           "problems": [],
-          "returncode": 0,
+          "returncode": 1,
           "status": "ok"
         },
         "pre_convert": {
           "constrained": false,
           "ok": true,
           "problems": [],
-          "returncode": 0,
+          "returncode": 1,
           "status": "ok"
         },
         "problems": [],
-        "returncode": 0,
+        "returncode": 1,
         "status": "ok"
       },
       "proof_receipt": "warehouse/receipts/proof/ocp-recent-contract-awards_bulk_latest.json",
@@ -66,14 +66,14 @@
       "dataset_id": "zap-projects",
       "socrata_dataset_id": "hgx4-8ukb",
       "table_name": "zap_projects",
-      "snapshot_date": "2026-10-05",
-      "observed_at": "2026-10-05T17:34:45Z",
+      "snapshot_date": "2026-12-04",
+      "observed_at": "2026-12-04T05:08:00Z",
       "mode": "soda_bulk",
-      "row_count": 32964,
-      "raw_bytes": 9204949,
-      "raw_sha256": "05dae56150cf241145e7fc14ae1bf1614e5ade4c69e08403bf86edec11dba007",
-      "parquet_bytes": 1889292,
-      "parquet_row_count": 32964,
+      "row_count": 33014,
+      "raw_bytes": 9237218,
+      "raw_sha256": "c829f8bf5b12492116470c462c6f94480ad7be45e7c67d3b9f8a5706afeba176",
+      "parquet_bytes": 1895565,
+      "parquet_row_count": 33014,
       "headroom": {
         "constrained": false,
         "ok": true,
@@ -81,81 +81,81 @@
           "constrained": false,
           "ok": true,
           "problems": [],
-          "returncode": 0,
+          "returncode": 1,
           "status": "ok"
         },
         "pre_convert": {
           "constrained": false,
           "ok": true,
           "problems": [],
-          "returncode": 0,
+          "returncode": 1,
           "status": "ok"
         },
         "problems": [],
-        "returncode": 0,
+        "returncode": 1,
         "status": "ok"
       },
       "proof_receipt": "warehouse/receipts/proof/zap-projects_bulk_latest.json",
       "verify_sql": "warehouse/sql/examples/zap_bulk_verify.sql",
       "snapshot_profile": {
-        "certification_to_final_date_pairs": 29612,
+        "certification_to_final_date_pairs": 29667,
         "date_fields": {
           "app_filed_date": {
-            "count": 1439,
-            "max": "2026-07-02",
+            "count": 1489,
+            "max": "2026-10-09",
             "min": "2017-08-01"
           },
           "approval_date": {
-            "count": 953,
-            "max": "2026-07-02",
+            "count": 1008,
+            "max": "2026-10-08",
             "min": "2018-02-23"
           },
           "certified_referred": {
-            "count": 32051,
-            "max": "2026-07-13",
+            "count": 32097,
+            "max": "2026-10-05",
             "min": "1970-04-21"
           },
           "completed_date": {
-            "count": 29893,
-            "max": "2026-07-02",
+            "count": 29925,
+            "max": "2026-10-08",
             "min": "1976-07-19"
           },
           "current_envmilestone_date": {
-            "count": 488,
-            "max": "2026-07-02",
+            "count": 474,
+            "max": "2026-10-06",
             "min": "2017-04-08"
           },
           "current_milestone_date": {
-            "count": 2101,
-            "max": "2026-07-03",
+            "count": 2147,
+            "max": "2026-10-14",
             "min": "2014-04-23"
           },
           "noticed_date": {
-            "count": 474,
-            "max": "2026-06-26",
+            "count": 494,
+            "max": "2026-09-25",
             "min": "2020-08-14"
           }
         },
-        "milestone_date_max": "2026-07-03",
+        "milestone_date_max": "2026-10-14",
         "milestone_date_min": "2014-04-23",
         "profile": "zap_milestone_status_dates_v1",
         "project_status_counts": {
-          "Active": 267,
-          "Complete": 28361,
-          "On-Hold": 76,
+          "Active": 248,
+          "Complete": 28416,
+          "On-Hold": 87,
           "Record Closed": 4,
-          "Terminated": 1678,
-          "Terminated-Applicant Unresponsive": 60,
-          "Withdrawn-Other": 2518
+          "Terminated": 1679,
+          "Terminated-Applicant Unresponsive": 61,
+          "Withdrawn-Other": 2519
         },
         "public_status_counts": {
-          "Completed": 32728,
-          "Filed": 128,
-          "In Public Review": 65,
-          "Noticed": 42
+          "Completed": 32778,
+          "Filed": 132,
+          "In Public Review": 68,
+          "Noticed": 34
         },
-        "row_count": 32964,
-        "status_date_max": "2026-07-13",
+        "row_count": 33014,
+        "status_date_max": "2026-10-14",
         "status_date_min": "1970-04-21"
       }
     },
@@ -163,14 +163,14 @@
       "dataset_id": "zap-bbl",
       "socrata_dataset_id": "2iga-a6mk",
       "table_name": "zap_bbl",
-      "snapshot_date": "2026-10-05",
-      "observed_at": "2026-10-05T17:34:21Z",
+      "snapshot_date": "2026-12-04",
+      "observed_at": "2026-12-04T05:14:59Z",
       "mode": "soda_bulk",
-      "row_count": 132090,
-      "raw_bytes": 9708312,
-      "raw_sha256": "332262f20a45ebe42fc4e7b35c8fb2e0628a86aba33af53f8b7807212b52375f",
-      "parquet_bytes": 1049034,
-      "parquet_row_count": 132090,
+      "row_count": 135938,
+      "raw_bytes": 9988591,
+      "raw_sha256": "ea4fe976f66f399ccecd7c32d7e40313fd5d561aa2c91dd89e4e2ca71c0a50c0",
+      "parquet_bytes": 1056810,
+      "parquet_row_count": 135938,
       "headroom": {
         "constrained": false,
         "ok": true,
@@ -178,18 +178,18 @@
           "constrained": false,
           "ok": true,
           "problems": [],
-          "returncode": 0,
+          "returncode": 1,
           "status": "ok"
         },
         "pre_convert": {
           "constrained": false,
           "ok": true,
           "problems": [],
-          "returncode": 0,
+          "returncode": 1,
           "status": "ok"
         },
         "problems": [],
-        "returncode": 0,
+        "returncode": 1,
         "status": "ok"
       },
       "proof_receipt": "warehouse/receipts/proof/zap-bbl_bulk_latest.json",
@@ -199,33 +199,50 @@
       "dataset_id": "city-record",
       "socrata_dataset_id": "dg92-zbpx",
       "table_name": "city_record",
-      "snapshot_date": "2026-08-05",
-      "observed_at": "2026-08-05T10:41:44Z",
+      "snapshot_date": "2026-12-04",
+      "observed_at": "2026-12-04T05:27:59Z",
       "mode": "soda_bulk",
-      "row_count": 1098994,
-      "raw_bytes": 541304627,
-      "raw_sha256": "d9200a960e7bfa3458dff85b5b6df266b556d8f4fea5a86dfe9f52310c08a845",
-      "parquet_bytes": 53893686,
-      "parquet_row_count": 1098994,
+      "row_count": 1121958,
+      "raw_bytes": 552283048,
+      "raw_sha256": "65f2e8cddd9b8b8865c6d89df432efd7928542eedc5425f960458bfbb6c7f0ca",
+      "parquet_bytes": 55044213,
+      "parquet_row_count": 1121958,
       "headroom": {
-        "note": "Dedicated compute host; unthrottled execution was explicitly selected.",
-        "status": "not_applied"
+        "constrained": false,
+        "ok": true,
+        "post_ingest": {
+          "constrained": false,
+          "ok": true,
+          "problems": [],
+          "returncode": 1,
+          "status": "ok"
+        },
+        "pre_convert": {
+          "constrained": false,
+          "ok": true,
+          "problems": [],
+          "returncode": 1,
+          "status": "ok"
+        },
+        "problems": [],
+        "returncode": 1,
+        "status": "ok"
       },
       "proof_receipt": "warehouse/receipts/proof/city-record_bulk_latest.json",
       "verify_sql": "warehouse/sql/examples/city_record_bulk_verify.sql",
       "snapshot_profile": {
         "section_counts": {
-          "Agency Rules": 3062,
-          "Changes in Personnel": 961832,
-          "Contract Award Hearings": 10506,
-          "Court Notices": 155,
-          "Procurement": 105158,
-          "Property Disposition": 243,
-          "Public Comment on Contract Awards": 955,
-          "Public Hearings and Meetings": 8938,
-          "Special Materials": 8145
+          "Agency Rules": 3121,
+          "Changes in Personnel": 982441,
+          "Contract Award Hearings": 10510,
+          "Court Notices": 159,
+          "Procurement": 106439,
+          "Property Disposition": 244,
+          "Public Comment on Contract Awards": 1485,
+          "Public Hearings and Meetings": 9136,
+          "Special Materials": 8423
         },
-        "start_date_max": "2026-08-04T00:00:00.000",
+        "start_date_max": "2026-12-03T00:00:00.000",
         "start_date_min": "2003-01-02T00:00:00.000"
       }
     }
@@ -264,7 +281,9 @@
     }
   ],
   "optional_later": [
-    "city-council-committee-membership"
+    "city-council-committee-membership",
+    "nys-dol-contractor-registry",
+    "nyc-sca-prequalified-firms"
   ],
   "next_dataset": null,
   "next_dataset_notes": "Add next only when headroom stays green after the previous pack. City Record last (largest).",

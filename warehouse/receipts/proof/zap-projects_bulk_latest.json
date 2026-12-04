@@ -15,24 +15,24 @@
       "constrained": false,
       "ok": true,
       "problems": [],
-      "returncode": 0,
+      "returncode": 1,
       "status": "ok"
     },
     "pre_convert": {
       "constrained": false,
       "ok": true,
       "problems": [],
-      "returncode": 0,
+      "returncode": 1,
       "status": "ok"
     },
     "problems": [],
-    "returncode": 0,
+    "returncode": 1,
     "status": "ok"
   },
   "limit": null,
-  "observed_at": "2026-10-05T17:34:45Z",
+  "observed_at": "2026-12-04T05:08:00Z",
   "parquet": {
-    "bytes": 1889292,
+    "bytes": 1895565,
     "column_map_applied": true,
     "column_map_size": 35,
     "columns": [
@@ -73,84 +73,84 @@
       "dcp_visibility",
       "snapshot_date"
     ],
-    "parquet_path": "warehouse/parquet/zap-projects/snapshot_date=2026-10-05/part-000.parquet",
-    "parquet_sha256": "b0b20f31eb2dea4453da9cfb9fdf6751256d4965c26d33bb4fe19daf89ce8c6d",
-    "row_count": 32964,
-    "source_sha256": "05dae56150cf241145e7fc14ae1bf1614e5ade4c69e08403bf86edec11dba007",
+    "parquet_path": "warehouse/parquet/zap-projects/snapshot_date=2026-12-04/part-000.parquet",
+    "parquet_sha256": "06189fc12c0680996378a057492f159564fe2b65d55d23671b66b6fc6d13f336",
+    "row_count": 33014,
+    "source_sha256": "c829f8bf5b12492116470c462c6f94480ad7be45e7c67d3b9f8a5706afeba176",
     "threads": 1
   },
   "phase": "WH-02",
   "raw": {
-    "bytes": 9204949,
+    "bytes": 9237218,
     "column_map_entries": 35,
-    "column_map_path": "warehouse/raw/zap-projects/snapshot_date=2026-10-05/column_map.json",
+    "column_map_path": "warehouse/raw/zap-projects/snapshot_date=2026-12-04/column_map.json",
     "content_type": "text/csv; charset=utf-8",
-    "elapsed_s": 15.89,
+    "elapsed_s": 21.75,
     "http_status": 200,
-    "last_modified": "Wed, 12 Aug 2026 14:49:00 GMT",
+    "last_modified": "Thu, 05 Nov 2026 20:06:42 GMT",
     "mode": "soda_bulk",
-    "path": "warehouse/raw/zap-projects/snapshot_date=2026-10-05/hgx4-8ukb_bulk.csv",
-    "row_count": 32964,
-    "sha256": "05dae56150cf241145e7fc14ae1bf1614e5ade4c69e08403bf86edec11dba007",
+    "path": "warehouse/raw/zap-projects/snapshot_date=2026-12-04/hgx4-8ukb_bulk.csv",
+    "row_count": 33014,
+    "sha256": "c829f8bf5b12492116470c462c6f94480ad7be45e7c67d3b9f8a5706afeba176",
     "snapshot_profile": {
-      "certification_to_final_date_pairs": 29612,
+      "certification_to_final_date_pairs": 29667,
       "date_fields": {
         "app_filed_date": {
-          "count": 1439,
-          "max": "2026-07-02",
+          "count": 1489,
+          "max": "2026-10-09",
           "min": "2017-08-01"
         },
         "approval_date": {
-          "count": 953,
-          "max": "2026-07-02",
+          "count": 1008,
+          "max": "2026-10-08",
           "min": "2018-02-23"
         },
         "certified_referred": {
-          "count": 32051,
-          "max": "2026-07-13",
+          "count": 32097,
+          "max": "2026-10-05",
           "min": "1970-04-21"
         },
         "completed_date": {
-          "count": 29893,
-          "max": "2026-07-02",
+          "count": 29925,
+          "max": "2026-10-08",
           "min": "1976-07-19"
         },
         "current_envmilestone_date": {
-          "count": 488,
-          "max": "2026-07-02",
+          "count": 474,
+          "max": "2026-10-06",
           "min": "2017-04-08"
         },
         "current_milestone_date": {
-          "count": 2101,
-          "max": "2026-07-03",
+          "count": 2147,
+          "max": "2026-10-14",
           "min": "2014-04-23"
         },
         "noticed_date": {
-          "count": 474,
-          "max": "2026-06-26",
+          "count": 494,
+          "max": "2026-09-25",
           "min": "2020-08-14"
         }
       },
-      "milestone_date_max": "2026-07-03",
+      "milestone_date_max": "2026-10-14",
       "milestone_date_min": "2014-04-23",
       "profile": "zap_milestone_status_dates_v1",
       "project_status_counts": {
-        "Active": 267,
-        "Complete": 28361,
-        "On-Hold": 76,
+        "Active": 248,
+        "Complete": 28416,
+        "On-Hold": 87,
         "Record Closed": 4,
-        "Terminated": 1678,
-        "Terminated-Applicant Unresponsive": 60,
-        "Withdrawn-Other": 2518
+        "Terminated": 1679,
+        "Terminated-Applicant Unresponsive": 61,
+        "Withdrawn-Other": 2519
       },
       "public_status_counts": {
-        "Completed": 32728,
-        "Filed": 128,
-        "In Public Review": 65,
-        "Noticed": 42
+        "Completed": 32778,
+        "Filed": 132,
+        "In Public Review": 68,
+        "Noticed": 34
       },
-      "row_count": 32964,
-      "status_date_max": "2026-07-13",
+      "row_count": 33014,
+      "status_date_max": "2026-10-14",
       "status_date_min": "1970-04-21"
     },
     "url": "https://data.cityofnewyork.us/api/views/hgx4-8ukb/rows.csv?accessType=DOWNLOAD"
@@ -195,77 +195,77 @@
       "dcp_visibility",
       "snapshot_date"
     ],
-    "parquet_glob": "warehouse/parquet/zap-projects/snapshot_date=2026-10-05/*.parquet",
-    "row_count": 32964,
+    "parquet_glob": "warehouse/parquet/zap-projects/snapshot_date=2026-12-04/*.parquet",
+    "row_count": 33014,
     "table": "zap_projects"
   },
   "schema_version": 1,
-  "snapshot_date": "2026-10-05",
+  "snapshot_date": "2026-12-04",
   "snapshot_profile": {
-    "certification_to_final_date_pairs": 29612,
+    "certification_to_final_date_pairs": 29667,
     "date_fields": {
       "app_filed_date": {
-        "count": 1439,
-        "max": "2026-07-02",
+        "count": 1489,
+        "max": "2026-10-09",
         "min": "2017-08-01"
       },
       "approval_date": {
-        "count": 953,
-        "max": "2026-07-02",
+        "count": 1008,
+        "max": "2026-10-08",
         "min": "2018-02-23"
       },
       "certified_referred": {
-        "count": 32051,
-        "max": "2026-07-13",
+        "count": 32097,
+        "max": "2026-10-05",
         "min": "1970-04-21"
       },
       "completed_date": {
-        "count": 29893,
-        "max": "2026-07-02",
+        "count": 29925,
+        "max": "2026-10-08",
         "min": "1976-07-19"
       },
       "current_envmilestone_date": {
-        "count": 488,
-        "max": "2026-07-02",
+        "count": 474,
+        "max": "2026-10-06",
         "min": "2017-04-08"
       },
       "current_milestone_date": {
-        "count": 2101,
-        "max": "2026-07-03",
+        "count": 2147,
+        "max": "2026-10-14",
         "min": "2014-04-23"
       },
       "noticed_date": {
-        "count": 474,
-        "max": "2026-06-26",
+        "count": 494,
+        "max": "2026-09-25",
         "min": "2020-08-14"
       }
     },
-    "milestone_date_max": "2026-07-03",
+    "milestone_date_max": "2026-10-14",
     "milestone_date_min": "2014-04-23",
     "profile": "zap_milestone_status_dates_v1",
     "project_status_counts": {
-      "Active": 267,
-      "Complete": 28361,
-      "On-Hold": 76,
+      "Active": 248,
+      "Complete": 28416,
+      "On-Hold": 87,
       "Record Closed": 4,
-      "Terminated": 1678,
-      "Terminated-Applicant Unresponsive": 60,
-      "Withdrawn-Other": 2518
+      "Terminated": 1679,
+      "Terminated-Applicant Unresponsive": 61,
+      "Withdrawn-Other": 2519
     },
     "public_status_counts": {
-      "Completed": 32728,
-      "Filed": 128,
-      "In Public Review": 65,
-      "Noticed": 42
+      "Completed": 32778,
+      "Filed": 132,
+      "In Public Review": 68,
+      "Noticed": 34
     },
-    "row_count": 32964,
-    "status_date_max": "2026-07-13",
+    "row_count": 33014,
+    "status_date_max": "2026-10-14",
     "status_date_min": "1970-04-21"
   },
   "socrata_dataset_id": "hgx4-8ukb",
   "source_contract_id": "zap-projects",
   "source_summary": {
-    "row_count": 32964,
+    "row_count": 33014,
     "section_counts": {},
     "start_date_max": null,
     "start_date_min": null

@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.source_vintage_observations.v1",
-  "generated_at": "2026-12-03T14:41:22.317Z",
+  "generated_at": "2026-12-04T05:27:59.000Z",
   "contract_count": 76,
   "observations": [
     {
@@ -542,11 +542,11 @@
       },
       "publisher_vintage": null,
       "publisher_vintage_basis": null,
-      "publisher_last_updated_at": "2026-08-04T00:00:00.000Z",
+      "publisher_last_updated_at": "2026-12-03T00:00:00.000Z",
       "publisher_last_update_basis": "warehouse_source_summary",
       "cityscroll_retrieval": {
         "status": "succeeded",
-        "retrieved_at": "2026-08-05T10:41:44.000Z",
+        "retrieved_at": "2026-12-04T05:27:59.000Z",
         "receipt_ref": null,
         "receipt_schema": "cityscroll.source_acquisition_receipt.v1",
         "run_id": "warehouse/receipts/proof/city-record_bulk_latest.json"
@@ -1517,10 +1517,10 @@
       "publisher_last_update_basis": null,
       "cityscroll_retrieval": {
         "status": "failed",
-        "retrieved_at": "2026-12-03T14:11:51.592Z",
+        "retrieved_at": "2026-12-02T12:10:24.619Z",
         "receipt_ref": null,
         "receipt_schema": "cityscroll.source_acquisition_receipt.v1",
-        "run_id": "warehouse-priority-source-observer:nyc-council-legistar:2026-12-03T14:11:51.592Z"
+        "run_id": "warehouse-priority-source-observer:nyc-council-legistar:2026-12-02T12:10:24.619Z"
       },
       "expected_cadence": "Updated as meetings, agenda items, and votes change",
       "expected_lag_tolerance_days": 7,
@@ -1920,7 +1920,7 @@
       "publisher_last_update_basis": null,
       "cityscroll_retrieval": {
         "status": "succeeded",
-        "retrieved_at": "2026-11-04T04:21:39.000Z",
+        "retrieved_at": "2026-12-04T05:05:03.000Z",
         "receipt_ref": null,
         "receipt_schema": "cityscroll.source_acquisition_receipt.v1",
         "run_id": "warehouse/receipts/proof/ocp-recent-contract-awards_bulk_latest.json"
@@ -2323,7 +2323,7 @@
       "publisher_last_update_basis": null,
       "cityscroll_retrieval": {
         "status": "succeeded",
-        "retrieved_at": "2026-10-05T17:34:21.000Z",
+        "retrieved_at": "2026-12-04T05:14:59.000Z",
         "receipt_ref": null,
         "receipt_schema": "cityscroll.source_acquisition_receipt.v1",
         "run_id": "warehouse/receipts/proof/zap-bbl_bulk_latest.json"
@@ -2354,7 +2354,7 @@
       "publisher_last_update_basis": null,
       "cityscroll_retrieval": {
         "status": "succeeded",
-        "retrieved_at": "2026-10-05T17:34:45.000Z",
+        "retrieved_at": "2026-12-04T05:08:00.000Z",
         "receipt_ref": null,
         "receipt_schema": "cityscroll.source_acquisition_receipt.v1",
         "run_id": "warehouse/receipts/proof/zap-projects_bulk_latest.json"
