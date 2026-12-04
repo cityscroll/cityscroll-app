@@ -1,5 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":36,"first_ordinal":60589,"entries":[
-{"s":"GODS DESIRE MUSIC","n":[["Gods Desire Music LLC",1]],"x":{"sbs":{"r":1,"i":["12748"],"z":["07003"],"p":["MBE","WBE"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":36,"first_ordinal":60590,"entries":[
 {"s":"GODS DEVINE HEALING TEMPLE","n":[["GODS DEVINE HEALING TEMPLE INC",1]],"x":{"irs":{"r":1,"i":["112706211"],"z":["11218"]}}},
 {"s":"GODS DIVINE PRAYER TABERNACLE","n":[["GODS DIVINE PRAYER TABERNACLE",1]],"x":{"irs":{"r":1,"i":["112836782"],"z":["11801"]}}},
 {"s":"GODS DIVINE PRAYER TABERNACLE II","n":[["GODS DIVINE PRAYER TABERNACLE II",1]],"x":{"irs":{"r":1,"i":["470902508"],"z":["11416"]}}},

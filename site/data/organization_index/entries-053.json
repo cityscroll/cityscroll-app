@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":53,"first_ordinal":89470,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":53,"first_ordinal":89470,"entries":[
 {"s":"LYDIA K SMITH CONSULTING","n":[["LYDIA K SMITH CONSULTING",2]],"x":{"cbr":{"r":2,"a":50000,"l":"2025-11-19","i":["CT104020263052488","CT104020253047672"],"m":["Non-M/WBE"]}}},
 {"s":"LYDIA MUTUAL","n":[["LYDIA MUTUAL",1]],"x":{"irs":{"r":1,"i":["823717500"],"z":["12564"]}}},
 {"s":"LYDIA ROB PETTY FAMILY FOUNDATION","n":[["LYDIA & ROB PETTY FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["208411971"],"z":["10016"]}}},

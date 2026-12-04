@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":88,"first_ordinal":148440,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":88,"first_ordinal":148440,"entries":[
 {"s":"TURKISH INTERNATIONAL MUSIC ENSEMBLE","n":[["TURKISH & INTERNATIONAL MUSIC ENSEMBLE",1]],"x":{"irs":{"r":1,"i":["462126763"],"z":["10065"]}}},
 {"s":"TURKISH ISLAMIC CULTURAL CENTER OF QUEENS","n":[["TURKISH ISLAMIC CULTURAL CENTER OF QUEENS INC",1]],"x":{"irs":{"r":1,"i":["113362054"],"z":["11104"]}}},
 {"s":"TURKISH MOMS","n":[["TURKISH MOMS INC",1]],"x":{"irs":{"r":1,"i":["922207352"],"z":["10543"]}}},

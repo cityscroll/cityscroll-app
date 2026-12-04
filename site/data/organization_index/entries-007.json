@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":7,"first_ordinal":11480,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":7,"first_ordinal":11480,"entries":[
 {"s":"ART MATTERS","n":[["ART MATTERS INC",1]],"x":{"irs":{"r":1,"i":["133271577"],"z":["10012"]}}},
 {"s":"ART MOB","n":[["ART MOB INC",1]],"x":{"irs":{"r":1,"i":["133984751"],"z":["10009"]}}},
 {"s":"ART MONEY MATTERS","n":[["Art & Money Matters, LLC",1]],"x":{"sbs":{"r":1,"i":["10653"],"z":["11691"],"p":["MBE","WBE"]}}},

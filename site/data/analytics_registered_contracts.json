@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.analytics_registered_contracts.v1",
   "projection_contract": "cityscroll.analytical_projection.v1",
-  "generated_at": "2026-12-04T12:15:06.625Z",
+  "generated_at": "2026-12-04T15:22:58.413Z",
   "snapshot_date": "2026-12-04",
   "population_definition": "Normalized Checkbook NYC registered expense contracts; one row per exact prime_contract_id across explicit collection fiscal-year partitions.",
   "dimensions": [
@@ -49,14 +49,14 @@
     "city_record_input": "site/data/ocp_awards_warehouse_lookup.json",
     "pin_enrichment": null,
     "buckets": {
-      "exact": 5323,
-      "none": 11896,
+      "exact": 5307,
+      "none": 11912,
       "cannot_evaluate_missing_pin": 13072
     }
   },
   "source_population": {
     "source_tag": "checkbook-contracts",
-    "observed_at": "2026-12-04T12:15:06.625Z",
+    "observed_at": "2026-12-04T15:22:58.413Z",
     "observation_basis": "acquisition receipt pulled_at",
     "normalized_unique_contracts": 30291,
     "source_fiscal_years": [
@@ -72,7 +72,7 @@
   "shards": [
     {
       "path": "analytics_registered_contracts/shard-000.json",
-      "bytes": 18671953,
+      "bytes": 18671937,
       "row_count": 14380
     },
     {

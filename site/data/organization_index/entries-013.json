@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":13,"first_ordinal":21592,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":13,"first_ordinal":21592,"entries":[
 {"s":"BROOKLYN SCHOLAR ATHLETES","n":[["BROOKLYN SCHOLAR ATHLETES INC",1]],"x":{"irs":{"r":1,"i":["474064306"],"z":["11216"]}}},
 {"s":"BROOKLYN SCHOLARS CHARTER SCHOOL","n":[["BROOKLYN SCHOLARS CHARTER SCHOOL",1]],"x":{"irs":{"r":1,"i":["611591986"],"z":["11208"]}}},
 {"s":"BROOKLYN SCHOLARSHIP FUND","n":[["BROOKLYN SCHOLARSHIP FUND INC",1]],"x":{"irs":{"r":1,"i":["473258610"],"z":["11219"]}}},
@@ -1712,5 +1712,6 @@
 {"s":"C T LOGGING AND LAND CLEARING","d":[["c.t. logging and land clearing",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-65BXJ-CR"],"z":["13324"]}}},
 {"s":"C T MALE ASSOCIATES","n":[["C.T. MALE ASSOCIATES",2]],"x":{"ocp":{"r":1,"a":914350,"l":"2023-06-13","i":["20230607103"]},"ppt":{"r":1,"a":914350,"l":"2023-06-06","i":["CT1-826-20238807816"]}}},
 {"s":"C T MALE ASSOCIATES P C","n":[["C.T. Male Associates, P.C.",2]],"x":{"ocp":{"r":2,"a":266670,"l":"2006-11-09","i":["20061103009","20061103010"]}}},
-{"s":"C T W FUND","n":[["C T W FUND INC",1]],"x":{"irs":{"r":1,"i":["141787317"],"z":["12070"]}}}
+{"s":"C T W FUND","n":[["C T W FUND INC",1]],"x":{"irs":{"r":1,"i":["141787317"],"z":["12070"]}}},
+{"s":"C THE DIFFERENCE CORY CARES","n":[["C THE DIFFERENCE CORY CARES",1]],"x":{"irs":{"r":1,"i":["464063414"],"z":["11753"]}}}
 ]}

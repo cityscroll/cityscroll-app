@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":59,"first_ordinal":99843,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":59,"first_ordinal":99843,"entries":[
 {"s":"NARRAGANSETT HDFC","n":[["NARRAGANSETT HDFC, INC",4],["Narragansett HDFC, Inc.",2],["NARRAGANSETT HDFC",1]],"x":{"ocp":{"r":4,"a":23202438,"l":"2024-03-13","i":["20240307101","20210806103","20161201043","20150521003"]},"ppt":{"r":2,"a":14967438,"l":"2024-10-24","i":["CT1-069-20258803157","CT1-069-20228800175"]},"dbe":{"r":1,"i":["NARRAGANSETT HDFC"]}}},
 {"s":"NARRAGANSETT HOUSING DEVELOPMENT FUND","n":[["NARRAGANSETT HOUSING DEVELOPMENT FUND CORP",1]],"x":{"irs":{"r":1,"i":["133685749"],"z":["10001"]}}},
 {"s":"NARRANGANSETT HOUSING DEVELOPMENT FUND CORPORATION C/O HOUSING AND SERVICES","n":[["Narrangansett Housing Development Fund Corporation c/o Housing and Services, Inc.",1]],"x":{"ocp":{"r":1,"a":1257097,"l":"2015-08-06","i":["20150730001"]}}},

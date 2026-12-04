@@ -2,8 +2,8 @@
   "schema": "cityscroll.analytics_payments.v1",
   "projection_contract": "cityscroll.analytical_projection.v1",
   "fact": "payment",
-  "generated_at": "2026-12-04T12:15:15.108Z",
-  "snapshot_date": "2026-12-04T12:15:15.108Z",
+  "generated_at": "2026-12-04T15:23:06.860Z",
+  "snapshot_date": "2026-12-04T15:23:06.860Z",
   "population_definition": "AP-08 independent Checkbook Spending contract-payment population; grouped by agency, payee, and payment fiscal year.",
   "dimensions": [
     "agency",

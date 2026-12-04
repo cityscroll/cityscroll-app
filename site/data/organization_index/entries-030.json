@@ -1,6 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":30,"first_ordinal":50305,"entries":[
-{"s":"F A D WEEKEND","n":[["F.A.D. Weekend LLC",1]],"x":{"sbs":{"r":1,"i":["320688"],"z":["11201"],"p":["MBE","WBE"]}}},
-{"s":"F A S JESUCRISTO VIVE","n":[["F A S JESUCRISTO VIVE INC",1]],"x":{"irs":{"r":1,"i":["851445827"],"z":["11967"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":30,"first_ordinal":50307,"entries":[
 {"s":"F A T S","n":[["F.A.T.S. Inc.",1]],"x":{"ocp":{"r":1,"a":295000,"l":"2007-03-28","i":["20070321042"]}}},
 {"s":"F A TREE EXPERT","n":[["F.A. TREE EXPERT CO.",2]],"x":{"ocp":{"r":2,"a":2133000,"l":"2021-12-22","i":["20211215122","20120706002"]}}},
 {"s":"F ALI FOUNDATION","n":[["F ALI FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["883769549"],"z":["10451"]}}},
@@ -1696,5 +1694,6 @@
 {"s":"FIGLI DI SANTA ROSALIA","n":[["FIGLI DI SANTA ROSALIA INC",1]],"x":{"irs":{"r":1,"i":["800839763"],"z":["11214"]}}},
 {"s":"FIGLIOLIA FOUNDATION","n":[["FIGLIOLIA FOUNDATION",1]],"x":{"irs":{"r":1,"i":["133922569"],"z":["10006"]}}},
 {"s":"FIGLIOZZI POTTER GROUP","n":[["Figliozzi Potter Group, LLC",1]],"x":{"dol":{"r":1,"i":["26-69L8N-CR"],"z":["12020"]}}},
-{"s":"FIGMENT PROJECT","n":[["FIGMENT PROJECT INC",1]],"x":{"irs":{"r":1,"i":["204582464"],"z":["10018"]}}}
+{"s":"FIGMENT PROJECT","n":[["FIGMENT PROJECT INC",1]],"x":{"irs":{"r":1,"i":["204582464"],"z":["10018"]}}},
+{"s":"FIGURE SKATING CLUB OF WATERTOWN","n":[["FIGURE SKATING CLUB OF WATERTOWN INC",1]],"x":{"irs":{"r":1,"i":["161073309"],"z":["13601"]}}}
 ]}

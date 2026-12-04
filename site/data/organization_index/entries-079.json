@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":79,"first_ordinal":133487,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":79,"first_ordinal":133487,"entries":[
 {"s":"SPANISH AMERICAN CHRISTIAN CHURCH","n":[["SPANISH AMERICAN CHRISTIAN CHURCH INC",1]],"x":{"irs":{"r":1,"i":["112687729"],"z":["11233"]}}},
 {"s":"SPANISH AMERICAN GOSPEL FOUNDATION","n":[["SPANISH AMERICAN GOSPEL FOUNDATION",1]],"x":{"irs":{"r":1,"i":["136154604"],"z":["10029"]}}},
 {"s":"SPANISH BENEVOLENT SOCIETY- LA NACIONAL","n":[["SPANISH BENEVOLENT SOCIETY- LA NACIONAL",1]],"x":{"irs":{"r":1,"i":["135540230"],"z":["10011"]}}},

@@ -1379,11 +1379,11 @@
     "retained_app_corpus": {
       "artifact": "site/data/shared_meeting_read_model.json",
       "schema": "cityscroll.shared_meeting_read_model.v1",
-      "generated_at": "2026-12-04T12:28:10.864Z",
-      "checked_at": "2026-12-03T14:14:26.257Z",
-      "row_count": 1256,
+      "generated_at": "2026-12-04T15:45:43.107Z",
+      "checked_at": "2026-12-04T15:34:13.975Z",
+      "row_count": 1251,
       "event_dates_in_corpus_window": 28,
-      "event_dates_outside_corpus_window": 1228,
+      "event_dates_outside_corpus_window": 1223,
       "year_coverage": {
         "2022": 0,
         "2023": 8,
@@ -1394,7 +1394,7 @@
       "pir_eligible_source_type_rows": 0,
       "text_bearing_council_rows": 0,
       "note": "The retained meeting read model is a current/upcoming meeting snapshot. It does not retain 2022–2025 Council transcripts, agency testimony, or Finance Division briefing papers.",
-      "sha256": "a6be54f3cf4ffbb2ce13186b98875d2e94b9c7cd9502037a27e1833de520810c"
+      "sha256": "c006c9e949c9f42ca3dcc3354fcaef9340854621ed5400b0a039f5086c90e7c5"
     },
     "sufficient_for_recurrent_corpus_claim": false,
     "limitation": "Labeled gold cases are fixture controls spanning 2022–2025. They are not a recurrent estimate of all Council material. The retained app meeting corpus currently contributes zero PIR-eligible 2022–2025 source spans."

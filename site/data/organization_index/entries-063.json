@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":63,"first_ordinal":106193,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":63,"first_ordinal":106193,"entries":[
 {"s":"NORTHEAST PAVING AND SEALCOAT","d":[["Northeast Paving and Sealcoat",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-65GID-CR"],"z":["12428"]}}},
 {"s":"NORTHEAST PIT RESCUE AND SANCTUARY","n":[["NORTHEAST PIT RESCUE AND SANCTUARY INC",1]],"x":{"irs":{"r":1,"i":["462866781"],"z":["13850"]}}},
 {"s":"NORTHEAST PLANNING GROUP","n":[["Northeast Planning Group Inc",1]],"x":{"sbs":{"r":1,"i":["101894"],"z":["11042"],"p":["MBE"]}}},

@@ -1,5 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":24,"first_ordinal":40206,"entries":[
-{"s":"DALET FOUNDATION","n":[["DALET FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["133381297"],"z":["11797"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":24,"first_ordinal":40207,"entries":[
 {"s":"DALEY RELIEF","n":[["DALEY RELIEF INC",1]],"x":{"irs":{"r":1,"i":["852665561"],"z":["11510"]}}},
 {"s":"DALHOUSIE UNIVERSITY FOUNDATION","n":[["DALHOUSIE UNIVERSITY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["136161449"],"z":["10116"]}}},
 {"s":"DALIA AND LARRY LEEDS FAMILY FOUNDATION","n":[["DALIA AND LARRY LEEDS FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["137219856"],"z":["10036"]}}},
@@ -1684,5 +1683,6 @@
 {"s":"DESERTS BLOOM FOUNDATION","n":[["DESERTS BLOOM FOUNDATION",1]],"x":{"irs":{"r":1,"i":["422528455"],"z":["10528"]}}},
 {"s":"DESFILE DOMINICANO DE CARNAVAL INCO RPORATED","n":[["DESFILE DOMINICANO DE CARNAVAL INCO RPORATED",1]],"x":{"irs":{"r":1,"i":["422350460"],"z":["10032"]}}},
 {"s":"DESHA FOUNDATION","n":[["DESHA FOUNDATION",1]],"x":{"irs":{"r":1,"i":["824709028"],"z":["10956"]}}},
-{"s":"DESHAWN D","n":[["Deshawn D.",1]],"x":{"sbs":{"r":1,"i":["11904"],"z":["10032"],"p":["MBE","WBE"]}}}
+{"s":"DESHAWN D","n":[["Deshawn D.",1]],"x":{"sbs":{"r":1,"i":["11904"],"z":["10032"],"p":["MBE","WBE"]}}},
+{"s":"DESHI FOUNDATION","n":[["DESHI FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["923598320"],"z":["14211"]}}}
 ]}

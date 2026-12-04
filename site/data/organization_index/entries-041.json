@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":41,"first_ordinal":69182,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":41,"first_ordinal":69182,"entries":[
 {"s":"HOUSE OF SCUBA","n":[["HOUSE OF SCUBA INC",4],["HOUSE OF SCUBA INC.",1]],"x":{"ocp":{"r":2,"a":17673.66,"l":"2025-02-25","i":["20250219008","20220210107"]},"cbr":{"r":1,"a":8836.66,"l":"2025-02-18","i":["MA185720258805666"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":17673.32,"l":"2025-02-18","i":["MA1-857-20258805666","MA1-857-20228804938"]}}},
 {"s":"HOUSE OF SERVICE SMILES","n":[["HOUSE OF SERVICE & SMILES INC",1]],"x":{"irs":{"r":1,"i":["933606452"],"z":["11239"]}}},
 {"s":"HOUSE OF SHILOH","n":[["HOUSE OF SHILOH INC",1]],"x":{"irs":{"r":1,"i":["134264080"],"z":["11436"]}}},

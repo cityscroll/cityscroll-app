@@ -42,9 +42,9 @@ Projects with no retained WH-06 BBL: .
 
 | Artifact | Vintage / identity | SHA-256 |
 | --- | --- | --- |
-| `site/data/land_default_ulurp.json` | 2026-12-04T12:27:58.225Z | `a60bded395b8182d80dd7006c14ebdf24324136dfbb8f70fae9eeec4e20dd8aa` |
-| `site/data/zap_bbl_warehouse_lookup.json` | 2026-12-04T12:38:32.058Z (WH-06, 2iga-a6mk) | `2b00ec3db53339f03d9ab88336243c337f8e8ad07c83d51c14cfa4a958089082` |
-| `site/data/bbl_mappluto_centroids_lookup.json` | 2026-12-04T18:32:01.496Z (mappluto_pluto_csv) | `6d77fb91fa1e8df5c77e92b844596387a8be8297f055e0d3dc0ca8b9d4162ebb` |
+| `site/data/land_default_ulurp.json` | 2026-12-04T15:40:03.454Z | `fe39231ee3adebc87ea255cdd6372af0c1418599bc959be79632441a8855f55a` |
+| `site/data/zap_bbl_warehouse_lookup.json` | 2026-12-02T12:44:36.364Z (WH-06, 2iga-a6mk) | `0391d44a7820c6f8750e09c0659e611a133e6fddfae0e8800ab798a42125c70b` |
+| `site/data/bbl_mappluto_centroids_lookup.json` | 2026-10-09T18:54:04.150Z (mappluto_pluto_csv) | `d81945e19d2549be8ff619912c1c051238ee50ad6da4df677c93875dc35781c5` |
 
 Join version: `exact_project_id_wh06_bbl_mappluto_centroid_v1`. Rebuild with `node tools/build_land_mapability_census.mjs` or check the committed bytes with `node tools/build_land_mapability_census.mjs --check`.
 

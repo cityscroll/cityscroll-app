@@ -1,5 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":21,"first_ordinal":35106,"entries":[
-{"s":"CONGREGATION BEIS MELECH","n":[["CONGREGATION BEIS MELECH",1]],"x":{"irs":{"r":1,"i":["061489424"],"z":["10950"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":21,"first_ordinal":35107,"entries":[
 {"s":"CONGREGATION BEIS MENACHEM MENDEL","n":[["CONGREGATION BEIS MENACHEM MENDEL",1]],"x":{"irs":{"r":1,"i":["542069126"],"z":["11203"]}}},
 {"s":"CONGREGATION BEIS MENACHEM ZEV","n":[["CONGREGATION BEIS MENACHEM ZEV",1]],"x":{"irs":{"r":1,"i":["883226084"],"z":["10950"]}}},
 {"s":"CONGREGATION BEIS MORDCHE OF CLASSON","n":[["CONGREGATION BEIS MORDCHE OF CLASSON",1]],"x":{"irs":{"r":1,"i":["113449458"],"z":["11205"]}}},
@@ -1868,5 +1867,6 @@
 {"s":"CONQUEST FIRE","n":[["CONQUEST FIRE COMPANY INC",1]],"x":{"irs":{"r":1,"i":["161249350"],"z":["13140"]}}},
 {"s":"CONQUEST SECURITY","n":[["Conquest Security Inc.",1]],"x":{"ocp":{"r":1,"a":221950,"l":"2008-09-17","i":["20080910036"]}}},
 {"s":"CONQUISTADORS PERFORMING ARTS ASSOCIATION","n":[["CONQUISTADORS PERFORMING ARTS ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["272143039"],"z":["13827"]}}},
-{"s":"CONRAD AND VIRGINIA KLEE FDN","n":[["CONRAD AND VIRGINIA KLEE FDN INC",1]],"x":{"irs":{"r":1,"i":["156019821"],"z":["13901"]}}}
+{"s":"CONRAD AND VIRGINIA KLEE FDN","n":[["CONRAD AND VIRGINIA KLEE FDN INC",1]],"x":{"irs":{"r":1,"i":["156019821"],"z":["13901"]}}},
+{"s":"CONRAD CUSTOM CREATIONS","n":[["Conrad Custom Creations",1]],"x":{"sbs":{"r":1,"i":["394285"],"z":["10509"],"p":["MBE","WBE"]}}}
 ]}

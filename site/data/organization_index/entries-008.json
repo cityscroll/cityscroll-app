@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":8,"first_ordinal":13109,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":8,"first_ordinal":13109,"entries":[
 {"s":"ATROCITIES WATCH","n":[["ATROCITIES WATCH INCORPORATED",1]],"x":{"irs":{"r":1,"i":["824180675"],"z":["10075"]}}},
 {"s":"ATS","d":[["ATS",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-64Q7Z-CR"],"z":["07003"]}}},
 {"s":"ATS BUS","n":[["ATS Bus Corp.",1]],"x":{"sbs":{"r":1,"i":["331779"],"z":["11207"],"p":["WBE"]}}},

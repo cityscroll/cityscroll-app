@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.analytics_first_payment_timing.v1",
-  "generated_at": "2026-12-04T12:15:15.108Z",
-  "snapshot_date": "2026-12-04T12:15:15.108Z",
+  "generated_at": "2026-12-04T15:23:06.860Z",
+  "snapshot_date": "2026-12-04T15:23:06.860Z",
   "contracts_snapshot_date": "2026-12-04",
   "population_definition": "Registered Checkbook expense contracts whose start date falls inside the retained payment years (2025-07-01 to 2026-06-30), one row per exact prime contract id.",
   "first_payment_definition": "The earliest issue date of a positive check amount recorded against the exact contract id. Reversals and zero amounts are not payments.",

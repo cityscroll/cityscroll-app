@@ -1,5 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":27,"first_ordinal":45295,"entries":[
-{"s":"EAST ISLIP SPECIAL EDUCATION PARENT TEACHER ORGANIZATION","n":[["EAST ISLIP SPECIAL EDUCATION PARENT TEACHER ORGANIZATION",1]],"x":{"irs":{"r":1,"i":["472214970"],"z":["11752"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":27,"first_ordinal":45296,"entries":[
 {"s":"EAST ISLIP TEACHERS ASSOC WELFARE TRUST FUND","n":[["EAST ISLIP TEACHERS ASSOC WELFARE TRUST FUND",1]],"x":{"irs":{"r":1,"i":["112392215"],"z":["11739"]}}},
 {"s":"EAST ISLIP VOLUNTEER EXEMPT FIREMENS BENEVOLENT ASSOCIATION","n":[["EAST ISLIP VOLUNTEER EXEMPT FIREMENS BENEVOLENT ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["113261019"],"z":["11730"]}}},
 {"s":"EAST ISLIP YOUTH FOOTBALL FLAG","n":[["EAST ISLIP YOUTH FOOTBALL & FLAG",1]],"x":{"irs":{"r":1,"i":["424245606"],"z":["11730"]}}},
@@ -1666,5 +1665,6 @@
 {"s":"ELEGANT STONE WORKS","n":[["ELEGANT STONE WORKS INC",1]],"x":{"dbe":{"r":1,"i":["ELEGANT STONE WORKS INC"]}}},
 {"s":"ELEGANT TILE COUNTERTOP","n":[["ELEGANT TILE & COUNTERTOP LLC",1]],"x":{"dol":{"r":1,"i":["24-64FTC-CR"],"z":["11747"]}}},
 {"s":"ELEISON FOUNDATION","n":[["ELEISON FOUNDATION",1]],"x":{"irs":{"r":1,"i":["900431305"],"z":["12571"]}}},
-{"s":"ELEMCO SERVICES","n":[["ELEMCO SERVICES, INC",7],["Elemco Services, Inc",6],["Elemco Services, Inc.",4],["ELEMCO SERVICES INC",1]],"x":{"ocp":{"r":9,"a":9566706.94,"l":"2025-12-30","c":9,"i":["20251223015","20240229109","20230817107","20230817108","20220927102"]},"cbr":{"r":1,"a":594985.48,"l":"2025-12-22","i":["CT182620268803854"],"m":["Non-M/WBE"]},"ppt":{"r":6,"a":5965012.07,"l":"2025-12-22","c":6,"i":["CT1-826-20268803854","CT1-826-20248805026","CT1-826-20248801191","CT1-826-20248801206","CT1-826-20238803123"]},"dbe":{"r":1,"i":["ELEMCO SERVICES INC"]},"dol":{"r":1,"i":["25-64VBF-CR"],"z":["11563"]}}}
+{"s":"ELEMCO SERVICES","n":[["ELEMCO SERVICES, INC",7],["Elemco Services, Inc",6],["Elemco Services, Inc.",4],["ELEMCO SERVICES INC",1]],"x":{"ocp":{"r":9,"a":9566706.94,"l":"2025-12-30","c":9,"i":["20251223015","20240229109","20230817107","20230817108","20220927102"]},"cbr":{"r":1,"a":594985.48,"l":"2025-12-22","i":["CT182620268803854"],"m":["Non-M/WBE"]},"ppt":{"r":6,"a":5965012.07,"l":"2025-12-22","c":6,"i":["CT1-826-20268803854","CT1-826-20248805026","CT1-826-20248801191","CT1-826-20248801206","CT1-826-20238803123"]},"dbe":{"r":1,"i":["ELEMCO SERVICES INC"]},"dol":{"r":1,"i":["25-64VBF-CR"],"z":["11563"]}}},
+{"s":"ELEMCO TESTING","n":[["Elemco Testing Company, Inc.",1]],"x":{"ocp":{"r":1,"a":388614.46,"l":"2007-04-19","i":["20070413016"]}}}
 ]}

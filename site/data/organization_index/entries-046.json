@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":46,"first_ordinal":77366,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":46,"first_ordinal":77366,"entries":[
 {"s":"JIREH MANAGEMENT GROUP","n":[["JIREH MANAGEMENT GROUP",18],["Jireh Management Group LLC",1]],"x":{"cbr":{"r":13,"a":325000,"l":"2026-09-14","c":13,"i":["CT104020273012101","CT104020273013379","CT104020263082381","CT104020263083254","CT104020263048345"],"m":["Black American"]},"cbv":{"r":4,"l":"2026-09-14","i":["CT104020273012101","CT104020273013379","CT104020263082381","CT104020263083254"],"m":["Black American"]},"dbe":{"r":1,"i":["JIREH MANAGEMENT GROUP"]},"sbs":{"r":1,"i":["341824"],"z":["10030"],"p":["MBE"]}}},
 {"s":"JIREH SUPPLIES","n":[["JIREH SUPPLIES, INC.",2]],"x":{"cbr":{"r":1,"a":25000,"l":"2026-01-12","i":["CT104020263068109"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-01-12","i":["CT104020263068109"],"m":["Non-M/WBE"]}}},
 {"s":"JISODI","n":[["JISODI INC",1]],"x":{"irs":{"r":1,"i":["880876886"],"z":["11385"]}}},

@@ -1,6 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":20,"first_ordinal":33286,"entries":[
-{"s":"COMMUNITY HOSPICE FOUNDATION","n":[["COMMUNITY HOSPICE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["222692940"],"z":["12205"]}}},
-{"s":"COMMUNITY HOUSE HDFC","n":[["COMMUNITY HOUSE HDFC INC",1]],"x":{"dbe":{"r":1,"i":["COMMUNITY HOUSE HDFC INC"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":20,"first_ordinal":33288,"entries":[
 {"s":"COMMUNITY HOUSE HOUSING DEVELOPMENT FUND","n":[["COMMUNITY HOUSE HOUSING DEVELOPMENT FUND COMPANY INC",3],["Community House Housing Development Fund Company Inc",2]],"x":{"ocp":{"r":2,"a":4225728,"l":"2025-07-10","i":["20250707008","20190627021"]},"cbr":{"r":1,"a":2570237.5,"l":"2025-07-03","i":["CT106920268800066"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":2570237.5,"l":"2025-07-03","i":["CT1-069-20268800066"]},"irs":{"r":1,"i":["113401318"],"z":["11215"]}}},
 {"s":"COMMUNITY HOUSE OF PRAYER OF APOSTOLIC FAITH","n":[["COMMUNITY HOUSE OF PRAYER OF APOSTOLIC FAITH INC",1]],"x":{"irs":{"r":1,"i":["113032826"],"z":["11212"]}}},
 {"s":"COMMUNITY HOUSING ADVOCACY TEAM","n":[["COMMUNITY HOUSING ADVOCACY TEAM INC",1]],"x":{"irs":{"r":1,"i":["994380977"],"z":["11801"]}}},
@@ -1818,5 +1816,6 @@
 {"s":"CONGREGATION BEIS HUIR","n":[["CONGREGATION BEIS HUIR",1]],"x":{"irs":{"r":1,"i":["414313612"],"z":["10950"]}}},
 {"s":"CONGREGATION BEIS KOSOV","n":[["CONGREGATION BEIS KOSOV",1]],"x":{"irs":{"r":1,"i":["201530176"],"z":["11219"]}}},
 {"s":"CONGREGATION BEIS KSHANOV","n":[["CONGREGATION BEIS KSHANOV INC",1]],"x":{"irs":{"r":1,"i":["113492802"],"z":["11219"]}}},
-{"s":"CONGREGATION BEIS MEDRASH OF LAWRENCE","n":[["CONGREGATION BEIS MEDRASH OF LAWRENCE",1]],"x":{"irs":{"r":1,"i":["901037060"],"z":["11559"]}}}
+{"s":"CONGREGATION BEIS MEDRASH OF LAWRENCE","n":[["CONGREGATION BEIS MEDRASH OF LAWRENCE",1]],"x":{"irs":{"r":1,"i":["901037060"],"z":["11559"]}}},
+{"s":"CONGREGATION BEIS MELECH","n":[["CONGREGATION BEIS MELECH",1]],"x":{"irs":{"r":1,"i":["061489424"],"z":["10950"]}}}
 ]}

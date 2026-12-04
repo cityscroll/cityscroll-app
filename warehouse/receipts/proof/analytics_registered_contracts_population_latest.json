@@ -3,11 +3,11 @@
   "status": "complete",
   "projection_contract": "cityscroll.analytical_projection.v1",
   "snapshot_date": "2026-12-04",
-  "generated_at": "2026-12-04T12:15:06.625Z",
+  "generated_at": "2026-12-04T15:22:58.413Z",
   "population_definition": "Normalized Checkbook NYC registered expense contracts; one row per exact prime_contract_id across explicit collection fiscal-year partitions.",
   "source": {
     "source_tag": "checkbook-contracts",
-    "observed_at": "2026-12-04T12:15:06.625Z",
+    "observed_at": "2026-12-04T15:22:58.413Z",
     "observation_basis": "acquisition receipt pulled_at",
     "normalized_unique_contracts": 30291,
     "source_fiscal_years": [
@@ -19,7 +19,7 @@
   },
   "source_receipt": {
     "schema": "cityscroll.checkbook_contracts_population_receipt.v1",
-    "pulled_at": "2026-12-04T12:15:06.625Z",
+    "pulled_at": "2026-12-04T15:22:58.413Z",
     "checksums": {
       "page_manifest_sha256": "ecabc9b4e440ccb768296fdbda7d9b2b3e713e5ac878d24a7de8b29c2660c7bd",
       "normalized_contracts_sha256": "5b6f186ce6970a6cdda4360bf962affb9d030331ddc146448fd3b39d5b3aaeaa",
@@ -101,8 +101,8 @@
       "city_record_input": "site/data/ocp_awards_warehouse_lookup.json",
       "pin_enrichment": null,
       "buckets": {
-        "exact": 5323,
-        "none": 11896,
+        "exact": 5307,
+        "none": 11912,
         "cannot_evaluate_missing_pin": 13072
       }
     }
@@ -419,6 +419,6 @@
     "site_artifact": "site/data/analytics_registered_contracts.json",
     "request_time_database_queries": false,
     "reproducible_input": "warehouse/raw/checkbook-contracts/normalized.json",
-    "index_sha256": "e8c5f538a9469da32e8d8dd0f10407c16eac00302459ba0d96579cce0718c679"
+    "index_sha256": "0b91d2e1f6ee39dd137a3c07598f702bb4f7c2e2a2f3f82dc2e7deb48fa61f7b"
   }
 }

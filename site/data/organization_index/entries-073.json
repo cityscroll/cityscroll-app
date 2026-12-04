@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":73,"first_ordinal":123181,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":73,"first_ordinal":123181,"entries":[
 {"s":"ROCHESTER ROOFERS AND SHEET METAL ASSOCIATION","n":[["ROCHESTER ROOFERS AND SHEET METAL ASSOCIATION OF NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["161073915"],"z":["14450"]}}},
 {"s":"ROCHESTER ROOKIES WHEELCHAIR AMBULATORY TRACK FIELD PROGRAM","n":[["ROCHESTER ROOKIES WHEELCHAIR & AMBULATORY TRACK & FIELD PROGRAM",1]],"x":{"irs":{"r":1,"i":["862554451"],"z":["14624"]}}},
 {"s":"ROCHESTER ROTARY CHARITABLE TRUSTS","n":[["ROCHESTER ROTARY CHARITABLE TRUSTS INC",1]],"x":{"irs":{"r":1,"i":["160778060"],"z":["14625"]}}},

@@ -1,5 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":34,"first_ordinal":57179,"entries":[
-{"s":"FULTON COUNTY REGIONAL CHAMBER OF COMMERCE AND INDUSTRY","n":[["FULTON COUNTY REGIONAL CHAMBER OF COMMERCE AND INDUSTRY INC",1]],"x":{"irs":{"r":1,"i":["140697900"],"z":["12078"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":34,"first_ordinal":57180,"entries":[
 {"s":"FULTON COUNTY REGIONAL CHAMBER OF COMMERCE INDUSTRY FOUNDATION","n":[["FULTON COUNTY REGIONAL CHAMBER OF COMMERCE & INDUSTRY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["223235646"],"z":["12078"]}}},
 {"s":"FULTON COUNTY REGIONAL SPCA","n":[["FULTON COUNTY REGIONAL SPCA INC",1]],"x":{"irs":{"r":1,"i":["834654060"],"z":["12078"]}}},
 {"s":"FULTON COUNTY SHERIFFS ASSN","n":[["FULTON COUNTY SHERIFFS ASSN",1]],"x":{"irs":{"r":1,"i":["222332558"],"z":["12095"]}}},
@@ -1680,5 +1679,6 @@
 {"s":"GENEVA READS","n":[["GENEVA READS INC",1]],"x":{"irs":{"r":1,"i":["455433635"],"z":["14456"]}}},
 {"s":"GENEVA RISING ARTS FOUNDATION","n":[["GENEVA RISING ARTS FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["161577148"],"z":["14456"]}}},
 {"s":"GENEVA ROD GUN CLUB","n":[["GENEVA ROD & GUN CLUB INC",1]],"x":{"irs":{"r":1,"i":["160447147"],"z":["14456"]}}},
-{"s":"GENEVA ROTARY FOUNDATION","n":[["GENEVA ROTARY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["263308645"],"z":["14456"]}}}
+{"s":"GENEVA ROTARY FOUNDATION","n":[["GENEVA ROTARY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["263308645"],"z":["14456"]}}},
+{"s":"GENEVA SCHOOL OF MANHATTAN","n":[["GENEVA SCHOOL OF MANHATTAN",1]],"x":{"irs":{"r":1,"i":["133887484"],"z":["10024"]}}}
 ]}

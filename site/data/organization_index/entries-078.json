@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":78,"first_ordinal":131795,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":78,"first_ordinal":131795,"entries":[
 {"s":"SMITHTOWN TOWNSHIP EMERGENCY FOOD PANTRY","n":[["SMITHTOWN TOWNSHIP EMERGENCY FOOD PANTRY",1]],"x":{"irs":{"r":1,"i":["112725555"],"z":["11787"]}}},
 {"s":"SMITHTOWN TOWNSHIP LACROSSE","n":[["SMITHTOWN TOWNSHIP LACROSSE INC",1]],"x":{"irs":{"r":1,"i":["113414656"],"z":["11787"]}}},
 {"s":"SMITHTOWN VOLUNTEER EXEMPT FIREMANS BENEVOLENT ASSOCIATION","n":[["SMITHTOWN VOLUNTEER EXEMPT FIREMANS BENEVOLENT ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["237401870"],"z":["11787"]}}},

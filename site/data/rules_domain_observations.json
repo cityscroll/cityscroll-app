@@ -4,7 +4,7 @@
   "domain": "rules",
   "title": "Rules domain observations for entity intelligence",
   "description": "City Record Agency Rules rows (dg92-zbpx) for offline entity-intelligence materialization. Source prose is reduced to bounded rule-evidence stamps and discarded; no invented contract/vendor joins.",
-  "retrieved_at": "2026-12-03T14:50:19.008Z",
+  "retrieved_at": "2026-12-04T15:49:22.100Z",
   "window_days": 180,
   "source": {
     "system": "city_record",

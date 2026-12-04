@@ -1,5 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":33,"first_ordinal":55390,"entries":[
-{"s":"FRIENDS OF BEZALEL ACADEMY OF ARTS AND DESIGNS","n":[["FRIENDS OF BEZALEL ACADEMY OF ARTS AND DESIGNS INC",1]],"x":{"irs":{"r":1,"i":["132952614"],"z":["10001"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":33,"first_ordinal":55391,"entries":[
 {"s":"FRIENDS OF BIAT HAYESHUA","n":[["FRIENDS OF BIAT HAYESHUA INC",1]],"x":{"irs":{"r":1,"i":["874088232"],"z":["10952"]}}},
 {"s":"FRIENDS OF BIKUR CHOLIM EZRAT ACHIM","n":[["FRIENDS OF BIKUR CHOLIM EZRAT ACHIM INC",1]],"x":{"irs":{"r":1,"i":["271664693"],"z":["11204"]}}},
 {"s":"FRIENDS OF BILL MICCIULLI","n":[["FRIENDS OF BILL MICCIULLI INC",1]],"x":{"irs":{"r":1,"i":["161637290"],"z":["10306"]}}},
@@ -1787,5 +1786,6 @@
 {"s":"FULTON COUNTY DEPUTY SHERIFFS POLICE BENEVOLENT ASSOCIATION","n":[["FULTON COUNTY DEPUTY SHERIFFS POLICE BENEVOLENT ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["141802867"],"z":["12078"]}}},
 {"s":"FULTON COUNTY ECONOMIC DEVELOPMENT","n":[["FULTON COUNTY ECONOMIC DEVELOPMENT CORPORATION",1]],"x":{"irs":{"r":1,"i":["146039695"],"z":["12078"]}}},
 {"s":"FULTON COUNTY HISTORICAL SOCIETY","n":[["FULTON COUNTY HISTORICAL SOCIETY",1]],"x":{"irs":{"r":1,"i":["222481700"],"z":["12078"]}}},
-{"s":"FULTON COUNTY NY PUBLIC SAFETY FOUNDATION","n":[["FULTON COUNTY NY PUBLIC SAFETY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["474484412"],"z":["12117"]}}}
+{"s":"FULTON COUNTY NY PUBLIC SAFETY FOUNDATION","n":[["FULTON COUNTY NY PUBLIC SAFETY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["474484412"],"z":["12117"]}}},
+{"s":"FULTON COUNTY REGIONAL CHAMBER OF COMMERCE AND INDUSTRY","n":[["FULTON COUNTY REGIONAL CHAMBER OF COMMERCE AND INDUSTRY INC",1]],"x":{"irs":{"r":1,"i":["140697900"],"z":["12078"]}}}
 ]}

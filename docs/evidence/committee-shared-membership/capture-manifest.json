@@ -23,20 +23,20 @@
         "site/civic-documents.css": "9e6555c6a9f9e7406813e1b6425dc70e56f5a9a6"
       },
       "data_vintage": {
-        "committee_graph_generated_at": "2026-11-28T15:50:00Z",
-        "committee_graph_as_of": "2026-11-28",
-        "person_hub_retrieved_at": "2026-12-04T12:29:11.809Z"
+        "committee_graph_generated_at": "2026-12-04T15:20:09Z",
+        "committee_graph_as_of": "2026-12-04",
+        "person_hub_retrieved_at": "2026-12-04T15:48:26.867Z"
       },
       "assertion": "The record names the 22 other committees its own members sit on, gives each the count of distinct people behind it, lists no caucus among them, keeps one document outline with a single main landmark, and does not scroll sideways.",
       "assertion_holds": true,
       "render_scope": "outerHTML of #committee-shared-membership",
-      "render_sha256": "dbd620e7e36682c283f325f2bbaecdccb7a1737c1855f60c2a7a881d8734a79f",
+      "render_sha256": "896730e4acdfd621145969358f02f088fd6867931cf0072f5b279b00f495105d",
       "observed": {
         "section": {
           "heading": "Committees these members also serve on",
-          "summary": "27 other City Council committees have members in common with this one, as recorded on 2026-11-28.",
-          "basis": "Drawn from the City Council office records published here, dated 2026-11-28. Other members can serve on these committees without a record in this set.",
-          "as_of": "2026-11-28",
+          "summary": "27 other City Council committees have members in common with this one, as recorded on 2026-12-04.",
+          "basis": "Drawn from the City Council office records published here, dated 2026-12-04. Other members can serve on these committees without a record in this set.",
+          "as_of": "2026-12-04",
           "committee_count": 27,
           "subject_members": 6,
           "represented_officials": 25,
@@ -219,20 +219,20 @@
         "site/civic-documents.css": "9e6555c6a9f9e7406813e1b6425dc70e56f5a9a6"
       },
       "data_vintage": {
-        "committee_graph_generated_at": "2026-11-28T15:50:00Z",
-        "committee_graph_as_of": "2026-11-28",
-        "person_hub_retrieved_at": "2026-12-04T12:29:11.809Z"
+        "committee_graph_generated_at": "2026-12-04T15:20:09Z",
+        "committee_graph_as_of": "2026-12-04",
+        "person_hub_retrieved_at": "2026-12-04T15:48:26.867Z"
       },
       "assertion": "The record names the 22 other committees its own members sit on, gives each the count of distinct people behind it, lists no caucus among them, keeps one document outline with a single main landmark, and does not scroll sideways.",
       "assertion_holds": true,
       "render_scope": "outerHTML of #committee-shared-membership",
-      "render_sha256": "dbd620e7e36682c283f325f2bbaecdccb7a1737c1855f60c2a7a881d8734a79f",
+      "render_sha256": "896730e4acdfd621145969358f02f088fd6867931cf0072f5b279b00f495105d",
       "observed": {
         "section": {
           "heading": "Committees these members also serve on",
-          "summary": "27 other City Council committees have members in common with this one, as recorded on 2026-11-28.",
-          "basis": "Drawn from the City Council office records published here, dated 2026-11-28. Other members can serve on these committees without a record in this set.",
-          "as_of": "2026-11-28",
+          "summary": "27 other City Council committees have members in common with this one, as recorded on 2026-12-04.",
+          "basis": "Drawn from the City Council office records published here, dated 2026-12-04. Other members can serve on these committees without a record in this set.",
+          "as_of": "2026-12-04",
           "committee_count": 27,
           "subject_members": 6,
           "represented_officials": 25,
@@ -415,14 +415,14 @@
         "site/civic-documents.css": "9e6555c6a9f9e7406813e1b6425dc70e56f5a9a6"
       },
       "data_vintage": {
-        "committee_graph_generated_at": "2026-11-28T15:50:00Z",
-        "committee_graph_as_of": "2026-11-28",
-        "person_hub_retrieved_at": "2026-12-04T12:29:11.809Z"
+        "committee_graph_generated_at": "2026-12-04T15:20:09Z",
+        "committee_graph_as_of": "2026-12-04",
+        "person_hub_retrieved_at": "2026-12-04T15:48:26.867Z"
       },
       "assertion": "Each named committee expands in place to exactly the people the projection reports, with both roles and the days both memberships cover, each name linking to that person's own record, and every revealed link focusable.",
       "assertion_holds": false,
       "render_scope": "outerHTML of #committee-shared-membership",
-      "render_sha256": "dbd620e7e36682c283f325f2bbaecdccb7a1737c1855f60c2a7a881d8734a79f",
+      "render_sha256": "896730e4acdfd621145969358f02f088fd6867931cf0072f5b279b00f495105d",
       "observed": {
         "expansions": {
           "11": {
@@ -527,20 +527,20 @@
         "site/civic-documents.css": "9e6555c6a9f9e7406813e1b6425dc70e56f5a9a6"
       },
       "data_vintage": {
-        "committee_graph_generated_at": "2026-11-28T15:50:00Z",
-        "committee_graph_as_of": "2026-11-28",
-        "person_hub_retrieved_at": "2026-12-04T12:29:11.809Z"
+        "committee_graph_generated_at": "2026-12-04T15:20:09Z",
+        "committee_graph_as_of": "2026-12-04",
+        "person_hub_retrieved_at": "2026-12-04T15:48:26.867Z"
       },
       "assertion": "Opening a shared-member expansion, following the linked committee, and pressing Back returns to the originating record with the same expansion still open, because the expansion lives in the URL.",
       "assertion_holds": true,
       "render_scope": "outerHTML of #committee-shared-membership",
-      "render_sha256": "dbd620e7e36682c283f325f2bbaecdccb7a1737c1855f60c2a7a881d8734a79f",
+      "render_sha256": "896730e4acdfd621145969358f02f088fd6867931cf0072f5b279b00f495105d",
       "observed": {
         "destination": {
           "heading": "Committees these members also serve on",
-          "summary": "33 other City Council committees have members in common with this one, as recorded on 2026-11-28.",
-          "basis": "Drawn from the City Council office records published here, dated 2026-11-28. Other members can serve on these committees without a record in this set.",
-          "as_of": "2026-11-28",
+          "summary": "33 other City Council committees have members in common with this one, as recorded on 2026-12-04.",
+          "basis": "Drawn from the City Council office records published here, dated 2026-12-04. Other members can serve on these committees without a record in this set.",
+          "as_of": "2026-12-04",
           "committee_count": 33,
           "subject_members": 8,
           "represented_officials": 25,
@@ -758,14 +758,14 @@
         "site/civic-documents.css": "9e6555c6a9f9e7406813e1b6425dc70e56f5a9a6"
       },
       "data_vintage": {
-        "committee_graph_generated_at": "2026-11-28T15:50:00Z",
-        "committee_graph_as_of": "2026-11-28",
-        "person_hub_retrieved_at": "2026-12-04T12:29:11.809Z"
+        "committee_graph_generated_at": "2026-12-04T15:20:09Z",
+        "committee_graph_as_of": "2026-12-04",
+        "person_hub_retrieved_at": "2026-12-04T15:48:26.867Z"
       },
       "assertion": "Following a shared member to their own record and pressing Back returns to the originating committee with the same expansion still open.",
       "assertion_holds": true,
       "render_scope": "outerHTML of #committee-shared-membership",
-      "render_sha256": "dbd620e7e36682c283f325f2bbaecdccb7a1737c1855f60c2a7a881d8734a79f",
+      "render_sha256": "896730e4acdfd621145969358f02f088fd6867931cf0072f5b279b00f495105d",
       "observed": {
         "member_route": "/officials/7801/",
         "expansion": {
@@ -809,20 +809,20 @@
         "site/civic-documents.css": "9e6555c6a9f9e7406813e1b6425dc70e56f5a9a6"
       },
       "data_vintage": {
-        "committee_graph_generated_at": "2026-11-28T15:50:00Z",
-        "committee_graph_as_of": "2026-11-28",
-        "person_hub_retrieved_at": "2026-12-04T12:29:11.809Z"
+        "committee_graph_generated_at": "2026-12-04T15:20:09Z",
+        "committee_graph_as_of": "2026-12-04",
+        "person_hub_retrieved_at": "2026-12-04T15:48:26.867Z"
       },
       "assertion": "The Parks record identifies the same two members, Marte and Nurse, as shared with the subcommittee, with the two roles swapped and the same overlapping days.",
       "assertion_holds": false,
       "render_scope": "outerHTML of #committee-shared-membership",
-      "render_sha256": "5bbc1a1a7ca14ab4395a155a47be16960f7f5b2a1db9cd41438a86b69d9eccc2",
+      "render_sha256": "4d302242fa57f06aed4bd6a214583aa9edf752da94d5381ce5fc364ad020b8a3",
       "observed": {
         "section": {
           "heading": "Committees these members also serve on",
-          "summary": "25 other City Council committees have members in common with this one, as recorded on 2026-11-28.",
-          "basis": "Drawn from the City Council office records published here, dated 2026-11-28. Other members can serve on these committees without a record in this set.",
-          "as_of": "2026-11-28",
+          "summary": "25 other City Council committees have members in common with this one, as recorded on 2026-12-04.",
+          "basis": "Drawn from the City Council office records published here, dated 2026-12-04. Other members can serve on these committees without a record in this set.",
+          "as_of": "2026-12-04",
           "committee_count": 25,
           "subject_members": 5,
           "represented_officials": 25,
@@ -998,14 +998,14 @@
         "site/civic-documents.css": "9e6555c6a9f9e7406813e1b6425dc70e56f5a9a6"
       },
       "data_vintage": {
-        "committee_graph_generated_at": "2026-11-28T15:50:00Z",
-        "committee_graph_as_of": "2026-11-28",
-        "person_hub_retrieved_at": "2026-12-04T12:29:11.809Z"
+        "committee_graph_generated_at": "2026-12-04T15:20:09Z",
+        "committee_graph_as_of": "2026-12-04",
+        "person_hub_retrieved_at": "2026-12-04T15:48:26.867Z"
       },
       "assertion": "With scripting unavailable the section still lists every linked committee and the URL still opens one of them onto its three named people.",
       "assertion_holds": true,
       "render_scope": "outerHTML of #committee-shared-membership",
-      "render_sha256": "dbd620e7e36682c283f325f2bbaecdccb7a1737c1855f60c2a7a881d8734a79f",
+      "render_sha256": "896730e4acdfd621145969358f02f088fd6867931cf0072f5b279b00f495105d",
       "observed": {
         "expansion_open": true,
         "linked_committees": 27,
@@ -1030,9 +1030,9 @@
         "site/civic-documents.css": "9e6555c6a9f9e7406813e1b6425dc70e56f5a9a6"
       },
       "data_vintage": {
-        "committee_graph_generated_at": "2026-11-28T15:50:00Z",
-        "committee_graph_as_of": "2026-11-28",
-        "person_hub_retrieved_at": "2026-12-04T12:29:11.809Z"
+        "committee_graph_generated_at": "2026-12-04T15:20:09Z",
+        "committee_graph_as_of": "2026-12-04",
+        "person_hub_retrieved_at": "2026-12-04T15:48:26.867Z"
       },
       "assertion": "Its recorded roster is entirely historical at this vintage, so the record keeps every recorded membership period and renders no connections section at all — not an empty one, and not a zero.",
       "assertion_holds": true,
@@ -1065,9 +1065,9 @@
         "site/civic-documents.css": "9e6555c6a9f9e7406813e1b6425dc70e56f5a9a6"
       },
       "data_vintage": {
-        "committee_graph_generated_at": "2026-11-28T15:50:00Z",
-        "committee_graph_as_of": "2026-11-28",
-        "person_hub_retrieved_at": "2026-12-04T12:29:11.809Z"
+        "committee_graph_generated_at": "2026-12-04T15:20:09Z",
+        "committee_graph_as_of": "2026-12-04",
+        "person_hub_retrieved_at": "2026-12-04T15:48:26.867Z"
       },
       "assertion": "A caucus reaches the reader through the same office-record family as a committee, and never lends its roster to a committee connection, so this record renders no connections section.",
       "assertion_holds": true,
@@ -1100,9 +1100,9 @@
         "site/civic-documents.css": "9e6555c6a9f9e7406813e1b6425dc70e56f5a9a6"
       },
       "data_vintage": {
-        "committee_graph_generated_at": "2026-11-28T15:50:00Z",
-        "committee_graph_as_of": "2026-11-28",
-        "person_hub_retrieved_at": "2026-12-04T12:29:11.809Z"
+        "committee_graph_generated_at": "2026-12-04T15:20:09Z",
+        "committee_graph_as_of": "2026-12-04",
+        "person_hub_retrieved_at": "2026-12-04T15:48:26.867Z"
       },
       "assertion": "A committee whose own graph asset cannot be read answers plainly and paints no partial connections section.",
       "assertion_holds": true,

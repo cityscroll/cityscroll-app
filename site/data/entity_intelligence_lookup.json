@@ -3,18 +3,18 @@
   "phase": "cross-domain-object-links",
   "title": "Entity intelligence — cross-domain object links",
   "version": "cross_domain_object_link_v2",
-  "generated_at": "2026-12-04T12:47:58.529Z",
+  "generated_at": "2026-12-04T15:52:42.962Z",
   "observation_count": 3457,
   "entity_count": 200,
-  "multi_domain_count": 30,
+  "multi_domain_count": 31,
   "selection": {
     "strategy": "multi_domain_then_mandate_agency_reserve_then_richness_fill",
     "cap": 200,
     "candidate_count": 1670,
     "reason_counts": {
-      "multi_domain": 30,
+      "multi_domain": 31,
       "mandate_agency_reserve": 21,
-      "richness_fill": 149
+      "richness_fill": 148
     },
     "mandate_agency_candidates": 46,
     "mandate_agency_selected": 46,
@@ -877,39 +877,6 @@
           "note": null,
           "objects": [
             {
-              "subject_ref": "notice:20261106003",
-              "domain": "meetings",
-              "object_kind": "hearing",
-              "label": "Spring Creek Phase 5A",
-              "when": "2026-12-09T10:00:00.000",
-              "amount": null,
-              "public_status": null,
-              "pin": null,
-              "contract_id": null,
-              "document_id": null,
-              "project_id": null,
-              "request_id": "20261106003",
-              "event_id": null,
-              "ulurp_numbers": null,
-              "bbls": null,
-              "root_ref": "agency:id:housing-preservation-and-development",
-              "root_kind": "agency",
-              "href": "#notice/20261106003",
-              "provenance": {
-                "source_system": "city_record",
-                "source_record_id": "city_record:20261106003",
-                "source_fields": [
-                  "agency_name"
-                ],
-                "basis": "meetings_agency_name",
-                "observed_at": "2026-12-09T10:00:00.000",
-                "input_value": "Housing Preservation and Development"
-              },
-              "link_type": "hosts_meeting",
-              "confidence": "strong",
-              "method": "agency_canonical_v1"
-            },
-            {
               "subject_ref": "notice:20261104007",
               "domain": "meetings",
               "object_kind": "hearing",
@@ -931,6 +898,39 @@
               "provenance": {
                 "source_system": "city_record",
                 "source_record_id": "city_record:20261104007",
+                "source_fields": [
+                  "agency_name"
+                ],
+                "basis": "meetings_agency_name",
+                "observed_at": "2026-12-09T10:00:00.000",
+                "input_value": "Housing Preservation and Development"
+              },
+              "link_type": "hosts_meeting",
+              "confidence": "strong",
+              "method": "agency_canonical_v1"
+            },
+            {
+              "subject_ref": "notice:20261106003",
+              "domain": "meetings",
+              "object_kind": "hearing",
+              "label": "Spring Creek Phase 5A",
+              "when": "2026-12-09T10:00:00.000",
+              "amount": null,
+              "public_status": null,
+              "pin": null,
+              "contract_id": null,
+              "document_id": null,
+              "project_id": null,
+              "request_id": "20261106003",
+              "event_id": null,
+              "ulurp_numbers": null,
+              "bbls": null,
+              "root_ref": "agency:id:housing-preservation-and-development",
+              "root_kind": "agency",
+              "href": "#notice/20261106003",
+              "provenance": {
+                "source_system": "city_record",
+                "source_record_id": "city_record:20261106003",
                 "source_fields": [
                   "agency_name"
                 ],
@@ -12326,6 +12326,39 @@
           "note": null,
           "objects": [
             {
+              "subject_ref": "notice:20261201036",
+              "domain": "meetings",
+              "object_kind": "hearing",
+              "label": "DINING OUT NYC PUBLIC HEARINGS",
+              "when": "2026-12-24T11:00:00.000",
+              "amount": null,
+              "public_status": null,
+              "pin": null,
+              "contract_id": null,
+              "document_id": null,
+              "project_id": null,
+              "request_id": "20261201036",
+              "event_id": null,
+              "ulurp_numbers": null,
+              "bbls": null,
+              "root_ref": "agency:id:transportation",
+              "root_kind": "agency",
+              "href": "#notice/20261201036",
+              "provenance": {
+                "source_system": "city_record",
+                "source_record_id": "city_record:20261201036",
+                "source_fields": [
+                  "agency_name"
+                ],
+                "basis": "meetings_agency_name",
+                "observed_at": "2026-12-24T11:00:00.000",
+                "input_value": "Transportation"
+              },
+              "link_type": "hosts_meeting",
+              "confidence": "strong",
+              "method": "agency_canonical_v1"
+            },
+            {
               "subject_ref": "notice:20261117024",
               "domain": "meetings",
               "object_kind": "hearing",
@@ -12484,39 +12517,6 @@
                 ],
                 "basis": "meetings_agency_name",
                 "observed_at": "2026-12-03T11:00:00.000",
-                "input_value": "Transportation"
-              },
-              "link_type": "hosts_meeting",
-              "confidence": "strong",
-              "method": "agency_canonical_v1"
-            },
-            {
-              "subject_ref": "notice:20261021032",
-              "domain": "meetings",
-              "object_kind": "hearing",
-              "label": "NOVEMBER 25, 2026 PUBLIC HEARING",
-              "when": "2026-11-25T11:00:00.000",
-              "amount": null,
-              "public_status": null,
-              "pin": null,
-              "contract_id": null,
-              "document_id": null,
-              "project_id": null,
-              "request_id": "20261021032",
-              "event_id": null,
-              "ulurp_numbers": null,
-              "bbls": null,
-              "root_ref": "agency:id:transportation",
-              "root_kind": "agency",
-              "href": "#notice/20261021032",
-              "provenance": {
-                "source_system": "city_record",
-                "source_record_id": "city_record:20261021032",
-                "source_fields": [
-                  "agency_name"
-                ],
-                "basis": "meetings_agency_name",
-                "observed_at": "2026-11-25T11:00:00.000",
                 "input_value": "Transportation"
               },
               "link_type": "hosts_meeting",
@@ -17145,6 +17145,26 @@
           "layer": "cross_domain_object_link_v2"
         },
         {
+          "type": "hosts_meeting",
+          "from": "notice:20261201036",
+          "to": "agency:id:transportation",
+          "domain": "meetings",
+          "confidence": "strong",
+          "method": "agency_canonical_v1",
+          "method_version": "1",
+          "provenance": {
+            "source_system": "city_record",
+            "source_record_id": "city_record:20261201036",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "meetings_agency_name",
+            "observed_at": "2026-12-24T11:00:00.000",
+            "input_value": "Transportation"
+          },
+          "layer": "cross_domain_object_link_v2"
+        },
+        {
           "type": "applicant_agency",
           "from": "project:2023Q0424",
           "to": "agency:id:transportation",
@@ -17179,7 +17199,7 @@
         "domains_not_yet_ingested": 0,
         "domains_empty": 3,
         "total_linked_objects": 19,
-        "link_count": 134,
+        "link_count": 135,
         "join_key_link_count": 62,
         "cross_spine_shadow_count": 0,
         "coverage_rate": 0.5714285714285714
@@ -80482,26 +80502,6 @@
         },
         {
           "type": "hosts_meeting",
-          "from": "notice:20261002028",
-          "to": "agency:id:citywide-administrative-services",
-          "domain": "meetings",
-          "confidence": "strong",
-          "method": "agency_canonical_v1",
-          "method_version": "1",
-          "provenance": {
-            "source_system": "city_record",
-            "source_record_id": "city_record:20261002028",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "meetings_agency_name",
-            "observed_at": "2026-11-10T10:00:00.000",
-            "input_value": "Citywide Administrative Services"
-          },
-          "layer": "cross_domain_object_link_v2"
-        },
-        {
-          "type": "hosts_meeting",
           "from": "notice:20261014038",
           "to": "agency:id:citywide-administrative-services",
           "domain": "meetings",
@@ -80695,7 +80695,7 @@
         "domains_not_yet_ingested": 0,
         "domains_empty": 5,
         "total_linked_objects": 12,
-        "link_count": 284,
+        "link_count": 283,
         "join_key_link_count": 164,
         "cross_spine_shadow_count": 0,
         "coverage_rate": 0.2857142857142857
@@ -113236,6 +113236,348 @@
         "total_linked_objects": 4,
         "link_count": 6,
         "join_key_link_count": 2,
+        "cross_spine_shadow_count": 0,
+        "coverage_rate": 0.2857142857142857
+      }
+    },
+    "agency:id:city-university": {
+      "ok": true,
+      "version": "cross_domain_object_link_v2",
+      "method": "cross_domain_identity_v2",
+      "method_version": "2.0.0",
+      "root": {
+        "kind": "agency",
+        "ref": "agency:id:city-university",
+        "id": "id:city-university",
+        "canonical_id": "city-university",
+        "canonical_name": "City University",
+        "display_name": "City University"
+      },
+      "domains": {
+        "money": {
+          "status": "empty",
+          "gap_class": "empty_in_corpus",
+          "note": "No money objects in the linked corpus resolved to this entity.",
+          "objects": [],
+          "count": 0
+        },
+        "land": {
+          "status": "empty",
+          "gap_class": "empty_in_corpus",
+          "note": "No land objects in the linked corpus resolved to this entity.",
+          "objects": [],
+          "count": 0
+        },
+        "property": {
+          "status": "matched",
+          "gap_class": null,
+          "note": null,
+          "objects": [
+            {
+              "subject_ref": "notice:20220518001",
+              "domain": "property",
+              "object_kind": "disposition",
+              "label": "Notice of Public Sale of Residential Property located at 35 Beebe Street, Staten Island",
+              "when": "2022-06-10T16:00:00.000",
+              "amount": null,
+              "public_status": null,
+              "pin": null,
+              "contract_id": null,
+              "document_id": null,
+              "project_id": null,
+              "request_id": "20220518001",
+              "event_id": null,
+              "ulurp_numbers": null,
+              "bbls": [
+                "5006840261"
+              ],
+              "root_ref": "agency:id:city-university",
+              "root_kind": "agency",
+              "href": "#notice/20220518001",
+              "provenance": {
+                "source_system": "city_record",
+                "source_record_id": "city_record:20220518001",
+                "source_fields": [
+                  "agency_name"
+                ],
+                "basis": "property_agency_name",
+                "observed_at": "2022-06-10T16:00:00.000",
+                "input_value": "City University"
+              },
+              "link_type": "published_by_agency",
+              "confidence": "strong",
+              "method": "agency_canonical_v1"
+            },
+            {
+              "subject_ref": "notice:20211018009",
+              "domain": "property",
+              "object_kind": "disposition",
+              "label": "CORRECTED Notice of Public Sale of Residential Property located at 1 Hanson Place, Apt. 22D",
+              "when": "2021-10-29T16:00:00.000",
+              "amount": null,
+              "public_status": null,
+              "pin": null,
+              "contract_id": null,
+              "document_id": null,
+              "project_id": null,
+              "request_id": "20211018009",
+              "event_id": null,
+              "ulurp_numbers": null,
+              "bbls": [
+                "3021117501"
+              ],
+              "root_ref": "agency:id:city-university",
+              "root_kind": "agency",
+              "href": "#notice/20211018009",
+              "provenance": {
+                "source_system": "city_record",
+                "source_record_id": "city_record:20211018009",
+                "source_fields": [
+                  "agency_name"
+                ],
+                "basis": "property_agency_name",
+                "observed_at": "2021-10-29T16:00:00.000",
+                "input_value": "City University"
+              },
+              "link_type": "published_by_agency",
+              "confidence": "strong",
+              "method": "agency_canonical_v1"
+            },
+            {
+              "subject_ref": "notice:20211006007",
+              "domain": "property",
+              "object_kind": "disposition",
+              "label": "Notice of Public Sale of Residential Property located at 1 Hanson Place, Apt. 22D",
+              "when": "2021-10-29T16:00:00.000",
+              "amount": null,
+              "public_status": null,
+              "pin": null,
+              "contract_id": null,
+              "document_id": null,
+              "project_id": null,
+              "request_id": "20211006007",
+              "event_id": null,
+              "ulurp_numbers": null,
+              "bbls": [
+                "3021117501"
+              ],
+              "root_ref": "agency:id:city-university",
+              "root_kind": "agency",
+              "href": "#notice/20211006007",
+              "provenance": {
+                "source_system": "city_record",
+                "source_record_id": "city_record:20211006007",
+                "source_fields": [
+                  "agency_name"
+                ],
+                "basis": "property_agency_name",
+                "observed_at": "2021-10-29T16:00:00.000",
+                "input_value": "City University"
+              },
+              "link_type": "published_by_agency",
+              "confidence": "strong",
+              "method": "agency_canonical_v1"
+            }
+          ],
+          "count": 3
+        },
+        "rules": {
+          "status": "empty",
+          "gap_class": "empty_in_corpus",
+          "note": "No rules objects in the linked corpus resolved to this entity.",
+          "objects": [],
+          "count": 0
+        },
+        "meetings": {
+          "status": "matched",
+          "gap_class": null,
+          "note": null,
+          "objects": [
+            {
+              "subject_ref": "notice:20261117016",
+              "domain": "meetings",
+              "object_kind": "hearing",
+              "label": "CUNY Public Hearing",
+              "when": "2026-12-15T12:30:00.000",
+              "amount": null,
+              "public_status": null,
+              "pin": null,
+              "contract_id": null,
+              "document_id": null,
+              "project_id": null,
+              "request_id": "20261117016",
+              "event_id": null,
+              "ulurp_numbers": null,
+              "bbls": null,
+              "root_ref": "agency:id:city-university",
+              "root_kind": "agency",
+              "href": "#notice/20261117016",
+              "provenance": {
+                "source_system": "city_record",
+                "source_record_id": "city_record:20261117016",
+                "source_fields": [
+                  "agency_name"
+                ],
+                "basis": "meetings_agency_name",
+                "observed_at": "2026-12-15T12:30:00.000",
+                "input_value": "City University"
+              },
+              "link_type": "hosts_meeting",
+              "confidence": "strong",
+              "method": "agency_canonical_v1"
+            }
+          ],
+          "count": 1
+        },
+        "people": {
+          "status": "empty",
+          "gap_class": "empty_in_corpus",
+          "note": "No people objects in the linked corpus resolved to this entity.",
+          "objects": [],
+          "count": 0
+        },
+        "franchise": {
+          "status": "empty",
+          "gap_class": "empty_in_corpus",
+          "note": "No franchise objects in the linked corpus resolved to this entity.",
+          "objects": [],
+          "count": 0
+        }
+      },
+      "links": [
+        {
+          "type": "published_by_agency",
+          "from": "notice:20211006007",
+          "to": "agency:id:city-university",
+          "method": "agency_canonical_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "city_record",
+            "source_record_id": "city_record:20211006007",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "property_agency_name",
+            "observed_at": "2021-10-29T16:00:00.000",
+            "input_value": "City University",
+            "domain": "property",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "property",
+          "provenance": {
+            "source_system": "city_record",
+            "source_record_id": "city_record:20211006007",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "property_agency_name",
+            "observed_at": "2021-10-29T16:00:00.000",
+            "input_value": "City University"
+          },
+          "layer": "cross_domain_object_link_v2"
+        },
+        {
+          "type": "published_by_agency",
+          "from": "notice:20211018009",
+          "to": "agency:id:city-university",
+          "method": "agency_canonical_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "city_record",
+            "source_record_id": "city_record:20211018009",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "property_agency_name",
+            "observed_at": "2021-10-29T16:00:00.000",
+            "input_value": "City University",
+            "domain": "property",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "property",
+          "provenance": {
+            "source_system": "city_record",
+            "source_record_id": "city_record:20211018009",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "property_agency_name",
+            "observed_at": "2021-10-29T16:00:00.000",
+            "input_value": "City University"
+          },
+          "layer": "cross_domain_object_link_v2"
+        },
+        {
+          "type": "published_by_agency",
+          "from": "notice:20220518001",
+          "to": "agency:id:city-university",
+          "method": "agency_canonical_v1",
+          "method_version": "1",
+          "evidence": {
+            "source_system": "city_record",
+            "source_record_id": "city_record:20220518001",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "property_agency_name",
+            "observed_at": "2022-06-10T16:00:00.000",
+            "input_value": "City University",
+            "domain": "property",
+            "cross_domain": true
+          },
+          "confidence": "strong",
+          "domain": "property",
+          "provenance": {
+            "source_system": "city_record",
+            "source_record_id": "city_record:20220518001",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "property_agency_name",
+            "observed_at": "2022-06-10T16:00:00.000",
+            "input_value": "City University"
+          },
+          "layer": "cross_domain_object_link_v2"
+        },
+        {
+          "type": "hosts_meeting",
+          "from": "notice:20261117016",
+          "to": "agency:id:city-university",
+          "domain": "meetings",
+          "confidence": "strong",
+          "method": "agency_canonical_v1",
+          "method_version": "1",
+          "provenance": {
+            "source_system": "city_record",
+            "source_record_id": "city_record:20261117016",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "meetings_agency_name",
+            "observed_at": "2026-12-15T12:30:00.000",
+            "input_value": "City University"
+          },
+          "layer": "cross_domain_object_link_v2"
+        }
+      ],
+      "shadow_edges": [],
+      "edge_routing": {
+        "deterministic": 0,
+        "public_inferred": 0,
+        "evidence_only": 0,
+        "no_edge": 0
+      },
+      "metrics": {
+        "metric": "cross_domain_object_link_coverage",
+        "domains_total": 7,
+        "domains_matched": 2,
+        "domains_not_yet_ingested": 0,
+        "domains_empty": 5,
+        "total_linked_objects": 4,
+        "link_count": 4,
+        "join_key_link_count": 0,
         "cross_spine_shadow_count": 0,
         "coverage_rate": 0.2857142857142857
       }
@@ -188369,6 +188711,39 @@
           "note": null,
           "objects": [
             {
+              "subject_ref": "notice:20261117018",
+              "domain": "meetings",
+              "object_kind": "hearing",
+              "label": "Public Hearing Notice - 1900 Shore Parkway",
+              "when": "2026-12-10T19:00:00.000",
+              "amount": null,
+              "public_status": null,
+              "pin": null,
+              "contract_id": null,
+              "document_id": null,
+              "project_id": null,
+              "request_id": "20261117018",
+              "event_id": null,
+              "ulurp_numbers": null,
+              "bbls": null,
+              "root_ref": "agency:id:community-boards",
+              "root_kind": "agency",
+              "href": "#notice/20261117018",
+              "provenance": {
+                "source_system": "city_record",
+                "source_record_id": "city_record:20261117018",
+                "source_fields": [
+                  "agency_name"
+                ],
+                "basis": "meetings_agency_name",
+                "observed_at": "2026-12-10T19:00:00.000",
+                "input_value": "Community Boards"
+              },
+              "link_type": "hosts_meeting",
+              "confidence": "strong",
+              "method": "agency_canonical_v1"
+            },
+            {
               "subject_ref": "notice:20261119006",
               "domain": "meetings",
               "object_kind": "hearing",
@@ -188468,39 +188843,6 @@
               "method": "agency_canonical_v1"
             },
             {
-              "subject_ref": "notice:20261102029",
-              "domain": "meetings",
-              "object_kind": "hearing",
-              "label": "1701 Boone Avenue Rezoning",
-              "when": "2026-11-10T18:00:00.000",
-              "amount": null,
-              "public_status": null,
-              "pin": null,
-              "contract_id": null,
-              "document_id": null,
-              "project_id": null,
-              "request_id": "20261102029",
-              "event_id": null,
-              "ulurp_numbers": null,
-              "bbls": null,
-              "root_ref": "agency:id:community-boards",
-              "root_kind": "agency",
-              "href": "#notice/20261102029",
-              "provenance": {
-                "source_system": "city_record",
-                "source_record_id": "city_record:20261102029",
-                "source_fields": [
-                  "agency_name"
-                ],
-                "basis": "meetings_agency_name",
-                "observed_at": "2026-11-10T18:00:00.000",
-                "input_value": "Community Boards"
-              },
-              "link_type": "hosts_meeting",
-              "confidence": "strong",
-              "method": "agency_canonical_v1"
-            },
-            {
               "subject_ref": "notice:20261102024",
               "domain": "meetings",
               "object_kind": "hearing",
@@ -188534,32 +188876,32 @@
               "method": "agency_canonical_v1"
             },
             {
-              "subject_ref": "notice:20261021009",
+              "subject_ref": "notice:20261102029",
               "domain": "meetings",
               "object_kind": "hearing",
-              "label": "November 2, 2026 Public Hearing",
-              "when": "2026-11-02T19:30:00.000",
+              "label": "1701 Boone Avenue Rezoning",
+              "when": "2026-11-10T18:00:00.000",
               "amount": null,
               "public_status": null,
               "pin": null,
               "contract_id": null,
               "document_id": null,
               "project_id": null,
-              "request_id": "20261021009",
+              "request_id": "20261102029",
               "event_id": null,
               "ulurp_numbers": null,
               "bbls": null,
               "root_ref": "agency:id:community-boards",
               "root_kind": "agency",
-              "href": "#notice/20261021009",
+              "href": "#notice/20261102029",
               "provenance": {
                 "source_system": "city_record",
-                "source_record_id": "city_record:20261021009",
+                "source_record_id": "city_record:20261102029",
                 "source_fields": [
                   "agency_name"
                 ],
                 "basis": "meetings_agency_name",
-                "observed_at": "2026-11-02T19:30:00.000",
+                "observed_at": "2026-11-10T18:00:00.000",
                 "input_value": "Community Boards"
               },
               "link_type": "hosts_meeting",
@@ -188601,26 +188943,6 @@
             ],
             "basis": "meetings_agency_name",
             "observed_at": "2026-10-19T19:00:00.000",
-            "input_value": "Community Boards"
-          },
-          "layer": "cross_domain_object_link_v2"
-        },
-        {
-          "type": "hosts_meeting",
-          "from": "notice:20261005013",
-          "to": "agency:id:community-boards",
-          "domain": "meetings",
-          "confidence": "strong",
-          "method": "agency_canonical_v1",
-          "method_version": "1",
-          "provenance": {
-            "source_system": "city_record",
-            "source_record_id": "city_record:20261005013",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "meetings_agency_name",
-            "observed_at": "2026-10-14T19:30:00.000",
             "input_value": "Community Boards"
           },
           "layer": "cross_domain_object_link_v2"
@@ -189052,6 +189374,88 @@
           "layer": "cross_domain_object_link_v2"
         },
         {
+          "type": "about_project",
+          "from": "notice:20261117018",
+          "to": "project:2025K0306",
+          "domain": "meetings",
+          "confidence": "strong",
+          "method": "zap_project_ref_v1",
+          "method_version": "1",
+          "provenance": {
+            "source_system": "city_record",
+            "source_record_id": "city_record:20261117018",
+            "source_fields": [
+              "body",
+              "zap_project_url"
+            ],
+            "basis": "meeting_body_zap_project",
+            "observed_at": "2026-12-10T19:00:00.000",
+            "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261117018",
+            "input_value": "2025K0306",
+            "join_key": "project_id",
+            "join_value": "2025K0306",
+            "match": "exact",
+            "tier": "deterministic_exact_key"
+          },
+          "layer": "cross_domain_object_link_v2",
+          "tier": "deterministic_exact_key",
+          "tier_version": "cross_spine_edge_policy_v2",
+          "canonical_relation": "about_project",
+          "compatibility_relation": "decides_land_project",
+          "inverse": "has_notice",
+          "reader_label": "About this project",
+          "is_decision": false,
+          "project_id": "2025K0306"
+        },
+        {
+          "type": "decides_land_project",
+          "from": "notice:20261117018",
+          "to": "project:2025K0306",
+          "domain": "meetings",
+          "confidence": "strong",
+          "method": "zap_project_ref_v1",
+          "method_version": "1",
+          "provenance": {
+            "source_system": "city_record",
+            "source_record_id": "city_record:20261117018",
+            "source_fields": [
+              "body",
+              "zap_project_url"
+            ],
+            "basis": "meeting_body_zap_project",
+            "observed_at": "2026-12-10T19:00:00.000",
+            "source_url": "https://zap.planning.nyc.gov/projects/2025K0306",
+            "input_value": "2025K0306",
+            "join_key": "project_id",
+            "join_value": "2025K0306",
+            "match": "exact",
+            "tier": "deterministic_exact_key"
+          },
+          "layer": "cross_domain_object_link_v2",
+          "tier": "deterministic_exact_key",
+          "tier_version": "cross_spine_edge_policy_v2"
+        },
+        {
+          "type": "hosts_meeting",
+          "from": "notice:20261117018",
+          "to": "agency:id:community-boards",
+          "domain": "meetings",
+          "confidence": "strong",
+          "method": "agency_canonical_v1",
+          "method_version": "1",
+          "provenance": {
+            "source_system": "city_record",
+            "source_record_id": "city_record:20261117018",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "meetings_agency_name",
+            "observed_at": "2026-12-10T19:00:00.000",
+            "input_value": "Community Boards"
+          },
+          "layer": "cross_domain_object_link_v2"
+        },
+        {
           "type": "hosts_meeting",
           "from": "notice:20261119006",
           "to": "agency:id:community-boards",
@@ -189074,7 +189478,7 @@
       ],
       "shadow_edges": [],
       "edge_routing": {
-        "deterministic": 6,
+        "deterministic": 8,
         "public_inferred": 0,
         "evidence_only": 0,
         "no_edge": 0
@@ -189086,8 +189490,8 @@
         "domains_not_yet_ingested": 0,
         "domains_empty": 6,
         "total_linked_objects": 6,
-        "link_count": 21,
-        "join_key_link_count": 6,
+        "link_count": 23,
+        "join_key_link_count": 8,
         "cross_spine_shadow_count": 0,
         "coverage_rate": 0.14285714285714285
       }
@@ -324741,294 +325145,6 @@
         "coverage_rate": 0.14285714285714285
       }
     },
-    "agency:id:city-university": {
-      "ok": true,
-      "version": "cross_domain_object_link_v2",
-      "method": "cross_domain_identity_v2",
-      "method_version": "2.0.0",
-      "root": {
-        "kind": "agency",
-        "ref": "agency:id:city-university",
-        "id": "id:city-university",
-        "canonical_id": "city-university",
-        "canonical_name": "City University",
-        "display_name": "City University"
-      },
-      "domains": {
-        "money": {
-          "status": "empty",
-          "gap_class": "empty_in_corpus",
-          "note": "No money objects in the linked corpus resolved to this entity.",
-          "objects": [],
-          "count": 0
-        },
-        "land": {
-          "status": "empty",
-          "gap_class": "empty_in_corpus",
-          "note": "No land objects in the linked corpus resolved to this entity.",
-          "objects": [],
-          "count": 0
-        },
-        "property": {
-          "status": "matched",
-          "gap_class": null,
-          "note": null,
-          "objects": [
-            {
-              "subject_ref": "notice:20220518001",
-              "domain": "property",
-              "object_kind": "disposition",
-              "label": "Notice of Public Sale of Residential Property located at 35 Beebe Street, Staten Island",
-              "when": "2022-06-10T16:00:00.000",
-              "amount": null,
-              "public_status": null,
-              "pin": null,
-              "contract_id": null,
-              "document_id": null,
-              "project_id": null,
-              "request_id": "20220518001",
-              "event_id": null,
-              "ulurp_numbers": null,
-              "bbls": [
-                "5006840261"
-              ],
-              "root_ref": "agency:id:city-university",
-              "root_kind": "agency",
-              "href": "#notice/20220518001",
-              "provenance": {
-                "source_system": "city_record",
-                "source_record_id": "city_record:20220518001",
-                "source_fields": [
-                  "agency_name"
-                ],
-                "basis": "property_agency_name",
-                "observed_at": "2022-06-10T16:00:00.000",
-                "input_value": "City University"
-              },
-              "link_type": "published_by_agency",
-              "confidence": "strong",
-              "method": "agency_canonical_v1"
-            },
-            {
-              "subject_ref": "notice:20211018009",
-              "domain": "property",
-              "object_kind": "disposition",
-              "label": "CORRECTED Notice of Public Sale of Residential Property located at 1 Hanson Place, Apt. 22D",
-              "when": "2021-10-29T16:00:00.000",
-              "amount": null,
-              "public_status": null,
-              "pin": null,
-              "contract_id": null,
-              "document_id": null,
-              "project_id": null,
-              "request_id": "20211018009",
-              "event_id": null,
-              "ulurp_numbers": null,
-              "bbls": [
-                "3021117501"
-              ],
-              "root_ref": "agency:id:city-university",
-              "root_kind": "agency",
-              "href": "#notice/20211018009",
-              "provenance": {
-                "source_system": "city_record",
-                "source_record_id": "city_record:20211018009",
-                "source_fields": [
-                  "agency_name"
-                ],
-                "basis": "property_agency_name",
-                "observed_at": "2021-10-29T16:00:00.000",
-                "input_value": "City University"
-              },
-              "link_type": "published_by_agency",
-              "confidence": "strong",
-              "method": "agency_canonical_v1"
-            },
-            {
-              "subject_ref": "notice:20211006007",
-              "domain": "property",
-              "object_kind": "disposition",
-              "label": "Notice of Public Sale of Residential Property located at 1 Hanson Place, Apt. 22D",
-              "when": "2021-10-29T16:00:00.000",
-              "amount": null,
-              "public_status": null,
-              "pin": null,
-              "contract_id": null,
-              "document_id": null,
-              "project_id": null,
-              "request_id": "20211006007",
-              "event_id": null,
-              "ulurp_numbers": null,
-              "bbls": [
-                "3021117501"
-              ],
-              "root_ref": "agency:id:city-university",
-              "root_kind": "agency",
-              "href": "#notice/20211006007",
-              "provenance": {
-                "source_system": "city_record",
-                "source_record_id": "city_record:20211006007",
-                "source_fields": [
-                  "agency_name"
-                ],
-                "basis": "property_agency_name",
-                "observed_at": "2021-10-29T16:00:00.000",
-                "input_value": "City University"
-              },
-              "link_type": "published_by_agency",
-              "confidence": "strong",
-              "method": "agency_canonical_v1"
-            }
-          ],
-          "count": 3
-        },
-        "rules": {
-          "status": "empty",
-          "gap_class": "empty_in_corpus",
-          "note": "No rules objects in the linked corpus resolved to this entity.",
-          "objects": [],
-          "count": 0
-        },
-        "meetings": {
-          "status": "empty",
-          "gap_class": "empty_in_corpus",
-          "note": "No meetings objects in the linked corpus resolved to this entity.",
-          "objects": [],
-          "count": 0
-        },
-        "people": {
-          "status": "empty",
-          "gap_class": "empty_in_corpus",
-          "note": "No people objects in the linked corpus resolved to this entity.",
-          "objects": [],
-          "count": 0
-        },
-        "franchise": {
-          "status": "empty",
-          "gap_class": "empty_in_corpus",
-          "note": "No franchise objects in the linked corpus resolved to this entity.",
-          "objects": [],
-          "count": 0
-        }
-      },
-      "links": [
-        {
-          "type": "published_by_agency",
-          "from": "notice:20211006007",
-          "to": "agency:id:city-university",
-          "method": "agency_canonical_v1",
-          "method_version": "1",
-          "evidence": {
-            "source_system": "city_record",
-            "source_record_id": "city_record:20211006007",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "property_agency_name",
-            "observed_at": "2021-10-29T16:00:00.000",
-            "input_value": "City University",
-            "domain": "property",
-            "cross_domain": true
-          },
-          "confidence": "strong",
-          "domain": "property",
-          "provenance": {
-            "source_system": "city_record",
-            "source_record_id": "city_record:20211006007",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "property_agency_name",
-            "observed_at": "2021-10-29T16:00:00.000",
-            "input_value": "City University"
-          },
-          "layer": "cross_domain_object_link_v2"
-        },
-        {
-          "type": "published_by_agency",
-          "from": "notice:20211018009",
-          "to": "agency:id:city-university",
-          "method": "agency_canonical_v1",
-          "method_version": "1",
-          "evidence": {
-            "source_system": "city_record",
-            "source_record_id": "city_record:20211018009",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "property_agency_name",
-            "observed_at": "2021-10-29T16:00:00.000",
-            "input_value": "City University",
-            "domain": "property",
-            "cross_domain": true
-          },
-          "confidence": "strong",
-          "domain": "property",
-          "provenance": {
-            "source_system": "city_record",
-            "source_record_id": "city_record:20211018009",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "property_agency_name",
-            "observed_at": "2021-10-29T16:00:00.000",
-            "input_value": "City University"
-          },
-          "layer": "cross_domain_object_link_v2"
-        },
-        {
-          "type": "published_by_agency",
-          "from": "notice:20220518001",
-          "to": "agency:id:city-university",
-          "method": "agency_canonical_v1",
-          "method_version": "1",
-          "evidence": {
-            "source_system": "city_record",
-            "source_record_id": "city_record:20220518001",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "property_agency_name",
-            "observed_at": "2022-06-10T16:00:00.000",
-            "input_value": "City University",
-            "domain": "property",
-            "cross_domain": true
-          },
-          "confidence": "strong",
-          "domain": "property",
-          "provenance": {
-            "source_system": "city_record",
-            "source_record_id": "city_record:20220518001",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "property_agency_name",
-            "observed_at": "2022-06-10T16:00:00.000",
-            "input_value": "City University"
-          },
-          "layer": "cross_domain_object_link_v2"
-        }
-      ],
-      "shadow_edges": [],
-      "edge_routing": {
-        "deterministic": 0,
-        "public_inferred": 0,
-        "evidence_only": 0,
-        "no_edge": 0
-      },
-      "metrics": {
-        "metric": "cross_domain_object_link_coverage",
-        "domains_total": 7,
-        "domains_matched": 1,
-        "domains_not_yet_ingested": 0,
-        "domains_empty": 6,
-        "total_linked_objects": 3,
-        "link_count": 3,
-        "join_key_link_count": 0,
-        "cross_spine_shadow_count": 0,
-        "coverage_rate": 0.14285714285714285
-      }
-    },
     "agency:id:edc-economic-development-corporation-for-nyc": {
       "ok": true,
       "version": "cross_domain_object_link_v2",
@@ -349457,24 +349573,10 @@
         "confidence": "strong"
       }
     ],
-    "notice:20261002028": [
-      {
-        "entity_ref": "agency:id:citywide-administrative-services",
-        "relation": "hosts_meeting",
-        "confidence": "strong"
-      }
-    ],
     "notice:20261005002": [
       {
         "entity_ref": "agency:id:sanitation",
         "relation": "issued_rule",
-        "confidence": "strong"
-      }
-    ],
-    "notice:20261005013": [
-      {
-        "entity_ref": "agency:id:community-boards",
-        "relation": "hosts_meeting",
         "confidence": "strong"
       }
     ],
@@ -350085,6 +350187,20 @@
         "confidence": "strong"
       }
     ],
+    "notice:20261117016": [
+      {
+        "entity_ref": "agency:id:city-university",
+        "relation": "hosts_meeting",
+        "confidence": "strong"
+      }
+    ],
+    "notice:20261117018": [
+      {
+        "entity_ref": "agency:id:community-boards",
+        "relation": "hosts_meeting",
+        "confidence": "strong"
+      }
+    ],
     "notice:20261117024": [
       {
         "entity_ref": "agency:id:transportation",
@@ -350265,6 +350381,13 @@
       {
         "entity_ref": "agency:id:city-planning",
         "relation": "issued_rule",
+        "confidence": "strong"
+      }
+    ],
+    "notice:20261201036": [
+      {
+        "entity_ref": "agency:id:transportation",
+        "relation": "hosts_meeting",
         "confidence": "strong"
       }
     ],
@@ -350713,7 +350836,7 @@
         "coverage_status": "measured",
         "population_backed": true,
         "source_url": "https://www.checkbooknyc.com/api",
-        "pulled_at": "2026-12-04T12:15:06.625Z",
+        "pulled_at": "2026-12-04T15:22:58.413Z",
         "population": {
           "api_transaction_rows": 41392,
           "normalized_unique_contracts": 30291,
@@ -351085,6 +351208,14 @@
       "ref": "agency:id:business-integrity-commission",
       "kind": "agency",
       "display_name": "Business Integrity Commission",
+      "domains_matched": 2,
+      "total_linked_objects": 4,
+      "coverage_rate": 0.2857142857142857
+    },
+    {
+      "ref": "agency:id:city-university",
+      "kind": "agency",
+      "display_name": "City University",
       "domains_matched": 2,
       "total_linked_objects": 4,
       "coverage_rate": 0.2857142857142857
@@ -352445,14 +352576,6 @@
       "ref": "agency:id:chief-medical-examiner",
       "kind": "agency",
       "display_name": "chief medical examiner",
-      "domains_matched": 1,
-      "total_linked_objects": 3,
-      "coverage_rate": 0.14285714285714285
-    },
-    {
-      "ref": "agency:id:city-university",
-      "kind": "agency",
-      "display_name": "City University",
       "domains_matched": 1,
       "total_linked_objects": 3,
       "coverage_rate": 0.14285714285714285

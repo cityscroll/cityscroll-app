@@ -1,5 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":16,"first_ordinal":26614,"entries":[
-{"s":"CENTRAL AMERICAN LEGAL ASSISTANCE","n":[["Central American Legal Assistance",3],["CENTRAL AMERICAN LEGAL ASSISTANCE",2]],"x":{"ocp":{"r":3,"a":876667,"l":"2019-01-28","i":["20190118020","20181210021","20160720010"]},"dbe":{"r":1,"i":["CENTRAL AMERICAN LEGAL ASSISTANCE"]},"irs":{"r":1,"i":["112859151"],"z":["11211"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":16,"first_ordinal":26615,"entries":[
 {"s":"CENTRAL AMERICAN REFUGEE CENTER CARECEN NY","n":[["CENTRAL AMERICAN REFUGEE CENTER CARECEN NY",1]],"x":{"irs":{"r":1,"i":["112705005"],"z":["11550"]}}},
 {"s":"CENTRAL AMUSEMENT INTERNATIONAL","n":[["CENTRAL AMUSEMENT INTERNATIONAL INC",5],["CENTRAL AMUSEMENT INTERNATIONAL INC.",1],["Central Amusement International Inc.",1]],"x":{"ocp":{"r":1,"a":2054437,"l":"2025-03-10","i":["20250228024"]},"cbr":{"r":4,"a":97095,"l":"2026-08-07","i":["CT184620278802198","CT184620268801365","CT105620251400841","CT184620258801239"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-08-07","i":["CT184620278802198"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["CENTRAL AMUSEMENT INTERNATIONAL INC."]}}},
 {"s":"CENTRAL AND EASTERN NEW YORK COOPERATIVE TRUST","n":[["CENTRAL AND EASTERN NEW YORK COOPERATIVE TRUST",1]],"x":{"irs":{"r":1,"i":["161556922"],"z":["13204"]}}},
@@ -1736,5 +1735,7 @@
 {"s":"CHELSEA FAMILY FOUNDATION","n":[["CHELSEA FAMILY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["810738066"],"z":["10024"]}}},
 {"s":"CHELSEA FILM FESTIVAL","n":[["CHELSEA FILM FESTIVAL",1]],"x":{"irs":{"r":1,"i":["464082997"],"z":["10002"]}}},
 {"s":"CHELSEA FIRE","n":[["CHELSEA FIRE COMPANY",1]],"x":{"irs":{"r":1,"i":["844350083"],"z":["12512"]}}},
-{"s":"CHELSEA FLOOR COVERING ACQUISITION","n":[["Chelsea Floor Covering Acquisition Corp.",1]],"x":{"dol":{"r":1,"i":["25-64HG8-CR"],"z":["10011"]}}}
+{"s":"CHELSEA FLOOR COVERING ACQUISITION","n":[["Chelsea Floor Covering Acquisition Corp.",1]],"x":{"dol":{"r":1,"i":["25-64HG8-CR"],"z":["10011"]}}},
+{"s":"CHELSEA FUND FOR EDUCATION","n":[["CHELSEA FUND FOR EDUCATION INC",1]],"x":{"irs":{"r":1,"i":["133547520"],"z":["10011"]}}},
+{"s":"CHELSEA LEAF NORTH HOUSING DEVELOPMENT FUND","n":[["CHELSEA LEAF NORTH HOUSING DEVELOPMENT FUND CORPORATION",1]],"x":{"irs":{"r":1,"i":["611712514"],"z":["10010"]}}}
 ]}

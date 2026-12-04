@@ -1,9 +1,9 @@
 {
   "schema": "cityscroll.zap_environmental_projection.v1",
   "dataset_id": "hgx4-8ukb",
-  "generated_at": "2026-12-04T12:38:35.324Z",
-  "lookup_materialized_at": "2026-12-04T12:38:35.324Z",
-  "overlay_as_of": "2026-12-04T12:38:35.324Z",
+  "generated_at": "2026-12-04T15:50:19.524Z",
+  "lookup_materialized_at": "2026-12-04T15:50:19.524Z",
+  "overlay_as_of": "2026-12-04T15:50:19.524Z",
   "mode": "soda_sell_facing",
   "coverage": {
     "schema": "cityscroll.zap_environmental_projection.v1",

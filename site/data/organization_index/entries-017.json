@@ -1,6 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":17,"first_ordinal":28352,"entries":[
-{"s":"CHELSEA FUND FOR EDUCATION","n":[["CHELSEA FUND FOR EDUCATION INC",1]],"x":{"irs":{"r":1,"i":["133547520"],"z":["10011"]}}},
-{"s":"CHELSEA LEAF NORTH HOUSING DEVELOPMENT FUND","n":[["CHELSEA LEAF NORTH HOUSING DEVELOPMENT FUND CORPORATION",1]],"x":{"irs":{"r":1,"i":["611712514"],"z":["10010"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":17,"first_ordinal":28354,"entries":[
 {"s":"CHELSEA LEAF SOUTH HOUSING DEVELOPMENT FUND","n":[["CHELSEA LEAF SOUTH HOUSING DEVELOPMENT FUND CORPORATION",1]],"x":{"irs":{"r":1,"i":["472812918"],"z":["10010"]}}},
 {"s":"CHELSEA LIGHTING NYC","n":[["Chelsea Lighting NYC, LLC",1]],"x":{"dol":{"r":1,"i":["26-64a41-cr"],"z":["10122"]}}},
 {"s":"CHELSEA LOVE COLLECTIVE","n":[["CHELSEA LOVE COLLECTIVE INC",1]],"x":{"irs":{"r":1,"i":["422036419"],"z":["10001"]}}},
@@ -1740,5 +1738,7 @@
 {"s":"CHURCH OF GOD AND SAINTS OF CHRIST","n":[["CHURCH OF GOD AND SAINTS OF CHRIST",7]],"x":{"irs":{"r":7,"i":["112589280","141766881","237295693","237295703","237295705","237295707","450489850"],"z":["11203","11220","11225","13903","14212","14609","14612"]}}},
 {"s":"CHURCH OF GOD BLESSED SHILOH","n":[["CHURCH OF GOD BLESSED SHILOH INC",1]],"x":{"irs":{"r":1,"i":["205090381"],"z":["10459"]}}},
 {"s":"CHURCH OF GOD BY FAITH","n":[["CHURCH OF GOD BY FAITH",4]],"x":{"irs":{"r":4,"i":["581901489","581901490","581901494","581901495"],"z":["12550","14456","14551"]}}},
-{"s":"CHURCH OF GOD BY FAITH 1","n":[["CHURCH OF GOD BY FAITH 1",1]],"x":{"irs":{"r":1,"i":["581901491"],"z":["14608"]}}}
+{"s":"CHURCH OF GOD BY FAITH 1","n":[["CHURCH OF GOD BY FAITH 1",1]],"x":{"irs":{"r":1,"i":["581901491"],"z":["14608"]}}},
+{"s":"CHURCH OF GOD CHRIST IS MY SHEPHERD","n":[["CHURCH OF GOD CHRIST IS MY SHEPHERD INC",1]],"x":{"irs":{"r":1,"i":["262492488"],"z":["11236"]}}},
+{"s":"CHURCH OF GOD DELIVERANCE IN CHRIST JESUS","n":[["CHURCH OF GOD DELIVERANCE IN CHRIST JESUS INCORPORATED",1]],"x":{"irs":{"r":1,"i":["113232329"],"z":["11226"]}}}
 ]}

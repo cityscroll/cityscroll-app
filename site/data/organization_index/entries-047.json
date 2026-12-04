@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":47,"first_ordinal":79120,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":47,"first_ordinal":79120,"entries":[
 {"s":"JWP ENGINEERS AND LAND SURVEYOR P C","n":[["JWP Engineers, and Land Surveyor, P.C.",1]],"x":{"ocp":{"r":1,"a":747558,"l":"2010-11-26","i":["20101119021"]}}},
 {"s":"JWP-YOR JV","n":[["Jwp-yor Jv",4],["JWP-YOR JV",3]],"x":{"ocp":{"r":4,"a":31694871.68,"l":"2024-02-27","i":["20240221103","20210402114","20210205109","20180131010"]},"cbr":{"r":1,"a":1166720,"l":"2025-07-11","i":["CTA185020258808617"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":5000000,"l":"2024-02-20","i":["MMA1-850-20248805236"]},"dbe":{"r":1,"i":["JWP-YOR JV"]}}},
 {"s":"JY MECHANICAL","n":[["JY Mechanical Inc.",2],["JY MECHANICAL INC.",1]],"x":{"sbs":{"r":1,"i":["338496"],"z":["11356"],"p":["MBE"]},"dol":{"r":1,"i":["26-635LT-CR"],"z":["11356"]},"sca":{"r":1,"i":["JY MECHANICAL INC."],"z":["11356"]}}},

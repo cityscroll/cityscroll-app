@@ -21,7 +21,7 @@
   "source": {
     "publisher": "Office of the New York City Comptroller",
     "acquisition_mode": "live-publisher",
-    "pulled_at": "2026-12-04T12:15:15.108Z",
+    "pulled_at": "2026-12-04T15:23:06.860Z",
     "landing_page": "https://www.checkbooknyc.com/data-feeds/api",
     "endpoint": "https://www.checkbooknyc.com/api",
     "type_of_data": "Spending",
@@ -33,7 +33,7 @@
     "page_size": 20000,
     "pages": 90,
     "count_drift_policy": "fail without publishing",
-    "page_manifest_sha256": "25f038b05bb209919dca1732a3e0637c62a6aaca72573472973f63ba07540f96"
+    "page_manifest_sha256": "5949beb47072783b2375c19cc29076e7db6d050b603724f5e5d7701f5e6bba4d"
   },
   "population": {
     "publisher_record_count": 1786212,
