@@ -8,13 +8,13 @@
     "served_path": "/data/connected_history_cycle.json"
   },
   "run": {
-    "run_id": "github-actions:47071387081:1",
-    "github_run_id": 47071387081,
-    "run_url": "https://github.com/cityscroll/cityscroll-app/actions/runs/47071387081",
+    "run_id": "github-actions:47369814098:1",
+    "github_run_id": 47369814098,
+    "run_url": "https://github.com/cityscroll/cityscroll-app/actions/runs/47369814098",
     "trigger": "schedule",
-    "code_revision": "040ace92836cbc688b2651ac5279f99e540139d2",
-    "started_at": "2026-12-03T08:59:21.976Z",
-    "finished_at": "2026-12-03T08:59:38.317Z",
+    "code_revision": "a59a6fa981c39763f8fda7dcd955ed806f89b58e",
+    "started_at": "2026-12-04T15:54:28.873Z",
+    "finished_at": "2026-12-04T15:54:41.096Z",
     "status": "succeeded",
     "outcome": "held",
     "failed_stage": null,
@@ -22,52 +22,52 @@
     "served": {
       "status": "observed",
       "origin": "https://cityscroll.org",
-      "observed_at": "2026-12-03T08:59:21.977Z",
-      "revision": "040ace92836cbc688b2651ac5279f99e540139d2",
-      "deployment_at": "2026-12-03T08:41:04.791Z",
-      "manifest_sha256": "sha256:aab879cc2b74989fe054218d0473a3a59849fcdbc4bb03b2bf87e0ed5d14e959",
+      "observed_at": "2026-12-04T15:54:28.873Z",
+      "revision": "a59a6fa981c39763f8fda7dcd955ed806f89b58e",
+      "deployment_at": "2026-12-04T07:59:51.314Z",
+      "manifest_sha256": "sha256:ba2244509eefab06af94958dba53111a28ea1a6cfb6585d0e6e06be9b92b8156",
       "previous_receipt": {
         "status": "observed",
-        "run_id": "github-actions:46809238644:1",
+        "run_id": "github-actions:47071387081:1",
         "outcome": "held",
-        "finished_at": "2026-12-02T04:22:25.394Z",
-        "sha256": "sha256:7f6b4778eb77a6c3d16e7b548cb948b274a3a45c4bb0e1b765f4de3442c94203",
+        "finished_at": "2026-12-03T08:59:38.317Z",
+        "sha256": "sha256:c3eaf7af5e1a0d4ab64475aecb75f0fb4cb9e6b7095f5a7b77f6a4858500c148",
         "matches_committed_receipt": true
       },
       "after": {
         "status": "observed",
         "origin": "https://cityscroll.org",
-        "observed_at": "2026-12-03T08:59:38.317Z",
-        "revision": "040ace92836cbc688b2651ac5279f99e540139d2",
-        "deployment_at": "2026-12-03T08:41:04.791Z",
-        "manifest_sha256": "sha256:aab879cc2b74989fe054218d0473a3a59849fcdbc4bb03b2bf87e0ed5d14e959"
+        "observed_at": "2026-12-04T15:54:41.096Z",
+        "revision": "a59a6fa981c39763f8fda7dcd955ed806f89b58e",
+        "deployment_at": "2026-12-04T07:59:51.314Z",
+        "manifest_sha256": "sha256:ba2244509eefab06af94958dba53111a28ea1a6cfb6585d0e6e06be9b92b8156"
       }
     }
   },
   "stages": [
     {
       "stage": "acquisition",
-      "started_at": "2026-12-03T08:59:22.684Z",
+      "started_at": "2026-12-04T15:54:30.479Z",
       "status": "succeeded",
-      "finished_at": "2026-12-03T08:59:37.897Z"
+      "finished_at": "2026-12-04T15:54:40.739Z"
     },
     {
       "stage": "materialization",
-      "started_at": "2026-12-03T08:59:37.897Z",
+      "started_at": "2026-12-04T15:54:40.739Z",
       "status": "succeeded",
-      "finished_at": "2026-12-03T08:59:37.961Z"
+      "finished_at": "2026-12-04T15:54:40.796Z"
     },
     {
       "stage": "publication",
-      "started_at": "2026-12-03T08:59:37.961Z",
+      "started_at": "2026-12-04T15:54:40.796Z",
       "status": "succeeded",
-      "finished_at": "2026-12-03T08:59:38.001Z"
+      "finished_at": "2026-12-04T15:54:40.830Z"
     },
     {
       "stage": "verification",
-      "started_at": "2026-12-03T08:59:38.001Z",
+      "started_at": "2026-12-04T15:54:40.830Z",
       "status": "succeeded",
-      "finished_at": "2026-12-03T08:59:38.317Z"
+      "finished_at": "2026-12-04T15:54:41.096Z"
     }
   ],
   "acquisition": {
@@ -75,7 +75,7 @@
       "attempted": true,
       "source_policy": "fixed-six-case-dossier-ceqr-dot-edc-only",
       "parser_version": "connected_history_documents.v1",
-      "observed_at": "2026-12-03T08:59:21.976Z",
+      "observed_at": "2026-12-04T15:54:28.873Z",
       "request_count": 8,
       "requests": [
         {
@@ -83,9 +83,9 @@
           "url": "https://www.nyc.gov/html/dot/html/about/current-projects.shtml",
           "http_status": 200,
           "content_type": "text/html; charset=utf-8",
-          "byte_count": 250323,
-          "content_hash": "sha256:a74a6522bd4d200dc48b6b43b3a60091087f47c686281e0bcae3f15ec258d6d9",
-          "content_fingerprint": "sha256:dd32548fd6b5f77b3c9369c93af76a97c04ee40d135e03866f21b7c80ec8d713",
+          "byte_count": 251373,
+          "content_hash": "sha256:6f3327144a1c7953bcb4b07cab724676efe57f68de58a90a1b105300a8df4a05",
+          "content_fingerprint": "sha256:e2a98a771c283ea41b3b6727d2147a6f51004b2058e5aa4e9874fe44d52b9596",
           "per_response_markup_removed": true,
           "outcome": "response"
         },
@@ -94,9 +94,9 @@
           "url": "https://www.nyc.gov/site/oec/environmental-quality-review/13DME013X.page",
           "http_status": 200,
           "content_type": "text/html;charset=UTF-8",
-          "byte_count": 27295,
-          "content_hash": "sha256:83aa7659a02ccd8b545367343ca20e04b99cb3d97c19ffa30adf2c2aaabf47e0",
-          "content_fingerprint": "sha256:eee54b6e8c44acec4ee585b9063fa55e2434581052b9136d0a2aec4d2fea102d",
+          "byte_count": 27302,
+          "content_hash": "sha256:682fb6eb801415ab0712fbf33283ebfaac0ce37cf145f2e19736fedead4ac242",
+          "content_fingerprint": "sha256:cd498e90e4aceb63fbdaa237a3fcefce98ee34dfc04ff9a38935e9943388a80d",
           "per_response_markup_removed": true,
           "outcome": "response"
         },
@@ -117,7 +117,7 @@
           "http_status": 200,
           "content_type": "text/html; charset=utf-8",
           "byte_count": 72902,
-          "content_hash": "sha256:c67c5bac9d9b308c50273b6e2a1d428bb91b828691d2594d37ca0c731b2ad4ed",
+          "content_hash": "sha256:afa07d6ab638319cb5f0371e966268eeaf00e496bd5c6fd937254aaec9b54f65",
           "content_fingerprint": "sha256:cf58768784b9b537661082d6be133b4976672616de626fe2fd53ed3b875befc4",
           "per_response_markup_removed": true,
           "outcome": "response"
@@ -150,8 +150,8 @@
           "http_status": 200,
           "content_type": "text/html; charset=UTF-8",
           "byte_count": 118341,
-          "content_hash": "sha256:475d4869e84d94e2d525f70445cb67f6a4d1e74f0c9b73ba631e4a039f1a3bc4",
-          "content_fingerprint": "sha256:b8d404eb0e89cf18ad56c18def61541d3e2beea6aca386446950532bc0e6a130",
+          "content_hash": "sha256:e3f8a6492f93bb324db980f360de716341abf5349d5dbd34d93959dedc5b1f12",
+          "content_fingerprint": "sha256:4f022bd3ddba210f2079dccfe5c1c1daeea317953e7cc51d7f473395ae7fab26",
           "per_response_markup_removed": true,
           "outcome": "response"
         },
@@ -161,13 +161,13 @@
           "http_status": 200,
           "content_type": "text/html; charset=UTF-8",
           "byte_count": 118341,
-          "content_hash": "sha256:79169d29f7a21b4a0ddf45f41ac768a68e2c73ca1fcbfe2fa2ad7df807f58497",
-          "content_fingerprint": "sha256:566eef90cc5eccea192b76483bf4cf2d170af2736ec4cca40a306e559f2685c8",
+          "content_hash": "sha256:f75fed4ad019666b60ff02a84ca5fc27d96eb6d7f64b6a029a4658f9b341f69c",
+          "content_fingerprint": "sha256:15ff6be4db5c01ba2c846be6d2d110d61733076abccfd14e5412e9332166d823",
           "per_response_markup_removed": true,
           "outcome": "response"
         }
       ],
-      "acquired_selection_hash": "bb510c05fe1639b9c62a0ba8a8b7232db5dde3bc175d0418f37d68481f7e4016",
+      "acquired_selection_hash": "de4a5f4e569c2adda23ba1c9a3bc107af122f8f1b3083b80bf9878886376229a",
       "committed_selection_hash": "8af9223d8e45f005087b0ea3c7d920d6ae4c9ecd2bcd35cb90d1f788346d1f23",
       "content_fingerprint_rule": "connected_history_content_fingerprint.v1",
       "sources": [
@@ -179,18 +179,18 @@
           "http_status": 200,
           "status": "retained",
           "reason": null,
-          "fetched_content_hash": "sha256:83aa7659a02ccd8b545367343ca20e04b99cb3d97c19ffa30adf2c2aaabf47e0",
-          "byte_count": 27295,
-          "content_fingerprint": "sha256:eee54b6e8c44acec4ee585b9063fa55e2434581052b9136d0a2aec4d2fea102d",
+          "fetched_content_hash": "sha256:682fb6eb801415ab0712fbf33283ebfaac0ce37cf145f2e19736fedead4ac242",
+          "byte_count": 27302,
+          "content_fingerprint": "sha256:cd498e90e4aceb63fbdaa237a3fcefce98ee34dfc04ff9a38935e9943388a80d",
           "committed": {
             "status": "retained",
             "reason": null,
             "content_hash": "sha256:8571a1563656d571737bba9669b206391987f2b55674610c00ddafd8ac3256a9"
           },
-          "comparison": "reconfirmed",
-          "basis": "facts re-confirmed; per-response markup changed the digest and no fingerprint baseline existed, so this run records one",
+          "comparison": "changed",
+          "basis": "content fingerprint differs from the baseline recorded for the committed observation",
           "committed_content_hash": "sha256:8571a1563656d571737bba9669b206391987f2b55674610c00ddafd8ac3256a9",
-          "committed_content_fingerprint": "sha256:eee54b6e8c44acec4ee585b9063fa55e2434581052b9136d0a2aec4d2fea102d"
+          "committed_content_fingerprint": null
         },
         {
           "source_id": "kingsbridge-ceqr-25dme006x-details",
@@ -200,7 +200,7 @@
           "http_status": 200,
           "status": "retained",
           "reason": null,
-          "fetched_content_hash": "sha256:c67c5bac9d9b308c50273b6e2a1d428bb91b828691d2594d37ca0c731b2ad4ed",
+          "fetched_content_hash": "sha256:afa07d6ab638319cb5f0371e966268eeaf00e496bd5c6fd937254aaec9b54f65",
           "byte_count": 72902,
           "content_fingerprint": "sha256:cf58768784b9b537661082d6be133b4976672616de626fe2fd53ed3b875befc4",
           "committed": {
@@ -430,7 +430,7 @@
         "path": "site/data/community_board_constellation_lookup.json",
         "role": "frozen cohort input (boards_registry)",
         "frozen_sha256": "6d8e7f187d80b522141cf94ba76b028362bd73a319dca0e74801ed8f87d95d77",
-        "current_sha256": "1d88943294c284cfe993e5676ec41be6b9ebcc6f48adfc4866a21f1d1a7dfa8a",
+        "current_sha256": "f2c2623989b06d312929492db78d05a7ec8a3b8c82be0689402f8401ee513bf1",
         "drifted": true
       },
       {
@@ -458,7 +458,7 @@
         "path": "site/data/bsa_calendar.json",
         "role": "frozen cohort input (bsa_calendar)",
         "frozen_sha256": "2c9940b39fc38ae0d3800088296e29813be77fa79e7c86fb770d927efdb21654",
-        "current_sha256": "ee34ff94eb4986edac3589c3692326e1307ea0a91e6fbf70a10b2c4be7b3bb34",
+        "current_sha256": "e2b3d9ebb13cd42c469e1c4540761eb354a6805b2554387b5a0135114892dca5",
         "drifted": true
       }
     ]
@@ -482,7 +482,7 @@
         "committed_sha256": "sha256:81e163facdaadca706d152e88850d86f2c245786759ea1b4f9da1f968b670a0b",
         "materialized_sha256": "sha256:81e163facdaadca706d152e88850d86f2c245786759ea1b4f9da1f968b670a0b"
       },
-      "confirmed_current_at": "2026-12-03T08:59:38.317Z"
+      "confirmed_current_at": "2026-12-04T15:54:41.096Z"
     },
     {
       "id": "documents",
@@ -490,17 +490,17 @@
       "mode": "acquired",
       "action": "rematerialized",
       "committed_sha256": "sha256:51c54a94466b8d2b77630c621dbaa83802355eea2a0bceb314a9f312615ba161",
-      "materialized_sha256": "sha256:bd42ff4c7442d3dec5dc308f44741edc8f897031d89977b41d7fd74c0dce9cd6",
+      "materialized_sha256": "sha256:653798d1a32900eb346b7e5ba024722a3812edfbe96bdd7805036bbebbcec80b",
       "byte_identical": false,
       "generated_at": {
         "committed": "2026-09-21T20:19:01.507Z",
-        "materialized": "2026-12-03T08:59:21.976Z"
+        "materialized": "2026-12-04T15:54:28.873Z"
       },
       "stamp_source": "acquisition instant of the published observation set",
       "verification_receipt": {
         "path": "site/data/connected_history_sources/verification_receipts/connected_history_documents_latest.json",
         "committed_sha256": "sha256:44eb1e4848f53691afa5ef4462648b2ad3f434ff38d20e7fa5e0498f10376530",
-        "materialized_sha256": "sha256:60b2070eddfd173f3954479f92926c62f74b691f28a042cfdebbfc9d550f1373"
+        "materialized_sha256": "sha256:e8ccc1c483f670c4941fe89b6141a4900a30a01f9b322700e34878faef870a29"
       },
       "confirmed_current_at": null
     },
@@ -522,7 +522,7 @@
         "committed_sha256": "sha256:854fded9838bea03b5bb129a472cc97274cde1e123c9948e4ebe8bf9f1e6c959",
         "materialized_sha256": "sha256:854fded9838bea03b5bb129a472cc97274cde1e123c9948e4ebe8bf9f1e6c959"
       },
-      "confirmed_current_at": "2026-12-03T08:59:38.317Z"
+      "confirmed_current_at": "2026-12-04T15:54:41.096Z"
     },
     {
       "id": "roles",
@@ -542,7 +542,7 @@
         "committed_sha256": "sha256:a1b8babf54f9a234abc7bf86606fe73625057adbfb88a469aade535a073ed941",
         "materialized_sha256": "sha256:a1b8babf54f9a234abc7bf86606fe73625057adbfb88a469aade535a073ed941"
       },
-      "confirmed_current_at": "2026-12-03T08:59:38.317Z"
+      "confirmed_current_at": "2026-12-04T15:54:41.096Z"
     },
     {
       "id": "time",
@@ -562,7 +562,7 @@
         "committed_sha256": "sha256:cb891e09e0d18312ed291630a35eb3d83c5a8b2b2f9017e5e90f7e678c3a38b5",
         "materialized_sha256": "sha256:cb891e09e0d18312ed291630a35eb3d83c5a8b2b2f9017e5e90f7e678c3a38b5"
       },
-      "confirmed_current_at": "2026-12-03T08:59:38.317Z"
+      "confirmed_current_at": "2026-12-04T15:54:41.096Z"
     },
     {
       "id": "coverage",
@@ -570,17 +570,17 @@
       "mode": "derived",
       "action": "rematerialized",
       "committed_sha256": "sha256:3201eecccc0dd445ffd7a5534d30c4cff47b530fc298edd229fa1991d46562ed",
-      "materialized_sha256": "sha256:b9c0f2da08966f5ae2a2decfd2e518c4a4f9ce0521b82d19429bdfef0f8872a2",
+      "materialized_sha256": "sha256:b6a0deae35ea22828c6be694c00072984bd64feeb96af31db63f732e169543c6",
       "byte_identical": false,
       "generated_at": {
         "committed": "2026-09-21T20:19:01.507Z",
-        "materialized": "2026-12-03T08:59:21.976Z"
+        "materialized": "2026-12-04T15:54:28.873Z"
       },
       "stamp_source": "input stamps of the other materializations",
       "verification_receipt": {
         "path": "site/data/connected_history_sources/verification_receipts/connected_history_coverage_latest.json",
         "committed_sha256": "sha256:0b38fd9e17f99655976d62c851d9382e3693fdefba6c5bef1f2cfcc0d098a79f",
-        "materialized_sha256": "sha256:63119be03c1c43f8f0890e80a9a3200fb8005e492a4c60f49aaa316d4967962b"
+        "materialized_sha256": "sha256:f965e4b7c638985d84d94c0e85ad518e7c8aef27342a890af4692c4718fa5715"
       },
       "confirmed_current_at": null
     }
@@ -641,6 +641,15 @@
     }
   },
   "prior_runs": [
+    {
+      "run_id": "github-actions:47071387081:1",
+      "trigger": "schedule",
+      "started_at": "2026-12-03T08:59:21.976Z",
+      "finished_at": "2026-12-03T08:59:38.317Z",
+      "outcome": "held",
+      "served_revision": "040ace92836cbc688b2651ac5279f99e540139d2",
+      "receipt_sha256": "sha256:c3eaf7af5e1a0d4ab64475aecb75f0fb4cb9e6b7095f5a7b77f6a4858500c148"
+    },
     {
       "run_id": "github-actions:46809238644:1",
       "trigger": "schedule",
@@ -874,15 +883,6 @@
       "outcome": "held",
       "served_revision": "827354e799b9d078908021bddd5c93248320e724",
       "receipt_sha256": "sha256:95189216deabb5f1c438665875c6a10365c0f5806f49c347971fcb0a7c3a000e"
-    },
-    {
-      "run_id": "github-actions:42054915489:1",
-      "trigger": "schedule",
-      "started_at": "2026-11-05T15:26:33.990Z",
-      "finished_at": "2026-11-05T15:26:43.687Z",
-      "outcome": "held",
-      "served_revision": "585e89180ce4156a9163f00935b819f2db3b093c",
-      "receipt_sha256": "sha256:f6f785175c14c8f4eb447e19f7547c9f91abb5e1da5ee9415060591b19e26e6d"
     },
     {
       "run_id": "github-actions:36755699826:1",
