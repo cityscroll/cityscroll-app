@@ -225,7 +225,7 @@
       "vintage_field": "as_of",
       "vintage_basis": "single",
       "state": "measured",
-      "value": 10220,
+      "value": 10369,
       "reason": null
     },
     {
@@ -1041,8 +1041,8 @@
           {
             "unit_id": "agency-obligations",
             "route": "/browse/",
-            "served_records": 10220,
-            "evidence_vintage": "2026-10-06T00:00:00.000Z"
+            "served_records": 10369,
+            "evidence_vintage": "2026-12-05T00:00:00.000Z"
           }
         ]
       }

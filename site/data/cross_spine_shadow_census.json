@@ -1150,9 +1150,9 @@
         "evidence_only": 0
       },
       "denominators": {
-        "eligible_left_rows": 21,
+        "eligible_left_rows": 22,
         "source_rows": 220,
-        "pre_route_pairs": 92
+        "pre_route_pairs": 98
       },
       "by_tier": {
         "public_inferred": 3
@@ -1323,9 +1323,9 @@
         },
         "correction": {
           "denominators": {
-            "eligible_left_rows": 0,
+            "eligible_left_rows": 1,
             "source_rows": 6,
-            "pre_route_pairs": 0
+            "pre_route_pairs": 6
           },
           "public_inferred": 0,
           "evidence_only": 0,
@@ -1704,9 +1704,9 @@
         "evidence_only": 0
       },
       "denominators": {
-        "eligible_left_rows": 272,
+        "eligible_left_rows": 276,
         "source_rows": 4823,
-        "pre_route_pairs": 24752
+        "pre_route_pairs": 25116
       },
       "by_tier": {
         "public_inferred": 1
@@ -1867,9 +1867,9 @@
         },
         "consumer-and-worker-protection": {
           "denominators": {
-            "eligible_left_rows": 24,
+            "eligible_left_rows": 25,
             "source_rows": 91,
-            "pre_route_pairs": 2184
+            "pre_route_pairs": 2275
           },
           "public_inferred": 0,
           "evidence_only": 0,
@@ -1967,9 +1967,9 @@
         },
         "health-and-mental-hygiene": {
           "denominators": {
-            "eligible_left_rows": 25,
+            "eligible_left_rows": 27,
             "source_rows": 91,
-            "pre_route_pairs": 2275
+            "pre_route_pairs": 2457
           },
           "public_inferred": 0,
           "evidence_only": 0,
@@ -1997,9 +1997,9 @@
         },
         "housing-preservation-and-development": {
           "denominators": {
-            "eligible_left_rows": 27,
+            "eligible_left_rows": 28,
             "source_rows": 91,
-            "pre_route_pairs": 2457
+            "pre_route_pairs": 2548
           },
           "public_inferred": 0,
           "evidence_only": 0,
