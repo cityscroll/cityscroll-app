@@ -1,5 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":13,"first_ordinal":21592,"entries":[
-{"s":"BROOKLYN SCHOLAR ATHLETES","n":[["BROOKLYN SCHOLAR ATHLETES INC",1]],"x":{"irs":{"r":1,"i":["474064306"],"z":["11216"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":13,"first_ordinal":21594,"entries":[
 {"s":"BROOKLYN SCHOLARS CHARTER SCHOOL","n":[["BROOKLYN SCHOLARS CHARTER SCHOOL",1]],"x":{"irs":{"r":1,"i":["611591986"],"z":["11208"]}}},
 {"s":"BROOKLYN SCHOLARSHIP FUND","n":[["BROOKLYN SCHOLARSHIP FUND INC",1]],"x":{"irs":{"r":1,"i":["473258610"],"z":["11219"]}}},
 {"s":"BROOKLYN SCHOOL FOR MEDICALLY FRAIL CHILDREN","n":[["BROOKLYN SCHOOL FOR MEDICALLY FRAIL CHILDREN",1]],"x":{"irs":{"r":1,"i":["461788428"],"z":["11226"]}}},
@@ -439,7 +438,7 @@
 {"s":"BSIDES BUFFALO","n":[["BSIDES BUFFALO",1]],"x":{"irs":{"r":1,"i":["874116641"],"z":["14214"]}}},
 {"s":"BSIDESNYC","n":[["BSIDESNYC INC",1]],"x":{"irs":{"r":1,"i":["933973435"],"z":["10038"]}}},
 {"s":"BSM GENERAL CONTRACTING","n":[["BSM General Contracting Inc.",1]],"x":{"dol":{"r":1,"i":["26-66UFA-CR"],"z":["14883"]}}},
-{"s":"BSN SPORTS","n":[["BSN SPORTS LLC",29],["BSN Sports, LLC",1]],"x":{"cbr":{"r":21,"a":221093.79,"l":"2026-10-28","c":21,"i":["CT184620278803583","CT184620278802808","CT184620278802691","CT184620268807895","CT184620268807507"],"m":["Non-M/WBE"]},"cbv":{"r":7,"l":"2026-10-28","c":7,"i":["CT184620278803583","CT184620278802808","CT184620278802691","CT184620268807895","CT184620268807507"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["BSN SPORTS LLC"]},"dol":{"r":1,"i":["25-64AFQ-CR"],"z":["75244"]}}},
+{"s":"BSN SPORTS","n":[["BSN SPORTS LLC",28],["BSN Sports, LLC",1]],"x":{"cbr":{"r":21,"a":221093.79,"l":"2026-10-28","c":21,"i":["CT184620278803583","CT184620278802808","CT184620278802691","CT184620268807895","CT184620268807507"],"m":["Non-M/WBE"]},"cbv":{"r":6,"l":"2026-10-28","c":6,"i":["CT184620278803583","CT184620278802808","CT184620278802691","CT184620268807895","CT184620268807507"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["BSN SPORTS LLC"]},"dol":{"r":1,"i":["25-64AFQ-CR"],"z":["75244"]}}},
 {"s":"BSNB CHARITABLE FOUNDATION","n":[["BSNB CHARITABLE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["264076038"],"z":["12020"]}}},
 {"s":"BSOCH AMI","n":[["BSOCH AMI INC",1]],"x":{"irs":{"r":1,"i":["331962779"],"z":["11230"]}}},
 {"s":"BSSNY BRONX FUTSAL","n":[["BSSNY BRONX FUTSAL INC",1]],"x":{"irs":{"r":1,"i":["834095124"],"z":["10708"]}}},
@@ -1712,5 +1711,7 @@
 {"s":"C T LOGGING AND LAND CLEARING","d":[["c.t. logging and land clearing",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-65BXJ-CR"],"z":["13324"]}}},
 {"s":"C T MALE ASSOCIATES","n":[["C.T. MALE ASSOCIATES",2]],"x":{"ocp":{"r":1,"a":914350,"l":"2023-06-13","i":["20230607103"]},"ppt":{"r":1,"a":914350,"l":"2023-06-06","i":["CT1-826-20238807816"]}}},
 {"s":"C T MALE ASSOCIATES P C","n":[["C.T. Male Associates, P.C.",2]],"x":{"ocp":{"r":2,"a":266670,"l":"2006-11-09","i":["20061103009","20061103010"]}}},
-{"s":"C T W FUND","n":[["C T W FUND INC",1]],"x":{"irs":{"r":1,"i":["141787317"],"z":["12070"]}}}
+{"s":"C T W FUND","n":[["C T W FUND INC",1]],"x":{"irs":{"r":1,"i":["141787317"],"z":["12070"]}}},
+{"s":"C THE DIFFERENCE CORY CARES","n":[["C THE DIFFERENCE CORY CARES",1]],"x":{"irs":{"r":1,"i":["464063414"],"z":["11753"]}}},
+{"s":"C U R B","n":[["C U R B INC",1]],"x":{"irs":{"r":1,"i":["300044490"],"z":["11561"]}}}
 ]}

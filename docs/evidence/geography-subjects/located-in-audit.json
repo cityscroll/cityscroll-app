@@ -1,8 +1,8 @@
 {
   "schema": "cityscroll.geography_located_in_audit.v1",
-  "polygon_memberships": 6716,
-  "unique_geography_pairs": 6716,
-  "public_edges": 7402,
+  "polygon_memberships": 6717,
+  "unique_geography_pairs": 6717,
+  "public_edges": 7403,
   "evidence_only_edges": 108,
   "reconciled": true,
   "by_lens": {
@@ -84,9 +84,9 @@
       }
     },
     "meetings": {
-      "polygon_memberships": 5446,
-      "unique_geography_pairs": 5446,
-      "public_edges": 6143,
+      "polygon_memberships": 5447,
+      "unique_geography_pairs": 5447,
+      "public_edges": 6144,
       "evidence_only_edges": 97,
       "reconciled": true,
       "by_method": {
@@ -147,7 +147,7 @@
         }
       },
       "by_tier": {
-        "strong": 6073,
+        "strong": 6074,
         "derived": 70,
         "weak": 97
       }
@@ -197,7 +197,7 @@
       "land": 3,
       "property": 0,
       "rules": 88,
-      "meetings": 12,
+      "meetings": 11,
       "money": 42
     },
     "virtual": {
@@ -217,7 +217,7 @@
   },
   "note": "Each polygon membership has at least one routed located_in candidate; distinct record×geography pairs reconcile to membership bags while separate venue and jurisdiction roles may share a pair. Citywide, virtual, and unlocated remain non-polygon buckets. Weak agency-HQ and vendor fallbacks remain evidence-only.",
   "boundary_vintage": "2026-05-26",
-  "built_at": "2026-12-04T16:07:37.590Z",
+  "built_at": "2026-12-05T12:37:18.581Z",
   "subject_counts": {
     "borough": 5,
     "community-district": 59,

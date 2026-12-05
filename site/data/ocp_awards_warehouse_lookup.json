@@ -5,8 +5,8 @@
   "dataset_id": "qyyg-4tf5",
   "table_name": "ocp_recent_contract_awards",
   "mode": "bulk_warehouse",
-  "materialized_at": "2026-12-04T12:29:05.271Z",
-  "row_count": 54149,
+  "materialized_at": "2026-12-05T12:16:16.250Z",
+  "row_count": 54154,
   "replaces_live_fetch": {
     "worker": "worker/src/checkbook_lifecycle.mjs#fetchOcpAwardRows",
     "soda_dataset": "qyyg-4tf5",
@@ -422331,7 +422331,7 @@
       "short_title": "Litter Removal Services for Right-of-Way Services Brooklyn",
       "pin": "82622B0045001",
       "contract_amount": "1634568",
-      "vendor_name": "ELEGANT LAWNS & LANDSCAPING INC"
+      "vendor_name": "Elegant Lawns & Landscaping Inc"
     },
     {
       "request_id": "20230329103",
@@ -430421,7 +430421,7 @@
       "short_title": "B057-121M: MARINE PARK FOREST RESTORATION, BOROUGH OF BROOKLYN",
       "pin": "84622B0037001",
       "contract_amount": "997975",
-      "vendor_name": "ELEGANT LAWNS & LANDSCAPING INC"
+      "vendor_name": "Elegant Lawns & Landscaping Inc"
     },
     {
       "request_id": "20230622107",
@@ -455981,7 +455981,7 @@
       "short_title": "CRO-632 Forest Stewardship Fencing and Plantings",
       "pin": "82623B0028001",
       "contract_amount": "972100",
-      "vendor_name": "ELEGANT LAWNS & LANDSCAPING INC"
+      "vendor_name": "Elegant Lawns & Landscaping Inc"
     },
     {
       "request_id": "20240416109",
@@ -541502,14 +541502,64 @@
       "pin": "05626W0019001",
       "contract_amount": "722702",
       "vendor_name": "Empire State Electric Maintenance & Data Corp"
+    },
+    {
+      "request_id": "20261130003",
+      "start_date": "2026-12-04",
+      "agency_name": "Chief Medical Examiner",
+      "type_of_notice_description": "Award",
+      "short_title": "Goods & Maintenance on ANDE 6C Instrument I7068 Bundle Package - 26MC029",
+      "pin": "81624S0003001R001",
+      "contract_amount": "149830",
+      "vendor_name": "ANDE Corporation"
+    },
+    {
+      "request_id": "20261130004",
+      "start_date": "2026-12-04",
+      "agency_name": "Youth and Community Development",
+      "type_of_notice_description": "Award",
+      "short_title": "FY25-FY26 MET Council CDBG Food Pantry Services",
+      "pin": "26026R0001001",
+      "contract_amount": "750000",
+      "vendor_name": "Metropolitan New York Coordinating Council on Jewish Poverty"
+    },
+    {
+      "request_id": "20261130005",
+      "start_date": "2026-12-04",
+      "agency_name": "Correction",
+      "type_of_notice_description": "Award",
+      "short_title": "EMT Training Course",
+      "pin": "07226U0007002",
+      "contract_amount": "91400",
+      "vendor_name": "JM Mercy Inc."
+    },
+    {
+      "request_id": "20261130006",
+      "start_date": "2026-12-04",
+      "agency_name": "Administration for Children's Services",
+      "type_of_notice_description": "Award",
+      "short_title": "Homemaker Services",
+      "pin": "06821P8326KXLR002",
+      "contract_amount": "22103409",
+      "vendor_name": "The Children\u001as Aid Society"
+    },
+    {
+      "request_id": "20261130007",
+      "start_date": "2026-12-04",
+      "agency_name": "Fire Department",
+      "type_of_notice_description": "Award",
+      "short_title": "Professional Mental Health Self-Defense Certification Training",
+      "pin": "05727U0003001",
+      "contract_amount": "96000",
+      "vendor_name": "Gracie Global  LLC"
     }
   ],
   "source_snapshot": {
-    "snapshot_date": "2026-12-04",
-    "source_snapshot_hash": "5589b730d3b1644dcbd13d7a5a8ecca9a178a6b69c430aff1d09faf005ea762c",
-    "source_row_count": 54155,
-    "source_receipt": "ocp-recent-contract-awards_2026-12-04.json",
-    "exported_row_count": 54155,
+    "snapshot_date": "2026-12-05",
+    "source_snapshot_hash": "aab5717c8e9fc73fecfee2d12b1d8c50c4dd038b26855306008103030d2eca85",
+    "source_row_count": 54160,
+    "source_receipt": "ocp-recent-contract-awards_2026-12-05.json",
+    "exported_row_count": 54160,
     "limited": false
   }
 }

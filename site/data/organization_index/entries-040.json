@@ -1,4 +1,14 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":40,"first_ordinal":67408,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":40,"first_ordinal":67400,"entries":[
+{"s":"HILEVEL PEST SERVICES","n":[["HiLevel Pest Services",8],["HILEVEL PEST SERVICES",1],["HiLevel Pest Services Corp.",1]],"x":{"cbr":{"r":5,"a":125000,"l":"2026-09-22","i":["CT104020273017753","CT104020263132644","CT104020263103440","CT104020263025165","CT104020253125704"],"m":["Hispanic American"]},"cbv":{"r":3,"l":"2026-09-22","i":["CT104020273017753","CT104020263132644","CT104020263103440"],"m":["Hispanic American"]},"dbe":{"r":1,"i":["HILEVEL PEST SERVICES"]},"sbs":{"r":1,"i":["104408"],"z":["10474"],"p":["MBE"]}}},
+{"s":"HILF SUPPORT NETWORK","n":[["HILF SUPPORT NETWORK",1]],"x":{"irs":{"r":1,"i":["113306242"],"z":["11206"]}}},
+{"s":"HILFUL FUZUL COMMUNITY SERVICES","n":[["HILFUL FUZUL COMMUNITY SERVICES INC",1]],"x":{"irs":{"r":1,"i":["815100094"],"z":["14210"]}}},
+{"s":"HILGOS FOUNDATION","n":[["HILGOS FOUNDATION",1]],"x":{"irs":{"r":1,"i":["364278587"],"z":["10028"]}}},
+{"s":"HILIBRAND FOUNDATION","n":[["HILIBRAND FOUNDATION",1]],"x":{"irs":{"r":1,"i":["133632625"],"z":["10006"]}}},
+{"s":"HILINE ELECTRIC DATA","n":[["Hiline Electric & Data Corp.",1]],"x":{"sbs":{"r":1,"i":["13030"],"z":["11231"],"p":["MBE"]}}},
+{"s":"HILL AND DALE SERVICE","n":[["HILL AND DALE SERVICE, LLC",1]],"x":{"dol":{"r":1,"i":["25-64UJN-CR"],"z":["14472"]}}},
+{"s":"HILL AND HOLLOW MUSIC","n":[["HILL AND HOLLOW MUSIC INC",1]],"x":{"irs":{"r":1,"i":["141788915"],"z":["12981"]}}},
+{"s":"HILL AND VALLEY RIDERS","n":[["HILL AND VALLEY RIDERS INC",1]],"x":{"irs":{"r":1,"i":["311720757"],"z":["14471"]}}},
+{"s":"HILL BUTLER ATHLETIC CLUB","n":[["HILL BUTLER ATHLETIC CLUB INC",1]],"x":{"irs":{"r":1,"i":["383904765"],"z":["14208"]}}},
 {"s":"HILL CHARITABLE FOUNDATION","n":[["HILL CHARITABLE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["472560846"],"z":["11413"]}}},
 {"s":"HILL CONSTRUCTION AND EXCAVATING","n":[["Hill Construction and Excavating LLC",1]],"x":{"dol":{"r":1,"i":["26-9YVKJ-CR"],"z":["10541"]}}},
 {"s":"HILL COUNTRY CLOGGERS OF HOOSICK NY","n":[["HILL COUNTRY CLOGGERS OF HOOSICK NY INC",1]],"x":{"irs":{"r":1,"i":["141725122"],"z":["12052"]}}},
@@ -1761,16 +1771,5 @@
 {"s":"HOUSE OF PUFF","n":[["House of Puff Inc.",1]],"x":{"sbs":{"r":1,"i":["345251"],"z":["10018"],"p":["MBE","WBE"]}}},
 {"s":"HOUSE OF REFUGE","n":[["HOUSE OF REFUGE USA INC",1]],"x":{"irs":{"r":1,"i":["853542928"],"z":["14615"]}}},
 {"s":"HOUSE OF REFUGE AND PRAYER","n":[["HOUSE OF REFUGE AND PRAYER",1]],"x":{"irs":{"r":1,"i":["141773252"],"z":["12524"]}}},
-{"s":"HOUSE OF REFUGE APOSTOLIC","n":[["HOUSE OF REFUGE APOSTOLIC",1]],"x":{"irs":{"r":1,"i":["510445850"],"z":["10562"]}}},
-{"s":"HOUSE OF REFUGE APOSTOLIC MINISTRIES","n":[["HOUSE OF REFUGE APOSTOLIC MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["815449030"],"z":["11413"]}}},
-{"s":"HOUSE OF REFUGE BIBLE INSTITUTE","n":[["HOUSE OF REFUGE BIBLE INSTITUTE",1]],"x":{"irs":{"r":1,"i":["943378635"],"z":["11510"]}}},
-{"s":"HOUSE OF REFUGE MINISTRY","n":[["HOUSE OF REFUGE MINISTRY INC",1]],"x":{"irs":{"r":1,"i":["562452597"],"z":["11357"]}}},
-{"s":"HOUSE OF REFUGE MISSIONARY","n":[["HOUSE OF REFUGE MISSIONARY INCORPORATED",1]],"x":{"irs":{"r":1,"i":["853087408"],"z":["10458"]}}},
-{"s":"HOUSE OF RESTORATION","n":[["HOUSE OF RESTORATION",1]],"x":{"irs":{"r":1,"i":["812960372"],"z":["14425"]}}},
-{"s":"HOUSE OF RESTORATION CHURCH","n":[["HOUSE OF RESTORATION CHURCH INC",1]],"x":{"irs":{"r":1,"i":["474226251"],"z":["10459"]}}},
-{"s":"HOUSE OF RESTORATION CHURCH OF CHRIST","n":[["HOUSE OF RESTORATION CHURCH OF CHRIST INC",1]],"x":{"irs":{"r":1,"i":["862001476"],"z":["11797"]}}},
-{"s":"HOUSE OF RESTORATION MINISTRIES","n":[["HOUSE OF RESTORATION MINISTRIES",2],["HOUSE OF RESTORATION MINISTRIES INC",1]],"x":{"irs":{"r":3,"i":["134133487","142005364","510630316"],"z":["10310","10457","10968"]}}},
-{"s":"HOUSE OF RESTORATION PROPHETIC MINI STRY","n":[["HOUSE OF RESTORATION PROPHETIC MINI STRY",1]],"x":{"irs":{"r":1,"i":["994961066"],"z":["10473"]}}},
-{"s":"HOUSE OF RISING SUN","n":[["HOUSE OF RISING SUN INC",1]],"x":{"irs":{"r":1,"i":["824738911"],"z":["10960"]}}},
-{"s":"HOUSE OF ROSES IN THE DARK","n":[["HOUSE OF ROSES IN THE DARK INC",1]],"x":{"irs":{"r":1,"i":["853521712"],"z":["11233"]}}}
+{"s":"HOUSE OF REFUGE APOSTOLIC","n":[["HOUSE OF REFUGE APOSTOLIC",1]],"x":{"irs":{"r":1,"i":["510445850"],"z":["10562"]}}}
 ]}

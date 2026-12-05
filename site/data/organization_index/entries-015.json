@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":15,"first_ordinal":25031,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":15,"first_ordinal":25032,"entries":[
 {"s":"CAROLINE WAMBUI MUNGAI FOUNDATION","n":[["CAROLINE WAMBUI MUNGAI FOUNDATION",1]],"x":{"irs":{"r":1,"i":["383712448"],"z":["11510"]}}},
 {"s":"CAROLINE YI","n":[["Caroline Yi LLC",1]],"x":{"sbs":{"r":1,"i":["367766"],"z":["10010"],"p":["MBE","WBE"]}}},
 {"s":"CAROLINES CHILDREN","n":[["CAROLINES CHILDREN",1]],"x":{"irs":{"r":1,"i":["933207652"],"z":["14564"]}}},

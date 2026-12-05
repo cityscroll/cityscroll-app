@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.city_record_meeting_notice_materialization.v1",
-  "generated_at": "2026-12-04T15:45:43.107Z",
-  "as_of": "2026-12-04",
+  "generated_at": "2026-12-05T12:14:57.446Z",
+  "as_of": "2026-12-05",
   "source": {
     "system": "city_record",
     "dataset_id": "dg92-zbpx",
@@ -17,24 +17,8 @@
     "agency_rules_type": "Public Hearings",
     "requires_event_date": true
   },
-  "row_count": 34,
+  "row_count": 33,
   "rows": [
-    {
-      "request_id": "20261110022",
-      "start_date": "2026-11-18T00:00:00.000",
-      "event_date": "2026-12-04T10:00:00.000",
-      "agency_name": "Citywide Administrative Services",
-      "type_of_notice_description": "Public Hearings",
-      "section_name": "Public Hearings and Meetings",
-      "short_title": "Department of Citywide Administrative Services (868) - Urban Fellows",
-      "additional_description_1": "Title: Department of Citywide Administrative Services (868) - Urban Fellows Public Hearings and Meetings Section Citywide Administrative Services (DCAS) Agency Name Classification and Compensation Agency Division 12/4/2026 10:00 AM Event Date and Time Accessibility questions: 212-386-0256 or accessibility@dcas.nyc.gov, by Monday, November 23, 2026 5:00 PM Accessibility Archived Status 11/18/2026 - 11/20/2026 Publication Date Public Hearings Notice Type Attachments 1 Public Hearing - CROL Announcement (DCAS - Urban Fellows)",
-      "source_links": [
-        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=1&requestId=20261110022&requestStatus=Archived&documentId=44902"
-      ],
-      "document_links": [
-        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=1&requestId=20261110022&requestStatus=Archived&documentId=44902"
-      ]
-    },
     {
       "request_id": "20261120005",
       "start_date": "2026-11-30T00:00:00.000",
@@ -75,10 +59,10 @@
       "zip_code": "10007",
       "additional_description_1": "<p>NOTICE OF A FRANCHISE AND CONCESSION REVIEW COMMITTEE (\u001aFCRC\u001a) PUBLIC HEARING to be held on <strong>12/7/2026</strong>, <strong>at 2:30 P.M.</strong> at <strong>255 Greenwich Street, 8th Floor, New York, NY 10007</strong> relating to a proposed franchise agreement (the Agreement\u001a) between the City of New York and JCDecaux Street Furniture New York, LLC, to install, operate and maintain bus stop shelters, self-cleaning automatic public toilets and to install and maintain newsstands at locations throughout the five boroughs. The Agreement will begin June 26, 2031 and continue through March 22, 2035. </p><p>The public may participate in the public hearing by attending and providing testimony. Written testimony may be submitted in advance of the hearing electronically to fcrc@mocs.nyc.gov. All written testimony must be received by <strong>12/7/2026</strong>.</p><p>A draft copy of the proposed franchise agreement may be obtained at no cost by any of the following ways:<br>1)    Submitting a written electronic request to the Department of Transportation (\u001aDOT\u001a) at streetfurniture@dot.nyc.gov from <strong>11/23/2026</strong> through <strong>12/4/2026</strong>.<br>2)    By submitting a written request by mail to Helen Morales, NYC Department of Transportation, 55 Water Street, 9th Floor, New York, NY 10041. Written requests must be received by <strong>12/1/2026</strong>. For mail-in requests, please include your name, return address, and reference the \u001aJCDecaux Street Furniture Franchise\u001a.</p><p>The agenda and related documentation for the hearing will be posted on the MOCS website at https://www.nyc.gov/site/mocs/opportunities/franchises-concessions.page.  </p><p>For further information on accessibility or to make a request for accommodations, such as sign language interpretation services, please contact the Mayor\u001as Office of Contract Services (MOCS) via e-mail at DisabilityAffairs@mocs.nyc.gov or via phone at (212) 298-0800. Any person requiring reasonable accommodation for the public hearing should contact MOCS at least five (5) business days in advance of the hearing to ensure availability. </p>",
       "source_links": [
-        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=1&requestId=20261106002&requestStatus=Current&documentId=44900"
+        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=1&requestId=20261106002&requestStatus=Archived&documentId=44900"
       ],
       "document_links": [
-        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=1&requestId=20261106002&requestStatus=Current&documentId=44900"
+        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=1&requestId=20261106002&requestStatus=Archived&documentId=44900"
       ]
     },
     {

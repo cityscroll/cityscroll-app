@@ -1,5 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":11,"first_ordinal":18303,"entries":[
-{"s":"BLACK GOLD PAVING","n":[["Black Gold Paving Corp.",2]],"x":{"sbs":{"r":1,"i":["10999"],"z":["11370"],"p":["WBE"]},"dol":{"r":1,"i":["24-64FIG-CR"],"z":["11370"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":11,"first_ordinal":18305,"entries":[
 {"s":"BLACK HALL DENTAL","n":[["BLACK HALL DENTAL PC",1]],"x":{"irs":{"r":1,"i":["873777395"],"z":["11590"]}}},
 {"s":"BLACK HAMMER CONSTRUCTION","n":[["Black Hammer Construction Inc.",1]],"x":{"sbs":{"r":1,"i":["11000"],"z":["11413"],"p":["MBE"]}}},
 {"s":"BLACK HAWK","n":[["Black Hawk Inc.",1]],"x":{"dol":{"r":1,"i":["24-64JY6-CR"],"z":["11801"]}}},
@@ -1436,7 +1435,7 @@
 {"s":"BOX OUT PRODUCTIONS","n":[["BOX OUT PRODUCTIONS LLC",3]],"x":{"cbr":{"r":2,"a":50000,"l":"2026-01-21","i":["CT104020263084964","CT104020253159949"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-01-21","i":["CT104020263084964"],"m":["Non-M/WBE"]}}},
 {"s":"BOX STREET CHARITABLE FOUNDATIONTRUST","n":[["BOX STREET CHARITABLE FOUNDATIONTRUST",1]],"x":{"irs":{"r":1,"i":["207175112"],"z":["11206"]}}},
 {"s":"BOX TURTLE PRESS","n":[["BOX TURTLE PRESS INC",1]],"x":{"irs":{"r":1,"i":["884197026"],"z":["10013"]}}},
-{"s":"BOXER","n":[["BOXER INC",15],["Boxer Inc",1]],"x":{"ocp":{"r":1,"a":3231900,"l":"2026-08-31","i":["20260825008"]},"cbr":{"r":10,"a":3456900,"l":"2026-10-16","c":10,"i":["CT104020273030488","CT104020273017101","CT126020278802171","CT104020263060585","CT104020263059580"],"m":["Non-M/WBE"]},"cbv":{"r":4,"l":"2026-10-16","i":["CT104020273030488","CT104020273017101","CT126020278802171","CT104020263060585"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["BOXER INC"]}}},
+{"s":"BOXER","n":[["BOXER INC",14],["Boxer Inc",1]],"x":{"ocp":{"r":1,"a":3231900,"l":"2026-08-31","i":["20260825008"]},"cbr":{"r":10,"a":3456900,"l":"2026-10-16","c":10,"i":["CT104020273030488","CT104020273017101","CT126020278802171","CT104020263060585","CT104020263059580"],"m":["Non-M/WBE"]},"cbv":{"r":3,"l":"2026-10-16","i":["CT104020273030488","CT104020273017101","CT126020278802171"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["BOXER INC"]}}},
 {"s":"BOXING AGAINST BOREDOM","n":[["BOXING AGAINST BOREDOM",1]],"x":{"irs":{"r":1,"i":["422215388"],"z":["11507"]}}},
 {"s":"BOXING IQ","n":[["BOXING IQ INC",1]],"x":{"irs":{"r":1,"i":["934155851"],"z":["12801"]}}},
 {"s":"BOXINGOLOGY","n":[["Boxingology LLC",4]],"x":{"cbr":{"r":3,"a":75000,"l":"2026-11-12","i":["CT104020273045239","CT104020263013812","CT104020253032898"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-11-12","i":["CT104020273045239"],"m":["Non-M/WBE"]}}},
@@ -1700,5 +1699,6 @@
 {"s":"BRASILCONNECTS","n":[["BRASILCONNECTS",1]],"x":{"irs":{"r":1,"i":["134102999"],"z":["10017"]}}},
 {"s":"BRASS CITY MEDIA","n":[["Brass City Media Inc",4],["Brass City Media, Inc.",1]],"x":{"ocp":{"r":1,"a":247500,"l":"2026-05-05","i":["20260429011"]},"cbr":{"r":1,"a":247500,"l":"2026-04-28","i":["CT106920268805884"],"m":["Black American"]},"ppt":{"r":1,"a":247500,"l":"2026-04-28","i":["CT1-069-20268805884"]},"cbv":{"r":1,"l":"2026-04-28","i":["CT106920268805884"],"m":["Black American"]},"sbs":{"r":1,"i":["11092"],"z":["11238"],"p":["MBE","WBE"]}}},
 {"s":"BRASS FOUNDATION","n":[["BRASS FOUNDATION INCORPORATED",1]],"x":{"irs":{"r":1,"i":["873790352"],"z":["14214"]}}},
-{"s":"BRAUN FAMILY FOUNDATION","n":[["BRAUN FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["133932398"],"z":["10018"]}}}
+{"s":"BRAUN FAMILY FOUNDATION","n":[["BRAUN FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["133932398"],"z":["10018"]}}},
+{"s":"BRAUNSCHEIDEL LGS","d":[["Braunscheidel LGS Inc",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-6HEFX-CR"],"z":["14031"]}}}
 ]}

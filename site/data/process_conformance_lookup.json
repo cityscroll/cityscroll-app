@@ -2,7 +2,7 @@
   "schema": "cityscroll.process_conformance.v1",
   "method": "mandate_expected_vs_observed_v1",
   "iteration": "v1",
-  "generated_at": "2026-08-11T21:12:40.677Z|2026-12-04T12:29:05.271Z|2026-12-04T15:50:19.524Z|2026-12-04T15:52:42.962Z|2026-12-05T03:37:14.935Z",
+  "generated_at": "2026-08-11T21:12:40.677Z|2026-12-04T15:50:19.524Z|2026-12-05T03:37:14.935Z|2026-12-05T12:16:16.250Z|2026-12-05T12:36:33.477Z",
   "as_of": "2026-12-05",
   "copy": {
     "lead": "Mandates set by law, alongside public records that show a related filing when one is found."
@@ -12841,7 +12841,7 @@
         }
       },
       "share_path": "/agencies/citywide-administrative-services/#mandates-conformance",
-      "candidate_corpus_size": 10,
+      "candidate_corpus_size": 11,
       "observations": {
         "59865-002": {
           "status": "expected_not_yet_observed",
@@ -43139,10 +43139,10 @@
             "deadline_date": "2021-12-07"
           },
           "observed_record": {
-            "request_id": "20210820102",
-            "label": "Contract CT1-071-20228800271",
-            "when": "2021-08-26",
-            "href": "/agencies/homeless-services/?claim=mandate-contracts%3A66056-006%3ACT1-071-20228800271",
+            "request_id": "20211029113",
+            "label": "Contract CT1-071-20228800236",
+            "when": "2021-11-04",
+            "href": "/agencies/homeless-services/?claim=mandate-contracts%3A66056-006%3ACT1-071-20228800236",
             "signal_kind": "procurement_contract",
             "lifecycle_status": null,
             "lifecycle_label": null,
@@ -44205,137 +44205,6 @@
       },
       "edge_observations": [
         {
-          "conformance_id": "66056-006:contracts:contract:CT1-071-20228800236",
-          "mandate_id": "66056-006",
-          "edge_type": "implemented_by_contract",
-          "edge": {
-            "type": "implemented_by_contract",
-            "from": "mandate:66056-006",
-            "to": "contract:CT1-071-20228800236",
-            "claim_id": "mandate-contracts:66056-006:CT1-071-20228800236",
-            "claim_inspect_href": "/agencies/homeless-services/?claim=mandate-contracts%3A66056-006%3ACT1-071-20228800236",
-            "warrant_class": "exact",
-            "method": "mandate_agency_scope_authority_exact_v1",
-            "confidence": "strong",
-            "publication_tier": "public_inferred",
-            "provenance": {
-              "schema": "cityscroll.graph_edge_provenance.v1",
-              "method": "graph_edge_provenance_v1",
-              "claim_id": "mandate-contracts:66056-006:CT1-071-20228800236",
-              "kind": "graph_edge_claim",
-              "subject_ref": "66056-006:CT1-071-20228800236",
-              "root_ref": "agency:id:homeless-services",
-              "category_id": "mandate-contracts",
-              "relation": "implemented by contract",
-              "label": "Contract CT1-071-20228800236",
-              "object_href": "#notice/20211029113",
-              "where": {
-                "source_system": {
-                  "available": true,
-                  "value": "passport-public-contracts"
-                },
-                "source_record_id": {
-                  "available": true,
-                  "value": "passport-public-contracts:ct:CT1-071-20228800236"
-                },
-                "source_href": {
-                  "available": false
-                },
-                "source_fields": {
-                  "available": true,
-                  "value": [
-                    "agency_name",
-                    "epin",
-                    "pin",
-                    "short_title"
-                  ]
-                },
-                "input_value": {
-                  "available": true,
-                  "value": "07115P0248001R002"
-                },
-                "observed_at": {
-                  "available": true,
-                  "value": "07/01/2021"
-                },
-                "basis": {
-                  "available": true,
-                  "value": "mandate_agency_scope_authority_exact_v1"
-                },
-                "source_excerpt": {
-                  "available": false
-                }
-              },
-              "how": {
-                "method": {
-                  "available": true,
-                  "value": "mandate_agency_scope_authority_exact_v1"
-                },
-                "warrant_class": "exact",
-                "warrant_label": "Matched by a published record",
-                "decision": null
-              },
-              "cross_spine": {
-                "confidence": "unmatched",
-                "explicit": false
-              },
-              "confidence": {
-                "band": "strong",
-                "identity_stance": "strong_link",
-                "identity_label": "Strong connection",
-                "standable": true,
-                "counts_as_verified_total": true
-              },
-              "enrichment": {
-                "entity_link_id": {
-                  "available": false
-                },
-                "resolution_run_id": {
-                  "available": false
-                },
-                "next": null,
-                "missing_fields": [
-                  "source_excerpt",
-                  "entity_link_id",
-                  "resolution_run_id"
-                ]
-              },
-              "inspect_href": "/agencies/homeless-services/?claim=mandate-contracts%3A66056-006%3ACT1-071-20228800236",
-              "share_href": "/agencies/homeless-services/?claim=mandate-contracts%3A66056-006%3ACT1-071-20228800236"
-            }
-          },
-          "status": "observed",
-          "observation_state": "appeared",
-          "category": "contracts",
-          "data_as_of": "2026-12-05",
-          "label": "Appeared",
-          "expected_event": {
-            "kind": "procurement_contract",
-            "label": "Contract award or registration",
-            "deliverable_type": "other",
-            "deadline_date": "2021-12-07"
-          },
-          "observed_record": {
-            "request_id": "20211029113",
-            "label": "Contract CT1-071-20228800236",
-            "when": "2021-11-04",
-            "href": "/agencies/homeless-services/?claim=mandate-contracts%3A66056-006%3ACT1-071-20228800236",
-            "signal_kind": "procurement_contract",
-            "lifecycle_status": null,
-            "lifecycle_label": null,
-            "effective_date": null,
-            "adoption_date": null
-          },
-          "match": {
-            "shared_tokens": [],
-            "publication": null,
-            "evidence": null
-          },
-          "is_compliance_verdict": false,
-          "adjudication": "not_adjudicated",
-          "method": "mandate_agency_scope_authority_exact_v1"
-        },
-        {
           "conformance_id": "66056-006:contracts:contract:CT1-071-20228800127",
           "mandate_id": "66056-006",
           "edge_type": "implemented_by_contract",
@@ -44582,6 +44451,137 @@
             "label": "Contract CT1-071-20228800271",
             "when": "2021-08-26",
             "href": "/agencies/homeless-services/?claim=mandate-contracts%3A66056-006%3ACT1-071-20228800271",
+            "signal_kind": "procurement_contract",
+            "lifecycle_status": null,
+            "lifecycle_label": null,
+            "effective_date": null,
+            "adoption_date": null
+          },
+          "match": {
+            "shared_tokens": [],
+            "publication": null,
+            "evidence": null
+          },
+          "is_compliance_verdict": false,
+          "adjudication": "not_adjudicated",
+          "method": "mandate_agency_scope_authority_exact_v1"
+        },
+        {
+          "conformance_id": "66056-006:contracts:contract:CT1-071-20228800236",
+          "mandate_id": "66056-006",
+          "edge_type": "implemented_by_contract",
+          "edge": {
+            "type": "implemented_by_contract",
+            "from": "mandate:66056-006",
+            "to": "contract:CT1-071-20228800236",
+            "claim_id": "mandate-contracts:66056-006:CT1-071-20228800236",
+            "claim_inspect_href": "/agencies/homeless-services/?claim=mandate-contracts%3A66056-006%3ACT1-071-20228800236",
+            "warrant_class": "exact",
+            "method": "mandate_agency_scope_authority_exact_v1",
+            "confidence": "strong",
+            "publication_tier": "public_inferred",
+            "provenance": {
+              "schema": "cityscroll.graph_edge_provenance.v1",
+              "method": "graph_edge_provenance_v1",
+              "claim_id": "mandate-contracts:66056-006:CT1-071-20228800236",
+              "kind": "graph_edge_claim",
+              "subject_ref": "66056-006:CT1-071-20228800236",
+              "root_ref": "agency:id:homeless-services",
+              "category_id": "mandate-contracts",
+              "relation": "implemented by contract",
+              "label": "Contract CT1-071-20228800236",
+              "object_href": "#notice/20211029113",
+              "where": {
+                "source_system": {
+                  "available": true,
+                  "value": "passport-public-contracts"
+                },
+                "source_record_id": {
+                  "available": true,
+                  "value": "passport-public-contracts:ct:CT1-071-20228800236"
+                },
+                "source_href": {
+                  "available": false
+                },
+                "source_fields": {
+                  "available": true,
+                  "value": [
+                    "agency_name",
+                    "epin",
+                    "pin",
+                    "short_title"
+                  ]
+                },
+                "input_value": {
+                  "available": true,
+                  "value": "07115P0248001R002"
+                },
+                "observed_at": {
+                  "available": true,
+                  "value": "07/01/2021"
+                },
+                "basis": {
+                  "available": true,
+                  "value": "mandate_agency_scope_authority_exact_v1"
+                },
+                "source_excerpt": {
+                  "available": false
+                }
+              },
+              "how": {
+                "method": {
+                  "available": true,
+                  "value": "mandate_agency_scope_authority_exact_v1"
+                },
+                "warrant_class": "exact",
+                "warrant_label": "Matched by a published record",
+                "decision": null
+              },
+              "cross_spine": {
+                "confidence": "unmatched",
+                "explicit": false
+              },
+              "confidence": {
+                "band": "strong",
+                "identity_stance": "strong_link",
+                "identity_label": "Strong connection",
+                "standable": true,
+                "counts_as_verified_total": true
+              },
+              "enrichment": {
+                "entity_link_id": {
+                  "available": false
+                },
+                "resolution_run_id": {
+                  "available": false
+                },
+                "next": null,
+                "missing_fields": [
+                  "source_excerpt",
+                  "entity_link_id",
+                  "resolution_run_id"
+                ]
+              },
+              "inspect_href": "/agencies/homeless-services/?claim=mandate-contracts%3A66056-006%3ACT1-071-20228800236",
+              "share_href": "/agencies/homeless-services/?claim=mandate-contracts%3A66056-006%3ACT1-071-20228800236"
+            }
+          },
+          "status": "observed",
+          "observation_state": "appeared",
+          "category": "contracts",
+          "data_as_of": "2026-12-05",
+          "label": "Appeared",
+          "expected_event": {
+            "kind": "procurement_contract",
+            "label": "Contract award or registration",
+            "deliverable_type": "other",
+            "deadline_date": "2021-12-07"
+          },
+          "observed_record": {
+            "request_id": "20211029113",
+            "label": "Contract CT1-071-20228800236",
+            "when": "2021-11-04",
+            "href": "/agencies/homeless-services/?claim=mandate-contracts%3A66056-006%3ACT1-071-20228800236",
             "signal_kind": "procurement_contract",
             "lifecycle_status": null,
             "lifecycle_label": null,
@@ -72535,7 +72535,7 @@
                 },
                 "resolution_run_id": {
                   "available": true,
-                  "value": "resolution-run:mandate-meeting:transportation:2026-08-11t21:12:40.677z-2026-12-04t12:29:05.271z-2026-12-04t15:50:19.524z"
+                  "value": "resolution-run:mandate-meeting:transportation:2026-08-11t21:12:40.677z-2026-12-04t15:50:19.524z-2026-12-05t03:37:14.935z"
                 },
                 "next": null,
                 "missing_fields": []

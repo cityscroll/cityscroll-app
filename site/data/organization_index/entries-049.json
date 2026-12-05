@@ -1,4 +1,16 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":49,"first_ordinal":82694,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":49,"first_ordinal":82685,"entries":[
+{"s":"KRALIK TIKTIN KIDS IN NEED INCORPOR ATED","n":[["KRALIK TIKTIN KIDS IN NEED INCORPOR ATED",1]],"x":{"irs":{"r":1,"i":["394178790"],"z":["10974"]}}},
+{"s":"KRAMAN IRON WORKS","n":[["KRAMAN IRON WORKS, INC.",1]],"x":{"dol":{"r":1,"i":["25-64Z5Y-CR"],"z":["10009"]}}},
+{"s":"KRAMER FOUNDATION","n":[["KRAMER FOUNDATION",1]],"x":{"irs":{"r":1,"i":["221713053"],"z":["11797"]}}},
+{"s":"KRAMER LEVIN NAFTALIS FRANKEL","n":[["KRAMER LEVIN NAFTALIS & FRANKEL LLP",1]],"x":{"dbe":{"r":1,"i":["KRAMER LEVIN NAFTALIS & FRANKEL LLP"]}}},
+{"s":"KRAMER-LEVINSON MEMORIAL SCHOLARSHIP FUND","n":[["KRAMER-LEVINSON MEMORIAL SCHOLARSHIP FUND",1]],"x":{"irs":{"r":1,"i":["237009325"],"z":["10463"]}}},
+{"s":"KRANTZ FAMILY FOUNDATION","n":[["KRANTZ FAMILY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["992723323"],"z":["10023"]}}},
+{"s":"KRASHI CONTRACTING","n":[["KRASHI CONTRACTING INC.",1],["Krashi Contracting Inc.",1],["Krashi Contracting, Inc.",1]],"x":{"sbs":{"r":1,"i":["388564"],"z":["11370"],"p":["WBE"]},"dol":{"r":1,"i":["26-66GOJ-CR"],"z":["11370"]},"sca":{"r":1,"i":["KRASHI CONTRACTING INC."],"z":["11370"]}}},
+{"s":"KRASMAN SUPPLY","n":[["KRASMAN SUPPLY CORP",1]],"x":{"dbe":{"r":1,"i":["KRASMAN SUPPLY CORP"]}}},
+{"s":"KRATER","n":[["KRATER INC",1]],"x":{"irs":{"r":1,"i":["334654831"],"z":["11249"]}}},
+{"s":"KRATOM DANGER AWARENESS","n":[["KRATOM DANGER AWARENESS INC",1]],"x":{"irs":{"r":1,"i":["334837883"],"z":["13421"]}}},
+{"s":"KRAUS ASSOCIATES","n":[["KRAUS ASSOCIATES, INC.",1]],"x":{"dol":{"r":1,"i":["26-64URV-CR"],"z":["03302"]}}},
+{"s":"KRAUS FAMILY FOUNDATION","n":[["KRAUS FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["133921376"],"z":["10274"]}}},
 {"s":"KRAUSS FOUNDATION FOR HEALTH ANDHUMANITY","n":[["KRAUSS FOUNDATION FOR HEALTH ANDHUMANITY",1]],"x":{"irs":{"r":1,"i":["208879724"],"z":["10022"]}}},
 {"s":"KRAUSZ FOUNDATION","n":[["KRAUSZ FOUNDATION",1]],"x":{"irs":{"r":1,"i":["836138268"],"z":["11206"]}}},
 {"s":"KRAVE NEW ROC","n":[["Krave New Roc Inc",1]],"x":{"sbs":{"r":1,"i":["377483"],"z":["10805"],"p":["MBE"]}}},
@@ -1704,15 +1716,5 @@
 {"s":"LAUREL MARX DESIGN","n":[["Laurel Marx Design",1]],"x":{"sbs":{"r":1,"i":["4957"],"z":["10004"],"p":["WBE"]}}},
 {"s":"LAUREL STREET RESIDENTIAL","n":[["Laurel Street Residential",1]],"x":{"sbs":{"r":1,"i":["13889"],"z":["10016"],"p":["MBE","WBE"]}}},
 {"s":"LAUREL TENNIS SPORTS","n":[["Laurel Tennis & Sports, Inc.",1]],"x":{"dol":{"r":1,"i":["26-9YRJZ-CR"],"z":["11946"]}}},
-{"s":"LAURELS LOVE CENTER FOR GRIEF AND HOPE","n":[["LAURELS LOVE CENTER FOR GRIEF AND HOPE INC",1]],"x":{"irs":{"r":1,"i":["882696544"],"z":["14223"]}}},
-{"s":"LAURELTON CHILD CARE","n":[["LAURELTON CHILD CARE INC",5]],"x":{"ocp":{"r":1,"a":3283200,"l":"2022-11-04","i":["20221029111"]},"cbr":{"r":1,"a":1575600,"l":"2026-10-01","i":["CT104020279759856"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":3283200,"l":"2022-10-28","i":["CT1-040-20238804189"]},"cbv":{"r":1,"l":"2026-10-01","i":["CT104020279759856"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["LAURELTON CHILD CARE INC"]}}},
-{"s":"LAURELTON CITIZENS LEAGUE","n":[["LAURELTON CITIZENS LEAGUE INC",1]],"x":{"irs":{"r":1,"i":["113128419"],"z":["11413"]}}},
-{"s":"LAURELTON JEWISH CENTER","n":[["LAURELTON JEWISH CENTER",1]],"x":{"irs":{"r":1,"i":["111681126"],"z":["11557"]}}},
-{"s":"LAURELTON MANSION DAY CARE","n":[["LAURELTON MANSION DAY CARE  INC.",1]],"x":{"dbe":{"r":1,"i":["LAURELTON MANSION DAY CARE  INC."]}}},
-{"s":"LAURELTON MANSION DAYCARE","n":[["LAURELTON MANSION DAYCARE",2]],"x":{"cbr":{"r":1,"a":518088,"l":"2026-11-02","i":["CT104020279761686"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-11-02","i":["CT104020279761686"],"m":["Non-M/WBE"]}}},
-{"s":"LAURELTON NEIGHBORHOOD ASSOCIATION","n":[["LAURELTON NEIGHBORHOOD ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["814865422"],"z":["14609"]}}},
-{"s":"LAURELTON SPRINGFIELD COMM DAY CARE","n":[["LAURELTON SPRINGFIELD COMM. DAY CARE INC.",1]],"x":{"ocp":{"r":1,"a":1664514,"l":"2006-06-22","i":["20060615005"]}}},
-{"s":"LAURELTON SPRINGFIELD COMM DC","n":[["LAURELTON SPRINGFIELD COMM. DC INC.",1]],"x":{"ocp":{"r":1,"a":1701489,"l":"2003-10-09","i":["20031001015"]}}},
-{"s":"LAURELTON VOLUNTEER FIRE ASSOCIATION","n":[["LAURELTON VOLUNTEER FIRE ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["161503349"],"z":["14609"]}}},
-{"s":"LAUREN CRAMER FEXY PRIVATE FOUNDATION","n":[["LAUREN CRAMER FEXY PRIVATE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["311705315"],"z":["11797"]}}}
+{"s":"LAURELS LOVE CENTER FOR GRIEF AND HOPE","n":[["LAURELS LOVE CENTER FOR GRIEF AND HOPE INC",1]],"x":{"irs":{"r":1,"i":["882696544"],"z":["14223"]}}}
 ]}

@@ -16,7 +16,7 @@
     "mandate_meeting": {
       "totals": {
         "public_inferred": 1,
-        "evidence_only": 42
+        "evidence_only": 41
       },
       "denominators": {
         "eligible_left_rows": 19,
@@ -24,12 +24,12 @@
         "pre_route_pairs": 2280
       },
       "by_tier": {
-        "evidence_only": 42,
+        "evidence_only": 41,
         "public_inferred": 1
       },
       "by_reason": {
         "held_out_precision_gate_passed": 1,
-        "matter_body_subject": 42,
+        "matter_body_subject": 41,
         "temporal": 29
       },
       "by_agency": {
@@ -566,10 +566,10 @@
             "pre_route_pairs": 120
           },
           "public_inferred": 1,
-          "evidence_only": 10,
+          "evidence_only": 9,
           "reason_counts": {
             "held_out_precision_gate_passed": 1,
-            "matter_body_subject": 10
+            "matter_body_subject": 9
           }
         },
         "youth-and-community-development": {
@@ -584,7 +584,7 @@
         }
       },
       "by_source_system": {
-        "city_record": 43
+        "city_record": 42
       }
     },
     "mandate_land_use": {

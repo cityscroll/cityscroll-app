@@ -1,4 +1,8 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":29,"first_ordinal":48632,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":29,"first_ordinal":48629,"entries":[
+{"s":"ENTHINK ENGINEERING","n":[["Enthink Engineering, LLC",1]],"x":{"sbs":{"r":1,"i":["12279"],"z":["07090"],"p":["MBE"]}}},
+{"s":"ENTHRONE INITIATIVES","n":[["ENTHRONE INITIATIVES INC",1]],"x":{"irs":{"r":1,"i":["413800129"],"z":["14221"]}}},
+{"s":"ENTICE ENGINEERING","n":[["Entice Engineering PC",1]],"x":{"ocp":{"r":1,"a":12829745.92,"l":"2019-10-02","i":["20190925041"]}}},
+{"s":"ENTIRE REPERTOIRE","n":[["Entire Repertoire llc",1]],"d":[["Entire Repertoire llc",1]],"x":{"sbs":{"r":2,"v":["dba","name"],"i":["361903"],"z":["11208"],"p":["MBE"]}}},
 {"s":"ENTOURAGE IMAGING","n":[["ENTOURAGE IMAGING INC.",2],["Entourage Imaging Inc.",1]],"x":{"cbr":{"r":1,"a":25000,"l":"2024-10-25","i":["CT104020253033864"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["ENTOURAGE IMAGING INC."]},"sbs":{"r":1,"i":["402197"],"z":["08550"],"p":["MBE"]}}},
 {"s":"ENTOURAGE YEARBOOKS","d":[["Entourage Yearbooks",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["402197"],"z":["08550"],"p":["MBE"]}}},
 {"s":"ENTRAIDE FRANCAISE","n":[["ENTRAIDE FRANCAISE INC",1]],"x":{"irs":{"r":1,"i":["136092007"],"z":["10128"]}}},
@@ -1534,6 +1538,7 @@
 {"s":"EXQUISITE WINDOWS","n":[["Exquisite Windows LLC",1]],"x":{"dol":{"r":1,"i":["25-647ZE-CR"],"z":["11423"]}}},
 {"s":"EXQUISITE WOOD FLOORS","n":[["Exquisite Wood Floors LLC",1]],"x":{"dol":{"r":1,"i":["25-65PIF-CR"],"z":["10704"]}}},
 {"s":"EXTELL 4110","n":[["EXTELL 4110 LLC",1]],"x":{"dbe":{"r":1,"i":["EXTELL 4110 LLC"]}}},
+{"s":"EXTELL HUDSON WATERFRONT I","n":[["Extell Hudson Waterfront I LLC",2]],"x":{"cbr":{"r":1,"a":400001,"l":"2026-12-03","i":["CT185620275400166"],"m":["Individuals and Others"]},"cbv":{"r":1,"l":"2026-12-03","i":["CT185620275400166"],"m":["Individuals and Others"]}}},
 {"s":"EXTELL HW PARKING","n":[["EXTELL HW PARKING LLC",1]],"x":{"dbe":{"r":1,"i":["EXTELL HW PARKING LLC"]}}},
 {"s":"EXTELL LW12","n":[["EXTELL LW12 LLC",1]],"x":{"dbe":{"r":1,"i":["EXTELL LW12 LLC"]}}},
 {"s":"EXTEND","n":[["EXTEND",1]],"x":{"irs":{"r":1,"i":["464809405"],"z":["10918"]}}},
@@ -1665,11 +1670,5 @@
 {"s":"EZREINU SERVICES","n":[["EZREINU SERVICES INC",1]],"x":{"irs":{"r":1,"i":["931769477"],"z":["11219"]}}},
 {"s":"EZRI TEAM","n":[["EZRI TEAM INC",1]],"x":{"irs":{"r":1,"i":["884014696"],"z":["10952"]}}},
 {"s":"EZRY","n":[["EZRY INC",1]],"x":{"irs":{"r":1,"i":["842206000"],"z":["10950"]}}},
-{"s":"EZT HOME IMPROVEMENTS","n":[["EZT HOME IMPROVEMENTS INC.",1]],"x":{"dol":{"r":1,"i":["25-6HPA9-CR"],"z":["11720"]}}},
-{"s":"EZWON EDUCATIONAL INSTITUTE","n":[["EZWON EDUCATIONAL INSTITUTE INC",1]],"x":{"irs":{"r":1,"i":["920994799"],"z":["10475"]}}},
-{"s":"EZZI SOLUTIONS","n":[["Ezzi Solutions Inc.",1]],"x":{"sbs":{"r":1,"i":["388660"],"z":["11590"],"p":["MBE"]}}},
-{"s":"F A BART;ETT TREE EXPERT","n":[["F.A. Bart;ett Tree Expert Company",1]],"x":{"ocp":{"r":1,"a":1280000,"l":"2019-07-30","i":["20190722012"]}}},
-{"s":"F A BARTLET TREE EXPERT","n":[["F. A. BARTLET TREE EXPERT COMPANY",2]],"x":{"ocp":{"r":2,"a":2300000,"l":"2022-12-29","i":["20221219110","20211217112"]}}},
-{"s":"F A BARTLETT TREE EXPERT","n":[["F.A. Bartlett Tree Expert Company",2]],"x":{"ocp":{"r":2,"a":1775000,"l":"2019-07-30","i":["20190722014","20190722034"]}}},
-{"s":"F A D CONTRACTING","n":[["F.A.D. Contracting Corp.",1]],"x":{"sbs":{"r":1,"i":["377629"],"z":["11354"],"p":["MBE","WBE"]}}}
+{"s":"EZT HOME IMPROVEMENTS","n":[["EZT HOME IMPROVEMENTS INC.",1]],"x":{"dol":{"r":1,"i":["25-6HPA9-CR"],"z":["11720"]}}}
 ]}
