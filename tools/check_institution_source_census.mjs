@@ -22,41 +22,38 @@ function rowsForAgency(rows, pattern) {
 }
 
 // Reviewed Checkbook movement for Department of Education. The served count
-// may move from 4,679 to 4,682 only when the contract-id difference is exactly
-// these additions together with exactly these expirations. The 13 additions are
-// registered Checkbook contracts newly observed with registration date 2026-12-02
-// (one is a master-agreement id, MA...). The 10
-// expirations start on 2025-12-03, which is before the 2025-12-04 floor of the
+// may move from 4,682 to 4,678 only when the contract-id difference is exactly
+// these additions together with exactly these expirations. The 8 additions are
+// registered Checkbook contracts newly observed with registration date 2026-12-03
+// (one is a master-agreement id, MA...). The 12
+// expirations start on 2025-12-04, which is before the 2025-12-05 floor of the
 // unchanged 365-day window; each remains a registered Checkbook contract. The
 // 720-hour and 365-day windows are unchanged. Any other difference still refuses.
-// The per-id evidence is docs/evidence/authority-native-procurement/doe-census-2026-12-04/movement.csv.
+// The per-id evidence is docs/evidence/authority-native-procurement/doe-census-2026-12-05/movement.csv.
 export const DOE_REVIEWED_CHECKBOOK_ADDITIONS = Object.freeze([
-  'CT104020273046640',
-  'CT104020273051820',
-  'CT104020273054540',
-  'CT104020273055442',
-  'CT104020273055853',
-  'CT104020273056961',
-  'CT104020273057007',
-  'CT104020273057147',
-  'CT104020279761852',
-  'CT104020279762435',
-  'CT104020279762465',
-  'CT104020279762480',
-  'MA104020279776145',
+  'CT104020273056435',
+  'CT104020273056805',
+  'CT104020273058071',
+  'CT104020273058205',
+  'CT104020273058581',
+  'CT104020279761850',
+  'CT104020279762495',
+  'MA104020279776582',
 ]);
 
 export const DOE_REVIEWED_WINDOW_EXPIRATIONS = Object.freeze([
-  'CT104020263043268',
-  'CT104020263059207',
-  'CT104020263059302',
-  'CT104020263059849',
-  'CT104020263059967',
-  'CT104020263059984',
-  'CT104020263060159',
-  'CT104020263060188',
-  'CT104020263060677',
-  'CT104020263060694',
+  'CT104020263030908',
+  'CT104020263053717',
+  'CT104020263056826',
+  'CT104020263058767',
+  'CT104020263059228',
+  'CT104020263059479',
+  'CT104020263059858',
+  'CT104020263060254',
+  'CT104020263060585',
+  'CT104020263061047',
+  'CT104020263061178',
+  'CT104020263061467',
 ]);
 
 const DOE_AGENCY_PATTERN = /department of education|^education$|education admin|^doe$/i;
@@ -100,7 +97,7 @@ export function doeCensusReviewRecord({ decision, previous, reviewedAt } = {}) {
       reason: `${decision.added.length} newly observed Department of Education Checkbook contracts, and ${decision.removed.length} expirations at the 365-day lower cutoff`,
       added_contract_ids: [...decision.added],
       removed_contract_ids: [...decision.removed],
-      evidence_artifact: 'docs/evidence/authority-native-procurement/doe-census-2026-12-04/movement.csv',
+      evidence_artifact: 'docs/evidence/authority-native-procurement/doe-census-2026-12-05/movement.csv',
     };
   }
   throw new Error(`DOE census review record is not defined for ${decision?.action}`);
