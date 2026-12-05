@@ -1,0 +1,22 @@
+{
+  "schema": "cityscroll.meeting_geography_backfill_manifest.v1",
+  "generation": "refresh-6f3eaa17090f",
+  "built_at": "2026-12-05T18:28:19.871Z",
+  "counts": {
+    "input_rows": 1251,
+    "processed_rows": 1251,
+    "newly_processed": 1251,
+    "resumed_unchanged": 0,
+    "address_bearing_rows": 617,
+    "distinct_address_strings": 223,
+    "by_outcome": {
+      "physical_venue": 279,
+      "subject": 0,
+      "broad_jurisdiction": 426,
+      "virtual": 146,
+      "no_source_address": 186,
+      "unresolved_evidence": 214
+    }
+  },
+  "refresh": true
+}
