@@ -284,7 +284,7 @@
           ],
           "match_key": "epin:26022N0129001",
           "summary": "Award notice · City Record",
-          "observed_at": "2026-12-02T12:35:11.350Z"
+          "observed_at": "2026-12-04T12:29:05.271Z"
         },
         {
           "stage": "registered_contract",
@@ -321,7 +321,7 @@
           "source_system": "city_record",
           "source_id": "city_record:20211117112",
           "source_field": "contract_amount",
-          "observed_at": "2026-12-02T12:35:11.350Z"
+          "observed_at": "2026-12-04T12:29:05.271Z"
         },
         "current": {
           "source_system": "passport_public_contracts",
@@ -621,7 +621,7 @@
           ],
           "match_key": "epin:26022N0077001",
           "summary": "Award notice · City Record",
-          "observed_at": "2026-12-02T12:35:11.350Z"
+          "observed_at": "2026-12-04T12:29:05.271Z"
         },
         {
           "stage": "registered_contract",
@@ -658,7 +658,7 @@
           "source_system": "city_record",
           "source_id": "city_record:20211117111",
           "source_field": "contract_amount",
-          "observed_at": "2026-12-02T12:35:11.350Z"
+          "observed_at": "2026-12-04T12:29:05.271Z"
         },
         "current": {
           "source_system": "passport_public_contracts",
@@ -958,7 +958,7 @@
           ],
           "match_key": "epin:26022N0047001",
           "summary": "Award notice · City Record",
-          "observed_at": "2026-12-02T12:35:11.350Z"
+          "observed_at": "2026-12-04T12:29:05.271Z"
         },
         {
           "stage": "registered_contract",
@@ -995,7 +995,7 @@
           "source_system": "city_record",
           "source_id": "city_record:20220511111",
           "source_field": "contract_amount",
-          "observed_at": "2026-12-02T12:35:11.350Z"
+          "observed_at": "2026-12-04T12:29:05.271Z"
         },
         "current": {
           "source_system": "passport_public_contracts",
@@ -1295,7 +1295,7 @@
           ],
           "match_key": "epin:26021N0693001",
           "summary": "Award notice · City Record",
-          "observed_at": "2026-12-02T12:35:11.350Z"
+          "observed_at": "2026-12-04T12:29:05.271Z"
         },
         {
           "stage": "registered_contract",
@@ -1332,7 +1332,7 @@
           "source_system": "city_record",
           "source_id": "city_record:20211115132",
           "source_field": "contract_amount",
-          "observed_at": "2026-12-02T12:35:11.350Z"
+          "observed_at": "2026-12-04T12:29:05.271Z"
         },
         "current": {
           "source_system": "passport_public_contracts",
@@ -1632,7 +1632,7 @@
           ],
           "match_key": "epin:26021N0732001",
           "summary": "Award notice · City Record",
-          "observed_at": "2026-12-02T12:35:11.350Z"
+          "observed_at": "2026-12-04T12:29:05.271Z"
         },
         {
           "stage": "registered_contract",
@@ -1669,7 +1669,7 @@
           "source_system": "city_record",
           "source_id": "city_record:20220614109",
           "source_field": "contract_amount",
-          "observed_at": "2026-12-02T12:35:11.350Z"
+          "observed_at": "2026-12-04T12:29:05.271Z"
         },
         "current": {
           "source_system": "passport_public_contracts",
@@ -434571,7 +434571,7 @@
       "source_system": "city_record",
       "source_system_id": "20211117112",
       "source_receipt_ref": "materialized:20211117112",
-      "ingested_at": "2026-12-02T12:35:11.350Z",
+      "ingested_at": "2026-12-04T12:29:05.271Z",
       "snapshot": {
         "request_id": "20211117112",
         "start_date": "2021-11-23",
@@ -434617,7 +434617,7 @@
       "source_system": "city_record",
       "source_system_id": "20211117111",
       "source_receipt_ref": "materialized:20211117111",
-      "ingested_at": "2026-12-02T12:35:11.350Z",
+      "ingested_at": "2026-12-04T12:29:05.271Z",
       "snapshot": {
         "request_id": "20211117111",
         "start_date": "2021-11-23",
@@ -434663,7 +434663,7 @@
       "source_system": "city_record",
       "source_system_id": "20220511111",
       "source_receipt_ref": "materialized:20220511111",
-      "ingested_at": "2026-12-02T12:35:11.350Z",
+      "ingested_at": "2026-12-04T12:29:05.271Z",
       "snapshot": {
         "request_id": "20220511111",
         "start_date": "2022-05-17",
@@ -434709,7 +434709,7 @@
       "source_system": "city_record",
       "source_system_id": "20211115132",
       "source_receipt_ref": "materialized:20211115132",
-      "ingested_at": "2026-12-02T12:35:11.350Z",
+      "ingested_at": "2026-12-04T12:29:05.271Z",
       "snapshot": {
         "request_id": "20211115132",
         "start_date": "2021-11-19",
@@ -434755,7 +434755,7 @@
       "source_system": "city_record",
       "source_system_id": "20220614109",
       "source_receipt_ref": "materialized:20220614109",
-      "ingested_at": "2026-12-02T12:35:11.350Z",
+      "ingested_at": "2026-12-04T12:29:05.271Z",
       "snapshot": {
         "request_id": "20220614109",
         "start_date": "2022-06-20",

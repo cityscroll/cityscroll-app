@@ -962,7 +962,7 @@
           ],
           "match_key": "epin:85021P0057014R001",
           "summary": "Award notice · City Record",
-          "observed_at": "2026-12-02T12:35:11.350Z"
+          "observed_at": "2026-12-04T12:29:05.271Z"
         },
         {
           "stage": "registered_contract",
@@ -992,7 +992,7 @@
       ],
       "value_delta": null,
       "related_counts": {
-        "agency_contract_count": 596,
+        "agency_contract_count": 597,
         "vendor_standing": {
           "doing_business": "not_yet_joined",
           "sbs_mwbe": "not_yet_joined",
@@ -1960,7 +1960,7 @@
           ],
           "match_key": "epin:85021P0057017R001",
           "summary": "Award notice · City Record",
-          "observed_at": "2026-12-02T12:35:11.350Z"
+          "observed_at": "2026-12-04T12:29:05.271Z"
         },
         {
           "stage": "registered_contract",
@@ -1990,7 +1990,7 @@
       ],
       "value_delta": null,
       "related_counts": {
-        "agency_contract_count": 596,
+        "agency_contract_count": 597,
         "vendor_standing": {
           "doing_business": "not_yet_joined",
           "sbs_mwbe": "not_yet_joined",
@@ -2958,7 +2958,7 @@
           ],
           "match_key": "epin:85021P0057008R001",
           "summary": "Award notice · City Record",
-          "observed_at": "2026-12-02T12:35:11.350Z"
+          "observed_at": "2026-12-04T12:29:05.271Z"
         },
         {
           "stage": "registered_contract",
@@ -2988,7 +2988,7 @@
       ],
       "value_delta": null,
       "related_counts": {
-        "agency_contract_count": 596,
+        "agency_contract_count": 597,
         "vendor_standing": {
           "doing_business": "not_yet_joined",
           "sbs_mwbe": "not_yet_joined",
@@ -3956,7 +3956,7 @@
           ],
           "match_key": "epin:85021P0057018R001",
           "summary": "Award notice · City Record",
-          "observed_at": "2026-12-02T12:35:11.350Z"
+          "observed_at": "2026-12-04T12:29:05.271Z"
         },
         {
           "stage": "registered_contract",
@@ -3986,7 +3986,7 @@
       ],
       "value_delta": null,
       "related_counts": {
-        "agency_contract_count": 596,
+        "agency_contract_count": 597,
         "vendor_standing": {
           "doing_business": "not_yet_joined",
           "sbs_mwbe": "not_yet_joined",
@@ -4254,7 +4254,7 @@
       ],
       "value_delta": null,
       "related_counts": {
-        "agency_contract_count": 207,
+        "agency_contract_count": 206,
         "vendor_standing": {
           "doing_business": "not_yet_joined",
           "sbs_mwbe": "not_yet_joined",
@@ -4525,7 +4525,7 @@
       ],
       "value_delta": null,
       "related_counts": {
-        "agency_contract_count": 207,
+        "agency_contract_count": 206,
         "vendor_standing": {
           "doing_business": "not_yet_joined",
           "sbs_mwbe": "not_yet_joined",
@@ -4819,7 +4819,7 @@
           ],
           "match_key": "epin:85624P0002008",
           "summary": "Award notice · City Record",
-          "observed_at": "2026-12-02T12:35:11.350Z"
+          "observed_at": "2026-12-04T12:29:05.271Z"
         },
         {
           "stage": "registered_contract",
@@ -5142,7 +5142,7 @@
           ],
           "match_key": "epin:85624P0002009",
           "summary": "Award notice · City Record",
-          "observed_at": "2026-12-02T12:35:11.350Z"
+          "observed_at": "2026-12-04T12:29:05.271Z"
         },
         {
           "stage": "registered_contract",
@@ -5465,7 +5465,7 @@
           ],
           "match_key": "epin:85624P0002016",
           "summary": "Award notice · City Record",
-          "observed_at": "2026-12-02T12:35:11.350Z"
+          "observed_at": "2026-12-04T12:29:05.271Z"
         },
         {
           "stage": "registered_contract",
@@ -57024,7 +57024,7 @@
       "source_system": "city_record",
       "source_system_id": "20260122005",
       "source_receipt_ref": "materialized:20260122005",
-      "ingested_at": "2026-12-02T12:35:11.350Z",
+      "ingested_at": "2026-12-04T12:29:05.271Z",
       "snapshot": {
         "request_id": "20260122005",
         "start_date": "2026-01-28",
@@ -57116,7 +57116,7 @@
       "source_system": "city_record",
       "source_system_id": "20260217003",
       "source_receipt_ref": "materialized:20260217003",
-      "ingested_at": "2026-12-02T12:35:11.350Z",
+      "ingested_at": "2026-12-04T12:29:05.271Z",
       "snapshot": {
         "request_id": "20260217003",
         "start_date": "2026-02-23",
@@ -57208,7 +57208,7 @@
       "source_system": "city_record",
       "source_system_id": "20260217002",
       "source_receipt_ref": "materialized:20260217002",
-      "ingested_at": "2026-12-02T12:35:11.350Z",
+      "ingested_at": "2026-12-04T12:29:05.271Z",
       "snapshot": {
         "request_id": "20260217002",
         "start_date": "2026-02-23",
@@ -57300,7 +57300,7 @@
       "source_system": "city_record",
       "source_system_id": "20260319009",
       "source_receipt_ref": "materialized:20260319009",
-      "ingested_at": "2026-12-02T12:35:11.350Z",
+      "ingested_at": "2026-12-04T12:29:05.271Z",
       "snapshot": {
         "request_id": "20260319009",
         "start_date": "2026-03-25",
@@ -57437,7 +57437,7 @@
       "source_system": "city_record",
       "source_system_id": "20250317008",
       "source_receipt_ref": "materialized:20250317008",
-      "ingested_at": "2026-12-02T12:35:11.350Z",
+      "ingested_at": "2026-12-04T12:29:05.271Z",
       "snapshot": {
         "request_id": "20250317008",
         "start_date": "2025-03-21",
@@ -57484,7 +57484,7 @@
       "source_system": "city_record",
       "source_system_id": "20250324007",
       "source_receipt_ref": "materialized:20250324007",
-      "ingested_at": "2026-12-02T12:35:11.350Z",
+      "ingested_at": "2026-12-04T12:29:05.271Z",
       "snapshot": {
         "request_id": "20250324007",
         "start_date": "2025-03-28",
@@ -57531,7 +57531,7 @@
       "source_system": "city_record",
       "source_system_id": "20250317007",
       "source_receipt_ref": "materialized:20250317007",
-      "ingested_at": "2026-12-02T12:35:11.350Z",
+      "ingested_at": "2026-12-04T12:29:05.271Z",
       "snapshot": {
         "request_id": "20250317007",
         "start_date": "2025-03-21",

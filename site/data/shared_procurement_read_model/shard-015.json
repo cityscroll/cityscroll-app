@@ -6,6 +6,329 @@
     {
       "object_type": "procurement",
       "schema": "cityscroll.procurement_object.v1",
+      "procurement_id": "procurement:contract:CT185820258804224",
+      "canonical_id": "procurement:contract:CT185820258804224",
+      "source_observation_refs": [
+        "city_record:20241122018",
+        "passport_public_contracts:contract:85824W0132001:5188063"
+      ],
+      "stages": [
+        {
+          "stage": "award",
+          "source_observation_refs": [
+            "city_record:20241122018"
+          ]
+        },
+        {
+          "stage": "registered",
+          "source_observation_refs": [
+            "passport_public_contracts:contract:85824W0132001:5188063"
+          ]
+        }
+      ],
+      "identity_keys": {
+        "contract_ids": [
+          "CT185820258804224"
+        ],
+        "epins": [
+          "85824W0132001"
+        ]
+      },
+      "passport_action_family": {
+        "family_key": "CT1-858-20258804224",
+        "actions": [
+          {
+            "ctr_id": "5188063",
+            "epin": "85824W0132001",
+            "contract_id": "CT1-858-20258804224",
+            "action_key": "85824W0132001",
+            "action_family_key": "CT1-858-20258804224",
+            "action_role": "base",
+            "contract_type": null,
+            "source_date": "11/20/2024"
+          }
+        ]
+      },
+      "institution_keys": {
+        "publisher_institution_ids": [],
+        "procuring_institution_ids": [],
+        "source_agency_labels": []
+      },
+      "identity_edges": [
+        {
+          "schema": "cityscroll.procurement_identity_edge.v1",
+          "status": "accepted",
+          "source_observation_ref": "passport_public_contracts:contract:85824W0132001:5188063",
+          "procurement_id": "procurement:contract:CT185820258804224",
+          "basis": "exact_contract_id",
+          "matched_value": "CT185820258804224"
+        }
+      ],
+      "lifecycle": null,
+      "compatibility": {
+        "canonical_href": "/procurements/procurement%3Acontract%3ACT185820258804224",
+        "city_record_notice_hrefs": [
+          "/notices/20241122018"
+        ]
+      },
+      "process_events": [
+        {
+          "schema": "cityscroll.procurement_process_event.v1",
+          "version": 1,
+          "procurement_id": "procurement:contract:CT185820258804224",
+          "event_id": "procurement:contract:CT185820258804224:passport_public_contracts:contract:85824W0132001:5188063:registered",
+          "state": "registered",
+          "publisher_state": "Registered",
+          "state_basis": "explicit",
+          "date_basis": "registration",
+          "effective_at": "2024-11-20",
+          "source_system": "passport_public_contracts",
+          "source_observation_ref": "passport_public_contracts:contract:85824W0132001:5188063",
+          "source_receipt_ref": "materialized:contract:85824W0132001:5188063",
+          "metadata": {
+            "publisher_field": "status",
+            "publisher_identifier": "CT1-858-20258804224",
+            "evidence_href": "https://a0333-passportpublic.nyc.gov/contracts.html",
+            "evidence_label": "PASSPort Public contracts",
+            "date_basis": "registration",
+            "source_receipt_ref": "materialized:contract:85824W0132001:5188063"
+          }
+        },
+        {
+          "schema": "cityscroll.procurement_process_event.v1",
+          "version": 1,
+          "procurement_id": "procurement:contract:CT185820258804224",
+          "event_id": "procurement:contract:CT185820258804224:city_record:20241122018:award",
+          "state": "award",
+          "publisher_state": "Award",
+          "state_basis": "explicit",
+          "date_basis": "publication",
+          "effective_at": "2024-11-29",
+          "source_system": "city_record",
+          "source_observation_ref": "city_record:20241122018",
+          "source_receipt_ref": "materialized:20241122018",
+          "metadata": {
+            "publisher_field": "type_of_notice_description",
+            "publisher_identifier": "20241122018",
+            "evidence_href": "/notices/20241122018",
+            "evidence_label": "City Record notice",
+            "date_basis": "publication",
+            "source_receipt_ref": "materialized:20241122018"
+          }
+        }
+      ],
+      "procurement_source_lookup_receipt": {
+        "schema": "cityscroll.procurement_source_lookup_receipt.v1",
+        "version": 1,
+        "procurement_id": "procurement:contract:CT185820258804224",
+        "generated_at": "2026-12-04T15:22:58.413Z",
+        "sources": [
+          {
+            "source_system": "city_record",
+            "applicability": "applicable",
+            "state": "corroborated",
+            "queried_keys": [
+              "85824W0132001",
+              "CT185820258804224"
+            ],
+            "matched_source_observation_refs": [
+              "city_record:20241122018"
+            ],
+            "matched_analytical_row_refs": [],
+            "basis": "exact_retained_observation_key",
+            "snapshot_vintage": null,
+            "key_normalization": "uppercase alphanumeric characters",
+            "usable_key_count": null,
+            "population": null,
+            "denominator": null,
+            "source_acquisition_at": null,
+            "matched_identity_keys": [
+              "epin:85824W0132001"
+            ],
+            "lookup_as_of": "2026-12-04T15:22:58.413Z"
+          },
+          {
+            "source_system": "passport_public_contracts",
+            "applicability": "applicable",
+            "state": "corroborated",
+            "queried_keys": [
+              "85824W0132001",
+              "CT185820258804224"
+            ],
+            "matched_source_observation_refs": [
+              "passport_public_contracts:contract:85824W0132001:5188063"
+            ],
+            "matched_analytical_row_refs": [],
+            "basis": "exact_retained_observation_key",
+            "snapshot_vintage": null,
+            "key_normalization": "uppercase alphanumeric characters",
+            "usable_key_count": null,
+            "population": null,
+            "denominator": null,
+            "source_acquisition_at": null,
+            "matched_identity_keys": [
+              "contract:CT185820258804224"
+            ],
+            "lookup_as_of": "2026-12-04T15:22:58.413Z"
+          },
+          {
+            "source_system": "passport_public_rfx",
+            "applicability": "applicable",
+            "state": "unavailable",
+            "queried_keys": [
+              "85824W0132001"
+            ],
+            "matched_source_observation_refs": [],
+            "matched_analytical_row_refs": [],
+            "basis": "materialization_unavailable",
+            "snapshot_vintage": null,
+            "key_normalization": "uppercase alphanumeric characters",
+            "usable_key_count": null,
+            "population": null,
+            "denominator": null,
+            "source_acquisition_at": null
+          },
+          {
+            "source_system": "checkbook_contracts",
+            "applicability": "applicable",
+            "state": "corroborated",
+            "queried_keys": [
+              "85824W0132001",
+              "CT185820258804224"
+            ],
+            "matched_source_observation_refs": [],
+            "matched_analytical_row_refs": [
+              "checkbook_contracts:row:CT185820258804224"
+            ],
+            "basis": "exact_prime_contract_id",
+            "snapshot_vintage": "2026-12-04",
+            "key_normalization": "uppercase alphanumeric characters",
+            "usable_key_count": 30291,
+            "population": null,
+            "denominator": 30291,
+            "source_acquisition_at": "2026-12-04T15:22:58.413Z",
+            "matched_identity_keys": [
+              "contract:CT185820258804224"
+            ],
+            "lookup_as_of": "2026-12-04T15:22:58.413Z"
+          },
+          {
+            "source_system": "checkbook_spending",
+            "applicability": "applicable",
+            "state": "checked-no-match",
+            "queried_keys": [
+              "CT185820258804224"
+            ],
+            "matched_source_observation_refs": [],
+            "matched_analytical_row_refs": [],
+            "basis": "exact_prime_contract_document_relationship",
+            "snapshot_vintage": "2026-12-04T15:23:06.860Z",
+            "key_normalization": "uppercase alphanumeric characters",
+            "usable_key_count": 0,
+            "population": null,
+            "denominator": null,
+            "source_acquisition_at": "2026-12-04T15:23:06.860Z",
+            "matched_identity_keys": [],
+            "lookup_as_of": "2026-12-04T15:23:06.860Z"
+          },
+          {
+            "source_system": "nys_abo_awards",
+            "applicability": "not-applicable",
+            "state": "not-applicable",
+            "queried_keys": [
+              "85824W0132001",
+              "CT185820258804224"
+            ],
+            "matched_source_observation_refs": [],
+            "matched_analytical_row_refs": [],
+            "basis": null,
+            "snapshot_vintage": null,
+            "key_normalization": "uppercase alphanumeric characters",
+            "usable_key_count": null,
+            "population": null,
+            "denominator": null,
+            "source_acquisition_at": null
+          }
+        ]
+      },
+      "raw_title": "IR LAB TECH REFRESH (MISCELLANEOUS)_20240201735",
+      "display_title": "Ir Lab Tech Refresh (Miscellaneous)_20240201735",
+      "identifiers": {
+        "pin": "85824W0132001",
+        "epin": "85824W0132001",
+        "contract_id": "CT185820258804224",
+        "request_id": "20241122018"
+      },
+      "lifecycle_stages": [
+        {
+          "stage": "plan",
+          "status": "not_observed",
+          "amount": null,
+          "date": null,
+          "source_ids": [],
+          "match_key": null,
+          "summary": "Not observed"
+        },
+        {
+          "stage": "solicitation",
+          "status": "not_observed",
+          "amount": null,
+          "date": null,
+          "source_ids": [],
+          "match_key": null,
+          "summary": "Not observed"
+        },
+        {
+          "stage": "award",
+          "status": "observed",
+          "amount": 21285,
+          "date": "2024-11-29",
+          "source_ids": [
+            "city_record:20241122018"
+          ],
+          "match_key": "epin:85824W0132001",
+          "summary": "Award notice · City Record",
+          "observed_at": "2026-12-04T12:29:05.271Z"
+        },
+        {
+          "stage": "registered_contract",
+          "status": "observed",
+          "amount": 21285,
+          "date": "2024-11-20",
+          "source_ids": [
+            "passport_public_contracts:contract:85824W0132001:5188063"
+          ],
+          "match_key": "contract:CT185820258804224",
+          "summary": "Registered · PASSPort Public contracts",
+          "observed_at": "2026-12-04T15:22:58.413Z"
+        },
+        {
+          "stage": "payments",
+          "status": "observed",
+          "amount": 21285,
+          "date": null,
+          "source_ids": [
+            "passport_public_contracts:contract:85824W0132001:5188063"
+          ],
+          "match_key": "contract:CT185820258804224",
+          "summary": "Payments · PASSPort Public contracts",
+          "observed_at": "2026-12-04T15:22:58.413Z"
+        }
+      ],
+      "value_delta": null,
+      "related_counts": {
+        "agency_contract_count": 513,
+        "vendor_standing": {
+          "doing_business": "not_yet_joined",
+          "sbs_mwbe": "not_yet_joined",
+          "sca": "not_yet_joined",
+          "nys_dol": "not_yet_joined"
+        }
+      }
+    },
+    {
+      "object_type": "procurement",
+      "schema": "cityscroll.procurement_object.v1",
       "procurement_id": "procurement:contract:CT185820258804267",
       "canonical_id": "procurement:contract:CT185820258804267",
       "source_observation_refs": [
@@ -288,7 +611,7 @@
           ],
           "match_key": "epin:85825W0049001",
           "summary": "Award notice · City Record",
-          "observed_at": "2026-12-02T12:35:11.350Z"
+          "observed_at": "2026-12-04T12:29:05.271Z"
         },
         {
           "stage": "registered_contract",
@@ -325,7 +648,7 @@
           "source_system": "city_record",
           "source_id": "city_record:20241122032",
           "source_field": "contract_amount",
-          "observed_at": "2026-12-02T12:35:11.350Z"
+          "observed_at": "2026-12-04T12:29:05.271Z"
         },
         "current": {
           "source_system": "passport_public_contracts",
@@ -629,7 +952,7 @@
           ],
           "match_key": "epin:85824W0164001",
           "summary": "Award notice · City Record",
-          "observed_at": "2026-12-02T12:35:11.350Z"
+          "observed_at": "2026-12-04T12:29:05.271Z"
         },
         {
           "stage": "registered_contract",
@@ -666,7 +989,7 @@
           "source_system": "city_record",
           "source_id": "city_record:20241121038",
           "source_field": "contract_amount",
-          "observed_at": "2026-12-02T12:35:11.350Z"
+          "observed_at": "2026-12-04T12:29:05.271Z"
         },
         "current": {
           "source_system": "passport_public_contracts",
@@ -966,7 +1289,7 @@
           ],
           "match_key": "epin:85825W0048001",
           "summary": "Award notice · City Record",
-          "observed_at": "2026-12-02T12:35:11.350Z"
+          "observed_at": "2026-12-04T12:29:05.271Z"
         },
         {
           "stage": "registered_contract",
@@ -1289,7 +1612,7 @@
           ],
           "match_key": "epin:85825W0063001",
           "summary": "Award notice · City Record",
-          "observed_at": "2026-12-02T12:35:11.350Z"
+          "observed_at": "2026-12-04T12:29:05.271Z"
         },
         {
           "stage": "registered_contract",
@@ -1612,7 +1935,7 @@
           ],
           "match_key": "epin:85825W0046001",
           "summary": "Award notice · City Record",
-          "observed_at": "2026-12-02T12:35:11.350Z"
+          "observed_at": "2026-12-04T12:29:05.271Z"
         },
         {
           "stage": "registered_contract",
@@ -1649,7 +1972,7 @@
           "source_system": "city_record",
           "source_id": "city_record:20241210042",
           "source_field": "contract_amount",
-          "observed_at": "2026-12-02T12:35:11.350Z"
+          "observed_at": "2026-12-04T12:29:05.271Z"
         },
         "current": {
           "source_system": "passport_public_contracts",
@@ -1953,7 +2276,7 @@
           ],
           "match_key": "epin:85825W0065001",
           "summary": "Award notice · City Record",
-          "observed_at": "2026-12-02T12:35:11.350Z"
+          "observed_at": "2026-12-04T12:29:05.271Z"
         },
         {
           "stage": "registered_contract",
@@ -2276,7 +2599,7 @@
           ],
           "match_key": "epin:85825W0052001",
           "summary": "Award notice · City Record",
-          "observed_at": "2026-12-02T12:35:11.350Z"
+          "observed_at": "2026-12-04T12:29:05.271Z"
         },
         {
           "stage": "registered_contract",
@@ -2599,7 +2922,7 @@
           ],
           "match_key": "epin:85825W0070001",
           "summary": "Award notice · City Record",
-          "observed_at": "2026-12-02T12:35:11.350Z"
+          "observed_at": "2026-12-04T12:29:05.271Z"
         },
         {
           "stage": "registered_contract",
@@ -2922,7 +3245,7 @@
           ],
           "match_key": "epin:85825W0069001",
           "summary": "Award notice · City Record",
-          "observed_at": "2026-12-02T12:35:11.350Z"
+          "observed_at": "2026-12-04T12:29:05.271Z"
         },
         {
           "stage": "registered_contract",
@@ -3245,7 +3568,7 @@
           ],
           "match_key": "epin:85825O0002001",
           "summary": "Award notice · City Record",
-          "observed_at": "2026-12-02T12:35:11.350Z"
+          "observed_at": "2026-12-04T12:29:05.271Z"
         },
         {
           "stage": "registered_contract",
@@ -3568,7 +3891,7 @@
           ],
           "match_key": "epin:85825W0061001",
           "summary": "Award notice · City Record",
-          "observed_at": "2026-12-02T12:35:11.350Z"
+          "observed_at": "2026-12-04T12:29:05.271Z"
         },
         {
           "stage": "registered_contract",
@@ -3891,7 +4214,7 @@
           ],
           "match_key": "epin:85825W0060001",
           "summary": "Award notice · City Record",
-          "observed_at": "2026-12-02T12:35:11.350Z"
+          "observed_at": "2026-12-04T12:29:05.271Z"
         },
         {
           "stage": "registered_contract",
@@ -4214,7 +4537,7 @@
           ],
           "match_key": "epin:85825W0079001",
           "summary": "Award notice · City Record",
-          "observed_at": "2026-12-02T12:35:11.350Z"
+          "observed_at": "2026-12-04T12:29:05.271Z"
         },
         {
           "stage": "registered_contract",
@@ -4537,7 +4860,7 @@
           ],
           "match_key": "epin:85825W0075001",
           "summary": "Award notice · City Record",
-          "observed_at": "2026-12-02T12:35:11.350Z"
+          "observed_at": "2026-12-04T12:29:05.271Z"
         },
         {
           "stage": "registered_contract",
@@ -163394,7 +163717,7 @@
       ],
       "value_delta": null,
       "related_counts": {
-        "agency_contract_count": 46,
+        "agency_contract_count": 44,
         "vendor_standing": {
           "doing_business": "not_yet_joined",
           "sbs_mwbe": "not_yet_joined",
@@ -163662,7 +163985,7 @@
       ],
       "value_delta": null,
       "related_counts": {
-        "agency_contract_count": 46,
+        "agency_contract_count": 44,
         "vendor_standing": {
           "doing_business": "not_yet_joined",
           "sbs_mwbe": "not_yet_joined",
@@ -163930,7 +164253,7 @@
       ],
       "value_delta": null,
       "related_counts": {
-        "agency_contract_count": 46,
+        "agency_contract_count": 44,
         "vendor_standing": {
           "doing_business": "not_yet_joined",
           "sbs_mwbe": "not_yet_joined",
@@ -164198,7 +164521,7 @@
       ],
       "value_delta": null,
       "related_counts": {
-        "agency_contract_count": 46,
+        "agency_contract_count": 44,
         "vendor_standing": {
           "doing_business": "not_yet_joined",
           "sbs_mwbe": "not_yet_joined",
@@ -164466,7 +164789,7 @@
       ],
       "value_delta": null,
       "related_counts": {
-        "agency_contract_count": 46,
+        "agency_contract_count": 44,
         "vendor_standing": {
           "doing_business": "not_yet_joined",
           "sbs_mwbe": "not_yet_joined",
@@ -164734,7 +165057,7 @@
       ],
       "value_delta": null,
       "related_counts": {
-        "agency_contract_count": 46,
+        "agency_contract_count": 44,
         "vendor_standing": {
           "doing_business": "not_yet_joined",
           "sbs_mwbe": "not_yet_joined",
@@ -165002,7 +165325,7 @@
       ],
       "value_delta": null,
       "related_counts": {
-        "agency_contract_count": 46,
+        "agency_contract_count": 44,
         "vendor_standing": {
           "doing_business": "not_yet_joined",
           "sbs_mwbe": "not_yet_joined",
@@ -165270,7 +165593,7 @@
       ],
       "value_delta": null,
       "related_counts": {
-        "agency_contract_count": 46,
+        "agency_contract_count": 44,
         "vendor_standing": {
           "doing_business": "not_yet_joined",
           "sbs_mwbe": "not_yet_joined",
@@ -165538,7 +165861,7 @@
       ],
       "value_delta": null,
       "related_counts": {
-        "agency_contract_count": 46,
+        "agency_contract_count": 44,
         "vendor_standing": {
           "doing_business": "not_yet_joined",
           "sbs_mwbe": "not_yet_joined",
@@ -416902,334 +417225,62 @@
           "nys_dol": "not_yet_joined"
         }
       }
-    },
-    {
-      "object_type": "procurement",
-      "schema": "cityscroll.procurement_object.v1",
-      "procurement_id": "procurement:contract:MA185720238805363",
-      "canonical_id": "procurement:contract:MA185720238805363",
-      "source_observation_refs": [
-        "city_record:20230118103",
-        "passport_public_contracts:contract:85722B0169001:4774389"
-      ],
-      "stages": [
-        {
-          "stage": "award",
-          "source_observation_refs": [
-            "city_record:20230118103"
-          ]
-        },
-        {
-          "stage": "registered",
-          "source_observation_refs": [
-            "passport_public_contracts:contract:85722B0169001:4774389"
-          ]
-        }
-      ],
-      "identity_keys": {
-        "contract_ids": [
-          "MA185720238805363"
-        ],
-        "epins": [
-          "85722B0169001"
-        ]
-      },
-      "passport_action_family": {
-        "family_key": "MA1-857-20238805363",
-        "actions": [
-          {
-            "ctr_id": "4774389",
-            "epin": "85722B0169001",
-            "contract_id": "MA1-857-20238805363",
-            "action_key": "85722B0169001",
-            "action_family_key": "MA1-857-20238805363",
-            "action_role": "base",
-            "contract_type": null,
-            "source_date": "01/17/2023"
-          }
-        ]
-      },
-      "institution_keys": {
-        "publisher_institution_ids": [],
-        "procuring_institution_ids": [],
-        "source_agency_labels": []
-      },
-      "identity_edges": [
-        {
-          "schema": "cityscroll.procurement_identity_edge.v1",
-          "status": "accepted",
-          "source_observation_ref": "passport_public_contracts:contract:85722B0169001:4774389",
-          "procurement_id": "procurement:contract:MA185720238805363",
-          "basis": "exact_contract_id",
-          "matched_value": "MA185720238805363"
-        }
-      ],
-      "lifecycle": null,
-      "compatibility": {
-        "canonical_href": "/procurements/procurement%3Acontract%3AMA185720238805363",
-        "city_record_notice_hrefs": [
-          "/notices/20230118103"
-        ]
-      },
-      "process_events": [
-        {
-          "schema": "cityscroll.procurement_process_event.v1",
-          "version": 1,
-          "procurement_id": "procurement:contract:MA185720238805363",
-          "event_id": "procurement:contract:MA185720238805363:passport_public_contracts:contract:85722B0169001:4774389:registered",
-          "state": "registered",
-          "publisher_state": "Registered",
-          "state_basis": "explicit",
-          "date_basis": "registration",
-          "effective_at": "2023-01-17",
-          "source_system": "passport_public_contracts",
-          "source_observation_ref": "passport_public_contracts:contract:85722B0169001:4774389",
-          "source_receipt_ref": "materialized:contract:85722B0169001:4774389",
-          "metadata": {
-            "publisher_field": "status",
-            "publisher_identifier": "MA1-857-20238805363",
-            "evidence_href": "https://a0333-passportpublic.nyc.gov/contracts.html",
-            "evidence_label": "PASSPort Public contracts",
-            "date_basis": "registration",
-            "source_receipt_ref": "materialized:contract:85722B0169001:4774389"
-          }
-        },
-        {
-          "schema": "cityscroll.procurement_process_event.v1",
-          "version": 1,
-          "procurement_id": "procurement:contract:MA185720238805363",
-          "event_id": "procurement:contract:MA185720238805363:city_record:20230118103:award",
-          "state": "award",
-          "publisher_state": "Award",
-          "state_basis": "explicit",
-          "date_basis": "publication",
-          "effective_at": "2023-01-24",
-          "source_system": "city_record",
-          "source_observation_ref": "city_record:20230118103",
-          "source_receipt_ref": "materialized:20230118103",
-          "metadata": {
-            "publisher_field": "type_of_notice_description",
-            "publisher_identifier": "20230118103",
-            "evidence_href": "/notices/20230118103",
-            "evidence_label": "City Record notice",
-            "date_basis": "publication",
-            "source_receipt_ref": "materialized:20230118103"
-          }
-        }
-      ],
-      "procurement_source_lookup_receipt": {
-        "schema": "cityscroll.procurement_source_lookup_receipt.v1",
-        "version": 1,
-        "procurement_id": "procurement:contract:MA185720238805363",
-        "generated_at": "2026-12-04T15:22:58.413Z",
-        "sources": [
-          {
-            "source_system": "city_record",
-            "applicability": "applicable",
-            "state": "corroborated",
-            "queried_keys": [
-              "85722B0169001",
-              "MA185720238805363"
-            ],
-            "matched_source_observation_refs": [
-              "city_record:20230118103"
-            ],
-            "matched_analytical_row_refs": [],
-            "basis": "exact_retained_observation_key",
-            "snapshot_vintage": null,
-            "key_normalization": "uppercase alphanumeric characters",
-            "usable_key_count": null,
-            "population": null,
-            "denominator": null,
-            "source_acquisition_at": null,
-            "matched_identity_keys": [
-              "epin:85722B0169001"
-            ],
-            "lookup_as_of": "2026-12-04T15:22:58.413Z"
-          },
-          {
-            "source_system": "passport_public_contracts",
-            "applicability": "applicable",
-            "state": "corroborated",
-            "queried_keys": [
-              "85722B0169001",
-              "MA185720238805363"
-            ],
-            "matched_source_observation_refs": [
-              "passport_public_contracts:contract:85722B0169001:4774389"
-            ],
-            "matched_analytical_row_refs": [],
-            "basis": "exact_retained_observation_key",
-            "snapshot_vintage": null,
-            "key_normalization": "uppercase alphanumeric characters",
-            "usable_key_count": null,
-            "population": null,
-            "denominator": null,
-            "source_acquisition_at": null,
-            "matched_identity_keys": [
-              "contract:MA185720238805363"
-            ],
-            "lookup_as_of": "2026-12-04T15:22:58.413Z"
-          },
-          {
-            "source_system": "passport_public_rfx",
-            "applicability": "applicable",
-            "state": "unavailable",
-            "queried_keys": [
-              "85722B0169001"
-            ],
-            "matched_source_observation_refs": [],
-            "matched_analytical_row_refs": [],
-            "basis": "materialization_unavailable",
-            "snapshot_vintage": null,
-            "key_normalization": "uppercase alphanumeric characters",
-            "usable_key_count": null,
-            "population": null,
-            "denominator": null,
-            "source_acquisition_at": null
-          },
-          {
-            "source_system": "checkbook_contracts",
-            "applicability": "applicable",
-            "state": "checked-no-match",
-            "queried_keys": [
-              "85722B0169001",
-              "MA185720238805363"
-            ],
-            "matched_source_observation_refs": [],
-            "matched_analytical_row_refs": [],
-            "basis": "exact_prime_contract_id",
-            "snapshot_vintage": "2026-12-04",
-            "key_normalization": "uppercase alphanumeric characters",
-            "usable_key_count": 30291,
-            "population": null,
-            "denominator": 30291,
-            "source_acquisition_at": "2026-12-04T15:22:58.413Z",
-            "matched_identity_keys": [],
-            "lookup_as_of": "2026-12-04T15:22:58.413Z"
-          },
-          {
-            "source_system": "checkbook_spending",
-            "applicability": "applicable",
-            "state": "checked-no-match",
-            "queried_keys": [
-              "MA185720238805363"
-            ],
-            "matched_source_observation_refs": [],
-            "matched_analytical_row_refs": [],
-            "basis": "exact_prime_contract_document_relationship",
-            "snapshot_vintage": "2026-12-04T15:23:06.860Z",
-            "key_normalization": "uppercase alphanumeric characters",
-            "usable_key_count": 0,
-            "population": null,
-            "denominator": null,
-            "source_acquisition_at": "2026-12-04T15:23:06.860Z",
-            "matched_identity_keys": [],
-            "lookup_as_of": "2026-12-04T15:23:06.860Z"
-          },
-          {
-            "source_system": "nys_abo_awards",
-            "applicability": "applicable",
-            "state": "unavailable",
-            "queried_keys": [
-              "85722B0169001",
-              "MA185720238805363"
-            ],
-            "matched_source_observation_refs": [],
-            "matched_analytical_row_refs": [],
-            "basis": "materialization_unavailable",
-            "snapshot_vintage": null,
-            "key_normalization": "uppercase alphanumeric characters",
-            "usable_key_count": null,
-            "population": null,
-            "denominator": null,
-            "source_acquisition_at": null
-          }
-        ]
-      },
-      "raw_title": "Maxco Chains and Components (Brand Specific)",
-      "display_title": "Maxco Chains and Components (Brand Specific)",
-      "identifiers": {
-        "pin": "85722B0169001",
-        "epin": "85722B0169001",
-        "contract_id": "MA185720238805363",
-        "request_id": "20230118103"
-      },
-      "lifecycle_stages": [
-        {
-          "stage": "plan",
-          "status": "not_observed",
-          "amount": null,
-          "date": null,
-          "source_ids": [],
-          "match_key": null,
-          "summary": "Not observed"
-        },
-        {
-          "stage": "solicitation",
-          "status": "not_observed",
-          "amount": null,
-          "date": null,
-          "source_ids": [],
-          "match_key": null,
-          "summary": "Not observed"
-        },
-        {
-          "stage": "award",
-          "status": "observed",
-          "amount": 2698738.2,
-          "date": "2023-01-24",
-          "source_ids": [
-            "city_record:20230118103"
-          ],
-          "match_key": "epin:85722B0169001",
-          "summary": "Award notice · City Record",
-          "observed_at": "2026-12-02T12:35:11.350Z"
-        },
-        {
-          "stage": "registered_contract",
-          "status": "observed",
-          "amount": 2698738.2,
-          "date": "2023-01-17",
-          "source_ids": [
-            "passport_public_contracts:contract:85722B0169001:4774389"
-          ],
-          "match_key": "contract:MA185720238805363",
-          "summary": "Registered · PASSPort Public contracts",
-          "observed_at": "2026-12-04T15:22:58.413Z"
-        },
-        {
-          "stage": "payments",
-          "status": "observed",
-          "amount": 0,
-          "date": null,
-          "source_ids": [
-            "passport_public_contracts:contract:85722B0169001:4774389"
-          ],
-          "match_key": "contract:MA185720238805363",
-          "summary": "Payments · PASSPort Public contracts",
-          "observed_at": "2026-12-04T15:22:58.413Z"
-        }
-      ],
-      "value_delta": null,
-      "related_counts": {
-        "agency_contract_count": 1155,
-        "vendor_standing": {
-          "doing_business": "not_yet_joined",
-          "sbs_mwbe": "not_yet_joined",
-          "sca": "not_yet_joined",
-          "nys_dol": "not_yet_joined"
-        }
-      }
     }
   ],
   "observations": [
+    {
+      "source_observation_ref": "city_record:20241122018",
+      "source_system": "city_record",
+      "source_system_id": "20241122018",
+      "source_receipt_ref": "materialized:20241122018",
+      "ingested_at": "2026-12-04T12:29:05.271Z",
+      "snapshot": {
+        "request_id": "20241122018",
+        "start_date": "2024-11-29",
+        "agency_name": "Information Technology and Telecommunications",
+        "type_of_notice_description": "Award",
+        "short_title": "IR LAB TECH REFRESH (MISCELLANEOUS)_20240201735",
+        "pin": "85824W0132001",
+        "contract_amount": "21285",
+        "vendor_name": "Itegix LLC"
+      }
+    },
+    {
+      "source_observation_ref": "passport_public_contracts:contract:85824W0132001:5188063",
+      "source_system": "passport_public_contracts",
+      "source_system_id": "contract:85824W0132001:5188063",
+      "source_receipt_ref": "materialized:contract:85824W0132001:5188063",
+      "ingested_at": "2026-12-04T15:22:58.413Z",
+      "snapshot": {
+        "ctr_id": "5188063",
+        "epin": "85824W0132001",
+        "epin_norm": "85824W0132001",
+        "contract_id": "CT1-858-20258804224",
+        "agency": "DEPARTMENT OF INFORMATION TECHNOLOGY AND TELECOMMUNICATIONS",
+        "vendor": "ITEGIX LLC",
+        "status": "Registered",
+        "award_amount": 21285,
+        "current_amount": 21285,
+        "encumbered_amount": 21285,
+        "paid_amount": 21285,
+        "start_date": "05/01/2024",
+        "end_date": "06/30/2025",
+        "registration_date": "11/20/2024",
+        "title": "IR LAB TECH REFRESH",
+        "procurement_method": "MWBE Non Competitive Small Purchase",
+        "program": "Citywide Cybersecurity",
+        "industry": "Goods - IT Related",
+        "action_key": "85824W0132001",
+        "action_family_key": "CT1-858-20258804224",
+        "action_role": "base"
+      }
+    },
     {
       "source_observation_ref": "city_record:20241122032",
       "source_system": "city_record",
       "source_system_id": "20241122032",
       "source_receipt_ref": "materialized:20241122032",
-      "ingested_at": "2026-12-02T12:35:11.350Z",
+      "ingested_at": "2026-12-04T12:29:05.271Z",
       "snapshot": {
         "request_id": "20241122032",
         "start_date": "2024-12-02",
@@ -417276,7 +417327,7 @@
       "source_system": "city_record",
       "source_system_id": "20241121038",
       "source_receipt_ref": "materialized:20241121038",
-      "ingested_at": "2026-12-02T12:35:11.350Z",
+      "ingested_at": "2026-12-04T12:29:05.271Z",
       "snapshot": {
         "request_id": "20241121038",
         "start_date": "2024-11-29",
@@ -417323,7 +417374,7 @@
       "source_system": "city_record",
       "source_system_id": "20241126013",
       "source_receipt_ref": "materialized:20241126013",
-      "ingested_at": "2026-12-02T12:35:11.350Z",
+      "ingested_at": "2026-12-04T12:29:05.271Z",
       "snapshot": {
         "request_id": "20241126013",
         "start_date": "2024-12-03",
@@ -417370,7 +417421,7 @@
       "source_system": "city_record",
       "source_system_id": "20241205023",
       "source_receipt_ref": "materialized:20241205023",
-      "ingested_at": "2026-12-02T12:35:11.350Z",
+      "ingested_at": "2026-12-04T12:29:05.271Z",
       "snapshot": {
         "request_id": "20241205023",
         "start_date": "2024-12-11",
@@ -417417,7 +417468,7 @@
       "source_system": "city_record",
       "source_system_id": "20241210042",
       "source_receipt_ref": "materialized:20241210042",
-      "ingested_at": "2026-12-02T12:35:11.350Z",
+      "ingested_at": "2026-12-04T12:29:05.271Z",
       "snapshot": {
         "request_id": "20241210042",
         "start_date": "2024-12-17",
@@ -417464,7 +417515,7 @@
       "source_system": "city_record",
       "source_system_id": "20241220038",
       "source_receipt_ref": "materialized:20241220038",
-      "ingested_at": "2026-12-02T12:35:11.350Z",
+      "ingested_at": "2026-12-04T12:29:05.271Z",
       "snapshot": {
         "request_id": "20241220038",
         "start_date": "2024-12-30",
@@ -417511,7 +417562,7 @@
       "source_system": "city_record",
       "source_system_id": "20250211027",
       "source_receipt_ref": "materialized:20250211027",
-      "ingested_at": "2026-12-02T12:35:11.350Z",
+      "ingested_at": "2026-12-04T12:29:05.271Z",
       "snapshot": {
         "request_id": "20250211027",
         "start_date": "2025-02-18",
@@ -417558,7 +417609,7 @@
       "source_system": "city_record",
       "source_system_id": "20250109022",
       "source_receipt_ref": "materialized:20250109022",
-      "ingested_at": "2026-12-02T12:35:11.350Z",
+      "ingested_at": "2026-12-04T12:29:05.271Z",
       "snapshot": {
         "request_id": "20250109022",
         "start_date": "2025-01-15",
@@ -417605,7 +417656,7 @@
       "source_system": "city_record",
       "source_system_id": "20250109024",
       "source_receipt_ref": "materialized:20250109024",
-      "ingested_at": "2026-12-02T12:35:11.350Z",
+      "ingested_at": "2026-12-04T12:29:05.271Z",
       "snapshot": {
         "request_id": "20250109024",
         "start_date": "2025-01-15",
@@ -417651,7 +417702,7 @@
       "source_system": "city_record",
       "source_system_id": "20250516011",
       "source_receipt_ref": "materialized:20250516011",
-      "ingested_at": "2026-12-02T12:35:11.350Z",
+      "ingested_at": "2026-12-04T12:29:05.271Z",
       "snapshot": {
         "request_id": "20250516011",
         "start_date": "2025-05-22",
@@ -417698,7 +417749,7 @@
       "source_system": "city_record",
       "source_system_id": "20250107038",
       "source_receipt_ref": "materialized:20250107038",
-      "ingested_at": "2026-12-02T12:35:11.350Z",
+      "ingested_at": "2026-12-04T12:29:05.271Z",
       "snapshot": {
         "request_id": "20250107038",
         "start_date": "2025-01-14",
@@ -417745,7 +417796,7 @@
       "source_system": "city_record",
       "source_system_id": "20250108027",
       "source_receipt_ref": "materialized:20250108027",
-      "ingested_at": "2026-12-02T12:35:11.350Z",
+      "ingested_at": "2026-12-04T12:29:05.271Z",
       "snapshot": {
         "request_id": "20250108027",
         "start_date": "2025-01-14",
@@ -417792,7 +417843,7 @@
       "source_system": "city_record",
       "source_system_id": "20250117023",
       "source_receipt_ref": "materialized:20250117023",
-      "ingested_at": "2026-12-02T12:35:11.350Z",
+      "ingested_at": "2026-12-04T12:29:05.271Z",
       "snapshot": {
         "request_id": "20250117023",
         "start_date": "2025-01-24",
@@ -417839,7 +417890,7 @@
       "source_system": "city_record",
       "source_system_id": "20250210015",
       "source_receipt_ref": "materialized:20250210015",
-      "ingested_at": "2026-12-02T12:35:11.350Z",
+      "ingested_at": "2026-12-04T12:29:05.271Z",
       "snapshot": {
         "request_id": "20250210015",
         "start_date": "2025-02-14",
@@ -479173,53 +479224,6 @@
         "industry": "Goods",
         "action_key": "85723B0023001",
         "action_family_key": "MA1-857-20238805328",
-        "action_role": "base"
-      }
-    },
-    {
-      "source_observation_ref": "city_record:20230118103",
-      "source_system": "city_record",
-      "source_system_id": "20230118103",
-      "source_receipt_ref": "materialized:20230118103",
-      "ingested_at": "2026-12-02T12:35:11.350Z",
-      "snapshot": {
-        "request_id": "20230118103",
-        "start_date": "2023-01-24",
-        "agency_name": "Citywide Administrative Services",
-        "type_of_notice_description": "Award",
-        "short_title": "Maxco Chains and Components (Brand Specific)",
-        "pin": "85722B0169001",
-        "contract_amount": "2698738.2",
-        "vendor_name": "MAXCO CHAIN LTD"
-      }
-    },
-    {
-      "source_observation_ref": "passport_public_contracts:contract:85722B0169001:4774389",
-      "source_system": "passport_public_contracts",
-      "source_system_id": "contract:85722B0169001:4774389",
-      "source_receipt_ref": "materialized:contract:85722B0169001:4774389",
-      "ingested_at": "2026-12-04T15:22:58.413Z",
-      "snapshot": {
-        "ctr_id": "4774389",
-        "epin": "85722B0169001",
-        "epin_norm": "85722B0169001",
-        "contract_id": "MA1-857-20238805363",
-        "agency": "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE",
-        "vendor": "MAXCO CHAIN LTD",
-        "status": "Registered",
-        "award_amount": 2698738.2,
-        "current_amount": 2698738.2,
-        "encumbered_amount": 0,
-        "paid_amount": 0,
-        "start_date": "02/01/2023",
-        "end_date": "01/31/2028",
-        "registration_date": "01/17/2023",
-        "title": "Bid 2200120 Maxco Chains and Components",
-        "procurement_method": "Competitive Sealed Bid",
-        "program": "DCAS - Citywide Requirements Contract",
-        "industry": "Goods",
-        "action_key": "85722B0169001",
-        "action_family_key": "MA1-857-20238805363",
         "action_role": "base"
       }
     }

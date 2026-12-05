@@ -3,7 +3,7 @@
   "version": 1,
   "generated_at": "2026-12-04T15:22:58.413Z",
   "method": "compatibility.city_record_notice_hrefs",
-  "source_model_fingerprint": "d4ada6637399ebac05b290f00c60da20145308da27151345ca130f3852237c13",
+  "source_model_fingerprint": "87e5760ddac8c1be489b04cabc65236b50639d6e8892a055aa8eb58faa8fe34a",
   "counts": {
     "notices": 12954,
     "subject_links": 12954

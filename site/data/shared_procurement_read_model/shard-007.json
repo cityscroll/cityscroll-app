@@ -962,7 +962,7 @@
           ],
           "match_key": "epin:07226W0045001",
           "summary": "Award notice · City Record",
-          "observed_at": "2026-12-02T12:35:11.350Z"
+          "observed_at": "2026-12-04T12:29:05.271Z"
         },
         {
           "stage": "registered_contract",
@@ -381655,7 +381655,9 @@
             "population": null,
             "denominator": null,
             "source_acquisition_at": null,
-            "matched_identity_keys": [],
+            "matched_identity_keys": [
+              "epin:127FY2700039"
+            ],
             "lookup_as_of": "2026-12-04T15:22:58.413Z"
           },
           {
@@ -422592,7 +422594,7 @@
       "source_system": "city_record",
       "source_system_id": "20260603046",
       "source_receipt_ref": "materialized:20260603046",
-      "ingested_at": "2026-12-02T12:35:11.350Z",
+      "ingested_at": "2026-12-04T12:29:05.271Z",
       "snapshot": {
         "request_id": "20260603046",
         "start_date": "2026-06-10",

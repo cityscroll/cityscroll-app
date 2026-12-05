@@ -105,7 +105,7 @@
       "status": "available",
       "available": true,
       "generated_at": "2026-12-04T15:22:58.413Z",
-      "row_count": 12989,
+      "row_count": 12997,
       "reason": null
     }
   },
@@ -193013,7 +193013,7 @@
   ],
   "counts": {
     "total": 20657,
-    "source_observations": 35284,
+    "source_observations": 35292,
     "identity_edges": 22295,
     "cross_source_identity_joins": 1614,
     "lifecycle_rows": 0,
@@ -193028,7 +193028,7 @@
     "floor": "2025-12-04",
     "row_cap": null,
     "coverage": "City Record Award window (valid amount, last 365 days); not a citywide inventory",
-    "selected_rows": 35284,
+    "selected_rows": 35292,
     "census_rows": {
       "passport_contracts": 12795,
       "checkbook_contracts": 10639,
@@ -193037,11 +193037,11 @@
   },
   "coherence_receipt": {
     "schema": "cityscroll.procurement_index_coherence.v1",
-    "source_model_fingerprint": "d4ada6637399ebac05b290f00c60da20145308da27151345ca130f3852237c13",
+    "source_model_fingerprint": "87e5760ddac8c1be489b04cabc65236b50639d6e8892a055aa8eb58faa8fe34a",
     "generated_at": "2026-12-04T15:22:58.413Z",
-    "selected_row_count": 35284,
+    "selected_row_count": 35292,
     "artifact_hashes": {
-      "shared_procurement_read_model": "cb4ae0f8734b6940a5db2f08d7dbf8ee39b7b5d55683179159de2aa9fcd5e3dc",
+      "shared_procurement_read_model": "d0e971316ebf5d30234195ab3d8ab816872bbb9d47e80c58bb0090de2d7e82c6",
       "keyword_search_procurements": "536bed248b73bb5a5b705d68680197217b3f7a686ce856a65707e36a3ea829d8"
     }
   },
@@ -193068,13 +193068,13 @@
     },
     {
       "path": "shared_procurement_read_model/shard-003.json",
-      "bytes": 18812728,
+      "bytes": 18814827,
       "row_count": 1353,
-      "observation_count": 1901
+      "observation_count": 1902
     },
     {
       "path": "shared_procurement_read_model/shard-004.json",
-      "bytes": 18840379,
+      "bytes": 18842513,
       "row_count": 902,
       "observation_count": 1973
     },
@@ -193086,15 +193086,15 @@
     },
     {
       "path": "shared_procurement_read_model/shard-006.json",
-      "bytes": 18840512,
+      "bytes": 18844663,
       "row_count": 1012,
-      "observation_count": 2135
+      "observation_count": 2137
     },
     {
       "path": "shared_procurement_read_model/shard-007.json",
-      "bytes": 18851583,
+      "bytes": 18853653,
       "row_count": 970,
-      "observation_count": 1862
+      "observation_count": 1863
     },
     {
       "path": "shared_procurement_read_model/shard-008.json",
@@ -193122,33 +193122,33 @@
     },
     {
       "path": "shared_procurement_read_model/shard-012.json",
-      "bytes": 18863799,
-      "row_count": 998,
+      "bytes": 18853742,
+      "row_count": 997,
       "observation_count": 2111
     },
     {
       "path": "shared_procurement_read_model/shard-013.json",
-      "bytes": 18859250,
+      "bytes": 18859995,
       "row_count": 1280,
       "observation_count": 1821
     },
     {
       "path": "shared_procurement_read_model/shard-014.json",
-      "bytes": 18857766,
+      "bytes": 18859741,
       "row_count": 1133,
-      "observation_count": 2199
+      "observation_count": 2200
     },
     {
       "path": "shared_procurement_read_model/shard-015.json",
-      "bytes": 18850914,
+      "bytes": 18851032,
       "row_count": 1302,
       "observation_count": 1822
     },
     {
       "path": "shared_procurement_read_model/shard-016.json",
-      "bytes": 18823069,
-      "row_count": 1118,
-      "observation_count": 2212
+      "bytes": 18836496,
+      "row_count": 1119,
+      "observation_count": 2214
     },
     {
       "path": "shared_procurement_read_model/shard-017.json",
@@ -208862,7 +208862,7 @@
     "procurement:contract:CT184620248801889": "shared_procurement_read_model/shard-012.json",
     "procurement:contract:CT184620248801903": "shared_procurement_read_model/shard-012.json",
     "procurement:contract:CT184620248801924": "shared_procurement_read_model/shard-012.json",
-    "procurement:contract:CT184620248802252": "shared_procurement_read_model/shard-012.json",
+    "procurement:contract:CT184620248802252": "shared_procurement_read_model/shard-013.json",
     "procurement:contract:CT184620248802329": "shared_procurement_read_model/shard-013.json",
     "procurement:contract:CT184620248802385": "shared_procurement_read_model/shard-013.json",
     "procurement:contract:CT184620248802394": "shared_procurement_read_model/shard-013.json",
@@ -210142,7 +210142,7 @@
     "procurement:contract:CT185020238808438": "shared_procurement_read_model/shard-013.json",
     "procurement:contract:CT185020238808443": "shared_procurement_read_model/shard-013.json",
     "procurement:contract:CT185020238808512": "shared_procurement_read_model/shard-013.json",
-    "procurement:contract:CT185020238808522": "shared_procurement_read_model/shard-013.json",
+    "procurement:contract:CT185020238808522": "shared_procurement_read_model/shard-014.json",
     "procurement:contract:CT185020238808549": "shared_procurement_read_model/shard-014.json",
     "procurement:contract:CT185020238808644": "shared_procurement_read_model/shard-014.json",
     "procurement:contract:CT185020238808728": "shared_procurement_read_model/shard-014.json",
@@ -211275,7 +211275,7 @@
     "procurement:contract:CT185820258804132": "shared_procurement_read_model/shard-014.json",
     "procurement:contract:CT185820258804190": "shared_procurement_read_model/shard-014.json",
     "procurement:contract:CT185820258804199": "shared_procurement_read_model/shard-014.json",
-    "procurement:contract:CT185820258804224": "shared_procurement_read_model/shard-014.json",
+    "procurement:contract:CT185820258804224": "shared_procurement_read_model/shard-015.json",
     "procurement:contract:CT185820258804267": "shared_procurement_read_model/shard-015.json",
     "procurement:contract:CT185820258804364": "shared_procurement_read_model/shard-015.json",
     "procurement:contract:CT185820258804463": "shared_procurement_read_model/shard-015.json",
@@ -212577,7 +212577,7 @@
     "procurement:contract:MA185720238805259": "shared_procurement_read_model/shard-015.json",
     "procurement:contract:MA185720238805298": "shared_procurement_read_model/shard-015.json",
     "procurement:contract:MA185720238805328": "shared_procurement_read_model/shard-015.json",
-    "procurement:contract:MA185720238805363": "shared_procurement_read_model/shard-015.json",
+    "procurement:contract:MA185720238805363": "shared_procurement_read_model/shard-016.json",
     "procurement:contract:MA185720238805401": "shared_procurement_read_model/shard-016.json",
     "procurement:contract:MA185720238805426": "shared_procurement_read_model/shard-016.json",
     "procurement:contract:MA185720238805607": "shared_procurement_read_model/shard-016.json",
@@ -213819,9 +213819,9 @@
   "notice_procurement_subjects": {
     "schema": "cityscroll.notice_procurement_subjects.v1",
     "path": "data/notice_procurement_subjects_lookup.json",
-    "notice_count": 12946,
-    "subject_link_count": 12946,
-    "source_model_fingerprint": "d4ada6637399ebac05b290f00c60da20145308da27151345ca130f3852237c13"
+    "notice_count": 12954,
+    "subject_link_count": 12954,
+    "source_model_fingerprint": "87e5760ddac8c1be489b04cabc65236b50639d6e8892a055aa8eb58faa8fe34a"
   },
   "observation_order": [
     "checkbook_contracts:contract:registered:CT100220261406692:NEW YORK STATE ASSOCIATION OF COUNTIES:prime-vendor:2025-12-03",

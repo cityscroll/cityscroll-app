@@ -23862,7 +23862,7 @@
       ],
       "value_delta": null,
       "related_counts": {
-        "agency_contract_count": 46,
+        "agency_contract_count": 44,
         "vendor_standing": {
           "doing_business": "not_yet_joined",
           "sbs_mwbe": "not_yet_joined",
@@ -34069,7 +34069,7 @@
       ],
       "value_delta": null,
       "related_counts": {
-        "agency_contract_count": 46,
+        "agency_contract_count": 44,
         "vendor_standing": {
           "doing_business": "not_yet_joined",
           "sbs_mwbe": "not_yet_joined",
@@ -37331,7 +37331,7 @@
       ],
       "value_delta": null,
       "related_counts": {
-        "agency_contract_count": 46,
+        "agency_contract_count": 44,
         "vendor_standing": {
           "doing_business": "not_yet_joined",
           "sbs_mwbe": "not_yet_joined",
@@ -48896,7 +48896,7 @@
       ],
       "value_delta": null,
       "related_counts": {
-        "agency_contract_count": 46,
+        "agency_contract_count": 44,
         "vendor_standing": {
           "doing_business": "not_yet_joined",
           "sbs_mwbe": "not_yet_joined",
@@ -49164,7 +49164,7 @@
       ],
       "value_delta": null,
       "related_counts": {
-        "agency_contract_count": 46,
+        "agency_contract_count": 44,
         "vendor_standing": {
           "doing_business": "not_yet_joined",
           "sbs_mwbe": "not_yet_joined",
@@ -49432,7 +49432,7 @@
       ],
       "value_delta": null,
       "related_counts": {
-        "agency_contract_count": 46,
+        "agency_contract_count": 44,
         "vendor_standing": {
           "doing_business": "not_yet_joined",
           "sbs_mwbe": "not_yet_joined",
@@ -58281,7 +58281,7 @@
       ],
       "value_delta": null,
       "related_counts": {
-        "agency_contract_count": 46,
+        "agency_contract_count": 44,
         "vendor_standing": {
           "doing_business": "not_yet_joined",
           "sbs_mwbe": "not_yet_joined",
@@ -62181,7 +62181,7 @@
       ],
       "value_delta": null,
       "related_counts": {
-        "agency_contract_count": 46,
+        "agency_contract_count": 44,
         "vendor_standing": {
           "doing_business": "not_yet_joined",
           "sbs_mwbe": "not_yet_joined",
@@ -62314,7 +62314,9 @@
             "population": null,
             "denominator": null,
             "source_acquisition_at": null,
-            "matched_identity_keys": [],
+            "matched_identity_keys": [
+              "epin:06923P0027024"
+            ],
             "lookup_as_of": "2026-12-04T15:22:58.413Z"
           },
           {
@@ -62485,7 +62487,7 @@
       ],
       "value_delta": null,
       "related_counts": {
-        "agency_contract_count": 46,
+        "agency_contract_count": 1187,
         "vendor_standing": {
           "doing_business": "not_yet_joined",
           "sbs_mwbe": "not_yet_joined",
@@ -67743,7 +67745,7 @@
       ],
       "value_delta": null,
       "related_counts": {
-        "agency_contract_count": 46,
+        "agency_contract_count": 44,
         "vendor_standing": {
           "doing_business": "not_yet_joined",
           "sbs_mwbe": "not_yet_joined",
@@ -68011,7 +68013,7 @@
       ],
       "value_delta": null,
       "related_counts": {
-        "agency_contract_count": 46,
+        "agency_contract_count": 44,
         "vendor_standing": {
           "doing_business": "not_yet_joined",
           "sbs_mwbe": "not_yet_joined",
@@ -68279,7 +68281,7 @@
       ],
       "value_delta": null,
       "related_counts": {
-        "agency_contract_count": 46,
+        "agency_contract_count": 44,
         "vendor_standing": {
           "doing_business": "not_yet_joined",
           "sbs_mwbe": "not_yet_joined",
@@ -68547,7 +68549,7 @@
       ],
       "value_delta": null,
       "related_counts": {
-        "agency_contract_count": 46,
+        "agency_contract_count": 44,
         "vendor_standing": {
           "doing_business": "not_yet_joined",
           "sbs_mwbe": "not_yet_joined",
@@ -68815,7 +68817,7 @@
       ],
       "value_delta": null,
       "related_counts": {
-        "agency_contract_count": 46,
+        "agency_contract_count": 44,
         "vendor_standing": {
           "doing_business": "not_yet_joined",
           "sbs_mwbe": "not_yet_joined",
@@ -69083,7 +69085,7 @@
       ],
       "value_delta": null,
       "related_counts": {
-        "agency_contract_count": 46,
+        "agency_contract_count": 44,
         "vendor_standing": {
           "doing_business": "not_yet_joined",
           "sbs_mwbe": "not_yet_joined",
@@ -69351,7 +69353,7 @@
       ],
       "value_delta": null,
       "related_counts": {
-        "agency_contract_count": 46,
+        "agency_contract_count": 44,
         "vendor_standing": {
           "doing_business": "not_yet_joined",
           "sbs_mwbe": "not_yet_joined",
@@ -69619,7 +69621,7 @@
       ],
       "value_delta": null,
       "related_counts": {
-        "agency_contract_count": 46,
+        "agency_contract_count": 44,
         "vendor_standing": {
           "doing_business": "not_yet_joined",
           "sbs_mwbe": "not_yet_joined",
@@ -69752,7 +69754,9 @@
             "population": null,
             "denominator": null,
             "source_acquisition_at": null,
-            "matched_identity_keys": [],
+            "matched_identity_keys": [
+              "epin:06927W0013001"
+            ],
             "lookup_as_of": "2026-12-04T15:22:58.413Z"
           },
           {
@@ -69923,7 +69927,7 @@
       ],
       "value_delta": null,
       "related_counts": {
-        "agency_contract_count": 46,
+        "agency_contract_count": 1187,
         "vendor_standing": {
           "doing_business": "not_yet_joined",
           "sbs_mwbe": "not_yet_joined",
@@ -70191,7 +70195,7 @@
       ],
       "value_delta": null,
       "related_counts": {
-        "agency_contract_count": 46,
+        "agency_contract_count": 44,
         "vendor_standing": {
           "doing_business": "not_yet_joined",
           "sbs_mwbe": "not_yet_joined",

@@ -962,7 +962,7 @@
           ],
           "match_key": "epin:26025N0125005R001",
           "summary": "Award notice · City Record",
-          "observed_at": "2026-12-02T12:35:11.350Z"
+          "observed_at": "2026-12-04T12:29:05.271Z"
         },
         {
           "stage": "registered_contract",
@@ -1960,7 +1960,7 @@
           ],
           "match_key": "epin:26024N0499030R001",
           "summary": "Award notice · City Record",
-          "observed_at": "2026-12-02T12:35:11.350Z"
+          "observed_at": "2026-12-04T12:29:05.271Z"
         },
         {
           "stage": "registered_contract",
@@ -432665,7 +432665,7 @@
       "source_system": "city_record",
       "source_system_id": "20260626014",
       "source_receipt_ref": "materialized:20260626014",
-      "ingested_at": "2026-12-02T12:35:11.350Z",
+      "ingested_at": "2026-12-04T12:29:05.271Z",
       "snapshot": {
         "request_id": "20260626014",
         "start_date": "2026-07-02",
@@ -432757,7 +432757,7 @@
       "source_system": "city_record",
       "source_system_id": "20260626013",
       "source_receipt_ref": "materialized:20260626013",
-      "ingested_at": "2026-12-02T12:35:11.350Z",
+      "ingested_at": "2026-12-04T12:29:05.271Z",
       "snapshot": {
         "request_id": "20260626013",
         "start_date": "2026-07-02",

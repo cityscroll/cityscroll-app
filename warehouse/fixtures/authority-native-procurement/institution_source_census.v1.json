@@ -57,7 +57,7 @@
     "artifacts": {
       "browse_rows": {
         "path": "site/data/procurement_browse_rows.json",
-        "sha256": "dda991dfc30b15939ff1b73ddcf679f0dc28ebacdd57ba8980900570c480e8ca",
+        "sha256": "f6460aaef0abba423b14c17d99ddf522298f63e0c04b516d2e604b757982bc6b",
         "row_count": 20657
       },
       "spine_sources": {
@@ -67,7 +67,7 @@
       },
       "shared_read_model": {
         "path": "site/data/shared_procurement_read_model.json",
-        "sha256": "7a433e5b1263b8c12be1aca2922c3e21e2919fc788d2acd18232616448a6b989",
+        "sha256": "075bf89ef51fefb7f3ad479840565923d9c2365e83e5c3562a5498dc4e32e8e7",
         "object_count": 20657
       }
     },

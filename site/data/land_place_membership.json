@@ -17309,7 +17309,7 @@
     "catalog_content_id": "fnv1a32:108c1977:243",
     "catalog_materialized_at": "2026-12-04T15:50:19.524Z",
     "catalog_generated_at": "2026-12-04T15:40:03.454Z",
-    "bbl_materialized_at": "2026-12-02T12:44:36.364Z",
+    "bbl_materialized_at": "2026-12-04T12:38:32.058Z",
     "parcel_coordinate_vintage": "pluto_25v4",
     "boundary_vintages": {
       "borough": "2026-05-26",
@@ -17321,8 +17321,8 @@
   },
   "generation": {
     "derivation": "node tools/build_land_place_membership.mjs",
-    "content_id": "fnv1a32:363d0ff0:243",
-    "id": "a52254d86a34fb1dcb3cd7e77fc8e2f4780905062159d63d5b5f320b89c2323f",
+    "content_id": "fnv1a32:1a631bdf:243",
+    "id": "ed8390c3b41b506fddd4971c78b00cb5a55c1253a3edd7e9b1124bff7295eba4",
     "built_at": "2026-12-04T15:50:19.524Z"
   }
 }
