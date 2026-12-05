@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.city_record_meeting_notice_materialization.v1",
-  "generated_at": "2026-12-04T12:28:10.864Z",
+  "generated_at": "2026-12-04T15:45:43.107Z",
   "as_of": "2026-12-04",
   "source": {
     "system": "city_record",
@@ -17,7 +17,7 @@
     "agency_rules_type": "Public Hearings",
     "requires_event_date": true
   },
-  "row_count": 31,
+  "row_count": 34,
   "rows": [
     {
       "request_id": "20261110022",
@@ -279,6 +279,21 @@
       "additional_description_1": "<p>The Board of Education Retirement System Board of Trustees Meeting will be held in-person at our 55 Water Street office, 50th Floor, on Thursday, December 10, 2026 from 4:00 P.M. - 6:00 P.M. If you would like to attend this meeting, please contact BERS Executive Director, Sanford Rich, at Srich4@bers.nyc.gov</p>"
     },
     {
+      "request_id": "20261117018",
+      "start_date": "2026-12-04T00:00:00.000",
+      "event_date": "2026-12-10T19:00:00.000",
+      "agency_name": "Community Boards",
+      "type_of_notice_description": "Public Hearings",
+      "section_name": "Public Hearings and Meetings",
+      "short_title": "Public Hearing Notice - 1900 Shore Parkway",
+      "street_address_1": "1740 84th Street",
+      "building_name": "Bensonhurst Center for Rehab and Healthcare",
+      "city": "Brooklyn",
+      "state": "NY",
+      "zip_code": "11214",
+      "additional_description_1": "<p><strong>NOTICE IS HEREBY GIVEN</strong> that the following matter has been scheduled for public hearing by Community Board:</p><p style='text-align:center'><u>BOROUGH OF BROOKLYN</u></p><p>COMMUNITY BOARD NO. 11 - Thursday, December 10, 2026, at 7:00PM, Bensonhurst Center for Rehab and Healthcare, 1740 84th Street, Brooklyn, NY 11214.</p><p>IN THE MATTER OF ULURP Application # 2025K0306 submitted by 1900 Acquisition LLC, seeking a zoning map amendment to rezone Shore Parkway, Block 6943, p/o Tax Lots 163, 242 and 427.The proposed rezoning would extend the existing M1-1 zoning district by 25'11'to the southern property line of Lots 163, 242 and 427.</p><p>The application can be viewed at www.zap.planning.nyc.gov/projects/2025K0306</p><p> </p>"
+    },
+    {
       "request_id": "20261112005",
       "start_date": "2026-11-18T00:00:00.000",
       "event_date": "2026-12-11T10:00:00.000",
@@ -329,6 +344,16 @@
       "document_links": [
         "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=1&requestId=20261124015&requestStatus=Current&documentId=44968"
       ]
+    },
+    {
+      "request_id": "20261117016",
+      "start_date": "2026-12-04T00:00:00.000",
+      "event_date": "2026-12-15T12:30:00.000",
+      "agency_name": "City University",
+      "type_of_notice_description": "Public Hearings",
+      "section_name": "Public Hearings and Meetings",
+      "short_title": "CUNY Public Hearing",
+      "additional_description_1": "<p><span style='font-size:12pt'><span style='background-color:white'><strong><span style='color:black'>NOTICE IS HEREBY GIVEN</span></strong><span style='color:black'> that a public hearing will be held virtually via Zoom on December 15, 2026 at 12:30 P.M. by the CUNY Civil Service Commission on the matters of amending the CUNY Civil Service Rules. The meeting details are below.</span></span></span></p><p><span style='font-size:12pt'><span style='background-color:white'> </span></span></p><p><span style='font-size:12pt'><span style='background-color:white'><strong><span style='color:black'>Topic</span></strong><span style='color:black'>: CUNY Public Hearing</span></span></span></p><p><span style='font-size:12pt'><span style='background-color:white'><strong><span style='color:black'>Meeting Link</span></strong><span style='color:black'>: https://us02web.zoom.us/j/82824568323?pwd=iReCg0x4nnB91a6cQ4V5x37ddu6rEg.1</span></span></span></p><p><span style='font-size:12pt'><span style='background-color:white'><strong><span style='color:black'>Meeting ID:</span></strong><span style='color:black'> 828 2456 8323</span></span></span></p><p><span style='font-size:12pt'><strong><span style='color:black'>Passcode:</span></strong><span style='color:black'> 749601</span></span></p><p><span style='font-size:12pt'><span style='background-color:white'><strong><span style='color:black'>Phone Conference ID</span></strong><span style='color:black'>: +1 646 931- 3860</span></span></span></p><p><span style='font-size:12pt'><span style='background-color:white'><span style='color:black'>Such proposed changes are available for inspection during business hours in the office of the CUNY Civil Service Support located at 395 Hudson Street, New York, NY 10014.</span></span></span></p><p><span style='font-size:11pt'><span style='font-family:Calibri,sans-serif'><span style='font-size:12.0pt'><span style='color:black'>If you would like to participate in this Public Hearing, please email Presty Philip, classified.centex@cuny.edu , by: Tuesday, December 8, 2026, 5:00 P.M.</span></span></span></span></p><p><span style='font-size:12pt'><span style='background-color:white'><span style='color:black'>For more information, visit the CUNY website at</span> <span style='color:black'>https://www.cuny.edu/employment/civil-service/includes/public-hearing/</span></span></span></p><p><span style='font-size:12pt'><span style='font-family:Aptos,sans-serif'><span style='font-size:11.0pt'><span style='color:black'>Accessibility questions: Presty Philip, classified.centex@cuny.edu, by: Tuesday, December 8, 2026, 5:00 P.M.</span></span></span></span></p>"
     },
     {
       "request_id": "20261116002",
@@ -421,6 +446,16 @@
       "document_links": [
         "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=4&requestId=20261112013&requestStatus=Archived&documentId=44932"
       ]
+    },
+    {
+      "request_id": "20261201036",
+      "start_date": "2026-12-04T00:00:00.000",
+      "event_date": "2026-12-24T11:00:00.000",
+      "agency_name": "Transportation",
+      "type_of_notice_description": "Public Hearings",
+      "section_name": "Public Hearings and Meetings",
+      "short_title": "DINING OUT NYC PUBLIC HEARINGS",
+      "additional_description_1": "<p>NOTICE IS HEREBY GIVEN, PURSUANT TO LAW, that the following revocable consent has been schedules for a public hearing by the New York City Department of Transportation. A draft copy of the revocable consent agreement(s) may be obtained at no cost by submitting a request at diningoutnyc.info/requestcopy</p><p>The public hearing will be held remotely via Zoom, commencing on December 24th, 2026, at 11:00 am, in the matter of a proposed revocable consent authorizing the following:</p><ol>\t<li>\t<p>MADE IN SUD RESTAURANT INC to maintain, operate and use a year-round roadway cafe for a term of four years adjacent to 72 5 Avenue in the Borough of Brooklyn.</p>\t</li></ol><p>To join the hearing enter the following URL link into your browser\u001as address bar: zoom.us/j/91467302621 Meeting ID: 914 6730 2621</p><p>To join the hearing only by phone, use the following information to connect: Phone: +1-929-205-6099 Meeting ID: 914 6730 2621</p>"
     },
     {
       "request_id": "20261124018",

@@ -42,7 +42,7 @@ Projects with no retained WH-06 BBL: .
 
 | Artifact | Vintage / identity | SHA-256 |
 | --- | --- | --- |
-| `site/data/land_default_ulurp.json` | 2026-12-04T12:27:58.225Z | `a60bded395b8182d80dd7006c14ebdf24324136dfbb8f70fae9eeec4e20dd8aa` |
+| `site/data/land_default_ulurp.json` | 2026-12-04T15:40:03.454Z | `fe39231ee3adebc87ea255cdd6372af0c1418599bc959be79632441a8855f55a` |
 | `site/data/zap_bbl_warehouse_lookup.json` | 2026-12-04T12:38:32.058Z (WH-06, 2iga-a6mk) | `2b00ec3db53339f03d9ab88336243c337f8e8ad07c83d51c14cfa4a958089082` |
 | `site/data/bbl_mappluto_centroids_lookup.json` | 2026-12-04T18:32:01.496Z (mappluto_pluto_csv) | `6d77fb91fa1e8df5c77e92b844596387a8be8297f055e0d3dc0ca8b9d4162ebb` |
 

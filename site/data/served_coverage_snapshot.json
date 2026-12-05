@@ -70,7 +70,7 @@
           "source_name": null,
           "state": "measured",
           "value": 20657,
-          "evidence_vintage": "2026-12-04T12:15:06.625Z",
+          "evidence_vintage": "2026-12-04T15:22:58.413Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single",
           "sources": [
@@ -154,7 +154,7 @@
           "source_name": "Checkbook NYC spending transactions",
           "state": "measured",
           "value": 28608,
-          "evidence_vintage": "2026-12-04T12:15:15.108Z",
+          "evidence_vintage": "2026-12-04T15:23:06.860Z",
           "vintage_field": "snapshot_date",
           "vintage_basis": "single"
         },
@@ -203,7 +203,7 @@
           "source_name": "NYC OATH trial calendar",
           "state": "measured",
           "value": 133,
-          "evidence_vintage": "2026-12-03T14:29:40.692Z",
+          "evidence_vintage": "2026-12-04T15:48:26.122Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single"
         },
@@ -216,8 +216,8 @@
           "source_id": "non-council-board-minutes",
           "source_name": "Community board and borough president minutes",
           "state": "measured",
-          "value": 927,
-          "evidence_vintage": "2026-12-03T14:14:26.257Z",
+          "value": 929,
+          "evidence_vintage": "2026-12-04T15:34:13.975Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single"
         },
@@ -252,7 +252,7 @@
           "source_name": "NYC Council Members (1999 to Present)",
           "state": "measured",
           "value": 215,
-          "evidence_vintage": "2026-12-04T12:29:11.809Z",
+          "evidence_vintage": "2026-12-04T15:48:26.867Z",
           "vintage_field": "retrieved_at",
           "vintage_basis": "single"
         },
@@ -266,7 +266,7 @@
           "source_name": "NYC Council Members (1999 to Present)",
           "state": "measured",
           "value": 1373,
-          "evidence_vintage": "2026-12-04T12:29:11.809Z",
+          "evidence_vintage": "2026-12-04T15:48:26.867Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single"
         },
@@ -280,7 +280,7 @@
           "source_name": "NYC Council Legistar API",
           "state": "measured",
           "value": 1193,
-          "evidence_vintage": "2026-11-28T15:50:00.000Z",
+          "evidence_vintage": "2026-12-04T15:20:09.000Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single"
         },
@@ -314,7 +314,7 @@
           "source_name": "Zoning Application Portal — projects",
           "state": "measured",
           "value": 237,
-          "evidence_vintage": "2026-12-04T12:38:35.324Z",
+          "evidence_vintage": "2026-12-04T15:50:19.524Z",
           "vintage_field": "materialized_at",
           "vintage_basis": "single"
         },
@@ -327,8 +327,8 @@
           "source_id": "zap-api-outcomes",
           "source_name": "Zoning Application Portal — project outcomes (Planning Labs API)",
           "state": "measured",
-          "value": 101,
-          "evidence_vintage": "2026-12-03T14:29:04.770Z",
+          "value": 100,
+          "evidence_vintage": "2026-12-04T15:45:41.003Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single"
         }
@@ -348,7 +348,7 @@
           "source_name": "City Record Online",
           "state": "measured",
           "value": 133,
-          "evidence_vintage": "2026-12-03T13:32:51.000Z",
+          "evidence_vintage": "2026-12-04T13:31:47.000Z",
           "vintage_field": "source_generated_at",
           "vintage_basis": "single"
         }
@@ -368,7 +368,7 @@
           "source_name": "City Record Online",
           "state": "measured",
           "value": 91,
-          "evidence_vintage": "2026-12-03T14:50:19.008Z",
+          "evidence_vintage": "2026-12-04T15:49:22.100Z",
           "vintage_field": "retrieved_at",
           "vintage_basis": "single"
         }
@@ -388,7 +388,7 @@
           "source_name": "City Record Online",
           "state": "measured",
           "value": 80,
-          "evidence_vintage": "2026-12-03T14:40:36.096Z",
+          "evidence_vintage": "2026-12-04T15:49:32.191Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single"
         }

@@ -5,10 +5,10 @@
   "dataset_id": "dg92-zbpx",
   "table_name": "city_record",
   "mode": "verified_seed",
-  "materialized_at": "2026-11-24T18:54:47.387Z",
+  "materialized_at": "2026-12-04T15:50:19.652Z",
   "row_count": 8,
   "pin_count": 7,
-  "bulk_snapshot_date": "2026-08-05",
+  "bulk_snapshot_date": "2026-12-04",
   "coverage": {
     "bulk_procurement_section_rows": 105158,
     "selected_rows": 8,

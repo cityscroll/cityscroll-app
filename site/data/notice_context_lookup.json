@@ -2,7 +2,7 @@
   "schema_version": 1,
   "delivery_tier": "resident-snapshot",
   "source": "site/data/money_resident_snapshot.json",
-  "source_generated_at": "2026-12-04T12:29:05.271Z",
+  "source_generated_at": "2026-12-04T15:46:42.893Z",
   "count": 380,
   "by_notice": {
     "20261119035": {
@@ -87,8 +87,8 @@
       "vendor_award_total_12m": 0
     },
     "20261106026": {
-      "agency_ad_median_days": 41,
-      "agency_ad_sample_count": 10,
+      "agency_ad_median_days": 39,
+      "agency_ad_sample_count": 9,
       "agency_award_count_12m": 22,
       "agency_award_total_12m": 977567210,
       "agency_awards_at_or_below": 0,
@@ -114,8 +114,8 @@
       "vendor_award_total_12m": 0
     },
     "20261104019": {
-      "agency_ad_median_days": 41,
-      "agency_ad_sample_count": 10,
+      "agency_ad_median_days": 39,
+      "agency_ad_sample_count": 9,
       "agency_award_count_12m": 22,
       "agency_award_total_12m": 977567210,
       "agency_awards_at_or_below": 0,
@@ -195,8 +195,8 @@
       "vendor_award_total_12m": 0
     },
     "20261027025": {
-      "agency_ad_median_days": 41,
-      "agency_ad_sample_count": 10,
+      "agency_ad_median_days": 39,
+      "agency_ad_sample_count": 9,
       "agency_award_count_12m": 22,
       "agency_award_total_12m": 977567210,
       "agency_awards_at_or_below": 0,
@@ -204,8 +204,8 @@
       "vendor_award_total_12m": 0
     },
     "20261027027": {
-      "agency_ad_median_days": 41,
-      "agency_ad_sample_count": 10,
+      "agency_ad_median_days": 39,
+      "agency_ad_sample_count": 9,
       "agency_award_count_12m": 22,
       "agency_award_total_12m": 977567210,
       "agency_awards_at_or_below": 0,
@@ -213,8 +213,8 @@
       "vendor_award_total_12m": 0
     },
     "20261027028": {
-      "agency_ad_median_days": 41,
-      "agency_ad_sample_count": 10,
+      "agency_ad_median_days": 39,
+      "agency_ad_sample_count": 9,
       "agency_award_count_12m": 22,
       "agency_award_total_12m": 977567210,
       "agency_awards_at_or_below": 0,
@@ -222,8 +222,8 @@
       "vendor_award_total_12m": 0
     },
     "20261027010": {
-      "agency_ad_median_days": 41,
-      "agency_ad_sample_count": 10,
+      "agency_ad_median_days": 39,
+      "agency_ad_sample_count": 9,
       "agency_award_count_12m": 22,
       "agency_award_total_12m": 977567210,
       "agency_awards_at_or_below": 0,
@@ -248,18 +248,9 @@
       "vendor_award_count_90d": 0,
       "vendor_award_total_12m": 0
     },
-    "20261016008": {
-      "agency_ad_median_days": 41,
-      "agency_ad_sample_count": 10,
-      "agency_award_count_12m": 22,
-      "agency_award_total_12m": 977567210,
-      "agency_awards_at_or_below": 0,
-      "vendor_award_count_90d": 0,
-      "vendor_award_total_12m": 0
-    },
     "20261014040": {
-      "agency_ad_median_days": 41,
-      "agency_ad_sample_count": 10,
+      "agency_ad_median_days": 39,
+      "agency_ad_sample_count": 9,
       "agency_award_count_12m": 22,
       "agency_award_total_12m": 977567210,
       "agency_awards_at_or_below": 0,
@@ -295,7 +286,7 @@
     },
     "20261006017": {
       "agency_ad_median_days": null,
-      "agency_ad_sample_count": 5,
+      "agency_ad_sample_count": 6,
       "agency_award_count_12m": 15,
       "agency_award_total_12m": 72056280,
       "agency_awards_at_or_below": 0,
@@ -303,8 +294,8 @@
       "vendor_award_total_12m": 0
     },
     "20260929029": {
-      "agency_ad_median_days": 41,
-      "agency_ad_sample_count": 10,
+      "agency_ad_median_days": 39,
+      "agency_ad_sample_count": 9,
       "agency_award_count_12m": 22,
       "agency_award_total_12m": 977567210,
       "agency_awards_at_or_below": 0,
@@ -339,8 +330,8 @@
       "vendor_award_total_12m": 0
     },
     "20260922020": {
-      "agency_ad_median_days": 41,
-      "agency_ad_sample_count": 10,
+      "agency_ad_median_days": 39,
+      "agency_ad_sample_count": 9,
       "agency_award_count_12m": 22,
       "agency_award_total_12m": 977567210,
       "agency_awards_at_or_below": 0,
@@ -352,6 +343,15 @@
       "agency_ad_sample_count": 1,
       "agency_award_count_12m": 1,
       "agency_award_total_12m": 331292,
+      "agency_awards_at_or_below": 0,
+      "vendor_award_count_90d": 0,
+      "vendor_award_total_12m": 0
+    },
+    "20260810055": {
+      "agency_ad_median_days": null,
+      "agency_ad_sample_count": 6,
+      "agency_award_count_12m": 15,
+      "agency_award_total_12m": 72056280,
       "agency_awards_at_or_below": 0,
       "vendor_award_count_90d": 0,
       "vendor_award_total_12m": 0
@@ -402,8 +402,8 @@
       "vendor_award_total_12m": 28460
     },
     "20260728005": {
-      "agency_ad_median_days": 41,
-      "agency_ad_sample_count": 10,
+      "agency_ad_median_days": 39,
+      "agency_ad_sample_count": 9,
       "agency_award_count_12m": 22,
       "agency_award_total_12m": 977567210,
       "agency_awards_at_or_below": 19,
@@ -411,8 +411,8 @@
       "vendor_award_total_12m": 124690852
     },
     "20260728006": {
-      "agency_ad_median_days": 41,
-      "agency_ad_sample_count": 10,
+      "agency_ad_median_days": 39,
+      "agency_ad_sample_count": 9,
       "agency_award_count_12m": 22,
       "agency_award_total_12m": 977567210,
       "agency_awards_at_or_below": 18,
@@ -933,8 +933,8 @@
       "vendor_award_total_12m": 3000000
     },
     "20260722009": {
-      "agency_ad_median_days": 41,
-      "agency_ad_sample_count": 10,
+      "agency_ad_median_days": 39,
+      "agency_ad_sample_count": 9,
       "agency_award_count_12m": 22,
       "agency_award_total_12m": 977567210,
       "agency_awards_at_or_below": 2,
@@ -1374,8 +1374,8 @@
       "vendor_award_total_12m": 4111146
     },
     "20260717009": {
-      "agency_ad_median_days": 41,
-      "agency_ad_sample_count": 10,
+      "agency_ad_median_days": 39,
+      "agency_ad_sample_count": 9,
       "agency_award_count_12m": 22,
       "agency_award_total_12m": 977567210,
       "agency_awards_at_or_below": 20,
@@ -1608,8 +1608,8 @@
       "vendor_award_total_12m": 99999
     },
     "20260715009": {
-      "agency_ad_median_days": 41,
-      "agency_ad_sample_count": 10,
+      "agency_ad_median_days": 39,
+      "agency_ad_sample_count": 9,
       "agency_award_count_12m": 22,
       "agency_award_total_12m": 977567210,
       "agency_awards_at_or_below": 22,
@@ -1617,8 +1617,8 @@
       "vendor_award_total_12m": 326448000
     },
     "20260715010": {
-      "agency_ad_median_days": 41,
-      "agency_ad_sample_count": 10,
+      "agency_ad_median_days": 39,
+      "agency_ad_sample_count": 9,
       "agency_award_count_12m": 22,
       "agency_award_total_12m": 977567210,
       "agency_awards_at_or_below": 21,
@@ -1806,8 +1806,8 @@
       "vendor_award_total_12m": 26880087
     },
     "20260714009": {
-      "agency_ad_median_days": 41,
-      "agency_ad_sample_count": 10,
+      "agency_ad_median_days": 39,
+      "agency_ad_sample_count": 9,
       "agency_award_count_12m": 22,
       "agency_award_total_12m": 977567210,
       "agency_awards_at_or_below": 15,
@@ -1905,8 +1905,8 @@
       "vendor_award_total_12m": 5000000
     },
     "20260713010": {
-      "agency_ad_median_days": 41,
-      "agency_ad_sample_count": 10,
+      "agency_ad_median_days": 39,
+      "agency_ad_sample_count": 9,
       "agency_award_count_12m": 22,
       "agency_award_total_12m": 977567210,
       "agency_awards_at_or_below": 3,
@@ -2139,8 +2139,8 @@
       "vendor_award_total_12m": 33673994
     },
     "20260710008": {
-      "agency_ad_median_days": 41,
-      "agency_ad_sample_count": 10,
+      "agency_ad_median_days": 39,
+      "agency_ad_sample_count": 9,
       "agency_award_count_12m": 22,
       "agency_award_total_12m": 977567210,
       "agency_awards_at_or_below": 6,
@@ -2148,8 +2148,8 @@
       "vendor_award_total_12m": 2499000
     },
     "20260710009": {
-      "agency_ad_median_days": 41,
-      "agency_ad_sample_count": 10,
+      "agency_ad_median_days": 39,
+      "agency_ad_sample_count": 9,
       "agency_award_count_12m": 22,
       "agency_award_total_12m": 977567210,
       "agency_awards_at_or_below": 17,
@@ -2157,8 +2157,8 @@
       "vendor_award_total_12m": 29618440
     },
     "20260710010": {
-      "agency_ad_median_days": 41,
-      "agency_ad_sample_count": 10,
+      "agency_ad_median_days": 39,
+      "agency_ad_sample_count": 9,
       "agency_award_count_12m": 22,
       "agency_award_total_12m": 977567210,
       "agency_awards_at_or_below": 14,
@@ -2544,8 +2544,8 @@
       "vendor_award_total_12m": 2813669
     },
     "20260706039": {
-      "agency_ad_median_days": 41,
-      "agency_ad_sample_count": 10,
+      "agency_ad_median_days": 39,
+      "agency_ad_sample_count": 9,
       "agency_award_count_12m": 22,
       "agency_award_total_12m": 977567210,
       "agency_awards_at_or_below": 12,
@@ -2571,8 +2571,8 @@
       "vendor_award_total_12m": 10932
     },
     "20260706049": {
-      "agency_ad_median_days": 41,
-      "agency_ad_sample_count": 10,
+      "agency_ad_median_days": 39,
+      "agency_ad_sample_count": 9,
       "agency_award_count_12m": 22,
       "agency_award_total_12m": 977567210,
       "agency_awards_at_or_below": 12,
@@ -2580,8 +2580,8 @@
       "vendor_award_total_12m": 6000000
     },
     "20260706050": {
-      "agency_ad_median_days": 41,
-      "agency_ad_sample_count": 10,
+      "agency_ad_median_days": 39,
+      "agency_ad_sample_count": 9,
       "agency_award_count_12m": 22,
       "agency_award_total_12m": 977567210,
       "agency_awards_at_or_below": 5,
@@ -2616,8 +2616,8 @@
       "vendor_award_total_12m": 109417500
     },
     "20260707008": {
-      "agency_ad_median_days": 41,
-      "agency_ad_sample_count": 10,
+      "agency_ad_median_days": 39,
+      "agency_ad_sample_count": 9,
       "agency_award_count_12m": 22,
       "agency_award_total_12m": 977567210,
       "agency_awards_at_or_below": 16,
@@ -2625,8 +2625,8 @@
       "vendor_award_total_12m": 15200000
     },
     "20260707009": {
-      "agency_ad_median_days": 41,
-      "agency_ad_sample_count": 10,
+      "agency_ad_median_days": 39,
+      "agency_ad_sample_count": 9,
       "agency_award_count_12m": 22,
       "agency_award_total_12m": 977567210,
       "agency_awards_at_or_below": 1,
@@ -2634,8 +2634,8 @@
       "vendor_award_total_12m": 35806
     },
     "20260707010": {
-      "agency_ad_median_days": 41,
-      "agency_ad_sample_count": 10,
+      "agency_ad_median_days": 39,
+      "agency_ad_sample_count": 9,
       "agency_award_count_12m": 22,
       "agency_award_total_12m": 977567210,
       "agency_awards_at_or_below": 13,
@@ -2733,8 +2733,8 @@
       "vendor_award_total_12m": 563732
     },
     "20260707024": {
-      "agency_ad_median_days": 41,
-      "agency_ad_sample_count": 10,
+      "agency_ad_median_days": 39,
+      "agency_ad_sample_count": 9,
       "agency_award_count_12m": 22,
       "agency_award_total_12m": 977567210,
       "agency_awards_at_or_below": 0,
@@ -2868,8 +2868,8 @@
       "vendor_award_total_12m": 5000000
     },
     "20260706009": {
-      "agency_ad_median_days": 41,
-      "agency_ad_sample_count": 10,
+      "agency_ad_median_days": 39,
+      "agency_ad_sample_count": 9,
       "agency_award_count_12m": 22,
       "agency_award_total_12m": 977567210,
       "agency_awards_at_or_below": 4,
@@ -2877,8 +2877,8 @@
       "vendor_award_total_12m": 1126077
     },
     "20260706010": {
-      "agency_ad_median_days": 41,
-      "agency_ad_sample_count": 10,
+      "agency_ad_median_days": 39,
+      "agency_ad_sample_count": 9,
       "agency_award_count_12m": 22,
       "agency_award_total_12m": 977567210,
       "agency_awards_at_or_below": 12,
@@ -2886,8 +2886,8 @@
       "vendor_award_total_12m": 3000000
     },
     "20260706011": {
-      "agency_ad_median_days": 41,
-      "agency_ad_sample_count": 10,
+      "agency_ad_median_days": 39,
+      "agency_ad_sample_count": 9,
       "agency_award_count_12m": 22,
       "agency_award_total_12m": 977567210,
       "agency_awards_at_or_below": 12,
@@ -3021,8 +3021,8 @@
       "vendor_award_total_12m": 183015
     },
     "20260706029": {
-      "agency_ad_median_days": 41,
-      "agency_ad_sample_count": 10,
+      "agency_ad_median_days": 39,
+      "agency_ad_sample_count": 9,
       "agency_award_count_12m": 22,
       "agency_award_total_12m": 977567210,
       "agency_awards_at_or_below": 7,
@@ -3057,8 +3057,8 @@
       "vendor_award_total_12m": 135000
     },
     "20260706033": {
-      "agency_ad_median_days": 41,
-      "agency_ad_sample_count": 10,
+      "agency_ad_median_days": 39,
+      "agency_ad_sample_count": 9,
       "agency_award_count_12m": 22,
       "agency_award_total_12m": 977567210,
       "agency_awards_at_or_below": 12,
@@ -3219,8 +3219,8 @@
       "vendor_award_total_12m": 0
     },
     "20260626030": {
-      "agency_ad_median_days": 41,
-      "agency_ad_sample_count": 10,
+      "agency_ad_median_days": 39,
+      "agency_ad_sample_count": 9,
       "agency_award_count_12m": 22,
       "agency_award_total_12m": 977567210,
       "agency_awards_at_or_below": 0,
@@ -3381,8 +3381,8 @@
       "vendor_award_total_12m": 0
     },
     "20260521015": {
-      "agency_ad_median_days": 41,
-      "agency_ad_sample_count": 10,
+      "agency_ad_median_days": 39,
+      "agency_ad_sample_count": 9,
       "agency_award_count_12m": 22,
       "agency_award_total_12m": 977567210,
       "agency_awards_at_or_below": 0,

@@ -1,6 +1,6 @@
 {
   "phase": "WH-07",
-  "measured_at": "2026-11-24T18:54:48.376Z",
+  "measured_at": "2026-12-04T15:50:20.982Z",
   "replaced_fetch": {
     "function": "fetchRelatedProcurementNotices",
     "file": "worker/src/checkbook_lifecycle.mjs",
@@ -10,38 +10,38 @@
   "warehouse_duckdb_build_path": null,
   "materialized_index_edge_path": {
     "samples_ms": [
-      0.0324,
-      0.002,
+      0.0416,
+      0.0029,
+      0.0016,
       0.0013,
-      0.0031,
-      0.0023
+      0.0021
     ],
-    "p50_ms": 0.0023,
-    "mean_ms": 0.0082,
+    "p50_ms": 0.0021,
+    "mean_ms": 0.0099,
     "n": 5,
     "path": "materialized_index",
     "pin": "81626W0043001"
   },
   "soda_live_previous_path": {
     "samples_ms": [
-      515.37,
-      303.49,
-      158.81
+      597.2,
+      630.01,
+      91.08
     ],
-    "p50_ms": 303.49,
-    "mean_ms": 325.89,
+    "p50_ms": 597.2,
+    "mean_ms": 439.43,
     "n": 3,
     "path": "soda_live",
-    "rows": 1,
+    "rows": 0,
     "url_class": "socrata_dg92-zbpx_pin",
     "pin": "81626W0043001",
     "note": "Previous live miss path in fetchRelatedProcurementNotices"
   },
   "speedup": {
-    "soda_p50_ms": 303.49,
-    "warehouse_materialized_p50_ms": 0.0023,
-    "ratio_vs_0_01ms_floor": 30349,
-    "summary": "City Record PIN-chain lookup p50: live SODA 303.49ms → warehouse materialization 0.0023ms (sub-ms; removes a SODA RTT)",
+    "soda_p50_ms": 597.2,
+    "warehouse_materialized_p50_ms": 0.0021,
+    "ratio_vs_0_01ms_floor": 59720,
+    "summary": "City Record PIN-chain lookup p50: live SODA 597.2ms → warehouse materialization 0.0021ms (sub-ms; removes a SODA RTT)",
     "note": "Edge path is the materialized index; DuckDB spawn is build-time only"
   }
 }

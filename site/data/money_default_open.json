@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "delivery_tier": "inline-at-build",
-  "generated_at": "2026-12-04T12:28:56.340Z",
+  "generated_at": "2026-12-04T15:46:42.893Z",
   "open_as_of": "2026-12-04",
   "source": {
     "name": "City Record Online",
@@ -205,25 +205,6 @@
         "epin": null,
         "contract_id": null,
         "request_id": "20260923029"
-      }
-    },
-    {
-      "request_id": "20261016008",
-      "start_date": "2026-10-22T00:00:00.000",
-      "agency_name": "Environmental Protection",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction/Construction Services",
-      "short_title": "82627B0022-BEDC-NR-107: Structural improvements to the North River WRRF",
-      "pin": "82627B0022",
-      "due_date": "2026-12-09T10:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids/Pre-Qualified List",
-      "raw_title": "82627B0022-BEDC-NR-107: Structural improvements to the North River WRRF",
-      "display_title": "82627B0022-BEDC-NR-107: Structural improvements to the North River WRRF",
-      "identifiers": {
-        "pin": "82627B0022",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261016008"
       }
     },
     {
@@ -775,6 +756,25 @@
         "epin": null,
         "contract_id": null,
         "request_id": "20261116019"
+      }
+    },
+    {
+      "request_id": "20260810055",
+      "start_date": "2026-08-17T00:00:00.000",
+      "agency_name": "Citywide Administrative Services",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Services (other than human services)",
+      "short_title": "Bid Extension: RFP Civil Service Examination",
+      "pin": "85625P0005",
+      "due_date": "2026-12-16T14:00:00.000",
+      "selection_method_description": "Competitive Sealed Proposals",
+      "raw_title": "Bid Extension: RFP Civil Service Examination",
+      "display_title": "Bid Extension: RFP Civil Service Examination",
+      "identifiers": {
+        "pin": "85625P0005",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20260810055"
       }
     }
   ]

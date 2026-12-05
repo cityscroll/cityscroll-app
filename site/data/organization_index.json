@@ -39,7 +39,7 @@
       "receipt": {
         "path": "site/data/analytics_registered_contracts/shard-*.json",
         "rows": 30291,
-        "collected_at": "2026-12-04T12:15:06.625Z"
+        "collected_at": "2026-12-04T15:22:58.413Z"
       },
       "entries": 8516
     },
@@ -54,7 +54,7 @@
       "receipt": {
         "path": "site/data/procurement_spine_sources.json rows.passport_contracts",
         "rows": 12795,
-        "collected_at": "2026-12-04T12:15:06.625Z"
+        "collected_at": "2026-12-04T15:22:58.413Z"
       },
       "entries": 3681
     },
@@ -69,7 +69,7 @@
       "receipt": {
         "path": "site/data/procurement_spine_sources.json rows.checkbook_contracts",
         "rows": 10639,
-        "collected_at": "2026-12-04T12:15:06.625Z"
+        "collected_at": "2026-12-04T15:22:58.413Z"
       },
       "entries": 4698
     },
@@ -84,7 +84,7 @@
       "receipt": {
         "path": "site/data/procurement_spine_sources.json rows.checkbook_nycha_contracts",
         "rows": 1,
-        "collected_at": "2026-12-04T12:15:06.625Z"
+        "collected_at": "2026-12-04T15:22:58.413Z"
       },
       "entries": 1
     },
@@ -99,7 +99,7 @@
       "receipt": {
         "path": "site/data/procurement_spine_sources.json rows.checkbook_spending",
         "rows": 31,
-        "collected_at": "2026-12-04T12:15:06.625Z"
+        "collected_at": "2026-12-04T15:22:58.413Z"
       },
       "entries": 17
     },

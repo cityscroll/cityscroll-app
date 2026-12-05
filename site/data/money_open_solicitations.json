@@ -2,7 +2,7 @@
   "schema": "cityscroll.money_open_solicitations.v1",
   "schema_version": 1,
   "delivery_tier": "inline-at-build",
-  "generated_at": "2026-12-04T12:28:56.789Z",
+  "generated_at": "2026-12-04T15:47:51.435Z",
   "open_as_of": "2026-12-04",
   "source": {
     "name": "City Record Online",
@@ -23,13 +23,13 @@
   "population": {
     "state": "complete",
     "reasons": [],
-    "source_count": 197,
-    "published_count": 197,
+    "source_count": 198,
+    "published_count": 198,
     "rejected_rows": 0,
-    "distinct_pins": 139,
+    "distinct_pins": 140,
     "rows_without_pin": 4
   },
-  "count": 197,
+  "count": 198,
   "notices": [
     {
       "request_id": "20260928015",
@@ -638,71 +638,6 @@
         "boroughs_named": [
           "Manhattan"
         ],
-        "sites_named": 0,
-        "sites_placed": 0
-      }
-    },
-    {
-      "request_id": "20261016008",
-      "start_date": "2026-10-22T00:00:00.000",
-      "agency_name": "Environmental Protection",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction/Construction Services",
-      "short_title": "82627B0022-BEDC-NR-107: Structural improvements to the North River WRRF",
-      "pin": "82627B0022",
-      "due_date": "2026-12-09T10:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids/Pre-Qualified List",
-      "raw_title": "82627B0022-BEDC-NR-107: Structural improvements to the North River WRRF",
-      "display_title": "82627B0022-BEDC-NR-107: Structural improvements to the North River WRRF",
-      "identifiers": {
-        "pin": "82627B0022",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261016008"
-      },
-      "main_commodity_category": {
-        "status": "matched",
-        "code": "110",
-        "label": "General Contractor/Construction Services",
-        "level": 3,
-        "parents": [
-          "2",
-          "16"
-        ],
-        "catalog_version": "snapshot-2026-11-11-6325fbf06b26",
-        "state": "available",
-        "reason": "joined_l3",
-        "source": "passport_public_rfx",
-        "as_of": "2026-12-04",
-        "join": {
-          "method": "exact",
-          "epin": "82627B0022"
-        }
-      },
-      "coverage": {
-        "category": {
-          "state": "available",
-          "reason": "joined_l3",
-          "source": "passport_public_rfx",
-          "as_of": "2026-12-04"
-        },
-        "work_site": {
-          "state": "missing",
-          "reason": "no_place_named",
-          "source": "city_record_notice_text",
-          "as_of": "2026-12-04"
-        }
-      },
-      "work_sites": [],
-      "work_site_scan": {
-        "addresses_found": 0,
-        "rejected": {
-          "bid_drop": 0,
-          "meeting": 0,
-          "agency_office": 0,
-          "unclear": 0
-        },
-        "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
       }
@@ -3310,6 +3245,71 @@
       }
     },
     {
+      "request_id": "20261016008",
+      "start_date": "2026-10-22T00:00:00.000",
+      "agency_name": "Environmental Protection",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "Bid Extension: 82627B0022-BEDC-NR-107: Structural improvements to the North River WRRF",
+      "pin": "82627B0022",
+      "due_date": "2026-12-23T10:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids/Pre-Qualified List",
+      "raw_title": "Bid Extension: 82627B0022-BEDC-NR-107: Structural improvements to the North River WRRF",
+      "display_title": "Bid Extension: 82627B0022-BEDC-NR-107: Structural improvements to the North River WRRF",
+      "identifiers": {
+        "pin": "82627B0022",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261016008"
+      },
+      "main_commodity_category": {
+        "status": "matched",
+        "code": "110",
+        "label": "General Contractor/Construction Services",
+        "level": 3,
+        "parents": [
+          "2",
+          "16"
+        ],
+        "catalog_version": "snapshot-2026-11-11-6325fbf06b26",
+        "state": "available",
+        "reason": "joined_l3",
+        "source": "passport_public_rfx",
+        "as_of": "2026-12-03",
+        "join": {
+          "method": "exact",
+          "epin": "82627B0022"
+        }
+      },
+      "coverage": {
+        "category": {
+          "state": "available",
+          "reason": "joined_l3",
+          "source": "passport_public_rfx",
+          "as_of": "2026-12-03"
+        },
+        "work_site": {
+          "state": "missing",
+          "reason": "no_place_named",
+          "source": "city_record_notice_text",
+          "as_of": "2026-12-04"
+        }
+      },
+      "work_sites": [],
+      "work_site_scan": {
+        "addresses_found": 0,
+        "rejected": {
+          "bid_drop": 0,
+          "meeting": 0,
+          "agency_office": 0,
+          "unclear": 0
+        },
+        "boroughs_named": [],
+        "sites_named": 0,
+        "sites_placed": 0
+      }
+    },
+    {
       "request_id": "20261113002",
       "start_date": "2026-11-24T00:00:00.000",
       "agency_name": "Housing Authority",
@@ -3683,14 +3683,14 @@
       "main_commodity_category": {
         "status": "not_published",
         "state": "missing",
-        "reason": "pin_not_joined",
+        "reason": "rfx_unavailable",
         "source": "passport_public_rfx",
         "as_of": "2026-12-04"
       },
       "coverage": {
         "category": {
           "state": "missing",
-          "reason": "pin_not_joined",
+          "reason": "rfx_unavailable",
           "source": "passport_public_rfx",
           "as_of": "2026-12-04"
         },
@@ -3866,14 +3866,14 @@
       "main_commodity_category": {
         "status": "not_published",
         "state": "missing",
-        "reason": "pin_not_joined",
+        "reason": "rfx_unavailable",
         "source": "passport_public_rfx",
         "as_of": "2026-12-04"
       },
       "coverage": {
         "category": {
           "state": "missing",
-          "reason": "pin_not_joined",
+          "reason": "rfx_unavailable",
           "source": "passport_public_rfx",
           "as_of": "2026-12-04"
         },
@@ -4962,6 +4962,59 @@
           "reason": "joined_l3",
           "source": "passport_public_rfx",
           "as_of": "2026-12-04"
+        },
+        "work_site": {
+          "state": "missing",
+          "reason": "no_place_named",
+          "source": "city_record_notice_text",
+          "as_of": "2026-12-04"
+        }
+      },
+      "work_sites": [],
+      "work_site_scan": {
+        "addresses_found": 0,
+        "rejected": {
+          "bid_drop": 0,
+          "meeting": 0,
+          "agency_office": 0,
+          "unclear": 0
+        },
+        "boroughs_named": [],
+        "sites_named": 0,
+        "sites_placed": 0
+      }
+    },
+    {
+      "request_id": "20261123019",
+      "start_date": "2026-12-04T00:00:00.000",
+      "agency_name": "Parks and Recreation",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Services (other than human services)",
+      "short_title": "Installation, Operation, and Maintenance of a Seasonal Market at Fort Greene Park",
+      "pin": "B32-MK-2026",
+      "due_date": "2027-01-15T15:00:00.000",
+      "selection_method_description": "Request for Proposals",
+      "raw_title": "Installation, Operation, and Maintenance of a Seasonal Market at Fort Greene Park",
+      "display_title": "Installation, Operation, and Maintenance of a Seasonal Market at Fort Greene Park",
+      "identifiers": {
+        "pin": "B32-MK-2026",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261123019"
+      },
+      "main_commodity_category": {
+        "status": "not_published",
+        "state": "missing",
+        "reason": "rfx_unavailable",
+        "source": "passport_public_rfx",
+        "as_of": "2026-12-03"
+      },
+      "coverage": {
+        "category": {
+          "state": "missing",
+          "reason": "rfx_unavailable",
+          "source": "passport_public_rfx",
+          "as_of": "2026-12-03"
         },
         "work_site": {
           "state": "missing",
@@ -11609,18 +11662,18 @@
     "as_of": "2026-12-04",
     "observed_at": "2026-12-04T12:28:59.905Z",
     "catalog_version": "snapshot-2026-11-11-6325fbf06b26",
-    "open_notices": 197,
+    "open_notices": 198,
     "available": 69,
-    "missing": 128,
+    "missing": 129,
     "by_reason": {
       "joined_l3": 69,
       "no_pin": 4,
-      "pin_not_joined": 123,
+      "pin_not_joined": 121,
       "joined_unmatched": 1,
       "joined_no_label": 0,
       "ambiguous_epin": 0,
       "category_index_unavailable": 0,
-      "rfx_unavailable": 0,
+      "rfx_unavailable": 3,
       "rfx_empty": 0
     },
     "by_join_method": {
@@ -11629,12 +11682,13 @@
       "pin_prefix_of_epin": 0,
       "epin_prefix_of_pin": 0
     },
-    "rfx_rows": 12681,
-    "rfx_epins": 11351,
+    "rfx_rows": 11346,
+    "rfx_epins": 11346,
     "rfx_read": {
-      "mode": "live",
-      "observed_at": "2026-12-04T12:28:59.905Z",
-      "as_of": "2026-12-04"
+      "mode": "committed_slice",
+      "observed_at": "2026-12-03T14:29:37.021Z",
+      "as_of": "2026-12-03",
+      "live_failure": "rfx-http-403"
     }
   },
   "work_site_coverage": {
@@ -11646,13 +11700,13 @@
     "source": "city_record_notice_text",
     "source_url": "https://data.cityofnewyork.us/d/dg92-zbpx",
     "as_of": "2026-12-04",
-    "observed_at": "2026-12-04T12:28:56.789Z",
-    "open_notices": 197,
+    "observed_at": "2026-12-04T15:47:51.435Z",
+    "open_notices": 198,
     "available": 11,
-    "missing": 186,
+    "missing": 187,
     "by_reason": {
       "resolved": 11,
-      "no_place_named": 117,
+      "no_place_named": 118,
       "borough_only": 15,
       "broad_scope": 25,
       "only_bid_drop_address": 25,
