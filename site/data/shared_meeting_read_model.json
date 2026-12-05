@@ -1642,13 +1642,13 @@
   "shards": [
     {
       "path": "shared_meeting_read_model/shard-000.json",
-      "bytes": 12563622,
-      "row_count": 1020
+      "bytes": 12565146,
+      "row_count": 979
     },
     {
       "path": "shared_meeting_read_model/shard-001.json",
-      "bytes": 3310363,
-      "row_count": 231
+      "bytes": 4272933,
+      "row_count": 272
     }
   ]
 }
