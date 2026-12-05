@@ -551,15 +551,17 @@ export async function runDigestShadowRecoveryCatchUp(env, shadowHold, {
   if (incomplete.length) {
     throw new Error(`digest shadow recovery catch-up incomplete for ${incomplete.length} subscription(s)`);
   }
-  if (result?.live !== true) {
-    return { result, receipt: null, pending: true };
-  }
+  // Catch-up is evaluation-only: it queues owed items in the outbox and the ordinary digest
+  // drains them. Once it finishes without an incomplete subscription the owed work is durable,
+  // so the pending marker is cleared here. Leaving it would re-run recovery on every later
+  // READY day and keep the admin read reporting attention for a hold that already ended.
   const receipt = await completeDigestShadowRecovery(env.ALERT_STATE, {
     now,
     recoveryOf: shadowHold.recovery_of,
     catchUp: {
       candidates: Number(result?.candidates) || 0,
       sent: Number(result?.sentThisRun) || 0,
+      enqueued: Number(result?.receipt?.enqueued) || 0,
       live: result?.live === true,
     },
   });

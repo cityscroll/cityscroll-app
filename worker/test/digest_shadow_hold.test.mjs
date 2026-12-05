@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { readFileSync } from "node:fs";
+import { DatabaseSync } from "node:sqlite";
 
 import {
   DIGEST_SHADOW_DARK_DAYS,
@@ -468,4 +470,96 @@ test("current recovery projection requires complete matching evidence and never 
   }
   assert.equal(projectDigestShadowDegradedReceipt(receipt, summary, null), receipt);
   assert.equal(projectDigestShadowDegradedReceipt(null, summary, hold), null);
+});
+
+// A real D1-shaped store: the dark-clock query is the behavior under test, so these tests run it.
+function runsDb(rows) {
+  const sqlite = new DatabaseSync(":memory:");
+  for (const file of ["0014_digest_shadow.sql", "0015_digest_shadow_hold.sql"]) {
+    sqlite.exec(readFileSync(new URL(`../migrations/${file}`, import.meta.url), "utf8"));
+  }
+  for (const [runDay, status, extra = {}] of rows) {
+    const summary = {
+      contract: "digest-shadow.v1",
+      run_day: runDay,
+      status,
+      ok: status !== "NEEDS_ATTENTION",
+      affected_digest_ids: [],
+      redlines: [],
+      ...extra,
+    };
+    sqlite.prepare(`INSERT INTO digest_shadow_runs
+      (run_day, ran_at, status, digest_count, total_items, summary_json) VALUES (?, ?, ?, 0, 0, ?)`)
+      .run(runDay, `${runDay}T10:00:00.000Z`, status, JSON.stringify(summary));
+  }
+  return {
+    sqlite,
+    prepare(sql) {
+      const statement = sqlite.prepare(sql);
+      return {
+        bind(...params) {
+          return {
+            first: async () => statement.get(...params) || null,
+            all: async () => ({ results: statement.all(...params) }),
+            run: async () => ({ success: true }),
+          };
+        },
+      };
+    },
+  };
+}
+
+async function decideAt(rows, day) {
+  const db = runsDb(rows);
+  try {
+    return await resolveDigestShadowHold(db, { now: `${day}T13:00:00.000Z`, retryDelaysMs: [0, 0] });
+  } finally {
+    db.sqlite.close();
+  }
+}
+
+test("a finalized upstream-degraded rehearsal resets the dark clock while today's run is still started", async () => {
+  // Evidence from the held day: last clean run 11-29, finalized degraded run 12-03, 12-04 still running.
+  const state = await decideAt([
+    ["2026-11-29", "READY"],
+    ["2026-12-03", "DEGRADED_UPSTREAM", { upstream_sources_unavailable: ["soda"] }],
+    ["2026-12-04", "STARTED"],
+  ], "2026-12-04");
+  assert.equal(state.delivery_policy, "ALL_DIGESTS_ELIGIBLE");
+  assert.equal(state.degraded_receipt.decision, "SEND_FAIL_OPEN");
+  assert.equal(state.degraded_receipt.last_ready_run_day, "2026-12-03");
+  assert.equal(state.degraded_receipt.ready_age_days, 1);
+});
+
+test("a finalized upstream-degraded rehearsal resets the clock when today has no row yet", async () => {
+  const state = await decideAt([
+    ["2026-11-29", "READY"],
+    ["2026-12-01", "DEGRADED_UPSTREAM", { upstream_sources_unavailable: ["soda"] }],
+  ], "2026-12-03");
+  assert.equal(state.delivery_policy, "ALL_DIGESTS_ELIGIBLE");
+  assert.equal(state.degraded_receipt.ready_age_days, 2);
+});
+
+test("rehearsals that only started never reset the dark clock", async () => {
+  const state = await decideAt([
+    ["2026-11-29", "READY"],
+    ["2026-11-30", "STARTED"],
+    ["2026-12-01", "STARTED"],
+    ["2026-12-02", "STARTED"],
+  ], "2026-12-02");
+  assert.equal(state.delivery_policy, "ALL_DIGESTS_HELD");
+  assert.equal(state.degraded_receipt.decision, "HOLD_ALL_DARK_PERIOD");
+  assert.equal(state.degraded_receipt.last_ready_run_day, "2026-11-29");
+});
+
+test("rehearsals that found a digest fault never reset the dark clock", async () => {
+  const state = await decideAt([
+    ["2026-11-29", "READY"],
+    ["2026-12-01", "NEEDS_ATTENTION", { ok: false, affected_digest_ids: ["digest:one"] }],
+    ["2026-12-02", "DEGRADED_UPSTREAM", { ok: false, affected_digest_ids: ["digest:one"] }],
+    ["2026-12-03", "DEGRADED_UPSTREAM", { complete: false, phase: "partial_rebuild" }],
+    ["2026-12-04", "STARTED"],
+  ], "2026-12-04");
+  assert.equal(state.delivery_policy, "ALL_DIGESTS_HELD");
+  assert.equal(state.degraded_receipt.last_ready_run_day, "2026-11-29");
 });

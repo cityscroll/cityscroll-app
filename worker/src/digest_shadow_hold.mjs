@@ -327,10 +327,21 @@ async function readOverrides(db, day) {
   return uniqueIds((out?.results || []).map((row) => row.digest_id));
 }
 
+// The dark clock counts days on which a rehearsal finished and found nothing wrong with what we
+// build. A finalized upstream-degraded run qualifies: the source was away, our digests were
+// not at fault, and the policy already keeps every digest eligible for it. A run that never
+// finalized (STARTED), found a digest fault, or is an incomplete repair never counts.
+const LAST_READY_RUN_DAY_SQL = `SELECT run_day FROM digest_shadow_runs
+  WHERE (status = 'READY'
+    OR (status = 'DEGRADED_UPSTREAM'
+      AND json_extract(summary_json, '$.ok') = 1
+      AND COALESCE(json_array_length(json_extract(summary_json, '$.affected_digest_ids')), 0) = 0
+      AND COALESCE(json_extract(summary_json, '$.complete'), 1) != 0))
+    AND run_day <= ?
+  ORDER BY run_day DESC LIMIT 1`;
+
 async function readLastReadyRunDay(db, day) {
-  const row = await db.prepare(
-    "SELECT run_day FROM digest_shadow_runs WHERE status = 'READY' AND run_day <= ? ORDER BY run_day DESC LIMIT 1",
-  ).bind(day).first();
+  const row = await db.prepare(LAST_READY_RUN_DAY_SQL).bind(day).first();
   return row?.run_day || null;
 }
 
@@ -540,7 +551,7 @@ export async function completeDigestShadowRecovery(store, {
     catch_up_required: false,
     recovery_of: recoveryOf?.decision_id || null,
     catch_up: catchUp || null,
-    observation: "a READY rehearsal triggered catch-up delivery and cleared the dark-period hold",
+    observation: "a READY rehearsal completed catch-up evaluation, queued owed items for the ordinary digest, and cleared the dark-period hold",
   };
   await Promise.all([
     store.put(DEGRADED_LATEST_KEY, JSON.stringify(receipt)),
