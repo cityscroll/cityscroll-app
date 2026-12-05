@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":38,"first_ordinal":63986,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":38,"first_ordinal":63986,"entries":[
 {"s":"HAITIAN BAPTIST CHURCH OF MOUNT VERNON NEW YORK","n":[["HAITIAN BAPTIST CHURCH OF MOUNT VERNON NEW YORK",1]],"x":{"irs":{"r":1,"i":["611585663"],"z":["10552"]}}},
 {"s":"HAITIAN BAPTIST CHURCH OF SALVATION","n":[["HAITIAN BAPTIST CHURCH OF SALVATION INC",1]],"x":{"irs":{"r":1,"i":["113632324"],"z":["11691"]}}},
 {"s":"HAITIAN BAPTIST CHURCH-BROOKLYN","n":[["HAITIAN BAPTIST CHURCH-BROOKLYN",1]],"x":{"irs":{"r":1,"i":["237411940"],"z":["11238"]}}},

@@ -1,4 +1,6 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":19,"first_ordinal":31657,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":19,"first_ordinal":31655,"entries":[
+{"s":"CLINTON YOUTH FOUNDATION","n":[["CLINTON YOUTH FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["150590837"],"z":["13323"]}}},
+{"s":"CLINTON YOUTH SOFTBALL","n":[["CLINTON YOUTH SOFTBALL INC",1]],"x":{"irs":{"r":1,"i":["932171772"],"z":["13323"]}}},
 {"s":"CLINTON-HENRY HOUSING DEVELOPMENT FUND","n":[["CLINTON-HENRY HOUSING DEVELOPMENT FUND CORP",1]],"x":{"irs":{"r":1,"i":["133619108"],"z":["10009"]}}},
 {"s":"CLIO FILM","n":[["CLIO FILM LTD",1]],"x":{"irs":{"r":1,"i":["133160002"],"z":["10023"]}}},
 {"s":"CLIO PRODUCTIONS","n":[["CLIO PRODUCTIONS INC",1]],"x":{"irs":{"r":1,"i":["871304682"],"z":["14221"]}}},
@@ -1627,7 +1629,5 @@
 {"s":"COMMUNITY HOPE BUILDERS SUPPORT COR PORATION","n":[["COMMUNITY HOPE BUILDERS SUPPORT COR PORATION",1]],"x":{"irs":{"r":1,"i":["881620102"],"z":["14204"]}}},
 {"s":"COMMUNITY HOPE FOUNDATION","n":[["COMMUNITY HOPE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["853783524"],"z":["11413"]}}},
 {"s":"COMMUNITY HOPE HOUSE","n":[["COMMUNITY HOPE HOUSE INC",1]],"x":{"irs":{"r":1,"i":["832179836"],"z":["12144"]}}},
-{"s":"COMMUNITY HOSE COMPANY OF CLINTON HEIGHTS NEW YORK","n":[["COMMUNITY HOSE COMPANY OF CLINTON HEIGHTS NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["146017794"],"z":["12144"]}}},
-{"s":"COMMUNITY HOSPICE FOUNDATION","n":[["COMMUNITY HOSPICE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["222692940"],"z":["12205"]}}},
-{"s":"COMMUNITY HOUSE HDFC","n":[["COMMUNITY HOUSE HDFC INC",1]],"x":{"dbe":{"r":1,"i":["COMMUNITY HOUSE HDFC INC"]}}}
+{"s":"COMMUNITY HOSE COMPANY OF CLINTON HEIGHTS NEW YORK","n":[["COMMUNITY HOSE COMPANY OF CLINTON HEIGHTS NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["146017794"],"z":["12144"]}}}
 ]}

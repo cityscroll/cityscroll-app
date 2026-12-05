@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":65,"first_ordinal":109730,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":65,"first_ordinal":109730,"entries":[
 {"s":"ORGANIZED HUMAN","n":[["ORGANIZED HUMAN LLC",13]],"d":[["Organized Human",1]],"x":{"cbr":{"r":7,"a":175000,"l":"2026-10-05","c":7,"i":["CT104020273025834","CT104020263146321","CT104020263122952","CT104020263105030","CT104020263097371"],"m":["Non-M/WBE"]},"cbv":{"r":6,"l":"2026-10-05","c":6,"i":["CT104020273025834","CT104020263146321","CT104020263122952","CT104020263105030","CT104020263097371"],"m":["Non-M/WBE"]},"sbs":{"r":1,"v":["dba"],"i":["325138"],"z":["10038"],"p":["MBE","WBE"]}}},
 {"s":"ORGANIZED Q","d":[["Organized Q",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["358062"],"z":["22306"],"p":["MBE","WBE"]}}},
 {"s":"ORGANIZING COMMITTEE FOR THE FLUSHING POETRY FESTIVAL","n":[["ORGANIZING COMMITTEE FOR THE FLUSHING POETRY FESTIVAL INC",1]],"x":{"irs":{"r":1,"i":["824183468"],"z":["11354"]}}},

@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":80,"first_ordinal":135195,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":80,"first_ordinal":135195,"entries":[
 {"s":"ST PAUL CHURCH OF CHRIST DISCIPLES OF CHRIST","n":[["ST PAUL CHURCH OF CHRIST DISCIPLES OF CHRIST INC",1]],"x":{"irs":{"r":1,"i":["112843831"],"z":["11221"]}}},
 {"s":"ST PAUL COMMUNITY BAPTIST CHURCH","n":[["ST PAUL COMMUNITY BAPTIST CHURCH INC",1]],"x":{"irs":{"r":1,"i":["112453951"],"z":["11207"]}}},
 {"s":"ST PAUL DELIVERANCE CHURCH OF THE LIVING GOD","n":[["ST PAUL DELIVERANCE CHURCH OF THE LIVING GOD",1]],"x":{"irs":{"r":1,"i":["113094508"],"z":["11221"]}}},

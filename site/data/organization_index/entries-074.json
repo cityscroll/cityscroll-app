@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":74,"first_ordinal":124885,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":74,"first_ordinal":124885,"entries":[
 {"s":"RUSSIAN-AMERICAN CULTURAL EXCHANGE ASSOCIATION-SPUTNIK","n":[["RUSSIAN-AMERICAN CULTURAL EXCHANGE ASSOCIATION-SPUTNIK INC",1]],"x":{"irs":{"r":1,"i":["200063119"],"z":["12110"]}}},
 {"s":"RUSSIAN-AMERICAN SOCIETY FOR THE PROTECTION OF ANIMALS","n":[["RUSSIAN-AMERICAN SOCIETY FOR THE PROTECTION OF ANIMALS INC",1]],"x":{"irs":{"r":1,"i":["133860152"],"z":["10075"]}}},
 {"s":"RUSSIAN-ORTHODOX THEOLOGICAL FUND","n":[["RUSSIAN-ORTHODOX THEOLOGICAL FUND INC",1]],"x":{"irs":{"r":1,"i":["510142499"],"z":["10012"]}}},

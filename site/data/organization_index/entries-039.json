@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":39,"first_ordinal":65721,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":39,"first_ordinal":65721,"entries":[
 {"s":"HEALTH GLOBAL ACCESS PROJECT","n":[["HEALTH GLOBAL ACCESS PROJECT INCORPORATED",1]],"x":{"irs":{"r":1,"i":["205053765"],"z":["10001"]}}},
 {"s":"HEALTH HOUSING CONSORTIUM","n":[["HEALTH & HOUSING CONSORTIUM",1]],"x":{"irs":{"r":1,"i":["821004887"],"z":["10001"]}}},
 {"s":"HEALTH IN AGING FOUNDATION","n":[["HEALTH IN AGING FOUNDATION",1]],"x":{"irs":{"r":1,"i":["311622556"],"z":["10038"]}}},

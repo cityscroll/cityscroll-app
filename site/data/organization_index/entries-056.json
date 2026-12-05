@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":56,"first_ordinal":94648,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":56,"first_ordinal":94648,"entries":[
 {"s":"METROPOLITIAN SOCIETY OF KARDAMYLIANS","n":[["METROPOLITIAN SOCIETY OF KARDAMYLIANS INC",1]],"x":{"irs":{"r":1,"i":["132932563"],"z":["11209"]}}},
 {"s":"METROPOOL","n":[["METROPOOL INC",1]],"x":{"irs":{"r":1,"i":["061025641"],"z":["10594"]}}},
 {"s":"METROSCOUT NEW YORK","n":[["METROSCOUT NEW YORK",1]],"x":{"irs":{"r":1,"i":["413739364"],"z":["10005"]}}},

@@ -1,4 +1,6 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":18,"first_ordinal":30096,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":18,"first_ordinal":30094,"entries":[
+{"s":"CHURCH OF GOD CHRIST IS MY SHEPHERD","n":[["CHURCH OF GOD CHRIST IS MY SHEPHERD INC",1]],"x":{"irs":{"r":1,"i":["262492488"],"z":["11236"]}}},
+{"s":"CHURCH OF GOD DELIVERANCE IN CHRIST JESUS","n":[["CHURCH OF GOD DELIVERANCE IN CHRIST JESUS INCORPORATED",1]],"x":{"irs":{"r":1,"i":["113232329"],"z":["11226"]}}},
 {"s":"CHURCH OF GOD DELIVERANCE TEMPLE OF LIVING GOD","n":[["CHURCH OF GOD DELIVERANCE TEMPLE OF LIVING GOD INC",1]],"x":{"irs":{"r":1,"i":["371606147"],"z":["11212"]}}},
 {"s":"CHURCH OF GOD DELIVERANCE THROUGH CHRIST CHURCH","n":[["CHURCH OF GOD DELIVERANCE THROUGH CHRIST CHURCH",1]],"x":{"irs":{"r":1,"i":["141737234"],"z":["12206"]}}},
 {"s":"CHURCH OF GOD DIVINE OUTREACH","n":[["CHURCH OF GOD DIVINE OUTREACH INC",1]],"x":{"irs":{"r":1,"i":["113319362"],"z":["11206"]}}},
@@ -1557,7 +1559,5 @@
 {"s":"CLINTON SPORTS BOOSTERS","n":[["CLINTON SPORTS BOOSTERS",1]],"x":{"irs":{"r":1,"i":["814668130"],"z":["13323"]}}},
 {"s":"CLINTON SYMPHONY ORCHESTRA OF THE MOHAWK VALLEY","n":[["CLINTON SYMPHONY ORCHESTRA OF THE MOHAWK VALLEY INC",1]],"x":{"irs":{"r":1,"i":["811272994"],"z":["13323"]}}},
 {"s":"CLINTON UNITED METHODIST CHURCH","n":[["CLINTON UNITED METHODIST CHURCH",1]],"x":{"irs":{"r":1,"i":["150563256"],"z":["13323"]}}},
-{"s":"CLINTON VOLUNTEER FIRE DEPT","n":[["CLINTON VOLUNTEER FIRE DEPT INC",1]],"x":{"irs":{"r":1,"i":["141649284"],"z":["12514"]}}},
-{"s":"CLINTON YOUTH FOUNDATION","n":[["CLINTON YOUTH FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["150590837"],"z":["13323"]}}},
-{"s":"CLINTON YOUTH SOFTBALL","n":[["CLINTON YOUTH SOFTBALL INC",1]],"x":{"irs":{"r":1,"i":["932171772"],"z":["13323"]}}}
+{"s":"CLINTON VOLUNTEER FIRE DEPT","n":[["CLINTON VOLUNTEER FIRE DEPT INC",1]],"x":{"irs":{"r":1,"i":["141649284"],"z":["12514"]}}}
 ]}

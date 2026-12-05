@@ -1,4 +1,5 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":15,"first_ordinal":25032,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":15,"first_ordinal":25031,"entries":[
+{"s":"CAROLINE WAMBUI MUNGAI FOUNDATION","n":[["CAROLINE WAMBUI MUNGAI FOUNDATION",1]],"x":{"irs":{"r":1,"i":["383712448"],"z":["11510"]}}},
 {"s":"CAROLINE YI","n":[["Caroline Yi LLC",1]],"x":{"sbs":{"r":1,"i":["367766"],"z":["10010"],"p":["MBE","WBE"]}}},
 {"s":"CAROLINES CHILDREN","n":[["CAROLINES CHILDREN",1]],"x":{"irs":{"r":1,"i":["933207652"],"z":["14564"]}}},
 {"s":"CAROLLO ENGINEERS","n":[["CAROLLO ENGINEERS",1],["CAROLLO ENGINEERS PC",1]],"x":{"ocp":{"r":1,"a":12000000,"l":"2024-03-19","i":["20240313105"]},"ppt":{"r":1,"a":12000000,"l":"2024-03-12","i":["CT1-826-20248805624"]}}},
@@ -1580,6 +1581,5 @@
 {"s":"CENTIMARK","n":[["CENTIMARK CORPORATION",1]],"d":[["CentiMark Corporation",1]],"x":{"dol":{"r":2,"v":["dba","name"],"i":["25-6HAFF-CR"],"z":["15317"]}}},
 {"s":"CENTRAL ADIRONDACK ASSOCIATION","n":[["CENTRAL ADIRONDACK ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["166054304"],"z":["13420"]}}},
 {"s":"CENTRAL ADIRONDACK PARTNERSHIP FOR THE 21ST CENTURY","n":[["CENTRAL ADIRONDACK PARTNERSHIP FOR THE 21ST CENTURY INC",1]],"x":{"irs":{"r":1,"i":["161611972"],"z":["13420"]}}},
-{"s":"CENTRAL AIR","n":[["Central Air Corporation",1]],"x":{"dol":{"r":1,"i":["25-64OH4-CR"],"z":["11577"]}}},
-{"s":"CENTRAL AMERICAN LEGAL ASSISTANCE","n":[["Central American Legal Assistance",3],["CENTRAL AMERICAN LEGAL ASSISTANCE",2]],"x":{"ocp":{"r":3,"a":876667,"l":"2019-01-28","i":["20190118020","20181210021","20160720010"]},"dbe":{"r":1,"i":["CENTRAL AMERICAN LEGAL ASSISTANCE"]},"irs":{"r":1,"i":["112859151"],"z":["11211"]}}}
+{"s":"CENTRAL AIR","n":[["Central Air Corporation",1]],"x":{"dol":{"r":1,"i":["25-64OH4-CR"],"z":["11577"]}}}
 ]}

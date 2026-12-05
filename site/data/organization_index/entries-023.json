@@ -1,4 +1,5 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":23,"first_ordinal":38524,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":23,"first_ordinal":38523,"entries":[
+{"s":"CREAM-O-LAND DAIRIES","n":[["CREAM-O-LAND DAIRIES LLC",1]],"x":{"dbe":{"r":1,"i":["CREAM-O-LAND DAIRIES LLC"]}}},
 {"s":"CREAMER ENVIRONMENTAL","n":[["CREAMER ENVIRONMENTAL, INC.",1],["Creamer Environmental, Inc.",1]],"x":{"dol":{"r":1,"i":["26-64FO5-CR"],"z":["07004"]},"sca":{"r":1,"i":["CREAMER ENVIRONMENTAL, INC."],"z":["07004"]}}},
 {"s":"CREAMER RUBERTON A JOINT VENTURE","n":[["Creamer Ruberton A Joint Venture",1]],"x":{"dol":{"r":1,"i":["26-63AKE-CR"],"z":["07601"]}}},
 {"s":"CREAMOLAND DAIRY","n":[["CREAMOLAND DAIRY",1]],"x":{"ocp":{"r":1,"a":1191994.3,"l":"2005-06-20","i":["20050613011"]}}},
@@ -1680,6 +1681,5 @@
 {"s":"DALE PROPERTIES","n":[["DALE PROPERTIES INC",1]],"x":{"irs":{"r":1,"i":["161553563"],"z":["14094"]}}},
 {"s":"DALE W HEIM","n":[["Dale W Heim",1]],"x":{"dol":{"r":1,"i":["25-6HD7H-CR"],"z":["14450"]}}},
 {"s":"DALE WOODS DBA WOODS BACKHOE DOZER SERVICES","n":[["Dale Woods DBA Woods Backhoe & Dozer Services LLC",1]],"x":{"dol":{"r":1,"i":["25-65QSQ-CR"],"z":["13662"]}}},
-{"s":"DALER EDUCATIONAL FOUNDATION","n":[["DALER EDUCATIONAL FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["813610768"],"z":["11735"]}}},
-{"s":"DALET FOUNDATION","n":[["DALET FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["133381297"],"z":["11797"]}}}
+{"s":"DALER EDUCATIONAL FOUNDATION","n":[["DALER EDUCATIONAL FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["813610768"],"z":["11735"]}}}
 ]}

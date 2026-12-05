@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":11,"first_ordinal":18303,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":11,"first_ordinal":18303,"entries":[
 {"s":"BLACK GOLD PAVING","n":[["Black Gold Paving Corp.",2]],"x":{"sbs":{"r":1,"i":["10999"],"z":["11370"],"p":["WBE"]},"dol":{"r":1,"i":["24-64FIG-CR"],"z":["11370"]}}},
 {"s":"BLACK HALL DENTAL","n":[["BLACK HALL DENTAL PC",1]],"x":{"irs":{"r":1,"i":["873777395"],"z":["11590"]}}},
 {"s":"BLACK HAMMER CONSTRUCTION","n":[["Black Hammer Construction Inc.",1]],"x":{"sbs":{"r":1,"i":["11000"],"z":["11413"],"p":["MBE"]}}},

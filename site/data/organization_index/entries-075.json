@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":75,"first_ordinal":126602,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":75,"first_ordinal":126602,"entries":[
 {"s":"SARADA RAMAKRISHNA VIVEKANANDA ASSOCIATION OF AMERICA","n":[["SARADA RAMAKRISHNA VIVEKANANDA ASSOCIATION OF AMERICA",1]],"x":{"irs":{"r":1,"i":["133240952"],"z":["12083"]}}},
 {"s":"SARAFIAN CHARITABLE FUND","n":[["SARAFIAN CHARITABLE FUND",1]],"x":{"irs":{"r":1,"i":["866446260"],"z":["10023"]}}},
 {"s":"SARAH ABDALLAH DESIGNS","n":[["Sarah Abdallah Designs, LLC",1]],"x":{"sbs":{"r":1,"i":["332168"],"z":["10010"],"p":["WBE"]}}},

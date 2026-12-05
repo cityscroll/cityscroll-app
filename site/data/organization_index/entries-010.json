@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":10,"first_ordinal":16543,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":10,"first_ordinal":16543,"entries":[
 {"s":"BENSONHURST ENERGY STORAGE 1","n":[["BENSONHURST ENERGY STORAGE 1 LLC",1]],"x":{"dbe":{"r":1,"i":["BENSONHURST ENERGY STORAGE 1 LLC"]}}},
 {"s":"BENSONHURST HOUSING FOR THE ELDERLY","n":[["BENSONHURST HOUSING FOR THE ELDERLY",1]],"x":{"irs":{"r":1,"i":["112947221"],"z":["10041"]}}},
 {"s":"BENSONHURST REDEVELOPMENT","n":[["Bensonhurst Redevelopment Corporation",1]],"x":{"ocp":{"r":1,"a":34750,"l":"2004-05-03","i":["20040426004"]}}},

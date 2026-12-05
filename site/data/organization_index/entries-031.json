@@ -1,4 +1,5 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":31,"first_ordinal":52004,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":31,"first_ordinal":52003,"entries":[
+{"s":"FIGURE SKATING CLUB OF WATERTOWN","n":[["FIGURE SKATING CLUB OF WATERTOWN INC",1]],"x":{"irs":{"r":1,"i":["161073309"],"z":["13601"]}}},
 {"s":"FIGURE SKATING IN HARLEM","n":[["FIGURE SKATING IN HARLEM, INC.",5],["Figure Skating in Harlem Inc.",2],["FIGURE SKATING IN HARLEM  INC.",1],["FIGURE SKATING IN HARLEM INC",1]],"x":{"ocp":{"r":2,"a":100000,"l":"2025-09-12","i":["20250908009","20250207005"]},"cbr":{"r":3,"a":415000,"l":"2025-09-05","i":["CT126020268800937","CT126020258803487","CT126020258803570"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":100000,"l":"2025-09-05","i":["CT1-260-20268800937","CT1-260-20258803487"]},"dbe":{"r":1,"i":["FIGURE SKATING IN HARLEM  INC."]},"irs":{"r":1,"i":["133945168"],"z":["10027"]}}},
 {"s":"FII SADAKAH","n":[["FII SADAKAH INC",1]],"x":{"irs":{"r":1,"i":["425071885"],"z":["10457"]}}},
 {"s":"FIJI THEATER","n":[["FIJI THEATER COMPANY INC",3]],"x":{"cbr":{"r":1,"a":25000,"l":"2025-11-24","i":["CT104020263056678"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2025-11-24","i":["CT104020263056678"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["132874863"],"z":["10012"]}}},
@@ -1703,6 +1704,5 @@
 {"s":"FOREIGN POLICY ASSOCIATION","n":[["FOREIGN POLICY ASSOCIATION INCORPORATED",1]],"x":{"irs":{"r":1,"i":["131624007"],"z":["10176"]}}},
 {"s":"FOREIGN SERVICE FELLOWSHIP INTERNATIONAL","n":[["FOREIGN SERVICE FELLOWSHIP INTERNATIONAL INC",1]],"x":{"irs":{"r":1,"i":["452718188"],"z":["10163"]}}},
 {"s":"FOREMAN ENTERPRISES","n":[["Foreman Enterprises Inc.",1]],"x":{"dol":{"r":1,"i":["25-65D4O-CR"],"z":["14051"]}}},
-{"s":"FOREMOST DEVELOPMENT","n":[["Foremost Development, LLC",1]],"x":{"dol":{"r":1,"i":["25-64PQ7-CR"],"z":["10509"]}}},
-{"s":"FOREMOST ELECTRIC","n":[["Foremost Electric Corporation",1]],"x":{"dol":{"r":1,"i":["25-64PXB-CR"],"z":["10509"]}}}
+{"s":"FOREMOST DEVELOPMENT","n":[["Foremost Development, LLC",1]],"x":{"dol":{"r":1,"i":["25-64PQ7-CR"],"z":["10509"]}}}
 ]}

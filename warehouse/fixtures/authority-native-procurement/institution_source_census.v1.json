@@ -53,11 +53,11 @@
     "rejected"
   ],
   "existing_snapshot": {
-    "generated_at": "2026-12-04T15:51:59.282Z",
+    "generated_at": "2026-12-04T15:22:58.413Z",
     "artifacts": {
       "browse_rows": {
         "path": "site/data/procurement_browse_rows.json",
-        "sha256": "382ba3a5430ba423be9d8fdbd207fbd35b3045aac00166821b7fe8b0d245f821",
+        "sha256": "dda991dfc30b15939ff1b73ddcf679f0dc28ebacdd57ba8980900570c480e8ca",
         "row_count": 20657
       },
       "spine_sources": {
@@ -67,7 +67,7 @@
       },
       "shared_read_model": {
         "path": "site/data/shared_procurement_read_model.json",
-        "sha256": "fa92157a082fcd6ad8df1536ac9eca3b6d2f663ae355dcb248f1ebe5549d9260",
+        "sha256": "7a433e5b1263b8c12be1aca2922c3e21e2919fc788d2acd18232616448a6b989",
         "object_count": 20657
       }
     },
@@ -535,7 +535,7 @@
     },
     "served_measurement": {
       "artifact": "site/data/procurement_browse_rows.json",
-      "generated_at": "2026-12-04T12:15:06.625Z"
+      "generated_at": "2026-12-04T15:22:58.413Z"
     }
   },
   "production_cards": [],

@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":55,"first_ordinal":92968,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":55,"first_ordinal":92968,"entries":[
 {"s":"MBTT ENGINEERS JOINT VENTURE","n":[["MBTT Engineers Joint Venture",1]],"x":{"ocp":{"r":1,"a":30000000,"l":"2021-02-26","i":["20210222103"]}}},
 {"s":"MBWC","n":[["MBWC INC",1],["MBWC Inc",1]],"x":{"sbs":{"r":1,"i":["338314"],"z":["11212"],"p":["MBE"]},"dol":{"r":1,"i":["25-641U8-CR"],"z":["11212"]}}},
 {"s":"MC 19 EAST HOUSTON","n":[["MC 19 EAST HOUSTON LLC",1]],"x":{"dbe":{"r":1,"i":["MC 19 EAST HOUSTON LLC"]}}},

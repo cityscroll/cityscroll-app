@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":77,"first_ordinal":130107,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":77,"first_ordinal":130107,"entries":[
 {"s":"SHOE DISCOUNT","n":[["SHOE DISCOUNT CORP",1]],"x":{"irs":{"r":1,"i":["474797015"],"z":["11206"]}}},
 {"s":"SHOE4AFRICA","n":[["SHOE4AFRICA INC",1]],"x":{"irs":{"r":1,"i":["020766269"],"z":["10008"]}}},
 {"s":"SHOEMARS","d":[["Shoemars",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["368610"],"z":["11746"],"p":["MBE"]}}},

@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":4,"first_ordinal":6797,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":4,"first_ordinal":6797,"entries":[
 {"s":"ALLIED LOCKE INDUSTRIES","n":[["ALLIED LOCKE INDUSTRIES INC",2],["Allied Locke Industries Inc.",2]],"x":{"ocp":{"r":4,"a":13159343.29,"l":"2017-10-17","i":["20171010003","20161031011","20100507004","20040609008"]}}},
 {"s":"ALLIED MECHANICAL","n":[["Allied Mechanical, Inc",1]],"x":{"dol":{"r":1,"i":["26-66PG9-CR"],"z":["14213"]}}},
 {"s":"ALLIED MEDICAL RESEARCH","n":[["ALLIED MEDICAL RESEARCH",1]],"x":{"irs":{"r":1,"i":["844106332"],"z":["11729"]}}},

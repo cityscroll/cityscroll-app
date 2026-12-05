@@ -1,4 +1,5 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":14,"first_ordinal":23307,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":14,"first_ordinal":23306,"entries":[
+{"s":"C THE DIFFERENCE CORY CARES","n":[["C THE DIFFERENCE CORY CARES",1]],"x":{"irs":{"r":1,"i":["464063414"],"z":["11753"]}}},
 {"s":"C U R B","n":[["C U R B INC",1]],"x":{"irs":{"r":1,"i":["300044490"],"z":["11561"]}}},
 {"s":"C U R E FOUNDATION","n":[["C U R E FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["201323715"],"z":["12206"]}}},
 {"s":"C V ASSOCIATES NY; PE LS P C","n":[["C.V. Associates NY; PE, LS, P.C.",1]],"x":{"sbs":{"r":1,"i":["2034"],"z":["10926"],"p":["MBE"]}}},
@@ -1722,6 +1723,5 @@
 {"s":"CAROLINE LASTER TRUST FBO THOMAS","n":[["CAROLINE LASTER TRUST FBO THOMAS",1]],"x":{"irs":{"r":1,"i":["136808843"],"z":["10514"]}}},
 {"s":"CAROLINE LODGE NO 681 F A M","n":[["CAROLINE LODGE NO 681 F & A M",1]],"x":{"irs":{"r":1,"i":["161386549"],"z":["14881"]}}},
 {"s":"CAROLINE S SNIVELY TR 1471 UW 04-25-74 FBO ST ANDREWS CHURCH","n":[["CAROLINE S SNIVELY TR 1471 UW 04-25-74 FBO ST ANDREWS CHURCH",1]],"x":{"irs":{"r":1,"i":["256193403"],"z":["14240"]}}},
-{"s":"CAROLINE SENIORS","n":[["CAROLINE SENIORS INC",1]],"x":{"irs":{"r":1,"i":["161287127"],"z":["13053"]}}},
-{"s":"CAROLINE WAMBUI MUNGAI FOUNDATION","n":[["CAROLINE WAMBUI MUNGAI FOUNDATION",1]],"x":{"irs":{"r":1,"i":["383712448"],"z":["11510"]}}}
+{"s":"CAROLINE SENIORS","n":[["CAROLINE SENIORS INC",1]],"x":{"irs":{"r":1,"i":["161287127"],"z":["13053"]}}}
 ]}

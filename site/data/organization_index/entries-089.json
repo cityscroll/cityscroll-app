@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":89,"first_ordinal":150093,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":89,"first_ordinal":150093,"entries":[
 {"s":"UNITED PRESBYTERIAN CHURCH IN THE USA FIRST UNITED PRESBYTERIAN CHUR","n":[["UNITED PRESBYTERIAN CHURCH IN THE USA FIRST UNITED PRESBYTERIAN CHUR",1]],"x":{"irs":{"r":1,"i":["141541209"],"z":["12180"]}}},
 {"s":"UNITED PRESBYTERIAN CHURCH IN USA PRATTSBURG RELIGIOUS SOC ET AL","n":[["UNITED PRESBYTERIAN CHURCH IN USA PRATTSBURG RELIGIOUS SOC & ET AL",1]],"x":{"irs":{"r":1,"i":["161028018"],"z":["14873"]}}},
 {"s":"UNITED PRESBYTERIAN CHURCH OF BINGHAMTON","n":[["UNITED PRESBYTERIAN CHURCH OF BINGHAMTON",1]],"x":{"irs":{"r":1,"i":["150575655"],"z":["13901"]}}},

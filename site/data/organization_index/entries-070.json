@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"50af68ac538eefd1","shard":70,"first_ordinal":118062,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":70,"first_ordinal":118062,"entries":[
 {"s":"QOOL KIDS","n":[["QOOL KIDS",2]],"x":{"cbr":{"r":1,"a":25000,"l":"2026-02-24","i":["CT104020263107379"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-02-24","i":["CT104020263107379"],"m":["Non-M/WBE"]}}},
 {"s":"QRTQ","n":[["QRTQ INC",1]],"x":{"irs":{"r":1,"i":["393122556"],"z":["10022"]}}},
 {"s":"QSA GLOBAL","n":[["QSA Global, Inc.",1]],"x":{"ocp":{"r":1,"a":286471.82,"l":"2013-03-13","i":["20130307001"]}}},
