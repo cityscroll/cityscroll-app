@@ -1,4 +1,10 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":32,"first_ordinal":53709,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":32,"first_ordinal":53705,"entries":[
+{"s":"FOREIGN EXCHANGE PROFESSIONALS ASSOCIATION","n":[["FOREIGN EXCHANGE PROFESSIONALS ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["472026757"],"z":["10536"]}}},
+{"s":"FOREIGN LUXE NYC","n":[["FOREIGN LUXE NYC",5]],"x":{"cbr":{"r":3,"a":75000,"l":"2026-12-03","i":["CT104020273056805","CT104020253066305","CT104020253036517"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-12-03","i":["CT104020273056805"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["FOREIGN LUXE NYC"]}}},
+{"s":"FOREIGN POLICY ASSOCIATION","n":[["FOREIGN POLICY ASSOCIATION INCORPORATED",1]],"x":{"irs":{"r":1,"i":["131624007"],"z":["10176"]}}},
+{"s":"FOREIGN SERVICE FELLOWSHIP INTERNATIONAL","n":[["FOREIGN SERVICE FELLOWSHIP INTERNATIONAL INC",1]],"x":{"irs":{"r":1,"i":["452718188"],"z":["10163"]}}},
+{"s":"FOREMAN ENTERPRISES","n":[["Foreman Enterprises Inc.",1]],"x":{"dol":{"r":1,"i":["25-65D4O-CR"],"z":["14051"]}}},
+{"s":"FOREMOST DEVELOPMENT","n":[["Foremost Development, LLC",1]],"x":{"dol":{"r":1,"i":["25-64PQ7-CR"],"z":["10509"]}}},
 {"s":"FOREMOST ELECTRIC","n":[["Foremost Electric Corporation",1]],"x":{"dol":{"r":1,"i":["25-64PXB-CR"],"z":["10509"]}}},
 {"s":"FORENSIC AND CLINICAL PSYCHOLOGY ASSOCIATES","n":[["FORENSIC AND CLINICAL PSYCHOLOGY ASSOCIATES",2]],"x":{"ocp":{"r":1,"a":36000,"l":"2022-09-02","i":["20220830110"]},"ppt":{"r":1,"a":36000,"l":"2022-08-26","i":["CT1-025-20238802842"]}}},
 {"s":"FORENSIC CERTIFIED PUBLIC ACCOUNTANTS ASSOCIATION","n":[["FORENSIC CERTIFIED PUBLIC ACCOUNTANTS ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["461802678"],"z":["10036"]}}},
@@ -1673,11 +1679,5 @@
 {"s":"FRIENDS OF BELDEN HOUSE","n":[["FRIENDS OF BELDEN HOUSE INC",1]],"x":{"irs":{"r":1,"i":["933184009"],"z":["10512"]}}},
 {"s":"FRIENDS OF BELED","n":[["FRIENDS OF BELED INC",1]],"x":{"irs":{"r":1,"i":["384090888"],"z":["11219"]}}},
 {"s":"FRIENDS OF BELLPORT BAY","n":[["FRIENDS OF BELLPORT BAY INC",1]],"x":{"irs":{"r":1,"i":["821658902"],"z":["11713"]}}},
-{"s":"FRIENDS OF BENETIVOT YEHOSHUA","n":[["FRIENDS OF BENETIVOT YEHOSHUA INC",1]],"x":{"irs":{"r":1,"i":["414852430"],"z":["11691"]}}},
-{"s":"FRIENDS OF BERLIN ACADEMY OF AMERICAN MUSIC","n":[["FRIENDS OF BERLIN ACADEMY OF AMERICAN MUSIC",1]],"x":{"irs":{"r":1,"i":["994161587"],"z":["10025"]}}},
-{"s":"FRIENDS OF BETH CHABAD COTE S LUC","n":[["FRIENDS OF BETH CHABAD COTE S LUC INC",1]],"x":{"irs":{"r":1,"i":["334711759"],"z":["11225"]}}},
-{"s":"FRIENDS OF BETH CHABAD ISRAEL COMMUNITY","n":[["FRIENDS OF BETH CHABAD ISRAEL COMMUNITY INC",1]],"x":{"irs":{"r":1,"i":["992922664"],"z":["10952"]}}},
-{"s":"FRIENDS OF BETHEL WOODS CENTER FOR THE ARTS","n":[["FRIENDS OF BETHEL WOODS CENTER FOR THE ARTS INC",1]],"x":{"irs":{"r":1,"i":["204598579"],"z":["12754"]}}},
-{"s":"FRIENDS OF BETHLEHEM PARKS AND RECREATION","n":[["FRIENDS OF BETHLEHEM PARKS AND RECREATION INC",1]],"x":{"irs":{"r":1,"i":["462194930"],"z":["12054"]}}},
-{"s":"FRIENDS OF BETHLEHEM SENIORS","n":[["FRIENDS OF BETHLEHEM SENIORS INC",1]],"x":{"irs":{"r":1,"i":["222906480"],"z":["12054"]}}}
+{"s":"FRIENDS OF BENETIVOT YEHOSHUA","n":[["FRIENDS OF BENETIVOT YEHOSHUA INC",1]],"x":{"irs":{"r":1,"i":["414852430"],"z":["11691"]}}}
 ]}

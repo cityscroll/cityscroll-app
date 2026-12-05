@@ -2,20 +2,20 @@
   "schema_version": 1,
   "version": "pin_family_mismatch_review_v1",
   "title": "PIN-family Checkbook ↔ PASSPort contract-id mismatches",
-  "observed_on": "2026-12-04",
-  "generated_at": "2026-12-04T15:22:58.413Z",
+  "observed_on": "2026-12-05",
+  "generated_at": "2026-12-05T12:14:53.810Z",
   "sources": {
     "crosswalk": "site/data/passport_checkbook_crosswalk.json",
     "spine": "site/data/procurement_spine_sources.json"
   },
   "metrics": {
     "pin_family_id_mismatches": 147,
-    "auto_related_instrument": 137,
-    "needs_review": 10,
+    "auto_related_instrument": 136,
+    "needs_review": 11,
     "auto_same_contract": 0,
     "by_rule": {
       "successor_term": 77,
-      "later_term_renewal": 13,
+      "later_term_renewal": 12,
       "fms_document_type_mismatch": 47
     },
     "public_same_contract_rule": "contract_id_exact only; PIN-family id mismatches are not sold as the same contract"
@@ -609,65 +609,6 @@
         },
         "amount_ratio": 1,
         "term_gap_days": 1
-      }
-    },
-    {
-      "pair_id": "pf:CT105620278801673::CT1-056-20228805941",
-      "identity_class": "related_instrument",
-      "label_source": "rule",
-      "rule": "later_term_renewal",
-      "rationale": "Same vendor and same FMS document type, with Checkbook starting 732 days after the PASSPort end date. Distinct FMS serials make this a later-term renewal, not the same contract.",
-      "evidence": {
-        "pin": "05619B8202KXLR001",
-        "epin": "05619B8202KXLR001",
-        "join_method": "pin_epin_exact",
-        "checkbook": {
-          "contract_id": "CT105620278801673",
-          "subject_ref": "contract:CT105620278801673",
-          "source_record_id": "checkbook:contract:CT105620278801673",
-          "vendor": "SLADE INDUSTRIES,INC",
-          "agency": "Police Department",
-          "current_amount": 1972371,
-          "original_amount": 1972371,
-          "spent_amount": 845228.12,
-          "start": "2025-12-04",
-          "end": "2027-12-03",
-          "registered": "2026-08-21",
-          "status": "registered",
-          "fms": {
-            "type": "CT1",
-            "agency": "056",
-            "form": "compact"
-          }
-        },
-        "passport": {
-          "contract_id": "CT1-056-20228805941",
-          "subject_ref": "contract:CT1-056-20228805941",
-          "source_record_id": "passport:contract:CT1-056-20228805941",
-          "vendor": "SLADE INDUSTRIES,INC",
-          "agency": "NEW YORK CITY POLICE DEPARTMENT",
-          "current_amount": 810168,
-          "award_amount": 810168,
-          "paid_amount": 589603.07,
-          "start": "2021-12-04",
-          "end": "2023-12-03",
-          "registered": "2022-06-13",
-          "status": "Registered",
-          "title": "DECREASE PURCHASE ORDER",
-          "procurement_method": "Renewal",
-          "fms": {
-            "type": "CT1",
-            "agency": "056",
-            "form": "hyphen"
-          }
-        },
-        "vendor_same": true,
-        "vendor_stems": {
-          "checkbook": "SLADE INDUSTRIES",
-          "passport": "SLADE INDUSTRIES"
-        },
-        "amount_ratio": 0.4107584222238108,
-        "term_gap_days": 732
       }
     },
     {
@@ -2104,7 +2045,7 @@
           "agency": "Department for the Aging",
           "current_amount": 3482774,
           "original_amount": 3482774,
-          "spent_amount": 0,
+          "spent_amount": 197621.39,
           "start": "2026-10-01",
           "end": "2027-09-30",
           "registered": "2026-08-25",
@@ -2163,7 +2104,7 @@
           "agency": "Department for the Aging",
           "current_amount": 2552287,
           "original_amount": 2552287,
-          "spent_amount": 0,
+          "spent_amount": 153045.3,
           "start": "2026-10-01",
           "end": "2027-09-30",
           "registered": "2026-08-25",
@@ -2576,7 +2517,7 @@
           "agency": "Department of Youth and Community Development",
           "current_amount": 1070400,
           "original_amount": 1070400,
-          "spent_amount": 32379.9,
+          "spent_amount": 100219.2,
           "start": "2026-07-01",
           "end": "2029-06-30",
           "registered": "2026-08-21",
@@ -3048,7 +2989,7 @@
           "agency": "Department of Youth and Community Development",
           "current_amount": 900000,
           "original_amount": 900000,
-          "spent_amount": 0,
+          "spent_amount": 13373.58,
           "start": "2026-07-01",
           "end": "2029-06-30",
           "registered": "2026-10-19",
@@ -3638,7 +3579,7 @@
           "agency": "Department of Sanitation",
           "current_amount": 450000,
           "original_amount": 450000,
-          "spent_amount": 12788.02,
+          "spent_amount": 18768.08,
           "start": "2026-07-01",
           "end": "2028-06-30",
           "registered": "2026-08-25",
@@ -3874,7 +3815,7 @@
           "agency": "Department of Transportation",
           "current_amount": 3500000,
           "original_amount": 3500000,
-          "spent_amount": 619300,
+          "spent_amount": 700700,
           "start": "2026-07-25",
           "end": "2027-07-24",
           "registered": "2026-10-01",
@@ -4208,6 +4149,65 @@
         },
         "amount_ratio": 0.24237298782186129,
         "term_gap_days": 294
+      }
+    },
+    {
+      "pair_id": "pf:CT185020271406528::CT1-850-20238803094",
+      "identity_class": "needs_review",
+      "label_source": "human",
+      "rule": null,
+      "rationale": "The two publishers name different vendors on the same PIN. That can be a multi-award sibling, a firm rename, or a PIN collision; it is not mechanically the same contract.",
+      "evidence": {
+        "pin": "85022B0059001",
+        "epin": "85022B0059001",
+        "join_method": "pin_epin_exact",
+        "checkbook": {
+          "contract_id": "CT185020271406528",
+          "subject_ref": "contract:CT185020271406528",
+          "source_record_id": "checkbook:contract:CT185020271406528",
+          "vendor": "SPC CONSTRUCTION CO LLC",
+          "agency": "Department of Design and Construction",
+          "current_amount": 128863497.08,
+          "original_amount": 128863497.08,
+          "spent_amount": 0,
+          "start": "2026-09-29",
+          "end": "2026-10-30",
+          "registered": "2026-12-03",
+          "status": "registered",
+          "fms": {
+            "type": "CT1",
+            "agency": "850",
+            "form": "compact"
+          }
+        },
+        "passport": {
+          "contract_id": "CT1-850-20238803094",
+          "subject_ref": "contract:CT1-850-20238803094",
+          "source_record_id": "passport:contract:CT1-850-20238803094",
+          "vendor": "JOHN P PICONE INC",
+          "agency": "DEPARTMENT OF DESIGN AND CONSTRUCTION",
+          "current_amount": 381285805.49,
+          "award_amount": 349000000,
+          "paid_amount": 246625430.93,
+          "start": "2022-10-24",
+          "end": "2026-10-22",
+          "registered": "2022-09-19",
+          "status": "Registered",
+          "title": "SANDTWOBR",
+          "procurement_method": "Competitive Sealed Bid",
+          "fms": {
+            "type": "CT1",
+            "agency": "850",
+            "form": "hyphen"
+          }
+        },
+        "vendor_same": false,
+        "vendor_stems": {
+          "checkbook": "SPC CONSTRUCTION",
+          "passport": "JOHN P PICONE"
+        },
+        "amount_ratio": 0.3379708744058654,
+        "term_gap_days": -23
       }
     },
     {
@@ -4759,7 +4759,7 @@
           "agency": "Department of Information Technology and Telecommunications",
           "current_amount": 57928898,
           "original_amount": 57928898,
-          "spent_amount": 26087495.93,
+          "spent_amount": 26517644.22,
           "start": "2026-01-01",
           "end": "2029-12-31",
           "registered": "2026-07-15",
@@ -7886,7 +7886,7 @@
           "agency": "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE",
           "current_amount": 66867092.43,
           "original_amount": 66867092.43,
-          "spent_amount": 3735903.57,
+          "spent_amount": 4125774.56,
           "start": "2026-08-01",
           "end": "2027-07-31",
           "registered": "2026-07-28",

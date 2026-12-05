@@ -1,4 +1,10 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":34,"first_ordinal":57179,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":34,"first_ordinal":57175,"entries":[
+{"s":"FULTON COUNTY COMMUNITY HERITAGE","n":[["FULTON COUNTY COMMUNITY HERITAGE CORP",1]],"x":{"irs":{"r":1,"i":["141715960"],"z":["12078"]}}},
+{"s":"FULTON COUNTY COMUMUNITY RESIDENTAL PROJECT","n":[["FULTON COUNTY COMUMUNITY RESIDENTAL PROJECT INC",1]],"x":{"irs":{"r":1,"i":["222356438"],"z":["12095"]}}},
+{"s":"FULTON COUNTY DEPUTY SHERIFFS POLICE BENEVOLENT ASSOCIATION","n":[["FULTON COUNTY DEPUTY SHERIFFS POLICE BENEVOLENT ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["141802867"],"z":["12078"]}}},
+{"s":"FULTON COUNTY ECONOMIC DEVELOPMENT","n":[["FULTON COUNTY ECONOMIC DEVELOPMENT CORPORATION",1]],"x":{"irs":{"r":1,"i":["146039695"],"z":["12078"]}}},
+{"s":"FULTON COUNTY HISTORICAL SOCIETY","n":[["FULTON COUNTY HISTORICAL SOCIETY",1]],"x":{"irs":{"r":1,"i":["222481700"],"z":["12078"]}}},
+{"s":"FULTON COUNTY NY PUBLIC SAFETY FOUNDATION","n":[["FULTON COUNTY NY PUBLIC SAFETY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["474484412"],"z":["12117"]}}},
 {"s":"FULTON COUNTY REGIONAL CHAMBER OF COMMERCE AND INDUSTRY","n":[["FULTON COUNTY REGIONAL CHAMBER OF COMMERCE AND INDUSTRY INC",1]],"x":{"irs":{"r":1,"i":["140697900"],"z":["12078"]}}},
 {"s":"FULTON COUNTY REGIONAL CHAMBER OF COMMERCE INDUSTRY FOUNDATION","n":[["FULTON COUNTY REGIONAL CHAMBER OF COMMERCE & INDUSTRY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["223235646"],"z":["12078"]}}},
 {"s":"FULTON COUNTY REGIONAL SPCA","n":[["FULTON COUNTY REGIONAL SPCA INC",1]],"x":{"irs":{"r":1,"i":["834654060"],"z":["12078"]}}},
@@ -1672,13 +1678,5 @@
 {"s":"GENEVA HISTORICAL SOCIETY","n":[["GENEVA HISTORICAL SOCIETY",1]],"x":{"irs":{"r":1,"i":["160800368"],"z":["14456"]}}},
 {"s":"GENEVA JUNIOR FOOTBALL LEAGUE","n":[["GENEVA JUNIOR FOOTBALL LEAGUE INC",1]],"x":{"irs":{"r":1,"i":["160956655"],"z":["14456"]}}},
 {"s":"GENEVA LABOR MANAGEMENT COOPERATION COMMITTEE","n":[["GENEVA LABOR MANAGEMENT COOPERATION COMMITTEE",1]],"x":{"irs":{"r":1,"i":["203210166"],"z":["13088"]}}},
-{"s":"GENEVA LIGHT OPERA","n":[["GENEVA LIGHT OPERA",1]],"x":{"irs":{"r":1,"i":["475324014"],"z":["14456"]}}},
-{"s":"GENEVA MUSIC FESTIVAL","n":[["GENEVA MUSIC FESTIVAL INC",1]],"x":{"irs":{"r":1,"i":["471033843"],"z":["14456"]}}},
-{"s":"GENEVA NURSING HOME","n":[["GENEVA NURSING HOME INC",1]],"x":{"irs":{"r":1,"i":["160957268"],"z":["14456"]}}},
-{"s":"GENEVA NURSING HOME II","n":[["GENEVA NURSING HOME II INC",1]],"x":{"irs":{"r":1,"i":["161449543"],"z":["14456"]}}},
-{"s":"GENEVA PUBLIC LIBRARY","n":[["GENEVA PUBLIC LIBRARY",1]],"x":{"irs":{"r":1,"i":["205086918"],"z":["14456"]}}},
-{"s":"GENEVA READS","n":[["GENEVA READS INC",1]],"x":{"irs":{"r":1,"i":["455433635"],"z":["14456"]}}},
-{"s":"GENEVA RISING ARTS FOUNDATION","n":[["GENEVA RISING ARTS FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["161577148"],"z":["14456"]}}},
-{"s":"GENEVA ROD GUN CLUB","n":[["GENEVA ROD & GUN CLUB INC",1]],"x":{"irs":{"r":1,"i":["160447147"],"z":["14456"]}}},
-{"s":"GENEVA ROTARY FOUNDATION","n":[["GENEVA ROTARY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["263308645"],"z":["14456"]}}}
+{"s":"GENEVA LIGHT OPERA","n":[["GENEVA LIGHT OPERA",1]],"x":{"irs":{"r":1,"i":["475324014"],"z":["14456"]}}}
 ]}

@@ -1,4 +1,15 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":41,"first_ordinal":69182,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":41,"first_ordinal":69173,"entries":[
+{"s":"HOUSE OF REFUGE APOSTOLIC MINISTRIES","n":[["HOUSE OF REFUGE APOSTOLIC MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["815449030"],"z":["11413"]}}},
+{"s":"HOUSE OF REFUGE BIBLE INSTITUTE","n":[["HOUSE OF REFUGE BIBLE INSTITUTE",1]],"x":{"irs":{"r":1,"i":["943378635"],"z":["11510"]}}},
+{"s":"HOUSE OF REFUGE MINISTRY","n":[["HOUSE OF REFUGE MINISTRY INC",1]],"x":{"irs":{"r":1,"i":["562452597"],"z":["11357"]}}},
+{"s":"HOUSE OF REFUGE MISSIONARY","n":[["HOUSE OF REFUGE MISSIONARY INCORPORATED",1]],"x":{"irs":{"r":1,"i":["853087408"],"z":["10458"]}}},
+{"s":"HOUSE OF RESTORATION","n":[["HOUSE OF RESTORATION",1]],"x":{"irs":{"r":1,"i":["812960372"],"z":["14425"]}}},
+{"s":"HOUSE OF RESTORATION CHURCH","n":[["HOUSE OF RESTORATION CHURCH INC",1]],"x":{"irs":{"r":1,"i":["474226251"],"z":["10459"]}}},
+{"s":"HOUSE OF RESTORATION CHURCH OF CHRIST","n":[["HOUSE OF RESTORATION CHURCH OF CHRIST INC",1]],"x":{"irs":{"r":1,"i":["862001476"],"z":["11797"]}}},
+{"s":"HOUSE OF RESTORATION MINISTRIES","n":[["HOUSE OF RESTORATION MINISTRIES",2],["HOUSE OF RESTORATION MINISTRIES INC",1]],"x":{"irs":{"r":3,"i":["134133487","142005364","510630316"],"z":["10310","10457","10968"]}}},
+{"s":"HOUSE OF RESTORATION PROPHETIC MINI STRY","n":[["HOUSE OF RESTORATION PROPHETIC MINI STRY",1]],"x":{"irs":{"r":1,"i":["994961066"],"z":["10473"]}}},
+{"s":"HOUSE OF RISING SUN","n":[["HOUSE OF RISING SUN INC",1]],"x":{"irs":{"r":1,"i":["824738911"],"z":["10960"]}}},
+{"s":"HOUSE OF ROSES IN THE DARK","n":[["HOUSE OF ROSES IN THE DARK INC",1]],"x":{"irs":{"r":1,"i":["853521712"],"z":["11233"]}}},
 {"s":"HOUSE OF SCUBA","n":[["HOUSE OF SCUBA INC",4],["HOUSE OF SCUBA INC.",1]],"x":{"ocp":{"r":2,"a":17673.66,"l":"2025-02-25","i":["20250219008","20220210107"]},"cbr":{"r":1,"a":8836.66,"l":"2025-02-18","i":["MA185720258805666"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":17673.32,"l":"2025-02-18","i":["MA1-857-20258805666","MA1-857-20228804938"]}}},
 {"s":"HOUSE OF SERVICE SMILES","n":[["HOUSE OF SERVICE & SMILES INC",1]],"x":{"irs":{"r":1,"i":["933606452"],"z":["11239"]}}},
 {"s":"HOUSE OF SHILOH","n":[["HOUSE OF SHILOH INC",1]],"x":{"irs":{"r":1,"i":["134264080"],"z":["11436"]}}},
@@ -1333,7 +1344,7 @@
 {"s":"I-CUBED NYC ITALIAN INNOVATORS INIT IATIVE","n":[["I-CUBED NYC ITALIAN INNOVATORS INIT IATIVE INC",1]],"x":{"irs":{"r":1,"i":["995108394"],"z":["10014"]}}},
 {"s":"I-KAN SOLUTIONS","n":[["I-kan Solutions",1]],"x":{"ocp":{"r":1,"a":37960,"l":"2019-10-10","i":["20191001009"]}}},
 {"s":"I-KAN SOLUTIONS MALL OF TECHNOLOGY","n":[["I-KAN Solutions Mall of Technology",1]],"x":{"sbs":{"r":1,"i":["13158"],"z":["10027"],"p":["MBE","WBE"]}}},
-{"s":"I-LEARNING METRICS","n":[["I-LEARNING METRICS",2]],"x":{"cbr":{"r":1,"a":25000,"l":"2025-12-04","i":["CT104020263060254"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2025-12-04","i":["CT104020263060254"],"m":["Non-M/WBE"]}}},
+{"s":"I-LEARNING METRICS","n":[["I-LEARNING METRICS",1]],"x":{"cbr":{"r":1,"a":25000,"l":"2025-12-04","i":["CT104020263060254"],"m":["Non-M/WBE"]}}},
 {"s":"I-LINK SOLUTIONS","n":[["I-Link Solutions, Inc.",1],["i-LINK SOLUTIONS INC",1]],"x":{"dbe":{"r":1,"i":["i-LINK SOLUTIONS INC"]},"sbs":{"r":1,"i":["318238"],"z":["20151"],"p":["MBE","WBE"]}}},
 {"s":"I-SCORE FOUNDATION","n":[["I-SCORE FOUNDATION CORP",1]],"x":{"irs":{"r":1,"i":["883410165"],"z":["11228"]}}},
 {"s":"I-SPEED VOIP","n":[["I-SPEED VOIP INC.",1]],"x":{"sbs":{"r":1,"i":["362196"],"z":["75033"],"p":["MBE"]}}},
@@ -1684,16 +1695,5 @@
 {"s":"IGARAPE","n":[["IGARAPE INC",1]],"x":{"irs":{"r":1,"i":["812565459"],"z":["10007"]}}},
 {"s":"IGBANS INSTITUTE OF VOCATIONAL TRAINING","n":[["IGBANS INSTITUTE OF VOCATIONAL TRAINING INC",1]],"x":{"irs":{"r":1,"i":["271952078"],"z":["11413"]}}},
 {"s":"IGBARA-OKE CITIZENS IN THE AMERICAS","n":[["IGBARA-OKE CITIZENS IN THE AMERICAS INCORPORATED",1]],"x":{"irs":{"r":1,"i":["810667627"],"z":["11236"]}}},
-{"s":"IGBO COMMUNITY OF THE BRONX AND HUDSON VALLEY","n":[["IGBO COMMUNITY OF THE BRONX AND HUDSON VALLEY INC",1]],"x":{"irs":{"r":1,"i":["931594622"],"z":["10801"]}}},
-{"s":"IGBO NURSES ASSOCIATION","n":[["IGBO NURSES ASSOCIATION OF NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["923934221"],"z":["10469"]}}},
-{"s":"IGBO ORGANIZATION","n":[["IGBO ORGANIZATION INC",1]],"x":{"irs":{"r":1,"i":["113068277"],"z":["11412"]}}},
-{"s":"IGCF","n":[["IGCF INC",1]],"x":{"irs":{"r":1,"i":["822743325"],"z":["10952"]}}},
-{"s":"IGELSIA PENTECOSTAL LA SENDA ANTIGUA JEREMIAS 616","n":[["IGELSIA PENTECOSTAL LA SENDA ANTIGUA JEREMIAS 616 INC",1]],"x":{"irs":{"r":1,"i":["061584215"],"z":["11223"]}}},
-{"s":"IGESIA CRISTIANA EMMANUEL","n":[["IGESIA CRISTIANA EMMANUEL",1]],"x":{"irs":{"r":1,"i":["112982278"],"z":["11237"]}}},
-{"s":"IGGUD MENAHALEI YESHIVOS","n":[["IGGUD MENAHALEI YESHIVOS INC",1]],"x":{"irs":{"r":1,"i":["010842718"],"z":["11225"]}}},
-{"s":"IGH RESTORATION","n":[["IGH Restoration LLC",2]],"x":{"dol":{"r":1,"i":["26-6734L-CR"],"z":["10603"]},"sca":{"r":1,"i":["IGH RESTORATION LLC"],"z":["10603"]}}},
-{"s":"IGHL CARES","n":[["IGHL CARES INC",1]],"x":{"irs":{"r":1,"i":["113222406"],"z":["11949"]}}},
-{"s":"IGL BAUT HISPANA DE FORDHAM","n":[["IGL BAUT HISPANA DE FORDHAM",1]],"x":{"irs":{"r":1,"i":["133755168"],"z":["10468"]}}},
-{"s":"IGL CHRISTIANA EL SHADDAI","n":[["IGL CHRISTIANA EL SHADDAI",1]],"x":{"irs":{"r":1,"i":["133395509"],"z":["10992"]}}},
-{"s":"IGL CHRISTIANA FUENTE DE VIDA ETERNA","n":[["IGL CHRISTIANA FUENTE DE VIDA ETERNA",1]],"x":{"irs":{"r":1,"i":["061479290"],"z":["10549"]}}}
+{"s":"IGBO COMMUNITY OF THE BRONX AND HUDSON VALLEY","n":[["IGBO COMMUNITY OF THE BRONX AND HUDSON VALLEY INC",1]],"x":{"irs":{"r":1,"i":["931594622"],"z":["10801"]}}}
 ]}

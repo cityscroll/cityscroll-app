@@ -1,4 +1,17 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":51,"first_ordinal":86069,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":51,"first_ordinal":86059,"entries":[
+{"s":"LIFE EXPERIENCE AND FAITH SHARING ASSOCIATION","n":[["LIFE EXPERIENCE AND FAITH SHARING ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["133454501"],"z":["10035"]}}},
+{"s":"LIFE EXTENSION FOUNDATION","n":[["LIFE EXTENSION FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["136108278"],"z":["10528"]}}},
+{"s":"LIFE FAMILY CENTER","n":[["LIFE FAMILY CENTER INC",1]],"x":{"irs":{"r":1,"i":["811291356"],"z":["11563"]}}},
+{"s":"LIFE FELLOWSHIP CHURCH","n":[["LIFE FELLOWSHIP CHURCH",1]],"x":{"irs":{"r":1,"i":["112540664"],"z":["11757"]}}},
+{"s":"LIFE FILES PROFESSIONALS","n":[["Life Files Professionals",1]],"x":{"sbs":{"r":1,"i":["5594"],"z":["10463"],"p":["MBE","WBE"]}}},
+{"s":"LIFE FITNESS","n":[["Life Fitness Inc",2],["Life Fitness, Inc.",1]],"x":{"ocp":{"r":3,"a":2031559.99,"l":"2015-12-31","i":["20151223002","20120222005","20040323015"]}}},
+{"s":"LIFE FITNESS A DIVISION OF BRUNSWICK","n":[["Life Fitness A Division of Brunswick Corp.",1]],"x":{"ocp":{"r":1,"a":107968.65,"l":"2005-02-22","i":["20050214022"]}}},
+{"s":"LIFE FITNESS INC A DIVISION OF BRUNSWICK","n":[["Life Fitness Inc A Division of Brunswick Corporation",1]],"x":{"ocp":{"r":1,"a":152985.91,"l":"2005-06-13","i":["20050606005"]}}},
+{"s":"LIFE FITNESS SALES","n":[["LIFE FITNESS SALES INC",1]],"x":{"ocp":{"r":1,"a":3186262.5,"l":"2021-09-15","i":["20210908107"]}}},
+{"s":"LIFE FLOWS THROUGH EVERY BODY FOUNDATION","n":[["LIFE FLOWS THROUGH EVERY BODY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["812623393"],"z":["12508"]}}},
+{"s":"LIFE FOR ALL CREATURES","n":[["LIFE FOR ALL CREATURES USA INC",1]],"x":{"irs":{"r":1,"i":["711049560"],"z":["12747"]}}},
+{"s":"LIFE FOR ALL NATIONS","n":[["LIFE FOR ALL NATIONS INC",1]],"x":{"irs":{"r":1,"i":["841978244"],"z":["11040"]}}},
+{"s":"LIFE FOR THE NATIONS CHURCH","n":[["LIFE FOR THE NATIONS CHURCH",1]],"x":{"irs":{"r":1,"i":["141632387"],"z":["12203"]}}},
 {"s":"LIFE FORCE ARTS","n":[["LIFE FORCE ARTS INC",1]],"x":{"irs":{"r":1,"i":["461908996"],"z":["11217"]}}},
 {"s":"LIFE FORCE MEDIA FOR YOUTH","n":[["LIFE FORCE MEDIA FOR YOUTH INC",1]],"x":{"irs":{"r":1,"i":["133721136"],"z":["10031"]}}},
 {"s":"LIFE FORCE WOMEN FIGHTING AIDS","n":[["LIFE FORCE WOMEN FIGHTING AIDS, INC.",1]],"x":{"ocp":{"r":1,"a":47000,"l":"2005-03-16","i":["20050309009"]}}},
@@ -1647,18 +1660,5 @@
 {"s":"LOCAL 773 AND MCACD LABOR-MANAGEMENT COOPERATION FUND","n":[["LOCAL 773 AND MCACD LABOR-MANAGEMENT COOPERATION FUND",1]],"x":{"irs":{"r":1,"i":["883133634"],"z":["12801"]}}},
 {"s":"LOCAL 773 JATC BUILDING","n":[["LOCAL 773 JATC BUILDING CORPORATION",1]],"x":{"irs":{"r":1,"i":["331019545"],"z":["12801"]}}},
 {"s":"LOCAL 773 PLUMBERS STEAMFITTERS APPRENTICESHIP FUND","n":[["LOCAL 773 PLUMBERS & STEAMFITTERS APPRENTICESHIP FUND",1]],"x":{"irs":{"r":1,"i":["141548145"],"z":["12801"]}}},
-{"s":"LOCAL 78 REALTY","n":[["LOCAL 78 REALTY CORP",1]],"x":{"irs":{"r":1,"i":["300055324"],"z":["11377"]}}},
-{"s":"LOCAL 79 REALTY","n":[["LOCAL 79 REALTY CORP",1]],"x":{"irs":{"r":1,"i":["822946166"],"z":["10001"]}}},
-{"s":"LOCAL 8 JOINT APPRENTICE COMM","n":[["LOCAL 8 JOINT APPRENTICE COMM",1]],"x":{"irs":{"r":1,"i":["111902592"],"z":["11101"]}}},
-{"s":"LOCAL 802 EMERGENCY RELIEF FUND","n":[["LOCAL 802 EMERGENCY RELIEF FUND",1]],"x":{"irs":{"r":1,"i":["136222619"],"z":["10036"]}}},
-{"s":"LOCAL 802 MUSICIANS HEALTH FUND","n":[["LOCAL 802 MUSICIANS HEALTH FUND",1]],"x":{"irs":{"r":1,"i":["136198844"],"z":["10036"]}}},
-{"s":"LOCAL 802 SCHOLARSHIP FUND","n":[["LOCAL 802 SCHOLARSHIP FUND",1]],"x":{"irs":{"r":1,"i":["010794086"],"z":["11729"]}}},
-{"s":"LOCAL 802 SENIOR MUSICIANS ASSOCIATION","n":[["LOCAL 802 SENIOR MUSICIANS ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["136226520"],"z":["10036"]}}},
-{"s":"LOCAL 803 HEALTH AND WELFARE FUND","n":[["LOCAL 803 HEALTH AND WELFARE FUND",1]],"x":{"irs":{"r":1,"i":["136604595"],"z":["10314"]}}},
-{"s":"LOCAL 807 LABOR MGMT HEALTH FUND","n":[["LOCAL 807 LABOR & MGMT HEALTH FUND",1]],"x":{"irs":{"r":1,"i":["135548780"],"z":["11103"]}}},
-{"s":"LOCAL 807 SCHOLARSHIP FUND","n":[["LOCAL 807 SCHOLARSHIP FUND",1]],"x":{"irs":{"r":1,"i":["542081025"],"z":["10011"]}}},
-{"s":"LOCAL 812 HEALTH FUND","n":[["LOCAL 812 HEALTH FUND",1]],"x":{"irs":{"r":1,"i":["136162404"],"z":["11021"]}}},
-{"s":"LOCAL 812 SCHOLARSHIP FUND","n":[["LOCAL 812 SCHOLARSHIP FUND",1]],"x":{"irs":{"r":1,"i":["200909204"],"z":["11356"]}}},
-{"s":"LOCAL 817 I B T SCHOLARSHIP TRAINING FUND","n":[["LOCAL 817 I B T SCHOLARSHIP TRAINING FUND",1]],"x":{"irs":{"r":1,"i":["112602554"],"z":["11021"]}}},
-{"s":"LOCAL 817 REAL ESTATE HOLDING","n":[["LOCAL 817 REAL ESTATE HOLDING CORPORATION",1]],"x":{"irs":{"r":1,"i":["273438200"],"z":["11021"]}}}
+{"s":"LOCAL 78 REALTY","n":[["LOCAL 78 REALTY CORP",1]],"x":{"irs":{"r":1,"i":["300055324"],"z":["11377"]}}}
 ]}

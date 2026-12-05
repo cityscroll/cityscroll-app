@@ -1,4 +1,15 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":42,"first_ordinal":70879,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":42,"first_ordinal":70870,"entries":[
+{"s":"IGBO NURSES ASSOCIATION","n":[["IGBO NURSES ASSOCIATION OF NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["923934221"],"z":["10469"]}}},
+{"s":"IGBO ORGANIZATION","n":[["IGBO ORGANIZATION INC",1]],"x":{"irs":{"r":1,"i":["113068277"],"z":["11412"]}}},
+{"s":"IGCF","n":[["IGCF INC",1]],"x":{"irs":{"r":1,"i":["822743325"],"z":["10952"]}}},
+{"s":"IGELSIA PENTECOSTAL LA SENDA ANTIGUA JEREMIAS 616","n":[["IGELSIA PENTECOSTAL LA SENDA ANTIGUA JEREMIAS 616 INC",1]],"x":{"irs":{"r":1,"i":["061584215"],"z":["11223"]}}},
+{"s":"IGESIA CRISTIANA EMMANUEL","n":[["IGESIA CRISTIANA EMMANUEL",1]],"x":{"irs":{"r":1,"i":["112982278"],"z":["11237"]}}},
+{"s":"IGGUD MENAHALEI YESHIVOS","n":[["IGGUD MENAHALEI YESHIVOS INC",1]],"x":{"irs":{"r":1,"i":["010842718"],"z":["11225"]}}},
+{"s":"IGH RESTORATION","n":[["IGH Restoration LLC",2]],"x":{"dol":{"r":1,"i":["26-6734L-CR"],"z":["10603"]},"sca":{"r":1,"i":["IGH RESTORATION LLC"],"z":["10603"]}}},
+{"s":"IGHL CARES","n":[["IGHL CARES INC",1]],"x":{"irs":{"r":1,"i":["113222406"],"z":["11949"]}}},
+{"s":"IGL BAUT HISPANA DE FORDHAM","n":[["IGL BAUT HISPANA DE FORDHAM",1]],"x":{"irs":{"r":1,"i":["133755168"],"z":["10468"]}}},
+{"s":"IGL CHRISTIANA EL SHADDAI","n":[["IGL CHRISTIANA EL SHADDAI",1]],"x":{"irs":{"r":1,"i":["133395509"],"z":["10992"]}}},
+{"s":"IGL CHRISTIANA FUENTE DE VIDA ETERNA","n":[["IGL CHRISTIANA FUENTE DE VIDA ETERNA",1]],"x":{"irs":{"r":1,"i":["061479290"],"z":["10549"]}}},
 {"s":"IGL CRISTIANA CASA DE DIOS Y PUERTA DEL CIELO","n":[["IGL CRISTIANA CASA DE DIOS Y PUERTA DEL CIELO",1]],"x":{"irs":{"r":1,"i":["462547653"],"z":["10458"]}}},
 {"s":"IGL CRISTIANA MONTE SINAI AD","n":[["IGL CRISTIANA MONTE SINAI AD",1]],"x":{"irs":{"r":1,"i":["113364789"],"z":["11230"]}}},
 {"s":"IGL CRISTIANA SEGUNDA SILOE","n":[["IGL CRISTIANA SEGUNDA SILOE",1]],"x":{"irs":{"r":1,"i":["134181918"],"z":["10710"]}}},
@@ -1650,17 +1661,5 @@
 {"s":"INGRID DE LOS SANTOS","n":[["Ingrid De Los Santos",2]],"x":{"ocp":{"r":2,"a":54307.58,"l":"2013-09-03","i":["20130826007","20130826008"]}}},
 {"s":"INGRID HEIDRICK","n":[["INGRID HEIDRICK",1]],"x":{"dbe":{"r":1,"i":["INGRID HEIDRICK"]}}},
 {"s":"INGRID PETERSON","n":[["INGRID PETERSON",1]],"x":{"ocp":{"r":1,"a":39998,"l":"2005-12-07","i":["20051130010"]}}},
-{"s":"INGROUP","d":[["InGroup, Inc.",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["13238"],"z":["07102"],"p":["WBE"]}}},
-{"s":"INGROUP NETWORKING","n":[["InGroup Networking, Inc.",1]],"x":{"sbs":{"r":1,"i":["13238"],"z":["07102"],"p":["WBE"]}}},
-{"s":"INHEIRITANCE PROJECT","n":[["INHEIRITANCE PROJECT LTD",1]],"x":{"irs":{"r":1,"i":["320592479"],"z":["10026"]}}},
-{"s":"INHER CITY CHIC","n":[["INHER CITY CHIC INC",1]],"x":{"irs":{"r":1,"i":["844676782"],"z":["11216"]}}},
-{"s":"INHERENT FOUNDATION","n":[["INHERENT FOUNDATION",1]],"x":{"irs":{"r":1,"i":["270214492"],"z":["10163"]}}},
-{"s":"INHERIT THE GOLD FOUNDATION","n":[["INHERIT THE GOLD FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["831656601"],"z":["12828"]}}},
-{"s":"INHERIT THE KINGDOM","n":[["INHERIT THE KINGDOM INC",1]],"x":{"irs":{"r":1,"i":["844136021"],"z":["13648"]}}},
-{"s":"INHISHANDS OUTREACH MINISTRIES","n":[["INHISHANDS OUTREACH MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["825429200"],"z":["14830"]}}},
-{"s":"INHO","n":[["INHO INC",1]],"x":{"irs":{"r":1,"i":["992122216"],"z":["11236"]}}},
-{"s":"INICIATIVA CIUDADANA PARA EL CAMBIO CITIZENSHIP INITIATIVE FOR THE CH","n":[["INICIATIVA CIUDADANA PARA EL CAMBIO CITIZENSHIP INITIATIVE FOR THE CH",1]],"x":{"irs":{"r":1,"i":["844458371"],"z":["11722"]}}},
-{"s":"ININE BISTRO","d":[["iNine Bistro",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["12645"],"z":["10454"],"p":["MBE"]}}},
-{"s":"INIS FADA GAELIC PIPE BAND","n":[["INIS FADA GAELIC PIPE BAND LTD",1]],"x":{"irs":{"r":1,"i":["113470545"],"z":["11731"]}}},
-{"s":"INISFAD FOUNDATION","n":[["INISFAD FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["136157475"],"z":["10018"]}}}
+{"s":"INGROUP","d":[["InGroup, Inc.",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["13238"],"z":["07102"],"p":["WBE"]}}}
 ]}

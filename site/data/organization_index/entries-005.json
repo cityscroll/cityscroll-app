@@ -1,5 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":5,"first_ordinal":8264,"entries":[
-{"s":"AMERICAN FRIENDS OF MOSDOS KERESTIR","n":[["AMERICAN FRIENDS OF MOSDOS KERESTIR INC",1]],"x":{"irs":{"r":1,"i":["880975723"],"z":["11219"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":5,"first_ordinal":8266,"entries":[
 {"s":"AMERICAN FRIENDS OF MOSDOT BEER YITZCHAK","n":[["AMERICAN FRIENDS OF MOSDOT BEER YITZCHAK INC",1]],"x":{"irs":{"r":1,"i":["113117797"],"z":["11223"]}}},
 {"s":"AMERICAN FRIENDS OF MOSDOT MEIR OF ISRAEL","n":[["AMERICAN FRIENDS OF MOSDOT MEIR OF ISRAEL INC",1]],"x":{"irs":{"r":1,"i":["113527819"],"z":["11230"]}}},
 {"s":"AMERICAN FRIENDS OF MOSDOT ZERA YITZCHAK","n":[["AMERICAN FRIENDS OF MOSDOT ZERA YITZCHAK INC",1]],"x":{"irs":{"r":1,"i":["200793026"],"z":["11230"]}}},
@@ -1366,7 +1365,7 @@
 {"s":"ANDAMIO SCAFFOLDING","n":[["ANDAMIO SCAFFOLDING LLC",2]],"x":{"sbs":{"r":1,"i":["345912"],"z":["10474"],"p":["MBE"]},"dol":{"r":1,"i":["26-64YCH-CR"],"z":["10801"]}}},
 {"s":"ANDANTE ALLEGRO FOUNDATION","n":[["ANDANTE ALLEGRO FOUNDATION",1]],"x":{"irs":{"r":1,"i":["884011609"],"z":["10012"]}}},
 {"s":"ANDATE CONSTRUCTION","n":[["Andate Construction Corporation",1]],"x":{"dol":{"r":1,"i":["25-6HXS1-CR"],"z":["11780"]}}},
-{"s":"ANDE","n":[["ANDE Corporation",4],["ANDE CORPORATION",1]],"x":{"ocp":{"r":1,"a":151600,"l":"2024-02-28","i":["20240222106"]},"cbr":{"r":1,"a":149830,"l":"2026-11-27","i":["CT181620278803062"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":271600,"l":"2024-02-21","i":["CT1-816-20248805478"]},"cbv":{"r":1,"l":"2026-11-27","i":["CT181620278803062"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["ANDE CORPORATION"]}}},
+{"s":"ANDE","n":[["ANDE Corporation",5],["ANDE CORPORATION",1]],"x":{"ocp":{"r":2,"a":301430,"l":"2026-12-04","i":["20261130003","20240222106"]},"cbr":{"r":1,"a":149830,"l":"2026-11-27","i":["CT181620278803062"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":271600,"l":"2024-02-21","i":["CT1-816-20248805478"]},"cbv":{"r":1,"l":"2026-11-27","i":["CT181620278803062"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["ANDE CORPORATION"]}}},
 {"s":"ANDE SOCIETY FOR HISTORY CULTURE","n":[["ANDE SOCIETY FOR HISTORY & CULTURE",1]],"x":{"irs":{"r":1,"i":["222137873"],"z":["13731"]}}},
 {"s":"ANDEAN CLOUDFOREST FOUNDATION","n":[["ANDEAN CLOUDFOREST FOUNDATION",1]],"x":{"irs":{"r":1,"i":["933180339"],"z":["10024"]}}},
 {"s":"ANDERMAN FOUNDATION","n":[["ANDERMAN FOUNDATION",1]],"x":{"irs":{"r":1,"i":["112547291"],"z":["11021"]}}},
@@ -1546,5 +1545,6 @@
 {"s":"ANGELA DI MICHELE LALOR CONSULTING","n":[["ANGELA DI MICHELE LALOR CONSULTING LLC",6]],"x":{"cbr":{"r":5,"a":125000,"l":"2026-09-01","i":["CT104020273008913","CT104020263019811","CT104020263002895","CT104020253116445","CT104020253074944"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-09-01","i":["CT104020273008913"],"m":["Non-M/WBE"]}}},
 {"s":"ANGELA MENDEZ CLEANING SERVICE","n":[["ANGELA MENDEZ CLEANING SERVICE CORPORATION",1]],"x":{"dol":{"r":1,"i":["25-64ZNB-CR"],"z":["10471"]}}},
 {"s":"ANGELA MOSES CONSULTANT ENTERPRISE","n":[["Angela Moses Consultant Enterprise",1]],"x":{"sbs":{"r":1,"i":["10550"],"z":["11221"],"p":["MBE","WBE"]}}},
-{"s":"ANGELA SALADINO-HEIL MINISTRIES","n":[["ANGELA SALADINO-HEIL MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["770614347"],"z":["11727"]}}}
+{"s":"ANGELA SALADINO-HEIL MINISTRIES","n":[["ANGELA SALADINO-HEIL MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["770614347"],"z":["11727"]}}},
+{"s":"ANGELA SCOTT JAGGAR FOUNDATION","n":[["ANGELA & SCOTT JAGGAR FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["208512223"],"z":["11793"]}}}
 ]}

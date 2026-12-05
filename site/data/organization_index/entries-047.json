@@ -1,4 +1,15 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":47,"first_ordinal":79120,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":47,"first_ordinal":79112,"entries":[
+{"s":"JW CREATIONS","n":[["JW CREATIONS INC",3]],"x":{"cbr":{"r":2,"a":34782,"l":"2026-02-05","i":["CT184620268805046","CT184620258805280"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-02-05","i":["CT184620268805046"],"m":["Non-M/WBE"]}}},
+{"s":"JW DW CHARITABLE FOUNDATION","n":[["JW & DW CHARITABLE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["010719926"],"z":["10025"]}}},
+{"s":"JW FLOORING SOLUTIONS","n":[["JW Flooring Solutions LLC",1]],"x":{"dol":{"r":1,"i":["25-64QVR-CR"],"z":["13144"]}}},
+{"s":"JW INTERIOR EXTERIOR WALL SYSTEM","n":[["JW Interior & Exterior Wall System INC.",1]],"x":{"dol":{"r":1,"i":["26-69YJC-CR"],"z":["13057"]}}},
+{"s":"JWB TAX SERVICES","n":[["JWB TAX SERVICES INC.",1]],"x":{"sbs":{"r":1,"i":["326912"],"z":["11691"],"p":["MBE","WBE"]}}},
+{"s":"JWI","n":[["JWI, LLC",1]],"x":{"sca":{"r":1,"i":["JWI, LLC"],"z":["10591"]}}},
+{"s":"JWMANAGEMENT","d":[["JWManagement",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-64TQN-CR"],"z":["13032"]}}},
+{"s":"JWOW","n":[["JWOW",1]],"x":{"irs":{"r":1,"i":["853898520"],"z":["11559"]}}},
+{"s":"JWP CONSTRUCTION","d":[["JWP Construction Corp",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-65KDP-CR"],"z":["11236"]}}},
+{"s":"JWP ENGINEERING P C","n":[["JWP Engineering, P.C.",1]],"x":{"ocp":{"r":1,"a":2114801.6,"l":"2013-03-05","i":["20130226013"]}}},
+{"s":"JWP ENGINEERING P C INFOTRAN ENGINEERS P C JOINT VENTURE","n":[["JWP Engineering P.C. InfoTran Engineers, P.C. Joint Venture",1]],"x":{"ocp":{"r":1,"a":12000000,"l":"2016-08-19","i":["20160812013"]}}},
 {"s":"JWP ENGINEERS AND LAND SURVEYOR P C","n":[["JWP Engineers, and Land Surveyor, P.C.",1]],"x":{"ocp":{"r":1,"a":747558,"l":"2010-11-26","i":["20101119021"]}}},
 {"s":"JWP-YOR JV","n":[["Jwp-yor Jv",4],["JWP-YOR JV",3]],"x":{"ocp":{"r":4,"a":31694871.68,"l":"2024-02-27","i":["20240221103","20210402114","20210205109","20180131010"]},"cbr":{"r":1,"a":1166720,"l":"2025-07-11","i":["CTA185020258808617"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":5000000,"l":"2024-02-20","i":["MMA1-850-20248805236"]},"dbe":{"r":1,"i":["JWP-YOR JV"]}}},
 {"s":"JY MECHANICAL","n":[["JY Mechanical Inc.",2],["JY MECHANICAL INC.",1]],"x":{"sbs":{"r":1,"i":["338496"],"z":["11356"],"p":["MBE"]},"dol":{"r":1,"i":["26-635LT-CR"],"z":["11356"]},"sca":{"r":1,"i":["JY MECHANICAL INC."],"z":["11356"]}}},
@@ -1843,16 +1854,5 @@
 {"s":"KHO GREENSCAPE","n":[["KHO Greenscape LLC",1]],"x":{"dol":{"r":1,"i":["26-69XLL-CR"],"z":["12302"]}}},
 {"s":"KHOJ INFORMATION TECHNOLOGY","n":[["Khoj Information Technology Incorporated",1]],"x":{"sbs":{"r":1,"i":["324217"],"z":["07446"],"p":["MBE"]}}},
 {"s":"KHORA HOME KHORA MARKETPLACE","d":[["Khora Home, Khora Marketplace",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["6478"],"z":["10019"],"p":["WBE"]}}},
-{"s":"KHOREO MAGAZINE","n":[["KHOREO MAGAZINE INC",1]],"x":{"irs":{"r":1,"i":["852828713"],"z":["10018"]}}},
-{"s":"KHROM DERMATOLOGY","d":[["Khrom Dermatology",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["388084"],"z":["11235"],"p":["WBE"]}}},
-{"s":"KHUBA INTERNATIONAL","n":[["KHUBA INTERNATIONAL",1]],"x":{"irs":{"r":1,"i":["800931645"],"z":["14850"]}}},
-{"s":"KHUD INITIATIVE","n":[["KHUD INITIATIVE INC",1]],"x":{"irs":{"r":1,"i":["812765423"],"z":["10016"]}}},
-{"s":"KHULNA DIVISIONAL ASSOCIATION","n":[["KHULNA DIVISIONAL ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["994195838"],"z":["14211"]}}},
-{"s":"KHUMBU PASANGLHAMU SHERPA SOCIETY","n":[["KHUMBU PASANGLHAMU SHERPA SOCIETY USA INC",1]],"x":{"irs":{"r":1,"i":["883269599"],"z":["11378"]}}},
-{"s":"KHUSH CHILDRENS HOME","n":[["KHUSH CHILDRENS HOME INC",1]],"x":{"irs":{"r":1,"i":["823236170"],"z":["11364"]}}},
-{"s":"KHYBER SOCIETY OF AMERICA","n":[["KHYBER SOCIETY OF AMERICA INC",1]],"x":{"irs":{"r":1,"i":["814010355"],"z":["11218"]}}},
-{"s":"KHYLE BRENAJ DAYCARE","n":[["Khyle Brenaj Daycare Inc.",1]],"x":{"sbs":{"r":1,"i":["359367"],"z":["11236"],"p":["MBE"]}}},
-{"s":"KHYLE BRENAJ KIDDIE DAY CARE","n":[["KHYLE BRENAJ KIDDIE DAY CARE INC",2]],"x":{"cbr":{"r":1,"a":1087710,"l":"2026-09-30","i":["CT104020279759886"],"m":["Black American"]},"cbv":{"r":1,"l":"2026-09-30","i":["CT104020279759886"],"m":["Black American"]}}},
-{"s":"KHYLE BRENAJ KIDDIE DAYCARE","n":[["KHYLE BRENAJ KIDDIE DAYCARE INC.",1]],"x":{"dbe":{"r":1,"i":["KHYLE BRENAJ KIDDIE DAYCARE INC."]}}},
-{"s":"KHYLE BRENAJ PRESCHOOL","d":[["Khyle Brenaj Preschool Inc.",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["359367"],"z":["11236"],"p":["MBE"]}}}
+{"s":"KHOREO MAGAZINE","n":[["KHOREO MAGAZINE INC",1]],"x":{"irs":{"r":1,"i":["852828713"],"z":["10018"]}}}
 ]}

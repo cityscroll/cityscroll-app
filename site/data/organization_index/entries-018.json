@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":18,"first_ordinal":30094,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":18,"first_ordinal":30095,"entries":[
 {"s":"CHURCH OF GOD CHRIST IS MY SHEPHERD","n":[["CHURCH OF GOD CHRIST IS MY SHEPHERD INC",1]],"x":{"irs":{"r":1,"i":["262492488"],"z":["11236"]}}},
 {"s":"CHURCH OF GOD DELIVERANCE IN CHRIST JESUS","n":[["CHURCH OF GOD DELIVERANCE IN CHRIST JESUS INCORPORATED",1]],"x":{"irs":{"r":1,"i":["113232329"],"z":["11226"]}}},
 {"s":"CHURCH OF GOD DELIVERANCE TEMPLE OF LIVING GOD","n":[["CHURCH OF GOD DELIVERANCE TEMPLE OF LIVING GOD INC",1]],"x":{"irs":{"r":1,"i":["371606147"],"z":["11212"]}}},
@@ -457,7 +457,7 @@
 {"s":"CIRCOLO DELLA CONGREGAZIONE DI SAN VITO DI CIMNNA","n":[["CIRCOLO DELLA CONGREGAZIONE DI SAN VITO DI CIMNNA",1]],"x":{"irs":{"r":1,"i":["112919283"],"z":["11214"]}}},
 {"s":"CIRCUIT BREAKER SALES NE","n":[["Circuit Breaker Sales NE LLC",1]],"x":{"dol":{"r":1,"i":["25-67UEQ-CR"],"z":["06483"]}}},
 {"s":"CIRCUIT PRODUCTIONS","n":[["CIRCUIT PRODUCTIONS INC",1]],"x":{"irs":{"r":1,"i":["132881858"],"z":["11530"]}}},
-{"s":"CIRCULATE GLOBAL CONSULTING","n":[["CIRCULATE GLOBAL CONSULTING INC",2]],"x":{"cbr":{"r":1,"a":25000,"l":"2025-12-04","i":["CT104020263059228"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2025-12-04","i":["CT104020263059228"],"m":["Non-M/WBE"]}}},
+{"s":"CIRCULATE GLOBAL CONSULTING","n":[["CIRCULATE GLOBAL CONSULTING INC",1]],"x":{"cbr":{"r":1,"a":25000,"l":"2025-12-04","i":["CT104020263059228"],"m":["Non-M/WBE"]}}},
 {"s":"CIRCULATE INITIATIVE","n":[["CIRCULATE INITIATIVE INC",1]],"x":{"irs":{"r":1,"i":["834505154"],"z":["10165"]}}},
 {"s":"CIRCULO DE LA HISPANIDAD","n":[["CIRCULO DE LA HISPANIDAD",1]],"x":{"irs":{"r":1,"i":["112525327"],"z":["11561"]}}},
 {"s":"CIRCULO DE REPORTEROS GRAFICOS TV FILIAL","n":[["CIRCULO DE REPORTEROS GRAFICOS TV FILIAL USA INC",1]],"x":{"irs":{"r":1,"i":["832988544"],"z":["10463"]}}},
@@ -1091,7 +1091,7 @@
 {"s":"CLARION MUSIC SOCIETY","n":[["CLARION MUSIC SOCIETY INC",1]],"x":{"irs":{"r":1,"i":["131878261"],"z":["10021"]}}},
 {"s":"CLARION PARTNERS","n":[["CLARION PARTNERS",1]],"x":{"dbe":{"r":1,"i":["CLARION PARTNERS"]}}},
 {"s":"CLARION RESEARCH","n":[["Clarion Research Inc.",1]],"x":{"sbs":{"r":1,"i":["6727"],"z":["10019"],"p":["WBE"]}}},
-{"s":"CLARISA GUERRERO","n":[["CLARISA GUERRERO",12],["Clarisa Guerrero",8]],"x":{"ocp":{"r":8,"a":2530019,"l":"2026-03-16","c":8,"i":["20260309040","20260305026","20250429013","20241206006","20240122103"]},"cbr":{"r":4,"a":993415.02,"l":"2026-03-09","i":["CT106920268805646","CT106920268804446","CT106920258807318","CT106920258802553"],"m":["Hispanic American"]},"ppt":{"r":6,"a":2655019.02,"l":"2026-03-09","c":6,"i":["CT1-069-20268805646","CT1-069-20268804446","CT1-069-20258807318","CT1-069-20258802553","CT1-069-20248800955"]},"cbv":{"r":2,"l":"2026-03-09","i":["CT106920268805646","CT106920268804446"],"m":["Hispanic American"]}}},
+{"s":"CLARISA GUERRERO","n":[["CLARISA GUERRERO",14],["Clarisa Guerrero",8]],"x":{"ocp":{"r":8,"a":2530019,"l":"2026-03-16","c":8,"i":["20260309040","20260305026","20250429013","20241206006","20240122103"]},"cbr":{"r":5,"a":1243415.02,"l":"2026-12-03","i":["CT106920278804023","CT106920268805646","CT106920268804446","CT106920258807318","CT106920258802553"],"m":["Hispanic American"]},"ppt":{"r":6,"a":2655019.02,"l":"2026-03-09","c":6,"i":["CT1-069-20268805646","CT1-069-20268804446","CT1-069-20258807318","CT1-069-20258802553","CT1-069-20248800955"]},"cbv":{"r":3,"l":"2026-12-03","i":["CT106920278804023","CT106920268805646","CT106920268804446"],"m":["Hispanic American"]}}},
 {"s":"CLARISA Y GUERRERO DE CABRERA","n":[["CLARISA Y GUERRERO DE CABRERA",1]],"x":{"dol":{"r":1,"i":["26-9YZA8-CR"],"z":["10461"]}}},
 {"s":"CLARISSA AND EDGAR BRONFMAN JR FOUNDATION","n":[["CLARISSA AND EDGAR BRONFMAN JR FOUNDATION",1]],"x":{"irs":{"r":1,"i":["452529185"],"z":["10036"]}}},
 {"s":"CLARISSA CLEANING SERVICE","n":[["Clarissa Cleaning Service Corp.",1]],"x":{"sbs":{"r":1,"i":["11476"],"z":["11553"],"p":["MBE"]}}},
