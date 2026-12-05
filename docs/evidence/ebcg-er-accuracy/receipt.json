@@ -122,9 +122,9 @@
       "name_mentions"
     ],
     "agency_mandates": {
-      "corpus_rows": 3703,
-      "verified_links": 3522,
-      "provisional_rows_excluded": 181,
+      "corpus_rows": 3752,
+      "verified_links": 3569,
+      "provisional_rows_excluded": 183,
       "source": "site/data/agency_obligations_lookup.json"
     },
     "vendor_footprints": {
@@ -159,7 +159,7 @@
     "Vendor footprint totals and Browse pivots now share the confirmed-link denominator while name mentions remain separately labeled."
   ],
   "stayed_provisional": [
-    "181 quote-miss mandate extractions remain excluded from public edge totals.",
+    "183 quote-miss mandate extractions remain excluded from public edge totals.",
     "49 evidence-only cross-spine candidates remain off public inferred-edge totals.",
     "Vendor name mentions remain discovery scope, not reviewed identity links."
   ],

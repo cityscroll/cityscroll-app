@@ -3,8 +3,8 @@
   "method": "enacted_law_mandate_extract_v1",
   "certification_basis": "auto_certified_quote_verify_v1",
   "er_match_basis": "agency_canonical_v1+statute_actor_alias_v1",
-  "generated_at": "2026-10-06T13:48:38.716Z",
-  "as_of": "2026-10-06",
+  "generated_at": "2026-12-05T03:37:14.935Z",
+  "as_of": "2026-12-05",
   "iteration": "v1",
   "honesty": {
     "surface": "duty_deadline_recurrence",
@@ -16,19 +16,19 @@
     "schema_version": "cityscroll-mandates-backfill-v1",
     "model": "gpt-5.6-luna",
     "prompt_version": "cityscroll-mandates-prompt-v2",
-    "law_count": 2075,
-    "mandate_count": 10220,
+    "law_count": 2101,
+    "mandate_count": 10369,
     "extraction": "independent_enacted_law_backfill"
   },
   "summary": {
-    "obligation_count": 10220,
-    "matched_obligation_count": 3703,
-    "unmatched_obligation_count": 6516,
+    "obligation_count": 10369,
+    "matched_obligation_count": 3752,
+    "unmatched_obligation_count": 6616,
     "agency_count": 53,
-    "auto_certified_count": 9840,
-    "auto_candidate_count": 379,
-    "with_deadline_signal_count": 3672,
-    "preferred_agency_match_rate": 0.36232876712328765
+    "auto_certified_count": 9986,
+    "auto_candidate_count": 382,
+    "with_deadline_signal_count": 3714,
+    "preferred_agency_match_rate": 0.3618478156042048
   },
   "by_agency": {
     "police-department": {
@@ -8323,9 +8323,9 @@
     "environmental-protection": {
       "agency_id": "environmental-protection",
       "agency_name": "Environmental Protection",
-      "count": 155,
+      "count": 156,
       "with_computed_deadline": 18,
-      "auto_certified_count": 141,
+      "auto_certified_count": 142,
       "obligations": [
         {
           "obligation_id": "48985-004",
@@ -15456,15 +15456,61 @@
             "expected_event": "data publication"
           },
           "alert_id": "obligation:78374-004:ongoing"
+        },
+        {
+          "obligation_id": "78976-010",
+          "matter_id": "78976",
+          "agency_id": "environmental-protection",
+          "agency_name": "Environmental Protection",
+          "agency_raw": "Department of Environmental Protection",
+          "agency_match": {
+            "matched": true,
+            "method": "agency_canonical_v1",
+            "confidence": "strong"
+          },
+          "duty_text": "The department shall furnish the water supply for publicly owned and ASPCA-maintained horse-watering troughs.",
+          "deliverable_type": "program",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": null,
+            "is_compliance_verdict": false
+          },
+          "recurrence": "ongoing",
+          "citation": "Section 20, subdivision a; Administrative Code § 24-330(a)",
+          "file_number": "Int 0943-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-11-19",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "78976",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=78976",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/c981aac7-a5c1-4708-881f-171ee7267949.docx",
+            "citation": "Section 20, subdivision a; Administrative Code § 24-330(a)",
+            "file_number": "Int 0943-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "program"
+          },
+          "alert_id": "obligation:78976-010:ongoing"
         }
       ]
     },
     "office-of-the-mayor": {
       "agency_id": "office-of-the-mayor",
       "agency_name": "Office of the Mayor",
-      "count": 260,
+      "count": 262,
       "with_computed_deadline": 77,
-      "auto_certified_count": 240,
+      "auto_certified_count": 241,
       "obligations": [
         {
           "obligation_id": "53810-006",
@@ -27425,15 +27471,107 @@
             "expected_event": "other"
           },
           "alert_id": "obligation:78978-002:ongoing"
+        },
+        {
+          "obligation_id": "79149-001",
+          "matter_id": "79149",
+          "agency_id": "office-of-the-mayor",
+          "agency_name": "Office of the Mayor",
+          "agency_raw": "Mayor",
+          "agency_match": {
+            "matched": true,
+            "method": "statute_actor_alias_v1",
+            "confidence": "strong"
+          },
+          "duty_text": "The mayor shall receive the statutory salary specified for the office.",
+          "deliverable_type": "other",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": null,
+            "is_compliance_verdict": false
+          },
+          "recurrence": "ongoing",
+          "citation": "Section 1, amending New York City Charter § 4",
+          "file_number": "Int 0983-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-08-18",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "79149",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79149",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/47b16574-2374-47fc-a84f-66bf3c1071b2.docx",
+            "citation": "Section 1, amending New York City Charter § 4",
+            "file_number": "Int 0983-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "other"
+          },
+          "alert_id": "obligation:79149-001:ongoing"
+        },
+        {
+          "obligation_id": "79149-007",
+          "matter_id": "79149",
+          "agency_id": "office-of-the-mayor",
+          "agency_name": "Office of the Mayor",
+          "agency_raw": "Mayor",
+          "agency_match": {
+            "matched": true,
+            "method": "statute_actor_alias_v1",
+            "confidence": "strong"
+          },
+          "duty_text": "The mayor shall appoint three persons for the review of compensation levels of elected officials and appoint one member as chairperson of the commission.",
+          "deliverable_type": "program",
+          "deadline": {
+            "kind": "fixed_date",
+            "computed_date": null,
+            "text": "Between January 1 and 15, 2028, and during the same period every fourth calendar year thereafter",
+            "is_compliance_verdict": false
+          },
+          "recurrence": "every 4 years",
+          "citation": "Section 7, Administrative Code § 3-601(a)",
+          "file_number": "Int 0983-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-08-18",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "79149",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79149",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/47b16574-2374-47fc-a84f-66bf3c1071b2.docx",
+            "citation": "Section 7, Administrative Code § 3-601(a)",
+            "file_number": "Int 0983-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_candidate",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": false,
+            "note": "Auto-candidate: extracted duty retained; quote not mechanically verified in source text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "program"
+          },
+          "alert_id": "obligation:79149-007:every 4 years"
         }
       ]
     },
     "housing-preservation-and-development": {
       "agency_id": "housing-preservation-and-development",
       "agency_name": "Housing Preservation and Development",
-      "count": 222,
+      "count": 241,
       "with_computed_deadline": 36,
-      "auto_certified_count": 219,
+      "auto_certified_count": 238,
       "obligations": [
         {
           "obligation_id": "52483-002",
@@ -37280,6 +37418,420 @@
           "alert_id": "obligation:78590-018:one-time"
         },
         {
+          "obligation_id": "78838-001",
+          "matter_id": "78838",
+          "agency_id": "housing-preservation-and-development",
+          "agency_name": "Housing Preservation and Development",
+          "agency_raw": "Department of Housing Preservation and Development",
+          "agency_match": {
+            "matched": true,
+            "method": "agency_canonical_v1",
+            "confidence": "strong"
+          },
+          "duty_text": "Publish on its website the criteria established for covered properties.",
+          "deliverable_type": "data publication",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": null,
+            "is_compliance_verdict": false
+          },
+          "recurrence": "ongoing",
+          "citation": "§ 26-852(c)",
+          "file_number": "Int 0905-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-11-10",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "78838",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=78838",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/a561d68e-38fa-46fd-98fa-6227c1d6a207.docx",
+            "citation": "§ 26-852(c)",
+            "file_number": "Int 0905-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "data publication"
+          },
+          "alert_id": "obligation:78838-001:ongoing"
+        },
+        {
+          "obligation_id": "78838-002",
+          "matter_id": "78838",
+          "agency_id": "housing-preservation-and-development",
+          "agency_name": "Housing Preservation and Development",
+          "agency_raw": "Department of Housing Preservation and Development",
+          "agency_match": {
+            "matched": true,
+            "method": "agency_canonical_v1",
+            "confidence": "strong"
+          },
+          "duty_text": "Provide annual written notice to owners of properties meeting the covered-property criteria.",
+          "deliverable_type": "other",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": "Each year",
+            "is_compliance_verdict": false
+          },
+          "recurrence": "annual",
+          "citation": "§ 26-852(d)",
+          "file_number": "Int 0905-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-11-10",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "78838",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=78838",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/a561d68e-38fa-46fd-98fa-6227c1d6a207.docx",
+            "citation": "§ 26-852(d)",
+            "file_number": "Int 0905-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "other"
+          },
+          "alert_id": "obligation:78838-002:annual"
+        },
+        {
+          "obligation_id": "78838-003",
+          "matter_id": "78838",
+          "agency_id": "housing-preservation-and-development",
+          "agency_name": "Housing Preservation and Development",
+          "agency_raw": "Department of Housing Preservation and Development",
+          "agency_match": {
+            "matched": true,
+            "method": "agency_canonical_v1",
+            "confidence": "strong"
+          },
+          "duty_text": "Provide owners an opportunity to be heard regarding applicability of the chapter.",
+          "deliverable_type": "other",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": null,
+            "is_compliance_verdict": false
+          },
+          "recurrence": "ongoing",
+          "citation": "§ 26-852(e)",
+          "file_number": "Int 0905-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-11-10",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "78838",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=78838",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/a561d68e-38fa-46fd-98fa-6227c1d6a207.docx",
+            "citation": "§ 26-852(e)",
+            "file_number": "Int 0905-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "other"
+          },
+          "alert_id": "obligation:78838-003:ongoing"
+        },
+        {
+          "obligation_id": "78838-004",
+          "matter_id": "78838",
+          "agency_id": "housing-preservation-and-development",
+          "agency_name": "Housing Preservation and Development",
+          "agency_raw": "Commissioner of Housing Preservation and Development",
+          "agency_match": {
+            "matched": true,
+            "method": "statute_actor_soft_strip_v1",
+            "confidence": "tentative"
+          },
+          "duty_text": "Establish by rule criteria and a process to certify qualified not-for-profit entities.",
+          "deliverable_type": "rulemaking",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": null,
+            "is_compliance_verdict": false
+          },
+          "recurrence": "one-time",
+          "citation": "§ 26-853(a)",
+          "file_number": "Int 0905-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-11-10",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "78838",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=78838",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/a561d68e-38fa-46fd-98fa-6227c1d6a207.docx",
+            "citation": "§ 26-853(a)",
+            "file_number": "Int 0905-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "rulemaking"
+          },
+          "alert_id": "obligation:78838-004:one-time"
+        },
+        {
+          "obligation_id": "78838-005",
+          "matter_id": "78838",
+          "agency_id": "housing-preservation-and-development",
+          "agency_name": "Housing Preservation and Development",
+          "agency_raw": "Commissioner of Housing Preservation and Development",
+          "agency_match": {
+            "matched": true,
+            "method": "statute_actor_soft_strip_v1",
+            "confidence": "tentative"
+          },
+          "duty_text": "Post the list of certified entities and provide paper copies upon request, including required contact information.",
+          "deliverable_type": "data publication",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": "Upon request for paper copy",
+            "is_compliance_verdict": false
+          },
+          "recurrence": "ongoing",
+          "citation": "§ 26-853(b)",
+          "file_number": "Int 0905-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-11-10",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "78838",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=78838",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/a561d68e-38fa-46fd-98fa-6227c1d6a207.docx",
+            "citation": "§ 26-853(b)",
+            "file_number": "Int 0905-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "data publication"
+          },
+          "alert_id": "obligation:78838-005:ongoing"
+        },
+        {
+          "obligation_id": "78838-006",
+          "matter_id": "78838",
+          "agency_id": "housing-preservation-and-development",
+          "agency_name": "Housing Preservation and Development",
+          "agency_raw": "Department of Housing Preservation and Development",
+          "agency_match": {
+            "matched": true,
+            "method": "agency_canonical_v1",
+            "confidence": "strong"
+          },
+          "duty_text": "Provide written notice of an approved extension, including a copy of the application, to the qualified entity and property owner.",
+          "deliverable_type": "other",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": null,
+            "is_compliance_verdict": false
+          },
+          "recurrence": "ongoing",
+          "citation": "§ 26-856(d)",
+          "file_number": "Int 0905-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-11-10",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "78838",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=78838",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/a561d68e-38fa-46fd-98fa-6227c1d6a207.docx",
+            "citation": "§ 26-856(d)",
+            "file_number": "Int 0905-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "other"
+          },
+          "alert_id": "obligation:78838-006:ongoing"
+        },
+        {
+          "obligation_id": "78838-007",
+          "matter_id": "78838",
+          "agency_id": "housing-preservation-and-development",
+          "agency_name": "Housing Preservation and Development",
+          "agency_raw": "Department of Housing Preservation and Development",
+          "agency_match": {
+            "matched": true,
+            "method": "agency_canonical_v1",
+            "confidence": "strong"
+          },
+          "duty_text": "Establish an electronic system for notices under the chapter.",
+          "deliverable_type": "program",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": null,
+            "is_compliance_verdict": false
+          },
+          "recurrence": "one-time",
+          "citation": "§ 26-860",
+          "file_number": "Int 0905-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-11-10",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "78838",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=78838",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/a561d68e-38fa-46fd-98fa-6227c1d6a207.docx",
+            "citation": "§ 26-860",
+            "file_number": "Int 0905-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "program"
+          },
+          "alert_id": "obligation:78838-007:one-time"
+        },
+        {
+          "obligation_id": "78838-008",
+          "matter_id": "78838",
+          "agency_id": "housing-preservation-and-development",
+          "agency_name": "Housing Preservation and Development",
+          "agency_raw": "Department of Housing Preservation and Development",
+          "agency_match": {
+            "matched": true,
+            "method": "agency_canonical_v1",
+            "confidence": "strong"
+          },
+          "duty_text": "Bring authorized penalty-recovery actions or proceedings in the department’s name, subject to rule-based alternatives.",
+          "deliverable_type": "other",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": null,
+            "is_compliance_verdict": false
+          },
+          "recurrence": "ongoing",
+          "citation": "§ 26-861(a)",
+          "file_number": "Int 0905-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-11-10",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "78838",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=78838",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/a561d68e-38fa-46fd-98fa-6227c1d6a207.docx",
+            "citation": "§ 26-861(a)",
+            "file_number": "Int 0905-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "other"
+          },
+          "alert_id": "obligation:78838-008:ongoing"
+        },
+        {
+          "obligation_id": "78838-009",
+          "matter_id": "78838",
+          "agency_id": "housing-preservation-and-development",
+          "agency_name": "Housing Preservation and Development",
+          "agency_raw": "Department of Housing Preservation and Development",
+          "agency_match": {
+            "matched": true,
+            "method": "agency_canonical_v1",
+            "confidence": "strong"
+          },
+          "duty_text": "Publish on its website and submit to the mayor and Council speaker an annual report summarizing the program’s status and required preceding-fiscal-year information.",
+          "deliverable_type": "report",
+          "deadline": {
+            "kind": "fixed_date",
+            "computed_date": null,
+            "text": "No later than June 15th, 2028, and every June 15th thereafter",
+            "is_compliance_verdict": false
+          },
+          "recurrence": "annual",
+          "citation": "§ 26-864(a)",
+          "file_number": "Int 0905-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-11-10",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "78838",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=78838",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/a561d68e-38fa-46fd-98fa-6227c1d6a207.docx",
+            "citation": "§ 26-864(a)",
+            "file_number": "Int 0905-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "report"
+          },
+          "alert_id": "obligation:78838-009:annual"
+        },
+        {
           "obligation_id": "79150-001",
           "matter_id": "79150",
           "agency_id": "housing-preservation-and-development",
@@ -37646,6 +38198,466 @@
             "expected_event": "program"
           },
           "alert_id": "obligation:79150-010:annual"
+        },
+        {
+          "obligation_id": "79329-001",
+          "matter_id": "79329",
+          "agency_id": "housing-preservation-and-development",
+          "agency_name": "Housing Preservation and Development",
+          "agency_raw": "Department of Housing Preservation and Development",
+          "agency_match": {
+            "matched": true,
+            "method": "agency_canonical_v1",
+            "confidence": "strong"
+          },
+          "duty_text": "Establish and update the certified reasonable cost schedule at least every 2 years.",
+          "deliverable_type": "other",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": "at least every 2 years",
+            "is_compliance_verdict": false
+          },
+          "recurrence": "biennial",
+          "citation": "§ 11-243.3(a), definition of “Certified reasonable cost schedule”",
+          "file_number": "Int 1015-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-10-24",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "79329",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79329",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/fbfda159-14ac-4e8c-9d19-4cadc63b0cbf.docx",
+            "citation": "§ 11-243.3(a), definition of “Certified reasonable cost schedule”",
+            "file_number": "Int 1015-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "other"
+          },
+          "alert_id": "obligation:79329-001:biennial"
+        },
+        {
+          "obligation_id": "79329-002",
+          "matter_id": "79329",
+          "agency_id": "housing-preservation-and-development",
+          "agency_name": "Housing Preservation and Development",
+          "agency_raw": "Department of Housing Preservation and Development",
+          "agency_match": {
+            "matched": true,
+            "method": "agency_canonical_v1",
+            "confidence": "strong"
+          },
+          "duty_text": "Adjust the homeownership average assessed valuation limitation annually.",
+          "deliverable_type": "other",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": "annually",
+            "is_compliance_verdict": false
+          },
+          "recurrence": "annual",
+          "citation": "§ 11-243.3(a), definition of “Homeownership average assessed valuation limitation”",
+          "file_number": "Int 1015-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-10-24",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "79329",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79329",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/fbfda159-14ac-4e8c-9d19-4cadc63b0cbf.docx",
+            "citation": "§ 11-243.3(a), definition of “Homeownership average assessed valuation limitation”",
+            "file_number": "Int 1015-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "other"
+          },
+          "alert_id": "obligation:79329-002:annual"
+        },
+        {
+          "obligation_id": "79329-003",
+          "matter_id": "79329",
+          "agency_id": "housing-preservation-and-development",
+          "agency_name": "Housing Preservation and Development",
+          "agency_raw": "Department of Housing Preservation and Development",
+          "agency_match": {
+            "matched": true,
+            "method": "agency_canonical_v1",
+            "confidence": "strong"
+          },
+          "duty_text": "Establish the qualifying rent for qualifying rental units.",
+          "deliverable_type": "other",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": null,
+            "is_compliance_verdict": false
+          },
+          "recurrence": "ongoing",
+          "citation": "§ 11-243.3(a), definition of “Qualifying rent”",
+          "file_number": "Int 1015-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-10-24",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "79329",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79329",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/fbfda159-14ac-4e8c-9d19-4cadc63b0cbf.docx",
+            "citation": "§ 11-243.3(a), definition of “Qualifying rent”",
+            "file_number": "Int 1015-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "other"
+          },
+          "alert_id": "obligation:79329-003:ongoing"
+        },
+        {
+          "obligation_id": "79329-004",
+          "matter_id": "79329",
+          "agency_id": "housing-preservation-and-development",
+          "agency_name": "Housing Preservation and Development",
+          "agency_raw": "Department of Housing Preservation and Development",
+          "agency_match": {
+            "matched": true,
+            "method": "agency_canonical_v1",
+            "confidence": "strong"
+          },
+          "duty_text": "Require a non-refundable filing fee upon filing an application for a certificate of eligibility and reasonable cost.",
+          "deliverable_type": "other",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": "upon the filing of an application",
+            "is_compliance_verdict": false
+          },
+          "recurrence": "ongoing",
+          "citation": "§ 11-243.3(c)(3)",
+          "file_number": "Int 1015-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-10-24",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "79329",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79329",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/fbfda159-14ac-4e8c-9d19-4cadc63b0cbf.docx",
+            "citation": "§ 11-243.3(c)(3)",
+            "file_number": "Int 1015-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "other"
+          },
+          "alert_id": "obligation:79329-004:ongoing"
+        },
+        {
+          "obligation_id": "79329-005",
+          "matter_id": "79329",
+          "agency_id": "housing-preservation-and-development",
+          "agency_name": "Housing Preservation and Development",
+          "agency_raw": "Department of Housing Preservation and Development",
+          "agency_match": {
+            "matched": true,
+            "method": "agency_canonical_v1",
+            "confidence": "strong"
+          },
+          "duty_text": "Issue no more than three checklists per application.",
+          "deliverable_type": "other",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": "per application",
+            "is_compliance_verdict": false
+          },
+          "recurrence": "ongoing",
+          "citation": "§ 11-243.3(c)(5)",
+          "file_number": "Int 1015-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-10-24",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "79329",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79329",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/fbfda159-14ac-4e8c-9d19-4cadc63b0cbf.docx",
+            "citation": "§ 11-243.3(c)(5)",
+            "file_number": "Int 1015-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "other"
+          },
+          "alert_id": "obligation:79329-005:ongoing"
+        },
+        {
+          "obligation_id": "79329-006",
+          "matter_id": "79329",
+          "agency_id": "housing-preservation-and-development",
+          "agency_name": "Housing Preservation and Development",
+          "agency_raw": "Department of Housing Preservation and Development",
+          "agency_match": {
+            "matched": true,
+            "method": "agency_canonical_v1",
+            "confidence": "strong"
+          },
+          "duty_text": "Permit no further applications for the same eligible construction after denying an application because the department lacks a sufficient basis to issue a certificate following a timely response to the third checklist.",
+          "deliverable_type": "other",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": "after the department of housing preservation and development has denied an application for such reason",
+            "is_compliance_verdict": false
+          },
+          "recurrence": "ongoing",
+          "citation": "§ 11-243.3(c)(5)",
+          "file_number": "Int 1015-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-10-24",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "79329",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79329",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/fbfda159-14ac-4e8c-9d19-4cadc63b0cbf.docx",
+            "citation": "§ 11-243.3(c)(5)",
+            "file_number": "Int 1015-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "other"
+          },
+          "alert_id": "obligation:79329-006:ongoing"
+        },
+        {
+          "obligation_id": "79329-007",
+          "matter_id": "79329",
+          "agency_id": "housing-preservation-and-development",
+          "agency_name": "Housing Preservation and Development",
+          "agency_raw": "Department of Housing Preservation and Development",
+          "agency_match": {
+            "matched": true,
+            "method": "agency_canonical_v1",
+            "confidence": "strong"
+          },
+          "duty_text": "Not require the owner to file the waiver declaration with the New York State Division of Housing and Community Renewal until the application for rehabilitation program benefits has been approved.",
+          "deliverable_type": "other",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": "until the application for rehabilitation program benefits ... has been approved",
+            "is_compliance_verdict": false
+          },
+          "recurrence": "ongoing",
+          "citation": "§ 11-243.3(d)(3)",
+          "file_number": "Int 1015-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-10-24",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "79329",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79329",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/fbfda159-14ac-4e8c-9d19-4cadc63b0cbf.docx",
+            "citation": "§ 11-243.3(d)(3)",
+            "file_number": "Int 1015-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "other"
+          },
+          "alert_id": "obligation:79329-007:ongoing"
+        },
+        {
+          "obligation_id": "79329-009",
+          "matter_id": "79329",
+          "agency_id": "housing-preservation-and-development",
+          "agency_name": "Housing Preservation and Development",
+          "agency_raw": "Department of Housing Preservation and Development",
+          "agency_match": {
+            "matched": true,
+            "method": "agency_canonical_v1",
+            "confidence": "strong"
+          },
+          "duty_text": "Serve a copy of the order and notice upon every mortgagee and lienor of record.",
+          "deliverable_type": "other",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": "within 5 days after service of the order and notice upon the owner",
+            "is_compliance_verdict": false
+          },
+          "recurrence": "ongoing",
+          "citation": "§ 11-243.3(s)(3)(b)",
+          "file_number": "Int 1015-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-10-24",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "79329",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79329",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/fbfda159-14ac-4e8c-9d19-4cadc63b0cbf.docx",
+            "citation": "§ 11-243.3(s)(3)(b)",
+            "file_number": "Int 1015-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "other"
+          },
+          "alert_id": "obligation:79329-009:ongoing"
+        },
+        {
+          "obligation_id": "79329-010",
+          "matter_id": "79329",
+          "agency_id": "housing-preservation-and-development",
+          "agency_name": "Housing Preservation and Development",
+          "agency_raw": "Department of Housing Preservation and Development",
+          "agency_match": {
+            "matched": true,
+            "method": "agency_canonical_v1",
+            "confidence": "strong"
+          },
+          "duty_text": "File a copy of the notice and order in the office of the county clerk where mechanics liens affecting the eligible rental building would be filed.",
+          "deliverable_type": "other",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": null,
+            "is_compliance_verdict": false
+          },
+          "recurrence": "ongoing",
+          "citation": "§ 11-243.3(s)(3)(c)",
+          "file_number": "Int 1015-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-10-24",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "79329",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79329",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/fbfda159-14ac-4e8c-9d19-4cadc63b0cbf.docx",
+            "citation": "§ 11-243.3(s)(3)(c)",
+            "file_number": "Int 1015-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "other"
+          },
+          "alert_id": "obligation:79329-010:ongoing"
+        },
+        {
+          "obligation_id": "79329-011",
+          "matter_id": "79329",
+          "agency_id": "housing-preservation-and-development",
+          "agency_name": "Housing Preservation and Development",
+          "agency_raw": "Department of Housing Preservation and Development",
+          "agency_match": {
+            "matched": true,
+            "method": "agency_canonical_v1",
+            "confidence": "strong"
+          },
+          "duty_text": "Not apply for appointment of a receiver with respect to an eligible homeownership building or eligible regulated homeownership building.",
+          "deliverable_type": "other",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": "when making an application for appointment of a receiver",
+            "is_compliance_verdict": false
+          },
+          "recurrence": "ongoing",
+          "citation": "§ 11-243.3(s)",
+          "file_number": "Int 1015-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-10-24",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "79329",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79329",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/fbfda159-14ac-4e8c-9d19-4cadc63b0cbf.docx",
+            "citation": "§ 11-243.3(s)",
+            "file_number": "Int 1015-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "other"
+          },
+          "alert_id": "obligation:79329-011:ongoing"
         }
       ]
     },
@@ -76769,9 +77781,9 @@
     "transportation": {
       "agency_id": "transportation",
       "agency_name": "Transportation",
-      "count": 167,
+      "count": 168,
       "with_computed_deadline": 25,
-      "auto_certified_count": 155,
+      "auto_certified_count": 156,
       "obligations": [
         {
           "obligation_id": "55689-009",
@@ -84454,6 +85466,52 @@
             "expected_event": "report"
           },
           "alert_id": "obligation:77335-009:one-time"
+        },
+        {
+          "obligation_id": "78726-001",
+          "matter_id": "78726",
+          "agency_id": "transportation",
+          "agency_name": "Transportation",
+          "agency_raw": "department of transportation",
+          "agency_match": {
+            "matched": true,
+            "method": "agency_canonical_v1",
+            "confidence": "strong"
+          },
+          "duty_text": "Post notification signs within a 500-foot radius of the location of disruptive work, including the performing entity’s name and contact information, anticipated start and end dates, and the location, nature, and extent of the work.",
+          "deliverable_type": "other",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": "At least 48 hours in advance of the anticipated commencement of disruptive work",
+            "is_compliance_verdict": false
+          },
+          "recurrence": "ongoing",
+          "citation": "Administrative Code § 19-101.7(b)",
+          "file_number": "Int 0866-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-10-10",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "78726",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=78726",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/3eeb05ce-4946-4f62-ab82-851e759932a3.docx",
+            "citation": "Administrative Code § 19-101.7(b)",
+            "file_number": "Int 0866-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "other"
+          },
+          "alert_id": "obligation:78726-001:ongoing"
         }
       ]
     },
@@ -88563,9 +89621,9 @@
     "finance": {
       "agency_id": "finance",
       "agency_name": "Finance",
-      "count": 168,
+      "count": 169,
       "with_computed_deadline": 21,
-      "auto_certified_count": 159,
+      "auto_certified_count": 160,
       "obligations": [
         {
           "obligation_id": "53810-010",
@@ -96294,15 +97352,61 @@
             "expected_event": "other"
           },
           "alert_id": "obligation:79256-003:ongoing"
+        },
+        {
+          "obligation_id": "79329-008",
+          "matter_id": "79329",
+          "agency_id": "finance",
+          "agency_name": "Finance",
+          "agency_raw": "Department of Finance",
+          "agency_match": {
+            "matched": true,
+            "method": "agency_canonical_v1",
+            "confidence": "strong"
+          },
+          "duty_text": "Certify the amount of taxes to be abated upon receipt of a certificate of eligibility and reasonable cost.",
+          "deliverable_type": "other",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": "upon receipt of a certificate of eligibility and reasonable cost",
+            "is_compliance_verdict": false
+          },
+          "recurrence": "ongoing",
+          "citation": "§ 11-243.3(l)",
+          "file_number": "Int 1015-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-10-24",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "79329",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79329",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/fbfda159-14ac-4e8c-9d19-4cadc63b0cbf.docx",
+            "citation": "§ 11-243.3(l)",
+            "file_number": "Int 1015-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "other"
+          },
+          "alert_id": "obligation:79329-008:ongoing"
         }
       ]
     },
     "health-and-mental-hygiene": {
       "agency_id": "health-and-mental-hygiene",
       "agency_name": "Health and Mental Hygiene",
-      "count": 305,
+      "count": 308,
       "with_computed_deadline": 57,
-      "auto_certified_count": 294,
+      "auto_certified_count": 297,
       "obligations": [
         {
           "obligation_id": "55495-001",
@@ -110333,15 +111437,153 @@
             "expected_event": "other"
           },
           "alert_id": "obligation:77106-002:ongoing"
+        },
+        {
+          "obligation_id": "78976-001",
+          "matter_id": "78976",
+          "agency_id": "health-and-mental-hygiene",
+          "agency_name": "Health and Mental Hygiene",
+          "agency_raw": "Department of Health and Mental Hygiene",
+          "agency_match": {
+            "matched": true,
+            "method": "agency_canonical_v1",
+            "confidence": "strong"
+          },
+          "duty_text": "The department shall conduct outreach to owners of licensed horses to inform them of their obligation to dispose of such horses in a humane manner and provide information on individuals and organizations capable of receiving or acquiring such horses humanely.",
+          "deliverable_type": "program",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": null,
+            "is_compliance_verdict": false
+          },
+          "recurrence": "ongoing",
+          "citation": "Section 3, subdivision c; Administrative Code § 17-329(c)",
+          "file_number": "Int 0943-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-11-19",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "78976",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=78976",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/c981aac7-a5c1-4708-881f-171ee7267949.docx",
+            "citation": "Section 3, subdivision c; Administrative Code § 17-329(c)",
+            "file_number": "Int 0943-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "program"
+          },
+          "alert_id": "obligation:78976-001:ongoing"
+        },
+        {
+          "obligation_id": "78976-002",
+          "matter_id": "78976",
+          "agency_id": "health-and-mental-hygiene",
+          "agency_name": "Health and Mental Hygiene",
+          "agency_raw": "Commissioner of Health and Mental Hygiene",
+          "agency_match": {
+            "matched": true,
+            "method": "statute_actor_soft_strip_v1",
+            "confidence": "tentative"
+          },
+          "duty_text": "The commissioner, with the advice of the advisory board, shall promulgate regulations necessary to carry out the subchapter and promote the health and safety of licensed horses and the public who hire them.",
+          "deliverable_type": "rulemaking",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": null,
+            "is_compliance_verdict": false
+          },
+          "recurrence": "ongoing",
+          "citation": "Section 4, subdivision a; Administrative Code § 17-330(a)",
+          "file_number": "Int 0943-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-11-19",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "78976",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=78976",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/c981aac7-a5c1-4708-881f-171ee7267949.docx",
+            "citation": "Section 4, subdivision a; Administrative Code § 17-330(a)",
+            "file_number": "Int 0943-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "rulemaking"
+          },
+          "alert_id": "obligation:78976-002:ongoing"
+        },
+        {
+          "obligation_id": "78976-003",
+          "matter_id": "78976",
+          "agency_id": "health-and-mental-hygiene",
+          "agency_name": "Health and Mental Hygiene",
+          "agency_raw": "Commissioner of Health and Mental Hygiene",
+          "agency_match": {
+            "matched": true,
+            "method": "statute_actor_soft_strip_v1",
+            "confidence": "tentative"
+          },
+          "duty_text": "The commissioner shall prescribe the duration and intervals of riding-horse rest periods.",
+          "deliverable_type": "rulemaking",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": null,
+            "is_compliance_verdict": false
+          },
+          "recurrence": "ongoing",
+          "citation": "Section 4, subdivision g; Administrative Code § 17-330(g)",
+          "file_number": "Int 0943-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-11-19",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "78976",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=78976",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/c981aac7-a5c1-4708-881f-171ee7267949.docx",
+            "citation": "Section 4, subdivision g; Administrative Code § 17-330(g)",
+            "file_number": "Int 0943-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "rulemaking"
+          },
+          "alert_id": "obligation:78976-003:ongoing"
         }
       ]
     },
     "parks-and-recreation": {
       "agency_id": "parks-and-recreation",
       "agency_name": "Parks and Recreation",
-      "count": 83,
-      "with_computed_deadline": 18,
-      "auto_certified_count": 78,
+      "count": 84,
+      "with_computed_deadline": 19,
+      "auto_certified_count": 79,
       "obligations": [
         {
           "obligation_id": "53592-001",
@@ -111100,7 +112342,7 @@
           },
           "recurrence": "one-time",
           "citation": "Section 1(b)",
-          "file_number": null,
+          "file_number": "Int 0805-2026",
           "law_number_display": null,
           "enactment_date": "2026-05-16",
           "effective_date": null,
@@ -111108,9 +112350,9 @@
           "source": {
             "matter_id": "78458",
             "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=78458",
-            "law_text_url": null,
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/dd6c402b-7f37-4b3f-88bf-bac114e7210b.docx",
             "citation": "Section 1(b)",
-            "file_number": null,
+            "file_number": "Int 0805-2026",
             "law_number_display": null
           },
           "certification": {
@@ -111146,7 +112388,7 @@
           },
           "recurrence": "one-time",
           "citation": "Section 1(b)",
-          "file_number": null,
+          "file_number": "Int 0805-2026",
           "law_number_display": null,
           "enactment_date": "2026-05-16",
           "effective_date": null,
@@ -111154,9 +112396,9 @@
           "source": {
             "matter_id": "78458",
             "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=78458",
-            "law_text_url": null,
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/dd6c402b-7f37-4b3f-88bf-bac114e7210b.docx",
             "citation": "Section 1(b)",
-            "file_number": null,
+            "file_number": "Int 0805-2026",
             "law_number_display": null
           },
           "certification": {
@@ -111170,6 +112412,52 @@
             "expected_event": "report"
           },
           "alert_id": "obligation:78458-003:2029-10-01"
+        },
+        {
+          "obligation_id": "78458-004",
+          "matter_id": "78458",
+          "agency_id": "parks-and-recreation",
+          "agency_name": "Parks and Recreation",
+          "agency_raw": "department of parks and recreation",
+          "agency_match": {
+            "matched": true,
+            "method": "agency_canonical_v1",
+            "confidence": "strong"
+          },
+          "duty_text": "Post on its website and submit to the mayor and the speaker of the council a report on the results of the pilot project.",
+          "deliverable_type": "report",
+          "deadline": {
+            "kind": "fixed_date",
+            "computed_date": "2029-10-01",
+            "text": "no later than October 1, 2029",
+            "is_compliance_verdict": false
+          },
+          "recurrence": "one-time",
+          "citation": "§ 1(b)",
+          "file_number": "Int 0805-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-05-16",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "78458",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=78458",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/dd6c402b-7f37-4b3f-88bf-bac114e7210b.docx",
+            "citation": "§ 1(b)",
+            "file_number": "Int 0805-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "report"
+          },
+          "alert_id": "obligation:78458-004:2029-10-01"
         },
         {
           "obligation_id": "52114-001",
@@ -113216,7 +114504,7 @@
           },
           "recurrence": "one-time",
           "citation": "Section 1(b)",
-          "file_number": null,
+          "file_number": "Int 0805-2026",
           "law_number_display": null,
           "enactment_date": "2026-05-16",
           "effective_date": null,
@@ -113224,9 +114512,9 @@
           "source": {
             "matter_id": "78458",
             "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=78458",
-            "law_text_url": null,
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/dd6c402b-7f37-4b3f-88bf-bac114e7210b.docx",
             "citation": "Section 1(b)",
-            "file_number": null,
+            "file_number": "Int 0805-2026",
             "law_number_display": null
           },
           "certification": {
@@ -118683,9 +119971,9 @@
     "consumer-and-worker-protection": {
       "agency_id": "consumer-and-worker-protection",
       "agency_name": "Consumer and Worker Protection",
-      "count": 137,
+      "count": 144,
       "with_computed_deadline": 30,
-      "auto_certified_count": 132,
+      "auto_certified_count": 139,
       "obligations": [
         {
           "obligation_id": "53179-001",
@@ -124714,6 +126002,52 @@
           "alert_id": "obligation:78261-001:one-time"
         },
         {
+          "obligation_id": "78621-001",
+          "matter_id": "78621",
+          "agency_id": "consumer-and-worker-protection",
+          "agency_name": "Consumer and Worker Protection",
+          "agency_raw": "commissioner of consumer and worker protection",
+          "agency_match": {
+            "matched": true,
+            "method": "statute_actor_soft_strip_v1",
+            "confidence": "tentative"
+          },
+          "duty_text": "shall conduct an education and outreach campaign to inform affected licensees of the new grounds added by this local law for refusal to renew, suspension, or revocation of a license",
+          "deliverable_type": "program",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": null,
+            "is_compliance_verdict": false
+          },
+          "recurrence": "one-time",
+          "citation": "§ 2",
+          "file_number": "Int 0813-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-10-10",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "78621",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=78621",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/9902ce21-4886-46e0-b57a-eb4fe69a66e8.docx",
+            "citation": "§ 2",
+            "file_number": "Int 0813-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "program"
+          },
+          "alert_id": "obligation:78621-001:one-time"
+        },
+        {
           "obligation_id": "78665-001",
           "matter_id": "78665",
           "agency_id": "consumer-and-worker-protection",
@@ -124988,6 +126322,282 @@
             "expected_event": "program"
           },
           "alert_id": "obligation:78665-007:one-time"
+        },
+        {
+          "obligation_id": "78976-005",
+          "matter_id": "78976",
+          "agency_id": "consumer-and-worker-protection",
+          "agency_name": "Consumer and Worker Protection",
+          "agency_raw": "Commissioner of Consumer and Worker Protection",
+          "agency_match": {
+            "matched": true,
+            "method": "statute_actor_soft_strip_v1",
+            "confidence": "tentative"
+          },
+          "duty_text": "The commissioner shall not issue a new horse-drawn-cab license or accept an application for one.",
+          "deliverable_type": "other",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": null,
+            "is_compliance_verdict": false
+          },
+          "recurrence": "ongoing",
+          "citation": "Section 13; Administrative Code § 20-374.1",
+          "file_number": "Int 0943-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-11-19",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "78976",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=78976",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/c981aac7-a5c1-4708-881f-171ee7267949.docx",
+            "citation": "Section 13; Administrative Code § 20-374.1",
+            "file_number": "Int 0943-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "other"
+          },
+          "alert_id": "obligation:78976-005:ongoing"
+        },
+        {
+          "obligation_id": "78976-006",
+          "matter_id": "78976",
+          "agency_id": "consumer-and-worker-protection",
+          "agency_name": "Consumer and Worker Protection",
+          "agency_raw": "Commissioner of Consumer and Worker Protection",
+          "agency_match": {
+            "matched": true,
+            "method": "statute_actor_soft_strip_v1",
+            "confidence": "tentative"
+          },
+          "duty_text": "Upon payment of the license fee, the commissioner shall issue a license and license plate to the owner of a sightseeing bus.",
+          "deliverable_type": "other",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": null,
+            "is_compliance_verdict": false
+          },
+          "recurrence": "ongoing",
+          "citation": "Section 14; Administrative Code § 20-375",
+          "file_number": "Int 0943-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-11-19",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "78976",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=78976",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/c981aac7-a5c1-4708-881f-171ee7267949.docx",
+            "citation": "Section 14; Administrative Code § 20-375",
+            "file_number": "Int 0943-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "other"
+          },
+          "alert_id": "obligation:78976-006:ongoing"
+        },
+        {
+          "obligation_id": "78976-007",
+          "matter_id": "78976",
+          "agency_id": "consumer-and-worker-protection",
+          "agency_name": "Consumer and Worker Protection",
+          "agency_raw": "Department of Consumer and Worker Protection",
+          "agency_match": {
+            "matched": true,
+            "method": "agency_canonical_v1",
+            "confidence": "strong"
+          },
+          "duty_text": "The department shall issue a duplicate or substitute license plate or date tag when the required statement, proof, and fee are submitted for a lost, mutilated, or destroyed plate or tag.",
+          "deliverable_type": "other",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": null,
+            "is_compliance_verdict": false
+          },
+          "recurrence": "ongoing",
+          "citation": "Section 14; Administrative Code § 20-375",
+          "file_number": "Int 0943-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-11-19",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "78976",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=78976",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/c981aac7-a5c1-4708-881f-171ee7267949.docx",
+            "citation": "Section 14; Administrative Code § 20-375",
+            "file_number": "Int 0943-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "other"
+          },
+          "alert_id": "obligation:78976-007:ongoing"
+        },
+        {
+          "obligation_id": "78976-009",
+          "matter_id": "78976",
+          "agency_id": "consumer-and-worker-protection",
+          "agency_name": "Consumer and Worker Protection",
+          "agency_raw": "Commissioner of Consumer and Worker Protection",
+          "agency_match": {
+            "matched": true,
+            "method": "statute_actor_soft_strip_v1",
+            "confidence": "tentative"
+          },
+          "duty_text": "The commissioner shall prescribe the form of the inspection card and how the card and sightseeing-bus driver identification cards must be displayed.",
+          "deliverable_type": "rulemaking",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": null,
+            "is_compliance_verdict": false
+          },
+          "recurrence": "ongoing",
+          "citation": "Section 17; Administrative Code § 20-379",
+          "file_number": "Int 0943-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-11-19",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "78976",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=78976",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/c981aac7-a5c1-4708-881f-171ee7267949.docx",
+            "citation": "Section 17; Administrative Code § 20-379",
+            "file_number": "Int 0943-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "rulemaking"
+          },
+          "alert_id": "obligation:78976-009:ongoing"
+        },
+        {
+          "obligation_id": "78976-011",
+          "matter_id": "78976",
+          "agency_id": "consumer-and-worker-protection",
+          "agency_name": "Consumer and Worker Protection",
+          "agency_raw": "Department of Consumer and Worker Protection",
+          "agency_match": {
+            "matched": true,
+            "method": "agency_canonical_v1",
+            "confidence": "strong"
+          },
+          "duty_text": "The department shall collaborate with the mayor’s office of talent and workforce development to administer a workforce-development program for horse-drawn-cab drivers and other workers engaged in operating horse-drawn cabs, designed to facilitate transition to other employment fields.",
+          "deliverable_type": "program",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": null,
+            "is_compliance_verdict": false
+          },
+          "recurrence": "ongoing",
+          "citation": "Section 21; Administrative Code § 20-374.2",
+          "file_number": "Int 0943-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-11-19",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "78976",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=78976",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/c981aac7-a5c1-4708-881f-171ee7267949.docx",
+            "citation": "Section 21; Administrative Code § 20-374.2",
+            "file_number": "Int 0943-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "program"
+          },
+          "alert_id": "obligation:78976-011:ongoing"
+        },
+        {
+          "obligation_id": "78976-012",
+          "matter_id": "78976",
+          "agency_id": "consumer-and-worker-protection",
+          "agency_name": "Consumer and Worker Protection",
+          "agency_raw": "Department of Consumer and Worker Protection",
+          "agency_match": {
+            "matched": true,
+            "method": "agency_canonical_v1",
+            "confidence": "strong"
+          },
+          "duty_text": "The department shall provide information about the workforce-development program to all persons licensed to drive a horse-drawn cab.",
+          "deliverable_type": "data publication",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": null,
+            "is_compliance_verdict": false
+          },
+          "recurrence": "ongoing",
+          "citation": "Section 21; Administrative Code § 20-374.2",
+          "file_number": "Int 0943-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-11-19",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "78976",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=78976",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/c981aac7-a5c1-4708-881f-171ee7267949.docx",
+            "citation": "Section 21; Administrative Code § 20-374.2",
+            "file_number": "Int 0943-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "data publication"
+          },
+          "alert_id": "obligation:78976-012:ongoing"
         }
       ]
     },
@@ -127717,9 +129327,9 @@
     "public-advocate": {
       "agency_id": "public-advocate",
       "agency_name": "Public Advocate",
-      "count": 11,
+      "count": 12,
       "with_computed_deadline": 8,
-      "auto_certified_count": 9,
+      "auto_certified_count": 10,
       "obligations": [
         {
           "obligation_id": "55242-007",
@@ -128226,15 +129836,61 @@
             "expected_event": "other"
           },
           "alert_id": "obligation:74952-004:one-time"
+        },
+        {
+          "obligation_id": "79149-002",
+          "matter_id": "79149",
+          "agency_id": "public-advocate",
+          "agency_name": "Public Advocate",
+          "agency_raw": "Public Advocate",
+          "agency_match": {
+            "matched": true,
+            "method": "agency_canonical_v1",
+            "confidence": "strong"
+          },
+          "duty_text": "The public advocate shall receive the statutory salary specified for the office.",
+          "deliverable_type": "other",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": null,
+            "is_compliance_verdict": false
+          },
+          "recurrence": "ongoing",
+          "citation": "Section 2, amending New York City Charter § 26(a)",
+          "file_number": "Int 0983-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-08-18",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "79149",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79149",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/47b16574-2374-47fc-a84f-66bf3c1071b2.docx",
+            "citation": "Section 2, amending New York City Charter § 26(a)",
+            "file_number": "Int 0983-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "other"
+          },
+          "alert_id": "obligation:79149-002:ongoing"
         }
       ]
     },
     "correction": {
       "agency_id": "correction",
       "agency_name": "Correction",
-      "count": 209,
-      "with_computed_deadline": 29,
-      "auto_certified_count": 203,
+      "count": 220,
+      "with_computed_deadline": 30,
+      "auto_certified_count": 213,
       "obligations": [
         {
           "obligation_id": "53407-006",
@@ -129569,6 +131225,52 @@
             "expected_event": "report"
           },
           "alert_id": "obligation:75676-002:2025-09-01"
+        },
+        {
+          "obligation_id": "78508-007",
+          "matter_id": "78508",
+          "agency_id": "correction",
+          "agency_name": "Correction",
+          "agency_raw": "Commissioner of Correction",
+          "agency_match": {
+            "matched": true,
+            "method": "statute_actor_soft_strip_v1",
+            "confidence": "tentative"
+          },
+          "duty_text": "Submit an annual report regarding the curing process within jails under the department’s purview to the mayor, the speaker of the council, and the public advocate, and post it on the department’s website.",
+          "deliverable_type": "report",
+          "deadline": {
+            "kind": "fixed_date",
+            "computed_date": "2027-01-01",
+            "text": "Beginning on January 1, 2027, and annually thereafter",
+            "is_compliance_verdict": false
+          },
+          "recurrence": "annual",
+          "citation": "§ 9-177(c)(1)",
+          "file_number": "Int 0786-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-11-21",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "78508",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=78508",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/52c649ff-9ac2-4a47-85bc-2e0e2c45e583.docx",
+            "citation": "§ 9-177(c)(1)",
+            "file_number": "Int 0786-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "report"
+          },
+          "alert_id": "obligation:78508-007:2027-01-01"
         },
         {
           "obligation_id": "52501-001",
@@ -137849,6 +139551,466 @@
             "expected_event": "other"
           },
           "alert_id": "obligation:76557-001:ongoing"
+        },
+        {
+          "obligation_id": "78253-001",
+          "matter_id": "78253",
+          "agency_id": "correction",
+          "agency_name": "Correction",
+          "agency_raw": "Department of Correction",
+          "agency_match": {
+            "matched": true,
+            "method": "agency_canonical_v1",
+            "confidence": "strong"
+          },
+          "duty_text": "The commissioner shall submit an annual report regarding voter registration in city jails to the mayor, the speaker of the council, and the public advocate, and post it conspicuously on the department’s website. The report shall include specified information for the previous calendar year.",
+          "deliverable_type": "report",
+          "deadline": {
+            "kind": "fixed_date",
+            "computed_date": null,
+            "text": "No later than January 31, 2027, and annually thereafter",
+            "is_compliance_verdict": false
+          },
+          "recurrence": "annual",
+          "citation": "Administrative Code § 9-177(b)",
+          "file_number": "Int 0797-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-11-21",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "78253",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=78253",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/e1d5d9de-3951-4b73-99ec-885bb20e25fe.docx",
+            "citation": "Administrative Code § 9-177(b)",
+            "file_number": "Int 0797-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "report"
+          },
+          "alert_id": "obligation:78253-001:annual"
+        },
+        {
+          "obligation_id": "78253-002",
+          "matter_id": "78253",
+          "agency_id": "correction",
+          "agency_name": "Correction",
+          "agency_raw": "Department of Correction",
+          "agency_match": {
+            "matched": true,
+            "method": "agency_canonical_v1",
+            "confidence": "strong"
+          },
+          "duty_text": "The required report must not contain personally identifiable information.",
+          "deliverable_type": "report",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": null,
+            "is_compliance_verdict": false
+          },
+          "recurrence": "ongoing",
+          "citation": "Administrative Code § 9-177(b)",
+          "file_number": "Int 0797-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-11-21",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "78253",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=78253",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/e1d5d9de-3951-4b73-99ec-885bb20e25fe.docx",
+            "citation": "Administrative Code § 9-177(b)",
+            "file_number": "Int 0797-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "report"
+          },
+          "alert_id": "obligation:78253-002:ongoing"
+        },
+        {
+          "obligation_id": "78508-001",
+          "matter_id": "78508",
+          "agency_id": "correction",
+          "agency_name": "Correction",
+          "agency_raw": "Commissioner of Correction",
+          "agency_match": {
+            "matched": true,
+            "method": "statute_actor_soft_strip_v1",
+            "confidence": "tentative"
+          },
+          "duty_text": "Develop procedures for assisting voters in the custody of the department with curing, in consultation with the board.",
+          "deliverable_type": "program",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": null,
+            "is_compliance_verdict": false
+          },
+          "recurrence": "one-time",
+          "citation": "§ 9-177(b)(1)",
+          "file_number": "Int 0786-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-11-21",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "78508",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=78508",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/52c649ff-9ac2-4a47-85bc-2e0e2c45e583.docx",
+            "citation": "§ 9-177(b)(1)",
+            "file_number": "Int 0786-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_candidate",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": false,
+            "note": "Auto-candidate: extracted duty retained; quote not mechanically verified in source text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "program"
+          },
+          "alert_id": "obligation:78508-001:one-time"
+        },
+        {
+          "obligation_id": "78508-002",
+          "matter_id": "78508",
+          "agency_id": "correction",
+          "agency_name": "Correction",
+          "agency_raw": "Commissioner of Correction",
+          "agency_match": {
+            "matched": true,
+            "method": "statute_actor_soft_strip_v1",
+            "confidence": "tentative"
+          },
+          "duty_text": "Collect from the board a physical copy of any notice of curable defects on a ballot envelope and the accompanying cure affirmation when the corresponding voter remains in department custody.",
+          "deliverable_type": "other",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": null,
+            "is_compliance_verdict": false
+          },
+          "recurrence": "ongoing",
+          "citation": "§ 9-177(b)(1)",
+          "file_number": "Int 0786-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-11-21",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "78508",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=78508",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/52c649ff-9ac2-4a47-85bc-2e0e2c45e583.docx",
+            "citation": "§ 9-177(b)(1)",
+            "file_number": "Int 0786-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "other"
+          },
+          "alert_id": "obligation:78508-002:ongoing"
+        },
+        {
+          "obligation_id": "78508-003",
+          "matter_id": "78508",
+          "agency_id": "correction",
+          "agency_name": "Correction",
+          "agency_raw": "Commissioner of Correction",
+          "agency_match": {
+            "matched": true,
+            "method": "statute_actor_soft_strip_v1",
+            "confidence": "tentative"
+          },
+          "duty_text": "Deliver the notice and cure affirmation to the corresponding voter in department custody.",
+          "deliverable_type": "other",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": null,
+            "is_compliance_verdict": false
+          },
+          "recurrence": "ongoing",
+          "citation": "§ 9-177(b)(1)",
+          "file_number": "Int 0786-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-11-21",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "78508",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=78508",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/52c649ff-9ac2-4a47-85bc-2e0e2c45e583.docx",
+            "citation": "§ 9-177(b)(1)",
+            "file_number": "Int 0786-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "other"
+          },
+          "alert_id": "obligation:78508-003:ongoing"
+        },
+        {
+          "obligation_id": "78508-004",
+          "matter_id": "78508",
+          "agency_id": "correction",
+          "agency_name": "Correction",
+          "agency_raw": "Commissioner of Correction",
+          "agency_match": {
+            "matched": true,
+            "method": "statute_actor_soft_strip_v1",
+            "confidence": "tentative"
+          },
+          "duty_text": "Collect a completed cure affirmation and return it to the board.",
+          "deliverable_type": "other",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": "within 7 business days of the board’s issuance of a notice required pursuant to paragraph (b) of section 6210.21 of title 9 of the New York code, rules, and regulations, regarding the provision of notices of the need to cure, or a successor",
+            "is_compliance_verdict": false
+          },
+          "recurrence": "ongoing",
+          "citation": "§ 9-177(b)(1)",
+          "file_number": "Int 0786-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-11-21",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "78508",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=78508",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/52c649ff-9ac2-4a47-85bc-2e0e2c45e583.docx",
+            "citation": "§ 9-177(b)(1)",
+            "file_number": "Int 0786-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "other"
+          },
+          "alert_id": "obligation:78508-004:ongoing"
+        },
+        {
+          "obligation_id": "78508-005",
+          "matter_id": "78508",
+          "agency_id": "correction",
+          "agency_name": "Correction",
+          "agency_raw": "Commissioner of Correction",
+          "agency_match": {
+            "matched": true,
+            "method": "statute_actor_soft_strip_v1",
+            "confidence": "tentative"
+          },
+          "duty_text": "Provide the board with any known mailing address, email address, or phone number of a voter who submitted an early mail or absentee ballot through the department but has since left department custody, when informed that the ballot envelope has a curable defect.",
+          "deliverable_type": "other",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": null,
+            "is_compliance_verdict": false
+          },
+          "recurrence": "ongoing",
+          "citation": "§ 9-177(b)(2)",
+          "file_number": "Int 0786-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-11-21",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "78508",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=78508",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/52c649ff-9ac2-4a47-85bc-2e0e2c45e583.docx",
+            "citation": "§ 9-177(b)(2)",
+            "file_number": "Int 0786-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "other"
+          },
+          "alert_id": "obligation:78508-005:ongoing"
+        },
+        {
+          "obligation_id": "78508-006",
+          "matter_id": "78508",
+          "agency_id": "correction",
+          "agency_name": "Correction",
+          "agency_raw": "Commissioner of Correction",
+          "agency_match": {
+            "matched": true,
+            "method": "statute_actor_soft_strip_v1",
+            "confidence": "tentative"
+          },
+          "duty_text": "Use best efforts, in collaboration with the board, to procure a new early mail or absentee ballot for a voter still in department custody whose ballot envelope was rejected for a non-curable defect.",
+          "deliverable_type": "program",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": null,
+            "is_compliance_verdict": false
+          },
+          "recurrence": "ongoing",
+          "citation": "§ 9-177(b)(3)",
+          "file_number": "Int 0786-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-11-21",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "78508",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=78508",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/52c649ff-9ac2-4a47-85bc-2e0e2c45e583.docx",
+            "citation": "§ 9-177(b)(3)",
+            "file_number": "Int 0786-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "program"
+          },
+          "alert_id": "obligation:78508-006:ongoing"
+        },
+        {
+          "obligation_id": "78508-008",
+          "matter_id": "78508",
+          "agency_id": "correction",
+          "agency_name": "Correction",
+          "agency_raw": "Commissioner of Correction",
+          "agency_match": {
+            "matched": true,
+            "method": "statute_actor_soft_strip_v1",
+            "confidence": "tentative"
+          },
+          "duty_text": "Request from the board all information necessary to complete the required annual report.",
+          "deliverable_type": "report",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": null,
+            "is_compliance_verdict": false
+          },
+          "recurrence": "annual",
+          "citation": "§ 9-177(c)(3)",
+          "file_number": "Int 0786-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-11-21",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "78508",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=78508",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/52c649ff-9ac2-4a47-85bc-2e0e2c45e583.docx",
+            "citation": "§ 9-177(c)(3)",
+            "file_number": "Int 0786-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "report"
+          },
+          "alert_id": "obligation:78508-008:annual"
+        },
+        {
+          "obligation_id": "78508-009",
+          "matter_id": "78508",
+          "agency_id": "correction",
+          "agency_name": "Correction",
+          "agency_raw": "Commissioner of Correction",
+          "agency_match": {
+            "matched": true,
+            "method": "statute_actor_soft_strip_v1",
+            "confidence": "tentative"
+          },
+          "duty_text": "Ensure that no required annual report contains personally identifiable information.",
+          "deliverable_type": "report",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": null,
+            "is_compliance_verdict": false
+          },
+          "recurrence": "annual",
+          "citation": "§ 9-177(c)(4)",
+          "file_number": "Int 0786-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-11-21",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "78508",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=78508",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/52c649ff-9ac2-4a47-85bc-2e0e2c45e583.docx",
+            "citation": "§ 9-177(c)(4)",
+            "file_number": "Int 0786-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "report"
+          },
+          "alert_id": "obligation:78508-009:annual"
         }
       ]
     },
@@ -157127,9 +159289,9 @@
     "comptroller": {
       "agency_id": "comptroller",
       "agency_name": "Comptroller",
-      "count": 49,
+      "count": 51,
       "with_computed_deadline": 2,
-      "auto_certified_count": 49,
+      "auto_certified_count": 51,
       "obligations": [
         {
           "obligation_id": "55242-008",
@@ -159384,6 +161546,98 @@
             "expected_event": "other"
           },
           "alert_id": "obligation:74952-005:one-time"
+        },
+        {
+          "obligation_id": "79149-005",
+          "matter_id": "79149",
+          "agency_id": "comptroller",
+          "agency_name": "Comptroller",
+          "agency_raw": "Comptroller",
+          "agency_match": {
+            "matched": true,
+            "method": "agency_canonical_v1",
+            "confidence": "strong"
+          },
+          "duty_text": "The comptroller shall receive the statutory salary specified for the office.",
+          "deliverable_type": "other",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": null,
+            "is_compliance_verdict": false
+          },
+          "recurrence": "ongoing",
+          "citation": "Section 5, amending New York City Charter § 91",
+          "file_number": "Int 0983-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-08-18",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "79149",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79149",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/47b16574-2374-47fc-a84f-66bf3c1071b2.docx",
+            "citation": "Section 5, amending New York City Charter § 91",
+            "file_number": "Int 0983-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "other"
+          },
+          "alert_id": "obligation:79149-005:ongoing"
+        },
+        {
+          "obligation_id": "79149-011",
+          "matter_id": "79149",
+          "agency_id": "comptroller",
+          "agency_name": "Comptroller",
+          "agency_raw": "Comptroller",
+          "agency_match": {
+            "matched": true,
+            "method": "agency_canonical_v1",
+            "confidence": "strong"
+          },
+          "duty_text": "The comptroller shall publish a table indicating the salaries for the specified elected offices whenever those salaries are adjusted under the statutory inflation-adjustment provision and remain in effect.",
+          "deliverable_type": "data publication",
+          "deadline": {
+            "kind": "none",
+            "computed_date": null,
+            "text": "During any such time such salaries are in effect",
+            "is_compliance_verdict": false
+          },
+          "recurrence": "ongoing",
+          "citation": "Section 7, Administrative Code § 3-601(i)(2)",
+          "file_number": "Int 0983-2026",
+          "law_number_display": null,
+          "enactment_date": "2026-08-18",
+          "effective_date": null,
+          "temporal_anchor_method": "law_envelope_strict_iso_v1",
+          "source": {
+            "matter_id": "79149",
+            "legistar_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79149",
+            "law_text_url": "https://nyc.legistar1.com/nyc/attachments/47b16574-2374-47fc-a84f-66bf3c1071b2.docx",
+            "citation": "Section 7, Administrative Code § 3-601(i)(2)",
+            "file_number": "Int 0983-2026",
+            "law_number_display": null
+          },
+          "certification": {
+            "status": "auto_certified",
+            "basis": "auto_certified_quote_verify_v1",
+            "quote_verified": true,
+            "note": "Auto-certified: contiguous statute quote verified against fetched law text."
+          },
+          "observation": {
+            "status": "not_adjudicated",
+            "expected_event": "data publication"
+          },
+          "alert_id": "obligation:79149-011:ongoing"
         }
       ]
     },

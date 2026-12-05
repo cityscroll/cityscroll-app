@@ -147,9 +147,13 @@ export async function fetchAttachmentText(attachment, fetchImpl = fetch) {
   return decodeAttachmentBytes(data, kind);
 }
 
-export async function repairCachedLawTexts({ cacheDir = DEFAULT_LAW_CACHE_DIR, onProgress = null, fetchImpl = fetch } = {}) {
+export async function repairCachedLawTexts({ cacheDir = DEFAULT_LAW_CACHE_DIR, onProgress = null, fetchImpl = fetch, matterIds = null } = {}) {
   const lawsDir = join(cacheDir, "laws");
-  const files = (await readdir(lawsDir)).filter((name) => name.endsWith(".json")).sort();
+  // An incremental run caches a whole year but repairs only the laws it will extract.
+  const only = matterIds ? new Set([...matterIds].map(String)) : null;
+  const files = (await readdir(lawsDir))
+    .filter((name) => name.endsWith(".json") && (!only || only.has(name.slice(0, -".json".length))))
+    .sort();
   let repaired = 0;
   let skipped = 0;
   const failed = [];

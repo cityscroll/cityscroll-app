@@ -2,7 +2,7 @@
   "schema": "cityscroll.agency_constellation.v1",
   "method": "agency_constellation_v1",
   "er_match_basis": "agency_canonical_v1+publisher_certification_record_v1+statute_actor_alias_v1",
-  "generated_at": "12796|2026-08-06T00:00:00Z|2026-08-11T21:12:40.677Z|2026-10-06T13:48:38.716Z|2026-12-04T12:29:05.271Z|2026-12-04T12:38:35.324Z|2026-12-04T12:47:58.529Z|2026-08-18T04:05:51.552Z|2026-08-26T00:00:00.000Z|2026-08-27T17:59:48Z|2026-10-06T13:48:38.716Z|2026-12-03T14:50:19.008Z|2026-12-04|2026-12-04|2026-12-04T12:15:06.625Z|2026-12-04T12:15:06.625Z|2026-12-04T12:28:56.340Z|2026-12-04T12:29:05.271Z|2026-12-04T12:47:58.529Z",
+  "generated_at": "12796|2026-08-06T00:00:00Z|2026-08-11T21:12:40.677Z|2026-12-04T12:29:05.271Z|2026-12-04T12:38:35.324Z|2026-12-04T12:47:58.529Z|2026-12-05T03:37:14.935Z|2026-08-18T04:05:51.552Z|2026-08-26T00:00:00.000Z|2026-08-27T17:59:48Z|2026-12-03T14:50:19.008Z|2026-12-04|2026-12-04|2026-12-04T12:15:06.625Z|2026-12-04T12:15:06.625Z|2026-12-04T12:28:56.340Z|2026-12-04T12:29:05.271Z|2026-12-04T12:47:58.529Z|2026-12-05T03:37:14.935Z",
   "iteration": "v1",
   "demo_ids": [
     "parks-and-recreation",
@@ -15365,7 +15365,7 @@
         },
         "obligations": {
           "status": "matched",
-          "count": 49,
+          "count": 51,
           "method": "mandate_expected_vs_observed_v1"
         },
         "staffing": {
@@ -15737,7 +15737,7 @@
           "target_kind": "mandate",
           "target_id": null,
           "target_name": "Mandates",
-          "count": 49,
+          "count": 51,
           "state": "matched",
           "href": "/agencies/comptroller/#mandates-conformance",
           "canonical_href": "/agencies/comptroller/#mandates-conformance",
@@ -15768,7 +15768,7 @@
             "method": "derived_feature_rollup_incremental_v1",
             "version": "1",
             "counts": {
-              "total": "49",
+              "total": "51",
               "materialized": "8",
               "dated": "1",
               "undated": "7",
@@ -16031,7 +16031,7 @@
         },
         "obligations": {
           "status": "matched",
-          "count": 132,
+          "count": 139,
           "method": "mandate_expected_vs_observed_v1"
         },
         "staffing": {
@@ -16409,7 +16409,7 @@
           "target_kind": "mandate",
           "target_id": null,
           "target_name": "Mandates",
-          "count": 132,
+          "count": 139,
           "state": "matched",
           "href": "/agencies/consumer-and-worker-protection/#mandates-conformance",
           "canonical_href": "/agencies/consumer-and-worker-protection/#mandates-conformance",
@@ -16440,7 +16440,7 @@
             "method": "derived_feature_rollup_incremental_v1",
             "version": "1",
             "counts": {
-              "total": "132",
+              "total": "139",
               "materialized": "8",
               "dated": "8",
               "undated": "0",
@@ -16703,7 +16703,7 @@
         },
         "obligations": {
           "status": "matched",
-          "count": 203,
+          "count": 213,
           "method": "mandate_expected_vs_observed_v1"
         },
         "staffing": {
@@ -17069,7 +17069,7 @@
           "target_kind": "mandate",
           "target_id": null,
           "target_name": "Mandates",
-          "count": 203,
+          "count": 213,
           "state": "matched",
           "href": "/agencies/correction/#mandates-conformance",
           "canonical_href": "/agencies/correction/#mandates-conformance",
@@ -17100,10 +17100,10 @@
             "method": "derived_feature_rollup_incremental_v1",
             "version": "1",
             "counts": {
-              "total": "203",
+              "total": "213",
               "materialized": "8",
-              "dated": "7",
-              "undated": "1",
+              "dated": "8",
+              "undated": "0",
               "by_state": {
                 "matched": "8"
               },
@@ -17114,13 +17114,13 @@
             "spans": {
               "valid": {
                 "start": "2017-03-06",
-                "end": "2025-09-01"
+                "end": "2027-01-01"
               },
               "observed": {
                 "start": null,
                 "end": null
               },
-              "valid_days": "3101",
+              "valid_days": "3588",
               "observed_days": null
             },
             "lifecycle": {
@@ -17137,7 +17137,7 @@
             "freshness": {
               "reference_day": null,
               "snapshot_day": null,
-              "latest_day": "2025-09-01",
+              "latest_day": "2027-01-01",
               "latest_source": "published_record",
               "age_days": null,
               "max_age_days": null,
@@ -25137,7 +25137,7 @@
         },
         "obligations": {
           "status": "matched",
-          "count": 141,
+          "count": 142,
           "method": "mandate_expected_vs_observed_v1"
         },
         "staffing": {
@@ -25515,7 +25515,7 @@
           "target_kind": "mandate",
           "target_id": null,
           "target_name": "Mandates",
-          "count": 141,
+          "count": 142,
           "state": "matched",
           "href": "/agencies/environmental-protection/#mandates-conformance",
           "canonical_href": "/agencies/environmental-protection/#mandates-conformance",
@@ -25546,7 +25546,7 @@
             "method": "derived_feature_rollup_incremental_v1",
             "version": "1",
             "counts": {
-              "total": "141",
+              "total": "142",
               "materialized": "8",
               "dated": "8",
               "undated": "0",
@@ -26362,7 +26362,7 @@
         },
         "obligations": {
           "status": "matched",
-          "count": 159,
+          "count": 160,
           "method": "mandate_expected_vs_observed_v1"
         },
         "staffing": {
@@ -26734,7 +26734,7 @@
           "target_kind": "mandate",
           "target_id": null,
           "target_name": "Mandates",
-          "count": 159,
+          "count": 160,
           "state": "matched",
           "href": "/agencies/finance/#mandates-conformance",
           "canonical_href": "/agencies/finance/#mandates-conformance",
@@ -26765,7 +26765,7 @@
             "method": "derived_feature_rollup_incremental_v1",
             "version": "1",
             "counts": {
-              "total": "159",
+              "total": "160",
               "materialized": "8",
               "dated": "7",
               "undated": "1",
@@ -28325,7 +28325,7 @@
         },
         "obligations": {
           "status": "matched",
-          "count": 294,
+          "count": 297,
           "method": "mandate_expected_vs_observed_v1"
         },
         "staffing": {
@@ -28703,7 +28703,7 @@
           "target_kind": "mandate",
           "target_id": null,
           "target_name": "Mandates",
-          "count": 294,
+          "count": 297,
           "state": "matched",
           "href": "/agencies/health-and-mental-hygiene/#mandates-conformance",
           "canonical_href": "/agencies/health-and-mental-hygiene/#mandates-conformance",
@@ -28734,7 +28734,7 @@
             "method": "derived_feature_rollup_incremental_v1",
             "version": "1",
             "counts": {
-              "total": "294",
+              "total": "297",
               "materialized": "8",
               "dated": "8",
               "undated": "0",
@@ -30246,7 +30246,7 @@
         },
         "obligations": {
           "status": "matched",
-          "count": 219,
+          "count": 238,
           "method": "mandate_expected_vs_observed_v1"
         },
         "staffing": {
@@ -30624,7 +30624,7 @@
           "target_kind": "mandate",
           "target_id": null,
           "target_name": "Mandates",
-          "count": 219,
+          "count": 238,
           "state": "matched",
           "href": "/agencies/housing-preservation-and-development/#mandates-conformance",
           "canonical_href": "/agencies/housing-preservation-and-development/#mandates-conformance",
@@ -30655,7 +30655,7 @@
             "method": "derived_feature_rollup_incremental_v1",
             "version": "1",
             "counts": {
-              "total": "219",
+              "total": "238",
               "materialized": "8",
               "dated": "8",
               "undated": "0",
@@ -43183,7 +43183,7 @@
         },
         "obligations": {
           "status": "matched",
-          "count": 240,
+          "count": 241,
           "method": "mandate_expected_vs_observed_v1"
         },
         "staffing": {
@@ -43555,7 +43555,7 @@
           "target_kind": "mandate",
           "target_id": null,
           "target_name": "Mandates",
-          "count": 240,
+          "count": 241,
           "state": "matched",
           "href": "/agencies/office-of-the-mayor/#mandates-conformance",
           "canonical_href": "/agencies/office-of-the-mayor/#mandates-conformance",
@@ -43586,7 +43586,7 @@
             "method": "derived_feature_rollup_incremental_v1",
             "version": "1",
             "counts": {
-              "total": "240",
+              "total": "241",
               "materialized": "8",
               "dated": "8",
               "undated": "0",
@@ -43843,7 +43843,7 @@
         },
         "obligations": {
           "status": "matched",
-          "count": 78,
+          "count": 79,
           "method": "mandate_expected_vs_observed_v1"
         },
         "staffing": {
@@ -44215,7 +44215,7 @@
           "target_kind": "mandate",
           "target_id": null,
           "target_name": "Mandates",
-          "count": 78,
+          "count": 79,
           "state": "matched",
           "href": "/agencies/parks-and-recreation/#mandates-conformance",
           "canonical_href": "/agencies/parks-and-recreation/#mandates-conformance",
@@ -44246,7 +44246,7 @@
             "method": "derived_feature_rollup_incremental_v1",
             "version": "1",
             "counts": {
-              "total": "78",
+              "total": "79",
               "materialized": "8",
               "dated": "8",
               "undated": "0",
@@ -46376,7 +46376,7 @@
         },
         "obligations": {
           "status": "matched",
-          "count": 9,
+          "count": 10,
           "method": "mandate_expected_vs_observed_v1"
         },
         "staffing": {
@@ -46730,7 +46730,7 @@
           "target_kind": "mandate",
           "target_id": null,
           "target_name": "Mandates",
-          "count": 9,
+          "count": 10,
           "state": "matched",
           "href": "/agencies/public-advocate/#mandates-conformance",
           "canonical_href": "/agencies/public-advocate/#mandates-conformance",
@@ -46761,7 +46761,7 @@
             "method": "derived_feature_rollup_incremental_v1",
             "version": "1",
             "counts": {
-              "total": "9",
+              "total": "10",
               "materialized": "8",
               "dated": "6",
               "undated": "2",
@@ -51729,7 +51729,7 @@
         },
         "obligations": {
           "status": "matched",
-          "count": 155,
+          "count": 156,
           "method": "mandate_expected_vs_observed_v1"
         },
         "staffing": {
@@ -52107,7 +52107,7 @@
           "target_kind": "mandate",
           "target_id": null,
           "target_name": "Mandates",
-          "count": 155,
+          "count": 156,
           "state": "matched",
           "href": "/agencies/transportation/#mandates-conformance",
           "canonical_href": "/agencies/transportation/#mandates-conformance",
@@ -52138,7 +52138,7 @@
             "method": "derived_feature_rollup_incremental_v1",
             "version": "1",
             "counts": {
-              "total": "155",
+              "total": "156",
               "materialized": "8",
               "dated": "7",
               "undated": "1",
@@ -53584,8 +53584,8 @@
   "provenance": {
     "intelligence_generated_at": "2026-12-04T12:47:58.529Z",
     "certification_generated_at": "2026-08-06T00:00:00Z",
-    "obligations_generated_at": "2026-10-06T13:48:38.716Z",
-    "process_conformance_generated_at": "2026-08-11T21:12:40.677Z|2026-10-06T13:48:38.716Z|2026-12-04T12:29:05.271Z|2026-12-04T12:38:35.324Z|2026-12-04T12:47:58.529Z",
+    "obligations_generated_at": "2026-12-05T03:37:14.935Z",
+    "process_conformance_generated_at": "2026-08-11T21:12:40.677Z|2026-12-04T12:29:05.271Z|2026-12-04T12:38:35.324Z|2026-12-04T12:47:58.529Z|2026-12-05T03:37:14.935Z",
     "vendor_rollup_as_of": "2026-12-04",
     "vendor_rollup_window_start": "2025-12-04",
     "passport_graph_observed_on": "2026-12-04",

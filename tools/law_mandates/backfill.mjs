@@ -6,6 +6,7 @@ import { join, resolve } from "node:path";
 import { compareMandates, assertReferencePathOutsideRepo } from "./compare_mandates.mjs";
 import { extractMandatesForLaw, EXTRACTION_PROMPT_VERSION } from "./extract_mandates.mjs";
 import { fetchEnactedLaws, repairCachedLawTexts } from "./fetch_enacted_laws.mjs";
+import { mergeMandatePayloads } from "./merge_incremental.mjs";
 
 const DEFAULT_OUTPUT_DIR = "tools/law_mandates/output";
 const DEFAULT_CACHE_DIR = "tools/law_mandates/cache";
@@ -35,6 +36,8 @@ function parseArgs(argv) {
     outputDir: resolve(args.output_dir || DEFAULT_OUTPUT_DIR),
     quarantine: resolve(args.quarantine || join(DEFAULT_OUTPUT_DIR, "quarantine.json")),
     reference: args.reference ? resolve(args.reference) : null,
+    // Retained payload of an earlier run. With it, only laws it does not already hold are extracted.
+    base: args.base ? resolve(args.base) : null,
     startYear: Number(args.start_year || 2014),
     endYear: Number(args.end_year || new Date().getUTCFullYear()),
     batchSize: Math.max(1, Number(args.batch_size || DEFAULT_BATCH_SIZE)),
@@ -282,15 +285,18 @@ async function ensureManifest(options, context) {
       }
     },
   });
+  const retained = options.base ? new Set((await readJson(options.base))?.laws?.map((law) => String(law.matter_id)) || []) : null;
+  const pending = retained ? result.laws.filter((law) => !retained.has(String(law.matter_id))) : result.laws;
   const manifest = {
     schema_version: "cityscroll-mandates-manifest-v1",
     created_at: stamp(),
     source: result.source,
     start_year: options.startYear,
     end_year: options.endYear,
-    matter_ids: result.laws.map((law) => law.matter_id),
+    ...(retained ? { incremental_over_retained_laws: retained.size } : {}),
+    matter_ids: pending.map((law) => law.matter_id),
     skipped: result.skipped,
-    law_count: result.laws.length,
+    law_count: pending.length,
     skipped_count: result.skipped.length,
   };
   await atomicWrite(manifestPath, manifest);
@@ -315,6 +321,7 @@ async function ensureSubstantiveText(options, manifest, context) {
   console.log(`phase: repairing enacted-law source text from primary attachments (${manifest.law_count} laws)`);
   const repaired = await repairCachedLawTexts({
     cacheDir: options.cacheDir,
+    matterIds: options.base ? manifest.matter_ids : null,
     onProgress: async ({ index, total, matter_id: matterId, status }) => {
       context.total = total;
       context.completed = index;
@@ -549,6 +556,14 @@ export async function runBackfill(rawOptions = {}) {
     const unexpectedFailures = (extraction.state.failed || []).filter((row) => !quarantineIds.has(String(row.matter_id)));
     const expectedLawCount = manifest.law_count - quarantineIds.size;
     if (extraction.our.laws.length !== expectedLawCount || unexpectedFailures.length) throw new Error(`incomplete_extraction:laws=${extraction.our.laws.length}/${expectedLawCount},failed=${unexpectedFailures.length}`);
+    if (options.base) {
+      // Only the laws absent from the retained payload were extracted; add them to it.
+      const merged = mergeMandatePayloads(await readJson(options.base), extraction.our);
+      await atomicWrite(join(options.outputDir, "our.increment.json"), extraction.our);
+      await atomicWrite(join(options.outputDir, "our.json"), merged.payload);
+      extraction.our = merged.payload;
+      console.log(`merged-with-retained: added_laws=${merged.added_matter_ids.length} added_mandates=${merged.added_mandate_count} already_present=${merged.skipped_existing_matter_ids.length}`);
+    }
     context.phase = "compare";
     const comparison = await runComparator(options, manifest, extraction.our);
     const receipt = {

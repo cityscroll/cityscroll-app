@@ -27,6 +27,27 @@ The seams are deliberately independent:
   prompt versions, evidence quotes, and mechanical quote receipts.
 - `smoke.mjs` runs five deterministic fixture laws and prints quote receipts.
 
+### Incremental refresh
+
+A full backfill re-extracts every enacted law since 2014. When the retained
+payload already holds the earlier laws, pass it as `--base` and the run
+extracts only the laws it does not contain:
+
+```sh
+node tools/law_mandates/backfill.mjs --base <retained our.json> \
+  --start-year <year of the newest retained law> --output-dir <fresh dir>
+```
+
+The run writes `our.increment.json` (the new laws alone) and `our.json` (the
+retained payload with the new laws appended). The append is
+`merge_incremental.mjs`, which can also be run on its own with `--base`,
+`--increment` and `--out`. It never rewrites a law, mandate or quote receipt
+already in the base, never duplicates one, and takes the merged `generated_at`
+from the new extraction rather than choosing a date. An increment that adds
+nothing leaves the base, including its time, unchanged. Build the public
+lookup from the merged payload with `node tools/build_agency_obligations.mjs
+--input <merged our.json>`; its vintage is the new extraction's time.
+
 ### Optional upstream comparison corpus
 
 The comparator accepts Tal Roded's `obligations.json` envelope as a private
