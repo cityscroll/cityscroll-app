@@ -1,6 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":14,"first_ordinal":23306,"entries":[
-{"s":"C THE DIFFERENCE CORY CARES","n":[["C THE DIFFERENCE CORY CARES",1]],"x":{"irs":{"r":1,"i":["464063414"],"z":["11753"]}}},
-{"s":"C U R B","n":[["C U R B INC",1]],"x":{"irs":{"r":1,"i":["300044490"],"z":["11561"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":14,"first_ordinal":23309,"entries":[
 {"s":"C U R E FOUNDATION","n":[["C U R E FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["201323715"],"z":["12206"]}}},
 {"s":"C V ASSOCIATES NY; PE LS P C","n":[["C.V. Associates NY; PE, LS, P.C.",1]],"x":{"sbs":{"r":1,"i":["2034"],"z":["10926"],"p":["MBE"]}}},
 {"s":"C V E HOLDINGS","n":[["C V E HOLDINGS LLC",1]],"x":{"dbe":{"r":1,"i":["C V E HOLDINGS LLC"]}}},
@@ -1322,7 +1320,7 @@
 {"s":"CARDINAL HAYES HIGH SCHOOL","n":[["CARDINAL HAYES HIGH SCHOOL",1]],"x":{"irs":{"r":1,"i":["270670928"],"z":["10451"]}}},
 {"s":"CARDINAL HAYES HOME FOR CHILDREN","n":[["CARDINAL HAYES HOME FOR CHILDREN",1]],"x":{"irs":{"r":1,"i":["141395444"],"z":["12545"]}}},
 {"s":"CARDINAL HAYES SCHOOL FOR SPECIAL CHILDREN","n":[["CARDINAL HAYES SCHOOL FOR SPECIAL CHILDREN",1]],"x":{"irs":{"r":1,"i":["222511306"],"z":["12545"]}}},
-{"s":"CARDINAL HEALTH","n":[["Cardinal Health",2],["Cardinal Health Inc.",1]],"x":{"ocp":{"r":3,"a":615114.14,"l":"2007-09-12","i":["20070905016","20070621012","20041013006"]}}},
+{"s":"CARDINAL HEALTH","n":[["Cardinal Health",2],["Cardinal Health Inc",2],["Cardinal Health Inc.",1]],"x":{"ocp":{"r":3,"a":615114.14,"l":"2007-09-12","i":["20070905016","20070621012","20041013006"]},"cbr":{"r":1,"a":5000000,"l":"2026-12-03","i":["MA185720278802321"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-12-03","i":["MA185720278802321"],"m":["Non-M/WBE"]}}},
 {"s":"CARDINAL HEALTH 108","n":[["CARDINAL HEALTH 108 LLC",3],["CARDINAL HEALTH 108  LLC",1]],"x":{"ocp":{"r":2,"a":1370358,"l":"2023-04-12","i":["20230406102","20230331102"]},"ppt":{"r":1,"a":685179,"l":"2023-04-05","i":["MA1-857-20238805401"]},"dbe":{"r":1,"i":["CARDINAL HEALTH 108  LLC"]}}},
 {"s":"CARDINAL HEALTH 110","n":[["CARDINAL HEALTH 110 LLC",3],["Cardinal Health 110 Inc.",2]],"x":{"ocp":{"r":4,"a":4111454.64,"l":"2020-11-23","i":["20201116109","20170123005","20031022012","20031022014"]},"dbe":{"r":1,"i":["CARDINAL HEALTH 110 LLC"]}}},
 {"s":"CARDINAL HEALTH 110 D/B/A CARDINAL HEALTH PHARMAC DISTR","n":[["CARDINAL HEALTH 110 D/B/A CARDINAL HEALTH PHARMAC DISTR",1],["Cardinal Health 110 d/b/a Cardinal Health Pharmac Distr.",1]],"x":{"ocp":{"r":2,"a":410868.7,"l":"2009-09-25","i":["20090918011","20090422028"]}}},
@@ -1599,7 +1597,7 @@
 {"s":"CARLEIGH MAC FOUNDATION","n":[["CARLEIGH MAC FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["462298411"],"z":["11743"]}}},
 {"s":"CARLETON VILLA FOUNDATION","n":[["CARLETON VILLA FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["334323408"],"z":["12207"]}}},
 {"s":"CARLILIAN FOUNDATION","n":[["CARLILIAN FOUNDATION",1]],"x":{"irs":{"r":1,"i":["146049444"],"z":["12305"]}}},
-{"s":"CARLITOS CONTRACTING","n":[["CARLITOS CONTRACTING CORP",4],["Carlitos Contracting Corp.",2],["CARLITOS CONTRACTING CORP.",1]],"x":{"ocp":{"r":2,"a":2315987,"l":"2025-10-02","i":["20250926014","20230419111"]},"cbr":{"r":1,"a":815987,"l":"2025-09-25","i":["CT184620268802856"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":2315987,"l":"2025-09-25","i":["CT1-846-20268802856","CT1-806-20238806571"]},"dbe":{"r":1,"i":["CARLITOS CONTRACTING CORP"]},"dol":{"r":1,"i":["25-64K7N-CR"],"z":["11550"]}}},
+{"s":"CARLITOS CONTRACTING","n":[["CARLITOS CONTRACTING CORP",4],["Carlitos Contracting Corp.",2],["CARLITOS CONTRACTING CORP.",1]],"x":{"ocp":{"r":2,"a":2315987,"l":"2025-10-02","i":["20250926014","20230419111"]},"cbr":{"r":1,"a":815987,"l":"2025-09-25","i":["CT184620268802856"],"m":["Asian American"]},"ppt":{"r":2,"a":2315987,"l":"2025-09-25","i":["CT1-846-20268802856","CT1-806-20238806571"]},"dbe":{"r":1,"i":["CARLITOS CONTRACTING CORP"]},"dol":{"r":1,"i":["25-64K7N-CR"],"z":["11550"]}}},
 {"s":"CARLITOS WISH FOUNDATION","n":[["CARLITOS WISH FOUNDATION",1]],"x":{"irs":{"r":1,"i":["113265960"],"z":["10008"]}}},
 {"s":"CARLO LIZZA AND SONS PAVING","n":[["Carlo Lizza and Sons Paving",3],["Carlo Lizza and Sons Paving Inc.",2]],"x":{"ocp":{"r":5,"a":77024571.01,"l":"2016-02-17","i":["20160209010","20150828015","20140826015","20130625006","20111020005"]}}},
 {"s":"CARLO LIZZA AND SONS PAVINGS","n":[["Carlo Lizza and Sons Pavings Inc",1]],"x":{"ocp":{"r":1,"a":11257145,"l":"2015-09-04","i":["20150828014"]}}},

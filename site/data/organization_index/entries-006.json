@@ -1,5 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":6,"first_ordinal":9812,"entries":[
-{"s":"ANGELA SCOTT JAGGAR FOUNDATION","n":[["ANGELA & SCOTT JAGGAR FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["208512223"],"z":["11793"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":6,"first_ordinal":9814,"entries":[
 {"s":"ANGELAKIS CONST","n":[["Angelakis Const. Corp.",2]],"x":{"ocp":{"r":2,"a":7491000,"l":"2007-02-06","i":["20070130018","20060619010"]}}},
 {"s":"ANGELAKIS CONSTRUCTION","n":[["Angelakis Construction Corp.",1]],"x":{"ocp":{"r":1,"a":1240000,"l":"2007-11-07","i":["20071031026"]}}},
 {"s":"ANGELAS FELINES","n":[["ANGELAS FELINES",1]],"x":{"irs":{"r":1,"i":["943465240"],"z":["11377"]}}},
@@ -1666,5 +1665,6 @@
 {"s":"ART LIBRARIES SOCIETY OF NORTH AMERICA","n":[["ART LIBRARIES SOCIETY OF NORTH AMERICA",2]],"x":{"irs":{"r":2,"i":["133478269","161354018"],"z":["10018","14802"]}}},
 {"s":"ART LOCKER","n":[["ART LOCKER LTD",1]],"x":{"irs":{"r":1,"i":["412651450"],"z":["10001"]}}},
 {"s":"ART LOFT OF PORT WASHINGTON","n":[["ART LOFT OF PORT WASHINGTON",1]],"x":{"irs":{"r":1,"i":["275274756"],"z":["11050"]}}},
-{"s":"ART LOISAIDA FOUNDATION","n":[["ART LOISAIDA FOUNDATION",1]],"x":{"irs":{"r":1,"i":["262583736"],"z":["10009"]}}}
+{"s":"ART LOISAIDA FOUNDATION","n":[["ART LOISAIDA FOUNDATION",1]],"x":{"irs":{"r":1,"i":["262583736"],"z":["10009"]}}},
+{"s":"ART MATTERS","n":[["ART MATTERS INC",1]],"x":{"irs":{"r":1,"i":["133271577"],"z":["10012"]}}}
 ]}

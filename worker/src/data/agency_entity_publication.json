@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.agency_entity_publication.v1",
   "method": "agency_entity_publication_v1",
-  "generated_at": "2026-12-04T15:22:58.413Z",
+  "generated_at": "2026-12-05T12:14:53.810Z",
   "sources": [
     {
       "system": "nyc_open_data",
@@ -39,7 +39,7 @@
       "name": "Award-corroborated public contract census",
       "attribution": null,
       "url": null,
-      "observed_on": "2026-12-04",
+      "observed_on": "2026-12-05",
       "provides": [
         "published_by_agency"
       ]

@@ -1,4 +1,11 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":36,"first_ordinal":60589,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":36,"first_ordinal":60584,"entries":[
+{"s":"GODS CHOSEN HEALING AND DELIVERANCE MINISTRY","n":[["GODS CHOSEN HEALING AND DELIVERANCE MINISTRY INC",1]],"x":{"irs":{"r":1,"i":["992814361"],"z":["11226"]}}},
+{"s":"GODS COUNTRY CHURCH","n":[["GODS COUNTRY CHURCH",1]],"x":{"irs":{"r":1,"i":["222779697"],"z":["12440"]}}},
+{"s":"GODS COUNTRY MINISTRIES","n":[["GODS COUNTRY MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["161614831"],"z":["14215"]}}},
+{"s":"GODS COVER CHURCH INTERNATIONAL","n":[["GODS COVER CHURCH INTERNATIONAL INC OF NEW YORK",1]],"x":{"irs":{"r":1,"i":["611658681"],"z":["11411"]}}},
+{"s":"GODS DELIVERANCE CENTER","n":[["GODS DELIVERANCE CENTER INC",1]],"x":{"irs":{"r":1,"i":["161073966"],"z":["14214"]}}},
+{"s":"GODS DELIVERANCE TEMPLE INC REAP KEEP EDUCATIONAL SERVICES","n":[["GODS DELIVERANCE TEMPLE INC REAP & KEEP EDUCATIONAL SERVICES",1]],"x":{"irs":{"r":1,"i":["510174981"],"z":["11233"]}}},
+{"s":"GODS DELIVERENCE FOR PURPOSE MIN","n":[["GODS DELIVERENCE FOR PURPOSE MIN",1]],"x":{"irs":{"r":1,"i":["061623741"],"z":["11434"]}}},
 {"s":"GODS DESIRE MUSIC","n":[["Gods Desire Music LLC",1]],"x":{"sbs":{"r":1,"i":["12748"],"z":["07003"],"p":["MBE","WBE"]}}},
 {"s":"GODS DEVINE HEALING TEMPLE","n":[["GODS DEVINE HEALING TEMPLE INC",1]],"x":{"irs":{"r":1,"i":["112706211"],"z":["11218"]}}},
 {"s":"GODS DIVINE PRAYER TABERNACLE","n":[["GODS DIVINE PRAYER TABERNACLE",1]],"x":{"irs":{"r":1,"i":["112836782"],"z":["11801"]}}},
@@ -1028,7 +1035,7 @@
 {"s":"GRACI PAVING ASSOCIATES","n":[["Graci Paving Associates Inc.",1],["Graci Paving Associates, Inc.",1]],"x":{"sbs":{"r":1,"i":["341964"],"z":["11758"],"p":["WBE"]},"dol":{"r":1,"i":["25-64PZV-CR"],"z":["11758"]}}},
 {"s":"GRACIANO","n":[["Graciano Corporation",1]],"x":{"dol":{"r":1,"i":["24-64DIU-CR"],"z":["11105"]}}},
 {"s":"GRACIE BELLAS HOPE","n":[["GRACIE BELLAS HOPE INC",1]],"x":{"irs":{"r":1,"i":["331959446"],"z":["12134"]}}},
-{"s":"GRACIE GLOBAL","n":[["Gracie Global LLC",3],["Gracie Global  LLC",2]],"x":{"ocp":{"r":1,"a":80000,"l":"2024-09-20","i":["20240914109"]},"cbr":{"r":2,"a":176000,"l":"2026-11-27","i":["CT105720278803587","CT105620258801763"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":80000,"l":"2024-09-13","i":["CT1-056-20258801763"]},"cbv":{"r":1,"l":"2026-11-27","i":["CT105720278803587"],"m":["Non-M/WBE"]}}},
+{"s":"GRACIE GLOBAL","n":[["Gracie Global  LLC",3],["Gracie Global LLC",3]],"x":{"ocp":{"r":2,"a":176000,"l":"2026-12-04","i":["20261130007","20240914109"]},"cbr":{"r":2,"a":176000,"l":"2026-11-27","i":["CT105720278803587","CT105620258801763"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":80000,"l":"2024-09-13","i":["CT1-056-20258801763"]},"cbv":{"r":1,"l":"2026-11-27","i":["CT105720278803587"],"m":["Non-M/WBE"]}}},
 {"s":"GRACIE MANSION CONSERVANCY","n":[["GRACIE MANSION CONSERVANCY",1]],"x":{"irs":{"r":1,"i":["521241502"],"z":["10128"]}}},
 {"s":"GRACIOUS FRIENDS ANIMAL SANCTUARY","n":[["GRACIOUS FRIENDS ANIMAL SANCTUARY INC",1]],"x":{"irs":{"r":1,"i":["743058814"],"z":["13654"]}}},
 {"s":"GRACIOUS GIVERS FOUNDATION","n":[["GRACIOUS GIVERS FOUNDATION USA INC",1]],"x":{"irs":{"r":1,"i":["854354866"],"z":["11791"]}}},
@@ -1670,12 +1677,5 @@
 {"s":"GREATER MOUNT CARMEL DELIVERANCE MINISTRIES LOCAL AND INTL","n":[["GREATER MOUNT CARMEL DELIVERANCE MINISTRIES LOCAL AND INTL INC",1]],"x":{"irs":{"r":1,"i":["030541995"],"z":["11213"]}}},
 {"s":"GREATER MT HERMAN INSTITUTIONAL BAPTIST CHURCH","n":[["GREATER MT HERMAN INSTITUTIONAL BAPTIST CHURCH",1]],"x":{"irs":{"r":1,"i":["133028058"],"z":["10459"]}}},
 {"s":"GREATER N Y HEALTH CARE FACILITIES ASSOCIATION INC DIP","n":[["GREATER N Y HEALTH CARE FACILITIES ASSOCIATION INC DIP",1]],"x":{"irs":{"r":1,"i":["133377105"],"z":["10018"]}}},
-{"s":"GREATER N Y LABORERS EMPLOYERS COOPORATION EDUCATION FUND","n":[["GREATER N Y LABORERS & EMPLOYERS COOPORATION & EDUCATION FUND",1]],"x":{"irs":{"r":1,"i":["133988867"],"z":["10018"]}}},
-{"s":"GREATER NANUET CHAMBER OF COMMERCE","n":[["GREATER NANUET CHAMBER OF COMMERCE INC",1]],"x":{"irs":{"r":1,"i":["460860105"],"z":["10954"]}}},
-{"s":"GREATER NECK PHILHARMONIC ORCHESTRA FOUNDATION","n":[["GREATER NECK PHILHARMONIC ORCHESTRA FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["113036921"],"z":["11542"]}}},
-{"s":"GREATER NEW BEGINNING BAPTIST CHURCH","n":[["GREATER NEW BEGINNING BAPTIST CHURCH INC",1]],"x":{"irs":{"r":1,"i":["113060928"],"z":["11212"]}}},
-{"s":"GREATER NEW HOPE MISSIONARY BAPTIST CHURCH OF CHRIST","n":[["GREATER NEW HOPE MISSIONARY BAPTIST CHURCH OF CHRIST INC",1]],"x":{"irs":{"r":1,"i":["133727159"],"z":["10009"]}}},
-{"s":"GREATER NEW LIFE CHURCH","n":[["GREATER NEW LIFE CHURCH INC",1]],"x":{"irs":{"r":1,"i":["582581714"],"z":["14218"]}}},
-{"s":"GREATER NEW MORNING STAR MISSIONARY BAPTIST CHURCH","n":[["GREATER NEW MORNING STAR MISSIONARY BAPTIST CHURCH",1]],"x":{"irs":{"r":1,"i":["562620923"],"z":["13089"]}}},
-{"s":"GREATER NEW YORK ACADEMY","n":[["GREATER NEW YORK ACADEMY",1]],"x":{"irs":{"r":1,"i":["111825077"],"z":["11377"]}}}
+{"s":"GREATER N Y LABORERS EMPLOYERS COOPORATION EDUCATION FUND","n":[["GREATER N Y LABORERS & EMPLOYERS COOPORATION & EDUCATION FUND",1]],"x":{"irs":{"r":1,"i":["133988867"],"z":["10018"]}}}
 ]}

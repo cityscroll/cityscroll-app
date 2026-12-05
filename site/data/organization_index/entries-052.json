@@ -1,4 +1,17 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":52,"first_ordinal":87731,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":52,"first_ordinal":87721,"entries":[
+{"s":"LOCAL 79 REALTY","n":[["LOCAL 79 REALTY CORP",1]],"x":{"irs":{"r":1,"i":["822946166"],"z":["10001"]}}},
+{"s":"LOCAL 8 JOINT APPRENTICE COMM","n":[["LOCAL 8 JOINT APPRENTICE COMM",1]],"x":{"irs":{"r":1,"i":["111902592"],"z":["11101"]}}},
+{"s":"LOCAL 802 EMERGENCY RELIEF FUND","n":[["LOCAL 802 EMERGENCY RELIEF FUND",1]],"x":{"irs":{"r":1,"i":["136222619"],"z":["10036"]}}},
+{"s":"LOCAL 802 MUSICIANS HEALTH FUND","n":[["LOCAL 802 MUSICIANS HEALTH FUND",1]],"x":{"irs":{"r":1,"i":["136198844"],"z":["10036"]}}},
+{"s":"LOCAL 802 SCHOLARSHIP FUND","n":[["LOCAL 802 SCHOLARSHIP FUND",1]],"x":{"irs":{"r":1,"i":["010794086"],"z":["11729"]}}},
+{"s":"LOCAL 802 SENIOR MUSICIANS ASSOCIATION","n":[["LOCAL 802 SENIOR MUSICIANS ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["136226520"],"z":["10036"]}}},
+{"s":"LOCAL 803 HEALTH AND WELFARE FUND","n":[["LOCAL 803 HEALTH AND WELFARE FUND",1]],"x":{"irs":{"r":1,"i":["136604595"],"z":["10314"]}}},
+{"s":"LOCAL 807 LABOR MGMT HEALTH FUND","n":[["LOCAL 807 LABOR & MGMT HEALTH FUND",1]],"x":{"irs":{"r":1,"i":["135548780"],"z":["11103"]}}},
+{"s":"LOCAL 807 SCHOLARSHIP FUND","n":[["LOCAL 807 SCHOLARSHIP FUND",1]],"x":{"irs":{"r":1,"i":["542081025"],"z":["10011"]}}},
+{"s":"LOCAL 812 HEALTH FUND","n":[["LOCAL 812 HEALTH FUND",1]],"x":{"irs":{"r":1,"i":["136162404"],"z":["11021"]}}},
+{"s":"LOCAL 812 SCHOLARSHIP FUND","n":[["LOCAL 812 SCHOLARSHIP FUND",1]],"x":{"irs":{"r":1,"i":["200909204"],"z":["11356"]}}},
+{"s":"LOCAL 817 I B T SCHOLARSHIP TRAINING FUND","n":[["LOCAL 817 I B T SCHOLARSHIP TRAINING FUND",1]],"x":{"irs":{"r":1,"i":["112602554"],"z":["11021"]}}},
+{"s":"LOCAL 817 REAL ESTATE HOLDING","n":[["LOCAL 817 REAL ESTATE HOLDING CORPORATION",1]],"x":{"irs":{"r":1,"i":["273438200"],"z":["11021"]}}},
 {"s":"LOCAL 896 CITY OF BATAVIA PROFESSIONAL FIREFIGHTERS","n":[["LOCAL 896 CITY OF BATAVIA PROFESSIONAL FIREFIGHTERS",1]],"x":{"irs":{"r":1,"i":["166053621"],"z":["14020"]}}},
 {"s":"LOCAL 8A-28A WELFARE FUND","n":[["LOCAL 8A-28A WELFARE FUND",1]],"x":{"irs":{"r":1,"i":["135624028"],"z":["11106"]}}},
 {"s":"LOCAL 918 LIFE","n":[["LOCAL 918 LIFE",1]],"x":{"irs":{"r":1,"i":["833201972"],"z":["11209"]}}},
@@ -1724,18 +1737,5 @@
 {"s":"LVI/MAZZOCCHI WRECKING","n":[["LVI/Mazzocchi Wrecking, Inc.",2],["LVI/MAZZOCCHI WRECKING INC",1]],"x":{"ocp":{"r":2,"a":9287000,"l":"2010-02-03","i":["20100129020","20100129021"]},"dbe":{"r":1,"i":["LVI/MAZZOCCHI WRECKING INC"]}}},
 {"s":"LVLM DISTRIBUTION","n":[["LVLM Distribution LLC",2]],"x":{"ocp":{"r":2,"a":8095750,"l":"2020-06-25","i":["20200619016","20200428007"]}}},
 {"s":"LVMH MOET HENNESSY LOUIS VUITTON INC AND AFFILIATED CO EMP BEN TR","n":[["LVMH MOET HENNESSY LOUIS VUITTON INC AND AFFILIATED CO EMP BEN TR",1]],"x":{"irs":{"r":1,"i":["137039406"],"z":["10022"]}}},
-{"s":"LVMM CREATIONS","n":[["LVMM Creations",1]],"x":{"sbs":{"r":1,"i":["369837"],"z":["11426"],"p":["MBE","WBE"]}}},
-{"s":"LW GLENMORE MANOR","n":[["LW GLENMORE MANOR LLC",1]],"x":{"dbe":{"r":1,"i":["LW GLENMORE MANOR LLC"]}}},
-{"s":"LW HOSPITALITY ADVISORS","n":[["LW HOSPITALITY ADVISORS LLC",1]],"x":{"dbe":{"r":1,"i":["LW HOSPITALITY ADVISORS LLC"]}}},
-{"s":"LW INTERIOR REMODELING","n":[["LW Interior Remodeling Inc.",1]],"x":{"dol":{"r":1,"i":["26-9YIT7-CR"],"z":["10016"]}}},
-{"s":"LWB MINISTRIES INC REACH OUT AND TOUCH PRISON MINISTRY","n":[["LWB MINISTRIES INC REACH OUT AND TOUCH PRISON MINISTRY",1]],"x":{"irs":{"r":1,"i":["455310181"],"z":["11412"]}}},
-{"s":"LWLA","n":[["LWLA LLC",1]],"x":{"dol":{"r":1,"i":["26-66LPJ-CR"],"z":["19038"]}}},
-{"s":"LWS ADVOCATE SERVICES","n":[["LWS ADVOCATE SERVICES INC",1]],"x":{"irs":{"r":1,"i":["850602384"],"z":["11967"]}}},
-{"s":"LYALL MEMORIAL FEDERATED CHURCH TR","n":[["LYALL MEMORIAL FEDERATED CHURCH TR",1]],"x":{"irs":{"r":1,"i":["276041162"],"z":["12545"]}}},
-{"s":"LYBSS FOUNDATION","n":[["LYBSS FOUNDATION",1]],"x":{"irs":{"r":1,"i":["814457734"],"z":["11211"]}}},
-{"s":"LYCEE FRANCAIS DE NEW YORK","n":[["LYCEE FRANCAIS DE NEW YORK",2]],"x":{"dbe":{"r":1,"i":["LYCEE FRANCAIS DE NEW YORK"]},"irs":{"r":1,"i":["130990710"],"z":["10021"]}}},
-{"s":"LYCEUM III HOUSING DEVELOPMENT FUND","n":[["LYCEUM III HOUSING DEVELOPMENT FUND CORP",1]],"x":{"irs":{"r":1,"i":["271706494"],"z":["14456"]}}},
-{"s":"LYCEUM INSTITUTE","n":[["LYCEUM INSTITUTE INCORPORATED",1]],"x":{"irs":{"r":1,"i":["872691864"],"z":["14127"]}}},
-{"s":"LYDER FOUNDATION","n":[["LYDER FOUNDATION CORP",1]],"x":{"irs":{"r":1,"i":["921965795"],"z":["10037"]}}},
-{"s":"LYDIA BARRON CONSULTING GROUP","d":[["Lydia Barron Consulting Group",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["378355"],"z":["08831"],"p":["MBE","WBE"]}}}
+{"s":"LVMM CREATIONS","n":[["LVMM Creations",1]],"x":{"sbs":{"r":1,"i":["369837"],"z":["11426"],"p":["MBE","WBE"]}}}
 ]}

@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "delivery_tier": "resident-snapshot",
-  "generated_at": "2026-12-04T15:46:42.893Z",
+  "generated_at": "2026-12-05T12:16:16.250Z",
   "source_vintages": {
-    "default_open": "2026-12-04T15:46:42.893Z",
+    "default_open": "2026-12-05T12:15:26.503Z",
     "domain_observations": "2026-08-03T22:31:10.617Z",
-    "award_warehouse": "2026-12-04T12:29:05.271Z"
+    "award_warehouse": "2026-12-05T12:16:16.250Z"
   },
-  "count": 380,
+  "count": 379,
   "rows": [
     {
       "request_id": "20261119035",
@@ -64,6 +64,25 @@
         "epin": null,
         "contract_id": null,
         "request_id": "20261125003"
+      }
+    },
+    {
+      "request_id": "20261125005",
+      "start_date": "2026-12-02T00:00:00.000",
+      "agency_name": "School Construction Authority",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Goods and Services",
+      "short_title": "RFP 27-00042R - Information Technology Services in Connection with Contingent and Temporary Staffing",
+      "pin": "27-00042R",
+      "due_date": "2026-12-16T23:59:00.000",
+      "selection_method_description": "Request for Proposals",
+      "raw_title": "RFP 27-00042R - Information Technology Services in Connection with Contingent and Temporary Staffing",
+      "display_title": "RFP 27-00042R - Information Technology Services in Connection with Contingent and Temporary Staffing",
+      "identifiers": {
+        "pin": "27-00042R",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261125005"
       }
     },
     {
@@ -485,6 +504,25 @@
       }
     },
     {
+      "request_id": "20261023001",
+      "start_date": "2026-10-30T00:00:00.000",
+      "agency_name": "NYC Health + Hospitals",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction Related Services",
+      "short_title": "SBH-02201602-Power and Cooling Upgrade",
+      "pin": "SBH-02201602-Power-C",
+      "due_date": "2026-12-17T11:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "SBH-02201602-Power and Cooling Upgrade",
+      "display_title": "and Cooling Upgrade",
+      "identifiers": {
+        "pin": "SBH-02201602-Power-C",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261023001"
+      }
+    },
+    {
       "request_id": "20261023018",
       "start_date": "2026-10-29T00:00:00.000",
       "agency_name": "Dept. of Social Svcs/Human Resources Administration",
@@ -501,25 +539,6 @@
         "epin": null,
         "contract_id": null,
         "request_id": "20261023018"
-      }
-    },
-    {
-      "request_id": "20261019013",
-      "start_date": "2026-10-26T00:00:00.000",
-      "agency_name": "Transportation",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction Related Services",
-      "short_title": "84127P0002-TD/CSS for Meridian Road over Stream North of Long Island Expressway, Borough of Queens",
-      "pin": "84127P0002",
-      "due_date": "2026-12-04T14:00:00.000",
-      "selection_method_description": "Competitive Sealed Proposals",
-      "raw_title": "84127P0002-TD/CSS for Meridian Road over Stream North of Long Island Expressway, Borough of Queens",
-      "display_title": "TD/CSS for Meridian Road over Stream North of Long Island Expressway, Borough of Queens",
-      "identifiers": {
-        "pin": "84127P0002",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261019013"
       }
     },
     {
@@ -580,25 +599,6 @@
       }
     },
     {
-      "request_id": "20261005018",
-      "start_date": "2026-10-13T00:00:00.000",
-      "agency_name": "Housing Authority",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Services (other than human services)",
-      "short_title": "Bid Extension: Bid Extension #2: SMD_PS_RFP 528414_ FERAL CAT TRAP, NEUTER & RELEASE SERVICES",
-      "pin": "523414",
-      "due_date": "2026-12-04T14:00:00.000",
-      "selection_method_description": "Request for Proposals",
-      "raw_title": "Bid Extension: Bid Extension #2: SMD_PS_RFP 528414_ FERAL CAT TRAP, NEUTER & RELEASE SERVICES",
-      "display_title": "Bid Extension: Bid Extension #2: Smd_Ps_RFP 528414_ Feral Cat Trap, Neuter & Release Services",
-      "identifiers": {
-        "pin": "523414",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261005018"
-      }
-    },
-    {
       "request_id": "20261006017",
       "start_date": "2026-10-13T00:00:00.000",
       "agency_name": "Citywide Administrative Services",
@@ -653,25 +653,6 @@
         "epin": null,
         "contract_id": null,
         "request_id": "20260930019"
-      }
-    },
-    {
-      "request_id": "20260928015",
-      "start_date": "2026-10-05T00:00:00.000",
-      "agency_name": "Brooklyn Navy Yard Development Corp.",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction/Construction Services",
-      "short_title": "Brooklyn Navy Yard Building 203 Boiler Plant and Building 365 Substation & Boiler Projects",
-      "pin": "000351",
-      "due_date": "2026-12-04T12:00:00.000",
-      "selection_method_description": "Request for Proposals",
-      "raw_title": "Brooklyn Navy Yard Building 203 Boiler Plant and Building 365 Substation & Boiler Projects",
-      "display_title": "Brooklyn Navy Yard Building 203 Boiler Plant and Building 365 Substation & Boiler Projects",
-      "identifiers": {
-        "pin": "000351",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20260928015"
       }
     },
     {
@@ -7100,7 +7081,19 @@
       "start_date": "2026-04-28T00:00:00.000",
       "agency_name": "Citywide Administrative Services",
       "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "Correction: 85624B0012-CSB 25th FL Construction at 1 Centre Street",
       "pin": "85624B0012",
+      "due_date": "2026-12-17T11:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Correction: 85624B0012-CSB 25th FL Construction at 1 Centre Street",
+      "display_title": "Correction: 85624B0012-CSB 25th FL Construction at 1 Centre Street",
+      "identifiers": {
+        "pin": "85624B0012",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20260421016"
+      },
       "source_system": "money_default_open",
       "place": {
         "scope": "local",

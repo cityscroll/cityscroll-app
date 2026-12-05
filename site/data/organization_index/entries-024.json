@@ -1,4 +1,7 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":24,"first_ordinal":40206,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":24,"first_ordinal":40204,"entries":[
+{"s":"DALE W HEIM","n":[["Dale W Heim",1]],"x":{"dol":{"r":1,"i":["25-6HD7H-CR"],"z":["14450"]}}},
+{"s":"DALE WOODS DBA WOODS BACKHOE DOZER SERVICES","n":[["Dale Woods DBA Woods Backhoe & Dozer Services LLC",1]],"x":{"dol":{"r":1,"i":["25-65QSQ-CR"],"z":["13662"]}}},
+{"s":"DALER EDUCATIONAL FOUNDATION","n":[["DALER EDUCATIONAL FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["813610768"],"z":["11735"]}}},
 {"s":"DALET FOUNDATION","n":[["DALET FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["133381297"],"z":["11797"]}}},
 {"s":"DALEY RELIEF","n":[["DALEY RELIEF INC",1]],"x":{"irs":{"r":1,"i":["852665561"],"z":["11510"]}}},
 {"s":"DALHOUSIE UNIVERSITY FOUNDATION","n":[["DALHOUSIE UNIVERSITY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["136161449"],"z":["10116"]}}},
@@ -1681,8 +1684,5 @@
 {"s":"DESDAS GRATE","n":[["DESDAS GRATE INC",1]],"x":{"irs":{"r":1,"i":["134076730"],"z":["10801"]}}},
 {"s":"DESENS HOUSE","n":[["DESENS HOUSE INC",1]],"x":{"irs":{"r":1,"i":["843163618"],"z":["13126"]}}},
 {"s":"DESERT FLOWER FOUNDATION","n":[["DESERT FLOWER FOUNDATION",1]],"x":{"irs":{"r":1,"i":["474314183"],"z":["10022"]}}},
-{"s":"DESERTS BLOOM FOUNDATION","n":[["DESERTS BLOOM FOUNDATION",1]],"x":{"irs":{"r":1,"i":["422528455"],"z":["10528"]}}},
-{"s":"DESFILE DOMINICANO DE CARNAVAL INCO RPORATED","n":[["DESFILE DOMINICANO DE CARNAVAL INCO RPORATED",1]],"x":{"irs":{"r":1,"i":["422350460"],"z":["10032"]}}},
-{"s":"DESHA FOUNDATION","n":[["DESHA FOUNDATION",1]],"x":{"irs":{"r":1,"i":["824709028"],"z":["10956"]}}},
-{"s":"DESHAWN D","n":[["Deshawn D.",1]],"x":{"sbs":{"r":1,"i":["11904"],"z":["10032"],"p":["MBE","WBE"]}}}
+{"s":"DESERTS BLOOM FOUNDATION","n":[["DESERTS BLOOM FOUNDATION",1]],"x":{"irs":{"r":1,"i":["422528455"],"z":["10528"]}}}
 ]}

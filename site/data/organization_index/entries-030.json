@@ -1,4 +1,10 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":30,"first_ordinal":50305,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":30,"first_ordinal":50301,"entries":[
+{"s":"EZWON EDUCATIONAL INSTITUTE","n":[["EZWON EDUCATIONAL INSTITUTE INC",1]],"x":{"irs":{"r":1,"i":["920994799"],"z":["10475"]}}},
+{"s":"EZZI SOLUTIONS","n":[["Ezzi Solutions Inc.",1]],"x":{"sbs":{"r":1,"i":["388660"],"z":["11590"],"p":["MBE"]}}},
+{"s":"F A BART;ETT TREE EXPERT","n":[["F.A. Bart;ett Tree Expert Company",1]],"x":{"ocp":{"r":1,"a":1280000,"l":"2019-07-30","i":["20190722012"]}}},
+{"s":"F A BARTLET TREE EXPERT","n":[["F. A. BARTLET TREE EXPERT COMPANY",2]],"x":{"ocp":{"r":2,"a":2300000,"l":"2022-12-29","i":["20221219110","20211217112"]}}},
+{"s":"F A BARTLETT TREE EXPERT","n":[["F.A. Bartlett Tree Expert Company",2]],"x":{"ocp":{"r":2,"a":1775000,"l":"2019-07-30","i":["20190722014","20190722034"]}}},
+{"s":"F A D CONTRACTING","n":[["F.A.D. Contracting Corp.",1]],"x":{"sbs":{"r":1,"i":["377629"],"z":["11354"],"p":["MBE","WBE"]}}},
 {"s":"F A D WEEKEND","n":[["F.A.D. Weekend LLC",1]],"x":{"sbs":{"r":1,"i":["320688"],"z":["11201"],"p":["MBE","WBE"]}}},
 {"s":"F A S JESUCRISTO VIVE","n":[["F A S JESUCRISTO VIVE INC",1]],"x":{"irs":{"r":1,"i":["851445827"],"z":["11967"]}}},
 {"s":"F A T S","n":[["F.A.T.S. Inc.",1]],"x":{"ocp":{"r":1,"a":295000,"l":"2007-03-28","i":["20070321042"]}}},
@@ -854,7 +860,7 @@
 {"s":"FANTASTIC FINISHES","n":[["Fantastic Finishes of New York, Inc.",1]],"x":{"dol":{"r":1,"i":["25-65TDG-CR"],"z":["11507"]}}},
 {"s":"FANTASTIC FRIENDS OF WNY","n":[["FANTASTIC FRIENDS OF WNY INC",1]],"x":{"irs":{"r":1,"i":["823413187"],"z":["14127"]}}},
 {"s":"FANTASTIC RENOVATION CONSTRUCTION","n":[["Fantastic Renovation & Construction Inc.",1]],"x":{"sbs":{"r":1,"i":["372306"],"z":["11208"],"p":["MBE","WBE"]}}},
-{"s":"FANTASTIC TOURS TRAVEL","n":[["FANTASTIC TOURS & TRAVEL",11],["FANTASTIC TOURS & TRAVEL  INC.",1],["Fantastic Tours & Travel, Inc.",1]],"x":{"cbr":{"r":8,"a":200000,"l":"2026-02-02","c":8,"i":["CT104020263091152","CT104020263090369","CT104020263059858","CT104020263050046","CT104020253129230"],"m":["Women (Non-Minority)"]},"cbv":{"r":3,"l":"2026-02-02","i":["CT104020263091152","CT104020263090369","CT104020263059858"],"m":["Women (Non-Minority)"]},"dbe":{"r":1,"i":["FANTASTIC TOURS & TRAVEL  INC."]},"sbs":{"r":1,"i":["12413"],"z":["11725"],"p":["WBE"]}}},
+{"s":"FANTASTIC TOURS TRAVEL","n":[["FANTASTIC TOURS & TRAVEL",10],["FANTASTIC TOURS & TRAVEL  INC.",1],["Fantastic Tours & Travel, Inc.",1]],"x":{"cbr":{"r":8,"a":200000,"l":"2026-02-02","c":8,"i":["CT104020263091152","CT104020263090369","CT104020263059858","CT104020263050046","CT104020253129230"],"m":["Women (Non-Minority)"]},"cbv":{"r":2,"l":"2026-02-02","i":["CT104020263091152","CT104020263090369"],"m":["Women (Non-Minority)"]},"dbe":{"r":1,"i":["FANTASTIC TOURS & TRAVEL  INC."]},"sbs":{"r":1,"i":["12413"],"z":["11725"],"p":["WBE"]}}},
 {"s":"FANTASY DREAM LIFE","n":[["FANTASY DREAM LIFE LLC",1]],"x":{"sbs":{"r":1,"i":["390618"],"z":["11421"],"p":["MBE","WBE"]}}},
 {"s":"FANTASY FOUNTAIN FUND","n":[["FANTASY FOUNTAIN FUND INC",1]],"x":{"irs":{"r":1,"i":["133356903"],"z":["10023"]}}},
 {"s":"FANTIN CONSTRUCTION GROUP","n":[["Fantin Construction Group LLC",1]],"x":{"dol":{"r":1,"i":["25-6HLDR-CR"],"z":["18040"]}}},
@@ -1689,12 +1695,5 @@
 {"s":"FIGHTIN ALS BENEFIT GOLF TOURNAMENT","n":[["FIGHTIN ALS BENEFIT GOLF TOURNAMENT",1]],"x":{"irs":{"r":1,"i":["861339664"],"z":["13903"]}}},
 {"s":"FIGHTIN BRIGHTONS BRAVEST","n":[["FIGHTIN BRIGHTONS BRAVEST CORP",1]],"x":{"irs":{"r":1,"i":["931902787"],"z":["11234"]}}},
 {"s":"FIGHTING CHANCE","n":[["FIGHTING CHANCE INC",1]],"x":{"irs":{"r":1,"i":["020536388"],"z":["11963"]}}},
-{"s":"FIGHTING FOR FAIRNESS","n":[["FIGHTING FOR FAIRNESS INC",1]],"x":{"irs":{"r":1,"i":["921246164"],"z":["11101"]}}},
-{"s":"FIGHTING IGNORANCE SPREADING TRUTH","n":[["FIGHTING IGNORANCE SPREADING TRUTH INC",1]],"x":{"irs":{"r":1,"i":["311779278"],"z":["11234"]}}},
-{"s":"FIGLI DI POMIGLIANO DARCO","n":[["FIGLI DI POMIGLIANO DARCO INC",1]],"x":{"irs":{"r":1,"i":["262550575"],"z":["11793"]}}},
-{"s":"FIGLI DI SAN GENNARO","n":[["FIGLI DI SAN GENNARO INC",1]],"x":{"irs":{"r":1,"i":["133904248"],"z":["10013"]}}},
-{"s":"FIGLI DI SANTA ROSALIA","n":[["FIGLI DI SANTA ROSALIA INC",1]],"x":{"irs":{"r":1,"i":["800839763"],"z":["11214"]}}},
-{"s":"FIGLIOLIA FOUNDATION","n":[["FIGLIOLIA FOUNDATION",1]],"x":{"irs":{"r":1,"i":["133922569"],"z":["10006"]}}},
-{"s":"FIGLIOZZI POTTER GROUP","n":[["Figliozzi Potter Group, LLC",1]],"x":{"dol":{"r":1,"i":["26-69L8N-CR"],"z":["12020"]}}},
-{"s":"FIGMENT PROJECT","n":[["FIGMENT PROJECT INC",1]],"x":{"irs":{"r":1,"i":["204582464"],"z":["10018"]}}}
+{"s":"FIGHTING FOR FAIRNESS","n":[["FIGHTING FOR FAIRNESS INC",1]],"x":{"irs":{"r":1,"i":["921246164"],"z":["11101"]}}}
 ]}

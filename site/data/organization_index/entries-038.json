@@ -1,4 +1,8 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":38,"first_ordinal":63986,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":38,"first_ordinal":63984,"entries":[
+{"s":"HAITIAN AMERICAN UNITED FOR PROGRESS","n":[["HAITIAN AMERICAN UNITED FOR PROGRESS INC.",1],["HAITIAN AMERICAN UNITED FOR PROGRESS, INC.",1]],"x":{"ocp":{"r":2,"a":92500,"l":"2005-08-22","i":["20050816002","20040323034"]}}},
+{"s":"HAITIAN AMERICAN VETERANS ASSOCIATION","n":[["HAITIAN AMERICAN VETERANS ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["264127951"],"z":["11411"]}}},
+{"s":"HAITIAN AMERICANS UNITED FOR PROGRESS","n":[["HAITIAN AMERICANS UNITED FOR PROGRESS INC",13],["Haitian Americans United for Progress Inc.",6],["HAITIAN AMERICANS UNITED FOR PROGRESS",1]],"x":{"ocp":{"r":6,"a":4355297,"l":"2025-08-14","c":6,"i":["20250808008","20250325011","20230801114","20230707204","20230707206"]},"cbr":{"r":11,"a":2285750.45,"l":"2026-03-20","c":11,"i":["CT106920268804506","CT106920268801077","CT126020268801135","CT126020258808943","CT126020258808757"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":361714.46,"l":"2025-08-07","i":["CT1-069-20268801077","CT1-069-20248800424"]},"irs":{"r":1,"i":["112423857"],"z":["11423"]}}},
+{"s":"HAITIAN APOSTOLATE","n":[["HAITIAN APOSTOLATE INC",1]],"x":{"irs":{"r":1,"i":["133546037"],"z":["11226"]}}},
 {"s":"HAITIAN BAPTIST CHURCH OF MOUNT VERNON NEW YORK","n":[["HAITIAN BAPTIST CHURCH OF MOUNT VERNON NEW YORK",1]],"x":{"irs":{"r":1,"i":["611585663"],"z":["10552"]}}},
 {"s":"HAITIAN BAPTIST CHURCH OF SALVATION","n":[["HAITIAN BAPTIST CHURCH OF SALVATION INC",1]],"x":{"irs":{"r":1,"i":["113632324"],"z":["11691"]}}},
 {"s":"HAITIAN BAPTIST CHURCH-BROOKLYN","n":[["HAITIAN BAPTIST CHURCH-BROOKLYN",1]],"x":{"irs":{"r":1,"i":["237411940"],"z":["11238"]}}},
@@ -869,7 +873,7 @@
 {"s":"HARLEM WOMEN STRONG","n":[["HARLEM WOMEN STRONG",1]],"x":{"irs":{"r":1,"i":["852640185"],"z":["10031"]}}},
 {"s":"HARLEM WRITERS GUILD","n":[["HARLEM WRITERS GUILD INC",1]],"x":{"irs":{"r":1,"i":["311570613"],"z":["10027"]}}},
 {"s":"HARLEM YACHT CLUB","n":[["HARLEM YACHT CLUB",1]],"x":{"irs":{"r":1,"i":["131711657"],"z":["10464"]}}},
-{"s":"HARLEM YOGA STUDIO","n":[["HARLEM YOGA STUDIO LLC",2],["Harlem Yoga Studio, LLC",1]],"x":{"cbr":{"r":2,"a":27500,"l":"2025-11-19","i":["CT181620261407159","CT181620251406333"],"m":["Non-M/WBE","Women (Non-Minority)"]},"sbs":{"r":1,"i":["12932"],"z":["10027"],"p":["WBE"]}}},
+{"s":"HARLEM YOGA STUDIO","n":[["HARLEM YOGA STUDIO LLC",4],["Harlem Yoga Studio, LLC",1]],"x":{"cbr":{"r":3,"a":37400,"l":"2026-12-03","i":["CT181620271407953","CT181620261407159","CT181620251406333"],"m":["Women (Non-Minority)","Non-M/WBE"]},"cbv":{"r":1,"l":"2026-12-03","i":["CT181620271407953"],"m":["Women (Non-Minority)"]},"sbs":{"r":1,"i":["12932"],"z":["10027"],"p":["WBE"]}}},
 {"s":"HARLEM YOUTH BASEBALL ASSOC","n":[["HARLEM YOUTH BASEBALL ASSOC INC",1]],"x":{"irs":{"r":1,"i":["272104622"],"z":["10606"]}}},
 {"s":"HARLEM YOUTH MARINE CADETS","n":[["HARLEM YOUTH MARINE CADETS INC",1]],"x":{"irs":{"r":1,"i":["133536496"],"z":["10035"]}}},
 {"s":"HARLEM YOUTH UNITED","n":[["HARLEM YOUTH UNITED INC",1]],"x":{"irs":{"r":1,"i":["993568729"],"z":["10035"]}}},
@@ -1724,14 +1728,5 @@
 {"s":"HEALTH EDUCATIONAL EQUIPMENT","n":[["HEALTH & EDUCATIONAL EQUIPMENT CORP",1],["Health & Educational Equipment Corp.",1]],"x":{"dol":{"r":1,"i":["26-64F4P-CR"],"z":["11716"]},"sca":{"r":1,"i":["HEALTH & EDUCATIONAL EQUIPMENT CORP"],"z":["11716"]}}},
 {"s":"HEALTH ELEMENTS ASSOCIATION","n":[["HEALTH ELEMENTS ASSOCIATION CORP",1]],"x":{"irs":{"r":1,"i":["834151753"],"z":["11358"]}}},
 {"s":"HEALTH EMPLOYEES FED CREDIT UNION","n":[["HEALTH EMPLOYEES FED CREDIT UNION",1]],"x":{"irs":{"r":1,"i":["141612543"],"z":["12208"]}}},
-{"s":"HEALTH EQUITY INITIATIVE","n":[["HEALTH EQUITY INITIATIVE INC",1]],"x":{"irs":{"r":1,"i":["261878877"],"z":["10014"]}}},
-{"s":"HEALTH ESSENTIAL ASSOCIATION","n":[["HEALTH ESSENTIAL ASSOCIATION INC",2]],"x":{"cbr":{"r":1,"a":352500,"l":"2026-03-03","i":["CT126020268805291"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["452871053"],"z":["11229"]}}},
-{"s":"HEALTH FACILITIES INSURANCE TRUST","n":[["HEALTH FACILITIES INSURANCE TRUST",1]],"x":{"irs":{"r":1,"i":["476637864"],"z":["11096"]}}},
-{"s":"HEALTH FOR HER","n":[["HEALTH FOR HER INC",1]],"x":{"irs":{"r":1,"i":["392251509"],"z":["11580"]}}},
-{"s":"HEALTH FOR THE ARTS","n":[["HEALTH FOR THE ARTS",1]],"x":{"irs":{"r":1,"i":["993966373"],"z":["10023"]}}},
-{"s":"HEALTH FOR YOUTHS","n":[["HEALTH FOR YOUTHS",1]],"x":{"irs":{"r":1,"i":["264612691"],"z":["10129"]}}},
-{"s":"HEALTH FORWARD FOUNDATION","n":[["HEALTH FORWARD FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["156018016"],"z":["13492"]}}},
-{"s":"HEALTH FOUNDATION FOR WESTERN CENTRAL NEW YORK","n":[["HEALTH FOUNDATION FOR WESTERN & CENTRAL NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["223804398"],"z":["14204"]}}},
-{"s":"HEALTH FUND 917","n":[["HEALTH FUND 917",1]],"x":{"irs":{"r":1,"i":["136129427"],"z":["11001"]}}},
-{"s":"HEALTH GARDEN OF WESTURY","n":[["HEALTH GARDEN OF WESTURY",1]],"x":{"sbs":{"r":1,"i":["369370"],"z":["11590"],"p":["MBE","WBE"]}}}
+{"s":"HEALTH EQUITY INITIATIVE","n":[["HEALTH EQUITY INITIATIVE INC",1]],"x":{"irs":{"r":1,"i":["261878877"],"z":["10014"]}}}
 ]}

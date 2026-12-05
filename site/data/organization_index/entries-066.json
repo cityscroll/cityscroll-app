@@ -1,4 +1,15 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":66,"first_ordinal":111444,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":66,"first_ordinal":111437,"entries":[
+{"s":"PARK SALES AND SERVICE","n":[["PARK SALES AND SERVICE INC.",12],["Park Sales and Service Inc.",4],["PARK SALES AND SERVICE INC",2],["PARK SALES AND SERVICE, INC.",1],["Park Sales  and  Service Inc",1],["Park Sales  and  Service, Inc.",1]],"x":{"ocp":{"r":6,"a":3691965,"l":"2026-09-22","c":6,"i":["20260915038","20260721026","20251103025","20190919006","20170112030"]},"cbr":{"r":6,"a":2323932,"l":"2026-09-15","c":6,"i":["CT182620278802866","CT181620271402433","CT184620278801665","CT181620270000421","CT105720268803174"],"m":["Women (Non-Minority)"]},"ppt":{"r":2,"a":1519125,"l":"2026-07-21","i":["CT1-846-20278801665","CT1-057-20268803174"]},"cbv":{"r":4,"l":"2026-09-15","i":["CT182620278802866","CT181620271402433","CT184620278801665","CT181620270000421"],"m":["Women (Non-Minority)"]},"dbe":{"r":1,"i":["PARK SALES AND SERVICE INC"]},"sbs":{"r":1,"i":["873"],"z":["10310"],"p":["WBE"]},"dol":{"r":1,"i":["26-66LPQ-CR"],"z":["10310"]}}},
+{"s":"PARK SCHOOL OF BUFFALO","n":[["PARK SCHOOL OF BUFFALO",1]],"x":{"irs":{"r":1,"i":["160755814"],"z":["14226"]}}},
+{"s":"PARK SIDE 104 HOUSING DEVELOPMENT FUND","n":[["PARK SIDE 104 HOUSING DEVELOPMENT FUND COMPANY INC",2]],"x":{"dbe":{"r":1,"i":["PARK SIDE 104 HOUSING DEVELOPMENT FUND COMPANY INC"]},"irs":{"r":1,"i":["272844696"],"z":["10025"]}}},
+{"s":"PARK SLOPE AFTERSCHOOL CENTER","n":[["PARK SLOPE AFTERSCHOOL CENTER CORP",1]],"x":{"irs":{"r":1,"i":["453137193"],"z":["11215"]}}},
+{"s":"PARK SLOPE BAPTIST CHURCH","n":[["PARK SLOPE BAPTIST CHURCH",1]],"x":{"irs":{"r":1,"i":["112925887"],"z":["11215"]}}},
+{"s":"PARK SLOPE CENTER FOR MENTAL HEALTH","n":[["PARK SLOPE CENTER FOR MENTAL HEALTH INC",1]],"x":{"irs":{"r":1,"i":["112982792"],"z":["11215"]}}},
+{"s":"PARK SLOPE CHILD CARE COLLECTIVE","n":[["PARK SLOPE CHILD CARE COLLECTIVE",1]],"x":{"irs":{"r":1,"i":["112500538"],"z":["11217"]}}},
+{"s":"PARK SLOPE CHRISTIAN CENTER","n":[["PARK SLOPE CHRISTIAN CENTER",1],["PARK SLOPE CHRISTIAN CENTER INC",1]],"x":{"irs":{"r":2,"i":["112802704","113126906"],"z":["11215"]}}},
+{"s":"PARK SLOPE CHRISTIAN TABERNACLE","n":[["PARK SLOPE CHRISTIAN TABERNACLE",1]],"x":{"irs":{"r":1,"i":["800777343"],"z":["11217"]}}},
+{"s":"PARK SLOPE CIVIC COUNCIL","n":[["PARK SLOPE CIVIC COUNCIL INC",1]],"x":{"irs":{"r":1,"i":["237347301"],"z":["11215"]}}},
+{"s":"PARK SLOPE CLEANING","n":[["Park Slope Cleaning LLC",1]],"x":{"sbs":{"r":1,"i":["361342"],"z":["11215"],"p":["WBE"]}}},
 {"s":"PARK SLOPE COLLEGIATE PTA","n":[["PARK SLOPE COLLEGIATE PTA INC",1]],"x":{"irs":{"r":1,"i":["465628057"],"z":["11215"]}}},
 {"s":"PARK SLOPE COMMUNITY CENTER","n":[["PARK SLOPE COMMUNITY CENTER, INC.",2]],"x":{"ocp":{"r":2,"a":6790128,"l":"2006-06-15","i":["20060608016","20031002002"]}}},
 {"s":"PARK SLOPE EMERGENCY PHYSICIAN SERVICE","n":[["PARK SLOPE EMERGENCY PHYSICIAN SERVICE PC",1]],"x":{"irs":{"r":1,"i":["061160280"],"z":["11215"]}}},
@@ -1688,17 +1699,5 @@
 {"s":"PERKINS EASTMAN ARCHITECTS DPC","n":[["PERKINS EASTMAN ARCHITECTS DPC",17],["Perkins Eastman Architects DPC",2],["PERKINS & EASTMAN ARCHITECTS DPC",1],["Perkins Eastman Architects, DPC",1]],"x":{"ocp":{"r":3,"a":60000000,"l":"2020-10-21","i":["20201014107","20180629018","20150812011"]},"cbr":{"r":12,"a":29943375.55,"l":"2026-10-09","c":12,"i":["CTA181920277201426","CTA100220278802146","CTA100220268808007","CTA181920267206380","CTA181920267205731"],"m":["Non-M/WBE"]},"cbv":{"r":5,"l":"2026-10-09","i":["CTA181920277201426","CTA100220278802146","CTA100220268808007","CTA181920267206380","MMA181920266201141"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["PERKINS & EASTMAN ARCHITECTS DPC"]}}},
 {"s":"PERKINS MANSION","n":[["PERKINS MANSION INC",1]],"x":{"irs":{"r":1,"i":["824262401"],"z":["14607"]}}},
 {"s":"PERKINS PLUS WILL ASSOCIATES","n":[["Perkins  plus  Will Associates",1]],"x":{"ocp":{"r":1,"a":2000000,"l":"2010-05-14","i":["20100507008"]}}},
-{"s":"PERKINS TRUCKING MATERIALS","n":[["Perkins Trucking & Materials, LLC",1]],"x":{"dol":{"r":1,"i":["26-9YX36-CR"],"z":["12944"]}}},
-{"s":"PERKINS WILL ARCHITECTS P C","n":[["PERKINS & WILL ARCHITECTS P.C.",1],["Perkins  Will Architects, P.C.",1],["Perkins & Will Architects P.C.",1]],"x":{"ocp":{"r":1,"a":81435643,"l":"2008-07-11","i":["20080707003"]},"dbe":{"r":1,"i":["PERKINS & WILL ARCHITECTS P.C."]},"sca":{"r":1,"i":["PERKINS & WILL ARCHITECTS P.C."],"z":["10001"]}}},
-{"s":"PERKINSVILLE NATURE CONSERVANCY","n":[["PERKINSVILLE NATURE CONSERVANCY INC",1]],"x":{"irs":{"r":1,"i":["166043991"],"z":["14529"]}}},
-{"s":"PERL FAMILY FOUNDATION","n":[["PERL FAMILY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["934119630"],"z":["11249"]}}},
-{"s":"PERLES FAMILY FOUNDATION","n":[["PERLES FAMILY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["832686494"],"z":["10036"]}}},
-{"s":"PERLMAN CAMP ORGANIZATION","n":[["PERLMAN CAMP ORGANIZATION",1]],"x":{"irs":{"r":1,"i":["992935835"],"z":["11576"]}}},
-{"s":"PERLMAN MUSIC PROGRAM","n":[["PERLMAN MUSIC PROGRAM INC",1]],"x":{"irs":{"r":1,"i":["113247651"],"z":["10023"]}}},
-{"s":"PERLMUTTER FAMILY FOUNDATION","n":[["PERLMUTTER FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["133423720"],"z":["11217"]}}},
-{"s":"PERMA PAVE CONTRACTING","n":[["PERMA PAVE CONTRACTING",1]],"x":{"ocp":{"r":1,"a":558000,"l":"2003-03-03","i":["20030224013"]}}},
-{"s":"PERMACULTURE INSTITUTE","n":[["PERMACULTURE INSTITUTE INC",1]],"x":{"irs":{"r":1,"i":["742818653"],"z":["12936"]}}},
-{"s":"PERMACULTURE LIVING LANDS TRUST","n":[["PERMACULTURE LIVING LANDS TRUST INC",1]],"x":{"irs":{"r":1,"i":["842653335"],"z":["12428"]}}},
-{"s":"PERMADUR IND INC DBZ SOSSCP","n":[["Permadur Ind. Inc. DBZ Sosscp",1]],"x":{"ocp":{"r":1,"a":267856,"l":"2007-08-08","i":["20070802008"]}}},
-{"s":"PERMADUR INDUSTRIES","n":[["PERMADUR INDUSTRIES, INC.",14],["PERMADUR INDUSTRIES INC.",1],["Permadur Industries, Inc",1],["Permadur Industries, Inc.",1]],"x":{"ocp":{"r":7,"a":7883012.91,"l":"2024-06-24","c":7,"i":["20240615105","20240522120","20231230103","20230615102","20211201104"]},"cbr":{"r":2,"a":1981697.25,"l":"2025-12-24","i":["CT182620268803923","CT182720251406571"],"m":["Non-M/WBE"]},"ppt":{"r":5,"a":8386175.89,"l":"2024-06-14","i":["CT1-826-20248806742","CT1-826-20248807113","CT1-826-20248802935","CT1-841-20238804453","CT1-826-20228803571"]},"cbv":{"r":1,"l":"2025-12-24","i":["CT182620268803923"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["PERMADUR INDUSTRIES INC."]},"dol":{"r":1,"i":["26-64RB5-CR"],"z":["08844"]}}}
+{"s":"PERKINS TRUCKING MATERIALS","n":[["Perkins Trucking & Materials, LLC",1]],"x":{"dol":{"r":1,"i":["26-9YX36-CR"],"z":["12944"]}}}
 ]}

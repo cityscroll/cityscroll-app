@@ -1,4 +1,15 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":48,"first_ordinal":80976,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":48,"first_ordinal":80968,"entries":[
+{"s":"KHROM DERMATOLOGY","d":[["Khrom Dermatology",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["388084"],"z":["11235"],"p":["WBE"]}}},
+{"s":"KHUBA INTERNATIONAL","n":[["KHUBA INTERNATIONAL",1]],"x":{"irs":{"r":1,"i":["800931645"],"z":["14850"]}}},
+{"s":"KHUD INITIATIVE","n":[["KHUD INITIATIVE INC",1]],"x":{"irs":{"r":1,"i":["812765423"],"z":["10016"]}}},
+{"s":"KHULNA DIVISIONAL ASSOCIATION","n":[["KHULNA DIVISIONAL ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["994195838"],"z":["14211"]}}},
+{"s":"KHUMBU PASANGLHAMU SHERPA SOCIETY","n":[["KHUMBU PASANGLHAMU SHERPA SOCIETY USA INC",1]],"x":{"irs":{"r":1,"i":["883269599"],"z":["11378"]}}},
+{"s":"KHUSH CHILDRENS HOME","n":[["KHUSH CHILDRENS HOME INC",1]],"x":{"irs":{"r":1,"i":["823236170"],"z":["11364"]}}},
+{"s":"KHYBER SOCIETY OF AMERICA","n":[["KHYBER SOCIETY OF AMERICA INC",1]],"x":{"irs":{"r":1,"i":["814010355"],"z":["11218"]}}},
+{"s":"KHYLE BRENAJ DAYCARE","n":[["Khyle Brenaj Daycare Inc.",1]],"x":{"sbs":{"r":1,"i":["359367"],"z":["11236"],"p":["MBE"]}}},
+{"s":"KHYLE BRENAJ KIDDIE DAY CARE","n":[["KHYLE BRENAJ KIDDIE DAY CARE INC",2]],"x":{"cbr":{"r":1,"a":1087710,"l":"2026-09-30","i":["CT104020279759886"],"m":["Black American"]},"cbv":{"r":1,"l":"2026-09-30","i":["CT104020279759886"],"m":["Black American"]}}},
+{"s":"KHYLE BRENAJ KIDDIE DAYCARE","n":[["KHYLE BRENAJ KIDDIE DAYCARE INC.",1]],"x":{"dbe":{"r":1,"i":["KHYLE BRENAJ KIDDIE DAYCARE INC."]}}},
+{"s":"KHYLE BRENAJ PRESCHOOL","d":[["Khyle Brenaj Preschool Inc.",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["359367"],"z":["11236"],"p":["MBE"]}}},
 {"s":"KI PALLAS TEXTILES","d":[["KI, PALLAS TEXTILES",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-6HDJC-CR"],"z":["54302"]}}},
 {"s":"KI@LOLAM CHASDO","n":[["KI@LOLAM CHASDO INC",1]],"x":{"irs":{"r":1,"i":["833762782"],"z":["11204"]}}},
 {"s":"KIA KARES","n":[["KIA KARES",1]],"x":{"irs":{"r":1,"i":["334888478"],"z":["10456"]}}},
@@ -1704,17 +1715,5 @@
 {"s":"KRAFTY HANDS BELLEROSE","d":[["Krafty Hands Bellerose",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["369837"],"z":["11426"],"p":["MBE","WBE"]}}},
 {"s":"KRAJA ASSOCIATION","n":[["KRAJA ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["814587164"],"z":["10301"]}}},
 {"s":"KRAJISNIK FOOTBALL CLUB","n":[["KRAJISNIK FOOTBALL CLUB INC",1]],"x":{"irs":{"r":1,"i":["822971127"],"z":["13501"]}}},
-{"s":"KRAJISNIK SOCCER CLUB","n":[["KRAJISNIK SOCCER CLUB INC",1]],"x":{"irs":{"r":1,"i":["271956258"],"z":["13504"]}}},
-{"s":"KRALIK TIKTIN KIDS IN NEED INCORPOR ATED","n":[["KRALIK TIKTIN KIDS IN NEED INCORPOR ATED",1]],"x":{"irs":{"r":1,"i":["394178790"],"z":["10974"]}}},
-{"s":"KRAMAN IRON WORKS","n":[["KRAMAN IRON WORKS, INC.",1]],"x":{"dol":{"r":1,"i":["25-64Z5Y-CR"],"z":["10009"]}}},
-{"s":"KRAMER FOUNDATION","n":[["KRAMER FOUNDATION",1]],"x":{"irs":{"r":1,"i":["221713053"],"z":["11797"]}}},
-{"s":"KRAMER LEVIN NAFTALIS FRANKEL","n":[["KRAMER LEVIN NAFTALIS & FRANKEL LLP",1]],"x":{"dbe":{"r":1,"i":["KRAMER LEVIN NAFTALIS & FRANKEL LLP"]}}},
-{"s":"KRAMER-LEVINSON MEMORIAL SCHOLARSHIP FUND","n":[["KRAMER-LEVINSON MEMORIAL SCHOLARSHIP FUND",1]],"x":{"irs":{"r":1,"i":["237009325"],"z":["10463"]}}},
-{"s":"KRANTZ FAMILY FOUNDATION","n":[["KRANTZ FAMILY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["992723323"],"z":["10023"]}}},
-{"s":"KRASHI CONTRACTING","n":[["KRASHI CONTRACTING INC.",1],["Krashi Contracting Inc.",1],["Krashi Contracting, Inc.",1]],"x":{"sbs":{"r":1,"i":["388564"],"z":["11370"],"p":["WBE"]},"dol":{"r":1,"i":["26-66GOJ-CR"],"z":["11370"]},"sca":{"r":1,"i":["KRASHI CONTRACTING INC."],"z":["11370"]}}},
-{"s":"KRASMAN SUPPLY","n":[["KRASMAN SUPPLY CORP",1]],"x":{"dbe":{"r":1,"i":["KRASMAN SUPPLY CORP"]}}},
-{"s":"KRATER","n":[["KRATER INC",1]],"x":{"irs":{"r":1,"i":["334654831"],"z":["11249"]}}},
-{"s":"KRATOM DANGER AWARENESS","n":[["KRATOM DANGER AWARENESS INC",1]],"x":{"irs":{"r":1,"i":["334837883"],"z":["13421"]}}},
-{"s":"KRAUS ASSOCIATES","n":[["KRAUS ASSOCIATES, INC.",1]],"x":{"dol":{"r":1,"i":["26-64URV-CR"],"z":["03302"]}}},
-{"s":"KRAUS FAMILY FOUNDATION","n":[["KRAUS FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["133921376"],"z":["10274"]}}}
+{"s":"KRAJISNIK SOCCER CLUB","n":[["KRAJISNIK SOCCER CLUB INC",1]],"x":{"irs":{"r":1,"i":["271956258"],"z":["13504"]}}}
 ]}

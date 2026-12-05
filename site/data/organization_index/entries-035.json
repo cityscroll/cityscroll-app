@@ -1,4 +1,12 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":35,"first_ordinal":58861,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":35,"first_ordinal":58855,"entries":[
+{"s":"GENEVA MUSIC FESTIVAL","n":[["GENEVA MUSIC FESTIVAL INC",1]],"x":{"irs":{"r":1,"i":["471033843"],"z":["14456"]}}},
+{"s":"GENEVA NURSING HOME","n":[["GENEVA NURSING HOME INC",1]],"x":{"irs":{"r":1,"i":["160957268"],"z":["14456"]}}},
+{"s":"GENEVA NURSING HOME II","n":[["GENEVA NURSING HOME II INC",1]],"x":{"irs":{"r":1,"i":["161449543"],"z":["14456"]}}},
+{"s":"GENEVA PUBLIC LIBRARY","n":[["GENEVA PUBLIC LIBRARY",1]],"x":{"irs":{"r":1,"i":["205086918"],"z":["14456"]}}},
+{"s":"GENEVA READS","n":[["GENEVA READS INC",1]],"x":{"irs":{"r":1,"i":["455433635"],"z":["14456"]}}},
+{"s":"GENEVA RISING ARTS FOUNDATION","n":[["GENEVA RISING ARTS FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["161577148"],"z":["14456"]}}},
+{"s":"GENEVA ROD GUN CLUB","n":[["GENEVA ROD & GUN CLUB INC",1]],"x":{"irs":{"r":1,"i":["160447147"],"z":["14456"]}}},
+{"s":"GENEVA ROTARY FOUNDATION","n":[["GENEVA ROTARY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["263308645"],"z":["14456"]}}},
 {"s":"GENEVA SCHOOL OF MANHATTAN","n":[["GENEVA SCHOOL OF MANHATTAN",1]],"x":{"irs":{"r":1,"i":["133887484"],"z":["10024"]}}},
 {"s":"GENEVA THEATER GUILD","n":[["GENEVA THEATER GUILD INCORPORATED",1]],"x":{"irs":{"r":1,"i":["222238109"],"z":["14456"]}}},
 {"s":"GENEVA WORLDWIDE","n":[["GENEVA WORLDWIDE, INC.",9],["Geneva Worldwide, Inc.",5],["GENEVA WORLDWIDE, INC",4],["Geneva Worldwide Inc.",2],["GENEVA WORLDWIDE INC",1]],"x":{"ocp":{"r":11,"a":29475282.67,"l":"2024-10-07","c":11,"i":["20241001113","20240906106","20221129102","20180606014","20180516027"]},"cbr":{"r":6,"a":12442145.25,"l":"2026-10-08","c":6,"i":["MA104020279776190","MA104020269674830","CT105420261400514","CT182020258801382","MA104020259575570"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":5552320.42,"l":"2024-09-30","i":["CT1-820-20258801382","CT1-820-20238804436"]},"cbv":{"r":1,"l":"2026-10-08","i":["MA104020279776190"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["GENEVA WORLDWIDE INC"]}}},
@@ -1719,12 +1727,5 @@
 {"s":"GODS BATTALION OF PRAYER MINISTRIES","n":[["GODS BATTALION OF PRAYER MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["364333941"],"z":["11203"]}}},
 {"s":"GODS BATTALION OF PRAYER PROPERTIES","n":[["GODS BATTALION OF PRAYER PROPERTIES",1]],"x":{"irs":{"r":1,"i":["364333956"],"z":["11203"]}}},
 {"s":"GODS BLESSINGS PLAN","n":[["GODS BLESSINGS PLAN INC",1]],"x":{"irs":{"r":1,"i":["824134401"],"z":["11717"]}}},
-{"s":"GODS BOUQUET OF SAINTS MINISTRY","n":[["GODS BOUQUET OF SAINTS MINISTRY",1]],"x":{"irs":{"r":1,"i":["800515940"],"z":["14606"]}}},
-{"s":"GODS CHOSEN HEALING AND DELIVERANCE MINISTRY","n":[["GODS CHOSEN HEALING AND DELIVERANCE MINISTRY INC",1]],"x":{"irs":{"r":1,"i":["992814361"],"z":["11226"]}}},
-{"s":"GODS COUNTRY CHURCH","n":[["GODS COUNTRY CHURCH",1]],"x":{"irs":{"r":1,"i":["222779697"],"z":["12440"]}}},
-{"s":"GODS COUNTRY MINISTRIES","n":[["GODS COUNTRY MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["161614831"],"z":["14215"]}}},
-{"s":"GODS COVER CHURCH INTERNATIONAL","n":[["GODS COVER CHURCH INTERNATIONAL INC OF NEW YORK",1]],"x":{"irs":{"r":1,"i":["611658681"],"z":["11411"]}}},
-{"s":"GODS DELIVERANCE CENTER","n":[["GODS DELIVERANCE CENTER INC",1]],"x":{"irs":{"r":1,"i":["161073966"],"z":["14214"]}}},
-{"s":"GODS DELIVERANCE TEMPLE INC REAP KEEP EDUCATIONAL SERVICES","n":[["GODS DELIVERANCE TEMPLE INC REAP & KEEP EDUCATIONAL SERVICES",1]],"x":{"irs":{"r":1,"i":["510174981"],"z":["11233"]}}},
-{"s":"GODS DELIVERENCE FOR PURPOSE MIN","n":[["GODS DELIVERENCE FOR PURPOSE MIN",1]],"x":{"irs":{"r":1,"i":["061623741"],"z":["11434"]}}}
+{"s":"GODS BOUQUET OF SAINTS MINISTRY","n":[["GODS BOUQUET OF SAINTS MINISTRY",1]],"x":{"irs":{"r":1,"i":["800515940"],"z":["14606"]}}}
 ]}

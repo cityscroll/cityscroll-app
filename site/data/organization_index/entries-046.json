@@ -1,4 +1,14 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":46,"first_ordinal":77366,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":46,"first_ordinal":77359,"entries":[
+{"s":"JIM`S A1 HOME REMODELLING","n":[["Jim`s A1 Home Remodelling LLC",2]],"x":{"ocp":{"r":2,"a":2358000,"l":"2020-08-12","i":["20200805109","20170411015"]}}},
+{"s":"JIN SHIN JYUTSU SMB","n":[["JIN SHIN JYUTSU SMB INC",1]],"x":{"irs":{"r":1,"i":["872154324"],"z":["12498"]}}},
+{"s":"JIND CONTRACTORS","n":[["JIND CONTRACTORS INC.",1],["Jind Contractors Inc.",1]],"x":{"sbs":{"r":1,"i":["271339"],"z":["11418"],"p":["MBE","WBE"]},"dol":{"r":1,"i":["25-6HNJE-CR"],"z":["11418"]}}},
+{"s":"JINDHAG FOUNDATION","n":[["JINDHAG FOUNDATION",1]],"x":{"irs":{"r":1,"i":["134143098"],"z":["10018"]}}},
+{"s":"JINELA TEA","n":[["Jinela Tea Corp.",1]],"x":{"sbs":{"r":1,"i":["338434"],"z":["11368"],"p":["MBE"]}}},
+{"s":"JING AN BUDDHIST TEMPLE OF BENSONHURST","n":[["JING AN BUDDHIST TEMPLE OF BENSONHURST",1]],"x":{"irs":{"r":1,"i":["811334135"],"z":["11214"]}}},
+{"s":"JING AN BUDDHIST TEMPLE OF FLUSHING","n":[["JING AN BUDDHIST TEMPLE OF FLUSHING",1]],"x":{"irs":{"r":1,"i":["474299580"],"z":["11373"]}}},
+{"s":"JING MEI AMERICAN ASSOCIATION","n":[["JING MEI AMERICAN ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["833137430"],"z":["10002"]}}},
+{"s":"JINWOO JANG ARCHITECT","n":[["Jinwoo Jang Architect, PLLC",1]],"x":{"dol":{"r":1,"i":["26-9YRQZ-CR"],"z":["11021"]}}},
+{"s":"JIREH FAMILY CENTER","n":[["JIREH FAMILY CENTER INC",1]],"x":{"irs":{"r":1,"i":["993695998"],"z":["11236"]}}},
 {"s":"JIREH MANAGEMENT GROUP","n":[["JIREH MANAGEMENT GROUP",18],["Jireh Management Group LLC",1]],"x":{"cbr":{"r":13,"a":325000,"l":"2026-09-14","c":13,"i":["CT104020273012101","CT104020273013379","CT104020263082381","CT104020263083254","CT104020263048345"],"m":["Black American"]},"cbv":{"r":4,"l":"2026-09-14","i":["CT104020273012101","CT104020273013379","CT104020263082381","CT104020263083254"],"m":["Black American"]},"dbe":{"r":1,"i":["JIREH MANAGEMENT GROUP"]},"sbs":{"r":1,"i":["341824"],"z":["10030"],"p":["MBE"]}}},
 {"s":"JIREH SUPPLIES","n":[["JIREH SUPPLIES, INC.",2]],"x":{"cbr":{"r":1,"a":25000,"l":"2026-01-12","i":["CT104020263068109"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-01-12","i":["CT104020263068109"],"m":["Non-M/WBE"]}}},
 {"s":"JISODI","n":[["JISODI INC",1]],"x":{"irs":{"r":1,"i":["880876886"],"z":["11385"]}}},
@@ -106,7 +116,7 @@
 {"s":"JM DOOR","d":[["JM DOOR",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["24-64JGL-CR"],"z":["13501"]}}},
 {"s":"JM J OF MONROE COUNTY","n":[["JM & J OF MONROE COUNTY INC",1]],"x":{"dol":{"r":1,"i":["25-646AE-CR"],"z":["14606"]}}},
 {"s":"JM MECHANICAL OF WNY","n":[["JM MECHANICAL OF WNY, LLC",1]],"x":{"dol":{"r":1,"i":["25-6H549-CR"],"z":["14072"]}}},
-{"s":"JM MERCY","n":[["JM MERCY INC.",4],["JM Mercy Inc",1]],"x":{"ocp":{"r":1,"a":38575,"l":"2025-03-17","i":["20250311007"]},"cbr":{"r":2,"a":129975,"l":"2026-11-27","i":["CT107220278803281","CT107220258802428"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":38575,"l":"2025-03-10","i":["CT1-072-20258802428"]},"cbv":{"r":1,"l":"2026-11-27","i":["CT107220278803281"],"m":["Non-M/WBE"]}}},
+{"s":"JM MERCY","n":[["JM MERCY INC.",4],["JM Mercy Inc",1],["JM Mercy Inc.",1]],"x":{"ocp":{"r":2,"a":129975,"l":"2026-12-04","i":["20261130005","20250311007"]},"cbr":{"r":2,"a":129975,"l":"2026-11-27","i":["CT107220278803281","CT107220258802428"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":38575,"l":"2025-03-10","i":["CT1-072-20258802428"]},"cbv":{"r":1,"l":"2026-11-27","i":["CT107220278803281"],"m":["Non-M/WBE"]}}},
 {"s":"JM PRO COURTS","d":[["JM Pro Courts",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-64A96-CR"],"z":["14031"]}}},
 {"s":"JM PRO COURTS SURFACE SOLUTIONS","n":[["JM PRO COURTS & SURFACE SOLUTIONS LLC",1]],"x":{"dol":{"r":1,"i":["25-64A96-CR"],"z":["14031"]}}},
 {"s":"JM R ELECTRICAL AND AIR CONDITIONING","n":[["JM &R Electrical And Air Conditioning Inc.",1]],"x":{"dol":{"r":1,"i":["25-65BXF-CR"],"z":["14227"]}}},
@@ -1741,16 +1751,5 @@
 {"s":"JVSION ADVERTISING","n":[["JVSION ADVERTISING LLC",1],["JVsion Advertising, LLC",1]],"x":{"dbe":{"r":1,"i":["JVSION ADVERTISING LLC"]},"sbs":{"r":1,"i":["346537"],"z":["11758"],"p":["MBE","WBE"]}}},
 {"s":"JVZ FOUNDATION","n":[["JVZ FOUNDATION",1]],"x":{"irs":{"r":1,"i":["208042292"],"z":["10075"]}}},
 {"s":"JW CONGREGATION SUPPORT","n":[["JW CONGREGATION SUPPORT INC",1]],"x":{"irs":{"r":1,"i":["450463763"],"z":["12589"]}}},
-{"s":"JW CONSTRUCTION SERVICES","n":[["JW Construction Services, Inc.",1]],"x":{"dol":{"r":1,"i":["26-9YTFI-CR"],"z":["13057"]}}},
-{"s":"JW CREATIONS","n":[["JW CREATIONS INC",3]],"x":{"cbr":{"r":2,"a":34782,"l":"2026-02-05","i":["CT184620268805046","CT184620258805280"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-02-05","i":["CT184620268805046"],"m":["Non-M/WBE"]}}},
-{"s":"JW DW CHARITABLE FOUNDATION","n":[["JW & DW CHARITABLE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["010719926"],"z":["10025"]}}},
-{"s":"JW FLOORING SOLUTIONS","n":[["JW Flooring Solutions LLC",1]],"x":{"dol":{"r":1,"i":["25-64QVR-CR"],"z":["13144"]}}},
-{"s":"JW INTERIOR EXTERIOR WALL SYSTEM","n":[["JW Interior & Exterior Wall System INC.",1]],"x":{"dol":{"r":1,"i":["26-69YJC-CR"],"z":["13057"]}}},
-{"s":"JWB TAX SERVICES","n":[["JWB TAX SERVICES INC.",1]],"x":{"sbs":{"r":1,"i":["326912"],"z":["11691"],"p":["MBE","WBE"]}}},
-{"s":"JWI","n":[["JWI, LLC",1]],"x":{"sca":{"r":1,"i":["JWI, LLC"],"z":["10591"]}}},
-{"s":"JWMANAGEMENT","d":[["JWManagement",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-64TQN-CR"],"z":["13032"]}}},
-{"s":"JWOW","n":[["JWOW",1]],"x":{"irs":{"r":1,"i":["853898520"],"z":["11559"]}}},
-{"s":"JWP CONSTRUCTION","d":[["JWP Construction Corp",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-65KDP-CR"],"z":["11236"]}}},
-{"s":"JWP ENGINEERING P C","n":[["JWP Engineering, P.C.",1]],"x":{"ocp":{"r":1,"a":2114801.6,"l":"2013-03-05","i":["20130226013"]}}},
-{"s":"JWP ENGINEERING P C INFOTRAN ENGINEERS P C JOINT VENTURE","n":[["JWP Engineering P.C. InfoTran Engineers, P.C. Joint Venture",1]],"x":{"ocp":{"r":1,"a":12000000,"l":"2016-08-19","i":["20160812013"]}}}
+{"s":"JW CONSTRUCTION SERVICES","n":[["JW Construction Services, Inc.",1]],"x":{"dol":{"r":1,"i":["26-9YTFI-CR"],"z":["13057"]}}}
 ]}

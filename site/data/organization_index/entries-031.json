@@ -1,4 +1,11 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":31,"first_ordinal":52003,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":31,"first_ordinal":51998,"entries":[
+{"s":"FIGHTING IGNORANCE SPREADING TRUTH","n":[["FIGHTING IGNORANCE SPREADING TRUTH INC",1]],"x":{"irs":{"r":1,"i":["311779278"],"z":["11234"]}}},
+{"s":"FIGLI DI POMIGLIANO DARCO","n":[["FIGLI DI POMIGLIANO DARCO INC",1]],"x":{"irs":{"r":1,"i":["262550575"],"z":["11793"]}}},
+{"s":"FIGLI DI SAN GENNARO","n":[["FIGLI DI SAN GENNARO INC",1]],"x":{"irs":{"r":1,"i":["133904248"],"z":["10013"]}}},
+{"s":"FIGLI DI SANTA ROSALIA","n":[["FIGLI DI SANTA ROSALIA INC",1]],"x":{"irs":{"r":1,"i":["800839763"],"z":["11214"]}}},
+{"s":"FIGLIOLIA FOUNDATION","n":[["FIGLIOLIA FOUNDATION",1]],"x":{"irs":{"r":1,"i":["133922569"],"z":["10006"]}}},
+{"s":"FIGLIOZZI POTTER GROUP","n":[["Figliozzi Potter Group, LLC",1]],"x":{"dol":{"r":1,"i":["26-69L8N-CR"],"z":["12020"]}}},
+{"s":"FIGMENT PROJECT","n":[["FIGMENT PROJECT INC",1]],"x":{"irs":{"r":1,"i":["204582464"],"z":["10018"]}}},
 {"s":"FIGURE SKATING CLUB OF WATERTOWN","n":[["FIGURE SKATING CLUB OF WATERTOWN INC",1]],"x":{"irs":{"r":1,"i":["161073309"],"z":["13601"]}}},
 {"s":"FIGURE SKATING IN HARLEM","n":[["FIGURE SKATING IN HARLEM, INC.",5],["Figure Skating in Harlem Inc.",2],["FIGURE SKATING IN HARLEM  INC.",1],["FIGURE SKATING IN HARLEM INC",1]],"x":{"ocp":{"r":2,"a":100000,"l":"2025-09-12","i":["20250908009","20250207005"]},"cbr":{"r":3,"a":415000,"l":"2025-09-05","i":["CT126020268800937","CT126020258803487","CT126020258803570"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":100000,"l":"2025-09-05","i":["CT1-260-20268800937","CT1-260-20258803487"]},"dbe":{"r":1,"i":["FIGURE SKATING IN HARLEM  INC."]},"irs":{"r":1,"i":["133945168"],"z":["10027"]}}},
 {"s":"FII SADAKAH","n":[["FII SADAKAH INC",1]],"x":{"irs":{"r":1,"i":["425071885"],"z":["10457"]}}},
@@ -121,7 +128,7 @@
 {"s":"FINER LIFE GOLF FOUNDATIONINCORPORATED","n":[["FINER LIFE GOLF FOUNDATIONINCORPORATED",1]],"x":{"irs":{"r":1,"i":["204052288"],"z":["11561"]}}},
 {"s":"FINERMAN FOUNDATION","n":[["FINERMAN FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["237024610"],"z":["10023"]}}},
 {"s":"FINES AND FEES JUSTICE CENTER","n":[["FINES AND FEES JUSTICE CENTER INC",1]],"x":{"irs":{"r":1,"i":["920642786"],"z":["10013"]}}},
-{"s":"FINESSE CREATIONS","n":[["FINESSE CREATIONS INC",112],["Finesse Creations, Inc.",51],["Finesse Creations Inc.",36],["Finesse Creations Inc",9],["Finesse Creations",5],["Finesse Creations Inc,",3],["Finesse Creations, Inc",2],["Finesse Creations, Inc.,",1]],"x":{"ocp":{"r":106,"a":28695749.01,"l":"2026-11-17","c":106,"i":["20261109023","20261110018","20261015012","20260625045","20260602049"]},"cbr":{"r":52,"a":8265418.43,"l":"2026-11-09","c":52,"i":["CT182620278803741","CT105720278803547","CT181620278803217","CT105620271404216","CT105620271402057"],"m":["Women (Non-Minority)"]},"ppt":{"r":39,"a":10970765.82,"l":"2026-06-25","c":39,"i":["MA1-857-20278801250","CT1-826-20268808157","CT1-827-20268807712","CT1-056-20268806619","CT1-826-20268806687"]},"cbv":{"r":20,"l":"2026-11-09","c":20,"i":["CT182620278803741","CT105720278803547","CT181620278803217","CT105620271404216","CT105620271402057"],"m":["Women (Non-Minority)"]},"dbe":{"r":1,"i":["FINESSE CREATIONS INC"]},"sbs":{"r":1,"i":["82"],"z":["11210"],"p":["WBE"]}}},
+{"s":"FINESSE CREATIONS","n":[["FINESSE CREATIONS INC",111],["Finesse Creations, Inc.",51],["Finesse Creations Inc.",36],["Finesse Creations Inc",9],["Finesse Creations",5],["Finesse Creations Inc,",3],["Finesse Creations, Inc",2],["Finesse Creations, Inc.,",1]],"x":{"ocp":{"r":106,"a":28695749.01,"l":"2026-11-17","c":106,"i":["20261109023","20261110018","20261015012","20260625045","20260602049"]},"cbr":{"r":52,"a":8265418.43,"l":"2026-11-09","c":52,"i":["CT182620278803741","CT105720278803547","CT181620278803217","CT105620271404216","CT105620271402057"],"m":["Women (Non-Minority)"]},"ppt":{"r":39,"a":10970765.82,"l":"2026-06-25","c":39,"i":["MA1-857-20278801250","CT1-826-20268808157","CT1-827-20268807712","CT1-056-20268806619","CT1-826-20268806687"]},"cbv":{"r":19,"l":"2026-11-09","c":19,"i":["CT182620278803741","CT105720278803547","CT181620278803217","CT105620271404216","CT105620271402057"],"m":["Women (Non-Minority)"]},"dbe":{"r":1,"i":["FINESSE CREATIONS INC"]},"sbs":{"r":1,"i":["82"],"z":["11210"],"p":["WBE"]}}},
 {"s":"FINEST CESSPOOL SEWER DRAIN","n":[["FINEST CESSPOOL SEWER & DRAIN INC",1]],"x":{"dol":{"r":1,"i":["24-648NH-CR"],"z":["11763"]}}},
 {"s":"FINEST CHRISTIAN FOUNDATION","n":[["FINEST CHRISTIAN FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["995062621"],"z":["11354"]}}},
 {"s":"FINEST DEVELOPMENT GROUP","n":[["Finest Development Group, LLC",1]],"x":{"dol":{"r":1,"i":["26-69LHF-CR"],"z":["10940"]}}},
@@ -1698,11 +1705,5 @@
 {"s":"FOREFRONT CONTRACTING","n":[["Forefront Contracting, Inc",1]],"x":{"sca":{"r":1,"i":["FOREFRONT CONTRACTING, INC"],"z":["08854"]}}},
 {"s":"FOREFRONT ENTERPRISE","n":[["Forefront Enterprise, Inc.",1]],"x":{"sbs":{"r":1,"i":["331717"],"z":["11354"],"p":["MBE","WBE"]}}},
 {"s":"FOREFRONT FESTIVAL","n":[["FOREFRONT FESTIVAL INC",1]],"x":{"irs":{"r":1,"i":["831220574"],"z":["14450"]}}},
-{"s":"FOREGROUND CONSERVATION AND DECORATIVE ARTS","n":[["Foreground Conservation and Decorative Arts LLC",1]],"x":{"dol":{"r":1,"i":["26-9YTZJ-CR"],"z":["12534"]}}},
-{"s":"FOREIGN EXCHANGE PROFESSIONALS ASSOCIATION","n":[["FOREIGN EXCHANGE PROFESSIONALS ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["472026757"],"z":["10536"]}}},
-{"s":"FOREIGN LUXE NYC","n":[["FOREIGN LUXE NYC",3]],"x":{"cbr":{"r":2,"a":50000,"l":"2025-01-13","i":["CT104020253066305","CT104020253036517"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["FOREIGN LUXE NYC"]}}},
-{"s":"FOREIGN POLICY ASSOCIATION","n":[["FOREIGN POLICY ASSOCIATION INCORPORATED",1]],"x":{"irs":{"r":1,"i":["131624007"],"z":["10176"]}}},
-{"s":"FOREIGN SERVICE FELLOWSHIP INTERNATIONAL","n":[["FOREIGN SERVICE FELLOWSHIP INTERNATIONAL INC",1]],"x":{"irs":{"r":1,"i":["452718188"],"z":["10163"]}}},
-{"s":"FOREMAN ENTERPRISES","n":[["Foreman Enterprises Inc.",1]],"x":{"dol":{"r":1,"i":["25-65D4O-CR"],"z":["14051"]}}},
-{"s":"FOREMOST DEVELOPMENT","n":[["Foremost Development, LLC",1]],"x":{"dol":{"r":1,"i":["25-64PQ7-CR"],"z":["10509"]}}}
+{"s":"FOREGROUND CONSERVATION AND DECORATIVE ARTS","n":[["Foreground Conservation and Decorative Arts LLC",1]],"x":{"dol":{"r":1,"i":["26-9YTZJ-CR"],"z":["12534"]}}}
 ]}

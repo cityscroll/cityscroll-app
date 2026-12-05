@@ -1,4 +1,16 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":43,"first_ordinal":72543,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":43,"first_ordinal":72533,"entries":[
+{"s":"INGROUP NETWORKING","n":[["InGroup Networking, Inc.",1]],"x":{"sbs":{"r":1,"i":["13238"],"z":["07102"],"p":["WBE"]}}},
+{"s":"INHEIRITANCE PROJECT","n":[["INHEIRITANCE PROJECT LTD",1]],"x":{"irs":{"r":1,"i":["320592479"],"z":["10026"]}}},
+{"s":"INHER CITY CHIC","n":[["INHER CITY CHIC INC",1]],"x":{"irs":{"r":1,"i":["844676782"],"z":["11216"]}}},
+{"s":"INHERENT FOUNDATION","n":[["INHERENT FOUNDATION",1]],"x":{"irs":{"r":1,"i":["270214492"],"z":["10163"]}}},
+{"s":"INHERIT THE GOLD FOUNDATION","n":[["INHERIT THE GOLD FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["831656601"],"z":["12828"]}}},
+{"s":"INHERIT THE KINGDOM","n":[["INHERIT THE KINGDOM INC",1]],"x":{"irs":{"r":1,"i":["844136021"],"z":["13648"]}}},
+{"s":"INHISHANDS OUTREACH MINISTRIES","n":[["INHISHANDS OUTREACH MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["825429200"],"z":["14830"]}}},
+{"s":"INHO","n":[["INHO INC",1]],"x":{"irs":{"r":1,"i":["992122216"],"z":["11236"]}}},
+{"s":"INICIATIVA CIUDADANA PARA EL CAMBIO CITIZENSHIP INITIATIVE FOR THE CH","n":[["INICIATIVA CIUDADANA PARA EL CAMBIO CITIZENSHIP INITIATIVE FOR THE CH",1]],"x":{"irs":{"r":1,"i":["844458371"],"z":["11722"]}}},
+{"s":"ININE BISTRO","d":[["iNine Bistro",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["12645"],"z":["10454"],"p":["MBE"]}}},
+{"s":"INIS FADA GAELIC PIPE BAND","n":[["INIS FADA GAELIC PIPE BAND LTD",1]],"x":{"irs":{"r":1,"i":["113470545"],"z":["11731"]}}},
+{"s":"INISFAD FOUNDATION","n":[["INISFAD FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["136157475"],"z":["10018"]}}},
 {"s":"INITIAL RESEARCH","n":[["INITIAL RESEARCH INC",1]],"x":{"irs":{"r":1,"i":["333790282"],"z":["10013"]}}},
 {"s":"INITIAL STEPS CHILD DEVELOPMENT","n":[["INITIAL STEPS CHILD DEVELOPMENT INC",4]],"x":{"cbr":{"r":2,"a":2150700,"l":"2026-11-23","i":["CT104020279761910","CT104020279759263"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-11-23","i":["CT104020279761910","CT104020279759263"],"m":["Non-M/WBE"]}}},
 {"s":"INITIAL STEPS CHILD DEVELOPMENT CENTER","n":[["INITIAL STEPS CHILD DEVELOPMENT CENTER INC.",1]],"x":{"dbe":{"r":1,"i":["INITIAL STEPS CHILD DEVELOPMENT CENTER INC."]}}},
@@ -620,7 +632,7 @@
 {"s":"INTER CONNECTION ELECTRIC","n":[["Inter Connection Electric Inc.",1],["Inter Connection Electric, Inc.",1]],"x":{"ocp":{"r":1,"a":442450,"l":"2006-12-04","i":["20061128016"]},"dol":{"r":1,"i":["24-64GHP-CR"],"z":["10303"]}}},
 {"s":"INTER CONNECTION ELECTRICAL","n":[["Inter Connection Electrical Inc.",1]],"x":{"ocp":{"r":1,"a":644100,"l":"2003-02-04","i":["20030128003"]}}},
 {"s":"INTER CONTINENTAL","n":[["Inter Continental Corp",1]],"x":{"ocp":{"r":1,"a":6234652,"l":"2017-07-05","i":["20170627012"]}}},
-{"s":"INTER CONTRACTING","n":[["Inter Contracting Corp.",18],["INTER CONTRACTING CORP",16],["Inter Contracting Corp..",2],["Inter Contracting Corporation",2],["Inter Contracting Corp",1]],"d":[["Inter Contracting Corp.",2]],"x":{"ocp":{"r":22,"a":210400668.01,"l":"2026-11-05","c":22,"i":["20261029007","20251203004","20250620005","20230926103","20230720104"]},"cbr":{"r":5,"a":98413721.35,"l":"2026-10-28","i":["CT185020278803245","CT182620278802512","CT185020268803631","CT182620258808335","CT185020258805062"],"m":["Non-M/WBE"]},"ppt":{"r":8,"a":91415514.28,"l":"2025-12-02","c":8,"i":["CT1-850-20268803631","CT1-826-20258808335","CT1-850-20248802991","CT1-850-20238808810","CT1-850-20238808443"]},"cbv":{"r":2,"l":"2026-10-27","i":["CT182620278802512","CT185020268803631"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["INTER CONTRACTING CORP"]},"dol":{"r":3,"v":["dba","name"],"i":["24-64BNJ-CR","24-64YH4-CR"],"z":["10550"]}}},
+{"s":"INTER CONTRACTING","n":[["Inter Contracting Corp.",18],["INTER CONTRACTING CORP",15],["Inter Contracting Corp..",2],["Inter Contracting Corporation",2],["Inter Contracting Corp",1]],"d":[["Inter Contracting Corp.",2]],"x":{"ocp":{"r":22,"a":210400668.01,"l":"2026-11-05","c":22,"i":["20261029007","20251203004","20250620005","20230926103","20230720104"]},"cbr":{"r":5,"a":98413721.35,"l":"2026-10-28","i":["CT185020278803245","CT182620278802512","CT185020268803631","CT182620258808335","CT185020258805062"],"m":["Non-M/WBE"]},"ppt":{"r":8,"a":91415514.28,"l":"2025-12-02","c":8,"i":["CT1-850-20268803631","CT1-826-20258808335","CT1-850-20248802991","CT1-850-20238808810","CT1-850-20238808443"]},"cbv":{"r":1,"l":"2025-12-02","i":["CT185020268803631"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["INTER CONTRACTING CORP"]},"dol":{"r":3,"v":["dba","name"],"i":["24-64BNJ-CR","24-64YH4-CR"],"z":["10550"]}}},
 {"s":"INTER CONTRACTING/ LA PERUTA JV","n":[["Inter Contracting/ La Peruta JV",2]],"x":{"ocp":{"r":2,"a":28254746.3,"l":"2016-11-15","i":["20161107004","20151127005"]}}},
 {"s":"INTER CONTRACTING/LA PERUTA JV","n":[["Inter Contracting/la Peruta JV",1]],"x":{"ocp":{"r":1,"a":8343437.25,"l":"2014-10-28","i":["20141021006"]}}},
 {"s":"INTER LAPERUTA JV","n":[["Inter Laperuta JV",20],["Inter LaPeruta JV",1]],"x":{"ocp":{"r":9,"a":223972833.2,"l":"2026-05-28","c":9,"i":["20260521008","20240703102","20230726104","20230715102","20230419104"]},"cbr":{"r":3,"a":11559180.84,"l":"2026-11-04","i":["CT185020278803078","CT185020268807335","CT185020248809100"],"m":["Non-M/WBE"]},"ppt":{"r":6,"a":124394500.98,"l":"2026-05-20","c":6,"i":["CT1-850-20268807335","CT1-850-20248809100","CT1-850-20238808844","CT1-850-20238808728","CT1-850-20238806874"]},"cbv":{"r":2,"l":"2026-11-04","i":["CT185020278803078","CT185020268807335"],"m":["Non-M/WBE"]},"dol":{"r":1,"i":["24-64YH4-CR"],"z":["10550"]}}},
@@ -1430,15 +1442,5 @@
 {"s":"INTERSTATE MECHANICAL SERVICES","n":[["INTERSTATE MECHANICAL SERVICES",2],["Interstate Mechanical Services Inc.",1]],"x":{"cbr":{"r":1,"a":11762469,"l":"2026-05-19","i":["CT181920261415649"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-05-19","i":["CT181920261415649"],"m":["Non-M/WBE"]},"dol":{"r":1,"i":["25-64OLK-CR"],"z":["11980"]}}},
 {"s":"INTERSTATE MODULAR STRUCTURES","n":[["Interstate Modular Structures",1]],"d":[["Interstate Modular Structures",1]],"x":{"dol":{"r":2,"v":["dba","name"],"i":["26-666ZL-CR"],"z":["12603"]}}},
 {"s":"INTERSTATE REINFORCING","n":[["Interstate Reinforcing, Inc.",1]],"x":{"dol":{"r":1,"i":["24-63ZB7-CR"],"z":["13114"]}}},
-{"s":"INTERSTATE RENEWABLE ENERGY COUNCIL","n":[["INTERSTATE RENEWABLE ENERGY COUNCIL",1]],"x":{"irs":{"r":1,"i":["592201374"],"z":["12205"]}}},
-{"s":"INTERSTATE SEALANT CONCRETE","n":[["Interstate Sealant & Concrete, LLC",1]],"x":{"dol":{"r":1,"i":["26-66JJY-CR"],"z":["53189"]}}},
-{"s":"INTERSTATE STEEL SALES","n":[["Interstate Steel Sales, Inc.",1]],"x":{"dol":{"r":1,"i":["26-64GCD-CR"],"z":["33913"]}}},
-{"s":"INTERSTATE WASTE SERVICES","n":[["Interstate Waste Services, Inc.",1]],"x":{"dol":{"r":1,"i":["25-64KBJ-CR"],"z":["07666"]}}},
-{"s":"INTERSTATE WASTE SERVICES OF CT","n":[["Interstate Waste Services of CT, LLC",1]],"x":{"dol":{"r":1,"i":["25-64K95-CR"],"z":["07666"]}}},
-{"s":"INTERTECT","n":[["INTERTECT INC",1]],"x":{"irs":{"r":1,"i":["882874264"],"z":["10606"]}}},
-{"s":"INTERTEK","n":[["INTERTEK USA INC",3],["Intertek USA Inc.",2]],"x":{"ocp":{"r":3,"a":5371365,"l":"2024-09-10","i":["20240904102","20200720117","20170612011"]},"cbr":{"r":1,"a":3624885,"l":"2024-09-03","i":["MA185720258801781"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":3624885,"l":"2024-09-03","i":["MA1-857-20258801781"]}}},
-{"s":"INTERTEK CORPORATE NETWORKING SERVICES","n":[["Intertek Corporate Networking Services Inc",1]],"x":{"sbs":{"r":1,"i":["332554"],"z":["10977"],"p":["MBE"]}}},
-{"s":"INTERTEK USA INC DBA INTERTEK CALEB BRETT","n":[["Intertek USA Inc dba Intertek Caleb Brett",1]],"x":{"ocp":{"r":1,"a":747145,"l":"2011-11-01","i":["20111025003"]}}},
-{"s":"INTERTRAUMA CONSUTLING","n":[["InterTrauma Consutling, Inc",1]],"x":{"sbs":{"r":1,"i":["101041"],"z":["10012"],"p":["MBE"]}}},
-{"s":"INTERTWINE ARTS","n":[["INTERTWINE ARTS INC",1]],"x":{"irs":{"r":1,"i":["473509480"],"z":["10128"]}}}
+{"s":"INTERSTATE RENEWABLE ENERGY COUNCIL","n":[["INTERSTATE RENEWABLE ENERGY COUNCIL",1]],"x":{"irs":{"r":1,"i":["592201374"],"z":["12205"]}}}
 ]}

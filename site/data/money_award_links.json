@@ -3,8 +3,8 @@
   "schema_version": 1,
   "delivery_tier": "inline-at-build",
   "rule_version": "pin-stem-agency-v1",
-  "generated_at": "2026-12-04T12:47:31.520Z",
-  "as_of": "2026-12-04",
+  "generated_at": "2026-12-05T12:36:10.338Z",
+  "as_of": "2026-12-05",
   "source": {
     "name": "City Record Online",
     "dataset": "dg92-zbpx",
@@ -37,8 +37,8 @@
     "usable": true,
     "unusable_reason": null,
     "snapshot_age_days": 0,
-    "fetched_at": "2026-12-04T12:28:39.822Z",
-    "checked_at": "2026-12-04T12:28:39.822Z",
+    "fetched_at": "2026-12-05T12:14:58.166Z",
+    "checked_at": "2026-12-05T12:14:58.166Z",
     "fallback_reason": null,
     "fallback_text": null,
     "max_fallback_age_days": 30,
@@ -131,16 +131,16 @@
   "population": {
     "state": "complete",
     "reasons": [],
-    "solicitation_source_count": 3817,
-    "solicitations_published": 3817,
-    "award_source_count": 12511,
-    "award_rows_read": 12511,
+    "solicitation_source_count": 3818,
+    "solicitations_published": 3818,
+    "award_source_count": 12516,
+    "award_rows_read": 12516,
     "award_publishing_agencies": 53,
     "nycha_feed_state": "live"
   },
   "coverage": {
     "totals": {
-      "solicitations": 3817,
+      "solicitations": 3818,
       "stem_shaped": 1723,
       "linked": 1307,
       "linked_pin_stem": 1017,
@@ -148,7 +148,7 @@
       "linked_nycha_rfq": 272,
       "rfq_numbered": 449,
       "no_award_yet": 751,
-      "cannot_link": 1759,
+      "cannot_link": 1760,
       "multi_award": 215,
       "by_reason": {
         "linked_pin_stem": 1017,
@@ -157,7 +157,7 @@
         "award_before_notice": 12,
         "award_other_agency": 0,
         "award_pin_tail_unrecognised": 1,
-        "pin_shape_not_joinable": 576,
+        "pin_shape_not_joinable": 577,
         "no_pin": 159,
         "linked_nycha_rfq": 272,
         "nycha_rfq_not_on_list_yet": 58,
@@ -172,9 +172,9 @@
       "median_lag_days": 192,
       "at_least_median_lag_old": {
         "min_age_days": 192,
-        "stem_shaped": 1544,
+        "stem_shaped": 1545,
         "linked": 1005,
-        "linked_pct_of_stem_shaped": 65.1
+        "linked_pct_of_stem_shaped": 65
       }
     },
     "median_lag_days": 192,
@@ -294,7 +294,7 @@
         }
       },
       "2026": {
-        "solicitations": 821,
+        "solicitations": 822,
         "stem_shaped": 341,
         "linked": 103,
         "linked_pin_stem": 75,
@@ -302,7 +302,7 @@
         "linked_nycha_rfq": 28,
         "rfq_numbered": 86,
         "no_award_yet": 322,
-        "cannot_link": 396,
+        "cannot_link": 397,
         "multi_award": 12,
         "by_reason": {
           "linked_pin_stem": 75,
@@ -311,7 +311,7 @@
           "award_before_notice": 2,
           "award_other_agency": 0,
           "award_pin_tail_unrecognised": 0,
-          "pin_shape_not_joinable": 138,
+          "pin_shape_not_joinable": 139,
           "no_pin": 37,
           "linked_nycha_rfq": 28,
           "nycha_rfq_not_on_list_yet": 58,
@@ -326,9 +326,9 @@
         "median_lag_days": 116,
         "at_least_median_lag_old": {
           "min_age_days": 192,
-          "stem_shaped": 162,
+          "stem_shaped": 163,
           "linked": 63,
-          "linked_pct_of_stem_shaped": 38.9
+          "linked_pct_of_stem_shaped": 38.7
         }
       }
     },
@@ -456,7 +456,7 @@
       {
         "agency_name": "Parks and Recreation",
         "agency_id": "parks-and-recreation",
-        "solicitations": 339,
+        "solicitations": 340,
         "stem_shaped": 237,
         "linked": 164,
         "linked_pin_stem": 150,
@@ -464,7 +464,7 @@
         "linked_nycha_rfq": 0,
         "rfq_numbered": 0,
         "no_award_yet": 87,
-        "cannot_link": 88,
+        "cannot_link": 89,
         "multi_award": 7,
         "by_reason": {
           "linked_pin_stem": 150,
@@ -473,7 +473,7 @@
           "award_before_notice": 0,
           "award_other_agency": 0,
           "award_pin_tail_unrecognised": 0,
-          "pin_shape_not_joinable": 80,
+          "pin_shape_not_joinable": 81,
           "no_pin": 8,
           "linked_nycha_rfq": 0,
           "nycha_rfq_not_on_list_yet": 0,
@@ -483,7 +483,7 @@
           "nycha_award_list_unavailable": 0,
           "agency_awards_not_in_city_record": 0
         },
-        "linked_pct_of_all": 48.4,
+        "linked_pct_of_all": 48.2,
         "linked_pct_of_stem_shaped": 63.3,
         "median_lag_days": 252,
         "at_least_median_lag_old": {
@@ -1208,9 +1208,9 @@
         "median_lag_days": 204,
         "at_least_median_lag_old": {
           "min_age_days": 192,
-          "stem_shaped": 22,
+          "stem_shaped": 23,
           "linked": 18,
-          "linked_pct_of_stem_shaped": 81.8
+          "linked_pct_of_stem_shaped": 78.3
         }
       },
       {
@@ -2831,9 +2831,9 @@
         "median_lag_days": 181,
         "at_least_a_year_old": {
           "min_age_days": 365,
-          "solicitations": 462,
-          "linked": 243,
-          "linked_pct_of_all": 52.6
+          "solicitations": 463,
+          "linked": 244,
+          "linked_pct_of_all": 52.7
         }
       },
       "by_cohort_year": {
@@ -2895,9 +2895,9 @@
           "median_lag_days": 171,
           "at_least_a_year_old": {
             "min_age_days": 365,
-            "solicitations": 141,
-            "linked": 77,
-            "linked_pct_of_all": 54.6
+            "solicitations": 142,
+            "linked": 78,
+            "linked_pct_of_all": 54.9
           }
         },
         "2026": {
@@ -2924,7 +2924,7 @@
       },
       "all_solicitations": {
         "totals": {
-          "solicitations": 3817,
+          "solicitations": 3818,
           "linked_without_nycha_list": 1035,
           "linked_with_nycha_list": 1307,
           "pct_without_nycha_list": 27.1,
@@ -2953,7 +2953,7 @@
             "pct_with_nycha_list": 34.7
           },
           "2026": {
-            "solicitations": 821,
+            "solicitations": 822,
             "linked_without_nycha_list": 75,
             "linked_with_nycha_list": 103,
             "pct_without_nycha_list": 9.1,
@@ -2963,7 +2963,7 @@
       }
     }
   },
-  "count": 3817,
+  "count": 3818,
   "solicitations": [
     {
       "request_id": "20221021102",
@@ -31685,7 +31685,7 @@
           "contract_pin": "82623B0028001",
           "contract_number": null,
           "rfq_number": null,
-          "vendor_name": "ELEGANT LAWNS & LANDSCAPING INC",
+          "vendor_name": "Elegant Lawns & Landscaping Inc",
           "award_amount": 972100
         }
       ],
@@ -31697,7 +31697,7 @@
         "contract_pin": "82623B0028001",
         "contract_number": null,
         "rfq_number": null,
-        "vendor_name": "ELEGANT LAWNS & LANDSCAPING INC",
+        "vendor_name": "Elegant Lawns & Landscaping Inc",
         "award_amount": 972100
       },
       "other_awards": [],
@@ -131921,7 +131921,7 @@
       "agency_id": "environmental-protection",
       "cohort_year": 2026,
       "solicitation_date": "2026-10-22",
-      "response_due_date": "2026-12-09",
+      "response_due_date": "2026-12-23",
       "pin_shape": "stem",
       "stem_solicitation_count": 1,
       "rfq_numbers": [],
@@ -133646,6 +133646,29 @@
       "rfq_solicitation_count": null,
       "link_state": "cannot_link",
       "reason": "agency_awards_not_in_city_record",
+      "link_basis": null,
+      "award_count": 0,
+      "first_award_lag_days": null,
+      "awards": [],
+      "linked_award": null,
+      "other_awards": [],
+      "other_awards_label": null,
+      "other_awards_omitted": 0
+    },
+    {
+      "request_id": "20261123019",
+      "pin": "B32-MK-2026",
+      "agency_name": "Parks and Recreation",
+      "agency_id": "parks-and-recreation",
+      "cohort_year": 2026,
+      "solicitation_date": "2026-12-04",
+      "response_due_date": "2027-01-15",
+      "pin_shape": "other",
+      "stem_solicitation_count": null,
+      "rfq_numbers": [],
+      "rfq_solicitation_count": null,
+      "link_state": "cannot_link",
+      "reason": "pin_shape_not_joinable",
       "link_basis": null,
       "award_count": 0,
       "first_award_lag_days": null,

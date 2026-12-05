@@ -1359,11 +1359,11 @@
   "schema": "cityscroll.council_land_matter_links.v1",
   "source_vintage": {
     "meeting_outcomes_snapshot_counts": {
-      "absent_count": 297,
+      "absent_count": 300,
       "present_count": 15,
-      "record_count": 312
+      "record_count": 315
     },
-    "meeting_outcomes_snapshot_generated_at": "2026-12-04T10:28:34.377Z",
+    "meeting_outcomes_snapshot_generated_at": "2026-12-05T10:30:24.406Z",
     "zap_projects_warehouse_lookup_materialized_at": "2026-12-04T15:50:19.524Z"
   }
 }

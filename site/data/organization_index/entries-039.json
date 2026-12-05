@@ -1,4 +1,13 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":39,"first_ordinal":65721,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":39,"first_ordinal":65714,"entries":[
+{"s":"HEALTH ESSENTIAL ASSOCIATION","n":[["HEALTH ESSENTIAL ASSOCIATION INC",2]],"x":{"cbr":{"r":1,"a":352500,"l":"2026-03-03","i":["CT126020268805291"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["452871053"],"z":["11229"]}}},
+{"s":"HEALTH FACILITIES INSURANCE TRUST","n":[["HEALTH FACILITIES INSURANCE TRUST",1]],"x":{"irs":{"r":1,"i":["476637864"],"z":["11096"]}}},
+{"s":"HEALTH FOR HER","n":[["HEALTH FOR HER INC",1]],"x":{"irs":{"r":1,"i":["392251509"],"z":["11580"]}}},
+{"s":"HEALTH FOR THE ARTS","n":[["HEALTH FOR THE ARTS",1]],"x":{"irs":{"r":1,"i":["993966373"],"z":["10023"]}}},
+{"s":"HEALTH FOR YOUTHS","n":[["HEALTH FOR YOUTHS",1]],"x":{"irs":{"r":1,"i":["264612691"],"z":["10129"]}}},
+{"s":"HEALTH FORWARD FOUNDATION","n":[["HEALTH FORWARD FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["156018016"],"z":["13492"]}}},
+{"s":"HEALTH FOUNDATION FOR WESTERN CENTRAL NEW YORK","n":[["HEALTH FOUNDATION FOR WESTERN & CENTRAL NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["223804398"],"z":["14204"]}}},
+{"s":"HEALTH FUND 917","n":[["HEALTH FUND 917",1]],"x":{"irs":{"r":1,"i":["136129427"],"z":["11001"]}}},
+{"s":"HEALTH GARDEN OF WESTURY","n":[["HEALTH GARDEN OF WESTURY",1]],"x":{"sbs":{"r":1,"i":["369370"],"z":["11590"],"p":["MBE","WBE"]}}},
 {"s":"HEALTH GLOBAL ACCESS PROJECT","n":[["HEALTH GLOBAL ACCESS PROJECT INCORPORATED",1]],"x":{"irs":{"r":1,"i":["205053765"],"z":["10001"]}}},
 {"s":"HEALTH HOUSING CONSORTIUM","n":[["HEALTH & HOUSING CONSORTIUM",1]],"x":{"irs":{"r":1,"i":["821004887"],"z":["10001"]}}},
 {"s":"HEALTH IN AGING FOUNDATION","n":[["HEALTH IN AGING FOUNDATION",1]],"x":{"irs":{"r":1,"i":["311622556"],"z":["10038"]}}},
@@ -1425,7 +1434,7 @@
 {"s":"HIDDEN TREASURE MADE KNOWN","n":[["HIDDEN TREASURE MADE KNOWN INC",1]],"x":{"irs":{"r":1,"i":["352693529"],"z":["11530"]}}},
 {"s":"HIDDEN UMMAH","n":[["HIDDEN UMMAH",1]],"x":{"irs":{"r":1,"i":["932669177"],"z":["11436"]}}},
 {"s":"HIDDEN WARRIORS","n":[["HIDDEN WARRIORS INC",1]],"x":{"irs":{"r":1,"i":["472765846"],"z":["11934"]}}},
-{"s":"HIDDEN WATER","n":[["HIDDEN WATER INC",1]],"x":{"irs":{"r":1,"i":["475130674"],"z":["10013"]}}},
+{"s":"HIDDEN WATER","n":[["HIDDEN WATER INC",3]],"x":{"cbr":{"r":1,"a":10000,"l":"2026-12-03","i":["CT181620271407952"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-12-03","i":["CT181620271407952"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["475130674"],"z":["10013"]}}},
 {"s":"HIDEOUT GAMING CENTER","n":[["HIDEOUT GAMING CENTER INCORPORATED",1]],"x":{"irs":{"r":1,"i":["933374872"],"z":["13021"]}}},
 {"s":"HIDEOUT NEW YORK","n":[["HIDEOUT NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["884405358"],"z":["11357"]}}},
 {"s":"HIDY OCHIAI FOUNDATION","n":[["HIDY OCHIAI FOUNDATION",1]],"x":{"irs":{"r":1,"i":["161612008"],"z":["13850"]}}},
@@ -1675,15 +1684,5 @@
 {"s":"HILDA MULLEN FOUNDATION","n":[["HILDA MULLEN FOUNDATION",1]],"x":{"irs":{"r":1,"i":["137120449"],"z":["10023"]}}},
 {"s":"HILDA ROTHSCHILD FOUNDATION","n":[["HILDA ROTHSCHILD FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["133810125"],"z":["10583"]}}},
 {"s":"HILDEGARD BEHRENS FOUNDATION","n":[["HILDEGARD BEHRENS FOUNDATION",1]],"x":{"irs":{"r":1,"i":["273202407"],"z":["10025"]}}},
-{"s":"HILDENBRAND FAMILY FOUNDATION","n":[["HILDENBRAND FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["386884677"],"z":["11787"]}}},
-{"s":"HILEVEL PEST SERVICES","n":[["HiLevel Pest Services",8],["HILEVEL PEST SERVICES",1],["HiLevel Pest Services Corp.",1]],"x":{"cbr":{"r":5,"a":125000,"l":"2026-09-22","i":["CT104020273017753","CT104020263132644","CT104020263103440","CT104020263025165","CT104020253125704"],"m":["Hispanic American"]},"cbv":{"r":3,"l":"2026-09-22","i":["CT104020273017753","CT104020263132644","CT104020263103440"],"m":["Hispanic American"]},"dbe":{"r":1,"i":["HILEVEL PEST SERVICES"]},"sbs":{"r":1,"i":["104408"],"z":["10474"],"p":["MBE"]}}},
-{"s":"HILF SUPPORT NETWORK","n":[["HILF SUPPORT NETWORK",1]],"x":{"irs":{"r":1,"i":["113306242"],"z":["11206"]}}},
-{"s":"HILFUL FUZUL COMMUNITY SERVICES","n":[["HILFUL FUZUL COMMUNITY SERVICES INC",1]],"x":{"irs":{"r":1,"i":["815100094"],"z":["14210"]}}},
-{"s":"HILGOS FOUNDATION","n":[["HILGOS FOUNDATION",1]],"x":{"irs":{"r":1,"i":["364278587"],"z":["10028"]}}},
-{"s":"HILIBRAND FOUNDATION","n":[["HILIBRAND FOUNDATION",1]],"x":{"irs":{"r":1,"i":["133632625"],"z":["10006"]}}},
-{"s":"HILINE ELECTRIC DATA","n":[["Hiline Electric & Data Corp.",1]],"x":{"sbs":{"r":1,"i":["13030"],"z":["11231"],"p":["MBE"]}}},
-{"s":"HILL AND DALE SERVICE","n":[["HILL AND DALE SERVICE, LLC",1]],"x":{"dol":{"r":1,"i":["25-64UJN-CR"],"z":["14472"]}}},
-{"s":"HILL AND HOLLOW MUSIC","n":[["HILL AND HOLLOW MUSIC INC",1]],"x":{"irs":{"r":1,"i":["141788915"],"z":["12981"]}}},
-{"s":"HILL AND VALLEY RIDERS","n":[["HILL AND VALLEY RIDERS INC",1]],"x":{"irs":{"r":1,"i":["311720757"],"z":["14471"]}}},
-{"s":"HILL BUTLER ATHLETIC CLUB","n":[["HILL BUTLER ATHLETIC CLUB INC",1]],"x":{"irs":{"r":1,"i":["383904765"],"z":["14208"]}}}
+{"s":"HILDENBRAND FAMILY FOUNDATION","n":[["HILDENBRAND FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["386884677"],"z":["11787"]}}}
 ]}

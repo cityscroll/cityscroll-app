@@ -1,4 +1,5 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"4996199bcd1c6832","shard":28,"first_ordinal":46963,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":28,"first_ordinal":46963,"entries":[
+{"s":"ELEMCO SERVICES","n":[["ELEMCO SERVICES, INC",7],["Elemco Services, Inc",6],["Elemco Services, Inc.",4],["ELEMCO SERVICES INC",1]],"x":{"ocp":{"r":9,"a":9566706.94,"l":"2025-12-30","c":9,"i":["20251223015","20240229109","20230817107","20230817108","20220927102"]},"cbr":{"r":1,"a":594985.48,"l":"2025-12-22","i":["CT182620268803854"],"m":["Non-M/WBE"]},"ppt":{"r":6,"a":5965012.07,"l":"2025-12-22","c":6,"i":["CT1-826-20268803854","CT1-826-20248805026","CT1-826-20248801191","CT1-826-20248801206","CT1-826-20238803123"]},"dbe":{"r":1,"i":["ELEMCO SERVICES INC"]},"dol":{"r":1,"i":["25-64VBF-CR"],"z":["11563"]}}},
 {"s":"ELEMCO TESTING","n":[["Elemco Testing Company, Inc.",1]],"x":{"ocp":{"r":1,"a":388614.46,"l":"2007-04-19","i":["20070413016"]}}},
 {"s":"ELEMENT 9","n":[["Element 9 LLC",17],["ELEMENT 9 LLC",1],["Element 9, LLC",1]],"x":{"ocp":{"r":6,"a":862831.85,"l":"2024-01-24","c":6,"i":["20240117112","20230726135","20230719103","20230718103","20210806108"]},"cbr":{"r":4,"a":100000,"l":"2026-10-22","i":["CT104020273035139","CT104020263112101","CT104020263112916","CT104020253096868"],"m":["Black American"]},"ppt":{"r":4,"a":739991,"l":"2024-01-12","i":["CT1-072-20248804988","MA1-857-20248801639","MA1-857-20248801367","MA1-857-20248801280"]},"cbv":{"r":3,"l":"2026-10-22","i":["CT104020273035139","CT104020263112101","CT104020263112916"],"m":["Black American"]},"dbe":{"r":1,"i":["ELEMENT 9 LLC"]},"sbs":{"r":1,"i":["12176"],"z":["11222"],"p":["MBE","WBE"]}}},
 {"s":"ELEMENT ARCHITECTURAL GROUP","n":[["Element Architectural Group",1]],"x":{"sca":{"r":1,"i":["ELEMENT ARCHITECTURAL GROUP"],"z":["07652"]}}},
@@ -1663,9 +1664,5 @@
 {"s":"ENTERTAINMENT BUSINESS SUPPORT L L C","n":[["Entertainment Business Support, L.L.C.",1]],"x":{"sbs":{"r":1,"i":["101644"],"z":["10923"],"p":["MBE","WBE"]}}},
 {"s":"ENTERTAINMENT EDUCATIONAL CULTURAL ATHLETICS","n":[["ENTERTAINMENT EDUCATIONAL CULTURAL & ATHLETICS INC",1]],"x":{"irs":{"r":1,"i":["883174292"],"z":["11105"]}}},
 {"s":"ENTERTAINMENT FOR CHANGE","n":[["ENTERTAINMENT FOR CHANGE INC",1]],"x":{"irs":{"r":1,"i":["814374339"],"z":["10036"]}}},
-{"s":"ENTERTAINMENT SERVICES AND TECHNOLOGY ASSOCIATION","n":[["ENTERTAINMENT SERVICES AND TECHNOLOGY ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["330274349"],"z":["11202"]}}},
-{"s":"ENTHINK ENGINEERING","n":[["Enthink Engineering, LLC",1]],"x":{"sbs":{"r":1,"i":["12279"],"z":["07090"],"p":["MBE"]}}},
-{"s":"ENTHRONE INITIATIVES","n":[["ENTHRONE INITIATIVES INC",1]],"x":{"irs":{"r":1,"i":["413800129"],"z":["14221"]}}},
-{"s":"ENTICE ENGINEERING","n":[["Entice Engineering PC",1]],"x":{"ocp":{"r":1,"a":12829745.92,"l":"2019-10-02","i":["20190925041"]}}},
-{"s":"ENTIRE REPERTOIRE","n":[["Entire Repertoire llc",1]],"d":[["Entire Repertoire llc",1]],"x":{"sbs":{"r":2,"v":["dba","name"],"i":["361903"],"z":["11208"],"p":["MBE"]}}}
+{"s":"ENTERTAINMENT SERVICES AND TECHNOLOGY ASSOCIATION","n":[["ENTERTAINMENT SERVICES AND TECHNOLOGY ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["330274349"],"z":["11202"]}}}
 ]}
