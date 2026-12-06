@@ -45,19 +45,29 @@ test('refresh accepts the re-reviewed DOE count and refuses a different one', ()
   assert.equal(servedIds.size, section.doe_canonical_rows);
 
   const reviewedExpirations = [...DOE_REVIEWED_WINDOW_EXPIRATIONS].sort();
-  if (section.re_review.reviewed_at === '2026-12-05') {
-    // The reviewed 2026-12-05 movement has been applied by a refresh.
+  if (section.re_review.reviewed_at === '2026-12-06') {
+    // The reviewed 2026-12-06 movement has been applied by a refresh.
     assert.deepEqual([...section.re_review.added_contract_ids].sort(), reviewedAdditions);
     assert.deepEqual([...section.re_review.removed_contract_ids].sort(), reviewedExpirations);
-    assert.equal(section.re_review.previous_doe_canonical_rows, 4682);
+    assert.equal(section.re_review.previous_doe_canonical_rows, 4678);
     assert.equal(
       section.doe_canonical_rows,
-      4682 + reviewedAdditions.length - reviewedExpirations.length,
+      4678 + reviewedAdditions.length - reviewedExpirations.length,
     );
-    assert.equal(section.doe_canonical_rows, 4678);
-    assert.match(section.re_review.reason, /8 newly observed Department of Education Checkbook contracts, and 12 expirations at the 365-day lower cutoff/);
+    assert.equal(section.doe_canonical_rows, 4663);
+    assert.match(section.re_review.reason, /9 newly observed Department of Education Checkbook contracts, and 24 expirations at the 365-day lower cutoff/);
     for (const id of reviewedAdditions) assert.equal(servedIds.has(id), true);
     for (const id of reviewedExpirations) assert.equal(servedIds.has(id), false);
+  } else if (section.re_review.reviewed_at === '2026-12-05') {
+    // The 2026-12-06 movement is reviewed but not yet applied: the census still
+    // records the 2026-12-05 population, and the served population must still be
+    // that one, with every reviewed expiration served and no reviewed addition
+    // served. A served population that moved without the census does not pass.
+    assert.equal(section.doe_canonical_rows, 4678);
+    assert.equal(section.re_review.previous_doe_canonical_rows, 4682);
+    assert.match(section.re_review.reason, /8 newly observed Department of Education Checkbook contracts, and 12 expirations at the 365-day lower cutoff/);
+    for (const id of reviewedAdditions) assert.equal(servedIds.has(id), false);
+    for (const id of reviewedExpirations) assert.equal(servedIds.has(id), true);
   } else if (section.re_review.reviewed_at === '2026-12-04') {
     // The 2026-12-05 movement is reviewed but not yet applied: the census still
     // records the 2026-12-04 population, and the served population must still be
@@ -178,20 +188,20 @@ test('DOE census count moves for the reviewed additions together with the review
   const record = doeCensusReviewRecord({
     decision: applied,
     previous: { reviewed_at: '2026-11-30' },
-    reviewedAt: '2026-12-05',
+    reviewedAt: '2026-12-06',
   });
-  assert.equal(record.reviewed_at, '2026-12-05');
+  assert.equal(record.reviewed_at, '2026-12-06');
   assert.equal(record.previous_doe_canonical_rows, applied.count - applied.added.length + applied.removed.length);
   assert.deepEqual(record.added_contract_ids, additions);
   assert.deepEqual(record.removed_contract_ids, expirations);
-  assert.equal(record.evidence_artifact, 'docs/evidence/authority-native-procurement/doe-census-2026-12-05/movement.csv');
-  assert.match(record.reason, /8 newly observed Department of Education Checkbook contracts, and 12 expirations at the 365-day lower cutoff/);
+  assert.equal(record.evidence_artifact, 'docs/evidence/authority-native-procurement/doe-census-2026-12-06/movement.csv');
+  assert.match(record.reason, /9 newly observed Department of Education Checkbook contracts, and 24 expirations at the 365-day lower cutoff/);
 
   const evidence = readFileSync(
-    fileURLToPath(new URL('../docs/evidence/authority-native-procurement/doe-census-2026-12-05/movement.csv', import.meta.url)),
+    fileURLToPath(new URL('../docs/evidence/authority-native-procurement/doe-census-2026-12-06/movement.csv', import.meta.url)),
     'utf8',
   );
   for (const id of [...additions, ...expirations]) assert.match(evidence, new RegExp(id));
-  assert.match(evidence, /2025-12-05/);
+  assert.match(evidence, /2025-12-06/);
   assert.match(evidence, /expired_before_floor/);
 });
