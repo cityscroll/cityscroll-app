@@ -51609,7 +51609,7 @@
         },
         "meetings": {
           "status": "matched",
-          "count": 11,
+          "count": 10,
           "method": "agency_browse_snapshot_v1"
         },
         "rules": {
@@ -53311,7 +53311,7 @@
         },
         "meetings": {
           "status": "matched",
-          "count": 10,
+          "count": 11,
           "method": "agency_browse_snapshot_v1"
         },
         "rules": {

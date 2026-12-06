@@ -1,5 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":22,"first_ordinal":36976,"entries":[
-{"s":"CONRAD AND VIRGINIA KLEE FDN","n":[["CONRAD AND VIRGINIA KLEE FDN INC",1]],"x":{"irs":{"r":1,"i":["156019821"],"z":["13901"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":22,"first_ordinal":36977,"entries":[
 {"s":"CONRAD CUSTOM CREATIONS","n":[["Conrad Custom Creations",1]],"x":{"sbs":{"r":1,"i":["394285"],"z":["10509"],"p":["MBE","WBE"]}}},
 {"s":"CONRAD E FOGELSANGER TRUST NO 2 UW","n":[["CONRAD E FOGELSANGER TRUST NO 2 UW",1]],"x":{"irs":{"r":1,"i":["256185547"],"z":["14240"]}}},
 {"s":"CONRAD E FOGELSANGER TRUST NO 3 UW","n":[["CONRAD E FOGELSANGER TRUST NO 3 UW",1]],"x":{"irs":{"r":1,"i":["256185339"],"z":["14240"]}}},
@@ -1545,5 +1544,6 @@
 {"s":"CRC-MANAGEMENT","n":[["CRC-MANAGEMENT CO LLC",3]],"x":{"ocp":{"r":1,"a":1100000,"l":"2023-10-26","i":["20231020111"]},"ppt":{"r":1,"a":1100000,"l":"2023-10-19","i":["CT1-017-20248803412"]},"dbe":{"r":1,"i":["CRC-MANAGEMENT CO LLC"]}}},
 {"s":"CRCDD HOUSING","n":[["CRCDD HOUSING COMPANY INC",1]],"x":{"irs":{"r":1,"i":["133220579"],"z":["10461"]}}},
 {"s":"CRCS FRIENDS OF MUSIC","n":[["CRCS FRIENDS OF MUSIC INC",1]],"x":{"irs":{"r":1,"i":["471493741"],"z":["12035"]}}},
-{"s":"CRE8IVE SPACE NETWORK","n":[["CRE8IVE SPACE NETWORK",1]],"x":{"irs":{"r":1,"i":["991711063"],"z":["11428"]}}}
+{"s":"CRE8IVE SPACE NETWORK","n":[["CRE8IVE SPACE NETWORK",1]],"x":{"irs":{"r":1,"i":["991711063"],"z":["11428"]}}},
+{"s":"CREAM O LAND DAIRIES","n":[["CREAM O LAND DAIRIES LLC",17],["Cream O Land Dairies, LLC",3],["Cream o Land Dairies, LLC.",1]],"x":{"ocp":{"r":17,"a":20059958.23,"l":"2025-07-11","c":17,"i":["20250703022","20240124143","20230719115","20210630130","20210521108"]},"cbr":{"r":1,"a":673680,"l":"2025-06-27","i":["MA185720268801085"],"m":["Non-M/WBE"]},"ppt":{"r":3,"a":1966836.1,"l":"2025-06-27","i":["MA1-857-20268801085","MA1-857-20248804461","MA1-857-20248801054"]}}}
 ]}

@@ -1,4 +1,6 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":35,"first_ordinal":58855,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":35,"first_ordinal":58854,"entries":[
+{"s":"GENEVA LABOR MANAGEMENT COOPERATION COMMITTEE","n":[["GENEVA LABOR MANAGEMENT COOPERATION COMMITTEE",1]],"x":{"irs":{"r":1,"i":["203210166"],"z":["13088"]}}},
+{"s":"GENEVA LIGHT OPERA","n":[["GENEVA LIGHT OPERA",1]],"x":{"irs":{"r":1,"i":["475324014"],"z":["14456"]}}},
 {"s":"GENEVA MUSIC FESTIVAL","n":[["GENEVA MUSIC FESTIVAL INC",1]],"x":{"irs":{"r":1,"i":["471033843"],"z":["14456"]}}},
 {"s":"GENEVA NURSING HOME","n":[["GENEVA NURSING HOME INC",1]],"x":{"irs":{"r":1,"i":["160957268"],"z":["14456"]}}},
 {"s":"GENEVA NURSING HOME II","n":[["GENEVA NURSING HOME II INC",1]],"x":{"irs":{"r":1,"i":["161449543"],"z":["14456"]}}},
@@ -1643,7 +1645,7 @@
 {"s":"GO SEPHARDIC","n":[["GO SEPHARDIC INC",1]],"x":{"irs":{"r":1,"i":["270858950"],"z":["10314"]}}},
 {"s":"GO SHAWN GO FOUNDATION","n":[["GO SHAWN GO FOUNDATION",1]],"x":{"irs":{"r":1,"i":["333598571"],"z":["14757"]}}},
 {"s":"GO SHIKI KAN INTERNATIONAL","n":[["GO SHIKI KAN INTERNATIONAL INC",1]],"x":{"irs":{"r":1,"i":["993137729"],"z":["10025"]}}},
-{"s":"GO SPORTS NYC","n":[["GO SPORTS NYC LLC",31]],"x":{"cbr":{"r":20,"a":272000,"l":"2026-11-05","c":20,"i":["CT104020273043080","CT104020273008454","CT184620278802255","CT184620268807346","CT184620268806081"],"m":["Non-M/WBE"]},"cbv":{"r":10,"l":"2026-11-05","c":10,"i":["CT104020273043080","CT104020273008454","CT184620278802255","CT184620268807346","CT184620268806081"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["GO SPORTS NYC LLC"]}}},
+{"s":"GO SPORTS NYC","n":[["GO SPORTS NYC LLC",33]],"x":{"cbr":{"r":21,"a":297000,"l":"2026-12-04","c":21,"i":["CT104020273059205","CT104020273043080","CT104020273008454","CT184620278802255","CT184620268807346"],"m":["Non-M/WBE"]},"cbv":{"r":11,"l":"2026-12-04","c":11,"i":["CT104020273059205","CT104020273043080","CT104020273008454","CT184620278802255","CT184620268807346"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["GO SPORTS NYC LLC"]}}},
 {"s":"GO TO GIRLS","n":[["GO TO GIRLS INC",1]],"x":{"irs":{"r":1,"i":["861237854"],"z":["14051"]}}},
 {"s":"GO TO MS SAMS","n":[["GO TO MS SAMS INC",2],["GO TO MS. SAMS INC",1],["GO TO MS. SAMS INC.",1]],"x":{"cbr":{"r":2,"a":50000,"l":"2025-10-09","i":["CT104020263031655","CT104020253058736"],"m":["Black American"]},"dbe":{"r":1,"i":["GO TO MS. SAMS INC"]},"sbs":{"r":1,"i":["374273"],"z":["21218"],"p":["MBE","WBE"]}}},
 {"s":"GO TO TECHNOLOGIES","n":[["GO TO TECHNOLOGIES USA INC",1]],"x":{"dbe":{"r":1,"i":["GO TO TECHNOLOGIES USA INC"]}}},
@@ -1725,7 +1727,5 @@
 {"s":"GODS ANOINTED SQUAD","n":[["GODS ANOINTED SQUAD INC",1]],"x":{"irs":{"r":1,"i":["814220914"],"z":["10474"]}}},
 {"s":"GODS BATTALION OF PRAYER CHURCH","n":[["GODS BATTALION OF PRAYER CHURCH",1]],"x":{"irs":{"r":1,"i":["112412215"],"z":["11203"]}}},
 {"s":"GODS BATTALION OF PRAYER MINISTRIES","n":[["GODS BATTALION OF PRAYER MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["364333941"],"z":["11203"]}}},
-{"s":"GODS BATTALION OF PRAYER PROPERTIES","n":[["GODS BATTALION OF PRAYER PROPERTIES",1]],"x":{"irs":{"r":1,"i":["364333956"],"z":["11203"]}}},
-{"s":"GODS BLESSINGS PLAN","n":[["GODS BLESSINGS PLAN INC",1]],"x":{"irs":{"r":1,"i":["824134401"],"z":["11717"]}}},
-{"s":"GODS BOUQUET OF SAINTS MINISTRY","n":[["GODS BOUQUET OF SAINTS MINISTRY",1]],"x":{"irs":{"r":1,"i":["800515940"],"z":["14606"]}}}
+{"s":"GODS BATTALION OF PRAYER PROPERTIES","n":[["GODS BATTALION OF PRAYER PROPERTIES",1]],"x":{"irs":{"r":1,"i":["364333956"],"z":["11203"]}}}
 ]}

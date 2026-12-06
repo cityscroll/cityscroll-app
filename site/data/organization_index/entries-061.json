@@ -1,5 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":61,"first_ordinal":102919,"entries":[
-{"s":"NEW YORK COALITION FOR ASIAN AMERICAN MENTAL HEALTH","n":[["NEW YORK COALITION FOR ASIAN AMERICAN MENTAL HEALTH INC",1]],"x":{"irs":{"r":1,"i":["133830387"],"z":["11372"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":61,"first_ordinal":102922,"entries":[
 {"s":"NEW YORK COALITION FOR CHILDREN WITH SPECIAL NEEDS BIRTH TO 5","n":[["NEW YORK COALITION FOR CHILDREN WITH SPECIAL NEEDS BIRTH TO 5 INC",1]],"x":{"irs":{"r":1,"i":["113108612"],"z":["11375"]}}},
 {"s":"NEW YORK COALITION FOR CHILDRENS BEHAVIORAL HEALTH","n":[["NEW YORK COALITION FOR CHILDRENS BEHAVIORAL HEALTH INC",1]],"x":{"irs":{"r":1,"i":["161390774"],"z":["12205"]}}},
 {"s":"NEW YORK COALITION FOR HEALTHY SCHOOL LUNCHES","n":[["NEW YORK COALITION FOR HEALTHY SCHOOL LUNCHES INC",1]],"x":{"irs":{"r":1,"i":["432054405"],"z":["10543"]}}},
@@ -1508,5 +1507,6 @@
 {"s":"NEWBEGINNING4ME","n":[["Newbeginning4me",1]],"x":{"sbs":{"r":1,"i":["386591"],"z":["11510"],"p":["MBE","WBE"]}}},
 {"s":"NEWBIRTH GLOBAL ASSEMBLY","n":[["NEWBIRTH GLOBAL ASSEMBLY INC",1]],"x":{"irs":{"r":1,"i":["991883351"],"z":["11435"]}}},
 {"s":"NEWBROOK CHARITABLE FOUNDATION","n":[["NEWBROOK CHARITABLE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["222979993"],"z":["10901"]}}},
-{"s":"NEWBROUGH PIANO ACADEMY","n":[["NEWBROUGH PIANO ACADEMY INC",1]],"x":{"irs":{"r":1,"i":["993866344"],"z":["14618"]}}}
+{"s":"NEWBROUGH PIANO ACADEMY","n":[["NEWBROUGH PIANO ACADEMY INC",1]],"x":{"irs":{"r":1,"i":["993866344"],"z":["14618"]}}},
+{"s":"NEWBUGH TEACHERS ASSOCIATION BUILDING","n":[["NEWBUGH TEACHERS ASSOCIATION BUILDING CORPORATION",1]],"x":{"irs":{"r":1,"i":["141798871"],"z":["12550"]}}}
 ]}

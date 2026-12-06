@@ -1,4 +1,6 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":73,"first_ordinal":123170,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":73,"first_ordinal":123171,"entries":[
+{"s":"ROCHESTER REGIONAL BREASTFEEDING NETWORK","n":[["ROCHESTER REGIONAL BREASTFEEDING NETWORK INC",1]],"x":{"irs":{"r":1,"i":["223143608"],"z":["14692"]}}},
+{"s":"ROCHESTER REGIONAL COALITION AGAINST HUMAN TRAFFICKING","n":[["ROCHESTER REGIONAL COALITION AGAINST HUMAN TRAFFICKING INC",1]],"x":{"irs":{"r":1,"i":["831473129"],"z":["14610"]}}},
 {"s":"ROCHESTER REGIONAL HEALTH","n":[["ROCHESTER REGIONAL HEALTH",1]],"x":{"irs":{"r":1,"i":["471234999"],"z":["14617"]}}},
 {"s":"ROCHESTER REGIONAL HEALTH FOUNDATION","n":[["ROCHESTER REGIONAL HEALTH FOUNDATION",1]],"x":{"irs":{"r":1,"i":["222229425"],"z":["14617"]}}},
 {"s":"ROCHESTER REGIONAL HEALTH INFORMATION MANAGEMENT ASSOC","n":[["ROCHESTER REGIONAL HEALTH INFORMATION MANAGEMENT ASSOC",1]],"x":{"irs":{"r":1,"i":["161298643"],"z":["14489"]}}},
@@ -1700,8 +1702,5 @@
 {"s":"RUSSIAN CHILDREN STUDIO OF LANGUAGE ARTS AND CULTURE","n":[["RUSSIAN CHILDREN STUDIO OF LANGUAGE ARTS AND CULTURE INC",1]],"x":{"irs":{"r":1,"i":["815056736"],"z":["10026"]}}},
 {"s":"RUSSIAN CHILDRENS WELFARE SOCIETY","n":[["RUSSIAN CHILDRENS WELFARE SOCIETY INC",1]],"x":{"irs":{"r":1,"i":["135562332"],"z":["10003"]}}},
 {"s":"RUSSIAN CHRISTIAN RADIO CENTER","n":[["RUSSIAN CHRISTIAN RADIO CENTER INC",1]],"x":{"irs":{"r":1,"i":["753057920"],"z":["11235"]}}},
-{"s":"RUSSIAN CHURCH OF ALBANY","n":[["RUSSIAN CHURCH OF ALBANY",1]],"x":{"irs":{"r":1,"i":["262101765"],"z":["12206"]}}},
-{"s":"RUSSIAN CHURCH OF OUR LADY OF KAZAN","n":[["RUSSIAN CHURCH OF OUR LADY OF KAZAN",1]],"x":{"irs":{"r":1,"i":["112326281"],"z":["11579"]}}},
-{"s":"RUSSIAN CITIZENS CLUB","n":[["RUSSIAN CITIZENS CLUB INC",1]],"x":{"irs":{"r":1,"i":["166054790"],"z":["13760"]}}},
-{"s":"RUSSIAN HISTORY FOUNDATION","n":[["RUSSIAN HISTORY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["824292040"],"z":["13361"]}}}
+{"s":"RUSSIAN CHURCH OF ALBANY","n":[["RUSSIAN CHURCH OF ALBANY",1]],"x":{"irs":{"r":1,"i":["262101765"],"z":["12206"]}}}
 ]}

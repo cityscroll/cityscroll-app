@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":40,"first_ordinal":67400,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":40,"first_ordinal":67401,"entries":[
 {"s":"HILEVEL PEST SERVICES","n":[["HiLevel Pest Services",8],["HILEVEL PEST SERVICES",1],["HiLevel Pest Services Corp.",1]],"x":{"cbr":{"r":5,"a":125000,"l":"2026-09-22","i":["CT104020273017753","CT104020263132644","CT104020263103440","CT104020263025165","CT104020253125704"],"m":["Hispanic American"]},"cbv":{"r":3,"l":"2026-09-22","i":["CT104020273017753","CT104020263132644","CT104020263103440"],"m":["Hispanic American"]},"dbe":{"r":1,"i":["HILEVEL PEST SERVICES"]},"sbs":{"r":1,"i":["104408"],"z":["10474"],"p":["MBE"]}}},
 {"s":"HILF SUPPORT NETWORK","n":[["HILF SUPPORT NETWORK",1]],"x":{"irs":{"r":1,"i":["113306242"],"z":["11206"]}}},
 {"s":"HILFUL FUZUL COMMUNITY SERVICES","n":[["HILFUL FUZUL COMMUNITY SERVICES INC",1]],"x":{"irs":{"r":1,"i":["815100094"],"z":["14210"]}}},

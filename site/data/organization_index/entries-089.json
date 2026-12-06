@@ -1,4 +1,10 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":89,"first_ordinal":150085,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":89,"first_ordinal":150082,"entries":[
+{"s":"UNITED PAVING","n":[["UNITED PAVING CORP",2],["United Paving Corp",1],["United Paving Corp.",1]],"x":{"ocp":{"r":1,"a":4284750,"l":"2025-07-28","i":["20250722008"]},"cbr":{"r":1,"a":4284750,"l":"2025-07-21","i":["CT107220258808911"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":4284750,"l":"2025-07-21","i":["CT1-072-20258808911"]},"dol":{"r":1,"i":["25-64OLG-CR"],"z":["11732"]}}},
+{"s":"UNITED PC OF BINGHAMTON","n":[["UNITED PC OF BINGHAMTON",1]],"x":{"irs":{"r":1,"i":["150541329"],"z":["13901"]}}},
+{"s":"UNITED PENTECOSTAL ASSEMBLY INC C O REV JOEL STRACHAN","n":[["UNITED PENTECOSTAL ASSEMBLY INC C O REV JOEL STRACHAN",1]],"x":{"irs":{"r":1,"i":["112420730"],"z":["11435"]}}},
+{"s":"UNITED PENTECOSTAL DELIVERANCE TEMPLE","n":[["UNITED PENTECOSTAL DELIVERANCE TEMPLE INC",1]],"x":{"irs":{"r":1,"i":["112521878"],"z":["11203"]}}},
+{"s":"UNITED PENTECOSTAL MINISTERS COUNCIL INC C O FRANK A BAPTISTE","n":[["UNITED PENTECOSTAL MINISTERS COUNCIL INC C O FRANK A BAPTISTE",1]],"x":{"irs":{"r":1,"i":["112393337"],"z":["10549"]}}},
+{"s":"UNITED PEOPLE GLOBAL","n":[["UNITED PEOPLE GLOBAL USA INC",1]],"x":{"irs":{"r":1,"i":["934318373"],"z":["12207"]}}},
 {"s":"UNITED PET AND SCHOLARSHIP FUND","n":[["UNITED PET AND SCHOLARSHIP FUND",1]],"x":{"irs":{"r":1,"i":["932326304"],"z":["11901"]}}},
 {"s":"UNITED PHOTO INDUSTRIES","n":[["UNITED PHOTO INDUSTRIES INC",2]],"x":{"cbr":{"r":1,"a":56250,"l":"2024-07-25","i":["CT126020248808658"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["814150129"],"z":["11201"]}}},
 {"s":"UNITED PIREOTES ASSOCIATION","n":[["UNITED PIREOTES ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["854229897"],"z":["10305"]}}},
@@ -1595,12 +1601,5 @@
 {"s":"VALE CEMETERY PRESERVATION","n":[["VALE CEMETERY PRESERVATION INC",1]],"x":{"irs":{"r":1,"i":["263014861"],"z":["12307"]}}},
 {"s":"VALEK GPR","n":[["VALEK GPR, LLC",1]],"x":{"dol":{"r":1,"i":["26-636HJ-CR"],"z":["12208"]}}},
 {"s":"VALENCE COLLEGE PREPARATORY CHARTER SCHOOL","n":[["VALENCE COLLEGE PREPARATORY CHARTER SCHOOL",1]],"x":{"irs":{"r":1,"i":["831640335"],"z":["11374"]}}},
-{"s":"VALENCIA HEALTHCARE WORKFORCE MOBIL ITY NETWORK","n":[["VALENCIA HEALTHCARE WORKFORCE MOBIL ITY NETWORK INC",1]],"x":{"irs":{"r":1,"i":["422815888"],"z":["14208"]}}},
-{"s":"VALENT BIOSCIENCES","n":[["Valent BioSciences Corporation",1]],"x":{"ocp":{"r":1,"a":156000,"l":"2017-06-08","i":["20170601022"]}}},
-{"s":"VALENTE CONTRACTING","n":[["Valente Contracting Corp.",1]],"x":{"dol":{"r":1,"i":["26-635O6-CR"],"z":["11501"]}}},
-{"s":"VALENTE PROJECT","n":[["VALENTE PROJECT LTD",1]],"x":{"irs":{"r":1,"i":["814498066"],"z":["10024"]}}},
-{"s":"VALENTE YEAST","n":[["VALENTE YEAST COMPANY INC",9],["Valente Yeast Company, Inc.",6],["Valente Yeast Company Inc.",1],["Valente Yeast Company, Inc",1]],"x":{"ocp":{"r":17,"a":3975703.09,"l":"2023-07-10","c":17,"i":["20230630125","20210629104","20190503034","20180517026","20170523027"]}}},
-{"s":"VALENTI INNOVATIONS","n":[["Valenti Innovations LLC",1]],"d":[["Valenti Innovations LLC",1]],"x":{"dol":{"r":2,"v":["dba","name"],"i":["25-64ZJG-CR"],"z":["14564"]}}},
-{"s":"VALENTIN FUSTER MT SINAI FOUNDATION FOR SCIENCE HEALTH EMPOWERMENT","n":[["VALENTIN FUSTER MT SINAI FOUNDATION FOR SCIENCE HEALTH & EMPOWERMENT",1]],"x":{"irs":{"r":1,"i":["800952088"],"z":["10029"]}}},
-{"s":"VALENTINA CLIENT REPRESENTATION","n":[["Valentina Client Representation LLC",1]],"x":{"sbs":{"r":1,"i":["328263"],"z":["11230"],"p":["MBE","WBE"]}}}
+{"s":"VALENCIA HEALTHCARE WORKFORCE MOBIL ITY NETWORK","n":[["VALENCIA HEALTHCARE WORKFORCE MOBIL ITY NETWORK INC",1]],"x":{"irs":{"r":1,"i":["422815888"],"z":["14208"]}}}
 ]}

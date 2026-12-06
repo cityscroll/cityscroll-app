@@ -27,7 +27,7 @@
     "source_contracts": "4ac26d0345ac63c14f90311912c2a1d0b31e2064d904f2003404a244213bd89b",
     "award_receipts": "ec17a3350efb55795c77fa934915abed32f9d6334f866afee07682d56639309c",
     "story_signals": "9ae82b46859ce80fc9c7758869f41302cbf84f71ff0d209375a88b99a4f4028f",
-    "procurement": "ad0d92ace4e14b55c643ca9f1ac3f979859bae5982076b00c58de934145f3d2f",
+    "procurement": "431789e1a49691eda17603b0451021216b819affe6636af96f4318f8ffde6a0e",
     "negative_control": "977d6ba5b8c45ea784a965b21b8fa7a9b142de401e14451d88873cbc6da5b8de",
     "frozen_cases": "50ed469b54a553d060529a48a21345b20ef051aa0aaf9e3dcd26ccbcad4e7844"
   },
@@ -70,8 +70,8 @@
       "definition": "Outputs supported for inspection / eligible inputs actually evaluated by each shipped pilot",
       "aggregate": {
         "numerator": 3,
-        "denominator": 9492,
-        "rate": 0.000316
+        "denominator": 9474,
+        "rate": 0.000317
       },
       "families": {
         "source_bounded_award_rank": {
@@ -84,9 +84,9 @@
         "within_contract_registered_amount_change": {
           "denominator_basis": "unique committed Checkbook observations with two positive registered amounts",
           "numerator": 2,
-          "denominator": 9491,
+          "denominator": 9473,
           "rate": 0.000211,
-          "source_observation_context": 9492,
+          "source_observation_context": 9474,
           "detected_changes": 108,
           "admitted_unshown": 106
         }

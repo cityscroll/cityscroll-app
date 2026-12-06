@@ -1,4 +1,8 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":79,"first_ordinal":133475,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":79,"first_ordinal":133474,"entries":[
+{"s":"SPACESMITH","n":[["SPACESMITH LLP",2],["Spacesmith LLP",2],["Spacesmith, LLP",2]],"x":{"ocp":{"r":2,"a":4491289.92,"l":"2020-02-13","i":["20200206024","20130419023"]},"dbe":{"r":1,"i":["SPACESMITH LLP"]},"sbs":{"r":1,"i":["16199"],"z":["10004"],"p":["WBE"]},"dol":{"r":1,"i":["26-9YE4C-CR"],"z":["10004"]},"sca":{"r":1,"i":["SPACESMITH LLP"],"z":["10004"]}}},
+{"s":"SPACEWORKS NYC","n":[["SPACEWORKS NYC INC",1]],"x":{"irs":{"r":1,"i":["460633792"],"z":["10018"]}}},
+{"s":"SPACKENKILL RETIRED TEACHERS ASSOCIATION","n":[["SPACKENKILL RETIRED TEACHERS ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["161613057"],"z":["12580"]}}},
+{"s":"SPACKENKILL ROWING CLUB","n":[["SPACKENKILL ROWING CLUB",1]],"x":{"irs":{"r":1,"i":["141811977"],"z":["12601"]}}},
 {"s":"SPACKENKILL SUPPORT STAFF WELFARE TRUST FUND","n":[["SPACKENKILL SUPPORT STAFF WELFARE TRUST FUND",1]],"x":{"irs":{"r":1,"i":["161552114"],"z":["12603"]}}},
 {"s":"SPACKENKILL TEACHERS ASSOCIATION TR FUND","n":[["SPACKENKILL TEACHERS ASSOCIATION TR FUND",1]],"x":{"irs":{"r":1,"i":["223097317"],"z":["12603"]}}},
 {"s":"SPACS ART FOUNDATION","n":[["SPACS ART FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["392131735"],"z":["10019"]}}},
@@ -1701,10 +1705,5 @@
 {"s":"ST PANTELEIMON CHILDRENS FUND","n":[["ST PANTELEIMON CHILDRENS FUND",1]],"x":{"irs":{"r":1,"i":["753182104"],"z":["11102"]}}},
 {"s":"ST PANTELEIMON KARPATHIAN BROTHERHOOD OTHITON OF AMERICA","n":[["ST PANTELEIMON KARPATHIAN BROTHERHOOD OTHITON OF AMERICA INC",1]],"x":{"irs":{"r":1,"i":["854029319"],"z":["11103"]}}},
 {"s":"ST PAT S FOR ALL","n":[["St. Pat's For All Inc.",2]],"x":{"cbr":{"r":2,"a":2000,"l":"2026-06-24","i":["CT101320261417870","CT101320251418503"],"m":["Non-M/WBE"]}}},
-{"s":"ST PATRICK OWEGO","n":[["ST PATRICK OWEGO",1]],"x":{"irs":{"r":1,"i":["150539069"],"z":["13827"]}}},
-{"s":"ST PATRICK S CHURCH","n":[["ST PATRICK'S CHURCH",1]],"x":{"cbr":{"r":1,"a":99375,"l":"2025-04-03","i":["CT126020258805844"],"m":["Non-M/WBE"]}}},
-{"s":"ST PATRICK SOCIETY OF BROOKLYN","n":[["ST PATRICK SOCIETY OF BROOKLYN INC",1]],"x":{"irs":{"r":1,"i":["800511927"],"z":["11209"]}}},
-{"s":"ST PATRICK-ST ANTHONY","n":[["ST PATRICK-ST ANTHONY",1]],"x":{"irs":{"r":1,"i":["150532307"],"z":["13319"]}}},
-{"s":"ST PATRICKS CATHEDRAL LANDMARK FOUNDATION","n":[["ST PATRICKS CATHEDRAL LANDMARK FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["452400914"],"z":["10022"]}}},
-{"s":"ST PATRICKS CEMETERY ASSOCIATION","n":[["ST PATRICKS CEMETERY ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["156020239"],"z":["13421"]}}}
+{"s":"ST PATRICK OWEGO","n":[["ST PATRICK OWEGO",1]],"x":{"irs":{"r":1,"i":["150539069"],"z":["13827"]}}}
 ]}

@@ -1,4 +1,7 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":69,"first_ordinal":116476,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":69,"first_ordinal":116476,"entries":[
+{"s":"PRIVATE THEATER","n":[["PRIVATE THEATER CORP",1]],"x":{"irs":{"r":1,"i":["133018531"],"z":["10025"]}}},
+{"s":"PRIVATE TRANSPORTATION","n":[["PRIVATE TRANSPORTATION CORPORATION",1]],"x":{"ocp":{"r":1,"a":248116.4,"l":"2011-07-28","i":["20110721008"]}}},
+{"s":"PRIVATE TUTOR FOUNDATION","n":[["PRIVATE TUTOR FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["611620448"],"z":["10602"]}}},
 {"s":"PRIVATE WEALTH TAXATION INSTITUTE","n":[["PRIVATE WEALTH & TAXATION INSTITUTE LTD",1]],"x":{"irs":{"r":1,"i":["473743949"],"z":["11501"]}}},
 {"s":"PRIZMAH CENTER FOR JEWISH DAY SCHOOLS","n":[["PRIZMAH CENTER FOR JEWISH DAY SCHOOLS INC",1]],"x":{"irs":{"r":1,"i":["811750864"],"z":["10004"]}}},
 {"s":"PRK CONSTRUCTION","n":[["PRK Construction LLC",1]],"x":{"dol":{"r":1,"i":["25-65KJJ-CR"],"z":["12461"]}}},
@@ -1571,8 +1574,5 @@
 {"s":"QED INFORMATION SYSTEMS","n":[["Qed Information Systems Inc.",2],["QED INFORMATION SYSTEMS INC",1]],"x":{"ocp":{"r":3,"a":6165443.36,"l":"2015-09-10","i":["20150901006","20110111026","20040712016"]}}},
 {"s":"QED NATIONAL","n":[["QED National",3]],"d":[["QED National",1]],"x":{"ocp":{"r":3,"a":7407040,"l":"2020-06-26","i":["20200618004","20130718029","20070126029"]},"sbs":{"r":1,"v":["dba"],"i":["15411"],"z":["10001"],"p":["WBE"]}}},
 {"s":"QEDI GEORGIA","n":[["QEDI GEORGIA USA INC",1]],"x":{"irs":{"r":1,"i":["332664954"],"z":["10027"]}}},
-{"s":"QFT WORSHIP CENTER","n":[["QFT WORSHIP CENTER CORP",1]],"x":{"irs":{"r":1,"i":["810823143"],"z":["11355"]}}},
-{"s":"QG FLORAL","d":[["QG Floral",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["5549"],"z":["11357"],"p":["WBE"]}}},
-{"s":"QG LANDSCAPE","n":[["QG Landscape, Inc",1]],"x":{"sbs":{"r":1,"i":["101237"],"z":["11357"],"p":["WBE"]}}},
-{"s":"QHOLAQHOE MOUNTAIN CONNECTIONS","n":[["QHOLAQHOE MOUNTAIN CONNECTIONS INC",1]],"x":{"irs":{"r":1,"i":["274715833"],"z":["14472"]}}}
+{"s":"QFT WORSHIP CENTER","n":[["QFT WORSHIP CENTER CORP",1]],"x":{"irs":{"r":1,"i":["810823143"],"z":["11355"]}}}
 ]}

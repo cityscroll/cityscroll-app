@@ -1,4 +1,6 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":36,"first_ordinal":60584,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":36,"first_ordinal":60583,"entries":[
+{"s":"GODS BLESSINGS PLAN","n":[["GODS BLESSINGS PLAN INC",1]],"x":{"irs":{"r":1,"i":["824134401"],"z":["11717"]}}},
+{"s":"GODS BOUQUET OF SAINTS MINISTRY","n":[["GODS BOUQUET OF SAINTS MINISTRY",1]],"x":{"irs":{"r":1,"i":["800515940"],"z":["14606"]}}},
 {"s":"GODS CHOSEN HEALING AND DELIVERANCE MINISTRY","n":[["GODS CHOSEN HEALING AND DELIVERANCE MINISTRY INC",1]],"x":{"irs":{"r":1,"i":["992814361"],"z":["11226"]}}},
 {"s":"GODS COUNTRY CHURCH","n":[["GODS COUNTRY CHURCH",1]],"x":{"irs":{"r":1,"i":["222779697"],"z":["12440"]}}},
 {"s":"GODS COUNTRY MINISTRIES","n":[["GODS COUNTRY MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["161614831"],"z":["14215"]}}},
@@ -1675,7 +1677,5 @@
 {"s":"GREATER MISSION TABERNACLE -THE PLACE OF PRAISE","n":[["GREATER MISSION TABERNACLE -THE PLACE OF PRAISE",1]],"x":{"irs":{"r":1,"i":["272591392"],"z":["11211"]}}},
 {"s":"GREATER MONROE CHAMBER OF COMMERCE","n":[["GREATER MONROE CHAMBER OF COMMERCE",1]],"x":{"irs":{"r":1,"i":["452585472"],"z":["10949"]}}},
 {"s":"GREATER MOUNT CARMEL DELIVERANCE MINISTRIES LOCAL AND INTL","n":[["GREATER MOUNT CARMEL DELIVERANCE MINISTRIES LOCAL AND INTL INC",1]],"x":{"irs":{"r":1,"i":["030541995"],"z":["11213"]}}},
-{"s":"GREATER MT HERMAN INSTITUTIONAL BAPTIST CHURCH","n":[["GREATER MT HERMAN INSTITUTIONAL BAPTIST CHURCH",1]],"x":{"irs":{"r":1,"i":["133028058"],"z":["10459"]}}},
-{"s":"GREATER N Y HEALTH CARE FACILITIES ASSOCIATION INC DIP","n":[["GREATER N Y HEALTH CARE FACILITIES ASSOCIATION INC DIP",1]],"x":{"irs":{"r":1,"i":["133377105"],"z":["10018"]}}},
-{"s":"GREATER N Y LABORERS EMPLOYERS COOPORATION EDUCATION FUND","n":[["GREATER N Y LABORERS & EMPLOYERS COOPORATION & EDUCATION FUND",1]],"x":{"irs":{"r":1,"i":["133988867"],"z":["10018"]}}}
+{"s":"GREATER MT HERMAN INSTITUTIONAL BAPTIST CHURCH","n":[["GREATER MT HERMAN INSTITUTIONAL BAPTIST CHURCH",1]],"x":{"irs":{"r":1,"i":["133028058"],"z":["10459"]}}}
 ]}

@@ -1,6 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":57,"first_ordinal":96352,"entries":[
-{"s":"MISSION COMMUNITY CHURCH","n":[["MISSION COMMUNITY CHURCH INC",1]],"x":{"irs":{"r":1,"i":["471018268"],"z":["12065"]}}},
-{"s":"MISSION COMMUNITY YOUTH CENTER","n":[["MISSION COMMUNITY YOUTH CENTER INC",1]],"x":{"irs":{"r":1,"i":["824306035"],"z":["14701"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":57,"first_ordinal":96356,"entries":[
 {"s":"MISSION COMPASSION","n":[["MISSION COMPASSION INC",1]],"x":{"irs":{"r":1,"i":["332236529"],"z":["11756"]}}},
 {"s":"MISSION CONNECT NETWORK","n":[["MISSION CONNECT NETWORK",1]],"x":{"irs":{"r":1,"i":["424085660"],"z":["11756"]}}},
 {"s":"MISSION CURE","n":[["MISSION CURE INC",1]],"x":{"irs":{"r":1,"i":["843043384"],"z":["10025"]}}},
@@ -1742,5 +1740,7 @@
 {"s":"MOUNT SINAI BOOSTER CLUB","n":[["MOUNT SINAI BOOSTER CLUB INC",1]],"x":{"irs":{"r":1,"i":["262485194"],"z":["11766"]}}},
 {"s":"MOUNT SINAI CHILDRENS CENTER FOUNDATION","n":[["MOUNT SINAI CHILDRENS CENTER FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["223059294"],"z":["10029"]}}},
 {"s":"MOUNT SINAI CHRISTIAN CHURCH","n":[["MOUNT SINAI CHRISTIAN CHURCH INC",1]],"x":{"irs":{"r":1,"i":["133400855"],"z":["10474"]}}},
-{"s":"MOUNT SINAI CHURCH","n":[["MOUNT SINAI CHURCH OF NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["113080306"],"z":["11364"]}}}
+{"s":"MOUNT SINAI CHURCH","n":[["MOUNT SINAI CHURCH OF NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["113080306"],"z":["11364"]}}},
+{"s":"MOUNT SINAI FIRE BAPTIZED HOLINESS CHURCH OF THE AMERICAS","n":[["MOUNT SINAI FIRE BAPTIZED HOLINESS CHURCH OF THE AMERICAS",1]],"x":{"irs":{"r":1,"i":["133938578"],"z":["10701"]}}},
+{"s":"MOUNT SINAI FRIENDS OF THE ARTS","n":[["MOUNT SINAI FRIENDS OF THE ARTS",1]],"x":{"irs":{"r":1,"i":["900340929"],"z":["11766"]}}}
 ]}

@@ -10,9 +10,9 @@
     "land_default": {
       "path": "site/data/land_default_ulurp.json",
       "count_field": 40,
-      "generated_at": "2026-12-04T15:40:03.454Z",
+      "generated_at": "2026-12-06T16:15:16.897Z",
       "bytes": 72409,
-      "sha256": "fe39231ee3adebc87ea255cdd6372af0c1418599bc959be79632441a8855f55a"
+      "sha256": "88d0ef04274e0db1145a7fb393334aa2c0c1c6d3d73dff80fe12f997b0a5d36c"
     },
     "zap_bbl": {
       "path": "site/data/zap_bbl_warehouse_lookup.json",
@@ -35,7 +35,7 @@
     "property_observations": {
       "path": "site/data/property_domain_observations.json",
       "property_count": 133,
-      "sha256": "5cd30e7fb68075c54840ec21f60d9bc507486d23dff0ed23ef6472b0f50b4b22",
+      "sha256": "2b566c6b785c1d02fcd8bccf446dff0dcb890eb3de02099e996fa211353e064b",
       "consulted_for_mapping": false
     }
   },

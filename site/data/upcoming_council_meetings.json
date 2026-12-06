@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.upcoming_council_meetings.v1",
   "schema_version": 1,
-  "generated_at": "2026-12-04T15:49:29.692Z",
+  "generated_at": "2026-12-06T16:22:23.549Z",
   "source": {
     "name": "NYC Council Legistar (authenticated Web API)",
     "dataset": "Events",
@@ -15,40 +15,40 @@
   "discovery": {
     "basis": "shared authenticated Events acquisition of the daily refresh (no additional Events request)",
     "horizon_days": 120,
-    "window_start": "2026-12-04",
-    "window_end": "2027-04-03",
+    "window_start": "2026-12-06",
+    "window_end": "2027-04-05",
     "events_pages": 2,
     "events_page_truncated": false,
     "item_events_max": 60,
     "item_concurrency": 6,
     "agenda_items_per_event_max": 20,
-    "item_events_attempted": 56,
+    "item_events_attempted": 57,
     "item_events_deferred": 0,
     "item_discovery_truncated": false
   },
   "source_health": {
     "status": "healthy",
     "basis": "authenticated-events-acquisition",
-    "observed_at": "2026-12-04T15:49:29.692Z",
-    "events_observed": 389,
-    "last_successful_observation": "2026-12-04T15:49:29.692Z",
-    "upcoming": 56,
-    "standalone": 56,
+    "observed_at": "2026-12-06T16:22:23.549Z",
+    "events_observed": 384,
+    "last_successful_observation": "2026-12-06T16:22:23.549Z",
+    "upcoming": 57,
+    "standalone": 57,
     "exactly_joined": 0,
     "collection_suppressed": 0,
     "truncated": 0
   },
   "counts": {
-    "eligible_events": 56,
-    "meetings": 56,
-    "agenda_items": 130,
-    "agenda_items_observed": 130,
-    "events_with_items": 55,
+    "eligible_events": 57,
+    "meetings": 57,
+    "agenda_items": 134,
+    "agenda_items_observed": 134,
+    "events_with_items": 56,
     "events_no_published_items": 1,
     "events_items_deferred": 0,
     "events_items_unavailable": 0,
     "events_items_truncated": 0,
-    "standalone": 56,
+    "standalone": 57,
     "exactly_joined": 0
   },
   "meetings": [
@@ -104,7 +104,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhaCUw=",
         "last_modified_utc": "2026-11-11T16:37:18.277",
         "agenda_last_published_utc": "2026-11-11T16:37:18.23"
@@ -162,7 +162,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhaCR0=",
         "last_modified_utc": "2026-11-11T16:36:32.243",
         "agenda_last_published_utc": "2026-11-11T16:36:32.193"
@@ -220,7 +220,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhaCOE=",
         "last_modified_utc": "2026-11-11T16:34:37.54",
         "agenda_last_published_utc": "2026-11-11T16:34:37.477"
@@ -301,7 +301,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOha+rM=",
         "last_modified_utc": "2026-11-17T15:40:12.917",
         "agenda_last_published_utc": "2026-11-17T15:40:12.747"
@@ -359,7 +359,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhaCLI=",
         "last_modified_utc": "2026-11-11T16:33:35.76",
         "agenda_last_published_utc": "2026-11-11T16:33:35.667"
@@ -417,7 +417,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhaCIM=",
         "last_modified_utc": "2026-11-11T16:32:42.32",
         "agenda_last_published_utc": "2026-11-11T16:32:42.257"
@@ -475,7 +475,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhfKpE=",
         "last_modified_utc": "2026-12-03T17:21:15.287",
         "agenda_last_published_utc": "2026-12-03T17:21:15.267"
@@ -533,7 +533,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhdbes=",
         "last_modified_utc": "2026-11-25T21:01:22.167",
         "agenda_last_published_utc": "2026-11-25T21:01:22.057"
@@ -591,7 +591,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhfKnc=",
         "last_modified_utc": "2026-12-03T17:20:46.99",
         "agenda_last_published_utc": "2026-12-03T17:20:46.957"
@@ -655,7 +655,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhcEeU=",
         "last_modified_utc": "2026-11-19T20:15:35.98",
         "agenda_last_published_utc": "2026-11-19T20:15:35.927"
@@ -713,7 +713,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhfD/c=",
         "last_modified_utc": "2026-12-03T16:02:54.463",
         "agenda_last_published_utc": "2026-12-03T16:02:54.377"
@@ -771,7 +771,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhfJo8=",
         "last_modified_utc": "2026-12-03T17:08:46.15",
         "agenda_last_published_utc": "2026-12-03T17:08:46.043"
@@ -829,7 +829,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhfKDQ=",
         "last_modified_utc": "2026-12-03T15:55:56.66",
         "agenda_last_published_utc": "2026-12-03T15:55:56.553"
@@ -887,7 +887,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhaB+g=",
         "last_modified_utc": "2026-11-11T16:20:58.727",
         "agenda_last_published_utc": "2026-11-11T16:20:58.573"
@@ -945,7 +945,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOg7rKU=",
         "last_modified_utc": "2026-06-01T17:28:30.67",
         "agenda_last_published_utc": "2026-06-01T17:28:30.657"
@@ -1009,7 +1009,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOheYzM=",
         "last_modified_utc": "2026-12-01T15:42:55.713",
         "agenda_last_published_utc": "2026-12-01T15:42:55.577"
@@ -1073,7 +1073,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhezYE=",
         "last_modified_utc": "2026-12-02T21:14:39.113",
         "agenda_last_published_utc": "2026-12-02T21:14:38.947"
@@ -1137,7 +1137,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOha2N0=",
         "last_modified_utc": "2026-11-16T19:51:45.71",
         "agenda_last_published_utc": "2026-11-16T19:51:45.55"
@@ -1286,7 +1286,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhfPTw=",
         "last_modified_utc": "2026-12-03T21:03:26.34",
         "agenda_last_published_utc": "2026-12-03T21:03:26.137"
@@ -1350,7 +1350,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhY3dQ=",
         "last_modified_utc": "2026-11-05T14:31:16.23",
         "agenda_last_published_utc": "2026-11-05T14:31:16.073"
@@ -1414,7 +1414,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhZFz0=",
         "last_modified_utc": "2026-11-06T16:20:45.217",
         "agenda_last_published_utc": "2026-11-06T16:20:45.087"
@@ -1454,7 +1454,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhZ04M=",
         "last_modified_utc": "2026-11-10T19:02:13.97",
         "agenda_last_published_utc": "2026-11-10T19:01:11.54"
@@ -1512,7 +1512,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhccGA=",
         "last_modified_utc": "2026-11-20T17:15:45.407",
         "agenda_last_published_utc": "2026-11-20T17:15:45.377"
@@ -1570,7 +1570,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhccEo=",
         "last_modified_utc": "2026-11-20T17:15:22.353",
         "agenda_last_published_utc": "2026-11-20T17:15:22.333"
@@ -1628,7 +1628,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhccDQ=",
         "last_modified_utc": "2026-11-20T17:14:45.807",
         "agenda_last_published_utc": "2026-11-20T17:14:45.66"
@@ -1737,7 +1737,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhc8Vk=",
         "last_modified_utc": "2026-11-24T15:40:22.457",
         "agenda_last_published_utc": "2026-11-24T15:40:22.3"
@@ -1846,7 +1846,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhc8Vo=",
         "last_modified_utc": "2026-11-24T15:40:41.643",
         "agenda_last_published_utc": "2026-11-24T15:40:41.61"
@@ -1910,7 +1910,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhcj/c=",
         "last_modified_utc": "2026-11-20T20:19:36.15",
         "agenda_last_published_utc": "2026-11-20T20:19:36.093"
@@ -2059,7 +2059,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhelr0=",
         "last_modified_utc": "2026-12-01T21:42:26.28",
         "agenda_last_published_utc": "2026-12-01T21:42:26.183"
@@ -2134,7 +2134,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhYmGY=",
         "last_modified_utc": "2026-11-02T16:56:51.7",
         "agenda_last_published_utc": "2026-11-02T16:56:51.553"
@@ -2209,7 +2209,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhYmKw=",
         "last_modified_utc": "2026-11-02T16:57:34.15",
         "agenda_last_published_utc": "2026-11-02T16:57:34.087"
@@ -2273,7 +2273,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOha1o4=",
         "last_modified_utc": "2026-11-16T19:04:34.44",
         "agenda_last_published_utc": "2026-11-16T19:04:34.347"
@@ -2337,7 +2337,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOheVzQ=",
         "last_modified_utc": "2026-11-30T21:25:07.613",
         "agenda_last_published_utc": "2026-11-30T21:25:07.077"
@@ -2412,7 +2412,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhdA3Y=",
         "last_modified_utc": "2026-11-24T17:28:35.31",
         "agenda_last_published_utc": "2026-11-24T17:28:35.213"
@@ -2487,7 +2487,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhdAsg=",
         "last_modified_utc": "2026-11-24T17:27:47.79",
         "agenda_last_published_utc": "2026-11-24T17:27:47.76"
@@ -2636,7 +2636,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhfPcM=",
         "last_modified_utc": "2026-12-03T21:08:10.773",
         "agenda_last_published_utc": "2026-12-03T21:08:10.737"
@@ -2687,11 +2687,45 @@
               "name": null,
               "passed_flag": null
             }
+          },
+          {
+            "agenda_item_id": "445190",
+            "agenda_number": null,
+            "title": "Resolution declaring September 19 as Iota Phi Theta Day in the City of New York to honor the fraternity’s continuing legacy of community engagement",
+            "body_text": null,
+            "matter": {
+              "matter_id": "79387",
+              "matter_file": "Res 0657-2026",
+              "matter_name": "Declaring September 19 as Iota Phi Theta Day.",
+              "matter_type": "Resolution",
+              "matter_status": "Committee"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          },
+          {
+            "agenda_item_id": "445191",
+            "agenda_number": null,
+            "title": "Resolution affirming New York City’s support for Canada, the contributions of Canadian New Yorkers, and the beneficial relationship between New York City and Canada",
+            "body_text": null,
+            "matter": {
+              "matter_id": "79449",
+              "matter_file": "Res 0667-2026",
+              "matter_name": "Affirming New York City’s support for Canada, the contributions of Canadian New Yorkers, and the beneficial relationship between New York City and Canada.",
+              "matter_type": "Resolution",
+              "matter_status": "Committee"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
           }
         ],
-        "observed_items": 1,
-        "published_items": 1,
-        "search_text": "Oversight - Examining NYC’s Cultural Diplomacy Efforts. | T2026-2717"
+        "observed_items": 3,
+        "published_items": 3,
+        "search_text": "Oversight - Examining NYC’s Cultural Diplomacy Efforts. | T2026-2717 | Resolution declaring September 19 as Iota Phi Theta Day in the City of New York to honor the fraternity’s continuing legacy of community engagement | Declaring September 19 as Iota Phi Theta Day. | Res 0657-2026 | Resolution affirming New York City’s support for Canada, the contributions of Canadian New Yorkers, and the beneficial relationship between New York City and Canada | Affirming New York City’s support for Canada, the contributions of Canadian New Yorkers, and the beneficial relationship between New York City and Canada. | Res 0667-2026"
       },
       "city_record_notice": {
         "matched_in_window": false,
@@ -2700,10 +2734,10 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
-        "row_version": "AAAAAOhY3co=",
-        "last_modified_utc": "2026-11-05T14:38:55.797",
-        "agenda_last_published_utc": "2026-11-05T14:38:55.763"
+        "observed_at": "2026-12-06T16:22:23.549Z",
+        "row_version": "AAAAAOhfgTY=",
+        "last_modified_utc": "2026-12-04T22:05:11.673",
+        "agenda_last_published_utc": "2026-12-04T22:05:11.627"
       }
     },
     {
@@ -2755,7 +2789,7 @@
           {
             "agenda_item_id": "443997",
             "agenda_number": null,
-            "title": "Jointly with the Committee on Hospitals",
+            "title": "Jointly with the Committee on Hospitals and the Committee on Technology",
             "body_text": null,
             "matter": null,
             "action": {
@@ -2766,7 +2800,7 @@
         ],
         "observed_items": 2,
         "published_items": 2,
-        "search_text": "Oversight - The Use of Artificial Intelligence in Public Health and Healthcare. | T2026-2799 | Jointly with the Committee on Hospitals"
+        "search_text": "Oversight - The Use of Artificial Intelligence in Public Health and Healthcare. | T2026-2799 | Jointly with the Committee on Hospitals and the Committee on Technology"
       },
       "city_record_notice": {
         "matched_in_window": false,
@@ -2775,10 +2809,10 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
-        "row_version": "AAAAAOhZFZU=",
-        "last_modified_utc": "2026-11-06T15:48:56.497",
-        "agenda_last_published_utc": "2026-11-06T15:48:56.403"
+        "observed_at": "2026-12-06T16:22:23.549Z",
+        "row_version": "AAAAAOhfgMU=",
+        "last_modified_utc": "2026-12-04T22:01:33.733",
+        "agenda_last_published_utc": "2026-12-04T22:01:33.703"
       }
     },
     {
@@ -2830,7 +2864,7 @@
           {
             "agenda_item_id": "443999",
             "agenda_number": null,
-            "title": "Jointly with the Committee on Health",
+            "title": "Jointly with the Committee on Health and the Committee on Technology",
             "body_text": null,
             "matter": null,
             "action": {
@@ -2841,7 +2875,7 @@
         ],
         "observed_items": 2,
         "published_items": 2,
-        "search_text": "Oversight - The Use of Artificial Intelligence in Public Health and Healthcare. | T2026-2800 | Jointly with the Committee on Health"
+        "search_text": "Oversight - The Use of Artificial Intelligence in Public Health and Healthcare. | T2026-2800 | Jointly with the Committee on Health and the Committee on Technology"
       },
       "city_record_notice": {
         "matched_in_window": false,
@@ -2850,10 +2884,10 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
-        "row_version": "AAAAAOhZFbY=",
-        "last_modified_utc": "2026-11-06T15:49:32.437",
-        "agenda_last_published_utc": "2026-11-06T15:49:32.42"
+        "observed_at": "2026-12-06T16:22:23.549Z",
+        "row_version": "AAAAAOhfgKI=",
+        "last_modified_utc": "2026-12-04T22:00:13.303",
+        "agenda_last_published_utc": "2026-12-04T22:00:13.237"
       }
     },
     {
@@ -3016,10 +3050,85 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhezL0=",
         "last_modified_utc": "2026-12-02T21:10:10.86",
         "agenda_last_published_utc": "2026-12-02T21:10:10.78"
+      }
+    },
+    {
+      "meeting_id": "meeting:nyc_legistar_events:22929",
+      "identity": {
+        "source_system": "nyc_legistar_events",
+        "event_id": "22929",
+        "event_guid": "A94B7CB4-2982-4C8F-B42C-1E18F29770FF"
+      },
+      "governing_body": {
+        "name": "Committee on Technology",
+        "body_id": "5213"
+      },
+      "date": "2026-12-11",
+      "wall_time": "2026-12-11T10:00:00",
+      "time_zone": "America/New_York",
+      "venue": {
+        "address": "250 Broadway - 8th Floor - Hearing Room 3"
+      },
+      "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22929&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+      "agenda_status": "Final",
+      "documents": [
+        {
+          "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22929_A_Committee_on_Technology_26-12-11_Committee_Agenda.pdf",
+          "name": "Agenda",
+          "category": "Agenda"
+        }
+      ],
+      "agenda": {
+        "status": "items",
+        "items": [
+          {
+            "agenda_item_id": "445188",
+            "agenda_number": null,
+            "title": "Oversight - The Use of Artificial Intelligence in Public Health and Healthcare.",
+            "body_text": null,
+            "matter": {
+              "matter_id": "79933",
+              "matter_file": "T2026-2980",
+              "matter_name": "Oversight - The Use of Artificial Intelligence in Public Health and Healthcare.",
+              "matter_type": "Oversight",
+              "matter_status": "Committee"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          },
+          {
+            "agenda_item_id": "445189",
+            "agenda_number": null,
+            "title": "Jointly with the Committee on Health and the Committee on Hospitals",
+            "body_text": null,
+            "matter": null,
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          }
+        ],
+        "observed_items": 2,
+        "published_items": 2,
+        "search_text": "Oversight - The Use of Artificial Intelligence in Public Health and Healthcare. | T2026-2980 | Jointly with the Committee on Health and the Committee on Hospitals"
+      },
+      "city_record_notice": {
+        "matched_in_window": false,
+        "request_id": null,
+        "method": null
+      },
+      "source_receipt": {
+        "source_system": "nyc_legistar_events",
+        "observed_at": "2026-12-06T16:22:23.549Z",
+        "row_version": "AAAAAOhfgHY=",
+        "last_modified_utc": "2026-12-04T21:58:48.417",
+        "agenda_last_published_utc": "2026-12-04T21:58:48.277"
       }
     },
     {
@@ -3165,7 +3274,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhe0TU=",
         "last_modified_utc": "2026-12-02T21:04:59.167",
         "agenda_last_published_utc": "2026-12-02T21:04:58.86"
@@ -3280,7 +3389,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhevkI=",
         "last_modified_utc": "2026-12-02T20:34:42.903",
         "agenda_last_published_utc": "2026-12-02T20:34:42.777"
@@ -3298,10 +3407,10 @@
         "body_id": "5294"
       },
       "date": "2026-12-10",
-      "wall_time": "2026-12-10T10:00:00",
+      "wall_time": "2026-12-10T11:00:00",
       "time_zone": "America/New_York",
       "venue": {
-        "address": "250 Broadway - 8th Floor - Hearing Room 2"
+        "address": "250 Broadway - 8th Floor - Hearing Room 3"
       },
       "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22865&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
       "agenda_status": "Final",
@@ -3389,10 +3498,10 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
-        "row_version": "AAAAAOhc6aQ=",
-        "last_modified_utc": "2026-11-24T14:39:06.743",
-        "agenda_last_published_utc": "2026-11-24T14:39:06.717"
+        "observed_at": "2026-12-06T16:22:23.549Z",
+        "row_version": "AAAAAOhfcbc=",
+        "last_modified_utc": "2026-12-04T18:07:52.95",
+        "agenda_last_published_utc": "2026-12-04T18:07:52.92"
       }
     },
     {
@@ -3407,10 +3516,10 @@
         "body_id": "4"
       },
       "date": "2026-12-10",
-      "wall_time": "2026-12-10T10:00:00",
+      "wall_time": "2026-12-10T11:00:00",
       "time_zone": "America/New_York",
       "venue": {
-        "address": "250 Broadway - 8th Floor - Hearing Room 2"
+        "address": "250 Broadway - 8th Floor - Hearing Room 3"
       },
       "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22866&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
       "agenda_status": "Final",
@@ -3498,10 +3607,10 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
-        "row_version": "AAAAAOhc6WU=",
-        "last_modified_utc": "2026-11-24T14:38:24.733",
-        "agenda_last_published_utc": "2026-11-24T14:38:24.627"
+        "observed_at": "2026-12-06T16:22:23.549Z",
+        "row_version": "AAAAAOhfcZw=",
+        "last_modified_utc": "2026-12-04T18:07:34.717",
+        "agenda_last_published_utc": "2026-12-04T18:07:34.687"
       }
     },
     {
@@ -3516,10 +3625,10 @@
         "body_id": "5314"
       },
       "date": "2026-12-10",
-      "wall_time": "2026-12-10T10:00:00",
+      "wall_time": "2026-12-10T11:00:00",
       "time_zone": "America/New_York",
       "venue": {
-        "address": "250 Broadway - 8th Floor - Hearing Room 2"
+        "address": "250 Broadway - 8th Floor - Hearing Room 3"
       },
       "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22867&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
       "agenda_status": "Final",
@@ -3607,10 +3716,10 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
-        "row_version": "AAAAAOhc6eM=",
-        "last_modified_utc": "2026-11-24T14:39:36.353",
-        "agenda_last_published_utc": "2026-11-24T14:39:36.3"
+        "observed_at": "2026-12-06T16:22:23.549Z",
+        "row_version": "AAAAAOhfcYE=",
+        "last_modified_utc": "2026-12-04T18:07:12.99",
+        "agenda_last_published_utc": "2026-12-04T18:07:12.867"
       }
     },
     {
@@ -3671,7 +3780,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOha1o8=",
         "last_modified_utc": "2026-11-16T19:00:58.18",
         "agenda_last_published_utc": "2026-11-16T19:00:58.067"
@@ -3746,7 +3855,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhcsEo=",
         "last_modified_utc": "2026-11-23T16:06:08.31",
         "agenda_last_published_utc": "2026-11-23T16:06:08.187"
@@ -3821,7 +3930,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhcsGs=",
         "last_modified_utc": "2026-11-23T16:06:38.21",
         "agenda_last_published_utc": "2026-11-23T16:06:38.17"
@@ -3930,7 +4039,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhc8iU=",
         "last_modified_utc": "2026-11-24T15:46:58.783",
         "agenda_last_published_utc": "2026-11-24T15:46:58.633"
@@ -4039,7 +4148,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhc8sU=",
         "last_modified_utc": "2026-11-24T15:49:04.357",
         "agenda_last_published_utc": "2026-11-24T15:49:04.31"
@@ -4103,7 +4212,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhaqdw=",
         "last_modified_utc": "2026-11-13T19:58:55.743",
         "agenda_last_published_utc": "2026-11-13T19:58:55.657"
@@ -4184,7 +4293,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhbdzI=",
         "last_modified_utc": "2026-11-18T18:55:32.1",
         "agenda_last_published_utc": "2026-11-18T18:55:32.053"
@@ -4276,7 +4385,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhbdN8=",
         "last_modified_utc": "2026-11-18T18:35:33.45",
         "agenda_last_published_utc": "2026-11-18T18:35:33.417"
@@ -4368,7 +4477,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhbdLw=",
         "last_modified_utc": "2026-11-18T18:35:04.81",
         "agenda_last_published_utc": "2026-11-18T18:35:04.73"
@@ -4619,7 +4728,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhe1Vg=",
         "last_modified_utc": "2026-12-02T22:09:43.097",
         "agenda_last_published_utc": "2026-12-02T22:09:42.91"
@@ -4683,7 +4792,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-04T15:49:29.692Z",
+        "observed_at": "2026-12-06T16:22:23.549Z",
         "row_version": "AAAAAOhaZ3s=",
         "last_modified_utc": "2026-11-12T20:29:37.31",
         "agenda_last_published_utc": "2026-11-12T20:29:37.263"

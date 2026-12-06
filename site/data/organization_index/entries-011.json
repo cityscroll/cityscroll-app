@@ -1,7 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":11,"first_ordinal":18305,"entries":[
-{"s":"BLACK HALL DENTAL","n":[["BLACK HALL DENTAL PC",1]],"x":{"irs":{"r":1,"i":["873777395"],"z":["11590"]}}},
-{"s":"BLACK HAMMER CONSTRUCTION","n":[["Black Hammer Construction Inc.",1]],"x":{"sbs":{"r":1,"i":["11000"],"z":["11413"],"p":["MBE"]}}},
-{"s":"BLACK HAWK","n":[["Black Hawk Inc.",1]],"x":{"dol":{"r":1,"i":["24-64JY6-CR"],"z":["11801"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":11,"first_ordinal":18308,"entries":[
 {"s":"BLACK HAWK FIRE SUPPRESSION","n":[["BLACK HAWK FIRE SUPPRESSION, LLC",1]],"x":{"dol":{"r":1,"i":["25-64KZ5-CR"],"z":["12550"]}}},
 {"s":"BLACK HAWK RESTORATION","n":[["Black Hawk Restoration Inc",1]],"x":{"dol":{"r":1,"i":["25-6HO3Z-CR"],"z":["11385"]}}},
 {"s":"BLACK HEALTH CONNECT","n":[["BLACK HEALTH CONNECT INC",1]],"x":{"irs":{"r":1,"i":["874786768"],"z":["11234"]}}},
@@ -145,7 +142,7 @@
 {"s":"BLACKPOOL SPORTS CLUB NORTH AMERICA","n":[["BLACKPOOL SPORTS CLUB NORTH AMERICA INC",1]],"x":{"irs":{"r":1,"i":["882738991"],"z":["11420"]}}},
 {"s":"BLACKROCK CONSTRUCTION GROUP","n":[["BLACKROCK CONSTRUCTION GROUP INC",1],["Blackrock Construction Group Inc",1],["Blackrock Construction Group Inc.",1]],"x":{"sbs":{"r":1,"i":["326113"],"z":["11235"],"p":["MBE","WBE"]},"dol":{"r":1,"i":["26-6797Y-CR"],"z":["11235"]},"sca":{"r":1,"i":["BLACKROCK CONSTRUCTION GROUP INC"],"z":["11235"]}}},
 {"s":"BLACKROCK FINANCIAL MANAGEMENT","n":[["BlackRock Financial Management Inc.",4],["BlackRock Financial Management, Inc.",4],["BlackRock Financial Management Inc",3],["BLACKROCK FINANCIAL MANAGEMENT INC",1]],"x":{"ocp":{"r":11,"a":59955185.41,"l":"2023-07-10","c":11,"i":["20230703129","20210921117","20200428022","20151117019","20151112027"]},"dbe":{"r":1,"i":["BLACKROCK FINANCIAL MANAGEMENT INC"]}}},
-{"s":"BLACKROCK FINANCIAL MGMT","n":[["BLACKROCK FINANCIAL MGMT INC",3],["BlackRock Financial MGMT, Inc.",1],["Blackrock Financial Mgmt , Inc",1]],"x":{"ocp":{"r":3,"a":9306000,"l":"2020-07-20","i":["20200713111","20190827017","20060210030"]},"cbr":{"r":2,"a":16765904.41,"l":"2025-11-13","i":["CT101520261405207","CT101520251416352"],"m":["Non-M/WBE"]}}},
+{"s":"BLACKROCK FINANCIAL MGMT","n":[["BLACKROCK FINANCIAL MGMT INC",5],["BlackRock Financial MGMT, Inc.",1],["Blackrock Financial Mgmt , Inc",1]],"x":{"ocp":{"r":3,"a":9306000,"l":"2020-07-20","i":["20200713111","20190827017","20060210030"]},"cbr":{"r":3,"a":17739652.41,"l":"2026-12-04","i":["CT101520270000017","CT101520261405207","CT101520251416352"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-12-04","i":["CT101520270000017"],"m":["Non-M/WBE"]}}},
 {"s":"BLACKROCK INSTITUTIONAL TRUST","n":[["BLACKROCK INSTITUTIONAL TRUST",1]],"x":{"ocp":{"r":1,"a":3250000,"l":"2013-12-26","i":["20131219011"]}}},
 {"s":"BLACKROCK INSTITUTIONAL TRUST CO N A","n":[["BLACKROCK INSTITUTIONAL TRUST CO. N.A.",1]],"x":{"ocp":{"r":1,"a":2326000,"l":"2011-11-09","i":["20111101013"]}}},
 {"s":"BLACKROCK INSTITUTIONAL TRUST CO NA","n":[["Blackrock Institutional Trust Co Na",4],["BlackRock Institutional Trust, CO NA",1]],"x":{"ocp":{"r":5,"a":25156000,"l":"2017-04-26","i":["20170419016","20170322023","20170313012","20141105001","20110902007"]}}},
@@ -1700,5 +1697,7 @@
 {"s":"BRASS CITY MEDIA","n":[["Brass City Media Inc",4],["Brass City Media, Inc.",1]],"x":{"ocp":{"r":1,"a":247500,"l":"2026-05-05","i":["20260429011"]},"cbr":{"r":1,"a":247500,"l":"2026-04-28","i":["CT106920268805884"],"m":["Black American"]},"ppt":{"r":1,"a":247500,"l":"2026-04-28","i":["CT1-069-20268805884"]},"cbv":{"r":1,"l":"2026-04-28","i":["CT106920268805884"],"m":["Black American"]},"sbs":{"r":1,"i":["11092"],"z":["11238"],"p":["MBE","WBE"]}}},
 {"s":"BRASS FOUNDATION","n":[["BRASS FOUNDATION INCORPORATED",1]],"x":{"irs":{"r":1,"i":["873790352"],"z":["14214"]}}},
 {"s":"BRAUN FAMILY FOUNDATION","n":[["BRAUN FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["133932398"],"z":["10018"]}}},
-{"s":"BRAUNSCHEIDEL LGS","d":[["Braunscheidel LGS Inc",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-6HEFX-CR"],"z":["14031"]}}}
+{"s":"BRAUNSCHEIDEL LGS","d":[["Braunscheidel LGS Inc",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["25-6HEFX-CR"],"z":["14031"]}}},
+{"s":"BRAUNSCHEIDEL LGS PROPERTY SERVICES","n":[["BRAUNSCHEIDEL LGS PROPERTY SERVICES, INC.",1]],"x":{"dol":{"r":1,"i":["25-6HEFX-CR"],"z":["14031"]}}},
+{"s":"BRAUNSTEIN CHARITABLE FOUNDATION","n":[["BRAUNSTEIN CHARITABLE FOUNDATION LTD",1]],"x":{"irs":{"r":1,"i":["392964857"],"z":["12207"]}}}
 ]}

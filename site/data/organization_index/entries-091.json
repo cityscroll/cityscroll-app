@@ -1,4 +1,10 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":91,"first_ordinal":153292,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":91,"first_ordinal":153289,"entries":[
+{"s":"VISITING NURSE SERVICE OF NEW YORK HOMECARE II","n":[["VISITING NURSE SERVICE OF NEW YORK HOMECARE II",39],["Visiting Nurse Service Of  New York Homecare II",1]],"x":{"ocp":{"r":27,"a":265335260.14,"l":"2024-02-27","c":27,"i":["20240221108","20230612137","20220817107","20220728109","20220722111"]},"cbr":{"r":6,"a":4879700,"l":"2025-06-07","c":6,"i":["CT181620258807131","CT112520258805004","CT126020258802758","CT126020258802787","CT126020258802819"],"m":["Non-M/WBE"]},"ppt":{"r":7,"a":47944346,"l":"2024-02-20","c":7,"i":["CT1-816-20248803111","CT1-816-20238800293","CT1-816-20238800291","CT1-816-20238800422","CT1-816-20228800199"]}}},
+{"s":"VISITING NURSE SERVICE OF NEW YORK HOMECARE II DBA VISITING NURSE SERVICE","n":[["Visiting Nurse Service of New York Homecare II dba Visiting Nurse Service of New York",2]],"x":{"ocp":{"r":2,"a":560000,"l":"2020-12-31","i":["20201224104","20180806030"]}}},
+{"s":"VISITING NURSE SERVICE OF NEW YORK HOMECARE LI","n":[["Visiting Nurse Service Of New York Homecare LI",1]],"x":{"ocp":{"r":1,"a":728400,"l":"2014-08-29","i":["20140822026"]}}},
+{"s":"VISITING NURSE SERVICE OF NEW YORK HOSPICE","n":[["VISITING NURSE SERVICE OF NEW YORK HOSPICE",1]],"x":{"irs":{"r":1,"i":["300006817"],"z":["10017"]}}},
+{"s":"VISITING NURSE SERVICE OR NEW YORK HOME CARE","n":[["Visiting Nurse Service or New York Home Care, Inc.",1]],"x":{"ocp":{"r":1,"a":14349915,"l":"2013-03-29","i":["20130322008"]}}},
+{"s":"VISITING NURSE SERVICES","n":[["Visiting Nurse Services Of NY",1]],"x":{"ocp":{"r":1,"a":33599933,"l":"2004-07-28","i":["20040721016"]}}},
 {"s":"VISITING NURSE SERVICES IN WESTCHESTER","n":[["VISITING NURSE SERVICES IN WESTCHESTER INC",1]],"x":{"irs":{"r":1,"i":["132601443"],"z":["10605"]}}},
 {"s":"VISITING NURSE SERVICES OF NEW YORK HOME CARE","n":[["VISITING NURSE SERVICES OF NEW YORK HOME CARE",4]],"x":{"ocp":{"r":4,"a":2273135,"l":"2007-08-03","i":["20070727022","20050928009","20040802004","20040329036"]}}},
 {"s":"VISITING NURSES ASSOCIATION OF BROOKLYN","n":[["VISITING NURSES ASSOCIATION OF BROOKLYN",1]],"x":{"ocp":{"r":1,"a":668132,"l":"2004-07-07","i":["20040630015"]}}},
@@ -227,7 +233,7 @@
 {"s":"VOICES HEARD FOUNDATION","n":[["VOICES HEARD FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["824616584"],"z":["10314"]}}},
 {"s":"VOICES IN CONTEMPORARY ART","n":[["VOICES IN CONTEMPORARY ART",1]],"x":{"irs":{"r":1,"i":["371585169"],"z":["10004"]}}},
 {"s":"VOICES IN THE HEIGHTS","n":[["VOICES IN THE HEIGHTS INC",1]],"x":{"irs":{"r":1,"i":["852120159"],"z":["10001"]}}},
-{"s":"VOICES INTERNATIONAL PUBLICATIONS","n":[["VOICES INTERNATIONAL PUBLICATIONS INC",5],["Voices International Publications Inc",1]],"x":{"cbr":{"r":3,"a":75000,"l":"2025-12-05","i":["CT104020263061625","CT104020253066568","CT104020253024674"],"m":["Black American"]},"cbv":{"r":1,"l":"2025-12-05","i":["CT104020263061625"],"m":["Black American"]},"dbe":{"r":1,"i":["VOICES INTERNATIONAL PUBLICATIONS INC"]},"sbs":{"r":1,"i":["104373"],"z":["11412"],"p":["MBE","WBE"]}}},
+{"s":"VOICES INTERNATIONAL PUBLICATIONS","n":[["VOICES INTERNATIONAL PUBLICATIONS INC",4],["Voices International Publications Inc",1]],"x":{"cbr":{"r":3,"a":75000,"l":"2025-12-05","i":["CT104020263061625","CT104020253066568","CT104020253024674"],"m":["Black American"]},"dbe":{"r":1,"i":["VOICES INTERNATIONAL PUBLICATIONS INC"]},"sbs":{"r":1,"i":["104373"],"z":["11412"],"p":["MBE","WBE"]}}},
 {"s":"VOICES OF A PEOPLES HISTORY OF THEUNITED STATES","n":[["VOICES OF A PEOPLES HISTORY OF THEUNITED STATES",1]],"x":{"irs":{"r":1,"i":["260738341"],"z":["11201"]}}},
 {"s":"VOICES OF ASCENSION","n":[["VOICES OF ASCENSION INC",1]],"x":{"irs":{"r":1,"i":["133668472"],"z":["10011"]}}},
 {"s":"VOICES OF COMMUNITY ACTIVISTS LEADERS (VOCAL NY)","n":[["VOICES OF COMMUNITY ACTIVISTS & LEADERS (VOCAL NY) INC.",1]],"x":{"dbe":{"r":1,"i":["VOICES OF COMMUNITY ACTIVISTS & LEADERS (VOCAL NY) INC."]}}},
@@ -1695,17 +1701,5 @@
 {"s":"WE GAT AH YUH BAC","n":[["WE GAT AH YUH BAC CORP",1]],"x":{"irs":{"r":1,"i":["820613556"],"z":["11419"]}}},
 {"s":"WE GOT GAMES \"WITH A MESSAGE\"","n":[["WE GOT GAMES \"WITH A MESSAGE\"",12]],"x":{"cbr":{"r":8,"a":200000,"l":"2026-08-19","c":8,"i":["CT104020273006595","CT104020263114741","CT104020263112908","CT104020263086648","CT104020263023273"],"m":["Black American"]},"cbv":{"r":4,"l":"2026-08-19","i":["CT104020273006595","CT104020263114741","CT104020263112908","CT104020263086648"],"m":["Black American"]}}},
 {"s":"WE GOT GAMES WITH A MESSAGE","n":[["WE GOT GAMES WITH A MESSAGE INC",1],["We Got Games with a Message Inc.",1]],"x":{"dbe":{"r":1,"i":["WE GOT GAMES WITH A MESSAGE INC"]},"sbs":{"r":1,"i":["362069"],"z":["11704"],"p":["MBE"]}}},
-{"s":"WE GOT NEXT SPORTS","n":[["We Got Next Sports Inc",3],["WE GOT NEXT SPORTS INC",1]],"x":{"ocp":{"r":1,"a":3159000,"l":"2026-10-08","i":["20261002015"]},"cbr":{"r":1,"a":3159000,"l":"2026-10-01","i":["CT126020278802281"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-10-01","i":["CT126020278802281"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["852033219"],"z":["10474"]}}},
-{"s":"WE GOT THE POWER INTL CHURCH","n":[["WE GOT THE POWER INTL CHURCH INC",1]],"x":{"irs":{"r":1,"i":["421727694"],"z":["11428"]}}},
-{"s":"WE GOT US NOW","n":[["WE GOT US NOW INC",1]],"x":{"irs":{"r":1,"i":["364819384"],"z":["10003"]}}},
-{"s":"WE GROW NYC","n":[["WE GROW NYC",1]],"x":{"irs":{"r":1,"i":["922659814"],"z":["11230"]}}},
-{"s":"WE GROW TOGETHER","n":[["WE GROW TOGETHER",5]],"x":{"cbr":{"r":3,"a":75000,"l":"2026-10-08","i":["CT104020273022429","CT104020273000737","CT104020253058553"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-10-08","i":["CT104020273022429","CT104020273000737"],"m":["Non-M/WBE"]}}},
-{"s":"WE HAVE A DREAM GLOVES UP GUNS DOWN","n":[["WE HAVE A DREAM GLOVES UP GUNS DOWN",1]],"x":{"irs":{"r":1,"i":["923644877"],"z":["14211"]}}},
-{"s":"WE HAVE STORIES","n":[["WE HAVE STORIES",1]],"x":{"irs":{"r":1,"i":["824284085"],"z":["11101"]}}},
-{"s":"WE HEAR YOU","n":[["WE HEAR YOU",1]],"x":{"irs":{"r":1,"i":["923746980"],"z":["11758"]}}},
-{"s":"WE I M P A C T","n":[["WE I M P A C T INC",1]],"x":{"irs":{"r":1,"i":["883596859"],"z":["11577"]}}},
-{"s":"WE INSPIRE","n":[["WE INSPIRE INC",1]],"x":{"irs":{"r":1,"i":["992398630"],"z":["11020"]}}},
-{"s":"WE LEAD BY EXAMPLE","n":[["WE LEAD BY EXAMPLE INC",1]],"x":{"irs":{"r":1,"i":["922646964"],"z":["11772"]}}},
-{"s":"WE LOOK IN THE MIRROR","n":[["WE LOOK IN THE MIRROR INC",1]],"x":{"irs":{"r":1,"i":["922107592"],"z":["11210"]}}},
-{"s":"WE LOVE HEROES","n":[["WE LOVE HEROES",1]],"x":{"irs":{"r":1,"i":["880588972"],"z":["10009"]}}}
+{"s":"WE GOT NEXT SPORTS","n":[["We Got Next Sports Inc",3],["WE GOT NEXT SPORTS INC",1]],"x":{"ocp":{"r":1,"a":3159000,"l":"2026-10-08","i":["20261002015"]},"cbr":{"r":1,"a":3159000,"l":"2026-10-01","i":["CT126020278802281"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-10-01","i":["CT126020278802281"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["852033219"],"z":["10474"]}}}
 ]}

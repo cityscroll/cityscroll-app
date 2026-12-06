@@ -1,4 +1,7 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":68,"first_ordinal":114847,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":68,"first_ordinal":114847,"entries":[
+{"s":"PODIATRY SOCIETY OF THE STATE","n":[["PODIATRY SOCIETY OF THE STATE OF NEW YORK",1]],"x":{"irs":{"r":1,"i":["061179217"],"z":["10018"]}}},
+{"s":"PODOWON PRESBYTERIAN CHURCH","n":[["PODOWON PRESBYTERIAN CHURCH OF NEW YORK",1]],"x":{"irs":{"r":1,"i":["112842068"],"z":["11361"]}}},
+{"s":"PODRAZIL PAVING","d":[["Podrazil Paving",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["26-69FC4-CR"],"z":["13833"]}}},
 {"s":"POESTENKILL CHRISTIAN CHURCH","n":[["POESTENKILL CHRISTIAN CHURCH",1]],"x":{"irs":{"r":1,"i":["222537924"],"z":["12140"]}}},
 {"s":"POESTENKILL ELEMENTARY PTO","n":[["POESTENKILL ELEMENTARY PTO INC",1]],"x":{"irs":{"r":1,"i":["422847297"],"z":["12140"]}}},
 {"s":"POESTENKILL FIRE","n":[["POESTENKILL FIRE COMPANY",1]],"x":{"irs":{"r":1,"i":["146101922"],"z":["12140"]}}},
@@ -1624,8 +1627,5 @@
 {"s":"PRIVATE EQUITY WOMEN INVESTOR NETWORKS","n":[["PRIVATE EQUITY WOMEN INVESTOR NETWORKS INC",1]],"x":{"irs":{"r":1,"i":["264795837"],"z":["10011"]}}},
 {"s":"PRIVATE LABEL MANUFACTURERS ASSOCIATION","n":[["PRIVATE LABEL MANUFACTURERS ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["133010662"],"z":["10017"]}}},
 {"s":"PRIVATE SANITATION UNION-813 INSURANCE TRUST FUND","n":[["PRIVATE SANITATION UNION-813 INSURANCE TRUST FUND",1]],"x":{"irs":{"r":1,"i":["135603868"],"z":["11101"]}}},
-{"s":"PRIVATE SECURITY PROTECTION SERVICES","n":[["PRIVATE SECURITY PROTECTION SERVICES INC",4],["Private Security Protection Services, Inc",1],["Private Security Protection Services, Inc.",1]],"x":{"ocp":{"r":1,"a":1456662,"l":"2024-11-15","i":["20241107031"]},"cbr":{"r":1,"a":1456662.49,"l":"2024-11-07","i":["CT185820258803767"],"m":["Black American"]},"ppt":{"r":1,"a":1456662.49,"l":"2024-11-07","i":["CT1-858-20258803767"]},"dbe":{"r":1,"i":["PRIVATE SECURITY PROTECTION SERVICES INC"]},"sbs":{"r":1,"i":["293995"],"z":["10025"],"p":["MBE"]},"dol":{"r":1,"i":["26-69TXE-CR"],"z":["10025"]}}},
-{"s":"PRIVATE THEATER","n":[["PRIVATE THEATER CORP",1]],"x":{"irs":{"r":1,"i":["133018531"],"z":["10025"]}}},
-{"s":"PRIVATE TRANSPORTATION","n":[["PRIVATE TRANSPORTATION CORPORATION",1]],"x":{"ocp":{"r":1,"a":248116.4,"l":"2011-07-28","i":["20110721008"]}}},
-{"s":"PRIVATE TUTOR FOUNDATION","n":[["PRIVATE TUTOR FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["611620448"],"z":["10602"]}}}
+{"s":"PRIVATE SECURITY PROTECTION SERVICES","n":[["PRIVATE SECURITY PROTECTION SERVICES INC",4],["Private Security Protection Services, Inc",1],["Private Security Protection Services, Inc.",1]],"x":{"ocp":{"r":1,"a":1456662,"l":"2024-11-15","i":["20241107031"]},"cbr":{"r":1,"a":1456662.49,"l":"2024-11-07","i":["CT185820258803767"],"m":["Black American"]},"ppt":{"r":1,"a":1456662.49,"l":"2024-11-07","i":["CT1-858-20258803767"]},"dbe":{"r":1,"i":["PRIVATE SECURITY PROTECTION SERVICES INC"]},"sbs":{"r":1,"i":["293995"],"z":["10025"],"p":["MBE"]},"dol":{"r":1,"i":["26-69TXE-CR"],"z":["10025"]}}}
 ]}
