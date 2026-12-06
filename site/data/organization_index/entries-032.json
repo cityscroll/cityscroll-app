@@ -1,4 +1,5 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":32,"first_ordinal":53705,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":32,"first_ordinal":53705,"entries":[
+{"s":"FOREGROUND CONSERVATION AND DECORATIVE ARTS","n":[["Foreground Conservation and Decorative Arts LLC",1]],"x":{"dol":{"r":1,"i":["26-9YTZJ-CR"],"z":["12534"]}}},
 {"s":"FOREIGN EXCHANGE PROFESSIONALS ASSOCIATION","n":[["FOREIGN EXCHANGE PROFESSIONALS ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["472026757"],"z":["10536"]}}},
 {"s":"FOREIGN LUXE NYC","n":[["FOREIGN LUXE NYC",5]],"x":{"cbr":{"r":3,"a":75000,"l":"2026-12-03","i":["CT104020273056805","CT104020253066305","CT104020253036517"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-12-03","i":["CT104020273056805"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["FOREIGN LUXE NYC"]}}},
 {"s":"FOREIGN POLICY ASSOCIATION","n":[["FOREIGN POLICY ASSOCIATION INCORPORATED",1]],"x":{"irs":{"r":1,"i":["131624007"],"z":["10176"]}}},
@@ -1678,6 +1679,5 @@
 {"s":"FRIENDS OF BEIT CHABAD LUBAVITCH OF PERU","n":[["FRIENDS OF BEIT CHABAD LUBAVITCH OF PERU INC",1]],"x":{"irs":{"r":1,"i":["992802670"],"z":["11213"]}}},
 {"s":"FRIENDS OF BELDEN HOUSE","n":[["FRIENDS OF BELDEN HOUSE INC",1]],"x":{"irs":{"r":1,"i":["933184009"],"z":["10512"]}}},
 {"s":"FRIENDS OF BELED","n":[["FRIENDS OF BELED INC",1]],"x":{"irs":{"r":1,"i":["384090888"],"z":["11219"]}}},
-{"s":"FRIENDS OF BELLPORT BAY","n":[["FRIENDS OF BELLPORT BAY INC",1]],"x":{"irs":{"r":1,"i":["821658902"],"z":["11713"]}}},
-{"s":"FRIENDS OF BENETIVOT YEHOSHUA","n":[["FRIENDS OF BENETIVOT YEHOSHUA INC",1]],"x":{"irs":{"r":1,"i":["414852430"],"z":["11691"]}}}
+{"s":"FRIENDS OF BELLPORT BAY","n":[["FRIENDS OF BELLPORT BAY INC",1]],"x":{"irs":{"r":1,"i":["821658902"],"z":["11713"]}}}
 ]}

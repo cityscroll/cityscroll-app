@@ -1,4 +1,7 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":71,"first_ordinal":119742,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":71,"first_ordinal":119742,"entries":[
+{"s":"REACHING OUT FOR ANIMAL RIGHTS - ROAR","n":[["REACHING OUT FOR ANIMAL RIGHTS - ROAR INC",1]],"x":{"irs":{"r":1,"i":["454900650"],"z":["10035"]}}},
+{"s":"REACHING OUT FOR SERVICE PROGRAMS","n":[["REACHING OUT FOR SERVICE PROGRAMS INC",1]],"x":{"irs":{"r":1,"i":["113365516"],"z":["11204"]}}},
+{"s":"REACHING OUT MINISTRIES","n":[["REACHING OUT MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["450577055"],"z":["11208"]}}},
 {"s":"REACHING OUT TO CHILDREN WITH KINDNESS ROCK","n":[["REACHING OUT TO CHILDREN WITH KINDNESS ROCK INC",1]],"x":{"irs":{"r":1,"i":["455571903"],"z":["10475"]}}},
 {"s":"REACHING THE IMPOSSIBLE INTERNATIONAL MINISTRIES","n":[["REACHING THE IMPOSSIBLE INTERNATIONAL MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["830372988"],"z":["11239"]}}},
 {"s":"REACHING THE WORLD FOR CHRIST MINISTIES","n":[["REACHING THE WORLD FOR CHRIST MINISTIES",1]],"x":{"irs":{"r":1,"i":["161600990"],"z":["14580"]}}},
@@ -39,7 +42,7 @@
 {"s":"READY AMERICA","n":[["READY AMERICA INC",4]],"x":{"ocp":{"r":2,"a":1458000,"l":"2023-05-08","i":["20230502102","20170316010"]},"ppt":{"r":1,"a":813600,"l":"2023-04-26","i":["MA1-857-20238807759"]},"dbe":{"r":1,"i":["READY AMERICA INC"]}}},
 {"s":"READY CARES","n":[["READY CARES",1]],"x":{"irs":{"r":1,"i":["883100403"],"z":["10038"]}}},
 {"s":"READY COMPUTING GOVERNMENT SOLUTIONS","n":[["Ready Computing Government Solutions LLC",1]],"x":{"dol":{"r":1,"i":["25-64VPD-CR"],"z":["10038"]}}},
-{"s":"READY DATA","n":[["READY DATA INC",51],["Ready Data Inc.",19],["Ready Data, Inc.",4],["Ready Data Inc",3],["Ready Data Inc,",1],["Ready Data, Inc",1]],"x":{"ocp":{"r":28,"a":5882968.66,"l":"2026-05-01","c":28,"i":["20260427018","20260319027","20260109008","20251016024","20250613026"]},"cbr":{"r":29,"a":1274723.71,"l":"2026-12-01","c":29,"i":["CT105620271406931","CT105620271404771","CT184620278803366","CT181620271403526","CT181620261416321"],"m":["Hispanic American"]},"ppt":{"r":10,"a":889735.54,"l":"2026-04-24","c":10,"i":["CT1-071-20268807129","CT1-841-20268806100","CT1-056-20268804276","CT1-056-20268803224","CT1-069-20258808949"]},"cbv":{"r":10,"l":"2026-12-01","c":10,"i":["CT105620271406931","CT105620271404771","CT184620278803366","CT181620271403526","CT181620261416321"],"m":["Hispanic American"]},"dbe":{"r":1,"i":["READY DATA INC"]},"sbs":{"r":1,"i":["2976"],"z":["10023"],"p":["MBE","WBE"]}}},
+{"s":"READY DATA","n":[["READY DATA INC",50],["Ready Data Inc.",19],["Ready Data, Inc.",4],["Ready Data Inc",3],["Ready Data Inc,",1],["Ready Data, Inc",1]],"x":{"ocp":{"r":28,"a":5882968.66,"l":"2026-05-01","c":28,"i":["20260427018","20260319027","20260109008","20251016024","20250613026"]},"cbr":{"r":29,"a":1274723.71,"l":"2026-12-01","c":29,"i":["CT105620271406931","CT105620271404771","CT184620278803366","CT181620271403526","CT181620261416321"],"m":["Hispanic American"]},"ppt":{"r":10,"a":889735.54,"l":"2026-04-24","c":10,"i":["CT1-071-20268807129","CT1-841-20268806100","CT1-056-20268804276","CT1-056-20268803224","CT1-069-20258808949"]},"cbv":{"r":9,"l":"2026-12-01","c":9,"i":["CT105620271406931","CT105620271404771","CT184620278803366","CT181620271403526","CT181620261416321"],"m":["Hispanic American"]},"dbe":{"r":1,"i":["READY DATA INC"]},"sbs":{"r":1,"i":["2976"],"z":["10023"],"p":["MBE","WBE"]}}},
 {"s":"READY FOR RESCUE","n":[["READY FOR RESCUE",1]],"x":{"irs":{"r":1,"i":["272424487"],"z":["10011"]}}},
 {"s":"READY RETREAT","n":[["READY RETREAT INC",1]],"x":{"irs":{"r":1,"i":["863509482"],"z":["10530"]}}},
 {"s":"READY ROCHESTER","n":[["READY ROCHESTER INC",1]],"x":{"irs":{"r":1,"i":["394270517"],"z":["14450"]}}},
@@ -1720,7 +1723,5 @@
 {"s":"RFB - BSD18","n":[["RFB - BSD18 INC",1]],"x":{"irs":{"r":1,"i":["473813321"],"z":["11204"]}}},
 {"s":"RFG ELECTRICAL CONTRACTING","n":[["RFG Electrical Contracting Inc.",1]],"x":{"dol":{"r":1,"i":["25-6H4SH-CR"],"z":["11716"]}}},
 {"s":"RFG FOUNDATION","n":[["RFG FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["422746804"],"z":["11211"]}}},
-{"s":"RFJ INSULATION CONTRACTOR","n":[["RFJ Insulation Contractor, Inc.",1]],"x":{"dol":{"r":1,"i":["26-64DFV-CR"],"z":["11718"]}}},
-{"s":"RFRS RADIOLOGY","n":[["RFRS RADIOLOGY, PC",3],["RFRS RADIOLOGY  PC",1]],"x":{"ocp":{"r":3,"a":3172989.2,"l":"2014-12-03","i":["20141125021","20130430013","20060612032"]},"dbe":{"r":1,"i":["RFRS RADIOLOGY  PC"]}}},
-{"s":"RFRS RADIOLOGY P C","n":[["RFRS RADIOLOGY, P.C.",2]],"x":{"ocp":{"r":2,"a":331364,"l":"2013-05-02","i":["20130425013","20120409003"]}}}
+{"s":"RFJ INSULATION CONTRACTOR","n":[["RFJ Insulation Contractor, Inc.",1]],"x":{"dol":{"r":1,"i":["26-64DFV-CR"],"z":["11718"]}}}
 ]}

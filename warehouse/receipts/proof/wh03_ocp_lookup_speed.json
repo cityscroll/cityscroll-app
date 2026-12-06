@@ -1,6 +1,6 @@
 {
   "phase": "WH-03",
-  "measured_at": "2026-12-05T12:16:45.950Z",
+  "measured_at": "2026-12-06T12:39:11.353Z",
   "replaced_fetch": {
     "function": "fetchOcpAwardRows",
     "file": "worker/src/checkbook_lifecycle.mjs",
@@ -13,19 +13,19 @@
   "row_count": 54154,
   "excluded_row_count": 6,
   "excluded_reason": "public payload integrity filter rejected test-only rows",
-  "p50_ms": 104.98,
-  "p95_ms": 114.67,
+  "p50_ms": 95.97,
+  "p95_ms": 101.11,
   "warehouse_duckdb_build_path": {
     "samples_ms": [
-      104.98,
-      114.67,
-      106.48,
-      104.72,
-      103.23
+      95.97,
+      101.11,
+      95.77,
+      97.54,
+      94.05
     ],
-    "p50_ms": 104.98,
-    "p95_ms": 114.67,
-    "mean_ms": 106.82,
+    "p50_ms": 95.97,
+    "p95_ms": 101.11,
+    "mean_ms": 96.89,
     "n": 5,
     "path": "warehouse",
     "rows": 1,
@@ -37,15 +37,15 @@
   },
   "materialized_index_edge_path": {
     "samples_ms": [
-      0.0024,
-      0.0009,
-      0.0006,
-      0.0007,
-      0.0007
+      0.0014,
+      0.0005,
+      0.0005,
+      0.0004,
+      0.0004
     ],
     "p50_ms": 0.0002,
-    "p95_ms": 0.0007,
-    "mean_ms": 0.0004,
+    "p95_ms": 0.0005,
+    "mean_ms": 0.0002,
     "n": 200,
     "path": "materialized_index",
     "rows": 1,
@@ -54,13 +54,13 @@
   },
   "soda_live_previous_path": {
     "samples_ms": [
-      11115.73,
-      11185.76,
-      6569.52
+      9022.05,
+      3681.99,
+      3843.94
     ],
-    "p50_ms": 11115.73,
-    "p95_ms": 11185.76,
-    "mean_ms": 9623.67,
+    "p50_ms": 3843.94,
+    "p95_ms": 9022.05,
+    "mean_ms": 5515.99,
     "n": 3,
     "path": "soda_live",
     "rows": 1,
@@ -69,10 +69,10 @@
     "note": "Previous live path in fetchOcpAwardRows"
   },
   "speedup": {
-    "soda_p50_ms": 11115.73,
+    "soda_p50_ms": 3843.94,
     "warehouse_materialized_p50_ms": 0.0002,
-    "ratio_vs_0_01ms_floor": 1111573,
-    "summary": "OCP side-car lookup p50: live SODA 11115.73ms → warehouse materialization 0.0002ms (sub-ms; removes a SODA RTT)",
+    "ratio_vs_0_01ms_floor": 384394,
+    "summary": "OCP side-car lookup p50: live SODA 3843.94ms → warehouse materialization 0.0002ms (sub-ms; removes a SODA RTT)",
     "note": "Edge path is the materialized index; DuckDB spawn is build-time only"
   }
 }

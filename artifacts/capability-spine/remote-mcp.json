@@ -272,7 +272,7 @@
     },
     {
       "adapter_id": "mcp.get_person_or_organization@1",
-      "adapter_semantic_sha256": "f38848b57233768ee605332faa96f6944a534c1778a3b4733b2ed843e992326b",
+      "adapter_semantic_sha256": "bf232a6c7dcbef830e028d3c400f52249c01a7d0f742544439509e12f5398354",
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -286,7 +286,7 @@
       },
       "calls": 1,
       "capability_reference": "people.get@1",
-      "direct_semantic_sha256": "f38848b57233768ee605332faa96f6944a534c1778a3b4733b2ed843e992326b",
+      "direct_semantic_sha256": "bf232a6c7dcbef830e028d3c400f52249c01a7d0f742544439509e12f5398354",
       "name": "get_person_or_organization",
       "operation_class": "read",
       "parity": "pass",
@@ -297,7 +297,7 @@
     },
     {
       "adapter_id": "mcp.browse_organizations@1",
-      "adapter_semantic_sha256": "c6d4f04b335bf1694a2ce5a8bec478e3fb9584e8a74b216e5f8ebe3bddc582a5",
+      "adapter_semantic_sha256": "742360332dd0e2f62232a1d212b76b5cbe16400e6639d4523e5b3aec6828e73f",
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -315,7 +315,7 @@
       },
       "calls": 1,
       "capability_reference": "organizations.browse@1",
-      "direct_semantic_sha256": "c6d4f04b335bf1694a2ce5a8bec478e3fb9584e8a74b216e5f8ebe3bddc582a5",
+      "direct_semantic_sha256": "742360332dd0e2f62232a1d212b76b5cbe16400e6639d4523e5b3aec6828e73f",
       "name": "browse_organizations",
       "operation_class": "read",
       "parity": "pass",
@@ -460,7 +460,7 @@
     },
     {
       "adapter_id": "mcp.browse_land_projects@1",
-      "adapter_semantic_sha256": "8c5c4718a1875429f950959c64a610f1294451a7040fd4494609dd8e567ffeb0",
+      "adapter_semantic_sha256": "490a77f8889c456e29c6732d15a9528e8b489b26acc1e341af3537fafc35c14d",
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -477,7 +477,7 @@
       },
       "calls": 1,
       "capability_reference": "land.projects.browse@1",
-      "direct_semantic_sha256": "8c5c4718a1875429f950959c64a610f1294451a7040fd4494609dd8e567ffeb0",
+      "direct_semantic_sha256": "490a77f8889c456e29c6732d15a9528e8b489b26acc1e341af3537fafc35c14d",
       "name": "browse_land_projects",
       "operation_class": "read",
       "parity": "pass",

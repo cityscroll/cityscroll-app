@@ -1,7 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":59,"first_ordinal":99832,"entries":[
-{"s":"NAQUAIN J KEY MEMORIAL FOUNDATION","n":[["NAQUAIN J KEY MEMORIAL FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["871396739"],"z":["11434"]}}},
-{"s":"NARAL PRO-CHOICE NEW YORK FOUNDATION","n":[["NARAL PRO-CHOICE NEW YORK FOUNDATION",1]],"x":{"ocp":{"r":1,"a":300000,"l":"2010-10-12","i":["20101004010"]}}},
-{"s":"NARATIV STUDIOS","n":[["NARATIV STUDIOS INC",1]],"x":{"irs":{"r":1,"i":["933480083"],"z":["11237"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":59,"first_ordinal":99837,"entries":[
 {"s":"NARAYANGANJ COMMUNITY HELPING HUB U SA","n":[["NARAYANGANJ COMMUNITY HELPING HUB U SA INC",1]],"x":{"irs":{"r":1,"i":["412669341"],"z":["11372"]}}},
 {"s":"NARAYANGONG DISTRICT ASSOCIATION OF BUFFALO AT WNY","n":[["NARAYANGONG DISTRICT ASSOCIATION OF BUFFALO AT WNY",1]],"x":{"irs":{"r":1,"i":["413702231"],"z":["14226"]}}},
 {"s":"NARBONI FAMILY CHARITY FOUNDATION","n":[["NARBONI FAMILY CHARITY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["202586754"],"z":["11213"]}}},
@@ -1443,5 +1440,9 @@
 {"s":"NEOPLANTA RESTORATION","n":[["Neoplanta Restoration, Inc",1]],"x":{"dol":{"r":1,"i":["24-64Y6V-CR"],"z":["12019"]}}},
 {"s":"NEOPOST","n":[["NEOPOST USA, INC",1],["Neopost",1],["Neopost USA, Inc.",1]],"x":{"ocp":{"r":3,"a":1083318.16,"l":"2018-10-03","i":["20180926020","20131104021","20100120004"]}}},
 {"s":"NEOSTEK","n":[["NEOSTEK INC",1]],"x":{"cbr":{"r":1,"a":50392,"l":"2025-06-27","i":["CT107320251418931"],"m":["Women (Non-Minority)"]}}},
-{"s":"NEOTECRA","n":[["Neotecra Inc.",1]],"x":{"sbs":{"r":1,"i":["5193"],"z":["07726"],"p":["MBE","WBE"]}}}
+{"s":"NEOTECRA","n":[["Neotecra Inc.",1]],"x":{"sbs":{"r":1,"i":["5193"],"z":["07726"],"p":["MBE","WBE"]}}},
+{"s":"NEPAL AAMA SOCIETY OF HELPING HANDS","n":[["NEPAL AAMA SOCIETY OF HELPING HANDS INC",1]],"x":{"irs":{"r":1,"i":["832070782"],"z":["11370"]}}},
+{"s":"NEPAL PROGRAM FOR PROGRESS","n":[["NEPAL PROGRAM FOR PROGRESS INC",1]],"x":{"irs":{"r":1,"i":["352366312"],"z":["11005"]}}},
+{"s":"NEPAL SANATAN SEWA","n":[["NEPAL SANATAN SEWA INC",1]],"x":{"irs":{"r":1,"i":["203953544"],"z":["11793"]}}},
+{"s":"NEPAL VISION","n":[["NEPAL VISION INC",1]],"x":{"irs":{"r":1,"i":["811021998"],"z":["11372"]}}}
 ]}

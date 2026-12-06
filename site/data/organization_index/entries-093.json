@@ -1,4 +1,12 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":93,"first_ordinal":156664,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":93,"first_ordinal":156659,"entries":[
+{"s":"WHITNEY POINT ROTARY CLUB STUDENT AWARD FUND","n":[["WHITNEY POINT ROTARY CLUB STUDENT AWARD FUND INC",1]],"x":{"irs":{"r":1,"i":["237233698"],"z":["13862"]}}},
+{"s":"WHITNEY POINT YOUTH CLUB","n":[["WHITNEY POINT YOUTH CLUB INC",1]],"x":{"irs":{"r":1,"i":["222991048"],"z":["13862"]}}},
+{"s":"WHITNEY WOOD BAILEY","n":[["WHITNEY WOOD BAILEY",1]],"x":{"dbe":{"r":1,"i":["WHITNEY WOOD BAILEY"]}}},
+{"s":"WHITNEYS LEGACY","n":[["WHITNEYS LEGACY INC",1]],"x":{"irs":{"r":1,"i":["993639773"],"z":["13440"]}}},
+{"s":"WHITSONS FOOD SERVICE","n":[["Whitsons Food Service Corp",1]],"x":{"ocp":{"r":1,"a":330438,"l":"2005-09-07","i":["20050831003"]}}},
+{"s":"WHITSONS FOOD SERVICE (BRONX)","n":[["WHITSONS FOOD SERVICE (BRONX) CORP.",1],["Whitsons Food Service (Bronx), LLC",1]],"x":{"dbe":{"r":1,"i":["WHITSONS FOOD SERVICE (BRONX) CORP."]},"sbs":{"r":1,"i":["371524"],"z":["11749"],"p":["MBE"]}}},
+{"s":"WHITSONS FOOD SERVICE BRONX","n":[["Whitsons Food Service Bronx Corp",6],["WHITSONS FOOD SERVICE BRONX CORP",4],["Whitsons Food Service Bronx Corp.",4]],"x":{"ocp":{"r":10,"a":112052233.37,"l":"2023-09-28","c":10,"i":["20230922105","20230315114","20230221110","20221101114","20200928108"]},"ppt":{"r":4,"a":108921437.43,"l":"2023-09-21","i":["CT1-071-20248802540","CT1-260-20238805772","CT1-260-20238802292","CT1-069-20238804185"]}}},
+{"s":"WHITSONS FOUNDATION","n":[["WHITSONS FOUNDATION",1]],"x":{"irs":{"r":1,"i":["456163782"],"z":["11788"]}}},
 {"s":"WHITTAKER FAMILY FOUNDATION","n":[["WHITTAKER FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["161255224"],"z":["13101"]}}},
 {"s":"WHITTLINE S DESIGNS","n":[["Whittline's Designs",1]],"x":{"sbs":{"r":1,"i":["17215"],"z":["11236"],"p":["MBE"]}}},
 {"s":"WHITTON CONSTRUCTION","n":[["Whitton Construction, LLC",1]],"x":{"dol":{"r":1,"i":["26-64YHK-CR"],"z":["13642"]}}},
@@ -1738,14 +1746,5 @@
 {"s":"WORLD CONFEDERATION OF UNITED ZIONISTS","n":[["WORLD CONFEDERATION OF UNITED ZIONISTS",1]],"x":{"irs":{"r":1,"i":["131876351"],"z":["10019"]}}},
 {"s":"WORLD CONFERENCE OF RELIGIONS FOR PEACE","n":[["WORLD CONFERENCE OF RELIGIONS FOR PEACE INC",1]],"x":{"irs":{"r":1,"i":["132671065"],"z":["10017"]}}},
 {"s":"WORLD CONFUCIUS FOUNDATION","n":[["WORLD CONFUCIUS FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["812166788"],"z":["11576"]}}},
-{"s":"WORLD CONNECT","n":[["WORLD CONNECT INC",1]],"x":{"irs":{"r":1,"i":["562525151"],"z":["10019"]}}},
-{"s":"WORLD CONSMOHARISM FOUNDATION","n":[["WORLD CONSMOHARISM FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["994969564"],"z":["11753"]}}},
-{"s":"WORLD CONTRACTING","n":[["WORLD CONTRACTING INC",1],["WORLD CONTRACTING INC.",1],["World Contracting, Inc",1]],"d":[["WORLD CONTRACTING INC",1]],"x":{"sbs":{"r":1,"i":["17275"],"z":["11414"],"p":["MBE"]},"dol":{"r":2,"v":["dba","name"],"i":["24-64RQA-CR"],"z":["11414"]},"sca":{"r":1,"i":["WORLD CONTRACTING INC."],"z":["11414"]}}},
-{"s":"WORLD CORROSION ORGANIZATION","n":[["WORLD CORROSION ORGANIZATION",1]],"x":{"irs":{"r":1,"i":["711017436"],"z":["10116"]}}},
-{"s":"WORLD COUNCIL FOR YOUTH AND DIPLOMACY","n":[["WORLD COUNCIL FOR YOUTH AND DIPLOMACY INC",1]],"x":{"irs":{"r":1,"i":["371908712"],"z":["10005"]}}},
-{"s":"WORLD COUNCIL OF PEOPLES FOR THE UNITED NATIONS","n":[["WORLD COUNCIL OF PEOPLES FOR THE UNITED NATIONS",1]],"x":{"irs":{"r":1,"i":["133855478"],"z":["10017"]}}},
-{"s":"WORLD COUNCIL OF SYNAGOGUES","n":[["WORLD COUNCIL OF SYNAGOGUES INC",1]],"x":{"irs":{"r":1,"i":["237162488"],"z":["10027"]}}},
-{"s":"WORLD CULTURAL ARTS ORGANIZATION","n":[["WORLD CULTURAL ARTS ORGANIZATION",1]],"x":{"irs":{"r":1,"i":["825356147"],"z":["10002"]}}},
-{"s":"WORLD CULTURE AND ART ASSOCIATION","n":[["WORLD CULTURE AND ART ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["800666853"],"z":["12072"]}}},
-{"s":"WORLD CULTURE OPEN","n":[["WORLD CULTURE OPEN INC",1]],"x":{"irs":{"r":1,"i":["770620589"],"z":["10001"]}}}
+{"s":"WORLD CONNECT","n":[["WORLD CONNECT INC",1]],"x":{"irs":{"r":1,"i":["562525151"],"z":["10019"]}}}
 ]}

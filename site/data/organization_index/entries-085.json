@@ -1,4 +1,11 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":85,"first_ordinal":143317,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":85,"first_ordinal":143313,"entries":[
+{"s":"THE NEW YORK CITY BROOKLYN YOUTH","n":[["THE NEW YORK CITY BROOKLYN YOUTH",1]],"x":{"irs":{"r":1,"i":["814270424"],"z":["11208"]}}},
+{"s":"THE NEW YORK CITY CENTER FOR CHARTER SCHOOL EXCELLENCE","n":[["THE NEW YORK CITY CENTER FOR CHARTER SCHOOL EXCELLENCE",1]],"x":{"irs":{"r":1,"i":["200759687"],"z":["10006"]}}},
+{"s":"THE NEW YORK CITY CHILDRENS HOLIDAY PARTY","n":[["THE NEW YORK CITY CHILDRENS HOLIDAY PARTY INC",1]],"x":{"irs":{"r":1,"i":["611446247"],"z":["10128"]}}},
+{"s":"THE NEW YORK CITY DEPARTMENT OF SMALL BUSINESS SERVICES","n":[["The New York City Department of Small Business Services",2]],"x":{"ocp":{"r":2,"a":20000,"l":"2007-09-14","i":["20070914006","20070906003"]}}},
+{"s":"THE NEW YORK CITY ECONOMIC DEVELOPMENT","n":[["The New York City Economic Development Corporation",1]],"x":{"ocp":{"r":1,"a":50000,"l":"2003-11-06","i":["20031103009"]}}},
+{"s":"THE NEW YORK CITY EQUALITY COALITION","n":[["THE NEW YORK CITY EQUALITY COALITION INCORPORATED",1]],"x":{"irs":{"r":1,"i":["811349740"],"z":["10026"]}}},
+{"s":"THE NEW YORK CITY FOR THE DISABLED HOUSING DEVELOPMENT FUND","n":[["THE NEW YORK CITY FOR THE DISABLED HOUSING DEVELOPMENT FUND CORPORATION",1]],"x":{"dbe":{"r":1,"i":["THE NEW YORK CITY FOR THE DISABLED HOUSING DEVELOPMENT FUND CORPORATION"]}}},
 {"s":"THE NEW YORK CITY FOUNDATION FOR THE SOUTH","n":[["THE NEW YORK CITY FOUNDATION FOR THE SOUTH INC",1]],"x":{"irs":{"r":1,"i":["334209343"],"z":["11201"]}}},
 {"s":"THE NEW YORK CITY LEADERSHIP CENTER","n":[["THE NEW YORK CITY LEADERSHIP CENTER INC",1]],"x":{"irs":{"r":1,"i":["208991671"],"z":["10038"]}}},
 {"s":"THE NEW YORK COMMUNITY HOSPITAL OF BROOKLYN","n":[["THE NEW YORK COMMUNITY HOSPITAL OF BROOKLYN  INC",1]],"x":{"dbe":{"r":1,"i":["THE NEW YORK COMMUNITY HOSPITAL OF BROOKLYN  INC"]}}},
@@ -1439,7 +1446,7 @@
 {"s":"THEATRICAL TEAMSTERS LOCAL 817 WELFARE FUND","n":[["THEATRICAL TEAMSTERS LOCAL 817 WELFARE FUND",1]],"x":{"irs":{"r":1,"i":["136210566"],"z":["11021"]}}},
 {"s":"THEBESTHAMPTON FOUNDATION","n":[["THEBESTHAMPTON FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["424905723"],"z":["11930"]}}},
 {"s":"THEBIGWORD","n":[["THEBIGWORD INC",1],["THEBIGWORD INC.",1]],"x":{"cbr":{"r":1,"a":2631342,"l":"2025-07-18","i":["CT185820258809208"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["THEBIGWORD INC."]}}},
-{"s":"THEBLACKMANCAN","n":[["THEBLACKMANCAN INC",8]],"x":{"cbr":{"r":5,"a":125000,"l":"2026-09-23","i":["CT104020273018571","CT104020263131484","CT104020263062486","CT104020263058347","CT104020263049510"],"m":["Non-M/WBE"]},"cbv":{"r":3,"l":"2026-09-23","i":["CT104020273018571","CT104020263131484","CT104020263062486"],"m":["Non-M/WBE"]}}},
+{"s":"THEBLACKMANCAN","n":[["THEBLACKMANCAN INC",7]],"x":{"cbr":{"r":5,"a":125000,"l":"2026-09-23","i":["CT104020273018571","CT104020263131484","CT104020263062486","CT104020263058347","CT104020263049510"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-09-23","i":["CT104020273018571","CT104020263131484"],"m":["Non-M/WBE"]}}},
 {"s":"THEBUILDERSKRYWOSA","d":[["Thebuilderskrywosa",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["26-66Q8D-CR"],"z":["13309"]}}},
 {"s":"THEDESIGNERS GROUP","n":[["TheDesigners Group Inc",1]],"x":{"sca":{"r":1,"i":["THEDESIGNERS GROUP INC"],"z":["11232"]}}},
 {"s":"THEE","n":[["THEE INC",1]],"x":{"irs":{"r":1,"i":["464257529"],"z":["10026"]}}},
@@ -1653,14 +1660,5 @@
 {"s":"THIRD SECTOR NEW ENGLAND","n":[["THIRD SECTOR NEW ENGLAND INC",6],["Third Sector New England Inc.",4],["THIRD SECTOR NEW ENGLAND INC.",1]],"x":{"ocp":{"r":4,"a":993000,"l":"2026-08-28","i":["20260824010","20250106006","20241231030","20230504107"]},"cbr":{"r":4,"a":6390025.5,"l":"2026-08-21","i":["CT180120268806269","CT180120258802452","CT180120258802954","CT106920258801036"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":989540.17,"l":"2025-01-03","i":["CT1-801-20258802452","CT1-801-20238802706"]},"dbe":{"r":1,"i":["THIRD SECTOR NEW ENGLAND INC."]}}},
 {"s":"THIRD SPACE ARTS ALLIANCE","n":[["THIRD SPACE ARTS ALLIANCE",1]],"x":{"irs":{"r":1,"i":["883348030"],"z":["10701"]}}},
 {"s":"THIRD SPACE LEARNING","n":[["THIRD SPACE LEARNING INC",3]],"x":{"cbr":{"r":2,"a":50000,"l":"2024-10-07","i":["CT104020253024702","CT104020253017477"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["THIRD SPACE LEARNING INC"]}}},
-{"s":"THIRD SPACE NYC","n":[["THIRD SPACE NYC INC",1]],"x":{"irs":{"r":1,"i":["992268732"],"z":["11237"]}}},
-{"s":"THIRD SPACE SARATOGA FOUNDATION","n":[["THIRD SPACE SARATOGA FOUNDATION",1]],"x":{"irs":{"r":1,"i":["413728917"],"z":["12866"]}}},
-{"s":"THIRD SPANISH BAPTIST CHURCH","n":[["THIRD SPANISH BAPTIST CHURCH",1]],"x":{"irs":{"r":1,"i":["132629490"],"z":["10454"]}}},
-{"s":"THIRD STREET BLOCK ASSOCIATION- BETWEEN 7TH 8TH AVENUES","n":[["THIRD STREET BLOCK ASSOCIATION- BETWEEN 7TH & 8TH AVENUES",1]],"x":{"irs":{"r":1,"i":["113274916"],"z":["11215"]}}},
-{"s":"THIRD WAVE FOUNDATION","n":[["THIRD WAVE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["133670260"],"z":["11238"]}}},
-{"s":"THIRD WAVE INFORMATION TECHNOLOGIES","n":[["Third Wave Information Technologies, LLC",1]],"x":{"sbs":{"r":1,"i":["3867"],"z":["10105"],"p":["MBE"]}}},
-{"s":"THIRD WAY CULTURAL ALLIANCE","n":[["THIRD WAY CULTURAL ALLIANCE INC",1]],"x":{"irs":{"r":1,"i":["923044074"],"z":["12053"]}}},
-{"s":"THIRD WIND MUSIC CENTER","n":[["THIRD WIND MUSIC CENTER INC",1]],"x":{"irs":{"r":1,"i":["424160123"],"z":["11237"]}}},
-{"s":"THIRDSPACE ART FOUNDATION","n":[["THIRDSPACE ART FOUNDATION",1]],"x":{"irs":{"r":1,"i":["393508339"],"z":["10013"]}}},
-{"s":"THIRST FOUNDATION","n":[["THIRST FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["384047624"],"z":["10023"]}}}
+{"s":"THIRD SPACE NYC","n":[["THIRD SPACE NYC INC",1]],"x":{"irs":{"r":1,"i":["992268732"],"z":["11237"]}}}
 ]}

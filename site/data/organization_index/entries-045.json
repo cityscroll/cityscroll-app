@@ -1,6 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":45,"first_ordinal":75686,"entries":[
-{"s":"JAG ENVIRONMENTAL","n":[["JAG Environmental LLC",1]],"x":{"dol":{"r":1,"i":["26-633UI-CR"],"z":["13212"]}}},
-{"s":"JAG HEATING","d":[["JAG Heating",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["10263"],"z":["10306"],"p":["WBE"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":45,"first_ordinal":75689,"entries":[
 {"s":"JAG INTERIORS CONTRACTING SERVICES","n":[["JAG Interiors & Contracting Services LLC",1]],"x":{"sbs":{"r":1,"i":["326778"],"z":["10069"],"p":["MBE","WBE"]}}},
 {"s":"JAG TAX ACCOUNTING SERVICES","n":[["JAG Tax & Accounting Services",1]],"x":{"sbs":{"r":1,"i":["100787"],"z":["11411"],"p":["MBE","WBE"]}}},
 {"s":"JAG TEXTILE","n":[["JAG TEXTILE COMPANY",1]],"x":{"ocp":{"r":1,"a":803000,"l":"2014-11-13","i":["20141105011"]}}},
@@ -1671,5 +1669,7 @@
 {"s":"JIMMY LEE SCHOLARSHIP FUND","n":[["JIMMY LEE SCHOLARSHIP FUND",1]],"x":{"irs":{"r":1,"i":["813442052"],"z":["10577"]}}},
 {"s":"JIMMY MCDONOUGH SCHOLARSHIP FUND","n":[["JIMMY MCDONOUGH SCHOLARSHIP FUND",1]],"x":{"irs":{"r":1,"i":["651247861"],"z":["10541"]}}},
 {"s":"JIMMYS HELPING HANDS","n":[["JIMMYS HELPING HANDS INC",1]],"x":{"irs":{"r":1,"i":["384092198"],"z":["12586"]}}},
-{"s":"JIMSDOLL FOUNDATION","n":[["JIMSDOLL FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["932727507"],"z":["11758"]}}}
+{"s":"JIMSDOLL FOUNDATION","n":[["JIMSDOLL FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["932727507"],"z":["11758"]}}},
+{"s":"JIM`S A1 HOME REMODELLING","n":[["Jim`s A1 Home Remodelling LLC",2]],"x":{"ocp":{"r":2,"a":2358000,"l":"2020-08-12","i":["20200805109","20170411015"]}}},
+{"s":"JIN SHIN JYUTSU SMB","n":[["JIN SHIN JYUTSU SMB INC",1]],"x":{"irs":{"r":1,"i":["872154324"],"z":["12498"]}}}
 ]}

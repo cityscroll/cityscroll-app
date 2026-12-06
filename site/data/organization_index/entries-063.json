@@ -1,5 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":63,"first_ordinal":106182,"entries":[
-{"s":"NORTHEAST LANDSCAPE","d":[["NORTHEAST LANDSCAPE CO",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["26-69NON-CR"],"z":["14174"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":63,"first_ordinal":106185,"entries":[
 {"s":"NORTHEAST LIGHTNING PROTECTION","n":[["NORTHEAST LIGHTNING PROTECTION, LLC",1]],"x":{"dol":{"r":1,"i":["25-6HEUY-CR"],"z":["06002"]}}},
 {"s":"NORTHEAST LINCOLN PARK SHAREI SIMCHA","n":[["NORTHEAST LINCOLN PARK SHAREI SIMCHA",1]],"x":{"irs":{"r":1,"i":["131879959"],"z":["10710"]}}},
 {"s":"NORTHEAST LLAMA RESCUE AND BARNYARD SANCTUARY","n":[["NORTHEAST LLAMA RESCUE AND BARNYARD SANCTUARY INC",1]],"x":{"irs":{"r":1,"i":["203361678"],"z":["12122"]}}},
@@ -1106,7 +1105,7 @@
 {"s":"NYC FASTPITCH","n":[["NYC FASTPITCH INC",1]],"x":{"irs":{"r":1,"i":["475034097"],"z":["10280"]}}},
 {"s":"NYC FINEST VOLLEYBALL CLUB","n":[["NYC FINEST VOLLEYBALL CLUB INC",1]],"x":{"irs":{"r":1,"i":["392608428"],"z":["10309"]}}},
 {"s":"NYC FIRE SPRINKLER","n":[["NYC Fire Sprinkler Corp.",1]],"x":{"dol":{"r":1,"i":["26-6685N-CR"],"z":["10461"]}}},
-{"s":"NYC FIRST","n":[["NYC FIRST INC",23]],"x":{"cbr":{"r":14,"a":417500,"l":"2026-11-10","c":14,"i":["CT104020273046950","CT104020273027513","CT104020273038392","CT104020273019584","CT104020263107546"],"m":["Non-M/WBE"]},"cbv":{"r":7,"l":"2026-11-10","c":7,"i":["CT104020273046950","CT104020273027513","CT104020273038392","CT104020273019584","CT104020263107546"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["NYC FIRST INC"]},"irs":{"r":1,"i":["462754933"],"z":["10044"]}}},
+{"s":"NYC FIRST","n":[["NYC FIRST INC",22]],"x":{"cbr":{"r":14,"a":417500,"l":"2026-11-10","c":14,"i":["CT104020273046950","CT104020273027513","CT104020273038392","CT104020273019584","CT104020263107546"],"m":["Non-M/WBE"]},"cbv":{"r":6,"l":"2026-11-10","c":6,"i":["CT104020273046950","CT104020273027513","CT104020273038392","CT104020273019584","CT104020263107546"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["NYC FIRST INC"]},"irs":{"r":1,"i":["462754933"],"z":["10044"]}}},
 {"s":"NYC FOR YOUTH","n":[["NYC FOR YOUTH INC",1]],"x":{"irs":{"r":1,"i":["863389989"],"z":["10031"]}}},
 {"s":"NYC FREEDOM BASEBALL CLUB","n":[["NYC FREEDOM BASEBALL CLUB INC",1]],"x":{"irs":{"r":1,"i":["842705879"],"z":["10001"]}}},
 {"s":"NYC GAY AND LESBIAN ANTI- VIOLENCE PROJECT","n":[["Nyc Gay and Lesbian Anti- Violence Project",4]],"x":{"ocp":{"r":4,"a":1973486.56,"l":"2020-06-18","i":["20200611013","20190415003","20180423003","20180423009"]}}},
@@ -1712,5 +1711,6 @@
 {"s":"OCEANSIDE FIRE DEPARTMENT","n":[["OCEANSIDE FIRE DEPARTMENT CORP",1]],"x":{"irs":{"r":1,"i":["260206258"],"z":["11572"]}}},
 {"s":"OCEANSIDE HIGH SCHOOL LACROSSE PARENTS ASSOCIATION","n":[["OCEANSIDE HIGH SCHOOL LACROSSE PARENTS ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["993091761"],"z":["11572"]}}},
 {"s":"OCEANSIDE HOSE COMPANY NUMBER ONE OF OCEANSIDE NEW YORK","n":[["OCEANSIDE HOSE COMPANY NUMBER ONE OF OCEANSIDE NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["116022810"],"z":["11572"]}}},
-{"s":"OCEANSIDE JEWISH CENTER","n":[["OCEANSIDE JEWISH CENTER INC",1]],"x":{"irs":{"r":1,"i":["111881480"],"z":["11572"]}}}
+{"s":"OCEANSIDE JEWISH CENTER","n":[["OCEANSIDE JEWISH CENTER INC",1]],"x":{"irs":{"r":1,"i":["111881480"],"z":["11572"]}}},
+{"s":"OCEANSIDE LIBRARY","n":[["OCEANSIDE LIBRARY",1]],"x":{"irs":{"r":1,"i":["111889760"],"z":["11572"]}}}
 ]}

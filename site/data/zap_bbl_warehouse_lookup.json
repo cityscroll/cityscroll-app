@@ -5,7 +5,7 @@
   "dataset_id": "2iga-a6mk",
   "table_name": "zap_bbl",
   "mode": "bulk_warehouse",
-  "materialized_at": "2026-12-04T12:38:32.058Z",
+  "materialized_at": "2026-12-06T12:48:50.153Z",
   "project_count": 24625,
   "bbl_row_count": 50918,
   "replaces_live_fetch": {

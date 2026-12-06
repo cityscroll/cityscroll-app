@@ -1,4 +1,10 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":83,"first_ordinal":140147,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":83,"first_ordinal":140144,"entries":[
+{"s":"TECHNYC","n":[["TECHNYC INC",1]],"x":{"irs":{"r":1,"i":["811219959"],"z":["10019"]}}},
+{"s":"TECHOLUTION","d":[["Techolution LLC",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["308417"],"z":["07450"],"p":["MBE"]}}},
+{"s":"TECHOLUTION CONSULTING","n":[["Techolution Consulting LLC",1]],"x":{"sbs":{"r":1,"i":["308417"],"z":["07450"],"p":["MBE"]}}},
+{"s":"TECHPROC","n":[["TECHPROC LLC",9],["TechProc LLC",3]],"x":{"ocp":{"r":2,"a":844162,"l":"2025-05-15","i":["20250508027","20250429016"]},"cbr":{"r":5,"a":1630096.75,"l":"2026-11-18","i":["CT100420261418256","CT107120268808718","CT100420261408956","CT181020258807031","CT100420251415346"],"m":["Hispanic American"]},"ppt":{"r":1,"a":144161.55,"l":"2025-04-28","i":["CT1-810-20258807031"]},"cbv":{"r":2,"l":"2026-11-18","i":["CT100420261418256","CT107120268808718"],"m":["Hispanic American"]},"dbe":{"r":1,"i":["TECHPROC LLC"]},"sbs":{"r":1,"i":["327789"],"z":["07663"],"p":["MBE"]}}},
+{"s":"TECHPROJECTS","d":[["TechProjects",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["11933"],"z":["08902"],"p":["MBE","WBE"]}}},
+{"s":"TECHPROTECTUS","n":[["TECHPROTECTUS INC",1],["Techprotectus Inc",1]],"x":{"dbe":{"r":1,"i":["TECHPROTECTUS INC"]},"sbs":{"r":1,"i":["361256"],"z":["11367"],"p":["MBE","WBE"]}}},
 {"s":"TECHROCHESTER","n":[["TECHROCHESTER INC",1]],"x":{"irs":{"r":1,"i":["161597130"],"z":["14604"]}}},
 {"s":"TECHROW FUND","n":[["TECHROW FUND INC",1]],"x":{"irs":{"r":1,"i":["831185448"],"z":["10001"]}}},
 {"s":"TECHSCOPE","n":[["TechScope LLC",1]],"x":{"dbe":{"r":1,"i":["TechScope LLC"]}}},
@@ -1607,14 +1613,5 @@
 {"s":"THE DOUGLAS M LAWSON FOUNDATION","n":[["THE DOUGLAS M LAWSON FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["133095633"],"z":["11797"]}}},
 {"s":"THE DOUGLASTON COMPANIES 1","n":[["THE DOUGLASTON COMPANIES 1 LLC",1]],"x":{"dbe":{"r":1,"i":["THE DOUGLASTON COMPANIES 1 LLC"]}}},
 {"s":"THE DOULA PROJECT","n":[["THE DOULA PROJECT INC",1]],"x":{"irs":{"r":1,"i":["320307670"],"z":["10001"]}}},
-{"s":"THE DOVER PLAINS COMMUNITY CHURCH","n":[["THE DOVER PLAINS COMMUNITY CHURCH",1]],"x":{"irs":{"r":1,"i":["222599288"],"z":["12522"]}}},
-{"s":"THE DOWNING STREET PLAYGROUP","n":[["THE DOWNING STREET PLAYGROUP INC",1]],"x":{"irs":{"r":1,"i":["203742057"],"z":["10014"]}}},
-{"s":"THE DOWNTOWNWATERFRONT BUSINESS IMPROVEMENT DISTRICT INC OF","n":[["THE DOWNTOWNWATERFRONT BUSINESS IMPROVEMENT DISTRICT INC OF",1]],"x":{"irs":{"r":1,"i":["320000310"],"z":["10701"]}}},
-{"s":"THE DR ADELE V DECKINGER FAMILY FOUNDATION","n":[["THE DR ADELE V DECKINGER FAMILY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["201999957"],"z":["10605"]}}},
-{"s":"THE DRAGONFLY FOUNDATION","n":[["THE DRAGONFLY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["413630063"],"z":["10580"]}}},
-{"s":"THE DRAIN BRAIN","d":[["The Drain Brain",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["26-69CDD-CR"],"z":["13760"]}}},
-{"s":"THE DRAIN BRAIN OF THE SOUTHERN TIER","n":[["The Drain Brain of the Southern Tier, Inc.",1]],"x":{"dol":{"r":1,"i":["26-69CDD-CR"],"z":["13760"]}}},
-{"s":"THE DRALA PROJECT","n":[["The Drala Project Inc",1]],"x":{"cbr":{"r":1,"a":91537.68,"l":"2024-07-31","i":["CT113220251400936"],"m":["Non-M/WBE"]}}},
-{"s":"THE DRAMATISTS GUILD FUND","n":[["THE DRAMATISTS GUILD FUND INC",1]],"x":{"irs":{"r":1,"i":["136144932"],"z":["10018"]}}},
-{"s":"THE DRAMMEH INSTITUTE","n":[["THE DRAMMEH INSTITUTE INC",1]],"x":{"irs":{"r":1,"i":["113191208"],"z":["10475"]}}}
+{"s":"THE DOVER PLAINS COMMUNITY CHURCH","n":[["THE DOVER PLAINS COMMUNITY CHURCH",1]],"x":{"irs":{"r":1,"i":["222599288"],"z":["12522"]}}}
 ]}

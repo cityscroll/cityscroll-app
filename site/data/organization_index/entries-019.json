@@ -1,7 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":19,"first_ordinal":31656,"entries":[
-{"s":"CLINTON YOUTH FOUNDATION","n":[["CLINTON YOUTH FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["150590837"],"z":["13323"]}}},
-{"s":"CLINTON YOUTH SOFTBALL","n":[["CLINTON YOUTH SOFTBALL INC",1]],"x":{"irs":{"r":1,"i":["932171772"],"z":["13323"]}}},
-{"s":"CLINTON-HENRY HOUSING DEVELOPMENT FUND","n":[["CLINTON-HENRY HOUSING DEVELOPMENT FUND CORP",1]],"x":{"irs":{"r":1,"i":["133619108"],"z":["10009"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":19,"first_ordinal":31659,"entries":[
 {"s":"CLIO FILM","n":[["CLIO FILM LTD",1]],"x":{"irs":{"r":1,"i":["133160002"],"z":["10023"]}}},
 {"s":"CLIO PRODUCTIONS","n":[["CLIO PRODUCTIONS INC",1]],"x":{"irs":{"r":1,"i":["871304682"],"z":["14221"]}}},
 {"s":"CLIONAS FOUNDATION","n":[["CLIONAS FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["993621740"],"z":["10024"]}}},
@@ -198,7 +195,7 @@
 {"s":"CNS CONSTRUCTION","n":[["CNS Construction, Inc.",1]],"x":{"sbs":{"r":1,"i":["11522"],"z":["11215"],"p":["MBE"]}}},
 {"s":"CNS CONTRACTING","n":[["CNS CONTRACTING INC",1]],"d":[["CNS Contracting INC",1]],"x":{"dol":{"r":2,"v":["dba","name"],"i":["25-65PFX-CR"],"z":["10583"]}}},
 {"s":"CNS CROSS COUNTRY-TRACK","n":[["CNS CROSS COUNTRY-TRACK INC",1]],"x":{"irs":{"r":1,"i":["800398934"],"z":["13039"]}}},
-{"s":"CNS ENVIRONMENTAL","n":[["CNS ENVIRONMENTAL CORP",12],["CNS Environmental Corp.",3],["CNS Environmental Corp",1]],"x":{"ocp":{"r":2,"a":180000,"l":"2019-01-17","i":["20190111007","20181119009"]},"cbr":{"r":8,"a":871999,"l":"2026-10-23","c":8,"i":["CT180620278803082","CT180620271400136","CT180620270000361","CT180620261407518","CT180620251406543"],"m":["Hispanic American"]},"cbv":{"r":4,"l":"2026-10-23","i":["CT180620278803082","CT180620271400136","CT180620270000361","CT180620261407518"],"m":["Hispanic American"]},"sbs":{"r":1,"i":["11523"],"z":["11803"],"p":["MBE"]},"dol":{"r":1,"i":["26-636XC-CR"],"z":["11803"]}}},
+{"s":"CNS ENVIRONMENTAL","n":[["CNS ENVIRONMENTAL CORP",13],["CNS Environmental Corp.",3],["CNS Environmental Corp",1]],"x":{"ocp":{"r":2,"a":180000,"l":"2019-01-17","i":["20190111007","20181119009"]},"cbr":{"r":9,"a":971999,"l":"2026-12-04","c":9,"i":["CT180620271402236","CT180620278803082","CT180620271400136","CT180620270000361","CT180620261407518"],"m":["Hispanic American"]},"cbv":{"r":4,"l":"2026-10-23","i":["CT180620278803082","CT180620271400136","CT180620270000361","CT180620261407518"],"m":["Hispanic American"]},"sbs":{"r":1,"i":["11523"],"z":["11803"],"p":["MBE"]},"dol":{"r":1,"i":["26-636XC-CR"],"z":["11803"]}}},
 {"s":"CNS FIELD HOCKEY","n":[["CNS FIELD HOCKEY",1]],"x":{"irs":{"r":1,"i":["262106986"],"z":["13039"]}}},
 {"s":"CNS GIRLS LACROSSE BOOSTER CLUB","n":[["CNS GIRLS LACROSSE BOOSTER CLUB INC",1]],"x":{"irs":{"r":1,"i":["422611345"],"z":["13088"]}}},
 {"s":"CNS GOLF","n":[["CNS GOLF",1]],"x":{"irs":{"r":1,"i":["814209474"],"z":["13039"]}}},
@@ -1629,5 +1626,7 @@
 {"s":"COMMUNITY HOPE BUILDERS SUPPORT COR PORATION","n":[["COMMUNITY HOPE BUILDERS SUPPORT COR PORATION",1]],"x":{"irs":{"r":1,"i":["881620102"],"z":["14204"]}}},
 {"s":"COMMUNITY HOPE FOUNDATION","n":[["COMMUNITY HOPE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["853783524"],"z":["11413"]}}},
 {"s":"COMMUNITY HOPE HOUSE","n":[["COMMUNITY HOPE HOUSE INC",1]],"x":{"irs":{"r":1,"i":["832179836"],"z":["12144"]}}},
-{"s":"COMMUNITY HOSE COMPANY OF CLINTON HEIGHTS NEW YORK","n":[["COMMUNITY HOSE COMPANY OF CLINTON HEIGHTS NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["146017794"],"z":["12144"]}}}
+{"s":"COMMUNITY HOSE COMPANY OF CLINTON HEIGHTS NEW YORK","n":[["COMMUNITY HOSE COMPANY OF CLINTON HEIGHTS NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["146017794"],"z":["12144"]}}},
+{"s":"COMMUNITY HOSPICE FOUNDATION","n":[["COMMUNITY HOSPICE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["222692940"],"z":["12205"]}}},
+{"s":"COMMUNITY HOUSE HDFC","n":[["COMMUNITY HOUSE HDFC INC",1]],"x":{"dbe":{"r":1,"i":["COMMUNITY HOUSE HDFC INC"]}}}
 ]}

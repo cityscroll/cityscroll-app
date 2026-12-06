@@ -1,8 +1,8 @@
 {
   "schema": "cityscroll.analytics_first_payment_timing_contracts.v1",
-  "snapshot_date": "2026-12-04T15:23:06.860Z",
-  "contracts_snapshot_date": "2026-12-04",
-  "row_count": 10598,
+  "snapshot_date": "2026-12-06T12:14:49.504Z",
+  "contracts_snapshot_date": "2026-12-06",
+  "row_count": 10603,
   "rows": [
     {
       "prime_contract_id": "CT106820260000121",
@@ -45158,6 +45158,42 @@
       "state": "no_payment_in_payment_years"
     },
     {
+      "prime_contract_id": "CT104020279762315",
+      "agency": "Department of Education",
+      "start_date": "2025-07-01",
+      "registration_date": "2026-12-03",
+      "first_payment_date": null,
+      "days_to_first_payment": null,
+      "state": "no_payment_in_payment_years"
+    },
+    {
+      "prime_contract_id": "CT104020279762540",
+      "agency": "Department of Education",
+      "start_date": "2025-07-01",
+      "registration_date": "2026-12-04",
+      "first_payment_date": null,
+      "days_to_first_payment": null,
+      "state": "no_payment_in_payment_years"
+    },
+    {
+      "prime_contract_id": "CT104020279762676",
+      "agency": "Department of Education",
+      "start_date": "2025-07-01",
+      "registration_date": "2026-12-04",
+      "first_payment_date": null,
+      "days_to_first_payment": null,
+      "state": "no_payment_in_payment_years"
+    },
+    {
+      "prime_contract_id": "CT104020279762706",
+      "agency": "Department of Education",
+      "start_date": "2025-07-01",
+      "registration_date": "2026-12-04",
+      "first_payment_date": null,
+      "days_to_first_payment": null,
+      "state": "no_payment_in_payment_years"
+    },
+    {
       "prime_contract_id": "CTA104020279786515",
       "agency": "Department of Education",
       "start_date": "2025-12-01",
@@ -48825,15 +48861,6 @@
       "agency": "Department of Environmental Protection",
       "start_date": "2025-12-19",
       "registration_date": "2026-09-10",
-      "first_payment_date": null,
-      "days_to_first_payment": null,
-      "state": "no_payment_in_payment_years"
-    },
-    {
-      "prime_contract_id": "CT182620278802512",
-      "agency": "Department of Environmental Protection",
-      "start_date": "2026-04-07",
-      "registration_date": "2026-10-27",
       "first_payment_date": null,
       "days_to_first_payment": null,
       "state": "no_payment_in_payment_years"
@@ -58392,6 +58419,15 @@
       "agency": "Department of Information Technology and Telecommunications",
       "start_date": "2025-07-01",
       "registration_date": "2026-07-28",
+      "first_payment_date": null,
+      "days_to_first_payment": null,
+      "state": "no_payment_in_payment_years"
+    },
+    {
+      "prime_contract_id": "CT185820278803561",
+      "agency": "Department of Information Technology and Telecommunications",
+      "start_date": "2026-06-01",
+      "registration_date": "2026-12-03",
       "first_payment_date": null,
       "days_to_first_payment": null,
       "state": "no_payment_in_payment_years"
@@ -90900,6 +90936,15 @@
       "agency": "Law Department",
       "start_date": "2026-01-01",
       "registration_date": "2026-10-08",
+      "first_payment_date": null,
+      "days_to_first_payment": null,
+      "state": "no_payment_in_payment_years"
+    },
+    {
+      "prime_contract_id": "CT102520278802796",
+      "agency": "Law Department",
+      "start_date": "2025-11-01",
+      "registration_date": "2026-12-03",
       "first_payment_date": null,
       "days_to_first_payment": null,
       "state": "no_payment_in_payment_years"
