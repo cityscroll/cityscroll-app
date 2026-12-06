@@ -9,6 +9,7 @@
 
 import { resolveMeetingFamily } from "./meeting_process_profile.mjs";
 import { projectMeetingSchedule } from "./meeting_temporal_evidence.mjs";
+import { stripControlCharacters } from "./text_clean.mjs";
 import {
   buildMeetingLocationAssertions,
   projectVenueFromAssertions,
@@ -390,7 +391,7 @@ export function normalizeMeetingObject(row = {}) {
     });
   const venue = projectVenueFromAssertions(locationAssertions, incomingVenue);
   const fields = {
-    title: row.title || row.short_title,
+    title: stripControlCharacters(row.title || row.short_title),
     committee: row.committee,
     description: row.description || row.source_body,
     address: venue?.address || row.address,
@@ -416,7 +417,7 @@ export function normalizeMeetingObject(row = {}) {
       && row.meeting_origin === "official_community_board_calendar"
       ? optionalText(row.publisher_identifier)
       : (key?.value || null),
-    title: optionalText(row.title || row.short_title) || "Meeting",
+    title: optionalText(stripControlCharacters(row.title || row.short_title)) || "Meeting",
     event_date: optionalText(row.event_date || row.date),
     event_end: optionalText(row.event_end || row.end_at),
     schedule,

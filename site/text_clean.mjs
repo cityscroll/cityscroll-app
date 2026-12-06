@@ -88,6 +88,21 @@ export function cleanNoticeText(value) {
     .trim();
 }
 
+// Publisher text sometimes carries a C0 control character (the City Record emits
+// U+001A where a quotation mark or apostrophe was lost). A heading is one line of
+// plain text, so every C0 control (tab and line breaks included), DEL and C1
+// control becomes a space and whitespace collapses. Unlike cleanNoticeText this
+// neither strips tags nor decodes entities, so a published title is not rewritten
+// beyond the control characters. Every surface that prints a publisher title
+// reads it through this, which keeps the listing and the record page identical.
+export function stripControlCharacters(value) {
+  if (value == null || value === "") return "";
+  return String(value)
+    .replace(/[\u0000-\u001f\u007f-\u009f]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 // Alias used by location extractors / hearing normalizers.
 export function plainText(value) {
   return cleanNoticeText(value);
