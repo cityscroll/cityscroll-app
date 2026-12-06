@@ -1,4 +1,8 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":82,"first_ordinal":138433,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":82,"first_ordinal":138432,"entries":[
+{"s":"SVAM INTERNATIONAL","n":[["SVAM INTERNATIONAL INC",51],["SVAM International Inc.",24],["SVAM International, Inc.",8],["SVAM International Inc",5],["SVAM International, Inc",1]],"x":{"ocp":{"r":36,"a":67712995.25,"l":"2026-12-01","c":36,"i":["20261124025","20261030011","20260930018","20260707010","20260512027"]},"cbr":{"r":23,"a":48548119.01,"l":"2026-11-24","c":23,"i":["CTA112720277202386","CT106920278802482","CT104020279757035","CT104020279757036","CT104020279756406"],"m":["Asian American"]},"ppt":{"r":17,"a":48789993.87,"l":"2026-07-06","c":17,"i":["CT1-826-20268806372","CT1-069-20268805658","CT1-069-20268803981","CT1-841-20268804014","CT1-069-20268802487"]},"cbv":{"r":10,"l":"2026-11-24","c":10,"i":["CTA112720277202386","CT106920278802482","CT104020279756406","CT185020261417836","CT182620268806372"],"m":["Asian American"]},"dbe":{"r":1,"i":["SVAM INTERNATIONAL INC"]},"sbs":{"r":1,"i":["7165"],"z":["11023"],"p":["MBE"]},"sca":{"r":1,"i":["SVAM INTERNATIONAL INC."],"z":["11023"]}}},
+{"s":"SVARASCAPE","n":[["SVARASCAPE INC",1]],"x":{"irs":{"r":1,"i":["392602874"],"z":["10027"]}}},
+{"s":"SVARREHALLAWORLD","n":[["SVARREHALLAWORLD INC",1]],"x":{"irs":{"r":1,"i":["922993660"],"z":["10021"]}}},
+{"s":"SVC PRINT SOLUTIONS","n":[["SVC Print Solutions, LLC",1]],"x":{"sbs":{"r":1,"i":["16412"],"z":["10018"],"p":["WBE"]}}},
 {"s":"SVC TUTORS EDUCATIONAL CONSULTANCY","n":[["SVC TUTORS EDUCATIONAL CONSULTANCY LLC",2]],"x":{"cbr":{"r":1,"a":25000,"l":"2026-10-05","i":["CT104020273024881"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-10-05","i":["CT104020273024881"],"m":["Non-M/WBE"]}}},
 {"s":"SVCMC","n":[["SVCMC INC",1]],"x":{"irs":{"r":1,"i":["134077996"],"z":["10018"]}}},
 {"s":"SVDP CONFERENCE AT SPA NYC","n":[["SVDP CONFERENCE AT SPA NYC INC",1]],"x":{"irs":{"r":1,"i":["811725328"],"z":["10019"]}}},
@@ -1027,7 +1031,7 @@
 {"s":"TALX UC EXPRESS","n":[["TALX UC EXPRESS",1]],"x":{"ocp":{"r":1,"a":99900,"l":"2008-07-14","i":["20080708022"]}}},
 {"s":"TAM BUSINESS CONSULTING","n":[["TAM Business Consulting, LLC",1]],"x":{"sbs":{"r":1,"i":["372653"],"z":["11510"],"p":["MBE","WBE"]}}},
 {"s":"TAM BUSINESS SYSTEMS","n":[["TAM BUSINESS SYSTEMS INC",1]],"x":{"dbe":{"r":1,"i":["TAM BUSINESS SYSTEMS INC"]}}},
-{"s":"TAM ENTERPRISES","n":[["TAM ENTERPRISES INC",4],["TAM Enterprises Inc",1],["TAM Enterprises, Inc.",1]],"x":{"ocp":{"r":1,"a":516640,"l":"2026-02-25","i":["20260219013"]},"cbr":{"r":2,"a":580440,"l":"2026-02-18","i":["CT182620268804976","CT182620251413594"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":516640,"l":"2026-02-18","i":["CT1-826-20268804976"]},"cbv":{"r":1,"l":"2026-02-18","i":["CT182620268804976"],"m":["Non-M/WBE"]},"dol":{"r":1,"i":["26-63H71-CR"],"z":["10924"]}}},
+{"s":"TAM ENTERPRISES","n":[["TAM ENTERPRISES INC",3],["TAM Enterprises Inc",1],["TAM Enterprises, Inc.",1]],"x":{"ocp":{"r":1,"a":516640,"l":"2026-02-25","i":["20260219013"]},"cbr":{"r":2,"a":580440,"l":"2026-02-18","i":["CT182620268804976","CT182620251413594"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":516640,"l":"2026-02-18","i":["CT1-826-20268804976"]},"dol":{"r":1,"i":["26-63H71-CR"],"z":["10924"]}}},
 {"s":"TAM TAM","n":[["Tam Tam, Inc.",1]],"x":{"sbs":{"r":1,"i":["357239"],"z":["11231"],"p":["WBE"]}}},
 {"s":"TAM TRAINING","d":[["TAM Training",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["16819"],"z":["33134"],"p":["MBE"]}}},
 {"s":"TAMAAS US","n":[["TAMAAS US",1]],"x":{"irs":{"r":1,"i":["204189683"],"z":["11747"]}}},
@@ -1706,11 +1710,5 @@
 {"s":"TECHNOMEN NY","n":[["TECHNOMEN NY INC",1],["Technomen NY Inc",1],["Technomen NY Inc.",1]],"x":{"sbs":{"r":1,"i":["102381"],"z":["11419"],"p":["MBE"]},"dol":{"r":1,"i":["24-64RLG-CR"],"z":["11010"]},"sca":{"r":1,"i":["TECHNOMEN NY INC"],"z":["11010"]}}},
 {"s":"TECHNOSHAPE CONSTRUCTION","n":[["TECHNOSHAPE CONSTRUCTION CORP",1]],"x":{"dol":{"r":1,"i":["26-69ITY-CR"],"z":["11419"]}}},
 {"s":"TECHNOTIME BUSINESS SOLUTIONS LIMITED LIABILITY","n":[["TECHNOTIME BUSINESS SOLUTIONS. Limited Liability Company",1]],"x":{"dol":{"r":1,"i":["25-65POB-CR"],"z":["07006"]}}},
-{"s":"TECHNUMEN","n":[["Technumen Inc",1]],"x":{"sbs":{"r":1,"i":["16514"],"z":["08854"],"p":["MBE"]}}},
-{"s":"TECHNYC","n":[["TECHNYC INC",1]],"x":{"irs":{"r":1,"i":["811219959"],"z":["10019"]}}},
-{"s":"TECHOLUTION","d":[["Techolution LLC",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["308417"],"z":["07450"],"p":["MBE"]}}},
-{"s":"TECHOLUTION CONSULTING","n":[["Techolution Consulting LLC",1]],"x":{"sbs":{"r":1,"i":["308417"],"z":["07450"],"p":["MBE"]}}},
-{"s":"TECHPROC","n":[["TECHPROC LLC",9],["TechProc LLC",3]],"x":{"ocp":{"r":2,"a":844162,"l":"2025-05-15","i":["20250508027","20250429016"]},"cbr":{"r":5,"a":1630096.75,"l":"2026-11-18","i":["CT100420261418256","CT107120268808718","CT100420261408956","CT181020258807031","CT100420251415346"],"m":["Hispanic American"]},"ppt":{"r":1,"a":144161.55,"l":"2025-04-28","i":["CT1-810-20258807031"]},"cbv":{"r":2,"l":"2026-11-18","i":["CT100420261418256","CT107120268808718"],"m":["Hispanic American"]},"dbe":{"r":1,"i":["TECHPROC LLC"]},"sbs":{"r":1,"i":["327789"],"z":["07663"],"p":["MBE"]}}},
-{"s":"TECHPROJECTS","d":[["TechProjects",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["11933"],"z":["08902"],"p":["MBE","WBE"]}}},
-{"s":"TECHPROTECTUS","n":[["TECHPROTECTUS INC",1],["Techprotectus Inc",1]],"x":{"dbe":{"r":1,"i":["TECHPROTECTUS INC"]},"sbs":{"r":1,"i":["361256"],"z":["11367"],"p":["MBE","WBE"]}}}
+{"s":"TECHNUMEN","n":[["Technumen Inc",1]],"x":{"sbs":{"r":1,"i":["16514"],"z":["08854"],"p":["MBE"]}}}
 ]}

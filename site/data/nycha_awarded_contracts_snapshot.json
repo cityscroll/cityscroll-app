@@ -1,8 +1,8 @@
 {
   "schema": "cityscroll.nycha_awarded_contracts_snapshot.v1",
   "schema_version": 1,
-  "as_of": "2026-12-05",
-  "generated_at": "2026-12-05T12:14:58.166Z",
+  "as_of": "2026-12-06",
+  "generated_at": "2026-12-06T12:37:22.927Z",
   "source": {
     "id": "nycha_awarded_contracts",
     "name": "NYCHA Awarded Contracts",
@@ -16,8 +16,8 @@
   },
   "feed": {
     "state": "live",
-    "fetched_at": "2026-12-05T12:14:58.166Z",
-    "checked_at": "2026-12-05T12:14:58.166Z",
+    "fetched_at": "2026-12-06T12:37:22.927Z",
+    "checked_at": "2026-12-06T12:37:22.927Z",
     "fallback_reason": null,
     "fallback_text": null,
     "shape_problems": [],
@@ -25,39 +25,39 @@
       {
         "year": 2023,
         "url": "https://my.nycha.info/PublicSite/Transparency/GetAwardedContracts?ContractYear=2023",
-        "fetched_at": "2026-12-05T12:14:58.166Z",
-        "bytes": 513980,
-        "sha256": "10350f64d4475396026f210f7f10152eb485c3ca4007c1c308972e3b2116d655",
+        "fetched_at": "2026-12-06T12:37:22.927Z",
+        "bytes": 513979,
+        "sha256": "6c6a204590c5de6a6741a016860a1eab1045641881e4f982c93e9ed7c713a9e5",
         "row_count": 657
       },
       {
         "year": 2024,
         "url": "https://my.nycha.info/PublicSite/Transparency/GetAwardedContracts?ContractYear=2024",
-        "fetched_at": "2026-12-05T12:14:58.166Z",
-        "bytes": 319851,
-        "sha256": "dfd8deb685668e7d21cef3edb8a2417677a3aa9acddbc910d68d55a107a39fa2",
+        "fetched_at": "2026-12-06T12:37:22.927Z",
+        "bytes": 319852,
+        "sha256": "94795717f931c82dd3d44b5f5a7486faca607161e9698dbfa994c264be72ad4f",
         "row_count": 400
       },
       {
         "year": 2025,
         "url": "https://my.nycha.info/PublicSite/Transparency/GetAwardedContracts?ContractYear=2025",
-        "fetched_at": "2026-12-05T12:14:58.166Z",
-        "bytes": 274543,
-        "sha256": "384248d7038643404986aee3f0811663b441ca4a7666299499d72bba14436b73",
+        "fetched_at": "2026-12-06T12:37:22.927Z",
+        "bytes": 274541,
+        "sha256": "ded1bfc2c2e61500e16911a92e36b8f16c967e34ef5d96804de827cf2199c0a5",
         "row_count": 353
       },
       {
         "year": 2026,
         "url": "https://my.nycha.info/PublicSite/Transparency/GetAwardedContracts?ContractYear=2026",
-        "fetched_at": "2026-12-05T12:14:58.166Z",
-        "bytes": 233983,
-        "sha256": "e7edd6a082b96741c347a77475ef965779bc5e3d81cbfe3fb2ef0b2e1ad2ad1f",
+        "fetched_at": "2026-12-06T12:37:22.927Z",
+        "bytes": 233984,
+        "sha256": "301f93a0c5dd066d62c0d6d1a642116eaaf4021b98c0baf97c6f8458a1d8a9f8",
         "row_count": 302
       },
       {
         "year": 2027,
         "url": "https://my.nycha.info/PublicSite/Transparency/GetAwardedContracts?ContractYear=2027",
-        "fetched_at": "2026-12-05T12:14:58.166Z",
+        "fetched_at": "2026-12-06T12:37:22.927Z",
         "bytes": 888,
         "sha256": "3b38eba728cd2fd719fb6d26c54a39fad25990275705955f570e5c6ba5fe5025",
         "row_count": 1
@@ -14265,7 +14265,7 @@
       "rfq_number_printed": "503250,2",
       "rfq_number": "503250",
       "vendor_name": "BHAGHIANA GENERAL CONSTRUCTION INC",
-      "total_amount": 8427718.58,
+      "total_amount": 8427719.58,
       "start_date": "2025-08-14",
       "contract_year": 2025,
       "procurement_method": "SEALED BID",

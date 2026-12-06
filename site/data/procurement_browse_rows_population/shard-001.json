@@ -4,567 +4,6 @@
   "shard_id": "001",
   "rows": [
     {
-      "procurement_id": "procurement:contract:CT181620248807115",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248807115",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240418108",
-        "passport_public_contracts:contract:81624W0032001:5065984"
-      ],
-      "request_id": "20240418108",
-      "start_date": "2024-05-01",
-      "end_date": "2027-04-30",
-      "agency_id": null,
-      "agency_name": "Chief Medical Examiner",
-      "short_title": "Roofing Services",
-      "pin": "81624W0032001",
-      "contract_id": "CT181620248807115",
-      "contract_amount": 1000000,
-      "vendor_name": "ZORIA CONSTRUCTION NY INC",
-      "official_url": null,
-      "selection_method_description": "MWBE Non Competitive Small Purchase",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Chief Medical Examiner · ZORIA CONSTRUCTION NY INC · $1,000,000",
-      "notice_evidence": [
-        {
-          "request_id": "20240418108",
-          "type_of_notice_description": "Award",
-          "short_title": "Roofing Services",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-04-24",
-          "href": "/notices/20240418108"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248807388",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248807388",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240423112",
-        "passport_public_contracts:contract:81624W0059001:5181438"
-      ],
-      "request_id": "20240423112",
-      "start_date": "2024-04-19",
-      "end_date": "2024-10-18",
-      "agency_id": null,
-      "agency_name": "Chief Medical Examiner",
-      "short_title": "Laser scanner for forensic analysis",
-      "pin": "81624W0059001",
-      "contract_id": "CT181620248807388",
-      "contract_amount": 25477.66,
-      "vendor_name": "Quality and Assurance Technology Corp.",
-      "official_url": null,
-      "selection_method_description": "MWBE Non Competitive Small Purchase",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Chief Medical Examiner · Quality and Assurance Technology Corp. · $25,477.66",
-      "notice_evidence": [
-        {
-          "request_id": "20240423112",
-          "type_of_notice_description": "Award",
-          "short_title": "Laser scanner for forensic analysis",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-04-30",
-          "href": "/notices/20240423112"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248807559",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248807559",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240501111",
-        "passport_public_contracts:contract:81624W0037001:5079771"
-      ],
-      "request_id": "20240501111",
-      "start_date": "2024-05-01",
-      "end_date": "2029-04-30",
-      "agency_id": null,
-      "agency_name": "Health and Mental Hygiene",
-      "short_title": "Design and installation services for the Active Design Placemaking Program",
-      "pin": "81624W0037001",
-      "contract_id": "CT181620248807559",
-      "contract_amount": 1000000,
-      "vendor_name": "HIVE PUBLIC SPACE INC",
-      "official_url": null,
-      "selection_method_description": "MWBE Non Competitive Small Purchase",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Health and Mental Hygiene · HIVE PUBLIC SPACE INC · $1,000,000",
-      "notice_evidence": [
-        {
-          "request_id": "20240501111",
-          "type_of_notice_description": "Award",
-          "short_title": "Design and installation services for the Active Design Placemaking Program",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-05-08",
-          "href": "/notices/20240501111"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248807628",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248807628",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240507119",
-        "passport_public_contracts:contract:81624W0034001:5075637"
-      ],
-      "request_id": "20240507119",
-      "start_date": "2024-02-01",
-      "end_date": "2030-01-31",
-      "agency_id": null,
-      "agency_name": "Health and Mental Hygiene",
-      "short_title": "Third party witness for passenger and freight elevators, wheelchair lifts and elevator door lock monitoring at DOHMH facilities",
-      "pin": "81624W0034001",
-      "contract_id": "CT181620248807628",
-      "contract_amount": 1000000,
-      "vendor_name": "JOHN MARTIN ASSOCIATES INC",
-      "official_url": null,
-      "selection_method_description": "MWBE Non Competitive Small Purchase",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Health and Mental Hygiene · JOHN MARTIN ASSOCIATES INC · $1,000,000",
-      "notice_evidence": [
-        {
-          "request_id": "20240507119",
-          "type_of_notice_description": "Award",
-          "short_title": "Third party witness for passenger and freight elevators, wheelchair lifts and elevator door lock monitoring at DOHMH facilities",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-05-14",
-          "href": "/notices/20240507119"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248807696",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248807696",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240603110",
-        "passport_public_contracts:contract:81623S0015001:4979009"
-      ],
-      "request_id": "20240603110",
-      "start_date": "2022-09-01",
-      "end_date": "2026-08-31",
-      "agency_id": null,
-      "agency_name": "Health and Mental Hygiene",
-      "short_title": "Custom Software Service",
-      "pin": "81623S0015001",
-      "contract_id": "CT181620248807696",
-      "contract_amount": 112000,
-      "vendor_name": "PRECISELY SOFTWARE INCORPORATED",
-      "official_url": null,
-      "selection_method_description": "Sole Source",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Health and Mental Hygiene · PRECISELY SOFTWARE INCORPORATED · $112,000",
-      "notice_evidence": [
-        {
-          "request_id": "20240603110",
-          "type_of_notice_description": "Award",
-          "short_title": "Custom Software Service",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-06-07",
-          "href": "/notices/20240603110"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248807699",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248807699",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240605129",
-        "passport_public_contracts:contract:81624W0029001:5063769"
-      ],
-      "request_id": "20240605129",
-      "start_date": "2024-01-01",
-      "end_date": "2029-12-31",
-      "agency_id": null,
-      "agency_name": "Health and Mental Hygiene",
-      "short_title": "Brand Specific EPIC Medical Record System Hardware/Peripherals",
-      "pin": "81624W0029001",
-      "contract_id": "CT181620248807699",
-      "contract_amount": 1000000,
-      "vendor_name": "Mougondha Acharya",
-      "official_url": null,
-      "selection_method_description": "MWBE Non Competitive Small Purchase",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Health and Mental Hygiene · Mougondha Acharya · $1,000,000",
-      "notice_evidence": [
-        {
-          "request_id": "20240605129",
-          "type_of_notice_description": "Award",
-          "short_title": "Brand Specific EPIC Medical Record System Hardware/Peripherals",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-06-12",
-          "href": "/notices/20240605129"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248807764",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248807764",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240529112",
-        "passport_public_contracts:contract:81624W0044001:5096553"
-      ],
-      "request_id": "20240529112",
-      "start_date": "2024-06-01",
-      "end_date": "2029-05-31",
-      "agency_id": null,
-      "agency_name": "Health and Mental Hygiene",
-      "short_title": "Agencywide Transcription Services",
-      "pin": "81624W0044001",
-      "contract_id": "CT181620248807764",
-      "contract_amount": 1000000,
-      "vendor_name": "Language Bank Inc.",
-      "official_url": null,
-      "selection_method_description": "MWBE Non Competitive Small Purchase",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Health and Mental Hygiene · Language Bank Inc. · $1,000,000",
-      "notice_evidence": [
-        {
-          "request_id": "20240529112",
-          "type_of_notice_description": "Award",
-          "short_title": "Agencywide Transcription Services",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-06-05",
-          "href": "/notices/20240529112"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248807788",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248807788",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240516107",
-        "passport_public_contracts:contract:81624W0050001:5143838"
-      ],
-      "request_id": "20240516107",
-      "start_date": "2024-03-01",
-      "end_date": "2027-02-28",
-      "agency_id": null,
-      "agency_name": "Health and Mental Hygiene",
-      "short_title": "Existing Cloudli Software Maintenance and Support",
-      "pin": "81624W0050001",
-      "contract_id": "CT181620248807788",
-      "contract_amount": 100000,
-      "vendor_name": "Raj Somas",
-      "official_url": null,
-      "selection_method_description": "MWBE Non Competitive Small Purchase",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Health and Mental Hygiene · Raj Somas · $100,000",
-      "notice_evidence": [
-        {
-          "request_id": "20240516107",
-          "type_of_notice_description": "Award",
-          "short_title": "Existing Cloudli Software Maintenance and Support",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-05-22",
-          "href": "/notices/20240516107"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248808078",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248808078",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240528109",
-        "passport_public_contracts:contract:81624W0065001:5190076"
-      ],
-      "request_id": "20240528109",
-      "start_date": "2024-01-01",
-      "end_date": "2024-06-30",
-      "agency_id": null,
-      "agency_name": "Chief Medical Examiner",
-      "short_title": "EXTENDED WARRANTY SERVICES FOR DELL DESKTOPS ISILON & VXRAIL",
-      "pin": "81624W0065001",
-      "contract_id": "CT181620248808078",
-      "contract_amount": 44639.69,
-      "vendor_name": "Quality and Assurance Technology Corp.",
-      "official_url": null,
-      "selection_method_description": "MWBE Non Competitive Small Purchase",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Chief Medical Examiner · Quality and Assurance Technology Corp. · $44,639.69",
-      "notice_evidence": [
-        {
-          "request_id": "20240528109",
-          "type_of_notice_description": "Award",
-          "short_title": "EXTENDED WARRANTY SERVICES FOR DELL DESKTOPS ISILON & VXRAIL",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-06-03",
-          "href": "/notices/20240528109"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248808199",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248808199",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240517119",
-        "passport_public_contracts:contract:81624W0045001:5098511"
-      ],
-      "request_id": "20240517119",
-      "start_date": "2024-05-08",
-      "end_date": "2027-05-07",
-      "agency_id": null,
-      "agency_name": "Chief Medical Examiner",
-      "short_title": "Cycle 9C Façade Inspection Services",
-      "pin": "81624W0045001",
-      "contract_id": "CT181620248808199",
-      "contract_amount": 373300,
-      "vendor_name": "ZI ENGINEERING PC",
-      "official_url": null,
-      "selection_method_description": "MWBE Non Competitive Small Purchase",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Chief Medical Examiner · ZI ENGINEERING PC · $373,300",
-      "notice_evidence": [
-        {
-          "request_id": "20240517119",
-          "type_of_notice_description": "Award",
-          "short_title": "Cycle 9C Façade Inspection Services",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-05-24",
-          "href": "/notices/20240517119"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ],
-      "method_family": "mwbe_small_purchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248808243",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248808243",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240803105",
-        "passport_public_contracts:contract:81623S0002001:4810469"
-      ],
-      "request_id": "20240803105",
-      "start_date": "2023-12-01",
-      "end_date": "2029-11-30",
-      "agency_id": null,
-      "agency_name": "Health and Mental Hygiene",
-      "short_title": "Hardware and software maintenance for Q-matic system",
-      "pin": "81623S0002001",
-      "contract_id": "CT181620248808243",
-      "contract_amount": 350021.34,
-      "vendor_name": "Q-Matic Corporation",
-      "official_url": null,
-      "selection_method_description": "Sole Source",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Health and Mental Hygiene · Q-Matic Corporation · $350,021.34",
-      "notice_evidence": [
-        {
-          "request_id": "20240803105",
-          "type_of_notice_description": "Award",
-          "short_title": "Hardware and software maintenance for Q-matic system",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-08-09",
-          "href": "/notices/20240803105"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620248808412",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248808412",
-      "procurement_stages": [
-        "award",
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "city_record:20240627109",
-        "passport_public_contracts:contract:81624B0001001:5119677"
-      ],
-      "request_id": "20240627109",
-      "start_date": "2024-04-01",
-      "end_date": "2030-03-31",
-      "agency_id": null,
-      "agency_name": "Health and Mental Hygiene",
-      "short_title": "Pilot Services for Aerial Vector-Borne Disease Control",
-      "pin": "81624B0001001",
-      "contract_id": "CT181620248808412",
-      "contract_amount": 1006500,
-      "vendor_name": "North Fork Helicopters Ltd",
-      "official_url": null,
-      "selection_method_description": "Competitive Sealed Bid",
-      "process_states": [
-        "award",
-        "registered"
-      ],
-      "additional_description_1": "Health and Mental Hygiene · North Fork Helicopters Ltd · $1,006,500",
-      "notice_evidence": [
-        {
-          "request_id": "20240627109",
-          "type_of_notice_description": "Award",
-          "short_title": "Pilot Services for Aerial Vector-Borne Disease Control",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2024-07-03",
-          "href": "/notices/20240627109"
-        }
-      ],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "city_record",
-        "passport_public_contracts"
-      ]
-    },
-    {
       "procurement_id": "procurement:contract:CT181620248808583",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT181620248808583",
       "procurement_stages": [
@@ -9827,38 +9266,6 @@
       "method_family": "mwbe_small_purchase"
     },
     {
-      "procurement_id": "procurement:contract:CT181620260001068",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620260001068",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT181620260001068:AUXILIARY ENTERPRISE BOARD OF NY CITY COLLEGE OF TECHNOLOGY:prime-vendor:2025-06-18"
-      ],
-      "start_date": "2025-12-05",
-      "end_date": "2026-06-30",
-      "agency_id": null,
-      "agency_name": "Department of Health and Mental Hygiene",
-      "short_title": "CUNY New York City College of Technology 2025 Annual In Serv",
-      "pin": null,
-      "contract_id": "CT181620260001068",
-      "contract_amount": 5078,
-      "vendor_name": "AUXILIARY ENTERPRISE BOARD OF NY CITY COLLEGE OF TECHNOLOGY",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Health and Mental Hygiene · AUXILIARY ENTERPRISE BOARD OF NY CITY COLLEGE OF TECHNOLOGY · $5,078",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_micropurchase"
-    },
-    {
       "procurement_id": "procurement:contract:CT181620261404912",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT181620261404912",
       "procurement_stages": [
@@ -10613,38 +10020,6 @@
         "registered"
       ],
       "additional_description_1": "Department of Health and Mental Hygiene · BOMARK INSTRUMENTS INC · $11,181",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_micropurchase"
-    },
-    {
-      "procurement_id": "procurement:contract:CT181620261409543",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620261409543",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT181620261409543:GRM INFORMATION MANAGEMENT SERVICES INC:prime-vendor:2026-01-08"
-      ],
-      "start_date": "2025-12-05",
-      "end_date": "2026-06-30",
-      "agency_id": null,
-      "agency_name": "Department of Health and Mental Hygiene",
-      "short_title": "Confirmatory purchase order to pay balance due on Invoice #",
-      "pin": null,
-      "contract_id": "CT181620261409543",
-      "contract_amount": 516.07,
-      "vendor_name": "GRM INFORMATION MANAGEMENT SERVICES INC",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Health and Mental Hygiene · GRM INFORMATION MANAGEMENT SERVICES INC · $516.07",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -34442,50 +33817,36 @@
       "method_family": "mwbe_small_purchase"
     },
     {
-      "procurement_id": "procurement:contract:CT181620278803062",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620278803062",
+      "procurement_id": "procurement:contract:CT181620278803229",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT181620278803229",
       "procurement_stages": [
-        "award",
         "registered"
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT181620278803062:ANDE CORPORATION:prime-vendor:2026-11-27",
-        "city_record:20261130003"
+        "checkbook_contracts:contract:registered:CT181620278803229:M&J ENGINEERING DPC:prime-vendor:2026-12-04"
       ],
-      "request_id": "20261130003",
-      "start_date": "2026-03-01",
-      "end_date": "2027-02-28",
+      "start_date": "2026-12-01",
+      "end_date": "2029-11-30",
       "agency_id": null,
-      "agency_name": "Chief Medical Examiner",
-      "short_title": "Goods & Maintenance on ANDE 6C Instrument I7068 Bundle Package - 26MC029",
-      "pin": "81624S0003001R001",
-      "contract_id": "CT181620278803062",
-      "contract_amount": 149830,
-      "vendor_name": "ANDE Corporation",
+      "agency_name": "Department of Health and Mental Hygiene",
+      "short_title": "Uniform Land Use Review Procedure (ULURP)",
+      "pin": "81626W0057001",
+      "contract_id": "CT181620278803229",
+      "contract_amount": 1500000,
+      "vendor_name": "M&J ENGINEERING DPC",
       "official_url": null,
-      "selection_method_description": "RENEWAL OF CONTRACT",
+      "selection_method_description": "M/WBE SMALL PURCHASE",
       "process_states": [
-        "award",
         "registered"
       ],
-      "additional_description_1": "Chief Medical Examiner · ANDE Corporation · $149,830",
-      "notice_evidence": [
-        {
-          "request_id": "20261130003",
-          "type_of_notice_description": "Award",
-          "short_title": "Goods & Maintenance on ANDE 6C Instrument I7068 Bundle Package - 26MC029",
-          "additional_description_1": null,
-          "contact_name": null,
-          "start_date": "2026-12-04",
-          "href": "/notices/20261130003"
-        }
-      ],
+      "additional_description_1": "Department of Health and Mental Hygiene · M&J ENGINEERING DPC · $1,500,000",
+      "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
-        "city_record",
         "checkbook_contracts"
-      ]
+      ],
+      "method_family": "mwbe_small_purchase"
     },
     {
       "procurement_id": "procurement:contract:CT181620278803250",
@@ -70145,7 +69506,6 @@
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT182620268804976:TAM ENTERPRISES INC:prime-vendor:2026-02-18",
         "city_record:20260219013",
         "passport_public_contracts:contract:82622B0051001R001:5539665"
       ],
@@ -70180,8 +69540,7 @@
       "source_system": "shared_procurement_read_model",
       "source_systems": [
         "city_record",
-        "passport_public_contracts",
-        "checkbook_contracts"
+        "passport_public_contracts"
       ]
     },
     {
@@ -75522,6 +74881,37 @@
         "checkbook_contracts"
       ],
       "method_family": "mwbe_small_purchase"
+    },
+    {
+      "procurement_id": "procurement:contract:CT182620278803608",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT182620278803608",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT182620278803608:HENNINGSON DURHAM & RICHARDSON PC:prime-vendor:2026-12-04"
+      ],
+      "start_date": "2026-09-04",
+      "end_date": "2028-09-02",
+      "agency_id": null,
+      "agency_name": "Department of Environmental Protection",
+      "short_title": "Renewal - Const Mgmt for Misc Projects(North)",
+      "pin": "82622P0024001R001",
+      "contract_id": "CT182620278803608",
+      "contract_amount": 10000000,
+      "vendor_name": "HENNINGSON DURHAM & RICHARDSON PC",
+      "official_url": null,
+      "selection_method_description": "RENEWAL OF CONTRACT",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Environmental Protection · HENNINGSON DURHAM & RICHARDSON PC · $10,000,000",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
     },
     {
       "procurement_id": "procurement:contract:CT182620278803686",
@@ -139529,38 +138919,6 @@
       "method_family": "ordinary_micropurchase"
     },
     {
-      "procurement_id": "procurement:contract:CT184620268804042",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT184620268804042",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT184620268804042:CONCEPT PRINTING INC:prime-vendor:2025-12-04"
-      ],
-      "start_date": "2025-12-05",
-      "end_date": "2026-01-23",
-      "agency_id": null,
-      "agency_name": "Department of Parks and Recreation",
-      "short_title": "CDCOPS-Jackets for OMP Inspectors",
-      "pin": "84626C0383001",
-      "contract_id": "CT184620268804042",
-      "contract_amount": 865,
-      "vendor_name": "CONCEPT PRINTING INC",
-      "official_url": null,
-      "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Parks and Recreation · CONCEPT PRINTING INC · $865",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "method_family": "ordinary_micropurchase"
-    },
-    {
       "procurement_id": "procurement:contract:CT184620268804098",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT184620268804098",
       "procurement_stages": [
@@ -166235,8 +165593,8 @@
       "source_observation_refs": [
         "checkbook_contracts:contract:registered:CT184620278803550:INTIVITY INC:prime-vendor:2026-10-26"
       ],
-      "start_date": "2026-10-26",
-      "end_date": "2026-12-04",
+      "start_date": "2026-12-04",
+      "end_date": "2027-01-08",
       "agency_id": null,
       "agency_name": "Department of Parks and Recreation",
       "short_title": "MNREC-Maintenance Parts needed for Pool at Gertrude",
@@ -167977,6 +167335,38 @@
         "registered"
       ],
       "additional_description_1": "Department of Parks and Recreation · EASTERN HORIZON CORP · $19,980",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "method_family": "ordinary_micropurchase"
+    },
+    {
+      "procurement_id": "procurement:contract:CT184620278803998",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT184620278803998",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT184620278803998:DEEP ROUTES LLC:prime-vendor:2026-12-04"
+      ],
+      "start_date": "2026-12-04",
+      "end_date": "2027-06-30",
+      "agency_id": null,
+      "agency_name": "Department of Parks and Recreation",
+      "short_title": "Soul of Food 2027 Workshop Series",
+      "pin": "84627C0312001",
+      "contract_id": "CT184620278803998",
+      "contract_amount": 5250,
+      "vendor_name": "DEEP ROUTES LLC",
+      "official_url": null,
+      "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Parks and Recreation · DEEP ROUTES LLC · $5,250",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -187147,37 +186537,6 @@
         "registered"
       ],
       "additional_description_1": "Department of Design and Construction · DRL SERVICES LLC · $2,489,000",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
-      "procurement_id": "procurement:contract:CT185020278803078",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACT185020278803078",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT185020278803078:INTER LAPERUTA JV:prime-vendor:2026-11-04"
-      ],
-      "start_date": "2026-10-12",
-      "end_date": "2027-10-12",
-      "agency_id": null,
-      "agency_name": "Department of Design and Construction",
-      "short_title": "INSTALLATION OF TIDE GATE CHAMBER ON 9 6 X 5 0",
-      "pin": "85026B0082001",
-      "contract_id": "CT185020278803078",
-      "contract_amount": 1962424.5,
-      "vendor_name": "Inter Laperuta JV",
-      "official_url": null,
-      "selection_method_description": "COMPETITIVE SEALED BIDDING",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Department of Design and Construction · Inter Laperuta JV · $1,962,424.5",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -208972,6 +208331,37 @@
         "checkbook_contracts"
       ],
       "method_family": "ordinary_micropurchase"
+    },
+    {
+      "procurement_id": "procurement:contract:CT185620278803859",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT185620278803859",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT185620278803859:COMPSTAK INC:prime-vendor:2026-12-04"
+      ],
+      "start_date": "2026-08-01",
+      "end_date": "2027-07-31",
+      "agency_id": null,
+      "agency_name": "Department of Citywide Administrative Services",
+      "short_title": "Compstak Subscription",
+      "pin": "85627U0018001",
+      "contract_id": "CT185620278803859",
+      "contract_amount": 69337.5,
+      "vendor_name": "COMPSTAK INC",
+      "official_url": null,
+      "selection_method_description": "SUBSCRIPTION ETC PER PPB",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Citywide Administrative Services · COMPSTAK INC · $69,337.5",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
     },
     {
       "procurement_id": "procurement:contract:CT185620278803884",

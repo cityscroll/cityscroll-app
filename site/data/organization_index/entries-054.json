@@ -1,6 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":54,"first_ordinal":91212,"entries":[
-{"s":"MAPLE GROVE CEMETERY ASSOCIATION OF KIANTONE","n":[["MAPLE GROVE CEMETERY ASSOCIATION OF KIANTONE",1]],"x":{"irs":{"r":1,"i":["320506908"],"z":["14701"]}}},
-{"s":"MAPLE HILL ATHLETIC BOOSTER CLUB","n":[["MAPLE HILL ATHLETIC BOOSTER CLUB",1]],"x":{"irs":{"r":1,"i":["141785338"],"z":["12033"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":54,"first_ordinal":91216,"entries":[
 {"s":"MAPLE HILL CEMETERY ASSN","n":[["MAPLE HILL CEMETERY ASSN",1],["MAPLE HILL CEMETERY ASSN INC",1]],"x":{"irs":{"r":2,"i":["141707805","160538289"],"z":["12979","14036"]}}},
 {"s":"MAPLE HILL PRESCHOOL","n":[["MAPLE HILL PRESCHOOL",1]],"x":{"irs":{"r":1,"i":["141509806"],"z":["12033"]}}},
 {"s":"MAPLE HILL SITE","n":[["Maple Hill Site, Inc.",1]],"x":{"dol":{"r":1,"i":["26-64YFU-CR"],"z":["14052"]}}},
@@ -1743,5 +1741,7 @@
 {"s":"MBD COMMUNITY HOUSING","n":[["MBD COMMUNITY HOUSING CORP.",3],["MBD COMMUNITY HOUSING CORPORATION",1]],"x":{"ocp":{"r":2,"a":128953184,"l":"2022-06-13","i":["20220606122","20210623108"]},"ppt":{"r":1,"a":30338880,"l":"2022-05-25","i":["CT1-069-20211424185"]},"dbe":{"r":1,"i":["MBD COMMUNITY HOUSING CORPORATION"]}}},
 {"s":"MBD HOUSING DEVELOPMENT FUND","n":[["MBD HOUSING DEVELOPMENT FUND CO INC",1]],"x":{"irs":{"r":1,"i":["133192224"],"z":["10460"]}}},
 {"s":"MBD SILVA TAYLOR HOUSING DEVELOPMENT FUND","n":[["MBD SILVA TAYLOR HOUSING DEVELOPMENT FUND COMPANY",1]],"x":{"dbe":{"r":1,"i":["MBD SILVA TAYLOR HOUSING DEVELOPMENT FUND COMPANY"]}}},
-{"s":"MBD TIEBOUT HOUSING DEVELOPMENT FUND","n":[["MBD TIEBOUT HOUSING DEVELOPMENT FUND CORPORATION",1]],"x":{"irs":{"r":1,"i":["992572348"],"z":["10460"]}}}
+{"s":"MBD TIEBOUT HOUSING DEVELOPMENT FUND","n":[["MBD TIEBOUT HOUSING DEVELOPMENT FUND CORPORATION",1]],"x":{"irs":{"r":1,"i":["992572348"],"z":["10460"]}}},
+{"s":"MBD WEST APARTMENTS HOUSING DEVELOPMENT FUND","n":[["MBD WEST APARTMENTS HOUSING DEVELOPMENT FUND COMPANY INC",1]],"x":{"irs":{"r":1,"i":["991980149"],"z":["10460"]}}},
+{"s":"MBF INDUSTRIES","n":[["MBF Industries, Inc.",1]],"x":{"ocp":{"r":1,"a":360285.44,"l":"2012-05-15","i":["20120508021"]}}}
 ]}

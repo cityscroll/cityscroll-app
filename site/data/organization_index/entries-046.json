@@ -1,6 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":46,"first_ordinal":77359,"entries":[
-{"s":"JIM`S A1 HOME REMODELLING","n":[["Jim`s A1 Home Remodelling LLC",2]],"x":{"ocp":{"r":2,"a":2358000,"l":"2020-08-12","i":["20200805109","20170411015"]}}},
-{"s":"JIN SHIN JYUTSU SMB","n":[["JIN SHIN JYUTSU SMB INC",1]],"x":{"irs":{"r":1,"i":["872154324"],"z":["12498"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":46,"first_ordinal":77362,"entries":[
 {"s":"JIND CONTRACTORS","n":[["JIND CONTRACTORS INC.",1],["Jind Contractors Inc.",1]],"x":{"sbs":{"r":1,"i":["271339"],"z":["11418"],"p":["MBE","WBE"]},"dol":{"r":1,"i":["25-6HNJE-CR"],"z":["11418"]}}},
 {"s":"JINDHAG FOUNDATION","n":[["JINDHAG FOUNDATION",1]],"x":{"irs":{"r":1,"i":["134143098"],"z":["10018"]}}},
 {"s":"JINELA TEA","n":[["Jinela Tea Corp.",1]],"x":{"sbs":{"r":1,"i":["338434"],"z":["11368"],"p":["MBE"]}}},
@@ -246,7 +244,7 @@
 {"s":"JOANNE D CORZINE FOUNDATION","n":[["JOANNE D CORZINE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["306034293"],"z":["11977"]}}},
 {"s":"JOANNE FEIERMAN","n":[["JOANNE FEIERMAN",2]],"x":{"ocp":{"r":1,"a":64493.37,"l":"2021-06-21","i":["20210615102"]},"ppt":{"r":1,"a":64493.37,"l":"2021-06-14","i":["CT1-856-20218801795"]}}},
 {"s":"JOANNE FEIERMAN DBA SEMINARS IN COMMUNICATION","n":[["JOANNE FEIERMAN DBA SEMINARS IN COMMUNICATION",1]],"x":{"ocp":{"r":1,"a":160550,"l":"2006-09-07","i":["20060831009"]}}},
-{"s":"JOANNE FRANKLIN","n":[["JOANNE FRANKLIN INC",62],["JOANNE FRANKLIN  INC",1],["Joanne Franklin, Inc.",1]],"x":{"ocp":{"r":1,"a":38205.85,"l":"2018-11-08","i":["20181031006"]},"cbr":{"r":44,"a":454728.1,"l":"2026-12-02","c":44,"i":["CT184620278803987","CT184620278803742","CT184620278803354","CT105620271402552","CT184620278801757"],"m":["Women (Non-Minority)"]},"cbv":{"r":17,"l":"2026-12-02","c":17,"i":["CT184620278803987","CT184620278803742","CT184620278803354","CT105620271402552","CT184620278801757"],"m":["Women (Non-Minority)"]},"dbe":{"r":1,"i":["JOANNE FRANKLIN  INC"]},"sbs":{"r":1,"i":["4588"],"z":["10017"],"p":["WBE"]}}},
+{"s":"JOANNE FRANKLIN","n":[["JOANNE FRANKLIN INC",63],["JOANNE FRANKLIN  INC",1],["Joanne Franklin, Inc.",1]],"x":{"ocp":{"r":1,"a":38205.85,"l":"2018-11-08","i":["20181031006"]},"cbr":{"r":45,"a":469294.95,"l":"2026-12-04","c":45,"i":["CT184620278804067","CT184620278803987","CT184620278803742","CT184620278803354","CT105620271402552"],"m":["Women (Non-Minority)"]},"cbv":{"r":17,"l":"2026-12-02","c":17,"i":["CT184620278803987","CT184620278803742","CT184620278803354","CT105620271402552","CT184620278801757"],"m":["Women (Non-Minority)"]},"dbe":{"r":1,"i":["JOANNE FRANKLIN  INC"]},"sbs":{"r":1,"i":["4588"],"z":["10017"],"p":["WBE"]}}},
 {"s":"JOANNE KRUPP FOUNDATION","n":[["JOANNE KRUPP FOUNDATION",1]],"x":{"irs":{"r":1,"i":["883466720"],"z":["10025"]}}},
 {"s":"JOANNE LUDTKA FOUNDATION","n":[["JOANNE LUDTKA FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["871481954"],"z":["14086"]}}},
 {"s":"JOANS HOUSE OF CARING","n":[["JOANS HOUSE OF CARING INC",1]],"x":{"irs":{"r":1,"i":["364904882"],"z":["10973"]}}},
@@ -1751,5 +1749,7 @@
 {"s":"JVSION ADVERTISING","n":[["JVSION ADVERTISING LLC",1],["JVsion Advertising, LLC",1]],"x":{"dbe":{"r":1,"i":["JVSION ADVERTISING LLC"]},"sbs":{"r":1,"i":["346537"],"z":["11758"],"p":["MBE","WBE"]}}},
 {"s":"JVZ FOUNDATION","n":[["JVZ FOUNDATION",1]],"x":{"irs":{"r":1,"i":["208042292"],"z":["10075"]}}},
 {"s":"JW CONGREGATION SUPPORT","n":[["JW CONGREGATION SUPPORT INC",1]],"x":{"irs":{"r":1,"i":["450463763"],"z":["12589"]}}},
-{"s":"JW CONSTRUCTION SERVICES","n":[["JW Construction Services, Inc.",1]],"x":{"dol":{"r":1,"i":["26-9YTFI-CR"],"z":["13057"]}}}
+{"s":"JW CONSTRUCTION SERVICES","n":[["JW Construction Services, Inc.",1]],"x":{"dol":{"r":1,"i":["26-9YTFI-CR"],"z":["13057"]}}},
+{"s":"JW CREATIONS","n":[["JW CREATIONS INC",3]],"x":{"cbr":{"r":2,"a":34782,"l":"2026-02-05","i":["CT184620268805046","CT184620258805280"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-02-05","i":["CT184620268805046"],"m":["Non-M/WBE"]}}},
+{"s":"JW DW CHARITABLE FOUNDATION","n":[["JW & DW CHARITABLE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["010719926"],"z":["10025"]}}}
 ]}

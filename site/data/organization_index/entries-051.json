@@ -1,8 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":51,"first_ordinal":86059,"entries":[
-{"s":"LIFE EXPERIENCE AND FAITH SHARING ASSOCIATION","n":[["LIFE EXPERIENCE AND FAITH SHARING ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["133454501"],"z":["10035"]}}},
-{"s":"LIFE EXTENSION FOUNDATION","n":[["LIFE EXTENSION FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["136108278"],"z":["10528"]}}},
-{"s":"LIFE FAMILY CENTER","n":[["LIFE FAMILY CENTER INC",1]],"x":{"irs":{"r":1,"i":["811291356"],"z":["11563"]}}},
-{"s":"LIFE FELLOWSHIP CHURCH","n":[["LIFE FELLOWSHIP CHURCH",1]],"x":{"irs":{"r":1,"i":["112540664"],"z":["11757"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":51,"first_ordinal":86064,"entries":[
 {"s":"LIFE FILES PROFESSIONALS","n":[["Life Files Professionals",1]],"x":{"sbs":{"r":1,"i":["5594"],"z":["10463"],"p":["MBE","WBE"]}}},
 {"s":"LIFE FITNESS","n":[["Life Fitness Inc",2],["Life Fitness, Inc.",1]],"x":{"ocp":{"r":3,"a":2031559.99,"l":"2015-12-31","i":["20151223002","20120222005","20040323015"]}}},
 {"s":"LIFE FITNESS A DIVISION OF BRUNSWICK","n":[["Life Fitness A Division of Brunswick Corp.",1]],"x":{"ocp":{"r":1,"a":107968.65,"l":"2005-02-22","i":["20050214022"]}}},
@@ -195,7 +191,7 @@
 {"s":"LIFEWAY NETWORK","n":[["LIFEWAY NETWORK INC",1]],"x":{"irs":{"r":1,"i":["208645579"],"z":["10591"]}}},
 {"s":"LIFEWORKS COMMUNITY ACTION","n":[["LIFEWORKS COMMUNITY ACTION INC",1]],"x":{"irs":{"r":1,"i":["237438457"],"z":["12020"]}}},
 {"s":"LIFEWORKS OF CAYUGA COUNTY STAYING CONNECTED","n":[["LIFEWORKS OF CAYUGA COUNTY STAYING CONNECTED",1]],"x":{"irs":{"r":1,"i":["474241194"],"z":["13021"]}}},
-{"s":"LIFFCO","n":[["LIFFCO INC",30]],"x":{"cbr":{"r":22,"a":298240.22,"l":"2026-11-16","c":22,"i":["CT184620278803820","CT184620278802909","CT184620278802497","CT184620278801703","CT184620268807276"],"m":["Non-M/WBE"]},"cbv":{"r":8,"l":"2026-09-17","c":8,"i":["CT184620278802909","CT184620278802497","CT184620278801703","CT184620268807276","CT184620261411356"],"m":["Non-M/WBE"]}}},
+{"s":"LIFFCO","n":[["LIFFCO INC",31]],"x":{"cbr":{"r":23,"a":317821.31,"l":"2026-12-04","c":23,"i":["CT184620278804066","CT184620278803820","CT184620278802909","CT184620278802497","CT184620278801703"],"m":["Non-M/WBE"]},"cbv":{"r":8,"l":"2026-09-17","c":8,"i":["CT184620278802909","CT184620278802497","CT184620278801703","CT184620268807276","CT184620261411356"],"m":["Non-M/WBE"]}}},
 {"s":"LIFLAGOT REUBEN","n":[["LIFLAGOT REUBEN",1]],"x":{"irs":{"r":1,"i":["113491261"],"z":["11219"]}}},
 {"s":"LIFT AFRICA","n":[["LIFT AFRICA CORP",1]],"x":{"irs":{"r":1,"i":["822395532"],"z":["10030"]}}},
 {"s":"LIFT AND SHIFT FOUNDATION","n":[["LIFT AND SHIFT FOUNDATION",1]],"x":{"irs":{"r":1,"i":["822404041"],"z":["10023"]}}},
@@ -859,7 +855,7 @@
 {"s":"LITE-TROL SERVICE","n":[["LITE-TROL SERVICE, CO. INC.",1]],"d":[["Lite-Trol Service Co., INc.",1]],"x":{"dol":{"r":2,"v":["dba","name"],"i":["25-6HCY3-CR"],"z":["11801"]}}},
 {"s":"LITEHOUSE BUILDERS","n":[["LITEHOUSE BUILDERS, INC.",6],["LITEHOUSE  BUILDERS,  INC.",4],["Litehouse Builders, Inc.",3],["LITEHOUSE BUILDERS  INC",1],["Litehouse Builders Inc.",1]],"x":{"ocp":{"r":5,"a":50324514.44,"l":"2026-02-05","i":["20260130007","20240725108","20211126103","20210927103","20210310118"]},"cbr":{"r":2,"a":26983487,"l":"2026-01-29","i":["CT185020268804502","CT185020248809804"],"m":["Non-M/WBE"]},"ppt":{"r":4,"a":37933415.56,"l":"2026-01-29","i":["CT1-850-20268804502","CT1-850-20228803715","CT1-850-20248809804"]},"cbv":{"r":1,"l":"2026-01-29","i":["CT185020268804502"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["LITEHOUSE BUILDERS  INC"]},"dol":{"r":1,"i":["24-64FRL-CR"],"z":["11050"]},"sca":{"r":1,"i":["LITEHOUSE BUILDERS, INC."],"z":["11050"]}}},
 {"s":"LITERACISE","n":[["Literacise, LLC",1]],"x":{"sbs":{"r":1,"i":["338600"],"z":["10027"],"p":["MBE","WBE"]}}},
-{"s":"LITERACY","n":[["LITERACY INC",9]],"x":{"cbr":{"r":5,"a":5496328.75,"l":"2026-04-24","i":["CT104020263175227","CT104020263054298","CT104020253158458","CT104020253138788","CT126020258802143"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-04-24","i":["CT104020263175227","CT104020263054298"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["LITERACY INC"]},"irs":{"r":1,"i":["133911331"],"z":["10034"]}}},
+{"s":"LITERACY","n":[["LITERACY INC",8]],"x":{"cbr":{"r":5,"a":5496328.75,"l":"2026-04-24","i":["CT104020263175227","CT104020263054298","CT104020253158458","CT104020253138788","CT126020258802143"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-04-24","i":["CT104020263175227"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["LITERACY INC"]},"irs":{"r":1,"i":["133911331"],"z":["10034"]}}},
 {"s":"LITERACY 1ST","n":[["LITERACY 1ST INC",1]],"x":{"irs":{"r":1,"i":["270128346"],"z":["10801"]}}},
 {"s":"LITERACY ACADEMY COLLECTIVE","n":[["LITERACY ACADEMY COLLECTIVE INC",6]],"x":{"cbr":{"r":3,"a":75000,"l":"2026-04-16","i":["CT104020263167284","CT104020263129328","CT104020253141762"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-04-16","i":["CT104020263167284","CT104020263129328"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["872913798"],"z":["10012"]}}},
 {"s":"LITERACY ASSISTANCE CENTER","n":[["LITERACY ASSISTANCE CENTER",8],["Literacy Assistance Center",5]],"x":{"ocp":{"r":5,"a":3981851,"l":"2026-09-29","i":["20260923014","20240410109","20220825123","20220107107","20211221110"]},"cbr":{"r":1,"a":1711779,"l":"2026-09-22","i":["CT126020278802440"],"m":["Non-M/WBE"]},"ppt":{"r":4,"a":3404650,"l":"2024-04-09","i":["CT1-260-20248805902","CT1-260-20238800472","CT1-260-20228804229","CT1-260-20228802034"]},"cbv":{"r":1,"l":"2026-09-22","i":["CT126020278802440"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["LITERACY ASSISTANCE CENTER"]},"irs":{"r":1,"i":["133179618"],"z":["10004"]}}},
@@ -1440,6 +1436,7 @@
 {"s":"LIZ CLAYMAN PHOTOGRAPHY","n":[["Liz Clayman Photography, Inc.",1]],"x":{"sbs":{"r":1,"i":["374581"],"z":["11211"],"p":["WBE"]}}},
 {"s":"LIZ FARRELL LANDSCAPE ARCHITECTURE","n":[["Liz Farrell Landscape Architecture, PLLC",1]],"x":{"sbs":{"r":1,"i":["6538"],"z":["11215"],"p":["WBE"]}}},
 {"s":"LIZ GREEN GOLF","n":[["LIZ GREEN GOLF",1]],"x":{"irs":{"r":1,"i":["994456168"],"z":["14482"]}}},
+{"s":"LIZ M STUDIO","n":[["LIZ M STUDIO LLC",2]],"x":{"cbr":{"r":1,"a":25000,"l":"2026-12-04","i":["CT104020273051461"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-12-04","i":["CT104020273051461"],"m":["Non-M/WBE"]}}},
 {"s":"LIZARDOS ENGINEERING ASSOC","n":[["LIZARDOS ENGINEERING ASSOC",16]],"x":{"cbr":{"r":11,"a":26484772.73,"l":"2026-10-21","c":11,"i":["CT104320261417701","CT104320271405732","MMA181920266201246","MMA184620268805399","CT181920261410951"],"m":["Non-M/WBE"]},"cbv":{"r":5,"l":"2026-10-21","i":["CT104320261417701","CT104320271405732","MMA181920266201246","MMA184620268805399","CT104320261407427"],"m":["Non-M/WBE"]}}},
 {"s":"LIZARDOS ENGINEERING ASSOCIATES","n":[["Lizardos Engineering Associates PC",2]],"x":{"ocp":{"r":2,"a":18000000,"l":"2026-03-20","i":["20260316005","20230315103"]}}},
 {"s":"LIZARDOS ENGINEERING ASSOCIATES D P C","n":[["Lizardos Engineering Associates D.P.C.",2]],"x":{"dol":{"r":1,"i":["24-636FZ-CR"],"z":["11501"]},"sca":{"r":1,"i":["LIZARDOS ENGINEERING ASSOCIATES D.P.C."],"z":["11501"]}}},
@@ -1660,5 +1657,7 @@
 {"s":"LOCAL 773 AND MCACD LABOR-MANAGEMENT COOPERATION FUND","n":[["LOCAL 773 AND MCACD LABOR-MANAGEMENT COOPERATION FUND",1]],"x":{"irs":{"r":1,"i":["883133634"],"z":["12801"]}}},
 {"s":"LOCAL 773 JATC BUILDING","n":[["LOCAL 773 JATC BUILDING CORPORATION",1]],"x":{"irs":{"r":1,"i":["331019545"],"z":["12801"]}}},
 {"s":"LOCAL 773 PLUMBERS STEAMFITTERS APPRENTICESHIP FUND","n":[["LOCAL 773 PLUMBERS & STEAMFITTERS APPRENTICESHIP FUND",1]],"x":{"irs":{"r":1,"i":["141548145"],"z":["12801"]}}},
-{"s":"LOCAL 78 REALTY","n":[["LOCAL 78 REALTY CORP",1]],"x":{"irs":{"r":1,"i":["300055324"],"z":["11377"]}}}
+{"s":"LOCAL 78 REALTY","n":[["LOCAL 78 REALTY CORP",1]],"x":{"irs":{"r":1,"i":["300055324"],"z":["11377"]}}},
+{"s":"LOCAL 79 REALTY","n":[["LOCAL 79 REALTY CORP",1]],"x":{"irs":{"r":1,"i":["822946166"],"z":["10001"]}}},
+{"s":"LOCAL 8 JOINT APPRENTICE COMM","n":[["LOCAL 8 JOINT APPRENTICE COMM",1]],"x":{"irs":{"r":1,"i":["111902592"],"z":["11101"]}}}
 ]}

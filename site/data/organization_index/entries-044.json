@@ -1,6 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":44,"first_ordinal":73977,"entries":[
-{"s":"INTERSTATE SEALANT CONCRETE","n":[["Interstate Sealant & Concrete, LLC",1]],"x":{"dol":{"r":1,"i":["26-66JJY-CR"],"z":["53189"]}}},
-{"s":"INTERSTATE STEEL SALES","n":[["Interstate Steel Sales, Inc.",1]],"x":{"dol":{"r":1,"i":["26-64GCD-CR"],"z":["33913"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":44,"first_ordinal":73980,"entries":[
 {"s":"INTERSTATE WASTE SERVICES","n":[["Interstate Waste Services, Inc.",1]],"x":{"dol":{"r":1,"i":["25-64KBJ-CR"],"z":["07666"]}}},
 {"s":"INTERSTATE WASTE SERVICES OF CT","n":[["Interstate Waste Services of CT, LLC",1]],"x":{"dol":{"r":1,"i":["25-64K95-CR"],"z":["07666"]}}},
 {"s":"INTERTECT","n":[["INTERTECT INC",1]],"x":{"irs":{"r":1,"i":["882874264"],"z":["10606"]}}},
@@ -1707,5 +1705,7 @@
 {"s":"JAFJR COMMUNITY FOUNDATION","n":[["JAFJR COMMUNITY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["421916984"],"z":["12210"]}}},
 {"s":"JAFRIA ASSOCIATION OF NORTH AMERICA","n":[["JAFRIA ASSOCIATION OF NORTH AMERICA",1]],"x":{"irs":{"r":1,"i":["112753253"],"z":["11717"]}}},
 {"s":"JAG CONTRACTING GROUP","n":[["JAG CONTRACTING GROUP, CORP.",1],["JAG Contracting Group Corp. Inc.",1],["Jag Contracting Group, Corp.",1]],"x":{"sbs":{"r":1,"i":["100087"],"z":["11735"],"p":["MBE"]},"dol":{"r":1,"i":["25-6474P-CR"],"z":["11735"]},"sca":{"r":1,"i":["JAG CONTRACTING GROUP, CORP."],"z":["11735"]}}},
-{"s":"JAG D CONSTRUCTION","n":[["JAG'D CONSTRUCTION INC",1],["Jag'd Construction Inc.",1],["Jag'd Construction, Inc.",1]],"x":{"dbe":{"r":1,"i":["JAG'D CONSTRUCTION INC"]},"sbs":{"r":1,"i":["13406"],"z":["44505"],"p":["MBE"]},"dol":{"r":1,"i":["25-646KZ-CR"],"z":["44505"]}}}
+{"s":"JAG D CONSTRUCTION","n":[["JAG'D CONSTRUCTION INC",1],["Jag'd Construction Inc.",1],["Jag'd Construction, Inc.",1]],"x":{"dbe":{"r":1,"i":["JAG'D CONSTRUCTION INC"]},"sbs":{"r":1,"i":["13406"],"z":["44505"],"p":["MBE"]},"dol":{"r":1,"i":["25-646KZ-CR"],"z":["44505"]}}},
+{"s":"JAG ENVIRONMENTAL","n":[["JAG Environmental LLC",1]],"x":{"dol":{"r":1,"i":["26-633UI-CR"],"z":["13212"]}}},
+{"s":"JAG HEATING","d":[["JAG Heating",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["10263"],"z":["10306"],"p":["WBE"]}}}
 ]}

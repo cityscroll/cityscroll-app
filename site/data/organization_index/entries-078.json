@@ -1,4 +1,8 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":78,"first_ordinal":131782,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":78,"first_ordinal":131781,"entries":[
+{"s":"SMITHTOWN CEMETERY ASSOCIATION","n":[["SMITHTOWN CEMETERY ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["112385930"],"z":["11787"]}}},
+{"s":"SMITHTOWN CHARITABLE FUND","n":[["SMITHTOWN CHARITABLE FUND INC",1]],"x":{"irs":{"r":1,"i":["113401158"],"z":["11787"]}}},
+{"s":"SMITHTOWN COMMUNITY BAND","n":[["SMITHTOWN COMMUNITY BAND",1]],"x":{"irs":{"r":1,"i":["205149306"],"z":["11787"]}}},
+{"s":"SMITHTOWN COMMUNTY TR UNDER CE ROCKWELL TR UA 110599 ARTICLE 4","n":[["SMITHTOWN COMMUNTY TR UNDER CE ROCKWELL TR UA 110599 ARTICLE 4",1]],"x":{"irs":{"r":1,"i":["116554869"],"z":["14240"]}}},
 {"s":"SMITHTOWN FIRE CHIEFS ORGANIZATION","n":[["SMITHTOWN FIRE CHIEFS ORGANIZATION INC",1]],"x":{"irs":{"r":1,"i":["061750857"],"z":["11787"]}}},
 {"s":"SMITHTOWN FIRE DEPARTMENT","n":[["SMITHTOWN FIRE DEPARTMENT INC",1]],"x":{"irs":{"r":1,"i":["113259477"],"z":["11787"]}}},
 {"s":"SMITHTOWN GOSPEL TABERNACLE","n":[["SMITHTOWN GOSPEL TABERNACLE INC",1]],"x":{"irs":{"r":1,"i":["116082918"],"z":["11787"]}}},
@@ -1687,9 +1691,5 @@
 {"s":"SPACELY SPROCKETS","n":[["SPACELY SPROCKETS INC",2],["Spacely Sprockets, Inc.",1]],"x":{"ocp":{"r":1,"a":67287.01,"l":"2024-05-31","i":["20240523107"]},"ppt":{"r":1,"a":67287.01,"l":"2024-05-23","i":["CT1-826-20248808417"]},"sbs":{"r":1,"i":["16198"],"z":["07432"],"p":["WBE"]}}},
 {"s":"SPACEODT ARCHITECTURE URBAN DESIGN","n":[["SpaceODT Architecture Urban Design PLLC",1]],"x":{"sbs":{"r":1,"i":["331306"],"z":["10075"],"p":["WBE"]}}},
 {"s":"SPACEQUEST","n":[["SPACEQUEST",1]],"x":{"irs":{"r":1,"i":["422710642"],"z":["11791"]}}},
-{"s":"SPACESAVER STORAGE SYSTEMS","n":[["SPACESAVER STORAGE SYSTEMS, INC.",1]],"x":{"dol":{"r":1,"i":["25-6HLV6-CR"],"z":["53538"]}}},
-{"s":"SPACESMITH","n":[["SPACESMITH LLP",2],["Spacesmith LLP",2],["Spacesmith, LLP",2]],"x":{"ocp":{"r":2,"a":4491289.92,"l":"2020-02-13","i":["20200206024","20130419023"]},"dbe":{"r":1,"i":["SPACESMITH LLP"]},"sbs":{"r":1,"i":["16199"],"z":["10004"],"p":["WBE"]},"dol":{"r":1,"i":["26-9YE4C-CR"],"z":["10004"]},"sca":{"r":1,"i":["SPACESMITH LLP"],"z":["10004"]}}},
-{"s":"SPACEWORKS NYC","n":[["SPACEWORKS NYC INC",1]],"x":{"irs":{"r":1,"i":["460633792"],"z":["10018"]}}},
-{"s":"SPACKENKILL RETIRED TEACHERS ASSOCIATION","n":[["SPACKENKILL RETIRED TEACHERS ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["161613057"],"z":["12580"]}}},
-{"s":"SPACKENKILL ROWING CLUB","n":[["SPACKENKILL ROWING CLUB",1]],"x":{"irs":{"r":1,"i":["141811977"],"z":["12601"]}}}
+{"s":"SPACESAVER STORAGE SYSTEMS","n":[["SPACESAVER STORAGE SYSTEMS, INC.",1]],"x":{"dol":{"r":1,"i":["25-6HLV6-CR"],"z":["53538"]}}}
 ]}

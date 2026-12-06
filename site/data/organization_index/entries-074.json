@@ -1,4 +1,7 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":74,"first_ordinal":124875,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":74,"first_ordinal":124875,"entries":[
+{"s":"RUSSIAN CHURCH OF OUR LADY OF KAZAN","n":[["RUSSIAN CHURCH OF OUR LADY OF KAZAN",1]],"x":{"irs":{"r":1,"i":["112326281"],"z":["11579"]}}},
+{"s":"RUSSIAN CITIZENS CLUB","n":[["RUSSIAN CITIZENS CLUB INC",1]],"x":{"irs":{"r":1,"i":["166054790"],"z":["13760"]}}},
+{"s":"RUSSIAN HISTORY FOUNDATION","n":[["RUSSIAN HISTORY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["824292040"],"z":["13361"]}}},
 {"s":"RUSSIAN LANGUAGE LYCEUM","n":[["RUSSIAN LANGUAGE LYCEUM INC",1]],"x":{"irs":{"r":1,"i":["474500312"],"z":["11215"]}}},
 {"s":"RUSSIAN LIBERTAS CORPUS FOUNDATION","n":[["RUSSIAN LIBERTAS CORPUS FOUNDATION",1]],"x":{"irs":{"r":1,"i":["994384196"],"z":["11224"]}}},
 {"s":"RUSSIAN MISSION CHURCH","n":[["RUSSIAN MISSION CHURCH",1]],"x":{"irs":{"r":1,"i":["113397174"],"z":["11791"]}}},
@@ -448,7 +451,7 @@
 {"s":"S Z P R ZEDAKAH FUND","n":[["S Z & P R ZEDAKAH FUND",1]],"x":{"irs":{"r":1,"i":["113335250"],"z":["11219"]}}},
 {"s":"S-A-Y F0UNDATI0N","n":[["S-A-Y F0UNDATI0N INC",1]],"x":{"irs":{"r":1,"i":["422071476"],"z":["11798"]}}},
 {"s":"S2AY RURAL HEALTH NETWORK","n":[["S2AY RURAL HEALTH NETWORK",1]],"x":{"irs":{"r":1,"i":["550810542"],"z":["14424"]}}},
-{"s":"S4-SUCCESSFUL STUDY SKILLS 4 STUDENTS","n":[["S4-SUCCESSFUL STUDY SKILLS 4 STUDENTS LLC",17],["S4-Successful Study Skills 4 Students LLC",1]],"x":{"cbr":{"r":9,"a":225000,"l":"2026-11-23","c":9,"i":["CT104020273050493","CT104020273035395","CT104020263173510","CT104020263162684","CT104020263148873"],"m":["Women (Non-Minority)"]},"cbv":{"r":7,"l":"2026-11-23","c":7,"i":["CT104020273050493","CT104020273035395","CT104020263173510","CT104020263162684","CT104020263148873"],"m":["Women (Non-Minority)"]},"dbe":{"r":1,"i":["S4-SUCCESSFUL STUDY SKILLS 4 STUDENTS LLC"]},"sbs":{"r":1,"i":["373897"],"z":["06890"],"p":["WBE"]}}},
+{"s":"S4-SUCCESSFUL STUDY SKILLS 4 STUDENTS","n":[["S4-SUCCESSFUL STUDY SKILLS 4 STUDENTS LLC",19],["S4-Successful Study Skills 4 Students LLC",1]],"x":{"cbr":{"r":10,"a":250000,"l":"2026-12-04","c":10,"i":["CT104020273058025","CT104020273050493","CT104020273035395","CT104020263173510","CT104020263162684"],"m":["Women (Non-Minority)"]},"cbv":{"r":8,"l":"2026-12-04","c":8,"i":["CT104020273058025","CT104020273050493","CT104020273035395","CT104020263173510","CT104020263162684"],"m":["Women (Non-Minority)"]},"dbe":{"r":1,"i":["S4-SUCCESSFUL STUDY SKILLS 4 STUDENTS LLC"]},"sbs":{"r":1,"i":["373897"],"z":["06890"],"p":["WBE"]}}},
 {"s":"S4E GLOBAL","n":[["S4E GLOBAL INC",1]],"x":{"irs":{"r":1,"i":["854172253"],"z":["10016"]}}},
 {"s":"SA COMMUNITY NETWORK","n":[["SA COMMUNITY NETWORK INC",1]],"x":{"irs":{"r":1,"i":["873873206"],"z":["11803"]}}},
 {"s":"SA ENGINEERING","n":[["SA Engineering LLC",2]],"x":{"sbs":{"r":1,"i":["6313"],"z":["08817"],"p":["MBE"]},"dol":{"r":1,"i":["24-64RJB-CR"],"z":["08817"]}}},
@@ -1045,7 +1048,7 @@
 {"s":"SAINT VINCENT MISSION SUPPORT","n":[["SAINT VINCENT MISSION SUPPORT INC",1]],"x":{"irs":{"r":1,"i":["612263031"],"z":["11795"]}}},
 {"s":"SAINT VINCENT`S CATHOLIC MEDICAL CENTERS","n":[["SAINT VINCENT`S CATHOLIC MEDICAL CENTERS OF NY, INC.",1]],"x":{"ocp":{"r":1,"a":139693,"l":"2007-01-12","i":["20070105029"]}}},
 {"s":"SAINT-CYR ART ENGAGEMENT","n":[["Saint-Cyr Art Engagement, Inc.",1]],"x":{"sbs":{"r":1,"i":["372175"],"z":["11717"],"p":["MBE","WBE"]}}},
-{"s":"SAINT-CYR ART STUDIO","n":[["SAINT-CYR ART STUDIO INC",59],["Saint-Cyr Art Studio, Inc.",1]],"x":{"cbr":{"r":41,"a":1025000,"l":"2026-04-16","c":41,"i":["CT104020263163382","CT104020263139787","CT104020263151906","CT104020263150285","CT104020263133970"],"m":["Black American"]},"cbv":{"r":17,"l":"2026-04-16","c":17,"i":["CT104020263163382","CT104020263139787","CT104020263151906","CT104020263150285","CT104020263133970"],"m":["Black American"]},"dbe":{"r":1,"i":["SAINT-CYR ART STUDIO INC"]},"sbs":{"r":1,"i":["329228"],"z":["11717"],"p":["MBE","WBE"]}}},
+{"s":"SAINT-CYR ART STUDIO","n":[["SAINT-CYR ART STUDIO INC",58],["Saint-Cyr Art Studio, Inc.",1]],"x":{"cbr":{"r":41,"a":1025000,"l":"2026-04-16","c":41,"i":["CT104020263163382","CT104020263139787","CT104020263151906","CT104020263150285","CT104020263133970"],"m":["Black American"]},"cbv":{"r":16,"l":"2026-04-16","c":16,"i":["CT104020263163382","CT104020263139787","CT104020263151906","CT104020263150285","CT104020263133970"],"m":["Black American"]},"dbe":{"r":1,"i":["SAINT-CYR ART STUDIO INC"]},"sbs":{"r":1,"i":["329228"],"z":["11717"],"p":["MBE","WBE"]}}},
 {"s":"SAINTCYR ART ENGAGEMENT","n":[["SAINTCYR ART ENGAGEMENT",1]],"x":{"dbe":{"r":1,"i":["SAINTCYR ART ENGAGEMENT"]}}},
 {"s":"SAINTS BOOSTER CLUB","n":[["SAINTS BOOSTER CLUB",1]],"x":{"irs":{"r":1,"i":["342009055"],"z":["12980"]}}},
 {"s":"SAINTS BRIGADE","n":[["SAINTS BRIGADE",1]],"x":{"irs":{"r":1,"i":["371664740"],"z":["10580"]}}},
@@ -1709,8 +1712,5 @@
 {"s":"SAPIENCE CONSUMER INSIGHTS","n":[["Sapience Consumer Insights, LLC",1]],"x":{"sbs":{"r":1,"i":["103057"],"z":["10025"],"p":["MBE","WBE"]}}},
 {"s":"SAPIENTIA ASSOCIATION","n":[["SAPIENTIA ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["812106002"],"z":["10590"]}}},
 {"s":"SAPIENTIA INITIATIVE","n":[["SAPIENTIA INITIATIVE INC",1]],"x":{"irs":{"r":1,"i":["842853988"],"z":["10001"]}}},
-{"s":"SAPLING FOUNDATION","n":[["SAPLING FOUNDATION",1]],"x":{"irs":{"r":1,"i":["943235545"],"z":["10013"]}}},
-{"s":"SAPNA NYC","n":[["Sapna NYC Inc.",5],["SAPNA NYC INC",2]],"x":{"ocp":{"r":1,"a":618944,"l":"2026-11-27","i":["20261119023"]},"cbr":{"r":4,"a":889276,"l":"2026-11-18","i":["CT181620278803199","CT126020268806904","CT180120258806668","CT180120258802410"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["SAPNA NYC INC"]},"irs":{"r":1,"i":["263124969"],"z":["10462"]}}},
-{"s":"SAPP CONSTRUCTION","n":[["Sapp Construction LLC",1]],"x":{"sbs":{"r":1,"i":["376503"],"z":["11221"],"p":["MBE"]}}},
-{"s":"SAPP FAM FOUNDATION","n":[["SAPP FAM FOUNDATION",1]],"x":{"irs":{"r":1,"i":["133632757"],"z":["10274"]}}}
+{"s":"SAPLING FOUNDATION","n":[["SAPLING FOUNDATION",1]],"x":{"irs":{"r":1,"i":["943235545"],"z":["10013"]}}}
 ]}

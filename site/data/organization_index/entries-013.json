@@ -1,6 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":13,"first_ordinal":21594,"entries":[
-{"s":"BROOKLYN SCHOLARS CHARTER SCHOOL","n":[["BROOKLYN SCHOLARS CHARTER SCHOOL",1]],"x":{"irs":{"r":1,"i":["611591986"],"z":["11208"]}}},
-{"s":"BROOKLYN SCHOLARSHIP FUND","n":[["BROOKLYN SCHOLARSHIP FUND INC",1]],"x":{"irs":{"r":1,"i":["473258610"],"z":["11219"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":13,"first_ordinal":21596,"entries":[
 {"s":"BROOKLYN SCHOOL FOR MEDICALLY FRAIL CHILDREN","n":[["BROOKLYN SCHOOL FOR MEDICALLY FRAIL CHILDREN",1]],"x":{"irs":{"r":1,"i":["461788428"],"z":["11226"]}}},
 {"s":"BROOKLYN SCHOOL OF EXCELLENCE","n":[["BROOKLYN SCHOOL OF EXCELLENCE",1]],"x":{"irs":{"r":1,"i":["931411250"],"z":["11235"]}}},
 {"s":"BROOKLYN SCHOOL OF INQUIRY PTO","n":[["BROOKLYN SCHOOL OF INQUIRY PTO",1]],"x":{"irs":{"r":1,"i":["271299073"],"z":["11204"]}}},
@@ -1713,5 +1711,7 @@
 {"s":"C T MALE ASSOCIATES P C","n":[["C.T. Male Associates, P.C.",2]],"x":{"ocp":{"r":2,"a":266670,"l":"2006-11-09","i":["20061103009","20061103010"]}}},
 {"s":"C T W FUND","n":[["C T W FUND INC",1]],"x":{"irs":{"r":1,"i":["141787317"],"z":["12070"]}}},
 {"s":"C THE DIFFERENCE CORY CARES","n":[["C THE DIFFERENCE CORY CARES",1]],"x":{"irs":{"r":1,"i":["464063414"],"z":["11753"]}}},
-{"s":"C U R B","n":[["C U R B INC",1]],"x":{"irs":{"r":1,"i":["300044490"],"z":["11561"]}}}
+{"s":"C U R B","n":[["C U R B INC",1]],"x":{"irs":{"r":1,"i":["300044490"],"z":["11561"]}}},
+{"s":"C U R E FOUNDATION","n":[["C U R E FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["201323715"],"z":["12206"]}}},
+{"s":"C V ASSOCIATES NY; PE LS P C","n":[["C.V. Associates NY; PE, LS, P.C.",1]],"x":{"sbs":{"r":1,"i":["2034"],"z":["10926"],"p":["MBE"]}}}
 ]}

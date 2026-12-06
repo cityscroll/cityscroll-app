@@ -1,4 +1,7 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":70,"first_ordinal":118052,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":70,"first_ordinal":118052,"entries":[
+{"s":"QG FLORAL","d":[["QG Floral",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["5549"],"z":["11357"],"p":["WBE"]}}},
+{"s":"QG LANDSCAPE","n":[["QG Landscape, Inc",1]],"x":{"sbs":{"r":1,"i":["101237"],"z":["11357"],"p":["WBE"]}}},
+{"s":"QHOLAQHOE MOUNTAIN CONNECTIONS","n":[["QHOLAQHOE MOUNTAIN CONNECTIONS INC",1]],"x":{"irs":{"r":1,"i":["274715833"],"z":["14472"]}}},
 {"s":"QI ADVISORS GROUP","n":[["QI Advisors Group, LLC",1]],"x":{"sbs":{"r":1,"i":["15412"],"z":["11215"],"p":["MBE"]}}},
 {"s":"QI SHU FANGS PEKING OPERA ASSOCIATION","n":[["QI SHU FANGS PEKING OPERA ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["113093248"],"z":["11421"]}}},
 {"s":"QI TAO","n":[["QI TAO INC",1]],"x":{"irs":{"r":1,"i":["812792398"],"z":["11235"]}}},
@@ -406,7 +409,7 @@
 {"s":"QUEST CONCRETE","n":[["QUEST CONCRETE CORP.",1]],"x":{"dol":{"r":1,"i":["25-6HTFT-CR"],"z":["11731"]}}},
 {"s":"QUEST DIAGNOSTIC","n":[["Quest Diagnostic",1]],"x":{"ocp":{"r":1,"a":3471858,"l":"2009-02-23","i":["20090211001"]}}},
 {"s":"QUEST DIAGNOSTICS","n":[["Quest Diagnostics, Inc.",2],["QUEST DIAGNOSTICS INC",1],["QUEST DIAGNOSTICS INCORPORATED",1],["Quest Diagnostics Incorporated",1]],"x":{"ocp":{"r":4,"a":16839299.5,"l":"2021-07-16","i":["20210709136","20180605036","20151127008","20120627017"]},"cbr":{"r":1,"a":2716377.02,"l":"2025-06-30","i":["CT105720258808848"],"m":["Non-M/WBE"]}}},
-{"s":"QUEST DIAGNOSTICS CLINICAL LABORATORIES","n":[["QUEST DIAGNOSTICS CLINICAL LABORATORIES INC",4],["Quest Diagnostics Clinical Laboratories, Inc.",1]],"x":{"ocp":{"r":3,"a":4625062,"l":"2023-11-28","i":["20231121110","20221205107","20160503020"]},"ppt":{"r":2,"a":1130000,"l":"2023-11-20","i":["CT1-056-20248803687","CT1-056-20238803251"]}}},
+{"s":"QUEST DIAGNOSTICS CLINICAL LABORATORIES","n":[["QUEST DIAGNOSTICS CLINICAL LABORATORIES INC",5],["Quest Diagnostics Clinical Laboratories, Inc.",1]],"x":{"ocp":{"r":3,"a":4625062,"l":"2023-11-28","i":["20231121110","20221205107","20160503020"]},"cbr":{"r":1,"a":500000,"l":"2026-12-04","i":["CT105620278803799"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":1130000,"l":"2023-11-20","i":["CT1-056-20248803687","CT1-056-20238803251"]}}},
 {"s":"QUEST FOR TRUTH MINISTRIES","n":[["QUEST FOR TRUTH MINISTRIES INCORPORATED",1]],"x":{"irs":{"r":1,"i":["332931335"],"z":["13865"]}}},
 {"s":"QUEST HOME IMPROVEMENT","n":[["Quest Home Improvement Inc.",1]],"x":{"sbs":{"r":1,"i":["378552"],"z":["10710"],"p":["MBE"]}}},
 {"s":"QUEST NORTHEAST","n":[["QUEST NORTHEAST LLC",1]],"x":{"dol":{"r":1,"i":["26-66FVB-CR"],"z":["14903"]}}},
@@ -1685,8 +1688,5 @@
 {"s":"REACHING HEARTS MINISTRIES","n":[["REACHING HEARTS MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["334536557"],"z":["11779"]}}},
 {"s":"REACHING NEXT GENERATIONS","n":[["REACHING NEXT GENERATIONS INC",1]],"x":{"irs":{"r":1,"i":["472831345"],"z":["12524"]}}},
 {"s":"REACHING OUR OUTDOOR FAMILIES","n":[["REACHING OUR OUTDOOR FAMILIES CORP",1]],"x":{"irs":{"r":1,"i":["333695655"],"z":["12816"]}}},
-{"s":"REACHING OUT COMMUNITY SERVICES","n":[["REACHING OUT COMMUNITY SERVICES INC",1]],"x":{"irs":{"r":1,"i":["113615625"],"z":["11204"]}}},
-{"s":"REACHING OUT FOR ANIMAL RIGHTS - ROAR","n":[["REACHING OUT FOR ANIMAL RIGHTS - ROAR INC",1]],"x":{"irs":{"r":1,"i":["454900650"],"z":["10035"]}}},
-{"s":"REACHING OUT FOR SERVICE PROGRAMS","n":[["REACHING OUT FOR SERVICE PROGRAMS INC",1]],"x":{"irs":{"r":1,"i":["113365516"],"z":["11204"]}}},
-{"s":"REACHING OUT MINISTRIES","n":[["REACHING OUT MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["450577055"],"z":["11208"]}}}
+{"s":"REACHING OUT COMMUNITY SERVICES","n":[["REACHING OUT COMMUNITY SERVICES INC",1]],"x":{"irs":{"r":1,"i":["113615625"],"z":["11204"]}}}
 ]}
