@@ -1,4 +1,8 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":76,"first_ordinal":128330,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":76,"first_ordinal":128329,"entries":[
+{"s":"SEEPEOPLE","n":[["SeePeople LLC",1]],"x":{"sbs":{"r":1,"i":["101191"],"z":["11203"],"p":["MBE","WBE"]}}},
+{"s":"SEERY SYSTEMS GROUP","n":[["Seery Systems Group, Inc.",1]],"x":{"sbs":{"r":1,"i":["15937"],"z":["11040"],"p":["MBE","WBE"]}}},
+{"s":"SEETA EYE FOUNDATION","n":[["SEETA EYE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["812593089"],"z":["12550"]}}},
+{"s":"SEEWE AFRICAN DANCE","n":[["SEEWE AFRICAN DANCE COMPANY INC",1]],"x":{"irs":{"r":1,"i":["261523301"],"z":["10039"]}}},
 {"s":"SEF CHARITABLE FOUNDATION","n":[["SEF CHARITABLE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["812608413"],"z":["11204"]}}},
 {"s":"SEFA","n":[["SEFA INC",1]],"x":{"irs":{"r":1,"i":["845014371"],"z":["10018"]}}},
 {"s":"SEFAC","n":[["SEFAC INC",1]],"x":{"ocp":{"r":1,"a":495868.24,"l":"2012-01-30","i":["20120123020"]}}},
@@ -54,7 +58,7 @@
 {"s":"SEKWANG KOREAN PRESBYTERIAN CHURCH","n":[["SEKWANG KOREAN PRESBYTERIAN CHURCH",1]],"x":{"irs":{"r":1,"i":["113604150"],"z":["10570"]}}},
 {"s":"SEL S SWIFT SERVICE","n":[["SEL'S SWIFT SERVICE INCORPORATED",1]],"x":{"dbe":{"r":1,"i":["SEL'S SWIFT SERVICE INCORPORATED"]}}},
 {"s":"SEL TALKZWITHDIANNE","n":[["SEL TALKZWITHDIANNE LLC",1]],"x":{"cbr":{"r":1,"a":25000,"l":"2024-09-17","i":["CT104020253015456"],"m":["Non-M/WBE"]}}},
-{"s":"SEL-DM","n":[["SEL-DM LLC",59],["Sel-DM LLC",1]],"x":{"cbr":{"r":40,"a":1000000,"l":"2026-11-13","c":40,"i":["CT104020273046688","CT104020273042001","CT104020273041182","CT104020273041581","CT104020273031088"],"m":["Non-M/WBE","Hispanic American"]},"cbv":{"r":19,"l":"2026-11-13","c":19,"i":["CT104020273046688","CT104020273042001","CT104020273041182","CT104020273041581","CT104020273031088"],"m":["Hispanic American","Non-M/WBE"]},"sbs":{"r":1,"i":["396894"],"z":["10956"],"p":["MBE"]}}},
+{"s":"SEL-DM","n":[["SEL-DM LLC",58],["Sel-DM LLC",1]],"x":{"cbr":{"r":40,"a":1000000,"l":"2026-11-13","c":40,"i":["CT104020273046688","CT104020273042001","CT104020273041182","CT104020273041581","CT104020273031088"],"m":["Non-M/WBE","Hispanic American"]},"cbv":{"r":18,"l":"2026-11-13","c":18,"i":["CT104020273046688","CT104020273042001","CT104020273041182","CT104020273041581","CT104020273031088"],"m":["Hispanic American","Non-M/WBE"]},"sbs":{"r":1,"i":["396894"],"z":["10956"],"p":["MBE"]}}},
 {"s":"SELAH CITY CHURCH","n":[["SELAH CITY CHURCH INC",1]],"x":{"irs":{"r":1,"i":["844956852"],"z":["11756"]}}},
 {"s":"SELAH MINISTRIES","n":[["SELAH MINISTRIES",1],["SELAH MINISTRIES INC",1]],"x":{"irs":{"r":2,"i":["113625412","200826716"],"z":["10801","11693"]}}},
 {"s":"SELANDER FAMILY FOUNDATION","n":[["SELANDER FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["271444344"],"z":["12578"]}}},
@@ -1759,9 +1763,5 @@
 {"s":"SHLOCK ROCK FOUNDATION","n":[["SHLOCK ROCK FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["990417773"],"z":["11415"]}}},
 {"s":"SHLOFMITZ HEART FOUNDATION","n":[["SHLOFMITZ HEART FOUNDATION",1]],"x":{"irs":{"r":1,"i":["814425350"],"z":["11753"]}}},
 {"s":"SHLOM BONAYICH GRADUATE INSTITUTE","n":[["SHLOM BONAYICH GRADUATE INSTITUTE INC",1]],"x":{"irs":{"r":1,"i":["133329377"],"z":["11230"]}}},
-{"s":"SHLOMI TORAH CENTER","n":[["SHLOMI TORAH CENTER INC",1]],"x":{"irs":{"r":1,"i":["474963478"],"z":["11230"]}}},
-{"s":"SHLOMIE ESTHER HOFFMAN FOUNDATION","n":[["SHLOMIE & ESTHER HOFFMAN FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["810916779"],"z":["11219"]}}},
-{"s":"SHLOSHU","n":[["SHLOSHU INC",1]],"x":{"irs":{"r":1,"i":["423566015"],"z":["11219"]}}},
-{"s":"SHLUCHIM OFFICE INTERNATIONAL","n":[["SHLUCHIM OFFICE INTERNATIONAL",1]],"x":{"irs":{"r":1,"i":["822071212"],"z":["11213"]}}},
-{"s":"SHLUCHOT HAMELECH","n":[["SHLUCHOT HAMELECH INC",1]],"x":{"irs":{"r":1,"i":["813416500"],"z":["11225"]}}}
+{"s":"SHLOMI TORAH CENTER","n":[["SHLOMI TORAH CENTER INC",1]],"x":{"irs":{"r":1,"i":["474963478"],"z":["11230"]}}}
 ]}

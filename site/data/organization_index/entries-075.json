@@ -1,4 +1,7 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":75,"first_ordinal":126589,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":75,"first_ordinal":126589,"entries":[
+{"s":"SAPNA NYC","n":[["Sapna NYC Inc.",5],["SAPNA NYC INC",2]],"x":{"ocp":{"r":1,"a":618944,"l":"2026-11-27","i":["20261119023"]},"cbr":{"r":4,"a":889276,"l":"2026-11-18","i":["CT181620278803199","CT126020268806904","CT180120258806668","CT180120258802410"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["SAPNA NYC INC"]},"irs":{"r":1,"i":["263124969"],"z":["10462"]}}},
+{"s":"SAPP CONSTRUCTION","n":[["Sapp Construction LLC",1]],"x":{"sbs":{"r":1,"i":["376503"],"z":["11221"],"p":["MBE"]}}},
+{"s":"SAPP FAM FOUNDATION","n":[["SAPP FAM FOUNDATION",1]],"x":{"irs":{"r":1,"i":["133632757"],"z":["10274"]}}},
 {"s":"SAPPHIRE DREAMS NEW YORK","n":[["SAPPHIRE DREAMS NEW YORK CORP",1]],"x":{"irs":{"r":1,"i":["991610310"],"z":["10013"]}}},
 {"s":"SAPPHIRE DREAMS UNIVERSAL CHARITY GOOD DEEDS ORGANIZATION","n":[["SAPPHIRE DREAMS UNIVERSAL CHARITY GOOD DEEDS ORGANIZATION INC",1]],"x":{"irs":{"r":1,"i":["994451718"],"z":["11352"]}}},
 {"s":"SAPPHIRE OBM","n":[["Sapphire OBM LLC",1]],"x":{"sbs":{"r":1,"i":["375182"],"z":["11360"],"p":["WBE"]}}},
@@ -926,7 +929,7 @@
 {"s":"SCHOOL LIFE MEDIA","n":[["SCHOOL LIFE MEDIA INC",1]],"x":{"irs":{"r":1,"i":["452485721"],"z":["12534"]}}},
 {"s":"SCHOOL MART","n":[["SCHOOL MART INCORPORATED",2]],"x":{"cbr":{"r":2,"a":50000,"l":"2024-10-02","i":["CT104020253023618","CT104020253011938"],"m":["Non-M/WBE"]}}},
 {"s":"SCHOOL NEWS NATIONWIDE","n":[["SCHOOL NEWS NATIONWIDE INC",1]],"x":{"irs":{"r":1,"i":["113293868"],"z":["11226"]}}},
-{"s":"SCHOOL OF AMERICAN BALLET","n":[["SCHOOL OF AMERICAN BALLET",3],["SCHOOL OF AMERICAN BALLET INC",1]],"x":{"cbr":{"r":2,"a":50000,"l":"2025-12-05","i":["CT104020263053549","CT104020253003667"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2025-12-05","i":["CT104020263053549"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["131275970"],"z":["10023"]}}},
+{"s":"SCHOOL OF AMERICAN BALLET","n":[["SCHOOL OF AMERICAN BALLET",2],["SCHOOL OF AMERICAN BALLET INC",1]],"x":{"cbr":{"r":2,"a":50000,"l":"2025-12-05","i":["CT104020263053549","CT104020253003667"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["131275970"],"z":["10023"]}}},
 {"s":"SCHOOL OF BIBLICAL INSTRUCTION","n":[["SCHOOL OF BIBLICAL INSTRUCTION",1]],"x":{"irs":{"r":1,"i":["111667627"],"z":["11206"]}}},
 {"s":"SCHOOL OF CONSTRUCTION SAFETY","n":[["School of Construction Safety, LLC",1]],"x":{"sbs":{"r":1,"i":["15901"],"z":["11101"],"p":["MBE"]}}},
 {"s":"SCHOOL OF DENTAL AND ORAL SURGERY/COLUMBIA UNIVERSITY","n":[["SCHOOL OF DENTAL   and  ORAL SURGERY/COLUMBIA UNIVERSITY",1]],"x":{"ocp":{"r":1,"a":49980,"l":"2005-08-22","i":["20050815042"]}}},
@@ -1735,9 +1738,5 @@
 {"s":"SEELIG CHARITABLE FOUNDATION TR","n":[["SEELIG CHARITABLE FOUNDATION TR",1]],"x":{"irs":{"r":1,"i":["116506325"],"z":["11518"]}}},
 {"s":"SEELOW INDUSTRIES","n":[["Seelow Industries LLC",1]],"x":{"dol":{"r":1,"i":["24-636KF-CR"],"z":["12010"]}}},
 {"s":"SEEMA@BOESKY CHARITABLE TRUST","n":[["SEEMA@BOESKY CHARITABLE TRUST",1]],"x":{"irs":{"r":1,"i":["816373888"],"z":["10549"]}}},
-{"s":"SEEMLY ENVIRONMENTAL SERVICES","n":[["Seemly Environmental Services LLC",1]],"x":{"sbs":{"r":1,"i":["366920"],"z":["10467"],"p":["MBE"]}}},
-{"s":"SEEPEOPLE","n":[["SeePeople LLC",1]],"x":{"sbs":{"r":1,"i":["101191"],"z":["11203"],"p":["MBE","WBE"]}}},
-{"s":"SEERY SYSTEMS GROUP","n":[["Seery Systems Group, Inc.",1]],"x":{"sbs":{"r":1,"i":["15937"],"z":["11040"],"p":["MBE","WBE"]}}},
-{"s":"SEETA EYE FOUNDATION","n":[["SEETA EYE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["812593089"],"z":["12550"]}}},
-{"s":"SEEWE AFRICAN DANCE","n":[["SEEWE AFRICAN DANCE COMPANY INC",1]],"x":{"irs":{"r":1,"i":["261523301"],"z":["10039"]}}}
+{"s":"SEEMLY ENVIRONMENTAL SERVICES","n":[["Seemly Environmental Services LLC",1]],"x":{"sbs":{"r":1,"i":["366920"],"z":["10467"],"p":["MBE"]}}}
 ]}

@@ -435,7 +435,7 @@
     },
     {
       "adapter_id": "mcp.get_land_project@1",
-      "adapter_semantic_sha256": "79fe95ec9a684cd0be2ada7af03b487118fbb4b6e0ac8c893b31aa2802f1bd69",
+      "adapter_semantic_sha256": "d4faaf16d4a1bf01db629b49a74a5787244fcdd2ab796fa4dbeb0b29b66b903e",
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -449,7 +449,7 @@
       },
       "calls": 1,
       "capability_reference": "land.project.get@1",
-      "direct_semantic_sha256": "79fe95ec9a684cd0be2ada7af03b487118fbb4b6e0ac8c893b31aa2802f1bd69",
+      "direct_semantic_sha256": "d4faaf16d4a1bf01db629b49a74a5787244fcdd2ab796fa4dbeb0b29b66b903e",
       "name": "get_land_project",
       "operation_class": "read",
       "parity": "pass",
@@ -460,7 +460,7 @@
     },
     {
       "adapter_id": "mcp.browse_land_projects@1",
-      "adapter_semantic_sha256": "8c5c4718a1875429f950959c64a610f1294451a7040fd4494609dd8e567ffeb0",
+      "adapter_semantic_sha256": "913a6bbb13e79696a9744ddddf48b5e3973d8600931a07126eb93861aaf482dc",
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -477,7 +477,7 @@
       },
       "calls": 1,
       "capability_reference": "land.projects.browse@1",
-      "direct_semantic_sha256": "8c5c4718a1875429f950959c64a610f1294451a7040fd4494609dd8e567ffeb0",
+      "direct_semantic_sha256": "913a6bbb13e79696a9744ddddf48b5e3973d8600931a07126eb93861aaf482dc",
       "name": "browse_land_projects",
       "operation_class": "read",
       "parity": "pass",
@@ -488,7 +488,7 @@
     },
     {
       "adapter_id": "mcp.get_land_decision_path@1",
-      "adapter_semantic_sha256": "68a283e04013af9470cf30ff14bd5913f753d9ca9f1628a3b007a0f64c8d060c",
+      "adapter_semantic_sha256": "d42f66b726132f0893c809a79876eb26ef27bb06509f50c56b1c65f84c70cac8",
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -502,7 +502,7 @@
       },
       "calls": 1,
       "capability_reference": "land.decision_path.get@1",
-      "direct_semantic_sha256": "68a283e04013af9470cf30ff14bd5913f753d9ca9f1628a3b007a0f64c8d060c",
+      "direct_semantic_sha256": "d42f66b726132f0893c809a79876eb26ef27bb06509f50c56b1c65f84c70cac8",
       "name": "get_land_decision_path",
       "operation_class": "read",
       "parity": "pass",

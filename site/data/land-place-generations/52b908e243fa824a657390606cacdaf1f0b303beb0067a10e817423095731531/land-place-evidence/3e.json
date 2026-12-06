@@ -1,0 +1,85 @@
+{
+  "schema": "cityscroll.land_place_evidence_shard.v1",
+  "key": "3e",
+  "association_kind": "published_project_lot",
+  "generation_id": "52b908e243fa824a657390606cacdaf1f0b303beb0067a10e817423095731531",
+  "project_count": 1,
+  "projects": {
+    "2025X0462": {
+      "association_kind": "published_project_lot",
+      "bbl_association_state": "present",
+      "valid_bbls": [
+        "2059330008"
+      ],
+      "invalid_bbls": [],
+      "bbls": {
+        "2059330008": {
+          "layers": {
+            "borough": {
+              "status": "matched",
+              "ids": [
+                "2"
+              ]
+            },
+            "community_district": {
+              "status": "matched",
+              "ids": [
+                "X08"
+              ]
+            },
+            "council_district": {
+              "status": "matched",
+              "ids": [
+                "11"
+              ]
+            },
+            "nta2020": {
+              "status": "matched",
+              "ids": [
+                "BX0803"
+              ]
+            },
+            "police_precinct": {
+              "status": "matched",
+              "ids": [
+                "50"
+              ]
+            }
+          }
+        }
+      },
+      "places": {
+        "borough": {
+          "2": [
+            "2059330008"
+          ]
+        },
+        "community_district": {
+          "X08": [
+            "2059330008"
+          ]
+        },
+        "council_district": {
+          "11": [
+            "2059330008"
+          ]
+        },
+        "nta2020": {
+          "BX0803": [
+            "2059330008"
+          ]
+        },
+        "police_precinct": {
+          "50": [
+            "2059330008"
+          ]
+        }
+      },
+      "publisher_geography": {
+        "borough": "Bronx",
+        "community_district": "X08",
+        "council_district": "11"
+      }
+    }
+  }
+}

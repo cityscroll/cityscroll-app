@@ -1,6 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":47,"first_ordinal":79112,"entries":[
-{"s":"JW CREATIONS","n":[["JW CREATIONS INC",3]],"x":{"cbr":{"r":2,"a":34782,"l":"2026-02-05","i":["CT184620268805046","CT184620258805280"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-02-05","i":["CT184620268805046"],"m":["Non-M/WBE"]}}},
-{"s":"JW DW CHARITABLE FOUNDATION","n":[["JW & DW CHARITABLE FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["010719926"],"z":["10025"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":47,"first_ordinal":79115,"entries":[
 {"s":"JW FLOORING SOLUTIONS","n":[["JW Flooring Solutions LLC",1]],"x":{"dol":{"r":1,"i":["25-64QVR-CR"],"z":["13144"]}}},
 {"s":"JW INTERIOR EXTERIOR WALL SYSTEM","n":[["JW Interior & Exterior Wall System INC.",1]],"x":{"dol":{"r":1,"i":["26-69YJC-CR"],"z":["13057"]}}},
 {"s":"JWB TAX SERVICES","n":[["JWB TAX SERVICES INC.",1]],"x":{"sbs":{"r":1,"i":["326912"],"z":["11691"],"p":["MBE","WBE"]}}},
@@ -59,7 +57,7 @@
 {"s":"K C STRATEGIES","n":[["K&C STRATEGIES LLC",2],["K&C Strategies, LLC",1]],"x":{"cbr":{"r":1,"a":160000,"l":"2025-06-16","i":["CT106920251418125"],"m":["Hispanic American"]},"dbe":{"r":1,"i":["K&C STRATEGIES LLC"]},"sbs":{"r":1,"i":["369505"],"z":["10025"],"p":["MBE","WBE"]}}},
 {"s":"K CORBETTE REALTY GROUP","n":[["K Corbette Realty Group LLC",1]],"x":{"sbs":{"r":1,"i":["510"],"z":["10005"],"p":["MBE","WBE"]}}},
 {"s":"K D INDUSTRIES","n":[["K & D Industries of NY, LLC",1],["K&D Industries of NY, LLC",1]],"x":{"sbs":{"r":1,"i":["13627"],"z":["10566"],"p":["MBE"]},"dol":{"r":1,"i":["24-64FPO-CR"],"z":["10566"]}}},
-{"s":"K D KANOPY","n":[["K D KANOPY",26]],"x":{"cbr":{"r":17,"a":140426,"l":"2026-10-16","c":17,"i":["CT184620278803436","CT184620278803124","CT184620278802595","CT184620268807211","CT184620268806845"],"m":["Non-M/WBE"]},"cbv":{"r":9,"l":"2026-10-16","c":9,"i":["CT184620278803436","CT184620278803124","CT184620278802595","CT184620268807211","CT184620268806845"],"m":["Non-M/WBE"]}}},
+{"s":"K D KANOPY","n":[["K D KANOPY",27]],"x":{"cbr":{"r":18,"a":152073,"l":"2026-12-04","c":18,"i":["CT184620278804063","CT184620278803436","CT184620278803124","CT184620278802595","CT184620268807211"],"m":["Non-M/WBE"]},"cbv":{"r":9,"l":"2026-10-16","c":9,"i":["CT184620278803436","CT184620278803124","CT184620278802595","CT184620268807211","CT184620268806845"],"m":["Non-M/WBE"]}}},
 {"s":"K D ORMINSKI EXCAVATING","n":[["K.D. ORMINSKI EXCAVATING INC.",1]],"x":{"dol":{"r":1,"i":["26-69B9X-CR"],"z":["12020"]}}},
 {"s":"K DYMOND INDUSTRIES","n":[["K. Dymond Industries, Inc.",1]],"x":{"dol":{"r":1,"i":["25-64V3I-CR"],"z":["11763"]}}},
 {"s":"K E B PEST CONTROL","n":[["K.E.B. Pest Control, LLC",3]],"x":{"sbs":{"r":1,"i":["2299"],"z":["10710"],"p":["MBE"]},"dol":{"r":1,"i":["25-649LL-CR"],"z":["10710"]},"sca":{"r":1,"i":["K.E.B. PEST CONTROL, LLC"],"z":["10710"]}}},
@@ -1854,5 +1852,8 @@
 {"s":"KHO GREENSCAPE","n":[["KHO Greenscape LLC",1]],"x":{"dol":{"r":1,"i":["26-69XLL-CR"],"z":["12302"]}}},
 {"s":"KHOJ INFORMATION TECHNOLOGY","n":[["Khoj Information Technology Incorporated",1]],"x":{"sbs":{"r":1,"i":["324217"],"z":["07446"],"p":["MBE"]}}},
 {"s":"KHORA HOME KHORA MARKETPLACE","d":[["Khora Home, Khora Marketplace",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["6478"],"z":["10019"],"p":["WBE"]}}},
-{"s":"KHOREO MAGAZINE","n":[["KHOREO MAGAZINE INC",1]],"x":{"irs":{"r":1,"i":["852828713"],"z":["10018"]}}}
+{"s":"KHOREO MAGAZINE","n":[["KHOREO MAGAZINE INC",1]],"x":{"irs":{"r":1,"i":["852828713"],"z":["10018"]}}},
+{"s":"KHROM DERMATOLOGY","d":[["Khrom Dermatology",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["388084"],"z":["11235"],"p":["WBE"]}}},
+{"s":"KHUBA INTERNATIONAL","n":[["KHUBA INTERNATIONAL",1]],"x":{"irs":{"r":1,"i":["800931645"],"z":["14850"]}}},
+{"s":"KHUD INITIATIVE","n":[["KHUD INITIATIVE INC",1]],"x":{"irs":{"r":1,"i":["812765423"],"z":["10016"]}}}
 ]}

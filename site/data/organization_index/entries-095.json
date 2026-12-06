@@ -1,4 +1,15 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":95,"first_ordinal":160199,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":95,"first_ordinal":160191,"entries":[
+{"s":"YOUNG PEOPLES CHORUS OF NEW YORK CITY","n":[["YOUNG PEOPLES CHORUS OF NEW YORK CITY INC",3]],"x":{"cbr":{"r":2,"a":79375,"l":"2026-07-27","i":["CT126020268808614","CT104020253164747"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["113372980"],"z":["10023"]}}},
+{"s":"YOUNG PEOPLES CULTURAL ART WORKSHOP","n":[["YOUNG PEOPLES CULTURAL ART WORKSHOP",1]],"x":{"irs":{"r":1,"i":["112128052"],"z":["11758"]}}},
+{"s":"YOUNG PEOPLES LEADERSHIP FOUNDATION","n":[["YOUNG PEOPLES LEADERSHIP FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["132828583"],"z":["10028"]}}},
+{"s":"YOUNG PROFESSIONAL STAFFING SOLUTIONS","n":[["YOUNG PROFESSIONAL STAFFING SOLUTIONS LLC",1],["Young Professional Staffing Solutions, LLC",1]],"x":{"cbr":{"r":1,"a":25000,"l":"2025-04-09","i":["CT104020253139836"],"m":["Black American"]},"sbs":{"r":1,"i":["100994"],"z":["11429"],"p":["MBE","WBE"]}}},
+{"s":"YOUNG PROFESSIONALS IN TRANSPORTATION","n":[["YOUNG PROFESSIONALS IN TRANSPORTATION",1]],"x":{"irs":{"r":1,"i":["452846352"],"z":["11206"]}}},
+{"s":"YOUNG PROFESSIONALS MENTORING PROGRAM","n":[["YOUNG PROFESSIONALS MENTORING PROGRAM INC",1]],"x":{"irs":{"r":1,"i":["481273860"],"z":["10014"]}}},
+{"s":"YOUNG PROFESSIONALS NEXGEN","n":[["YOUNG PROFESSIONALS NEXGEN INC",1]],"x":{"irs":{"r":1,"i":["814823708"],"z":["12207"]}}},
+{"s":"YOUNG PROFESSIONALS OF MOUNT VERNON","n":[["YOUNG PROFESSIONALS OF MOUNT VERNON",1]],"x":{"irs":{"r":1,"i":["851223673"],"z":["10552"]}}},
+{"s":"YOUNG PUBLISHERS ASSOCIATION","n":[["YOUNG PUBLISHERS ASSOCIATION LTD",1]],"x":{"irs":{"r":1,"i":["332914932"],"z":["11375"]}}},
+{"s":"YOUNG READERS OUTREACH","n":[["YOUNG READERS OUTREACH INC",1]],"x":{"irs":{"r":1,"i":["392215872"],"z":["10924"]}}},
+{"s":"YOUNG REAL ESTATE PROFESSIONALS","n":[["YOUNG REAL ESTATE PROFESSIONALS INC",1]],"x":{"irs":{"r":1,"i":["582680875"],"z":["11747"]}}},
 {"s":"YOUNG RISERS","n":[["YOUNG RISERS LLC",4],["Young Risers LLC",2]],"x":{"ocp":{"r":1,"a":941212,"l":"2022-11-07","i":["20221101117"]},"cbr":{"r":1,"a":467856,"l":"2026-11-02","i":["CT104020279761835"],"m":["Hispanic American"]},"ppt":{"r":1,"a":941212,"l":"2022-10-31","i":["CT1-040-20238804206"]},"cbv":{"r":1,"l":"2026-11-02","i":["CT104020279761835"],"m":["Hispanic American"]},"dbe":{"r":1,"i":["Young Risers LLC"]},"sbs":{"r":1,"i":["346787"],"z":["11220"],"p":["MBE","WBE"]}}},
 {"s":"YOUNG RUBICAM","n":[["Young Rubicam Inc",1]],"x":{"ocp":{"r":1,"a":21800000,"l":"2015-11-24","i":["20151117010"]}}},
 {"s":"YOUNG SEPHARDIC CENTER","n":[["YOUNG SEPHARDIC CENTER",1]],"x":{"irs":{"r":1,"i":["061756917"],"z":["11577"]}}},

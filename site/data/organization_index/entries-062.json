@@ -1,5 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":62,"first_ordinal":104429,"entries":[
-{"s":"NEWBUGH TEACHERS ASSOCIATION BUILDING","n":[["NEWBUGH TEACHERS ASSOCIATION BUILDING CORPORATION",1]],"x":{"irs":{"r":1,"i":["141798871"],"z":["12550"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":62,"first_ordinal":104432,"entries":[
 {"s":"NEWBURGH ARMORY UNITY CENTER","n":[["NEWBURGH ARMORY UNITY CENTER INC",1]],"x":{"irs":{"r":1,"i":["274649035"],"z":["12550"]}}},
 {"s":"NEWBURGH CHAMBER MUSIC","n":[["NEWBURGH CHAMBER MUSIC INC",1]],"x":{"irs":{"r":1,"i":["030390587"],"z":["12551"]}}},
 {"s":"NEWBURGH COMMUNITY HOMELESS SERVICES","n":[["NEWBURGH COMMUNITY HOMELESS SERVICES INC",1]],"x":{"irs":{"r":1,"i":["813878345"],"z":["12550"]}}},
@@ -171,7 +170,7 @@
 {"s":"NEXT LEVEL CHURCH","n":[["NEXT LEVEL CHURCH INC",1]],"x":{"irs":{"r":1,"i":["833581083"],"z":["11433"]}}},
 {"s":"NEXT LEVEL GROUP NYC","n":[["Next Level Group NYC Corp",1]],"x":{"sbs":{"r":1,"i":["299004"],"z":["11101"],"p":["MBE","WBE"]}}},
 {"s":"NEXT LEVEL PROS","n":[["Next Level Pros LLC",1]],"x":{"dol":{"r":1,"i":["26-66YLA-CR"],"z":["14094"]}}},
-{"s":"NEXT LEVELED CONSULTING","n":[["NEXT LEVELED CONSULTING LLC",17],["Next Leveled Consulting, LLC",1]],"x":{"cbr":{"r":12,"a":300000,"l":"2026-10-29","c":12,"i":["CT104020273039634","CT104020273014611","CT104020263100179","CT104020263062179","CT104020263047284"],"m":["Black American"]},"cbv":{"r":4,"l":"2026-10-29","i":["CT104020273039634","CT104020273014611","CT104020263100179","CT104020263062179"],"m":["Black American"]},"dbe":{"r":1,"i":["NEXT LEVELED CONSULTING LLC"]},"sbs":{"r":1,"i":["367830"],"z":["10039"],"p":["MBE","WBE"]}}},
+{"s":"NEXT LEVELED CONSULTING","n":[["NEXT LEVELED CONSULTING LLC",16],["Next Leveled Consulting, LLC",1]],"x":{"cbr":{"r":12,"a":300000,"l":"2026-10-29","c":12,"i":["CT104020273039634","CT104020273014611","CT104020263100179","CT104020263062179","CT104020263047284"],"m":["Black American"]},"cbv":{"r":3,"l":"2026-10-29","i":["CT104020273039634","CT104020273014611","CT104020263100179"],"m":["Black American"]},"dbe":{"r":1,"i":["NEXT LEVELED CONSULTING LLC"]},"sbs":{"r":1,"i":["367830"],"z":["10039"],"p":["MBE","WBE"]}}},
 {"s":"NEXT LEVELS COACHING AND CONSULTING","n":[["Next Levels Coaching and Consulting, LLC",1]],"x":{"sbs":{"r":1,"i":["324054"],"z":["10024"],"p":["WBE"]}}},
 {"s":"NEXT LINE GLASS","n":[["NEXT LINE GLASS INC.",1]],"x":{"dol":{"r":1,"i":["26-66U15-CR"],"z":["10580"]}}},
 {"s":"NEXT MILLENNIUM PRODUCTIONS","n":[["NEXT MILLENNIUM PRODUCTIONS LTD",2],["Next Millennium Productions, Ltd.",2],["Next Millennium Productions, Ltd",1]],"x":{"ocp":{"r":2,"a":2598899,"l":"2018-04-19","i":["20180413004","20120907011"]},"cbr":{"r":1,"a":800000,"l":"2024-11-04","i":["CT185820258803554"],"m":["Asian American"]},"dbe":{"r":1,"i":["NEXT MILLENNIUM PRODUCTIONS LTD"]},"sbs":{"r":1,"i":["14809"],"z":["10013"],"p":["MBE","WBE"]}}},
@@ -1751,5 +1750,6 @@
 {"s":"NORTHEAST INTEGRATION","n":[["NORTHEAST INTEGRATION LLC",1]],"x":{"dol":{"r":1,"i":["26-69GCT-CR"],"z":["03862"]}}},
 {"s":"NORTHEAST INTERIOR SYSTEMS","n":[["Northeast Interior Systems, Inc.",1]],"x":{"dol":{"r":1,"i":["26-633H6-CR"],"z":["13090"]}}},
 {"s":"NORTHEAST ISLAMIC COMMUNITY CENTER","n":[["NORTHEAST ISLAMIC COMMUNITY CENTER INC",1]],"x":{"irs":{"r":1,"i":["113127938"],"z":["11235"]}}},
-{"s":"NORTHEAST KIDS COUNT","n":[["NORTHEAST KIDS COUNT INC",1]],"x":{"irs":{"r":1,"i":["421640176"],"z":["14852"]}}}
+{"s":"NORTHEAST KIDS COUNT","n":[["NORTHEAST KIDS COUNT INC",1]],"x":{"irs":{"r":1,"i":["421640176"],"z":["14852"]}}},
+{"s":"NORTHEAST LANDSCAPE","d":[["NORTHEAST LANDSCAPE CO",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["26-69NON-CR"],"z":["14174"]}}}
 ]}

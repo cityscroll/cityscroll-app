@@ -1,4 +1,9 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":80,"first_ordinal":135183,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":80,"first_ordinal":135181,"entries":[
+{"s":"ST PATRICK S CHURCH","n":[["ST PATRICK'S CHURCH",1]],"x":{"cbr":{"r":1,"a":99375,"l":"2025-04-03","i":["CT126020258805844"],"m":["Non-M/WBE"]}}},
+{"s":"ST PATRICK SOCIETY OF BROOKLYN","n":[["ST PATRICK SOCIETY OF BROOKLYN INC",1]],"x":{"irs":{"r":1,"i":["800511927"],"z":["11209"]}}},
+{"s":"ST PATRICK-ST ANTHONY","n":[["ST PATRICK-ST ANTHONY",1]],"x":{"irs":{"r":1,"i":["150532307"],"z":["13319"]}}},
+{"s":"ST PATRICKS CATHEDRAL LANDMARK FOUNDATION","n":[["ST PATRICKS CATHEDRAL LANDMARK FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["452400914"],"z":["10022"]}}},
+{"s":"ST PATRICKS CEMETERY ASSOCIATION","n":[["ST PATRICKS CEMETERY ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["156020239"],"z":["13421"]}}},
 {"s":"ST PATRICKS CHURCH","n":[["ST PATRICKS CHURCH",3]],"x":{"irs":{"r":3,"i":["112670108","131740367","141777369"],"z":["10598","10930","11729"]}}},
 {"s":"ST PATRICKS CHURCH OF VICTOR","n":[["ST PATRICKS CHURCH OF VICTOR",1]],"x":{"irs":{"r":1,"i":["166064628"],"z":["14564"]}}},
 {"s":"ST PATRICKS CONGREGATION","n":[["ST PATRICKS CONGREGATION",1]],"x":{"irs":{"r":1,"i":["141341164"],"z":["12143"]}}},
@@ -1588,11 +1593,5 @@
 {"s":"STORY AND SKILLS","n":[["STORY AND SKILLS INC",1]],"x":{"irs":{"r":1,"i":["611977793"],"z":["14094"]}}},
 {"s":"STORY ARTS","n":[["STORY ARTS INC",1]],"x":{"irs":{"r":1,"i":["510173675"],"z":["11743"]}}},
 {"s":"STORY AVE STUDIOS","n":[["STORY AVE STUDIOS",1]],"x":{"irs":{"r":1,"i":["423655087"],"z":["11216"]}}},
-{"s":"STORY AVENUE EAST AFFORDABLE","n":[["STORY AVENUE EAST AFFORDABLE LLC",1]],"x":{"dbe":{"r":1,"i":["STORY AVENUE EAST AFFORDABLE LLC"]}}},
-{"s":"STORY AVENUE EAST RESIDENTIAL","n":[["STORY AVENUE EAST RESIDENTIAL LLC",1]],"x":{"dbe":{"r":1,"i":["STORY AVENUE EAST RESIDENTIAL LLC"]}}},
-{"s":"STORY AVENUE WEST AFFORDABLE","n":[["STORY AVENUE WEST AFFORDABLE LLC",1]],"x":{"dbe":{"r":1,"i":["STORY AVENUE WEST AFFORDABLE LLC"]}}},
-{"s":"STORY AVENUE WEST RESIDENTIAL","n":[["STORY AVENUE WEST RESIDENTIAL LLC",1]],"x":{"dbe":{"r":1,"i":["STORY AVENUE WEST RESIDENTIAL LLC"]}}},
-{"s":"STORY CHURCH","n":[["STORY CHURCH INC",1]],"x":{"irs":{"r":1,"i":["454230149"],"z":["11354"]}}},
-{"s":"STORY COLLIDER","n":[["STORY COLLIDER",1]],"x":{"irs":{"r":1,"i":["455546873"],"z":["11205"]}}},
-{"s":"STORY GARSCHINA FOUNDATION","n":[["STORY GARSCHINA FOUNDATION",1]],"x":{"irs":{"r":1,"i":["454039101"],"z":["10003"]}}}
+{"s":"STORY AVENUE EAST AFFORDABLE","n":[["STORY AVENUE EAST AFFORDABLE LLC",1]],"x":{"dbe":{"r":1,"i":["STORY AVENUE EAST AFFORDABLE LLC"]}}}
 ]}

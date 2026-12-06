@@ -1,18 +1,18 @@
 {
   "schema": "cityscroll.first_class_refresh_run_history.v1",
-  "generated_at": "2026-12-04T16:33:10.525Z",
+  "generated_at": "2026-12-06T16:53:09.834Z",
   "run": {
-    "run_id": "github-actions:47363114734:1",
-    "github_run_id": 47363114734,
-    "run_url": "https://github.com/cityscroll/cityscroll-app/actions/runs/47363114734",
+    "run_id": "github-actions:47669855732:1",
+    "github_run_id": 47669855732,
+    "run_url": "https://github.com/cityscroll/cityscroll-app/actions/runs/47669855732",
     "trigger": "schedule",
-    "started_at": "2026-12-04T15:19:53Z",
-    "finished_at": "2026-12-04T16:33:10.525Z",
-    "code_revision": "a59a6fa981c39763f8fda7dcd955ed806f89b58e"
+    "started_at": "2026-12-06T15:58:49Z",
+    "finished_at": "2026-12-06T16:53:09.834Z",
+    "code_revision": "ec4f88b44698b7f8df622658007894c647656a7d"
   },
   "total": 57,
-  "due_count": 43,
-  "published_count": 36,
+  "due_count": 42,
+  "published_count": 33,
   "datasets": [
     {
       "id": "agency-constellation",
@@ -26,9 +26,9 @@
     {
       "id": "agency-obligations",
       "public_artifact_path": "site/data/agency_obligations_lookup.json",
-      "due": true,
-      "acquisition_status": "failed",
-      "builder_status": "not_applicable",
+      "due": false,
+      "acquisition_status": "not_due",
+      "builder_status": "not_due",
       "rebuild_status": "succeeded",
       "published": false
     },
@@ -98,11 +98,11 @@
     {
       "id": "city-record-pin-chain",
       "public_artifact_path": "site/data/city_record_pin_chain_warehouse_lookup.json",
-      "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "not_applicable",
+      "due": false,
+      "acquisition_status": "not_due",
+      "builder_status": "not_due",
       "rebuild_status": "succeeded",
-      "published": true
+      "published": false
     },
     {
       "id": "committee-graph",
@@ -224,11 +224,11 @@
     {
       "id": "address-geography-refresh",
       "public_artifact_path": "site/data/meeting-geography-backfill/manifest.json",
-      "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "not_applicable",
+      "due": false,
+      "acquisition_status": "not_due",
+      "builder_status": "not_due",
       "rebuild_status": "succeeded",
-      "published": true
+      "published": false
     },
     {
       "id": "meetings-domain",
@@ -269,9 +269,9 @@
     {
       "id": "contracts-agency-filter",
       "public_artifact_path": "site/data/money_procurement_agencies.json",
-      "due": false,
-      "acquisition_status": "not_due",
-      "builder_status": "not_due",
+      "due": true,
+      "acquisition_status": "succeeded",
+      "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
       "published": true
     },
@@ -350,9 +350,9 @@
     {
       "id": "open-notice-document-listings",
       "public_artifact_path": "site/data/open_notice_document_listings.json",
-      "due": false,
-      "acquisition_status": "not_due",
-      "builder_status": "not_due",
+      "due": true,
+      "acquisition_status": "skipped",
+      "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
       "published": false
     },
@@ -369,8 +369,8 @@
       "id": "people-organizations",
       "public_artifact_path": "site/data/people_organizations_read_model.json",
       "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "succeeded",
+      "acquisition_status": "failed",
+      "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
       "published": true
     },
@@ -378,10 +378,10 @@
       "id": "person-hub",
       "public_artifact_path": "site/data/person_hub_lookup.json",
       "due": true,
-      "acquisition_status": "succeeded",
+      "acquisition_status": "failed",
       "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
-      "published": true
+      "published": false
     },
     {
       "id": "contracts-procurement-query",
@@ -495,8 +495,8 @@
       "id": "staffing-exams",
       "public_artifact_path": "site/data/staffing_exams.json",
       "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "succeeded",
+      "acquisition_status": "failed",
+      "builder_status": "skipped",
       "rebuild_status": "succeeded",
       "published": true
     },
@@ -529,6 +529,15 @@
     }
   ],
   "prior_runs": [
+    {
+      "run_id": "github-actions:47363114734:1",
+      "trigger": "schedule",
+      "started_at": "2026-12-04T15:19:53Z",
+      "finished_at": "2026-12-04T16:33:10.525Z",
+      "due_count": 43,
+      "published_count": 36,
+      "receipt_sha256": "sha256:2a2ac79257e5319747a4365a1b2efc4036bc410da3521ef41c5c6c93960f3db6"
+    },
     {
       "run_id": "github-actions:46802479936:1",
       "trigger": "schedule",
@@ -1059,15 +1068,6 @@
       "due_count": 35,
       "published_count": 25,
       "receipt_sha256": "sha256:c161c46ea2b28c2207538966a41a146e91edfd56372b1ca30677702096967718"
-    },
-    {
-      "run_id": "github-actions:36718192869:1",
-      "trigger": "schedule",
-      "started_at": "2026-09-30T12:57:20Z",
-      "finished_at": "2026-09-30T13:39:28.466Z",
-      "due_count": 35,
-      "published_count": 26,
-      "receipt_sha256": "sha256:d2ab4acd98adb9f515839d8f88d0c7c0a8645542706d87097bfb1a51e6cdf47d"
     }
   ]
 }

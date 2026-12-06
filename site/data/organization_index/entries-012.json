@@ -1,6 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":12,"first_ordinal":20007,"entries":[
-{"s":"BRAUNSCHEIDEL LGS PROPERTY SERVICES","n":[["BRAUNSCHEIDEL LGS PROPERTY SERVICES, INC.",1]],"x":{"dol":{"r":1,"i":["25-6HEFX-CR"],"z":["14031"]}}},
-{"s":"BRAUNSTEIN CHARITABLE FOUNDATION","n":[["BRAUNSTEIN CHARITABLE FOUNDATION LTD",1]],"x":{"irs":{"r":1,"i":["392964857"],"z":["12207"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":12,"first_ordinal":20009,"entries":[
 {"s":"BRAVE BIRD CONSULTING","n":[["Brave Bird Consulting LLC",1]],"x":{"sbs":{"r":1,"i":["369877"],"z":["10591"],"p":["WBE"]}}},
 {"s":"BRAVE CHURCH","n":[["BRAVE CHURCH",1]],"x":{"irs":{"r":1,"i":["331303012"],"z":["10033"]}}},
 {"s":"BRAVE DIMENSION GLOBAL","n":[["BRAVE DIMENSION GLOBAL",1]],"x":{"irs":{"r":1,"i":["332682091"],"z":["14215"]}}},
@@ -1585,5 +1583,7 @@
 {"s":"BROOKLYN ROOTS MUSIC FESTIVAL CORPO RATION","n":[["BROOKLYN ROOTS MUSIC FESTIVAL CORPO RATION",1]],"x":{"irs":{"r":1,"i":["990412512"],"z":["11210"]}}},
 {"s":"BROOKLYN SAINTS FOOTBALL ORGANIZATION","n":[["BROOKLYN SAINTS FOOTBALL ORGANIZATION",1]],"x":{"irs":{"r":1,"i":["271894472"],"z":["11411"]}}},
 {"s":"BROOKLYN SANDBOX","n":[["BROOKLYN SANDBOX LLC",5]],"x":{"ocp":{"r":1,"a":2130268,"l":"2022-10-20","i":["20221014116"]},"cbr":{"r":1,"a":1059634,"l":"2026-09-18","i":["CT104020279758971"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":2130268,"l":"2022-10-13","i":["CT1-040-20238803704"]},"cbv":{"r":1,"l":"2026-09-18","i":["CT104020279758971"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["BROOKLYN SANDBOX LLC"]}}},
-{"s":"BROOKLYN SCHOLAR ATHLETES","n":[["BROOKLYN SCHOLAR ATHLETES INC",1]],"x":{"irs":{"r":1,"i":["474064306"],"z":["11216"]}}}
+{"s":"BROOKLYN SCHOLAR ATHLETES","n":[["BROOKLYN SCHOLAR ATHLETES INC",1]],"x":{"irs":{"r":1,"i":["474064306"],"z":["11216"]}}},
+{"s":"BROOKLYN SCHOLARS CHARTER SCHOOL","n":[["BROOKLYN SCHOLARS CHARTER SCHOOL",1]],"x":{"irs":{"r":1,"i":["611591986"],"z":["11208"]}}},
+{"s":"BROOKLYN SCHOLARSHIP FUND","n":[["BROOKLYN SCHOLARSHIP FUND INC",1]],"x":{"irs":{"r":1,"i":["473258610"],"z":["11219"]}}}
 ]}

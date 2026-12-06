@@ -1,4 +1,5 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":33,"first_ordinal":55386,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":33,"first_ordinal":55386,"entries":[
+{"s":"FRIENDS OF BENETIVOT YEHOSHUA","n":[["FRIENDS OF BENETIVOT YEHOSHUA INC",1]],"x":{"irs":{"r":1,"i":["414852430"],"z":["11691"]}}},
 {"s":"FRIENDS OF BERLIN ACADEMY OF AMERICAN MUSIC","n":[["FRIENDS OF BERLIN ACADEMY OF AMERICAN MUSIC",1]],"x":{"irs":{"r":1,"i":["994161587"],"z":["10025"]}}},
 {"s":"FRIENDS OF BETH CHABAD COTE S LUC","n":[["FRIENDS OF BETH CHABAD COTE S LUC INC",1]],"x":{"irs":{"r":1,"i":["334711759"],"z":["11225"]}}},
 {"s":"FRIENDS OF BETH CHABAD ISRAEL COMMUNITY","n":[["FRIENDS OF BETH CHABAD ISRAEL COMMUNITY INC",1]],"x":{"irs":{"r":1,"i":["992922664"],"z":["10952"]}}},
@@ -1786,6 +1787,5 @@
 {"s":"FULTON CHOCOLATE WORKS MUSEUM","n":[["FULTON CHOCOLATE WORKS MUSEUM",1]],"x":{"irs":{"r":1,"i":["872353108"],"z":["13069"]}}},
 {"s":"FULTON CHRISTIAN FELLOWSHIP","n":[["FULTON CHRISTIAN FELLOWSHIP",1]],"x":{"irs":{"r":1,"i":["010710215"],"z":["13036"]}}},
 {"s":"FULTON COMMUNITY BASKETBALL","n":[["FULTON COMMUNITY BASKETBALL INC",1]],"x":{"irs":{"r":1,"i":["882269198"],"z":["13069"]}}},
-{"s":"FULTON COUNTY CENTER FOR REGIONAL GROWTH","n":[["FULTON COUNTY CENTER FOR REGIONAL GROWTH INC",1]],"x":{"irs":{"r":1,"i":["454919269"],"z":["12078"]}}},
-{"s":"FULTON COUNTY CHILDRENS COMMITTEE","n":[["FULTON COUNTY CHILDRENS COMMITTEE",1]],"x":{"irs":{"r":1,"i":["204807004"],"z":["12078"]}}}
+{"s":"FULTON COUNTY CENTER FOR REGIONAL GROWTH","n":[["FULTON COUNTY CENTER FOR REGIONAL GROWTH INC",1]],"x":{"irs":{"r":1,"i":["454919269"],"z":["12078"]}}}
 ]}

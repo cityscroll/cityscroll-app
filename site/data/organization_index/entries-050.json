@@ -1,6 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":50,"first_ordinal":84403,"entries":[
-{"s":"LAURELTON CHILD CARE","n":[["LAURELTON CHILD CARE INC",5]],"x":{"ocp":{"r":1,"a":3283200,"l":"2022-11-04","i":["20221029111"]},"cbr":{"r":1,"a":1575600,"l":"2026-10-01","i":["CT104020279759856"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":3283200,"l":"2022-10-28","i":["CT1-040-20238804189"]},"cbv":{"r":1,"l":"2026-10-01","i":["CT104020279759856"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["LAURELTON CHILD CARE INC"]}}},
-{"s":"LAURELTON CITIZENS LEAGUE","n":[["LAURELTON CITIZENS LEAGUE INC",1]],"x":{"irs":{"r":1,"i":["113128419"],"z":["11413"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":50,"first_ordinal":84406,"entries":[
 {"s":"LAURELTON JEWISH CENTER","n":[["LAURELTON JEWISH CENTER",1]],"x":{"irs":{"r":1,"i":["111681126"],"z":["11557"]}}},
 {"s":"LAURELTON MANSION DAY CARE","n":[["LAURELTON MANSION DAY CARE  INC.",1]],"x":{"dbe":{"r":1,"i":["LAURELTON MANSION DAY CARE  INC."]}}},
 {"s":"LAURELTON MANSION DAYCARE","n":[["LAURELTON MANSION DAYCARE",2]],"x":{"cbr":{"r":1,"a":518088,"l":"2026-11-02","i":["CT104020279761686"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-11-02","i":["CT104020279761686"],"m":["Non-M/WBE"]}}},
@@ -553,7 +551,7 @@
 {"s":"LEEDS HOSE COMPANY NO 1","n":[["LEEDS HOSE COMPANY NO 1 INC",1]],"x":{"irs":{"r":1,"i":["141579005"],"z":["12451"]}}},
 {"s":"LEEDS INSTRUMENTAL","n":[["Leeds Instrumental Inc",1]],"x":{"ocp":{"r":1,"a":338250.6,"l":"2011-06-23","i":["20110616023"]}}},
 {"s":"LEEDS INSTRUMENTS","n":[["Leeds Instruments Inc.",2],["Leeds Instruments",1]],"x":{"ocp":{"r":3,"a":552576.6,"l":"2009-02-26","i":["20090218008","20080625011","20080620023"]}}},
-{"s":"LEEDS PRECISION INSTRUMENTS","n":[["LEEDS PRECISION INSTRUMENTS INC",6],["Leeds Precision Instruments Inc",2]],"x":{"ocp":{"r":2,"a":703655.65,"l":"2022-06-16","i":["20220609118","20180724010"]},"cbr":{"r":3,"a":211918.7,"l":"2026-01-26","i":["CT105620261405761","CT105620261405071","CT105620251413667"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":759608.15,"l":"2022-03-11","i":["CT1-857-20228804265"]},"cbv":{"r":2,"l":"2026-01-26","i":["CT105620261405761","CT105620261405071"],"m":["Non-M/WBE"]}}},
+{"s":"LEEDS PRECISION INSTRUMENTS","n":[["LEEDS PRECISION INSTRUMENTS INC",5],["Leeds Precision Instruments Inc",2]],"x":{"ocp":{"r":2,"a":703655.65,"l":"2022-06-16","i":["20220609118","20180724010"]},"cbr":{"r":3,"a":211918.7,"l":"2026-01-26","i":["CT105620261405761","CT105620261405071","CT105620251413667"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":759608.15,"l":"2022-03-11","i":["CT1-857-20228804265"]},"cbv":{"r":1,"l":"2026-01-26","i":["CT105620261405761"],"m":["Non-M/WBE"]}}},
 {"s":"LEEDS REFORMED CHURCH","n":[["LEEDS REFORMED CHURCH",1]],"x":{"irs":{"r":1,"i":["146022890"],"z":["12589"]}}},
 {"s":"LEEOR DEVORA PERL FOUNDATION","n":[["LEEOR DEVORA PERL FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["471303105"],"z":["11552"]}}},
 {"s":"LEEP DUAL LANGUAGE ACADEMY CHARTER SCHOOL","n":[["LEEP DUAL LANGUAGE ACADEMY CHARTER SCHOOL",3]],"x":{"ocp":{"r":1,"a":69544,"l":"2022-03-22","i":["20220316112"]},"ppt":{"r":1,"a":69544,"l":"2022-03-15","i":["CT1-260-20228802207"]},"irs":{"r":1,"i":["832724612"],"z":["11220"]}}},
@@ -1196,7 +1194,7 @@
 {"s":"LEVERIDGE CONSULTING SERVICES","n":[["LEVERIDGE CONSULTING SERVICES LLC",15]],"x":{"cbr":{"r":10,"a":250000,"l":"2026-09-30","c":10,"i":["CT104020273019020","CT104020263128812","CT104020263099856","CT104020263079134","CT104020263048860"],"m":["Non-M/WBE"]},"cbv":{"r":4,"l":"2026-09-30","i":["CT104020273019020","CT104020263128812","CT104020263099856","CT104020263079134"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["LEVERIDGE CONSULTING SERVICES LLC"]}}},
 {"s":"LEVEST ELECTRIC","n":[["LEVEST ELECTRIC CORP.",3],["Levest Electric Corporation",2]],"x":{"ocp":{"r":2,"a":3118429,"l":"2009-10-27","i":["20091020027","20091020043"]},"sbs":{"r":1,"i":["6385"],"z":["10018"],"p":["MBE","WBE"]},"dol":{"r":1,"i":["26-64YCY-CR"],"z":["10018"]},"sca":{"r":1,"i":["LEVEST ELECTRIC CORPORATION"],"z":["10018"]}}},
 {"s":"LEVI RAY AND SHOUP","n":[["LEVI, RAY  and  SHOUP, INC.",1],["Levi Ray  and  Shoup Inc.",1],["Levi, Ray,  and  Shoup, Inc.",1]],"x":{"ocp":{"r":3,"a":565923,"l":"2010-03-10","i":["20100303012","20080819013","20070129011"]}}},
-{"s":"LEVI RAY SHOUP","n":[["LEVI, RAY & SHOUP, INC.",7],["Levi, Ray & Shoup Inc.",6],["LEVI  RAY & SHOUP INC",1]],"x":{"ocp":{"r":6,"a":1765542.47,"l":"2025-10-03","c":6,"i":["20250929007","20241001112","20230615119","20220801129","20211124104"]},"cbr":{"r":2,"a":536482.77,"l":"2025-09-26","i":["CT106920268801764","CT185820258800862"],"m":["Non-M/WBE"]},"ppt":{"r":5,"a":1653478.17,"l":"2025-09-26","i":["CT1-069-20268801764","CT1-858-20258800862","CT1-069-20238808273","CT1-069-20238800741","CT1-858-20228803683"]},"dbe":{"r":1,"i":["LEVI  RAY & SHOUP INC"]}}},
+{"s":"LEVI RAY SHOUP","n":[["LEVI, RAY & SHOUP, INC.",8],["Levi, Ray & Shoup Inc.",6],["LEVI  RAY & SHOUP INC",1]],"x":{"ocp":{"r":6,"a":1765542.47,"l":"2025-10-03","c":6,"i":["20250929007","20241001112","20230615119","20220801129","20211124104"]},"cbr":{"r":3,"a":806502.68,"l":"2026-12-04","i":["CT112720271407022","CT106920268801764","CT185820258800862"],"m":["Non-M/WBE"]},"ppt":{"r":5,"a":1653478.17,"l":"2025-09-26","i":["CT1-069-20268801764","CT1-858-20258800862","CT1-069-20238808273","CT1-069-20238800741","CT1-858-20228803683"]},"dbe":{"r":1,"i":["LEVI  RAY & SHOUP INC"]}}},
 {"s":"LEVI YITZCHAK FAMILY CENTER","n":[["LEVI YITZCHAK FAMILY CENTER INC",1]],"x":{"irs":{"r":1,"i":["273799707"],"z":["11516"]}}},
 {"s":"LEVI YITZCHAK INSTITUTE","n":[["LEVI YITZCHAK INSTITUTE",1]],"x":{"irs":{"r":1,"i":["133730395"],"z":["10016"]}}},
 {"s":"LEVIANT FOUNDATION TR","n":[["LEVIANT FOUNDATION TR",1]],"x":{"irs":{"r":1,"i":["137000812"],"z":["10022"]}}},
@@ -1654,5 +1652,9 @@
 {"s":"LIFE ENHANCEMENT ORGANIZATION","n":[["LIFE ENHANCEMENT ORGANIZATION INC",1]],"x":{"irs":{"r":1,"i":["820739651"],"z":["12309"]}}},
 {"s":"LIFE ENRICHMENT ADVENTIST MINISTRY","n":[["LIFE ENRICHMENT ADVENTIST MINISTRY INC",1]],"x":{"irs":{"r":1,"i":["364682548"],"z":["11216"]}}},
 {"s":"LIFE ENRICHMENT FOUNDATION","n":[["LIFE ENRICHMENT FOUNDATION",1]],"x":{"irs":{"r":1,"i":["113411821"],"z":["11598"]}}},
-{"s":"LIFE EVENTS","n":[["Life Events, Inc.",1]],"x":{"sbs":{"r":1,"i":["357537"],"z":["34210"],"p":["WBE"]}}}
+{"s":"LIFE EVENTS","n":[["Life Events, Inc.",1]],"x":{"sbs":{"r":1,"i":["357537"],"z":["34210"],"p":["WBE"]}}},
+{"s":"LIFE EXPERIENCE AND FAITH SHARING ASSOCIATION","n":[["LIFE EXPERIENCE AND FAITH SHARING ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["133454501"],"z":["10035"]}}},
+{"s":"LIFE EXTENSION FOUNDATION","n":[["LIFE EXTENSION FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["136108278"],"z":["10528"]}}},
+{"s":"LIFE FAMILY CENTER","n":[["LIFE FAMILY CENTER INC",1]],"x":{"irs":{"r":1,"i":["811291356"],"z":["11563"]}}},
+{"s":"LIFE FELLOWSHIP CHURCH","n":[["LIFE FELLOWSHIP CHURCH",1]],"x":{"irs":{"r":1,"i":["112540664"],"z":["11757"]}}}
 ]}

@@ -2,19 +2,19 @@
   "schema_version": 1,
   "version": "pin_family_mismatch_review_v1",
   "title": "PIN-family Checkbook ↔ PASSPort contract-id mismatches",
-  "observed_on": "2026-12-05",
-  "generated_at": "2026-12-05T12:14:53.810Z",
+  "observed_on": "2026-12-06",
+  "generated_at": "2026-12-06T16:02:04.232Z",
   "sources": {
     "crosswalk": "site/data/passport_checkbook_crosswalk.json",
     "spine": "site/data/procurement_spine_sources.json"
   },
   "metrics": {
-    "pin_family_id_mismatches": 147,
-    "auto_related_instrument": 136,
+    "pin_family_id_mismatches": 148,
+    "auto_related_instrument": 137,
     "needs_review": 11,
     "auto_same_contract": 0,
     "by_rule": {
-      "successor_term": 77,
+      "successor_term": 78,
       "later_term_renewal": 12,
       "fms_document_type_mismatch": 47
     },
@@ -966,6 +966,65 @@
       }
     },
     {
+      "pair_id": "pf:CT106920278801537::CT1-069-20248800921",
+      "identity_class": "related_instrument",
+      "label_source": "rule",
+      "rule": "successor_term",
+      "rationale": "Same vendor and same FMS document type, but Checkbook's term starts 1 day(s) after the PASSPort term ends. That is a newly registered successor instrument, not the same contract id.",
+      "evidence": {
+        "pin": "06922P0013001R001",
+        "epin": "06922P0013001",
+        "join_method": "pin_strip_suffix",
+        "checkbook": {
+          "contract_id": "CT106920278801537",
+          "subject_ref": "contract:CT106920278801537",
+          "source_record_id": "checkbook:contract:CT106920278801537",
+          "vendor": "YMS MANAGEMENT ASSOCIATES INC",
+          "agency": "Department of Social Services",
+          "current_amount": 9988126.5,
+          "original_amount": 9988126.5,
+          "spent_amount": 0,
+          "start": "2026-07-01",
+          "end": "2029-06-30",
+          "registered": "2026-12-04",
+          "status": "registered",
+          "fms": {
+            "type": "CT1",
+            "agency": "069",
+            "form": "compact"
+          }
+        },
+        "passport": {
+          "contract_id": "CT1-069-20248800921",
+          "subject_ref": "contract:CT1-069-20248800921",
+          "source_record_id": "passport:contract:CT1-069-20248800921",
+          "vendor": "YMS MANAGEMENT ASSOCIATES INC",
+          "agency": "DEPARTMENT OF SOCIAL SERVICES",
+          "current_amount": 9988126.5,
+          "award_amount": 9988126.5,
+          "paid_amount": 9192445.45,
+          "start": "2023-07-01",
+          "end": "2026-06-30",
+          "registered": "2024-05-17",
+          "status": "Registered",
+          "title": "Prov of Accounts Maintenance Service",
+          "procurement_method": "Competitive Sealed Proposal",
+          "fms": {
+            "type": "CT1",
+            "agency": "069",
+            "form": "hyphen"
+          }
+        },
+        "vendor_same": true,
+        "vendor_stems": {
+          "checkbook": "YMS MANAGEMENT ASSOCIATES",
+          "passport": "YMS MANAGEMENT ASSOCIATES"
+        },
+        "amount_ratio": 1,
+        "term_gap_days": 1
+      }
+    },
+    {
       "pair_id": "pf:CT106920278801690::CT1-069-20248802730",
       "identity_class": "related_instrument",
       "label_source": "rule",
@@ -1455,7 +1514,7 @@
           "agency": "Department of Homeless Services",
           "current_amount": 53778766,
           "original_amount": 53778766,
-          "spent_amount": 5023433.5,
+          "spent_amount": 5470754.91,
           "start": "2026-07-01",
           "end": "2030-06-30",
           "registered": "2026-10-01",
@@ -1986,7 +2045,7 @@
           "agency": "Department for the Aging",
           "current_amount": 581295,
           "original_amount": 581295,
-          "spent_amount": 0,
+          "spent_amount": 43741.05,
           "start": "2026-07-01",
           "end": "2027-06-30",
           "registered": "2026-07-14",
@@ -3815,7 +3874,7 @@
           "agency": "Department of Transportation",
           "current_amount": 3500000,
           "original_amount": 3500000,
-          "spent_amount": 700700,
+          "spent_amount": 993300,
           "start": "2026-07-25",
           "end": "2027-07-24",
           "registered": "2026-10-01",
@@ -4641,7 +4700,7 @@
           "agency": "Department of Information Technology and Telecommunications",
           "current_amount": 2404200,
           "original_amount": 2404200,
-          "spent_amount": 411217,
+          "spent_amount": 643294,
           "start": "2026-04-13",
           "end": "2028-04-12",
           "registered": "2026-03-13",
@@ -7119,7 +7178,7 @@
           "agency": "Department of Design and Construction",
           "current_amount": 6000,
           "original_amount": 6000,
-          "spent_amount": 1071.5,
+          "spent_amount": 1569.7,
           "start": "2026-07-01",
           "end": "2027-06-30",
           "registered": "2026-09-10",
@@ -7886,7 +7945,7 @@
           "agency": "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE",
           "current_amount": 66867092.43,
           "original_amount": 66867092.43,
-          "spent_amount": 4125774.56,
+          "spent_amount": 5133752.33,
           "start": "2026-08-01",
           "end": "2027-07-31",
           "registered": "2026-07-28",

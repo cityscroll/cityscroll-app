@@ -1,12 +1,12 @@
 {
   "schema": "cityscroll.notice_procurement_subjects.v1",
   "version": 1,
-  "generated_at": "2026-12-05T12:14:53.810Z",
+  "generated_at": "2026-12-06T16:02:04.232Z",
   "method": "compatibility.city_record_notice_hrefs",
-  "source_model_fingerprint": "c1a037c7eab0d7cde17f781100ed0216ce827cd3965b3e9f4469b9d2d442c28d",
+  "source_model_fingerprint": "8bfd9d97e242c2661aa43f6588e377d2658cda50db4a929a747e17f42a875af0",
   "counts": {
-    "notices": 12950,
-    "subject_links": 12950
+    "notices": 12947,
+    "subject_links": 12947
   },
   "by_notice": {
     "20201016111": [
@@ -90635,27 +90635,6 @@
       {
         "procurement_id": "procurement:contract:CT107120228800164",
         "href": "/procurements/procurement%3Acontract%3ACT107120228800164",
-        "relation_basis": "compatibility.city_record_notice_hrefs"
-      }
-    ],
-    "20261130003": [
-      {
-        "procurement_id": "procurement:contract:CT181620278803062",
-        "href": "/procurements/procurement%3Acontract%3ACT181620278803062",
-        "relation_basis": "compatibility.city_record_notice_hrefs"
-      }
-    ],
-    "20261130005": [
-      {
-        "procurement_id": "procurement:contract:CT107220278803281",
-        "href": "/procurements/procurement%3Acontract%3ACT107220278803281",
-        "relation_basis": "compatibility.city_record_notice_hrefs"
-      }
-    ],
-    "20261130007": [
-      {
-        "procurement_id": "procurement:contract:CT105720278803587",
-        "href": "/procurements/procurement%3Acontract%3ACT105720278803587",
         "relation_basis": "compatibility.city_record_notice_hrefs"
       }
     ]
