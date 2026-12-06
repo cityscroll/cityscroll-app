@@ -1,4 +1,16 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":92,"first_ordinal":155001,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":92,"first_ordinal":154992,"entries":[
+{"s":"WE GOT THE POWER INTL CHURCH","n":[["WE GOT THE POWER INTL CHURCH INC",1]],"x":{"irs":{"r":1,"i":["421727694"],"z":["11428"]}}},
+{"s":"WE GOT US NOW","n":[["WE GOT US NOW INC",1]],"x":{"irs":{"r":1,"i":["364819384"],"z":["10003"]}}},
+{"s":"WE GROW NYC","n":[["WE GROW NYC",1]],"x":{"irs":{"r":1,"i":["922659814"],"z":["11230"]}}},
+{"s":"WE GROW TOGETHER","n":[["WE GROW TOGETHER",5]],"x":{"cbr":{"r":3,"a":75000,"l":"2026-10-08","i":["CT104020273022429","CT104020273000737","CT104020253058553"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-10-08","i":["CT104020273022429","CT104020273000737"],"m":["Non-M/WBE"]}}},
+{"s":"WE HAVE A DREAM GLOVES UP GUNS DOWN","n":[["WE HAVE A DREAM GLOVES UP GUNS DOWN",1]],"x":{"irs":{"r":1,"i":["923644877"],"z":["14211"]}}},
+{"s":"WE HAVE STORIES","n":[["WE HAVE STORIES",1]],"x":{"irs":{"r":1,"i":["824284085"],"z":["11101"]}}},
+{"s":"WE HEAR YOU","n":[["WE HEAR YOU",1]],"x":{"irs":{"r":1,"i":["923746980"],"z":["11758"]}}},
+{"s":"WE I M P A C T","n":[["WE I M P A C T INC",1]],"x":{"irs":{"r":1,"i":["883596859"],"z":["11577"]}}},
+{"s":"WE INSPIRE","n":[["WE INSPIRE INC",1]],"x":{"irs":{"r":1,"i":["992398630"],"z":["11020"]}}},
+{"s":"WE LEAD BY EXAMPLE","n":[["WE LEAD BY EXAMPLE INC",1]],"x":{"irs":{"r":1,"i":["922646964"],"z":["11772"]}}},
+{"s":"WE LOOK IN THE MIRROR","n":[["WE LOOK IN THE MIRROR INC",1]],"x":{"irs":{"r":1,"i":["922107592"],"z":["11210"]}}},
+{"s":"WE LOVE HEROES","n":[["WE LOVE HEROES",1]],"x":{"irs":{"r":1,"i":["880588972"],"z":["10009"]}}},
 {"s":"WE LOVE KIDS","n":[["WE LOVE KIDS INC",1]],"x":{"irs":{"r":1,"i":["900756147"],"z":["10314"]}}},
 {"s":"WE LOVE TO HELP","n":[["WE LOVE TO HELP INC",1]],"x":{"irs":{"r":1,"i":["473991175"],"z":["11230"]}}},
 {"s":"WE LOVE TO HELP WLTH","n":[["WE LOVE TO HELP WLTH INC",1]],"x":{"irs":{"r":1,"i":["931443063"],"z":["11230"]}}},
@@ -1653,13 +1665,5 @@
 {"s":"WHITNEY POINT FIRE","n":[["WHITNEY POINT FIRE COMPANY INC",1]],"x":{"irs":{"r":1,"i":["371848385"],"z":["13862"]}}},
 {"s":"WHITNEY POINT GRAPPLERS","n":[["WHITNEY POINT GRAPPLERS INC",1]],"x":{"irs":{"r":1,"i":["992616111"],"z":["13862"]}}},
 {"s":"WHITNEY POINT METHODIST CHURCH","n":[["WHITNEY POINT METHODIST CHURCH",1]],"x":{"irs":{"r":1,"i":["160970665"],"z":["13862"]}}},
-{"s":"WHITNEY POINT PRESCHOOL","n":[["WHITNEY POINT PRESCHOOL INC",1]],"x":{"irs":{"r":1,"i":["161158089"],"z":["13862"]}}},
-{"s":"WHITNEY POINT ROTARY CLUB STUDENT AWARD FUND","n":[["WHITNEY POINT ROTARY CLUB STUDENT AWARD FUND INC",1]],"x":{"irs":{"r":1,"i":["237233698"],"z":["13862"]}}},
-{"s":"WHITNEY POINT YOUTH CLUB","n":[["WHITNEY POINT YOUTH CLUB INC",1]],"x":{"irs":{"r":1,"i":["222991048"],"z":["13862"]}}},
-{"s":"WHITNEY WOOD BAILEY","n":[["WHITNEY WOOD BAILEY",1]],"x":{"dbe":{"r":1,"i":["WHITNEY WOOD BAILEY"]}}},
-{"s":"WHITNEYS LEGACY","n":[["WHITNEYS LEGACY INC",1]],"x":{"irs":{"r":1,"i":["993639773"],"z":["13440"]}}},
-{"s":"WHITSONS FOOD SERVICE","n":[["Whitsons Food Service Corp",1]],"x":{"ocp":{"r":1,"a":330438,"l":"2005-09-07","i":["20050831003"]}}},
-{"s":"WHITSONS FOOD SERVICE (BRONX)","n":[["WHITSONS FOOD SERVICE (BRONX) CORP.",1],["Whitsons Food Service (Bronx), LLC",1]],"x":{"dbe":{"r":1,"i":["WHITSONS FOOD SERVICE (BRONX) CORP."]},"sbs":{"r":1,"i":["371524"],"z":["11749"],"p":["MBE"]}}},
-{"s":"WHITSONS FOOD SERVICE BRONX","n":[["Whitsons Food Service Bronx Corp",6],["WHITSONS FOOD SERVICE BRONX CORP",4],["Whitsons Food Service Bronx Corp.",4]],"x":{"ocp":{"r":10,"a":112052233.37,"l":"2023-09-28","c":10,"i":["20230922105","20230315114","20230221110","20221101114","20200928108"]},"ppt":{"r":4,"a":108921437.43,"l":"2023-09-21","i":["CT1-071-20248802540","CT1-260-20238805772","CT1-260-20238802292","CT1-069-20238804185"]}}},
-{"s":"WHITSONS FOUNDATION","n":[["WHITSONS FOUNDATION",1]],"x":{"irs":{"r":1,"i":["456163782"],"z":["11788"]}}}
+{"s":"WHITNEY POINT PRESCHOOL","n":[["WHITNEY POINT PRESCHOOL INC",1]],"x":{"irs":{"r":1,"i":["161158089"],"z":["13862"]}}}
 ]}

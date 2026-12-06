@@ -1,4 +1,13 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":88,"first_ordinal":148427,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":88,"first_ordinal":148421,"entries":[
+{"s":"TURENNE FOUNDATION","n":[["TURENNE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["611773459"],"z":["10006"]}}},
+{"s":"TURF CAPITAL MANAGEMENT","n":[["Turf Capital Management, LLC",1]],"x":{"sbs":{"r":1,"i":["16897"],"z":["10707"],"p":["WBE"]}}},
+{"s":"TURF ELEVATE","d":[["Turf Elevate",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["16897"],"z":["10707"],"p":["WBE"]}}},
+{"s":"TURF S UP","n":[["Turf's Up, LLC",1]],"x":{"dol":{"r":1,"i":["26-66TIA-CR"],"z":["11940"]}}},
+{"s":"TURF TEK","n":[["Turf Tek USA, LLC",1]],"x":{"dol":{"r":1,"i":["26-63985-CR"],"z":["11725"]}}},
+{"s":"TURFTEK","n":[["TurfTek USA",2]],"x":{"cbr":{"r":1,"a":18500,"l":"2026-05-13","i":["CT184620268807552"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-05-13","i":["CT184620268807552"],"m":["Non-M/WBE"]}}},
+{"s":"TURIN AMBULANCE","n":[["TURIN AMBULANCE INC",1]],"x":{"irs":{"r":1,"i":["844362204"],"z":["13473"]}}},
+{"s":"TURIN CEMETERY ASSOCIATION","n":[["TURIN CEMETERY ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["150473434"],"z":["13473"]}}},
+{"s":"TURIN RIDGE RIDERS","n":[["TURIN RIDGE RIDERS INC",1]],"x":{"irs":{"r":1,"i":["205778933"],"z":["13473"]}}},
 {"s":"TURIN VOL FIRE","n":[["TURIN VOL FIRE CO INC",1]],"x":{"irs":{"r":1,"i":["844360464"],"z":["13473"]}}},
 {"s":"TURIYA","n":[["TURIYA INC",1]],"x":{"irs":{"r":1,"i":["882490515"],"z":["14043"]}}},
 {"s":"TURIYA GP","n":[["TURIYA GP",1]],"x":{"dbe":{"r":1,"i":["TURIYA GP"]}}},
@@ -1277,7 +1286,7 @@
 {"s":"UNITED CEREBRAL PALSY ASSOCIATION OF THE TRI-COUNTIES","n":[["UNITED CEREBRAL PALSY ASSOCIATION OF THE TRI-COUNTIES INC",1]],"x":{"irs":{"r":1,"i":["141495700"],"z":["12804"]}}},
 {"s":"UNITED CEREBRAL PALSY ASSOCIATIONS OF NEW YORK STATE","n":[["UNITED CEREBRAL PALSY ASSOCIATIONS OF NEW YORK STATE INC",10],["United Cerebral Palsy Associations Of New York State Inc.",2],["United Cerebral Palsy Associations of New York State",1]],"x":{"ocp":{"r":3,"a":29776983,"l":"2026-10-02","i":["20260928008","20250804010","20240823110"]},"cbr":{"r":5,"a":142742812,"l":"2026-11-16","i":["CT126020278803755","CT107120278801302","CT107120278800906","CT107120268801252","CT107120258801395"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":20490262,"l":"2025-08-01","i":["CT1-071-20268801252","CT1-071-20258801395"]},"cbv":{"r":2,"l":"2026-09-25","i":["CT107120278801302","CT107120278800906"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["131623856"],"z":["10006"]}}},
 {"s":"UNITED CEREBRAL PALSY HOUSING DEVELOPMENT FUND","n":[["UNITED CEREBRAL PALSY HOUSING DEVELOPMENT FUND CORPORATION",1]],"x":{"irs":{"r":1,"i":["133004772"],"z":["11101"]}}},
-{"s":"UNITED CEREBRAL PALSY OF NEW YORK CITY","n":[["UNITED CEREBRAL PALSY OF NEW YORK CITY INC",24],["United Cerebral Palsy of New York City Inc",4],["United Cerebral Palsy of New York city, Inc.",4],["United Cerebral Palsy of New York City",2]],"x":{"ocp":{"r":10,"a":8384040,"l":"2026-11-02","c":10,"i":["20261026032","20200612030","20200612031","20190612019","20180403020"]},"cbr":{"r":15,"a":16450216.17,"l":"2026-12-03","c":15,"i":["CT104020279762315","CT104020279762240","CT104020279762270","CT104020279759390","CT104020279759391"],"m":["Non-M/WBE"]},"cbv":{"r":7,"l":"2026-09-25","c":7,"i":["CT104020279759390","CT104020279759391","CT104020279759575","CT104020279759579","CT104020279759580"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["UNITED CEREBRAL PALSY OF NEW YORK CITY INC"]},"irs":{"r":1,"i":["135654532"],"z":["10038"]}}},
+{"s":"UNITED CEREBRAL PALSY OF NEW YORK CITY","n":[["UNITED CEREBRAL PALSY OF NEW YORK CITY INC",27],["United Cerebral Palsy of New York City Inc",4],["United Cerebral Palsy of New York city, Inc.",4],["United Cerebral Palsy of New York City",2]],"x":{"ocp":{"r":10,"a":8384040,"l":"2026-11-02","c":10,"i":["20261026032","20200612030","20200612031","20190612019","20180403020"]},"cbr":{"r":18,"a":20770246.41,"l":"2026-12-04","c":18,"i":["CT104020279762540","CT104020279762676","CT104020279762706","CT104020279762315","CT104020279762240"],"m":["Non-M/WBE"]},"cbv":{"r":7,"l":"2026-09-25","c":7,"i":["CT104020279759390","CT104020279759391","CT104020279759575","CT104020279759579","CT104020279759580"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["UNITED CEREBRAL PALSY OF NEW YORK CITY INC"]},"irs":{"r":1,"i":["135654532"],"z":["10038"]}}},
 {"s":"UNITED CEREBRAL PALSY OF NEW YORK CITY COMMUNITY MENTAL RETARDATION","n":[["UNITED CEREBRAL PALSY OF NEW YORK CITY COMMUNITY MENTAL RETARDATION",1]],"x":{"irs":{"r":1,"i":["237270415"],"z":["10038"]}}},
 {"s":"UNITED CEREBRAL PALSY OF QUEENS","n":[["UNITED CEREBRAL PALSY OF QUEENS",4],["UNITED CEREBRAL PALSY OF QUEENS INC.",1]],"x":{"cbr":{"r":2,"a":2252800.96,"l":"2026-09-18","i":["CT104020279759196","CT104020259558670"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-09-18","i":["CT104020279759196"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["UNITED CEREBRAL PALSY OF QUEENS INC."]},"irs":{"r":1,"i":["111665821"],"z":["11432"]}}},
 {"s":"UNITED CEREBRAL PALSY OF QUEENS INC - QUEENS CTRS FOR PROGRESS","n":[["UNITED CEREBRAL PALSY OF QUEENS, INC.- QUEENS CTRS. FOR PROGRESS",1]],"x":{"ocp":{"r":1,"a":105000,"l":"2006-08-25","i":["20060818027"]}}},
@@ -1650,11 +1659,5 @@
 {"s":"UNITED PARENTS COMMUNITY","n":[["UNITED PARENTS COMMUNITY CORP.",2]],"x":{"ocp":{"r":2,"a":2862417,"l":"2006-06-22","i":["20060616003","20031003011"]}}},
 {"s":"UNITED PATHS","n":[["UNITED PATHS CORPORATION",1]],"x":{"irs":{"r":1,"i":["923819886"],"z":["10583"]}}},
 {"s":"UNITED PAVEMENT MARKING","n":[["United Pavement Marking, Inc.",1]],"x":{"dol":{"r":1,"i":["24-64FB7-CR"],"z":["11356"]}}},
-{"s":"UNITED PAVERS","n":[["United Pavers Co., Inc.",2]],"d":[["United Pavers",1]],"x":{"dol":{"r":2,"v":["dba","name"],"i":["24-64RBU-CR"],"z":["11040"]},"sca":{"r":1,"i":["UNITED PAVERS CO., INC."],"z":["11040"]}}},
-{"s":"UNITED PAVING","n":[["UNITED PAVING CORP",2],["United Paving Corp",1],["United Paving Corp.",1]],"x":{"ocp":{"r":1,"a":4284750,"l":"2025-07-28","i":["20250722008"]},"cbr":{"r":1,"a":4284750,"l":"2025-07-21","i":["CT107220258808911"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":4284750,"l":"2025-07-21","i":["CT1-072-20258808911"]},"dol":{"r":1,"i":["25-64OLG-CR"],"z":["11732"]}}},
-{"s":"UNITED PC OF BINGHAMTON","n":[["UNITED PC OF BINGHAMTON",1]],"x":{"irs":{"r":1,"i":["150541329"],"z":["13901"]}}},
-{"s":"UNITED PENTECOSTAL ASSEMBLY INC C O REV JOEL STRACHAN","n":[["UNITED PENTECOSTAL ASSEMBLY INC C O REV JOEL STRACHAN",1]],"x":{"irs":{"r":1,"i":["112420730"],"z":["11435"]}}},
-{"s":"UNITED PENTECOSTAL DELIVERANCE TEMPLE","n":[["UNITED PENTECOSTAL DELIVERANCE TEMPLE INC",1]],"x":{"irs":{"r":1,"i":["112521878"],"z":["11203"]}}},
-{"s":"UNITED PENTECOSTAL MINISTERS COUNCIL INC C O FRANK A BAPTISTE","n":[["UNITED PENTECOSTAL MINISTERS COUNCIL INC C O FRANK A BAPTISTE",1]],"x":{"irs":{"r":1,"i":["112393337"],"z":["10549"]}}},
-{"s":"UNITED PEOPLE GLOBAL","n":[["UNITED PEOPLE GLOBAL USA INC",1]],"x":{"irs":{"r":1,"i":["934318373"],"z":["12207"]}}}
+{"s":"UNITED PAVERS","n":[["United Pavers Co., Inc.",2]],"d":[["United Pavers",1]],"x":{"dol":{"r":2,"v":["dba","name"],"i":["24-64RBU-CR"],"z":["11040"]},"sca":{"r":1,"i":["UNITED PAVERS CO., INC."],"z":["11040"]}}}
 ]}

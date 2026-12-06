@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.land_authority_summary_receipt.v1",
   "join_version": "ldp06_authority_summary_v1",
-  "generated_at": "2026-12-04T15:40:03.454Z",
+  "generated_at": "2026-12-06T12:31:42.374Z",
   "counts": {
     "universe": 40,
     "resolved": 17,
@@ -418,17 +418,17 @@
       "path": "site/data/land_default_ulurp.json",
       "count": 40,
       "vintage": {
-        "generated_at": "2026-12-04T15:40:03.454Z"
+        "generated_at": "2026-12-06T12:31:42.374Z"
       },
-      "sha256": "fe39231ee3adebc87ea255cdd6372af0c1418599bc959be79632441a8855f55a"
+      "sha256": "01f10ae1022913b4946974cc62382fbb5067ea371d61a7f0bb722319374d8d40"
     },
     "land_outcomes_seed": {
       "path": "site/data/land_outcomes_seed.json",
       "count": 28,
       "vintage": {
-        "generated_at": "2026-12-04T15:40:03.454Z"
+        "generated_at": "2026-12-06T12:31:42.374Z"
       },
-      "sha256": "f9ae8a542a9d4b7a7745f82a3e1bb396745c36eaaf58813bf8c65e94666c9497"
+      "sha256": "fd817ced06868fb3817ee3c147f665a4da6629c63fb4ab20023e291db9d370f6"
     },
     "geography": {
       "path": "site/data/community_board_geography_lookup.json",
@@ -441,9 +441,9 @@
       "path": "site/data/land_upcoming_hearings.json",
       "count": 100,
       "vintage": {
-        "generated_at": "2026-12-04T15:45:41.003Z"
+        "generated_at": "2026-12-06T12:37:17.513Z"
       },
-      "sha256": "16e65782154cdfa22c30a41034bf1c493d91be05be8e057935939afac4ce12a1"
+      "sha256": "c81dd8165da04d90f6201c61eb106d0a91e5afdc2c43bcfe947c39945e60736b"
     },
     "join_keys": [
       "project_id"
@@ -453,6 +453,6 @@
     "derivation": "node tools/build_land_authority_summary.mjs",
     "payload_path": "site/data/land_authority_summary.json",
     "payload_bytes": 85188,
-    "payload_sha256": "df74a6c0c952afa9f568783ac8217b9396a1b235231bbd240f68908c6b9a34c6"
+    "payload_sha256": "7b5fce421b15f3ba3d4161df4305dc416616f41d1732a3990f8745692f06e53c"
   }
 }

@@ -1,4 +1,6 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":38,"first_ordinal":63984,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":38,"first_ordinal":63983,"entries":[
+{"s":"HAITIAN AMERICAN RESOURCES COMMITTEE","n":[["HAITIAN AMERICAN RESOURCES COMMITTEE",1]],"x":{"irs":{"r":1,"i":["923938815"],"z":["12207"]}}},
+{"s":"HAITIAN AMERICAN UNITED FOR CHANGE H A U C","n":[["HAITIAN AMERICAN UNITED FOR CHANGE H A U C INC",1]],"x":{"irs":{"r":1,"i":["262520684"],"z":["11779"]}}},
 {"s":"HAITIAN AMERICAN UNITED FOR PROGRESS","n":[["HAITIAN AMERICAN UNITED FOR PROGRESS INC.",1],["HAITIAN AMERICAN UNITED FOR PROGRESS, INC.",1]],"x":{"ocp":{"r":2,"a":92500,"l":"2005-08-22","i":["20050816002","20040323034"]}}},
 {"s":"HAITIAN AMERICAN VETERANS ASSOCIATION","n":[["HAITIAN AMERICAN VETERANS ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["264127951"],"z":["11411"]}}},
 {"s":"HAITIAN AMERICANS UNITED FOR PROGRESS","n":[["HAITIAN AMERICANS UNITED FOR PROGRESS INC",13],["Haitian Americans United for Progress Inc.",6],["HAITIAN AMERICANS UNITED FOR PROGRESS",1]],"x":{"ocp":{"r":6,"a":4355297,"l":"2025-08-14","c":6,"i":["20250808008","20250325011","20230801114","20230707204","20230707206"]},"cbr":{"r":11,"a":2285750.45,"l":"2026-03-20","c":11,"i":["CT106920268804506","CT106920268801077","CT126020268801135","CT126020258808943","CT126020258808757"],"m":["Non-M/WBE"]},"ppt":{"r":2,"a":361714.46,"l":"2025-08-07","i":["CT1-069-20268801077","CT1-069-20248800424"]},"irs":{"r":1,"i":["112423857"],"z":["11423"]}}},
@@ -1726,7 +1728,5 @@
 {"s":"HEALTH EDUCATION ACTION LEAGUE FOR HAITI","n":[["HEALTH EDUCATION ACTION LEAGUE FOR HAITI INC",1]],"x":{"irs":{"r":1,"i":["453639011"],"z":["11428"]}}},
 {"s":"HEALTH EDUCATION FOUNDATION","n":[["HEALTH EDUCATION FOUNDATION",1]],"x":{"irs":{"r":1,"i":["824166088"],"z":["11204"]}}},
 {"s":"HEALTH EDUCATIONAL EQUIPMENT","n":[["HEALTH & EDUCATIONAL EQUIPMENT CORP",1],["Health & Educational Equipment Corp.",1]],"x":{"dol":{"r":1,"i":["26-64F4P-CR"],"z":["11716"]},"sca":{"r":1,"i":["HEALTH & EDUCATIONAL EQUIPMENT CORP"],"z":["11716"]}}},
-{"s":"HEALTH ELEMENTS ASSOCIATION","n":[["HEALTH ELEMENTS ASSOCIATION CORP",1]],"x":{"irs":{"r":1,"i":["834151753"],"z":["11358"]}}},
-{"s":"HEALTH EMPLOYEES FED CREDIT UNION","n":[["HEALTH EMPLOYEES FED CREDIT UNION",1]],"x":{"irs":{"r":1,"i":["141612543"],"z":["12208"]}}},
-{"s":"HEALTH EQUITY INITIATIVE","n":[["HEALTH EQUITY INITIATIVE INC",1]],"x":{"irs":{"r":1,"i":["261878877"],"z":["10014"]}}}
+{"s":"HEALTH ELEMENTS ASSOCIATION","n":[["HEALTH ELEMENTS ASSOCIATION CORP",1]],"x":{"irs":{"r":1,"i":["834151753"],"z":["11358"]}}}
 ]}

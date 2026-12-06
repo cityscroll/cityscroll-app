@@ -1,6 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":53,"first_ordinal":89460,"entries":[
-{"s":"LW GLENMORE MANOR","n":[["LW GLENMORE MANOR LLC",1]],"x":{"dbe":{"r":1,"i":["LW GLENMORE MANOR LLC"]}}},
-{"s":"LW HOSPITALITY ADVISORS","n":[["LW HOSPITALITY ADVISORS LLC",1]],"x":{"dbe":{"r":1,"i":["LW HOSPITALITY ADVISORS LLC"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":53,"first_ordinal":89464,"entries":[
 {"s":"LW INTERIOR REMODELING","n":[["LW Interior Remodeling Inc.",1]],"x":{"dol":{"r":1,"i":["26-9YIT7-CR"],"z":["10016"]}}},
 {"s":"LWB MINISTRIES INC REACH OUT AND TOUCH PRISON MINISTRY","n":[["LWB MINISTRIES INC REACH OUT AND TOUCH PRISON MINISTRY",1]],"x":{"irs":{"r":1,"i":["455310181"],"z":["11412"]}}},
 {"s":"LWLA","n":[["LWLA LLC",1]],"x":{"dol":{"r":1,"i":["26-66LPJ-CR"],"z":["19038"]}}},
@@ -249,7 +247,7 @@
 {"s":"M J ENGINEERING AND LAND SURVEYING","n":[["M.J. ENGINEERING AND LAND SURVEYING PC",1]],"x":{"dbe":{"r":1,"i":["M.J. ENGINEERING AND LAND SURVEYING PC"]}}},
 {"s":"M J ENGINEERING AND LAND SURVEYING P C","n":[["M.J. Engineering and Land Surveying, P.C.",2]],"x":{"ocp":{"r":2,"a":5500000,"l":"2019-05-16","i":["20190509006","20060327042"]}}},
 {"s":"M J ENGINEERING D P C","n":[["M & J ENGINEERING, D.P.C.",2],["M & J ENGINEERING D.P.C.",1],["M & J Engineering, D.P.C",1]],"x":{"dbe":{"r":1,"i":["M & J ENGINEERING D.P.C."]},"sbs":{"r":1,"i":["2686"],"z":["11040"],"p":["MBE"]},"dol":{"r":1,"i":["24-64RFF-CR"],"z":["11735"]},"sca":{"r":1,"i":["M & J ENGINEERING, D.P.C."],"z":["11040"]}}},
-{"s":"M J ENGINEERING DPC","n":[["M&J ENGINEERING DPC",20],["M&J Engineering DPC",3]],"x":{"ocp":{"r":3,"a":65105865,"l":"2026-10-07","i":["20261001017","20250515010","20250513007"]},"cbr":{"r":14,"a":83184565.31,"l":"2026-09-30","c":14,"i":["CT185020278802805","CTA185020268807782","CTA185020268806380","CTA184620268804692","CTA184620267201276"],"m":["Asian American"]},"ppt":{"r":2,"a":65000000,"l":"2025-05-14","i":["MMA1-850-20258807201","MMA1-846-20258806996"]},"cbv":{"r":4,"l":"2026-09-30","i":["CT185020278802805","CTA185020268807782","CTA184620268804692","CTA184620267200511"],"m":["Asian American"]}}},
+{"s":"M J ENGINEERING DPC","n":[["M&J ENGINEERING DPC",22],["M&J Engineering DPC",3]],"x":{"ocp":{"r":3,"a":65105865,"l":"2026-10-07","i":["20261001017","20250515010","20250513007"]},"cbr":{"r":15,"a":84684565.31,"l":"2026-12-04","c":15,"i":["CT181620278803229","CT185020278802805","CTA185020268807782","CTA185020268806380","CTA184620268804692"],"m":["Asian American"]},"ppt":{"r":2,"a":65000000,"l":"2025-05-14","i":["MMA1-850-20258807201","MMA1-846-20258806996"]},"cbv":{"r":5,"l":"2026-12-04","i":["CT181620278803229","CT185020278802805","CTA185020268807782","CTA184620268804692","CTA184620267200511"],"m":["Asian American"]}}},
 {"s":"M J ICE CREAM LEASING","n":[["M & J Ice Cream Leasing Corp.",4]],"x":{"ocp":{"r":4,"a":22341,"l":"2023-08-22","i":["20230815118","20230725139","20230725140","20230725141"]}}},
 {"s":"M J MECHANICAL","n":[["M & J Mechanical Corp.",1]],"x":{"sbs":{"r":1,"i":["14128"],"z":["10016"],"p":["WBE"]}}},
 {"s":"M J R TRUCKING","n":[["M J R Trucking Corp.",2]],"x":{"sbs":{"r":1,"i":["3558"],"z":["11385"],"p":["MBE"]},"dol":{"r":1,"i":["25-64QDV-CR"],"z":["11385"]}}},
@@ -1750,5 +1748,7 @@
 {"s":"MAPLE GROVE CEMETERY ASSOC","n":[["MAPLE GROVE CEMETERY ASSOC",1]],"x":{"irs":{"r":1,"i":["150375780"],"z":["13476"]}}},
 {"s":"MAPLE GROVE CEMETERY ASSOCATION","n":[["MAPLE GROVE CEMETERY ASSOCATION",1]],"x":{"irs":{"r":1,"i":["334690238"],"z":["12967"]}}},
 {"s":"MAPLE GROVE CEMETERY ASSOCIATION","n":[["MAPLE GROVE CEMETERY ASSOCIATION",2],["MAPLE GROVE CEMETERY ASSOCIATION INC",1]],"x":{"irs":{"r":3,"i":["111734488","150375775","150501438"],"z":["11415","12197","13080"]}}},
-{"s":"MAPLE GROVE CEMETERY ASSOCIATION OF FRIENDSHIP NEW YORK","n":[["MAPLE GROVE CEMETERY ASSOCIATION OF FRIENDSHIP NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["160703858"],"z":["14739"]}}}
+{"s":"MAPLE GROVE CEMETERY ASSOCIATION OF FRIENDSHIP NEW YORK","n":[["MAPLE GROVE CEMETERY ASSOCIATION OF FRIENDSHIP NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["160703858"],"z":["14739"]}}},
+{"s":"MAPLE GROVE CEMETERY ASSOCIATION OF KIANTONE","n":[["MAPLE GROVE CEMETERY ASSOCIATION OF KIANTONE",1]],"x":{"irs":{"r":1,"i":["320506908"],"z":["14701"]}}},
+{"s":"MAPLE HILL ATHLETIC BOOSTER CLUB","n":[["MAPLE HILL ATHLETIC BOOSTER CLUB",1]],"x":{"irs":{"r":1,"i":["141785338"],"z":["12033"]}}}
 ]}

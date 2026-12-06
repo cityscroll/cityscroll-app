@@ -1,4 +1,10 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":81,"first_ordinal":136779,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":81,"first_ordinal":136776,"entries":[
+{"s":"STORY AVENUE EAST RESIDENTIAL","n":[["STORY AVENUE EAST RESIDENTIAL LLC",1]],"x":{"dbe":{"r":1,"i":["STORY AVENUE EAST RESIDENTIAL LLC"]}}},
+{"s":"STORY AVENUE WEST AFFORDABLE","n":[["STORY AVENUE WEST AFFORDABLE LLC",1]],"x":{"dbe":{"r":1,"i":["STORY AVENUE WEST AFFORDABLE LLC"]}}},
+{"s":"STORY AVENUE WEST RESIDENTIAL","n":[["STORY AVENUE WEST RESIDENTIAL LLC",1]],"x":{"dbe":{"r":1,"i":["STORY AVENUE WEST RESIDENTIAL LLC"]}}},
+{"s":"STORY CHURCH","n":[["STORY CHURCH INC",1]],"x":{"irs":{"r":1,"i":["454230149"],"z":["11354"]}}},
+{"s":"STORY COLLIDER","n":[["STORY COLLIDER",1]],"x":{"irs":{"r":1,"i":["455546873"],"z":["11205"]}}},
+{"s":"STORY GARSCHINA FOUNDATION","n":[["STORY GARSCHINA FOUNDATION",1]],"x":{"irs":{"r":1,"i":["454039101"],"z":["10003"]}}},
 {"s":"STORY IMPACT COLLECTIVE","n":[["STORY IMPACT COLLECTIVE INC",1]],"x":{"irs":{"r":1,"i":["334005134"],"z":["10022"]}}},
 {"s":"STORY OF HOPE COMFORT CARE HOME","n":[["STORY OF HOPE COMFORT CARE HOME INC",1]],"x":{"irs":{"r":1,"i":["471373390"],"z":["14624"]}}},
 {"s":"STORYCORPS","n":[["STORYCORPS INC",1]],"x":{"irs":{"r":1,"i":["133753011"],"z":["11217"]}}},
@@ -1648,9 +1654,5 @@
 {"s":"SV-A OWNERS","n":[["SV-A OWNERS LLC",1]],"x":{"dbe":{"r":1,"i":["SV-A OWNERS LLC"]}}},
 {"s":"SV-B OWNERS","n":[["SV-B OWNERS LLC",1]],"x":{"dbe":{"r":1,"i":["SV-B OWNERS LLC"]}}},
 {"s":"SVA ALUMNI SOCIETY","n":[["SVA ALUMNI SOCIETY INC",1]],"x":{"irs":{"r":1,"i":["237193748"],"z":["10010"]}}},
-{"s":"SVADHYAYA YOGA","n":[["Svadhyaya Yoga LLC",1]],"x":{"sbs":{"r":1,"i":["367607"],"z":["10801"],"p":["MBE","WBE"]}}},
-{"s":"SVAM INTERNATIONAL","n":[["SVAM INTERNATIONAL INC",51],["SVAM International Inc.",24],["SVAM International, Inc.",8],["SVAM International Inc",5],["SVAM International, Inc",1]],"x":{"ocp":{"r":36,"a":67712995.25,"l":"2026-12-01","c":36,"i":["20261124025","20261030011","20260930018","20260707010","20260512027"]},"cbr":{"r":23,"a":48548119.01,"l":"2026-11-24","c":23,"i":["CTA112720277202386","CT106920278802482","CT104020279757035","CT104020279757036","CT104020279756406"],"m":["Asian American"]},"ppt":{"r":17,"a":48789993.87,"l":"2026-07-06","c":17,"i":["CT1-826-20268806372","CT1-069-20268805658","CT1-069-20268803981","CT1-841-20268804014","CT1-069-20268802487"]},"cbv":{"r":10,"l":"2026-11-24","c":10,"i":["CTA112720277202386","CT106920278802482","CT104020279756406","CT185020261417836","CT182620268806372"],"m":["Asian American"]},"dbe":{"r":1,"i":["SVAM INTERNATIONAL INC"]},"sbs":{"r":1,"i":["7165"],"z":["11023"],"p":["MBE"]},"sca":{"r":1,"i":["SVAM INTERNATIONAL INC."],"z":["11023"]}}},
-{"s":"SVARASCAPE","n":[["SVARASCAPE INC",1]],"x":{"irs":{"r":1,"i":["392602874"],"z":["10027"]}}},
-{"s":"SVARREHALLAWORLD","n":[["SVARREHALLAWORLD INC",1]],"x":{"irs":{"r":1,"i":["922993660"],"z":["10021"]}}},
-{"s":"SVC PRINT SOLUTIONS","n":[["SVC Print Solutions, LLC",1]],"x":{"sbs":{"r":1,"i":["16412"],"z":["10018"],"p":["WBE"]}}}
+{"s":"SVADHYAYA YOGA","n":[["Svadhyaya Yoga LLC",1]],"x":{"sbs":{"r":1,"i":["367607"],"z":["10801"],"p":["MBE","WBE"]}}}
 ]}

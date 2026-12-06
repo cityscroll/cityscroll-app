@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":42,"first_ordinal":70870,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":42,"first_ordinal":70871,"entries":[
 {"s":"IGBO NURSES ASSOCIATION","n":[["IGBO NURSES ASSOCIATION OF NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["923934221"],"z":["10469"]}}},
 {"s":"IGBO ORGANIZATION","n":[["IGBO ORGANIZATION INC",1]],"x":{"irs":{"r":1,"i":["113068277"],"z":["11412"]}}},
 {"s":"IGCF","n":[["IGCF INC",1]],"x":{"irs":{"r":1,"i":["822743325"],"z":["10952"]}}},
@@ -1004,7 +1004,7 @@
 {"s":"IMPACT CAMPUS FELLOWSHIP","n":[["IMPACT CAMPUS FELLOWSHIP INC",1]],"x":{"irs":{"r":1,"i":["331191727"],"z":["14701"]}}},
 {"s":"IMPACT CAPITAL MANAGERS INSTITUTE","n":[["IMPACT CAPITAL MANAGERS INSTITUTE INC",1]],"x":{"irs":{"r":1,"i":["832945292"],"z":["10036"]}}},
 {"s":"IMPACT CHURCH","n":[["IMPACT CHURCH",1]],"x":{"irs":{"r":1,"i":["461452574"],"z":["14425"]}}},
-{"s":"IMPACT COACHING NETWORK","n":[["IMPACT COACHING NETWORK INC",3]],"x":{"cbr":{"r":2,"a":50000,"l":"2025-12-05","i":["CT104020263062369","CT104020263031972"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2025-12-05","i":["CT104020263062369"],"m":["Non-M/WBE"]}}},
+{"s":"IMPACT COACHING NETWORK","n":[["IMPACT COACHING NETWORK INC",2]],"x":{"cbr":{"r":2,"a":50000,"l":"2025-12-05","i":["CT104020263062369","CT104020263031972"],"m":["Non-M/WBE"]}}},
 {"s":"IMPACT COLLABORATIVE","n":[["IMPACT COLLABORATIVE INC",1]],"x":{"irs":{"r":1,"i":["993738583"],"z":["11375"]}}},
 {"s":"IMPACT COLLECTIVE","n":[["IMPACT COLLECTIVE",1]],"x":{"irs":{"r":1,"i":["993356433"],"z":["12110"]}}},
 {"s":"IMPACT CONCRETE CONTROL INSPECTIONS","n":[["Impact Concrete & Control Inspections, Inc.",1]],"x":{"sbs":{"r":1,"i":["2904"],"z":["11356"],"p":["MBE"]}}},
@@ -1661,5 +1661,6 @@
 {"s":"INGRID DE LOS SANTOS","n":[["Ingrid De Los Santos",2]],"x":{"ocp":{"r":2,"a":54307.58,"l":"2013-09-03","i":["20130826007","20130826008"]}}},
 {"s":"INGRID HEIDRICK","n":[["INGRID HEIDRICK",1]],"x":{"dbe":{"r":1,"i":["INGRID HEIDRICK"]}}},
 {"s":"INGRID PETERSON","n":[["INGRID PETERSON",1]],"x":{"ocp":{"r":1,"a":39998,"l":"2005-12-07","i":["20051130010"]}}},
-{"s":"INGROUP","d":[["InGroup, Inc.",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["13238"],"z":["07102"],"p":["WBE"]}}}
+{"s":"INGROUP","d":[["InGroup, Inc.",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["13238"],"z":["07102"],"p":["WBE"]}}},
+{"s":"INGROUP NETWORKING","n":[["InGroup Networking, Inc.",1]],"x":{"sbs":{"r":1,"i":["13238"],"z":["07102"],"p":["WBE"]}}}
 ]}

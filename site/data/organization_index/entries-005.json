@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":5,"first_ordinal":8266,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":5,"first_ordinal":8266,"entries":[
 {"s":"AMERICAN FRIENDS OF MOSDOT BEER YITZCHAK","n":[["AMERICAN FRIENDS OF MOSDOT BEER YITZCHAK INC",1]],"x":{"irs":{"r":1,"i":["113117797"],"z":["11223"]}}},
 {"s":"AMERICAN FRIENDS OF MOSDOT MEIR OF ISRAEL","n":[["AMERICAN FRIENDS OF MOSDOT MEIR OF ISRAEL INC",1]],"x":{"irs":{"r":1,"i":["113527819"],"z":["11230"]}}},
 {"s":"AMERICAN FRIENDS OF MOSDOT ZERA YITZCHAK","n":[["AMERICAN FRIENDS OF MOSDOT ZERA YITZCHAK INC",1]],"x":{"irs":{"r":1,"i":["200793026"],"z":["11230"]}}},
@@ -1112,7 +1112,7 @@
 {"s":"AMPLE LONG ISLAND CONSTRUCTION","n":[["Ample Long Island Construction Corp.",1]],"x":{"sbs":{"r":1,"i":["393844"],"z":["11746"],"p":["WBE"]}}},
 {"s":"AMPLE TABLE FOR EVERYONE","n":[["AMPLE TABLE FOR EVERYONE INC",1]],"x":{"irs":{"r":1,"i":["800852373"],"z":["10021"]}}},
 {"s":"AMPLE WORD MINISTRIES","n":[["AMPLE WORD MINISTRIES",1]],"x":{"irs":{"r":1,"i":["884038927"],"z":["14215"]}}},
-{"s":"AMPLIFY EDUCATION","n":[["AMPLIFY EDUCATION INC.",50],["AMPLIFY EDUCATION INC",1]],"x":{"cbr":{"r":41,"a":15375000,"l":"2026-10-15","c":41,"i":["CT104020273028063","CT104020273024506","CT104020273009523","CT104020273005863","CT104020273004885"],"m":["Non-M/WBE"]},"cbv":{"r":9,"l":"2026-10-15","c":9,"i":["CT104020273028063","CT104020273024506","CT104020273009523","CT104020273005863","CT104020273004885"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["AMPLIFY EDUCATION INC"]}}},
+{"s":"AMPLIFY EDUCATION","n":[["AMPLIFY EDUCATION INC.",49],["AMPLIFY EDUCATION INC",1]],"x":{"cbr":{"r":41,"a":15375000,"l":"2026-10-15","c":41,"i":["CT104020273028063","CT104020273024506","CT104020273009523","CT104020273005863","CT104020273004885"],"m":["Non-M/WBE"]},"cbv":{"r":8,"l":"2026-10-15","c":8,"i":["CT104020273028063","CT104020273024506","CT104020273009523","CT104020273005863","CT104020273004885"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["AMPLIFY EDUCATION INC"]}}},
 {"s":"AMPLIFY EMPOWERMENT COACHING","n":[["AMPLIFY EMPOWERMENT COACHING CORP",2],["Amplify Empowerment Coaching Corp.",1]],"x":{"cbr":{"r":2,"a":50000,"l":"2025-09-16","i":["CT104020263018898","CT104020253057161"],"m":["Women (Non-Minority)"]},"sbs":{"r":1,"i":["368039"],"z":["11758"],"p":["WBE"]}}},
 {"s":"AMPLIFY EQUITY","n":[["AMPLIFY EQUITY INC",1]],"x":{"irs":{"r":1,"i":["161568466"],"z":["14901"]}}},
 {"s":"AMPLIFY HER CHARITABLE FOUNDATION","n":[["AMPLIFY HER CHARITABLE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["874615454"],"z":["10014"]}}},

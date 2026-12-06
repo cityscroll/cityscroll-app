@@ -68775,7 +68775,7 @@
     }
   ],
   "materialized_at": "2026-12-04T15:50:19.524Z",
-  "generated_at": "2026-12-04T15:40:03.454Z",
+  "generated_at": "2026-12-06T12:31:42.374Z",
   "sources": {
     "warehouse": {
       "path": "site/data/zap_projects_warehouse_lookup.json",
@@ -68785,17 +68785,17 @@
     },
     "defaults": {
       "path": "site/data/land_default_ulurp.json",
-      "generated_at": "2026-12-04T15:40:03.454Z",
+      "generated_at": "2026-12-06T12:31:42.374Z",
       "row_count": 40,
-      "sha256": "fe39231ee3adebc87ea255cdd6372af0c1418599bc959be79632441a8855f55a"
+      "sha256": "01f10ae1022913b4946974cc62382fbb5067ea371d61a7f0bb722319374d8d40"
     }
   },
   "source_dates": {
     "warehouse_materialized_at": "2026-12-04T15:50:19.524Z",
-    "defaults_generated_at": "2026-12-04T15:40:03.454Z"
+    "defaults_generated_at": "2026-12-06T12:31:42.374Z"
   },
   "generation": {
     "derivation": "node tools/build_land_project_catalog.mjs",
-    "content_id": "fnv1a32:108c1977:243"
+    "content_id": "fnv1a32:b331e22e:243"
   }
 }
