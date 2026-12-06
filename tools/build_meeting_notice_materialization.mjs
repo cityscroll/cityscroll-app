@@ -12,6 +12,7 @@ import { fileURLToPath } from "node:url";
 
 import { sourceSignalsFromHtml } from "../site/hearing_logistics.mjs";
 import { CITY_RECORD_MEETING_PREDICATE, eligibleCityRecordMeetings } from "../site/city_record_meeting.mjs";
+import { stripControlCharacters } from "../site/meeting_object_contract.mjs";
 
 const ROOT = join(fileURLToPath(new URL("..", import.meta.url)));
 const OUT = join(ROOT, "site/data/meeting_notice_materialization.json");
@@ -38,6 +39,16 @@ function outputRows(payload) {
   return Array.isArray(payload?.rows) ? payload.rows : [];
 }
 
+// The publisher emits U+001A where a quotation mark or apostrophe was lost. The
+// title is the one field every surface prints verbatim as a heading, so it is
+// cleaned once here and the committed materialization never carries the control
+// character; body fields keep their published text for the notice reader.
+function withCleanTitle(row) {
+  return typeof row?.short_title === "string"
+    ? { ...row, short_title: stripControlCharacters(row.short_title) }
+    : row;
+}
+
 async function fetchCityRecordRows(date) {
   const rows = [];
   for (let offset = 0; ; offset += 1_000) {
@@ -54,7 +65,7 @@ async function fetchCityRecordRows(date) {
     if (!response.ok) throw new Error(`City Record SODA HTTP ${response.status}`);
     const page = await response.json();
     if (!Array.isArray(page)) throw new Error("City Record SODA returned a non-array");
-    rows.push(...page);
+    rows.push(...page.map(withCleanTitle));
     if (page.length < 1_000) return rows;
   }
 }

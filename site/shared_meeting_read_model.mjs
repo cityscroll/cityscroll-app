@@ -10,6 +10,7 @@
  */
 
 import {
+  stripControlCharacters,
   normalizeCityRecordMeeting,
   normalizeCommunityBoardMeeting,
   normalizeNycLegistarEventsMeeting,
@@ -168,6 +169,9 @@ function normalizeRecord(row, source, observedAt, meetingOutcomes) {
       || (source === "city_record" ? normalized.request_id : normalized.publisher_identifier),
     source_record: sourceRecord({ ...row, ...normalized }, source, receipt),
   };
+  // The raw row is spread above, so its publisher short_title would otherwise
+  // carry a control character past the cleaned title.
+  if (typeof row.short_title === "string") record.short_title = stripControlCharacters(row.short_title);
   const meetingOutcome = meetingOutcomeFor({ ...row, ...normalized }, source, meetingOutcomes);
   if (meetingOutcome) record.meeting_outcome = meetingOutcome;
   record.meeting_documents = (Array.isArray(row.meeting_documents) ? row.meeting_documents : [])

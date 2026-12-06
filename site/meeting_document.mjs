@@ -10,6 +10,7 @@ import { joinCommunityBoardSourceRecord } from "./community_board_source_join.mj
 import { formatMeetingWhen, meetingCalendarHasEventTime } from "./hearing_attend_pack.mjs";
 import { recognizedMeetingUrl } from "./hearing_logistics.mjs";
 import { cleanNoticeText } from "./text_clean.mjs";
+import { stripControlCharacters } from "./meeting_object_contract.mjs";
 import { canonicalMeetingForRender } from "./meeting_capability_projection.mjs";
 import { buildCouncilHearingActionPath } from "./council_hearing_action_path.mjs";
 import { buildConsequenceProjection } from "./consequence_projection.mjs";
@@ -824,7 +825,7 @@ export function renderMeetingDocument(record = {}, readModel = {}, options = {})
   if (!canonicalRecord) return null;
   record = canonicalRecord;
   const id = String(record.meeting_id || "").trim();
-  const title = String(record.title || "Meeting").trim() || "Meeting";
+  const title = stripControlCharacters(record.title) || "Meeting";
   const canonical = `/meetings/${encodeURIComponent(id)}/`;
   const guideHref = {
     pdc_calendar: "/guide/how-to/observe-city-government/#pdc",

@@ -50,6 +50,20 @@ function requiredText(value, label) {
   return text;
 }
 
+/**
+ * One line of plain text for a meeting heading. The City Record emits U+001A
+ * where a quotation mark was lost; every C0/C1 control character becomes a space
+ * and whitespace collapses, so the listing, the record page and the read model
+ * print the same heading. Tags and entities are left as published.
+ */
+export function stripControlCharacters(value) {
+  if (value == null || value === "") return "";
+  return String(value)
+    .replace(/[\u0000-\u001f\u007f-\u009f]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 function optionalText(value) {
   const text = String(value ?? "").trim();
   return text || null;
@@ -390,7 +404,7 @@ export function normalizeMeetingObject(row = {}) {
     });
   const venue = projectVenueFromAssertions(locationAssertions, incomingVenue);
   const fields = {
-    title: row.title || row.short_title,
+    title: stripControlCharacters(row.title || row.short_title),
     committee: row.committee,
     description: row.description || row.source_body,
     address: venue?.address || row.address,
@@ -416,7 +430,7 @@ export function normalizeMeetingObject(row = {}) {
       && row.meeting_origin === "official_community_board_calendar"
       ? optionalText(row.publisher_identifier)
       : (key?.value || null),
-    title: optionalText(row.title || row.short_title) || "Meeting",
+    title: optionalText(stripControlCharacters(row.title || row.short_title)) || "Meeting",
     event_date: optionalText(row.event_date || row.date),
     event_end: optionalText(row.event_end || row.end_at),
     schedule,
