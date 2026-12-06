@@ -1,4 +1,5 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":29,"first_ordinal":48629,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":29,"first_ordinal":48629,"entries":[
+{"s":"ENTERTAINMENT SERVICES AND TECHNOLOGY ASSOCIATION","n":[["ENTERTAINMENT SERVICES AND TECHNOLOGY ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["330274349"],"z":["11202"]}}},
 {"s":"ENTHINK ENGINEERING","n":[["Enthink Engineering, LLC",1]],"x":{"sbs":{"r":1,"i":["12279"],"z":["07090"],"p":["MBE"]}}},
 {"s":"ENTHRONE INITIATIVES","n":[["ENTHRONE INITIATIVES INC",1]],"x":{"irs":{"r":1,"i":["413800129"],"z":["14221"]}}},
 {"s":"ENTICE ENGINEERING","n":[["Entice Engineering PC",1]],"x":{"ocp":{"r":1,"a":12829745.92,"l":"2019-10-02","i":["20190925041"]}}},
@@ -264,7 +265,7 @@
 {"s":"EPPY`S TOOL AND EQUIPMENT WAREHOUSE","n":[["Eppy`s Tool  and  Equipment Warehouse",2]],"x":{"ocp":{"r":2,"a":1898000,"l":"2020-12-14","i":["20201207107","20091116022"]}}},
 {"s":"EPRINE COMMUNITY SERVICES","n":[["EPRINE COMMUNITY SERVICES INC",1]],"x":{"irs":{"r":1,"i":["820678660"],"z":["11233"]}}},
 {"s":"EPRO SAFETY SOLUTIONS","n":[["Epro Safety Solutions",2],["EPRO SAFETY SOLUTIONS",1],["EPRO Safety Solutions, LLC",1]],"x":{"ocp":{"r":2,"a":250000,"l":"2018-08-30","i":["20180823005","20180502019"]},"dbe":{"r":1,"i":["EPRO SAFETY SOLUTIONS"]},"sbs":{"r":1,"i":["12305"],"z":["10007"],"p":["MBE"]}}},
-{"s":"EPS OPERATIONS","n":[["EPS OPERATIONS LLC",24]],"x":{"cbr":{"r":21,"a":1125000,"l":"2025-12-03","c":21,"i":["CT104020263059302","CT104020263051021","CT104020263044330","CT104020263032802","CT104020263032272"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2025-10-06","i":["CT104020263027339","CT104020263017786"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["EPS OPERATIONS LLC"]}}},
+{"s":"EPS OPERATIONS","n":[["EPS OPERATIONS LLC",23]],"x":{"cbr":{"r":21,"a":1125000,"l":"2025-12-03","c":21,"i":["CT104020263059302","CT104020263051021","CT104020263044330","CT104020263032802","CT104020263032272"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2025-09-15","i":["CT104020263017786"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["EPS OPERATIONS LLC"]}}},
 {"s":"EPS TECHNOLOGY","n":[["EPS Technology, Inc.",1]],"x":{"dol":{"r":1,"i":["25-64XVT-CR"],"z":["63043"]}}},
 {"s":"EPSILON ASSOCIATION CHARITABLE TRUST","n":[["EPSILON ASSOCIATION CHARITABLE TRUST",1]],"x":{"irs":{"r":1,"i":["166076130"],"z":["14850"]}}},
 {"s":"EPSILON CHI EDUCATORS FOUNDATION","n":[["EPSILON CHI EDUCATORS FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["273881044"],"z":["10950"]}}},
@@ -1669,6 +1670,5 @@
 {"s":"EZREINU","n":[["EZREINU INC",1]],"x":{"irs":{"r":1,"i":["882581885"],"z":["11219"]}}},
 {"s":"EZREINU SERVICES","n":[["EZREINU SERVICES INC",1]],"x":{"irs":{"r":1,"i":["931769477"],"z":["11219"]}}},
 {"s":"EZRI TEAM","n":[["EZRI TEAM INC",1]],"x":{"irs":{"r":1,"i":["884014696"],"z":["10952"]}}},
-{"s":"EZRY","n":[["EZRY INC",1]],"x":{"irs":{"r":1,"i":["842206000"],"z":["10950"]}}},
-{"s":"EZT HOME IMPROVEMENTS","n":[["EZT HOME IMPROVEMENTS INC.",1]],"x":{"dol":{"r":1,"i":["25-6HPA9-CR"],"z":["11720"]}}}
+{"s":"EZRY","n":[["EZRY INC",1]],"x":{"irs":{"r":1,"i":["842206000"],"z":["10950"]}}}
 ]}

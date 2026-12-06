@@ -3,8 +3,8 @@
   "schema_version": 1,
   "delivery_tier": "inline-at-build",
   "rule_version": "pin-stem-agency-v1",
-  "generated_at": "2026-12-05T12:36:10.338Z",
-  "as_of": "2026-12-05",
+  "generated_at": "2026-12-06T12:57:48.684Z",
+  "as_of": "2026-12-06",
   "source": {
     "name": "City Record Online",
     "dataset": "dg92-zbpx",
@@ -37,8 +37,8 @@
     "usable": true,
     "unusable_reason": null,
     "snapshot_age_days": 0,
-    "fetched_at": "2026-12-05T12:14:58.166Z",
-    "checked_at": "2026-12-05T12:14:58.166Z",
+    "fetched_at": "2026-12-06T12:37:22.927Z",
+    "checked_at": "2026-12-06T12:37:22.927Z",
     "fallback_reason": null,
     "fallback_text": null,
     "max_fallback_age_days": 30,
@@ -172,7 +172,7 @@
       "median_lag_days": 192,
       "at_least_median_lag_old": {
         "min_age_days": 192,
-        "stem_shaped": 1545,
+        "stem_shaped": 1547,
         "linked": 1005,
         "linked_pct_of_stem_shaped": 65
       }
@@ -326,9 +326,9 @@
         "median_lag_days": 116,
         "at_least_median_lag_old": {
           "min_age_days": 192,
-          "stem_shaped": 163,
+          "stem_shaped": 165,
           "linked": 63,
-          "linked_pct_of_stem_shaped": 38.7
+          "linked_pct_of_stem_shaped": 38.2
         }
       }
     },
@@ -448,9 +448,9 @@
         "median_lag_days": 250,
         "at_least_median_lag_old": {
           "min_age_days": 192,
-          "stem_shaped": 318,
+          "stem_shaped": 319,
           "linked": 182,
-          "linked_pct_of_stem_shaped": 57.2
+          "linked_pct_of_stem_shaped": 57.1
         }
       },
       {
@@ -1288,9 +1288,9 @@
         "median_lag_days": 340,
         "at_least_median_lag_old": {
           "min_age_days": 192,
-          "stem_shaped": 16,
+          "stem_shaped": 17,
           "linked": 4,
-          "linked_pct_of_stem_shaped": 25
+          "linked_pct_of_stem_shaped": 23.5
         }
       },
       {
@@ -82338,7 +82338,7 @@
           "contract_number": "2511450",
           "rfq_number": "503250",
           "vendor_name": "BHAGHIANA GENERAL CONSTRUCTION INC",
-          "award_amount": 8427718.58
+          "award_amount": 8427719.58
         }
       ],
       "linked_award": {
@@ -82350,7 +82350,7 @@
         "contract_number": "2511450",
         "rfq_number": "503250",
         "vendor_name": "BHAGHIANA GENERAL CONSTRUCTION INC",
-        "award_amount": 8427718.58
+        "award_amount": 8427719.58
       },
       "other_awards": [],
       "other_awards_label": null,

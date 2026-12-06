@@ -2,8 +2,8 @@
   "schema": "cityscroll.analytics_payments.v1",
   "projection_contract": "cityscroll.analytical_projection.v1",
   "fact": "payment",
-  "generated_at": "2026-12-04T15:23:06.860Z",
-  "snapshot_date": "2026-12-04T15:23:06.860Z",
+  "generated_at": "2026-12-06T12:14:49.504Z",
+  "snapshot_date": "2026-12-06T12:14:49.504Z",
   "population_definition": "AP-08 independent Checkbook Spending contract-payment population; grouped by agency, payee, and payment fiscal year.",
   "dimensions": [
     "agency",
@@ -21,19 +21,19 @@
     "fiscal_years": [
       2026
     ],
-    "publisher_record_count": 1786212,
-    "source_net_check_amount": 52411244206.91,
+    "publisher_record_count": 1786213,
+    "source_net_check_amount": 52411195849.91,
     "source_receipt": "warehouse/receipts/proof/checkbook_payment_population_latest.json",
     "input": "payments.csv"
   },
   "population": {
-    "source_rows": 1786212,
+    "source_rows": 1786213,
     "grouped_rows": 28608,
-    "transaction_count": 1786212,
-    "unique_transaction_count": 1636332,
-    "actual_payment_amount": 52411244206.91,
+    "transaction_count": 1786213,
+    "unique_transaction_count": 1636333,
+    "actual_payment_amount": 52411195849.91,
     "duplicate_transaction_rows": 149880,
-    "reversal_rows": 1713
+    "reversal_rows": 1714
   },
   "rows": [
     {
@@ -249050,9 +249050,9 @@
       "agency": "Fire Department",
       "payee_name": "LAERDAL MEDICAL CORP",
       "fiscal_year": 2026,
-      "transaction_count": 14,
-      "unique_transaction_count": 14,
-      "actual_payment_amount": 161005.73,
+      "transaction_count": 15,
+      "unique_transaction_count": 15,
+      "actual_payment_amount": 112648.73,
       "contract_count": 6,
       "contract_id": null
     },

@@ -1,4 +1,11 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":87,"first_ordinal":146752,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":87,"first_ordinal":146748,"entries":[
+{"s":"TOWN OF MOUNT PLEASANT","n":[["TOWN OF MOUNT PLEASANT",1]],"x":{"cbr":{"r":1,"a":310000,"l":"2025-03-18","i":["CT182620251410936"],"m":["Individuals and Others"]}}},
+{"s":"TOWN OF MOUNT PLEASANT CHAMBER OF COMMERCE","n":[["TOWN OF MOUNT PLEASANT CHAMBER OF COMMERCE",1]],"x":{"irs":{"r":1,"i":["814244018"],"z":["10594"]}}},
+{"s":"TOWN OF MOUNT PLEASANT POLICEMENS BENEVOLENT ASSOCIATION","n":[["TOWN OF MOUNT PLEASANT POLICEMENS BENEVOLENT ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["132936534"],"z":["10532"]}}},
+{"s":"TOWN OF NEW SCOTLAND HISTORICAL ASSOCIATION","n":[["TOWN OF NEW SCOTLAND HISTORICAL ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["161517022"],"z":["12186"]}}},
+{"s":"TOWN OF NEW WINDSOR","n":[["Town of New Windsor",1]],"x":{"ocp":{"r":1,"a":12062725,"l":"2017-08-08","i":["20170801012"]}}},
+{"s":"TOWN OF NEWBURGH","n":[["TOWN OF NEWBURGH",1]],"x":{"cbr":{"r":1,"a":18034000,"l":"2024-12-13","i":["CT182620258804231"],"m":["Individuals and Others"]}}},
+{"s":"TOWN OF NEWBURGH EMERGENCY MEDICAL SERVICES","n":[["TOWN OF NEWBURGH EMERGENCY MEDICAL SERVICES INC",1]],"x":{"irs":{"r":1,"i":["223061159"],"z":["12550"]}}},
 {"s":"TOWN OF NEWBURGH YOUTH FOOTBALL","n":[["TOWN OF NEWBURGH YOUTH FOOTBALL",1]],"x":{"irs":{"r":1,"i":["273150586"],"z":["12552"]}}},
 {"s":"TOWN OF NEWCOMB VOLUNTEER FIRE DEPRATMENT","n":[["TOWN OF NEWCOMB VOLUNTEER FIRE DEPRATMENT INC",1]],"x":{"irs":{"r":1,"i":["424516466"],"z":["12852"]}}},
 {"s":"TOWN OF NEWFANE HISTORICAL SOCIETY","n":[["TOWN OF NEWFANE HISTORICAL SOCIETY INC",1]],"x":{"irs":{"r":1,"i":["161061905"],"z":["14108"]}}},
@@ -1664,14 +1671,5 @@
 {"s":"TURBINEPROS","n":[["TurbinePROs, LLC",1]],"x":{"dol":{"r":1,"i":["26-9YEDN-CR"],"z":["55369"]}}},
 {"s":"TURBO EXPRESS TRANSPORTATION","n":[["Turbo Express Transportation Inc.",1]],"x":{"sbs":{"r":1,"i":["286831"],"z":["11434"],"p":["MBE","WBE"]}}},
 {"s":"TURCO GOLF","n":[["TURCO GOLF INC.",1],["Turco Golf, Inc",1]],"x":{"ocp":{"r":1,"a":860394.54,"l":"2009-10-29","i":["20091022015"]},"dol":{"r":1,"i":["25-64KGC-CR"],"z":["10901"]}}},
-{"s":"TURECK INTERNATIONAL BACHCOMPETITION","n":[["TURECK INTERNATIONAL BACHCOMPETITION INC",1]],"x":{"irs":{"r":1,"i":["260581307"],"z":["10023"]}}},
-{"s":"TURENNE FOUNDATION","n":[["TURENNE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["611773459"],"z":["10006"]}}},
-{"s":"TURF CAPITAL MANAGEMENT","n":[["Turf Capital Management, LLC",1]],"x":{"sbs":{"r":1,"i":["16897"],"z":["10707"],"p":["WBE"]}}},
-{"s":"TURF ELEVATE","d":[["Turf Elevate",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["16897"],"z":["10707"],"p":["WBE"]}}},
-{"s":"TURF S UP","n":[["Turf's Up, LLC",1]],"x":{"dol":{"r":1,"i":["26-66TIA-CR"],"z":["11940"]}}},
-{"s":"TURF TEK","n":[["Turf Tek USA, LLC",1]],"x":{"dol":{"r":1,"i":["26-63985-CR"],"z":["11725"]}}},
-{"s":"TURFTEK","n":[["TurfTek USA",2]],"x":{"cbr":{"r":1,"a":18500,"l":"2026-05-13","i":["CT184620268807552"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-05-13","i":["CT184620268807552"],"m":["Non-M/WBE"]}}},
-{"s":"TURIN AMBULANCE","n":[["TURIN AMBULANCE INC",1]],"x":{"irs":{"r":1,"i":["844362204"],"z":["13473"]}}},
-{"s":"TURIN CEMETERY ASSOCIATION","n":[["TURIN CEMETERY ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["150473434"],"z":["13473"]}}},
-{"s":"TURIN RIDGE RIDERS","n":[["TURIN RIDGE RIDERS INC",1]],"x":{"irs":{"r":1,"i":["205778933"],"z":["13473"]}}}
+{"s":"TURECK INTERNATIONAL BACHCOMPETITION","n":[["TURECK INTERNATIONAL BACHCOMPETITION INC",1]],"x":{"irs":{"r":1,"i":["260581307"],"z":["10023"]}}}
 ]}

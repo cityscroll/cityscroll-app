@@ -1,4 +1,8 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":77,"first_ordinal":130095,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":77,"first_ordinal":130094,"entries":[
+{"s":"SHLOMIE ESTHER HOFFMAN FOUNDATION","n":[["SHLOMIE & ESTHER HOFFMAN FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["810916779"],"z":["11219"]}}},
+{"s":"SHLOSHU","n":[["SHLOSHU INC",1]],"x":{"irs":{"r":1,"i":["423566015"],"z":["11219"]}}},
+{"s":"SHLUCHIM OFFICE INTERNATIONAL","n":[["SHLUCHIM OFFICE INTERNATIONAL",1]],"x":{"irs":{"r":1,"i":["822071212"],"z":["11213"]}}},
+{"s":"SHLUCHOT HAMELECH","n":[["SHLUCHOT HAMELECH INC",1]],"x":{"irs":{"r":1,"i":["813416500"],"z":["11225"]}}},
 {"s":"SHMA YISRAEL","n":[["SHMA YISRAEL INC",1]],"x":{"irs":{"r":1,"i":["311677160"],"z":["11233"]}}},
 {"s":"SHMERLER FOUNDATION","n":[["SHMERLER FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["136067203"],"z":["10601"]}}},
 {"s":"SHMIRA CIVILIAN VOLUNTEER PATROL OF BORO PARK","n":[["SHMIRA CIVILIAN VOLUNTEER PATROL OF BORO PARK INC",3]],"x":{"cbr":{"r":2,"a":262250,"l":"2025-08-05","i":["CT126020268801444","CT126020268801508"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["113260405"],"z":["11218"]}}},
@@ -1681,9 +1685,5 @@
 {"s":"SMITHS DETECTION WARREN","n":[["Smiths Detection Warren Inc.",1]],"x":{"ocp":{"r":1,"a":178125,"l":"2005-02-24","i":["20050216023"]}}},
 {"s":"SMITHS DETENCTION","n":[["Smiths Detenction, Inc.",1]],"x":{"ocp":{"r":1,"a":157780.22,"l":"2011-06-23","i":["20110616014"]}}},
 {"s":"SMITHSONIAN INSTITUTION","n":[["SMITHSONIAN INSTITUTION",2]],"x":{"cbr":{"r":1,"a":7200,"l":"2026-03-23","i":["CT181620261413261"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-03-23","i":["CT181620261413261"],"m":["Non-M/WBE"]}}},
-{"s":"SMITHTOWN BAY YACHT CLUB","n":[["SMITHTOWN BAY YACHT CLUB INC",1]],"x":{"irs":{"r":1,"i":["116036950"],"z":["11780"]}}},
-{"s":"SMITHTOWN CEMETERY ASSOCIATION","n":[["SMITHTOWN CEMETERY ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["112385930"],"z":["11787"]}}},
-{"s":"SMITHTOWN CHARITABLE FUND","n":[["SMITHTOWN CHARITABLE FUND INC",1]],"x":{"irs":{"r":1,"i":["113401158"],"z":["11787"]}}},
-{"s":"SMITHTOWN COMMUNITY BAND","n":[["SMITHTOWN COMMUNITY BAND",1]],"x":{"irs":{"r":1,"i":["205149306"],"z":["11787"]}}},
-{"s":"SMITHTOWN COMMUNTY TR UNDER CE ROCKWELL TR UA 110599 ARTICLE 4","n":[["SMITHTOWN COMMUNTY TR UNDER CE ROCKWELL TR UA 110599 ARTICLE 4",1]],"x":{"irs":{"r":1,"i":["116554869"],"z":["14240"]}}}
+{"s":"SMITHTOWN BAY YACHT CLUB","n":[["SMITHTOWN BAY YACHT CLUB INC",1]],"x":{"irs":{"r":1,"i":["116036950"],"z":["11780"]}}}
 ]}

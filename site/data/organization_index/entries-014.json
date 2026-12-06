@@ -1,6 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":14,"first_ordinal":23309,"entries":[
-{"s":"C U R E FOUNDATION","n":[["C U R E FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["201323715"],"z":["12206"]}}},
-{"s":"C V ASSOCIATES NY; PE LS P C","n":[["C.V. Associates NY; PE, LS, P.C.",1]],"x":{"sbs":{"r":1,"i":["2034"],"z":["10926"],"p":["MBE"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":14,"first_ordinal":23311,"entries":[
 {"s":"C V E HOLDINGS","n":[["C V E HOLDINGS LLC",1]],"x":{"dbe":{"r":1,"i":["C V E HOLDINGS LLC"]}}},
 {"s":"C W A STAFF UNION","n":[["C W A STAFF UNION",1]],"x":{"irs":{"r":1,"i":["560935635"],"z":["14222"]}}},
 {"s":"C W CLARK MEMORIAL LIBRARY","n":[["C W CLARK MEMORIAL LIBRARY",1]],"x":{"irs":{"r":1,"i":["161405050"],"z":["13425"]}}},
@@ -1264,7 +1262,7 @@
 {"s":"CAPTAINS CLUB WRESTLING FOUNDATION","n":[["CAPTAINS CLUB WRESTLING FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["472814464"],"z":["11726"]}}},
 {"s":"CAPTAINS ENDOWMENT ASSOC OF THE POLICE DEPT OF THE CITY","n":[["CAPTAINS ENDOWMENT ASSOC OF THE POLICE DEPT OF THE CITY OF NY",1]],"x":{"irs":{"r":1,"i":["136210450"],"z":["10279"]}}},
 {"s":"CAPTAINS ENDOWMENT ASSOCIATION SCHOLARSHIP FUND","n":[["CAPTAINS ENDOWMENT ASSOCIATION SCHOLARSHIP FUND INC",1]],"x":{"irs":{"r":1,"i":["800442784"],"z":["10038"]}}},
-{"s":"CAPTION AMERICA","n":[["CAPTION AMERICA LLC",4]],"x":{"cbr":{"r":2,"a":50000,"l":"2026-11-12","i":["CT104020273046749","CT104020263058676"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-11-12","i":["CT104020273046749","CT104020263058676"],"m":["Non-M/WBE"]}}},
+{"s":"CAPTION AMERICA","n":[["CAPTION AMERICA LLC",3]],"x":{"cbr":{"r":2,"a":50000,"l":"2026-11-12","i":["CT104020273046749","CT104020263058676"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-11-12","i":["CT104020273046749"],"m":["Non-M/WBE"]}}},
 {"s":"CAPTION DESIGN STUDIO","n":[["Caption Design Studio LLC",1]],"x":{"sbs":{"r":1,"i":["357711"],"z":["07304"],"p":["MBE"]}}},
 {"s":"CAPTIV 8","n":[["Captiv 8 Inc.",2]],"x":{"ocp":{"r":2,"a":987000,"l":"2020-04-20","i":["20200414007","20200407003"]}}},
 {"s":"CAPTIVA FOUNDATION","n":[["CAPTIVA FOUNDATION",1]],"x":{"irs":{"r":1,"i":["161537263"],"z":["14201"]}}},
@@ -1721,5 +1719,8 @@
 {"s":"CAROLINE LASTER TRUST FBO THOMAS","n":[["CAROLINE LASTER TRUST FBO THOMAS",1]],"x":{"irs":{"r":1,"i":["136808843"],"z":["10514"]}}},
 {"s":"CAROLINE LODGE NO 681 F A M","n":[["CAROLINE LODGE NO 681 F & A M",1]],"x":{"irs":{"r":1,"i":["161386549"],"z":["14881"]}}},
 {"s":"CAROLINE S SNIVELY TR 1471 UW 04-25-74 FBO ST ANDREWS CHURCH","n":[["CAROLINE S SNIVELY TR 1471 UW 04-25-74 FBO ST ANDREWS CHURCH",1]],"x":{"irs":{"r":1,"i":["256193403"],"z":["14240"]}}},
-{"s":"CAROLINE SENIORS","n":[["CAROLINE SENIORS INC",1]],"x":{"irs":{"r":1,"i":["161287127"],"z":["13053"]}}}
+{"s":"CAROLINE SENIORS","n":[["CAROLINE SENIORS INC",1]],"x":{"irs":{"r":1,"i":["161287127"],"z":["13053"]}}},
+{"s":"CAROLINE WAMBUI MUNGAI FOUNDATION","n":[["CAROLINE WAMBUI MUNGAI FOUNDATION",1]],"x":{"irs":{"r":1,"i":["383712448"],"z":["11510"]}}},
+{"s":"CAROLINE YI","n":[["Caroline Yi LLC",1]],"x":{"sbs":{"r":1,"i":["367766"],"z":["10010"],"p":["MBE","WBE"]}}},
+{"s":"CAROLINES CHILDREN","n":[["CAROLINES CHILDREN",1]],"x":{"irs":{"r":1,"i":["933207652"],"z":["14564"]}}}
 ]}

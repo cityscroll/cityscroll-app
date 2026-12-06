@@ -1,7 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":24,"first_ordinal":40204,"entries":[
-{"s":"DALE W HEIM","n":[["Dale W Heim",1]],"x":{"dol":{"r":1,"i":["25-6HD7H-CR"],"z":["14450"]}}},
-{"s":"DALE WOODS DBA WOODS BACKHOE DOZER SERVICES","n":[["Dale Woods DBA Woods Backhoe & Dozer Services LLC",1]],"x":{"dol":{"r":1,"i":["25-65QSQ-CR"],"z":["13662"]}}},
-{"s":"DALER EDUCATIONAL FOUNDATION","n":[["DALER EDUCATIONAL FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["813610768"],"z":["11735"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":24,"first_ordinal":40207,"entries":[
 {"s":"DALET FOUNDATION","n":[["DALET FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["133381297"],"z":["11797"]}}},
 {"s":"DALEY RELIEF","n":[["DALEY RELIEF INC",1]],"x":{"irs":{"r":1,"i":["852665561"],"z":["11510"]}}},
 {"s":"DALHOUSIE UNIVERSITY FOUNDATION","n":[["DALHOUSIE UNIVERSITY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["136161449"],"z":["10116"]}}},
@@ -1098,7 +1095,7 @@
 {"s":"DEEP HOLE NATURE SANCTUARY","n":[["DEEP HOLE NATURE SANCTUARY INC",1]],"x":{"irs":{"r":1,"i":["993066695"],"z":["12404"]}}},
 {"s":"DEEP ROOTS FOUNDATION","n":[["DEEP ROOTS FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["320845358"],"z":["11213"]}}},
 {"s":"DEEP ROOTS MINISTRIES","n":[["DEEP ROOTS MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["743186923"],"z":["12737"]}}},
-{"s":"DEEP ROUTES","n":[["DEEP ROUTES LLC",3]],"x":{"cbr":{"r":2,"a":7500,"l":"2026-01-16","i":["CT184620268804735","CT184620258804209"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-01-16","i":["CT184620268804735"],"m":["Non-M/WBE"]}}},
+{"s":"DEEP ROUTES","n":[["DEEP ROUTES LLC",5]],"x":{"cbr":{"r":3,"a":12750,"l":"2026-12-04","i":["CT184620278803998","CT184620268804735","CT184620258804209"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-12-04","i":["CT184620278803998","CT184620268804735"],"m":["Non-M/WBE"]}}},
 {"s":"DEEP TECH","n":[["Deep Tech, Inc.",1]],"x":{"sbs":{"r":1,"i":["370344"],"z":["10018"],"p":["WBE"]}}},
 {"s":"DEEP WATER PROJECTS","n":[["DEEP WATER PROJECTS INC",1]],"x":{"irs":{"r":1,"i":["921313224"],"z":["12764"]}}},
 {"s":"DEEP WATERS MINISTRY","n":[["DEEP WATERS MINISTRY",1],["DEEP WATERS MINISTRY INC",1]],"x":{"irs":{"r":2,"i":["020636597","311578463"],"z":["11709"]}}},
@@ -1684,5 +1681,8 @@
 {"s":"DESDAS GRATE","n":[["DESDAS GRATE INC",1]],"x":{"irs":{"r":1,"i":["134076730"],"z":["10801"]}}},
 {"s":"DESENS HOUSE","n":[["DESENS HOUSE INC",1]],"x":{"irs":{"r":1,"i":["843163618"],"z":["13126"]}}},
 {"s":"DESERT FLOWER FOUNDATION","n":[["DESERT FLOWER FOUNDATION",1]],"x":{"irs":{"r":1,"i":["474314183"],"z":["10022"]}}},
-{"s":"DESERTS BLOOM FOUNDATION","n":[["DESERTS BLOOM FOUNDATION",1]],"x":{"irs":{"r":1,"i":["422528455"],"z":["10528"]}}}
+{"s":"DESERTS BLOOM FOUNDATION","n":[["DESERTS BLOOM FOUNDATION",1]],"x":{"irs":{"r":1,"i":["422528455"],"z":["10528"]}}},
+{"s":"DESFILE DOMINICANO DE CARNAVAL INCO RPORATED","n":[["DESFILE DOMINICANO DE CARNAVAL INCO RPORATED",1]],"x":{"irs":{"r":1,"i":["422350460"],"z":["10032"]}}},
+{"s":"DESHA FOUNDATION","n":[["DESHA FOUNDATION",1]],"x":{"irs":{"r":1,"i":["824709028"],"z":["10956"]}}},
+{"s":"DESHAWN D","n":[["Deshawn D.",1]],"x":{"sbs":{"r":1,"i":["11904"],"z":["10032"],"p":["MBE","WBE"]}}}
 ]}

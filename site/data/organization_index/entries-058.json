@@ -1,6 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":58,"first_ordinal":98096,"entries":[
-{"s":"MOUNT SINAI FIRE BAPTIZED HOLINESS CHURCH OF THE AMERICAS","n":[["MOUNT SINAI FIRE BAPTIZED HOLINESS CHURCH OF THE AMERICAS",1]],"x":{"irs":{"r":1,"i":["133938578"],"z":["10701"]}}},
-{"s":"MOUNT SINAI FRIENDS OF THE ARTS","n":[["MOUNT SINAI FRIENDS OF THE ARTS",1]],"x":{"irs":{"r":1,"i":["900340929"],"z":["11766"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":58,"first_ordinal":98100,"entries":[
 {"s":"MOUNT SINAI HEALTH PARTNERS","n":[["MOUNT SINAI HEALTH PARTNERS PC",1]],"x":{"irs":{"r":1,"i":["812057452"],"z":["10017"]}}},
 {"s":"MOUNT SINAI HEALTH SYSTEM EXECUTIVE V P FOR FINANCE","n":[["MOUNT SINAI HEALTH SYSTEM EXECUTIVE V P FOR FINANCE",1]],"x":{"irs":{"r":1,"i":["464248304"],"z":["10029"]}}},
 {"s":"MOUNT SINAI HEALTH SYSTEM SELF INSURANCE TRUST","n":[["MOUNT SINAI HEALTH SYSTEM SELF INSURANCE TRUST",1]],"x":{"irs":{"r":1,"i":["823994798"],"z":["10017"]}}},
@@ -232,7 +230,7 @@
 {"s":"MP DESIGN CONSULTING","n":[["MP Design Consulting Inc",1]],"x":{"sbs":{"r":1,"i":["100303"],"z":["10314"],"p":["WBE"]}}},
 {"s":"MP EAST 26","n":[["MP EAST 26 LLC",1]],"x":{"cbr":{"r":1,"a":15300,"l":"2024-08-06","i":["CT181620251402015"],"m":["Non-M/WBE"]}}},
 {"s":"MP ENGINEERS","n":[["MP Engineers, PC",1]],"x":{"ocp":{"r":1,"a":5000000,"l":"2017-09-14","i":["20170907036"]}}},
-{"s":"MP ENGINEERS AND ARCHITECTS","n":[["MP ENGINEERS AND ARCHITECTS PC",37],["MP Engineers and Architects PC",9]],"x":{"ocp":{"r":9,"a":46320900,"l":"2026-10-26","c":9,"i":["20261019031","20250620033","20250522007","20250430005","20241115017"]},"cbr":{"r":23,"a":28941024.07,"l":"2026-10-21","c":23,"i":["CT104320271403002","CT185020278803241","CTA185020278802260","CTA184620267204696","CTA185020268806109"],"m":["Asian American"]},"ppt":{"r":8,"a":52905473.58,"l":"2025-06-20","c":8,"i":["CT1-850-20258808302","MMA1-850-20258807036","MMA1-846-20258806889","MMA1-850-20258803518","MMA1-846-20258801159"]},"cbv":{"r":6,"l":"2026-10-21","c":6,"i":["CT104320271403002","CT185020278803241","CTA185020278802260","CTA184620267204696","CTA185020268806109"],"m":["Asian American"]}}},
+{"s":"MP ENGINEERS AND ARCHITECTS","n":[["MP ENGINEERS AND ARCHITECTS PC",38],["MP Engineers and Architects PC",9]],"x":{"ocp":{"r":9,"a":46320900,"l":"2026-10-26","c":9,"i":["20261019031","20250620033","20250522007","20250430005","20241115017"]},"cbr":{"r":24,"a":28985367.79,"l":"2026-12-04","c":24,"i":["CT185020278803849","CT104320271403002","CT185020278803241","CTA185020278802260","CTA184620267204696"],"m":["Asian American"]},"ppt":{"r":8,"a":52905473.58,"l":"2025-06-20","c":8,"i":["CT1-850-20258808302","MMA1-850-20258807036","MMA1-846-20258806889","MMA1-850-20258803518","MMA1-846-20258801159"]},"cbv":{"r":6,"l":"2026-10-21","c":6,"i":["CT104320271403002","CT185020278803241","CTA185020278802260","CTA184620267204696","CTA185020268806109"],"m":["Asian American"]}}},
 {"s":"MP ENGINEERS AND ARCHITECTS P C","n":[["MP Engineers and Architects, P.C.",3]],"x":{"sbs":{"r":1,"i":["6094"],"z":["10006"],"p":["MBE"]},"dol":{"r":1,"i":["26-66ASK-CR"],"z":["10006"]},"sca":{"r":1,"i":["MP ENGINEERS AND ARCHITECTS, P.C."],"z":["10006"]}}},
 {"s":"MP ENGINEERS ARCHITECTS","n":[["MP ENGINEERS & ARCHITECTS PC",1]],"x":{"dbe":{"r":1,"i":["MP ENGINEERS & ARCHITECTS PC"]}}},
 {"s":"MP ENVIRONMENTAL SERVICES","n":[["MP Environmental Services of NY, Inc.",1]],"x":{"dol":{"r":1,"i":["26-633YG-CR"],"z":["12901"]}}},
@@ -1220,7 +1218,7 @@
 {"s":"MY PRINCESS FOUNDATION","n":[["MY PRINCESS FOUNDATION",1]],"x":{"irs":{"r":1,"i":["832915130"],"z":["11001"]}}},
 {"s":"MY PRIORITIES LTD WAYSIDE FENCE","n":[["MY PRIORITIES LTD WAYSIDE FENCE CO",2]],"x":{"cbr":{"r":1,"a":3988.2,"l":"2026-03-28","i":["CT184620268806497"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-03-28","i":["CT184620268806497"],"m":["Non-M/WBE"]}}},
 {"s":"MY RECOVERY BUDDY A NJ NONPROFIT","n":[["MY RECOVERY BUDDY A NJ NONPROFIT CORPORATION",1]],"x":{"irs":{"r":1,"i":["472123883"],"z":["14818"]}}},
-{"s":"MY ROBIN","n":[["MY ROBIN INC",43],["My Robin Inc.",1]],"x":{"cbr":{"r":31,"a":2149764,"l":"2026-11-19","c":31,"i":["CT104020273046897","CT104020263160951","CT104020263151794","CT104020263130890","CT104020263112459"],"m":["Asian American"]},"cbv":{"r":11,"l":"2026-11-19","c":11,"i":["CT104020273046897","CT104020263160951","CT104020263151794","CT104020263130890","CT104020263112459"],"m":["Asian American"]},"dbe":{"r":1,"i":["MY ROBIN INC"]},"sbs":{"r":1,"i":["361815"],"z":["10014"],"p":["MBE"]}}},
+{"s":"MY ROBIN","n":[["MY ROBIN INC",42],["My Robin Inc.",1]],"x":{"cbr":{"r":31,"a":2149764,"l":"2026-11-19","c":31,"i":["CT104020273046897","CT104020263160951","CT104020263151794","CT104020263130890","CT104020263112459"],"m":["Asian American"]},"cbv":{"r":10,"l":"2026-11-19","c":10,"i":["CT104020273046897","CT104020263160951","CT104020263151794","CT104020263130890","CT104020263112459"],"m":["Asian American"]},"dbe":{"r":1,"i":["MY ROBIN INC"]},"sbs":{"r":1,"i":["361815"],"z":["10014"],"p":["MBE"]}}},
 {"s":"MY ROSES OF SHARON","n":[["MY ROSES OF SHARON INC",1]],"x":{"irs":{"r":1,"i":["841731704"],"z":["10312"]}}},
 {"s":"MY SHELTER","n":[["MY SHELTER INC",1]],"x":{"irs":{"r":1,"i":["861493074"],"z":["10977"]}}},
 {"s":"MY SISTAS KEEPER","n":[["MY SISTAS KEEPER INC",1]],"x":{"irs":{"r":1,"i":["331643197"],"z":["11207"]}}},
@@ -1734,5 +1732,8 @@
 {"s":"NAPOLLO SOFTWARE DESIGN","n":[["Napollo Software Design LLC",1]],"x":{"sbs":{"r":1,"i":["369133"],"z":["10170"],"p":["MBE","WBE"]}}},
 {"s":"NAPP ELECTRIC CONTRACTOR","n":[["Napp Electric Contractor Co. Inc.",1]],"x":{"dol":{"r":1,"i":["26-648YV-CR"],"z":["10940"]}}},
 {"s":"NAPS ANTHONY LAGRECA BRANCH 330","n":[["NAPS ANTHONY LAGRECA BRANCH 330",1]],"x":{"irs":{"r":1,"i":["364749029"],"z":["12601"]}}},
-{"s":"NAPT FOUNDATION","n":[["NAPT FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["141820077"],"z":["12203"]}}}
+{"s":"NAPT FOUNDATION","n":[["NAPT FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["141820077"],"z":["12203"]}}},
+{"s":"NAQUAIN J KEY MEMORIAL FOUNDATION","n":[["NAQUAIN J KEY MEMORIAL FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["871396739"],"z":["11434"]}}},
+{"s":"NARAL PRO-CHOICE NEW YORK FOUNDATION","n":[["NARAL PRO-CHOICE NEW YORK FOUNDATION",1]],"x":{"ocp":{"r":1,"a":300000,"l":"2010-10-12","i":["20101004010"]}}},
+{"s":"NARATIV STUDIOS","n":[["NARATIV STUDIOS INC",1]],"x":{"irs":{"r":1,"i":["933480083"],"z":["11237"]}}}
 ]}

@@ -1,5 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":23,"first_ordinal":38523,"entries":[
-{"s":"CREAM O LAND DAIRIES","n":[["CREAM O LAND DAIRIES LLC",17],["Cream O Land Dairies, LLC",3],["Cream o Land Dairies, LLC.",1]],"x":{"ocp":{"r":17,"a":20059958.23,"l":"2025-07-11","c":17,"i":["20250703022","20240124143","20230719115","20210630130","20210521108"]},"cbr":{"r":1,"a":673680,"l":"2025-06-27","i":["MA185720268801085"],"m":["Non-M/WBE"]},"ppt":{"r":3,"a":1966836.1,"l":"2025-06-27","i":["MA1-857-20268801085","MA1-857-20248804461","MA1-857-20248801054"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":23,"first_ordinal":38524,"entries":[
 {"s":"CREAM-O-LAND DAIRIES","n":[["CREAM-O-LAND DAIRIES LLC",1]],"x":{"dbe":{"r":1,"i":["CREAM-O-LAND DAIRIES LLC"]}}},
 {"s":"CREAMER ENVIRONMENTAL","n":[["CREAMER ENVIRONMENTAL, INC.",1],["Creamer Environmental, Inc.",1]],"x":{"dol":{"r":1,"i":["26-64FO5-CR"],"z":["07004"]},"sca":{"r":1,"i":["CREAMER ENVIRONMENTAL, INC."],"z":["07004"]}}},
 {"s":"CREAMER RUBERTON A JOINT VENTURE","n":[["Creamer Ruberton A Joint Venture",1]],"x":{"dol":{"r":1,"i":["26-63AKE-CR"],"z":["07601"]}}},
@@ -1679,5 +1678,8 @@
 {"s":"DALE HARRIGAN","n":[["Dale Harrigan",1]],"x":{"dol":{"r":1,"i":["26-675KE-CR"],"z":["12920"]}}},
 {"s":"DALE HARRIGAN TRUCKING","d":[["Dale Harrigan Trucking",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["26-675KE-CR"],"z":["12920"]}}},
 {"s":"DALE J AND JOAN A MEMORIAL TR","n":[["DALE J AND JOAN A MEMORIAL TR",1]],"x":{"irs":{"r":1,"i":["336389643"],"z":["13815"]}}},
-{"s":"DALE PROPERTIES","n":[["DALE PROPERTIES INC",1]],"x":{"irs":{"r":1,"i":["161553563"],"z":["14094"]}}}
+{"s":"DALE PROPERTIES","n":[["DALE PROPERTIES INC",1]],"x":{"irs":{"r":1,"i":["161553563"],"z":["14094"]}}},
+{"s":"DALE W HEIM","n":[["Dale W Heim",1]],"x":{"dol":{"r":1,"i":["25-6HD7H-CR"],"z":["14450"]}}},
+{"s":"DALE WOODS DBA WOODS BACKHOE DOZER SERVICES","n":[["Dale Woods DBA Woods Backhoe & Dozer Services LLC",1]],"x":{"dol":{"r":1,"i":["25-65QSQ-CR"],"z":["13662"]}}},
+{"s":"DALER EDUCATIONAL FOUNDATION","n":[["DALER EDUCATIONAL FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["813610768"],"z":["11735"]}}}
 ]}

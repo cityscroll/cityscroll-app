@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":67,"first_ordinal":113138,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":67,"first_ordinal":113140,"entries":[
 {"s":"PERKINS WILL ARCHITECTS P C","n":[["PERKINS & WILL ARCHITECTS P.C.",1],["Perkins  Will Architects, P.C.",1],["Perkins & Will Architects P.C.",1]],"x":{"ocp":{"r":1,"a":81435643,"l":"2008-07-11","i":["20080707003"]},"dbe":{"r":1,"i":["PERKINS & WILL ARCHITECTS P.C."]},"sca":{"r":1,"i":["PERKINS & WILL ARCHITECTS P.C."],"z":["10001"]}}},
 {"s":"PERKINSVILLE NATURE CONSERVANCY","n":[["PERKINSVILLE NATURE CONSERVANCY INC",1]],"x":{"irs":{"r":1,"i":["166043991"],"z":["14529"]}}},
 {"s":"PERL FAMILY FOUNDATION","n":[["PERL FAMILY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["934119630"],"z":["11249"]}}},
@@ -548,6 +548,7 @@
 {"s":"PHILLIPINE AMERICAN VETERINARY MEDICAL ASSOCIATION","n":[["PHILLIPINE AMERICAN VETERINARY MEDICAL ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["612001426"],"z":["11373"]}}},
 {"s":"PHILLIPS AND JORDAN","n":[["Phillips  and  Jordan, Inc",1]],"x":{"ocp":{"r":1,"a":9500000,"l":"2007-08-17","i":["20070810019"]}}},
 {"s":"PHILLIPS CARPENTERS CLEANING SERVICES","n":[["PHILLIPS CARPENTERS & CLEANING SERVICES INC",1],["Phillips Carpenters & Cleaning Services Inc",1]],"x":{"sbs":{"r":1,"i":["15179"],"z":["11213"],"p":["MBE"]},"dol":{"r":1,"i":["26-64PRU-CR"],"z":["11213"]}}},
+{"s":"PHILLIPS EDISON GROCERY CENTER OPERATING PARTNERSHIP I","n":[["PHILLIPS EDISON GROCERY CENTER OPERATING PARTNERSHIP I LP",2]],"x":{"cbr":{"r":1,"a":300731.73,"l":"2026-12-04","i":["CT110220271406842"],"m":["Individuals and Others"]},"cbv":{"r":1,"l":"2026-12-04","i":["CT110220271406842"],"m":["Individuals and Others"]}}},
 {"s":"PHILLIPS FAMILY FOUNDATION","n":[["PHILLIPS FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["300220787"],"z":["12212"]}}},
 {"s":"PHILLIPS FREE LIBRARY","n":[["PHILLIPS FREE LIBRARY",1]],"x":{"irs":{"r":1,"i":["150532226"],"z":["13077"]}}},
 {"s":"PHILLIPS TEE-OFF FOR TOTS FOUNDATION","n":[["PHILLIPS TEE-OFF FOR TOTS FOUNDATION",1]],"x":{"irs":{"r":1,"i":["134176962"],"z":["10980"]}}},
@@ -1704,8 +1705,5 @@
 {"s":"POCONO SPRINGS CAMP","n":[["POCONO SPRINGS CAMP LLC",2]],"x":{"cbr":{"r":1,"a":25000,"l":"2026-03-27","i":["CT104020263135739"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-03-27","i":["CT104020263135739"],"m":["Non-M/WBE"]}}},
 {"s":"PODCAST ACADEMY","n":[["PODCAST ACADEMY INC",1]],"x":{"irs":{"r":1,"i":["844778003"],"z":["10013"]}}},
 {"s":"PODEH UMATZEL","n":[["PODEH UMATZEL INC",1]],"x":{"irs":{"r":1,"i":["261895378"],"z":["11204"]}}},
-{"s":"PODHALE PARENTS AND YOUTH ASSOCIATION","n":[["PODHALE PARENTS AND YOUTH ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["222294064"],"z":["14240"]}}},
-{"s":"PODIATRY SOCIETY OF THE STATE","n":[["PODIATRY SOCIETY OF THE STATE OF NEW YORK",1]],"x":{"irs":{"r":1,"i":["061179217"],"z":["10018"]}}},
-{"s":"PODOWON PRESBYTERIAN CHURCH","n":[["PODOWON PRESBYTERIAN CHURCH OF NEW YORK",1]],"x":{"irs":{"r":1,"i":["112842068"],"z":["11361"]}}},
-{"s":"PODRAZIL PAVING","d":[["Podrazil Paving",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["26-69FC4-CR"],"z":["13833"]}}}
+{"s":"PODHALE PARENTS AND YOUTH ASSOCIATION","n":[["PODHALE PARENTS AND YOUTH ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["222294064"],"z":["14240"]}}}
 ]}

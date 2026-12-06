@@ -1,4 +1,6 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"232ffe39cff620fc","shard":37,"first_ordinal":62263,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":37,"first_ordinal":62262,"entries":[
+{"s":"GREATER N Y HEALTH CARE FACILITIES ASSOCIATION INC DIP","n":[["GREATER N Y HEALTH CARE FACILITIES ASSOCIATION INC DIP",1]],"x":{"irs":{"r":1,"i":["133377105"],"z":["10018"]}}},
+{"s":"GREATER N Y LABORERS EMPLOYERS COOPORATION EDUCATION FUND","n":[["GREATER N Y LABORERS & EMPLOYERS COOPORATION & EDUCATION FUND",1]],"x":{"irs":{"r":1,"i":["133988867"],"z":["10018"]}}},
 {"s":"GREATER NANUET CHAMBER OF COMMERCE","n":[["GREATER NANUET CHAMBER OF COMMERCE INC",1]],"x":{"irs":{"r":1,"i":["460860105"],"z":["10954"]}}},
 {"s":"GREATER NECK PHILHARMONIC ORCHESTRA FOUNDATION","n":[["GREATER NECK PHILHARMONIC ORCHESTRA FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["113036921"],"z":["11542"]}}},
 {"s":"GREATER NEW BEGINNING BAPTIST CHURCH","n":[["GREATER NEW BEGINNING BAPTIST CHURCH INC",1]],"x":{"irs":{"r":1,"i":["113060928"],"z":["11212"]}}},
@@ -777,7 +779,7 @@
 {"s":"GRITTY VIBES","n":[["Gritty Vibes LLC",1]],"x":{"sbs":{"r":1,"i":["377101"],"z":["11435"],"p":["MBE"]}}},
 {"s":"GRIZZLIES YOUTH BASKETBALL","n":[["GRIZZLIES YOUTH BASKETBALL",1]],"x":{"irs":{"r":1,"i":["422174324"],"z":["14865"]}}},
 {"s":"GRIZZLY SEALING CONCRETE","n":[["GRIZZLY SEALING & CONCRETE, INC.",1]],"x":{"dol":{"r":1,"i":["25-6718T-CR"],"z":["14020"]}}},
-{"s":"GRM INFORMATION MANAGEMENT SERVICES","n":[["GRM INFORMATION MANAGEMENT SERVICES INC",4],["GRM INFORMATION MANAGEMENT SERVICES  INC.",1],["GRM Information Management Services",1]],"x":{"ocp":{"r":1,"a":365924.86,"l":"2006-05-08","i":["20060504027"]},"cbr":{"r":2,"a":7904.31,"l":"2026-09-25","i":["CT181620271404651","CT181620261409543"],"m":["Non-M/WBE"]},"cbv":{"r":2,"l":"2026-09-25","i":["CT181620271404651","CT181620261409543"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["GRM INFORMATION MANAGEMENT SERVICES  INC."]}}},
+{"s":"GRM INFORMATION MANAGEMENT SERVICES","n":[["GRM INFORMATION MANAGEMENT SERVICES INC",3],["GRM INFORMATION MANAGEMENT SERVICES  INC.",1],["GRM Information Management Services",1]],"x":{"ocp":{"r":1,"a":365924.86,"l":"2006-05-08","i":["20060504027"]},"cbr":{"r":2,"a":7904.31,"l":"2026-09-25","i":["CT181620271404651","CT181620261409543"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-09-25","i":["CT181620271404651"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["GRM INFORMATION MANAGEMENT SERVICES  INC."]}}},
 {"s":"GRNE-NELNET","n":[["GRNE-Nelnet, LLC",1]],"x":{"dol":{"r":1,"i":["25-6HD8Q-CR"],"z":["68508"]}}},
 {"s":"GRO ARCHITECTS","n":[["GRO Architects, PLLC",1]],"x":{"sbs":{"r":1,"i":["6945"],"z":["10038"],"p":["WBE"]}}},
 {"s":"GRO FOUNDATION","n":[["GRO FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["203985154"],"z":["10024"]}}},
@@ -1717,7 +1719,5 @@
 {"s":"HAITIAN AMERICAN NURSES ASSOCIATION","n":[["HAITIAN AMERICAN NURSES ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["272669638"],"z":["11431"]}}},
 {"s":"HAITIAN AMERICAN NURSES ASSOCIATION OF HUDSON VALLEY NEW YORK","n":[["HAITIAN AMERICAN NURSES ASSOCIATION OF HUDSON VALLEY NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["473657075"],"z":["10977"]}}},
 {"s":"HAITIAN AMERICAN PROFESSIONAL WOMEN ALLIANCE","n":[["HAITIAN AMERICAN PROFESSIONAL WOMEN ALLIANCE",1]],"x":{"irs":{"r":1,"i":["263904489"],"z":["10927"]}}},
-{"s":"HAITIAN AMERICAN PSYCHIATRIC ASSOCIATION","n":[["HAITIAN AMERICAN PSYCHIATRIC ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["200230497"],"z":["11570"]}}},
-{"s":"HAITIAN AMERICAN RESOURCES COMMITTEE","n":[["HAITIAN AMERICAN RESOURCES COMMITTEE",1]],"x":{"irs":{"r":1,"i":["923938815"],"z":["12207"]}}},
-{"s":"HAITIAN AMERICAN UNITED FOR CHANGE H A U C","n":[["HAITIAN AMERICAN UNITED FOR CHANGE H A U C INC",1]],"x":{"irs":{"r":1,"i":["262520684"],"z":["11779"]}}}
+{"s":"HAITIAN AMERICAN PSYCHIATRIC ASSOCIATION","n":[["HAITIAN AMERICAN PSYCHIATRIC ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["200230497"],"z":["11570"]}}}
 ]}
