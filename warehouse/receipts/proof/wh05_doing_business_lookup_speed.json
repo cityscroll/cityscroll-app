@@ -1,9 +1,9 @@
 {
   "schema": "cityscroll.source_acquisition_receipt.v1",
   "source_contract_id": "doing-business-entities",
-  "observed_at": "2026-11-03T19:29:08.996Z",
+  "observed_at": "2026-11-30T20:32:34.634Z",
   "status": "succeeded",
-  "run_id": "doing-business-entities:2026-11-03T19:29:08.996Z",
+  "run_id": "doing-business-entities:2026-11-30T20:32:34.634Z",
   "publisher_clock_basis": "soda_resource_last_modified",
   "publisher_updated_at": null,
   "acquisition": {
@@ -11,7 +11,7 @@
     "row_count": 10770
   },
   "phase": "WH-05",
-  "measured_at": "2026-11-03T19:29:09.425Z",
+  "measured_at": "2026-11-30T20:32:35.368Z",
   "replaces_live_fetch": {
     "function": "attachDoingBusiness",
     "soda_dataset": "72mk-a8z7",
@@ -23,14 +23,14 @@
   },
   "edge_materialization_lookup": {
     "samples_ms": [
-      0.1127,
-      0.0033,
-      0.002,
-      0.0017,
-      0.0016
+      0.1534,
+      0.0038,
+      0.0018,
+      0.0222,
+      0.0018
     ],
     "p50_ms": 0.001,
-    "mean_ms": 0.0036,
+    "mean_ms": 0.0048,
     "n": 50,
     "note": "Worker hot path after warehouse materialization import (stem index)"
   },
