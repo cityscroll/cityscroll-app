@@ -9,7 +9,8 @@ import {
 import { joinCommunityBoardSourceRecord } from "./community_board_source_join.mjs";
 import { formatMeetingWhen, meetingCalendarHasEventTime } from "./hearing_attend_pack.mjs";
 import { recognizedMeetingUrl } from "./hearing_logistics.mjs";
-import { cleanNoticeText, stripControlCharacters } from "./text_clean.mjs";
+import { cleanNoticeText } from "./text_clean.mjs";
+import { stripControlCharacters } from "./meeting_object_contract.mjs";
 import { canonicalMeetingForRender } from "./meeting_capability_projection.mjs";
 import { buildCouncilHearingActionPath } from "./council_hearing_action_path.mjs";
 import { buildConsequenceProjection } from "./consequence_projection.mjs";

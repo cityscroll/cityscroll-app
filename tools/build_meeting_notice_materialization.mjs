@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 
 import { sourceSignalsFromHtml } from "../site/hearing_logistics.mjs";
 import { CITY_RECORD_MEETING_PREDICATE, eligibleCityRecordMeetings } from "../site/city_record_meeting.mjs";
-import { stripControlCharacters } from "../site/text_clean.mjs";
+import { stripControlCharacters } from "../site/meeting_object_contract.mjs";
 
 const ROOT = join(fileURLToPath(new URL("..", import.meta.url)));
 const OUT = join(ROOT, "site/data/meeting_notice_materialization.json");

@@ -10,6 +10,7 @@
  */
 
 import {
+  stripControlCharacters,
   normalizeCityRecordMeeting,
   normalizeCommunityBoardMeeting,
   normalizeNycLegistarEventsMeeting,
@@ -31,7 +32,6 @@ import {
   collectionVisibilityOf,
   MEETING_COLLECTION_SUPPRESSED,
 } from "./meeting_same_proceeding.mjs";
-import { stripControlCharacters } from "./text_clean.mjs";
 
 export const SHARED_MEETING_READ_MODEL_SCHEMA = "cityscroll.shared_meeting_read_model.v1";
 export const MEETING_READ_MODEL_SCHEMA = SHARED_MEETING_READ_MODEL_SCHEMA;

@@ -2,9 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { renderMeetingDocument } from "../site/meeting_document.mjs";
-import { normalizeCityRecordMeeting } from "../site/meeting_object_contract.mjs";
+import { normalizeCityRecordMeeting, stripControlCharacters } from "../site/meeting_object_contract.mjs";
 import { buildSharedMeetingReadModel } from "../site/shared_meeting_read_model.mjs";
-import { stripControlCharacters } from "../site/text_clean.mjs";
 
 // The City Record emits U+001A where a quotation mark was lost.
 const PUBLISHED_TITLE = "NOTICE OF A FRANCHISE AND CONCESSION REVIEW COMMITTEE (\x1aFCRC\x1a) PUBLIC HEARING";
