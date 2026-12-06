@@ -122,8 +122,9 @@ DATA_PLANE_GROUP_READS = "true"
 # The contracts API reads the shared procurement manifest from one release group
 # (in process, over the DATA_PLANE binding) instead of the static copy. Off until
 # DATA_PLANE_GROUP_READS is on and a group is active; with no eligible group the
-# API keeps its static read either way.
-PROCUREMENT_GROUP_READS = "false"
+# API keeps its static read either way. On since the route was read back on two
+# production groups. Set back to "false" to return to the static read.
+PROCUREMENT_GROUP_READS = "true"
 # One-switch rollback for the typed candidate endpoint. When false, the route
 # returns the existing lexical /search response unchanged.
 SEMANTIC_CANDIDATES_ENABLED = "true"
