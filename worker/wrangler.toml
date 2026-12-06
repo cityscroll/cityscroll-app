@@ -114,9 +114,11 @@ SOURCE_VAULT_ENABLED = "false"
 DATA_PLANE_ENABLED = "true"
 # Immutable release-group reads under /data/releases/procurement/ (the mutable
 # head, a bounded descriptor, and registered member files of one promoted group).
-# Off until a group has been staged, promoted and read back on the channel; the
-# rest of the data plane is unaffected either way.
-DATA_PLANE_GROUP_READS = "false"
+# On since two production groups (an active group and its predecessor) were
+# staged, promoted and read back on the channel; nothing consumes the route until
+# a reader flag is turned on, and the rest of the data plane is unaffected either
+# way. Set back to "false" to answer 404 group_reads_disabled.
+DATA_PLANE_GROUP_READS = "true"
 # The contracts API reads the shared procurement manifest from one release group
 # (in process, over the DATA_PLANE binding) instead of the static copy. Off until
 # DATA_PLANE_GROUP_READS is on and a group is active; with no eligible group the

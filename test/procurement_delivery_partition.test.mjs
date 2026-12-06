@@ -103,6 +103,6 @@ test("the build action and Pages workflow pass the group id and keep the receipt
   assert.match(workflow, /procurement-group-id: \$\{\{ vars\.CITYSCROLL_PROCUREMENT_GROUP_ID \}\}/);
   assert.match(workflow, /\.artifacts\/procurement-release-input-receipt\.json/);
   const wrangler = readFileSync(path.join(REPO, "worker/wrangler.toml"), "utf8");
-  assert.doesNotMatch(wrangler, /DATA_PLANE_GROUP_READS\s*=\s*"true"/, "group reads ship off");
-  assert.doesNotMatch(wrangler, /PROCUREMENT_GROUP_READS\s*=\s*"true"/, "group reads ship off");
+  assert.match(wrangler, /DATA_PLANE_GROUP_READS\s*=\s*"true"/, "the group route is on (step 3a); no reader consumes it yet");
+  assert.doesNotMatch(wrangler, /PROCUREMENT_GROUP_READS\s*=\s*"true"/, "the contracts API reader ships off until step 3b");
 });
