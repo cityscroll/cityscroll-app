@@ -13,9 +13,10 @@ import {
   productionFreshnessFindings,
   runRefreshCommands,
   scheduledFreshnessEvaluationNow,
+  selectedArtifactsForRun,
   validateFirstClassRefreshContracts,
 } from "../tools/first_class_refresh.mjs";
-import { withTempDir } from "../tools/lib/with_temp_dir.mjs";
+import { withTempDir, withTempDirSync } from "../tools/lib/with_temp_dir.mjs";
 import { wallClockISOString } from "./helpers/test_clock.mjs";
 
 const ROOT = new URL("..", import.meta.url).pathname;
@@ -772,4 +773,28 @@ test("the committed OCP warehouse lookup has not aged past its own hard-maximum 
       "then node tools/build_ocp_warehouse_lookup.mjs) before this reaches a production deploy.",
   );
   assert.notEqual(surface.freshness_state, "unavailable");
+});
+
+test("a daily run that starts slightly before the prior vintage's time of day still selects the artifact", () => {
+  withTempDirSync("first-class-due", (root) => {
+    const daily = { ...artifact("daily", "site/data/daily.json"), normal_refresh_cadence_hours: 24 };
+    const weekly = { ...artifact("weekly", "site/data/weekly.json"), normal_refresh_cadence_hours: 168 };
+    for (const [path, vintage] of [
+      [daily.public_artifact_path, "2026-12-05T12:17:33.204Z"],
+      [weekly.public_artifact_path, "2026-12-01T12:17:33.204Z"],
+    ]) {
+      mkdirSync(dirname(join(root, path)), { recursive: true });
+      writeFileSync(join(root, path), JSON.stringify({ generated_at: vintage, rows: [1] }));
+    }
+    const registry = { first_class_artifacts: [daily, weekly] };
+    const ids = (now) => selectedArtifactsForRun(registry, root, now, false).map((row) => row.id);
+    // The scheduled run starts about 12:00Z; the prior vintage was stamped at
+    // 12:17Z the day before, so its age is just under the 24 h cadence.
+    assert.deepEqual(ids("2026-12-06T12:00:00.000Z"), ["daily"]);
+    // Well inside the cadence, nothing is due.
+    assert.deepEqual(ids("2026-12-05T20:00:00.000Z"), []);
+    // A weekly artifact is not pulled forward by a day's slack.
+    assert.deepEqual(ids("2026-12-07T12:00:00.000Z"), ["daily"]);
+    assert.deepEqual(ids("2026-12-08T12:00:00.000Z"), ["daily", "weekly"]);
+  });
 });
