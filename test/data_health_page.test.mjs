@@ -104,7 +104,7 @@ test("first-class freshness remains distinct from an empty population on Data he
       disclosure: "Rules are out of date and are not described as current.",
     }],
   } });
-  assert.match(html, /Resident surface freshness/);
+  assert.match(html, /Dataset freshness/);
   assert.match(html, /Rules domain/);
   assert.match(html, /Out of date/);
   assert.match(html, /Rules are out of date and are not described as current/);

@@ -323,7 +323,7 @@ export function renderAgencyDirectoryDocument(model, { search = "" } = {}) {
 <title>${directoryEsc(AGENCY_DIRECTORY_TITLE)} · CityScroll</title><link rel="stylesheet" href="/brand.css"><link rel="stylesheet" href="/civic-documents.css"></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <main id="main" class="node-document civic-object-document" data-node-document="1"><p class="node-back"><a href="/browse/">Back to Browse</a></p>
-<header class="node-hero civic-object-hero"><p class="node-kicker civic-object-kicker">Public bodies</p><h1>${directoryEsc(AGENCY_DIRECTORY_TITLE)}</h1>
+<header class="node-hero civic-object-hero"><h1>${directoryEsc(AGENCY_DIRECTORY_TITLE)}</h1>
 <p class="node-lede">${directoryEsc(AGENCY_DIRECTORY_LEDE)}</p>
 </header>
 <div class="agency-directory" data-agency-directory="1" data-directory-total="${model.total}">

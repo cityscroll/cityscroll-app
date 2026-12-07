@@ -1507,7 +1507,7 @@ export function renderFollowingBody(view) {
   const matterSummary = view.filter?.matter_ref ? councilMatterWatchSummaryHtml(view) : "";
   const workspace = `<div class="following-workspace" data-following-workspace data-following-panel-workspace>${identity}${matterSummary}${scopeHtml(view)}${previewHtml(view)}${subscribeHtml(view)}</div>`;
   const personal = personalSectionHtml(view);
-  const packs = `<section id="packs" class="following-packs" data-following-panel="packs" aria-labelledby="following-packs-heading"><p class="following-kicker">Start with a set</p><h2 id="following-packs-heading">Watch sets</h2><details class="following-secondary-entry" data-following-packs-disclosure><summary>Browse watch sets</summary><p class="following-pack-lead" data-following-choice-boundary>These packs are one type of suggestion. Each watch is made only after you check and submit.</p><div>${view.templates.map(templateHtml).join("")}</div></details></section>`;
+  const packs = `<section id="packs" class="following-packs" data-following-panel="packs" aria-labelledby="following-packs-heading"><h2 id="following-packs-heading">Watch sets</h2><details class="following-secondary-entry" data-following-packs-disclosure><summary>Browse watch sets</summary><p class="following-pack-lead" data-following-choice-boundary>These packs are one type of suggestion. Each watch is made only after you check and submit.</p><div>${view.templates.map(templateHtml).join("")}</div></details></section>`;
   // Create flow leads for first-time / empty sessions; client reorders when
   // a recognized multi-watch account loads.
   return `<main id="main" data-following-root data-personal-url="${API_BASE}/following/personal"

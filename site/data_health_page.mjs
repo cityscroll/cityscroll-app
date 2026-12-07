@@ -554,8 +554,8 @@ function renderFirstClassSection(firstClass) {
   if (!firstClass?.available) return "";
   const asOf = firstClass.generated_at ? ` · checked ${esc(firstClass.generated_at)}` : "";
   return `<section class="data-health-group" aria-labelledby="data-health-resident-surfaces">
-    <h2 id="data-health-resident-surfaces">Resident surface freshness</h2>
-    <p class="data-health-note">The deployed vintage and current availability of every dataset used directly by a primary route${asOf}.</p>
+    <h2 id="data-health-resident-surfaces">Dataset freshness</h2>
+    <p class="data-health-note">Last update date and status for each public dataset shown on CityScroll${asOf}.</p>
     <div class="data-health-cards">${firstClass.surfaces.map(renderFirstClassSurface).join("")}</div>
   </section>`;
 }
