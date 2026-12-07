@@ -69,14 +69,9 @@ contracts. Do not turn it into a delivery log, roadmap, module inventory, or car
   any record-level expectation as a logged signal.
 - Preserve graceful degradation: the static/browser surface remains useful when Worker-backed,
   metered, delivery, or optional enrichment features are unavailable.
-- Keep resident copy plain-language and source-honest. Implementation field names, debug states,
-  and reconciliation prose belong behind explicit evidence/details affordances, not in default
-  resident content.
-- **Do not Flesch–Kincaid-chop human-authored copy:** The reading-level ratchet targets dense
-  civic/bureaucratic records and generated summaries. Short hero/landing copy
-  (`site/start/index.html`), `/about` (`site/about.html`), and prose reasonably inferred to be
-  human-written are exempt from mechanical Flesch–Kincaid grade-7 rewriting — never break natural
-  sentences into choppy 5-word fragments to chase a numeric grade score.
+- Keep resident copy plain and source-honest; hide field names, debug states, and
+  reconciliation prose in details. Exempt `/start`, `/about`, and human-written prose from
+  mechanical Flesch–Kincaid grade-7 chopping.
 
 ## Editing and verification
 
