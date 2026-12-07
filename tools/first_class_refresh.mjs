@@ -481,12 +481,25 @@ export function productionFreshnessFindings(report) {
     .map((surface) => `${surface.public_artifact_path}: ${surface.freshness_state} first-class artifact (vintage ${surface.source_vintage || "unknown"})`);
 }
 
-function selectedArtifactsForRun(registry, root, now, all) {
+// A scheduled run starts at a fixed time of day, but an artifact's vintage is
+// stamped when its builder finishes, minutes later. With a strict
+// `age >= cadence` test, a daily run that starts a few minutes before the prior
+// vintage's time of day sees an age just under 24 h, skips the artifact, and
+// leaves it a full extra day old: 48 h against a 36 h hard maximum. The slack
+// below makes an artifact due once it is within that window of its cadence.
+export const DUE_SLACK_HOURS = 2;
+
+export function dueSlackHours(cadenceHours) {
+  return Math.min(DUE_SLACK_HOURS, Number(cadenceHours) * 0.1);
+}
+
+export function selectedArtifactsForRun(registry, root, now, all) {
   return (registry.first_class_artifacts || []).filter((artifact) => {
     if (all) return true;
     const source = artifactSource(root, artifact);
     if (!source.vintage) return true;
-    return Date.parse(now) - Date.parse(source.vintage) >= Number(artifact.normal_refresh_cadence_hours) * 3_600_000;
+    const cadence = Number(artifact.normal_refresh_cadence_hours);
+    return Date.parse(now) - Date.parse(source.vintage) >= (cadence - dueSlackHours(cadence)) * 3_600_000;
   });
 }
 

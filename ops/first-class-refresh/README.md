@@ -48,6 +48,13 @@ existing first-class freshness check; a failed acquisition on the warehouse
 rail skips the builder, keeps the last verified artifact in place, and
 records the gap in the refresh and run receipts.
 
+Selection by cadence carries a small slack (the smaller of two hours and a
+tenth of the cadence), checked by `test/first_class_refresh.test.mjs`. A daily
+run starts at a fixed time of day while an artifact's vintage is stamped when its
+builder finishes, a few minutes later, so a strict "age at least one cadence"
+test skipped the artifact on alternate days and left it 48 hours old against the
+36-hour hard maximum.
+
 Reused engine parts: the registry contract and `--run-due` selection
 (`tools/first_class_refresh.mjs`), `pdfinfo` for page counts (pinned
 poppler on the hosted runner via `tools/install_pinned_poppler_utils.sh`;
