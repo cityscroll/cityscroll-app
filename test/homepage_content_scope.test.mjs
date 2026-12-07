@@ -11,7 +11,7 @@ const html = readFileSync(new URL("../site/start/index.html", import.meta.url), 
 const response = readFileSync(new URL("../site/start/response.mjs", import.meta.url), "utf8");
 const htmlFile = "site/start/index.html";
 const responseFile = "site/start/response.mjs";
-const oldParagraph = "      <p>Pick a path below.</p>\n";
+const oldParagraph = "      <p>CityScroll is built by technologists to help New Yorkers follow city government through one shared civic data hub. Pick a starting point below.</p>\n";
 const changedCopy = html.replace(oldParagraph, "      <p>Find city records and try our tools.</p>\n");
 assert.notEqual(html, changedCopy);
 

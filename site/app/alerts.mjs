@@ -1055,14 +1055,16 @@ async function aSubscribe(){
         if(result.fail===0){
           msg.innerHTML=`<b>${escUiHtml(t("subscribed_now"))}</b> ${escUiHtml(t("watch_tpl_sent_ok",{ok:String(result.ok),n:String(result.n),email:safeEmail}))}`;
         }else if(result.ok>0){
-          msg.innerHTML=`⚠️ ${escUiHtml(t("watch_tpl_sent_partial",{ok:String(result.ok),n:String(result.n),fail:String(result.fail)}))}`;
+          msg.dataset.state="error";
+          msg.innerHTML=`${escUiHtml(t("watch_tpl_sent_partial",{ok:String(result.ok),n:String(result.n),fail:String(result.fail)}))}`;
         }else{
-          msg.innerHTML="⚠️ "+subscribeErrorWhy("send-failed");
+          msg.dataset.state="error";
+          msg.innerHTML=subscribeErrorWhy("send-failed");
         }
         btn.disabled=false;
         return;
       }
-    }catch(e){ msg.innerHTML="⚠️ " + t("cant_reach_server"); btn.disabled=false; return; }
+    }catch(e){ msg.dataset.state="error"; msg.innerHTML=t("cant_reach_server"); btn.disabled=false; return; }
   }
   msg.innerHTML='<span class="loading"></span> ' + t("subscribing_now");
   const {lens,filter}=aLensFilter();
@@ -1070,9 +1072,9 @@ async function aSubscribe(){
     const turnstileToken=await signupTurnstileToken(msg);
     const r=await workerFetch("/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,lens,filter,freq,lang:window.LANG||"en",turnstileToken})});
     const j=await r.json().catch(()=>({}));
-    if(j.ok){ msg.innerHTML="<b>" + t("subscribed_now") + "</b> " + t("welcome_sent_to",{email:email.replace(/[<>&]/g," ")}); }
-    else { msg.innerHTML="⚠️ "+subscribeErrorWhy(j.reason); }
-  }catch(e){ msg.innerHTML="⚠️ " + t("cant_reach_server"); }
+    if(j.ok){ delete msg.dataset.state; msg.innerHTML="<b>" + t("subscribed_now") + "</b> " + t("welcome_sent_to",{email:email.replace(/[<>&]/g," ")}); }
+    else { msg.dataset.state="error"; msg.innerHTML=subscribeErrorWhy(j.reason); }
+  }catch(e){ msg.dataset.state="error"; msg.innerHTML=t("cant_reach_server"); }
   btn.disabled=false;
 }
 // Section → lens map for agency-profile section chips (not a homepage strip).

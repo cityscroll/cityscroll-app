@@ -1,6 +1,6 @@
 .scorecard { max-width: 1120px; margin: 0 auto; padding: 0 24px 72px; }
 .scorecard-hero { padding: 64px 0 32px; max-width: 780px; }
-.scorecard-kicker { color: #7a321d; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.scorecard-kicker { color: var(--color-text-muted); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .scorecard h1 { font-family: "Space Grotesk", sans-serif; font-size: clamp(2.4rem, 6vw, 4.6rem); line-height: .98; margin: 12px 0 20px; }
 .scorecard-dek { font-size: 1.2rem; line-height: 1.55; max-width: 700px; }
 .scorecard-asof, .scorecard-muted { color: #586174; font-size: .9rem; }
