@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":95,"first_ordinal":160191,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":95,"first_ordinal":160191,"entries":[
 {"s":"YOUNG PEOPLES CHORUS OF NEW YORK CITY","n":[["YOUNG PEOPLES CHORUS OF NEW YORK CITY INC",3]],"x":{"cbr":{"r":2,"a":79375,"l":"2026-07-27","i":["CT126020268808614","CT104020253164747"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["113372980"],"z":["10023"]}}},
 {"s":"YOUNG PEOPLES CULTURAL ART WORKSHOP","n":[["YOUNG PEOPLES CULTURAL ART WORKSHOP",1]],"x":{"irs":{"r":1,"i":["112128052"],"z":["11758"]}}},
 {"s":"YOUNG PEOPLES LEADERSHIP FOUNDATION","n":[["YOUNG PEOPLES LEADERSHIP FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["132828583"],"z":["10028"]}}},

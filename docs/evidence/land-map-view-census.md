@@ -27,7 +27,7 @@ Unmapped project ids: 2023M0452, 2020Q0317, P2009K0185, 2020K0444, P2012X0048.
 | publisher_point | 0 |
 | property_coordinate | 0 |
 | geometry_representative_point | 0 |
-| List snapshot bytes | 72409 |
+| List snapshot bytes | 72402 |
 | New publisher work | false |
 
 Exact-BBL projects without a retained centroid: 2023M0452, 2020Q0317, P2009K0185, 2020K0444, P2012X0048.
@@ -42,8 +42,8 @@ Projects with no retained WH-06 BBL: .
 
 | Artifact | Vintage / identity | SHA-256 |
 | --- | --- | --- |
-| `site/data/land_default_ulurp.json` | 2026-12-06T12:31:42.374Z | `01f10ae1022913b4946974cc62382fbb5067ea371d61a7f0bb722319374d8d40` |
-| `site/data/zap_bbl_warehouse_lookup.json` | 2026-12-06T12:48:50.153Z (WH-06, 2iga-a6mk) | `c3f97bd5f8da710fae820327f82214300f5c2cdf0674bc4f9a5924a21f6e62db` |
+| `site/data/land_default_ulurp.json` | 2026-12-07T12:26:00.384Z | `9cfe66636352cc1e8a7433eda869f97ba7a7271c384c07e192b2c9aff8a83ef9` |
+| `site/data/zap_bbl_warehouse_lookup.json` | 2026-12-07T12:44:00.212Z (WH-06, 2iga-a6mk) | `7ba08fb919bc979b178e1b5747df8103a52551c9337993b77308d132f1aa14a9` |
 | `site/data/bbl_mappluto_centroids_lookup.json` | 2026-12-04T18:32:01.496Z (mappluto_pluto_csv) | `6d77fb91fa1e8df5c77e92b844596387a8be8297f055e0d3dc0ca8b9d4162ebb` |
 
 Join version: `exact_project_id_wh06_bbl_mappluto_centroid_v1`. Rebuild with `node tools/build_land_mapability_census.mjs` or check the committed bytes with `node tools/build_land_mapability_census.mjs --check`.

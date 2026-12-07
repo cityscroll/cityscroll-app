@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "title": "Population-backed procurement spine observations for entity intelligence",
-  "observed_on": "2026-12-06",
-  "generated_at": "2026-12-06T12:14:40.593Z",
+  "observed_on": "2026-12-07",
+  "generated_at": "2026-12-07T12:13:04.396Z",
   "receipts": {
     "passport_join": "site/data/passport_sources/verification_receipts/passport_public_2026-07-30.json",
     "source_coverage": "entity_resolution/source_coverage.json",
@@ -54,48 +54,48 @@
       "coverage_status": "measured",
       "population_backed": true,
       "source_url": "https://www.checkbooknyc.com/api",
-      "pulled_at": "2026-12-06T12:14:40.593Z",
+      "pulled_at": "2026-12-07T12:13:04.396Z",
       "population": {
-        "api_transaction_rows": 41581,
-        "normalized_unique_contracts": 30363,
+        "api_transaction_rows": 41582,
+        "normalized_unique_contracts": 30364,
         "fiscal_years": [
           2025,
           2026,
           2027
         ],
-        "sha256": "fc46059134652b612b47250c8652f357ea28d1154c77c4e482a50a4e5ec6face"
+        "sha256": "77d0d61069c2c0e675d11eb46e68a66c913a46784028a1e619b0a55adb482284"
       },
       "overlap": {
-        "checkbook_contracts": 30363,
+        "checkbook_contracts": 30364,
         "exact_overlap_buckets": {
           "passport_and_city_record": 3819,
           "passport_only": 1875,
           "city_record_only": 1503,
-          "new_unique": 23166
+          "new_unique": 23167
         },
         "passport": {
           "matched_contracts": 5694,
           "by_contract_id": 5562,
           "by_pin_epin": 4942,
-          "rate": 0.18753087639561308,
+          "rate": 0.18752470030299037,
           "denominator": "normalized Checkbook contracts in the collected fiscal-year window"
         },
         "city_record": {
           "matched_checkbook_contracts": 5322,
-          "checkbook_rate": 0.17527912261634226,
+          "checkbook_rate": 0.17527335001976024,
           "matched_modern_awards": 5271,
           "modern_awards_with_pin": 6128,
           "modern_award_rate": 0.8601501305483029,
           "denominator": "City Record Recent Contract Awards since 2025-01-01 with an exact PIN"
         },
-        "new_unique_contract_ids": 23166,
+        "new_unique_contract_ids": 23167,
         "acceptance_rule": "normalized exact contract_id or exact PIN/EPIN only; names are not join keys"
       },
       "section_denominator": {
         "status": "measured",
         "denominator": "normalized unique Checkbook contracts in the collected fiscal-year population",
-        "rows": 30363,
-        "source_population": 41581
+        "rows": 30364,
+        "source_population": 41582
       },
       "modern_awards": {
         "joined": 5271,
@@ -256226,6 +256226,171 @@
         "selection_bucket": "new_unique"
       },
       {
+        "prime_contract_id": "CT184620278804063",
+        "contract_id": "CT184620278804063",
+        "prime_vendor": "K D KANOPY",
+        "agency": "Department of Parks and Recreation",
+        "pin": "84627C0336001",
+        "award_method": "SMALL PURCHASE - UNDER $5,000",
+        "mwbe_category": "Non-M/WBE",
+        "duration": null,
+        "includes_subvendors": "Not Required",
+        "registration_date": "2026-12-04",
+        "start_date": "2026-12-07",
+        "date_ownership": {
+          "owner": "prime_vendor_slice",
+          "start_date_observations": [
+            "2026-12-07"
+          ],
+          "registration_date_observations": [
+            "2026-12-04"
+          ],
+          "conflicting_start_date_observations": false,
+          "conflicting_registration_date_observations": false
+        },
+        "industry": "Goods",
+        "purpose": "To Purchase Flags, Banners and Display Accessories",
+        "document_code": "CT1",
+        "contract_type": "SUPPLIES/MATERIALS/EQUIPMENT",
+        "contract_version": "1",
+        "parent_contract_id": null,
+        "status": "registered",
+        "current": 11647,
+        "original": 11647,
+        "spent": 0,
+        "start": "2026-12-07",
+        "end": "2027-01-29",
+        "registered": "2026-12-04",
+        "received": null,
+        "source_fiscal_years": [
+          "2027"
+        ],
+        "vendor_record_types": [
+          "Prime Vendor"
+        ],
+        "slice_counts": {
+          "prime": 1,
+          "subvendor": 0,
+          "other": 0
+        },
+        "subvendor_count": 0,
+        "exact_key_status": {
+          "contract_id": "exact",
+          "pin": "exact"
+        },
+        "selection_bucket": "new_unique"
+      },
+      {
+        "prime_contract_id": "CT184620278804066",
+        "contract_id": "CT184620278804066",
+        "prime_vendor": "LIFFCO INC",
+        "agency": "Department of Parks and Recreation",
+        "pin": "84627C0321001",
+        "award_method": "SMALL PURCHASE - UNDER $5,000",
+        "mwbe_category": "Non-M/WBE",
+        "duration": null,
+        "includes_subvendors": "Not Required",
+        "registration_date": "2026-12-04",
+        "start_date": "2026-12-07",
+        "date_ownership": {
+          "owner": "prime_vendor_slice",
+          "start_date_observations": [
+            "2026-12-07"
+          ],
+          "registration_date_observations": [
+            "2026-12-04"
+          ],
+          "conflicting_start_date_observations": false,
+          "conflicting_registration_date_observations": false
+        },
+        "industry": "Goods",
+        "purpose": "Tools for Climbers and Pruners Apprentice Program",
+        "document_code": "CT1",
+        "contract_type": "SUPPLIES/MATERIALS/EQUIPMENT",
+        "contract_version": "1",
+        "parent_contract_id": null,
+        "status": "registered",
+        "current": 19581.09,
+        "original": 19581.09,
+        "spent": 0,
+        "start": "2026-12-07",
+        "end": "2027-01-29",
+        "registered": "2026-12-04",
+        "received": null,
+        "source_fiscal_years": [
+          "2027"
+        ],
+        "vendor_record_types": [
+          "Prime Vendor"
+        ],
+        "slice_counts": {
+          "prime": 1,
+          "subvendor": 0,
+          "other": 0
+        },
+        "subvendor_count": 0,
+        "exact_key_status": {
+          "contract_id": "exact",
+          "pin": "exact"
+        },
+        "selection_bucket": "new_unique"
+      },
+      {
+        "prime_contract_id": "CT184620278804067",
+        "contract_id": "CT184620278804067",
+        "prime_vendor": "JOANNE FRANKLIN INC",
+        "agency": "Department of Parks and Recreation",
+        "pin": "84627C0344001",
+        "award_method": "SMALL PURCHASE - UNDER $5,000",
+        "mwbe_category": "Women (Non-Minority)",
+        "duration": null,
+        "includes_subvendors": "Not Required",
+        "registration_date": "2026-12-04",
+        "start_date": "2026-12-07",
+        "date_ownership": {
+          "owner": "prime_vendor_slice",
+          "start_date_observations": [
+            "2026-12-07"
+          ],
+          "registration_date_observations": [
+            "2026-12-04"
+          ],
+          "conflicting_start_date_observations": false,
+          "conflicting_registration_date_observations": false
+        },
+        "industry": "Goods",
+        "purpose": "To Purchase Branded Apparel For NYC Parks Store",
+        "document_code": "CT1",
+        "contract_type": "SUPPLIES/MATERIALS/EQUIPMENT",
+        "contract_version": "1",
+        "parent_contract_id": null,
+        "status": "registered",
+        "current": 14566.85,
+        "original": 14566.85,
+        "spent": 0,
+        "start": "2026-12-07",
+        "end": "2027-01-29",
+        "registered": "2026-12-04",
+        "received": null,
+        "source_fiscal_years": [
+          "2027"
+        ],
+        "vendor_record_types": [
+          "Prime Vendor"
+        ],
+        "slice_counts": {
+          "prime": 1,
+          "subvendor": 0,
+          "other": 0
+        },
+        "subvendor_count": 0,
+        "exact_key_status": {
+          "contract_id": "exact",
+          "pin": "exact"
+        },
+        "selection_bucket": "new_unique"
+      },
+      {
         "prime_contract_id": "CT185620278803859",
         "contract_id": "CT185620278803859",
         "prime_vendor": "COMPSTAK INC",
@@ -261666,6 +261831,62 @@
           "other": 0
         },
         "subvendor_count": 0,
+        "exact_key_status": {
+          "contract_id": "exact",
+          "pin": "exact"
+        },
+        "selection_bucket": "new_unique"
+      },
+      {
+        "prime_contract_id": "CT185020278803805",
+        "contract_id": "CT185020278803805",
+        "prime_vendor": "JRCRUZ CORP",
+        "agency": "Department of Design and Construction",
+        "pin": "85025B0051001",
+        "award_method": "COMPETITIVE SEALED BIDDING",
+        "mwbe_category": "Non-M/WBE",
+        "duration": null,
+        "includes_subvendors": "Yes",
+        "registration_date": "2026-12-01",
+        "start_date": "2026-12-07",
+        "date_ownership": {
+          "owner": "prime_vendor_slice",
+          "start_date_observations": [
+            "2026-12-07"
+          ],
+          "registration_date_observations": [
+            "2026-12-01"
+          ],
+          "conflicting_start_date_observations": false,
+          "conflicting_registration_date_observations": false
+        },
+        "industry": "Construction Services",
+        "purpose": "12th Avenue Accessibility Improvements",
+        "document_code": "CT1",
+        "contract_type": "CONSTRUCTION",
+        "contract_version": "1",
+        "parent_contract_id": null,
+        "status": "registered",
+        "current": 21380504.04,
+        "original": 21380504.04,
+        "spent": 0,
+        "start": "2026-12-07",
+        "end": "2028-12-06",
+        "registered": "2026-12-01",
+        "received": null,
+        "source_fiscal_years": [
+          "2027"
+        ],
+        "vendor_record_types": [
+          "Prime Vendor",
+          "Sub Vendor"
+        ],
+        "slice_counts": {
+          "prime": 1,
+          "subvendor": 1,
+          "other": 0
+        },
+        "subvendor_count": 1,
         "exact_key_status": {
           "contract_id": "exact",
           "pin": "exact"
@@ -267204,7 +267425,7 @@
         "status": "registered",
         "current": 1640974.72,
         "original": 1640974.72,
-        "spent": 0,
+        "spent": 100038.84,
         "start": "2026-07-01",
         "end": "2028-06-30",
         "registered": "2026-11-24",
@@ -272121,6 +272342,61 @@
         "exact_key_status": {
           "contract_id": "exact",
           "pin": "unusable"
+        },
+        "selection_bucket": "new_unique"
+      },
+      {
+        "prime_contract_id": "CTA184620278803569",
+        "contract_id": "CTA184620278803569",
+        "prime_vendor": "MG MCLAREN ENGINEERING AND LAND SURVEYING PC",
+        "agency": "Department of Parks and Recreation",
+        "pin": "84627Z0029001",
+        "award_method": "MULTIPLE AWARDS",
+        "mwbe_category": "Non-M/WBE",
+        "duration": null,
+        "includes_subvendors": "No Data Entered",
+        "registration_date": "2026-11-20",
+        "start_date": "2026-12-07",
+        "date_ownership": {
+          "owner": "prime_vendor_slice",
+          "start_date_observations": [
+            "2026-12-07"
+          ],
+          "registration_date_observations": [
+            "2026-11-20"
+          ],
+          "conflicting_start_date_observations": false,
+          "conflicting_registration_date_observations": false
+        },
+        "industry": "Standardized Services",
+        "purpose": "R142-125M Mariners Marsh Phase 1 Trail- Engineering Design",
+        "document_code": "CTA1",
+        "contract_type": "REQUIREMENTS-SERVICES",
+        "contract_version": "1",
+        "parent_contract_id": "MMA184620268804992",
+        "status": "registered",
+        "current": 567000,
+        "original": 567000,
+        "spent": 0,
+        "start": "2026-12-07",
+        "end": "2029-11-30",
+        "registered": "2026-11-20",
+        "received": null,
+        "source_fiscal_years": [
+          "2027"
+        ],
+        "vendor_record_types": [
+          "Prime Vendor"
+        ],
+        "slice_counts": {
+          "prime": 1,
+          "subvendor": 0,
+          "other": 0
+        },
+        "subvendor_count": 0,
+        "exact_key_status": {
+          "contract_id": "exact",
+          "pin": "exact"
         },
         "selection_bucket": "new_unique"
       },
@@ -282661,7 +282937,7 @@
         "status": "registered",
         "current": 4327506,
         "original": 4327506,
-        "spent": 370143.64,
+        "spent": 411436.73,
         "start": "2026-08-01",
         "end": "2029-07-31",
         "registered": "2026-11-13",
@@ -284259,6 +284535,61 @@
         "spent": 0,
         "start": "2026-11-09",
         "end": "2028-05-10",
+        "registered": "2026-11-12",
+        "received": null,
+        "source_fiscal_years": [
+          "2027"
+        ],
+        "vendor_record_types": [
+          "Prime Vendor"
+        ],
+        "slice_counts": {
+          "prime": 1,
+          "subvendor": 0,
+          "other": 0
+        },
+        "subvendor_count": 0,
+        "exact_key_status": {
+          "contract_id": "exact",
+          "pin": "exact"
+        },
+        "selection_bucket": "city_record_only"
+      },
+      {
+        "prime_contract_id": "CT184620278803468",
+        "contract_id": "CT184620278803468",
+        "prime_vendor": "WILLIAM A GROSS CONSTRUCTION ASSOCIATES INC.",
+        "agency": "Department of Parks and Recreation",
+        "pin": "84626B0061001",
+        "award_method": "PQVL COMPETITVE BID LIST",
+        "mwbe_category": "Non-M/WBE",
+        "duration": null,
+        "includes_subvendors": "No Data Entered",
+        "registration_date": "2026-11-12",
+        "start_date": "2026-12-07",
+        "date_ownership": {
+          "owner": "prime_vendor_slice",
+          "start_date_observations": [
+            "2026-12-07"
+          ],
+          "registration_date_observations": [
+            "2026-11-12"
+          ],
+          "conflicting_start_date_observations": false,
+          "conflicting_registration_date_observations": false
+        },
+        "industry": "Construction Services",
+        "purpose": "Q476-122M College Point Fields Construction, Queens",
+        "document_code": "CT1",
+        "contract_type": "CONSTRUCTION",
+        "contract_version": "1",
+        "parent_contract_id": null,
+        "status": "registered",
+        "current": 3391000,
+        "original": 3391000,
+        "spent": 0,
+        "start": "2026-12-07",
+        "end": "2027-12-06",
         "registered": "2026-11-12",
         "received": null,
         "source_fiscal_years": [
@@ -292454,7 +292785,7 @@
         "status": "registered",
         "current": 55448958,
         "original": 55448958,
-        "spent": 1489059.73,
+        "spent": 1566142.52,
         "start": "2026-08-01",
         "end": "2029-07-31",
         "registered": "2026-11-06",
@@ -300265,7 +300596,7 @@
         "status": "registered",
         "current": 9301499,
         "original": 9301499,
-        "spent": 3600,
+        "spent": 16670,
         "start": "2026-08-01",
         "end": "2029-07-31",
         "registered": "2026-11-02",
@@ -304117,7 +304448,7 @@
         "status": "registered",
         "current": 75000,
         "original": 75000,
-        "spent": 25000,
+        "spent": 26650,
         "start": "2026-07-29",
         "end": "2027-07-29",
         "registered": "2026-10-29",
@@ -305162,7 +305493,7 @@
         "status": "registered",
         "current": 75000,
         "original": 75000,
-        "spent": 83030,
+        "spent": 83154,
         "start": "2026-08-01",
         "end": "2029-07-31",
         "registered": "2026-10-29",
@@ -307802,7 +308133,7 @@
         "status": "registered",
         "current": 19242942,
         "original": 19242942,
-        "spent": 531615.88,
+        "spent": 596624.28,
         "start": "2026-08-01",
         "end": "2029-07-31",
         "registered": "2026-10-28",
@@ -311653,7 +311984,7 @@
         "status": "registered",
         "current": 26996472,
         "original": 26996472,
-        "spent": 734755.32,
+        "spent": 736293.05,
         "start": "2026-08-01",
         "end": "2029-07-31",
         "registered": "2026-10-26",
@@ -484454,6 +484785,62 @@
         "selection_bucket": "city_record_only"
       },
       {
+        "prime_contract_id": "CT184620278801464",
+        "contract_id": "CT184620278801464",
+        "prime_vendor": "CDE AIR CONDITIONING CO INC",
+        "agency": "Department of Parks and Recreation",
+        "pin": "84626B0068001",
+        "award_method": "COMPETITIVE SEALED BIDDING",
+        "mwbe_category": "Non-M/WBE",
+        "duration": null,
+        "includes_subvendors": "Yes",
+        "registration_date": "2026-08-04",
+        "start_date": "2026-12-07",
+        "date_ownership": {
+          "owner": "prime_vendor_slice",
+          "start_date_observations": [
+            "2026-12-07"
+          ],
+          "registration_date_observations": [
+            "2026-08-04"
+          ],
+          "conflicting_start_date_observations": false,
+          "conflicting_registration_date_observations": false
+        },
+        "industry": "Construction Services",
+        "purpose": "Q099-420M FMCP Aquatic Ctr Ice Rink Chiller Replacement",
+        "document_code": "CT1",
+        "contract_type": "CONSTRUCTION",
+        "contract_version": "1",
+        "parent_contract_id": null,
+        "status": "registered",
+        "current": 5382514,
+        "original": 5382514,
+        "spent": 0,
+        "start": "2026-12-07",
+        "end": "2027-09-02",
+        "registered": "2026-08-04",
+        "received": null,
+        "source_fiscal_years": [
+          "2027"
+        ],
+        "vendor_record_types": [
+          "Prime Vendor",
+          "Sub Vendor"
+        ],
+        "slice_counts": {
+          "prime": 1,
+          "subvendor": 1,
+          "other": 0
+        },
+        "subvendor_count": 1,
+        "exact_key_status": {
+          "contract_id": "exact",
+          "pin": "exact"
+        },
+        "selection_bucket": "city_record_only"
+      },
+      {
         "prime_contract_id": "CT184620278802136",
         "contract_id": "CT184620278802136",
         "prime_vendor": "jazz foundation of america inc",
@@ -489229,7 +489616,7 @@
         "status": "registered",
         "current": 14473054,
         "original": 14473054,
-        "spent": 872500.44,
+        "spent": 1077803.41,
         "start": "2026-07-01",
         "end": "2027-07-01",
         "registered": "2026-07-30",
@@ -499004,6 +499391,61 @@
           "pin": "exact"
         },
         "selection_bucket": "city_record_only"
+      },
+      {
+        "prime_contract_id": "CT184620278801828",
+        "contract_id": "CT184620278801828",
+        "prime_vendor": "UNITED INDUSTRIES & CONSTRUCTION CORP",
+        "agency": "Department of Parks and Recreation",
+        "pin": "84626W0040001",
+        "award_method": "M/WBE SMALL PURCHASE",
+        "mwbe_category": "Hispanic American",
+        "duration": null,
+        "includes_subvendors": "No Data Entered",
+        "registration_date": "2026-07-24",
+        "start_date": "2026-12-07",
+        "date_ownership": {
+          "owner": "prime_vendor_slice",
+          "start_date_observations": [
+            "2026-12-07"
+          ],
+          "registration_date_observations": [
+            "2026-07-24"
+          ],
+          "conflicting_start_date_observations": false,
+          "conflicting_registration_date_observations": false
+        },
+        "industry": "Construction Services",
+        "purpose": "Q099-424M: Al Oerter Rec Center Gym Floor Reconstruction",
+        "document_code": "CT1",
+        "contract_type": "CONSTRUCTION",
+        "contract_version": "1",
+        "parent_contract_id": null,
+        "status": "registered",
+        "current": 579732,
+        "original": 579732,
+        "spent": 0,
+        "start": "2026-12-07",
+        "end": "2027-06-04",
+        "registered": "2026-07-24",
+        "received": null,
+        "source_fiscal_years": [
+          "2027"
+        ],
+        "vendor_record_types": [
+          "Prime Vendor"
+        ],
+        "slice_counts": {
+          "prime": 1,
+          "subvendor": 0,
+          "other": 0
+        },
+        "subvendor_count": 0,
+        "exact_key_status": {
+          "contract_id": "exact",
+          "pin": "exact"
+        },
+        "selection_bucket": "passport_and_city_record"
       },
       {
         "prime_contract_id": "CT184620278801881",
@@ -555351,7 +555793,7 @@
         "status": "registered",
         "current": 12127132,
         "original": 12127132,
-        "spent": 4686106.64,
+        "spent": 4709204.49,
         "start": "2026-03-01",
         "end": "2027-02-28",
         "registered": "2026-06-17",
@@ -563177,7 +563619,7 @@
         "status": "registered",
         "current": 1605000,
         "original": 1605000,
-        "spent": 410100,
+        "spent": 430100,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-06-13",
@@ -580975,7 +581417,7 @@
         "status": "registered",
         "current": 312571.09,
         "original": 312571.09,
-        "spent": 231778.51,
+        "spent": 312435.77,
         "start": "2026-06-03",
         "end": "2026-12-02",
         "registered": "2026-06-05",
@@ -591946,7 +592388,7 @@
         "status": "registered",
         "current": 6900000,
         "original": 6900000,
-        "spent": 853790,
+        "spent": 864780,
         "start": "2026-07-01",
         "end": "2029-06-30",
         "registered": "2026-06-02",
@@ -674108,7 +674550,7 @@
         "status": "registered",
         "current": 71216.75,
         "original": 52994.15,
-        "spent": 71216.75,
+        "spent": 74572.4,
         "start": "2026-04-03",
         "end": "2026-10-31",
         "registered": "2026-04-06",
@@ -810244,61 +810686,6 @@
         "selection_bucket": "new_unique"
       },
       {
-        "prime_contract_id": "CTA181920267202806",
-        "contract_id": "CTA181920267202806",
-        "prime_vendor": "NK ARCHITECTS PA",
-        "agency": "Health and Hospitals Corporation",
-        "pin": null,
-        "award_method": "MULTIPLE AWARDS",
-        "mwbe_category": "Non-M/WBE",
-        "duration": null,
-        "includes_subvendors": "Not Required",
-        "registration_date": "2025-12-29",
-        "start_date": "2025-12-06",
-        "date_ownership": {
-          "owner": "prime_vendor_slice",
-          "start_date_observations": [
-            "2025-12-06"
-          ],
-          "registration_date_observations": [
-            "2025-12-29"
-          ],
-          "conflicting_start_date_observations": false,
-          "conflicting_registration_date_observations": false
-        },
-        "industry": "Standardized Services",
-        "purpose": "X-ray for Radiology Renovation",
-        "document_code": "CTA1",
-        "contract_type": "REQUIREMENTS-SERVICES",
-        "contract_version": "1",
-        "parent_contract_id": "MMA181920216201474",
-        "status": "registered",
-        "current": 188927,
-        "original": 188927,
-        "spent": 129065.5,
-        "start": "2025-12-06",
-        "end": "2027-07-14",
-        "registered": "2025-12-29",
-        "received": null,
-        "source_fiscal_years": [
-          "2026"
-        ],
-        "vendor_record_types": [
-          "Prime Vendor"
-        ],
-        "slice_counts": {
-          "prime": 1,
-          "subvendor": 0,
-          "other": 0
-        },
-        "subvendor_count": 0,
-        "exact_key_status": {
-          "contract_id": "exact",
-          "pin": "unusable"
-        },
-        "selection_bucket": "new_unique"
-      },
-      {
         "prime_contract_id": "CT105620261407698",
         "contract_id": "CT105620261407698",
         "prime_vendor": "EmpireVista Technologies LLC",
@@ -840994,12 +841381,12 @@
     "checkbook_contracts": {
       "graph_cap": null,
       "graph_source": "rows.checkbook_contracts",
-      "graph_rows": 10630,
+      "graph_rows": 10637,
       "selected_buckets": {
-        "passport_and_city_record": 1581,
+        "passport_and_city_record": 1582,
         "passport_only": 83,
-        "city_record_only": 1156,
-        "new_unique": 7810
+        "city_record_only": 1158,
+        "new_unique": 7814
       },
       "strategy": "City Record Award publication: valid amount (0 < x < $10B) and start/registration within 365 days; no separate row cap",
       "receipt": "warehouse/receipts/proof/checkbook_contracts_population_latest.json"

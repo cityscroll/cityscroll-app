@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":52,"first_ordinal":87725,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":52,"first_ordinal":87725,"entries":[
 {"s":"LOCAL 802 EMERGENCY RELIEF FUND","n":[["LOCAL 802 EMERGENCY RELIEF FUND",1]],"x":{"irs":{"r":1,"i":["136222619"],"z":["10036"]}}},
 {"s":"LOCAL 802 MUSICIANS HEALTH FUND","n":[["LOCAL 802 MUSICIANS HEALTH FUND",1]],"x":{"irs":{"r":1,"i":["136198844"],"z":["10036"]}}},
 {"s":"LOCAL 802 SCHOLARSHIP FUND","n":[["LOCAL 802 SCHOLARSHIP FUND",1]],"x":{"irs":{"r":1,"i":["010794086"],"z":["11729"]}}},

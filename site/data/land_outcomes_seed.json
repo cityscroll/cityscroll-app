@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.land_outcomes_seed.v1",
-  "generated_at": "2026-12-06T12:31:42.374Z",
+  "generated_at": "2026-12-07T12:26:00.384Z",
   "count": 28,
   "by_project": {
     "2023Q0351": {
@@ -1164,18 +1164,16 @@
             "source_observation": null
           },
           {
-            "id": "zap-milestone:a86a589d-43d4-f011-8544-001dd80340cd",
-            "kind": "zap_milestone",
-            "title": "Community Board Review",
-            "source_title": "Community Board Referral",
-            "source_title_field": "milestonename",
-            "detail": "In Progress",
-            "status": "In Progress",
-            "outcome": null,
+            "id": "zap-disposition:746415a4-2e81-f111-ab0f-001dd80ed938+7c6415a4-2e81-f111-ab0f-001dd80ed938",
+            "kind": "zap_disposition",
+            "title": "Community Board",
+            "detail": "Favorable",
+            "status": "Submitted",
+            "outcome": "Favorable",
             "time": {
-              "value": "2026-10-14",
+              "value": "2026-11-10",
               "precision": "day",
-              "basis": "actual_start",
+              "basis": "vote_date",
               "certainty": "actual"
             },
             "source": {
@@ -1186,16 +1184,18 @@
             "source_observation": null
           },
           {
-            "id": "zap-disposition:746415a4-2e81-f111-ab0f-001dd80ed938+7c6415a4-2e81-f111-ab0f-001dd80ed938",
-            "kind": "zap_disposition",
-            "title": "Community Board",
-            "detail": "Saved",
-            "status": "Saved",
-            "outcome": "Saved",
+            "id": "zap-milestone:a86a589d-43d4-f011-8544-001dd80340cd",
+            "kind": "zap_milestone",
+            "title": "Community Board Review",
+            "source_title": "Community Board Referral",
+            "source_title_field": "milestonename",
+            "detail": "Approved",
+            "status": "Completed",
+            "outcome": "Approved",
             "time": {
-              "value": "2026-11-10",
+              "value": "2026-11-18",
               "precision": "day",
-              "basis": "hearing_date",
+              "basis": "actual_end",
               "certainty": "actual"
             },
             "source": {
@@ -1211,14 +1211,34 @@
             "title": "Borough President Review",
             "source_title": "Borough President Referral",
             "source_title_field": "milestonename",
-            "detail": "Not Started",
-            "status": "Not Started",
+            "detail": "In Progress",
+            "status": "In Progress",
             "outcome": null,
             "time": {
-              "value": "2027-01-18",
+              "value": "2026-11-19",
               "precision": "day",
-              "basis": "planned_completion",
-              "certainty": "planned"
+              "basis": "actual_start",
+              "certainty": "actual"
+            },
+            "source": {
+              "id": "zap-project-api",
+              "label": "Zoning Application Portal",
+              "url": "https://zap.planning.nyc.gov/projects/2026X0180"
+            },
+            "source_observation": null
+          },
+          {
+            "id": "zap-disposition:fb691c14-15e8-f111-84e9-001dd806079d+016a1c14-15e8-f111-84e9-001dd806079d",
+            "kind": "zap_disposition",
+            "title": "Borough President",
+            "detail": "Saved",
+            "status": "Saved",
+            "outcome": "Saved",
+            "time": {
+              "value": "2026-12-07",
+              "precision": "day",
+              "basis": "hearing_date",
+              "certainty": "actual"
             },
             "source": {
               "id": "zap-project-api",
@@ -1237,7 +1257,7 @@
             "status": "Not Started",
             "outcome": null,
             "time": {
-              "value": "2027-01-25",
+              "value": "2026-12-25",
               "precision": "day",
               "basis": "planned_completion",
               "certainty": "planned"
@@ -1259,7 +1279,7 @@
             "status": "Not Started",
             "outcome": null,
             "time": {
-              "value": "2027-01-28",
+              "value": "2026-12-28",
               "precision": "day",
               "basis": "planned_completion",
               "certainty": "planned"
@@ -1281,7 +1301,7 @@
             "status": "Not Started",
             "outcome": null,
             "time": {
-              "value": "2027-02-05",
+              "value": "2027-01-05",
               "precision": "day",
               "basis": "planned_completion",
               "certainty": "planned"
@@ -1303,7 +1323,7 @@
             "status": "Not Started",
             "outcome": null,
             "time": {
-              "value": "2027-02-08",
+              "value": "2027-01-08",
               "precision": "day",
               "basis": "planned_completion",
               "certainty": "planned"
@@ -1325,7 +1345,7 @@
             "status": "Not Started",
             "outcome": null,
             "time": {
-              "value": "2027-04-09",
+              "value": "2027-03-15",
               "precision": "day",
               "basis": "planned_completion",
               "certainty": "planned"
@@ -1347,7 +1367,7 @@
             "status": "Not Started",
             "outcome": null,
             "time": {
-              "value": "2027-04-15",
+              "value": "2027-03-21",
               "precision": "day",
               "basis": "planned_completion",
               "certainty": "planned"
@@ -1369,7 +1389,7 @@
             "status": "Not Started",
             "outcome": null,
             "time": {
-              "value": "2027-05-01",
+              "value": "2027-04-06",
               "precision": "day",
               "basis": "planned_completion",
               "certainty": "planned"
@@ -1394,10 +1414,10 @@
         ],
         "lag": {
           "open_data_vs_portal": {
-            "status": "aligned",
-            "days": 0,
+            "status": "behind",
+            "days": 40,
             "open_data_date": "2026-10-14",
-            "portal_date": "2026-10-08"
+            "portal_date": "2026-11-23"
           }
         }
       },
@@ -1477,13 +1497,13 @@
           "source_title_field": "milestonename",
           "review_meeting_at": null,
           "description": "The Community Board has 60 days from the time of referral (nine days after certification) to hold a hearing and issue a recommendation.",
-          "status": "In Progress",
-          "outcome": null,
+          "status": "Completed",
+          "outcome": "Approved",
           "sequence": 48,
           "time": {
-            "value": "2026-10-14",
+            "value": "2026-11-18",
             "precision": "day",
-            "basis": "actual_start",
+            "basis": "actual_end",
             "certainty": "actual"
           }
         },
@@ -1494,14 +1514,14 @@
           "source_title_field": "milestonename",
           "review_meeting_at": null,
           "description": "The Borough President has 30 days after the Community Board issues a recommendation to review the application and issue a recommendation.",
-          "status": "Not Started",
+          "status": "In Progress",
           "outcome": null,
           "sequence": 49,
           "time": {
-            "value": "2027-01-18",
+            "value": "2026-11-19",
             "precision": "day",
-            "basis": "planned_completion",
-            "certainty": "planned"
+            "basis": "actual_start",
+            "certainty": "actual"
           }
         },
         {
@@ -1515,7 +1535,7 @@
           "outcome": null,
           "sequence": 53,
           "time": {
-            "value": "2027-01-25",
+            "value": "2026-12-25",
             "precision": "day",
             "basis": "planned_completion",
             "certainty": "planned"
@@ -1532,7 +1552,7 @@
           "outcome": null,
           "sequence": 54,
           "time": {
-            "value": "2027-01-28",
+            "value": "2026-12-28",
             "precision": "day",
             "basis": "planned_completion",
             "certainty": "planned"
@@ -1549,7 +1569,7 @@
           "outcome": null,
           "sequence": 56,
           "time": {
-            "value": "2027-02-05",
+            "value": "2027-01-05",
             "precision": "day",
             "basis": "planned_completion",
             "certainty": "planned"
@@ -1566,7 +1586,7 @@
           "outcome": null,
           "sequence": 57,
           "time": {
-            "value": "2027-02-08",
+            "value": "2027-01-08",
             "precision": "day",
             "basis": "planned_completion",
             "certainty": "planned"
@@ -1583,7 +1603,7 @@
           "outcome": null,
           "sequence": 58,
           "time": {
-            "value": "2027-04-09",
+            "value": "2027-03-15",
             "precision": "day",
             "basis": "planned_completion",
             "certainty": "planned"
@@ -1600,7 +1620,7 @@
           "outcome": null,
           "sequence": 64,
           "time": {
-            "value": "2027-04-15",
+            "value": "2027-03-21",
             "precision": "day",
             "basis": "planned_completion",
             "certainty": "planned"
@@ -1617,7 +1637,7 @@
           "outcome": null,
           "sequence": 65,
           "time": {
-            "value": "2027-05-01",
+            "value": "2027-04-06",
             "precision": "day",
             "basis": "planned_completion",
             "certainty": "planned"
@@ -1642,15 +1662,15 @@
             "cumulative_days": 60,
             "model_stage": "community_board",
             "outer_bound_due_date": "2026-12-04",
-            "due_date": "2026-12-13",
+            "due_date": null,
             "statute_ref": "NYC Charter §197-c",
-            "start_date": "2026-10-14",
-            "start_basis": "milestone_actual_start",
-            "deadline_basis": "phase_window",
-            "deadline_certainty": "statutory",
-            "status": "open",
-            "completed_at": null,
-            "evidence_id": "zap-milestone:a86a589d-43d4-f011-8544-001dd80340cd"
+            "start_date": null,
+            "start_basis": null,
+            "deadline_basis": null,
+            "deadline_certainty": "completed",
+            "status": "completed",
+            "completed_at": "2026-11-10",
+            "evidence_id": "zap-disposition:746415a4-2e81-f111-ab0f-001dd80ed938+7c6415a4-2e81-f111-ab0f-001dd80ed938"
           },
           {
             "phase_id": "borough_president",
@@ -1660,15 +1680,15 @@
             "cumulative_days": 90,
             "model_stage": "borough_president",
             "outer_bound_due_date": "2027-01-03",
-            "due_date": null,
+            "due_date": "2026-12-19",
             "statute_ref": "NYC Charter §197-c",
-            "start_date": null,
-            "start_basis": null,
-            "deadline_basis": null,
-            "deadline_certainty": "insufficient",
+            "start_date": "2026-11-19",
+            "start_basis": "milestone_actual_start",
+            "deadline_basis": "phase_window",
+            "deadline_certainty": "statutory",
             "status": "open",
             "completed_at": null,
-            "evidence_id": null
+            "evidence_id": "zap-milestone:c56a589d-43d4-f011-8544-001dd80340cd"
           },
           {
             "phase_id": "cpc",
@@ -1739,45 +1759,45 @@
           "zap-certified-referred:2026X0180:2026-10-05",
           "zap-milestone:826a589d-43d4-f011-8544-001dd80340cd"
         ],
-        "generated_at": "2026-11-06T08:00:39.024Z"
+        "generated_at": "2026-12-07T08:00:58.282Z"
       },
       "source_observations": {
         "zap_api": {
           "source_system": "zap_project_api",
           "acquisition_status": "ok",
           "observation_status": "observed",
-          "observed_at": "2026-11-06T08:00:39.024Z"
+          "observed_at": "2026-12-07T08:00:58.282Z"
         },
         "open_data": {
           "source_system": "zap_projects_open_data",
           "acquisition_status": "ok",
           "observation_status": "observed",
-          "observed_at": "2026-11-06T08:00:10.301Z",
-          "attempted_at": "2026-11-06T08:00:39.024Z"
+          "observed_at": "2026-11-10T08:01:05.883Z",
+          "attempted_at": "2026-12-07T08:00:58.282Z"
         },
         "city_record": {
           "source_system": "city_record",
           "acquisition_status": "unavailable",
           "observation_status": "unavailable",
-          "observed_at": null,
+          "observed_at": "2026-11-06T08:00:39.024Z",
           "retained_observed_at": null,
-          "attempted_at": "2026-11-06T08:00:39.024Z",
+          "attempted_at": "2026-12-07T08:00:58.282Z",
           "observed_count": 0,
           "retained_count": 0
         },
         "bbl": {
           "source_system": "zap_bbl_open_data",
-          "acquisition_status": "unavailable",
-          "observation_status": "unavailable",
-          "observed_at": null,
-          "attempted_at": "2026-11-06T08:00:39.024Z"
+          "acquisition_status": "ok",
+          "observation_status": "observed",
+          "observed_at": "2026-12-06T12:48:50.153Z",
+          "attempted_at": "2026-12-07T08:00:58.282Z"
         },
         "dob": {
           "source_system": "dob_now",
-          "acquisition_status": "not_requested",
-          "observation_status": "not_requested",
+          "acquisition_status": "unavailable",
+          "observation_status": "unavailable",
           "observed_at": null,
-          "attempted_at": null
+          "attempted_at": "2026-12-07T08:00:58.282Z"
         }
       },
       "actions": [
@@ -1815,7 +1835,7 @@
         {
           "id": "6c1aa7b2-2e81-f111-ab0f-001dd805face",
           "name": "2026X0180_ZM_BK BP",
-          "status": "Draft",
+          "status": "Deactivated",
           "representing": "Borough President",
           "vote_date": null,
           "hearing_date": null,
@@ -1841,23 +1861,51 @@
           "n_source_rows": 2
         },
         {
-          "id": "746415a4-2e81-f111-ab0f-001dd80ed938",
-          "name": "2026X0180_ZM_BX CB3",
+          "id": "fb691c14-15e8-f111-84e9-001dd806079d",
+          "name": "2026X0180_ZM_BX BP",
           "status": "Saved",
-          "representing": "Community Board",
+          "representing": "Borough President",
           "vote_date": null,
-          "hearing_date": "2026-11-10",
-          "hearing_at": "2026-11-10T23:00:00.000Z",
-          "hearing_location": "1332 Fulton Avenue, BRONX NY",
+          "hearing_date": "2026-12-07",
+          "hearing_at": "2026-12-07T15:00:00.000Z",
+          "hearing_location": "Virtual: https://bit.ly/1701Boone (Meeting ID: 261 975 339 960 072 6; Passcode: eo29JL99)",
           "vote_location": null,
           "community_board": null,
-          "board_id": "bronx-cb-03",
+          "board_id": null,
           "borough_president": null,
           "borough_board": null,
           "votes_for": null,
           "votes_against": null,
           "votes_abstain": null,
           "n_documents": 0,
+          "action_codes": [
+            "ZM",
+            "ZR"
+          ],
+          "source_ids": [
+            "fb691c14-15e8-f111-84e9-001dd806079d",
+            "016a1c14-15e8-f111-84e9-001dd806079d"
+          ],
+          "n_source_rows": 2
+        },
+        {
+          "id": "746415a4-2e81-f111-ab0f-001dd80ed938",
+          "name": "2026X0180_ZM_BX CB3",
+          "status": "Submitted",
+          "representing": "Community Board",
+          "vote_date": "2026-11-10",
+          "hearing_date": "2026-11-10",
+          "hearing_at": "2026-11-10T23:00:00.000Z",
+          "hearing_location": "1332 Fulton Avenue, BRONX NY",
+          "vote_location": "1332 Fulton Avenue, Bronx NY",
+          "community_board": "Favorable",
+          "board_id": "bronx-cb-03",
+          "borough_president": null,
+          "borough_board": null,
+          "votes_for": 27,
+          "votes_against": 1,
+          "votes_abstain": 0,
+          "n_documents": 2,
           "action_codes": [
             "ZM",
             "ZR"
@@ -1870,6 +1918,24 @@
         }
       ],
       "documents": [
+        {
+          "kind": "disposition",
+          "id": "01QY2C5KLQJQ4X3WRTFVEKD72AA3UFE3AC",
+          "group_id": "746415a4-2e81-f111-ab0f-001dd80ed938",
+          "group_name": "2026X0180_ZM_BX CB3",
+          "name": "Community -Borough Board Recommendation.pdf",
+          "url": "https://zap-api-production.herokuapp.com/document/disposition/01QY2C5KLQJQ4X3WRTFVEKD72AA3UFE3AC",
+          "time_created": "2026-11-19T04:05:35Z"
+        },
+        {
+          "kind": "disposition",
+          "id": "01QY2C5KLQWZ6ALPBGU5DJ3L4XTUE3SAJG",
+          "group_id": "7c6415a4-2e81-f111-ab0f-001dd80ed938",
+          "group_name": "2026X0180_ZR_BX CB3",
+          "name": "Community -Borough Board Recommendation.pdf",
+          "url": "https://zap-api-production.herokuapp.com/document/disposition/01QY2C5KLQWZ6ALPBGU5DJ3L4XTUE3SAJG",
+          "time_created": "2026-11-19T04:05:39Z"
+        },
         {
           "kind": "package",
           "id": "01QY2C5KPHNAHXJNAELBDZ7XCQGMMJIETH",
@@ -1941,27 +2007,9 @@
           "name": "07.-1701-Boone-Avenue---Zoning-Comparison-Table.pdf",
           "url": "https://zap-api-production.herokuapp.com/document/package/01QY2C5KIFQZYNKZVWJRAL3PZQJJ3LF4NQ",
           "time_created": "2026-07-13T19:09:29Z"
-        },
-        {
-          "kind": "package",
-          "id": "01QY2C5KIQWXBLOQT72ZDLVDZHHQIX2Y47",
-          "group_id": "71234749-9c69-f111-a824-001dd803dca7",
-          "group_name": "2026X0180_Filed LU Package_1",
-          "name": "09.-1701-Boone-Avenue---MIHMap.pdf",
-          "url": "https://zap-api-production.herokuapp.com/document/package/01QY2C5KIQWXBLOQT72ZDLVDZHHQIX2Y47",
-          "time_created": "2026-07-13T19:09:31Z"
-        },
-        {
-          "kind": "package",
-          "id": "01QY2C5KNPM65OG3PSYRB3LPFYXPZLMSKP",
-          "group_id": "71234749-9c69-f111-a824-001dd803dca7",
-          "group_name": "2026X0180_Filed LU Package_1",
-          "name": "LandUse.pdf",
-          "url": "https://zap-api-production.herokuapp.com/document/package/01QY2C5KNPM65OG3PSYRB3LPFYXPZLMSKP",
-          "time_created": "2026-07-14T03:00:53Z"
         }
       ],
-      "n_documents": 38
+      "n_documents": 40
     },
     "2024M0194": {
       "project_id": "2024M0194",
@@ -4448,6 +4496,26 @@
             "source_observation": null
           },
           {
+            "id": "zap-disposition:3ccc29da-e91d-ef11-9f8a-001dd804e106+8acc29da-e91d-ef11-9f8a-001dd804e106",
+            "kind": "zap_disposition",
+            "title": "Borough President",
+            "detail": "Conditional Favorable",
+            "status": "Submitted",
+            "outcome": "Conditional Favorable",
+            "time": {
+              "value": "2026-10-15",
+              "precision": "day",
+              "basis": "hearing_date",
+              "certainty": "actual"
+            },
+            "source": {
+              "id": "zap-project-api",
+              "label": "Zoning Application Portal",
+              "url": "https://zap.planning.nyc.gov/projects/2023Q0177"
+            },
+            "source_observation": null
+          },
+          {
             "id": "zap-milestone:61c00c39-0c77-ed11-81ab-001dd806a702",
             "kind": "zap_milestone",
             "title": "Review Session - Pre-Hearing Review / Post Referral",
@@ -4501,29 +4569,7 @@
             "status": "In Progress",
             "outcome": null,
             "time": {
-              "value": "2026-11-16",
-              "precision": "day",
-              "basis": "review_meeting",
-              "certainty": "actual"
-            },
-            "source": {
-              "id": "zap-project-api",
-              "label": "Zoning Application Portal",
-              "url": "https://zap.planning.nyc.gov/projects/2023Q0177"
-            },
-            "source_observation": null
-          },
-          {
-            "id": "zap-milestone:2cc10c39-0c77-ed11-81ab-001dd806a702",
-            "kind": "zap_milestone",
-            "title": "City Planning Commission Vote",
-            "source_title": "CPC Public Meeting - Vote",
-            "source_title_field": "milestonename",
-            "detail": "Not Started",
-            "status": "Not Started",
-            "outcome": null,
-            "time": {
-              "value": "2026-11-18",
+              "value": "2026-11-30",
               "precision": "day",
               "basis": "review_meeting",
               "certainty": "actual"
@@ -4549,6 +4595,28 @@
               "precision": "day",
               "basis": "planned_completion",
               "certainty": "planned"
+            },
+            "source": {
+              "id": "zap-project-api",
+              "label": "Zoning Application Portal",
+              "url": "https://zap.planning.nyc.gov/projects/2023Q0177"
+            },
+            "source_observation": null
+          },
+          {
+            "id": "zap-milestone:2cc10c39-0c77-ed11-81ab-001dd806a702",
+            "kind": "zap_milestone",
+            "title": "City Planning Commission Vote",
+            "source_title": "CPC Public Meeting - Vote",
+            "source_title_field": "milestonename",
+            "detail": "Not Started",
+            "status": "Not Started",
+            "outcome": null,
+            "time": {
+              "value": "2026-12-12",
+              "precision": "day",
+              "basis": "review_meeting",
+              "certainty": "actual"
             },
             "source": {
               "id": "zap-project-api",
@@ -4589,7 +4657,7 @@
             "status": "Not Started",
             "outcome": null,
             "time": {
-              "value": "2026-12-31",
+              "value": "2027-01-25",
               "precision": "day",
               "basis": "planned_completion",
               "certainty": "planned"
@@ -5137,30 +5205,13 @@
           "title": "Post Hearing Follow-Up / Future Votes",
           "source_title": "Review Session - Post Hearing Follow-Up / Future Votes",
           "source_title_field": "milestonename",
-          "review_meeting_at": "2026-11-16T05:00:00.000Z",
+          "review_meeting_at": "2026-11-30T05:00:00.000Z",
           "description": null,
           "status": "In Progress",
           "outcome": null,
           "sequence": 56,
           "time": {
-            "value": "2026-11-16",
-            "precision": "day",
-            "basis": "review_meeting",
-            "certainty": "actual"
-          }
-        },
-        {
-          "id": "2cc10c39-0c77-ed11-81ab-001dd806a702",
-          "title": "City Planning Commission Vote",
-          "source_title": "CPC Public Meeting - Vote",
-          "source_title_field": "milestonename",
-          "review_meeting_at": "2026-11-18T05:00:00.000Z",
-          "description": null,
-          "status": "Not Started",
-          "outcome": null,
-          "sequence": 57,
-          "time": {
-            "value": "2026-11-18",
+            "value": "2026-11-30",
             "precision": "day",
             "basis": "review_meeting",
             "certainty": "actual"
@@ -5181,6 +5232,23 @@
             "precision": "day",
             "basis": "planned_completion",
             "certainty": "planned"
+          }
+        },
+        {
+          "id": "2cc10c39-0c77-ed11-81ab-001dd806a702",
+          "title": "City Planning Commission Vote",
+          "source_title": "CPC Public Meeting - Vote",
+          "source_title_field": "milestonename",
+          "review_meeting_at": "2026-12-12T05:00:00.000Z",
+          "description": null,
+          "status": "Not Started",
+          "outcome": null,
+          "sequence": 57,
+          "time": {
+            "value": "2026-12-12",
+            "precision": "day",
+            "basis": "review_meeting",
+            "certainty": "actual"
           }
         },
         {
@@ -5211,7 +5279,7 @@
           "outcome": null,
           "sequence": 58,
           "time": {
-            "value": "2026-12-31",
+            "value": "2027-01-25",
             "precision": "day",
             "basis": "planned_completion",
             "certainty": "planned"
@@ -5333,21 +5401,22 @@
           "zap-certified-referred:2023Q0177:2026-06-01",
           "zap-milestone:92bf0c39-0c77-ed11-81ab-001dd806a702"
         ],
-        "generated_at": "2026-11-06T08:00:44.280Z"
+        "generated_at": "2026-12-07T08:00:58.562Z"
       },
       "source_observations": {
         "zap_api": {
           "source_system": "zap_project_api",
           "acquisition_status": "ok",
-          "observation_status": "observed",
-          "observed_at": "2026-11-06T08:00:44.280Z"
+          "observation_status": "observed_and_retained",
+          "observed_at": "2026-12-07T08:00:58.562Z",
+          "retained_observed_at": "2026-11-06T08:00:44.280Z"
         },
         "open_data": {
           "source_system": "zap_projects_open_data",
           "acquisition_status": "ok",
           "observation_status": "observed",
-          "observed_at": "2026-11-06T08:00:10.301Z",
-          "attempted_at": "2026-11-06T08:00:44.280Z"
+          "observed_at": "2026-11-10T08:01:05.883Z",
+          "attempted_at": "2026-12-07T08:00:58.562Z"
         },
         "city_record": {
           "source_system": "city_record",
@@ -5355,7 +5424,7 @@
           "observation_status": "unavailable",
           "observed_at": "2026-10-13T13:15:27.641Z",
           "retained_observed_at": null,
-          "attempted_at": "2026-11-06T08:00:44.280Z",
+          "attempted_at": "2026-12-07T08:00:58.562Z",
           "observed_count": 0,
           "retained_count": 0
         },
@@ -5363,15 +5432,15 @@
           "source_system": "zap_bbl_open_data",
           "acquisition_status": "ok",
           "observation_status": "observed",
-          "observed_at": "2026-11-04T21:51:58.033Z",
-          "attempted_at": "2026-11-06T08:00:44.280Z"
+          "observed_at": "2026-12-06T12:48:50.153Z",
+          "attempted_at": "2026-12-07T08:00:58.562Z"
         },
         "dob": {
           "source_system": "dob_now",
           "acquisition_status": "unavailable",
           "observation_status": "retained",
           "observed_at": null,
-          "attempted_at": "2026-11-06T08:00:44.280Z"
+          "attempted_at": "2026-12-07T08:00:58.562Z"
         }
       },
       "actions": [
@@ -5409,21 +5478,21 @@
         {
           "id": "3ccc29da-e91d-ef11-9f8a-001dd804e106",
           "name": "2023Q0177_ZM_QN BP",
-          "status": "Draft",
+          "status": "Submitted",
           "representing": "Borough President",
           "vote_date": null,
-          "hearing_date": null,
-          "hearing_at": null,
-          "hearing_location": null,
+          "hearing_date": "2026-10-15",
+          "hearing_at": "2026-10-15T13:30:00.000Z",
+          "hearing_location": "120-55 Queens Boulevard, Kew Gardens NY 11424",
           "vote_location": null,
           "community_board": null,
           "board_id": null,
-          "borough_president": null,
+          "borough_president": "Conditional Favorable",
           "borough_board": null,
           "votes_for": null,
           "votes_against": null,
           "votes_abstain": null,
-          "n_documents": 0,
+          "n_documents": 4,
           "action_codes": [
             "ZM",
             "ZR"
@@ -5464,6 +5533,42 @@
         }
       ],
       "documents": [
+        {
+          "kind": "disposition",
+          "id": "01QY2C5KI7ZTJLQZ2Z6BG2WQKKNXN6WQQS",
+          "group_id": "3ccc29da-e91d-ef11-9f8a-001dd804e106",
+          "group_name": "2023Q0177_ZM_QN BP",
+          "name": "50-02 Queens Blvd 10.15.2026.pdf",
+          "url": "https://zap-api-production.herokuapp.com/document/disposition/01QY2C5KI7ZTJLQZ2Z6BG2WQKKNXN6WQQS",
+          "time_created": "2026-12-03T16:16:22Z"
+        },
+        {
+          "kind": "disposition",
+          "id": "01QY2C5KM2YMP24JR6MNCZLJ35C6MVATUN",
+          "group_id": "3ccc29da-e91d-ef11-9f8a-001dd804e106",
+          "group_name": "2023Q0177_ZM_QN BP",
+          "name": "Borough President Recommendation.pdf",
+          "url": "https://zap-api-production.herokuapp.com/document/disposition/01QY2C5KM2YMP24JR6MNCZLJ35C6MVATUN",
+          "time_created": "2026-12-03T16:20:45Z"
+        },
+        {
+          "kind": "disposition",
+          "id": "01QY2C5KKX7LP54DJWBNHJ55ACMKS6ZRXJ",
+          "group_id": "8acc29da-e91d-ef11-9f8a-001dd804e106",
+          "group_name": "2023Q0177_ZR_QN BP",
+          "name": "50-02 Queens Blvd 10.15.2026.pdf",
+          "url": "https://zap-api-production.herokuapp.com/document/disposition/01QY2C5KKX7LP54DJWBNHJ55ACMKS6ZRXJ",
+          "time_created": "2026-12-03T16:18:29Z"
+        },
+        {
+          "kind": "disposition",
+          "id": "01QY2C5KIGVIDBI3EE7RCIUSB6N6G4QBSE",
+          "group_id": "8acc29da-e91d-ef11-9f8a-001dd804e106",
+          "group_name": "2023Q0177_ZR_QN BP",
+          "name": "Borough President Recommendation.pdf",
+          "url": "https://zap-api-production.herokuapp.com/document/disposition/01QY2C5KIGVIDBI3EE7RCIUSB6N6G4QBSE",
+          "time_created": "2026-12-03T16:20:57Z"
+        },
         {
           "kind": "disposition",
           "id": "01QY2C5KJYPY2EJZWWOJH26KL3A6IOJL37",
@@ -5517,45 +5622,9 @@
           "name": "50-02-Queens-Boulevard---Area-Map--6-4-25-.pdf",
           "url": "https://zap-api-production.herokuapp.com/document/package/01QY2C5KNZE4Z35K3AXRALXSCE6ZH7BFOF",
           "time_created": "2025-06-06T18:20:51Z"
-        },
-        {
-          "kind": "package",
-          "id": "01QY2C5KMLQ7OWDX5B7ZBIGBR2UW6TZT2N",
-          "group_id": "97481ac0-57f5-ef11-be20-001dd8034444",
-          "group_name": "2023Q0177_Filed LU Package_3",
-          "name": "50-02-Queens-Boulevard---Photographs--3-11-24-.pdf",
-          "url": "https://zap-api-production.herokuapp.com/document/package/01QY2C5KMLQ7OWDX5B7ZBIGBR2UW6TZT2N",
-          "time_created": "2025-06-06T18:21:10Z"
-        },
-        {
-          "kind": "package",
-          "id": "01QY2C5KKVANVY6G7O5BEYAD5D5I3FMZBI",
-          "group_id": "97481ac0-57f5-ef11-be20-001dd8034444",
-          "group_name": "2023Q0177_Filed LU Package_3",
-          "name": "50-02-Queens-Boulevard---Tax-Map--6-4-25-.pdf",
-          "url": "https://zap-api-production.herokuapp.com/document/package/01QY2C5KKVANVY6G7O5BEYAD5D5I3FMZBI",
-          "time_created": "2025-06-06T18:21:14Z"
-        },
-        {
-          "kind": "package",
-          "id": "01QY2C5KMCBJHAYITLR5AZFXQW22SLYLEQ",
-          "group_id": "97481ac0-57f5-ef11-be20-001dd8034444",
-          "group_name": "2023Q0177_Filed LU Package_3",
-          "name": "50-02-Queens-Boulevard---Zoning-Change-Map--6-6-25-.pdf",
-          "url": "https://zap-api-production.herokuapp.com/document/package/01QY2C5KMCBJHAYITLR5AZFXQW22SLYLEQ",
-          "time_created": "2025-06-06T18:21:19Z"
-        },
-        {
-          "kind": "package",
-          "id": "01QY2C5KKKACJVFB35FFF3LMYII3TDE5MH",
-          "group_id": "97481ac0-57f5-ef11-be20-001dd8034444",
-          "group_name": "2023Q0177_Filed LU Package_3",
-          "name": "50-02-Queens-Boulevard---Zoning-Map--6-5-25-.pdf",
-          "url": "https://zap-api-production.herokuapp.com/document/package/01QY2C5KKKACJVFB35FFF3LMYII3TDE5MH",
-          "time_created": "2025-06-06T18:21:27Z"
         }
       ],
-      "n_documents": 91
+      "n_documents": 95
     },
     "2024M0148": {
       "project_id": "2024M0148",
@@ -6932,13 +7001,13 @@
             "title": "City Council Review",
             "source_title": "City Council Review",
             "source_title_field": "milestonename",
-            "detail": "In Progress",
-            "status": "In Progress",
-            "outcome": null,
+            "detail": "Adopted",
+            "status": "Completed",
+            "outcome": "Adopted",
             "time": {
-              "value": "2026-10-08",
+              "value": "2026-11-12",
               "precision": "day",
-              "basis": "actual_start",
+              "basis": "actual_end",
               "certainty": "actual"
             },
             "source": {
@@ -6954,14 +7023,14 @@
             "title": "Mayoral Review",
             "source_title": "Mayoral Veto",
             "source_title_field": "milestonename",
-            "detail": "Not Started",
-            "status": "Not Started",
-            "outcome": null,
+            "detail": "No Veto",
+            "status": "Completed",
+            "outcome": "No Veto",
             "time": {
-              "value": "2026-11-29",
+              "value": "2026-11-17",
               "precision": "day",
-              "basis": "planned_completion",
-              "certainty": "planned"
+              "basis": "actual_end",
+              "certainty": "actual"
             },
             "source": {
               "id": "zap-project-api",
@@ -6976,14 +7045,14 @@
             "title": "Approval Letter Sent to Responsible Agency",
             "source_title": "Final Letter Sent",
             "source_title_field": "milestonename",
-            "detail": "Not Started",
-            "status": "Not Started",
+            "detail": "In Progress",
+            "status": "In Progress",
             "outcome": null,
             "time": {
-              "value": "2026-12-10",
+              "value": "2026-11-20",
               "precision": "day",
-              "basis": "planned_completion",
-              "certainty": "planned"
+              "basis": "actual_start",
+              "certainty": "actual"
             },
             "source": {
               "id": "zap-project-api",
@@ -7005,10 +7074,10 @@
         ],
         "lag": {
           "open_data_vs_portal": {
-            "status": "aligned",
-            "days": 0,
+            "status": "behind",
+            "days": 43,
             "open_data_date": "2026-10-08",
-            "portal_date": "2026-10-07"
+            "portal_date": "2026-11-20"
           }
         }
       },
@@ -7377,13 +7446,13 @@
           "source_title_field": "milestonename",
           "review_meeting_at": null,
           "description": "The City Council has 50 days from receiving the City Planning Commission report to call up the application, hold a hearing and vote on the application.",
-          "status": "In Progress",
-          "outcome": null,
+          "status": "Completed",
+          "outcome": "Adopted",
           "sequence": 58,
           "time": {
-            "value": "2026-10-08",
+            "value": "2026-11-12",
             "precision": "day",
-            "basis": "actual_start",
+            "basis": "actual_end",
             "certainty": "actual"
           }
         },
@@ -7394,14 +7463,14 @@
           "source_title_field": "milestonename",
           "review_meeting_at": null,
           "description": "The Mayor has five days to review the City Councils decision and issue a veto.",
-          "status": "Not Started",
-          "outcome": null,
+          "status": "Completed",
+          "outcome": "No Veto",
           "sequence": 59,
           "time": {
-            "value": "2026-11-29",
+            "value": "2026-11-17",
             "precision": "day",
-            "basis": "planned_completion",
-            "certainty": "planned"
+            "basis": "actual_end",
+            "certainty": "actual"
           }
         },
         {
@@ -7411,14 +7480,14 @@
           "source_title_field": "milestonename",
           "review_meeting_at": null,
           "description": null,
-          "status": "Not Started",
+          "status": "In Progress",
           "outcome": null,
           "sequence": 60,
           "time": {
-            "value": "2026-12-10",
+            "value": "2026-11-20",
             "precision": "day",
-            "basis": "planned_completion",
-            "certainty": "planned"
+            "basis": "actual_start",
+            "certainty": "actual"
           }
         }
       ],
@@ -7427,8 +7496,8 @@
         "statute_ref": "NYC Charter §197-c",
         "model_name": "ulurp_statutory_clock",
         "model_version": "1.0.0",
-        "status": "open",
-        "reason": null,
+        "status": "completed",
+        "reason": "project_completed",
         "certified_date": "2026-06-01",
         "total_days": 205,
         "phases": [
@@ -7494,14 +7563,14 @@
             "cumulative_days": 200,
             "model_stage": "city_council",
             "outer_bound_due_date": "2026-12-18",
-            "due_date": "2026-11-27",
+            "due_date": null,
             "statute_ref": "NYC Charter §197-c",
-            "start_date": "2026-10-08",
-            "start_basis": "milestone_actual_start",
-            "deadline_basis": "phase_window",
-            "deadline_certainty": "statutory",
-            "status": "open",
-            "completed_at": null,
+            "start_date": null,
+            "start_basis": null,
+            "deadline_basis": null,
+            "deadline_certainty": "completed",
+            "status": "completed",
+            "completed_at": "2026-11-12",
             "evidence_id": "zap-milestone:ab7ab3c1-86cb-ee11-9079-001dd8306bd4"
           },
           {
@@ -7517,8 +7586,8 @@
             "start_date": null,
             "start_basis": null,
             "deadline_basis": null,
-            "deadline_certainty": "insufficient",
-            "status": "open",
+            "deadline_certainty": "completed",
+            "status": "completed",
             "completed_at": null,
             "evidence_id": null
           }
@@ -7529,29 +7598,29 @@
           "due_date": "2026-12-23",
           "cumulative_days": 205,
           "statute_ref": "NYC Charter §197-c",
-          "status": "open",
-          "completed_at": null,
-          "evidence_id": null
+          "status": "completed",
+          "completed_at": "2026-11-12",
+          "evidence_id": "ulurp-disposition-complete:2024M0193:2026-11-12"
         },
         "evidence_event_ids": [
           "zap-certified-referred:2024M0193:2026-06-01",
           "zap-milestone:aa79b3c1-86cb-ee11-9079-001dd8306bd4"
         ],
-        "generated_at": "2026-11-06T08:01:05.706Z"
+        "generated_at": "2026-12-07T08:01:03.806Z"
       },
       "source_observations": {
         "zap_api": {
           "source_system": "zap_project_api",
           "acquisition_status": "ok",
           "observation_status": "observed",
-          "observed_at": "2026-11-06T08:01:05.706Z"
+          "observed_at": "2026-12-07T08:01:03.806Z"
         },
         "open_data": {
           "source_system": "zap_projects_open_data",
           "acquisition_status": "ok",
           "observation_status": "observed",
-          "observed_at": "2026-11-06T08:00:10.301Z",
-          "attempted_at": "2026-11-06T08:01:05.706Z"
+          "observed_at": "2026-11-10T08:01:05.883Z",
+          "attempted_at": "2026-12-07T08:01:03.806Z"
         },
         "city_record": {
           "source_system": "city_record",
@@ -7559,7 +7628,7 @@
           "observation_status": "unavailable",
           "observed_at": "2026-10-06T13:14:06.911Z",
           "retained_observed_at": null,
-          "attempted_at": "2026-11-06T08:01:05.706Z",
+          "attempted_at": "2026-12-07T08:01:03.806Z",
           "observed_count": 0,
           "retained_count": 0
         },
@@ -7567,15 +7636,15 @@
           "source_system": "zap_bbl_open_data",
           "acquisition_status": "ok",
           "observation_status": "observed",
-          "observed_at": "2026-11-04T21:51:58.033Z",
-          "attempted_at": "2026-11-06T08:01:05.706Z"
+          "observed_at": "2026-12-06T12:48:50.153Z",
+          "attempted_at": "2026-12-07T08:01:03.806Z"
         },
         "dob": {
           "source_system": "dob_now",
-          "acquisition_status": "ok",
-          "observation_status": "observed",
+          "acquisition_status": "unavailable",
+          "observation_status": "retained",
           "observed_at": "2026-11-06T08:00:55.816Z",
-          "attempted_at": "2026-11-06T08:01:05.706Z"
+          "attempted_at": "2026-12-07T08:01:03.806Z"
         }
       },
       "actions": [
@@ -20835,21 +20904,21 @@
           "zap-certified-referred:2025Q0247:2026-04-27",
           "zap-milestone:69901aca-7cd3-ef11-8eea-001dd805533f"
         ],
-        "generated_at": "2026-11-06T08:01:19.572Z"
+        "generated_at": "2026-12-07T08:01:24.433Z"
       },
       "source_observations": {
         "zap_api": {
           "source_system": "zap_project_api",
           "acquisition_status": "ok",
           "observation_status": "observed",
-          "observed_at": "2026-11-06T08:01:19.572Z"
+          "observed_at": "2026-12-07T08:01:24.433Z"
         },
         "open_data": {
           "source_system": "zap_projects_open_data",
           "acquisition_status": "ok",
           "observation_status": "observed",
-          "observed_at": "2026-11-06T08:00:10.301Z",
-          "attempted_at": "2026-11-06T08:01:19.572Z"
+          "observed_at": "2026-11-10T08:01:05.883Z",
+          "attempted_at": "2026-12-07T08:01:24.433Z"
         },
         "city_record": {
           "source_system": "city_record",
@@ -20857,7 +20926,7 @@
           "observation_status": "unavailable",
           "observed_at": "2026-10-15T13:15:09.867Z",
           "retained_observed_at": null,
-          "attempted_at": "2026-11-06T08:01:19.572Z",
+          "attempted_at": "2026-12-07T08:01:24.433Z",
           "observed_count": 0,
           "retained_count": 0
         },
@@ -20865,15 +20934,15 @@
           "source_system": "zap_bbl_open_data",
           "acquisition_status": "ok",
           "observation_status": "observed",
-          "observed_at": "2026-11-04T21:51:58.033Z",
-          "attempted_at": "2026-11-06T08:01:19.572Z"
+          "observed_at": "2026-12-06T12:48:50.153Z",
+          "attempted_at": "2026-12-07T08:01:24.433Z"
         },
         "dob": {
           "source_system": "dob_now",
           "acquisition_status": "ok",
           "observation_status": "observed",
-          "observed_at": "2026-11-06T08:01:17.286Z",
-          "attempted_at": "2026-11-06T08:01:19.572Z"
+          "observed_at": "2026-12-07T08:01:15.611Z",
+          "attempted_at": "2026-12-07T08:01:24.433Z"
         }
       },
       "actions": [

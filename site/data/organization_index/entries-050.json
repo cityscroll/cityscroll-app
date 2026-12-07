@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":50,"first_ordinal":84406,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":50,"first_ordinal":84406,"entries":[
 {"s":"LAURELTON JEWISH CENTER","n":[["LAURELTON JEWISH CENTER",1]],"x":{"irs":{"r":1,"i":["111681126"],"z":["11557"]}}},
 {"s":"LAURELTON MANSION DAY CARE","n":[["LAURELTON MANSION DAY CARE  INC.",1]],"x":{"dbe":{"r":1,"i":["LAURELTON MANSION DAY CARE  INC."]}}},
 {"s":"LAURELTON MANSION DAYCARE","n":[["LAURELTON MANSION DAYCARE",2]],"x":{"cbr":{"r":1,"a":518088,"l":"2026-11-02","i":["CT104020279761686"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-11-02","i":["CT104020279761686"],"m":["Non-M/WBE"]}}},

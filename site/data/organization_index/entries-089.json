@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":89,"first_ordinal":150082,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":89,"first_ordinal":150082,"entries":[
 {"s":"UNITED PAVING","n":[["UNITED PAVING CORP",2],["United Paving Corp",1],["United Paving Corp.",1]],"x":{"ocp":{"r":1,"a":4284750,"l":"2025-07-28","i":["20250722008"]},"cbr":{"r":1,"a":4284750,"l":"2025-07-21","i":["CT107220258808911"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":4284750,"l":"2025-07-21","i":["CT1-072-20258808911"]},"dol":{"r":1,"i":["25-64OLG-CR"],"z":["11732"]}}},
 {"s":"UNITED PC OF BINGHAMTON","n":[["UNITED PC OF BINGHAMTON",1]],"x":{"irs":{"r":1,"i":["150541329"],"z":["13901"]}}},
 {"s":"UNITED PENTECOSTAL ASSEMBLY INC C O REV JOEL STRACHAN","n":[["UNITED PENTECOSTAL ASSEMBLY INC C O REV JOEL STRACHAN",1]],"x":{"irs":{"r":1,"i":["112420730"],"z":["11435"]}}},

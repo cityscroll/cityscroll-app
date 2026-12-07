@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":12,"first_ordinal":20009,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":12,"first_ordinal":20009,"entries":[
 {"s":"BRAVE BIRD CONSULTING","n":[["Brave Bird Consulting LLC",1]],"x":{"sbs":{"r":1,"i":["369877"],"z":["10591"],"p":["WBE"]}}},
 {"s":"BRAVE CHURCH","n":[["BRAVE CHURCH",1]],"x":{"irs":{"r":1,"i":["331303012"],"z":["10033"]}}},
 {"s":"BRAVE DIMENSION GLOBAL","n":[["BRAVE DIMENSION GLOBAL",1]],"x":{"irs":{"r":1,"i":["332682091"],"z":["14215"]}}},

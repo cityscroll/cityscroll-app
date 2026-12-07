@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":63,"first_ordinal":106185,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":63,"first_ordinal":106185,"entries":[
 {"s":"NORTHEAST LIGHTNING PROTECTION","n":[["NORTHEAST LIGHTNING PROTECTION, LLC",1]],"x":{"dol":{"r":1,"i":["25-6HEUY-CR"],"z":["06002"]}}},
 {"s":"NORTHEAST LINCOLN PARK SHAREI SIMCHA","n":[["NORTHEAST LINCOLN PARK SHAREI SIMCHA",1]],"x":{"irs":{"r":1,"i":["131879959"],"z":["10710"]}}},
 {"s":"NORTHEAST LLAMA RESCUE AND BARNYARD SANCTUARY","n":[["NORTHEAST LLAMA RESCUE AND BARNYARD SANCTUARY INC",1]],"x":{"irs":{"r":1,"i":["203361678"],"z":["12122"]}}},

@@ -4,6 +4,43 @@
   "shard_id": "002",
   "rows": [
     {
+      "prime_contract_id": "CT185020258801428",
+      "agency": "Department of Design and Construction",
+      "prime_vendor": "TOURO UNIVERSITY",
+      "pin": "85024L0042001",
+      "registration_date": "2024-08-19",
+      "start_date": "2024-07-01",
+      "registration_fiscal_year": 2025,
+      "contract_amount_band": "$100,000–$999,999",
+      "award_method": "BORO NEEDS/DISCRETIONARY FUND",
+      "prime_vendor_mwbe_category": "Non-M/WBE",
+      "industry": "Goods",
+      "contract_purpose": "Initial Outfitting of College Pharmacy at Touro University",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": 49,
+      "registration_timing": "retroactive",
+      "current_registered_amount": 100000,
+      "original_registered_amount": 100000,
+      "source_fiscal_years": [
+        "2025"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2024-07-01"
+        ],
+        "registration_date_observations": [
+          "2024-08-19"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
       "prime_contract_id": "CT185020258801458",
       "agency": "Department of Design and Construction",
       "prime_vendor": "Inlight Electrical Corp",

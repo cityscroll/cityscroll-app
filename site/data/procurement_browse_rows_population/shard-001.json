@@ -158509,6 +158509,7 @@
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT184620278801828:UNITED INDUSTRIES & CONSTRUCTION CORP:prime-vendor:2026-07-24",
         "city_record:20260727015",
         "passport_public_contracts:contract:84626W0040001:5763503"
       ],
@@ -158543,7 +158544,8 @@
       "source_system": "shared_procurement_read_model",
       "source_systems": [
         "city_record",
-        "passport_public_contracts"
+        "passport_public_contracts",
+        "checkbook_contracts"
       ],
       "method_family": "mwbe_small_purchase"
     },
@@ -167431,6 +167433,102 @@
         "registered"
       ],
       "additional_description_1": "Department of Parks and Recreation · JAMAICA HARDWARE & PAINTS INC. · $5,766.5",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "method_family": "ordinary_micropurchase"
+    },
+    {
+      "procurement_id": "procurement:contract:CT184620278804063",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT184620278804063",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT184620278804063:K D KANOPY:prime-vendor:2026-12-04"
+      ],
+      "start_date": "2026-12-07",
+      "end_date": "2027-01-29",
+      "agency_id": null,
+      "agency_name": "Department of Parks and Recreation",
+      "short_title": "To Purchase Flags, Banners and Display Accessories",
+      "pin": "84627C0336001",
+      "contract_id": "CT184620278804063",
+      "contract_amount": 11647,
+      "vendor_name": "K D KANOPY",
+      "official_url": null,
+      "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Parks and Recreation · K D KANOPY · $11,647",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "method_family": "ordinary_micropurchase"
+    },
+    {
+      "procurement_id": "procurement:contract:CT184620278804066",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT184620278804066",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT184620278804066:LIFFCO INC:prime-vendor:2026-12-04"
+      ],
+      "start_date": "2026-12-07",
+      "end_date": "2027-01-29",
+      "agency_id": null,
+      "agency_name": "Department of Parks and Recreation",
+      "short_title": "Tools for Climbers and Pruners Apprentice Program",
+      "pin": "84627C0321001",
+      "contract_id": "CT184620278804066",
+      "contract_amount": 19581.09,
+      "vendor_name": "LIFFCO INC",
+      "official_url": null,
+      "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Parks and Recreation · LIFFCO INC · $19,581.09",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "method_family": "ordinary_micropurchase"
+    },
+    {
+      "procurement_id": "procurement:contract:CT184620278804067",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT184620278804067",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT184620278804067:JOANNE FRANKLIN INC:prime-vendor:2026-12-04"
+      ],
+      "start_date": "2026-12-07",
+      "end_date": "2027-01-29",
+      "agency_id": null,
+      "agency_name": "Department of Parks and Recreation",
+      "short_title": "To Purchase Branded Apparel For NYC Parks Store",
+      "pin": "84627C0344001",
+      "contract_id": "CT184620278804067",
+      "contract_amount": 14566.85,
+      "vendor_name": "JOANNE FRANKLIN INC",
+      "official_url": null,
+      "selection_method_description": "SMALL PURCHASE - UNDER $5,000",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Parks and Recreation · JOANNE FRANKLIN INC · $14,566.85",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -186599,6 +186697,37 @@
         "registered"
       ],
       "additional_description_1": "Department of Design and Construction · NEW YORK BLOOD CENTER INC · $654,000",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
+    },
+    {
+      "procurement_id": "procurement:contract:CT185020278803805",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT185020278803805",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CT185020278803805:JRCRUZ CORP:prime-vendor:2026-12-01"
+      ],
+      "start_date": "2026-12-07",
+      "end_date": "2028-12-06",
+      "agency_id": null,
+      "agency_name": "Department of Design and Construction",
+      "short_title": "12th Avenue Accessibility Improvements",
+      "pin": "85025B0051001",
+      "contract_id": "CT185020278803805",
+      "contract_amount": 21380504.04,
+      "vendor_name": "JRCRUZ CORP",
+      "official_url": null,
+      "selection_method_description": "COMPETITIVE SEALED BIDDING",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Design and Construction · JRCRUZ CORP · $21,380,504.04",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [
@@ -248462,37 +248591,6 @@
       ]
     },
     {
-      "procurement_id": "procurement:contract:CTA181920267202806",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA181920267202806",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CTA181920267202806:NK ARCHITECTS PA:prime-vendor:2025-12-29"
-      ],
-      "start_date": "2025-12-06",
-      "end_date": "2027-07-14",
-      "agency_id": null,
-      "agency_name": "Health and Hospitals Corporation",
-      "short_title": "X-ray for Radiology Renovation",
-      "pin": null,
-      "contract_id": "CTA181920267202806",
-      "contract_amount": 188927,
-      "vendor_name": "NK ARCHITECTS PA",
-      "official_url": null,
-      "selection_method_description": "MULTIPLE AWARDS",
-      "process_states": [
-        "registered"
-      ],
-      "additional_description_1": "Health and Hospitals Corporation · NK ARCHITECTS PA · $188,927",
-      "notice_evidence": [],
-      "source_system": "shared_procurement_read_model",
-      "source_systems": [
-        "checkbook_contracts"
-      ]
-    },
-    {
       "procurement_id": "procurement:contract:CTA181920267205281",
       "canonical_href": "/procurements/procurement%3Acontract%3ACTA181920267205281",
       "procurement_stages": [
@@ -253352,6 +253450,37 @@
         "registered"
       ],
       "additional_description_1": "Department of Parks and Recreation · CENTRAL PARK CONSERVANCY INC · $2,900,000",
+      "notice_evidence": [],
+      "source_system": "shared_procurement_read_model",
+      "source_systems": [
+        "checkbook_contracts"
+      ]
+    },
+    {
+      "procurement_id": "procurement:contract:CTA184620278803569",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACTA184620278803569",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_observation_refs": [
+        "checkbook_contracts:contract:registered:CTA184620278803569:MG MCLAREN ENGINEERING AND LAND SURVEYING PC:prime-vendor:2026-11-20"
+      ],
+      "start_date": "2026-12-07",
+      "end_date": "2029-11-30",
+      "agency_id": null,
+      "agency_name": "Department of Parks and Recreation",
+      "short_title": "R142-125M Mariners Marsh Phase 1 Trail- Engineering Design",
+      "pin": "84627Z0029001",
+      "contract_id": "CTA184620278803569",
+      "contract_amount": 567000,
+      "vendor_name": "MG MCLAREN ENGINEERING AND LAND SURVEYING PC",
+      "official_url": null,
+      "selection_method_description": "MULTIPLE AWARDS",
+      "process_states": [
+        "registered"
+      ],
+      "additional_description_1": "Department of Parks and Recreation · MG MCLAREN ENGINEERING AND LAND SURVEYING PC · $567,000",
       "notice_evidence": [],
       "source_system": "shared_procurement_read_model",
       "source_systems": [

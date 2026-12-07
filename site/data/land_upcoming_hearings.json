@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-06T12:37:17.513Z",
+  "generated_at": "2026-12-07T12:31:45.823Z",
   "sources": [
     "zap-api-dispositions",
     "zap-api-milestones"
@@ -9,7 +9,7 @@
   "materialization": {
     "method": "zap_published_hearing_sweep_v2",
     "mode": "live",
-    "today": "2026-12-06",
+    "today": "2026-12-07",
     "projects_listed": 234,
     "projects_fetched": 234,
     "projects_failed": 0,
@@ -18,15 +18,15 @@
     "disposition_hearings_extracted": 87,
     "milestone_hearings_extracted": 310,
     "disposition_upcoming_count": 4,
-    "milestone_upcoming_count": 96,
-    "incremental_milestone_count": 96,
+    "milestone_upcoming_count": 101,
+    "incremental_milestone_count": 101,
     "accepted_milestone_classes": {
       "cpc_pre_hearing_review_session": 50,
-      "cpc_public_hearing": 46
+      "cpc_public_hearing": 51
     },
     "published_meeting_dates_evaluated": 818,
     "hearing_shaped_candidates_reviewed": 792,
-    "upcoming_count": 100,
+    "upcoming_count": 105,
     "statuses": [
       "In Public Review",
       "Noticed",
@@ -162,6 +162,46 @@
     {
       "schema_version": 1,
       "source": "zap-api-milestones",
+      "project_id": "2019K0147",
+      "project_name": "2959 Avenue Y Rezoning",
+      "public_status": "In Public Review",
+      "portal_url": "https://zap.planning.nyc.gov/projects/2019K0147",
+      "borough": "Brooklyn",
+      "community_district": "K15",
+      "cc_district": "48",
+      "milestone_id": "42db7fa7-c324-e911-814f-1458d04d06c8",
+      "milestone_title": "City Planning Commission Review",
+      "milestone_source_title": "CPC Public Meeting - Public Hearing",
+      "event_class": "cpc_public_hearing",
+      "representing": "City Planning Commission",
+      "phase_id": "cpc",
+      "hearing_date": "2026-12-12",
+      "hearing_at": "2026-12-12T05:00:00.000Z",
+      "hearing_location_raw": null,
+      "venue_address": null,
+      "livestream_url": null,
+      "vote_location": null,
+      "attendance_modes": [],
+      "maps_url": null,
+      "parse_status": "published_date_only",
+      "provenance": {
+        "field": "dcp-reviewmeetingdate",
+        "source": "zap-api-milestones",
+        "value": "2026-12-12T05:00:00.000Z",
+        "title": {
+          "field": "milestonename",
+          "value": "CPC Public Meeting - Public Hearing"
+        },
+        "classification": {
+          "method": "exact_published_title_v1",
+          "event_class": "cpc_public_hearing"
+        },
+        "derived": []
+      }
+    },
+    {
+      "schema_version": 1,
+      "source": "zap-api-milestones",
       "project_id": "2019K0383",
       "project_name": "East 14th Street and Locust Avenue Rezoning",
       "public_status": "In Public Review",
@@ -250,6 +290,46 @@
       "community_district": "R02",
       "cc_district": "50",
       "milestone_id": "c72dfe50-7640-eb11-a813-001dd8309fa8",
+      "milestone_title": "City Planning Commission Review",
+      "milestone_source_title": "CPC Public Meeting - Public Hearing",
+      "event_class": "cpc_public_hearing",
+      "representing": "City Planning Commission",
+      "phase_id": "cpc",
+      "hearing_date": "2026-12-12",
+      "hearing_at": "2026-12-12T05:00:00.000Z",
+      "hearing_location_raw": null,
+      "venue_address": null,
+      "livestream_url": null,
+      "vote_location": null,
+      "attendance_modes": [],
+      "maps_url": null,
+      "parse_status": "published_date_only",
+      "provenance": {
+        "field": "dcp-reviewmeetingdate",
+        "source": "zap-api-milestones",
+        "value": "2026-12-12T05:00:00.000Z",
+        "title": {
+          "field": "milestonename",
+          "value": "CPC Public Meeting - Public Hearing"
+        },
+        "classification": {
+          "method": "exact_published_title_v1",
+          "event_class": "cpc_public_hearing"
+        },
+        "derived": []
+      }
+    },
+    {
+      "schema_version": 1,
+      "source": "zap-api-milestones",
+      "project_id": "2021K0261",
+      "project_name": "Phoenix Roller Coaster East Walk Demapping",
+      "public_status": "In Public Review",
+      "portal_url": "https://zap.planning.nyc.gov/projects/2021K0261",
+      "borough": "Brooklyn",
+      "community_district": "K13",
+      "cc_district": "47",
+      "milestone_id": "34432df7-db81-eb11-a812-001dd802f361",
       "milestone_title": "City Planning Commission Review",
       "milestone_source_title": "CPC Public Meeting - Public Hearing",
       "event_class": "cpc_public_hearing",
@@ -450,6 +530,46 @@
       "community_district": "K11",
       "cc_district": "4338",
       "milestone_id": "9057065a-fe14-ee11-8f6d-001dd809c825",
+      "milestone_title": "City Planning Commission Review",
+      "milestone_source_title": "CPC Public Meeting - Public Hearing",
+      "event_class": "cpc_public_hearing",
+      "representing": "City Planning Commission",
+      "phase_id": "cpc",
+      "hearing_date": "2026-12-12",
+      "hearing_at": "2026-12-12T05:00:00.000Z",
+      "hearing_location_raw": null,
+      "venue_address": null,
+      "livestream_url": null,
+      "vote_location": null,
+      "attendance_modes": [],
+      "maps_url": null,
+      "parse_status": "published_date_only",
+      "provenance": {
+        "field": "dcp-reviewmeetingdate",
+        "source": "zap-api-milestones",
+        "value": "2026-12-12T05:00:00.000Z",
+        "title": {
+          "field": "milestonename",
+          "value": "CPC Public Meeting - Public Hearing"
+        },
+        "classification": {
+          "method": "exact_published_title_v1",
+          "event_class": "cpc_public_hearing"
+        },
+        "derived": []
+      }
+    },
+    {
+      "schema_version": 1,
+      "source": "zap-api-milestones",
+      "project_id": "2022Q0248",
+      "project_name": "138-23 Queens Boulevard Rezoning",
+      "public_status": "In Public Review",
+      "portal_url": "https://zap.planning.nyc.gov/projects/2022Q0248",
+      "borough": "Queens",
+      "community_district": "Q08",
+      "cc_district": "24",
+      "milestone_id": "adf1d0c9-83f6-ed11-a7c6-001dd806a1fd",
       "milestone_title": "City Planning Commission Review",
       "milestone_source_title": "CPC Public Meeting - Public Hearing",
       "event_class": "cpc_public_hearing",
@@ -1522,6 +1642,46 @@
     {
       "schema_version": 1,
       "source": "zap-api-milestones",
+      "project_id": "2025M0360",
+      "project_name": "515 West 57th Street Rezoning",
+      "public_status": "In Public Review",
+      "portal_url": "https://zap.planning.nyc.gov/projects/2025M0360",
+      "borough": "Manhattan",
+      "community_district": "M04",
+      "cc_district": "6",
+      "milestone_id": "e439aa37-c831-f011-8c4e-001dd80c29f4",
+      "milestone_title": "City Planning Commission Review",
+      "milestone_source_title": "CPC Public Meeting - Public Hearing",
+      "event_class": "cpc_public_hearing",
+      "representing": "City Planning Commission",
+      "phase_id": "cpc",
+      "hearing_date": "2026-12-12",
+      "hearing_at": "2026-12-12T05:00:00.000Z",
+      "hearing_location_raw": null,
+      "venue_address": null,
+      "livestream_url": null,
+      "vote_location": null,
+      "attendance_modes": [],
+      "maps_url": null,
+      "parse_status": "published_date_only",
+      "provenance": {
+        "field": "dcp-reviewmeetingdate",
+        "source": "zap-api-milestones",
+        "value": "2026-12-12T05:00:00.000Z",
+        "title": {
+          "field": "milestonename",
+          "value": "CPC Public Meeting - Public Hearing"
+        },
+        "classification": {
+          "method": "exact_published_title_v1",
+          "event_class": "cpc_public_hearing"
+        },
+        "derived": []
+      }
+    },
+    {
+      "schema_version": 1,
+      "source": "zap-api-milestones",
       "project_id": "2025Q0230",
       "project_name": "26-35 123rd Street Rezoning",
       "public_status": "Noticed",
@@ -1770,6 +1930,46 @@
       "community_district": "K02",
       "cc_district": "33",
       "milestone_id": "017be7b2-c5c0-f011-bbd3-001dd8084aea",
+      "milestone_title": "City Planning Commission Review",
+      "milestone_source_title": "CPC Public Meeting - Public Hearing",
+      "event_class": "cpc_public_hearing",
+      "representing": "City Planning Commission",
+      "phase_id": "cpc",
+      "hearing_date": "2026-12-12",
+      "hearing_at": "2026-12-12T05:00:00.000Z",
+      "hearing_location_raw": null,
+      "venue_address": null,
+      "livestream_url": null,
+      "vote_location": null,
+      "attendance_modes": [],
+      "maps_url": null,
+      "parse_status": "published_date_only",
+      "provenance": {
+        "field": "dcp-reviewmeetingdate",
+        "source": "zap-api-milestones",
+        "value": "2026-12-12T05:00:00.000Z",
+        "title": {
+          "field": "milestonename",
+          "value": "CPC Public Meeting - Public Hearing"
+        },
+        "classification": {
+          "method": "exact_published_title_v1",
+          "event_class": "cpc_public_hearing"
+        },
+        "derived": []
+      }
+    },
+    {
+      "schema_version": 1,
+      "source": "zap-api-milestones",
+      "project_id": "2026K0123",
+      "project_name": "1550 Bedford Avenue Rezoning",
+      "public_status": "In Public Review",
+      "portal_url": "https://zap.planning.nyc.gov/projects/2026K0123",
+      "borough": "Brooklyn",
+      "community_district": "K09",
+      "cc_district": "35",
+      "milestone_id": "38dd27d1-ccb8-f011-bbd3-001dd80340cd",
       "milestone_title": "City Planning Commission Review",
       "milestone_source_title": "CPC Public Meeting - Public Hearing",
       "event_class": "cpc_public_hearing",

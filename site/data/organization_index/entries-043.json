@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":43,"first_ordinal":72535,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":43,"first_ordinal":72535,"entries":[
 {"s":"INHEIRITANCE PROJECT","n":[["INHEIRITANCE PROJECT LTD",1]],"x":{"irs":{"r":1,"i":["320592479"],"z":["10026"]}}},
 {"s":"INHER CITY CHIC","n":[["INHER CITY CHIC INC",1]],"x":{"irs":{"r":1,"i":["844676782"],"z":["11216"]}}},
 {"s":"INHERENT FOUNDATION","n":[["INHERENT FOUNDATION",1]],"x":{"irs":{"r":1,"i":["270214492"],"z":["10163"]}}},

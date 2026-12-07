@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":24,"first_ordinal":40207,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":24,"first_ordinal":40207,"entries":[
 {"s":"DALET FOUNDATION","n":[["DALET FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["133381297"],"z":["11797"]}}},
 {"s":"DALEY RELIEF","n":[["DALEY RELIEF INC",1]],"x":{"irs":{"r":1,"i":["852665561"],"z":["11510"]}}},
 {"s":"DALHOUSIE UNIVERSITY FOUNDATION","n":[["DALHOUSIE UNIVERSITY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["136161449"],"z":["10116"]}}},

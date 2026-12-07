@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":51,"first_ordinal":86064,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":51,"first_ordinal":86064,"entries":[
 {"s":"LIFE FILES PROFESSIONALS","n":[["Life Files Professionals",1]],"x":{"sbs":{"r":1,"i":["5594"],"z":["10463"],"p":["MBE","WBE"]}}},
 {"s":"LIFE FITNESS","n":[["Life Fitness Inc",2],["Life Fitness, Inc.",1]],"x":{"ocp":{"r":3,"a":2031559.99,"l":"2015-12-31","i":["20151223002","20120222005","20040323015"]}}},
 {"s":"LIFE FITNESS A DIVISION OF BRUNSWICK","n":[["Life Fitness A Division of Brunswick Corp.",1]],"x":{"ocp":{"r":1,"a":107968.65,"l":"2005-02-22","i":["20050214022"]}}},
@@ -191,7 +191,7 @@
 {"s":"LIFEWAY NETWORK","n":[["LIFEWAY NETWORK INC",1]],"x":{"irs":{"r":1,"i":["208645579"],"z":["10591"]}}},
 {"s":"LIFEWORKS COMMUNITY ACTION","n":[["LIFEWORKS COMMUNITY ACTION INC",1]],"x":{"irs":{"r":1,"i":["237438457"],"z":["12020"]}}},
 {"s":"LIFEWORKS OF CAYUGA COUNTY STAYING CONNECTED","n":[["LIFEWORKS OF CAYUGA COUNTY STAYING CONNECTED",1]],"x":{"irs":{"r":1,"i":["474241194"],"z":["13021"]}}},
-{"s":"LIFFCO","n":[["LIFFCO INC",31]],"x":{"cbr":{"r":23,"a":317821.31,"l":"2026-12-04","c":23,"i":["CT184620278804066","CT184620278803820","CT184620278802909","CT184620278802497","CT184620278801703"],"m":["Non-M/WBE"]},"cbv":{"r":8,"l":"2026-09-17","c":8,"i":["CT184620278802909","CT184620278802497","CT184620278801703","CT184620268807276","CT184620261411356"],"m":["Non-M/WBE"]}}},
+{"s":"LIFFCO","n":[["LIFFCO INC",32]],"x":{"cbr":{"r":23,"a":317821.31,"l":"2026-12-04","c":23,"i":["CT184620278804066","CT184620278803820","CT184620278802909","CT184620278802497","CT184620278801703"],"m":["Non-M/WBE"]},"cbv":{"r":9,"l":"2026-12-04","c":9,"i":["CT184620278804066","CT184620278802909","CT184620278802497","CT184620278801703","CT184620268807276"],"m":["Non-M/WBE"]}}},
 {"s":"LIFLAGOT REUBEN","n":[["LIFLAGOT REUBEN",1]],"x":{"irs":{"r":1,"i":["113491261"],"z":["11219"]}}},
 {"s":"LIFT AFRICA","n":[["LIFT AFRICA CORP",1]],"x":{"irs":{"r":1,"i":["822395532"],"z":["10030"]}}},
 {"s":"LIFT AND SHIFT FOUNDATION","n":[["LIFT AND SHIFT FOUNDATION",1]],"x":{"irs":{"r":1,"i":["822404041"],"z":["10023"]}}},

@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":64,"first_ordinal":107899,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":64,"first_ordinal":107899,"entries":[
 {"s":"OCEANSIDE LUTHERAN CHURCH","n":[["OCEANSIDE LUTHERAN CHURCH",1]],"x":{"irs":{"r":1,"i":["112460794"],"z":["11572"]}}},
 {"s":"OCEANSIDE NY CHAMBER","n":[["OCEANSIDE NY CHAMBER INC",1]],"x":{"irs":{"r":1,"i":["333300475"],"z":["11572"]}}},
 {"s":"OCEANSIDE NY HS ROBOTICS","n":[["OCEANSIDE NY HS ROBOTICS",1]],"x":{"irs":{"r":1,"i":["415159339"],"z":["11572"]}}},

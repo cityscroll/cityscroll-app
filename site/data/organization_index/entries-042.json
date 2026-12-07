@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":42,"first_ordinal":70871,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":42,"first_ordinal":70871,"entries":[
 {"s":"IGBO NURSES ASSOCIATION","n":[["IGBO NURSES ASSOCIATION OF NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["923934221"],"z":["10469"]}}},
 {"s":"IGBO ORGANIZATION","n":[["IGBO ORGANIZATION INC",1]],"x":{"irs":{"r":1,"i":["113068277"],"z":["11412"]}}},
 {"s":"IGCF","n":[["IGCF INC",1]],"x":{"irs":{"r":1,"i":["822743325"],"z":["10952"]}}},

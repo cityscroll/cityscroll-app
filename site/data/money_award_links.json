@@ -3,8 +3,8 @@
   "schema_version": 1,
   "delivery_tier": "inline-at-build",
   "rule_version": "pin-stem-agency-v1",
-  "generated_at": "2026-12-06T12:57:48.684Z",
-  "as_of": "2026-12-06",
+  "generated_at": "2026-12-07T12:52:32.949Z",
+  "as_of": "2026-12-07",
   "source": {
     "name": "City Record Online",
     "dataset": "dg92-zbpx",
@@ -37,8 +37,8 @@
     "usable": true,
     "unusable_reason": null,
     "snapshot_age_days": 0,
-    "fetched_at": "2026-12-06T12:37:22.927Z",
-    "checked_at": "2026-12-06T12:37:22.927Z",
+    "fetched_at": "2026-12-07T12:32:21.415Z",
+    "checked_at": "2026-12-07T12:32:21.415Z",
     "fallback_reason": null,
     "fallback_text": null,
     "max_fallback_age_days": 30,
@@ -172,9 +172,9 @@
       "median_lag_days": 192,
       "at_least_median_lag_old": {
         "min_age_days": 192,
-        "stem_shaped": 1547,
+        "stem_shaped": 1548,
         "linked": 1005,
-        "linked_pct_of_stem_shaped": 65
+        "linked_pct_of_stem_shaped": 64.9
       }
     },
     "median_lag_days": 192,
@@ -326,9 +326,9 @@
         "median_lag_days": 116,
         "at_least_median_lag_old": {
           "min_age_days": 192,
-          "stem_shaped": 165,
+          "stem_shaped": 166,
           "linked": 63,
-          "linked_pct_of_stem_shaped": 38.2
+          "linked_pct_of_stem_shaped": 38
         }
       }
     },
@@ -448,9 +448,9 @@
         "median_lag_days": 250,
         "at_least_median_lag_old": {
           "min_age_days": 192,
-          "stem_shaped": 319,
+          "stem_shaped": 320,
           "linked": 182,
-          "linked_pct_of_stem_shaped": 57.1
+          "linked_pct_of_stem_shaped": 56.9
         }
       },
       {

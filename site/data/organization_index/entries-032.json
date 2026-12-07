@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":32,"first_ordinal":53705,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":32,"first_ordinal":53705,"entries":[
 {"s":"FOREGROUND CONSERVATION AND DECORATIVE ARTS","n":[["Foreground Conservation and Decorative Arts LLC",1]],"x":{"dol":{"r":1,"i":["26-9YTZJ-CR"],"z":["12534"]}}},
 {"s":"FOREIGN EXCHANGE PROFESSIONALS ASSOCIATION","n":[["FOREIGN EXCHANGE PROFESSIONALS ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["472026757"],"z":["10536"]}}},
 {"s":"FOREIGN LUXE NYC","n":[["FOREIGN LUXE NYC",5]],"x":{"cbr":{"r":3,"a":75000,"l":"2026-12-03","i":["CT104020273056805","CT104020253066305","CT104020253036517"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-12-03","i":["CT104020273056805"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["FOREIGN LUXE NYC"]}}},

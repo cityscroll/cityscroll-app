@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":83,"first_ordinal":140144,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":83,"first_ordinal":140144,"entries":[
 {"s":"TECHNYC","n":[["TECHNYC INC",1]],"x":{"irs":{"r":1,"i":["811219959"],"z":["10019"]}}},
 {"s":"TECHOLUTION","d":[["Techolution LLC",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["308417"],"z":["07450"],"p":["MBE"]}}},
 {"s":"TECHOLUTION CONSULTING","n":[["Techolution Consulting LLC",1]],"x":{"sbs":{"r":1,"i":["308417"],"z":["07450"],"p":["MBE"]}}},

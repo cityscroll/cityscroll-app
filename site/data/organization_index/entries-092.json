@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":92,"first_ordinal":154992,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":92,"first_ordinal":154992,"entries":[
 {"s":"WE GOT THE POWER INTL CHURCH","n":[["WE GOT THE POWER INTL CHURCH INC",1]],"x":{"irs":{"r":1,"i":["421727694"],"z":["11428"]}}},
 {"s":"WE GOT US NOW","n":[["WE GOT US NOW INC",1]],"x":{"irs":{"r":1,"i":["364819384"],"z":["10003"]}}},
 {"s":"WE GROW NYC","n":[["WE GROW NYC",1]],"x":{"irs":{"r":1,"i":["922659814"],"z":["11230"]}}},
