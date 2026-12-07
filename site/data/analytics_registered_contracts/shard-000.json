@@ -4,6 +4,43 @@
   "shard_id": "000",
   "rows": [
     {
+      "prime_contract_id": "CT106820278803568",
+      "agency": "Administration for Children's Services",
+      "prime_vendor": "ACTIVE WORLD SOLUTIONS INC",
+      "pin": "06827W0021001",
+      "registration_date": "2026-12-05",
+      "start_date": "2027-01-01",
+      "registration_fiscal_year": 2027,
+      "contract_amount_band": "$100,000–$999,999",
+      "award_method": "M/WBE SMALL PURCHASE",
+      "prime_vendor_mwbe_category": "Hispanic American",
+      "industry": "Not Classified",
+      "contract_purpose": "Embroidered Apparel for ACS DYFJ Staff",
+      "document_code": "CT1",
+      "contract_version": "1",
+      "parent_contract_id": null,
+      "registration_lag_days": -27,
+      "registration_timing": "early_on_time",
+      "current_registered_amount": 150000,
+      "original_registered_amount": 150000,
+      "source_fiscal_years": [
+        "2027"
+      ],
+      "source": "checkbook-contracts",
+      "date_ownership": {
+        "owner": "prime_vendor_slice",
+        "start_date_observations": [
+          "2027-01-01"
+        ],
+        "registration_date_observations": [
+          "2026-12-05"
+        ],
+        "conflicting_start_date_observations": false,
+        "conflicting_registration_date_observations": false
+      },
+      "city_record_match": "none"
+    },
+    {
       "prime_contract_id": "CT101520270000017",
       "agency": "Office of the Comptroller",
       "prime_vendor": "BLACKROCK FINANCIAL MGMT INC",
@@ -532045,43 +532082,6 @@
         "owner": "prime_vendor_slice",
         "start_date_observations": [
           "2025-07-01"
-        ],
-        "registration_date_observations": [
-          "2025-10-21"
-        ],
-        "conflicting_start_date_observations": false,
-        "conflicting_registration_date_observations": false
-      },
-      "city_record_match": "none"
-    },
-    {
-      "prime_contract_id": "CT184620268803419",
-      "agency": "Department of Parks and Recreation",
-      "prime_vendor": "TIERNEY & COURTNEY OVERHEAD DOOR SALES CO INC",
-      "pin": "84626C0296001",
-      "registration_date": "2025-10-21",
-      "start_date": "2025-10-21",
-      "registration_fiscal_year": 2026,
-      "contract_amount_band": "Under $100,000",
-      "award_method": "SMALL PURCHASE - UNDER $5,000",
-      "prime_vendor_mwbe_category": "Non-M/WBE",
-      "industry": "Goods",
-      "contract_purpose": "5BOPS-PARTS FOR DOOR REPAIRS",
-      "document_code": "CT1",
-      "contract_version": "1",
-      "parent_contract_id": null,
-      "registration_lag_days": 0,
-      "registration_timing": "early_on_time",
-      "current_registered_amount": 7495,
-      "original_registered_amount": 7495,
-      "source_fiscal_years": [
-        "2026"
-      ],
-      "source": "checkbook-contracts",
-      "date_ownership": {
-        "owner": "prime_vendor_slice",
-        "start_date_observations": [
-          "2025-10-21"
         ],
         "registration_date_observations": [
           "2025-10-21"

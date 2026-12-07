@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":94,"first_ordinal":158407,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":94,"first_ordinal":158407,"entries":[
 {"s":"WORLD CONSMOHARISM FOUNDATION","n":[["WORLD CONSMOHARISM FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["994969564"],"z":["11753"]}}},
 {"s":"WORLD CONTRACTING","n":[["WORLD CONTRACTING INC",1],["WORLD CONTRACTING INC.",1],["World Contracting, Inc",1]],"d":[["WORLD CONTRACTING INC",1]],"x":{"sbs":{"r":1,"i":["17275"],"z":["11414"],"p":["MBE"]},"dol":{"r":2,"v":["dba","name"],"i":["24-64RQA-CR"],"z":["11414"]},"sca":{"r":1,"i":["WORLD CONTRACTING INC."],"z":["11414"]}}},
 {"s":"WORLD CORROSION ORGANIZATION","n":[["WORLD CORROSION ORGANIZATION",1]],"x":{"irs":{"r":1,"i":["711017436"],"z":["10116"]}}},

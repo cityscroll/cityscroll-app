@@ -10,19 +10,19 @@
     "land_default": {
       "path": "site/data/land_default_ulurp.json",
       "count_field": 40,
-      "generated_at": "2026-12-06T12:31:42.374Z",
-      "bytes": 72409,
-      "sha256": "01f10ae1022913b4946974cc62382fbb5067ea371d61a7f0bb722319374d8d40"
+      "generated_at": "2026-12-07T12:26:00.384Z",
+      "bytes": 72402,
+      "sha256": "9cfe66636352cc1e8a7433eda869f97ba7a7271c384c07e192b2c9aff8a83ef9"
     },
     "zap_bbl": {
       "path": "site/data/zap_bbl_warehouse_lookup.json",
       "phase": "WH-06",
       "dataset_id": "2iga-a6mk",
       "mode": "bulk_warehouse",
-      "materialized_at": "2026-12-06T12:48:50.153Z",
+      "materialized_at": "2026-12-07T12:44:00.212Z",
       "project_count": 24625,
       "bbl_row_count": 50918,
-      "sha256": "c3f97bd5f8da710fae820327f82214300f5c2cdf0674bc4f9a5924a21f6e62db"
+      "sha256": "7ba08fb919bc979b178e1b5747df8103a52551c9337993b77308d132f1aa14a9"
     },
     "mappluto_centroids": {
       "path": "site/data/bbl_mappluto_centroids_lookup.json",
@@ -35,7 +35,7 @@
     "property_observations": {
       "path": "site/data/property_domain_observations.json",
       "property_count": 133,
-      "sha256": "5cd30e7fb68075c54840ec21f60d9bc507486d23dff0ed23ef6472b0f50b4b22",
+      "sha256": "56c2451aa67b0436f6af712fcb8715d6d89e8c358ba67c92f35f436e21bd63b2",
       "consulted_for_mapping": false
     }
   },
@@ -58,7 +58,7 @@
     },
     "list_baseline": {
       "rows": 40,
-      "bytes": 72409
+      "bytes": 72402
     }
   },
   "unmapped_project_ids": [

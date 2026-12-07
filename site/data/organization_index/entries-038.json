@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":38,"first_ordinal":63983,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":38,"first_ordinal":63983,"entries":[
 {"s":"HAITIAN AMERICAN RESOURCES COMMITTEE","n":[["HAITIAN AMERICAN RESOURCES COMMITTEE",1]],"x":{"irs":{"r":1,"i":["923938815"],"z":["12207"]}}},
 {"s":"HAITIAN AMERICAN UNITED FOR CHANGE H A U C","n":[["HAITIAN AMERICAN UNITED FOR CHANGE H A U C INC",1]],"x":{"irs":{"r":1,"i":["262520684"],"z":["11779"]}}},
 {"s":"HAITIAN AMERICAN UNITED FOR PROGRESS","n":[["HAITIAN AMERICAN UNITED FOR PROGRESS INC.",1],["HAITIAN AMERICAN UNITED FOR PROGRESS, INC.",1]],"x":{"ocp":{"r":2,"a":92500,"l":"2005-08-22","i":["20050816002","20040323034"]}}},

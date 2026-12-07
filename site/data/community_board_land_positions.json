@@ -2,20 +2,20 @@
   "schema": "cityscroll.community_board_land_positions.v1",
   "method": "retained_board_identity_reverse_index_v1",
   "negative_rule": "A recorded position is one board's advisory recommendation on one application, read back from the identity the retained record already carries. It is never a decision on the project, never a count of meetings, and a recorded tally is the vote on the recommendation motion rather than a count of support for the development.",
-  "generated_at": "2026-12-06T12:31:42.374Z",
+  "generated_at": "2026-12-07T12:26:00.384Z",
   "source": {
     "publisher": "NYC Department of City Planning, Zoning Application Portal",
     "dataset_id": "hgx4-8ukb",
     "source_url": "https://data.cityofnewyork.us/d/hgx4-8ukb",
-    "observed_on": "2026-12-06T12:31:42.374Z"
+    "observed_on": "2026-12-07T12:26:00.384Z"
   },
   "counts": {
     "retained_projects": 40,
-    "projects_with_observed_recommendations": 11,
-    "board_recommendations": 9,
-    "board_positions": 9,
-    "boards_with_positions": 8,
-    "projects_with_board_positions": 9,
+    "projects_with_observed_recommendations": 12,
+    "board_recommendations": 10,
+    "board_positions": 10,
+    "boards_with_positions": 9,
+    "projects_with_board_positions": 10,
     "undated_board_recommendations": 0,
     "unsubmitted_board_recommendations": 0,
     "unresolved_board_recommendations": 0,
@@ -62,6 +62,32 @@
               "source_record_id": "e786c5d0-efca-f011-bbd3-001dd8070e6e"
             }
           ]
+        }
+      ]
+    },
+    "bronx-cb-03": {
+      "body_id": "bronx-cb-03",
+      "position_count": 1,
+      "project_count": 1,
+      "recorded_date_count": 1,
+      "positions": [
+        {
+          "project_id": "2026X0180",
+          "project_name": "1701 Boone Avenue Rezoning",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2026X0180",
+          "position": "Favorable",
+          "position_class": "favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-11-10",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 27,
+            "votes_against": 1,
+            "votes_abstain": 0
+          },
+          "source_record_id": "746415a4-2e81-f111-ab0f-001dd80ed938",
+          "other_positions": []
         }
       ]
     },
@@ -281,7 +307,23 @@
             "votes_abstain": 0
           },
           "source_record_id": "c20a55cc-e91d-ef11-9f89-001dd804efb7",
-          "other_positions": []
+          "other_positions": [
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "3ccc29da-e91d-ef11-9f8a-001dd804e106"
+            }
+          ]
         },
         {
           "project_id": "2023Q0125",

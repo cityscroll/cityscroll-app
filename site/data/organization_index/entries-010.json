@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":10,"first_ordinal":16546,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":10,"first_ordinal":16546,"entries":[
 {"s":"BENSONHURST REDEVELOPMENT","n":[["Bensonhurst Redevelopment Corporation",1]],"x":{"ocp":{"r":1,"a":34750,"l":"2004-05-03","i":["20040426004"]}}},
 {"s":"BENSONS CARES","n":[["BENSONS CARES INC",1]],"x":{"irs":{"r":1,"i":["464729112"],"z":["12065"]}}},
 {"s":"BENT ON LEARNING","n":[["BENT ON LEARNING",2],["BENT ON LEARNING INC",1]],"x":{"cbr":{"r":1,"a":150000,"l":"2025-08-05","i":["MA104020269674665"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["BENT ON LEARNING"]},"irs":{"r":1,"i":["542154416"],"z":["10004"]}}},

@@ -12,10 +12,10 @@
   "bbl_source": {
     "status": "present",
     "path": "site/data/zap_bbl_warehouse_lookup.json",
-    "materialized_at": "2026-12-06T12:48:50.153Z",
+    "materialized_at": "2026-12-07T12:44:00.212Z",
     "project_count": 24625,
     "bbl_row_count": 50918,
-    "sha256": "c3f97bd5f8da710fae820327f82214300f5c2cdf0674bc4f9a5924a21f6e62db"
+    "sha256": "7ba08fb919bc979b178e1b5747df8103a52551c9337993b77308d132f1aa14a9"
   },
   "by_project": {
     "2018X0438": {
@@ -17284,13 +17284,13 @@
   "sources": {
     "catalog": {
       "path": "site/data/land_project_catalog.json",
-      "content_id": "fnv1a32:b331e22e:243",
-      "sha256": "89de740bf8730754f5758ec3bae426b10f139b95cba9677380f7282fc476bce7"
+      "content_id": "fnv1a32:651414ae:243",
+      "sha256": "01f2d11965dad1858e500308b594aed6c14d39b628809ddfb287817acb38dce9"
     },
     "bbl_index": {
       "path": "site/data/zap_bbl_warehouse_lookup.json",
       "status": "present",
-      "sha256": "c3f97bd5f8da710fae820327f82214300f5c2cdf0674bc4f9a5924a21f6e62db"
+      "sha256": "7ba08fb919bc979b178e1b5747df8103a52551c9337993b77308d132f1aa14a9"
     },
     "parcel_geography": {
       "path": "site/data/parcel-geography/manifest.json",
@@ -17302,14 +17302,14 @@
         "nta2020": "26B",
         "police_precinct": "26B"
       },
-      "sha256": "062b2923d1ddb86f5db88501b14c9784ad827f53c9d8d74f4474b234da28c1ee"
+      "sha256": "0e38e61d46a7f268e8de1807554b1f997deb721fec21589d0aa42b41a5a34d4f"
     }
   },
   "source_dates": {
-    "catalog_content_id": "fnv1a32:b331e22e:243",
+    "catalog_content_id": "fnv1a32:651414ae:243",
     "catalog_materialized_at": "2026-12-04T15:50:19.524Z",
-    "catalog_generated_at": "2026-12-06T12:31:42.374Z",
-    "bbl_materialized_at": "2026-12-06T12:48:50.153Z",
+    "catalog_generated_at": "2026-12-07T12:26:00.384Z",
+    "bbl_materialized_at": "2026-12-07T12:44:00.212Z",
     "parcel_coordinate_vintage": "pluto_25v4",
     "boundary_vintages": {
       "borough": "2026-05-26",
@@ -17321,8 +17321,8 @@
   },
   "generation": {
     "derivation": "node tools/build_land_place_membership.mjs",
-    "content_id": "fnv1a32:065b196b:243",
-    "id": "6ada40652a0c029d770e710fec42fdaede00e43a64c2f00a99f6300c232e36b4",
+    "content_id": "fnv1a32:9cd7a09f:243",
+    "id": "3fdd99f8b3be8e689cf76084c1c5d563c04e91abb87de15d63ef7290df1e6061",
     "built_at": "2026-12-04T15:50:19.524Z"
   }
 }

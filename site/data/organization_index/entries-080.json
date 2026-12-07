@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":80,"first_ordinal":135181,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":80,"first_ordinal":135181,"entries":[
 {"s":"ST PATRICK S CHURCH","n":[["ST PATRICK'S CHURCH",1]],"x":{"cbr":{"r":1,"a":99375,"l":"2025-04-03","i":["CT126020258805844"],"m":["Non-M/WBE"]}}},
 {"s":"ST PATRICK SOCIETY OF BROOKLYN","n":[["ST PATRICK SOCIETY OF BROOKLYN INC",1]],"x":{"irs":{"r":1,"i":["800511927"],"z":["11209"]}}},
 {"s":"ST PATRICK-ST ANTHONY","n":[["ST PATRICK-ST ANTHONY",1]],"x":{"irs":{"r":1,"i":["150532307"],"z":["13319"]}}},

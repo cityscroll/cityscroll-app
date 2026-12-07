@@ -1,8 +1,8 @@
 {
   "schema": "cityscroll.analytics_first_payment_timing.v1",
-  "generated_at": "2026-12-06T12:14:49.504Z",
-  "snapshot_date": "2026-12-06T12:14:49.504Z",
-  "contracts_snapshot_date": "2026-12-06",
+  "generated_at": "2026-12-07T12:13:10.183Z",
+  "snapshot_date": "2026-12-07T12:13:10.183Z",
+  "contracts_snapshot_date": "2026-12-07",
   "population_definition": "Registered Checkbook expense contracts whose start date falls inside the retained payment years (2025-07-01 to 2026-06-30), one row per exact prime contract id.",
   "first_payment_definition": "The earliest issue date of a positive check amount recorded against the exact contract id. Reversals and zero amounts are not payments.",
   "measured_from": "The contract start date published by Checkbook, not the date work began.",
@@ -35,11 +35,11 @@
   ],
   "min_contracts_for_median": 10,
   "population": {
-    "registered_contracts_read": 30363,
+    "registered_contracts_read": 30364,
     "measured_contracts": 10603,
     "excluded": {
       "start_before_payment_years": 14124,
-      "start_after_payment_years": 5636,
+      "start_after_payment_years": 5637,
       "missing_start_date": 0,
       "missing_contract_id": 0,
       "duplicate_contract_id": 0

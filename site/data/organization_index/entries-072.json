@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"27a14f50d787ebc9","shard":72,"first_ordinal":121467,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":72,"first_ordinal":121467,"entries":[
 {"s":"RFRS RADIOLOGY","n":[["RFRS RADIOLOGY, PC",3],["RFRS RADIOLOGY  PC",1]],"x":{"ocp":{"r":3,"a":3172989.2,"l":"2014-12-03","i":["20141125021","20130430013","20060612032"]},"dbe":{"r":1,"i":["RFRS RADIOLOGY  PC"]}}},
 {"s":"RFRS RADIOLOGY P C","n":[["RFRS RADIOLOGY, P.C.",2]],"x":{"ocp":{"r":2,"a":331364,"l":"2013-05-02","i":["20130425013","20120409003"]}}},
 {"s":"RFRS RADIOLOGY PC DBA BRIGHTVIEW RADIOLOGY","n":[["RFRS Radiology, PC dba Brightview Radiology",1]],"x":{"ocp":{"r":1,"a":2053248.2,"l":"2019-04-26","i":["20190419025"]}}},

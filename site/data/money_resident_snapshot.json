@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "delivery_tier": "resident-snapshot",
-  "generated_at": "2026-12-06T12:38:53.992Z",
+  "generated_at": "2026-12-07T12:33:51.534Z",
   "source_vintages": {
-    "default_open": "2026-12-06T12:38:11.285Z",
+    "default_open": "2026-12-07T12:33:04.951Z",
     "domain_observations": "2026-08-03T22:31:10.617Z",
-    "award_warehouse": "2026-12-06T12:38:53.992Z"
+    "award_warehouse": "2026-12-07T12:33:51.534Z"
   },
   "count": 379,
   "rows": [

@@ -1,9 +1,9 @@
 {
   "schema": "cityscroll.notice_procurement_subjects.v1",
   "version": 1,
-  "generated_at": "2026-12-06T12:14:40.593Z",
+  "generated_at": "2026-12-07T12:13:04.396Z",
   "method": "compatibility.city_record_notice_hrefs",
-  "source_model_fingerprint": "1810705d68683f9b7ca78ed5f6f7fced00505b743b2df67ddf42894e1764721c",
+  "source_model_fingerprint": "7d49351ad422fc3b456670c2ea05de48765553449790528becee835bedbc4104",
   "counts": {
     "notices": 12947,
     "subject_links": 12947

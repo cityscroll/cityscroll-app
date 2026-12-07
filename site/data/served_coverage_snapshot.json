@@ -53,7 +53,7 @@
   ],
   "evidence_vintage": {
     "oldest": "2026-05-26T00:00:00.000Z",
-    "newest": "2026-12-06T12:57:40.622Z"
+    "newest": "2026-12-07T12:52:04.180Z"
   },
   "domains": [
     {
@@ -69,15 +69,15 @@
           "source_id": null,
           "source_name": null,
           "state": "measured",
-          "value": 20639,
-          "evidence_vintage": "2026-12-06T12:14:40.593Z",
+          "value": 20643,
+          "evidence_vintage": "2026-12-07T12:13:04.396Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single",
           "sources": [
             {
               "source_id": "checkbook-contracts",
               "source_name": "Checkbook NYC registered contracts",
-              "served_records": 9474,
+              "served_records": 9479,
               "state": "measured"
             },
             {
@@ -139,8 +139,8 @@
           "source_id": "checkbook-contracts",
           "source_name": "Checkbook NYC registered contracts",
           "state": "measured",
-          "value": 30363,
-          "evidence_vintage": "2026-12-06T00:00:00.000Z",
+          "value": 30364,
+          "evidence_vintage": "2026-12-07T00:00:00.000Z",
           "vintage_field": "snapshot_date",
           "vintage_basis": "single"
         },
@@ -154,7 +154,7 @@
           "source_name": "Checkbook NYC spending transactions",
           "state": "measured",
           "value": 28608,
-          "evidence_vintage": "2026-12-06T12:14:49.504Z",
+          "evidence_vintage": "2026-12-07T12:13:10.183Z",
           "vintage_field": "snapshot_date",
           "vintage_basis": "single"
         },
@@ -203,7 +203,7 @@
           "source_name": "NYC OATH trial calendar",
           "state": "measured",
           "value": 133,
-          "evidence_vintage": "2026-12-06T12:38:52.371Z",
+          "evidence_vintage": "2026-12-07T12:34:05.096Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single"
         },
@@ -217,7 +217,7 @@
           "source_name": "Community board and borough president minutes",
           "state": "measured",
           "value": 938,
-          "evidence_vintage": "2026-12-06T12:26:25.002Z",
+          "evidence_vintage": "2026-12-07T12:20:33.035Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single"
         },
@@ -252,7 +252,7 @@
           "source_name": "NYC Council Members (1999 to Present)",
           "state": "measured",
           "value": 215,
-          "evidence_vintage": "2026-12-06T12:39:11.761Z",
+          "evidence_vintage": "2026-12-07T12:34:05.676Z",
           "vintage_field": "retrieved_at",
           "vintage_basis": "single"
         },
@@ -266,7 +266,7 @@
           "source_name": "NYC Council Members (1999 to Present)",
           "state": "measured",
           "value": 1373,
-          "evidence_vintage": "2026-12-06T12:39:11.761Z",
+          "evidence_vintage": "2026-12-07T12:34:05.676Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single"
         },
@@ -327,8 +327,8 @@
           "source_id": "zap-api-outcomes",
           "source_name": "Zoning Application Portal — project outcomes (Planning Labs API)",
           "state": "measured",
-          "value": 100,
-          "evidence_vintage": "2026-12-06T12:37:17.513Z",
+          "value": 105,
+          "evidence_vintage": "2026-12-07T12:31:45.823Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single"
         }
@@ -367,8 +367,8 @@
           "source_id": "city-record",
           "source_name": "City Record Online",
           "state": "measured",
-          "value": 90,
-          "evidence_vintage": "2026-12-06T12:57:40.622Z",
+          "value": 87,
+          "evidence_vintage": "2026-12-07T12:52:04.180Z",
           "vintage_field": "retrieved_at",
           "vintage_basis": "single"
         }
@@ -408,7 +408,7 @@
           "source_name": "Annual Examination Schedule",
           "state": "measured",
           "value": 226,
-          "evidence_vintage": "2026-12-06T00:00:00.000Z",
+          "evidence_vintage": "2026-12-07T00:00:00.000Z",
           "vintage_field": "sources_retrieved_as_of",
           "vintage_basis": "single"
         }

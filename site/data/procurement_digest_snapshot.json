@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.procurement_digest_snapshot.v1",
-  "generated_at": "2026-12-06T12:14:40.593Z",
-  "row_count": 7954,
+  "generated_at": "2026-12-07T12:13:04.396Z",
+  "row_count": 7958,
   "rows": [
     {
       "procurement_id": "procurement:contract:8000000863",
@@ -236802,6 +236802,111 @@
       "type_of_notice_description": null
     },
     {
+      "procurement_id": "procurement:contract:CT184620278804063",
+      "digest_id": "procurement:contract:CT184620278804063",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT184620278804063",
+      "short_title": "To Purchase Flags, Banners and Display Accessories",
+      "agency_name": "Department of Parks and Recreation",
+      "vendor_name": "K D KANOPY",
+      "contract_amount": 11647,
+      "start_date": "2026-12-04",
+      "pin": "84627C0336001",
+      "contract_id": "CT184620278804063",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:CT184620278804063:checkbook_contracts:contract:registered:CT184620278804063:K D KANOPY:prime-vendor:2026-12-04:registered",
+          "state": "registered",
+          "effective_at": "2026-12-04",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:CT184620278804063:K D KANOPY:prime-vendor:2026-12-04",
+          "source_receipt_ref": "materialized:contract:registered:CT184620278804063:K D KANOPY:prime-vendor:2026-12-04",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT184620278804063"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
+      "procurement_id": "procurement:contract:CT184620278804066",
+      "digest_id": "procurement:contract:CT184620278804066",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT184620278804066",
+      "short_title": "Tools for Climbers and Pruners Apprentice Program",
+      "agency_name": "Department of Parks and Recreation",
+      "vendor_name": "LIFFCO INC",
+      "contract_amount": 19581.09,
+      "start_date": "2026-12-04",
+      "pin": "84627C0321001",
+      "contract_id": "CT184620278804066",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:CT184620278804066:checkbook_contracts:contract:registered:CT184620278804066:LIFFCO INC:prime-vendor:2026-12-04:registered",
+          "state": "registered",
+          "effective_at": "2026-12-04",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:CT184620278804066:LIFFCO INC:prime-vendor:2026-12-04",
+          "source_receipt_ref": "materialized:contract:registered:CT184620278804066:LIFFCO INC:prime-vendor:2026-12-04",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT184620278804066"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
+      "procurement_id": "procurement:contract:CT184620278804067",
+      "digest_id": "procurement:contract:CT184620278804067",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT184620278804067",
+      "short_title": "To Purchase Branded Apparel For NYC Parks Store",
+      "agency_name": "Department of Parks and Recreation",
+      "vendor_name": "JOANNE FRANKLIN INC",
+      "contract_amount": 14566.85,
+      "start_date": "2026-12-04",
+      "pin": "84627C0344001",
+      "contract_id": "CT184620278804067",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:CT184620278804067:checkbook_contracts:contract:registered:CT184620278804067:JOANNE FRANKLIN INC:prime-vendor:2026-12-04:registered",
+          "state": "registered",
+          "effective_at": "2026-12-04",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:CT184620278804067:JOANNE FRANKLIN INC:prime-vendor:2026-12-04",
+          "source_receipt_ref": "materialized:contract:registered:CT184620278804067:JOANNE FRANKLIN INC:prime-vendor:2026-12-04",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT184620278804067"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
       "procurement_id": "procurement:contract:CT185020228802305",
       "digest_id": "procurement:contract:CT185020228802305",
       "canonical_href": "/procurements/procurement%3Acontract%3ACT185020228802305",
@@ -240127,6 +240232,41 @@
           "source_receipt_ref": "materialized:contract:registered:CT185020278803527:NEW YORK BLOOD CENTER INC:prime-vendor:2026-11-12",
           "publisher_state": "registered",
           "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT185020278803527"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
+      "procurement_id": "procurement:contract:CT185020278803805",
+      "digest_id": "procurement:contract:CT185020278803805",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACT185020278803805",
+      "short_title": "12th Avenue Accessibility Improvements",
+      "agency_name": "Department of Design and Construction",
+      "vendor_name": "JRCRUZ CORP",
+      "contract_amount": 21380504.04,
+      "start_date": "2026-12-01",
+      "pin": "85025B0051001",
+      "contract_id": "CT185020278803805",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:CT185020278803805:checkbook_contracts:contract:registered:CT185020278803805:JRCRUZ CORP:prime-vendor:2026-12-01:registered",
+          "state": "registered",
+          "effective_at": "2026-12-01",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:CT185020278803805:JRCRUZ CORP:prime-vendor:2026-12-01",
+          "source_receipt_ref": "materialized:contract:registered:CT185020278803805:JRCRUZ CORP:prime-vendor:2026-12-01",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT185020278803805"
         }
       ],
       "type_of_notice_description": null
@@ -256710,41 +256850,6 @@
       "type_of_notice_description": null
     },
     {
-      "procurement_id": "procurement:contract:CTA181920267202806",
-      "digest_id": "procurement:contract:CTA181920267202806",
-      "canonical_href": "/procurements/procurement%3Acontract%3ACTA181920267202806",
-      "short_title": "X-ray for Radiology Renovation",
-      "agency_name": "Health and Hospitals Corporation",
-      "vendor_name": "NK ARCHITECTS PA",
-      "contract_amount": 188927,
-      "start_date": "2025-12-29",
-      "pin": null,
-      "contract_id": "CTA181920267202806",
-      "procurement_stages": [
-        "registered"
-      ],
-      "primary_stage": "registered",
-      "source_systems": [
-        "checkbook_contracts"
-      ],
-      "process_states": [
-        "registered"
-      ],
-      "process_events": [
-        {
-          "event_id": "procurement:contract:CTA181920267202806:checkbook_contracts:contract:registered:CTA181920267202806:NK ARCHITECTS PA:prime-vendor:2025-12-29:registered",
-          "state": "registered",
-          "effective_at": "2025-12-29",
-          "source_system": "checkbook_contracts",
-          "source_observation_ref": "checkbook_contracts:contract:registered:CTA181920267202806:NK ARCHITECTS PA:prime-vendor:2025-12-29",
-          "source_receipt_ref": "materialized:contract:registered:CTA181920267202806:NK ARCHITECTS PA:prime-vendor:2025-12-29",
-          "publisher_state": "registered",
-          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CTA181920267202806"
-        }
-      ],
-      "type_of_notice_description": null
-    },
-    {
       "procurement_id": "procurement:contract:CTA181920267205281",
       "digest_id": "procurement:contract:CTA181920267205281",
       "canonical_href": "/procurements/procurement%3Acontract%3ACTA181920267205281",
@@ -262130,6 +262235,41 @@
           "source_receipt_ref": "materialized:contract:registered:CTA184620278803470:CENTRAL PARK CONSERVANCY INC:prime-vendor:2026-11-13",
           "publisher_state": "registered",
           "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CTA184620278803470"
+        }
+      ],
+      "type_of_notice_description": null
+    },
+    {
+      "procurement_id": "procurement:contract:CTA184620278803569",
+      "digest_id": "procurement:contract:CTA184620278803569",
+      "canonical_href": "/procurements/procurement%3Acontract%3ACTA184620278803569",
+      "short_title": "R142-125M Mariners Marsh Phase 1 Trail- Engineering Design",
+      "agency_name": "Department of Parks and Recreation",
+      "vendor_name": "MG MCLAREN ENGINEERING AND LAND SURVEYING PC",
+      "contract_amount": 567000,
+      "start_date": "2026-11-20",
+      "pin": "84627Z0029001",
+      "contract_id": "CTA184620278803569",
+      "procurement_stages": [
+        "registered"
+      ],
+      "primary_stage": "registered",
+      "source_systems": [
+        "checkbook_contracts"
+      ],
+      "process_states": [
+        "registered"
+      ],
+      "process_events": [
+        {
+          "event_id": "procurement:contract:CTA184620278803569:checkbook_contracts:contract:registered:CTA184620278803569:MG MCLAREN ENGINEERING AND LAND SURVEYING PC:prime-vendor:2026-11-20:registered",
+          "state": "registered",
+          "effective_at": "2026-11-20",
+          "source_system": "checkbook_contracts",
+          "source_observation_ref": "checkbook_contracts:contract:registered:CTA184620278803569:MG MCLAREN ENGINEERING AND LAND SURVEYING PC:prime-vendor:2026-11-20",
+          "source_receipt_ref": "materialized:contract:registered:CTA184620278803569:MG MCLAREN ENGINEERING AND LAND SURVEYING PC:prime-vendor:2026-11-20",
+          "publisher_state": "registered",
+          "evidence_href": "https://www.checkbooknyc.com/smart_search/citywide?search_term=CTA184620278803569"
         }
       ],
       "type_of_notice_description": null

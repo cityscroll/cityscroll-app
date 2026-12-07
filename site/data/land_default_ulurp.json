@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "delivery_tier": "inline-at-build",
-  "generated_at": "2026-12-06T12:31:42.374Z",
+  "generated_at": "2026-12-07T12:26:00.384Z",
   "source": {
     "name": "Zoning Application Portal projects (Open Data)",
     "dataset": "hgx4-8ukb",
@@ -1268,9 +1268,9 @@
         "filled": true,
         "stage_observation": {
           "source_system": "zap_project_api",
-          "observed_at": "2026-11-06T08:00:39.024Z"
+          "observed_at": "2026-12-07T08:00:58.282Z"
         },
-        "generated_at": "2026-11-06T08:00:39.024Z",
+        "generated_at": "2026-12-07T08:00:58.282Z",
         "open_data": {
           "project_id": "2026X0180",
           "public_status": "In Public Review",
@@ -1283,7 +1283,7 @@
           "source_observation": {
             "source_system": "zap_projects_open_data",
             "observation_status": "observed",
-            "observed_at": "2026-11-06T08:00:10.301Z"
+            "observed_at": "2026-11-10T08:01:05.883Z"
           },
           "lookup_path": "warehouse"
         },
@@ -1332,9 +1332,9 @@
         "filled": true,
         "stage_observation": {
           "source_system": "zap_project_api",
-          "observed_at": "2026-11-06T08:00:44.280Z"
+          "observed_at": "2026-12-07T08:00:58.562Z"
         },
-        "generated_at": "2026-11-06T08:00:44.280Z",
+        "generated_at": "2026-12-07T08:00:58.562Z",
         "open_data": {
           "project_id": "2023Q0177",
           "public_status": "In Public Review",
@@ -1347,7 +1347,7 @@
           "source_observation": {
             "source_system": "zap_projects_open_data",
             "observation_status": "observed",
-            "observed_at": "2026-11-06T08:00:10.301Z"
+            "observed_at": "2026-11-10T08:01:05.883Z"
           },
           "lookup_path": "warehouse"
         },
@@ -1396,7 +1396,7 @@
       },
       "2024M0193": {
         "project_id": "2024M0193",
-        "public_status": "In Public Review",
+        "public_status": "Completed",
         "portal_url": "https://zap.planning.nyc.gov/projects/2024M0193",
         "join": {
           "matched": true,
@@ -1406,9 +1406,9 @@
         "filled": true,
         "stage_observation": {
           "source_system": "zap_project_api",
-          "observed_at": "2026-11-06T08:01:05.706Z"
+          "observed_at": "2026-12-07T08:01:03.806Z"
         },
-        "generated_at": "2026-11-06T08:01:05.706Z",
+        "generated_at": "2026-12-07T08:01:03.806Z",
         "open_data": {
           "project_id": "2024M0193",
           "public_status": "In Public Review",
@@ -1421,7 +1421,7 @@
           "source_observation": {
             "source_system": "zap_projects_open_data",
             "observation_status": "observed",
-            "observed_at": "2026-11-06T08:00:10.301Z"
+            "observed_at": "2026-11-10T08:01:05.883Z"
           },
           "lookup_path": "warehouse"
         },
@@ -1731,9 +1731,9 @@
         "filled": true,
         "stage_observation": {
           "source_system": "zap_project_api",
-          "observed_at": "2026-11-06T08:01:19.572Z"
+          "observed_at": "2026-12-07T08:01:24.433Z"
         },
-        "generated_at": "2026-11-06T08:01:19.572Z",
+        "generated_at": "2026-12-07T08:01:24.433Z",
         "open_data": {
           "project_id": "2025Q0247",
           "public_status": "In Public Review",
@@ -1746,7 +1746,7 @@
           "source_observation": {
             "source_system": "zap_projects_open_data",
             "observation_status": "observed",
-            "observed_at": "2026-11-06T08:00:10.301Z"
+            "observed_at": "2026-11-10T08:01:05.883Z"
           },
           "lookup_path": "warehouse"
         },
