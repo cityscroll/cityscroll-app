@@ -72,6 +72,11 @@ contracts. Do not turn it into a delivery log, roadmap, module inventory, or car
 - Keep resident copy plain-language and source-honest. Implementation field names, debug states,
   and reconciliation prose belong behind explicit evidence/details affordances, not in default
   resident content.
+- **Do not Flesch–Kincaid-chop human-authored copy:** The reading-level ratchet targets dense
+  civic/bureaucratic records and generated summaries. Short hero/landing copy
+  (`site/start/index.html`), `/about` (`site/about.html`), and prose reasonably inferred to be
+  human-written are exempt from mechanical Flesch–Kincaid grade-7 rewriting — never break natural
+  sentences into choppy 5-word fragments to chase a numeric grade score.
 
 ## Editing and verification
 

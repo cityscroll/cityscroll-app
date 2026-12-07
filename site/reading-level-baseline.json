@@ -1,10 +1,5 @@
 {
   "entries": {
-    "about.html": {
-      "formula": "flesch_kincaid_grade",
-      "grade": 6.689099735313178,
-      "language": "en"
-    },
     "api.html": {
       "formula": "flesch_kincaid_grade",
       "grade": 9.870537160972173,
