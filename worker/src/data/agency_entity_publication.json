@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.agency_entity_publication.v1",
   "method": "agency_entity_publication_v1",
-  "generated_at": "2026-12-07T12:13:04.396Z",
+  "generated_at": "2026-12-07T20:16:08.463Z",
   "sources": [
     {
       "system": "nyc_open_data",

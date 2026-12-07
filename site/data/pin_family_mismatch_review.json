@@ -3,7 +3,7 @@
   "version": "pin_family_mismatch_review_v1",
   "title": "PIN-family Checkbook ↔ PASSPort contract-id mismatches",
   "observed_on": "2026-12-07",
-  "generated_at": "2026-12-07T12:13:04.396Z",
+  "generated_at": "2026-12-07T20:16:08.463Z",
   "sources": {
     "crosswalk": "site/data/passport_checkbook_crosswalk.json",
     "spine": "site/data/procurement_spine_sources.json"

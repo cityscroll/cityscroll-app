@@ -2,7 +2,7 @@
   "schema": "cityscroll.process_conformance.v1",
   "method": "mandate_expected_vs_observed_v1",
   "iteration": "v1",
-  "generated_at": "2026-08-11T21:12:40.677Z|2026-12-04T15:50:19.524Z|2026-12-05T03:37:14.935Z|2026-12-07T12:33:51.534Z|2026-12-07T12:53:05.943Z",
+  "generated_at": "2026-08-11T21:12:40.677Z|2026-12-04T15:50:19.524Z|2026-12-05T03:37:14.935Z|2026-12-07T12:33:51.534Z|2026-12-07T20:17:53.770Z",
   "as_of": "2026-12-07",
   "copy": {
     "lead": "Mandates set by law, alongside public records that show a related filing when one is found."
@@ -12841,7 +12841,7 @@
         }
       },
       "share_path": "/agencies/citywide-administrative-services/#mandates-conformance",
-      "candidate_corpus_size": 11,
+      "candidate_corpus_size": 10,
       "observations": {
         "59865-002": {
           "status": "expected_not_yet_observed",

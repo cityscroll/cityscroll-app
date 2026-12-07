@@ -1,10 +1,10 @@
 {
   "schema": "cityscroll.shared_procurement_read_model.v1",
   "version": 1,
-  "generated_at": "2026-12-07T12:13:04.396Z",
+  "generated_at": "2026-12-07T20:16:08.463Z",
   "freshness": {
-    "generated_at": "2026-12-07T12:13:04.396Z",
-    "checked_at": "2026-12-07T12:13:04.396Z",
+    "generated_at": "2026-12-07T20:16:08.463Z",
+    "checked_at": "2026-12-07T20:16:08.463Z",
     "sources": {
       "passport_public_contracts": "available",
       "passport_public_rfx": "available",
@@ -24,7 +24,7 @@
       "source_system": "passport_public_contracts",
       "status": "available",
       "available": true,
-      "generated_at": "2026-12-07T12:13:04.396Z",
+      "generated_at": "2026-12-07T20:16:08.463Z",
       "row_count": 12795,
       "reason": null
     },
@@ -32,7 +32,7 @@
       "source_system": "passport_public_rfx",
       "status": "available",
       "available": true,
-      "generated_at": "2026-12-07T12:13:04.396Z",
+      "generated_at": "2026-12-07T20:16:08.463Z",
       "row_count": 0,
       "reason": null
     },
@@ -40,7 +40,7 @@
       "source_system": "checkbook_contracts",
       "status": "available",
       "available": true,
-      "generated_at": "2026-12-07T12:13:04.396Z",
+      "generated_at": "2026-12-07T20:16:08.463Z",
       "row_count": 9479,
       "reason": null
     },
@@ -48,7 +48,7 @@
       "source_system": "checkbook_nycha_contracts",
       "status": "available",
       "available": true,
-      "generated_at": "2026-12-07T12:13:04.396Z",
+      "generated_at": "2026-12-07T20:16:08.463Z",
       "row_count": 1,
       "reason": null
     },
@@ -56,7 +56,7 @@
       "source_system": "checkbook_spending",
       "status": "available",
       "available": true,
-      "generated_at": "2026-12-07T12:13:04.396Z",
+      "generated_at": "2026-12-07T20:16:08.463Z",
       "row_count": 0,
       "reason": null
     },
@@ -64,7 +64,7 @@
       "source_system": "nys_contract_reporter",
       "status": "available",
       "available": true,
-      "generated_at": "2026-12-07T12:13:04.396Z",
+      "generated_at": "2026-12-07T20:16:08.463Z",
       "row_count": 1,
       "reason": null
     },
@@ -72,7 +72,7 @@
       "source_system": "mta_current_opportunities",
       "status": "available",
       "available": true,
-      "generated_at": "2026-12-07T12:13:04.396Z",
+      "generated_at": "2026-12-07T20:16:08.463Z",
       "row_count": 1,
       "reason": null
     },
@@ -80,7 +80,7 @@
       "source_system": "mta_bid_results",
       "status": "available",
       "available": true,
-      "generated_at": "2026-12-07T12:13:04.396Z",
+      "generated_at": "2026-12-07T20:16:08.463Z",
       "row_count": 1,
       "reason": null
     },
@@ -88,7 +88,7 @@
       "source_system": "mta_annual_contracts",
       "status": "available",
       "available": true,
-      "generated_at": "2026-12-07T12:13:04.396Z",
+      "generated_at": "2026-12-07T20:16:08.463Z",
       "row_count": 1,
       "reason": null
     },
@@ -96,7 +96,7 @@
       "source_system": "mta_cd_awards",
       "status": "available",
       "available": true,
-      "generated_at": "2026-12-07T12:13:04.396Z",
+      "generated_at": "2026-12-07T20:16:08.463Z",
       "row_count": 1,
       "reason": null
     },
@@ -104,7 +104,7 @@
       "source_system": "city_record",
       "status": "available",
       "available": true,
-      "generated_at": "2026-12-07T12:13:04.396Z",
+      "generated_at": "2026-12-07T20:16:08.463Z",
       "row_count": 12989,
       "reason": null
     }
@@ -192908,11 +192908,11 @@
   },
   "coherence_receipt": {
     "schema": "cityscroll.procurement_index_coherence.v1",
-    "source_model_fingerprint": "7d49351ad422fc3b456670c2ea05de48765553449790528becee835bedbc4104",
-    "generated_at": "2026-12-07T12:13:04.396Z",
+    "source_model_fingerprint": "7a41a56721d9eb745977ec156fba0e643e2714ea834d909228c95326a2468387",
+    "generated_at": "2026-12-07T20:16:08.463Z",
     "selected_row_count": 35269,
     "artifact_hashes": {
-      "shared_procurement_read_model": "b28580c2ba2f0620fd40568393355f2a949d21a68d52e4e3873ec68566e8645f",
+      "shared_procurement_read_model": "2db9f932efbf864b87997ca10dd728127f61cc5a167861bb35f143a67adeb5da",
       "keyword_search_procurements": "9482cc0d873efa36fd5805042a09094b5ac03928a37e4086b2b22bcda435acb0"
     }
   },
@@ -213678,7 +213678,7 @@
     "path": "data/notice_procurement_subjects_lookup.json",
     "notice_count": 12947,
     "subject_link_count": 12947,
-    "source_model_fingerprint": "7d49351ad422fc3b456670c2ea05de48765553449790528becee835bedbc4104"
+    "source_model_fingerprint": "7a41a56721d9eb745977ec156fba0e643e2714ea834d909228c95326a2468387"
   },
   "observation_order": [
     "checkbook_contracts:contract:registered:CT100220261406692:NEW YORK STATE ASSOCIATION OF COUNTIES:prime-vendor:2025-12-03",

@@ -3,7 +3,7 @@
   "phase": "cross-domain-object-links",
   "title": "Entity intelligence — cross-domain object links",
   "version": "cross_domain_object_link_v2",
-  "generated_at": "2026-12-07T12:53:05.943Z",
+  "generated_at": "2026-12-07T20:17:53.770Z",
   "observation_count": 3454,
   "entity_count": 200,
   "multi_domain_count": 31,
@@ -17101,6 +17101,26 @@
           "layer": "cross_domain_object_link_v2"
         },
         {
+          "type": "hosts_meeting",
+          "from": "notice:20261006029",
+          "to": "agency:id:transportation",
+          "domain": "meetings",
+          "confidence": "strong",
+          "method": "agency_canonical_v1",
+          "method_version": "1",
+          "provenance": {
+            "source_system": "city_record",
+            "source_record_id": "city_record:20261006029",
+            "source_fields": [
+              "agency_name"
+            ],
+            "basis": "meetings_agency_name",
+            "observed_at": "2026-11-09T10:00:00.000",
+            "input_value": "Transportation"
+          },
+          "layer": "cross_domain_object_link_v2"
+        },
+        {
           "type": "issued_rule",
           "from": "notice:20261006029",
           "to": "agency:id:transportation",
@@ -17355,7 +17375,7 @@
         "domains_not_yet_ingested": 0,
         "domains_empty": 3,
         "total_linked_objects": 19,
-        "link_count": 136,
+        "link_count": 137,
         "join_key_link_count": 63,
         "cross_spine_shadow_count": 0,
         "coverage_rate": 0.5714285714285714
@@ -39930,10 +39950,10 @@
               "method": "agency_canonical_v1"
             },
             {
-              "subject_ref": "notice:20260810007",
+              "subject_ref": "notice:20260811002",
               "domain": "rules",
               "object_kind": "rule",
-              "label": "DCWP NOH Rules Relating to Amendment of Debt Collectors Rule Effective Date",
+              "label": "DCWP NOA Self-Storage Facilities and Storage Warehouses",
               "when": "2026-08-18T00:00:00.000",
               "amount": null,
               "public_status": null,
@@ -39941,16 +39961,16 @@
               "contract_id": null,
               "document_id": null,
               "project_id": null,
-              "request_id": "20260810007",
+              "request_id": "20260811002",
               "event_id": null,
               "ulurp_numbers": null,
               "bbls": null,
               "root_ref": "agency:id:consumer-and-worker-protection",
               "root_kind": "agency",
-              "href": "#notice/20260810007",
+              "href": "#notice/20260811002",
               "provenance": {
                 "source_system": "city_record",
-                "source_record_id": "city_record:20260810007",
+                "source_record_id": "city_record:20260811002",
                 "source_fields": [
                   "agency_name"
                 ],
@@ -74903,26 +74923,6 @@
         },
         {
           "type": "hosts_meeting",
-          "from": "notice:20261002028",
-          "to": "agency:id:citywide-administrative-services",
-          "domain": "meetings",
-          "confidence": "strong",
-          "method": "agency_canonical_v1",
-          "method_version": "1",
-          "provenance": {
-            "source_system": "city_record",
-            "source_record_id": "city_record:20261002028",
-            "source_fields": [
-              "agency_name"
-            ],
-            "basis": "meetings_agency_name",
-            "observed_at": "2026-11-10T10:00:00.000",
-            "input_value": "Citywide Administrative Services"
-          },
-          "layer": "cross_domain_object_link_v2"
-        },
-        {
-          "type": "hosts_meeting",
           "from": "notice:20261014038",
           "to": "agency:id:citywide-administrative-services",
           "domain": "meetings",
@@ -75116,7 +75116,7 @@
         "domains_not_yet_ingested": 0,
         "domains_empty": 5,
         "total_linked_objects": 12,
-        "link_count": 286,
+        "link_count": 285,
         "join_key_link_count": 165,
         "cross_spine_shadow_count": 0,
         "coverage_rate": 0.2857142857142857
@@ -283845,39 +283845,6 @@
               "method": "agency_canonical_v1"
             },
             {
-              "subject_ref": "notice:20261118007",
-              "domain": "meetings",
-              "object_kind": "hearing",
-              "label": "Bronx Borough President Public Hearing Notice \u001a ELURP Application: HPD 260002 PPX \u001a The Stemma (HPD ELURP)",
-              "when": "2026-12-01T10:00:00.000",
-              "amount": null,
-              "public_status": null,
-              "pin": null,
-              "contract_id": null,
-              "document_id": null,
-              "project_id": null,
-              "request_id": "20261118007",
-              "event_id": null,
-              "ulurp_numbers": null,
-              "bbls": null,
-              "root_ref": "agency:id:borough-president-bronx",
-              "root_kind": "agency",
-              "href": "#notice/20261118007",
-              "provenance": {
-                "source_system": "city_record",
-                "source_record_id": "city_record:20261118007",
-                "source_fields": [
-                  "agency_name"
-                ],
-                "basis": "meetings_agency_name",
-                "observed_at": "2026-12-01T10:00:00.000",
-                "input_value": "Borough President - Bronx"
-              },
-              "link_type": "hosts_meeting",
-              "confidence": "strong",
-              "method": "agency_canonical_v1"
-            },
-            {
               "subject_ref": "notice:20261118006",
               "domain": "meetings",
               "object_kind": "hearing",
@@ -283899,6 +283866,39 @@
               "provenance": {
                 "source_system": "city_record",
                 "source_record_id": "city_record:20261118006",
+                "source_fields": [
+                  "agency_name"
+                ],
+                "basis": "meetings_agency_name",
+                "observed_at": "2026-12-01T10:00:00.000",
+                "input_value": "Borough President - Bronx"
+              },
+              "link_type": "hosts_meeting",
+              "confidence": "strong",
+              "method": "agency_canonical_v1"
+            },
+            {
+              "subject_ref": "notice:20261118007",
+              "domain": "meetings",
+              "object_kind": "hearing",
+              "label": "Bronx Borough President Public Hearing Notice \u001a ELURP Application: HPD 260002 PPX \u001a The Stemma (HPD ELURP)",
+              "when": "2026-12-01T10:00:00.000",
+              "amount": null,
+              "public_status": null,
+              "pin": null,
+              "contract_id": null,
+              "document_id": null,
+              "project_id": null,
+              "request_id": "20261118007",
+              "event_id": null,
+              "ulurp_numbers": null,
+              "bbls": null,
+              "root_ref": "agency:id:borough-president-bronx",
+              "root_kind": "agency",
+              "href": "#notice/20261118007",
+              "provenance": {
+                "source_system": "city_record",
+                "source_record_id": "city_record:20261118007",
                 "source_fields": [
                   "agency_name"
                 ],
@@ -350144,13 +350144,6 @@
         "confidence": "strong"
       }
     ],
-    "notice:20261002028": [
-      {
-        "entity_ref": "agency:id:citywide-administrative-services",
-        "relation": "hosts_meeting",
-        "confidence": "strong"
-      }
-    ],
     "notice:20261005002": [
       {
         "entity_ref": "agency:id:sanitation",
@@ -350180,6 +350173,11 @@
       }
     ],
     "notice:20261006029": [
+      {
+        "entity_ref": "agency:id:transportation",
+        "relation": "hosts_meeting",
+        "confidence": "strong"
+      },
       {
         "entity_ref": "agency:id:transportation",
         "relation": "issued_rule",
@@ -351409,7 +351407,7 @@
         "coverage_status": "measured",
         "population_backed": true,
         "source_url": "https://www.checkbooknyc.com/api",
-        "pulled_at": "2026-12-07T12:13:04.396Z",
+        "pulled_at": "2026-12-07T20:16:08.463Z",
         "population": {
           "api_transaction_rows": 41582,
           "normalized_unique_contracts": 30364,

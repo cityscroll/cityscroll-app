@@ -2,7 +2,7 @@
   "schema": "cityscroll.agency_constellation.v1",
   "method": "agency_constellation_v1",
   "er_match_basis": "agency_canonical_v1+publisher_certification_record_v1+statute_actor_alias_v1",
-  "generated_at": "12796|2026-08-06T00:00:00Z|2026-08-11T21:12:40.677Z|2026-12-04T15:50:19.524Z|2026-12-05T03:37:14.935Z|2026-12-07T12:33:51.534Z|2026-12-07T12:53:05.943Z|2026-08-18T04:05:51.552Z|2026-08-26T00:00:00.000Z|2026-08-27T17:59:48Z|2026-12-05T03:37:14.935Z|2026-12-07|2026-12-07|2026-12-07T12:13:04.396Z|2026-12-07T12:13:04.396Z|2026-12-07T12:33:04.951Z|2026-12-07T12:33:51.534Z|2026-12-07T12:52:04.180Z|2026-12-07T12:53:05.943Z",
+  "generated_at": "12796|2026-08-06T00:00:00Z|2026-08-11T21:12:40.677Z|2026-12-04T15:50:19.524Z|2026-12-05T03:37:14.935Z|2026-12-07T12:33:51.534Z|2026-12-07T20:17:53.770Z|2026-08-18T04:05:51.552Z|2026-08-26T00:00:00.000Z|2026-08-27T17:59:48Z|2026-12-05T03:37:14.935Z|2026-12-07|2026-12-07|2026-12-07T12:33:04.951Z|2026-12-07T12:33:51.534Z|2026-12-07T20:16:08.463Z|2026-12-07T20:16:08.463Z|2026-12-07T20:17:35.745Z|2026-12-07T20:17:53.770Z",
   "iteration": "v1",
   "demo_ids": [
     "parks-and-recreation",
@@ -12406,7 +12406,7 @@
         },
         "meetings": {
           "status": "matched",
-          "count": 11,
+          "count": 10,
           "method": "agency_browse_snapshot_v1"
         },
         "rules": {
@@ -12616,7 +12616,7 @@
           "target_kind": "meeting",
           "target_id": null,
           "target_name": "Meetings and hearings",
-          "count": 11,
+          "count": 10,
           "state": "matched",
           "href": "/browse/meetings/?facet=%7B%22entity_refs_all%22%3A%5B%22agency%3Aid%3Acitywide-administrative-services%22%5D%2C%22connection_relation%22%3A%22hosts_meeting%22%7D&as_of=2026-12-07",
           "canonical_href": "/browse/meetings/?facet=%7B%22entity_refs_all%22%3A%5B%22agency%3Aid%3Acitywide-administrative-services%22%5D%2C%22connection_relation%22%3A%22hosts_meeting%22%7D&as_of=2026-12-07",
@@ -12647,7 +12647,7 @@
             "method": "derived_feature_rollup_incremental_v1",
             "version": "1",
             "counts": {
-              "total": "11",
+              "total": "10",
               "materialized": "8",
               "dated": "8",
               "undated": "0",
@@ -29695,7 +29695,7 @@
             "mode": "open",
             "entity_ref": "agency:id:housing-authority"
           },
-          "as_of": "2026-12-07T12:13:04.396Z",
+          "as_of": "2026-12-07T20:16:08.463Z",
           "source": {
             "kind": "agency",
             "id": "housing-authority",
@@ -29707,7 +29707,7 @@
             "source_record_id": null,
             "source_fields": null,
             "join_method": null,
-            "observed_at": "2026-12-07T12:13:04.396Z",
+            "observed_at": "2026-12-07T20:16:08.463Z",
             "cross_spine_confidence": "unmatched",
             "cross_spine_explicit": false
           },
@@ -51719,7 +51719,7 @@
         },
         "meetings": {
           "status": "matched",
-          "count": 10,
+          "count": 11,
           "method": "agency_browse_snapshot_v1"
         },
         "rules": {
@@ -51929,7 +51929,7 @@
           "target_kind": "meeting",
           "target_id": null,
           "target_name": "Meetings and hearings",
-          "count": 10,
+          "count": 11,
           "state": "matched",
           "href": "/browse/meetings/?facet=%7B%22entity_refs_all%22%3A%5B%22agency%3Aid%3Atransportation%22%5D%2C%22connection_relation%22%3A%22hosts_meeting%22%7D&as_of=2026-12-07",
           "canonical_href": "/browse/meetings/?facet=%7B%22entity_refs_all%22%3A%5B%22agency%3Aid%3Atransportation%22%5D%2C%22connection_relation%22%3A%22hosts_meeting%22%7D&as_of=2026-12-07",
@@ -51960,7 +51960,7 @@
             "method": "derived_feature_rollup_incremental_v1",
             "version": "1",
             "counts": {
-              "total": "10",
+              "total": "11",
               "materialized": "8",
               "dated": "8",
               "undated": "0",
@@ -53582,10 +53582,10 @@
     }
   },
   "provenance": {
-    "intelligence_generated_at": "2026-12-07T12:53:05.943Z",
+    "intelligence_generated_at": "2026-12-07T20:17:53.770Z",
     "certification_generated_at": "2026-08-06T00:00:00Z",
     "obligations_generated_at": "2026-12-05T03:37:14.935Z",
-    "process_conformance_generated_at": "2026-08-11T21:12:40.677Z|2026-12-04T15:50:19.524Z|2026-12-05T03:37:14.935Z|2026-12-07T12:33:51.534Z|2026-12-07T12:53:05.943Z",
+    "process_conformance_generated_at": "2026-08-11T21:12:40.677Z|2026-12-04T15:50:19.524Z|2026-12-05T03:37:14.935Z|2026-12-07T12:33:51.534Z|2026-12-07T20:17:53.770Z",
     "vendor_rollup_as_of": "2026-12-07",
     "vendor_rollup_window_start": "2025-12-07",
     "passport_graph_observed_on": "2026-12-07",

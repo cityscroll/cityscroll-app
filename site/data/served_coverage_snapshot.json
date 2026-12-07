@@ -53,7 +53,7 @@
   ],
   "evidence_vintage": {
     "oldest": "2026-05-26T00:00:00.000Z",
-    "newest": "2026-12-07T12:52:04.180Z"
+    "newest": "2026-12-07T20:17:35.745Z"
   },
   "domains": [
     {
@@ -70,7 +70,7 @@
           "source_name": null,
           "state": "measured",
           "value": 20643,
-          "evidence_vintage": "2026-12-07T12:13:04.396Z",
+          "evidence_vintage": "2026-12-07T20:16:08.463Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single",
           "sources": [
@@ -265,7 +265,7 @@
           "source_id": "nyc-council-members",
           "source_name": "NYC Council Members (1999 to Present)",
           "state": "measured",
-          "value": 1373,
+          "value": 1277,
           "evidence_vintage": "2026-12-07T12:34:05.676Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single"
@@ -278,9 +278,9 @@
           "route": "/browse/people/",
           "source_id": "nyc-council-legistar",
           "source_name": "NYC Council Legistar API",
-          "state": "measured",
-          "value": 1193,
-          "evidence_vintage": "2026-12-04T15:20:09.000Z",
+          "state": "observed_zero",
+          "value": 0,
+          "evidence_vintage": "2026-12-07T20:13:30.000Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single"
         },
@@ -368,7 +368,7 @@
           "source_name": "City Record Online",
           "state": "measured",
           "value": 87,
-          "evidence_vintage": "2026-12-07T12:52:04.180Z",
+          "evidence_vintage": "2026-12-07T20:17:35.745Z",
           "vintage_field": "retrieved_at",
           "vintage_basis": "single"
         }
@@ -388,7 +388,7 @@
           "source_name": "City Record Online",
           "state": "measured",
           "value": 80,
-          "evidence_vintage": "2026-12-06T12:47:50.389Z",
+          "evidence_vintage": "2026-12-07T20:16:19.623Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single"
         }
