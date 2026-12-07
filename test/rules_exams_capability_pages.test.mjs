@@ -105,13 +105,31 @@ test("an all-capitals rulemaking title is read in title case with its acronyms a
   assert.equal(readableRuleTitle("RULES RELATING TO APPLICATIONS PURSUANT TO RPTL §485-X"), "Rules Relating to Applications Pursuant to RPTL §485-X");
   assert.equal(readableRuleTitle("DSNY FINAL RULE RE NYC COMPOSTING"), "DSNY Final Rule re NYC Composting");
   assert.equal(readableRuleTitle("DSNY Proposed Rule Relating to Commercial Organics"), "DSNY Proposed Rule Relating to Commercial Organics");
-  const capsRow = RULES_MODEL.rows.find((row) => row.title.includes("\u001a"));
   const result = rulesBrowseFromModel(RULES_MODEL, { limit: 25 });
-  const all = rulesBrowseFromModel(RULES_MODEL, { query: capsRow.request_id });
-  assert.equal(all.results.length, 1);
-  assert.equal(all.results[0].raw_title, capsRow.short_title || capsRow.title);
-  assert.ok(!/\u001a/.test(all.results[0].display_title));
   assert.ok(result.results.every((row) => row.display_title !== row.display_title.toUpperCase() || row.display_title.length < 6));
+  assert.ok(result.results.every((row) => !/\u001a/.test(row.display_title)));
+});
+
+// The publisher's `title` and `short_title` do not always agree: a refresh can
+// arrive with the control character already blanked out of `title` while
+// `short_title` still carries it. The row a card prints is `short_title || title`,
+// so the fixture carries each shape itself instead of depending on whichever live
+// rows happen to hold the character on a given day.
+test("a control character in a rulemaking title is repaired whichever of its two published title fields carries it, and the raw title is kept", () => {
+  const base = RULES_MODEL.rows[0];
+  const withCharacter = "MAYOR\u001aS OFFICE OF CITYWIDE EVENT COORDINATION";
+  const synthetic = [
+    { ...base, request_id: "TEST-CAPS-BOTH", title: withCharacter, short_title: withCharacter },
+    { ...base, request_id: "TEST-CAPS-SHORT-ONLY", title: "MAYOR S OFFICE OF CITYWIDE EVENT COORDINATION", short_title: withCharacter },
+    { ...base, request_id: "TEST-CAPS-TITLE-ONLY", title: withCharacter, short_title: undefined },
+  ];
+  const model = { ...RULES_MODEL, rows: [...RULES_MODEL.rows, ...synthetic] };
+  for (const row of synthetic) {
+    const found = rulesBrowseFromModel(model, { query: row.request_id });
+    assert.equal(found.results.length, 1, row.request_id);
+    assert.equal(found.results[0].raw_title, withCharacter, row.request_id);
+    assert.equal(found.results[0].display_title, "Mayor's Office of Citywide Event Coordination", row.request_id);
+  }
 });
 
 test("stage counts are structured, add up, and describe the rows the other filters select", () => {
