@@ -27,12 +27,14 @@ test("A1: the served manifest and shard declare matching contract bytes and rows
   const publication = readProcurementDocumentPublication(PUBLIC_DATA);
   assert.equal(publication.manifest.schema, "cityscroll.procurement_document_read_model.v1");
   assert.equal(publication.manifest.representation, "sharded");
-  assert.equal(publication.shards.length, 2);
-  const [{ entry, bytes, shard }] = publication.shards;
+  assert.ok(publication.shards.length >= 2, "must retain at least the two pinned reference shards");
+  for (const { entry, bytes, shard } of publication.shards) {
+    assert.equal(entry.bytes, bytes.length, entry.rfp_id);
+    assert.equal(entry.sha256, createHash("sha256").update(bytes).digest("hex"), entry.rfp_id);
+    assert.equal(entry.row_count, shard.rows.length, entry.rfp_id);
+  }
+  const [{ entry, shard }] = publication.shards;
   assert.equal(entry.rfp_id, "37728");
-  assert.equal(entry.bytes, bytes.length);
-  assert.equal(entry.sha256, createHash("sha256").update(bytes).digest("hex"));
-  assert.equal(entry.row_count, shard.rows.length);
   assert.equal(shard.subject.rfp_id, "37728");
   assert.equal(shard.subject.bpm_id, "37402");
   assert.equal(shard.subject.round_label, "1");
@@ -59,8 +61,10 @@ test("A2: publication copies validated bytes and leaves the shared read model un
   writeFileSync(sharedPath, sharedBytes);
 
   try {
+    const baseline = readProcurementDocumentPublication(generatedDir);
+    const expectedRowCount = baseline.shards.reduce((sum, item) => sum + item.shard.rows.length, 0);
     const result = publishProcurementDocuments({ generatedDir, siteDataDir });
-    assert.equal(result.row_count, 6);
+    assert.equal(result.row_count, expectedRowCount);
     assert.ok(readFileSync(path.join(siteDataDir, "procurement_documents.json")).equals(readFileSync(MANIFEST_PATH)));
     assert.ok(readFileSync(path.join(siteDataDir, "procurement_documents/rfx-37728.json")).equals(readFileSync(SHARD_PATH)));
     assert.ok(readFileSync(sharedPath).equals(sharedBytes));

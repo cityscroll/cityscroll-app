@@ -41,6 +41,21 @@
       ]
     },
     {
+      "dataset_id": "open-procurement-documents",
+      "tier": "wave2",
+      "git_commit": true,
+      "paths": [
+        "site/data/procurement_documents.json",
+        "site/data/procurement_documents"
+      ],
+      "owner_files": [
+        "tools/refresh_open_procurement_documents.mjs",
+        "tools/publish_procurement_documents.mjs",
+        "warehouse/lib/navigator_rfx_documents.mjs",
+        "warehouse/lib/navigator_rfx_document_facts.mjs"
+      ]
+    },
+    {
       "dataset_id": "shared-procurement-read-model",
       "tier": "wave2",
       "git_commit": true,

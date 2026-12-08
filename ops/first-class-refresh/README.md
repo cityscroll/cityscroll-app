@@ -64,6 +64,23 @@ pull-request script and retained run history, and the deploy-time
 byte cap are unchanged, and its per-request summary stays out of the served
 tree under `.artifacts/` via `--summary-out`.
 
+## Open-solicitation procurement documents
+
+`site/data/procurement_documents.json` and its per-solicitation shards under
+`site/data/procurement_documents/` carry the read-only document summaries and
+verbatim page-cited clauses read by WinCityWork Live's Plain language screen.
+It is registered as `open-procurement-documents` with
+`hosted_refresh_required: false` on the same warehouse-backed rail as
+`open-notice-document-listings` (because downloading public PASSPort PDFs hits
+the same publisher egress block on GitHub-hosted runners). Its builder —
+`tools/refresh_open_procurement_documents.mjs` — reads the corroborated open
+targets from `site/data/open_notice_document_listings.json`, preserves the
+existing pinned reference shards, observes up to 10 corroborated open rounds per
+run into a persistent staging cache, extracts deterministic clause facts via
+`warehouse/lib/navigator_rfx_document_facts.mjs` (template-first, then verbatim
+NYC solicitation clauses), and publishes the merged index and shards atomically
+via `publishProcurementDocuments`.
+
 ## Why the refresh pull request needs its own token
 
 GitHub deliberately does not start workflows for pushes or pull requests made

@@ -1,0 +1,259 @@
+import assert from "node:assert/strict";
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import test from "node:test";
+
+import { readProcurementDocumentPublication } from "../tools/publish_procurement_documents.mjs";
+import {
+  refreshOpenProcurementDocuments,
+  selectCorroboratedOpenTargets,
+} from "../tools/refresh_open_procurement_documents.mjs";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const PUBLIC_DATA = path.join(ROOT, "site/data");
+const MINIMAL_PDF = Buffer.from("%PDF-1.4\n1 0 obj\n<<>>\nendobj\ntrailer\n<<>>\n%%EOF\n");
+
+function sampleNavigatorHtml(rfpId, displayedId, docId, label) {
+  return `<!doctype html><html><head><title>Sample (${displayedId}) - Lot : 1 / Round : 1: PASSPort</title></head><body>`
+    + `<a href="https://webserver-mocs-prd.lfr.cloud/c/public_document/download?documentId=${docId}">${label}</a>`
+    + `</body></html>`;
+}
+
+test("selectCorroboratedOpenTargets extracts distinct numeric rfp_ids and notice bindings within maxTargets", () => {
+  const listings = {
+    notices: [
+      {
+        request_id: "20261201001",
+        notice_id: "notice:20261201001",
+        coverage: {
+          documents_listed: {
+            state: "available",
+            data: { rfp_id: "39100", basis: ["pin_equals_epin", "title_exact"] },
+          },
+        },
+      },
+      {
+        request_id: "20261201002",
+        notice_id: "notice:20261201002",
+        coverage: {
+          documents_listed: {
+            state: "missing",
+            data: { reason_code: "pin_not_joined", rfp_id: null },
+          },
+        },
+      },
+      {
+        request_id: "20261201003",
+        notice_id: "notice:20261201003",
+        coverage: {
+          documents_listed: {
+            state: "available",
+            data: { rfp_id: "38500", basis: ["pin_equals_epin"] },
+          },
+        },
+      },
+      {
+        request_id: "20261201004",
+        notice_id: "notice:20261201004",
+        coverage: {
+          documents_listed: {
+            state: "available",
+            data: { rfp_id: "39200", basis: ["pin_equals_epin"] },
+          },
+        },
+      },
+    ],
+  };
+
+  const limited = selectCorroboratedOpenTargets(listings, { maxTargets: 2 });
+  assert.deepEqual([...limited.rfpIds], ["38500", "39100"]);
+  assert.equal(limited.subjectsByNoticeId.get("notice:20261201001")?.rfp_id, "39100");
+  assert.equal(limited.subjectsByNoticeId.get("notice:20261201003")?.rfp_id, "38500");
+  assert.equal(limited.subjectsByNoticeId.has("notice:20261201004"), false);
+});
+
+test("refreshOpenProcurementDocuments preserves pinned shards and section text while adding newly observed open notices", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-open-proc-docs-"));
+  try {
+    const siteDataDir = path.join(root, "site-data");
+    const stagingDir = path.join(root, "staging");
+    const listingsPath = path.join(root, "listings.json");
+    const rfxDumpPath = path.join(root, "rfxData.js");
+    const summaryOut = path.join(root, "summary.json");
+
+    cpSync(path.join(PUBLIC_DATA, "procurement_documents.json"), path.join(siteDataDir, "procurement_documents.json"));
+    cpSync(path.join(PUBLIC_DATA, "procurement_documents"), path.join(siteDataDir, "procurement_documents"), { recursive: true });
+
+    const initialPublication = readProcurementDocumentPublication(siteDataDir);
+    const initialShardCount = initialPublication.shards.length;
+    const initialSubjectCount = Object.keys(initialPublication.manifest.subjects || {}).length;
+    const originalParksBytes = readFileSync(path.join(PUBLIC_DATA, "procurement_documents/rfx-37728.json"));
+    const originalMeridianBytes = readFileSync(path.join(PUBLIC_DATA, "procurement_documents/rfx-38439.json"));
+
+    writeFileSync(listingsPath, JSON.stringify({
+      notices: [
+        {
+          request_id: "20261201001",
+          notice_id: "notice:20261201001",
+          coverage: {
+            documents_listed: {
+              state: "available",
+              data: {
+                rfp_id: "39901",
+                basis: ["pin_equals_epin", "title_exact", "release_date_equal", "due_datetime_equal", "single_feed_row_for_epin", "navigator_round_observed", "navigator_displayed_id_equals_bpm_id_numeric"],
+              },
+            },
+          },
+        },
+        {
+          request_id: "20261201002",
+          notice_id: "notice:20261201002",
+          coverage: {
+            documents_listed: {
+              state: "available",
+              data: {
+                rfp_id: "39902",
+                basis: ["pin_equals_epin"],
+              },
+            },
+          },
+        },
+      ],
+    }));
+
+    writeFileSync(rfxDumpPath, `var public_rfx_data = ${JSON.stringify([
+      [
+        "39901",
+        "039901",
+        "Construction",
+        "Construction Services",
+        "85027B0001",
+        "Sample Open Solicitation",
+        "Design and Construction",
+        "Released",
+        "12/01/2026",
+        "01/15/2027 2:00:00 PM",
+      ],
+      [
+        "39902",
+        "039902",
+        "Construction",
+        "Construction Services",
+        "85027B0002",
+        "Failing Download Solicitation",
+        "Design and Construction",
+        "Released",
+        "12/01/2026",
+        "01/16/2027 2:00:00 PM",
+      ],
+    ])};\n`);
+
+    const makeHeaders = (contentType) => ({ get: (key) => (key.toLowerCase() === "content-type" ? contentType : null) });
+    const httpGet = async (url, request) => {
+      if (request.kind === "navigator" && url.endsWith("/39901")) {
+        return {
+          ok: true,
+          status: 200,
+          finalUrl: url,
+          headers: makeHeaders("text/html"),
+          bytes: Buffer.from(sampleNavigatorHtml("39901", "039901", "990001", "Request for Proposals.pdf")),
+        };
+      }
+      if (request.kind === "document" && url.includes("documentId=990001")) {
+        return {
+          ok: true,
+          status: 200,
+          finalUrl: url,
+          headers: makeHeaders("application/pdf"),
+          bytes: MINIMAL_PDF,
+        };
+      }
+      return { ok: false, failure: { type: "http_error", status: 503, request_url: url } };
+    };
+
+    const extractor = async () => ({
+      status: "ok",
+      reason: null,
+      method: "pdf_text_layer_per_page",
+      pdf_library: "test-pdf 1.0",
+      pages: [
+        {
+          page_number: 1,
+          status: "ok",
+          reason: null,
+          text: "All bids must be submitted via PASSPort. Proposers must complete the Schedule B – M/WBE Utilization Plan and submit it with their proposal.",
+          ocr_required: false,
+          ocr_attempted: false,
+        },
+        {
+          page_number: 2,
+          status: "ok",
+          reason: null,
+          text: "The M/WBE goal for this project is 30%. This contract is subject to New York State Labor Law Section 220 prevailing wage rates.",
+          ocr_required: false,
+          ocr_attempted: false,
+        },
+      ],
+    });
+
+    const first = await refreshOpenProcurementDocuments({
+      listingsPath,
+      siteDataDir,
+      stagingDir,
+      summaryOut,
+      rfxDumpPath,
+      pauseMs: 0,
+      httpGet,
+      extractor,
+      pdfLibraryVersion: "test-pdf 1.0",
+      nowIso: () => "2026-12-08T19:00:00.000Z",
+    });
+
+    assert.equal(first.targets_selected, 2);
+    assert.equal(first.observed_shards, 1);
+    assert.equal(first.added_shards, 1);
+    assert.equal(first.preserved_shards, initialShardCount);
+    assert.equal(first.failure_count, 1);
+    assert.equal(first.total_subjects, initialSubjectCount + 1);
+    assert.ok(existsSync(summaryOut));
+
+    const publication = readProcurementDocumentPublication(siteDataDir);
+    assert.equal(publication.shards[0].entry.rfp_id, "37728");
+    assert.ok(readFileSync(path.join(siteDataDir, "procurement_documents/rfx-37728.json")).equals(originalParksBytes));
+    assert.ok(readFileSync(path.join(siteDataDir, "procurement_documents/rfx-38439.json")).equals(originalMeridianBytes));
+    assert.ok(existsSync(path.join(siteDataDir, "procurement_documents/rfx-37728/sections.json")));
+    assert.equal(publication.manifest.subjects["notice:20261015010"]?.rfp_id, "37728");
+    assert.equal(publication.manifest.subjects["notice:20261019013"]?.rfp_id, "38439");
+    assert.equal(publication.manifest.subjects["notice:20261201001"]?.rfp_id, "39901");
+    assert.equal(publication.manifest.subjects["notice:20261201002"], undefined);
+
+    const openShard = publication.shards.find((item) => item.entry.rfp_id === "39901")?.shard;
+    assert.ok(openShard);
+    assert.equal(openShard.rows.length, 1);
+    assert.deepEqual(
+      openShard.rows[0].facts.map((fact) => fact.id),
+      ["mwbe-participation-goal", "mwbe-utilization-plan", "submission-channel", "labor-law"],
+    );
+
+    // Second run reuses cached extraction and fact projection without re-running extraction.
+    const second = await refreshOpenProcurementDocuments({
+      listingsPath,
+      siteDataDir,
+      stagingDir,
+      summaryOut,
+      rfxDumpPath,
+      pauseMs: 0,
+      httpGet,
+      extractor: () => { throw new Error("should have used extraction cache"); },
+      pdfLibraryVersion: "test-pdf 1.0",
+      nowIso: () => "2026-12-08T20:00:00.000Z",
+    });
+    assert.equal(second.extraction_cache_misses, 0);
+    assert.equal(second.fact_cache_hits, 1);
+    assert.equal(second.total_subjects, initialSubjectCount + 1);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
