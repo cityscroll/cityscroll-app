@@ -75,6 +75,13 @@ function sha256Hex(bytes) {
   return createHash("sha256").update(bytes).digest("hex");
 }
 
+export function shardPathForId(rfpId) {
+  const id = String(rfpId ?? "");
+  if (/^\d{3,}$/.test(id)) return `${SHARD_DIRECTORY}/rfx-${id}.json`;
+  if (/^cr-\d{11}$/.test(id)) return `${SHARD_DIRECTORY}/${id}.json`;
+  return null;
+}
+
 /** Read and validate the complete staged publication without mutating output. */
 export function readProcurementDocumentPublication(generatedDir) {
   const sourceDir = path.resolve(generatedDir);
@@ -102,8 +109,8 @@ export function readProcurementDocumentPublication(generatedDir) {
   const shards = manifest.shards.map((entry, index) => {
     const label = `shards[${index}]`;
     const rfpId = String(entry?.rfp_id ?? "");
-    const expectedPath = `${SHARD_DIRECTORY}/rfx-${rfpId}.json`;
-    if (!/^\d{3,}$/.test(rfpId)) throw new Error(`${label}.rfp_id must be numeric`);
+    const expectedPath = shardPathForId(rfpId);
+    if (!expectedPath) throw new Error(`${label}.rfp_id must be numeric or cr-<11 digits>`);
     if (entry.path !== expectedPath) throw new Error(`${label}.path must be ${expectedPath}`);
     if (seenRfpIds.has(rfpId) || seenPaths.has(entry.path)) throw new Error(`${label} is duplicated`);
     seenRfpIds.add(rfpId);

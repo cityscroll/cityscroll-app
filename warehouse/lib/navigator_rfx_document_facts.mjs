@@ -105,6 +105,26 @@ const GENERIC_CLAUSE_RULES = Object.freeze([
     pattern: /Except as otherwise stated below and any previous and subsequent Addenda,[^.\n]{0,160}remains unchanged\./i,
     valueOf: () => "Solicitation remains unchanged except as modified by addenda",
   },
+  {
+    id: "basis-for-award",
+    role: "solicitation_instructions",
+    subject: "Basis for award",
+    applicability: "informational",
+    basis: "verbatim basis-for-award clause",
+    condition: null,
+    pattern: /(?:THE\s+)?AWARD\s+(?:FOR\s+THIS\s+SOLICITATION\s+)?WILL\s+BE\s+MADE\s+TO\s+THE\s+LOWEST\s+(?:RESPONSIVE\s+AND\s+RESPONSIBLE|RESPONSIBLE\s+AND\s+RESPONSIVE)\s+BIDDER[^.\n]{0,120}\./i,
+    valueOf: () => "Lowest responsive and responsible bidder",
+  },
+  {
+    id: "period-of-performance",
+    role: "scope_specification",
+    subject: "Period of performance (term of contract)",
+    applicability: "required",
+    basis: "verbatim contract performance period clause",
+    condition: null,
+    pattern: /(?:THE\s+)?PERFORMANCE\s+PERIOD\s+OF\s+(?:THIS\s+)?CONTRACT\s+SHALL\s+BE:\s*FROM:\s*([A-Z]+\s+\d{1,2},\s+\d{4})\s+TO:\s*([A-Z]+\s+\d{1,2},\s+\d{4})/i,
+    valueOf: (match) => `${match[1]} to ${match[2]}`,
+  },
 ]);
 
 // These readings are scoped to the reviewed PDF revisions. In particular, the

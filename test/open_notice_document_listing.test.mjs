@@ -466,3 +466,62 @@ test("parseCityRecordAttachments extracts GetFile links for the matching notice 
   assert.equal(parsed[0].official_url, "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=6&requestId=20261028017&requestStatus=Archived&documentId=44825");
   assert.equal(parsed[0].affordance_role, "handoff");
 });
+
+test("Bid Extension notices corroborate when PASSPort re-releases after the original start day and due datetime matches", () => {
+  const html = page({ files: [{ id: "100", name: "Extended Bid Book", type: "RFx Document" }] });
+  const extNotice = notice({
+    request_id: "20260706027",
+    short_title: "Bid Extension: 85827Y1399-IT Consulting Services",
+    start_date: "2026-07-13T00:00:00.000",
+    due_date: "2026-11-20T14:00:00.000",
+  });
+  const extRound = round({ release_date: "11/01/2026", due_date: "11/20/2026 2:00:00 PM" });
+  const artifact = buildOpenNoticeDocumentListings({
+    notices: [extNotice],
+    rfxRows: [extRound],
+    navigatorByRfpId: { 38224: html },
+    asOf: AS_OF,
+  });
+  const rec = recordFor(artifact, "20260706027");
+  assert.equal(rec.state, "available");
+  assert.ok(rec.data.basis.includes("release_date_extension_after_notice"));
+  assert.equal(rec.data.basis_group_id, "documents_listed:corroborated_extension");
+
+  // A Bid Extension whose due datetime disagrees is still rejected.
+  const badDue = buildOpenNoticeDocumentListings({
+    notices: [extNotice],
+    rfxRows: [round({ release_date: "11/01/2026", due_date: "11/25/2026 2:00:00 PM" })],
+    navigatorByRfpId: { 38224: html },
+    asOf: AS_OF,
+  });
+  assert.equal(recordFor(badDue, "20260706027").state, "missing");
+  assert.equal(recordFor(badDue, "20260706027").data.reason_code, "due_datetime_mismatch");
+});
+
+test("City Record RequestDetail attachments corroborate notices not joined to PASSPort", () => {
+  const crHtml = `<a href="/Search/GetFile?sectionId=6&amp;requestId=20261028017&amp;documentId=44825">Truck Rack Bid Package</a>`;
+  const unjoined = notice({
+    request_id: "20261028017",
+    pin: "8572700023",
+    short_title: "Bid 2700023 - Truck Rack and Safety - DOT",
+  });
+  const artifact = buildOpenNoticeDocumentListings({
+    notices: [unjoined],
+    rfxRows: [round()],
+    cityRecordByRequestId: { 20261028017: crHtml },
+    fileObservations: { 44825: { size_bytes: 2327273, content_type: "application/pdf", page_count: 42 } },
+    asOf: AS_OF,
+  });
+  assert.equal(artifact.available, 1);
+  assert.equal(artifact.missing, 0);
+  const rec = recordFor(artifact, "20261028017");
+  assert.equal(rec.state, "available");
+  assert.deepEqual(rec.source, { name: "city_record_online" });
+  assert.equal(rec.data.binding, "corroborated");
+  assert.equal(rec.data.navigator_url, null);
+  assert.equal(rec.data.official_notice_url, "https://a856-cityrecord.nyc.gov/RequestDetail/20261028017");
+  assert.deepEqual(rec.data.basis, ["city_record_request_page_observed", "city_record_attachment_request_id_matches"]);
+  assert.equal(rec.data.page_count_total, 42);
+  assert.equal(rec.data.files[0].document_id, "44825");
+  assert.equal(rec.data.files[0].file_kind, "pdf");
+});
