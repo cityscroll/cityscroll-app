@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":48,"first_ordinal":80972,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"fc880332d7f01957","shard":48,"first_ordinal":80972,"entries":[
 {"s":"KHULNA DIVISIONAL ASSOCIATION","n":[["KHULNA DIVISIONAL ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["994195838"],"z":["14211"]}}},
 {"s":"KHUMBU PASANGLHAMU SHERPA SOCIETY","n":[["KHUMBU PASANGLHAMU SHERPA SOCIETY USA INC",1]],"x":{"irs":{"r":1,"i":["883269599"],"z":["11378"]}}},
 {"s":"KHUSH CHILDRENS HOME","n":[["KHUSH CHILDRENS HOME INC",1]],"x":{"irs":{"r":1,"i":["823236170"],"z":["11364"]}}},

@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "delivery_tier": "resident-snapshot",
-  "generated_at": "2026-12-07T12:33:51.534Z",
+  "generated_at": "2026-12-08T12:39:10.369Z",
   "source_vintages": {
-    "default_open": "2026-12-07T12:33:04.951Z",
+    "default_open": "2026-12-08T12:38:47.272Z",
     "domain_observations": "2026-08-03T22:31:10.617Z",
-    "award_warehouse": "2026-12-07T12:33:51.534Z"
+    "award_warehouse": "2026-12-08T12:39:10.369Z"
   },
   "count": 379,
   "rows": [
@@ -216,25 +216,6 @@
         "epin": null,
         "contract_id": null,
         "request_id": "20261106026"
-      }
-    },
-    {
-      "request_id": "20261028017",
-      "start_date": "2026-11-12T00:00:00.000",
-      "agency_name": "Citywide Administrative Services",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Goods",
-      "short_title": "Bid 2700023 - Truck Rack and Safety - DOT - Pre-Solicitation Conference",
-      "pin": "8572700023",
-      "due_date": "2026-12-07T10:30:00.000",
-      "selection_method_description": "Other",
-      "raw_title": "Bid 2700023 - Truck Rack and Safety - DOT - Pre-Solicitation Conference",
-      "display_title": "Bid 2700023 - Truck Rack and Safety - DOT - Pre-Solicitation Conference",
-      "identifiers": {
-        "pin": "8572700023",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261028017"
       }
     },
     {
@@ -542,6 +523,25 @@
       }
     },
     {
+      "request_id": "20261013013",
+      "start_date": "2026-10-21T00:00:00.000",
+      "agency_name": "NYC Health + Hospitals",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "Bid Extension: 22202201- NYC H+H - Gotham/ East New York - ADA Restroom, Office Storage and Lounge Renovation",
+      "pin": "22202201- ENY- ADA-",
+      "due_date": "2026-12-17T11:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Bid Extension: 22202201- NYC H+H - Gotham/ East New York - ADA Restroom, Office Storage and Lounge Renovation",
+      "display_title": "Bid Extension: NYC H+H - Gotham/ East New York - ADA Restroom, Office Storage and Lounge Renovation",
+      "identifiers": {
+        "pin": "22202201- ENY- ADA-",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261013013"
+      }
+    },
+    {
       "request_id": "20261014040",
       "start_date": "2026-10-21T00:00:00.000",
       "agency_name": "Environmental Protection",
@@ -558,25 +558,6 @@
         "epin": null,
         "contract_id": null,
         "request_id": "20261014040"
-      }
-    },
-    {
-      "request_id": "20261009017",
-      "start_date": "2026-10-20T00:00:00.000",
-      "agency_name": "Correction",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Services (other than human services)",
-      "short_title": "07227P0001-Modernized Commissary Operations",
-      "pin": "07227P0001",
-      "due_date": "2026-12-07T15:00:00.000",
-      "selection_method_description": "Competitive Sealed Proposals",
-      "raw_title": "07227P0001-Modernized Commissary Operations",
-      "display_title": "Modernized Commissary Operations",
-      "identifiers": {
-        "pin": "07227P0001",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261009017"
       }
     },
     {
@@ -672,6 +653,25 @@
         "epin": null,
         "contract_id": null,
         "request_id": "20260923029"
+      }
+    },
+    {
+      "request_id": "20261001018",
+      "start_date": "2026-10-02T00:00:00.000",
+      "agency_name": "NYC Health + Hospitals",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "Correction: 24202204: NCB OTxHU Main Construction",
+      "pin": "NCB-24202204-Main",
+      "due_date": "2026-12-17T11:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Correction: 24202204: NCB OTxHU Main Construction",
+      "display_title": "Correction: 24202204: NCB OTxHU Main Construction",
+      "identifiers": {
+        "pin": "NCB-24202204-Main",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261001018"
       }
     },
     {

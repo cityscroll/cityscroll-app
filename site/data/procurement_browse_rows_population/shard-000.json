@@ -438025,7 +438025,6 @@
       ],
       "primary_stage": "registered",
       "source_observation_refs": [
-        "checkbook_contracts:contract:registered:CT126020268806075:DELL MARKETING LP:prime-vendor:2026-05-04",
         "city_record:20260505023",
         "passport_public_contracts:contract:26026O0002001:5595194"
       ],
@@ -438060,8 +438059,7 @@
       "source_system": "shared_procurement_read_model",
       "source_systems": [
         "city_record",
-        "passport_public_contracts",
-        "checkbook_contracts"
+        "passport_public_contracts"
       ]
     },
     {

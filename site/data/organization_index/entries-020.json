@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":20,"first_ordinal":33289,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"fc880332d7f01957","shard":20,"first_ordinal":33289,"entries":[
 {"s":"COMMUNITY HOUSE HOUSING DEVELOPMENT FUND","n":[["COMMUNITY HOUSE HOUSING DEVELOPMENT FUND COMPANY INC",3],["Community House Housing Development Fund Company Inc",2]],"x":{"ocp":{"r":2,"a":4225728,"l":"2025-07-10","i":["20250707008","20190627021"]},"cbr":{"r":1,"a":2570237.5,"l":"2025-07-03","i":["CT106920268800066"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":2570237.5,"l":"2025-07-03","i":["CT1-069-20268800066"]},"irs":{"r":1,"i":["113401318"],"z":["11215"]}}},
 {"s":"COMMUNITY HOUSE OF PRAYER OF APOSTOLIC FAITH","n":[["COMMUNITY HOUSE OF PRAYER OF APOSTOLIC FAITH INC",1]],"x":{"irs":{"r":1,"i":["113032826"],"z":["11212"]}}},
 {"s":"COMMUNITY HOUSING ADVOCACY TEAM","n":[["COMMUNITY HOUSING ADVOCACY TEAM INC",1]],"x":{"irs":{"r":1,"i":["994380977"],"z":["11801"]}}},

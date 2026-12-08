@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":88,"first_ordinal":148421,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"fc880332d7f01957","shard":88,"first_ordinal":148421,"entries":[
 {"s":"TURENNE FOUNDATION","n":[["TURENNE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["611773459"],"z":["10006"]}}},
 {"s":"TURF CAPITAL MANAGEMENT","n":[["Turf Capital Management, LLC",1]],"x":{"sbs":{"r":1,"i":["16897"],"z":["10707"],"p":["WBE"]}}},
 {"s":"TURF ELEVATE","d":[["Turf Elevate",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["16897"],"z":["10707"],"p":["WBE"]}}},

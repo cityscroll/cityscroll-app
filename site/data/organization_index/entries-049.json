@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":49,"first_ordinal":82689,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"fc880332d7f01957","shard":49,"first_ordinal":82689,"entries":[
 {"s":"KRAMER LEVIN NAFTALIS FRANKEL","n":[["KRAMER LEVIN NAFTALIS & FRANKEL LLP",1]],"x":{"dbe":{"r":1,"i":["KRAMER LEVIN NAFTALIS & FRANKEL LLP"]}}},
 {"s":"KRAMER-LEVINSON MEMORIAL SCHOLARSHIP FUND","n":[["KRAMER-LEVINSON MEMORIAL SCHOLARSHIP FUND",1]],"x":{"irs":{"r":1,"i":["237009325"],"z":["10463"]}}},
 {"s":"KRANTZ FAMILY FOUNDATION","n":[["KRANTZ FAMILY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["992723323"],"z":["10023"]}}},

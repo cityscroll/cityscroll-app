@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":74,"first_ordinal":124875,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"fc880332d7f01957","shard":74,"first_ordinal":124875,"entries":[
 {"s":"RUSSIAN CHURCH OF OUR LADY OF KAZAN","n":[["RUSSIAN CHURCH OF OUR LADY OF KAZAN",1]],"x":{"irs":{"r":1,"i":["112326281"],"z":["11579"]}}},
 {"s":"RUSSIAN CITIZENS CLUB","n":[["RUSSIAN CITIZENS CLUB INC",1]],"x":{"irs":{"r":1,"i":["166054790"],"z":["13760"]}}},
 {"s":"RUSSIAN HISTORY FOUNDATION","n":[["RUSSIAN HISTORY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["824292040"],"z":["13361"]}}},

@@ -3,8 +3,8 @@
   "schema_version": 1,
   "delivery_tier": "inline-at-build",
   "rule_version": "pin-stem-agency-v1",
-  "generated_at": "2026-12-07T12:52:32.949Z",
-  "as_of": "2026-12-07",
+  "generated_at": "2026-12-08T12:53:14.941Z",
+  "as_of": "2026-12-08",
   "source": {
     "name": "City Record Online",
     "dataset": "dg92-zbpx",
@@ -37,12 +37,12 @@
     "usable": true,
     "unusable_reason": null,
     "snapshot_age_days": 0,
-    "fetched_at": "2026-12-07T12:32:21.415Z",
-    "checked_at": "2026-12-07T12:32:21.415Z",
+    "fetched_at": "2026-12-08T12:38:26.856Z",
+    "checked_at": "2026-12-08T12:38:26.856Z",
     "fallback_reason": null,
     "fallback_text": null,
     "max_fallback_age_days": 30,
-    "contracts_read": 1713,
+    "contracts_read": 1714,
     "contracts_with_rfq_number": 851
   },
   "reasons": {
@@ -36277,7 +36277,7 @@
           "contract_number": "2405400",
           "rfq_number": "447022",
           "vendor_name": "RICHARDS PLUMBING AND HEATING CO., INC.",
-          "award_amount": 46875904.18
+          "award_amount": 46899020.86
         }
       ],
       "linked_award": {
@@ -36289,7 +36289,7 @@
         "contract_number": "2405400",
         "rfq_number": "447022",
         "vendor_name": "RICHARDS PLUMBING AND HEATING CO., INC.",
-        "award_amount": 46875904.18
+        "award_amount": 46899020.86
       },
       "other_awards": [],
       "other_awards_label": null,

@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":5,"first_ordinal":8266,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"fc880332d7f01957","shard":5,"first_ordinal":8266,"entries":[
 {"s":"AMERICAN FRIENDS OF MOSDOT BEER YITZCHAK","n":[["AMERICAN FRIENDS OF MOSDOT BEER YITZCHAK INC",1]],"x":{"irs":{"r":1,"i":["113117797"],"z":["11223"]}}},
 {"s":"AMERICAN FRIENDS OF MOSDOT MEIR OF ISRAEL","n":[["AMERICAN FRIENDS OF MOSDOT MEIR OF ISRAEL INC",1]],"x":{"irs":{"r":1,"i":["113527819"],"z":["11230"]}}},
 {"s":"AMERICAN FRIENDS OF MOSDOT ZERA YITZCHAK","n":[["AMERICAN FRIENDS OF MOSDOT ZERA YITZCHAK INC",1]],"x":{"irs":{"r":1,"i":["200793026"],"z":["11230"]}}},

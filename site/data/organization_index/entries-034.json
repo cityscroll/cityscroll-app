@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":34,"first_ordinal":57175,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"fc880332d7f01957","shard":34,"first_ordinal":57175,"entries":[
 {"s":"FULTON COUNTY CHILDRENS COMMITTEE","n":[["FULTON COUNTY CHILDRENS COMMITTEE",1]],"x":{"irs":{"r":1,"i":["204807004"],"z":["12078"]}}},
 {"s":"FULTON COUNTY COMMUNITY HERITAGE","n":[["FULTON COUNTY COMMUNITY HERITAGE CORP",1]],"x":{"irs":{"r":1,"i":["141715960"],"z":["12078"]}}},
 {"s":"FULTON COUNTY COMUMUNITY RESIDENTAL PROJECT","n":[["FULTON COUNTY COMUMUNITY RESIDENTAL PROJECT INC",1]],"x":{"irs":{"r":1,"i":["222356438"],"z":["12095"]}}},

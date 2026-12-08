@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":73,"first_ordinal":123171,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"fc880332d7f01957","shard":73,"first_ordinal":123171,"entries":[
 {"s":"ROCHESTER REGIONAL BREASTFEEDING NETWORK","n":[["ROCHESTER REGIONAL BREASTFEEDING NETWORK INC",1]],"x":{"irs":{"r":1,"i":["223143608"],"z":["14692"]}}},
 {"s":"ROCHESTER REGIONAL COALITION AGAINST HUMAN TRAFFICKING","n":[["ROCHESTER REGIONAL COALITION AGAINST HUMAN TRAFFICKING INC",1]],"x":{"irs":{"r":1,"i":["831473129"],"z":["14610"]}}},
 {"s":"ROCHESTER REGIONAL HEALTH","n":[["ROCHESTER REGIONAL HEALTH",1]],"x":{"irs":{"r":1,"i":["471234999"],"z":["14617"]}}},

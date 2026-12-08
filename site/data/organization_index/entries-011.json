@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":11,"first_ordinal":18308,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"fc880332d7f01957","shard":11,"first_ordinal":18308,"entries":[
 {"s":"BLACK HAWK FIRE SUPPRESSION","n":[["BLACK HAWK FIRE SUPPRESSION, LLC",1]],"x":{"dol":{"r":1,"i":["25-64KZ5-CR"],"z":["12550"]}}},
 {"s":"BLACK HAWK RESTORATION","n":[["Black Hawk Restoration Inc",1]],"x":{"dol":{"r":1,"i":["25-6HO3Z-CR"],"z":["11385"]}}},
 {"s":"BLACK HEALTH CONNECT","n":[["BLACK HEALTH CONNECT INC",1]],"x":{"irs":{"r":1,"i":["874786768"],"z":["11234"]}}},

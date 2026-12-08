@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":51,"first_ordinal":86064,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"fc880332d7f01957","shard":51,"first_ordinal":86064,"entries":[
 {"s":"LIFE FILES PROFESSIONALS","n":[["Life Files Professionals",1]],"x":{"sbs":{"r":1,"i":["5594"],"z":["10463"],"p":["MBE","WBE"]}}},
 {"s":"LIFE FITNESS","n":[["Life Fitness Inc",2],["Life Fitness, Inc.",1]],"x":{"ocp":{"r":3,"a":2031559.99,"l":"2015-12-31","i":["20151223002","20120222005","20040323015"]}}},
 {"s":"LIFE FITNESS A DIVISION OF BRUNSWICK","n":[["Life Fitness A Division of Brunswick Corp.",1]],"x":{"ocp":{"r":1,"a":107968.65,"l":"2005-02-22","i":["20050214022"]}}},
