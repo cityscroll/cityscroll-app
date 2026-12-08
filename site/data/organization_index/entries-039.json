@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":39,"first_ordinal":65713,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"fc880332d7f01957","shard":39,"first_ordinal":65713,"entries":[
 {"s":"HEALTH EMPLOYEES FED CREDIT UNION","n":[["HEALTH EMPLOYEES FED CREDIT UNION",1]],"x":{"irs":{"r":1,"i":["141612543"],"z":["12208"]}}},
 {"s":"HEALTH EQUITY INITIATIVE","n":[["HEALTH EQUITY INITIATIVE INC",1]],"x":{"irs":{"r":1,"i":["261878877"],"z":["10014"]}}},
 {"s":"HEALTH ESSENTIAL ASSOCIATION","n":[["HEALTH ESSENTIAL ASSOCIATION INC",2]],"x":{"cbr":{"r":1,"a":352500,"l":"2026-03-03","i":["CT126020268805291"],"m":["Non-M/WBE"]},"irs":{"r":1,"i":["452871053"],"z":["11229"]}}},

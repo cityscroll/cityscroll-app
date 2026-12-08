@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
   "title": "Population-backed Checkbook Contracts ↔ PASSPort Public crosswalk",
-  "observed_on": "2026-12-07",
-  "generated_at": "2026-12-07T12:13:04.396Z",
+  "observed_on": "2026-12-08",
+  "generated_at": "2026-12-08T12:14:39.504Z",
   "sources": {
     "passport": "site/data/procurement_spine_sources.json#rows.passport_contracts",
     "checkbook": "site/data/procurement_spine_sources.json#rows.checkbook_contracts"
   },
   "metrics": {
     "version": "passport_checkbook_crosswalk_v1",
-    "checkbook_contracts": 10637,
-    "matched": 1761,
+    "checkbook_contracts": 10636,
+    "matched": 1760,
     "ambiguous": 0,
     "unmatched": 8876,
-    "coverage_rate": 0.16555419761210868,
+    "coverage_rate": 0.16547574276043625,
     "denominator": "materialized Checkbook Contracts rows with contract_id or PIN",
     "acceptance_rule": "exact contract_id or strict PIN↔EPIN only; ambiguous candidates excluded"
   },
@@ -108263,28 +108263,6 @@
       "input_value": null,
       "candidate_subject_refs": [],
       "provenance": null
-    },
-    {
-      "status": "matched",
-      "join_method": "contract_id_exact",
-      "checkbook_source_record_id": "checkbook:contract:CT126020268806075",
-      "checkbook_subject_ref": "contract:CT126020268806075",
-      "checkbook_contract_id": "CT126020268806075",
-      "checkbook_pin": "26026O0002001",
-      "passport_source_record_id": "passport:contract:CT1-260-20268806075",
-      "passport_subject_ref": "contract:CT1-260-20268806075",
-      "passport_contract_id": "CT1-260-20268806075",
-      "passport_epin": "26026O0002001",
-      "input_value": "CT126020268806075",
-      "candidate_subject_refs": [
-        "contract:CT1-260-20268806075"
-      ],
-      "provenance": {
-        "method": "passport_checkbook_crosswalk_v1",
-        "source_fields": [
-          "contract_id"
-        ]
-      }
     },
     {
       "status": "unmatched",

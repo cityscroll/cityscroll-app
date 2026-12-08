@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":45,"first_ordinal":75689,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"fc880332d7f01957","shard":45,"first_ordinal":75689,"entries":[
 {"s":"JAG INTERIORS CONTRACTING SERVICES","n":[["JAG Interiors & Contracting Services LLC",1]],"x":{"sbs":{"r":1,"i":["326778"],"z":["10069"],"p":["MBE","WBE"]}}},
 {"s":"JAG TAX ACCOUNTING SERVICES","n":[["JAG Tax & Accounting Services",1]],"x":{"sbs":{"r":1,"i":["100787"],"z":["11411"],"p":["MBE","WBE"]}}},
 {"s":"JAG TEXTILE","n":[["JAG TEXTILE COMPANY",1]],"x":{"ocp":{"r":1,"a":803000,"l":"2014-11-13","i":["20141105011"]}}},

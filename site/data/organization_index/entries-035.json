@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":35,"first_ordinal":58854,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"fc880332d7f01957","shard":35,"first_ordinal":58854,"entries":[
 {"s":"GENEVA LABOR MANAGEMENT COOPERATION COMMITTEE","n":[["GENEVA LABOR MANAGEMENT COOPERATION COMMITTEE",1]],"x":{"irs":{"r":1,"i":["203210166"],"z":["13088"]}}},
 {"s":"GENEVA LIGHT OPERA","n":[["GENEVA LIGHT OPERA",1]],"x":{"irs":{"r":1,"i":["475324014"],"z":["14456"]}}},
 {"s":"GENEVA MUSIC FESTIVAL","n":[["GENEVA MUSIC FESTIVAL INC",1]],"x":{"irs":{"r":1,"i":["471033843"],"z":["14456"]}}},

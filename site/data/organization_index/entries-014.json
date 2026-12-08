@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":14,"first_ordinal":23311,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"fc880332d7f01957","shard":14,"first_ordinal":23311,"entries":[
 {"s":"C V E HOLDINGS","n":[["C V E HOLDINGS LLC",1]],"x":{"dbe":{"r":1,"i":["C V E HOLDINGS LLC"]}}},
 {"s":"C W A STAFF UNION","n":[["C W A STAFF UNION",1]],"x":{"irs":{"r":1,"i":["560935635"],"z":["14222"]}}},
 {"s":"C W CLARK MEMORIAL LIBRARY","n":[["C W CLARK MEMORIAL LIBRARY",1]],"x":{"irs":{"r":1,"i":["161405050"],"z":["13425"]}}},

@@ -1,9 +1,9 @@
 {
   "schema": "cityscroll.geography_located_in_audit.v1",
-  "polygon_memberships": 6766,
-  "unique_geography_pairs": 6766,
-  "public_edges": 7458,
-  "evidence_only_edges": 108,
+  "polygon_memberships": 6806,
+  "unique_geography_pairs": 6806,
+  "public_edges": 7499,
+  "evidence_only_edges": 107,
   "reconciled": true,
   "by_lens": {
     "land": {
@@ -84,21 +84,21 @@
       }
     },
     "meetings": {
-      "polygon_memberships": 5496,
-      "unique_geography_pairs": 5496,
-      "public_edges": 6199,
-      "evidence_only_edges": 97,
+      "polygon_memberships": 5536,
+      "unique_geography_pairs": 5536,
+      "public_edges": 6240,
+      "evidence_only_edges": 96,
       "reconciled": true,
       "by_method": {
         "community_board_ontology": {
-          "public": 1876,
+          "public": 1890,
           "evidence_only": 0,
-          "total": 1876
+          "total": 1890
         },
         "cd_intersects_council": {
-          "public": 3327,
+          "public": 3353,
           "evidence_only": 46,
-          "total": 3373
+          "total": 3399
         },
         "parcel_membership": {
           "public": 846,
@@ -106,9 +106,9 @@
           "total": 846
         },
         "matter_body_borough": {
-          "public": 61,
+          "public": 62,
           "evidence_only": 0,
-          "total": 61
+          "total": 62
         },
         "matter_title_place": {
           "public": 21,
@@ -137,8 +137,8 @@
         },
         "stamped": {
           "public": 0,
-          "evidence_only": 27,
-          "total": 27
+          "evidence_only": 26,
+          "total": 26
         },
         "neighborhood_place": {
           "public": 2,
@@ -147,9 +147,9 @@
         }
       },
       "by_tier": {
-        "strong": 6129,
+        "strong": 6170,
         "derived": 70,
-        "weak": 97
+        "weak": 96
       }
     },
     "money": {
@@ -217,7 +217,7 @@
   },
   "note": "Each polygon membership has at least one routed located_in candidate; distinct record×geography pairs reconcile to membership bags while separate venue and jurisdiction roles may share a pair. Citywide, virtual, and unlocated remain non-polygon buckets. Weak agency-HQ and vendor fallbacks remain evidence-only.",
   "boundary_vintage": "2026-05-26",
-  "built_at": "2026-12-07T12:54:01.798Z",
+  "built_at": "2026-12-08T12:54:24.701Z",
   "subject_counts": {
     "borough": 5,
     "community-district": 59,

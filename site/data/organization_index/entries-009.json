@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":9,"first_ordinal":14834,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"fc880332d7f01957","shard":9,"first_ordinal":14834,"entries":[
 {"s":"BARAKAH YIELDS","n":[["BARAKAH YIELDS INC",1]],"x":{"irs":{"r":1,"i":["882401384"],"z":["12207"]}}},
 {"s":"BARASCH MCGARRY CHARITABLE FOUNDA TION","n":[["BARASCH & MCGARRY CHARITABLE FOUNDA TION INC",1]],"x":{"irs":{"r":1,"i":["415203563"],"z":["10007"]}}},
 {"s":"BARATTA FAMILY FOUNDATION","n":[["BARATTA FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["830767499"],"z":["12866"]}}},

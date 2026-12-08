@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":87,"first_ordinal":146748,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"fc880332d7f01957","shard":87,"first_ordinal":146748,"entries":[
 {"s":"TOWN OF MOUNT PLEASANT","n":[["TOWN OF MOUNT PLEASANT",1]],"x":{"cbr":{"r":1,"a":310000,"l":"2025-03-18","i":["CT182620251410936"],"m":["Individuals and Others"]}}},
 {"s":"TOWN OF MOUNT PLEASANT CHAMBER OF COMMERCE","n":[["TOWN OF MOUNT PLEASANT CHAMBER OF COMMERCE",1]],"x":{"irs":{"r":1,"i":["814244018"],"z":["10594"]}}},
 {"s":"TOWN OF MOUNT PLEASANT POLICEMENS BENEVOLENT ASSOCIATION","n":[["TOWN OF MOUNT PLEASANT POLICEMENS BENEVOLENT ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["132936534"],"z":["10532"]}}},

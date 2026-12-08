@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":16,"first_ordinal":26617,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"fc880332d7f01957","shard":16,"first_ordinal":26617,"entries":[
 {"s":"CENTRAL AMUSEMENT INTERNATIONAL","n":[["CENTRAL AMUSEMENT INTERNATIONAL INC",5],["CENTRAL AMUSEMENT INTERNATIONAL INC.",1],["Central Amusement International Inc.",1]],"x":{"ocp":{"r":1,"a":2054437,"l":"2025-03-10","i":["20250228024"]},"cbr":{"r":4,"a":97095,"l":"2026-08-07","i":["CT184620278802198","CT184620268801365","CT105620251400841","CT184620258801239"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-08-07","i":["CT184620278802198"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["CENTRAL AMUSEMENT INTERNATIONAL INC."]}}},
 {"s":"CENTRAL AND EASTERN NEW YORK COOPERATIVE TRUST","n":[["CENTRAL AND EASTERN NEW YORK COOPERATIVE TRUST",1]],"x":{"irs":{"r":1,"i":["161556922"],"z":["13204"]}}},
 {"s":"CENTRAL AND SOUTH EAST BROOKLYN COMMUNITY DEVELOPMENT","n":[["CENTRAL AND SOUTH EAST BROOKLYN COMMUNITY DEVELOPMENT CORPORATION",1]],"x":{"irs":{"r":1,"i":["923979406"],"z":["11210"]}}},

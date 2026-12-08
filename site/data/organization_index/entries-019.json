@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":19,"first_ordinal":31659,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"fc880332d7f01957","shard":19,"first_ordinal":31659,"entries":[
 {"s":"CLIO FILM","n":[["CLIO FILM LTD",1]],"x":{"irs":{"r":1,"i":["133160002"],"z":["10023"]}}},
 {"s":"CLIO PRODUCTIONS","n":[["CLIO PRODUCTIONS INC",1]],"x":{"irs":{"r":1,"i":["871304682"],"z":["14221"]}}},
 {"s":"CLIONAS FOUNDATION","n":[["CLIONAS FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["993621740"],"z":["10024"]}}},

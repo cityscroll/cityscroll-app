@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":60,"first_ordinal":101283,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"fc880332d7f01957","shard":60,"first_ordinal":101283,"entries":[
 {"s":"NEPALESE AMERICAN LAW ENFORCEMENT ASSOCIATION","n":[["NEPALESE AMERICAN LAW ENFORCEMENT ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["923324823"],"z":["11377"]}}},
 {"s":"NEPALESE AMERICAN NURSES ASSOCIATION","n":[["NEPALESE AMERICAN NURSES ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["460852163"],"z":["11372"]}}},
 {"s":"NEPALESE MULBAASI MONGOL COMMUNITY IN AMERICA","n":[["NEPALESE MULBAASI MONGOL COMMUNITY IN AMERICA INC",1]],"x":{"irs":{"r":1,"i":["931709604"],"z":["11377"]}}},

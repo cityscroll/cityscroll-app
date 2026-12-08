@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "title": "Population-backed procurement spine observations for entity intelligence",
-  "observed_on": "2026-12-07",
-  "generated_at": "2026-12-07T12:13:04.396Z",
+  "observed_on": "2026-12-08",
+  "generated_at": "2026-12-08T12:14:39.504Z",
   "receipts": {
     "passport_join": "site/data/passport_sources/verification_receipts/passport_public_2026-07-30.json",
     "source_coverage": "entity_resolution/source_coverage.json",
@@ -54,7 +54,7 @@
       "coverage_status": "measured",
       "population_backed": true,
       "source_url": "https://www.checkbooknyc.com/api",
-      "pulled_at": "2026-12-07T12:13:04.396Z",
+      "pulled_at": "2026-12-08T12:14:39.504Z",
       "population": {
         "api_transaction_rows": 41582,
         "normalized_unique_contracts": 30364,
@@ -626464,61 +626464,6 @@
         "selection_bucket": "new_unique"
       },
       {
-        "prime_contract_id": "CT126020268806075",
-        "contract_id": "CT126020268806075",
-        "prime_vendor": "DELL MARKETING LP",
-        "agency": "Department of Youth and Community Development",
-        "pin": "26026O0002001",
-        "award_method": "INTERGOVERNMENTAL PROCUREMENT",
-        "mwbe_category": "Non-M/WBE",
-        "duration": null,
-        "includes_subvendors": "Not Required",
-        "registration_date": "2026-05-04",
-        "start_date": "2025-12-07",
-        "date_ownership": {
-          "owner": "prime_vendor_slice",
-          "start_date_observations": [
-            "2025-12-07"
-          ],
-          "registration_date_observations": [
-            "2026-05-04"
-          ],
-          "conflicting_start_date_observations": false,
-          "conflicting_registration_date_observations": false
-        },
-        "industry": "Professional Services",
-        "purpose": "DIONA PO202600065",
-        "document_code": "CT1",
-        "contract_type": "OTHERS",
-        "contract_version": "1",
-        "parent_contract_id": null,
-        "status": "registered",
-        "current": 63543,
-        "original": 63543,
-        "spent": 63542.74,
-        "start": "2025-12-07",
-        "end": "2026-12-06",
-        "registered": "2026-05-04",
-        "received": null,
-        "source_fiscal_years": [
-          "2026"
-        ],
-        "vendor_record_types": [
-          "Prime Vendor"
-        ],
-        "slice_counts": {
-          "prime": 1,
-          "subvendor": 0,
-          "other": 0
-        },
-        "subvendor_count": 0,
-        "exact_key_status": {
-          "contract_id": "exact",
-          "pin": "exact"
-        },
-        "selection_bucket": "passport_and_city_record"
-      },
-      {
         "prime_contract_id": "CT126020268806286",
         "contract_id": "CT126020268806286",
         "prime_vendor": "INWOOD COMMUNITY SERVICES INC.",
@@ -841381,9 +841326,9 @@
     "checkbook_contracts": {
       "graph_cap": null,
       "graph_source": "rows.checkbook_contracts",
-      "graph_rows": 10637,
+      "graph_rows": 10636,
       "selected_buckets": {
-        "passport_and_city_record": 1582,
+        "passport_and_city_record": 1581,
         "passport_only": 83,
         "city_record_only": 1158,
         "new_unique": 7814

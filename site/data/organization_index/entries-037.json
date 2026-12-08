@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":37,"first_ordinal":62262,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"fc880332d7f01957","shard":37,"first_ordinal":62262,"entries":[
 {"s":"GREATER N Y HEALTH CARE FACILITIES ASSOCIATION INC DIP","n":[["GREATER N Y HEALTH CARE FACILITIES ASSOCIATION INC DIP",1]],"x":{"irs":{"r":1,"i":["133377105"],"z":["10018"]}}},
 {"s":"GREATER N Y LABORERS EMPLOYERS COOPORATION EDUCATION FUND","n":[["GREATER N Y LABORERS & EMPLOYERS COOPORATION & EDUCATION FUND",1]],"x":{"irs":{"r":1,"i":["133988867"],"z":["10018"]}}},
 {"s":"GREATER NANUET CHAMBER OF COMMERCE","n":[["GREATER NANUET CHAMBER OF COMMERCE INC",1]],"x":{"irs":{"r":1,"i":["460860105"],"z":["10954"]}}},

@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":46,"first_ordinal":77362,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"fc880332d7f01957","shard":46,"first_ordinal":77362,"entries":[
 {"s":"JIND CONTRACTORS","n":[["JIND CONTRACTORS INC.",1],["Jind Contractors Inc.",1]],"x":{"sbs":{"r":1,"i":["271339"],"z":["11418"],"p":["MBE","WBE"]},"dol":{"r":1,"i":["25-6HNJE-CR"],"z":["11418"]}}},
 {"s":"JINDHAG FOUNDATION","n":[["JINDHAG FOUNDATION",1]],"x":{"irs":{"r":1,"i":["134143098"],"z":["10018"]}}},
 {"s":"JINELA TEA","n":[["Jinela Tea Corp.",1]],"x":{"sbs":{"r":1,"i":["338434"],"z":["11368"],"p":["MBE"]}}},

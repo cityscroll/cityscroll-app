@@ -3,7 +3,7 @@
   "phase": "cross-domain-object-links",
   "title": "Entity intelligence — cross-domain object links",
   "version": "cross_domain_object_link_v2",
-  "generated_at": "2026-12-07T12:53:05.943Z",
+  "generated_at": "2026-12-08T12:53:52.576Z",
   "observation_count": 3454,
   "entity_count": 200,
   "multi_domain_count": 31,
@@ -351353,17 +351353,17 @@
     "provenance": {
       "denominator": "site/data/ocp_awards_warehouse_lookup.json",
       "denominator_dataset_id": "qyyg-4tf5",
-      "denominator_materialized_at": "2026-12-07T12:33:51.534Z",
+      "denominator_materialized_at": "2026-12-08T12:39:10.369Z",
       "denominator_row_count": 54154,
       "numerator": "full-corpus exact vendor profile aggregate (vendor_stem_v1)",
       "precision_receipt": "warehouse/receipts/proof/wh04_er_batch_latest.json",
       "procurement_spine": "site/data/procurement_spine_sources.json",
-      "procurement_spine_observed_on": "2026-12-07"
+      "procurement_spine_observed_on": "2026-12-08"
     }
   },
   "procurement_spine": {
     "schema_version": 1,
-    "observed_on": "2026-12-07",
+    "observed_on": "2026-12-08",
     "coverage": {
       "passport_contracts": {
         "source_system": "passport-public-contracts",
@@ -351409,7 +351409,7 @@
         "coverage_status": "measured",
         "population_backed": true,
         "source_url": "https://www.checkbooknyc.com/api",
-        "pulled_at": "2026-12-07T12:13:04.396Z",
+        "pulled_at": "2026-12-08T12:14:39.504Z",
         "population": {
           "api_transaction_rows": 41582,
           "normalized_unique_contracts": 30364,
@@ -351506,7 +351506,7 @@
     },
     "row_counts": {
       "passport_contracts": 12795,
-      "checkbook_contracts": 10637,
+      "checkbook_contracts": 10636,
       "checkbook_spending": 31,
       "passport_contracts_materialization": 2,
       "checkbook_nycha_contracts": 1
@@ -351569,7 +351569,7 @@
       },
       "checkbook_contracts": {
         "population_rows": 30364,
-        "committed_slice_rows": 10637,
+        "committed_slice_rows": 10636,
         "selected_rows": 500,
         "cap": 500,
         "strategy": "population-measured Checkbook slice capped for entity intelligence; one row per exact prime_contract_id; Contracts_NYCHA rows reserve slots in the shared Checkbook budget"

@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.city_record_meeting_notice_materialization.v1",
-  "generated_at": "2026-12-07T12:31:53.473Z",
-  "as_of": "2026-12-07",
+  "generated_at": "2026-12-08T12:38:15.716Z",
+  "as_of": "2026-12-08",
   "source": {
     "system": "city_record",
     "dataset_id": "dg92-zbpx",
@@ -17,54 +17,8 @@
     "agency_rules_type": "Public Hearings",
     "requires_event_date": true
   },
-  "row_count": 33,
+  "row_count": 30,
   "rows": [
-    {
-      "request_id": "20261120005",
-      "start_date": "2026-11-30T00:00:00.000",
-      "event_date": "2026-12-07T10:00:00.000",
-      "agency_name": "Borough President - Bronx",
-      "type_of_notice_description": "Public Hearings",
-      "section_name": "Public Hearings and Meetings",
-      "short_title": "Bronx Borough President Public Hearing Notice C 270008 ZMX 1701 Boone Avenue Rezoning",
-      "additional_description_1": "<p style='text-align:justify'><span style='font-size:12pt'><span style='font-family:' times='' new='' roman',serif'=''><strong><span style='font-size:9.0pt'>A VIRTUAL PUBLIC HEARING IS BEING CALLED </span></strong><span style='font-size:9.0pt'>by the President of the Borough of The Bronx, Honorable Vanessa L. Gibson.  This public hearing will be held on Monday, December 7, 2026, commencing at 10:00 a.m.  The public hearing may be accessed virtually using the link provided:</span></span></span></p><p> </p><p><span style='font-size:12pt'><span style='font-family:' times='' new='' roman',serif'=''><span style='font-size:9.0pt'>https://bit.ly/1701Boone</span></span></span></p><p><span style='font-size:12pt'><span style='font-family:' times='' new='' roman',serif'=''><span style='font-size:9.0pt'>Meeting ID: 261 975 339 960 072 6</span></span></span></p><p><span style='font-size:12pt'><span style='font-family:' times='' new='' roman',serif'=''><span style='font-size:9.0pt'>Passcode: eo29JL99</span></span></span></p><p> </p><p style='text-align:justify'><span style='font-size:12pt'><span style='font-family:' times='' new='' roman',serif'=''><span style='font-size:9.0pt'>Or call in: 646-561-8032</span></span></span></p><p style='text-align:justify'><span style='font-size:12pt'><span style='font-family:' times='' new='' roman',serif'=''><span style='font-size:9.0pt'>Conference ID: 470 562 049#</span></span></span></p><p> </p><p style='text-align:justify'><span style='font-size:12pt'><span style='font-family:' times='' new='' roman',serif'=''><span style='font-size:9.0pt'>Please submit any written testimony to: publictestimony@bronxbp.nyc.gov. Written testimony will always be accepted, but only testimony received by Friday, December 11<sup>th</sup> will be considered for the Borough President\u001as recommendation.</span></span></span></p><p> </p><p style='text-align:justify'><span style='font-size:12pt'><span style='font-family:' times='' new='' roman',serif'=''><strong><span style='font-size:9.0pt'>APPLICATION NO: C 270008 ZMX \u001a 1701 Boone Avenue Rezoning</span></strong></span></span></p><p style='text-align:justify'> </p><p style='text-align:justify'><span style='font-size:12pt'><span style='font-family:' times='' new='' roman',serif'=''><strong><span style='font-size:9.0pt'>IN THE MATTER OF </span></strong><span style='font-size:9.0pt'>an application submitted by 1701 Boone Realty LLC pursuant to Sections 197-c and 201 of the New York City Charter for an amendment of the Zoning Map, Section No. 3d, changing from an R6A District to an R8A District property bounded 174th Street, Boone Avenue, a line 200 feet southwesterly of 174th Street, and a line midway between Longfellow Avenue and Boone Avenue, as shown on a diagram (for illustrative purposes only) dated October 5, 2026.</span></span></span></p><p style='text-align:justify'> </p><p style='text-align:justify'><span style='font-size:12pt'><span style='font-family:' times='' new='' roman',serif'=''><span style='font-size:9.0pt'>Related Application: N 270009 ZRX</span></span></span></p><p style='text-align:justify'> </p><p style='text-align:justify'><span style='font-size:12pt'><span style='font-family:' times='' new='' roman',serif'=''><span style='font-size:9.0pt'>The full proposal can be accessed on the Zoning Application Portal: https://zap.planning.nyc.gov/projects/2026X0180</span></span></span></p><p style='text-align:justify'> </p><p style='text-align:justify'><span style='font-size:12pt'><span style='font-family:' times='' new='' roman',serif'=''><span style='font-size:9.0pt'>Please direct any questions concerning this hearing to the Office of The Bronx Borough President: bxbpplanning@bronxbp.nyc.gov.</span></span></span></p>"
-    },
-    {
-      "request_id": "20261104022",
-      "start_date": "2026-11-13T00:00:00.000",
-      "event_date": "2026-12-07T14:30:00.000",
-      "agency_name": "Information Technology and Telecommunications",
-      "type_of_notice_description": "Public Hearings",
-      "section_name": "Public Hearings and Meetings",
-      "short_title": "NOTICE OF A FRANCHISE AND CONCESSION REVIEW COMMITTEE ( FCRC ) PUBLIC HEARING",
-      "street_address_1": "255 Greenwich Street",
-      "street_address_2": "8th Floor",
-      "city": "New York",
-      "state": "NY",
-      "zip_code": "10007",
-      "additional_description_1": "<p style='text-align:justify'><span style='font-size:11pt'><span style='font-family:Calibri,sans-serif'><span style='font-size:12.0pt'>NOTICE OF A FRANCHISE AND CONCESSION REVIEW COMMITTEE (\u001aFCRC\u001a) PUBLIC HEARING to be held on 12/7/2026, at 2:30PM at 255 Greenwich Street, 8<sup>th</sup> Floor, New York, NY 10007 relative to the proposed amendment of the Public Communications Structures franchise agreement between the City of New York and CityBridge, LLC.</span></span></span></p><p style='text-align:justify'><span style='font-size:11pt'><span style='font-family:Calibri,sans-serif'><span style='font-size:12.0pt'>The proposed amendment would extend the term of the franchise agreement to March 22, 2035, while also amending various other terms, including a modification to the minimum number of structures that must be deployed and an increase of the minimum fee due to the City of New York. </span></span></span></p><p style='text-align:justify'><span style='font-size:11pt'><span style='font-family:Calibri,sans-serif'><span style='font-size:12.0pt'><span style='color:black'>The public may participate in the public hearing by attending and providing testimony. Written testimony may be submitted in advance of the hearing electronically to </span>fcrc@mocs.nyc.gov<span style='color:#0563c2'>.</span></span><span style='font-size:12.0pt'><span style='color:black'> All written testimony must be received by </span>12/7/2026.</span></span></span></p><p style='text-align:justify'> </p><p style='text-align:justify'><span style='font-size:11pt'><span style='font-family:Calibri,sans-serif'><span style='font-size:12.0pt'>A draft copy of the proposed franchise agreement amendment may be obtained at no cost any of the following ways:</span></span></span></p><ol>\t<li><span style='font-size:11pt'><span style='font-family:Calibri,sans-serif'><span style='font-size:12.0pt'>Submitting a written electronic request to the NYC Office of Technology and Innovation (\u001aOTI\u001a) at franchiseopportunities@oti.nyc.gov from 11/20/2026 through 12/4/2026.</span></span></span></li>\t<li><span style='font-size:11pt'><span style='font-family:Calibri,sans-serif'><span style='font-size:12.0pt'>Downloading from 11/20/2026 through 12/7/2026 on OTI\u001as website. To download a draft copy of the proposed franchise agreement amendment, visit </span>https://www.nyc.gov/content/oti/pages/franchises. </span></span></li>\t<li><span style='font-size:11pt'><span style='font-family:Calibri,sans-serif'><span style='font-size:12.0pt'>By submitting a written request by mail to NYC Office of Technology & Innovation, 2 MetroTech Center, P-1 Level Mailroom. Written requests must be received by<strong> </strong>12/4/2026. For mail-in requests, please include your name, return address, and a request for a specific calendar item.</span></span></span></li></ol><p style='text-align:justify'> </p><p style='text-align:justify'><span style='font-size:11pt'><span style='font-family:Calibri,sans-serif'><span style='font-size:12.0pt'>The agenda and related documentation for the hearing will be posted on the MOCS website at https://www.nyc.gov/site/mocs/opportunities/franchises-concessions.page</span><u><span style='font-size:12.0pt'>.</span></u>  </span></span></p><p style='text-align:justify'> </p><p style='text-align:justify'><span style='font-size:12.0pt'>For further information on accessibility or to make a request for accommodations, such as sign language interpretation services, please contact the Mayor\u001as Office of Contract Services (MOCS) via e-mail at </span><span style='font-size:11.0pt'><span style='font-size:12.0pt'>DisabilityAffairs@mocs.nyc.gov</span></span> <span style='font-size:12.0pt'>or via phone at (212) 298-0800. Any person requiring reasonable accommodation for the public hearing should contact MOCS at least five (5) business days in advance of the hearing to ensure availability. </span></p>"
-    },
-    {
-      "request_id": "20261106002",
-      "start_date": "2026-11-13T00:00:00.000",
-      "event_date": "2026-12-07T14:30:00.000",
-      "agency_name": "Transportation",
-      "type_of_notice_description": "Public Hearings",
-      "section_name": "Public Hearings and Meetings",
-      "short_title": "A notice of a FCRC hearing on a proposed coordinated street furniture franchise agreement between the City of New York and JCDecaux Street Furniture New York, LLC.",
-      "street_address_1": "255 Greenwich Street",
-      "street_address_2": "8th Floor",
-      "city": "New York",
-      "state": "NY",
-      "zip_code": "10007",
-      "additional_description_1": "<p>NOTICE OF A FRANCHISE AND CONCESSION REVIEW COMMITTEE (\u001aFCRC\u001a) PUBLIC HEARING to be held on <strong>12/7/2026</strong>, <strong>at 2:30 P.M.</strong> at <strong>255 Greenwich Street, 8th Floor, New York, NY 10007</strong> relating to a proposed franchise agreement (the Agreement\u001a) between the City of New York and JCDecaux Street Furniture New York, LLC, to install, operate and maintain bus stop shelters, self-cleaning automatic public toilets and to install and maintain newsstands at locations throughout the five boroughs. The Agreement will begin June 26, 2031 and continue through March 22, 2035. </p><p>The public may participate in the public hearing by attending and providing testimony. Written testimony may be submitted in advance of the hearing electronically to fcrc@mocs.nyc.gov. All written testimony must be received by <strong>12/7/2026</strong>.</p><p>A draft copy of the proposed franchise agreement may be obtained at no cost by any of the following ways:<br>1)    Submitting a written electronic request to the Department of Transportation (\u001aDOT\u001a) at streetfurniture@dot.nyc.gov from <strong>11/23/2026</strong> through <strong>12/4/2026</strong>.<br>2)    By submitting a written request by mail to Helen Morales, NYC Department of Transportation, 55 Water Street, 9th Floor, New York, NY 10041. Written requests must be received by <strong>12/1/2026</strong>. For mail-in requests, please include your name, return address, and reference the \u001aJCDecaux Street Furniture Franchise\u001a.</p><p>The agenda and related documentation for the hearing will be posted on the MOCS website at https://www.nyc.gov/site/mocs/opportunities/franchises-concessions.page.  </p><p>For further information on accessibility or to make a request for accommodations, such as sign language interpretation services, please contact the Mayor\u001as Office of Contract Services (MOCS) via e-mail at DisabilityAffairs@mocs.nyc.gov or via phone at (212) 298-0800. Any person requiring reasonable accommodation for the public hearing should contact MOCS at least five (5) business days in advance of the hearing to ensure availability. </p>",
-      "source_links": [
-        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=1&requestId=20261106002&requestStatus=Archived&documentId=44900"
-      ],
-      "document_links": [
-        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=1&requestId=20261106002&requestStatus=Archived&documentId=44900"
-      ]
-    },
     {
       "request_id": "20261118018",
       "start_date": "2026-12-01T00:00:00.000",

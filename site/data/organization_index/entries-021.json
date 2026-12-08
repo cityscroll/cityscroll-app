@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":21,"first_ordinal":35107,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"fc880332d7f01957","shard":21,"first_ordinal":35107,"entries":[
 {"s":"CONGREGATION BEIS MELECH","n":[["CONGREGATION BEIS MELECH",1]],"x":{"irs":{"r":1,"i":["061489424"],"z":["10950"]}}},
 {"s":"CONGREGATION BEIS MENACHEM MENDEL","n":[["CONGREGATION BEIS MENACHEM MENDEL",1]],"x":{"irs":{"r":1,"i":["542069126"],"z":["11203"]}}},
 {"s":"CONGREGATION BEIS MENACHEM ZEV","n":[["CONGREGATION BEIS MENACHEM ZEV",1]],"x":{"irs":{"r":1,"i":["883226084"],"z":["10950"]}}},

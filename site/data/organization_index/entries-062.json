@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"d69fec7989b3632e","shard":62,"first_ordinal":104432,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"fc880332d7f01957","shard":62,"first_ordinal":104432,"entries":[
 {"s":"NEWBURGH ARMORY UNITY CENTER","n":[["NEWBURGH ARMORY UNITY CENTER INC",1]],"x":{"irs":{"r":1,"i":["274649035"],"z":["12550"]}}},
 {"s":"NEWBURGH CHAMBER MUSIC","n":[["NEWBURGH CHAMBER MUSIC INC",1]],"x":{"irs":{"r":1,"i":["030390587"],"z":["12551"]}}},
 {"s":"NEWBURGH COMMUNITY HOMELESS SERVICES","n":[["NEWBURGH COMMUNITY HOMELESS SERVICES INC",1]],"x":{"irs":{"r":1,"i":["813878345"],"z":["12550"]}}},
