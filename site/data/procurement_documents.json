@@ -1,61 +1,441 @@
 {
- "schema": "cityscroll.procurement_document_read_model.v1",
- "version": 1,
- "generated_at": "2026-11-26T13:05:06.201Z",
- "representation": "sharded",
- "shard_schema": "cityscroll.procurement_document_read_model_shard.v1",
- "ontology_version": "procurement-documents.v1",
- "shards": [
-  {
-   "path": "procurement_documents/rfx-37728.json",
-   "bytes": 26633,
-   "sha256": "9f369c554e663ac29d736dc9ec9638163745e9994bde1812e8998e94d8b15d55",
-   "row_count": 2,
-   "rfp_id": "37728"
+  "schema": "cityscroll.procurement_document_read_model.v1",
+  "version": 1,
+  "generated_at": "2026-12-08T20:03:06.027Z",
+  "representation": "sharded",
+  "shard_schema": "cityscroll.procurement_document_read_model_shard.v1",
+  "ontology_version": "procurement-documents.v1",
+  "shards": [
+    {
+      "path": "procurement_documents/rfx-37728.json",
+      "bytes": 26633,
+      "sha256": "9f369c554e663ac29d736dc9ec9638163745e9994bde1812e8998e94d8b15d55",
+      "row_count": 2,
+      "rfp_id": "37728"
+    },
+    {
+      "path": "procurement_documents/rfx-38439.json",
+      "bytes": 11685,
+      "sha256": "5be240c5ea4041d4519722e6e98a4c5f663dfb8098dc1adf40d7005d61a1c51d",
+      "row_count": 4,
+      "rfp_id": "38439"
+    },
+    {
+      "path": "procurement_documents/rfx-23756.json",
+      "bytes": 38313,
+      "sha256": "30e8b78a96401386c2bc704fa49256f19ec65c5e470c390bd758199cbd1deef4",
+      "row_count": 10,
+      "rfp_id": "23756"
+    },
+    {
+      "path": "procurement_documents/rfx-24986.json",
+      "bytes": 50482,
+      "sha256": "539da30e93d10854f989c6b649f1e183ac978b9e2b2199408c2218053b61b2f7",
+      "row_count": 12,
+      "rfp_id": "24986"
+    },
+    {
+      "path": "procurement_documents/rfx-32150.json",
+      "bytes": 53167,
+      "sha256": "1811c09a616217b965a06db67ad3127c0aaf8d88743a12b38cb087ee52031304",
+      "row_count": 14,
+      "rfp_id": "32150"
+    },
+    {
+      "path": "procurement_documents/rfx-33918.json",
+      "bytes": 17770,
+      "sha256": "e8c530ad1f9ad2355f29ff9ae4ca0a40b95aaa9238c9018bbfd397772e8f4e87",
+      "row_count": 4,
+      "rfp_id": "33918"
+    },
+    {
+      "path": "procurement_documents/rfx-36511.json",
+      "bytes": 63906,
+      "sha256": "33c3b75c79e97d11697b4f621e5b56ae096bb593bf6c2885a3bad4550cd4412c",
+      "row_count": 15,
+      "rfp_id": "36511"
+    },
+    {
+      "path": "procurement_documents/rfx-38080.json",
+      "bytes": 50038,
+      "sha256": "bfe0f7168b8b911f7d7f48a4c62a734e8098de1315dbb9ddb0e707b71ed0e8e9",
+      "row_count": 13,
+      "rfp_id": "38080"
+    },
+    {
+      "path": "procurement_documents/rfx-38201.json",
+      "bytes": 39645,
+      "sha256": "4a1dc34fe2134c7f3b9ecce8cececccca16bafe0a6d270c02f7d5c17472230a2",
+      "row_count": 10,
+      "rfp_id": "38201"
+    },
+    {
+      "path": "procurement_documents/rfx-38204.json",
+      "bytes": 54395,
+      "sha256": "e58fcfb7d3ec40bce09c34738752956957c289099cdfffd9d7d60c143a7965a4",
+      "row_count": 13,
+      "rfp_id": "38204"
+    },
+    {
+      "path": "procurement_documents/rfx-38224.json",
+      "bytes": 20144,
+      "sha256": "68c5418fc059ba82bcb8cd4c4d438ed5b0e0e3ce48caaf132074ff7b6e6f2929",
+      "row_count": 5,
+      "rfp_id": "38224"
+    },
+    {
+      "path": "procurement_documents/rfx-38356.json",
+      "bytes": 12254,
+      "sha256": "529361644954b4c3c9b5c62734ffd6edd099322e7f8352e5cf01cb593ac95e4b",
+      "row_count": 3,
+      "rfp_id": "38356"
+    },
+    {
+      "path": "procurement_documents/rfx-38460.json",
+      "bytes": 51093,
+      "sha256": "216134e48993e72be8a43e980a26e96fd7e890d3da40c765ce50a6c5cb40cde8",
+      "row_count": 12,
+      "rfp_id": "38460"
+    },
+    {
+      "path": "procurement_documents/rfx-38487.json",
+      "bytes": 49725,
+      "sha256": "a2be541fa992a8a47e2ebb1d532758688f666e9f5c9caea4e89483b6a0070286",
+      "row_count": 12,
+      "rfp_id": "38487"
+    },
+    {
+      "path": "procurement_documents/rfx-38541.json",
+      "bytes": 48489,
+      "sha256": "426a8ab88adc8f5af70989b8cf35d69c6db8b98fcd8983fad2e660d862580de2",
+      "row_count": 10,
+      "rfp_id": "38541"
+    },
+    {
+      "path": "procurement_documents/rfx-38559.json",
+      "bytes": 48488,
+      "sha256": "85666a817ec69b24c6b34e8a11d7186bdbb6d8bc53e00e8c7f4cc9625e294371",
+      "row_count": 10,
+      "rfp_id": "38559"
+    },
+    {
+      "path": "procurement_documents/rfx-38844.json",
+      "bytes": 15922,
+      "sha256": "438c26519874c014b7273be8ec13c3732c51aee65167268011548720a4c094e7",
+      "row_count": 4,
+      "rfp_id": "38844"
+    },
+    {
+      "path": "procurement_documents/rfx-38911.json",
+      "bytes": 27909,
+      "sha256": "05169c34ffd15eddc61216c125075b2d10f52535980431e6848cc33b6e335051",
+      "row_count": 7,
+      "rfp_id": "38911"
+    },
+    {
+      "path": "procurement_documents/rfx-39236.json",
+      "bytes": 49322,
+      "sha256": "bdaacbcd48c7df350e20dd500222d1f45a581130ea2712e010b09eda58d26734",
+      "row_count": 12,
+      "rfp_id": "39236"
+    },
+    {
+      "path": "procurement_documents/rfx-39321.json",
+      "bytes": 55414,
+      "sha256": "c02efb8044d9b4fc018bd6f53b7104b614a9d62dbdc7466d60d71efeaac9b924",
+      "row_count": 14,
+      "rfp_id": "39321"
+    },
+    {
+      "path": "procurement_documents/rfx-39334.json",
+      "bytes": 60236,
+      "sha256": "9c8f51723868fa9189b0f15f75d7c9df9b531dd2e89083c2eb1f2839edb6db4b",
+      "row_count": 15,
+      "rfp_id": "39334"
+    }
+  ],
+  "subjects": {
+    "notice:20261015010": {
+      "rfp_id": "37728",
+      "binding": "corroborated",
+      "basis": [
+        "pin_equals_epin",
+        "title_exact",
+        "release_date_equal",
+        "due_datetime_equal",
+        "single_feed_row_for_epin",
+        "navigator_round_observed"
+      ]
+    },
+    "notice:20261019013": {
+      "rfp_id": "38439",
+      "binding": "corroborated",
+      "basis": [
+        "pin_equals_epin",
+        "title_exact",
+        "release_date_equal",
+        "navigator_round_observed"
+      ]
+    },
+    "notice:20260421016": {
+      "rfp_id": "23756",
+      "binding": "corroborated",
+      "basis": [
+        "pin_equals_epin",
+        "title_exact",
+        "release_date_equal",
+        "due_datetime_equal",
+        "single_feed_row_for_epin",
+        "navigator_round_observed",
+        "navigator_displayed_id_equals_bpm_id_numeric"
+      ]
+    },
+    "notice:20260514019": {
+      "rfp_id": "24986",
+      "binding": "corroborated",
+      "basis": [
+        "pin_equals_epin",
+        "title_exact",
+        "release_date_equal",
+        "due_datetime_equal",
+        "single_feed_row_for_epin",
+        "navigator_round_observed",
+        "navigator_displayed_id_equals_bpm_id_numeric"
+      ]
+    },
+    "notice:20260713031": {
+      "rfp_id": "33918",
+      "binding": "corroborated",
+      "basis": [
+        "pin_equals_epin",
+        "title_exact",
+        "release_date_equal",
+        "due_datetime_equal",
+        "single_feed_row_for_epin",
+        "navigator_round_observed",
+        "navigator_displayed_id_equals_bpm_id_numeric"
+      ]
+    },
+    "notice:20260820037": {
+      "rfp_id": "32150",
+      "binding": "corroborated",
+      "basis": [
+        "pin_equals_epin",
+        "title_exact",
+        "release_date_equal",
+        "due_datetime_equal",
+        "single_feed_row_for_epin",
+        "navigator_round_observed",
+        "navigator_displayed_id_equals_bpm_id_numeric"
+      ]
+    },
+    "notice:20260821028": {
+      "rfp_id": "36511",
+      "binding": "corroborated",
+      "basis": [
+        "pin_equals_epin",
+        "title_exact",
+        "release_date_equal",
+        "due_datetime_equal",
+        "single_feed_row_for_epin",
+        "navigator_round_observed",
+        "navigator_displayed_id_equals_bpm_id_numeric"
+      ]
+    },
+    "notice:20260901018": {
+      "rfp_id": "38224",
+      "binding": "corroborated",
+      "basis": [
+        "pin_equals_epin",
+        "title_exact",
+        "release_date_equal",
+        "due_datetime_equal",
+        "single_feed_row_for_epin",
+        "navigator_round_observed",
+        "navigator_displayed_id_equals_bpm_id_numeric"
+      ]
+    },
+    "notice:20261027025": {
+      "rfp_id": "38080",
+      "binding": "corroborated",
+      "basis": [
+        "pin_equals_epin",
+        "title_exact",
+        "release_date_equal",
+        "due_datetime_equal",
+        "single_feed_row_for_epin",
+        "navigator_round_observed",
+        "navigator_displayed_id_equals_bpm_id_numeric"
+      ]
+    },
+    "notice:20261027026": {
+      "rfp_id": "38201",
+      "binding": "corroborated",
+      "basis": [
+        "pin_equals_epin",
+        "title_exact",
+        "release_date_equal",
+        "due_datetime_equal",
+        "single_feed_row_for_epin",
+        "navigator_round_observed",
+        "navigator_displayed_id_equals_bpm_id_numeric"
+      ]
+    },
+    "notice:20261028022": {
+      "rfp_id": "38204",
+      "binding": "corroborated",
+      "basis": [
+        "pin_equals_epin",
+        "title_exact",
+        "release_date_equal",
+        "due_datetime_equal",
+        "single_feed_row_for_epin",
+        "navigator_round_observed",
+        "navigator_displayed_id_equals_bpm_id_numeric"
+      ]
+    },
+    "notice:20261028026": {
+      "rfp_id": "39334",
+      "binding": "corroborated",
+      "basis": [
+        "pin_equals_epin",
+        "title_exact",
+        "release_date_equal",
+        "due_datetime_equal",
+        "single_feed_row_for_epin",
+        "navigator_round_observed",
+        "navigator_displayed_id_equals_bpm_id_numeric"
+      ]
+    },
+    "notice:20261102014": {
+      "rfp_id": "38844",
+      "binding": "corroborated",
+      "basis": [
+        "pin_equals_epin",
+        "title_exact",
+        "release_date_equal",
+        "due_datetime_equal",
+        "single_feed_row_for_epin",
+        "navigator_round_observed",
+        "navigator_displayed_id_equals_bpm_id_numeric"
+      ]
+    },
+    "notice:20261104019": {
+      "rfp_id": "38460",
+      "binding": "corroborated",
+      "basis": [
+        "pin_equals_epin",
+        "title_exact",
+        "release_date_equal",
+        "due_datetime_equal",
+        "single_feed_row_for_epin",
+        "navigator_round_observed",
+        "navigator_displayed_id_equals_bpm_id_numeric"
+      ]
+    },
+    "notice:20261104023": {
+      "rfp_id": "39321",
+      "binding": "corroborated",
+      "basis": [
+        "pin_equals_epin",
+        "title_exact",
+        "release_date_equal",
+        "due_datetime_equal",
+        "single_feed_row_for_epin",
+        "navigator_round_observed",
+        "navigator_displayed_id_equals_bpm_id_numeric"
+      ]
+    },
+    "notice:20261105022": {
+      "rfp_id": "38541",
+      "binding": "corroborated",
+      "basis": [
+        "pin_equals_epin",
+        "title_exact",
+        "release_date_equal",
+        "due_datetime_equal",
+        "single_feed_row_for_epin",
+        "navigator_round_observed",
+        "navigator_displayed_id_equals_bpm_id_numeric"
+      ]
+    },
+    "notice:20261105023": {
+      "rfp_id": "38559",
+      "binding": "corroborated",
+      "basis": [
+        "pin_equals_epin",
+        "title_exact",
+        "release_date_equal",
+        "due_datetime_equal",
+        "single_feed_row_for_epin",
+        "navigator_round_observed",
+        "navigator_displayed_id_equals_bpm_id_numeric"
+      ]
+    },
+    "notice:20261106026": {
+      "rfp_id": "38911",
+      "binding": "corroborated",
+      "basis": [
+        "pin_equals_epin",
+        "title_exact",
+        "release_date_equal",
+        "due_datetime_equal",
+        "single_feed_row_for_epin",
+        "navigator_round_observed",
+        "navigator_displayed_id_equals_bpm_id_numeric"
+      ]
+    },
+    "notice:20261116018": {
+      "rfp_id": "39236",
+      "binding": "corroborated",
+      "basis": [
+        "pin_equals_epin",
+        "title_exact",
+        "release_date_equal",
+        "due_datetime_equal",
+        "single_feed_row_for_epin",
+        "navigator_round_observed",
+        "navigator_displayed_id_equals_bpm_id_numeric"
+      ]
+    },
+    "notice:20261118011": {
+      "rfp_id": "38487",
+      "binding": "corroborated",
+      "basis": [
+        "pin_equals_epin",
+        "title_exact",
+        "release_date_equal",
+        "due_datetime_equal",
+        "single_feed_row_for_epin",
+        "navigator_round_observed",
+        "navigator_displayed_id_equals_bpm_id_numeric"
+      ]
+    },
+    "notice:20261120018": {
+      "rfp_id": "38356",
+      "binding": "corroborated",
+      "basis": [
+        "pin_equals_epin",
+        "title_exact",
+        "release_date_equal",
+        "due_datetime_equal",
+        "single_feed_row_for_epin",
+        "navigator_round_observed",
+        "navigator_displayed_id_equals_bpm_id_numeric"
+      ]
+    }
   },
-  {
-   "path": "procurement_documents/rfx-38439.json",
-   "bytes": 11685,
-   "sha256": "5be240c5ea4041d4519722e6e98a4c5f663dfb8098dc1adf40d7005d61a1c51d",
-   "row_count": 4,
-   "rfp_id": "38439"
-  }
- ],
- "subjects": {
-  "notice:20261015010": {
-   "rfp_id": "37728",
-   "binding": "corroborated",
-   "basis": [
-    "pin_equals_epin",
-    "title_exact",
-    "release_date_equal",
-    "due_datetime_equal",
-    "single_feed_row_for_epin",
-    "navigator_round_observed"
-   ]
+  "coverage": {
+    "documents": 201,
+    "pages": 6903,
+    "contract_book_pages_sectioned": 237,
+    "facts": 67,
+    "events": 2,
+    "abstentions": 179
   },
-  "notice:20261019013": {
-   "rfp_id": "38439",
-   "binding": "corroborated",
-   "basis": [
-    "pin_equals_epin",
-    "title_exact",
-    "release_date_equal",
-    "navigator_round_observed"
-   ]
+  "cost": {
+    "model_calls": 0,
+    "model_tokens": 0,
+    "ocr_pages": 0
   }
- },
- "coverage": {
-  "documents": 6,
-  "pages": 437,
-  "contract_book_pages_sectioned": 237,
-  "facts": 39,
-  "events": 2,
-  "abstentions": 4
- },
- "cost": {
-  "model_calls": 0,
-  "model_tokens": 0,
-  "ocr_pages": 0
- }
 }

@@ -5954,6 +5954,53 @@
       "hosted_refresh_required": false
     },
     {
+      "id": "open-procurement-documents",
+      "public_artifact_path": "site/data/procurement_documents.json",
+      "primary_routes": [
+        "/browse/contracts/"
+      ],
+      "source_contract_id": "passport-public-rfx",
+      "acquisition_command": [
+        "node",
+        "tools/refresh_open_procurement_documents.mjs",
+        "--listings",
+        "site/data/open_notice_document_listings.json",
+        "--site-data-dir",
+        "site/data",
+        "--summary-out",
+        ".artifacts/open-procurement-documents-summary.json"
+      ],
+      "owning_builder": "tools/refresh_open_procurement_documents.mjs",
+      "builder_command": [
+        "node",
+        "tools/refresh_open_procurement_documents.mjs",
+        "--listings",
+        "site/data/open_notice_document_listings.json",
+        "--site-data-dir",
+        "site/data",
+        "--summary-out",
+        ".artifacts/open-procurement-documents-summary.json"
+      ],
+      "dependent_materializers": [
+        "tools/build_source_health_observations.mjs"
+      ],
+      "normal_refresh_cadence_hours": 24,
+      "warning_age_hours": 36,
+      "hard_maximum_age_hours": 72,
+      "vintage_fields": [
+        "generated_at"
+      ],
+      "population_fields": [
+        "shards"
+      ],
+      "last_known_good_behavior": "Retain the last verified procurement_documents manifest and shards (including pinned historical shards); individual RFx read failures are skipped without discarding valid shards.",
+      "resident_stale_behavior": "Mark document readings past hard maximum age in freshness reporting without substituting unread listings for extracted clauses.",
+      "resident_unavailable_behavior": "Show solicitation documents as unread and link directly to the official City Record notice.",
+      "production_evidence_field": "first_class.open_procurement_documents",
+      "production_freshness_gate": "report_only",
+      "hosted_refresh_required": false
+    },
+    {
       "id": "contracts-nycha-awarded-contracts",
       "public_artifact_path": "site/data/nycha_awarded_contracts_snapshot.json",
       "primary_routes": [

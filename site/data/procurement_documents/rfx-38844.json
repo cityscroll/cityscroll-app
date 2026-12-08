@@ -1,0 +1,397 @@
+{
+  "schema": "cityscroll.procurement_document_read_model_shard.v1",
+  "subject": {
+    "rfp_id": "38844",
+    "bpm_id": "38462",
+    "epin": "85727B0033",
+    "round_label": "1",
+    "displayed_id": "038462",
+    "title": "85727B0033-Bid 2700018 - Air Conditioners (Window & In-Wall)",
+    "agency": "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE",
+    "navigator_url": "https://passport.cityofnewyork.us/page.aspx/en/bpm/process_manage_extranet/38844",
+    "observed_at": "2026-12-08T20:02:46.177Z"
+  },
+  "observation": {
+    "access_mode": "anonymous-direct-http",
+    "lot_label": null,
+    "round_label": "1",
+    "capture_receipt": {
+      "access_mode": "anonymous-direct-http",
+      "request_url": "https://passport.cityofnewyork.us/page.aspx/en/bpm/process_manage_extranet/38844",
+      "final_url": "https://passport.cityofnewyork.us/page.aspx/en/bpm/process_manage_extranet/38844",
+      "status": 200,
+      "bytes": 190210,
+      "sha256": "aa1d66aa41920fa68d5db991210823ab57d6e9b42475ca156116d995ee8efbda",
+      "requested_at": "2026-12-08T20:02:45.385Z",
+      "retrieved_at": "2026-12-08T20:02:46.177Z",
+      "pdf_library_version": null
+    }
+  },
+  "rows": [
+    {
+      "document_id": "259092558",
+      "label": "B2700018 - Air Conditioners - Addendum 1",
+      "official_url": "https://webserver-mocs-prd.lfr.cloud/c/public_document/download?documentId=259092558",
+      "sha256": "1007aebbe08d21a669d4f12178b0ead0c3c881c7dff01b1fca9d302608178ea8",
+      "bytes": 309951,
+      "content_type": "application/pdf;charset=UTF-8",
+      "acquired_at": "2026-12-08T20:02:46.333Z",
+      "access_mode": "anonymous-direct-http",
+      "raw_object_path": "warehouse/raw/passport-navigator/documents/1007aebbe08d21a669d4f12178b0ead0c3c881c7dff01b1fca9d302608178ea8.pdf",
+      "page_count": 4,
+      "pages_with_text": 4,
+      "ocr_required_pages": [],
+      "extraction_key": {
+        "sha256": "1007aebbe08d21a669d4f12178b0ead0c3c881c7dff01b1fca9d302608178ea8",
+        "extractor": "seqra_document_page_extract.py.v1",
+        "pdf_library": "pdftotext 26.12.0",
+        "ontology_version": "procurement-documents.v1",
+        "rules_version": "navigator_rfx_document_facts.v2"
+      },
+      "extractions": [
+        {
+          "extraction_key": {
+            "sha256": "1007aebbe08d21a669d4f12178b0ead0c3c881c7dff01b1fca9d302608178ea8",
+            "extractor": "seqra_document_page_extract.py.v1",
+            "pdf_library": "pdftotext 26.12.0",
+            "ontology_version": "procurement-documents.v1",
+            "rules_version": "navigator_rfx_document_facts.v2"
+          },
+          "page_count": 4,
+          "pages_with_text": 4,
+          "ocr_required_pages": [],
+          "extracted_at": "2026-12-08T19:57:59.145Z"
+        }
+      ],
+      "recognized_template": null,
+      "roles": [],
+      "standing": null,
+      "evidence_role": null,
+      "standing_label": null,
+      "container": false,
+      "unsectioned_pages": [],
+      "sections": [],
+      "events": [],
+      "facts": [],
+      "abstentions": [
+        {
+          "id": "unrecognized-template",
+          "pdf_page": null,
+          "reason": "document template is not recognized; no positive facts emitted",
+          "creates_task": false,
+          "excerpt": null,
+          "excerpt_sha256": null
+        }
+      ],
+      "reading_receipt": {
+        "rules_version": "navigator_rfx_document_facts.v2",
+        "ontology_version": "procurement_document_facts.v1",
+        "cache_key": "[\"1007aebbe08d21a669d4f12178b0ead0c3c881c7dff01b1fca9d302608178ea8\",\"seqra_document_page_extract.py.v1\",\"pdftotext 26.12.0\",\"procurement-documents.v1\",\"procurement_document_facts.v1\",\"navigator_rfx_document_facts.v2\"]",
+        "cache_hit": false,
+        "latency_ms": 4.325750000003609,
+        "stored_bytes": 371,
+        "projection_bytes": 371,
+        "model_calls": 0,
+        "ocr_pages_selected": 0,
+        "section_count": 0,
+        "event_count": 0,
+        "fact_count": 0,
+        "abstention_count": 1,
+        "per_role": [
+          {
+            "role": "unclassified",
+            "fact_count": 0,
+            "required_count": 0,
+            "abstention_count": 1,
+            "denominator": 1
+          }
+        ]
+      },
+      "capture_receipt": {
+        "access_mode": "anonymous-direct-http",
+        "request_url": "https://webserver-mocs-prd.lfr.cloud/c/public_document/download?documentId=259092558",
+        "final_url": "https://webserver-mocs-prd.lfr.cloud/c/public_document/download?documentId=259092558",
+        "status": 200,
+        "bytes": 309951,
+        "sha256": "1007aebbe08d21a669d4f12178b0ead0c3c881c7dff01b1fca9d302608178ea8",
+        "requested_at": "2026-12-08T20:02:46.179Z",
+        "retrieved_at": "2026-12-08T20:02:46.333Z",
+        "pdf_library_version": "pdftotext 26.12.0"
+      }
+    },
+    {
+      "document_id": "254765463",
+      "label": "B2700018 - Air Conditioners - Bid Pack",
+      "official_url": "https://webserver-mocs-prd.lfr.cloud/c/public_document/download?documentId=254765463",
+      "sha256": "5d6c8de128deaaa55c73dffb5a8ec4077dc66b2ec7f0375e74088bcf9191fdcc",
+      "bytes": 1416153,
+      "content_type": "application/pdf;charset=UTF-8",
+      "acquired_at": "2026-12-08T20:02:46.661Z",
+      "access_mode": "anonymous-direct-http",
+      "raw_object_path": "warehouse/raw/passport-navigator/documents/5d6c8de128deaaa55c73dffb5a8ec4077dc66b2ec7f0375e74088bcf9191fdcc.pdf",
+      "page_count": 104,
+      "pages_with_text": 104,
+      "ocr_required_pages": [],
+      "extraction_key": {
+        "sha256": "5d6c8de128deaaa55c73dffb5a8ec4077dc66b2ec7f0375e74088bcf9191fdcc",
+        "extractor": "seqra_document_page_extract.py.v1",
+        "pdf_library": "pdftotext 26.12.0",
+        "ontology_version": "procurement-documents.v1",
+        "rules_version": "navigator_rfx_document_facts.v2"
+      },
+      "extractions": [
+        {
+          "extraction_key": {
+            "sha256": "5d6c8de128deaaa55c73dffb5a8ec4077dc66b2ec7f0375e74088bcf9191fdcc",
+            "extractor": "seqra_document_page_extract.py.v1",
+            "pdf_library": "pdftotext 26.12.0",
+            "ontology_version": "procurement-documents.v1",
+            "rules_version": "navigator_rfx_document_facts.v2"
+          },
+          "page_count": 104,
+          "pages_with_text": 104,
+          "ocr_required_pages": [],
+          "extracted_at": "2026-12-08T19:57:59.647Z"
+        }
+      ],
+      "recognized_template": null,
+      "roles": [],
+      "standing": null,
+      "evidence_role": null,
+      "standing_label": null,
+      "container": false,
+      "unsectioned_pages": [],
+      "sections": [],
+      "events": [],
+      "facts": [],
+      "abstentions": [
+        {
+          "id": "unrecognized-template",
+          "pdf_page": null,
+          "reason": "document template is not recognized; no positive facts emitted",
+          "creates_task": false,
+          "excerpt": null,
+          "excerpt_sha256": null
+        }
+      ],
+      "reading_receipt": {
+        "rules_version": "navigator_rfx_document_facts.v2",
+        "ontology_version": "procurement_document_facts.v1",
+        "cache_key": "[\"5d6c8de128deaaa55c73dffb5a8ec4077dc66b2ec7f0375e74088bcf9191fdcc\",\"seqra_document_page_extract.py.v1\",\"pdftotext 26.12.0\",\"procurement-documents.v1\",\"procurement_document_facts.v1\",\"navigator_rfx_document_facts.v2\"]",
+        "cache_hit": false,
+        "latency_ms": 53.057207999998354,
+        "stored_bytes": 371,
+        "projection_bytes": 371,
+        "model_calls": 0,
+        "ocr_pages_selected": 0,
+        "section_count": 0,
+        "event_count": 0,
+        "fact_count": 0,
+        "abstention_count": 1,
+        "per_role": [
+          {
+            "role": "unclassified",
+            "fact_count": 0,
+            "required_count": 0,
+            "abstention_count": 1,
+            "denominator": 1
+          }
+        ]
+      },
+      "capture_receipt": {
+        "access_mode": "anonymous-direct-http",
+        "request_url": "https://webserver-mocs-prd.lfr.cloud/c/public_document/download?documentId=254765463",
+        "final_url": "https://webserver-mocs-prd.lfr.cloud/c/public_document/download?documentId=254765463",
+        "status": 200,
+        "bytes": 1416153,
+        "sha256": "5d6c8de128deaaa55c73dffb5a8ec4077dc66b2ec7f0375e74088bcf9191fdcc",
+        "requested_at": "2026-12-08T20:02:46.344Z",
+        "retrieved_at": "2026-12-08T20:02:46.661Z",
+        "pdf_library_version": "pdftotext 26.12.0"
+      }
+    },
+    {
+      "document_id": "253285295",
+      "label": "B2700018 - Air Conditioners - BLANK Manufact Cert",
+      "official_url": "https://webserver-mocs-prd.lfr.cloud/c/public_document/download?documentId=253285295",
+      "sha256": "d34d9546606aae38277678ff5e7e2523141e673ed7f670d13a32ef50aa21b8dc",
+      "bytes": 417903,
+      "content_type": "application/pdf;charset=UTF-8",
+      "acquired_at": "2026-12-08T20:02:46.908Z",
+      "access_mode": "anonymous-direct-http",
+      "raw_object_path": "warehouse/raw/passport-navigator/documents/d34d9546606aae38277678ff5e7e2523141e673ed7f670d13a32ef50aa21b8dc.pdf",
+      "page_count": 1,
+      "pages_with_text": 1,
+      "ocr_required_pages": [],
+      "extraction_key": {
+        "sha256": "d34d9546606aae38277678ff5e7e2523141e673ed7f670d13a32ef50aa21b8dc",
+        "extractor": "seqra_document_page_extract.py.v1",
+        "pdf_library": "pdftotext 26.12.0",
+        "ontology_version": "procurement-documents.v1",
+        "rules_version": "navigator_rfx_document_facts.v2"
+      },
+      "extractions": [
+        {
+          "extraction_key": {
+            "sha256": "d34d9546606aae38277678ff5e7e2523141e673ed7f670d13a32ef50aa21b8dc",
+            "extractor": "seqra_document_page_extract.py.v1",
+            "pdf_library": "pdftotext 26.12.0",
+            "ontology_version": "procurement-documents.v1",
+            "rules_version": "navigator_rfx_document_facts.v2"
+          },
+          "page_count": 1,
+          "pages_with_text": 1,
+          "ocr_required_pages": [],
+          "extracted_at": "2026-12-08T19:58:00.086Z"
+        }
+      ],
+      "recognized_template": null,
+      "roles": [],
+      "standing": null,
+      "evidence_role": null,
+      "standing_label": null,
+      "container": false,
+      "unsectioned_pages": [],
+      "sections": [],
+      "events": [],
+      "facts": [],
+      "abstentions": [
+        {
+          "id": "unrecognized-template",
+          "pdf_page": null,
+          "reason": "document template is not recognized; no positive facts emitted",
+          "creates_task": false,
+          "excerpt": null,
+          "excerpt_sha256": null
+        }
+      ],
+      "reading_receipt": {
+        "rules_version": "navigator_rfx_document_facts.v2",
+        "ontology_version": "procurement_document_facts.v1",
+        "cache_key": "[\"d34d9546606aae38277678ff5e7e2523141e673ed7f670d13a32ef50aa21b8dc\",\"seqra_document_page_extract.py.v1\",\"pdftotext 26.12.0\",\"procurement-documents.v1\",\"procurement_document_facts.v1\",\"navigator_rfx_document_facts.v2\"]",
+        "cache_hit": false,
+        "latency_ms": 0.19920799999090377,
+        "stored_bytes": 371,
+        "projection_bytes": 371,
+        "model_calls": 0,
+        "ocr_pages_selected": 0,
+        "section_count": 0,
+        "event_count": 0,
+        "fact_count": 0,
+        "abstention_count": 1,
+        "per_role": [
+          {
+            "role": "unclassified",
+            "fact_count": 0,
+            "required_count": 0,
+            "abstention_count": 1,
+            "denominator": 1
+          }
+        ]
+      },
+      "capture_receipt": {
+        "access_mode": "anonymous-direct-http",
+        "request_url": "https://webserver-mocs-prd.lfr.cloud/c/public_document/download?documentId=253285295",
+        "final_url": "https://webserver-mocs-prd.lfr.cloud/c/public_document/download?documentId=253285295",
+        "status": 200,
+        "bytes": 417903,
+        "sha256": "d34d9546606aae38277678ff5e7e2523141e673ed7f670d13a32ef50aa21b8dc",
+        "requested_at": "2026-12-08T20:02:46.738Z",
+        "retrieved_at": "2026-12-08T20:02:46.908Z",
+        "pdf_library_version": "pdftotext 26.12.0"
+      }
+    },
+    {
+      "document_id": "214266760",
+      "label": "Instructions for Responding to the RFx _",
+      "official_url": "https://webserver-mocs-prd.lfr.cloud/c/public_document/download?documentId=214266760",
+      "sha256": "82e49fdd59200ce94e32709cd481e5cdc9c6bb9789077c50df4c0f3e657a903b",
+      "bytes": 115075,
+      "content_type": "application/pdf;charset=UTF-8",
+      "acquired_at": "2026-12-08T20:02:47.057Z",
+      "access_mode": "anonymous-direct-http",
+      "raw_object_path": "warehouse/raw/passport-navigator/documents/82e49fdd59200ce94e32709cd481e5cdc9c6bb9789077c50df4c0f3e657a903b.pdf",
+      "page_count": 5,
+      "pages_with_text": 5,
+      "ocr_required_pages": [],
+      "extraction_key": {
+        "sha256": "82e49fdd59200ce94e32709cd481e5cdc9c6bb9789077c50df4c0f3e657a903b",
+        "extractor": "seqra_document_page_extract.py.v1",
+        "pdf_library": "pdftotext 26.12.0",
+        "ontology_version": "procurement-documents.v1",
+        "rules_version": "navigator_rfx_document_facts.v2"
+      },
+      "extractions": [
+        {
+          "extraction_key": {
+            "sha256": "82e49fdd59200ce94e32709cd481e5cdc9c6bb9789077c50df4c0f3e657a903b",
+            "extractor": "seqra_document_page_extract.py.v1",
+            "pdf_library": "pdftotext 26.12.0",
+            "ontology_version": "procurement-documents.v1",
+            "rules_version": "navigator_rfx_document_facts.v2"
+          },
+          "page_count": 5,
+          "pages_with_text": 5,
+          "ocr_required_pages": [],
+          "extracted_at": "2026-12-08T19:57:17.275Z"
+        }
+      ],
+      "recognized_template": null,
+      "roles": [],
+      "standing": null,
+      "evidence_role": null,
+      "standing_label": null,
+      "container": false,
+      "unsectioned_pages": [],
+      "sections": [],
+      "events": [],
+      "facts": [],
+      "abstentions": [
+        {
+          "id": "unrecognized-template",
+          "pdf_page": null,
+          "reason": "document template is not recognized; no positive facts emitted",
+          "creates_task": false,
+          "excerpt": null,
+          "excerpt_sha256": null
+        }
+      ],
+      "reading_receipt": {
+        "rules_version": "navigator_rfx_document_facts.v2",
+        "ontology_version": "procurement_document_facts.v1",
+        "cache_key": "[\"82e49fdd59200ce94e32709cd481e5cdc9c6bb9789077c50df4c0f3e657a903b\",\"seqra_document_page_extract.py.v1\",\"pdftotext 26.12.0\",\"procurement-documents.v1\",\"procurement_document_facts.v1\",\"navigator_rfx_document_facts.v2\"]",
+        "cache_hit": true,
+        "latency_ms": 0.002542000001994893,
+        "stored_bytes": 0,
+        "projection_bytes": 371,
+        "model_calls": 0,
+        "ocr_pages_selected": 0,
+        "section_count": 0,
+        "event_count": 0,
+        "fact_count": 0,
+        "abstention_count": 1,
+        "per_role": [
+          {
+            "role": "unclassified",
+            "fact_count": 0,
+            "required_count": 0,
+            "abstention_count": 1,
+            "denominator": 1
+          }
+        ]
+      },
+      "capture_receipt": {
+        "access_mode": "anonymous-direct-http",
+        "request_url": "https://webserver-mocs-prd.lfr.cloud/c/public_document/download?documentId=214266760",
+        "final_url": "https://webserver-mocs-prd.lfr.cloud/c/public_document/download?documentId=214266760",
+        "status": 200,
+        "bytes": 115075,
+        "sha256": "82e49fdd59200ce94e32709cd481e5cdc9c6bb9789077c50df4c0f3e657a903b",
+        "requested_at": "2026-12-08T20:02:46.914Z",
+        "retrieved_at": "2026-12-08T20:02:47.057Z",
+        "pdf_library_version": "pdftotext 26.12.0"
+      }
+    }
+  ],
+  "failures": []
+}

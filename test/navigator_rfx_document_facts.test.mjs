@@ -441,6 +441,48 @@ test("Meridian Road locators retain their distinct facts and PDF pages", () => {
       extraction: extractionFor(document),
       state: createNavigatorObservationState(),
     });
-    assert.equal(changedSource.projection.facts.length, 0);
+    assert.notEqual(changedSource.projection.recognized_template, document.template);
+    assert.deepEqual(changedSource.projection.sections, []);
   }
+});
+
+test("generic NYC solicitation clause extraction quotes verbatim M/WBE, Schedule B, PASSPort, and Labor Law clauses while rejecting TOC and keyword-only text", () => {
+  const pages = [
+    { page_number: 1, text: "Table of Contents .... Schedule B .... 15", ocr_required: false },
+    { page_number: 2, text: "Bids must be submitted through PASSPort. M/WBE Requirements ☐ NO ☒ YES 20% Contractor will be required to submit a completed Schedule B – M/WBE Utilization Plan.", ocr_required: false },
+    { page_number: 3, text: "This contract is subject to New York State Labor Law Section 220 prevailing wage rates.", ocr_required: false },
+  ];
+  const projection = readNavigatorDocumentFacts({
+    document: { document_id: "gen-1", label: "Bid Booklet.pdf", page_count: 3 },
+    pages,
+    pageCount: 3,
+  });
+  assert.equal(projection.recognized_template, "nyc_solicitation_clauses.v1");
+  assert.equal(projection.evidence_role, "solicitation_scope");
+  assert.deepEqual(
+    projection.facts.map((fact) => [fact.id, fact.pdf_page, fact.value]),
+    [
+      ["mwbe-participation-goal", 2, "20%"],
+      ["mwbe-utilization-plan", 2, "Complete and submit Schedule B (M/WBE Utilization Plan)"],
+      ["submission-channel", 2, "Submit via PASSPort"],
+      ["labor-law", 3, "New York Labor Law § 220 (prevailing wage)"],
+    ],
+  );
+  const addendum = readNavigatorDocumentFacts({
+    document: { document_id: "gen-2", label: "Addendum 2.pdf", page_count: 1 },
+    pages: [{ page_number: 1, text: "Except as otherwise stated below and any previous and subsequent Addenda, the above-mentioned Solicitation remains unchanged.", ocr_required: false }],
+    pageCount: 1,
+  });
+  assert.equal(addendum.recognized_template, "nyc_solicitation_addendum_2.v1");
+  assert.equal(addendum.evidence_role, "amendment");
+  assert.equal(addendum.facts[0].id, "addendum-review");
+
+  const zeroGoal = readNavigatorDocumentFacts({
+    document: { document_id: "gen-3", label: "Bid Book.pdf", page_count: 1 },
+    pages: [{ page_number: 1, text: "M/WBE goal is 0% as per Schedule A.", ocr_required: false }],
+    pageCount: 1,
+  });
+  assert.equal(zeroGoal.facts[0].id, "mwbe-participation-goal");
+  assert.equal(zeroGoal.facts[0].value, "0%");
+  assert.equal(zeroGoal.facts[0].applicability, "not_applicable");
 });

@@ -14,6 +14,98 @@ export const NAVIGATOR_DOCUMENT_FACTS_ONTOLOGY_VERSION = "procurement_document_f
 
 const CONTRACT_TEMPLATE = "parks_supply_service_contract.v7-3-25";
 const OPENING_TEMPLATE = "parks_bid_opening_notice.v1";
+export const GENERIC_SOLICITATION_TEMPLATE = "nyc_solicitation_clauses.v1";
+const ADDENDUM_LABEL = /\baddendum\s*#?\s*([1-9]\d{0,3})\b/i;
+const TOC_LEADER = /(?:\.{4,}|(?:\.\s){4,})/;
+
+/**
+ * High-precision verbatim clause matchers for general NYC solicitation PDFs
+ * that do not match one of the hand-reviewed single-solicitation templates.
+ * Every rule requires a complete, unambiguous sentence (never keyword-only
+ * triggers) and emits exact verbatim excerpt + excerpt_sha256 + pdf_page.
+ */
+const GENERIC_CLAUSE_RULES = Object.freeze([
+  {
+    id: "mwbe-participation-goal",
+    role: "participation_plan",
+    subject: "Project M/WBE participation goal",
+    applicability: "required",
+    applicabilityOf(match) {
+      const pct = Number(match[1] ?? match[2]);
+      return pct === 0 ? "not_applicable" : "required";
+    },
+    basis: "verbatim M/WBE participation goal clause",
+    condition: null,
+    pattern: /(?:(?:the\s+)?(?:total\s+|combined\s+|project\s+)?M\/WBE\s+(?:participation\s+)?goal(?:\s+for\s+this\s+(?:project|contract|solicitation))?\s+(?:is|shall be|has been set at|:)\s*(\d{1,3})\s*%[^.\n]{0,80}\.?|M\/WBE\s+Requirements\s+☐\s*NO\s+☒\s*YES\s+(\d{1,3})\s*%)/i,
+    valueOf(match) {
+      const pct = Number(match[1] ?? match[2]);
+      return Number.isInteger(pct) && pct >= 0 && pct <= 100 ? `${pct}%` : null;
+    },
+  },
+  {
+    id: "mwbe-utilization-plan",
+    role: "participation_plan",
+    subject: "Schedule B submission requirement",
+    applicability: "required",
+    basis: "verbatim Schedule B submission clause",
+    condition: null,
+    pattern: /(?:proposers?|bidders?|respondents?|vendors?|contractors?)\s+(?:must|shall|(?:is|are|will be)\s+required to)\s+(?:complete|submit)\s+(?:a\s+completed\s+|the\s+)?Schedule\s+B\b[^.\n]{0,160}\.?/i,
+    valueOf: () => "Complete and submit Schedule B (M/WBE Utilization Plan)",
+  },
+  {
+    id: "mwbe-technical-point-preference",
+    role: "eligibility_evidence",
+    subject: "M/WBE evaluation preference",
+    applicability: "conditional",
+    basis: "verbatim M/WBE evaluation preference clause",
+    condition: "Proposer is a certified M/WBE",
+    pattern: /(?:proposals?|proposers?)\s+from\s+(?:New York State|New York City|NYS|NYC|certified)[^.\n]{0,120}\bpoint\s+preference\s+of\s+(\d{1,2})\s*%[^.\n]{0,120}\./i,
+    valueOf(match) {
+      const pct = Number(match[1]);
+      return Number.isInteger(pct) && pct > 0 && pct <= 25 ? `${pct}% of the total technical points earned` : null;
+    },
+  },
+  {
+    id: "mwbe-requirements-tab",
+    role: "participation_plan",
+    subject: "Where to verify M/WBE goals",
+    applicability: "informational",
+    basis: "verbatim PASSPort M/WBE tab instruction",
+    condition: null,
+    pattern: /The\s+M\/WBE\s+Participation\s+Goals\s+are\s+found\s+in\s+the\s+M\/WBE\s+Requirements\s+tab[^.\n]{0,160}\./i,
+    valueOf: () => "M/WBE Requirements tab of the PASSPort RFx response",
+  },
+  {
+    id: "submission-channel",
+    role: "solicitation_instructions",
+    subject: "How to submit",
+    applicability: "required",
+    basis: "verbatim PASSPort submission instruction",
+    condition: null,
+    pattern: /(?:all\s+)?(?:bids?|proposals?|responses?)\s+(?:must|shall|are to)\s+be\s+submitted\s+(?:electronically\s+)?(?:via|through|in)\s+PASSPort\b[^.\n]{0,160}[.!]/i,
+    valueOf: () => "Submit via PASSPort",
+  },
+  {
+    id: "labor-law",
+    role: "labor_compliance",
+    subject: "Labor law and prevailing wage requirements",
+    applicability: "required",
+    basis: "verbatim Labor Law clause",
+    condition: null,
+    pattern: /[^.\n]{0,80}\b(?:subject to|must comply with|governed by|shall pay|required under)\b[^.\n]{0,80}\bNew York\s+(?:State\s+)?Labor\s+Law\s*(?:§|Section)\s*(220|230)\b[^.\n]{0,120}\./i,
+    valueOf: (match) => `New York Labor Law § ${match[1]} (prevailing wage)`,
+  },
+  {
+    id: "addendum-review",
+    role: "solicitation_instructions",
+    subject: "Addendum review",
+    applicability: "informational",
+    basis: "verbatim addendum clause",
+    condition: null,
+    pattern: /Except as otherwise stated below and any previous and subsequent Addenda,[^.\n]{0,160}remains unchanged\./i,
+    valueOf: () => "Solicitation remains unchanged except as modified by addenda",
+  },
+]);
 
 // These readings are scoped to the reviewed PDF revisions. In particular, the
 // Addendum 2 review covers its attachments as well as the page 1 amendment notice.
@@ -381,6 +473,63 @@ function meridianProjection(reading, index, pageCount) {
   };
 }
 
+function genericSolicitationProjection({ document = {}, index, pageCount }) {
+  const orderedPages = [...index.values()]
+    .filter((page) => !page.ocr_required && page.normalized_text)
+    .sort((left, right) => left.page_number - right.page_number);
+  if (!orderedPages.length) return null;
+
+  const facts = [];
+  const seenIds = new Set();
+  for (const rule of GENERIC_CLAUSE_RULES) {
+    if (seenIds.has(rule.id)) continue;
+    for (const page of orderedPages) {
+      const match = rule.pattern.exec(page.normalized_text);
+      if (!match) continue;
+      const excerpt = match[0].trim();
+      if (!excerpt || TOC_LEADER.test(excerpt)) continue;
+      const value = rule.valueOf(match);
+      if (value == null) continue;
+      seenIds.add(rule.id);
+      facts.push(Object.freeze({
+        id: rule.id,
+        role: rule.role,
+        subject: rule.subject,
+        applicability: typeof rule.applicabilityOf === "function" ? rule.applicabilityOf(match) : rule.applicability,
+        value,
+        basis: rule.basis,
+        condition: rule.condition,
+        pdf_page: page.page_number,
+        locator: `generic_${rule.id.replaceAll("-", "_")}`,
+        ...citation(excerpt),
+      }));
+      break;
+    }
+  }
+  if (!facts.length) return null;
+
+  const addendumMatch = ADDENDUM_LABEL.exec(String(document?.label || ""));
+  const isAddendum = Boolean(addendumMatch);
+  const template = isAddendum
+    ? `nyc_solicitation_addendum_${addendumMatch[1]}.v1`
+    : GENERIC_SOLICITATION_TEMPLATE;
+  const totalPages = Number.isInteger(pageCount) && pageCount > 0 ? pageCount : orderedPages.length;
+  const unsectionedPages = Array.from({ length: totalPages }, (_, idx) => idx + 1);
+  return {
+    recognized_template: template,
+    roles: Object.freeze([...new Set(facts.map((fact) => fact.role))].sort()),
+    standing: "solicitation",
+    evidence_role: isAddendum ? EVIDENCE_ROLES.AMENDMENT : EVIDENCE_ROLES.SOLICITATION_SCOPE,
+    standing_label: isAddendum ? STANDING_LABELS.AMENDED : STANDING_LABELS.ADVERTISED,
+    container: false,
+    unsectioned_pages: Object.freeze(unsectionedPages),
+    sections: Object.freeze([]),
+    events: Object.freeze([]),
+    facts: Object.freeze(facts),
+    abstentions: Object.freeze([]),
+  };
+}
+
 /** Read one extracted document without OCR, models, or publisher requests. */
 export function readNavigatorDocumentFacts({ document = {}, pages = [], pageCount = document.page_count ?? null, sha256 = document.sha256 } = {}) {
   const index = pageIndex(pages);
@@ -391,25 +540,26 @@ export function readNavigatorDocumentFacts({ document = {}, pages = [], pageCoun
     ? contractProjection(index)
     : recognizedTemplate === OPENING_TEMPLATE
       ? openingProjection(index)
-      : {
-        recognized_template: null,
-        roles: Object.freeze([]),
-        standing: null,
-        evidence_role: null,
-        standing_label: null,
-        container: false,
-        unsectioned_pages: Object.freeze([]),
-        sections: Object.freeze([]),
-        events: Object.freeze([]),
-        facts: Object.freeze([]),
-        abstentions: Object.freeze([Object.freeze({
-          id: "unrecognized-template",
-          pdf_page: null,
-          reason: "document template is not recognized; no positive facts emitted",
-          creates_task: false,
-          ...citation(null),
-        })]),
-      };
+      : genericSolicitationProjection({ document, index, pageCount })
+        || {
+          recognized_template: null,
+          roles: Object.freeze([]),
+          standing: null,
+          evidence_role: null,
+          standing_label: null,
+          container: false,
+          unsectioned_pages: Object.freeze([]),
+          sections: Object.freeze([]),
+          events: Object.freeze([]),
+          facts: Object.freeze([]),
+          abstentions: Object.freeze([Object.freeze({
+            id: "unrecognized-template",
+            pdf_page: null,
+            reason: "document template is not recognized; no positive facts emitted",
+            creates_task: false,
+            ...citation(null),
+          })]),
+        };
   return Object.freeze(projection);
 }
 

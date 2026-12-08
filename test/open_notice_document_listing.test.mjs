@@ -14,6 +14,7 @@ import {
   listNavigatorDocuments,
   matchCorroboratedTitle,
   normalizeTitleForCorroboration,
+  parseCityRecordAttachments,
   parsePublisherClock,
 } from "../tools/lib/open_notice_document_listing.mjs";
 
@@ -446,4 +447,22 @@ test("a listed file carries its handoff role, and the legend fields are present 
   const data = recordFor(unavailable, "20260901018").data;
   assert.equal(data.basis_group_id, "documents_listed:rfx_unavailable");
   assert.equal(data.basis_legend, recordFor(unavailable, "20260901018").reason);
+});
+
+test("parseCityRecordAttachments extracts GetFile links for the matching notice and ignores unrelated links", () => {
+  const html = `
+    <ul>
+      <li><a href="/Content/CityRecordOnlineUserGuide.pdf">Guide</a></li>
+      <li><a href="/Search/GetFile?sectionId=6&amp;requestId=20261028017&amp;requestStatus=Archived&amp;documentId=44825" target="_blank">Bid# 2700023 - Truck Rack and Safety - DOT - Pre-Solicitation Package</a></li>
+      <li><a href="/Search/GetFile?sectionId=6&amp;requestId=20261028017&amp;requestStatus=Archived&amp;documentId=44825">Duplicate</a></li>
+      <li><a href="/Search/GetFile?sectionId=6&amp;requestId=99999999999&amp;documentId=44826">Other Notice</a></li>
+    </ul>
+  `;
+  const parsed = parseCityRecordAttachments(html, { requestId: "20261028017" });
+  assert.equal(parsed.length, 1);
+  assert.equal(parsed[0].document_id, "44825");
+  assert.equal(parsed[0].request_id, "20261028017");
+  assert.equal(parsed[0].name, "Bid# 2700023 - Truck Rack and Safety - DOT - Pre-Solicitation Package");
+  assert.equal(parsed[0].official_url, "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=6&requestId=20261028017&requestStatus=Archived&documentId=44825");
+  assert.equal(parsed[0].affordance_role, "handoff");
 });

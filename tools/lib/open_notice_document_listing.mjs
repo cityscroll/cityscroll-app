@@ -609,3 +609,41 @@ export function assertListingWithinBound(artifact) {
   }
   return bytes;
 }
+
+const CITY_RECORD_ORIGIN = "https://a856-cityrecord.nyc.gov";
+
+/**
+ * Extract public solicitation attachment links (`/Search/GetFile?...`) from a
+ * City Record Online RequestDetail HTML page. Pure parser; performs no network I/O.
+ */
+export function parseCityRecordAttachments(html, { requestId = null } = {}) {
+  const seen = new Set();
+  const attachments = [];
+  const anchorPattern = /<a\b[^>]*href=["'](\/Search\/GetFile\?[^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
+  for (const match of String(html || "").matchAll(anchorPattern)) {
+    const rawHref = match[1].replace(/&amp;/gi, "&");
+    let url;
+    try {
+      url = new URL(rawHref, CITY_RECORD_ORIGIN);
+    } catch {
+      continue;
+    }
+    if (url.origin !== CITY_RECORD_ORIGIN || url.pathname !== "/Search/GetFile") continue;
+    const documentId = url.searchParams.get("documentId") || "";
+    const linkedRequestId = url.searchParams.get("requestId") || "";
+    if (!/^\d{1,12}$/.test(documentId)) continue;
+    if (requestId && linkedRequestId && String(requestId) !== linkedRequestId) continue;
+    if (seen.has(documentId)) continue;
+    seen.add(documentId);
+    const name = cleanText(match[2]);
+    if (!name) continue;
+    attachments.push(Object.freeze({
+      document_id: documentId,
+      request_id: linkedRequestId || null,
+      name,
+      official_url: url.toString(),
+      affordance_role: affordanceActionRole({ href: url.toString() }),
+    }));
+  }
+  return Object.freeze(attachments);
+}
