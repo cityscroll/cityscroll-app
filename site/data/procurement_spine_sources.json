@@ -2,7 +2,7 @@
   "schema_version": 2,
   "title": "Population-backed procurement spine observations for entity intelligence",
   "observed_on": "2026-12-08",
-  "generated_at": "2026-12-08T12:14:39.504Z",
+  "generated_at": "2026-12-08T19:05:52.931Z",
   "receipts": {
     "passport_join": "site/data/passport_sources/verification_receipts/passport_public_2026-07-30.json",
     "source_coverage": "entity_resolution/source_coverage.json",
@@ -54,7 +54,7 @@
       "coverage_status": "measured",
       "population_backed": true,
       "source_url": "https://www.checkbooknyc.com/api",
-      "pulled_at": "2026-12-08T12:14:39.504Z",
+      "pulled_at": "2026-12-08T19:05:52.931Z",
       "population": {
         "api_transaction_rows": 41582,
         "normalized_unique_contracts": 30364,

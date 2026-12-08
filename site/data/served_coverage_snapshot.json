@@ -53,7 +53,7 @@
   ],
   "evidence_vintage": {
     "oldest": "2026-05-26T00:00:00.000Z",
-    "newest": "2026-12-08T12:46:28.815Z"
+    "newest": "2026-12-08T19:05:52.931Z"
   },
   "domains": [
     {
@@ -70,7 +70,7 @@
           "source_name": null,
           "state": "measured",
           "value": 20643,
-          "evidence_vintage": "2026-12-08T12:14:39.504Z",
+          "evidence_vintage": "2026-12-08T19:05:52.931Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single",
           "sources": [
@@ -265,7 +265,7 @@
           "source_id": "nyc-council-members",
           "source_name": "NYC Council Members (1999 to Present)",
           "state": "measured",
-          "value": 1373,
+          "value": 1277,
           "evidence_vintage": "2026-12-08T12:40:09.009Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single"
@@ -278,9 +278,9 @@
           "route": "/browse/people/",
           "source_id": "nyc-council-legistar",
           "source_name": "NYC Council Legistar API",
-          "state": "measured",
-          "value": 1193,
-          "evidence_vintage": "2026-12-04T15:20:09.000Z",
+          "state": "observed_zero",
+          "value": 0,
+          "evidence_vintage": "2026-12-08T19:03:25.000Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single"
         },

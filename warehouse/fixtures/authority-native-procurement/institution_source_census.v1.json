@@ -53,21 +53,21 @@
     "rejected"
   ],
   "existing_snapshot": {
-    "generated_at": "2026-12-08T12:14:39.504Z",
+    "generated_at": "2026-12-08T19:05:52.931Z",
     "artifacts": {
       "browse_rows": {
         "path": "site/data/procurement_browse_rows.json",
-        "sha256": "01e8d3807b97517574fd9f50457a6d3fdf512ca692e657b3d984be2da50210bd",
+        "sha256": "6e2086956f0c289f0f0da6355d0112adb08177383b5e1b2016a237b1904da9ab",
         "row_count": 20643
       },
       "spine_sources": {
         "path": "site/data/procurement_spine_sources.json",
-        "sha256": "3f02fb67728455dcb60c71dc9b8c518e571c0b494b6631eeda068fe1af81bd13",
+        "sha256": "21abe4787980ce75aaa51c472d9acd8fafb2070abe192c637bb4f09ecb623f29",
         "passport_contract_rows": 12795
       },
       "shared_read_model": {
         "path": "site/data/shared_procurement_read_model.json",
-        "sha256": "cd6d3dd295282bf7ec44bf9d9bc33f78b5299cbceb8d7819192dc30c06f40167",
+        "sha256": "c243b4bfaeb6de9b5e7e8ccea2afefcd7f259446acedd47c10f6fa30f76113a5",
         "object_count": 20643
       }
     },
@@ -545,7 +545,7 @@
     },
     "served_measurement": {
       "artifact": "site/data/procurement_browse_rows.json",
-      "generated_at": "2026-12-08T12:14:39.504Z"
+      "generated_at": "2026-12-08T19:05:52.931Z"
     }
   },
   "production_cards": [],

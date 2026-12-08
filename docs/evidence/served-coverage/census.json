@@ -126,7 +126,7 @@
       "vintage_field": "generated_at",
       "vintage_basis": "single",
       "state": "measured",
-      "value": 1373,
+      "value": 1277,
       "reason": null
     },
     {
@@ -136,8 +136,8 @@
       "population_field": "public_edges",
       "vintage_field": "generated_at",
       "vintage_basis": "single",
-      "state": "measured",
-      "value": 1193,
+      "state": "observed_zero",
+      "value": 0,
       "reason": null
     },
     {
@@ -1075,12 +1075,6 @@
             "route": "/browse/meetings/",
             "served_records": 15,
             "evidence_vintage": "2026-12-06T10:35:06.524Z"
-          },
-          {
-            "unit_id": "committee-memberships",
-            "route": "/browse/people/",
-            "served_records": 1193,
-            "evidence_vintage": "2026-12-04T15:20:09.000Z"
           }
         ]
       }
@@ -1101,7 +1095,7 @@
           {
             "unit_id": "organizations",
             "route": "/browse/people/",
-            "served_records": 1373,
+            "served_records": 1277,
             "evidence_vintage": "2026-12-08T12:40:09.009Z"
           }
         ]

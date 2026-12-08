@@ -6,7 +6,7 @@
     "publisher": "Office of the New York City Comptroller",
     "landing_page": "https://www.checkbooknyc.com/data-feeds/api",
     "endpoint": "https://www.checkbooknyc.com/api",
-    "pulled_at": "2026-12-08T12:14:39.504Z",
+    "pulled_at": "2026-12-08T19:05:52.931Z",
     "type_of_data": "Contracts",
     "status": "registered",
     "category": "expense",
