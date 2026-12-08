@@ -30,8 +30,10 @@ import {
   NAVIGATOR_MANIFEST_SCHEMA,
   boundedHttpGet,
   createNavigatorObservationState,
+  isAllowedCityRecordDocumentUrl,
   isAllowedNavigatorDocumentUrl,
   isAllowedNavigatorUrl,
+  observeCityRecordNoticeDocuments,
   observeNavigatorRfxDocuments,
 } from "../warehouse/lib/navigator_rfx_documents.mjs";
 import { NAVIGATOR_DOCUMENT_FACTS_VERSION } from "../warehouse/lib/navigator_rfx_document_facts.mjs";
@@ -41,6 +43,7 @@ import { RFX_DATA_URL, parseRfxDump } from "../worker/src/lib/passport_parse.mjs
 import {
   publishProcurementDocuments,
   readProcurementDocumentPublication,
+  shardPathForId,
 } from "./publish_procurement_documents.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -51,7 +54,7 @@ const DEFAULT_SUMMARY_OUT = path.join(ROOT, ".artifacts/open-procurement-documen
 const DEFAULT_EXTRACTOR_VERSION = "seqra_document_page_extract.py.v1";
 const DEFAULT_ONTOLOGY_VERSION = "procurement-documents.v1";
 const DEFAULT_RULES_VERSION = NAVIGATOR_DOCUMENT_FACTS_VERSION;
-const DEFAULT_MAX_TARGETS = 25;
+const DEFAULT_MAX_TARGETS = 100;
 const DEFAULT_PAUSE_MS = 400;
 
 function stableJson(value) {
@@ -122,17 +125,48 @@ function parseArgs(argv) {
 export function selectCorroboratedOpenTargets(listingsArtifact, { maxTargets = DEFAULT_MAX_TARGETS } = {}) {
   const notices = Array.isArray(listingsArtifact?.notices) ? listingsArtifact.notices : [];
   const rfpIdSet = new Set();
+  const cityRecordMap = new Map();
   const subjectsByNoticeId = new Map();
+  let selectedCount = 0;
 
   for (const entry of notices) {
     const listed = entry?.coverage?.documents_listed;
     if (listed?.state !== "available") continue;
     const data = listed.data || {};
-    const rfpId = String(data.rfp_id || "").trim();
+    const sourceName = listed.source?.name || "passport_navigator_rfx";
     const noticeId = String(entry.notice_id || (entry.request_id ? `notice:${entry.request_id}` : "")).trim();
-    if (!/^\d{3,}$/.test(rfpId) || !/^notice:\d{11}$/.test(noticeId)) continue;
-    if (!rfpIdSet.has(rfpId) && rfpIdSet.size >= maxTargets) continue;
-    rfpIdSet.add(rfpId);
+    if (!/^notice:\d{11}$/.test(noticeId)) continue;
+
+    if (sourceName === "city_record_online") {
+      const requestId = noticeId.slice("notice:".length);
+      const shardId = `cr-${requestId}`;
+      const files = Array.isArray(data.files) ? data.files : [];
+      if (!files.length) continue;
+      if (!cityRecordMap.has(requestId)) {
+        if (selectedCount >= maxTargets) continue;
+        cityRecordMap.set(requestId, {
+          requestId,
+          shardId,
+          officialNoticeUrl: data.official_notice_url || `https://a856-cityrecord.nyc.gov/RequestDetail/${requestId}`,
+          files,
+        });
+        selectedCount += 1;
+      }
+      subjectsByNoticeId.set(noticeId, {
+        rfp_id: shardId,
+        binding: "corroborated",
+        basis: Array.isArray(data.basis) ? [...data.basis] : [],
+      });
+      continue;
+    }
+
+    const rfpId = String(data.rfp_id || "").trim();
+    if (!/^\d{3,}$/.test(rfpId)) continue;
+    if (!rfpIdSet.has(rfpId)) {
+      if (selectedCount >= maxTargets) continue;
+      rfpIdSet.add(rfpId);
+      selectedCount += 1;
+    }
     subjectsByNoticeId.set(noticeId, {
       rfp_id: rfpId,
       binding: "corroborated",
@@ -142,6 +176,7 @@ export function selectCorroboratedOpenTargets(listingsArtifact, { maxTargets = D
 
   return Object.freeze({
     rfpIds: Object.freeze([...rfpIdSet].sort((a, b) => Number(a) - Number(b))),
+    cityRecordTargets: Object.freeze([...cityRecordMap.values()].sort((a, b) => a.requestId.localeCompare(b.requestId))),
     subjectsByNoticeId,
   });
 }
@@ -201,15 +236,17 @@ export function stageMergedProcurementPublication({
   if (existing) {
     for (const item of existing.shards) {
       const rfpId = String(item.entry.rfp_id);
+      const relPath = shardPathForId(rfpId);
+      if (!relPath) continue;
       mergedRfpIds.add(rfpId);
       const replacement = observedShards.get(rfpId);
       if (replacement && !item.sectionText) {
         const bytes = Buffer.from(stableJson(replacement));
-        const dest = path.join(shardDir, `rfx-${rfpId}.json`);
+        const dest = path.join(publicationDir, ...relPath.split("/"));
         writeFileSync(dest, bytes);
         mergedShards.push({
           entry: {
-            path: `procurement_documents/rfx-${rfpId}.json`,
+            path: relPath,
             bytes: bytes.length,
             sha256: sha256Hex(bytes),
             row_count: replacement.rows.length,
@@ -220,7 +257,7 @@ export function stageMergedProcurementPublication({
         updatedIds.push(rfpId);
       } else {
         // Preserve existing reviewed shards (and any shard carrying companion section text) verbatim.
-        const dest = path.join(shardDir, `rfx-${rfpId}.json`);
+        const dest = path.join(publicationDir, ...relPath.split("/"));
         writeFileSync(dest, item.bytes);
         if (item.sectionText) {
           const srcSectionDir = path.join(path.dirname(item.sourcePath), `rfx-${rfpId}`);
@@ -237,16 +274,23 @@ export function stageMergedProcurementPublication({
   const newRfpIds = [...observedShards.keys()]
     .map(String)
     .filter((rfpId) => !mergedRfpIds.has(rfpId))
-    .sort((a, b) => Number(a) - Number(b));
+    .sort((a, b) => {
+      const aNum = /^\d+$/.test(a);
+      const bNum = /^\d+$/.test(b);
+      if (aNum && bNum) return Number(a) - Number(b);
+      if (aNum !== bNum) return aNum ? -1 : 1;
+      return a.localeCompare(b);
+    });
 
   for (const rfpId of newRfpIds) {
     const shard = observedShards.get(rfpId);
-    if (!shard || !Array.isArray(shard.rows) || shard.rows.length === 0) continue;
+    const relPath = shardPathForId(rfpId);
+    if (!relPath || !shard || !Array.isArray(shard.rows) || shard.rows.length === 0) continue;
     const bytes = Buffer.from(stableJson(shard));
-    writeFileSync(path.join(shardDir, `rfx-${rfpId}.json`), bytes);
+    writeFileSync(path.join(publicationDir, ...relPath.split("/")), bytes);
     mergedShards.push({
       entry: {
-        path: `procurement_documents/rfx-${rfpId}.json`,
+        path: relPath,
         bytes: bytes.length,
         sha256: sha256Hex(bytes),
         row_count: shard.rows.length,
@@ -340,7 +384,7 @@ export async function refreshOpenProcurementDocuments({
   nowIso = () => new Date().toISOString(),
 } = {}) {
   const listingsArtifact = JSON.parse(readFileSync(listingsPath, "utf8"));
-  const { rfpIds, subjectsByNoticeId } = selectCorroboratedOpenTargets(listingsArtifact, { maxTargets });
+  const { rfpIds, cityRecordTargets, subjectsByNoticeId } = selectCorroboratedOpenTargets(listingsArtifact, { maxTargets });
 
   const resolvedStaging = path.resolve(stagingDir);
   const extractionDir = path.join(resolvedStaging, "extractions");
@@ -356,37 +400,73 @@ export async function refreshOpenProcurementDocuments({
 
   const observedShards = new Map();
   const failures = [];
+  const totalTargets = rfpIds.length + cityRecordTargets.length;
 
-  if (rfpIds.length > 0) {
-    const rfxRows = await loadRfxRows({ rfxDumpPath, fetchImpl });
+  if (totalTargets > 0) {
     const resolvedPdfLibraryVersion = pdfLibraryVersion || detectPdfLibraryVersionViaPython();
     const getter = httpGet || ((url, request) => boundedHttpGet(url, {
-      fetchImpl: (target, init) => fetchImpl(target, { ...init, headers: PASSPORT_FETCH_HEADERS }),
+      fetchImpl: (target, init) => fetchImpl(target, {
+        ...init,
+        headers: request.kind === "city_record_document"
+          ? { "user-agent": "cityscroll-civic-observer/1.0" }
+          : PASSPORT_FETCH_HEADERS,
+      }),
       maxBytes: request.maxBytes,
-      allowedUrl: request.kind === "navigator" ? isAllowedNavigatorUrl : isAllowedNavigatorDocumentUrl,
+      allowedUrl: request.kind === "navigator"
+        ? isAllowedNavigatorUrl
+        : request.kind === "city_record_document"
+          ? isAllowedCityRecordDocumentUrl
+          : isAllowedNavigatorDocumentUrl,
     }));
 
-    for (let offset = 0; offset < rfpIds.length; offset += MAX_TARGET_RFX_IDS) {
-      const batch = rfpIds.slice(offset, offset + MAX_TARGET_RFX_IDS);
-      const batchResult = await observeNavigatorRfxDocuments({
-        targetRfpIds: batch,
-        rfxRows,
-        httpGet: getter,
-        ...(extractor ? { extractor } : {}),
-        projectRoot: ROOT,
-        state,
-        extractorVersion: DEFAULT_EXTRACTOR_VERSION,
-        pdfLibraryVersion: resolvedPdfLibraryVersion,
-        ontologyVersion: DEFAULT_ONTOLOGY_VERSION,
-        rulesVersion: DEFAULT_RULES_VERSION,
-      });
-      for (const [rfpId, shard] of batchResult.shards) {
-        if (Array.isArray(shard?.rows) && shard.rows.length > 0) {
-          observedShards.set(String(rfpId), shard);
+    if (rfpIds.length > 0) {
+      const rfxRows = await loadRfxRows({ rfxDumpPath, fetchImpl });
+      for (let offset = 0; offset < rfpIds.length; offset += MAX_TARGET_RFX_IDS) {
+        const batch = rfpIds.slice(offset, offset + MAX_TARGET_RFX_IDS);
+        const batchResult = await observeNavigatorRfxDocuments({
+          targetRfpIds: batch,
+          rfxRows,
+          httpGet: getter,
+          ...(extractor ? { extractor } : {}),
+          projectRoot: ROOT,
+          state,
+          extractorVersion: DEFAULT_EXTRACTOR_VERSION,
+          pdfLibraryVersion: resolvedPdfLibraryVersion,
+          ontologyVersion: DEFAULT_ONTOLOGY_VERSION,
+          rulesVersion: DEFAULT_RULES_VERSION,
+        });
+        for (const [rfpId, shard] of batchResult.shards) {
+          if (Array.isArray(shard?.rows) && shard.rows.length > 0) {
+            observedShards.set(String(rfpId), shard);
+          }
         }
+        for (const item of batchResult.failures) failures.push(item);
+        if (offset + MAX_TARGET_RFX_IDS < rfpIds.length) await sleep(pauseMs);
       }
-      for (const item of batchResult.failures) failures.push(item);
-      if (offset + MAX_TARGET_RFX_IDS < rfpIds.length) await sleep(pauseMs);
+    }
+
+    if (cityRecordTargets.length > 0) {
+      for (let index = 0; index < cityRecordTargets.length; index += 1) {
+        const target = cityRecordTargets[index];
+        const crResult = await observeCityRecordNoticeDocuments({
+          targets: [target],
+          httpGet: getter,
+          ...(extractor ? { extractor } : {}),
+          projectRoot: ROOT,
+          state,
+          extractorVersion: DEFAULT_EXTRACTOR_VERSION,
+          pdfLibraryVersion: resolvedPdfLibraryVersion,
+          ontologyVersion: DEFAULT_ONTOLOGY_VERSION,
+          rulesVersion: DEFAULT_RULES_VERSION,
+        });
+        for (const [shardId, shard] of crResult.shards) {
+          if (Array.isArray(shard?.rows) && shard.rows.length > 0) {
+            observedShards.set(String(shardId), shard);
+          }
+        }
+        for (const item of crResult.failures) failures.push(item);
+        if (index + 1 < cityRecordTargets.length) await sleep(Math.min(pauseMs, 250));
+      }
     }
 
     for (const extraction of state.extractions.values()) {
@@ -416,7 +496,9 @@ export async function refreshOpenProcurementDocuments({
   const summary = {
     schema: "cityscroll.open_procurement_documents_refresh_summary.v1",
     generated_at: published.generated_at,
-    targets_selected: rfpIds.length,
+    targets_selected: totalTargets,
+    passport_targets_selected: rfpIds.length,
+    city_record_targets_selected: cityRecordTargets.length,
     observed_shards: observedShards.size,
     preserved_shards: staged.preserved_rfp_ids.length,
     added_shards: staged.added_rfp_ids.length,

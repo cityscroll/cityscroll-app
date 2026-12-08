@@ -23,12 +23,22 @@ import { pathToFileURL } from "node:url";
 import { PASSPORT_FETCH_HEADERS } from "../worker/src/passport.mjs";
 import { RFX_DATA_URL, parseRfxDump } from "../worker/src/lib/passport_parse.mjs";
 import { MAX_DOCUMENT_BYTES, navigatorUrlForRfpId } from "../warehouse/lib/navigator_rfx_documents.mjs";
-import { buildOpenNoticeDocumentListings } from "./lib/open_notice_document_listing.mjs";
+import {
+  buildOpenNoticeDocumentListings,
+  cityRecordNoticeUrl,
+} from "./lib/open_notice_document_listing.mjs";
 
 const OPEN_LIST_URL = "https://cityscroll.org/data/money_open_solicitations.json";
 const PAUSE_MS = 1200;
+const CITY_RECORD_PAUSE_MS = 250;
 const DEFAULT_MAX_CACHE_AGE_DAYS = 30;
 const OBSERVATION_CACHE_SCHEMA = "cityscroll.open_notice_document_observation.v1";
+
+function headersForUrl(url) {
+  return String(url || "").startsWith("https://a856-cityrecord.nyc.gov/")
+    ? { "user-agent": "cityscroll-civic-observer/1.0" }
+    : PASSPORT_FETCH_HEADERS;
+}
 
 function arg(name) {
   const index = process.argv.indexOf(name);
@@ -256,10 +266,11 @@ export async function observeListedFiles(artifact, log, {
     if (pauseMs > 0) await sleep(pauseMs);
     process.stderr.write(`observe ${file.document_id}\n`);
     fetched += 1;
-    const head = await fetchImpl(file.official_url, { method: "HEAD", redirect: "manual", headers: PASSPORT_FETCH_HEADERS });
+    const reqHeaders = headersForUrl(file.official_url);
+    const head = await fetchImpl(file.official_url, { method: "HEAD", redirect: "manual", headers: reqHeaders });
     const declared = Number.parseInt(head.headers.get("content-length") || "", 10);
     const observation = {
-      size_bytes: Number.isInteger(declared) && declared >= 0 ? declared : null,
+      size_bytes: Number.isInteger(declared) && declared > 0 ? declared : null,
       content_type: head.headers.get("content-type"),
       filename: filenameFromDisposition(head.headers.get("content-disposition")),
     };
@@ -272,7 +283,7 @@ export async function observeListedFiles(artifact, log, {
       if (isNonPdfWithKnownSize(observation, file.name)) {
         skippedBodyNonPdf += 1;
       } else {
-        const body = await fetchImpl(file.official_url, { redirect: "manual", headers: PASSPORT_FETCH_HEADERS });
+        const body = await fetchImpl(file.official_url, { redirect: "manual", headers: reqHeaders });
         if (body.status === 200) {
           const read = await readBounded(body);
           log.push({
@@ -332,6 +343,12 @@ async function main() {
   const noticesPath = arg("--notices");
   const rfxPath = arg("--rfx");
   const navigatorDir = arg("--navigator-dir");
+  const cityRecordDir = arg("--city-record-dir");
+  const skipCityRecord = hasFlag("--skip-city-record");
+  const cityRecordPauseArg = arg("--city-record-pause-ms");
+  const cityRecordPauseMs = cityRecordPauseArg != null ? Number(cityRecordPauseArg) : CITY_RECORD_PAUSE_MS;
+  const pauseArg = arg("--pause-ms");
+  const filePauseMs = pauseArg != null ? Number(pauseArg) : PAUSE_MS;
   const cachePath = arg("--observation-cache") || resolveDefaultObservationCachePath();
   const forceReobserve = hasFlag("--force-reobserve");
   const maxCacheAgeArg = arg("--max-cache-age-days");
@@ -357,6 +374,7 @@ async function main() {
   const notices = noticesDoc.notices || [];
   const asOf = noticesDoc.open_as_of;
   const pages = loadNavigatorDir(navigatorDir);
+  const cityRecordPages = loadNavigatorDir(cityRecordDir);
   if (!rfxPath) {
     const preview = buildOpenNoticeDocumentListings({
       notices,
@@ -372,18 +390,46 @@ async function main() {
     }
     let first = true;
     for (const rfpId of [...wanted].sort()) {
-      if (!first) await sleep(PAUSE_MS);
+      if (!first) await sleep(filePauseMs);
       first = false;
       const url = navigatorUrlForRfpId(rfpId);
       const result = await fetchText(url, PASSPORT_FETCH_HEADERS);
       log.push({ at: new Date().toISOString(), url, status: result.status, bytes: result.bytes });
       pages[rfpId] = result.status === 200 ? result.text : { ok: false, failure: `navigator-http-${result.status}` };
     }
+    if (!skipCityRecord && !rfxFailure && rows?.length) {
+      const afterPassport = buildOpenNoticeDocumentListings({
+        notices,
+        rfxRows: rows || [],
+        navigatorByRfpId: pages,
+        cityRecordByRequestId: cityRecordPages,
+        asOf,
+        rfxFailure,
+      });
+      const fallbackIds = afterPassport.notices
+        .filter((entry) => entry.coverage.documents_listed.state !== "available")
+        .map((entry) => entry.request_id)
+        .filter((id) => id && !Object.prototype.hasOwnProperty.call(cityRecordPages, id));
+      let firstCr = true;
+      for (const requestId of fallbackIds) {
+        if (!firstCr && cityRecordPauseMs > 0) await sleep(cityRecordPauseMs);
+        firstCr = false;
+        const url = cityRecordNoticeUrl(requestId);
+        try {
+          const result = await fetchText(url, headersForUrl(url));
+          log.push({ at: new Date().toISOString(), url, status: result.status, bytes: result.bytes });
+          if (result.status === 200) cityRecordPages[requestId] = result.text;
+        } catch (error) {
+          log.push({ at: new Date().toISOString(), url, status: 0, error: String(error?.message || error) });
+        }
+      }
+    }
   }
   const listed = buildOpenNoticeDocumentListings({
     notices,
     rfxRows: rows || [],
     navigatorByRfpId: pages,
+    cityRecordByRequestId: cityRecordPages,
     asOf,
     observedAt: new Date().toISOString(),
     rfxFailure,
@@ -398,12 +444,14 @@ async function main() {
       cachePath,
       forceReobserve,
       maxCacheAgeDays,
+      pauseMs: filePauseMs,
       stats: observationCacheStats,
     });
   const artifact = buildOpenNoticeDocumentListings({
     notices,
     rfxRows: rows || [],
     navigatorByRfpId: pages,
+    cityRecordByRequestId: cityRecordPages,
     fileObservations,
     asOf,
     observedAt: listed.observed_at,

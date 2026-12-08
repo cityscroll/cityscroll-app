@@ -22,8 +22,15 @@ import { affordanceActionRole } from "../../site/affordance_grammar.mjs";
 export const LISTING_SCHEMA = "cityscroll.open_notice_document_listings.v1";
 export const LISTING_COVERAGE_SCHEMA = "cityscroll.open_notice_document_listing_coverage.v1";
 export const LISTING_SOURCE_NAME = NAVIGATOR_SOURCE_ID;
+export const CITY_RECORD_SOURCE_NAME = "city_record_online";
 export { MAX_DOCUMENT_BYTES };
 export const MAX_LISTING_BYTES = 2 * 1024 * 1024;
+
+export const RELEASE_DATE_EXTENSION_TOKEN = "release_date_extension_after_notice";
+export const CITY_RECORD_BASIS = Object.freeze([
+  "city_record_request_page_observed",
+  "city_record_attachment_request_id_matches",
+]);
 
 export const BASIS = Object.freeze([
   "pin_equals_epin",
@@ -33,6 +40,18 @@ export const BASIS = Object.freeze([
   "single_feed_row_for_epin",
   "navigator_round_observed",
   "navigator_displayed_id_equals_bpm_id_numeric",
+]);
+
+const BASIS_ORDER = Object.freeze([
+  "pin_equals_epin",
+  "title_exact",
+  "release_date_equal",
+  RELEASE_DATE_EXTENSION_TOKEN,
+  "due_datetime_equal",
+  "single_feed_row_for_epin",
+  "navigator_round_observed",
+  "navigator_displayed_id_equals_bpm_id_numeric",
+  ...CITY_RECORD_BASIS,
 ]);
 
 export const REASON_CODES = Object.freeze([
@@ -74,15 +93,19 @@ const BASIS_PHRASE = Object.freeze({
   pin_equals_epin: "the notice PIN equals a PASSPort EPIN",
   title_exact: "the titles match",
   release_date_equal: "the release days match",
+  release_date_extension_after_notice: "the PASSPort extension release day follows the original Bid Extension notice day",
   due_datetime_equal: "the due dates and times match",
   single_feed_row_for_epin: "the EPIN has a single round",
   navigator_round_observed: "the public file page for that round was read",
   navigator_displayed_id_equals_bpm_id_numeric: "the page's displayed id equals the round's id",
+  city_record_request_page_observed: "the official City Record notice page was read",
+  city_record_attachment_request_id_matches: "the attachment download links match this City Record request id",
 });
 
-const JOIN_RULE = "Strict binding: the PIN equals one EPIN, that EPIN has one round after identical rows are collapsed, the title matches verbatim or corroborates after stripping City Record framing prefixes (Bid Extension/Correction/Addendum/Rebid) and the matched EPIN prefix with strict containment or shared-token overlap, the release calendar day matches, the due wall-clock time matches, and the public Navigator page shows that round with a displayed id equal to the round's bpm id. Prefix joins are not a file-list binding. Size is bytes and page count is pages, both only when an observation supplied them. A file over the document byte cap is listed and not read.";
+const JOIN_RULE = "Strict binding: either (a) the PIN equals one PASSPort EPIN with one round, the title matches verbatim or after stripping City Record framing prefixes, the release day matches (or follows the original start day on a Bid Extension/Addendum/Correction notice), the due wall-clock time matches, and the public Navigator page's displayed id equals the round's bpm id; or (b) direct public attachments on the notice's own City Record RequestDetail page match its request_id. Size is bytes and page count is pages, both only when an observation supplied them. A file over the document byte cap is listed and not read.";
 
 const TITLE_FRAMING_PREFIX = /^(?:bid\s+extension|correction|addendum(?:\s+\d+)?|rebid|amended)\s*[:\-–—]\s*/i;
+const BID_EXTENSION_PREFIX = /^(?:bid\s+extension|correction|addendum(?:\s+\d+)?|amended)\s*[:\-–—]/i;
 const TITLE_STOPWORDS = new Set([
   "a", "an", "and", "at", "by", "for", "from", "in", "of", "on", "or", "the", "to", "with",
 ]);
@@ -307,12 +330,12 @@ function pageTotal(files) {
   return files.reduce((sum, file) => sum + (file.page_count || 0), 0);
 }
 
-function coverageRecord(state, reasonCode, asOf, data) {
+function coverageRecord(state, reasonCode, asOf, data, sourceName = LISTING_SOURCE_NAME) {
   return {
     key: "documents_listed",
     state,
     reason: state === "available" ? null : REASON_TEXT[reasonCode],
-    source: { name: LISTING_SOURCE_NAME },
+    source: { name: sourceName },
     as_of: asOf,
     data,
   };
@@ -329,7 +352,7 @@ function noticeEntry(notice, record) {
 
 function orderedBasis(tokens) {
   const have = new Set(tokens || []);
-  return BASIS.filter((token) => have.has(token));
+  return BASIS_ORDER.filter((token) => have.has(token));
 }
 
 /**
@@ -338,13 +361,20 @@ function orderedBasis(tokens) {
  * outcome and the same checks passed share both, so a renderer states the
  * sentence once at the section and keeps only the id on each row.
  */
-export function basisGroupFor(reasonCode, basisTokens) {
+export function basisGroupFor(reasonCode, basisTokens, { sourceName = LISTING_SOURCE_NAME } = {}) {
   const ordered = orderedBasis(basisTokens);
   const phrases = ordered.map((token) => BASIS_PHRASE[token]).filter(Boolean);
   const passed = phrases.length ? `Checks passed: ${phrases.join("; ")}.` : "";
   if (!reasonCode) {
+    if (sourceName === CITY_RECORD_SOURCE_NAME) {
+      return {
+        basis_group_id: "documents_listed:city_record_corroborated",
+        basis_legend: `Public file list from the official City Record notice page. ${passed}`.trim(),
+      };
+    }
+    const isExtension = ordered.includes(RELEASE_DATE_EXTENSION_TOKEN);
     return {
-      basis_group_id: "documents_listed:corroborated",
+      basis_group_id: isExtension ? "documents_listed:corroborated_extension" : "documents_listed:corroborated",
       basis_legend: `Public file list bound to one PASSPort round. ${passed}`.trim(),
     };
   }
@@ -405,7 +435,50 @@ function readNavigator(pages, rfpId) {
   return { status: "html", list: value };
 }
 
-function bindNotice(notice, rows, pages, observations, asOf) {
+export function cityRecordNoticeUrl(requestId) {
+  return `${CITY_RECORD_ORIGIN}/RequestDetail/${String(requestId).trim()}`;
+}
+
+function readCityRecordAttachments(cityRecordByRequestId, requestId) {
+  if (!cityRecordByRequestId || !requestId || !Object.prototype.hasOwnProperty.call(cityRecordByRequestId, requestId)) {
+    return [];
+  }
+  const value = cityRecordByRequestId[requestId];
+  if (!value) return [];
+  if (typeof value === "string") return parseCityRecordAttachments(value, { requestId });
+  if (Array.isArray(value)) return value;
+  return [];
+}
+
+function cityRecordListingEntry(notice, attachments, observations, asOf) {
+  const requestId = String(notice?.request_id || "");
+  const files = attachments.map((attachment) => publishedFile(
+    {
+      document_id: attachment.document_id,
+      name: attachment.name,
+      type: attachment.type || "City Record Attachment",
+      official_url: attachment.official_url,
+    },
+    observations?.[attachment.document_id],
+  ));
+  return noticeEntry(notice, coverageRecord("available", null, asOf, {
+    binding: "corroborated",
+    reason_code: null,
+    ...basisGroupFor(null, CITY_RECORD_BASIS, { sourceName: CITY_RECORD_SOURCE_NAME }),
+    basis: orderedBasis(CITY_RECORD_BASIS),
+    basis_failed: [],
+    rfp_id: null,
+    epin: null,
+    navigator_url: null,
+    official_notice_url: cityRecordNoticeUrl(requestId),
+    file_count: files.length,
+    page_count_total: pageTotal(files),
+    page_unit: "pages",
+    files,
+  }, CITY_RECORD_SOURCE_NAME));
+}
+
+function bindPassportNotice(notice, rows, pages, observations, asOf) {
   const pin = normId(notice?.pin);
   if (!pin) return missing(notice, asOf, "no_pin", { basis: [], basis_failed: ["pin_equals_epin"] });
   const index = buildEpinIndex(rows.map((row) => row?.epin));
@@ -432,10 +505,16 @@ function bindNotice(notice, rows, pages, observations, asOf) {
   basis.push("title_exact");
   const noticeRelease = parsePublisherClock(notice?.start_date);
   const roundRelease = parsePublisherClock(row.release_date);
-  if (!noticeRelease?.day || noticeRelease.day !== roundRelease?.day) {
+  if (!noticeRelease?.day || !roundRelease?.day) {
     return missing(notice, asOf, "release_date_mismatch", { ...shared, basis, basis_failed: ["release_date_equal"] });
   }
-  basis.push("release_date_equal");
+  if (noticeRelease.day === roundRelease.day) {
+    basis.push("release_date_equal");
+  } else if (BID_EXTENSION_PREFIX.test(cleanText(notice?.short_title)) && roundRelease.day > noticeRelease.day) {
+    basis.push(RELEASE_DATE_EXTENSION_TOKEN);
+  } else {
+    return missing(notice, asOf, "release_date_mismatch", { ...shared, basis, basis_failed: ["release_date_equal"] });
+  }
   const noticeDue = parsePublisherClock(notice?.due_date);
   const roundDue = parsePublisherClock(row.due_date);
   if (!noticeDue?.stamp || noticeDue.stamp !== roundDue?.stamp) {
@@ -497,6 +576,17 @@ function bindNotice(notice, rows, pages, observations, asOf) {
   }));
 }
 
+function bindNotice(notice, rows, pages, observations, asOf, cityRecordByRequestId) {
+  const passportEntry = bindPassportNotice(notice, rows, pages, observations, asOf);
+  if (passportEntry.coverage.documents_listed.state === "available") return passportEntry;
+  const requestId = String(notice?.request_id || "");
+  const attachments = readCityRecordAttachments(cityRecordByRequestId, requestId);
+  if (attachments.length > 0) {
+    return cityRecordListingEntry(notice, attachments, observations, asOf);
+  }
+  return passportEntry;
+}
+
 function emptyReasons() {
   return Object.fromEntries(REASON_CODES.map((code) => [code, 0]));
 }
@@ -509,6 +599,7 @@ export function buildOpenNoticeDocumentListings({
   notices,
   rfxRows = [],
   navigatorByRfpId = {},
+  cityRecordByRequestId = {},
   fileObservations = {},
   asOf,
   observedAt = null,
@@ -532,7 +623,7 @@ export function buildOpenNoticeDocumentListings({
     unavailable = "rfx_empty";
     entries = list.map((notice) => missing(notice, asOf, "rfx_empty", { basis: [], basis_failed: ["rfx_read"] }));
   } else {
-    entries = list.map((notice) => bindNotice(notice, rows, navigatorByRfpId, fileObservations, asOf));
+    entries = list.map((notice) => bindNotice(notice, rows, navigatorByRfpId, fileObservations, asOf, cityRecordByRequestId));
   }
   entries.sort((a, b) => String(a.request_id).localeCompare(String(b.request_id)));
   const byReason = emptyReasons();

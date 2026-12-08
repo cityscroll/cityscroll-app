@@ -257,3 +257,85 @@ test("refreshOpenProcurementDocuments preserves pinned shards and section text w
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+test("refreshOpenProcurementDocuments observes and publishes City Record direct attachment shards (cr-<request_id>)", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-open-cr-docs-"));
+  try {
+    const siteDataDir = path.join(root, "site-data");
+    const stagingDir = path.join(root, "staging");
+    const listingsPath = path.join(root, "listings.json");
+    const summaryOut = path.join(root, "summary.json");
+
+    cpSync(path.join(PUBLIC_DATA, "procurement_documents.json"), path.join(siteDataDir, "procurement_documents.json"));
+    cpSync(path.join(PUBLIC_DATA, "procurement_documents"), path.join(siteDataDir, "procurement_documents"), { recursive: true });
+    const initialSubjectCount = Object.keys(readProcurementDocumentPublication(siteDataDir).manifest.subjects || {}).length;
+
+    const docUrl = "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=6&requestId=20261299099&documentId=9944825";
+    writeFileSync(listingsPath, JSON.stringify({
+      notices: [
+        {
+          request_id: "20261299099",
+          notice_id: "notice:20261299099",
+          coverage: {
+            documents_listed: {
+              state: "available",
+              source: { name: "city_record_online" },
+              data: {
+                binding: "corroborated",
+                rfp_id: null,
+                navigator_url: null,
+                official_notice_url: "https://a856-cityrecord.nyc.gov/RequestDetail/20261299099",
+                basis: ["city_record_request_page_observed", "city_record_attachment_request_id_matches"],
+                files: [{
+                  document_id: "9944825",
+                  name: "Synthetic City Record Package",
+                  file_kind: "pdf",
+                  size_bytes: 1024,
+                  page_state: "measured",
+                  page_count: 2,
+                  official_url: docUrl,
+                }],
+              },
+            },
+          },
+        },
+      ],
+    }));
+
+    const pdfBytes = Buffer.from("%PDF-1.7\n1 0 obj\n<<>>\nendobj\n%%EOF\n");
+    const summary = await refreshOpenProcurementDocuments({
+      listingsPath,
+      siteDataDir,
+      stagingDir,
+      summaryOut,
+      pauseMs: 0,
+      httpGet: async (url) => {
+        assert.equal(url, docUrl);
+        return { ok: true, status: 200, finalUrl: url, headers: { get: () => "application/pdf" }, bytes: pdfBytes };
+      },
+      extractor: async () => ({
+        status: "ok",
+        reason: null,
+        method: "pdf_text_layer_per_page",
+        pdf_library: "test-pdf 1.0",
+        pages: [{ page_number: 1, text: "The M/WBE goal for this project is 20%. Bids must be submitted via PASSPort.", ocr_required: false, ocr_attempted: false }],
+      }),
+      pdfLibraryVersion: "test-pdf 1.0",
+      nowIso: () => "2026-12-08T21:30:00.000Z",
+    });
+
+    assert.equal(summary.city_record_targets_selected, 1);
+    assert.equal(summary.observed_shards, 1);
+    assert.equal(summary.total_subjects, initialSubjectCount + 1);
+
+    const pub = readProcurementDocumentPublication(siteDataDir);
+    assert.equal(pub.manifest.subjects["notice:20261299099"]?.rfp_id, "cr-20261299099");
+    const crShard = pub.shards.find((item) => item.entry.rfp_id === "cr-20261299099");
+    assert.ok(crShard);
+    assert.equal(crShard.entry.path, "procurement_documents/cr-20261299099.json");
+    assert.equal(crShard.shard.subject.source_publisher, "city_record_online");
+    assert.deepEqual(crShard.shard.rows[0].facts.map((fact) => fact.id), ["mwbe-participation-goal", "submission-channel"]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});

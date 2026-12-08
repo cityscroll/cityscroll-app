@@ -28,6 +28,9 @@ export const NAVIGATOR_STORAGE_NAMESPACE = "passport-navigator";
 export const NAVIGATOR_SOURCE_ID = "passport_navigator_rfx";
 export const NAVIGATOR_HOST = "passport.cityofnewyork.us";
 export const NAVIGATOR_DOCUMENT_HOST = "webserver-mocs-prd.lfr.cloud";
+export const CITY_RECORD_DOCUMENT_HOST = "a856-cityrecord.nyc.gov";
+export const CITY_RECORD_SOURCE_ID = "city_record_online";
+export const CITY_RECORD_STORAGE_NAMESPACE = "city-record-online";
 export const NAVIGATOR_BASE_URL =
   `https://${NAVIGATOR_HOST}/page.aspx/en/bpm/process_manage_extranet`;
 export const MAX_TARGET_RFX_IDS = 10;
@@ -609,4 +612,192 @@ export async function observeNavigatorRfxDocuments({
     }),
   });
   return { manifest, shards, failures: Object.freeze(failures), metrics, state };
+}
+
+export function isAllowedCityRecordDocumentUrl(value) {
+  try {
+    const parsed = new URL(value);
+    return parsed.protocol === "https:"
+      && parsed.hostname === CITY_RECORD_DOCUMENT_HOST
+      && parsed.pathname === "/Search/GetFile"
+      && /^\d{1,12}$/.test(parsed.searchParams.get("documentId") || "");
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Observe public PDF attachments listed directly on City Record Online notice
+ * pages (`https://a856-cityrecord.nyc.gov/Search/GetFile?...`). Shares the
+ * exact same bounded transport, content-addressed storage, Python text-layer
+ * extractor, and deterministic fact reader as PASSPort Navigator rounds.
+ */
+export async function observeCityRecordNoticeDocuments({
+  targets = [],
+  httpGet,
+  projectRoot,
+  state = createNavigatorObservationState(),
+  extractor = extractPdfPagesViaPython,
+  extractorVersion,
+  pdfLibraryVersion,
+  ontologyVersion,
+  rulesVersion,
+  now = () => new Date().toISOString(),
+  nowMilliseconds = () => performance.now(),
+  maxDocumentBytes = MAX_DOCUMENT_BYTES,
+} = {}) {
+  for (const [field, value] of Object.entries({ projectRoot, extractorVersion, pdfLibraryVersion, ontologyVersion, rulesVersion })) {
+    if (typeof value !== "string" || !value.trim()) throw new Error(`${field} is required`);
+  }
+  if (typeof httpGet !== "function") throw new Error("httpGet is required");
+
+  const shards = new Map();
+  const failures = [];
+  for (const target of targets) {
+    const requestId = String(target?.requestId || "").trim();
+    if (!/^\d{11}$/.test(requestId)) {
+      failures.push(failure("invalid_request_id", { request_id: requestId }));
+      continue;
+    }
+    const shardId = `cr-${requestId}`;
+    const officialNoticeUrl = String(target.officialNoticeUrl || `https://${CITY_RECORD_DOCUMENT_HOST}/RequestDetail/${requestId}`);
+    const files = Array.isArray(target.files) ? target.files : [];
+    const rows = [];
+    const rowFailures = [];
+    const retrievedAt = now();
+
+    for (const file of files) {
+      const documentId = String(file?.document_id || "").trim();
+      const officialUrl = String(file?.official_url || "").trim();
+      const label = cleanText(file?.name || file?.label || `Document ${documentId}`);
+      if (!/^\d{1,12}$/.test(documentId) || !isAllowedCityRecordDocumentUrl(officialUrl)) {
+        rowFailures.push(failure("host_rejected", { document_id: documentId, request_url: officialUrl }));
+        continue;
+      }
+      if (file?.page_state === "oversize" || (Number.isInteger(file?.size_bytes) && file.size_bytes > maxDocumentBytes)) {
+        rowFailures.push(failure("oversize_declared", { document_id: documentId, bytes: file.size_bytes ?? null, limit: maxDocumentBytes }));
+        continue;
+      }
+      const documentRequestedAt = now();
+      const response = await httpGet(officialUrl, {
+        kind: "city_record_document",
+        maxBytes: maxDocumentBytes,
+        allowedUrl: isAllowedCityRecordDocumentUrl,
+      });
+      const documentRetrievedAt = now();
+      const responseFailure = validateTransport(response, { requestUrl: officialUrl, maxBytes: maxDocumentBytes });
+      if (responseFailure) {
+        rowFailures.push(failure(responseFailure.type, { document_id: documentId, ...responseFailure }));
+        continue;
+      }
+      if (looksLikeLoginHtml(response.bytes.toString("utf8"))) {
+        rowFailures.push(failure("access_required", { document_id: documentId }));
+        continue;
+      }
+      if (response.bytes.length < PDF_SIGNATURE.length || !response.bytes.subarray(0, PDF_SIGNATURE.length).equals(PDF_SIGNATURE)) {
+        rowFailures.push(failure("non_pdf_signature", { document_id: documentId }));
+        continue;
+      }
+
+      const fetchId = `city-record-${requestId}-${documentId}-${sha256Hex(response.bytes).slice(0, 12)}`;
+      const stored = await fetchAndStoreDocument({
+        url: officialUrl,
+        sourceId: CITY_RECORD_SOURCE_ID,
+        httpGet: async () => response,
+        projectRoot,
+        fetchId,
+        storageNamespace: CITY_RECORD_STORAGE_NAMESPACE,
+        parserVersion: NAVIGATOR_OBSERVER_VERSION,
+      });
+      if (!stored.ok) {
+        rowFailures.push(failure("document_store_failed", { document_id: documentId }));
+        continue;
+      }
+
+      const extraction = await extractStoredDocument({
+        state,
+        bytes: stored.bytes,
+        documentId,
+        fetchId,
+        contentHash: stored.contentHash,
+        extractor,
+        extractorVersion,
+        pdfLibraryVersion,
+        ontologyVersion,
+        rulesVersion,
+        extractedAt: documentRetrievedAt,
+      });
+      if (extraction.failure) {
+        rowFailures.push(failure(extraction.failure.type, { document_id: documentId, reason: extraction.failure.reason }));
+        continue;
+      }
+      const docMeta = { document_id: documentId, label, official_url: officialUrl };
+      const reading = projectNavigatorDocumentFacts({
+        document: docMeta,
+        extraction,
+        state,
+        nowMilliseconds,
+      });
+
+      const sha256 = stored.contentHash.replace(/^sha256:/, "");
+      rows.push(Object.freeze({
+        document_id: documentId,
+        label,
+        official_url: officialUrl,
+        sha256,
+        bytes: stored.bytes.length,
+        content_type: headerValue(response.headers, "content-type") || "application/pdf",
+        acquired_at: documentRetrievedAt,
+        access_mode: "anonymous-direct-http",
+        raw_object_path: stored.rawObjectPath,
+        page_count: extraction.page_count,
+        pages_with_text: extraction.pages_with_text,
+        ocr_required_pages: extraction.ocr_required_pages,
+        extraction_key: extraction.extraction_key,
+        extractions: Object.freeze(extractionsForSha(state, sha256).map(publicExtractionSummary)),
+        recognized_template: reading.projection.recognized_template,
+        roles: reading.projection.roles,
+        standing: reading.projection.standing,
+        evidence_role: reading.projection.evidence_role,
+        standing_label: reading.projection.standing_label,
+        container: reading.projection.container,
+        unsectioned_pages: reading.projection.unsectioned_pages,
+        sections: reading.projection.sections,
+        events: reading.projection.events,
+        facts: reading.projection.facts,
+        abstentions: reading.projection.abstentions,
+        reading_receipt: reading.receipt,
+        capture_receipt: captureReceipt({
+          requestUrl: officialUrl,
+          result: response,
+          requestedAt: documentRequestedAt,
+          retrievedAt: documentRetrievedAt,
+          accessMode: "anonymous-direct-http",
+          pdfLibraryVersion,
+        }),
+      }));
+    }
+
+    if (rows.length > 0) {
+      const subject = {
+        rfp_id: shardId,
+        request_id: requestId,
+        source_publisher: CITY_RECORD_SOURCE_ID,
+        round_label: "City Record",
+        title: target.title || null,
+        agency: target.agency || null,
+        navigator_url: null,
+        official_notice_url: officialNoticeUrl,
+        observed_at: retrievedAt,
+      };
+      const observation = {
+        access_mode: "anonymous-direct-http",
+        source_publisher: CITY_RECORD_SOURCE_ID,
+      };
+      shards.set(shardId, buildProcurementDocumentShard({ subject, observation, rows, failures: rowFailures }));
+    }
+    failures.push(...rowFailures.map((entry) => failure(entry.type, { rfp_id: shardId, ...entry })));
+  }
+
+  return { shards, failures: Object.freeze(failures), state };
 }

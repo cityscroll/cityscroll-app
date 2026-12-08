@@ -485,4 +485,20 @@ test("generic NYC solicitation clause extraction quotes verbatim M/WBE, Schedule
   assert.equal(zeroGoal.facts[0].id, "mwbe-participation-goal");
   assert.equal(zeroGoal.facts[0].value, "0%");
   assert.equal(zeroGoal.facts[0].applicability, "not_applicable");
+
+  const dcasGoods = readNavigatorDocumentFacts({
+    document: { document_id: "gen-4", label: "Pre-Solicitation Package.pdf", page_count: 2 },
+    pages: [
+      { page_number: 1, text: "THE PERFORMANCE PERIOD OF CONTRACT SHALL BE: FROM: FEBRUARY 1, 2027 TO: JANUARY 31, 2032.", ocr_required: false },
+      { page_number: 2, text: "THE AWARD FOR THIS SOLICITATION WILL BE MADE TO THE LOWEST RESPONSIBLE AND RESPONSIVE BIDDER MEETING OR EXCEEDING REQUIREMENTS OF THIS SOLICITATION.", ocr_required: false },
+    ],
+    pageCount: 2,
+  });
+  assert.deepEqual(
+    dcasGoods.facts.map((fact) => [fact.id, fact.pdf_page, fact.value]),
+    [
+      ["basis-for-award", 2, "Lowest responsive and responsible bidder"],
+      ["period-of-performance", 1, "FEBRUARY 1, 2027 to JANUARY 31, 2032"],
+    ],
+  );
 });
