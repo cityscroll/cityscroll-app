@@ -1,4 +1,5 @@
 import { matchKeywordDocument, searchKeywordDocuments } from "../../../site/keyword_matcher.mjs";
+import { runKeywordMatcherStrangler } from "./keyword_matcher_wasm.mjs";
 
 // Keep the D1 payload bounded even when callers ask for a larger family
 // snapshot. The public search route returns at most 100 results, and the FTS
@@ -60,7 +61,12 @@ async function familyMeta(db, familyId) {
  * those rows. A D1 error is intentionally thrown so callers can publish the
  * existing unknown state instead of falling back to a corpus import.
  */
-export async function searchKeywordFamilyFromD1(db, familyId, resolved, { limit = FAMILY_LIMIT } = {}) {
+export async function searchKeywordFamilyFromD1(
+  db,
+  familyId,
+  resolved,
+  { limit = FAMILY_LIMIT, env = null, ctx = null } = {},
+) {
   if (!db) throw new Error("keyword read model unavailable");
   const family = await familyMeta(db, familyId);
   if (!family) return { family: null, matches: [] };
@@ -76,7 +82,15 @@ export async function searchKeywordFamilyFromD1(db, familyId, resolved, { limit 
     LIMIT ?
   `).bind(familyId, query, candidateLimit).all();
   const documents = (result?.results || []).map(parseDocument).filter(Boolean);
-  const matches = searchKeywordDocuments(documents, resolved, { limit: candidateLimit });
+  const matches = await runKeywordMatcherStrangler({
+    documents,
+    resolved,
+    limit: candidateLimit,
+    familyId,
+    env,
+    ctx,
+    jsSearch: searchKeywordDocuments,
+  });
   return { family, matches };
 }
 

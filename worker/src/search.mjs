@@ -365,7 +365,7 @@ export function noticeSearchInputFromKeywordResolution(resolved) {
   };
 }
 
-async function noticeSearchLanes(env, resolved) {
+async function noticeSearchLanes(env, resolved, ctx = null) {
   if (!env?.DB) {
     return {
       results: [],
@@ -410,7 +410,7 @@ async function noticeSearchLanes(env, resolved) {
           env.DB,
           "procurements",
           resolved,
-          { limit: RESULT_LIMIT * 20 },
+          { limit: RESULT_LIMIT * 20, env, ctx },
         );
         procurementDocuments = procurementResult.matches
           .map(({ match_evidence: _evidence, ...document }) => document);
@@ -483,12 +483,12 @@ async function noticeSearchLanes(env, resolved) {
   }
 }
 
-async function landSearchLane(resolved, { env, fetchImpl = fetch, now = new Date() } = {}) {
+async function landSearchLane(resolved, { env, ctx = null, fetchImpl = fetch, now = new Date() } = {}) {
   let family = null;
   try {
-    const indexed = await searchKeywordFamilyFromD1(env?.DB, "land", resolved, { limit: 20_000 });
+    const indexed = await searchKeywordFamilyFromD1(env?.DB, "land", resolved, { limit: 20_000, env, ctx });
     family = indexed.family;
-    if (!family) return staticSearchLane("land", resolved, env);
+    if (!family) return staticSearchLane("land", resolved, env, ctx);
     family.documents = indexed.matches.length ? indexed.matches.map(({ match_evidence: _evidence, ...document }) => document) : [];
     const result = await searchLandKeywordFamily(family, resolved, {
       fetchImpl,
@@ -523,9 +523,9 @@ async function landSearchLane(resolved, { env, fetchImpl = fetch, now = new Date
   }
 }
 
-async function staticSearchLane(id, resolved, env) {
+async function staticSearchLane(id, resolved, env, ctx = null) {
   try {
-    const indexed = await searchKeywordFamilyFromD1(env?.DB, id, resolved, { limit: 20_000 });
+    const indexed = await searchKeywordFamilyFromD1(env?.DB, id, resolved, { limit: 20_000, env, ctx });
     const family = indexed.family;
     if (!family) {
       return laneEnvelope(id, {
@@ -559,11 +559,16 @@ async function staticSearchLane(id, resolved, env) {
   }
 }
 
-function keywordFamilyProvider(familyId, env) {
+function keywordFamilyProvider(familyId, env, ctx = null) {
   return Object.freeze({
     async search({ query, limit }) {
       try {
-        const indexed = await searchKeywordFamilyFromD1(env?.DB, familyId, resolveKeywordQuery(query), { limit: limit * 20 });
+        const indexed = await searchKeywordFamilyFromD1(
+          env?.DB,
+          familyId,
+          resolveKeywordQuery(query),
+          { limit: limit * 20, env, ctx },
+        );
         const family = indexed.family;
         if (!family) {
           return {
@@ -623,23 +628,23 @@ function keywordFamilyProvider(familyId, env) {
   });
 }
 
-export function consultationSearchProvider(env) {
-  return keywordFamilyProvider("consultations", env);
+export function consultationSearchProvider(env, ctx = null) {
+  return keywordFamilyProvider("consultations", env, ctx);
 }
 
-function productionCollectionProviders(env) {
+function productionCollectionProviders(env, ctx = null) {
   return Object.freeze(Object.fromEntries(
     Object.entries(PRODUCTION_COLLECTION_FAMILIES).map(([lens, familyId]) => (
-      [lens, keywordFamilyProvider(familyId, env)]
+      [lens, keywordFamilyProvider(familyId, env, ctx)]
     )),
   ));
 }
 
-function noticeFederatedProvider(env) {
+function noticeFederatedProvider(env, ctx = null) {
   return Object.freeze({
     async search({ query }) {
       const resolved = resolveKeywordQuery(query);
-      const response = await noticeSearchLanes(env, resolved);
+      const response = await noticeSearchLanes(env, resolved, ctx);
       const documents = response.results || [];
       const candidates = documents.map((document, index) => {
         const evidence = document.match_fields?.[0] || {};
@@ -682,20 +687,20 @@ function noticeFederatedProvider(env) {
   });
 }
 
-function productionFederatedProviders(env) {
+function productionFederatedProviders(env, ctx = null) {
   return Object.freeze({
-    ...productionCollectionProviders(env),
-    notices: noticeFederatedProvider(env),
-    land: landFederatedProvider(env),
-    meetings: keywordFamilyProvider("meetings", env),
-    exams: keywordFamilyProvider("exams", env),
-    consultations: consultationSearchProvider(env),
+    ...productionCollectionProviders(env, ctx),
+    notices: noticeFederatedProvider(env, ctx),
+    land: landFederatedProvider(env, ctx),
+    meetings: keywordFamilyProvider("meetings", env, ctx),
+    exams: keywordFamilyProvider("exams", env, ctx),
+    consultations: consultationSearchProvider(env, ctx),
     legal_code: legalCodeFederatedProvider(env),
   });
 }
 
 /** Explicit provider for search.federated@1; all ranking and coverage stay in the federator. */
-export function workerFederatedSearch(env, { lenses = productionFederatedProviders(env) } = {}) {
+export function workerFederatedSearch(env, { ctx = null, lenses = productionFederatedProviders(env, ctx) } = {}) {
   return Object.freeze({
     capabilityReference: FEDERATED_SEARCH_CAPABILITY_REFERENCE,
     providerId: FEDERATED_SEARCH_PROVIDER_ID,
@@ -710,10 +715,10 @@ export function workerFederatedSearch(env, { lenses = productionFederatedProvide
   });
 }
 
-function landFederatedProvider(env) {
+function landFederatedProvider(env, ctx = null) {
   return Object.freeze({
     async search({ query }) {
-      const lane = await landSearchLane(resolveKeywordQuery(query), { env });
+      const lane = await landSearchLane(resolveKeywordQuery(query), { env, ctx });
       const candidates = (lane.cards || []).map((document, index) => {
         const evidence = document.match_fields?.[0] || {};
         return {
@@ -881,7 +886,8 @@ function universalSearchCoverage(_lanes, results, _dynamicResults, federatedCove
 }
 
 export async function handleSearch(request, env, {
-  federatedProvider = workerFederatedSearch(env),
+  ctx = null,
+  federatedProvider = workerFederatedSearch(env, { ctx }),
 } = {}) {
   const origin = request.headers.get("origin") || "";
   const cors = corsHeaders(origin, env, {

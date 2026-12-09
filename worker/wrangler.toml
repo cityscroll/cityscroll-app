@@ -128,6 +128,11 @@ PROCUREMENT_GROUP_READS = "true"
 # One-switch rollback for the typed candidate endpoint. When false, the route
 # returns the existing lexical /search response unchanged.
 SEMANTIC_CANDIDATES_ENABLED = "true"
+# Strangler Fig rollout toggle for the keyword-matcher WASM leaf (`cityscroll.keyword_match.v1`):
+#   "js"     -> unmodified JS oracle only (instant rollback)
+#   "shadow" -> JS oracle returns authoritatively; WASM compares off critical path via ctx.waitUntil()
+#   "wasm"   -> WASM candidate with automatic try/catch fallback to JS oracle
+KEYWORD_MATCHER_ENGINE = "shadow"
 # Common CityScroll account (one email sign-in shared by the civic site and the
 # procurement product). When "false" every /account route 404s and the civic session
 # reader ignores v3 tokens. Enablement was gated on the signup-protection work landing

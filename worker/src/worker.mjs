@@ -578,7 +578,7 @@ const worker = {
     if (pathname === "/land-decision-path") return handleLandDecisionPath(request, env);
     if (pathname === "/land-projects") return handleLandProjectsBrowse(request, env);
     if (pathname === "/people-organizations") return handlePeopleOrganizations(request, env);
-    if (pathname === "/search") return handleSearch(request, env);
+    if (pathname === "/search") return handleSearch(request, env, { ctx });
     if (pathname === "/notice") return handleNotice(request, env);
     if (pathname === "/checkbook") return handleCheckbook(request, env);
     if (pathname === "/forecast") return handleForecast(request, env);
