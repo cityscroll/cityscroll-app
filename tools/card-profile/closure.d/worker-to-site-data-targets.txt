@@ -19,6 +19,7 @@ site/data/land_project_catalog.json
 site/data/land_upcoming_hearings.json
 site/data/meeting_notice_materialization.json
 site/data/mih_project_lookup.json
+site/data/money_default_open.json
 site/data/money_resident_snapshot.json
 site/data/ocp_awards_warehouse_lookup.json
 site/data/ontology_inventory_baseline.json

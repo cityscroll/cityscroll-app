@@ -458,6 +458,7 @@ site/contract_action_location.mjs
 site/contract_award_search_producer.mjs
 site/contract_search_bridge.mjs
 site/contracts_analysis_projection.mjs
+site/contracts_capability_page.mjs
 site/contracts_rum.mjs
 site/council_district_lookup.mjs
 site/council_hearing_action_path.mjs
