@@ -558,10 +558,10 @@ async function loadPersonal({ keepExisting = false, focusWatchKey = "" } = {}) {
   followingRum.retrievalStart();
   paintPersonalIsland("loading", { keepExisting });
   try {
-    const personalUrl = location.origin === "https://cityscroll.org"
-      ? "/following/personal"
-      : root.dataset.personalUrl;
-    const response = await fetch(personalUrl, { credentials: "include", headers: { Accept: "text/html" } });
+    if (location.origin === "https://cityscroll.org" && root.dataset.personalUrl === "https://api.cityscroll.org/following/personal") {
+      root.dataset.personalUrl = "/following/personal";
+    }
+    const response = await fetch(root.dataset.personalUrl, { credentials: "include", headers: { Accept: "text/html" } });
     if (!response.ok) {
       followingRum.watchListReady({ resultState: "unavailable" });
       paintPersonalIsland("unavailable", { keepExisting });

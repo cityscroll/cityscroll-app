@@ -1505,7 +1505,7 @@ function createSectionHtml(view) {
     const editScopeOpen = view.lens === "meetings" ? " open" : "";
     return `<section id="create" class="following-create following-create--compact" data-following-panel="create" data-following-journey="${esc(view.createStep || FOLLOWING_CREATE_STEP_PREVIEW)}" aria-labelledby="following-create-heading">
     <details class="following-edit-scope" data-following-edit-scope${editScopeOpen}>
-      <summary><span class="following-kicker">Create</span> <span id="following-create-heading">Edit topic, place, or filters</span></summary>
+      <summary><span id="following-create-heading">Edit watch criteria</span></summary>
       ${controlsHtml(view)}
     </details>
   </section>`;
