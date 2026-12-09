@@ -13,7 +13,7 @@ import { htmlPage } from "./lib/confirm_email.mjs";
 import { describeFilter } from "./lib/confirm_email.mjs";
 import { textQueryControlsHtml } from "../../site/watch_text_query_ui.mjs";
 import { overActorLimit } from "./lib/meter.mjs";
-import { normalizeEmail, redactEmail, ensureSubscriptionIdentity } from "./lib/subscriptions.mjs";
+import { normalizeEmail, redactEmail, ensureSubscriptionIdentity, emailSubIndexKey } from "./lib/subscriptions.mjs";
 import { appendWatchLog, updateDetail, watchLabel, watchSnapshot } from "./lib/watchlog.mjs";
 import { emailFromRequest } from "./session.mjs";
 import {
@@ -141,31 +141,132 @@ async function emailFromPrefsToken(env, token) {
   return normalizeEmail(res.payload.e);
 }
 
+const KV_READ_BATCH_SIZE = 20;
+
+async function readEmailSubIndex(env, email) {
+  if (!env?.SUBS) return null;
+  try {
+    const idxKey = await emailSubIndexKey(email);
+    const raw = await env.SUBS.get(idxKey);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return null;
+    return { idxKey, keys: [...new Set(parsed.filter((k) => typeof k === "string" && k.startsWith("sub:")))] };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Append a new `sub:*` key to an existing per-email index.
+ * If the index has not been materialized yet, leave it absent so the first read
+ * scans all pre-existing watches and builds a complete index rather than a partial one.
+ */
+export async function addEmailSubIndex(env, email, subKey) {
+  if (!env?.SUBS || !email || !subKey) return;
+  try {
+    const existing = await readEmailSubIndex(env, email);
+    if (!existing) return;
+    if (existing.keys.includes(subKey)) return;
+    await env.SUBS.put(existing.idxKey, JSON.stringify([...existing.keys, subKey]));
+  } catch { /* best-effort acceleration index */ }
+}
+
+export async function removeEmailSubIndex(env, email, subKey) {
+  if (!env?.SUBS || !email || !subKey) return;
+  try {
+    const existing = await readEmailSubIndex(env, email);
+    if (!existing) return;
+    const next = existing.keys.filter((k) => k !== subKey);
+    if (next.length === existing.keys.length) return;
+    await env.SUBS.put(existing.idxKey, JSON.stringify(next));
+  } catch { /* best-effort acceleration index */ }
+}
+
+async function clearEmailSubIndex(env, email) {
+  if (!env?.SUBS || !email) return;
+  try {
+    const idxKey = await emailSubIndexKey(email);
+    await env.SUBS.put(idxKey, "[]");
+  } catch { /* best-effort */ }
+}
+
+async function hydrateWatchRow(env, keyName, want) {
+  try {
+    const raw = await env.SUBS.get(keyName);
+    if (!raw) return { keyName, row: null, stale: true };
+    const parsed = JSON.parse(raw);
+    if (!parsed || normalizeEmail(parsed.email) !== want) {
+      return { keyName, row: null, stale: true };
+    }
+    const { record, changed } = await ensureSubscriptionIdentity(parsed, keyName);
+    if (changed) {
+      try { await env.SUBS.put(keyName, JSON.stringify(record)); } catch { /* read remains compatible with minimal KV fixtures */ }
+    }
+    return { keyName, row: toPrefsWatchRow(record, keyName), stale: false };
+  } catch {
+    return { keyName, row: null, stale: false };
+  }
+}
+
 export async function listWatchesForEmail(env, email) {
   const want = normalizeEmail(email);
   const out = [];
+  if (!want || !env?.SUBS) return out;
+
+  // Fast path: O(1) index lookup + parallel fetch of only this subscriber's watches.
+  const indexed = await readEmailSubIndex(env, want);
+  if (indexed) {
+    const validKeys = [];
+    let needsPrune = false;
+    for (let i = 0; i < indexed.keys.length && out.length < PREFS_MAX_WATCHES; i += KV_READ_BATCH_SIZE) {
+      const batch = indexed.keys.slice(i, i + KV_READ_BATCH_SIZE);
+      const results = await Promise.all(batch.map((keyName) => hydrateWatchRow(env, keyName, want)));
+      for (const item of results) {
+        if (item.stale) {
+          needsPrune = true;
+          continue;
+        }
+        validKeys.push(item.keyName);
+        if (item.row && out.length < PREFS_MAX_WATCHES) out.push(item.row);
+      }
+    }
+    if (needsPrune) {
+      try { await env.SUBS.put(indexed.idxKey, JSON.stringify(validKeys)); } catch { /* best-effort */ }
+    }
+    out.sort((a, b) => String(a.createdAt || "").localeCompare(String(b.createdAt || "")));
+    return out;
+  }
+
+  // Cold path (pre-migration email): scan in parallel batches and persist the complete index.
+  const discoveredKeys = [];
   let cursor;
+  let scanComplete = false;
   try {
     do {
       const res = await env.SUBS.list({ prefix: "sub:", cursor });
-      for (const k of res.keys) {
-        if (out.length >= PREFS_MAX_WATCHES) break;
-        try {
-          const parsed = JSON.parse(await env.SUBS.get(k.name));
-          if (parsed && normalizeEmail(parsed.email) === want) {
-            const { record, changed } = await ensureSubscriptionIdentity(parsed, k.name);
-            if (changed) {
-              try { await env.SUBS.put(k.name, JSON.stringify(record)); } catch { /* read remains compatible with minimal KV fixtures */ }
-            }
-            const row = toPrefsWatchRow(record, k.name);
-            if (row) out.push(row);
+      const keyNames = (res.keys || []).map((k) => k.name);
+      for (let i = 0; i < keyNames.length; i += KV_READ_BATCH_SIZE) {
+        const batch = keyNames.slice(i, i + KV_READ_BATCH_SIZE);
+        const results = await Promise.all(batch.map((keyName) => hydrateWatchRow(env, keyName, want)));
+        for (const item of results) {
+          if (item.row) {
+            discoveredKeys.push(item.keyName);
+            if (out.length < PREFS_MAX_WATCHES) out.push(item.row);
           }
-        } catch { /* skip */ }
+        }
       }
       cursor = res.list_complete ? null : res.cursor;
-    } while (cursor && out.length < PREFS_MAX_WATCHES);
+    } while (cursor);
+    scanComplete = true;
   } catch {
     return out;
+  }
+  if (scanComplete) {
+    try {
+      const idxKey = await emailSubIndexKey(want);
+      await env.SUBS.put(idxKey, JSON.stringify(discoveredKeys));
+    } catch { /* minimal read-only KV fixtures may not implement put */ }
   }
   out.sort((a, b) => String(a.createdAt || "").localeCompare(String(b.createdAt || "")));
   return out;
@@ -217,6 +318,7 @@ async function applyPrefsAction(env, email, action, key, patch) {
       } catch { /* SUBS delete still proceeds */ }
     }
     try { await env.SUBS.delete(key); } catch { /* idempotent */ }
+    await removeEmailSubIndex(env, record.email, key);
     await appendWatchLog(env, {
       action, email: record.email, subKey: key, lens: record.lens,
       label, freq: record.freq, source: "prefs",
@@ -322,6 +424,7 @@ async function deleteAllForEmail(env, email) {
         });
       } catch { /* continue */ }
     }
+    await clearEmailSubIndex(env, want);
   } catch { /* partial */ }
   return deleted;
 }

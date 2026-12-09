@@ -28,7 +28,7 @@ import {
 } from "./community_board_watch.mjs";
 import { communityBoardPlaceHref } from "./community_board_links.mjs";
 import { rankWatchFamilySuggestions } from "./watch_family_capabilities.mjs";
-import { interpretStoredInstitutionFollow } from "./institution_follow_scope.mjs";
+import { exactInstitutionFollow, interpretStoredInstitutionFollow } from "./institution_follow_scope.mjs";
 import {
   followingFocusHref,
   followingPreviewHandoffFromParams,
@@ -378,6 +378,25 @@ export function watchFromFollowingParams(input) {
     }
   }
   const watch = normalizedWatch(lens, filter);
+  if (
+    watch.lens === "money"
+    && typeof watch.filter.agency === "string"
+    && watch.filter.agency.trim()
+    && !watch.filter.text_query
+    && !watch.filter.procurement_id
+  ) {
+    const existingRefs = Array.isArray(watch.filter.entity_refs_all) ? watch.filter.entity_refs_all : [];
+    const hasAgencyRef = existingRefs.some((ref) => String(ref || "").trim().startsWith("agency:"));
+    if (!hasAgencyRef) {
+      const exact = exactInstitutionFollow(watch.filter.agency);
+      if (exact.status === "ok" && exact.subject_ref) {
+        watch.filter = {
+          ...watch.filter,
+          entity_refs_all: [...existingRefs, exact.subject_ref],
+        };
+      }
+    }
+  }
   if (watch.lens === "meetings") {
     const exact = exactCouncilMatterWatch(watch);
     if (exact.attempted && exact.status !== "ok") {
@@ -1479,13 +1498,22 @@ function personalSectionHtml(view) {
 }
 
 function createSectionHtml(view) {
-  const lead = view.requested
-    ? ""
-    : `<p class="following-create-lead">Save a topic, place, agency, or keyword. We email matching public records when they appear.</p>`;
+  if (view.requested) {
+    // Meetings availability controls stay directly accessible when landing on a meetings watch;
+    // other pre-scoped handoffs (such as contracts/NYCHA) collapse the generic builder so the
+    // Watch summary and live matching records sit above the fold.
+    const editScopeOpen = view.lens === "meetings" ? " open" : "";
+    return `<section id="create" class="following-create following-create--compact" data-following-panel="create" data-following-journey="${esc(view.createStep || FOLLOWING_CREATE_STEP_PREVIEW)}" aria-labelledby="following-create-heading">
+    <details class="following-edit-scope" data-following-edit-scope${editScopeOpen}>
+      <summary><span id="following-create-heading">Edit watch criteria</span></summary>
+      ${controlsHtml(view)}
+    </details>
+  </section>`;
+  }
   return `<section id="create" class="following-create" data-following-panel="create" data-following-journey="${esc(view.createStep || FOLLOWING_CREATE_STEP_CHOOSE)}" aria-labelledby="following-create-heading">
     <p class="following-kicker">Create</p>
     <h2 id="following-create-heading">Follow what you care about</h2>
-    ${lead}
+    <p class="following-create-lead">Save a topic, place, agency, or keyword. We email matching public records when they appear.</p>
     ${controlsHtml(view)}
   </section>`;
 }
@@ -1532,6 +1560,7 @@ export function renderFollowingBody(view) {
     ${view.noticeId ? `data-following-focus-kind="notice" data-following-focus-id="${esc(view.noticeId)}"` : view.projectId ? `data-following-focus-kind="project" data-following-focus-id="${esc(view.projectId)}"` : ""}
     ${view.originRoute ? `data-following-origin="${esc(view.originRoute)}"` : ""}>
     <section class="following-hero">
+      ${view.originRoute && view.originRoute.startsWith("/wincitywork") ? `<p class="following-return"><a href="${esc(view.originRoute)}" data-following-return-origin>← Return to WinCityWork</a></p>` : ""}
       <h1 data-i18n="tab_alerts">Following</h1>
       ${view.requested ? "" : `<p class="following-hero-lead">Choose a topic and a place. Preview matching records, then save that watch with your email.</p>`}
       ${renderGuideHelpLink("following")}

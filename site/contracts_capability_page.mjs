@@ -18,6 +18,7 @@
 // results region for the same document the server would have returned.
 
 import { serializeCapabilityXml } from "../capabilities/semantic_view_projection.mjs";
+import { canonicalAgency, resolveAgencyIdentity } from "./agency_identity.mjs";
 import { renderCapabilityPageShell } from "./capability_ui_shell.mjs";
 import { entityHref, entityRouteRef } from "./entity_pivot.mjs";
 import { normalizeProcurementTitle } from "./procurement_title_normalizer.mjs";
@@ -144,27 +145,71 @@ function positiveNumber(value) {
   return Number.isFinite(number) && number >= 0 ? number : null;
 }
 
+function parseFacetParam(raw) {
+  if (!raw) return null;
+  try {
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+function agencyFromFacet(facet) {
+  if (!facet) return "";
+  const refs = Array.isArray(facet.entity_refs_all) ? facet.entity_refs_all : [];
+  for (const ref of refs) {
+    const text = clean(ref, 200);
+    if (!text.startsWith("agency:id:")) continue;
+    const slug = text.slice("agency:id:".length);
+    const resolved = resolveAgencyIdentity(slug);
+    if (resolved?.canonical_name) return resolved.canonical_name;
+  }
+  const rawAgency = clean(facet.agency, 240);
+  if (!rawAgency) return "";
+  const resolved = resolveAgencyIdentity(rawAgency);
+  return resolved?.canonical_name || rawAgency;
+}
+
+function keywordFromFacet(facet) {
+  if (!facet) return "";
+  const direct = clean(facet.q, 240);
+  if (direct) return direct;
+  if (Array.isArray(facet.keywords)) {
+    const firstWord = facet.keywords.map((word) => clean(word, 120)).find(Boolean);
+    if (firstWord) return firstWord;
+  }
+  return "";
+}
+
 /**
  * The state one URL describes. Award-list parameters keep their `ap_` spelling;
  * `agency` and `ap_agency` are one filter, so a link written either way lands on
- * the same selected control and the same chip.
+ * the same selected control and the same chip. Structured `?facet=` handoffs
+ * (such as Following's "See current matches") project into the same visible
+ * controls so a filter is never silently dropped.
  */
 export function parseContractsQuery(input) {
   const params = input instanceof URLSearchParams ? input : new URLSearchParams(String(input || ""));
-  const mode = clean(params.get("mode"), 20) === "award" ? "award" : "open";
+  const facet = parseFacetParam(params.get("facet"));
+  const explicitMode = clean(params.get("mode"), 20);
+  const mode = explicitMode === "award" || (!explicitMode && clean(facet?.noticeType, 20) === "award")
+    ? "award"
+    : "open";
   const award = mode === "award";
   const fiscalYear = Number(first(params, "ap_fy", "fiscal_year"));
+  const explicitAgency = award ? first(params, "ap_agency", "agency") : first(params, "agency");
   const state = {
     mode,
-    q: first(params, "q", "kw"),
-    agency: award ? first(params, "ap_agency", "agency") : first(params, "agency"),
+    q: first(params, "q", "kw") || keywordFromFacet(facet),
+    agency: explicitAgency || agencyFromFacet(facet),
     // No open solicitation publishes an amount, so a value floor belongs to the
     // awards list alone; an open-list address that carries one is redirected.
     min_amount: award ? positiveNumber(first(params, "ap_min", "min_amount", "minamt")) : null,
     page: Math.max(1, Math.floor(Number(first(params, "page")) || 1)),
     after: first(params, "after"),
     context: params.get("context") === "1",
-    closing: !award && first(params, "closing") === "week",
+    closing: !award && (first(params, "closing") === "week" || facet?.closingWeek === true),
     vendor: "",
     fiscal_year: null,
     amount_band: "",
@@ -326,6 +371,15 @@ function openCorpus(row) {
     .filter(Boolean).join(" ").toLowerCase();
 }
 
+function agencyMatchesState(rowAgency, wantedAgency) {
+  if (!wantedAgency) return true;
+  if (!rowAgency) return false;
+  if (rowAgency.toLowerCase() === wantedAgency.toLowerCase()) return true;
+  const rowId = canonicalAgency(rowAgency)?.canonical_id;
+  const wantedId = canonicalAgency(wantedAgency)?.canonical_id;
+  return Boolean(rowId && wantedId && rowId === wantedId);
+}
+
 /**
  * The open-solicitation list for one state, from the committed snapshot.
  * `clock` is the evaluation moment; a notice is open only while its due stamp
@@ -338,15 +392,21 @@ export function buildOpenContractsResult(snapshot, state, { clock, agencies = []
   const terms = state.q.toLowerCase().split(" ").filter(Boolean);
   const nowMs = clock instanceof Date ? clock.valueOf() : Number(clock);
   const weekMs = 7 * 86_400_000;
-  const matched = projection.rows.map(openRow).filter(Boolean).filter((row) => {
+  const openRows = projection.rows.map(openRow).filter(Boolean);
+  const matched = openRows.filter((row) => {
     if (terms.length && !terms.every((term) => openCorpus(row).includes(term))) return false;
-    if (state.agency && (row.agency || "").toLowerCase() !== state.agency.toLowerCase()) return false;
+    if (state.agency && !agencyMatchesState(row.agency, state.agency)) return false;
     if (state.closing) {
       const due = Date.parse(`${(row.due_date || "").slice(0, 19)}Z`);
       if (!Number.isFinite(due) || !Number.isFinite(nowMs) || due - nowMs > weekMs + 5 * 3_600_000) return false;
     }
     return true;
   });
+  const mergedAgencies = [...new Set([
+    ...agencies,
+    ...openRows.map((row) => row.agency).filter(Boolean),
+    ...(state.agency ? [state.agency] : []),
+  ])].sort((a, b) => a.localeCompare(b));
   // A page number past the end answers the last page, never an empty list that
   // claims nothing matched.
   state.page = Math.max(1, Math.min(state.page, Math.ceil(matched.length / CONTRACTS_PAGE_LIMIT)));
@@ -375,7 +435,7 @@ export function buildOpenContractsResult(snapshot, state, { clock, agencies = []
       },
       error: unavailable ? "unavailable" : null,
     },
-    options: { agencies },
+    options: { agencies: mergedAgencies },
   };
 }
 

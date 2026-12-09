@@ -39,6 +39,7 @@ const ADDITIVE_SINCE_RUM07 = Object.freeze([
   "search_usage_lineage",
   "measurement_diagnostics",
   "mcp_usage",
+  "subscription_channels",
 ]);
 
 /**

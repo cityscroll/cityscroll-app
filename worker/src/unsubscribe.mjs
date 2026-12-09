@@ -9,7 +9,8 @@
 
 import { verifyToken } from "optin-token";
 import { htmlPage } from "./lib/confirm_email.mjs";
-import { normalizeEmail } from "./lib/subscriptions.mjs";
+import { normalizeEmail, emailSubIndexKey } from "./lib/subscriptions.mjs";
+import { removeEmailSubIndex } from "./prefs.mjs";
 import { appendWatchLog, watchLabel } from "./lib/watchlog.mjs";
 
 export async function handleUnsubscribe(req, env) {
@@ -63,6 +64,7 @@ export async function handleUnsubscribe(req, env) {
   }
   try { await env.SUBS.delete(key); } catch { /* idempotent: ignore */ }
   if (record?.email) {
+    await removeEmailSubIndex(env, record.email, key);
     await appendWatchLog(env, {
       action: "unsubscribe", email: record.email, subKey: key, lens: record.lens,
       label, freq: record.freq, source: "unsubscribe",
@@ -103,6 +105,10 @@ async function deleteAllForEmail(env, email) {
         });
       } catch { /* continue */ }
     }
+    try {
+      const idxKey = await emailSubIndexKey(want);
+      await env.SUBS.put(idxKey, "[]");
+    } catch { /* best-effort */ }
   } catch { /* partial */ }
   return deleted;
 }
