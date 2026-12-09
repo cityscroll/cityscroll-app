@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { FEEDBACK_CATEGORIES } from "../worker/src/lib/feedback.mjs";
 import { handleStartHomepage } from "../site/start/response.mjs";
+import { renderEdgeNotice } from "../site/pages_edge.mjs";
 
 const html = readFileSync(new URL("../site/start/index.html", import.meta.url), "utf8");
 const preview = readFileSync(new URL("../site/start/preview.mjs", import.meta.url), "utf8");
@@ -22,6 +23,8 @@ test("the promoted homepage gives each visitor intent one route and stays synced
   assert.match(html, /<a href="\/about\.html\?intent=general#fbmessage">Contact<\/a>/);
   assert.match(html, />Live</);
   assert.match(html, /<a class="start-button" href="\/wincitywork\/demo">Open the WinCityWork Demo<\/a>/);
+  assert.match(html, /<a class="start-secondary-link" href="\/wincitywork\/live#discover">Or browse live NYC solicitations →<\/a>/);
+  assert.match(html, /<a href="\/following\/">Follow City Record email alerts<\/a>/);
   assert.match(html, /The Demo uses sample data/);
   assert.match(html, />Research</);
   assert.match(html, /intent=inquiry&amp;topic=civil-service-exams#fbmessage/);
@@ -52,4 +55,42 @@ test("About keeps feedback, research questions, and beta signup on the same form
   assert.match(about, /"\/feedback"/);
   assert.match(about, /feedbackPayload\(category,message,email\)/);
   assert.deepEqual(FEEDBACK_CATEGORIES, ["bug", "feature", "general", "inquiry", "beta"]);
+});
+
+test("edge notice renders direct WinCityWork Documents bridge when a bid packet was read", () => {
+  const parksHtml = renderEdgeNotice(
+    {
+      request_id: "20261015010",
+      short_title: "Maintenance and Repair of Automated Logic WebCTRL and Carrier",
+      agency_name: "Parks and Recreation",
+      type_of_notice_description: "Solicitation",
+      section_name: "Procurement",
+      start_date: "2026-10-21",
+      due_date: "2026-11-09T14:00:00.000",
+    },
+    "20261015010",
+    null,
+    null,
+    { now: new Date("2026-12-09T17:00:00Z") },
+  );
+  assert.match(parksHtml, /data-notice-bid-docs="1"/);
+  assert.match(parksHtml, /Bid packet read:/);
+  assert.match(parksHtml, /\/wincitywork\/documents\?id=notice%3A20261015010/);
+
+  const unreadHtml = renderEdgeNotice(
+    {
+      request_id: "20260623056",
+      short_title: "Douglass I & II",
+      agency_name: "Housing Authority",
+      type_of_notice_description: "Solicitation",
+      section_name: "Procurement",
+      start_date: "2026-06-30",
+      due_date: "2026-08-13T14:00:00.000",
+    },
+    "20260623056",
+    null,
+    null,
+    { now: new Date("2026-12-09T17:00:00Z") },
+  );
+  assert.doesNotMatch(unreadHtml, /data-notice-bid-docs/);
 });
