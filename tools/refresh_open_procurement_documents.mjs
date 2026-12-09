@@ -37,7 +37,9 @@ import {
   observeNavigatorRfxDocuments,
 } from "../warehouse/lib/navigator_rfx_documents.mjs";
 import { NAVIGATOR_DOCUMENT_FACTS_VERSION } from "../warehouse/lib/navigator_rfx_document_facts.mjs";
-import { detectPdfLibraryVersionViaPython } from "../warehouse/lib/seqra_document_extraction.mjs";
+import { extractPdfPagesViaPython, detectPdfLibraryVersionViaPython } from "../warehouse/lib/seqra_document_extraction.mjs";
+import { DEFAULT_OCR_MAX_PAGES, runSelectiveOcrOnPdf } from "../warehouse/lib/selective_ocr.mjs";
+import { DEFAULT_TIER2_MODEL, extractTier2VerifiedFromPages } from "../warehouse/lib/tier2_document_facts.mjs";
 import { PASSPORT_FETCH_HEADERS } from "../worker/src/passport.mjs";
 import { RFX_DATA_URL, parseRfxDump } from "../worker/src/lib/passport_parse.mjs";
 import {
@@ -80,11 +82,38 @@ function parseArgs(argv) {
     pauseMs: DEFAULT_PAUSE_MS,
     maxDocumentBytes: DEFAULT_OFFLINE_MAX_DOCUMENT_BYTES,
     rfxDumpPath: null,
+    enableOcr: false,
+    ocrMaxPages: DEFAULT_OCR_MAX_PAGES,
+    tier2OllamaUrl: null,
+    tier2Model: DEFAULT_TIER2_MODEL,
+    tier2MaxExistingFacts: 4,
   };
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
     const value = argv[index + 1];
-    if (arg === "--listings" && value) {
+    if (arg === "--enable-ocr") {
+      options.enableOcr = true;
+    } else if (arg === "--ocr-max-pages" && value) {
+      const parsed = Number.parseInt(value, 10);
+      if (!Number.isInteger(parsed) || parsed < 1) {
+        throw new Error(`--ocr-max-pages must be a positive integer, got ${JSON.stringify(value)}`);
+      }
+      options.ocrMaxPages = parsed;
+      index += 1;
+    } else if (arg === "--tier2-ollama-url" && value) {
+      options.tier2OllamaUrl = value;
+      index += 1;
+    } else if (arg === "--tier2-model" && value) {
+      options.tier2Model = value;
+      index += 1;
+    } else if (arg === "--tier2-max-existing-facts" && value) {
+      const parsed = Number.parseInt(value, 10);
+      if (!Number.isInteger(parsed) || parsed < 0) {
+        throw new Error(`--tier2-max-existing-facts must be a non-negative integer, got ${JSON.stringify(value)}`);
+      }
+      options.tier2MaxExistingFacts = parsed;
+      index += 1;
+    } else if (arg === "--listings" && value) {
       options.listingsPath = path.resolve(value);
       index += 1;
     } else if (arg === "--site-data-dir" && value) {
@@ -211,19 +240,25 @@ export function buildSubjectDigest(shard) {
   const addendaCount = rows.filter((row) => /\baddendum\b/i.test(String(row?.label || ""))).length;
   const hasPostponement = rows.some((row) => /\bpostponement\b/i.test(String(row?.label || "")));
 
-  const firstFact = (id) => allFacts.find((fact) => fact?.id === id) || null;
+  const firstFact = (...ids) => {
+    for (const id of ids) {
+      const hit = allFacts.find((fact) => fact?.id === id);
+      if (hit) return hit;
+    }
+    return null;
+  };
   const firstEvent = (type) => allEvents.find((event) => event?.type === type) || null;
 
-  const mwbeGoalFact = firstFact("mwbe-participation-goal");
+  const mwbeGoalFact = firstFact("mwbe-participation-goal", "mwbe-goals");
   let mwbeGoalPct = null;
   if (mwbeGoalFact && typeof mwbeGoalFact.value === "string") {
     const m = /^(\d{1,3})%/.exec(mwbeGoalFact.value.trim());
     if (m) mwbeGoalPct = Number(m[1]);
   }
-  const laborFact = firstFact("labor-law");
+  const laborFact = firstFact("labor-law", "prevailing-wage");
   const prevailingWage = laborFact ? laborFact.applicability !== "not_applicable" : null;
   const bidBondFact = firstFact("bid-bond");
-  const cglFact = firstFact("insurance-commercial-general-liability");
+  const cglFact = firstFact("insurance-commercial-general-liability", "cgl-insurance");
   let cglPerOccurrence = null;
   if (cglFact) {
     const raw = Array.isArray(cglFact.value) ? cglFact.value.join(" ") : String(cglFact.value || "");
@@ -293,6 +328,7 @@ export function stageMergedProcurementPublication({
   publicationDir,
   generatedAt = new Date().toISOString(),
   ontologyVersion = DEFAULT_ONTOLOGY_VERSION,
+  cost = null,
 } = {}) {
   const existing = existingSiteDataDir && existsSync(path.join(existingSiteDataDir, "procurement_documents.json"))
     ? readProcurementDocumentPublication(existingSiteDataDir)
@@ -426,7 +462,7 @@ export function stageMergedProcurementPublication({
     subjects,
     subject_digests: subjectDigests,
     coverage,
-    cost: existing?.manifest?.cost ?? { model_calls: 0, ocr_pages: 0 },
+    cost: cost || existing?.manifest?.cost || { model_calls: 0, ocr_pages: 0 },
   };
   writeFileSync(path.join(publicationDir, "procurement_documents.json"), stableJson(manifest));
 
@@ -460,6 +496,11 @@ export async function refreshOpenProcurementDocuments({
   maxTargets = DEFAULT_MAX_TARGETS,
   pauseMs = DEFAULT_PAUSE_MS,
   maxDocumentBytes = DEFAULT_OFFLINE_MAX_DOCUMENT_BYTES,
+  enableOcr = false,
+  ocrMaxPages = DEFAULT_OCR_MAX_PAGES,
+  tier2OllamaUrl = null,
+  tier2Model = DEFAULT_TIER2_MODEL,
+  tier2MaxExistingFacts = 4,
   fetchImpl = globalThis.fetch,
   httpGet = null,
   extractor = null,
@@ -472,6 +513,8 @@ export async function refreshOpenProcurementDocuments({
   const resolvedStaging = path.resolve(stagingDir);
   const extractionDir = path.join(resolvedStaging, "extractions");
   const readingDir = path.join(resolvedStaging, "readings");
+  const ocrCacheDir = path.join(resolvedStaging, "ocr");
+  const tier2CacheDir = path.join(resolvedStaging, "tier2");
   const publicationDir = path.join(resolvedStaging, "publication");
   mkdirSync(extractionDir, { recursive: true });
   mkdirSync(readingDir, { recursive: true });
@@ -484,6 +527,27 @@ export async function refreshOpenProcurementDocuments({
   const observedShards = new Map();
   const failures = [];
   const totalTargets = rfpIds.length + cityRecordTargets.length;
+  let ocrPagesRun = 0;
+  let tier2ModelCalls = 0;
+  let tier2FactsAdded = 0;
+  let tier2EventsAdded = 0;
+
+  const baseExtractor = extractor || ((input) => extractPdfPagesViaPython(input));
+  const effectiveExtractor = enableOcr
+    ? (input) => {
+      const extracted = baseExtractor(input);
+      const ocrResult = runSelectiveOcrOnPdf({
+        pdfBytes: input.pdfBytes,
+        sha256: input.sha256,
+        label: input.label || input.document?.label || "",
+        extraction: extracted,
+        cacheDir: ocrCacheDir,
+        maxPages: ocrMaxPages,
+      });
+      ocrPagesRun += ocrResult.ocrPagesExecuted;
+      return ocrResult.extraction;
+    }
+    : extractor;
 
   if (totalTargets > 0) {
     const resolvedPdfLibraryVersion = pdfLibraryVersion || detectPdfLibraryVersionViaPython();
@@ -511,7 +575,7 @@ export async function refreshOpenProcurementDocuments({
           targetRfpIds: batch,
           rfxRows,
           httpGet: getter,
-          ...(extractor ? { extractor } : {}),
+          ...(effectiveExtractor ? { extractor: effectiveExtractor } : {}),
           projectRoot: ROOT,
           state,
           extractorVersion: DEFAULT_EXTRACTOR_VERSION,
@@ -536,7 +600,7 @@ export async function refreshOpenProcurementDocuments({
         const crResult = await observeCityRecordNoticeDocuments({
           targets: [target],
           httpGet: getter,
-          ...(extractor ? { extractor } : {}),
+          ...(effectiveExtractor ? { extractor: effectiveExtractor } : {}),
           projectRoot: ROOT,
           state,
           extractorVersion: DEFAULT_EXTRACTOR_VERSION,
@@ -552,6 +616,51 @@ export async function refreshOpenProcurementDocuments({
         }
         for (const item of crResult.failures) failures.push(item);
         if (index + 1 < cityRecordTargets.length) await sleep(Math.min(pauseMs, 250));
+      }
+    }
+
+    if (tier2OllamaUrl && observedShards.size > 0) {
+      const pagesBySha = new Map();
+      for (const extraction of state.extractions.values()) {
+        if (extraction?.extraction_key?.sha256 && Array.isArray(extraction.pages)) {
+          pagesBySha.set(extraction.extraction_key.sha256, extraction.pages);
+        }
+      }
+      for (const [shardId, shard] of observedShards.entries()) {
+        const shardFactsCount = (shard.rows || []).reduce((acc, r) => acc + (r.facts || []).length, 0);
+        if (shardFactsCount > tier2MaxExistingFacts) continue;
+        const updatedRows = [];
+        for (const row of shard.rows || []) {
+          const pages = pagesBySha.get(row.sha256);
+          if (!pages || (row.facts || []).length >= 4) {
+            updatedRows.push(row);
+            continue;
+          }
+          const t2 = await extractTier2VerifiedFromPages({
+            sha256: row.sha256,
+            label: row.label,
+            pages,
+            existingFacts: row.facts || [],
+            existingEvents: row.events || [],
+            ollamaUrl: tier2OllamaUrl,
+            model: tier2Model,
+            cacheDir: tier2CacheDir,
+            fetchImpl,
+          });
+          tier2ModelCalls += t2.modelCalls;
+          tier2FactsAdded += t2.facts.length;
+          tier2EventsAdded += t2.events.length;
+          if (t2.facts.length || t2.events.length) {
+            updatedRows.push({
+              ...row,
+              facts: [...(row.facts || []), ...t2.facts],
+              events: [...(row.events || []), ...t2.events],
+            });
+          } else {
+            updatedRows.push(row);
+          }
+        }
+        observedShards.set(shardId, { ...shard, rows: updatedRows });
       }
     }
 
@@ -572,6 +681,7 @@ export async function refreshOpenProcurementDocuments({
     observedSubjects: subjectsByNoticeId,
     publicationDir,
     generatedAt: nowIso(),
+    cost: { model_calls: tier2ModelCalls, ocr_pages: ocrPagesRun },
   });
 
   const published = publishProcurementDocuments({
@@ -595,6 +705,10 @@ export async function refreshOpenProcurementDocuments({
     extraction_cache_misses: state.extraction_runs,
     fact_cache_hits: state.fact_cache_hits ?? 0,
     fact_cache_misses: state.fact_projection_runs ?? 0,
+    ocr_pages_run: ocrPagesRun,
+    tier2_model_calls: tier2ModelCalls,
+    tier2_facts_added: tier2FactsAdded,
+    tier2_events_added: tier2EventsAdded,
     failure_count: failures.length,
     failures,
   };

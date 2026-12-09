@@ -973,6 +973,32 @@
           "locator": "generic_labor_law",
           "excerpt": "LABOR LAW ARTICLE 8 - NYC PUBLIC WORKS",
           "excerpt_sha256": "983ac445e3f00fec7f9880cb6b6a5a4f8ab4f3bacf98113c873389675f0d3f93"
+        },
+        {
+          "id": "prevailing-wage",
+          "role": "labor_compliance",
+          "subject": "Prevailing wage / Labor Law compliance",
+          "applicability": "required",
+          "value": "Prevailing Wage Schedule 2026-2027",
+          "basis": "Article 8 Prevailing Wage Schedule 2026-2027 has been added to the solicitation documents and attached hereto as Exhibit 3.",
+          "condition": null,
+          "pdf_page": 2,
+          "locator": "tier2_verified_prevailing-wage",
+          "excerpt": "Article 8 Prevailing Wage Schedule 2026-2027 has been added to the solicitation documents and attached hereto as Exhibit 3.",
+          "excerpt_sha256": "5298ed201597dc02c11d5a30116c2b1904ce1bc362657c3f3739df0a88a66246"
+        },
+        {
+          "id": "questions-channel",
+          "role": "solicitation_instructions",
+          "subject": "Questions & inquiries channel",
+          "applicability": "conditional",
+          "value": "Monday, July 20, 2026",
+          "basis": "The Question Deadline has been extended to Monday, July 20, 2026.",
+          "condition": null,
+          "pdf_page": 2,
+          "locator": "tier2_verified_questions-channel",
+          "excerpt": "The Question Deadline has been extended to Monday, July 20, 2026.",
+          "excerpt_sha256": "f513c12f1078912c56b5ef7c2d5e2012aa2b8720729b1882b0df270e571ae8ba"
         }
       ],
       "abstentions": [],

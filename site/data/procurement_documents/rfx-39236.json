@@ -835,7 +835,21 @@
       "unsectioned_pages": [],
       "sections": [],
       "events": [],
-      "facts": [],
+      "facts": [
+        {
+          "id": "questions-channel",
+          "role": "solicitation_instructions",
+          "subject": "Questions & inquiries channel",
+          "applicability": "conditional",
+          "value": "Agency Contact",
+          "basis": "Contact Agency Contact",
+          "condition": null,
+          "pdf_page": 1,
+          "locator": "tier2_verified_questions-channel",
+          "excerpt": "If you have questions about the details of the RFx, please contact the designated Agency Contact located within the View RFx tab.",
+          "excerpt_sha256": "0a829eac1be5cac8aebd09ac904f6e3db4cb66116701cf0ccec85a49a7c09f30"
+        }
+      ],
       "abstentions": [
         {
           "id": "unrecognized-template",

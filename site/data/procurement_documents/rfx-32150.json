@@ -455,20 +455,8 @@
       "access_mode": "anonymous-direct-http",
       "raw_object_path": "warehouse/raw/passport-navigator/documents/74806b4ac65b0db08988207b92da9502ce6dd42920c9582d48690ba099e22dc9.pdf",
       "page_count": 34,
-      "pages_with_text": 21,
+      "pages_with_text": 12,
       "ocr_required_pages": [
-        6,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17,
-        18,
         19,
         21,
         23,
@@ -555,7 +543,34 @@
       "unsectioned_pages": [],
       "sections": [],
       "events": [],
-      "facts": [],
+      "facts": [
+        {
+          "id": "questions-channel",
+          "role": "solicitation_instructions",
+          "subject": "Questions & inquiries channel",
+          "applicability": "required",
+          "value": "Alichen@dcas.nyc.gov",
+          "basis": "Questions are due by 9/30/2026 – Please send all questions to Alichen@dcas.nyc.gov",
+          "condition": null,
+          "pdf_page": 7,
+          "locator": "tier2_verified_questions-channel",
+          "excerpt": "Questions are due by 9/30/2026 – Please send all questions to Alichen@dcas.nyc.gov",
+          "excerpt_sha256": "18a2e928bc31d3ac4ac3e98fdb591a4d6827e431dc324951baca5bab46409210"
+        },
+        {
+          "id": "prevailing-wage",
+          "role": "labor_compliance",
+          "subject": "Prevailing wage / Labor Law compliance",
+          "applicability": "required",
+          "value": "NYS Labor Law",
+          "basis": "For this contract, contractors and subcontractors are obligated to comply with prevailing wage requirements under the NYS Labor Law",
+          "condition": null,
+          "pdf_page": 32,
+          "locator": "tier2_verified_prevailing-wage",
+          "excerpt": "For this contract, contractors and subcontractors are obligated to comply with prevailing wage requirements under the NYS Labor Law",
+          "excerpt_sha256": "38d2b61d2d4e6e5413cf5f6207c90b215ef77c355cab254b69e26ee2763139ae"
+        }
+      ],
       "abstentions": [
         {
           "id": "unrecognized-template",

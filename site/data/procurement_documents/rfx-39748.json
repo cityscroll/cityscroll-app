@@ -488,7 +488,21 @@
       "unsectioned_pages": [],
       "sections": [],
       "events": [],
-      "facts": [],
+      "facts": [
+        {
+          "id": "experience-requirement",
+          "role": "eligibility_evidence",
+          "subject": "Contractor experience requirement",
+          "applicability": "required",
+          "value": "Use adequate numbers of skilled workers who are trained in the necessary crafts and who are completely familiar with the specified requirements and methods needed for the proper pe",
+          "basis": "Section 32 14 10 – Unit Pavers, Page 10",
+          "condition": null,
+          "pdf_page": 10,
+          "locator": "tier2_verified_experience-requirement",
+          "excerpt": "Installer Qualifications: Use adequate numbers of skilled workers who are trained in the necessary crafts and who are completely familiar with the specified requirements and methods needed for the proper performance of the work of this Section, with a minimum 5 years of experience.",
+          "excerpt_sha256": "1b79450d9503b9b966b26f82ac12d1a98837857d92b4d97e8b483a701c3bb48c"
+        }
+      ],
       "abstentions": [
         {
           "id": "unrecognized-template",
@@ -862,6 +876,19 @@
           "locator": "generic_questions_channel",
           "excerpt": "All questions must be submitted in the “Discussion with Buyer” forum in PASSPort.",
           "excerpt_sha256": "a85fdb159cab1cfd44b08fa08513e6b3dbb5771530c7d903cad53276e637ddff"
+        },
+        {
+          "id": "bid-bond",
+          "role": "bond_insurance",
+          "subject": "Bid bond",
+          "applicability": "required",
+          "value": "bid bond or certified check",
+          "basis": "bidders must include their bid bond with their electronic bid submission in PASSPort or ensure submission of the certified check.",
+          "condition": null,
+          "pdf_page": 1,
+          "locator": "tier2_verified_bid-bond",
+          "excerpt": "a. If the bid security is in the form of a bid bond, bidders must include their bid bond with their electronic bid submission in PASSPort.",
+          "excerpt_sha256": "9d92f63e14ffec33cb3381b37722206db4339c14601a133ce9845e0b5d3917e0"
         }
       ],
       "abstentions": [],

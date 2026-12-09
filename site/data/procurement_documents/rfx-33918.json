@@ -874,7 +874,34 @@
       "unsectioned_pages": [],
       "sections": [],
       "events": [],
-      "facts": [],
+      "facts": [
+        {
+          "id": "prevailing-wage",
+          "role": "labor_compliance",
+          "subject": "Prevailing wage / Labor Law compliance",
+          "applicability": "required",
+          "value": "Prevailing Wage Abbreviated Schedules under Labor Law Sections 220 and 231",
+          "basis": "Refer to the following Contract Documents: 9. Prevailing Wage Abbreviated Schedules under Labor Law Sections 220 and 231",
+          "condition": null,
+          "pdf_page": 9,
+          "locator": "tier2_verified_prevailing-wage",
+          "excerpt": "9. Prevailing Wage Abbreviated Schedules under Labor Law Sections 220 and 231",
+          "excerpt_sha256": "b20fff7dffadb55b607fdd41bf306581212baefe9a941991794018ec6001ee65"
+        },
+        {
+          "id": "period-of-performance",
+          "role": "proposed_agreement",
+          "subject": "Contract term / period of performance",
+          "applicability": "required",
+          "value": "as specified in Schedule A",
+          "basis": "The Work shall be substantially completed (as defined where applicable in Article 14 of the Standard Construction Contract) within the period of performance spe",
+          "condition": null,
+          "pdf_page": 28,
+          "locator": "tier2_verified_period-of-performance",
+          "excerpt": "The Work shall be substantially completed (as defined where applicable in Article 14 of the Standard Construction Contract) within the period of performance specified in Schedule A, all in strict accordance with the Contract Documents.",
+          "excerpt_sha256": "d0932083931a6ceefbcddf1692164441dd18d9fc6e5e8402f94fe027e0ce3bc5"
+        }
+      ],
       "abstentions": [
         {
           "id": "unrecognized-template",
