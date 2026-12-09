@@ -33,6 +33,7 @@ import { lifecycleSpineAssetTags, renderProcurementLifecycleSpineHtml } from "./
 import { buildProjectContextView, renderProjectContextHtml } from "./procurement_project_context.mjs";
 import procurementProjectContextMaterialization from "./data/procurement_project_context.json" with { type: "json" };
 import procurementContractLifecycleMaterialization from "./data/procurement_contract_lifecycle.json" with { type: "json" };
+import procurementDocumentsManifest from "./data/procurement_documents.json" with { type: "json" };
 import {
   contractLifecycleForNotice,
   paymentEvidenceFromLifecycle,
@@ -1099,6 +1100,22 @@ export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklink
   const fitLink = opensForResponses
     ? `<a class="notice-fit-link" href="/wincitywork/?request_id=${encodeURIComponent(id)}">Check bid fit in WinCityWork →</a>`
     : "";
+  const docDigest = options.procurementDocumentDigest !== undefined
+    ? options.procurementDocumentDigest
+    : procurementDocumentsManifest?.subject_digests?.[`notice:${id}`] || null;
+  const bidDocsHtml = docDigest && Number.isInteger(docDigest.documents_read) && docDigest.documents_read > 0
+    ? (() => {
+      const files = `${docDigest.documents_read} ${docDigest.documents_read === 1 ? "file" : "files"}`;
+      const pages = Number.isInteger(docDigest.pages_read) && docDigest.pages_read > 0
+        ? `, ${docDigest.pages_read.toLocaleString("en-US")} pages`
+        : "";
+      const clauses = Number.isInteger(docDigest.facts_count) && docDigest.facts_count > 0
+        ? `, ${docDigest.facts_count} ${docDigest.facts_count === 1 ? "clause" : "clauses"} extracted`
+        : "";
+      const docsHref = `/wincitywork/documents?id=${encodeURIComponent(`notice:${id}`)}`;
+      return `<p class="notice-bid-docs" data-notice-bid-docs="1"><strong>Bid packet read:</strong> ${esc(`${files}${pages}${clauses}`)} — <a href="${esc(docsHref)}">Open cited clauses &amp; Schedule A in WinCityWork →</a></p>`;
+    })()
+    : "";
   const noticeTextHtml = row.additional_description_1
     ? renderNoticeTextHtml(row.additional_description_1, esc)
     : "";
@@ -1191,6 +1208,7 @@ export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklink
       <p class="notice-identifiers" data-notice-identifiers="1">${identifierLine.map(([label, value]) => `<span class="notice-identifier"><span class="notice-identifier-label">${esc(label)}</span> <span class="notice-identifier-value" lang="en" dir="ltr">${esc(value)}</span></span>`).join("")}</p>
       ${deadline ? `<p class="notice-deadline notice-deadline-${deadline.state}" data-notice-deadline="${deadline.state}">${esc(deadline.text)}</p>` : ""}
       <div class="notice-primary-actions" data-notice-primary-actions="1">${sourceLink}${fitLink}</div>
+      ${bidDocsHtml}
       ${noticeLifecycleHtml}
       ${noticeSubjectLinksHTML}
       ${partiesHtml}

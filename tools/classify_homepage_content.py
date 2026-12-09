@@ -15,8 +15,8 @@ SECTION = re.compile(
 )
 PARAGRAPH = re.compile(r"^ {6,8}<p>([^<>\n]{1,500})</p>\n", re.MULTILINE)
 BROWSE_LIST = re.compile(
-    r'^      <ul>\n((?:        <li><a href="/browse/(?:exams|meetings)/">'
-    r'[^<>\n]{1,100}</a></li>\n){1,2})      </ul>\n',
+    r'^      <ul>\n((?:        <li><a href="(?:/browse/(?:exams|meetings)/|/following/)">'
+    r'[^<>\n]{1,100}</a></li>\n){1,3})      </ul>\n',
     re.MULTILINE,
 )
 
