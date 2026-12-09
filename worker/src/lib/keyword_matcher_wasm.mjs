@@ -76,6 +76,13 @@ export async function initKeywordMatcherWasm(wasmSource) {
   const ex = instance.exports;
   const mem = () => new Uint8Array(ex.memory.buffer);
 
+  // Auto-detect host Intl.Segmenter("en-US") CLDR colon/dot tailoring (Cloudflare workerd vs Node ICU)
+  if (typeof ex.set_cldr_en_split === "function" && typeof Intl?.Segmenter === "function") {
+    const seg = new Intl.Segmenter("en-US", { granularity: "word" });
+    const parts = [...seg.segment("a:b")].filter((s) => s.isWordLike);
+    ex.set_cldr_en_split(parts.length > 1 ? 1 : 0);
+  }
+
   const corpusCache = new WeakMap();
   const registry = typeof FinalizationRegistry === "function"
     ? new FinalizationRegistry((id) => {
@@ -193,6 +200,9 @@ export async function initKeywordMatcherWasm(wasmSource) {
   }
 
   return {
+    setCldrEnSplit: (enabled) => {
+      if (typeof ex.set_cldr_en_split === "function") ex.set_cldr_en_split(enabled ? 1 : 0);
+    },
     ensureCorpus,
     searchKeywordDocumentsCached,
     searchKeywordDocumentsBatch,

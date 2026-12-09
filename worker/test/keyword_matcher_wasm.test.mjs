@@ -203,3 +203,24 @@ test("searchKeywordFamilyFromD1 passes shadow ctx cleanly without altering retur
   assert.equal(res.matches.length, 1);
   assert.equal(res.matches[0].object_ref, "procurement:81626S0021001");
 });
+
+test("setCldrEnSplit(1) matches Cloudflare workerd CLDR en-US colon/dot word boundaries while preserving decimals", async () => {
+  const wasm = await loadDefaultKeywordMatcherWasm();
+  const prevSplit = typeof Intl?.Segmenter === "function"
+    && [...new Intl.Segmenter("en-US", { granularity: "word" }).segment("a:b")].filter((s) => s.isWordLike).length > 1;
+  try {
+    wasm.setCldrEnSplit(true);
+    const doc = sampleDoc({
+      title: "agency:id:city-university 3.14 example.com school",
+      summary: "",
+      search_text: "",
+    });
+    const ev = wasm.matchKeywordDocument(doc, resolveKeywordQuery("school"));
+    assert.ok(ev);
+    // Tokens under CLDR en-US: ["agency","id","city","university","3.14","example","com","school"] => index 7
+    assert.deepEqual(ev.token_offsets, [7, 8]);
+    assert.deepEqual(ev.character_offsets, [43, 49]);
+  } finally {
+    wasm.setCldrEnSplit(prevSplit);
+  }
+});
