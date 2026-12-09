@@ -27,6 +27,9 @@ export { MAX_DOCUMENT_BYTES };
 export const MAX_LISTING_BYTES = 2 * 1024 * 1024;
 
 export const RELEASE_DATE_EXTENSION_TOKEN = "release_date_extension_after_notice";
+export const RELEASE_DATE_REISSUED_TOKEN = "release_date_reissued_after_notice";
+export const DUE_DATETIME_EXTENDED_TOKEN = "due_datetime_extended_in_passport";
+export const EPIN_ROUND_DISAMBIGUATED_TOKEN = "epin_round_disambiguated_by_due_date";
 export const CITY_RECORD_BASIS = Object.freeze([
   "city_record_request_page_observed",
   "city_record_attachment_request_id_matches",
@@ -47,8 +50,11 @@ const BASIS_ORDER = Object.freeze([
   "title_exact",
   "release_date_equal",
   RELEASE_DATE_EXTENSION_TOKEN,
+  RELEASE_DATE_REISSUED_TOKEN,
   "due_datetime_equal",
+  DUE_DATETIME_EXTENDED_TOKEN,
   "single_feed_row_for_epin",
+  EPIN_ROUND_DISAMBIGUATED_TOKEN,
   "navigator_round_observed",
   "navigator_displayed_id_equals_bpm_id_numeric",
   ...CITY_RECORD_BASIS,
@@ -94,8 +100,11 @@ const BASIS_PHRASE = Object.freeze({
   title_exact: "the titles match",
   release_date_equal: "the release days match",
   release_date_extension_after_notice: "the PASSPort extension release day follows the original Bid Extension notice day",
+  release_date_reissued_after_notice: "the PASSPort round was released after the City Record notice start day",
   due_datetime_equal: "the due dates and times match",
+  due_datetime_extended_in_passport: "PASSPort carries a later extended due date for this solicitation",
   single_feed_row_for_epin: "the EPIN has a single round",
+  epin_round_disambiguated_by_due_date: "the extension round was uniquely selected by matching due date and latest release within one BPM id",
   navigator_round_observed: "the public file page for that round was read",
   navigator_displayed_id_equals_bpm_id_numeric: "the page's displayed id equals the round's id",
   city_record_request_page_observed: "the official City Record notice page was read",
@@ -290,16 +299,20 @@ function fileKind(observation, name) {
 }
 
 function publishedFile(document, observation) {
-  const kind = fileKind(observation, document.name);
-  const size = Number.isInteger(observation?.size_bytes) && observation.size_bytes >= 0
+  const accessRequired = observation?.access_required === true;
+  const kind = accessRequired ? "unknown" : fileKind(observation, document.name);
+  const size = !accessRequired && Number.isInteger(observation?.size_bytes) && observation.size_bytes >= 0
     ? observation.size_bytes
     : null;
-  const oversize = observation?.oversize === true || (size != null && size > MAX_DOCUMENT_BYTES);
-  let pageCount = Number.isInteger(observation?.page_count) && observation.page_count >= 0
+  const oversize = !accessRequired && (observation?.oversize === true || (size != null && size > MAX_DOCUMENT_BYTES));
+  let pageCount = !accessRequired && Number.isInteger(observation?.page_count) && observation.page_count >= 0
     ? observation.page_count
     : null;
   let pageState = "not_measured";
-  if (kind === "spreadsheet" || kind === "word") {
+  if (accessRequired) {
+    pageCount = null;
+    pageState = "not_measured";
+  } else if (kind === "spreadsheet" || kind === "word") {
     pageCount = null;
     pageState = "not_applicable";
   } else if (oversize) {
@@ -319,6 +332,7 @@ function publishedFile(document, observation) {
     page_count: pageCount,
     page_unit: "pages",
     page_state: pageState,
+    ...(accessRequired ? { access_state: "login_required" } : {}),
     official_url: document.official_url,
     affordance_role: affordanceActionRole({ href: document.official_url }),
   };
@@ -341,11 +355,22 @@ function coverageRecord(state, reasonCode, asOf, data, sourceName = LISTING_SOUR
   };
 }
 
-function noticeEntry(notice, record) {
+export function classifyNoticeHorizon(notice, asOf) {
+  const due = parsePublisherClock(notice?.due_date);
+  if (!due?.day) return "active";
+  const year = Number(due.day.slice(0, 4));
+  if (year >= 2099) return "sentinel_deadline";
+  if (year >= 2029) return "standing_open_ended";
+  if (asOf && due.day < asOf) return "past_due";
+  return "active";
+}
+
+function noticeEntry(notice, record, asOf = null) {
   const requestId = String(notice?.request_id || "");
   return {
     request_id: requestId,
     notice_id: requestId ? `notice:${requestId}` : null,
+    horizon: classifyNoticeHorizon(notice, asOf),
     coverage: { documents_listed: record },
   };
 }
@@ -372,7 +397,10 @@ export function basisGroupFor(reasonCode, basisTokens, { sourceName = LISTING_SO
         basis_legend: `Public file list from the official City Record notice page. ${passed}`.trim(),
       };
     }
-    const isExtension = ordered.includes(RELEASE_DATE_EXTENSION_TOKEN);
+    const isExtension = ordered.includes(RELEASE_DATE_EXTENSION_TOKEN)
+      || ordered.includes(RELEASE_DATE_REISSUED_TOKEN)
+      || ordered.includes(DUE_DATETIME_EXTENDED_TOKEN)
+      || ordered.includes(EPIN_ROUND_DISAMBIGUATED_TOKEN);
     return {
       basis_group_id: isExtension ? "documents_listed:corroborated_extension" : "documents_listed:corroborated",
       basis_legend: `Public file list bound to one PASSPort round. ${passed}`.trim(),
@@ -395,7 +423,7 @@ function missing(notice, asOf, reasonCode, data) {
     epin: data.epin || null,
     failure: data.failure || null,
     files: [],
-  }));
+  }), asOf);
 }
 
 function rowsForEpin(rows, epin) {
@@ -475,7 +503,33 @@ function cityRecordListingEntry(notice, attachments, observations, asOf) {
     page_count_total: pageTotal(files),
     page_unit: "pages",
     files,
-  }, CITY_RECORD_SOURCE_NAME));
+  }, CITY_RECORD_SOURCE_NAME), asOf);
+}
+
+function disambiguateExtensionRound(notice, rounds, epin) {
+  if (rounds.length <= 1) return null;
+  if (!BID_EXTENSION_PREFIX.test(cleanText(notice?.short_title))) return null;
+  const noticeDue = parsePublisherClock(notice?.due_date);
+  if (!noticeDue?.stamp) return null;
+  const bpmIds = new Set(rounds.map((r) => numericId(r?.bpm_id)).filter(Boolean));
+  if (bpmIds.size !== 1) return null;
+  const matchingDue = rounds.filter((r) => {
+    const due = parsePublisherClock(r?.due_date);
+    return due?.stamp === noticeDue.stamp && Boolean(matchCorroboratedTitle(notice?.short_title, r?.procurement_name, epin));
+  });
+  if (matchingDue.length === 1) return matchingDue[0];
+  if (matchingDue.length > 1) {
+    const sorted = [...matchingDue]
+      .map((r) => ({ r, rel: parsePublisherClock(r?.release_date) }))
+      .filter((item) => item.rel?.day)
+      .sort((a, b) => (b.rel.stamp || b.rel.day).localeCompare(a.rel.stamp || a.rel.day));
+    if (sorted.length >= 2) {
+      const top = sorted[0].rel.stamp || sorted[0].rel.day;
+      const second = sorted[1].rel.stamp || sorted[1].rel.day;
+      if (top > second) return sorted[0].r;
+    }
+  }
+  return null;
 }
 
 function bindPassportNotice(notice, rows, pages, observations, asOf) {
@@ -487,15 +541,22 @@ function bindPassportNotice(notice, rows, pages, observations, asOf) {
     return missing(notice, asOf, "pin_not_joined", { basis: [], basis_failed: ["pin_equals_epin"] });
   }
   const rounds = distinctRounds(rowsForEpin(rows, join.epin));
-  if (rounds.length !== 1) {
+  let row = null;
+  let roundToken = "single_feed_row_for_epin";
+  if (rounds.length === 1) {
+    row = rounds[0];
+  } else {
+    row = disambiguateExtensionRound(notice, rounds, join.epin);
+    roundToken = EPIN_ROUND_DISAMBIGUATED_TOKEN;
+  }
+  if (!row) {
     return missing(notice, asOf, "ambiguous_epin", {
       basis: ["pin_equals_epin"],
       basis_failed: ["single_feed_row_for_epin"],
       epin: join.epin,
     });
   }
-  const row = rounds[0];
-  const basis = ["pin_equals_epin", "single_feed_row_for_epin"];
+  const basis = ["pin_equals_epin", roundToken];
   const rfpId = String(row.rfp_id || "");
   const shared = { rfp_id: rfpId || null, epin: join.epin };
   const titleMatch = matchCorroboratedTitle(notice?.short_title, row.procurement_name, join.epin);
@@ -505,6 +566,8 @@ function bindPassportNotice(notice, rows, pages, observations, asOf) {
   basis.push("title_exact");
   const noticeRelease = parsePublisherClock(notice?.start_date);
   const roundRelease = parsePublisherClock(row.release_date);
+  const noticeDue = parsePublisherClock(notice?.due_date);
+  const roundDue = parsePublisherClock(row.due_date);
   if (!noticeRelease?.day || !roundRelease?.day) {
     return missing(notice, asOf, "release_date_mismatch", { ...shared, basis, basis_failed: ["release_date_equal"] });
   }
@@ -512,15 +575,26 @@ function bindPassportNotice(notice, rows, pages, observations, asOf) {
     basis.push("release_date_equal");
   } else if (BID_EXTENSION_PREFIX.test(cleanText(notice?.short_title)) && roundRelease.day > noticeRelease.day) {
     basis.push(RELEASE_DATE_EXTENSION_TOKEN);
+  } else if (
+    roundRelease.day > noticeRelease.day
+    && noticeDue?.stamp
+    && roundDue?.stamp
+    && roundDue.stamp >= noticeDue.stamp
+  ) {
+    basis.push(RELEASE_DATE_REISSUED_TOKEN);
   } else {
     return missing(notice, asOf, "release_date_mismatch", { ...shared, basis, basis_failed: ["release_date_equal"] });
   }
-  const noticeDue = parsePublisherClock(notice?.due_date);
-  const roundDue = parsePublisherClock(row.due_date);
-  if (!noticeDue?.stamp || noticeDue.stamp !== roundDue?.stamp) {
+  if (!noticeDue?.stamp || !roundDue?.stamp) {
     return missing(notice, asOf, "due_datetime_mismatch", { ...shared, basis, basis_failed: ["due_datetime_equal"] });
   }
-  basis.push("due_datetime_equal");
+  if (noticeDue.stamp === roundDue.stamp) {
+    basis.push("due_datetime_equal");
+  } else if (roundDue.stamp > noticeDue.stamp) {
+    basis.push(DUE_DATETIME_EXTENDED_TOKEN);
+  } else {
+    return missing(notice, asOf, "due_datetime_mismatch", { ...shared, basis, basis_failed: ["due_datetime_equal"] });
+  }
   const navigator = readNavigator(pages, rfpId);
   if (navigator.status === "absent") {
     return missing(notice, asOf, "navigator_not_observed", { ...shared, basis, basis_failed: ["navigator_round_observed"] });
@@ -573,7 +647,7 @@ function bindPassportNotice(notice, rows, pages, observations, asOf) {
     page_count_total: pageTotal(files),
     page_unit: "pages",
     files,
-  }));
+  }), asOf);
 }
 
 function bindNotice(notice, rows, pages, observations, asOf, cityRecordByRequestId) {
@@ -632,15 +706,23 @@ export function buildOpenNoticeDocumentListings({
   let filesSizeMeasured = 0;
   let filesPagesMeasured = 0;
   let filesOversize = 0;
+  let filesLoginRequired = 0;
+  const byHorizon = { active: 0, standing_open_ended: 0, sentinel_deadline: 0, past_due: 0 };
+  const activeAvailable = { total: 0, available: 0 };
   for (const entry of entries) {
+    const h = entry.horizon || "active";
+    if (Object.prototype.hasOwnProperty.call(byHorizon, h)) byHorizon[h] += 1;
+    if (h === "active") activeAvailable.total += 1;
     const record = entry.coverage.documents_listed;
     if (record.state === "available") {
       available += 1;
+      if (h === "active") activeAvailable.available += 1;
       for (const file of record.data.files) {
         filesListed += 1;
         if (file.size_state === "measured") filesSizeMeasured += 1;
         if (file.page_state === "measured") filesPagesMeasured += 1;
         if (file.page_state === "oversize") filesOversize += 1;
+        if (file.access_state === "login_required") filesLoginRequired += 1;
       }
     } else {
       const code = record.data.reason_code;
@@ -683,6 +765,10 @@ export function buildOpenNoticeDocumentListings({
       files_size_measured: filesSizeMeasured,
       files_pages_measured: filesPagesMeasured,
       files_oversize: filesOversize,
+      files_login_required: filesLoginRequired,
+      by_horizon: byHorizon,
+      active_notices: activeAvailable.total,
+      active_available: activeAvailable.available,
     },
     basis_groups: basisGroups,
     notices: entries,

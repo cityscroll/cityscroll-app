@@ -287,6 +287,7 @@ async function extractStoredDocument({
   state,
   bytes,
   documentId,
+  label = "",
   fetchId,
   contentHash,
   extractor,
@@ -302,7 +303,7 @@ async function extractStoredDocument({
   const cached = state.extractions.get(cacheKey);
   if (cached) return cached;
 
-  const result = await extractor(bytes);
+  const result = await extractor(bytes, { sha256, label, documentId });
   if (result?.status !== "ok") {
     return { failure: failure("extract_failed", { reason: result?.reason || "unknown" }) };
   }
@@ -488,6 +489,7 @@ export async function observeNavigatorRfxDocuments({
         state,
         bytes: stored.bytes,
         documentId: document.document_id,
+        label: document.label,
         fetchId,
         contentHash: stored.contentHash,
         extractor,
@@ -718,6 +720,7 @@ export async function observeCityRecordNoticeDocuments({
         state,
         bytes: stored.bytes,
         documentId,
+        label,
         fetchId,
         contentHash: stored.contentHash,
         extractor,

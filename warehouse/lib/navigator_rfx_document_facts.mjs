@@ -9,7 +9,7 @@
 import { EVIDENCE_ROLES, STANDING_LABELS } from "../../site/procurement_contract_substance_contract.mjs";
 import { sha256Hex } from "./document_processing.mjs";
 
-export const NAVIGATOR_DOCUMENT_FACTS_VERSION = "navigator_rfx_document_facts.v3";
+export const NAVIGATOR_DOCUMENT_FACTS_VERSION = "navigator_rfx_document_facts.v4";
 export const NAVIGATOR_DOCUMENT_FACTS_ONTOLOGY_VERSION = "procurement_document_facts.v1";
 
 const CONTRACT_TEMPLATE = "parks_supply_service_contract.v7-3-25";
@@ -109,7 +109,7 @@ const GENERIC_EVENT_RULES = Object.freeze([
   {
     id: "response-deadline",
     type: "response_deadline",
-    pattern: new RegExp(`(?:bid\\s+due\\s+date[^.\\n]{0,60}?extended\\s+to\\s+(${DATE_TOKEN})[^\\n]{0,120}?due(?:\\s+electronically)?\\s+(?:at|by)\\s+(${TIME_TOKEN})[^.\\n]{0,60}\\.?|Bid\\s+date\\s+is\\s+(${DATE_TOKEN})\\.\\s*Bid\\s+due\\s+is\\s+by\\s+(${TIME_TOKEN})[^.\\n]{0,60}\\.?)`, "i"),
+    pattern: new RegExp(`(?:(?:bid|proposal|submission)\\s+(?:due|opening|receipt)\\s+date[^.\\n]{0,80}?(?:extended|postponed|changed|revised)\\s+to\\s+(${DATE_TOKEN})[^\\n]{0,120}?(?:at|by)\\s+(${TIME_TOKEN})[^.\\n]{0,60}\\.?|Bid\\s+date\\s+is\\s+(${DATE_TOKEN})\\.\\s*Bid\\s+due\\s+is\\s+by\\s+(${TIME_TOKEN})[^.\\n]{0,60}\\.?)`, "i"),
     dateGroup: [1, 3],
     timeGroup: [2, 4],
     modeOf: (match) => (/PASSPort/i.test(match[0]) ? "electronic via PASSPort" : null),
@@ -148,14 +148,14 @@ const GENERIC_CLAUSE_RULES = Object.freeze([
     subject: "Project M/WBE participation goal",
     applicability: "required",
     applicabilityOf(match) {
-      const pct = Number(match[1] ?? match[2]);
+      const pct = Number(match[1] ?? match[2] ?? match[3]);
       return pct === 0 ? "not_applicable" : "required";
     },
     basis: "verbatim M/WBE participation goal clause",
     condition: null,
-    pattern: /(?:(?:the\s+)?(?:total\s+|combined\s+|project\s+)?M\/WBE\s+(?:participation\s+)?goal(?:\s+for\s+this\s+(?:project|contract|solicitation))?\s+(?:is|shall be|has been set at|:)\s*(\d{1,3})\s*%[^.\n]{0,80}\.?|M\/WBE\s+Requirements\s+☐\s*NO\s+☒\s*YES\s+(\d{1,3})\s*%)/i,
+    pattern: /(?:(?:the\s+)?(?:total\s+|combined\s+|project\s+)?M\/WBE\s+(?:participation\s+)?goals?(?:\s+for\s+this\s+(?:project|contract|solicitation))?\s*(?:is|are|shall be|has been set at|:)\s*(\d{1,3})\s*%[^.\n]{0,80}\.?|M\/WBE\s+Requirements\s+☐\s*NO\s+☒\s*YES\s+(\d{1,3})\s*%|Total\s+Participation\s+Goals?\s*[:\-–—]?\s*(\d{1,3})\s*%[^.\n]{0,60}\.?)/i,
     valueOf(match) {
-      const pct = Number(match[1] ?? match[2]);
+      const pct = Number(match[1] ?? match[2] ?? match[3]);
       return Number.isInteger(pct) && pct >= 0 && pct <= 100 ? `${pct}%` : null;
     },
   },
@@ -232,7 +232,7 @@ const GENERIC_CLAUSE_RULES = Object.freeze([
     },
     basis: "verbatim bid security / bid bond clause",
     condition: null,
-    pattern: /(?:Bid\s+Security\s+or\s+(\d{1,3})\s*%\s+of\s+Bid\s+Bid\s+Bond|A\s+Bid\s+Bond\s+or\s+a\s+Performance\s+Bond\s+is\s+not\s+required[^.\n]{0,80}\.?|Bid\s+Security\s+must\s+be\s+submitted\s+in\s+a\s+form\s+of\s+Bid\s+Bond[^.\n]{0,120}\.|Bid\s+Bond\s+[☒■]\s*N\/A|Bid\s+Bond\s+(\d{1,3})\s*%\s+of\s+(?:Total\s+)?Bid)/i,
+    pattern: /(?:Bid\s+Security\s+or\s+(\d{1,3})\s*%\s+of\s+Bid\s+Bid\s+Bond|A\s+Bid\s+Bond\s+or\s+a\s+Performance\s+Bond\s+is\s+not\s+required[^.\n]{0,80}\.?|Bid\s+Security\s+must\s+be\s+submitted\s+in\s+a\s+form\s+of\s+Bid\s+Bond[^.\n]{0,120}\.|Bid\s+Bond\s+[☒■]\s*N\/A|Bid\s+Bond\s+(?:in\s+the\s+amount\s+of\s+)?(\d{1,3})\s*%\s+of\s+(?:the\s+)?(?:Total\s+)?Bid|Bid\s+Security\s+(?:is\s+not\s+required|is\s+required)[^.\n]{0,100}\.)/i,
     valueOf(match) {
       if (/(?:\b0\s*%|\bN\/A\b|\bnot\s+required\b)/i.test(match[0])) return "Not required (0% / N/A)";
       const pct = match[1] || match[2];
@@ -416,8 +416,29 @@ const GENERIC_CLAUSE_RULES = Object.freeze([
     applicability: "informational",
     basis: "verbatim addendum clause",
     condition: null,
-    pattern: /Except as otherwise stated below and any previous and subsequent Addenda,[^.\n]{0,160}remains unchanged\./i,
-    valueOf: () => "Solicitation remains unchanged except as modified by addenda",
+    pattern: /(?:Except as otherwise stated below and any previous and subsequent Addenda,[^.\n]{0,160}remains unchanged\.|This\s+Addendum\s+(?:No\.?\s*#?\d+\s+)?(?:is\s+issued\s+to|modifies|amends|revises|extends|postpones|clarifies|provides)[^.\n]{0,160}\.|THE\s+FOLLOWING\s+(?:CHANGES|MODIFICATIONS|CLARIFICATIONS|REVISIONS)\s+(?:ARE\s+HEREBY\s+MADE|SHALL\s+APPLY)\s+TO\s+THE\s+(?:CONTRACT|BID|SOLICITATION|SPECIFICATIONS)[^.\n]{0,120}\.)/i,
+    valueOf: () => "Solicitation modified by addendum — review addendum changes",
+  },
+  {
+    id: "project-labor-agreement",
+    role: "labor_compliance",
+    subject: "Project Labor Agreement (PLA)",
+    applicability: "required",
+    applicabilityOf: (match) => (/not\s+subject\s+to\s+a\s+Project\s+Labor\s+Agreement|PLA\s+does\s+not\s+apply/i.test(match[0]) ? "not_applicable" : "required"),
+    basis: "verbatim Project Labor Agreement clause",
+    condition: null,
+    pattern: /(?:this\s+(?:contract|project)\s+is\s+(?:not\s+)?subject\s+to\s+(?:a|the)\s+(?:NYC\s+)?Project\s+Labor\s+Agreement[^.\n]{0,120}\.|Project\s+Labor\s+Agreement\s*\(PLA\)\s+(?:applies|does\s+not\s+apply)[^.\n]{0,120}\.)/i,
+    valueOf: (match) => (/not\s+subject|does\s+not\s+apply/i.test(match[0]) ? "PLA does not apply" : "Subject to NYC Project Labor Agreement (PLA)"),
+  },
+  {
+    id: "experience-requirement",
+    role: "eligibility_evidence",
+    subject: "Minimum bidder experience",
+    applicability: "required",
+    basis: "verbatim bidder minimum experience clause",
+    condition: null,
+    pattern: /(?:bidders?|proposers?|contractors?)\s+(?:must|shall)\s+(?:have|possess|demonstrate)\s+(?:a\s+minimum\s+of\s+|at\s+least\s+)(\d{1,2})\s+(?:\(\d{1,2}\)\s+)?years(?:'|’)?\s+(?:of\s+)?(?:prior\s+|relevant\s+|continuous\s+|documented\s+)?experience[^.\n]{0,120}\./i,
+    valueOf: (match) => `At least ${match[1]} years of experience required`,
   },
   {
     id: "basis-for-award",
