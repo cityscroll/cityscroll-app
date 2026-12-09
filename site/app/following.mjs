@@ -250,9 +250,15 @@ function readRefineFilter() {
     if (q) filter.keywords = [q];
     else delete filter.keywords;
   }
+  const prevAgency = typeof filter.agency === "string" ? filter.agency.trim() : "";
   const agency = String(form.elements.agency?.value || "").trim();
   if (agency) filter.agency = agency;
   else delete filter.agency;
+  if (agency !== prevAgency && Array.isArray(filter.entity_refs_all)) {
+    const kept = filter.entity_refs_all.filter((ref) => !String(ref || "").trim().startsWith("agency:"));
+    if (kept.length) filter.entity_refs_all = kept;
+    else delete filter.entity_refs_all;
+  }
   const council = String(form.elements.council?.value || "").trim();
   if (council) filter.councilDistrict = council;
   else delete filter.councilDistrict;
@@ -552,7 +558,10 @@ async function loadPersonal({ keepExisting = false, focusWatchKey = "" } = {}) {
   followingRum.retrievalStart();
   paintPersonalIsland("loading", { keepExisting });
   try {
-    const response = await fetch(root.dataset.personalUrl, { credentials: "include", headers: { Accept: "text/html" } });
+    const personalUrl = location.origin === "https://cityscroll.org"
+      ? "/following/personal"
+      : root.dataset.personalUrl;
+    const response = await fetch(personalUrl, { credentials: "include", headers: { Accept: "text/html" } });
     if (!response.ok) {
       followingRum.watchListReady({ resultState: "unavailable" });
       paintPersonalIsland("unavailable", { keepExisting });

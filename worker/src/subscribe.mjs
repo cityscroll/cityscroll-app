@@ -24,6 +24,8 @@ import {
   deriveWatchId,
   isDeveloperTestEmail,
   isTopiclessIntent,
+  normalizeSignupSource,
+  signupChannelFromRecord,
   SIGNUP_LIFECYCLE,
   subscriptionKey,
   topiclessIntentKey,
@@ -33,7 +35,7 @@ import { htmlPage, welcomeEmailHtml, welcomeSubject } from "./lib/confirm_email.
 import { corsHeaders, isAllowedRequestOrigin } from "./lib/cors.mjs";
 import { overActorLimit } from "./lib/meter.mjs";
 import { emitUsageEvent } from "./lib/analytics.mjs";
-import { prefsLink } from "./prefs.mjs";
+import { addEmailSubIndex, prefsLink } from "./prefs.mjs";
 import { appendWatchLog, watchLabel } from "./lib/watchlog.mjs";
 import { deliveryHoldForSend } from "./lib/recipient_suppression.mjs";
 import { verifySignupTurnstile } from "./lib/signup_turnstile.mjs";
@@ -114,13 +116,27 @@ export async function handleSubscribe(req, env, { verifyTurnstile = verifySignup
     if (lens === "legal_code" && !filter.provision_id) {
       return reply(req, { ok: false, reason: "unsupported-scope" }, 400, cors);
     }
-    const sub = buildSubscription({ email, lens: prepared.lens, filter, channel: "email", freq: body.freq, lang });
+    const explicitSource = normalizeSignupSource(body.source, null);
+    const sub = buildSubscription({
+      email,
+      lens: prepared.lens,
+      filter,
+      channel: "email",
+      freq: body.freq,
+      lang,
+      source: explicitSource,
+    });
     try {
-      const enrolled = await enrollAndWelcome(env, sub, { source: "following" });
+      const enrolled = await enrollAndWelcome(env, sub, { source: explicitSource || "following" });
       await observeAcceptedEnrollment(env, {
         route: SIGNUP_ROUTE, actor, challenge: "verified", welcomeOutcome: enrolled.welcome?.status,
       });
-      return reply(req, { ok: true, key: enrolled.key }, 200, cors);
+      return reply(req, {
+        ok: true,
+        key: enrolled.key,
+        source: enrolled.record.source || explicitSource || "following",
+        signup_channel: signupChannelFromRecord(enrolled.record),
+      }, 200, cors);
     } catch (error) {
       const reason = error?.code === "save-failed" ? "save-failed" : "send-failed";
       return reply(req, { ok: false, reason, subscribed: error?.subscribed === true }, reason === "save-failed" ? 503 : 502, cors);
@@ -166,7 +182,9 @@ export async function enrollAndWelcome(env, candidate, { source = "following" } 
     ...candidate,
     createdAt: existing?.createdAt || candidate.createdAt,
   };
-  if (candidate.source || existing?.source) record.source = candidate.source || existing.source;
+  if (existing?.source || candidate.source) {
+    record.source = existing?.source || candidate.source;
+  }
   record.subscriber_id = existing?.subscriber_id || await deriveSubscriberId(record.email);
   record.watch_id = existing?.watch_id || await deriveWatchId(key);
   if (isDeveloperTestEmail(record.email)) {
@@ -181,6 +199,7 @@ export async function enrollAndWelcome(env, candidate, { source = "following" } 
     error.code = "save-failed";
     throw error;
   }
+  await addEmailSubIndex(env, record.email, key);
   const matter = resolveExactCouncilMatterWatch({ lens: record.lens, filter: record.filter });
   if (matter.status === "ok") {
     try {
@@ -203,7 +222,8 @@ export async function enrollAndWelcome(env, candidate, { source = "following" } 
     lens: record.lens,
     label: watchLabel(record),
     freq: record.freq,
-    source,
+    source: record.source || source,
+    signup_channel: signupChannelFromRecord(record),
     at: new Date().toISOString(),
   });
 

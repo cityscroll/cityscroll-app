@@ -39,7 +39,7 @@ import {
   resolveSearchMeasurementStart,
   unavailablePublicSearchUsage,
 } from "./lib/public_search_usage.mjs";
-import { isTestSubscriber } from "./lib/subscriptions.mjs";
+import { isTestSubscriber, signupChannelFromRecord, SIGNUP_CHANNELS } from "./lib/subscriptions.mjs";
 import servedCoverage from "../../site/data/served_coverage_snapshot.json" with { type: "json" };
 
 // Same key as alerts.mjs DIGEST_RUN_LATEST_KEY — kept local so /stats does not import the
@@ -360,7 +360,7 @@ export async function handlePrivateStats(req, env, options = {}) {
     searchUsageLineage, rejectedEvents7d, rejectedEvents30d,
     mcpUsage,
   ] = await Promise.all([
-      countSubscriptionMetrics(env),
+      countSubscriptionBreakdown(env),
       readInt(env.ALERT_STATE, `sendcount:${today}`),
       sumSendCounts(env, now),
       sumStat(env.ALERT_STATE, "click", 1, now),
@@ -491,6 +491,11 @@ export async function handlePrivateStats(req, env, options = {}) {
     // Machine-protocol use on POST /mcp. Production totals exclude developer/canary/probe
     // observation classes. This slice never folds into browser usage or public /stats.
     mcp_usage: mcpUsage,
+    // Additive breakdown distinguishing WinCityWork vs CityScroll signups for desk stats.
+    subscription_channels: {
+      by_channel: active.by_channel,
+      by_source: active.by_source,
+    },
   };
 
   const res = new Response(JSON.stringify(body, null, 2), {
@@ -503,31 +508,78 @@ export async function handlePrivateStats(req, env, options = {}) {
   return res;
 }
 
-// Count confirmed subscriptions and the distinct accounts behind them. Values are read only
-// inside this aggregate operation; neither addresses nor subscription records leave the worker.
-export async function countSubscriptionMetrics(env) {
-  if (!env?.SUBS) return { active: 0, accounts: 0 };
+// Count confirmed subscriptions and the distinct accounts behind them, plus
+// WinCityWork vs CityScroll channel attribution. Values are read only inside
+// this aggregate operation; neither addresses nor subscription records leave the worker.
+export async function countSubscriptionBreakdown(env) {
+  const emptyChannel = () => ({
+    [SIGNUP_CHANNELS.CITYSCROLL]: { active: 0, accounts: 0 },
+    [SIGNUP_CHANNELS.WINCITYWORK]: { active: 0, accounts: 0 },
+  });
+  if (!env?.SUBS) return { active: 0, accounts: 0, by_channel: emptyChannel(), by_source: {} };
   let active = 0;
   const accounts = new Set();
+  const channelActive = {
+    [SIGNUP_CHANNELS.CITYSCROLL]: 0,
+    [SIGNUP_CHANNELS.WINCITYWORK]: 0,
+  };
+  const channelAccounts = {
+    [SIGNUP_CHANNELS.CITYSCROLL]: new Set(),
+    [SIGNUP_CHANNELS.WINCITYWORK]: new Set(),
+  };
+  const bySource = {};
   let cursor = undefined;
   try {
     do {
       const res = await env.SUBS.list({ prefix: "sub:", cursor });
-      for (const key of res.keys || []) {
-        try {
-          const raw = await env.SUBS.get(key.name);
-          const sub = raw ? JSON.parse(raw) : null;
-          if (!sub || sub.paused || isTestSubscriber(sub)) continue;
-          const email = typeof sub.email === "string" ? sub.email.trim().toLowerCase() : "";
-          if (!email) continue;
-          active++;
-          accounts.add(email);
-        } catch { /* malformed records do not become confident operational counts */ }
+      const keys = (res.keys || []).map((k) => k.name);
+      for (let i = 0; i < keys.length; i += 20) {
+        const batch = keys.slice(i, i + 20);
+        const raws = await Promise.all(batch.map((name) => env.SUBS.get(name).catch(() => null)));
+        for (const raw of raws) {
+          try {
+            const sub = raw ? JSON.parse(raw) : null;
+            if (!sub || sub.paused || isTestSubscriber(sub)) continue;
+            const email = typeof sub.email === "string" ? sub.email.trim().toLowerCase() : "";
+            if (!email) continue;
+            active++;
+            accounts.add(email);
+            const channel = signupChannelFromRecord(sub);
+            channelActive[channel] = (channelActive[channel] || 0) + 1;
+            channelAccounts[channel].add(email);
+            const srcKey = typeof sub.source === "string" && sub.source.trim()
+              ? sub.source.trim().toLowerCase()
+              : "cityscroll_default";
+            bySource[srcKey] = (bySource[srcKey] || 0) + 1;
+          } catch { /* malformed records do not become confident operational counts */ }
+        }
       }
       cursor = res.list_complete ? null : res.cursor;
     } while (cursor);
   } catch { /* partial count beats a 500 */ }
-  return { active, accounts: accounts.size };
+  const sortedBySource = Object.fromEntries(
+    Object.entries(bySource).sort(([a], [b]) => a.localeCompare(b)),
+  );
+  return {
+    active,
+    accounts: accounts.size,
+    by_channel: {
+      [SIGNUP_CHANNELS.CITYSCROLL]: {
+        active: channelActive[SIGNUP_CHANNELS.CITYSCROLL],
+        accounts: channelAccounts[SIGNUP_CHANNELS.CITYSCROLL].size,
+      },
+      [SIGNUP_CHANNELS.WINCITYWORK]: {
+        active: channelActive[SIGNUP_CHANNELS.WINCITYWORK],
+        accounts: channelAccounts[SIGNUP_CHANNELS.WINCITYWORK].size,
+      },
+    },
+    by_source: sortedBySource,
+  };
+}
+
+export async function countSubscriptionMetrics(env) {
+  const { active, accounts } = await countSubscriptionBreakdown(env);
+  return { active, accounts };
 }
 
 // Exported so the cron job can snapshot this same gauge daily (see worker.mjs's scheduled()

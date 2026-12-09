@@ -20,6 +20,34 @@ export const TOPICLESS_STATES = Object.freeze(["confirmed"]);
 export function isAllowedTopiclessSource(source) {
   return TOPICLESS_SOURCES.includes(String(source || ""));
 }
+
+/** Closed product-channel attribution for desk stats (WinCityWork vs CityScroll). */
+export const SIGNUP_CHANNELS = Object.freeze({
+  CITYSCROLL: "cityscroll",
+  WINCITYWORK: "wincitywork",
+});
+
+export const WINCITYWORK_SIGNUP_SOURCES = Object.freeze(["wincitywork", "wincitywork-demo"]);
+
+export const ALLOWED_SIGNUP_SOURCES = Object.freeze([
+  "following",
+  ...WINCITYWORK_SIGNUP_SOURCES,
+  TOPICLESS_SOURCE,
+  "contracts-intro",
+  "inbound-email",
+  "mcp",
+]);
+
+export function normalizeSignupSource(raw, fallback = null) {
+  const clean = String(raw || "").trim().toLowerCase();
+  return ALLOWED_SIGNUP_SOURCES.includes(clean) ? clean : fallback;
+}
+
+export function signupChannelFromRecord(record) {
+  const src = String(record?.source || "").trim().toLowerCase();
+  if (WINCITYWORK_SIGNUP_SOURCES.includes(src)) return SIGNUP_CHANNELS.WINCITYWORK;
+  return SIGNUP_CHANNELS.CITYSCROLL;
+}
 export const DEPRECATED_OPT_IN_RECOVERY_SOURCE = "recovered-from-deprecated-double-opt-in";
 // Supported language codes for subscriptions (clamp unknown → "en").
 // Extend as new languages ship in i18n.js; email templates must have matching entries.
@@ -265,8 +293,8 @@ export function rowAfterDeliveryNotBefore(record, row) {
 // the caller is responsible for having already sanitize()d `filter` for its lens.
 // NOTE: `lang` is intentionally excluded from subCanonical — changing language must not
 // create a duplicate watch; it updates the existing record in place (see confirm.mjs).
-export function buildSubscription({ email, lens, filter, channel = "email", freq = "daily", lang = "en", now = Date.now() }) {
-  return {
+export function buildSubscription({ email, lens, filter, channel = "email", freq = "daily", lang = "en", source = null, now = Date.now() }) {
+  const record = {
     email: normalizeEmail(email),
     lens,
     filter: filter || {},
@@ -275,6 +303,8 @@ export function buildSubscription({ email, lens, filter, channel = "email", freq
     lang: SUPPORTED_LANGS.includes(lang) ? lang : "en",
     createdAt: new Date(now).toISOString(),
   };
+  if (source) record.source = normalizeSignupSource(source, "following");
+  return record;
 }
 
 /** Build the disclosed weekly-contracts default created by the topicless homepage CTA. */
@@ -352,6 +382,11 @@ export function subCanonical({ email, lens, filter }) {
 /** Stable KV key shared by immediate signup and legacy confirmation-link replay. */
 export async function subscriptionKey(sub) {
   return `sub:${(await digestHex(subCanonical(sub))).slice(0, 16)}`;
+}
+
+/** Opaque per-email secondary index key in SUBS KV (stores an array of `sub:*` keys). */
+export async function emailSubIndexKey(email) {
+  return `sub_idx:${await digestHex(normalizeEmail(email))}`;
 }
 
 async function digestHex(value) {

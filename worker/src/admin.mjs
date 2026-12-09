@@ -16,7 +16,9 @@ import {
   isTopiclessIntent,
   isTestSubscriber,
   signupLifecycleFromRecord,
+  signupChannelFromRecord,
   summarizeSignupLifecycle,
+  SIGNUP_CHANNELS,
   SIGNUP_LIFECYCLE,
   ensureSubscriptionIdentity,
 } from "./lib/subscriptions.mjs";
@@ -532,6 +534,7 @@ export async function handleAdminSubs(req, env) {
             watch_id: resolved.watch_id || null,
             no_topic: topicless || undefined,
             source: topicless ? v.source : (v.source || null),
+            signup_channel: signupChannelFromRecord(v),
             status: lifecycle.status,
             signup_lifecycle: lifecycle.signup_lifecycle,
             intentState: topicless ? v.state : undefined,
@@ -600,8 +603,30 @@ export async function handleAdminSubs(req, env) {
 
   const confirmedSubs = subs.filter((row) => row.status === SIGNUP_LIFECYCLE.CONFIRMED).length;
   const signupLifecycle = summarizeSignupLifecycle([...subs, ...developerTestAccounts, ...machineAccounts]);
+  const channelCounts = {
+    [SIGNUP_CHANNELS.CITYSCROLL]: { watches: 0, accounts: new Set() },
+    [SIGNUP_CHANNELS.WINCITYWORK]: { watches: 0, accounts: new Set() },
+  };
+  for (const row of subs) {
+    if (row.paused) continue;
+    const ch = row.signup_channel || SIGNUP_CHANNELS.CITYSCROLL;
+    if (!channelCounts[ch]) continue;
+    channelCounts[ch].watches += 1;
+    if (row.email) channelCounts[ch].accounts.add(String(row.email).trim().toLowerCase());
+  }
+  const by_channel = {
+    [SIGNUP_CHANNELS.CITYSCROLL]: {
+      active: channelCounts[SIGNUP_CHANNELS.CITYSCROLL].watches,
+      accounts: channelCounts[SIGNUP_CHANNELS.CITYSCROLL].accounts.size,
+    },
+    [SIGNUP_CHANNELS.WINCITYWORK]: {
+      active: channelCounts[SIGNUP_CHANNELS.WINCITYWORK].watches,
+      accounts: channelCounts[SIGNUP_CHANNELS.WINCITYWORK].accounts.size,
+    },
+  };
   const body = {
     confirmedSubs,
+    by_channel,
     recoveredPendingCount: recoveredPending.length,
     enrolledCount: enrolled.length,
     topiclessIntentCount: topiclessIntents.length,
@@ -1774,6 +1799,14 @@ export function renderAdminStatsPage(stats = {}, owedBacklog = null, owedBacklog
   // this page renders, so Desk and JSON cannot disagree about a window.
   const completedSearches = stats.search_executions || {};
   const completedSearchesPanel = renderCompletedSearchesPanel(stats.search_executions || null);
+  const byChannel = stats.subscription_channels?.by_channel || {};
+  const bySourceRows = Object.entries(stats.subscription_channels?.by_source || {})
+    .map(([src, count]) => `<tr><th scope="row">${escapeHtml(src)}</th><td>${deskNumber(count)}</td></tr>`)
+    .join("");
+  const channelPanel = `<article class="panel" aria-labelledby="subscriptions-by-channel-heading"><h2 id="subscriptions-by-channel-heading">Subscriptions by channel</h2><table><thead><tr><th>Channel</th><th>Active watches</th><th>Accounts</th></tr></thead><tbody>
+    <tr><th scope="row">CityScroll</th><td>${deskNumber(byChannel.cityscroll?.active ?? 0)}</td><td>${deskNumber(byChannel.cityscroll?.accounts ?? 0)}</td></tr>
+    <tr><th scope="row">WinCityWork</th><td>${deskNumber(byChannel.wincitywork?.active ?? 0)}</td><td>${deskNumber(byChannel.wincitywork?.accounts ?? 0)}</td></tr>
+  </tbody></table>${bySourceRows ? `<details class="results"><summary>Breakdown by stored source</summary><table><thead><tr><th>Source</th><th>Active watches</th></tr></thead><tbody>${bySourceRows}</tbody></table></details>` : ""}</article>`;
   const backlogPanel = `<section class="panel backlog-panel" aria-labelledby="owed-backlog-heading"><div class="panel-heading"><div><h2 id="owed-backlog-heading">Owed delivery backlog</h2><p class="panel-note">${backlogUnavailable ? "D1 read model unavailable." : `${deskNumber(backlogTotal)} item${backlogTotal === 1 ? "" : "s"} owed across ${deskNumber(backlogRows.length)} subscriber${backlogRows.length === 1 ? "" : "s"}. Next scheduled digest: ${escapeHtml(deskDate(owedBacklog?.next_scheduled_at))}.`}</p></div><span class="panel-actions"><a href="${escapeHtml(owedBacklogHref)}">Open JSON</a><a href="${escapeHtml(nextDigestPreviewHref)}">Preview next digests</a></span></div>${backlogContent}</section>`;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Product activity · CityScroll desk</title><style>
@@ -1791,7 +1824,7 @@ export function renderAdminStatsPage(stats = {}, owedBacklog = null, owedBacklog
     <article class="card"><div class="value">${completedSearches.windows?.last7d ? deskNumber(completedSearches.windows.last7d.completed) : "—"}</div><div class="label">Completed searches · 7 days</div></article>
   </section><section class="panels"><article class="panel"><h2>Delivery operations</h2><dl class="ops">
     <dt>Digests sent today</dt><dd>${deskNumber(stats.digests?.sent_today)}</dd><dt>Catch-up sends today</dt><dd>${deskNumber(stats.digests?.catch_up_sent_today)}</dd><dt>Lagging subscriptions</dt><dd>${deskNumber(stats.digests?.lagging_subs)}</dd><dt>Last run</dt><dd>${deskDate(lastRun.ran_at || lastRun.ranAt || lastRun.at)}</dd><dt>Last-run status</dt><dd>${escapeHtml(lastRun.skipped_reason || lastRun.status || "Not recorded")}</dd>
-  </dl></article><article class="panel"><h2>Daily activity</h2><table><thead><tr><th>UTC day</th><th>Page views</th><th>Actions</th></tr></thead><tbody>${dailyRows}</tbody></table></article>${backlogPanel}${completedSearchesPanel}${searchActivityPanel}</section><p class="stamp">Generated ${deskDate(stats.generated)}. Private response: no-store.</p></main></body></html>`;
+  </dl></article><article class="panel"><h2>Daily activity</h2><table><thead><tr><th>UTC day</th><th>Page views</th><th>Actions</th></tr></thead><tbody>${dailyRows}</tbody></table></article>${channelPanel}${backlogPanel}${completedSearchesPanel}${searchActivityPanel}</section><p class="stamp">Generated ${deskDate(stats.generated)}. Private response: no-store.</p></main></body></html>`;
 }
 
 /**
