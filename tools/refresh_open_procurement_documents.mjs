@@ -56,6 +56,7 @@ const DEFAULT_ONTOLOGY_VERSION = "procurement-documents.v1";
 const DEFAULT_RULES_VERSION = NAVIGATOR_DOCUMENT_FACTS_VERSION;
 const DEFAULT_MAX_TARGETS = 100;
 const DEFAULT_PAUSE_MS = 400;
+export const DEFAULT_OFFLINE_MAX_DOCUMENT_BYTES = 150 * 1024 * 1024;
 
 function stableJson(value) {
   return `${JSON.stringify(value, null, 2)}\n`;
@@ -77,6 +78,7 @@ function parseArgs(argv) {
     summaryOut: DEFAULT_SUMMARY_OUT,
     maxTargets: DEFAULT_MAX_TARGETS,
     pauseMs: DEFAULT_PAUSE_MS,
+    maxDocumentBytes: DEFAULT_OFFLINE_MAX_DOCUMENT_BYTES,
     rfxDumpPath: null,
   };
   for (let index = 0; index < argv.length; index += 1) {
@@ -110,6 +112,13 @@ function parseArgs(argv) {
         throw new Error(`--pause-ms must be a non-negative integer, got ${JSON.stringify(value)}`);
       }
       options.pauseMs = parsed;
+      index += 1;
+    } else if (arg === "--max-document-bytes" && value) {
+      const parsed = Number.parseInt(value, 10);
+      if (!Number.isInteger(parsed) || parsed < 1024 * 1024) {
+        throw new Error(`--max-document-bytes must be an integer >= 1048576, got ${JSON.stringify(value)}`);
+      }
+      options.maxDocumentBytes = parsed;
       index += 1;
     } else {
       throw new Error(`unknown or incomplete argument: ${arg}`);
@@ -186,6 +195,71 @@ function readCachedJsonFiles(directory) {
   return readdirSync(directory, { withFileTypes: true })
     .filter((entry) => entry.isFile() && entry.name.endsWith(".json"))
     .map((entry) => JSON.parse(readFileSync(path.join(directory, entry.name), "utf8")));
+}
+
+/**
+ * Compact, fixed-shape per-subject digest embedded in procurement_documents.json
+ * (~160 bytes/subject) so Discover, Fit, Alerts, and Prepare can render key
+ * document-derived signals on initial load with zero extra fetches or lag.
+ */
+export function buildSubjectDigest(shard) {
+  const rows = Array.isArray(shard?.rows) ? shard.rows : [];
+  const allFacts = rows.flatMap((row) => row?.facts || []);
+  const allEvents = rows.flatMap((row) => row?.events || []);
+  const sectionsCount = rows.reduce((sum, row) => sum + (Array.isArray(row?.sections) ? row.sections.length : 0), 0);
+  const pagesRead = rows.reduce((sum, row) => sum + (Number.isInteger(row?.page_count) ? row.page_count : 0), 0);
+  const addendaCount = rows.filter((row) => /\baddendum\b/i.test(String(row?.label || ""))).length;
+  const hasPostponement = rows.some((row) => /\bpostponement\b/i.test(String(row?.label || "")));
+
+  const firstFact = (id) => allFacts.find((fact) => fact?.id === id) || null;
+  const firstEvent = (type) => allEvents.find((event) => event?.type === type) || null;
+
+  const mwbeGoalFact = firstFact("mwbe-participation-goal");
+  let mwbeGoalPct = null;
+  if (mwbeGoalFact && typeof mwbeGoalFact.value === "string") {
+    const m = /^(\d{1,3})%/.exec(mwbeGoalFact.value.trim());
+    if (m) mwbeGoalPct = Number(m[1]);
+  }
+  const laborFact = firstFact("labor-law");
+  const prevailingWage = laborFact ? laborFact.applicability !== "not_applicable" : null;
+  const bidBondFact = firstFact("bid-bond");
+  const cglFact = firstFact("insurance-commercial-general-liability");
+  let cglPerOccurrence = null;
+  if (cglFact) {
+    const raw = Array.isArray(cglFact.value) ? cglFact.value.join(" ") : String(cglFact.value || "");
+    const m = /\$\s*[\d,]+(?:\.\d{2})?/.exec(raw);
+    if (m) cglPerOccurrence = m[0].replace(/\s+/g, "");
+  }
+  const ldFact = firstFact("liquidated-damages");
+  const subChannelFact = firstFact("submission-channel");
+  const preBid = firstEvent("pre_bid_conference");
+  const siteVisit = firstEvent("site_visit");
+  const questionsDue = firstEvent("questions_deadline");
+  const bidOpening = firstEvent("bid_opening");
+
+  return {
+    rfp_id: String(shard?.subject?.rfp_id || ""),
+    documents_read: rows.length,
+    pages_read: pagesRead,
+    facts_count: allFacts.length,
+    events_count: allEvents.length,
+    sections_count: sectionsCount,
+    addenda_count: addendaCount,
+    has_postponement: hasPostponement,
+    mwbe_goal_pct: mwbeGoalPct,
+    mwbe_schedule_b: Boolean(firstFact("mwbe-utilization-plan")),
+    mwbe_point_pref: Boolean(firstFact("mwbe-technical-point-preference")),
+    prevailing_wage: prevailingWage,
+    bid_bond: bidBondFact ? bidBondFact.applicability : null,
+    cgl_per_occurrence: cglPerOccurrence,
+    liquidated_damages: Boolean(ldFact && ldFact.applicability !== "not_applicable"),
+    submission_channel: subChannelFact ? "PASSPort" : null,
+    pre_bid_local: preBid?.local ?? null,
+    pre_bid_mandatory: preBid?.mode ? /\bmandatory\b/i.test(preBid.mode) : false,
+    site_visit_local: siteVisit?.local ?? null,
+    questions_due_local: questionsDue?.local ?? null,
+    bid_opening_local: bidOpening?.local ?? null,
+  };
 }
 
 function summarizeShardCoverage(shard) {
@@ -334,6 +408,13 @@ export function stageMergedProcurementPublication({
     coverage.abstentions += part.abstentions;
   }
 
+  const shardByRfpId = new Map(mergedShards.map((item) => [String(item.entry.rfp_id), item.shard]));
+  const subjectDigests = {};
+  for (const [noticeId, binding] of Object.entries(subjects).sort(([a], [b]) => a.localeCompare(b))) {
+    const shard = shardByRfpId.get(String(binding?.rfp_id || ""));
+    if (shard) subjectDigests[noticeId] = buildSubjectDigest(shard);
+  }
+
   const manifest = {
     schema: NAVIGATOR_MANIFEST_SCHEMA,
     version: existing?.manifest?.version ?? 1,
@@ -343,6 +424,7 @@ export function stageMergedProcurementPublication({
     ontology_version: existing?.manifest?.ontology_version ?? ontologyVersion,
     shards: mergedShards.map((item) => item.entry),
     subjects,
+    subject_digests: subjectDigests,
     coverage,
     cost: existing?.manifest?.cost ?? { model_calls: 0, ocr_pages: 0 },
   };
@@ -377,6 +459,7 @@ export async function refreshOpenProcurementDocuments({
   rfxDumpPath = null,
   maxTargets = DEFAULT_MAX_TARGETS,
   pauseMs = DEFAULT_PAUSE_MS,
+  maxDocumentBytes = DEFAULT_OFFLINE_MAX_DOCUMENT_BYTES,
   fetchImpl = globalThis.fetch,
   httpGet = null,
   extractor = null,
@@ -423,6 +506,7 @@ export async function refreshOpenProcurementDocuments({
       const rfxRows = await loadRfxRows({ rfxDumpPath, fetchImpl });
       for (let offset = 0; offset < rfpIds.length; offset += MAX_TARGET_RFX_IDS) {
         const batch = rfpIds.slice(offset, offset + MAX_TARGET_RFX_IDS);
+        process.stderr.write(`observe passport batch ${offset + 1}-${offset + batch.length}/${rfpIds.length}: ${batch.join(",")}\n`);
         const batchResult = await observeNavigatorRfxDocuments({
           targetRfpIds: batch,
           rfxRows,
@@ -434,6 +518,7 @@ export async function refreshOpenProcurementDocuments({
           pdfLibraryVersion: resolvedPdfLibraryVersion,
           ontologyVersion: DEFAULT_ONTOLOGY_VERSION,
           rulesVersion: DEFAULT_RULES_VERSION,
+          maxDocumentBytes,
         });
         for (const [rfpId, shard] of batchResult.shards) {
           if (Array.isArray(shard?.rows) && shard.rows.length > 0) {
@@ -458,6 +543,7 @@ export async function refreshOpenProcurementDocuments({
           pdfLibraryVersion: resolvedPdfLibraryVersion,
           ontologyVersion: DEFAULT_ONTOLOGY_VERSION,
           rulesVersion: DEFAULT_RULES_VERSION,
+          maxDocumentBytes,
         });
         for (const [shardId, shard] of crResult.shards) {
           if (Array.isArray(shard?.rows) && shard.rows.length > 0) {

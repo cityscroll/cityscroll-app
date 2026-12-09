@@ -9,7 +9,7 @@
     "title": "85727B0028-B2700016 - Hot Asphalt Paving Mixes-City Truck Pick-Up - DOT",
     "agency": "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE",
     "navigator_url": "https://passport.cityofnewyork.us/page.aspx/en/bpm/process_manage_extranet/38356",
-    "observed_at": "2026-12-08T21:48:54.309Z"
+    "observed_at": "2026-12-09T12:58:22.750Z"
   },
   "observation": {
     "access_mode": "anonymous-direct-http",
@@ -21,9 +21,9 @@
       "final_url": "https://passport.cityofnewyork.us/page.aspx/en/bpm/process_manage_extranet/38356",
       "status": 200,
       "bytes": 190228,
-      "sha256": "a06dd091286cbd25ab9550810e3851770c919b2e17067732526c83b6a32d32ad",
-      "requested_at": "2026-12-08T21:48:53.798Z",
-      "retrieved_at": "2026-12-08T21:48:54.309Z",
+      "sha256": "1dcf73d103bd390e4005a3c61752536d809a5a59bd1ee34e853890d62bdbecdf",
+      "requested_at": "2026-12-09T12:58:22.222Z",
+      "retrieved_at": "2026-12-09T12:58:22.750Z",
       "pdf_library_version": null
     }
   },
@@ -35,7 +35,7 @@
       "sha256": "f7ad5558227b4c011cffb25cbe50bf9be2a37746392bcfb7c248e9982a404374",
       "bytes": 2406468,
       "content_type": "application/pdf;charset=UTF-8",
-      "acquired_at": "2026-12-08T21:48:54.772Z",
+      "acquired_at": "2026-12-09T12:58:23.206Z",
       "access_mode": "anonymous-direct-http",
       "raw_object_path": "warehouse/raw/passport-navigator/documents/f7ad5558227b4c011cffb25cbe50bf9be2a37746392bcfb7c248e9982a404374.pdf",
       "page_count": 162,
@@ -46,7 +46,7 @@
         "extractor": "seqra_document_page_extract.py.v1",
         "pdf_library": "pdftotext 26.12.0",
         "ontology_version": "procurement-documents.v1",
-        "rules_version": "navigator_rfx_document_facts.v2"
+        "rules_version": "navigator_rfx_document_facts.v3"
       },
       "extractions": [
         {
@@ -61,48 +61,179 @@
           "pages_with_text": 162,
           "ocr_required_pages": [],
           "extracted_at": "2026-12-08T19:57:16.410Z"
-        }
-      ],
-      "recognized_template": null,
-      "roles": [],
-      "standing": null,
-      "evidence_role": null,
-      "standing_label": null,
-      "container": false,
-      "unsectioned_pages": [],
-      "sections": [],
-      "events": [],
-      "facts": [],
-      "abstentions": [
+        },
         {
-          "id": "unrecognized-template",
-          "pdf_page": null,
-          "reason": "document template is not recognized; no positive facts emitted",
-          "creates_task": false,
-          "excerpt": null,
-          "excerpt_sha256": null
+          "extraction_key": {
+            "sha256": "f7ad5558227b4c011cffb25cbe50bf9be2a37746392bcfb7c248e9982a404374",
+            "extractor": "seqra_document_page_extract.py.v1",
+            "pdf_library": "pdftotext 26.12.0",
+            "ontology_version": "procurement-documents.v1",
+            "rules_version": "navigator_rfx_document_facts.v3"
+          },
+          "page_count": 162,
+          "pages_with_text": 162,
+          "ocr_required_pages": [],
+          "extracted_at": "2026-12-09T12:58:23.206Z"
         }
       ],
+      "recognized_template": "nyc_solicitation_clauses.v1",
+      "roles": [
+        "bid_form",
+        "bond_insurance",
+        "event_notice",
+        "pricing_schedule",
+        "solicitation_instructions"
+      ],
+      "standing": "solicitation",
+      "evidence_role": "solicitation_scope",
+      "standing_label": "advertised",
+      "container": true,
+      "unsectioned_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "sections": [
+        {
+          "id": "notice-to-bidders",
+          "label": "Notice to bidders",
+          "roles": [
+            "solicitation_instructions"
+          ],
+          "standing": "solicitation",
+          "pdf_pages": [
+            14,
+            27
+          ],
+          "anchor": "NOTICE TO BIDDERS"
+        },
+        {
+          "id": "bid-form",
+          "label": "Bid form and certifications",
+          "roles": [
+            "bid_form"
+          ],
+          "standing": "solicitation",
+          "pdf_pages": [
+            28,
+            99
+          ],
+          "anchor": "BIDDER'S CERTIFICATE"
+        },
+        {
+          "id": "information-for-bidders",
+          "label": "Information / instructions for bidders",
+          "roles": [
+            "solicitation_instructions"
+          ],
+          "standing": "solicitation",
+          "pdf_pages": [
+            100,
+            162
+          ],
+          "anchor": "INSTRUCTIONS TO BIDDERS"
+        }
+      ],
+      "events": [],
+      "facts": [
+        {
+          "id": "questions-deadline",
+          "role": "event_notice",
+          "subject": "Questions / RFI deadline",
+          "applicability": "required",
+          "value": "SEVEN (7) BUSINESS DAYS PRIOR TO THE BID OPENING DATE",
+          "basis": "verbatim question submission deadline",
+          "condition": null,
+          "pdf_page": 34,
+          "locator": "generic_questions_deadline",
+          "excerpt": "QUESTIONS MUST BE RECEIVED NO LATER THAN SEVEN (7) BUSINESS DAYS PRIOR TO THE BID OPENING DATE.",
+          "excerpt_sha256": "d77e19fc3962db0aaf979c29375f99a342ce0cd9247ff01a43ee01374d427bf4"
+        },
+        {
+          "id": "insurance-commercial-general-liability",
+          "role": "bond_insurance",
+          "subject": "Commercial General Liability",
+          "applicability": "required",
+          "value": "$1,000,000.00 per occurrence",
+          "basis": "verbatim Schedule A checked insurance requirement",
+          "condition": null,
+          "pdf_page": 153,
+          "locator": "generic_insurance_commercial_general_liability",
+          "excerpt": "■ Commercial General Liability § 3(A) $1,000,000.00 per occurrence",
+          "excerpt_sha256": "a26e7a390b72af4fdfa35e52eed4093fffd1b20f64c8b79dc74fb0a2a8770407"
+        },
+        {
+          "id": "insurance-workers-compensation",
+          "role": "bond_insurance",
+          "subject": "Workers’ Compensation",
+          "applicability": "required",
+          "value": "Statutory",
+          "basis": "verbatim Schedule A checked insurance requirement",
+          "condition": null,
+          "pdf_page": 153,
+          "locator": "generic_insurance_workers_compensation",
+          "excerpt": "■ Workers’ Compensation §2 Statutory amounts",
+          "excerpt_sha256": "3e9708e03906a45ca5abe90ffdc6ba11e3dfcd44cf82cd5a8f20b65dea3ee7f5"
+        },
+        {
+          "id": "liquidated-damages",
+          "role": "pricing_schedule",
+          "subject": "Liquidated damages",
+          "applicability": "conditional",
+          "value": "$100 per day for each day that the Contractor fails to identify a subcontractor along with t",
+          "basis": "verbatim liquidated damages rate",
+          "condition": "Assessed on delay or unexcused non-performance",
+          "pdf_page": 15,
+          "locator": "generic_liquidated_damages",
+          "excerpt": "liquidated damages in the amount of $100 per day for each day that the Contractor fails to identify a subcontractor along with t",
+          "excerpt_sha256": "a0b6fabc0ead384b2b2bc9f31a71d7530d80a4819df3a40c9bf57c9225a880ee"
+        }
+      ],
+      "abstentions": [],
       "reading_receipt": {
-        "rules_version": "navigator_rfx_document_facts.v2",
+        "rules_version": "navigator_rfx_document_facts.v3",
         "ontology_version": "procurement_document_facts.v1",
-        "cache_key": "[\"f7ad5558227b4c011cffb25cbe50bf9be2a37746392bcfb7c248e9982a404374\",\"seqra_document_page_extract.py.v1\",\"pdftotext 26.12.0\",\"procurement-documents.v1\",\"procurement_document_facts.v1\",\"navigator_rfx_document_facts.v2\"]",
+        "cache_key": "[\"f7ad5558227b4c011cffb25cbe50bf9be2a37746392bcfb7c248e9982a404374\",\"seqra_document_page_extract.py.v1\",\"pdftotext 26.12.0\",\"procurement-documents.v1\",\"procurement_document_facts.v1\",\"navigator_rfx_document_facts.v3\"]",
         "cache_hit": false,
-        "latency_ms": 65.08654200000456,
-        "stored_bytes": 371,
-        "projection_bytes": 371,
+        "latency_ms": 68.92233400000259,
+        "stored_bytes": 2913,
+        "projection_bytes": 2913,
         "model_calls": 0,
         "ocr_pages_selected": 0,
-        "section_count": 0,
+        "section_count": 3,
         "event_count": 0,
-        "fact_count": 0,
-        "abstention_count": 1,
+        "fact_count": 4,
+        "abstention_count": 0,
         "per_role": [
           {
-            "role": "unclassified",
-            "fact_count": 0,
+            "role": "bond_insurance",
+            "fact_count": 2,
+            "required_count": 2,
+            "abstention_count": 0,
+            "denominator": 2
+          },
+          {
+            "role": "event_notice",
+            "fact_count": 1,
+            "required_count": 1,
+            "abstention_count": 0,
+            "denominator": 1
+          },
+          {
+            "role": "pricing_schedule",
+            "fact_count": 1,
             "required_count": 0,
-            "abstention_count": 1,
+            "abstention_count": 0,
             "denominator": 1
           }
         ]
@@ -114,8 +245,8 @@
         "status": 200,
         "bytes": 2406468,
         "sha256": "f7ad5558227b4c011cffb25cbe50bf9be2a37746392bcfb7c248e9982a404374",
-        "requested_at": "2026-12-08T21:48:54.310Z",
-        "retrieved_at": "2026-12-08T21:48:54.772Z",
+        "requested_at": "2026-12-09T12:58:22.751Z",
+        "retrieved_at": "2026-12-09T12:58:23.206Z",
         "pdf_library_version": "pdftotext 26.12.0"
       }
     },
@@ -126,7 +257,7 @@
       "sha256": "fecfe07075be2ca16d6b94b66be2967e1edeb15a54e6e311f2c82f07a9ec8f80",
       "bytes": 189482,
       "content_type": "application/pdf;charset=UTF-8",
-      "acquired_at": "2026-12-08T21:48:55.077Z",
+      "acquired_at": "2026-12-09T12:58:23.773Z",
       "access_mode": "anonymous-direct-http",
       "raw_object_path": "warehouse/raw/passport-navigator/documents/fecfe07075be2ca16d6b94b66be2967e1edeb15a54e6e311f2c82f07a9ec8f80.pdf",
       "page_count": 1,
@@ -137,7 +268,7 @@
         "extractor": "seqra_document_page_extract.py.v1",
         "pdf_library": "pdftotext 26.12.0",
         "ontology_version": "procurement-documents.v1",
-        "rules_version": "navigator_rfx_document_facts.v2"
+        "rules_version": "navigator_rfx_document_facts.v3"
       },
       "extractions": [
         {
@@ -152,6 +283,19 @@
           "pages_with_text": 1,
           "ocr_required_pages": [],
           "extracted_at": "2026-12-08T19:57:16.999Z"
+        },
+        {
+          "extraction_key": {
+            "sha256": "fecfe07075be2ca16d6b94b66be2967e1edeb15a54e6e311f2c82f07a9ec8f80",
+            "extractor": "seqra_document_page_extract.py.v1",
+            "pdf_library": "pdftotext 26.12.0",
+            "ontology_version": "procurement-documents.v1",
+            "rules_version": "navigator_rfx_document_facts.v3"
+          },
+          "page_count": 1,
+          "pages_with_text": 1,
+          "ocr_required_pages": [],
+          "extracted_at": "2026-12-09T12:58:23.773Z"
         }
       ],
       "recognized_template": null,
@@ -175,11 +319,11 @@
         }
       ],
       "reading_receipt": {
-        "rules_version": "navigator_rfx_document_facts.v2",
+        "rules_version": "navigator_rfx_document_facts.v3",
         "ontology_version": "procurement_document_facts.v1",
-        "cache_key": "[\"fecfe07075be2ca16d6b94b66be2967e1edeb15a54e6e311f2c82f07a9ec8f80\",\"seqra_document_page_extract.py.v1\",\"pdftotext 26.12.0\",\"procurement-documents.v1\",\"procurement_document_facts.v1\",\"navigator_rfx_document_facts.v2\"]",
+        "cache_key": "[\"fecfe07075be2ca16d6b94b66be2967e1edeb15a54e6e311f2c82f07a9ec8f80\",\"seqra_document_page_extract.py.v1\",\"pdftotext 26.12.0\",\"procurement-documents.v1\",\"procurement_document_facts.v1\",\"navigator_rfx_document_facts.v3\"]",
         "cache_hit": false,
-        "latency_ms": 0.4554589999897871,
+        "latency_ms": 0.5039999999571592,
         "stored_bytes": 371,
         "projection_bytes": 371,
         "model_calls": 0,
@@ -205,8 +349,8 @@
         "status": 200,
         "bytes": 189482,
         "sha256": "fecfe07075be2ca16d6b94b66be2967e1edeb15a54e6e311f2c82f07a9ec8f80",
-        "requested_at": "2026-12-08T21:48:54.878Z",
-        "retrieved_at": "2026-12-08T21:48:55.077Z",
+        "requested_at": "2026-12-09T12:58:23.621Z",
+        "retrieved_at": "2026-12-09T12:58:23.773Z",
         "pdf_library_version": "pdftotext 26.12.0"
       }
     },
@@ -217,7 +361,7 @@
       "sha256": "82e49fdd59200ce94e32709cd481e5cdc9c6bb9789077c50df4c0f3e657a903b",
       "bytes": 115075,
       "content_type": "application/pdf;charset=UTF-8",
-      "acquired_at": "2026-12-08T21:48:55.223Z",
+      "acquired_at": "2026-12-09T12:58:24.027Z",
       "access_mode": "anonymous-direct-http",
       "raw_object_path": "warehouse/raw/passport-navigator/documents/82e49fdd59200ce94e32709cd481e5cdc9c6bb9789077c50df4c0f3e657a903b.pdf",
       "page_count": 5,
@@ -228,7 +372,7 @@
         "extractor": "seqra_document_page_extract.py.v1",
         "pdf_library": "pdftotext 26.12.0",
         "ontology_version": "procurement-documents.v1",
-        "rules_version": "navigator_rfx_document_facts.v2"
+        "rules_version": "navigator_rfx_document_facts.v3"
       },
       "extractions": [
         {
@@ -243,6 +387,19 @@
           "pages_with_text": 5,
           "ocr_required_pages": [],
           "extracted_at": "2026-12-08T19:57:17.275Z"
+        },
+        {
+          "extraction_key": {
+            "sha256": "82e49fdd59200ce94e32709cd481e5cdc9c6bb9789077c50df4c0f3e657a903b",
+            "extractor": "seqra_document_page_extract.py.v1",
+            "pdf_library": "pdftotext 26.12.0",
+            "ontology_version": "procurement-documents.v1",
+            "rules_version": "navigator_rfx_document_facts.v3"
+          },
+          "page_count": 5,
+          "pages_with_text": 5,
+          "ocr_required_pages": [],
+          "extracted_at": "2026-12-09T12:58:24.027Z"
         }
       ],
       "recognized_template": null,
@@ -266,11 +423,11 @@
         }
       ],
       "reading_receipt": {
-        "rules_version": "navigator_rfx_document_facts.v2",
+        "rules_version": "navigator_rfx_document_facts.v3",
         "ontology_version": "procurement_document_facts.v1",
-        "cache_key": "[\"82e49fdd59200ce94e32709cd481e5cdc9c6bb9789077c50df4c0f3e657a903b\",\"seqra_document_page_extract.py.v1\",\"pdftotext 26.12.0\",\"procurement-documents.v1\",\"procurement_document_facts.v1\",\"navigator_rfx_document_facts.v2\"]",
+        "cache_key": "[\"82e49fdd59200ce94e32709cd481e5cdc9c6bb9789077c50df4c0f3e657a903b\",\"seqra_document_page_extract.py.v1\",\"pdftotext 26.12.0\",\"procurement-documents.v1\",\"procurement_document_facts.v1\",\"navigator_rfx_document_facts.v3\"]",
         "cache_hit": false,
-        "latency_ms": 3.1350839999940945,
+        "latency_ms": 1.7502089999616146,
         "stored_bytes": 371,
         "projection_bytes": 371,
         "model_calls": 0,
@@ -296,8 +453,8 @@
         "status": 200,
         "bytes": 115075,
         "sha256": "82e49fdd59200ce94e32709cd481e5cdc9c6bb9789077c50df4c0f3e657a903b",
-        "requested_at": "2026-12-08T21:48:55.080Z",
-        "retrieved_at": "2026-12-08T21:48:55.223Z",
+        "requested_at": "2026-12-09T12:58:23.901Z",
+        "retrieved_at": "2026-12-09T12:58:24.027Z",
         "pdf_library_version": "pdftotext 26.12.0"
       }
     }

@@ -330,6 +330,11 @@ test("refreshOpenProcurementDocuments observes and publishes City Record direct 
 
     const pub = readProcurementDocumentPublication(siteDataDir);
     assert.equal(pub.manifest.subjects["notice:20261299099"]?.rfp_id, "cr-20261299099");
+    const digest = pub.manifest.subject_digests?.["notice:20261299099"];
+    assert.ok(digest, "must emit compact subject_digests entry");
+    assert.equal(digest.mwbe_goal_pct, 20);
+    assert.equal(digest.submission_channel, "PASSPort");
+    assert.equal(digest.facts_count, 2);
     const crShard = pub.shards.find((item) => item.entry.rfp_id === "cr-20261299099");
     assert.ok(crShard);
     assert.equal(crShard.entry.path, "procurement_documents/cr-20261299099.json");

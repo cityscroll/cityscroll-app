@@ -9,14 +9,131 @@
 import { EVIDENCE_ROLES, STANDING_LABELS } from "../../site/procurement_contract_substance_contract.mjs";
 import { sha256Hex } from "./document_processing.mjs";
 
-export const NAVIGATOR_DOCUMENT_FACTS_VERSION = "navigator_rfx_document_facts.v2";
+export const NAVIGATOR_DOCUMENT_FACTS_VERSION = "navigator_rfx_document_facts.v3";
 export const NAVIGATOR_DOCUMENT_FACTS_ONTOLOGY_VERSION = "procurement_document_facts.v1";
 
 const CONTRACT_TEMPLATE = "parks_supply_service_contract.v7-3-25";
 const OPENING_TEMPLATE = "parks_bid_opening_notice.v1";
 export const GENERIC_SOLICITATION_TEMPLATE = "nyc_solicitation_clauses.v1";
 const ADDENDUM_LABEL = /\baddendum\s*#?\s*([1-9]\d{0,3})\b/i;
+const AMENDMENT_LABEL = /\b(?:addendum|postponement|question\s*(?:and|&|-)\s*answer|question\s+responses?|q\s*&\s*a)\b/i;
 const TOC_LEADER = /(?:\.{4,}|(?:\.\s){4,})/;
+
+const MONTHS = Object.freeze({
+  january: 1, jan: 1, february: 2, feb: 2, march: 3, mar: 3, april: 4, apr: 4,
+  may: 5, june: 6, jun: 6, july: 7, jul: 7, august: 8, aug: 8,
+  september: 9, sep: 9, sept: 9, october: 10, oct: 10, november: 11, nov: 11, december: 12, dec: 12,
+});
+
+function parseLocalDate(raw) {
+  const text = String(raw || "").trim();
+  const slash = /^(\d{1,2})\/(\d{1,2})\/(20\d{2})$/.exec(text);
+  if (slash) {
+    const month = Number(slash[1]);
+    const day = Number(slash[2]);
+    const year = Number(slash[3]);
+    if (month >= 1 && month <= 12 && day >= 1 && day <= 31) {
+      return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+    }
+  }
+  const named = /^([A-Za-z]+)\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(20\d{2})$/.exec(text);
+  if (named) {
+    const month = MONTHS[named[1].toLowerCase()];
+    const day = Number(named[2]);
+    const year = Number(named[3]);
+    if (month && day >= 1 && day <= 31) {
+      return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+    }
+  }
+  return null;
+}
+
+function parseLocalTime(raw) {
+  const match = /^(\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?)$/i.exec(String(raw || "").trim());
+  if (!match) return null;
+  let hour = Number(match[1]);
+  const minute = Number(match[2] ?? "0");
+  const isPm = match[3].toLowerCase().startsWith("p");
+  if (hour < 1 || hour > 12 || minute < 0 || minute > 59) return null;
+  if (isPm) hour = hour === 12 ? 12 : hour + 12;
+  else hour = hour === 12 ? 0 : hour;
+  return `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}:00`;
+}
+
+function toLocalStamp(dateRaw, timeRaw) {
+  const day = parseLocalDate(dateRaw);
+  const time = parseLocalTime(timeRaw);
+  return day && time ? `${day}T${time}` : null;
+}
+
+const DATE_TOKEN = "(?:\\d{1,2}\\/\\d{1,2}\\/20\\d{2}|(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\\.?\\s+\\d{1,2}(?:st|nd|rd|th)?,?\\s+20\\d{2})";
+const TIME_TOKEN = "\\d{1,2}(?::\\d{2})?\\s*(?:A\\.?M\\.?|P\\.?M\\.?)";
+
+const GENERIC_EVENT_RULES = Object.freeze([
+  {
+    id: "pre-bid-conference",
+    type: "pre_bid_conference",
+    pattern: new RegExp(`(?:A\\s+)?(?:mandatory\\s+|optional\\s+)?Pre-?(?:Bid|Proposal)\\s+Conference\\s+(?:will\\s+take\\s+place|will\\s+be\\s+held|is\\s+scheduled)[^.\\n]{0,80}?\\bon\\s+(${DATE_TOKEN})\\s+at\\s+(${TIME_TOKEN})[^.\\n]{0,120}\\.?`, "i"),
+    dateGroup: 1,
+    timeGroup: 2,
+    modeOf(match) {
+      const text = match[0];
+      const parts = [];
+      if (/\bmandatory\b/i.test(text)) parts.push("mandatory");
+      else if (/\boptional\b/i.test(text)) parts.push("optional");
+      if (/microsoft\s+teams/i.test(text)) parts.push("remote (Microsoft Teams)");
+      return parts.length ? parts.join("; ") : null;
+    },
+  },
+  {
+    id: "site-visit",
+    type: "site_visit",
+    pattern: new RegExp(`(?:A\\s+)?(?:mandatory\\s+|optional\\s+)?Site\\s+Visit\\s+(?:will\\s+take\\s+place|will\\s+be\\s+held|is\\s+scheduled)[^.\\n]{0,80}?\\bon\\s+(${DATE_TOKEN})\\s+at\\s+(${TIME_TOKEN})[^.\\n]{0,120}\\.?`, "i"),
+    dateGroup: 1,
+    timeGroup: 2,
+    modeOf(match) {
+      const text = match[0];
+      if (/\bmandatory\b/i.test(text)) return "mandatory";
+      if (/\boptional\b/i.test(text)) return "optional";
+      return null;
+    },
+  },
+  {
+    id: "questions-deadline",
+    type: "questions_deadline",
+    pattern: new RegExp(`(?:Questions|RFIs?)\\s+(?:must\\s+be\\s+(?:submitted|received)|are\\s+due)[^.\\n]{0,60}?(?:by|on|before)\\s+(${DATE_TOKEN})\\s+(?:at|by)\\s+(${TIME_TOKEN})[^.\\n]{0,80}\\.?`, "i"),
+    dateGroup: 1,
+    timeGroup: 2,
+    modeOf: () => null,
+  },
+  {
+    id: "response-deadline",
+    type: "response_deadline",
+    pattern: new RegExp(`(?:bid\\s+due\\s+date[^.\\n]{0,60}?extended\\s+to\\s+(${DATE_TOKEN})[^\\n]{0,120}?due(?:\\s+electronically)?\\s+(?:at|by)\\s+(${TIME_TOKEN})[^.\\n]{0,60}\\.?|Bid\\s+date\\s+is\\s+(${DATE_TOKEN})\\.\\s*Bid\\s+due\\s+is\\s+by\\s+(${TIME_TOKEN})[^.\\n]{0,60}\\.?)`, "i"),
+    dateGroup: [1, 3],
+    timeGroup: [2, 4],
+    modeOf: (match) => (/PASSPort/i.test(match[0]) ? "electronic via PASSPort" : null),
+  },
+  {
+    id: "bid-opening",
+    type: "bid_opening",
+    pattern: new RegExp(`(?:attend\\s+the\\s+bid\\s+opening\\s+by\\s+way\\s+of\\s+Microsoft\\s+Teams\\s+at\\s+(${TIME_TOKEN})(?:\\s*E[SD]T)?\\s+on\\s+(${DATE_TOKEN})[^.\\n]{0,40}\\.?|Bid\\s+Opening\\s+has\\s+been\\s+extended\\s+to\\s+(${DATE_TOKEN})\\s+at\\s+(${TIME_TOKEN})[^.\\n]{0,60}\\.?|Bid\\s+Opening\\s+Date:\\s*(${DATE_TOKEN})\\s+Time:\\s*(${TIME_TOKEN})[^.\\n]{0,40})`, "i"),
+    dateGroup: [2, 3, 5],
+    timeGroup: [1, 4, 6],
+    modeOf: (match) => (/microsoft\s+teams/i.test(match[0]) ? "remote (Microsoft Teams)" : null),
+  },
+]);
+
+const GENERIC_SECTION_PATTERNS = Object.freeze([
+  ["notice-to-bidders", "Notice to bidders", ["solicitation_instructions"], "solicitation", /(?:^|\b)(?:ELECTRONIC\s+BIDDING\s+NOTICE|NOTICE\s+TO\s+BIDDERS(?::|\b))/],
+  ["information-for-bidders", "Information / instructions for bidders", ["solicitation_instructions"], "solicitation", /\b(?:INFORMATION\s+FOR\s+BIDDERS|INSTRUCTIONS\s+TO\s+(?:BIDDERS|PROPOSERS)|INSTRUCTIONS\s+FOR\s+RESPONDING)\b/],
+  ["schedule-a", "Schedule A: contract requirements and insurance", ["bond_insurance", "scope_specification"], "solicitation", /\bSCHEDULE\s+A\b[\s\S]{0,120}\b(?:REFERENCE\s+ITEM\s+REQUIREMENTS|TYPES\s+OF\s+INSURANCE|GENERAL\s+CONDITIONS\s+TO\s+CONSTRUCTION)\b/],
+  ["schedule-b", "Schedule B: M/WBE participation plan", ["participation_plan"], "solicitation", /\bSCHEDULE\s+B\b[\s\S]{0,80}\b(?:M\/WBE\s+(?:UTILIZATION\s+PLAN|PARTICIPATION\s+GOALS)|PART\s+1)\b/],
+  ["bid-form", "Bid form and certifications", ["bid_form"], "solicitation", /\b(?:PART\s+I\s*[–—-]\s*BID\s+BOOK|BID\s+FORM|BIDDER['’]S\s+CERTIFICATE)\b/],
+  ["scope-specifications", "Specifications and scope of work", ["scope_specification"], "solicitation", /\b(?:GENERAL\s+SPECIFICATIONS|DETAILED\s+SPECIFICATIONS|SECTION\s+II[:\s]+SCOPE\s+OF\s+(?:SERVICES|WORK))\b/],
+  ["agreement", "Contract agreement / Appendix A", ["proposed_agreement"], "proposed", /\b(?:STANDARD\s+(?:CONSTRUCTION|SUPPLY\s+AND\s+SERVICE)\s+CONTRACT|APPENDIX\s+A\s+GENERAL\s+PROVISIONS)\b/],
+  ["prevailing-wage-schedule", "Prevailing wage schedule", ["labor_compliance"], "solicitation", /\b(?:PREVAILING\s+WAGE\s+SCHEDULE|LABOR\s+LAW\s+ARTICLE\s+8\s*[-–—]\s*NYC\s+PUBLIC\s+WORKS)\b/],
+]);
 
 /**
  * High-precision verbatim clause matchers for general NYC solicitation PDFs
@@ -82,18 +199,215 @@ const GENERIC_CLAUSE_RULES = Object.freeze([
     applicability: "required",
     basis: "verbatim PASSPort submission instruction",
     condition: null,
-    pattern: /(?:all\s+)?(?:bids?|proposals?|responses?)\s+(?:must|shall|are to)\s+be\s+submitted\s+(?:electronically\s+)?(?:via|through|in)\s+PASSPort\b[^.\n]{0,160}[.!]/i,
-    valueOf: () => "Submit via PASSPort",
+    pattern: /(?:(?:all\s+)?(?:bids?|proposals?|responses?)\s+(?:must|shall|are to)\s+be\s+submitted\s+(?:electronically\s+)?(?:via|through|in)\s+PASSPort\b[^.\n]{0,160}[.!]|BIDDERS\s+MUST\s+SUBMIT\s+THEIR\s+BIDS\s+ELECTRONICALLY\s+IN\s+PASSPORT[^.\n]{0,140}[.!]|PAPER\s+BID\s+SUBMISSIONS\s+ARE\s+NOT\s+ACCEPTABLE[^.\n]{0,140}\.)/i,
+    valueOf: () => "Submit via PASSPort (electronic only)",
+  },
+  {
+    id: "questions-channel",
+    role: "event_notice",
+    subject: "Where to ask questions",
+    applicability: "informational",
+    basis: "verbatim PASSPort Discussion with Buyer instruction",
+    condition: null,
+    pattern: /(?:All\s+questions\s+must\s+be\s+submitted\s+in\s+the\s+[“"]?Discussion\s+with\s+Buyer[”"]?\s+forum\s+in\s+PASSPort\.|Request\s+for\s+Information\s+\(RFI\)\s+should\s+be\s+submitted\s+electronically\s+via\s+Discussion\s+with\s+Buyer[^.\n]{0,80}\.)/i,
+    valueOf: () => "PASSPort “Discussion with Buyer” forum",
+  },
+  {
+    id: "questions-deadline",
+    role: "event_notice",
+    subject: "Questions / RFI deadline",
+    applicability: "required",
+    basis: "verbatim question submission deadline",
+    condition: null,
+    pattern: /QUESTIONS\s+MUST\s+BE\s+RECEIVED\s+NO\s+LATER\s+THAN\s+([^.\n]{5,90})\./i,
+    valueOf: (match) => match[1].trim(),
+  },
+  {
+    id: "bid-bond",
+    role: "bond_insurance",
+    subject: "Bid bond / bid security",
+    applicability: "required",
+    applicabilityOf(match) {
+      return /(?:\b0\s*%|\bN\/A\b|\bnot\s+required\b)/i.test(match[0]) ? "not_applicable" : "required";
+    },
+    basis: "verbatim bid security / bid bond clause",
+    condition: null,
+    pattern: /(?:Bid\s+Security\s+or\s+(\d{1,3})\s*%\s+of\s+Bid\s+Bid\s+Bond|A\s+Bid\s+Bond\s+or\s+a\s+Performance\s+Bond\s+is\s+not\s+required[^.\n]{0,80}\.?|Bid\s+Security\s+must\s+be\s+submitted\s+in\s+a\s+form\s+of\s+Bid\s+Bond[^.\n]{0,120}\.|Bid\s+Bond\s+[☒■]\s*N\/A|Bid\s+Bond\s+(\d{1,3})\s*%\s+of\s+(?:Total\s+)?Bid)/i,
+    valueOf(match) {
+      if (/(?:\b0\s*%|\bN\/A\b|\bnot\s+required\b)/i.test(match[0])) return "Not required (0% / N/A)";
+      const pct = match[1] || match[2];
+      return pct ? `${pct}% of Bid` : "Bid Bond or Certified Check required";
+    },
+  },
+  {
+    id: "performance-bond",
+    role: "bond_insurance",
+    subject: "Performance bond",
+    applicability: "required",
+    applicabilityOf(match) {
+      return /(?:\b0\s*%|\bN\/A\b|\bnot\s+required\b)/i.test(match[0]) ? "not_applicable" : "required";
+    },
+    basis: "verbatim Schedule A performance bond clause",
+    condition: null,
+    pattern: /(?:obtain\s+performance\s+bonds?\s+in\s+the\s+amount\s+(\d{1,3})\s*%\s+of\s+(?:Bid|Contract)|Performance\s+Bond\s+[☒■]\s*N\/A|Performance\s+Bond\s+(\d{1,3})\s*%\s+of\s+(?:Total\s+)?(?:Bid|Contract))/i,
+    valueOf(match) {
+      if (/(?:\b0\s*%|\bN\/A\b|\bnot\s+required\b)/i.test(match[0])) return "Not required (0% / N/A)";
+      const pct = match[1] || match[2];
+      return pct ? `${pct}% of Contract` : "Required";
+    },
+  },
+  {
+    id: "payment-bond",
+    role: "bond_insurance",
+    subject: "Payment bond",
+    applicability: "required",
+    applicabilityOf(match) {
+      return /(?:\b0\s*%|\bN\/A\b|\bnot\s+required\b)/i.test(match[0]) ? "not_applicable" : "required";
+    },
+    basis: "verbatim Schedule A payment bond clause",
+    condition: null,
+    pattern: /(?:obtain\s+payment\s+bonds?\s+in\s+the\s+amount\s+indicated\s+to\s+the\s+(\d{1,3})\s*%\s+of\s+(?:Bid|Contract)|Payment\s+Bond\s+[☒■]\s*N\/A|Payment\s+Bond\s+(\d{1,3})\s*%\s+of\s+(?:Total\s+)?(?:Bid|Contract))/i,
+    valueOf(match) {
+      if (/(?:\b0\s*%|\bN\/A\b|\bnot\s+required\b)/i.test(match[0])) return "Not required (0% / N/A)";
+      const pct = match[1] || match[2];
+      return pct ? `${pct}% of Contract` : "Required";
+    },
+  },
+  {
+    id: "insurance-commercial-general-liability",
+    role: "bond_insurance",
+    subject: "Commercial General Liability",
+    applicability: "required",
+    basis: "verbatim Schedule A checked insurance requirement",
+    condition: null,
+    pattern: /[■☒]\s*Commercial\s+General\s+Liability[^$\n]{0,60}(\$[\d,]+(?:\.\d{2})?\s+per\s+occurrence(?:\s+\$[\d,]+(?:\.\d{2})?\s+aggregate)?)/i,
+    valueOf: (match) => match[1].replace(/\s+/g, " ").trim(),
+  },
+  {
+    id: "insurance-workers-compensation",
+    role: "bond_insurance",
+    subject: "Workers’ Compensation",
+    applicability: "required",
+    basis: "verbatim Schedule A checked insurance requirement",
+    condition: null,
+    pattern: /[■☒]\s*Workers[’']?\s*Compensation\b[^.\n]{0,60}/i,
+    valueOf: () => "Statutory",
+  },
+  {
+    id: "insurance-commercial-auto-liability",
+    role: "bond_insurance",
+    subject: "Commercial Auto Liability",
+    applicability: "required",
+    basis: "verbatim Schedule A checked insurance requirement",
+    condition: null,
+    pattern: /[■☒]\s*Commercial\s+Auto(?:mobile)?\s+Liability\b[^.\n]{0,120}/i,
+    valueOf(match) {
+      const limit = /\$[\d,]+(?:\.\d{2})?[^.\n]{0,50}/i.exec(match[0]);
+      return limit ? limit[0].trim() : "Required per Schedule A";
+    },
+  },
+  {
+    id: "insurance-professional-liability",
+    role: "bond_insurance",
+    subject: "Professional Liability Insurance",
+    applicability: "required",
+    basis: "verbatim Schedule A checked insurance requirement",
+    condition: null,
+    pattern: /[■☒]\s*Professional\s+Liability\b[^.\n]{0,120}/i,
+    valueOf(match) {
+      const limit = /\$[\d,]+(?:\.\d{2})?[^.\n]{0,50}/i.exec(match[0]);
+      return limit ? limit[0].trim() : "Required per Schedule A";
+    },
+  },
+  {
+    id: "insurance-contractors-pollution-liability",
+    role: "bond_insurance",
+    subject: "Contractors Pollution Liability",
+    applicability: "required",
+    basis: "verbatim Schedule A checked insurance requirement",
+    condition: null,
+    pattern: /[■☒]\s*Contractors?['’]?\s+Pollution\s+Liability\b[^.\n]{0,120}/i,
+    valueOf(match) {
+      const limit = /\$[\d,]+(?:\.\d{2})?[^.\n]{0,50}/i.exec(match[0]);
+      return limit ? limit[0].trim() : "Required per Schedule A";
+    },
+  },
+  {
+    id: "retained-percentage",
+    role: "bond_insurance",
+    subject: "Retained percentage (retainage)",
+    applicability: "required",
+    applicabilityOf: (match) => (/\b0\s*%|\bN\/A\b/i.test(match[0]) ? "not_applicable" : "required"),
+    basis: "verbatim retainage clause",
+    condition: null,
+    pattern: /(?:Retained\s+Percentage\s+(\d{1,2})\s*%\s+of\s+(?:Voucher|Contract)|Retainage:\s*(\d{1,2})\s*%\s+of\s+the\s+voucher)/i,
+    valueOf: (match) => `${match[1] || match[2]}% of voucher`,
+  },
+  {
+    id: "maintenance-guaranty-security",
+    role: "bond_insurance",
+    subject: "Maintenance and guaranty security",
+    applicability: "required",
+    applicabilityOf: (match) => (/\b0\s*%|\bN\/A\b/i.test(match[0]) ? "not_applicable" : "required"),
+    basis: "verbatim Schedule A maintenance security clause",
+    condition: null,
+    pattern: /Maintenance\s+and\s+Guaranty\s+Security\s+(\d{1,2})\s*%\s+of\s+total\s+Contract\s+amount/i,
+    valueOf: (match) => `${match[1]}% of total Contract amount`,
+  },
+  {
+    id: "guaranty-period",
+    role: "bond_insurance",
+    subject: "Guaranty / warranty period",
+    applicability: "required",
+    basis: "verbatim Schedule A guaranty period",
+    condition: null,
+    pattern: /Guaranty\s+Period\s+(\d{1,2}\s+(?:Year|Month)\(?s?\)?)/i,
+    valueOf: (match) => match[1].trim(),
+  },
+  {
+    id: "partial-payment",
+    role: "pricing_schedule",
+    subject: "Partial payment",
+    applicability: "informational",
+    basis: "verbatim Schedule A partial payment clause",
+    condition: null,
+    pattern: /(?:Partial\s+Payment:\s*(will\s+(?:not\s+)?be\s+allowed)\.?|[X☒■]\s*(will\s+be\s+allowed)\s+Article\s+\d+\s+of\s+Agreement\s+Partial\s+Payment)/i,
+    valueOf: (match) => (match[1] || match[2]).trim(),
+  },
+  {
+    id: "liquidated-damages",
+    role: "pricing_schedule",
+    subject: "Liquidated damages",
+    applicability: "conditional",
+    basis: "verbatim liquidated damages rate",
+    condition: "Assessed on delay or unexcused non-performance",
+    pattern: /(?:Liquidated\s+Damages:\s*(\$\s*[\d,]+(?:\.\d{2})?[^.\n]{0,80})\.|liquidated\s+damages\s+in\s+the\s+amount\s+of\s+(\$\s*[\d,]+(?:\.\d{2})?\s+per\s+day[^.\n]{0,80})\.?)/i,
+    valueOf: (match) => (match[1] || match[2]).replace(/\s+/g, " ").trim(),
+  },
+  {
+    id: "subcontracting",
+    role: "scope_specification",
+    subject: "Subcontracting limit",
+    applicability: "conditional",
+    basis: "verbatim subcontracting cap",
+    condition: "Subject to agency approval",
+    pattern: /Sub-?contracting:\s*(not\s+to\s+exceed\s+\d{1,3}\s*%\s+of\s+the\s+contract\s+value)/i,
+    valueOf: (match) => match[1].trim(),
   },
   {
     id: "labor-law",
     role: "labor_compliance",
     subject: "Labor law and prevailing wage requirements",
     applicability: "required",
-    basis: "verbatim Labor Law clause",
+    applicabilityOf: (match) => (/not\s+subject\s+to\s+prevailing\s+wage/i.test(match[0]) ? "not_applicable" : "required"),
+    basis: "verbatim Labor Law / prevailing wage clause",
     condition: null,
-    pattern: /[^.\n]{0,80}\b(?:subject to|must comply with|governed by|shall pay|required under)\b[^.\n]{0,80}\bNew York\s+(?:State\s+)?Labor\s+Law\s*(?:§|Section)\s*(220|230)\b[^.\n]{0,120}\./i,
-    valueOf: (match) => `New York Labor Law § ${match[1]} (prevailing wage)`,
+    pattern: /(?:this\s+contract\s+is\s+not\s+subject\s+to\s+prevailing\s+wage\.|[^.\n]{0,80}\b(?:subject to|must comply with|governed by|shall pay|required under|pursuant to)\b[^.\n]{0,80}\b(?:New York\s+(?:State\s+)?)?Labor\s+Law\s*(?:§|Section)\s*(220|230)\b[^.\n]{0,100}\.|LABOR\s+LAW\s+ARTICLE\s+8\s*[-–—]\s*NYC\s+PUBLIC\s+WORKS)/i,
+    valueOf(match) {
+      if (/not\s+subject\s+to\s+prevailing\s+wage/i.test(match[0])) return "Not subject to prevailing wage";
+      if (/ARTICLE\s+8/i.test(match[0])) return "New York Labor Law Article 8 / § 220 (prevailing wage)";
+      return `New York Labor Law § ${match[1]} (prevailing wage)`;
+    },
   },
   {
     id: "addendum-review",
@@ -112,7 +426,7 @@ const GENERIC_CLAUSE_RULES = Object.freeze([
     applicability: "informational",
     basis: "verbatim basis-for-award clause",
     condition: null,
-    pattern: /(?:THE\s+)?AWARD\s+(?:FOR\s+THIS\s+SOLICITATION\s+)?WILL\s+BE\s+MADE\s+TO\s+THE\s+LOWEST\s+(?:RESPONSIVE\s+AND\s+RESPONSIBLE|RESPONSIBLE\s+AND\s+RESPONSIVE)\s+BIDDER[^.\n]{0,120}\./i,
+    pattern: /(?:(?:THE\s+)?AWARD\s+(?:FOR\s+THIS\s+SOLICITATION\s+)?WILL\s+BE\s+MADE\s+(?:TO|[B]ASED\s+ON)\s+THE\s+LOWEST\s+(?:RESPONSIVE\s+AND\s+RESPONSIBLE|RESPONSIBLE\s+AND\s+RESPONSIVE|RESPONSIVE)\s+BIDDER[^.\n]{0,120}\.)/i,
     valueOf: () => "Lowest responsive and responsible bidder",
   },
   {
@@ -122,8 +436,12 @@ const GENERIC_CLAUSE_RULES = Object.freeze([
     applicability: "required",
     basis: "verbatim contract performance period clause",
     condition: null,
-    pattern: /(?:THE\s+)?PERFORMANCE\s+PERIOD\s+OF\s+(?:THIS\s+)?CONTRACT\s+SHALL\s+BE:\s*FROM:\s*([A-Z]+\s+\d{1,2},\s+\d{4})\s+TO:\s*([A-Z]+\s+\d{1,2},\s+\d{4})/i,
-    valueOf: (match) => `${match[1]} to ${match[2]}`,
+    pattern: /(?:(?:THE\s+)?PERFORMANCE\s+PERIOD\s+OF\s+(?:THIS\s+)?CONTRACT\s+SHALL\s+BE:\s*FROM:\s*([A-Z]+\s+\d{1,2},\s+\d{4})\s+TO:\s*([A-Z]+\s+\d{1,2},\s+\d{4})|Period\s+of\s+Performance\s*\(term\s+of[^)]{0,40}\)?[^0-9\n]{0,40}[_\s]*(\d{1,4})[_\s]+(Consecutive\s+Calendar\s+Days|Calendar\s+Days|Year\(?s?\)?))/i,
+    valueOf(match) {
+      if (match[1] && match[2]) return `${match[1]} to ${match[2]}`;
+      if (match[3] && match[4]) return `${match[3]} ${match[4].trim()}`;
+      return null;
+    },
   },
 ]);
 
@@ -493,6 +811,75 @@ function meridianProjection(reading, index, pageCount) {
   };
 }
 
+function firstCaptured(match, groups) {
+  const list = Array.isArray(groups) ? groups : [groups];
+  for (const idx of list) {
+    if (match[idx]) return match[idx];
+  }
+  return null;
+}
+
+function extractGenericEvents(orderedPages) {
+  const events = [];
+  const seenIds = new Set();
+  for (const rule of GENERIC_EVENT_RULES) {
+    if (seenIds.has(rule.id)) continue;
+    for (const page of orderedPages) {
+      const match = rule.pattern.exec(page.normalized_text);
+      if (!match) continue;
+      const excerpt = match[0].trim();
+      if (!excerpt || TOC_LEADER.test(excerpt)) continue;
+      const local = toLocalStamp(firstCaptured(match, rule.dateGroup), firstCaptured(match, rule.timeGroup));
+      if (!local) continue;
+      seenIds.add(rule.id);
+      events.push(Object.freeze({
+        id: rule.id,
+        type: rule.type,
+        local,
+        timezone: "America/New_York",
+        mode: rule.modeOf ? rule.modeOf(match) : null,
+        pdf_page: page.page_number,
+        ...citation(excerpt),
+      }));
+      break;
+    }
+  }
+  return events;
+}
+
+function extractGenericSections(orderedPages, totalPages) {
+  if (totalPages < 10) return [];
+  const hits = [];
+  const seen = new Set();
+  for (const page of orderedPages) {
+    const text = page.normalized_text;
+    if (!text || TOC_LEADER.test(text)) continue;
+    const head = text.slice(0, 700);
+    for (const [id, label, roles, standing, pattern] of GENERIC_SECTION_PATTERNS) {
+      if (seen.has(id)) continue;
+      const match = pattern.exec(head);
+      if (!match) continue;
+      seen.add(id);
+      hits.push({ id, label, roles, standing, start: page.page_number, anchor: match[0].trim().slice(0, 80) });
+      break;
+    }
+  }
+  if (hits.length < 2) return [];
+  hits.sort((a, b) => a.start - b.start);
+  return hits.map((hit, idx) => {
+    const nextStart = hits[idx + 1]?.start;
+    const end = nextStart ? Math.max(hit.start, nextStart - 1) : totalPages;
+    return Object.freeze({
+      id: hit.id,
+      label: hit.label,
+      roles: Object.freeze(hit.roles),
+      standing: hit.standing,
+      pdf_pages: Object.freeze([hit.start, end]),
+      anchor: hit.anchor,
+    });
+  });
+}
+
 function genericSolicitationProjection({ document = {}, index, pageCount }) {
   const orderedPages = [...index.values()]
     .filter((page) => !page.ocr_required && page.normalized_text)
@@ -526,25 +913,34 @@ function genericSolicitationProjection({ document = {}, index, pageCount }) {
       break;
     }
   }
-  if (!facts.length) return null;
+  const events = extractGenericEvents(orderedPages);
+  const totalPages = Number.isInteger(pageCount) && pageCount > 0 ? pageCount : orderedPages.length;
+  const sections = extractGenericSections(orderedPages, totalPages);
+  if (!facts.length && !events.length && !sections.length) return null;
 
-  const addendumMatch = ADDENDUM_LABEL.exec(String(document?.label || ""));
-  const isAddendum = Boolean(addendumMatch);
-  const template = isAddendum
+  const label = String(document?.label || "");
+  const addendumMatch = ADDENDUM_LABEL.exec(label);
+  const isAmendment = Boolean(addendumMatch) || AMENDMENT_LABEL.test(label);
+  const template = addendumMatch
     ? `nyc_solicitation_addendum_${addendumMatch[1]}.v1`
     : GENERIC_SOLICITATION_TEMPLATE;
-  const totalPages = Number.isInteger(pageCount) && pageCount > 0 ? pageCount : orderedPages.length;
-  const unsectionedPages = Array.from({ length: totalPages }, (_, idx) => idx + 1);
+  const unsectionedPages = Array.from({ length: totalPages }, (_, idx) => idx + 1)
+    .filter((page) => !sections.some(({ pdf_pages: [first, last] }) => first <= page && page <= last));
+  const roles = new Set([
+    ...facts.map((fact) => fact.role),
+    ...sections.flatMap((section) => section.roles),
+    ...(events.length ? ["event_notice"] : []),
+  ]);
   return {
     recognized_template: template,
-    roles: Object.freeze([...new Set(facts.map((fact) => fact.role))].sort()),
+    roles: Object.freeze([...roles].sort()),
     standing: "solicitation",
-    evidence_role: isAddendum ? EVIDENCE_ROLES.AMENDMENT : EVIDENCE_ROLES.SOLICITATION_SCOPE,
-    standing_label: isAddendum ? STANDING_LABELS.AMENDED : STANDING_LABELS.ADVERTISED,
-    container: false,
+    evidence_role: isAmendment ? EVIDENCE_ROLES.AMENDMENT : EVIDENCE_ROLES.SOLICITATION_SCOPE,
+    standing_label: isAmendment ? STANDING_LABELS.AMENDED : STANDING_LABELS.ADVERTISED,
+    container: sections.length > 0,
     unsectioned_pages: Object.freeze(unsectionedPages),
-    sections: Object.freeze([]),
-    events: Object.freeze([]),
+    sections: Object.freeze(sections),
+    events: Object.freeze(events),
     facts: Object.freeze(facts),
     abstentions: Object.freeze([]),
   };
