@@ -180,7 +180,7 @@ test("Pages deploy retains and binds release-surface evidence", () => {
   assert.match(workflow, /if-no-files-found: warn/);
 });
 
-test("production Pages deploys automatically for every main push", () => {
+test("production Pages deploys automatically for every main push without blocking on unrelated live refreshes", () => {
   const workflow = read(".github/workflows/deploy-cloudflare-pages.yml");
   assert.match(workflow, /workflow_dispatch:/);
   assert.match(workflow, /^\s+push:\n\s+branches:\s*\[main\]/m);
@@ -189,7 +189,7 @@ test("production Pages deploys automatically for every main push", () => {
   assert.match(workflow, /GitHub Actions is the canonical production path/);
   assert.match(
     workflow,
-    /refresh-decision-outcomes:\s*\$\{\{\s*github\.event_name\s*==\s*'push'\s*\|\|\s*inputs\.refresh_decision_outcomes\s*\}\}/,
+    /refresh-decision-outcomes:\s*\$\{\{\s*github\.event_name\s*==\s*'schedule'\s*\|\|\s*inputs\.refresh_decision_outcomes\s*\}\}/,
   );
 });
 
@@ -199,7 +199,7 @@ test("production Pages deploys on a daily schedule that refreshes Contracts befo
   assert.match(workflow, /- cron:\s*"15 10 \* \* \*"/);
   assert.match(
     workflow,
-    /refresh-resident-snapshots:\s*\$\{\{\s*github\.event_name\s*==\s*'push'\s*\|\|\s*github\.event_name\s*==\s*'schedule'\s*\|\|\s*inputs\.refresh_resident_snapshots\s*\}\}/,
+    /refresh-resident-snapshots:\s*\$\{\{\s*github\.event_name\s*==\s*'schedule'\s*\|\|\s*inputs\.refresh_resident_snapshots\s*\}\}/,
   );
   const action = read(".github/actions/build-site/action.yml");
   assert.match(action, /refresh-resident-snapshots:/);
@@ -210,10 +210,10 @@ test("Contracts resident-snapshot refresh is a separate control from the existin
   const workflow = read(".github/workflows/deploy-cloudflare-pages.yml");
   assert.match(workflow, /refresh_decision_outcomes:/);
   assert.match(workflow, /refresh_resident_snapshots:/);
-  // The pre-existing decision-outcomes trigger keeps its exact original meaning.
+  // Scheduled runs and manual dispatches own live upstream refreshes; main pushes stay decoupled.
   assert.match(
     workflow,
-    /refresh-decision-outcomes:\s*\$\{\{\s*github\.event_name\s*==\s*'push'\s*\|\|\s*inputs\.refresh_decision_outcomes\s*\}\}/,
+    /refresh-decision-outcomes:\s*\$\{\{\s*github\.event_name\s*==\s*'schedule'\s*\|\|\s*inputs\.refresh_decision_outcomes\s*\}\}/,
   );
 });
 
