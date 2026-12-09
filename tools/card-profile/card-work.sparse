@@ -439,7 +439,10 @@
 /site/data/community_board_budget_requests_lookup.json
 /site/data/community_board_geography_lookup.json
 /site/data/community_board_meeting_index.json
-/site/data/community_board_meeting_index/
+/site/data/community_board_meeting_index/shard-000.json
+/site/data/community_board_meeting_index/shard-001.json
+/site/data/community_board_meeting_index/shard-002.json
+/site/data/community_board_meeting_index/shard-003.json
 /site/data/community_board_people.json
 /site/data/community_board_resolution_pilot.json
 /site/data/community_board_resolution_sources/
@@ -1104,6 +1107,7 @@
 /worker/ops-contract.v1.json
 /worker/package.json
 /worker/pnpm-lock.yaml
+/worker/rust/
 /worker/scripts/
 /worker/sql/
 /worker/src/account-page.mjs
