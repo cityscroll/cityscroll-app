@@ -80,6 +80,7 @@ function isNonPdfWithKnownSize(observation, fileName) {
 
 export function isCompleteObservation(entry) {
   if (!entry || typeof entry !== "object") return false;
+  if (entry.access_required === true) return true;
   if (entry.oversize === true) return true;
   if (!Number.isInteger(entry.size_bytes) || entry.size_bytes < 0) return false;
   if (isNonPdfWithKnownSize(entry, entry.filename)) return true;
@@ -89,6 +90,16 @@ export function isCompleteObservation(entry) {
     return Number.isInteger(entry.page_count) && entry.page_count >= 0;
   }
   return Boolean(entry.content_type);
+}
+
+function isLikelyLoginRedirectLocation(location) {
+  return /(?:\/Visitor\/LogIn|\/login\b|\/logon\b|\/signin\b)/i.test(String(location || ""));
+}
+
+function isLegacyCityRecordLoginStub(file) {
+  return String(file?.official_url || "").startsWith("https://a856-cityrecord.nyc.gov/Search/GetFile")
+    && file?.size_bytes === 185
+    && file?.page_state === "not_measured";
 }
 
 export function isFreshObservation(entry, { nowMs = Date.now(), maxAgeDays = DEFAULT_MAX_CACHE_AGE_DAYS } = {}) {
@@ -107,6 +118,19 @@ export function loadObservationsFromArtifact(artifactPath) {
     for (const entry of doc?.notices || []) {
       for (const file of entry?.coverage?.documents_listed?.data?.files || []) {
         if (!file?.document_id || !file?.official_url) continue;
+        if (isLegacyCityRecordLoginStub(file)) continue;
+        if (file.access_state === "login_required") {
+          map.set(String(file.document_id), {
+            document_id: String(file.document_id),
+            official_url: file.official_url,
+            observed_at: observedAt,
+            size_bytes: null,
+            content_type: null,
+            filename: file.name || null,
+            access_required: true,
+          });
+          continue;
+        }
         if (file.size_state !== "measured" && file.page_state !== "oversize") continue;
         const pageDone = file.page_state === "measured"
           || file.page_state === "not_applicable"
@@ -258,6 +282,7 @@ export async function observeListedFiles(artifact, log, {
         filename: cached.filename ?? null,
         ...(Number.isInteger(cached.page_count) ? { page_count: cached.page_count } : {}),
         ...(cached.oversize === true ? { oversize: true } : {}),
+        ...(cached.access_required === true ? { access_required: true } : {}),
       };
       reused += 1;
       continue;
@@ -268,17 +293,23 @@ export async function observeListedFiles(artifact, log, {
     fetched += 1;
     const reqHeaders = headersForUrl(file.official_url);
     const head = await fetchImpl(file.official_url, { method: "HEAD", redirect: "manual", headers: reqHeaders });
-    const declared = Number.parseInt(head.headers.get("content-length") || "", 10);
-    const observation = {
-      size_bytes: Number.isInteger(declared) && declared > 0 ? declared : null,
-      content_type: head.headers.get("content-type"),
-      filename: filenameFromDisposition(head.headers.get("content-disposition")),
-    };
+    const isRedirect = head.status >= 300 && head.status < 400;
+    const redirectLocation = isRedirect ? (head.headers.get("location") || "") : "";
+    const loginRequired = isRedirect && isLikelyLoginRedirectLocation(redirectLocation);
+    const declared = head.status === 200 ? Number.parseInt(head.headers.get("content-length") || "", 10) : Number.NaN;
+    const observation = loginRequired
+      ? { size_bytes: null, content_type: null, filename: null, access_required: true }
+      : {
+        size_bytes: head.status === 200 && Number.isInteger(declared) && declared > 0 ? declared : null,
+        content_type: head.status === 200 ? head.headers.get("content-type") : null,
+        filename: head.status === 200 ? filenameFromDisposition(head.headers.get("content-disposition")) : null,
+      };
     log.push({
       at: now().toISOString(), url: file.official_url, method: "HEAD", status: head.status,
       bytes: observation.size_bytes,
+      ...(loginRequired ? { access_required: true, location: redirectLocation } : {}),
     });
-    const declaredOversize = Number.isInteger(declared) && declared > MAX_DOCUMENT_BYTES;
+    const declaredOversize = head.status === 200 && Number.isInteger(declared) && declared > MAX_DOCUMENT_BYTES;
     if (head.status === 200 && !declaredOversize) {
       if (isNonPdfWithKnownSize(observation, file.name)) {
         skippedBodyNonPdf += 1;
@@ -298,6 +329,11 @@ export async function observeListedFiles(artifact, log, {
             if (read.bytes.subarray(0, 5).toString() === "%PDF-") observation.page_count = pdfPageCountImpl(read.bytes);
           }
         } else {
+          if (body.status >= 300 && body.status < 400 && isLikelyLoginRedirectLocation(body.headers.get("location") || "")) {
+            observation.size_bytes = null;
+            observation.content_type = null;
+            observation.access_required = true;
+          }
           log.push({ at: now().toISOString(), url: file.official_url, method: "GET", status: body.status, bytes: null });
         }
       }
@@ -305,7 +341,7 @@ export async function observeListedFiles(artifact, log, {
       observation.oversize = true;
     }
     observations[file.document_id] = observation;
-    if (head.status === 200 && isCompleteObservation(observation)) {
+    if ((head.status === 200 || loginRequired) && isCompleteObservation(observation)) {
       appendObservationRecord(cachePath, {
         document_id: String(file.document_id),
         official_url: file.official_url,

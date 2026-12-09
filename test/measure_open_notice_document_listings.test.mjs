@@ -292,3 +292,60 @@ test("loadObservationsFromArtifact seeds reusable observations directly from an 
     assert.equal(fetchedIds.includes(firstFile.official_url), false);
   });
 });
+
+test("observeListedFiles detects CROL 302 Visitor/LogIn redirect stubs and never records 185 bytes as measured", async () => {
+  await withTempDir("open-notice-crol-login", async (root) => {
+    const cachePath = path.join(root, "cache", "observations.jsonl");
+    const artifact = {
+      notices: [
+        {
+          coverage: {
+            documents_listed: {
+              data: {
+                files: [
+                  {
+                    document_id: "44900",
+                    name: "RFP 2886 - MWBE Utilization Plan Form",
+                    official_url: "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=6&requestId=20261112002&requestStatus=Current&documentId=44900",
+                  },
+                ],
+              },
+            },
+          },
+        },
+      ],
+    };
+    const fetchImpl = async () => new Response(null, {
+      status: 302,
+      headers: {
+        location: "/Visitor/LogIn?ReturnUrl=%2FSearch%2FGetFile",
+        "content-length": "185",
+        "content-type": "text/html; charset=utf-8",
+      },
+    });
+    const log = [];
+    const obs = await observeListedFiles(artifact, log, {
+      cachePath,
+      pauseMs: 0,
+      fetchImpl,
+      now: () => new Date("2026-12-09T19:00:00.000Z"),
+    });
+    assert.equal(obs["44900"].access_required, true);
+    assert.equal(obs["44900"].size_bytes, null);
+    const built = buildOpenNoticeDocumentListings({
+      notices: [{ request_id: "20261112002", pin: "2886", short_title: "Temporary Security Staffing", start_date: "2026-11-18T00:00:00.000", due_date: "2026-12-18T17:00:00.000" }],
+      rfxRows: [{ rfp_id: "999", bpm_id: "999", epin: "OTHER", procurement_name: "Other", release_date: "1/1/2026", due_date: "1/2/2026 10:00:00 AM" }],
+      cityRecordByRequestId: {
+        20261112002: `<a href="/Search/GetFile?sectionId=6&amp;requestId=20261112002&amp;requestStatus=Current&amp;documentId=44900">RFP 2886 - MWBE Utilization Plan Form</a>`,
+      },
+      fileObservations: obs,
+      asOf: "2026-12-09",
+    });
+    const file = built.notices[0].coverage.documents_listed.data.files[0];
+    assert.equal(file.size_bytes, null);
+    assert.equal(file.size_state, "not_measured");
+    assert.equal(file.page_state, "not_measured");
+    assert.equal(file.access_state, "login_required");
+    assert.equal(built.documents_listed_coverage.files_login_required, 1);
+  });
+});

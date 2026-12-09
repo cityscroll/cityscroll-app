@@ -534,12 +534,13 @@ export async function refreshOpenProcurementDocuments({
 
   const baseExtractor = extractor || ((input) => extractPdfPagesViaPython(input));
   const effectiveExtractor = enableOcr
-    ? (input) => {
+    ? (input, meta = {}) => {
+      const pdfBytes = Buffer.isBuffer(input) || input instanceof Uint8Array ? input : input?.pdfBytes;
       const extracted = baseExtractor(input);
       const ocrResult = runSelectiveOcrOnPdf({
-        pdfBytes: input.pdfBytes,
-        sha256: input.sha256,
-        label: input.label || input.document?.label || "",
+        pdfBytes,
+        sha256: meta?.sha256 || input?.sha256 || "",
+        label: meta?.label || input?.label || input?.document?.label || "",
         extraction: extracted,
         cacheDir: ocrCacheDir,
         maxPages: ocrMaxPages,

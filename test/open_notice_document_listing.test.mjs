@@ -487,15 +487,59 @@ test("Bid Extension notices corroborate when PASSPort re-releases after the orig
   assert.ok(rec.data.basis.includes("release_date_extension_after_notice"));
   assert.equal(rec.data.basis_group_id, "documents_listed:corroborated_extension");
 
-  // A Bid Extension whose due datetime disagrees is still rejected.
-  const badDue = buildOpenNoticeDocumentListings({
+  // A Bid Extension whose PASSPort due datetime is extended later corroborates with due_datetime_extended_in_passport.
+  const extendedDue = buildOpenNoticeDocumentListings({
     notices: [extNotice],
     rfxRows: [round({ release_date: "11/01/2026", due_date: "11/25/2026 2:00:00 PM" })],
     navigatorByRfpId: { 38224: html },
     asOf: AS_OF,
   });
-  assert.equal(recordFor(badDue, "20260706027").state, "missing");
-  assert.equal(recordFor(badDue, "20260706027").data.reason_code, "due_datetime_mismatch");
+  const extRec = recordFor(extendedDue, "20260706027");
+  assert.equal(extRec.state, "available");
+  assert.ok(extRec.data.basis.includes("due_datetime_extended_in_passport"));
+
+  // A Bid Extension whose PASSPort due datetime is earlier than the notice is still rejected.
+  const earlierDue = buildOpenNoticeDocumentListings({
+    notices: [extNotice],
+    rfxRows: [round({ release_date: "11/01/2026", due_date: "11/15/2026 2:00:00 PM" })],
+    navigatorByRfpId: { 38224: html },
+    asOf: AS_OF,
+  });
+  assert.equal(recordFor(earlierDue, "20260706027").state, "missing");
+  assert.equal(recordFor(earlierDue, "20260706027").data.reason_code, "due_datetime_mismatch");
+});
+
+test("multi-round Bid Extensions within one BPM id disambiguate by due datetime and latest release, and horizons classify active vs sentinel", () => {
+  const html = page({ files: [{ id: "100", name: "Extended Bid Book", type: "RFx Document" }] });
+  const extNotice = notice({
+    request_id: "20261021030",
+    pin: "85727B0004",
+    short_title: "Bid Extension: 85727B0004-Citywide Moving Services",
+    start_date: "2026-10-28T00:00:00.000",
+    due_date: "2027-01-06T14:00:00.000",
+  });
+  const sentinelNotice = notice({
+    request_id: "20160310013",
+    pin: "81622P0004",
+    short_title: "Standing Open-Ended RFP",
+    start_date: "2016-03-10T00:00:00.000",
+    due_date: "2106-03-10T14:00:00.000",
+  });
+  const artifact = buildOpenNoticeDocumentListings({
+    notices: [extNotice, sentinelNotice],
+    rfxRows: [
+      round({ rfp_id: "37637", bpm_id: "382240", epin: "85727B0004", procurement_name: "85727B0004-Citywide Moving Services", release_date: "10/28/2026 8:00:00 AM", due_date: "1/6/2027 2:00:00 PM" }),
+      round({ rfp_id: "39742", bpm_id: "382240", epin: "85727B0004", procurement_name: "85727B0004-Citywide Moving Services", release_date: "12/4/2026 1:30:00 PM", due_date: "1/6/2027 2:00:00 PM" }),
+    ],
+    navigatorByRfpId: { 39742: html },
+    asOf: AS_OF,
+  });
+  const rec = recordFor(artifact, "20261021030");
+  assert.equal(rec.state, "available");
+  assert.equal(rec.data.rfp_id, "39742");
+  assert.ok(rec.data.basis.includes("epin_round_disambiguated_by_due_date"));
+  assert.equal(artifact.documents_listed_coverage.by_horizon.active, 1);
+  assert.equal(artifact.documents_listed_coverage.by_horizon.sentinel_deadline, 1);
 });
 
 test("City Record RequestDetail attachments corroborate notices not joined to PASSPort", () => {

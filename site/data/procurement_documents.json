@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.procurement_document_read_model.v1",
   "version": 1,
-  "generated_at": "2026-12-09T14:51:28.373Z",
+  "generated_at": "2026-12-09T22:45:33.576Z",
   "representation": "sharded",
   "shard_schema": "cityscroll.procurement_document_read_model_shard.v1",
   "ontology_version": "procurement-documents.v1",
@@ -22,148 +22,148 @@
     },
     {
       "path": "procurement_documents/rfx-23756.json",
-      "bytes": 57686,
-      "sha256": "6c0e1d6f4df45a5216735739965462b2a2bc54d7da73e305bdd2d2391d24dd1e",
+      "bytes": 52829,
+      "sha256": "5dd15b48e9e831407ceb70662d1b1fe504d5d67fff047b822736720f01b3f4cb",
       "row_count": 13,
       "rfp_id": "23756"
     },
     {
       "path": "procurement_documents/rfx-24986.json",
-      "bytes": 82932,
-      "sha256": "0af2eb3c68ff186ba3df9f58c7421cbf421ff91c8ab40117468b1d64ea75e21e",
+      "bytes": 73293,
+      "sha256": "f49de1b56aedaef763afb9a867fc40e256865d451d75c474fa929631fc736278",
       "row_count": 15,
       "rfp_id": "24986"
     },
     {
       "path": "procurement_documents/rfx-32150.json",
-      "bytes": 62580,
-      "sha256": "7f1daad45b3fbef3e1b7ee7b461549f96575d5e2a607a19b399736cca38319ba",
+      "bytes": 56682,
+      "sha256": "e16284273d9790ac66706afe0df58dc36153a2fac571a5e0977e516c205c7076",
       "row_count": 14,
       "rfp_id": "32150"
     },
     {
       "path": "procurement_documents/rfx-33918.json",
-      "bytes": 32586,
-      "sha256": "bf6ecdd63b9b746c872b993311f24e1e69c780521e61c76e72815a2c8702afd6",
+      "bytes": 28760,
+      "sha256": "9f3af165ebcde7fbf733fba3d710e9fbc8b13e0ebb95093ea18f1a68bac1eedb",
       "row_count": 5,
       "rfp_id": "33918"
     },
     {
       "path": "procurement_documents/rfx-36511.json",
-      "bytes": 78611,
-      "sha256": "48327d08d7bcdb6338062c605fe3f44c144c5d61bbd3391fd565e681eff39c97",
+      "bytes": 71420,
+      "sha256": "d7374435861ca8d19cfd43695d987182279676f15d57372be77f4aa911f230e5",
       "row_count": 15,
       "rfp_id": "36511"
     },
     {
       "path": "procurement_documents/rfx-38080.json",
-      "bytes": 78343,
-      "sha256": "9b97af20ab61516a8491350433329b180446b274fbf8350139670a2d5b788fd6",
+      "bytes": 72161,
+      "sha256": "2ef8b874f29711d0d356dc297f6a706ad6932496e8fbe81d0d1adedebda5c757",
       "row_count": 15,
       "rfp_id": "38080"
     },
     {
       "path": "procurement_documents/rfx-38201.json",
-      "bytes": 77633,
-      "sha256": "38b1447dd33280ab3fc1f53526ca7c244318f74c244a9b4f053fe7264ddba469",
+      "bytes": 72907,
+      "sha256": "b1f98485760aab1df47c627c36e2ef13c262cd9268fbd9e7fbcbefebfc5ed907",
       "row_count": 15,
       "rfp_id": "38201"
     },
     {
       "path": "procurement_documents/rfx-38204.json",
-      "bytes": 75645,
-      "sha256": "e190f638b59c6ba1254a47619308e4599ce25b65625b4e24f6ee32487e721807",
+      "bytes": 69271,
+      "sha256": "b4bfd8a1b56d53ca8aeda302d3c73312393d7b8007f5e037c5fc66424be28f45",
       "row_count": 14,
       "rfp_id": "38204"
     },
     {
       "path": "procurement_documents/rfx-38224.json",
-      "bytes": 24885,
-      "sha256": "69eba9d64d89044807f2f2e9189af585c1f2fdc13469777bc472a827cbdae171",
+      "bytes": 22209,
+      "sha256": "0b5dff08230f069afe7703f2298cddfc4b1428767179554f4b97969f7bf40582",
       "row_count": 5,
       "rfp_id": "38224"
     },
     {
       "path": "procurement_documents/rfx-38356.json",
-      "bytes": 18697,
-      "sha256": "cb8020feae1c00bfe26ae04db542bf64a6efa53024f7fb6aa28aeaeae69cf19d",
+      "bytes": 17089,
+      "sha256": "4c367c32532958ba3ed9054f661ef44fc7c43905a0cb744d3be263710e8d58c2",
       "row_count": 3,
       "rfp_id": "38356"
     },
     {
       "path": "procurement_documents/rfx-38460.json",
-      "bytes": 73445,
-      "sha256": "b18d1e3dc2fce9d68535aa1f0f34bc0631d3b9c59d0875c48d5ad923c71cbae9",
+      "bytes": 67522,
+      "sha256": "63872a519a0123b99d736b9e719d2583bbcd1b2c83b81ee531bec2cf976f7b22",
       "row_count": 14,
       "rfp_id": "38460"
     },
     {
       "path": "procurement_documents/rfx-38487.json",
-      "bytes": 58477,
-      "sha256": "e670ea65d11a4b723215596649ef18c98f202f978e8bf306ac5bfe4dc9a6e028",
+      "bytes": 51818,
+      "sha256": "575169e43ae7a911e031e0d6a21dc7504753a5d68c28cc3f6ad709e690ad9739",
       "row_count": 12,
       "rfp_id": "38487"
     },
     {
       "path": "procurement_documents/rfx-38541.json",
-      "bytes": 52598,
-      "sha256": "68aa6c322d3499cc829f862fd40d816a3b0f9670b4d2161fd334c175b895e133",
+      "bytes": 44277,
+      "sha256": "b22bfcf0377e73cde30b9672d5dbf9f97c2aa5be4b175bcd7b50ac8ce15a3060",
       "row_count": 10,
       "rfp_id": "38541"
     },
     {
       "path": "procurement_documents/rfx-38559.json",
-      "bytes": 53408,
-      "sha256": "056b188804baee37700d5909bd0529dc8620ee4903533e5a98217a73ea03d389",
+      "bytes": 44275,
+      "sha256": "89bd69828b11828dd1c47e99ea8cadb41a7e30a8a0d0af80149be5786831dcb5",
       "row_count": 10,
       "rfp_id": "38559"
     },
     {
       "path": "procurement_documents/rfx-38844.json",
-      "bytes": 24364,
-      "sha256": "820a3d9e76f9072f1445384323b51eff3948e2a5f26c3b965756d00c516b9f86",
+      "bytes": 22985,
+      "sha256": "321f9172c7a739f96adcbf306e74d6d822442b29a251df9b90b80be3fd6ce196",
       "row_count": 4,
       "rfp_id": "38844"
     },
     {
       "path": "procurement_documents/rfx-38911.json",
-      "bytes": 51573,
-      "sha256": "f2203d581301d9d2279e5056e97cb90f20298b1e3c0d9f8fe557d144dee5688c",
+      "bytes": 47279,
+      "sha256": "ceb19923687e735af56192cbf9b05e7d0ef3a57481100e8558da798168c4dc1b",
       "row_count": 7,
       "rfp_id": "38911"
     },
     {
       "path": "procurement_documents/rfx-39236.json",
-      "bytes": 57902,
-      "sha256": "c44f127fa94606bc6ad573b3a16b3ad7da5bc088c212892900c2a6a2fed98151",
+      "bytes": 52070,
+      "sha256": "1e1b6622c4289d59168ff41f7a08d4e40e92e92dffadddd108b1d97a352a3614",
       "row_count": 12,
       "rfp_id": "39236"
     },
     {
       "path": "procurement_documents/rfx-39321.json",
-      "bytes": 66545,
-      "sha256": "14e97146f4f97f4b2fcc5aee8e5b8d9a19207d0170f60f5b708b11836cd443c1",
+      "bytes": 58842,
+      "sha256": "e6da7aaea72691365336cdb8c834732f570561ce20a65ec148ef88190066aed7",
       "row_count": 14,
       "rfp_id": "39321"
     },
     {
       "path": "procurement_documents/rfx-39334.json",
-      "bytes": 74647,
-      "sha256": "7f22b9487cdf960b171a7ec3b19606ef5f2c7d984c57c91779dd6caee6ece0bb",
+      "bytes": 68004,
+      "sha256": "49725a56090c3f7cf84967db66ae1493811cd77ac842cf0ab53cfcef80404571",
       "row_count": 15,
       "rfp_id": "39334"
     },
     {
       "path": "procurement_documents/rfx-39078.json",
-      "bytes": 72422,
-      "sha256": "bbac54ced599f735e148ec7f3fb27cfcddf03dda0f770822b391334cd2a53d30",
+      "bytes": 69316,
+      "sha256": "3cbc383507eae6c2ae01562eef091fd11697e1f54d3c383282abfdc478fc00f8",
       "row_count": 15,
       "rfp_id": "39078"
     },
     {
       "path": "procurement_documents/rfx-39481.json",
-      "bytes": 44153,
-      "sha256": "1f54f8489d1d94caa6fe26bb4bad7cb0d45dda325ca6b4ca4f9667935c060d10",
+      "bytes": 43099,
+      "sha256": "590bb2dd71cab93561bfd42d98bcd01751aa9db9f4ece860a3c17b87c3192708",
       "row_count": 9,
       "rfp_id": "39481"
     },
@@ -183,15 +183,15 @@
     },
     {
       "path": "procurement_documents/rfx-39656.json",
-      "bytes": 81153,
-      "sha256": "6b551f0ac8eddee4f62f19a0772807fc6a3e65a63e61bbe1f7df34b045eb110d",
+      "bytes": 73997,
+      "sha256": "f65cc92a2e0f631fc276a16d155b2b373bdc3e78980666dccf3e29fbd2d47e75",
       "row_count": 15,
       "rfp_id": "39656"
     },
     {
       "path": "procurement_documents/rfx-39748.json",
-      "bytes": 47916,
-      "sha256": "133a94495c60caaf0c082dde002a1757fb4549d460a4aa561515d1fb4181ca78",
+      "bytes": 43097,
+      "sha256": "a87e06f86455ccd52c728eca8523408d60958a973b44e2115f51b38f318a65d3",
       "row_count": 10,
       "rfp_id": "39748"
     },
@@ -201,6 +201,69 @@
       "sha256": "072ed226db76a75fc100df9fe34aee93e401fb8ff94ede17aa36a84c1070ad9d",
       "row_count": 1,
       "rfp_id": "cr-20261028017"
+    },
+    {
+      "path": "procurement_documents/rfx-32058.json",
+      "bytes": 60411,
+      "sha256": "6b680dcbaacb5a92f924ee10cb419d0d6015db6315b1d7a601d94b8a7c70295a",
+      "row_count": 14,
+      "rfp_id": "32058"
+    },
+    {
+      "path": "procurement_documents/rfx-38208.json",
+      "bytes": 76614,
+      "sha256": "e7f92bd07a4e9bbfc292427e242f7867a309b4fe3fcac126c6f985eda35c0bc1",
+      "row_count": 15,
+      "rfp_id": "38208"
+    },
+    {
+      "path": "procurement_documents/rfx-38227.json",
+      "bytes": 73766,
+      "sha256": "accf84361f10be8ce10f87b5cc5dccd214077d309a259d9fa8bb043645736252",
+      "row_count": 15,
+      "rfp_id": "38227"
+    },
+    {
+      "path": "procurement_documents/rfx-38372.json",
+      "bytes": 55388,
+      "sha256": "de7c2b198d126fa40f1545f0c465d6079bbc11ebd3559fb9f2567bdc99fd58fd",
+      "row_count": 14,
+      "rfp_id": "38372"
+    },
+    {
+      "path": "procurement_documents/rfx-38999.json",
+      "bytes": 52702,
+      "sha256": "a62b7ed8e65aa1e75d098013048fd8d814e9db5bd180a779daaf40ecdf0a69b5",
+      "row_count": 13,
+      "rfp_id": "38999"
+    },
+    {
+      "path": "procurement_documents/rfx-39293.json",
+      "bytes": 35116,
+      "sha256": "a945ea7808a7b14779c1dac1f4dabb40203e0433ec72d933325795226346352d",
+      "row_count": 7,
+      "rfp_id": "39293"
+    },
+    {
+      "path": "procurement_documents/rfx-39742.json",
+      "bytes": 24527,
+      "sha256": "e57a36bd3b1024c219f97de0c4e745b2f6a95e986e0bae329ba5298a1e364e87",
+      "row_count": 5,
+      "rfp_id": "39742"
+    },
+    {
+      "path": "procurement_documents/rfx-39821.json",
+      "bytes": 76338,
+      "sha256": "211d20778527faa360bbc2da793c75a74cad1941d5a343a8008d193df8b4d046",
+      "row_count": 14,
+      "rfp_id": "39821"
+    },
+    {
+      "path": "procurement_documents/rfx-39838.json",
+      "bytes": 65560,
+      "sha256": "c0ed9f67dbe9e2077c08d84f9e68ad1c084ee55a044b14a81dab1f1e754039d2",
+      "row_count": 15,
+      "rfp_id": "39838"
     }
   ],
   "subjects": {
@@ -474,7 +537,7 @@
       ]
     },
     "notice:20260706027": {
-      "rfp_id": "39623",
+      "rfp_id": "39838",
       "binding": "corroborated",
       "basis": [
         "pin_equals_epin",
@@ -558,6 +621,110 @@
         "city_record_request_page_observed",
         "city_record_attachment_request_id_matches"
       ]
+    },
+    "notice:20260810055": {
+      "rfp_id": "38372",
+      "binding": "corroborated",
+      "basis": [
+        "pin_equals_epin",
+        "title_exact",
+        "release_date_extension_after_notice",
+        "due_datetime_extended_in_passport",
+        "single_feed_row_for_epin",
+        "navigator_round_observed",
+        "navigator_displayed_id_equals_bpm_id_numeric"
+      ]
+    },
+    "notice:20260826038": {
+      "rfp_id": "38999",
+      "binding": "corroborated",
+      "basis": [
+        "pin_equals_epin",
+        "title_exact",
+        "release_date_extension_after_notice",
+        "due_datetime_equal",
+        "epin_round_disambiguated_by_due_date",
+        "navigator_round_observed",
+        "navigator_displayed_id_equals_bpm_id_numeric"
+      ]
+    },
+    "notice:20260916015": {
+      "rfp_id": "32058",
+      "binding": "corroborated",
+      "basis": [
+        "pin_equals_epin",
+        "title_exact",
+        "release_date_equal",
+        "due_datetime_equal",
+        "epin_round_disambiguated_by_due_date",
+        "navigator_round_observed",
+        "navigator_displayed_id_equals_bpm_id_numeric"
+      ]
+    },
+    "notice:20261014040": {
+      "rfp_id": "39821",
+      "binding": "corroborated",
+      "basis": [
+        "pin_equals_epin",
+        "title_exact",
+        "release_date_reissued_after_notice",
+        "due_datetime_extended_in_passport",
+        "single_feed_row_for_epin",
+        "navigator_round_observed",
+        "navigator_displayed_id_equals_bpm_id_numeric"
+      ]
+    },
+    "notice:20261021030": {
+      "rfp_id": "39742",
+      "binding": "corroborated",
+      "basis": [
+        "pin_equals_epin",
+        "title_exact",
+        "release_date_extension_after_notice",
+        "due_datetime_equal",
+        "epin_round_disambiguated_by_due_date",
+        "navigator_round_observed",
+        "navigator_displayed_id_equals_bpm_id_numeric"
+      ]
+    },
+    "notice:20261023018": {
+      "rfp_id": "39293",
+      "binding": "corroborated",
+      "basis": [
+        "pin_equals_epin",
+        "title_exact",
+        "release_date_reissued_after_notice",
+        "due_datetime_equal",
+        "single_feed_row_for_epin",
+        "navigator_round_observed",
+        "navigator_displayed_id_equals_bpm_id_numeric"
+      ]
+    },
+    "notice:20261027028": {
+      "rfp_id": "38208",
+      "binding": "corroborated",
+      "basis": [
+        "pin_equals_epin",
+        "title_exact",
+        "release_date_equal",
+        "due_datetime_extended_in_passport",
+        "single_feed_row_for_epin",
+        "navigator_round_observed",
+        "navigator_displayed_id_equals_bpm_id_numeric"
+      ]
+    },
+    "notice:20261028024": {
+      "rfp_id": "38227",
+      "binding": "corroborated",
+      "basis": [
+        "pin_equals_epin",
+        "title_exact",
+        "release_date_equal",
+        "due_datetime_extended_in_passport",
+        "single_feed_row_for_epin",
+        "navigator_round_observed",
+        "navigator_displayed_id_equals_bpm_id_numeric"
+      ]
     }
   },
   "subject_digests": {
@@ -565,19 +732,19 @@
       "rfp_id": "23756",
       "documents_read": 13,
       "pages_read": 168,
-      "facts_count": 2,
-      "events_count": 0,
+      "facts_count": 1,
+      "events_count": 8,
       "sections_count": 4,
       "addenda_count": 13,
       "has_postponement": false,
       "mwbe_goal_pct": null,
       "mwbe_schedule_b": false,
       "mwbe_point_pref": false,
-      "prevailing_wage": true,
+      "prevailing_wage": null,
       "bid_bond": null,
       "cgl_per_occurrence": null,
       "liquidated_damages": false,
-      "submission_channel": null,
+      "submission_channel": "PASSPort",
       "pre_bid_local": null,
       "pre_bid_mandatory": false,
       "site_visit_local": null,
@@ -588,7 +755,7 @@
       "rfp_id": "24986",
       "documents_read": 15,
       "pages_read": 1283,
-      "facts_count": 4,
+      "facts_count": 3,
       "events_count": 0,
       "sections_count": 2,
       "addenda_count": 9,
@@ -608,33 +775,33 @@
       "bid_opening_local": null
     },
     "notice:20260706027": {
-      "rfp_id": "39623",
+      "rfp_id": "39838",
       "documents_read": 15,
-      "pages_read": 252,
-      "facts_count": 7,
-      "events_count": 2,
-      "sections_count": 0,
-      "addenda_count": 10,
+      "pages_read": 251,
+      "facts_count": 9,
+      "events_count": 4,
+      "sections_count": 3,
+      "addenda_count": 11,
       "has_postponement": true,
       "mwbe_goal_pct": null,
       "mwbe_schedule_b": false,
       "mwbe_point_pref": false,
-      "prevailing_wage": null,
+      "prevailing_wage": true,
       "bid_bond": "required",
       "cgl_per_occurrence": null,
       "liquidated_damages": false,
       "submission_channel": "PASSPort",
-      "pre_bid_local": "2026-07-30T10:00:00",
+      "pre_bid_local": null,
       "pre_bid_mandatory": false,
       "site_visit_local": null,
       "questions_due_local": null,
-      "bid_opening_local": "2026-09-30T14:00:00"
+      "bid_opening_local": "2026-12-22T14:00:00"
     },
     "notice:20260713031": {
       "rfp_id": "33918",
       "documents_read": 5,
       "pages_read": 4045,
-      "facts_count": 3,
+      "facts_count": 1,
       "events_count": 0,
       "sections_count": 0,
       "addenda_count": 2,
@@ -642,7 +809,7 @@
       "mwbe_goal_pct": null,
       "mwbe_schedule_b": false,
       "mwbe_point_pref": false,
-      "prevailing_wage": true,
+      "prevailing_wage": null,
       "bid_bond": null,
       "cgl_per_occurrence": null,
       "liquidated_damages": false,
@@ -653,12 +820,35 @@
       "questions_due_local": null,
       "bid_opening_local": null
     },
+    "notice:20260810055": {
+      "rfp_id": "38372",
+      "documents_read": 14,
+      "pages_read": 87,
+      "facts_count": 2,
+      "events_count": 6,
+      "sections_count": 0,
+      "addenda_count": 6,
+      "has_postponement": false,
+      "mwbe_goal_pct": null,
+      "mwbe_schedule_b": true,
+      "mwbe_point_pref": false,
+      "prevailing_wage": null,
+      "bid_bond": null,
+      "cgl_per_occurrence": null,
+      "liquidated_damages": true,
+      "submission_channel": null,
+      "pre_bid_local": "2026-09-23T13:00:00",
+      "pre_bid_mandatory": false,
+      "site_visit_local": null,
+      "questions_due_local": null,
+      "bid_opening_local": null
+    },
     "notice:20260814014": {
       "rfp_id": "39078",
       "documents_read": 15,
       "pages_read": 423,
-      "facts_count": 6,
-      "events_count": 0,
+      "facts_count": 11,
+      "events_count": 3,
       "sections_count": 4,
       "addenda_count": 4,
       "has_postponement": false,
@@ -673,14 +863,14 @@
       "pre_bid_local": null,
       "pre_bid_mandatory": false,
       "site_visit_local": null,
-      "questions_due_local": null,
-      "bid_opening_local": null
+      "questions_due_local": "2026-09-24T00:00:00",
+      "bid_opening_local": "2026-12-02T10:00:00"
     },
     "notice:20260820037": {
       "rfp_id": "32150",
       "documents_read": 14,
       "pages_read": 1142,
-      "facts_count": 2,
+      "facts_count": 4,
       "events_count": 0,
       "sections_count": 2,
       "addenda_count": 5,
@@ -689,7 +879,7 @@
       "mwbe_schedule_b": false,
       "mwbe_point_pref": false,
       "prevailing_wage": true,
-      "bid_bond": null,
+      "bid_bond": "required",
       "cgl_per_occurrence": null,
       "liquidated_damages": false,
       "submission_channel": null,
@@ -703,7 +893,7 @@
       "rfp_id": "36511",
       "documents_read": 15,
       "pages_read": 426,
-      "facts_count": 16,
+      "facts_count": 18,
       "events_count": 0,
       "sections_count": 2,
       "addenda_count": 3,
@@ -714,6 +904,29 @@
       "prevailing_wage": true,
       "bid_bond": "required",
       "cgl_per_occurrence": "$1,000,000",
+      "liquidated_damages": false,
+      "submission_channel": "PASSPort",
+      "pre_bid_local": null,
+      "pre_bid_mandatory": false,
+      "site_visit_local": null,
+      "questions_due_local": null,
+      "bid_opening_local": null
+    },
+    "notice:20260826038": {
+      "rfp_id": "38999",
+      "documents_read": 13,
+      "pages_read": 74,
+      "facts_count": 3,
+      "events_count": 3,
+      "sections_count": 0,
+      "addenda_count": 6,
+      "has_postponement": false,
+      "mwbe_goal_pct": null,
+      "mwbe_schedule_b": false,
+      "mwbe_point_pref": false,
+      "prevailing_wage": null,
+      "bid_bond": null,
+      "cgl_per_occurrence": null,
       "liquidated_damages": false,
       "submission_channel": "PASSPort",
       "pre_bid_local": null,
@@ -739,6 +952,29 @@
       "cgl_per_occurrence": null,
       "liquidated_damages": false,
       "submission_channel": "PASSPort",
+      "pre_bid_local": null,
+      "pre_bid_mandatory": false,
+      "site_visit_local": null,
+      "questions_due_local": null,
+      "bid_opening_local": null
+    },
+    "notice:20260916015": {
+      "rfp_id": "32058",
+      "documents_read": 14,
+      "pages_read": 464,
+      "facts_count": 9,
+      "events_count": 0,
+      "sections_count": 0,
+      "addenda_count": 2,
+      "has_postponement": false,
+      "mwbe_goal_pct": null,
+      "mwbe_schedule_b": false,
+      "mwbe_point_pref": false,
+      "prevailing_wage": true,
+      "bid_bond": "required",
+      "cgl_per_occurrence": "$1,000,000",
+      "liquidated_damages": true,
+      "submission_channel": null,
       "pre_bid_local": null,
       "pre_bid_mandatory": false,
       "site_visit_local": null,
@@ -795,7 +1031,7 @@
       "rfp_id": "39481",
       "documents_read": 9,
       "pages_read": 150,
-      "facts_count": 6,
+      "facts_count": 11,
       "events_count": 5,
       "sections_count": 2,
       "addenda_count": 5,
@@ -807,12 +1043,35 @@
       "bid_bond": null,
       "cgl_per_occurrence": "$1,000,000.00",
       "liquidated_damages": true,
-      "submission_channel": null,
+      "submission_channel": "PASSPort",
       "pre_bid_local": null,
       "pre_bid_mandatory": false,
       "site_visit_local": null,
       "questions_due_local": null,
       "bid_opening_local": "2026-12-17T10:30:00"
+    },
+    "notice:20261014040": {
+      "rfp_id": "39821",
+      "documents_read": 14,
+      "pages_read": 4393,
+      "facts_count": 20,
+      "events_count": 4,
+      "sections_count": 10,
+      "addenda_count": 1,
+      "has_postponement": true,
+      "mwbe_goal_pct": null,
+      "mwbe_schedule_b": false,
+      "mwbe_point_pref": false,
+      "prevailing_wage": true,
+      "bid_bond": "required",
+      "cgl_per_occurrence": null,
+      "liquidated_damages": true,
+      "submission_channel": "PASSPort",
+      "pre_bid_local": "2026-10-28T10:00:00",
+      "pre_bid_mandatory": false,
+      "site_visit_local": null,
+      "questions_due_local": null,
+      "bid_opening_local": "2027-01-08T14:00:00"
     },
     "notice:20261015010": {
       "rfp_id": "37728",
@@ -841,7 +1100,7 @@
       "rfp_id": "39656",
       "documents_read": 15,
       "pages_read": 2527,
-      "facts_count": 15,
+      "facts_count": 16,
       "events_count": 4,
       "sections_count": 7,
       "addenda_count": 1,
@@ -883,11 +1142,57 @@
       "questions_due_local": null,
       "bid_opening_local": null
     },
+    "notice:20261021030": {
+      "rfp_id": "39742",
+      "documents_read": 5,
+      "pages_read": 277,
+      "facts_count": 5,
+      "events_count": 0,
+      "sections_count": 3,
+      "addenda_count": 1,
+      "has_postponement": false,
+      "mwbe_goal_pct": null,
+      "mwbe_schedule_b": true,
+      "mwbe_point_pref": false,
+      "prevailing_wage": null,
+      "bid_bond": null,
+      "cgl_per_occurrence": "$1,000,000",
+      "liquidated_damages": false,
+      "submission_channel": null,
+      "pre_bid_local": null,
+      "pre_bid_mandatory": false,
+      "site_visit_local": null,
+      "questions_due_local": null,
+      "bid_opening_local": null
+    },
+    "notice:20261023018": {
+      "rfp_id": "39293",
+      "documents_read": 7,
+      "pages_read": 188,
+      "facts_count": 9,
+      "events_count": 0,
+      "sections_count": 0,
+      "addenda_count": 2,
+      "has_postponement": false,
+      "mwbe_goal_pct": null,
+      "mwbe_schedule_b": false,
+      "mwbe_point_pref": false,
+      "prevailing_wage": null,
+      "bid_bond": null,
+      "cgl_per_occurrence": "$1,000,000.00",
+      "liquidated_damages": true,
+      "submission_channel": "PASSPort",
+      "pre_bid_local": null,
+      "pre_bid_mandatory": false,
+      "site_visit_local": null,
+      "questions_due_local": null,
+      "bid_opening_local": null
+    },
     "notice:20261027025": {
       "rfp_id": "38080",
       "documents_read": 15,
       "pages_read": 1370,
-      "facts_count": 14,
+      "facts_count": 16,
       "events_count": 2,
       "sections_count": 7,
       "addenda_count": 1,
@@ -910,7 +1215,7 @@
       "rfp_id": "38201",
       "documents_read": 15,
       "pages_read": 1612,
-      "facts_count": 14,
+      "facts_count": 16,
       "events_count": 2,
       "sections_count": 7,
       "addenda_count": 1,
@@ -928,6 +1233,29 @@
       "site_visit_local": null,
       "questions_due_local": null,
       "bid_opening_local": "2027-01-06T14:00:00"
+    },
+    "notice:20261027028": {
+      "rfp_id": "38208",
+      "documents_read": 15,
+      "pages_read": 1616,
+      "facts_count": 19,
+      "events_count": 4,
+      "sections_count": 7,
+      "addenda_count": 0,
+      "has_postponement": true,
+      "mwbe_goal_pct": null,
+      "mwbe_schedule_b": true,
+      "mwbe_point_pref": false,
+      "prevailing_wage": true,
+      "bid_bond": "required",
+      "cgl_per_occurrence": "$2,000,000",
+      "liquidated_damages": true,
+      "submission_channel": "PASSPort",
+      "pre_bid_local": "2026-11-17T10:00:00",
+      "pre_bid_mandatory": false,
+      "site_visit_local": null,
+      "questions_due_local": null,
+      "bid_opening_local": "2026-12-22T14:30:00"
     },
     "notice:20261028017": {
       "rfp_id": "cr-20261028017",
@@ -956,7 +1284,7 @@
       "rfp_id": "38204",
       "documents_read": 14,
       "pages_read": 1332,
-      "facts_count": 15,
+      "facts_count": 17,
       "events_count": 2,
       "sections_count": 7,
       "addenda_count": 0,
@@ -975,11 +1303,34 @@
       "questions_due_local": null,
       "bid_opening_local": "2026-12-18T14:00:00"
     },
+    "notice:20261028024": {
+      "rfp_id": "38227",
+      "documents_read": 15,
+      "pages_read": 2385,
+      "facts_count": 18,
+      "events_count": 3,
+      "sections_count": 6,
+      "addenda_count": 0,
+      "has_postponement": true,
+      "mwbe_goal_pct": null,
+      "mwbe_schedule_b": true,
+      "mwbe_point_pref": false,
+      "prevailing_wage": true,
+      "bid_bond": "required",
+      "cgl_per_occurrence": null,
+      "liquidated_damages": true,
+      "submission_channel": "PASSPort",
+      "pre_bid_local": "2026-11-16T10:00:00",
+      "pre_bid_mandatory": false,
+      "site_visit_local": null,
+      "questions_due_local": null,
+      "bid_opening_local": "2026-12-29T14:00:00"
+    },
     "notice:20261028026": {
       "rfp_id": "39334",
       "documents_read": 15,
       "pages_read": 252,
-      "facts_count": 9,
+      "facts_count": 12,
       "events_count": 2,
       "sections_count": 3,
       "addenda_count": 1,
@@ -1002,7 +1353,7 @@
       "rfp_id": "38844",
       "documents_read": 4,
       "pages_read": 114,
-      "facts_count": 7,
+      "facts_count": 8,
       "events_count": 1,
       "sections_count": 2,
       "addenda_count": 1,
@@ -1014,7 +1365,7 @@
       "bid_bond": "not_applicable",
       "cgl_per_occurrence": "$1,000,000.00",
       "liquidated_damages": true,
-      "submission_channel": null,
+      "submission_channel": "PASSPort",
       "pre_bid_local": null,
       "pre_bid_mandatory": false,
       "site_visit_local": null,
@@ -1025,7 +1376,7 @@
       "rfp_id": "38460",
       "documents_read": 14,
       "pages_read": 4260,
-      "facts_count": 11,
+      "facts_count": 13,
       "events_count": 2,
       "sections_count": 8,
       "addenda_count": 1,
@@ -1071,7 +1422,7 @@
       "rfp_id": "38541",
       "documents_read": 10,
       "pages_read": 806,
-      "facts_count": 9,
+      "facts_count": 5,
       "events_count": 0,
       "sections_count": 7,
       "addenda_count": 1,
@@ -1094,7 +1445,7 @@
       "rfp_id": "38559",
       "documents_read": 10,
       "pages_read": 806,
-      "facts_count": 10,
+      "facts_count": 5,
       "events_count": 0,
       "sections_count": 7,
       "addenda_count": 1,
@@ -1140,7 +1491,7 @@
       "rfp_id": "39236",
       "documents_read": 12,
       "pages_read": 166,
-      "facts_count": 6,
+      "facts_count": 7,
       "events_count": 0,
       "sections_count": 1,
       "addenda_count": 1,
@@ -1207,15 +1558,15 @@
     }
   },
   "coverage": {
-    "documents": 298,
-    "pages": 25535,
+    "documents": 410,
+    "pages": 35270,
     "contract_book_pages_sectioned": 1906,
-    "facts": 263,
-    "events": 37,
-    "abstentions": 223
+    "facts": 372,
+    "events": 72,
+    "abstentions": 290
   },
   "cost": {
-    "model_calls": 53,
-    "ocr_pages": 12
+    "model_calls": 145,
+    "ocr_pages": 0
   }
 }

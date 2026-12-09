@@ -12,7 +12,7 @@ import os from "node:os";
 import path from "node:path";
 
 export const SELECTIVE_OCR_SCHEMA = "cityscroll.selective_ocr_cache.v1";
-export const DEFAULT_OCR_MAX_PAGES = 12;
+export const DEFAULT_OCR_MAX_PAGES = 30;
 export const DEFAULT_OCR_TIMEOUT_MS = 45_000;
 export const DEFAULT_OCR_MIN_TEXT_CHARS = 20;
 
@@ -20,7 +20,7 @@ const SKIP_LABEL_RE =
   /\b(?:drawings?|plans?|blueprints?|photos?|photographs?|sign[-\s]*in|attendance(?:\s+(?:sheet|list))?|how\s+to\s+find|responding\s+to\s+rfx|vendor\s+account|job\s+aid|survey\s+report|asbestos|lead\s+paint|presentation\s+slides?)\b/i;
 
 const ALLOW_LABEL_RE =
-  /\b(?:addendum|addednum|postponement|notice\s+to\s+bidders|schedule\s*a|bid\s+book(?:let)?|contract\s+book|solicitation|rfi|rfp|ifb|pre[-\s]*bid|q\s*&\s*a|questions?\s+and\s+answers?|rider|instructions?|amendment|pre-solicitation|bid\s+package|invitation\s+for\s+bid)\b/i;
+  /\b(?:adden[a-z]{0,4}m|postponement|notice\s+to\s+bidders|schedule\s*[ab]|bid\s+book(?:let)?|contract\s+book|solicitation|rfi|rfp|ifb|pre[-\s]*bid|q\s*&\s*a|questions?\s+and\s+answers?|rider|instructions?|amendment|pre-solicitation|bid\s+package|invitation\s+for\s+bid|supplemental\s+document|specifications?|specs|terms|project\s+manual|m\/?wbe|bond|insurance|pla|apprentice|qualification|volume\s*\d+)\b/i;
 
 /**
  * Decide which scanned pages of a PDF should undergo offline OCR.
