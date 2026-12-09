@@ -42,6 +42,17 @@ thread_local! {
     static LAST_RESULT: RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) };
     static CORPORA: RefCell<HashMap<u32, Vec<StoredDoc>>> = RefCell::new(HashMap::new());
     static NEXT_CORPUS_ID: RefCell<u32> = const { RefCell::new(1) };
+    /// When true, matches CLDR en-US Intl.Segmenter word-break tailoring (used by Cloudflare workerd)
+    /// where ':' and non-numeric '.' break ALetter runs (e.g., "agency:id:city", "example.com", "U.S.A.")
+    /// while preserving decimal numbers like "3.14".
+    static CLDR_EN_SPLIT: RefCell<bool> = const { RefCell::new(false) };
+}
+
+#[no_mangle]
+pub extern "C" fn set_cldr_en_split(enabled: u32) {
+    CLDR_EN_SPLIT.with(|cell| {
+        *cell.borrow_mut() = enabled != 0;
+    });
 }
 
 fn set_last_result(bytes: Vec<u8>) -> u32 {
@@ -235,10 +246,42 @@ fn is_word_like(seg: &str) -> bool {
     seg.chars().any(|c| c.is_alphanumeric())
 }
 
+fn push_word_segment(
+    seg: &str,
+    base_byte: usize,
+    base_u16: usize,
+    tokens: &mut Vec<Token>,
+) {
+    if !is_word_like(seg) {
+        return;
+    }
+    let norm = if seg.is_ascii() {
+        let end = seg.len().min(MAX_TOKEN_LENGTH);
+        seg[..end].to_ascii_lowercase()
+    } else {
+        clean(seg, MAX_TOKEN_LENGTH).to_lowercase()
+    };
+    if norm.is_empty() {
+        return;
+    }
+    let seg_bytes = seg.len();
+    let seg_u16 = utf16_len(seg);
+    let canon = singular_token(&norm);
+    tokens.push(Token {
+        normalized: norm,
+        canonical: canon,
+        utf16_start: base_u16,
+        utf16_end: base_u16 + seg_u16,
+        byte_start: base_byte,
+        byte_end: base_byte + seg_bytes,
+    });
+}
+
 fn tokenize_cleaned(text: &str) -> Vec<Token> {
     if text.is_empty() {
         return Vec::new();
     }
+    let cldr_split = CLDR_EN_SPLIT.with(|c| *c.borrow());
     let mut tokens = Vec::new();
     let mut utf16_pos = 0usize;
     let mut byte_pos = 0usize;
@@ -247,22 +290,43 @@ fn tokenize_cleaned(text: &str) -> Vec<Token> {
         let seg_bytes = seg.len();
         let seg_u16 = utf16_len(seg);
         if is_word_like(seg) {
-            let norm = if seg.is_ascii() {
-                let end = seg.len().min(MAX_TOKEN_LENGTH);
-                seg[..end].to_ascii_lowercase()
+            if cldr_split && (seg.contains(':') || seg.contains('.')) {
+                // Sub-split at ':' or any '.' not flanked by ASCII digits on both sides (preserves 3.14).
+                let bytes = seg.as_bytes();
+                let mut part_byte_start = 0usize;
+                let mut part_u16_start = 0usize;
+                let mut cur_u16 = 0usize;
+                for (b_idx, ch) in seg.char_indices() {
+                    let is_split = ch == ':'
+                        || (ch == '.'
+                            && !(b_idx > 0
+                                && b_idx + 1 < bytes.len()
+                                && bytes[b_idx - 1].is_ascii_digit()
+                                && bytes[b_idx + 1].is_ascii_digit()));
+                    if is_split {
+                        if b_idx > part_byte_start {
+                            push_word_segment(
+                                &seg[part_byte_start..b_idx],
+                                byte_pos + part_byte_start,
+                                utf16_pos + part_u16_start,
+                                &mut tokens,
+                            );
+                        }
+                        part_byte_start = b_idx + ch.len_utf8();
+                        part_u16_start = cur_u16 + ch.len_utf16();
+                    }
+                    cur_u16 += ch.len_utf16();
+                }
+                if part_byte_start < seg_bytes {
+                    push_word_segment(
+                        &seg[part_byte_start..],
+                        byte_pos + part_byte_start,
+                        utf16_pos + part_u16_start,
+                        &mut tokens,
+                    );
+                }
             } else {
-                clean(seg, MAX_TOKEN_LENGTH).to_lowercase()
-            };
-            if !norm.is_empty() {
-                let canon = singular_token(&norm);
-                tokens.push(Token {
-                    normalized: norm,
-                    canonical: canon,
-                    utf16_start: utf16_pos,
-                    utf16_end: utf16_pos + seg_u16,
-                    byte_start: byte_pos,
-                    byte_end: byte_pos + seg_bytes,
-                });
+                push_word_segment(seg, byte_pos, utf16_pos, &mut tokens);
             }
         }
         utf16_pos += seg_u16;
