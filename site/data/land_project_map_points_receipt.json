@@ -26,11 +26,11 @@
       "path": "site/data/land_default_ulurp.json",
       "count": 40,
       "vintage": {
-        "generated_at": "2026-12-08T12:32:49.591Z",
+        "generated_at": "2026-12-09T12:31:58.578Z",
         "schema_version": 1,
         "delivery_tier": "inline-at-build"
       },
-      "sha256": "c48c8d884f99c9f8ef5eca47eed267b0c250ea3bc9c236da0f056adac94bf77c"
+      "sha256": "67379e25fccdb36acce810566febbabf01e199b020cf6086a906bf2fe64b7cba"
     },
     "zap_bbl": {
       "path": "site/data/zap_bbl_warehouse_lookup.json",
@@ -39,9 +39,9 @@
         "phase": "WH-06",
         "dataset_id": "2iga-a6mk",
         "mode": "bulk_warehouse",
-        "materialized_at": "2026-12-08T12:46:22.360Z"
+        "materialized_at": "2026-12-09T12:46:39.416Z"
       },
-      "sha256": "aaf6ba61e272c6ab0695568d11255582340e891c09a5d3c787150e4945464300"
+      "sha256": "1bf88dcb5693c8ccee3ce4feda9b72d98ced7a1f5d83967db31309ebbd7e65e4"
     },
     "mappluto_centroids": {
       "path": "site/data/bbl_mappluto_centroids_lookup.json",

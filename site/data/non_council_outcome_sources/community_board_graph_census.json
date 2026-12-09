@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.community_board_graph_census.v1",
   "version": 1,
-  "observed_on": "2026-12-08",
+  "observed_on": "2026-12-09",
   "policy": {
     "source_registry": "site/data/non_council_outcome_sources/source_registry.json",
     "source_inventory": "site/data/non_council_outcome_sources/board_source_inventory.json",
@@ -142,16 +142,16 @@
     }
   },
   "meeting_measurements": {
-    "record_count": 945,
+    "record_count": 948,
     "boards_with_records": 31,
-    "records_explicitly_identifying_committee": 459,
+    "records_explicitly_identifying_committee": 461,
     "records_with_structured_committee_field": 54,
     "records_whose_title_exactly_matches_known_local_committee": 0,
-    "full_board_records": 147,
+    "full_board_records": 148,
     "explicit_public_hearing_records": 26,
     "joint_committee_records": 12,
-    "records_without_typed_institution_host": 945,
-    "committee_records_with_unresolved_host_body": 459,
+    "records_without_typed_institution_host": 948,
+    "committee_records_with_unresolved_host_body": 461,
     "known_local_committee_registry": {
       "path": "not present in Card 1; reviewed board-local registry is a later card deliverable",
       "known_committee_count": 0,
@@ -738,7 +738,7 @@
           "inventory_status": "verified",
           "collection_state": "indexed",
           "collection_state_reason": null,
-          "current_record_count": 30
+          "current_record_count": 31
         },
         "minutes": {
           "url": "https://cbbronx.cityofnewyork.us/cb6/minutes/",
@@ -762,7 +762,7 @@
         "committee_identity_in_calendar_or_source_data": {
           "status": "already present in source but discarded",
           "basis": "meeting_title_explicit_committee_signal",
-          "evidence_count": 10,
+          "evidence_count": 11,
           "note": "The publisher title names a committee, but the current materialized row has no typed committee identity."
         },
         "board_roster": {
@@ -792,7 +792,7 @@
         "upcoming_meetings": {
           "status": "already modeled",
           "basis": "indexed_meeting_records",
-          "evidence_count": 30,
+          "evidence_count": 31,
           "note": null
         },
         "minutes": {
@@ -821,15 +821,15 @@
         }
       },
       "meeting_measurements": {
-        "record_count": 30,
-        "records_explicitly_identifying_committee": 10,
+        "record_count": 31,
+        "records_explicitly_identifying_committee": 11,
         "records_with_structured_committee_field": 0,
         "records_whose_title_exactly_matches_known_local_committee": 0,
         "full_board_records": 8,
         "explicit_public_hearing_records": 0,
         "joint_committee_records": 12,
-        "records_without_typed_institution_host": 30,
-        "committee_records_with_unresolved_host_body": 10,
+        "records_without_typed_institution_host": 31,
+        "committee_records_with_unresolved_host_body": 11,
         "explicit_committee_title_samples": [
           "Disciplinary Committee",
           "Executive Committee",
@@ -4323,7 +4323,7 @@
           "inventory_status": "verified",
           "collection_state": "indexed",
           "collection_state_reason": null,
-          "current_record_count": 61
+          "current_record_count": 62
         },
         "minutes": {
           "url": "https://www.mcb7.org/minutes",
@@ -4347,7 +4347,7 @@
         "committee_identity_in_calendar_or_source_data": {
           "status": "already present in source but discarded",
           "basis": "meeting_title_explicit_committee_signal",
-          "evidence_count": 37,
+          "evidence_count": 38,
           "note": "The publisher title names a committee, but the current materialized row has no typed committee identity."
         },
         "board_roster": {
@@ -4377,7 +4377,7 @@
         "upcoming_meetings": {
           "status": "already modeled",
           "basis": "indexed_meeting_records",
-          "evidence_count": 61,
+          "evidence_count": 62,
           "note": null
         },
         "minutes": {
@@ -4406,15 +4406,15 @@
         }
       },
       "meeting_measurements": {
-        "record_count": 61,
-        "records_explicitly_identifying_committee": 37,
+        "record_count": 62,
+        "records_explicitly_identifying_committee": 38,
         "records_with_structured_committee_field": 0,
         "records_whose_title_exactly_matches_known_local_committee": 0,
         "full_board_records": 6,
         "explicit_public_hearing_records": 0,
         "joint_committee_records": 0,
-        "records_without_typed_institution_host": 61,
-        "committee_records_with_unresolved_host_body": 37,
+        "records_without_typed_institution_host": 62,
+        "committee_records_with_unresolved_host_body": 38,
         "explicit_committee_title_samples": [
           "Budget & Strategy Committee",
           "Business & Consumer Issues Committee",
@@ -4672,7 +4672,7 @@
           "inventory_status": "verified",
           "collection_state": "indexed",
           "collection_state_reason": null,
-          "current_record_count": 74
+          "current_record_count": 75
         },
         "minutes": {
           "url": "https://cbmanhattan.cityofnewyork.us/cb10/meetings/minutes/",
@@ -4726,7 +4726,7 @@
         "upcoming_meetings": {
           "status": "already modeled",
           "basis": "indexed_meeting_records",
-          "evidence_count": 74,
+          "evidence_count": 75,
           "note": null
         },
         "minutes": {
@@ -4755,14 +4755,14 @@
         }
       },
       "meeting_measurements": {
-        "record_count": 74,
+        "record_count": 75,
         "records_explicitly_identifying_committee": 54,
         "records_with_structured_committee_field": 0,
         "records_whose_title_exactly_matches_known_local_committee": 0,
-        "full_board_records": 10,
+        "full_board_records": 11,
         "explicit_public_hearing_records": 0,
         "joint_committee_records": 0,
-        "records_without_typed_institution_host": 74,
+        "records_without_typed_institution_host": 75,
         "committee_records_with_unresolved_host_body": 54,
         "explicit_committee_title_samples": [
           "Committee Meeting – Executive",

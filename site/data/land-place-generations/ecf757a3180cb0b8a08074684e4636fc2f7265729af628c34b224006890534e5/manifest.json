@@ -1,0 +1,46 @@
+{
+  "schema": "cityscroll.land_place_generation_manifest.v1",
+  "generation_id": "ecf757a3180cb0b8a08074684e4636fc2f7265729af628c34b224006890534e5",
+  "built_at": "2026-12-08T12:46:28.815Z",
+  "input_hashes": {
+    "aggregate": "35736c0c9133de3a5d6132b784a1d2fda6a298965404b661996a294897b2ea68",
+    "boundary_vintages": {
+      "borough": "2026-05-26",
+      "community_district": "2026-05-26",
+      "council_district": "2026-05-26",
+      "nta2020": "26B",
+      "police_precinct": "26B"
+    },
+    "parcel_coordinate_vintage": "pluto_25v4",
+    "address_index_identity": "4810b3c2b71206ce6bfa4877c08c20b3973ee57109bbcb6eb24dbd5556c9b21f"
+  },
+  "source_dates": {
+    "catalog_content_id": "fnv1a32:daa74a88:243",
+    "catalog_materialized_at": "2026-12-08T12:46:28.815Z",
+    "catalog_generated_at": "2026-12-08T12:32:49.591Z",
+    "bbl_materialized_at": "2026-12-09T12:46:39.416Z",
+    "parcel_coordinate_vintage": "pluto_25v4",
+    "boundary_vintages": {
+      "borough": "2026-05-26",
+      "community_district": "2026-05-26",
+      "council_district": "2026-05-26",
+      "nta2020": "26B",
+      "police_precinct": "26B"
+    }
+  },
+  "project_count": 243,
+  "consumers": {
+    "index": {
+      "generation_id": "ecf757a3180cb0b8a08074684e4636fc2f7265729af628c34b224006890534e5",
+      "content_sha256": "3837d13cfacaae4077bfafcad099b0b8646d226c764e212d31baeba66c10ec86"
+    },
+    "evidence": {
+      "generation_id": "ecf757a3180cb0b8a08074684e4636fc2f7265729af628c34b224006890534e5",
+      "content_sha256": "f8fa4b743a2a6ec0192f2369192c16f09cf7b14952c4ad434bb48bc631d95168"
+    },
+    "reverse": {
+      "generation_id": "ecf757a3180cb0b8a08074684e4636fc2f7265729af628c34b224006890534e5",
+      "content_sha256": "8625b0c9822ebebf19e474c4f5198343012580129fb706ed9dede793851fba39"
+    }
+  }
+}

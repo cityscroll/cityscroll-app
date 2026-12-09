@@ -1,15 +1,15 @@
 {
   "schema": "cityscroll.keyword_search_index.v1",
   "version": 1,
-  "generated_at": "2026-12-08T12:53:52.576Z",
+  "generated_at": "2026-12-09T12:46:55.186Z",
   "match_mode": "keyword",
   "representation": "family-sharded-compressed",
   "shard_schema": "cityscroll.keyword_search_index_shard.v1",
   "logical_index": {
-    "sha256": "55524ac3bfc52eb6c52ad19019eba0337955fc67765c7cddd7a2102639e5ae26",
-    "bytes": 85218645,
+    "sha256": "a1d548c6e81e63d75de26e973a0ec3e3808eb42559f58e56fd827e03b8be938f",
+    "bytes": 85267249,
     "family_count": 12,
-    "document_count": 23423
+    "document_count": 23438
   },
   "build_receipt": {
     "source_artifacts": {
@@ -43,12 +43,12 @@
   },
   "coherence_receipt": {
     "schema": "cityscroll.procurement_index_coherence.v1",
-    "source_model_fingerprint": "b4cb05890275c7d851d157f142998e4fac448b548527e5a6084a813d756ce337",
-    "generated_at": "2026-12-08T12:14:39.504Z",
-    "selected_row_count": 35268,
+    "source_model_fingerprint": "d87da15f5f8362ed8c692d2418be7777202bae4430e3afc95605b7b3c94915ba",
+    "generated_at": "2026-12-09T12:14:33.432Z",
+    "selected_row_count": 35279,
     "artifact_hashes": {
-      "shared_procurement_read_model": "6ac9900d1a1d210dc74a1f209ffd4e8dba2ac13897ba7ae389f0fece63d33ca5",
-      "keyword_search_procurements": "9482cc0d873efa36fd5805042a09094b5ac03928a37e4086b2b22bcda435acb0"
+      "shared_procurement_read_model": "d90ca9f2863896b899935d34c4b91ecb4c24fc9ed51ceb718e7e581e003ce3bd",
+      "keyword_search_procurements": "2d153241527707761e9938a833d9c56d0d88843a1d1d9926b69b819bb8e91120"
     }
   },
   "shards": [
@@ -58,12 +58,12 @@
       "gzip_path": "people.json.gz",
       "document_count": 219,
       "uncompressed_bytes": 277844,
-      "gzip_bytes": 13793,
-      "brotli_bytes": 11356,
-      "sha256": "8b29eefd9af85769266c6d532ddfd0978ac584d48c58cf2ccc9568d4b6e60454",
-      "gzip_sha256": "019e32d7a6b1cf1fd0eb8fe66fc36fecbb187d4f3dbc2f15b41db746830ea36a",
-      "brotli_sha256": "49521e6cdc3479bf115cc9a9ecb0b5f308e98ad65d3416db415fd33cf44f7c3e",
-      "receipt_sha256": "ec604bf3986c1c8afd73c0af9270cba306f14697ce2059380acbfa814923f415"
+      "gzip_bytes": 13790,
+      "brotli_bytes": 11355,
+      "sha256": "60af1c5c31373150b354e2e893269f8364d372190fd6e5992a46c4badd738533",
+      "gzip_sha256": "c51e24d25a60fc308b2547ac30b0b51f0a0ea370a87db49f9a0d343caae326ae",
+      "brotli_sha256": "586db15fb5ce02ac2a242caa33d6eabb3cf497a74eca4522e25595888b32d139",
+      "receipt_sha256": "8762309c65fe5b4b448bafa4da0c39b18fdcac307154559e2af331e7588bc3d5"
     },
     {
       "family": "agencies",
@@ -123,25 +123,25 @@
       "gzip_path": "land.json.gz",
       "document_count": 237,
       "uncompressed_bytes": 338127,
-      "gzip_bytes": 26205,
-      "brotli_bytes": 22155,
-      "sha256": "785cbb6072850e7e15fc416fa87f347af19241e62f598901e83477065b33ad74",
-      "gzip_sha256": "bb16947f8c9070b33f2caedd8114d176921664abf9b7ea67286431eb62525cd7",
-      "brotli_sha256": "141fa9f297242e90740ea59a72c5debca542c0038210b8f9b7a04422c3648bdb",
-      "receipt_sha256": "a69884540fde8c05f90dda84fc7eac93f0df5c23d858f689fa648e5c0c2326bb"
+      "gzip_bytes": 26206,
+      "brotli_bytes": 22153,
+      "sha256": "f17868d62246a2f339f90648ac6d6c098c2831ed323c86c182569dfa0667fa6f",
+      "gzip_sha256": "44eb175d2aa39986f3b0ff18d0f7431b6874bd922eaca5eb75077bfab515fd69",
+      "brotli_sha256": "f86b1c6bbd97a7d6bb1638b5bb63b257a4cda494a3c664a922f3a93de51e91fe",
+      "receipt_sha256": "77bc7cf01679b46aa6bb48708ca074764bd911780283082f787265a53c67af5e"
     },
     {
       "family": "meetings",
       "path": "meetings.json.br",
       "gzip_path": "meetings.json.gz",
-      "document_count": 1308,
-      "uncompressed_bytes": 2833747,
-      "gzip_bytes": 210918,
-      "brotli_bytes": 114476,
-      "sha256": "c308783a738804fd5635bb0d67dd626d4bba0e9f6856ff87aebcbdaf35627d55",
-      "gzip_sha256": "a1d56563343f11f1b0ac7d1f845525fad6ce405193ae6aad6eed567b22896cd4",
-      "brotli_sha256": "bf08ba5d9e7b3e3de27f37310600aaded0d0e4f8fac3fb220d2dcbe6b35f7e6b",
-      "receipt_sha256": "eba2eb07c6547f749297ca8167c16191e0dde71b01324a8f284b64554e534bea"
+      "document_count": 1311,
+      "uncompressed_bytes": 2844625,
+      "gzip_bytes": 211800,
+      "brotli_bytes": 114875,
+      "sha256": "42564f3d3f147943952859e088d492fab14f391abccbcd993b3354b7db774534",
+      "gzip_sha256": "d59173ad8632aea0c6c32fa805c6bdc9b7ce7667a8121c2e933f51f9ea7ac4b9",
+      "brotli_sha256": "a0e0b9b665259a4e7fb2f301f5cbc6e515fe1a5be7bca7215f249f8e3a9e7d8e",
+      "receipt_sha256": "b3c41050ce13b4b9637d15aab49db1a103ccd951a8e96ea28fffc8666db7e1e2"
     },
     {
       "family": "exams",
@@ -186,14 +186,14 @@
       "family": "procurements",
       "path": "procurements.json.br",
       "gzip_path": "procurements.json.gz",
-      "document_count": 20643,
-      "uncompressed_bytes": 72425056,
-      "gzip_bytes": 4116280,
-      "brotli_bytes": 3108639,
-      "sha256": "78d1b66065d8fccaab181ad46edf3a902e9cb609bd077dec19f54c571fc55876",
-      "gzip_sha256": "615eb3f8b2aedabb744c242cdb64da08315a7d1e4f9832dfbdc19b9e06c5ea9b",
-      "brotli_sha256": "964752cec6aee4b7e9a4b8a62c4975ff89b2bc3ac497314ca7e11c1c9499df41",
-      "receipt_sha256": "53636983ab73855ab9264c82820f898743ca789740e26e9b9ef0fd24e90c048e"
+      "document_count": 20655,
+      "uncompressed_bytes": 72459102,
+      "gzip_bytes": 4117864,
+      "brotli_bytes": 3110266,
+      "sha256": "16a80bcf4c8937528948d2bd19b7bd35185519f1f4a8f0c3f5433f08269a21b9",
+      "gzip_sha256": "fc70b0cbdcd5e3057aa3f788cdb32e3eb2c7a54c4edc228cbce8f52a93c18a9d",
+      "brotli_sha256": "b85c75795aa5debcbe8c9b136e8a2b3f5d59e4ad4e2b6de10089e44a99943665",
+      "receipt_sha256": "53f294f4b66f3f95edba66125f17e7fb90a667a80d26480ef86975da2f7008d5"
     },
     {
       "family": "consultations",
