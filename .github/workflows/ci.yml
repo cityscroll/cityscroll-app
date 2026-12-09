@@ -42,6 +42,7 @@ jobs:
       # true when every path is docs/** or top-level Markdown (see tools/docs-only-path-guard.sh).
       docs_only: ${{ steps.path_class.outputs.docs_only }}
       homepage_content: ${{ steps.path_class.outputs.homepage_content }}
+      procurement_docs_only: ${{ steps.path_class.outputs.procurement_docs_only }}
       # true unless a bounded change qualifies for a focused check.
       unit_full: ${{ steps.path_class.outputs.unit_full }}
     steps:
@@ -153,7 +154,12 @@ jobs:
           if [ -n "$HOMEPAGE_BASE" ] && git show "$HOMEPAGE_BASE:tools/classify_homepage_content.py" > "$homepage_classifier" 2>/dev/null; then
             homepage_content=$(python3 "$homepage_classifier" "$HOMEPAGE_BASE" "$HOMEPAGE_HEAD" || printf false)
           fi
-          if [ "$changelog_only" = true ] || [ "$docs_only" = true ] || [ "$homepage_content" = true ]; then
+          procurement_docs_only=false
+          procurement_classifier="$RUNNER_TEMP/classify_procurement_docs.py"
+          if [ -n "$HOMEPAGE_BASE" ] && git show "$HOMEPAGE_BASE:tools/classify_procurement_docs.py" > "$procurement_classifier" 2>/dev/null; then
+            procurement_docs_only=$(python3 "$procurement_classifier" "$HOMEPAGE_BASE" "$HOMEPAGE_HEAD" || printf false)
+          fi
+          if [ "$changelog_only" = true ] || [ "$docs_only" = true ] || [ "$homepage_content" = true ] || [ "$procurement_docs_only" = true ]; then
             unit_full=false
           else
             unit_full=true
@@ -162,16 +168,42 @@ jobs:
             echo "changelog_only=${changelog_only}"
             echo "docs_only=${docs_only}"
             echo "homepage_content=${homepage_content}"
+            echo "procurement_docs_only=${procurement_docs_only}"
             echo "unit_full=${unit_full}"
           } >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-node@v4
-        if: steps.path_class.outputs.homepage_content == 'true'
+        if: steps.path_class.outputs.homepage_content == 'true' || steps.path_class.outputs.procurement_docs_only == 'true'
         with:
           node-version-file: .node-version
       - name: Verify focused homepage content
         if: steps.path_class.outputs.homepage_content == 'true'
         run: node --test test/start_candidate.test.mjs
+      - name: Run focused procurement documents and listings tests
+        if: steps.path_class.outputs.procurement_docs_only == 'true'
+        run: |
+          set -euo pipefail
+          tests=()
+          for candidate in \
+            test/navigator_rfx_*.test.mjs \
+            test/procurement_documents_publication.test.mjs \
+            test/refresh_open_procurement_documents.test.mjs \
+            test/open_notice_document_listing.test.mjs \
+            test/measure_open_notice_document_listings.test.mjs \
+            test/warehouse_seqra_document_extraction.test.mjs \
+            test/selective_ocr.test.mjs \
+            test/tier2_document_facts.test.mjs; do
+            [ -f "$candidate" ] && tests+=("$candidate")
+          done
+          node --test "${tests[@]}"
+      - name: Verify focused procurement contracts and guards
+        if: steps.path_class.outputs.procurement_docs_only == 'true'
+        env:
+          INVERSE_GUARD_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          node tools/verify_source_contracts.mjs
+          node tools/inverse_control_plane_guard.mjs --check --base "$INVERSE_GUARD_BASE_SHA"
 
       - name: Repository inverse control-plane guard
         env:
@@ -673,6 +705,9 @@ jobs:
       - name: Focused homepage checks passed
         if: needs.changes.outputs.homepage_content == 'true'
         run: echo "The homepage scope and parity checks passed in Detect changed paths."
+      - name: Focused procurement-documents checks passed
+        if: needs.changes.outputs.procurement_docs_only == 'true'
+        run: echo "The procurement documents and listings verification checks passed in Detect changed paths."
       - name: Changelog-only or docs-only — report required check success
         if: needs.changes.outputs.changelog_only == 'true' || needs.changes.outputs.docs_only == 'true'
         run: |

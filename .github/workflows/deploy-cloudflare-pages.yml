@@ -84,8 +84,12 @@ jobs:
       - name: Build verified site artifact
         uses: ./.github/actions/build-site
         with:
-          refresh-decision-outcomes: ${{ github.event_name == 'push' || inputs.refresh_decision_outcomes }}
-          refresh-resident-snapshots: ${{ github.event_name == 'push' || github.event_name == 'schedule' || inputs.refresh_resident_snapshots }}
+          # Code pushes deploy the already-CI-verified committed artifact without
+          # pulling live upstream civic feeds, so unrelated data staleness never
+          # blocks feature deploys. Scheduled runs and workflow_dispatch own live
+          # upstream refreshes.
+          refresh-decision-outcomes: ${{ github.event_name == 'schedule' || inputs.refresh_decision_outcomes }}
+          refresh-resident-snapshots: ${{ github.event_name == 'schedule' || inputs.refresh_resident_snapshots }}
           # Off until a release group is named. A repository variable holds the
           # group id the production build pins; unset keeps the committed input.
           procurement-group-id: ${{ vars.CITYSCROLL_PROCUREMENT_GROUP_ID }}
