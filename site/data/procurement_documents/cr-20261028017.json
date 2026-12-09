@@ -206,6 +206,45 @@
           "locator": "generic_period_of_performance",
           "excerpt": "THE PERFORMANCE PERIOD OF CONTRACT SHALL BE: FROM: FEBRUARY 1, 2027 TO: JANUARY 31, 2032",
           "excerpt_sha256": "92ed6aeb75021f7859c75449049173a166dd7c3d2e471e19b52d3c84437d4a7e"
+        },
+        {
+          "id": "pre-bid-attendance",
+          "role": "event_notice",
+          "subject": "Pre-bid conference / site visit attendance",
+          "applicability": "required",
+          "value": "Pre-Bid conference",
+          "basis": "Pre-Bid conference has been scheduled for the commodity listed above on 12/7/2026.",
+          "condition": null,
+          "pdf_page": 1,
+          "locator": "tier2_verified_pre-bid-attendance",
+          "excerpt": "A Pre-Bid meeting has been scheduled for the commodity listed above on 12/7/2026.",
+          "excerpt_sha256": "7aca0e67eb6a271edabf3ff5d71d398b0bc6f24bff6261da1764d101261ca48c"
+        },
+        {
+          "id": "liquidated-damages",
+          "role": "proposed_agreement",
+          "subject": "Liquidated damages",
+          "applicability": "conditional",
+          "value": "Refer to attached agency specification",
+          "basis": "Refer to attached agency specification for the bid/contract specific liquidated damages terms.",
+          "condition": null,
+          "pdf_page": 6,
+          "locator": "tier2_verified_liquidated-damages",
+          "excerpt": "LIQUIDATED DAMAGES: PLEASE REFER TO ATTACHED AGENCY SPECIFICATION FOR THE BID/CONTRACT SPECIFIC LIQUIDATED DAMAGES TERMS.",
+          "excerpt_sha256": "45674f89e9d51ac30b3f22d8a0cef42e2dfdd422b3bbdaf8c31e3ccc4cff0b9b"
+        },
+        {
+          "id": "questions-channel",
+          "role": "solicitation_instructions",
+          "subject": "Questions & inquiries channel",
+          "applicability": "required",
+          "value": "Email to Christopher Likokas",
+          "basis": "Questions/Concerns regarding this solicitation must be received, in writing, no later than seventy-two (72) hours prior to bid opening date. Please email your q",
+          "condition": null,
+          "pdf_page": 11,
+          "locator": "tier2_verified_questions-channel",
+          "excerpt": "QUESTIONS/CONCERNS REGARDING THIS SOLICITATION MUST BE RECEIVED, IN WRITING, NO LATER THAN SEVENTY-TWO (72) HOURS PRIOR TO BID OPENING DATE. PLEASE EMAIL YOUR QUESTIONS TO CHRISTOPER LIKOKAS AT CLIKOKAS@DCAS.NYC.GOV, MELINE HATCHIKIAN AT MHATCHIKIAN@DCAS.NYC.GOV OR MASHA RUDINA AT MRUDINA@DCAS.NYC.GOV",
+          "excerpt_sha256": "a941c75c6bd29570c635d804eb2f6384a9dab7b2533830d807b4b3c191349784"
         }
       ],
       "abstentions": [],

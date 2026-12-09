@@ -84,7 +84,18 @@
       "container": false,
       "unsectioned_pages": [],
       "sections": [],
-      "events": [],
+      "events": [
+        {
+          "id": "response-deadline-t2-p1",
+          "type": "response_deadline",
+          "local": "2026-12-14T17:00:00",
+          "timezone": "America/New_York",
+          "mode": null,
+          "pdf_page": 1,
+          "excerpt": "The response due date and time is hereby extended to Monday, December 14, 2026, at 5:00PM",
+          "excerpt_sha256": "9793f096790da84999b166a1cc49174a8480a81cf517a50b365e860e4363d2e1"
+        }
+      ],
       "facts": [],
       "abstentions": [
         {
@@ -317,6 +328,19 @@
           "locator": "generic_submission_channel",
           "excerpt": "Responses shall be submitted in PASSPort or emailed to 3DURFI@oti.",
           "excerpt_sha256": "8fcba8a1102455818521a64a6a5f4674ba449ede4c19cc1902b57b53ca2222c7"
+        },
+        {
+          "id": "questions-channel",
+          "role": "solicitation_instructions",
+          "subject": "Questions & inquiries channel",
+          "applicability": "required",
+          "value": "PASSPort Discussion Forum and 3DURFI@oti.nyc.gov",
+          "basis": "The RFI states that questions or inquiries must be submitted in the PASSPort Discussion Forum or to 3DURFI@oti.nyc.gov.",
+          "condition": null,
+          "pdf_page": 1,
+          "locator": "tier2_verified_questions-channel",
+          "excerpt": "All questions or inquiries regarding this RFI/RFx must be submitted in the PASSPort Discussion Forum. If you do not have PASSPort account, please submit all questions and responses to 3DURFI@oti.nyc.gov",
+          "excerpt_sha256": "88b9c5ede5aadd73caff8dd0b9be2cfd5f085ddfa335c8701efac5ceb33d8384"
         }
       ],
       "abstentions": [],
@@ -413,7 +437,21 @@
       "unsectioned_pages": [],
       "sections": [],
       "events": [],
-      "facts": [],
+      "facts": [
+        {
+          "id": "mwbe-goals",
+          "role": "participation_plan",
+          "subject": "M/WBE participation goal",
+          "applicability": "required",
+          "value": "M/WBE Participation Goals",
+          "basis": "Subcontractors and Joint Ventures tab",
+          "condition": null,
+          "pdf_page": 24,
+          "locator": "tier2_verified_mwbe-goals",
+          "excerpt": "In this example, $24,500 is allocated to the Subcontractor Dollar Amount which is 10% of the Proposal Amount (in the Item tab) and can count towards the Participation Goal if the subcontractor is M/WBE Certified in the specified goal.",
+          "excerpt_sha256": "7bfe58689a22529083fc1fe298b9849cec22c223d663aa89bfb671c0a5c362a1"
+        }
+      ],
       "abstentions": [
         {
           "id": "unrecognized-template",

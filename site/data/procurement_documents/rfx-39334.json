@@ -658,6 +658,19 @@
           "locator": "generic_questions_channel",
           "excerpt": "All questions must be submitted in the “Discussion with Buyer” forum in PASSPort.",
           "excerpt_sha256": "a85fdb159cab1cfd44b08fa08513e6b3dbb5771530c7d903cad53276e637ddff"
+        },
+        {
+          "id": "bid-bond",
+          "role": "bond_insurance",
+          "subject": "Bid bond",
+          "applicability": "required",
+          "value": "Bid bond or certified check",
+          "basis": "bidders must include their bid bond with their electronic bid submission in PASSPort or ensure submission of the certified check by in-person delivery or other ",
+          "condition": null,
+          "pdf_page": 1,
+          "locator": "tier2_verified_bid-bond",
+          "excerpt": "a. If the bid security is in a form of a bid bond, bidders must include their bid bond with their electronic bid submission in PASSPort.",
+          "excerpt_sha256": "56e4f1eadc37a86e2aad449344966554f74ca2c773f8b9d11ff509fbb6853ebf"
         }
       ],
       "abstentions": [],
@@ -1073,6 +1086,32 @@
           "locator": "generic_labor_law",
           "excerpt": "ed ineligible to submit a bid on or be awarded a public contract or subcontract pursuant to Article 8 of the State Labor Law, specifically Labor Law § 220-b.",
           "excerpt_sha256": "648b2e6309a115cfa1cb1ab277063021aaae0ae91feace08dde2d7e07c068242"
+        },
+        {
+          "id": "bid-bond",
+          "role": "bond_insurance",
+          "subject": "Bid bond",
+          "applicability": "required",
+          "value": "Yes",
+          "basis": "DEP CONSTRUCTION CONTRACT CONTENTS AND INSTRUCTIONS",
+          "condition": null,
+          "pdf_page": 5,
+          "locator": "tier2_verified_bid-bond",
+          "excerpt": "bidders must include their bid bond with their electronic bid submission in PASSPort.",
+          "excerpt_sha256": "c8a8b18cc6ef8eb6ef458d2365548b38782c4e0403023ba6b084b49ff1c8bde9"
+        },
+        {
+          "id": "prevailing-wage",
+          "role": "labor_compliance",
+          "subject": "Prevailing wage / Labor Law compliance",
+          "applicability": "required",
+          "value": "Yes",
+          "basis": "DEP CONSTRUCTION CONTRACT CONTENTS AND INSTRUCTIONS",
+          "condition": null,
+          "pdf_page": 43,
+          "locator": "tier2_verified_prevailing-wage",
+          "excerpt": "The successful bidder will be required to comply strictly with all federal, State, and local labor laws and regulations, including, but not limited, to providing on-the-job training opportunities and payment of prevailing wages and supplements as required by the New York State Labor Law Section 220.",
+          "excerpt_sha256": "26b05fe90bf63f3ec0f95c0e7973039b0aabe6c974522b8f27ec39c832568e30"
         }
       ],
       "abstentions": [],
@@ -1183,7 +1222,21 @@
       "unsectioned_pages": [],
       "sections": [],
       "events": [],
-      "facts": [],
+      "facts": [
+        {
+          "id": "experience-requirement",
+          "role": "eligibility_evidence",
+          "subject": "Contractor experience requirement",
+          "applicability": "required",
+          "value": "The Bidder must have prior experience on at least three (3) Projects, each substantially completed within the last ten (10) years, and with a minimum three (3) years of experience ",
+          "basis": "Minimum Qualifications: 1. The Bidder must have prior experience on at least three (3) Projects, each substantially completed within the last ten (10) years, an",
+          "condition": null,
+          "pdf_page": 1,
+          "locator": "tier2_verified_experience-requirement",
+          "excerpt": "The Bidder must have prior experience on at least three (3) Projects, each substantially completed within the last ten (10) years, and with a minimum three (3) years of experience performing similar work (in scope and magnitude) as described in this Contract.",
+          "excerpt_sha256": "14f158b01808770ddf57248d6155fb1a45481308c076b70b61d3f879b4e066fb"
+        }
+      ],
       "abstentions": [
         {
           "id": "unrecognized-template",

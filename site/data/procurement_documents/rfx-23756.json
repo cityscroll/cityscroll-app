@@ -609,7 +609,34 @@
         }
       ],
       "events": [],
-      "facts": [],
+      "facts": [
+        {
+          "id": "prevailing-wage",
+          "role": "labor_compliance",
+          "subject": "Prevailing wage / Labor Law compliance",
+          "applicability": "required",
+          "value": "The hourly rates for a freight operator for after-hours deliveries shall be no less than the rate stated for the trade in the Prevailing Wage Schedule, and any subsequent modificat",
+          "basis": "Answer 33 on Page 9",
+          "condition": null,
+          "pdf_page": 9,
+          "locator": "tier2_verified_prevailing-wage",
+          "excerpt": "The hourly rates for a freight operator for after-hours deliveries shall be no less than the rate stated for the trade in the Prevailing Wage Schedule, and any subsequent modifications thereto made by the Comptroller of the City of New York.",
+          "excerpt_sha256": "03f4dfc3d7862e7083d55fb8da38838594f5bb7880a41ce17d2991f5b327e04e"
+        },
+        {
+          "id": "period-of-performance",
+          "role": "proposed_agreement",
+          "subject": "Contract term / period of performance",
+          "applicability": "conditional",
+          "value": "Anticipated construction starts in January 2027 but is contingent upon contract registration",
+          "basis": "Answer 16 on Page 4",
+          "condition": null,
+          "pdf_page": 4,
+          "locator": "tier2_verified_period-of-performance",
+          "excerpt": "Anticipated construction starts in January 2027 but is contingent upon contract registration.",
+          "excerpt_sha256": "1ff49276a4f38be6b294a26b57d3629da00e29144b21b5c791539317fa1390cb"
+        }
+      ],
       "abstentions": [],
       "reading_receipt": {
         "rules_version": "navigator_rfx_document_facts.v3",

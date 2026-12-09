@@ -345,7 +345,21 @@
       "unsectioned_pages": [],
       "sections": [],
       "events": [],
-      "facts": [],
+      "facts": [
+        {
+          "id": "submission-channel",
+          "role": "solicitation_instructions",
+          "subject": "Submission channel",
+          "applicability": "required",
+          "value": "electronic",
+          "basis": "Bidders must submit their bids electronically in PASSPort before 10AM EST on RESPONSE DUE DATE",
+          "condition": null,
+          "pdf_page": 1,
+          "locator": "tier2_verified_submission-channel",
+          "excerpt": "BIDDERS MUST SUBMIT THEIR BIDS ELECTRONICALLY IN PASSPORT BEFORE 10AM EST ON RESPONSE DUE DATE",
+          "excerpt_sha256": "aaa740660536ec5d33e599863abee29f576a29d5b74180aba8b403905b062d83"
+        }
+      ],
       "abstentions": [
         {
           "id": "unrecognized-template",
@@ -891,7 +905,34 @@
       "unsectioned_pages": [],
       "sections": [],
       "events": [],
-      "facts": [],
+      "facts": [
+        {
+          "id": "submission-channel",
+          "role": "solicitation_instructions",
+          "subject": "Submission channel",
+          "applicability": "required",
+          "value": "electronic",
+          "basis": "Bidders must submit their bids electronically in PASSPORT.",
+          "condition": null,
+          "pdf_page": 1,
+          "locator": "tier2_verified_submission-channel",
+          "excerpt": "BIDDERS MUST SUBMIT THEIR BIDS ELECTRONICALLY IN PASSPORT BEFORE 10AM EST ON RESPONSE DUE DATE AND PROVIDE BID SECURITY FOR THE BID TO BE CONSIDERED RESPONSIVE.",
+          "excerpt_sha256": "a7d180e00ab3f291a4f958e97c92fedbd88aa89eb90eb4e5a4a861093de39305"
+        },
+        {
+          "id": "bid-bond",
+          "role": "bond_insurance",
+          "subject": "Bid bond",
+          "applicability": "required",
+          "value": "bid bond or certified check",
+          "basis": "bidders must include their bid bond with their electronic bid submission in PASSPort.",
+          "condition": null,
+          "pdf_page": 1,
+          "locator": "tier2_verified_bid-bond",
+          "excerpt": "a. If the bid security is in the form of a bid bond, bidders must include their bid bond with their electronic bid submission in PASSPort.",
+          "excerpt_sha256": "9d92f63e14ffec33cb3381b37722206db4339c14601a133ce9845e0b5d3917e0"
+        }
+      ],
       "abstentions": [
         {
           "id": "unrecognized-template",
@@ -1602,8 +1643,69 @@
       "container": false,
       "unsectioned_pages": [],
       "sections": [],
-      "events": [],
-      "facts": [],
+      "events": [
+        {
+          "id": "pre-bid-conference-t2-p1",
+          "type": "pre_bid_conference",
+          "local": "2026-07-30T10:00:00",
+          "timezone": "America/New_York",
+          "mode": null,
+          "pdf_page": 1,
+          "excerpt": "A Pre-Bid Conference will take place on 7/30/2026 at 10:00AM EST. Interested bidders must download and complete the NDA per the instructions provided in the “C547B NDA Form and Instructions” document.",
+          "excerpt_sha256": "fba6be64e6aba3f6703d2b9dd0c0cc967347a12f37bb212dfa2db7a7204ff7c3"
+        },
+        {
+          "id": "bid-opening-t2-p2",
+          "type": "bid_opening",
+          "local": "2026-09-30T14:00:00",
+          "timezone": "America/New_York",
+          "mode": null,
+          "pdf_page": 2,
+          "excerpt": "Bid Opening Information: Bidders are welcome to attend the Bid Opening by way of Microsoft Teams at 2:00PM EST on 9/30/2026.",
+          "excerpt_sha256": "10c380bc9230bf4127ba35a7616c1e4910cea3645e4f89721abdd158fc0f4670"
+        }
+      ],
+      "facts": [
+        {
+          "id": "submission-channel",
+          "role": "solicitation_instructions",
+          "subject": "Submission channel",
+          "applicability": "required",
+          "value": "Electronic submission in PASSPort",
+          "basis": "PAPER BID SUBMISSIONS ARE NOT ACCEPTABLE AND WILL BE DEEMED NON-RESPONSIVE.",
+          "condition": null,
+          "pdf_page": 1,
+          "locator": "tier2_verified_submission-channel",
+          "excerpt": "BIDDERS MUST SUBMIT THEIR BIDS ELECTRONICALLY IN PASSPORT BEFORE 10AM EST ON RESPONSE DUE DATE",
+          "excerpt_sha256": "aaa740660536ec5d33e599863abee29f576a29d5b74180aba8b403905b062d83"
+        },
+        {
+          "id": "bid-bond",
+          "role": "bond_insurance",
+          "subject": "Bid bond",
+          "applicability": "required",
+          "value": "Included with electronic bid submission",
+          "basis": "If the bid security is in the form of a bid bond, bidders must include their bid bond with their electronic bid submission in PASSPort.",
+          "condition": null,
+          "pdf_page": 1,
+          "locator": "tier2_verified_bid-bond",
+          "excerpt": "a. If the bid security is in the form of a bid bond, bidders must include their bid bond with their electronic bid submission in PASSPort.",
+          "excerpt_sha256": "9d92f63e14ffec33cb3381b37722206db4339c14601a133ce9845e0b5d3917e0"
+        },
+        {
+          "id": "questions-channel",
+          "role": "solicitation_instructions",
+          "subject": "Questions & inquiries channel",
+          "applicability": "required",
+          "value": "Discussion with Buyer forum in PASSPort",
+          "basis": "All questions must be submitted in the “Discussion with Buyer” forum in PASSPort.",
+          "condition": null,
+          "pdf_page": 2,
+          "locator": "tier2_verified_questions-channel",
+          "excerpt": "All questions must be submitted in the “Discussion with Buyer” forum in PASSPort.",
+          "excerpt_sha256": "a85fdb159cab1cfd44b08fa08513e6b3dbb5771530c7d903cad53276e637ddff"
+        }
+      ],
       "abstentions": [
         {
           "id": "unrecognized-template",

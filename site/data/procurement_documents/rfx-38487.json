@@ -207,6 +207,19 @@
           "locator": "generic_mwbe_technical_point_preference",
           "excerpt": "Proposals from New York State or City certified M/WBEs shall receive a point preference of 5% of the total technical points earned in the evaluation of the proposal.",
           "excerpt_sha256": "c3ab6243b655eac35f4680fcf1472d26cdcb03dd94d094b61aad411259f16244"
+        },
+        {
+          "id": "period-of-performance",
+          "role": "proposed_agreement",
+          "subject": "Contract term / period of performance",
+          "applicability": "required",
+          "value": "2192 consecutive calendar days",
+          "basis": "Anticipated Contract Term",
+          "condition": null,
+          "pdf_page": 3,
+          "locator": "tier2_verified_period-of-performance",
+          "excerpt": "It is anticipated that the term of the contract(s) awarded from this RFP will be 2192 consecutive calendar days from the date of written notice to proceed for the preliminary design phase until final completion of the construction contract.",
+          "excerpt_sha256": "c0a670f068f38406cc4fccdc1bd4f1e7bbff0394e7b595dc47556bfefad2a20a"
         }
       ],
       "abstentions": [],

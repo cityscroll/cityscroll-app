@@ -411,7 +411,21 @@
       "unsectioned_pages": [],
       "sections": [],
       "events": [],
-      "facts": [],
+      "facts": [
+        {
+          "id": "submission-channel",
+          "role": "solicitation_instructions",
+          "subject": "Submission channel",
+          "applicability": "required",
+          "value": "PASSPort",
+          "basis": "Login to PASSPort and access the RFx through the provided link.",
+          "condition": null,
+          "pdf_page": 2,
+          "locator": "tier2_verified_submission-channel",
+          "excerpt": "Login to PASSPort 1. You will receive a notification from PASSPort inviting you to respond to an opportunity created by an agency (RFx). 2. Click on the link in the notification to login into PASSPort and access the RFx.",
+          "excerpt_sha256": "3261554809da125c9b5b1caa7b65f285ab1699b81c346df0999c2d590971a749"
+        }
+      ],
       "abstentions": [
         {
           "id": "unrecognized-template",

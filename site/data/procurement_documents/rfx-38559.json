@@ -136,7 +136,47 @@
         }
       ],
       "events": [],
-      "facts": [],
+      "facts": [
+        {
+          "id": "prevailing-wage",
+          "role": "labor_compliance",
+          "subject": "Prevailing wage / Labor Law compliance",
+          "applicability": "required",
+          "value": "NYC Comptrollers Labor Law 220",
+          "basis": "NYSDOT Standard Specifications",
+          "condition": null,
+          "pdf_page": 4,
+          "locator": "tier2_verified_prevailing-wage",
+          "excerpt": "This Contract is also Subject to the APPRENTICESHIP PROGRAM and the NYC Comptrollers Labor Law 220 prevailing wages requirements as described in the Solicitation Materials.",
+          "excerpt_sha256": "485291011b98eb8c4809eb91acdec577e27eeeae0b8612864fa3bd79a4257f4f"
+        },
+        {
+          "id": "bid-bond",
+          "role": "bond_insurance",
+          "subject": "Bid bond",
+          "applicability": "required",
+          "value": "10% of the amount of the proposal",
+          "basis": "NYSDOT Standard Specifications",
+          "condition": null,
+          "pdf_page": 4,
+          "locator": "tier2_verified_bid-bond",
+          "excerpt": "a bid bond not less than 10% of the amount of the proposal, payable to the Comptroller of the City of New York.",
+          "excerpt_sha256": "0b318214375e95e6d132414915ed89ef50dbd6ebb2eac8b355a8362662d3d789"
+        },
+        {
+          "id": "questions-channel",
+          "role": "solicitation_instructions",
+          "subject": "Questions & inquiries channel",
+          "applicability": "required",
+          "value": "nkumar@dot.nyc.gov",
+          "basis": "NYSDOT Standard Specifications",
+          "condition": null,
+          "pdf_page": 5,
+          "locator": "tier2_verified_questions-channel",
+          "excerpt": "All questions shall be submitted in writing to the designated person indicated below under the subject line “When and Where Structural Repairs and Other Miscellaneous Work”. Deadline for submission of questions is November 24th 2026 by 4:00 PM.",
+          "excerpt_sha256": "2524c67e3af8a6977ae20a78fa5195c965f3f3b762845502d372e35f2c2d518f"
+        }
+      ],
       "abstentions": [],
       "reading_receipt": {
         "rules_version": "navigator_rfx_document_facts.v3",
@@ -755,7 +795,21 @@
       "unsectioned_pages": [],
       "sections": [],
       "events": [],
-      "facts": [],
+      "facts": [
+        {
+          "id": "bid-bond",
+          "role": "bond_insurance",
+          "subject": "Bid bond",
+          "applicability": "required",
+          "value": "Bidder may be required to provide a Bid Bond in the amount required pursuant to Schedule A and shall be provided in a form consistent with this Attachment.",
+          "basis": "BID BOND INSTRUCTIONS 1. If the Bidder elects to submit a Bid Bond, the Bid Bond shall be in the amount required pursuant to Schedule A and shall be provided in",
+          "condition": null,
+          "pdf_page": 1,
+          "locator": "tier2_verified_bid-bond",
+          "excerpt": "If the Bidder elects to submit a Bid Bond, the Bid Bond shall be in the amount required pursuant to Schedule A and shall be provided in a form consistent with this Attachment.",
+          "excerpt_sha256": "c6bdd271d142dd53f6caf2f5c8e96d3b7b6f9eb6c661fd6a4c36fd60bcba9b70"
+        }
+      ],
       "abstentions": [
         {
           "id": "unrecognized-template",
@@ -963,7 +1017,21 @@
       "unsectioned_pages": [],
       "sections": [],
       "events": [],
-      "facts": [],
+      "facts": [
+        {
+          "id": "experience-requirement",
+          "role": "eligibility_evidence",
+          "subject": "Contractor experience requirement",
+          "applicability": "conditional",
+          "value": "If the Bidder is relying on the prior experience of only one of its principals, such principal must hold an ownership interest of 51% or greater in the entity submitting the Bid.",
+          "basis": "Minimum Qualifications",
+          "condition": null,
+          "pdf_page": 1,
+          "locator": "tier2_verified_experience-requirement",
+          "excerpt": "If the Bidder is relying on the prior experience of only one of its principals, such principal must hold an ownership interest of 51% or greater in the entity submitting the Bid.",
+          "excerpt_sha256": "261466303e8841121b37365294d6c6e7a157f518a605bc7c546348f687fa70f3"
+        }
+      ],
       "abstentions": [
         {
           "id": "unrecognized-template",
@@ -1181,6 +1249,32 @@
           "locator": "generic_labor_law",
           "excerpt": "ays after issuance of its first payroll, and every thirty (30) Days thereafter, pursuant to Labor Law Section 220(3-a)(a)(iii).",
           "excerpt_sha256": "fbe73a85157f2b8ef43e2a0744cb756e0145718866e54077aa57f9ea0361b2d3"
+        },
+        {
+          "id": "cgl-insurance",
+          "role": "bond_insurance",
+          "subject": "Commercial general liability insurance",
+          "applicability": "required",
+          "value": "Commercial General Liability Insurance",
+          "basis": "Part F General Conditions, Page 11",
+          "condition": null,
+          "pdf_page": 11,
+          "locator": "tier2_verified_cgl-insurance",
+          "excerpt": "Commercial General Liability Insurance with limits of at least those by 1 RCNY §101-08.",
+          "excerpt_sha256": "504fa449ab69c640e8d9bf67acc13d5d7ebd7a729e9e9b5071624e35f799168d"
+        },
+        {
+          "id": "prevailing-wage",
+          "role": "labor_compliance",
+          "subject": "Prevailing wage / Labor Law compliance",
+          "applicability": "required",
+          "value": "Prevailing Wage Schedule",
+          "basis": "Attachment 3a, Page 156",
+          "condition": null,
+          "pdf_page": 156,
+          "locator": "tier2_verified_prevailing-wage",
+          "excerpt": "Prevailing rates are required to be annexed to and form part of the public work contract pursuant to Labor Law section 220 (3).",
+          "excerpt_sha256": "60b0f547a2a56b02ca6d53737330081e0201bd757673cda0f8b59f140c3ff4bf"
         }
       ],
       "abstentions": [],
