@@ -9,7 +9,7 @@
     "agency": null,
     "navigator_url": null,
     "official_notice_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261028017",
-    "observed_at": "2026-12-08T21:50:56.041Z"
+    "observed_at": "2026-12-09T13:04:00.959Z"
   },
   "observation": {
     "access_mode": "anonymous-direct-http",
@@ -23,7 +23,7 @@
       "sha256": "f4128b5486eb59b386c9a07f4d30a15bb0df74f524e59a72258ba9c054226092",
       "bytes": 2327273,
       "content_type": "application/pdf",
-      "acquired_at": "2026-12-08T21:50:56.742Z",
+      "acquired_at": "2026-12-09T13:04:01.831Z",
       "access_mode": "anonymous-direct-http",
       "raw_object_path": "warehouse/raw/city-record-online/documents/f4128b5486eb59b386c9a07f4d30a15bb0df74f524e59a72258ba9c054226092.pdf",
       "page_count": 103,
@@ -34,7 +34,7 @@
         "extractor": "seqra_document_page_extract.py.v1",
         "pdf_library": "pdftotext 26.12.0",
         "ontology_version": "procurement-documents.v1",
-        "rules_version": "navigator_rfx_document_facts.v2"
+        "rules_version": "navigator_rfx_document_facts.v3"
       },
       "extractions": [
         {
@@ -49,6 +49,19 @@
           "pages_with_text": 103,
           "ocr_required_pages": [],
           "extracted_at": "2026-12-08T21:46:13.301Z"
+        },
+        {
+          "extraction_key": {
+            "sha256": "f4128b5486eb59b386c9a07f4d30a15bb0df74f524e59a72258ba9c054226092",
+            "extractor": "seqra_document_page_extract.py.v1",
+            "pdf_library": "pdftotext 26.12.0",
+            "ontology_version": "procurement-documents.v1",
+            "rules_version": "navigator_rfx_document_facts.v3"
+          },
+          "page_count": 103,
+          "pages_with_text": 103,
+          "ocr_required_pages": [],
+          "extracted_at": "2026-12-09T13:04:01.831Z"
         }
       ],
       "recognized_template": "nyc_solicitation_clauses.v1",
@@ -197,11 +210,11 @@
       ],
       "abstentions": [],
       "reading_receipt": {
-        "rules_version": "navigator_rfx_document_facts.v2",
+        "rules_version": "navigator_rfx_document_facts.v3",
         "ontology_version": "procurement_document_facts.v1",
-        "cache_key": "[\"f4128b5486eb59b386c9a07f4d30a15bb0df74f524e59a72258ba9c054226092\",\"seqra_document_page_extract.py.v1\",\"pdftotext 26.12.0\",\"procurement-documents.v1\",\"procurement_document_facts.v1\",\"navigator_rfx_document_facts.v2\"]",
+        "cache_key": "[\"f4128b5486eb59b386c9a07f4d30a15bb0df74f524e59a72258ba9c054226092\",\"seqra_document_page_extract.py.v1\",\"pdftotext 26.12.0\",\"procurement-documents.v1\",\"procurement_document_facts.v1\",\"navigator_rfx_document_facts.v3\"]",
         "cache_hit": false,
-        "latency_ms": 40.123749999998836,
+        "latency_ms": 38.52529100002721,
         "stored_bytes": 1625,
         "projection_bytes": 1625,
         "model_calls": 0,
@@ -234,8 +247,8 @@
         "status": 200,
         "bytes": 2327273,
         "sha256": "f4128b5486eb59b386c9a07f4d30a15bb0df74f524e59a72258ba9c054226092",
-        "requested_at": "2026-12-08T21:50:56.041Z",
-        "retrieved_at": "2026-12-08T21:50:56.742Z",
+        "requested_at": "2026-12-09T13:04:00.959Z",
+        "retrieved_at": "2026-12-09T13:04:01.831Z",
         "pdf_library_version": "pdftotext 26.12.0"
       }
     }

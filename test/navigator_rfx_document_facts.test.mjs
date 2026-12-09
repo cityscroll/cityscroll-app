@@ -464,7 +464,7 @@ test("generic NYC solicitation clause extraction quotes verbatim M/WBE, Schedule
     [
       ["mwbe-participation-goal", 2, "20%"],
       ["mwbe-utilization-plan", 2, "Complete and submit Schedule B (M/WBE Utilization Plan)"],
-      ["submission-channel", 2, "Submit via PASSPort"],
+      ["submission-channel", 2, "Submit via PASSPort (electronic only)"],
       ["labor-law", 3, "New York Labor Law § 220 (prevailing wage)"],
     ],
   );
@@ -499,6 +499,45 @@ test("generic NYC solicitation clause extraction quotes verbatim M/WBE, Schedule
     [
       ["basis-for-award", 2, "Lowest responsive and responsible bidder"],
       ["period-of-performance", 1, "FEBRUARY 1, 2027 to JANUARY 31, 2032"],
+    ],
+  );
+});
+
+test("Wave 1 Schedule A, event/deadline, and contract-book section extractors produce verbatim page-cited outputs", () => {
+  const pages = [
+    { page_number: 1, text: "NOTICE TO BIDDERS: A mandatory Pre-Bid Conference will take place on 11/23/2026 at 10:00AM EST via Microsoft Teams. All questions must be submitted in the “Discussion with Buyer” forum in PASSPort.", ocr_required: false },
+    { page_number: 2, text: "Bid Opening has been extended to December 10, 2026 at 3:00 PM via Microsoft Teams. Please be advised that the bid due date for Contract X has been extended to December 10, 2026. Bid Submittal is due electronically at 10:00 AM via PASSPort.", ocr_required: false },
+    { page_number: 3, text: "SCHEDULE A REFERENCE ITEM REQUIREMENTS Bid Security or 0% of Bid Bid Bond. Retained Percentage 5% of Voucher. Guaranty Period 1 Year(s). Liquidated Damages: $500.00 for each consecutive calendar day. Sub-contracting: not to exceed 40% of the contract value. Partial Payment: will be allowed.", ocr_required: false },
+    { page_number: 4, text: "SCHEDULE A TYPES OF INSURANCE ■ Commercial General Liability Art. 15(A)(1) $2,000,000.00 per occurrence $4,000,000.00 aggregate ■ Workers’ Compensation Statutory", ocr_required: false },
+    ...Array.from({ length: 6 }, (_, i) => ({ page_number: i + 5, text: i === 2 ? "GENERAL SPECIFICATIONS Scope of work details." : `Body page ${i + 5}`, ocr_required: false })),
+  ];
+  const projection = readNavigatorDocumentFacts({
+    document: { document_id: "w1-1", label: "Contract Book.pdf", page_count: 10 },
+    pages,
+    pageCount: 10,
+  });
+  const byId = new Map(projection.facts.map((fact) => [fact.id, fact]));
+  assert.equal(byId.get("bid-bond")?.applicability, "not_applicable");
+  assert.equal(byId.get("retained-percentage")?.value, "5% of voucher");
+  assert.equal(byId.get("guaranty-period")?.value, "1 Year(s)");
+  assert.equal(byId.get("liquidated-damages")?.value, "$500.00 for each consecutive calendar day");
+  assert.equal(byId.get("subcontracting")?.value, "not to exceed 40% of the contract value");
+  assert.equal(byId.get("insurance-commercial-general-liability")?.value, "$2,000,000.00 per occurrence $4,000,000.00 aggregate");
+  assert.equal(byId.get("insurance-workers-compensation")?.value, "Statutory");
+  assert.equal(byId.get("questions-channel")?.value, "PASSPort “Discussion with Buyer” forum");
+
+  const eventsByType = new Map(projection.events.map((event) => [event.type, event]));
+  assert.equal(eventsByType.get("pre_bid_conference")?.local, "2026-11-23T10:00:00");
+  assert.match(eventsByType.get("pre_bid_conference")?.mode || "", /mandatory/);
+  assert.equal(eventsByType.get("response_deadline")?.local, "2026-12-10T10:00:00");
+  assert.equal(eventsByType.get("bid_opening")?.local, "2026-12-10T15:00:00");
+
+  assert.deepEqual(
+    projection.sections.map((section) => [section.id, section.pdf_pages]),
+    [
+      ["notice-to-bidders", [1, 2]],
+      ["schedule-a", [3, 6]],
+      ["scope-specifications", [7, 10]],
     ],
   );
 });

@@ -19,7 +19,9 @@
  * so existing importers of this file are unaffected by that move.
  */
 import { execFileSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { randomUUID } from "node:crypto";
+import { existsSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -54,13 +56,36 @@ export function detectPdfLibraryVersionViaPython() {
   }
 }
 
+const LARGE_PDF_TEMP_THRESHOLD_BYTES = 16 * 1024 * 1024;
+const EXTRACT_MAX_BUFFER_BYTES = 128 * 1024 * 1024;
+const EXTRACT_TIMEOUT_MS = 90_000;
+
 /** Invoke the Python page extractor as a subprocess. IO wrapper; not pure. */
 export function extractPdfPagesViaPython(bytes) {
   let stdout;
+  let tempPath = null;
   try {
-    stdout = execFileSync(pdfPageExtractorPython(), [PAGE_EXTRACT_SCRIPT], { input: bytes, maxBuffer: 64 * 1024 * 1024 });
+    const buf = Buffer.isBuffer(bytes) ? bytes : Buffer.from(bytes);
+    if (buf.length > LARGE_PDF_TEMP_THRESHOLD_BYTES) {
+      tempPath = path.join(tmpdir(), `cityscroll-pdf-extract-${randomUUID()}.pdf`);
+      writeFileSync(tempPath, buf);
+      stdout = execFileSync(pdfPageExtractorPython(), [PAGE_EXTRACT_SCRIPT, tempPath], {
+        maxBuffer: EXTRACT_MAX_BUFFER_BYTES,
+        timeout: EXTRACT_TIMEOUT_MS,
+      });
+    } else {
+      stdout = execFileSync(pdfPageExtractorPython(), [PAGE_EXTRACT_SCRIPT], {
+        input: buf,
+        maxBuffer: EXTRACT_MAX_BUFFER_BYTES,
+        timeout: EXTRACT_TIMEOUT_MS,
+      });
+    }
   } catch (error) {
     return { status: "extract_failed", reason: `subprocess_error:${error.message}`, pages: [] };
+  } finally {
+    if (tempPath) {
+      try { rmSync(tempPath, { force: true }); } catch { /* ignore */ }
+    }
   }
   try {
     return JSON.parse(stdout.toString("utf8"));

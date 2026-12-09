@@ -157,13 +157,18 @@ def _inspect_image_pages_from_dictionaries(data: bytes) -> dict[int, int]:
 
 def _inspect_image_pages(data: bytes) -> dict[int, int]:
     """Count significant raster XObject images (>=50x50px) per 1-based page."""
+    if len(data) > 8 * 1024 * 1024:
+        counts = _inspect_image_pages_via_pdfimages(data)
+        return counts if counts is not None else {}
     try:
         import logging
         from pypdf import PdfReader  # type: ignore
         logging.getLogger("pypdf").setLevel(logging.ERROR)
     except ImportError:
         counts = _inspect_image_pages_via_pdfimages(data)
-        return counts or _inspect_image_pages_from_dictionaries(data)
+        if counts is not None:
+            return counts
+        return _inspect_image_pages_from_dictionaries(data)
     try:
         reader = PdfReader(io.BytesIO(data))
     except Exception:  # noqa: BLE001
@@ -189,9 +194,9 @@ def _inspect_image_pages(data: bytes) -> dict[int, int]:
     return counts
 
 
-def _inspect_image_pages_via_pdfimages(data: bytes) -> dict[int, int]:
+def _inspect_image_pages_via_pdfimages(data: bytes) -> dict[int, int] | None:
     if not shutil.which("pdfimages"):
-        return {}
+        return None
     import tempfile
     import os
     tmp_path = None
@@ -207,7 +212,7 @@ def _inspect_image_pages_via_pdfimages(data: bytes) -> dict[int, int]:
             timeout=15,
         )
         if proc.returncode != 0:
-            return {}
+            return None
         counts: dict[int, int] = {}
         for line in proc.stdout.decode("utf-8", errors="replace").splitlines()[2:]:
             parts = line.split()
@@ -219,7 +224,7 @@ def _inspect_image_pages_via_pdfimages(data: bytes) -> dict[int, int]:
                     counts[pno] = counts.get(pno, 0) + 1
         return counts
     except Exception:  # noqa: BLE001
-        return {}
+        return None
     finally:
         if tmp_path and os.path.exists(tmp_path):
             try:
@@ -232,17 +237,38 @@ def _extract_via_pdftotext(data: bytes) -> tuple[str, list[str]] | None:
     pdf_library = _detect_pdftotext_library()
     if not pdf_library:
         return None
+    import os
+    import tempfile
+    tmp_path = None
     try:
-        proc = subprocess.run(
-            ["pdftotext", "-layout", "-", "-"],
-            input=data,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            check=False,
-            timeout=30,
-        )
+        if len(data) > 8 * 1024 * 1024:
+            with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as tf:
+                tf.write(data)
+                tmp_path = tf.name
+            proc = subprocess.run(
+                ["pdftotext", "-layout", tmp_path, "-"],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                check=False,
+                timeout=60,
+            )
+        else:
+            proc = subprocess.run(
+                ["pdftotext", "-layout", "-", "-"],
+                input=data,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                check=False,
+                timeout=30,
+            )
     except Exception:  # noqa: BLE001
         return None
+    finally:
+        if tmp_path and os.path.exists(tmp_path):
+            try:
+                os.unlink(tmp_path)
+            except OSError:
+                pass
     if proc.returncode != 0:
         return None
     raw = proc.stdout.decode("utf-8", errors="replace")
