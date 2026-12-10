@@ -5,6 +5,1953 @@
   "kind": "by_board",
   "entries": [
     [
+      "queens-cb-07",
+      [
+        {
+          "object_type": "meeting",
+          "schema": "cityscroll.meeting_object.v1",
+          "meeting_id": "meeting:community_board:nyc-calendar:queens-cb-07:2026-10-19:regular-public-hearing-meeting",
+          "source_keys": [
+            {
+              "source_system": "community_board",
+              "key_type": "publisher_event_id",
+              "value": "nyc-calendar:queens-cb-07:2026-10-19:regular-public-hearing-meeting"
+            }
+          ],
+          "publisher_identifier": null,
+          "title": "Regular & Public Hearing meeting",
+          "event_date": "2026-10-19",
+          "event_end": null,
+          "schedule": {
+            "schema": "cityscroll.meeting_schedule.v1",
+            "starts_at": null,
+            "timezone": "America/New_York",
+            "precision": "date_only",
+            "basis": "publisher_field",
+            "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+            "observed_at": "2026-10-17T01:23:11.072Z",
+            "raw_date": "2026-10-19",
+            "raw_time": null,
+            "status": "date_only"
+          },
+          "meeting_family": "community_board_meeting_v0",
+          "activity": null,
+          "attendance_mode": null,
+          "speaking_rights": "unknown",
+          "observer_access": null,
+          "access_steps": [],
+          "venue": null,
+          "location_assertions": [
+            {
+              "schema": "cityscroll.meeting_location_assertion.v1",
+              "assertion_id": "location_assertion:meeting:community_board:nyc-calendar:queens-cb-07:2026-10-19:regular-public-hearing-meeting::venue::venue::1",
+              "meeting_id": "meeting:community_board:nyc-calendar:queens-cb-07:2026-10-19:regular-public-hearing-meeting",
+              "record_id": "nyc-calendar:queens-cb-07:2026-10-19:regular-public-hearing-meeting",
+              "role": "venue",
+              "validity": "unlocated",
+              "attendance_meaning": "not_stated",
+              "original_address": null,
+              "venue_name": null,
+              "components": null,
+              "wrapper": null,
+              "source_field": "venue",
+              "source_passage": null,
+              "passage_locator": null,
+              "passage_text_sha256": null,
+              "source_receipt": {
+                "schema": "cityscroll.community_board_source_receipt.v1",
+                "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+                "observed_at": "2026-10-17T01:23:11.072Z",
+                "status": "ok",
+                "fetch_status": "200",
+                "content_type": "text/html;charset=UTF-8",
+                "content_length": 22983,
+                "parser": "nyc_official_calendar_v1",
+                "reason": null,
+                "content_sha256": "22093eece1e8bb174ddd41c1bd1a664200f792e2864b7709974b33a371c21fb1"
+              }
+            }
+          ],
+          "participation": {
+            "links": [],
+            "remote_join_url": null,
+            "emails": [],
+            "phones": [],
+            "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page"
+          },
+          "committee": null,
+          "agency": null,
+          "board_name": "Queens Community Board 7",
+          "description": null,
+          "search_text": "Regular & Public Hearing meeting",
+          "affected_area": {
+            "scope": "local",
+            "boroughs": [
+              "Queens"
+            ],
+            "community_boards": [
+              "queens-cb-07"
+            ],
+            "community_districts": [
+              "Q07"
+            ],
+            "neighborhoods": [],
+            "addresses": []
+          },
+          "meeting_documents": [],
+          "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+          "source_system": "community_board",
+          "meeting_origin": "official_community_board_calendar",
+          "source_receipt": {
+            "schema": "cityscroll.community_board_source_receipt.v1",
+            "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+            "observed_at": "2026-10-17T01:23:11.072Z",
+            "status": "ok",
+            "fetch_status": "200",
+            "content_type": "text/html;charset=UTF-8",
+            "content_length": 22983,
+            "parser": "nyc_official_calendar_v1",
+            "reason": null,
+            "content_sha256": "22093eece1e8bb174ddd41c1bd1a664200f792e2864b7709974b33a371c21fb1"
+          },
+          "join_status": "unknown",
+          "institution_refs": {
+            "agency_ref": null,
+            "board_ref": "community-board:queens-cb-07"
+          },
+          "compatibility": {
+            "legacy_notice_href": null,
+            "legacy_fragment_href": null,
+            "publisher_href": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page"
+          },
+          "request_id": null,
+          "source_record_id": "nyc-calendar:queens-cb-07:2026-10-19:regular-public-hearing-meeting",
+          "board_id": "queens-cb-07",
+          "record_kind": "event",
+          "record_id": "nyc-calendar:queens-cb-07:2026-10-19:regular-public-hearing-meeting",
+          "record_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+          "date": "2026-10-19",
+          "start_at": null,
+          "end_at": null,
+          "category": "upcoming_meetings",
+          "format": "html",
+          "publisher_identifiers": [],
+          "source_entry_evidence": {
+            "locator": {
+              "type": "calendar_date_title",
+              "date": "2026-10-19",
+              "title": "Regular & Public Hearing meeting"
+            },
+            "excerpt": "October 19, 2026"
+          },
+          "source_role": "upcoming_meetings",
+          "observed_receipt": {
+            "schema": "cityscroll.community_board_source_receipt.v1",
+            "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+            "observed_at": "2026-10-17T01:23:11.072Z",
+            "status": "ok",
+            "fetch_status": "200",
+            "content_type": "text/html;charset=UTF-8",
+            "content_length": 22983,
+            "parser": "nyc_official_calendar_v1",
+            "reason": null,
+            "content_sha256": "22093eece1e8bb174ddd41c1bd1a664200f792e2864b7709974b33a371c21fb1"
+          },
+          "short_title": "Regular & Public Hearing meeting",
+          "start_date": "2026-12-10T11:31:45.525Z",
+          "detail_retention": {
+            "schema": "cityscroll.community_board_retained_meeting_detail.v1",
+            "basis": "previously_admitted",
+            "omitted_from_upcoming": true,
+            "cancellation_inferred": false,
+            "linked_from": null,
+            "as_of_day": "2026-12-10"
+          },
+          "collection_visibility": "suppressed",
+          "timing_status": "past",
+          "location_memberships": [
+            {
+              "record_id": "meeting:community_board:nyc-calendar:queens-cb-07:2026-10-19:regular-public-hearing-meeting",
+              "assertion_id": "location_assertion:meeting:community_board:nyc-calendar:queens-cb-07:2026-10-19:regular-public-hearing-meeting::host_jurisdiction::board_id::1",
+              "role": "host_jurisdiction",
+              "bbl": null,
+              "memberships": {
+                "community_district": "Q07"
+              },
+              "point": null,
+              "confidence": 1,
+              "confidence_tier": "strong",
+              "provenance": {
+                "source_method": "board_covers_district",
+                "source_path": {
+                  "source_field": "board_id",
+                  "source_passage": null,
+                  "passage_locator": null,
+                  "passage_text_sha256": null,
+                  "original_address": null,
+                  "venue_name": null,
+                  "components": null
+                }
+              }
+            }
+          ],
+          "type_of_notice_description": "upcoming_meetings",
+          "section_name": "Community Board Meetings",
+          "meeting_join": {
+            "schema": "cityscroll.community_board_source_join.v1",
+            "status": "unknown",
+            "official": false,
+            "reason": "no_city_record_notice",
+            "board_id": "queens-cb-07",
+            "meeting_date": "2026-10-19",
+            "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+            "source_record_id": "nyc-calendar:queens-cb-07:2026-10-19:regular-public-hearing-meeting",
+            "join": {
+              "matched": false,
+              "method": "exact_board_date_publisher_identifier",
+              "reason": "no_city_record_notice"
+            },
+            "provenance": {
+              "schema": "cityscroll.community_board_meeting_provenance.v1",
+              "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+              "source_record_id": "nyc-calendar:queens-cb-07:2026-10-19:regular-public-hearing-meeting",
+              "source_index_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+              "observed_receipt": {
+                "schema": "cityscroll.community_board_source_receipt.v1",
+                "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+                "observed_at": "2026-10-17T01:23:11.072Z",
+                "status": "ok",
+                "fetch_status": "200",
+                "content_type": "text/html;charset=UTF-8",
+                "content_length": 22983,
+                "parser": "nyc_official_calendar_v1",
+                "reason": null,
+                "content_sha256": "22093eece1e8bb174ddd41c1bd1a664200f792e2864b7709974b33a371c21fb1"
+              },
+              "adapter": "nyc_official_calendar_v1"
+            }
+          },
+          "source_provenance": {
+            "schema": "cityscroll.community_board_meeting_provenance.v1",
+            "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+            "source_record_id": "nyc-calendar:queens-cb-07:2026-10-19:regular-public-hearing-meeting",
+            "source_index_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+            "observed_receipt": {
+              "schema": "cityscroll.community_board_source_receipt.v1",
+              "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+              "observed_at": "2026-10-17T01:23:11.072Z",
+              "status": "ok",
+              "fetch_status": "200",
+              "content_type": "text/html;charset=UTF-8",
+              "content_length": 22983,
+              "parser": "nyc_official_calendar_v1",
+              "reason": null,
+              "content_sha256": "22093eece1e8bb174ddd41c1bd1a664200f792e2864b7709974b33a371c21fb1"
+            },
+            "adapter": "nyc_official_calendar_v1"
+          },
+          "entity_refs_all": [
+            "community-board:queens-cb-07",
+            "meeting:community_board:nyc-calendar:queens-cb-07:2026-10-19:regular-public-hearing-meeting"
+          ],
+          "institution_edges": [
+            {
+              "schema": "cityscroll.community_board_hosts_meeting_edge.v1",
+              "contract": "cityscroll.community_board_hosts_meeting_source_contract.v1",
+              "edge_type": "hosts_meeting",
+              "relation": "hosts_meeting",
+              "status": "held",
+              "promoted": false,
+              "reason": "publisher_identifier_missing",
+              "from": "community-board:queens-cb-07",
+              "to": "meeting:community_board:nyc-calendar:queens-cb-07:2026-10-19:regular-public-hearing-meeting",
+              "target_kind": "meeting",
+              "target_id": "meeting:community_board:nyc-calendar:queens-cb-07:2026-10-19:regular-public-hearing-meeting",
+              "target_name": "Regular & Public Hearing meeting",
+              "canonical_href": null,
+              "href": null,
+              "board_href": "/community-boards/queens-cb-07/",
+              "institution_refs": {
+                "board_ref": "community-board:queens-cb-07"
+              },
+              "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+              "source_record_id": "nyc-calendar:queens-cb-07:2026-10-19:regular-public-hearing-meeting",
+              "source_receipt": {
+                "schema": "cityscroll.community_board_source_receipt.v1",
+                "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+                "observed_at": "2026-10-17T01:23:11.072Z",
+                "status": "ok",
+                "fetch_status": "200",
+                "content_type": "text/html;charset=UTF-8",
+                "content_length": 22983,
+                "parser": "nyc_official_calendar_v1",
+                "reason": null,
+                "content_sha256": "22093eece1e8bb174ddd41c1bd1a664200f792e2864b7709974b33a371c21fb1"
+              },
+              "source_entry_evidence": null,
+              "provenance": {
+                "observed_receipt": {
+                  "schema": "cityscroll.community_board_source_receipt.v1",
+                  "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+                  "observed_at": "2026-10-17T01:23:11.072Z",
+                  "status": "ok",
+                  "fetch_status": "200",
+                  "content_type": "text/html;charset=UTF-8",
+                  "content_length": 22983,
+                  "parser": "nyc_official_calendar_v1",
+                  "reason": null,
+                  "content_sha256": "22093eece1e8bb174ddd41c1bd1a664200f792e2864b7709974b33a371c21fb1"
+                }
+              },
+              "join": {
+                "matched": false,
+                "method": "exact_board_date_publisher_identifier",
+                "reason": "publisher_identifier_missing"
+              },
+              "evidence": [],
+              "publication_basis": null
+            }
+          ]
+        },
+        {
+          "object_type": "meeting",
+          "schema": "cityscroll.meeting_object.v1",
+          "meeting_id": "meeting:community_board:nyc-calendar:queens-cb-07:2026-10-20:environmental-committee-meeting-tuesday",
+          "source_keys": [
+            {
+              "source_system": "community_board",
+              "key_type": "publisher_event_id",
+              "value": "nyc-calendar:queens-cb-07:2026-10-20:environmental-committee-meeting-tuesday"
+            }
+          ],
+          "publisher_identifier": null,
+          "title": "Environmental Committee meeting Tuesday,",
+          "event_date": "2026-10-20T19:00:00-04:00",
+          "event_end": null,
+          "schedule": {
+            "schema": "cityscroll.meeting_schedule.v1",
+            "starts_at": "2026-10-20T19:00:00-04:00",
+            "timezone": "America/New_York",
+            "precision": "exact_time",
+            "basis": "publisher_field",
+            "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+            "observed_at": "2026-10-17T01:23:11.072Z",
+            "raw_date": "2026-10-20",
+            "raw_time": "19:00:00",
+            "status": "resolved"
+          },
+          "meeting_family": "community_board_meeting_v0",
+          "activity": null,
+          "attendance_mode": null,
+          "speaking_rights": "unknown",
+          "observer_access": null,
+          "access_steps": [],
+          "venue": null,
+          "location_assertions": [
+            {
+              "schema": "cityscroll.meeting_location_assertion.v1",
+              "assertion_id": "location_assertion:meeting:community_board:nyc-calendar:queens-cb-07:2026-10-20:environmental-committee-meeting-tuesday::venue::venue::1",
+              "meeting_id": "meeting:community_board:nyc-calendar:queens-cb-07:2026-10-20:environmental-committee-meeting-tuesday",
+              "record_id": "nyc-calendar:queens-cb-07:2026-10-20:environmental-committee-meeting-tuesday",
+              "role": "venue",
+              "validity": "unlocated",
+              "attendance_meaning": "not_stated",
+              "original_address": null,
+              "venue_name": null,
+              "components": null,
+              "wrapper": null,
+              "source_field": "venue",
+              "source_passage": null,
+              "passage_locator": null,
+              "passage_text_sha256": null,
+              "source_receipt": {
+                "schema": "cityscroll.community_board_source_receipt.v1",
+                "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+                "observed_at": "2026-10-17T01:23:11.072Z",
+                "status": "ok",
+                "fetch_status": "200",
+                "content_type": "text/html;charset=UTF-8",
+                "content_length": 22983,
+                "parser": "nyc_official_calendar_v1",
+                "reason": null,
+                "content_sha256": "22093eece1e8bb174ddd41c1bd1a664200f792e2864b7709974b33a371c21fb1"
+              }
+            }
+          ],
+          "participation": {
+            "links": [],
+            "remote_join_url": null,
+            "emails": [],
+            "phones": [],
+            "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page"
+          },
+          "committee": null,
+          "agency": null,
+          "board_name": "Queens Community Board 7",
+          "description": null,
+          "search_text": "Environmental Committee meeting Tuesday,",
+          "affected_area": {
+            "scope": "local",
+            "boroughs": [
+              "Queens"
+            ],
+            "community_boards": [
+              "queens-cb-07"
+            ],
+            "community_districts": [
+              "Q07"
+            ],
+            "neighborhoods": [],
+            "addresses": []
+          },
+          "meeting_documents": [],
+          "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+          "source_system": "community_board",
+          "meeting_origin": "official_community_board_calendar",
+          "source_receipt": {
+            "schema": "cityscroll.community_board_source_receipt.v1",
+            "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+            "observed_at": "2026-10-17T01:23:11.072Z",
+            "status": "ok",
+            "fetch_status": "200",
+            "content_type": "text/html;charset=UTF-8",
+            "content_length": 22983,
+            "parser": "nyc_official_calendar_v1",
+            "reason": null,
+            "content_sha256": "22093eece1e8bb174ddd41c1bd1a664200f792e2864b7709974b33a371c21fb1"
+          },
+          "join_status": "unknown",
+          "institution_refs": {
+            "agency_ref": null,
+            "board_ref": "community-board:queens-cb-07"
+          },
+          "compatibility": {
+            "legacy_notice_href": null,
+            "legacy_fragment_href": null,
+            "publisher_href": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page"
+          },
+          "request_id": null,
+          "source_record_id": "nyc-calendar:queens-cb-07:2026-10-20:environmental-committee-meeting-tuesday",
+          "board_id": "queens-cb-07",
+          "record_kind": "event",
+          "record_id": "nyc-calendar:queens-cb-07:2026-10-20:environmental-committee-meeting-tuesday",
+          "record_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+          "date": "2026-10-20",
+          "start_at": "2026-10-20T19:00:00-04:00",
+          "end_at": null,
+          "category": "upcoming_meetings",
+          "format": "html",
+          "publisher_identifiers": [],
+          "source_entry_evidence": {
+            "locator": {
+              "type": "calendar_date_title",
+              "date": "2026-10-20",
+              "title": "Environmental Committee meeting Tuesday,"
+            },
+            "excerpt": "Environmental Committee meeting Tuesday, October 20, 2026 at 7:00 p.m ."
+          },
+          "source_role": "upcoming_meetings",
+          "observed_receipt": {
+            "schema": "cityscroll.community_board_source_receipt.v1",
+            "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+            "observed_at": "2026-10-17T01:23:11.072Z",
+            "status": "ok",
+            "fetch_status": "200",
+            "content_type": "text/html;charset=UTF-8",
+            "content_length": 22983,
+            "parser": "nyc_official_calendar_v1",
+            "reason": null,
+            "content_sha256": "22093eece1e8bb174ddd41c1bd1a664200f792e2864b7709974b33a371c21fb1"
+          },
+          "short_title": "Environmental Committee meeting Tuesday,",
+          "start_date": "2026-12-10T11:31:45.525Z",
+          "detail_retention": {
+            "schema": "cityscroll.community_board_retained_meeting_detail.v1",
+            "basis": "previously_admitted",
+            "omitted_from_upcoming": true,
+            "cancellation_inferred": false,
+            "linked_from": null,
+            "as_of_day": "2026-12-10"
+          },
+          "collection_visibility": "suppressed",
+          "timing_status": "past",
+          "location_memberships": [
+            {
+              "record_id": "meeting:community_board:nyc-calendar:queens-cb-07:2026-10-20:environmental-committee-meeting-tuesday",
+              "assertion_id": "location_assertion:meeting:community_board:nyc-calendar:queens-cb-07:2026-10-20:environmental-committee-meeting-tuesday::host_jurisdiction::board_id::1",
+              "role": "host_jurisdiction",
+              "bbl": null,
+              "memberships": {
+                "community_district": "Q07"
+              },
+              "point": null,
+              "confidence": 1,
+              "confidence_tier": "strong",
+              "provenance": {
+                "source_method": "board_covers_district",
+                "source_path": {
+                  "source_field": "board_id",
+                  "source_passage": null,
+                  "passage_locator": null,
+                  "passage_text_sha256": null,
+                  "original_address": null,
+                  "venue_name": null,
+                  "components": null
+                }
+              }
+            }
+          ],
+          "type_of_notice_description": "upcoming_meetings",
+          "section_name": "Community Board Meetings",
+          "meeting_join": {
+            "schema": "cityscroll.community_board_source_join.v1",
+            "status": "unknown",
+            "official": false,
+            "reason": "no_city_record_notice",
+            "board_id": "queens-cb-07",
+            "meeting_date": "2026-10-20",
+            "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+            "source_record_id": "nyc-calendar:queens-cb-07:2026-10-20:environmental-committee-meeting-tuesday",
+            "join": {
+              "matched": false,
+              "method": "exact_board_date_publisher_identifier",
+              "reason": "no_city_record_notice"
+            },
+            "provenance": {
+              "schema": "cityscroll.community_board_meeting_provenance.v1",
+              "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+              "source_record_id": "nyc-calendar:queens-cb-07:2026-10-20:environmental-committee-meeting-tuesday",
+              "source_index_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+              "observed_receipt": {
+                "schema": "cityscroll.community_board_source_receipt.v1",
+                "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+                "observed_at": "2026-10-17T01:23:11.072Z",
+                "status": "ok",
+                "fetch_status": "200",
+                "content_type": "text/html;charset=UTF-8",
+                "content_length": 22983,
+                "parser": "nyc_official_calendar_v1",
+                "reason": null,
+                "content_sha256": "22093eece1e8bb174ddd41c1bd1a664200f792e2864b7709974b33a371c21fb1"
+              },
+              "adapter": "nyc_official_calendar_v1"
+            }
+          },
+          "source_provenance": {
+            "schema": "cityscroll.community_board_meeting_provenance.v1",
+            "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+            "source_record_id": "nyc-calendar:queens-cb-07:2026-10-20:environmental-committee-meeting-tuesday",
+            "source_index_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+            "observed_receipt": {
+              "schema": "cityscroll.community_board_source_receipt.v1",
+              "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+              "observed_at": "2026-10-17T01:23:11.072Z",
+              "status": "ok",
+              "fetch_status": "200",
+              "content_type": "text/html;charset=UTF-8",
+              "content_length": 22983,
+              "parser": "nyc_official_calendar_v1",
+              "reason": null,
+              "content_sha256": "22093eece1e8bb174ddd41c1bd1a664200f792e2864b7709974b33a371c21fb1"
+            },
+            "adapter": "nyc_official_calendar_v1"
+          },
+          "entity_refs_all": [
+            "community-board:queens-cb-07",
+            "meeting:community_board:nyc-calendar:queens-cb-07:2026-10-20:environmental-committee-meeting-tuesday"
+          ],
+          "institution_edges": [
+            {
+              "schema": "cityscroll.community_board_hosts_meeting_edge.v1",
+              "contract": "cityscroll.community_board_hosts_meeting_source_contract.v1",
+              "edge_type": "hosts_meeting",
+              "relation": "hosts_meeting",
+              "status": "promoted",
+              "promoted": true,
+              "reason": null,
+              "from": "community-board:queens-cb-07",
+              "to": "meeting:community_board:nyc-calendar:queens-cb-07:2026-10-20:environmental-committee-meeting-tuesday",
+              "target_kind": "meeting",
+              "target_id": "meeting:community_board:nyc-calendar:queens-cb-07:2026-10-20:environmental-committee-meeting-tuesday",
+              "target_name": "Environmental Committee meeting Tuesday,",
+              "canonical_href": "/meetings/meeting%3Acommunity_board%3Anyc-calendar%3Aqueens-cb-07%3A2026-10-20%3Aenvironmental-committee-meeting-tuesday",
+              "href": "/meetings/meeting%3Acommunity_board%3Anyc-calendar%3Aqueens-cb-07%3A2026-10-20%3Aenvironmental-committee-meeting-tuesday",
+              "board_href": "/community-boards/queens-cb-07/",
+              "institution_refs": {
+                "board_ref": "community-board:queens-cb-07"
+              },
+              "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+              "source_record_id": "nyc-calendar:queens-cb-07:2026-10-20:environmental-committee-meeting-tuesday",
+              "source_receipt": {
+                "schema": "cityscroll.community_board_source_receipt.v1",
+                "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+                "observed_at": "2026-10-17T01:23:11.072Z",
+                "status": "ok",
+                "fetch_status": "200",
+                "content_type": "text/html;charset=UTF-8",
+                "content_length": 22983,
+                "parser": "nyc_official_calendar_v1",
+                "reason": null,
+                "content_sha256": "22093eece1e8bb174ddd41c1bd1a664200f792e2864b7709974b33a371c21fb1"
+              },
+              "source_entry_evidence": {
+                "locator": {
+                  "type": "calendar_date_title",
+                  "date": "2026-10-20",
+                  "title": "Environmental Committee meeting Tuesday,"
+                },
+                "excerpt": "Environmental Committee meeting Tuesday, October 20, 2026 at 7:00 p.m ."
+              },
+              "provenance": {
+                "observed_receipt": {
+                  "schema": "cityscroll.community_board_source_receipt.v1",
+                  "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+                  "observed_at": "2026-10-17T01:23:11.072Z",
+                  "status": "ok",
+                  "fetch_status": "200",
+                  "content_type": "text/html;charset=UTF-8",
+                  "content_length": 22983,
+                  "parser": "nyc_official_calendar_v1",
+                  "reason": null,
+                  "content_sha256": "22093eece1e8bb174ddd41c1bd1a664200f792e2864b7709974b33a371c21fb1"
+                },
+                "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+                "source_record_id": "nyc-calendar:queens-cb-07:2026-10-20:environmental-committee-meeting-tuesday",
+                "publication_basis": "official_calendar_observation",
+                "source_entry_evidence": {
+                  "locator": {
+                    "type": "calendar_date_title",
+                    "date": "2026-10-20",
+                    "title": "Environmental Committee meeting Tuesday,"
+                  },
+                  "excerpt": "Environmental Committee meeting Tuesday, October 20, 2026 at 7:00 p.m ."
+                }
+              },
+              "join": {
+                "matched": false,
+                "method": "exact_board_date_publisher_identifier",
+                "reason": "publisher_identifier_missing"
+              },
+              "evidence": [
+                "exact_board_identity",
+                "exact_meeting_date",
+                "retained_source_url",
+                "observed_receipt",
+                "retained_entry_evidence",
+                "canonical_meeting_identity"
+              ],
+              "publication_basis": "official_calendar_observation"
+            }
+          ]
+        },
+        {
+          "object_type": "meeting",
+          "schema": "cityscroll.meeting_object.v1",
+          "meeting_id": "meeting:community_board:nyc-calendar:queens-cb-07:2026-10-21:land-use-committee-meeting-wednesday",
+          "source_keys": [
+            {
+              "source_system": "community_board",
+              "key_type": "publisher_event_id",
+              "value": "nyc-calendar:queens-cb-07:2026-10-21:land-use-committee-meeting-wednesday"
+            }
+          ],
+          "publisher_identifier": null,
+          "title": "Land Use Committee Meeting Wednesday,",
+          "event_date": "2026-10-21T19:00:00-04:00",
+          "event_end": null,
+          "schedule": {
+            "schema": "cityscroll.meeting_schedule.v1",
+            "starts_at": "2026-10-21T19:00:00-04:00",
+            "timezone": "America/New_York",
+            "precision": "exact_time",
+            "basis": "publisher_field",
+            "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+            "observed_at": "2026-10-17T01:23:11.072Z",
+            "raw_date": "2026-10-21",
+            "raw_time": "19:00:00",
+            "status": "resolved"
+          },
+          "meeting_family": "community_board_meeting_v0",
+          "activity": null,
+          "attendance_mode": null,
+          "speaking_rights": "unknown",
+          "observer_access": null,
+          "access_steps": [],
+          "venue": null,
+          "location_assertions": [
+            {
+              "schema": "cityscroll.meeting_location_assertion.v1",
+              "assertion_id": "location_assertion:meeting:community_board:nyc-calendar:queens-cb-07:2026-10-21:land-use-committee-meeting-wednesday::venue::venue::1",
+              "meeting_id": "meeting:community_board:nyc-calendar:queens-cb-07:2026-10-21:land-use-committee-meeting-wednesday",
+              "record_id": "nyc-calendar:queens-cb-07:2026-10-21:land-use-committee-meeting-wednesday",
+              "role": "venue",
+              "validity": "unlocated",
+              "attendance_meaning": "not_stated",
+              "original_address": null,
+              "venue_name": null,
+              "components": null,
+              "wrapper": null,
+              "source_field": "venue",
+              "source_passage": null,
+              "passage_locator": null,
+              "passage_text_sha256": null,
+              "source_receipt": {
+                "schema": "cityscroll.community_board_source_receipt.v1",
+                "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+                "observed_at": "2026-10-17T01:23:11.072Z",
+                "status": "ok",
+                "fetch_status": "200",
+                "content_type": "text/html;charset=UTF-8",
+                "content_length": 22983,
+                "parser": "nyc_official_calendar_v1",
+                "reason": null,
+                "content_sha256": "22093eece1e8bb174ddd41c1bd1a664200f792e2864b7709974b33a371c21fb1"
+              }
+            }
+          ],
+          "participation": {
+            "links": [],
+            "remote_join_url": null,
+            "emails": [],
+            "phones": [],
+            "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page"
+          },
+          "committee": null,
+          "agency": null,
+          "board_name": "Queens Community Board 7",
+          "description": null,
+          "search_text": "Land Use Committee Meeting Wednesday,",
+          "affected_area": {
+            "scope": "local",
+            "boroughs": [
+              "Queens"
+            ],
+            "community_boards": [
+              "queens-cb-07"
+            ],
+            "community_districts": [
+              "Q07"
+            ],
+            "neighborhoods": [],
+            "addresses": []
+          },
+          "meeting_documents": [],
+          "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+          "source_system": "community_board",
+          "meeting_origin": "official_community_board_calendar",
+          "source_receipt": {
+            "schema": "cityscroll.community_board_source_receipt.v1",
+            "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+            "observed_at": "2026-10-17T01:23:11.072Z",
+            "status": "ok",
+            "fetch_status": "200",
+            "content_type": "text/html;charset=UTF-8",
+            "content_length": 22983,
+            "parser": "nyc_official_calendar_v1",
+            "reason": null,
+            "content_sha256": "22093eece1e8bb174ddd41c1bd1a664200f792e2864b7709974b33a371c21fb1"
+          },
+          "join_status": "unknown",
+          "institution_refs": {
+            "agency_ref": null,
+            "board_ref": "community-board:queens-cb-07"
+          },
+          "compatibility": {
+            "legacy_notice_href": null,
+            "legacy_fragment_href": null,
+            "publisher_href": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page"
+          },
+          "request_id": null,
+          "source_record_id": "nyc-calendar:queens-cb-07:2026-10-21:land-use-committee-meeting-wednesday",
+          "board_id": "queens-cb-07",
+          "record_kind": "event",
+          "record_id": "nyc-calendar:queens-cb-07:2026-10-21:land-use-committee-meeting-wednesday",
+          "record_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+          "date": "2026-10-21",
+          "start_at": "2026-10-21T19:00:00-04:00",
+          "end_at": null,
+          "category": "upcoming_meetings",
+          "format": "html",
+          "publisher_identifiers": [],
+          "source_entry_evidence": {
+            "locator": {
+              "type": "calendar_date_title",
+              "date": "2026-10-21",
+              "title": "Land Use Committee Meeting Wednesday,"
+            },
+            "excerpt": "Land Use Committee Meeting Wednesday, October 21, 2026 at 7:00 p.m ."
+          },
+          "source_role": "upcoming_meetings",
+          "observed_receipt": {
+            "schema": "cityscroll.community_board_source_receipt.v1",
+            "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+            "observed_at": "2026-10-17T01:23:11.072Z",
+            "status": "ok",
+            "fetch_status": "200",
+            "content_type": "text/html;charset=UTF-8",
+            "content_length": 22983,
+            "parser": "nyc_official_calendar_v1",
+            "reason": null,
+            "content_sha256": "22093eece1e8bb174ddd41c1bd1a664200f792e2864b7709974b33a371c21fb1"
+          },
+          "short_title": "Land Use Committee Meeting Wednesday,",
+          "start_date": "2026-12-10T11:31:45.525Z",
+          "detail_retention": {
+            "schema": "cityscroll.community_board_retained_meeting_detail.v1",
+            "basis": "previously_admitted",
+            "omitted_from_upcoming": true,
+            "cancellation_inferred": false,
+            "linked_from": null,
+            "as_of_day": "2026-12-10"
+          },
+          "collection_visibility": "suppressed",
+          "timing_status": "past",
+          "location_memberships": [
+            {
+              "record_id": "meeting:community_board:nyc-calendar:queens-cb-07:2026-10-21:land-use-committee-meeting-wednesday",
+              "assertion_id": "location_assertion:meeting:community_board:nyc-calendar:queens-cb-07:2026-10-21:land-use-committee-meeting-wednesday::host_jurisdiction::board_id::1",
+              "role": "host_jurisdiction",
+              "bbl": null,
+              "memberships": {
+                "community_district": "Q07"
+              },
+              "point": null,
+              "confidence": 1,
+              "confidence_tier": "strong",
+              "provenance": {
+                "source_method": "board_covers_district",
+                "source_path": {
+                  "source_field": "board_id",
+                  "source_passage": null,
+                  "passage_locator": null,
+                  "passage_text_sha256": null,
+                  "original_address": null,
+                  "venue_name": null,
+                  "components": null
+                }
+              }
+            }
+          ],
+          "type_of_notice_description": "upcoming_meetings",
+          "section_name": "Community Board Meetings",
+          "meeting_join": {
+            "schema": "cityscroll.community_board_source_join.v1",
+            "status": "unknown",
+            "official": false,
+            "reason": "no_city_record_notice",
+            "board_id": "queens-cb-07",
+            "meeting_date": "2026-10-21",
+            "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+            "source_record_id": "nyc-calendar:queens-cb-07:2026-10-21:land-use-committee-meeting-wednesday",
+            "join": {
+              "matched": false,
+              "method": "exact_board_date_publisher_identifier",
+              "reason": "no_city_record_notice"
+            },
+            "provenance": {
+              "schema": "cityscroll.community_board_meeting_provenance.v1",
+              "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+              "source_record_id": "nyc-calendar:queens-cb-07:2026-10-21:land-use-committee-meeting-wednesday",
+              "source_index_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+              "observed_receipt": {
+                "schema": "cityscroll.community_board_source_receipt.v1",
+                "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+                "observed_at": "2026-10-17T01:23:11.072Z",
+                "status": "ok",
+                "fetch_status": "200",
+                "content_type": "text/html;charset=UTF-8",
+                "content_length": 22983,
+                "parser": "nyc_official_calendar_v1",
+                "reason": null,
+                "content_sha256": "22093eece1e8bb174ddd41c1bd1a664200f792e2864b7709974b33a371c21fb1"
+              },
+              "adapter": "nyc_official_calendar_v1"
+            }
+          },
+          "source_provenance": {
+            "schema": "cityscroll.community_board_meeting_provenance.v1",
+            "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+            "source_record_id": "nyc-calendar:queens-cb-07:2026-10-21:land-use-committee-meeting-wednesday",
+            "source_index_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+            "observed_receipt": {
+              "schema": "cityscroll.community_board_source_receipt.v1",
+              "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+              "observed_at": "2026-10-17T01:23:11.072Z",
+              "status": "ok",
+              "fetch_status": "200",
+              "content_type": "text/html;charset=UTF-8",
+              "content_length": 22983,
+              "parser": "nyc_official_calendar_v1",
+              "reason": null,
+              "content_sha256": "22093eece1e8bb174ddd41c1bd1a664200f792e2864b7709974b33a371c21fb1"
+            },
+            "adapter": "nyc_official_calendar_v1"
+          },
+          "entity_refs_all": [
+            "community-board:queens-cb-07",
+            "meeting:community_board:nyc-calendar:queens-cb-07:2026-10-21:land-use-committee-meeting-wednesday"
+          ],
+          "institution_edges": [
+            {
+              "schema": "cityscroll.community_board_hosts_meeting_edge.v1",
+              "contract": "cityscroll.community_board_hosts_meeting_source_contract.v1",
+              "edge_type": "hosts_meeting",
+              "relation": "hosts_meeting",
+              "status": "promoted",
+              "promoted": true,
+              "reason": null,
+              "from": "community-board:queens-cb-07",
+              "to": "meeting:community_board:nyc-calendar:queens-cb-07:2026-10-21:land-use-committee-meeting-wednesday",
+              "target_kind": "meeting",
+              "target_id": "meeting:community_board:nyc-calendar:queens-cb-07:2026-10-21:land-use-committee-meeting-wednesday",
+              "target_name": "Land Use Committee Meeting Wednesday,",
+              "canonical_href": "/meetings/meeting%3Acommunity_board%3Anyc-calendar%3Aqueens-cb-07%3A2026-10-21%3Aland-use-committee-meeting-wednesday",
+              "href": "/meetings/meeting%3Acommunity_board%3Anyc-calendar%3Aqueens-cb-07%3A2026-10-21%3Aland-use-committee-meeting-wednesday",
+              "board_href": "/community-boards/queens-cb-07/",
+              "institution_refs": {
+                "board_ref": "community-board:queens-cb-07"
+              },
+              "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+              "source_record_id": "nyc-calendar:queens-cb-07:2026-10-21:land-use-committee-meeting-wednesday",
+              "source_receipt": {
+                "schema": "cityscroll.community_board_source_receipt.v1",
+                "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+                "observed_at": "2026-10-17T01:23:11.072Z",
+                "status": "ok",
+                "fetch_status": "200",
+                "content_type": "text/html;charset=UTF-8",
+                "content_length": 22983,
+                "parser": "nyc_official_calendar_v1",
+                "reason": null,
+                "content_sha256": "22093eece1e8bb174ddd41c1bd1a664200f792e2864b7709974b33a371c21fb1"
+              },
+              "source_entry_evidence": {
+                "locator": {
+                  "type": "calendar_date_title",
+                  "date": "2026-10-21",
+                  "title": "Land Use Committee Meeting Wednesday,"
+                },
+                "excerpt": "Land Use Committee Meeting Wednesday, October 21, 2026 at 7:00 p.m ."
+              },
+              "provenance": {
+                "observed_receipt": {
+                  "schema": "cityscroll.community_board_source_receipt.v1",
+                  "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+                  "observed_at": "2026-10-17T01:23:11.072Z",
+                  "status": "ok",
+                  "fetch_status": "200",
+                  "content_type": "text/html;charset=UTF-8",
+                  "content_length": 22983,
+                  "parser": "nyc_official_calendar_v1",
+                  "reason": null,
+                  "content_sha256": "22093eece1e8bb174ddd41c1bd1a664200f792e2864b7709974b33a371c21fb1"
+                },
+                "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+                "source_record_id": "nyc-calendar:queens-cb-07:2026-10-21:land-use-committee-meeting-wednesday",
+                "publication_basis": "official_calendar_observation",
+                "source_entry_evidence": {
+                  "locator": {
+                    "type": "calendar_date_title",
+                    "date": "2026-10-21",
+                    "title": "Land Use Committee Meeting Wednesday,"
+                  },
+                  "excerpt": "Land Use Committee Meeting Wednesday, October 21, 2026 at 7:00 p.m ."
+                }
+              },
+              "join": {
+                "matched": false,
+                "method": "exact_board_date_publisher_identifier",
+                "reason": "publisher_identifier_missing"
+              },
+              "evidence": [
+                "exact_board_identity",
+                "exact_meeting_date",
+                "retained_source_url",
+                "observed_receipt",
+                "retained_entry_evidence",
+                "canonical_meeting_identity"
+              ],
+              "publication_basis": "official_calendar_observation"
+            }
+          ]
+        },
+        {
+          "object_type": "meeting",
+          "schema": "cityscroll.meeting_object.v1",
+          "meeting_id": "meeting:community_board:nyc-calendar:queens-cb-07:2026-11-16:our-regular-public-hearing-meeting-will-be",
+          "source_keys": [
+            {
+              "source_system": "community_board",
+              "key_type": "publisher_event_id",
+              "value": "nyc-calendar:queens-cb-07:2026-11-16:our-regular-public-hearing-meeting-will-be"
+            }
+          ],
+          "publisher_identifier": null,
+          "title": "Our Regular & Public Hearing meeting will be",
+          "event_date": "2026-11-16T19:00:00-05:00",
+          "event_end": null,
+          "schedule": {
+            "schema": "cityscroll.meeting_schedule.v1",
+            "starts_at": "2026-11-16T19:00:00-05:00",
+            "timezone": "America/New_York",
+            "precision": "exact_time",
+            "basis": "publisher_field",
+            "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+            "observed_at": "2026-11-13T14:16:52.895Z",
+            "raw_date": "2026-11-16",
+            "raw_time": "19:00:00",
+            "status": "resolved"
+          },
+          "meeting_family": "community_board_meeting_v0",
+          "activity": null,
+          "attendance_mode": null,
+          "speaking_rights": "unknown",
+          "observer_access": null,
+          "access_steps": [],
+          "venue": null,
+          "location_assertions": [
+            {
+              "schema": "cityscroll.meeting_location_assertion.v1",
+              "assertion_id": "location_assertion:meeting:community_board:nyc-calendar:queens-cb-07:2026-11-16:our-regular-public-hearing-meeting-will-be::venue::venue::1",
+              "meeting_id": "meeting:community_board:nyc-calendar:queens-cb-07:2026-11-16:our-regular-public-hearing-meeting-will-be",
+              "record_id": "nyc-calendar:queens-cb-07:2026-11-16:our-regular-public-hearing-meeting-will-be",
+              "role": "venue",
+              "validity": "unlocated",
+              "attendance_meaning": "not_stated",
+              "original_address": null,
+              "venue_name": null,
+              "components": null,
+              "wrapper": null,
+              "source_field": "venue",
+              "source_passage": null,
+              "passage_locator": null,
+              "passage_text_sha256": null,
+              "source_receipt": {
+                "schema": "cityscroll.community_board_source_receipt.v1",
+                "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+                "observed_at": "2026-11-13T14:16:52.895Z",
+                "status": "ok",
+                "fetch_status": "200",
+                "content_type": "text/html;charset=UTF-8",
+                "content_length": 20932,
+                "parser": "nyc_official_calendar_v1",
+                "reason": null,
+                "content_sha256": "ce93dfcf44437684c1a5d0428b8c90fa4d3b0deb5799b1fbba5e3b0ed3e797a7"
+              }
+            }
+          ],
+          "participation": {
+            "links": [],
+            "remote_join_url": null,
+            "emails": [],
+            "phones": [],
+            "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page"
+          },
+          "committee": null,
+          "agency": null,
+          "board_name": "Queens Community Board 7",
+          "description": null,
+          "search_text": "Our Regular & Public Hearing meeting will be",
+          "affected_area": {
+            "scope": "local",
+            "boroughs": [
+              "Queens"
+            ],
+            "community_boards": [
+              "queens-cb-07"
+            ],
+            "community_districts": [
+              "Q07"
+            ],
+            "neighborhoods": [],
+            "addresses": []
+          },
+          "meeting_documents": [],
+          "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+          "source_system": "community_board",
+          "meeting_origin": "official_community_board_calendar",
+          "source_receipt": {
+            "schema": "cityscroll.community_board_source_receipt.v1",
+            "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+            "observed_at": "2026-11-13T14:16:52.895Z",
+            "status": "ok",
+            "fetch_status": "200",
+            "content_type": "text/html;charset=UTF-8",
+            "content_length": 20932,
+            "parser": "nyc_official_calendar_v1",
+            "reason": null,
+            "content_sha256": "ce93dfcf44437684c1a5d0428b8c90fa4d3b0deb5799b1fbba5e3b0ed3e797a7"
+          },
+          "join_status": "unknown",
+          "institution_refs": {
+            "agency_ref": null,
+            "board_ref": "community-board:queens-cb-07"
+          },
+          "compatibility": {
+            "legacy_notice_href": null,
+            "legacy_fragment_href": null,
+            "publisher_href": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page"
+          },
+          "request_id": null,
+          "source_record_id": "nyc-calendar:queens-cb-07:2026-11-16:our-regular-public-hearing-meeting-will-be",
+          "board_id": "queens-cb-07",
+          "record_kind": "event",
+          "record_id": "nyc-calendar:queens-cb-07:2026-11-16:our-regular-public-hearing-meeting-will-be",
+          "record_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+          "date": "2026-11-16",
+          "start_at": "2026-11-16T19:00:00-05:00",
+          "end_at": null,
+          "category": "upcoming_meetings",
+          "format": "html",
+          "publisher_identifiers": [],
+          "source_entry_evidence": {
+            "locator": {
+              "type": "calendar_date_title",
+              "date": "2026-11-16",
+              "title": "Our Regular & Public Hearing meeting will be"
+            },
+            "excerpt": "Our Regular & Public Hearing meeting will be November 16, 2026 at 7:00 p.m."
+          },
+          "source_role": "upcoming_meetings",
+          "observed_receipt": {
+            "schema": "cityscroll.community_board_source_receipt.v1",
+            "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+            "observed_at": "2026-11-13T14:16:52.895Z",
+            "status": "ok",
+            "fetch_status": "200",
+            "content_type": "text/html;charset=UTF-8",
+            "content_length": 20932,
+            "parser": "nyc_official_calendar_v1",
+            "reason": null,
+            "content_sha256": "ce93dfcf44437684c1a5d0428b8c90fa4d3b0deb5799b1fbba5e3b0ed3e797a7"
+          },
+          "short_title": "Our Regular & Public Hearing meeting will be",
+          "start_date": "2026-12-10T11:31:45.525Z",
+          "detail_retention": {
+            "schema": "cityscroll.community_board_retained_meeting_detail.v1",
+            "basis": "previously_admitted",
+            "omitted_from_upcoming": true,
+            "cancellation_inferred": false,
+            "linked_from": null,
+            "as_of_day": "2026-12-10"
+          },
+          "collection_visibility": "suppressed",
+          "timing_status": "past",
+          "location_memberships": [
+            {
+              "record_id": "meeting:community_board:nyc-calendar:queens-cb-07:2026-11-16:our-regular-public-hearing-meeting-will-be",
+              "assertion_id": "location_assertion:meeting:community_board:nyc-calendar:queens-cb-07:2026-11-16:our-regular-public-hearing-meeting-will-be::host_jurisdiction::board_id::1",
+              "role": "host_jurisdiction",
+              "bbl": null,
+              "memberships": {
+                "community_district": "Q07"
+              },
+              "point": null,
+              "confidence": 1,
+              "confidence_tier": "strong",
+              "provenance": {
+                "source_method": "board_covers_district",
+                "source_path": {
+                  "source_field": "board_id",
+                  "source_passage": null,
+                  "passage_locator": null,
+                  "passage_text_sha256": null,
+                  "original_address": null,
+                  "venue_name": null,
+                  "components": null
+                }
+              }
+            }
+          ],
+          "type_of_notice_description": "upcoming_meetings",
+          "section_name": "Community Board Meetings",
+          "meeting_join": {
+            "schema": "cityscroll.community_board_source_join.v1",
+            "status": "unknown",
+            "official": false,
+            "reason": "no_city_record_notice",
+            "board_id": "queens-cb-07",
+            "meeting_date": "2026-11-16",
+            "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+            "source_record_id": "nyc-calendar:queens-cb-07:2026-11-16:our-regular-public-hearing-meeting-will-be",
+            "join": {
+              "matched": false,
+              "method": "exact_board_date_publisher_identifier",
+              "reason": "no_city_record_notice"
+            },
+            "provenance": {
+              "schema": "cityscroll.community_board_meeting_provenance.v1",
+              "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+              "source_record_id": "nyc-calendar:queens-cb-07:2026-11-16:our-regular-public-hearing-meeting-will-be",
+              "source_index_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+              "observed_receipt": {
+                "schema": "cityscroll.community_board_source_receipt.v1",
+                "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+                "observed_at": "2026-11-13T14:16:52.895Z",
+                "status": "ok",
+                "fetch_status": "200",
+                "content_type": "text/html;charset=UTF-8",
+                "content_length": 20932,
+                "parser": "nyc_official_calendar_v1",
+                "reason": null,
+                "content_sha256": "ce93dfcf44437684c1a5d0428b8c90fa4d3b0deb5799b1fbba5e3b0ed3e797a7"
+              },
+              "adapter": "nyc_official_calendar_v1"
+            }
+          },
+          "source_provenance": {
+            "schema": "cityscroll.community_board_meeting_provenance.v1",
+            "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+            "source_record_id": "nyc-calendar:queens-cb-07:2026-11-16:our-regular-public-hearing-meeting-will-be",
+            "source_index_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+            "observed_receipt": {
+              "schema": "cityscroll.community_board_source_receipt.v1",
+              "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+              "observed_at": "2026-11-13T14:16:52.895Z",
+              "status": "ok",
+              "fetch_status": "200",
+              "content_type": "text/html;charset=UTF-8",
+              "content_length": 20932,
+              "parser": "nyc_official_calendar_v1",
+              "reason": null,
+              "content_sha256": "ce93dfcf44437684c1a5d0428b8c90fa4d3b0deb5799b1fbba5e3b0ed3e797a7"
+            },
+            "adapter": "nyc_official_calendar_v1"
+          },
+          "entity_refs_all": [
+            "community-board:queens-cb-07",
+            "meeting:community_board:nyc-calendar:queens-cb-07:2026-11-16:our-regular-public-hearing-meeting-will-be"
+          ],
+          "institution_edges": [
+            {
+              "schema": "cityscroll.community_board_hosts_meeting_edge.v1",
+              "contract": "cityscroll.community_board_hosts_meeting_source_contract.v1",
+              "edge_type": "hosts_meeting",
+              "relation": "hosts_meeting",
+              "status": "promoted",
+              "promoted": true,
+              "reason": null,
+              "from": "community-board:queens-cb-07",
+              "to": "meeting:community_board:nyc-calendar:queens-cb-07:2026-11-16:our-regular-public-hearing-meeting-will-be",
+              "target_kind": "meeting",
+              "target_id": "meeting:community_board:nyc-calendar:queens-cb-07:2026-11-16:our-regular-public-hearing-meeting-will-be",
+              "target_name": "Our Regular & Public Hearing meeting will be",
+              "canonical_href": "/meetings/meeting%3Acommunity_board%3Anyc-calendar%3Aqueens-cb-07%3A2026-11-16%3Aour-regular-public-hearing-meeting-will-be",
+              "href": "/meetings/meeting%3Acommunity_board%3Anyc-calendar%3Aqueens-cb-07%3A2026-11-16%3Aour-regular-public-hearing-meeting-will-be",
+              "board_href": "/community-boards/queens-cb-07/",
+              "institution_refs": {
+                "board_ref": "community-board:queens-cb-07"
+              },
+              "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+              "source_record_id": "nyc-calendar:queens-cb-07:2026-11-16:our-regular-public-hearing-meeting-will-be",
+              "source_receipt": {
+                "schema": "cityscroll.community_board_source_receipt.v1",
+                "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+                "observed_at": "2026-11-13T14:16:52.895Z",
+                "status": "ok",
+                "fetch_status": "200",
+                "content_type": "text/html;charset=UTF-8",
+                "content_length": 20932,
+                "parser": "nyc_official_calendar_v1",
+                "reason": null,
+                "content_sha256": "ce93dfcf44437684c1a5d0428b8c90fa4d3b0deb5799b1fbba5e3b0ed3e797a7"
+              },
+              "source_entry_evidence": {
+                "locator": {
+                  "type": "calendar_date_title",
+                  "date": "2026-11-16",
+                  "title": "Our Regular & Public Hearing meeting will be"
+                },
+                "excerpt": "Our Regular & Public Hearing meeting will be November 16, 2026 at 7:00 p.m."
+              },
+              "provenance": {
+                "observed_receipt": {
+                  "schema": "cityscroll.community_board_source_receipt.v1",
+                  "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+                  "observed_at": "2026-11-13T14:16:52.895Z",
+                  "status": "ok",
+                  "fetch_status": "200",
+                  "content_type": "text/html;charset=UTF-8",
+                  "content_length": 20932,
+                  "parser": "nyc_official_calendar_v1",
+                  "reason": null,
+                  "content_sha256": "ce93dfcf44437684c1a5d0428b8c90fa4d3b0deb5799b1fbba5e3b0ed3e797a7"
+                },
+                "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+                "source_record_id": "nyc-calendar:queens-cb-07:2026-11-16:our-regular-public-hearing-meeting-will-be",
+                "publication_basis": "official_calendar_observation",
+                "source_entry_evidence": {
+                  "locator": {
+                    "type": "calendar_date_title",
+                    "date": "2026-11-16",
+                    "title": "Our Regular & Public Hearing meeting will be"
+                  },
+                  "excerpt": "Our Regular & Public Hearing meeting will be November 16, 2026 at 7:00 p.m."
+                }
+              },
+              "join": {
+                "matched": false,
+                "method": "exact_board_date_publisher_identifier",
+                "reason": "publisher_identifier_missing"
+              },
+              "evidence": [
+                "exact_board_identity",
+                "exact_meeting_date",
+                "retained_source_url",
+                "observed_receipt",
+                "retained_entry_evidence",
+                "canonical_meeting_identity"
+              ],
+              "publication_basis": "official_calendar_observation"
+            }
+          ]
+        },
+        {
+          "object_type": "meeting",
+          "schema": "cityscroll.meeting_object.v1",
+          "meeting_id": "meeting:community_board:nyc-calendar:queens-cb-07:2026-12-14:our-regular-public-hearing-meeting-will-be",
+          "source_keys": [
+            {
+              "source_system": "community_board",
+              "key_type": "publisher_event_id",
+              "value": "nyc-calendar:queens-cb-07:2026-12-14:our-regular-public-hearing-meeting-will-be"
+            }
+          ],
+          "publisher_identifier": null,
+          "title": "Our Regular & Public Hearing meeting will be",
+          "event_date": "2026-12-14T19:00:00-05:00",
+          "event_end": null,
+          "schedule": {
+            "schema": "cityscroll.meeting_schedule.v1",
+            "starts_at": "2026-12-14T19:00:00-05:00",
+            "timezone": "America/New_York",
+            "precision": "exact_time",
+            "basis": "publisher_field",
+            "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+            "observed_at": "2026-12-10T11:31:45.525Z",
+            "raw_date": "2026-12-14",
+            "raw_time": "19:00:00",
+            "status": "resolved"
+          },
+          "meeting_family": "community_board_meeting_v0",
+          "activity": null,
+          "attendance_mode": null,
+          "speaking_rights": "unknown",
+          "observer_access": null,
+          "access_steps": [],
+          "venue": null,
+          "location_assertions": [
+            {
+              "schema": "cityscroll.meeting_location_assertion.v1",
+              "assertion_id": "location_assertion:meeting:community_board:nyc-calendar:queens-cb-07:2026-12-14:our-regular-public-hearing-meeting-will-be::venue::venue::1",
+              "meeting_id": "meeting:community_board:nyc-calendar:queens-cb-07:2026-12-14:our-regular-public-hearing-meeting-will-be",
+              "record_id": "nyc-calendar:queens-cb-07:2026-12-14:our-regular-public-hearing-meeting-will-be",
+              "role": "venue",
+              "validity": "unlocated",
+              "attendance_meaning": "not_stated",
+              "original_address": null,
+              "venue_name": null,
+              "components": null,
+              "wrapper": null,
+              "source_field": "venue",
+              "source_passage": null,
+              "passage_locator": null,
+              "passage_text_sha256": null,
+              "source_receipt": {
+                "schema": "cityscroll.community_board_source_receipt.v1",
+                "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+                "observed_at": "2026-12-10T11:31:45.525Z",
+                "status": "ok",
+                "fetch_status": "200",
+                "content_type": "text/html;charset=UTF-8",
+                "content_length": 20741,
+                "parser": "nyc_official_calendar_v1",
+                "reason": null,
+                "content_sha256": "117dc94c8682d03b592b2fd0856eb8533a00198bcbd87461e6bd81e105f11ef2"
+              }
+            }
+          ],
+          "participation": {
+            "links": [],
+            "remote_join_url": null,
+            "emails": [],
+            "phones": [],
+            "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page"
+          },
+          "committee": null,
+          "agency": null,
+          "board_name": "Queens Community Board 7",
+          "description": null,
+          "search_text": "Our Regular & Public Hearing meeting will be",
+          "affected_area": {
+            "scope": "local",
+            "boroughs": [
+              "Queens"
+            ],
+            "community_boards": [
+              "queens-cb-07"
+            ],
+            "community_districts": [
+              "Q07"
+            ],
+            "neighborhoods": [],
+            "addresses": []
+          },
+          "meeting_documents": [],
+          "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+          "source_system": "community_board",
+          "meeting_origin": "official_community_board_calendar",
+          "source_receipt": {
+            "schema": "cityscroll.community_board_source_receipt.v1",
+            "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+            "observed_at": "2026-12-10T11:31:45.525Z",
+            "status": "ok",
+            "fetch_status": "200",
+            "content_type": "text/html;charset=UTF-8",
+            "content_length": 20741,
+            "parser": "nyc_official_calendar_v1",
+            "reason": null,
+            "content_sha256": "117dc94c8682d03b592b2fd0856eb8533a00198bcbd87461e6bd81e105f11ef2"
+          },
+          "join_status": "unknown",
+          "institution_refs": {
+            "agency_ref": null,
+            "board_ref": "community-board:queens-cb-07"
+          },
+          "compatibility": {
+            "legacy_notice_href": null,
+            "legacy_fragment_href": null,
+            "publisher_href": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page"
+          },
+          "request_id": null,
+          "source_record_id": "nyc-calendar:queens-cb-07:2026-12-14:our-regular-public-hearing-meeting-will-be",
+          "board_id": "queens-cb-07",
+          "record_kind": "event",
+          "record_id": "nyc-calendar:queens-cb-07:2026-12-14:our-regular-public-hearing-meeting-will-be",
+          "record_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+          "date": "2026-12-14",
+          "start_at": "2026-12-14T19:00:00-05:00",
+          "end_at": null,
+          "category": "upcoming_meetings",
+          "format": "html",
+          "publisher_identifiers": [],
+          "source_entry_evidence": {
+            "locator": {
+              "type": "calendar_date_title",
+              "date": "2026-12-14",
+              "title": "Our Regular & Public Hearing meeting will be"
+            },
+            "excerpt": "Our Regular & Public Hearing meeting will be December 14, 2026 at 7:00 pm"
+          },
+          "source_role": "upcoming_meetings",
+          "observed_receipt": {
+            "schema": "cityscroll.community_board_source_receipt.v1",
+            "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+            "observed_at": "2026-12-10T11:31:45.525Z",
+            "status": "ok",
+            "fetch_status": "200",
+            "content_type": "text/html;charset=UTF-8",
+            "content_length": 20741,
+            "parser": "nyc_official_calendar_v1",
+            "reason": null,
+            "content_sha256": "117dc94c8682d03b592b2fd0856eb8533a00198bcbd87461e6bd81e105f11ef2"
+          },
+          "short_title": "Our Regular & Public Hearing meeting will be",
+          "start_date": "2026-12-10T11:31:45.525Z",
+          "collection_visibility": "visible",
+          "timing_status": "upcoming",
+          "location_memberships": [
+            {
+              "record_id": "meeting:community_board:nyc-calendar:queens-cb-07:2026-12-14:our-regular-public-hearing-meeting-will-be",
+              "assertion_id": "location_assertion:meeting:community_board:nyc-calendar:queens-cb-07:2026-12-14:our-regular-public-hearing-meeting-will-be::host_jurisdiction::board_id::1",
+              "role": "host_jurisdiction",
+              "bbl": null,
+              "memberships": {
+                "community_district": "Q07"
+              },
+              "point": null,
+              "confidence": 1,
+              "confidence_tier": "strong",
+              "provenance": {
+                "source_method": "board_covers_district",
+                "source_path": {
+                  "source_field": "board_id",
+                  "source_passage": null,
+                  "passage_locator": null,
+                  "passage_text_sha256": null,
+                  "original_address": null,
+                  "venue_name": null,
+                  "components": null
+                }
+              }
+            }
+          ],
+          "type_of_notice_description": "upcoming_meetings",
+          "section_name": "Community Board Meetings",
+          "meeting_join": {
+            "schema": "cityscroll.community_board_source_join.v1",
+            "status": "unknown",
+            "official": false,
+            "reason": "no_city_record_notice",
+            "board_id": "queens-cb-07",
+            "meeting_date": "2026-12-14",
+            "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+            "source_record_id": "nyc-calendar:queens-cb-07:2026-12-14:our-regular-public-hearing-meeting-will-be",
+            "join": {
+              "matched": false,
+              "method": "exact_board_date_publisher_identifier",
+              "reason": "no_city_record_notice"
+            },
+            "provenance": {
+              "schema": "cityscroll.community_board_meeting_provenance.v1",
+              "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+              "source_record_id": "nyc-calendar:queens-cb-07:2026-12-14:our-regular-public-hearing-meeting-will-be",
+              "source_index_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+              "observed_receipt": {
+                "schema": "cityscroll.community_board_source_receipt.v1",
+                "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+                "observed_at": "2026-12-10T11:31:45.525Z",
+                "status": "ok",
+                "fetch_status": "200",
+                "content_type": "text/html;charset=UTF-8",
+                "content_length": 20741,
+                "parser": "nyc_official_calendar_v1",
+                "reason": null,
+                "content_sha256": "117dc94c8682d03b592b2fd0856eb8533a00198bcbd87461e6bd81e105f11ef2"
+              },
+              "adapter": "nyc_official_calendar_v1"
+            }
+          },
+          "source_provenance": {
+            "schema": "cityscroll.community_board_meeting_provenance.v1",
+            "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+            "source_record_id": "nyc-calendar:queens-cb-07:2026-12-14:our-regular-public-hearing-meeting-will-be",
+            "source_index_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+            "observed_receipt": {
+              "schema": "cityscroll.community_board_source_receipt.v1",
+              "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+              "observed_at": "2026-12-10T11:31:45.525Z",
+              "status": "ok",
+              "fetch_status": "200",
+              "content_type": "text/html;charset=UTF-8",
+              "content_length": 20741,
+              "parser": "nyc_official_calendar_v1",
+              "reason": null,
+              "content_sha256": "117dc94c8682d03b592b2fd0856eb8533a00198bcbd87461e6bd81e105f11ef2"
+            },
+            "adapter": "nyc_official_calendar_v1"
+          },
+          "entity_refs_all": [
+            "community-board:queens-cb-07",
+            "meeting:community_board:nyc-calendar:queens-cb-07:2026-12-14:our-regular-public-hearing-meeting-will-be"
+          ],
+          "institution_edges": [
+            {
+              "schema": "cityscroll.community_board_hosts_meeting_edge.v1",
+              "contract": "cityscroll.community_board_hosts_meeting_source_contract.v1",
+              "edge_type": "hosts_meeting",
+              "relation": "hosts_meeting",
+              "status": "promoted",
+              "promoted": true,
+              "reason": null,
+              "from": "community-board:queens-cb-07",
+              "to": "meeting:community_board:nyc-calendar:queens-cb-07:2026-12-14:our-regular-public-hearing-meeting-will-be",
+              "target_kind": "meeting",
+              "target_id": "meeting:community_board:nyc-calendar:queens-cb-07:2026-12-14:our-regular-public-hearing-meeting-will-be",
+              "target_name": "Our Regular & Public Hearing meeting will be",
+              "canonical_href": "/meetings/meeting%3Acommunity_board%3Anyc-calendar%3Aqueens-cb-07%3A2026-12-14%3Aour-regular-public-hearing-meeting-will-be",
+              "href": "/meetings/meeting%3Acommunity_board%3Anyc-calendar%3Aqueens-cb-07%3A2026-12-14%3Aour-regular-public-hearing-meeting-will-be",
+              "board_href": "/community-boards/queens-cb-07/",
+              "institution_refs": {
+                "board_ref": "community-board:queens-cb-07"
+              },
+              "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+              "source_record_id": "nyc-calendar:queens-cb-07:2026-12-14:our-regular-public-hearing-meeting-will-be",
+              "source_receipt": {
+                "schema": "cityscroll.community_board_source_receipt.v1",
+                "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+                "observed_at": "2026-12-10T11:31:45.525Z",
+                "status": "ok",
+                "fetch_status": "200",
+                "content_type": "text/html;charset=UTF-8",
+                "content_length": 20741,
+                "parser": "nyc_official_calendar_v1",
+                "reason": null,
+                "content_sha256": "117dc94c8682d03b592b2fd0856eb8533a00198bcbd87461e6bd81e105f11ef2"
+              },
+              "source_entry_evidence": {
+                "locator": {
+                  "type": "calendar_date_title",
+                  "date": "2026-12-14",
+                  "title": "Our Regular & Public Hearing meeting will be"
+                },
+                "excerpt": "Our Regular & Public Hearing meeting will be December 14, 2026 at 7:00 pm"
+              },
+              "provenance": {
+                "observed_receipt": {
+                  "schema": "cityscroll.community_board_source_receipt.v1",
+                  "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+                  "observed_at": "2026-12-10T11:31:45.525Z",
+                  "status": "ok",
+                  "fetch_status": "200",
+                  "content_type": "text/html;charset=UTF-8",
+                  "content_length": 20741,
+                  "parser": "nyc_official_calendar_v1",
+                  "reason": null,
+                  "content_sha256": "117dc94c8682d03b592b2fd0856eb8533a00198bcbd87461e6bd81e105f11ef2"
+                },
+                "source_url": "https://www.nyc.gov/site/queenscb7/meetings/meetings.page",
+                "source_record_id": "nyc-calendar:queens-cb-07:2026-12-14:our-regular-public-hearing-meeting-will-be",
+                "publication_basis": "official_calendar_observation",
+                "source_entry_evidence": {
+                  "locator": {
+                    "type": "calendar_date_title",
+                    "date": "2026-12-14",
+                    "title": "Our Regular & Public Hearing meeting will be"
+                  },
+                  "excerpt": "Our Regular & Public Hearing meeting will be December 14, 2026 at 7:00 pm"
+                }
+              },
+              "join": {
+                "matched": false,
+                "method": "exact_board_date_publisher_identifier",
+                "reason": "publisher_identifier_missing"
+              },
+              "evidence": [
+                "exact_board_identity",
+                "exact_meeting_date",
+                "retained_source_url",
+                "observed_receipt",
+                "retained_entry_evidence",
+                "canonical_meeting_identity"
+              ],
+              "publication_basis": "official_calendar_observation"
+            }
+          ]
+        }
+      ]
+    ],
+    [
+      "staten-island-cb-02",
+      [
+        {
+          "object_type": "meeting",
+          "schema": "cityscroll.meeting_object.v1",
+          "meeting_id": "meeting:community_board:pdf-calendar:staten-island-cb-02:2026-11-17:full-board",
+          "source_keys": [
+            {
+              "source_system": "community_board",
+              "key_type": "publisher_event_id",
+              "value": "pdf-calendar:staten-island-cb-02:2026-11-17:full-board"
+            }
+          ],
+          "publisher_identifier": "pdf-calendar:staten-island-cb-02:2026-11-17:full-board",
+          "title": "Full Board",
+          "event_date": "2026-11-17T19:00:00-05:00",
+          "event_end": null,
+          "schedule": {
+            "schema": "cityscroll.meeting_schedule.v1",
+            "starts_at": "2026-11-17T19:00:00-05:00",
+            "timezone": "America/New_York",
+            "precision": "exact_time",
+            "basis": "publisher_field",
+            "source_url": "https://www.nyc.gov/assets/statenislandcb2/downloads/pdf/2026/Full-Board-Agenda-November-17-2026.pdf",
+            "observed_at": "2026-11-13T14:16:52.895Z",
+            "raw_date": "2026-11-17",
+            "raw_time": "19:00:00",
+            "status": "resolved"
+          },
+          "meeting_family": "community_board_meeting_v0",
+          "activity": null,
+          "attendance_mode": null,
+          "speaking_rights": "unknown",
+          "observer_access": null,
+          "access_steps": [],
+          "venue": {
+            "name": null,
+            "address": "BOROUGH OF STATEN ISLAND",
+            "mode": "in-person",
+            "components": null
+          },
+          "location_assertions": [
+            {
+              "schema": "cityscroll.meeting_location_assertion.v1",
+              "assertion_id": "location_assertion:meeting:community_board:pdf-calendar:staten-island-cb-02:2026-11-17:full-board::venue::venue.address::1",
+              "meeting_id": "meeting:community_board:pdf-calendar:staten-island-cb-02:2026-11-17:full-board",
+              "record_id": "pdf-calendar:staten-island-cb-02:2026-11-17:full-board",
+              "role": "venue",
+              "validity": "admitted_physical_venue",
+              "attendance_meaning": "in_person",
+              "original_address": "BOROUGH OF STATEN ISLAND",
+              "venue_name": null,
+              "components": null,
+              "wrapper": null,
+              "source_field": "venue.address",
+              "source_passage": null,
+              "passage_locator": null,
+              "passage_text_sha256": null,
+              "source_receipt": {
+                "schema": "cityscroll.community_board_source_receipt.v1",
+                "source_url": "https://www.nyc.gov/site/statenislandcb2/meetings/full-board-agendas.page",
+                "observed_at": "2026-11-13T14:16:52.895Z",
+                "status": "ok",
+                "fetch_status": "200",
+                "content_type": "text/html;charset=UTF-8",
+                "content_length": 35181,
+                "parser": "pdf_calendar_v1",
+                "reason": null,
+                "content_sha256": "4921b1634b3018849a68ca28da9fcfdc67f333d17972d94796188fabccdf1824"
+              }
+            }
+          ],
+          "participation": null,
+          "committee": null,
+          "agency": null,
+          "board_name": "Staten Island Community Board 2",
+          "description": null,
+          "search_text": "Full Board BOROUGH OF STATEN ISLAND",
+          "affected_area": {
+            "scope": "local",
+            "boroughs": [
+              "Staten Island"
+            ],
+            "community_boards": [
+              "staten-island-cb-02"
+            ],
+            "community_districts": [],
+            "neighborhoods": [],
+            "addresses": []
+          },
+          "meeting_documents": [],
+          "source_url": "https://www.nyc.gov/assets/statenislandcb2/downloads/pdf/2026/Full-Board-Agenda-November-17-2026.pdf",
+          "source_system": "community_board",
+          "meeting_origin": "community_board_source_observed",
+          "source_receipt": {
+            "schema": "cityscroll.community_board_source_receipt.v1",
+            "source_url": "https://www.nyc.gov/site/statenislandcb2/meetings/full-board-agendas.page",
+            "observed_at": "2026-11-13T14:16:52.895Z",
+            "status": "ok",
+            "fetch_status": "200",
+            "content_type": "text/html;charset=UTF-8",
+            "content_length": 35181,
+            "parser": "pdf_calendar_v1",
+            "reason": null,
+            "content_sha256": "4921b1634b3018849a68ca28da9fcfdc67f333d17972d94796188fabccdf1824"
+          },
+          "join_status": "unknown",
+          "institution_refs": {
+            "agency_ref": null,
+            "board_ref": "community-board:staten-island-cb-02"
+          },
+          "compatibility": {
+            "legacy_notice_href": null,
+            "legacy_fragment_href": null,
+            "publisher_href": "https://www.nyc.gov/assets/statenislandcb2/downloads/pdf/2026/Full-Board-Agenda-November-17-2026.pdf"
+          },
+          "request_id": null,
+          "source_record_id": "pdf-calendar:staten-island-cb-02:2026-11-17:full-board",
+          "board_id": "staten-island-cb-02",
+          "record_kind": "event",
+          "record_id": "pdf-calendar:staten-island-cb-02:2026-11-17:full-board",
+          "record_url": "https://www.nyc.gov/assets/statenislandcb2/downloads/pdf/2026/Full-Board-Agenda-November-17-2026.pdf",
+          "date": "2026-11-17",
+          "start_at": "2026-11-17T19:00:00-05:00",
+          "end_at": null,
+          "category": "upcoming_meetings",
+          "format": "pdf",
+          "publisher_identifiers": [
+            "pdf-calendar:staten-island-cb-02:2026-11-17:full-board"
+          ],
+          "source_entry_evidence": null,
+          "source_role": "upcoming_meetings",
+          "observed_receipt": {
+            "schema": "cityscroll.community_board_source_receipt.v1",
+            "source_url": "https://www.nyc.gov/site/statenislandcb2/meetings/full-board-agendas.page",
+            "observed_at": "2026-11-13T14:16:52.895Z",
+            "status": "ok",
+            "fetch_status": "200",
+            "content_type": "text/html;charset=UTF-8",
+            "content_length": 35181,
+            "parser": "pdf_calendar_v1",
+            "reason": null,
+            "content_sha256": "4921b1634b3018849a68ca28da9fcfdc67f333d17972d94796188fabccdf1824"
+          },
+          "short_title": "Full Board",
+          "start_date": "2026-12-10T11:31:45.525Z",
+          "detail_retention": {
+            "schema": "cityscroll.community_board_retained_meeting_detail.v1",
+            "basis": "previously_admitted",
+            "omitted_from_upcoming": true,
+            "cancellation_inferred": false,
+            "linked_from": null,
+            "as_of_day": "2026-12-10"
+          },
+          "collection_visibility": "suppressed",
+          "timing_status": "past",
+          "location_memberships": [
+            {
+              "record_id": "meeting:community_board:pdf-calendar:staten-island-cb-02:2026-11-17:full-board",
+              "assertion_id": "location_assertion:meeting:community_board:pdf-calendar:staten-island-cb-02:2026-11-17:full-board::host_jurisdiction::board_id::1",
+              "role": "host_jurisdiction",
+              "bbl": null,
+              "memberships": {
+                "community_district": "R02"
+              },
+              "point": null,
+              "confidence": 1,
+              "confidence_tier": "strong",
+              "provenance": {
+                "source_method": "board_covers_district",
+                "source_path": {
+                  "source_field": "board_id",
+                  "source_passage": null,
+                  "passage_locator": null,
+                  "passage_text_sha256": null,
+                  "original_address": null,
+                  "venue_name": null,
+                  "components": null
+                }
+              }
+            }
+          ],
+          "type_of_notice_description": "upcoming_meetings",
+          "section_name": "Community Board Meetings",
+          "meeting_join": {
+            "schema": "cityscroll.community_board_source_join.v1",
+            "status": "unknown",
+            "official": false,
+            "reason": "no_city_record_notice",
+            "board_id": "staten-island-cb-02",
+            "meeting_date": "2026-11-17",
+            "source_url": "https://www.nyc.gov/assets/statenislandcb2/downloads/pdf/2026/Full-Board-Agenda-November-17-2026.pdf",
+            "source_record_id": "pdf-calendar:staten-island-cb-02:2026-11-17:full-board",
+            "join": {
+              "matched": false,
+              "method": "exact_board_date_publisher_identifier",
+              "reason": "no_city_record_notice"
+            },
+            "provenance": {
+              "schema": "cityscroll.community_board_meeting_provenance.v1",
+              "source_url": "https://www.nyc.gov/assets/statenislandcb2/downloads/pdf/2026/Full-Board-Agenda-November-17-2026.pdf",
+              "source_record_id": "pdf-calendar:staten-island-cb-02:2026-11-17:full-board",
+              "source_index_url": "https://www.nyc.gov/site/statenislandcb2/meetings/full-board-agendas.page",
+              "observed_receipt": {
+                "schema": "cityscroll.community_board_source_receipt.v1",
+                "source_url": "https://www.nyc.gov/site/statenislandcb2/meetings/full-board-agendas.page",
+                "observed_at": "2026-11-13T14:16:52.895Z",
+                "status": "ok",
+                "fetch_status": "200",
+                "content_type": "text/html;charset=UTF-8",
+                "content_length": 35181,
+                "parser": "pdf_calendar_v1",
+                "reason": null,
+                "content_sha256": "4921b1634b3018849a68ca28da9fcfdc67f333d17972d94796188fabccdf1824"
+              },
+              "adapter": "pdf_calendar_v1"
+            }
+          },
+          "source_provenance": {
+            "schema": "cityscroll.community_board_meeting_provenance.v1",
+            "source_url": "https://www.nyc.gov/assets/statenislandcb2/downloads/pdf/2026/Full-Board-Agenda-November-17-2026.pdf",
+            "source_record_id": "pdf-calendar:staten-island-cb-02:2026-11-17:full-board",
+            "source_index_url": "https://www.nyc.gov/site/statenislandcb2/meetings/full-board-agendas.page",
+            "observed_receipt": {
+              "schema": "cityscroll.community_board_source_receipt.v1",
+              "source_url": "https://www.nyc.gov/site/statenislandcb2/meetings/full-board-agendas.page",
+              "observed_at": "2026-11-13T14:16:52.895Z",
+              "status": "ok",
+              "fetch_status": "200",
+              "content_type": "text/html;charset=UTF-8",
+              "content_length": 35181,
+              "parser": "pdf_calendar_v1",
+              "reason": null,
+              "content_sha256": "4921b1634b3018849a68ca28da9fcfdc67f333d17972d94796188fabccdf1824"
+            },
+            "adapter": "pdf_calendar_v1"
+          },
+          "entity_refs_all": [
+            "community-board:staten-island-cb-02",
+            "meeting:community_board:pdf-calendar:staten-island-cb-02:2026-11-17:full-board"
+          ],
+          "institution_edges": [
+            {
+              "schema": "cityscroll.community_board_hosts_meeting_edge.v1",
+              "contract": "cityscroll.community_board_hosts_meeting_source_contract.v1",
+              "edge_type": "hosts_meeting",
+              "relation": "hosts_meeting",
+              "status": "promoted",
+              "promoted": true,
+              "reason": null,
+              "from": "community-board:staten-island-cb-02",
+              "to": "meeting:community_board:pdf-calendar:staten-island-cb-02:2026-11-17:full-board",
+              "target_kind": "meeting",
+              "target_id": "meeting:community_board:pdf-calendar:staten-island-cb-02:2026-11-17:full-board",
+              "target_name": "Full Board",
+              "canonical_href": "/meetings/meeting%3Acommunity_board%3Apdf-calendar%3Astaten-island-cb-02%3A2026-11-17%3Afull-board",
+              "href": "/meetings/meeting%3Acommunity_board%3Apdf-calendar%3Astaten-island-cb-02%3A2026-11-17%3Afull-board",
+              "board_href": "/community-boards/staten-island-cb-02/",
+              "institution_refs": {
+                "board_ref": "community-board:staten-island-cb-02"
+              },
+              "source_url": "https://www.nyc.gov/site/statenislandcb2/meetings/full-board-agendas.page",
+              "source_record_id": "pdf-calendar:staten-island-cb-02:2026-11-17:full-board",
+              "source_receipt": {
+                "schema": "cityscroll.community_board_source_receipt.v1",
+                "source_url": "https://www.nyc.gov/site/statenislandcb2/meetings/full-board-agendas.page",
+                "observed_at": "2026-11-13T14:16:52.895Z",
+                "status": "ok",
+                "fetch_status": "200",
+                "content_type": "text/html;charset=UTF-8",
+                "content_length": 35181,
+                "parser": "pdf_calendar_v1",
+                "reason": null,
+                "content_sha256": "4921b1634b3018849a68ca28da9fcfdc67f333d17972d94796188fabccdf1824"
+              },
+              "source_entry_evidence": null,
+              "provenance": {
+                "source_url": "https://www.nyc.gov/site/statenislandcb2/meetings/full-board-agendas.page",
+                "source_record_id": "pdf-calendar:staten-island-cb-02:2026-11-17:full-board",
+                "observed_receipt": {
+                  "schema": "cityscroll.community_board_source_receipt.v1",
+                  "source_url": "https://www.nyc.gov/site/statenislandcb2/meetings/full-board-agendas.page",
+                  "observed_at": "2026-11-13T14:16:52.895Z",
+                  "status": "ok",
+                  "fetch_status": "200",
+                  "content_type": "text/html;charset=UTF-8",
+                  "content_length": 35181,
+                  "parser": "pdf_calendar_v1",
+                  "reason": null,
+                  "content_sha256": "4921b1634b3018849a68ca28da9fcfdc67f333d17972d94796188fabccdf1824"
+                },
+                "format": "pdf"
+              },
+              "join": {
+                "matched": true,
+                "method": "exact_board_date_publisher_identifier",
+                "board_id": "staten-island-cb-02",
+                "event_date": "2026-11-17",
+                "publisher_identifier": "PDF-CALENDAR:STATEN-ISLAND-CB-02:2026-11-17:FULL-BOARD",
+                "evidence": [
+                  "exact_board_identity",
+                  "exact_date",
+                  "publisher_identifier"
+                ]
+              },
+              "evidence": [
+                "exact_board_identity",
+                "exact_publisher_identifier",
+                "exact_meeting_date",
+                "retained_source_url",
+                "observed_receipt",
+                "verified_source_join"
+              ],
+              "publication_basis": null
+            }
+          ]
+        }
+      ]
+    ],
+    [
       "staten-island-cb-03",
       [
         {
@@ -150,14 +2097,14 @@
             "content_sha256": "13b45c50ca53fae90619daa5375c14bef851f48c9dd8fc049e60d528598a5989"
           },
           "short_title": "General Board",
-          "start_date": "2026-12-08T12:27:06.661Z",
+          "start_date": "2026-12-10T11:31:45.525Z",
           "detail_retention": {
             "schema": "cityscroll.community_board_retained_meeting_detail.v1",
             "basis": "previously_admitted",
             "omitted_from_upcoming": true,
             "cancellation_inferred": false,
             "linked_from": null,
-            "as_of_day": "2026-12-08"
+            "as_of_day": "2026-12-10"
           },
           "collection_visibility": "suppressed",
           "timing_status": "past",
@@ -465,14 +2412,14 @@
             "content_sha256": "4b2811e5adb2f4018beb37d7ae96f1bdb3c683d64f58e981e5fc6d59bb35d429"
           },
           "short_title": "Public Hearing",
-          "start_date": "2026-12-08T12:27:06.661Z",
+          "start_date": "2026-12-10T11:31:45.525Z",
           "detail_retention": {
             "schema": "cityscroll.community_board_retained_meeting_detail.v1",
             "basis": "previously_admitted",
             "omitted_from_upcoming": true,
             "cancellation_inferred": false,
             "linked_from": null,
-            "as_of_day": "2026-12-08"
+            "as_of_day": "2026-12-10"
           },
           "collection_visibility": "suppressed",
           "timing_status": "past",
@@ -780,14 +2727,14 @@
             "content_sha256": "937c2ce1f3303388f248ae16d09684dfea01c431f575b072ff8c2afd398e6f31"
           },
           "short_title": "Public Hearing",
-          "start_date": "2026-12-08T12:27:06.661Z",
+          "start_date": "2026-12-10T11:31:45.525Z",
           "detail_retention": {
             "schema": "cityscroll.community_board_retained_meeting_detail.v1",
             "basis": "previously_admitted",
             "omitted_from_upcoming": true,
             "cancellation_inferred": false,
             "linked_from": null,
-            "as_of_day": "2026-12-08"
+            "as_of_day": "2026-12-10"
           },
           "collection_visibility": "suppressed",
           "timing_status": "past",
@@ -1095,14 +3042,14 @@
             "content_sha256": "3f370074af9945b4fcf077dad2ffcffbaf33b0f970e604aca394bddca34cf565"
           },
           "short_title": "Public Hearing",
-          "start_date": "2026-12-08T12:27:06.661Z",
+          "start_date": "2026-12-10T11:31:45.525Z",
           "detail_retention": {
             "schema": "cityscroll.community_board_retained_meeting_detail.v1",
             "basis": "previously_admitted",
             "omitted_from_upcoming": true,
             "cancellation_inferred": false,
             "linked_from": null,
-            "as_of_day": "2026-12-08"
+            "as_of_day": "2026-12-10"
           },
           "collection_visibility": "suppressed",
           "timing_status": "past",

@@ -3,7 +3,7 @@
  "version": "snapshot-2026-11-11-6325fbf06b26",
  "source_sha256": "6325fbf06b2620ea7992c6f16da4f1f209cd1339d736f86a23b17fdec579a6b7",
  "categories_path": "/data/procurement_codes/nyc-commodity-categories.json",
- "categories_sha256": "9d1ac0e2ece9ac910897a9daef375dbc057579d9a5d2b9eeaec8481415e91793",
+ "categories_sha256": "e0fa7dc7935a2ef7af014b2b5fa9758a364c7f4b1b55837952362d9bab4dac0a",
  "match_rule": "exact label after Unicode NFKC, whitespace collapse, trim and lower-case",
  "categories": [
   {

@@ -1,8 +1,8 @@
 {
   "schema": "cityscroll.analytics_first_payment_timing_contracts.v1",
-  "snapshot_date": "2026-12-08T12:14:46.932Z",
-  "contracts_snapshot_date": "2026-12-08",
-  "row_count": 10603,
+  "snapshot_date": "2026-12-10T11:18:47.150Z",
+  "contracts_snapshot_date": "2026-12-10",
+  "row_count": 10606,
   "rows": [
     {
       "prime_contract_id": "CT106820260000121",
@@ -3879,6 +3879,15 @@
       "agency": "City Council",
       "start_date": "2026-01-01",
       "registration_date": "2026-09-11",
+      "first_payment_date": null,
+      "days_to_first_payment": null,
+      "state": "no_payment_in_payment_years"
+    },
+    {
+      "prime_contract_id": "CT110220271406841",
+      "agency": "City Council",
+      "start_date": "2026-01-01",
+      "registration_date": "2026-12-07",
       "first_payment_date": null,
       "days_to_first_payment": null,
       "state": "no_payment_in_payment_years"
@@ -45189,6 +45198,15 @@
       "agency": "Department of Education",
       "start_date": "2025-07-01",
       "registration_date": "2026-12-04",
+      "first_payment_date": null,
+      "days_to_first_payment": null,
+      "state": "no_payment_in_payment_years"
+    },
+    {
+      "prime_contract_id": "CT104020279762751",
+      "agency": "Department of Education",
+      "start_date": "2025-07-01",
+      "registration_date": "2026-12-07",
       "first_payment_date": null,
       "days_to_first_payment": null,
       "state": "no_payment_in_payment_years"
@@ -89406,6 +89424,15 @@
       "agency": "Housing Preservation and Development",
       "start_date": "2026-04-14",
       "registration_date": "2026-10-14",
+      "first_payment_date": null,
+      "days_to_first_payment": null,
+      "state": "no_payment_in_payment_years"
+    },
+    {
+      "prime_contract_id": "CTA180620277201362",
+      "agency": "Housing Preservation and Development",
+      "start_date": "2025-07-31",
+      "registration_date": "2026-12-07",
       "first_payment_date": null,
       "days_to_first_payment": null,
       "state": "no_payment_in_payment_years"

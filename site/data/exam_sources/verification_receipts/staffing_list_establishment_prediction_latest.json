@@ -4,15 +4,15 @@
     "annual-examination-schedule",
     "active-civil-service-list"
   ],
-  "verified_at": "2026-12-08",
+  "verified_at": "2026-12-10",
   "join": {
     "method": "exact_exam_number_zero_pad",
     "schedule_rows": 1271,
     "distinct_schedule_exams": 1271,
     "distinct_list_aggregate_exams": 883,
-    "matched_pairs": 461,
+    "matched_pairs": 459,
     "misses": {
-      "no_list_aggregate": 752,
+      "no_list_aggregate": 754,
       "missing_application_close": 10,
       "missing_established_date": 48,
       "established_before_application_close": 0
@@ -27,7 +27,7 @@
       "citywide": {
         "key": "citywide",
         "label": "citywide",
-        "n": 461,
+        "n": 459,
         "eligible": true,
         "p10_days": 106,
         "p50_days": 274,
@@ -39,7 +39,7 @@
       "open_competitive": {
         "key": "open_competitive",
         "label": "open competitive",
-        "n": 322,
+        "n": 320,
         "eligible": true,
         "p10_days": 99,
         "p50_days": 239,
@@ -64,7 +64,7 @@
   },
   "backtest": {
     "protocol": "train establishment events through 2024; score lists established in 2025–2026 for exams already open at 2025-01-01",
-    "training_pairs": 257,
+    "training_pairs": 255,
     "scoring_pairs": 97,
     "scorecard": {
       "metric": "prediction_calibration",
