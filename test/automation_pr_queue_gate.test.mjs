@@ -141,6 +141,22 @@ test("all fixed-branch refresh producers use the green-check queue gate", () => 
   }
 });
 
+// The organization index manifest records the Doing Business lookup's
+// collected_at, so a lookup refresh that does not rebuild the index fails the
+// "Committed organization index freshness" check (as #3107 did on Dec 10).
+test("the Doing Business refresh rebuilds and publishes the organization index it feeds", () => {
+  const workflow = readFileSync(new URL("../.github/workflows/doing-business-warehouse-lookup.yml", import.meta.url), "utf8");
+  const lookupBuild = workflow.indexOf("node tools/build_doing_business_warehouse_lookup.mjs --from-soda");
+  const indexBuild = workflow.indexOf("node tools/build_organization_index.mjs\n");
+  assert.ok(lookupBuild !== -1 && indexBuild > lookupBuild, "the index is rebuilt after the lookup");
+  assert.match(workflow, /node tools\/build_organization_index\.mjs --check/);
+  for (const path of ["site/data/organization_index.json", "site/data/organization_index/"]) {
+    assert.ok(workflow.includes(path), `${path} is allowed by the change guard and added to the pull request`);
+  }
+  assert.match(workflow, /git ls-files --modified --deleted --others --exclude-standard/,
+    "the change guard sees new and removed index shards, not only modified files");
+});
+
 // The gate waits for the dispatched CI run by polling. A job timeout shorter
 // than that wait cancels the run while CI is still going, so the refresh pull
 // request is never queued (the Doing Business lookup was cancelled at its

@@ -38,11 +38,15 @@ jobs:
           set -euo pipefail
           node tools/build_doing_business_warehouse_lookup.mjs --from-soda --bench
           node tools/build_doing_business_warehouse_lookup.mjs --check
+          # The organization index records the lookup's collection time, so it is
+          # rebuilt from the refreshed lookup in the same pull request.
+          node tools/build_organization_index.mjs
+          node tools/build_organization_index.mjs --check
       - name: Guard generated changes
         id: generated
         run: |
           set -euo pipefail
-          changed="$(git diff --name-only)"
+          changed="$(git ls-files --modified --deleted --others --exclude-standard | sort -u)"
           if [ -z "$changed" ]; then
             echo "Doing Business serve lookup is already current."
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -52,7 +56,9 @@ jobs:
             case "$path" in
               site/data/doing_business_warehouse_lookup.json|\
               worker/src/data/doing_business_warehouse_lookup.json|\
-              warehouse/receipts/proof/wh05_doing_business_lookup_speed.json) ;;
+              warehouse/receipts/proof/wh05_doing_business_lookup_speed.json|\
+              site/data/organization_index.json|\
+              site/data/organization_index/*) ;;
               *) echo "Unexpected generated change: $path" >&2; exit 1 ;;
             esac
           done <<< "$changed"
@@ -79,6 +85,8 @@ jobs:
             site/data/doing_business_warehouse_lookup.json
             worker/src/data/doing_business_warehouse_lookup.json
             warehouse/receipts/proof/wh05_doing_business_lookup_speed.json
+            site/data/organization_index.json
+            site/data/organization_index/
       - name: Run required checks for the refresh pull request
         if: steps.refresh-pr.outputs.pull-request-number != ''
         env:
