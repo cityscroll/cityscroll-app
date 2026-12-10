@@ -299,4 +299,108 @@ export function moneyComparisonMapProjection(comparison, metric = "adopted_budge
   }));
 }
 
+function escHtml(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function moneyCurrency(value) {
+  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 }).format(value);
+}
+
+function moneyCount(value) {
+  return new Intl.NumberFormat("en-US").format(value);
+}
+
+function moneyDate(value) {
+  const raw = String(value || "");
+  return /^\d{8}$/.test(raw) ? `${raw.slice(0, 4)}-${raw.slice(4, 6)}-${raw.slice(6)}` : raw;
+}
+
+function moneyVintage(value) {
+  if (!value) return "not provided";
+  if (typeof value === "string") return value;
+  if (value.payment_issue_date_through) return `posted through ${moneyDate(value.payment_issue_date_through)}`;
+  return Object.entries(value).map(([key, item]) => `${key}: ${item}`).join("; ");
+}
+
+function moneyYearLabel(years, fallback = "year unavailable") {
+  const values = (years || []).filter((year) => Number.isInteger(year));
+  return values.length ? values.map((year) => `FY${year}`).join(" / ") : fallback;
+}
+
+export function renderClientBoardDetailFromRow(boardId, rowEl, asOf) {
+  const th = rowEl.querySelector("th");
+  const cells = rowEl.querySelectorAll("td");
+  const boardLink = th?.querySelector("a:not(.scorecard-homepage-link)");
+  const name = (boardLink?.textContent || th?.childNodes[0]?.textContent || boardId).trim();
+  const boardHref = boardLink?.getAttribute("href") || "";
+  const boroughDistrict = (th?.querySelector("span")?.textContent || "").trim().replace(" · District ", " · Community District ");
+  const homepageLink = th?.querySelector("a.scorecard-homepage-link");
+  const homepageHref = homepageLink?.getAttribute("href") || "";
+  const homepage = homepageHref
+    ? `<a class="scorecard-homepage-link" href="${escHtml(homepageHref)}" target="_blank" rel="noopener noreferrer">Official homepage<span aria-hidden="true">↗</span></a>`
+    : `<span class="scorecard-muted">Official homepage: not listed</span>`;
+  const freshnessCell = cells[0];
+  const rankText = freshnessCell?.querySelector("small")?.textContent?.trim() || "";
+  const freshness = (freshnessCell?.childNodes[0]?.textContent || "").trim();
+  const sourcesCell = cells[1];
+  const sourcesHtml = sourcesCell?.querySelector(".scorecard-sources")?.innerHTML || "";
+  const completeness = (sourcesCell?.querySelector(".scorecard-muted")?.textContent || "").trim();
+  return `<article class="scorecard-detail-card" data-board-detail="${escHtml(boardId)}" hidden aria-labelledby="scorecard-detail-${escHtml(boardId)}">
+    <p class="scorecard-kicker">Selected board</p>
+    <h3 id="scorecard-detail-${escHtml(boardId)}">${escHtml(name)}</h3>
+    <p class="scorecard-board-meta">${escHtml(boroughDistrict)}</p>
+    <p class="scorecard-detail-links">${boardHref ? `<a href="${escHtml(boardHref)}">Open board profile</a>` : ""}${homepage}</p>
+    <dl class="scorecard-metadata">
+      <div><dt>Minutes freshness</dt><dd>${escHtml(freshness)}${rankText ? ` · ${escHtml(rankText)}` : ""}</dd></div>
+      <div><dt>Scorecard as of</dt><dd>${escHtml(asOf || "Not measured")}</dd></div>
+      <div><dt>Observed completeness</dt><dd>${escHtml(completeness)}</dd></div>
+    </dl>
+    <div class="scorecard-detail-sources">${sourcesHtml}</div>
+  </article>`;
+}
+
+export function renderClientMoneyPanel(key, comparison) {
+  const budgetYears = moneyYearLabel(comparison?.source_years?.budget);
+  const spendingYears = moneyYearLabel(comparison?.source_years?.spending);
+  const boundaryCopy = comparison?.year_alignment === "separate_source_years"
+    ? `Adopted budget ${budgetYears}; payments ${spendingYears}. These source years are labeled separately and are not combined.`
+    : `Both source facts are labeled ${budgetYears}. No combined ratio is calculated.`;
+  const sourceLinks = [
+    ["budget", "NYC Expense Budget"],
+    ["spending", "Checkbook NYC"],
+  ].map(([source, label]) => {
+    const boundary = comparison?.boundaries?.[source] || {};
+    const link = boundary.source_url ? `<a href="${escHtml(boundary.source_url)}" target="_blank" rel="noopener noreferrer">${escHtml(label)}</a>` : escHtml(label);
+    const vintages = boundary.source_vintages?.length ? boundary.source_vintages.map(moneyVintage).join(" / ") : moneyVintage(boundary.source_vintage);
+    return `<li>${link} · ${escHtml(vintages)} · observed ${escHtml(boundary.observed_at || "not provided")}</li>`;
+  }).join("");
+  const tableRows = (comparison?.rows || []).map((row) => `<tr data-money-row="${escHtml(row.board_id)}">
+    <th scope="row"><a href="${escHtml(row.dossier_href)}">${escHtml(row.name || row.board_id)}</a><span>${escHtml(row.borough)} · District ${escHtml(row.district)}</span><small>${escHtml(row.source_year_label)}</small></th>
+    ${METRIC_KEYS.map((metric) => {
+      const def = MONEY_COMPARISON_METRICS[metric];
+      const fact = row?.[def.source] || {};
+      const value = row?.values?.[metric];
+      const formatted = value == null ? "Unavailable" : def.format === "currency" ? moneyCurrency(value) : moneyCount(value);
+      const state = fact.state_label || "Unavailable";
+      return `<td data-money-cell="${escHtml(metric)}" data-sort-value="${value == null ? "" : escHtml(value)}" data-sort-missing="${value == null ? "true" : "false"}"><span>${escHtml(formatted)}</span>${value == null ? `<small>${escHtml(state)}</small>` : ""}</td>`;
+    }).join("")}
+  </tr>`).join("");
+  const headers = METRIC_KEYS.map((metric) => {
+    const def = MONEY_COMPARISON_METRICS[metric];
+    const header = `${def.label} · ${moneyYearLabel(comparison?.source_years?.[def.source] || [])}`;
+    return `<th scope="col" data-sort-heading="${escHtml(metric)}" aria-sort="none"><button type="button" data-money-sort="${escHtml(metric)}" aria-label="Sort by ${escHtml(def.label)}">${escHtml(header)}<span aria-hidden="true">↕</span></button></th>`;
+  }).join("");
+  return `<div class="scorecard-money-panel" data-money-comparison-panel="${escHtml(key)}" hidden>
+    <p class="scorecard-money-boundary">${escHtml(boundaryCopy)}</p>
+    <details class="scorecard-money-provenance"><summary>Source dates and coverage</summary><ul>${sourceLinks}</ul><p>${comparison.coverage.rows_with_budget} boards have an adopted-budget fact; ${comparison.coverage.rows_with_payments} have an accepted posted-payment fact. Missing or unestablished facts remain unavailable.</p></details>
+    <div class="scorecard-table-wrap scorecard-money-table-wrap"><table class="scorecard-money-table" data-money-table><thead><tr><th scope="col">Board</th>${headers}</tr></thead><tbody>${tableRows}</tbody></table></div>
+  </div>`;
+}
+
 export { METRIC_KEYS };
