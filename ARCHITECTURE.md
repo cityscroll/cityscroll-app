@@ -165,9 +165,18 @@ undated rows. The `/browse/meetings/` document gets that order from the `upcomin
 document and the agency constellation edge lists keep using
 [`orderMeetingsByUpcomingFirst`](site/meetings_explorer.mjs), and a test holds the two equal on the
 same rows ([`test/meetings_default_order.test.mjs`](test/meetings_default_order.test.mjs),
-[`test/meetings_capability_page.test.mjs`](test/meetings_capability_page.test.mjs)). No row is dropped
+[`test/meetings_capability_page.test.mjs`](test/meetings_capability_page.test.mjs)). No distinct occurrence is dropped
 or re-dated, so counts and calendar export still read every occurrence the publisher lists; the
-browser gate fails a list whose first meeting is dated more than a year out. A static list document
+browser gate fails a list whose first meeting is dated more than a year out. A WordPress Tribe
+Events calendar can publish that same community-board meeting at two URLs, a recurring series
+slug and a dated clone. Those are one meeting. [`dedupeSharedMeetingRows`](site/shared_meeting_read_model.mjs)
+keeps a single canonical id for the same board, instant, and title, and
+[`assembleCommunityBoardMeetingIndex`](tools/build_community_board_meeting_index.mjs) publishes
+that id in `rows` and `by_board`. Raw publisher records stay on `source_records_by_board`.
+[`test/community_board_meeting_index.test.mjs`](test/community_board_meeting_index.test.mjs)
+checks the index against the shared read model, and
+[`test/shared_meeting_read_model.test.mjs`](test/shared_meeting_read_model.test.mjs) holds the
+collapse rule. A static list document
 spans the content column and flows its records as the hydrated card grid does
 ([`site/browse.css`](site/browse.css)), and a filter label stays hidden until its row has options, so
 a document with scripting off never shows a label over an empty row.

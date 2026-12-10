@@ -4,7 +4,12 @@ import test from "node:test";
 import { buildBrowseView, renderBrowseView } from "../site/browse_view.mjs";
 import { meetingOriginLabel } from "../site/meeting_origin.mjs";
 import { readCommunityBoardMeetingIndex } from "../tools/lib/community_board_meeting_index_io.mjs";
-import { buildCommunityBoardMeetingIndex, rematerializeCommunityBoardMeetingIndex } from "../tools/build_community_board_meeting_index.mjs";
+import {
+  assembleCommunityBoardMeetingIndex,
+  buildCommunityBoardMeetingIndex,
+  materializeCommunityBoardMeetingRow,
+  rematerializeCommunityBoardMeetingIndex,
+} from "../tools/build_community_board_meeting_index.mjs";
 import { buildSharedMeetingReadModel } from "../site/shared_meeting_read_model.mjs";
 import edgeWorker, { isMeetingDocumentHtml } from "../site/pages_edge.mjs";
 
@@ -144,6 +149,88 @@ test("every indexed event carries source provenance and remains unjoined", () =>
     assert.equal(row.meeting_join?.join?.matched, false, row.request_id);
     assert.equal(row.meeting_join?.join?.method, "exact_board_date_publisher_identifier", row.request_id);
   }
+});
+
+test("the meeting index publishes the same WordPress Tribe canonical ids as the shared read model", () => {
+  const board = {
+    id: "manhattan-cb-10",
+    name: "Manhattan Community Board 10",
+    borough: "Manhattan",
+  };
+  const observedAt = "2026-12-10T12:00:00.000Z";
+  const receipt = {
+    status: "ok",
+    observed_at: "2026-12-10T11:00:00.000Z",
+    parser: "html_pdf_v1",
+  };
+  const sourceRecords = [
+    {
+      record_kind: "event",
+      record_id: "https://cbmanhattan.cityofnewyork.us/cb10/event/committee-meeting-public-safety-18-2-5-2/",
+      publisher_identifier: "https://cbmanhattan.cityofnewyork.us/cb10/event/committee-meeting-public-safety-18-2-5-2/",
+      title: "Committee Meeting – Public Safety",
+      date: "2026-12-16",
+      start_at: "2026-12-16T18:30:00-05:00",
+      record_url: "https://cbmanhattan.cityofnewyork.us/cb10/event/committee-meeting-public-safety-18-2-5-2/",
+      source_url: "https://cbmanhattan.cityofnewyork.us/cb10/calendar/",
+      board_id: board.id,
+      source_role: "upcoming_meetings",
+      observed_receipt: receipt,
+    },
+    {
+      record_kind: "event",
+      record_id: "https://cbmanhattan.cityofnewyork.us/cb10/event/committee-meeting-public-safety-18-2-5/2026-12-16/",
+      publisher_identifier: "https://cbmanhattan.cityofnewyork.us/cb10/event/committee-meeting-public-safety-18-2-5/2026-12-16/",
+      title: "Committee Meeting - Public Safety",
+      date: "2026-12-16",
+      start_at: "2026-12-16T18:30:00-05:00",
+      record_url: "https://cbmanhattan.cityofnewyork.us/cb10/event/committee-meeting-public-safety-18-2-5/2026-12-16/",
+      source_url: "https://cbmanhattan.cityofnewyork.us/cb10/calendar/",
+      board_id: board.id,
+      source_role: "upcoming_meetings",
+      observed_receipt: receipt,
+    },
+    {
+      record_kind: "event",
+      record_id: "https://cbmanhattan.cityofnewyork.us/cb10/event/committee-meeting-public-safety-18-2-5/2026-12-23/",
+      publisher_identifier: "https://cbmanhattan.cityofnewyork.us/cb10/event/committee-meeting-public-safety-18-2-5/2026-12-23/",
+      title: "Committee Meeting – Public Safety",
+      date: "2026-12-23",
+      start_at: "2026-12-23T18:30:00-05:00",
+      record_url: "https://cbmanhattan.cityofnewyork.us/cb10/event/committee-meeting-public-safety-18-2-5/2026-12-23/",
+      source_url: "https://cbmanhattan.cityofnewyork.us/cb10/calendar/",
+      board_id: board.id,
+      source_role: "upcoming_meetings",
+      observed_receipt: receipt,
+    },
+  ];
+  const meetingRows = sourceRecords.map((record) => materializeCommunityBoardMeetingRow(record, board, observedAt));
+  const built = assembleCommunityBoardMeetingIndex({
+    inventory: { boards: [board] },
+    byBoard: { [board.id]: meetingRows },
+    sourceRecordsByBoard: { [board.id]: sourceRecords },
+    allRecords: sourceRecords,
+    receipts: [],
+    observedAt,
+    codeRevision: "test",
+  });
+  const shared = buildSharedMeetingReadModel({
+    communityBoardIndex: { generated_at: observedAt, rows: meetingRows },
+    generatedAt: observedAt,
+    now: observedAt,
+  });
+  const indexedIds = built.by_board[board.id].map((row) => row.meeting_id).sort();
+  const sharedIds = shared.rows.map((row) => row.meeting_id).sort();
+  assert.deepEqual(indexedIds, sharedIds);
+  assert.deepEqual(built.rows.map((row) => row.meeting_id).sort(), indexedIds);
+  assert.equal(built.coverage.records_indexed, built.rows.length);
+  assert.equal(indexedIds.length, 2);
+  assert.equal(
+    indexedIds[0],
+    "meeting:community_board:https://cbmanhattan.cityofnewyork.us/cb10/event/committee-meeting-public-safety-18-2-5/2026-12-16/",
+  );
+  assert.equal(built.source_records_by_board[board.id].length, 3);
+  assert.equal(built.by_board[board.id].find((row) => row.event_date === "2026-12-16T18:30:00-05:00").publisher_identifiers.length, 2);
 });
 
 test("Browse renders an indexed board event as a source-linked meeting record", () => {
