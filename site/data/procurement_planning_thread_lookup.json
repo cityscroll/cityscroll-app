@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.procurement_planning.thread-lookup.v1",
-  "generated_at": "2026-11-14T13:03:09Z",
+  "generated_at": "2026-12-10T18:02:59Z",
   "fiscal_year": 2027,
   "contract": {
     "unmatched_rows_remain_unmatched": true,
@@ -2161,6 +2161,46 @@
       "edge": {
         "plan_source_record_id": "mocs_ll63:FY27RNDEP111",
         "plan_source": "mocs_ll63",
+        "target_source": "passport_contract",
+        "target_id": "5879866",
+        "method": "pin_prefix_of_epin",
+        "identifier": "82624B0023001C001",
+        "score": 1.0,
+        "provenance": {
+          "plan_url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DEP_LL63_FY27_RE.xlsx",
+          "target_url": "https://a0333-passportpublic.nyc.gov/contracts.html"
+        }
+      },
+      "plan": {
+        "source_record_id": "mocs_ll63:FY27RNDEP111",
+        "source": "mocs_ll63",
+        "source_url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DEP_LL63_FY27_RE.xlsx",
+        "source_row": 65,
+        "fiscal_year": 2027,
+        "plan_id": "FY27RNDEP111",
+        "agency": "DEP",
+        "agency_raw": "DEP",
+        "agency_key": "DEP",
+        "description": "1661-ACS MAINTENANCE AND REPAIR OF AIR CONDITIONING SYSTEMS 82624B0023-BWT-1661-ACS",
+        "procurement_method": "Renewal",
+        "industry": null,
+        "term_start": "2027-08-23",
+        "term_end": "2029-08-22",
+        "quarter": null,
+        "budget": null,
+        "vendor": "COOLING GUARD MECHANICAL CORP",
+        "procurement_probability": null,
+        "published_identifiers": [
+          "82624B0023"
+        ],
+        "quality_flags": [],
+        "source_sheet": "RenewalsAmendments"
+      }
+    },
+    {
+      "edge": {
+        "plan_source_record_id": "mocs_ll63:FY27RNDEP111",
+        "plan_source": "mocs_ll63",
         "target_source": "passport_rfx",
         "target_id": "21430",
         "method": "deterministic_identifier",
@@ -2765,6 +2805,46 @@
         "target_id": "5308590",
         "method": "pin_prefix_of_epin",
         "identifier": "82623B0042001C001",
+        "score": 1.0,
+        "provenance": {
+          "plan_url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DEP_LL63_FY27_RE.xlsx",
+          "target_url": "https://a0333-passportpublic.nyc.gov/contracts.html"
+        }
+      },
+      "plan": {
+        "source_record_id": "mocs_ll63:FY27RNDEP123",
+        "source": "mocs_ll63",
+        "source_url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DEP_LL63_FY27_RE.xlsx",
+        "source_row": 71,
+        "fiscal_year": 2027,
+        "plan_id": "FY27RNDEP123",
+        "agency": "DEP",
+        "agency_raw": "DEP",
+        "agency_key": "DEP",
+        "description": "TLC-22 Removal and disposal of debris/residuals accumulated in trunk lines of city sewer system at unknown locations, citywide - 82623B0042-BWSO_TLC-22",
+        "procurement_method": "Renewal",
+        "industry": null,
+        "term_start": "2027-04-01",
+        "term_end": "2028-03-31",
+        "quarter": null,
+        "budget": null,
+        "vendor": "NATIONAL WATER MAIN CLEANING CO",
+        "procurement_probability": null,
+        "published_identifiers": [
+          "82623B0042"
+        ],
+        "quality_flags": [],
+        "source_sheet": "RenewalsAmendments"
+      }
+    },
+    {
+      "edge": {
+        "plan_source_record_id": "mocs_ll63:FY27RNDEP123",
+        "plan_source": "mocs_ll63",
+        "target_source": "passport_contract",
+        "target_id": "5577282",
+        "method": "pin_prefix_of_epin",
+        "identifier": "82623B0042001C003",
         "score": 1.0,
         "provenance": {
           "plan_url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DEP_LL63_FY27_RE.xlsx",
@@ -4281,6 +4361,46 @@
       "edge": {
         "plan_source_record_id": "mocs_ll63:FY27RNDEP164",
         "plan_source": "mocs_ll63",
+        "target_source": "passport_contract",
+        "target_id": "5882998",
+        "method": "pin_prefix_of_epin",
+        "identifier": "82623P0032002R001",
+        "score": 1.0,
+        "provenance": {
+          "plan_url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DEP_LL63_FY27_RE.xlsx",
+          "target_url": "https://a0333-passportpublic.nyc.gov/contracts.html"
+        }
+      },
+      "plan": {
+        "source_record_id": "mocs_ll63:FY27RNDEP164",
+        "source": "mocs_ll63",
+        "source_url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DEP_LL63_FY27_RE.xlsx",
+        "source_row": 103,
+        "fiscal_year": 2027,
+        "plan_id": "FY27RNDEP164",
+        "agency": "DEP",
+        "agency_raw": "DEP",
+        "agency_key": "DEP",
+        "description": "82623P0032-BEDC-WW-INSP-24 WW-INSP 24",
+        "procurement_method": "Renewal",
+        "industry": null,
+        "term_start": "2026-12-01",
+        "term_end": "2029-11-30",
+        "quarter": null,
+        "budget": null,
+        "vendor": "KSE - M&J JV",
+        "procurement_probability": null,
+        "published_identifiers": [
+          "82623P0032"
+        ],
+        "quality_flags": [],
+        "source_sheet": "RenewalsAmendments"
+      }
+    },
+    {
+      "edge": {
+        "plan_source_record_id": "mocs_ll63:FY27RNDEP164",
+        "plan_source": "mocs_ll63",
         "target_source": "passport_rfx",
         "target_id": "15924",
         "method": "deterministic_identifier",
@@ -5562,6 +5682,46 @@
         "plan_source_record_id": "mocs_ll63:FY27RNDEP186",
         "plan_source": "mocs_ll63",
         "target_source": "passport_contract",
+        "target_id": "5577282",
+        "method": "pin_prefix_of_epin",
+        "identifier": "82623B0042001C003",
+        "score": 1.0,
+        "provenance": {
+          "plan_url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DEP_LL63_FY27_RE.xlsx",
+          "target_url": "https://a0333-passportpublic.nyc.gov/contracts.html"
+        }
+      },
+      "plan": {
+        "source_record_id": "mocs_ll63:FY27RNDEP186",
+        "source": "mocs_ll63",
+        "source_url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DEP_LL63_FY27_RE.xlsx",
+        "source_row": 125,
+        "fiscal_year": 2027,
+        "plan_id": "FY27RNDEP186",
+        "agency": "DEP",
+        "agency_raw": "DEP",
+        "agency_key": "DEP",
+        "description": "TLC-22 - Removal and Disposal of Debris/Residuals 82623B0042-BWSO TLC-22",
+        "procurement_method": "Amendment",
+        "industry": null,
+        "term_start": "2027-04-01",
+        "term_end": "2028-03-31",
+        "quarter": null,
+        "budget": null,
+        "vendor": "NATIONAL WATER MAIN CLEANING CO",
+        "procurement_probability": null,
+        "published_identifiers": [
+          "82623B0042"
+        ],
+        "quality_flags": [],
+        "source_sheet": "RenewalsAmendments"
+      }
+    },
+    {
+      "edge": {
+        "plan_source_record_id": "mocs_ll63:FY27RNDEP186",
+        "plan_source": "mocs_ll63",
+        "target_source": "passport_contract",
         "target_id": "5577283",
         "method": "pin_prefix_of_epin",
         "identifier": "82623B0042001C002",
@@ -6001,6 +6161,46 @@
       "edge": {
         "plan_source_record_id": "mocs_ll63:FY27RNDEP24",
         "plan_source": "mocs_ll63",
+        "target_source": "passport_contract",
+        "target_id": "5882998",
+        "method": "pin_prefix_of_epin",
+        "identifier": "82623P0032002R001",
+        "score": 1.0,
+        "provenance": {
+          "plan_url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DEP_LL63_FY27_RE.xlsx",
+          "target_url": "https://a0333-passportpublic.nyc.gov/contracts.html"
+        }
+      },
+      "plan": {
+        "source_record_id": "mocs_ll63:FY27RNDEP24",
+        "source": "mocs_ll63",
+        "source_url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DEP_LL63_FY27_RE.xlsx",
+        "source_row": 16,
+        "fiscal_year": 2027,
+        "plan_id": "FY27RNDEP24",
+        "agency": "DEP",
+        "agency_raw": "DEP",
+        "agency_key": "DEP",
+        "description": "82623P0032-BEDC-WW-INSP-24 WW-INSP 24",
+        "procurement_method": "Amendment Extension",
+        "industry": null,
+        "term_start": "2026-12-01",
+        "term_end": "2029-11-30",
+        "quarter": null,
+        "budget": null,
+        "vendor": "KSE - M&J JV",
+        "procurement_probability": null,
+        "published_identifiers": [
+          "82623P0032"
+        ],
+        "quality_flags": [],
+        "source_sheet": "RenewalsAmendments"
+      }
+    },
+    {
+      "edge": {
+        "plan_source_record_id": "mocs_ll63:FY27RNDEP24",
+        "plan_source": "mocs_ll63",
         "target_source": "passport_rfx",
         "target_id": "15924",
         "method": "deterministic_identifier",
@@ -6165,6 +6365,46 @@
         "target_id": "5057614",
         "method": "pin_prefix_of_epin",
         "identifier": "82623B0038001",
+        "score": 1.0,
+        "provenance": {
+          "plan_url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DEP_LL63_FY27_RE.xlsx",
+          "target_url": "https://a0333-passportpublic.nyc.gov/contracts.html"
+        }
+      },
+      "plan": {
+        "source_record_id": "mocs_ll63:FY27RNDEP34",
+        "source": "mocs_ll63",
+        "source_url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DEP_LL63_FY27_RE.xlsx",
+        "source_row": 23,
+        "fiscal_year": 2027,
+        "plan_id": "FY27RNDEP34",
+        "agency": "DEP",
+        "agency_raw": "DEP",
+        "agency_key": "DEP",
+        "description": "1573-CBSINS INSPECTION AND CLEANING OF CHEMICAL BULK STORAGE 82623B0038-BWT-1573-CBSINS",
+        "procurement_method": "Renewal",
+        "industry": null,
+        "term_start": "2027-04-29",
+        "term_end": "2029-04-28",
+        "quarter": null,
+        "budget": null,
+        "vendor": "AARCO ENVIRONMENTAL SERVICES CORP",
+        "procurement_probability": null,
+        "published_identifiers": [
+          "82623B0038"
+        ],
+        "quality_flags": [],
+        "source_sheet": "RenewalsAmendments"
+      }
+    },
+    {
+      "edge": {
+        "plan_source_record_id": "mocs_ll63:FY27RNDEP34",
+        "plan_source": "mocs_ll63",
+        "target_source": "passport_contract",
+        "target_id": "5882995",
+        "method": "pin_prefix_of_epin",
+        "identifier": "82623B0038001R001",
         "score": 1.0,
         "provenance": {
           "plan_url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DEP_LL63_FY27_RE.xlsx",
@@ -7321,6 +7561,46 @@
       "edge": {
         "plan_source_record_id": "mocs_ll63:FY27RNDEP74",
         "plan_source": "mocs_ll63",
+        "target_source": "passport_contract",
+        "target_id": "5882990",
+        "method": "pin_prefix_of_epin",
+        "identifier": "82623B0048001R001",
+        "score": 1.0,
+        "provenance": {
+          "plan_url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DEP_LL63_FY27_RE.xlsx",
+          "target_url": "https://a0333-passportpublic.nyc.gov/contracts.html"
+        }
+      },
+      "plan": {
+        "source_record_id": "mocs_ll63:FY27RNDEP74",
+        "source": "mocs_ll63",
+        "source_url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DEP_LL63_FY27_RE.xlsx",
+        "source_row": 47,
+        "fiscal_year": 2027,
+        "plan_id": "FY27RNDEP74",
+        "agency": "DEP",
+        "agency_raw": "DEP",
+        "agency_key": "DEP",
+        "description": "1593-FLT REPAIR AND SERVICE OF FLYGT SUBMERSIBLE PUMPS 82623B0048-BWT-1593-FLT",
+        "procurement_method": "Renewal",
+        "industry": null,
+        "term_start": "2027-04-23",
+        "term_end": "2029-04-22",
+        "quarter": null,
+        "budget": null,
+        "vendor": "FLEET PUMP & SERVICE GROUP INC",
+        "procurement_probability": null,
+        "published_identifiers": [
+          "82623B0048"
+        ],
+        "quality_flags": [],
+        "source_sheet": "RenewalsAmendments"
+      }
+    },
+    {
+      "edge": {
+        "plan_source_record_id": "mocs_ll63:FY27RNDEP74",
+        "plan_source": "mocs_ll63",
         "target_source": "passport_rfx",
         "target_id": "17341",
         "method": "deterministic_identifier",
@@ -8245,6 +8525,46 @@
         "target_id": "5816805",
         "method": "pin_prefix_of_epin",
         "identifier": "82623B0022001A001",
+        "score": 1.0,
+        "provenance": {
+          "plan_url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DEP_LL63_FY27_RE.xlsx",
+          "target_url": "https://a0333-passportpublic.nyc.gov/contracts.html"
+        }
+      },
+      "plan": {
+        "source_record_id": "mocs_ll63:FY27RNDEP95",
+        "source": "mocs_ll63",
+        "source_url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DEP_LL63_FY27_RE.xlsx",
+        "source_row": 59,
+        "fiscal_year": 2027,
+        "plan_id": "FY27RNDEP95",
+        "agency": "DEP",
+        "agency_raw": "DEP",
+        "agency_key": "DEP",
+        "description": "1582-ACT: Repair and Maintenance of Trident and Rodney Hunt 82623B0022-BWT-1582-ACT",
+        "procurement_method": "Renewal",
+        "industry": null,
+        "term_start": "2026-09-12",
+        "term_end": "2028-09-11",
+        "quarter": null,
+        "budget": null,
+        "vendor": "JETT INDUSTRIES INC",
+        "procurement_probability": null,
+        "published_identifiers": [
+          "82623B0022"
+        ],
+        "quality_flags": [],
+        "source_sheet": "RenewalsAmendments"
+      }
+    },
+    {
+      "edge": {
+        "plan_source_record_id": "mocs_ll63:FY27RNDEP95",
+        "plan_source": "mocs_ll63",
+        "target_source": "passport_contract",
+        "target_id": "5869461",
+        "method": "pin_prefix_of_epin",
+        "identifier": "82623B0022001C001",
         "score": 1.0,
         "provenance": {
           "plan_url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DEP_LL63_FY27_RE.xlsx",
@@ -10962,46 +11282,6 @@
         "plan_source_record_id": "mocs_ll63:FY27RNDYCD14",
         "plan_source": "mocs_ll63",
         "target_source": "passport_contract",
-        "target_id": "5643868",
-        "method": "pin_prefix_of_epin",
-        "identifier": "26023P0007007A002",
-        "score": 1.0,
-        "provenance": {
-          "plan_url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DYCD_LL63_FY27_RE.xlsx",
-          "target_url": "https://a0333-passportpublic.nyc.gov/contracts.html"
-        }
-      },
-      "plan": {
-        "source_record_id": "mocs_ll63:FY27RNDYCD14",
-        "source": "mocs_ll63",
-        "source_url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DYCD_LL63_FY27_RE.xlsx",
-        "source_row": 3,
-        "fiscal_year": 2027,
-        "plan_id": "FY27RNDYCD14",
-        "agency": "DYCD",
-        "agency_raw": "DYCD",
-        "agency_key": "DYCD",
-        "description": "Technical Assistance Services for Organizational Development 26023P0007-TECHNICAL ASSISTANCE SERVICES RFP",
-        "procurement_method": "Renewal",
-        "industry": null,
-        "term_start": "2026-07-01",
-        "term_end": "2029-06-30",
-        "quarter": null,
-        "budget": null,
-        "vendor": "HIERSHENEE LUESSE",
-        "procurement_probability": null,
-        "published_identifiers": [
-          "26023P0007"
-        ],
-        "quality_flags": [],
-        "source_sheet": "RenewalsAmendments"
-      }
-    },
-    {
-      "edge": {
-        "plan_source_record_id": "mocs_ll63:FY27RNDYCD14",
-        "plan_source": "mocs_ll63",
-        "target_source": "passport_contract",
         "target_id": "5643869",
         "method": "pin_prefix_of_epin",
         "identifier": "26023P0007007A003",
@@ -12005,46 +12285,6 @@
         "target_id": "5565710",
         "method": "pin_prefix_of_epin",
         "identifier": "26023P0007001A001",
-        "score": 1.0,
-        "provenance": {
-          "plan_url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DYCD_LL63_FY27_RE.xlsx",
-          "target_url": "https://a0333-passportpublic.nyc.gov/contracts.html"
-        }
-      },
-      "plan": {
-        "source_record_id": "mocs_ll63:FY27RNDYCD18",
-        "source": "mocs_ll63",
-        "source_url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DYCD_LL63_FY27_RE.xlsx",
-        "source_row": 4,
-        "fiscal_year": 2027,
-        "plan_id": "FY27RNDYCD18",
-        "agency": "DYCD",
-        "agency_raw": "DYCD",
-        "agency_key": "DYCD",
-        "description": "Technical Assistance Services for Career Development 26023P0007-TECHNICAL ASSISTANCE SERVICES RFP",
-        "procurement_method": "Renewal",
-        "industry": null,
-        "term_start": "2026-07-01",
-        "term_end": "2029-06-30",
-        "quarter": null,
-        "budget": null,
-        "vendor": "WORKFORCE PROFESSIONALS TRAINING INSTITUTE",
-        "procurement_probability": null,
-        "published_identifiers": [
-          "26023P0007"
-        ],
-        "quality_flags": [],
-        "source_sheet": "RenewalsAmendments"
-      }
-    },
-    {
-      "edge": {
-        "plan_source_record_id": "mocs_ll63:FY27RNDYCD18",
-        "plan_source": "mocs_ll63",
-        "target_source": "passport_contract",
-        "target_id": "5643868",
-        "method": "pin_prefix_of_epin",
-        "identifier": "26023P0007007A002",
         "score": 1.0,
         "provenance": {
           "plan_url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DYCD_LL63_FY27_RE.xlsx",
@@ -13122,46 +13362,6 @@
         "plan_source_record_id": "mocs_ll63:FY27RNDYCD19",
         "plan_source": "mocs_ll63",
         "target_source": "passport_contract",
-        "target_id": "5643868",
-        "method": "pin_prefix_of_epin",
-        "identifier": "26023P0007007A002",
-        "score": 1.0,
-        "provenance": {
-          "plan_url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DYCD_LL63_FY27_RE.xlsx",
-          "target_url": "https://a0333-passportpublic.nyc.gov/contracts.html"
-        }
-      },
-      "plan": {
-        "source_record_id": "mocs_ll63:FY27RNDYCD19",
-        "source": "mocs_ll63",
-        "source_url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DYCD_LL63_FY27_RE.xlsx",
-        "source_row": 5,
-        "fiscal_year": 2027,
-        "plan_id": "FY27RNDYCD19",
-        "agency": "DYCD",
-        "agency_raw": "DYCD",
-        "agency_key": "DYCD",
-        "description": "Technical Assistance Services for Fiscal Management 26023P0007-TECHNICAL ASSISTANCE SERVICES RFP",
-        "procurement_method": "Renewal",
-        "industry": null,
-        "term_start": "2026-07-01",
-        "term_end": "2027-06-30",
-        "quarter": null,
-        "budget": null,
-        "vendor": "BDO USA LLP",
-        "procurement_probability": null,
-        "published_identifiers": [
-          "26023P0007"
-        ],
-        "quality_flags": [],
-        "source_sheet": "RenewalsAmendments"
-      }
-    },
-    {
-      "edge": {
-        "plan_source_record_id": "mocs_ll63:FY27RNDYCD19",
-        "plan_source": "mocs_ll63",
-        "target_source": "passport_contract",
         "target_id": "5643869",
         "method": "pin_prefix_of_epin",
         "identifier": "26023P0007007A003",
@@ -14165,46 +14365,6 @@
         "target_id": "5565710",
         "method": "pin_prefix_of_epin",
         "identifier": "26023P0007001A001",
-        "score": 1.0,
-        "provenance": {
-          "plan_url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DYCD_LL63_FY27_RE.xlsx",
-          "target_url": "https://a0333-passportpublic.nyc.gov/contracts.html"
-        }
-      },
-      "plan": {
-        "source_record_id": "mocs_ll63:FY27RNDYCD7",
-        "source": "mocs_ll63",
-        "source_url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DYCD_LL63_FY27_RE.xlsx",
-        "source_row": 2,
-        "fiscal_year": 2027,
-        "plan_id": "FY27RNDYCD7",
-        "agency": "DYCD",
-        "agency_raw": "DYCD",
-        "agency_key": "DYCD",
-        "description": "Technical Assistance Services for Literacy Support 26023P0007-TECHNICAL ASSISTANCE SERVICES RFP",
-        "procurement_method": "Renewal",
-        "industry": null,
-        "term_start": "2026-07-01",
-        "term_end": "2029-06-30",
-        "quarter": null,
-        "budget": null,
-        "vendor": "LITERACY ASSISTANCE CENTER",
-        "procurement_probability": null,
-        "published_identifiers": [
-          "26023P0007"
-        ],
-        "quality_flags": [],
-        "source_sheet": "RenewalsAmendments"
-      }
-    },
-    {
-      "edge": {
-        "plan_source_record_id": "mocs_ll63:FY27RNDYCD7",
-        "plan_source": "mocs_ll63",
-        "target_source": "passport_contract",
-        "target_id": "5643868",
-        "method": "pin_prefix_of_epin",
-        "identifier": "26023P0007007A002",
         "score": 1.0,
         "provenance": {
           "plan_url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DYCD_LL63_FY27_RE.xlsx",
@@ -15405,6 +15565,46 @@
         "target_id": "4927840",
         "method": "pin_prefix_of_epin",
         "identifier": "05721B0351001",
+        "score": 1.0,
+        "provenance": {
+          "plan_url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/FDNY_LL63_FY27_RE.xlsx",
+          "target_url": "https://a0333-passportpublic.nyc.gov/contracts.html"
+        }
+      },
+      "plan": {
+        "source_record_id": "mocs_ll63:FY27RNFDNY9",
+        "source": "mocs_ll63",
+        "source_url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/FDNY_LL63_FY27_RE.xlsx",
+        "source_row": 6,
+        "fiscal_year": 2027,
+        "plan_id": "FY27RNFDNY9",
+        "agency": "FDNY",
+        "agency_raw": "FDNY",
+        "agency_key": "FDNY",
+        "description": "05721B0351 - Seagrave Ladder Refurbishment and Replacement Seagrave Ladder Refurbishment Services",
+        "procurement_method": "Amendment",
+        "industry": null,
+        "term_start": "2027-05-10",
+        "term_end": "2028-05-09",
+        "quarter": null,
+        "budget": null,
+        "vendor": "SEAGRAVE FIRE APPARATUS LLC",
+        "procurement_probability": null,
+        "published_identifiers": [
+          "05721B0351"
+        ],
+        "quality_flags": [],
+        "source_sheet": "RenewalsAmendments"
+      }
+    },
+    {
+      "edge": {
+        "plan_source_record_id": "mocs_ll63:FY27RNFDNY9",
+        "plan_source": "mocs_ll63",
+        "target_source": "passport_contract",
+        "target_id": "5874601",
+        "method": "pin_prefix_of_epin",
+        "identifier": "05721B0351001A001",
         "score": 1.0,
         "provenance": {
           "plan_url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/FDNY_LL63_FY27_RE.xlsx",

@@ -186,7 +186,7 @@ site/data/procurement_contract_substance_access.json
 site/data/procurement_contract_substance_role_corpus.json
 site/data/procurement_documents.json
 site/data/procurement_place_facts.json
-site/data/procurement_plan_sources/verification_receipts/procurement_plans_2026-11-14.json
+site/data/procurement_plan_sources/verification_receipts/procurement_plans_2026-12-10.json
 site/data/procurement_planning_payload.json
 site/data/procurement_planning_payload.schema.json
 site/data/procurement_planning_thread_lookup.json
