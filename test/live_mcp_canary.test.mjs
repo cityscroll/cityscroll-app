@@ -313,7 +313,11 @@ if (process.env.CS10_SKIP_LIVE_CANARY) {
     assert.ok(stepIndex >= 0, "expected a 'Site unit tests' step in ci.yml");
     const nextStepIndex = ciWorkflow.indexOf("- name:", stepIndex);
     const stepBlock = ciWorkflow.slice(stepIndex, nextStepIndex > -1 ? nextStepIndex : undefined);
-    assert.match(stepBlock, /run: node --test test\/\*\.test\.mjs/, "expected the existing fast test/*.test.mjs sweep in ci.yml");
+    assert.match(
+      stepBlock,
+      /(?:run: node --test test\/\*\.test\.mjs|test\/\*\.test\.mjs[\s\S]*node --test\b[^\n]*"\$\{shard_files\[@\]\}")/,
+      "expected the existing fast test/*.test.mjs sweep in ci.yml",
+    );
     assert.match(stepBlock, /CS10_SKIP_LIVE_CANARY:\s*"true"/, "the fast sweep must tell the live canary to no-op");
 
     // CS-06's local interop test names the same production URL, but only as a
