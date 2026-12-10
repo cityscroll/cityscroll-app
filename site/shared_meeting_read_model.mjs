@@ -3,10 +3,14 @@
  * the Meetings explorer.
  *
  * Source records remain source-qualified objects. This module combines them
- * without using title/date similarity as identity and carries source
- * freshness alongside the rows so a missing or old board snapshot cannot look
- * like an empty, complete feed. Exact same-proceeding joins never overwrite a
- * publisher identity; collection visibility is a separate flag.
+ * without treating title or date similarity as a general identity, and it
+ * carries source freshness alongside the rows so a missing or old board
+ * snapshot cannot look like an empty, complete feed. The exception is a
+ * WordPress Tribe Events clone: `dedupeSharedMeetingRows` collapses community
+ * board rows that share a board, an instant, and a title into one canonical
+ * meeting. The community-board meeting index publishes that same set.
+ * Exact same-proceeding joins never overwrite a publisher identity; collection
+ * visibility is a separate flag.
  */
 
 import {
@@ -249,7 +253,7 @@ function mergeCollapsedTribeDuplicate(winner, duplicate) {
   };
 }
 
-function dedupeRows(rows) {
+export function dedupeSharedMeetingRows(rows) {
   const seen = new Set();
   const byId = [];
   for (const row of rows) {
@@ -376,32 +380,32 @@ export function buildSharedMeetingReadModel({
   communityBoardMaxAgeMs = COMMUNITY_BOARD_MAX_AGE_MS,
   nycLegistarEventsMaxAgeMs = NYC_LEGISTAR_EVENTS_MAX_AGE_MS,
 } = {}) {
-  const cityRows = dedupeRows(asRows(cityRecordRows).map((row) => normalizeRecord(row, "city_record", generatedAt || now, meetingOutcomes)));
-  const boardRows = dedupeRows(asRows(communityBoardIndex?.rows)
+  const cityRows = dedupeSharedMeetingRows(asRows(cityRecordRows).map((row) => normalizeRecord(row, "city_record", generatedAt || now, meetingOutcomes)));
+  const boardRows = dedupeSharedMeetingRows(asRows(communityBoardIndex?.rows)
     .filter((row) => row.source_system === "community_board" || !row.source_system)
     .map((row) => normalizeRecord(row, "community_board", communityBoardIndex?.generated_at || generatedAt || now)));
   const includeLegistar = nycLegistarEventsIndex !== undefined;
   const includeOath = oathTrialCalendarIndex !== undefined;
   const includePublicBody = publicBodyCalendarIndex !== undefined;
   const rawLegistarRows = includeLegistar
-    ? dedupeRows(asRows(nycLegistarEventsIndex?.rows || nycLegistarEventsIndex?.meetings)
+    ? dedupeSharedMeetingRows(asRows(nycLegistarEventsIndex?.rows || nycLegistarEventsIndex?.meetings)
       .map((row) => normalizeRecord(row, "nyc_legistar_events", nycLegistarEventsIndex?.generated_at || generatedAt || now)))
     : [];
   const includeBsa = bsaCalendarIndex !== undefined;
   const bsaRows = includeBsa
-    ? dedupeRows(asRows(bsaCalendarIndex?.rows || bsaCalendarIndex?.sessions)
+    ? dedupeSharedMeetingRows(asRows(bsaCalendarIndex?.rows || bsaCalendarIndex?.sessions)
       .map((row) => normalizeRecord(row, "bsa_calendar", bsaCalendarIndex?.generated_at || generatedAt || now)))
     : [];
   const includePdc = pdcCalendarIndex !== undefined;
   const pdcRows = includePdc
-    ? dedupeRows(asRows(pdcCalendarIndex?.rows || pdcCalendarIndex?.records || pdcCalendarIndex?.sessions)
+    ? dedupeSharedMeetingRows(asRows(pdcCalendarIndex?.rows || pdcCalendarIndex?.records || pdcCalendarIndex?.sessions)
       .map((row) => normalizeRecord(row, "pdc_calendar", pdcCalendarIndex?.generated_at || generatedAt || now)))
     : [];
   const publicIntegration = includePublicBody
     ? buildPublicBodyCalendarIndex({ ...publicBodyCalendarIndex, now })
     : null;
   const publicRows = includePublicBody
-    ? dedupeRows(asRows(publicIntegration?.rows || publicIntegration?.meetings)
+    ? dedupeSharedMeetingRows(asRows(publicIntegration?.rows || publicIntegration?.meetings)
       .map((row) => normalizeRecord(row, "public_body_calendar", publicIntegration?.generated_at || generatedAt || now)))
     : [];
   const joined = includeLegistar
@@ -410,7 +414,7 @@ export function buildSharedMeetingReadModel({
   const joinedCityRows = joined.cityRows;
   const legistarRows = joined.legistarRows;
   const oathRows = includeOath
-    ? dedupeRows(asRows(oathTrialCalendarIndex?.rows || oathTrialCalendarIndex?.records)
+    ? dedupeSharedMeetingRows(asRows(oathTrialCalendarIndex?.rows || oathTrialCalendarIndex?.records)
       .map((row) => normalizeRecord(row, "oath_trial_calendar", oathTrialCalendarIndex?.generated_at || generatedAt || now)))
     : [];
   const boardGeneratedAt = communityBoardIndex?.generated_at || null;

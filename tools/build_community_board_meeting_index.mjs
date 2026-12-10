@@ -22,6 +22,7 @@ import { buildCommunityBoardMeetingIndexShardArtifacts } from "../site/community
 import { readCommunityBoardMeetingIndex } from "./lib/community_board_meeting_index_io.mjs";
 import { readRetainedCommunityBoardSnapshots } from "./acquire_community_board_retained_snapshot.mjs";
 import { classifyCommunityBoardConveningBody } from "../site/community_board_full_board_lens.mjs";
+import { dedupeSharedMeetingRows } from "../site/shared_meeting_read_model.mjs";
 import {
   knownLinkedEventUrlsFromHearingContext,
   publisherIdentityOf,
@@ -831,7 +832,10 @@ export function assembleCommunityBoardMeetingIndex({
   const rawMinutes = allRecords.filter((record) => record.source_role === "minutes");
   const eventDocuments = rows.flatMap((row) => row.meeting_documents || []);
   const documentJoin = attachMeetingDocuments(rows, [...rawMinutes, ...eventDocuments], { asOf: observedAt });
-  const materializedRows = documentJoin.meetings;
+  // Same canonical set the Meetings lens and district activity read. Tribe
+  // Events clone URLs collapse here; source_records_by_board keeps every
+  // observed publisher record.
+  const materializedRows = dedupeSharedMeetingRows(documentJoin.meetings);
   const eventDocumentIds = new Set(eventDocuments.map((document) => document.document_id || document.record_id).filter(Boolean));
   const attachedEventDocuments = documentJoin.attached_documents.filter((document) => eventDocumentIds.has(document.document_id));
   const attachedMinutes = documentJoin.attached_documents.filter((document) => !eventDocumentIds.has(document.document_id));
@@ -862,7 +866,7 @@ export function assembleCommunityBoardMeetingIndex({
       source_urls_checked: fetched,
       event_details_checked: eventDetailsFetched,
       boards_indexed: Object.keys(byBoard).length,
-      records_indexed: rows.length,
+      records_indexed: materializedRows.length,
       minutes_documents_indexed: rawMinutes.length,
       minutes_documents_attached: attachedMinutes.length,
       minutes_documents_unlinked: rawMinutes.length - attachedMinutes.length,
