@@ -703,6 +703,53 @@ test("0 10 cron hands the day to the rebuild queue before advisory freshness", a
   );
 });
 
+// December 7-10, 2026: finalizing a Monday-sized stale rebuild exceeded the
+// isolate's memory every time the cron reconciler reached it. Reconciliation ran
+// before each branch, so no cron wrote a rehearsal row or an acquisition receipt
+// for three days and the dark-period hold closed delivery. A reconciler that
+// never returns models that killed isolate: the day's own work must already be
+// done by the time reconciliation starts.
+test("a stale-rebuild reconciler that never returns cannot starve the day's cron work", async () => {
+  const neverReturns = () => new Promise(() => {});
+  const settle = (promise) => Promise.race([promise, new Promise((resolve) => setTimeout(resolve, 200))]);
+
+  const DB = shadowDb();
+  const env = { DB, ALERT_STATE: kv(), DIGEST_SHADOW_QUEUE: { async send() {} } };
+  const rehearsal = [];
+  const tenOClock = scheduledWorker({
+    overrides: {
+      reconcileStaleDigestShadowRebuilds: neverReturns,
+      async persistDigestShadowStarted(_env, options) {
+        rehearsal.push("started");
+        return persistDigestShadowStarted(env, { ...options, now: NOW });
+      },
+      async createDigestShadowRebuild() {
+        rehearsal.push("enqueue");
+        return { run_id: "digest-shadow-rebuild:test", status: "queued", run_day: DAY };
+      },
+      async markDigestShadowRebuildQueued(_env, options) {
+        return markDigestShadowRebuildQueued(env, options);
+      },
+      runBudgetedNoticeFreshness: async () => ({ ok: true }),
+      refreshPublicSearchUsageSnapshot: async () => ({}),
+    },
+  });
+  await settle(tenOClock.run("0 10 * * *", env));
+  assert.deepEqual(rehearsal, ["started", "enqueue"]);
+  assert.equal(DB.runs.has(DAY), true, "the rehearsal row for the day is written");
+  assert.equal(tenOClock.calls.includes("reconcileStaleDigestShadowRebuilds"), true, "reconciliation still runs afterwards");
+
+  const eightOClock = scheduledWorker({
+    overrides: {
+      reconcileStaleDigestShadowRebuilds: neverReturns,
+      withWorkerAcquisitionReceipt: (_env, _source, _runId, work) => work(),
+      refreshPublicSearchUsageSnapshot: async () => ({}),
+    },
+  });
+  await settle(eightOClock.run("0 8 * * *", { DB: shadowDb(), ALERT_STATE: kv() }));
+  assert.equal(eightOClock.calls.includes("refreshMeetingOutcomes"), true, "the morning acquisitions run");
+});
+
 test("0 10 cron still finalizes FAILED when rebuild enqueue throws after STARTED", async () => {
   const DB = shadowDb();
   const ALERT_STATE = kv();

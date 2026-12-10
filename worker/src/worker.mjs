@@ -710,17 +710,19 @@ const worker = {
     };
     const deferSearchUsageRefresh = event.cron === "0 13 * * *";
     const searchUsageRefresh = deferSearchUsageRefresh ? null : refreshSearchUsage();
-    const shadowReconciliation = (async () => {
+    // Stale-rebuild reconciliation, then aged STARTED rehearsal recovery (Monday-stall
+    // shape), run after this cron's own work, never before it. Finalizing a stale
+    // rebuild merges every item's result in this isolate; on December 7-10, 2026 a
+    // Monday-sized merge exceeded memory each time, and because it ran first no cron
+    // wrote a rehearsal row or acquisition receipt for three days. Running it last
+    // keeps its D1/KV working set from overlapping the branch work, as before, and a
+    // reconciliation that dies can no longer take the day's work with it.
+    const runSharedAdvisories = async () => {
       try {
         await reconcileStaleDigestShadowRebuilds(env);
       } catch (error) {
         console.error("digest shadow stale reconciliation failed", String(error?.message || error));
       }
-    })();
-    // Aged STARTED rehearsals (Monday-stall shape) enqueue the existing checkpointed
-    // rebuild queue. Sequence it after stale-rebuild reconciliation so their D1/KV
-    // working sets cannot overlap with each other or the branch work below.
-    const shadowStartedRecovery = shadowReconciliation.then(async () => {
       try {
         const result = await recoverStalledDigestShadowRuns(env);
         if (result?.disabled) return;
@@ -734,14 +736,9 @@ const worker = {
       } catch (error) {
         console.error("digest shadow started recovery failed", String(error?.message || error));
       }
-    });
-    const sharedAdvisories = shadowStartedRecovery;
-    ctx.waitUntil(Promise.all([
-      sharedAdvisories,
-      ...(searchUsageRefresh ? [searchUsageRefresh] : []),
-    ]));
+    };
+    if (searchUsageRefresh) ctx.waitUntil(searchUsageRefresh);
     try {
-      await sharedAdvisories;
       // Morning live-derived caches. Council Events acquisition runs first so the
       // shared meeting view, route slices, Search, Now, and later alert replay
       // consume the same vintage instead of yesterday's snapshot.
@@ -1183,6 +1180,9 @@ const worker = {
       const stats = await runAdvisoryStep(env, "stats prewarm", () => prewarmStats(env, { skipCacheWrite: event.costProbe === true }));
       if (stats.ok) console.log("stats prewarm:", JSON.stringify(stats.value));
     } finally {
+      const advisories = runSharedAdvisories();
+      ctx.waitUntil(advisories);
+      await advisories;
       if (deferSearchUsageRefresh) ctx.waitUntil(refreshSearchUsage());
     }
   },

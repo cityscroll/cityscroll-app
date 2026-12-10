@@ -149,7 +149,9 @@ for (const cron of CRONS) {
     if (cron === "0 8 * * *") {
       assert.equal(worker.calls.filter((name) => name === "startMorningZapOutcomes").length, 1);
     }
-    assert.equal(worker.pending.length, cron === "0 13 * * *" ? 2 : 1, "the platform retains scheduled work and the independent refresh");
+    // One retention for the search-use refresh and one for the shared advisories,
+    // which every cron now runs after its own work.
+    assert.equal(worker.pending.length, 2, "the platform retains scheduled work and the independent refresh");
     const published = await readPublicSearchUsage(env, { now: NOW });
     assert.equal(published.available, true);
     assert.equal(published.refresh.verified_at, NOW);
