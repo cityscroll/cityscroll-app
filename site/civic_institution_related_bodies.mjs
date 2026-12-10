@@ -100,6 +100,10 @@ function esc(value) {
   }[char]));
 }
 
+const REVIEWED_DISPLAY_NAMES = Object.freeze({
+  [CPC]: "City Planning Commission",
+});
+
 function displayNameOf(canonicalId) {
   const id = canonicalIdOf(canonicalId);
   const classified = institutionClassification(id);
@@ -418,10 +422,11 @@ export function projectRelatedPublicBodies(value) {
 }
 
 function renderLink(row) {
+  const label = REVIEWED_DISPLAY_NAMES[row.object_id] || row.object_name;
   return `<li class="related-public-bodies-item" data-relation="${esc(row.relation_id)}" data-object-id="${esc(row.object_id)}" data-object-kind="${esc(row.object_kind)}">
     <p class="related-public-bodies-statement">
       <span class="related-public-bodies-verb">${esc(row.verb)}</span>
-      <a class="ui-constellation-link agency-edge-link related-public-bodies-link" href="${esc(row.href)}">${esc(row.object_name)}</a>
+      <a class="ui-constellation-link agency-edge-link related-public-bodies-link" href="${esc(row.href)}">${esc(label)}</a>
     </p>
     <p class="muted node-muted related-public-bodies-explanation">${esc(row.explanation)} ${esc(row.boundary)}</p>
     <details class="related-public-bodies-source" data-related-source="1">

@@ -57,7 +57,7 @@ test("A1 DCP and CPC link to one another with staffing and chairing explained", 
   const dcpHtml = renderRelatedPublicBodiesFor("city-planning");
   const cpcHtml = renderRelatedPublicBodiesFor("city-planning-commission");
   assert.match(dcpHtml, /id="related-public-bodies"/);
-  assert.match(dcpHtml, /href="\/agencies\/city-planning-commission\/"/);
+  assert.match(dcpHtml, /href="\/agencies\/city-planning-commission\/">City Planning Commission<\/a>/);
   assert.match(cpcHtml, /href="\/agencies\/city-planning\/"/);
   assert.match(dcpHtml, /Staffs/);
   assert.doesNotMatch(dcpHtml, /controls the commission/i);
