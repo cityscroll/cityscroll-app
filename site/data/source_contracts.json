@@ -5993,7 +5993,7 @@
       "population_fields": [
         "shards"
       ],
-      "last_known_good_behavior": "Retain the last verified procurement_documents manifest and shards (including pinned historical shards); individual RFx read failures are skipped without discarding valid shards.",
+      "last_known_good_behavior": "Retain the last verified procurement document manifest and shards, including pinned historical shards; an individual solicitation whose documents cannot be read is skipped without discarding the valid shards.",
       "resident_stale_behavior": "Mark document readings past hard maximum age in freshness reporting without substituting unread listings for extracted clauses.",
       "resident_unavailable_behavior": "Show solicitation documents as unread and link directly to the official City Record notice.",
       "production_evidence_field": "first_class.open_procurement_documents",
@@ -6775,7 +6775,7 @@
       "population_fields": [
         "row_count"
       ],
-      "last_known_good_behavior": "Retain the last verified directory and disclose its collected_at and rows_updated_at; a short, duplicate-keyed or non-array pull is refused and never replaces it.",
+      "last_known_good_behavior": "Retain the last verified directory and disclose when it was collected and when the publisher last updated its rows; a short, duplicate-keyed or non-array pull is refused and never replaces it.",
       "resident_stale_behavior": "Do not describe the certified-business directory as current after the hard maximum age.",
       "resident_unavailable_behavior": "Show the directory as unavailable; never infer that a firm is not certified from its absence.",
       "production_evidence_field": "first_class.sbs_certified_businesses"
