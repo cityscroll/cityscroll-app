@@ -4961,6 +4961,8 @@ select {
   min-width: var(--control-min-size);
   min-height: var(--control-min-size);
   border-radius: 22px;
+  background-repeat: no-repeat;
+  background-position: center;
 }
 .near-map-state a[data-near-recovery],
 .near-local-recovery a[data-near-recovery],
