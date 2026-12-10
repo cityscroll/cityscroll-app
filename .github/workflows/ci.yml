@@ -53,6 +53,10 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
           filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/site/data/
       - uses: dorny/paths-filter@v3
         id: filter
         with:
@@ -314,6 +318,23 @@ jobs:
         if: matrix.family == 'worker' || matrix.family == 'contract'
         with:
           persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/site/data/meeting-geography-backfill/
+            !/site/data/shared_procurement_read_model/
+            !/site/data/parcel-geography/
+            !/site/data/irs_eo_bmf_ny/
+            !/site/data/procurement_planning_payload/
+            !/site/data/community_board_meeting_index/
+            !/site/data/address-index/
+            !/site/data/legal_code/
+            !/site/data/analytics_registered_contracts/
+            !/site/data/sbs_certified_businesses/
+            !/site/data/organization_index/
+            !/site/data/nys_dol_contractor_registry/
+            !/site/data/procurement_browse_rows_population/
       - uses: actions/checkout@v4
         if: matrix.family != 'worker' && matrix.family != 'contract'
         with:
@@ -1496,6 +1517,11 @@ jobs:
         if: needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true'
         with:
           persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/site/data/
       - uses: actions/setup-python@v5
         if: needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true'
         with:
