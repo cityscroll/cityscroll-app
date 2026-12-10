@@ -119,3 +119,47 @@ test("analytical labels are discoverable independently of filters and never sile
   const text = await handleContractsAnalysis(new Request("https://api.cityscroll.org/contracts/analysis?agency=agency+a&format=text"), env);
   assert.match(await text.text(), /Unrecognized agency label/);
 });
+
+test("handleContractsAnalysis caches GET responses in caches.default keyed by sorted params and format", async () => {
+  const store = new Map();
+  let matchCalls = 0;
+  let putCalls = 0;
+  const previousCaches = globalThis.caches;
+  globalThis.caches = {
+    default: {
+      async match(req) {
+        matchCalls += 1;
+        const hit = store.get(req.url);
+        return hit ? hit.clone() : undefined;
+      },
+      async put(req, res) {
+        putCalls += 1;
+        store.set(req.url, res.clone());
+      },
+    },
+  };
+  const waited = [];
+  const ctx = { waitUntil(p) { waited.push(p); } };
+  try {
+    const first = await handleContractsAnalysis(
+      new Request("https://api.cityscroll.org/contracts/analysis?measure=current&group_by=vendor&limit=5"),
+      env,
+      { ctx },
+    );
+    assert.equal(first.status, 200);
+    await Promise.all(waited);
+    assert.equal(putCalls, 1);
+
+    const second = await handleContractsAnalysis(
+      new Request("https://api.cityscroll.org/contracts/analysis?limit=5&group_by=vendor&measure=current"),
+      env,
+      { ctx },
+    );
+    assert.equal(second.status, 200);
+    assert.equal(matchCalls, 2);
+    assert.equal(putCalls, 1);
+    assert.deepEqual(await second.json(), await first.json());
+  } finally {
+    globalThis.caches = previousCaches;
+  }
+});

@@ -408,14 +408,39 @@ export function vendorPageResponse(request, view) {
 
 export async function handleVendorDirectory(request, env) {
   const url = new URL(request.url);
+  const asXml = wantsSemanticXml(request);
+  const edgeCache = request.method === "GET" && typeof caches !== "undefined" ? caches.default : null;
+  let cacheKey = null;
+  if (edgeCache) {
+    const cacheUrl = new URL("/vendors/", url.origin);
+    for (const [k, v] of [...url.searchParams.entries()].sort(([a], [b]) => a.localeCompare(b))) {
+      cacheUrl.searchParams.append(k, v);
+    }
+    cacheUrl.searchParams.set("_fmt", asXml ? "xml" : "html");
+    cacheKey = new Request(cacheUrl.toString(), { method: "GET" });
+    const cached = await edgeCache.match(cacheKey).catch(() => null);
+    if (cached) {
+      const headers = new Headers(cached.headers);
+      headers.set("Vary", "Accept");
+      return new Response(cached.body, { status: cached.status, headers });
+    }
+  }
   const query = clean(url.searchParams.get("q"), QUERY_MAX);
   const agency = clean(url.searchParams.get("agency"), 200);
   const page = Number.parseInt(url.searchParams.get("page") || "1", 10);
   const reads = await readVendorDirectory(env, { query, agency });
   const view = buildVendorDirectoryView({ query, agency, page }, reads);
-  return respond(request, {
+  const response = respond(request, {
     unavailable: view.state === "unavailable",
     html: () => renderVendorDirectoryPage(view, { currentHref: request.url }),
     xml: () => serializeCapabilityXml("organizations.browse@1", vendorDirectoryXmlPayload(view), { route: "/vendors/" }),
   });
+  if (edgeCache && cacheKey && response.status === 200) {
+    // Cache key already encodes _fmt=xml|html; omit Vary: Accept so Cloudflare caches.default stores it.
+    const cacheHeaders = new Headers(response.headers);
+    cacheHeaders.delete("Vary");
+    const cacheable = new Response(response.clone().body, { status: response.status, headers: cacheHeaders });
+    edgeCache.put(cacheKey, cacheable).catch(() => {});
+  }
+  return response;
 }

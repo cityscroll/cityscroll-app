@@ -887,8 +887,10 @@ function universalSearchCoverage(_lanes, results, _dynamicResults, federatedCove
 
 export async function handleSearch(request, env, {
   ctx = null,
-  federatedProvider = workerFederatedSearch(env, { ctx }),
+  federatedProvider = null,
 } = {}) {
+  const useEdgeCache = federatedProvider == null;
+  const resolvedProvider = federatedProvider || workerFederatedSearch(env, { ctx });
   const origin = request.headers.get("origin") || "";
   const cors = corsHeaders(origin, env, {
     methods: "GET, OPTIONS",
@@ -918,10 +920,24 @@ export async function handleSearch(request, env, {
     .flatMap((value) => String(value).split(","))
     .map((value) => value.trim())
     .filter(Boolean);
+  const edgeCache = useEdgeCache && typeof caches !== "undefined" ? caches.default : null;
+  let cacheKey = null;
+  if (edgeCache) {
+    const cacheUrl = new URL("/search", url.origin);
+    cacheUrl.searchParams.set("q", resolved.raw_query.toLowerCase());
+    if (scopeValues.length) cacheUrl.searchParams.set("scope", [...new Set(scopeValues)].sort().join(","));
+    cacheKey = new Request(cacheUrl.toString(), { method: "GET" });
+    const cached = await edgeCache.match(cacheKey).catch(() => null);
+    if (cached) {
+      const headers = new Headers(cached.headers);
+      for (const [k, v] of Object.entries(cors)) headers.set(k, v);
+      return new Response(cached.body, { status: cached.status, headers });
+    }
+  }
   let federation;
   try {
     federation = await executeFederatedSearch(
-      federatedProvider,
+      resolvedProvider,
       {
         query: resolved.raw_query,
         limit: RESULT_LIMIT,
@@ -999,7 +1015,7 @@ export async function handleSearch(request, env, {
     }),
   };
   const results = federation.results.map(federatedPublicCard).slice(0, RESULT_LIMIT);
-  return json({
+  const response = json({
     schema: RESPONSE_SCHEMA,
     capability_reference: FEDERATED_SEARCH_CAPABILITY_REFERENCE,
     federated: federation,
@@ -1015,5 +1031,16 @@ export async function handleSearch(request, env, {
     lanes: LANE_ORDER.map((id) => lanes[id]),
     results,
     coverage: universalSearchCoverage(lanes, results, [], federation.coverage),
-  }, 200, cors, "public, max-age=60, stale-while-revalidate=300");
+  }, 200, cors, "public, max-age=60, s-maxage=120, stale-while-revalidate=600");
+  if (edgeCache && cacheKey) {
+    // Cloudflare Cache API ignores responses carrying Vary != Accept-Encoding;
+    // strip Vary/ACAO on the stored copy and re-apply per-request CORS on hit.
+    const cacheHeaders = new Headers(response.headers);
+    cacheHeaders.delete("Vary");
+    cacheHeaders.delete("Access-Control-Allow-Origin");
+    const cacheable = new Response(response.clone().body, { status: response.status, headers: cacheHeaders });
+    const putPromise = edgeCache.put(cacheKey, cacheable).catch(() => {});
+    if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(putPromise);
+  }
+  return response;
 }

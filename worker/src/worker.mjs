@@ -573,7 +573,7 @@ const worker = {
     if (pathname === "/cited-passages") return handleCitedPassages(request, env);
     if (pathname === "/contract") return handleContract(request, env);
     if (pathname === "/contracts") return handleContractsBrowse(request, env);
-    if (pathname === "/contracts/analysis") return handleContractsAnalysis(request, env);
+    if (pathname === "/contracts/analysis") return handleContractsAnalysis(request, env, { ctx });
     if (pathname === "/land-project") return handleLandProject(request, env);
     if (pathname === "/land-decision-path") return handleLandDecisionPath(request, env);
     if (pathname === "/land-projects") return handleLandProjectsBrowse(request, env);
