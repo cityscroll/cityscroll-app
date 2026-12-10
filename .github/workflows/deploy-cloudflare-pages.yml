@@ -90,9 +90,10 @@ jobs:
           # upstream refreshes.
           refresh-decision-outcomes: ${{ github.event_name == 'schedule' || inputs.refresh_decision_outcomes }}
           refresh-resident-snapshots: ${{ github.event_name == 'schedule' || inputs.refresh_resident_snapshots }}
-          # Off until a release group is named. A repository variable holds the
-          # group id the production build pins; unset keeps the committed input.
-          procurement-group-id: ${{ vars.CITYSCROLL_PROCUREMENT_GROUP_ID }}
+          # Pin the procurement group that is active when this build starts.
+          # The repository variable is an override naming one promoted group.
+          # Unset resolves the public activation pointer once inside the build.
+          procurement-group-id: ${{ vars.CITYSCROLL_PROCUREMENT_GROUP_ID || 'head' }}
           legistar-api-token: ${{ secrets.LEGISTAR_API_TOKEN }}
           carto-basemap-api-key: ${{ secrets.CARTO_BASEMAP_API_KEY }}
           require-carto-basemap-api-key: "true"

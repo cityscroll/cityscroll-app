@@ -6,6 +6,7 @@ import { dirname, join, resolve } from "node:path";
 import { performance } from "node:perf_hooks";
 import { fileURLToPath } from "node:url";
 
+import { resolveActiveProcurementGroup } from "./lib/procurement_build_group.mjs";
 import {
   mergeProcurementInputEvidence,
   mergeResidentSnapshotRefreshEvidence,
@@ -82,10 +83,11 @@ const commitSha = args["commit-sha"] || "";
 let residentSnapshotRefreshEvidence = null;
 let firstClassFreshnessReport = null;
 let procurementInputReceipt = null;
-// One immutable procurement release group is the build's data input. Off unless
-// a group id (or `head`, resolved once here) is named; the committed copy is
-// then the input, exactly as before.
-const procurementGroup = args["procurement-group"] || process.env.CITYSCROLL_PROCUREMENT_GROUP_ID || "";
+// One immutable procurement release group is the build's data input. An empty
+// id keeps the committed copy, which is what continuous integration does. The
+// production Pages workflow passes `head` unless a repository variable names
+// one group; `head` is resolved once below to that concrete id.
+let procurementGroup = (args["procurement-group"] || process.env.CITYSCROLL_PROCUREMENT_GROUP_ID || "").trim();
 timingReceiptPath = args["timing-receipt"]
   ? resolve(sourceDir, args["timing-receipt"])
   : (process.env.CITYSCROLL_BUILD_TIMING_RECEIPT ? resolve(sourceDir, process.env.CITYSCROLL_BUILD_TIMING_RECEIPT) : null);
@@ -107,7 +109,24 @@ runNode(sourceDir, "build_land_authority_summary.mjs", ["--check"]);
 // before any derived step reads it. Every byte is digest-checked and the group
 // schema, vintage and shard coverage are validated; an expired, incompatible or
 // unreadable group stops the build as a data condition (exit 3), and is never
-// repaired by acquiring from a publisher.
+// repaired by acquiring from a publisher. `head` with no local store reads the
+// public activation pointer once and hydrates that concrete group, so the
+// receipt names the group that was active at build start.
+const storeDir = args["procurement-store-dir"] || process.env.CITYSCROLL_PROCUREMENT_STORE_DIR || "";
+const origin = args["procurement-origin"] || process.env.CITYSCROLL_PROCUREMENT_ORIGIN || "";
+if (procurementGroup === "head" && !storeDir) {
+  try {
+    const resolved = await resolveActiveProcurementGroup({
+      origin: origin || undefined,
+      fetchImpl: globalThis.fetch,
+    });
+    console.log(`procurement activation pointer ${resolved.groupId} is the build input`);
+    procurementGroup = resolved.groupId;
+  } catch (error) {
+    console.error(`procurement activation pointer: ${error instanceof Error ? error.message : error}`);
+    process.exit(3);
+  }
+}
 if (procurementGroup) {
   const procurementReceiptPath = join(sourceDir, ".artifacts", "procurement-release-input-receipt.json");
   const hydrateArgs = [
@@ -116,8 +135,6 @@ if (procurementGroup) {
     "--disposable-tree",
     "--receipt-out", procurementReceiptPath,
   ];
-  const storeDir = args["procurement-store-dir"] || process.env.CITYSCROLL_PROCUREMENT_STORE_DIR || "";
-  const origin = args["procurement-origin"] || process.env.CITYSCROLL_PROCUREMENT_ORIGIN || "";
   if (storeDir) hydrateArgs.push("--store-dir", storeDir);
   else if (origin) hydrateArgs.push("--origin", origin);
   const appCommit = /^[a-f0-9]{40}$/.test(commitSha) ? commitSha : (process.env.GITHUB_SHA || "");
