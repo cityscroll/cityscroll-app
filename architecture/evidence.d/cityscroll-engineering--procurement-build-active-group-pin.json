@@ -1,0 +1,17 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/procurement-build-active-group-pin",
+  "status": "implemented",
+  "fingerprint": "procurement-build-active-group-pin.v1-pointer-once-variable-override",
+  "updated_at": "2026-12-10T12:19:15.000Z",
+  "projections": [
+    {
+      "id": "build-time-activation-pointer",
+      "path": "tools/lib/procurement_build_group.mjs"
+    },
+    {
+      "id": "activation-pointer-regressions",
+      "path": "test/procurement_build_group.test.mjs"
+    }
+  ]
+}

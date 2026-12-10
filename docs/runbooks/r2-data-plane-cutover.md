@@ -124,15 +124,17 @@ Backing out the readers is the reverse of steps 3 and 2 while the tracked copies
 
 ## Building from a pinned group
 
-An app build may take its procurement inputs from one immutable group instead of the committed copy. Name the group and the build hydrates it before any derived step:
+The production Pages build takes its procurement inputs from the group that is active when the build starts. It reads the public activation pointer once, then hydrates that concrete group before any derived step. A repository variable naming one promoted group is an override and is not required. A build that does not ask for a group, including continuous integration, keeps the committed copy. Name a group explicitly to hydrate that group instead:
 
 ```bash
 node tools/build_cloudflare_pages.mjs --source-dir . --site-dir _site \
   --procurement-group <group_id|head> [--procurement-origin <url> | --procurement-store-dir <dir>]
-# or: CITYSCROLL_PROCUREMENT_GROUP_ID=<group_id> (the Pages workflow reads the repository variable of that name)
+# or: CITYSCROLL_PROCUREMENT_GROUP_ID=<group_id>
+# The production Pages workflow passes the repository variable when it is set,
+# and `head` when it is not. `head` resolves the activation pointer once.
 ```
 
-`tools/hydrate_procurement_release.mjs` resolves `head` once (or accepts the named, already-materialized id), reads every registered file through the group route (or a local content-addressed store through the same route handler), verifies each byte against the descriptor's digest, validates the document schema, vintage against the member's source policy and shard coverage, and only then replaces the registered paths under `site/data` of the **disposable** build tree (`--disposable-tree` acknowledges that). It writes `.artifacts/procurement-release-input-receipt.json` (group id, derivation hash, producer and app commits, input digest, per-rail request counts) and the build copies the identifying fields into the generation-output receipt.
+The production build resolves the literal `head` to that concrete group id before hydration, so the input receipt records a pin. `tools/hydrate_procurement_release.mjs` accepts the named id, and still resolves `head` itself when a direct run or a local store passes it. It reads every registered file through the group route (or a local content-addressed store through the same route handler), verifies each byte against the descriptor's digest, validates the document schema, vintage against the member's source policy and shard coverage, and only then replaces the registered paths under `site/data` of the **disposable** build tree (`--disposable-tree` acknowledges that). It writes `.artifacts/procurement-release-input-receipt.json` (group id, derivation hash, producer and app commits, input digest, per-rail request counts) and the build copies the identifying fields into the generation-output receipt.
 
 `tools/build_shared_procurement_read_model.mjs` then derives the Browse rows, the Contracts capability index, the notice-subject buckets and the digest from the hydrated model instead of rebuilding the model from the committed inputs; it re-checks the receipt's digest against the files first, so a stale receipt cannot stand in for a changed tree. Hydration never contacts a publisher. An expired, incompatible, corrupt or unreadable group is a data condition: the hydrator exits 3 with a `data_condition` receipt and the build stops; nothing is re-acquired in code CI.
 

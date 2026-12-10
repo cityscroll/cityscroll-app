@@ -95,12 +95,12 @@ test("hosted refresh runs never execute the cohort's commands, and the warehouse
   assert.ok(mentionsPilot(warehouse.calls).length >= 2, "the warehouse-backed rail still builds the cohort");
 });
 
-test("the build action and Pages workflow pass the group id and keep the receipt, and stay off by default", () => {
+test("the build action keeps an empty group off, and the Pages workflow pins the active group unless a variable overrides it", () => {
   const action = readFileSync(path.join(REPO, ".github/actions/build-site/action.yml"), "utf8");
   assert.match(action, /procurement-group-id:[\s\S]*?default: ""/);
   assert.match(action, /CITYSCROLL_PROCUREMENT_GROUP_ID: \$\{\{ inputs\.procurement-group-id \}\}/);
   const workflow = readFileSync(path.join(REPO, ".github/workflows/deploy-cloudflare-pages.yml"), "utf8");
-  assert.match(workflow, /procurement-group-id: \$\{\{ vars\.CITYSCROLL_PROCUREMENT_GROUP_ID \}\}/);
+  assert.match(workflow, /procurement-group-id: \$\{\{ vars\.CITYSCROLL_PROCUREMENT_GROUP_ID \|\| 'head' \}\}/);
   assert.match(workflow, /\.artifacts\/procurement-release-input-receipt\.json/);
   const wrangler = readFileSync(path.join(REPO, "worker/wrangler.toml"), "utf8");
   assert.match(wrangler, /DATA_PLANE_GROUP_READS\s*=\s*"true"/, "the group route is on");
