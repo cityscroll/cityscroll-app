@@ -684,7 +684,13 @@ test("a release-group member may stop its Git commits; other derived datasets ma
   const live = readR2DatasetRegistry(REPO_ROOT);
   assert.deepEqual(
     live.datasets.filter((dataset) => dataset.git_commit === false).map((dataset) => dataset.dataset_id).sort(),
-    ["money-award-links", "shared-procurement-read-model"],
+    [
+      "analytics-first-payment-timing",
+      "award-registration-dwell-observations",
+      "money-award-links",
+      "procurement-site-evidence",
+      "shared-procurement-read-model",
+    ],
   );
   const pilot = live.datasets.find((dataset) => dataset.dataset_id === "shared-procurement-read-model");
   const bare = { datasets: [{ ...pilot, git_commit: false }] };
