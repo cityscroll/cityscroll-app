@@ -1823,8 +1823,8 @@ async function handleMeetingsPage(request, env, url) {
   } catch (_error) {
     // The list stands on the published model alone.
   }
-  // determinism-lint: allow clock the edge worker is the boundary that reads the live NYC day so "Upcoming first" never opens on past meetings when the read model snapshot is a day or two old; the capability module stays a pure function of its arguments.
   const { result, expiredCursor } = page.buildMeetingsResult(model, state, {
+    // determinism-lint: allow clock the edge worker is the boundary that reads the live NYC day so "Upcoming first" never opens on past meetings when the read model snapshot is a day or two old; the capability module stays a pure function of its arguments.
     today: page.meetingsCurrentNycDay(new Date()),
   });
   return capabilityDocumentResponse(request, url, result, {
