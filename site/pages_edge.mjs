@@ -2123,6 +2123,23 @@ async function handleDefaultLocalHome(request, env, url) {
   return indexed?.ok ? indexed : null;
 }
 
+const BARE_LEGACY_COLLECTION_REDIRECTS = Object.freeze({
+  "/land": "/browse/zoning/",
+  "/rules": "/browse/rules/",
+  "/exams": "/browse/exams/",
+  "/people": "/browse/people/",
+  "/contracts": "/browse/contracts/",
+});
+
+function bareLegacyCollectionRedirect(url) {
+  const normalized = url.pathname.replace(/\/+$/, "");
+  const targetPath = BARE_LEGACY_COLLECTION_REDIRECTS[normalized];
+  if (!targetPath) return null;
+  const target = new URL(targetPath, url.origin);
+  target.search = url.search;
+  return Response.redirect(target.toString(), 301);
+}
+
 export default {
   async fetch(request, env) {
     if (["GET", "HEAD"].includes(request.method)) {
@@ -2208,6 +2225,8 @@ export default {
     const entity = entityDocument(url.pathname);
     if (entity) return handleEntity(request, env, entity);
     if (isDataHealthPath(url.pathname)) return handleDataHealth(request, env);
+    const bareRedirect = bareLegacyCollectionRedirect(url);
+    if (bareRedirect) return bareRedirect;
     const retired = retiredFallbackResponse(request, url);
     if (retired) return retired;
     return env.ASSETS.fetch(request);

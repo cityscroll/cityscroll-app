@@ -1971,3 +1971,30 @@ test("edge notice copy and print handlers report clipboard and fallback outcomes
   const printResult = await runHandler({ clipboard: undefined, target: printButton });
   assert.equal(printResult.printed, 1);
 });
+
+
+test("bare legacy collection paths 301 redirect to canonical /browse/<domain>/ while preserving query params and detail routes", async () => {
+  const env = {
+    ASSETS: {
+      fetch: async () => new Response("fallback", { status: 200 }),
+    },
+  };
+  const cases = [
+    ["/land/", "/browse/zoning/"],
+    ["/land", "/browse/zoning/"],
+    ["/rules/", "/browse/rules/"],
+    ["/rules?q=scaffolding", "/browse/rules/?q=scaffolding"],
+    ["/exams/", "/browse/exams/"],
+    ["/people/", "/browse/people/"],
+    ["/contracts/", "/browse/contracts/"],
+    ["/contracts/?mode=award", "/browse/contracts/?mode=award"],
+  ];
+  for (const [from, expected] of cases) {
+    const res = await edgeWorker.fetch(new Request(`https://cityscroll.org${from}`), env);
+    assert.equal(res.status, 301, `${from} should return 301`);
+    assert.equal(res.headers.get("location"), `https://cityscroll.org${expected}`, `${from} location`);
+  }
+  // Detail routes remain handled directly (not redirected to /browse/...).
+  const examDetail = await edgeWorker.fetch(new Request("https://cityscroll.org/exams/6001/"), env);
+  assert.notEqual(examDetail.status, 301);
+});
