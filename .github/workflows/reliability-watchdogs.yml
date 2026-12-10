@@ -111,6 +111,49 @@ jobs:
             .artifacts/first-class-freshness-warning-delivery-receipt.json
           if-no-files-found: warn
 
+  # An open dated data pull request that stays unmerged past 24 hours will miss
+  # the 36-hour production freshness gate. Name it on the same owner-alert rail
+  # before that gate fails a deploy. The job stays green so the schedule
+  # continues; the finding is the signal.
+  unmerged-refresh-pull-request:
+    if: github.event_name != 'workflow_dispatch' || inputs.operator_preflight_refusal != true
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Name an open dated refresh pull request past 24 hours
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/check_unmerged_refresh_pr.mjs --write-findings
+      - name: Deliver the owner alert
+        env:
+          CITYSCROLL_ADMIN_KEY: ${{ secrets.ADMIN_KEY }}
+        run: |
+          set -euo pipefail
+          finding=false
+          if [ -s .artifacts/unmerged-refresh-pr-findings.txt ]; then finding=true; fi
+          node tools/deliver_ops_alert.mjs \
+            --findings-file .artifacts/unmerged-refresh-pr-findings.txt \
+            --receipt .artifacts/unmerged-refresh-pr-delivery-receipt.json \
+            --marker .artifacts/unmerged-refresh-pr-sent-marker.json \
+            --guard unmerged-refresh-pull-request \
+            --stage unmerged_refresh_pull_request \
+            --finding "$finding"
+      - name: Retain the unmerged-refresh findings and delivery receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unmerged-refresh-pull-request-${{ github.run_id }}
+          path: |
+            .artifacts/unmerged-refresh-pr-findings.txt
+            .artifacts/unmerged-refresh-pr-delivery-receipt.json
+          if-no-files-found: warn
+
   watchdog:
     if: github.event_name != 'workflow_dispatch' || inputs.operator_preflight_refusal != true
     runs-on: ubuntu-latest

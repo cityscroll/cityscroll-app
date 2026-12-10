@@ -9,6 +9,7 @@ const scriptPath = new URL("../tools/open_warehouse_refresh_pr.sh", import.meta.
 const runnerPath = new URL("../ops/first-class-refresh/run-warehouse-refresh.sh", import.meta.url).pathname;
 const preflightPath = new URL("../ops/first-class-refresh/preflight.sh", import.meta.url).pathname;
 const mergeabilityPath = new URL("../tools/check_refresh_mergeability.sh", import.meta.url).pathname;
+const publishPath = new URL("../tools/publish_refresh_data_commit.sh", import.meta.url).pathname;
 
 const run = (cmd, args, cwd, env = {}) => {
   const result = spawnSync(cmd, args, { cwd, encoding: "utf8", env: { ...process.env, ...env } });
@@ -177,7 +178,7 @@ test("a queue failure leaves predecessors open for the next bounded retry", () =
   }
 });
 
-test("a data conflict introduced during checks blocks queueing and preserves the predecessor", () => {
+test("a data conflict introduced during checks is regenerated and the new head is queued", () => {
   const f = fixture();
   try {
     const upstream = join(f.root, "upstream");
@@ -190,10 +191,41 @@ test("a data conflict introduced during checks blocks queueing and preserves the
 
     const result = invoke(f, { GH_OLDER_PRS: "111\n", GH_ADVANCE_MAIN_FROM: upstream });
 
-    assert.notEqual(result.status, 0);
-    assert.match(result.stderr, /site\/data\/dataset\.json/);
-    assert.match(ghCalls(f), /pr checks 4321 --required/);
-    assert.doesNotMatch(ghCalls(f), /pr merge|pr close/);
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /regenerating onto the current base/);
+    assert.match(result.stdout, /required checks must pass on that head before automatic merge/);
+    assert.equal(git(f.work, "rev-parse", "HEAD^"), git(upstream, "rev-parse", "HEAD"));
+    assert.match(git(f.work, "show", "HEAD:site/data/dataset.json"), /"vintage":"second"/);
+    const calls = ghCalls(f);
+    assert.match(calls, /pr checks 4321 --required/);
+    assert.match(calls, /pr merge 4321 --auto --match-head-commit [0-9a-f]{40}/);
+    const mergeAt = calls.indexOf("pr merge 4321 --auto");
+    const realignAt = result.stdout.indexOf("regenerating onto the current base");
+    assert.ok(realignAt >= 0 && mergeAt > 0, "automatic merge follows the regenerated head");
+    assert.match(calls, /pr close 111/);
+  } finally {
+    rmSync(f.root, { recursive: true, force: true });
+  }
+});
+
+test("an open pull request is updated after the data commit is regenerated onto main", () => {
+  const f = fixture();
+  try {
+    const upstream = join(f.root, "upstream");
+    git(f.root, "clone", f.remote, upstream);
+    git(upstream, "config", "user.name", "Upstream");
+    git(upstream, "config", "user.email", "upstream@example.test");
+    writeFileSync(join(upstream, "site", "data", "dataset.json"), '{"vintage":"upstream"}\n');
+    git(upstream, "add", "site/data/dataset.json");
+    git(upstream, "commit", "-m", "Advance main during the refresh checks");
+
+    const result = invoke(f, { GH_OPEN_PR: "1234", GH_ADVANCE_MAIN_FROM: upstream });
+
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /Updated existing pull request #1234/);
+    assert.doesNotMatch(ghCalls(f), /pr create/);
+    assert.match(ghCalls(f), /pr merge 1234 --auto --match-head-commit [0-9a-f]{40}/);
+    assert.match(git(f.work, "show", "HEAD:site/data/dataset.json"), /"vintage":"second"/);
   } finally {
     rmSync(f.root, { recursive: true, force: true });
   }
@@ -218,7 +250,7 @@ test("a red existing refresh is not re-armed and leaves predecessors open", () =
   }
 });
 
-test("the warehouse runner preserves its branch when main moves after the first base fetch", () => {
+test("the warehouse runner replays its data commit when main moves after the first base fetch", () => {
   const root = mkdtempSync(join(tmpdir(), "warehouse-refresh-runner-"));
   try {
     const remote = join(root, "remote.git");
@@ -242,12 +274,14 @@ test("the warehouse runner preserves its branch when main moves after the first 
     writeFileSync(join(work, "ops", "first-class-refresh", "run-warehouse-refresh.sh"), readFileSync(runnerPath));
     writeFileSync(join(work, "ops", "first-class-refresh", "preflight.sh"), readFileSync(preflightPath));
     writeFileSync(join(work, "tools", "check_refresh_mergeability.sh"), readFileSync(mergeabilityPath));
+    writeFileSync(join(work, "tools", "publish_refresh_data_commit.sh"), readFileSync(publishPath));
     writeFileSync(join(work, "tools", "install_worker_dependencies.sh"), "#!/usr/bin/env bash\nexit 0\n");
     writeFileSync(join(work, "tools", "with_local_a11y_python.sh"), '#!/usr/bin/env bash\n"$@"\n');
     writeFileSync(join(work, "tools", "open_warehouse_refresh_pr.sh"), `#!/usr/bin/env bash\n: > "${openerCalled}"\n`);
     for (const path of [
       join(work, "ops", "first-class-refresh", "run-warehouse-refresh.sh"),
       join(work, "tools", "check_refresh_mergeability.sh"),
+      join(work, "tools", "publish_refresh_data_commit.sh"),
       join(work, "tools", "install_worker_dependencies.sh"),
       join(work, "tools", "with_local_a11y_python.sh"),
       join(work, "tools", "open_warehouse_refresh_pr.sh"),
@@ -311,11 +345,117 @@ test("the warehouse runner preserves its branch when main moves after the first 
       CITYSCROLL_WAREHOUSE_ROOT: warehouse,
     });
 
-    assert.notEqual(result.status, 0);
-    assert.match(result.stderr, /site\/data\/dataset\.json/);
-    assert.equal(git(work, "ls-remote", remote, branch), previousHead);
+    assert.equal(result.status, 0, `${result.stderr}\n${result.stdout}`);
+    assert.match(result.stdout, /Refresh publication regenerated the data commit onto main/);
+    const remoteHead = git(work, "ls-remote", remote, branch).split("\t")[0];
+    assert.notEqual(remoteHead, previousHead.split("\t")[0]);
+    assert.equal(git(work, "rev-parse", "HEAD^"), git(upstream, "rev-parse", "HEAD"));
+    assert.match(readFileSync(join(work, "site", "data", "dataset.json"), "utf8"), /"vintage":"second"/);
     assert.equal(git(work, "ls-remote", remote, "refs/heads/main").split("\t")[0], git(upstream, "rev-parse", "HEAD"));
-    assert.equal(run("test", ["!", "-e", openerCalled], root).status, 0);
+    assert.equal(run("test", ["-e", openerCalled], root).status, 0);
+    const receipt = JSON.parse(readFileSync(join(work, ".artifacts", "refresh-publish-receipt.json"), "utf8"));
+    assert.equal(receipt.outcome, "regenerated_onto_base");
+    assert.equal(receipt.schema, "cityscroll.refresh_publish_receipt.v1");
+    assert.ok(receipt.attempts >= 1 && receipt.attempts <= receipt.max_attempts);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("publication keeps regenerated data bytes and a main-only edit", () => {
+  const root = mkdtempSync(join(tmpdir(), "refresh-publish-"));
+  try {
+    const remote = join(root, "remote.git");
+    const work = join(root, "work");
+    const upstream = join(root, "upstream");
+    run("git", ["init", "--bare", "-b", "main", remote], root);
+    run("git", ["clone", remote, work], root);
+    git(work, "config", "user.email", "refresh-test");
+    git(work, "config", "user.name", "Test");
+    mkdirSync(join(work, "site", "data"), { recursive: true });
+    writeFileSync(join(work, "site", "data", "dataset.json"), '{"vintage":"first"}\n');
+    writeFileSync(join(work, "notes.txt"), "keep\n");
+    git(work, "add", "-A");
+    git(work, "commit", "-m", "Seed");
+    git(work, "push", "origin", "main");
+    git(work, "checkout", "-b", "data/warehouse-refresh-20260906");
+    writeFileSync(join(work, "site", "data", "dataset.json"), '{"vintage":"second"}\n');
+    git(work, "commit", "-am", "Refresh warehouse-backed resident datasets");
+    run("git", ["clone", remote, upstream], root);
+    git(upstream, "config", "user.email", "upstream@example.test");
+    git(upstream, "config", "user.name", "Upstream");
+    writeFileSync(join(upstream, "site", "data", "dataset.json"), '{"vintage":"upstream"}\n');
+    writeFileSync(join(upstream, "notes.txt"), "from-main\n");
+    git(upstream, "commit", "-am", "Advance main");
+    git(upstream, "push", "origin", "main");
+
+    const result = run("bash", [publishPath, "main"], work, { REFRESH_PUBLISH_MAX_ATTEMPTS: "2" });
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /regenerated the data commit onto main/);
+    assert.equal(git(work, "rev-parse", "HEAD^"), git(upstream, "rev-parse", "HEAD"));
+    assert.match(readFileSync(join(work, "site", "data", "dataset.json"), "utf8"), /"vintage":"second"/);
+    assert.equal(readFileSync(join(work, "notes.txt"), "utf8"), "from-main\n");
+    const receipt = JSON.parse(readFileSync(join(work, ".artifacts", "refresh-publish-receipt.json"), "utf8"));
+    assert.equal(receipt.outcome, "regenerated_onto_base");
+    assert.deepEqual(receipt.overlay_paths, ["site/data/dataset.json"]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("publication refuses when the base keeps moving past the attempt bound", () => {
+  const root = mkdtempSync(join(tmpdir(), "refresh-publish-refuse-"));
+  try {
+    const remote = join(root, "remote.git");
+    const work = join(root, "work");
+    const upstream = join(root, "upstream");
+    const binDir = join(root, "bin");
+    run("git", ["init", "--bare", "-b", "main", remote], root);
+    run("git", ["clone", remote, work], root);
+    git(work, "config", "user.email", "refresh-test");
+    git(work, "config", "user.name", "Test");
+    mkdirSync(join(work, "site", "data"), { recursive: true });
+    writeFileSync(join(work, "site", "data", "dataset.json"), '{"vintage":"first"}\n');
+    git(work, "add", "-A");
+    git(work, "commit", "-m", "Seed");
+    git(work, "push", "origin", "main");
+    git(work, "checkout", "-b", "data/warehouse-refresh-20260906");
+    writeFileSync(join(work, "site", "data", "dataset.json"), '{"vintage":"second"}\n');
+    git(work, "commit", "-am", "Refresh warehouse-backed resident datasets");
+    run("git", ["clone", remote, upstream], root);
+    git(upstream, "config", "user.email", "upstream@example.test");
+    git(upstream, "config", "user.name", "Upstream");
+    writeFileSync(join(upstream, "site", "data", "dataset.json"), '{"vintage":"upstream-0"}\n');
+    git(upstream, "commit", "-am", "Advance main");
+    git(upstream, "push", "origin", "main");
+
+    mkdirSync(binDir);
+    const realGit = run("sh", ["-c", "command -v git"], root).stdout.trim();
+    writeFileSync(join(binDir, "git"), `#!/usr/bin/env bash
+"$REAL_GIT" "$@"
+status=$?
+if [ "$status" -eq 0 ] && [ "$1" = "fetch" ] && [ "\${*: -1}" = "refs/heads/main" ]; then
+  n=$(cat "$MOVE_COUNT" 2>/dev/null || echo 0)
+  n=$((n + 1))
+  echo "$n" > "$MOVE_COUNT"
+  "$REAL_GIT" -C "$ADVANCE_MAIN_FROM" commit --allow-empty -m "move $n" >/dev/null
+  "$REAL_GIT" -C "$ADVANCE_MAIN_FROM" push origin main >&2 || exit 1
+fi
+exit "$status"
+`);
+    chmodSync(join(binDir, "git"), 0o755);
+    const result = run("bash", [publishPath, "main"], work, {
+      PATH: `${binDir}:${process.env.PATH}`,
+      REAL_GIT: realGit,
+      ADVANCE_MAIN_FROM: upstream,
+      MOVE_COUNT: join(root, "moves"),
+      REFRESH_PUBLISH_MAX_ATTEMPTS: "2",
+    });
+    assert.equal(result.status, 1);
+    assert.match(result.stdout, /could not land on main/);
+    const receipt = JSON.parse(readFileSync(join(work, ".artifacts", "refresh-publish-receipt.json"), "utf8"));
+    assert.equal(receipt.outcome, "refused");
+    assert.equal(receipt.attempts, 2);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

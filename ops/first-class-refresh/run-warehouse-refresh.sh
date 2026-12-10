@@ -9,10 +9,12 @@ set -euo pipefail
 
 DRY_RUN=0
 IN_WORKTREE=0
+PUBLISH_ONLY=0
 for arg in "$@"; do
   case "$arg" in
     --dry-run) DRY_RUN=1 ;;
     --in-worktree) IN_WORKTREE=1 ;;
+    --publish-only) PUBLISH_ONLY=1 ;;
     *)
       echo "unknown argument: $arg" >&2
       exit 2
@@ -29,6 +31,31 @@ cd "$CITYSCROLL_REPO"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 # shellcheck source=preflight.sh
 source "$SCRIPT_DIR/preflight.sh"
+
+# Republish the dated data commit already in this checkout. Acquisition and
+# the read-model rebuild are not repeated, so a publication retry does not
+# spend another full rebuild.
+publish_current_data_branch() {
+  bash "$SCRIPT_DIR/../../tools/publish_refresh_data_commit.sh" "$DEFAULT_BRANCH"
+  echo "force-pushing $DATA_BRANCH (only ever the job's own dated data branch)"
+  git -c pack.threads=1 -c pack.windowMemory=128m -c pack.packSizeLimit=256m push --quiet --force-with-lease origin HEAD
+  "$SCRIPT_DIR/../../tools/open_warehouse_refresh_pr.sh" "$DATA_BRANCH" "$DEFAULT_BRANCH" "$DATA_BRANCH_PREFIX"
+  # An aged unmerged pull request is a signal, not a failed publish.
+  node "$SCRIPT_DIR/../../tools/check_unmerged_refresh_pr.mjs" || \
+    echo "unmerged refresh check could not finish; the data pull request was still published." >&2
+}
+
+if [ "$PUBLISH_ONLY" = "1" ]; then
+  DATA_BRANCH="${DATA_BRANCH_PREFIX}$(date -u +%Y%m%d)"
+  if ! git show-ref --verify --quiet "refs/heads/$DATA_BRANCH"; then
+    echo "publish-only: $DATA_BRANCH does not exist in this checkout." >&2
+    exit 1
+  fi
+  git checkout --quiet "$DATA_BRANCH"
+  echo "Publishing the existing data commit without rebuilding."
+  publish_current_data_branch
+  exit 0
+fi
 
 if [ ! -f "$CITYSCROLL_WAREHOUSE_ROOT/duckdb/cityscroll.duckdb" ]; then
   echo "no warehouse catalog at $CITYSCROLL_WAREHOUSE_ROOT/duckdb/cityscroll.duckdb" >&2
@@ -214,15 +241,12 @@ fi
 
 git add -- "${commit_paths[@]}"
 git commit --quiet -m "Refresh warehouse-backed resident datasets"
-bash "$SCRIPT_DIR/../../tools/check_refresh_mergeability.sh" "$DEFAULT_BRANCH" HEAD
-echo "force-pushing $DATA_BRANCH (only ever the job's own dated data branch)"
-bash "$SCRIPT_DIR/../../tools/check_refresh_mergeability.sh" "$DEFAULT_BRANCH" HEAD
-git -c pack.threads=1 -c pack.windowMemory=128m -c pack.packSizeLimit=256m push --quiet --force-with-lease origin HEAD
-
 # Opens or updates the pull request on this branch, arms it for the merge
 # queue once its checks pass, and closes older open warehouse refresh pull
 # requests as superseded. See tools/open_warehouse_refresh_pr.sh.
-"$SCRIPT_DIR/../../tools/open_warehouse_refresh_pr.sh" "$DATA_BRANCH" "$DEFAULT_BRANCH" "$DATA_BRANCH_PREFIX"
+# Publication replays the generated commit onto the current base first, so a
+# base that moved during the rebuild does not discard the commit.
+publish_current_data_branch
 
 # The pull request above already carries whatever rebuilt cleanly; this only
 # decides whether the run itself is reported healthy.

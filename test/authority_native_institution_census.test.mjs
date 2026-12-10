@@ -42,9 +42,16 @@ test('refresh accepts the re-reviewed DOE count and refuses a different one', ()
   assert.equal(section.re_review.reviewed_at, evidenceDay);
   assert.equal(section.re_review.reviewer, 'delegated reviewer');
   assert.equal(section.re_review.authority, 'standing site-owner direction');
-  assert.equal(servedIds.size, section.doe_canonical_rows);
+  if (section.pending_human_review) {
+    assert.equal(servedIds.size, section.pending_human_review.measured_doe_canonical_rows);
+    assert.notEqual(servedIds.size, section.doe_canonical_rows);
+    assert.equal(typeof section.pending_human_review.reason, 'string');
+  } else {
+    assert.equal(servedIds.size, section.doe_canonical_rows);
+  }
 
   const reviewedExpirations = [...DOE_REVIEWED_WINDOW_EXPIRATIONS].sort();
+  const servedMatchesReview = !section.pending_human_review;
   if (section.re_review.reviewed_at === '2026-12-06') {
     // The reviewed 2026-12-06 movement has been applied by a refresh.
     assert.deepEqual([...section.re_review.added_contract_ids].sort(), reviewedAdditions);
@@ -56,8 +63,10 @@ test('refresh accepts the re-reviewed DOE count and refuses a different one', ()
     );
     assert.equal(section.doe_canonical_rows, 4663);
     assert.match(section.re_review.reason, /9 newly observed Department of Education Checkbook contracts, and 24 expirations at the 365-day lower cutoff/);
-    for (const id of reviewedAdditions) assert.equal(servedIds.has(id), true);
-    for (const id of reviewedExpirations) assert.equal(servedIds.has(id), false);
+    if (servedMatchesReview) {
+      for (const id of reviewedAdditions) assert.equal(servedIds.has(id), true);
+      for (const id of reviewedExpirations) assert.equal(servedIds.has(id), false);
+    }
   } else if (section.re_review.reviewed_at === '2026-12-05') {
     // The 2026-12-06 movement is reviewed but not yet applied: the census still
     // records the 2026-12-05 population, and the served population must still be
@@ -66,8 +75,10 @@ test('refresh accepts the re-reviewed DOE count and refuses a different one', ()
     assert.equal(section.doe_canonical_rows, 4678);
     assert.equal(section.re_review.previous_doe_canonical_rows, 4682);
     assert.match(section.re_review.reason, /8 newly observed Department of Education Checkbook contracts, and 12 expirations at the 365-day lower cutoff/);
-    for (const id of reviewedAdditions) assert.equal(servedIds.has(id), false);
-    for (const id of reviewedExpirations) assert.equal(servedIds.has(id), true);
+    if (servedMatchesReview) {
+      for (const id of reviewedAdditions) assert.equal(servedIds.has(id), false);
+      for (const id of reviewedExpirations) assert.equal(servedIds.has(id), true);
+    }
   } else if (section.re_review.reviewed_at === '2026-12-04') {
     // The 2026-12-05 movement is reviewed but not yet applied: the census still
     // records the 2026-12-04 population, and the served population must still be
@@ -76,23 +87,33 @@ test('refresh accepts the re-reviewed DOE count and refuses a different one', ()
     assert.equal(section.doe_canonical_rows, 4682);
     assert.equal(section.re_review.previous_doe_canonical_rows, 4679);
     assert.match(section.re_review.reason, /13 newly observed Department of Education Checkbook contracts, and 10 expirations at the 365-day lower cutoff/);
-    for (const id of reviewedAdditions) assert.equal(servedIds.has(id), false);
-    for (const id of reviewedExpirations) assert.equal(servedIds.has(id), true);
+    if (servedMatchesReview) {
+      for (const id of reviewedAdditions) assert.equal(servedIds.has(id), false);
+      for (const id of reviewedExpirations) assert.equal(servedIds.has(id), true);
+    }
   } else if (section.re_review.added_contract_ids) {
     assert.deepEqual([...section.re_review.added_contract_ids].sort(), reviewedAdditions);
     assert.equal(section.doe_canonical_rows, 4677 + reviewedAdditions.length);
     assert.equal(section.re_review.previous_doe_canonical_rows, 4677);
-    for (const id of reviewedAdditions) assert.equal(servedIds.has(id), true);
+    if (servedMatchesReview) {
+      for (const id of reviewedAdditions) assert.equal(servedIds.has(id), true);
+    }
   } else {
     assert.equal(section.doe_canonical_rows, 4677);
     assert.equal(section.re_review.previous_doe_canonical_rows, 4679);
     assert.match(section.re_review.reason, /0 newly observed Checkbook-only contracts and 2 expirations at the 365-day lower cutoff/);
-    for (const id of reviewedAdditions) assert.equal(servedIds.has(id), false);
+    if (servedMatchesReview) {
+      for (const id of reviewedAdditions) assert.equal(servedIds.has(id), false);
+    }
   }
 
   const accepted = refreshExistingSnapshot({ write: false });
   assert.equal(accepted.recordedCount, section.doe_canonical_rows);
-  assert.equal(accepted.measuredCount, section.doe_canonical_rows);
+  if (accepted.pendingHumanReview) {
+    assert.equal(accepted.measuredCount, section.pending_human_review.measured_doe_canonical_rows);
+  } else {
+    assert.equal(accepted.measuredCount, section.doe_canonical_rows);
+  }
 
   assert.throws(
     () => refreshExistingSnapshot({

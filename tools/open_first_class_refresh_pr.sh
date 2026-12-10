@@ -61,8 +61,8 @@ git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 git checkout -b "$branch"
 git add -- "${paths[@]}"
 git commit -m "Refresh first-class resident datasets from their publishers"
+bash "$SCRIPT_DIR/publish_refresh_data_commit.sh" main
 head_sha="$(git rev-parse HEAD)"
-bash "$SCRIPT_DIR/check_refresh_mergeability.sh" main "$head_sha"
 
 # Read the branch as the remote currently holds it. An absent branch is normal
 # on the first run of the day and must not fail the step.
@@ -78,7 +78,6 @@ else
   lease="${branch}:"
 fi
 
-bash "$SCRIPT_DIR/check_refresh_mergeability.sh" main "$head_sha"
 git push "--force-with-lease=${lease}" "$remote" "HEAD:${branch}"
 
 existing="$(gh pr list --head "$branch" --state open --json number --jq '.[0].number // ""')"
@@ -115,6 +114,7 @@ if [ "${FIRST_CLASS_SKIP_QUEUE_WAIT:-}" = "1" ]; then
   exit 0
 else
   bash "$SCRIPT_DIR/queue_automation_pr_after_checks.sh" "$current_pr" "$head_sha" main
+  head_sha="$(git rev-parse HEAD)"
   echo "Queued pull request #${current_pr} at ${head_sha}."
 fi
 

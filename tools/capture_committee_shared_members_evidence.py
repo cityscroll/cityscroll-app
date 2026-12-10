@@ -195,11 +195,16 @@ EXPANSION_PROBE = """(id) => {
   return {
     open: Boolean(members && members.getBoundingClientRect().height > 0),
     count_label: row.querySelector('.committee-shared-count').textContent.trim(),
-    people: [...row.querySelectorAll('.committee-shared-member')].map((item) => ({
-      href: item.querySelector('a[href^="/officials/"]').getAttribute('href'),
-      name: item.querySelector('a[href^="/officials/"]').textContent.replace(/^\\s*◆\\s*/, '').trim(),
-      detail: item.querySelector('.committee-shared-member-detail').textContent.trim(),
-    })),
+    people: [...row.querySelectorAll('.committee-shared-member')].map((item) => {
+      const link = item.querySelector('a[href^="/officials/"]');
+      const label = link.querySelector('.ui-link-label');
+      const raw = (label ? label.textContent : link.textContent) || '';
+      return {
+        href: link.getAttribute('href'),
+        name: raw.replace(/^\\s*◆\\s*/, '').replace(/\\s*→\\s*$/, '').trim(),
+        detail: item.querySelector('.committee-shared-member-detail').textContent.trim(),
+      };
+    }),
   };
 }"""
 
@@ -301,7 +306,15 @@ def main() -> int:
     base = f"http://127.0.0.1:{port}/"
     try:
         with sync_playwright() as playwright:
-            browser = playwright.chromium.launch()
+            try:
+                browser = playwright.chromium.launch()
+            except Exception as error:
+                print(
+                    "committee shared-member capture could not launch the browser: "
+                    f"{error}",
+                    file=sys.stderr,
+                )
+                return 1
             capture_positive(browser, base, run, expectations["committee-landmarks"])
             capture_walks(browser, base, run, expectations["committee-landmarks"], expectations["committee-finance"])
             capture_reciprocal(browser, base, run, expectations["committee-parks"])

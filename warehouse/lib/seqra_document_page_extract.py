@@ -159,39 +159,48 @@ def _inspect_image_pages(data: bytes) -> dict[int, int]:
     """Count significant raster XObject images (>=50x50px) per 1-based page."""
     if len(data) > 8 * 1024 * 1024:
         counts = _inspect_image_pages_via_pdfimages(data)
-        return counts if counts is not None else {}
+        if counts:
+            return counts
+        return _inspect_image_pages_from_dictionaries(data)
     try:
         import logging
         from pypdf import PdfReader  # type: ignore
         logging.getLogger("pypdf").setLevel(logging.ERROR)
     except ImportError:
         counts = _inspect_image_pages_via_pdfimages(data)
-        if counts is not None:
+        if counts:
             return counts
         return _inspect_image_pages_from_dictionaries(data)
     try:
         reader = PdfReader(io.BytesIO(data))
     except Exception:  # noqa: BLE001
-        return {}
+        reader = None
     counts: dict[int, int] = {}
-    for pno, page in enumerate(reader.pages, 1):
-        img_count = 0
-        try:
-            res = page.get("/Resources")
-            xobjs = res.get_object().get("/XObject") if res else None
-            if xobjs:
-                for obj in xobjs.get_object().values():
-                    resolved = obj.get_object()
-                    if resolved.get("/Subtype") == "/Image":
-                        w = int(resolved.get("/Width", 0) or 0)
-                        h = int(resolved.get("/Height", 0) or 0)
-                        if w >= 50 and h >= 50:
-                            img_count += 1
-        except Exception:  # noqa: BLE001
+    if reader is not None:
+        for pno, page in enumerate(reader.pages, 1):
             img_count = 0
-        if img_count > 0:
-            counts[pno] = img_count
-    return counts
+            try:
+                res = page.get("/Resources")
+                xobjs = res.get_object().get("/XObject") if res else None
+                if xobjs:
+                    for obj in xobjs.get_object().values():
+                        resolved = obj.get_object()
+                        if resolved.get("/Subtype") == "/Image":
+                            w = int(resolved.get("/Width", 0) or 0)
+                            h = int(resolved.get("/Height", 0) or 0)
+                            if w >= 50 and h >= 50:
+                                img_count += 1
+            except Exception:  # noqa: BLE001
+                img_count = 0
+            if img_count > 0:
+                counts[pno] = img_count
+    # A declared image XObject can fail to decode (a short stream, a damaged
+    # header) while the page dictionary still names it. That page is an image
+    # attachment, not body text, so the dictionary scan is the fallback when
+    # the library reports no images.
+    if counts:
+        return counts
+    return _inspect_image_pages_from_dictionaries(data)
 
 
 def _inspect_image_pages_via_pdfimages(data: bytes) -> dict[int, int] | None:
