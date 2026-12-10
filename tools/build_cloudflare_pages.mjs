@@ -276,7 +276,14 @@ if (residentSnapshotRefreshEvidence || firstClassFreshnessReport) {
       ...(residentSnapshotRefreshEvidence ? { contracts: residentSnapshotRefreshEvidence } : {}),
       ...(firstClassFreshnessReport ? { first_class: firstClassFreshnessReport } : {}),
     };
-    const merged = mergeResidentSnapshotRefreshEvidence(generationReceipt, evidence);
+    const meetingOutcomesReceiptPath = join(sourceDir, ".artifacts", "meeting-outcomes-refresh-receipt.json");
+    const meetingOutcomesRefresh = existsSync(meetingOutcomesReceiptPath)
+      ? JSON.parse(readFileSync(meetingOutcomesReceiptPath, "utf8"))
+      : null;
+    const mergedBase = mergeResidentSnapshotRefreshEvidence(generationReceipt, evidence);
+    const merged = meetingOutcomesRefresh
+      ? { ...mergedBase, meeting_outcomes_refresh: meetingOutcomesRefresh }
+      : mergedBase;
     writeFileSync(generationReceiptPath, `${JSON.stringify(merged, null, 2)}\n`);
   }
 }

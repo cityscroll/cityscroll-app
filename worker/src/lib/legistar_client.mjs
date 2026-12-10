@@ -471,6 +471,7 @@ export async function fetchLegistarEventsWindow({
       pages,
       complete: false,
       retryAfter: failure.retryAfter ?? null,
+      message: failure.message || "",
     };
   }
   return { ok: true, kind: "ok", status: 200, rows, pages, complete, retryAfter: null };

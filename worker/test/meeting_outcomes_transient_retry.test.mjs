@@ -2,7 +2,9 @@
  * A transient publisher failure in the first two reads of the daily Council
  * meeting-outcomes refresh (City Record notices, Legistar Events window) used
  * to fail the only scheduled attempt of the day. The stored view then aged past
- * its 36-hour serving limit and the static snapshot build refused to publish.
+ * its 36-hour serving limit. A refused, limited, or timed-out refresh keeps that
+ * view and records the failure class on it. The static build warns and serves
+ * the same last-good snapshot.
  *
  * These tests drive the real refresh with a publisher that fails once, then
  * the real 10:00 scheduled entrypoint against stored views of different ages.
@@ -141,6 +143,77 @@ test("a persistent failure stays bounded and keeps the last-known-good view", as
   );
   assert.equal(source.calls.notices, 3);
   assert.equal(store.values.get(MEETING_OUTCOMES_KV_KEY), PRIOR_VIEW);
+});
+
+test("a forbidden Events response records the failure class on the last-known-good view", async () => {
+  const store = kv({ [MEETING_OUTCOMES_KV_KEY]: PRIOR_VIEW });
+  const source = publisher({ events: [() => new Response("no", { status: 403 })] });
+  await assert.rejects(
+    refreshMeetingOutcomes(env(store), source.fetchImpl, NOW, retryOptions()),
+    /legistar-events-forbidden-403/,
+  );
+  assert.equal(source.calls.events, 1);
+  const published = JSON.parse(store.values.get(MEETING_OUTCOMES_KV_KEY));
+  assert.equal(published.generated_at, "2026-11-05T08:00:53.045Z");
+  assert.deepEqual(published.records, []);
+  assert.deepEqual(published.refresh_error, {
+    class: "forbidden",
+    http_status: 403,
+    observed_at: NOW.toISOString(),
+  });
+});
+
+test("a timed-out Events response records the timeout class", async () => {
+  const store = kv({ [MEETING_OUTCOMES_KV_KEY]: PRIOR_VIEW });
+  const abort = () => {
+    const error = new Error("The operation was aborted");
+    error.name = "AbortError";
+    throw error;
+  };
+  const source = publisher({ events: [abort, abort, abort, abort] });
+  await assert.rejects(
+    refreshMeetingOutcomes(env(store), source.fetchImpl, NOW, retryOptions()),
+    /legistar-events-timeout/,
+  );
+  assert.equal(source.calls.events, 3);
+  const published = JSON.parse(store.values.get(MEETING_OUTCOMES_KV_KEY));
+  assert.equal(published.refresh_error.class, "timeout");
+  assert.equal(published.refresh_error.http_status, null);
+  assert.equal(published.generated_at, "2026-11-05T08:00:53.045Z");
+});
+
+test("a Worker resource-limit failure records the 1102 class", async () => {
+  const store = kv({ [MEETING_OUTCOMES_KV_KEY]: PRIOR_VIEW });
+  const limited = () => {
+    throw new Error("Worker exceeded resource limits (1102)");
+  };
+  const source = publisher({ events: [limited, limited, limited, limited] });
+  await assert.rejects(
+    refreshMeetingOutcomes(env(store), source.fetchImpl, NOW, retryOptions()),
+    /legistar-events-network/,
+  );
+  assert.equal(source.calls.events, 3);
+  const published = JSON.parse(store.values.get(MEETING_OUTCOMES_KV_KEY));
+  assert.deepEqual(published.refresh_error, {
+    class: "resource-limit",
+    http_status: 1102,
+    observed_at: NOW.toISOString(),
+  });
+});
+
+test("a successful refresh clears a recorded failure class", async () => {
+  const prior = JSON.stringify({
+    generated_at: "2026-11-05T08:00:53.045Z",
+    records: [],
+    refresh_error: { class: "forbidden", http_status: 403, observed_at: "2026-11-05T09:00:00.000Z" },
+  });
+  const store = kv({ [MEETING_OUTCOMES_KV_KEY]: prior });
+  const source = publisher();
+  const result = await refreshMeetingOutcomes(env(store), source.fetchImpl, NOW, retryOptions());
+  assert.equal(result.status, "success");
+  const published = JSON.parse(store.values.get(MEETING_OUTCOMES_KV_KEY));
+  assert.equal(published.refresh_error, undefined);
+  assert.ok(Date.parse(published.generated_at) >= NOW.getTime());
 });
 
 test("a rejected request and a long publisher Retry-After are not retried", async () => {

@@ -229,6 +229,31 @@ export function buildMeetingOutcomesSnapshot(records, { generatedAt = new Date()
   };
 }
 
+const UTC_MONTHS = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
+
+function utcDateLabel(iso) {
+  const parsed = Date.parse(iso || "");
+  if (!Number.isFinite(parsed)) return null;
+  const date = new Date(parsed);
+  return `${UTC_MONTHS[date.getUTCMonth()]} ${date.getUTCDate()}, ${date.getUTCFullYear()}`;
+}
+
+function staleOutcomesNote(snapshotOrRecord, record) {
+  const freshness = snapshotOrRecord?.schema === MEETING_OUTCOMES_SNAPSHOT_SCHEMA
+    ? snapshotOrRecord.freshness
+    : (record?.freshness || null);
+  if (freshness?.state !== "stale") return "";
+  const generatedAt = snapshotOrRecord?.schema === MEETING_OUTCOMES_SNAPSHOT_SCHEMA
+    ? snapshotOrRecord.generated_at
+    : record?.snapshot_generated_at;
+  const when = utcDateLabel(generatedAt);
+  const whenText = when ? `on ${when}` : "earlier";
+  return `<p class="note" data-meeting-outcomes-freshness="stale">These Council decision records were last refreshed ${esc(whenText)}. A newer refresh did not succeed, so this page shows that last copy.</p>`;
+}
+
 // `matterGeneration` names the published matter generation a caller holds (a
 // test reading a frozen fixture, a build step reading a candidate artifact);
 // production callers omit it and read the published index.
@@ -237,9 +262,12 @@ export function renderMeetingOutcomesFirstPaint(snapshotOrRecord, requestId, { l
     ? snapshotOrRecord.by_notice?.[clean(requestId)]
     : snapshotOrRecord;
   if (!record) return "";
+  const staleNote = staleOutcomesNote(snapshotOrRecord, record);
+  const staleAttr = staleNote ? ` data-meeting-outcomes-freshness="stale"` : "";
   if (record.snapshot_state !== "present") {
-    return `<section class="meeting-outcomes-static" data-meeting-outcomes-first-paint="1" data-meeting-outcomes-state="absent">
+    return `<section class="meeting-outcomes-static" data-meeting-outcomes-first-paint="1" data-meeting-outcomes-state="absent"${staleAttr}>
       <div class="chain-h">Decision documents and outcomes</div>
+      ${staleNote}
       <div class="note">No decision documents published for this meeting.</div>
     </section>`;
   }
@@ -319,8 +347,9 @@ export function renderMeetingOutcomesFirstPaint(snapshotOrRecord, requestId, { l
       ...(matterGeneration !== undefined ? { published: matterGeneration } : {}),
     }),
   );
-  return `<section class="meeting-outcomes-static" data-meeting-outcomes-first-paint="1" data-meeting-outcomes-state="present">
+  return `<section class="meeting-outcomes-static" data-meeting-outcomes-first-paint="1" data-meeting-outcomes-state="present"${staleAttr}>
     <div class="chain-h">Decision documents and outcomes</div>
+    ${staleNote}
     <div class="note">Matched ${eventLink}${event.date ? ` · ${esc(event.date)}` : ""}</div>
     ${officialItems.length
       ? `<div class="meeting-event-docs"><span class="meeting-docs-lbl">Decision documents</span>${officialSourceDisclosure({ items: officialItems, label: "Open official meeting records", className: "meeting-source-disclosure", escape: esc })}</div>`

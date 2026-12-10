@@ -50,6 +50,79 @@ export const MEETING_OUTCOMES_VIEW_VERSION = 4;
 export const MEETING_OUTCOMES_KV_KEY = "meeting-outcomes:materialized:v2";
 export const MAX_AGE_MS = 36 * 60 * 60 * 1000;
 
+const MEETING_OUTCOMES_REFRESH_FAILURE_CLASSES = new Set(["forbidden", "resource-limit", "timeout"]);
+
+/**
+ * Classify a failed Council events read so the served payload can name the
+ * cause. Only the three operator classes are recorded: the publisher refused
+ * the client (403), the Worker hit its resource limit (1102), or the read
+ * timed out. Other failures stay on the thrown error and do not rewrite the
+ * last verified view.
+ */
+export function legistarEventsRefreshFailure(eventsFetch) {
+  const message = String(eventsFetch?.message || "");
+  if (eventsFetch?.kind === "forbidden" && Number(eventsFetch.status) === 403) {
+    return { class: "forbidden", http_status: 403 };
+  }
+  if (eventsFetch?.kind === "timeout") {
+    return { class: "timeout", http_status: null };
+  }
+  if (/\b1102\b/.test(message) || Number(eventsFetch?.status) === 1102) {
+    return { class: "resource-limit", http_status: 1102 };
+  }
+  return null;
+}
+
+export function classifyMeetingOutcomesRefreshFailure(error) {
+  const tagged = error?.refreshFailure;
+  if (tagged && MEETING_OUTCOMES_REFRESH_FAILURE_CLASSES.has(tagged.class)) {
+    return {
+      class: tagged.class,
+      http_status: Number.isInteger(tagged.http_status) ? tagged.http_status : null,
+    };
+  }
+  const message = String(error?.message || error || "");
+  if (/legistar-events-forbidden-403/.test(message)) return { class: "forbidden", http_status: 403 };
+  if (/\b1102\b/.test(message)) return { class: "resource-limit", http_status: 1102 };
+  if (/legistar-events-timeout\b/.test(message)) return { class: "timeout", http_status: null };
+  return null;
+}
+
+/**
+ * Stamp the failure class onto the last verified meeting-outcomes view.
+ * The records and generated_at stay as they were. A successful later refresh
+ * replaces the whole view, which clears the stamp. Returns false when there
+ * is no classified failure or no view to annotate.
+ */
+export async function recordMeetingOutcomesRefreshFailure(env, error, now = new Date()) {
+  const failure = classifyMeetingOutcomesRefreshFailure(error);
+  if (!failure || !env?.ALERT_STATE?.get || !env?.ALERT_STATE?.put) return false;
+  let raw = null;
+  try {
+    raw = await env.ALERT_STATE.get(MEETING_OUTCOMES_KV_KEY);
+  } catch {
+    return false;
+  }
+  if (!raw || typeof raw !== "string") return false;
+  let parsed;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return false;
+  }
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return false;
+  const stamped = {
+    ...parsed,
+    refresh_error: {
+      class: failure.class,
+      http_status: failure.http_status,
+      observed_at: new Date(now).toISOString(),
+    },
+  };
+  await env.ALERT_STATE.put(MEETING_OUTCOMES_KV_KEY, JSON.stringify(stamped));
+  return true;
+}
+
 /**
  * Whether the cached meeting-outcomes view should be rebuilt before serving.
  * Age alone is not enough: a young KV snapshot written under an older code path
@@ -1196,7 +1269,12 @@ export async function buildMeetingOutcomesView({
   }, retry);
   if (!eventsFetch.ok) {
     await discardPublisherSpills(env, publisherSpills);
-    throw new Error(`legistar-events-${eventsFetch.kind}${eventsFetch.status ? `-${eventsFetch.status}` : ""}`);
+    const error = new Error(
+      `legistar-events-${eventsFetch.kind}${eventsFetch.status ? `-${eventsFetch.status}` : ""}`,
+    );
+    const failure = legistarEventsRefreshFailure(eventsFetch);
+    if (failure) error.refreshFailure = failure;
+    throw error;
   }
   const eventRows = eventsFetch.rows;
 
@@ -1350,15 +1428,25 @@ export async function buildMeetingOutcomesView({
 export async function refreshMeetingOutcomes(env, fetchImpl = fetch, now = new Date(), { readRetry } = {}) {
   if (!env?.ALERT_STATE) return { status: "skipped", reason: "no-kv" };
   const token = env?.LEGISTAR_API_TOKEN || null;
-  const view = await buildMeetingOutcomesView({
-    token,
-    fetchImpl,
-    now,
-    env,
-    emitJson: true,
-    deferShadowWrites: true,
-    readRetry,
-  });
+  let view;
+  try {
+    view = await buildMeetingOutcomesView({
+      token,
+      fetchImpl,
+      now,
+      env,
+      emitJson: true,
+      deferShadowWrites: true,
+      readRetry,
+    });
+  } catch (error) {
+    try {
+      await recordMeetingOutcomesRefreshFailure(env, error, now);
+    } catch (recordError) {
+      console.error("meeting outcomes refresh failure was not recorded:", String(recordError?.message || recordError));
+    }
+    throw error;
+  }
   // dual_write, matter_journal, and the upcoming build state are run-scoped —
   // strip the first two so public clients never see them; the upcoming view is
   // materialized under its own read-model key, not folded into this one.

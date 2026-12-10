@@ -189,6 +189,29 @@ test("GET /meeting-outcomes serves capped JSON records", async () => {
   assert.equal(json.records.length, 100);
 });
 
+test("GET /meeting-outcomes serves a recorded refresh failure class", async () => {
+  const kv = memoryKV();
+  const payload = modelFromFixture();
+  payload.generated_at = new Date().toISOString();
+  payload.schema_version = MEETING_OUTCOMES_VIEW_VERSION;
+  payload.refresh_error = {
+    class: "forbidden",
+    http_status: 403,
+    observed_at: "2026-12-10T00:58:00.000Z",
+  };
+  await kv.put(MEETING_OUTCOMES_KV_KEY, JSON.stringify(payload));
+
+  const response = await handleMeetingOutcomes(
+    new Request("https://api.cityscroll.org/meeting-outcomes?offset=0&limit=1"),
+    { ALERT_STATE: kv },
+    {},
+  );
+  assert.equal(response.status, 200);
+  const json = await response.json();
+  assert.deepEqual(json.refresh_error, payload.refresh_error);
+  assert.equal(json.stale, false);
+});
+
 test("refreshMeetingOutcomes is a no-op when KV is missing", async () => {
   const response = await refreshMeetingOutcomes({}, fetch);
   assert.equal(response.status, "skipped");
