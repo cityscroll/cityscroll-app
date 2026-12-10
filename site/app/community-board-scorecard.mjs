@@ -6,24 +6,75 @@ import {
   createBoardExactAddressResolver,
   mountBoardExactAddress,
 } from "../board_exact_address.mjs";
+import {
+  renderClientBoardDetailFromRow,
+  renderClientMoneyPanel,
+} from "../community_board_money_comparison.mjs";
 
 const root = document.querySelector("[data-community-board-root]");
 
+function readEmbeddedJson(id) {
+  const el = document.getElementById(id);
+  if (!el) return null;
+  try {
+    return JSON.parse(el.textContent || "null");
+  } catch {
+    return null;
+  }
+}
+
 if (root) {
-  const paths = [...root.querySelectorAll("[data-board-id]")];
+  const paths = [...root.querySelectorAll("path[data-board-id]")];
+  const detailPanel = root.querySelector(".scorecard-detail-panel");
   const details = [...root.querySelectorAll("[data-board-detail]")];
   const rows = [...root.querySelectorAll("tbody tr[id^='board-']")];
   const viewLinks = [...root.querySelectorAll("[data-scorecard-view]")];
   const mapLayerLinks = [...root.querySelectorAll("[data-scorecard-map-layer]")];
   const moneyMapOnly = root.querySelector("[data-money-map-only]");
-  const moneyMapPaths = [...root.querySelectorAll("[data-money-projection]")];
+  const moneyMapData = readEmbeddedJson("scorecard-money-map") || {};
+  const deferredMoneyPanels = readEmbeddedJson("scorecard-money-panels") || {};
+  const scorecardAsOf = root.dataset.scorecardAsOf || "";
+  const moneyMapPaths = paths.filter((path) => Boolean(moneyMapData[path.dataset.boardId] || path.dataset.moneyProjection));
   const moneyMapFiscalSelect = root.querySelector("[data-money-map-fiscal-select]");
   const moneyFiscalSelect = root.querySelector("[data-money-fiscal-select]");
+  const moneyComparisonRoot = root.querySelector("[data-money-comparison-root]");
   const moneyPanels = [...root.querySelectorAll("[data-money-comparison-panel]")];
-  const moneySortButtons = [...root.querySelectorAll("[data-money-sort]")];
   const defaultBoardId = root.dataset.selectedBoard || paths[0]?.dataset.boardId || "";
   let geographyLookupCache = null;
   let geographyLookupPromise = null;
+
+  function ensureBoardDetail(boardId) {
+    if (!boardId || !detailPanel) return null;
+    const existing = details.find((candidate) => candidate.dataset.boardDetail === boardId);
+    if (existing) return existing;
+    const rowEl = rows.find((candidate) => candidate.id === `board-${boardId}`);
+    if (!rowEl) return null;
+    const template = document.createElement("template");
+    template.innerHTML = renderClientBoardDetailFromRow(boardId, rowEl, scorecardAsOf);
+    const article = template.content.firstElementChild;
+    if (!article) return null;
+    detailPanel.append(article);
+    details.push(article);
+    return article;
+  }
+
+  function ensureBoardDetails(boardIds) {
+    for (const id of boardIds || []) ensureBoardDetail(id);
+  }
+
+  function ensureMoneyPanel(key) {
+    const existing = moneyPanels.find((candidate) => candidate.dataset.moneyComparisonPanel === key);
+    if (existing) return existing;
+    const comparison = deferredMoneyPanels?.[key];
+    if (!comparison || !moneyComparisonRoot) return null;
+    const template = document.createElement("template");
+    template.innerHTML = renderClientMoneyPanel(key, comparison);
+    const panel = template.content.firstElementChild;
+    if (!panel) return null;
+    moneyComparisonRoot.append(panel);
+    moneyPanels.push(panel);
+    return panel;
+  }
 
   function associationsFromEmbeddedOptions() {
     const select = root.querySelector("[data-board-neighborhood-select]");
@@ -79,6 +130,7 @@ if (root) {
   const neighborhoodBinder = mountBoardNeighborhoodDirectory(root, {
     associations: associationsFromEmbeddedOptions(),
     fetchAssociations: loadDirectoryAssociations,
+    ensureBoardDetails,
   });
   if (neighborhoodBinder && root.querySelector("[data-association-state='ready']")) {
     neighborhoodBinder.retryAssociations();
@@ -110,6 +162,7 @@ if (root) {
 
   function applyExactBoardVisibility(boardId) {
     if (!boardId) return;
+    ensureBoardDetail(boardId);
     for (const path of paths) {
       const visible = path.dataset.boardId === boardId;
       path.hidden = !visible;
@@ -155,6 +208,8 @@ if (root) {
   void exactAddressBinder;
 
   function moneyProjection(path, fiscalKey) {
+    const embedded = moneyMapData[path.dataset.boardId];
+    if (embedded) return embedded[fiscalKey] || {};
     try {
       return JSON.parse(path.dataset.moneyProjection || "{}")[fiscalKey] || {};
     } catch {
@@ -193,7 +248,7 @@ if (root) {
   }
 
   function setMoneyFiscal(key) {
-    const panel = moneyPanels.find((candidate) => candidate.dataset.moneyComparisonPanel === key);
+    const panel = ensureMoneyPanel(key);
     if (!panel) return;
     for (const candidate of moneyPanels) candidate.hidden = candidate !== panel;
     if (moneyFiscalSelect) moneyFiscalSelect.value = key;
@@ -230,6 +285,7 @@ if (root) {
   function selectBoard(boardId, { focus = false } = {}) {
     const path = paths.find((candidate) => candidate.dataset.boardId === boardId);
     if (!path || path.hidden) return;
+    ensureBoardDetail(boardId);
     root.dataset.selectedBoard = boardId;
     for (const candidate of paths) {
       const selected = candidate === path;
@@ -281,7 +337,12 @@ if (root) {
   }
   if (moneyMapFiscalSelect) moneyMapFiscalSelect.addEventListener("change", () => setMoneyFiscal(moneyMapFiscalSelect.value));
   if (moneyFiscalSelect) moneyFiscalSelect.addEventListener("change", () => setMoneyFiscal(moneyFiscalSelect.value));
-  for (const button of moneySortButtons) button.addEventListener("click", () => sortMoneyTable(button));
+  if (moneyComparisonRoot) {
+    moneyComparisonRoot.addEventListener("click", (event) => {
+      const button = event.target?.closest?.("[data-money-sort]");
+      if (button) sortMoneyTable(button);
+    });
+  }
 
   const hashBoard = window.location.hash.match(/^#board-(.+)$/)?.[1] || "";
   const hashPath = paths.find((path) => path.dataset.boardId === hashBoard && !path.hidden);

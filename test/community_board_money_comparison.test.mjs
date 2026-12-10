@@ -62,7 +62,14 @@ test("money map layer and comparison table use the same row values", () => {
   assert.match(html, /data-scorecard-map-layer="money"/);
   assert.match(html, /<svg class="community-board-map" role="group"/);
   assert.doesNotMatch(html, /<svg class="community-board-map" role="img"/);
-  assert.equal((html.match(/data-money-row=/g) || []).length, 177);
-  assert.match(html, /data-money-projection=/);
+  assert.equal((html.match(/data-money-row=/g) || []).length, 59);
+  assert.match(html, /id="scorecard-money-panels"/);
+  assert.match(html, /id="scorecard-money-map"/);
+  const deferredPanelsMatch = html.match(/id="scorecard-money-panels">([\s\S]*?)<\/script>/);
+  assert.ok(deferredPanelsMatch, "non-default fiscal-year money panels must be embedded for synchronous hydration");
+  const deferredPanels = JSON.parse(deferredPanelsMatch[1]);
+  assert.deepEqual(Object.keys(deferredPanels).sort(), ["fy2026", "fy2027"]);
+  assert.equal(deferredPanels.fy2026.rows.length, 59);
+  assert.equal(deferredPanels.fy2027.rows.length, 59);
   assert.doesNotMatch(html, /per-capita|remaining budget|posted share/i);
 });

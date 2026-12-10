@@ -473,6 +473,7 @@ export function mountBoardNeighborhoodDirectory(root, {
   location = globalThis.location,
   history = globalThis.history,
   fetchAssociations = null,
+  ensureBoardDetails = null,
 } = {}) {
   if (!root) return null;
   const entry = root.querySelector("[data-board-neighborhood-entry]");
@@ -486,7 +487,6 @@ export function mountBoardNeighborhoodDirectory(root, {
   const clearLink = entry.querySelector("[data-board-neighborhood-clear]");
   const addressSlot = entry.querySelector("[data-board-neighborhood-address-slot]");
   const paths = [...root.querySelectorAll("[data-board-id]")];
-  const details = [...root.querySelectorAll("[data-board-detail]")];
   const rows = [...root.querySelectorAll("tbody tr[id^='board-']")];
 
   let activeAssociations = associations;
@@ -502,8 +502,9 @@ export function mountBoardNeighborhoodDirectory(root, {
     const next = `${url.pathname}${url.search}${location.hash || ""}`;
     if (replace && history?.replaceState) history.replaceState(null, "", next);
     else if (history?.pushState) history.pushState(null, "", next);
-    if (location.search !== undefined) {
-      // Keep injectable location fakes in sync for tests.
+    if (location !== globalThis.location && location.search !== undefined) {
+      // Keep injectable location fakes in sync for tests without triggering a
+      // real browser navigation via window.location.search assignment.
       try {
         location.search = url.search;
       } catch {
@@ -521,7 +522,10 @@ export function mountBoardNeighborhoodDirectory(root, {
       if (allow && visible) path.setAttribute("data-neighborhood-filtered", "true");
       else path.removeAttribute("data-neighborhood-filtered");
     }
-    for (const detail of details) {
+    if (ensureBoardDetails) {
+      ensureBoardDetails(allow ? [...allow] : [root.dataset.selectedBoard].filter(Boolean));
+    }
+    for (const detail of root.querySelectorAll("[data-board-detail]")) {
       const id = detail.dataset.boardDetail;
       if (!allow) {
         detail.hidden = detail.dataset.boardDetail !== root.dataset.selectedBoard;
