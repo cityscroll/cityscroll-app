@@ -687,9 +687,12 @@ test("a release-group member may stop its Git commits; other derived datasets ma
     [
       "analytics-first-payment-timing",
       "award-registration-dwell-observations",
+      "dob-cofo-lookup",
+      "historical-project-context",
       "money-award-links",
       "procurement-site-evidence",
       "shared-procurement-read-model",
+      "tax-lien-sale-bbl",
     ],
   );
   const pilot = live.datasets.find((dataset) => dataset.dataset_id === "shared-procurement-read-model");

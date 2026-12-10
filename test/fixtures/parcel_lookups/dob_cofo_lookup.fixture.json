@@ -1,0 +1,2984 @@
+{
+  "schema_version": 1,
+  "version": "dob_cofo_lookup_v1",
+  "dataset_id": "bs8b-p36w",
+  "source_url": "https://data.cityofnewyork.us/d/bs8b-p36w",
+  "generated_at": "2026-08-06T00:16:18.254Z",
+  "source_generated_at": "2026-08-05T20:41:37.000Z",
+  "method": "exact_bbl_v1",
+  "observed_only": true,
+  "by_bbl": {
+    "1000750001": [
+      {
+        "bbl": "1000750001",
+        "job_number": "120096573",
+        "job_type": "A1",
+        "c_o_issue_date": "2019-09-05T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:120096573",
+          "observed_at": "2019-09-05T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1000750001",
+        "job_number": "120096573",
+        "job_type": "A1",
+        "c_o_issue_date": "2020-05-20T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:120096573",
+          "observed_at": "2020-05-20T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1000750001",
+        "job_number": "120096573",
+        "job_type": "A1",
+        "c_o_issue_date": "2019-06-04T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:120096573",
+          "observed_at": "2019-06-04T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1000750001",
+        "job_number": "120096573",
+        "job_type": "A1",
+        "c_o_issue_date": "2019-12-11T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:120096573",
+          "observed_at": "2019-12-11T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1000750001",
+        "job_number": "120096573",
+        "job_type": "A1",
+        "c_o_issue_date": "2020-03-03T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:120096573",
+          "observed_at": "2020-03-03T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1000750001",
+        "job_number": "120096573",
+        "job_type": "A1",
+        "c_o_issue_date": "2020-08-24T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:120096573",
+          "observed_at": "2020-08-24T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1000750001",
+        "job_number": "120096573",
+        "job_type": "A1",
+        "c_o_issue_date": "2021-02-11T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:120096573",
+          "observed_at": "2021-02-11T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1000750001",
+        "job_number": "120096573",
+        "job_type": "A1",
+        "c_o_issue_date": "2020-11-19T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:120096573",
+          "observed_at": "2020-11-19T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1000750001",
+        "job_number": "110417638",
+        "job_type": "A1",
+        "c_o_issue_date": "2013-02-08T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:110417638",
+          "observed_at": "2013-02-08T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1000750001",
+        "job_number": "110417638",
+        "job_type": "A1",
+        "c_o_issue_date": "2013-11-08T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:110417638",
+          "observed_at": "2013-11-08T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1000750001",
+        "job_number": "110417638",
+        "job_type": "A1",
+        "c_o_issue_date": "2015-01-12T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:110417638",
+          "observed_at": "2015-01-12T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1000750001",
+        "job_number": "110417638",
+        "job_type": "A1",
+        "c_o_issue_date": "2014-10-22T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:110417638",
+          "observed_at": "2014-10-22T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1000750001",
+        "job_number": "110417638",
+        "job_type": "A1",
+        "c_o_issue_date": "2013-05-08T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:110417638",
+          "observed_at": "2013-05-08T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1000750001",
+        "job_number": "110417638",
+        "job_type": "A1",
+        "c_o_issue_date": "2012-09-20T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:110417638",
+          "observed_at": "2012-09-20T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1000750001",
+        "job_number": "110417638",
+        "job_type": "A1",
+        "c_o_issue_date": "2014-07-25T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:110417638",
+          "observed_at": "2014-07-25T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1000750001",
+        "job_number": "110417638",
+        "job_type": "A1",
+        "c_o_issue_date": "2013-08-01T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:110417638",
+          "observed_at": "2013-08-01T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1000750001",
+        "job_number": "110417638",
+        "job_type": "A1",
+        "c_o_issue_date": "2014-04-29T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:110417638",
+          "observed_at": "2014-04-29T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1000750001",
+        "job_number": "110417638",
+        "job_type": "A1",
+        "c_o_issue_date": "2012-11-14T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:110417638",
+          "observed_at": "2012-11-14T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1000750001",
+        "job_number": "110417638",
+        "job_type": "A1",
+        "c_o_issue_date": "2014-02-05T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:110417638",
+          "observed_at": "2014-02-05T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1000750001",
+        "job_number": "120096573",
+        "job_type": "A1",
+        "c_o_issue_date": "2014-08-06T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:120096573",
+          "observed_at": "2014-08-06T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1000750001",
+        "job_number": "120096573",
+        "job_type": "A1",
+        "c_o_issue_date": "2013-06-03T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:120096573",
+          "observed_at": "2013-06-03T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1000750001",
+        "job_number": "120096573",
+        "job_type": "A1",
+        "c_o_issue_date": "2014-02-25T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:120096573",
+          "observed_at": "2014-02-25T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1000750001",
+        "job_number": "120096573",
+        "job_type": "A1",
+        "c_o_issue_date": "2013-03-12T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:120096573",
+          "observed_at": "2013-03-12T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1000750001",
+        "job_number": "120096573",
+        "job_type": "A1",
+        "c_o_issue_date": "2013-08-28T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:120096573",
+          "observed_at": "2013-08-28T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1000750001",
+        "job_number": "120096573",
+        "job_type": "A1",
+        "c_o_issue_date": "2012-10-05T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:120096573",
+          "observed_at": "2012-10-05T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1000750001",
+        "job_number": "120096573",
+        "job_type": "A1",
+        "c_o_issue_date": "2017-07-05T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:120096573",
+          "observed_at": "2017-07-05T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1000750001",
+        "job_number": "120096573",
+        "job_type": "A1",
+        "c_o_issue_date": "2012-12-26T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:120096573",
+          "observed_at": "2012-12-26T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1000750001",
+        "job_number": "120096573",
+        "job_type": "A1",
+        "c_o_issue_date": "2014-10-31T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:120096573",
+          "observed_at": "2014-10-31T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1000750001",
+        "job_number": "120096573",
+        "job_type": "A1",
+        "c_o_issue_date": "2017-04-06T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:120096573",
+          "observed_at": "2017-04-06T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1000750001",
+        "job_number": "120096573",
+        "job_type": "A1",
+        "c_o_issue_date": "2013-11-22T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:120096573",
+          "observed_at": "2013-11-22T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1000750001",
+        "job_number": "120096573",
+        "job_type": "A1",
+        "c_o_issue_date": "2015-01-21T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:120096573",
+          "observed_at": "2015-01-21T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1000750001",
+        "job_number": "120096573",
+        "job_type": "A1",
+        "c_o_issue_date": "2014-05-20T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:120096573",
+          "observed_at": "2014-05-20T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1000750001",
+        "job_number": "120096573",
+        "job_type": "A1",
+        "c_o_issue_date": "2017-09-26T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:120096573",
+          "observed_at": "2017-09-26T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1000750001",
+        "job_number": "120096573",
+        "job_type": "A1",
+        "c_o_issue_date": "2017-12-18T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:120096573",
+          "observed_at": "2017-12-18T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1000750001",
+        "job_number": "120096573",
+        "job_type": "A1",
+        "c_o_issue_date": "2018-06-07T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:120096573",
+          "observed_at": "2018-06-07T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1000750001",
+        "job_number": "120096573",
+        "job_type": "A1",
+        "c_o_issue_date": "2018-08-28T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:120096573",
+          "observed_at": "2018-08-28T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1000750001",
+        "job_number": "120096573",
+        "job_type": "A1",
+        "c_o_issue_date": "2019-03-13T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:120096573",
+          "observed_at": "2019-03-13T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1000750001",
+        "job_number": "120096573",
+        "job_type": "A1",
+        "c_o_issue_date": "2025-02-14T00:00:00.000",
+        "issue_type": "Final",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:120096573",
+          "observed_at": "2025-02-14T00:00:00.000"
+        }
+      }
+    ],
+    "1000960001": [
+      {
+        "bbl": "1000960001",
+        "job_number": "123164280",
+        "job_type": "A1",
+        "c_o_issue_date": "2019-06-17T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:123164280",
+          "observed_at": "2019-06-17T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "11 fulton street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "address not listed in the dropdown",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1000960001",
+        "job_number": "121236821",
+        "job_type": "A1",
+        "c_o_issue_date": "2017-03-07T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121236821",
+          "observed_at": "2017-03-07T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "11 fulton street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "address not listed in the dropdown",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1000960001",
+        "job_number": "121236821",
+        "job_type": "A1",
+        "c_o_issue_date": "2017-06-06T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121236821",
+          "observed_at": "2017-06-06T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "11 fulton street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "address not listed in the dropdown",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1000960001",
+        "job_number": "121236821",
+        "job_type": "A1",
+        "c_o_issue_date": "2016-09-30T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121236821",
+          "observed_at": "2016-09-30T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "11 fulton street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "address not listed in the dropdown",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1000960001",
+        "job_number": "121236821",
+        "job_type": "A1",
+        "c_o_issue_date": "2016-12-16T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121236821",
+          "observed_at": "2016-12-16T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "11 fulton street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "address not listed in the dropdown",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1000960001",
+        "job_number": "121236821",
+        "job_type": "A1",
+        "c_o_issue_date": "2017-09-12T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121236821",
+          "observed_at": "2017-09-12T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "11 fulton street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "address not listed in the dropdown",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1000960001",
+        "job_number": "121236821",
+        "job_type": "A1",
+        "c_o_issue_date": "2017-12-05T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121236821",
+          "observed_at": "2017-12-05T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "11 fulton street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "address not listed in the dropdown",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1000960001",
+        "job_number": "121236821",
+        "job_type": "A1",
+        "c_o_issue_date": "2018-01-16T00:00:00.000",
+        "issue_type": "Final",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121236821",
+          "observed_at": "2018-01-16T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "11 fulton street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "address not listed in the dropdown",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1000960001",
+        "job_number": "123164280",
+        "job_type": "A1",
+        "c_o_issue_date": "2018-09-27T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:123164280",
+          "observed_at": "2018-09-27T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "11 fulton street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "address not listed in the dropdown",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1000960001",
+        "job_number": "123164280",
+        "job_type": "A1",
+        "c_o_issue_date": "2018-12-21T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:123164280",
+          "observed_at": "2018-12-21T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "11 fulton street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "address not listed in the dropdown",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1000960001",
+        "job_number": "123164280",
+        "job_type": "A1",
+        "c_o_issue_date": "2019-03-20T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:123164280",
+          "observed_at": "2019-03-20T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "11 fulton street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "address not listed in the dropdown",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      }
+    ],
+    "1002880080": [
+      {
+        "bbl": "1002880080",
+        "job_number": "122668292",
+        "job_type": "A1",
+        "c_o_issue_date": "2020-07-27T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:122668292",
+          "observed_at": "2020-07-27T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "269 henry street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "22 reade street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1002880080",
+        "job_number": "122668292",
+        "job_type": "A1",
+        "c_o_issue_date": "2020-10-19T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:122668292",
+          "observed_at": "2020-10-19T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "269 henry street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "22 reade street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1002880080",
+        "job_number": "122668292",
+        "job_type": "A1",
+        "c_o_issue_date": "2021-06-28T00:00:00.000",
+        "issue_type": "Final",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:122668292",
+          "observed_at": "2021-06-28T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "269 henry street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "22 reade street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1002880080",
+        "job_number": "122668292",
+        "job_type": "A1",
+        "c_o_issue_date": "2021-01-22T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:122668292",
+          "observed_at": "2021-01-22T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "269 henry street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "22 reade street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      }
+    ],
+    "1003460175": [
+      {
+        "bbl": "1003460175",
+        "job_number": "121191110",
+        "job_type": "NB",
+        "c_o_issue_date": "2020-09-02T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121191110",
+          "observed_at": "2020-09-02T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "180 broome street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "1 centre street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1003460175",
+        "job_number": "121191110",
+        "job_type": "NB",
+        "c_o_issue_date": "2020-12-16T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121191110",
+          "observed_at": "2020-12-16T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "180 broome street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "1 centre street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1003460175",
+        "job_number": "121191110",
+        "job_type": "NB",
+        "c_o_issue_date": "2020-10-30T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121191110",
+          "observed_at": "2020-10-30T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "180 broome street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "1 centre street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1003460175",
+        "job_number": "121191110",
+        "job_type": "NB",
+        "c_o_issue_date": "2021-03-10T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121191110",
+          "observed_at": "2021-03-10T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "180 broome street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "1 centre street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      }
+    ],
+    "1003467501": [
+      {
+        "bbl": "1003467501",
+        "job_number": "121186938",
+        "job_type": "NB",
+        "c_o_issue_date": "2019-05-22T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121186938",
+          "observed_at": "2019-05-22T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1003467501",
+        "job_number": "121186938",
+        "job_type": "NB",
+        "c_o_issue_date": "2019-09-10T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121186938",
+          "observed_at": "2019-09-10T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1003467501",
+        "job_number": "121186938",
+        "job_type": "NB",
+        "c_o_issue_date": "2019-12-13T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121186938",
+          "observed_at": "2019-12-13T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1003467501",
+        "job_number": "121186938",
+        "job_type": "NB",
+        "c_o_issue_date": "2020-06-22T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121186938",
+          "observed_at": "2020-06-22T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1003467501",
+        "job_number": "121186938",
+        "job_type": "NB",
+        "c_o_issue_date": "2020-09-22T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121186938",
+          "observed_at": "2020-09-22T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1003467501",
+        "job_number": "121186938",
+        "job_type": "NB",
+        "c_o_issue_date": "2021-01-20T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121186938",
+          "observed_at": "2021-01-20T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1003467501",
+        "job_number": "121186938",
+        "job_type": "NB",
+        "c_o_issue_date": "2021-03-12T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121186938",
+          "observed_at": "2021-03-12T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1003467501",
+        "job_number": "121186938",
+        "job_type": "NB",
+        "c_o_issue_date": "2017-12-29T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121186938",
+          "observed_at": "2017-12-29T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1003467501",
+        "job_number": "121186938",
+        "job_type": "NB",
+        "c_o_issue_date": "2018-02-01T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121186938",
+          "observed_at": "2018-02-01T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1003467501",
+        "job_number": "121186938",
+        "job_type": "NB",
+        "c_o_issue_date": "2018-02-15T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121186938",
+          "observed_at": "2018-02-15T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1003467501",
+        "job_number": "121186938",
+        "job_type": "NB",
+        "c_o_issue_date": "2018-05-16T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121186938",
+          "observed_at": "2018-05-16T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1003467501",
+        "job_number": "121186938",
+        "job_type": "NB",
+        "c_o_issue_date": "2018-07-31T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121186938",
+          "observed_at": "2018-07-31T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1003467501",
+        "job_number": "121186938",
+        "job_type": "NB",
+        "c_o_issue_date": "2018-08-15T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121186938",
+          "observed_at": "2018-08-15T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1003467501",
+        "job_number": "121186938",
+        "job_type": "NB",
+        "c_o_issue_date": "2018-11-14T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121186938",
+          "observed_at": "2018-11-14T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1003467501",
+        "job_number": "121186938",
+        "job_type": "NB",
+        "c_o_issue_date": "2019-02-12T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121186938",
+          "observed_at": "2019-02-12T00:00:00.000"
+        }
+      }
+    ],
+    "1003477501": [
+      {
+        "bbl": "1003477501",
+        "job_number": "121187036",
+        "job_type": "NB",
+        "c_o_issue_date": "2019-05-28T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121187036",
+          "observed_at": "2019-05-28T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "175 delancey street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "22 reade street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1003477501",
+        "job_number": "121187036",
+        "job_type": "NB",
+        "c_o_issue_date": "2019-11-14T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121187036",
+          "observed_at": "2019-11-14T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "175 delancey street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "22 reade street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1003477501",
+        "job_number": "121187036",
+        "job_type": "NB",
+        "c_o_issue_date": "2020-01-14T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121187036",
+          "observed_at": "2020-01-14T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "175 delancey street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "22 reade street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1003477501",
+        "job_number": "121187036",
+        "job_type": "NB",
+        "c_o_issue_date": "2019-10-15T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121187036",
+          "observed_at": "2019-10-15T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "175 delancey street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "22 reade street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1003477501",
+        "job_number": "121187036",
+        "job_type": "NB",
+        "c_o_issue_date": "2019-10-22T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121187036",
+          "observed_at": "2019-10-22T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "175 delancey street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "22 reade street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1003477501",
+        "job_number": "121187036",
+        "job_type": "NB",
+        "c_o_issue_date": "2020-04-23T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121187036",
+          "observed_at": "2020-04-23T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "175 delancey street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "22 reade street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1003477501",
+        "job_number": "121187036",
+        "job_type": "NB",
+        "c_o_issue_date": "2020-08-27T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121187036",
+          "observed_at": "2020-08-27T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "175 delancey street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "22 reade street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1003477501",
+        "job_number": "121187036",
+        "job_type": "NB",
+        "c_o_issue_date": "2020-12-01T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121187036",
+          "observed_at": "2020-12-01T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "175 delancey street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "22 reade street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1003477501",
+        "job_number": "121187036",
+        "job_type": "NB",
+        "c_o_issue_date": "2017-10-25T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121187036",
+          "observed_at": "2017-10-25T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "175 delancey street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "22 reade street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1003477501",
+        "job_number": "121187036",
+        "job_type": "NB",
+        "c_o_issue_date": "2017-12-13T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121187036",
+          "observed_at": "2017-12-13T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "175 delancey street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "22 reade street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1003477501",
+        "job_number": "121187036",
+        "job_type": "NB",
+        "c_o_issue_date": "2018-01-09T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121187036",
+          "observed_at": "2018-01-09T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "175 delancey street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "22 reade street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1003477501",
+        "job_number": "121187036",
+        "job_type": "NB",
+        "c_o_issue_date": "2018-03-14T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121187036",
+          "observed_at": "2018-03-14T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "175 delancey street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "22 reade street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1003477501",
+        "job_number": "121187036",
+        "job_type": "NB",
+        "c_o_issue_date": "2018-06-12T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121187036",
+          "observed_at": "2018-06-12T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "175 delancey street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "22 reade street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1003477501",
+        "job_number": "121187036",
+        "job_type": "NB",
+        "c_o_issue_date": "2018-06-20T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121187036",
+          "observed_at": "2018-06-20T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "175 delancey street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "22 reade street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1003477501",
+        "job_number": "121187036",
+        "job_type": "NB",
+        "c_o_issue_date": "2018-08-27T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121187036",
+          "observed_at": "2018-08-27T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "175 delancey street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "22 reade street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1003477501",
+        "job_number": "121187036",
+        "job_type": "NB",
+        "c_o_issue_date": "2018-11-26T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121187036",
+          "observed_at": "2018-11-26T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "175 delancey street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "22 reade street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1003477501",
+        "job_number": "121187036",
+        "job_type": "NB",
+        "c_o_issue_date": "2019-02-22T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121187036",
+          "observed_at": "2019-02-22T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "175 delancey street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "22 reade street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      }
+    ],
+    "1003527501": [
+      {
+        "bbl": "1003527501",
+        "job_number": "121191646",
+        "job_type": "NB",
+        "c_o_issue_date": "2019-04-02T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121191646",
+          "observed_at": "2019-04-02T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1003527501",
+        "job_number": "121191646",
+        "job_type": "NB",
+        "c_o_issue_date": "2019-04-16T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121191646",
+          "observed_at": "2019-04-16T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1003527501",
+        "job_number": "121191646",
+        "job_type": "NB",
+        "c_o_issue_date": "2019-04-19T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121191646",
+          "observed_at": "2019-04-19T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1003527501",
+        "job_number": "121191646",
+        "job_type": "NB",
+        "c_o_issue_date": "2019-05-13T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121191646",
+          "observed_at": "2019-05-13T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1003527501",
+        "job_number": "121191646",
+        "job_type": "NB",
+        "c_o_issue_date": "2019-11-13T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121191646",
+          "observed_at": "2019-11-13T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1003527501",
+        "job_number": "121191646",
+        "job_type": "NB",
+        "c_o_issue_date": "2019-08-13T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121191646",
+          "observed_at": "2019-08-13T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1003527501",
+        "job_number": "121191646",
+        "job_type": "NB",
+        "c_o_issue_date": "2019-12-26T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121191646",
+          "observed_at": "2019-12-26T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1003527501",
+        "job_number": "121191646",
+        "job_type": "NB",
+        "c_o_issue_date": "2020-03-03T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121191646",
+          "observed_at": "2020-03-03T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1003527501",
+        "job_number": "121191646",
+        "job_type": "NB",
+        "c_o_issue_date": "2020-09-01T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121191646",
+          "observed_at": "2020-09-01T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1003527501",
+        "job_number": "121191646",
+        "job_type": "NB",
+        "c_o_issue_date": "2021-01-04T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121191646",
+          "observed_at": "2021-01-04T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1003527501",
+        "job_number": "121191646",
+        "job_type": "NB",
+        "c_o_issue_date": "2018-12-27T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121191646",
+          "observed_at": "2018-12-27T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1003527501",
+        "job_number": "121191646",
+        "job_type": "NB",
+        "c_o_issue_date": "2019-01-17T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121191646",
+          "observed_at": "2019-01-17T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1003527501",
+        "job_number": "121191646",
+        "job_type": "NB",
+        "c_o_issue_date": "2019-01-29T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121191646",
+          "observed_at": "2019-01-29T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1003527501",
+        "job_number": "121191646",
+        "job_type": "NB",
+        "c_o_issue_date": "2019-02-15T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121191646",
+          "observed_at": "2019-02-15T00:00:00.000"
+        }
+      }
+    ],
+    "1003540001": [
+      {
+        "bbl": "1003540001",
+        "job_number": "121187642",
+        "job_type": "NB",
+        "c_o_issue_date": "2019-10-03T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121187642",
+          "observed_at": "2019-10-03T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "140 essex street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "1 centre street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1003540001",
+        "job_number": "121187642",
+        "job_type": "NB",
+        "c_o_issue_date": "2019-12-11T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121187642",
+          "observed_at": "2019-12-11T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "140 essex street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "1 centre street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1003540001",
+        "job_number": "121187642",
+        "job_type": "NB",
+        "c_o_issue_date": "2020-08-04T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121187642",
+          "observed_at": "2020-08-04T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "140 essex street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "1 centre street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1003540001",
+        "job_number": "121187642",
+        "job_type": "NB",
+        "c_o_issue_date": "2020-06-30T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121187642",
+          "observed_at": "2020-06-30T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "140 essex street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "1 centre street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1003540001",
+        "job_number": "121187642",
+        "job_type": "NB",
+        "c_o_issue_date": "2020-11-04T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121187642",
+          "observed_at": "2020-11-04T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "140 essex street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "1 centre street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      }
+    ],
+    "1004090056": [
+      {
+        "bbl": "1004090056",
+        "job_number": "121187045",
+        "job_type": "NB",
+        "c_o_issue_date": "2019-11-13T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121187045",
+          "observed_at": "2019-11-13T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "242 broome street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "22 reade street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1004090056",
+        "job_number": "121187045",
+        "job_type": "NB",
+        "c_o_issue_date": "2019-08-13T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121187045",
+          "observed_at": "2019-08-13T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "242 broome street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "22 reade street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1004090056",
+        "job_number": "121187045",
+        "job_type": "NB",
+        "c_o_issue_date": "2020-01-31T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121187045",
+          "observed_at": "2020-01-31T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "242 broome street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "22 reade street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1004090056",
+        "job_number": "121187045",
+        "job_type": "NB",
+        "c_o_issue_date": "2020-02-04T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121187045",
+          "observed_at": "2020-02-04T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "242 broome street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "22 reade street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1004090056",
+        "job_number": "121187045",
+        "job_type": "NB",
+        "c_o_issue_date": "2018-04-12T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121187045",
+          "observed_at": "2018-04-12T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "242 broome street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "22 reade street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1004090056",
+        "job_number": "121187045",
+        "job_type": "NB",
+        "c_o_issue_date": "2018-05-24T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121187045",
+          "observed_at": "2018-05-24T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "242 broome street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "22 reade street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1004090056",
+        "job_number": "121187045",
+        "job_type": "NB",
+        "c_o_issue_date": "2018-05-04T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121187045",
+          "observed_at": "2018-05-04T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "242 broome street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "22 reade street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1004090056",
+        "job_number": "121187045",
+        "job_type": "NB",
+        "c_o_issue_date": "2018-06-06T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121187045",
+          "observed_at": "2018-06-06T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "242 broome street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "22 reade street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1004090056",
+        "job_number": "121187045",
+        "job_type": "NB",
+        "c_o_issue_date": "2018-07-05T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121187045",
+          "observed_at": "2018-07-05T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "242 broome street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "22 reade street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1004090056",
+        "job_number": "121187045",
+        "job_type": "NB",
+        "c_o_issue_date": "2018-08-15T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121187045",
+          "observed_at": "2018-08-15T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "242 broome street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "22 reade street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1004090056",
+        "job_number": "121187045",
+        "job_type": "NB",
+        "c_o_issue_date": "2018-11-14T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121187045",
+          "observed_at": "2018-11-14T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "242 broome street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "22 reade street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1004090056",
+        "job_number": "121187045",
+        "job_type": "NB",
+        "c_o_issue_date": "2019-02-12T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121187045",
+          "observed_at": "2019-02-12T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "242 broome street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "22 reade street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      }
+    ],
+    "1004097502": [
+      {
+        "bbl": "1004097502",
+        "job_number": "121187045",
+        "job_type": "NB",
+        "c_o_issue_date": "2020-10-02T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121187045",
+          "observed_at": "2020-10-02T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "242 broome street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "22 reade street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1004097502",
+        "job_number": "121187045",
+        "job_type": "NB",
+        "c_o_issue_date": "2020-07-01T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121187045",
+          "observed_at": "2020-07-01T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "242 broome street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "22 reade street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1004097502",
+        "job_number": "121187045",
+        "job_type": "NB",
+        "c_o_issue_date": "2020-07-06T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121187045",
+          "observed_at": "2020-07-06T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "242 broome street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "22 reade street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1004097502",
+        "job_number": "121204954",
+        "job_type": "A1",
+        "c_o_issue_date": "2020-08-17T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121204954",
+          "observed_at": "2020-08-17T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "242 broome street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "22 reade street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1004097502",
+        "job_number": "121204954",
+        "job_type": "A1",
+        "c_o_issue_date": "2020-11-11T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121204954",
+          "observed_at": "2020-11-11T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "242 broome street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "22 reade street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1004097502",
+        "job_number": "121187045",
+        "job_type": "NB",
+        "c_o_issue_date": "2020-12-30T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121187045",
+          "observed_at": "2020-12-30T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "242 broome street",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "22 reade street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      }
+    ],
+    "1004680020": [
+      {
+        "bbl": "1004680020",
+        "job_number": "121961243",
+        "job_type": "A1",
+        "c_o_issue_date": "2018-02-15T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121961243",
+          "observed_at": "2018-02-15T00:00:00.000"
+        }
+      },
+      {
+        "bbl": "1004680020",
+        "job_number": "121961243",
+        "job_type": "A1",
+        "c_o_issue_date": "2018-04-09T00:00:00.000",
+        "issue_type": "Final",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:121961243",
+          "observed_at": "2018-04-09T00:00:00.000"
+        }
+      }
+    ],
+    "1008190037": [
+      {
+        "bbl": "1008190037",
+        "job_number": "100966359",
+        "job_type": "A1",
+        "c_o_issue_date": "2019-05-08T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:100966359",
+          "observed_at": "2019-05-08T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "120 fifth avenue",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "1 centre street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1008190037",
+        "job_number": "100966359",
+        "job_type": "A1",
+        "c_o_issue_date": "2019-08-08T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:100966359",
+          "observed_at": "2019-08-08T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "120 fifth avenue",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "1 centre street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1008190037",
+        "job_number": "100966359",
+        "job_type": "A1",
+        "c_o_issue_date": "2019-12-04T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:100966359",
+          "observed_at": "2019-12-04T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "120 fifth avenue",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "1 centre street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1008190037",
+        "job_number": "100966359",
+        "job_type": "A1",
+        "c_o_issue_date": "2020-03-02T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:100966359",
+          "observed_at": "2020-03-02T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "120 fifth avenue",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "1 centre street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1008190037",
+        "job_number": "100966359",
+        "job_type": "A1",
+        "c_o_issue_date": "2020-06-17T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:100966359",
+          "observed_at": "2020-06-17T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "120 fifth avenue",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "1 centre street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1008190037",
+        "job_number": "100966359",
+        "job_type": "A1",
+        "c_o_issue_date": "2020-06-29T00:00:00.000",
+        "issue_type": "Final",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:100966359",
+          "observed_at": "2020-06-29T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "120 fifth avenue",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "1 centre street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1008190037",
+        "job_number": "100966359",
+        "job_type": "A1",
+        "c_o_issue_date": "2017-05-25T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:100966359",
+          "observed_at": "2017-05-25T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "120 fifth avenue",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "1 centre street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1008190037",
+        "job_number": "100966359",
+        "job_type": "A1",
+        "c_o_issue_date": "2017-10-04T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:100966359",
+          "observed_at": "2017-10-04T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "120 fifth avenue",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "1 centre street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1008190037",
+        "job_number": "100966359",
+        "job_type": "A1",
+        "c_o_issue_date": "2018-04-17T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:100966359",
+          "observed_at": "2018-04-17T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "120 fifth avenue",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "1 centre street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1008190037",
+        "job_number": "100966359",
+        "job_type": "A1",
+        "c_o_issue_date": "2018-10-18T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:100966359",
+          "observed_at": "2018-10-18T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "120 fifth avenue",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "1 centre street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      },
+      {
+        "bbl": "1008190037",
+        "job_number": "100966359",
+        "job_type": "A1",
+        "c_o_issue_date": "2019-02-12T00:00:00.000",
+        "issue_type": "Temporary",
+        "application_status_raw": "Issued",
+        "filing_status_raw": "New",
+        "provenance": {
+          "source_record_id": "bs8b-p36w:100966359",
+          "observed_at": "2019-02-12T00:00:00.000"
+        },
+        "conflicts": [
+          {
+            "field": "address",
+            "values": [
+              {
+                "value": "120 fifth avenue",
+                "source": "DOB Certificate Of Occupancy"
+              },
+              {
+                "value": "1 centre street",
+                "source": "City Record property observations"
+              }
+            ],
+            "note": "Both source values are retained; the exact BBL join does not resolve address disagreement."
+          }
+        ]
+      }
+    ]
+  },
+  "coverage": {
+    "eligible": 35745,
+    "linked": 4440,
+    "rate": 0.1242,
+    "denominator": "distinct exact ten-digit BBLs in the committed parcel graph",
+    "source_rows_linked": 37302,
+    "gap": "Only exact BBLs already present in the committed graph are published; absent CofO rows are not evidence of no legal occupancy record."
+  },
+  "provenance": {
+    "source": "NYC Department of Buildings, DOB Certificate Of Occupancy",
+    "source_dataset": "bs8b-p36w",
+    "source_url": "https://data.cityofnewyork.us/d/bs8b-p36w",
+    "key": "bbl",
+    "graph_sources": [
+      "site/data/zap_bbl_warehouse_lookup.json",
+      "site/data/property_cross_domain_lookup.json"
+    ],
+    "row_provenance": "Each published row carries source_record_id, source_fields, source_url, and observed_at.",
+    "conflict_policy": "Conflicting address values remain visible with both source names; no value is selected by inference."
+  },
+  "raw_source_rows": 143061
+}

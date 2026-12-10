@@ -9,8 +9,8 @@ import { projectAgencyConstellationAsOf } from "../site/civic_time_ledger.mjs";
 const registry = JSON.parse(readFileSync(new URL("../site/data/watch_templates.json", import.meta.url), "utf8"));
 const digests = JSON.parse(readFileSync(new URL("../site/data/district_weekly_digests.json", import.meta.url), "utf8"));
 const crossDomain = JSON.parse(readFileSync(new URL("../site/data/property_cross_domain_lookup.json", import.meta.url), "utf8"));
-const taxLien = JSON.parse(readFileSync(new URL("../site/data/tax_lien_sale_bbl.json", import.meta.url), "utf8"));
-const cofo = JSON.parse(readFileSync(new URL("../site/data/dob_cofo_lookup.json", import.meta.url), "utf8"));
+const taxLien = JSON.parse(readFileSync(new URL("./fixtures/parcel_lookups/tax_lien_sale_bbl.fixture.json", import.meta.url), "utf8"));
+const cofo = JSON.parse(readFileSync(new URL("./fixtures/parcel_lookups/dob_cofo_lookup.fixture.json", import.meta.url), "utf8"));
 
 test("monitor packs are independently addressable typed documents", () => {
   const view = buildMonitorPackView(registry, "restaurants");

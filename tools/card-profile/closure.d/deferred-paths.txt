@@ -94,7 +94,6 @@ site/data/data_page_charts.json
 site/data/dcas_vehicle_auctions.json
 site/data/district_boundaries.json
 site/data/district_weekly_digests.json
-site/data/dob_cofo_lookup.json
 site/data/doing_business_sources/verification_receipts/doing_business_entities_2026-07-30.json
 site/data/doing_business_warehouse_lookup.json
 site/data/e_designation_project_digest.json
@@ -214,7 +213,6 @@ site/data/source_vintage_alternates.json
 site/data/source_vintage_observations.json
 site/data/subsidy_project_lookup.json
 site/data/task_first_examples.json
-site/data/tax_lien_sale_bbl.json
 site/data/tax_lien_sale_summary.json
 site/data/title_crosswalk.json
 site/data/ulurp_recommendation_sources/verification_receipts/ulurp_recommendation_pdfs_source_records_2026-08-12.json

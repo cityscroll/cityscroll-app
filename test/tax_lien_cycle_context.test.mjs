@@ -29,7 +29,7 @@ const summary = JSON.parse(
   readFileSync(new URL("../site/data/tax_lien_sale_summary.json", import.meta.url), "utf8"),
 );
 const lookup = JSON.parse(
-  readFileSync(new URL("../site/data/tax_lien_sale_bbl.json", import.meta.url), "utf8"),
+  readFileSync(new URL("./fixtures/parcel_lookups/tax_lien_sale_bbl.fixture.json", import.meta.url), "utf8"),
 );
 const i18n = readFileSync(new URL("../site/i18n.js", import.meta.url), "utf8");
 
