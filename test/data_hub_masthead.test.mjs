@@ -26,15 +26,20 @@ test("every Data Hub route renders without an empty traversal bar", () => {
 });
 
 test("every Data Hub route is in a context the slim masthead selects", () => {
+  const appCss = readFileSync("site/app-shell.css", "utf8");
+  assert.ok(appCss.includes(`${HUB_CONTEXT} .masthead .home-local-entry`), "app-shell.css ships the slim masthead rules");
   for (const route of HUB_ROUTES) {
     const html = documentFor(route);
     assert.match(html, /<body[^>]*data-primary-context="(?:browse|now)"/, `${route} carries a hub context`);
-    assert.ok(html.includes(`${HUB_CONTEXT} .masthead .home-local-entry`), `${route} ships the slim masthead rules`);
+    assert.ok(
+      html.includes('href="/app-shell.css"') || html.includes(`${HUB_CONTEXT} .masthead .home-local-entry`),
+      `${route} ships the slim masthead rules`,
+    );
   }
 });
 
 test("the slim masthead replaces the homepage address card and wrapped pills on hub routes", () => {
-  const shell = readFileSync("site/index.html", "utf8");
+  const shell = readFileSync("site/app-shell.css", "utf8");
   const hidden = shell.slice(shell.indexOf(`${HUB_CONTEXT} .masthead .home-local-entry`));
   const selectorList = hidden.slice(0, hidden.indexOf("{display:none}"));
   for (const part of [".home-local-entry", ".cr-rule--mid", ".cr-tagline", ".browse-facet-label", ".now-entry span"]) {
@@ -45,7 +50,7 @@ test("the slim masthead replaces the homepage address card and wrapped pills on 
   // The old route-by-route override is gone: the slim treatment is the hub default.
   assert.doesNotMatch(shell, /body:has\(#tab-money\.active\) \.now-entry-row/);
   // The homepage keeps its own hero: the markup is still in the shell and no rule hides it for home.
-  assert.match(shell, /<section class="home-local-entry"/);
+  assert.match(readFileSync("site/index.html", "utf8"), /<section class="home-local-entry"/);
   assert.doesNotMatch(selectorList, /data-primary-context="home"/);
 });
 

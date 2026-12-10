@@ -23,6 +23,7 @@ const STRINGS = globalThis.window.STRINGS;
 const SHIPPING_LANGS = globalThis.window.SHIPPING_LANGS;
 
 const INDEX_HTML = readFileSync("site/index.html", "utf8");
+const APP_SHELL_CSS = readFileSync("site/app-shell.css", "utf8");
 const MEETING_DOCUMENT = readFileSync("site/meeting_document.mjs", "utf8");
 const EXPLAINER_SOURCE = readFileSync("site/public_input_explainer.mjs", "utf8");
 
@@ -199,9 +200,9 @@ test("A7: one component renders both presentations, with one set of focus target
   assert.doesNotMatch(EXPLAINER_SOURCE, /matchMedia|innerWidth|clientWidth|getBoundingClientRect/);
 
   // Both presentations exist in one stylesheet rule set over the same element.
-  assert.match(INDEX_HTML, /\.public-input-explainer\{margin:12px 0 0;/, "the wide inline presentation");
+  assert.match(APP_SHELL_CSS, /\.public-input-explainer\{margin:12px 0 0;/, "the wide inline presentation");
   assert.match(
-    INDEX_HTML,
+    APP_SHELL_CSS,
     /@media\(max-width:680px\)\{\s*\.public-input-explainer\{[^}]*margin-inline:calc\(50% - 50vw\)/,
     "the narrow full-width sheet",
   );
