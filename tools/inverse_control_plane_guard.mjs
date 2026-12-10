@@ -196,7 +196,7 @@ function argumentValue(argv, name) {
  * run supplies the term set and `--private`, and then a missing term set is a hard
  * failure rather than a quiet pass.
  */
-function runPrivateIdentifierScan(argv) {
+function runPrivateIdentifierScan(argv, scopedPaths = null) {
   const termsFile = argumentValue(argv, "--private-identifier-terms");
   const loaded = loadTermSet({ termsFile });
   const mode = argv.includes("--private") ? "private" : "public";
@@ -209,7 +209,7 @@ function runPrivateIdentifierScan(argv) {
     scanned_symlink_count: 0,
   };
   if (loaded.terms.length && !loaded.error) {
-    result = scanPrivateIdentifiers({ root: ROOT, terms: loaded.terms });
+    result = scanPrivateIdentifiers({ root: ROOT, terms: loaded.terms, paths: scopedPaths });
   }
   const receipt = buildPrivateIdentifierReceipt({
     mode,
@@ -229,7 +229,10 @@ function main(argv = process.argv.slice(2)) {
   if (architecture.status !== "PASS") throw new Error(`source-card inventory unavailable: ${architecture.findings.join("; ")}`);
   const paths = selectedPaths(ROOT, argv);
   const findings = evaluate({ root: ROOT, manifest, paths, sourceCards: architecture.sourceCards });
-  const privateIdentifierScan = runPrivateIdentifierScan(argv);
+  // When an explicit --paths-file is passed, scope the private-identifier scan
+  // to those paths too; --all and --base keep full-repository coverage.
+  const privateScanPaths = argv.includes("--paths-file") ? paths : null;
+  const privateIdentifierScan = runPrivateIdentifierScan(argv, privateScanPaths);
   const failed = findings.length > 0 || privateIdentifierScan.status === "FAIL";
   const receipt = {
     schema: "cityscroll.repository_inverse_guard_receipt.v1",

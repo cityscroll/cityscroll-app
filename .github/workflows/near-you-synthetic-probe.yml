@@ -8,11 +8,9 @@ name: Near You synthetic field-vitals probe
 # shape as the address-index refresh and connected-history cycle.
 on:
   schedule:
-    # Several slots a day, offset from the Notice synthetic probe's :07 slots.
+    # Daily off-peak slot (02:17 UTC) so synthetic probe PRs do not compete
+    # 4x/day with code PRs on the main merge queue and shared runner cap.
     - cron: "17 02 * * *"
-    - cron: "17 08 * * *"
-    - cron: "17 14 * * *"
-    - cron: "17 20 * * *"
   workflow_dispatch:
 
 permissions:

@@ -16,6 +16,7 @@ never flagged; the line is impersonating an official channel, not naming one.
 """
 from __future__ import annotations
 
+import os
 import re
 import sys
 from pathlib import Path
@@ -54,11 +55,28 @@ SVG_IMAGE = re.compile(r"<image\b", re.IGNORECASE)
 DISCLAIMER_PAGE = SITE / "about.html"
 
 
+TEXT_SUFFIXES = {".html", ".md", ".mjs", ".js", ".css", ".json", ".txt"}
+
+
 def iter_text_files():
+    # site/data/ holds ~1.6 GB of raw publisher-derived JSON shards (contracts,
+    # parcel/meeting geography, IRS EO BMF, legal code), not CityScroll UI copy
+    # or brand claims. Pruning it before walking avoids reading thousands of
+    # data shards on every CI run while still scanning all shipped site UI,
+    # i18n, guide, browse, agency chrome, and docs/.
+    skip_data = SITE / "data"
     for base in (SITE, DOCS):
-        for path in base.rglob("*"):
-            if path.suffix.lower() in {".html", ".md", ".mjs", ".js", ".css", ".json", ".txt"}:
-                yield path
+        for dirpath, dirnames, filenames in os.walk(base):
+            current = Path(dirpath)
+            if current == SITE and "data" in dirnames:
+                dirnames.remove("data")
+            elif current == skip_data:
+                dirnames[:] = []
+                continue
+            for filename in filenames:
+                path = current / filename
+                if path.suffix.lower() in TEXT_SUFFIXES:
+                    yield path
 
 
 def main() -> None:

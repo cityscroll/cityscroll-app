@@ -8,6 +8,9 @@ name: Rerun stale PR checks after main merge
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - "*.md"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -57,8 +60,13 @@ jobs:
               direction: "desc",
             });
 
+            const MAX_RERUNS_PER_PUSH = 3;
             let rerunCount = 0;
             for (const pr of prs) {
+              if (rerunCount >= MAX_RERUNS_PER_PUSH) {
+                core.info(`reached cap (${MAX_RERUNS_PER_PUSH}) for this main push; remaining PRs wait for next cycle`);
+                break;
+              }
               if (pr.draft) {
                 core.info(`skip #${pr.number} (draft)`);
                 continue;
@@ -69,8 +77,10 @@ jobs:
                 repo,
                 ref: pr.head.sha,
               });
+              // Only re-run genuine failures/timeouts, not cancelled suites from
+              // runner supersession or merge-queue churn.
               const failedSuites = (suites.data.check_suites || []).filter(
-                (s) => s.conclusion === "failure" || s.conclusion === "timed_out" || s.conclusion === "cancelled",
+                (s) => s.conclusion === "failure" || s.conclusion === "timed_out",
               );
               if (!failedSuites.length) {
                 core.info(`skip #${pr.number} (no failing check suite on head)`);
@@ -96,7 +106,7 @@ jobs:
               const headRuns = (runs.data.workflow_runs || []).filter(
                 (r) =>
                   r.head_sha === pr.head.sha &&
-                  (r.conclusion === "failure" || r.conclusion === "timed_out" || r.conclusion === "cancelled") &&
+                  (r.conclusion === "failure" || r.conclusion === "timed_out") &&
                   r.name === "CI",
               );
               if (!headRuns.length) {

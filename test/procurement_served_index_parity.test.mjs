@@ -4,30 +4,32 @@ import test from "node:test";
 
 import edgeWorker from "../site/pages_edge.mjs";
 import { buildProcurementSearchDocuments } from "../site/procurement_search_producer.mjs";
-import { buildSharedProcurementReadModelShardArtifacts } from "../site/procurement_read_model_shards.mjs";
-import { buildProcurementArtifacts } from "../tools/build_shared_procurement_read_model.mjs";
+import { combineSharedProcurementReadModel } from "../site/procurement_read_model_shards.mjs";
 import { readKeywordSearchIndexFromShards } from "../site/keyword_search_index_shards.mjs";
 
-const spine = JSON.parse(readFileSync(
-  new URL("../site/data/procurement_spine_sources.json", import.meta.url),
-  "utf8",
-));
-const awards = JSON.parse(readFileSync(
-  new URL("../site/data/ocp_awards_warehouse_lookup.json", import.meta.url),
-  "utf8",
-));
-const mtaSources = JSON.parse(readFileSync(
-  new URL("../site/data/mta_procurement_sources.json", import.meta.url),
-  "utf8",
-));
+const readJson = (relPath) => JSON.parse(readFileSync(new URL(relPath, import.meta.url), "utf8"));
+
+const spine = readJson("../site/data/procurement_spine_sources.json");
 const indexed = readKeywordSearchIndexFromShards(new URL(
   "../worker/src/data/keyword_search_index_shards/manifest.json",
   import.meta.url,
 ));
 
-const { model, browse } = buildProcurementArtifacts(spine, awards, { mtaSources });
+// Read the committed sharded read model and Browse rows directly instead of
+// rebuilding the 308 MB procurement artifact from scratch on every unit run
+// (tools/build_shared_procurement_read_model.mjs --check owns builder parity).
+const manifest = readJson("../site/data/shared_procurement_read_model.json");
+const shards = (manifest.shards || []).map((descriptor) => readJson(`../site/data/${descriptor.path}`));
+const model = combineSharedProcurementReadModel(manifest, shards);
+const browseManifest = readJson("../site/data/procurement_browse_rows.json");
+const browse = Array.isArray(browseManifest.rows)
+  ? browseManifest
+  : {
+      ...browseManifest,
+      rows: (browseManifest.shards || []).flatMap((descriptor) => readJson(`../site/data/${descriptor.path}`).rows || []),
+    };
 const corpus = buildProcurementSearchDocuments(model);
-const modelArtifacts = buildSharedProcurementReadModelShardArtifacts(model);
+const modelArtifacts = { manifest, shards };
 
 function normalized(value) {
   return String(value ?? "").toUpperCase().replace(/[^A-Z0-9]/g, "");
