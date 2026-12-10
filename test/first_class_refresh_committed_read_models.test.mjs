@@ -282,7 +282,9 @@ test("both commit scripts stage the registry's list rather than their own", () =
 test("every site and Worker CI freshness test runs before refresh publication, including newly added gates", () => {
   const registry = readRegistry(REPO_ROOT);
   const workflow = readFileSync(path.join(REPO_ROOT, registry.gate_workflow), "utf8");
-  assert.match(workflow, /run: node --test test\/\*\.test\.mjs/);
+  const runsSiteGlob = /run: node --test test\/\*\.test\.mjs/.test(workflow)
+    || (/test\/\*\.test\.mjs/.test(workflow) && /node --test[^\n]*\$\{shard_files\[@\]\}/.test(workflow));
+  assert.ok(runsSiteGlob, "CI workflow must execute the full test/*.test.mjs glob (unsharded or sharded)");
   assert.match(workflow, /run: node --test\s+working-directory: worker/);
   const commands = verificationCommands(registry);
   assert.deepEqual(commands.map((command) => command.family).sort(), ["site-node", "worker"]);
