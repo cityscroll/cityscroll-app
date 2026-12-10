@@ -65,6 +65,61 @@ test("request/response helpers strip validators on rewrite and preserve public c
   assert.equal(redir.headers.get("location"), "/?utm=1");
 });
 
+test("tracking and unrecognized root queries stay on the promoted homepage", async () => {
+  const workerSource = readFileSync(new URL("../src/worker.mjs", import.meta.url), "utf8");
+  const allowlistStart = workerSource.indexOf("NEAR_YOU_ROOT_DEEP_LINK_PARAMS = Object.freeze([");
+  const allowlistEnd = workerSource.indexOf("]);", allowlistStart);
+  const allowlist = workerSource.slice(allowlistStart, allowlistEnd);
+  assert.match(allowlist, /"geo"/);
+  assert.match(allowlist, /"lens"/);
+  for (const tracking of ["referrer", "utm_source", "utm_medium", "utm_campaign", "ref", "fbclid", "gclid", "mc_cid", "mc_eid", "foo"]) {
+    assert.doesNotMatch(allowlist, new RegExp(`"${tracking}"`), tracking);
+  }
+
+  const homepageQueries = [
+    "",
+    "?referrer=luma",
+    "?utm_source=demo",
+    "?utm_source=x&utm_medium=y&utm_campaign=z",
+    "?foo=bar",
+    "?ref=newsletter&fbclid=abc&gclid=def&mc_cid=1&mc_eid=2",
+  ];
+  for (const host of ["cityscroll.org", "www.cityscroll.org"]) {
+    for (const search of homepageQueries) {
+      for (const method of ["GET", "HEAD"]) {
+        const label = `${method} ${host}/${search}`;
+        const response = await worker.fetch(new Request(`https://${host}/${search}`, {
+          method,
+          headers: { Accept: "text/html" },
+        }), {}, ctx);
+        assert.equal(response.status, 200, label);
+        assert.equal(response.headers.get("location"), null, label);
+        assert.equal(response.headers.get("cache-control"), "public, max-age=300", label);
+        assert.match(response.headers.get("content-type"), /text\/html/, label);
+        const body = await response.text();
+        if (method === "HEAD") assert.equal(body, "", label);
+        else {
+          assert.equal(body, START_HOMEPAGE_HTML, label);
+          assert.doesNotMatch(body, /data-near-you-root/, label);
+        }
+      }
+    }
+  }
+
+  const legacy = await worker.fetch(new Request("https://cityscroll.org/?geo=nta2020:BK42&lens=meetings", {
+    headers: { Accept: "text/html" },
+  }), {}, ctx);
+  assert.equal(legacy.status, 200);
+  assert.equal(legacy.headers.get("location"), null);
+  assert.match(await legacy.text(), /data-near-you-root/);
+
+  const trackedLegacy = await worker.fetch(new Request("https://cityscroll.org/?utm_source=demo&referrer=luma&boro=Queens", {
+    headers: { Accept: "text/html" },
+  }), {}, ctx);
+  assert.equal(trackedLegacy.status, 200);
+  assert.match(await trackedLegacy.text(), /data-near-you-root/);
+});
+
 test("Worker serves the promoted homepage at / without a cookie and redirects /start/ to /", async () => {
   const root = await worker.fetch(new Request("https://cityscroll.org/", { headers: { Accept: "text/html" } }), {}, ctx);
   assert.equal(root.status, 200);

@@ -151,6 +151,90 @@ import { RUM_MARKED_TRAFFIC_CLASSES, isRumProductionOrigin } from "../../site/ru
 
 const MIRROR_HOSTS = new Set(["cityscroll.org", "www.cityscroll.org"]);
 
+/**
+ * Query parameters the legacy Near You document on `/` reads as functional
+ * deep links. Names come from the `#map` scope parser used by
+ * `scopeFromNearYouUrl`, the geography navigation state, the area-directory
+ * filter, and the Near You language read. Tracking and unrecognized
+ * parameters are absent, so they stay on the promoted homepage.
+ */
+const NEAR_YOU_ROOT_DEEP_LINK_PARAMS = Object.freeze([
+  "action",
+  "actionBasis",
+  "agency",
+  "area_q",
+  "asset",
+  "attendance",
+  "basis",
+  "boro",
+  "category",
+  "cd",
+  "closing",
+  "compare",
+  "council",
+  "drawer",
+  "eligibility",
+  "experience",
+  "facet",
+  "family",
+  "fee",
+  "focus",
+  "format",
+  "future",
+  "geo",
+  "group",
+  "id",
+  "interest",
+  "kind",
+  "lang",
+  "lens",
+  "level",
+  "lookupType",
+  "m",
+  "max",
+  "method",
+  "min",
+  "mode",
+  "months",
+  "name",
+  "nearMe",
+  "neighborhood",
+  "noticeType",
+  "parent",
+  "placeRole",
+  "price",
+  "procedure",
+  "process",
+  "q",
+  "role",
+  "route",
+  "salary",
+  "scope",
+  "sort",
+  "stage",
+  "standard",
+  "state",
+  "status",
+  "surface",
+  "tab",
+  "type",
+  "view",
+  "when",
+  "window",
+]);
+
+const NEAR_YOU_ROOT_DEEP_LINK_PARAM_SET = new Set(NEAR_YOU_ROOT_DEEP_LINK_PARAMS);
+
+/** True when a root query carries at least one recognized Near You parameter. */
+function nearYouRootSearchSelectsLegacy(search) {
+  const query = String(search || "");
+  const params = new URLSearchParams(query.startsWith("?") ? query.slice(1) : query);
+  for (const key of params.keys()) {
+    if (NEAR_YOU_ROOT_DEEP_LINK_PARAM_SET.has(key)) return true;
+  }
+  return false;
+}
+
 const SCHEDULED_STEP_DEADLINE_MS = 90_000;
 // This deadline fences only queue fan-out. Preparation can legitimately do its
 // own bounded reads; a stalled queue write must still leave time for the receipt.
@@ -523,7 +607,10 @@ const worker = {
       if ((pathname === "/start" || pathname === "/start/") && (request.method === "GET" || request.method === "HEAD")) {
         return startRedirectResponse(search);
       }
-      if (pathname === "/" && !search && (request.method === "GET" || request.method === "HEAD")) {
+      // Tracking and unrecognized parameters stay on the promoted homepage.
+      // A recognized Near You parameter still opens the legacy document, and
+      // the original query is left on the request (no redirect).
+      if (pathname === "/" && (request.method === "GET" || request.method === "HEAD") && !nearYouRootSearchSelectsLegacy(search)) {
         return handleStartHomepage(request);
       }
       const nearYouDocument = isNearYouDocumentPath(pathname);
