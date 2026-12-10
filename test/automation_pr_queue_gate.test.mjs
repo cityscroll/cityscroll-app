@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -138,5 +138,67 @@ test("all fixed-branch refresh producers use the green-check queue gate", () => 
     const workflow = readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
     assert.match(workflow, /bash tools\/queue_automation_pr_after_checks\.sh/);
     assert.doesNotMatch(workflow, /run: gh pr merge/);
+  }
+});
+
+// The organization index manifest records the Doing Business lookup's
+// collected_at, so a lookup refresh that does not rebuild the index fails the
+// "Committed organization index freshness" check (as #3107 did on Dec 10).
+test("the Doing Business refresh rebuilds and publishes the organization index it feeds", () => {
+  const workflow = readFileSync(new URL("../.github/workflows/doing-business-warehouse-lookup.yml", import.meta.url), "utf8");
+  const lookupBuild = workflow.indexOf("node tools/build_doing_business_warehouse_lookup.mjs --from-soda");
+  const indexBuild = workflow.indexOf("node tools/build_organization_index.mjs\n");
+  assert.ok(lookupBuild !== -1 && indexBuild > lookupBuild, "the index is rebuilt after the lookup");
+  assert.match(workflow, /node tools\/build_organization_index\.mjs --check/);
+  for (const path of ["site/data/organization_index.json", "site/data/organization_index/"]) {
+    assert.ok(workflow.includes(path), `${path} is allowed by the change guard and added to the pull request`);
+  }
+  assert.match(workflow, /git ls-files --modified --deleted --others --exclude-standard/,
+    "the change guard sees new and removed index shards, not only modified files");
+});
+
+// The gate waits for the dispatched CI run by polling. A job timeout shorter
+// than that wait cancels the run while CI is still going, so the refresh pull
+// request is never queued (the Doing Business lookup was cancelled at its
+// 20-minute cap on Nov 23, Nov 30 and Dec 10). Every job that calls the gate
+// must leave room for the full wait plus the steps that produce the pull request.
+const GATE_SCRIPT = readFileSync(new URL("../tools/queue_automation_pr_after_checks.sh", import.meta.url), "utf8");
+const PRODUCER_ALLOWANCE_MINUTES = 15;
+const RUNNER_DEFAULT_TIMEOUT_MINUTES = 360;
+
+function gateWaitMinutes() {
+  const attempts = Number(GATE_SCRIPT.match(/AUTOMATION_CHECK_MAX_ATTEMPTS:-(\d+)/)?.[1]);
+  const pollSeconds = Number(GATE_SCRIPT.match(/AUTOMATION_CHECK_POLL_SECONDS:-(\d+)/)?.[1]);
+  assert.ok(attempts > 0 && pollSeconds > 0, "the gate's default polling budget is readable");
+  return Math.ceil((attempts * pollSeconds) / 60);
+}
+
+function jobTimeoutForGateCall(lines, callIndex) {
+  // Walk back from the gate call to its job header (two-space indented key
+  // under `jobs:`), taking the job-level timeout if one is declared on the way.
+  let timeout = null;
+  for (let index = callIndex; index >= 0; index -= 1) {
+    const jobTimeout = lines[index].match(/^ {4}timeout-minutes:\s*(\d+)\s*$/);
+    if (jobTimeout) timeout = Number(jobTimeout[1]);
+    if (/^ {2}[\w-]+:\s*$/.test(lines[index])) return timeout ?? RUNNER_DEFAULT_TIMEOUT_MINUTES;
+  }
+  assert.fail("the gate call sits inside a job");
+}
+
+test("every job that calls the queue gate outlasts the gate's CI wait", () => {
+  const required = gateWaitMinutes() + PRODUCER_ALLOWANCE_MINUTES;
+  const workflowsDir = new URL("../.github/workflows/", import.meta.url);
+  const callers = [];
+  for (const name of readdirSync(workflowsDir).filter((file) => /\.ya?ml$/.test(file)).sort()) {
+    const lines = readFileSync(new URL(name, workflowsDir), "utf8").split("\n");
+    lines.forEach((line, index) => {
+      if (line.includes("tools/queue_automation_pr_after_checks.sh")) {
+        callers.push({ name, timeout: jobTimeoutForGateCall(lines, index) });
+      }
+    });
+  }
+  assert.ok(callers.length >= 3, "the known refresh producers are found");
+  for (const { name, timeout } of callers) {
+    assert.ok(timeout >= required, `${name}: job timeout ${timeout}m is shorter than the gate wait plus producer steps (${required}m)`);
   }
 });

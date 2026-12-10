@@ -38,7 +38,8 @@ jobs:
   cycle:
     name: Acquire, materialize and publish connected histories
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # The queue gate can wait up to 30 minutes for the dispatched CI run.
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
