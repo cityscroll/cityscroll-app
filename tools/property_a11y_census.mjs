@@ -43,7 +43,8 @@ export const PROPERTY_SECTION = "Property Disposition";
 export const DETAIL_BODY_LIMIT = 6000;
 export const SEARCH_EXCERPT_RADIUS = 70;
 export const DEFAULT_LIMIT = 300;
-export const DEFAULT_FETCH_ATTEMPTS = 4;
+export const DEFAULT_FETCH_ATTEMPTS = 5;
+export const DEFAULT_FETCH_TIMEOUT_MS = 30_000;
 export const SOURCE_DATASET = "dg92-zbpx";
 export const SOURCE_URL = `https://data.cityofnewyork.us/resource/${SOURCE_DATASET}.json`;
 
@@ -597,7 +598,12 @@ export function reportAsMarkdown(report) {
 
 export async function fetchCorpus(
   { asOf = null, limit = DEFAULT_LIMIT } = {},
-  { fetchImpl = fetch, sleep = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds)), attempts = DEFAULT_FETCH_ATTEMPTS } = {},
+  {
+    fetchImpl = fetch,
+    sleep = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds)),
+    attempts = DEFAULT_FETCH_ATTEMPTS,
+    timeoutMs = DEFAULT_FETCH_TIMEOUT_MS,
+  } = {},
 ) {
   const where = [`section_name='${PROPERTY_SECTION.replaceAll("'", "''")}'`];
   if (asOf) where.push(`start_date <= '${asOf}T23:59:59.999'`);
@@ -608,19 +614,44 @@ export async function fetchCorpus(
     "$limit": String(limit),
   });
   const url = `${SOURCE_URL}?${params}`;
-  let response;
   for (let attempt = 1; attempt <= attempts; attempt += 1) {
-    response = await fetchImpl(url, { headers: { "User-Agent": "CityScroll property accessibility census" } });
-    if (response.ok) break;
-    const retryable = response.status === 429 || response.status >= 500;
-    if (!retryable || attempt === attempts) {
-      throw new Error(`City Record query failed: HTTP ${response.status} after ${attempt} attempt${attempt === 1 ? "" : "s"}`);
+    let response;
+    try {
+      const fetchOptions = {
+        headers: { "User-Agent": "CityScroll property accessibility census" },
+      };
+      if (timeoutMs > 0 && typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function") {
+        fetchOptions.signal = AbortSignal.timeout(timeoutMs);
+      }
+      response = await fetchImpl(url, fetchOptions);
+    } catch (error) {
+      if (attempt === attempts) {
+        const detail = error?.cause?.code || error?.cause?.message || error?.message || String(error);
+        throw new Error(`City Record query network failure after ${attempt} attempt${attempt === 1 ? "" : "s"}: ${detail}`);
+      }
+      await sleep(250 * (2 ** (attempt - 1)));
+      continue;
     }
-    await sleep(250 * (2 ** (attempt - 1)));
+    if (!response.ok) {
+      const retryable = response.status === 429 || response.status >= 500;
+      if (!retryable || attempt === attempts) {
+        throw new Error(`City Record query failed: HTTP ${response.status} after ${attempt} attempt${attempt === 1 ? "" : "s"}`);
+      }
+      await sleep(250 * (2 ** (attempt - 1)));
+      continue;
+    }
+    try {
+      const rows = await response.json();
+      if (!Array.isArray(rows)) throw new Error("City Record query did not return an array");
+      return { rows, source: url };
+    } catch (error) {
+      if (error?.message === "City Record query did not return an array" || attempt === attempts) {
+        throw error;
+      }
+      await sleep(250 * (2 ** (attempt - 1)));
+    }
   }
-  const rows = await response.json();
-  if (!Array.isArray(rows)) throw new Error("City Record query did not return an array");
-  return { rows, source: url };
+  throw new Error(`City Record query failed after ${attempts} attempts`);
 }
 
 function inputRows(payload) {
