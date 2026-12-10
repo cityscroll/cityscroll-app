@@ -34,9 +34,32 @@ function ftsQuery(resolved) {
   return clauses.join(" AND ");
 }
 
+export function formatSearchSummaryCurrency(summary, { object_type: objectType, domain } = {}) {
+  if (typeof summary !== "string" || !summary) return summary ?? null;
+  if (objectType !== "procurement" && objectType !== "contract_award" && domain !== "contracts") {
+    return summary;
+  }
+  const parts = summary.split(" · ");
+  if (parts.length < 2) return summary;
+  const last = parts[parts.length - 1].trim();
+  if (/^\d{3,}(?:\.\d{1,2})?$/.test(last)) {
+    const num = Number(last);
+    if (Number.isFinite(num) && num >= 100) {
+      const hasCents = last.includes(".") && !/\.00?$/.test(last);
+      parts[parts.length - 1] = `$${num.toLocaleString("en-US", hasCents ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : { maximumFractionDigits: 0 })}`;
+      return parts.join(" · ");
+    }
+  }
+  return summary;
+}
+
 function parseDocument(row) {
   try {
-    return JSON.parse(row.document_json);
+    const doc = JSON.parse(row.document_json);
+    if (doc && typeof doc.summary === "string") {
+      doc.summary = formatSearchSummaryCurrency(doc.summary, doc);
+    }
+    return doc;
   } catch {
     return null;
   }

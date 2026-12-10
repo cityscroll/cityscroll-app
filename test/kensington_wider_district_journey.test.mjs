@@ -220,7 +220,7 @@ test("A1 [outcome] Kensington meetings show September 23 under wider-district ac
   assert.equal(found.record.title, "Housing and Land Use Committee Meeting");
   assert.equal(found.record.venue_address, "810 East 16th Street, Brooklyn, NY 11230");
   assert.match(morning.html, /810 East 16th Street/);
-  assert.match(morning.html, /18:30/);
+  assert.match(morning.html, /6:30 PM/);
   assert.match(morning.html, /Held in Midwood/);
   assert.match(morning.html, new RegExp(SEPT23_ID.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   assert.match(morning.html, new RegExp(DETAIL_ROUTE.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
@@ -228,7 +228,7 @@ test("A1 [outcome] Kensington meetings show September 23 under wider-district ac
 
   const facts = nearYouRecordInspectionFacts(found.record, { now: "2026-09-23T14:00:00.000Z" });
   assert.equal(facts.basis, "Held in Midwood");
-  assert.equal(facts.time_label, "18:30");
+  assert.equal(facts.time_label, "6:30 PM");
   assert.equal(facts.venue_address, "810 East 16th Street, Brooklyn, NY 11230");
   assert.equal(
     parseNearYouRecordInspection(serializeNearYouRecordInspection(facts))?.venue_address,
@@ -241,7 +241,7 @@ test("A1 [outcome] Kensington meetings show September 23 under wider-district ac
   click(card.querySelector(".near-record-inspect"));
   assert.equal(dialog.open, true);
   assert.match(dialog.textContent, /810 East 16th Street/);
-  assert.match(dialog.textContent, /18:30/);
+  assert.match(dialog.textContent, /6:30 PM/);
   const openLink = dialog.querySelector("[data-near-you-record-inspection-open]");
   assert.ok(openLink?.getAttribute("href")?.includes("housing-and-land-use-committee-meeting-september-2026"));
 });
@@ -389,7 +389,7 @@ test("A4 lean Worker path: Kensington deferred broader preview stays on publishe
   const body = await deferred.json();
   assert.match(body.results_html, new RegExp(BROADER_DISTRICTS_KICKER));
   assert.match(body.results_html, /810 East 16th Street/);
-  assert.match(body.results_html, /18:30/);
+  assert.match(body.results_html, /6:30 PM/);
   assert.match(body.results_html, /Held in Midwood/);
   assert.match(body.results_html, /data-broader-district="K14"/);
   assert.doesNotMatch(body.results_html, /data-broader-district="K07"/);

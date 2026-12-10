@@ -117,9 +117,9 @@ function mountSeptCard(html, options = {}) {
   return { doc, root, card, dialog: doc.getElementById("near-you-record-inspection"), binder };
 }
 
-test("helpers: Held in Midwood and 18:30 clock labels", () => {
+test("helpers: Held in Midwood and 6:30 PM clock labels", () => {
   assert.equal(nearYouHeldInLabel("Midwood"), "Held in Midwood");
-  assert.equal(nearYouEventTimeLabel("2026-09-23T18:30:00-04:00"), "18:30");
+  assert.equal(nearYouEventTimeLabel("2026-09-23T18:30:00-04:00"), "6:30 PM");
   assert.equal(nearYouEventTimeLabel("2026-09-23"), null);
 });
 
@@ -134,14 +134,14 @@ test("A1 [outcome] Midwood meetings list shows September 23 with time, venue, He
   assert.equal(record.geography_evidence?.label, "Midwood");
   assert.match(morning.html, /Held in Midwood/);
   assert.match(morning.html, /810 East 16th Street/);
-  assert.match(morning.html, /18:30/);
+  assert.match(morning.html, /6:30 PM/);
   assert.match(morning.html, new RegExp(SEPT23_ID.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   assert.match(morning.html, new RegExp(DETAIL_ROUTE.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   assert.match(morning.html, /data-record-timing="upcoming"/);
 
   const facts = nearYouRecordInspectionFacts(record, { now: "2026-09-23T14:00:00.000Z" });
   assert.equal(facts.basis, "Held in Midwood");
-  assert.equal(facts.time_label, "18:30");
+  assert.equal(facts.time_label, "6:30 PM");
   assert.equal(facts.venue_address, "810 East 16th Street, Brooklyn, NY 11230");
   assert.equal(facts.geography?.resident_label, "Held in Midwood");
   assert.equal(facts.geography?.method, "parcel membership");
@@ -158,7 +158,7 @@ test("A1 [outcome] Midwood meetings list shows September 23 with time, venue, He
   assert.equal(dialog.open, true);
   assert.match(dialog.textContent, /Held in Midwood/);
   assert.match(dialog.textContent, /810 East 16th Street/);
-  assert.match(dialog.textContent, /18:30/);
+  assert.match(dialog.textContent, /6:30 PM/);
   assert.match(dialog.textContent, /Point method parcel membership/);
   assert.match(dialog.textContent, /Publisher boundary 26B/);
   const openLink = dialog.querySelector("[data-near-you-record-inspection-open]");

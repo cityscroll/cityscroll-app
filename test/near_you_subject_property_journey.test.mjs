@@ -148,7 +148,7 @@ function mountSept14Card(html, options = {}) {
 test("helpers: About subject label and clock formatting", () => {
   assert.equal(nearYouAboutLabel(SUBJECT_ADDRESS), ABOUT_LABEL);
   assert.equal(aboutSubjectPropertyLabel(SUBJECT_ADDRESS), ABOUT_LABEL);
-  assert.equal(nearYouEventTimeLabel("2026-09-14T18:30:00-04:00"), "18:30");
+  assert.equal(nearYouEventTimeLabel("2026-09-14T18:30:00-04:00"), "6:30 PM");
 });
 
 test("A1 [outcome] BK1402 meetings list shows September 14 about 461 Coney Island Avenue; detail keeps 1625 Ocean Avenue", async () => {
