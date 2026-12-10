@@ -526,6 +526,71 @@ function renderMoneyComparisonPanel(key, comparison, selected) {
   </div>`;
 }
 
+function compactSvgCoord(value) {
+  const rounded = Math.round(Number(value) * 10) / 10;
+  return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+}
+
+function compactSvgPath(pathData) {
+  if (!pathData) return "";
+  let out = "";
+  let lastPoint = null;
+  for (const token of String(pathData).matchAll(/([MLZ])(?:(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?))?/g)) {
+    const cmd = token[1];
+    if (cmd === "Z") {
+      out += "Z";
+      lastPoint = null;
+      continue;
+    }
+    const pt = `${compactSvgCoord(token[2])},${compactSvgCoord(token[3])}`;
+    if (cmd === "L" && pt === lastPoint) continue;
+    out += `${cmd}${pt}`;
+    lastPoint = pt;
+  }
+  return out || String(pathData);
+}
+
+function safeScriptJson(value) {
+  return JSON.stringify(value).replace(/</g, "\\u003c");
+}
+
+function compactMoneyComparisonForPanel(comparison) {
+  return {
+    fiscal_year: comparison.fiscal_year ?? null,
+    year_alignment: comparison.year_alignment,
+    source_years: comparison.source_years,
+    coverage: {
+      rows_with_budget: comparison.coverage?.rows_with_budget ?? 0,
+      rows_with_payments: comparison.coverage?.rows_with_payments ?? 0,
+    },
+    boundaries: {
+      budget: {
+        source_url: comparison.boundaries?.budget?.source_url || null,
+        source_vintage: comparison.boundaries?.budget?.source_vintage || null,
+        source_vintages: comparison.boundaries?.budget?.source_vintages || null,
+        observed_at: comparison.boundaries?.budget?.observed_at || null,
+      },
+      spending: {
+        source_url: comparison.boundaries?.spending?.source_url || null,
+        source_vintage: comparison.boundaries?.spending?.source_vintage || null,
+        source_vintages: comparison.boundaries?.spending?.source_vintages || null,
+        observed_at: comparison.boundaries?.spending?.observed_at || null,
+      },
+    },
+    rows: (comparison.rows || []).map((row) => ({
+      board_id: row.board_id,
+      name: row.name,
+      borough: row.borough,
+      district: row.district,
+      dossier_href: row.dossier_href,
+      source_year_label: row.source_year_label,
+      values: row.values,
+      budget: { state_label: row.budget?.state_label || "Unavailable" },
+      spending: { state_label: row.spending?.state_label || "Unavailable" },
+    })),
+  };
+}
+
 function renderMoneyComparisonSection(scorecard) {
   const comparisons = scorecard.money_comparisons || (scorecard.money_comparison ? { latest: scorecard.money_comparison } : null);
   if (!comparisons || !Object.keys(comparisons).length) return "";
@@ -534,11 +599,20 @@ function renderMoneyComparisonSection(scorecard) {
   const optionLabel = (key, comparison) => key === "latest"
     ? `Latest retained facts (${moneyYearLabel(comparison.source_years?.budget)} budget · ${moneyYearLabel(comparison.source_years?.spending)} payments)`
     : `FY${comparison.fiscal_year}`;
+  const deferredPanels = Object.fromEntries(
+    keys
+      .filter((key) => key !== defaultKey)
+      .map((key) => [key, compactMoneyComparisonForPanel(comparisons[key])]),
+  );
+  const deferredScript = Object.keys(deferredPanels).length
+    ? `<script type="application/json" id="scorecard-money-panels">${safeScriptJson(deferredPanels)}</script>`
+    : "";
   return `<section id="scorecard-money-comparison" class="scorecard-money-comparison" aria-labelledby="scorecard-money-heading" data-money-comparison-root>
     <div class="scorecard-heading"><div><p class="scorecard-kicker">Financial comparison</p><h2 id="scorecard-money-heading">59-board money comparison</h2></div><a class="scorecard-json" href="/data/community_board_money_comparison.json">Machine-readable JSON</a></div>
     <p class="scorecard-money-dek">Compare adopted budgets with posted payments, payment counts, and payee counts from the same Community Board money read model.</p>
     <label class="scorecard-money-select">Fiscal-year view<select data-money-fiscal-select>${keys.map((key) => `<option value="${esc(key)}"${key === defaultKey ? " selected" : ""}>${esc(optionLabel(key, comparisons[key]))}</option>`).join("")}</select></label>
-    ${keys.map((key) => renderMoneyComparisonPanel(key, comparisons[key], key === defaultKey)).join("")}
+    ${renderMoneyComparisonPanel(defaultKey, comparisons[defaultKey], true)}
+    ${deferredScript}
   </section>`;
 }
 
@@ -581,13 +655,22 @@ export function renderScorecardPage(scorecard, {
     const row = feature.row;
     const coverage = SOURCE_COVERAGE[feature.coverage];
     const selected = feature.boardId === defaultBoardId;
-    return `<path class="community-board-boundary scorecard-coverage-${esc(feature.coverage)}${selected ? " is-selected" : ""}" data-board-id="${esc(feature.boardId)}" data-community-district="${esc(feature.id)}" data-coverage="${esc(feature.coverage)}" data-money-projection="${esc(JSON.stringify(feature.money || {}))}" d="${esc(feature.path)}" tabindex="0" role="button" aria-pressed="${selected ? "true" : "false"}" aria-label="${esc(row.name)}; ${esc(row.borough)}, District ${esc(row.district)}; ${esc(coverage.label)}"></path>`;
+    return `<path class="community-board-boundary scorecard-coverage-${esc(feature.coverage)}${selected ? " is-selected" : ""}" data-board-id="${esc(feature.boardId)}" data-community-district="${esc(feature.id)}" data-coverage="${esc(feature.coverage)}" d="${esc(compactSvgPath(feature.path))}" tabindex="0" role="button" aria-pressed="${selected ? "true" : "false"}" aria-label="${esc(row.name)}; ${esc(row.borough)}, District ${esc(row.district)}; ${esc(coverage.label)}"></path>`;
   }).join("");
+  const mapMoneyData = Object.fromEntries(
+    map.features
+      .filter((feature) => feature.boardId && feature.money && Object.keys(feature.money).length)
+      .map((feature) => [feature.boardId, feature.money]),
+  );
+  const mapMoneyScript = Object.keys(mapMoneyData).length
+    ? `<script type="application/json" id="scorecard-money-map">${safeScriptJson(mapMoneyData)}</script>`
+    : "";
   const mapLabels = map.features.filter((feature) => feature.boardId && feature.labelPoint).map((feature) => `<text class="community-board-map-label" data-board-label="${esc(feature.boardId)}" x="${esc(feature.labelPoint.x)}" y="${esc(feature.labelPoint.y)}" text-anchor="middle" dominant-baseline="central" aria-hidden="true">${esc(mapLabelText("community_district", feature.id, feature.label))}</text>`).join("");
-  const details = scorecard.rows.map((row) => renderBoardDetail(row, row.body_id === defaultBoardId, scorecard)).join("");
+  const defaultRow = scorecard.rows.find((row) => row.body_id === defaultBoardId) || scorecard.rows[0] || null;
+  const details = defaultRow ? renderBoardDetail(defaultRow, true, scorecard) : "";
   const legalText = "The City Comptroller ";
   const legalLink = `<a href="${esc(scorecard.legal_basis.citation_url)}">has recommended</a>`;
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Community board sources and money · CityScroll</title><meta name="description" content="A public, receipt-backed view of community board sources, minutes freshness, and money facts."><link rel="canonical" href="https://cityscroll.org/community-boards/"><link rel="stylesheet" href="/brand.css"><link rel="stylesheet" href="/civic-documents.css"><link rel="stylesheet" href="/community-board-scorecard.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="document-mast"><div class="document-mast-inner"><a class="document-brand brand-lockup home" href="/" aria-label="CityScroll home"><span aria-hidden="true">▣</span><span>CityScroll</span></a><nav class="document-nav" aria-label="Primary"><a href="/now/">Now</a><a href="/near-you/">Near you</a><a href="/following/">Following</a><a href="/browse/">Browse</a><a href="/guide/">Guide</a></nav></div></header><main id="main" class="scorecard" data-community-board-root data-selected-board="${esc(defaultBoardId)}"><section class="scorecard-hero"><h1>Community board sources</h1><p class="scorecard-dek">See each of New York City’s 59 community boards with its explicit calendar, homepage, minutes sources, and financial facts.</p><p class="scorecard-asof">${scorecard.coverage.measurement_available ? `Sources checked through ${esc(scorecard.as_of)} · ${scorecard.coverage.measured} of ${scorecard.coverage.boards} boards measured` : "Minutes measurement is unavailable. An empty detector input does not mean boards published no minutes, and it does not mean there are zero laggards."}</p></section>${neighborhoodHtml}<p class="scorecard-legal">${legalText}${legalLink} that community boards post minutes from the past 12 months.</p><nav class="scorecard-view-switch" aria-label="Community board view"><a class="is-active" href="#scorecard-map" data-scorecard-view="map" aria-current="page">Map</a><a href="#scorecard-table" data-scorecard-view="table">Table</a></nav><section class="scorecard-map-view" id="scorecard-map" data-view-panel="map" aria-labelledby="scorecard-map-heading"><div class="scorecard-heading"><div><p class="scorecard-kicker">All boards</p><h2 id="scorecard-map-heading">Community districts by source coverage</h2></div><span class="scorecard-map-count">${map.features.length} boundaries</span></div>${renderMoneyMapControls(scorecard)}<div class="scorecard-map-grid"><div class="scorecard-map-wrap"><svg class="community-board-map" role="group" aria-labelledby="scorecard-map-title scorecard-map-desc" viewBox="${esc(map.viewBox || defaultViewBox())}" preserveAspectRatio="xMidYMid meet"><title id="scorecard-map-title">New York City community district boundaries</title><desc id="scorecard-map-desc">All ${map.features.length} community district boundaries are selectable. Use Tab to focus a district, then Enter or Space to select it.</desc><g fill-rule="evenodd">${mapPaths}</g><g>${mapLabels}</g></svg><p class="scorecard-map-boundary-note">Boundaries: ${esc(map.vintage || "not published")}. Select a district to see its source details.</p></div><aside class="scorecard-detail-panel" aria-label="Selected community board details">${details}</aside></div>${renderCoverageLegend(map)}</section><section id="scorecard-table" data-view-panel="table" aria-labelledby="scorecard-table-heading">${renderMoneyComparisonSection(scorecard)}<div class="scorecard-heading"><div><p class="scorecard-kicker">All boards</p><h2 id="scorecard-table-heading">Official source inventory</h2></div><a class="scorecard-json" href="/data/community_board_minutes_scorecard.json">Machine-readable JSON</a></div><div class="scorecard-table-wrap"><table><thead><tr><th scope="col">Board</th><th scope="col">Minutes freshness</th><th scope="col">Official sources</th></tr></thead><tbody>${rows}</tbody></table></div></section></main><script type="module" src="/app/community-board-scorecard.mjs"></script></body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Community board sources and money · CityScroll</title><meta name="description" content="A public, receipt-backed view of community board sources, minutes freshness, and money facts."><link rel="canonical" href="https://cityscroll.org/community-boards/"><link rel="stylesheet" href="/brand.css"><link rel="stylesheet" href="/civic-documents.css"><link rel="stylesheet" href="/community-board-scorecard.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="document-mast"><div class="document-mast-inner"><a class="document-brand brand-lockup home" href="/" aria-label="CityScroll home"><span aria-hidden="true">▣</span><span>CityScroll</span></a><nav class="document-nav" aria-label="Primary"><a href="/now/">Now</a><a href="/near-you/">Near you</a><a href="/following/">Following</a><a href="/browse/">Browse</a><a href="/guide/">Guide</a></nav></div></header><main id="main" class="scorecard" data-community-board-root data-selected-board="${esc(defaultBoardId)}" data-scorecard-as-of="${esc(scorecard.as_of || "Not measured")}"><section class="scorecard-hero"><h1>Community board sources</h1><p class="scorecard-dek">See each of New York City’s 59 community boards with its explicit calendar, homepage, minutes sources, and financial facts.</p><p class="scorecard-asof">${scorecard.coverage.measurement_available ? `Sources checked through ${esc(scorecard.as_of)} · ${scorecard.coverage.measured} of ${scorecard.coverage.boards} boards measured` : "Minutes measurement is unavailable. An empty detector input does not mean boards published no minutes, and it does not mean there are zero laggards."}</p></section>${neighborhoodHtml}<p class="scorecard-legal">${legalText}${legalLink} that community boards post minutes from the past 12 months.</p><nav class="scorecard-view-switch" aria-label="Community board view"><a class="is-active" href="#scorecard-map" data-scorecard-view="map" aria-current="page">Map</a><a href="#scorecard-table" data-scorecard-view="table">Table</a></nav><section class="scorecard-map-view" id="scorecard-map" data-view-panel="map" aria-labelledby="scorecard-map-heading"><div class="scorecard-heading"><div><p class="scorecard-kicker">All boards</p><h2 id="scorecard-map-heading">Community districts by source coverage</h2></div><span class="scorecard-map-count">${map.features.length} boundaries</span></div>${renderMoneyMapControls(scorecard)}<div class="scorecard-map-grid"><div class="scorecard-map-wrap"><svg class="community-board-map" role="group" aria-labelledby="scorecard-map-title scorecard-map-desc" viewBox="${esc(map.viewBox || defaultViewBox())}" preserveAspectRatio="xMidYMid meet"><title id="scorecard-map-title">New York City community district boundaries</title><desc id="scorecard-map-desc">All ${map.features.length} community district boundaries are selectable. Use Tab to focus a district, then Enter or Space to select it.</desc><g fill-rule="evenodd">${mapPaths}</g><g>${mapLabels}</g></svg><p class="scorecard-map-boundary-note">Boundaries: ${esc(map.vintage || "not published")}. Select a district to see its source details.</p></div><aside class="scorecard-detail-panel" aria-label="Selected community board details">${details}</aside></div>${renderCoverageLegend(map)}${mapMoneyScript}</section><section id="scorecard-table" data-view-panel="table" aria-labelledby="scorecard-table-heading">${renderMoneyComparisonSection(scorecard)}<div class="scorecard-heading"><div><p class="scorecard-kicker">All boards</p><h2 id="scorecard-table-heading">Official source inventory</h2></div><a class="scorecard-json" href="/data/community_board_minutes_scorecard.json">Machine-readable JSON</a></div><div class="scorecard-table-wrap"><table><thead><tr><th scope="col">Board</th><th scope="col">Minutes freshness</th><th scope="col">Official sources</th></tr></thead><tbody>${rows}</tbody></table></div></section></main><script type="module" src="/app/community-board-scorecard.mjs"></script></body></html>`;
 }
 
 export {

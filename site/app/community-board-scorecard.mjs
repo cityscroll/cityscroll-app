@@ -6,24 +6,179 @@ import {
   createBoardExactAddressResolver,
   mountBoardExactAddress,
 } from "../board_exact_address.mjs";
+import {
+  METRIC_KEYS,
+  MONEY_COMPARISON_METRICS,
+} from "../community_board_money_comparison.mjs";
 
 const root = document.querySelector("[data-community-board-root]");
 
+function readEmbeddedJson(id) {
+  const el = document.getElementById(id);
+  if (!el) return null;
+  try {
+    return JSON.parse(el.textContent || "null");
+  } catch {
+    return null;
+  }
+}
+
+function esc(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function renderClientBoardDetailFromRow(boardId, rowEl, asOf) {
+  const th = rowEl.querySelector("th");
+  const cells = rowEl.querySelectorAll("td");
+  const boardLink = th?.querySelector("a:not(.scorecard-homepage-link)");
+  const name = (boardLink?.textContent || th?.childNodes[0]?.textContent || boardId).trim();
+  const boardHref = boardLink?.getAttribute("href") || "";
+  const boroughDistrict = (th?.querySelector("span")?.textContent || "").trim().replace(" · District ", " · Community District ");
+  const homepageLink = th?.querySelector("a.scorecard-homepage-link");
+  const homepageHref = homepageLink?.getAttribute("href") || "";
+  const homepage = homepageHref
+    ? `<a class="scorecard-homepage-link" href="${esc(homepageHref)}" target="_blank" rel="noopener noreferrer">Official homepage<span aria-hidden="true">↗</span></a>`
+    : `<span class="scorecard-muted">Official homepage: not listed</span>`;
+  const freshnessCell = cells[0];
+  const rankText = freshnessCell?.querySelector("small")?.textContent?.trim() || "";
+  const freshness = (freshnessCell?.childNodes[0]?.textContent || "").trim();
+  const sourcesCell = cells[1];
+  const sourcesHtml = sourcesCell?.querySelector(".scorecard-sources")?.innerHTML || "";
+  const completeness = (sourcesCell?.querySelector(".scorecard-muted")?.textContent || "").trim();
+  return `<article class="scorecard-detail-card" data-board-detail="${esc(boardId)}" hidden aria-labelledby="scorecard-detail-${esc(boardId)}">
+    <p class="scorecard-kicker">Selected board</p>
+    <h3 id="scorecard-detail-${esc(boardId)}">${esc(name)}</h3>
+    <p class="scorecard-board-meta">${esc(boroughDistrict)}</p>
+    <p class="scorecard-detail-links">${boardHref ? `<a href="${esc(boardHref)}">Open board profile</a>` : ""}${homepage}</p>
+    <dl class="scorecard-metadata">
+      <div><dt>Minutes freshness</dt><dd>${esc(freshness)}${rankText ? ` · ${esc(rankText)}` : ""}</dd></div>
+      <div><dt>Scorecard as of</dt><dd>${esc(asOf || "Not measured")}</dd></div>
+      <div><dt>Observed completeness</dt><dd>${esc(completeness)}</dd></div>
+    </dl>
+    <div class="scorecard-detail-sources">${sourcesHtml}</div>
+  </article>`;
+}
+
+function moneyCurrency(value) {
+  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 }).format(value);
+}
+
+function moneyCount(value) {
+  return new Intl.NumberFormat("en-US").format(value);
+}
+
+function moneyDate(value) {
+  const raw = String(value || "");
+  return /^\d{8}$/.test(raw) ? `${raw.slice(0, 4)}-${raw.slice(4, 6)}-${raw.slice(6)}` : raw;
+}
+
+function moneyVintage(value) {
+  if (!value) return "not provided";
+  if (typeof value === "string") return value;
+  if (value.payment_issue_date_through) return `posted through ${moneyDate(value.payment_issue_date_through)}`;
+  return Object.entries(value).map(([key, item]) => `${key}: ${item}`).join("; ");
+}
+
+function moneyYearLabel(years, fallback = "year unavailable") {
+  const values = (years || []).filter((year) => Number.isInteger(year));
+  return values.length ? values.map((year) => `FY${year}`).join(" / ") : fallback;
+}
+
+function renderClientMoneyPanel(key, comparison) {
+  const budgetYears = moneyYearLabel(comparison?.source_years?.budget);
+  const spendingYears = moneyYearLabel(comparison?.source_years?.spending);
+  const boundaryCopy = comparison?.year_alignment === "separate_source_years"
+    ? `Adopted budget ${budgetYears}; payments ${spendingYears}. These source years are labeled separately and are not combined.`
+    : `Both source facts are labeled ${budgetYears}. No combined ratio is calculated.`;
+  const sourceLinks = [
+    ["budget", "NYC Expense Budget"],
+    ["spending", "Checkbook NYC"],
+  ].map(([source, label]) => {
+    const boundary = comparison?.boundaries?.[source] || {};
+    const link = boundary.source_url ? `<a href="${esc(boundary.source_url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>` : esc(label);
+    const vintages = boundary.source_vintages?.length ? boundary.source_vintages.map(moneyVintage).join(" / ") : moneyVintage(boundary.source_vintage);
+    return `<li>${link} · ${esc(vintages)} · observed ${esc(boundary.observed_at || "not provided")}</li>`;
+  }).join("");
+  const tableRows = (comparison?.rows || []).map((row) => `<tr data-money-row="${esc(row.board_id)}">
+    <th scope="row"><a href="${esc(row.dossier_href)}">${esc(row.name || row.board_id)}</a><span>${esc(row.borough)} · District ${esc(row.district)}</span><small>${esc(row.source_year_label)}</small></th>
+    ${METRIC_KEYS.map((metric) => {
+      const def = MONEY_COMPARISON_METRICS[metric];
+      const fact = row?.[def.source] || {};
+      const value = row?.values?.[metric];
+      const formatted = value == null ? "Unavailable" : def.format === "currency" ? moneyCurrency(value) : moneyCount(value);
+      const state = fact.state_label || "Unavailable";
+      return `<td data-money-cell="${esc(metric)}" data-sort-value="${value == null ? "" : esc(value)}" data-sort-missing="${value == null ? "true" : "false"}"><span>${esc(formatted)}</span>${value == null ? `<small>${esc(state)}</small>` : ""}</td>`;
+    }).join("")}
+  </tr>`).join("");
+  const headers = METRIC_KEYS.map((metric) => {
+    const def = MONEY_COMPARISON_METRICS[metric];
+    const header = `${def.label} · ${moneyYearLabel(comparison?.source_years?.[def.source] || [])}`;
+    return `<th scope="col" data-sort-heading="${esc(metric)}" aria-sort="none"><button type="button" data-money-sort="${esc(metric)}" aria-label="Sort by ${esc(def.label)}">${esc(header)}<span aria-hidden="true">↕</span></button></th>`;
+  }).join("");
+  return `<div class="scorecard-money-panel" data-money-comparison-panel="${esc(key)}" hidden>
+    <p class="scorecard-money-boundary">${esc(boundaryCopy)}</p>
+    <details class="scorecard-money-provenance"><summary>Source dates and coverage</summary><ul>${sourceLinks}</ul><p>${comparison.coverage.rows_with_budget} boards have an adopted-budget fact; ${comparison.coverage.rows_with_payments} have an accepted posted-payment fact. Missing or unestablished facts remain unavailable.</p></details>
+    <div class="scorecard-table-wrap scorecard-money-table-wrap"><table class="scorecard-money-table" data-money-table><thead><tr><th scope="col">Board</th>${headers}</tr></thead><tbody>${tableRows}</tbody></table></div>
+  </div>`;
+}
+
 if (root) {
-  const paths = [...root.querySelectorAll("[data-board-id]")];
+  const paths = [...root.querySelectorAll("path[data-board-id]")];
+  const detailPanel = root.querySelector(".scorecard-detail-panel");
   const details = [...root.querySelectorAll("[data-board-detail]")];
   const rows = [...root.querySelectorAll("tbody tr[id^='board-']")];
   const viewLinks = [...root.querySelectorAll("[data-scorecard-view]")];
   const mapLayerLinks = [...root.querySelectorAll("[data-scorecard-map-layer]")];
   const moneyMapOnly = root.querySelector("[data-money-map-only]");
-  const moneyMapPaths = [...root.querySelectorAll("[data-money-projection]")];
+  const moneyMapData = readEmbeddedJson("scorecard-money-map") || {};
+  const deferredMoneyPanels = readEmbeddedJson("scorecard-money-panels") || {};
+  const scorecardAsOf = root.dataset.scorecardAsOf || "Not measured";
+  const moneyMapPaths = paths.filter((path) => Boolean(moneyMapData[path.dataset.boardId] || path.dataset.moneyProjection));
   const moneyMapFiscalSelect = root.querySelector("[data-money-map-fiscal-select]");
   const moneyFiscalSelect = root.querySelector("[data-money-fiscal-select]");
+  const moneyComparisonRoot = root.querySelector("[data-money-comparison-root]");
   const moneyPanels = [...root.querySelectorAll("[data-money-comparison-panel]")];
-  const moneySortButtons = [...root.querySelectorAll("[data-money-sort]")];
   const defaultBoardId = root.dataset.selectedBoard || paths[0]?.dataset.boardId || "";
   let geographyLookupCache = null;
   let geographyLookupPromise = null;
+
+  function ensureBoardDetail(boardId) {
+    if (!boardId || !detailPanel) return null;
+    const existing = details.find((candidate) => candidate.dataset.boardDetail === boardId);
+    if (existing) return existing;
+    const rowEl = rows.find((candidate) => candidate.id === `board-${boardId}`);
+    if (!rowEl) return null;
+    const template = document.createElement("template");
+    template.innerHTML = renderClientBoardDetailFromRow(boardId, rowEl, scorecardAsOf);
+    const article = template.content.firstElementChild;
+    if (!article) return null;
+    detailPanel.append(article);
+    details.push(article);
+    return article;
+  }
+
+  function ensureBoardDetails(boardIds) {
+    for (const id of boardIds || []) ensureBoardDetail(id);
+  }
+
+  function ensureMoneyPanel(key) {
+    const existing = moneyPanels.find((candidate) => candidate.dataset.moneyComparisonPanel === key);
+    if (existing) return existing;
+    const comparison = deferredMoneyPanels?.[key];
+    if (!comparison || !moneyComparisonRoot) return null;
+    const template = document.createElement("template");
+    template.innerHTML = renderClientMoneyPanel(key, comparison);
+    const panel = template.content.firstElementChild;
+    if (!panel) return null;
+    moneyComparisonRoot.append(panel);
+    moneyPanels.push(panel);
+    return panel;
+  }
 
   function associationsFromEmbeddedOptions() {
     const select = root.querySelector("[data-board-neighborhood-select]");
@@ -79,6 +234,7 @@ if (root) {
   const neighborhoodBinder = mountBoardNeighborhoodDirectory(root, {
     associations: associationsFromEmbeddedOptions(),
     fetchAssociations: loadDirectoryAssociations,
+    ensureBoardDetails,
   });
   if (neighborhoodBinder && root.querySelector("[data-association-state='ready']")) {
     neighborhoodBinder.retryAssociations();
@@ -110,6 +266,7 @@ if (root) {
 
   function applyExactBoardVisibility(boardId) {
     if (!boardId) return;
+    ensureBoardDetail(boardId);
     for (const path of paths) {
       const visible = path.dataset.boardId === boardId;
       path.hidden = !visible;
@@ -155,6 +312,8 @@ if (root) {
   void exactAddressBinder;
 
   function moneyProjection(path, fiscalKey) {
+    const embedded = moneyMapData[path.dataset.boardId];
+    if (embedded) return embedded[fiscalKey] || {};
     try {
       return JSON.parse(path.dataset.moneyProjection || "{}")[fiscalKey] || {};
     } catch {
@@ -193,7 +352,7 @@ if (root) {
   }
 
   function setMoneyFiscal(key) {
-    const panel = moneyPanels.find((candidate) => candidate.dataset.moneyComparisonPanel === key);
+    const panel = ensureMoneyPanel(key);
     if (!panel) return;
     for (const candidate of moneyPanels) candidate.hidden = candidate !== panel;
     if (moneyFiscalSelect) moneyFiscalSelect.value = key;
@@ -230,6 +389,7 @@ if (root) {
   function selectBoard(boardId, { focus = false } = {}) {
     const path = paths.find((candidate) => candidate.dataset.boardId === boardId);
     if (!path || path.hidden) return;
+    ensureBoardDetail(boardId);
     root.dataset.selectedBoard = boardId;
     for (const candidate of paths) {
       const selected = candidate === path;
@@ -281,7 +441,12 @@ if (root) {
   }
   if (moneyMapFiscalSelect) moneyMapFiscalSelect.addEventListener("change", () => setMoneyFiscal(moneyMapFiscalSelect.value));
   if (moneyFiscalSelect) moneyFiscalSelect.addEventListener("change", () => setMoneyFiscal(moneyFiscalSelect.value));
-  for (const button of moneySortButtons) button.addEventListener("click", () => sortMoneyTable(button));
+  if (moneyComparisonRoot) {
+    moneyComparisonRoot.addEventListener("click", (event) => {
+      const button = event.target?.closest?.("[data-money-sort]");
+      if (button) sortMoneyTable(button);
+    });
+  }
 
   const hashBoard = window.location.hash.match(/^#board-(.+)$/)?.[1] || "";
   const hashPath = paths.find((path) => path.dataset.boardId === hashBoard && !path.hidden);
