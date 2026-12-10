@@ -127,6 +127,17 @@ async function main() {
     );
   }
   const acquisition = await acquire(sample.personIds, credential);
+  if (!acquisition.sampleComplete && existsSync(OUTPUTS[0])) {
+    // A refused or failed sample request cannot re-verify the gate either, and
+    // the held graph it would produce carries no memberships. Keep the last
+    // reviewed graph for the same reason as a missing credential above.
+    const statuses = [...new Set((acquisition.request_errors || []).map((row) => row.status || "error"))];
+    throw new Error(
+      `${acquisition.request_errors?.length || 0} of ${sample.personIds.length} Legistar office-record `
+      + `requests failed (${statuses.join(", ")}); retaining the last reviewed committee graph `
+      + "instead of republishing it as held",
+    );
+  }
   const gate = buildCommitteeGateReceipt({
     observedAt: OBSERVED_AT,
     samplePersonIds: sample.personIds,
