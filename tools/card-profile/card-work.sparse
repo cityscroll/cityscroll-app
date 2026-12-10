@@ -242,6 +242,7 @@
 /site/analytics.js
 /site/analytics_surface_taxonomy.mjs
 /site/api.html
+/site/app-shell.css
 /site/app/
 /site/ask_cited_synthesis.mjs
 /site/assertion_inspector.mjs

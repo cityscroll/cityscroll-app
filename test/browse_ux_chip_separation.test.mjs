@@ -14,13 +14,14 @@ import { SITE_SOURCE } from "./helpers/site_source.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const html = readFileSync(join(ROOT, "site/index.html"), "utf8");
+const css = readFileSync(join(ROOT, "site/app-shell.css"), "utf8");
 const i18n = readFileSync(join(ROOT, "site/i18n.js"), "utf8");
 const core = readFileSync(join(ROOT, "site/app/core.mjs"), "utf8");
 const boot = readFileSync(join(ROOT, "site/app/boot.mjs"), "utf8");
 
 function cssRule(selector) {
   const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const match = html.match(new RegExp(`(?:^|\\n)\\s*${escaped}\\{([^}]*)\\}`, "m"));
+  const match = css.match(new RegExp(`(?:^|\\n)\\s*${escaped}\\{([^}]*)\\}`, "m"));
   assert.ok(match, `${selector} CSS rule is present`);
   return match[1].replace(/\s+/g, "");
 }
@@ -40,8 +41,8 @@ test("teaching examples use quiet control styling instead of active-facet pills"
   assert.doesNotMatch(example, /radius-pill|999px/);
 
   assert.match(facet, /border-radius:999px/);
-  assert.match(html, /\.chip\.on\{background:var\(--ink\);color:#fff;border-color:var\(--ink\)\}/);
-  assert.match(html, /\.chip \.ct\{/);
+  assert.match(css, /\.chip\.on\{background:var\(--ink\);color:#fff;border-color:var\(--ink\)\}/);
+  assert.match(css, /\.chip \.ct\{/);
 });
 
 test("interpreted scope remains inert data, not another teaching control", () => {

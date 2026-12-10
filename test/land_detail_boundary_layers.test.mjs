@@ -141,11 +141,14 @@ function pythonPlaywrightChromiumAvailable() {
   return probe.status === 0;
 }
 
-/** Product stylesheet that ships with the Land detail shell (site/index.html). */
+/** Product stylesheet that ships with the Land detail shell (site/index.html -> /app-shell.css). */
 function shippedIndexStylesheet() {
   const html = readFileSync(join(REPO, "site", "index.html"), "utf8");
   const blocks = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map((match) => match[1]);
-  assert.ok(blocks.length >= 1, "site/index.html must ship at least one stylesheet block");
+  if (html.includes('href="/app-shell.css"')) {
+    blocks.push(readFileSync(join(REPO, "site", "app-shell.css"), "utf8"));
+  }
+  assert.ok(blocks.length >= 1, "site/index.html must ship at least one stylesheet block or link /app-shell.css");
   return blocks.join("\n");
 }
 

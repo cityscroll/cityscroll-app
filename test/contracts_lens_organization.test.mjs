@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const html = readFileSync(new URL("../site/index.html", import.meta.url), "utf8");
+const appCss = readFileSync(new URL("../site/app-shell.css", import.meta.url), "utf8");
 const moneySource = readFileSync(new URL("../site/app/money-list.mjs", import.meta.url), "utf8");
 
 function extractFunction(source, name) {
@@ -83,10 +84,10 @@ test("Contracts reserves token-based space only for its asynchronous primary fac
   assert.match(moneySection, /class="nlbox ask-cityscroll"/);
   assert.match(moneySection, /class="money-method-slot"[\s\S]*?id="money-method-primary"/);
   assert.match(
-    html,
+    appCss,
     /\.ask-cityscroll\{padding:0;box-shadow:none\}[\s\S]*?\.money-method-slot\{min-height:calc\(var\(--space-8\) \+ var\(--space-5\) \+ var\(--space-1\)\)\}/,
   );
-  assert.doesNotMatch(html, /\.money-nlbox\{/);
+  assert.doesNotMatch(appCss, /\.money-nlbox\{/);
 });
 
 test("Contracts initial and zero-result detail states stay quiet", () => {
@@ -98,9 +99,9 @@ test("Contracts initial and zero-result detail states stay quiet", () => {
 });
 
 test("shared lens chrome consumes design-language tokens", () => {
-  const start = html.indexOf(".lens-intro{");
-  const end = html.indexOf("/* Small-multiples collapse", start);
-  const css = html.slice(start, end);
+  const start = appCss.indexOf(".lens-intro{");
+  const end = appCss.indexOf("/* Small-multiples collapse", start);
+  const css = appCss.slice(start, end);
   assert.match(css, /var\(--color-action\)/);
   assert.match(css, /var\(--color-surface\)/);
   assert.match(css, /var\(--space-3\)/);

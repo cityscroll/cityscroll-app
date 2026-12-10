@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const html = readFileSync(new URL("../site/index.html", import.meta.url), "utf8");
+const appCss = readFileSync(new URL("../site/app-shell.css", import.meta.url), "utf8");
 const feedSource = readFileSync(new URL("../site/app/feed-actions.mjs", import.meta.url), "utf8");
 const meetingsCardFactsSource = readFileSync(new URL("../site/meetings_card_facts.mjs", import.meta.url), "utf8");
 const meetingsSource = readFileSync(new URL("../site/app/meetings.mjs", import.meta.url), "utf8");
@@ -169,9 +170,9 @@ test("Meeting cards consume the shared interaction grammar without duplicating n
 });
 
 test("Meetings lens chrome consumes the shared design-language tokens", () => {
-  const start = html.indexOf("/* Meetings lens template */");
-  const end = html.indexOf("/* Map exploration", start);
-  const css = html.slice(start, end);
+  const start = appCss.indexOf("/* Meetings lens template */");
+  const end = appCss.indexOf("/* Map exploration", start);
+  const css = appCss.slice(start, end);
   assert.match(css, /var\(--color-action\)/);
   assert.match(css, /var\(--color-surface\)/);
   assert.match(css, /var\(--space-3\)/);

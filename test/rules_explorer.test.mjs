@@ -37,6 +37,7 @@ import { buildRulemakingLifecycleReportTarget } from "../site/report_issue.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const RULES_APP_SOURCE = readFileSync(join(ROOT, "site/app/rules.mjs"), "utf8");
+const APP_SHELL_CSS = readFileSync(join(ROOT, "site/app-shell.css"), "utf8");
 const CURRENT_UNSTAGED = JSON.parse(readFileSync(
   join(ROOT, "test/fixtures/rules_stage/20260728026.json"),
   "utf8",
@@ -562,7 +563,7 @@ test("public Rules domain presents chain membership as an ordinary facet", () =>
   assert.match(index, /rules-stage-facets/);
   assert.match(index, /rules-stage-unmatched/);
   assert.match(index, /aria-pressed=/);
-  assert.match(index, /#rulesprocessrail \.chip\[aria-pressed="true"\]/);
+  assert.match(index + "\n" + APP_SHELL_CSS, /#rulesprocessrail \.chip\[aria-pressed="true"\]/);
   assert.match(index, /function rulesExplorerCardHTML/);
   assert.match(index, /buildRulesExplorerEntries/);
   assert.match(index, /rulesProcessSel/);

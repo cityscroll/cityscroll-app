@@ -56,6 +56,9 @@ def main() -> int:
             failures.append(f"{path.relative_to(ROOT)}: legacy palette values {', '.join(values)}")
 
     application_css = (SITE / "index.html").read_text(encoding="utf-8")
+    app_shell_css_path = SITE / "app-shell.css"
+    if app_shell_css_path.exists():
+        application_css += "\n" + app_shell_css_path.read_text(encoding="utf-8")
     for selector in SECONDARY_VIEW_SELECTORS:
         rule = re.search(rf"{re.escape(selector)}[^{{]*\{{([^}}]+)\}}", application_css)
         if not rule:

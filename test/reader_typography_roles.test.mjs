@@ -46,56 +46,60 @@ test("typography browser case asserts zoom and long-title usability", () => {
 
 test("homepage control roles drop Georgia and share reading tokens", () => {
   const home = read("site/index.html");
+  const shellCss = read("site/app-shell.css");
   assert.match(home, /<link rel="stylesheet" href="brand\.css">/);
+  assert.match(home, /<link rel="stylesheet" href="\/app-shell\.css">/);
   assert.ok(
     home.indexOf('<link rel="stylesheet" href="brand.css">')
-      < home.indexOf("<style>"),
+      < home.indexOf('<link rel="stylesheet" href="/app-shell.css">'),
     "brand.css must load before page-local rules that consume type tokens",
   );
   assert.match(
-    home,
+    shellCss,
     /--lang-font-stack:\s*var\(--font-reading/,
   );
-  assert.doesNotMatch(home, /--lang-font-stack:\s*inherit/);
+  assert.doesNotMatch(shellCss, /--lang-font-stack:\s*inherit/);
   assert.match(
-    home,
+    shellCss,
     /body\{[^}]*font:17px\/1\.55 var\(--font-body,"Noto Sans","Helvetica Neue",Arial,system-ui,sans-serif\)/,
   );
   assert.match(
-    home,
+    shellCss,
     /\.home-topic-form label\{[^}]*font:700 13px\/1\.3 var\(--font-label\)/,
   );
   assert.match(
-    home,
+    shellCss,
     /\.home-topic-form input\{[^}]*font:16px\/1\.3 var\(--font-body\)/,
   );
   assert.match(
-    home,
+    shellCss,
     /\.home-topic-form button\{[^}]*font:700 14px\/1\.2 var\(--font-interface\)/,
   );
   assert.match(
-    home,
+    shellCss,
     /\.field label\{[^}]*font:600 11px\/1 var\(--font-label\)/,
   );
   assert.match(
-    home,
+    shellCss,
     /select,input\[type=text\],input\[type=email\]\{[^}]*font:15px\/1\.3 var\(--font-body\)/,
   );
   assert.match(
-    home,
+    shellCss,
     /(?<!mini)button\{[^}]*font:600 14px\/1 var\(--font-interface\)/,
   );
   assert.doesNotMatch(
-    home,
+    shellCss,
     /select,input\[type=text\],input\[type=email\]\{[^}]*Georgia/,
   );
 });
 
 test("search document mirrors the same control-role assignments", () => {
   const search = read("site/search/index.html");
-  assert.match(search, /select,input\[type=text\],input\[type=email\]\{[^}]*font:15px\/1\.3 var\(--font-body\)/);
-  assert.match(search, /\.home-topic-form button\{[^}]*var\(--font-interface\)/);
-  assert.doesNotMatch(search, /select,input\[type=text\],input\[type=email\]\{[^}]*Georgia/);
+  const shellCss = read("site/app-shell.css");
+  assert.match(search, /<link rel="stylesheet" href="\/app-shell\.css">/);
+  assert.match(shellCss, /select,input\[type=text\],input\[type=email\]\{[^}]*font:15px\/1\.3 var\(--font-body\)/);
+  assert.match(shellCss, /\.home-topic-form button\{[^}]*var\(--font-interface\)/);
+  assert.doesNotMatch(shellCss, /select,input\[type=text\],input\[type=email\]\{[^}]*Georgia/);
 });
 
 test("civic documents inherit control fonts from the reading body role", () => {

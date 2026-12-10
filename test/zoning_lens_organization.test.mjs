@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const html = readFileSync(new URL("../site/index.html", import.meta.url), "utf8");
+const appCss = readFileSync(new URL("../site/app-shell.css", import.meta.url), "utf8");
 const landSource = readFileSync(new URL("../site/app/land.mjs", import.meta.url), "utf8");
 
 function extractFunction(source, name) {
@@ -87,9 +88,9 @@ test("Zoning hides the detail surface until a published project is selected", ()
 });
 
 test("Zoning lens chrome consumes the shared design-language tokens", () => {
-  const start = html.indexOf("/* Zoning lens template */");
-  const end = html.indexOf("/* Map exploration", start);
-  const css = html.slice(start, end);
+  const start = appCss.indexOf("/* Zoning lens template */");
+  const end = appCss.indexOf("/* Map exploration", start);
+  const css = appCss.slice(start, end);
   assert.match(css, /var\(--color-action\)/);
   assert.match(css, /var\(--color-surface\)/);
   assert.match(css, /var\(--space-3\)/);

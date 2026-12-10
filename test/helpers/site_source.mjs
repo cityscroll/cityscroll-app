@@ -53,6 +53,7 @@ export const SHARED_SOURCE_MODULES = [
 
 export function readSiteSource() {
   const html = readFileSync(new URL("../../site/index.html", import.meta.url), "utf8");
+  const appShellCss = readFileSync(new URL("../../site/app-shell.css", import.meta.url), "utf8");
   const modules = SITE_MODULES.map((name) =>
     readFileSync(new URL(`../../site/app/${name}`, import.meta.url), "utf8"),
   );
@@ -65,7 +66,7 @@ export function readSiteSource() {
   const shared = SHARED_SOURCE_MODULES.map((name) =>
     readFileSync(new URL(`../../site/${name}`, import.meta.url), "utf8"),
   );
-  return [html, ...modules, ...sourceOnly, listPivots, ...shared].join("\n");
+  return [html, appShellCss, ...modules, ...sourceOnly, listPivots, ...shared].join("\n");
 }
 
 export const SITE_SOURCE = readSiteSource();

@@ -107,7 +107,7 @@ test("T3 UI helpers render related panel and site wires fillContext", () => {
   // Client module must not import outside site/ (static origin cannot serve warehouse/).
   const clientMod = readFileSync(new URL("../site/attachment_related.mjs", import.meta.url), "utf8");
   assert.ok(!clientMod.includes("warehouse/"), "client related module must stay inside site/");
-  const indexCss = readFileSync(new URL("../site/index.html", import.meta.url), "utf8");
+  const indexCss = readFileSync(new URL("../site/app-shell.css", import.meta.url), "utf8");
   assert.match(indexCss, /\.attachment-related\b/);
   const i18n = readFileSync(new URL("../site/i18n.js", import.meta.url), "utf8");
   assert.match(i18n, /notice_attachment_related_heading/);
