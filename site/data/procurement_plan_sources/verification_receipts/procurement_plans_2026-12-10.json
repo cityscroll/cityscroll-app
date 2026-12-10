@@ -1,0 +1,285 @@
+{
+  "schema": "cityscroll.procurement_plans.receipt.v1",
+  "proof_scope": "production_materialization",
+  "production_data_claimed": true,
+  "observed_at": "2026-12-10T18:02:59Z",
+  "fiscal_year": 2027,
+  "mode": "live",
+  "sources": {
+    "ll63_index": "https://www.nyc.gov/site/mocs/resources/standard-prof-services-ll63.page",
+    "ll1_index": "https://www.nyc.gov/site/mocs/resources/m-wbe-ll1.page",
+    "capital_projects_dashboard": "https://data.cityofnewyork.us/d/fb86-vt7u"
+  },
+  "collection": {
+    "host_side": true,
+    "checkpointed": true,
+    "conditional_get": true,
+    "polite_min_delay_seconds": 1.2,
+    "user_agent": "Mozilla/5.0 (compatible; CityScrollProcurementPlans/1.0; +https://cityscroll.org; official procurement-plan materialization)",
+    "retry_on_403": false,
+    "source_files": 137,
+    "source_file_counts": {
+      "mocs_ll63": 102,
+      "mocs_ll1": 32,
+      "capital_projects_dashboard": 1
+    }
+  },
+  "normalization": {
+    "mocs_plan_rows": 11829,
+    "capital_project_rows": 50000,
+    "fields": [
+      "agency",
+      "description",
+      "procurement_method",
+      "industry",
+      "term_start",
+      "term_end",
+      "quarter",
+      "budget",
+      "published_identifiers"
+    ],
+    "honest_absent": true
+  },
+  "bridge_targets": {
+    "city_record": {
+      "rows": 8870,
+      "sha256": "2eaec3ef355a5e41602e73f0def6c79b3b22b0803c40b016eca95cf8177602d0"
+    },
+    "passport_contracts": {
+      "rows": 63711,
+      "sha256": "14d49338beb551f6e4d66f5db26e1fb9291d7b2b450b5efc2a0a22bc7d8e43c7",
+      "malformed_rows_skipped": 12
+    },
+    "passport_rfx": {
+      "rows": 12712,
+      "sha256": "be05fb9b2f0f7e2354be837f5298163f352640b9d601af0f8866808bdd4e0c50",
+      "malformed_rows_skipped": 20
+    }
+  },
+  "join_measurement": {
+    "sample": {
+      "method": "identifier_bearing_plan_sample",
+      "size_per_plan_source": 100,
+      "modern_target_start": "2025-01-01",
+      "sort_key": "source_record_id ASC",
+      "denominator_policy": "joinable_candidate_rows",
+      "join_strategies": [
+        "exact",
+        "pin_strip_suffix",
+        "pin_prefix_of_epin",
+        "epin_prefix_of_pin",
+        "agency_title_time_reviewed"
+      ],
+      "product_join_reuse": "worker/src/lib/passport_join.mjs"
+    },
+    "usefulness_threshold": 0.3,
+    "precision_threshold": 0.95,
+    "paths": {
+      "mocs_ll63_to_city_record": {
+        "joined": 21,
+        "total": 100,
+        "rate": 0.21,
+        "candidates": 55,
+        "review_complete": true,
+        "unreviewed_candidates": 0,
+        "precision": 1.0,
+        "precision_threshold": 0.95,
+        "precision_ok": true,
+        "method_counts": {
+          "pin_prefix_of_epin": 55
+        },
+        "materialize": false,
+        "sample_method": "identifier_bearing",
+        "contrast_fixed_sorted": null,
+        "verdict": "Stop: below usefulness/precision threshold or review incomplete; no edges materialize."
+      },
+      "mocs_ll63_to_passport": {
+        "joined": 97,
+        "total": 100,
+        "rate": 0.97,
+        "candidates": 404,
+        "review_complete": true,
+        "unreviewed_candidates": 0,
+        "precision": 1.0,
+        "precision_threshold": 0.95,
+        "precision_ok": true,
+        "method_counts": {
+          "deterministic_identifier": 98,
+          "pin_prefix_of_epin": 306
+        },
+        "materialize": true,
+        "sample_method": "identifier_bearing",
+        "contrast_fixed_sorted": null,
+        "verdict": "Above usefulness and precision thresholds; reviewed edges may materialize."
+      },
+      "mocs_ll1_to_city_record": {
+        "joined": 0,
+        "total": 3,
+        "rate": 0.0,
+        "candidates": 0,
+        "review_complete": true,
+        "unreviewed_candidates": 0,
+        "precision": 1.0,
+        "precision_threshold": 0.95,
+        "precision_ok": true,
+        "method_counts": {},
+        "materialize": false,
+        "sample_method": "identifier_bearing",
+        "contrast_fixed_sorted": null,
+        "verdict": "Stop: below usefulness/precision threshold or review incomplete; no edges materialize."
+      },
+      "mocs_ll1_to_passport": {
+        "joined": 3,
+        "total": 3,
+        "rate": 1.0,
+        "candidates": 9,
+        "review_complete": true,
+        "unreviewed_candidates": 0,
+        "precision": 1.0,
+        "precision_threshold": 0.95,
+        "precision_ok": true,
+        "method_counts": {
+          "deterministic_identifier": 8,
+          "pin_prefix_of_epin": 1
+        },
+        "materialize": true,
+        "sample_method": "identifier_bearing",
+        "contrast_fixed_sorted": null,
+        "verdict": "Above usefulness and precision thresholds; reviewed edges may materialize."
+      },
+      "capital_projects_dashboard_to_city_record": {
+        "joined": 0,
+        "total": 100,
+        "rate": 0.0,
+        "candidates": 0,
+        "review_complete": true,
+        "unreviewed_candidates": 0,
+        "precision": 1.0,
+        "precision_threshold": 0.95,
+        "precision_ok": true,
+        "method_counts": {},
+        "materialize": false,
+        "sample_method": "identifier_bearing",
+        "contrast_fixed_sorted": null,
+        "verdict": "Stop: below usefulness/precision threshold or review incomplete; no edges materialize."
+      },
+      "capital_projects_dashboard_to_passport": {
+        "joined": 0,
+        "total": 100,
+        "rate": 0.0,
+        "candidates": 0,
+        "review_complete": true,
+        "unreviewed_candidates": 0,
+        "precision": 1.0,
+        "precision_threshold": 0.95,
+        "precision_ok": true,
+        "method_counts": {},
+        "materialize": false,
+        "sample_method": "identifier_bearing",
+        "contrast_fixed_sorted": null,
+        "verdict": "Stop: below usefulness/precision threshold or review incomplete; no edges materialize."
+      }
+    },
+    "false_positive_review": {
+      "reviewed": 0,
+      "accepted": 0,
+      "false_positives": 0,
+      "unreviewed": 0,
+      "cases": [],
+      "rubric": "Agency+title+time candidates require an explicit label. Deterministic product identifier strategies (exact, strip-suffix, pin_prefix_of_epin, epin_prefix_of_pin with rest_ok tails) auto-accept without title similarity."
+    }
+  },
+  "warehouse": {
+    "catalog": "warehouse/duckdb/cityscroll.duckdb",
+    "tables": [
+      "mocs_procurement_plan_files",
+      "mocs_procurement_plans",
+      "capital_projects_dashboard",
+      "procurement_plan_bridge_edges"
+    ],
+    "single_job_lock": true,
+    "headroom_gate": true,
+    "duckdb_threads": 1,
+    "headroom_status": "ok"
+  },
+  "payload_contract": {
+    "schema": "cityscroll.procurement_planning.manifest.v1",
+    "path": "site/data/procurement_planning_payload.json",
+    "schema_path": "site/data/procurement_planning_manifest.schema.json",
+    "shard_schema": "cityscroll.procurement_planning.shard.v1",
+    "shard_directory": "site/data/procurement_planning_payload",
+    "max_shard_bytes": 20971520,
+    "collections": {
+      "plans": {
+        "rows": 11829,
+        "shards": [
+          {
+            "path": "site/data/procurement_planning_payload/plans-000.json",
+            "rows": 10000,
+            "bytes": 8599069,
+            "sha256": "02df49f0275a98babbbb97db810262f19ea59c7b195bfe68bf577ecd6eee5b64"
+          },
+          {
+            "path": "site/data/procurement_planning_payload/plans-001.json",
+            "rows": 1829,
+            "bytes": 1937393,
+            "sha256": "c2cd9e0d63e52226b988726b57dee19e7c9fd491c9e6aeadaf14339e37d587f8"
+          }
+        ]
+      },
+      "capital_projects": {
+        "rows": 50000,
+        "shards": [
+          {
+            "path": "site/data/procurement_planning_payload/capital-projects-000.json",
+            "rows": 10000,
+            "bytes": 10843487,
+            "sha256": "b4ae0af8b41ea59429aa2f4e79e918672008c478453944ab124c2564929a5378"
+          },
+          {
+            "path": "site/data/procurement_planning_payload/capital-projects-001.json",
+            "rows": 10000,
+            "bytes": 10765262,
+            "sha256": "10783c4338ad098b65c1a12a742f6f235300f8b44fa4c0e581a046606d4e88b3"
+          },
+          {
+            "path": "site/data/procurement_planning_payload/capital-projects-002.json",
+            "rows": 10000,
+            "bytes": 10595771,
+            "sha256": "249cd27033dbe820dde4c695a7ab4dbadeb3cefae4e92611e9b57d76122761e1"
+          },
+          {
+            "path": "site/data/procurement_planning_payload/capital-projects-003.json",
+            "rows": 10000,
+            "bytes": 10658593,
+            "sha256": "710d13887db5eeb432b2658897f65d92ef50fd5395ef7a6f1f187ed8b74b4008"
+          },
+          {
+            "path": "site/data/procurement_planning_payload/capital-projects-004.json",
+            "rows": 10000,
+            "bytes": 10619673,
+            "sha256": "0ac83d5a0fc708c9e46aa2505d98bbd4bd346202e984a6e89c6a869c2d65f429"
+          }
+        ]
+      },
+      "bridge_edges": {
+        "rows": 413,
+        "shards": [
+          {
+            "path": "site/data/procurement_planning_payload/bridge-edges-000.json",
+            "rows": 413,
+            "bytes": 201259,
+            "sha256": "8ef2fd01bd564ca9a809c6fa25c29bc07bd09c1099718883c94616352e0a302a"
+          }
+        ]
+      }
+    },
+    "thread_lookup_path": "site/data/procurement_planning_thread_lookup.json",
+    "reader_surface_included": false,
+    "unmatched_rows_remain_unmatched": true,
+    "infer_budget_from_agency_total": false,
+    "production_materialized": true,
+    "production_bridge_edges": 413,
+    "fixture_bridge_edges": 0
+  }
+}

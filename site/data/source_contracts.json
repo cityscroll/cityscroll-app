@@ -2699,7 +2699,7 @@
         "quarter"
       ],
       "publisher_cadence": "Annual plans with in-year agency spreadsheet updates",
-      "product_freshness": "The FY2027 production snapshot contains 8,962 normalized rows from 102 workbooks. Re-run after in-year agency workbook updates. The old egea-b8r5 and whpb-ebtd IDs remain retired and are not queried.",
+      "product_freshness": "The FY2027 production snapshot contains 8,997 normalized rows from 102 workbooks. Re-run after in-year agency workbook updates. The old egea-b8r5 and whpb-ebtd IDs remain retired and are not queried.",
       "used_for": "Committed cityscroll.procurement_planning.v1 source rows. Identifier-bearing plan\u2192PASSPort prefix join re-measured 2026-08-11 clears usefulness and precision; receipt-backed bridge edges feed the Money planning phase. Capital paths remain stopped.",
       "join_keys": [
         "published PIN/EPIN when present",
