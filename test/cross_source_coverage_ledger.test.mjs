@@ -126,7 +126,7 @@ test("checked-no-match stays a snapshot miss and carries vintage plus denominato
   assert.match(html, /No exact match in this lookup/);
   assert.match(html, /1516 in City Record award notices in this snapshot/);
   assert.match(html, /snapshot miss/);
-  assert.match(html, /matched by exact PIN/);
+  assert.match(html, /lookup: exact_pin/);
   assert.doesNotMatch(html, /not_applicable/);
   assert.doesNotMatch(html, /does not exist/);
 });

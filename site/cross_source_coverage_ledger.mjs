@@ -458,23 +458,12 @@ function rateHtml(coverage) {
   return `<p class="cross-source-coverage-rate" data-coverage-scope="${esc(coverage.scope)}">Importer coverage: ${esc(coverage.covered)} of ${esc(coverage.total)} ${esc(coverage.population)} (${esc(percent)}) as of ${esc(coverage.vintage)}.${esc(partial)}</p>`;
 }
 
-function humanizeLookupBasis(value) {
-  const raw = text(value);
-  if (!raw || raw === "not_applicable" || raw === "none") return null;
-  const known = {
-    exact_pin: "exact PIN",
-    exact_id: "exact ID",
-    pin_family: "PIN family",
-    contract_id: "contract ID",
-  };
-  return known[raw] || raw.replace(/_/g, " ");
-}
-
 function sourceMeta(source) {
-  const basis = humanizeLookupBasis(source.lookup_basis);
+  const rawBasis = text(source.lookup_basis);
+  const basis = rawBasis && rawBasis !== "not_applicable" && rawBasis !== "none" ? rawBasis : null;
   const parts = [
-    source.lookup_as_of ? `checked ${source.lookup_as_of}` : null,
-    basis ? `matched by ${basis}` : null,
+    source.lookup_as_of ? `lookup as of ${source.lookup_as_of}` : null,
+    basis ? `lookup: ${basis}` : null,
     source.denominator != null && source.population
       ? `${source.denominator} in ${source.population}`
       : (source.vintage ? ["Source snapshot", source.vintage].join(" ") : null),
