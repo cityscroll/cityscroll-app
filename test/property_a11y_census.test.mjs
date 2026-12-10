@@ -29,6 +29,42 @@ test("City Record census retries transient service failures", async () => {
   assert.deepEqual(delays, [250, 500]);
 });
 
+test("City Record census retries transient network and body-read failures", async () => {
+  let calls = 0;
+  const delays = [];
+  const result = await fetchCorpus({}, {
+    fetchImpl: async () => {
+      calls += 1;
+      if (calls === 1) throw new TypeError("fetch failed");
+      if (calls === 2) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => { throw new TypeError("terminated"); },
+        };
+      }
+      return { ok: true, status: 200, json: async () => [{ request_id: "network-retry-proof" }] };
+    },
+    sleep: async (milliseconds) => { delays.push(milliseconds); },
+  });
+  assert.deepEqual(result.rows, [{ request_id: "network-retry-proof" }]);
+  assert.deepEqual(delays, [250, 500]);
+  assert.equal(calls, 3);
+});
+
+test("City Record census surfaces attempt count when network failures exhaust retries", async () => {
+  const delays = [];
+  await assert.rejects(
+    fetchCorpus({}, {
+      attempts: 3,
+      fetchImpl: async () => { throw new TypeError("fetch failed"); },
+      sleep: async (milliseconds) => { delays.push(milliseconds); },
+    }),
+    /network failure after 3 attempts: fetch failed/,
+  );
+  assert.deepEqual(delays, [250, 500]);
+});
+
 test("City Record census does not retry permanent request failures", async () => {
   let requests = 0;
   await assert.rejects(
