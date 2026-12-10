@@ -47,7 +47,7 @@ test("static gate inventories temporary first-party reads as exact debt", () => 
   assert.equal(findings[0].origin, "first-party:temporary-debt");
 });
 
-test("debt ratchet requires an exact callsite and rejects stale allowances", () => {
+test("debt ratchet matches by path + call signature (resilient to line shifts) and rejects new or stale allowances", () => {
   const finding = {
     path: "site/app/example.mjs",
     line: 2,
@@ -66,10 +66,20 @@ test("debt ratchet requires an exact callsite and rejects stale allowances", () 
   };
   const debt = { schema_version: 1, generated_at: "2026-08-01", expires_on: "2026-08-20", entries: [entry] };
   assert.equal(evaluateDebt([finding], debt, policy, { today: "2026-08-15" }).approved.length, 1);
-  const moved = { ...finding, line: 3 };
-  const report = evaluateDebt([moved], debt, policy, { today: "2026-08-15" });
-  assert.deepEqual(report.unapproved, [moved]);
-  assert.deepEqual(report.stale_debt, [entry]);
+  // Line shifts above a debt call do not break CI when path + signature + origin match.
+  const moved = { ...finding, line: 12 };
+  const movedReport = evaluateDebt([moved], debt, policy, { today: "2026-08-15" });
+  assert.deepEqual(movedReport.unapproved, []);
+  assert.deepEqual(movedReport.stale_debt, []);
+  assert.equal(movedReport.approved.length, 1);
+  // A different signature or extra duplicate call still fails closed, and missing calls flag stale debt.
+  const changed = { ...finding, call_signature: "fetch(OTHER_SODA)" };
+  const changedReport = evaluateDebt([changed], debt, policy, { today: "2026-08-15" });
+  assert.deepEqual(changedReport.unapproved, [changed]);
+  assert.deepEqual(changedReport.stale_debt, [entry]);
+  const duplicateReport = evaluateDebt([finding, moved], debt, policy, { today: "2026-08-15" });
+  assert.equal(duplicateReport.approved.length, 1);
+  assert.deepEqual(duplicateReport.unapproved, [moved]);
 });
 
 test("a debt expiring today passes today but fails one day later", async () => {
@@ -105,12 +115,12 @@ test("the CLI warns when the manifest has fewer than seven days remaining", () =
     encoding: "utf8",
     env: {
       ...process.env,
-      CITYSCROLL_TEST_TIME_PIN: "2026-12-06T00:00:00.000Z",
+      CITYSCROLL_TEST_TIME_PIN: "2027-01-03T00:00:00.000Z",
       NODE_OPTIONS: `--import=${preload}`,
     },
   });
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /warning: no-live debt manifest expires in 6 day\(s\) on 2026-12-12/);
+  assert.match(result.stdout, /warning: no-live debt manifest expires in 6 day\(s\) on 2027-01-09/);
 });
 
 test("the repository debt manifest expires under the shared clock one day after its date", async () => {

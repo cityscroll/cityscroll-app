@@ -245,7 +245,7 @@ export function analyzeResidentSources(sources, policy) {
 }
 
 function debtIdentity(item) {
-  return [item.path, item.line, item.call_signature, item.origin, item.route || ""].join("\n");
+  return [item.path, normalizeSignature(item.call_signature), item.origin, item.route || ""].join("\n");
 }
 
 export function evaluateDebt(findings, debt, policy, { today = todayISO() } = {}) {
@@ -258,22 +258,39 @@ export function evaluateDebt(findings, debt, policy, { today = todayISO() } = {}
   assert.ok(expires - generated <= maxMs, `debt manifest may cover at most ${policy.temporary_debt_max_days} days`);
   assert.ok(today <= debt.expires_on, `no-live debt manifest expired on ${debt.expires_on}`);
   const remainingDays = Math.floor((expires - Date.parse(`${today}T00:00:00Z`)) / 86400000);
-  const findingById = new Map(findings.map((item) => [debtIdentity(item), item]));
-  const debtById = new Map();
+  const seenIds = new Set();
+  const debtBuckets = new Map();
   for (const entry of debt.entries) {
-    for (const key of ["id", "surface", "path", "line", "call_signature", "origin", "route", "owner", "migration_card", "reason", "expires_on"]) {
+    for (const key of ["id", "surface", "path", "call_signature", "origin", "route", "owner", "migration_card", "reason", "expires_on"]) {
       assert.notEqual(entry[key], undefined, `debt entry ${entry.id || "<unknown>"} is missing ${key}`);
     }
     assert.ok(!String(entry.path).includes("*"), `debt entry ${entry.id} may not use wildcards`);
     assert.ok(entry.expires_on <= debt.expires_on, `debt entry ${entry.id} exceeds manifest expiry`);
+    assert.ok(!seenIds.has(entry.id), `duplicate debt entry id ${entry.id}`);
+    seenIds.add(entry.id);
     const identity = debtIdentity(entry);
-    assert.ok(!debtById.has(identity), `duplicate debt entry ${entry.id}`);
-    debtById.set(identity, entry);
+    if (!debtBuckets.has(identity)) debtBuckets.set(identity, []);
+    debtBuckets.get(identity).push(entry);
+  }
+  const approved = [];
+  const unapproved = [];
+  for (const item of findings) {
+    const bucket = debtBuckets.get(debtIdentity(item));
+    if (bucket && bucket.length > 0) {
+      bucket.shift();
+      approved.push(item);
+    } else {
+      unapproved.push(item);
+    }
+  }
+  const stale_debt = [];
+  for (const remaining of debtBuckets.values()) {
+    for (const entry of remaining) stale_debt.push(entry);
   }
   return {
-    unapproved: findings.filter((item) => !debtById.has(debtIdentity(item))),
-    stale_debt: debt.entries.filter((item) => !findingById.has(debtIdentity(item))),
-    approved: findings.filter((item) => debtById.has(debtIdentity(item))),
+    unapproved,
+    stale_debt,
+    approved,
     remaining_days: remainingDays,
   };
 }
