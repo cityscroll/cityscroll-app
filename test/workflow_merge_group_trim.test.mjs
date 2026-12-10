@@ -91,21 +91,23 @@ test("guardrail-1 CI jobs do not skip on merge_group", () => {
   assert.match(read("test/pages_bundle_node_builtins.test.mjs"), /Pages Function import graph/);
 });
 
-test("home-path-leak and architecture workflows run on merge_group while non-required time-travel runs on main/schedule", () => {
+test("non-required time-travel, home-path-leak, and architecture workflows stay off merge_group", () => {
   const timeTravel = read(".github/workflows/time-travel.yml");
   const homePath = read(".github/workflows/no-home-path-leak.yml");
   const architecture = read(".github/workflows/architecture-reconciliation.yml");
   assert.doesNotMatch(timeTravel, /^  pull_request:\s*$/m);
   assert.doesNotMatch(timeTravel, /^  merge_group:\s*$/m);
   assert.match(timeTravel, /^  push:\s*$/m);
-  assert.match(homePath, /^  merge_group:\s*$/m);
-  assert.match(architecture, /^  merge_group:\s*$/m);
+  assert.doesNotMatch(homePath, /^  merge_group:\s*$/m);
+  assert.match(homePath, /^  pull_request:\s*$/m);
+  assert.doesNotMatch(architecture, /^  merge_group:\s*$/m);
+  assert.match(architecture, /^  pull_request:\s*$/m);
   assert.match(timeTravel, /name:\s*Time-travel \(\$\{\{ matrix\.family \}\}, \+\$\{\{ matrix\.shift \}\}d\)/);
   assert.match(homePath, /name:\s*Reject absolute home paths/);
   assert.match(architecture, /name:\s*Reconcile architecture evidence/);
 });
 
-test("time-travel drops pull_request and merge_group for main/daily sweep and home-path-leak push stays main-only", () => {
+test("time-travel drops pull_request and merge_group and home-path-leak stays PR plus main push", () => {
   const timeTravel = read(".github/workflows/time-travel.yml");
   const homePath = read(".github/workflows/no-home-path-leak.yml");
 
@@ -123,15 +125,14 @@ test("time-travel drops pull_request and merge_group for main/daily sweep and ho
   ]);
   assert.doesNotMatch(timeTravelTriggers[1], /pull_request|merge_group/);
 
-  // Pull-request and merge-group runs stay; push runs are limited to main so
-  // automation-branch churn no longer spawns single-job runs.
+  // Pull-request and main push runs stay; non-required merge_group runs are
+  // dropped to avoid redundant full-tree checkouts on every queued train.
   const homePathTriggers = homePath.match(/^on:\n([\s\S]*?)\n\nconcurrency:/m);
   assert.ok(homePathTriggers, "home-path-leak trigger block is present");
   assert.deepEqual(homePathTriggers[1].split("\n"), [
     "  push:",
     "    branches: [main]",
     "  pull_request:",
-    "  merge_group:",
   ]);
 });
 

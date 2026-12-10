@@ -12,6 +12,7 @@ import assert from "node:assert/strict";
 import {
   existsSync,
   mkdirSync,
+  readdirSync,
   readFileSync,
   writeFileSync,
 } from "node:fs";
@@ -1400,4 +1401,40 @@ test("neighborhood publication A5 [verification] ID/role parity receipt and venu
   });
   assert.equal(negativeReceipt.after.anchors.cb15_sept29.venue_nta2020, null);
   assert.notEqual(negativeReceipt.after.anchors.cb15_sept29.venue_nta2020, "BK1503");
+});
+
+test("activateMeetingGeographyBackfill prunes superseded refresh-* directories while keeping active and previous", () => {
+  withTempDirSync("meeting-geography-backfill-prune-", (dir) => {
+    const publicDir = path.join(dir, "meeting-geography-backfill");
+    const activate = (generation, builtAt) => activateMeetingGeographyBackfill({
+      publicDir,
+      generation,
+      manifest: {
+        schema: "cityscroll.meeting_geography_backfill_manifest.v1",
+        generation,
+        built_at: builtAt,
+      },
+      outcomesDocument: {
+        schema: "cityscroll.meeting_geography_backfill_outcomes.v1",
+        generation,
+        built_at: builtAt,
+        outcomes: [],
+      },
+    });
+    activate("refresh-000000000001", "2026-12-08T00:00:00.000Z");
+    activate("refresh-000000000002", "2026-12-09T00:00:00.000Z");
+    assert.equal(existsSync(path.join(publicDir, "refresh-000000000001")), true);
+    assert.equal(existsSync(path.join(publicDir, "refresh-000000000002")), true);
+
+    activate("refresh-000000000003", "2026-12-10T00:00:00.000Z");
+    assert.equal(existsSync(path.join(publicDir, "refresh-000000000001")), false, "oldest superseded refresh dir must be pruned");
+    assert.equal(existsSync(path.join(publicDir, "refresh-000000000002")), true, "previous generation stays for rollback");
+    assert.equal(existsSync(path.join(publicDir, "refresh-000000000003")), true, "active generation stays");
+  });
+
+  // Tracked tree invariant: at most 2 refresh-* directories remain under site/data/meeting-geography-backfill.
+  const trackedDir = path.join(ROOT, "site/data/meeting-geography-backfill");
+  const refreshDirs = readdirSync(trackedDir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && entry.name.startsWith("refresh-"));
+  assert.ok(refreshDirs.length <= 2, `expected <=2 retained refresh-* dirs, found ${refreshDirs.length}`);
 });

@@ -4,7 +4,6 @@ on:
   push:
     branches: [main]
   pull_request:
-  merge_group:
 
 concurrency:
   group: home-path-leak-guard-${{ github.event.pull_request.number || github.ref }}

@@ -889,6 +889,17 @@ export function activateMeetingGeographyBackfill({
       `${JSON.stringify({ ...manifest, active_generation: generation }, null, 2)}\n`,
     );
 
+    // Prune superseded refresh-* generation directories (keep active + previous
+    // for rollback) so repeated refreshes do not accumulate hundreds of MB in Git.
+    const retainedGenerations = new Set(
+      [generation, pointer.previous_generation].filter(Boolean),
+    );
+    for (const entry of readdirSync(publicDir, { withFileTypes: true })) {
+      if (entry.isDirectory() && entry.name.startsWith("refresh-") && !retainedGenerations.has(entry.name)) {
+        rmSync(path.join(publicDir, entry.name), { recursive: true, force: true });
+      }
+    }
+
     if (stampedSharedMeetingModel && sharedMeetingReadModelPath) {
       const artifacts = buildSharedMeetingReadModelShardArtifacts(stampedSharedMeetingModel);
       const indexDir = path.dirname(sharedMeetingReadModelPath);

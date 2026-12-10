@@ -27,7 +27,6 @@ on:
       - "docs/release/cloudflare-native-builds.md"
       - "docs/release/cloudflare-native-builds.json"
       - ".github/workflows/architecture-reconciliation.yml"
-  merge_group:
   schedule:
     - cron: "17 6 * * *"
   workflow_dispatch:
