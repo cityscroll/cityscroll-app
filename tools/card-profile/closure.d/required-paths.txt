@@ -2195,6 +2195,7 @@ worker/src/lib/doing_business_join.mjs
 worker/src/lib/doing_business_warehouse_lookup.mjs
 worker/src/lib/eligible_list_utilization.mjs
 worker/src/lib/emergency_outbox.mjs
+worker/src/lib/engine_telemetry.mjs
 worker/src/lib/enrollment_instrumentation.mjs
 worker/src/lib/entity_intelligence_read_model.mjs
 worker/src/lib/entity_link.mjs
@@ -2309,6 +2310,8 @@ worker/src/lib/search_activity.mjs
 worker/src/lib/search_activity_view.mjs
 worker/src/lib/search_health.mjs
 worker/src/lib/search_history.mjs
+worker/src/lib/search_index_wasm.mjs
+worker/src/lib/search_index_wasm.wasm
 worker/src/lib/search_read_model.mjs
 worker/src/lib/search_usage.mjs
 worker/src/lib/search_usage_daily.mjs
