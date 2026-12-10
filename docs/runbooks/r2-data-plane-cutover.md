@@ -44,7 +44,7 @@ Steps 2 and 4 below are already present in that committed configuration. They re
      --channel production
    ```
 4. Flip `DATA_PLANE_ENABLED = "true"` and verify `X-CityScroll-Data-Plane: r2` and `ETag` on `GET /data/open_notice_document_listings.json`.
-5. Stop committing a dataset to Git (`git_commit=false` in `ops/first-class-refresh/r2-data-plane-datasets.json`) only when no other tracked code reads it. The scheduled refresh derives committed read models from the fresh copy, while continuous integration re-derives them from the tracked copy; once that copy stops advancing the two disagree and the refresh's own pull request fails. `rebuild-committed-read-models.mjs` and `test/first_class_refresh_committed_read_models.test.mjs` refuse a retirement while a reader exists. A retired dataset that still has readers needs those readers to fetch a release by pinned content hash first.
+5. Stop committing a dataset to Git (`git_commit=false` in `ops/first-class-refresh/r2-data-plane-datasets.json`) only when no other tracked code reads it. A member of a proved release group is the exception: both refresh rails omit its paths even when publication fails, the prior group stays active, and the Pages freshness report reads that group's vintage. The scheduled refresh derives committed read models from the fresh copy, while continuous integration re-derives them from the tracked copy; once that copy stops advancing the two disagree and the refresh's own pull request fails. `rebuild-committed-read-models.mjs` and `test/first_class_refresh_committed_read_models.test.mjs` refuse a retirement while a reader exists, unless the dataset is a member of a proved release group. A retired dataset outside such a group that still has readers needs those readers to fetch a release by pinned content hash first.
 6. Migrate remaining high-churn `site/data/` families dataset-by-dataset; once verified in R2, stop committing their daily snapshots to Git while retaining compact golden fixtures for CI tests.
 
 ## One production writer and release groups
@@ -74,7 +74,7 @@ Staging validates each member against its source policy (schema, vintage inside 
 
 Promotion reads the pointer only after the lock is held. It refuses an unstaged or partial group, a descriptor or release that fails its digest, a missing object, a schema major different from the active group, and a member observed earlier than what the channel serves now. It writes one new channel document, reads it back, checks that everything outside the group is unchanged, and only then writes the promotion receipt. If the write reports an error, the readback decides: an applied group is recognized and reported as such, an unapplied one is reported as a failure. Re-running a promote for the active group changes nothing. Every refusal leaves the pointer alone and stores a failure receipt under `receipts/<group>/`. Groups, releases and receipts are never deleted by these tools, so the previous cohort stays available for rollback and for any app artifact built against it. Promotion verifies object presence by default; `--verify-bytes` re-reads every byte.
 
-While no group is active, the registry pass still publishes the members one by one as before. Once a group is active, the registry pass leaves its members to the group, and a lone publish or rollback of a member is refused. The warehouse refresh stages a group when its `stage` switch is on and promotes it only when `activate` is also on. Both switches live in `ops/first-class-refresh/release-group-switches.json` (checked by `tools/release_group_switches.mjs`), so turning a group on is a reviewed code change and needs no edit to the host's environment or launcher; staging and activation are both on in the file as shipped, so a refresh stages each cohort and promotes it, while every reader switch stays off. `CITYSCROLL_R2_STAGE_GROUPS` and `CITYSCROLL_R2_ACTIVATE_GROUPS` set to `0` or `1` still override the file for one run, which is the operator's immediate off switch. A malformed file, an undeclared group or any other override value fails the run instead of defaulting. The launcher's own second registry pass is harmless once a group is active: the registry pass leaves active members to the group.
+While no group is active, the registry pass still publishes the members one by one as before. Once a group is active, the registry pass leaves its members to the group, and a lone publish or rollback of a member is refused. The warehouse refresh stages a group when its `stage` switch is on and promotes it only when `activate` is also on. Both switches live in `ops/first-class-refresh/release-group-switches.json` (checked by `tools/release_group_switches.mjs`), so turning a group on is a reviewed code change and needs no edit to the host's environment or launcher; staging and activation are both on in the file as shipped, so a refresh stages each cohort and promotes it, and the procurement readers are on. `CITYSCROLL_R2_STAGE_GROUPS` and `CITYSCROLL_R2_ACTIVATE_GROUPS` set to `0` or `1` still override the file for one run, which is the operator's immediate off switch. A malformed file, an undeclared group or any other override value fails the run instead of defaulting. The launcher's own second registry pass is harmless once a group is active: the registry pass leaves active members to the group.
 
 ## Reading a release group
 
@@ -107,14 +107,20 @@ node tools/rehearse_procurement_release.mjs --source-root . --scratch-dir <dir o
 
 It stages the checkout's materialized procurement files as a first group, promotes it, and reads it back through the group route (every registered file, by GET, against the descriptor's digest and length), the Pages procurement document and the contracts API. It then stages a second group from a later run of the same files, promotes it, rolls the whole group back, and rolls forward again. After every step the route head, the Pages document and the contracts API must name the same group id, no committed copy may be consulted, and the only network read allowed is the contracts API's analytical projection. The tool refuses the production channel and never opens a remote store. The second group differs from the first in group id and vintage; its bytes are the first group's re-stamped, so it proves the switch, not new content.
 
-### Activation order (not done by this change)
+### Activation
 
-1. Rehearse on a non-production channel of the real bucket (`--r2-api-bucket cityscroll-data --channel staging` with the rehearsal tool), then turn on `stage`, and in a later reviewed change `activate`, in `release-group-switches.json`. The next scheduled warehouse refresh stages, promotes and writes the receipts; confirm the promotion receipt names the production channel.
+The procurement group is active on the production channel. The Worker route (`DATA_PLANE_GROUP_READS`), the contracts API (`PROCUREMENT_GROUP_READS` in `worker/wrangler.toml`) and the Pages procurement document (`PROCUREMENT_GROUP_READS` on the Pages project) read it. Rollback is `--rollback-group procurement` (optionally `--to-group <id>`). It changes only the group pointer.
+
+The tracked copies of the group's files are still in Git. Setting the reader flags to `"false"` still falls back to those copies. Do not treat `DATA_PLANE_ENABLED=false` as the rollback once those tracked copies are removed. Removing them waits until a clean checkout builds and the runtime tests pass without them.
+
+The order that reached this state:
+
+1. Rehearse on a non-production channel, then turn on `stage` and `activate` in `release-group-switches.json`. A scheduled warehouse refresh stages, promotes and writes the receipts.
 2. Deploy the Worker with `DATA_PLANE_GROUP_READS = "true"`. Read `head.json`, the descriptor and a shard back with GET and compare each digest to the descriptor.
-3. Turn on `PROCUREMENT_GROUP_READS` for the Worker (`worker/wrangler.toml`, reviewed) and for the Pages project. The Pages variable is a dashboard setting outside this repository, so that one step is a manual, recorded change by someone with account access. Confirm a procurement document and `/contracts/analysis` name the same group id.
-4. Promote a second compatible group and confirm both surfaces name it within the document's `s-maxage` (300 seconds), with no deployment. Roll back with `--rollback-group` and confirm both return to the first group.
+3. Turn on `PROCUREMENT_GROUP_READS` for the Worker and for the Pages project. The Pages variable is a dashboard setting outside this repository. Confirm a procurement document and `/contracts/analysis` name the same group id.
+4. Promote a second compatible group and confirm the route, the procurement document and the contracts API name it, with no deployment. Roll back with `--rollback-group` and confirm they return to the previous group.
 
-Backing out is the reverse: set the reader flags to `"false"` (the committed copy answers again, because nothing was retired), then `DATA_PLANE_GROUP_READS`. The existing `DATA_PLANE_ENABLED` switch also disables the namespace. Do not use the global kill switch as a rollback once the committed bytes are gone.
+Backing out the readers is the reverse of steps 3 and 2 while the tracked copies remain. The Git rails omit the group's paths even when a replacement publication fails; the prior group stays active and the publisher writes a failure receipt. A refresh commit that adds or modifies one of those paths, including a shard under the retired directory, is refused.
 
 ## Building from a pinned group
 
@@ -133,6 +139,8 @@ node tools/build_cloudflare_pages.mjs --source-dir . --site-dir _site \
 The hosted refresh rails (scheduled, push and manual Pages refresh, and the hosted refresh workflow) no longer acquire the group's source or cohort: `first_class_refresh.mjs --rail hosted` skips those artifacts, and the dependent steps that would rebuild them, with `delivery_owner` recorded in the receipt. The warehouse rail still builds them. Every other family stays on the legacy list.
 
 ## Instant Rollback
+
+Roll back the procurement group with `--rollback-group procurement`. The command below is for a dataset that is not a member of an active group. A lone rollback of a group member is refused.
 
 Roll back a single dataset without touching any other dataset or redeploying code:
 

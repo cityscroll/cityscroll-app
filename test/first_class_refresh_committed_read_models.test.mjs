@@ -29,6 +29,7 @@ import {
   retiredDatasetReaders,
   retiredDatasetsGatedOnTrackedCopy,
   describeGatedRetirementViolations,
+  retiredPathViolations,
 } from "../ops/first-class-refresh/rebuild-committed-read-models.mjs";
 import { meetingPublicationFindings, missingAttachmentProof, unboundRollCalls } from "../ops/first-class-refresh/guard-publication.mjs";
 
@@ -677,16 +678,29 @@ test("no dataset is retired from Git while another tracked file reads it", () =>
   assert.deepEqual(describeRetirementViolations(violations), []);
 });
 
-test("flipping any dataset that committed read models derive from to git_commit=false is refused", () => {
+test("a release-group member may stop its Git commits; other derived datasets may not", () => {
   const live = readR2DatasetRegistry(REPO_ROOT);
-  const withDependents = [
-    "shared-procurement-read-model",
+  assert.deepEqual(
+    live.datasets.filter((dataset) => dataset.git_commit === false).map((dataset) => dataset.dataset_id).sort(),
+    ["money-award-links", "shared-procurement-read-model"],
+  );
+  const pilot = live.datasets.find((dataset) => dataset.dataset_id === "shared-procurement-read-model");
+  const bare = { datasets: [{ ...pilot, git_commit: false }] };
+  const bareReaders = retiredDatasetReaders(bare, { root: REPO_ROOT });
+  assert.ok(bareReaders.length > 0, "without release-group membership the same files still refuse retirement");
+  assert.deepEqual(retiredDatasetReaders(live, { root: REPO_ROOT }), []);
+
+  const contracts = JSON.parse(readFileSync(path.join(REPO_ROOT, "site/data/source_contracts.json"), "utf8"));
+  const links = live.datasets.find((dataset) => dataset.dataset_id === "money-award-links");
+  const bareGate = retiredDatasetsGatedOnTrackedCopy({ datasets: [{ ...links, git_commit: false }] }, contracts);
+  assert.deepEqual(bareGate.map((violation) => violation.path), ["site/data/money_award_links.json"]);
+
+  for (const id of [
     "analytics-registered-contracts",
     "organization-index",
     "entity-intelligence-lookup",
     "district-activity",
-  ];
-  for (const id of withDependents) {
+  ]) {
     const entry = live.datasets.find((dataset) => dataset.dataset_id === id);
     assert.ok(entry, `${id} is registered`);
     assert.equal(entry.git_commit, true, `${id} keeps its Git commits until it has no committed dependents`);
@@ -695,6 +709,35 @@ test("flipping any dataset that committed read models derive from to git_commit=
     assert.ok(violations.length > 0, `retiring ${id} must be refused: tracked files still read it`);
     assert.ok(violations.every((violation) => violation.dataset_id === id));
   }
+});
+
+test("both refresh rails omit retired paths even when R2 publication fails", () => {
+  const warehouse = readFileSync(WAREHOUSE_SCRIPT, "utf8");
+  const hosted = readFileSync(PR_SCRIPT, "utf8");
+  assert.match(warehouse, /published_path_extra_flags=\(--exclude-r2-retired\)/);
+  assert.doesNotMatch(warehouse, /r2_published/);
+  assert.match(warehouse, /Retired paths stay out of Git/);
+  assert.match(hosted, /--published-paths --exclude-r2-retired/);
+});
+
+test("refresh admission refuses an added or modified retired path, including a directory shard", () => {
+  const live = readR2DatasetRegistry(REPO_ROOT);
+  const violations = retiredPathViolations([
+    "site/data/shared_procurement_read_model/shard-000.json",
+    "site/data/money_award_links.json",
+    "site/data/kept.json",
+  ], live);
+  assert.deepEqual(violations.map((violation) => violation.path).sort(), [
+    "site/data/money_award_links.json",
+    "site/data/shared_procurement_read_model/shard-000.json",
+  ]);
+  assert.deepEqual(retiredPathViolations(["site/data/money_award_links.json"], { datasets: [] }), []);
+  const script = readFileSync(path.join(REPO_ROOT, "tools/check_refresh_mergeability.sh"), "utf8");
+  assert.match(script, /--diff-filter=ACMRT/);
+  assert.match(script, /check_retired_refresh_paths\.mjs/);
+  const fastForward = script.indexOf("check_retired_paths\n  exit 0");
+  const mergeTree = script.lastIndexOf("check_retired_paths\n  exit 0");
+  assert.ok(fastForward >= 0 && mergeTree > fastForward, "both success paths check retired paths");
 });
 
 test("no dataset is retired from Git while the production freshness gate reads its tracked copy", () => {

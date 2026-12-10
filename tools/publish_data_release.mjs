@@ -39,6 +39,7 @@ import {
   validateReleaseManifest,
 } from "../worker/src/lib/data_plane_manifest.mjs";
 import {
+  GroupReleaseError,
   promoteReleaseGroup,
   rollbackReleaseGroup,
   stageReleaseGroup,
@@ -601,6 +602,19 @@ function emit(value, receiptOut) {
   process.stdout.write(text);
 }
 
+async function emitGroupResult(promise, receiptOut) {
+  try {
+    emit(await promise, receiptOut);
+  } catch (error) {
+    if (error instanceof GroupReleaseError && error.receipt) {
+      emit(error.receipt, receiptOut);
+      process.exitCode = 1;
+      return;
+    }
+    throw error;
+  }
+}
+
 async function main() {
   const opts = parseCli(process.argv.slice(2));
   let store = null;
@@ -635,7 +649,7 @@ async function main() {
     if (!opts.registryPath) throw new Error("--stage-group requires --registry <json>");
     const commit = opts.producerCommit
       || spawnSync("git", ["rev-parse", "HEAD"], { cwd: ROOT, encoding: "utf8" }).stdout.trim();
-    emit(await stageReleaseGroup({
+    await emitGroupResult(stageReleaseGroup({
       store, rootDir, registry: readRegistry(), groupName: opts.stageGroup,
       producerCommit: commit, runId: opts.runId, concurrency: opts.concurrency,
     }), opts.receiptOut);
@@ -647,11 +661,11 @@ async function main() {
   };
   if (opts.promoteGroup) {
     if (!opts.groupId) throw new Error("--promote-group requires --group-id <id>");
-    emit(await promoteReleaseGroup({ ...groupSwitch, groupName: opts.promoteGroup, groupId: opts.groupId }), opts.receiptOut);
+    await emitGroupResult(promoteReleaseGroup({ ...groupSwitch, groupName: opts.promoteGroup, groupId: opts.groupId }), opts.receiptOut);
     return;
   }
   if (opts.rollbackGroup) {
-    emit(await rollbackReleaseGroup({ ...groupSwitch, groupName: opts.rollbackGroup, targetGroupId: opts.toGroup }), opts.receiptOut);
+    await emitGroupResult(rollbackReleaseGroup({ ...groupSwitch, groupName: opts.rollbackGroup, targetGroupId: opts.toGroup }), opts.receiptOut);
     return;
   }
 

@@ -58,7 +58,7 @@
     {
       "dataset_id": "shared-procurement-read-model",
       "tier": "wave2",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/shared_procurement_read_model.json",
         "site/data/shared_procurement_read_model"
@@ -362,7 +362,7 @@
     {
       "dataset_id": "money-award-links",
       "tier": "wave3",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/money_award_links.json"
       ]
