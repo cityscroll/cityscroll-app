@@ -33,6 +33,23 @@ test("meeting snapshot renders documents and outcomes on first paint", () => {
   assert.doesNotMatch(html, /class="loading"/);
 });
 
+test("a stale snapshot tells the reader the records are the last copy that refreshed", () => {
+  const snapshot = buildMeetingOutcomesSnapshot([{
+    request_id: "20261006004",
+    join: { matched: false },
+  }], { generatedAt: "2026-12-06T10:35:06.524Z" });
+  snapshot.freshness = {
+    state: "stale",
+    max_age_ms: 129600000,
+    refresh_error: { class: "forbidden", http_status: 403, observed_at: "2026-12-10T00:58:00.000Z" },
+  };
+  const html = renderMeetingOutcomesFirstPaint(snapshot, "20261006004");
+  assert.match(html, /data-meeting-outcomes-freshness="stale"/);
+  assert.match(html, /last refreshed on December 6, 2026/);
+  assert.match(html, /A newer refresh did not succeed, so this page shows that last copy/);
+  assert.doesNotMatch(html, /forbidden/);
+});
+
 test("known empty meeting snapshot renders honest absence instead of a spinner", () => {
   const snapshot = buildMeetingOutcomesSnapshot([{
     request_id: "20260805001",

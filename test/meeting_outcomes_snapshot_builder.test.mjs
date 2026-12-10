@@ -1,10 +1,15 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
+import { readFileSync } from "node:fs";
+
+import { buildMeetingOutcomesSnapshot } from "../site/meeting_outcomes_static.mjs";
 import {
   assertMeetingOutcomesPageCoherent,
   assertMeetingOutcomesSourceFresh,
   fetchMeetingOutcomesRecords,
+  mergeMeetingOutcomesRefreshReceipt,
+  resolveMeetingOutcomesPublication,
 } from "../tools/build_meeting_outcomes_snapshot.mjs";
 import { MAX_AGE_MS } from "../worker/src/lib/meeting_outcomes.mjs";
 
@@ -13,7 +18,7 @@ const OTHER_FRESH_AT = "2026-10-23T08:00:00.000Z";
 const STALE_AT = "2026-10-16T08:02:43.838Z";
 const NOW_MS = Date.parse("2026-10-23T10:00:00.000Z");
 
-function page({ generated_at, stale = false, records = [], total = null, ok, schema_version = 4, offset = 0 } = {}) {
+function page({ generated_at, stale = false, records = [], total = null, ok, schema_version = 4, offset = 0, refresh_error = null } = {}) {
   const body = {
     generated_at,
     stale,
@@ -28,6 +33,7 @@ function page({ generated_at, stale = false, records = [], total = null, ok, sch
     },
   };
   if (ok === false) body.ok = false;
+  if (refresh_error) body.refresh_error = refresh_error;
   return body;
 }
 
@@ -182,6 +188,121 @@ test("fetchMeetingOutcomesRecords refuses a second page missing generated_at", a
     ])), { nowMs: NOW_MS }),
     /missing generated_at/,
   );
+});
+
+function lastGoodText() {
+  return JSON.stringify(buildMeetingOutcomesSnapshot([
+    { request_id: "20261006004", join: { matched: false } },
+  ], { generatedAt: STALE_AT }));
+}
+
+test("a stale source keeps the last-good snapshot and records the refresh error", async () => {
+  const result = await resolveMeetingOutcomesPublication({
+    snapshotText: lastGoodText(),
+    nowMs: NOW_MS,
+    fetchImpl: async () => ({
+      ok: true,
+      async json() {
+        return page({
+          generated_at: STALE_AT,
+          stale: true,
+          records: [{ request_id: "20261006004", join: { matched: false } }],
+          total: 1,
+          refresh_error: {
+            class: "forbidden",
+            http_status: 403,
+            observed_at: "2026-12-10T00:58:00.000Z",
+          },
+        });
+      },
+    }),
+  });
+  assert.equal(result.action, "retain");
+  assert.equal(result.snapshot.generated_at, STALE_AT);
+  assert.equal(result.snapshot.freshness.state, "stale");
+  assert.equal(result.snapshot.freshness.max_age_ms, MAX_AGE_MS);
+  assert.deepEqual(result.snapshot.freshness.refresh_error, {
+    class: "forbidden",
+    http_status: 403,
+    observed_at: "2026-12-10T00:58:00.000Z",
+  });
+  assert.equal(result.snapshot.by_notice["20261006004"].snapshot_state, "absent");
+  assert.match(result.warning, /WARNING: meeting outcomes source is stale/);
+  assert.match(result.warning, /refresh_error=forbidden/);
+  assert.match(result.warning, /retaining the last-good snapshot/);
+  assert.equal(result.receipt.status, "retained-last-good");
+  assert.equal(result.receipt.refresh_error.class, "forbidden");
+  assert.equal(result.receipt.generated_at, STALE_AT);
+});
+
+test("a stale source fails the build when the snapshot is missing or corrupt", async () => {
+  const fetchImpl = async () => ({
+    ok: true,
+    async json() {
+      return page({ generated_at: STALE_AT, stale: true, records: [], total: 0 });
+    },
+  });
+  await assert.rejects(
+    () => resolveMeetingOutcomesPublication({ fetchImpl, snapshotText: null, nowMs: NOW_MS }),
+    /meeting outcomes snapshot is missing/,
+  );
+  await assert.rejects(
+    () => resolveMeetingOutcomesPublication({ fetchImpl, snapshotText: "{", nowMs: NOW_MS }),
+    /meeting outcomes snapshot is corrupt/,
+  );
+  await assert.rejects(
+    () => resolveMeetingOutcomesPublication({
+      fetchImpl,
+      snapshotText: JSON.stringify({ schema: "nope" }),
+      nowMs: NOW_MS,
+    }),
+    /meeting outcomes snapshot is corrupt/,
+  );
+});
+
+test("an unreachable meeting-outcomes source also keeps the last-good snapshot", async () => {
+  const result = await resolveMeetingOutcomesPublication({
+    snapshotText: lastGoodText(),
+    nowMs: NOW_MS,
+    fetchImpl: async () => ({ ok: false, status: 503, async json() { return {}; } }),
+  });
+  assert.equal(result.action, "retain");
+  assert.equal(result.snapshot.generated_at, STALE_AT);
+  assert.equal(result.snapshot.freshness.state, "stale");
+  assert.equal(result.receipt.refresh_error, null);
+  assert.match(result.warning, /could not refresh/);
+});
+
+test("a current source still publishes that vintage", async () => {
+  const row = { request_id: "20261006004", join: { matched: false } };
+  const result = await resolveMeetingOutcomesPublication({
+    snapshotText: lastGoodText(),
+    nowMs: NOW_MS,
+    fetchImpl: async () => ({
+      ok: true,
+      async json() {
+        return page({ generated_at: FRESH_AT, stale: false, records: [row], total: 1 });
+      },
+    }),
+  });
+  assert.equal(result.action, "publish");
+  assert.equal(result.snapshot.generated_at, FRESH_AT);
+  assert.equal(result.snapshot.freshness, undefined);
+  assert.equal(result.receipt, null);
+});
+
+test("the generation receipt records the retained meeting-outcomes refresh", () => {
+  const receipt = {
+    schema: "cityscroll.meeting_outcomes_refresh_receipt.v1",
+    status: "retained-last-good",
+    refresh_error: { class: "timeout", http_status: null, observed_at: null },
+  };
+  const merged = mergeMeetingOutcomesRefreshReceipt({ schema: "cityscroll.generation-output-receipt.v1" }, receipt);
+  assert.equal(merged.meeting_outcomes_refresh, receipt);
+  assert.equal(mergeMeetingOutcomesRefreshReceipt({ schema: "cityscroll.generation-output-receipt.v1" }, null).meeting_outcomes_refresh, undefined);
+  const pagesBuild = readFileSync(new URL("../tools/build_cloudflare_pages.mjs", import.meta.url), "utf8");
+  assert.match(pagesBuild, /meeting-outcomes-refresh-receipt\.json/);
+  assert.match(pagesBuild, /meeting_outcomes_refresh/);
 });
 
 test("fetchMeetingOutcomesRecords accepts same-generation pagination across pages", async () => {

@@ -1584,7 +1584,10 @@ async function handleNotice(request, env, id) {
   let meetingOutcome = null;
   try {
     const snapshot = meetingSnapshotResponse.ok ? await meetingSnapshotResponse.json() : null;
-    meetingOutcome = snapshot?.by_notice?.[id] || null;
+    const record = snapshot?.by_notice?.[id] || null;
+    meetingOutcome = record && snapshot?.freshness?.state === "stale"
+      ? { ...record, freshness: snapshot.freshness, snapshot_generated_at: snapshot.generated_at }
+      : record;
   } catch (_error) {
     meetingOutcome = null;
   }
