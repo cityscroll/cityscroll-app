@@ -686,10 +686,23 @@ export async function handleContractsBrowse(request, env) {
   }
 }
 
-export async function handleContractsAnalysis(request, env) {
+export async function handleContractsAnalysis(request, env, { ctx = null } = {}) {
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders() });
   if (request.method !== "GET") return json({ ok: false, reason: "method" }, 405);
   const url = new URL(request.url);
+  const wantsText = formatRequested(request);
+  const edgeCache = typeof caches !== "undefined" ? caches.default : null;
+  let cacheKey = null;
+  if (edgeCache) {
+    const cacheUrl = new URL("/contracts/analysis", url.origin);
+    const sortedEntries = [...url.searchParams.entries()].sort(([a], [b]) => a.localeCompare(b));
+    for (const [k, v] of sortedEntries) cacheUrl.searchParams.append(k, v);
+    cacheUrl.searchParams.set("_fmt", wantsText ? "txt" : "json");
+    if (procurementGroupReadsEnabled(env)) cacheUrl.searchParams.set("_grp", "1");
+    cacheKey = new Request(cacheUrl.toString(), { method: "GET" });
+    const cached = await edgeCache.match(cacheKey).catch(() => null);
+    if (cached) return cached;
+  }
   const input = {
     ...(url.searchParams.has("sample_limit") ? { sampleLimit: Number(url.searchParams.get("sample_limit")) } : {}),
     ...(url.searchParams.has("cursor") ? { cursor: String(url.searchParams.get("cursor")) } : {}),
@@ -714,8 +727,14 @@ export async function handleContractsAnalysis(request, env) {
     const result = await executeContractsAnalysis(workerProcurementContracts(scopedEnv).analysis, input);
     const groupHeader = groupUse.group_id ? { "X-Procurement-Data-Group": groupUse.group_id } : {};
     if (result.availability === "unavailable") return json(result, 503);
-    if (formatRequested(request)) return new Response(formatContractsAnalysisText(result), { status: 200, headers: { ...corsHeaders(), ...groupHeader, "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=60" } });
-    return json(result, 200, "public, max-age=60, s-maxage=300, stale-while-revalidate=3600", groupHeader);
+    const response = wantsText
+      ? new Response(formatContractsAnalysisText(result), { status: 200, headers: { ...corsHeaders(), ...groupHeader, "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=60, s-maxage=300, stale-while-revalidate=3600" } })
+      : json(result, 200, "public, max-age=60, s-maxage=300, stale-while-revalidate=3600", groupHeader);
+    if (edgeCache && cacheKey) {
+      const putPromise = edgeCache.put(cacheKey, response.clone()).catch(() => {});
+      if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(putPromise);
+    }
+    return response;
   } catch (error) {
     const invalid = /(?:field|bounded|string|finite|integer|measure|group|fiscal|amount|cityRecord|does not accept)/i.test(String(error?.message || error));
     return json({ ok: false, reason: invalid ? "invalid-request" : "unavailable" }, invalid ? 400 : 503);

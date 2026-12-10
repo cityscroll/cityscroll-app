@@ -243,3 +243,48 @@ test("the vendor route serves semantic XML for ?format=xml", async () => {
     assert.match(xml, /ABM INDUSTRY GROUPS LLC/);
   });
 });
+
+test("handleVendorDirectory caches 200 responses in caches.default separately by format and skips 503", async () => {
+  const store = new Map();
+  let putCalls = 0;
+  const previousCaches = globalThis.caches;
+  globalThis.caches = {
+    default: {
+      async match(req) {
+        const hit = store.get(req.url);
+        return hit ? hit.clone() : undefined;
+      },
+      async put(req, res) {
+        putCalls += 1;
+        assert.equal(res.headers.get("vary"), null, "stored cache entry must omit Vary: Accept for Cloudflare caches.default");
+        store.set(req.url, res.clone());
+      },
+    },
+  };
+  try {
+    await withReads(directoryResponder, async (requested) => {
+      const first = await edgeWorker.fetch(new Request("https://cityscroll.org/vendors/?page=1&q=wilson"), edgeEnv());
+      assert.equal(first.status, 200);
+      assert.equal(putCalls, 1);
+      const readsAfterFirst = requested.length;
+
+      const second = await edgeWorker.fetch(new Request("https://cityscroll.org/vendors/?q=wilson&page=1"), edgeEnv());
+      assert.equal(second.status, 200);
+      assert.equal(second.headers.get("vary"), "Accept");
+      assert.equal(requested.length, readsAfterFirst);
+      assert.equal(await second.text(), await first.text());
+
+      const xml = await edgeWorker.fetch(new Request("https://cityscroll.org/vendors/?q=wilson&page=1&format=xml"), edgeEnv());
+      assert.equal(xml.status, 200);
+      assert.match(xml.headers.get("content-type"), /application\/xml/);
+      assert.equal(putCalls, 2);
+    });
+    await withReads(async () => new Response("down", { status: 503 }), async () => {
+      const unavailable = await edgeWorker.fetch(new Request("https://cityscroll.org/vendors/?q=missing"), edgeEnv());
+      assert.equal(unavailable.status, 503);
+      assert.equal(putCalls, 2);
+    });
+  } finally {
+    globalThis.caches = previousCaches;
+  }
+});
