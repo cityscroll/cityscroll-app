@@ -10,7 +10,11 @@ import {
   LAND_SEARCH_READ_MODEL_SCHEMA_VERSION,
   projectLandSearchDocument,
 } from "./land_search_producer.mjs";
-import { resolveKeywordQuery, searchKeywordDocuments } from "./keyword_matcher.mjs";
+import {
+  matchKeywordDocument,
+  resolveKeywordQuery,
+  searchKeywordDocuments,
+} from "./keyword_matcher.mjs";
 
 export const LAND_KEYWORD_SODA_DATASET = "hgx4-8ukb";
 export const LAND_KEYWORD_SODA_RESOURCE_BASE = "https://data.cityofnewyork.us/resource";
@@ -202,9 +206,25 @@ async function readSodaJson(response) {
   return Array.isArray(body) ? body : [];
 }
 
+const SODA_CANARY_TIMEOUT_MS = 3000;
+
+export function canaryCouldMatchQuery(canary, resolved) {
+  const id = normalizeLandProjectId(canary?.project_id);
+  if (!id || !resolved) return false;
+  const label = String(canary?.label || "").trim();
+  const synthetic = {
+    object_ref: `land_use_project:${id}`,
+    title: label,
+    summary: id,
+    search_text: `${id} ${label}`.trim(),
+  };
+  return Boolean(matchKeywordDocument(synthetic, resolved));
+}
+
 export async function fetchExactLandCanaryRows(projectIds, {
   fetchImpl = fetch,
   now = new Date(),
+  timeoutMs = SODA_CANARY_TIMEOUT_MS,
 } = {}) {
   const fetchedAt = new Date(now).toISOString();
   const rows = [];
@@ -214,20 +234,33 @@ export async function fetchExactLandCanaryRows(projectIds, {
       .map(normalizeLandProjectId)
       .filter((id) => /^[A-Za-z0-9_-]+$/.test(id)),
   )];
-  for (const projectId of wanted) {
+  const results = await Promise.all(wanted.map(async (projectId) => {
     const url = sodaExactLandProjectUrl(projectId);
-    if (!url) continue;
+    if (!url) return { rows: [], error: null };
+    const ctl = typeof AbortController === "function" && Number.isFinite(timeoutMs) && timeoutMs > 0
+      ? new AbortController()
+      : null;
+    const timer = ctl ? setTimeout(() => ctl.abort(), timeoutMs) : null;
     try {
-      const body = await readSodaJson(await fetchImpl(url));
-      for (const row of body) {
-        if (normalizeLandProjectId(row?.project_id) === projectId) rows.push(row);
-      }
+      const response = ctl ? await fetchImpl(url, { signal: ctl.signal }) : await fetchImpl(url);
+      const body = await readSodaJson(response);
+      const matched = body.filter((row) => normalizeLandProjectId(row?.project_id) === projectId);
+      return { rows: matched, error: null };
     } catch (error) {
-      errors.push({
-        project_id: projectId,
-        error: String(error?.message || error).slice(0, 300),
-      });
+      return {
+        rows: [],
+        error: {
+          project_id: projectId,
+          error: String(error?.message || error).slice(0, 300),
+        },
+      };
+    } finally {
+      if (timer) clearTimeout(timer);
     }
+  }));
+  for (const item of results) {
+    rows.push(...item.rows);
+    if (item.error) errors.push(item.error);
   }
   return { rows, fetched_at: fetchedAt, errors };
 }
@@ -237,17 +270,23 @@ export async function searchLandKeywordFamily(family, resolved, {
   now = new Date(),
   canaries = LAND_ZAP_FRESHNESS_CANARIES,
   limit = Infinity,
+  timeoutMs = SODA_CANARY_TIMEOUT_MS,
 } = {}) {
   const query = resolved || resolveKeywordQuery("");
   const published = Array.isArray(family?.documents) ? family.documents : [];
   const missing = missingLandKeywordCanaries(published, canaries);
+  // Only hit live SODA for missing canaries that could actually match this query.
+  // In D1-backed worker search `published` holds only the query's matched rows,
+  // so unrelated queries (e.g. "school") never contain canary IDs and must never
+  // block on external SODA round-trips.
+  const needed = missing.filter((canary) => canaryCouldMatchQuery(canary, query));
   let sodaRows = [];
   let sodaFetchedAt = null;
   let sodaErrors = [];
-  if (missing.length) {
+  if (needed.length) {
     const fetched = await fetchExactLandCanaryRows(
-      missing.map((canary) => canary.project_id),
-      { fetchImpl, now },
+      needed.map((canary) => canary.project_id),
+      { fetchImpl, now, timeoutMs },
     );
     sodaRows = fetched.rows;
     sodaFetchedAt = fetched.fetched_at;

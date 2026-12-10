@@ -200,16 +200,21 @@ test("complete published family never fetches SODA and stays warehouse-fresh", a
   assert.doesNotMatch(result.source, /live records/);
 });
 
-test("unrelated queries do not present unused miss-fills as hybrid", async () => {
+test("unrelated queries never fetch SODA and stay warehouse-fresh", async () => {
   const family = publishedFamily({ documents: [] });
+  let calls = 0;
   const result = await searchLandKeywordFamily(
     family,
     resolveKeywordQuery("mosquito"),
     {
-      fetchImpl: async () => ({ ok: true, async json() { return [GREENPOINT]; } }),
+      fetchImpl: async () => {
+        calls += 1;
+        return { ok: true, async json() { return [GREENPOINT]; } };
+      },
       now: new Date(SODA_AS_OF),
     },
   );
+  assert.equal(calls, 0, "unrelated queries must not hit live NYC Open Data SODA");
   assert.equal(result.matches.length, 0);
   assert.equal(result.freshness.state, LAND_KEYWORD_PUBLISHED_STATE);
   assert.equal(result.freshness.as_of, PUBLISHED_AS_OF);
