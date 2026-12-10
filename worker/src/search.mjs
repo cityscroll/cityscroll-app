@@ -930,6 +930,7 @@ export async function handleSearch(request, env, {
     const cached = await edgeCache.match(cacheKey).catch(() => null);
     if (cached) {
       const headers = new Headers(cached.headers);
+      headers.set("Cache-Control", "public, max-age=60, stale-while-revalidate=300");
       for (const [k, v] of Object.entries(cors)) headers.set(k, v);
       return new Response(cached.body, { status: cached.status, headers });
     }
@@ -1031,11 +1032,12 @@ export async function handleSearch(request, env, {
     lanes: LANE_ORDER.map((id) => lanes[id]),
     results,
     coverage: universalSearchCoverage(lanes, results, [], federation.coverage),
-  }, 200, cors, "public, max-age=60, s-maxage=120, stale-while-revalidate=600");
+  }, 200, cors, "public, max-age=60, stale-while-revalidate=300");
   if (edgeCache && cacheKey) {
     // Cloudflare Cache API ignores responses carrying Vary != Accept-Encoding;
     // strip Vary/ACAO on the stored copy and re-apply per-request CORS on hit.
     const cacheHeaders = new Headers(response.headers);
+    cacheHeaders.set("Cache-Control", "public, max-age=60, s-maxage=120, stale-while-revalidate=600");
     cacheHeaders.delete("Vary");
     cacheHeaders.delete("Access-Control-Allow-Origin");
     const cacheable = new Response(response.clone().body, { status: response.status, headers: cacheHeaders });
