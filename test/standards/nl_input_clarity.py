@@ -105,6 +105,9 @@ def main():
     # sample queries) is the one allowed a pointer cursor and pill shape.
     style_block = re.search(r"<style>(.*?)</style>", index_src, re.S)
     css = style_block.group(1) if style_block else ""
+    app_shell_css_path = SITE_ROOT / "app-shell.css"
+    if app_shell_css_path.exists():
+        css = css + "\n" + app_shell_css_path.read_text(encoding="utf-8")
     qchip_rule = re.search(r"\.qchip\{([^}]*)\}", css)
     if not qchip_rule:
         failures.append(".qchip CSS rule not found")
