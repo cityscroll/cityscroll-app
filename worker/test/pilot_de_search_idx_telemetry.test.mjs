@@ -10,6 +10,9 @@ import {
   buildEngineTelemetryPoint,
   emitEngineTelemetry,
 } from "../src/lib/engine_telemetry.mjs";
+import { encodeDocsRangeArchive } from "../../tools/publish_r2_search_index.mjs";
+import { searchKeywordFamilyFromD1 } from "../src/lib/search_read_model.mjs";
+import { resolveKeywordQuery } from "../../site/keyword_matcher.mjs";
 
 test("Pilot D: cityscroll-search-index-wasm builds, loads, and queries CNF groups and families with 100% parity", async () => {
   assert.equal(normalizeSearchIndexEngine(null), "d1_fts5");
@@ -82,4 +85,145 @@ test("Pilot E: emitEngineTelemetry isolates traffic_class=developer, strips unsa
   const sanitized = buildEngineTelemetryPoint({ engine: "bad / engine?", durationMs: -5 });
   assert.equal(sanitized.blobs[2], "badengine");
   assert.equal(sanitized.doubles[1], 0);
+});
+
+test("Pilot D+E wiring: searchKeywordFamilyFromD1 runs shadow_wasm_idx, wasm_idx, automatic D1 fallback, and emits telemetry", async () => {
+  const adapter = await loadDefaultSearchIndexWasm();
+  const docs = [
+    {
+      object_ref: "proc:1",
+      title: "Public School 42 Playground Renovation",
+      summary: "Brooklyn schoolyard upgrade",
+      search_text: "public school 42 brooklyn playground renovation",
+    },
+    {
+      object_ref: "proc:2",
+      title: "Bridge Structural Maintenance",
+      summary: "Manhattan bridge work",
+      search_text: "bridge structural maintenance manhattan",
+    },
+  ];
+  const indexBin = adapter.buildIndexBin(
+    docs.map((d) => ({ family: 0, text: [d.title, d.summary, d.search_text].filter(Boolean).join(" ") })),
+  );
+  const { indexBytes: docsIndexBin, dataBytes: docsRecordsBin } = encodeDocsRangeArchive(docs);
+  const meta = {
+    schema: "cityscroll.search_index_bundle.v1",
+    doc_count: docs.length,
+    families: {
+      procurements: {
+        family_idx: 0,
+        source: "test-source",
+        as_of: "2026-12-09",
+        source_row_count: 2,
+        indexed_count: 2,
+        coverage: [],
+      },
+    },
+  };
+
+  const r2Objects = new Map([
+    ["search/v1/meta.json", meta],
+    ["search/v1/index.bin", indexBin],
+    ["search/v1/docs.index.bin", docsIndexBin],
+    ["search/v1/docs.records.bin", new Uint8Array(docsRecordsBin.buffer, docsRecordsBin.byteOffset, docsRecordsBin.byteLength)],
+  ]);
+
+  let rangeReads = 0;
+  const mockR2 = {
+    async get(key, opts) {
+      if (!r2Objects.has(key)) return null;
+      const val = r2Objects.get(key);
+      if (val instanceof Uint8Array) {
+        if (opts?.range) {
+          rangeReads += 1;
+          const slice = val.subarray(opts.range.offset, opts.range.offset + opts.range.length);
+          return {
+            async arrayBuffer() {
+              return slice.buffer.slice(slice.byteOffset, slice.byteOffset + slice.byteLength);
+            },
+          };
+        }
+        return {
+          async arrayBuffer() {
+            return val.buffer.slice(val.byteOffset, val.byteOffset + val.byteLength);
+          },
+        };
+      }
+      return { async json() { return val; } };
+    },
+  };
+
+  const mockDb = {
+    prepare(sql) {
+      return {
+        bind() {
+          return {
+            async first() {
+              if (sql.includes("keyword_search_families")) {
+                return { source: "test-source", as_of: "2026-12-09", source_row_count: 2, indexed_count: 2, coverage_json: "[]" };
+              }
+              return null;
+            },
+            async all() {
+              if (sql.includes("keyword_search_fts")) {
+                return { results: [{ document_json: JSON.stringify(docs[0]) }] };
+              }
+              return { results: [] };
+            },
+          };
+        },
+      };
+    },
+  };
+
+  const resolved = resolveKeywordQuery("school");
+  const telemetry = [];
+  const pending = [];
+  const ctx = { waitUntil: (p) => pending.push(p) };
+
+  // 1) shadow_wasm_idx: D1 authoritative + off-critical-path WASM shadow + telemetry
+  const shadowRes = await searchKeywordFamilyFromD1(mockDb, "procurements", resolved, {
+    limit: 50,
+    env: {
+      SEARCH_INDEX_ENGINE: "shadow_wasm_idx",
+      ENGINE_TELEMETRY_ENABLED: "true",
+      DATA_PLANE: mockR2,
+      USAGE_ANALYTICS: { writeDataPoint: (pt) => telemetry.push(pt) },
+    },
+    ctx,
+  });
+  await Promise.all(pending);
+  assert.equal(shadowRes.matches.length, 1);
+  assert.equal(shadowRes.matches[0].object_ref, "proc:1");
+  assert.ok(rangeReads >= 1);
+  assert.ok(telemetry.some((pt) => pt.blobs[2] === "search_index_wasm" && pt.blobs[4] === "shadow" && pt.blobs[5] === "match"));
+
+  // 2) wasm_idx: authoritative WASM+R2 with ZERO D1 calls (db = null proves D1 untouched!)
+  const wasmRes = await searchKeywordFamilyFromD1(null, "procurements", resolved, {
+    limit: 50,
+    env: {
+      SEARCH_INDEX_ENGINE: "wasm_idx",
+      ENGINE_TELEMETRY_ENABLED: "true",
+      DATA_PLANE: mockR2,
+      USAGE_ANALYTICS: { writeDataPoint: (pt) => telemetry.push(pt) },
+    },
+  });
+  assert.equal(wasmRes.matches.length, 1);
+  assert.equal(wasmRes.matches[0].object_ref, "proc:1");
+  assert.ok(telemetry.some((pt) => pt.blobs[2] === "search_index_wasm" && pt.blobs[4] === "wasm" && pt.blobs[5] === "ok"));
+
+  // 3) Automatic fallback to D1 when R2 throws in wasm_idx mode
+  const brokenR2 = { async get() { throw new Error("simulated R2 outage"); } };
+  const fbRes = await searchKeywordFamilyFromD1(mockDb, "procurements", resolved, {
+    limit: 50,
+    env: {
+      SEARCH_INDEX_ENGINE: "wasm_idx",
+      ENGINE_TELEMETRY_ENABLED: "true",
+      DATA_PLANE: brokenR2,
+      USAGE_ANALYTICS: { writeDataPoint: (pt) => telemetry.push(pt) },
+    },
+  });
+  assert.equal(fbRes.matches.length, 1);
+  assert.ok(telemetry.some((pt) => pt.blobs[2] === "search_index_wasm" && pt.blobs[5] === "fallback"));
 });

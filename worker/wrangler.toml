@@ -133,6 +133,14 @@ SEMANTIC_CANDIDATES_ENABLED = "true"
 #   "shadow" -> JS oracle returns authoritatively; WASM compares off critical path via ctx.waitUntil()
 #   "wasm"   -> WASM candidate with automatic try/catch fallback to JS oracle
 KEYWORD_MATCHER_ENGINE = "wasm"
+# Strangler Fig rollout toggle for the R2-backed compact WASM inverted index (Pilot D):
+#   "d1_fts5"         -> D1 FTS5 only (instant rollback)
+#   "shadow_wasm_idx" -> D1 FTS5 authoritative; WASM+R2 compares off critical path via ctx.waitUntil()
+#   "wasm_idx"        -> WASM+R2 authoritative with automatic try/catch fallback to D1 FTS5
+SEARCH_INDEX_ENGINE = "shadow_wasm_idx"
+SEARCH_INDEX_R2_PREFIX = "search/v1"
+# Pilot E structured per-engine performance & parity telemetry to USAGE_ANALYTICS (traffic_class="developer"):
+ENGINE_TELEMETRY_ENABLED = "true"
 # Common CityScroll account (one email sign-in shared by the civic site and the
 # procurement product). When "false" every /account route 404s and the civic session
 # reader ignores v3 tokens. Enablement was gated on the signup-protection work landing

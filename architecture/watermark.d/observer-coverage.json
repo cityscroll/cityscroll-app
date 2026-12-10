@@ -2,7 +2,7 @@
   "schema": "cityscroll.architecture.watermark-shard.v1",
   "id": "observer-coverage",
   "owner": "observer-coverage",
-  "updated_at": "2026-12-10T02:20:56Z",
-  "commit": "e388dadc66d39b895e4b7efa9ad4435ab01ab707",
+  "updated_at": "2026-12-09T21:52:51-05:00",
+  "commit": "7fc90691b9c8f93e48ac8940f795d0cf8589573e",
   "value": "c2b28b55780721b8f00bf66b366e7462e271c76512659fca2e7ea64dfd9f815c"
 }

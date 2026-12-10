@@ -110,7 +110,8 @@ export async function loadDefaultSearchIndexWasm(opts = {}) {
   const loader = (async () => {
     if (opts.wasmSource) return createSearchIndexWasmAdapter(opts.wasmSource);
     if (shouldUseNodeFsWasmLoader()) {
-      const { readFileSync } = await import("node:fs");
+      const fsSpecifier = "node:fs";
+      const { readFileSync } = await import(fsSpecifier);
       const bytes = readFileSync(new URL("./search_index_wasm.wasm", import.meta.url));
       return createSearchIndexWasmAdapter(bytes);
     }
