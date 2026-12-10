@@ -1193,12 +1193,27 @@ export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklink
     ].join(""),
     escape: esc,
   });
+function noticeBackFallback(row, kind) {
+  const haystack = `${row?.section_name || ""} ${row?.type_of_notice_description || ""} ${kind || ""}`.toLowerCase();
+  if (/\b(?:rule|rulemaking|agency rules)\b/.test(haystack)) {
+    return { href: "/browse/rules/", label: "Back to rules" };
+  }
+  if (/\b(?:hearing|meeting|public hearings)\b/.test(haystack)) {
+    return { href: "/browse/meetings/", label: "Back to meetings" };
+  }
+  if (/\b(?:property|land use|zoning|ulurp|real estate|disposition)\b/.test(haystack)) {
+    return { href: "/browse/zoning/", label: "Back to land & zoning" };
+  }
+  return { href: "/browse/contracts/?mode=award", label: "Back to contracts" };
+}
+
   const typeLine = `${esc(kind)}${row.section_name && row.section_name !== kind ? ` · ${esc(row.section_name)}` : ""}`;
+  const noticeBack = noticeBackFallback(row, kind);
   const partiesHtml = `<p class="notice-parties"><span class="notice-party" lang="en" dir="ltr">${agencyLink}</span>${vendorLink ? `<span class="notice-party" lang="en" dir="ltr">${vendorLink}</span>` : ""}</p>`;
   return `<div class="notice-edge" data-edge-rendered="notice" data-notice-id="${esc(id)}">
     ${renderDocumentContextBack({
-      fallbackHref: "/browse/contracts/?mode=award",
-      fallbackLabel: "Back to contracts",
+      fallbackHref: noticeBack.href,
+      fallbackLabel: noticeBack.label,
       currentHref: options.currentHref,
       extraClass: "edge-notice-back",
     })}
@@ -1808,7 +1823,10 @@ async function handleMeetingsPage(request, env, url) {
   } catch (_error) {
     // The list stands on the published model alone.
   }
-  const { result, expiredCursor } = page.buildMeetingsResult(model, state);
+  const { result, expiredCursor } = page.buildMeetingsResult(model, state, {
+    // determinism-lint: allow clock the edge worker is the boundary that reads the live NYC day so "Upcoming first" never opens on past meetings when the read model snapshot is a day or two old; the capability module stays a pure function of its arguments.
+    today: page.meetingsCurrentNycDay(new Date()),
+  });
   return capabilityDocumentResponse(request, url, result, {
     html: (extra) => page.renderMeetingsCapabilityPage(result, { state, expiredCursor, ...extra }),
     xml: () => page.renderMeetingsCapabilityXml(result, { state }),
@@ -2259,6 +2277,11 @@ export default {
           return handleLandPage(request, env, url);
         }
         return Response.redirect(new URL("/browse/zoning/", request.url), 302);
+      }
+      if (browse.facet === "vendors") {
+        const target = new URL("/vendors/", url.origin);
+        target.search = url.search;
+        return Response.redirect(target.toString(), 301);
       }
       return unavailableBrowseResponse(browse.facet);
     }

@@ -1988,6 +1988,8 @@ test("bare legacy collection paths 301 redirect to canonical /browse/<domain>/ w
     ["/people/", "/browse/people/"],
     ["/contracts/", "/browse/contracts/"],
     ["/contracts/?mode=award", "/browse/contracts/?mode=award"],
+    ["/browse/vendors/", "/vendors/"],
+    ["/browse/vendors/?q=docgo", "/vendors/?q=docgo"],
   ];
   for (const [from, expected] of cases) {
     const res = await edgeWorker.fetch(new Request(`https://cityscroll.org${from}`), env);

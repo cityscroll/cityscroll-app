@@ -515,7 +515,7 @@ function browseResult(result, input) {
   return result;
 }
 
-export function meetingsBrowseFromModel(model, input = {}) {
+export function meetingsBrowseFromModel(model, input = {}, { today = null } = {}) {
   const normalized = normalizeMeetingsBrowseInput(input);
   let rows;
   try { rows = browseModelRows(model); } catch {
@@ -550,7 +550,9 @@ export function meetingsBrowseFromModel(model, input = {}) {
     return true;
   }).sort((left, right) => dateForRow(left).localeCompare(dateForRow(right)) || left.meeting_id.localeCompare(right.meeting_id));
   const modelAsOf = model.freshness?.checked_at || model.generated_at || "1900-01-01";
-  const asOfDay = String(modelAsOf).slice(0, 10);
+  const modelDay = String(modelAsOf).slice(0, 10);
+  const validToday = typeof today === "string" && /^\d{4}-\d{2}-\d{2}$/.test(today) ? today : null;
+  const asOfDay = validToday && (!modelDay || validToday > modelDay) ? validToday : modelDay;
   const availability = evaluateMeetingAvailabilityRows(candidates, normalized.availability, { asOf: asOfDay });
   const available = normalized.order === "upcoming_first"
     ? orderMeetingsUpcomingFirst(availability.rows, asOfDay)

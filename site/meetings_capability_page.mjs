@@ -253,6 +253,19 @@ export function modelAsOfDay(model) {
   return String(model?.freshness?.checked_at || model?.generated_at || "").slice(0, 10);
 }
 
+/** Pure calendar-day helper for the NYC timezone from an injected Date clock. */
+export function meetingsCurrentNycDay(clock) {
+  if (!(clock instanceof Date) || Number.isNaN(clock.getTime())) return null;
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/New_York",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(clock);
+  const byType = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+  return byType.year && byType.month && byType.day ? `${byType.year}-${byType.month}-${byType.day}` : null;
+}
+
 function addDays(day, count) {
   const date = new Date(`${day}T00:00:00Z`);
   date.setUTCDate(date.getUTCDate() + count);
@@ -285,18 +298,20 @@ export function meetingsCapabilityInput(state, asOfDay, { agencyNames = [] } = {
  * Read one page. A cursor the read model has outgrown answers with the first
  * page and says so, instead of an error.
  */
-export function buildMeetingsResult(model, state) {
-  const asOfDay = modelAsOfDay(model);
+export function buildMeetingsResult(model, state, { today = null } = {}) {
+  const modelDay = modelAsOfDay(model);
+  const validToday = typeof today === "string" && /^\d{4}-\d{2}-\d{2}$/.test(today) ? today : null;
+  const asOfDay = validToday && (!modelDay || validToday > modelDay) ? validToday : modelDay;
   const agencyNames = state.facetAgencyRefs.length && Array.isArray(model?.rows)
     ? model.rows.map((row) => row?.agency).filter((name) => typeof name === "string")
     : [];
   const input = meetingsCapabilityInput(state, asOfDay, { agencyNames });
   try {
-    return { result: meetingsBrowseFromModel(model, input), input, expiredCursor: false };
+    return { result: meetingsBrowseFromModel(model, input, { today: validToday }), input, expiredCursor: false };
   } catch (error) {
     if (!input.cursor || !/cursor/i.test(String(error?.message))) throw error;
     const { cursor: _expired, ...rest } = input;
-    return { result: meetingsBrowseFromModel(model, rest), input: rest, expiredCursor: true };
+    return { result: meetingsBrowseFromModel(model, rest, { today: validToday }), input: rest, expiredCursor: true };
   }
 }
 

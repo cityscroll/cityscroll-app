@@ -10,6 +10,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { test } from "node:test";
+import { withPinnedClock } from "./helpers/test_clock.mjs";
 
 import {
   MEETINGS_BROWSE_LIMITS,
@@ -28,6 +29,7 @@ import {
   meetingHost,
   meetingWhen,
   meetingsCapabilityInput,
+  meetingsCurrentNycDay,
   meetingsHref,
   meetingsViewPayload,
   modelAsOfDay,
@@ -429,39 +431,42 @@ function assetEnv({ missing = false } = {}) {
 }
 
 test("the edge serves the capability document, its XML view, and a 503 when the read model is absent", async () => {
-  const env = assetEnv();
-  const page = await edgeWorker.fetch(new Request("https://cityscroll.org/browse/meetings/"), env);
-  assert.equal(page.status, 200);
-  assert.match(page.headers.get("content-type"), /text\/html/);
-  assert.equal(page.headers.get("vary"), "Accept");
-  const html = await page.text();
-  assert.ok(Buffer.byteLength(html) <= 30 * 1024);
-  assert.match(html, /data-capability-ref="meetings\.browse@1"/);
-  const edgeModel = withBsaSessions(MODEL, readSite("/data/bsa_calendar.json"));
-  const edgeRead = buildMeetingsResult(edgeModel, STATE);
-  assert.equal(html, renderMeetingsCapabilityPage(edgeRead.result, { state: STATE }), "the edge renders the same document as the pure projection");
+  await withPinnedClock(MODEL.generated_at || "2026-12-10T17:00:00Z", async () => {
+    const env = assetEnv();
+    const page = await edgeWorker.fetch(new Request("https://cityscroll.org/browse/meetings/"), env);
+    assert.equal(page.status, 200);
+    assert.match(page.headers.get("content-type"), /text\/html/);
+    assert.equal(page.headers.get("vary"), "Accept");
+    const html = await page.text();
+    assert.ok(Buffer.byteLength(html) <= 30 * 1024);
+    assert.match(html, /data-capability-ref="meetings\.browse@1"/);
+    const edgeModel = withBsaSessions(MODEL, readSite("/data/bsa_calendar.json"));
+    const edgeToday = meetingsCurrentNycDay(new Date());
+    const edgeRead = buildMeetingsResult(edgeModel, STATE, { today: edgeToday });
+    assert.equal(html, renderMeetingsCapabilityPage(edgeRead.result, { state: STATE }), "the edge renders the same document as the pure projection");
 
-  const xml = await edgeWorker.fetch(new Request("https://cityscroll.org/browse/meetings/", { headers: { accept: "application/xml" } }), env);
-  assert.match(xml.headers.get("content-type"), /application\/xml/);
-  const xmlBody = await xml.text();
-  assert.match(xmlBody, /<cityscroll-view[^>]*capability="meetings\.browse@1"/);
-  assert.equal(xmlBody, renderMeetingsCapabilityXml(edgeRead.result, { state: STATE }));
-  const viaQuery = await edgeWorker.fetch(new Request("https://cityscroll.org/browse/meetings/?format=xml"), env);
-  assert.equal(wantsSemanticXml(new Request("https://cityscroll.org/browse/meetings/?format=xml")), true);
-  assert.match(viaQuery.headers.get("content-type"), /application\/xml/);
-  const head = await edgeWorker.fetch(new Request("https://cityscroll.org/browse/meetings/", { method: "HEAD" }), env);
-  assert.equal(head.status, 200);
+    const xml = await edgeWorker.fetch(new Request("https://cityscroll.org/browse/meetings/", { headers: { accept: "application/xml" } }), env);
+    assert.match(xml.headers.get("content-type"), /application\/xml/);
+    const xmlBody = await xml.text();
+    assert.match(xmlBody, /<cityscroll-view[^>]*capability="meetings\.browse@1"/);
+    assert.equal(xmlBody, renderMeetingsCapabilityXml(edgeRead.result, { state: STATE }));
+    const viaQuery = await edgeWorker.fetch(new Request("https://cityscroll.org/browse/meetings/?format=xml"), env);
+    assert.equal(wantsSemanticXml(new Request("https://cityscroll.org/browse/meetings/?format=xml")), true);
+    assert.match(viaQuery.headers.get("content-type"), /application\/xml/);
+    const head = await edgeWorker.fetch(new Request("https://cityscroll.org/browse/meetings/", { method: "HEAD" }), env);
+    assert.equal(head.status, 200);
 
-  const merged = withBsaSessions(MODEL, readSite("/data/bsa_calendar.json"));
-  assert.match(visible(html), new RegExp(`Showing 1–25 of ${merged.rows.length.toLocaleString("en-US")} meetings`), "the edge lists the sessions of the BSA calendar");
-  const bsaId = merged.rows.find((r) => r.source_system === "bsa_calendar").meeting_id;
-  const bsaPage = await edgeWorker.fetch(new Request(`https://cityscroll.org/meetings/${encodeURIComponent(bsaId)}/`), env);
-  assert.equal(bsaPage.status, 200, "a listed BSA session opens");
+    const merged = withBsaSessions(MODEL, readSite("/data/bsa_calendar.json"));
+    assert.match(visible(html), new RegExp(`Showing 1–25 of ${merged.rows.length.toLocaleString("en-US")} meetings`), "the edge lists the sessions of the BSA calendar");
+    const bsaId = merged.rows.find((r) => r.source_system === "bsa_calendar").meeting_id;
+    const bsaPage = await edgeWorker.fetch(new Request(`https://cityscroll.org/meetings/${encodeURIComponent(bsaId)}/`), env);
+    assert.equal(bsaPage.status, 200, "a listed BSA session opens");
 
-  const down = await edgeWorker.fetch(new Request("https://cityscroll.org/browse/meetings/"), assetEnv({ missing: true }));
-  assert.equal(down.status, 503);
-  assert.equal(down.headers.get("cache-control"), "no-store");
-  assert.match(visible(await down.text()), /Meetings could not be read/);
+    const down = await edgeWorker.fetch(new Request("https://cityscroll.org/browse/meetings/"), assetEnv({ missing: true }));
+    assert.equal(down.status, 503);
+    assert.equal(down.headers.get("cache-control"), "no-store");
+    assert.match(visible(await down.text()), /Meetings could not be read/);
+  });
 });
 
 test("an agency link redirects to its canonical scope and the scoped list renders", async () => {
@@ -472,6 +477,25 @@ test("an agency link redirects to its canonical scope and the scoped list render
     const scoped = await edgeWorker.fetch(new Request(new URL(response.headers.get("location"), "https://cityscroll.org")), env);
     assert.equal(scoped.status, 200);
   }
+});
+
+test("buildMeetingsResult advances the upcoming_first cutoff when today is newer than the snapshot generated_at", () => {
+  const model = {
+    schema: "cityscroll.shared_meeting_read_model.v1",
+    generated_at: "2026-12-08T06:00:00Z",
+    freshness: { checked_at: "2026-12-08T06:00:00Z" },
+    sources: {},
+    rows: [
+      row("past-dec-08", { event_date: "2026-12-08T10:00:00" }),
+      row("today-dec-10", { event_date: "2026-12-10T10:00:00" }),
+      row("future-dec-14", { event_date: "2026-12-14T10:00:00" }),
+    ],
+  };
+  const { result } = buildMeetingsResult(model, parseMeetingsQuery(""), { today: "2026-12-10" });
+  assert.deepEqual(
+    result.results.map((item) => item.meeting_id),
+    ["meeting:test:today-dec-10", "meeting:test:future-dec-14", "meeting:test:past-dec-08"],
+  );
 });
 
 // ---------------------------------------------------------------------------
