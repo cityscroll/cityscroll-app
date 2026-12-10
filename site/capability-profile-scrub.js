@@ -1,7 +1,7 @@
 /**
  * Classic synchronous scrub for capability-compare profile query params.
  *
- * Included in <head> before analytics.js and clarity.js so legacy
+ * Included in <head> before analytics.js so legacy
  * capability_keywords / jet_vac_truck / landscaping never remain in
  * location.href when those collectors first read the URL. The module boot in
  * app/capability-compare.mjs still scrubs as a backup.

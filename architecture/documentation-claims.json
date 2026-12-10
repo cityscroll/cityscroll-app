@@ -137,8 +137,8 @@
       },
       "expected": "the browser loader carries a configured project id and is included by the top-level site documents",
       "owner": {
-        "path": "site/clarity.js",
-        "locator": "CONFIGURED_PROJECT_ID",
+        "path": "tools/collection_boundary_facts.mjs",
+        "locator": "readClarityLoader()",
         "fact": "collection_boundary.third_party_loader.configured",
         "deriver": "tools/collection_boundary_facts.mjs"
       },
@@ -300,8 +300,8 @@
       "adjudicated_by": "the site owner, against the provider account and the owned collection reference",
       "expected": "the loader appends the provider script and never inspects the response, so success, provider retention, and dashboard masking are all outside this tree",
       "owner": {
-        "path": "site/clarity.js",
-        "locator": "boot()",
+        "path": "tools/collection_boundary_facts.mjs",
+        "locator": "readClarityLoader()",
         "fact": "collection_boundary.third_party_loader.load_outcome_observed",
         "deriver": "tools/collection_boundary_facts.mjs"
       },

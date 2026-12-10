@@ -1,7 +1,7 @@
 /**
  * Classic synchronous scrub for program-history profile query params.
  *
- * Included in <head> before analytics.js and clarity.js so legacy
+ * Included in <head> before analytics.js so legacy
  * capability_keywords / job_training / employer_placement /
  * roof_installation_crew never remain in location.href when those collectors
  * first read the URL. The module boot in app/program-history.mjs still scrubs
