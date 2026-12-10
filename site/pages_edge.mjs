@@ -1879,11 +1879,52 @@ export function retiredFallbackResponse(request, url) {
   return request.method === "HEAD" ? new Response(null, { status: 404, headers }) : new Response(body, { status: 404, headers });
 }
 
+async function handlePeoplePage(request, env, url) {
+  const { loadPeoplePage, parsePeopleQuery, renderPeopleCapabilityPage, renderPeopleCapabilityXml } = await import("./people_capability_page.mjs");
+  const parsed = parsePeopleQuery(url.searchParams);
+  const { state, result, kindCounts, generatedAt } = await loadPeoplePage(parsed, {
+    readAsset: (path) => staticAsset(env, request, path),
+  });
+  return capabilityDocumentResponse(request, url, result, {
+    html: ({ returnToWincitywork }) => renderPeopleCapabilityPage(result, {
+      state,
+      kindCounts,
+      generatedAt,
+      returnToWincitywork,
+    }),
+    xml: () => renderPeopleCapabilityXml(result, { state }),
+  });
+}
+
+async function handleLandPage(request, env, url) {
+  const { loadLandPage, parseLandQuery, renderLandCapabilityPage, renderLandCapabilityXml } = await import("./land_capability_page.mjs");
+  const parsed = parseLandQuery(url.searchParams);
+  const { state, result, statusCounts } = await loadLandPage(parsed, {
+    readAsset: (path) => staticAsset(env, request, path),
+  });
+  return capabilityDocumentResponse(request, url, result, {
+    html: ({ returnToWincitywork }) => renderLandCapabilityPage(result, {
+      state,
+      statusCounts,
+      returnToWincitywork,
+    }),
+    xml: () => renderLandCapabilityXml(result, { state }),
+  });
+}
+
 async function handleBrowse(request, env, facet) {
   const url = new URL(request.url);
   // The Rules document owns its own address: its agency filter is a display name,
   // which the legacy agency-to-scope rewrite below would turn into a facet it ignores.
   if (facet === "rules") return handleRulesPage(request, env, url);
+  // Strangler Fig opt-in for unified fast SSR People & Land capability pages
+  // (`?ui=cap` or `PEOPLE_CAPABILITY_PAGE="true"` / `LAND_CAPABILITY_PAGE="true"`).
+  if (facet === "people" && (url.searchParams.get("ui") === "cap" || env?.PEOPLE_CAPABILITY_PAGE === "true")) {
+    return handlePeoplePage(request, env, url);
+  }
+  if (facet === "zoning" && url.searchParams.get("view") !== "map" && (url.searchParams.get("ui") === "cap" || env?.LAND_CAPABILITY_PAGE === "true")) {
+    return handleLandPage(request, env, url);
+  }
   const canonical = canonicalizeBrowseUrl(url.href);
   if (canonical !== `${url.pathname}${url.search}`) {
     return Response.redirect(new URL(canonical, url.origin), 302);
@@ -2213,7 +2254,12 @@ export default {
     if (browse.kind === "concept") return handleBrowseConcept(request, env, browse.concept);
     if (browse.kind === "object") return handleBrowseObject(request, env, browse.object);
     if (browse.kind === "unknown") {
-      if (browse.facet === "land") return Response.redirect(new URL("/browse/zoning/", request.url), 302);
+      if (browse.facet === "land") {
+        if (url.searchParams.get("ui") === "cap" || env?.LAND_CAPABILITY_PAGE === "true") {
+          return handleLandPage(request, env, url);
+        }
+        return Response.redirect(new URL("/browse/zoning/", request.url), 302);
+      }
       return unavailableBrowseResponse(browse.facet);
     }
     if (isVendorDirectoryPath(url.pathname)) {
