@@ -104,12 +104,14 @@ test("the island stays under its byte budget and never reads another origin", ()
 test("open rows carry the capability's titles, identifiers, deadlines and agency links, and pass the Tier 1 audit", () => {
   const { html, result } = openPage();
   const first = result.results[0];
-  assert.equal(first.display_title, normalizeProcurementTitle(SNAPSHOT.notices[0].short_title, { pin: SNAPSHOT.notices[0].pin }).display_title);
+  const source = SNAPSHOT.notices.find((notice) => notice.request_id === first.id);
+  assert.ok(source, "the first open row is a notice in the snapshot");
+  assert.equal(first.display_title, normalizeProcurementTitle(source.short_title, { pin: source.pin }).display_title);
   assert.ok(result.results.every((row) => !/^[^a-z]{40,}$/.test(row.display_title)), "no heading is all capitals");
   assert.match(html, new RegExp(`PIN ${first.pin}`));
   // The first open row is whichever solicitation currently closes soonest, so its deadline
   // and agency are read from the snapshot rather than pinned to one record.
-  assert.match(html, new RegExp(`Responses due ${contractsDeadline(SNAPSHOT.notices[0].due_date).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`));
+  assert.match(html, new RegExp(`Responses due ${contractsDeadline(source.due_date).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`));
   // Whether a given solicitation's agency resolves to a registered agency page rotates with the
   // open population, so assert the property over the rows rather than over the first one.
   const linked = result.results.filter((row) => row.agency_href);
@@ -281,6 +283,8 @@ test("the edge serves the capability document, its XML view, and a plain redirec
       return body ? new Response(body, { status: 200, headers: { "content-type": "application/json" } }) : new Response("missing", { status: 404 });
     } },
   };
+  const open = buildOpenContractsResult(SNAPSHOT, parseContractsQuery(""), { clock: CLOCK, agencies: AGENCIES });
+  const firstOpenId = open.result.results[0].id;
   // determinism-lint: allow clock the test pins the evaluation moment the edge reads from the system clock.
   const realDate = globalThis.Date;
   globalThis.Date = class extends realDate {
@@ -299,7 +303,7 @@ test("the edge serves the capability document, its XML view, and a plain redirec
     assert.match(xml.headers.get("content-type"), /application\/xml/);
     const xmlBody = await xml.text();
     assert.match(xmlBody, /<cityscroll-view[^>]*capability="contracts\.browse@1"/);
-    assert.match(xmlBody, new RegExp(SNAPSHOT.notices[0].request_id));
+    assert.match(xmlBody, new RegExp(firstOpenId));
     const viaQuery = await edgeWorker.fetch(new Request("https://cityscroll.org/browse/contracts/?format=xml"), env);
     assert.equal(wantsSemanticXml(new Request("https://cityscroll.org/browse/contracts/?format=xml")), true);
     assert.match(viaQuery.headers.get("content-type"), /application\/xml/);
@@ -329,7 +333,11 @@ test("when the registered read cannot answer, recent awards say so with a 503 th
 
 test("a very long publisher title is cut at a word so the document keeps its byte budget", () => {
   const long = `${"Citywide emergency generator maintenance and repair services ".repeat(30)}end`;
-  const snapshot = { ...SNAPSHOT, notices: [{ ...SNAPSHOT.notices[0], display_title: long, short_title: long }] };
+  const openNotice = SNAPSHOT.notices.find((notice) => notice.due_date) || SNAPSHOT.notices[0];
+  const snapshot = {
+    ...SNAPSHOT,
+    notices: [{ ...openNotice, display_title: long, short_title: long, due_date: "2099-01-01T00:00:00.000" }],
+  };
   const state = parseContractsQuery("");
   const { result } = buildOpenContractsResult(snapshot, state, { clock: CLOCK, agencies: AGENCIES });
   const title = result.results[0].display_title;

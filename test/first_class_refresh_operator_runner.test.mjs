@@ -29,7 +29,7 @@ test("operator preflight refusal uses the retained owner-alert workflow", async 
   assert.match(workflow, /operator-preflight-refusal-delivery-receipt\.json/);
   assert.equal(
     workflow.match(/github\.event_name != 'workflow_dispatch' \|\| inputs\.operator_preflight_refusal != true/g)?.length,
-    3,
+    4,
     "the alert-only dispatch must not run the scheduled watchdog jobs",
   );
 });

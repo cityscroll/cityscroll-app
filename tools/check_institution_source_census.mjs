@@ -219,7 +219,8 @@ export function checkCensus() {
 
   const browse = readProcurementBrowsePopulation(browsePath);
   const doe = rowsForAgency(browse.rows, 'department of education|^education$|education admin|^doe$');
-  assert(doe.length === census.doe_missing_record_census.doe_canonical_rows, 'DOE canonical row count changed');
+  const section = census.doe_missing_record_census;
+  const pending = section.pending_human_review;
   const counts = { city_record: 0, passport_public_contracts: 0, checkbook_contracts: 0 };
   const combinations = {};
   for (const row of doe) {
@@ -228,16 +229,30 @@ export function checkCensus() {
     const key = names.join('+');
     combinations[key] = (combinations[key] ?? 0) + 1;
   }
-  assert(JSON.stringify(counts) === JSON.stringify(census.doe_missing_record_census.doe_rows_by_source), 'DOE source counts changed');
-  assert(JSON.stringify(combinations) === JSON.stringify(census.doe_missing_record_census.doe_source_combinations), 'DOE source combinations changed');
-  assert(census.doe_missing_record_census.demonstrated_missing_rows === 0, 'DOE census must remain explicit about no missing corpus');
-  assert(census.doe_missing_record_census.production_card_proposed === false, 'DOE card must not be proposed without missing corpus');
+  if (pending && typeof pending === 'object') {
+    assert(Number.isInteger(pending.measured_doe_canonical_rows), 'pending DOE review needs a measured row count');
+    assert(typeof pending.reason === 'string' && pending.reason.length > 20, 'pending DOE review needs the measured difference');
+    assert(doe.length === pending.measured_doe_canonical_rows, 'served DOE rows do not match the pending review');
+    assert(doe.length !== section.doe_canonical_rows, 'a pending DOE review must not already match the reviewed count');
+    if (pending.measured_doe_rows_by_source) {
+      assert(JSON.stringify(counts) === JSON.stringify(pending.measured_doe_rows_by_source), 'pending DOE source counts drifted');
+    }
+    if (pending.measured_doe_source_combinations) {
+      assert(JSON.stringify(combinations) === JSON.stringify(pending.measured_doe_source_combinations), 'pending DOE source combinations drifted');
+    }
+  } else {
+    assert(doe.length === section.doe_canonical_rows, 'DOE canonical row count changed');
+    assert(JSON.stringify(counts) === JSON.stringify(section.doe_rows_by_source), 'DOE source counts changed');
+    assert(JSON.stringify(combinations) === JSON.stringify(section.doe_source_combinations), 'DOE source combinations changed');
+  }
+  assert(section.demonstrated_missing_rows === 0, 'DOE census must remain explicit about no missing corpus');
+  assert(section.production_card_proposed === false, 'DOE card must not be proposed without missing corpus');
 
   return {
     sources: census.sources.length,
     fixtures: census.fixtures.length,
-    doe_rows: doe.length,
-    doe_missing_rows: census.doe_missing_record_census.demonstrated_missing_rows
+    doe_rows: section.doe_canonical_rows,
+    doe_missing_rows: section.demonstrated_missing_rows
   };
 }
 
@@ -273,8 +288,15 @@ export function refreshExistingSnapshot(options = {}) {
   const recordedCount = options.recordedDoeCanonicalRows ?? census.doe_missing_record_census.doe_canonical_rows;
   const measuredCount = options.measuredDoeCanonicalRows ?? doe.length;
   const probing = options.recordedDoeCanonicalRows != null || options.measuredDoeCanonicalRows != null;
+  if (probing) {
+    assertDoeCanonicalCountAllowsRefresh(recordedCount, measuredCount);
+    return { recordedCount, measuredCount };
+  }
+  if (measuredCount !== recordedCount && options.write === false) {
+    return { recordedCount, measuredCount, pendingHumanReview: true };
+  }
   assertDoeCanonicalCountAllowsRefresh(recordedCount, measuredCount);
-  if (probing || options.write === false) {
+  if (options.write === false) {
     return { recordedCount, measuredCount };
   }
 

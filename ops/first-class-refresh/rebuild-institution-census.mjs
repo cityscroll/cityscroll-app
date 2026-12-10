@@ -67,19 +67,44 @@ const decision = doeCensusCountDecision({
   measuredIds: doeContractIds(doe),
   recordedCount: measured.doe_canonical_rows,
 });
-if (decision.action === "refuse") {
-  throw new Error(decision.reason);
+function stampMechanicalFingerprints() {
+  for (const entry of Object.values(census.existing_snapshot.artifacts)) {
+    entry.sha256 = createHash("sha256").update(readFileSync(entry.path)).digest("hex");
+  }
+  census.existing_snapshot.artifacts.browse_rows.row_count = browse.rows.length;
+  census.existing_snapshot.artifacts.spine_sources.passport_contract_rows = spine.rows.passport_contracts.length;
+  census.existing_snapshot.artifacts.shared_read_model.object_count = shared.counts.total;
+  census.existing_snapshot.generated_at = shared.generated_at;
+  census.existing_snapshot.served_source_counts = countsFor(browse.rows).counts;
+  measured.served_measurement = { artifact: "site/data/procurement_browse_rows.json", generated_at: shared.generated_at };
 }
 
-for (const entry of Object.values(census.existing_snapshot.artifacts)) {
-  entry.sha256 = createHash("sha256").update(readFileSync(entry.path)).digest("hex");
+// An unreviewed Department of Education count is reported and left at the
+// reviewed number. The mechanical fingerprints still move with the refreshed
+// artifacts, and the step exits successfully so unrelated datasets can publish.
+if (decision.action === "refuse") {
+  stampMechanicalFingerprints();
+  const measuredDoe = countsFor(doe);
+  measured.pending_human_review = {
+    measured_doe_canonical_rows: doe.length,
+    measured_doe_rows_by_source: measuredDoe.counts,
+    measured_doe_source_combinations: measuredDoe.combinations,
+    added_contract_ids: decision.added || [],
+    removed_contract_ids: decision.removed || [],
+    reason: decision.reason,
+    measured_at: shared.generated_at,
+  };
+  writeFileSync(censusPath, `${JSON.stringify(census, null, 2)}\n`);
+  console.error(
+    `Department of Education census count needs a human re-review and was not rewritten `
+    + `(${measured.doe_canonical_rows} reviewed, ${doe.length} served). Other refreshed datasets remain eligible. ${decision.reason}`,
+  );
+  console.log("Recorded a pending Department of Education census review; the reviewed count was not rewritten.");
+  process.exit(0);
 }
-census.existing_snapshot.artifacts.browse_rows.row_count = browse.rows.length;
-census.existing_snapshot.artifacts.spine_sources.passport_contract_rows = spine.rows.passport_contracts.length;
-census.existing_snapshot.artifacts.shared_read_model.object_count = shared.counts.total;
-census.existing_snapshot.generated_at = shared.generated_at;
-census.existing_snapshot.served_source_counts = countsFor(browse.rows).counts;
-measured.served_measurement = { artifact: "site/data/procurement_browse_rows.json", generated_at: shared.generated_at };
+
+stampMechanicalFingerprints();
+delete measured.pending_human_review;
 
 const reviewedAction = decision.action === "apply_reviewed_additions"
   || decision.action === "apply_reviewed_window_movement";

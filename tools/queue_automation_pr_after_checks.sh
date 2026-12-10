@@ -115,7 +115,36 @@ for ((attempt = 1; attempt <= max_attempts; attempt += 1)); do
   if [ "$checks_status" -eq 0 ]; then
     if [ -n "$refresh_base_branch" ]; then
       script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+      set +e
       bash "$script_dir/check_refresh_mergeability.sh" "$refresh_base_branch" "$expected_head"
+      merge_status=$?
+      set -e
+      if [ "$merge_status" -ne 0 ]; then
+        realign_attempts="${REFRESH_BASE_REALIGN_ATTEMPTS:-0}"
+        if [ "$merge_status" -ne 1 ] || [ "$realign_attempts" -ge 2 ]; then
+          echo "Refresh publication could not be queued on ${refresh_base_branch} after ${realign_attempts} regeneration attempt(s)." >&2
+          exit 1
+        fi
+        next_attempt=$((realign_attempts + 1))
+        echo "Refresh data commit conflicts with ${refresh_base_branch} after checks passed; regenerating onto the current base (attempt ${next_attempt} of 2)."
+        REFRESH_PUBLISH_MAX_ATTEMPTS=1 bash "$script_dir/publish_refresh_data_commit.sh" "$refresh_base_branch"
+        branch_name="$(git rev-parse --abbrev-ref HEAD)"
+        if [ -z "$branch_name" ] || [ "$branch_name" = "HEAD" ]; then
+          echo "cannot update the refresh branch from a detached checkout." >&2
+          exit 1
+        fi
+        remote_tip="$(git ls-remote origin "refs/heads/${branch_name}" | awk 'NR==1 { print $1 }')"
+        if [ -z "$remote_tip" ]; then
+          echo "cannot update ${branch_name}: the branch is not on origin." >&2
+          exit 1
+        fi
+        git -c pack.threads=1 push --force-with-lease="refs/heads/${branch_name}:${remote_tip}" origin "HEAD:refs/heads/${branch_name}"
+        expected_head="$(git rev-parse --verify HEAD)"
+        REFRESH_BASE_REALIGN_ATTEMPTS="$next_attempt"
+        echo "Regenerated pull request #${pr_number} onto ${expected_head}; required checks must pass on that head before automatic merge."
+        settle_head
+        continue
+      fi
     fi
     verify_head
     gh pr merge "$pr_number" --auto --match-head-commit "$expected_head"

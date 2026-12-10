@@ -1072,7 +1072,8 @@ test("constellation surfaces only public Sanitation CWZ rule edges after attachm
   const rulesBridge = html.match(/<section id="mandates-rules"[\s\S]*?<\/section>/)?.[0] || "";
   // Public CWZ edge renders a notice link from the evidence chip (title + ↗, no City Record button).
   assert.match(rulesBridge, /data-mandate-id="64116-001"[^>]*data-observation-status="observed"/);
-  assert.match(rulesBridge, /Commercial Waste Zones|#notice\/20260605008|\/notices\/20260605008/);
+  assert.match(rulesBridge, /data-mandate-id="64116-001"[\s\S]*?\/notices\/\d+/);
+  assert.match(rulesBridge, /commercial waste zones/i);
   assert.doesNotMatch(rulesBridge, /City Record:/);
   // Evidence-only rows may remain listed without public edge links.
   assert.doesNotMatch(html, /not a compliance|not a verdict|ignored the law|out of compliance|missed its mandate/i);

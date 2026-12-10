@@ -50,6 +50,7 @@ fi
 # retry without hiding the last known publication path.
 head_sha="$(git rev-parse HEAD)"
 bash "$SCRIPT_DIR/queue_automation_pr_after_checks.sh" "$current_pr" "$head_sha" "$base_branch"
+head_sha="$(git rev-parse HEAD)"
 echo "Queued pull request #${current_pr} at ${head_sha}."
 
 # A dated branch is useful evidence for a particular run, but its pull request

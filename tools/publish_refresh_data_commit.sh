@@ -1,0 +1,151 @@
+#!/usr/bin/env bash
+# Replay a generated data commit onto the current base when that base has
+# moved. Generated paths keep the bytes from the data commit. This script
+# does not push.
+#
+# A clean ancestor check is enough when the base has not moved. When the
+# base has moved, the data commit's own file changes are applied onto the
+# new base tree and committed there. Conflicting generated files are taken
+# whole from the data commit, because they are rebuilt artifacts rather than
+# hand-merged source. The replay stops after REFRESH_PUBLISH_MAX_ATTEMPTS
+# (default 2) and writes .artifacts/refresh-publish-receipt.json either way.
+set -euo pipefail
+
+base_branch="${1:?a base branch is required}"
+max_attempts="${REFRESH_PUBLISH_MAX_ATTEMPTS:-2}"
+receipt_path="${REFRESH_PUBLISH_RECEIPT:-.artifacts/refresh-publish-receipt.json}"
+
+if ! [[ "$max_attempts" =~ ^[1-9][0-9]*$ ]]; then
+  echo "REFRESH_PUBLISH_MAX_ATTEMPTS must be a positive integer." >&2
+  exit 2
+fi
+
+refresh_commit="$(git rev-parse --verify --end-of-options "HEAD^{commit}")"
+content_commit="$refresh_commit"
+commit_message="$(git log -1 --format=%B "$refresh_commit")"
+base_before=""
+base_after=""
+outcome="refused"
+regenerations=0
+overlay_list="$(mktemp)"
+index_tmp=""
+
+cleanup() {
+  rm -f "$overlay_list"
+  if [ -n "$index_tmp" ]; then
+    rm -f "$index_tmp"
+  fi
+}
+trap cleanup EXIT
+
+fetch_base() {
+  # The refspec is the last argument so a publication test can observe this
+  # fetch specifically. --refmap= leaves the remote-tracking branch alone.
+  git fetch --quiet --no-tags --refmap= origin "refs/heads/$base_branch"
+  git rev-parse --verify --end-of-options "FETCH_HEAD^{commit}"
+}
+
+replay_onto() {
+  local content="$1"
+  local base="$2"
+  local index tree new mode blob line status path
+  index="$(mktemp)"
+  rm -f "$index"
+  index_tmp="$index"
+  GIT_INDEX_FILE="$index" git read-tree "$base"
+  while IFS=$'\t' read -r status path; do
+    [ -n "${path:-}" ] || continue
+    case "${status:0:1}" in
+      D)
+        GIT_INDEX_FILE="$index" git update-index --force-remove -- "$path"
+        ;;
+      *)
+        line="$(git ls-tree -r "$content" -- "$path")"
+        if [ -z "$line" ]; then
+          echo "refresh replay cannot read $path from $content" >&2
+          exit 1
+        fi
+        mode="${line%% *}"
+        blob="$(git rev-parse --verify --end-of-options "${content}:${path}")"
+        GIT_INDEX_FILE="$index" git update-index --add --cacheinfo "$mode" "$blob" "$path"
+        ;;
+    esac
+  done < <(git diff-tree --no-commit-id --name-status -r "${content}^" "$content")
+  tree="$(GIT_INDEX_FILE="$index" git write-tree)"
+  rm -f "$index"
+  index_tmp=""
+  new="$(git commit-tree "$tree" -p "$base" -m "$commit_message")"
+  git diff-tree --no-commit-id --name-only -r "${content}^" "$content" >> "$overlay_list"
+  git reset --hard --quiet "$new"
+  content_commit="$new"
+}
+
+while [ "$regenerations" -le "$max_attempts" ]; do
+  base_sha="$(fetch_base)"
+  if [ -z "$base_before" ]; then
+    base_before="$base_sha"
+  fi
+  base_after="$base_sha"
+  needs_replay=1
+  if git merge-base --is-ancestor "$base_sha" "$content_commit"; then
+    confirmed="$(fetch_base)"
+    base_after="$confirmed"
+    if [ "$confirmed" = "$base_sha" ] || git merge-base --is-ancestor "$confirmed" "$content_commit"; then
+      needs_replay=0
+    else
+      base_sha="$confirmed"
+    fi
+  fi
+  if [ "$needs_replay" -eq 0 ]; then
+    if [ "$regenerations" -eq 0 ]; then
+      outcome="already_based"
+      echo "Refresh publication is based on ${base_branch} at ${base_after}."
+    else
+      outcome="regenerated_onto_base"
+    fi
+    break
+  fi
+  if [ "$regenerations" -ge "$max_attempts" ]; then
+    outcome="refused"
+    echo "Refresh publication could not land on ${base_branch} at ${base_sha} after ${max_attempts} attempts."
+    break
+  fi
+  next_attempt=$((regenerations + 1))
+  echo "Refresh publication regenerated the data commit onto ${base_branch} at ${base_sha} (attempt ${next_attempt} of ${max_attempts})."
+  replay_onto "$content_commit" "$base_sha"
+  regenerations="$next_attempt"
+done
+
+published_commit="$(git rev-parse --verify --end-of-options HEAD^{commit})"
+mkdir -p "$(dirname "$receipt_path")"
+python3 - "$receipt_path" "$outcome" "$regenerations" "$max_attempts" "$refresh_commit" "$published_commit" "$base_before" "$base_after" "$base_branch" "$overlay_list" <<'PY'
+import json
+import sys
+
+(path, outcome, attempts, max_attempts, refresh, published, before, after, branch, overlay) = sys.argv[1:]
+paths = []
+with open(overlay, encoding="utf-8") as handle:
+    for line in handle:
+        name = line.strip()
+        if name and name not in paths:
+            paths.append(name)
+document = {
+    "schema": "cityscroll.refresh_publish_receipt.v1",
+    "outcome": outcome,
+    "attempts": int(attempts),
+    "max_attempts": int(max_attempts),
+    "base_branch": branch,
+    "refresh_commit": refresh,
+    "published_commit": published,
+    "base_before": before,
+    "base_after": after,
+    "overlay_paths": paths,
+}
+with open(path, "w", encoding="utf-8") as handle:
+    json.dump(document, handle, indent=2)
+    handle.write("\n")
+PY
+
+if [ "$outcome" = "refused" ]; then
+  exit 1
+fi

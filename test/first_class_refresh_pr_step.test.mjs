@@ -136,7 +136,7 @@ function prepareMainAdvance(f, file) {
   return { REAL_GIT: realGit, ADVANCE_MARKER: marker, ADVANCE_MAIN_FROM: upstream };
 }
 
-test("an overlapping main update leaves an existing refresh branch and its PR untouched", () => {
+test("an overlapping main update replays the generated dataset onto the new base", () => {
   const f = fixture();
   try {
     const branch = "refs/heads/data/first-class-refresh-20260906";
@@ -146,16 +146,18 @@ test("an overlapping main update leaves an existing refresh branch and its PR un
 
     const result = invoke(f, { GH_OPEN_PR: "1234" });
 
-    assert.notEqual(result.status, 0);
-    assert.match(result.stderr, /site\/data\/dataset\.json/);
-    assert.equal(git(f.work, "ls-remote", f.remote, branch), previousHead);
-    assert.equal(ghCalls(f), "");
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /Refresh publication regenerated the data commit onto main/);
+    assert.match(result.stdout, /Updated existing pull request #1234/);
+    assert.notEqual(git(f.work, "ls-remote", f.remote, branch), previousHead);
+    assert.match(git(f.work, "show", "HEAD:site/data/dataset.json"), /"vintage":"second"/);
+    assert.match(ghCalls(f), /pr merge 1234 --auto/);
   } finally {
     rmSync(f.root, { recursive: true, force: true });
   }
 });
 
-test("a main update after the first base fetch leaves the refresh branch untouched", () => {
+test("a main update after the first base fetch replays the generated dataset onto the new base", () => {
   const f = fixture();
   try {
     const branch = "refs/heads/data/first-class-refresh-20260906";
@@ -165,10 +167,11 @@ test("a main update after the first base fetch leaves the refresh branch untouch
 
     const result = invoke(f, { GH_OPEN_PR: "1234", ...raceEnv });
 
-    assert.notEqual(result.status, 0);
-    assert.match(result.stderr, /site\/data\/dataset\.json/);
-    assert.equal(git(f.work, "ls-remote", f.remote, branch), previousHead);
-    assert.equal(ghCalls(f), "");
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /Refresh publication regenerated the data commit onto main/);
+    assert.notEqual(git(f.work, "ls-remote", f.remote, branch), previousHead);
+    assert.match(git(f.work, "show", "HEAD:site/data/dataset.json"), /"vintage":"second"/);
+    assert.match(ghCalls(f), /pr merge 1234 --auto/);
   } finally {
     rmSync(f.root, { recursive: true, force: true });
   }
