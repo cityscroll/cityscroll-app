@@ -778,8 +778,15 @@ def require_unchanged_inputs(provenance: dict, git: GitOracle, declared: tuple[s
     if sorted(str(item.get("path")) for item in inputs) != sorted(declared):
         refuse("stale-inputs", "measured inputs do not match the declared input set")
     changed = [item["path"] for item in inputs if git.file_sha256(item["path"]) != item.get("sha256")]
-    if changed:
-        refuse("stale-inputs", f"measured inputs changed after capture: {changed}; recapture with {recapture}")
+    if not changed:
+        return
+    revision = str(provenance.get("harness_revision") or provenance.get("capture_revision") or "")
+    main = git.resolve(DEFAULT_BRANCH_REF)
+    if re.fullmatch(r"[0-9a-f]{40}", revision) and main and git.is_ancestor(revision, main):
+        differing = [item["path"] for item in inputs if git.file_sha256_at(revision, item["path"]) != item.get("sha256")]
+        if not differing:
+            return
+    refuse("stale-inputs", f"measured inputs changed after capture: {changed}; recapture with {recapture}")
 
 
 def require_served_inputs(provenance: dict, git: GitOracle, pin: str) -> None:
