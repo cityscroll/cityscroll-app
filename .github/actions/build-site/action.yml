@@ -72,6 +72,30 @@ runs:
     - name: Install PDF text extraction for first-class calendars
       shell: bash
       run: "${{ inputs.source-dir }}/tools/install_pinned_poppler_utils.sh"
+    # build_shared_procurement_read_model.mjs accounts for ~623s (72%) of every
+    # cold site build. Cache its deterministic outputs + check receipt by exact
+    # input/generator hash when building from committed inputs; derived_json_build_boundary.mjs
+    # still validates every input, moduleSourceFingerprint, and output digest via
+    # `--check --receipt-only` before skipping the rebuild (failing closed on mismatch).
+    - name: Cache deterministic shared procurement read model
+      if: inputs.procurement-group-id == '' && inputs.refresh-resident-snapshots != 'true'
+      uses: actions/cache@v4
+      with:
+        path: |
+          ${{ inputs.source-dir }}/.artifacts/procurement-read-model-check.json
+          ${{ inputs.source-dir }}/site/data/shared_procurement_read_model.json
+          ${{ inputs.source-dir }}/site/data/shared_procurement_read_model
+          ${{ inputs.source-dir }}/site/data/notice_procurement_subjects_lookup.json
+          ${{ inputs.source-dir }}/site/data/notice_procurement_subjects
+          ${{ inputs.source-dir }}/site/data/procurement_browse_rows.json
+          ${{ inputs.source-dir }}/site/data/procurement_browse_rows_population
+          ${{ inputs.source-dir }}/site/data/procurement_browse_rows
+          ${{ inputs.source-dir }}/site/data/procurement_browse_query.json
+          ${{ inputs.source-dir }}/site/data/procurement_browse_query_rows.json
+          ${{ inputs.source-dir }}/site/data/procurement_browse_capability.json
+          ${{ inputs.source-dir }}/site/data/procurement_browse_capability
+          ${{ inputs.source-dir }}/site/data/procurement_digest_snapshot.json
+        key: procurement-read-model-v1-${{ runner.os }}-${{ hashFiles('tools/build_shared_procurement_read_model.mjs', 'tools/lib/procurement_*.mjs', 'tools/lib/generated_artifact_check_receipt.mjs', 'tools/lib/module_source_fingerprint.mjs', 'site/*procurement*.mjs', 'site/contract_search_bridge.mjs', 'site/crol_notice_publication_policy.mjs', 'site/passport_*.mjs', 'site/notice_subject_projection.mjs', 'capabilities/procurement_lifecycle_spine_read.mjs', 'worker/src/lib/passport_parse.mjs', 'worker/src/lib/mta_procurement_source_records.mjs', 'warehouse/lib/mta_opportunities.mjs', 'site/data/procurement_spine_sources.json', 'site/data/passport_sources/retained_contract_families.json', 'warehouse/fixtures/authority-native-procurement/mta-opportunities.v1.json', 'site/data/ocp_awards_warehouse_lookup.json', 'site/data/mta_procurement_sources.json', 'site/data/analytics_registered_contracts.json', 'site/data/analytics_payments.json') }}
     - name: Build provider-neutral public artifact
       id: build
       shell: bash
