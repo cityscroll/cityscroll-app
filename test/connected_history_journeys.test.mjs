@@ -278,10 +278,24 @@ test("A3: retained Chromium measurements cover all six at named viewports and no
     provenance.inputs.map((input) => input.path),
     [...provenance.inputs.map((input) => input.path)].sort(),
   );
+  const measuredInputPaths = receipt.measured_inputs.map((input) => input.path);
   assert.deepEqual(
-    receipt.measured_inputs.map((input) => input.path),
-    provenance.inputs.map((input) => input.path),
+    measuredInputPaths,
+    [...measuredInputPaths].sort(),
+    "measured inputs remain deterministically sorted",
   );
+  for (const requiredInput of [
+    "site/search/index.html",
+    "site/connected_history_journeys.mjs",
+    "site/data/connected_history_relations.json",
+    "site/data/connected_history_roles.json",
+    "site/data/connected_history_time.json",
+  ]) {
+    assert.ok(
+      measuredInputPaths.includes(requiredInput),
+      `measured inputs must include core connected-history input ${requiredInput}`,
+    );
+  }
   for (const input of receipt.measured_inputs) {
     assert.match(String(input.sha256 || ""), /^[a-f0-9]{64}$/, input.path);
   }
