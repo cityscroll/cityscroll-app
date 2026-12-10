@@ -459,9 +459,11 @@ function rateHtml(coverage) {
 }
 
 function sourceMeta(source) {
+  const rawBasis = text(source.lookup_basis);
+  const basis = rawBasis && rawBasis !== "not_applicable" && rawBasis !== "none" ? rawBasis : null;
   const parts = [
     source.lookup_as_of ? `lookup as of ${source.lookup_as_of}` : null,
-    source.lookup_basis ? `lookup: ${source.lookup_basis}` : null,
+    basis ? `lookup: ${basis}` : null,
     source.denominator != null && source.population
       ? `${source.denominator} in ${source.population}`
       : (source.vintage ? ["Source snapshot", source.vintage].join(" ") : null),
@@ -485,7 +487,7 @@ export function renderCrossSourceCoverageLedger(ledger) {
     return `<li class="cross-source-coverage-source" data-source-system="${esc(source.source_system)}" data-coverage-state="${esc(source.state)}" data-unresolved="${source.unresolved ? "1" : "0"}">${name}<span class="cross-source-coverage-state">${esc(source.state_label)}</span>${action}${meta ? `<span class="cross-source-coverage-meta">${esc(meta)}</span>` : ""}</li>`;
   }).join("");
   if (!items) return "";
-  return `<section class="node-section node-card cross-source-coverage-ledger" data-cross-source-coverage-ledger="1" aria-labelledby="cross-source-coverage-heading"><h2 id="cross-source-coverage-heading">Source coverage</h2><p class="cross-source-coverage-lead">Declared publisher lookup state for this record. No exact match is a snapshot miss, not a conclusion that the publisher never issued the record.</p><ul class="cross-source-coverage-sources">${items}</ul>${rateHtml(ledger.measured_coverage)}</section>`;
+  return `<section class="node-section node-card cross-source-coverage-ledger" data-cross-source-coverage-ledger="1" aria-labelledby="cross-source-coverage-heading"><h2 id="cross-source-coverage-heading">Source coverage</h2><p class="cross-source-coverage-lead">Official sources checked for this record. A snapshot miss means it was not in the latest sync, not that the agency never issued it.</p><ul class="cross-source-coverage-sources">${items}</ul>${rateHtml(ledger.measured_coverage)}</section>`;
 }
 
 export const COVERAGE_READER_PROJECTION_SCHEMA = "cityscroll.coverage_reader_projection.v1";
