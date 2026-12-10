@@ -52,7 +52,6 @@ site/data/attachment_metadata_lookup.json
 site/data/attachment_related_notices.json
 site/data/award_registration_dwell.json
 site/data/award_registration_dwell_lookup.json
-site/data/award_registration_dwell_observations.json
 site/data/award_sources/verification_receipts/award_registration_dwell_latest.json
 site/data/bbl_mappluto_centroids_lookup.json
 site/data/bid_tabulation_sources/verification_receipts/bid_tabulations_historical_2026-07-30.json

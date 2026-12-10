@@ -193,9 +193,13 @@
     {
       "dataset_id": "procurement-site-evidence",
       "tier": "wave2b",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/procurement_site_evidence.json"
+      ],
+      "owner_files": [
+        "tools/build_procurement_site_evidence.mjs",
+        "warehouse/lib/procurement_site_evidence.mjs"
       ]
     },
     {
@@ -346,9 +350,13 @@
     {
       "dataset_id": "award-registration-dwell-observations",
       "tier": "wave3",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/award_registration_dwell_observations.json"
+      ],
+      "owner_files": [
+        "site/award_registration_dwell_view.mjs",
+        "tools/build_award_registration_dwell.mjs"
       ]
     },
     {
@@ -378,10 +386,13 @@
     {
       "dataset_id": "analytics-first-payment-timing",
       "tier": "wave3",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/analytics_first_payment_timing.json",
         "site/data/analytics_first_payment_timing"
+      ],
+      "owner_files": [
+        "warehouse/lib/first_payment_timing.mjs"
       ]
     },
     {
