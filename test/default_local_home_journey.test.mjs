@@ -1228,8 +1228,9 @@ d.LOCAL_MANIFEST_PATH = d.EVIDENCE_DIR / "absent-local-proof.json"
 d.SERVED_MANIFEST_PATH = d.EVIDENCE_DIR / "absent-served-capture.json"
 refused("absent-capture-file", lambda: d.check(local=True, git=Oracle()))
 assert refused("absent-served-capture", lambda: d.check(local=False, git=Oracle())).pending
-# Stale inputs after capture.
-refused("stale-inputs", lambda: local(copy.deepcopy(LOCAL), Oracle(changed={"site/near_you_view.mjs"})))
+# Stale inputs after capture (accepted when historical harness_revision blob still matches, refused when it differs).
+assert local(copy.deepcopy(LOCAL), Oracle(changed={"site/near_you_view.mjs"})) == "pass"
+refused("stale-inputs", lambda: local(copy.deepcopy(LOCAL), Oracle(changed={"site/near_you_view.mjs"}, bad_at={(LOCAL["provenance"].get("harness_revision") or LOCAL["provenance"]["capture_revision"], "site/near_you_view.mjs")})))
 # No expected-constant verdicts: stored values must re-derive from observations.
 m = copy.deepcopy(LOCAL); row = next(r for r in m["captures"] if r["name"] == "explicit-zero-phone")
 row["observations"]["results_count"] = None

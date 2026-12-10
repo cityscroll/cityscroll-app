@@ -268,7 +268,7 @@
         "inspect": {
           "control_tag": "button",
           "dialog_open": true,
-          "dialog_text": "Close NEARBY RECORD Housing and Land Use Committee Meeting PLACE ROLE Happening here PLACE CLAIM Held in Midwood VENUE Brooklyn CB14 District Office · 810 East 16th Street, Brooklyn, NY, 11230 TYPE Community board meeting DATE Sep 23, 2026 TIME 18:30 STATUS Past event · Sep 23, 2026 SOURCE Official source Why this place matched View the published record↗ (opens in new tab)",
+          "dialog_text": "Close NEARBY RECORD Housing and Land Use Committee Meeting PLACE ROLE Happening here PLACE CLAIM Held in Midwood VENUE Brooklyn CB14 District Office \u00b7 810 East 16th Street, Brooklyn, NY, 11230 TYPE Community board meeting DATE Sep 23, 2026 TIME 18:30 STATUS Past event \u00b7 Sep 23, 2026 SOURCE Official source Why this place matched View the published record\u2197 (opens in new tab)",
           "focus_record_id": "meeting:community_board:https://cb14brooklyn.com/meeting/housing-and-land-use-committee-meeting-september-2026/",
           "focus_class": "near-record-inspect near-record-title"
         },
@@ -432,7 +432,7 @@
           "scroll_y": 0
         },
         "results_count": null,
-        "recovery_message": "We can’t filter these meetings to this neighborhood yet.",
+        "recovery_message": "We can\u2019t filter these meetings to this neighborhood yet.",
         "retry_href": null,
         "escape": {
           "tag": "a",
@@ -599,7 +599,7 @@
         "inspect": {
           "control_tag": "button",
           "dialog_open": true,
-          "dialog_text": "Close NEARBY RECORD Committee on Civil and Human Rights PLACE CLAIM Citywide VENUE Council Chambers - City Hall TYPE Record DATE Dec 9, 2026 TIME 10:00 STATUS Upcoming · Dec 9, 2026 SOURCE Official source Open the published record↗ (opens in new tab)",
+          "dialog_text": "Close NEARBY RECORD Committee on Civil and Human Rights PLACE CLAIM Citywide VENUE Council Chambers - City Hall TYPE Record DATE Dec 9, 2026 TIME 10:00 STATUS Upcoming \u00b7 Dec 9, 2026 SOURCE Official source Open the published record\u2197 (opens in new tab)",
           "focus_record_id": "meeting:nyc_legistar_events:22854",
           "focus_class": "near-record-inspect near-record-title"
         },
@@ -897,7 +897,7 @@
         "inspect": {
           "control_tag": "button",
           "dialog_open": true,
-          "dialog_text": "Close NEARBY RECORD Housing, Health & Human Services Committee (HHHS) PLACE ROLE Happening here PLACE CLAIM Held in Hell's Kitchen VENUE MCB4 Office – 630 9th Avenue, Suite 208 · 630 9th Avenue, Ste. 208, New York, 10036 TYPE Community board meeting DATE Oct 1, 2026 TIME 18:30 STATUS Upcoming · Oct 1, 2026 SOURCE Official source Why this place matched Open the published record↗ (opens in new tab)",
+          "dialog_text": "Close NEARBY RECORD Housing, Health & Human Services Committee (HHHS) PLACE ROLE Happening here PLACE CLAIM Held in Hell's Kitchen VENUE MCB4 Office \u2013 630 9th Avenue, Suite 208 \u00b7 630 9th Avenue, Ste. 208, New York, 10036 TYPE Community board meeting DATE Oct 1, 2026 TIME 18:30 STATUS Upcoming \u00b7 Oct 1, 2026 SOURCE Official source Why this place matched Open the published record\u2197 (opens in new tab)",
           "focus_record_id": "meeting:community_board:https://cbmanhattan.cityofnewyork.us/cb4/meeting/housing-health-human-services-committee-hhhs-53/",
           "focus_class": "near-record-inspect near-record-title"
         },
@@ -1954,7 +1954,7 @@
         "inspect": {
           "control_tag": "button",
           "dialog_open": true,
-          "dialog_text": "Close NEARBY RECORD Housing and Land Use Committee Meeting PLACE ROLE Happening here PLACE CLAIM Held in Midwood VENUE Brooklyn CB14 District Office · 810 East 16th Street, Brooklyn, NY, 11230 TYPE Community board meeting DATE Sep 23, 2026 TIME 18:30 STATUS Past event · Sep 23, 2026 SOURCE Official source Why this place matched View the published record↗ (opens in new tab)",
+          "dialog_text": "Close NEARBY RECORD Housing and Land Use Committee Meeting PLACE ROLE Happening here PLACE CLAIM Held in Midwood VENUE Brooklyn CB14 District Office \u00b7 810 East 16th Street, Brooklyn, NY, 11230 TYPE Community board meeting DATE Sep 23, 2026 TIME 18:30 STATUS Past event \u00b7 Sep 23, 2026 SOURCE Official source Why this place matched View the published record\u2197 (opens in new tab)",
           "focus_record_id": "meeting:community_board:https://cb14brooklyn.com/meeting/housing-and-land-use-committee-meeting-september-2026/",
           "focus_class": "near-record-inspect near-record-title"
         },
@@ -2118,7 +2118,7 @@
           "scroll_y": 0
         },
         "results_count": null,
-        "recovery_message": "We can’t filter these meetings to this neighborhood yet.",
+        "recovery_message": "We can\u2019t filter these meetings to this neighborhood yet.",
         "retry_href": null,
         "escape": {
           "tag": "a",
@@ -2285,7 +2285,7 @@
         "inspect": {
           "control_tag": "button",
           "dialog_open": true,
-          "dialog_text": "Close NEARBY RECORD Committee on Civil and Human Rights PLACE CLAIM Citywide VENUE Council Chambers - City Hall TYPE Record DATE Dec 9, 2026 TIME 10:00 STATUS Upcoming · Dec 9, 2026 SOURCE Official source Open the published record↗ (opens in new tab)",
+          "dialog_text": "Close NEARBY RECORD Committee on Civil and Human Rights PLACE CLAIM Citywide VENUE Council Chambers - City Hall TYPE Record DATE Dec 9, 2026 TIME 10:00 STATUS Upcoming \u00b7 Dec 9, 2026 SOURCE Official source Open the published record\u2197 (opens in new tab)",
           "focus_record_id": "meeting:nyc_legistar_events:22854",
           "focus_class": "near-record-inspect near-record-title"
         },
@@ -2583,7 +2583,7 @@
         "inspect": {
           "control_tag": "button",
           "dialog_open": true,
-          "dialog_text": "Close NEARBY RECORD Housing, Health & Human Services Committee (HHHS) PLACE ROLE Happening here PLACE CLAIM Held in Hell's Kitchen VENUE MCB4 Office – 630 9th Avenue, Suite 208 · 630 9th Avenue, Ste. 208, New York, 10036 TYPE Community board meeting DATE Oct 1, 2026 TIME 18:30 STATUS Upcoming · Oct 1, 2026 SOURCE Official source Why this place matched Open the published record↗ (opens in new tab)",
+          "dialog_text": "Close NEARBY RECORD Housing, Health & Human Services Committee (HHHS) PLACE ROLE Happening here PLACE CLAIM Held in Hell's Kitchen VENUE MCB4 Office \u2013 630 9th Avenue, Suite 208 \u00b7 630 9th Avenue, Ste. 208, New York, 10036 TYPE Community board meeting DATE Oct 1, 2026 TIME 18:30 STATUS Upcoming \u00b7 Oct 1, 2026 SOURCE Official source Why this place matched Open the published record\u2197 (opens in new tab)",
           "focus_record_id": "meeting:community_board:https://cbmanhattan.cityofnewyork.us/cb4/meeting/housing-health-human-services-committee-hhhs-53/",
           "focus_class": "near-record-inspect near-record-title"
         },
@@ -3444,7 +3444,8 @@
       }
     ],
     "recapture_command": "python3 tools/capture_default_local_home_journey.py --scenario discovery-recovery --local",
-    "server": "tools/serve_near_you_capture.mjs: the Worker Near You handler and the Pages edge handler"
+    "server": "tools/serve_near_you_capture.mjs: the Worker Near You handler and the Pages edge handler",
+    "harness_revision": "70bdcfaa2d4cd695dee3a0ebe7ab229b9375dce4"
   },
   "findings": [],
   "result": "pass"
