@@ -740,9 +740,10 @@ function renderMarketContext(state, result) {
   if (state.mode !== "award" || !result.total_matches) return "";
   const value = result.matched_current_registered_amount;
   const count = result.total_matches.toLocaleString("en-US");
+  const contractNoun = result.total_matches === 1 ? "registered contract" : "registered contracts";
   const summary = value != null
-    ? `${count} registered contracts with ${esc(contractsCompactMoney(value))} in current registered value for this selection.`
-    : `${count} registered contracts for this selection.`;
+    ? `${count} ${contractNoun} with ${esc(contractsCompactMoney(value))} in current registered value for this selection.`
+    : `${count} ${contractNoun} for this selection.`;
   return `<details class="cap-market"${state.context ? " open" : ""}><summary>Market context</summary><p>${summary} Registered value is the amount each contract authorizes. Counts come from the complete Checkbook NYC registered population.</p></details>`;
 }
 
@@ -763,7 +764,9 @@ function renderPagination(state, result) {
 function resultCount(state, result) {
   if (!result.total_matches) return "";
   const total = result.total_matches.toLocaleString("en-US");
-  const noun = state.mode === "award" ? "registered contracts" : "open RFPs";
+  const noun = state.mode === "award"
+    ? (result.total_matches === 1 ? "registered contract" : "registered contracts")
+    : (result.total_matches === 1 ? "open RFP" : "open RFPs");
   const shown = result.pagination?.returned || 0;
   const offset = state.mode === "open" ? (state.page - 1) * CONTRACTS_PAGE_LIMIT : 0;
   const range = result.total_matches > CONTRACTS_PAGE_LIMIT && shown

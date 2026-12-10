@@ -593,6 +593,7 @@
 /site/land_authority_summary.mjs
 /site/land_authority_summary_materialize.mjs
 /site/land_authority_summary_view.mjs
+/site/land_capability_page.mjs
 /site/land_catalog_generation.mjs
 /site/land_decision_path.mjs
 /site/land_detail_boundary_layers.mjs
@@ -780,6 +781,7 @@
 /site/payment_rows_ui.mjs
 /site/payroll_title_mart.mjs
 /site/pdc_calendar.mjs
+/site/people_capability_page.mjs
 /site/people_organizations.mjs
 /site/people_organizations_read_model.mjs
 /site/people_organizations_surface.mjs
