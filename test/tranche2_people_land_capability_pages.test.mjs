@@ -16,6 +16,7 @@ import {
   renderLandCapabilityXml,
 } from "../site/land_capability_page.mjs";
 import { renderContractsCapabilityPage } from "../site/contracts_capability_page.mjs";
+import edgeWorker from "../site/pages_edge.mjs";
 
 const SITE_DIR = path.resolve("site");
 
@@ -76,6 +77,80 @@ test("Tranche 2: land_capability_page renders real land_project_catalog under 35
 
   const xml = renderLandCapabilityXml(loaded.result, { state: loaded.state });
   assert.match(xml, /<\?xml/);
+});
+
+const LEGACY_PEOPLE_HTML = "<!doctype html><html><head><title>People + organizations - Browse - CityScroll</title></head><body><main data-browse-concept=\"people\">legacy people directory</main></body></html>";
+const LEGACY_ZONING_HTML = "<!doctype html><html><head><title>Zoning - Browse - CityScroll</title></head><body>legacy zoning</body></html>";
+const PEOPLE_MODEL = {
+  schema: "cityscroll.people_organizations_read_model.v1",
+  generated_at: "2026-12-10",
+  rows: [{
+    id: "community-board:bronx-cb-01",
+    kind: "community-board",
+    label: "Bronx Community Board 1",
+    relation_state: "published",
+    href: "/community-boards/bronx-cb-01/",
+  }],
+};
+const LAND_CATALOG = {
+  generated_at: "2026-12-10",
+  projects: [{ project_id: "2024K0001", project_name: "Test rezoning", borough: "Brooklyn", ulurp_non: "ULURP", current_milestone_date: "2026-12-01" }],
+};
+
+function capabilityAssetEnv() {
+  const files = {
+    "/browse/people/": LEGACY_PEOPLE_HTML,
+    "/browse/zoning/": LEGACY_ZONING_HTML,
+    "/browse/places/": "<!doctype html><title>Places</title>",
+    "/data/people_organizations_read_model.json": JSON.stringify(PEOPLE_MODEL),
+    "/data/land_project_catalog.json": JSON.stringify(LAND_CATALOG),
+    "/data/land_default_ulurp.json": JSON.stringify({ projects: [] }),
+  };
+  return {
+    ASSETS: {
+      async fetch(request) {
+        const pathname = new URL(request.url).pathname;
+        const body = files[pathname];
+        if (body == null) return new Response("missing", { status: 404, headers: { "cache-control": "public, max-age=0, must-revalidate" } });
+        const json = pathname.startsWith("/data/");
+        return new Response(body, {
+          status: 200,
+          headers: {
+            "content-type": json ? "application/json" : "text/html; charset=utf-8",
+            "cache-control": "public, max-age=0, must-revalidate",
+          },
+        });
+      },
+    },
+  };
+}
+
+test("Pages edge serves the people capability document for ?ui=cap and leaves the default directory on the built page", async () => {
+  const env = capabilityAssetEnv();
+  const optedIn = await edgeWorker.fetch(new Request("https://cityscroll.org/browse/people/?ui=cap"), env);
+  assert.equal(optedIn.status, 200);
+  assert.match(optedIn.headers.get("content-type"), /text\/html/);
+  const capabilityHtml = await optedIn.text();
+  assert.match(capabilityHtml, /<title>People &amp; agencies/);
+  assert.match(capabilityHtml, /data-capability-ref="organizations\.browse@1"/);
+  assert.match(capabilityHtml, /Bronx Community Board 1/);
+  assert.doesNotMatch(capabilityHtml, /legacy people directory/);
+  assert.ok(Buffer.byteLength(capabilityHtml) < 35_000);
+
+  const zoning = await edgeWorker.fetch(new Request("https://cityscroll.org/browse/zoning/?ui=cap"), env);
+  assert.equal(zoning.status, 200);
+  assert.match(await zoning.text(), /<title>Land-use applications/);
+
+  const plain = await edgeWorker.fetch(new Request("https://cityscroll.org/browse/people/"), env);
+  assert.equal(plain.status, 200);
+  assert.equal(plain.headers.get("cache-control"), "public, max-age=0, must-revalidate");
+  assert.match(await plain.text(), /legacy people directory/);
+
+  const filtered = await edgeWorker.fetch(new Request("https://cityscroll.org/browse/people/?q=Bronx"), env);
+  assert.match(await filtered.text(), /legacy people directory/);
+
+  const places = await edgeWorker.fetch(new Request("https://cityscroll.org/browse/places/?ui=cap"), env);
+  assert.match(await places.text(), /<title>Places<\/title>/);
 });
 
 test("Tranche 2: contracts_capability_page uses singular grammar for 1 registered contract / 1 open RFP", () => {
