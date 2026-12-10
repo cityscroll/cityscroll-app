@@ -16,21 +16,21 @@
       "vintage": {
         "schema": "cityscroll.land_project_catalog.v1",
         "project_count": 243,
-        "warehouse_materialized_at": "2026-12-08T12:46:28.815Z",
-        "defaults_generated_at": "2026-12-08T12:32:49.591Z",
-        "content_id": "fnv1a32:daa74a88:243"
+        "warehouse_materialized_at": "2026-12-10T05:34:46.702Z",
+        "defaults_generated_at": "2026-12-10T05:11:59.155Z",
+        "content_id": "fnv1a32:3202e6b4:243"
       },
-      "sha256": "2b514313276951b9c1887ecb0a74e4c69952f0c7339a849630b1519f1daff4bb"
+      "sha256": "798d15d11206ed97dd319201a6baeb997997c0a534996585ee9a303c78533d10"
     },
     "land_default": {
       "path": "site/data/land_default_ulurp.json",
       "count": 40,
       "vintage": {
-        "generated_at": "2026-12-08T12:32:49.591Z",
+        "generated_at": "2026-12-10T05:11:59.155Z",
         "schema_version": 1,
         "delivery_tier": "inline-at-build"
       },
-      "sha256": "c48c8d884f99c9f8ef5eca47eed267b0c250ea3bc9c236da0f056adac94bf77c"
+      "sha256": "bcdbdea203bedf1abbdf1cd7ecfeede128ab3695bbdd48518783860c6c55b733"
     },
     "zap_bbl": {
       "path": "site/data/zap_bbl_warehouse_lookup.json",
@@ -39,9 +39,9 @@
         "phase": "WH-06",
         "dataset_id": "2iga-a6mk",
         "mode": "bulk_warehouse",
-        "materialized_at": "2026-12-08T12:46:22.360Z"
+        "materialized_at": "2026-12-10T05:34:42.191Z"
       },
-      "sha256": "aaf6ba61e272c6ab0695568d11255582340e891c09a5d3c787150e4945464300"
+      "sha256": "4cfad4b6b0ca02fc562a9336cb5853c8442e9b9d1781bd75a40c7ecb3a72747c"
     },
     "mappluto_centroids": {
       "path": "site/data/bbl_mappluto_centroids_lookup.json",

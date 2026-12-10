@@ -27,7 +27,7 @@
       "vintage_field": "generated_at",
       "vintage_basis": "single",
       "state": "measured",
-      "value": 20643,
+      "value": 20626,
       "reason": null
     },
     {
@@ -38,7 +38,7 @@
       "vintage_field": "snapshot_date",
       "vintage_basis": "single",
       "state": "measured",
-      "value": 30364,
+      "value": 30410,
       "reason": null
     },
     {
@@ -49,7 +49,7 @@
       "vintage_field": "snapshot_date",
       "vintage_basis": "single",
       "state": "measured",
-      "value": 28608,
+      "value": 28610,
       "reason": null
     },
     {
@@ -60,7 +60,7 @@
       "vintage_field": "source_snapshot.snapshot_date",
       "vintage_basis": "single",
       "state": "measured",
-      "value": 54154,
+      "value": 54179,
       "reason": null
     },
     {
@@ -93,7 +93,7 @@
       "vintage_field": "generated_at",
       "vintage_basis": "single",
       "state": "measured",
-      "value": 945,
+      "value": 949,
       "reason": null
     },
     {
@@ -126,7 +126,7 @@
       "vintage_field": "generated_at",
       "vintage_basis": "single",
       "state": "measured",
-      "value": 1373,
+      "value": 1374,
       "reason": null
     },
     {
@@ -170,7 +170,7 @@
       "vintage_field": "generated_at",
       "vintage_basis": "single",
       "state": "measured",
-      "value": 105,
+      "value": 106,
       "reason": null
     },
     {
@@ -245,8 +245,8 @@
       "source_system": "checkbook_contracts",
       "source_contract_id": "checkbook-contracts",
       "registered": true,
-      "served_observations": 9478,
-      "declared_input_rows": 9478,
+      "served_observations": 9458,
+      "declared_input_rows": 9458,
       "specimen": {
         "source_observation_ref": "checkbook_contracts:contract:registered:CT100220261406692:NEW YORK STATE ASSOCIATION OF COUNTIES:prime-vendor:2025-12-03",
         "procurement_id": "procurement:contract:CT100220261406692",
@@ -277,8 +277,8 @@
       "source_system": "city_record",
       "source_contract_id": "city-record",
       "registered": true,
-      "served_observations": 12685,
-      "declared_input_rows": 12989,
+      "served_observations": 12698,
+      "declared_input_rows": 13002,
       "specimen": {
         "source_observation_ref": "city_record:20210621107",
         "procurement_id": "procurement:contract:20211201861",
@@ -451,7 +451,7 @@
             "unit_id": "exams",
             "route": "/browse/exams/",
             "served_records": 226,
-            "evidence_vintage": "2026-12-08T00:00:00.000Z"
+            "evidence_vintage": "2026-12-10T00:00:00.000Z"
           }
         ]
       }
@@ -531,8 +531,8 @@
           {
             "unit_id": "registered-contracts",
             "route": "/browse/contracts/",
-            "served_records": 30364,
-            "evidence_vintage": "2026-12-08T00:00:00.000Z"
+            "served_records": 30410,
+            "evidence_vintage": "2026-12-10T00:00:00.000Z"
           }
         ]
       }
@@ -565,8 +565,8 @@
           {
             "unit_id": "contract-payments",
             "route": "/browse/contracts/",
-            "served_records": 28608,
-            "evidence_vintage": "2026-12-08T12:14:46.932Z"
+            "served_records": 28610,
+            "evidence_vintage": "2026-12-10T04:53:19.480Z"
           }
         ]
       }
@@ -634,19 +634,19 @@
             "unit_id": "properties",
             "route": "/browse/property/",
             "served_records": 133,
-            "evidence_vintage": "2026-12-04T13:31:47.000Z"
+            "evidence_vintage": "2026-12-09T21:03:59.000Z"
           },
           {
             "unit_id": "rules",
             "route": "/browse/rules/",
             "served_records": 87,
-            "evidence_vintage": "2026-12-08T12:38:16.879Z"
+            "evidence_vintage": "2026-12-10T05:33:42.444Z"
           },
           {
             "unit_id": "staffing-notices",
             "route": "/browse/staffing/",
             "served_records": 80,
-            "evidence_vintage": "2026-12-08T12:45:58.473Z"
+            "evidence_vintage": "2026-12-10T05:33:46.320Z"
           }
         ]
       }
@@ -1025,8 +1025,8 @@
           {
             "unit_id": "board-meetings",
             "route": "/browse/meetings/",
-            "served_records": 945,
-            "evidence_vintage": "2026-12-08T12:27:06.661Z"
+            "served_records": 949,
+            "evidence_vintage": "2026-12-10T05:06:14.989Z"
           }
         ]
       }
@@ -1096,13 +1096,13 @@
             "unit_id": "officials",
             "route": "/browse/people/",
             "served_records": 215,
-            "evidence_vintage": "2026-12-08T12:40:09.009Z"
+            "evidence_vintage": "2026-12-10T05:19:35.816Z"
           },
           {
             "unit_id": "organizations",
             "route": "/browse/people/",
-            "served_records": 1373,
-            "evidence_vintage": "2026-12-08T12:40:09.009Z"
+            "served_records": 1374,
+            "evidence_vintage": "2026-12-10T05:19:35.816Z"
           }
         ]
       }
@@ -1240,7 +1240,7 @@
             "unit_id": "oath-trial-sessions",
             "route": "/browse/meetings/",
             "served_records": 133,
-            "evidence_vintage": "2026-12-08T12:39:26.903Z"
+            "evidence_vintage": "2026-12-10T05:19:35.330Z"
           }
         ]
       }
@@ -1268,8 +1268,8 @@
           {
             "unit_id": "contract-awards",
             "route": "/browse/contracts/",
-            "served_records": 54154,
-            "evidence_vintage": "2026-12-05T00:00:00.000Z"
+            "served_records": 54179,
+            "evidence_vintage": "2026-12-09T00:00:00.000Z"
           }
         ]
       }
@@ -1432,8 +1432,8 @@
           {
             "unit_id": "land-hearings",
             "route": "/browse/zoning/",
-            "served_records": 105,
-            "evidence_vintage": "2026-12-08T12:38:05.207Z"
+            "served_records": 106,
+            "evidence_vintage": "2026-12-10T05:18:32.030Z"
           }
         ]
       }
@@ -1462,7 +1462,7 @@
             "unit_id": "land-projects",
             "route": "/browse/zoning/",
             "served_records": 237,
-            "evidence_vintage": "2026-12-08T12:46:28.815Z"
+            "evidence_vintage": "2026-12-10T05:34:46.702Z"
           }
         ]
       }

@@ -193,9 +193,9 @@
             "pre_route_pairs": 120
           },
           "public_inferred": 0,
-          "evidence_only": 1,
+          "evidence_only": 2,
           "reason_counts": {
-            "matter_body_subject": 1
+            "matter_body_subject": 2
           }
         },
         "correction": {
@@ -566,10 +566,10 @@
             "pre_route_pairs": 120
           },
           "public_inferred": 1,
-          "evidence_only": 9,
+          "evidence_only": 8,
           "reason_counts": {
             "held_out_precision_gate_passed": 1,
-            "matter_body_subject": 9
+            "matter_body_subject": 8
           }
         },
         "youth-and-community-development": {
@@ -1151,7 +1151,7 @@
       },
       "denominators": {
         "eligible_left_rows": 22,
-        "source_rows": 222,
+        "source_rows": 223,
         "pre_route_pairs": 100
       },
       "by_tier": {
@@ -1244,7 +1244,7 @@
         "city-council": {
           "denominators": {
             "eligible_left_rows": 0,
-            "source_rows": 4,
+            "source_rows": 5,
             "pre_route_pairs": 0
           },
           "public_inferred": 0,

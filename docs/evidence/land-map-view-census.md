@@ -42,8 +42,8 @@ Projects with no retained WH-06 BBL: .
 
 | Artifact | Vintage / identity | SHA-256 |
 | --- | --- | --- |
-| `site/data/land_default_ulurp.json` | 2026-12-08T12:32:49.591Z | `c48c8d884f99c9f8ef5eca47eed267b0c250ea3bc9c236da0f056adac94bf77c` |
-| `site/data/zap_bbl_warehouse_lookup.json` | 2026-12-08T12:46:22.360Z (WH-06, 2iga-a6mk) | `aaf6ba61e272c6ab0695568d11255582340e891c09a5d3c787150e4945464300` |
+| `site/data/land_default_ulurp.json` | 2026-12-10T05:11:59.155Z | `bcdbdea203bedf1abbdf1cd7ecfeede128ab3695bbdd48518783860c6c55b733` |
+| `site/data/zap_bbl_warehouse_lookup.json` | 2026-12-10T05:34:42.191Z (WH-06, 2iga-a6mk) | `4cfad4b6b0ca02fc562a9336cb5853c8442e9b9d1781bd75a40c7ecb3a72747c` |
 | `site/data/bbl_mappluto_centroids_lookup.json` | 2026-12-04T18:32:01.496Z (mappluto_pluto_csv) | `6d77fb91fa1e8df5c77e92b844596387a8be8297f055e0d3dc0ca8b9d4162ebb` |
 
 Join version: `exact_project_id_wh06_bbl_mappluto_centroid_v1`. Rebuild with `node tools/build_land_mapability_census.mjs` or check the committed bytes with `node tools/build_land_mapability_census.mjs --check`.

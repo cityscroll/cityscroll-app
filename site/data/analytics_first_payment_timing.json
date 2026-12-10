@@ -1,8 +1,8 @@
 {
   "schema": "cityscroll.analytics_first_payment_timing.v1",
-  "generated_at": "2026-12-08T12:14:46.932Z",
-  "snapshot_date": "2026-12-08T12:14:46.932Z",
-  "contracts_snapshot_date": "2026-12-08",
+  "generated_at": "2026-12-10T04:53:19.480Z",
+  "snapshot_date": "2026-12-10T04:53:19.480Z",
+  "contracts_snapshot_date": "2026-12-10",
   "population_definition": "Registered Checkbook expense contracts whose start date falls inside the retained payment years (2025-07-01 to 2026-06-30), one row per exact prime contract id.",
   "first_payment_definition": "The earliest issue date of a positive check amount recorded against the exact contract id. Reversals and zero amounts are not payments.",
   "measured_from": "The contract start date published by Checkbook, not the date work began.",
@@ -35,45 +35,45 @@
   ],
   "min_contracts_for_median": 10,
   "population": {
-    "registered_contracts_read": 30364,
-    "measured_contracts": 10603,
+    "registered_contracts_read": 30410,
+    "measured_contracts": 10606,
     "excluded": {
-      "start_before_payment_years": 14124,
-      "start_after_payment_years": 5637,
+      "start_before_payment_years": 14130,
+      "start_after_payment_years": 5674,
       "missing_start_date": 0,
       "missing_contract_id": 0,
       "duplicate_contract_id": 0
     },
     "payment_rows": {
-      "payment_rows": 1786213,
-      "positive_rows": 1781683,
+      "payment_rows": 1786245,
+      "positive_rows": 1781715,
       "reversal_or_zero_rows": 4530,
       "undated_rows": 0,
-      "rows_for_measured_contracts": 97976
+      "rows_for_measured_contracts": 97975
     }
   },
   "all_agencies": {
-    "contracts": 10603,
+    "contracts": 10606,
     "first_paid_in_payment_years": 6145,
-    "no_payment_in_payment_years": 4458,
+    "no_payment_in_payment_years": 4461,
     "horizons": {
       "within_1_month": {
-        "observable_contracts": 10321,
+        "observable_contracts": 10324,
         "first_paid_within": 1455,
         "not_observable_contracts": 282
       },
       "within_6_months": {
-        "observable_contracts": 6271,
+        "observable_contracts": 6274,
         "first_paid_within": 3655,
         "not_observable_contracts": 4332
       },
       "within_12_months": {
-        "observable_contracts": 2065,
+        "observable_contracts": 2066,
         "first_paid_within": 1474,
-        "not_observable_contracts": 8538
+        "not_observable_contracts": 8540
       }
     },
-    "median_basis_contracts": 6271,
+    "median_basis_contracts": 6274,
     "median_days_to_first_payment": 131,
     "median_state": "measured"
   },
@@ -340,28 +340,28 @@
     },
     {
       "agency": "City Council",
-      "contracts": 92,
+      "contracts": 93,
       "first_paid_in_payment_years": 75,
-      "no_payment_in_payment_years": 17,
+      "no_payment_in_payment_years": 18,
       "horizons": {
         "within_1_month": {
-          "observable_contracts": 91,
+          "observable_contracts": 92,
           "first_paid_within": 21,
           "not_observable_contracts": 1
         },
         "within_6_months": {
-          "observable_contracts": 72,
+          "observable_contracts": 73,
           "first_paid_within": 60,
           "not_observable_contracts": 20
         },
         "within_12_months": {
           "observable_contracts": 19,
           "first_paid_within": 18,
-          "not_observable_contracts": 73
+          "not_observable_contracts": 74
         }
       },
-      "median_basis_contracts": 72,
-      "median_days_to_first_payment": 79.5,
+      "median_basis_contracts": 73,
+      "median_days_to_first_payment": 83,
       "median_state": "measured"
     },
     {
@@ -756,27 +756,27 @@
     },
     {
       "agency": "Department of Education",
-      "contracts": 3520,
+      "contracts": 3521,
       "first_paid_in_payment_years": 2407,
-      "no_payment_in_payment_years": 1113,
+      "no_payment_in_payment_years": 1114,
       "horizons": {
         "within_1_month": {
-          "observable_contracts": 3476,
+          "observable_contracts": 3477,
           "first_paid_within": 472,
           "not_observable_contracts": 44
         },
         "within_6_months": {
-          "observable_contracts": 1821,
+          "observable_contracts": 1822,
           "first_paid_within": 1160,
           "not_observable_contracts": 1699
         },
         "within_12_months": {
-          "observable_contracts": 291,
+          "observable_contracts": 292,
           "first_paid_within": 162,
           "not_observable_contracts": 3229
         }
       },
-      "median_basis_contracts": 1821,
+      "median_basis_contracts": 1822,
       "median_days_to_first_payment": 112,
       "median_state": "measured"
     },
@@ -1250,27 +1250,27 @@
     },
     {
       "agency": "Housing Preservation and Development",
-      "contracts": 405,
+      "contracts": 406,
       "first_paid_in_payment_years": 48,
-      "no_payment_in_payment_years": 357,
+      "no_payment_in_payment_years": 358,
       "horizons": {
         "within_1_month": {
-          "observable_contracts": 383,
+          "observable_contracts": 384,
           "first_paid_within": 2,
           "not_observable_contracts": 22
         },
         "within_6_months": {
-          "observable_contracts": 214,
+          "observable_contracts": 215,
           "first_paid_within": 27,
           "not_observable_contracts": 191
         },
         "within_12_months": {
           "observable_contracts": 40,
           "first_paid_within": 12,
-          "not_observable_contracts": 365
+          "not_observable_contracts": 366
         }
       },
-      "median_basis_contracts": 214,
+      "median_basis_contracts": 215,
       "median_days_to_first_payment": null,
       "median_state": "over_6_months"
     },
