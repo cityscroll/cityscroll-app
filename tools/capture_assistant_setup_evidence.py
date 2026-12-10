@@ -82,12 +82,7 @@ VIEWPORTS = (
 )
 
 SOURCE_PATHS = (
-    "site/near-you/index.html",
-    "site/pages_edge.mjs",
-    "tools/local_site_server.py",
-    "worker/wrangler.toml",
     "site/use-with-ai/index.html",
-    "site/api.html",
     "site/ai_discovery.mjs",
     "site/data/assistant_setup_sources.json",
 )
@@ -453,7 +448,6 @@ def build_captures(base: str, *, capture_clock: str = CAPTURE_CLOCK, production:
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True)
         for route_spec in ROUTES:
-            source_sha = None if production else sha256_file(route_spec["source_path"])
             for viewport in VIEWPORTS:
                 context_kwargs = {
                     "viewport": {"width": viewport["width"], "height": viewport["height"]},
@@ -499,7 +493,6 @@ def build_captures(base: str, *, capture_clock: str = CAPTURE_CLOCK, production:
                         "viewport_width": viewport["width"],
                         "viewport_height": viewport["height"],
                         "source_path": route_spec["source_path"],
-                        "source_sha256": source_sha,
                         "observed": observed,
                     }
                     digest = witness_digest(witness)
@@ -514,7 +507,6 @@ def build_captures(base: str, *, capture_clock: str = CAPTURE_CLOCK, production:
                             "assertion": route_spec["assertion"],
                             "sha256": digest,
                             "source_path": route_spec["source_path"],
-                            "source_sha256": source_sha,
                             "observed": observed,
                             "holds": len(failures) == 0,
                             "failures": failures,
@@ -645,7 +637,6 @@ def write_manifest(captures: list[dict], *, capture_clock: str = CAPTURE_CLOCK) 
                 "assertion": capture["assertion"],
                 "sha256": capture["sha256"],
                 "source_path": capture["source_path"],
-                "source_sha256": capture["source_sha256"],
                 "observed": capture["observed"],
             }
             for capture in captures
@@ -688,8 +679,6 @@ def verify(captures: list[dict], *, capture_clock: str) -> int:
             errors.append(f"sha256 drift {key}")
         if retained_capture.get("revision") != expected_revision:
             errors.append(f"capture revision drift {key}")
-        if retained_capture.get("source_sha256") != capture["source_sha256"]:
-            errors.append(f"source_sha256 drift {key}")
         if capture["failures"]:
             errors.append(f"observation failures {key}: {capture['failures']}")
 

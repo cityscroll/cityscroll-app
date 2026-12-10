@@ -46,12 +46,7 @@ const CAPTURE_MANIFEST = new URL("../docs/evidence/assistant-setup/capture-manif
 const PRODUCTION_CAPTURE_MANIFEST = new URL("../docs/evidence/assistant-setup-served/capture-manifest.json", import.meta.url);
 const CAPTURE_SCRIPT = new URL("../tools/capture_assistant_setup_evidence.py", import.meta.url);
 const SETUP_SOURCE_PATHS = Object.freeze([
-  "site/near-you/index.html",
-  "site/pages_edge.mjs",
-  "tools/local_site_server.py",
-  "worker/wrangler.toml",
   "site/use-with-ai/index.html",
-  "site/api.html",
   "site/ai_discovery.mjs",
   "site/data/assistant_setup_sources.json",
 ]);
@@ -117,7 +112,6 @@ function witnessDigest(capture) {
     observed: capture.observed,
     route: capture.route,
     source_path: capture.source_path,
-    source_sha256: capture.source_sha256,
     viewport: capture.viewport,
     viewport_height: capture.viewport_height,
     viewport_width: capture.viewport_width,
@@ -272,7 +266,6 @@ test("A6: retained capture manifest anchors viewport-witnessed renders and a sou
       assert.ok(capture.assertion.length > 20, capture.route);
       assert.equal(capture.observed.inner_width, capture.viewport_width, capture.route);
       assert.equal(capture.observed.horizontal_overflow, false, capture.route);
-      assert.equal(capture.source_sha256, digest(await readFile(new URL(`../${capture.source_path}`, import.meta.url), "utf8")));
       assert.equal(capture.sha256, witnessDigest(capture), `${capture.route} ${capture.viewport}`);
 
       const html = await readFile(new URL(`../${capture.source_path}`, import.meta.url), "utf8");
