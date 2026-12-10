@@ -211,48 +211,24 @@ test("standalone compare page ships with noscript source links", () => {
   assert.match(html, /app\/capability-compare\.mjs/);
 });
 
-test("classic capability-profile-scrub.js precedes analytics.js and clarity.js in the HTML", () => {
+test("classic capability-profile-scrub.js precedes analytics.js in the HTML without Clarity", () => {
   const html = readFileSync(
     fileURLToPath(new URL("../site/contracts-capability-compare.html", import.meta.url)),
     "utf8",
   );
   const scrubIdx = html.indexOf('src="capability-profile-scrub.js"');
   const analyticsIdx = html.indexOf('src="analytics.js');
-  const clarityIdx = html.indexOf('src="clarity.js');
   assert.ok(scrubIdx > 0, "scrub script tag missing");
   assert.ok(analyticsIdx > 0, "analytics.js tag missing");
-  assert.ok(clarityIdx > 0, "clarity.js tag missing");
+  assert.equal(html.indexOf('src="clarity.js'), -1, "clarity.js tag should be removed");
   assert.ok(
     scrubIdx < analyticsIdx,
-    "capability-profile-scrub.js must precede analytics.js so Clarity/analytics never see legacy profile params",
-  );
-  assert.ok(
-    scrubIdx < clarityIdx,
-    "capability-profile-scrub.js must precede clarity.js so Clarity never sees legacy profile params",
+    "capability-profile-scrub.js must precede analytics.js so analytics never sees legacy profile params",
   );
   // Classic sync — no defer/async/module on the scrub tag itself.
   const scrubTagMatch = html.match(/<script\b[^>]*src="capability-profile-scrub\.js"[^>]*>\s*<\/script>/);
   assert.ok(scrubTagMatch, "scrub script element missing");
   assert.doesNotMatch(scrubTagMatch[0], /\bdefer\b|\basync\b|type="module"/);
-});
-
-test("rendered capability-profile-form inputs are explicitly Clarity-masked", () => {
-  const journey = buildCapabilityJourney({
-    profile: DEFAULT_DRAIN_PROFILE,
-    records: corpus.records,
-  });
-  const html = renderCapabilityJourneyHtml(journey);
-  const formMatch = html.match(/<form class="capability-profile-form"[\s\S]*?<\/form>/);
-  assert.ok(formMatch, "capability-profile-form missing");
-  const fieldTags = formMatch[0].match(/<(?:input|select|textarea)\b[^>]*>/g) || [];
-  assert.ok(fieldTags.length > 0, "expected form fields in capability-profile-form");
-  for (const tag of fieldTags) {
-    assert.match(
-      tag,
-      /data-clarity-mask="true"/,
-      `form field must declare data-clarity-mask="true" so masking does not depend on the Clarity dashboard setting: ${tag}`,
-    );
-  }
 });
 
 test("classic scrub cleans legacy profile params before analytics or clarity would run", () => {

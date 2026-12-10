@@ -225,41 +225,21 @@ test("standalone program-history page ships with noscript source links", () => {
   assert.match(html, /app\/program-history\.mjs/);
 });
 
-test("classic program-history-profile-scrub.js precedes analytics.js and clarity.js", () => {
+test("classic program-history-profile-scrub.js precedes analytics.js without Clarity", () => {
   const html = readFileSync(
     fileURLToPath(new URL("../site/contracts-program-history.html", import.meta.url)),
     "utf8",
   );
   const scrubIdx = html.indexOf('src="program-history-profile-scrub.js"');
   const analyticsIdx = html.indexOf('src="analytics.js');
-  const clarityIdx = html.indexOf('src="clarity.js');
   assert.ok(scrubIdx > 0, "scrub script tag missing");
   assert.ok(analyticsIdx > scrubIdx, "scrub must precede analytics.js");
-  assert.ok(clarityIdx > scrubIdx, "scrub must precede clarity.js");
+  assert.equal(html.indexOf('src="clarity.js'), -1, "clarity.js tag should be removed");
   const scrubTagMatch = html.match(
     /<script\b[^>]*src="program-history-profile-scrub\.js"[^>]*>\s*<\/script>/,
   );
   assert.ok(scrubTagMatch, "scrub script element missing");
   assert.doesNotMatch(scrubTagMatch[0], /\bdefer\b|\basync\b|type="module"/);
-});
-
-test("rendered program-profile-form inputs are explicitly Clarity-masked", () => {
-  const journey = buildProgramJourney({
-    profile: DEFAULT_TRAINING_PROFILE,
-    records: corpus.records,
-  });
-  const html = renderProgramJourneyHtml(journey);
-  const formMatch = html.match(/<form class="program-profile-form"[\s\S]*?<\/form>/);
-  assert.ok(formMatch, "program-profile-form missing");
-  const fieldTags = formMatch[0].match(/<(?:input|select|textarea)\b[^>]*>/g) || [];
-  assert.ok(fieldTags.length > 0, "expected form fields in program-profile-form");
-  for (const tag of fieldTags) {
-    assert.match(
-      tag,
-      /data-clarity-mask="true"/,
-      `form field must declare data-clarity-mask="true" so masking does not depend on the Clarity dashboard setting: ${tag}`,
-    );
-  }
 });
 
 test("program profile persists across sessionStorage remount (Back restores keywords)", () => {

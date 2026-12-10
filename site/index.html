@@ -40,7 +40,6 @@
 <script src="i18n.js?v=__I18N_ASSET_VERSION__"></script>
 <script defer src="beta_flags.js?v=1.0.0"></script>
 <script type="module" src="analytics.js?v=1.4.0"></script>
-<script defer src="clarity.js?v=1.0.0"></script>
 <script src="nl_deeplink.js"></script>
 <script src="location_awareness.js"></script>
 <script src="hearing_location.js"></script>
@@ -409,7 +408,7 @@
                 <input type="hidden" name="source" value="contracts-intro">
                 <input type="hidden" name="lang" value="en" id="homeCtaLang">
                 <label for="homeCtaEmail" class="sr-only" data-i18n="email_label">Email address</label>
-                <input type="email" id="homeCtaEmail" name="email" required autocomplete="email" inputmode="email" data-clarity-mask="true" placeholder="" data-i18n-placeholder="contracts_cta_email_placeholder" aria-describedby="homeCtaMsg">
+                <input type="email" id="homeCtaEmail" name="email" required autocomplete="email" inputmode="email" placeholder="" data-i18n-placeholder="contracts_cta_email_placeholder" aria-describedby="homeCtaMsg">
                 <button type="submit" id="homeCtaSubmit" data-i18n="home_cta_submit">Get weekly updates</button>
               </form>
               <p class="home-cta-msg" id="homeCtaMsg" role="status" aria-live="polite"></p>
@@ -1136,7 +1135,7 @@
       <!-- Step 3: THE email field — one on the page, visually unmistakable. -->
       <div class="afield alerts-email-step">
         <label id="adestlabel" for="adest"><span class="qstep">3</span> <span data-i18n="alerts_email_step_label">Your email</span></label>
-        <input type="email" id="adest" data-clarity-mask="true" autocomplete="email" placeholder="example@example.com" data-i18n-placeholder="email_placeholder" aria-describedby="asubmsg">
+        <input type="email" id="adest" autocomplete="email" placeholder="example@example.com" data-i18n-placeholder="email_placeholder" aria-describedby="asubmsg">
       </div>
 
       <div class="afield">

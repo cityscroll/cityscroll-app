@@ -5,20 +5,18 @@
  * configures the product to publish, then check the owned reference document and
  * the architecture summaries against those facts.
  *
- * Every fact here is read from committed code: the browser loader source, the
- * documents that include it, and the exported constants of the analytics,
- * receipt, account-history and public-projection contracts. Nothing is read from
- * prose, and nothing is inferred about a provider account. A setting that lives
- * only in a third-party dashboard, an actual retention period at a provider, and
- * whether live collection ever succeeded are reported as not established here,
- * never as observed.
+ * Every fact here is read from committed code: the absence of any third-party
+ * browser session-analytics loader, the static documents, and the exported
+ * constants of the analytics, receipt, account-history and public-projection
+ * contracts. Nothing is read from prose, and nothing is inferred about a
+ * provider account.
  *
  * Usage:
  *   node tools/collection_boundary_facts.mjs          # print the derived facts
  *   node tools/collection_boundary_facts.mjs --check  # also verify the documents
  */
 
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -51,7 +49,6 @@ export const ROUTED_SUMMARIES = ["ARCHITECTURE.md", "docs/architecture.md"];
  * correction cannot be undone by an edit that never reads the code.
  */
 export const RETIRED_CLAIMS = Object.freeze([
-  { pattern: /no third-party trackers?/i, why: `${CLARITY_LOADER} is configured and included on public site documents` },
   { pattern: /never reads or returns product-use telemetry/i, why: "public /stats publishes two period-bounded search counts" },
   { pattern: /no product-use telemetry is published/i, why: "public /stats publishes two period-bounded search counts" },
 ]);
@@ -70,14 +67,25 @@ function firstCapture(text, pattern, label) {
 }
 
 /**
- * The browser-side third-party loader, read from its own source.
- *
- * "configured" means a project id is compiled into the file, which is the only
- * thing this repository decides. Whether the provider then accepts the tag, what
- * it retains, and how its dashboard is set are all outside the tree.
+ * Inspect whether the former Microsoft Clarity loader is present.
+ * After uninstalling Clarity, site/clarity.js is absent and configured is false.
  */
 export function readClarityLoader(rootDir = ROOT) {
-  const text = readText(rootDir, CLARITY_LOADER);
+  const fullPath = resolve(rootDir, CLARITY_LOADER);
+  if (!existsSync(fullPath)) {
+    return {
+      path: CLARITY_LOADER,
+      present: false,
+      configured: false,
+      tag_origin: null,
+      skip_signals: [],
+      mask_selector: null,
+      mask_attribute: null,
+      named_masked_fields: [],
+      load_outcome_observed: false,
+    };
+  }
+  const text = readFileSync(fullPath, "utf8");
   const projectId = firstCapture(text, /const CONFIGURED_PROJECT_ID = "([^"]*)";/, "CONFIGURED_PROJECT_ID");
   const tagOrigin = firstCapture(text, /const TAG_ORIGIN = "([^"]+)";/, "TAG_ORIGIN");
   const maskSelector = firstCapture(text, /querySelectorAll\("([^"]+)"\)/, "the masking selector");
@@ -87,7 +95,6 @@ export function readClarityLoader(rootDir = ROOT) {
     ? namedFieldMatch[1].split(",").map((part) => part.trim().replace(/^"|"$/g, "")).filter(Boolean)
     : [];
 
-  // Each opt-out signal is named by the property the loader actually reads.
   const skipSignals = [
     { property: "navigator.doNotTrack", present: /nav\.doNotTrack/.test(text) },
     { property: "navigator.msDoNotTrack", present: /nav\.msDoNotTrack/.test(text) },
@@ -96,13 +103,13 @@ export function readClarityLoader(rootDir = ROOT) {
 
   return {
     path: CLARITY_LOADER,
+    present: true,
     configured: projectId.length > 0,
     tag_origin: tagOrigin,
     skip_signals: skipSignals,
     mask_selector: maskSelector,
     mask_attribute: maskAttribute,
     named_masked_fields: namedFields,
-    // The loader appends the provider script and never inspects the response.
     load_outcome_observed: false,
   };
 }
@@ -118,7 +125,7 @@ export function topLevelSiteDocuments(rootDir = ROOT) {
 /** Which committed documents include the loader, read from their own markup. */
 export function documentsLoadingClarity(rootDir = ROOT) {
   const candidates = [...topLevelSiteDocuments(rootDir), SEARCH_DOCUMENT];
-  return candidates.filter((path) => /<script defer src="clarity\.js\?v=[^"]+"><\/script>/.test(readText(rootDir, path)));
+  return candidates.filter((path) => /clarity\.js|clarity\.ms/i.test(readText(rootDir, path)));
 }
 
 export function buildCollectionBoundaryFacts(rootDir = ROOT) {
@@ -131,7 +138,7 @@ export function buildCollectionBoundaryFacts(rootDir = ROOT) {
       ...loader,
       top_level_documents: topLevel,
       documents_loading: loading,
-      loads_on_every_top_level_document: topLevel.every((path) => loading.includes(path)),
+      loads_on_every_top_level_document: topLevel.length > 0 && topLevel.every((path) => loading.includes(path)),
     },
     first_party_analytics: {
       dataset_contract: EVENT_TAXONOMY,
@@ -160,15 +167,10 @@ export function buildCollectionBoundaryFacts(rootDir = ROOT) {
 }
 
 /**
- * Facts a committed file cannot establish. Each stays an explicit boundary in
- * the owned reference: it is not evidence-free prose to be tightened later, it is
- * a statement that the evidence lives somewhere this repository cannot read.
+ * Facts a committed file cannot establish. With third-party session analytics
+ * removed from the repository, no third-party provider dashboard settings apply.
  */
-export const EVIDENCE_BOUNDARIES = Object.freeze([
-  "dashboard masking mode",
-  "provider-side retention",
-  "live collection success",
-]);
+export const EVIDENCE_BOUNDARIES = Object.freeze([]);
 
 export function verifyCollectionBoundaryDocumentation(rootDir = ROOT) {
   const facts = buildCollectionBoundaryFacts(rootDir);
@@ -177,24 +179,13 @@ export function verifyCollectionBoundaryDocumentation(rootDir = ROOT) {
   const requires = (condition, message) => { if (!condition) findings.push(message); };
 
   const loader = facts.third_party_loader;
-  requires(loader.configured, `${CLARITY_LOADER} has no configured project id, so the reference must be rewritten before this check means anything`);
-  requires(reference.includes(CLARITY_LOADER), `${BOUNDARY_REFERENCE} does not name ${CLARITY_LOADER}`);
-  requires(reference.includes(loader.tag_origin), `${BOUNDARY_REFERENCE} does not name the tag origin ${loader.tag_origin}`);
-  requires(reference.includes(loader.mask_attribute), `${BOUNDARY_REFERENCE} does not name the masking attribute ${loader.mask_attribute}`);
-  for (const signal of loader.skip_signals) {
-    requires(reference.includes(signal), `${BOUNDARY_REFERENCE} does not name the opt-out signal ${signal}`);
-  }
-  const documented = new Set(Array.from(reference.matchAll(/^- `(site\/[^\x60]+\.html)`$/gm), match => match[1]));
-  const actual = new Set(loader.documents_loading);
-  for (const path of actual) {
-    requires(documented.has(path), `${BOUNDARY_REFERENCE} does not list ${path} among the documents that include the loader`);
-  }
-  for (const path of documented) {
-    requires(actual.has(path), `${BOUNDARY_REFERENCE} lists ${path}, which does not include the loader`);
-  }
-  for (const boundary of EVIDENCE_BOUNDARIES) {
-    requires(reference.includes(boundary), `${BOUNDARY_REFERENCE} does not record the evidence boundary for ${boundary}`);
-  }
+  requires(!loader.present, `${CLARITY_LOADER} is still present; remove it or restore third-party disclosure`);
+  requires(!loader.configured, `${CLARITY_LOADER} is still configured`);
+  requires(loader.documents_loading.length === 0, `documents still reference clarity loader: ${loader.documents_loading.join(", ")}`);
+  requires(
+    /no third-party\s+session-analytics loader/i.test(reference),
+    `${BOUNDARY_REFERENCE} must state that no third-party session-analytics loader is shipped`,
+  );
 
   for (const [family, retention] of [
     ["first-party aggregate analytics", facts.first_party_analytics.retention_days],
@@ -214,9 +205,6 @@ export function verifyCollectionBoundaryDocumentation(rootDir = ROOT) {
   }
   requires(published.metric_ids.length === 2, `worker/src/lib/public_search_usage.mjs publishes ${published.metric_ids.length} metrics; the reference describes exactly two`);
 
-  // A summary may link the reference by repository path or, from inside `docs/`,
-  // by the relative name; both resolve to the same file, so the basename is the
-  // link this check requires.
   const referenceLink = BOUNDARY_REFERENCE.split("/").pop();
   for (const path of ROUTED_SUMMARIES) {
     if (!readText(rootDir, path).includes(referenceLink)) {

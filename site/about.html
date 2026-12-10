@@ -24,7 +24,6 @@
 <script defer src="beta_flags.js?v=1.0.0"></script>
 <script type="module" src="analytics.js?v=1.4.0"></script>
 <script type="module" src="/start/preview.mjs"></script>
-<script defer src="clarity.js?v=1.0.0"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -161,7 +160,7 @@
   <textarea id="fbmessage" maxlength="2000" placeholder="What happened, what you'd want, or anything else — the more specific the better." data-i18n-placeholder="about_ph_message"></textarea>
 
   <label for="fbemail"><span data-i18n="about_label_email">Email</span> <span class="opt" data-i18n="about_label_email_opt">— optional, only if you'd like a reply</span></label>
-  <input type="email" id="fbemail" data-clarity-mask="true" autocomplete="email" placeholder="example@example.com" data-i18n-placeholder="email_placeholder">
+  <input type="email" id="fbemail" autocomplete="email" placeholder="example@example.com" data-i18n-placeholder="email_placeholder">
 
   <button class="btn" id="fbsend" data-i18n="about_btn_send">Send feedback →</button>
   <div id="fbmsg" role="status"></div>

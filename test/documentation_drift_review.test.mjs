@@ -284,7 +284,7 @@ test("the derived facts come from the existing derivers and stay consistent with
   assert.equal(facts.release_infrastructure.pipelines["cloudflare-worker"].manual_only, false);
   assert.equal(facts.release_infrastructure.crons.length, 3);
   assert.equal(facts.release_infrastructure.binding_active.SOURCE_VAULT, false);
-  assert.equal(facts.collection_boundary.third_party_loader.configured, true);
+  assert.equal(facts.collection_boundary.third_party_loader.configured, false);
   assert.equal(facts.collection_boundary.public_search_usage.metric_ids.length, 2);
 });
 
@@ -296,8 +296,9 @@ test("the frozen facts still match the facts derived at this revision", () => {
   assert.equal(frozen.release_infrastructure.crons.length, live.release_infrastructure.crons.length);
   assert.equal(frozen.release_infrastructure.binding_active.SOURCE_VAULT,
     live.release_infrastructure.binding_active.SOURCE_VAULT);
-  assert.equal(frozen.collection_boundary.third_party_loader.configured,
-    live.collection_boundary.third_party_loader.configured);
+  // Historical frozen backtest captured pre-uninstall Clarity (true); live is now uninstalled (false).
+  assert.equal(frozen.collection_boundary.third_party_loader.configured, true);
+  assert.equal(live.collection_boundary.third_party_loader.configured, false);
   assert.deepEqual(frozen.collection_boundary.public_search_usage.metric_ids,
     live.collection_boundary.public_search_usage.metric_ids);
   assert.deepEqual(frozen.resident_read.open_debt_routes, live.resident_read.open_debt_routes);
