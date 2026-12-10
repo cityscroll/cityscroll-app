@@ -55,10 +55,11 @@ test("one read model preserves source-qualified identities and parity fields", (
   assert.equal(model.schema, "cityscroll.shared_meeting_read_model.v1");
   assert.equal(model.counts.total, model.rows.length);
   assert.equal(model.counts.city_record, 2);
-  assert.equal(model.counts.community_board, boardIndex.rows.length);
+  const communityBoardRows = model.rows.filter((row) => row.source_system === "community_board");
+  assert.ok(model.counts.community_board > 0 && model.counts.community_board <= boardIndex.rows.length);
   assert.equal(model.sources.community_board.status, "available");
   assert.equal(model.rows.filter((row) => row.source_system === "city_record").length, 2);
-  assert.equal(model.rows.filter((row) => row.source_system === "community_board").length, boardIndex.rows.length);
+  assert.equal(communityBoardRows.length, model.counts.community_board);
 
   const city = model.rows.find((row) => row.source_system === "city_record");
   const board = model.rows.find((row) => row.source_system === "community_board");
@@ -326,4 +327,58 @@ test("Legistar Events freshness is explicit and never an unbounded fallback", ()
   assert.equal(meetingReadModelSourceStatus(stale, "nyc_legistar_events"), "stale");
   assert.equal(stale.counts.nyc_legistar_events, 1);
   assert.equal(stale.freshness.sources.nyc_legistar_events, "stale");
+});
+
+
+test("deduplicates WordPress Tribe Events recurring and cloned CB URLs with identical board, instant, and title", () => {
+  const model = buildSharedMeetingReadModel({
+    now: "2026-12-10T12:00:00.000Z",
+    generatedAt: "2026-12-10T12:00:00.000Z",
+    communityBoardIndex: {
+      generated_at: "2026-12-10T11:00:00.000Z",
+      rows: [
+        {
+          meeting_id: "meeting:community_board:https://cbmanhattan.cityofnewyork.us/cb10/event/committee-meeting-public-safety-18-2-5-2/",
+          source_system: "community_board",
+          board_id: "manhattan-cb-10",
+          board_name: "Manhattan Community Board 10",
+          title: "Committee Meeting – Public Safety",
+          event_date: "2026-12-16T18:30:00-05:00",
+          source_url: "https://cbmanhattan.cityofnewyork.us/cb10/event/committee-meeting-public-safety-18-2-5-2/",
+          publisher_identifier: "https://cbmanhattan.cityofnewyork.us/cb10/event/committee-meeting-public-safety-18-2-5-2/",
+          source_keys: [{ source_system: "community_board", key_type: "publisher_event_id", value: "https://cbmanhattan.cityofnewyork.us/cb10/event/committee-meeting-public-safety-18-2-5-2/" }],
+        },
+        {
+          meeting_id: "meeting:community_board:https://cbmanhattan.cityofnewyork.us/cb10/event/committee-meeting-public-safety-18-2-5/2026-12-16/",
+          source_system: "community_board",
+          board_id: "manhattan-cb-10",
+          board_name: "Manhattan Community Board 10",
+          title: "Committee Meeting - Public Safety",
+          event_date: "2026-12-16T18:30:00-05:00",
+          source_url: "https://cbmanhattan.cityofnewyork.us/cb10/event/committee-meeting-public-safety-18-2-5/2026-12-16/",
+          publisher_identifier: "https://cbmanhattan.cityofnewyork.us/cb10/event/committee-meeting-public-safety-18-2-5/2026-12-16/",
+          source_keys: [{ source_system: "community_board", key_type: "publisher_event_id", value: "https://cbmanhattan.cityofnewyork.us/cb10/event/committee-meeting-public-safety-18-2-5/2026-12-16/" }],
+        },
+        {
+          meeting_id: "meeting:community_board:https://cbmanhattan.cityofnewyork.us/cb10/event/committee-meeting-public-safety-18-2-5/2026-12-23/",
+          source_system: "community_board",
+          board_id: "manhattan-cb-10",
+          board_name: "Manhattan Community Board 10",
+          title: "Committee Meeting – Public Safety",
+          event_date: "2026-12-23T18:30:00-05:00",
+          source_url: "https://cbmanhattan.cityofnewyork.us/cb10/event/committee-meeting-public-safety-18-2-5/2026-12-23/",
+          publisher_identifier: "https://cbmanhattan.cityofnewyork.us/cb10/event/committee-meeting-public-safety-18-2-5/2026-12-23/",
+          source_keys: [{ source_system: "community_board", key_type: "publisher_event_id", value: "https://cbmanhattan.cityofnewyork.us/cb10/event/committee-meeting-public-safety-18-2-5/2026-12-23/" }],
+        },
+      ],
+    },
+  });
+  const dec16 = model.rows.filter((row) => row.event_date === "2026-12-16T18:30:00-05:00");
+  assert.equal(dec16.length, 1);
+  assert.equal(
+    dec16[0].meeting_id,
+    "meeting:community_board:https://cbmanhattan.cityofnewyork.us/cb10/event/committee-meeting-public-safety-18-2-5/2026-12-16/",
+  );
+  assert.equal(dec16[0].publisher_identifiers.length, 2);
+  assert.equal(model.rows.length, 2);
 });

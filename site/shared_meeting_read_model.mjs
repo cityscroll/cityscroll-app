@@ -186,14 +186,102 @@ function normalizeRecord(row, source, observedAt, meetingOutcomes) {
   return record;
 }
 
+function isWordPressTribeEventUrl(url) {
+  const value = text(url);
+  if (!value) return false;
+  try {
+    const parsed = new URL(value);
+    return /\/event\/[^/]+/i.test(parsed.pathname);
+  } catch {
+    return false;
+  }
+}
+
+function normalizedMeetingTitleKey(title) {
+  return (text(title) || "")
+    .toLowerCase()
+    .replace(/[\u2010-\u2015]/g, "-")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+function tribeEventDedupeKey(row) {
+  if (row?.source_system !== "community_board") return null;
+  const boardId = text(row.board_id);
+  const eventDate = text(row.event_date);
+  const titleKey = normalizedMeetingTitleKey(row.title);
+  if (!boardId || !eventDate || !titleKey) return null;
+  if (!isWordPressTribeEventUrl(row.source_url || row.publisher_identifier)) return null;
+  return `${boardId}|${eventDate}|${titleKey}`;
+}
+
+function tribeCandidateScore(row) {
+  let score = 0;
+  if (Array.isArray(row.meeting_documents) && row.meeting_documents.length) score += 100;
+  if (text(row.venue?.name || row.venue?.address)) score += 20;
+  if ((text(row.description) || "").length > 40) score += 10;
+  if (/\/\d{4}-\d{2}-\d{2}\/?$/.test(text(row.source_url || row.publisher_identifier) || "")) score += 5;
+  return score;
+}
+
+function mergeCollapsedTribeDuplicate(winner, duplicate) {
+  const existingKeys = new Set(
+    (winner.source_keys || []).map((item) => `${item?.source_system}|${item?.key_type}|${item?.value}`),
+  );
+  const mergedKeys = [...(winner.source_keys || [])];
+  for (const key of duplicate.source_keys || []) {
+    const sig = `${key?.source_system}|${key?.key_type}|${key?.value}`;
+    if (!existingKeys.has(sig)) {
+      existingKeys.add(sig);
+      mergedKeys.push(key);
+    }
+  }
+  const mergedPublisherIds = [...new Set([
+    ...(Array.isArray(winner.publisher_identifiers) ? winner.publisher_identifiers : []),
+    winner.publisher_identifier,
+    ...(Array.isArray(duplicate.publisher_identifiers) ? duplicate.publisher_identifiers : []),
+    duplicate.publisher_identifier,
+  ].map(text).filter(Boolean))];
+  return {
+    ...winner,
+    ...(mergedKeys.length ? { source_keys: mergedKeys } : {}),
+    ...(mergedPublisherIds.length ? { publisher_identifiers: mergedPublisherIds } : {}),
+  };
+}
+
 function dedupeRows(rows) {
   const seen = new Set();
-  return rows.filter((row) => {
+  const byId = [];
+  for (const row of rows) {
     const id = text(row.meeting_id);
-    if (!id || seen.has(id)) return false;
+    if (!id || seen.has(id)) continue;
     seen.add(id);
-    return true;
-  });
+    byId.push(row);
+  }
+  const tribeGroups = new Map();
+  const out = [];
+  for (const row of byId) {
+    const tribeKey = tribeEventDedupeKey(row);
+    if (!tribeKey) {
+      out.push(row);
+      continue;
+    }
+    const existingIndex = tribeGroups.get(tribeKey);
+    if (existingIndex === undefined) {
+      tribeGroups.set(tribeKey, out.length);
+      out.push(row);
+      continue;
+    }
+    const existing = out[existingIndex];
+    const existingScore = tribeCandidateScore(existing);
+    const candidateScore = tribeCandidateScore(row);
+    const keepCandidate = candidateScore > existingScore
+      || (candidateScore === existingScore && text(row.meeting_id).localeCompare(text(existing.meeting_id)) < 0);
+    out[existingIndex] = keepCandidate
+      ? mergeCollapsedTribeDuplicate(row, existing)
+      : mergeCollapsedTribeDuplicate(existing, row);
+  }
+  return out;
 }
 
 function dateSort(left, right) {
