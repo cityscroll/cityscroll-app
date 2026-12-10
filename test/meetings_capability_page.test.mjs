@@ -28,6 +28,7 @@ import {
   meetingHost,
   meetingWhen,
   meetingsCapabilityInput,
+  meetingsCurrentNycDay,
   meetingsHref,
   meetingsViewPayload,
   modelAsOfDay,
@@ -438,7 +439,8 @@ test("the edge serves the capability document, its XML view, and a 503 when the 
   assert.ok(Buffer.byteLength(html) <= 30 * 1024);
   assert.match(html, /data-capability-ref="meetings\.browse@1"/);
   const edgeModel = withBsaSessions(MODEL, readSite("/data/bsa_calendar.json"));
-  const edgeRead = buildMeetingsResult(edgeModel, STATE);
+  const edgeToday = meetingsCurrentNycDay(new Date());
+  const edgeRead = buildMeetingsResult(edgeModel, STATE, { today: edgeToday });
   assert.equal(html, renderMeetingsCapabilityPage(edgeRead.result, { state: STATE }), "the edge renders the same document as the pure projection");
 
   const xml = await edgeWorker.fetch(new Request("https://cityscroll.org/browse/meetings/", { headers: { accept: "application/xml" } }), env);
@@ -472,6 +474,25 @@ test("an agency link redirects to its canonical scope and the scoped list render
     const scoped = await edgeWorker.fetch(new Request(new URL(response.headers.get("location"), "https://cityscroll.org")), env);
     assert.equal(scoped.status, 200);
   }
+});
+
+test("buildMeetingsResult advances the upcoming_first cutoff when today is newer than the snapshot generated_at", () => {
+  const model = {
+    schema: "cityscroll.shared_meeting_read_model.v1",
+    generated_at: "2026-12-08T06:00:00Z",
+    freshness: { checked_at: "2026-12-08T06:00:00Z" },
+    sources: {},
+    rows: [
+      row("past-dec-08", { event_date: "2026-12-08T10:00:00" }),
+      row("today-dec-10", { event_date: "2026-12-10T10:00:00" }),
+      row("future-dec-14", { event_date: "2026-12-14T10:00:00" }),
+    ],
+  };
+  const { result } = buildMeetingsResult(model, parseMeetingsQuery(""), { today: "2026-12-10" });
+  assert.deepEqual(
+    result.results.map((item) => item.meeting_id),
+    ["meeting:test:today-dec-10", "meeting:test:future-dec-14", "meeting:test:past-dec-08"],
+  );
 });
 
 // ---------------------------------------------------------------------------

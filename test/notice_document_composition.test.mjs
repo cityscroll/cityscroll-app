@@ -137,7 +137,7 @@ test("notice route composition uses the shared mast and removes homepage promoti
       assert.match(html, /class="document-mast notice-document-mast"/);
       assert.match(html, /data-edge-rendered="notice"/);
       assert.match(html, /<h1 class="rolename"[^>]*>A readable public notice<\/h1>/);
-      assert.match(html, /Back to contracts/);
+      assert.match(html, /href="\/browse\/meetings\/"[^>]*>Back to meetings<\/a>/);
       assert.match(html, /a856-cityrecord\.nyc\.gov\/RequestDetail\/20260915001/);
       assert.doesNotMatch(html, /Newest staffing notices|Consolidated digest \(demo\)/);
       assert.match(html, />Sep 15, 2026</, "the published date reads as a date, not an ISO string");
@@ -146,7 +146,7 @@ test("notice route composition uses the shared mast and removes homepage promoti
       const handoffHtml = await handoff.text();
       assert.match(handoffHtml, /href="\/wincitywork\/"/);
       assert.match(handoffHtml, /← Return to WinCityWork/);
-      assert.doesNotMatch(handoffHtml, /Back to contracts/);
+      assert.doesNotMatch(handoffHtml, /Back to meetings/);
     } finally {
       globalThis.fetch = priorFetch;
       globalThis.HTMLRewriter = priorRewriter;
