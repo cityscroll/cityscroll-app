@@ -2,7 +2,9 @@ name: Merge pipeline stall guard
 
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    # Hourly cadence balances stall detection against the shared 20-runner cap
+    # (replaces */10 which burned 144 cold checkouts/day).
+    - cron: "0 * * * *"
   workflow_dispatch:
     inputs:
       dry_run:

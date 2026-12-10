@@ -38,16 +38,19 @@ test("through the same entry point preflight calls, an owner-supplied term set y
   const directory = mkdtempSync(join(tmpdir(), "private-identifier-owner-wiring-"));
   try {
     const termsFile = join(directory, "terms.txt");
+    const pathsFile = join(directory, "paths.txt");
     writeFileSync(termsFile, `${SENTINEL}\n`);
+    writeFileSync(pathsFile, "test/private_identifier_scan_owner_wiring.test.mjs\n");
     const stdout = execFileSync(
       process.execPath,
-      [GUARD, "--check", "--all", "--private", "--private-identifier-terms", termsFile],
+      [GUARD, "--check", "--paths-file", pathsFile, "--private", "--private-identifier-terms", termsFile],
       { cwd: ROOT, encoding: "utf8" },
     );
     const receipt = JSON.parse(stdout);
     assert.equal(receipt.private_identifier_scan.status, "PASS");
     assert.notEqual(receipt.private_identifier_scan.status, "SKIPPED");
     assert.equal(receipt.private_identifier_scan.private_terms_supplied, true);
+    assert.equal(receipt.private_identifier_scan.scanned_path_count, 1);
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }

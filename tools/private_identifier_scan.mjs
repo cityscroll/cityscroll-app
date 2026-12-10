@@ -527,7 +527,8 @@ function looksBinary(buffer) {
  * object, so the default branch and any pull-request head can be scanned from
  * one checkout without touching the working tree.
  */
-function collectSubjects({ root, rev }) {
+function collectSubjects({ root, rev, paths = null }) {
+  const pathFilter = Array.isArray(paths) ? new Set(paths) : null;
   const subjects = [];
   if (rev) {
     const listing = git(root, ["ls-tree", "-r", "-z", rev]);
@@ -537,6 +538,7 @@ function collectSubjects({ root, rev }) {
       const [mode, type, oid] = record.slice(0, tabIndex).split(/\s+/);
       const path = record.slice(tabIndex + 1);
       if (type !== "blob") continue;
+      if (pathFilter && !pathFilter.has(path)) continue;
       const buffer = spawnSync("git", ["-C", root, "cat-file", "blob", oid], {
         maxBuffer: 1024 * 1024 * 512,
         env: isolatedGitEnv(),
@@ -549,8 +551,10 @@ function collectSubjects({ root, rev }) {
     }
     return subjects;
   }
-  const listing = git(root, ["ls-files", "-z"]);
-  for (const path of listing.split("\0").filter(Boolean)) {
+  const listing = pathFilter
+    ? [...pathFilter]
+    : git(root, ["ls-files", "-z"]).split("\0").filter(Boolean);
+  for (const path of listing) {
     const filePath = join(root, path);
     let stats;
     try {
@@ -589,11 +593,12 @@ export function scanPrivateIdentifiers({
   rev = null,
   terms = [],
   allowances = null,
+  paths = null,
 } = {}) {
   const loadedAllowances = allowances == null
     ? loadPublisherAllowances({ root }).allowances
     : allowances;
-  const subjects = collectSubjects({ root, rev });
+  const subjects = collectSubjects({ root, rev, paths });
   const findings = [];
   const inventory = [];
   const redactedPaths = new Map();

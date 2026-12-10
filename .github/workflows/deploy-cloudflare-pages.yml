@@ -8,6 +8,10 @@ name: Deploy Cloudflare Pages
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - "*.md"
+      - ".github/workflows/merge-queue-audit.yml"
   schedule:
     # 10:15 UTC lands before the NYC workday starts year-round (05:15 EST / 06:15 EDT),
     # so the registry-derived first-class resident refresh is in place before residents
