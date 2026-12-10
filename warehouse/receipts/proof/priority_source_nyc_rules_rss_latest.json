@@ -2,24 +2,24 @@
   "schema": "cityscroll.source_acquisition_receipt.v1",
   "source_contract_id": "nyc-rules-rss",
   "source_url": "https://rules.cityofnewyork.us/feed/",
-  "attempt_at": "2026-12-08T12:10:16.089Z",
-  "result_at": "2026-12-08T12:10:16.299Z",
-  "observed_at": "2026-12-08T12:10:16.299Z",
+  "attempt_at": "2026-12-10T22:17:31.662Z",
+  "result_at": "2026-12-10T22:17:31.804Z",
+  "observed_at": "2026-12-10T22:17:31.804Z",
   "status": "succeeded",
-  "run_id": "warehouse-priority-source-observer:nyc-rules-rss:2026-12-08T12:10:16.299Z",
+  "run_id": "warehouse-priority-source-observer:nyc-rules-rss:2026-12-10T22:17:31.804Z",
   "producer": "warehouse-priority-source-observer",
   "adapter": "warehouse-priority-source-observer",
   "publisher_clock_basis": null,
   "publisher_updated_at": null,
-  "clock_kind": "check",
-  "event_kind": "successful-no-change-check",
-  "input_vintage": "2026-12-03T23:56:19.000Z",
-  "content_hash": "sha256:88ca07367a6ad88e2e027ba69c2e6812142707d733f24f5aa427177b42c3bce9",
+  "clock_kind": "acquisition",
+  "event_kind": "bounded-acquisition",
+  "input_vintage": "2026-12-10T16:27:10.000Z",
+  "content_hash": "sha256:43ea07f0067f406dab48feda949a42a0ce8dd5c8e11898d0d156be533540f784",
   "provenance": {
     "schema": "cityscroll.priority_source_observation_provenance.v1",
     "evidence_class": "scheduled-rail",
     "isolated": false,
-    "observed_at": "2026-12-08T12:10:16.299Z",
+    "observed_at": "2026-12-10T22:17:31.804Z",
     "producer": "warehouse-priority-source-observer",
     "source": "https://rules.cityofnewyork.us/feed/",
     "bounds": {
@@ -29,7 +29,7 @@
     "response": {
       "status": 200,
       "row_count": 50,
-      "content_sha256": "sha256:88ca07367a6ad88e2e027ba69c2e6812142707d733f24f5aa427177b42c3bce9"
+      "content_sha256": "sha256:43ea07f0067f406dab48feda949a42a0ce8dd5c8e11898d0d156be533540f784"
     }
   }
 }

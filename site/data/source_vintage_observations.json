@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.source_vintage_observations.v1",
-  "generated_at": "2026-12-08T12:46:28.815Z",
+  "generated_at": "2026-12-10T23:16:39.443Z",
   "contract_count": 76,
   "observations": [
     {
@@ -329,7 +329,7 @@
       "publisher_last_update_basis": null,
       "cityscroll_retrieval": {
         "status": "succeeded",
-        "retrieved_at": "2026-12-08T12:14:39.504Z",
+        "retrieved_at": "2026-12-10T22:24:26.058Z",
         "receipt_ref": null,
         "receipt_schema": "cityscroll.source_acquisition_receipt.v1",
         "run_id": "warehouse/receipts/proof/checkbook_contracts_population_latest.json"
@@ -980,10 +980,10 @@
       "publisher_last_update_basis": null,
       "cityscroll_retrieval": {
         "status": "succeeded",
-        "retrieved_at": "2026-11-03T19:29:08.996Z",
+        "retrieved_at": "2026-12-10T14:52:50.444Z",
         "receipt_ref": null,
         "receipt_schema": "cityscroll.source_acquisition_receipt.v1",
-        "run_id": "doing-business-entities:2026-11-03T19:29:08.996Z"
+        "run_id": "doing-business-entities:2026-12-10T14:52:50.444Z"
       },
       "expected_cadence": "Monthly Open Data refresh (publisher Update Frequency: Monthly, Automation: Yes; rowsUpdatedAt 2026-10-18T19:05:16Z at recon 2026-11-13)",
       "expected_lag_tolerance_days": 45,
@@ -1517,10 +1517,10 @@
       "publisher_last_update_basis": null,
       "cityscroll_retrieval": {
         "status": "failed",
-        "retrieved_at": "2026-12-08T12:10:16.046Z",
+        "retrieved_at": "2026-12-10T22:17:31.622Z",
         "receipt_ref": null,
         "receipt_schema": "cityscroll.source_acquisition_receipt.v1",
-        "run_id": "warehouse-priority-source-observer:nyc-council-legistar:2026-12-08T12:10:16.046Z"
+        "run_id": "warehouse-priority-source-observer:nyc-council-legistar:2026-12-10T22:17:31.622Z"
       },
       "expected_cadence": "Updated as meetings, agenda items, and votes change",
       "expected_lag_tolerance_days": 7,
@@ -1672,10 +1672,10 @@
       "publisher_last_update_basis": null,
       "cityscroll_retrieval": {
         "status": "succeeded",
-        "retrieved_at": "2026-12-08T12:10:16.299Z",
+        "retrieved_at": "2026-12-10T22:17:31.804Z",
         "receipt_ref": null,
         "receipt_schema": "cityscroll.source_acquisition_receipt.v1",
-        "run_id": "warehouse-priority-source-observer:nyc-rules-rss:2026-12-08T12:10:16.299Z"
+        "run_id": "warehouse-priority-source-observer:nyc-rules-rss:2026-12-10T22:17:31.804Z"
       },
       "expected_cadence": "Updated as rules are proposed, heard, adopted, or made effective",
       "expected_lag_tolerance_days": 45,

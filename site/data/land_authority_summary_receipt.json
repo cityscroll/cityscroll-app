@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.land_authority_summary_receipt.v1",
   "join_version": "ldp06_authority_summary_v1",
-  "generated_at": "2026-12-08T12:32:49.591Z",
+  "generated_at": "2026-12-10T22:46:39.021Z",
   "counts": {
     "universe": 40,
     "resolved": 17,
@@ -374,7 +374,7 @@
       "procedure_resolution": "uniform",
       "current_stage_id": "ulurp_197c.community_board_review",
       "observed_status": "draft_only",
-      "published_next_status": "published"
+      "published_next_status": "none"
     },
     {
       "project_id": "2024Q0325",
@@ -418,17 +418,17 @@
       "path": "site/data/land_default_ulurp.json",
       "count": 40,
       "vintage": {
-        "generated_at": "2026-12-08T12:32:49.591Z"
+        "generated_at": "2026-12-10T22:46:39.021Z"
       },
-      "sha256": "c48c8d884f99c9f8ef5eca47eed267b0c250ea3bc9c236da0f056adac94bf77c"
+      "sha256": "c8e1c0b8a286a8571a65c4c35e8a5a9885f884f83d91c34c3e4f4e7b04039087"
     },
     "land_outcomes_seed": {
       "path": "site/data/land_outcomes_seed.json",
       "count": 28,
       "vintage": {
-        "generated_at": "2026-12-08T12:32:49.591Z"
+        "generated_at": "2026-12-10T22:46:39.021Z"
       },
-      "sha256": "a1f129ada45a869780fbf9ce1916d73f5329673eb38fc5ab2a792bb0e97d381c"
+      "sha256": "82d963823334571e922ba34ed2dcd5d1acb071ad7b13470a195be6b64b9c9b66"
     },
     "geography": {
       "path": "site/data/community_board_geography_lookup.json",
@@ -439,11 +439,11 @@
     },
     "upcoming_hearings": {
       "path": "site/data/land_upcoming_hearings.json",
-      "count": 105,
+      "count": 106,
       "vintage": {
-        "generated_at": "2026-12-08T12:38:05.207Z"
+        "generated_at": "2026-12-10T22:52:05.145Z"
       },
-      "sha256": "e57ae7b9df6a29d26d8364b96781af41b3177030122089ef527b1033784fc440"
+      "sha256": "b44fb55af2d9da0cdf4629113da5e086843977f0be4be722a5353cfd64d971a6"
     },
     "join_keys": [
       "project_id"
@@ -452,7 +452,7 @@
   "generation": {
     "derivation": "node tools/build_land_authority_summary.mjs",
     "payload_path": "site/data/land_authority_summary.json",
-    "payload_bytes": 85660,
-    "payload_sha256": "0b13a9796b4aee7fd2fd4dd5085b3baf0f53b8b51263dc9dc883600013dd605f"
+    "payload_bytes": 85357,
+    "payload_sha256": "753e8232b14914b3b7386ae07151cd0fbff2a5e53593dc2c66445ee570cf0686"
   }
 }

@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.rules_semantic_lane.v1",
   "artifact_version": 1,
-  "rules_snapshot_observed_at": "2026-12-08T12:38:16.879Z",
+  "rules_snapshot_observed_at": "2026-12-10T23:26:40.241Z",
   "corpus_observed_on": "2026-08-04",
   "authorization": {
     "runtime_semantic_retrieval": false,

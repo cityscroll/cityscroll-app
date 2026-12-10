@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "delivery_tier": "inline-at-build",
-  "generated_at": "2026-12-08T12:38:47.272Z",
-  "open_as_of": "2026-12-08",
+  "generated_at": "2026-12-10T22:52:24.568Z",
+  "open_as_of": "2026-12-10",
   "source": {
     "name": "City Record Online",
     "dataset": "dg92-zbpx",
@@ -10,165 +10,13 @@
   },
   "query": {
     "$select": "request_id,start_date,agency_name,type_of_notice_description,category_description,short_title,pin,contract_amount,vendor_name,due_date,selection_method_description",
-    "$where": "type_of_notice_description='Solicitation' AND due_date > '2026-12-08'",
+    "$where": "type_of_notice_description='Solicitation' AND due_date > '2026-12-10'",
     "$order": "due_date ASC",
     "$limit": "40",
     "note": "Default Money tab acquisition: open solicitations, all agencies, no keyword/method. Resident reads filter the committed snapshot."
   },
   "count": 40,
   "notices": [
-    {
-      "request_id": "20260929029",
-      "start_date": "2026-10-07T00:00:00.000",
-      "agency_name": "Environmental Protection",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction/Construction Services",
-      "short_title": "Bid Extension: 82627B0004-BEDC OB-144A: Total Residual Chlorine (TRC) Optimization at the Oakwood Beach Wastewater Resource Recovery Facility (WRRF)",
-      "pin": "82627B0004",
-      "due_date": "2026-12-08T10:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "Bid Extension: 82627B0004-BEDC OB-144A: Total Residual Chlorine (TRC) Optimization at the Oakwood Beach Wastewater Resource Recovery Facility (WRRF)",
-      "display_title": "Bid Extension: OB-144A: Total Residual Chlorine (TRC) Optimization at the Oakwood Beach Wastewater Resource Recovery Facility (WRRF)",
-      "identifiers": {
-        "pin": "82627B0004",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20260929029"
-      }
-    },
-    {
-      "request_id": "20261027027",
-      "start_date": "2026-11-04T00:00:00.000",
-      "agency_name": "Environmental Protection",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction/Construction Services",
-      "short_title": "82627B0010-BEPA: GI-CONS-7: Installation of Green Infrastructure at Various NYC Parks in Queens and The Bronx",
-      "pin": "82627B0010",
-      "due_date": "2026-12-08T10:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "82627B0010-BEPA: GI-CONS-7: Installation of Green Infrastructure at Various NYC Parks in Queens and The Bronx",
-      "display_title": "82627B0010-BEPA: GI-CONS-7: Installation of Green Infrastructure at Various NYC Parks in Queens and The Bronx",
-      "identifiers": {
-        "pin": "82627B0010",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261027027"
-      }
-    },
-    {
-      "request_id": "20261106014",
-      "start_date": "2026-11-16T00:00:00.000",
-      "agency_name": "Citywide Administrative Services",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Goods",
-      "short_title": "Antifreeze",
-      "pin": "85727B0026",
-      "due_date": "2026-12-08T10:30:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "Antifreeze",
-      "display_title": "Antifreeze",
-      "identifiers": {
-        "pin": "85727B0026",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261106014"
-      }
-    },
-    {
-      "request_id": "20261106015",
-      "start_date": "2026-11-16T00:00:00.000",
-      "agency_name": "Citywide Administrative Services",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Goods",
-      "short_title": "85727B0003: Oil Products - Lubricating, Automotive",
-      "pin": "85727B0003",
-      "due_date": "2026-12-08T11:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "85727B0003: Oil Products - Lubricating, Automotive",
-      "display_title": "85727B0003: Oil Products - Lubricating, Automotive",
-      "identifiers": {
-        "pin": "85727B0003",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261106015"
-      }
-    },
-    {
-      "request_id": "20260923029",
-      "start_date": "2026-10-02T00:00:00.000",
-      "agency_name": "Parks and Recreation",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Services (other than human services)",
-      "short_title": "Randall's Island Sports/Recreation and Food Service Facility",
-      "pin": "M104-DR-2026",
-      "due_date": "2026-12-08T15:00:00.000",
-      "selection_method_description": "Competitive Sealed Proposals",
-      "raw_title": "Randall's Island Sports/Recreation and Food Service Facility",
-      "display_title": "Randall's Island Sports/Recreation and Food Service Facility",
-      "identifiers": {
-        "pin": "M104-DR-2026",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20260923029"
-      }
-    },
-    {
-      "request_id": "20261007024",
-      "start_date": "2026-10-15T00:00:00.000",
-      "agency_name": "Education",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Goods and Services",
-      "short_title": "Requirements Contracts for Public School Athletic League Insurance and Benefits",
-      "pin": "R1894040",
-      "due_date": "2026-12-09T16:00:00.000",
-      "selection_method_description": "Request for Proposals",
-      "raw_title": "Requirements Contracts for Public School Athletic League Insurance and Benefits",
-      "display_title": "Requirements Contracts for Public School Athletic League Insurance and Benefits",
-      "identifiers": {
-        "pin": "R1894040",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261007024"
-      }
-    },
-    {
-      "request_id": "20260930019",
-      "start_date": "2026-10-07T00:00:00.000",
-      "agency_name": "Teachers' Retirement System",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Services (other than human services)",
-      "short_title": "Strategic Planning Services",
-      "pin": "2145",
-      "due_date": "2026-12-09T17:00:00.000",
-      "selection_method_description": "Request for Proposals",
-      "raw_title": "Strategic Planning Services",
-      "display_title": "Strategic Planning Services",
-      "identifiers": {
-        "pin": "2145",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20260930019"
-      }
-    },
-    {
-      "request_id": "20261125003",
-      "start_date": "2026-12-02T00:00:00.000",
-      "agency_name": "School Construction Authority",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Goods and Services",
-      "short_title": "RFP 27-00041R - Information Technology Services in Connection with Contingent and Temporary Staffing",
-      "pin": "27-00041R",
-      "due_date": "2026-12-09T23:59:00.000",
-      "selection_method_description": "Request for Proposals",
-      "raw_title": "RFP 27-00041R - Information Technology Services in Connection with Contingent and Temporary Staffing",
-      "display_title": "RFP 27-00041R - Information Technology Services in Connection with Contingent and Temporary Staffing",
-      "identifiers": {
-        "pin": "27-00041R",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261125003"
-      }
-    },
     {
       "request_id": "20261106026",
       "start_date": "2026-11-13T00:00:00.000",
@@ -243,44 +91,6 @@
         "epin": null,
         "contract_id": null,
         "request_id": "20261023014"
-      }
-    },
-    {
-      "request_id": "20261006017",
-      "start_date": "2026-10-13T00:00:00.000",
-      "agency_name": "Citywide Administrative Services",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Goods",
-      "short_title": "Bid Extension: 85727B0029-2700014 - Stump Grinder - PARKS",
-      "pin": "85727B0029",
-      "due_date": "2026-12-10T10:30:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "Bid Extension: 85727B0029-2700014 - Stump Grinder - PARKS",
-      "display_title": "Bid Extension: Stump Grinder - PARKS",
-      "identifiers": {
-        "pin": "85727B0029",
-        "epin": "85727B0029-2700014",
-        "contract_id": null,
-        "request_id": "20261006017"
-      }
-    },
-    {
-      "request_id": "20261112004",
-      "start_date": "2026-11-19T00:00:00.000",
-      "agency_name": "Housing Authority",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Goods",
-      "short_title": "Bid Extension: SMPD_Materials _Heating Materials (Heating CMA & Boilers/Parts)",
-      "pin": "528532",
-      "due_date": "2026-12-10T12:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "Bid Extension: SMPD_Materials _Heating Materials (Heating CMA & Boilers/Parts)",
-      "display_title": "Bid Extension: SMPD_Materials _Heating Materials (Heating CMA & Boilers/Parts)",
-      "identifiers": {
-        "pin": "528532",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261112004"
       }
     },
     {
@@ -436,6 +246,25 @@
       }
     },
     {
+      "request_id": "20261007024",
+      "start_date": "2026-10-15T00:00:00.000",
+      "agency_name": "Education",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Goods and Services",
+      "short_title": "Bid Extension: Requirements Contracts for Public School Athletic League Insurance and Benefits",
+      "pin": "R1894040",
+      "due_date": "2026-12-14T16:00:00.000",
+      "selection_method_description": "Request for Proposals",
+      "raw_title": "Bid Extension: Requirements Contracts for Public School Athletic League Insurance and Benefits",
+      "display_title": "Bid Extension: Requirements Contracts for Public School Athletic League Insurance and Benefits",
+      "identifiers": {
+        "pin": "R1894040",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261007024"
+      }
+    },
+    {
       "request_id": "20260901018",
       "start_date": "2026-09-14T00:00:00.000",
       "agency_name": "Information Technology and Telecommunications",
@@ -490,6 +319,25 @@
         "epin": null,
         "contract_id": null,
         "request_id": "20261119035"
+      }
+    },
+    {
+      "request_id": "20261005018",
+      "start_date": "2026-10-13T00:00:00.000",
+      "agency_name": "Housing Authority",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Services (other than human services)",
+      "short_title": "Bid Extension: Bid Extension #3: SMD_PS_RFP 528414_ FERAL CAT TRAP, NEUTER & RELEASE SERVICES",
+      "pin": "523414",
+      "due_date": "2026-12-15T14:00:00.000",
+      "selection_method_description": "Request for Proposals",
+      "raw_title": "Bid Extension: Bid Extension #3: SMD_PS_RFP 528414_ FERAL CAT TRAP, NEUTER & RELEASE SERVICES",
+      "display_title": "Bid Extension: Bid Extension #3: Smd_Ps_RFP 528414_ Feral Cat Trap, Neuter & Release Services",
+      "identifiers": {
+        "pin": "523414",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261005018"
       }
     },
     {
@@ -664,25 +512,6 @@
       }
     },
     {
-      "request_id": "20260810055",
-      "start_date": "2026-08-17T00:00:00.000",
-      "agency_name": "Citywide Administrative Services",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Services (other than human services)",
-      "short_title": "Bid Extension: RFP Civil Service Examination",
-      "pin": "85625P0005",
-      "due_date": "2026-12-16T14:00:00.000",
-      "selection_method_description": "Competitive Sealed Proposals",
-      "raw_title": "Bid Extension: RFP Civil Service Examination",
-      "display_title": "Bid Extension: RFP Civil Service Examination",
-      "identifiers": {
-        "pin": "85625P0005",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20260810055"
-      }
-    },
-    {
       "request_id": "20261125005",
       "start_date": "2026-12-02T00:00:00.000",
       "agency_name": "School Construction Authority",
@@ -702,22 +531,22 @@
       }
     },
     {
-      "request_id": "20260421016",
-      "start_date": "2026-04-28T00:00:00.000",
+      "request_id": "20261006017",
+      "start_date": "2026-10-13T00:00:00.000",
       "agency_name": "Citywide Administrative Services",
       "type_of_notice_description": "Solicitation",
-      "category_description": "Construction/Construction Services",
-      "short_title": "Correction: 85624B0012-CSB 25th FL Construction at 1 Centre Street",
-      "pin": "85624B0012",
-      "due_date": "2026-12-17T11:00:00.000",
+      "category_description": "Goods",
+      "short_title": "Bid Extension: 85727B0029-2700014 - Stump Grinder - PARKS",
+      "pin": "85727B0029",
+      "due_date": "2026-12-17T10:30:00.000",
       "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "Correction: 85624B0012-CSB 25th FL Construction at 1 Centre Street",
-      "display_title": "Correction: 85624B0012-CSB 25th FL Construction at 1 Centre Street",
+      "raw_title": "Bid Extension: 85727B0029-2700014 - Stump Grinder - PARKS",
+      "display_title": "Bid Extension: Stump Grinder - PARKS",
       "identifiers": {
-        "pin": "85624B0012",
-        "epin": null,
+        "pin": "85727B0029",
+        "epin": "85727B0029-2700014",
         "contract_id": null,
-        "request_id": "20260421016"
+        "request_id": "20261006017"
       }
     },
     {
@@ -759,22 +588,192 @@
       }
     },
     {
-      "request_id": "20261013013",
-      "start_date": "2026-10-21T00:00:00.000",
-      "agency_name": "NYC Health + Hospitals",
+      "request_id": "20261112004",
+      "start_date": "2026-11-19T00:00:00.000",
+      "agency_name": "Housing Authority",
       "type_of_notice_description": "Solicitation",
-      "category_description": "Construction/Construction Services",
-      "short_title": "Bid Extension: 22202201- NYC H+H - Gotham/ East New York - ADA Restroom, Office Storage and Lounge Renovation",
-      "pin": "22202201- ENY- ADA-",
-      "due_date": "2026-12-17T11:00:00.000",
+      "category_description": "Goods",
+      "short_title": "Bid Extension: SMPD_Materials _Heating Materials (Heating CMA & Boilers/Parts)",
+      "pin": "528532",
+      "due_date": "2026-12-17T12:00:00.000",
       "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "Bid Extension: 22202201- NYC H+H - Gotham/ East New York - ADA Restroom, Office Storage and Lounge Renovation",
-      "display_title": "Bid Extension: NYC H+H - Gotham/ East New York - ADA Restroom, Office Storage and Lounge Renovation",
+      "raw_title": "Bid Extension: SMPD_Materials _Heating Materials (Heating CMA & Boilers/Parts)",
+      "display_title": "Bid Extension: SMPD_Materials _Heating Materials (Heating CMA & Boilers/Parts)",
       "identifiers": {
-        "pin": "22202201- ENY- ADA-",
+        "pin": "528532",
         "epin": null,
         "contract_id": null,
-        "request_id": "20261013013"
+        "request_id": "20261112004"
+      }
+    },
+    {
+      "request_id": "20260312023",
+      "start_date": "2026-03-19T00:00:00.000",
+      "agency_name": "Education",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Goods and Services",
+      "short_title": "Bid Extension: Job Order Contract for Cafeteria Experience Enhancement",
+      "pin": "B5948040",
+      "due_date": "2026-12-17T16:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Bid Extension: Job Order Contract for Cafeteria Experience Enhancement",
+      "display_title": "Bid Extension: Job Order Contract for Cafeteria Experience Enhancement",
+      "identifiers": {
+        "pin": "B5948040",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20260312023"
+      }
+    },
+    {
+      "request_id": "20261028022",
+      "start_date": "2026-11-04T00:00:00.000",
+      "agency_name": "Environmental Protection",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "82627B0012-BEPA: GI-CONS-8: Installation of green infrastructure at various NYC Parks in Queens",
+      "pin": "82627B0012",
+      "due_date": "2026-12-18T10:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "82627B0012-BEPA: GI-CONS-8: Installation of green infrastructure at various NYC Parks in Queens",
+      "display_title": "82627B0012-BEPA: GI-CONS-8: Installation of green infrastructure at various NYC Parks in Queens",
+      "identifiers": {
+        "pin": "82627B0012",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261028022"
+      }
+    },
+    {
+      "request_id": "20261124014",
+      "start_date": "2026-12-01T00:00:00.000",
+      "agency_name": "NYC Health + Hospitals",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Services (other than human services)",
+      "short_title": "Correction: Request for Information (RFI) for Member Experience and Journey Measurement Platform",
+      "pin": "M-RFI1007",
+      "due_date": "2026-12-18T15:00:00.000",
+      "selection_method_description": "Request for Information",
+      "raw_title": "Correction: Request for Information (RFI) for Member Experience and Journey Measurement Platform",
+      "display_title": "Correction: Request for Information (RFI) for Member Experience and Journey Measurement Platform",
+      "identifiers": {
+        "pin": "M-RFI1007",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261124014"
+      }
+    },
+    {
+      "request_id": "20261112002",
+      "start_date": "2026-11-18T00:00:00.000",
+      "agency_name": "NYC Health + Hospitals",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Services (other than human services)",
+      "short_title": "Temporary Security Staffing",
+      "pin": "2886",
+      "due_date": "2026-12-18T17:00:00.000",
+      "selection_method_description": "Request for Proposals",
+      "raw_title": "Temporary Security Staffing",
+      "display_title": "Temporary Security Staffing",
+      "identifiers": {
+        "pin": "2886",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261112002"
+      }
+    },
+    {
+      "request_id": "20260918005",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "City University",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "College of Staten Island-Campus-Wide Flood Mitigation",
+      "pin": "CSI-CUCF-11-26",
+      "due_date": "2026-12-18T23:59:00.000",
+      "selection_method_description": "Competitive Sealed Proposals",
+      "raw_title": "College of Staten Island-Campus-Wide Flood Mitigation",
+      "display_title": "College of Staten Island-Campus-Wide Flood Mitigation",
+      "identifiers": {
+        "pin": "CSI-CUCF-11-26",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20260918005"
+      }
+    },
+    {
+      "request_id": "20260706027",
+      "start_date": "2026-07-13T00:00:00.000",
+      "agency_name": "Environmental Protection",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction Related Services",
+      "short_title": "Bid Extension: 82626B0055-BEDC-C547B: SHAFT EQUPMENT INSTALLATION & RETROFIT TUNNEL ACTIVATION",
+      "pin": "82626B0055",
+      "due_date": "2026-12-22T10:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids/Pre-Qualified List",
+      "raw_title": "Bid Extension: 82626B0055-BEDC-C547B: SHAFT EQUPMENT INSTALLATION & RETROFIT TUNNEL ACTIVATION",
+      "display_title": "Bid Extension: 82626b0055-Bedc-C547b: Shaft Equpment Installation & Retrofit Tunnel Activation",
+      "identifiers": {
+        "pin": "82626B0055",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20260706027"
+      }
+    },
+    {
+      "request_id": "20261030019",
+      "start_date": "2026-11-10T00:00:00.000",
+      "agency_name": "Housing Authority",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "Correction: SMD_A&CM_ RFQ'S 523158 & 523159 - IDIQ CONTRACT FOR JOC ENVIRONMENTAL SERVICES CITYWIDE",
+      "due_date": "2026-12-22T11:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Correction: SMD_A&CM_ RFQ'S 523158 & 523159 - IDIQ CONTRACT FOR JOC ENVIRONMENTAL SERVICES CITYWIDE",
+      "display_title": "Correction: Smd_a&Cm_ RFQ'S 523158 & 523159 - IDIQ Contract for JOC Environmental Services Citywide",
+      "identifiers": {
+        "pin": null,
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261030019"
+      }
+    },
+    {
+      "request_id": "20261117023",
+      "start_date": "2026-11-24T00:00:00.000",
+      "agency_name": "Environmental Protection",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Services (other than human services)",
+      "short_title": "BCR Flood Forecasting",
+      "pin": "82627Z0004",
+      "due_date": "2026-12-22T14:00:00.000",
+      "selection_method_description": "Competitive Sealed Proposals/Pre-Qualified List",
+      "raw_title": "BCR Flood Forecasting",
+      "display_title": "BCR Flood Forecasting",
+      "identifiers": {
+        "pin": "82627Z0004",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261117023"
+      }
+    },
+    {
+      "request_id": "20261016008",
+      "start_date": "2026-10-22T00:00:00.000",
+      "agency_name": "Environmental Protection",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "Bid Extension: 82627B0022-BEDC-NR-107: Structural improvements to the North River WRRF",
+      "pin": "82627B0022",
+      "due_date": "2026-12-23T10:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids/Pre-Qualified List",
+      "raw_title": "Bid Extension: 82627B0022-BEDC-NR-107: Structural improvements to the North River WRRF",
+      "display_title": "Bid Extension: 82627B0022-BEDC-NR-107: Structural improvements to the North River WRRF",
+      "identifiers": {
+        "pin": "82627B0022",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261016008"
       }
     }
   ]

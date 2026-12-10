@@ -53,7 +53,7 @@
   ],
   "evidence_vintage": {
     "oldest": "2026-05-26T00:00:00.000Z",
-    "newest": "2026-12-08T12:46:28.815Z"
+    "newest": "2026-12-10T23:26:40.241Z"
   },
   "domains": [
     {
@@ -69,15 +69,15 @@
           "source_id": null,
           "source_name": null,
           "state": "measured",
-          "value": 20643,
-          "evidence_vintage": "2026-12-08T12:14:39.504Z",
+          "value": 20657,
+          "evidence_vintage": "2026-12-10T22:24:26.058Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single",
           "sources": [
             {
               "source_id": "checkbook-contracts",
               "source_name": "Checkbook NYC registered contracts",
-              "served_records": 9478,
+              "served_records": 9489,
               "state": "measured"
             },
             {
@@ -95,7 +95,7 @@
             {
               "source_id": "city-record",
               "source_name": "City Record Online",
-              "served_records": 12685,
+              "served_records": 12705,
               "state": "measured"
             },
             {
@@ -139,8 +139,8 @@
           "source_id": "checkbook-contracts",
           "source_name": "Checkbook NYC registered contracts",
           "state": "measured",
-          "value": 30364,
-          "evidence_vintage": "2026-12-08T00:00:00.000Z",
+          "value": 30450,
+          "evidence_vintage": "2026-12-10T00:00:00.000Z",
           "vintage_field": "snapshot_date",
           "vintage_basis": "single"
         },
@@ -153,8 +153,8 @@
           "source_id": "checkbook-spending",
           "source_name": "Checkbook NYC spending transactions",
           "state": "measured",
-          "value": 28608,
-          "evidence_vintage": "2026-12-08T12:14:46.932Z",
+          "value": 28611,
+          "evidence_vintage": "2026-12-10T22:24:37.197Z",
           "vintage_field": "snapshot_date",
           "vintage_basis": "single"
         },
@@ -167,8 +167,8 @@
           "source_id": "ocp-recent-contract-awards",
           "source_name": "Recent Contract Awards (OCP)",
           "state": "measured",
-          "value": 54154,
-          "evidence_vintage": "2026-12-05T00:00:00.000Z",
+          "value": 54187,
+          "evidence_vintage": "2026-12-10T00:00:00.000Z",
           "vintage_field": "source_snapshot.snapshot_date",
           "vintage_basis": "single"
         }
@@ -203,7 +203,7 @@
           "source_name": "NYC OATH trial calendar",
           "state": "measured",
           "value": 133,
-          "evidence_vintage": "2026-12-08T12:39:26.903Z",
+          "evidence_vintage": "2026-12-10T22:52:49.134Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single"
         },
@@ -216,8 +216,8 @@
           "source_id": "non-council-board-minutes",
           "source_name": "Community board and borough president minutes",
           "state": "measured",
-          "value": 945,
-          "evidence_vintage": "2026-12-08T12:27:06.661Z",
+          "value": 919,
+          "evidence_vintage": "2026-12-10T22:40:52.455Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single"
         },
@@ -252,7 +252,7 @@
           "source_name": "NYC Council Members (1999 to Present)",
           "state": "measured",
           "value": 215,
-          "evidence_vintage": "2026-12-08T12:40:09.009Z",
+          "evidence_vintage": "2026-12-10T22:55:11.776Z",
           "vintage_field": "retrieved_at",
           "vintage_basis": "single"
         },
@@ -265,8 +265,8 @@
           "source_id": "nyc-council-members",
           "source_name": "NYC Council Members (1999 to Present)",
           "state": "measured",
-          "value": 1373,
-          "evidence_vintage": "2026-12-08T12:40:09.009Z",
+          "value": 1374,
+          "evidence_vintage": "2026-12-10T22:55:11.776Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single"
         },
@@ -314,7 +314,7 @@
           "source_name": "Zoning Application Portal — projects",
           "state": "measured",
           "value": 237,
-          "evidence_vintage": "2026-12-08T12:46:28.815Z",
+          "evidence_vintage": "2026-12-10T23:16:39.443Z",
           "vintage_field": "materialized_at",
           "vintage_basis": "single"
         },
@@ -327,8 +327,8 @@
           "source_id": "zap-api-outcomes",
           "source_name": "Zoning Application Portal — project outcomes (Planning Labs API)",
           "state": "measured",
-          "value": 105,
-          "evidence_vintage": "2026-12-08T12:38:05.207Z",
+          "value": 106,
+          "evidence_vintage": "2026-12-10T22:52:05.145Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single"
         }
@@ -348,7 +348,7 @@
           "source_name": "City Record Online",
           "state": "measured",
           "value": 133,
-          "evidence_vintage": "2026-12-04T13:31:47.000Z",
+          "evidence_vintage": "2026-12-10T14:01:00.000Z",
           "vintage_field": "source_generated_at",
           "vintage_basis": "single"
         }
@@ -367,8 +367,8 @@
           "source_id": "city-record",
           "source_name": "City Record Online",
           "state": "measured",
-          "value": 87,
-          "evidence_vintage": "2026-12-08T12:38:16.879Z",
+          "value": 88,
+          "evidence_vintage": "2026-12-10T23:26:40.241Z",
           "vintage_field": "retrieved_at",
           "vintage_basis": "single"
         }
@@ -388,7 +388,7 @@
           "source_name": "City Record Online",
           "state": "measured",
           "value": 80,
-          "evidence_vintage": "2026-12-08T12:45:58.473Z",
+          "evidence_vintage": "2026-12-10T23:16:03.970Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single"
         }
@@ -408,7 +408,7 @@
           "source_name": "Annual Examination Schedule",
           "state": "measured",
           "value": 226,
-          "evidence_vintage": "2026-12-08T00:00:00.000Z",
+          "evidence_vintage": "2026-12-10T00:00:00.000Z",
           "vintage_field": "sources_retrieved_as_of",
           "vintage_basis": "single"
         }

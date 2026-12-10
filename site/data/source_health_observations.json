@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.source_health_observations.v1",
-  "generated_at": "2026-12-08T12:46:28.815Z",
+  "generated_at": "2026-12-10T23:16:39.443Z",
   "contract_count": 76,
   "observations": [
     {
@@ -56,7 +56,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "abo-local-authorities",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -67,15 +67,15 @@
         "acquisition": {
           "observed_at": "2026-08-04T11:26:00.000Z",
           "cadence_days": null,
-          "age_days": 126.0558890625
+          "age_days": 128.49351207175926
         },
         "receipts": [
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "abo-local-authorities",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:abo-local-authorities:2026-12-08T12-46",
+            "run_id": "missing:abo-local-authorities:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -183,7 +183,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "abo-local-development-corporations",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -194,15 +194,15 @@
         "acquisition": {
           "observed_at": "2026-08-04T11:26:00.000Z",
           "cadence_days": null,
-          "age_days": 126.0558890625
+          "age_days": 128.49351207175926
         },
         "receipts": [
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "abo-local-development-corporations",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:abo-local-development-corporations:2026-12-08T12-46",
+            "run_id": "missing:abo-local-development-corporations:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -308,7 +308,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "abo-state-authorities",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -319,15 +319,15 @@
         "acquisition": {
           "observed_at": "2026-08-04T11:26:00.000Z",
           "cadence_days": null,
-          "age_days": 126.0558890625
+          "age_days": 128.49351207175926
         },
         "receipts": [
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "abo-state-authorities",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:abo-state-authorities:2026-12-08T12-46",
+            "run_id": "missing:abo-state-authorities:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -422,7 +422,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "active-civil-service-list",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -439,9 +439,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "active-civil-service-list",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:active-civil-service-list:2026-12-08T12-46",
+            "run_id": "missing:active-civil-service-list:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -509,7 +509,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "annual-examination-schedule",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -526,9 +526,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "annual-examination-schedule",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:annual-examination-schedule:2026-12-08T12-46",
+            "run_id": "missing:annual-examination-schedule:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -596,7 +596,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "bid-tabulations-historical",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -613,9 +613,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "bid-tabulations-historical",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:bid-tabulations-historical:2026-12-08T12-46",
+            "run_id": "missing:bid-tabulations-historical:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -690,7 +690,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "business-improvement-district-boundaries",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -701,15 +701,15 @@
         "acquisition": {
           "observed_at": "2026-10-15T18:00:47.211Z",
           "cadence_days": null,
-          "age_days": 53.78173152777778
+          "age_days": 56.219354537037034
         },
         "receipts": [
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "business-improvement-district-boundaries",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:business-improvement-district-boundaries:2026-12-08T12-46",
+            "run_id": "missing:business-improvement-district-boundaries:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -799,7 +799,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "capital-projects",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -816,9 +816,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "capital-projects",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:capital-projects:2026-12-08T12-46",
+            "run_id": "missing:capital-projects:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -886,7 +886,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "capital-projects-dashboard",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -903,9 +903,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "capital-projects-dashboard",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:capital-projects-dashboard:2026-12-08T12-46",
+            "run_id": "missing:capital-projects-dashboard:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -978,7 +978,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "cfb-campaign-contributions",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -989,15 +989,15 @@
         "acquisition": {
           "observed_at": "2026-09-07T21:21:17.547Z",
           "cadence_days": null,
-          "age_days": 91.64249152777778
+          "age_days": 94.08011453703703
         },
         "receipts": [
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "cfb-campaign-contributions",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:cfb-campaign-contributions:2026-12-08T12-46",
+            "run_id": "missing:cfb-campaign-contributions:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -1065,12 +1065,12 @@
             "basis": null
           },
           "cityscroll_checked_acquired": {
-            "at": "2026-12-08T12:14:39.504Z",
+            "at": "2026-12-10T22:24:26.058Z",
             "state": "KNOWN",
             "basis": "acquired_at"
           },
           "cityscroll_serving": {
-            "at": "2026-12-08T12:14:39.504Z",
+            "at": "2026-12-10T22:24:26.058Z",
             "state": "KNOWN",
             "basis": "warehouse_materialization"
           }
@@ -1087,13 +1087,13 @@
         {
           "kind": "serving-receipt",
           "path": "site/data/procurement_spine_sources.json",
-          "at": "2026-12-08T12:14:39.504Z",
+          "at": "2026-12-10T22:24:26.058Z",
           "status": "current"
         },
         {
           "kind": "warehouse-acquisition-receipt",
           "path": "warehouse/receipts/proof/checkbook_contracts_population_latest.json",
-          "at": "2026-12-08T12:14:39.504Z",
+          "at": "2026-12-10T22:24:26.058Z",
           "status": "succeeded"
         }
       ],
@@ -1103,7 +1103,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "checkbook-contracts",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -1112,17 +1112,17 @@
           "expected_slots": 2
         },
         "acquisition": {
-          "observed_at": "2026-12-08T12:14:39.504Z",
+          "observed_at": "2026-12-10T22:24:26.058Z",
           "cadence_days": null,
-          "age_days": 0.022098506944444443
+          "age_days": 0.03626603009259259
         },
         "receipts": [
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "checkbook-contracts",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:checkbook-contracts:2026-12-08T12-46",
+            "run_id": "missing:checkbook-contracts:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -1135,37 +1135,37 @@
           {
             "adapter": "warehouse-acquisition-receipt",
             "run_id": "warehouse/receipts/proof/checkbook_contracts_population_latest.json",
-            "at": "2026-12-08T12:14:39.504Z",
+            "at": "2026-12-10T22:24:26.058Z",
             "status": "succeeded",
             "receipt_ref": "warehouse/receipts/proof/checkbook_contracts_population_latest.json",
             "exact_error": null,
-            "attempt_at": "2026-12-08T12:14:39.504Z",
-            "result_at": "2026-12-08T12:14:39.504Z"
+            "attempt_at": "2026-12-10T22:24:26.058Z",
+            "result_at": "2026-12-10T22:24:26.058Z"
           }
         ],
         "acquisition_receipts": [
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "checkbook-contracts",
-            "observed_at": "2026-12-08T12:14:39.504Z",
+            "observed_at": "2026-12-10T22:24:26.058Z",
             "status": "succeeded",
             "run_id": "warehouse/receipts/proof/checkbook_contracts_population_latest.json",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "clock_kind": "acquisition",
-            "attempt_at": "2026-12-08T12:14:39.504Z",
-            "result_at": "2026-12-08T12:14:39.504Z",
-            "input_vintage": "2026-12-08T12:14:39.504Z"
+            "attempt_at": "2026-12-10T22:24:26.058Z",
+            "result_at": "2026-12-10T22:24:26.058Z",
+            "input_vintage": "2026-12-10T22:24:26.058Z"
           }
         ],
         "clocks": {
           "checked": {
-            "at": "2026-12-08T12:14:39.504Z",
+            "at": "2026-12-10T22:24:26.058Z",
             "state": "KNOWN",
             "basis": "checked_at"
           },
           "acquired": {
-            "at": "2026-12-08T12:14:39.504Z",
+            "at": "2026-12-10T22:24:26.058Z",
             "state": "KNOWN",
             "basis": "acquired_at"
           },
@@ -1217,7 +1217,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "checkbook-nycha-contracts",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -1234,9 +1234,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "checkbook-nycha-contracts",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:checkbook-nycha-contracts:2026-12-08T12-46",
+            "run_id": "missing:checkbook-nycha-contracts:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -1284,7 +1284,7 @@
             "basis": "acquired_at"
           },
           "cityscroll_serving": {
-            "at": "2026-12-08T12:14:46.932Z",
+            "at": "2026-12-10T22:24:37.197Z",
             "state": "KNOWN",
             "basis": "warehouse_materialization"
           }
@@ -1301,7 +1301,7 @@
         {
           "kind": "serving-receipt",
           "path": "site/data/analytics_payments.json",
-          "at": "2026-12-08T12:14:46.932Z",
+          "at": "2026-12-10T22:24:37.197Z",
           "status": "current"
         },
         {
@@ -1317,7 +1317,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "checkbook-spending",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -1328,15 +1328,15 @@
         "acquisition": {
           "observed_at": "2026-08-11T19:25:33.574Z",
           "cadence_days": null,
-          "age_days": 118.72286158564815
+          "age_days": 121.1604845949074
         },
         "receipts": [
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "checkbook-spending",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:checkbook-spending:2026-12-08T12-46",
+            "run_id": "missing:checkbook-spending:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -1431,7 +1431,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "city-clerk-elobbyist",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -1448,9 +1448,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "city-clerk-elobbyist",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:city-clerk-elobbyist:2026-12-08T12-46",
+            "run_id": "missing:city-clerk-elobbyist:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -1525,7 +1525,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "city-council-committee-membership",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -1542,9 +1542,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "city-council-committee-membership",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:city-council-committee-membership:2026-12-08T12-46",
+            "run_id": "missing:city-council-committee-membership:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -1612,7 +1612,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "city-council-district-boundaries",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -1629,9 +1629,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "city-council-district-boundaries",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:city-council-district-boundaries:2026-12-08T12-46",
+            "run_id": "missing:city-council-district-boundaries:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -1699,7 +1699,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "city-council-meetings-open-data",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -1716,9 +1716,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "city-council-meetings-open-data",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:city-council-meetings-open-data:2026-12-08T12-46",
+            "run_id": "missing:city-council-meetings-open-data:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -1750,8 +1750,10 @@
       "source_id": "city-record",
       "contract_fingerprint": "d980af194199a9df161642737d83010e1de9bb237ecdb64d38b3244a89aab6d6",
       "health": {
-        "status": "Healthy",
-        "reason_codes": [],
+        "status": "Delayed",
+        "reason_codes": [
+          "publisher-clock-stale"
+        ],
         "clocks": {
           "publisher_updated": {
             "at": "2026-12-03T00:00:00.000Z",
@@ -1797,7 +1799,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "city-record",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -1808,15 +1810,15 @@
         "acquisition": {
           "observed_at": "2026-12-04T05:27:59.000Z",
           "cadence_days": null,
-          "age_days": 4.3045117476851855
+          "age_days": 6.742134756944444
         },
         "receipts": [
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "city-record",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:city-record:2026-12-08T12-46",
+            "run_id": "missing:city-record:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -1918,7 +1920,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "citywide-payroll",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -1935,9 +1937,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "citywide-payroll",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:citywide-payroll:2026-12-08T12-46",
+            "run_id": "missing:citywide-payroll:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -2005,7 +2007,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "civil-service-list-certification",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -2022,9 +2024,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "civil-service-list-certification",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:civil-service-list-certification:2026-12-08T12-46",
+            "run_id": "missing:civil-service-list-certification:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -2092,7 +2094,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "civil-service-titles",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -2109,9 +2111,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "civil-service-titles",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:civil-service-titles:2026-12-08T12-46",
+            "run_id": "missing:civil-service-titles:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -2179,7 +2181,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "community-district-boundaries",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -2196,9 +2198,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "community-district-boundaries",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:community-district-boundaries:2026-12-08T12-46",
+            "run_id": "missing:community-district-boundaries:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -2266,7 +2268,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "dcas-annual-exam-outcomes",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -2283,9 +2285,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "dcas-annual-exam-outcomes",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:dcas-annual-exam-outcomes:2026-12-08T12-46",
+            "run_id": "missing:dcas-annual-exam-outcomes:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -2353,7 +2355,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "dcas-eligible-list-utilization",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -2370,9 +2372,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "dcas-eligible-list-utilization",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:dcas-eligible-list-utilization:2026-12-08T12-46",
+            "run_id": "missing:dcas-eligible-list-utilization:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -2440,7 +2442,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "dcas-exam-notices",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -2457,9 +2459,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "dcas-exam-notices",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:dcas-exam-notices:2026-12-08T12-46",
+            "run_id": "missing:dcas-exam-notices:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -2527,7 +2529,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "dcas-vehicle-auction-list",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -2544,9 +2546,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "dcas-vehicle-auction-list",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:dcas-vehicle-auction-list:2026-12-08T12-46",
+            "run_id": "missing:dcas-vehicle-auction-list:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -2621,7 +2623,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "dcp-nta2020-boundaries",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -2632,15 +2634,15 @@
         "acquisition": {
           "observed_at": "2026-08-18T16:00:00.000Z",
           "cadence_days": null,
-          "age_days": 111.86561128472222
+          "age_days": 114.30323429398148
         },
         "receipts": [
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "dcp-nta2020-boundaries",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:dcp-nta2020-boundaries:2026-12-08T12-46",
+            "run_id": "missing:dcp-nta2020-boundaries:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -2737,7 +2739,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "dcp-police-precinct-boundaries",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -2748,15 +2750,15 @@
         "acquisition": {
           "observed_at": "2026-08-18T16:00:00.000Z",
           "cadence_days": null,
-          "age_days": 111.86561128472222
+          "age_days": 114.30323429398148
         },
         "receipts": [
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "dcp-police-precinct-boundaries",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:dcp-police-precinct-boundaries:2026-12-08T12-46",
+            "run_id": "missing:dcp-police-precinct-boundaries:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -2846,7 +2848,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "dob-certificate-of-occupancy",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -2863,9 +2865,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "dob-certificate-of-occupancy",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:dob-certificate-of-occupancy:2026-12-08T12-46",
+            "run_id": "missing:dob-certificate-of-occupancy:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -2933,7 +2935,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "dob-now-job-filings",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -2950,9 +2952,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "dob-now-job-filings",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:dob-now-job-filings:2026-12-08T12-46",
+            "run_id": "missing:dob-now-job-filings:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -3025,7 +3027,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "dof-tax-lien-sale-lists",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -3036,15 +3038,15 @@
         "acquisition": {
           "observed_at": "2026-08-03T04:27:32.000Z",
           "cadence_days": null,
-          "age_days": 127.34649091435185
+          "age_days": 129.7841139236111
         },
         "receipts": [
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "dof-tax-lien-sale-lists",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:dof-tax-lien-sale-lists:2026-12-08T12-46",
+            "run_id": "missing:dof-tax-lien-sale-lists:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -3112,12 +3114,12 @@
             "basis": null
           },
           "cityscroll_checked_acquired": {
-            "at": "2026-11-03T19:29:08.996Z",
+            "at": "2026-12-10T14:52:50.444Z",
             "state": "KNOWN",
             "basis": "acquired_at"
           },
           "cityscroll_serving": {
-            "at": "2026-11-03T19:29:09.207Z",
+            "at": "2026-12-10T14:52:50.791Z",
             "state": "KNOWN",
             "basis": "serve_contract:doing_business"
           }
@@ -3134,13 +3136,13 @@
         {
           "kind": "serving-receipt",
           "path": "site/data/doing_business_warehouse_lookup.json",
-          "at": "2026-11-03T19:29:09.207Z",
+          "at": "2026-12-10T14:52:50.791Z",
           "status": "current"
         },
         {
           "kind": "warehouse-acquisition-receipt",
           "path": "warehouse/receipts/proof/wh05_doing_business_lookup_speed.json",
-          "at": "2026-11-03T19:29:08.996Z",
+          "at": "2026-12-10T14:52:50.444Z",
           "status": "succeeded"
         },
         {
@@ -3162,7 +3164,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "doing-business-entities",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -3171,17 +3173,17 @@
           "expected_slots": 2
         },
         "acquisition": {
-          "observed_at": "2026-11-03T19:29:08.996Z",
+          "observed_at": "2026-12-10T14:52:50.444Z",
           "cadence_days": null,
-          "age_days": 34.72036827546296
+          "age_days": 0.34987267361111113
         },
         "receipts": [
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "doing-business-entities",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:doing-business-entities:2026-12-08T12-46",
+            "run_id": "missing:doing-business-entities:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -3193,13 +3195,13 @@
         "runs": [
           {
             "adapter": "warehouse-acquisition-receipt",
-            "run_id": "doing-business-entities:2026-11-03T19:29:08.996Z",
-            "at": "2026-11-03T19:29:08.996Z",
+            "run_id": "doing-business-entities:2026-12-10T14:52:50.444Z",
+            "at": "2026-12-10T14:52:50.444Z",
             "status": "succeeded",
             "receipt_ref": "warehouse/receipts/proof/wh05_doing_business_lookup_speed.json",
             "exact_error": null,
-            "attempt_at": "2026-11-03T19:29:08.996Z",
-            "result_at": "2026-11-03T19:29:08.996Z"
+            "attempt_at": "2026-12-10T14:52:50.444Z",
+            "result_at": "2026-12-10T14:52:50.444Z"
           },
           {
             "adapter": "warehouse-acquisition-receipt",
@@ -3226,15 +3228,15 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "doing-business-entities",
-            "observed_at": "2026-11-03T19:29:08.996Z",
+            "observed_at": "2026-12-10T14:52:50.444Z",
             "status": "succeeded",
-            "run_id": "doing-business-entities:2026-11-03T19:29:08.996Z",
+            "run_id": "doing-business-entities:2026-12-10T14:52:50.444Z",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "clock_kind": "acquisition",
-            "attempt_at": "2026-11-03T19:29:08.996Z",
-            "result_at": "2026-11-03T19:29:08.996Z",
-            "input_vintage": "2026-11-03T19:29:08.996Z"
+            "attempt_at": "2026-12-10T14:52:50.444Z",
+            "result_at": "2026-12-10T14:52:50.444Z",
+            "input_vintage": "2026-12-10T14:52:50.444Z"
           },
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
@@ -3265,12 +3267,12 @@
         ],
         "clocks": {
           "checked": {
-            "at": "2026-11-03T19:29:08.996Z",
+            "at": "2026-12-10T14:52:50.444Z",
             "state": "KNOWN",
             "basis": "checked_at"
           },
           "acquired": {
-            "at": "2026-11-03T19:29:08.996Z",
+            "at": "2026-12-10T14:52:50.444Z",
             "state": "KNOWN",
             "basis": "acquired_at"
           },
@@ -3322,7 +3324,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "dos-active-entities",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -3339,9 +3341,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "dos-active-entities",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:dos-active-entities:2026-12-08T12-46",
+            "run_id": "missing:dos-active-entities:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -3438,7 +3440,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "dsny-district-boundaries",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -3449,15 +3451,15 @@
         "acquisition": {
           "observed_at": "2026-09-16T10:06:14.000Z",
           "cadence_days": null,
-          "age_days": 83.11128258101851
+          "age_days": 85.54890559027778
         },
         "receipts": [
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "dsny-district-boundaries",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:dsny-district-boundaries:2026-12-08T12-46",
+            "run_id": "missing:dsny-district-boundaries:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -3626,7 +3628,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "dycd-program-sites",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -3643,9 +3645,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "dycd-program-sites",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:dycd-program-sites:2026-12-08T12-46",
+            "run_id": "missing:dycd-program-sites:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -3713,7 +3715,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "expense-budget",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -3730,9 +3732,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "expense-budget",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:expense-budget:2026-12-08T12-46",
+            "run_id": "missing:expense-budget:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -3805,7 +3807,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "ibo-fiscal-history",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -3816,15 +3818,15 @@
         "acquisition": {
           "observed_at": "2026-08-27T17:59:48.000Z",
           "cadence_days": null,
-          "age_days": 102.78241684027778
+          "age_days": 105.22003984953703
         },
         "receipts": [
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "ibo-fiscal-history",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:ibo-fiscal-history:2026-12-08T12-46",
+            "run_id": "missing:ibo-fiscal-history:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -3915,7 +3917,7 @@
           "acquisition-missing"
         ],
         "source_contract_id": "irs-eo-bmf-ny",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -3932,9 +3934,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "irs-eo-bmf-ny",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:irs-eo-bmf-ny:2026-12-08T12-46",
+            "run_id": "missing:irs-eo-bmf-ny:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -3943,9 +3945,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "irs-eo-bmf-ny",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "held",
-            "run_id": "missing:irs-eo-bmf-ny:2026-12-08T12-46",
+            "run_id": "missing:irs-eo-bmf-ny:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "acquisition-cadence",
@@ -4013,7 +4015,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "legacy-dob-job-filings",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -4030,9 +4032,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "legacy-dob-job-filings",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:legacy-dob-job-filings:2026-12-08T12-46",
+            "run_id": "missing:legacy-dob-job-filings:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -4107,7 +4109,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "mandatory-inclusionary-housing",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -4124,9 +4126,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "mandatory-inclusionary-housing",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:mandatory-inclusionary-housing:2026-12-08T12-46",
+            "run_id": "missing:mandatory-inclusionary-housing:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -4194,7 +4196,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "mappluto",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -4211,9 +4213,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "mappluto",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:mappluto:2026-12-08T12-46",
+            "run_id": "missing:mappluto:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -4281,7 +4283,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "mocs-ll1-plans",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -4298,9 +4300,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "mocs-ll1-plans",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:mocs-ll1-plans:2026-12-08T12-46",
+            "run_id": "missing:mocs-ll1-plans:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -4368,7 +4370,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "mocs-ll63-plans",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -4385,9 +4387,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "mocs-ll63-plans",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:mocs-ll63-plans:2026-12-08T12-46",
+            "run_id": "missing:mocs-ll63-plans:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -4455,7 +4457,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "mta-bid-results",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -4472,9 +4474,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "mta-bid-results",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:mta-bid-results:2026-12-08T12-46",
+            "run_id": "missing:mta-bid-results:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -4542,7 +4544,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "mta-current-opportunities",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -4559,9 +4561,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "mta-current-opportunities",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:mta-current-opportunities:2026-12-08T12-46",
+            "run_id": "missing:mta-current-opportunities:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -4648,7 +4650,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "non-council-board-minutes",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -4659,15 +4661,15 @@
         "acquisition": {
           "observed_at": "2026-09-23T05:09:59.711Z",
           "cadence_days": null,
-          "age_days": 76.31700351851852
+          "age_days": 78.75462652777777
         },
         "receipts": [
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "non-council-board-minutes",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:non-council-board-minutes:2026-12-08T12-46",
+            "run_id": "missing:non-council-board-minutes:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -4788,7 +4790,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "nyc-administrative-code",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -4799,15 +4801,15 @@
         "acquisition": {
           "observed_at": "2026-08-24T08:25:03.900Z",
           "cadence_days": null,
-          "age_days": 106.18153836805556
+          "age_days": 108.61916137731481
         },
         "receipts": [
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "nyc-administrative-code",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:nyc-administrative-code:2026-12-08T12-46",
+            "run_id": "missing:nyc-administrative-code:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -4902,7 +4904,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "nyc-agencies",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -4919,9 +4921,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "nyc-agencies",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:nyc-agencies:2026-12-08T12-46",
+            "run_id": "missing:nyc-agencies:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -4965,7 +4967,7 @@
             "basis": null
           },
           "cityscroll_checked_acquired": {
-            "at": "2026-12-08T12:10:16.046Z",
+            "at": "2026-12-10T22:17:31.622Z",
             "state": "KNOWN",
             "basis": "checked_at"
           },
@@ -4987,7 +4989,7 @@
         {
           "kind": "warehouse-acquisition-receipt",
           "path": "warehouse/receipts/proof/priority_source_nyc_council_legistar_latest.json",
-          "at": "2026-12-08T12:10:16.046Z",
+          "at": "2026-12-10T22:17:31.622Z",
           "status": "failed"
         }
       ],
@@ -4997,7 +4999,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "nyc-council-legistar",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -5006,17 +5008,17 @@
           "expected_slots": 2
         },
         "acquisition": {
-          "observed_at": "2026-12-08T12:10:16.046Z",
+          "observed_at": "2026-12-10T22:17:31.622Z",
           "cadence_days": null,
-          "age_days": 0.025147789351851853
+          "age_days": 0.04106274305555556
         },
         "receipts": [
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "nyc-council-legistar",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:nyc-council-legistar:2026-12-08T12-46",
+            "run_id": "missing:nyc-council-legistar:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -5028,19 +5030,19 @@
         "runs": [
           {
             "adapter": "warehouse-acquisition-receipt",
-            "run_id": "warehouse-priority-source-observer:nyc-council-legistar:2026-12-08T12:10:16.046Z",
-            "at": "2026-12-08T12:10:16.046Z",
+            "run_id": "warehouse-priority-source-observer:nyc-council-legistar:2026-12-10T22:17:31.622Z",
+            "at": "2026-12-10T22:17:31.622Z",
             "status": "failed",
             "receipt_ref": "warehouse/receipts/proof/priority_source_nyc_council_legistar_latest.json",
             "exact_error": "Legistar observation failed (token-absent)",
-            "attempt_at": "2026-12-08T12:10:16.045Z",
-            "result_at": "2026-12-08T12:10:16.046Z",
+            "attempt_at": "2026-12-10T22:17:31.621Z",
+            "result_at": "2026-12-10T22:17:31.622Z",
             "producer": "warehouse-priority-source-observer",
             "provenance": {
               "schema": "cityscroll.priority_source_observation_provenance.v1",
               "evidence_class": "scheduled-rail",
               "isolated": false,
-              "observed_at": "2026-12-08T12:10:16.046Z",
+              "observed_at": "2026-12-10T22:17:31.622Z",
               "producer": "warehouse-priority-source-observer",
               "source": "https://webapi.legistar.com/v1/nyc/Events",
               "bounds": {
@@ -5062,21 +5064,21 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "nyc-council-legistar",
-            "observed_at": "2026-12-08T12:10:16.046Z",
+            "observed_at": "2026-12-10T22:17:31.622Z",
             "status": "failed",
-            "run_id": "warehouse-priority-source-observer:nyc-council-legistar:2026-12-08T12:10:16.046Z",
+            "run_id": "warehouse-priority-source-observer:nyc-council-legistar:2026-12-10T22:17:31.622Z",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "clock_kind": "acquisition",
-            "attempt_at": "2026-12-08T12:10:16.045Z",
-            "result_at": "2026-12-08T12:10:16.046Z",
+            "attempt_at": "2026-12-10T22:17:31.621Z",
+            "result_at": "2026-12-10T22:17:31.622Z",
             "input_vintage": "2026-09-14T03:54:01.287Z",
             "producer": "warehouse-priority-source-observer",
             "provenance": {
               "schema": "cityscroll.priority_source_observation_provenance.v1",
               "evidence_class": "scheduled-rail",
               "isolated": false,
-              "observed_at": "2026-12-08T12:10:16.046Z",
+              "observed_at": "2026-12-10T22:17:31.622Z",
               "producer": "warehouse-priority-source-observer",
               "source": "https://webapi.legistar.com/v1/nyc/Events",
               "bounds": {
@@ -5096,7 +5098,7 @@
         ],
         "clocks": {
           "checked": {
-            "at": "2026-12-08T12:10:16.046Z",
+            "at": "2026-12-10T22:17:31.622Z",
             "state": "KNOWN",
             "basis": "checked_at"
           },
@@ -5153,7 +5155,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "nyc-council-members",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -5170,9 +5172,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "nyc-council-members",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:nyc-council-members:2026-12-08T12-46",
+            "run_id": "missing:nyc-council-members:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -5240,7 +5242,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "nyc-geosearch",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -5257,9 +5259,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "nyc-geosearch",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:nyc-geosearch:2026-12-08T12-46",
+            "run_id": "missing:nyc-geosearch:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -5327,7 +5329,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "nyc-jobs-postings",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -5344,9 +5346,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "nyc-jobs-postings",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:nyc-jobs-postings:2026-12-08T12-46",
+            "run_id": "missing:nyc-jobs-postings:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -5414,7 +5416,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "nyc-property-address-directory",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -5431,9 +5433,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "nyc-property-address-directory",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:nyc-property-address-directory:2026-12-08T12-46",
+            "run_id": "missing:nyc-property-address-directory:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -5474,7 +5476,7 @@
             "basis": null
           },
           "cityscroll_checked_acquired": {
-            "at": "2026-12-08T12:10:16.299Z",
+            "at": "2026-12-10T22:17:31.804Z",
             "state": "KNOWN",
             "basis": "acquired_at"
           },
@@ -5496,7 +5498,7 @@
         {
           "kind": "warehouse-acquisition-receipt",
           "path": "warehouse/receipts/proof/priority_source_nyc_rules_rss_latest.json",
-          "at": "2026-12-08T12:10:16.299Z",
+          "at": "2026-12-10T22:17:31.804Z",
           "status": "succeeded"
         }
       ],
@@ -5506,7 +5508,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "nyc-rules-rss",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -5515,17 +5517,17 @@
           "expected_slots": 2
         },
         "acquisition": {
-          "observed_at": "2026-12-08T12:10:16.299Z",
+          "observed_at": "2026-12-10T22:17:31.804Z",
           "cadence_days": null,
-          "age_days": 0.02514486111111111
+          "age_days": 0.04106063657407408
         },
         "receipts": [
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "nyc-rules-rss",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:nyc-rules-rss:2026-12-08T12-46",
+            "run_id": "missing:nyc-rules-rss:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -5537,19 +5539,19 @@
         "runs": [
           {
             "adapter": "warehouse-acquisition-receipt",
-            "run_id": "warehouse-priority-source-observer:nyc-rules-rss:2026-12-08T12:10:16.299Z",
-            "at": "2026-12-08T12:10:16.299Z",
+            "run_id": "warehouse-priority-source-observer:nyc-rules-rss:2026-12-10T22:17:31.804Z",
+            "at": "2026-12-10T22:17:31.804Z",
             "status": "succeeded",
             "receipt_ref": "warehouse/receipts/proof/priority_source_nyc_rules_rss_latest.json",
             "exact_error": null,
-            "attempt_at": "2026-12-08T12:10:16.089Z",
-            "result_at": "2026-12-08T12:10:16.299Z",
+            "attempt_at": "2026-12-10T22:17:31.662Z",
+            "result_at": "2026-12-10T22:17:31.804Z",
             "producer": "warehouse-priority-source-observer",
             "provenance": {
               "schema": "cityscroll.priority_source_observation_provenance.v1",
               "evidence_class": "scheduled-rail",
               "isolated": false,
-              "observed_at": "2026-12-08T12:10:16.299Z",
+              "observed_at": "2026-12-10T22:17:31.804Z",
               "producer": "warehouse-priority-source-observer",
               "source": "https://rules.cityofnewyork.us/feed/",
               "bounds": {
@@ -5559,7 +5561,7 @@
               "response": {
                 "status": 200,
                 "row_count": 50,
-                "content_sha256": "sha256:88ca07367a6ad88e2e027ba69c2e6812142707d733f24f5aa427177b42c3bce9"
+                "content_sha256": "sha256:43ea07f0067f406dab48feda949a42a0ce8dd5c8e11898d0d156be533540f784"
               }
             }
           }
@@ -5568,21 +5570,21 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "nyc-rules-rss",
-            "observed_at": "2026-12-08T12:10:16.299Z",
+            "observed_at": "2026-12-10T22:17:31.804Z",
             "status": "succeeded",
-            "run_id": "warehouse-priority-source-observer:nyc-rules-rss:2026-12-08T12:10:16.299Z",
+            "run_id": "warehouse-priority-source-observer:nyc-rules-rss:2026-12-10T22:17:31.804Z",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "clock_kind": "acquisition",
-            "attempt_at": "2026-12-08T12:10:16.089Z",
-            "result_at": "2026-12-08T12:10:16.299Z",
-            "input_vintage": "2026-12-03T23:56:19.000Z",
+            "attempt_at": "2026-12-10T22:17:31.662Z",
+            "result_at": "2026-12-10T22:17:31.804Z",
+            "input_vintage": "2026-12-10T16:27:10.000Z",
             "producer": "warehouse-priority-source-observer",
             "provenance": {
               "schema": "cityscroll.priority_source_observation_provenance.v1",
               "evidence_class": "scheduled-rail",
               "isolated": false,
-              "observed_at": "2026-12-08T12:10:16.299Z",
+              "observed_at": "2026-12-10T22:17:31.804Z",
               "producer": "warehouse-priority-source-observer",
               "source": "https://rules.cityofnewyork.us/feed/",
               "bounds": {
@@ -5592,19 +5594,19 @@
               "response": {
                 "status": 200,
                 "row_count": 50,
-                "content_sha256": "sha256:88ca07367a6ad88e2e027ba69c2e6812142707d733f24f5aa427177b42c3bce9"
+                "content_sha256": "sha256:43ea07f0067f406dab48feda949a42a0ce8dd5c8e11898d0d156be533540f784"
               }
             }
           }
         ],
         "clocks": {
           "checked": {
-            "at": "2026-12-08T12:10:16.299Z",
+            "at": "2026-12-10T22:17:31.804Z",
             "state": "KNOWN",
             "basis": "checked_at"
           },
           "acquired": {
-            "at": "2026-12-08T12:10:16.299Z",
+            "at": "2026-12-10T22:17:31.804Z",
             "state": "KNOWN",
             "basis": "acquired_at"
           },
@@ -5656,7 +5658,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "nyc-sca-prequalified-firms",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -5673,9 +5675,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "nyc-sca-prequalified-firms",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:nyc-sca-prequalified-firms:2026-12-08T12-46",
+            "run_id": "missing:nyc-sca-prequalified-firms:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -5744,7 +5746,7 @@
           "acquisition-missing"
         ],
         "source_contract_id": "nycha-awarded-contracts",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -5761,9 +5763,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "nycha-awarded-contracts",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:nycha-awarded-contracts:2026-12-08T12-46",
+            "run_id": "missing:nycha-awarded-contracts:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -5772,9 +5774,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "nycha-awarded-contracts",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "held",
-            "run_id": "missing:nycha-awarded-contracts:2026-12-08T12-46",
+            "run_id": "missing:nycha-awarded-contracts:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "acquisition-cadence",
@@ -5842,7 +5844,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "nycida-build-nyc-projects",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -5859,9 +5861,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "nycida-build-nyc-projects",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:nycida-build-nyc-projects:2026-12-08T12-46",
+            "run_id": "missing:nycida-build-nyc-projects:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -5929,7 +5931,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "nys-contract-reporter",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -5946,9 +5948,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "nys-contract-reporter",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:nys-contract-reporter:2026-12-08T12-46",
+            "run_id": "missing:nys-contract-reporter:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -6016,7 +6018,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "nys-dol-contractor-registry",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -6033,9 +6035,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "nys-dol-contractor-registry",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:nys-dol-contractor-registry:2026-12-08T12-46",
+            "run_id": "missing:nys-dol-contractor-registry:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -6104,7 +6106,7 @@
           "acquisition-missing"
         ],
         "source_contract_id": "oath-trial-calendar",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -6121,9 +6123,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "oath-trial-calendar",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:oath-trial-calendar:2026-12-08T12-46",
+            "run_id": "missing:oath-trial-calendar:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -6132,9 +6134,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "oath-trial-calendar",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "held",
-            "run_id": "missing:oath-trial-calendar:2026-12-08T12-46",
+            "run_id": "missing:oath-trial-calendar:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "acquisition-cadence",
@@ -6202,7 +6204,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "ocp-current-solicitations",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -6219,9 +6221,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "ocp-current-solicitations",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:ocp-current-solicitations:2026-12-08T12-46",
+            "run_id": "missing:ocp-current-solicitations:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -6267,7 +6269,7 @@
             "basis": "acquired_at"
           },
           "cityscroll_serving": {
-            "at": "2026-12-08T12:39:10.369Z",
+            "at": "2026-12-10T22:52:47.379Z",
             "state": "KNOWN",
             "basis": "serve_contract:ocp_awards"
           }
@@ -6284,7 +6286,7 @@
         {
           "kind": "serving-receipt",
           "path": "site/data/ocp_awards_warehouse_lookup.json",
-          "at": "2026-12-08T12:39:10.369Z",
+          "at": "2026-12-10T22:52:47.379Z",
           "status": "current"
         },
         {
@@ -6306,7 +6308,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "ocp-recent-contract-awards",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -6317,15 +6319,15 @@
         "acquisition": {
           "observed_at": "2026-12-04T05:05:03.000Z",
           "cadence_days": null,
-          "age_days": 4.320437673611111
+          "age_days": 6.75806068287037
         },
         "receipts": [
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "ocp-recent-contract-awards",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:ocp-recent-contract-awards:2026-12-08T12-46",
+            "run_id": "missing:ocp-recent-contract-awards:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -6454,7 +6456,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "omb-community-board-budget-requests",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -6465,15 +6467,15 @@
         "acquisition": {
           "observed_at": "2026-11-24T18:55:01.202Z",
           "cadence_days": null,
-          "age_days": 13.744069594907407
+          "age_days": 16.181692604166667
         },
         "receipts": [
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "omb-community-board-budget-requests",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:omb-community-board-budget-requests:2026-12-08T12-46",
+            "run_id": "missing:omb-community-board-budget-requests:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -6587,7 +6589,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "passport-public-contracts",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -6598,15 +6600,15 @@
         "acquisition": {
           "observed_at": "2026-09-13T13:01:59.965Z",
           "cadence_days": null,
-          "age_days": 85.98922280092593
+          "age_days": 88.42684581018518
         },
         "receipts": [
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "passport-public-contracts",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:passport-public-contracts:2026-12-08T12-46",
+            "run_id": "missing:passport-public-contracts:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -6749,7 +6751,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "passport-public-rfx",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -6760,15 +6762,15 @@
         "acquisition": {
           "observed_at": "2026-09-13T13:01:59.965Z",
           "cadence_days": null,
-          "age_days": 85.98922280092593
+          "age_days": 88.42684581018518
         },
         "receipts": [
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "passport-public-rfx",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:passport-public-rfx:2026-12-08T12-46",
+            "run_id": "missing:passport-public-rfx:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -6898,7 +6900,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "pdc-calendar",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -6915,9 +6917,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "pdc-calendar",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:pdc-calendar:2026-12-08T12-46",
+            "run_id": "missing:pdc-calendar:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -6986,7 +6988,7 @@
           "acquisition-missing"
         ],
         "source_contract_id": "procurement-codes-naics-2022",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -7003,9 +7005,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "procurement-codes-naics-2022",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:procurement-codes-naics-2022:2026-12-08T12-46",
+            "run_id": "missing:procurement-codes-naics-2022:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -7014,9 +7016,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "procurement-codes-naics-2022",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "held",
-            "run_id": "missing:procurement-codes-naics-2022:2026-12-08T12-46",
+            "run_id": "missing:procurement-codes-naics-2022:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "acquisition-cadence",
@@ -7085,7 +7087,7 @@
           "acquisition-missing"
         ],
         "source_contract_id": "procurement-codes-nyc-commodity-directory",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -7102,9 +7104,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "procurement-codes-nyc-commodity-directory",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:procurement-codes-nyc-commodity-directory:2026-12-08T12-46",
+            "run_id": "missing:procurement-codes-nyc-commodity-directory:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -7113,9 +7115,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "procurement-codes-nyc-commodity-directory",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "held",
-            "run_id": "missing:procurement-codes-nyc-commodity-directory:2026-12-08T12-46",
+            "run_id": "missing:procurement-codes-nyc-commodity-directory:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "acquisition-cadence",
@@ -7183,7 +7185,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "public-consultations",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -7200,9 +7202,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "public-consultations",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:public-consultations:2026-12-08T12-46",
+            "run_id": "missing:public-consultations:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -7275,7 +7277,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "sbs-certified-business-list",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -7286,15 +7288,15 @@
         "acquisition": {
           "observed_at": "2026-11-27T13:53:11.670Z",
           "cadence_days": 14,
-          "age_days": 10.953670659722222
+          "age_days": 13.391293668981481
         },
         "receipts": [
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "sbs-certified-business-list",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:sbs-certified-business-list:2026-12-08T12-46",
+            "run_id": "missing:sbs-certified-business-list:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -7396,7 +7398,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "suitability-city-owned-leased-property-ll48",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -7413,9 +7415,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "suitability-city-owned-leased-property-ll48",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:suitability-city-owned-leased-property-ll48:2026-12-08T12-46",
+            "run_id": "missing:suitability-city-owned-leased-property-ll48:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -7483,7 +7485,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "ulurp-recommendation-pdfs",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -7500,9 +7502,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "ulurp-recommendation-pdfs",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:ulurp-recommendation-pdfs:2026-12-08T12-46",
+            "run_id": "missing:ulurp-recommendation-pdfs:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -7570,7 +7572,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "ulurp-recommendations",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -7587,9 +7589,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "ulurp-recommendations",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:ulurp-recommendations:2026-12-08T12-46",
+            "run_id": "missing:ulurp-recommendations:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -7657,7 +7659,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "zap-api-outcomes",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -7674,9 +7676,9 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "zap-api-outcomes",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:zap-api-outcomes:2026-12-08T12-46",
+            "run_id": "missing:zap-api-outcomes:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -7722,7 +7724,7 @@
             "basis": "acquired_at"
           },
           "cityscroll_serving": {
-            "at": "2026-12-08T12:46:22.360Z",
+            "at": "2026-12-10T23:16:33.373Z",
             "state": "KNOWN",
             "basis": "serve_contract:zap_bbl"
           }
@@ -7739,7 +7741,7 @@
         {
           "kind": "serving-receipt",
           "path": "site/data/zap_bbl_warehouse_lookup.json",
-          "at": "2026-12-08T12:46:22.360Z",
+          "at": "2026-12-10T23:16:33.373Z",
           "status": "current"
         },
         {
@@ -7761,7 +7763,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "zap-bbl",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -7772,15 +7774,15 @@
         "acquisition": {
           "observed_at": "2026-12-04T05:14:59.000Z",
           "cadence_days": null,
-          "age_days": 4.313539525462963
+          "age_days": 6.751162534722222
         },
         "receipts": [
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "zap-bbl",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:zap-bbl:2026-12-08T12-46",
+            "run_id": "missing:zap-bbl:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",
@@ -7876,7 +7878,7 @@
             "basis": "acquired_at"
           },
           "cityscroll_serving": {
-            "at": "2026-12-08T12:46:28.815Z",
+            "at": "2026-12-10T23:16:39.443Z",
             "state": "KNOWN",
             "basis": "serve_contract:zap_projects"
           }
@@ -7893,7 +7895,7 @@
         {
           "kind": "serving-receipt",
           "path": "site/data/zap_projects_warehouse_lookup.json",
-          "at": "2026-12-08T12:46:28.815Z",
+          "at": "2026-12-10T23:16:39.443Z",
           "status": "current"
         },
         {
@@ -7915,7 +7917,7 @@
           "monitor-missing"
         ],
         "source_contract_id": "zap-projects",
-        "observed_at": "2026-12-08T12:46:28.815Z",
+        "observed_at": "2026-12-10T23:16:39.443Z",
         "scheduler_heartbeat": {
           "observed_at": null,
           "status": "monitor-missing",
@@ -7926,15 +7928,15 @@
         "acquisition": {
           "observed_at": "2026-12-04T05:08:00.000Z",
           "cadence_days": null,
-          "age_days": 4.3183890625
+          "age_days": 6.756012071759259
         },
         "receipts": [
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "zap-projects",
-            "observed_at": "2026-12-08T12:46:28.815Z",
+            "observed_at": "2026-12-10T23:16:39.443Z",
             "status": "failed",
-            "run_id": "missing:zap-projects:2026-12-08T12-46",
+            "run_id": "missing:zap-projects:2026-12-10T23-16",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "event_kind": "scheduler-heartbeat",

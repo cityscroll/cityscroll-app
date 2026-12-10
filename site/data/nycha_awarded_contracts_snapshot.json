@@ -1,8 +1,8 @@
 {
   "schema": "cityscroll.nycha_awarded_contracts_snapshot.v1",
   "schema_version": 1,
-  "as_of": "2026-12-08",
-  "generated_at": "2026-12-08T12:38:26.856Z",
+  "as_of": "2026-12-10",
+  "generated_at": "2026-12-10T22:52:08.414Z",
   "source": {
     "id": "nycha_awarded_contracts",
     "name": "NYCHA Awarded Contracts",
@@ -16,8 +16,8 @@
   },
   "feed": {
     "state": "live",
-    "fetched_at": "2026-12-08T12:38:26.856Z",
-    "checked_at": "2026-12-08T12:38:26.856Z",
+    "fetched_at": "2026-12-10T22:52:08.414Z",
+    "checked_at": "2026-12-10T22:52:08.414Z",
     "fallback_reason": null,
     "fallback_text": null,
     "shape_problems": [],
@@ -25,39 +25,39 @@
       {
         "year": 2023,
         "url": "https://my.nycha.info/PublicSite/Transparency/GetAwardedContracts?ContractYear=2023",
-        "fetched_at": "2026-12-08T12:38:26.856Z",
-        "bytes": 513979,
-        "sha256": "0381ae28d8ae9594f7cc0ab9a68398d3614b4d6cb5ac7cf66b0ad9ec2363fa9f",
+        "fetched_at": "2026-12-10T22:52:08.414Z",
+        "bytes": 513988,
+        "sha256": "fa84ef6fc40170870b9b5beb243500e57e0a3cdb0f72196697e545e1d6ceff36",
         "row_count": 657
       },
       {
         "year": 2024,
         "url": "https://my.nycha.info/PublicSite/Transparency/GetAwardedContracts?ContractYear=2024",
-        "fetched_at": "2026-12-08T12:38:26.856Z",
-        "bytes": 319853,
-        "sha256": "f428a812b5c1f0360db6f56580c6f7d2aceec198d9317bc86e48cdded4582240",
+        "fetched_at": "2026-12-10T22:52:08.414Z",
+        "bytes": 319852,
+        "sha256": "78fc1d1552db0ba9092a135a5a218517dc756b64c095e6d63390fd9350bb7dbe",
         "row_count": 400
       },
       {
         "year": 2025,
         "url": "https://my.nycha.info/PublicSite/Transparency/GetAwardedContracts?ContractYear=2025",
-        "fetched_at": "2026-12-08T12:38:26.856Z",
-        "bytes": 274568,
-        "sha256": "288704e1dc1681a90d2bba5229e1494aa7b0e5ade3397825dd6fd6e4771ade13",
+        "fetched_at": "2026-12-10T22:52:08.414Z",
+        "bytes": 274603,
+        "sha256": "0291c38bd3d81fec9c885d4c379a44d9df9fd229bc61ddfffc06d1be3d881e17",
         "row_count": 353
       },
       {
         "year": 2026,
         "url": "https://my.nycha.info/PublicSite/Transparency/GetAwardedContracts?ContractYear=2026",
-        "fetched_at": "2026-12-08T12:38:26.856Z",
-        "bytes": 234692,
-        "sha256": "265b6dc45da23d028703ef34bb4e17124ad83efa99fc05b42e788d98380a4e84",
-        "row_count": 303
+        "fetched_at": "2026-12-10T22:52:08.414Z",
+        "bytes": 239115,
+        "sha256": "039d8278cb5f5ff46a4df906645e0631001bfb2161399122d041422b3b4faa59",
+        "row_count": 309
       },
       {
         "year": 2027,
         "url": "https://my.nycha.info/PublicSite/Transparency/GetAwardedContracts?ContractYear=2027",
-        "fetched_at": "2026-12-08T12:38:26.856Z",
+        "fetched_at": "2026-12-10T22:52:08.414Z",
         "bytes": 888,
         "sha256": "3b38eba728cd2fd719fb6d26c54a39fad25990275705955f570e5c6ba5fe5025",
         "row_count": 1
@@ -67,8 +67,8 @@
   "window": {
     "contract_years_from": 2023
   },
-  "count": 1714,
-  "rfq_numbered_count": 851,
+  "count": 1720,
+  "rfq_numbered_count": 856,
   "rows": [
     {
       "contract_number": "2219909",
@@ -14265,7 +14265,7 @@
       "rfq_number_printed": "503250,2",
       "rfq_number": "503250",
       "vendor_name": "BHAGHIANA GENERAL CONSTRUCTION INC",
-      "total_amount": 8427719.58,
+      "total_amount": 8548241.46,
       "start_date": "2025-08-14",
       "contract_year": 2025,
       "procurement_method": "SEALED BID",
@@ -18892,6 +18892,17 @@
       "contract_status": "Active"
     },
     {
+      "contract_number": "2631612",
+      "rfq_number_printed": "N/A",
+      "rfq_number": null,
+      "vendor_name": "THE VERTEX COMPANIES LLC",
+      "total_amount": 150000,
+      "start_date": "2026-11-30",
+      "contract_year": 2026,
+      "procurement_method": "MICRO - COCC",
+      "contract_status": "Active"
+    },
+    {
       "contract_number": "2632962",
       "rfq_number_printed": "N/A",
       "rfq_number": null,
@@ -18909,6 +18920,61 @@
       "vendor_name": "SIMCO ENTERPRISES CORP",
       "total_amount": 3335490.22,
       "start_date": "2026-12-03",
+      "contract_year": 2026,
+      "procurement_method": "SEALED BID",
+      "contract_status": "Active"
+    },
+    {
+      "contract_number": "2617124",
+      "rfq_number_printed": "514558",
+      "rfq_number": "514558",
+      "vendor_name": "MEIER ARCHITECTS DPC",
+      "total_amount": 5000000,
+      "start_date": "2026-12-04",
+      "contract_year": 2026,
+      "procurement_method": "COMPETETIVE RFP",
+      "contract_status": "Active"
+    },
+    {
+      "contract_number": "2632424",
+      "rfq_number_printed": "527263",
+      "rfq_number": "527263",
+      "vendor_name": "STANDARD WHOLESALE HARDWARE, INC.",
+      "total_amount": 786593.79,
+      "start_date": "2026-12-07",
+      "contract_year": 2026,
+      "procurement_method": "SEALED BID",
+      "contract_status": "Active"
+    },
+    {
+      "contract_number": "2600109",
+      "rfq_number_printed": "515568,2",
+      "rfq_number": "515568",
+      "vendor_name": "JASLEEN CONSTRUCTION CORP",
+      "total_amount": 2661516,
+      "start_date": "2026-12-08",
+      "contract_year": 2026,
+      "procurement_method": "SEALED BID",
+      "contract_status": "Active"
+    },
+    {
+      "contract_number": "2616269",
+      "rfq_number_printed": "518126",
+      "rfq_number": "518126",
+      "vendor_name": "BC INDUSTRIAL SUPPLY INC",
+      "total_amount": 543137.95,
+      "start_date": "2026-12-09",
+      "contract_year": 2026,
+      "procurement_method": "SEALED BID",
+      "contract_status": "Active"
+    },
+    {
+      "contract_number": "2630160",
+      "rfq_number_printed": "521144,2",
+      "rfq_number": "521144",
+      "vendor_name": "RAZ INTERIORS LTD",
+      "total_amount": 5000000,
+      "start_date": "2026-12-10",
       "contract_year": 2026,
       "procurement_method": "SEALED BID",
       "contract_status": "Active"

@@ -16,16 +16,16 @@
       },
       "javascript": "enabled",
       "served_by": "site/pages_edge.mjs responses rendered by tools/render_committee_shared_members_fixtures.mjs, answered over the built site",
-      "repository_revision": "b7896b3e4fa71b5cc6e82ccd82b0847d611aba1f",
+      "repository_revision": "0f2d31a577c12c1411049efacb909f0d0a69f21c",
       "source_blob": {
         "site/committee_coservice.mjs": "d541d353333741cb66773928a4afcb2a73f75e5c",
         "site/committee_document.mjs": "d78e61e28b748ccf0bccf656984029d40a2dd0e2",
-        "site/civic-documents.css": "67f219ec2ea48ca82791e0044d2ab75eb48ad7c1"
+        "site/civic-documents.css": "a63a761a3f03959a29b7ab676cd9e9688cd0ce4b"
       },
       "data_vintage": {
         "committee_graph_generated_at": "2026-12-04T15:20:09Z",
         "committee_graph_as_of": "2026-12-04",
-        "person_hub_retrieved_at": "2026-12-08T12:40:09.009Z"
+        "person_hub_retrieved_at": "2026-12-10T22:55:11.776Z"
       },
       "assertion": "The record names the 22 other committees its own members sit on, gives each the count of distinct people behind it, lists no caucus among them, keeps one document outline with a single main landmark, and does not scroll sideways.",
       "assertion_holds": true,
@@ -212,16 +212,16 @@
       },
       "javascript": "enabled",
       "served_by": "site/pages_edge.mjs responses rendered by tools/render_committee_shared_members_fixtures.mjs, answered over the built site",
-      "repository_revision": "b7896b3e4fa71b5cc6e82ccd82b0847d611aba1f",
+      "repository_revision": "0f2d31a577c12c1411049efacb909f0d0a69f21c",
       "source_blob": {
         "site/committee_coservice.mjs": "d541d353333741cb66773928a4afcb2a73f75e5c",
         "site/committee_document.mjs": "d78e61e28b748ccf0bccf656984029d40a2dd0e2",
-        "site/civic-documents.css": "67f219ec2ea48ca82791e0044d2ab75eb48ad7c1"
+        "site/civic-documents.css": "a63a761a3f03959a29b7ab676cd9e9688cd0ce4b"
       },
       "data_vintage": {
         "committee_graph_generated_at": "2026-12-04T15:20:09Z",
         "committee_graph_as_of": "2026-12-04",
-        "person_hub_retrieved_at": "2026-12-08T12:40:09.009Z"
+        "person_hub_retrieved_at": "2026-12-10T22:55:11.776Z"
       },
       "assertion": "The record names the 22 other committees its own members sit on, gives each the count of distinct people behind it, lists no caucus among them, keeps one document outline with a single main landmark, and does not scroll sideways.",
       "assertion_holds": true,
@@ -408,19 +408,19 @@
       },
       "javascript": "enabled",
       "served_by": "site/pages_edge.mjs responses rendered by tools/render_committee_shared_members_fixtures.mjs, answered over the built site",
-      "repository_revision": "b7896b3e4fa71b5cc6e82ccd82b0847d611aba1f",
+      "repository_revision": "0f2d31a577c12c1411049efacb909f0d0a69f21c",
       "source_blob": {
         "site/committee_coservice.mjs": "d541d353333741cb66773928a4afcb2a73f75e5c",
         "site/committee_document.mjs": "d78e61e28b748ccf0bccf656984029d40a2dd0e2",
-        "site/civic-documents.css": "67f219ec2ea48ca82791e0044d2ab75eb48ad7c1"
+        "site/civic-documents.css": "a63a761a3f03959a29b7ab676cd9e9688cd0ce4b"
       },
       "data_vintage": {
         "committee_graph_generated_at": "2026-12-04T15:20:09Z",
         "committee_graph_as_of": "2026-12-04",
-        "person_hub_retrieved_at": "2026-12-08T12:40:09.009Z"
+        "person_hub_retrieved_at": "2026-12-10T22:55:11.776Z"
       },
       "assertion": "Each named committee expands in place to exactly the people the projection reports, with both roles and the days both memberships cover, each name linking to that person's own record, and every revealed link focusable.",
-      "assertion_holds": false,
+      "assertion_holds": true,
       "render_scope": "outerHTML of #committee-shared-membership",
       "render_sha256": "896730e4acdfd621145969358f02f088fd6867931cf0072f5b279b00f495105d",
       "observed": {
@@ -431,17 +431,17 @@
             "people": [
               {
                 "href": "/officials/7825/",
-                "name": "Alexa Avilés→",
+                "name": "Alexa Avilés",
                 "detail": "Subcommittee on Landmarks, Public Sitings, Resiliency and Dispositions: Committee Member · Committee on Finance: Committee Member · On both 2026-01-15 to 2029-12-31"
               },
               {
                 "href": "/officials/7801/",
-                "name": "Christopher Marte→",
+                "name": "Christopher Marte",
                 "detail": "Subcommittee on Landmarks, Public Sitings, Resiliency and Dispositions: Chair · Committee on Finance: Committee Member · On both 2026-01-15 to 2029-12-31"
               },
               {
                 "href": "/officials/7798/",
-                "name": "Oswald J. Feliz→",
+                "name": "Oswald J. Feliz",
                 "detail": "Subcommittee on Landmarks, Public Sitings, Resiliency and Dispositions: Committee Member · Committee on Finance: Committee Member · On both 2026-01-15 to 2029-12-31"
               }
             ]
@@ -452,17 +452,17 @@
             "people": [
               {
                 "href": "/officials/7832/",
-                "name": "Kamillah Hanks→",
+                "name": "Kamillah Hanks",
                 "detail": "Subcommittee on Landmarks, Public Sitings, Resiliency and Dispositions: Committee Member · Committee on Public Safety: Committee Member · On both 2026-01-15 to 2029-12-31"
               },
               {
                 "href": "/officials/7798/",
-                "name": "Oswald J. Feliz→",
+                "name": "Oswald J. Feliz",
                 "detail": "Subcommittee on Landmarks, Public Sitings, Resiliency and Dispositions: Committee Member · Committee on Public Safety: Chair · On both 2026-01-15 to 2029-12-31"
               },
               {
                 "href": "/officials/7824/",
-                "name": "Sandy Nurse→",
+                "name": "Sandy Nurse",
                 "detail": "Subcommittee on Landmarks, Public Sitings, Resiliency and Dispositions: Committee Member · Committee on Public Safety: Committee Member · On both 2026-01-15 to 2029-12-31"
               }
             ]
@@ -473,12 +473,12 @@
             "people": [
               {
                 "href": "/officials/7801/",
-                "name": "Christopher Marte→",
+                "name": "Christopher Marte",
                 "detail": "Subcommittee on Landmarks, Public Sitings, Resiliency and Dispositions: Chair · Committee on Parks and Recreation: Committee Member · On both 2026-01-15 to 2029-12-31"
               },
               {
                 "href": "/officials/7824/",
-                "name": "Sandy Nurse→",
+                "name": "Sandy Nurse",
                 "detail": "Subcommittee on Landmarks, Public Sitings, Resiliency and Dispositions: Committee Member · Committee on Parks and Recreation: Committee Member · On both 2026-01-15 to 2029-12-31"
               }
             ]
@@ -489,12 +489,12 @@
             "people": [
               {
                 "href": "/officials/7825/",
-                "name": "Alexa Avilés→",
+                "name": "Alexa Avilés",
                 "detail": "Subcommittee on Landmarks, Public Sitings, Resiliency and Dispositions: Committee Member · Committee on General Welfare: Committee Member · On both 2026-01-15 to 2029-12-31"
               },
               {
                 "href": "/officials/7824/",
-                "name": "Sandy Nurse→",
+                "name": "Sandy Nurse",
                 "detail": "Subcommittee on Landmarks, Public Sitings, Resiliency and Dispositions: Committee Member · Committee on General Welfare: Committee Member · On both 2026-01-15 to 2029-12-31"
               }
             ]
@@ -520,16 +520,16 @@
       },
       "javascript": "enabled",
       "served_by": "site/pages_edge.mjs responses rendered by tools/render_committee_shared_members_fixtures.mjs, answered over the built site",
-      "repository_revision": "b7896b3e4fa71b5cc6e82ccd82b0847d611aba1f",
+      "repository_revision": "0f2d31a577c12c1411049efacb909f0d0a69f21c",
       "source_blob": {
         "site/committee_coservice.mjs": "d541d353333741cb66773928a4afcb2a73f75e5c",
         "site/committee_document.mjs": "d78e61e28b748ccf0bccf656984029d40a2dd0e2",
-        "site/civic-documents.css": "67f219ec2ea48ca82791e0044d2ab75eb48ad7c1"
+        "site/civic-documents.css": "a63a761a3f03959a29b7ab676cd9e9688cd0ce4b"
       },
       "data_vintage": {
         "committee_graph_generated_at": "2026-12-04T15:20:09Z",
         "committee_graph_as_of": "2026-12-04",
-        "person_hub_retrieved_at": "2026-12-08T12:40:09.009Z"
+        "person_hub_retrieved_at": "2026-12-10T22:55:11.776Z"
       },
       "assertion": "Opening a shared-member expansion, following the linked committee, and pressing Back returns to the originating record with the same expansion still open, because the expansion lives in the URL.",
       "assertion_holds": true,
@@ -723,17 +723,17 @@
           "people": [
             {
               "href": "/officials/7825/",
-              "name": "Alexa Avilés→",
+              "name": "Alexa Avilés",
               "detail": "Subcommittee on Landmarks, Public Sitings, Resiliency and Dispositions: Committee Member · Committee on Finance: Committee Member · On both 2026-01-15 to 2029-12-31"
             },
             {
               "href": "/officials/7801/",
-              "name": "Christopher Marte→",
+              "name": "Christopher Marte",
               "detail": "Subcommittee on Landmarks, Public Sitings, Resiliency and Dispositions: Chair · Committee on Finance: Committee Member · On both 2026-01-15 to 2029-12-31"
             },
             {
               "href": "/officials/7798/",
-              "name": "Oswald J. Feliz→",
+              "name": "Oswald J. Feliz",
               "detail": "Subcommittee on Landmarks, Public Sitings, Resiliency and Dispositions: Committee Member · Committee on Finance: Committee Member · On both 2026-01-15 to 2029-12-31"
             }
           ]
@@ -751,16 +751,16 @@
       },
       "javascript": "enabled",
       "served_by": "site/pages_edge.mjs responses rendered by tools/render_committee_shared_members_fixtures.mjs, answered over the built site",
-      "repository_revision": "b7896b3e4fa71b5cc6e82ccd82b0847d611aba1f",
+      "repository_revision": "0f2d31a577c12c1411049efacb909f0d0a69f21c",
       "source_blob": {
         "site/committee_coservice.mjs": "d541d353333741cb66773928a4afcb2a73f75e5c",
         "site/committee_document.mjs": "d78e61e28b748ccf0bccf656984029d40a2dd0e2",
-        "site/civic-documents.css": "67f219ec2ea48ca82791e0044d2ab75eb48ad7c1"
+        "site/civic-documents.css": "a63a761a3f03959a29b7ab676cd9e9688cd0ce4b"
       },
       "data_vintage": {
         "committee_graph_generated_at": "2026-12-04T15:20:09Z",
         "committee_graph_as_of": "2026-12-04",
-        "person_hub_retrieved_at": "2026-12-08T12:40:09.009Z"
+        "person_hub_retrieved_at": "2026-12-10T22:55:11.776Z"
       },
       "assertion": "Following a shared member to their own record and pressing Back returns to the originating committee with the same expansion still open.",
       "assertion_holds": true,
@@ -774,17 +774,17 @@
           "people": [
             {
               "href": "/officials/7825/",
-              "name": "Alexa Avilés→",
+              "name": "Alexa Avilés",
               "detail": "Subcommittee on Landmarks, Public Sitings, Resiliency and Dispositions: Committee Member · Committee on Finance: Committee Member · On both 2026-01-15 to 2029-12-31"
             },
             {
               "href": "/officials/7801/",
-              "name": "Christopher Marte→",
+              "name": "Christopher Marte",
               "detail": "Subcommittee on Landmarks, Public Sitings, Resiliency and Dispositions: Chair · Committee on Finance: Committee Member · On both 2026-01-15 to 2029-12-31"
             },
             {
               "href": "/officials/7798/",
-              "name": "Oswald J. Feliz→",
+              "name": "Oswald J. Feliz",
               "detail": "Subcommittee on Landmarks, Public Sitings, Resiliency and Dispositions: Committee Member · Committee on Finance: Committee Member · On both 2026-01-15 to 2029-12-31"
             }
           ]
@@ -802,19 +802,19 @@
       },
       "javascript": "enabled",
       "served_by": "site/pages_edge.mjs responses rendered by tools/render_committee_shared_members_fixtures.mjs, answered over the built site",
-      "repository_revision": "b7896b3e4fa71b5cc6e82ccd82b0847d611aba1f",
+      "repository_revision": "0f2d31a577c12c1411049efacb909f0d0a69f21c",
       "source_blob": {
         "site/committee_coservice.mjs": "d541d353333741cb66773928a4afcb2a73f75e5c",
         "site/committee_document.mjs": "d78e61e28b748ccf0bccf656984029d40a2dd0e2",
-        "site/civic-documents.css": "67f219ec2ea48ca82791e0044d2ab75eb48ad7c1"
+        "site/civic-documents.css": "a63a761a3f03959a29b7ab676cd9e9688cd0ce4b"
       },
       "data_vintage": {
         "committee_graph_generated_at": "2026-12-04T15:20:09Z",
         "committee_graph_as_of": "2026-12-04",
-        "person_hub_retrieved_at": "2026-12-08T12:40:09.009Z"
+        "person_hub_retrieved_at": "2026-12-10T22:55:11.776Z"
       },
       "assertion": "The Parks record identifies the same two members, Marte and Nurse, as shared with the subcommittee, with the two roles swapped and the same overlapping days.",
-      "assertion_holds": false,
+      "assertion_holds": true,
       "render_scope": "outerHTML of #committee-shared-membership",
       "render_sha256": "4d302242fa57f06aed4bd6a214583aa9edf752da94d5381ce5fc364ad020b8a3",
       "observed": {
@@ -964,12 +964,12 @@
           "people": [
             {
               "href": "/officials/7801/",
-              "name": "Christopher Marte→",
+              "name": "Christopher Marte",
               "detail": "Committee on Parks and Recreation: Committee Member · Subcommittee on Landmarks, Public Sitings, Resiliency and Dispositions: Chair · On both 2026-01-15 to 2029-12-31"
             },
             {
               "href": "/officials/7824/",
-              "name": "Sandy Nurse→",
+              "name": "Sandy Nurse",
               "detail": "Committee on Parks and Recreation: Committee Member · Subcommittee on Landmarks, Public Sitings, Resiliency and Dispositions: Committee Member · On both 2026-01-15 to 2029-12-31"
             }
           ]
@@ -991,16 +991,16 @@
       },
       "javascript": "disabled",
       "served_by": "site/pages_edge.mjs responses rendered by tools/render_committee_shared_members_fixtures.mjs, answered over the built site",
-      "repository_revision": "b7896b3e4fa71b5cc6e82ccd82b0847d611aba1f",
+      "repository_revision": "0f2d31a577c12c1411049efacb909f0d0a69f21c",
       "source_blob": {
         "site/committee_coservice.mjs": "d541d353333741cb66773928a4afcb2a73f75e5c",
         "site/committee_document.mjs": "d78e61e28b748ccf0bccf656984029d40a2dd0e2",
-        "site/civic-documents.css": "67f219ec2ea48ca82791e0044d2ab75eb48ad7c1"
+        "site/civic-documents.css": "a63a761a3f03959a29b7ab676cd9e9688cd0ce4b"
       },
       "data_vintage": {
         "committee_graph_generated_at": "2026-12-04T15:20:09Z",
         "committee_graph_as_of": "2026-12-04",
-        "person_hub_retrieved_at": "2026-12-08T12:40:09.009Z"
+        "person_hub_retrieved_at": "2026-12-10T22:55:11.776Z"
       },
       "assertion": "With scripting unavailable the section still lists every linked committee and the URL still opens one of them onto its three named people.",
       "assertion_holds": true,
@@ -1023,16 +1023,16 @@
       },
       "javascript": "enabled",
       "served_by": "site/pages_edge.mjs responses rendered by tools/render_committee_shared_members_fixtures.mjs, answered over the built site",
-      "repository_revision": "b7896b3e4fa71b5cc6e82ccd82b0847d611aba1f",
+      "repository_revision": "0f2d31a577c12c1411049efacb909f0d0a69f21c",
       "source_blob": {
         "site/committee_coservice.mjs": "d541d353333741cb66773928a4afcb2a73f75e5c",
         "site/committee_document.mjs": "d78e61e28b748ccf0bccf656984029d40a2dd0e2",
-        "site/civic-documents.css": "67f219ec2ea48ca82791e0044d2ab75eb48ad7c1"
+        "site/civic-documents.css": "a63a761a3f03959a29b7ab676cd9e9688cd0ce4b"
       },
       "data_vintage": {
         "committee_graph_generated_at": "2026-12-04T15:20:09Z",
         "committee_graph_as_of": "2026-12-04",
-        "person_hub_retrieved_at": "2026-12-08T12:40:09.009Z"
+        "person_hub_retrieved_at": "2026-12-10T22:55:11.776Z"
       },
       "assertion": "Its recorded roster is entirely historical at this vintage, so the record keeps every recorded membership period and renders no connections section at all — not an empty one, and not a zero.",
       "assertion_holds": true,
@@ -1058,16 +1058,16 @@
       },
       "javascript": "enabled",
       "served_by": "site/pages_edge.mjs responses rendered by tools/render_committee_shared_members_fixtures.mjs, answered over the built site",
-      "repository_revision": "b7896b3e4fa71b5cc6e82ccd82b0847d611aba1f",
+      "repository_revision": "0f2d31a577c12c1411049efacb909f0d0a69f21c",
       "source_blob": {
         "site/committee_coservice.mjs": "d541d353333741cb66773928a4afcb2a73f75e5c",
         "site/committee_document.mjs": "d78e61e28b748ccf0bccf656984029d40a2dd0e2",
-        "site/civic-documents.css": "67f219ec2ea48ca82791e0044d2ab75eb48ad7c1"
+        "site/civic-documents.css": "a63a761a3f03959a29b7ab676cd9e9688cd0ce4b"
       },
       "data_vintage": {
         "committee_graph_generated_at": "2026-12-04T15:20:09Z",
         "committee_graph_as_of": "2026-12-04",
-        "person_hub_retrieved_at": "2026-12-08T12:40:09.009Z"
+        "person_hub_retrieved_at": "2026-12-10T22:55:11.776Z"
       },
       "assertion": "A caucus reaches the reader through the same office-record family as a committee, and never lends its roster to a committee connection, so this record renders no connections section.",
       "assertion_holds": true,
@@ -1093,16 +1093,16 @@
       },
       "javascript": "enabled",
       "served_by": "site/pages_edge.mjs responses rendered by tools/render_committee_shared_members_fixtures.mjs, answered over the built site",
-      "repository_revision": "b7896b3e4fa71b5cc6e82ccd82b0847d611aba1f",
+      "repository_revision": "0f2d31a577c12c1411049efacb909f0d0a69f21c",
       "source_blob": {
         "site/committee_coservice.mjs": "d541d353333741cb66773928a4afcb2a73f75e5c",
         "site/committee_document.mjs": "d78e61e28b748ccf0bccf656984029d40a2dd0e2",
-        "site/civic-documents.css": "67f219ec2ea48ca82791e0044d2ab75eb48ad7c1"
+        "site/civic-documents.css": "a63a761a3f03959a29b7ab676cd9e9688cd0ce4b"
       },
       "data_vintage": {
         "committee_graph_generated_at": "2026-12-04T15:20:09Z",
         "committee_graph_as_of": "2026-12-04",
-        "person_hub_retrieved_at": "2026-12-08T12:40:09.009Z"
+        "person_hub_retrieved_at": "2026-12-10T22:55:11.776Z"
       },
       "assertion": "A committee whose own graph asset cannot be read answers plainly and paints no partial connections section.",
       "assertion_holds": true,

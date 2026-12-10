@@ -1,40 +1,40 @@
 {
   "schema": "cityscroll.procurement_code_catalog_manifest.v1",
-  "generated_at": "2026-12-02T12:44:46.665Z",
+  "generated_at": "2026-12-10T23:16:59.584Z",
   "catalogs": [
     {
       "scheme": "NAICS",
       "version": "2022",
       "path": "/data/procurement_codes/naics-2022.json",
-      "sha256": "ec2af8bc1902b2e0fc859535a943d7ec6d1587cf5f7c9b05253973083740c0b9",
+      "sha256": "2f210fdc253a02552a4503879d94b59142c70f24949e922df8e3760b0f1c6341",
       "records": 2125,
-      "checked_at": "2026-12-02T12:44:46.665Z",
+      "checked_at": "2026-12-10T23:16:59.584Z",
       "source_url": "https://www.census.gov/naics/2022NAICS/2022_NAICS_Structure.xlsx",
       "source_sha256": "217c9e0d4d74e7517bc288f5f308b73aa0de5ee787976a6dd222412be28ada22",
       "freshness": {
-        "checked_at": "2026-12-02T12:44:46.665Z",
-        "acquired_at": "2026-12-02T12:44:46.665Z"
+        "checked_at": "2026-12-10T23:16:59.584Z",
+        "acquired_at": "2026-12-10T23:16:59.584Z"
       }
     },
     {
       "scheme": "NYC_COMMODITY",
       "version": "snapshot-2026-11-11-6325fbf06b26",
       "path": "/data/procurement_codes/nyc-commodity-status.json",
-      "sha256": "965c829f5d128bb497929b6235ab524587a512c9a37cdd4a1b79e62d0e9f0bde",
+      "sha256": "439b94e252d17bed2873b4f1571fed95ec1a922fabe8eb8c4635b400767168ba",
       "records": 9038,
-      "checked_at": "2026-12-02T12:44:46.859Z",
+      "checked_at": "2026-12-10T23:16:59.781Z",
       "source_url": "https://www.nyc.gov/assets/mocs/downloads/PASSPort/learning-to-use-passport/NYCCommodityClassificationDirectory.xlsx",
       "source_sha256": "6325fbf06b2620ea7992c6f16da4f1f209cd1339d736f86a23b17fdec579a6b7",
       "freshness": {
-        "checked_at": "2026-12-02T12:44:46.859Z",
-        "acquired_at": "2026-12-02T12:44:46.859Z"
+        "checked_at": "2026-12-10T23:16:59.781Z",
+        "acquired_at": "2026-12-10T23:16:59.781Z"
       }
     },
     {
       "scheme": "NYC_COMMODITY_CATEGORIES",
       "version": "snapshot-2026-11-11-6325fbf06b26",
       "path": "/data/procurement_codes/nyc-commodity-categories.json",
-      "sha256": "9d1ac0e2ece9ac910897a9daef375dbc057579d9a5d2b9eeaec8481415e91793",
+      "sha256": "2de5590935571b9ce332cddb63c0513571539b8a00ed8515f7a26ee407e4d943",
       "records": 463,
       "codes": 9038,
       "counts": {
@@ -43,12 +43,12 @@
         "l3": 404,
         "codes": 9038
       },
-      "checked_at": "2026-12-02T12:44:46.859Z",
+      "checked_at": "2026-12-10T23:16:59.781Z",
       "source_url": "https://www.nyc.gov/assets/mocs/downloads/PASSPort/learning-to-use-passport/NYCCommodityClassificationDirectory.xlsx",
       "source_sha256": "6325fbf06b2620ea7992c6f16da4f1f209cd1339d736f86a23b17fdec579a6b7",
       "freshness": {
-        "checked_at": "2026-12-02T12:44:46.859Z",
-        "acquired_at": "2026-12-02T12:44:46.859Z"
+        "checked_at": "2026-12-10T23:16:59.781Z",
+        "acquired_at": "2026-12-10T23:16:59.781Z"
       }
     }
   ]

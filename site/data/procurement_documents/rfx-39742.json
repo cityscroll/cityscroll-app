@@ -9,7 +9,7 @@
     "title": "85727B0004-Citywide Moving Services",
     "agency": "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE",
     "navigator_url": "https://passport.cityofnewyork.us/page.aspx/en/bpm/process_manage_extranet/39742",
-    "observed_at": "2026-12-09T20:11:08.543Z"
+    "observed_at": "2026-12-10T23:12:42.991Z"
   },
   "observation": {
     "access_mode": "anonymous-direct-http",
@@ -20,10 +20,10 @@
       "request_url": "https://passport.cityofnewyork.us/page.aspx/en/bpm/process_manage_extranet/39742",
       "final_url": "https://passport.cityofnewyork.us/page.aspx/en/bpm/process_manage_extranet/39742",
       "status": 200,
-      "bytes": 190735,
-      "sha256": "95330f232c1d1ef4390d885f99998a511f0b54689e920c5e2581cf22cc3f278a",
-      "requested_at": "2026-12-09T20:11:07.971Z",
-      "retrieved_at": "2026-12-09T20:11:08.543Z",
+      "bytes": 190731,
+      "sha256": "1e428a4f13394ca10258c564e5e2aa07126ef167f70ab76cf85ba6912b7defb0",
+      "requested_at": "2026-12-10T23:12:42.246Z",
+      "retrieved_at": "2026-12-10T23:12:42.991Z",
       "pdf_library_version": null
     }
   },
@@ -35,7 +35,7 @@
       "sha256": "2c7dbebe34e8bc91d454ec6f47fb47d417f6a5777c435a0045ff0c52a6943243",
       "bytes": 810155,
       "content_type": "application/pdf;charset=UTF-8",
-      "acquired_at": "2026-12-09T20:11:08.847Z",
+      "acquired_at": "2026-12-10T23:12:43.413Z",
       "access_mode": "anonymous-direct-http",
       "raw_object_path": "warehouse/raw/passport-navigator/documents/2c7dbebe34e8bc91d454ec6f47fb47d417f6a5777c435a0045ff0c52a6943243.pdf",
       "page_count": 54,
@@ -60,7 +60,7 @@
           "page_count": 54,
           "pages_with_text": 54,
           "ocr_required_pages": [],
-          "extracted_at": "2026-12-09T20:11:08.847Z"
+          "extracted_at": "2026-12-10T23:12:43.413Z"
         }
       ],
       "recognized_template": null,
@@ -88,7 +88,7 @@
         "ontology_version": "procurement_document_facts.v1",
         "cache_key": "[\"2c7dbebe34e8bc91d454ec6f47fb47d417f6a5777c435a0045ff0c52a6943243\",\"seqra_document_page_extract.py.v1\",\"pdftotext 26.12.0\",\"procurement-documents.v1\",\"procurement_document_facts.v1\",\"navigator_rfx_document_facts.v4\"]",
         "cache_hit": false,
-        "latency_ms": 78.04316699993797,
+        "latency_ms": 33.195082999998704,
         "stored_bytes": 371,
         "projection_bytes": 371,
         "model_calls": 0,
@@ -114,8 +114,8 @@
         "status": 200,
         "bytes": 810155,
         "sha256": "2c7dbebe34e8bc91d454ec6f47fb47d417f6a5777c435a0045ff0c52a6943243",
-        "requested_at": "2026-12-09T20:11:08.545Z",
-        "retrieved_at": "2026-12-09T20:11:08.847Z",
+        "requested_at": "2026-12-10T23:12:42.992Z",
+        "retrieved_at": "2026-12-10T23:12:43.413Z",
         "pdf_library_version": "pdftotext 26.12.0"
       }
     },
@@ -126,7 +126,7 @@
       "sha256": "636d710d28803e600769cb792981938d9822912cf1156f1ead2346874da30850",
       "bytes": 305861,
       "content_type": "application/pdf;charset=UTF-8",
-      "acquired_at": "2026-12-09T20:11:09.657Z",
+      "acquired_at": "2026-12-10T23:12:43.991Z",
       "access_mode": "anonymous-direct-http",
       "raw_object_path": "warehouse/raw/passport-navigator/documents/636d710d28803e600769cb792981938d9822912cf1156f1ead2346874da30850.pdf",
       "page_count": 1,
@@ -151,7 +151,7 @@
           "page_count": 1,
           "pages_with_text": 1,
           "ocr_required_pages": [],
-          "extracted_at": "2026-12-09T20:11:09.657Z"
+          "extracted_at": "2026-12-10T23:12:43.991Z"
         }
       ],
       "recognized_template": null,
@@ -179,7 +179,7 @@
         "ontology_version": "procurement_document_facts.v1",
         "cache_key": "[\"636d710d28803e600769cb792981938d9822912cf1156f1ead2346874da30850\",\"seqra_document_page_extract.py.v1\",\"pdftotext 26.12.0\",\"procurement-documents.v1\",\"procurement_document_facts.v1\",\"navigator_rfx_document_facts.v4\"]",
         "cache_hit": false,
-        "latency_ms": 0.7916670000413433,
+        "latency_ms": 0.5038339999737218,
         "stored_bytes": 371,
         "projection_bytes": 371,
         "model_calls": 0,
@@ -205,8 +205,8 @@
         "status": 200,
         "bytes": 305861,
         "sha256": "636d710d28803e600769cb792981938d9822912cf1156f1ead2346874da30850",
-        "requested_at": "2026-12-09T20:11:09.506Z",
-        "retrieved_at": "2026-12-09T20:11:09.657Z",
+        "requested_at": "2026-12-10T23:12:43.857Z",
+        "retrieved_at": "2026-12-10T23:12:43.991Z",
         "pdf_library_version": "pdftotext 26.12.0"
       }
     },
@@ -217,7 +217,7 @@
       "sha256": "9147ddd72ed3eb70f9a7c7cea1a8f92e3357b6298e4775808b350af9a273a176",
       "bytes": 220816,
       "content_type": "application/pdf;charset=UTF-8",
-      "acquired_at": "2026-12-09T20:11:10.080Z",
+      "acquired_at": "2026-12-10T23:12:44.305Z",
       "access_mode": "anonymous-direct-http",
       "raw_object_path": "warehouse/raw/passport-navigator/documents/9147ddd72ed3eb70f9a7c7cea1a8f92e3357b6298e4775808b350af9a273a176.pdf",
       "page_count": 1,
@@ -242,7 +242,7 @@
           "page_count": 1,
           "pages_with_text": 1,
           "ocr_required_pages": [],
-          "extracted_at": "2026-12-09T20:11:10.080Z"
+          "extracted_at": "2026-12-10T23:12:44.305Z"
         }
       ],
       "recognized_template": null,
@@ -270,7 +270,7 @@
         "ontology_version": "procurement_document_facts.v1",
         "cache_key": "[\"9147ddd72ed3eb70f9a7c7cea1a8f92e3357b6298e4775808b350af9a273a176\",\"seqra_document_page_extract.py.v1\",\"pdftotext 26.12.0\",\"procurement-documents.v1\",\"procurement_document_facts.v1\",\"navigator_rfx_document_facts.v4\"]",
         "cache_hit": false,
-        "latency_ms": 0.9542500000679865,
+        "latency_ms": 0.2670419999631122,
         "stored_bytes": 371,
         "projection_bytes": 371,
         "model_calls": 0,
@@ -296,8 +296,8 @@
         "status": 200,
         "bytes": 220816,
         "sha256": "9147ddd72ed3eb70f9a7c7cea1a8f92e3357b6298e4775808b350af9a273a176",
-        "requested_at": "2026-12-09T20:11:09.953Z",
-        "retrieved_at": "2026-12-09T20:11:10.080Z",
+        "requested_at": "2026-12-10T23:12:44.111Z",
+        "retrieved_at": "2026-12-10T23:12:44.305Z",
         "pdf_library_version": "pdftotext 26.12.0"
       }
     },
@@ -308,7 +308,7 @@
       "sha256": "421d181372fae3732fc2510cf5c038bef825670e3b4fd1468a5648b755297955",
       "bytes": 4631215,
       "content_type": "application/pdf;charset=UTF-8",
-      "acquired_at": "2026-12-09T20:11:11.035Z",
+      "acquired_at": "2026-12-10T23:12:44.765Z",
       "access_mode": "anonymous-direct-http",
       "raw_object_path": "warehouse/raw/passport-navigator/documents/421d181372fae3732fc2510cf5c038bef825670e3b4fd1468a5648b755297955.pdf",
       "page_count": 188,
@@ -357,7 +357,7 @@
             113,
             138
           ],
-          "extracted_at": "2026-12-09T20:11:11.035Z"
+          "extracted_at": "2026-12-10T23:12:44.765Z"
         }
       ],
       "recognized_template": "nyc_solicitation_clauses.v1",
@@ -494,7 +494,7 @@
         "ontology_version": "procurement_document_facts.v1",
         "cache_key": "[\"421d181372fae3732fc2510cf5c038bef825670e3b4fd1468a5648b755297955\",\"seqra_document_page_extract.py.v1\",\"pdftotext 26.12.0\",\"procurement-documents.v1\",\"procurement_document_facts.v1\",\"navigator_rfx_document_facts.v4\"]",
         "cache_hit": false,
-        "latency_ms": 202.57462500000838,
+        "latency_ms": 123.8578330000164,
         "stored_bytes": 3450,
         "projection_bytes": 3450,
         "model_calls": 0,
@@ -527,8 +527,8 @@
         "status": 200,
         "bytes": 4631215,
         "sha256": "421d181372fae3732fc2510cf5c038bef825670e3b4fd1468a5648b755297955",
-        "requested_at": "2026-12-09T20:11:10.372Z",
-        "retrieved_at": "2026-12-09T20:11:11.035Z",
+        "requested_at": "2026-12-10T23:12:44.416Z",
+        "retrieved_at": "2026-12-10T23:12:44.765Z",
         "pdf_library_version": "pdftotext 26.12.0"
       }
     },
@@ -539,7 +539,7 @@
       "sha256": "e585a73c37ac5f49446fff4f1a35e51d867d9435fb17a90d15e7b4a9e68a8e8d",
       "bytes": 4021800,
       "content_type": "application/pdf;charset=UTF-8",
-      "acquired_at": "2026-12-09T20:11:12.976Z",
+      "acquired_at": "2026-12-10T23:12:45.866Z",
       "access_mode": "anonymous-direct-http",
       "raw_object_path": "warehouse/raw/passport-navigator/documents/e585a73c37ac5f49446fff4f1a35e51d867d9435fb17a90d15e7b4a9e68a8e8d.pdf",
       "page_count": 33,
@@ -568,7 +568,7 @@
           "ocr_required_pages": [
             29
           ],
-          "extracted_at": "2026-12-09T20:11:12.976Z"
+          "extracted_at": "2026-12-10T23:12:45.866Z"
         }
       ],
       "recognized_template": null,
@@ -596,7 +596,7 @@
         "ontology_version": "procurement_document_facts.v1",
         "cache_key": "[\"e585a73c37ac5f49446fff4f1a35e51d867d9435fb17a90d15e7b4a9e68a8e8d\",\"seqra_document_page_extract.py.v1\",\"pdftotext 26.12.0\",\"procurement-documents.v1\",\"procurement_document_facts.v1\",\"navigator_rfx_document_facts.v4\"]",
         "cache_hit": false,
-        "latency_ms": 14.768999999971129,
+        "latency_ms": 7.1269579998916015,
         "stored_bytes": 371,
         "projection_bytes": 371,
         "model_calls": 0,
@@ -622,8 +622,8 @@
         "status": 200,
         "bytes": 4021800,
         "sha256": "e585a73c37ac5f49446fff4f1a35e51d867d9435fb17a90d15e7b4a9e68a8e8d",
-        "requested_at": "2026-12-09T20:11:12.373Z",
-        "retrieved_at": "2026-12-09T20:11:12.976Z",
+        "requested_at": "2026-12-10T23:12:45.542Z",
+        "retrieved_at": "2026-12-10T23:12:45.866Z",
         "pdf_library_version": "pdftotext 26.12.0"
       }
     }
