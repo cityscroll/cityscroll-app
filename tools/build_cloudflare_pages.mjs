@@ -263,7 +263,10 @@ const standards = [
   ["node", "tools/build_land_upcoming_hearings.mjs", ["--check"]],
   ["node", "warehouse/scripts/dcas_vehicle_auctions.mjs", ["--check"]],
   ["node", "tools/check_public_payload_integrity.mjs", []],
-  ["node", "tools/check_procurement_index_coherence.mjs", []],
+  // A pinned R2 procurement group was built from newer warehouse sources than the
+  // git checkout; still verify served counts, artifact hashes, and index coherence,
+  // skipping only the git-source fingerprint check.
+  ["node", "tools/check_procurement_index_coherence.mjs", procurementGroup ? ["--skip-source-fingerprint"] : []],
 ];
 for (const [kind, path, toolArgs] of standards) {
   const absolutePath = join(sourceDir, path);
