@@ -314,6 +314,9 @@ jobs:
       # checkout. static-standards and site-node need commit ancestry / merge-base,
       # so they keep full commit/tree history via blobless partial clone (avoiding
       # downloading ~2.4 GB of historical blobs on every shard).
+      # Keep the shared procurement read model and the registered-contract shards:
+      # worker tests read every shard those indexes name. Skip the admin-code corpus
+      # except the manifest loaded at module import.
       - uses: actions/checkout@v4
         if: matrix.family == 'worker' || matrix.family == 'contract'
         with:
@@ -323,18 +326,18 @@ jobs:
           sparse-checkout: |
             /*
             !/site/data/meeting-geography-backfill/
-            !/site/data/shared_procurement_read_model/
             !/site/data/parcel-geography/
             !/site/data/irs_eo_bmf_ny/
             !/site/data/procurement_planning_payload/
             !/site/data/community_board_meeting_index/
             !/site/data/address-index/
             !/site/data/legal_code/
-            !/site/data/analytics_registered_contracts/
             !/site/data/sbs_certified_businesses/
             !/site/data/organization_index/
             !/site/data/nys_dol_contractor_registry/
             !/site/data/procurement_browse_rows_population/
+            /site/data/legal_code/manifest.json
+            /site/data/analytics_registered_contracts/
       - uses: actions/checkout@v4
         if: matrix.family != 'worker' && matrix.family != 'contract'
         with:
@@ -1513,6 +1516,8 @@ jobs:
           echo "Skipping reading-level suite (unit_full=${{ needs.changes.outputs.unit_full }}, frontend=${{ needs.changes.outputs.frontend }})."
           echo "Reporting success for 'Reading-level ratchet gate (readable-or-else)'."
 
+      # The property census imports the worker action registry, which loads
+      # site/data/action_link_health.json at module evaluation.
       - uses: actions/checkout@v4
         if: needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true'
         with:
@@ -1522,6 +1527,7 @@ jobs:
           sparse-checkout: |
             /*
             !/site/data/
+            /site/data/action_link_health.json
       - uses: actions/setup-python@v5
         if: needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true'
         with:
