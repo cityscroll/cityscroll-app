@@ -52,6 +52,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+          filter: blob:none
       - uses: dorny/paths-filter@v3
         id: filter
         with:
@@ -173,7 +174,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-node@v4
-        if: steps.path_class.outputs.homepage_content == 'true' || steps.path_class.outputs.procurement_docs_only == 'true'
+        if: steps.path_class.outputs.homepage_content == 'true' || steps.path_class.outputs.procurement_docs_only == 'true' || github.event_name == 'pull_request' || github.event_name == 'merge_group'
         with:
           node-version-file: .node-version
       - name: Verify focused homepage content
@@ -210,68 +211,45 @@ jobs:
           INVERSE_GUARD_BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || (github.event_name == 'merge_group' && github.event.merge_group.base_sha || 'origin/main') }}
         run: node tools/inverse_control_plane_guard.mjs --check --base "$INVERSE_GUARD_BASE_SHA"
 
-  public-image-guard:
-    name: Public image capture guard
-    if: github.event.repository.visibility == 'public' && (github.event_name == 'pull_request' || github.event_name == 'merge_group')
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: read
-      pull-requests: read
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-          fetch-depth: 0
-      - name: Collect added images from the diff
+      # Folded from three standalone guard jobs (public-image-guard,
+      # capture-manifest-guard, internal-path-guard) to reuse this checkout and
+      # avoid spawning 3 extra runners per PR / merge_group.
+      - name: Collect PR / merge-group diff lists for path and image guards
+        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            bash tools/list_pr_changed_paths.sh "${{ github.repository }}" "${{ github.event.pull_request.number }}" "${{ github.event.pull_request.base.sha }}" added > "$RUNNER_TEMP/added-images.txt"
-          else
-            git diff --name-only --diff-filter=A "${{ github.event.merge_group.base_sha }}" "${{ github.event.merge_group.head_sha }}" > "$RUNNER_TEMP/added-images.txt"
-          fi
-          echo "Added paths:"; sed 's/^/  /' "$RUNNER_TEMP/added-images.txt" || true
-      - name: Run focused guard tests
-        run: python3 -m unittest discover -s test -p 'desk_capture_guard_test.py'
-      - name: Check added images
-        run: python3 tools/check_public_image_captures.py --paths-file "$RUNNER_TEMP/added-images.txt"
-
-  capture-manifest-guard:
-    name: Capture-manifest image guard
-    if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: read
-      pull-requests: read
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-          fetch-depth: 0
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .node-version
-      - name: Collect added and changed paths from the diff
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            bash tools/list_pr_changed_paths.sh "${{ github.repository }}" "${{ github.event.pull_request.number }}" "${{ github.event.pull_request.base.sha }}" added > "$RUNNER_TEMP/capture-added-paths.txt"
-            bash tools/list_pr_changed_paths.sh "${{ github.repository }}" "${{ github.event.pull_request.number }}" "${{ github.event.pull_request.base.sha }}" all > "$RUNNER_TEMP/capture-changed-paths.txt"
+            bash tools/list_pr_changed_paths.sh "${{ github.repository }}" "${{ github.event.pull_request.number }}" "${{ github.event.pull_request.base.sha }}" added > "$RUNNER_TEMP/guard-added-paths.txt"
+            bash tools/list_pr_changed_paths.sh "${{ github.repository }}" "${{ github.event.pull_request.number }}" "${{ github.event.pull_request.base.sha }}" all > "$RUNNER_TEMP/guard-changed-paths.txt"
+            gh api "repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files" --paginate -q '.[] | select(.status != "removed") | .filename' > "$RUNNER_TEMP/guard-nonremoved-paths.txt" || cp "$RUNNER_TEMP/guard-changed-paths.txt" "$RUNNER_TEMP/guard-nonremoved-paths.txt"
           else
             # -M so a rename (even with content drift) is classified as R, not a delete+add pair —
             # renaming an existing screenshot must not read as a new one.
-            git diff --diff-filter=A -M --name-only "${{ github.event.merge_group.base_sha }}...${{ github.event.merge_group.head_sha }}" > "$RUNNER_TEMP/capture-added-paths.txt"
-            git diff --name-only "${{ github.event.merge_group.base_sha }}...${{ github.event.merge_group.head_sha }}" > "$RUNNER_TEMP/capture-changed-paths.txt"
+            git diff --diff-filter=A -M --name-only "${{ github.event.merge_group.base_sha }}...${{ github.event.merge_group.head_sha }}" > "$RUNNER_TEMP/guard-added-paths.txt"
+            git diff --name-only "${{ github.event.merge_group.base_sha }}...${{ github.event.merge_group.head_sha }}" > "$RUNNER_TEMP/guard-changed-paths.txt"
+            git diff --name-only --diff-filter=AMR "${{ github.event.merge_group.base_sha }}" "${{ github.event.merge_group.head_sha }}" > "$RUNNER_TEMP/guard-nonremoved-paths.txt"
           fi
-          echo "Added paths:"; sed 's/^/  /' "$RUNNER_TEMP/capture-added-paths.txt" || true
-      - name: No committed image binaries under docs/
-        run: node tools/check_capture_manifest_images.mjs --paths-file "$RUNNER_TEMP/capture-added-paths.txt"
-      - name: Capture-manifest schema advisory (sha256 presence)
-        run: node tools/lint_capture_manifest_schema.mjs --paths-file "$RUNNER_TEMP/capture-changed-paths.txt"
+          echo "Added paths:"; sed 's/^/  /' "$RUNNER_TEMP/guard-added-paths.txt" || true
+
+      - name: Public image capture guard
+        if: github.event.repository.visibility == 'public' && (github.event_name == 'pull_request' || github.event_name == 'merge_group')
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s test -p 'desk_capture_guard_test.py'
+          python3 tools/check_public_image_captures.py --paths-file "$RUNNER_TEMP/guard-added-paths.txt"
+
+      - name: Capture-manifest image guard
+        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+        run: |
+          set -euo pipefail
+          node tools/check_capture_manifest_images.mjs --paths-file "$RUNNER_TEMP/guard-added-paths.txt"
+          node tools/lint_capture_manifest_schema.mjs --paths-file "$RUNNER_TEMP/guard-changed-paths.txt"
+
+      - name: Internal-path guard
+        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+        run: bash tools/internal-path-guard.sh < "$RUNNER_TEMP/guard-nonremoved-paths.txt"
 
   # The matrix owns the hosted test commands; the aggregate below keeps the existing
   # required status context and validates that every expected family produced a receipt.
@@ -328,15 +306,20 @@ jobs:
           mkdir -p "$RUNNER_TEMP/unit-family-${{ matrix.timing_id }}"
           date +%s > "$RUNNER_TEMP/unit-family-${{ matrix.timing_id }}/started_epoch"
 
-      # Each matrix entry gets the same checkout and Node setup before its family-specific
-      # commands. Worker dependencies stay scoped to the Worker family, as in the serial job.
+      # Worker and contract suites make zero git-history calls and use a fast shallow
+      # checkout. static-standards and site-node need commit ancestry / merge-base,
+      # so they keep full commit/tree history via blobless partial clone (avoiding
+      # downloading ~2.4 GB of historical blobs on every shard).
       - uses: actions/checkout@v4
+        if: matrix.family == 'worker' || matrix.family == 'contract'
         with:
           persist-credentials: false
-          # Full history so the legacy-name guard can resolve a merge-base with
-          # main and check whether a new allowlist entry covers pre-existing
-          # content or content the same change just introduced.
+      - uses: actions/checkout@v4
+        if: matrix.family != 'worker' && matrix.family != 'contract'
+        with:
+          persist-credentials: false
           fetch-depth: 0
+          filter: blob:none
       - uses: pnpm/action-setup@v4
         if: matrix.family == 'worker'
         with:
@@ -727,21 +710,23 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - name: Non-frontend or fast-path — report success
-        if: needs.changes.outputs.unit_full != 'true' || needs.changes.outputs.frontend != 'true'
-        run: echo "No site/** changes in scope; merge-group inventory preflight is not required."
+      - name: Non-frontend, fast-path, or already on merge_group — report success
+        if: needs.changes.outputs.unit_full != 'true' || needs.changes.outputs.frontend != 'true' || github.event_name == 'merge_group'
+        run: echo "Merge-group inventory preflight simulation is not needed here (non-frontend, fast-path, or already on merge_group combined tree)."
       - uses: actions/checkout@v4
-        if: needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true'
+        if: needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && github.event_name != 'merge_group'
         with:
           persist-credentials: false
-          # Full history so the branch head can be merged with live main.
+          # Commit/tree history so the branch head can be merged with live main without
+          # downloading full historical blobs.
           fetch-depth: 0
+          filter: blob:none
       - uses: actions/setup-node@v4
-        if: needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true'
+        if: needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && github.event_name != 'merge_group'
         with:
           node-version-file: .node-version
       - name: Simulate the merge-group combined tree
-        if: needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true'
+        if: needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && github.event_name != 'merge_group'
         run: node tools/aggregate_inventory_preflight.mjs --fetch
 
   unit:
@@ -830,30 +815,6 @@ jobs:
       - name: Report all Unit families green
         if: always() && needs.changes.outputs.unit_full == 'true' && needs.unit-family.result == 'success'
         run: echo "All Unit families passed."
-
-  internal-path-guard:
-    name: Internal-path guard
-    if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: read
-      pull-requests: read
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Guard PR/merge-group path changes
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          changed_paths=()
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            mapfile -t changed_paths < <(gh api "repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files" --paginate -q '.[] | select(.status != "removed") | .filename')
-          else
-            mapfile -t changed_paths < <(git diff --name-only --diff-filter=AMR "${{ github.event.merge_group.base_sha }}" "${{ github.event.merge_group.head_sha }}")
-          fi
-          printf '%s\n' "${changed_paths[@]}" | bash tools/internal-path-guard.sh
 
   # The serial control and deterministic raw-sample matrix consume the same verified
   # site artifact. The control is evidence only; the aggregate below owns the budget gate.
@@ -1212,9 +1173,11 @@ jobs:
   # These are the fixture-backed browser checks that the local full preflight requires
   # and that no existing required PR job exercised. Keep the shards on merge_group so
   # composition failures are caught before the queue updates main.
+  # Runs as soon as browser-pr-site finishes (in parallel with unit-family) rather than
+  # blocking behind the slowest unit shard on the critical path.
   required-functional-shard:
     name: Functional browser shard (${{ matrix.shard }})
-    needs: [changes, unit, browser-pr-site]
+    needs: [changes, browser-pr-site]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -1224,32 +1187,29 @@ jobs:
         shard: [near-search, procurement-history, land-interaction, land-quality]
     steps:
       - name: Functional shard fast path
-        if: always() && (needs.changes.outputs.unit_full != 'true' || needs.changes.outputs.frontend != 'true' || needs.unit.result != 'success')
+        if: always() && (needs.changes.outputs.unit_full != 'true' || needs.changes.outputs.frontend != 'true')
         run: echo "No required functional shard is needed for this path set."
       - name: Fail when the shared site artifact is unavailable
-        if: always() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result != 'success'
+        if: always() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result != 'success'
         run: |
           echo "The shared verified browser site artifact job did not succeed: ${{ needs.browser-pr-site.result }}"
           exit 1
       - uses: actions/checkout@v4
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
         with:
           persist-credentials: false
-          # Near You capture pins a historical district-activity blob; shallow
-          # tips omit it from the object store.
-          fetch-depth: 0
       - name: Restore and verify exact-input site artifact
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
         uses: ./.github/actions/use-site-artifact
         with:
           artifact-name: browser-pr-site-${{ github.run_id }}
       - uses: ./.github/actions/setup-playwright
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
       - name: Run required functional shard
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
         run: tools/run_a11y_ci_shard.sh "functional-${{ matrix.shard }}" primary
       - name: Upload functional shard evidence
-        if: always() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        if: always() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: required-functional-${{ matrix.shard }}-logs-${{ github.run_id }}
@@ -1519,42 +1479,36 @@ jobs:
   # Not yet on PyPI; install straight from the (public) source repo.
   reading-level:
     name: Reading-level ratchet gate (readable-or-else)
-    # Fail-fast: wait for Unit tests so we can skip the text-stat pass with a completed
-    # required-check conclusion when Unit checks already failed.
-    needs: [changes, unit]
+    # Runs directly after path detection (in parallel with unit-family) so this 1.5m
+    # required check does not sit behind the slowest unit shard on merge_group.
+    needs: [changes]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - name: Changelog-only, non-frontend, or unit-failed — report required check success
-        if: needs.changes.outputs.unit_full != 'true' || needs.changes.outputs.frontend != 'true' || needs.unit.result != 'success'
+        if: needs.changes.outputs.unit_full != 'true' || needs.changes.outputs.frontend != 'true'
         run: |
-          if [ "${{ needs.unit.result }}" != "success" ] && \
-             [ "${{ needs.changes.outputs.unit_full }}" = "true" ] && \
-             [ "${{ needs.changes.outputs.frontend }}" = "true" ]; then
-            echo "Skipping reading-level suite because unit failed — re-run after unit is green."
-          else
-            echo "Skipping reading-level suite (unit_full=${{ needs.changes.outputs.unit_full }}, frontend=${{ needs.changes.outputs.frontend }})."
-          fi
+          echo "Skipping reading-level suite (unit_full=${{ needs.changes.outputs.unit_full }}, frontend=${{ needs.changes.outputs.frontend }})."
           echo "Reporting success for 'Reading-level ratchet gate (readable-or-else)'."
 
       - uses: actions/checkout@v4
-        if: needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success'
+        if: needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true'
         with:
           persist-credentials: false
       - uses: actions/setup-python@v5
-        if: needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success'
+        if: needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true'
         with:
           python-version: "3.12"
       - uses: actions/setup-node@v4
-        if: needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success'
+        if: needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true'
         with:
           node-version: 20
       - name: Install readable-or-else
-        if: needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success'
+        if: needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true'
         run: pip install git+https://github.com/jimdc/readable-or-else.git
       - name: Reading-level ratchet gate
-        if: needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success'
+        if: needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true'
         run: |
           # Human-authored landing/about pages (start/index.html, about.html) are exempt from mechanical FK gating.
           python3 test/standards/reading_level.py \
@@ -1587,7 +1541,7 @@ jobs:
       # up from --suggest; wiring it as an auto-commit CI step is a separate, deliberate
       # opt-in this repo hasn't taken — see AGENTS.md.
       - name: Suggest simplifications (opt-in via PR label)
-        if: needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && (contains(github.event.pull_request.labels.*.name, 'suggest-rewrite'))
+        if: needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && (contains(github.event.pull_request.labels.*.name, 'suggest-rewrite'))
         env:
           READABLE_OR_ELSE_LLM_BASE: ${{ secrets.READABLE_OR_ELSE_LLM_BASE }}
           READABLE_OR_ELSE_LLM_KEY: ${{ secrets.READABLE_OR_ELSE_LLM_KEY }}

@@ -66,9 +66,10 @@ test("required jobs stay runnable (not job-level skipped) so the check name alwa
     ci,
     /a11y-pr:[\s\S]*?\n    needs:\s*\[changes,\s*unit,\s*browser-journeys-pr,\s*a11y-pr-shard,\s*a11y-rendered-census-primary,\s*a11y-rendered-census-retry,\s*a11y-routes-focus-primary,\s*a11y-routes-focus-retry\]/,
   );
-  // Reading-level remains a merge-queue required check and must always report.
+  // Reading-level remains a merge-queue required check and must always report;
+  // it runs directly after path detection in parallel with unit-family.
   assert.match(ci, /reading-level:[\s\S]*?\n    if:\s*always\(\)\s*\n/);
-  assert.match(ci, /reading-level:[\s\S]*?\n    needs:\s*\[changes,\s*unit\]/);
+  assert.match(ci, /reading-level:[\s\S]*?\n    needs:\s*\[changes\]/);
   assert.match(ci, /required-functional:[\s\S]*?\n    if:\s*always\(\)/);
   assert.match(ci, /required-functional:[\s\S]*?\n    needs:\s*\[changes,\s*unit,\s*required-functional-shard\]/);
   assert.match(
