@@ -120,4 +120,9 @@ test("the Pages build resolves head only when no local store is configured", () 
   const hydrateAt = source.indexOf('runNode(sourceDir, "hydrate_procurement_release.mjs"');
   assert.ok(resolveAt > 0 && hydrateAt > resolveAt, "the pointer is resolved before hydration");
   assert.match(source, /process\.exit\(3\)/);
+  assert.match(
+    source,
+    /check_procurement_index_coherence\.mjs",\s*procurementGroup\s*\?\s*\["--skip-source-fingerprint"\]\s*:\s*\[\]/,
+    "pinned R2 procurement builds skip git-source fingerprint mismatch while keeping full artifact/index coherence checks",
+  );
 });
