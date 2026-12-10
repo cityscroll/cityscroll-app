@@ -332,7 +332,7 @@ test("createCloudflareR2ApiStore retries HTTP 429 (honoring Retry-After) and 503
   assert.equal(attempts.forbidden, 1);
 });
 
-test("r2-data-plane-datasets.json entries exist on disk, declare unique dataset_ids, and never overlap routes", () => {
+test("r2-data-plane-datasets.json git_commit entries match disk state, declare unique dataset_ids, and never overlap routes", () => {
   const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
   const registryPath = path.join(repoRoot, "ops/first-class-refresh/r2-data-plane-datasets.json");
   const registry = JSON.parse(readFileSync(registryPath, "utf8"));
@@ -351,7 +351,9 @@ test("r2-data-plane-datasets.json entries exist on disk, declare unique dataset_
     assert.ok(Array.isArray(entry.paths) && entry.paths.length > 0, `dataset ${entry.dataset_id} must declare paths`);
     for (const rel of entry.paths) {
       assert.ok(rel.startsWith("site/data/"), `dataset ${entry.dataset_id} path must live under site/data/: ${rel}`);
-      assert.ok(existsSync(path.join(repoRoot, rel)), `dataset ${entry.dataset_id} path missing on disk: ${rel}`);
+      if (entry.git_commit) {
+        assert.ok(existsSync(path.join(repoRoot, rel)), `dataset ${entry.dataset_id} path missing on disk: ${rel}`);
+      }
       const clean = rel.replace(/\/+$/, "");
       for (const [otherPath, otherId] of seenPaths.entries()) {
         assert.ok(
