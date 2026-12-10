@@ -1997,4 +1997,20 @@ test("bare legacy collection paths 301 redirect to canonical /browse/<domain>/ w
   // Detail routes remain handled directly (not redirected to /browse/...).
   const examDetail = await edgeWorker.fetch(new Request("https://cityscroll.org/exams/6001/"), env);
   assert.notEqual(examDetail.status, 301);
+
+  // Without explicit Pages Functions route includes in site/_routes.json,
+  // Cloudflare Pages falls back to static index.html (200) instead of invoking
+  // pages_edge.mjs for bare legacy collection paths.
+  const routes = JSON.parse(read("../site/_routes.json"));
+  const matchesRouteRule = (pathname, rule) => {
+    if (rule.endsWith("/*")) return pathname.startsWith(rule.slice(0, -1));
+    if (rule.endsWith("*")) return pathname.startsWith(rule.slice(0, -1));
+    return pathname === rule;
+  };
+  for (const barePath of ["/land", "/land/", "/rules", "/rules/", "/exams", "/exams/", "/people", "/people/", "/contracts", "/contracts/"]) {
+    assert.ok(
+      routes.include.some((rule) => matchesRouteRule(barePath, rule)),
+      `site/_routes.json must include ${barePath} so Pages invokes pages_edge.mjs`,
+    );
+  }
 });
