@@ -318,3 +318,16 @@ export {
   lookupByStem,
   lookupByName,
 } from "./registers/index.mjs";
+
+export {
+  ER_WASM_VERSION,
+  VALID_ER_ENGINES,
+  compareSha256WithWasm,
+  compareVendorStemsWithWasm,
+  createErWasmAdapter,
+  loadDefaultErWasm,
+  normalizeErEngine,
+  resolveErEngine,
+  runErEngine,
+  shouldUseNodeFsWasmLoader,
+} from "./er_wasm.mjs";
