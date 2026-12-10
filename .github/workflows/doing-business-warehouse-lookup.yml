@@ -22,7 +22,8 @@ jobs:
   refresh:
     name: Materialize Doing Business serve lookup
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # The queue gate can wait up to 30 minutes for the dispatched CI run.
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
