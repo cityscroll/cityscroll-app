@@ -97,9 +97,9 @@
       "status": "build-time",
       "scope": "warehouse",
       "kind": "html",
-      "landing_page": "https://ns2.ibo.nyc.ny.us/fiscalhistory.html",
+      "landing_page": "https://www.ibo.nyc.gov/content/data-center",
       "publisher_cadence": "Annual fiscal-history workbook releases",
-      "product_freshness": "The checkpointed IBO fiscal-history family contains FY1980\u2013FY2022 only. Its source-vintage observation records the measured frontier separately from retrieval health; no later fiscal year is inferred.",
+      "product_freshness": "The Independent Budget Office now publishes this series from its data center. The figures kept here are the last verified release, covering fiscal years 1980 through 2022. A later fiscal year is not inferred.",
       "used_for": "Authoritative IBO agency-expenditure and fiscal-year-end staffing context in the agency fiscal context projection.",
       "code_references": [
         {

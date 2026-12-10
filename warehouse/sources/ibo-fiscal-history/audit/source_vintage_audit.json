@@ -4,7 +4,7 @@
   "source_id": "ibo-fiscal-history",
   "source_identity": {
     "publisher": "New York City Independent Budget Office",
-    "source_page_url": "https://ns2.ibo.nyc.ny.us/fiscalhistory.html",
+    "source_page_url": "https://www.ibo.nyc.gov/content/data-center",
     "workbook_ids": [
       "ibo_agency_expenditures",
       "ibo_full_time_positions"

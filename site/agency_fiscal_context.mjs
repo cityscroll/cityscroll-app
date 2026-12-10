@@ -9,7 +9,7 @@ export const AGENCY_FISCAL_CONTEXT_METHOD = "agency_fiscal_context_ibo_authorita
 export const AGENCY_FISCAL_CONTEXT_URL = "data/agency_fiscal_context.json";
 export const IBO_FISCAL_HISTORY_SOURCE = Object.freeze({
   publisher: "New York City Independent Budget Office",
-  source_page_url: "https://ns2.ibo.nyc.ny.us/fiscalhistory.html",
+  source_page_url: "https://www.ibo.nyc.gov/content/data-center",
   publisher_vintage: "FY2022",
   fiscal_year_convention: "NYC fiscal year is named for the calendar year in which it ends; each column is the fiscal year ending June 30.",
   expenditure_workbook: "AgencyExpenditures.xlsx",

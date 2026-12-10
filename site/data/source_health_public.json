@@ -1679,7 +1679,7 @@
       "source_id": "ibo-fiscal-history",
       "name": "NYC Independent Budget Office fiscal history",
       "publisher": "New York City Independent Budget Office",
-      "official_url": "https://ns2.ibo.nyc.ny.us/fiscalhistory.html",
+      "official_url": "https://www.ibo.nyc.gov/content/data-center",
       "expected_cadence": "Annual fiscal-history workbook releases",
       "mode": "periodic",
       "health": {
