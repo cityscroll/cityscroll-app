@@ -132,7 +132,7 @@ SEMANTIC_CANDIDATES_ENABLED = "true"
 #   "js"     -> unmodified JS oracle only (instant rollback)
 #   "shadow" -> JS oracle returns authoritatively; WASM compares off critical path via ctx.waitUntil()
 #   "wasm"   -> WASM candidate with automatic try/catch fallback to JS oracle
-KEYWORD_MATCHER_ENGINE = "shadow"
+KEYWORD_MATCHER_ENGINE = "wasm"
 # Common CityScroll account (one email sign-in shared by the civic site and the
 # procurement product). When "false" every /account route 404s and the civic session
 # reader ignores v3 tokens. Enablement was gated on the signup-protection work landing
