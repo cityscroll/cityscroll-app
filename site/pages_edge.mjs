@@ -1935,11 +1935,8 @@ async function handleBrowse(request, env, facet) {
   // The Rules document owns its own address: its agency filter is a display name,
   // which the legacy agency-to-scope rewrite below would turn into a facet it ignores.
   if (facet === "rules") return handleRulesPage(request, env, url);
-  // Strangler Fig opt-in for unified fast SSR People & Land capability pages
-  // (`?ui=cap` or `PEOPLE_CAPABILITY_PAGE="true"` / `LAND_CAPABILITY_PAGE="true"`).
-  if (facet === "people" && (url.searchParams.get("ui") === "cap" || env?.PEOPLE_CAPABILITY_PAGE === "true")) {
-    return handlePeoplePage(request, env, url);
-  }
+  // Land is a browse facet. People is a browse concept, so its same opt-in
+  // (`?ui=cap` or `PEOPLE_CAPABILITY_PAGE="true"`) is in handleBrowseConcept.
   if (facet === "zoning" && url.searchParams.get("view") !== "map" && (url.searchParams.get("ui") === "cap" || env?.LAND_CAPABILITY_PAGE === "true")) {
     return handleLandPage(request, env, url);
   }
@@ -1995,8 +1992,13 @@ async function handleConsultation(request, env, route) {
 }
 
 async function handleBrowseConcept(request, env, concept) {
-  const asset = await staticAsset(env, request, `/browse/${concept}/`);
-  return asset;
+  const url = new URL(request.url);
+  // People is a browse concept, so the facet opt-in in handleBrowse never runs.
+  // Honor the same switch the land facet uses before the built directory is served.
+  if (concept === "people" && (url.searchParams.get("ui") === "cap" || env?.PEOPLE_CAPABILITY_PAGE === "true")) {
+    return handlePeoplePage(request, env, url);
+  }
+  return staticAsset(env, request, `/browse/${concept}/`);
 }
 
 async function handleBrowseObject(request, env, object) {
