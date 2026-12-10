@@ -213,6 +213,16 @@ export async function initKeywordMatcherWasm(wasmSource) {
 
 let defaultWasmPromise = null;
 
+export function shouldUseNodeFsWasmLoader(opts = {}) {
+  const metaUrl = Object.hasOwn(opts, "metaUrl") ? opts.metaUrl : import.meta?.url;
+  const proc = Object.hasOwn(opts, "proc")
+    ? opts.proc
+    : (typeof process !== "undefined" ? process : undefined);
+  return typeof metaUrl === "string"
+    && metaUrl.startsWith("file:")
+    && Boolean(proc?.versions?.node);
+}
+
 /**
  * Load and cache the bundled WASM module once per Worker isolate or Node process.
  * Static specifier inside dynamic import lets Wrangler bundle it as CompiledWasm
@@ -221,7 +231,7 @@ let defaultWasmPromise = null;
 export function loadDefaultKeywordMatcherWasm() {
   if (!defaultWasmPromise) {
     defaultWasmPromise = (async () => {
-      if (typeof process !== "undefined" && process.versions?.node) {
+      if (shouldUseNodeFsWasmLoader()) {
         const fsSpecifier = "node:fs";
         const { readFileSync } = await import(fsSpecifier);
         const bytes = readFileSync(new URL("./keyword_matcher_wasm.wasm", import.meta.url));
@@ -289,7 +299,13 @@ export async function runKeywordMatcherStrangler({
   if (engine === "wasm") {
     try {
       const wasm = await wasmLoader();
-      return wasm.searchKeywordDocumentsBatch(documents, resolved, { limit });
+      const matches = wasm.searchKeywordDocumentsBatch(documents, resolved, { limit });
+      console.log("keyword_matcher_wasm:", JSON.stringify({
+        family: familyId,
+        docs: Array.isArray(documents) ? documents.length : 0,
+        hits: matches.length,
+      }));
+      return matches;
     } catch (err) {
       console.warn("keyword_matcher_wasm_fallback:", JSON.stringify({
         family: familyId,

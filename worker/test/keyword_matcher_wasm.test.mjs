@@ -13,6 +13,7 @@ import {
   loadDefaultKeywordMatcherWasm,
   normalizeKeywordMatcherEngine,
   runKeywordMatcherStrangler,
+  shouldUseNodeFsWasmLoader,
 } from "../src/lib/keyword_matcher_wasm.mjs";
 import { searchKeywordFamilyFromD1 } from "../src/lib/search_read_model.mjs";
 
@@ -34,12 +35,15 @@ function sampleDoc(overrides = {}) {
   };
 }
 
-test("wrangler.toml enables non-consequential shadow soak by default", () => {
-  assert.match(WRANGLER_TOML, /^KEYWORD_MATCHER_ENGINE = "shadow"$/m);
+test("wrangler.toml promotes keyword matcher to authoritative wasm with JS fallback", () => {
+  assert.match(WRANGLER_TOML, /^KEYWORD_MATCHER_ENGINE = "wasm"$/m);
   assert.equal(normalizeKeywordMatcherEngine({}), "js");
   assert.equal(normalizeKeywordMatcherEngine({ KEYWORD_MATCHER_ENGINE: "shadow" }), "shadow");
   assert.equal(normalizeKeywordMatcherEngine({ KEYWORD_MATCHER_ENGINE: "wasm" }), "wasm");
   assert.equal(normalizeKeywordMatcherEngine({ KEYWORD_MATCHER_ENGINE: "invalid" }), "js");
+  assert.equal(shouldUseNodeFsWasmLoader({ metaUrl: undefined, proc: { versions: { node: "24.0.0" } } }), false);
+  assert.equal(shouldUseNodeFsWasmLoader({ metaUrl: "https://worker/index.js", proc: { versions: { node: "24.0.0" } } }), false);
+  assert.equal(shouldUseNodeFsWasmLoader({ metaUrl: "file:///app/worker/src/lib/keyword_matcher_wasm.mjs", proc: { versions: { node: "24.0.0" } } }), true);
 });
 
 test("keyword-matcher WASM matches JS oracle across canonical, plural, alias, synonym, and Unicode edge cases", async () => {
