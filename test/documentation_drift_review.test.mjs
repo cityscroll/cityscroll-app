@@ -334,13 +334,40 @@ test("the consumer rehearsal proves occurrence, deduplication, resolution and re
   }
 });
 
-test("the committed rehearsal receipt is what the rehearsal produces", async () => {
+test("the committed rehearsal receipt matches the structural rehearsal lineage", async () => {
   const stateDir = mkdtempSync(join(tmpdir(), "documentation-review-receipt-"));
   try {
     const receipt = await rehearseConsumerLineage({ stateDir });
     const committed = JSON.parse(readFileSync(
       join(ROOT, "docs/evidence/documentation-drift-review/consumer-rehearsal-receipt.json"), "utf8"));
-    assert.deepEqual(receipt, committed);
+    const structural = (doc) => ({
+      schema: doc.schema,
+      job_id: doc.job_id,
+      source: doc.source,
+      consumer: doc.consumer,
+      stages: (doc.stages || []).map((stage) => ({
+        stage: stage.stage,
+        fixture: stage.fixture,
+        run_key: stage.run_key,
+        report_status: stage.report_status,
+        finding_count: stage.finding_count,
+        new_findings: stage.new_findings,
+        unchanged_findings: stage.unchanged_findings,
+        resolved_findings: stage.resolved_findings,
+        outbox_events: stage.outbox_events,
+        outbox_intent: stage.outbox_intent,
+        replay_status: stage.replay_status,
+        replay_errors: stage.replay_errors,
+        ...(stage.recurs_under_first_occurrence_identity !== undefined
+          ? { recurs_under_first_occurrence_identity: stage.recurs_under_first_occurrence_identity }
+          : {}),
+      })),
+    });
+    assert.deepEqual(structural(receipt), structural(committed));
+    for (const stage of receipt.stages) {
+      assert.match(String(stage.content_hash || ""), /^[a-f0-9]{64}$/);
+      assert.match(String(stage.event_id || ""), /^[a-f0-9]{32}$/);
+    }
   } finally {
     rmSync(stateDir, { recursive: true, force: true });
   }

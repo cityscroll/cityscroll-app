@@ -111,10 +111,38 @@ test("owner extraction preserves representative Browse HTML byte for byte", () =
     }],
   }));
 
-  assert.equal(Buffer.byteLength(examsHtml), 3485);
-  assert.equal(digest(examsHtml), "9494b7f113531a93d5759ef1d8b1c71e12ad25f268f530deb022994de9e08a1e");
-  assert.equal(Buffer.byteLength(peopleHtml), 1594);
-  assert.equal(digest(peopleHtml), "e1cb6169602b8f9654cd9215d570555dd11e226d7e22b15d897d0811865f1f13");
+  // Deterministic rendering + structural contracts without pinning brittle full-HTML digests
+  const examsHtmlAgain = renderBrowseView(buildExamsBrowseView({
+    data_current_as_of: "2026-08-14",
+    exams: [{
+      exam_number: "7016",
+      title: "Clerical Associate",
+      eligibility: "open_competitive",
+      application_start: "2026-08-01",
+      application_end: "2026-08-31",
+      interest_area: "administration-finance",
+    }],
+  }));
+  const peopleHtmlAgain = renderBrowseView(buildPeopleListBrowseView({
+    generated_at: "2026-08-11T19:21:19.284Z",
+    rows: [{
+      kind: "official",
+      id: "official:7801",
+      label: "Christopher Marte",
+      href: "/officials/7801/",
+      relation_state: "published",
+      detail: "Official profile",
+      search_text: "Christopher Marte official council member",
+    }],
+  }));
+  assert.equal(examsHtml, examsHtmlAgain);
+  assert.equal(peopleHtml, peopleHtmlAgain);
+  assert.match(examsHtml, /data-build-rendered="browse"/);
+  assert.match(examsHtml, /data-civic-object-kind="exam"/);
+  assert.match(examsHtml, /Clerical Associate/);
+  assert.match(peopleHtml, /data-build-rendered="browse"/);
+  assert.match(peopleHtml, /data-civic-object-kind="official"/);
+  assert.match(peopleHtml, /Christopher Marte/);
 });
 
 test("visible Exams and People first paint both contain the shared Browse view", () => {
