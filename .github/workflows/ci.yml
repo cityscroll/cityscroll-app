@@ -276,7 +276,7 @@ jobs:
   # The matrix owns the hosted test commands; the aggregate below keeps the existing
   # required status context and validates that every expected family produced a receipt.
   unit-family:
-    name: Unit family (${{ matrix.family }})
+    name: Unit family (${{ matrix.family }}${{ matrix.shard_suffix }})
     needs: changes
     if: needs.changes.outputs.unit_full == 'true'
     runs-on: ubuntu-24.04
@@ -284,12 +284,49 @@ jobs:
       fail-fast: false
       matrix:
         family: [static-standards, site-node, contract, worker]
+        shard: [1]
+        include:
+          - family: static-standards
+            shard: 1
+            shard_count: 1
+            shard_suffix: ""
+            timing_id: static-standards
+          - family: site-node
+            shard: 1
+            shard_count: 4
+            shard_suffix: ""
+            timing_id: site-node-1
+          - family: site-node
+            shard: 2
+            shard_count: 4
+            shard_suffix: " shard 2/4"
+            timing_id: site-node-2
+          - family: site-node
+            shard: 3
+            shard_count: 4
+            shard_suffix: " shard 3/4"
+            timing_id: site-node-3
+          - family: site-node
+            shard: 4
+            shard_count: 4
+            shard_suffix: " shard 4/4"
+            timing_id: site-node-4
+          - family: contract
+            shard: 1
+            shard_count: 1
+            shard_suffix: ""
+            timing_id: contract
+          - family: worker
+            shard: 1
+            shard_count: 1
+            shard_suffix: ""
+            timing_id: worker
     steps:
       - name: Start Unit family timer
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/unit-family-${{ matrix.family }}"
-          date +%s > "$RUNNER_TEMP/unit-family-${{ matrix.family }}/started_epoch"
+          mkdir -p "$RUNNER_TEMP/unit-family-${{ matrix.timing_id }}"
+          date +%s > "$RUNNER_TEMP/unit-family-${{ matrix.timing_id }}/started_epoch"
 
       # Each matrix entry gets the same checkout and Node setup before its family-specific
       # commands. Worker dependencies stay scoped to the Worker family, as in the serial job.
@@ -318,7 +355,7 @@ jobs:
       - uses: ./.github/actions/setup-playwright
         if: matrix.family == 'site-node'
       - name: Snapshot temp-dir state before this family's tests
-        run: node tools/check_temp_leaks.mjs snapshot --out "$RUNNER_TEMP/temp-leak-${{ matrix.family }}.json"
+        run: node tools/check_temp_leaks.mjs snapshot --out "$RUNNER_TEMP/temp-leak-${{ matrix.timing_id }}.json"
       - name: Preflight unit-family parity
         if: matrix.family == 'static-standards'
         # Fails when this matrix and the local preflight's declared family list
@@ -572,20 +609,36 @@ jobs:
           CS10_SKIP_LIVE_CANARY: "true"
         # Scoped to test/ — a bare `node --test` also recurses into worker/test/,
         # which needs worker/node_modules (installed in the next step).
-        run: node --test test/*.test.mjs
+        # Sharded 4 ways deterministically (mirroring time-travel.yml) to cut
+        # single-runner wall time from ~16m to ~4m on both PR and merge-queue CI.
+        run: |
+          set -euo pipefail
+          mapfile -t test_files < <(printf '%s\n' test/*.test.mjs | sort)
+          shard_files=()
+          for index in "${!test_files[@]}"; do
+            if (( index % ${{ matrix.shard_count }} == ${{ matrix.shard }} - 1 )); then
+              shard_files+=("${test_files[$index]}")
+            fi
+          done
+          if (( ${#shard_files[@]} == 0 )); then
+            echo "site-node shard ${{ matrix.shard }}/${{ matrix.shard_count }} selected no test files" >&2
+            exit 1
+          fi
+          echo "Running ${#shard_files[@]} of ${#test_files[@]} site-node test files (shard ${{ matrix.shard }}/${{ matrix.shard_count }})"
+          node --test --test-concurrency=2 "${shard_files[@]}"
       - name: Community Board ontology regression gates
-        if: matrix.family == 'site-node'
+        if: matrix.family == 'site-node' && matrix.shard == 1
         # Keep this family named and independently visible in CI as the contract
         # guard for board-local identity, provenance, coverage, rendering, and UI.
         run: node --test test/community_board*.test.mjs test/people_organizations_community_boards.test.mjs
       - name: Resident-read zero-egress architecture gate
-        if: matrix.family == 'site-node'
+        if: matrix.family == 'site-node' && matrix.shard == 1
         run: node tools/no_live_external_reads.mjs --check
       - name: Pages Function Node built-in import gate
-        if: matrix.family == 'site-node'
+        if: matrix.family == 'site-node' && matrix.shard == 1
         run: node tools/check_pages_bundle_node_builtins.mjs
       - name: Citywide address snapshot integrity
-        if: matrix.family == 'site-node'
+        if: matrix.family == 'site-node' && matrix.shard == 1
         run: node tools/build_geocoder_address_index.mjs --check
 
       - name: Site/worker contract tests (drift guard — see docs/drift-inventory.md)
@@ -624,16 +677,16 @@ jobs:
 
       - name: Fail closed on leaked temp directories
         if: always()
-        run: node tools/check_temp_leaks.mjs check --in "$RUNNER_TEMP/temp-leak-${{ matrix.family }}.json" --label "${{ matrix.family }}"
+        run: node tools/check_temp_leaks.mjs check --in "$RUNNER_TEMP/temp-leak-${{ matrix.timing_id }}.json" --label "${{ matrix.timing_id }}"
 
       - name: Write Unit family timing receipt
         if: always()
         run: |
           set -euo pipefail
-          family_dir="$RUNNER_TEMP/unit-family-${{ matrix.family }}"
+          family_dir="$RUNNER_TEMP/unit-family-${{ matrix.timing_id }}"
           started_epoch="$(<"$family_dir/started_epoch")"
           finished_epoch="$(date +%s)"
-          python3 - "$family_dir/${{ matrix.family }}.timing.json" "$started_epoch" "$finished_epoch" <<'PY'
+          python3 - "$family_dir/${{ matrix.timing_id }}.timing.json" "$started_epoch" "$finished_epoch" <<'PY'
           import json
           import sys
 
@@ -653,8 +706,8 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: unit-family-${{ matrix.family }}-timing-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/unit-family-${{ matrix.family }}/${{ matrix.family }}.timing.json
+          name: unit-family-${{ matrix.timing_id }}-timing-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/unit-family-${{ matrix.timing_id }}/${{ matrix.timing_id }}.timing.json
           if-no-files-found: error
           retention-days: 1
 
@@ -735,7 +788,15 @@ jobs:
           import pathlib
           import statistics
 
-          expected = {"static-standards", "site-node", "contract", "worker"}
+          expected = {
+              "static-standards",
+              "site-node-1",
+              "site-node-2",
+              "site-node-3",
+              "site-node-4",
+              "contract",
+              "worker",
+          }
           receipts = sorted(pathlib.Path("unit-family-timings").glob("*.timing.json"))
           parsed = [json.loads(path.read_text(encoding="utf-8")) for path in receipts]
           actual = {item.get("family") for item in parsed}
