@@ -95,7 +95,7 @@ test("positive proof recomputes the real IBO corpus and matches the deterministi
   assert.equal(result.receipt.schema, SOURCE_VINTAGE_AUDIT_SCHEMA);
   assert.deepEqual(result.receipt.source_identity, {
     publisher: "New York City Independent Budget Office",
-    source_page_url: "https://ns2.ibo.nyc.ny.us/fiscalhistory.html",
+    source_page_url: "https://www.ibo.nyc.gov/content/data-center",
     workbook_ids: ["ibo_agency_expenditures", "ibo_full_time_positions"],
   });
   assert.deepEqual(result.measured, {

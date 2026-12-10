@@ -1,7 +1,12 @@
 {
   "schema": "cityscroll.ibo_fiscal_history_source_manifest.v1",
   "publisher": "New York City Independent Budget Office",
-  "source_page_url": "https://ns2.ibo.nyc.ny.us/fiscalhistory.html",
+  "source_page_url": "https://www.ibo.nyc.gov/content/data-center",
+  "relocation": {
+    "observed_on": "2026-12-10",
+    "previous_source_page_url": "https://ns2.ibo.nyc.ny.us/fiscalhistory.html",
+    "note": "The previous host returned 403 for the fiscal-history page and 404 for the workbook paths. The checkpoint hashes below are the 2026-08-27 retrieval. The files at the current download URLs did not match those hashes when checked on 2026-12-10, so this manifest still describes the last verified workbooks."
+  },
   "retrieval_timestamp": "2026-08-27T17:59:48Z",
   "publisher_vintage": "FY2022",
   "identity_policy": {
@@ -15,8 +20,9 @@
       "id": "ibo_agency_expenditures",
       "title": "Agency Expenditures",
       "path": "AgencyExpenditures.xlsx",
-      "canonical_download_url": "https://ns2.ibo.nyc.ny.us/RevenueSpending/AgencyExpenditures.xlsx",
-      "published_link_url": "https://www.ibo.nyc.ny.us/RevenueSpending/AgencyExpenditures.xlsx",
+      "canonical_download_url": "https://www.ibo.nyc.gov/assets/ibo/downloads/pdf/fiscal-history/data-fiscal-history/agency-expenditures.xlsx",
+      "published_link_url": "https://www.ibo.nyc.gov/assets/ibo/downloads/pdf/fiscal-history/data-fiscal-history/agency-expenditures.xlsx",
+      "checkpoint_download_url": "https://ns2.ibo.nyc.ny.us/RevenueSpending/AgencyExpenditures.xlsx",
       "publisher_vintage": "FY2022",
       "publisher_update_note": "The workbook is the FY2022 file linked by the IBO Fiscal History page; IBO announced the FY2022 table update on 2023-06-04.",
       "publisher_file_last_modified": "2023-04-24T13:56:13Z",
@@ -52,8 +58,9 @@
       "id": "ibo_full_time_positions",
       "title": "Actual Full-Time Positions",
       "path": "FullTimePositions.xlsx",
-      "canonical_download_url": "https://ns2.ibo.nyc.ny.us/RevenueSpending/FullTimePositions.xlsx",
-      "published_link_url": "https://www.ibo.nyc.ny.us/RevenueSpending/FullTimePositions.xlsx",
+      "canonical_download_url": "https://www.ibo.nyc.gov/assets/ibo/downloads/pdf/fiscal-history/data-fiscal-history/actual-full-time-positions.xlsx",
+      "published_link_url": "https://www.ibo.nyc.gov/assets/ibo/downloads/pdf/fiscal-history/data-fiscal-history/actual-full-time-positions.xlsx",
+      "checkpoint_download_url": "https://ns2.ibo.nyc.ny.us/RevenueSpending/FullTimePositions.xlsx",
       "publisher_vintage": "FY2022",
       "publisher_update_note": "The workbook is the FY2022 file linked by the IBO Fiscal History page; IBO announced the FY2022 table update on 2023-06-04.",
       "publisher_file_last_modified": "2023-04-24T13:58:10Z",

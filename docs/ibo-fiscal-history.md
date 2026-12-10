@@ -1,15 +1,15 @@
 # IBO fiscal-history source contract
 
-This warehouse source retains the two Excel files linked from IBO's [New York City Fiscal History](https://ns2.ibo.nyc.ny.us/fiscalhistory.html) page. The page describes the files as Excel data tables for spending and staffing. The direct files are checkpointed under `warehouse/sources/ibo-fiscal-history/`; their hashes, retrieval timestamp, and source metadata are in `source_manifest.json`.
+This warehouse source retains the two Excel files linked from the Independent Budget Office fiscal-history tables. The office now publishes those tables from its [data center](https://www.ibo.nyc.gov/content/data-center). The direct files are checkpointed under `warehouse/sources/ibo-fiscal-history/`; their hashes, retrieval timestamp, and source metadata are in `source_manifest.json`.
 
 ## Publisher artifacts
 
 | Workbook | Canonical download | Vintage and coverage | Selected sheet | Publisher unit / definition |
 | --- | --- | --- | --- | --- |
-| Agency Expenditures | `https://ns2.ibo.nyc.ny.us/RevenueSpending/AgencyExpenditures.xlsx` | FY1980–FY2022; the IBO FY2022 update was announced June 4, 2023 | `In $000's` (the workbook also contains `DETAIL`) | Thousands of US dollars; Personal Services, Other Than Personal Services, intra-city deduction, prior-year adjustments, and total department expenditures |
-| Actual Full-Time Positions | `https://ns2.ibo.nyc.ny.us/RevenueSpending/FullTimePositions.xlsx` | FY1980–FY2022; the IBO FY2022 update was announced June 4, 2023 | `ALL FUNDS` | Actual full-time positions reported as of June 30 for each year |
+| Agency Expenditures | `https://www.ibo.nyc.gov/assets/ibo/downloads/pdf/fiscal-history/data-fiscal-history/agency-expenditures.xlsx` | FY1980–FY2022 in the checkpoint; the publisher file checked on 2026-12-10 does not match that checkpoint | `In $000's` (the workbook also contains `DETAIL`) | Thousands of US dollars; Personal Services, Other Than Personal Services, intra-city deduction, prior-year adjustments, and total department expenditures |
+| Actual Full-Time Positions | `https://www.ibo.nyc.gov/assets/ibo/downloads/pdf/fiscal-history/data-fiscal-history/actual-full-time-positions.xlsx` | FY1980–FY2022 in the checkpoint; the publisher file checked on 2026-12-10 does not match that checkpoint | `ALL FUNDS` | Actual full-time positions reported as of June 30 for each year |
 
-The legacy `www.ibo.nyc.ny.us` hyperlinks are retained in the manifest as `published_link_url`. As retrieved on 2026-08-27, those hyperlinks redirected to the IBO content shell while the `ns2` URLs served the XLSX bytes. The `ns2` URL is therefore the checkpoint's canonical download URL.
+On 2026-12-10 the previous page `https://ns2.ibo.nyc.ny.us/fiscalhistory.html` returned 403, and the previous workbook paths on that host returned 404. The same paths on `www.ibo.nyc.ny.us` redirected to the office homepage. The data center lists the two workbooks at the URLs above. Those current files do not match the checkpoint hashes from the 2026-08-27 retrieval, so the served series remains that last verified release. The manifest keeps the old download URLs as `checkpoint_download_url`.
 
 New York City's fiscal year begins July 1 and ends June 30; the year label is the calendar year in which it ends. The current workbook files stop at FY2022. No FY2023 or later number is inferred.
 
@@ -17,13 +17,13 @@ New York City's fiscal year begins July 1 and ends June 30; the year label is th
 
 The selected expenditure sheet is explicitly named `In $000's`, so `value` in the materialization is in `USD_thousands`. `value_in_usd` is a derived convenience value and carries an explicit factor of 1,000 plus a `derived_explicit_conversion` status. The raw cell spelling is retained for auditability.
 
-Each ordinary agency block has five publisher rows: `Personal Services`, `Other Than Personal Services`, `less: intra-city`, `prior year adjustments`, and `TOTAL DEPT.`. IBO's [fiscal-history methodology note](https://www.ibo.nyc.ny.us/iboreports/CityRevenueandSpending.pdf) describes Personal Services as wages and salaries of agency employees and OTPS as other expenses, including contractual labor. It also explains that agency totals net intra-city funds and prior-year adjustments. The materialization retains all five rows; it does not recompute the publisher's total from PS and OTPS.
+Each ordinary agency block has five publisher rows: `Personal Services`, `Other Than Personal Services`, `less: intra-city`, `prior year adjustments`, and `TOTAL DEPT.`. The office's fiscal-history methodology note describes Personal Services as wages and salaries of agency employees and OTPS as other expenses, including contractual labor. It also explains that agency totals net intra-city funds and prior-year adjustments. The materialization retains all five rows; it does not recompute the publisher's total from PS and OTPS. The previous methodology-note URL now redirects to the office homepage, so this description follows the checkpointed workbook notes rather than a live download.
 
 The final `Citywide` block is retained as `citywide_reconciliation` records, including `Total Citywide Expenditures`, `Interfund Agreements`, and `Total Citywide Expenditures, less Interfund Agreements`. The receipt compares the sum of ordinary `TOTAL DEPT.` rows with the publisher citywide total. Citywide records are not assigned a canonical agency.
 
 ## Staffing semantics
 
-The staffing workbook's title is `Actual Full-Time Positions`, its cell A2 says `(reported as of June 30th for each year)`, and its source note names the Office of Management and Budget. This is a point-in-time fiscal-year-end positions measure, not an annual average. It is not relabeled as active employees or authorized positions: the workbook does not establish either of those meanings. IBO's [fiscal-history methodology note](https://www.ibo.nyc.ny.us/iboreports/CityRevenueandSpending.pdf) says part-time and seasonal workers are not shown, and warns that Personal Services expenditures can include them, so staffing and PS are not treated as interchangeable denominators.
+The staffing workbook's title is `Actual Full-Time Positions`, its cell A2 says `(reported as of June 30th for each year)`, and its source note names the Office of Management and Budget. This is a point-in-time fiscal-year-end positions measure, not an annual average. It is not relabeled as active employees or authorized positions: the workbook does not establish either of those meanings. The same methodology note says part-time and seasonal workers are not shown, and warns that Personal Services expenditures can include them, so staffing and PS are not treated as interchangeable denominators.
 
 The staffing rows include components such as DOE pedagogical/non-pedagogical, Police uniform/civilian/transit/housing, Fire uniform/civilian/EMS, Correction uniform/civilian, and Sanitation uniform/civilian. Those source rows remain separate. The ingestion does not silently merge them into a parent agency or sum overlapping components. The publisher's `Total` row is retained as the staffing reconciliation measure.
 
