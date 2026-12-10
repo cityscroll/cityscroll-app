@@ -364,6 +364,7 @@
     "site/interpret_preview.mjs",
     "site/investigation_comparative_signal.mjs",
     "site/json_prefer_worker.mjs",
+    "site/keyword_matcher_wasm.mjs",
     "site/keyword_matcher.mjs",
     "site/keyword_search_index_shards.mjs",
     "site/land_action_procedure_resolution.mjs",
