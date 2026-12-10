@@ -4940,7 +4940,21 @@ select {
   display: block;
 }
 /* MapLibre's compact attribution control is 24px by default. Keep its
-   disclosure target usable when the enhanced map is active on touch screens. */
+   disclosure target usable when the enhanced map is active on touch screens,
+   and reserve matching right-side space so the 44px button never overlaps
+   attribution links or overflows narrow mobile viewports. */
+.near-map-enhanced .maplibregl-ctrl-attrib.maplibregl-compact {
+  min-height: var(--control-min-size);
+  max-width: calc(100% - 20px);
+  box-sizing: border-box;
+}
+.near-map-enhanced .maplibregl-ctrl-attrib.maplibregl-compact-show {
+  display: flex;
+  align-items: center;
+  padding: 6px calc(var(--control-min-size) + 8px) 6px 12px;
+  line-height: 1.3;
+  white-space: normal;
+}
 .near-map-enhanced .maplibregl-ctrl-attrib-button {
   width: var(--control-min-size) !important;
   height: var(--control-min-size) !important;

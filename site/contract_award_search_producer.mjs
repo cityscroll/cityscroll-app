@@ -71,11 +71,26 @@ function browseRecord(row, pin) {
   });
 }
 
+function formatContractAmount(value) {
+  const raw = cleanSearchText(value, 80);
+  if (!raw) return null;
+  if (raw.startsWith("$")) return raw;
+  const cleaned = raw.replaceAll(",", "");
+  if (/^\d+(?:\.\d{1,2})?$/.test(cleaned)) {
+    const num = Number(cleaned);
+    if (Number.isFinite(num) && num > 0) {
+      const hasCents = cleaned.includes(".") && !/\.00?$/.test(cleaned);
+      return `$${num.toLocaleString("en-US", hasCents ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : { maximumFractionDigits: 0 })}`;
+    }
+  }
+  return raw;
+}
+
 function summaryFor(row) {
   const parts = [
     cleanSearchText(row?.agency_name, 240),
     cleanSearchText(row?.vendor_name, 240),
-    cleanSearchText(row?.contract_amount, 80),
+    formatContractAmount(row?.contract_amount),
   ].filter(Boolean);
   return parts.length ? parts.join(" · ") : null;
 }

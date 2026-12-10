@@ -202,6 +202,10 @@ function previewRecordCard(record) {
  * results panel before the exact-results block, so its scope label is read
  * before any exact result. An empty section model renders nothing.
  */
+export function broaderDistrictCountLabel(count) {
+  return count === 1 ? "1 record in this district" : `${count} ${BROADER_DISTRICT_GROUP_LABEL}`;
+}
+
 export function renderNearYouBroaderDistrictsHtml(section) {
   if (!section?.districts?.length) return "";
   const groups = section.districts.map((district) => {
@@ -210,7 +214,7 @@ export function renderNearYouBroaderDistrictsHtml(section) {
       : "";
     return `<div class="near-broader-district" data-broader-district="${esc(district.id)}" data-broader-district-key="${esc(district.key)}">
       <h3 class="near-broader-district-heading">${esc(district.label)} <span class="near-geo-broader-label">${esc(BROADER_DISTRICT_SCOPE_LABEL)}</span></h3>
-      <p class="near-broader-district-count">${esc(`${district.count} ${BROADER_DISTRICT_GROUP_LABEL}`)}</p>
+      <p class="near-broader-district-count">${esc(broaderDistrictCountLabel(district.count))}</p>
       <ol class="near-records">${district.records.map(previewRecordCard).join("")}</ol>
       ${openAll}
     </div>`;

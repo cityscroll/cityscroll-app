@@ -151,32 +151,64 @@ export function nearYouAppearanceReason(record = {}) {
 
 function dateLabel(value) {
   if (!value) return null;
-  const date = new Date(value);
+  const raw = String(value).trim();
+  // A date-only value or naive NYC civil timestamp keeps its calendar day in UTC
+  // so UTC Workers never shift an evening meeting into the next day.
+  const calendarDayMatch = /^(\d{4}-\d{2}-\d{2})(?:$|[T ]\d{1,2}:\d{2}(?::\d{2}(?:\.\d+)?)?$)/.exec(raw);
+  if (calendarDayMatch) {
+    const dayDate = new Date(`${calendarDayMatch[1]}T00:00:00Z`);
+    if (!Number.isNaN(dayDate.getTime())) {
+      return new Intl.DateTimeFormat("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+        timeZone: "UTC",
+      }).format(dayDate);
+    }
+  }
+  const date = new Date(raw);
   if (Number.isNaN(date.getTime())) return inspectText(value, 40);
-  // A date-only value is a calendar day (parsed as UTC midnight); read it back in
-  // UTC so it never shows as the day before west of UTC.
-  const calendarDay = /^\d{4}-\d{2}-\d{2}$/.test(String(value).trim());
-  // determinism-lint: allow timezone — published dates render in the reader's zone.
+  // determinism-lint: allow timezone — published instants render in New York civil time.
   return new Intl.DateTimeFormat("en-US", {
     month: "short",
     day: "numeric",
     year: "numeric",
-    ...(calendarDay ? { timeZone: "UTC" } : {}),
+    timeZone: "America/New_York",
   }).format(date);
 }
 
-/** Clock time (HH:mm, America/New_York) when the source value carries a time. */
+function formatCivil12Hour(hour24, minute) {
+  const period = hour24 >= 12 ? "PM" : "AM";
+  const hour12 = hour24 % 12 === 0 ? 12 : hour24 % 12;
+  return `${hour12}:${String(minute).padStart(2, "0")} ${period}`;
+}
+
+/** Clock time (h:mm AM/PM, America/New_York) when the source value carries a time. */
 export function nearYouEventTimeLabel(value) {
-  if (!value || !/[T ]\d{1,2}:\d{2}/.test(String(value))) return null;
-  const date = new Date(value);
+  if (!value) return null;
+  const raw = String(value).trim();
+  const clockMatch = /[T ](\d{1,2}):(\d{2})/.exec(raw);
+  if (!clockMatch) return null;
+  // Naive timestamps without an explicit offset already represent New York civil
+  // wall-clock time; read their hour/minute directly so UTC Workers never shift
+  // e.g. 10:00 AM backwards by 5 hours into 05:00.
+  if (!/(?:Z|[+-]\d{2}:?\d{2})$/i.test(raw)) {
+    const hour = Number(clockMatch[1]);
+    const minute = Number(clockMatch[2]);
+    if (Number.isInteger(hour) && Number.isInteger(minute) && hour >= 0 && hour <= 23 && minute >= 0 && minute <= 59) {
+      return formatCivil12Hour(hour, minute);
+    }
+    return null;
+  }
+  const date = new Date(raw);
   if (Number.isNaN(date.getTime())) return null;
   // determinism-lint: allow timezone — event clocks publish in New York civil time.
-  return new Intl.DateTimeFormat("en-GB", {
+  return new Intl.DateTimeFormat("en-US", {
     timeZone: "America/New_York",
-    hour: "2-digit",
+    hour: "numeric",
     minute: "2-digit",
-    hour12: false,
-  }).format(date);
+    hour12: true,
+  }).format(date).replace(/\u202f/g, " ");
 }
 
 function isoDay(value) {
