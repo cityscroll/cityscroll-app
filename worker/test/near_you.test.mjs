@@ -210,6 +210,16 @@ test("Near You CSP connect-src allows first-party RUM and analytics delivery", a
     true,
     "connect-src must allow analytics delivery to api.cityscroll.org",
   );
+  assert.match(
+    csp,
+    /script-src[^;]*https:\/\/static\.cloudflareinsights\.com/,
+    "script-src must allow Cloudflare Web Analytics beacon",
+  );
+  assert.equal(
+    connectSrcAllows(csp, "https://cloudflareinsights.com/cdn-cgi/rum"),
+    true,
+    "connect-src must allow Cloudflare Web Analytics RUM delivery",
+  );
   // Basemap tiles stay allowed; omitting cartocdn is a separate map concern.
   assert.equal(
     connectSrcAllows(csp, "https://a.basemaps.cartocdn.com/light_all/1/0/0.png"),
