@@ -43,7 +43,7 @@ while IFS= read -r declared; do
   # a pathspec that matches nothing as an error, so only add a declared path when
   # it is actually present.
   [ -e "$declared" ] && paths+=("$declared")
-done < <(node "$SCRIPT_DIR/../ops/first-class-refresh/rebuild-committed-read-models.mjs" --published-paths)
+done < <(node "$SCRIPT_DIR/../ops/first-class-refresh/rebuild-committed-read-models.mjs" --published-paths --exclude-r2-retired)
 if [ "${#paths[@]}" -eq 0 ]; then
   echo "none of the paths the refresh publishes exist in this checkout." >&2
   exit 1

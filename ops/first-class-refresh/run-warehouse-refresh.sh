@@ -142,9 +142,11 @@ if [ "$rebuild_status" -ne 0 ]; then
   echo "the rebuild reported one or more problems; see .artifacts/first-class-rebuild-receipt.json. Publishing whatever it did rebuild cleanly." >&2
 fi
 
-# Optionally publish R2-backed datasets BEFORE Git staging so datasets marked
-# git_commit=false in r2-data-plane-datasets.json are only omitted from Git
-# commits after their immutable R2 release and production channel flip succeed.
+# Publish R2-backed datasets BEFORE Git staging. Members of a proved release
+# group stay out of the Git commit even when this run's publication fails:
+# the active group remains the last one that promoted, and the publisher
+# writes a failure receipt. Datasets outside a proved group still fall back
+# to a Git commit when their own publication fails.
 #
 # This host is the one production-channel writer. The publisher refuses a
 # remote production write that does not name its writer, and holds an exclusive
@@ -160,7 +162,6 @@ fi
 #                                 leave group members to the group). Staging and activation on.
 #   CITYSCROLL_R2_STAGE_GROUPS / CITYSCROLL_R2_ACTIVATE_GROUPS = 0 or 1 in the
 #                                 environment override the file for one run.
-r2_published=0
 if [ -n "${CITYSCROLL_R2_PUBLISH_BUCKET:-}" ]; then
   export CITYSCROLL_R2_PRODUCTION_WRITER="${CITYSCROLL_R2_PRODUCTION_WRITER:-mini-warehouse-refresh}"
   r2_args=(
@@ -196,7 +197,7 @@ if [ -n "${CITYSCROLL_R2_PUBLISH_BUCKET:-}" ]; then
       fi
     fi
     if [ "$group_status" -ne 0 ]; then
-      echo "R2 release-group publication exited $group_status; the active group is unchanged and staged work is kept for retry." >&2
+      echo "R2 release-group publication exited $group_status; the active group is unchanged. Retired paths stay out of Git; the last promoted group remains active." >&2
       if [ "$rebuild_status" -eq 0 ]; then
         rebuild_status="$group_status"
       fi
@@ -206,10 +207,8 @@ if [ -n "${CITYSCROLL_R2_PUBLISH_BUCKET:-}" ]; then
   node tools/publish_data_release.mjs "${r2_args[@]}" ${group_extra_flags[@]+"${group_extra_flags[@]}"}
   r2_status=$?
   set -e
-  if [ "$r2_status" -eq 0 ]; then
-    r2_published=1
-  else
-    echo "R2 data-plane publication exited $r2_status; retaining Git commits for R2-backed datasets." >&2
+  if [ "$r2_status" -ne 0 ]; then
+    echo "R2 data-plane publication exited $r2_status. Retired paths stay out of Git. Datasets outside a proved release group keep their Git commits." >&2
     if [ "$rebuild_status" -eq 0 ]; then
       rebuild_status="$r2_status"
     fi
@@ -218,10 +217,7 @@ fi
 
 # The registry beside this script names the paths the refresh publishes as well
 # as the read models it rebuilds, so both halves stage the same list.
-published_path_extra_flags=()
-if [ "$r2_published" -eq 1 ]; then
-  published_path_extra_flags+=(--exclude-r2-retired)
-fi
+published_path_extra_flags=(--exclude-r2-retired)
 commit_paths=()
 while IFS= read -r declared; do
   [ -n "$declared" ] || continue

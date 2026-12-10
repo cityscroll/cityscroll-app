@@ -94,6 +94,34 @@ export function r2GitRetiredPaths(r2Registry) {
   return retired;
 }
 
+export function releaseGroupMemberIds(r2Registry) {
+  const ids = new Set();
+  for (const group of Object.values(r2Registry?.release_groups || {})) {
+    for (const member of group?.members || []) {
+      if (member?.dataset_id) ids.add(member.dataset_id);
+    }
+  }
+  return ids;
+}
+
+// Additions and modifications only. A deletion of a retired path is the later
+// file removal, and the caller must not pass those paths in.
+export function retiredPathViolations(changedPaths, r2Registry) {
+  const retired = r2GitRetiredPaths(r2Registry);
+  const violations = [];
+  for (const raw of changedPaths || []) {
+    const file = String(raw).replace(/^\/+/, "");
+    if (!file) continue;
+    for (const rel of retired) {
+      if (file === rel || file.startsWith(`${rel}/`)) {
+        violations.push({ path: file, retired: rel });
+        break;
+      }
+    }
+  }
+  return violations;
+}
+
 // A dataset may stop being committed to Git only while nothing else in the
 // repository reads it. The committed read models and their freshness gates are
 // re-derived in continuous integration from the tracked copy of each input, and
@@ -120,9 +148,15 @@ export function retiredDatasetReaders(r2Registry, { root = ROOT, files = null } 
   const candidates = (files ?? trackedFiles(root)).filter(
     (file) => READER_SCAN_EXTENSIONS.test(file) && !READER_SCAN_EXCLUDED.test(file),
   );
+  const excused = releaseGroupMemberIds(r2Registry);
   const violations = [];
   for (const entry of r2Registry?.datasets || []) {
     if (entry?.git_commit !== false) continue;
+    // A proved release group is read as one immutable cohort. Continuous
+    // integration rebuilds its derived outputs from committed sources before
+    // comparing them, so a tracked copy that stops advancing does not make
+    // that check disagree. Every other dataset keeps this guard.
+    if (excused.has(entry.dataset_id)) continue;
     const owners = new Set(entry.owner_files || []);
     const names = new Set(
       (entry.paths || []).map((rel) => String(rel).replace(/\/+$/, "").split("/").pop().replace(/\.json$/, "")).filter(Boolean),
@@ -146,17 +180,21 @@ export function retiredDatasetReaders(r2Registry, { root = ROOT, files = null } 
 // keep its Git commits: once the tracked copy stops advancing, the next Pages
 // deploy fails as soon as the copy passes its hard maximum age, whatever the
 // served release says. A gate set to `report_only` records the surface without
-// failing the build, so it does not need the tracked copy to advance. Lift this
-// rule only together with a gate that reads the served release's vintage.
+// failing the build, so it does not need the tracked copy to advance. A member
+// of a proved release group is the exception: the Pages build passes the served
+// group's vintage into that report, and a fetch that finds nothing leaves the
+// tracked vintage in place.
 export function retiredDatasetsGatedOnTrackedCopy(r2Registry, sourceContracts) {
   const gated = new Map();
   for (const artifact of sourceContracts?.first_class_artifacts || []) {
     if (artifact?.production_freshness_gate === "report_only" || !artifact?.public_artifact_path) continue;
     gated.set(String(artifact.public_artifact_path).replace(/^\/+/, ""), artifact.id);
   }
+  const excused = releaseGroupMemberIds(r2Registry);
   const violations = [];
   for (const entry of r2Registry?.datasets || []) {
     if (entry?.git_commit !== false) continue;
+    if (excused.has(entry.dataset_id)) continue;
     for (const rel of entry.paths || []) {
       const clean = String(rel || "").replace(/^\/+/, "").replace(/\/+$/, "");
       const gateId = gated.get(clean);

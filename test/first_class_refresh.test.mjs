@@ -16,6 +16,7 @@ import {
   selectedArtifactsForRun,
   validateFirstClassRefreshContracts,
 } from "../tools/first_class_refresh.mjs";
+import { collectServedVintages, servedVintageOverrides } from "../tools/procurement_group_vintage.mjs";
 import { withTempDir, withTempDirSync } from "../tools/lib/with_temp_dir.mjs";
 import { wallClockISOString } from "./helpers/test_clock.mjs";
 
@@ -615,11 +616,102 @@ test("sharded shared meeting index still counts population through rows", async 
   });
 });
 
+test("a served vintage keeps a release-group artifact fresh when the tracked copy is old", () => {
+  withTempDirSync("served-vintage", (root) => {
+    const definition = artifact("contracts-award-links", "site/data/money_award_links.json");
+    definition.hard_maximum_age_hours = 36;
+    definition.warning_age_hours = 24;
+    definition.population_fields = ["links"];
+    const file = join(root, definition.public_artifact_path);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, JSON.stringify({ generated_at: "2026-01-01T00:00:00.000Z", links: [1] }));
+    const now = "2026-12-10T12:00:00.000Z";
+    const registry = { first_class_artifacts: [definition] };
+    const stale = buildFirstClassFreshnessReport(registry, { root, now });
+    assert.equal(stale.surfaces[0].freshness_state, "stale");
+    const fresh = buildFirstClassFreshnessReport(registry, {
+      root,
+      now,
+      servedVintages: { "contracts-award-links": "2026-12-10T05:00:00.000Z" },
+    });
+    assert.equal(fresh.surfaces[0].freshness_state, "fresh");
+    assert.equal(fresh.surfaces[0].source_vintage, "2026-12-10T05:00:00.000Z");
+    assert.equal(fresh.surfaces[0].population_count, 1);
+    writeFileSync(file, "not json");
+    const unreadable = buildFirstClassFreshnessReport(registry, {
+      root,
+      now,
+      servedVintages: { "contracts-award-links": "2026-12-10T05:00:00.000Z" },
+    });
+    assert.equal(unreadable.surfaces[0].freshness_state, "unavailable");
+    assert.equal(unreadable.surfaces[0].population_count, null);
+  });
+});
+
+test("served vintage overrides use only retired release-group members and never fetch when none are retired", async () => {
+  const registry = {
+    release_groups: {
+      procurement: {
+        members: [
+          { dataset_id: "money-award-links", source_policy_id: "contracts-award-links" },
+          { dataset_id: "shared-procurement-read-model", source_policy_id: "contracts-procurement-rows" },
+        ],
+      },
+    },
+    datasets: [
+      { dataset_id: "money-award-links", git_commit: false },
+      { dataset_id: "shared-procurement-read-model", git_commit: false },
+      { dataset_id: "open-notice-document-listings", git_commit: true },
+    ],
+  };
+  const view = {
+    members: [
+      { dataset_id: "money-award-links", observed_at: "2026-12-10T05:47:41.000Z" },
+      { dataset_id: "shared-procurement-read-model", observed_at: "2026-12-10T05:47:00.000Z" },
+      { dataset_id: "open-notice-document-listings", observed_at: "2026-12-10T05:47:41.000Z" },
+      { dataset_id: "money-award-links", observed_at: "not-a-time" },
+    ],
+  };
+  assert.deepEqual(servedVintageOverrides(view, registry), {
+    "contracts-award-links": "2026-12-10T05:47:41.000Z",
+    "contracts-procurement-rows": "2026-12-10T05:47:00.000Z",
+  });
+  const calls = [];
+  const quiet = await collectServedVintages({
+    r2Registry: { datasets: [{ dataset_id: "kept", git_commit: true }], release_groups: {} },
+    fetchImpl: async () => { calls.push("fetch"); throw new Error("no network"); },
+  });
+  assert.equal(calls.length, 0);
+  assert.deepEqual(quiet.overrides, {});
+  const failed = await collectServedVintages({
+    r2Registry: registry,
+    fetchImpl: async () => { throw new Error("unreachable"); },
+  });
+  assert.equal(failed.fetched, false);
+  assert.deepEqual(failed.overrides, {});
+  const fetched = await collectServedVintages({
+    r2Registry: registry,
+    origin: "https://api.cityscroll.org",
+    fetchImpl: async (url) => {
+      calls.push(url);
+      if (String(url).endsWith("/head.json")) {
+        return { ok: true, json: async () => ({ group_id: "g1", descriptor_path: "/data/releases/procurement/g1/descriptor.json" }) };
+      }
+      return { ok: true, json: async () => view };
+    },
+  });
+  assert.equal(fetched.fetched, true);
+  assert.equal(fetched.overrides["contracts-award-links"], "2026-12-10T05:47:41.000Z");
+  assert.ok(calls.some((url) => String(url).endsWith("/head.json")));
+});
+
 test("production build emits and retains the first-class freshness proof", () => {
   const build = readFileSync(new URL("../tools/build_cloudflare_pages.mjs", import.meta.url), "utf8");
   assert.match(build, /first_class_refresh\.mjs/);
   assert.match(build, /--run-due/);
   assert.match(build, /--check-production/);
+  assert.match(build, /procurement_group_vintage\.mjs/);
+  assert.match(build, /--served-vintages/);
   assert.match(build, /mergeResidentSnapshotRefreshEvidence/);
   const workflow = readFileSync(new URL("../.github/workflows/deploy-cloudflare-pages.yml", import.meta.url), "utf8");
   assert.match(workflow, /first-class-refresh-plan\.json/);

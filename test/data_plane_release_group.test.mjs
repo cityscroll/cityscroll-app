@@ -281,6 +281,28 @@ test("inputs that fail identity, freshness, coverage or one-run checks are refus
   } finally { s.done(); }
 });
 
+test("a refused group rollback through the publisher CLI writes the failure receipt and exits 1", () => {
+  const s = scratch();
+  try {
+    const receiptOut = path.join(s.dir, "receipt.json");
+    const result = spawnSync(process.execPath, [
+      path.join(REPO, "tools/publish_data_release.mjs"),
+      "--store-dir", path.join(s.dir, "store"),
+      "--channel", "staging",
+      "--rollback-group", "procurement",
+      "--receipt-out", receiptOut,
+      "--lock-dir", path.join(s.dir, "locks"),
+    ], { encoding: "utf8", cwd: REPO });
+    assert.equal(result.status, 1, result.stderr);
+    assert.doesNotMatch(result.stderr, /GroupReleaseError/);
+    const receipt = JSON.parse(readFileSync(receiptOut, "utf8"));
+    assert.equal(receipt.status, "failed");
+    assert.equal(receipt.failure_code, "no_target");
+    assert.equal(receipt.active_group_id_unchanged, null);
+    assert.match(result.stdout, /"status": "failed"/);
+  } finally { s.done(); }
+});
+
 test("a refused promotion keeps the active group and records a failure receipt", async () => {
   const s = scratch();
   try {

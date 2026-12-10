@@ -170,6 +170,21 @@ function artifactSource(root, artifact) {
   }
 }
 
+function effectiveArtifactSource(root, artifact, servedVintages) {
+  const source = artifactSource(root, artifact);
+  const table = servedVintages && typeof servedVintages === "object" && !Array.isArray(servedVintages)
+    ? servedVintages
+    : null;
+  const override = table ? table[artifact.id] : undefined;
+  const servedVintage = typeof override === "string" && validInstant(override) ? override : null;
+  return {
+    payload: source.payload,
+    vintage: servedVintage || source.vintage,
+    population: source.population,
+    servedVintage,
+  };
+}
+
 export function discoverFirstClassArtifactPaths(root = ROOT) {
   const paths = new Set(Object.values(BROWSE_FACETS).map((facet) => sitePath(facet.dataPath)));
   for (const path of DISCOVERED_DERIVED_ARTIFACTS) paths.add(sitePath(path));
@@ -410,7 +425,7 @@ export function buildFirstClassFreshnessReport(registry, options = {}) {
   const healthBySource = new Map((options.observations?.observations || []).map((row) => [row.source_id, row.health?.status]));
   const failed = failedSources(options.refreshReceipt);
   const surfaces = (registry?.first_class_artifacts || []).map((artifact) => {
-    const source = artifactSource(root, artifact);
+    const source = effectiveArtifactSource(root, artifact, options.servedVintages);
     const ageHours = source.vintage == null ? null : (Date.parse(now) - Date.parse(source.vintage)) / 3_600_000;
     const sourceHealth = healthBySource.get(artifact.source_contract_id) || "UNKNOWN";
     let freshnessState = "unavailable";
@@ -421,6 +436,8 @@ export function buildFirstClassFreshnessReport(registry, options = {}) {
       } else {
         freshnessState = source.population === 0 ? "fresh_empty" : "fresh";
       }
+    } else if (source.servedVintage && source.population == null) {
+      freshnessState = "unavailable";
     } else if (source.vintage != null) {
       freshnessState = "stale";
     }
@@ -813,10 +830,14 @@ function main(argv = process.argv.slice(2)) {
       ? readJson(join(root, "site/data/source_health_observations.json")) : null;
     const receiptPath = resolve(root, option(argv, "--receipt", relative(root, RECEIPT_PATH)));
     if (!refreshReceipt && existsSync(receiptPath)) refreshReceipt = readJson(receiptPath);
+    const servedVintagesPath = option(argv, "--served-vintages", "");
+    const servedVintagesFile = servedVintagesPath ? resolve(root, servedVintagesPath) : "";
+    const servedVintages = servedVintagesFile && existsSync(servedVintagesFile) ? readJson(servedVintagesFile) : null;
     const report = buildFirstClassFreshnessReport(registry, {
       root,
       observations,
       refreshReceipt,
+      servedVintages,
       // determinism-lint: allow clock generated production freshness reports record their evaluation instant outside check-only mode
       now: option(argv, "--now", new Date().toISOString()),
       deploymentIdentity: option(argv, "--deployment-identity", process.env.GITHUB_SHA || null),
