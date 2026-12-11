@@ -21,7 +21,7 @@
   "source": {
     "publisher": "Office of the New York City Comptroller",
     "acquisition_mode": "live-publisher",
-    "pulled_at": "2026-12-08T12:14:46.932Z",
+    "pulled_at": "2026-12-10T22:24:37.197Z",
     "landing_page": "https://www.checkbooknyc.com/data-feeds/api",
     "endpoint": "https://www.checkbooknyc.com/api",
     "type_of_data": "Spending",
@@ -33,14 +33,14 @@
     "page_size": 20000,
     "pages": 90,
     "count_drift_policy": "fail without publishing",
-    "page_manifest_sha256": "a4a554b7dd79c8313a4fa0d70b78d4b29782929bac56eccdf247f0d3e2bf4a92"
+    "page_manifest_sha256": "9ecd0b82a6c7a168712c02bf35b4ee11daefefa10d8b376f49ce85659f800dcf"
   },
   "population": {
-    "publisher_record_count": 1786213,
-    "source_xml_rows": 1786213,
-    "normalized_rows": 1786213,
-    "unique_transaction_ids": 1636333,
-    "duplicate_transaction_rows": 149880,
+    "publisher_record_count": 1786267,
+    "source_xml_rows": 1786267,
+    "normalized_rows": 1786267,
+    "unique_transaction_ids": 1636374,
+    "duplicate_transaction_rows": 149893,
     "reversal_rows": 1714,
     "null_amount_rows": 0,
     "agency_grouping": [
@@ -66,8 +66,8 @@
       },
       {
         "agency": "Department of Citywide Administrative Services",
-        "transaction_count": 19332,
-        "net_check_amount": 1714991404.43
+        "transaction_count": 19341,
+        "net_check_amount": 1715073658.33
       },
       {
         "agency": "Department of Health and Mental Hygiene",
@@ -91,8 +91,8 @@
       },
       {
         "agency": "Department of Environmental Protection",
-        "transaction_count": 57588,
-        "net_check_amount": 1032178227.01
+        "transaction_count": 57611,
+        "net_check_amount": 1032216646.79
       },
       {
         "agency": "OFFICE OF CRIMINAL JUSTICE",
@@ -126,8 +126,8 @@
       },
       {
         "agency": "Department for the Aging",
-        "transaction_count": 7406,
-        "net_check_amount": 513919803.8
+        "transaction_count": 7428,
+        "net_check_amount": 513933163.8
       },
       {
         "agency": "Fire Department",
@@ -703,11 +703,11 @@
     "by_fiscal_year": [
       {
         "fiscal_year": 2026,
-        "source_record_count": 1786213,
-        "source_xml_rows": 1786213,
-        "normalized_rows": 1786213,
-        "source_net_check_amount": 52411195849.91,
-        "normalized_net_check_amount": 52411195849.91,
+        "source_record_count": 1786267,
+        "source_xml_rows": 1786267,
+        "normalized_rows": 1786267,
+        "source_net_check_amount": 52411329883.59,
+        "normalized_net_check_amount": 52411329883.59,
         "reversal_rows": 1714,
         "agency_grouping": [
           {
@@ -732,8 +732,8 @@
           },
           {
             "agency": "Department of Citywide Administrative Services",
-            "transaction_count": 19332,
-            "net_check_amount": 1714991404.43
+            "transaction_count": 19341,
+            "net_check_amount": 1715073658.33
           },
           {
             "agency": "Department of Health and Mental Hygiene",
@@ -757,8 +757,8 @@
           },
           {
             "agency": "Department of Environmental Protection",
-            "transaction_count": 57588,
-            "net_check_amount": 1032178227.01
+            "transaction_count": 57611,
+            "net_check_amount": 1032216646.79
           },
           {
             "agency": "OFFICE OF CRIMINAL JUSTICE",
@@ -792,8 +792,8 @@
           },
           {
             "agency": "Department for the Aging",
-            "transaction_count": 7406,
-            "net_check_amount": 513919803.8
+            "transaction_count": 7428,
+            "net_check_amount": 513933163.8
           },
           {
             "agency": "Fire Department",
@@ -1375,11 +1375,11 @@
     "partitions": [
       {
         "fiscal_year": 2026,
-        "source_record_count": 1786213,
-        "source_xml_rows": 1786213,
-        "normalized_rows": 1786213,
-        "source_net_check_amount": 52411195849.91,
-        "normalized_net_check_amount": 52411195849.91,
+        "source_record_count": 1786267,
+        "source_xml_rows": 1786267,
+        "normalized_rows": 1786267,
+        "source_net_check_amount": 52411329883.59,
+        "normalized_net_check_amount": 52411329883.59,
         "reversal_rows": 1714,
         "agency_grouping": [
           {
@@ -1404,8 +1404,8 @@
           },
           {
             "agency": "Department of Citywide Administrative Services",
-            "transaction_count": 19332,
-            "net_check_amount": 1714991404.43
+            "transaction_count": 19341,
+            "net_check_amount": 1715073658.33
           },
           {
             "agency": "Department of Health and Mental Hygiene",
@@ -1429,8 +1429,8 @@
           },
           {
             "agency": "Department of Environmental Protection",
-            "transaction_count": 57588,
-            "net_check_amount": 1032178227.01
+            "transaction_count": 57611,
+            "net_check_amount": 1032216646.79
           },
           {
             "agency": "OFFICE OF CRIMINAL JUSTICE",
@@ -1464,8 +1464,8 @@
           },
           {
             "agency": "Department for the Aging",
-            "transaction_count": 7406,
-            "net_check_amount": 513919803.8
+            "transaction_count": 7428,
+            "net_check_amount": 513933163.8
           },
           {
             "agency": "Fire Department",
@@ -2042,17 +2042,17 @@
         "reconciled": true
       }
     ],
-    "source_xml_rows": 1786213,
-    "normalized_rows": 1786213,
-    "source_net_check_amount": 52411195849.91,
-    "normalized_net_check_amount": 52411195849.91,
+    "source_xml_rows": 1786267,
+    "normalized_rows": 1786267,
+    "source_net_check_amount": 52411329883.59,
+    "normalized_net_check_amount": 52411329883.59,
     "reconciled": true
   },
   "conversion": {
     "csv": {
       "path": "warehouse/raw/checkbook-payment-population/payments.csv",
-      "row_count": 1786213,
-      "sha256": "5e7e5c9a56a2e2caf37087e8ae59e46c773057b4814bd8a1722be46d97add50d"
+      "row_count": 1786267,
+      "sha256": "44a314db7d198ece1a14c1c868364decb099820a7092dda6f6c66874e32eb7fa"
     },
     "receipt": "warehouse/receipts/proof/checkbook_payment_population_conversion_latest.json",
     "next_step": "warehouse/scripts/convert_checkbook_payment_population.py --csv <payments.csv> --parquet <payments.parquet> --source-receipt warehouse/receipts/proof/checkbook_payment_population_latest.json",
@@ -2081,7 +2081,7 @@
     ]
   },
   "checksums": {
-    "normalized_csv_sha256": "5e7e5c9a56a2e2caf37087e8ae59e46c773057b4814bd8a1722be46d97add50d"
+    "normalized_csv_sha256": "44a314db7d198ece1a14c1c868364decb099820a7092dda6f6c66874e32eb7fa"
   },
   "coverage_statement": "This receipt covers only the declared fiscal-year contract-spending partitions. It must not be used to infer payment coverage for other fiscal years or spending categories."
 }

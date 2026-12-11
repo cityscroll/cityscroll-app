@@ -1,12 +1,12 @@
 {
   "schema": "cityscroll.register_shards_manifest.v1",
   "register": "nys_dol_contractor_registry",
-  "collected_at": "2026-12-02T12:44:39.839Z",
+  "collected_at": "2026-12-10T23:16:42.802Z",
   "source_url": "https://data.ny.gov/d/i4jv-zkey",
-  "row_count": 15391,
-  "source_row_count": 15391,
+  "row_count": 15473,
+  "source_row_count": 15473,
   "source_receipt": {
-    "row_count": 15391,
+    "row_count": 15473,
     "source_url": "https://data.ny.gov/resource/i4jv-zkey.json"
   },
   "bucket_count": 64,
@@ -21,545 +21,545 @@
       "path": "id-00.json",
       "kind": "id",
       "bucket": "00",
-      "rows": 246,
-      "bytes": 480408,
-      "sha256": "463237fcfd5b8911851dff1ea88cece327d7a185bfefb31122378d55f33cd603"
+      "rows": 243,
+      "bytes": 474500,
+      "sha256": "8eb5ad8352a57b18006b95e868b9c5d6211054f818c1693b9a7ff71e66ae97e0"
     },
     {
       "path": "id-01.json",
       "kind": "id",
       "bucket": "01",
-      "rows": 226,
-      "bytes": 440874,
-      "sha256": "12e2d977df2bb027cb133c2226b894bb93e67c237eeccf4ca46aa342400273ee"
+      "rows": 228,
+      "bytes": 444925,
+      "sha256": "3c10eb6c10e2fb453ad20c2f97db557d2ca9191f03b153f41e4f0ef52240c1fe"
     },
     {
       "path": "id-02.json",
       "kind": "id",
       "bucket": "02",
-      "rows": 240,
-      "bytes": 469428,
-      "sha256": "ce26cfd2c9b2d825821f00b98cfee104542f41af0bbcde3d6ec8f19067327676"
+      "rows": 242,
+      "bytes": 473658,
+      "sha256": "b37df94557f47f19bdd030a4516da02f20cc819b86779d5f467a5240ef044f72"
     },
     {
       "path": "id-03.json",
       "kind": "id",
       "bucket": "03",
-      "rows": 231,
-      "bytes": 449986,
-      "sha256": "30f458e318448b3a73fcf154235eafbf2addd95d0291ff1cb46e81d57531eb53"
+      "rows": 235,
+      "bytes": 457851,
+      "sha256": "5957642e126d98aa6be28c0ac281fbec6dc7c562ad5e3e8c4fc8f7e19526c729"
     },
     {
       "path": "id-04.json",
       "kind": "id",
       "bucket": "04",
-      "rows": 256,
-      "bytes": 499975,
-      "sha256": "2f4959f7cddccaf8876671d1aa5df1dd4145b5881a63331f255279c3c5da1c50"
+      "rows": 266,
+      "bytes": 519626,
+      "sha256": "37994c78e7a2dfe8111f753125c5110a4264e9d10f8cce0b570d78d5415b2f8e"
     },
     {
       "path": "id-05.json",
       "kind": "id",
       "bucket": "05",
-      "rows": 259,
-      "bytes": 504897,
-      "sha256": "efbeef761c03b6d6c4c76ec971b4a070463c3c977b98437388b48aa8cff2b31e"
+      "rows": 262,
+      "bytes": 510864,
+      "sha256": "1f39514dcecc4db81d98cc5cb567b4b46f470373a43967bafd46ec9cacc2a2a4"
     },
     {
       "path": "id-06.json",
       "kind": "id",
       "bucket": "06",
-      "rows": 199,
-      "bytes": 387471,
-      "sha256": "90e6565bf0865ecef504ab24adf170246f7990015762b559f4acc7a1e671d3c7"
+      "rows": 201,
+      "bytes": 390819,
+      "sha256": "cb7ec2192c5348ad8261b61f98ca8c03a9209b7137bfcacf67ab298befc55435"
     },
     {
       "path": "id-07.json",
       "kind": "id",
       "bucket": "07",
-      "rows": 222,
-      "bytes": 433214,
-      "sha256": "2e690a8ca4f1c1aae7f4385df907b88cbbc171325807a01b167aeb5f7ea09a9f"
+      "rows": 221,
+      "bytes": 431107,
+      "sha256": "4859f04ef10f06f8e136bc9df7bd263524628c245035b9496db690e1709bd3d4"
     },
     {
       "path": "id-08.json",
       "kind": "id",
       "bucket": "08",
-      "rows": 223,
-      "bytes": 435299,
-      "sha256": "e08f1e2de1d8b05d45ac0e840193d37f1888aebeebc1494caeca99f8c199ceb1"
+      "rows": 232,
+      "bytes": 452797,
+      "sha256": "dda8d2f8b607bac6de7a076503ffbaebb0190c5e2285227e3131e85b07935368"
     },
     {
       "path": "id-09.json",
       "kind": "id",
       "bucket": "09",
-      "rows": 225,
-      "bytes": 438787,
-      "sha256": "40bff6995a50793b5220a75be295203bfe5e34a406a3abbd155610ebfeaf2ecd"
+      "rows": 226,
+      "bytes": 440369,
+      "sha256": "1ddb1083f37b2f5fa9be838e002f226454e23dc3ef2c0d04d6046026956ce6b4"
     },
     {
       "path": "id-0a.json",
       "kind": "id",
       "bucket": "0a",
-      "rows": 258,
-      "bytes": 503189,
-      "sha256": "947af4c6e522848637573cc03f75a066b5688d89291ff806d5d5b1c8809b2d23"
+      "rows": 265,
+      "bytes": 517044,
+      "sha256": "5c8f8b3f88d61280b45feaf3e4afa2c8eb9a8e84e136dce32a0cddfc4bcb1d42"
     },
     {
       "path": "id-0b.json",
       "kind": "id",
       "bucket": "0b",
-      "rows": 245,
-      "bytes": 478721,
-      "sha256": "72bd71029652bb4904e8ecc1b7bdcbd5f4aae3b267b52b9ce68ae84b3b2c11f1"
+      "rows": 247,
+      "bytes": 482906,
+      "sha256": "0f7b1a5bec5ca066592adb4fbd86c1d607bab988f0cc44f2ae851575ac0d5d5e"
     },
     {
       "path": "id-0c.json",
       "kind": "id",
       "bucket": "0c",
-      "rows": 255,
-      "bytes": 499267,
-      "sha256": "48aa090988e3c630de0a54e20246e38198b7c4fc835ae8cd5e8d560f7569165f"
+      "rows": 260,
+      "bytes": 508964,
+      "sha256": "389b6e59c9212393218add66a5560b100530426f5847528a8060ce81354090d7"
     },
     {
       "path": "id-0d.json",
       "kind": "id",
       "bucket": "0d",
-      "rows": 258,
-      "bytes": 502787,
-      "sha256": "99aa780c5b3754a58f187bb04f51d682416b40d6ba24a5e9ae8518bc6c14ba73"
+      "rows": 263,
+      "bytes": 512313,
+      "sha256": "d80b0a1a449de8a04329118529e36be7cde711bc1ad9c7f87fc825daa7cf51cb"
     },
     {
       "path": "id-0e.json",
       "kind": "id",
       "bucket": "0e",
-      "rows": 277,
-      "bytes": 540128,
-      "sha256": "4e076519e2cfb2989d67618b6fdc04702d464a04c9c4ec377d8f1a08f51bf43a"
+      "rows": 276,
+      "bytes": 538320,
+      "sha256": "8c85bc8effc55916acb21625ab23707b64b4c46441c00d15d00138857b24aa87"
     },
     {
       "path": "id-0f.json",
       "kind": "id",
       "bucket": "0f",
       "rows": 246,
-      "bytes": 479925,
-      "sha256": "424087256157832786454b998c7c488bb0f69ecc31a45eeeb8f983653afacd7d"
+      "bytes": 479709,
+      "sha256": "7eb08c01b5a55bb5541f92742ff21db3c94f0550a2965b431d8e30a6e19c4510"
     },
     {
       "path": "id-10.json",
       "kind": "id",
       "bucket": "10",
-      "rows": 233,
-      "bytes": 453712,
-      "sha256": "ca4545c0b6a8ab25cd40b839e474e4c672694daa777f71deaaf476f7e9972b19"
+      "rows": 238,
+      "bytes": 463094,
+      "sha256": "3533f7e70de09ba2b8ae91260c022206bb53c7eda9ab0354f997e9e565637fb0"
     },
     {
       "path": "id-11.json",
       "kind": "id",
       "bucket": "11",
-      "rows": 257,
-      "bytes": 503692,
-      "sha256": "0e9da678b4939e7858288c2228090d8f28ca299767ee1948246265ef67fd030c"
+      "rows": 262,
+      "bytes": 513463,
+      "sha256": "3f6558e426865caa4b5505065bfc2e47634b48da5852b37a62a8b7740e4c501e"
     },
     {
       "path": "id-12.json",
       "kind": "id",
       "bucket": "12",
-      "rows": 224,
-      "bytes": 436980,
-      "sha256": "f6a8672a0cd22d1c758b4e678aab266188534de6155edc526a355d7162d60287"
+      "rows": 225,
+      "bytes": 438726,
+      "sha256": "08d44b2a799781d19935d70e3045feca4399b86603ff581f092e0460bfa48104"
     },
     {
       "path": "id-13.json",
       "kind": "id",
       "bucket": "13",
-      "rows": 250,
-      "bytes": 489076,
-      "sha256": "57c578b741454649203164fc83531f0d3cc4507bd01fcb9d5e22112da1d9f93b"
+      "rows": 249,
+      "bytes": 487068,
+      "sha256": "5ca1775cb2134b3e6eaae833acc08052cc497985288ef0e0be6b0cb8e976cec6"
     },
     {
       "path": "id-14.json",
       "kind": "id",
       "bucket": "14",
-      "rows": 229,
-      "bytes": 447564,
-      "sha256": "edfa5f535fccfd3057aaa664fded97b3547401bc4702f3cfbcaec96875e656a1"
+      "rows": 236,
+      "bytes": 461408,
+      "sha256": "9726e2bbc6136e943238e48e9556e3262dd35f12d48ca12e3f9042e2b5252d40"
     },
     {
       "path": "id-15.json",
       "kind": "id",
       "bucket": "15",
-      "rows": 258,
-      "bytes": 504728,
-      "sha256": "79a693a8fa5176f321e32726a2731de61e38debac458e3e086171fc745838b9a"
+      "rows": 259,
+      "bytes": 506480,
+      "sha256": "d2adacdc663061b3a792fd3bc5ca1c3f6b1b10804b4926352f647f74fb149912"
     },
     {
       "path": "id-16.json",
       "kind": "id",
       "bucket": "16",
-      "rows": 211,
-      "bytes": 410972,
-      "sha256": "e50832d0d9bb883a082dbb71726892f9d387e2f6db889c698bff12dd56f740dd"
+      "rows": 209,
+      "bytes": 406536,
+      "sha256": "530944c72c9887c54193138f4a21c46beb82cdca21adb4d99836694ef7696c2f"
     },
     {
       "path": "id-17.json",
       "kind": "id",
       "bucket": "17",
-      "rows": 239,
-      "bytes": 466660,
-      "sha256": "ab7fea221239796acb03a859f3a939376e04bbfe36b3fb64e7d255a14fd6f06f"
+      "rows": 240,
+      "bytes": 468788,
+      "sha256": "23b4fa52fe2c990e646305e1fd89b989146b4dd73f657e08fb18bbd6517a5d40"
     },
     {
       "path": "id-18.json",
       "kind": "id",
       "bucket": "18",
-      "rows": 274,
-      "bytes": 534510,
-      "sha256": "65b5f704533b9745234ba633e8596435efee33df6494a5740f0d3066aab6d5cf"
+      "rows": 276,
+      "bytes": 538818,
+      "sha256": "93bd590bb9639386a3da1224597f6239173093b8ab3f3e16b6767dc72baa57ca"
     },
     {
       "path": "id-19.json",
       "kind": "id",
       "bucket": "19",
-      "rows": 233,
-      "bytes": 453929,
-      "sha256": "3d35b2c897c4aaa0e56af1ad2583c43c82fc0787336a5616274ad529af7ea591"
+      "rows": 232,
+      "bytes": 451970,
+      "sha256": "5dec658aedf3d0a588bf58f5e120cacee3d325eee5a12637f667b16faedd6ba3"
     },
     {
       "path": "id-1a.json",
       "kind": "id",
       "bucket": "1a",
-      "rows": 267,
-      "bytes": 522502,
-      "sha256": "3a25675ca00f2e45b84b0cc308bd11486e2375d5455290f935be8700b094229c"
+      "rows": 270,
+      "bytes": 528117,
+      "sha256": "761ac79462725a6abbd4c3fb838f6d10adfc160c000f919a049fae9162d700d7"
     },
     {
       "path": "id-1b.json",
       "kind": "id",
       "bucket": "1b",
-      "rows": 208,
-      "bytes": 404879,
-      "sha256": "b047d395cb7b0d902a0f54d3d0344227bde7be1186aa032be3e0ef1dc2d28e49"
+      "rows": 209,
+      "bytes": 406922,
+      "sha256": "00077b8985fbabcf36129882fe96a6c9b4c4d002c9be448ac8008bc73be4454c"
     },
     {
       "path": "id-1c.json",
       "kind": "id",
       "bucket": "1c",
       "rows": 228,
-      "bytes": 444174,
-      "sha256": "23733f5da6fe36a894bd3d3ed8c1fa3d9fa97747b2dceeeaaa9a9bb62c9f511f"
+      "bytes": 444443,
+      "sha256": "0008b26c6dffd5e8831a63c09195ff9ac17cde7f9677c6c7c96013c4e745a005"
     },
     {
       "path": "id-1d.json",
       "kind": "id",
       "bucket": "1d",
-      "rows": 239,
-      "bytes": 466442,
-      "sha256": "814314d21b64e1440fca270e486315b3c6182d08cadfbde2a56897a00e00e28d"
+      "rows": 241,
+      "bytes": 470480,
+      "sha256": "b33572240a27ca90c2eb59335d351676400a396bd69489d858a0c4cd07872e57"
     },
     {
       "path": "id-1e.json",
       "kind": "id",
       "bucket": "1e",
       "rows": 279,
-      "bytes": 544349,
-      "sha256": "4e7b6942a288c703a5432c6f6cccd8dc6ec4288fdbc87aa0f0b29735283d1f48"
+      "bytes": 544300,
+      "sha256": "993ce67924658113bbfef89cbbc882d089831a4ba7c9ac89effd38500e2ba0f4"
     },
     {
       "path": "id-1f.json",
       "kind": "id",
       "bucket": "1f",
       "rows": 233,
-      "bytes": 454576,
-      "sha256": "806d2be5d9cef7b26dbe852cc77d7ac687182a7b88d33d0ace61084d896ed09c"
+      "bytes": 454776,
+      "sha256": "e499fe955fdf18443524888e647a5b6b7e0da5202feb42ccfb56ffcce6890aee"
     },
     {
       "path": "id-20.json",
       "kind": "id",
       "bucket": "20",
-      "rows": 264,
-      "bytes": 516154,
-      "sha256": "8943d3a729bf67b7c7cfc7178eaacec02076d4c866673427f88be39f73b35a3e"
+      "rows": 270,
+      "bytes": 527591,
+      "sha256": "4cdb528037f938b59e5cb42b612b4c8ad8867fe145d20641f58cf85808421fbe"
     },
     {
       "path": "id-21.json",
       "kind": "id",
       "bucket": "21",
-      "rows": 237,
-      "bytes": 462478,
-      "sha256": "25c57adeefce99e0c65f190d4e50cf2f87e0c4e6061e954b0e26be091318aee2"
+      "rows": 238,
+      "bytes": 464335,
+      "sha256": "62f4cf087f29e0270407b2dc7e5922d7f182b5d3c48dd5d7573f8d72a250db1d"
     },
     {
       "path": "id-22.json",
       "kind": "id",
       "bucket": "22",
-      "rows": 240,
-      "bytes": 468134,
-      "sha256": "1fcd9984e95d01cbcc56e32f8482d4ef8bca2541277fe272aea744e508b2984c"
+      "rows": 237,
+      "bytes": 462347,
+      "sha256": "2bb051155b4d82d148852795876b67d9322ac9e3a49ad30e4a9ddab96f8ed871"
     },
     {
       "path": "id-23.json",
       "kind": "id",
       "bucket": "23",
       "rows": 249,
-      "bytes": 486223,
-      "sha256": "5286accef7e43e5e4611911d489ae6b191aea7263f01a92fd5e031b3ea480b9c"
+      "bytes": 486429,
+      "sha256": "5ab95695fdca8564070b3dab49983f0ae7923be04162db2e7f1b904e3f7f49cb"
     },
     {
       "path": "id-24.json",
       "kind": "id",
       "bucket": "24",
-      "rows": 253,
-      "bytes": 493386,
-      "sha256": "7cf846763e318b8c548367384a0497939e3c544466edfab1c36352b968ead8d2"
+      "rows": 256,
+      "bytes": 499256,
+      "sha256": "7b26ab47ba3c0406440eef3f97aaff4c6b137057d0329c8ed8dd2a71f090dc7a"
     },
     {
       "path": "id-25.json",
       "kind": "id",
       "bucket": "25",
       "rows": 246,
-      "bytes": 481581,
-      "sha256": "1b8e96c3956378f1fe6b90ae43f3cca39b4c26dc4e0593b348563921fb8a23e3"
+      "bytes": 481722,
+      "sha256": "ad518860844f393dc4d919882f2ab75c4b75bc049d051bbae5ec2606601dfd3f"
     },
     {
       "path": "id-26.json",
       "kind": "id",
       "bucket": "26",
-      "rows": 254,
-      "bytes": 496149,
-      "sha256": "5a86729d4902d7c90faae0a98a2337f3cd094b8a835d9a4e51d50dd7488b3a30"
+      "rows": 250,
+      "bytes": 488365,
+      "sha256": "64f4ebd0a13957bd76533d7d39de4dbcfdc8a3115535bd41ab57bef4043c5fc6"
     },
     {
       "path": "id-27.json",
       "kind": "id",
       "bucket": "27",
-      "rows": 235,
-      "bytes": 459210,
-      "sha256": "2013350f3292fd820d47a2a707d131758863c2c33f0c3e2f7711ad931ad4d759"
+      "rows": 233,
+      "bytes": 455120,
+      "sha256": "0fbf9b04a1044b544bd0494a4ec1dc74fcf933064b41b59050c334a698b83064"
     },
     {
       "path": "id-28.json",
       "kind": "id",
       "bucket": "28",
-      "rows": 233,
-      "bytes": 453927,
-      "sha256": "9927c55dcc1bfe1a8d62323a7ee93ad0a921bfd11d9e2c93176f8838530d8e15"
+      "rows": 240,
+      "bytes": 467711,
+      "sha256": "22973befc7b1fad34661396d2ce33135b09aebefc804449b6876104b86b602f1"
     },
     {
       "path": "id-29.json",
       "kind": "id",
       "bucket": "29",
-      "rows": 208,
-      "bytes": 405306,
-      "sha256": "180a37b6b1ef0c1998b50fa0d1bc5677834b2b12df3454dbea473912a15d9391"
+      "rows": 206,
+      "bytes": 401494,
+      "sha256": "c46c61ff9446c6a9e7c7ef70d1fd5ac99d20ae7b984b6c11bbcaf1d10b04eda9"
     },
     {
       "path": "id-2a.json",
       "kind": "id",
       "bucket": "2a",
-      "rows": 219,
-      "bytes": 427756,
-      "sha256": "8520d899957c27234923f6b61a3697e398f1e72ae9b3443614bd1799eda9b66d"
+      "rows": 223,
+      "bytes": 435629,
+      "sha256": "5be2e353dbb8573dc6816e17252c1de63f8769787d82d451f90f7229e42ca42e"
     },
     {
       "path": "id-2b.json",
       "kind": "id",
       "bucket": "2b",
-      "rows": 243,
-      "bytes": 475473,
-      "sha256": "73a624dd0d612f4f5fa4d138c45f7b3a4a62b724451a9c905052b191e146816e"
+      "rows": 242,
+      "bytes": 472475,
+      "sha256": "f9ee6bd4d3e908905329f790197ed8d63fbbee81fb55a21fe5d83afb87de04ec"
     },
     {
       "path": "id-2c.json",
       "kind": "id",
       "bucket": "2c",
       "rows": 234,
-      "bytes": 458226,
-      "sha256": "f24554539ba95d6f318104309b674b6650edf632c93e6d5aeb96c2bc73856b4f"
+      "bytes": 458363,
+      "sha256": "9b78c492efd2bfca3f958222f7242cbbe89697daad992dd4b036c3a5a555dfbc"
     },
     {
       "path": "id-2d.json",
       "kind": "id",
       "bucket": "2d",
-      "rows": 243,
-      "bytes": 473717,
-      "sha256": "1261a30011e93ae11b23a3bcd5b41d5f9ff5ca6b54d1dba603039763df487087"
+      "rows": 246,
+      "bytes": 479706,
+      "sha256": "ae199cf3e400e410c546abecbec9659b3e71f38dd52ad863c3383c4b6f007deb"
     },
     {
       "path": "id-2e.json",
       "kind": "id",
       "bucket": "2e",
-      "rows": 251,
-      "bytes": 491239,
-      "sha256": "8d46b1f91cec08f2772244e76bddaa75261abca17d8217e8a460556ed26aaeef"
+      "rows": 255,
+      "bytes": 498958,
+      "sha256": "f07b72009495bcf4d0f100282b87b91d19c5010e4d3ba81bae0b3cfdf2646f38"
     },
     {
       "path": "id-2f.json",
       "kind": "id",
       "bucket": "2f",
-      "rows": 254,
-      "bytes": 495179,
-      "sha256": "fac573b028e8ea0df44aab708daaec4ef32e730b5f3fc7ac59cba261e36a6212"
+      "rows": 250,
+      "bytes": 487366,
+      "sha256": "a724354f7350f2e3ff81e3ecb0d4fed78a8ec5ef026068886a31694edd6467f6"
     },
     {
       "path": "id-30.json",
       "kind": "id",
       "bucket": "30",
-      "rows": 237,
-      "bytes": 462354,
-      "sha256": "49e91fe585571c1f7ff056edf345ebd8b189650fcd2f38eb2a78b2b9a3047bff"
+      "rows": 239,
+      "bytes": 466608,
+      "sha256": "5b0fd3dd13f35d3b61a592e5284a7d112f67f0319574a3dd7af166e753b7c26a"
     },
     {
       "path": "id-31.json",
       "kind": "id",
       "bucket": "31",
       "rows": 251,
-      "bytes": 487539,
-      "sha256": "e3d65399cbda6d2ff0171dd94478e7c194dbef1ced46014499dc8bcf0a6b7ca7"
+      "bytes": 487480,
+      "sha256": "a2662f1b79e239c82611e552758be9e1108e76194a01a492bec54aae7af9e533"
     },
     {
       "path": "id-32.json",
       "kind": "id",
       "bucket": "32",
-      "rows": 245,
-      "bytes": 477362,
-      "sha256": "615e0b7d39f153bb3c806ef1e04461c54b6db2eb2ebeb67cd6f86f4fe8a07573"
+      "rows": 250,
+      "bytes": 487029,
+      "sha256": "a88c0d37845fa40b28a9a8165e576e21c1045b69a488f3d311f226d49ae02778"
     },
     {
       "path": "id-33.json",
       "kind": "id",
       "bucket": "33",
-      "rows": 249,
-      "bytes": 484525,
-      "sha256": "7d9feb35e1b5d4c2dbc510f1fae1d351702e277cc515ee0826f51ec95191e2de"
+      "rows": 242,
+      "bytes": 471167,
+      "sha256": "e2bf4077ffb4a803cc430aff7c327acb7f70c08656c70fe8819fef06dfb8bcf1"
     },
     {
       "path": "id-34.json",
       "kind": "id",
       "bucket": "34",
-      "rows": 248,
-      "bytes": 484016,
-      "sha256": "4d99307176331c748cbad9bea3c5118db8faae2066d9e3e31b82cfd4a716d778"
+      "rows": 255,
+      "bytes": 497387,
+      "sha256": "0a1ff658971bd77fb3159af17e388c9ae31a7b8dc74135e1b8ae9912a560075d"
     },
     {
       "path": "id-35.json",
       "kind": "id",
       "bucket": "35",
-      "rows": 242,
-      "bytes": 472679,
-      "sha256": "02273fd53c9af72d94f6fb4824821a3ac2350f347c7345ef879528d3b1308070"
+      "rows": 236,
+      "bytes": 460824,
+      "sha256": "685e4121e028f9d48756e94c230c16db37234ab2fc5bc6de697c16c1a830892a"
     },
     {
       "path": "id-36.json",
       "kind": "id",
       "bucket": "36",
-      "rows": 217,
-      "bytes": 424508,
-      "sha256": "e43d538c031eba99f322224c683a86b1abd60d5df6481ec2e216ca060b3aaa04"
+      "rows": 218,
+      "bytes": 426564,
+      "sha256": "04cfdce2cfdd602f858f92345e1931f0717e8ed1ba68f99421a01bca735cd1a1"
     },
     {
       "path": "id-37.json",
       "kind": "id",
       "bucket": "37",
-      "rows": 231,
-      "bytes": 450724,
-      "sha256": "f0d19be8567fe73b53890b9cfa5220ea2de356db6ca0e2e4fe2bf0db71ee16c7"
+      "rows": 233,
+      "bytes": 454775,
+      "sha256": "d2130425150447c8d6e29133db2a79b92789fe5f7ad986ff5c05e0e8a786479c"
     },
     {
       "path": "id-38.json",
       "kind": "id",
       "bucket": "38",
-      "rows": 251,
-      "bytes": 492061,
-      "sha256": "6e6c9d9a7422daf16d9a3b4fe75ece4029da02a49f241b67bf513a46881e1f6f"
+      "rows": 252,
+      "bytes": 494113,
+      "sha256": "e160a8e7c53979353c0cfc293d57586dbb0d73df68628f36f087dfd1029d8813"
     },
     {
       "path": "id-39.json",
       "kind": "id",
       "bucket": "39",
-      "rows": 234,
-      "bytes": 455825,
-      "sha256": "13c10503a780142de055f109ca200801163480adbb838c4d64b8ae345dd549d8"
+      "rows": 229,
+      "bytes": 446396,
+      "sha256": "1b58890b23b8cc70fcb886ca8bb34e4a26767a4edbe9fc275876ea023e42c5d3"
     },
     {
       "path": "id-3a.json",
       "kind": "id",
       "bucket": "3a",
-      "rows": 241,
-      "bytes": 471632,
-      "sha256": "4210a049b0d993dbb0269dbb6a7ebe7c37a23c79202796edbb84dda67659ef28"
+      "rows": 237,
+      "bytes": 464037,
+      "sha256": "e845c5f1d8d4546d8869ce6d05325f87d4aca2082c6484f94217e32fd1240092"
     },
     {
       "path": "id-3b.json",
       "kind": "id",
       "bucket": "3b",
-      "rows": 237,
-      "bytes": 463259,
-      "sha256": "a7492ca80a6c7f547e4b18341b32ef50871c65a0144ad629ffb43b3027f96de4"
+      "rows": 239,
+      "bytes": 466994,
+      "sha256": "3161edfbbabe0b6793c83931a4bdbe7999cb1dab9f6e08a9519349c577bf4087"
     },
     {
       "path": "id-3c.json",
       "kind": "id",
       "bucket": "3c",
-      "rows": 227,
-      "bytes": 443742,
-      "sha256": "3fd39102d8b6329a1650ec94618f4a3bd4bd4bfffe8922a6cadf9b22b2be12b8"
+      "rows": 229,
+      "bytes": 447475,
+      "sha256": "38bd4d1aef097ab168d623a89af72b9d5af6be6725457d3c426230adc41bc3f9"
     },
     {
       "path": "id-3d.json",
       "kind": "id",
       "bucket": "3d",
-      "rows": 230,
-      "bytes": 449957,
-      "sha256": "d7e94e4f207ba0266a15d4b5163048669cdd1935a3d327e991f5b78a2f711096"
+      "rows": 232,
+      "bytes": 454085,
+      "sha256": "3d9b69afb1936ac9144ed3a579ebe852345749a8a82018f91ea809d9db53257d"
     },
     {
       "path": "id-3e.json",
       "kind": "id",
       "bucket": "3e",
-      "rows": 235,
-      "bytes": 460008,
-      "sha256": "44ec1d2473cd85c5fa4f8903feecf46218f3244aa4d7abe7296f86ed13bd521c"
+      "rows": 229,
+      "bytes": 448344,
+      "sha256": "f7eef05378a78a6da9c305f90abe7e92a88baa590443d6202db1eafd9fcf30f9"
     },
     {
       "path": "id-3f.json",
       "kind": "id",
       "bucket": "3f",
-      "rows": 225,
-      "bytes": 437320,
-      "sha256": "880f85514641d6154f4181a7f1312ab009a14b0abd17003c246abf8efb9dabe0"
+      "rows": 228,
+      "bytes": 442902,
+      "sha256": "30db4458781c67e8ef16504fc17be3c7dad6bad77b41e4a9ef8f4e20fbda40ac"
     },
     {
       "path": "stem-00.json",
       "kind": "stem",
       "bucket": "00",
-      "rows": 258,
-      "bytes": 48190,
-      "sha256": "25b66959c2a4d1e29712bfac04fabf5bc26676e9dbcbc7736193d9513b1383d8"
+      "rows": 259,
+      "bytes": 48327,
+      "sha256": "1e5e0610334d3fcf1dd480965af964bab1d6d871d386fa8bf4d829090fe91ca7"
     },
     {
       "path": "stem-01.json",
       "kind": "stem",
       "bucket": "01",
-      "rows": 260,
-      "bytes": 49081,
-      "sha256": "6e50b5e720d1a0dd98a806ee0b26b868270e291fa6e13f819c4b9e38086d57c3"
+      "rows": 259,
+      "bytes": 48853,
+      "sha256": "9efbcb3242fe6eadbe87b47cb8e6ba732819bebabfca4de79e7d907d2a07d57e"
     },
     {
       "path": "stem-02.json",
       "kind": "stem",
       "bucket": "02",
-      "rows": 235,
-      "bytes": 43477,
-      "sha256": "a185fd000cc131089e62584b56305354a5c54f6985dc555ac29d7464af47c711"
+      "rows": 237,
+      "bytes": 43754,
+      "sha256": "0c6742131e14bea0a68d20b7d3683f70b8acef12153a40242a9563b7ab13b1f5"
     },
     {
       "path": "stem-03.json",
       "kind": "stem",
       "bucket": "03",
-      "rows": 236,
-      "bytes": 43655,
-      "sha256": "246fee34fa74ad75f6d2ec17184cbcf49a555a4cb7689cf8e4beae41887caaf0"
+      "rows": 238,
+      "bytes": 43993,
+      "sha256": "240262a29d6cfa0034d81aaa8b37d13d082938cf28fac1ca958e131b3c0595d6"
     },
     {
       "path": "stem-04.json",
@@ -567,15 +567,15 @@
       "bucket": "04",
       "rows": 257,
       "bytes": 47735,
-      "sha256": "e5f1883fd9c5419b387609d1542347fcd5a6626321edbb5774bbfe540f183b6f"
+      "sha256": "1018b1c1d51adeee9833cdf02af7fff771bb7d5a09888994086ecdf7369ca237"
     },
     {
       "path": "stem-05.json",
       "kind": "stem",
       "bucket": "05",
       "rows": 232,
-      "bytes": 42505,
-      "sha256": "160f73a19c4e3b90fb75eb74bc3b3b6278cfed50d880ac3283126e3218d1c455"
+      "bytes": 42532,
+      "sha256": "32d456d95eff70aac11aa9fd2fe453ccbb394d7ff5f456d2152d29a86a4be6ed"
     },
     {
       "path": "stem-06.json",
@@ -583,7 +583,7 @@
       "bucket": "06",
       "rows": 215,
       "bytes": 40059,
-      "sha256": "5490e7e0acf891fab503f9047027abacb8faa74e2e303ad77e6670a3784b2a64"
+      "sha256": "4033b15b2ef8a88b7abc93f76bb9573984f54e00851b3edaa20cf6a4a637695e"
     },
     {
       "path": "stem-07.json",
@@ -591,151 +591,151 @@
       "bucket": "07",
       "rows": 245,
       "bytes": 45000,
-      "sha256": "7edc1dc0c0afd94eea03b17de1664ee3b4387ff693a14682fb5738fec6f7fc7a"
+      "sha256": "144bd25058c16b6d1178b348b126013ba51d5c66560af281abc07590e9800880"
     },
     {
       "path": "stem-08.json",
       "kind": "stem",
       "bucket": "08",
-      "rows": 263,
-      "bytes": 48767,
-      "sha256": "a415c53119f4e31593587fd74ec8584a0c2ed63050efeb5fa2332f9f1a731eec"
+      "rows": 264,
+      "bytes": 48944,
+      "sha256": "5eb92ef32d94b2aedc0ca691ab89721252a589443a4d86ee627f3c6bb5f06d1c"
     },
     {
       "path": "stem-09.json",
       "kind": "stem",
       "bucket": "09",
-      "rows": 240,
-      "bytes": 45033,
-      "sha256": "a2fa9fd1dc0cf54f8374980a9aadbc317f22b33b27cf160d242624facaf010dc"
+      "rows": 241,
+      "bytes": 45222,
+      "sha256": "2603fcf291808d5882f081358f7ab1f8a33072b0024a5ef2a8ebe74d03489b9e"
     },
     {
       "path": "stem-0a.json",
       "kind": "stem",
       "bucket": "0a",
       "rows": 252,
-      "bytes": 46431,
-      "sha256": "a644e246a60f70c15faf3a59536e0d54217bf5ce288ae7f4d5c3b937423dbfa5"
+      "bytes": 46388,
+      "sha256": "a130f482ea5e3084bcf228ed7e525ac430bc93768c66a70a61bc977340d16fc3"
     },
     {
       "path": "stem-0b.json",
       "kind": "stem",
       "bucket": "0b",
       "rows": 218,
-      "bytes": 40118,
-      "sha256": "46541d80323ae86c30d4cdefb7dfe5280924786921f401fe2e06eec005a2b8e6"
+      "bytes": 40116,
+      "sha256": "e183fdb4094a90fe91c48ec72bd976601292f2b1d395cc36a663a899ee88baff"
     },
     {
       "path": "stem-0c.json",
       "kind": "stem",
       "bucket": "0c",
-      "rows": 232,
-      "bytes": 43000,
-      "sha256": "7f5f95911f0a80a954e2632d6e2a59aeb7ff2fad430d886cc0447da072b414ab"
+      "rows": 233,
+      "bytes": 43166,
+      "sha256": "31b18944e9aa48d9c4f3d3d9decc9ffc334ef1336cad3e0341e0bbcd5908c134"
     },
     {
       "path": "stem-0d.json",
       "kind": "stem",
       "bucket": "0d",
-      "rows": 247,
-      "bytes": 45699,
-      "sha256": "30a9a8fe51ffeac8d91d63bd00fec58382d15281b03ec16ccc29495ebf05f8e6"
+      "rows": 248,
+      "bytes": 45856,
+      "sha256": "de8f563cca03c3d31817571629681f245a02198bfa57b043b7786030bcd46ef5"
     },
     {
       "path": "stem-0e.json",
       "kind": "stem",
       "bucket": "0e",
-      "rows": 256,
-      "bytes": 47363,
-      "sha256": "022712a85b6560b54462689eb10107b41da864b42107c515e1d2b50f721dc1c4"
+      "rows": 258,
+      "bytes": 47699,
+      "sha256": "1198a9b5745858a8ee8654440677ecbb510372fbaa5e0ac43c87bc15b89ee222"
     },
     {
       "path": "stem-0f.json",
       "kind": "stem",
       "bucket": "0f",
-      "rows": 216,
-      "bytes": 39969,
-      "sha256": "3a5abd1962dab217aa65c041f3af8df101da28215d6d996247a42e86503a25d7"
+      "rows": 218,
+      "bytes": 40309,
+      "sha256": "7bfede6e677aa839acc1841a797231144f404eaec202760bee357f7b68f89725"
     },
     {
       "path": "stem-10.json",
       "kind": "stem",
       "bucket": "10",
-      "rows": 242,
-      "bytes": 44804,
-      "sha256": "f07e2ef84fee687d4ab29e4fdf0b2c470c8d35edbd78dfb300fd7d3b21eb7084"
+      "rows": 243,
+      "bytes": 45010,
+      "sha256": "e2db8d9cd3c76b508398fbd6dad792268ddc017ca3ff4e66384fb4d1ca53132c"
     },
     {
       "path": "stem-11.json",
       "kind": "stem",
       "bucket": "11",
-      "rows": 224,
-      "bytes": 41522,
-      "sha256": "887bf519394f79e959d4772670627d33d13b7e3ded04efb4be65d8856cd875ca"
+      "rows": 229,
+      "bytes": 42337,
+      "sha256": "ddf7885e05d323ad0f6be20eddb0c4a1062d89be493862ddb4055d5d4254b633"
     },
     {
       "path": "stem-12.json",
       "kind": "stem",
       "bucket": "12",
-      "rows": 226,
-      "bytes": 42059,
-      "sha256": "322679b61b3a61444f6784129f7a9b7016bc74b7fdbb65cec77bdf8d933cd3ef"
+      "rows": 227,
+      "bytes": 42155,
+      "sha256": "a8f3bd19b09ce72709eb39d944dfe26f1cf13974227a03ea6ff6949b38a27f3d"
     },
     {
       "path": "stem-13.json",
       "kind": "stem",
       "bucket": "13",
-      "rows": 249,
-      "bytes": 45706,
-      "sha256": "6dfa39117284251627ee06f7e95abfdb559070798e25a75a79f549d6a9819c17"
+      "rows": 253,
+      "bytes": 46458,
+      "sha256": "89c39e2642176b52f679a0bfab6370aa9c3f6c49070845fbbe1fa1c6eba59600"
     },
     {
       "path": "stem-14.json",
       "kind": "stem",
       "bucket": "14",
-      "rows": 222,
-      "bytes": 40729,
-      "sha256": "2fd82feafc94817ae2f187e3d4dfdc62506cfd8f091201d81a0a393cd414c300"
+      "rows": 223,
+      "bytes": 40904,
+      "sha256": "d9c7ca1ca882fed0020c4974b411a0bbe86c7f7a7684fec534c61e2daf263a34"
     },
     {
       "path": "stem-15.json",
       "kind": "stem",
       "bucket": "15",
-      "rows": 227,
-      "bytes": 42725,
-      "sha256": "588e8a970fdce4f3208f156f799e6632eb7028c8671be0b9e64c576eb89c18da"
+      "rows": 229,
+      "bytes": 43102,
+      "sha256": "a8b85e73b60cf53b5c78783cc1ecd12743dd2a531dabc3385985598e95921ef2"
     },
     {
       "path": "stem-16.json",
       "kind": "stem",
       "bucket": "16",
       "rows": 242,
-      "bytes": 44351,
-      "sha256": "a457b54faa4485f06b40f1830f4209e67a7c76f3d9ac92c1520068635991160d"
+      "bytes": 44276,
+      "sha256": "0eb495f948144faa5313388d77642d1e237b9a79a3f9de48604e5a934697a338"
     },
     {
       "path": "stem-17.json",
       "kind": "stem",
       "bucket": "17",
-      "rows": 260,
-      "bytes": 47797,
-      "sha256": "e3f5a9d704173ec80a413bd512a760c560724780a3c1572dbd7da443402df327"
+      "rows": 261,
+      "bytes": 47951,
+      "sha256": "8fc08a0baf7116da3dc50aac228cbfdf7c0db62a1ea2940ca4c6d2dd34c2d299"
     },
     {
       "path": "stem-18.json",
       "kind": "stem",
       "bucket": "18",
-      "rows": 241,
-      "bytes": 44640,
-      "sha256": "9465adf92836cb63f1e507b9353c184492c7c03392986bc4821f1f94a55ad24b"
+      "rows": 243,
+      "bytes": 44982,
+      "sha256": "27db6e543379dec1d3bb4ab50cbbe169e6b5d384d274dbe5b515736099f5cebc"
     },
     {
       "path": "stem-19.json",
       "kind": "stem",
       "bucket": "19",
-      "rows": 242,
-      "bytes": 44659,
-      "sha256": "25b2cc11c58169794a7712aa7e0c68bb9b2330a7bae658840efb79258a291036"
+      "rows": 243,
+      "bytes": 44822,
+      "sha256": "b29a22b625b9e96f11266bd78d709eda9a08e35d59ee3d7db03d34c5ef71a454"
     },
     {
       "path": "stem-1a.json",
@@ -743,303 +743,303 @@
       "bucket": "1a",
       "rows": 263,
       "bytes": 48839,
-      "sha256": "209afaa4396dc536ed60aa88697cd19f54cff95e7241d5b37dffd9548f7023c7"
+      "sha256": "fe254f664966dee9afba65b5095f0ab8220eb20702065813e45ba8f494542f8a"
     },
     {
       "path": "stem-1b.json",
       "kind": "stem",
       "bucket": "1b",
-      "rows": 245,
-      "bytes": 45070,
-      "sha256": "d5ca86620503b779c7a71d5a905f39ae25ecd748af130452520e5f58a82f54e8"
+      "rows": 248,
+      "bytes": 45559,
+      "sha256": "796de5aa4d4860a7f3a7873719310b7f444bb022430b86584b7b4766cd106653"
     },
     {
       "path": "stem-1c.json",
       "kind": "stem",
       "bucket": "1c",
       "rows": 218,
-      "bytes": 40326,
-      "sha256": "56034cf8091e777875186edb91a98e97865d13c55c6185741d01aa5cbfefe2aa"
+      "bytes": 40291,
+      "sha256": "8509430f54adb1da74e08a036fef42ee88eb589bd8c22d1a0849db36f8918f5b"
     },
     {
       "path": "stem-1d.json",
       "kind": "stem",
       "bucket": "1d",
-      "rows": 240,
-      "bytes": 44483,
-      "sha256": "1c384f11c798fe50dd12e689552334807d828b7aec6de0f6d25b46dd54b3459a"
+      "rows": 243,
+      "bytes": 44982,
+      "sha256": "76542064a6bbb52fd15b11d42b0122cc0f6c51cee550649d5d3edb15bd3e904d"
     },
     {
       "path": "stem-1e.json",
       "kind": "stem",
       "bucket": "1e",
-      "rows": 204,
-      "bytes": 37878,
-      "sha256": "964c9fa263e4327831b54293bbdc9035c288d6cbcb71e644d69935da41c9aafa"
+      "rows": 205,
+      "bytes": 38052,
+      "sha256": "13c8f41b1b0eebbc8739a4596e1a003f958656016a04f73f9b363ec3535a8a83"
     },
     {
       "path": "stem-1f.json",
       "kind": "stem",
       "bucket": "1f",
-      "rows": 251,
-      "bytes": 46094,
-      "sha256": "9b1268c1b39c3d811fd5f83f6df9a76d3bc12335cbb6e7b862b5a9234638f179"
+      "rows": 252,
+      "bytes": 46265,
+      "sha256": "afcbe7c7abb232ee9f371baeb6586051d578d4f3b4c30c897563d57edeec5595"
     },
     {
       "path": "stem-20.json",
       "kind": "stem",
       "bucket": "20",
       "rows": 229,
-      "bytes": 42697,
-      "sha256": "8958c05f3d2ff828542bf47d52efa130bee82dbde7f358ecf621b00798cfa952"
+      "bytes": 42703,
+      "sha256": "c1250a7812a194d41b5c0ca552e4436802300453a1b7c68bd2df712af18e1dd3"
     },
     {
       "path": "stem-21.json",
       "kind": "stem",
       "bucket": "21",
       "rows": 251,
-      "bytes": 46368,
-      "sha256": "b82f151024aa028decbc580df8cadf791f035fb6fbdb722d5efa1cd7b8850687"
+      "bytes": 46367,
+      "sha256": "4070befd912d8ba97539b0233dddbaab2ba7edadc0369d7367969b942e647192"
     },
     {
       "path": "stem-22.json",
       "kind": "stem",
       "bucket": "22",
-      "rows": 251,
-      "bytes": 46292,
-      "sha256": "dc82ac6ad95d8ecf90b21a24173479d41c745c0f293dd043fbf0a0a4ebefc67c"
+      "rows": 252,
+      "bytes": 46469,
+      "sha256": "3a9bb900417d83d46f2be3678f81f72f8c6764fc0586eeeae1904386d5b8a26a"
     },
     {
       "path": "stem-23.json",
       "kind": "stem",
       "bucket": "23",
-      "rows": 264,
-      "bytes": 48613,
-      "sha256": "b8c84649ccd34b3f507affd28cb46051595f8931f12ea938b59106fa3882fbe3"
+      "rows": 265,
+      "bytes": 48815,
+      "sha256": "1c8399b5b0edd5ce749d89894bffd094ed9c0d478398a4d74c23cb4517c820a0"
     },
     {
       "path": "stem-24.json",
       "kind": "stem",
       "bucket": "24",
-      "rows": 235,
-      "bytes": 43806,
-      "sha256": "b030e3543e9cdcaa60db645e7cd8919e6bf607a952c59dd502f9d694855a6d72"
+      "rows": 238,
+      "bytes": 44347,
+      "sha256": "39ebb03fb3beb238b14729b098e73377ff3db309f5d51fb574bf8a7fe1ee9c5e"
     },
     {
       "path": "stem-25.json",
       "kind": "stem",
       "bucket": "25",
-      "rows": 240,
-      "bytes": 43765,
-      "sha256": "3abaf25fadbe339ffaa534ecee67942ea54939fc85a7839cbcd40f8b847b307c"
+      "rows": 241,
+      "bytes": 43934,
+      "sha256": "8f9804de609cc36c84ea53610fca9b2dfd7ff7184f224e9ffb4ed15267e4fece"
     },
     {
       "path": "stem-26.json",
       "kind": "stem",
       "bucket": "26",
-      "rows": 257,
-      "bytes": 47587,
-      "sha256": "1b9d329e84fca630edddfb11374e87969860bde8d81a70d4efb617e773d57d14"
+      "rows": 258,
+      "bytes": 47637,
+      "sha256": "fa7f1271937540d0850273d1ef5262fb15632a53fe4ad9f87594405fa01968ab"
     },
     {
       "path": "stem-27.json",
       "kind": "stem",
       "bucket": "27",
-      "rows": 246,
-      "bytes": 45992,
-      "sha256": "0744f78c549b42c3efc28374096300491b524eb807e90858eaa11aef32a5a031"
+      "rows": 250,
+      "bytes": 46636,
+      "sha256": "a814c9f668c7854df60b862882e79baf64493b82069045e584f61af8e3b6083b"
     },
     {
       "path": "stem-28.json",
       "kind": "stem",
       "bucket": "28",
-      "rows": 222,
-      "bytes": 41192,
-      "sha256": "cd16a70f14e28c942129a3a6231ada1be33dd5fc13386d5bcbe62c8b8dd87411"
+      "rows": 223,
+      "bytes": 41367,
+      "sha256": "f90b4e7c54ba12ffbb188049dc0dbb5b1108a6fb8f7eba50886d8fbd3fad7abb"
     },
     {
       "path": "stem-29.json",
       "kind": "stem",
       "bucket": "29",
-      "rows": 217,
-      "bytes": 39801,
-      "sha256": "022be423531663473c9b83dfe6ccff8225c78e9179af08a5cfe732afd33c77f1"
+      "rows": 222,
+      "bytes": 40831,
+      "sha256": "97b2d048519939cd4ba59d0c2e17d2ae07397cb5de45b56bffcc97465ddcf46b"
     },
     {
       "path": "stem-2a.json",
       "kind": "stem",
       "bucket": "2a",
-      "rows": 249,
-      "bytes": 45816,
-      "sha256": "7b74c31bb641e1dd832e0ed99b2921b91366c0fb25fde19e953acaaccdff6095"
+      "rows": 253,
+      "bytes": 46596,
+      "sha256": "37c01d731d18d6c8bab8d65879ba7c1377dede30b4db660e04fd966ad191362e"
     },
     {
       "path": "stem-2b.json",
       "kind": "stem",
       "bucket": "2b",
       "rows": 257,
-      "bytes": 47459,
-      "sha256": "64aee798c111bf8c4e68a86cc10b1a93752ccee50341d271c2e01f6a082b7dcd"
+      "bytes": 47474,
+      "sha256": "c29d0465b0d4c60637449bd00385f2ed3e9cf3b2a6dd0056897d53cf02d8f3bc"
     },
     {
       "path": "stem-2c.json",
       "kind": "stem",
       "bucket": "2c",
-      "rows": 226,
-      "bytes": 42369,
-      "sha256": "7b4fb3dfa0b2c76c1500a9936bbbc77bd0ecf1e10e9ff9bd835e7d97c65aee6a"
+      "rows": 227,
+      "bytes": 42542,
+      "sha256": "7dbbae06f911f48cea1285e7f93c9049de0598898c16e197db7b71082217837e"
     },
     {
       "path": "stem-2d.json",
       "kind": "stem",
       "bucket": "2d",
-      "rows": 226,
-      "bytes": 41751,
-      "sha256": "c708b7bde14ef8b77658af7737543e09f087c638820980b4204b82f162a49caa"
+      "rows": 227,
+      "bytes": 41903,
+      "sha256": "86faca9efed9898639a8a1e6ad2607f5405670ef775e06d0a7643060898159b5"
     },
     {
       "path": "stem-2e.json",
       "kind": "stem",
       "bucket": "2e",
       "rows": 239,
-      "bytes": 43851,
-      "sha256": "118db5adc0f202eb462268329810664616349ad6f5c9988f60657ec5f713ee6e"
+      "bytes": 43822,
+      "sha256": "fd411385da7391e6c0e59db3c2951ea5661ea20d719812b8b218de8d19578a16"
     },
     {
       "path": "stem-2f.json",
       "kind": "stem",
       "bucket": "2f",
-      "rows": 235,
-      "bytes": 43348,
-      "sha256": "7f222c8b7f5e69753ca3a98e050d0aec0f977cca76d0008059bab852f7762bbe"
+      "rows": 237,
+      "bytes": 43719,
+      "sha256": "62906b65a8452d328ca24a396654d5e428e0f2541bb27884c40a97d4cdaa5e5f"
     },
     {
       "path": "stem-30.json",
       "kind": "stem",
       "bucket": "30",
-      "rows": 248,
-      "bytes": 47072,
-      "sha256": "161b4734392ef12c2201a813ea4f1ee71ccd5a3fec8197624280a40f656d0014"
+      "rows": 250,
+      "bytes": 47444,
+      "sha256": "1757669dca1aca7b631d14590edec24f11256e137633c59e05a16fc37b8aba07"
     },
     {
       "path": "stem-31.json",
       "kind": "stem",
       "bucket": "31",
-      "rows": 212,
-      "bytes": 38829,
-      "sha256": "ba1ed8f62ffd12e961f79b85c8c7ddd9288a0ee54f7a67afa458267b363553da"
+      "rows": 213,
+      "bytes": 39019,
+      "sha256": "efca162500c81cf67bda0b04f6aa4ecf83235dc24d0f6cc630dae904a825ceb4"
     },
     {
       "path": "stem-32.json",
       "kind": "stem",
       "bucket": "32",
-      "rows": 229,
-      "bytes": 42963,
-      "sha256": "635fffc1d77e25c265011eedfb8d72116045328d2e86568a02f40f1a7e29ac25"
+      "rows": 230,
+      "bytes": 43146,
+      "sha256": "74ef06433a3b3872815c7c474fa91f1896a2e85e0bd04a26d9152a28105f830a"
     },
     {
       "path": "stem-33.json",
       "kind": "stem",
       "bucket": "33",
       "rows": 220,
-      "bytes": 40776,
-      "sha256": "c17455010610b4c578b2a713996c8eb4845c30f3aff9bce614339e44a2717002"
+      "bytes": 40777,
+      "sha256": "e8acbfecfd7fb789c3ee350e3569551756ff0ed66ca35422ff6bf53ad8605373"
     },
     {
       "path": "stem-34.json",
       "kind": "stem",
       "bucket": "34",
-      "rows": 248,
-      "bytes": 45959,
-      "sha256": "684c58f5c8cdd588f6adc4ed3c6c0228bfcdfbe7d24ea97ba7444954a96beb06"
+      "rows": 249,
+      "bytes": 46148,
+      "sha256": "34cdb7d7d771a28d88ea23be6128d5caecff054d5c36543240d035931475faf3"
     },
     {
       "path": "stem-35.json",
       "kind": "stem",
       "bucket": "35",
-      "rows": 243,
-      "bytes": 45042,
-      "sha256": "d391e068f3d56c03152866e482e99030cd8b8171e6659d9578f6c51d686072bf"
+      "rows": 245,
+      "bytes": 45336,
+      "sha256": "8e47f183d471d3cc7204b9adc778022b5571651e74bc1673b10c4e00adcdaadc"
     },
     {
       "path": "stem-36.json",
       "kind": "stem",
       "bucket": "36",
-      "rows": 268,
-      "bytes": 49470,
-      "sha256": "f781f000f53308bfcdf2effa74ea026753ad9f3776176874c16fa05923632909"
+      "rows": 269,
+      "bytes": 49645,
+      "sha256": "9138e660075a7789d90014207eda5f6946b935b989fd16d421c6c36bb846dbbf"
     },
     {
       "path": "stem-37.json",
       "kind": "stem",
       "bucket": "37",
-      "rows": 240,
-      "bytes": 44331,
-      "sha256": "2c3b6f32341d262ea9d2974411f704c0bf5c73b081d355e57f2f18920d6ab9a7"
+      "rows": 243,
+      "bytes": 44872,
+      "sha256": "315dd342165c8d3658d02db91b52548c9ae1460ccc97f58ce4d411e5e6a678df"
     },
     {
       "path": "stem-38.json",
       "kind": "stem",
       "bucket": "38",
-      "rows": 252,
-      "bytes": 46553,
-      "sha256": "f8e9e2c0035dd43a8ce81023040f741db1cb57f382f75c2851fc60bd56dbdfcc"
+      "rows": 253,
+      "bytes": 46730,
+      "sha256": "e640cd4171a1d7d38a6253c0527c9eea62910e09b79e810ac04cf367fe3d4c7c"
     },
     {
       "path": "stem-39.json",
       "kind": "stem",
       "bucket": "39",
-      "rows": 258,
-      "bytes": 48140,
-      "sha256": "d431711ca3e410f440d4ce0ff3e5c3a141c21d0f39ee7723296b65aae6e53d16"
+      "rows": 259,
+      "bytes": 48334,
+      "sha256": "a0ace538ef67b0ff4ef53e3aa61cc4950d577133a6a9ce7b85de3f7bc5c89c21"
     },
     {
       "path": "stem-3a.json",
       "kind": "stem",
       "bucket": "3a",
       "rows": 287,
-      "bytes": 52659,
-      "sha256": "2239c2785d92b8fa715c2c87cd36cf83bc536cab683e7da97699769e6e143270"
+      "bytes": 52655,
+      "sha256": "eebaa2edff520fe28a83d48b5aebff75c18dd40e47cccc9f7e2f90d95ba2d648"
     },
     {
       "path": "stem-3b.json",
       "kind": "stem",
       "bucket": "3b",
-      "rows": 216,
-      "bytes": 39525,
-      "sha256": "dfa8b921134d2ecd5cbbc7ac1c577eb90c7a97940cf3f7e03b6895a7637ee2bb"
+      "rows": 220,
+      "bytes": 40275,
+      "sha256": "0510d38a1cb5e4dddbf85f79280c449b6fad079f2429f77bdc4ae6cf3d34c2d0"
     },
     {
       "path": "stem-3c.json",
       "kind": "stem",
       "bucket": "3c",
-      "rows": 242,
-      "bytes": 45221,
-      "sha256": "351c3edfbfe86e94e91dec1ff7d88f8a9cd89785418f8d5117540ca4fbd2e926"
+      "rows": 241,
+      "bytes": 44934,
+      "sha256": "f5f1432b565eea305fc786936bb9bfdf77f479f94b15b519defb01cbe3267768"
     },
     {
       "path": "stem-3d.json",
       "kind": "stem",
       "bucket": "3d",
       "rows": 242,
-      "bytes": 44301,
-      "sha256": "73e86a84dde33fc4735d530a091bd63877d09a3fc52cd12fd9064d0cb66d8bd6"
+      "bytes": 44271,
+      "sha256": "4171a4852e33ee508a2ea3946769f7c3a19a33b6834797c657cbee580c783bab"
     },
     {
       "path": "stem-3e.json",
       "kind": "stem",
       "bucket": "3e",
       "rows": 229,
-      "bytes": 41893,
-      "sha256": "31b7d159010157f5f7548b01f69d5bb65241911999d1d77af8d749eed9ef2550"
+      "bytes": 41874,
+      "sha256": "371032bed8b37d80b11fb8efe6583e513899fcb69de59d08b9035322f77d8111"
     },
     {
       "path": "stem-3f.json",
       "kind": "stem",
       "bucket": "3f",
-      "rows": 255,
-      "bytes": 47266,
-      "sha256": "68377089ba49675b9dc3d7ed25364749406f8ffc87eac95af140bf5ea15d8b89"
+      "rows": 258,
+      "bytes": 47852,
+      "sha256": "79839937a48d5467162c5f5e6e51d099afb7c1dab9642e852f3934029cb09e24"
     }
   ]
 }

@@ -531,6 +531,27 @@ export function communityBoardMeetingEdgeAccepted(edge = {}) {
   return edge?.promoted === true || edge?.status === "promoted" || edge?.status === "official";
 }
 
+/**
+ * The publication gate holds this hosts_meeting edge because the notice date
+ * and the record date disagree. The Meetings lens omits the row, and the board
+ * page must not publish its meeting id. Other held edges stay in the board list.
+ */
+export function communityBoardMeetingDateMismatchHeld(edge = {}) {
+  return edge?.reason === "date_mismatch" || edge?.join?.reason === "date_mismatch";
+}
+
+/**
+ * A carried hosts_meeting edge the Meetings lens does not publish. The source
+ * record and the held edge stay in the meeting index. The board list still
+ * shows a held edge unless communityBoardMeetingDateMismatchHeld is true.
+ */
+export function communityBoardMeetingRowHeld(row = {}) {
+  const edge = communityBoardMeetingEdgeFromRow(row);
+  if (!edge) return false;
+  if (edge.relation !== "hosts_meeting" && edge.edge_type !== "hosts_meeting") return false;
+  return !communityBoardMeetingEdgeAccepted(edge);
+}
+
 export const COMMUNITY_BOARD_HOSTS_MEETING_EDGE_CONTRACT = COMMUNITY_BOARD_HOSTS_MEETING_CONTRACT;
 
 export const joinBoardMeetingSource = joinCommunityBoardSourceRecord;

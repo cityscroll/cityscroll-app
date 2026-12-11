@@ -2,8 +2,8 @@
   "schema": "cityscroll.analytics_payments.v1",
   "projection_contract": "cityscroll.analytical_projection.v1",
   "fact": "payment",
-  "generated_at": "2026-12-08T12:14:46.932Z",
-  "snapshot_date": "2026-12-08T12:14:46.932Z",
+  "generated_at": "2026-12-10T22:24:37.197Z",
+  "snapshot_date": "2026-12-10T22:24:37.197Z",
   "population_definition": "AP-08 independent Checkbook Spending contract-payment population; grouped by agency, payee, and payment fiscal year.",
   "dimensions": [
     "agency",
@@ -21,18 +21,18 @@
     "fiscal_years": [
       2026
     ],
-    "publisher_record_count": 1786213,
-    "source_net_check_amount": 52411195849.91,
+    "publisher_record_count": 1786267,
+    "source_net_check_amount": 52411329883.59,
     "source_receipt": "warehouse/receipts/proof/checkbook_payment_population_latest.json",
     "input": "payments.csv"
   },
   "population": {
-    "source_rows": 1786213,
-    "grouped_rows": 28608,
-    "transaction_count": 1786213,
-    "unique_transaction_count": 1636333,
-    "actual_payment_amount": 52411195849.91,
-    "duplicate_transaction_rows": 149880,
+    "source_rows": 1786267,
+    "grouped_rows": 28611,
+    "transaction_count": 1786267,
+    "unique_transaction_count": 1636374,
+    "actual_payment_amount": 52411329883.59,
+    "duplicate_transaction_rows": 149893,
     "reversal_rows": 1714
   },
   "rows": [
@@ -42658,6 +42658,16 @@
     },
     {
       "agency": "Department for the Aging",
+      "payee_name": "Robin Simmons",
+      "fiscal_year": 2026,
+      "transaction_count": 22,
+      "unique_transaction_count": 22,
+      "actual_payment_amount": 13360,
+      "contract_count": 1,
+      "contract_id": "CT112520258804663"
+    },
+    {
+      "agency": "Department for the Aging",
       "payee_name": "ROCHDALE VILLAGE SOCIAL SERVICES INC",
       "fiscal_year": 2026,
       "transaction_count": 40,
@@ -46368,6 +46378,16 @@
     },
     {
       "agency": "Department of Citywide Administrative Services",
+      "payee_name": "212-HARAKAWA INC",
+      "fiscal_year": 2026,
+      "transaction_count": 1,
+      "unique_transaction_count": 1,
+      "actual_payment_amount": 1455,
+      "contract_count": 1,
+      "contract_id": "CT185620175000315"
+    },
+    {
+      "agency": "Department of Citywide Administrative Services",
       "payee_name": "22 BEAVER BAKE CORP",
       "fiscal_year": 2026,
       "transaction_count": 10,
@@ -46585,6 +46605,16 @@
       "actual_payment_amount": 8900,
       "contract_count": 2,
       "contract_id": null
+    },
+    {
+      "agency": "Department of Citywide Administrative Services",
+      "payee_name": "A1 WORKS-IN-PROGRESS ASSOCIATES LLC",
+      "fiscal_year": 2026,
+      "transaction_count": 3,
+      "unique_transaction_count": 3,
+      "actual_payment_amount": 56952.5,
+      "contract_count": 1,
+      "contract_id": "CT185620175000315"
     },
     {
       "agency": "Department of Citywide Administrative Services",
@@ -49680,9 +49710,9 @@
       "agency": "Department of Citywide Administrative Services",
       "payee_name": "JACOB FEINBERG KATZ & MICHAELI CONSULTING GROUP LLC",
       "fiscal_year": 2026,
-      "transaction_count": 6,
-      "unique_transaction_count": 6,
-      "actual_payment_amount": 55332.42,
+      "transaction_count": 7,
+      "unique_transaction_count": 7,
+      "actual_payment_amount": 55788.92,
       "contract_count": 1,
       "contract_id": "CT185620175000315"
     },
@@ -50130,9 +50160,9 @@
       "agency": "Department of Citywide Administrative Services",
       "payee_name": "LORING CONSULTING ENGINEERS INC",
       "fiscal_year": 2026,
-      "transaction_count": 30,
-      "unique_transaction_count": 30,
-      "actual_payment_amount": 1077369.92,
+      "transaction_count": 31,
+      "unique_transaction_count": 31,
+      "actual_payment_amount": 1096593.86,
       "contract_count": 5,
       "contract_id": null
     },
@@ -50700,10 +50730,10 @@
       "agency": "Department of Citywide Administrative Services",
       "payee_name": "NATIONAL REPROGRAPHICS INC",
       "fiscal_year": 2026,
-      "transaction_count": 4,
-      "unique_transaction_count": 4,
-      "actual_payment_amount": 13220.44,
-      "contract_count": 2,
+      "transaction_count": 7,
+      "unique_transaction_count": 7,
+      "actual_payment_amount": 17386.4,
+      "contract_count": 3,
       "contract_id": null
     },
     {
@@ -176960,10 +176990,10 @@
       "agency": "Department of Environmental Protection",
       "payee_name": "RPT NEW YORK",
       "fiscal_year": 2026,
-      "transaction_count": 91,
-      "unique_transaction_count": 91,
-      "actual_payment_amount": 5359852.14,
-      "contract_count": 20,
+      "transaction_count": 90,
+      "unique_transaction_count": 90,
+      "actual_payment_amount": 5243695.46,
+      "contract_count": 19,
       "contract_id": null
     },
     {
@@ -177750,10 +177780,10 @@
       "agency": "Department of Environmental Protection",
       "payee_name": "SOA SERVICE CORPORATION",
       "fiscal_year": 2026,
-      "transaction_count": 12,
-      "unique_transaction_count": 12,
-      "actual_payment_amount": 912716.3,
-      "contract_count": 3,
+      "transaction_count": 36,
+      "unique_transaction_count": 36,
+      "actual_payment_amount": 1067292.76,
+      "contract_count": 4,
       "contract_id": null
     },
     {

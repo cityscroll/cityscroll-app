@@ -5,15 +5,15 @@
     "dataset_id": "vx8i-nprf",
     "url": "https://data.cityofnewyork.us/resource/vx8i-nprf.json",
     "landing_page": "https://data.cityofnewyork.us/d/vx8i-nprf",
-    "fetched_at": "2026-12-05",
+    "fetched_at": "2026-12-10",
     "refresh_cadence": "Daily",
     "stale_after_days": 3,
     "privacy": "Per-applicant rows and names are never retained. Only exam-level counts and list dates from group-by."
   },
   "summary": {
-    "distinct_exams": 883,
-    "total_list_rows_sum": 413488,
-    "latest_established": "2026-12-02"
+    "distinct_exams": 886,
+    "total_list_rows_sum": 412094,
+    "latest_established": "2026-12-09"
   },
   "records": [
     {
@@ -45,14 +45,6 @@
       "exam_no_raw": "0165",
       "list_count": 46,
       "established_date": "2023-06-14",
-      "extension_date": null,
-      "title_count": 1
-    },
-    {
-      "exam_number": "0192",
-      "exam_no_raw": "0192",
-      "list_count": 601,
-      "established_date": "2022-12-07",
       "extension_date": null,
       "title_count": 1
     },
@@ -461,14 +453,6 @@
       "exam_no_raw": "2054",
       "list_count": 68,
       "established_date": "2023-07-12",
-      "extension_date": null,
-      "title_count": 1
-    },
-    {
-      "exam_number": "2057",
-      "exam_no_raw": "2057",
-      "list_count": 995,
-      "established_date": "2022-12-07",
       "extension_date": null,
       "title_count": 1
     },
@@ -3003,7 +2987,7 @@
     {
       "exam_number": "4070",
       "exam_no_raw": "4070",
-      "list_count": 465,
+      "list_count": 466,
       "established_date": "2025-05-07",
       "extension_date": null,
       "title_count": 1
@@ -4467,7 +4451,7 @@
     {
       "exam_number": "5050",
       "exam_no_raw": "5050",
-      "list_count": 1180,
+      "list_count": 1190,
       "established_date": null,
       "extension_date": null,
       "title_count": 1
@@ -5011,7 +4995,7 @@
     {
       "exam_number": "5164",
       "exam_no_raw": "5164",
-      "list_count": 1460,
+      "list_count": 1461,
       "established_date": "2026-06-10",
       "extension_date": null,
       "title_count": 1
@@ -5585,6 +5569,14 @@
       "title_count": 1
     },
     {
+      "exam_number": "5618",
+      "exam_no_raw": "5618",
+      "list_count": 69,
+      "established_date": "2026-12-09",
+      "extension_date": null,
+      "title_count": 1
+    },
+    {
       "exam_number": "5620",
       "exam_no_raw": "5620",
       "list_count": 21,
@@ -5729,6 +5721,14 @@
       "title_count": 1
     },
     {
+      "exam_number": "5716",
+      "exam_no_raw": "5716",
+      "list_count": 40,
+      "established_date": "2026-10-21",
+      "extension_date": null,
+      "title_count": 1
+    },
+    {
       "exam_number": "5717",
       "exam_no_raw": "5717",
       "list_count": 6,
@@ -5867,7 +5867,7 @@
     {
       "exam_number": "6010",
       "exam_no_raw": "6010",
-      "list_count": 223,
+      "list_count": 224,
       "established_date": "2026-09-23",
       "extension_date": null,
       "title_count": 1
@@ -6769,6 +6769,14 @@
       "title_count": 1
     },
     {
+      "exam_number": "6540",
+      "exam_no_raw": "6540",
+      "list_count": 23,
+      "established_date": "2026-12-09",
+      "extension_date": null,
+      "title_count": 1
+    },
+    {
       "exam_number": "6543",
       "exam_no_raw": "6543",
       "list_count": 21,
@@ -6849,6 +6857,14 @@
       "title_count": 1
     },
     {
+      "exam_number": "6612",
+      "exam_no_raw": "6612",
+      "list_count": 41,
+      "established_date": "2026-12-02",
+      "extension_date": null,
+      "title_count": 1
+    },
+    {
       "exam_number": "6703",
       "exam_no_raw": "6703",
       "list_count": 3,
@@ -6885,6 +6901,14 @@
       "exam_no_raw": "7311",
       "list_count": 983,
       "established_date": "2026-12-02",
+      "extension_date": null,
+      "title_count": 1
+    },
+    {
+      "exam_number": "7502",
+      "exam_no_raw": "7502",
+      "list_count": 16,
+      "established_date": "2026-12-09",
       "extension_date": null,
       "title_count": 1
     },

@@ -1,8 +1,8 @@
 {
   "schema": "cityscroll.passport_ei_graph.v1",
   "method": "passport_ei_graph_v1",
-  "observed_on": "2026-12-08",
-  "generated_at": "2026-12-08T12:14:39.504Z",
+  "observed_on": "2026-12-10",
+  "generated_at": "2026-12-10T22:24:26.058Z",
   "source": {
     "path": "site/data/procurement_spine_sources.json#rows.passport_contracts",
     "census_rows": 12795,

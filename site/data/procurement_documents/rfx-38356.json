@@ -9,7 +9,7 @@
     "title": "85727B0028-B2700016 - Hot Asphalt Paving Mixes-City Truck Pick-Up - DOT",
     "agency": "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE",
     "navigator_url": "https://passport.cityofnewyork.us/page.aspx/en/bpm/process_manage_extranet/38356",
-    "observed_at": "2026-12-09T20:06:06.493Z"
+    "observed_at": "2026-12-10T23:09:42.890Z"
   },
   "observation": {
     "access_mode": "anonymous-direct-http",
@@ -20,10 +20,10 @@
       "request_url": "https://passport.cityofnewyork.us/page.aspx/en/bpm/process_manage_extranet/38356",
       "final_url": "https://passport.cityofnewyork.us/page.aspx/en/bpm/process_manage_extranet/38356",
       "status": 200,
-      "bytes": 190220,
-      "sha256": "320e68b40b1948e980e59185ed5f2e6e2a93bc06442b549e58c58499779c1e1f",
-      "requested_at": "2026-12-09T20:06:05.784Z",
-      "retrieved_at": "2026-12-09T20:06:06.493Z",
+      "bytes": 190228,
+      "sha256": "7180979c8ac6576275548c7f3f816c9a25772888e93e9bc6c85b8e0b20c98773",
+      "requested_at": "2026-12-10T23:09:42.311Z",
+      "retrieved_at": "2026-12-10T23:09:42.890Z",
       "pdf_library_version": null
     }
   },
@@ -35,7 +35,7 @@
       "sha256": "f7ad5558227b4c011cffb25cbe50bf9be2a37746392bcfb7c248e9982a404374",
       "bytes": 2406468,
       "content_type": "application/pdf;charset=UTF-8",
-      "acquired_at": "2026-12-09T20:06:07.021Z",
+      "acquired_at": "2026-12-10T23:09:43.173Z",
       "access_mode": "anonymous-direct-http",
       "raw_object_path": "warehouse/raw/passport-navigator/documents/f7ad5558227b4c011cffb25cbe50bf9be2a37746392bcfb7c248e9982a404374.pdf",
       "page_count": 162,
@@ -60,7 +60,7 @@
           "page_count": 162,
           "pages_with_text": 162,
           "ocr_required_pages": [],
-          "extracted_at": "2026-12-09T20:06:07.021Z"
+          "extracted_at": "2026-12-10T23:09:43.173Z"
         }
       ],
       "recognized_template": "nyc_solicitation_clauses.v1",
@@ -192,7 +192,7 @@
         "ontology_version": "procurement_document_facts.v1",
         "cache_key": "[\"f7ad5558227b4c011cffb25cbe50bf9be2a37746392bcfb7c248e9982a404374\",\"seqra_document_page_extract.py.v1\",\"pdftotext 26.12.0\",\"procurement-documents.v1\",\"procurement_document_facts.v1\",\"navigator_rfx_document_facts.v4\"]",
         "cache_hit": false,
-        "latency_ms": 151.08866699994542,
+        "latency_ms": 101.34716599999228,
         "stored_bytes": 2913,
         "projection_bytes": 2913,
         "model_calls": 0,
@@ -232,8 +232,8 @@
         "status": 200,
         "bytes": 2406468,
         "sha256": "f7ad5558227b4c011cffb25cbe50bf9be2a37746392bcfb7c248e9982a404374",
-        "requested_at": "2026-12-09T20:06:06.494Z",
-        "retrieved_at": "2026-12-09T20:06:07.021Z",
+        "requested_at": "2026-12-10T23:09:42.891Z",
+        "retrieved_at": "2026-12-10T23:09:43.173Z",
         "pdf_library_version": "pdftotext 26.12.0"
       }
     },
@@ -244,7 +244,7 @@
       "sha256": "fecfe07075be2ca16d6b94b66be2967e1edeb15a54e6e311f2c82f07a9ec8f80",
       "bytes": 189482,
       "content_type": "application/pdf;charset=UTF-8",
-      "acquired_at": "2026-12-09T20:06:08.151Z",
+      "acquired_at": "2026-12-10T23:09:43.892Z",
       "access_mode": "anonymous-direct-http",
       "raw_object_path": "warehouse/raw/passport-navigator/documents/fecfe07075be2ca16d6b94b66be2967e1edeb15a54e6e311f2c82f07a9ec8f80.pdf",
       "page_count": 1,
@@ -269,7 +269,7 @@
           "page_count": 1,
           "pages_with_text": 1,
           "ocr_required_pages": [],
-          "extracted_at": "2026-12-09T20:06:08.151Z"
+          "extracted_at": "2026-12-10T23:09:43.892Z"
         }
       ],
       "recognized_template": null,
@@ -297,7 +297,7 @@
         "ontology_version": "procurement_document_facts.v1",
         "cache_key": "[\"fecfe07075be2ca16d6b94b66be2967e1edeb15a54e6e311f2c82f07a9ec8f80\",\"seqra_document_page_extract.py.v1\",\"pdftotext 26.12.0\",\"procurement-documents.v1\",\"procurement_document_facts.v1\",\"navigator_rfx_document_facts.v4\"]",
         "cache_hit": false,
-        "latency_ms": 1.1135000000940636,
+        "latency_ms": 0.6717090000165626,
         "stored_bytes": 371,
         "projection_bytes": 371,
         "model_calls": 0,
@@ -323,8 +323,8 @@
         "status": 200,
         "bytes": 189482,
         "sha256": "fecfe07075be2ca16d6b94b66be2967e1edeb15a54e6e311f2c82f07a9ec8f80",
-        "requested_at": "2026-12-09T20:06:08.006Z",
-        "retrieved_at": "2026-12-09T20:06:08.151Z",
+        "requested_at": "2026-12-10T23:09:43.759Z",
+        "retrieved_at": "2026-12-10T23:09:43.892Z",
         "pdf_library_version": "pdftotext 26.12.0"
       }
     },
@@ -335,7 +335,7 @@
       "sha256": "82e49fdd59200ce94e32709cd481e5cdc9c6bb9789077c50df4c0f3e657a903b",
       "bytes": 115075,
       "content_type": "application/pdf;charset=UTF-8",
-      "acquired_at": "2026-12-09T20:06:08.499Z",
+      "acquired_at": "2026-12-10T23:09:44.129Z",
       "access_mode": "anonymous-direct-http",
       "raw_object_path": "warehouse/raw/passport-navigator/documents/82e49fdd59200ce94e32709cd481e5cdc9c6bb9789077c50df4c0f3e657a903b.pdf",
       "page_count": 5,
@@ -360,7 +360,7 @@
           "page_count": 5,
           "pages_with_text": 5,
           "ocr_required_pages": [],
-          "extracted_at": "2026-12-09T20:06:08.499Z"
+          "extracted_at": "2026-12-10T23:09:44.129Z"
         }
       ],
       "recognized_template": null,
@@ -372,21 +372,7 @@
       "unsectioned_pages": [],
       "sections": [],
       "events": [],
-      "facts": [
-        {
-          "id": "submission-channel",
-          "role": "solicitation_instructions",
-          "subject": "Submission channel",
-          "applicability": "required",
-          "value": "PASSPort",
-          "basis": "Login to PASSPort and access the RFx through the provided link.",
-          "condition": null,
-          "pdf_page": 2,
-          "locator": "tier2_verified_submission-channel",
-          "excerpt": "Login to PASSPort 1. You will receive a notification from PASSPort inviting you to respond to an opportunity created by an agency (RFx). 2. Click on the link in the notification to login into PASSPort and access the RFx.",
-          "excerpt_sha256": "3261554809da125c9b5b1caa7b65f285ab1699b81c346df0999c2d590971a749"
-        }
-      ],
+      "facts": [],
       "abstentions": [
         {
           "id": "unrecognized-template",
@@ -402,7 +388,7 @@
         "ontology_version": "procurement_document_facts.v1",
         "cache_key": "[\"82e49fdd59200ce94e32709cd481e5cdc9c6bb9789077c50df4c0f3e657a903b\",\"seqra_document_page_extract.py.v1\",\"pdftotext 26.12.0\",\"procurement-documents.v1\",\"procurement_document_facts.v1\",\"navigator_rfx_document_facts.v4\"]",
         "cache_hit": false,
-        "latency_ms": 3.7315830000443384,
+        "latency_ms": 2.190208000014536,
         "stored_bytes": 371,
         "projection_bytes": 371,
         "model_calls": 0,
@@ -428,8 +414,8 @@
         "status": 200,
         "bytes": 115075,
         "sha256": "82e49fdd59200ce94e32709cd481e5cdc9c6bb9789077c50df4c0f3e657a903b",
-        "requested_at": "2026-12-09T20:06:08.365Z",
-        "retrieved_at": "2026-12-09T20:06:08.499Z",
+        "requested_at": "2026-12-10T23:09:44.000Z",
+        "retrieved_at": "2026-12-10T23:09:44.129Z",
         "pdf_library_version": "pdftotext 26.12.0"
       }
     }
