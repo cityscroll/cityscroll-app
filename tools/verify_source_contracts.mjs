@@ -23,7 +23,6 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DAY_MS = 86_400_000;
 const LIVE_CONCURRENCY = 4;
 const NETWORK_RETRY = 3;
-const RETRY_DELAYS_MS = Object.freeze([500, 1500, 4000]);
 const DEFAULT_UA = "CityScrollSourceContracts/1.0 (+https://cityscroll.org; source-contract monitor)";
 // Publishers often ignore Range and would otherwise send the whole file.
 // A header plus one complete row fits well inside this prefix.
@@ -38,8 +37,8 @@ export function freshnessLimit(contract) {
   );
 }
 
-function ageDays(epochMs) {
-  return (Date.now() - epochMs) / DAY_MS;
+function ageDays(epochMs, nowMs = Date.now()) {
+  return (nowMs - epochMs) / DAY_MS;
 }
 
 /** Socrata floating timestamps carry no zone; the registry reads every clock as UTC. */
@@ -150,16 +149,14 @@ export async function labeledFetch(contractId, urlClass, url, options = {}) {
       const response = await fetch(url, { ...options, headers });
       // Transient upstream 429/5xx (common on Socrata under parallel load) — retry with backoff.
       if ((response.status === 429 || (response.status >= 500 && response.status <= 599)) && attempt < NETWORK_RETRY) {
-        const delayMs = RETRY_DELAYS_MS[attempt] ?? 4000;
-        await new Promise((r) => setTimeout(r, delayMs));
+        await new Promise((r) => setTimeout(r, [500, 1500, 4000][attempt] ?? 4000));
         continue;
       }
       return response;
     } catch (error) {
       lastError = error;
       if (attempt < NETWORK_RETRY) {
-        const delayMs = RETRY_DELAYS_MS[attempt] ?? 4000;
-        await new Promise((r) => setTimeout(r, delayMs));
+        await new Promise((r) => setTimeout(r, [500, 1500, 4000][attempt] ?? 4000));
         continue;
       }
     }
@@ -1000,6 +997,7 @@ export async function verifySourceContracts({ live = false } = {}) {
 }
 
 async function main() {
+  // determinism-lint: allow external-data opt-in live monitor flag; CI check mode never passes --live
   const live = process.argv.includes("--live");
   const report = await verifySourceContracts({ live });
   for (const result of report.results) console.log(`ok ${result.id}: ${result.detail}`);
