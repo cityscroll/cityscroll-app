@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "title": "Vendor footprint coverage and promotion receipt",
+  "generated_at": "2026-12-10T23:27:18.786Z",
+  "status": "qualified",
+  "qualifier_required": true,
+  "sections": [
+    "awards",
+    "contracts",
+    "payments",
+    "land",
+    "property",
+    "rules",
+    "meetings",
+    "franchise"
+  ],
+  "excluded_confidence": [
+    "tentative",
+    "review_only",
+    "not_scored"
+  ],
+  "summary": {
+    "known_awards": 54187,
+    "named_awards": 52754,
+    "linked_awards": 52754,
+    "award_linkage_rate": 0.9736,
+    "no_name_awards": 1429,
+    "normalization_blocked_awards": 4,
+    "vendor_roots": 14582,
+    "multi_domain_vendor_roots": 2,
+    "multi_domain_vendor_rate": 0.0001,
+    "multi_kind_vendor_roots": 3683,
+    "multi_kind_vendor_rate": 0.2546,
+    "section_denominators": {
+      "awards": {
+        "status": "measured",
+        "rows": 54187,
+        "basis": "full OCP award census"
+      },
+      "contracts": {
+        "status": "measured",
+        "denominator": "population-backed PASSPort contracts corroborating OCP awards",
+        "rows": 13057,
+        "vendor_roots": 3683,
+        "source_population": 61054
+      },
+      "payments": {
+        "status": "unknown",
+        "rows": null,
+        "basis": "Population denominator not materialized"
+      },
+      "land": {
+        "status": "unknown",
+        "rows": null,
+        "basis": "Vendor footprint denominator not materialized"
+      },
+      "property": {
+        "status": "unknown",
+        "rows": null,
+        "basis": "Vendor footprint denominator not materialized"
+      },
+      "rules": {
+        "status": "unknown",
+        "rows": null,
+        "basis": "Vendor footprint denominator not materialized"
+      },
+      "meetings": {
+        "status": "unknown",
+        "rows": null,
+        "basis": "Vendor footprint denominator not materialized"
+      },
+      "franchise": {
+        "status": "unknown",
+        "rows": null,
+        "basis": "Vendor footprint denominator not materialized"
+      }
+    }
+  },
+  "census": {
+    "strategy": "full_corpus_vendor_profile_aggregate",
+    "survival": {
+      "observed": 54187,
+      "normalized": 52754,
+      "blocked": 1433,
+      "scored": 52754,
+      "published": 52754
+    },
+    "blockers": {
+      "missing_vendor_name": 1429,
+      "empty_vendor_stem": 4,
+      "missing_request_id": 0
+    },
+    "no_name_floor": {
+      "rows": 1429,
+      "rate": 0.0264,
+      "label": "2.64% of snapshot rows have no vendor name"
+    }
+  },
+  "promotion": {
+    "eligible": false,
+    "gates": {
+      "award_linkage_rate": {
+        "threshold": 0.95,
+        "actual": 0.9736,
+        "passed": true
+      },
+      "multi_domain_vendor_rate": {
+        "threshold": 0.5,
+        "actual": 0.0001,
+        "passed": false
+      },
+      "section_denominator_rate": {
+        "threshold": 1,
+        "actual": 0.25,
+        "measured_sections": 2,
+        "total_sections": 8,
+        "passed": false
+      },
+      "precision_review": {
+        "reviewed_links_threshold": 200,
+        "reviewed_links_actual": 45,
+        "false_positive_rate_threshold": 0.01,
+        "false_positive_rate_actual": 0,
+        "full_corpus": false,
+        "passed": false
+      }
+    }
+  },
+  "provenance": {
+    "denominator": "site/data/ocp_awards_warehouse_lookup.json",
+    "denominator_dataset_id": "qyyg-4tf5",
+    "denominator_materialized_at": "2026-12-10T22:52:47.379Z",
+    "denominator_row_count": 54187,
+    "numerator": "full-corpus exact vendor profile aggregate (vendor_stem_v1)",
+    "precision_receipt": "warehouse/receipts/proof/wh04_er_batch_latest.json",
+    "procurement_spine": "site/data/procurement_spine_sources.json",
+    "procurement_spine_observed_on": "2026-12-10"
+  }
+}
