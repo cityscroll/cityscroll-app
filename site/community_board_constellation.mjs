@@ -38,7 +38,7 @@ import {
   communityBoardPlaceHref as canonicalCommunityBoardPlaceHref,
   communityDistrictDisplayName,
 } from "./community_board_links.mjs";
-import { communityBoardMeetingEdgeAccepted } from "./community_board_institution_edges.mjs";
+import { communityBoardMeetingDateMismatchHeld, communityBoardMeetingEdgeAccepted } from "./community_board_institution_edges.mjs";
 import {
   answerCommunityBoardGovernanceQuestion,
   buildCommunityBoardBylawGraph,
@@ -262,7 +262,7 @@ function acceptedMeetingIds(institutionEdges = []) {
 
 function withheldMeetingIds(institutionEdges = []) {
   return new Set(hostsMeetingEdges(institutionEdges)
-    .filter((edge) => !communityBoardMeetingEdgeAccepted(edge))
+    .filter(communityBoardMeetingDateMismatchHeld)
     .flatMap(meetingIdentityValues));
 }
 
@@ -336,12 +336,10 @@ function sourceRecordRows(records = [], options = {}) {
   const withheldIds = options.withheldMeetingIds instanceof Set ? options.withheldMeetingIds : new Set();
   return rows.filter((record) => record && (record.record_id || record.source_record_id))
     // An accepted event is already represented by its Meeting semantic object.
-    // A publication-held event, including date_mismatch, is absent from the
-    // page. Keep minutes and unmatched records available for provenance.
+    // A date_mismatch hold is absent from the page, including on a document
+    // row that carries that meeting id. Other held and unmatched records stay.
     .filter((record) => {
       const identities = sourceRecordIdentityValues(record);
-      // A publication-held meeting id stays out of the page, including on a
-      // document row that is not itself the event.
       if (identities.some((id) => withheldIds.has(id))) return false;
       const isEvent = record.record_kind === "event"
         || record.source_role === "upcoming_meetings"
@@ -421,8 +419,12 @@ function buildCategory(spec, board, source, districtEdge, sourceRowsForBoard, re
   if (spec.id === "meetings") {
     const edges = Array.isArray(institutionEdges) ? institutionEdges : [];
     const meetingEdges = edges.filter((edge) => edge?.relation === "hosts_meeting");
-    const accepted = meetingEdges.filter(communityBoardMeetingEdgeAccepted);
-    const items = accepted.map((edge) => relationItem(edge, "meeting"));
+    // The list keeps other held rows. The month view admits accepted edges
+    // only. A date_mismatch hold is the same publication gate the Meetings
+    // lens uses, so that meeting id is absent here.
+    const listed = meetingEdges.filter((edge) => !communityBoardMeetingDateMismatchHeld(edge));
+    const accepted = listed.filter(communityBoardMeetingEdgeAccepted);
+    const items = listed.map((edge) => relationItem(edge, "meeting"));
     return {
       ...spec,
       status: accepted.length ? "matched" : "unknown",
@@ -430,9 +432,9 @@ function buildCategory(spec, board, source, districtEdge, sourceRowsForBoard, re
       target_name: "Upcoming & recent proceedings",
       view_all_href: accepted[0]?.href || null,
       source: sourceHref,
-      provenance: accepted[0]?.provenance || source?.provenance || null,
+      provenance: accepted[0]?.provenance || listed[0]?.provenance || source?.provenance || null,
       items,
-      institution_edges: accepted,
+      institution_edges: listed,
     };
   }
   if (spec.id === "committees") {
@@ -1156,7 +1158,7 @@ function embeddablePayload(view) {
   if (Array.isArray(view.institution_edges)) {
     payload.institution_edges = view.institution_edges.filter((edge) =>
       (edge?.relation !== "hosts_meeting" && edge?.edge_type !== "hosts_meeting")
-      || communityBoardMeetingEdgeAccepted(edge));
+      || !communityBoardMeetingDateMismatchHeld(edge));
   }
   payload.resource_tasks = (view.resource_tasks || []).map(({ disposition, contact_facts, verification, ...task }) => task);
   payload.board = view.board ? { ...view.board, resource_tasks: undefined, contact_facts: undefined } : view.board;
