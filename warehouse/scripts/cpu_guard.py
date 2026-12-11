@@ -1,7 +1,7 @@
 """CPU-disciplined ingest guards — single job, headroom gate, taskpolicy wrap.
 
 Bakes the OpenL3/torment lesson into tooling: never full-blast parallel hoover
-on the MacBook. Heavy work is one batch at a time, nice'd, background I/O
+on a developer laptop. Heavy work is one batch at a time, nice'd, background I/O
 policy, and refused when headroom is CONSTRAINED.
 """
 

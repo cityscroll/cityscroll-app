@@ -163,7 +163,7 @@ fi
 #   CITYSCROLL_R2_STAGE_GROUPS / CITYSCROLL_R2_ACTIVATE_GROUPS = 0 or 1 in the
 #                                 environment override the file for one run.
 if [ -n "${CITYSCROLL_R2_PUBLISH_BUCKET:-}" ]; then
-  export CITYSCROLL_R2_PRODUCTION_WRITER="${CITYSCROLL_R2_PRODUCTION_WRITER:-mini-warehouse-refresh}"
+  export CITYSCROLL_R2_PRODUCTION_WRITER="${CITYSCROLL_R2_PRODUCTION_WRITER:-warehouse-refresh}"
   r2_args=(
     --registry "$SCRIPT_DIR/r2-data-plane-datasets.json"
     --tier "${CITYSCROLL_R2_PUBLISH_TIER:-all}"

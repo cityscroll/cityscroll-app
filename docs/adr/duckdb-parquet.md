@@ -12,7 +12,7 @@
 
 CityScroll needs repeatable joins over public bulk data without turning every
 browser request into a multi-source query. The source material can be large,
-while the MacBook has finite CPU and memory headroom. The warehouse therefore
+while a developer laptop has finite CPU and memory headroom. The warehouse therefore
 needs a columnar on-disk representation for source snapshots, a local query
 catalog, and a controlled path from raw data to product materializations.
 
