@@ -3,7 +3,7 @@ import { gzipSync } from "node:zlib";
 import { DatabaseSync } from "node:sqlite";
 
 const SCHEMA = readFileSync(new URL("../../migrations/0026_entity_intelligence_read_model.sql", import.meta.url), "utf8");
-const DOC = JSON.parse(readFileSync(new URL("../../src/data/entity_intelligence_lookup.json", import.meta.url), "utf8"));
+const DOC = JSON.parse(readFileSync(new URL("../../../site/data/entity_intelligence_lookup.json", import.meta.url), "utf8"));
 
 export function wrapD1(sqlite) {
   return {

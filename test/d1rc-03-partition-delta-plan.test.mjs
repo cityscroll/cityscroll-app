@@ -480,7 +480,7 @@ test("SQL builder publishes nonempty entities and their complete metadata", () =
     const receipt = JSON.parse(result.stdout);
     assert.ok(receipt.entity_count > 0);
     const sql = readFileSync(receipt.entity_sql, "utf8");
-    const entity = JSON.parse(readFileSync(join(ROOT, "worker/src/data/entity_intelligence_lookup.json"), "utf8"));
+    const entity = JSON.parse(readFileSync(join(ROOT, "site/data/entity_intelligence_lookup.json"), "utf8"));
     const [ref, dossier] = Object.entries(entity.by_ref).find(([, value]) => value.root?.display_name);
     const quote = (value) => `'${String(value).replaceAll("'", "''")}'`;
     assert.ok(sql.includes(`VALUES (${quote(ref)}, ${quote(dossier.root.kind)}, ${quote(dossier.root.display_name)},`));

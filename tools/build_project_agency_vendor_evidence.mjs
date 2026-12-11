@@ -26,7 +26,6 @@ const PATHS = {
   propertyResident: join(ROOT, "site/data/property_resident_snapshot.json"),
   propertyCrossDomain: join(ROOT, "site/data/property_cross_domain_lookup.json"),
   siteIntelligence: join(ROOT, "site/data/entity_intelligence_lookup.json"),
-  workerIntelligence: join(ROOT, "worker/src/data/entity_intelligence_lookup.json"),
 };
 
 const readJson = (path) => JSON.parse(readFileSync(path, "utf8"));
@@ -40,7 +39,6 @@ function materialized() {
   const property = readJson(PATHS.property);
   const propertyCrossDomain = readJson(PATHS.propertyCrossDomain);
   const siteIntelligence = readJson(PATHS.siteIntelligence);
-  const workerIntelligence = readJson(PATHS.workerIntelligence);
   const previousEvidence = siteIntelligence.project_agency_vendor || {};
   const evidence = buildProjectAgencyVendorEvidence({
     registry,
@@ -84,7 +82,6 @@ function materialized() {
     property: propertyOut,
     propertyResident,
     siteIntelligence: updateIntelligence(siteIntelligence),
-    workerIntelligence: updateIntelligence(workerIntelligence),
   };
 }
 
@@ -99,7 +96,6 @@ function stableEvidenceShape(doc) {
     resident_property_refs: subject
       ? doc.propertyResident.properties.find((row) => `notice:${row.request_id}` === subject)?.entity_refs_all || []
       : [],
-    site_worker_equal: JSON.stringify(doc.siteIntelligence) === JSON.stringify(doc.workerIntelligence),
   };
 }
 
@@ -112,7 +108,6 @@ function main() {
       property: readJson(PATHS.property),
       propertyResident: readJson(PATHS.propertyResident),
       siteIntelligence: readJson(PATHS.siteIntelligence),
-      workerIntelligence: readJson(PATHS.workerIntelligence),
     };
     if (JSON.stringify(stableEvidenceShape(committed)) !== JSON.stringify(stableEvidenceShape(expected))) {
       console.error("project-agency-vendor evidence drift — rebuild with tools/build_project_agency_vendor_evidence.mjs");
@@ -125,7 +120,6 @@ function main() {
   writeFileSync(PATHS.property, `${JSON.stringify(expected.property, null, 2)}\n`);
   writeFileSync(PATHS.propertyResident, `${JSON.stringify(expected.propertyResident, null, 2)}\n`);
   writeFileSync(PATHS.siteIntelligence, `${JSON.stringify(expected.siteIntelligence, null, 2)}\n`);
-  writeFileSync(PATHS.workerIntelligence, `${JSON.stringify(expected.workerIntelligence, null, 2)}\n`);
   console.log(`wrote reviewed project-agency-vendor evidence: bundles=${expected.evidence.public_bundle_count}`);
 }
 

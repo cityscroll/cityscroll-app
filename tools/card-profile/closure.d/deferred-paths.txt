@@ -96,7 +96,6 @@ site/data/district_weekly_digests.json
 site/data/doing_business_sources/verification_receipts/doing_business_entities_2026-07-30.json
 site/data/doing_business_warehouse_lookup.json
 site/data/e_designation_project_digest.json
-site/data/entity_intelligence_lookup.json
 site/data/entity_intelligence_shards/passport_graph.json
 site/data/exam_sources/README.md
 site/data/exam_sources/annual_schedule.json

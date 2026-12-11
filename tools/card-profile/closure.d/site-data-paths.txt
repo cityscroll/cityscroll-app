@@ -21,6 +21,7 @@ site/data/community_board_resolution_sources/board_resolution_pilot_review.v1.js
 site/data/comparative_story_signals.json
 site/data/council_land_matter_links.json
 site/data/district_activity.json
+site/data/entity_intelligence_lookup.json
 site/data/exam_certification_constellation.json
 site/data/following_procurement_suggestions.json
 site/data/geography/layer_registry.json

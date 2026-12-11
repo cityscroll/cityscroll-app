@@ -446,6 +446,7 @@
 /site/data/comparative_story_signals.json
 /site/data/council_land_matter_links.json
 /site/data/district_activity.json
+/site/data/entity_intelligence_lookup.json
 /site/data/exam_certification_constellation.json
 /site/data/following_procurement_suggestions.json
 /site/data/geography/layer_registry.json
@@ -1095,7 +1096,6 @@
 /warehouse/scripts/refresh_housing_project_activity.mjs
 /worker/.dev.vars.example
 /worker/.gitignore
-/worker/.route-read-models/
 /worker/README.md
 /worker/alerts.config.json
 /worker/d1-read-models.manifest.json
@@ -1132,7 +1132,6 @@
 /worker/src/data/community_board_resolution_review_queue.json
 /worker/src/data/district_boundaries.json
 /worker/src/data/doing_business_warehouse_lookup.json
-/worker/src/data/entity_intelligence_lookup.json
 /worker/src/data/geography/layers/nta2020/
 /worker/src/data/keyword_search_index_shards/agencies.json.br
 /worker/src/data/keyword_search_index_shards/agencies.json.gz

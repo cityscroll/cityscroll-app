@@ -26,13 +26,6 @@ import { vendorCoverageKey } from "../entity_resolution/cross_domain/vendor_cove
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT_SITE = path.join(ROOT, "site", "data", "entity_intelligence_lookup.json");
-const OUT_WORKER = path.join(
-  ROOT,
-  "worker",
-  "src",
-  "data",
-  "entity_intelligence_lookup.json",
-);
 const OUT_VENDOR_FOOTPRINT_EVIDENCE = path.join(
   ROOT,
   "docs",
@@ -203,8 +196,7 @@ function main() {
   }
 
   if (check) {
-    if (!existsSync(OUT_SITE) || !existsSync(OUT_WORKER)
-      || !existsSync(OUT_VENDOR_FOOTPRINT_EVIDENCE)
+    if (!existsSync(OUT_SITE)
       || !existsSync(OUT_VENDOR_FOOTPRINT_SITE)
       || !existsSync(OUT_VENDOR_FOOTPRINT_WORKER)
       || !existsSync(OUT_PASSPORT_GRAPH_SITE)
@@ -261,7 +253,6 @@ function main() {
     process.exit(1);
   }
   mkdirSync(path.dirname(OUT_SITE), { recursive: true });
-  mkdirSync(path.dirname(OUT_WORKER), { recursive: true });
   mkdirSync(path.dirname(OUT_VENDOR_FOOTPRINT_EVIDENCE), { recursive: true });
   mkdirSync(path.dirname(OUT_VENDOR_FOOTPRINT_SITE), { recursive: true });
   mkdirSync(path.dirname(OUT_VENDOR_FOOTPRINT_WORKER), { recursive: true });
@@ -269,7 +260,6 @@ function main() {
   mkdirSync(path.dirname(OUT_PASSPORT_GRAPH_WORKER), { recursive: true });
   const body = `${JSON.stringify(slim, null, 2)}\n`;
   writeFileSync(OUT_SITE, body);
-  writeFileSync(OUT_WORKER, body);
   writeFileSync(OUT_VENDOR_FOOTPRINT_EVIDENCE, `${JSON.stringify(footprintEvidence, null, 2)}\n`);
   const footprintBody = `${JSON.stringify(footprintCoverage)}\n`;
   writeFileSync(OUT_VENDOR_FOOTPRINT_SITE, footprintBody);
