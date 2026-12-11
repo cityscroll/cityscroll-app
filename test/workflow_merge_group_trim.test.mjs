@@ -97,7 +97,7 @@ test("non-required time-travel, home-path-leak, and architecture workflows stay 
   const architecture = read(".github/workflows/architecture-reconciliation.yml");
   assert.doesNotMatch(timeTravel, /^  pull_request:\s*$/m);
   assert.doesNotMatch(timeTravel, /^  merge_group:\s*$/m);
-  assert.match(timeTravel, /^  push:\s*$/m);
+  assert.doesNotMatch(timeTravel, /^  push:\s*$/m);
   assert.doesNotMatch(homePath, /^  merge_group:\s*$/m);
   assert.match(homePath, /^  pull_request:\s*$/m);
   assert.doesNotMatch(architecture, /^  merge_group:\s*$/m);
@@ -107,23 +107,31 @@ test("non-required time-travel, home-path-leak, and architecture workflows stay 
   assert.match(architecture, /name:\s*Reconcile architecture evidence/);
 });
 
-test("time-travel drops pull_request and merge_group and home-path-leak stays PR plus main push", () => {
+test("time-travel and ci stay off per-merge push: main while home-path-leak stays PR plus main push", () => {
+  const ci = read(".github/workflows/ci.yml");
   const timeTravel = read(".github/workflows/time-travel.yml");
   const homePath = read(".github/workflows/no-home-path-leak.yml");
 
-  // The 12-shard non-required matrix must not run on pull_request or merge_group,
-  // where it duplicated the post-merge main push and starved required CI/merge-queue
-  // runners under the org concurrency cap.
+  // The 12-shard non-required time-travel matrix runs only on off-peak schedule
+  // and manual dispatch so it never competes with required CI/merge-queue runners.
   const timeTravelTriggers = timeTravel.match(/^on:\n([\s\S]*?)\n\nconcurrency:/m);
   assert.ok(timeTravelTriggers, "time-travel trigger block is present");
   assert.deepEqual(timeTravelTriggers[1].split("\n"), [
-    "  push:",
-    "    branches: [main]",
     "  workflow_dispatch:",
     "  schedule:",
     '    - cron: "17 5 * * *"',
   ]);
-  assert.doesNotMatch(timeTravelTriggers[1], /pull_request|merge_group/);
+  assert.doesNotMatch(timeTravelTriggers[1], /pull_request|merge_group|push/);
+
+  // CI runs on pull_request, merge_group, manual dispatch, and off-peak daily
+  // schedule — not per-merge push to main, which duplicated merge_group checks.
+  const ciTriggers = ci.match(/^on:\n([\s\S]*?)\n\nconcurrency:/m);
+  assert.ok(ciTriggers, "ci trigger block is present");
+  assert.match(ciTriggers[1], /^  pull_request:\s*$/m);
+  assert.match(ciTriggers[1], /^  merge_group:\s*$/m);
+  assert.match(ciTriggers[1], /^  workflow_dispatch:\s*$/m);
+  assert.match(ciTriggers[1], /^  schedule:\s*$/m);
+  assert.doesNotMatch(ciTriggers[1], /^  push:\s*$/m);
 
   // Pull-request and main push runs stay; non-required merge_group runs are
   // dropped to avoid redundant full-tree checkouts on every queued train.

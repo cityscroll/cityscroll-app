@@ -1,7 +1,8 @@
 # CI — the integration safety net (issue #1, PR A0).
-# Unit layers run on every PR and push to main; the Playwright functional layer is
-# heavier (headless Chromium + live open-data APIs) so it runs on manual dispatch
-# until it proves stable in CI.
+# Every PR runs the full suite on pull_request and the required merge-queue checks
+# on merge_group before reaching main. Dropping the redundant per-merge push: main
+# trigger (replaced by a daily off-peak sweep + workflow_dispatch) eliminates ~30
+# duplicate runner jobs per merge that starved the merge queue under the org cap.
 name: CI
 
 on:
@@ -11,9 +12,9 @@ on:
       - site/changelog-data.json
     types: [opened, synchronize, reopened]
   merge_group:
-  push:
-    branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "37 6 * * *"
 
 concurrency:
   group: ci-${{ github.event.pull_request.number || github.ref }}
