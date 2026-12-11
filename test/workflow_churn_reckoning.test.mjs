@@ -35,10 +35,15 @@ test("full-history auxiliary workflows use blobless partial clone", () => {
   for (const wf of [
     ".github/workflows/architecture-reconciliation.yml",
     ".github/workflows/update-changelog.yml",
+    ".github/workflows/first-class-refresh.yml",
+    ".github/workflows/time-travel.yml",
   ]) {
     const body = read(wf);
     assert.match(body, /fetch-depth:\s*0\n\s+filter:\s*blob:none/, `${wf} must pair fetch-depth: 0 with filter: blob:none`);
   }
+
+  const doingBusiness = read(".github/workflows/doing-business-warehouse-lookup.yml");
+  assert.doesNotMatch(doingBusiness, /fetch-depth:\s*0/, "doing-business-warehouse-lookup.yml does not need full git history");
 });
 
 test("non-affiliation gate skips raw site/data shards and parity test reuses committed shards", () => {
