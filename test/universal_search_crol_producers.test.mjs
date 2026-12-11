@@ -128,3 +128,52 @@ test("materialized attachment text changes recall evidence but never object clas
     "attachment:20260710020:DOC-1",
   ]);
 });
+
+test("solicitation notices populate provenance.lifecycle open/closed from due_date", () => {
+  const nowMs = Date.parse("2026-12-11T12:00:00.000Z");
+  const openDoc = materializeCityRecordSearchDocument({
+    request_id: "20261117005",
+    title: "NYC Educational Construction Fund RFP",
+    section: "Procurement",
+    notice_type: "Solicitation",
+    due_date: "2026-12-15T15:00:00.000Z",
+  }, { ruleIndex: RULE_INDEX, nowMs });
+  assert.deepEqual(openDoc.provenance.lifecycle, {
+    state: "open",
+    due_date: "2026-12-15T15:00:00.000Z",
+  });
+
+  const closedDoc = materializeCityRecordSearchDocument({
+    request_id: "20260319032",
+    title: "Requirement Contract for Electrical Installations",
+    section: "Procurement",
+    notice_type: "Solicitation",
+    due_date: "2026-12-10T16:00:00.000Z",
+  }, { ruleIndex: RULE_INDEX, nowMs });
+  assert.deepEqual(closedDoc.provenance.lifecycle, {
+    state: "closed",
+    due_date: "2026-12-10T16:00:00.000Z",
+  });
+
+  const cancelledDoc = materializeCityRecordSearchDocument({
+    request_id: "20261117099",
+    title: "Cancelled: Roof Repair",
+    section: "Procurement",
+    notice_type: "Solicitation",
+    due_date: "2026-12-20T15:00:00.000Z",
+  }, { ruleIndex: RULE_INDEX, nowMs });
+  assert.deepEqual(cancelledDoc.provenance.lifecycle, {
+    state: "closed",
+    due_date: "2026-12-20T15:00:00.000Z",
+  });
+
+  const rollingDoc = materializeCityRecordSearchDocument({
+    request_id: "20210115117",
+    title: "Requirements Contract for Custodial Supplies",
+    section: "Procurement",
+    notice_type: "Solicitation",
+    due_date: null,
+    deadline_note: "rolling / no fixed deadline",
+  }, { ruleIndex: RULE_INDEX, nowMs });
+  assert.equal(rollingDoc.provenance.lifecycle, undefined);
+});

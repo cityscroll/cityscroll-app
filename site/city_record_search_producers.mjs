@@ -211,6 +211,24 @@ function procurementBrowseRecord(observation, produced, id, title) {
   };
 }
 
+function cityRecordLifecycle(observation = {}, { nowMs = null } = {}) {
+  const noticeType = compactText([
+    observation.type_of_notice_description || observation.notice_type,
+  ], 80).toLowerCase();
+  if (!/\bsolicitation\b/.test(noticeType)) return null;
+  if (observation.deadline_note) return null;
+  const dueRaw = compactText([observation.due_date], 40);
+  if (!dueRaw) return null;
+  const dueMs = Date.parse(dueRaw);
+  if (!Number.isFinite(dueMs)) return null;
+  const titleAndDesc = `${observation.title || observation.short_title || ""} ${observation.description || observation.snippet || ""}`;
+  if (/\b(?:cancelled|canceled)\b/i.test(titleAndDesc)) {
+    return { state: "closed", due_date: dueRaw };
+  }
+  const clock = Number.isFinite(nowMs) ? nowMs : Date.now();
+  return { state: dueMs > clock ? "open" : "closed", due_date: dueRaw };
+}
+
 /** Produce an admitted SearchDocument after canonical object classification. */
 export function materializeCityRecordSearchDocument(observation = {}, options = {}) {
   const produced = projectCityRecordSearchObject(observation, options);
@@ -266,6 +284,7 @@ export function materializeCityRecordSearchDocument(observation = {}, options = 
       ? "canonical_rule_projection"
       : "canonical_procurement_projection";
 
+  const lifecycle = cityRecordLifecycle(observation, { nowMs: options?.nowMs });
   const admitted = admitSearchDocument({
     schema: SEARCH_DOCUMENT_SCHEMA,
     ...object,
@@ -287,6 +306,7 @@ export function materializeCityRecordSearchDocument(observation = {}, options = 
       evidence_hrefs: produced.evidence_hrefs,
       search_text_sources: searchTextSources,
       attachment_evidence_refs: attachmentRefs,
+      ...(lifecycle ? { lifecycle } : {}),
       browse_record: evidenceOnly
         ? null
         : procurementBrowseRecord(observation, produced, id, title),
