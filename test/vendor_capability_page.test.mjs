@@ -263,20 +263,26 @@ test("handleVendorDirectory caches 200 responses in caches.default separately by
   };
   try {
     await withReads(directoryResponder, async (requested) => {
-      const first = await edgeWorker.fetch(new Request("https://cityscroll.org/vendors/?page=1&q=wilson"), edgeEnv());
+      const waited = [];
+      const ctx = { waitUntil(promise) { waited.push(promise); } };
+      const first = await edgeWorker.fetch(new Request("https://cityscroll.org/vendors/?page=1&q=wilson"), edgeEnv(), ctx);
       assert.equal(first.status, 200);
+      assert.equal(waited.length, 1, "edge cache writes must register with ctx.waitUntil so Workers keep them alive");
+      await Promise.all(waited);
       assert.equal(putCalls, 1);
       const readsAfterFirst = requested.length;
 
-      const second = await edgeWorker.fetch(new Request("https://cityscroll.org/vendors/?q=wilson&page=1"), edgeEnv());
+      const second = await edgeWorker.fetch(new Request("https://cityscroll.org/vendors/?q=wilson&page=1"), edgeEnv(), ctx);
       assert.equal(second.status, 200);
       assert.equal(second.headers.get("vary"), "Accept");
       assert.equal(requested.length, readsAfterFirst);
       assert.equal(await second.text(), await first.text());
 
-      const xml = await edgeWorker.fetch(new Request("https://cityscroll.org/vendors/?q=wilson&page=1&format=xml"), edgeEnv());
+      const xml = await edgeWorker.fetch(new Request("https://cityscroll.org/vendors/?q=wilson&page=1&format=xml"), edgeEnv(), ctx);
       assert.equal(xml.status, 200);
       assert.match(xml.headers.get("content-type"), /application\/xml/);
+      assert.equal(waited.length, 2);
+      await Promise.all(waited);
       assert.equal(putCalls, 2);
     });
     await withReads(async () => new Response("down", { status: 503 }), async () => {
@@ -287,4 +293,23 @@ test("handleVendorDirectory caches 200 responses in caches.default separately by
   } finally {
     globalThis.caches = previousCaches;
   }
+});
+
+test("retired /clarity.js returns 404 instead of falling through to the HTML app shell", async () => {
+  const env = {
+    ASSETS: {
+      async fetch() {
+        return new Response("<!doctype html><html>shell</html>", {
+          status: 200,
+          headers: { "Content-Type": "text/html; charset=utf-8" },
+        });
+      },
+    },
+  };
+  const get = await edgeWorker.fetch(new Request("https://cityscroll.org/clarity.js"), env);
+  assert.equal(get.status, 404);
+  assert.match(get.headers.get("content-type"), /text\/plain/);
+  const head = await edgeWorker.fetch(new Request("https://cityscroll.org/clarity.js", { method: "HEAD" }), env);
+  assert.equal(head.status, 404);
+  assert.equal(await head.text(), "");
 });

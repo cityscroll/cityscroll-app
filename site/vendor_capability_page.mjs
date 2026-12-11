@@ -406,7 +406,7 @@ export function vendorPageResponse(request, view) {
   });
 }
 
-export async function handleVendorDirectory(request, env) {
+export async function handleVendorDirectory(request, env, ctx = null) {
   const url = new URL(request.url);
   const asXml = wantsSemanticXml(request);
   const edgeCache = request.method === "GET" && typeof caches !== "undefined" ? caches.default : null;
@@ -440,7 +440,12 @@ export async function handleVendorDirectory(request, env) {
     const cacheHeaders = new Headers(response.headers);
     cacheHeaders.delete("Vary");
     const cacheable = new Response(response.clone().body, { status: response.status, headers: cacheHeaders });
-    edgeCache.put(cacheKey, cacheable).catch(() => {});
+    const putPromise = edgeCache.put(cacheKey, cacheable).catch(() => {});
+    if (ctx && typeof ctx.waitUntil === "function") {
+      ctx.waitUntil(putPromise);
+    } else {
+      await putPromise;
+    }
   }
   return response;
 }
