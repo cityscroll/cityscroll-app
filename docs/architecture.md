@@ -161,16 +161,18 @@ The generated `/api` capability metadata for this route is derived from `capabil
 ```
 Reader on cityscroll.org / www.cityscroll.org
   │
-  ├─ `/` (site root) · /near-you* · /following* · /prefs*
+  ├─ `/` with no query · /near-you* · /following* · /prefs*
   │      └──►  cityscroll-worker on bounded zone routes (worker/wrangler.toml `routes`)
-  │            The bare `cityscroll.org` pattern matches only `/`; `/` and `/near-you`
-  │            present the same local discovery shell and selected-place query behavior.
+  │            The bare `cityscroll.org` pattern matches only `https://cityscroll.org/`
+  │            with no query string. `/near-you*` ends in `*`, so it matches a query.
   │
-  └─ every other path ──► Cloudflare Pages project (site/)
+  └─ every other path, including a root URL with a query string ──► Cloudflare Pages
+       site/_routes.json includes `/`, so that query invokes the Pages function.
        site/_worker.js  →  site/pages_edge.mjs   (advanced-mode edge handler; default export `fetch`)
          · GET/HEAD only (405 otherwise); 503 without an ASSETS binding
-         · On hosts without the Worker apex route, bare `/` serves the static Near You
-         · shell; a root URL with place/filter query forwards to `/near-you/`.
+         · A root query stays on the promoted homepage unless it carries a recognized
+         · Near You parameter, which forwards to `/near-you/` with the query preserved.
+         · On hosts without the Worker apex route, bare `/` serves the static shell.
          │
          ├─ bounded canonical document routes rendered at the edge:
          │    /notices/<id> · /meetings/<id> · /meeting.ics · /procurements/<id>

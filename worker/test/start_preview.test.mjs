@@ -66,7 +66,7 @@ test("request/response helpers strip validators on rewrite and preserve public c
 });
 
 test("tracking and unrecognized root queries stay on the promoted homepage", async () => {
-  const workerSource = readFileSync(new URL("../src/worker.mjs", import.meta.url), "utf8");
+  const workerSource = readFileSync(new URL("../../site/start/response.mjs", import.meta.url), "utf8");
   const allowlistStart = workerSource.indexOf("NEAR_YOU_ROOT_DEEP_LINK_PARAMS = Object.freeze([");
   const allowlistEnd = workerSource.indexOf("]);", allowlistStart);
   const allowlist = workerSource.slice(allowlistStart, allowlistEnd);
@@ -225,4 +225,55 @@ test("the Pages edge adds persistent navigation on Browse without a cookie and r
   const directoryHtml = await directory.text();
   assert.match(directoryHtml, /src="\/start\/preview\.mjs"/);
   assert.match(directoryHtml, /data-build-rendered="browse-landing"/);
+});
+
+test("Pages serves the promoted homepage for root queries the Worker route does not match", async () => {
+  const routes = JSON.parse(readFileSync(new URL("../../site/_routes.json", import.meta.url), "utf8"));
+  assert.ok(routes.include.includes("/"), "Pages must invoke the edge for the site root");
+  const workerSource = readFileSync(new URL("../src/worker.mjs", import.meta.url), "utf8");
+  assert.match(workerSource, /nearYouRootSearchSelectsLegacy\(search\)/);
+
+  const assetRequests = [];
+  const env = { ASSETS: { fetch(request) {
+    assetRequests.push(new URL(request.url).pathname + new URL(request.url).search);
+    return new Response("legacy-static-home", {
+      headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=0, must-revalidate" },
+    });
+  } } };
+  const homepageQueries = [
+    "?referrer=luma",
+    "?utm_source=demo",
+    "?zzq_arbitrary=1",
+    "?utm_source=x&utm_medium=y&utm_campaign=z",
+    "?foo=bar",
+  ];
+  for (const host of ["cityscroll.org", "www.cityscroll.org"]) {
+    for (const search of homepageQueries) {
+      for (const method of ["GET", "HEAD"]) {
+        const label = `${method} ${host}/${search}`;
+        const response = await pagesEdge.fetch(new Request(`https://${host}/${search}`, { method }), env);
+        assert.equal(response.status, 200, label);
+        assert.equal(response.headers.get("location"), null, label);
+        assert.equal(response.headers.get("cache-control"), "public, max-age=300", label);
+        const body = await response.text();
+        if (method === "HEAD") assert.equal(body, "", label);
+        else {
+          assert.equal(body, START_HOMEPAGE_HTML, label);
+          assert.doesNotMatch(body, /data-primary-context="home"/, label);
+        }
+      }
+    }
+  }
+  assert.deepEqual(assetRequests, []);
+
+  const legacy = await pagesEdge.fetch(new Request("https://cityscroll.org/?geo=nta2020:BK42&lens=meetings"), env);
+  assert.equal(legacy.status, 302);
+  assert.equal(legacy.headers.get("location"), "https://cityscroll.org/near-you/?geo=nta2020:BK42&lens=meetings");
+
+  const trackedLegacy = await pagesEdge.fetch(new Request("https://www.cityscroll.org/?utm_source=demo&referrer=luma&boro=Queens"), env);
+  assert.equal(trackedLegacy.status, 302);
+  assert.equal(trackedLegacy.headers.get("location"), "https://www.cityscroll.org/near-you/?utm_source=demo&referrer=luma&boro=Queens");
+
+  const otherPath = await pagesEdge.fetch(new Request("https://cityscroll.org/about.html?referrer=luma"), env);
+  assert.equal(await otherPath.text(), "legacy-static-home");
 });
