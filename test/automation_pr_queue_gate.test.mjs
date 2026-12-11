@@ -141,20 +141,19 @@ test("all fixed-branch refresh producers use the green-check queue gate", () => 
   }
 });
 
-// The organization index manifest records the Doing Business lookup's
-// collected_at, so a lookup refresh that does not rebuild the index fails the
-// "Committed organization index freshness" check (as #3107 did on Dec 10).
-test("the Doing Business refresh rebuilds and publishes the organization index it feeds", () => {
+// Wave C7A (#3482) retired organization-index from Git to the Cloudflare R2
+// data plane (.gitignore'd, git_commit: false). The Doing Business Git refresh
+// must only stage the committed WH-05 lookup files and never re-add retired
+// organization_index artifacts back into Git.
+test("the Doing Business refresh does not commit R2-retired organization_index artifacts", () => {
   const workflow = readFileSync(new URL("../.github/workflows/doing-business-warehouse-lookup.yml", import.meta.url), "utf8");
-  const lookupBuild = workflow.indexOf("node tools/build_doing_business_warehouse_lookup.mjs --from-soda");
-  const indexBuild = workflow.indexOf("node tools/build_organization_index.mjs\n");
-  assert.ok(lookupBuild !== -1 && indexBuild > lookupBuild, "the index is rebuilt after the lookup");
-  assert.match(workflow, /node tools\/build_organization_index\.mjs --check/);
-  for (const path of ["site/data/organization_index.json", "site/data/organization_index/"]) {
-    assert.ok(workflow.includes(path), `${path} is allowed by the change guard and added to the pull request`);
+  assert.match(workflow, /node tools\/build_doing_business_warehouse_lookup\.mjs --from-soda/);
+  assert.match(workflow, /node tools\/build_doing_business_warehouse_lookup\.mjs --check/);
+  for (const retiredPath of ["site/data/organization_index.json", "site/data/organization_index/"]) {
+    assert.ok(!workflow.includes(retiredPath), `${retiredPath} is R2-retired and must not be staged by the Git PR workflow`);
   }
   assert.match(workflow, /git ls-files --modified --deleted --others --exclude-standard/,
-    "the change guard sees new and removed index shards, not only modified files");
+    "the change guard sees modified and untracked files while honoring .gitignore");
 });
 
 // The gate waits for the dispatched CI run by polling. A job timeout shorter
