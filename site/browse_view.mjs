@@ -25,6 +25,7 @@ import { meetingProcessStage, orderMeetingsByUpcomingFirst } from "./meetings_ex
 import {
   communityBoardMeetingEdgeAccepted,
   communityBoardMeetingEdgeFromRow,
+  communityBoardMeetingRowHeld,
 } from "./community_board_institution_edges.mjs";
 import { communityBoardPageHref } from "./community_board_links.mjs";
 import { communityBoardScopeHref } from "./community_board_scope_links.mjs";
@@ -1115,9 +1116,14 @@ export function buildBrowseView(facet, payload = {}, params = new URLSearchParam
     : Array.isArray(options.rows)
       ? options.rows
       : Array.isArray(payload[config.rowsKey]) ? payload[config.rowsKey] : [];
+  // The publication gate lives on the carried hosts_meeting edge. A held
+  // meeting, including date_mismatch, stays in the index and is absent here.
+  const admittedSourceRows = facet === "meetings"
+    ? sourceRows.filter((row) => !communityBoardMeetingRowHeld(row))
+    : sourceRows;
   // The Meetings read model is newest-first, which would open the list on the
   // furthest-dated recurring occurrence; the document opens on what is next.
-  const baseRows = facet === "meetings" ? orderMeetingsByUpcomingFirst(sourceRows, isoDay(asOf)) : sourceRows;
+  const baseRows = facet === "meetings" ? orderMeetingsByUpcomingFirst(admittedSourceRows, isoDay(asOf)) : admittedSourceRows;
   const futureAction = facet === "zoning" ? String(search.get("future") || "") : "";
   const hearingMode = futureAction === "hearing";
   const hearingRows = hearingMode

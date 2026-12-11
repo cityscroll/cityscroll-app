@@ -119,6 +119,82 @@ test("accepted identity is shared by Browse and the board institution page", () 
   assert.match(renderCommunityBoardConstellationDocument(view), new RegExp(`/meetings/${encodeURIComponent(meeting.meeting_id)}`));
 });
 
+test("a held date_mismatch meeting is absent from the board page and the Meetings lens", () => {
+  const meetingId = "meeting:community_board:held-date-mismatch-health";
+  const notice = {
+    ...meeting,
+    source_system: "community_board",
+    meeting_id: meetingId,
+    event_date: fixtureEventDate,
+    publisher_identifier: "held-date-mismatch-health",
+    short_title: "Health and Human Services",
+    title: "Health and Human Services",
+  };
+  const record = {
+    ...source,
+    date: "2027-01-07",
+    start_at: "2027-01-07T06:30:00-05:00",
+    publisher_identifier: "held-date-mismatch-health",
+    source_record_id: "held-date-mismatch-health",
+    record_id: "held-date-mismatch-health",
+    title: "Health and Human Services",
+  };
+  const join = joinCommunityBoardSourceRecord(notice, record);
+  assert.equal(join.reason, "date_mismatch");
+  const edge = promoteCommunityBoardHostsMeetingEdge({ meeting: notice, source_record: record, join });
+  assert.equal(edge.status, "held");
+  assert.equal(edge.href, null);
+  const row = {
+    ...notice,
+    board_id: "bronx-cb-01",
+    board_name: "Bronx Community Board 1",
+    meeting_origin: "community_board_source_observed",
+    institution_refs: { agency_ref: null, board_ref: "community-board:bronx-cb-01" },
+    institution_edge: edge,
+    institution_edges: [edge],
+    source_url: record.source_url,
+  };
+  const browseHtml = renderBrowseView(buildBrowseView("meetings", {
+    generated_at: fixtureObservedAt,
+    rows: [row],
+  }));
+  assert.equal(browseHtml.includes(meetingId), false);
+
+  const view = buildCommunityBoardConstellationView("bronx-cb-01", {
+    sourceRegistry: { sources: [{ body_id: "bronx-cb-01", body_type: "community_board", name: "Bronx Community Board 1", borough: "Bronx" }] },
+    sourceInventory: { boards: [] },
+    scorecard: { rows: [] },
+    geography: { nodes: [], public_edges: [] },
+    today: fixtureToday,
+    institutionEdges: { "bronx-cb-01": [edge] },
+    sourceRecords: [{
+      record_kind: "event",
+      record_id: record.record_id,
+      source_record_id: record.source_record_id,
+      meeting_id: meetingId,
+      target_id: meetingId,
+      title: "Health and Human Services",
+      date: record.date,
+      source_role: "upcoming_meetings",
+      object_type: "meeting",
+      source_url: record.source_url,
+    }, {
+      record_kind: "document",
+      record_id: "held-date-mismatch-agenda",
+      source_record_id: "held-date-mismatch-agenda",
+      meeting_id: meetingId,
+      meeting_key: meetingId,
+      title: "Health and Human Services agenda",
+      document_url: "https://board.example/agenda.pdf",
+      object_type: "meeting_document",
+    }],
+  });
+  const html = renderCommunityBoardConstellationDocument(view);
+  assert.equal(html.includes(meetingId), false);
+  assert.equal(view.categories.find((category) => category.id === "meetings").items.length, 0);
+  assert.equal(view.source_records.some((item) => item.meeting_id === meetingId), false);
+});
+
 test("a reviewed committee inserts has_committee before the unchanged meeting identity", () => {
   const sourceRecord = {
     ...source,

@@ -531,6 +531,18 @@ export function communityBoardMeetingEdgeAccepted(edge = {}) {
   return edge?.promoted === true || edge?.status === "promoted" || edge?.status === "official";
 }
 
+/**
+ * A carried hosts_meeting edge the publication gate holds. Published surfaces
+ * (the board page and the Meetings lens) omit the row. The source record and
+ * the held edge stay in the meeting index.
+ */
+export function communityBoardMeetingRowHeld(row = {}) {
+  const edge = communityBoardMeetingEdgeFromRow(row);
+  if (!edge) return false;
+  if (edge.relation !== "hosts_meeting" && edge.edge_type !== "hosts_meeting") return false;
+  return !communityBoardMeetingEdgeAccepted(edge);
+}
+
 export const COMMUNITY_BOARD_HOSTS_MEETING_EDGE_CONTRACT = COMMUNITY_BOARD_HOSTS_MEETING_CONTRACT;
 
 export const joinBoardMeetingSource = joinCommunityBoardSourceRecord;

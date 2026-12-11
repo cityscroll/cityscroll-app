@@ -229,6 +229,10 @@ test("board institution pages and the Meetings lens publish the same canonical m
     const promotedRows = rows.filter((row) => (row.institution_edges || [])
       .filter((edge) => edge?.relation === "hosts_meeting")
       .some(communityBoardMeetingEdgeAccepted));
+    const heldIds = new Set(rows.filter((row) => (row.institution_edges || [])
+      .some((edge) => edge?.relation === "hosts_meeting" && !communityBoardMeetingEdgeAccepted(edge)))
+      .map((row) => row.meeting_id));
+    const publishedIds = expectedIds.filter((id) => !heldIds.has(id));
     const scopeHref = communityBoardScopeHref("meetings", boardId);
     const scopeParams = new URLSearchParams(scopeHref.split("?", 2)[1] || "");
     const boardSummary = lookup.by_id[boardId].edge_summary
@@ -238,20 +242,28 @@ test("board institution pages and the Meetings lens publish the same canonical m
     const sourceNativeScoped = buildBrowseView("meetings", { rows: meetingIndex.rows }, scopeParams, { limit: 1000 });
 
     assert.equal(boardSummary.count, promotedRows.length || null, `${boardId} board count`);
-    assert.deepEqual(sourceNativeScoped.rows.map((row) => row.meeting_id).sort(), expectedIds, `${boardId} source-native Meetings scope`);
-    assert.ok(expectedIds.every((id) => scoped.rows.some((row) => row.meeting_id === id)), `${boardId} shared Meetings scope`);
+    assert.deepEqual(sourceNativeScoped.rows.map((row) => row.meeting_id).sort(), publishedIds, `${boardId} source-native Meetings scope`);
+    assert.ok(publishedIds.every((id) => scoped.rows.some((row) => row.meeting_id === id)), `${boardId} shared Meetings scope`);
     for (const row of rows) {
       const edge = communityBoardMeetingEdgeFromSourceRow(row, {
         asOf: meetingIndex.generated_at,
         sourceRoleState: "indexed",
       });
       const withinRetention = sourceRecordStatus(row, { asOf: meetingIndex.generated_at }).state === "observed";
-      const accepted = (Boolean(row.publisher_identifier) || edgePublicationBasis(row) === "official_calendar_observation") && withinRetention;
+      const datesDisagree = edge.reason === "date_mismatch";
+      const accepted = !datesDisagree
+        && (Boolean(row.publisher_identifier) || edgePublicationBasis(row) === "official_calendar_observation")
+        && withinRetention;
       assert.equal(communityBoardMeetingEdgeAccepted(edge), accepted, `${row.meeting_id} edge publication`);
       assert.equal(edge.href, accepted ? `/meetings/${encodeURIComponent(row.meeting_id)}` : null);
       assert.equal(edge.provenance?.observed_receipt?.status, "ok");
       if (accepted && edgePublicationBasis(row) !== "official_calendar_observation") {
         assert.deepEqual(edge.join?.evidence, ["exact_board_identity", "exact_date", "publisher_identifier"]);
+      } else if (datesDisagree) {
+        assert.equal(edge.reason, "date_mismatch");
+        assert.equal(boardHtml.includes(row.meeting_id), false, `${row.meeting_id} board page`);
+        assert.equal(sourceNativeScoped.rows.some((item) => item.meeting_id === row.meeting_id), false, `${row.meeting_id} source-native lens`);
+        assert.equal(scoped.rows.some((item) => item.meeting_id === row.meeting_id), false, `${row.meeting_id} shared lens`);
       } else if (!accepted) {
         assert.equal(edge.reason, row.publisher_identifier ? "source_stale" : "publisher_identifier_missing");
       }

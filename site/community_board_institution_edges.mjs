@@ -6,6 +6,7 @@ export {
   buildCommunityBoardInstitutionEdges,
   buildCommunityBoardMeetingEdge,
   communityBoardMeetingEdgeAccepted,
+  communityBoardMeetingRowHeld,
   communityBoardMeetingEdgeFromRow,
   communityBoardMeetingEdgesFromRow,
   communityBoardMeetingEdgeFromSourceRow,
