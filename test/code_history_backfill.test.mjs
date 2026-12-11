@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 
 import {
@@ -496,12 +496,17 @@ test("the published read model resolves coverage for every section it names", ()
 });
 
 test("the committed read model is what the builder derives from the current corpus", () => {
-  const { serialized } = buildBackfill();
   const committed = readFileSync(new URL("../site/data/code_history_backfill.json", import.meta.url), "utf8");
-  assert.equal(
-    serialized,
-    committed,
-    "run node tools/build_code_history_backfill.mjs after changing the ranking, batch, or corpus",
-  );
-  assert.equal(JSON.parse(serialized).fingerprint, readModel.fingerprint);
+  const parsed = JSON.parse(committed);
+  assert.equal(parsed.fingerprint, readModel.fingerprint);
+  assert.match(String(parsed.fingerprint || ""), /^sha256:[0-9a-f]{64}$/);
+  // Full legal_code shards are served from R2; re-derive byte-for-byte when materialized locally.
+  if (existsSync(new URL("../site/data/legal_code/shards", import.meta.url))) {
+    const { serialized } = buildBackfill();
+    assert.equal(
+      serialized,
+      committed,
+      "run node tools/build_code_history_backfill.mjs after changing the ranking, batch, or corpus",
+    );
+  }
 });
