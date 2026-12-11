@@ -1,5 +1,5 @@
 import boundaries from "./data/district_boundaries.json" with { type: "json" };
-import communityGeography from "./data/community_board_geography_lookup.json" with { type: "json" };
+import communityGeography from "../../site/data/community_board_geography_lookup.json" with { type: "json" };
 import nta2020Layer from "./data/geography/layers/nta2020/26B.json" with { type: "json" };
 import {
   isNearYouDeferredPath,

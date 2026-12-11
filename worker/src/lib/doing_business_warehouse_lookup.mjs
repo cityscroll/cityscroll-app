@@ -5,7 +5,7 @@
  * Vendor-profile cron uses this index before multi-page live SODA.
  */
 
-import materialization from "../data/doing_business_warehouse_lookup.json" with {
+import materialization from "../../../site/data/doing_business_warehouse_lookup.json" with {
   type: "json",
 };
 import {

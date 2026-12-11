@@ -70,15 +70,15 @@ test("a grandfathered baseline dataset on the startup graph is allowed", () => {
     inputs: {
       "src/worker.mjs": {
         bytes: 1000,
-        imports: [{ path: "src/data/zap_bbl_warehouse_lookup.json", kind: "import-statement" }],
+        imports: [{ path: "../site/data/zap_bbl_warehouse_lookup.json", kind: "import-statement" }],
       },
-      "src/data/zap_bbl_warehouse_lookup.json": { bytes: BIG, imports: [] },
+      "../site/data/zap_bbl_warehouse_lookup.json": { bytes: BIG, imports: [] },
     },
     outputs: { "worker.js": { entryPoint: "src/worker.mjs" } },
   };
   const { findings, largeStartupJson } = assessWorkerStartupBudget(metafile);
   assert.deepEqual(findings, []);
-  assert.equal(largeStartupJson[0].path, "worker/src/data/zap_bbl_warehouse_lookup.json");
+  assert.equal(largeStartupJson[0].path, "site/data/zap_bbl_warehouse_lookup.json");
 });
 
 test("a de-listed dataset (moved to lazy import) is flagged if it re-enters the startup graph", () => {
@@ -106,8 +106,8 @@ test("aggregate backstop fails when startup JSON exceeds the total budget", () =
   // Importing many allowlisted-shaped small JSONs is awkward; instead assert with a
   // tiny budget against a single allowlisted (per-file-clean) dataset so only the
   // aggregate finding can fire.
-  metafile.inputs["src/worker.mjs"].imports = [{ path: "src/data/zap_bbl_warehouse_lookup.json", kind: "import-statement" }];
-  metafile.inputs["src/data/zap_bbl_warehouse_lookup.json"] = { bytes: BIG, imports: [] };
+  metafile.inputs["src/worker.mjs"].imports = [{ path: "../site/data/zap_bbl_warehouse_lookup.json", kind: "import-statement" }];
+  metafile.inputs["../site/data/zap_bbl_warehouse_lookup.json"] = { bytes: BIG, imports: [] };
   const { findings } = assessWorkerStartupBudget(metafile, { aggregateLimitBytes: BIG - 1 });
   assert.ok(findings.some((f) => f.kind === "aggregate-startup-json-over-budget"));
   assert.ok(!findings.some((f) => f.kind === "unlisted-large-startup-json"));

@@ -50,13 +50,6 @@ import {
 
 const ROOT = REPO_ROOT;
 const OUT_SITE = path.join(ROOT, "site", "data", "doing_business_warehouse_lookup.json");
-const OUT_WORKER = path.join(
-  ROOT,
-  "worker",
-  "src",
-  "data",
-  "doing_business_warehouse_lookup.json",
-);
 const BENCH_RECEIPT = path.join(
   ROOT,
   "warehouse",
@@ -367,23 +360,19 @@ async function main() {
   // Serve gate always runs against the committed twins so CI catches empty/stale
   // snapshots without requiring a local DuckDB catalog.
   if (args.check) {
-    for (const filePath of [OUT_SITE, OUT_WORKER]) {
-      assert.ok(existsSync(filePath), `${path.relative(ROOT, filePath)} missing`);
-    }
+    assert.ok(existsSync(OUT_SITE), `${path.relative(ROOT, OUT_SITE)} missing`);
     const site = readCommittedDoc(OUT_SITE);
-    const worker = readCommittedDoc(OUT_WORKER);
-    assertServePublishTwins(site, worker, SERVE_LOOKUP_CONTRACTS.doing_business);
+    assertServePublishTwins(site, site, SERVE_LOOKUP_CONTRACTS.doing_business);
     assertDoingBusinessServeGate(site);
-    assertDoingBusinessServeGate(worker);
-    console.log("ok serve-publish contract for Doing Business twins");
+    console.log("ok serve-publish contract for Doing Business canonical lookup");
   }
 
   const { rows, mode, publisherRowCount, acquisitionReceipt } = await collectRows(args);
   // determinism-lint: allow clock fixture/benchmark materialization timestamp
   let now = new Date().toISOString();
-  if (args.check && existsSync(OUT_WORKER)) {
+  if (args.check && existsSync(OUT_SITE)) {
     try {
-      now = JSON.parse(readFileSync(OUT_WORKER, "utf8")).materialized_at || now;
+      now = JSON.parse(readFileSync(OUT_SITE, "utf8")).materialized_at || now;
     } catch {
       /* keep now */
     }
@@ -410,10 +399,7 @@ async function main() {
       "ok skip byte-stable rebuild (no full catalog in this environment; serve-gate already checked)",
     );
   } else if (args.check) {
-    const outs = [
-      writeOrCheck(OUT_SITE, doc, true),
-      writeOrCheck(OUT_WORKER, doc, true),
-    ];
+    const outs = [writeOrCheck(OUT_SITE, doc, true)];
     for (const row of outs) {
       console.log(`ok ${path.relative(ROOT, row.path)}`);
     }
@@ -421,9 +407,7 @@ async function main() {
     // Never freeze an empty live_fallback over a committed full catalog. When
     // the warehouse/SODA acquisition cannot produce a bulk serve, retain the
     // last-good twin so Land/vendor attach keep working across refresh.
-    const existing = existsSync(OUT_WORKER)
-      ? readCommittedDoc(OUT_WORKER)
-      : (existsSync(OUT_SITE) ? readCommittedDoc(OUT_SITE) : null);
+    const existing = existsSync(OUT_SITE) ? readCommittedDoc(OUT_SITE) : null;
     const decision = args.fixture
       ? { action: "publish", reason: "fixture_allow_degraded", document: doc }
       : decideWarehouseServePublish(existing, doc, {
@@ -445,10 +429,7 @@ async function main() {
       );
     } else {
       assertDoingBusinessServeGate(doc);
-      const outs = [
-        writeOrCheck(OUT_SITE, doc, false),
-        writeOrCheck(OUT_WORKER, doc, false),
-      ];
+      const outs = [writeOrCheck(OUT_SITE, doc, false)];
       for (const row of outs) {
         console.log(
           `wrote ${path.relative(ROOT, row.path)} (${row.bytes} bytes, ${doc.row_count} rows, mode=${mode})`,
@@ -457,7 +438,7 @@ async function main() {
     }
   }
   if (args.bench) {
-    const receipt = await bench(rows.length ? rows : readCommittedDoc(OUT_WORKER).rows || [], acquisitionReceipt);
+    const receipt = await bench(rows.length ? rows : readCommittedDoc(OUT_SITE).rows || [], acquisitionReceipt);
     console.log(receipt.summary);
     console.log("receipt:", path.relative(ROOT, BENCH_RECEIPT));
   } else if (!args.check && acquisitionReceipt) {

@@ -7,7 +7,7 @@
  * `fetchBbls`.
  */
 
-import materialization from "../data/zap_bbl_warehouse_lookup.json" with { type: "json" };
+import materialization from "../../../site/data/zap_bbl_warehouse_lookup.json" with { type: "json" };
 
 let _index = null;
 

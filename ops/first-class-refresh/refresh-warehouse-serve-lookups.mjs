@@ -52,7 +52,7 @@ export const WAREHOUSE_SERVE_LOOKUPS = Object.freeze([
     builder: "tools/build_zap_warehouse_lookup.mjs",
     builder_args: Object.freeze(["--from-soda"]),
     site_path: "site/data/zap_projects_warehouse_lookup.json",
-    worker_path: "worker/src/data/zap_projects_warehouse_lookup.json",
+    worker_path: null,
   }),
   Object.freeze({
     id: "zap_bbl",
@@ -61,7 +61,7 @@ export const WAREHOUSE_SERVE_LOOKUPS = Object.freeze([
     builder: "tools/build_zap_bbl_warehouse_lookup.mjs",
     builder_args: Object.freeze(["--all"]),
     site_path: "site/data/zap_bbl_warehouse_lookup.json",
-    worker_path: "worker/src/data/zap_bbl_warehouse_lookup.json",
+    worker_path: null,
   }),
   Object.freeze({
     id: "doing_business",
@@ -69,7 +69,7 @@ export const WAREHOUSE_SERVE_LOOKUPS = Object.freeze([
     contract_id: "doing_business",
     builder: "tools/build_doing_business_warehouse_lookup.mjs",
     site_path: "site/data/doing_business_warehouse_lookup.json",
-    worker_path: "worker/src/data/doing_business_warehouse_lookup.json",
+    worker_path: null,
   }),
   Object.freeze({
     id: "city_record_pin_chain",

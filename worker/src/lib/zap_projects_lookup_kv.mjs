@@ -10,12 +10,12 @@ import { stampLandRegulatoryEffect } from "../../../site/land_regulatory_effect.
 import { stampLandActionProcedureResolution } from "../../../site/land_action_procedure_resolution.mjs";
 import { stampAffectedReviewBodies } from "../../../site/land_affected_review_body.mjs";
 import { stampLandAuthoritySummary } from "../../../site/land_authority_summary.mjs";
-import communityBoardGeography from "../data/community_board_geography_lookup.json" with { type: "json" };
+import communityBoardGeography from "../../../site/data/community_board_geography_lookup.json" with { type: "json" };
 import {
   stampZapEnvironmentalProjection,
   ZAP_ENVIRONMENTAL_SOURCE_COLS,
 } from "../../../warehouse/lib/zap_environmental_projection.mjs";
-import zapProjectsLookupFloor from "../data/zap_projects_warehouse_lookup.json" with { type: "json" };
+import zapProjectsLookupFloor from "../../../site/data/zap_projects_warehouse_lookup.json" with { type: "json" };
 import { readKvValue } from "./preset_fallback_kv.mjs";
 
 export const ZAP_PROJECTS_LOOKUP_KV_KEY = "land:zap-lookup:v1";

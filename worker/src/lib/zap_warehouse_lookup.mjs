@@ -6,7 +6,7 @@
  * floor. Live SODA remains the miss fallback in `fetchOpenDataRow`.
  */
 
-import materialization from "../data/zap_projects_warehouse_lookup.json" with { type: "json" };
+import materialization from "../../../site/data/zap_projects_warehouse_lookup.json" with { type: "json" };
 
 let _index = null;
 

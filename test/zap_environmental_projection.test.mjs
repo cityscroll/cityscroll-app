@@ -29,7 +29,6 @@ import {
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const GOLD = join(ROOT, "test/fixtures/zap_environmental_projection/gold.v1.json");
 const LOOKUP = join(ROOT, "site/data/zap_projects_warehouse_lookup.json");
-const LOOKUP_WORKER = join(ROOT, "worker/src/data/zap_projects_warehouse_lookup.json");
 const LAND_DEFAULT = join(ROOT, "site/data/land_default_ulurp.json");
 const RECEIPT = join(
   ROOT,
@@ -177,10 +176,7 @@ describe("ZAP environmental projection invariants", () => {
 describe("committed ZAP lookup + first-paint boundary", () => {
   it("twins carry environmental projection without dropping identity keys", () => {
     assert.ok(existsSync(LOOKUP));
-    assert.ok(existsSync(LOOKUP_WORKER));
     const site = JSON.parse(readFileSync(LOOKUP, "utf8"));
-    const worker = JSON.parse(readFileSync(LOOKUP_WORKER, "utf8"));
-    assert.deepEqual(site.rows, worker.rows);
     assert.equal(zapEnvironmentalProjectionFindings(site).join("\n"), "");
     const unknown = site.rows.find((row) => row.project_id === "2025K0305");
     assert.ok(unknown, "2025K0305 remains in the lookup");

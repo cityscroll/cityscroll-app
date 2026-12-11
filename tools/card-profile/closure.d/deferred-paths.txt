@@ -94,7 +94,6 @@ site/data/dcas_vehicle_auctions.json
 site/data/district_boundaries.json
 site/data/district_weekly_digests.json
 site/data/doing_business_sources/verification_receipts/doing_business_entities_2026-07-30.json
-site/data/doing_business_warehouse_lookup.json
 site/data/e_designation_project_digest.json
 site/data/entity_intelligence_shards/passport_graph.json
 site/data/exam_sources/README.md
@@ -212,7 +211,6 @@ site/data/ulurp_recommendation_sources/verification_receipts/ulurp_recommendatio
 site/data/ulurp_recommendation_sources/verification_receipts/ulurp_recommendations_source_records_2026-08-12.json
 site/data/ulurp_recommendations_lookup.json
 site/data/watch_templates.json
-site/data/zap_bbl_warehouse_lookup.json
 site/data/zap_outcome_sources/verification_receipts/zap_hearing_logistics_2026-08-04.json
 site/data/zap_project_sources/verification_receipts/zap_projects_source_records_2026-08-16.json
 site/data/zoning_statistics.json

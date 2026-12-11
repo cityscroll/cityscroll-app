@@ -310,7 +310,7 @@ export function landZapFreshnessPaths() {
   return {
     root: REPO_ROOT,
     lookup_site: "site/data/zap_projects_warehouse_lookup.json",
-    lookup_worker: "worker/src/data/zap_projects_warehouse_lookup.json",
+    lookup_worker: "site/data/zap_projects_warehouse_lookup.json",
     keyword_index: "worker/src/data/keyword_search_index.json",
     land_default: "site/data/land_default_ulurp.json",
     upcoming_hearings: "site/data/land_upcoming_hearings.json",

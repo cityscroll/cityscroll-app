@@ -34,9 +34,7 @@ import { DCAS_VEHICLE_AUCTION_DATASET } from "../site/dcas_vehicle_auctions.mjs"
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT_SITE = join(ROOT, "site/data/property_cross_domain_lookup.json");
-const BBL_LOOKUP_PATH = existsSync(join(ROOT, "site/data/zap_bbl_warehouse_lookup.json"))
-  ? join(ROOT, "site/data/zap_bbl_warehouse_lookup.json")
-  : join(ROOT, "worker/src/data/zap_bbl_warehouse_lookup.json");
+const BBL_LOOKUP_PATH = join(ROOT, "site/data/zap_bbl_warehouse_lookup.json");
 const HISTORICAL_CONTEXT_DIR = join(ROOT, "site/data/historical_project_context");
 const LL48_PATH = join(ROOT, "site/data/property_ll48_lookup.json");
 const PROPERTY_OBS_PATH = join(ROOT, "site/data/property_domain_observations.json");
