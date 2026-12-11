@@ -131,7 +131,14 @@ function recordedIdentity(identity) {
 }
 
 function integrity() {
-  const fsck = spawnSync("git", ["fsck", "--connectivity-only"], { cwd: ROOT, encoding: "utf8" });
+  // The receipt keeps the exit status only. spawnSync's default one-megabyte
+  // stdout cap kills fsck once a checkout lists more dangling objects than that,
+  // and the status then comes back null. Discard the listing so the exit code
+  // is the one git actually returned.
+  const fsck = spawnSync("git", ["fsck", "--connectivity-only"], {
+    cwd: ROOT,
+    stdio: ["ignore", "ignore", "ignore"]
+  });
   return {
     fsck_connectivity_only_exit: fsck.status,
     fsck_method:
