@@ -24,7 +24,7 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-          fetch-depth: 0
+          fetch-depth: 1
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -52,10 +52,8 @@ jobs:
           fi
           while IFS= read -r path; do
             case "$path" in
-              site/data/address-index/*.json) ;;
               site/data/meeting-geography-backfill|site/data/meeting-geography-backfill/*) ;;
               site/data/shared_meeting_read_model.json|site/data/shared_meeting_read_model|site/data/shared_meeting_read_model/*) ;;
-              site/data/parcel-geography|site/data/parcel-geography/*) ;;
               site/data/land_place_membership.json) ;;
               site/data/land-place-evidence|site/data/land-place-evidence/*) ;;
               site/data/land-place-generations|site/data/land-place-generations/*) ;;
@@ -87,11 +85,9 @@ jobs:
             - `node tools/build_land_place_membership.mjs --check`
             - `node tools/backtest_procurement_intent_radar.mjs --check`
           add-paths: |
-            site/data/address-index/*.json
             site/data/meeting-geography-backfill/**
             site/data/shared_meeting_read_model.json
             site/data/shared_meeting_read_model/**
-            site/data/parcel-geography/**
             site/data/land_place_membership.json
             site/data/land-place-evidence/**
             site/data/land-place-generations/**

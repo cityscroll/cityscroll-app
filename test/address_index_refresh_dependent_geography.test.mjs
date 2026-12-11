@@ -185,3 +185,13 @@ test("Land place builders remain covered after the address-geography producer st
     assert.ok(covered.includes(builder) || readRegistry(REPO_ROOT).not_rebuilt.some((entry) => entry.builder === builder));
   }
 });
+
+test("geocoder workflow omits Wave C7B R2-retired address-index and parcel-geography from Git PR staging and uses shallow checkout", () => {
+  const workflow = readFileSync(path.join(REPO_ROOT, ".github/workflows/geocoder-address-index.yml"), "utf8");
+  assert.doesNotMatch(workflow, /fetch-depth:\s*0/, "geocoder-address-index.yml does not need full git history");
+  assert.doesNotMatch(workflow, /site\/data\/address-index\//, "address-index is R2-retired and must not be staged in Git PRs");
+  assert.doesNotMatch(workflow, /site\/data\/parcel-geography/, "parcel-geography is R2-retired and must not be staged in Git PRs");
+  const paths = publishedPaths(readRegistry(REPO_ROOT));
+  assert.equal(coveredByPublishedPaths("site/data/address-index/manifest.json", paths), false);
+  assert.equal(coveredByPublishedPaths("site/data/parcel-geography/manifest.json", paths), false);
+});
