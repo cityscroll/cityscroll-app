@@ -20,8 +20,10 @@ export const DIGEST_SHADOW_UPSTREAM_ISSUE_TITLE = "Digest shadow source is unava
 export const DIGEST_SHADOW_DELIVERY_ISSUE_TITLE = "Digest delivery receipt needs attention";
 /** Same 12-minute window the started-stall recovery playbook uses. */
 export const DIGEST_SHADOW_STARTED_GRACE_MS = 12 * 60 * 1000;
-/** Soak window before paging on transient upstream SODA/source outages in digest shadow. */
-export const DIGEST_SHADOW_UPSTREAM_SOAK_MS = 20 * 60 * 1000;
+/** Soak window before paging on transient upstream SODA/source outages in digest shadow.
+ * Sized above a full 691-watch delivery-free rebuild (~14-16m) so the automatic retry
+ * has time to finalize before the single delayed re-probe runs. */
+export const DIGEST_SHADOW_UPSTREAM_SOAK_MS = 25 * 60 * 1000;
 
 /** True when report findings name a delivery-ledger fault (missing, incomplete, or zero sends). */
 export function hasDigestDeliveryFault(findings = [], report = {}) {
@@ -152,6 +154,36 @@ function digestShadowIssueBody({ healthy, upstream, unreachable, observed, redli
   return `The digest shadow rehearsal reported ${observed || "an unnamed status"}.\n\n${JSON.stringify({ redlines: sanitize(redlines), upstream_incidents: sanitize(incidents), degraded_receipt: sanitize(report?.degraded_receipt || null) }, null, 2).slice(0, 16000)}`;
 }
 
+async function triggerDigestShadowRebuild({ url, key, fetchImpl }) {
+  try {
+    const response = await fetchImpl(url, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${key}`,
+        "Content-Type": "application/json",
+      },
+      body: "{}",
+    });
+    let payload = null;
+    try { payload = await response.json(); } catch { payload = null; }
+    return {
+      triggered: Boolean(response?.ok),
+      http_status: response?.status ?? null,
+      run_id: payload?.run_id || null,
+      status: payload?.status || null,
+      error: response?.ok ? null : (payload?.error || `HTTP ${response?.status ?? "unknown"}`),
+    };
+  } catch (error) {
+    return {
+      triggered: false,
+      http_status: null,
+      run_id: null,
+      status: null,
+      error: String(error?.message || error),
+    };
+  }
+}
+
 async function recordDigestShadowCycle(job, context, {
   result,
   fingerprint = null,
@@ -161,6 +193,8 @@ async function recordDigestShadowCycle(job, context, {
   upstreamFirstSeenAt = null,
   upstreamRunDay = null,
   upstreamReprobeAttempted = false,
+  upstreamRebuildTriggeredAt = null,
+  upstreamRebuildRunId = null,
 }) {
   await mkdir(join(context.stateDir, "jobs", job.id), { recursive: true });
   if (fingerprint) {
@@ -173,6 +207,8 @@ async function recordDigestShadowCycle(job, context, {
       upstream_first_seen_at: upstreamFirstSeenAt,
       upstream_run_day: upstreamRunDay,
       upstream_reprobe_attempted: upstreamReprobeAttempted,
+      upstream_rebuild_triggered_at: upstreamRebuildTriggeredAt,
+      upstream_rebuild_run_id: upstreamRebuildRunId,
     }, null, 2)}\n`, "utf8");
   }
   const observation = observationFromCycle({
@@ -279,6 +315,35 @@ export async function runDigestShadowJob(job, context) {
     ? (context.now.getTime() - Date.parse(upstreamFirstSeenAt))
     : 0;
   const upstreamWithinSoak = upstream && upstreamSoakMs > 0 && upstreamElapsedMs < upstreamSoakMs;
+  let upstreamRebuildTriggeredAt = (upstream && previous?.upstream_run_day === today && previous?.upstream_rebuild_triggered_at)
+    ? previous.upstream_rebuild_triggered_at
+    : null;
+  let upstreamRebuildRunId = (upstream && previous?.upstream_run_day === today && previous?.upstream_rebuild_run_id)
+    ? previous.upstream_rebuild_run_id
+    : null;
+  let upstreamRebuild = null;
+  // On the first soaking DEGRADED_UPSTREAM hit of the day (with no rebuild already
+  // running), trigger ONE delivery-free POST /admin/digest-shadow rebuild so the
+  // delayed re-probe observes a fresh attempt instead of re-reading the same stale
+  // morning SODA timeout. Strictly bounded to once per run_day and fail-safe if
+  // POST is rejected (e.g. read-only SHADOW_STATUS_KEY).
+  if (upstreamWithinSoak && !deliveryFault && !upstreamRebuildTriggeredAt) {
+    if (report?.current_rebuild_owner) {
+      upstreamRebuildTriggeredAt = context.now.toISOString();
+      upstreamRebuildRunId = typeof report.current_rebuild_owner === "object"
+        ? (report.current_rebuild_owner.run_id || null)
+        : null;
+      upstreamRebuild = {
+        triggered: false,
+        skipped_reason: "rebuild-already-running",
+        run_id: upstreamRebuildRunId,
+      };
+    } else {
+      upstreamRebuild = await triggerDigestShadowRebuild({ url, key, fetchImpl });
+      upstreamRebuildTriggeredAt = context.now.toISOString();
+      upstreamRebuildRunId = upstreamRebuild.run_id || null;
+    }
+  }
   const degradedReason = deliveryFault
     ? "delivery-receipt-fault"
     : buildClear || healthy
@@ -345,6 +410,7 @@ export async function runDigestShadowJob(job, context) {
     finding_severity: severity,
     comment_written: commentWritten,
     comment_suppressed: commentSuppressed,
+    ...(upstreamRebuild ? { upstream_rebuild: sanitize(upstreamRebuild) } : {}),
     body: withinGrace && !deliveryFault
       ? `The digest shadow rehearsal is still STARTED inside the ${DIGEST_SHADOW_STARTED_GRACE_MS / 60000}-minute grace window. No attention issue is opened until grace expires or the run finalizes.\n\n${JSON.stringify({ status: observed, run_day: summary.run_day, progress_at: summary.progress_at || summary.ran_at || null }, null, 2)}`
       : upstreamWithinSoak && !deliveryFault
@@ -433,6 +499,8 @@ export async function runDigestShadowJob(job, context) {
     upstreamFirstSeenAt: upstream ? upstreamFirstSeenAt : null,
     upstreamRunDay: upstream ? today : null,
     upstreamReprobeAttempted: upstream ? Boolean(previous?.upstream_run_day === today && previous?.upstream_reprobe_attempted) : false,
+    upstreamRebuildTriggeredAt: upstream ? upstreamRebuildTriggeredAt : null,
+    upstreamRebuildRunId: upstream ? upstreamRebuildRunId : null,
   });
   return { result, intents };
 }
