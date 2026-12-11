@@ -140,7 +140,7 @@ test("a changed source opens its own issue and raises a legal-source-changed jud
   assert.ok(changed.includes("ppb-3-08.md"), JSON.stringify(changed));
   const opened = output.intents.find((intent) => intent.issue.mode === "open" && intent.issue.title === "Procurement legal source changed: ppb-3-08.md");
   assert.ok(opened, "the changed source opens a titled issue");
-  assert.match(opened.issue.body, /not legal advice/i);
+  assert.match(opened.issue.body, /automated text-difference signal/i);
 
   const findings = monitorRepairFindings(JOB, output);
   const finding = findings.findings.find((row) => parseRepairSignature(row.signature)?.failure_class === "legal-source-changed");

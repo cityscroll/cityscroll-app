@@ -894,7 +894,7 @@ function legalSourceChangedBody(row) {
     broken.length
       ? `A reviewed quote no longer occurs for: ${broken.join(", ")}. Re-read the source and propose a register change (a new record_version) through a reviewed commit.`
       : "Every reviewed quote still occurs; re-read the section and decide whether a register change is needed.",
-    "This is an automated text-difference signal, not legal advice, and nothing here has been reviewed by a legal practitioner.",
+    "This is an automated text-difference signal; review the source text directly before proposing a register commit.",
   ].join("\n");
 }
 
