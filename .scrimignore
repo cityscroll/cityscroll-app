@@ -13,6 +13,9 @@ docs/evidence/near-you-shell-readback/delivery.json
 site/data/meeting_notice_materialization.json
 site/data/shared_meeting_read_model.json
 site/data/shared_meeting_read_model/**
+site/data/community_district_digests.json
+site/data/district_activity.json
+worker/src/data/district_activity.json
 docs/evidence/discovery-recovery-journey/local-capture-manifest.json
 architecture/watermark.d/bindings.json
 architecture/watermark.d/canary--worker-bindings.json

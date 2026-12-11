@@ -38,7 +38,13 @@ function padRecord(row, columns) {
   const boro = get("boro").trim();
   const block = get("block").trim().padStart(5, "0");
   const lot = get("lot").trim().padStart(4, "0");
-  const bbl = `${boro}${block}${lot}`;
+  const lotNum = Number(lot);
+  const billBblRaw = columns.has("billbbl") ? get("billbbl").trim().replace(/\D/g, "") : "";
+  // Prefer PAD's official Condo Billing BBL (7501-7599) for condo unit rows
+  // (1001-6999) so downstream MapPLUTO parcel lookups match directly.
+  const bbl = (lotNum >= 1001 && lotNum <= 6999 && /^[1-5]\d{9}$/.test(billBblRaw))
+    ? billBblRaw
+    : `${boro}${block}${lot}`;
   const street = normalizeStreetName(get("stname"));
   const lowSortRaw = get("lhns").trim();
   const highSortRaw = get("hhns").trim();
@@ -97,7 +103,7 @@ async function eachLine(lines, visit) {
 }
 
 export async function buildAddressIndexFromPadLines(lines, {
-  generatedAt = new Date().toISOString(),
+  generatedAt = new Date().toISOString(), // determinism-lint: allow clock caller-supplied generation timestamp; check/fixture callers pass generatedAt
   sourceSha256 = null,
   sourceVersion = "unknown",
   shardCount = 64,

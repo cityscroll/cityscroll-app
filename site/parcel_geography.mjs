@@ -320,6 +320,182 @@ export function lookupParcelMemberships(shardDoc, bbl) {
   return { bbl: id, lat: entry.lat, lon: entry.lon, memberships };
 }
 
+export const CONDO_UNIT_LOT_MIN = 1001;
+export const CONDO_UNIT_LOT_MAX = 6999;
+export const CONDO_BILLING_LOT_MIN = 7501;
+export const CONDO_BILLING_LOT_MAX = 7520;
+
+/**
+ * True when a 10-digit NYC BBL carries a condominium unit tax lot (1001-6999).
+ * MapPLUTO indexes condominiums on their billing lot (7501-7599) rather than
+ * individual unit lots, while NYC DCP PAD emits unit BBLs on address rows.
+ * @param {string} bbl
+ * @returns {boolean}
+ */
+export function isCondoUnitBbl(bbl) {
+  const id = normalizeBbl(bbl);
+  if (!id) return false;
+  const lot = Number(id.slice(6));
+  return Number.isInteger(lot) && lot >= CONDO_UNIT_LOT_MIN && lot <= CONDO_UNIT_LOT_MAX;
+}
+
+/**
+ * Candidate MapPLUTO condo billing BBLs on the same borough+block as a condo unit BBL.
+ * @param {string} bbl
+ * @param {number} [maxBillingLot]
+ * @returns {string[]}
+ */
+export function condoBillingBblCandidates(bbl, maxBillingLot = CONDO_BILLING_LOT_MAX) {
+  const id = normalizeBbl(bbl);
+  if (!isCondoUnitBbl(id)) return [];
+  const blockPrefix = id.slice(0, 6);
+  const out = [];
+  for (let lot = CONDO_BILLING_LOT_MIN; lot <= maxBillingLot; lot += 1) {
+    out.push(`${blockPrefix}${String(lot).padStart(4, "0")}`);
+  }
+  return out;
+}
+
+/**
+ * Combine one or more MapPLUTO condo billing-lot bundles on the same NYC city
+ * block into a single conservative parcel membership bundle for a PAD condo
+ * unit BBL.
+ *
+ * - 0 billing lots -> null (honest absence; never invents a place).
+ * - 1 billing lot -> exact billing-lot bundle (unambiguous condo on block).
+ * - >1 billing lots -> keeps a layer as `matched` ONLY when every billing lot
+ *   on the block agrees on the exact same single feature ID; any layer that
+ *   splits across billing lots becomes `ambiguous_boundary` rather than guessing.
+ */
+export function mergeBlockCondoParcelBundles(unitBbl, billingBundles = []) {
+  const id = normalizeBbl(unitBbl);
+  const bundles = (Array.isArray(billingBundles) ? billingBundles : []).filter(Boolean);
+  if (!id || bundles.length === 0) return null;
+  if (bundles.length === 1) {
+    return {
+      ...bundles[0],
+      unit_bbl: id,
+      billing_bbl: bundles[0].bbl,
+      condo_resolution: "unique_block_billing_lot",
+    };
+  }
+  const memberships = {};
+  for (const type of PARCEL_MEMBERSHIP_LAYERS) {
+    const first = bundles[0].memberships?.[type] || null;
+    const allMatchedSingle = bundles.every((bundle) => {
+      const m = bundle.memberships?.[type];
+      return m && m.status === "matched" && Array.isArray(m.ids) && m.ids.length === 1;
+    });
+    const distinctIds = [...new Set(
+      bundles.flatMap((bundle) => bundle.memberships?.[type]?.ids || []),
+    )].sort();
+    if (allMatchedSingle && distinctIds.length === 1) {
+      memberships[type] = { ...first };
+    } else if (distinctIds.length > 1) {
+      memberships[type] = {
+        ids: distinctIds,
+        status: "ambiguous_boundary",
+        boundaryIds: distinctIds,
+        vintage: first?.vintage ?? null,
+        geometry_fidelity: first?.geometry_fidelity ?? null,
+        sha256: first?.sha256 ?? null,
+      };
+    } else {
+      const status = bundles.some((bundle) => bundle.memberships?.[type]?.status === "source_unavailable")
+        ? "source_unavailable"
+        : "not_covered";
+      memberships[type] = {
+        ids: [],
+        status,
+        boundaryIds: [],
+        vintage: first?.vintage ?? null,
+        geometry_fidelity: first?.geometry_fidelity ?? null,
+        sha256: first?.sha256 ?? null,
+      };
+    }
+  }
+  // Same city block: retain the lowest billing lot (7501) point as the block condo anchor.
+  return {
+    bbl: bundles[0].bbl,
+    unit_bbl: id,
+    billing_bbl: bundles[0].bbl,
+    billing_bbl_count: bundles.length,
+    condo_resolution: "unanimous_block_billing_lots",
+    lat: bundles[0].lat,
+    lon: bundles[0].lon,
+    memberships,
+  };
+}
+
+/**
+ * Resolve one BBL's parcel membership bundle across the 256 parcel shards,
+ * falling back deterministically from PAD condo unit lots (1001-6999) to
+ * MapPLUTO block condo billing lots (7501-7520) when the unit lot itself is
+ * absent from MapPLUTO.
+ * @param {(shardKey: string) => object|null|undefined} loadParcelShard
+ * @param {string} bbl
+ */
+export function resolveParcelMemberships(loadParcelShard, bbl) {
+  if (typeof loadParcelShard !== "function") return null;
+  const id = normalizeBbl(bbl);
+  if (!id) return null;
+  const exactShard = loadParcelShard(parcelShardKey(id));
+  const exact = lookupParcelMemberships(exactShard, id);
+  if (exact) return exact;
+  if (!isCondoUnitBbl(id)) return null;
+
+  const billingBundles = [];
+  let missesAfterFirst = 0;
+  for (const candidate of condoBillingBblCandidates(id)) {
+    const shard = loadParcelShard(parcelShardKey(candidate));
+    const bundle = lookupParcelMemberships(shard, candidate);
+    if (bundle) {
+      billingBundles.push(bundle);
+      missesAfterFirst = 0;
+    } else if (billingBundles.length > 0) {
+      missesAfterFirst += 1;
+      if (missesAfterFirst >= 2) break;
+    } else if (Number(candidate.slice(6)) >= 7503) {
+      // If 7501-7503 are all absent, this block has no MapPLUTO condo billing lots.
+      break;
+    }
+  }
+  return mergeBlockCondoParcelBundles(id, billingBundles);
+}
+
+/**
+ * Async counterpart of resolveParcelMemberships for browser/Worker address-entry
+ * callers whose shard loader takes a BBL (e.g. site/geography_address_entry.mjs).
+ * @param {(bbl: string) => Promise<object|null|undefined>} loadShardForBbl
+ * @param {string} bbl
+ */
+export async function resolveParcelMembershipsByBblAsync(loadShardForBbl, bbl) {
+  if (typeof loadShardForBbl !== "function") return null;
+  const id = normalizeBbl(bbl);
+  if (!id) return null;
+  const exactShard = await loadShardForBbl(id);
+  const exact = lookupParcelMemberships(exactShard, id);
+  if (exact) return exact;
+  if (!isCondoUnitBbl(id)) return null;
+
+  const billingBundles = [];
+  let missesAfterFirst = 0;
+  for (const candidate of condoBillingBblCandidates(id)) {
+    const shard = await loadShardForBbl(candidate);
+    const bundle = lookupParcelMemberships(shard, candidate);
+    if (bundle) {
+      billingBundles.push(bundle);
+      missesAfterFirst = 0;
+    } else if (billingBundles.length > 0) {
+      missesAfterFirst += 1;
+      if (missesAfterFirst >= 2) break;
+    } else if (Number(candidate.slice(6)) >= 7503) {
+      break;
+    }
+  }
+  return mergeBlockCondoParcelBundles(id, billingBundles);
+}
+
 /**
  * Structural gate for one materialized shard: the membership header must be
  * present and internally consistent, and every per-parcel value must

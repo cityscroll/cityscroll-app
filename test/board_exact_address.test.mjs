@@ -418,7 +418,7 @@ test("A4: browser binder covers refinement focus, clear, denial, retry, and retu
   assert.doesNotMatch(MODULE_SOURCE, /boardsForNta\(/);
 });
 
-test("A5: Victory Boulevard PAD BBL stays unresolved; never substitute the Land project BBL", async () => {
+test("A5: Victory Boulevard condo unit PAD BBL resolves via MapPLUTO condo billing lot; genuinely missing parcel stays unresolved", async () => {
   const { resolve, geocode, parcel } = productionResolver();
 
   const pad = await geocode("1688 Victory Boulevard Staten Island");
@@ -426,19 +426,33 @@ test("A5: Victory Boulevard PAD BBL stays unresolved; never substitute the Land 
   assert.equal(pad.bbl, VICTORY_PAD_BBL);
   assert.notEqual(pad.bbl, LAND_PROJECT_BBL);
 
+  // Condo unit BBL 5007081001 resolves through MapPLUTO's unique block condo
+  // billing lot (5007087501) without hardcoding any project BBL in module code.
   const victory = await resolve("1688 Victory Boulevard Staten Island");
-  assert.equal(victory.ok, false);
-  assert.equal(victory.recovery.reason, BOARD_EXACT_ADDRESS_RECOVERY.PARCEL_GEOGRAPHY_UNAVAILABLE);
-  assert.equal(victory.board_id, null);
-  assert.match(victory.recovery.message, /Refine the address|choose a neighborhood/i);
+  assert.equal(victory.ok, true);
+  assert.equal(victory.board_id, "staten-island-cb-01");
   assert.doesNotMatch(JSON.stringify(victory), new RegExp(LAND_PROJECT_BBL));
   assert.doesNotMatch(MODULE_SOURCE, new RegExp(LAND_PROJECT_BBL));
 
-  // Shard 07 was consulted for the PAD BBL and does not invent the project lot.
+  // Both the PAD unit shard and condo billing shard are consulted via shard-scoped fetches.
   assert.ok(parcel.requested.some((url) => url.includes("/data/parcel-geography/")));
   const shard07 = readJson("site/data/parcel-geography/07.json");
   assert.equal(Object.hasOwn(shard07.parcels || {}, VICTORY_PAD_BBL), false);
   assert.equal(Object.hasOwn(shard07.parcels || {}, LAND_PROJECT_BBL), false);
+
+  // Boundary control: a matched PAD BBL whose parcel (and billing lot) is absent
+  // stays unresolved and never invents a board.
+  const missingParcelResolver = createBoardExactAddressResolver({
+    geocode,
+    loadParcelShard: async () => null,
+    geographyLookup: GEOGRAPHY_LOOKUP,
+    layerData: LAYER_DATA,
+  });
+  const missing = await missingParcelResolver("1688 Victory Boulevard Staten Island");
+  assert.equal(missing.ok, false);
+  assert.equal(missing.recovery.reason, BOARD_EXACT_ADDRESS_RECOVERY.PARCEL_GEOGRAPHY_UNAVAILABLE);
+  assert.equal(missing.board_id, null);
+  assert.match(missing.recovery.message, /Refine the address|choose a neighborhood/i);
 
   const panel = renderBoardExactAddressPanelHtml();
   assert.match(panel, /data-board-exact-address-input/);

@@ -44,7 +44,12 @@ export function extractVenueStreetSpan(value) {
   const text = mlaClean(value, 500);
   if (!text || isDateShapedVenueText(text)) return null;
   // Parenthetical cross-street references are display context, not spans.
-  const flat = text.replace(/\([^()]*\)/g, ", ");
+  // Dash-separated venue prefixes ("Community Board 3 Office - 59 East 4th Street")
+  // split onto their own segment so building numbers before the dash never
+  // contaminate the street span.
+  const flat = text
+    .replace(/\([^()]*\)/g, ", ")
+    .replace(/\s+[-–—]\s+/g, ", ");
   const segments = flat.split(",")
     .map((part) => mlaClean(part, 200))
     .filter(Boolean);

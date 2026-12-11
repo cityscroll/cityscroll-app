@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.neighborhood_publication_receipt.v1",
-  "built_at": "2026-11-07T02:13:09.059Z",
+  "built_at": "2026-12-11T14:33:30.695Z",
   "frozen_baseline": {
     "canonical_meeting_count": 792,
     "broad_jurisdiction": 281,
@@ -21,15 +21,15 @@
     "note": "Frozen diagnostic controls from the pre-recovery 792-row backfill; not release quotas."
   },
   "before": {
-    "generation": "refresh-94ad01f6f83e",
-    "canonical_meeting_count": 1061,
+    "generation": "refresh-3ae7697ec2e2",
+    "canonical_meeting_count": 1241,
     "by_outcome": {
-      "physical_venue": 216,
+      "physical_venue": 261,
       "subject": 0,
-      "broad_jurisdiction": 366,
-      "virtual": 117,
-      "no_source_address": 193,
-      "unresolved_evidence": 169
+      "broad_jurisdiction": 432,
+      "virtual": 145,
+      "no_source_address": 189,
+      "unresolved_evidence": 214
     },
     "address_candidate_classes": {
       "not_full_address": 54,
@@ -59,7 +59,7 @@
         "host_community_district": "Q06"
       },
       "worth_street": {
-        "meeting_id": "meeting:city_record:20260106035",
+        "meeting_id": "meeting:city_record:20260106036",
         "outcome": "physical_venue",
         "venue_bbl": "1001680032",
         "venue_nta2020": "MN0102",
@@ -77,15 +77,15 @@
     }
   },
   "after": {
-    "generation": "gen-a66499c065e0-2026-11-07",
-    "canonical_meeting_count": 1076,
+    "generation": "gen-dc5d1edd2022-2026-12-11",
+    "canonical_meeting_count": 1241,
     "by_outcome": {
-      "physical_venue": 227,
+      "physical_venue": 433,
       "subject": 0,
-      "broad_jurisdiction": 368,
-      "virtual": 119,
-      "no_source_address": 193,
-      "unresolved_evidence": 169
+      "broad_jurisdiction": 348,
+      "virtual": 145,
+      "no_source_address": 189,
+      "unresolved_evidence": 126
     },
     "address_candidate_classes": null,
     "anchors": {
@@ -110,7 +110,7 @@
         "host_community_district": "Q06"
       },
       "worth_street": {
-        "meeting_id": "meeting:city_record:20260106035",
+        "meeting_id": "meeting:city_record:20260106036",
         "outcome": "physical_venue",
         "venue_bbl": "1001680032",
         "venue_nta2020": "MN0102",
@@ -119,20 +119,20 @@
       },
       "bronx_missing_parcel": {
         "meeting_id": "meeting:community_board:https://cbbronx.cityofnewyork.us/cb6/event/general-board-meeting-11-2/",
-        "outcome": "broad_jurisdiction",
-        "venue_bbl": null,
-        "venue_nta2020": null,
-        "venue_community_district": null,
+        "outcome": "physical_venue",
+        "venue_bbl": "2030511001",
+        "venue_nta2020": "BX0603",
+        "venue_community_district": "X06",
         "host_community_district": "X06"
       }
     }
   },
   "deltas": {
-    "physical_venue": 11,
-    "broad_jurisdiction": 2,
+    "physical_venue": 172,
+    "broad_jurisdiction": -84,
     "subject": 0,
-    "virtual": 2,
+    "virtual": 0,
     "no_source_address": 0,
-    "unresolved_evidence": 0
+    "unresolved_evidence": -88
   }
 }

@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.meeting_geography_backfill_manifest.v1",
-  "active_generation": "refresh-3ae7697ec2e2",
-  "activated_at": "2026-12-11T02:56:06.408Z",
-  "previous_generation": "refresh-b46f03056aff"
+  "active_generation": "gen-dc5d1edd2022-2026-12-11",
+  "activated_at": "2026-12-11T14:33:30.695Z",
+  "previous_generation": "refresh-3ae7697ec2e2"
 }
