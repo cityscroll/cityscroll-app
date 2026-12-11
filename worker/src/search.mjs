@@ -1,4 +1,5 @@
 import { corsHeaders, isAllowedRequestOrigin } from "./lib/cors.mjs";
+import { handleDataPlaneRequest } from "./lib/data_plane_origin.mjs";
 import { workerD1NoticeSearch, toRecord } from "./lib/notices.mjs";
 import {
   executeFederatedSearch,
@@ -96,6 +97,15 @@ const EXTRA_RESULT_LANES = Object.freeze(
 );
 
 async function loadAdminCodeSearchIndex(env) {
+  try {
+    const r2Response = await handleDataPlaneRequest(
+      new Request("https://cityscroll.org/data/legal_code/search.json"),
+      env,
+    );
+    if (r2Response?.ok) return await r2Response.json();
+  } catch {
+    // Fall through to static asset fallback when R2 binding is absent or unavailable.
+  }
   if (typeof env?.ASSETS?.fetch !== "function") return null;
   try {
     const response = await env.ASSETS.fetch(new Request("https://cityscroll-assets.invalid/data/legal_code/search.json"));

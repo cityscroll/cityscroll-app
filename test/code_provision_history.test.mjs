@@ -306,8 +306,8 @@ test("unknown validity is not backfilled from observation time or current publis
 
 test("Pages edge as-of query is a legal-code document route", async () => {
   const entry = lookupAdminCodeCitation("16-120");
-  const shard = JSON.parse(readFileSync(new URL(`../site/data/legal_code/${entry.shard}`, import.meta.url)));
-  const row = shard.rows.find((candidate) => candidate.id === entry.id);
+  const canaries = JSON.parse(readFileSync(new URL("./fixtures/legal_code/canaries.fixture.json", import.meta.url)));
+  const row = canaries[entry.id];
   const response = await pagesEdge.fetch(
     new Request("https://cityscroll.org/administrative-code/16-120/?as_of=2020-01-01"),
     {

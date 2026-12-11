@@ -6,7 +6,7 @@
  */
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -660,8 +660,12 @@ test("the shipped procurement group resolves against the registry and the review
     assert.ok(policy.vintage_fields.includes(member.vintage_field), `${member.dataset_id} vintage field is a reviewed vintage field`);
     assert.ok(policy.hard_maximum_age_hours > 0);
     assert.ok(member.paths.length > 0);
-    const document = JSON.parse(readFileSync(path.join(REPO, member.document), "utf8"));
-    assert.equal(document.schema, member.document_schema);
+    const docPath = path.join(REPO, member.document);
+    const datasetEntry = registry.datasets.find((d) => d.dataset_id === member.dataset_id);
+    if (datasetEntry?.git_commit !== false || existsSync(docPath)) {
+      const document = JSON.parse(readFileSync(docPath, "utf8"));
+      assert.equal(document.schema, member.document_schema);
+    }
   }
   const owned = registry.datasets.filter((entry) => definition.members.some((m) => m.dataset_id === entry.dataset_id));
   assert.equal(owned.length, 2);

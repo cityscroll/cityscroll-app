@@ -690,6 +690,7 @@ test("a release-group member may stop its Git commits; other derived datasets ma
       "community-board-payment-actuals",
       "dob-cofo-lookup",
       "historical-project-context",
+      "legal-code",
       "money-award-links",
       "procurement-planning-payload",
       "procurement-project-history",

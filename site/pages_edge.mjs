@@ -1273,7 +1273,33 @@ function assetRequest(request, pathname) {
 }
 
 async function staticAsset(env, request, pathname) {
-  return env.ASSETS.fetch(assetRequest(request, pathname));
+  const response = await env.ASSETS.fetch(assetRequest(request, pathname));
+  if (
+    response.status === 404
+    && typeof pathname === "string"
+    && pathname.startsWith("/data/")
+    && (
+      typeof env?.DATA_PLANE_FETCH === "function"
+      || env?.CF_PAGES === "1"
+      || env?.PROCUREMENT_GROUP_READS === "true"
+      || Boolean(request?.headers?.has?.("cf-ray"))
+    )
+  ) {
+    const origin = env?.DATA_PLANE_ORIGIN || SHARED_MEETING_DATA_ORIGIN;
+    const fetchImpl = typeof env?.DATA_PLANE_FETCH === "function"
+      ? env.DATA_PLANE_FETCH
+      : (...args) => fetch(...args);
+    try {
+      const r2Response = await fetchImpl(new URL(pathname, origin).toString(), {
+        headers: { Accept: "application/json" },
+        cf: { cacheTtl: 300, cacheEverything: true },
+      });
+      if (r2Response?.ok) return r2Response;
+    } catch {
+      // Fall through to the original 404 when the data plane is unreachable.
+    }
+  }
+  return response;
 }
 
 async function procurementObjectFromAsset(env, request, id) {

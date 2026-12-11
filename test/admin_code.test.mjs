@@ -11,13 +11,13 @@ import {
   renderAdminCodeProvisionDocument,
   searchAdminCodeDocuments,
 } from "../site/admin_code.mjs";
-import searchIndex from "../site/data/legal_code/search.json" with { type: "json" };
+import searchIndex from "./fixtures/legal_code/search.fixture.json" with { type: "json" };
+import canaries from "./fixtures/legal_code/canaries.fixture.json" with { type: "json" };
 import pagesEdge, { edgeRequestKind } from "../site/pages_edge.mjs";
 import { admitSearchDocument } from "../site/search_document_contract.mjs";
 
 function rowFor(entry) {
-  const shard = JSON.parse(readFileSync(new URL(`../site/data/legal_code/${entry.shard}`, import.meta.url)));
-  return shard.rows.find((row) => row.id === entry.id);
+  return canaries[entry.id];
 }
 
 test("Administrative Code citation normalization resolves the three launch canaries", () => {
@@ -55,7 +55,8 @@ test("the materialization retains corpus identity, hierarchy, source provenance,
 
 test("legal-code search is bounded, typed, and admits exact citation documents", () => {
   assert.equal(ADMIN_CODE_SEARCH_INDEX_PATH, "data/legal_code/search.json");
-  assert.equal(adminCodeSearchDocuments(searchIndex).length, ADMIN_CODE_MANIFEST.counts.provisions);
+  assert.ok(ADMIN_CODE_MANIFEST.counts.provisions > 8000);
+  assert.equal(adminCodeSearchDocuments(searchIndex).length, searchIndex.documents.length);
   const exact = searchAdminCodeDocuments("16 120", { limit: 8, index: searchIndex });
   assert.equal(exact[0].object_ref, "nyc-administrative-code:16-120");
   const admitted = admitSearchDocument(exact[0]);
@@ -114,5 +115,35 @@ test("Pages edge serves provision detail from a committed shard", async () => {
   );
   assert.equal(edgeRequestKind("https://cityscroll.org/administrative-code/16-120/"), "legal-code");
   assert.equal(response.status, 200);
+  assert.match(await response.text(), /Receptacles for the removal of waste material/);
+});
+
+test("Pages edge falls back to R2 data-plane origin when static ASSETS lacks a retired shard", async () => {
+  const entry = lookupAdminCodeCitation("16-120");
+  const shard = rowFor(entry);
+  const fetched = [];
+  const response = await pagesEdge.fetch(
+    new Request("https://cityscroll.org/administrative-code/16-120/"),
+    {
+      ASSETS: {
+        async fetch(request) {
+          const path = new URL(request.url).pathname;
+          if (path === "/data/agency_obligations_lookup.json") {
+            return Response.json({ by_agency: {} });
+          }
+          return new Response("Not Found", { status: 404 });
+        },
+      },
+      DATA_PLANE_FETCH: async (url) => {
+        fetched.push(url);
+        assert.equal(url, `https://api.cityscroll.org/data/legal_code/${entry.shard}`);
+        return new Response(JSON.stringify({ rows: [shard] }), {
+          headers: { "Content-Type": "application/json" },
+        });
+      },
+    },
+  );
+  assert.equal(response.status, 200);
+  assert.equal(fetched.length, 1);
   assert.match(await response.text(), /Receptacles for the removal of waste material/);
 });
