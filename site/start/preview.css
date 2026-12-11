@@ -24,7 +24,7 @@
 .start-primary .start-button { background: var(--color-surface); color: var(--color-brand); }
 .start-secondary-link { display: inline-block; margin-top: .65rem; font-size: .95rem; font-weight: 600; }
 .start-primary .start-secondary-link { color: var(--color-surface); }
-.start-records, .start-beta { border-top: 1px solid var(--start-edge); margin-top: 1.45rem; padding-top: 1rem; }
+.start-records { border-top: 1px solid var(--start-edge); margin-top: 1.45rem; padding-top: 1rem; }
 
 #cityscroll-start-nav { box-sizing: border-box; display: flex; align-items: center; flex-wrap: wrap; gap: .35rem 1.1rem; background: var(--color-brand); color: var(--color-surface); padding: .5rem max(1rem, calc((100% - 1040px) / 2)); font: 600 15px/1.45 var(--font-interface); }
 #cityscroll-start-nav a { color: inherit; text-decoration: underline; text-underline-offset: .17em; }
