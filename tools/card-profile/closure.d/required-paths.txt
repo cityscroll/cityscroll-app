@@ -2076,10 +2076,8 @@ worker/src/data/attachment_metadata_lookup.json
 worker/src/data/attachment_related_notices.json
 worker/src/data/city_record_pin_chain_warehouse_lookup.json
 worker/src/data/community_board_districts.json
-worker/src/data/community_board_geography_lookup.json
 worker/src/data/community_board_resolution_review_queue.json
 worker/src/data/district_boundaries.json
-worker/src/data/doing_business_warehouse_lookup.json
 worker/src/data/geography/layers/nta2020/26B.json
 worker/src/data/keyword_search_index_shards/agencies.json.br
 worker/src/data/keyword_search_index_shards/agencies.json.gz
@@ -2115,8 +2113,6 @@ worker/src/data/pin_family_mismatch_review.json
 worker/src/data/route_read_model_floor.mjs
 worker/src/data/subsidy_project_lookup.json
 worker/src/data/vendor_footprint_coverage.json
-worker/src/data/zap_bbl_warehouse_lookup.json
-worker/src/data/zap_projects_warehouse_lookup.json
 worker/src/data/zoning_statistics.json
 worker/src/digest_backfill.mjs
 worker/src/digest_shadow.mjs
