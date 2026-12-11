@@ -38,6 +38,7 @@ from repository_revision import resolve_repository_revision
 
 import argparse
 import hashlib
+import gzip
 import json
 import subprocess
 import tempfile
@@ -734,13 +735,13 @@ def self_test() -> int:
     # Main-vintage committee graph / person hub fixtures: scheduled refresh adds
     # shared committee 5224 and changes absent membership. Keep exact historical
     # pins (shared ["5106","5309"], absent PREFERRED_ABSENT) via fixtures.
-    fixture_graph = ROOT / "test" / "fixtures" / "committee-co-service" / "committee_graph_lookup.json"
+    fixture_graph = ROOT / "test" / "fixtures" / "committee-co-service" / "committee_graph_lookup.json.gz"
     fixture_people = ROOT / "test" / "fixtures" / "committee-co-service" / "person_hub_lookup.json"
     fixture_profiled = sorted(str(pid) for pid in (
         json.loads(fixture_people.read_text()).get("by_person_id") or {}
     ))
     committed = select_fixtures(
-        json.loads(fixture_graph.read_text()),
+        json.loads(gzip.decompress(fixture_graph.read_bytes()).decode("utf-8")),
         fixture_profiled)
     assert committed["subject"] == PREFERRED_SUBJECT, committed
     assert committed["colleague"] == PREFERRED_COLLEAGUE, committed
