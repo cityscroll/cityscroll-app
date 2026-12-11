@@ -44,7 +44,7 @@ import {
 } from "./fixtures/ddc_project_history_fixtures.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const history = JSON.parse(readFileSync(join(ROOT, "site/data/procurement_project_history.json"), "utf8"));
+const history = JSON.parse(readFileSync(join(ROOT, "test/fixtures/procurement_plans/procurement_project_history.fixture.json"), "utf8"));
 
 function financial(fmsId) {
   const entry = projectHistoryFind(history, { fmsId });
@@ -156,10 +156,10 @@ test("A3 the two comparison identities stay separate", () => {
 });
 
 test("A3 agency-qualified observation identity resolves the repeated source ids", () => {
-  const payloadDir = join(ROOT, "site/data/procurement_planning_payload");
-  const rows = readdirSync(payloadDir)
-    .filter((name) => name.startsWith("capital-projects-") && name.endsWith(".json"))
-    .flatMap((name) => JSON.parse(readFileSync(join(payloadDir, name), "utf8")).rows);
+  const fixture = JSON.parse(
+    readFileSync(join(ROOT, "test/fixtures/procurement_plans/capital_projects_collision.fixture.json"), "utf8"),
+  );
+  const rows = fixture.colliding_rows;
 
   const bySourceId = new Map();
   const byAgencyQualified = new Map();
@@ -170,7 +170,7 @@ test("A3 agency-qualified observation identity resolves the repeated source ids"
   }
   const excess = (map) => [...map.values()].reduce((total, count) => total + count - 1, 0);
 
-  assert.equal(rows.length, 50000);
+  assert.equal(fixture.total_source_rows, 50000);
   assert.equal(excess(bySourceId), 96, "publisher source ids collide across agencies");
   assert.equal(excess(byAgencyQualified), 0, "adding managing agency resolves every collision");
 });

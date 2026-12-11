@@ -133,10 +133,18 @@
     {
       "dataset_id": "procurement-planning-payload",
       "tier": "wave2b",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/procurement_planning_payload.json",
         "site/data/procurement_planning_payload"
+      ],
+      "owner_files": [
+        "site/procurement_plan_listing.mjs",
+        "tools/build_community_board_request_project_links.mjs",
+        "tools/check_procurement_plan_index.mjs",
+        "tools/remeasure_rc1_plan_passport_prefix.py",
+        "warehouse/scripts/capital_project_history_run.py",
+        "warehouse/scripts/procurement_plans_run.py"
       ]
     },
     {
@@ -378,9 +386,18 @@
     {
       "dataset_id": "community-board-payment-actuals",
       "tier": "wave3",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/community_board_payment_actuals.json"
+      ],
+      "owner_files": [
+        "site/community_board_money.mjs",
+        "site/community_board_money_follow_feasibility.mjs",
+        "site/community_board_payment_actuals.mjs",
+        "tools/build_community_board_money.mjs",
+        "tools/build_community_board_money_follow_feasibility.mjs",
+        "tools/build_community_board_payment_actuals.mjs",
+        "tools/resident_copy_boundary.mjs"
       ]
     },
     {
@@ -414,9 +431,15 @@
     {
       "dataset_id": "procurement-project-history",
       "tier": "wave3",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/procurement_project_history.json"
+      ],
+      "owner_files": [
+        "site/procurement_project_history.mjs",
+        "tools/build_community_board_request_project_links.mjs",
+        "tools/build_project_history_evidence.py",
+        "warehouse/scripts/capital_project_history_run.py"
       ]
     },
     {

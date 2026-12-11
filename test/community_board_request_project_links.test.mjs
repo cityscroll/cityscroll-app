@@ -159,18 +159,13 @@ function boardSection(boardId, { lang = "en", links = LINKS } = {}) {
 }
 
 /**
- * The published capital project codes, recomputed from the retained payload
- * without the projection under test.
+ * The published capital project codes, loaded from the compact real-NYC
+ * golden fixture (full planning shards are served from R2).
  */
 function publishedCapitalCodes() {
-  const dir = new URL("../site/data/procurement_planning_payload/", import.meta.url);
-  const codes = new Set();
-  for (const name of readdirSync(dir).sort()) {
-    if (!name.startsWith("capital-projects-") || !name.endsWith(".json")) continue;
-    const shard = JSON.parse(readFileSync(new URL(name, dir), "utf8"));
-    for (const row of shard.rows || []) if (row?.fms_id) codes.add(String(row.fms_id).toUpperCase());
-  }
-  return codes;
+  const fixturePath = new URL("./fixtures/procurement_plans/published_capital_codes.fixture.json", import.meta.url);
+  const fixture = JSON.parse(readFileSync(fixturePath, "utf8"));
+  return new Set(fixture.codes || []);
 }
 
 const PUBLISHED_CODES = publishedCapitalCodes();

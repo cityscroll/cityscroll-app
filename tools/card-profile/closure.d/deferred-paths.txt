@@ -76,7 +76,6 @@ site/data/community_board_money.json
 site/data/community_board_money_comparison.json
 site/data/community_board_participation.json
 site/data/community_board_participation_sources.json
-site/data/community_board_payment_actuals.json
 site/data/community_board_payroll_staff_count.json
 site/data/community_board_request_project_links.json
 site/data/community_district_digests.json
@@ -185,7 +184,6 @@ site/data/procurement_contract_substance_role_corpus.json
 site/data/procurement_documents.json
 site/data/procurement_place_facts.json
 site/data/procurement_plan_sources/verification_receipts/procurement_plans_2026-12-10.json
-site/data/procurement_planning_payload.json
 site/data/procurement_planning_payload.schema.json
 site/data/procurement_planning_thread_lookup.json
 site/data/procurement_project_context.json
@@ -337,7 +335,6 @@ worker/src/data/abo_award_residual_lookup.json
 worker/src/data/committee_graph_lookup.json
 worker/src/data/council_district_boundaries.json
 worker/src/data/district_activity.json
-worker/src/data/dob_cofo_lookup.json
 worker/src/data/geography/layer_registry.json
 worker/src/data/mih_project_lookup.json
 worker/src/data/official_committee_memberships_lookup.json

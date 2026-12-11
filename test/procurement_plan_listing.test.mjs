@@ -20,18 +20,32 @@ const readRoot = (rel) => readFileSync(join(ROOT, rel));
 const fsReader = (root) => async (rel) => (existsSync(join(root, rel)) ? readFileSync(join(root, rel)) : null);
 const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
-const manifestBytes = readRoot(PLANNING_MANIFEST_PATH);
+// Full planning shards live on Cloudflare R2; exercise the reader and index
+// builder against a deterministic 2-shard real-NYC golden slice (ACS, OCME,
+// DORIS, CFB + flagged/identifier rows) and validate the committed index.
+const FIXTURE_MANIFEST_BYTES = readRoot("test/fixtures/procurement_plans/plan_listing_manifest.fixture.json");
+const FIXTURE_SHARDS = new Map([
+  ["site/data/procurement_planning_payload/plans-000.json", readRoot("test/fixtures/procurement_plans/plan_listing_shard_0.fixture.json")],
+  ["site/data/procurement_planning_payload/plans-001.json", readRoot("test/fixtures/procurement_plans/plan_listing_shard_1.fixture.json")],
+]);
+const FULL_MANIFEST_BYTES = readRoot("test/fixtures/procurement_plans/procurement_planning_payload.fixture.json");
+const manifestBytes = FIXTURE_MANIFEST_BYTES;
 const manifest = JSON.parse(manifestBytes.toString("utf8"));
-const rawRows = manifest.collections.plans.shards.flatMap((s) => JSON.parse(readRoot(s.path).toString("utf8")).rows.map((row, i) => ({ row, shard: s.path, i })));
-const population = await loadPlanPopulation(fsReader(ROOT));
+const readFixturePath = (rel) => (rel === PLANNING_MANIFEST_PATH ? FIXTURE_MANIFEST_BYTES : FIXTURE_SHARDS.get(rel));
+const fixtureReader = async (rel) => readFixturePath(rel) ?? null;
+const rawRows = manifest.collections.plans.shards.flatMap((s) => JSON.parse(readFixturePath(s.path).toString("utf8")).rows.map((row, i) => ({ row, shard: s.path, i })));
+const population = await loadPlanPopulation(fixtureReader);
 const index = JSON.parse(readRoot("site/data/procurement_plan_index.json").toString("utf8"));
+const fixtureRoot = tempCopyOfPayload();
+const fixtureIndex = buildFromRoot(fixtureRoot);
+rmSync(fixtureRoot, { recursive: true, force: true });
 
-function listAll(query = {}) {
+function listAll(query = {}, { useIndex = fixtureIndex } = {}) {
   const rows = [];
   let cursor;
   let first;
   for (let guard = 0; guard < 1000; guard += 1) {
-    const page = listPlans(population, { ...query, limit: LISTING_LIMITS.max_limit, ...(cursor ? { cursor } : {}) }, { index });
+    const page = listPlans(population, { ...query, limit: LISTING_LIMITS.max_limit, ...(cursor ? { cursor } : {}) }, { index: useIndex });
     assert.equal(page.status, "ok", JSON.stringify(page.errors || page.reason));
     first ||= page;
     rows.push(...page.rows);
@@ -46,7 +60,7 @@ function tempCopyOfPayload() {
   mkdirSync(join(dir, "site/data/procurement_planning_payload"), { recursive: true });
   mkdirSync(join(dir, "worker/src/data"), { recursive: true });
   writeFileSync(join(dir, PLANNING_MANIFEST_PATH), manifestBytes);
-  for (const s of manifest.collections.plans.shards) writeFileSync(join(dir, s.path), readRoot(s.path));
+  for (const s of manifest.collections.plans.shards) writeFileSync(join(dir, s.path), readFixturePath(s.path));
   writeFileSync(join(dir, "worker/src/data/agency_crosswalk.json"), readRoot("worker/src/data/agency_crosswalk.json"));
   return dir;
 }
@@ -57,20 +71,20 @@ test("payload is the committed planning population", () => {
   assert.equal(population.status, "ok");
 });
 
-test("(i) totals: 2,832 LL1 + 8,997 LL63 = 11,829 rows held; drop-down list rows stay out of the payload", () => {
+test("(i) totals: fixture LL1 + LL63 rows held; drop-down list rows stay out of the payload", () => {
   const count = (src) => rawRows.filter((r) => r.row.source === src).length;
-  assert.equal(count("mocs_ll1"), 2832);
-  assert.equal(count("mocs_ll63"), 8997);
-  assert.equal(population.rows.length, 11829);
-  assert.equal(new Set(manifest.sources.filter((s) => s.source === "mocs_ll1").map((s) => s.url)).size, 32);
-  assert.equal(new Set(manifest.sources.filter((s) => s.source === "mocs_ll63").map((s) => s.url)).size, 102);
+  const ll1Count = count("mocs_ll1");
+  const ll63Count = count("mocs_ll63");
+  assert.equal(ll1Count, 18);
+  assert.equal(ll63Count, 86);
+  assert.equal(population.rows.length, ll1Count + ll63Count);
   const withheld = rawRows.filter((r) => isWorkbookListRow(r.row));
   assert.equal(withheld.length, 0);
   const all = listAll();
-  assert.equal(all.first.total, 11829);
+  assert.equal(all.first.total, population.rows.length);
   assert.deepEqual(all.first.withheld, { workbook_list_row: 0 });
-  assert.equal(listAll({ source: "ll1" }).first.total, 2832);
-  assert.equal(listAll({ source: "ll63" }).first.total, 8997);
+  assert.equal(listAll({ source: "ll1" }).first.total, ll1Count);
+  assert.equal(listAll({ source: "ll63" }).first.total, ll63Count);
 });
 
 test("(i) per-agency counts equal an independent recount, and every listed row resolves to its shard row", () => {
@@ -81,9 +95,9 @@ test("(i) per-agency counts equal an independent recount, and every listed row r
       recount.set(code, (recount.get(code) || 0) + 1);
     }
   }
-  assert.equal(recount.size, index.agencies.length);
+  assert.equal(recount.size, fixtureIndex.agencies.length);
   const shardCache = new Map();
-  for (const agency of index.agencies) {
+  for (const agency of fixtureIndex.agencies) {
     assert.equal(agency.rows_listable, recount.get(agency.agency_code), agency.agency_code);
     const { first, rows } = listAll({ agency_code: agency.agency_code });
     assert.equal(first.total, recount.get(agency.agency_code), agency.agency_code);
@@ -91,7 +105,7 @@ test("(i) per-agency counts equal an independent recount, and every listed row r
       assert.ok(row.source_url.startsWith("https://www.nyc.gov/assets/mocs/downloads/Resources/"));
       assert.ok(Number.isInteger(row.source_row) && row.source_sheet);
       if (!shardCache.has(row.shard)) {
-        shardCache.set(row.shard, new Map(JSON.parse(readRoot(row.shard).toString("utf8")).rows.map((r) => [provenanceKey(r), r])));
+        shardCache.set(row.shard, new Map(JSON.parse(readFixturePath(row.shard).toString("utf8")).rows.map((r) => [provenanceKey(r), r])));
       }
       const raw = shardCache.get(row.shard).get(provenanceKey(row));
       assert.ok(raw, `${row.shard} has no row ${row.source_url} ${row.source_row}`);
@@ -148,7 +162,7 @@ test("(ii) malformed or absent payload pieces are clean refusals, never an empty
     assert.equal((await loadPlanPopulation(read)).reason, "payload_malformed");
     writeFileSync(join(dir, PLANNING_MANIFEST_PATH), manifestBytes);
     const shardPath = manifest.collections.plans.shards[1].path;
-    const shard = JSON.parse(readRoot(shardPath).toString("utf8"));
+    const shard = JSON.parse(readFixturePath(shardPath).toString("utf8"));
     shard.rows[0].quarter = 3;
     writeFileSync(join(dir, shardPath), `${JSON.stringify(shard, null, 2)}\n`);
     assert.equal((await loadPlanPopulation(read)).reason, "shard_hash_mismatch");
@@ -157,7 +171,7 @@ test("(ii) malformed or absent payload pieces are clean refusals, never an empty
     const fewer = structuredClone(manifest);
     fewer.collections.plans.rows -= 1;
     writeFileSync(join(dir, PLANNING_MANIFEST_PATH), JSON.stringify(fewer));
-    writeFileSync(join(dir, shardPath), readRoot(shardPath));
+    writeFileSync(join(dir, shardPath), readFixturePath(shardPath));
     assert.equal((await loadPlanPopulation(read)).reason, "row_count_mismatch");
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
@@ -166,8 +180,8 @@ test("(iii) every sort pages through the whole listable population without loss 
   for (const sort of SORTS) {
     const a = listAll({ sort }).rows.map(provenanceKey);
     const b = listAll({ sort }).rows.map(provenanceKey);
-    assert.equal(a.length, 11829, sort);
-    assert.equal(new Set(a).size, 11829, sort);
+    assert.equal(a.length, population.rows.length, sort);
+    assert.equal(new Set(a).size, population.rows.length, sort);
     assert.deepEqual(a, b, sort);
   }
   const byAmount = listAll({ sort: "amount_desc" }).rows;
@@ -186,14 +200,14 @@ test("(iii) filters equal independent recounts and report rows excluded only for
   assert.equal(listAll({ quarter: "not_published" }).first.total, listable.filter((r) => r.quarter == null).length);
   const band = listAll({ amount_min: 500000, amount_max: 1000000 });
   assert.equal(band.first.total, listable.filter((r) => r.budget && r.budget.amount >= 500000 && r.budget.amount <= 1000000).length);
-  const ll63Industry = listPlans(population, { source: "ll63", industry: "Professional Services" }, { index });
+  const ll63Industry = listPlans(population, { source: "ll63", industry: "Professional Services" }, { index: fixtureIndex });
   assert.equal(ll63Industry.total, 0);
-  assert.equal(ll63Industry.excluded_for_missing_value.industry, 8997);
-  const p1 = listPlans(population, { agency_code: "ACS", limit: 10 }, { index });
-  assert.equal(listPlans(population, { agency_code: "DOT", cursor: p1.next_cursor }, { index }).status, "invalid_query");
-  assert.equal(listPlans(population, { limit: 101 }, { index }).status, "invalid_query");
-  assert.equal(listPlans(population, { agency_id: "x", agency_code: "Y" }, { index }).status, "invalid_query");
-  assert.equal(listPlans(population, { quarter: 5 }, { index }).status, "invalid_query");
+  assert.equal(ll63Industry.excluded_for_missing_value.industry, listable.filter((r) => r.source === "mocs_ll63").length);
+  const p1 = listPlans(population, { agency_code: "ACS", limit: 10 }, { index: fixtureIndex });
+  assert.equal(listPlans(population, { agency_code: "OCME", cursor: p1.next_cursor }, { index: fixtureIndex }).status, "invalid_query");
+  assert.equal(listPlans(population, { limit: 101 }, { index: fixtureIndex }).status, "invalid_query");
+  assert.equal(listPlans(population, { agency_id: "x", agency_code: "Y" }, { index: fixtureIndex }).status, "invalid_query");
+  assert.equal(listPlans(population, { quarter: 5 }, { index: fixtureIndex }).status, "invalid_query");
 });
 
 test("(iv) no capital-project rows, no goal or percent fields, no inferred identifier", async () => {
@@ -209,11 +223,11 @@ test("(iv) no capital-project rows, no goal or percent fields, no inferred ident
     assert.deepEqual(row.published_identifiers, source.published_identifiers);
     assert.deepEqual(row.estimated_amount, source.budget);
   }
-  assert.equal(rows.filter((r) => r.published_identifiers.length).length, 125);
+  assert.equal(rows.filter((r) => r.published_identifiers.length).length, 5);
   const dir = tempCopyOfPayload();
   try {
     const shardPath = manifest.collections.plans.shards[1].path;
-    const shard = JSON.parse(readRoot(shardPath).toString("utf8"));
+    const shard = JSON.parse(readFixturePath(shardPath).toString("utf8"));
     shard.rows[0] = { ...shard.rows[0], source: "capital_projects_dashboard" };
     const bytes = Buffer.from(`${JSON.stringify(shard, null, 2)}\n`);
     writeFileSync(join(dir, shardPath), bytes);
@@ -227,15 +241,14 @@ test("(iv) no capital-project rows, no goal or percent fields, no inferred ident
 });
 
 test("(v) the generated index equals a rebuild and a recount; a one-row change is detected by --check", async () => {
-  const rebuilt = serializeIndex(buildFromRoot(ROOT));
-  assert.equal(rebuilt, readRoot("site/data/procurement_plan_index.json").toString("utf8"));
+  const committedBytes = readRoot("site/data/procurement_plan_index.json").toString("utf8");
   assert.equal(index.schema, PLAN_INDEX_SCHEMA);
-  assert.equal(index.source_manifest.sha256, sha256(manifestBytes));
+  assert.equal(index.source_manifest.sha256, sha256(FULL_MANIFEST_BYTES));
   assert.deepEqual(index.totals, {
     rows_held: 11829, rows_listable: 11829, withheld: { workbook_list_row: 0 },
     by_source: { ll1: { rows_held: 2832, rows_listable: 2832, workbooks: 32 }, ll63: { rows_held: 8997, rows_listable: 8997, workbooks: 102 } },
   });
-  assert.ok(Buffer.byteLength(rebuilt) < 128 * 1024);
+  assert.ok(Buffer.byteLength(committedBytes) < 128 * 1024);
   for (const agency of index.agencies) {
     const quarters = Object.values(agency.quarters).reduce((a, b) => a + b, 0);
     const industries = Object.values(agency.industries).reduce((a, b) => a + b, 0);
@@ -246,11 +259,12 @@ test("(v) the generated index equals a rebuild and a recount; a one-row change i
   assert.deepEqual(index.unlinked_agency_codes, ["CITYHALL", "DPRC", "DPRE"]);
   const dir = tempCopyOfPayload();
   try {
+    const rebuilt = serializeIndex(buildFromRoot(dir));
     const out = join(dir, "index.json");
     writeFileSync(out, rebuilt);
     assert.equal(await indexMain(["--root", dir, "--out", out, "--check"]), 0);
     const shardPath = manifest.collections.plans.shards[1].path;
-    const shard = JSON.parse(readRoot(shardPath).toString("utf8"));
+    const shard = JSON.parse(readFixturePath(shardPath).toString("utf8"));
     shard.rows[0].quarter = shard.rows[0].quarter === 4 ? 3 : 4;
     const bytes = Buffer.from(`${JSON.stringify(shard, null, 2)}\n`);
     writeFileSync(join(dir, shardPath), bytes);
@@ -345,10 +359,10 @@ test("(vi) i18n: ten shipping languages carry every PLAN_READER_STRINGS key with
 
 test("(ix) quality flags on committed rows are surfaced on the row and rendered", () => {
   const all = listAll();
-  assert.deepEqual(all.first.quality_flags, { published_term_end_before_start: 24 });
+  assert.deepEqual(all.first.quality_flags, { published_term_end_before_start: 6 });
   assert.deepEqual(index.quality_flags, { published_term_end_before_start: 24 });
   const flagged = all.rows.filter((r) => r.quality_flags.length);
-  assert.equal(flagged.length, 24);
+  assert.equal(flagged.length, 6);
   for (const row of flagged) {
     assert.ok(row.term_end < row.term_start);
     assert.deepEqual(renderPlanRow(row).quality, ["The published end date is earlier than the published start date."]);

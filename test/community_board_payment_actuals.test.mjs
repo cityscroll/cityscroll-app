@@ -68,8 +68,8 @@ test("materializes exact board/FY actuals with inspectable observations and dedu
   assert.equal(validateCommunityBoardPaymentActuals(result).ok, true);
 });
 
-test("committed artifact has all board/FY coverage states and no FY2027 completion language", () => {
-  const value = JSON.parse(readFileSync("site/data/community_board_payment_actuals.json", "utf8"));
+test("published payment-actuals golden fixture has all board/FY coverage states and no FY2027 completion language", () => {
+  const value = JSON.parse(readFileSync("test/fixtures/community_board_money/community_board_payment_actuals.fixture.json", "utf8"));
   assert.equal(value.schema, "cityscroll.community_board_payment_actuals.v1");
   assert.equal(value.rows.length, 59);
   assert.equal(value.through_date_copy, "Payments posted through August 27, 2026");
