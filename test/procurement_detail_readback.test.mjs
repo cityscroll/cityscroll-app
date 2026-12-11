@@ -84,7 +84,7 @@ test("A7: keyboard traversal reaches every named destination", () => {
 });
 
 test("A7: the retained accessibility receipt proves both viewport scans ran", async () => {
-  await withPinnedClock("2026-09-09T06:33:01.880Z", () => {
+  await withPinnedClock("2026-12-11T12:33:03.492Z", () => {
     const accessibility = routeProof.accessibility;
     assert.equal(accessibility.engine.name, "axe-core");
     assert.match(accessibility.engine.version, /^\d+\.\d+\.\d+$/);

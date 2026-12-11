@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.procurement_detail_parity_capture_manifest.v1",
   "browser_mode": "headless Chromium with repository CSS; image binaries omitted from git",
-  "source_commit": "96fedc6869fa23b2dc45ff5e3c225bbe4a186532",
+  "source_commit": "aa89a26952551b34c33ed11dd3a9b23071ac763b",
   "fixture": "test/fixtures/procurement-detail-parity/ct107120258801626.json",
   "fixture_sha256": "849258af42184d7fda487887a71868cd7f17e49387c1fe21c67114e07ef372ca",
   "data_vintage": "2026-09-09T06:33:01.880Z",
@@ -23,7 +23,7 @@
         "height": 900
       },
       "assertion": "Measured document boxes show no horizontal overflow; keyboard Tab reaches every named destination; automated accessibility checks report no serious or critical findings.",
-      "render_sha256": "28b9d855183be5b33836aacf7f0c15532ec977eba7b803211232ee65bc0d4eef",
+      "render_sha256": "e3644ab84239000386082372556048ca09ce0b981b7f1783514ce8546843dacb",
       "layout": {
         "viewport": [
           1440,
@@ -32,11 +32,11 @@
         "scroll_width": 1440,
         "client_width": 1440,
         "inner_width": 1440,
-        "content_height": 3863,
+        "content_height": 4504,
         "overflow": false
       },
-      "layout_sha256": "22b2dbdd5a3b3a31825f799f25a24e828634fefa400ebf41a0bc5b10fa7daf28",
-      "screenshot_sha256": "6af2087165fd5ce019f86dcef8a56f187891198b85ae68575b596e5409bba8ce",
+      "layout_sha256": "4ce0aeef2e2c2f5e3a345371f930a44b7b27a8f2e147f686dbd8cd7b0af9ede5",
+      "screenshot_sha256": "4ac422b625afff7e6c6e9a41d8805c963da00430998db0719c3456f474b3e672",
       "screenshot_path": ".artifacts/served-procurement-route/desktop.png"
     },
     {
@@ -46,7 +46,7 @@
         "height": 844
       },
       "assertion": "At 390 px, measured document boxes show no horizontal overflow and the layout measurement differs from the desktop viewport.",
-      "render_sha256": "28b9d855183be5b33836aacf7f0c15532ec977eba7b803211232ee65bc0d4eef",
+      "render_sha256": "e3644ab84239000386082372556048ca09ce0b981b7f1783514ce8546843dacb",
       "layout": {
         "viewport": [
           390,
@@ -55,11 +55,11 @@
         "scroll_width": 390,
         "client_width": 390,
         "inner_width": 390,
-        "content_height": 4789,
+        "content_height": 5439,
         "overflow": false
       },
-      "layout_sha256": "7c02ad3ff1813cf652ae51b532daea9da5a7656649fc6e1d7f1bd7b6c44ec6f0",
-      "screenshot_sha256": "1799afb3328d98c8a8e96d08583886a7425b87cc346cfa057f0698a05711cef1",
+      "layout_sha256": "bd89ad2534125b9e5f28acbe26396c300c94c5a064bb79eef0fe60ea3b6863fc",
+      "screenshot_sha256": "d8075709717e0022004079483b2aa3b2d47d1bdb03f10aa4f27ee74842db385c",
       "screenshot_path": ".artifacts/served-procurement-route/mobile.png"
     }
   ],
@@ -74,16 +74,16 @@
       "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT107120258801626"
     ],
     "reached_in_tab_order": [
-      "/notices/20240829105",
       "/agencies/homeless-services/",
       "/vendors/BHRAGS%20HOME%20CARE/",
+      "/notices/20240829105",
       "/search/?q=CT107120258801626",
       "/search/?q=07124E0044001",
       "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT107120258801626",
       "https://a0333-passportpublic.nyc.gov/contracts.html"
     ],
     "missing_destinations": [],
-    "tabs_pressed": 30,
+    "tabs_pressed": 36,
     "disclosures_opened": [
       "Payment source details",
       "Inspect source details"

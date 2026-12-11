@@ -531,7 +531,7 @@ test("the committee record composes the section beside its existing roster", () 
   // No new destination: every link the section adds is an existing record route.
   const sectionHtml = html.slice(shared);
   for (const href of sectionHtml.match(/href="[^"]+"/g) || []) {
-    assert.match(href, /^href="(?:\/(?:officials|committees)\/\d+\/|#committee-shared-membership(?:-(?:\d+|more))?|\/about\.html|\/guide\/)"$/);
+    assert.match(href, /^href="(?:\/(?:officials|committees)\/\d+\/|#committee-shared-membership(?:-(?:\d+|more))?|\/about\.html|\/guide\/|\/use-with-ai\/)"$/);
   }
 
   // A committee with nothing to connect omits the whole section, heading and all.
