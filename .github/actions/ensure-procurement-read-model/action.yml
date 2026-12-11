@@ -1,0 +1,41 @@
+name: Ensure shared procurement read model
+description: >
+  Restore the deterministic shared procurement read model from the exact-input
+  GitHub Actions cache (shared with .github/actions/build-site), falling back to
+  an offline deterministic rebuild when the cache misses.
+inputs:
+  source-dir:
+    description: Repository checkout root
+    required: false
+    default: .
+
+runs:
+  using: composite
+  steps:
+    - name: Restore cached deterministic shared procurement read model
+      id: procurement-cache
+      uses: actions/cache@v4
+      with:
+        path: |
+          ${{ inputs.source-dir }}/.artifacts/procurement-read-model-check.json
+          ${{ inputs.source-dir }}/site/data/shared_procurement_read_model.json
+          ${{ inputs.source-dir }}/site/data/shared_procurement_read_model
+          ${{ inputs.source-dir }}/site/data/notice_procurement_subjects_lookup.json
+          ${{ inputs.source-dir }}/site/data/notice_procurement_subjects
+          ${{ inputs.source-dir }}/site/data/procurement_browse_rows.json
+          ${{ inputs.source-dir }}/site/data/procurement_browse_rows_population
+          ${{ inputs.source-dir }}/site/data/procurement_browse_rows
+          ${{ inputs.source-dir }}/site/data/procurement_browse_query.json
+          ${{ inputs.source-dir }}/site/data/procurement_browse_query_rows.json
+          ${{ inputs.source-dir }}/site/data/procurement_browse_capability.json
+          ${{ inputs.source-dir }}/site/data/procurement_browse_capability
+          ${{ inputs.source-dir }}/site/data/procurement_digest_snapshot.json
+        key: procurement-read-model-v1-${{ runner.os }}-${{ hashFiles('tools/build_shared_procurement_read_model.mjs', 'tools/lib/procurement_*.mjs', 'tools/lib/generated_artifact_check_receipt.mjs', 'tools/lib/module_source_fingerprint.mjs', 'site/*procurement*.mjs', 'site/contract_search_bridge.mjs', 'site/crol_notice_publication_policy.mjs', 'site/passport_*.mjs', 'site/notice_subject_projection.mjs', 'capabilities/procurement_lifecycle_spine_read.mjs', 'worker/src/lib/passport_parse.mjs', 'worker/src/lib/mta_procurement_source_records.mjs', 'warehouse/lib/mta_opportunities.mjs', 'site/data/procurement_spine_sources.json', 'site/data/passport_sources/retained_contract_families.json', 'warehouse/fixtures/authority-native-procurement/mta-opportunities.v1.json', 'site/data/ocp_awards_warehouse_lookup.json', 'site/data/mta_procurement_sources.json', 'site/data/analytics_registered_contracts.json', 'site/data/analytics_payments.json') }}
+    - name: Materialize shared procurement read model on cache miss
+      if: steps.procurement-cache.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        set -euo pipefail
+        if [ ! -f "${{ inputs.source-dir }}/site/data/shared_procurement_read_model.json" ]; then
+          node "${{ inputs.source-dir }}/tools/build_shared_procurement_read_model.mjs"
+        fi

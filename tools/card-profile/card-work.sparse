@@ -439,10 +439,7 @@
 /site/data/community_board_budget_requests_lookup.json
 /site/data/community_board_geography_lookup.json
 /site/data/community_board_meeting_index.json
-/site/data/community_board_meeting_index/shard-000.json
-/site/data/community_board_meeting_index/shard-001.json
-/site/data/community_board_meeting_index/shard-002.json
-/site/data/community_board_meeting_index/shard-003.json
+/site/data/community_board_meeting_index/
 /site/data/community_board_people.json
 /site/data/community_board_resolution_pilot.json
 /site/data/community_board_resolution_sources/
@@ -459,7 +456,7 @@
 /site/data/land_procedure_profiles.json
 /site/data/land_project_catalog.json
 /site/data/land_upcoming_hearings.json
-/site/data/legal_code/manifest.json
+/site/data/legal_code/
 /site/data/meeting_notice_materialization.json
 /site/data/meeting_outcomes_snapshot.json
 /site/data/meetings_domain_observations.json
@@ -482,7 +479,6 @@
 /site/data/rules_semantic_lane.json
 /site/data/served_coverage_snapshot.json
 /site/data/shared_meeting_read_model.json
-/site/data/shared_procurement_read_model.json
 /site/data/source_contracts.json
 /site/data/source_health_public.json
 /site/data/staffing_default_hires.json
