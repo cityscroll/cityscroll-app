@@ -101,7 +101,7 @@ test("A1: the address fixture resolves through the committed PAD snapshot to the
 // --- A2: absence copy names the dataset and its through-date ----------------
 
 test("A2: an absent bounded lookup names its dataset and checked-through date without blanket negative claims", () => {
-  const cofo = committedJson("dob_cofo_lookup.json");
+  const cofo = JSON.parse(readFileSync(new URL("./fixtures/parcel_lookups/dob_cofo_lookup.fixture.json", import.meta.url), "utf8"));
   const crossDomain = committedJson("property_cross_domain_lookup.json");
   const now = `${cofo.source_generated_at.slice(0, 10)}T12:00:00.000Z`;
   const coverage = buildTrackedIssueCoverage({ bbl: EMMONS_BBL, crossDomain, cofo, now });
@@ -123,7 +123,7 @@ test("A2: an absent bounded lookup names its dataset and checked-through date wi
 });
 
 test("A2: an observed bounded lookup keeps its count, dataset name, and through-date", () => {
-  const cofo = committedJson("dob_cofo_lookup.json");
+  const cofo = JSON.parse(readFileSync(new URL("./fixtures/parcel_lookups/dob_cofo_lookup.fixture.json", import.meta.url), "utf8"));
   const observedBbl = Object.keys(cofo.by_bbl)[0];
   const now = `${cofo.source_generated_at.slice(0, 10)}T12:00:00.000Z`;
   const coverage = buildTrackedIssueCoverage({ bbl: observedBbl, crossDomain: { provenance: {} }, cofo, now });

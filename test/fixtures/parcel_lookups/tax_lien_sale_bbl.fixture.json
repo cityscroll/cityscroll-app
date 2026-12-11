@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "cycle_id": "2025-02-01",
+  "data_vintage": "2025-06-01",
+  "field_order": [
+    "stage",
+    "outcome",
+    "borough_code",
+    "community_board",
+    "tax_class_code",
+    "water_debt_only",
+    "nta_code",
+    "nta_name"
+  ],
+  "rows": {
+    "1000110012": [
+      "notice_10",
+      "left_before_sale",
+      "1",
+      "101",
+      "4",
+      "NO",
+      "MN0101",
+      "Financial District-Battery Park City"
+    ],
+    "1000151257": [
+      "notice_60",
+      "left_before_sale",
+      "1",
+      "101",
+      "2",
+      "NO",
+      null,
+      null
+    ],
+    "1000151358": [
+      "notice_10",
+      "left_before_sale",
+      "1",
+      "101",
+      "2",
+      "NO",
+      null,
+      null
+    ],
+    "1000151381": [
+      "sold",
+      "sold_lien",
+      "1",
+      "101",
+      "2",
+      "NO",
+      null,
+      null
+    ],
+    "1000181058": [
+      "notice_10",
+      "left_before_sale",
+      "1",
+      "101",
+      "2",
+      "NO",
+      null,
+      null
+    ],
+    "1000181059": [
+      "notice_10",
+      "left_before_sale",
+      "1",
+      "101",
+      "2",
+      "NO",
+      null,
+      null
+    ],
+    "1000181118": [
+      "sold",
+      "sold_lien",
+      "1",
+      "101",
+      "2",
+      "NO",
+      null,
+      null
+    ],
+    "1000181195": [
+      "notice_90",
+      "left_before_sale",
+      "1",
+      "101",
+      "2",
+      "NO",
+      null,
+      null
+    ],
+    "1000181239": [
+      "notice_10",
+      "left_before_sale",
+      "1",
+      "101",
+      "2",
+      "NO",
+      null,
+      null
+    ],
+    "1020260015": [
+      "notice_10",
+      "left_before_sale",
+      "1",
+      "110",
+      "4",
+      "NO",
+      "MN1002",
+      "Harlem (North)"
+    ],
+    "1021190028": [
+      "notice_30",
+      "left_before_sale",
+      "1",
+      "112",
+      "2",
+      "NO",
+      "MN1201",
+      "Washington Heights (South)"
+    ],
+    "3013720020": [
+      "notice_10",
+      "left_before_sale",
+      "3",
+      "308",
+      "2",
+      "NO",
+      "BK0802",
+      "Crown Heights (North)"
+    ],
+    "3035510034": [
+      "notice_10",
+      "left_before_sale",
+      "3",
+      "316",
+      "2",
+      "NO",
+      "BK1602",
+      "Brownsville"
+    ],
+    "3036750004": [
+      "notice_10",
+      "left_before_sale",
+      "3",
+      "316",
+      "2",
+      "NO",
+      "BK1602",
+      "Brownsville"
+    ],
+    "3036750007": [
+      "notice_10",
+      "left_before_sale",
+      "3",
+      "316",
+      "2",
+      "NO",
+      "BK1602",
+      "Brownsville"
+    ]
+  }
+}

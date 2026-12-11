@@ -270,9 +270,14 @@
     {
       "dataset_id": "dob-cofo-lookup",
       "tier": "wave3",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/dob_cofo_lookup.json"
+      ],
+      "owner_files": [
+        "site/app/property.mjs",
+        "tools/build_composed_object_documents.mjs",
+        "tools/build_dob_cofo_lookup.mjs"
       ]
     },
     {
@@ -302,9 +307,14 @@
     {
       "dataset_id": "historical-project-context",
       "tier": "wave3",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/historical_project_context"
+      ],
+      "owner_files": [
+        "site/historical_project_context.mjs",
+        "tools/build_historical_project_context.mjs",
+        "tools/build_property_cross_domain.mjs"
       ]
     },
     {
@@ -342,9 +352,15 @@
     {
       "dataset_id": "tax-lien-sale-bbl",
       "tier": "wave3",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/tax_lien_sale_bbl.json"
+      ],
+      "owner_files": [
+        "site/app/property.mjs",
+        "site/tax_lien_cycle_context.mjs",
+        "tools/build_composed_object_documents.mjs",
+        "tools/build_tax_lien_sale_predictions.mjs"
       ]
     },
     {

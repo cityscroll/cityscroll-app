@@ -2386,7 +2386,7 @@
           "contains": "cofoItems"
         },
         {
-          "path": "site/data/dob_cofo_lookup.json",
+          "path": "tools/build_dob_cofo_lookup.mjs",
           "contains": "dob_cofo_lookup_v1"
         }
       ],

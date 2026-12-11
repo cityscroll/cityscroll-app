@@ -2,7 +2,8 @@
 
 This is intentionally a route-level Playwright contract, not a unit test of translation
 helpers. It enters ``/notices/<id>`` through the same clean-route server used in CI and
-stubs only the remote City Record and Worker responses.
+stubs the remote City Record and Worker responses. The tax-lien lookup is no longer
+committed, so this check also supplies the compact fixture the biography reads.
 """
 
 from __future__ import annotations
@@ -50,6 +51,9 @@ PROPERTY_NOTICE = {
     },
     "disposition_stage": "hearing",
 }
+TAX_LIEN_LOOKUP = json.loads(
+    (ROOT / "test/fixtures/parcel_lookups/tax_lien_sale_bbl.fixture.json").read_text()
+)
 TRANSLATION = {
     "ok": True,
     "id": NOTICE_ID,
@@ -145,6 +149,10 @@ def install_notice_routes(
     page.route(
         "**/attachment-metadata*",
         lambda route: fulfill_json(route, {"request_id": NOTICE_ID, "attachments": []}),
+    )
+    page.route(
+        "**/data/tax_lien_sale_bbl.json*",
+        lambda route: fulfill_json(route, TAX_LIEN_LOOKUP),
     )
     if mandate_lookup is not None:
         page.route(

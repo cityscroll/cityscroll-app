@@ -21,11 +21,11 @@ const crossDomain = JSON.parse(readFileSync(
   "utf8",
 ));
 const taxLien = JSON.parse(readFileSync(
-  new URL("../site/data/tax_lien_sale_bbl.json", import.meta.url),
+  new URL("./fixtures/parcel_lookups/tax_lien_sale_bbl.fixture.json", import.meta.url),
   "utf8",
 ));
 const cofo = JSON.parse(readFileSync(
-  new URL("../site/data/dob_cofo_lookup.json", import.meta.url),
+  new URL("./fixtures/parcel_lookups/dob_cofo_lookup.fixture.json", import.meta.url),
   "utf8",
 ));
 const ll48Lookup = JSON.parse(readFileSync(
