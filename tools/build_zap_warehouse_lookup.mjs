@@ -93,7 +93,9 @@ function parseArgs(argv) {
     else if (argv[i] === "--check") out.check = true;
     else if (argv[i] === "--bench") out.bench = true;
     else if (argv[i] === "--all") out.all = true;
+    // determinism-lint: allow external-data CLI flag parser (unused in --check mode)
     else if (argv[i] === "--from-soda" || argv[i] === "--from-live") out.fromSoda = true;
+    // determinism-lint: allow external-data CLI flag parser (unused in --check mode)
     else if (argv[i] === "--against-live") out.againstLive = true;
     else if (argv[i] === "--overlay-environmental") out.overlayEnvironmental = true;
     else if (argv[i] === "--limit") out.limit = Number(argv[++i]);
@@ -334,6 +336,7 @@ async function checkAgainstLive(committedDoc, fetchImpl = fetch) {
     const err = new Error(
       `WH-05 sell-facing drift: ${assessment.reasons.join("; ")}` +
         (sample ? ` (missing sample: ${sample})` : "") +
+        // determinism-lint: allow external-data remediation message text
         ". Rebuild with node tools/build_zap_warehouse_lookup.mjs --from-soda",
     );
     err.code = "LAND_ZAP_SELL_FACING_DRIFT";
