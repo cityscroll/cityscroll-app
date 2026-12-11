@@ -2308,16 +2308,23 @@ export default {
     if (bareRedirect) return bareRedirect;
     const retired = retiredFallbackResponse(request, url);
     if (retired) return retired;
-    if (url.pathname === "/clarity.js") {
+    const asset = await env.ASSETS.fetch(request);
+    // Cloudflare Pages serves the HTML app shell (200 text/html) for missing paths.
+    // Never masquerade an HTML document as a missing script, stylesheet, or sourcemap.
+    if (
+      asset.status === 200 &&
+      /\.(?:js|mjs|css|map)$/i.test(url.pathname) &&
+      /\btext\/html\b/i.test(asset.headers.get("content-type") || "")
+    ) {
       const headers = {
         "Content-Type": "text/plain; charset=utf-8",
-        "Cache-Control": "public, max-age=3600, s-maxage=86400",
+        "Cache-Control": "public, max-age=300, s-maxage=3600",
         "X-Content-Type-Options": "nosniff",
       };
       return request.method === "HEAD"
         ? new Response(null, { status: 404, headers })
         : new Response("Not found\n", { status: 404, headers });
     }
-    return env.ASSETS.fetch(request);
+    return asset;
   },
 };

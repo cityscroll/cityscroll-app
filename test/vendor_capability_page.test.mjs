@@ -295,10 +295,17 @@ test("handleVendorDirectory caches 200 responses in caches.default separately by
   }
 });
 
-test("retired /clarity.js returns 404 instead of falling through to the HTML app shell", async () => {
+test("missing static JS/CSS assets return 404 instead of falling through to the HTML app shell", async () => {
   const env = {
     ASSETS: {
-      async fetch() {
+      async fetch(req) {
+        const pathname = new URL(req.url).pathname;
+        if (pathname === "/app-shell.css") {
+          return new Response("body { margin: 0; }", {
+            status: 200,
+            headers: { "Content-Type": "text/css; charset=utf-8" },
+          });
+        }
         return new Response("<!doctype html><html>shell</html>", {
           status: 200,
           headers: { "Content-Type": "text/html; charset=utf-8" },
@@ -306,10 +313,13 @@ test("retired /clarity.js returns 404 instead of falling through to the HTML app
       },
     },
   };
-  const get = await edgeWorker.fetch(new Request("https://cityscroll.org/clarity.js"), env);
-  assert.equal(get.status, 404);
-  assert.match(get.headers.get("content-type"), /text\/plain/);
-  const head = await edgeWorker.fetch(new Request("https://cityscroll.org/clarity.js", { method: "HEAD" }), env);
-  assert.equal(head.status, 404);
-  assert.equal(await head.text(), "");
+  const missingJs = await edgeWorker.fetch(new Request("https://cityscroll.org/clarity.js"), env);
+  assert.equal(missingJs.status, 404);
+  assert.match(missingJs.headers.get("content-type"), /text\/plain/);
+  const headJs = await edgeWorker.fetch(new Request("https://cityscroll.org/retired.mjs", { method: "HEAD" }), env);
+  assert.equal(headJs.status, 404);
+  assert.equal(await headJs.text(), "");
+  const presentCss = await edgeWorker.fetch(new Request("https://cityscroll.org/app-shell.css"), env);
+  assert.equal(presentCss.status, 200);
+  assert.match(presentCss.headers.get("content-type"), /text\/css/);
 });
