@@ -17,7 +17,6 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT_SITE = join(ROOT, "site/data/dob_cofo_lookup.json");
-const OUT_WORKER = join(ROOT, "worker/src/data/dob_cofo_lookup.json");
 const DATASET_ID = "bs8b-p36w";
 const DOMAIN = "https://data.cityofnewyork.us";
 const SOURCE_URL = `${DOMAIN}/d/${DATASET_ID}`;
@@ -190,9 +189,7 @@ async function main() {
   doc.raw_source_rows = sourceRows.length;
   const text = `${JSON.stringify(doc)}\n`;
   mkdirSync(dirname(OUT_SITE), { recursive: true });
-  mkdirSync(dirname(OUT_WORKER), { recursive: true });
   writeFileSync(OUT_SITE, text);
-  writeFileSync(OUT_WORKER, text);
   console.log(`wrote DOB CofO lookup: ${doc.coverage.linked}/${doc.coverage.eligible} BBLs, ${doc.coverage.source_rows_linked} rows`);
 }
 

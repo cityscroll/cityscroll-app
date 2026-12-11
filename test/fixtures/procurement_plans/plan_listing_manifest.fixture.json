@@ -1,0 +1,172 @@
+{
+  "schema": "cityscroll.procurement_planning.manifest.v1",
+  "generated_at": "2026-12-10T18:02:59Z",
+  "fiscal_year": 2027,
+  "contract": {
+    "unmatched_rows_remain_unmatched": true,
+    "infer_budget_from_agency_total": false,
+    "reader_surface_included": false,
+    "budget_provenance_required": true
+  },
+  "sources": [
+    {
+      "source": "mocs_ll63",
+      "url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/ACS_FY27LL63_NP_ADFY.xlsx",
+      "label": "New ACS Procurement Added in FY",
+      "sha256": "ded60c6f7158e390bd12536455b6f69d144302fd3779a4ef5a63ef82a346fb5a",
+      "plan_rows": 1,
+      "observed_at": "2026-12-10T18:03:12Z",
+      "index_note": "(Posted on 09/25/2026)"
+    },
+    {
+      "source": "mocs_ll63",
+      "url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/ACS_FY27LL63_RE_ADFY.xlsx",
+      "label": "ACS Renewal/Extension Procurement Added in FY",
+      "sha256": "c0ae4f3919f877debb6f9f80ef461210550a5ee845805184b5aa88ce5946bf4d",
+      "plan_rows": 3,
+      "observed_at": "2026-12-10T18:03:13Z",
+      "index_note": "(Posted on 10/16/2026)"
+    },
+    {
+      "source": "mocs_ll63",
+      "url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/ACS_LL63_FY27_New.xlsx",
+      "label": "New ACS Procurement Plan",
+      "sha256": "78e0f7d5553fe5a6bac490fdc79e32ab1cf00e395e8e18d8965cd6e29d7825e3",
+      "plan_rows": 11,
+      "observed_at": "2026-12-10T18:03:15Z",
+      "index_note": "(Posted on 07/27/2026)"
+    },
+    {
+      "source": "mocs_ll63",
+      "url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/ACS_LL63_FY27_RE.xlsx",
+      "label": "ACS Renewal/Amendment Plan",
+      "sha256": "4d47c14c8301b4605f324e734a5cebd31d3da0411a156d6d1d335a837a99a2df",
+      "plan_rows": 32,
+      "observed_at": "2026-12-10T18:03:22Z",
+      "index_note": "(Posted on 07/27/2026)"
+    },
+    {
+      "source": "mocs_ll63",
+      "url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/CFB_LL63_FY27_New.xlsx",
+      "label": "New CFB Procurement Plan",
+      "sha256": "d715819ad889cab25af9a018b424da7cc186966404ea62511f1f1247e9e39bca",
+      "plan_rows": 21,
+      "observed_at": "2026-12-10T18:03:30Z",
+      "index_note": "(Posted on 07/16/2026)"
+    },
+    {
+      "source": "mocs_ll63",
+      "url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/CFB_LL63_FY27_RE.xlsx",
+      "label": "CFB Renewal/Amendment Plan",
+      "sha256": "19fe95ac359d5f5e93de0b590516dc7f5ddd1a39d01fd9839b83af5af6a9270c",
+      "plan_rows": 4,
+      "observed_at": "2026-12-10T18:03:38Z",
+      "index_note": "(Posted on 07/16/2026)"
+    },
+    {
+      "source": "mocs_ll63",
+      "url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/Comptroller_LL63_FY27_New.xlsx",
+      "label": "New Comptroller Procurement Plan",
+      "sha256": "0db5c33f36b82e77bf4008a507cc3183e3f8b1fcc8b55d1f9429647e0adcda9f",
+      "plan_rows": 38,
+      "observed_at": "2026-12-10T18:04:10Z",
+      "index_note": "(Posted on 07/30/2026)"
+    },
+    {
+      "source": "mocs_ll63",
+      "url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DCAS_LL63_FY27_New.xlsx",
+      "label": "New DCAS Procurement Plan",
+      "sha256": "ff8f90dad9686f2cec4c755ab2ec9ec313379ae5ac0873ab25efb76d4671ab87",
+      "plan_rows": 97,
+      "observed_at": "2026-12-10T18:04:24Z",
+      "index_note": "(Posted on 07/31/2026)"
+    },
+    {
+      "source": "mocs_ll63",
+      "url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DEP_LL63_FY27_New.xlsx",
+      "label": "New DEP Procurement Plan",
+      "sha256": "b1417dc88fc38b442d776ac9d478c6829bb47b261945c0a6ca88416d3c97048c",
+      "plan_rows": 93,
+      "observed_at": "2026-12-10T18:05:11Z",
+      "index_note": "(Posted on 07/27/2026)"
+    },
+    {
+      "source": "mocs_ll63",
+      "url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DORIS_LL63_FY27_New.xlsx",
+      "label": "New DORIS Procurement Plan",
+      "sha256": "eb5f42e478501cea3b1536267f014e76326519b7ef63290b45bd976540164432",
+      "plan_rows": 2,
+      "observed_at": "2026-12-10T18:06:57Z",
+      "index_note": "(Posted on 07/30/2026)"
+    },
+    {
+      "source": "mocs_ll63",
+      "url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/OCME_LL63_FY27_New.xlsx",
+      "label": "New OCME Procurement Plan",
+      "sha256": "802072da2a4d45e725fb4f338f9a595aa2ec70d83993c4772b6e8c1c521501fa",
+      "plan_rows": 5,
+      "observed_at": "2026-12-10T18:10:50Z",
+      "index_note": "(Posted on 07/01/2026)"
+    },
+    {
+      "source": "mocs_ll63",
+      "url": "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/OCME_LL63_FY27_RE.xlsx",
+      "label": "OCME Renewal/Amendment Plan",
+      "sha256": "9976d278c97a008056bb3fe525a32be60c96caefb401e1db08147a5cf259c623",
+      "plan_rows": 2,
+      "observed_at": "2026-12-10T18:10:57Z",
+      "index_note": "(Posted on 07/01/2026)"
+    },
+    {
+      "source": "mocs_ll1",
+      "url": "https://www.nyc.gov/assets/mocs/downloads/Resources/mwbe-LL1/fy27/ACS_LL1_FY27.xlsx",
+      "label": "Administration for Children's Services",
+      "sha256": "0da53b3456137734a082585fe86c7048f4d6386c88752c15882168d885f94f90",
+      "plan_rows": 5,
+      "observed_at": "2026-12-10T18:12:34Z",
+      "index_note": "(updated 6/30/2026)"
+    },
+    {
+      "source": "mocs_ll1",
+      "url": "https://www.nyc.gov/assets/mocs/downloads/Resources/mwbe-LL1/fy27/DORIS_LL1_FY27.xlsx",
+      "label": "Department of Records and Information Services",
+      "sha256": "a12b2e71293f4abdde7fb706ffea30cd3e7d7481257e97ba7fcc80c3d7ad76b9",
+      "plan_rows": 10,
+      "observed_at": "2026-12-10T18:12:53Z",
+      "index_note": "(updated 6/30/2026)"
+    },
+    {
+      "source": "mocs_ll1",
+      "url": "https://www.nyc.gov/assets/mocs/downloads/Resources/mwbe-LL1/fy27/OCME_LL1_FY27.xlsx",
+      "label": "Office of Chief Medical Examiner",
+      "sha256": "fe907d5c5eddf179267080b42f6a03e7b3083a415333983f9057b9bdaf9c5228",
+      "plan_rows": 3,
+      "observed_at": "2026-12-10T18:13:11Z",
+      "index_note": "(updated 6/30/2026)"
+    }
+  ],
+  "collections": {
+    "plans": {
+      "rows": 104,
+      "shards": [
+        {
+          "path": "site/data/procurement_planning_payload/plans-000.json",
+          "rows": 52,
+          "bytes": 43243,
+          "sha256": "4803802b6a99cd7c79f0fa76e5b88494efc6ed7f4b9b95e4725051c272d8cfe6"
+        },
+        {
+          "path": "site/data/procurement_planning_payload/plans-001.json",
+          "rows": 52,
+          "bytes": 50704,
+          "sha256": "e661d27e74ca5025ac26fd720ffc5dda6f6b132bab666724ccf01814e43678a6"
+        }
+      ]
+    }
+  },
+  "shard_contract": {
+    "schema": "cityscroll.procurement_planning.shard.v1",
+    "max_rows": 10000,
+    "max_bytes": 20971520
+  }
+}

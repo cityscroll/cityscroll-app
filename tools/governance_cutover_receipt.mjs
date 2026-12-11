@@ -30,6 +30,7 @@ import { fileURLToPath } from "node:url";
 
 import { aggregateArchitectureEvidence } from "./architecture_evidence_shards.mjs";
 import { classifyPath, scanDocument } from "./inverse_control_plane_guard.mjs";
+import { r2GitRetiredPaths, readR2DatasetRegistry } from "../ops/first-class-refresh/rebuild-committed-read-models.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -411,14 +412,21 @@ export function commitReachable(commit, { root = ROOT } = {}) {
 /* Retained evidence and private access                                       */
 /* -------------------------------------------------------------------------- */
 
-/** Every retained architecture-evidence projection must still resolve at the tip. */
+/** Every retained architecture-evidence projection must still resolve at the tip (or via R2 retirement). */
 export function retainedShardFindings({ root = ROOT, projections }) {
   const findings = [];
   const checked = [];
+  const retiredPaths = r2GitRetiredPaths(readR2DatasetRegistry(root));
+  const isRetiredR2Path = (rel) => {
+    const clean = String(rel || "").replace(/^\/+/, "");
+    return retiredPaths.some((prefix) => clean === prefix || clean.startsWith(`${prefix}/`));
+  };
   for (const row of projections) {
-    const exists = existsSync(resolve(root, row.path));
-    checked.push({ card: row.card ?? row.id, path: row.path, resolves: exists });
-    if (!exists) findings.push(`${row.path}: retained evidence projection for ${row.card ?? row.id} does not resolve`);
+    const onDisk = existsSync(resolve(root, row.path));
+    const viaR2 = !onDisk && isRetiredR2Path(row.path);
+    const resolves = onDisk || viaR2;
+    checked.push({ card: row.card ?? row.id, path: row.path, resolves, ...(viaR2 ? { data_plane: "r2" } : {}) });
+    if (!resolves) findings.push(`${row.path}: retained evidence projection for ${row.card ?? row.id} does not resolve`);
   }
   return { checked, findings };
 }

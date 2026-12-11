@@ -9,7 +9,7 @@
 // 0 unchanged, 3 changes found, 4 could not check, 5 both, 2 usage.
 // It never downloads a workbook and never writes the payload: collection stays
 // a deliberate host-side run of warehouse/scripts/procurement_plans_run.py.
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { comparePlanIndexes, recordedIndex, INDEX_SOURCES } from "./procurement_plan_index_watch.mjs";
@@ -102,16 +102,30 @@ export async function runPlanIndexWatch(manifest, { fetchImpl, hosts, limits, no
   return comparePlanIndexes(manifest, observations, { checkedAt: now.toISOString() });
 }
 
+export const DEFAULT_R2_MANIFEST_URL = "https://cityscroll.org/data/procurement_planning_payload.json";
+
 export async function main(argv = process.argv.slice(2), { fetchImpl, stdout = process.stdout } = {}) {
   let manifestPath = "site/data/procurement_planning_payload.json";
+  let explicitManifest = false;
   let outPath = null;
   for (let i = 0; i < argv.length; i += 1) {
-    if (argv[i] === "--manifest" && argv[i + 1]) manifestPath = argv[++i];
+    if (argv[i] === "--manifest" && argv[i + 1]) { manifestPath = argv[++i]; explicitManifest = true; }
     else if (argv[i] === "--out" && argv[i + 1]) outPath = argv[++i];
     else { stdout.write(`usage: check_procurement_plan_index.mjs [--manifest file] [--out file]\n`); return EXIT.usage; }
   }
   let manifest;
-  try { manifest = JSON.parse(readFileSync(resolve(manifestPath), "utf8")); } catch (error) {
+  try {
+    const resolved = resolve(manifestPath);
+    if (!explicitManifest && !existsSync(resolved)) {
+      const response = await (fetchImpl || globalThis.fetch)(DEFAULT_R2_MANIFEST_URL, {
+        headers: { accept: "application/json", "user-agent": USER_AGENT },
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status} fetching ${DEFAULT_R2_MANIFEST_URL}`);
+      manifest = await response.json();
+    } else {
+      manifest = JSON.parse(readFileSync(resolved, "utf8"));
+    }
+  } catch (error) {
     stdout.write(`cannot read manifest: ${error.message}\n`);
     return EXIT.usage;
   }

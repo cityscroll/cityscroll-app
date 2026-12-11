@@ -15,7 +15,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const FIXTURES = join(ROOT, "test/fixtures/procurement_plans");
 const readRoot = (rel) => readFileSync(join(ROOT, rel));
 
-const manifestBytes = readRoot(PLANNING_MANIFEST_PATH);
+const manifestBytes = readRoot("test/fixtures/procurement_plans/procurement_planning_payload.fixture.json");
 const manifest = JSON.parse(manifestBytes.toString("utf8"));
 
 function pageFor(source, { drop = null, add = null, notes = {}, extraYear = null } = {}) {

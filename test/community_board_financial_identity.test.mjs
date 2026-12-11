@@ -40,7 +40,7 @@ test("the generic Community Boards agency grouping remains unchanged", () => {
 
 test("the receipt is source-complete and the landed financial read models use its exact bindings", () => {
   const budget = JSON.parse(readFileSync("site/data/community_board_adopted_budget.json", "utf8"));
-  const payments = JSON.parse(readFileSync("site/data/community_board_payment_actuals.json", "utf8"));
+  const payments = JSON.parse(readFileSync("test/fixtures/community_board_money/community_board_payment_actuals.fixture.json", "utf8"));
   const expectedHash = createHash("sha256").update(`${JSON.stringify(registry, null, 2)}\n`).digest("hex");
   assert.equal(receipt.artifact_sha256, expectedHash);
   for (const source of ["expense_budget", "checkbook_contracts", "checkbook_spending"]) {

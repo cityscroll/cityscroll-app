@@ -687,9 +687,12 @@ test("a release-group member may stop its Git commits; other derived datasets ma
     [
       "analytics-first-payment-timing",
       "award-registration-dwell-observations",
+      "community-board-payment-actuals",
       "dob-cofo-lookup",
       "historical-project-context",
       "money-award-links",
+      "procurement-planning-payload",
+      "procurement-project-history",
       "procurement-site-evidence",
       "shared-procurement-read-model",
       "tax-lien-sale-bbl",
