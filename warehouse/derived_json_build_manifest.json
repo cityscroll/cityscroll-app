@@ -343,8 +343,7 @@
       ],
       "output_paths": [
         "site/data/district_activity.json",
-        "site/data/district_weekly_digests.json",
-        "worker/src/data/district_activity.json"
+        "site/data/district_weekly_digests.json"
       ]
     },
     {
