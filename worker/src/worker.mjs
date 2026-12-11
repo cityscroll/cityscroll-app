@@ -84,6 +84,7 @@ import { handleVendorProfile, refreshVendorProfiles } from "./vendor_profile.mjs
 import { handleOrganizationSearch } from "./organization_search_route.mjs";
 import { handleMirror } from "./mirror.mjs";
 import { handleDataPlaneRequest } from "./lib/data_plane_origin.mjs";
+import { isAgencyRelationshipsDataPath } from "./lib/data_plane_manifest.mjs";
 import {
   handleStartHomepage,
   nearYouRootSearchSelectsLegacy,
@@ -558,7 +559,7 @@ const worker = {
       }
       // Content-addressed R2 data plane (default off; returns null when disabled
       // or when a /data/... path is not yet migrated so Pages mirror serves it).
-      if (pathname.startsWith("/data/")) {
+      if (pathname.startsWith("/data/") || isAgencyRelationshipsDataPath(pathname)) {
         const dataPlaneResponse = await handleDataPlaneRequest(request, env);
         if (dataPlaneResponse) return dataPlaneResponse;
       }
@@ -567,7 +568,7 @@ const worker = {
     // The API host serves only data-plane releases under /data/. It has no Pages
     // fallback: the Pages edge reads a release here when it is newer than the
     // static copy bundled with its deployment.
-    if (pathname.startsWith("/data/") && (request.method === "GET" || request.method === "HEAD")) {
+    if ((pathname.startsWith("/data/") || isAgencyRelationshipsDataPath(pathname)) && (request.method === "GET" || request.method === "HEAD")) {
       const dataPlaneResponse = await handleDataPlaneRequest(request, env);
       return dataPlaneResponse || new Response("Not found", { status: 404, headers: { "Cache-Control": "public, max-age=60" } });
     }

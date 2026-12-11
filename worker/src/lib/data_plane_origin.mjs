@@ -10,6 +10,7 @@
 import {
   CHANNEL_SCHEMA,
   channelKeyFor,
+  isAgencyRelationshipsDataPath,
   normalizeServedDataPath,
 } from "./data_plane_manifest.mjs";
 import { handleGroupReadRequest, isGroupReadPath } from "./data_plane_groups.mjs";
@@ -66,7 +67,7 @@ export async function handleDataPlaneRequest(request, env, {
   if (request.method !== "GET" && request.method !== "HEAD") return null;
 
   const url = new URL(request.url);
-  if (!url.pathname.startsWith("/data/")) return null;
+  if (!url.pathname.startsWith("/data/") && !isAgencyRelationshipsDataPath(url.pathname)) return null;
   const servedPath = normalizeServedDataPath(url.pathname);
   if (!servedPath) return new Response("Invalid data path", { status: 400 });
 

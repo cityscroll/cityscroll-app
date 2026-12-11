@@ -24,14 +24,21 @@ export const GROUP_NAME_RE = /^[a-z0-9][a-z0-9_-]{0,63}$/;
 export const SHA256_RE = /^[a-f0-9]{64}$/;
 export const DATASET_ID_RE = /^[a-z0-9][a-z0-9_-]{0,63}$/;
 export const CHANNEL_NAME_RE = /^[a-z0-9][a-z0-9_-]{0,31}$/;
+export const AGENCY_RELATIONSHIPS_DATA_RE = /^agencies\/[a-z0-9][a-z0-9-]{0,119}\/relationships-data\.json$/;
+
+export function isAgencyRelationshipsDataPath(rawPath) {
+  const cleaned = String(rawPath || "").replaceAll("\\", "/").replace(/^\/+/, "");
+  return AGENCY_RELATIONSHIPS_DATA_RE.test(cleaned);
+}
 
 /**
- * Normalize and validate a public served path under `data/...`.
- * Returns null for any path outside `data/` or containing traversal segments.
+ * Normalize and validate a public served data-plane path (`data/...` or
+ * `agencies/<slug>/relationships-data.json`).
+ * Returns null for any other path or any traversal segment.
  */
 export function normalizeServedDataPath(rawPath) {
   const cleaned = String(rawPath || "").replaceAll("\\", "/").replace(/^\/+/, "");
-  if (!cleaned.startsWith("data/")) return null;
+  if (!cleaned.startsWith("data/") && !AGENCY_RELATIONSHIPS_DATA_RE.test(cleaned)) return null;
   const segments = cleaned.split("/");
   if (segments.length < 2) return null;
   for (const segment of segments) {
