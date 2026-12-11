@@ -500,7 +500,6 @@ site/data/land_procedure_profiles.json
 site/data/land_project_catalog.json
 site/data/land_upcoming_hearings.json
 site/data/legal_code/manifest.json
-site/data/legal_code/search.json
 site/data/meeting_notice_materialization.json
 site/data/meeting_outcomes_snapshot.json
 site/data/meetings_domain_observations.json

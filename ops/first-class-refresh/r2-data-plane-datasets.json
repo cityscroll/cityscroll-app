@@ -252,11 +252,28 @@
       ]
     },
     {
-      "dataset_id": "legal-code",
+      "dataset_id": "legal-code-manifest",
       "tier": "wave3",
       "git_commit": true,
       "paths": [
-        "site/data/legal_code"
+        "site/data/legal_code/manifest.json"
+      ]
+    },
+    {
+      "dataset_id": "legal-code",
+      "tier": "wave3",
+      "git_commit": false,
+      "paths": [
+        "site/data/legal_code/search.json",
+        "site/data/legal_code/shards"
+      ],
+      "owner_files": [
+        "site/admin_code.mjs",
+        "site/pages_edge.mjs",
+        "tools/build_admin_code.mjs",
+        "tools/build_code_history_backfill.mjs",
+        "tools/capture_code_history_backfill.py",
+        "worker/src/search.mjs"
       ]
     },
     {

@@ -159,7 +159,13 @@ export function retiredDatasetReaders(r2Registry, { root = ROOT, files = null } 
     if (excused.has(entry.dataset_id)) continue;
     const owners = new Set(entry.owner_files || []);
     const names = new Set(
-      (entry.paths || []).map((rel) => String(rel).replace(/\/+$/, "").split("/").pop().replace(/\.json$/, "")).filter(Boolean),
+      (entry.paths || [])
+        .map((rel) => {
+          const clean = String(rel || "").replace(/^\/+/, "").replace(/\/+$/, "").replace(/\.json$/, "");
+          const underData = clean.replace(/^site\/data\//, "");
+          return underData.includes("/") ? underData : clean.split("/").pop();
+        })
+        .filter(Boolean),
     );
     for (const file of candidates) {
       if (owners.has(file)) continue;

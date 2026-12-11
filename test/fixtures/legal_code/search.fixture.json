@@ -1,0 +1,386 @@
+{
+  "schema": "cityscroll.legal_code_search_index.v1",
+  "generated_at": "2026-08-24T08:25:03.900Z",
+  "source": "american_legal_publishing",
+  "source_observation": {
+    "observed_at": "2026-08-24T08:25:03.900Z",
+    "content_hash": "sha256:516028f853930773763a1ffcc40316445b8505ad092945be58c435a704d643ca"
+  },
+  "indexed_count": 8542,
+  "documents": [
+    {
+      "schema": "cityscroll.search_document.v1",
+      "object_ref": "nyc-administrative-code:16-120",
+      "object_type": "legal_code",
+      "domain": "legal",
+      "canonical_href": "/administrative-code/16-120/",
+      "title": "Administrative Code § 16-120 — Receptacles for the removal of waste material.",
+      "summary": "Receptacles for the removal of waste material.",
+      "search_text": "§ 16-120 nyc-administrative-code:16-120 Receptacles for the removal of waste material. a. 1. The owner, lessee, agent, occupant or other person who manages or controls a building or dwelling shall provide and maintain in accordance with this section separate receptacles for the deposit of incinerator residue and ashes; refuse, and liquid waste; provided, however, that an owner, lessee, agent, occupant or other person who manages or controls a residential building that sets out residential refuse in a stationary on-street container pursuant to rules promulgated pursuant to section 16-114.2 of this chapter shall provide and maintain such separate receptacles in accordance with suc",
+      "source_family": "nyc_administrative_code",
+      "source_observation_refs": [
+        "american_legal_publishing:admin-xml:0-0-0-25974.xml:0-0-0-26127"
+      ],
+      "process_role": null,
+      "classification": {
+        "method": "exact_american_legal_publishing_xml_projection",
+        "basis": "Current Administrative Code bulk XML section record"
+      },
+      "provenance": {
+        "producer": "admin_code_search_document.v1",
+        "source_system": "american_legal_publishing",
+        "source_freshness": {
+          "observed_at": "2026-08-24T08:25:03.900Z"
+        },
+        "lifecycle": {
+          "state": "current"
+        },
+        "identity": {
+          "code": "§ 16-120"
+        }
+      },
+      "outcome": "indexed",
+      "coverage_state": "matched"
+    },
+    {
+      "schema": "cityscroll.search_document.v1",
+      "object_ref": "nyc-administrative-code:20-912",
+      "object_type": "legal_code",
+      "domain": "legal",
+      "canonical_href": "/administrative-code/20-912/",
+      "title": "Administrative Code § 20-912 — Definitions.",
+      "summary": "Definitions.",
+      "search_text": "§ 20-912 nyc-administrative-code:20-912 Definitions. When used in this chapter, the following terms shall be defined as follows:\n\nCalendar year. The term “calendar year” means a regular and consecutive twelve month period, as determined by an employer.\n\nCaregiver. The term “caregiver” means a person who provides direct and ongoing care for a minor child or a care recipient.\n\nCare recipient. The term “care recipient” means a person with a disability, including a temporary disability, who (i) is the caregiver’s family member or resides in the caregiver’s household and (ii) relies on the caregiver for medical care or to meet the needs of daily livi",
+      "source_family": "nyc_administrative_code",
+      "source_observation_refs": [
+        "american_legal_publishing:admin-xml:0-0-0-207240.xml:0-0-0-203937"
+      ],
+      "process_role": null,
+      "classification": {
+        "method": "exact_american_legal_publishing_xml_projection",
+        "basis": "Current Administrative Code bulk XML section record"
+      },
+      "provenance": {
+        "producer": "admin_code_search_document.v1",
+        "source_system": "american_legal_publishing",
+        "source_freshness": {
+          "observed_at": "2026-08-24T08:25:03.900Z"
+        },
+        "lifecycle": {
+          "state": "current"
+        },
+        "identity": {
+          "code": "§ 20-912"
+        }
+      },
+      "outcome": "indexed",
+      "coverage_state": "matched"
+    },
+    {
+      "schema": "cityscroll.search_document.v1",
+      "object_ref": "nyc-administrative-code:28-103.22",
+      "object_type": "legal_code",
+      "domain": "legal",
+      "canonical_href": "/administrative-code/28-103.22/",
+      "title": "Administrative Code § 28-103.22 — Outreach on security grille visibility requirements.",
+      "summary": "Outreach on security grille visibility requirements.",
+      "search_text": "§ 28-103.22 nyc-administrative-code:28-103.22 Outreach on security grille visibility requirements.",
+      "source_family": "nyc_administrative_code",
+      "source_observation_refs": [
+        "american_legal_publishing:admin-xml:0-0-0-237170.xml:0-0-0-155740"
+      ],
+      "process_role": null,
+      "classification": {
+        "method": "exact_american_legal_publishing_xml_projection",
+        "basis": "Current Administrative Code bulk XML section record"
+      },
+      "provenance": {
+        "producer": "admin_code_search_document.v1",
+        "source_system": "american_legal_publishing",
+        "source_freshness": {
+          "observed_at": "2026-08-24T08:25:03.900Z"
+        },
+        "lifecycle": {
+          "state": "repealed"
+        },
+        "identity": {
+          "code": "§ 28-103.22"
+        }
+      },
+      "outcome": "indexed",
+      "coverage_state": "matched"
+    },
+    {
+      "schema": "cityscroll.search_document.v1",
+      "object_ref": "nyc-administrative-code:16-310",
+      "object_type": "legal_code",
+      "domain": "legal",
+      "canonical_href": "/administrative-code/16-310/",
+      "title": "Administrative Code § 16-310 — Public space recycling.",
+      "summary": "Public space recycling.",
+      "search_text": "§ 16-310 nyc-administrative-code:16-310 Public space recycling. a. The department shall expand its public space recycling program by increasing the number of public space recycling receptacles for the collection of recyclable materials including, but not limited to, metal, glass, plastic and paper designated as recyclable materials by the commissioner, to a cumulative total of at least five hundred public space recycling receptacles within three years of the effective date of this section, and to a cumulative total of at least one thousand public space recycling receptacles within ten years of the effective date of this section, at public locations in the ",
+      "source_family": "nyc_administrative_code",
+      "source_observation_refs": [
+        "american_legal_publishing:admin-xml:0-0-0-26484.xml:0-0-0-221546"
+      ],
+      "process_role": null,
+      "classification": {
+        "method": "exact_american_legal_publishing_xml_projection",
+        "basis": "Current Administrative Code bulk XML section record"
+      },
+      "provenance": {
+        "producer": "admin_code_search_document.v1",
+        "source_system": "american_legal_publishing",
+        "source_freshness": {
+          "observed_at": "2026-08-24T08:25:03.900Z"
+        },
+        "lifecycle": {
+          "state": "current"
+        },
+        "identity": {
+          "code": "§ 16-310"
+        }
+      },
+      "outcome": "indexed",
+      "coverage_state": "matched"
+    },
+    {
+      "schema": "cityscroll.search_document.v1",
+      "object_ref": "nyc-administrative-code:16-327",
+      "object_type": "legal_code",
+      "domain": "legal",
+      "canonical_href": "/administrative-code/16-327/",
+      "title": "Administrative Code § 16-327 — Sponsor and producer/event manager responsibilities at street events.",
+      "summary": "Sponsor and producer/event manager responsibilities at street events.",
+      "search_text": "§ 16-327 nyc-administrative-code:16-327 Sponsor and producer/event manager responsibilities at street events. a. Every producer/event manager shall ensure that solid waste and recyclable materials generated at a street event are properly disposed of or recycled. b.\n\n1. Every producer/event manager shall provide a sufficient number of public solid waste receptacles and public recycling receptacles for street events as determined by the department, provided that the producer/event manager shall place at least two receptacles within or near each intersection within the street event area, one for solid waste and one for recyclable materials.\n\n2. Every producer/event manager shall regularly monitor all sol",
+      "source_family": "nyc_administrative_code",
+      "source_observation_refs": [
+        "american_legal_publishing:admin-xml:0-0-0-26484.xml:0-0-0-26762"
+      ],
+      "process_role": null,
+      "classification": {
+        "method": "exact_american_legal_publishing_xml_projection",
+        "basis": "Current Administrative Code bulk XML section record"
+      },
+      "provenance": {
+        "producer": "admin_code_search_document.v1",
+        "source_system": "american_legal_publishing",
+        "source_freshness": {
+          "observed_at": "2026-08-24T08:25:03.900Z"
+        },
+        "lifecycle": {
+          "state": "current"
+        },
+        "identity": {
+          "code": "§ 16-327"
+        }
+      },
+      "outcome": "indexed",
+      "coverage_state": "matched"
+    },
+    {
+      "schema": "cityscroll.search_document.v1",
+      "object_ref": "nyc-administrative-code:17-360",
+      "object_type": "legal_code",
+      "domain": "legal",
+      "canonical_href": "/administrative-code/17-360/",
+      "title": "Administrative Code § 17-360 — Sanitary conditions; physical facilities; equipment; procedures.",
+      "summary": "Sanitary conditions; physical facilities; equipment; procedures.",
+      "search_text": "§ 17-360 nyc-administrative-code:17-360 Sanitary conditions; physical facilities; equipment; procedures. a. Every tattoo establishment, store, place or premises in which one or more tattooists engage in the practice of tattooing, shall be kept in a clean and sanitary condition at all times and shall have proper ventilation and lighting, waste receptacles, washing facilities with cold and hot running water, sanitary soap and towels for customers and tattooists and such other sanitary conditions as required by rules promulgated by the commissioner.\n\nb. The commissioner shall promulgate rules with respect to hand-washing by tattooists, the wearing of latex gloves by tattooists and the wearing by tat",
+      "source_family": "nyc_administrative_code",
+      "source_observation_refs": [
+        "american_legal_publishing:admin-xml:0-0-0-28228.xml:0-0-0-215677"
+      ],
+      "process_role": null,
+      "classification": {
+        "method": "exact_american_legal_publishing_xml_projection",
+        "basis": "Current Administrative Code bulk XML section record"
+      },
+      "provenance": {
+        "producer": "admin_code_search_document.v1",
+        "source_system": "american_legal_publishing",
+        "source_freshness": {
+          "observed_at": "2026-08-24T08:25:03.900Z"
+        },
+        "lifecycle": {
+          "state": "current"
+        },
+        "identity": {
+          "code": "§ 17-360"
+        }
+      },
+      "outcome": "indexed",
+      "coverage_state": "matched"
+    },
+    {
+      "schema": "cityscroll.search_document.v1",
+      "object_ref": "nyc-administrative-code:27-2021",
+      "object_type": "legal_code",
+      "domain": "legal",
+      "canonical_href": "/administrative-code/27-2021/",
+      "title": "Administrative Code § 27-2021 — Receptacles for waste matter.",
+      "summary": "Receptacles for waste matter.",
+      "search_text": "§ 27-2021 nyc-administrative-code:27-2021 Receptacles for waste matter. a. The owner or occupant in control of a dwelling shall provide and maintain metal cans, or other receptacles jointly approved as to specifications by the department, the department of sanitation and the department of health and mental hygiene, for the exclusive use of each building, which shall be of sufficient size and number to contain the wastes accumulated in such building during a period of seventy-two hours. No receptacle shall be filled to a height so as to prevent the effective closure thereof and no receptacle shall weigh more than one hundred pounds when filled. The receptacles shal",
+      "source_family": "nyc_administrative_code",
+      "source_observation_refs": [
+        "american_legal_publishing:admin-xml:0-0-0-60027.xml:0-0-0-60378"
+      ],
+      "process_role": null,
+      "classification": {
+        "method": "exact_american_legal_publishing_xml_projection",
+        "basis": "Current Administrative Code bulk XML section record"
+      },
+      "provenance": {
+        "producer": "admin_code_search_document.v1",
+        "source_system": "american_legal_publishing",
+        "source_freshness": {
+          "observed_at": "2026-08-24T08:25:03.900Z"
+        },
+        "lifecycle": {
+          "state": "current"
+        },
+        "identity": {
+          "code": "§ 27-2021"
+        }
+      },
+      "outcome": "indexed",
+      "coverage_state": "matched"
+    },
+    {
+      "schema": "cityscroll.search_document.v1",
+      "object_ref": "nyc-administrative-code:27-2022",
+      "object_type": "legal_code",
+      "domain": "legal",
+      "canonical_href": "/administrative-code/27-2022/",
+      "title": "Administrative Code § 27-2022 — Frequency of collection of waste matter from dwelling units in multiple dwellings.",
+      "summary": "Frequency of collection of waste matter from dwelling units in multiple dwellings.",
+      "search_text": "§ 27-2022 nyc-administrative-code:27-2022 Frequency of collection of waste matter from dwelling units in multiple dwellings. a. The owner of a multiple dwelling shall not allow the accumulation except in a lawful receptacle of ashes or any type of waste matter in any part of the premises.\n\nb. In multiple dwellings where the owner provides dumbwaiter service, all waste matter shall be collected at least once daily and deposited in separate receptacles.\n\nc. In multiple dwellings where no dumbwaiter service is provided, the owner shall provide between the hours of seven a.m. and ten a.m. or between five p.m. and eight p.m. daily:\n\n(1) a sufficient number of receptacles but in no event less than two within the dwelling ",
+      "source_family": "nyc_administrative_code",
+      "source_observation_refs": [
+        "american_legal_publishing:admin-xml:0-0-0-60027.xml:0-0-0-60382"
+      ],
+      "process_role": null,
+      "classification": {
+        "method": "exact_american_legal_publishing_xml_projection",
+        "basis": "Current Administrative Code bulk XML section record"
+      },
+      "provenance": {
+        "producer": "admin_code_search_document.v1",
+        "source_system": "american_legal_publishing",
+        "source_freshness": {
+          "observed_at": "2026-08-24T08:25:03.900Z"
+        },
+        "lifecycle": {
+          "state": "current"
+        },
+        "identity": {
+          "code": "§ 27-2022"
+        }
+      },
+      "outcome": "indexed",
+      "coverage_state": "matched"
+    },
+    {
+      "schema": "cityscroll.search_document.v1",
+      "object_ref": "nyc-administrative-code:27-2023",
+      "object_type": "legal_code",
+      "domain": "legal",
+      "canonical_href": "/administrative-code/27-2023/",
+      "title": "Administrative Code § 27-2023 — Collection of waste matter from dwelling units in one and two-family dwellings.",
+      "summary": "Collection of waste matter from dwelling units in one and two-family dwellings.",
+      "search_text": "§ 27-2023 nyc-administrative-code:27-2023 Collection of waste matter from dwelling units in one and two-family dwellings. The owner and occupants of a one or two-family dwelling shall provide for the regular collection of waste matter from dwelling units and its deposit in the receptacles required by section 27-2021 of this article, and shall not permit ashes or any type of waste matter to accumulate in any part of the premises so as to create a condition which is unsanitary or a fire hazard in the judgment of the department.",
+      "source_family": "nyc_administrative_code",
+      "source_observation_refs": [
+        "american_legal_publishing:admin-xml:0-0-0-60027.xml:0-0-0-60390"
+      ],
+      "process_role": null,
+      "classification": {
+        "method": "exact_american_legal_publishing_xml_projection",
+        "basis": "Current Administrative Code bulk XML section record"
+      },
+      "provenance": {
+        "producer": "admin_code_search_document.v1",
+        "source_system": "american_legal_publishing",
+        "source_freshness": {
+          "observed_at": "2026-08-24T08:25:03.900Z"
+        },
+        "lifecycle": {
+          "state": "current"
+        },
+        "identity": {
+          "code": "§ 27-2023"
+        }
+      },
+      "outcome": "indexed",
+      "coverage_state": "matched"
+    },
+    {
+      "schema": "cityscroll.search_document.v1",
+      "object_ref": "nyc-administrative-code:27-2046.3",
+      "object_type": "legal_code",
+      "domain": "legal",
+      "canonical_href": "/administrative-code/27-2046.3/",
+      "title": "Administrative Code § 27-2046.3 — Safety devices for certain electrical outlets required.",
+      "summary": "Safety devices for certain electrical outlets required.",
+      "search_text": "§ 27-2046.3 nyc-administrative-code:27-2046.3 Safety devices for certain electrical outlets required. a. The owner of a multiple dwelling shall install and maintain protective caps, covers or other safety devices over electrical outlets in the public parts of such multiple dwelling, except that (1) such devices shall not be required in public parts used exclusively for mechanical equipment or storage purposes, and (2) such devices shall not be required for electrical outlets that are listed tamper-resistant receptacles in accordance with the New York city electrical code.\n\nb. An owner who fails to install or maintain protective caps, covers or other safety devices in accordance with this secti",
+      "source_family": "nyc_administrative_code",
+      "source_observation_refs": [
+        "american_legal_publishing:admin-xml:0-0-0-60027.xml:0-0-0-129982"
+      ],
+      "process_role": null,
+      "classification": {
+        "method": "exact_american_legal_publishing_xml_projection",
+        "basis": "Current Administrative Code bulk XML section record"
+      },
+      "provenance": {
+        "producer": "admin_code_search_document.v1",
+        "source_system": "american_legal_publishing",
+        "source_freshness": {
+          "observed_at": "2026-08-24T08:25:03.900Z"
+        },
+        "lifecycle": {
+          "state": "current"
+        },
+        "identity": {
+          "code": "§ 27-2046.3"
+        }
+      },
+      "outcome": "indexed",
+      "coverage_state": "matched"
+    },
+    {
+      "schema": "cityscroll.search_document.v1",
+      "object_ref": "nyc-administrative-code:27-2047",
+      "object_type": "legal_code",
+      "domain": "legal",
+      "canonical_href": "/administrative-code/27-2047/",
+      "title": "Administrative Code § 27-2047 — Mail service.",
+      "summary": "Mail service.",
+      "search_text": "§ 27-2047 nyc-administrative-code:27-2047 Mail service. The owner of a multiple dwelling shall either:\n\n(1) Arrange for mail to be delivered to himself or herself, his or her agents, or employees for prompt distribution to the occupants; or\n\n(2) Provide and maintain approved mail receptacles and directories of persons living in the dwelling, as provided by federal law and by the regulations of the post office department.",
+      "source_family": "nyc_administrative_code",
+      "source_observation_refs": [
+        "american_legal_publishing:admin-xml:0-0-0-60027.xml:0-0-0-60556"
+      ],
+      "process_role": null,
+      "classification": {
+        "method": "exact_american_legal_publishing_xml_projection",
+        "basis": "Current Administrative Code bulk XML section record"
+      },
+      "provenance": {
+        "producer": "admin_code_search_document.v1",
+        "source_system": "american_legal_publishing",
+        "source_freshness": {
+          "observed_at": "2026-08-24T08:25:03.900Z"
+        },
+        "lifecycle": {
+          "state": "current"
+        },
+        "identity": {
+          "code": "§ 27-2047"
+        }
+      },
+      "outcome": "indexed",
+      "coverage_state": "matched"
+    }
+  ]
+}
