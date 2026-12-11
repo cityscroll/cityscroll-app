@@ -10,6 +10,7 @@
 // metric stays visible and dated. `--check` rebuilds and compares without
 // writing.
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,7 +24,7 @@ const ARTIFACT_MAX_BYTES = 262144;
 const EVIDENCE_IDS_PER_METRIC = 25;
 const DEFAULT_WINDOW = { windowStart: '2024-11-11', windowEnd: '2026-11-11' };
 
-const read = p => JSON.parse(readFileSync(p, 'utf8'));
+const read = p => JSON.parse(existsSync(p) ? readFileSync(p, 'utf8') : gunzipSync(readFileSync(`${p}.gz`)).toString('utf8'));
 
 // Mirror warehouse/scripts/paths.py warehouse_root(): the configured root
 // must hold the full City Record raw population and a valid acquisition

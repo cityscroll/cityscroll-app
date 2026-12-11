@@ -26,6 +26,7 @@
 
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -102,10 +103,18 @@ export function fixtureText(rows) {
     .join("\n")}\n`;
 }
 
-export function readFixture(publication, context = acquisitionContext()) {
+export function readFixtureText(publication, context = acquisitionContext()) {
   const path = fixturePath(publication, context);
-  if (!existsSync(path)) return null;
-  return readFileSync(path, "utf8")
+  if (existsSync(path)) return readFileSync(path, "utf8");
+  const gzPath = `${path}.gz`;
+  if (existsSync(gzPath)) return gunzipSync(readFileSync(gzPath)).toString("utf8");
+  return null;
+}
+
+export function readFixture(publication, context = acquisitionContext()) {
+  const text = readFixtureText(publication, context);
+  if (text === null) return null;
+  return text
     .split("\n")
     .filter(Boolean)
     .map((line) => JSON.parse(line));
@@ -306,8 +315,8 @@ export function checkFixtures(context = acquisitionContext()) {
   if (!manifest.publications?.length) throw new Error("fixture manifest names no publications");
   for (const entry of manifest.publications) {
     const path = fixturePath(entry.publication, context);
-    if (!existsSync(path)) throw new Error(`missing fixture ${relative(ROOT, path)}`);
-    const text = readFileSync(path, "utf8");
+    const text = readFixtureText(entry.publication, context);
+    if (text === null) throw new Error(`missing fixture ${relative(ROOT, path)}`);
     if (sha256(text) !== entry.sha256) throw new Error(`${relative(ROOT, path)} does not match its manifest digest`);
     const rows = text.split("\n").filter(Boolean).map((line) => JSON.parse(line));
     if (rows.length !== entry.rows) throw new Error(`${relative(ROOT, path)} holds ${rows.length} rows, manifest says ${entry.rows}`);
@@ -340,7 +349,7 @@ export async function acquire({ publications = null, asOf = null, context = acqu
       const population = await fetchPublication(publication, { expectedRowCount: declared.get(publication), log, context });
       const text = fixtureText(population.rows);
       const previousRows = readFixture(publication, context);
-      const previousText = previousRows ? readFileSync(fixturePath(publication, context), "utf8") : null;
+      const previousText = previousRows ? readFixtureText(publication, context) : null;
       const { withdrawn_by_publisher: withdrawn, newly_published: added } = comparePopulations(previousRows, population.rows);
       acquired.push({
         publication,

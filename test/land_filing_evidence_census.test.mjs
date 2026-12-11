@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
 import { describe, it } from "node:test";
 
 import {
@@ -361,7 +362,7 @@ describe("committed receipt fitness", () => {
   it("the committed receipt matches the schema contract and rebuilds byte-identically from its retained observation", () => {
     const committedReceipt = JSON.parse(readFileSync(new URL("../warehouse/receipts/proof/land_filing_evidence_census_latest.json", import.meta.url)));
     assertLandFilingCensusReceiptShape(committedReceipt);
-    const observation = JSON.parse(readFileSync(new URL("../warehouse/fixtures/land-filing-census/observation.v1.json", import.meta.url)));
+    const observation = JSON.parse(gunzipSync(readFileSync(new URL("../warehouse/fixtures/land-filing-census/observation.v1.json.gz", import.meta.url))).toString("utf8"));
     const rebuilt = buildLandFilingEvidenceCensusReceipt(observation);
     assert.deepEqual(rebuilt, committedReceipt);
   });
