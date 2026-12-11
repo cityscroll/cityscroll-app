@@ -357,3 +357,39 @@ test("content-addressed incremental cache skips unchanged families and invalidat
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("every non-R2-retired output_paths entry for check-skippable derived families exists on disk", () => {
+  const manifest = JSON.parse(readFileSync(MANIFEST_PATH, "utf8"));
+  const r2 = JSON.parse(readFileSync(path.join(ROOT, "ops/first-class-refresh/r2-data-plane-datasets.json"), "utf8"));
+  const r2Retired = new Set();
+  for (const dataset of r2.datasets || []) {
+    if (dataset.git_commit !== false) continue;
+    for (const p of dataset.paths || []) r2Retired.add(p.replace(/\/+$/, ""));
+  }
+  const isR2Retired = (rel) => {
+    const clean = rel.replace(/\/+$/, "");
+    for (const retired of r2Retired) {
+      if (clean === retired || clean.startsWith(`${retired}/`) || retired.startsWith(`${clean}/`)) return true;
+    }
+    return false;
+  };
+  const missing = [];
+  for (const family of manifest.generated_families) {
+    // Families that always rebuild into the Pages workspace or have R2-retired
+    // outputs materialize non-committed artifacts during Pages build; purely
+    // committed check-skippable families must have every output_paths entry on
+    // disk or Deploy Cloudflare Pages fails post-merge with ENOENT.
+    if (!family.skip_when_check_current) continue;
+    if (family.output_paths.some((outputPath) => isR2Retired(outputPath))) continue;
+    for (const outputPath of family.output_paths) {
+      if (!existsSync(path.join(ROOT, outputPath))) {
+        missing.push(`${family.id}: ${outputPath}`);
+      }
+    }
+  }
+  assert.deepEqual(
+    missing,
+    [],
+    `derived_json_build_manifest.json names missing committed output_paths: ${missing.join(", ")}`,
+  );
+});
