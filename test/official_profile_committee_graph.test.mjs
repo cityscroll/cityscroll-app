@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
 import test from "node:test";
 
 import { buildOfficialCommitteeView } from "../site/official_connections.mjs";
@@ -14,7 +15,7 @@ import {
 // edges, so the exact count pins that vintage rather than live refresh.
 // Regression caught: sparse legacy lookup still yields exact graph rows with
 // numeric committee ids and matching reverse edges.
-const graph = JSON.parse(readFileSync(new URL("./fixtures/committee-co-service/committee_graph_lookup.json", import.meta.url)));
+const graph = JSON.parse(gunzipSync(readFileSync(new URL("./fixtures/committee-co-service/committee_graph_lookup.json.gz", import.meta.url))).toString("utf8"));
 const legacyLookup = JSON.parse(readFileSync(new URL("./fixtures/committee-co-service/official_committee_memberships_lookup.json", import.meta.url)));
 
 test("official profiles render exact graph member_of edges when the legacy lookup is sparse", () => {

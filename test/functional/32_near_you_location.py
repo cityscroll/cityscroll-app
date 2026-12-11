@@ -35,10 +35,12 @@ is written to the repository and no screenshots are taken.
 from __future__ import annotations
 
 import gzip
+import gzip
 import json
 import os
 from pathlib import Path
 import subprocess
+import tempfile
 import sys
 from urllib.parse import parse_qs, unquote, urlparse
 
@@ -66,7 +68,7 @@ CLOCK = "2026-09-28T16:00:00.000Z"
 # not a reason to drop the citywide example here). See
 # test/fixtures/near-you-location-activity/README.md for the exact recipe.
 FROZEN_ACTIVITY_BLOB = "e912a2bd1b0bf892bf0f859f9e2cf049efb64cad"
-FROZEN_ACTIVITY_FILE = ROOT / "test" / "fixtures" / "near-you-location-activity" / "district_activity.json"
+FROZEN_ACTIVITY_FILE = ROOT / "test" / "fixtures" / "near-you-location-activity" / "district_activity.json.gz"
 VIEWPORTS = (("narrow_touch", 390, 844), ("desktop", 1440, 900))
 TARGET_SIZE_FLOOR_CSS_PX = 44
 
@@ -195,9 +197,11 @@ def query(url: str) -> dict[str, list[str]]:
     return parse_qs(urlparse(url).query)
 
 
-def start_server() -> tuple[subprocess.Popen, str]:
+def start_server(activity_dir: Path) -> tuple[subprocess.Popen, str]:
     if not FROZEN_ACTIVITY_FILE.is_file():
         raise RuntimeError(f"missing frozen Near You activity fixture: {FROZEN_ACTIVITY_FILE}")
+    activity_json = activity_dir / "district_activity.json"
+    activity_json.write_bytes(gzip.decompress(FROZEN_ACTIVITY_FILE.read_bytes()))
     env = {
         **os.environ,
         "NODE_OPTIONS": " ".join(filter(None, [
@@ -210,7 +214,7 @@ def start_server() -> tuple[subprocess.Popen, str]:
         # generation label is self-consistent. It is not required to match
         # discovery-recovery's independent historical pin in
         # test/default_local_home_journey.test.mjs.
-        "NEAR_YOU_CAPTURE_ACTIVITY_FILE": str(FROZEN_ACTIVITY_FILE),
+        "NEAR_YOU_CAPTURE_ACTIVITY_FILE": str(activity_json),
         "NEAR_YOU_CAPTURE_ACTIVITY_BLOB": FROZEN_ACTIVITY_BLOB,
     }
     server = subprocess.Popen(
@@ -1356,29 +1360,30 @@ def main() -> None:
     assert_recovery_checker_can_fail()
     assert_citywide_checkers_can_fail()
     assert_suggestion_checker_can_fail()
-    server, base = start_server()
     results: list[dict] = []
-    try:
-        with sync_playwright() as playwright:
-            browser = playwright.chromium.launch(headless=True)
-            for viewport in VIEWPORTS:
-                results.extend(check_typed_entries(browser, base, viewport))
-                results.append(check_geolocation_entry(browser, base, viewport))
-                results.extend(check_location_failures(browser, base, viewport))
-                results.extend(check_entry_failures(browser, base, viewport))
-                results.append(check_citywide_preview(browser, base, viewport))
-                results.append(check_place_suggestions(browser, base, viewport))
-            results.append(check_stale_location_answer(browser, base))
-            results.append(check_map_click_keeps_map(browser, base))
-            results.extend(check_location_request_gate(browser, base))
-            results.extend(check_citywide_links_without_enhancement(browser, base))
-            results.append(check_place_suggestions_add_no_reads(browser, base))
-            results.append(check_place_suggestions_without_enhancement(browser, base))
-            results.append(check_place_suggestions_partial_read(browser, base))
-            browser.close()
-    finally:
-        server.terminate()
-        server.wait(timeout=10)
+    with tempfile.TemporaryDirectory(prefix="cs-near-you-activity-") as tmp_dir:
+      server, base = start_server(Path(tmp_dir))
+      try:
+          with sync_playwright() as playwright:
+              browser = playwright.chromium.launch(headless=True)
+              for viewport in VIEWPORTS:
+                  results.extend(check_typed_entries(browser, base, viewport))
+                  results.append(check_geolocation_entry(browser, base, viewport))
+                  results.extend(check_location_failures(browser, base, viewport))
+                  results.extend(check_entry_failures(browser, base, viewport))
+                  results.append(check_citywide_preview(browser, base, viewport))
+                  results.append(check_place_suggestions(browser, base, viewport))
+              results.append(check_stale_location_answer(browser, base))
+              results.append(check_map_click_keeps_map(browser, base))
+              results.extend(check_location_request_gate(browser, base))
+              results.extend(check_citywide_links_without_enhancement(browser, base))
+              results.append(check_place_suggestions_add_no_reads(browser, base))
+              results.append(check_place_suggestions_without_enhancement(browser, base))
+              results.append(check_place_suggestions_partial_read(browser, base))
+              browser.close()
+      finally:
+          server.terminate()
+          server.wait(timeout=10)
     print(json.dumps({"near_you_location_entry": results}, indent=2))
 
 
