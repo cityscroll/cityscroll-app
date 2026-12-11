@@ -185,6 +185,8 @@ jobs:
       - name: Verify focused homepage content
         if: steps.path_class.outputs.homepage_content == 'true'
         run: node --test test/start_candidate.test.mjs
+      - uses: ./.github/actions/ensure-procurement-read-model
+        if: steps.path_class.outputs.procurement_docs_only == 'true'
       - name: Run focused procurement documents and listings tests
         if: steps.path_class.outputs.procurement_docs_only == 'true'
         run: |
@@ -362,6 +364,8 @@ jobs:
           node-version-file: .node-version
       - uses: ./.github/actions/setup-playwright
         if: matrix.family == 'site-node'
+      - uses: ./.github/actions/ensure-procurement-read-model
+        if: matrix.family != 'contract'
       - name: Snapshot temp-dir state before this family's tests
         run: node tools/check_temp_leaks.mjs snapshot --out "$RUNNER_TEMP/temp-leak-${{ matrix.timing_id }}.json"
       - name: Preflight unit-family parity
@@ -1057,6 +1061,7 @@ jobs:
         with:
           node-version-file: .node-version
       - uses: ./.github/actions/setup-playwright
+      - uses: ./.github/actions/ensure-procurement-read-model
       - name: Run retained browser journeys
         run: node --test test/browser/*.test.mjs
 
