@@ -353,40 +353,53 @@ test("a stale rehearsal is named as stale rather than as an unnamed failure", as
   });
 });
 
-test("an unavailable source closes the digest finding and opens its own", async () => {
+test("an unavailable source soaks on first hit, closes the digest finding, and opens its own after the soak window", async () => {
   await withTempDir("crol-digest-shadow-upstream", async (stateDir) => {
-    const output = await withDigestShadowEnv({
+    const fetchImpl = async () => ({
+      ok: true,
+      status: 200,
+      async json() {
+        return {
+          summary: {
+            status: "DEGRADED_UPSTREAM",
+            run_day: "2026-09-07",
+            redlines: [],
+            upstream_incidents: [{
+              code: "upstream_source_unavailable",
+              digest_id: "watch:rivington",
+              evidence: { source: "soda", http_status: 524, attempts: 3 },
+            }],
+          },
+        };
+      },
+    });
+    const first = await withDigestShadowEnv({
       CITYSCROLL_ADMIN_KEY: "probe-secret",
       CITYSCROLL_DIGEST_SHADOW_URL: "https://example.invalid/admin/digest-shadow",
     }, () => runScheduledJob(DIGEST_SHADOW_JOB, {
       stateDir,
       now: new Date("2026-09-07T10:10:00.000Z"),
-      async fetchImpl() {
-        return {
-          ok: true,
-          status: 200,
-          async json() {
-            return {
-              summary: {
-                status: "DEGRADED_UPSTREAM",
-                run_day: "2026-09-07",
-                redlines: [],
-                upstream_incidents: [{
-                  code: "upstream_source_unavailable",
-                  digest_id: "watch:rivington",
-                  evidence: { source: "soda", http_status: 524, attempts: 3 },
-                }],
-              },
-            };
-          },
-        };
-      },
+      fetchImpl,
     }));
-    assert.equal(output.result.status, "degraded");
-    assert.equal(output.result.degraded_reason, "upstream-source-unavailable");
-    assert.equal(output.result.fault_domain, "upstream_source");
-    assert.match(output.result.body, /found no fault in the digest/);
-    assert.deepEqual(output.intents.map((intent) => [intent.issue.mode, intent.issue.title]), [
+    assert.equal(first.result.status, "watching");
+    assert.equal(first.result.degraded_reason, "upstream-source-unavailable-soaking");
+    assert.deepEqual(first.intents.map((intent) => [intent.issue.mode, intent.issue.title]), [
+      ["close", "Digest shadow run needs attention"],
+    ]);
+
+    const persistent = await withDigestShadowEnv({
+      CITYSCROLL_ADMIN_KEY: "probe-secret",
+      CITYSCROLL_DIGEST_SHADOW_URL: "https://example.invalid/admin/digest-shadow",
+    }, () => runScheduledJob(DIGEST_SHADOW_JOB, {
+      stateDir,
+      now: new Date("2026-09-07T10:35:00.000Z"),
+      fetchImpl,
+    }));
+    assert.equal(persistent.result.status, "degraded");
+    assert.equal(persistent.result.degraded_reason, "upstream-source-unavailable");
+    assert.equal(persistent.result.fault_domain, "upstream_source");
+    assert.match(persistent.result.body, /found no fault in the digest/);
+    assert.deepEqual(persistent.intents.map((intent) => [intent.issue.mode, intent.issue.title]), [
       ["close", "Digest shadow run needs attention"],
       ["open", "Digest shadow source is unavailable"],
     ]);

@@ -20,7 +20,11 @@ import {
   persistScheduleResult,
   replayOutbox,
 } from "./external_schedule_outbox.mjs";
-import { runDigestShadowJob } from "./digest_shadow_monitor.mjs";
+import {
+  digestShadowUpstreamReprobeDue,
+  markDigestShadowUpstreamReprobed,
+  runDigestShadowJob,
+} from "./digest_shadow_monitor.mjs";
 import {
   CREDENTIAL_FAILURES,
   credentialFailureLine,
@@ -182,14 +186,269 @@ function clockLines(finding) {
   ];
 }
 
-function classify(detail) {
+export const SOURCE_OUTAGE_SOAK_MS = 15 * 60 * 1000;
+export const SOURCE_OUTAGE_MAX_AGE_MS = 26 * 60 * 60 * 1000;
+export const SOURCE_OUTAGE_BUNDLE_MIN_CONTRACTS = 2;
+export const UPSTREAM_OUTAGE_ISSUE_PREFIX = "Upstream civic-data outage";
+export const SOURCE_OUTAGE_SOAK_FILE = "source-contracts-outage-soak.json";
+
+export function classifySourceContractFailure(detail) {
   if (/stale/i.test(detail)) return "stale";
   // upstream_unavailable covers transient non-JSON / empty / gateway bodies that
   // are not schema drift (e.g. nyc-geosearch HTML error page).
-  if (/upstream_unavailable|fetch failed|HTTP 5\d\d|ENOTFOUND|timed out|DNS/i.test(detail)) {
+  if (/upstream_unavailable|fetch failed|HTTP 429|HTTP 5\d\d|ECONNRESET|ETIMEDOUT|ENOTFOUND|timed out|DNS/i.test(detail)) {
     return "outage";
   }
   return "schema drift";
+}
+
+function classify(detail) {
+  return classifySourceContractFailure(detail);
+}
+
+function extractHost(urlLike) {
+  if (typeof urlLike !== "string" || !urlLike.trim()) return null;
+  try { return new URL(urlLike.trim()).hostname.toLowerCase(); } catch { return null; }
+}
+
+/** Map each declared source contract id to its primary upstream hostname. */
+export function sourceContractHostsById(registry = null) {
+  const hosts = new Map();
+  let loaded = registry;
+  if (!loaded) {
+    try { loaded = loadSourceContracts(); } catch { loaded = { contracts: [] }; }
+  }
+  for (const contract of Array.isArray(loaded?.contracts) ? loaded.contracts : []) {
+    if (!contract?.id) continue;
+    const candidates = [
+      contract.domain,
+      contract.endpoint,
+      contract.sample_url,
+      contract.metadata_url,
+      contract.landing_page,
+      contract.landing_url,
+      contract.url,
+      contract.probe?.url,
+      contract.probe?.metadata_url,
+    ];
+    for (const candidate of candidates) {
+      const host = extractHost(candidate);
+      if (host) {
+        hosts.set(contract.id, host);
+        break;
+      }
+    }
+  }
+  return hosts;
+}
+
+function inferFailureHost(failure, hostsById) {
+  const mapped = hostsById?.get?.(failure.id);
+  if (mapped) return mapped;
+  const fromDetail = String(failure.detail || "").match(/\(([a-z0-9.-]+\.[a-z]{2,})\)/i);
+  if (fromDetail) return fromDetail[1].toLowerCase();
+  return null;
+}
+
+function sourceOutageSoakPath(stateDir) {
+  return join(stateDir, SOURCE_OUTAGE_SOAK_FILE);
+}
+
+async function readSourceOutageSoakState(stateDir) {
+  if (!stateDir) return { pending: {}, active_host_outages: {} };
+  try {
+    const parsed = JSON.parse(await readFile(sourceOutageSoakPath(stateDir), "utf8"));
+    return {
+      pending: parsed?.pending && typeof parsed.pending === "object" ? parsed.pending : {},
+      active_host_outages: parsed?.active_host_outages && typeof parsed.active_host_outages === "object" ? parsed.active_host_outages : {},
+    };
+  } catch {
+    return { pending: {}, active_host_outages: {} };
+  }
+}
+
+async function writeSourceOutageSoakState(stateDir, state) {
+  if (!stateDir) return;
+  await mkdir(stateDir, { recursive: true });
+  await writeFile(sourceOutageSoakPath(stateDir), `${JSON.stringify(state, null, 2)}\n`, "utf8");
+}
+
+/**
+ * True when a transient source-contract outage is soaking and its delayed
+ * re-probe timestamp has arrived without a re-probe having run yet.
+ */
+export async function hasDueSourceOutageReprobe(stateDir, now) {
+  const state = await readSourceOutageSoakState(stateDir);
+  const nowMs = (now instanceof Date ? now : new Date(now)).getTime();
+  return Object.values(state.pending).some((entry) => {
+    if (!entry || entry.escalated || entry.reprobe_attempted) return false;
+    const reprobeMs = Date.parse(entry.reprobe_at || "");
+    return Number.isFinite(reprobeMs) && nowMs >= reprobeMs;
+  });
+}
+
+async function markSourceOutageReprobed(stateDir, now) {
+  const state = await readSourceOutageSoakState(stateDir);
+  const nowMs = (now instanceof Date ? now : new Date(now)).getTime();
+  let changed = false;
+  for (const entry of Object.values(state.pending)) {
+    if (!entry || entry.escalated || entry.reprobe_attempted) continue;
+    const reprobeMs = Date.parse(entry.reprobe_at || "");
+    if (Number.isFinite(reprobeMs) && nowMs >= reprobeMs) {
+      entry.reprobe_attempted = true;
+      changed = true;
+    }
+  }
+  if (changed) await writeSourceOutageSoakState(stateDir, state);
+}
+
+/**
+ * Separate immediate contract drift/staleness from transient upstream outages.
+ * Transient outages soak across at least two observations spanning `soakMs`
+ * before escalating, and >= 2 confirmed outages on the same upstream host
+ * bundle into a single correlated host-outage issue.
+ */
+export function reconcileSourceContractOutages({
+  failures = [],
+  healthy = [],
+  hostsById = new Map(),
+  previousState = { pending: {}, active_host_outages: {} },
+  now = new Date(),
+  soakMs = SOURCE_OUTAGE_SOAK_MS,
+  bundleMin = SOURCE_OUTAGE_BUNDLE_MIN_CONTRACTS,
+}) {
+  const nowDate = now instanceof Date ? now : new Date(now);
+  const nowMs = nowDate.getTime();
+  const nowIso = nowDate.toISOString();
+  const prevPending = previousState?.pending && typeof previousState.pending === "object" ? previousState.pending : {};
+  const prevHosts = previousState?.active_host_outages && typeof previousState.active_host_outages === "object"
+    ? previousState.active_host_outages
+    : {};
+  const nextPending = {};
+  const immediateFailures = [];
+  const soakingOutages = [];
+  const confirmedOutages = [];
+  const recoveredSilently = [];
+
+  for (const failure of failures) {
+    const kind = classify(failure.detail);
+    if (kind !== "outage" || soakMs <= 0) {
+      immediateFailures.push(failure);
+      continue;
+    }
+    const host = inferFailureHost(failure, hostsById);
+    const prev = prevPending[failure.id];
+    const prevLastMs = prev ? Date.parse(prev.last_seen_at || "") : NaN;
+    const carry = prev && Number.isFinite(prevLastMs) && (nowMs - prevLastMs) <= SOURCE_OUTAGE_MAX_AGE_MS;
+    const firstSeenAt = carry && prev.first_seen_at ? prev.first_seen_at : nowIso;
+    const consecutive = carry ? (Number(prev.consecutive_count) || 1) + 1 : 1;
+    const elapsedMs = nowMs - Date.parse(firstSeenAt);
+    const confirmed = consecutive >= 2 && elapsedMs >= soakMs;
+    const entry = {
+      id: failure.id,
+      host,
+      detail: failure.detail,
+      first_seen_at: firstSeenAt,
+      last_seen_at: nowIso,
+      consecutive_count: consecutive,
+      reprobe_at: carry && prev.reprobe_at ? prev.reprobe_at : new Date(nowMs + soakMs).toISOString(),
+      reprobe_attempted: carry ? Boolean(prev.reprobe_attempted) : false,
+      escalated: confirmed || Boolean(carry && prev.escalated),
+    };
+    nextPending[failure.id] = entry;
+    if (entry.escalated) {
+      confirmedOutages.push({ failure, entry });
+    } else {
+      soakingOutages.push({ failure, entry });
+    }
+  }
+
+  const healthySet = new Set(healthy);
+  for (const [id, entry] of Object.entries(prevPending)) {
+    if (nextPending[id]) continue;
+    if (healthySet.has(id) && !entry?.escalated) {
+      recoveredSilently.push({ id, host: entry?.host || null, first_seen_at: entry?.first_seen_at || null });
+    }
+  }
+
+  // Group confirmed persistent outages by upstream host for blast-radius bundling.
+  const confirmedByHost = new Map();
+  const unbundledConfirmed = [];
+  for (const item of confirmedOutages) {
+    const host = item.entry.host;
+    if (!host) {
+      unbundledConfirmed.push(item.failure);
+      continue;
+    }
+    const bucket = confirmedByHost.get(host) || [];
+    bucket.push(item);
+    confirmedByHost.set(host, bucket);
+  }
+
+  const bundledHostOutages = [];
+  const nextActiveHosts = { ...prevHosts };
+  for (const [host, items] of confirmedByHost) {
+    if (items.length >= bundleMin) {
+      const firstSeen = items
+        .map((item) => item.entry.first_seen_at)
+        .filter(Boolean)
+        .sort()[0] || nowIso;
+      bundledHostOutages.push({ host, items, first_seen_at: firstSeen, confirmed_at: nowIso });
+      nextActiveHosts[host] = {
+        host,
+        first_seen_at: firstSeen,
+        last_seen_at: nowIso,
+        contract_ids: items.map((item) => item.failure.id).sort(),
+      };
+    } else {
+      unbundledConfirmed.push(items[0].failure);
+    }
+  }
+
+  // Close any active bundled host outage once zero failing/soaking contracts remain on that host.
+  const failingHosts = new Set([
+    ...soakingOutages.map((item) => item.entry.host).filter(Boolean),
+    ...confirmedOutages.map((item) => item.entry.host).filter(Boolean),
+  ]);
+  const healthyHosts = new Set(healthy.map((id) => hostsById?.get?.(id)).filter(Boolean));
+  const recoveredHosts = [];
+  for (const host of Object.keys(prevHosts)) {
+    if (!failingHosts.has(host) && healthyHosts.has(host)) {
+      recoveredHosts.push(host);
+      delete nextActiveHosts[host];
+    }
+  }
+
+  return {
+    nextState: {
+      schema: "cityscroll.source-contracts-outage-soak.v1",
+      updated_at: nowIso,
+      pending: nextPending,
+      active_host_outages: nextActiveHosts,
+    },
+    immediateFailures,
+    soakingOutages,
+    confirmedOutages,
+    individualFailures: [...immediateFailures, ...unbundledConfirmed],
+    bundledHostOutages,
+    recoveredHosts,
+    recoveredSilently,
+  };
+}
+
+/** Issue body for a host-correlated persistent upstream outage. */
+export function upstreamHostOutageIssueBody(bundle) {
+  const lines = [
+    "Classification: outage.",
+    `Upstream host: ${bundle.host}.`,
+    `Affected source contracts (${bundle.items.length}):`,
+    "",
+    ...bundle.items.map(({ failure, entry }) => `- ${failure.id}: ${failure.detail} (first seen ${entry.first_seen_at}, ${entry.consecutive_count} consecutive checks)`),
+    "",
+    `First observed: ${bundle.first_seen_at}.`,
+    `Confirmed persistent at: ${bundle.confirmed_at}.`,
+  ];
+  return lines.join("\n");
 }
 
 /** The issue text one drifted source contract opens, naming both clocks. */
@@ -209,7 +468,8 @@ async function runSourceContracts(job, context) {
   const healthy = sourceHealthy(output);
   const observations = sourceObservations(output);
   const findings = sourceFindings(output);
-  const observed = new Date().toISOString();
+  const now = context.now instanceof Date ? context.now : new Date();
+  const observed = now.toISOString();
   const receipts = [
     ...healthy.map((id) => ({
       schema: "cityscroll.source_acquisition_receipt.v1",
@@ -242,12 +502,41 @@ async function runSourceContracts(job, context) {
       exact_error: failure.detail,
     })),
   ];
+  const hostsById = sourceContractHostsById();
+  const previousState = await readSourceOutageSoakState(context.stateDir);
+  const reconciled = reconcileSourceContractOutages({
+    failures,
+    healthy,
+    hostsById,
+    previousState,
+    now,
+    ...(Number.isFinite(context.sourceOutageSoakMs) ? { soakMs: context.sourceOutageSoakMs } : {}),
+  });
+  await writeSourceOutageSoakState(context.stateDir, reconciled.nextState);
+  const hasEscalatedFailure = reconciled.individualFailures.length > 0 || reconciled.bundledHostOutages.length > 0;
+  const hasUnparsedFailure = resultRun.code !== 0 && failures.length === 0;
+  const status = (!hasEscalatedFailure && !hasUnparsedFailure)
+    ? (reconciled.soakingOutages.length > 0 ? "watching" : "healthy")
+    : "degraded";
   const result = {
     observed_at: observed,
-    status: resultRun.code === 0 ? "healthy" : "degraded",
+    status,
     command_exit: resultRun.code,
     failures,
     healthy,
+    soaking_outages: reconciled.soakingOutages.map(({ failure, entry }) => ({
+      id: failure.id,
+      host: entry.host,
+      detail: failure.detail,
+      first_seen_at: entry.first_seen_at,
+      reprobe_at: entry.reprobe_at,
+    })),
+    bundled_host_outages: reconciled.bundledHostOutages.map((bundle) => ({
+      host: bundle.host,
+      contract_ids: bundle.items.map(({ failure }) => failure.id),
+      first_seen_at: bundle.first_seen_at,
+    })),
+    recovered_silently: reconciled.recoveredSilently,
     receipts,
     scheduler_heartbeat: {
       observed_at: observed,
@@ -256,17 +545,38 @@ async function runSourceContracts(job, context) {
     },
     body: output.slice(-12000),
   };
-  const intents = failures.map((failure) => ({
-    result,
-    issue: issueIntent(job, context.runKey, {
-      ...result,
-      body: sourceContractIssueBody(failure, findings.get(failure.id)),
-    }, "open", {
-      title: `Live civic-data source contract drift: ${failure.id}`,
-      title_aliases: ["Live civic-data source contract drift"],
-      body_contains: [`error ${failure.id}:`],
-    }),
-  }));
+  const intents = [
+    ...reconciled.individualFailures.map((failure) => ({
+      result,
+      issue: issueIntent(job, context.runKey, {
+        ...result,
+        body: sourceContractIssueBody(failure, findings.get(failure.id)),
+      }, "open", {
+        title: `Live civic-data source contract drift: ${failure.id}`,
+        title_aliases: ["Live civic-data source contract drift"],
+        body_contains: [`error ${failure.id}:`],
+      }),
+    })),
+    ...reconciled.bundledHostOutages.map((bundle) => ({
+      result,
+      issue: issueIntent(job, `${context.runKey}-host-${bundle.host}`, {
+        ...result,
+        body: upstreamHostOutageIssueBody(bundle),
+      }, "open", {
+        title: `${UPSTREAM_OUTAGE_ISSUE_PREFIX}: ${bundle.host}`,
+        refresh_existing: true,
+      }),
+    })),
+    ...reconciled.recoveredHosts.map((host) => ({
+      result,
+      issue: issueIntent(job, `${context.runKey}-host-recover-${host}`, {
+        ...result,
+        body: `Classification: resolved. All monitored source contracts on ${host} are healthy again.`,
+      }, "close", {
+        title: `${UPSTREAM_OUTAGE_ISSUE_PREFIX}: ${host}`,
+      }),
+    })),
+  ];
   if (healthy.length) {
     intents.push({
       result,
@@ -1624,6 +1934,22 @@ async function main() {
       if (settled.summary) summaries.push(settled.summary);
       missedSlots.push(...settled.missed);
       if (settled.output) observations.push(monitorRepairFindings(job, settled.output, { now: now.toISOString() }));
+      // Automatic delayed re-probe for transient soaking upstream outages so
+      // short publisher flaps self-heal without waiting 24 hours or filing issues.
+      if (!settled.summary && job.runner === "source-contracts" && await hasDueSourceOutageReprobe(stateDir, now)) {
+        await markSourceOutageReprobed(stateDir, now);
+        const reprobe = await settleScheduledSlot(job, { stateDir, now, slot: `${runKey(now)}-outage-reprobe` });
+        summaries.push(reprobe.summary);
+        if (reprobe.missed) missedSlots.push(reprobe.missed);
+        if (reprobe.output) observations.push(monitorRepairFindings(job, reprobe.output, { now: now.toISOString() }));
+      }
+      if (!settled.summary && job.runner === "digest-shadow" && await digestShadowUpstreamReprobeDue(stateDir, job.id, now)) {
+        await markDigestShadowUpstreamReprobed(stateDir, job.id);
+        const reprobe = await settleScheduledSlot(job, { stateDir, now, slot: `${runKey(now)}-upstream-reprobe` });
+        summaries.push(reprobe.summary);
+        if (reprobe.missed) missedSlots.push(reprobe.missed);
+        if (reprobe.output) observations.push(monitorRepairFindings(job, reprobe.output, { now: now.toISOString() }));
+      }
     }
   }
   // The slot ledger accounts for every slot that passed, so the cycle no longer
@@ -1638,7 +1964,7 @@ async function main() {
   // scheduled-job and digest-shadow receipt. A rejected write makes the cycle fail.
   // The cycle result travels with the heartbeat so a degraded run cannot read as
   // healthy liveness, and a healthy digest cannot stand in for a missing write.
-  const degraded = summaries.some((summary) => summary.status !== "healthy");
+  const degraded = summaries.some((summary) => summary.status !== "healthy" && summary.status !== "watching");
   // Read after the replays, so the expiry on the heartbeat is the one the cycle
   // actually delivered under rather than the one it was configured with.
   const deliverySummary = delivery.source ? delivery.source.summary() : delivery.summary;
