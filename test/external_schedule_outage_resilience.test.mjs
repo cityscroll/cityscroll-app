@@ -171,11 +171,22 @@ test("digestShadowUpstreamReprobeDue schedules one delayed re-probe after upstre
     process.env.CITYSCROLL_DIGEST_SHADOW_URL = "https://example.invalid/admin/digest-shadow";
     try {
       const t0 = new Date("2026-12-11T10:25:00.000Z");
+      const calls = [];
       const first = await runDigestShadowJob(job, {
         stateDir,
         now: t0,
         runKey: "2026-12-11T10-25",
-        async fetchImpl() {
+        async fetchImpl(reqUrl, init = {}) {
+          calls.push({ url: reqUrl, method: init.method || "GET", body: init.body || null });
+          if (init.method === "POST") {
+            return {
+              ok: true,
+              status: 202,
+              async json() {
+                return { run_id: "digest-shadow-rebuild:2026-12-11T10:25:00Z:retry1", status: "queued" };
+              },
+            };
+          }
           return {
             ok: true,
             status: 200,
@@ -193,6 +204,38 @@ test("digestShadowUpstreamReprobeDue schedules one delayed re-probe after upstre
         },
       });
       assert.equal(first.result.status, "watching");
+      assert.equal(first.result.upstream_rebuild?.triggered, true);
+      assert.equal(first.result.upstream_rebuild?.run_id, "digest-shadow-rebuild:2026-12-11T10:25:00Z:retry1");
+      assert.deepEqual(calls.map((c) => c.method), ["GET", "POST"]);
+      assert.equal(calls[1].body, "{}");
+
+      // A second poll inside the soak window must NOT trigger a second POST rebuild.
+      const second = await runDigestShadowJob(job, {
+        stateDir,
+        now: new Date(t0.getTime() + 5 * 60_000),
+        runKey: "2026-12-11T10-30",
+        async fetchImpl(reqUrl, init = {}) {
+          calls.push({ url: reqUrl, method: init.method || "GET", body: init.body || null });
+          return {
+            ok: true,
+            status: 200,
+            async json() {
+              return {
+                summary: {
+                  status: "DEGRADED_UPSTREAM",
+                  run_day: "2026-12-11",
+                  redlines: [],
+                  upstream_incidents: [{ code: "upstream_source_unavailable", digest_id: "watch:rivington" }],
+                },
+              };
+            },
+          };
+        },
+      });
+      assert.equal(second.result.status, "watching");
+      assert.equal(second.result.upstream_rebuild, undefined);
+      assert.deepEqual(calls.map((c) => c.method), ["GET", "POST", "GET"]);
+
       assert.equal(await digestShadowUpstreamReprobeDue(stateDir, job.id, new Date(t0.getTime() + DIGEST_SHADOW_UPSTREAM_SOAK_MS - 1000)), false);
       assert.equal(await digestShadowUpstreamReprobeDue(stateDir, job.id, new Date(t0.getTime() + DIGEST_SHADOW_UPSTREAM_SOAK_MS + 1000)), true);
       await markDigestShadowUpstreamReprobed(stateDir, job.id);
@@ -204,4 +247,81 @@ test("digestShadowUpstreamReprobeDue schedules one delayed re-probe after upstre
       else process.env.CITYSCROLL_DIGEST_SHADOW_URL = prevUrl;
     }
   });
+});
+
+test("digest shadow soak skips POST when a rebuild is already running and degrades safely on POST 403", async () => {
+  const job = { id: "digest-shadow-monitor", issue_title: "Digest shadow run needs attention" };
+  const prevKey = process.env.CITYSCROLL_ADMIN_KEY;
+  const prevUrl = process.env.CITYSCROLL_DIGEST_SHADOW_URL;
+  process.env.CITYSCROLL_ADMIN_KEY = "test-secret";
+  process.env.CITYSCROLL_DIGEST_SHADOW_URL = "https://example.invalid/admin/digest-shadow";
+  try {
+    await withTempDir("crol-digest-rebuild-running", async (stateDir) => {
+      const methods = [];
+      const res = await runDigestShadowJob(job, {
+        stateDir,
+        now: new Date("2026-12-11T10:25:00.000Z"),
+        runKey: "2026-12-11T10-25",
+        async fetchImpl(_url, init = {}) {
+          methods.push(init.method || "GET");
+          return {
+            ok: true,
+            status: 200,
+            async json() {
+              return {
+                current_rebuild_owner: { run_id: "digest-shadow-rebuild:already-running" },
+                summary: {
+                  status: "DEGRADED_UPSTREAM",
+                  run_day: "2026-12-11",
+                  redlines: [],
+                  upstream_incidents: [{ code: "upstream_source_unavailable", digest_id: "watch:rivington" }],
+                },
+              };
+            },
+          };
+        },
+      });
+      assert.equal(res.result.status, "watching");
+      assert.equal(res.result.upstream_rebuild?.skipped_reason, "rebuild-already-running");
+      assert.deepEqual(methods, ["GET"]);
+    });
+
+    await withTempDir("crol-digest-rebuild-403", async (stateDir) => {
+      const methods = [];
+      const res = await runDigestShadowJob(job, {
+        stateDir,
+        now: new Date("2026-12-11T10:25:00.000Z"),
+        runKey: "2026-12-11T10-25",
+        async fetchImpl(_url, init = {}) {
+          methods.push(init.method || "GET");
+          if (init.method === "POST") {
+            return { ok: false, status: 403, async json() { return { error: "forbidden" }; } };
+          }
+          return {
+            ok: true,
+            status: 200,
+            async json() {
+              return {
+                summary: {
+                  status: "DEGRADED_UPSTREAM",
+                  run_day: "2026-12-11",
+                  redlines: [],
+                  upstream_incidents: [{ code: "upstream_source_unavailable", digest_id: "watch:rivington" }],
+                },
+              };
+            },
+          };
+        },
+      });
+      assert.equal(res.result.status, "watching");
+      assert.equal(res.result.upstream_rebuild?.triggered, false);
+      assert.equal(res.result.upstream_rebuild?.http_status, 403);
+      assert.deepEqual(methods, ["GET", "POST"]);
+    });
+  } finally {
+    if (prevKey === undefined) delete process.env.CITYSCROLL_ADMIN_KEY;
+    else process.env.CITYSCROLL_ADMIN_KEY = prevKey;
+    if (prevUrl === undefined) delete process.env.CITYSCROLL_DIGEST_SHADOW_URL;
+    else process.env.CITYSCROLL_DIGEST_SHADOW_URL = prevUrl;
+  }
 });
