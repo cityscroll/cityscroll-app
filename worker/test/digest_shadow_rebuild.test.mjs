@@ -96,15 +96,20 @@ class Statement {
         this.db.mainRuns.set(run_day, { run_day, ran_at, status, digest_count, total_items, summary_json });
         return { success: true, meta: { changes: 1 } };
       }
-      // Ownership CAS: STARTED handoff owned by this rebuild_run_id, not yet finalized.
+      // Ownership + finalized-row CAS: STARTED handoff owned by this rebuild_run_id
+      // (not yet finalized), OR a non-STARTED row whose summary_json still matches
+      // the rebuild's base snapshot. Mirrors the production predicate.
       if (this.sql.includes("$.rebuild_run_id") && this.sql.includes("$.rebuild_finalization_id")
         && !this.sql.includes("$.invocation_id")) {
-        const rebuildRunId = this.args.at(-1);
+        const rebuildRunId = this.args[6];
+        const expectedSummary = this.args[7];
         const currentSummary = JSON.parse(current.summary_json || "null");
         const owned = current.status === "STARTED"
           && currentSummary?.rebuild_run_id === rebuildRunId
           && currentSummary?.rebuild_finalization_id == null;
-        if (owned) {
+        const finalizedUnchanged = current.status !== "STARTED"
+          && current.summary_json === expectedSummary;
+        if (owned || finalizedUnchanged) {
           this.db.mainRuns.set(run_day, { run_day, ran_at, status, digest_count, total_items, summary_json });
           return { success: true, meta: { changes: 1 } };
         }
@@ -2333,6 +2338,62 @@ test('a full repair of terminal notice degradation requires fresh ingestion and 
         }
       }
       assert.equal(checks, 1);
+    } finally { f.sqlite.close(); }
+  }
+});
+
+test('an unscoped full rebuild of a finalized DEGRADED_UPSTREAM (watch SODA timeout) commits READY and fences concurrent revisions', async () => {
+  for (const outcome of ['recovered', 'changed']) {
+    const f = await sqliteRecoveryFixture();
+    try {
+      const targetDay = '2026-12-11';
+      const baseSummary = {
+        run_day: targetDay,
+        ran_at: `${targetDay}T10:00:14.000Z`,
+        status: 'DEGRADED_UPSTREAM',
+        phase: 'finalized',
+        complete: true,
+        rebuild_run_id: `digest-shadow-rebuild:${targetDay}T10:00:14.000Z:initial`,
+        rebuild_finalization_id: 'initial-finalization-id',
+        result_revision: 'initial-finalization-id',
+        upstream_incidents: [
+          { code: 'upstream_source_unavailable', digest_id: 'watch:rivington', evidence: { source: 'soda', error: 'SODA read timed out at retry deadline' } },
+        ],
+      };
+      f.sqlite.prepare('INSERT INTO digest_shadow_runs VALUES (?, ?, ?, 0, 0, ?)').run(
+        targetDay, baseSummary.ran_at, baseSummary.status, JSON.stringify(baseSummary));
+      const repair = await createDigestShadowRebuild(f.env, { runDay: targetDay, now: NOW });
+      assert.equal(repair.status, 'queued');
+      f.env.ALERT_STATE.list = async () => ({ keys: [], list_complete: true });
+      const expanded = await handleDigestShadowRebuildQueueMessage(f.env, { type: 'expand', run_id: repair.run_id }, { now: NOW });
+      assert.equal(expanded.status, 'running');
+      if (outcome === 'changed') {
+        f.sqlite.prepare("UPDATE digest_shadow_runs SET summary_json = json_set(summary_json, '$.result_revision', 'concurrent-rev') WHERE run_day = ?").run(targetDay);
+      }
+      let out;
+      const targets = f.sqlite.prepare('SELECT digest_id FROM digest_shadow_rebuild_items WHERE run_id = ?').all(repair.run_id);
+      assert.ok(targets.length > 0);
+      for (const { digest_id } of targets) {
+        out = await handleDigestShadowRebuildQueueMessage(
+          f.env,
+          { type: 'digest', run_id: repair.run_id, digest_id },
+          { now: NOW, runTargetFn: async () => ({ previewId: digest_id, skipped: 'no-new' }) },
+        );
+      }
+      const storedRow = f.sqlite.prepare('SELECT status, summary_json FROM digest_shadow_runs WHERE run_day = ?').get(targetDay);
+      const stored = JSON.parse(storedRow.summary_json);
+      if (outcome === 'recovered') {
+        assert.equal(out.status, 'complete');
+        assert.equal(out.error, null);
+        assert.equal(out.receipt.status, 'READY');
+        assert.equal(storedRow.status, 'READY');
+        assert.equal(stored.rebuild_run_id, repair.run_id);
+        assert.deepEqual(stored.upstream_incidents, []);
+      } else {
+        assert.equal(out.status, 'failed');
+        assert.match(out.error, /digest shadow changed during rebuild finalization/);
+        assert.equal(stored.result_revision, 'concurrent-rev');
+      }
     } finally { f.sqlite.close(); }
   }
 });
