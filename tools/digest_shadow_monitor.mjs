@@ -20,6 +20,8 @@ export const DIGEST_SHADOW_UPSTREAM_ISSUE_TITLE = "Digest shadow source is unava
 export const DIGEST_SHADOW_DELIVERY_ISSUE_TITLE = "Digest delivery receipt needs attention";
 /** Same 12-minute window the started-stall recovery playbook uses. */
 export const DIGEST_SHADOW_STARTED_GRACE_MS = 12 * 60 * 1000;
+/** Soak window before paging on transient upstream SODA/source outages in digest shadow. */
+export const DIGEST_SHADOW_UPSTREAM_SOAK_MS = 20 * 60 * 1000;
 
 /** True when report findings name a delivery-ledger fault (missing, incomplete, or zero sends). */
 export function hasDigestDeliveryFault(findings = [], report = {}) {
@@ -156,6 +158,9 @@ async function recordDigestShadowCycle(job, context, {
   marker = null,
   commentWritten = false,
   commentSuppressed = null,
+  upstreamFirstSeenAt = null,
+  upstreamRunDay = null,
+  upstreamReprobeAttempted = false,
 }) {
   await mkdir(join(context.stateDir, "jobs", job.id), { recursive: true });
   if (fingerprint) {
@@ -164,6 +169,10 @@ async function recordDigestShadowCycle(job, context, {
       marker,
       run_key: context.runKey,
       observed_at: result.observed_at,
+      degraded_reason: result.degraded_reason || null,
+      upstream_first_seen_at: upstreamFirstSeenAt,
+      upstream_run_day: upstreamRunDay,
+      upstream_reprobe_attempted: upstreamReprobeAttempted,
     }, null, 2)}\n`, "utf8");
   }
   const observation = observationFromCycle({
@@ -178,6 +187,33 @@ async function recordDigestShadowCycle(job, context, {
     await appendDigestShadowMonitorObservation(path, observation, { now: context.now });
   }
   return observation;
+}
+
+/**
+ * True when a digest-shadow monitor cycle is soaking a transient DEGRADED_UPSTREAM
+ * observation and the soak window has elapsed without a delayed re-probe yet.
+ */
+export async function digestShadowUpstreamReprobeDue(stateDir, jobId, now, { soakMs = DIGEST_SHADOW_UPSTREAM_SOAK_MS } = {}) {
+  let previous = null;
+  try { previous = JSON.parse(await readFile(lastObservationPath(stateDir, jobId), "utf8")); } catch { return false; }
+  if (!previous || previous.degraded_reason !== "upstream-source-unavailable-soaking") return false;
+  if (previous.upstream_reprobe_attempted) return false;
+  const nowDate = now instanceof Date ? now : new Date(now);
+  const today = nowDate.toISOString().slice(0, 10);
+  if (previous.upstream_run_day !== today) return false;
+  const firstMs = Date.parse(previous.upstream_first_seen_at || "");
+  if (!Number.isFinite(firstMs)) return false;
+  return (nowDate.getTime() - firstMs) >= soakMs;
+}
+
+/** Mark that the single delayed re-probe for today's soaking upstream observation ran. */
+export async function markDigestShadowUpstreamReprobed(stateDir, jobId) {
+  const path = lastObservationPath(stateDir, jobId);
+  let previous = null;
+  try { previous = JSON.parse(await readFile(path, "utf8")); } catch { return; }
+  if (!previous || previous.upstream_reprobe_attempted) return;
+  previous.upstream_reprobe_attempted = true;
+  await writeFile(path, `${JSON.stringify(previous, null, 2)}\n`, "utf8");
 }
 
 /** Probe GET /admin/digest-shadow and decide whether to open, comment, or stay quiet. */
@@ -230,26 +266,41 @@ export async function runDigestShadowJob(job, context) {
   const startedNotFinished = observed === "STARTED" && summary.run_day === today;
   const withinGrace = startedNotFinished && isDigestShadowStartedWithinGrace(summary, context.now);
   const startedOverdue = startedNotFinished && !withinGrace;
+  const previousPath = lastObservationPath(context.stateDir, job.id);
+  let previous = null;
+  try { previous = JSON.parse(await readFile(previousPath, "utf8")); } catch { previous = null; }
+  const upstreamSoakMs = Number.isFinite(context.upstreamSoakMs) ? context.upstreamSoakMs : DIGEST_SHADOW_UPSTREAM_SOAK_MS;
+  const upstreamFirstSeenAt = upstream
+    ? ((previous?.upstream_run_day === today && previous?.upstream_first_seen_at)
+      ? previous.upstream_first_seen_at
+      : context.now.toISOString())
+    : null;
+  const upstreamElapsedMs = upstream && upstreamFirstSeenAt
+    ? (context.now.getTime() - Date.parse(upstreamFirstSeenAt))
+    : 0;
+  const upstreamWithinSoak = upstream && upstreamSoakMs > 0 && upstreamElapsedMs < upstreamSoakMs;
   const degradedReason = deliveryFault
     ? "delivery-receipt-fault"
     : buildClear || healthy
       ? null
       : withinGrace
         ? "rehearsal-started-within-grace"
-        : upstream
-          ? "upstream-source-unavailable"
-          : unreachable
-            ? unreachable.reason
-            : response.status === 401 || response.status === 403
-              ? "admin-credential-rejected"
-              : startedOverdue
-                ? "rehearsal-started-not-finished"
-                : "rehearsal-not-ready";
+        : upstreamWithinSoak
+          ? "upstream-source-unavailable-soaking"
+          : upstream
+            ? "upstream-source-unavailable"
+            : unreachable
+              ? unreachable.reason
+              : response.status === 401 || response.status === 403
+                ? "admin-credential-rejected"
+                : startedOverdue
+                  ? "rehearsal-started-not-finished"
+                  : "rehearsal-not-ready";
   const faultDomain = classifyDigestShadowFaultDomain({
     healthy: buildClear || healthy,
     upstream,
     unreachable,
-    withinGrace: withinGrace && !deliveryFault,
+    withinGrace: (withinGrace || upstreamWithinSoak) && !deliveryFault,
     summary,
     report,
     findings,
@@ -260,18 +311,15 @@ export async function runDigestShadowJob(job, context) {
     findings,
   });
   const observationMark = observationMarker(fingerprint);
-  const previousPath = lastObservationPath(context.stateDir, job.id);
-  let previous = null;
-  try { previous = JSON.parse(await readFile(previousPath, "utf8")); } catch { previous = null; }
-  // In-grace STARTED (without a delivery finding) is active work, not an incident.
-  // Delivery faults stay open even when the shadow rehearsal is READY.
+  // In-grace STARTED or soaking DEGRADED_UPSTREAM (without a delivery finding) is
+  // watched before opening an issue. Delivery faults stay open immediately.
   const opening = deliveryFault
     ? true
     : !(buildClear || healthy || upstream || withinGrace);
   const unchanged = Boolean(previous?.fingerprint && previous.fingerprint === fingerprint);
   const commentWritten = opening && !unchanged;
   const commentSuppressed = opening && unchanged ? UNCHANGED_OBSERVATION : null;
-  const status = withinGrace && !deliveryFault
+  const status = (withinGrace || upstreamWithinSoak) && !deliveryFault
     ? "watching"
     : deliveryFault
       ? "degraded"
@@ -279,7 +327,7 @@ export async function runDigestShadowJob(job, context) {
         ? "healthy"
         : "degraded";
   const severity = findingSeverity({
-    healthy: (buildClear || healthy || withinGrace) && !deliveryFault,
+    healthy: (buildClear || healthy || withinGrace || upstreamWithinSoak) && !deliveryFault,
     summary,
     opening,
   });
@@ -299,15 +347,17 @@ export async function runDigestShadowJob(job, context) {
     comment_suppressed: commentSuppressed,
     body: withinGrace && !deliveryFault
       ? `The digest shadow rehearsal is still STARTED inside the ${DIGEST_SHADOW_STARTED_GRACE_MS / 60000}-minute grace window. No attention issue is opened until grace expires or the run finalizes.\n\n${JSON.stringify({ status: observed, run_day: summary.run_day, progress_at: summary.progress_at || summary.ran_at || null }, null, 2)}`
-      : deliveryBody || digestShadowIssueBody({
-        healthy: buildClear || healthy,
-        upstream,
-        unreachable,
-        observed,
-        redlines,
-        incidents,
-        report,
-      }),
+      : upstreamWithinSoak && !deliveryFault
+        ? `The digest shadow rehearsal reported a transient upstream source timeout inside the ${Math.round(upstreamSoakMs / 60000)}-minute soak window (first seen ${upstreamFirstSeenAt}). Watching for autonomous recovery before opening an issue.\n\n${JSON.stringify({ upstream_incidents: sanitize(incidents) }, null, 2).slice(0, 16000)}`
+        : deliveryBody || digestShadowIssueBody({
+          healthy: buildClear || healthy,
+          upstream,
+          unreachable,
+          observed,
+          redlines,
+          incidents,
+          report,
+        }),
   };
   const digestFinding = {
     ...result,
@@ -358,12 +408,12 @@ export async function runDigestShadowJob(job, context) {
         }),
       });
     }
-    if (upstream) {
+    if (upstream && !upstreamWithinSoak) {
       intents.push({
         result,
         issue: issueIntent(job, result, "open", { title: DIGEST_SHADOW_UPSTREAM_ISSUE_TITLE }),
       });
-    } else if (!unreachable) {
+    } else if (!upstream && !unreachable) {
       const clearedSource = {
         ...result,
         body: "Every source the digest shadow rehearsal reads answered on this run.",
@@ -380,6 +430,9 @@ export async function runDigestShadowJob(job, context) {
     marker: observationMark,
     commentWritten,
     commentSuppressed,
+    upstreamFirstSeenAt: upstream ? upstreamFirstSeenAt : null,
+    upstreamRunDay: upstream ? today : null,
+    upstreamReprobeAttempted: upstream ? Boolean(previous?.upstream_run_day === today && previous?.upstream_reprobe_attempted) : false,
   });
   return { result, intents };
 }

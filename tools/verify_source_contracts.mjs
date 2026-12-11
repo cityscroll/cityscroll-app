@@ -22,7 +22,8 @@ import {
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DAY_MS = 86_400_000;
 const LIVE_CONCURRENCY = 4;
-const NETWORK_RETRY = 1;
+const NETWORK_RETRY = 3;
+const RETRY_DELAYS_MS = Object.freeze([500, 1500, 4000]);
 const DEFAULT_UA = "CityScrollSourceContracts/1.0 (+https://cityscroll.org; source-contract monitor)";
 // Publishers often ignore Range and would otherwise send the whole file.
 // A header plus one complete row fits well inside this prefix.
@@ -147,16 +148,18 @@ export async function labeledFetch(contractId, urlClass, url, options = {}) {
   for (let attempt = 0; attempt <= NETWORK_RETRY; attempt += 1) {
     try {
       const response = await fetch(url, { ...options, headers });
-      // Transient upstream 5xx (common on Socrata under parallel load) — retry once.
-      if (response.status >= 500 && response.status <= 599 && attempt < NETWORK_RETRY) {
-        await new Promise((r) => setTimeout(r, 400 * (attempt + 1)));
+      // Transient upstream 429/5xx (common on Socrata under parallel load) — retry with backoff.
+      if ((response.status === 429 || (response.status >= 500 && response.status <= 599)) && attempt < NETWORK_RETRY) {
+        const delayMs = RETRY_DELAYS_MS[attempt] ?? 4000;
+        await new Promise((r) => setTimeout(r, delayMs));
         continue;
       }
       return response;
     } catch (error) {
       lastError = error;
       if (attempt < NETWORK_RETRY) {
-        await new Promise((r) => setTimeout(r, 250 * (attempt + 1)));
+        const delayMs = RETRY_DELAYS_MS[attempt] ?? 4000;
+        await new Promise((r) => setTimeout(r, delayMs));
         continue;
       }
     }
