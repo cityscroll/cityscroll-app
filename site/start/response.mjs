@@ -33,19 +33,19 @@ export const START_HOMEPAGE_HTML = `<!doctype html>
         <h2 id="start-procurement">Procurement</h2>
         <p>WinCityWork helps small businesses find and prepare for NYC contract opportunities. The Demo uses sample data so you can walk through the workflow before working with live notices.</p>
         <a class="start-button" href="/wincitywork/demo">Open the WinCityWork Demo</a>
-        <a class="start-secondary-link" href="/wincitywork/live#discover">Or browse live NYC solicitations →</a>
+        <a class="start-secondary-link" href="/about.html?intent=beta#fbmessage">Join as a beta tester →</a>
       </section>
       <section class="start-card" aria-labelledby="start-exams">
         <p class="start-eyebrow">Research</p>
         <h2 id="start-exams">Civil service exams</h2>
         <p>We’re researching what gets in the way of finding or preparing for a civil service exam.</p>
-        <a href="/about.html?intent=inquiry&amp;topic=civil-service-exams#fbmessage">Ask a research question</a>
+        <a href="/about.html?intent=inquiry&amp;topic=civil-service-exams#fbmessage">Help shape this research</a>
       </section>
       <section class="start-card" aria-labelledby="start-boards">
         <p class="start-eyebrow">Research</p>
         <h2 id="start-boards">Community boards</h2>
         <p>We’re researching how community board district managers route residents’ requests and follow up.</p>
-        <a href="/about.html?intent=inquiry&amp;topic=community-boards#fbmessage">Ask a research question</a>
+        <a href="/about.html?intent=inquiry&amp;topic=community-boards#fbmessage">Help shape this research</a>
       </section>
     </div>
 
@@ -58,11 +58,6 @@ export const START_HOMEPAGE_HTML = `<!doctype html>
         <li><a href="/browse/meetings/">Browse government meetings, including community boards</a></li>
       </ul>
       <p><a href="/guide/reference/sources-and-coverage/">See where these records come from</a></p>
-    </section>
-
-    <section class="start-beta" aria-labelledby="start-beta-title">
-      <h2 id="start-beta-title">Help shape WinCityWork</h2>
-      <a href="/about.html?intent=beta#fbmessage">Join as a beta tester</a>
     </section>
   </main>
 </body>

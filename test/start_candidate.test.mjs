@@ -23,13 +23,16 @@ test("the promoted homepage gives each visitor intent one route and stays synced
   assert.match(html, /<a href="\/about\.html\?intent=general#fbmessage">Contact<\/a>/);
   assert.match(html, />Live</);
   assert.match(html, /<a class="start-button" href="\/wincitywork\/demo">Open the WinCityWork Demo<\/a>/);
-  assert.match(html, /<a class="start-secondary-link" href="\/wincitywork\/live#discover">Or browse live NYC solicitations →<\/a>/);
+  assert.match(html, /<a class="start-secondary-link" href="\/about\.html\?intent=beta#fbmessage">Join as a beta tester →<\/a>/);
+  assert.doesNotMatch(html, /Or browse live NYC solicitations|Help shape WinCityWork|class="start-beta"/);
   assert.match(html, /<a href="\/following\/">Follow City Record email alerts<\/a>/);
   assert.match(html, /The Demo uses sample data/);
   assert.match(html, />Research</);
   assert.match(html, /intent=inquiry&amp;topic=civil-service-exams#fbmessage/);
   assert.match(html, /<h2 id="start-boards">Community boards<\/h2>/);
   assert.match(html, /intent=inquiry&amp;topic=community-boards#fbmessage/);
+  assert.equal(html.match(/>Help shape this research<\/a>/g)?.length, 2);
+  assert.doesNotMatch(html, /Ask a research question/);
   assert.match(html, /wider than the City Record alone/);
   assert.match(html, /href="\/guide\/reference\/sources-and-coverage\/"/);
   assert.match(html, /intent=beta#fbmessage/);
