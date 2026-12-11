@@ -314,7 +314,8 @@
         "tools/lib/citywide_parcel_points.mjs",
         "tools/lib/open_notice_work_site_resolver.mjs",
         "tools/lib/parcel_membership_materialization.mjs",
-        "tools/local_site_server.py"
+        "tools/local_site_server.py",
+        "tools/serve_near_you_capture.mjs"
       ]
     },
     {
@@ -337,7 +338,8 @@
         "tools/land_place_refresh.mjs",
         "tools/lib/citywide_parcel_points.mjs",
         "tools/lib/open_notice_work_site_resolver.mjs",
-        "tools/local_site_server.py"
+        "tools/local_site_server.py",
+        "tools/serve_near_you_capture.mjs"
       ]
     },
     {

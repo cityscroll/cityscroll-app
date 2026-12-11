@@ -136,6 +136,20 @@ async function assetBody(pathname) {
       // Try the next spelling.
     }
   }
+  for (const folder of ["address-index", "parcel-geography"]) {
+    const prefix = `data/${folder}/`;
+    if (relativePath.startsWith(prefix)) {
+      const leaf = relativePath.slice(prefix.length);
+      if (leaf && !leaf.includes("/") && !leaf.includes("\\") && !leaf.includes("..")) {
+        try {
+          const fixturePath = join(process.cwd(), "test", "fixtures", "geography", folder, leaf);
+          return { body: await readFile(fixturePath), path: relativePath };
+        } catch {
+          // Fall through to 404.
+        }
+      }
+    }
+  }
   return null;
 }
 
