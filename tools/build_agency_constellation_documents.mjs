@@ -184,9 +184,7 @@ function loadSources() {
     publisher_crosswalk: readJson(publisherCrosswalkPath),
     committee_graph: existsSync(join(SITE, "data/committee_graph_lookup.json"))
       ? readJson(join(SITE, "data/committee_graph_lookup.json"))
-      : (existsSync(join(ROOT, "worker/src/data/committee_graph_lookup.json"))
-        ? readJson(join(ROOT, "worker/src/data/committee_graph_lookup.json"))
-        : null),
+      : null,
     council_committee_proceedings: existsSync(join(SITE, "data/council_committee_proceedings.json"))
       ? readJson(join(SITE, "data/council_committee_proceedings.json"))
       : defaultProceedings,

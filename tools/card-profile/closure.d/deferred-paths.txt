@@ -326,12 +326,8 @@ warehouse/sources/ibo-fiscal-history/materialized/receipt.json
 warehouse/sources/ibo-fiscal-history/source_manifest.json
 warehouse/sql/examples/er_entity_links_verify.sql
 worker/src/data/abo_award_residual_lookup.json
-worker/src/data/committee_graph_lookup.json
 worker/src/data/council_district_boundaries.json
-worker/src/data/district_activity.json
 worker/src/data/geography/layer_registry.json
 worker/src/data/mih_project_lookup.json
 worker/src/data/official_committee_memberships_lookup.json
-worker/src/data/passport_checkbook_crosswalk.json
 worker/src/data/person_hub_lookup.json
-worker/src/data/property_cross_domain_lookup.json

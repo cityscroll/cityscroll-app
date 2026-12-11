@@ -16,7 +16,6 @@ import { fetchLegistarPersonOfficeRecords } from "../worker/src/lib/legistar_cli
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUTPUTS = [
   path.join(ROOT, "site/data/committee_graph_lookup.json"),
-  path.join(ROOT, "worker/src/data/committee_graph_lookup.json"),
 ];
 const RECEIPT = path.join(
   ROOT,

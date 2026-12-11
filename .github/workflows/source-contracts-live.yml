@@ -103,13 +103,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -e
-          if [ -z "$(git status --short -- site/data/committee_graph_lookup.json worker/src/data/committee_graph_lookup.json site/data/committee_graph/verification_receipts/committee_sample_2026-08-12.json)" ]; then
+          if [ -z "$(git status --short -- site/data/committee_graph_lookup.json site/data/committee_graph/verification_receipts/committee_sample_2026-08-12.json)" ]; then
             echo "No committee graph changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/data/committee_graph_lookup.json worker/src/data/committee_graph_lookup.json site/data/committee_graph/verification_receipts/committee_sample_2026-08-12.json
+          git add site/data/committee_graph_lookup.json site/data/committee_graph/verification_receipts/committee_sample_2026-08-12.json
           git commit -m "data: refresh committee membership sample"
           git push "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" \
             "HEAD:${{ github.ref_name }}"

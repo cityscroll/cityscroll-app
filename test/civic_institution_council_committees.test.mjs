@@ -274,7 +274,7 @@ test("Council routes, meeting facets, official rows, and agency subject refs sta
   const memberships = JSON.parse(readFileSync(membershipsPath, "utf8"));
   const memberRows = Object.values(memberships.by_member_id || {}).flatMap((row) => row.rows || []);
   assert.ok(memberRows.some((row) => String(row.committee_id) === ZONING_FRANCHISES_BODY_ID));
-  const graphPath = join(ROOT, "worker/src/data/committee_graph_lookup.json");
+  const graphPath = join(ROOT, "site/data/committee_graph_lookup.json");
   const graph = JSON.parse(readFileSync(graphPath, "utf8"));
   assert.ok(graph.nodes.some((node) => node.id === ZONING_FRANCHISES_COMMITTEE_ID));
   const scoped = councilCommitteeRolesForInstitution("sanitation", sources());
