@@ -5,16 +5,21 @@
  */
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
 import { test } from "node:test";
 import { buildCommunityBoardGraphCensus } from "../tools/build_community_board_graph_census.mjs";
 
-const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
+const read = (path) => {
+  const url = new URL(path, import.meta.url);
+  const text = path.endsWith(".gz") ? gunzipSync(readFileSync(url)).toString("utf8") : readFileSync(url, "utf8");
+  return JSON.parse(text);
+};
 const FIXTURE = "./fixtures/community_board_graph_census";
 const registry = read(`${FIXTURE}/source_registry.json`);
 const inventory = read(`${FIXTURE}/board_source_inventory.json`);
 const committed = read(`${FIXTURE}/community_board_graph_census.json`);
 // Combined main-vintage meeting index (no live shards): refresh rewrites shards to 500/28.
-const meetingIndex = read(`${FIXTURE}/community_board_meeting_index.combined.json`);
+const meetingIndex = read(`${FIXTURE}/community_board_meeting_index.combined.json.gz`);
 
 test("the committed census covers all 59 boards and all Card 1 dimensions", () => {
   assert.equal(committed.schema, "cityscroll.community_board_graph_census.v1");

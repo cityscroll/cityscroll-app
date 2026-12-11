@@ -11,6 +11,7 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
 import test from "node:test";
 
 import {
@@ -28,7 +29,7 @@ import { buildCommitteeDocumentView, renderCommitteeDocument } from "../site/com
 // Frozen committee-graph vintage for shared-membership contract cases. Daily
 // refresh rewrites the live lookup and moves shared-membership counts.
 // Regression caught: shared-membership contract shape on the frozen graph.
-const graph = JSON.parse(readFileSync(new URL("./fixtures/committee-co-service/committee_graph_lookup.json", import.meta.url)));
+const graph = JSON.parse(gunzipSync(readFileSync(new URL("./fixtures/committee-co-service/committee_graph_lookup.json.gz", import.meta.url))).toString("utf8"));
 const people = JSON.parse(readFileSync(new URL("./fixtures/committee-co-service/person_hub_lookup.json", import.meta.url)));
 const documentStyles = readFileSync(new URL("../site/civic-documents.css", import.meta.url), "utf8");
 const captureManifest = JSON.parse(readFileSync(
