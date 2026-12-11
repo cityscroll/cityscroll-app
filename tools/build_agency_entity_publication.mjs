@@ -28,7 +28,6 @@ const INPUTS = {
 };
 const OUTPUTS = [
   "site/data/agency_entity_publication.json",
-  "worker/src/data/agency_entity_publication.json",
 ];
 const RECEIPT = "site/data/agency_sources/verification_receipts/agency_entity_publication.json";
 

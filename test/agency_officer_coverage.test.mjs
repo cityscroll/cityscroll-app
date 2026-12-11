@@ -27,7 +27,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const readJson = (relative) => JSON.parse(readFileSync(path.join(ROOT, relative), "utf8"));
 
 const EVALUATED = readJson("test/fixtures/agency_entity_publication/evaluated_agencies.json");
-const PUBLICATION = readJson("worker/src/data/agency_entity_publication.json");
+const PUBLICATION = readJson("site/data/agency_entity_publication.json");
 const CROSSWALK = readJson("worker/src/data/agency_crosswalk.json");
 const READ_MODEL = readJson("site/data/people_organizations_read_model.json");
 const PEOPLE_ENV = { PEOPLE_ORGANIZATIONS_READ_MODEL: READ_MODEL };

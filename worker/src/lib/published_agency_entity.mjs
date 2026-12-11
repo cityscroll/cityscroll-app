@@ -12,7 +12,7 @@
 // elsewhere needs to know which one they got. Neither is ever served as a
 // leader with an empty name, and neither drops the leadership question.
 
-import committedPublication from "../data/agency_entity_publication.json" with { type: "json" };
+import committedPublication from "../../../site/data/agency_entity_publication.json" with { type: "json" };
 
 export const AGENCY_ENTITY_PUBLICATION = committedPublication;
 export const AGENCY_ENTITY_PUBLICATION_SCHEMA = "cityscroll.agency_entity_publication.v1";

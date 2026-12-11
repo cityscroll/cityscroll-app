@@ -12,10 +12,7 @@ import {
 } from "../site/historical_project_context.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const BBL = [
-  join(ROOT, "site/data/zap_bbl_warehouse_lookup.json"),
-  join(ROOT, "worker/src/data/zap_bbl_warehouse_lookup.json"),
-].find(existsSync);
+const BBL = join(ROOT, "site/data/zap_bbl_warehouse_lookup.json");
 const MIH = join(ROOT, "site/data/mih_project_lookup.json");
 const OUT = join(ROOT, "site/data/historical_project_context");
 const RECEIPT = join(ROOT, "warehouse/receipts/proof/historical_project_context_population.json");

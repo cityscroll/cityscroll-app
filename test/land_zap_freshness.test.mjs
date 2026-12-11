@@ -25,7 +25,6 @@ import { readKeywordSearchIndexFromShards } from "../site/keyword_search_index_s
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const LOOKUP = join(ROOT, "site/data/zap_projects_warehouse_lookup.json");
-const LOOKUP_WORKER = join(ROOT, "worker/src/data/zap_projects_warehouse_lookup.json");
 const KEYWORD = join(ROOT, "worker/src/data/keyword_search_index_shards/manifest.json");
 const WORKFLOW_FRESHNESS = join(
   ROOT,
@@ -135,10 +134,7 @@ describe("prefer-warehouse freshness gate", () => {
 describe("committed land freshness publish loop", () => {
   it("ships canaries in the sell-facing WH-05 twin lookup", () => {
     assert.ok(existsSync(LOOKUP), "site lookup missing — refresh with --from-soda");
-    assert.ok(existsSync(LOOKUP_WORKER), "worker lookup twin missing");
     const site = JSON.parse(readFileSync(LOOKUP, "utf8"));
-    const worker = JSON.parse(readFileSync(LOOKUP_WORKER, "utf8"));
-    assert.deepEqual(site.rows, worker.rows);
     assertLandCanariesPresent(site);
     for (const canary of LAND_ZAP_FRESHNESS_CANARIES) {
       const row = site.rows.find((r) => r.project_id === canary.project_id);

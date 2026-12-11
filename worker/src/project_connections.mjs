@@ -1,7 +1,7 @@
 /** Server adapter for the pure ZAP-project constellation. */
 
-import projectLookup from "./data/zap_projects_warehouse_lookup.json" with { type: "json" };
-import bblLookup from "./data/zap_bbl_warehouse_lookup.json" with { type: "json" };
+import projectLookup from "../../site/data/zap_projects_warehouse_lookup.json" with { type: "json" };
+import bblLookup from "../../site/data/zap_bbl_warehouse_lookup.json" with { type: "json" };
 import outcomeReceipt from "../../site/data/zap_outcome_sources/verification_receipts/zap_api_outcomes_2026-07-30.json" with { type: "json" };
 import mihLookup from "../../site/data/mih_project_lookup.json" with { type: "json" };
 import {

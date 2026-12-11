@@ -13,14 +13,14 @@ import {
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const COMMITTED_SERVES = Object.freeze({
-  zap_projects: "zap_projects_warehouse_lookup.json",
-  zap_bbl: "zap_bbl_warehouse_lookup.json",
-  doing_business: "doing_business_warehouse_lookup.json",
   city_record_pin_chain: "city_record_pin_chain_warehouse_lookup.json",
   payroll_title: "payroll_title_warehouse_lookup.json",
 });
 const COMMITTED_CANONICAL_SERVES = Object.freeze({
   ocp_awards: "ocp_awards_warehouse_lookup.json",
+  zap_projects: "zap_projects_warehouse_lookup.json",
+  zap_bbl: "zap_bbl_warehouse_lookup.json",
+  doing_business: "doing_business_warehouse_lookup.json",
   irs_eo_bmf_ny: "irs_eo_bmf_ny/manifest.json",
   nys_dol_contractor_registry: "nys_dol_contractor_registry/manifest.json",
   nyc_sca_prequalified_firms: "nyc_sca_prequalified_firms/manifest.json",
@@ -110,13 +110,15 @@ describe("warehouse serve publish contract", () => {
     }
   });
 
-  it("accepts the canonical OCP output without a committed Worker duplicate", () => {
-    const site = JSON.parse(
-      readFileSync(join(ROOT, "site/data", COMMITTED_CANONICAL_SERVES.ocp_awards), "utf8"),
-    );
-    assertServePublishLookup(site, SERVE_LOOKUP_CONTRACTS.ocp_awards, {
-      now: site.materialized_at,
-    });
+  it("accepts canonical site/data serve outputs without committed Worker duplicates", () => {
+    for (const id of ["ocp_awards", "zap_projects", "zap_bbl", "doing_business"]) {
+      const site = JSON.parse(
+        readFileSync(join(ROOT, "site/data", COMMITTED_CANONICAL_SERVES[id]), "utf8"),
+      );
+      assertServePublishLookup(site, SERVE_LOOKUP_CONTRACTS[id], {
+        now: site.materialized_at,
+      });
+    }
   });
 
   it("accepts committed register serve artifacts within their age windows", () => {

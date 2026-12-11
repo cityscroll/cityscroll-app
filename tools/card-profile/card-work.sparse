@@ -433,6 +433,7 @@
 /site/data/abo_award_residual_lookup.json
 /site/data/action_link_health.json
 /site/data/agency_constellation_lookup.json
+/site/data/agency_entity_publication.json
 /site/data/agency_obligations_lookup.json
 /site/data/committee_graph_lookup.json
 /site/data/community_board_activity_lookup.json
@@ -446,6 +447,7 @@
 /site/data/comparative_story_signals.json
 /site/data/council_land_matter_links.json
 /site/data/district_activity.json
+/site/data/doing_business_warehouse_lookup.json
 /site/data/entity_intelligence_lookup.json
 /site/data/exam_certification_constellation.json
 /site/data/following_procurement_suggestions.json
@@ -484,6 +486,7 @@
 /site/data/staffing_default_hires.json
 /site/data/staffing_exams.json
 /site/data/upcoming_council_meetings.json
+/site/data/zap_bbl_warehouse_lookup.json
 /site/data/zap_outcome_sources/verification_receipts/zap_api_outcomes_2026-07-30.json
 /site/data/zap_projects_warehouse_lookup.json
 /site/data_health_navigation.mjs
@@ -1123,7 +1126,6 @@
 /worker/src/confirm.mjs
 /worker/src/contracts.mjs
 /worker/src/data/agency_crosswalk.json
-/worker/src/data/agency_entity_publication.json
 /worker/src/data/attachment_metadata_lookup.json
 /worker/src/data/attachment_related_notices.json
 /worker/src/data/city_record_pin_chain_warehouse_lookup.json

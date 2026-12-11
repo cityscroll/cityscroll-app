@@ -51,7 +51,6 @@ jobs:
           while IFS= read -r path; do
             case "$path" in
               site/data/doing_business_warehouse_lookup.json|\
-              worker/src/data/doing_business_warehouse_lookup.json|\
               warehouse/receipts/proof/wh05_doing_business_lookup_speed.json) ;;
               *) echo "Unexpected generated change: $path" >&2; exit 1 ;;
             esac
@@ -78,7 +77,6 @@ jobs:
             - `node --test test/warehouse_wh05_lookups.test.mjs worker/test/wh05_warehouse_lookups.test.mjs`
           add-paths: |
             site/data/doing_business_warehouse_lookup.json
-            worker/src/data/doing_business_warehouse_lookup.json
             warehouse/receipts/proof/wh05_doing_business_lookup_speed.json
       - name: Run required checks for the refresh pull request
         if: steps.refresh-pr.outputs.pull-request-number != ''

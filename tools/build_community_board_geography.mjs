@@ -13,7 +13,6 @@ import {
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUTPUTS = [
   path.join(ROOT, "site/data/community_board_geography_lookup.json"),
-  path.join(ROOT, "worker/src/data/community_board_geography_lookup.json"),
 ];
 const RECEIPT = path.join(
   ROOT,

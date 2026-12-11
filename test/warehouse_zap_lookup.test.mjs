@@ -119,13 +119,10 @@ describe("WH-05 pure ZAP materialization index", () => {
 describe("WH-05 committed materialization + speed receipt", () => {
   it("ships twin lookup artifacts with product demos", () => {
     assert.ok(existsSync(LOOKUP_SITE), "site/data lookup missing — run build script");
-    assert.ok(existsSync(LOOKUP_WORKER), "worker/src/data lookup missing");
     const site = JSON.parse(readFileSync(LOOKUP_SITE, "utf8"));
-    const worker = JSON.parse(readFileSync(LOOKUP_WORKER, "utf8"));
     assert.equal(site.schema_version, 1);
     assert.equal(site.phase, "WH-05");
     assert.ok(site.row_count >= 2);
-    assert.deepEqual(site.rows, worker.rows);
     assert.ok(site.rows.some((r) => r.project_id === "2022M0258"));
     assert.ok(site.rows.every((r) => Object.hasOwn(r, "cc_district")));
     assert.ok(site.rows.some((r) => r.cc_district), "publisher council districts were dropped");

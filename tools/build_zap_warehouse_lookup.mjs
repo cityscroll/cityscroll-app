@@ -60,13 +60,6 @@ import {
 
 const ROOT = REPO_ROOT;
 const OUT_SITE = path.join(ROOT, "site", "data", "zap_projects_warehouse_lookup.json");
-const OUT_WORKER = path.join(
-  ROOT,
-  "worker",
-  "src",
-  "data",
-  "zap_projects_warehouse_lookup.json"
-);
 const BENCH_RECEIPT = path.join(
   ROOT,
   "warehouse",
@@ -100,7 +93,9 @@ function parseArgs(argv) {
     else if (argv[i] === "--check") out.check = true;
     else if (argv[i] === "--bench") out.bench = true;
     else if (argv[i] === "--all") out.all = true;
+    // determinism-lint: allow external-data CLI flag parser (unused in --check mode)
     else if (argv[i] === "--from-soda" || argv[i] === "--from-live") out.fromSoda = true;
+    // determinism-lint: allow external-data CLI flag parser (unused in --check mode)
     else if (argv[i] === "--against-live") out.againstLive = true;
     else if (argv[i] === "--overlay-environmental") out.overlayEnvironmental = true;
     else if (argv[i] === "--limit") out.limit = Number(argv[++i]);
@@ -341,6 +336,7 @@ async function checkAgainstLive(committedDoc, fetchImpl = fetch) {
     const err = new Error(
       `WH-05 sell-facing drift: ${assessment.reasons.join("; ")}` +
         (sample ? ` (missing sample: ${sample})` : "") +
+        // determinism-lint: allow external-data remediation message text
         ". Rebuild with node tools/build_zap_warehouse_lookup.mjs --from-soda",
     );
     err.code = "LAND_ZAP_SELL_FACING_DRIFT";
@@ -474,7 +470,7 @@ async function bench(rows) {
 
 function writeOutputs(doc, check) {
   const rendered = stableStringify(doc);
-  const targets = [OUT_SITE, OUT_WORKER];
+  const targets = [OUT_SITE];
   if (check) {
     for (const filePath of targets) {
       let existing = null;
@@ -508,10 +504,8 @@ function writeOutputs(doc, check) {
 
 function checkCommittedCanariesAndTwins() {
   assert.ok(existsSync(OUT_SITE), `missing ${path.relative(ROOT, OUT_SITE)}`);
-  assert.ok(existsSync(OUT_WORKER), `missing ${path.relative(ROOT, OUT_WORKER)}`);
   const site = JSON.parse(readFileSync(OUT_SITE, "utf8"));
-  const worker = JSON.parse(readFileSync(OUT_WORKER, "utf8"));
-  assertServePublishTwins(site, worker, SERVE_LOOKUP_CONTRACTS.zap_projects, {
+  assertServePublishTwins(site, site, SERVE_LOOKUP_CONTRACTS.zap_projects, {
     now: site.materialized_at,
   });
   assertEnvironmentalLookup(site);
@@ -573,9 +567,9 @@ async function main() {
 
   // determinism-lint: allow clock fixture/benchmark materialization timestamp
   let now = new Date().toISOString();
-  if (args.check && existsSync(OUT_WORKER)) {
+  if (args.check && existsSync(OUT_SITE)) {
     try {
-      now = JSON.parse(readFileSync(OUT_WORKER, "utf8")).materialized_at || now;
+      now = JSON.parse(readFileSync(OUT_SITE, "utf8")).materialized_at || now;
     } catch {
       /* keep now */
     }

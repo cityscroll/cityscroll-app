@@ -55,14 +55,14 @@ export const STARTUP_JSON_AGGREGATE_LIMIT_BYTES = 24 * 1024 * 1024; // 24 MiB
 // statically imports either again, the per-file guard fails rather than treating
 // the regression as a grandfathered baseline.
 export const STARTUP_JSON_BASELINE_ALLOWLIST = new Set([
-  "worker/src/data/zap_bbl_warehouse_lookup.json",
-  "worker/src/data/zap_projects_warehouse_lookup.json",
-  "worker/src/data/doing_business_warehouse_lookup.json",
+  "site/data/zap_bbl_warehouse_lookup.json",
+  "site/data/zap_projects_warehouse_lookup.json",
+  "site/data/doing_business_warehouse_lookup.json",
   "site/data/legal_code/manifest.json",
   "site/data/staffing_exams.json",
-  "worker/src/data/community_board_geography_lookup.json",
+  "site/data/community_board_geography_lookup.json",
   "worker/src/data/passport_ei_graph.json",
-  "worker/src/data/agency_entity_publication.json",
+  "site/data/agency_entity_publication.json",
 ]);
 
 /**

@@ -13,7 +13,7 @@ import {
   serializePublicRelationshipGraph,
 } from "../../entity_resolution/publication/relationship_graph.mjs";
 import crosswalk from "./data/agency_crosswalk.json" with { type: "json" };
-import communityBoardGeography from "./data/community_board_geography_lookup.json" with { type: "json" };
+import communityBoardGeography from "../../site/data/community_board_geography_lookup.json" with { type: "json" };
 import { enrichAgency } from "./lib/agency_identity.mjs";
 import {
   ENTITY_RELATIONSHIPS_CAPABILITY_REFERENCE,

@@ -88,15 +88,11 @@ describe("WH-05 pure Doing Business materialization", () => {
 describe("WH-05 committed Doing Business materialization + speed receipt", () => {
   it("ships twin Doing Business lookup artifacts within publisher drift", () => {
     assert.ok(existsSync(DB_SITE), "site/data doing_business lookup missing — run build script");
-    assert.ok(existsSync(DB_WORKER), "worker twin missing");
     const site = JSON.parse(readFileSync(DB_SITE, "utf8"));
-    const worker = JSON.parse(readFileSync(DB_WORKER, "utf8"));
     assert.equal(site.schema_version, 1);
     assert.equal(site.phase, "WH-05");
     assert.ok(["bulk_warehouse", "bulk_soda"].includes(site.mode));
     assert.equal(site.row_count, site.rows.length);
-    assert.deepEqual(site.rows, worker.rows);
-    assert.deepEqual(site.mode, worker.mode);
     assertDoingBusinessServeGate(site);
     for (const canary of DOING_BUSINESS_CANARIES) {
       assert.ok(
