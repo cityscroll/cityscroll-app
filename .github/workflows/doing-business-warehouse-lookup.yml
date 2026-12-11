@@ -38,10 +38,6 @@ jobs:
           set -euo pipefail
           node tools/build_doing_business_warehouse_lookup.mjs --from-soda --bench
           node tools/build_doing_business_warehouse_lookup.mjs --check
-          # The organization index records the lookup's collection time, so it is
-          # rebuilt from the refreshed lookup in the same pull request.
-          node tools/build_organization_index.mjs
-          node tools/build_organization_index.mjs --check
       - name: Guard generated changes
         id: generated
         run: |
@@ -56,9 +52,7 @@ jobs:
             case "$path" in
               site/data/doing_business_warehouse_lookup.json|\
               worker/src/data/doing_business_warehouse_lookup.json|\
-              warehouse/receipts/proof/wh05_doing_business_lookup_speed.json|\
-              site/data/organization_index.json|\
-              site/data/organization_index/*) ;;
+              warehouse/receipts/proof/wh05_doing_business_lookup_speed.json) ;;
               *) echo "Unexpected generated change: $path" >&2; exit 1 ;;
             esac
           done <<< "$changed"
@@ -77,6 +71,7 @@ jobs:
           body: |
             Automated refresh→publish of the Doing Business warehouse serve lookup
             (`72mk-a8z7`) so vendor profiles stay on the committed stem index.
+            (`organization-index` was retired from Git to the R2 data plane in Wave C7A.)
 
             Validation:
             - `node tools/build_doing_business_warehouse_lookup.mjs --check`
@@ -85,8 +80,6 @@ jobs:
             site/data/doing_business_warehouse_lookup.json
             worker/src/data/doing_business_warehouse_lookup.json
             warehouse/receipts/proof/wh05_doing_business_lookup_speed.json
-            site/data/organization_index.json
-            site/data/organization_index/
       - name: Run required checks for the refresh pull request
         if: steps.refresh-pr.outputs.pull-request-number != ''
         env:

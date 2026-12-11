@@ -390,3 +390,24 @@ test("the refresh workflow commits an append-only run history and carries unmerg
   const script = readFileSync(scriptPath, "utf8");
   assert.match(script, /first_class_refresh_run_history\.json/);
 });
+
+test("open_first_class_refresh_pr preserves :(exclude) pathspecs and never commits R2-retired datasets", () => {
+  const f = fixture();
+  try {
+    // Reconstruct an R2-retired dataset in the working tree alongside a normal
+    // Git-committed dataset change. The :(exclude) pathspec emitted by
+    // --exclude-r2-retired must survive the script's path filter so the
+    // retired dataset is neither staged nor committed back into Git.
+    writeFileSync(join(f.work, "site", "data", "shared_procurement_read_model.json"), '{"retired":"r2"}\n');
+    const result = invoke(f);
+    assert.equal(result.status, 0, result.stderr);
+    const committedFiles = git(f.work, "show", "--name-only", "--pretty=format:", "HEAD").split("\n").filter(Boolean);
+    assert.ok(committedFiles.includes("site/data/dataset.json"), "non-retired dataset change is committed");
+    assert.ok(
+      !committedFiles.includes("site/data/shared_procurement_read_model.json"),
+      "R2-retired dataset must stay excluded from the Git refresh commit",
+    );
+  } finally {
+    rmSync(f.root, { recursive: true, force: true });
+  }
+});

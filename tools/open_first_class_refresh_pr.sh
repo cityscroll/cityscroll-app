@@ -39,10 +39,11 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 paths=()
 while IFS= read -r declared; do
   [ -n "$declared" ] || continue
-  # A checkout without any acquisition receipts is legitimate, and git add treats
-  # a pathspec that matches nothing as an error, so only add a declared path when
-  # it is actually present.
-  [ -e "$declared" ] && paths+=("$declared")
+  # Preserve :(exclude) pathspecs from --exclude-r2-retired so retired R2
+  # datasets are never re-staged into Git. Only gate plain paths on [ -e ].
+  if [[ "$declared" == :\(exclude\)* ]] || [ -e "$declared" ]; then
+    paths+=("$declared")
+  fi
 done < <(node "$SCRIPT_DIR/../ops/first-class-refresh/rebuild-committed-read-models.mjs" --published-paths --exclude-r2-retired)
 if [ "${#paths[@]}" -eq 0 ]; then
   echo "none of the paths the refresh publishes exist in this checkout." >&2

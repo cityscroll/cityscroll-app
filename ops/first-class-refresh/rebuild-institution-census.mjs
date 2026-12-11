@@ -39,34 +39,49 @@ const countsFor = (rows) => {
   return { counts, combinations };
 };
 
-function gitText(rel) {
+function tryGitText(rel) {
   // determinism-lint: allow subprocess read of the committed browse before a DOE count decision
   const result = spawnSync("git", ["show", `HEAD:${rel}`], {
     cwd: ROOT,
     encoding: "utf8",
     maxBuffer: 64 * 1024 * 1024,
   });
-  if (result.status !== 0) {
-    throw new Error(`cannot read committed ${rel}: ${(result.stderr || result.error?.message || "").trim()}`);
-  }
-  return result.stdout;
+  return result.status === 0 ? result.stdout : null;
 }
 
 function committedBrowseRows() {
-  const manifest = JSON.parse(gitText("site/data/procurement_browse_rows.json"));
+  const manifestText = tryGitText("site/data/procurement_browse_rows.json");
+  if (manifestText == null) return null;
+  const manifest = JSON.parse(manifestText);
   if (!isShardedProcurementBrowsePopulation(manifest)) return manifest.rows || [];
-  const shards = procurementBrowsePopulationShardPaths(manifest)
-    .map((shardPath) => JSON.parse(gitText(join("site/data", shardPath))));
+  const shards = [];
+  for (const shardPath of procurementBrowsePopulationShardPaths(manifest)) {
+    const shardText = tryGitText(join("site/data", shardPath));
+    // When sharded browse files have been retired from Git to R2, fall back to
+    // count-only comparison against the reviewed DOE row total.
+    if (shardText == null) return null;
+    shards.push(JSON.parse(shardText));
+  }
   return combineProcurementBrowsePopulation(manifest, shards).rows;
 }
 
 const doe = browse.rows.filter((row) => /department of education|^education$|education admin|^doe$/i.test(row.agency_name || ""));
 const measured = census.doe_missing_record_census;
-const decision = doeCensusCountDecision({
-  recordedIds: doeContractIds(committedBrowseRows()),
-  measuredIds: doeContractIds(doe),
-  recordedCount: measured.doe_canonical_rows,
-});
+const committedRows = committedBrowseRows();
+const decision = committedRows !== null
+  ? doeCensusCountDecision({
+    recordedIds: doeContractIds(committedRows),
+    measuredIds: doeContractIds(doe),
+    recordedCount: measured.doe_canonical_rows,
+  })
+  : (doe.length === measured.doe_canonical_rows
+    ? { action: "keep", count: measured.doe_canonical_rows, added: [], removed: [] }
+    : {
+      action: "refuse",
+      added: [],
+      removed: [],
+      reason: `DOE canonical row count changed (${measured.doe_canonical_rows} -> ${doe.length}) with R2-retired browse shards absent from Git HEAD`,
+    });
 function stampMechanicalFingerprints() {
   for (const entry of Object.values(census.existing_snapshot.artifacts)) {
     entry.sha256 = createHash("sha256").update(readFileSync(entry.path)).digest("hex");
