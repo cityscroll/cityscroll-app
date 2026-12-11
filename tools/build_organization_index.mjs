@@ -81,8 +81,24 @@ export function unreachableStemCount(contributions, stemSet) {
   return unreachable;
 }
 
+function isOrganizationIndexRetiredToR2(root = ROOT) {
+  const registryPath = join(root, "ops", "first-class-refresh", "r2-data-plane-datasets.json");
+  if (!existsSync(registryPath)) return false;
+  try {
+    const reg = JSON.parse(readFileSync(registryPath, "utf8"));
+    return Boolean(reg.datasets?.some((d) => d.dataset_id === "organization-index" && d.git_commit === false));
+  } catch {
+    return false;
+  }
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const check = process.argv.includes("--check");
+  const missingRegisters = REGISTERS.some((reg) => !existsSync(join(SITE, "data", reg, "manifest.json")));
+  if (isOrganizationIndexRetiredToR2(ROOT) && (missingRegisters || (check && !existsSync(join(SITE, MANIFEST_PATH))))) {
+    console.log("organization index retired to R2 data plane (git_commit=false); skipping local verification");
+    process.exit(0);
+  }
   const built = buildFromRepository();
   const stemSet = new Set(JSON.parse(built.files.get(STEMS_PATH)).stems.map((row) => row[0]));
   const reach = unreachableStemCount(built.contributions, stemSet);

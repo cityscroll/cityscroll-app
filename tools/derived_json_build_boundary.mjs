@@ -238,6 +238,36 @@ export function resolveIncrementalCachePath(explicitPath = null, env = process.e
   return null;
 }
 
+function retiredR2PathPrefixes(sourceDir) {
+  const registryPath = absolute(sourceDir, "ops/first-class-refresh/r2-data-plane-datasets.json");
+  if (!existsSync(registryPath)) return [];
+  try {
+    const reg = readJson(registryPath);
+    return (reg.datasets || [])
+      .filter((d) => d?.git_commit === false)
+      .flatMap((d) => d.paths || [])
+      .map((p) => String(p).replace(/\/+$/, ""));
+  } catch {
+    return [];
+  }
+}
+
+function isPathCoveredByPrefixes(relPath, prefixes) {
+  const clean = String(relPath || "").replace(/\/+$/, "");
+  return prefixes.some((prefix) => clean === prefix || clean.startsWith(`${prefix}/`));
+}
+
+export function isFamilyRetiredToR2(sourceDir, family) {
+  const prefixes = retiredR2PathPrefixes(sourceDir);
+  if (!prefixes.length) return false;
+  const outputs = family.output_paths || [];
+  if (!outputs.length || !outputs.every((p) => isPathCoveredByPrefixes(p, prefixes))) return false;
+  const anyOutputMissing = outputs.some((p) => !existsSync(absolute(sourceDir, p)));
+  const anyRetiredSourceMissing = (family.source_paths || [])
+    .some((p) => isPathCoveredByPrefixes(p, prefixes) && !existsSync(absolute(sourceDir, p)));
+  return anyOutputMissing || anyRetiredSourceMissing;
+}
+
 /**
  * Run generated families in order. Exported so tests can drive both the receipt
  * skip path and content-addressed incremental caching without the warehouse
@@ -252,6 +282,19 @@ export function runGeneratedFamilies(
   const results = [];
   for (const family of families) {
     const familyStartedAt = performance.now();
+    if (isFamilyRetiredToR2(sourceDir, family)) {
+      console.log(`skip ${family.id}: outputs retired to R2 data plane (git_commit=false)`);
+      results.push({
+        id: family.id,
+        generator: family.generator,
+        duration_ms: Math.round(performance.now() - familyStartedAt),
+        skipped: true,
+        skip_reason: "retired_to_r2",
+        source_hashes: {},
+        outputs: [],
+      });
+      continue;
+    }
     const sourceHashes = Object.fromEntries(
       familySourcePaths(sourceDir, family)
         .sort()
@@ -336,6 +379,7 @@ function validateManifest(sourceDir, manifest) {
   if (manifest.delivery?.request_time_source_reads !== false) throw new Error("derived JSON build boundary permits request-time source reads");
   if (!Array.isArray(manifest.generated_families) || !manifest.generated_families.length) throw new Error("derived JSON build manifest has no generated families");
   const ids = new Set();
+  const earlierOutputs = new Set();
   for (const family of manifest.generated_families) {
     if (!family.id || ids.has(family.id)) throw new Error(`duplicate or missing generated family id: ${family.id}`);
     ids.add(family.id);
@@ -344,7 +388,16 @@ function validateManifest(sourceDir, manifest) {
       throw new Error(`skip_when_check_current must be boolean for ${family.id}`);
     }
     assertFile(sourceDir, family.generator, `generator for ${family.id}`);
-    for (const path of familySourcePaths(sourceDir, family)) assertFile(sourceDir, path, `source for ${family.id}`);
+    const retired = isFamilyRetiredToR2(sourceDir, family);
+    const retiredPrefixes = retired ? retiredR2PathPrefixes(sourceDir) : [];
+    for (const path of familySourcePaths(sourceDir, family)) {
+      if (retired && isPathCoveredByPrefixes(path, retiredPrefixes) && !existsSync(absolute(sourceDir, path))) continue;
+      if (!existsSync(absolute(sourceDir, path)) && isPathCoveredByPrefixes(path, [...earlierOutputs])) continue;
+      assertFile(sourceDir, path, `source for ${family.id}`);
+    }
+    for (const outPath of family.output_paths) {
+      earlierOutputs.add(String(outPath).replace(/\/+$/, ""));
+    }
   }
 }
 

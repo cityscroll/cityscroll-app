@@ -49,6 +49,7 @@ const SITE = path.join(ROOT, "site", "data");
 const CONFIG = {
   irs: {
     id: REGISTER_LOOKUP_IDS.irs_eo_bmf_ny,
+    datasetId: "irs-eo-bmf-ny",
     dir: path.join(SITE, "irs_eo_bmf_ny"),
     buckets: 64,
     source_url: IRS_FILE_URL,
@@ -58,6 +59,7 @@ const CONFIG = {
   },
   dol: {
     id: REGISTER_LOOKUP_IDS.nys_dol_contractor_registry,
+    datasetId: "nys-dol-contractor-registry",
     dir: path.join(SITE, "nys_dol_contractor_registry"),
     buckets: 64,
     source_url: DOL_SOURCE_URL,
@@ -68,6 +70,7 @@ const CONFIG = {
   },
   sca: {
     id: REGISTER_LOOKUP_IDS.nyc_sca_prequalified_firms,
+    datasetId: "nyc-sca-prequalified-firms",
     dir: path.join(SITE, "nyc_sca_prequalified_firms"),
     buckets: 16,
     source_url: SCA_SOURCE_URL,
@@ -77,6 +80,17 @@ const CONFIG = {
     ],
   },
 };
+
+function isDatasetRetiredToR2(datasetId) {
+  const registryPath = path.join(ROOT, "ops", "first-class-refresh", "r2-data-plane-datasets.json");
+  if (!existsSync(registryPath)) return false;
+  try {
+    const reg = JSON.parse(readFileSync(registryPath, "utf8"));
+    return Boolean(reg.datasets?.some((d) => d.dataset_id === datasetId && d.git_commit === false));
+  } catch {
+    return false;
+  }
+}
 
 const REGISTER_ALIASES = Object.freeze({
   all: "all",
@@ -393,7 +407,12 @@ function buildSca(jsonPath, collected_at) {
 
 function checkRegister(cfg) {
   const manifest = loadManifest(cfg.dir);
-  if (!manifest) return { ok: false, problems: [`missing manifest for ${cfg.id}`] };
+  if (!manifest) {
+    if (isDatasetRetiredToR2(cfg.datasetId)) {
+      return { ok: true, retired_to_r2: true, problems: [] };
+    }
+    return { ok: false, problems: [`missing manifest for ${cfg.id}`] };
+  }
   const problems = [];
   if (manifest.register !== cfg.id) problems.push("register mismatch");
   if (manifest.schema !== "cityscroll.register_shards_manifest.v1") problems.push("bad schema");
