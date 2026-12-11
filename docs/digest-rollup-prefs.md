@@ -51,7 +51,7 @@ Surfaces that mention unsubscribe also say it takes effect immediately (unlike p
 - **Session bootstrap:** the HttpOnly `cs_session` cookie is scoped to `cityscroll.org`, so both the API and canonical document routes recognize the same identity. A valid session recovers from a missing or stale URL token.
 - **Token:** purpose-scoped optin-token `{ sc: "prefs", e: email }` (~60 days), issued from digest footers or minted into the inline forms on `/following/#your-following`. Session-authenticated management does not put this token in a URL.
 - **Actions:** list, update keywords/freq, pause/unpause, delete one watch, unsubscribe all.
-- **Cannot:** change email, invent a new lens without the normal double-opt-in signup flow.
+- **Cannot:** change email, or invent a new lens outside the standard signup flow.
 
 ## Operator debug
 
