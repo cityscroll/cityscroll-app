@@ -91,6 +91,7 @@ jobs:
           cache-dependency-path: worker/pnpm-lock.yaml
       - name: Install worker dependencies
         run: tools/install_worker_dependencies.sh
+      - uses: ./.github/actions/ensure-procurement-read-model
       - name: Inspect bounded canary state
         id: stage_plan
         env:
@@ -201,6 +202,7 @@ jobs:
           cache-dependency-path: worker/pnpm-lock.yaml
       - name: Install worker dependencies
         run: tools/install_worker_dependencies.sh
+      - uses: ./.github/actions/ensure-procurement-read-model
       - name: Resolve Worker cost-control enforcement
         id: cost_enforcement
         env:
@@ -447,7 +449,6 @@ jobs:
           fi
       # The compressed family shards are derived from the source projection. A
       # stale or tampered shard set must stop deployment before any D1 writes.
-      - uses: ./.github/actions/ensure-procurement-read-model
       - name: Verify keyword index source projection and shards
         run: node tools/build_keyword_search_index.mjs --check
       - name: Verify bounded D1 publication plan

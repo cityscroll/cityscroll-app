@@ -177,9 +177,14 @@
     {
       "dataset_id": "procurement-browse-rows-population",
       "tier": "wave2b",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/procurement_browse_rows_population"
+      ],
+      "owner_files": [
+        "site/procurement_browse_population_shards.mjs",
+        "tools/build_shared_procurement_read_model.mjs",
+        "tools/measure_working_copy_footprint.py"
       ]
     },
     {
@@ -287,9 +292,15 @@
     {
       "dataset_id": "procurement-digest-snapshot",
       "tier": "wave3",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/procurement_digest_snapshot.json"
+      ],
+      "owner_files": [
+        "site/procurement_digest_compile.mjs",
+        "tools/build_shared_procurement_read_model.mjs",
+        "tools/worker_startup_budget.mjs",
+        "worker/src/lib/compile.mjs"
       ]
     },
     {
