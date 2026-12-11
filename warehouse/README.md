@@ -177,9 +177,9 @@ requires at least three completed historical cycles before the held-out cycle.
 | **DuckDB threads** | `PRAGMA threads=1` on convert + catalog |
 | **One dataset per invocation** | No fan-out multi-source bulk download in this CLI |
 
-Heavy work should prefer the **Mac Mini** overnight, or a capped local batch when
+Heavy work should prefer an overnight batch host, or a capped local batch when
 headroom is OK. Never launch parallel full City Record + payroll downloads on
-the MacBook.
+a developer laptop.
 
 ## Procurement plans (RC-1)
 
