@@ -31,12 +31,21 @@ import {
 } from "../tools/lib/open_notice_work_site_resolver.mjs";
 import { buildAll } from "../tools/build_batch_precompute_snapshots.mjs";
 import { buildMoneyOpenSolicitationsSnapshot } from "../tools/lib/batch_precompute_snapshots.mjs";
+import { resolveGeographyRelDir } from "./helpers/geography_fixture_dir.mjs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 const FIXTURE = JSON.parse(readFileSync(new URL("./fixtures/open-notice-work-site/notices.json", import.meta.url), "utf8"));
 const BY_CASE = Object.fromEntries(FIXTURE.rows.map((row) => [FIXTURE.cases[row.request_id], row]));
 const AS_OF = "2026-11-17";
 
-const geocode = createCommittedAddressGeocoder();
+const geocode = createCommittedAddressGeocoder({
+  root: ROOT,
+  addressDir: resolveGeographyRelDir(ROOT, "address-index"),
+  parcelDir: resolveGeographyRelDir(ROOT, "parcel-geography"),
+});
 const layerData = loadFullBoundaryLayers();
 
 function attach(rows, extra = {}) {

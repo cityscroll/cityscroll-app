@@ -120,11 +120,46 @@ function expectedEvidenceKeys() {
   return keys;
 }
 
+function isParcelGeographyRetiredToR2(root = ROOT) {
+  const registryPath = path.join(root, "ops/first-class-refresh/r2-data-plane-datasets.json");
+  if (!existsSync(registryPath)) return false;
+  try {
+    const reg = JSON.parse(readFileSync(registryPath, "utf8"));
+    return Boolean(reg.datasets?.some((d) => d.dataset_id === "parcel-geography" && d.git_commit === false));
+  } catch {
+    return false;
+  }
+}
+
 export function writeLandPlaceMembership({ check = false, root = ROOT } = {}) {
-  const built = buildLandPlaceMembershipFromRepo(root);
   const indexPath = path.join(root, LAND_PLACE_MEMBERSHIP_PATH);
   const evidenceDir = path.join(root, LAND_PLACE_EVIDENCE_DIR);
   const expectedKeys = expectedEvidenceKeys();
+
+  if (check && !existsSync(path.join(root, PARCEL_GEOGRAPHY_MANIFEST_PATH)) && isParcelGeographyRetiredToR2(root)) {
+    if (!existsSync(indexPath)) {
+      throw new Error(`${LAND_PLACE_MEMBERSHIP_PATH} missing; rerun without --check`);
+    }
+    const index = JSON.parse(readFileSync(indexPath, "utf8"));
+    assertLandPlaceMembershipPopulation(index);
+    if (!existsSync(evidenceDir)) {
+      throw new Error(`${LAND_PLACE_EVIDENCE_DIR} missing; rerun without --check`);
+    }
+    const present = new Set(
+      readdirSync(evidenceDir).filter((name) => name.endsWith(".json")).map((name) => name.slice(0, -5)),
+    );
+    const evidenceShards = {};
+    for (const key of expectedKeys) {
+      if (!present.has(key)) throw new Error(`${landPlaceEvidenceShardPath(key)} missing; rerun without --check`);
+      evidenceShards[key] = JSON.parse(readFileSync(path.join(evidenceDir, `${key}.json`), "utf8"));
+    }
+    for (const key of present) {
+      if (!expectedKeys.includes(key)) throw new Error(`unexpected evidence shard ${key}.json`);
+    }
+    return { index, evidenceShards, retired_to_r2: true };
+  }
+
+  const built = buildLandPlaceMembershipFromRepo(root);
 
   if (check) {
     if (!existsSync(indexPath)) {

@@ -158,6 +158,33 @@ class QuietHandler(SimpleHTTPRequestHandler):
         self.end_headers()
         return True
 
+    def _r2_retired_geography_fixture(self, path_only: str, head_only: bool = False) -> bool:
+        """Serve compact offline geography fixtures in local test servers when retired to R2."""
+        for prefix, folder in (
+            ("/data/address-index/", "address-index"),
+            ("/data/parcel-geography/", "parcel-geography"),
+        ):
+            if not path_only.startswith(prefix):
+                continue
+            rel_name = path_only[len(prefix):]
+            if not rel_name or "/" in rel_name or "\\" in rel_name or ".." in rel_name:
+                return False
+            live_file = Path(self.directory) / "data" / folder / rel_name
+            if live_file.is_file():
+                return False
+            fixture_file = Path(__file__).resolve().parent.parent / "test" / "fixtures" / "geography" / folder / rel_name
+            if not fixture_file.is_file():
+                return False
+            body = fixture_file.read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            if not head_only:
+                self.wfile.write(body)
+            return True
+        return False
+
     def do_GET(self):
         # Pages supplies the shared shell for edge-rendered notice documents. Local browser
         # gates exercise the enhancement island against that shell; response HTML is tested
@@ -169,6 +196,8 @@ class QuietHandler(SimpleHTTPRequestHandler):
         route = path_only.rstrip("/")
         if self._is_data_health_route(route) and not self._data_health_public():
             self.send_error(404, "Not Found")
+            return
+        if self._r2_retired_geography_fixture(path_only, head_only=False):
             return
         # Default local home: present the Near You shell at `/`. Query-bearing
         # root URLs forward to `/near-you/` so selected-place behavior matches
@@ -220,6 +249,8 @@ class QuietHandler(SimpleHTTPRequestHandler):
         route = path_only.rstrip("/")
         if self._is_data_health_route(route) and not self._data_health_public():
             self.send_error(404, "Not Found")
+            return
+        if self._r2_retired_geography_fixture(path_only, head_only=True):
             return
         super().do_HEAD()
 

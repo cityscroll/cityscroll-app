@@ -656,6 +656,26 @@ async function main() {
     return;
   }
 
+  if (
+    !args.fixtureDir
+    && (!existsSync(path.join(args.addressDir, "manifest.json")) || !existsSync(path.join(args.parcelDir, "manifest.json")))
+  ) {
+    const r2Path = path.join(ROOT, "ops/first-class-refresh/r2-data-plane-datasets.json");
+    const datasets = existsSync(r2Path) ? JSON.parse(readFileSync(r2Path, "utf8")).datasets || [] : [];
+    const retired = datasets.some((d) => (d.dataset_id === "parcel-geography" || d.dataset_id === "address-index") && d.git_commit === false);
+    const active = retired ? loadActiveMeetingGeographyBackfill(args.publicDir) : null;
+    if (retired && active?.pointer?.active_generation) {
+      console.log(JSON.stringify({
+        status: "unchanged",
+        ok: true,
+        active_generation: active.pointer.active_generation,
+        counters: {},
+        reasons: ["geography_inputs_retired_to_r2"],
+      }));
+      return;
+    }
+  }
+
   const result = await runAddressGeographyRefresh(args);
   const summary = {
     status: result.status,

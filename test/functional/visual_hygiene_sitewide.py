@@ -71,8 +71,18 @@ def entity_routes() -> list[str]:
     if notice:
         routes.append(f"/notices/{urllib.parse.quote(str(notice), safe='')}/")
     manifest = read_json(ROOT / "site" / "data" / "procurement_browse_rows.json")
-    for shard in manifest.get("shards", []):
-        rows = read_json(ROOT / "site" / "data" / shard["path"]).get("rows", [])
+    shard_paths = [ROOT / "site" / "data" / shard["path"] for shard in manifest.get("shards", [])]
+    if not any(p.is_file() for p in shard_paths):
+        for data_root in (ROOT / "_site" / "data", ROOT / "site" / "data"):
+            published_dir = data_root / "procurement_browse_rows"
+            if published_dir.is_dir():
+                shard_paths = sorted(published_dir.glob("shard-*.json"))
+                if shard_paths:
+                    break
+    for shard_path in shard_paths:
+        if not shard_path.is_file():
+            continue
+        rows = read_json(shard_path).get("rows", [])
         row = next((r for r in rows if r.get("canonical_href") and r.get("vendor_name")), None)
         if row:
             routes.append(row["canonical_href"])

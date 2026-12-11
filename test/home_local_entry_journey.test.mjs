@@ -54,6 +54,7 @@ import { broaderDistrictsFromCommittedArtifacts } from "../tools/build_worker_ro
 import { FakeEvent, mountDocument } from "./helpers/preview_dom.mjs";
 import { withPinnedClock } from "./helpers/test_clock.mjs";
 import { SITE_SOURCE } from "./helpers/site_source.mjs";
+import { resolveGeographyRelDir } from "./helpers/geography_fixture_dir.mjs";
 
 const ROOT = process.cwd();
 const EVIDENCE_DIR = join(ROOT, "docs/evidence/home-local-entry-journey");
@@ -107,8 +108,8 @@ function loadNavigationLayers() {
 const LAYER_DATA = loadNavigationLayers();
 
 function productionHelpers() {
-  const pad = localDataFetch("site/data/address-index", "/data/address-index/");
-  const parcel = localDataFetch("site/data/parcel-geography", "/data/parcel-geography/");
+  const pad = localDataFetch(resolveGeographyRelDir(ROOT, "address-index"), "/data/address-index/");
+  const parcel = localDataFetch(resolveGeographyRelDir(ROOT, "parcel-geography"), "/data/parcel-geography/");
   const geocode = createPrecomputedAddressGeocoder({
     fetchImpl: pad.fetchImpl,
     manifestUrl: "/data/address-index/manifest.json",

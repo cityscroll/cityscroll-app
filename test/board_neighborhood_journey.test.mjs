@@ -43,6 +43,7 @@ import { loadCivicGeographyLayer } from "../site/civic_geography.mjs";
 import { GEOGRAPHY_NAVIGATION_LAYER_TYPES } from "../site/geography_navigation_capability.mjs";
 import { createPrecomputedAddressGeocoder } from "../site/precomputed_address_geocoder.mjs";
 import { FakeEvent, keydown, mountDocument } from "./helpers/preview_dom.mjs";
+import { resolveGeographyRelDir } from "./helpers/geography_fixture_dir.mjs";
 
 const ROOT = process.cwd();
 const EVIDENCE_DIR = join(ROOT, "docs/evidence/board-neighborhood-journey");
@@ -100,8 +101,8 @@ function localDataFetch(rootDir, urlPrefix) {
 }
 
 function productionResolver() {
-  const fetchPad = localDataFetch("site/data/address-index", "/data/address-index/");
-  const fetchParcel = localDataFetch("site/data/parcel-geography", "/data/parcel-geography/");
+  const fetchPad = localDataFetch(resolveGeographyRelDir(ROOT, "address-index"), "/data/address-index/");
+  const fetchParcel = localDataFetch(resolveGeographyRelDir(ROOT, "parcel-geography"), "/data/parcel-geography/");
   const geocode = createPrecomputedAddressGeocoder({
     fetchImpl: fetchPad,
     manifestUrl: "/data/address-index/manifest.json",
@@ -285,7 +286,7 @@ test("A1: neighborhood → profile → participation and Midwood address → Bro
   assert.ok(root.querySelector('a[href="/community-boards/brooklyn-cb-14/"]'));
   assert.ok(root.querySelector("[data-board-address-action]"));
 
-  const fetchPad = localDataFetch("site/data/address-index", "/data/address-index/");
+  const fetchPad = localDataFetch(resolveGeographyRelDir(ROOT, "address-index"), "/data/address-index/");
   const unavailableResolve = createBoardExactAddressResolver({
     geocode: createPrecomputedAddressGeocoder({
       fetchImpl: fetchPad,

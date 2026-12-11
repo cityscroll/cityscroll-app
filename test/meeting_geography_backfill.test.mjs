@@ -73,13 +73,14 @@ import {
 import { handleNearYou } from "../worker/src/near_you.mjs";
 import { NEAR_YOU_MANIFEST_KEY } from "../worker/src/lib/route_read_model_kv.mjs";
 import { readSharedMeetingReadModelDocument } from "../tools/lib/shared_meeting_read_model_io.mjs";
+import { resolveGeographyDir } from "./helpers/geography_fixture_dir.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SHARED_MEETING_PATH = path.join(ROOT, "site/data/shared_meeting_read_model.json");
 const COMMUNITY_BOARD_GEOGRAPHY_PATH = path.join(ROOT, "site/data/community_board_geography_lookup.json");
 const ADDRESS_FIXTURE_DIR = path.join(ROOT, "test/fixtures/record_address_resolution_cache");
-const PARCEL_DIR = path.join(ROOT, "site/data/parcel-geography");
-const ADDRESS_DIR = path.join(ROOT, "site/data/address-index");
+const PARCEL_DIR = resolveGeographyDir(ROOT, "parcel-geography");
+const ADDRESS_DIR = resolveGeographyDir(ROOT, "address-index");
 
 const SEPT23_ID =
   "meeting:community_board:https://cb14brooklyn.com/meeting/housing-and-land-use-committee-meeting-september-2026/";
@@ -103,7 +104,7 @@ function loadRealParcelShard(shardKey) {
 
 function createFixtureRunner({ communityBoardGeography = null } = {}) {
   const { manifest, loadShard } = loadPadFixture();
-  const parcelManifest = loadJson(path.join(ROOT, PARCEL_GEOGRAPHY_MANIFEST_PATH));
+  const parcelManifest = loadJson(path.join(PARCEL_DIR, "manifest.json"));
   const addressCache = createRecordAddressResolutionCache({ manifest, loadShard });
   const membershipProjection = createRecordLocationMembershipProjection({
     loadParcelShard: loadRealParcelShard,
@@ -126,7 +127,7 @@ function createFixtureRunner({ communityBoardGeography = null } = {}) {
 
 function createProductionRunner() {
   const addressManifest = loadJson(path.join(ADDRESS_DIR, "manifest.json"));
-  const parcelManifest = loadJson(path.join(ROOT, PARCEL_GEOGRAPHY_MANIFEST_PATH));
+  const parcelManifest = loadJson(path.join(PARCEL_DIR, "manifest.json"));
   const shardCache = new Map();
   const loadAddressShard = (key) => {
     if (shardCache.has(`a:${key}`)) return shardCache.get(`a:${key}`);

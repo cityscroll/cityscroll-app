@@ -8,7 +8,7 @@
 //                    boundary layer (full-fidelity polygons, data/geography/layers)
 // Build and acquisition path only, never a resident read.
 
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -44,18 +44,33 @@ export function loadFullBoundaryLayers({ root = ROOT } = {}) {
  * `{ status: "unknown", reason }`. Never invents a point: a BBL without a published tax-lot
  * point is unknown, not a borough centre.
  */
-export function createCommittedAddressGeocoder({ root = ROOT } = {}) {
-  const manifest = readJson("site/data/address-index/manifest.json", root);
-  const parcelManifest = readJson("site/data/parcel-geography/manifest.json", root);
+export function createCommittedAddressGeocoder({
+  root = ROOT,
+  addressDir = "site/data/address-index",
+  parcelDir = "site/data/parcel-geography",
+  useFixtureFallback = false,
+} = {}) {
+  const effectiveAddressDir = (useFixtureFallback && !existsSync(path.join(root, addressDir, "manifest.json")))
+    ? "test/fixtures/geography/address-index"
+    : addressDir;
+  const effectiveParcelDir = (useFixtureFallback && !existsSync(path.join(root, parcelDir, "manifest.json")))
+    ? "test/fixtures/geography/parcel-geography"
+    : parcelDir;
+  const manifest = readJson(path.join(effectiveAddressDir, "manifest.json"), root);
+  const parcelManifest = readJson(path.join(effectiveParcelDir, "manifest.json"), root);
   const addressShards = new Map();
   const parcelShards = new Map();
 
   function addressShard(key) {
     if (!addressShards.has(key)) {
       const descriptor = manifest.shards?.[key];
-      addressShards.set(key, descriptor?.file
-        ? readJson(path.join("site/data/address-index", descriptor.file), root)
-        : null);
+      try {
+        addressShards.set(key, descriptor?.file
+          ? readJson(path.join(effectiveAddressDir, descriptor.file), root)
+          : null);
+      } catch {
+        addressShards.set(key, null);
+      }
     }
     return addressShards.get(key);
   }
@@ -63,7 +78,7 @@ export function createCommittedAddressGeocoder({ root = ROOT } = {}) {
   function parcelShard(key) {
     if (!parcelShards.has(key)) {
       try {
-        parcelShards.set(key, readJson(`site/data/parcel-geography/${key}.json`, root));
+        parcelShards.set(key, readJson(path.join(effectiveParcelDir, `${key}.json`), root));
       } catch {
         parcelShards.set(key, null);
       }

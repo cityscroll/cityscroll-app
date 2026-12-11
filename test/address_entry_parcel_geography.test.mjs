@@ -46,6 +46,7 @@ import {
   renderNearYouRecordInspectButton,
   renderNearYouRecordInspectionBody,
 } from "../site/near_you_record_inspection.mjs";
+import { resolveGeographyRelDir } from "./helpers/geography_fixture_dir.mjs";
 
 const ROOT = process.cwd();
 const MAP_SOURCE = readFileSync(join(ROOT, "site/app/map.mjs"), "utf8");
@@ -89,8 +90,8 @@ function localDataFetch(rootDir, urlPrefix) {
 }
 
 function productionHelpers() {
-  const pad = localDataFetch("site/data/address-index", "/data/address-index/");
-  const parcel = localDataFetch("site/data/parcel-geography", "/data/parcel-geography/");
+  const pad = localDataFetch(resolveGeographyRelDir(ROOT, "address-index"), "/data/address-index/");
+  const parcel = localDataFetch(resolveGeographyRelDir(ROOT, "parcel-geography"), "/data/parcel-geography/");
   const geocode = createPrecomputedAddressGeocoder({
     fetchImpl: pad.fetchImpl,
     manifestUrl: "/data/address-index/manifest.json",
