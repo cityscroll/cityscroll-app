@@ -28,7 +28,7 @@ export const DEFAULT_FINGERPRINT_INPUTS = Object.freeze([
   "site/data/ocp_awards_warehouse_lookup.json",
   "worker/wrangler.toml",
   "worker/d1-release-policy.json",
-  "worker/src/data/entity_intelligence_lookup.json",
+  "site/data/entity_intelligence_lookup.json",
   "worker/src/data/keyword_search_index_shards",
   "worker/migrations",
 ]);

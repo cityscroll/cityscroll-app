@@ -120,7 +120,7 @@
       "publication_mode": "delta_upsert",
       "source": {
         "kind": "entity_intelligence_lookup",
-        "path": "worker/src/data/entity_intelligence_lookup.json",
+        "path": "site/data/entity_intelligence_lookup.json",
         "snapshot_version_field": "generated_at"
       },
       "tables": [
