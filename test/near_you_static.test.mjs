@@ -1384,3 +1384,22 @@ test("A6: suggestions are at most three plain document links in the Choose a pla
   assert.ok(committed.links.length > 0 && committed.links.length <= 3);
   for (const link of committed.links) assert.match(link.text, new RegExp(`\\(${link.count} meetings?\\)$`));
 });
+
+test("Browse records surface hides the map-only .near-geo-workspace rail and aligns .near-records-surface full-measure", () => {
+  const css = readFileSync(new URL("../site/civic-documents.css", import.meta.url), "utf8");
+  assert.match(
+    css,
+    /\[data-near-you-root\]\[data-near-mobile-surface="records"\]\s*>\s*\.near-geo-workspace[\s\S]*?display:\s*none;/,
+    "JS records surface must hide the entire .near-geo-workspace so the map rail does not sit next to a blank column",
+  );
+  assert.match(
+    css,
+    /\[data-near-you-root\]\[data-near-surface="records"\]:not\(\[data-near-mobile-surface="map"\]\)\s*>\s*\.near-geo-workspace[\s\S]*?display:\s*none;/,
+    "SSR records surface must hide .near-geo-workspace before JS boots to avoid an orphaned rail flash",
+  );
+  assert.match(
+    css,
+    /\.near-records-surface\s*\{[^}]*\b(?:inline-size|width):\s*100%;/,
+    ".near-records-surface must stretch to max-width: var(--maxw) inside the flex-column root",
+  );
+});

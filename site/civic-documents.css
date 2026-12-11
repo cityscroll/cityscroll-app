@@ -4392,9 +4392,12 @@ select {
   }
 }
 [data-near-you-root][data-near-mobile-surface="list"] [data-near-surface-panel="map"],
+[data-near-you-root][data-near-mobile-surface="list"] > .near-geo-workspace,
 [data-near-you-root][data-near-mobile-surface="map"] [data-near-surface-panel="list"],
 [data-near-you-root][data-near-mobile-surface="records"] [data-near-surface-panel="map"],
+[data-near-you-root][data-near-mobile-surface="records"] > .near-geo-workspace,
 [data-near-you-root][data-near-mobile-surface="map"] [data-near-surface-panel="records"],
+[data-near-you-root][data-near-surface="records"]:not([data-near-mobile-surface="map"]) > .near-geo-workspace,
 [data-near-you-root][data-near-surface="records"][data-near-mobile-surface="records"] [data-near-surface-panel="map"],
 [data-near-you-root][data-near-surface="map"][data-near-mobile-surface="map"] [data-near-surface-panel="records"] {
   display: none;
@@ -4989,6 +4992,7 @@ select {
   text-decoration: underline;
 }
 .near-records-surface {
+  inline-size: 100%;
   min-width: 0;
   max-width: var(--maxw);
   margin-inline: auto;
