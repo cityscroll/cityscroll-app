@@ -1,10 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
 import { execFileSync } from 'node:child_process';
 import * as m from '../site/agency_procurement_history.mjs';
 
-const read = n => JSON.parse(readFileSync(new URL('../warehouse/fixtures/agency-procurement-history/' + n, import.meta.url)));
+const read = n => {
+  const u = new URL('../warehouse/fixtures/agency-procurement-history/' + n, import.meta.url);
+  return JSON.parse(existsSync(u) ? readFileSync(u, 'utf8') : gunzipSync(readFileSync(new URL(u.href + '.gz'))).toString('utf8'));
+};
 const NOTICES = read('dycd-solicitations-24months.raw.json');
 const CONTRACTS = read('dycd-registered-contracts-2026-09-09.json').rows;
 const READBACK = read('engine-registered-contracts-readback-2026-11-10.json');

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -9,7 +10,10 @@ import * as reducer from '../site/agency_procurement_history.mjs';
 import * as h from '../tools/lib/agency_procurement_history_by_agency.mjs';
 
 const fx = (name) => JSON.parse(readFileSync(new URL(`./fixtures/agency-history/${name}`, import.meta.url), 'utf8'));
-const wh = (name) => JSON.parse(readFileSync(new URL(`../warehouse/fixtures/agency-procurement-history/${name}`, import.meta.url), 'utf8'));
+const wh = (name) => {
+  const u = new URL(`../warehouse/fixtures/agency-procurement-history/${name}`, import.meta.url);
+  return JSON.parse(existsSync(u) ? readFileSync(u, 'utf8') : gunzipSync(readFileSync(new URL(`${u.href}.gz`))).toString('utf8'));
+};
 const NOTICES = fx('notices.json');
 const CONTRACTS = fx('contracts.json');
 const SOURCE = fx('source.json');

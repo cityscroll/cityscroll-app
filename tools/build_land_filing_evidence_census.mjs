@@ -23,6 +23,7 @@
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { gunzipSync, gzipSync } from "node:zlib";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -37,7 +38,7 @@ import {
 import { documentProxyUrl } from "../worker/src/lib/zap_outcomes.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const OBSERVATION = path.join(ROOT, "warehouse/fixtures/land-filing-census/observation.v1.json");
+const OBSERVATION = path.join(ROOT, "warehouse/fixtures/land-filing-census/observation.v1.json.gz");
 const RECEIPT = path.join(ROOT, "warehouse/receipts/proof/land_filing_evidence_census_latest.json");
 const RAW_ROOT = "warehouse/raw/land-filing-census";
 
@@ -553,10 +554,10 @@ let observation;
 if (args.has("--refresh")) {
   observation = await refreshObservation();
   mkdirSync(path.dirname(OBSERVATION), { recursive: true });
-  writeFileSync(OBSERVATION, stringify(observation));
+  writeFileSync(OBSERVATION, gzipSync(Buffer.from(stringify(observation), "utf8"), { level: 9 }));
   console.log(`wrote ${path.relative(ROOT, OBSERVATION)}`);
 } else {
-  observation = JSON.parse(readFileSync(OBSERVATION, "utf8"));
+  observation = JSON.parse(gunzipSync(readFileSync(OBSERVATION)).toString("utf8"));
 }
 
 const next = stringify(build(observation));

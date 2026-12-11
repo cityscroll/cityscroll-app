@@ -572,9 +572,9 @@ test("the retained fixtures are the only publisher bytes the register reads", ()
   const names = readdirSync("warehouse/fixtures/community-board-budget-register").sort();
   assert.deepEqual(names, [
     "manifest.json",
-    `publication-${EXECUTIVE}.jsonl`,
-    `publication-${ADOPTED}.jsonl`,
-    `publication-${FORWARD_DATED}.jsonl`,
+    `publication-${EXECUTIVE}.jsonl.gz`,
+    `publication-${ADOPTED}.jsonl.gz`,
+    `publication-${FORWARD_DATED}.jsonl.gz`,
   ]);
   for (const source of [
     "warehouse/lib/community_board_budget_register.mjs",
