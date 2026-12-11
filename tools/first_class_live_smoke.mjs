@@ -1,13 +1,19 @@
 #!/usr/bin/env node
 
 import { createHash } from "node:crypto";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { BROWSE_FACETS } from "../site/browse_view.mjs";
 import { BROWSE_SURFACES } from "../site/browse_surface_contracts.mjs";
-import { FIRST_CLASS_REPORT_SCHEMA } from "./first_class_refresh.mjs";
+import {
+  FIRST_CLASS_REPORT_SCHEMA,
+  R2_REGISTRY_PATH,
+  releaseGroupDeliveryOwners,
+} from "./first_class_refresh.mjs";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 export const FIRST_CLASS_SMOKE_SCHEMA = "cityscroll.first_class_live_smoke.v1";
 export const PROCUREMENT_EVIDENCE_SMOKE_SCHEMA = "cityscroll.procurement_evidence_live_smoke.v1";
@@ -144,10 +150,54 @@ export async function smokeProcurementEvidenceSurfaces(options = {}) {
   };
 }
 
+function isPagesPreviewHost(urlString) {
+  try {
+    return new URL(urlString).hostname.endsWith(".pages.dev");
+  } catch {
+    return false;
+  }
+}
+
+export function loadR2OwnedArtifactMatcher(root = ROOT) {
+  const retiredPrefixes = [];
+  const r2OwnedArtifactIds = new Set();
+  const r2Path = resolve(root, R2_REGISTRY_PATH);
+  const contractsPath = resolve(root, "site/data/source_contracts.json");
+  if (existsSync(r2Path)) {
+    const r2 = JSON.parse(readFileSync(r2Path, "utf8"));
+    for (const dataset of r2.datasets || []) {
+      if (dataset.git_commit !== false) continue;
+      for (const p of dataset.paths || []) {
+        retiredPrefixes.push(String(p).replace(/\/+$/, ""));
+      }
+    }
+    if (existsSync(contractsPath)) {
+      const contracts = JSON.parse(readFileSync(contractsPath, "utf8"));
+      const owners = releaseGroupDeliveryOwners(contracts, r2);
+      for (const artifact of contracts.first_class_artifacts || []) {
+        if (owners.has(artifact.id) && artifact.public_artifact_path) {
+          retiredPrefixes.push(String(artifact.public_artifact_path).replace(/\/+$/, ""));
+          r2OwnedArtifactIds.add(artifact.id);
+        }
+      }
+    }
+  }
+  return (surface) => {
+    if (surface?.id && r2OwnedArtifactIds.has(surface.id)) return true;
+    const target = String(surface?.public_artifact_path || "").replace(/\/+$/, "");
+    if (!target) return false;
+    return retiredPrefixes.some((prefix) => target === prefix || target.startsWith(`${prefix}/`));
+  };
+}
+
 export async function smokeFirstClassSurfaces(options = {}) {
   const base = baseUrl(options.baseUrl || "https://cityscroll.org");
   const fetchImpl = options.fetchImpl || fetch;
   const expectedDeployment = options.deploymentIdentity || null;
+  const skipR2Owned = options.skipR2OwnedOnPagesPreview !== false && isPagesPreviewHost(base);
+  const isR2Owned = skipR2Owned
+    ? (options.isR2OwnedSurface || loadR2OwnedArtifactMatcher(options.root || ROOT))
+    : () => false;
   const findings = [];
   const routes = [];
   for (const route of primaryResidentRoutes()) {
@@ -163,6 +213,7 @@ export async function smokeFirstClassSurfaces(options = {}) {
     }
   }
   let report = null;
+  const skippedR2Surfaces = [];
   try {
     const response = await fetchImpl(`${base}/data/first_class_freshness_report.json`, {
       headers: { Accept: "application/json", "Cache-Control": "no-cache" },
@@ -170,7 +221,12 @@ export async function smokeFirstClassSurfaces(options = {}) {
     report = await response.json();
     if (!response.ok || report?.schema !== FIRST_CLASS_REPORT_SCHEMA) findings.push("first-class freshness report is missing or invalid");
     for (const surface of report?.surfaces || []) {
+      if (surface.production_freshness_gate === "report_only") continue;
       if (["stale", "unavailable"].includes(surface.freshness_state)) {
+        if (isR2Owned(surface)) {
+          skippedR2Surfaces.push(surface.public_artifact_path);
+          continue;
+        }
         findings.push(`${surface.public_artifact_path}: deployed state is ${surface.freshness_state}`);
       }
     }
@@ -199,6 +255,7 @@ export async function smokeFirstClassSurfaces(options = {}) {
     status: findings.length ? "failed" : "passed",
     routes,
     artifact_count: report?.surface_count || 0,
+    skipped_r2_owned_surfaces: skippedR2Surfaces,
     procurement_evidence: procurementEvidence,
     findings,
   };
