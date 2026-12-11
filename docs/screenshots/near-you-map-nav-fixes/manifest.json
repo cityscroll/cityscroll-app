@@ -1,9 +1,0 @@
-{
-  "feature": "near-you-map-label-contrast",
-  "route": "/near-you/?v=0&lens=meetings&boro=Bronx&cd=X01&level=community_district&id=X01&parent=Bronx",
-  "viewports": [390, 1440],
-  "before": [null, null],
-  "after": [null, null],
-  "before_note": "Headless capture with the pre-change white central label keyline.",
-  "after_note": "Headless capture with a dark keyline around light central text; adjacent labels retain dark ink and light keylines."
-}
