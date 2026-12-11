@@ -14,7 +14,8 @@
 export const MEETING_LOCATION_ASSERTION_SCHEMA = "cityscroll.meeting_location_assertion.v1";
 
 // Local street probe — mirrors location_extract.ADDRESS_RE without importing it.
-const MEETING_ADDRESS_RE = /\b\d{1,5}(?:-\d{1,5})?(?!\s*(?:feet|foot|ft\.?|square|sf)\b)\s+[A-Z0-9][A-Z0-9.'’ -]{0,60}?\b(?:Street|St|Avenue|Ave|Road|Rd|Boulevard|Blvd|Place|Pl|Lane|Ln|Drive|Dr|Parkway|Pkwy|Broadway)\b/gi;
+// Allows bare Broadway ("250 Broadway", "120 Broadway") as well as Plaza ("1 Liberty Plaza").
+const MEETING_ADDRESS_RE = /\b\d{1,5}(?:-\d{1,5})?(?!\s*(?:feet|foot|ft\.?|square|sf)\b)\s+(?:[A-Z0-9][A-Z0-9.'’ -]{0,60}?\b(?:Street|St|Avenue|Ave|Road|Rd|Boulevard|Blvd|Place|Pl|Plaza|Lane|Ln|Drive|Dr|Parkway|Pkwy|Broadway)|Broadway)\b/gi;
 
 function normalizeMeetingAddress(value) {
   return String(value ?? "")
@@ -274,7 +275,7 @@ function mlaSha256Hex(value) {
   return state.map((word) => word.toString(16).padStart(8, "0")).join("");
 }
 
-export const MLA_SUBJECT_ADDRESS = String.raw`(\d{1,5}(?:-\d{1,5})?\s+[A-Za-z0-9][A-Za-z0-9.'’ -]{0,60}?\b(?:Street|St\.?|Avenue|Ave\.?|Road|Rd\.?|Boulevard|Blvd\.?|Place|Pl\.?|Lane|Ln\.?|Drive|Dr\.?|Parkway|Pkwy\.?|Broadway)\b)`;
+export const MLA_SUBJECT_ADDRESS = String.raw`(\d{1,5}(?:-\d{1,5})?\s+(?:[A-Za-z0-9][A-Za-z0-9.'’ -]{0,60}?\b(?:Street|St\.?|Avenue|Ave\.?|Road|Rd\.?|Boulevard|Blvd\.?|Place|Pl\.?|Plaza|Lane|Ln\.?|Drive|Dr\.?|Parkway|Pkwy\.?|Broadway)|Broadway)\b)`;
 
 const MLA_SUBJECT_CLAUSE_RES = Object.freeze([
   // "... application ... at 461 Coney Island Avenue"

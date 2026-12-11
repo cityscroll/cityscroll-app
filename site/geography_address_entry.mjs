@@ -23,6 +23,7 @@ import {
   PARCEL_GEOGRAPHY_SHARD_COUNT,
   PARCEL_GEOGRAPHY_SHARD_SCHEMA,
   parcelShardKey,
+  resolveParcelMembershipsByBblAsync,
 } from "./parcel_geography.mjs";
 import {
   GEOGRAPHY_ENTRY_RECOVERY,
@@ -238,21 +239,14 @@ export function createGeographyAddressEntryResolver({
     }
 
     const bbl = String(pad.bbl);
-    let shard = null;
+    let membershipBundle = null;
     try {
-      shard = await shardLoader(bbl);
+      membershipBundle = await resolveParcelMembershipsByBblAsync(shardLoader, bbl);
     } catch {
       return addressEntryResult(
         geographyEntryRecoveryResult(GEOGRAPHY_ENTRY_RECOVERY.PARCEL_GEOGRAPHY_UNAVAILABLE, { source }),
       );
     }
-    if (!shard) {
-      return addressEntryResult(
-        geographyEntryRecoveryResult(GEOGRAPHY_ENTRY_RECOVERY.PARCEL_GEOGRAPHY_UNAVAILABLE, { source }),
-      );
-    }
-
-    const membershipBundle = lookupParcelMemberships(shard, bbl);
     if (!membershipBundle) {
       // Successful PAD match with no stored memberships must not invent a place.
       return addressEntryResult(

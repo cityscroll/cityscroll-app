@@ -1,7 +1,15 @@
 {
   "schema": "cityscroll.meeting_geography_backfill_manifest.v1",
-  "generation": "refresh-3ae7697ec2e2",
-  "built_at": "2026-12-11T02:56:06.408Z",
+  "generation": "gen-dc5d1edd2022-2026-12-11",
+  "built_at": "2026-12-11T14:33:30.695Z",
+  "source_generation_hash": "dc5d1edd20225956f4d1605ab88bc505d3d4fd97f1aede9d43c9904344bde1ef",
+  "shared_meeting_schema": "cityscroll.shared_meeting_read_model.v1",
+  "shared_meeting_generated_at": "2026-12-10T22:52:06.314Z",
+  "candidate_input": {
+    "canonical_meeting_count": 1241,
+    "address_bearing_rows": 602,
+    "distinct_address_strings": 227
+  },
   "counts": {
     "input_rows": 1241,
     "processed_rows": 1241,
@@ -10,14 +18,18 @@
     "address_bearing_rows": 602,
     "distinct_address_strings": 227,
     "by_outcome": {
-      "physical_venue": 261,
+      "physical_venue": 433,
       "subject": 0,
-      "broad_jurisdiction": 432,
+      "broad_jurisdiction": 348,
       "virtual": 145,
       "no_source_address": 189,
-      "unresolved_evidence": 214
+      "unresolved_evidence": 126
     }
   },
-  "refresh": true,
-  "active_generation": "refresh-3ae7697ec2e2"
+  "positive_record": {
+    "meeting_id": "meeting:community_board:https://cb14brooklyn.com/meeting/housing-and-land-use-committee-meeting-september-2026/",
+    "expected_nta2020": "BK1403",
+    "expected_role": "venue"
+  },
+  "active_generation": "gen-dc5d1edd2022-2026-12-11"
 }

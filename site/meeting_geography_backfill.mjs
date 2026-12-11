@@ -169,6 +169,64 @@ export function rowWithComposedVenue(row = {}) {
 }
 
 /**
+ * Publisher-scoped civic venue gazetteer for official hearing venues whose
+ * publisher strings omit a street number ("Council Chambers - City Hall") or
+ * omit a borough on an exclusively single-borough municipal institution
+ * ("250 Broadway - 8th Floor" on NYC Council Legistar; "Community Board 3
+ * Office - 59 East 4th Street" on Manhattan CB3). Never applies to arbitrary
+ * free-text address searches or ambiguous street queries.
+ */
+export function publisherCivicVenueOverride(row = {}, assertion = null) {
+  if (!row || typeof row !== "object") return null;
+  if (assertion && assertion.role !== LOCATION_ROLES.VENUE) return null;
+  const source = String(row.source_system || "").trim().toLowerCase();
+  const rawAddress = cleanText(
+    assertion?.original_address || row?.venue?.address || row?.address || "",
+    500,
+  );
+  if (!rawAddress) return null;
+
+  if (source === "nyc_legistar_events") {
+    if (/^(?:council\s+chambers|committee\s+room)\s*[-–—]\s*city\s+hall\b|^city\s+hall\s*[-–—]\s*(?:council\s+chambers|committee\s+room)\b/i.test(rawAddress)) {
+      return {
+        bbl: "1001220001",
+        method: "publisher_civic_venue_gazetteer",
+        cache_key: "civic_venue:nyc_legistar_events:city_hall",
+        zip: "10007",
+        borough: "Manhattan",
+      };
+    }
+    if (/^250\s+broadway\b/i.test(rawAddress)) {
+      return {
+        resolvedAddress: "250 Broadway, New York, NY 10007",
+      };
+    }
+  }
+
+  if (source === "city_record") {
+    if (/^city\s+hall(?:\s+park)?,\s*(?:new\s+york|manhattan),\s*ny(?:,\s*10007)?$/i.test(rawAddress)) {
+      return {
+        bbl: "1001220001",
+        method: "publisher_civic_venue_gazetteer",
+        cache_key: "civic_venue:city_record:city_hall_park",
+        zip: "10007",
+        borough: "Manhattan",
+      };
+    }
+  }
+
+  if (source === "community_board" && String(row.board_id || "").trim() === "manhattan-cb-03") {
+    if (/^community\s+board\s+3\s+office\s*(?:[-–—]|,)\s*59\s+east\s+4th\s+street\b/i.test(rawAddress)) {
+      return {
+        resolvedAddress: "59 East 4th Street, Manhattan, NY 10003",
+      };
+    }
+  }
+
+  return null;
+}
+
+/**
  * Publish-slim keeps subject_property assertions and drops venue assertions.
  * Rebuild must still derive the venue role from venue.address / street fields
  * so neighborhood membership survives a refresh → slim → backfill cycle.
@@ -179,11 +237,35 @@ export function assertionsForGeographyRow(row = {}) {
     ? working.location_assertions.filter(Boolean)
     : [];
   const built = buildMeetingLocationAssertions(working);
-  if (!existing.length) return built;
-  const hasVenue = existing.some((assertion) => assertion?.role === LOCATION_ROLES.VENUE);
-  if (hasVenue) return [...existing];
-  const venueBuilt = built.filter((assertion) => assertion?.role === LOCATION_ROLES.VENUE);
-  return venueBuilt.length ? [...existing, ...venueBuilt] : [...existing];
+  let combined;
+  if (!existing.length) {
+    combined = built;
+  } else {
+    const hasVenue = existing.some((assertion) => assertion?.role === LOCATION_ROLES.VENUE);
+    if (hasVenue) {
+      combined = [...existing];
+    } else {
+      const venueBuilt = built.filter((assertion) => assertion?.role === LOCATION_ROLES.VENUE);
+      combined = venueBuilt.length ? [...existing, ...venueBuilt] : [...existing];
+    }
+  }
+  return combined.map((assertion) => {
+    if (
+      assertion?.role === LOCATION_ROLES.VENUE
+      && !isAdmittedPhysicalVenue(assertion)
+      && assertion.attendance_meaning !== ATTENDANCE_MEANING.REMOTE
+      && publisherCivicVenueOverride(working, assertion)
+    ) {
+      return {
+        ...assertion,
+        validity: LOCATION_VALIDITY.ADMITTED_PHYSICAL,
+        attendance_meaning: assertion.attendance_meaning === ATTENDANCE_MEANING.HYBRID
+          ? ATTENDANCE_MEANING.HYBRID
+          : ATTENDANCE_MEANING.IN_PERSON,
+      };
+    }
+    return assertion;
+  });
 }
 
 export function collectAddressCandidates(row = {}) {
@@ -466,7 +548,31 @@ export function createMeetingGeographyBackfill({
       }
 
       if (isAdmittedPhysicalVenue(assertion) || isAdmittedSubjectProperty(assertion)) {
-        const entry = addressCache.resolveAddress(null, { assertion });
+        const civicOverride = isAdmittedPhysicalVenue(assertion)
+          ? publisherCivicVenueOverride(working, assertion)
+          : null;
+        let entry;
+        if (civicOverride?.bbl) {
+          entry = {
+            schema: "cityscroll.record_address_resolution_entry.v1",
+            cache_key: civicOverride.cache_key,
+            normalized: null,
+            pad_content_identity: null,
+            source_version: null,
+            status: "matched",
+            reason: null,
+            bbl: civicOverride.bbl,
+            candidate_count: 1,
+            method: civicOverride.method,
+            zip: civicOverride.zip || null,
+            borough: civicOverride.borough || null,
+            extracted_span: null,
+          };
+        } else if (civicOverride?.resolvedAddress) {
+          entry = addressCache.resolveAddress(civicOverride.resolvedAddress, { assertion });
+        } else {
+          entry = addressCache.resolveAddress(null, { assertion });
+        }
         const resolution = linkAssertionToResolution(assertion, entry);
         if (entry?.status === "matched" && entry?.bbl && typeof lookupParcelPoint === "function") {
           const point = lookupParcelPoint(entry.bbl);

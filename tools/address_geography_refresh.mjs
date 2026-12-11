@@ -44,6 +44,7 @@ import { LOCATION_ROLES } from "../site/meeting_location_assertions.mjs";
 import {
   lookupParcelMemberships,
   parcelShardKey,
+  resolveParcelMemberships,
 } from "../site/parcel_geography.mjs";
 import {
   createRecordAddressResolutionCache,
@@ -409,8 +410,7 @@ export function buildAddressGeographyRefreshAdapters(options = {}) {
         membershipProjection,
         communityBoardGeography,
         lookupParcelPoint: (bbl) => {
-          const shard = loadParcelShard(parcelShardKey(bbl));
-          const bundle = lookupParcelMemberships(shard, bbl);
+          const bundle = resolveParcelMemberships(loadParcelShard, bbl);
           if (!bundle) return null;
           return { lat: bundle.lat, lon: bundle.lon };
         },

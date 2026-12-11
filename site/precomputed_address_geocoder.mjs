@@ -61,8 +61,11 @@ const CONSTRAINED_LOCALITY_BOROUGH = Object.freeze({
 });
 
 const HOUSE_PREFIX_RE = /^(\d{1,6}(?:-\d{1,3})?(?:\s+1\/2|[A-Z])?)\s+(.+)$/;
-const UNIT_SEGMENT_RE = /^(?:(?:APT|APARTMENT|UNIT|SUITE|STE|ROOM|RM|FL|FLOOR|LOBBY|BLDG|BUILDING)\b|#)|(?:\d{1,2}(?:ST|ND|RD|TH)\s+(?:FLOOR|FL)\b)/i;
-const INLINE_UNIT_RE = /(?:\s+(?:APT|APARTMENT|UNIT|SUITE|STE|ROOM|RM|FL|FLOOR|LOBBY|BLDG|BUILDING)\b|\s+#)\s*[A-Z0-9-]+.*$/i;
+const UNIT_SEGMENT_RE = /^(?:(?:APT|APARTMENT|UNIT|SUITE|STE|ROOM|RM|FL|FLOOR|LOBBY|BLDG|BUILDING|LOWER\s+LEVEL|MEZZANINE|CONCOURSE|BASEMENT|HEARING\s+ROOM|COMMITTEE\s+ROOM|AUDITORIUM)\b|#)|(?:\d{1,2}(?:ST|ND|RD|TH)\s+(?:FLOOR|FL)\b)/i;
+const INLINE_UNIT_RE = /(?:\s*[-–—]\s*(?:\d{1,2}(?:ST|ND|RD|TH)\s+(?:FLOOR|FL)\b|(?:APT|APARTMENT|UNIT|SUITE|STE|ROOM|RM|FL|FLOOR|LOBBY|BLDG|BUILDING|LOWER\s+LEVEL|MEZZANINE|CONCOURSE|BASEMENT|HEARING\s+ROOM|COMMITTEE\s+ROOM|AUDITORIUM)\b).*$)|(?:\s+(?:\d{1,2}(?:ST|ND|RD|TH)\s+(?:FLOOR|FL)\b|(?:APT|APARTMENT|UNIT|SUITE|STE|ROOM|RM|FL|FLOOR|LOBBY|BLDG|BUILDING|LOWER\s+LEVEL|MEZZANINE|CONCOURSE|BASEMENT|HEARING\s+ROOM|COMMITTEE\s+ROOM)\b)|\s+#)\s*[A-Z0-9-]*.*$/i;
+// Bare trailing room/suite token immediately after a recognized street suffix
+// (e.g. "1932 ARTHUR AVENUE 403A" -> "1932 ARTHUR AVENUE"), preserving numbered streets.
+const TRAILING_BARE_UNIT_RE = /\b(STREET|ST|STR|AVENUE|AVE|AV|BOULEVARD|BLVD|ROAD|RD|PLACE|PL|PLAZA|DRIVE|DR|LANE|LN|COURT|CT|TERRACE|TER|PARKWAY|PKWY|BROADWAY)\s+\d{1,4}[A-Z](?:-\d{1,4}[A-Z]?)?\s*$/i;
 const COUNTRY_SEGMENT_RE = /^(?:USA|U\s*S\s*A|U\.S\.A\.?|UNITED STATES(?: OF AMERICA)?)$/i;
 const STATE_SEGMENT_RE = /^(?:NY|NEW YORK)$/i;
 const ZIP_SEGMENT_RE = /^(\d{5})(?:-\d{4})?$/;
@@ -104,8 +107,8 @@ export function houseSortKey(value) {
 function stripLocality(value) {
   let out = value
     .replace(/\b\d{5}(?:-\d{4})?\b/g, " ")
-    .replace(/\b(?:APT|APARTMENT|UNIT|SUITE|STE|FLOOR|FL)\b.*$/g, " ")
-    .replace(/\s+#\s*[A-Z0-9-]+.*$/g, " ")
+    .replace(INLINE_UNIT_RE, " ")
+    .replace(TRAILING_BARE_UNIT_RE, "$1")
     .replace(/\bNY\b\s*$/g, " ")
     .trim();
   out = out.replace(/\b(?:STATEN\s+ISLAND|THE\s+BRONX|BRONX|BROOKLYN|QUEENS|MANHATTAN|NEW\s+YORK(?:\s+CITY)?)\s*$/, " ").trim();
@@ -177,8 +180,11 @@ export function parseAddressQuery(value) {
 
     house = normalizeHouseDisplay(streetMatch[1]);
     // Drop trailing room/unit markers that share the street segment
-    // ("3 Washington Square Village #1A") before street normalization.
-    streetSource = streetMatch[2].replace(INLINE_UNIT_RE, " ").trim();
+    // ("3 Washington Square Village #1A", "1932 Arthur Avenue 403A") before street normalization.
+    streetSource = streetMatch[2]
+      .replace(INLINE_UNIT_RE, " ")
+      .replace(TRAILING_BARE_UNIT_RE, "$1")
+      .trim();
 
     const localityParts = [];
     for (let index = 1; index < segments.length; index += 1) {

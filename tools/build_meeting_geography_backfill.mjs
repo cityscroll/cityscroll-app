@@ -38,6 +38,7 @@ import {
   PARCEL_GEOGRAPHY_MANIFEST_PATH,
   lookupParcelMemberships,
   parcelShardKey,
+  resolveParcelMemberships,
 } from "../site/parcel_geography.mjs";
 import {
   createRecordAddressResolutionCache,
@@ -149,8 +150,7 @@ function buildRunner() {
     membershipProjection,
     communityBoardGeography,
     lookupParcelPoint: (bbl) => {
-      const shard = loadParcelShard(parcelShardKey(bbl));
-      const bundle = lookupParcelMemberships(shard, bbl);
+      const bundle = resolveParcelMemberships(loadParcelShard, bbl);
       if (!bundle) return null;
       return { lat: bundle.lat, lon: bundle.lon };
     },

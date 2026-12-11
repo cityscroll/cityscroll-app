@@ -1636,19 +1636,44 @@
       }
     }
   ],
+  "geography_backfill": {
+    "generation": "gen-dc5d1edd2022-2026-12-11",
+    "built_at": "2026-12-11T14:33:30.695Z",
+    "counts": {
+      "input_rows": 1241,
+      "processed_rows": 1241,
+      "newly_processed": 1241,
+      "resumed_unchanged": 0,
+      "address_bearing_rows": 602,
+      "distinct_address_strings": 227,
+      "by_outcome": {
+        "physical_venue": 433,
+        "subject": 0,
+        "broad_jurisdiction": 348,
+        "virtual": 145,
+        "no_source_address": 189,
+        "unresolved_evidence": 126
+      }
+    },
+    "candidate_input": {
+      "canonical_meeting_count": 1241,
+      "address_bearing_rows": 602,
+      "distinct_address_strings": 227
+    }
+  },
   "representation": "sharded",
   "shard_schema": "cityscroll.shared_meeting_read_model_shard.v1",
   "row_count": 1241,
   "shards": [
     {
       "path": "shared_meeting_read_model/shard-000.json",
-      "bytes": 12559433,
-      "row_count": 984
+      "bytes": 12568199,
+      "row_count": 1005
     },
     {
       "path": "shared_meeting_read_model/shard-001.json",
-      "bytes": 4029687,
-      "row_count": 257
+      "bytes": 3413293,
+      "row_count": 236
     }
   ]
 }

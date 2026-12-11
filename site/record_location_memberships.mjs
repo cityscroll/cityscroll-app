@@ -23,6 +23,7 @@ import {
   PARCEL_MEMBERSHIP_LAYERS,
   lookupParcelMemberships,
   parcelShardKey,
+  resolveParcelMemberships,
 } from "./parcel_geography.mjs";
 
 export const RECORD_LOCATION_MEMBERSHIP_PROJECTION_SCHEMA =
@@ -326,10 +327,7 @@ export function createRecordLocationMembershipProjection({
   function resolveMembershipBundle(bbl) {
     const id = String(bbl || "").trim();
     if (!id) return null;
-    const shardKey = parcelShardKey(id);
-    const shard = loadParcelShard(shardKey);
-    if (!shard) return null;
-    return lookupParcelMemberships(shard, id);
+    return resolveParcelMemberships(loadParcelShard, id);
   }
 
   function projectOneInput(input, { observedAt = null } = {}) {

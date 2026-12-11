@@ -41,7 +41,9 @@ import {
 import {
   PARCEL_GEOGRAPHY_MANIFEST_PATH,
   lookupParcelMemberships,
+  mergeBlockCondoParcelBundles,
   parcelShardKey,
+  resolveParcelMemberships,
 } from "../site/parcel_geography.mjs";
 import {
   createRecordAddressResolutionCache,
@@ -155,7 +157,7 @@ function createProductionRunner() {
     membershipProjection,
     communityBoardGeography: loadJson(COMMUNITY_BOARD_GEOGRAPHY_PATH),
     lookupParcelPoint: (bbl) => {
-      const bundle = lookupParcelMemberships(loadParcelShard(parcelShardKey(bbl)), bbl);
+      const bundle = resolveParcelMemberships(loadParcelShard, bbl);
       return bundle ? { lat: bundle.lat, lon: bundle.lon } : null;
     },
     now: () => "2026-09-24T12:00:00.000Z",
@@ -1192,13 +1194,39 @@ test("neighborhood publication A3/A4 [boundary] host-only and missing-parcel row
   );
 
   const bronxOutcome = result.outcomes.find((row) => row.meeting_id === bronx.meeting_id);
-  assert.notEqual(bronxOutcome.outcome, BACKFILL_OUTCOME.PHYSICAL_VENUE);
+  // Bronx CB6 venue (PAD condo unit BBL 2030511001) now resolves deterministically
+  // through its unique MapPLUTO condo billing lot 2030517501 -> BX0603.
+  assert.equal(bronxOutcome.outcome, BACKFILL_OUTCOME.PHYSICAL_VENUE);
   assert.equal(
-    bronxOutcome.memberships.some((membership) => membership.memberships?.nta2020),
+    bronxOutcome.memberships.find((membership) => membership.role === LOCATION_ROLES.VENUE)?.memberships?.nta2020,
+    "BX0603",
+  );
+  // Boundary invariant: a matched BBL with no parcel bundle (neither exact lot
+  // nor condo billing lot) must still never invent an exact NTA.
+  const emptyParcelProjection = createRecordLocationMembershipProjection({
+    loadParcelShard: () => null,
+    parcelMembershipGeneration: "missing-parcel-test",
+  });
+  const missingParcelRunner = createMeetingGeographyBackfill({
+    addressCache: runner.addressCache,
+    membershipProjection: emptyParcelProjection,
+    communityBoardGeography: loadJson(COMMUNITY_BOARD_GEOGRAPHY_PATH),
+    now: () => "2026-09-30T18:05:00.000Z",
+  });
+  const missingParcelResult = missingParcelRunner.run({
+    rows: [bronx],
+    generation: "test-mn03-missing-parcel-control",
+    sourceGenerationHash: "mn03-missing-parcel-control",
+    observedAt: "2026-09-30T18:05:00.000Z",
+  });
+  const missingParcelOutcome = missingParcelResult.outcomes[0];
+  assert.notEqual(missingParcelOutcome.outcome, BACKFILL_OUTCOME.PHYSICAL_VENUE);
+  assert.equal(
+    missingParcelOutcome.memberships.some((membership) => membership.memberships?.nta2020),
     false,
     "matched BBL without parcel bundle must not invent an exact NTA",
   );
-  // Resolution matched the BBL; parcel projection produced no NTA edge.
+  // Resolution matched the BBL; missing parcel projection classifies cleanly.
   const bronxResolution = runner.addressCache.resolveAddress(bronx.venue.address, {
     assertion: {
       role: LOCATION_ROLES.VENUE,
@@ -1437,4 +1465,141 @@ test("activateMeetingGeographyBackfill prunes superseded refresh-* directories w
   const refreshDirs = readdirSync(trackedDir, { withFileTypes: true })
     .filter((entry) => entry.isDirectory() && entry.name.startsWith("refresh-"));
   assert.ok(refreshDirs.length <= 2, `expected <=2 retained refresh-* dirs, found ${refreshDirs.length}`);
+});
+
+test("Wave 1: condo unit BBLs, floor/suite tokens, and publisher-scoped civic venues resolve deterministically", () => {
+  const runner = createProductionRunner();
+  const cases = [
+    {
+      row: {
+        meeting_id: "meeting:city_record:wave1-55-water",
+        source_system: "city_record",
+        title: "TRS Board Meeting",
+        event_date: "2026-12-17T15:30:00.000",
+        venue: { mode: "hybrid", address: "55 Water Street, New York, NY, 10041" },
+      },
+      expectedNta: "MN0101",
+    },
+    {
+      row: {
+        meeting_id: "meeting:city_record:wave1-120-broadway",
+        source_system: "city_record",
+        title: "CPC Public Hearing",
+        event_date: "2026-12-16T10:00:00.000",
+        venue: { mode: "in-person", address: "120 Broadway, Lower Level, New York, NY, 10271" },
+      },
+      expectedNta: "MN0101",
+    },
+    {
+      row: {
+        meeting_id: "meeting:city_record:wave1-253-broadway",
+        source_system: "city_record",
+        title: "LPC Hearing",
+        event_date: "2026-12-15T09:00:00.000",
+        venue: { mode: "in-person", address: "253 Broadway, 2nd Floor, New York, NY, 10007" },
+      },
+      expectedNta: "MN0102",
+    },
+    {
+      row: {
+        meeting_id: "meeting:community_board:wave1-250-w87",
+        source_system: "community_board",
+        board_id: "manhattan-cb-07",
+        title: "Steering Committee",
+        event_date: "2026-12-15T18:30:00-05:00",
+        venue: { mode: "in-person", address: "250 W 87th St, New York, NY 10024, USA" },
+      },
+      expectedNta: "MN0702",
+    },
+    {
+      row: {
+        meeting_id: "meeting:community_board:wave1-1932-arthur",
+        source_system: "community_board",
+        board_id: "bronx-cb-06",
+        title: "Executive Committee",
+        event_date: "2027-01-06T18:30:00-05:00",
+        venue: { mode: "in-person", address: "1932 Arthur Avenue 403A, Bronx, NY 10457" },
+      },
+      expectedNta: "BX0602",
+    },
+    {
+      row: {
+        meeting_id: "meeting:community_board:wave1-cb3-59e4",
+        source_system: "community_board",
+        board_id: "manhattan-cb-03",
+        title: "Executive Committee",
+        event_date: "2026-12-14T18:30:00-05:00",
+        venue: { mode: "in-person", address: "Community Board 3 Office - 59 East 4th Street" },
+      },
+      expectedNta: "MN0303",
+    },
+    {
+      row: {
+        meeting_id: "meeting:nyc_legistar_events:wave1-city-hall",
+        source_system: "nyc_legistar_events",
+        title: "City Council",
+        event_date: "2026-12-18T13:30:00",
+        venue: { mode: "not-stated", address: "Council Chambers - City Hall", attendance_conflict: true },
+      },
+      expectedNta: "MN0102",
+    },
+    {
+      row: {
+        meeting_id: "meeting:nyc_legistar_events:wave1-250-broadway",
+        source_system: "nyc_legistar_events",
+        title: "Committee on Contracts",
+        event_date: "2027-02-10T10:00:00",
+        venue: { mode: "not-stated", address: "250 Broadway - 8th Floor - Hearing Room 1", attendance_conflict: true },
+      },
+      expectedNta: "MN0102",
+    },
+  ];
+
+  const result = runner.run({
+    rows: cases.map((c) => c.row),
+    generation: "test-wave1-recovery",
+    sourceGenerationHash: "wave1-recovery",
+    observedAt: "2026-12-11T14:30:00.000Z",
+  });
+
+  for (const { row, expectedNta } of cases) {
+    const out = result.outcomes.find((o) => o.meeting_id === row.meeting_id);
+    assert.equal(out?.outcome, BACKFILL_OUTCOME.PHYSICAL_VENUE, `expected physical_venue for ${row.meeting_id}`);
+    const vm = (out.memberships || []).find((m) => m.role === LOCATION_ROLES.VENUE);
+    assert.equal(vm?.memberships?.nta2020, expectedNta, `expected ${expectedNta} for ${row.meeting_id}`);
+    assert.ok(vm?.point?.lat && vm?.point?.lon, `expected lat/lon point for ${row.meeting_id}`);
+  }
+
+  // Negative control: a synthetic split-district condo block marks differing layers
+  // ambiguous_boundary instead of guessing while preserving unanimous layers.
+  const splitMerged = mergeBlockCondoParcelBundles("1009991001", [
+    {
+      bbl: "1009997501",
+      lat: 40.71,
+      lon: -74.0,
+      memberships: {
+        borough: { ids: ["1"], status: "matched", boundaryIds: [] },
+        community_district: { ids: ["M01"], status: "matched", boundaryIds: [] },
+        council_district: { ids: ["1"], status: "matched", boundaryIds: [] },
+        nta2020: { ids: ["MN0101"], status: "matched", boundaryIds: [] },
+        police_precinct: { ids: ["1"], status: "matched", boundaryIds: [] },
+      },
+    },
+    {
+      bbl: "1009997502",
+      lat: 40.7101,
+      lon: -74.0001,
+      memberships: {
+        borough: { ids: ["1"], status: "matched", boundaryIds: [] },
+        community_district: { ids: ["M01"], status: "matched", boundaryIds: [] },
+        council_district: { ids: ["2"], status: "matched", boundaryIds: [] },
+        nta2020: { ids: ["MN0101"], status: "matched", boundaryIds: [] },
+        police_precinct: { ids: ["1"], status: "matched", boundaryIds: [] },
+      },
+    },
+  ]);
+  assert.equal(splitMerged.memberships.nta2020.status, "matched");
+  assert.deepEqual(splitMerged.memberships.nta2020.ids, ["MN0101"]);
+  assert.equal(splitMerged.memberships.council_district.status, "ambiguous_boundary");
+  assert.deepEqual(splitMerged.memberships.council_district.ids, ["1", "2"]);
 });

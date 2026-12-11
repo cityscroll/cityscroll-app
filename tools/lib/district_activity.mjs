@@ -1260,8 +1260,11 @@ export function meetingPlacementsFromRow(row, boundaries, opts = {}) {
       || "no_place_signal";
   }
   // Non-board rows may still carry admitted memberships alongside derivation slots.
+  // An admitted physical parcel membership supersedes a fallback citywide slot so
+  // the same meeting never lands in both citywide and a polygon located_in edge.
   if (additive.length) {
-    return mergeMeetingPlacementSlots([...additive, ...slots]);
+    const localSlots = slots.filter((slot) => !isCitywidePlacement(slot));
+    return mergeMeetingPlacementSlots([...additive, ...localSlots]);
   }
   return slots;
 }

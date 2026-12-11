@@ -332,3 +332,16 @@ test("A4: map island wires the geography address adapter; reads stay shard-scope
   const bare = await geocodeAddressText("810 East 16th Street Brooklyn");
   assert.equal(bare.status, "unknown");
 });
+
+test("A5: condo-unit PAD addresses (55 Water St, 250 W 87th St) resolve via MapPLUTO condo billing lots", async () => {
+  const { resolve } = productionHelpers();
+  const water = await resolve("55 Water Street, New York, NY 10041", { layerData: LAYER_DATA });
+  assert.equal(water.entry.ok, true);
+  assert.equal(water.entry.selection?.geo, "nta2020:MN0101");
+  assertNoEphemeralLeak(water.entry, "55 Water Street");
+
+  const w87 = await resolve("250 W 87th St, New York, NY 10024", { layerData: LAYER_DATA });
+  assert.equal(w87.entry.ok, true);
+  assert.equal(w87.entry.selection?.geo, "nta2020:MN0702");
+  assertNoEphemeralLeak(w87.entry, "250 W 87th St");
+});
