@@ -1,0 +1,25 @@
+{
+  "schema": "cityscroll.affordance-roles.capture.v1",
+  "note": "Textual capture manifest. No image binaries are committed; local captures stay under the ignored .artifacts/ path.",
+  "route": "fixture rendered from the shared grammar primitives with site/brand.css",
+  "surface": "Inspect, navigate and handoff controls rendered side by side, with one shared basis sentence stated once above five rows.",
+  "revision": "4428b38cf9617d18348ce65e9b21417454778178",
+  "runner": "test/functional/affordance_roles.py",
+  "data_vintage": "not applicable: fixture text, no published record",
+  "captures": [
+    {
+      "assertion": "At 1280 by 800 the navigate link is underlined on its destination words only, the inspect pill and handoff chip are not underlined and have different radii, each pill and chip is at least 44px tall, keyboard Tab reaches all three roles with a visible focus outline, and the shared legend appears once for five rows.",
+      "population": "measured",
+      "viewport": {"width": 1280, "height": 800},
+      "route": "fixture",
+      "sha256": "13e923c924d3f2d1f9ca4bccdc3694c2aff08ed2862e5e495c8ac3d1cc9be395"
+    },
+    {
+      "assertion": "At 390 by 844 the same three roles stay distinct with a 54-character publisher domain wrapping inside its chip, no horizontal overflow, and the shared legend still appears once for five rows.",
+      "population": "measured",
+      "viewport": {"width": 390, "height": 844},
+      "route": "fixture",
+      "sha256": "ccaf928515ccea3f73d1cc5ac01e56ed9b21306018d9202c2c949fba87bfd0e0"
+    }
+  ]
+}

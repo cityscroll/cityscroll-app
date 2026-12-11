@@ -1,0 +1,75 @@
+{
+  "schema": "cityscroll.contracts-open-rfp-fold.capture.v1",
+  "note": "Textual capture manifest. No image binaries are committed; local captures stay under the ignored .artifacts/ path. Each viewport is measured against the built site with JavaScript off and on.",
+  "route": "/browse/contracts/",
+  "surface": "Contracts list document. At least three open solicitations sit above the fold with JavaScript off and on, titles read in sentence case, every active filter is a visible chip that clears in one click, and the Housing Authority award selection explains its empty list with no clipped control.",
+  "revision": "5aceb989bcac5638a15c0ac9b149ac0c77675e4f",
+  "runner": "test/functional/contracts_open_rfp_fold.py",
+  "data_vintage": "2026-12-01T17:52:20.728Z",
+  "captures": [
+    {
+      "assertion": "At 1440 by 900 the static document shows at least three Open RFP cards above the fold; the first starts at y=386 and the first six measure 94, 111, 94, 94, 115, 94 px tall; the response is 26042 bytes.",
+      "population": "measured",
+      "mode": "ssr",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "route": "/browse/contracts/",
+      "sha256": "e235a79a810a4e49b32d0586ca91cb5bf1e015fd69b61b101aef1f7897006273"
+    },
+    {
+      "assertion": "At 1440 by 900 the document with the island attached shows at least three Open RFP cards above the fold; the first starts at y=386 and the first six measure 122, 122, 122, 122, 143, 122 px tall; the response is 26042 bytes.",
+      "population": "measured",
+      "mode": "hydrated",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "route": "/browse/contracts/",
+      "sha256": "a1d4f8298c505ed2a08aa8b58be6be70b9ddc31ca85f82207b3177f5bce25506"
+    },
+    {
+      "assertion": "At 390 by 844 the static document first Open RFP card starts at y=699 with no horizontal scroll and no clipped controls.",
+      "population": "measured",
+      "mode": "ssr",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "/browse/contracts/",
+      "sha256": "80573851ea8e9f0f3d8c728875cae90d66efb7d83b6806a0fc3916be78d98fd3"
+    },
+    {
+      "assertion": "At 390 by 844 the document with the island attached first Open RFP card starts at y=699 with no horizontal scroll and no clipped controls.",
+      "population": "measured",
+      "mode": "hydrated",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "/browse/contracts/",
+      "sha256": "80573851ea8e9f0f3d8c728875cae90d66efb7d83b6806a0fc3916be78d98fd3"
+    },
+    {
+      "assertion": "At 1440 by 900 the Housing Authority award selection shows four filter chips, the Agency control reads Housing Authority, no select option is clipped, the empty state links the City Record solicitations and the agency page, and one click on the Industry chip removes only that parameter.",
+      "population": "measured",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "route": "/browse/contracts/?mode=award&ap_agency=Housing+Authority&ap_award_method=COMPETITIVE+SEALED+BIDDING&ap_industry=Goods",
+      "sha256": "3fa3fdc6798f806782b2cf7214ab5d909a918773818ae44d1b40405015ca7468"
+    },
+    {
+      "assertion": "At 390 by 844 the Housing Authority award selection shows four filter chips, the Agency control reads Housing Authority, no select option is clipped, the empty state links the City Record solicitations and the agency page, and one click on the Industry chip removes only that parameter.",
+      "population": "measured",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "/browse/contracts/?mode=award&ap_agency=Housing+Authority&ap_award_method=COMPETITIVE+SEALED+BIDDING&ap_industry=Goods",
+      "sha256": "1b4adb04262011b9eeb30c67225f59807f8191cc38370b7007366854d066c963"
+    }
+  ]
+}
