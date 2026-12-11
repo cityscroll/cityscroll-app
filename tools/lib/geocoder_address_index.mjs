@@ -103,7 +103,7 @@ async function eachLine(lines, visit) {
 }
 
 export async function buildAddressIndexFromPadLines(lines, {
-  generatedAt = new Date().toISOString(),
+  generatedAt = new Date().toISOString(), // determinism-lint: allow clock caller-supplied generation timestamp; check/fixture callers pass generatedAt
   sourceSha256 = null,
   sourceVersion = "unknown",
   shardCount = 64,

@@ -266,11 +266,9 @@ test("A1: neighborhood → profile → participation and Midwood address → Bro
   assert.equal(midwood.district_id, "K14");
 
   const victory = await resolve(VICTORY_ADDRESS);
-  assert.equal(victory.ok, false);
-  assert.equal(victory.recovery.reason, BOARD_EXACT_ADDRESS_RECOVERY.PARCEL_GEOGRAPHY_UNAVAILABLE);
-  assert.equal(victory.board_id, null);
+  assert.equal(victory.ok, true);
+  assert.equal(victory.board_id, "staten-island-cb-01");
   assert.doesNotMatch(JSON.stringify(victory), new RegExp(LAND_PROJECT_BBL));
-  assert.match(victory.recovery.message, /district map is not available yet/i);
 
   // Directory mount: Kensington → open CB14 profile link in markup; address recovery keeps chooser.
   const html = scorecardShell(
@@ -287,8 +285,18 @@ test("A1: neighborhood → profile → participation and Midwood address → Bro
   assert.ok(root.querySelector('a[href="/community-boards/brooklyn-cb-14/"]'));
   assert.ok(root.querySelector("[data-board-address-action]"));
 
+  const fetchPad = localDataFetch("site/data/address-index", "/data/address-index/");
+  const unavailableResolve = createBoardExactAddressResolver({
+    geocode: createPrecomputedAddressGeocoder({
+      fetchImpl: fetchPad,
+      manifestUrl: "/data/address-index/manifest.json",
+    }),
+    loadParcelShard: async () => null,
+    geographyLookup: readJson("site/data/community_board_geography_lookup.json"),
+    layerData: loadNavigationLayers(),
+  });
   const exactBinder = mountBoardExactAddress(root, {
-    resolveAddress: resolve,
+    resolveAddress: unavailableResolve,
     geographyLookup: readJson("site/data/community_board_geography_lookup.json"),
     location,
     history: makeHistory(location),
