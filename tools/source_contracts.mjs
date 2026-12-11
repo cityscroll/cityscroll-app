@@ -589,8 +589,29 @@ export function renderSourceDocument(registry, coverage) {
   ].join("\n");
 }
 
+function retiredR2Paths() {
+  const registryUrl = new URL("../ops/first-class-refresh/r2-data-plane-datasets.json", import.meta.url);
+  if (!existsSync(registryUrl)) return [];
+  try {
+    const reg = JSON.parse(readFileSync(registryUrl, "utf8"));
+    return (reg.datasets || [])
+      .filter((d) => d?.git_commit === false)
+      .flatMap((d) => d.paths || [])
+      .map((p) => String(p).replace(/\/+$/, ""));
+  } catch {
+    return [];
+  }
+}
+
+function isRetiredR2Reference(refPath, prefixes) {
+  const clean = String(refPath || "").replace(/^\.\//, "").replace(/\/+$/, "");
+  const candidates = clean.startsWith("site/") ? [clean] : [clean, `site/${clean}`];
+  return candidates.some((cand) => prefixes.some((prefix) => cand === prefix || cand.startsWith(`${prefix}/`)));
+}
+
 export function verifyCodeReferences(registry) {
   const errors = [];
+  const retiredPrefixes = retiredR2Paths();
   for (const contract of registry.contracts) {
     for (const reference of contract.code_references || []) {
       let source;
@@ -602,6 +623,7 @@ export function verifyCodeReferences(registry) {
           "utf8",
         );
       } catch {
+        if (isRetiredR2Reference(reference.path, retiredPrefixes)) continue;
         errors.push(`${contract.id}: missing code reference ${reference.path}`);
         continue;
       }

@@ -76,10 +76,18 @@
     {
       "dataset_id": "organization-index",
       "tier": "wave2",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/organization_index.json",
         "site/data/organization_index"
+      ],
+      "owner_files": [
+        "site/organization_index_contract.mjs",
+        "tools/build_organization_index.mjs",
+        "tools/lib/organization_index_build.mjs",
+        "tools/lib/organization_index_sources.mjs",
+        "tools/lib/public_payload_integrity.mjs",
+        "tools/private_identifier_scan.mjs"
       ]
     },
     {
@@ -117,17 +125,44 @@
     {
       "dataset_id": "irs-eo-bmf-ny",
       "tier": "wave2b",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/irs_eo_bmf_ny"
+      ],
+      "owner_files": [
+        "entity_resolution/registers/irs_eo_bmf.mjs",
+        "entity_resolution/registers/read_contract.mjs",
+        "ops/first-class-refresh/refresh-warehouse-serve-lookups.mjs",
+        "site/organization_index_contract.mjs",
+        "site/organization_record.mjs",
+        "tools/acquire_irs_eo_bmf.mjs",
+        "tools/build_organization_index.mjs",
+        "tools/build_register_shards.mjs",
+        "tools/lib/public_payload_integrity.mjs",
+        "warehouse/lib/register_lookups.mjs",
+        "warehouse/lib/serve_publish_contract.mjs",
+        "worker/src/organization_search_route.mjs"
       ]
     },
     {
       "dataset_id": "nys-dol-contractor-registry",
       "tier": "wave2b",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/nys_dol_contractor_registry"
+      ],
+      "owner_files": [
+        "entity_resolution/registers/read_contract.mjs",
+        "entity_resolution/registers/table_registers.mjs",
+        "ops/first-class-refresh/refresh-warehouse-serve-lookups.mjs",
+        "site/organization_index_contract.mjs",
+        "site/organization_record.mjs",
+        "tools/build_organization_index.mjs",
+        "tools/build_register_shards.mjs",
+        "tools/lib/public_payload_integrity.mjs",
+        "warehouse/lib/register_lookups.mjs",
+        "warehouse/lib/serve_publish_contract.mjs",
+        "worker/src/organization_search_route.mjs"
       ]
     },
     {
@@ -177,9 +212,14 @@
     {
       "dataset_id": "procurement-browse-rows-population",
       "tier": "wave2b",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/procurement_browse_rows_population"
+      ],
+      "owner_files": [
+        "site/procurement_browse_population_shards.mjs",
+        "tools/build_shared_procurement_read_model.mjs",
+        "tools/measure_working_copy_footprint.py"
       ]
     },
     {
@@ -222,9 +262,22 @@
     {
       "dataset_id": "nyc-sca-prequalified-firms",
       "tier": "wave2b",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/nyc_sca_prequalified_firms"
+      ],
+      "owner_files": [
+        "entity_resolution/registers/read_contract.mjs",
+        "entity_resolution/registers/table_registers.mjs",
+        "ops/first-class-refresh/refresh-warehouse-serve-lookups.mjs",
+        "site/organization_index_contract.mjs",
+        "site/organization_record.mjs",
+        "tools/build_organization_index.mjs",
+        "tools/build_register_shards.mjs",
+        "tools/lib/public_payload_integrity.mjs",
+        "warehouse/lib/register_lookups.mjs",
+        "warehouse/lib/serve_publish_contract.mjs",
+        "worker/src/organization_search_route.mjs"
       ]
     },
     {
@@ -287,9 +340,15 @@
     {
       "dataset_id": "procurement-digest-snapshot",
       "tier": "wave3",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/procurement_digest_snapshot.json"
+      ],
+      "owner_files": [
+        "site/procurement_digest_compile.mjs",
+        "tools/build_shared_procurement_read_model.mjs",
+        "tools/worker_startup_budget.mjs",
+        "worker/src/lib/compile.mjs"
       ]
     },
     {

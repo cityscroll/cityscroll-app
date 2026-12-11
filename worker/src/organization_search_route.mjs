@@ -7,6 +7,7 @@
 // reader calls on an explicit request and merges with withLiveStateRegister (site/organization_record.mjs).
 
 import { corsHeaders, isAllowedRequestOrigin } from "./lib/cors.mjs";
+import { handleDataPlaneRequest } from "./lib/data_plane_origin.mjs";
 import { openOrganizationIndex, searchOrganizations, searchByFacets, entriesFor, ordinalForStem, parseEntityRef, LIMITS } from "../../site/organization_search.mjs";
 import { assembleOrganizationRecord } from "../../site/organization_record.mjs";
 import { MANIFEST_PATH } from "../../site/organization_index_contract.mjs";
@@ -48,6 +49,23 @@ export function pagesReader(fetchImpl = fetch) {
   };
 }
 
+/** R2-first reader when env.DATA_PLANE is bound, falling back to pagesReader(). */
+export function dataPlaneAwareReader(env = {}, fallback = pagesReader()) {
+  if (!env?.DATA_PLANE) return fallback;
+  return async (path) => {
+    const clean = String(path || "").replace(/^\/+/, "");
+    if (clean.startsWith("data/")) {
+      try {
+        const res = await handleDataPlaneRequest(new Request(`${DATA_ORIGIN}${clean}`), env);
+        if (res?.ok) return await res.json();
+      } catch {
+        // Fall through to HTTP origin reader if in-process R2 read is unavailable.
+      }
+    }
+    return fallback(path);
+  };
+}
+
 let isolate = null; // { opened, checkedAt, generation }
 
 /** Open the index once per isolate; re-read the manifest every INDEX_RECHECK_MS and reopen on a new generation. */
@@ -77,7 +95,7 @@ async function committedStateLookup(readFile) {
 }
 
 /** GET /organization-search?q=...&limit=  or  ?programme=&naics6=&naics_sector=&nigp=&borough=&zip= */
-export async function handleOrganizationSearch(request, env = {}, { readFile = env.ORGANIZATION_INDEX_READER || pagesReader(), nowMs } = {}) {
+export async function handleOrganizationSearch(request, env = {}, { readFile = env.ORGANIZATION_INDEX_READER || dataPlaneAwareReader(env), nowMs } = {}) {
   const origin = request.headers.get("Origin") || "";
   const cors = corsHeaders(origin, env, { methods: "GET, OPTIONS" });
   if (!isAllowedRequestOrigin(origin, env)) return json({ ok: false, reason: "origin" }, 403, cors);
@@ -163,7 +181,7 @@ async function registersFor(readFile, entry) {
  * GET /vendor-profile?ref=org:{stem}[#{kind}:{id}] -> cityscroll.organization_record.v1.
  * storedVendorProfile(stem) is the existing KV read of worker/src/vendor_profile.mjs.
  */
-export async function handleOrganizationRecord(request, env = {}, { readFile = env.ORGANIZATION_INDEX_READER || pagesReader(), nowMs, cors = {}, storedVendorProfile } = {}) {
+export async function handleOrganizationRecord(request, env = {}, { readFile = env.ORGANIZATION_INDEX_READER || dataPlaneAwareReader(env), nowMs, cors = {}, storedVendorProfile } = {}) {
   const ref = new URL(request.url).searchParams.get("ref") || "";
   const opened = await organizationIndex(readFile, nowMs);
   const entry = await entryForRef(opened, ref);

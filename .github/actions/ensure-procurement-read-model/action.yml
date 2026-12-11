@@ -36,6 +36,8 @@ runs:
       shell: bash
       run: |
         set -euo pipefail
-        if [ ! -f "${{ inputs.source-dir }}/site/data/shared_procurement_read_model.json" ]; then
+        if [ ! -f "${{ inputs.source-dir }}/site/data/shared_procurement_read_model.json" ] \
+          || [ ! -f "${{ inputs.source-dir }}/site/data/procurement_digest_snapshot.json" ] \
+          || [ ! -f "${{ inputs.source-dir }}/site/data/procurement_browse_rows_population/shard-000.json" ]; then
           node "${{ inputs.source-dir }}/tools/build_shared_procurement_read_model.mjs"
         fi

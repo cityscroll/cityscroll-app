@@ -3,12 +3,12 @@
 // the real SBS and register fixture rows, so the test needs no network and no generated index.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 
 import { vendorStem } from "../entity_resolution/normalizers/vendor_stem.mjs";
 import { vendorStem as siteVendorStem } from "../site/vendor_stem.mjs";
-import { readEngineSources, sbsContributions, registerContributions } from "../tools/lib/organization_index_sources.mjs";
+import { readEngineSources, readSbsDirectory, sbsContributions, registerContributions } from "../tools/lib/organization_index_sources.mjs";
 import { loadOrganizationNameWithholdings, sha256Hex } from "../tools/lib/organization_name_withholding.mjs";
 import { buildIndex, checkFiles } from "../tools/lib/organization_index_build.mjs";
 import { measureTypos } from "../tools/lib/organization_typo_measurement.mjs";
@@ -341,14 +341,28 @@ test("committed organization index withholds one published record name", () => {
   const banned = new Set([sha256Hex(row.vendor_formal_name), sha256Hex(row.name_stem)]);
   assert.equal(rules.some((rule) => rule.field === "vendor_formal_name" && rule.value_sha256 === sha256Hex(row.vendor_formal_name)), true);
   assert.equal(rules.some((rule) => rule.field === "name_stem" && rule.value_sha256 === sha256Hex(row.name_stem)), true);
-  const indexManifest = json("site/data/organization_index.json");
+  let indexManifest;
+  let readIndexDoc;
+  if (existsSync(new URL("site/data/organization_index.json", ROOT))) {
+    indexManifest = json("site/data/organization_index.json");
+    readIndexDoc = (relPath) => json(`site/${relPath}`);
+  } else {
+    const sbs = readSbsDirectory(new URL("site", ROOT).pathname);
+    const derived = buildIndex(sbs.contributions, {
+      built_from: "sbs withholding verification",
+      receipts: { sbs_certified_businesses: sbs.receipt },
+      withheld_published_names: sbs.withheld_published_names || 0,
+    });
+    indexManifest = derived.manifest;
+    readIndexDoc = (relPath) => JSON.parse(derived.files.get(relPath));
+  }
   assert.equal(indexManifest.withheld_published_names, 1);
   assert.deepEqual(indexManifest.notes, [WITHHELD_NOTE]);
   const paths = [indexManifest.stems.path, ...indexManifest.entry_shards.map((shard) => shard.path), ...indexManifest.id_shards.map((shard) => shard.path)];
   let hashHits = 0;
   const flagged = [];
   for (const path of paths) {
-    const doc = json(`site/${path}`);
+    const doc = readIndexDoc(path);
     walkStrings(doc, (value) => { if (banned.has(sha256Hex(value))) hashHits += 1; });
     if (Array.isArray(doc.entries)) for (const candidate of doc.entries) if (candidate.w === 1) flagged.push(candidate);
   }
@@ -364,6 +378,6 @@ test("committed organization index withholds one published record name", () => {
   assert.equal(rendered.includes(row.vendor_formal_name), false);
   assert.equal(rendered.includes(row.name_stem), false);
   for (const bad of PLACEHOLDER_NAMES) assert.equal(rendered.includes(bad), false);
-  const stemRow = json(`site/${indexManifest.stems.path}`).stems.find((candidate) => candidate[0] === `sbs:${account}`);
+  const stemRow = readIndexDoc(indexManifest.stems.path).stems.find((candidate) => candidate[0] === `sbs:${account}`);
   assert.equal(stemRow[2], 1);
 });

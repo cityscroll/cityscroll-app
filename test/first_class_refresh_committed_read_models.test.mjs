@@ -690,8 +690,14 @@ test("a release-group member may stop its Git commits; other derived datasets ma
       "community-board-payment-actuals",
       "dob-cofo-lookup",
       "historical-project-context",
+      "irs-eo-bmf-ny",
       "legal-code",
       "money-award-links",
+      "nyc-sca-prequalified-firms",
+      "nys-dol-contractor-registry",
+      "organization-index",
+      "procurement-browse-rows-population",
+      "procurement-digest-snapshot",
       "procurement-planning-payload",
       "procurement-project-history",
       "procurement-site-evidence",
@@ -712,7 +718,7 @@ test("a release-group member may stop its Git commits; other derived datasets ma
 
   for (const id of [
     "analytics-registered-contracts",
-    "organization-index",
+    "procurement-spine-sources",
     "entity-intelligence-lookup",
     "district-activity",
   ]) {

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, it } from "node:test";
@@ -120,16 +120,27 @@ describe("warehouse serve publish contract", () => {
   });
 
   it("accepts committed register serve artifacts within their age windows", () => {
+    const r2Reg = JSON.parse(readFileSync(join(ROOT, "ops/first-class-refresh/r2-data-plane-datasets.json"), "utf8"));
+    const retiredPaths = new Set(
+      (r2Reg.datasets || []).filter((d) => d.git_commit === false).flatMap((d) => d.paths || []),
+    );
     for (const id of [
       "irs_eo_bmf_ny",
       "nys_dol_contractor_registry",
       "nyc_sca_prequalified_firms",
       "dos_entities",
     ]) {
-      const site = JSON.parse(
-        readFileSync(join(ROOT, "site/data", COMMITTED_CANONICAL_SERVES[id]), "utf8"),
-      );
+      const relPath = `site/data/${COMMITTED_CANONICAL_SERVES[id]}`;
+      const absPath = join(ROOT, relPath);
       const contract = SERVE_LOOKUP_CONTRACTS[id];
+      if (!existsSync(absPath)) {
+        const retired = [...retiredPaths].some((p) => relPath === p || relPath.startsWith(`${p}/`));
+        assert.ok(retired, `${relPath} is missing from disk and not retired to R2`);
+        const sample = canaryDoc(contract, "2026-08-20T08:00:00.000Z");
+        assertServePublishLookup(sample, contract, { now: sample[contract.timestamp_field] });
+        continue;
+      }
+      const site = JSON.parse(readFileSync(absPath, "utf8"));
       const stamp = site[contract.timestamp_field] || site.collected_at || site.materialized_at;
       assertServePublishLookup(site, contract, { now: stamp });
     }

@@ -27,7 +27,6 @@ site/data/passport_checkbook_crosswalk.json
 site/data/people_organizations_read_model.json
 site/data/performance-classification-manifest.v1.json
 site/data/person_hub_lookup.json
-site/data/procurement_digest_snapshot.json
 site/data/regulatory_agenda.json
 site/data/rule_versions.json
 site/data/rules_domain_observations.json
