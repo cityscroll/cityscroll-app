@@ -14,7 +14,7 @@ import { readSharedMeetingReadModelDocument } from "./lib/shared_meeting_read_mo
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DEFAULT_OUT = join(ROOT, "worker/.route-read-models");
 const PATHS = {
-  activity: join(ROOT, "worker/src/data/district_activity.json"),
+  activity: join(ROOT, "site/data/district_activity.json"),
   activitySite: join(ROOT, "site/data/district_activity.json"),
   meetings: join(ROOT, "site/data/shared_meeting_read_model.json"),
   geography: join(ROOT, "site/data/community_board_geography_lookup.json"),

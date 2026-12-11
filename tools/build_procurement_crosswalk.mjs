@@ -10,7 +10,6 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const INPUT = path.join(ROOT, "site/data/procurement_spine_sources.json");
 const OUTPUTS = [
   path.join(ROOT, "site/data/passport_checkbook_crosswalk.json"),
-  path.join(ROOT, "worker/src/data/passport_checkbook_crosswalk.json"),
 ];
 
 function readInput() {

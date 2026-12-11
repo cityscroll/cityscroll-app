@@ -34,7 +34,6 @@ import { DCAS_VEHICLE_AUCTION_DATASET } from "../site/dcas_vehicle_auctions.mjs"
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT_SITE = join(ROOT, "site/data/property_cross_domain_lookup.json");
-const OUT_WORKER = join(ROOT, "worker/src/data/property_cross_domain_lookup.json");
 const BBL_LOOKUP_PATH = existsSync(join(ROOT, "site/data/zap_bbl_warehouse_lookup.json"))
   ? join(ROOT, "site/data/zap_bbl_warehouse_lookup.json")
   : join(ROOT, "worker/src/data/zap_bbl_warehouse_lookup.json");
@@ -811,11 +810,9 @@ async function main() {
   }
 
   mkdirSync(dirname(OUT_SITE), { recursive: true });
-  mkdirSync(dirname(OUT_WORKER), { recursive: true });
   const text = `${JSON.stringify(out, null, 2)}\n`;
   if (fromLive) publishPropertyObservations(propertyObsDoc);
   writeFileSync(OUT_SITE, text);
-  writeFileSync(OUT_WORKER, text);
   console.log(
     "wrote property cross-domain lookup",
     OUT_SITE,

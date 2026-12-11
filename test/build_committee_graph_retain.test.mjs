@@ -8,13 +8,11 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const GRAPH = "site/data/committee_graph_lookup.json";
-const WORKER_GRAPH = "worker/src/data/committee_graph_lookup.json";
 const RECEIPT = "site/data/committee_graph/verification_receipts/committee_sample_2026-08-12.json";
 const INPUTS = [
   "site/data/person_hub_lookup.json",
   "site/data/official_committee_memberships_lookup.json",
   GRAPH,
-  WORKER_GRAPH,
   RECEIPT,
 ];
 
@@ -43,7 +41,7 @@ const REFUSING_FETCH = "data:text/javascript,"
 test("a refused Legistar sample keeps the last reviewed committee graph and fails the step", () => {
   const dir = disposableRoot();
   try {
-    const before = Object.fromEntries([GRAPH, WORKER_GRAPH, RECEIPT].map((rel) => [rel, readFileSync(path.join(dir, rel), "utf8")]));
+    const before = Object.fromEntries([GRAPH, RECEIPT].map((rel) => [rel, readFileSync(path.join(dir, rel), "utf8")]));
     assert.equal(JSON.parse(before[GRAPH]).publication, "published", "fixture precondition: the committed graph is published");
 
     const run = spawnSync(process.execPath, ["--import", REFUSING_FETCH, path.join(dir, "tools/build_committee_graph.mjs")], {
