@@ -9,6 +9,7 @@
 // through --write.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -147,10 +148,12 @@ export function auditSourceVintage({
   let observationsText = null;
   if (inputs.observationsText !== undefined) {
     observationsText = inputs.observationsText;
-  } else if (!existsSync(paths.observations)) {
-    findings.push("observations-missing");
-  } else {
+  } else if (existsSync(paths.observations)) {
     observationsText = readFileSync(paths.observations, "utf8");
+  } else if (existsSync(`${paths.observations}.gz`)) {
+    observationsText = gunzipSync(readFileSync(`${paths.observations}.gz`)).toString("utf8");
+  } else {
+    findings.push("observations-missing");
   }
 
   if (!manifest || !receipt || observationsText === null) {

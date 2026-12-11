@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import {
+  existsSync,
   mkdtempSync,
   mkdirSync,
   readFileSync,
@@ -11,6 +12,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { test } from "node:test";
+import { gunzipSync } from "node:zlib";
 
 import { loadSourceContracts } from "../tools/source_contracts.mjs";
 import { loadSourceVintageAlternates } from "../tools/source_vintage_alternates.mjs";
@@ -25,13 +27,17 @@ const SOURCE_ID = "ibo-fiscal-history";
 const SOURCE_ROOT = join(ROOT, "warehouse/sources", SOURCE_ID);
 const MANIFEST_PATH = join(SOURCE_ROOT, "source_manifest.json");
 const RECEIPT_PATH = join(SOURCE_ROOT, "materialized/receipt.json");
-const OBSERVATIONS_PATH = join(SOURCE_ROOT, "materialized/observations.jsonl");
+const OBSERVATIONS_PATH = existsSync(join(SOURCE_ROOT, "materialized/observations.jsonl"))
+  ? join(SOURCE_ROOT, "materialized/observations.jsonl")
+  : join(SOURCE_ROOT, "materialized/observations.jsonl.gz");
 const GOLDEN_PATH = join(SOURCE_ROOT, "audit/source_vintage_audit.json");
 const AUDIT_TOOL = join(ROOT, "tools/audit_source_vintage.mjs");
 
 const manifest = JSON.parse(readFileSync(MANIFEST_PATH, "utf8"));
 const receipt = JSON.parse(readFileSync(RECEIPT_PATH, "utf8"));
-const observationsText = readFileSync(OBSERVATIONS_PATH, "utf8");
+const observationsText = OBSERVATIONS_PATH.endsWith(".gz")
+  ? gunzipSync(readFileSync(OBSERVATIONS_PATH)).toString("utf8")
+  : readFileSync(OBSERVATIONS_PATH, "utf8");
 const alternates = loadSourceVintageAlternates();
 const contracts = loadSourceContracts();
 const healthObservations = JSON.parse(readFileSync(join(ROOT, "site/data/source_health_observations.json"), "utf8"));

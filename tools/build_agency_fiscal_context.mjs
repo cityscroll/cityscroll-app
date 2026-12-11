@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildAgencyFiscalContext, AGENCY_FISCAL_CONTEXT_URL } from "../site/agency_fiscal_context.mjs";
@@ -15,7 +16,10 @@ const CONTRACTS = join(ROOT, "site/data/analytics_registered_contracts.json");
 const PAYMENTS = join(ROOT, "site/data/analytics_payments.json");
 
 function readJson(path) { return JSON.parse(readFileSync(path, "utf8")); }
-function readJsonl(path) { return readFileSync(path, "utf8").trim().split("\n").filter(Boolean).map(JSON.parse); }
+function readJsonl(path) {
+  const text = existsSync(path) ? readFileSync(path, "utf8") : gunzipSync(readFileSync(`${path}.gz`)).toString("utf8");
+  return text.trim().split("\n").filter(Boolean).map(JSON.parse);
+}
 
 export function build() {
   const fiscalRows = readJsonl(FISCAL_ROWS);
