@@ -352,9 +352,13 @@ async function mergeCompletedSummary(env, run, items, now, contentRedlines) {
     }
     const publicSummary = { ...merged };
     delete publicSummary._rendered_previews;
-    // Ownership CAS: accept when this rebuild still owns the day's STARTED
-    // handoff and no other finalization has landed. Whole-JSON equality rejects
-    // legitimate post-base stamps (hold, freshness, rebuild_queued fields).
+    // Ownership + optimistic CAS:
+    // - For an in-flight STARTED handoff, accept when this rebuild still owns
+    //   the day and no other finalization has landed (whole-JSON equality would
+    //   reject legitimate post-base hold/freshness/queue stamps).
+    // - For an already-finalized day (e.g. DEGRADED_UPSTREAM from a watch SODA
+    //   timeout, NEEDS_ATTENTION, or READY), accept when summary_json still
+    //   matches the rebuild's base snapshot so concurrent revisions are fenced.
     const writeSummary = run.notice_freshness_json
       ? env.DB.prepare(`UPDATE digest_shadow_runs SET ran_at = ?, status = ?, digest_count = ?,
           total_items = ?, summary_json = ? WHERE run_day = ?
@@ -367,11 +371,13 @@ async function mergeCompletedSummary(env, run, items, now, contentRedlines) {
       ON CONFLICT(run_day) DO UPDATE SET ran_at = excluded.ran_at, status = excluded.status,
       digest_count = excluded.digest_count, total_items = excluded.total_items,
       summary_json = excluded.summary_json
-      WHERE digest_shadow_runs.status = 'STARTED'
-        AND json_extract(digest_shadow_runs.summary_json, '$.rebuild_run_id') = ?
-        AND json_extract(digest_shadow_runs.summary_json, '$.rebuild_finalization_id') IS NULL`)
+      WHERE (digest_shadow_runs.status = 'STARTED'
+          AND json_extract(digest_shadow_runs.summary_json, '$.rebuild_run_id') = ?
+          AND json_extract(digest_shadow_runs.summary_json, '$.rebuild_finalization_id') IS NULL)
+        OR (digest_shadow_runs.status != 'STARTED'
+          AND digest_shadow_runs.summary_json = ?)`)
       .bind(run.run_day, merged.ran_at, merged.status, merged.digest_count, merged.total_items,
-        json(publicSummary), run.run_id);
+        json(publicSummary), run.run_id, run.base_summary_json);
     const statements = [writeSummary];
     statements.push(env.DB.prepare(`DELETE FROM digest_shadow_previews WHERE run_day = ?
       AND EXISTS (SELECT 1 FROM digest_shadow_runs WHERE run_day = ?
