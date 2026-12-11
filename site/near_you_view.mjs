@@ -39,6 +39,7 @@ import {
   renderCivicDocumentAssets,
   renderCivicDocumentMast,
 } from "./civic_document_chrome.mjs";
+import { renderAskWithAiLink } from "./ai_discovery.mjs";
 import {
   buildPlaceLocalConstellation,
   councilDistrictsIntersectingCommunity,
@@ -2028,7 +2029,7 @@ export function renderNearYouDocument(view, options = {}) {
 <body><a class="skip" href="#main">Skip to content</a>
 ${renderCivicDocumentMast({ current: "near-you", siteBase: view.siteBase, scope: view.scope, surfaceClass: "near-mast" })}
 ${body}
-<footer class="near-footer">Counts and place names come from the listed public records. Check each record with the linked official source.</footer>
+<footer class="near-footer">Counts and place names come from the listed public records. Check each record with the linked official source. <a href="/guide/">Guide</a> · ${renderAskWithAiLink()}.</footer>
 <script type="module" src="${esc(prefix)}legacy_hash_forward.mjs"></script>
 <script type="module" src="${esc(prefix)}analytics.js?v=1.4.0"></script>
 <script type="module" src="${esc(prefix)}app/walk-entry.mjs"></script>

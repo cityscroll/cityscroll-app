@@ -69,14 +69,11 @@ export function renderCivicDocumentMast({ current, siteBase = "", surfaceClass =
     ["near-you", "Near you"],
     ["following", "Following"],
     ["browse", "Browse"],
-    ["guide", "Guide"],
   ].map(([route, label]) => {
     const raw = `${base}/${route}/`;
-    // The guide is not a scoped product surface; carrying a place query would
-    // look like a filter it does not apply.
-    const href = route === "guide" ? raw : appendPlaceContextToHref(raw, context);
+    const href = appendPlaceContextToHref(raw, context);
     return `<a${current === route ? ' aria-current="page"' : ""} href="${esc(href)}">${esc(translate(label))}</a>`;
-  }).join(" ") + " " + renderAskWithAiLink({ translate });
+  }).join(" ");
   const classes = classNames("document-mast", surfaceClass);
   return `<header class="${esc(classes)}"><div class="document-mast-inner">
     <a class="document-brand brand-lockup home" href="${esc(home)}" aria-label="${esc(translate("CityScroll home"))}">${brandMark()}<span>CityScroll</span></a>
@@ -174,7 +171,7 @@ export function renderNodeFooter({
   extraClass = "",
   translate = value => value,
 } = {}) {
-  return `<footer class="${esc(classNames("node-footer", extraClass))}">${esc(translate(text))} <a href="${esc(guideHref)}">${esc(translate("Guide"))}</a>. <a href="${esc(aboutHref)}">${esc(translate("About the data"))}</a>.</footer>`;
+  return `<footer class="${esc(classNames("node-footer", extraClass))}">${esc(translate(text))} <a href="${esc(guideHref)}">${esc(translate("Guide"))}</a> · ${renderAskWithAiLink({ translate })} · <a href="${esc(aboutHref)}">${esc(translate("About the data"))}</a>.</footer>`;
 }
 
 /**

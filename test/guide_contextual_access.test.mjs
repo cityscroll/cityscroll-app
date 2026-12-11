@@ -71,36 +71,32 @@ test("an unknown help topic fails closed rather than inventing a destination", (
   assert.throws(() => renderGuideHelpLink("not-a-topic"), /unknown guide help topic/);
 });
 
-test("shared document mast and footer offer Guide next to the existing product routes", () => {
+test("shared document mast stays timeline-and-action focused while footer carries Guide and Ask with AI", () => {
   const mast = renderCivicDocumentMast({ current: "browse" });
   assert.deepEqual(primaryNavHrefs(mast), [
     "/now/",
     "/near-you/",
     "/following/",
     "/browse/",
-    GUIDE_HOME_HREF,
-    "/use-with-ai/",
   ]);
   assert.match(mast, /<a aria-current="page" href="\/browse\/">Browse<\/a>/);
-  assert.match(mast, /<a href="\/guide\/">Guide<\/a>/);
-
-  const onGuide = renderCivicDocumentMast({ current: "guide" });
-  assert.match(onGuide, /<a aria-current="page" href="\/guide\/">Guide<\/a>/);
+  assert.doesNotMatch(mast, /href="\/guide\/"/);
+  assert.doesNotMatch(mast, /href="\/use-with-ai\/"/);
 
   const footer = renderNodeFooter();
   assert.match(footer, /<a href="\/guide\/">Guide<\/a>/);
+  assert.match(footer, /<a class="ask-with-ai-link" href="\/use-with-ai\/">Ask with AI<\/a>/);
   assert.match(footer, /<a href="\/about.html">About the data<\/a>/);
   assert.doesNotMatch(footer, /changelog/i);
 });
 
-test("Guide in the mast does not inherit a Near You place query", () => {
+test("Near You place query carries across timeline-and-action primary routes without adding Guide", () => {
   const mast = renderCivicDocumentMast({
     current: "near-you",
     scope: scopeFromRouteHash("#map?level=community_district&id=M03&parent=Manhattan&lens=meetings"),
   });
   assert.match(mast, /href="\/browse\/\?boro=Manhattan&amp;cd=M03"/);
-  assert.match(mast, /href="\/guide\/"/);
-  assert.doesNotMatch(mast, /href="\/guide\/\?/);
+  assert.doesNotMatch(mast, /href="\/guide\/"/);
 });
 
 test("the homepage and search document expose Guide in primary navigation and the footer", () => {
@@ -117,7 +113,7 @@ test("Following offers one help link for creating a watch, with no watch credent
   const html = renderFollowingDocument(buildFollowingViewModel({}));
   assert.equal(helpCount(html, "following"), 1);
   assert.match(html, /How to follow a search/);
-  assert.ok(primaryNavHrefs(html).includes(GUIDE_HOME_HREF));
+  assert.equal(primaryNavHrefs(html).includes(GUIDE_HOME_HREF), false);
   assert.match(html, /<a href="\/guide\/">Guide<\/a>/);
   assert.doesNotMatch(html, /\/guide\/[^"]*\?(?:[^"]*(?:token|session|email)=)/i);
 });
@@ -149,12 +145,13 @@ test("calendar handoff, connection evidence, as-of, and empty collections each g
   assert.equal(helpCount(renderGuideHelpLink("emptyCollection"), "emptyCollection"), 1);
 });
 
-test("guide documents mark Guide current and still link About", () => {
+test("guide documents keep timeline-and-action primary nav and link Guide, Ask with AI, and About in footer", () => {
   const { home: homeSource, articles } = loadGuide();
   const html = renderGuideHome(homeSource, articles);
-  assert.match(html, /<a aria-current="page" href="\/guide\/">Guide<\/a>/);
+  assert.deepEqual(primaryNavHrefs(html), ["/now/", "/near-you/", "/following/", "/browse/"]);
   assert.match(html, /<a href="\/about.html">About the data<\/a>/);
   assert.match(html, /<a href="\/guide\/">Guide<\/a>/);
+  assert.match(html, /class="ask-with-ai-link"/);
 });
 
 test("About keeps identity, independence, team, accessibility, feedback, and the cited anchors", () => {
