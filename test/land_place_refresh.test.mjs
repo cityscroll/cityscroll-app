@@ -47,6 +47,7 @@ import {
   PARCEL_GEOGRAPHY_MANIFEST_PATH,
   parcelShardKey,
 } from "../site/parcel_geography.mjs";
+import { resolveGeographyDir } from "./helpers/geography_fixture_dir.mjs";
 import {
   buildLandPlaceRefreshAdapters,
   runLandPlaceRefresh,
@@ -56,9 +57,9 @@ import { withTempDir } from "../tools/lib/with_temp_dir.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CATALOG = path.join(ROOT, LAND_PROJECT_CATALOG_PATH);
 const BBL_INDEX = path.join(ROOT, LAND_PLACE_BBL_INDEX_PATH);
-const PARCEL_MANIFEST = path.join(ROOT, PARCEL_GEOGRAPHY_MANIFEST_PATH);
-const PARCEL_DIR = path.join(ROOT, "site/data/parcel-geography");
-const ADDRESS_MANIFEST = path.join(ROOT, "site/data/address-index/manifest.json");
+const PARCEL_DIR = resolveGeographyDir(ROOT, "parcel-geography");
+const PARCEL_MANIFEST = path.join(PARCEL_DIR, "manifest.json");
+const ADDRESS_MANIFEST = path.join(resolveGeographyDir(ROOT, "address-index"), "manifest.json");
 
 // A refresh-sensitive specimen picker: rather than pinning a literal project
 // id that a later refresh's catalog churn can retire, this resolves to the

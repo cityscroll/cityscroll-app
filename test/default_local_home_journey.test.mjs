@@ -56,6 +56,7 @@ import {
   NEAR_YOU_MANIFEST_KEY,
 } from "../worker/src/lib/route_read_model_kv.mjs";
 import { readSharedMeetingReadModelDocument } from "../tools/lib/shared_meeting_read_model_io.mjs";
+import { resolveGeographyRelDir } from "./helpers/geography_fixture_dir.mjs";
 
 const ROOT = process.cwd();
 const EVIDENCE_DIR = join(ROOT, "docs/evidence/default-local-home-journey");
@@ -114,8 +115,8 @@ function localDataFetch(rootDir, urlPrefix) {
 }
 
 function productionAddressResolver() {
-  const pad = localDataFetch("site/data/address-index", "/data/address-index/");
-  const parcel = localDataFetch("site/data/parcel-geography", "/data/parcel-geography/");
+  const pad = localDataFetch(resolveGeographyRelDir(ROOT, "address-index"), "/data/address-index/");
+  const parcel = localDataFetch(resolveGeographyRelDir(ROOT, "parcel-geography"), "/data/parcel-geography/");
   const geocode = createPrecomputedAddressGeocoder({
     fetchImpl: pad.fetchImpl,
     manifestUrl: "/data/address-index/manifest.json",

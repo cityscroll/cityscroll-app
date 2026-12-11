@@ -291,17 +291,51 @@
     {
       "dataset_id": "parcel-geography",
       "tier": "wave3",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/parcel-geography"
+      ],
+      "owner_files": [
+        "site/app/map.mjs",
+        "site/geography_address_entry.mjs",
+        "site/geography_navigation_entry.mjs",
+        "site/home_local_entry.mjs",
+        "site/land_place_membership.mjs",
+        "site/parcel_geography.mjs",
+        "site/record_location_memberships.mjs",
+        "tools/address_geography_refresh.mjs",
+        "tools/build_citywide_parcel_points.mjs",
+        "tools/build_land_place_membership.mjs",
+        "tools/build_meeting_geography_backfill.mjs",
+        "tools/build_parcel_memberships.mjs",
+        "tools/build_worker_route_read_models.mjs",
+        "tools/capture_address_entry_parcel_geography.py",
+        "tools/land_place_refresh.mjs",
+        "tools/lib/citywide_parcel_points.mjs",
+        "tools/lib/open_notice_work_site_resolver.mjs",
+        "tools/lib/parcel_membership_materialization.mjs"
       ]
     },
     {
       "dataset_id": "address-index",
       "tier": "wave3",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/address-index"
+      ],
+      "owner_files": [
+        "ops/address-index-refresh/rebuild-dependent-geography.mjs",
+        "site/precomputed_address_geocoder.mjs",
+        "site/record_address_resolution_cache.mjs",
+        "tools/address_geography_refresh.mjs",
+        "tools/build_citywide_parcel_points.mjs",
+        "tools/build_geocoder_address_index.mjs",
+        "tools/build_meeting_geography_backfill.mjs",
+        "tools/build_procurement_site_evidence.mjs",
+        "tools/capture_address_entry_parcel_geography.py",
+        "tools/land_place_refresh.mjs",
+        "tools/lib/citywide_parcel_points.mjs",
+        "tools/lib/open_notice_work_site_resolver.mjs"
       ]
     },
     {

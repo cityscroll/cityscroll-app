@@ -242,6 +242,26 @@ async function main() {
     return;
   }
 
+  if (!args.fixtureDir && !existsSync(args.parcelManifestPath)) {
+    const r2Path = path.join(ROOT, "ops/first-class-refresh/r2-data-plane-datasets.json");
+    const retired = existsSync(r2Path) && JSON.parse(readFileSync(r2Path, "utf8"))
+      .datasets?.some((d) => d.dataset_id === "parcel-geography" && d.git_commit === false);
+    const active = retired ? loadActiveLandPlaceGeneration(args.publicDir) : null;
+    if (retired && active?.pointer?.active_generation) {
+      console.log(JSON.stringify({
+        status: "unchanged",
+        ok: true,
+        active_generation: active.pointer.active_generation,
+        previous_active_generation: active.pointer.active_generation,
+        project_count: active.index?.project_count || null,
+        reasons: ["parcel_geography_retired_to_r2"],
+        failed_at: null,
+        source_dates: active.index?.source_dates || null,
+      }));
+      return;
+    }
+  }
+
   const result = runLandPlaceRefresh(args);
   const summary = {
     status: result.status,

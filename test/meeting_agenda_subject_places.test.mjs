@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { resolveGeographyRelDir } from "./helpers/geography_fixture_dir.mjs";
 
 import {
   parseHtmlPdfSource,
@@ -58,8 +59,9 @@ function materialize(record) {
 function resolvePad(address) {
   const query = parseAddressQuery(address);
   assert.ok(query?.street, `PAD parse must yield a street for ${address}`);
+  const addrDir = resolveGeographyRelDir(process.cwd(), "address-index");
   const shard = JSON.parse(
-    readFileSync(new URL(`../site/data/address-index/${addressShardKey(query.street)}.json`, import.meta.url), "utf8"),
+    readFileSync(new URL(`../${addrDir}/${addressShardKey(query.street)}.json`, import.meta.url), "utf8"),
   );
   return resolveAddressFromShard(query, shard);
 }

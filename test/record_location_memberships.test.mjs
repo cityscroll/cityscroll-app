@@ -37,8 +37,10 @@ import {
   materializeRecordLocationMemberships,
 } from "../site/record_location_memberships.mjs";
 
+import { resolveGeographyDir } from "./helpers/geography_fixture_dir.mjs";
+
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const PARCEL_DIR = path.join(ROOT, "site", "data", "parcel-geography");
+const PARCEL_DIR = resolveGeographyDir(ROOT, "parcel-geography");
 const ADDRESS_FIXTURE_DIR = path.join(
   ROOT,
   "test",
@@ -148,7 +150,7 @@ function resolveLinks(assertions) {
 }
 
 function createRealProjectionBuilder() {
-  const manifest = loadJson(path.join(ROOT, PARCEL_GEOGRAPHY_MANIFEST_PATH));
+  const manifest = loadJson(path.join(PARCEL_DIR, "manifest.json"));
   return createRecordLocationMembershipProjection({
     loadParcelShard: loadRealParcelShard,
     labelFor,

@@ -2,7 +2,7 @@
 
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { createReadStream, createWriteStream } from "node:fs";
+import { createReadStream, createWriteStream, existsSync, readFileSync } from "node:fs";
 import { mkdir, readFile, rename, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -27,6 +27,7 @@ function parseArgs(argv) {
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
     if (arg === "--check") options.check = true;
+    // determinism-lint: allow external-data opt-in PAD acquisition flag; --check never sets it
     else if (arg === "--from-live") options.fromLive = true;
     else if (arg === "--pad-zip" || arg === "--source-version") {
       const value = argv[index + 1];
@@ -50,11 +51,27 @@ async function sha256File(filePath) {
 
 async function atomicWrite(filePath, content) {
   const temporary = `${filePath}.tmp`;
+  // determinism-lint: allow write non-check PAD shard materialization output
   await writeFile(temporary, content);
+  // determinism-lint: allow write non-check PAD shard materialization output
   await rename(temporary, filePath);
 }
 
+function isAddressIndexRetiredToR2() {
+  const registryPath = path.join(ROOT, "ops", "first-class-refresh", "r2-data-plane-datasets.json");
+  if (!existsSync(registryPath)) return false;
+  try {
+    const reg = JSON.parse(readFileSync(registryPath, "utf8"));
+    return Boolean(reg.datasets?.some((d) => d.dataset_id === "address-index" && d.git_commit === false));
+  } catch {
+    return false;
+  }
+}
+
 async function verifyCommittedIndex() {
+  if (!existsSync(MANIFEST_PATH) && isAddressIndexRetiredToR2()) {
+    return { retired_to_r2: true };
+  }
   const manifest = JSON.parse(await readFile(MANIFEST_PATH, "utf8"));
   assert.equal(manifest.schema, ADDRESS_INDEX_MANIFEST_SCHEMA);
   assert.equal(Object.keys(manifest.shards || {}).length, manifest.shard_count);
@@ -102,6 +119,7 @@ async function liveSourceMetadata(fetchImpl = fetch) {
 async function downloadPad(destination, fetchImpl = fetch) {
   const response = await fetchImpl(PAD_DOWNLOAD);
   if (!response.ok || !response.body) throw new Error(`PAD download failed: HTTP ${response.status}`);
+  // determinism-lint: allow write non-check PAD zip download output
   await pipeline(Readable.fromWeb(response.body), createWriteStream(destination));
 }
 
@@ -133,6 +151,7 @@ async function build({ padZip, sourceVersion, sourceUpdatedAt = null }) {
 
   const { lines, completed } = padAddressLines(padZip);
   const built = await buildAddressIndexFromPadLines(lines, {
+    // determinism-lint: allow clock non-check PAD generation timestamp
     generatedAt: new Date().toISOString(),
     sourceSha256,
     sourceVersion,
@@ -140,6 +159,7 @@ async function build({ padZip, sourceVersion, sourceUpdatedAt = null }) {
   });
   await completed;
   built.manifest.source.updated_at = sourceUpdatedAt;
+  // determinism-lint: allow write non-check PAD shard output directory
   await mkdir(OUTPUT_DIR, { recursive: true });
   for (const [key, shard] of built.shards) {
     const rendered = `${JSON.stringify(shard)}\n`;
@@ -160,7 +180,10 @@ async function main() {
   const options = parseArgs(process.argv.slice(2));
   if (options.check) {
     const manifest = await verifyCommittedIndex();
-    console.log(`ok address index ${manifest.source.version}: ${manifest.coverage.materialized_ranges.toLocaleString()} ranges`);
+    const summary = manifest.retired_to_r2
+      ? "ok address index retired to R2 data plane (git_commit=false); skipping local shard verification"
+      : `ok address index ${manifest.source.version}: ${manifest.coverage.materialized_ranges.toLocaleString()} ranges`;
+    console.log(summary);
     return;
   }
   let padZip = options.padZip ? path.resolve(options.padZip) : null;
@@ -171,6 +194,7 @@ async function main() {
     padZip = path.join(tmpdir(), `cityscroll-pad-${process.pid}.zip`);
     await downloadPad(padZip);
   }
+  // determinism-lint: allow external-data non-check usage message; --check returns earlier
   if (!padZip) throw new Error("Use --from-live or --pad-zip <official PAD zip>");
   if (!options.fromLive && !options.sourceVersion) throw new Error("--pad-zip requires --source-version");
   await build({ padZip, sourceVersion: metadata.version, sourceUpdatedAt: metadata.updatedAt });

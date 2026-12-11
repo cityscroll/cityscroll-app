@@ -99,7 +99,9 @@ const crosswalkShardMeta = (crosswalkManifest.shards || []).find(
 const crosswalkRows = crosswalkShardMeta?.path
   ? readJson(crosswalkShardMeta.path).rows || []
   : [];
-const parcelManifest = readJson("site/data/parcel-geography/manifest.json");
+import { resolveGeographyDir, resolveGeographyRelDir } from "./helpers/geography_fixture_dir.mjs";
+const parcelRelDir = resolveGeographyRelDir(ROOT, "parcel-geography");
+const parcelManifest = readJson(`${parcelRelDir}/manifest.json`);
 
 function kensingtonScope() {
   return scopeFromNearYouUrl(KENSINGTON_ROUTE);
@@ -294,7 +296,7 @@ test("A2 [outcome] inspect, detail, and Back retain Kensington; exact and broade
 test("A3 [boundary] CB14 parcels stay out of exact BK1203; K07 does not preview; broader failure preserves exact", async () => {
   void parcelManifest;
   for (const bbl of CB14_PARCELS) {
-    const shardPath = join(ROOT, "site/data/parcel-geography", `${parcelShardKey(bbl)}.json`);
+    const shardPath = join(resolveGeographyDir(ROOT, "parcel-geography"), `${parcelShardKey(bbl)}.json`);
     assert.ok(existsSync(shardPath), `shard for ${bbl} must exist`);
     const shard = JSON.parse(readFileSync(shardPath, "utf8"));
     const membership = lookupParcelMemberships(shard, bbl);

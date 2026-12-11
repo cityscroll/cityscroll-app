@@ -685,6 +685,7 @@ test("a release-group member may stop its Git commits; other derived datasets ma
   assert.deepEqual(
     live.datasets.filter((dataset) => dataset.git_commit === false).map((dataset) => dataset.dataset_id).sort(),
     [
+      "address-index",
       "analytics-first-payment-timing",
       "award-registration-dwell-observations",
       "community-board-payment-actuals",
@@ -696,6 +697,7 @@ test("a release-group member may stop its Git commits; other derived datasets ma
       "nyc-sca-prequalified-firms",
       "nys-dol-contractor-registry",
       "organization-index",
+      "parcel-geography",
       "procurement-browse-rows-population",
       "procurement-digest-snapshot",
       "procurement-planning-payload",

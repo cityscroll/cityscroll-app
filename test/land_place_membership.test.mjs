@@ -38,6 +38,7 @@ import {
 } from "../site/parcel_geography.mjs";
 import { buildLandPlaceMembershipFromRepo } from "../tools/build_land_place_membership.mjs";
 import { withTempDir } from "../tools/lib/with_temp_dir.mjs";
+import { resolveGeographyDir } from "./helpers/geography_fixture_dir.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CATALOG_PATH = join(ROOT, "site/data/land_project_catalog.json");
@@ -299,17 +300,18 @@ describe("land_place_membership", () => {
           cc_district: "1",
         },
       ]);
+      const parcelDir = resolveGeographyDir(ROOT, "parcel-geography");
       const parcelByKey = new Map();
       for (const bbl of expectedValid) {
         const key = parcelShardKey(bbl);
-        const realShard = readJson(join(ROOT, "site/data/parcel-geography", `${key}.json`));
+        const realShard = readJson(join(parcelDir, `${key}.json`));
         parcelByKey.set(key, realShard);
       }
       const rebuilt = buildLandPlaceMembership({
         catalog,
         bblIndex: duped,
         loadParcelShard: (key) => parcelByKey.get(key) || null,
-        parcelManifest: readJson(join(ROOT, "site/data/parcel-geography/manifest.json")),
+        parcelManifest: readJson(join(parcelDir, "manifest.json")),
       });
       const rebuiltEntry = rebuilt.index.by_project[projectId];
       assert.equal(rebuiltEntry.valid_bbl_count, expectedValid.length);
@@ -456,17 +458,18 @@ describe("land_place_membership", () => {
         { project_id: "MISSINGSHARD", bbls: ["4010000001"] },
       ]);
 
+      const parcelDir = resolveGeographyDir(ROOT, "parcel-geography");
       const needed = new Set([...westBbls, ...dewittBbls, ...fdnyBbls].map((bbl) => parcelShardKey(bbl)));
       const shardCache = new Map();
       for (const key of needed) {
-        shardCache.set(key, readJson(join(ROOT, "site/data/parcel-geography", `${key}.json`)));
+        shardCache.set(key, readJson(join(parcelDir, `${key}.json`)));
       }
 
       const built = buildLandPlaceMembership({
         catalog,
         bblIndex,
         loadParcelShard: (key) => shardCache.get(key) || null,
-        parcelManifest: readJson(join(ROOT, "site/data/parcel-geography/manifest.json")),
+        parcelManifest: readJson(join(parcelDir, "manifest.json")),
       });
 
       // Same real BBLs/parcel shards as the committed index, so the rebuilt

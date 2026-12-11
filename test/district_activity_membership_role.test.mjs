@@ -26,6 +26,7 @@ import {
   parcelShardKey,
   PARCEL_GEOGRAPHY_MANIFEST_PATH,
 } from "../site/parcel_geography.mjs";
+import { resolveGeographyRelDir } from "./helpers/geography_fixture_dir.mjs";
 import { buildDistrictActivity } from "../tools/lib/district_activity.mjs";
 import {
   NEIGHBORHOOD_PUBLICATION_ANCHORS,
@@ -167,8 +168,10 @@ test("neighborhood publication recovered venue keeps exact NTA venue role distin
   delete row.location_memberships;
   delete row.geography_backfill;
 
-  const addressManifest = loadJsonFile("site/data/address-index/manifest.json");
-  const parcelManifest = loadJsonFile(PARCEL_GEOGRAPHY_MANIFEST_PATH);
+  const addrRelDir = resolveGeographyRelDir(ROOT, "address-index");
+  const parcelRelDir = resolveGeographyRelDir(ROOT, "parcel-geography");
+  const addressManifest = loadJsonFile(`${addrRelDir}/manifest.json`);
+  const parcelManifest = loadJsonFile(`${parcelRelDir}/manifest.json`);
   const shardCache = new Map();
   const loadShard = (dir) => (key) => {
     const cacheKey = `${dir}:${key}`;
@@ -181,16 +184,16 @@ test("neighborhood publication recovered venue keeps exact NTA venue role distin
   const runner = createMeetingGeographyBackfill({
     addressCache: createRecordAddressResolutionCache({
       manifest: addressManifest,
-      loadShard: loadShard("site/data/address-index"),
+      loadShard: loadShard(addrRelDir),
     }),
     membershipProjection: createRecordLocationMembershipProjection({
-      loadParcelShard: loadShard("site/data/parcel-geography"),
+      loadParcelShard: loadShard(parcelRelDir),
       parcelMembershipGeneration: parcelManifest.membership?.generated_at || null,
     }),
     communityBoardGeography: loadJsonFile("site/data/community_board_geography_lookup.json"),
     lookupParcelPoint: (bbl) => {
       const bundle = lookupParcelMemberships(
-        loadShard("site/data/parcel-geography")(parcelShardKey(bbl)),
+        loadShard(parcelRelDir)(parcelShardKey(bbl)),
         bbl,
       );
       return bundle ? { lat: bundle.lat, lon: bundle.lon } : null;

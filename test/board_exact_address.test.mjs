@@ -37,6 +37,7 @@ import {
 import { GEOGRAPHY_NAVIGATION_LAYER_TYPES } from "../site/geography_navigation_capability.mjs";
 import { loadCivicGeographyLayer } from "../site/civic_geography.mjs";
 import { FakeEvent, mountDocument } from "./helpers/preview_dom.mjs";
+import { resolveGeographyRelDir } from "./helpers/geography_fixture_dir.mjs";
 
 const ROOT = process.cwd();
 const MODULE_SOURCE = readFileSync(join(ROOT, "site/board_exact_address.mjs"), "utf8");
@@ -83,8 +84,8 @@ const LAYER_DATA = loadNavigationLayers();
 const GEOGRAPHY_LOOKUP = readJson("site/data/community_board_geography_lookup.json");
 
 function productionResolver() {
-  const pad = localDataFetch("site/data/address-index", "/data/address-index/");
-  const parcel = localDataFetch("site/data/parcel-geography", "/data/parcel-geography/");
+  const pad = localDataFetch(resolveGeographyRelDir(ROOT, "address-index"), "/data/address-index/");
+  const parcel = localDataFetch(resolveGeographyRelDir(ROOT, "parcel-geography"), "/data/parcel-geography/");
   const geocode = createPrecomputedAddressGeocoder({
     fetchImpl: pad.fetchImpl,
     manifestUrl: "/data/address-index/manifest.json",
@@ -436,7 +437,7 @@ test("A5: Victory Boulevard condo unit PAD BBL resolves via MapPLUTO condo billi
 
   // Both the PAD unit shard and condo billing shard are consulted via shard-scoped fetches.
   assert.ok(parcel.requested.some((url) => url.includes("/data/parcel-geography/")));
-  const shard07 = readJson("site/data/parcel-geography/07.json");
+  const shard07 = readJson(`${resolveGeographyRelDir(ROOT, "parcel-geography")}/07.json`);
   assert.equal(Object.hasOwn(shard07.parcels || {}, VICTORY_PAD_BBL), false);
   assert.equal(Object.hasOwn(shard07.parcels || {}, LAND_PROJECT_BBL), false);
 
