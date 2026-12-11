@@ -33,7 +33,7 @@ import {
   validateMutatedDiscovery,
 } from "../site/capability_discovery_contract.mjs";
 import { AFFORDANCE_ACTION_ROLES } from "../site/affordance_grammar.mjs";
-import { renderCivicDocumentMast } from "../site/civic_document_chrome.mjs";
+import { renderCivicDocumentMast, renderNodeFooter } from "../site/civic_document_chrome.mjs";
 import { GUIDE_HELP } from "../site/guide_contextual_links.mjs";
 import { withPinnedClock } from "./helpers/test_clock.mjs";
 import { mountDocument } from "./helpers/preview_dom.mjs";
@@ -403,7 +403,9 @@ test("A1: the published route-family census, not a hand-picked sample, owns ever
   assert.ok(inherited.length > 0, "the census must include generated document families");
   assert.match(read("site/civic_document_chrome.mjs"), /renderAskWithAiLink/);
   const mast = renderCivicDocumentMast({ current: "guide" });
-  assert.equal((mast.match(/class="ask-with-ai-link"/g) || []).length, 1, "shared chrome mounts one secondary Ask with AI entry");
+  assert.equal((mast.match(/class="ask-with-ai-link"/g) || []).length, 0, "primary document nav stays focused on timeline and action");
+  const footer = renderNodeFooter();
+  assert.equal((footer.match(/class="ask-with-ai-link"/g) || []).length, 1, "shared chrome mounts one secondary Ask with AI entry in the footer");
   for (const family of census) {
     if (family.disposition === "justified_omission") {
       assert.ok(family.omission_reason, family.surface_id);

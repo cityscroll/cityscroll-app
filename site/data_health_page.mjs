@@ -16,6 +16,7 @@ import {
   renderCivicDocumentAssets,
   renderCivicDocumentMast,
 } from "./civic_document_chrome.mjs";
+import { renderAskWithAiLink } from "./ai_discovery.mjs";
 
 export const DATA_HEALTH_PATH = "/data-health/";
 export const DATA_HEALTH_TITLE = "Data health";
@@ -597,7 +598,7 @@ ${renderCivicDocumentAssets(assetPrefix)}</head>
 <body class="data-health-body"><a class="skip" href="#main">Skip to content</a>
 ${renderCivicDocumentMast({ siteBase, surfaceClass: "data-health-mast" })}
 ${renderDataHealthBody(view)}
-<footer class="data-health-footer">Check each source at its official page. <a href="/stats.html">Stats</a> · <a href="/about.html">About</a>.</footer>
+<footer class="data-health-footer">Check each source at its official page. <a href="/stats.html">Stats</a> · <a href="/guide/">Guide</a> · ${renderAskWithAiLink()} · <a href="/about.html">About</a>.</footer>
 <script type="module" src="${esc((assetPrefix.endsWith("/") ? assetPrefix : `${assetPrefix}/`))}analytics.js?v=1.4.0"></script>
 </body></html>`.replace(/[ \t]+$/gm, "");
   const cruft = detectNodePageCruft(html);

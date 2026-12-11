@@ -17,6 +17,7 @@ import {
   renderCivicDocumentAssets,
   renderCivicDocumentMast,
 } from "./civic_document_chrome.mjs";
+import { renderAskWithAiLink } from "./ai_discovery.mjs";
 import { renderGuideHelpLink } from "./guide_contextual_links.mjs";
 import { constellationLink, filterChip } from "./affordance_grammar.mjs";
 import {
@@ -1589,7 +1590,7 @@ export function renderFollowingDocument(view, options = {}) {
 <body><a class="skip" href="#main">Skip to content</a>
 ${renderCivicDocumentMast({ current: "following", siteBase, surfaceClass: "following-mast" })}
 ${renderFollowingBody(view)}
-<footer class="following-footer">Check each item at its source. <a href="/guide/">Guide</a>.</footer>
+<footer class="following-footer">Check each item at its source. <a href="/guide/">Guide</a> · ${renderAskWithAiLink()}.</footer>
 <script type="module" src="${esc(prefix)}analytics.js?v=1.4.0"></script>
 <script type="module" src="${esc(prefix)}app/following.mjs"></script></body></html>`.replace(/[ \t]+$/gm, "");
 }

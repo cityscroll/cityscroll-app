@@ -41,7 +41,7 @@
       "scroll_width": 1440,
       "client_width": 1440,
       "inner_width": 1440,
-      "content_height": 3863,
+      "content_height": 4504,
       "overflow": false
     },
     "mobile": {
@@ -52,13 +52,13 @@
       "scroll_width": 390,
       "client_width": 390,
       "inner_width": 390,
-      "content_height": 4789,
+      "content_height": 5439,
       "overflow": false
     },
     "keyboard": {
-      "visible_native_links": 30,
+      "visible_native_links": 29,
       "negative_tabindex": 0,
-      "reachable_links": 30,
+      "reachable_links": 29,
       "named_destinations": {
         "expected_destinations": [
           "/agencies/homeless-services/",
@@ -70,16 +70,16 @@
           "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT107120258801626"
         ],
         "reached_in_tab_order": [
-          "/notices/20240829105",
           "/agencies/homeless-services/",
           "/vendors/BHRAGS%20HOME%20CARE/",
+          "/notices/20240829105",
           "/search/?q=CT107120258801626",
           "/search/?q=07124E0044001",
           "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT107120258801626",
           "https://a0333-passportpublic.nyc.gov/contracts.html"
         ],
         "missing_destinations": [],
-        "tabs_pressed": 30,
+        "tabs_pressed": 36,
         "disclosures_opened": [
           "Payment source details",
           "Inspect source details"
@@ -193,14 +193,14 @@
           "valid-lang",
           "video-caption"
         ],
-        "nodes_examined": 284,
+        "nodes_examined": 355,
         "violations": [
           {
             "id": "heading-order",
             "impact": "moderate",
             "nodes": [
               [
-                "h4"
+                ".lc-payment-rows-h"
               ]
             ]
           }
@@ -208,15 +208,19 @@
         "passes": [
           {
             "id": "aria-allowed-attr",
-            "nodes": 8
+            "nodes": 18
           },
           {
             "id": "aria-allowed-role",
-            "nodes": 3
+            "nodes": 17
           },
           {
             "id": "aria-conditional-attr",
-            "nodes": 8
+            "nodes": 18
+          },
+          {
+            "id": "aria-deprecated-role",
+            "nodes": 7
           },
           {
             "id": "aria-hidden-body",
@@ -224,23 +228,43 @@
           },
           {
             "id": "aria-hidden-focus",
-            "nodes": 6
+            "nodes": 12
           },
           {
             "id": "aria-prohibited-attr",
-            "nodes": 8
+            "nodes": 18
+          },
+          {
+            "id": "aria-required-attr",
+            "nodes": 7
+          },
+          {
+            "id": "aria-required-children",
+            "nodes": 1
+          },
+          {
+            "id": "aria-required-parent",
+            "nodes": 5
+          },
+          {
+            "id": "aria-roles",
+            "nodes": 7
           },
           {
             "id": "aria-valid-attr-value",
-            "nodes": 8
+            "nodes": 18
           },
           {
             "id": "aria-valid-attr",
-            "nodes": 8
+            "nodes": 18
           },
           {
             "id": "avoid-inline-spacing",
             "nodes": 2
+          },
+          {
+            "id": "button-name",
+            "nodes": 5
           },
           {
             "id": "bypass",
@@ -248,15 +272,15 @@
           },
           {
             "id": "color-contrast",
-            "nodes": 176
+            "nodes": 219
           },
           {
             "id": "definition-list",
-            "nodes": 4
+            "nodes": 5
           },
           {
             "id": "dlitem",
-            "nodes": 50
+            "nodes": 48
           },
           {
             "id": "document-title",
@@ -264,11 +288,11 @@
           },
           {
             "id": "duplicate-id-aria",
-            "nodes": 10
+            "nodes": 22
           },
           {
             "id": "empty-heading",
-            "nodes": 9
+            "nodes": 12
           },
           {
             "id": "empty-table-header",
@@ -276,7 +300,7 @@
           },
           {
             "id": "heading-order",
-            "nodes": 8
+            "nodes": 11
           },
           {
             "id": "html-has-lang",
@@ -316,23 +340,23 @@
           },
           {
             "id": "landmark-unique",
-            "nodes": 9
+            "nodes": 11
           },
           {
             "id": "link-in-text-block",
-            "nodes": 4
+            "nodes": 5
           },
           {
             "id": "link-name",
-            "nodes": 29
+            "nodes": 28
           },
           {
             "id": "list",
-            "nodes": 3
+            "nodes": 5
           },
           {
             "id": "listitem",
-            "nodes": 8
+            "nodes": 19
           },
           {
             "id": "meta-viewport-large",
@@ -344,7 +368,7 @@
           },
           {
             "id": "nested-interactive",
-            "nodes": 3
+            "nodes": 10
           },
           {
             "id": "page-has-heading-one",
@@ -352,7 +376,7 @@
           },
           {
             "id": "region",
-            "nodes": 266
+            "nodes": 321
           },
           {
             "id": "scope-attr-valid",
@@ -360,7 +384,11 @@
           },
           {
             "id": "summary-name",
-            "nodes": 3
+            "nodes": 5
+          },
+          {
+            "id": "tabindex",
+            "nodes": 1
           },
           {
             "id": "table-duplicate-name",
@@ -376,8 +404,8 @@
           }
         ],
         "serious_or_critical": [],
-        "markup_sha256": "28b9d855183be5b33836aacf7f0c15532ec977eba7b803211232ee65bc0d4eef",
-        "scanned_at": "2026-09-09T06:33:01.880Z"
+        "markup_sha256": "e3644ab84239000386082372556048ca09ce0b981b7f1783514ce8546843dacb",
+        "scanned_at": "2026-12-11T12:33:03.492Z"
       },
       "mobile": {
         "viewport": {
@@ -475,14 +503,14 @@
           "valid-lang",
           "video-caption"
         ],
-        "nodes_examined": 243,
+        "nodes_examined": 307,
         "violations": [
           {
             "id": "heading-order",
             "impact": "moderate",
             "nodes": [
               [
-                "h4"
+                ".lc-payment-rows-h"
               ]
             ]
           }
@@ -490,15 +518,19 @@
         "passes": [
           {
             "id": "aria-allowed-attr",
-            "nodes": 8
+            "nodes": 18
           },
           {
             "id": "aria-allowed-role",
-            "nodes": 3
+            "nodes": 17
           },
           {
             "id": "aria-conditional-attr",
-            "nodes": 8
+            "nodes": 18
+          },
+          {
+            "id": "aria-deprecated-role",
+            "nodes": 7
           },
           {
             "id": "aria-hidden-body",
@@ -506,23 +538,43 @@
           },
           {
             "id": "aria-hidden-focus",
-            "nodes": 6
+            "nodes": 12
           },
           {
             "id": "aria-prohibited-attr",
-            "nodes": 8
+            "nodes": 18
+          },
+          {
+            "id": "aria-required-attr",
+            "nodes": 7
+          },
+          {
+            "id": "aria-required-children",
+            "nodes": 1
+          },
+          {
+            "id": "aria-required-parent",
+            "nodes": 5
+          },
+          {
+            "id": "aria-roles",
+            "nodes": 7
           },
           {
             "id": "aria-valid-attr-value",
-            "nodes": 8
+            "nodes": 18
           },
           {
             "id": "aria-valid-attr",
-            "nodes": 8
+            "nodes": 18
           },
           {
             "id": "avoid-inline-spacing",
             "nodes": 2
+          },
+          {
+            "id": "button-name",
+            "nodes": 5
           },
           {
             "id": "bypass",
@@ -530,15 +582,15 @@
           },
           {
             "id": "color-contrast",
-            "nodes": 148
+            "nodes": 185
           },
           {
             "id": "definition-list",
-            "nodes": 3
+            "nodes": 4
           },
           {
             "id": "dlitem",
-            "nodes": 42
+            "nodes": 40
           },
           {
             "id": "document-title",
@@ -546,11 +598,11 @@
           },
           {
             "id": "duplicate-id-aria",
-            "nodes": 10
+            "nodes": 22
           },
           {
             "id": "empty-heading",
-            "nodes": 9
+            "nodes": 12
           },
           {
             "id": "empty-table-header",
@@ -558,7 +610,7 @@
           },
           {
             "id": "heading-order",
-            "nodes": 8
+            "nodes": 11
           },
           {
             "id": "html-has-lang",
@@ -598,23 +650,23 @@
           },
           {
             "id": "landmark-unique",
-            "nodes": 9
+            "nodes": 11
           },
           {
             "id": "link-in-text-block",
-            "nodes": 4
+            "nodes": 5
           },
           {
             "id": "link-name",
-            "nodes": 25
+            "nodes": 24
           },
           {
             "id": "list",
-            "nodes": 2
+            "nodes": 4
           },
           {
             "id": "listitem",
-            "nodes": 2
+            "nodes": 13
           },
           {
             "id": "meta-viewport-large",
@@ -626,7 +678,7 @@
           },
           {
             "id": "nested-interactive",
-            "nodes": 3
+            "nodes": 10
           },
           {
             "id": "page-has-heading-one",
@@ -634,7 +686,7 @@
           },
           {
             "id": "region",
-            "nodes": 225
+            "nodes": 273
           },
           {
             "id": "scope-attr-valid",
@@ -642,7 +694,11 @@
           },
           {
             "id": "summary-name",
-            "nodes": 3
+            "nodes": 5
+          },
+          {
+            "id": "tabindex",
+            "nodes": 1
           },
           {
             "id": "table-duplicate-name",
@@ -658,8 +714,8 @@
           }
         ],
         "serious_or_critical": [],
-        "markup_sha256": "28b9d855183be5b33836aacf7f0c15532ec977eba7b803211232ee65bc0d4eef",
-        "scanned_at": "2026-09-09T06:33:01.880Z"
+        "markup_sha256": "e3644ab84239000386082372556048ca09ce0b981b7f1783514ce8546843dacb",
+        "scanned_at": "2026-12-11T12:33:03.492Z"
       }
     },
     "assertion": "The automated accessibility receipt reports no serious or critical findings for either retained viewport."
