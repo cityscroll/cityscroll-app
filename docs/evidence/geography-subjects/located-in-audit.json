@@ -1,9 +1,9 @@
 {
   "schema": "cityscroll.geography_located_in_audit.v1",
-  "polygon_memberships": 6806,
-  "unique_geography_pairs": 6806,
-  "public_edges": 7499,
-  "evidence_only_edges": 107,
+  "polygon_memberships": 6660,
+  "unique_geography_pairs": 6660,
+  "public_edges": 7322,
+  "evidence_only_edges": 81,
   "reconciled": true,
   "by_lens": {
     "land": {
@@ -65,60 +65,60 @@
       }
     },
     "rules": {
-      "polygon_memberships": 8,
-      "unique_geography_pairs": 8,
-      "public_edges": 8,
+      "polygon_memberships": 6,
+      "unique_geography_pairs": 6,
+      "public_edges": 6,
       "evidence_only_edges": 0,
       "reconciled": true,
       "by_method": {
         "matter_title_place": {
-          "public": 8,
+          "public": 6,
           "evidence_only": 0,
-          "total": 8
+          "total": 6
         }
       },
       "by_tier": {
-        "strong": 8,
+        "strong": 6,
         "derived": 0,
         "weak": 0
       }
     },
     "meetings": {
-      "polygon_memberships": 5536,
-      "unique_geography_pairs": 5536,
-      "public_edges": 6240,
-      "evidence_only_edges": 96,
+      "polygon_memberships": 5392,
+      "unique_geography_pairs": 5392,
+      "public_edges": 6065,
+      "evidence_only_edges": 70,
       "reconciled": true,
       "by_method": {
         "community_board_ontology": {
-          "public": 1890,
+          "public": 1848,
           "evidence_only": 0,
-          "total": 1890
+          "total": 1848
         },
         "cd_intersects_council": {
-          "public": 3353,
-          "evidence_only": 46,
-          "total": 3399
+          "public": 3269,
+          "evidence_only": 32,
+          "total": 3301
         },
         "parcel_membership": {
-          "public": 846,
+          "public": 789,
           "evidence_only": 0,
-          "total": 846
+          "total": 789
         },
         "matter_body_borough": {
-          "public": 62,
+          "public": 65,
           "evidence_only": 0,
-          "total": 62
+          "total": 65
         },
         "matter_title_place": {
-          "public": 21,
+          "public": 24,
           "evidence_only": 0,
-          "total": 21
+          "total": 24
         },
         "civic_address_pip": {
           "public": 60,
-          "evidence_only": 24,
-          "total": 84
+          "evidence_only": 15,
+          "total": 75
         },
         "classic_affected_area": {
           "public": 1,
@@ -126,19 +126,19 @@
           "total": 1
         },
         "venue_column": {
-          "public": 2,
-          "evidence_only": 0,
-          "total": 2
-        },
-        "venue_line": {
           "public": 3,
           "evidence_only": 0,
           "total": 3
         },
+        "venue_line": {
+          "public": 4,
+          "evidence_only": 0,
+          "total": 4
+        },
         "stamped": {
           "public": 0,
-          "evidence_only": 26,
-          "total": 26
+          "evidence_only": 23,
+          "total": 23
         },
         "neighborhood_place": {
           "public": 2,
@@ -147,9 +147,9 @@
         }
       },
       "by_tier": {
-        "strong": 6170,
-        "derived": 70,
-        "weak": 96
+        "strong": 5993,
+        "derived": 72,
+        "weak": 70
       }
     },
     "money": {
@@ -196,8 +196,8 @@
     "citywide": {
       "land": 3,
       "property": 0,
-      "rules": 84,
-      "meetings": 11,
+      "rules": 86,
+      "meetings": 13,
       "money": 42
     },
     "virtual": {
@@ -217,7 +217,7 @@
   },
   "note": "Each polygon membership has at least one routed located_in candidate; distinct record×geography pairs reconcile to membership bags while separate venue and jurisdiction roles may share a pair. Citywide, virtual, and unlocated remain non-polygon buckets. Weak agency-HQ and vendor fallbacks remain evidence-only.",
   "boundary_vintage": "2026-05-26",
-  "built_at": "2026-12-08T12:54:24.701Z",
+  "built_at": "2026-12-11T00:31:56.177Z",
   "subject_counts": {
     "borough": 5,
     "community-district": 59,

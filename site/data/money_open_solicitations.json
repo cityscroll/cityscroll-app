@@ -2,8 +2,8 @@
   "schema": "cityscroll.money_open_solicitations.v1",
   "schema_version": 1,
   "delivery_tier": "inline-at-build",
-  "generated_at": "2026-12-09T17:48:45.166Z",
-  "open_as_of": "2026-12-09",
+  "generated_at": "2026-12-11T00:15:27.661Z",
+  "open_as_of": "2026-12-11",
   "source": {
     "name": "City Record Online",
     "dataset": "dg92-zbpx",
@@ -11,7 +11,7 @@
   },
   "query": {
     "$select": "request_id,start_date,agency_name,type_of_notice_description,category_description,short_title,pin,contract_amount,vendor_name,due_date,selection_method_description",
-    "$where": "type_of_notice_description='Solicitation' AND due_date > '2026-12-09'",
+    "$where": "type_of_notice_description='Solicitation' AND due_date > '2026-12-11'",
     "$order": "due_date ASC, request_id ASC",
     "$limit": "501",
     "note": "Every open solicitation (same predicate as money_default_open, without its 40-row strip limit). Contact fields stay on the notice detail read."
@@ -23,712 +23,14 @@
   "population": {
     "state": "complete",
     "reasons": [],
-    "source_count": 188,
-    "published_count": 188,
+    "source_count": 203,
+    "published_count": 203,
     "rejected_rows": 0,
-    "distinct_pins": 130,
-    "rows_without_pin": 4
+    "distinct_pins": 144,
+    "rows_without_pin": 5
   },
-  "count": 188,
+  "count": 203,
   "notices": [
-    {
-      "request_id": "20261007024",
-      "start_date": "2026-10-15T00:00:00.000",
-      "agency_name": "Education",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Goods and Services",
-      "short_title": "Requirements Contracts for Public School Athletic League Insurance and Benefits",
-      "pin": "R1894040",
-      "due_date": "2026-12-09T16:00:00.000",
-      "selection_method_description": "Request for Proposals",
-      "raw_title": "Requirements Contracts for Public School Athletic League Insurance and Benefits",
-      "display_title": "Requirements Contracts for Public School Athletic League Insurance and Benefits",
-      "identifiers": {
-        "pin": "R1894040",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261007024"
-      },
-      "main_commodity_category": {
-        "status": "not_published",
-        "state": "missing",
-        "reason": "pin_not_joined",
-        "source": "passport_public_rfx",
-        "as_of": "2026-12-09"
-      },
-      "coverage": {
-        "category": {
-          "state": "missing",
-          "reason": "pin_not_joined",
-          "source": "passport_public_rfx",
-          "as_of": "2026-12-09"
-        },
-        "work_site": {
-          "state": "missing",
-          "reason": "only_bid_drop_address",
-          "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
-        }
-      },
-      "work_sites": [],
-      "work_site_scan": {
-        "addresses_found": 2,
-        "rejected": {
-          "bid_drop": 1,
-          "meeting": 0,
-          "agency_office": 1,
-          "unclear": 0
-        },
-        "boroughs_named": [],
-        "sites_named": 0,
-        "sites_placed": 0
-      }
-    },
-    {
-      "request_id": "20260930019",
-      "start_date": "2026-10-07T00:00:00.000",
-      "agency_name": "Teachers' Retirement System",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Services (other than human services)",
-      "short_title": "Strategic Planning Services",
-      "pin": "2145",
-      "due_date": "2026-12-09T17:00:00.000",
-      "selection_method_description": "Request for Proposals",
-      "raw_title": "Strategic Planning Services",
-      "display_title": "Strategic Planning Services",
-      "identifiers": {
-        "pin": "2145",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20260930019"
-      },
-      "main_commodity_category": {
-        "status": "not_published",
-        "state": "missing",
-        "reason": "pin_not_joined",
-        "source": "passport_public_rfx",
-        "as_of": "2026-12-09"
-      },
-      "coverage": {
-        "category": {
-          "state": "missing",
-          "reason": "pin_not_joined",
-          "source": "passport_public_rfx",
-          "as_of": "2026-12-09"
-        },
-        "work_site": {
-          "state": "missing",
-          "reason": "no_place_named",
-          "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
-        }
-      },
-      "work_sites": [],
-      "work_site_scan": {
-        "addresses_found": 0,
-        "rejected": {
-          "bid_drop": 0,
-          "meeting": 0,
-          "agency_office": 0,
-          "unclear": 0
-        },
-        "boroughs_named": [],
-        "sites_named": 0,
-        "sites_placed": 0
-      }
-    },
-    {
-      "request_id": "20261125003",
-      "start_date": "2026-12-02T00:00:00.000",
-      "agency_name": "School Construction Authority",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Goods and Services",
-      "short_title": "RFP 27-00041R - Information Technology Services in Connection with Contingent and Temporary Staffing",
-      "pin": "27-00041R",
-      "due_date": "2026-12-09T23:59:00.000",
-      "selection_method_description": "Request for Proposals",
-      "raw_title": "RFP 27-00041R - Information Technology Services in Connection with Contingent and Temporary Staffing",
-      "display_title": "RFP 27-00041R - Information Technology Services in Connection with Contingent and Temporary Staffing",
-      "identifiers": {
-        "pin": "27-00041R",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261125003"
-      },
-      "main_commodity_category": {
-        "status": "not_published",
-        "state": "missing",
-        "reason": "pin_not_joined",
-        "source": "passport_public_rfx",
-        "as_of": "2026-12-09"
-      },
-      "coverage": {
-        "category": {
-          "state": "missing",
-          "reason": "pin_not_joined",
-          "source": "passport_public_rfx",
-          "as_of": "2026-12-09"
-        },
-        "work_site": {
-          "state": "missing",
-          "reason": "no_place_named",
-          "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
-        }
-      },
-      "work_sites": [],
-      "work_site_scan": {
-        "addresses_found": 0,
-        "rejected": {
-          "bid_drop": 0,
-          "meeting": 0,
-          "agency_office": 0,
-          "unclear": 0
-        },
-        "boroughs_named": [],
-        "sites_named": 0,
-        "sites_placed": 0
-      }
-    },
-    {
-      "request_id": "20260922020",
-      "start_date": "2026-09-30T00:00:00.000",
-      "agency_name": "Environmental Protection",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction/Construction Services",
-      "short_title": "Bid Extension: 82626B0065-BEDC - CSO-GC-SFS-OH-CP3 Construction of CSO Facilities for Gowanus Canal",
-      "pin": "82626B0065",
-      "due_date": "2026-12-10T10:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids/Pre-Qualified List",
-      "raw_title": "Bid Extension: 82626B0065-BEDC - CSO-GC-SFS-OH-CP3 Construction of CSO Facilities for Gowanus Canal",
-      "display_title": "Bid Extension: CSO-GC-SFS-OH-CP3 Construction of CSO Facilities for Gowanus Canal",
-      "identifiers": {
-        "pin": "82626B0065",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20260922020"
-      },
-      "main_commodity_category": {
-        "status": "matched",
-        "code": "110",
-        "label": "General Contractor/Construction Services",
-        "level": 3,
-        "parents": [
-          "2",
-          "16"
-        ],
-        "catalog_version": "snapshot-2026-11-11-6325fbf06b26",
-        "state": "available",
-        "reason": "joined_l3",
-        "source": "passport_public_rfx",
-        "as_of": "2026-12-09",
-        "join": {
-          "method": "exact",
-          "epin": "82626B0065"
-        }
-      },
-      "coverage": {
-        "category": {
-          "state": "available",
-          "reason": "joined_l3",
-          "source": "passport_public_rfx",
-          "as_of": "2026-12-09"
-        },
-        "work_site": {
-          "state": "missing",
-          "reason": "no_place_named",
-          "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
-        }
-      },
-      "work_sites": [],
-      "work_site_scan": {
-        "addresses_found": 0,
-        "rejected": {
-          "bid_drop": 0,
-          "meeting": 0,
-          "agency_office": 0,
-          "unclear": 0
-        },
-        "boroughs_named": [],
-        "sites_named": 0,
-        "sites_placed": 0
-      }
-    },
-    {
-      "request_id": "20261023014",
-      "start_date": "2026-11-06T00:00:00.000",
-      "agency_name": "Housing Authority",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction/Construction Services",
-      "short_title": "SMD Services IDIQ Contract for MAINTENANCE, SERVICE AND REPAIR OF EMERGENCY BACK-UP GENERATORS, AT VARIOUS NYCHA DEVELOPMENTS, CITYWIDE",
-      "pin": "528491",
-      "due_date": "2026-12-10T10:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "SMD Services IDIQ Contract for MAINTENANCE, SERVICE AND REPAIR OF EMERGENCY BACK-UP GENERATORS, AT VARIOUS NYCHA DEVELOPMENTS, CITYWIDE",
-      "display_title": "Smd Services IDIQ Contract for Maintenance, Service and Repair of Emergency Back-Up Generators, at Various NYCHA Developments, Citywide",
-      "identifiers": {
-        "pin": "528491",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261023014"
-      },
-      "main_commodity_category": {
-        "status": "not_published",
-        "state": "missing",
-        "reason": "pin_not_joined",
-        "source": "passport_public_rfx",
-        "as_of": "2026-12-09"
-      },
-      "coverage": {
-        "category": {
-          "state": "missing",
-          "reason": "pin_not_joined",
-          "source": "passport_public_rfx",
-          "as_of": "2026-12-09"
-        },
-        "work_site": {
-          "state": "missing",
-          "reason": "broad_scope",
-          "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
-        }
-      },
-      "work_sites": [],
-      "work_site_scan": {
-        "addresses_found": 0,
-        "rejected": {
-          "bid_drop": 0,
-          "meeting": 0,
-          "agency_office": 0,
-          "unclear": 0
-        },
-        "boroughs_named": [],
-        "sites_named": 0,
-        "sites_placed": 0
-      }
-    },
-    {
-      "request_id": "20261027028",
-      "start_date": "2026-11-04T00:00:00.000",
-      "agency_name": "Environmental Protection",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction/Construction Services",
-      "short_title": "82627B0013-BEPA: GI-CONS-9: Installation of green infrastructure along North and South Conduit in Queens",
-      "pin": "82627B0013",
-      "due_date": "2026-12-10T10:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "82627B0013-BEPA: GI-CONS-9: Installation of green infrastructure along North and South Conduit in Queens",
-      "display_title": "82627B0013-BEPA: GI-CONS-9: Installation of green infrastructure along North and South Conduit in Queens",
-      "identifiers": {
-        "pin": "82627B0013",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261027028"
-      },
-      "main_commodity_category": {
-        "status": "matched",
-        "code": "136",
-        "label": "Parks and Site Work Landscaping and Grounds Services",
-        "level": 3,
-        "parents": [
-          "2",
-          "19"
-        ],
-        "catalog_version": "snapshot-2026-11-11-6325fbf06b26",
-        "state": "available",
-        "reason": "joined_l3",
-        "source": "passport_public_rfx",
-        "as_of": "2026-12-09",
-        "join": {
-          "method": "exact",
-          "epin": "82627B0013"
-        }
-      },
-      "coverage": {
-        "category": {
-          "state": "available",
-          "reason": "joined_l3",
-          "source": "passport_public_rfx",
-          "as_of": "2026-12-09"
-        },
-        "work_site": {
-          "state": "missing",
-          "reason": "broad_scope",
-          "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
-        }
-      },
-      "work_sites": [],
-      "work_site_scan": {
-        "addresses_found": 0,
-        "rejected": {
-          "bid_drop": 0,
-          "meeting": 0,
-          "agency_office": 0,
-          "unclear": 0
-        },
-        "boroughs_named": [
-          "Queens"
-        ],
-        "sites_named": 0,
-        "sites_placed": 0
-      }
-    },
-    {
-      "request_id": "20261106026",
-      "start_date": "2026-11-13T00:00:00.000",
-      "agency_name": "Environmental Protection",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction Related Services",
-      "short_title": "FMC-ROLLUP DOOR-2027 - Installation and Repair of overhead roll up doors, Citywide",
-      "pin": "82627B0008",
-      "due_date": "2026-12-10T10:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "FMC-ROLLUP DOOR-2027 - Installation and Repair of overhead roll up doors, Citywide",
-      "display_title": "FMC-ROLLUP DOOR-2027 - Installation and Repair of overhead roll up doors, Citywide",
-      "identifiers": {
-        "pin": "82627B0008",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261106026"
-      },
-      "main_commodity_category": {
-        "status": "matched",
-        "code": "154",
-        "label": "General Building and Construction Equipment, Materials, and Supplies",
-        "level": 3,
-        "parents": [
-          "2",
-          "21"
-        ],
-        "catalog_version": "snapshot-2026-11-11-6325fbf06b26",
-        "state": "available",
-        "reason": "joined_l3",
-        "source": "passport_public_rfx",
-        "as_of": "2026-12-09",
-        "join": {
-          "method": "exact",
-          "epin": "82627B0008"
-        }
-      },
-      "coverage": {
-        "category": {
-          "state": "available",
-          "reason": "joined_l3",
-          "source": "passport_public_rfx",
-          "as_of": "2026-12-09"
-        },
-        "work_site": {
-          "state": "missing",
-          "reason": "broad_scope",
-          "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
-        }
-      },
-      "work_sites": [],
-      "work_site_scan": {
-        "addresses_found": 0,
-        "rejected": {
-          "bid_drop": 0,
-          "meeting": 0,
-          "agency_office": 0,
-          "unclear": 0
-        },
-        "boroughs_named": [],
-        "sites_named": 0,
-        "sites_placed": 0
-      }
-    },
-    {
-      "request_id": "20261006017",
-      "start_date": "2026-10-13T00:00:00.000",
-      "agency_name": "Citywide Administrative Services",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Goods",
-      "short_title": "Bid Extension: 85727B0029-2700014 - Stump Grinder - PARKS",
-      "pin": "85727B0029",
-      "due_date": "2026-12-10T10:30:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "Bid Extension: 85727B0029-2700014 - Stump Grinder - PARKS",
-      "display_title": "Bid Extension: Stump Grinder - PARKS",
-      "identifiers": {
-        "pin": "85727B0029",
-        "epin": "85727B0029-2700014",
-        "contract_id": null,
-        "request_id": "20261006017"
-      },
-      "main_commodity_category": {
-        "status": "matched",
-        "code": "048",
-        "label": "Automotive Vehicles",
-        "level": 3,
-        "parents": [
-          "1",
-          "08"
-        ],
-        "catalog_version": "snapshot-2026-11-11-6325fbf06b26",
-        "state": "available",
-        "reason": "joined_l3",
-        "source": "passport_public_rfx",
-        "as_of": "2026-12-09",
-        "join": {
-          "method": "exact",
-          "epin": "85727B0029"
-        }
-      },
-      "coverage": {
-        "category": {
-          "state": "available",
-          "reason": "joined_l3",
-          "source": "passport_public_rfx",
-          "as_of": "2026-12-09"
-        },
-        "work_site": {
-          "state": "missing",
-          "reason": "broad_scope",
-          "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
-        }
-      },
-      "work_sites": [],
-      "work_site_scan": {
-        "addresses_found": 0,
-        "rejected": {
-          "bid_drop": 0,
-          "meeting": 0,
-          "agency_office": 0,
-          "unclear": 0
-        },
-        "boroughs_named": [],
-        "sites_named": 0,
-        "sites_placed": 0
-      }
-    },
-    {
-      "request_id": "20261112004",
-      "start_date": "2026-11-19T00:00:00.000",
-      "agency_name": "Housing Authority",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Goods",
-      "short_title": "Bid Extension: SMPD_Materials _Heating Materials (Heating CMA & Boilers/Parts)",
-      "pin": "528532",
-      "due_date": "2026-12-10T12:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "Bid Extension: SMPD_Materials _Heating Materials (Heating CMA & Boilers/Parts)",
-      "display_title": "Bid Extension: SMPD_Materials _Heating Materials (Heating CMA & Boilers/Parts)",
-      "identifiers": {
-        "pin": "528532",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261112004"
-      },
-      "main_commodity_category": {
-        "status": "not_published",
-        "state": "missing",
-        "reason": "pin_not_joined",
-        "source": "passport_public_rfx",
-        "as_of": "2026-12-09"
-      },
-      "coverage": {
-        "category": {
-          "state": "missing",
-          "reason": "pin_not_joined",
-          "source": "passport_public_rfx",
-          "as_of": "2026-12-09"
-        },
-        "work_site": {
-          "state": "missing",
-          "reason": "no_place_named",
-          "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
-        }
-      },
-      "work_sites": [],
-      "work_site_scan": {
-        "addresses_found": 0,
-        "rejected": {
-          "bid_drop": 0,
-          "meeting": 0,
-          "agency_office": 0,
-          "unclear": 0
-        },
-        "boroughs_named": [],
-        "sites_named": 0,
-        "sites_placed": 0
-      }
-    },
-    {
-      "request_id": "20261027022",
-      "start_date": "2026-11-04T00:00:00.000",
-      "agency_name": "Housing Authority",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Human Services/Client Services",
-      "short_title": "PS_RFP_Mold Assessment Services - PACT/RAD Sites",
-      "pin": "528444",
-      "due_date": "2026-12-10T14:00:00.000",
-      "selection_method_description": "Request for Proposals",
-      "raw_title": "PS_RFP_Mold Assessment Services - PACT/RAD Sites",
-      "display_title": "PS_RFP_Mold Assessment Services - PACT/RAD Sites",
-      "identifiers": {
-        "pin": "528444",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261027022"
-      },
-      "main_commodity_category": {
-        "status": "not_published",
-        "state": "missing",
-        "reason": "pin_not_joined",
-        "source": "passport_public_rfx",
-        "as_of": "2026-12-09"
-      },
-      "coverage": {
-        "category": {
-          "state": "missing",
-          "reason": "pin_not_joined",
-          "source": "passport_public_rfx",
-          "as_of": "2026-12-09"
-        },
-        "work_site": {
-          "state": "missing",
-          "reason": "no_place_named",
-          "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
-        }
-      },
-      "work_sites": [],
-      "work_site_scan": {
-        "addresses_found": 0,
-        "rejected": {
-          "bid_drop": 0,
-          "meeting": 0,
-          "agency_office": 0,
-          "unclear": 0
-        },
-        "boroughs_named": [],
-        "sites_named": 0,
-        "sites_placed": 0
-      }
-    },
-    {
-      "request_id": "20260319032",
-      "start_date": "2026-03-26T00:00:00.000",
-      "agency_name": "Education",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Goods and Services",
-      "short_title": "Bid Extension: Requirement Contract for Electrical Installations and Repair",
-      "pin": "B5721040",
-      "due_date": "2026-12-10T16:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "Bid Extension: Requirement Contract for Electrical Installations and Repair",
-      "display_title": "Bid Extension: Requirement Contract for Electrical Installations and Repair",
-      "identifiers": {
-        "pin": "B5721040",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20260319032"
-      },
-      "main_commodity_category": {
-        "status": "not_published",
-        "state": "missing",
-        "reason": "pin_not_joined",
-        "source": "passport_public_rfx",
-        "as_of": "2026-12-09"
-      },
-      "coverage": {
-        "category": {
-          "state": "missing",
-          "reason": "pin_not_joined",
-          "source": "passport_public_rfx",
-          "as_of": "2026-12-09"
-        },
-        "work_site": {
-          "state": "missing",
-          "reason": "only_bid_drop_address",
-          "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
-        }
-      },
-      "work_sites": [],
-      "work_site_scan": {
-        "addresses_found": 1,
-        "rejected": {
-          "bid_drop": 1,
-          "meeting": 0,
-          "agency_office": 0,
-          "unclear": 0
-        },
-        "boroughs_named": [],
-        "sites_named": 0,
-        "sites_placed": 0
-      }
-    },
-    {
-      "request_id": "20261027010",
-      "start_date": "2026-11-02T00:00:00.000",
-      "agency_name": "Environmental Protection",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction Related Services",
-      "short_title": "Correction: Construction Management Services for the Rehabilitation of the Wallkill Blow-off Chamber",
-      "pin": "82627P0005",
-      "due_date": "2026-12-10T16:00:00.000",
-      "selection_method_description": "Competitive Sealed Proposals",
-      "raw_title": "Correction: Construction Management Services for the Rehabilitation of the Wallkill Blow-off Chamber",
-      "display_title": "Correction: Construction Management Services for the Rehabilitation of the Wallkill Blow-off Chamber",
-      "identifiers": {
-        "pin": "82627P0005",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261027010"
-      },
-      "main_commodity_category": {
-        "status": "matched",
-        "code": "317",
-        "label": "Civil Engineering",
-        "level": 3,
-        "parents": [
-          "5",
-          "35"
-        ],
-        "catalog_version": "snapshot-2026-11-11-6325fbf06b26",
-        "state": "available",
-        "reason": "joined_l3",
-        "source": "passport_public_rfx",
-        "as_of": "2026-12-09",
-        "join": {
-          "method": "exact",
-          "epin": "82627P0005"
-        }
-      },
-      "coverage": {
-        "category": {
-          "state": "available",
-          "reason": "joined_l3",
-          "source": "passport_public_rfx",
-          "as_of": "2026-12-09"
-        },
-        "work_site": {
-          "state": "missing",
-          "reason": "no_place_named",
-          "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
-        }
-      },
-      "work_sites": [],
-      "work_site_scan": {
-        "addresses_found": 0,
-        "rejected": {
-          "bid_drop": 0,
-          "meeting": 0,
-          "agency_office": 0,
-          "unclear": 0
-        },
-        "boroughs_named": [],
-        "sites_named": 0,
-        "sites_placed": 0
-      }
-    },
     {
       "request_id": "20261102014",
       "start_date": "2026-11-10T00:00:00.000",
@@ -777,7 +79,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -842,7 +144,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -895,7 +197,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -950,7 +252,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -1009,7 +311,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -1019,6 +321,59 @@
           "bid_drop": 0,
           "meeting": 0,
           "agency_office": 0,
+          "unclear": 0
+        },
+        "boroughs_named": [],
+        "sites_named": 0,
+        "sites_placed": 0
+      }
+    },
+    {
+      "request_id": "20261007024",
+      "start_date": "2026-10-15T00:00:00.000",
+      "agency_name": "Education",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Goods and Services",
+      "short_title": "Bid Extension: Requirements Contracts for Public School Athletic League Insurance and Benefits",
+      "pin": "R1894040",
+      "due_date": "2026-12-14T16:00:00.000",
+      "selection_method_description": "Request for Proposals",
+      "raw_title": "Bid Extension: Requirements Contracts for Public School Athletic League Insurance and Benefits",
+      "display_title": "Bid Extension: Requirements Contracts for Public School Athletic League Insurance and Benefits",
+      "identifiers": {
+        "pin": "R1894040",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261007024"
+      },
+      "main_commodity_category": {
+        "status": "not_published",
+        "state": "missing",
+        "reason": "pin_not_joined",
+        "source": "passport_public_rfx",
+        "as_of": "2026-12-09"
+      },
+      "coverage": {
+        "category": {
+          "state": "missing",
+          "reason": "pin_not_joined",
+          "source": "passport_public_rfx",
+          "as_of": "2026-12-09"
+        },
+        "work_site": {
+          "state": "missing",
+          "reason": "only_bid_drop_address",
+          "source": "city_record_notice_text",
+          "as_of": "2026-12-11"
+        }
+      },
+      "work_sites": [],
+      "work_site_scan": {
+        "addresses_found": 2,
+        "rejected": {
+          "bid_drop": 1,
+          "meeting": 0,
+          "agency_office": 1,
           "unclear": 0
         },
         "boroughs_named": [],
@@ -1074,7 +429,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -1139,7 +494,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -1195,7 +550,60 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
+          "as_of": "2026-12-11"
+        }
+      },
+      "work_sites": [],
+      "work_site_scan": {
+        "addresses_found": 0,
+        "rejected": {
+          "bid_drop": 0,
+          "meeting": 0,
+          "agency_office": 0,
+          "unclear": 0
+        },
+        "boroughs_named": [],
+        "sites_named": 0,
+        "sites_placed": 0
+      }
+    },
+    {
+      "request_id": "20261005018",
+      "start_date": "2026-10-13T00:00:00.000",
+      "agency_name": "Housing Authority",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Services (other than human services)",
+      "short_title": "Bid Extension: Bid Extension #3: SMD_PS_RFP 528414_ FERAL CAT TRAP, NEUTER & RELEASE SERVICES",
+      "pin": "523414",
+      "due_date": "2026-12-15T14:00:00.000",
+      "selection_method_description": "Request for Proposals",
+      "raw_title": "Bid Extension: Bid Extension #3: SMD_PS_RFP 528414_ FERAL CAT TRAP, NEUTER & RELEASE SERVICES",
+      "display_title": "Bid Extension: Bid Extension #3: Smd_Ps_RFP 528414_ Feral Cat Trap, Neuter & Release Services",
+      "identifiers": {
+        "pin": "523414",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261005018"
+      },
+      "main_commodity_category": {
+        "status": "not_published",
+        "state": "missing",
+        "reason": "pin_not_joined",
+        "source": "passport_public_rfx",
+        "as_of": "2026-12-09"
+      },
+      "coverage": {
+        "category": {
+          "state": "missing",
+          "reason": "pin_not_joined",
+          "source": "passport_public_rfx",
           "as_of": "2026-12-09"
+        },
+        "work_site": {
+          "state": "missing",
+          "reason": "no_place_named",
+          "source": "city_record_notice_text",
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -1248,7 +656,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -1313,7 +721,7 @@
           "state": "missing",
           "reason": "address_not_resolved",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -1385,7 +793,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -1438,7 +846,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -1491,7 +899,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -1544,7 +952,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -1609,7 +1017,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -1677,7 +1085,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -1694,71 +1102,6 @@
           "Brooklyn",
           "Staten Island"
         ],
-        "sites_named": 0,
-        "sites_placed": 0
-      }
-    },
-    {
-      "request_id": "20260810055",
-      "start_date": "2026-08-17T00:00:00.000",
-      "agency_name": "Citywide Administrative Services",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Services (other than human services)",
-      "short_title": "Bid Extension: RFP Civil Service Examination",
-      "pin": "85625P0005",
-      "due_date": "2026-12-16T14:00:00.000",
-      "selection_method_description": "Competitive Sealed Proposals",
-      "raw_title": "Bid Extension: RFP Civil Service Examination",
-      "display_title": "Bid Extension: RFP Civil Service Examination",
-      "identifiers": {
-        "pin": "85625P0005",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20260810055"
-      },
-      "main_commodity_category": {
-        "status": "matched",
-        "code": "353",
-        "label": "Miscellaneous Professional Services",
-        "level": 3,
-        "parents": [
-          "5",
-          "38"
-        ],
-        "catalog_version": "snapshot-2026-11-11-6325fbf06b26",
-        "state": "available",
-        "reason": "joined_l3",
-        "source": "passport_public_rfx",
-        "as_of": "2026-12-09",
-        "join": {
-          "method": "exact",
-          "epin": "85625P0005"
-        }
-      },
-      "coverage": {
-        "category": {
-          "state": "available",
-          "reason": "joined_l3",
-          "source": "passport_public_rfx",
-          "as_of": "2026-12-09"
-        },
-        "work_site": {
-          "state": "missing",
-          "reason": "broad_scope",
-          "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
-        }
-      },
-      "work_sites": [],
-      "work_site_scan": {
-        "addresses_found": 0,
-        "rejected": {
-          "bid_drop": 0,
-          "meeting": 0,
-          "agency_office": 0,
-          "unclear": 0
-        },
-        "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
       }
@@ -1799,7 +1142,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -1854,7 +1197,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -1872,31 +1215,31 @@
       }
     },
     {
-      "request_id": "20260421016",
-      "start_date": "2026-04-28T00:00:00.000",
+      "request_id": "20261006017",
+      "start_date": "2026-10-13T00:00:00.000",
       "agency_name": "Citywide Administrative Services",
       "type_of_notice_description": "Solicitation",
-      "category_description": "Construction/Construction Services",
-      "short_title": "Correction: 85624B0012-CSB 25th FL Construction at 1 Centre Street",
-      "pin": "85624B0012",
-      "due_date": "2026-12-17T11:00:00.000",
+      "category_description": "Goods",
+      "short_title": "Bid Extension: 85727B0029-2700014 - Stump Grinder - PARKS",
+      "pin": "85727B0029",
+      "due_date": "2026-12-17T10:30:00.000",
       "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "Correction: 85624B0012-CSB 25th FL Construction at 1 Centre Street",
-      "display_title": "Correction: 85624B0012-CSB 25th FL Construction at 1 Centre Street",
+      "raw_title": "Bid Extension: 85727B0029-2700014 - Stump Grinder - PARKS",
+      "display_title": "Bid Extension: Stump Grinder - PARKS",
       "identifiers": {
-        "pin": "85624B0012",
-        "epin": null,
+        "pin": "85727B0029",
+        "epin": "85727B0029-2700014",
         "contract_id": null,
-        "request_id": "20260421016"
+        "request_id": "20261006017"
       },
       "main_commodity_category": {
         "status": "matched",
-        "code": "110",
-        "label": "General Contractor/Construction Services",
+        "code": "048",
+        "label": "Automotive Vehicles",
         "level": 3,
         "parents": [
-          "2",
-          "16"
+          "1",
+          "08"
         ],
         "catalog_version": "snapshot-2026-11-11-6325fbf06b26",
         "state": "available",
@@ -1905,7 +1248,7 @@
         "as_of": "2026-12-09",
         "join": {
           "method": "exact",
-          "epin": "85624B0012"
+          "epin": "85727B0029"
         }
       },
       "coverage": {
@@ -1916,44 +1259,24 @@
           "as_of": "2026-12-09"
         },
         "work_site": {
-          "state": "available",
-          "reason": "resolved",
+          "state": "missing",
+          "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
-      "work_sites": [
-        {
-          "role": "work_site",
-          "label": "Work site",
-          "address": "1 Centre Street, New York, NY 10007",
-          "quote": "Correction: 85624B0012-CSB 25th FL Construction at 1 Centre Street",
-          "quote_field": "short_title",
-          "basis": "title",
-          "bbl": "1001210001",
-          "zip": "10007",
-          "borough": "Manhattan",
-          "community_district": {
-            "key": "geography:community_district:M01",
-            "id": "M01",
-            "label": "Manhattan Community District 1",
-            "area_kind": "community_district",
-            "boundary_vintage": "2026-05-26"
-          },
-          "located_by": "point_containment"
-        }
-      ],
+      "work_sites": [],
       "work_site_scan": {
-        "addresses_found": 4,
+        "addresses_found": 0,
         "rejected": {
-          "bid_drop": 1,
-          "meeting": 1,
+          "bid_drop": 0,
+          "meeting": 0,
           "agency_office": 0,
-          "unclear": 1
+          "unclear": 0
         },
         "boroughs_named": [],
-        "sites_named": 1,
-        "sites_placed": 1
+        "sites_named": 0,
+        "sites_placed": 0
       }
     },
     {
@@ -1992,7 +1315,7 @@
           "state": "available",
           "reason": "resolved",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [
@@ -2010,79 +1333,6 @@
             "key": "geography:community_district:X07",
             "id": "X07",
             "label": "Bronx Community District 7",
-            "area_kind": "community_district",
-            "boundary_vintage": "2026-05-26"
-          },
-          "located_by": "point_containment"
-        }
-      ],
-      "work_site_scan": {
-        "addresses_found": 1,
-        "rejected": {
-          "bid_drop": 0,
-          "meeting": 0,
-          "agency_office": 0,
-          "unclear": 0
-        },
-        "boroughs_named": [],
-        "sites_named": 1,
-        "sites_placed": 1
-      }
-    },
-    {
-      "request_id": "20261013013",
-      "start_date": "2026-10-21T00:00:00.000",
-      "agency_name": "NYC Health + Hospitals",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction/Construction Services",
-      "short_title": "Bid Extension: 22202201- NYC H+H - Gotham/ East New York - ADA Restroom, Office Storage and Lounge Renovation",
-      "pin": "22202201- ENY- ADA-",
-      "due_date": "2026-12-17T11:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "Bid Extension: 22202201- NYC H+H - Gotham/ East New York - ADA Restroom, Office Storage and Lounge Renovation",
-      "display_title": "Bid Extension: NYC H+H - Gotham/ East New York - ADA Restroom, Office Storage and Lounge Renovation",
-      "identifiers": {
-        "pin": "22202201- ENY- ADA-",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261013013"
-      },
-      "main_commodity_category": {
-        "status": "not_published",
-        "state": "missing",
-        "reason": "pin_not_joined",
-        "source": "passport_public_rfx",
-        "as_of": "2026-12-09"
-      },
-      "coverage": {
-        "category": {
-          "state": "missing",
-          "reason": "pin_not_joined",
-          "source": "passport_public_rfx",
-          "as_of": "2026-12-09"
-        },
-        "work_site": {
-          "state": "available",
-          "reason": "resolved",
-          "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
-        }
-      },
-      "work_sites": [
-        {
-          "role": "work_site",
-          "label": "Work site",
-          "address": "2094 Pitkin Avenue, Brooklyn NY, 11207",
-          "quote": "2094 Pitkin Avenue, Brooklyn NY, 11207",
-          "quote_field": "additional_description_1",
-          "basis": "location_label",
-          "bbl": "3037380015",
-          "zip": "11207",
-          "borough": "Brooklyn",
-          "community_district": {
-            "key": "geography:community_district:K05",
-            "id": "K05",
-            "label": "Brooklyn Community District 5",
             "area_kind": "community_district",
             "boundary_vintage": "2026-05-26"
           },
@@ -2138,7 +1388,7 @@
           "state": "available",
           "reason": "resolved",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [
@@ -2178,6 +1428,59 @@
       }
     },
     {
+      "request_id": "20261112004",
+      "start_date": "2026-11-19T00:00:00.000",
+      "agency_name": "Housing Authority",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Goods",
+      "short_title": "Bid Extension: SMPD_Materials _Heating Materials (Heating CMA & Boilers/Parts)",
+      "pin": "528532",
+      "due_date": "2026-12-17T12:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Bid Extension: SMPD_Materials _Heating Materials (Heating CMA & Boilers/Parts)",
+      "display_title": "Bid Extension: SMPD_Materials _Heating Materials (Heating CMA & Boilers/Parts)",
+      "identifiers": {
+        "pin": "528532",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261112004"
+      },
+      "main_commodity_category": {
+        "status": "not_published",
+        "state": "missing",
+        "reason": "pin_not_joined",
+        "source": "passport_public_rfx",
+        "as_of": "2026-12-09"
+      },
+      "coverage": {
+        "category": {
+          "state": "missing",
+          "reason": "pin_not_joined",
+          "source": "passport_public_rfx",
+          "as_of": "2026-12-09"
+        },
+        "work_site": {
+          "state": "missing",
+          "reason": "no_place_named",
+          "source": "city_record_notice_text",
+          "as_of": "2026-12-11"
+        }
+      },
+      "work_sites": [],
+      "work_site_scan": {
+        "addresses_found": 0,
+        "rejected": {
+          "bid_drop": 0,
+          "meeting": 0,
+          "agency_office": 0,
+          "unclear": 0
+        },
+        "boroughs_named": [],
+        "sites_named": 0,
+        "sites_placed": 0
+      }
+    },
+    {
       "request_id": "20260312023",
       "start_date": "2026-03-19T00:00:00.000",
       "agency_name": "Education",
@@ -2213,7 +1516,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -2278,7 +1581,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -2303,12 +1606,12 @@
       "agency_name": "NYC Health + Hospitals",
       "type_of_notice_description": "Solicitation",
       "category_description": "Services (other than human services)",
-      "short_title": "Request for Information (RFI) for Member Experience and Journey Measurement Platform",
+      "short_title": "Correction: Request for Information (RFI) for Member Experience and Journey Measurement Platform",
       "pin": "M-RFI1007",
       "due_date": "2026-12-18T15:00:00.000",
       "selection_method_description": "Request for Information",
-      "raw_title": "Request for Information (RFI) for Member Experience and Journey Measurement Platform",
-      "display_title": "Request for Information (RFI) for Member Experience and Journey Measurement Platform",
+      "raw_title": "Correction: Request for Information (RFI) for Member Experience and Journey Measurement Platform",
+      "display_title": "Correction: Request for Information (RFI) for Member Experience and Journey Measurement Platform",
       "identifiers": {
         "pin": "M-RFI1007",
         "epin": null,
@@ -2333,7 +1636,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -2386,7 +1689,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -2439,7 +1742,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -2506,7 +1809,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -2558,7 +1861,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -2616,7 +1919,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -2681,7 +1984,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -2733,113 +2036,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
-        }
-      },
-      "work_sites": [],
-      "work_site_scan": {
-        "addresses_found": 0,
-        "rejected": {
-          "bid_drop": 0,
-          "meeting": 0,
-          "agency_office": 0,
-          "unclear": 0
-        },
-        "boroughs_named": [],
-        "sites_named": 0,
-        "sites_placed": 0
-      }
-    },
-    {
-      "request_id": "20261118002",
-      "start_date": "2026-11-24T00:00:00.000",
-      "agency_name": "NYC Health + Hospitals",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Goods and Services",
-      "short_title": "Facility Maintenance Information System",
-      "pin": "2848",
-      "due_date": "2026-12-28T17:00:00.000",
-      "selection_method_description": "Request for Proposals",
-      "raw_title": "Facility Maintenance Information System",
-      "display_title": "Facility Maintenance Information System",
-      "identifiers": {
-        "pin": "2848",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261118002"
-      },
-      "main_commodity_category": {
-        "status": "not_published",
-        "state": "missing",
-        "reason": "pin_not_joined",
-        "source": "passport_public_rfx",
-        "as_of": "2026-12-09"
-      },
-      "coverage": {
-        "category": {
-          "state": "missing",
-          "reason": "pin_not_joined",
-          "source": "passport_public_rfx",
-          "as_of": "2026-12-09"
-        },
-        "work_site": {
-          "state": "missing",
-          "reason": "no_place_named",
-          "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
-        }
-      },
-      "work_sites": [],
-      "work_site_scan": {
-        "addresses_found": 0,
-        "rejected": {
-          "bid_drop": 0,
-          "meeting": 0,
-          "agency_office": 0,
-          "unclear": 0
-        },
-        "boroughs_named": [],
-        "sites_named": 0,
-        "sites_placed": 0
-      }
-    },
-    {
-      "request_id": "20261118004",
-      "start_date": "2026-11-24T00:00:00.000",
-      "agency_name": "NYC Health + Hospitals",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Services (other than human services)",
-      "short_title": "Correction: Critical Facility Management Purchasing Services",
-      "pin": "2877",
-      "due_date": "2026-12-28T17:00:00.000",
-      "selection_method_description": "Request for Proposals",
-      "raw_title": "Correction: Critical Facility Management Purchasing Services",
-      "display_title": "Correction: Critical Facility Management Purchasing Services",
-      "identifiers": {
-        "pin": "2877",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261118004"
-      },
-      "main_commodity_category": {
-        "status": "not_published",
-        "state": "missing",
-        "reason": "pin_not_joined",
-        "source": "passport_public_rfx",
-        "as_of": "2026-12-09"
-      },
-      "coverage": {
-        "category": {
-          "state": "missing",
-          "reason": "pin_not_joined",
-          "source": "passport_public_rfx",
-          "as_of": "2026-12-09"
-        },
-        "work_site": {
-          "state": "missing",
-          "reason": "no_place_named",
-          "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -2904,7 +2101,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -2917,6 +2114,528 @@
           "unclear": 0
         },
         "boroughs_named": [],
+        "sites_named": 0,
+        "sites_placed": 0
+      }
+    },
+    {
+      "request_id": "20261201013",
+      "start_date": "2026-12-07T00:00:00.000",
+      "agency_name": "Parks and Recreation",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "QG-526M Queens Street Tree Planting FY27 CB 12",
+      "pin": "84627B0039",
+      "due_date": "2026-12-29T10:30:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "QG-526M Queens Street Tree Planting FY27 CB 12",
+      "display_title": "Queens Street Tree Planting FY27 CB 12",
+      "identifiers": {
+        "pin": "84627B0039",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261201013"
+      },
+      "main_commodity_category": {
+        "status": "matched",
+        "code": "135",
+        "label": "Parks and Site Work Construction",
+        "level": 3,
+        "parents": [
+          "2",
+          "19"
+        ],
+        "catalog_version": "snapshot-2026-11-11-6325fbf06b26",
+        "state": "available",
+        "reason": "joined_l3",
+        "source": "passport_public_rfx",
+        "as_of": "2026-12-09",
+        "join": {
+          "method": "exact",
+          "epin": "84627B0039"
+        }
+      },
+      "coverage": {
+        "category": {
+          "state": "available",
+          "reason": "joined_l3",
+          "source": "passport_public_rfx",
+          "as_of": "2026-12-09"
+        },
+        "work_site": {
+          "state": "missing",
+          "reason": "borough_only",
+          "source": "city_record_notice_text",
+          "as_of": "2026-12-11"
+        }
+      },
+      "work_sites": [],
+      "work_site_scan": {
+        "addresses_found": 0,
+        "rejected": {
+          "bid_drop": 0,
+          "meeting": 0,
+          "agency_office": 0,
+          "unclear": 0
+        },
+        "boroughs_named": [
+          "Queens"
+        ],
+        "sites_named": 0,
+        "sites_placed": 0
+      }
+    },
+    {
+      "request_id": "20261201014",
+      "start_date": "2026-12-07T00:00:00.000",
+      "agency_name": "Parks and Recreation",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "QG-426M Queens Street Tree Planting FY27 CBs 7, 9, 10, 14",
+      "pin": "84627B0038",
+      "due_date": "2026-12-29T10:30:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "QG-426M Queens Street Tree Planting FY27 CBs 7, 9, 10, 14",
+      "display_title": "Queens Street Tree Planting FY27 CBs 7, 9, 10, 14",
+      "identifiers": {
+        "pin": "84627B0038",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261201014"
+      },
+      "main_commodity_category": {
+        "status": "matched",
+        "code": "135",
+        "label": "Parks and Site Work Construction",
+        "level": 3,
+        "parents": [
+          "2",
+          "19"
+        ],
+        "catalog_version": "snapshot-2026-11-11-6325fbf06b26",
+        "state": "available",
+        "reason": "joined_l3",
+        "source": "passport_public_rfx",
+        "as_of": "2026-12-09",
+        "join": {
+          "method": "exact",
+          "epin": "84627B0038"
+        }
+      },
+      "coverage": {
+        "category": {
+          "state": "available",
+          "reason": "joined_l3",
+          "source": "passport_public_rfx",
+          "as_of": "2026-12-09"
+        },
+        "work_site": {
+          "state": "missing",
+          "reason": "borough_only",
+          "source": "city_record_notice_text",
+          "as_of": "2026-12-11"
+        }
+      },
+      "work_sites": [],
+      "work_site_scan": {
+        "addresses_found": 0,
+        "rejected": {
+          "bid_drop": 0,
+          "meeting": 0,
+          "agency_office": 0,
+          "unclear": 0
+        },
+        "boroughs_named": [
+          "Queens"
+        ],
+        "sites_named": 0,
+        "sites_placed": 0
+      }
+    },
+    {
+      "request_id": "20261201015",
+      "start_date": "2026-12-07T00:00:00.000",
+      "agency_name": "Parks and Recreation",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "QG-326M Queens Street Tree Planting FY27 CBs 1-2, 5",
+      "pin": "84627B0037",
+      "due_date": "2026-12-29T10:30:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "QG-326M Queens Street Tree Planting FY27 CBs 1-2, 5",
+      "display_title": "Queens Street Tree Planting FY27 CBs 1-2, 5",
+      "identifiers": {
+        "pin": "84627B0037",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261201015"
+      },
+      "main_commodity_category": {
+        "status": "matched",
+        "code": "135",
+        "label": "Parks and Site Work Construction",
+        "level": 3,
+        "parents": [
+          "2",
+          "19"
+        ],
+        "catalog_version": "snapshot-2026-11-11-6325fbf06b26",
+        "state": "available",
+        "reason": "joined_l3",
+        "source": "passport_public_rfx",
+        "as_of": "2026-12-09",
+        "join": {
+          "method": "exact",
+          "epin": "84627B0037"
+        }
+      },
+      "coverage": {
+        "category": {
+          "state": "available",
+          "reason": "joined_l3",
+          "source": "passport_public_rfx",
+          "as_of": "2026-12-09"
+        },
+        "work_site": {
+          "state": "missing",
+          "reason": "borough_only",
+          "source": "city_record_notice_text",
+          "as_of": "2026-12-11"
+        }
+      },
+      "work_sites": [],
+      "work_site_scan": {
+        "addresses_found": 0,
+        "rejected": {
+          "bid_drop": 0,
+          "meeting": 0,
+          "agency_office": 0,
+          "unclear": 0
+        },
+        "boroughs_named": [
+          "Queens"
+        ],
+        "sites_named": 0,
+        "sites_placed": 0
+      }
+    },
+    {
+      "request_id": "20261201016",
+      "start_date": "2026-12-07T00:00:00.000",
+      "agency_name": "Parks and Recreation",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "QG-226M Queens Street Tree Planting FY27 CBs 3, 4, 6, 8",
+      "pin": "84627B0036",
+      "due_date": "2026-12-29T10:30:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "QG-226M Queens Street Tree Planting FY27 CBs 3, 4, 6, 8",
+      "display_title": "Queens Street Tree Planting FY27 CBs 3, 4, 6, 8",
+      "identifiers": {
+        "pin": "84627B0036",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261201016"
+      },
+      "main_commodity_category": {
+        "status": "matched",
+        "code": "135",
+        "label": "Parks and Site Work Construction",
+        "level": 3,
+        "parents": [
+          "2",
+          "19"
+        ],
+        "catalog_version": "snapshot-2026-11-11-6325fbf06b26",
+        "state": "available",
+        "reason": "joined_l3",
+        "source": "passport_public_rfx",
+        "as_of": "2026-12-09",
+        "join": {
+          "method": "exact",
+          "epin": "84627B0036"
+        }
+      },
+      "coverage": {
+        "category": {
+          "state": "available",
+          "reason": "joined_l3",
+          "source": "passport_public_rfx",
+          "as_of": "2026-12-09"
+        },
+        "work_site": {
+          "state": "missing",
+          "reason": "borough_only",
+          "source": "city_record_notice_text",
+          "as_of": "2026-12-11"
+        }
+      },
+      "work_sites": [],
+      "work_site_scan": {
+        "addresses_found": 0,
+        "rejected": {
+          "bid_drop": 0,
+          "meeting": 0,
+          "agency_office": 0,
+          "unclear": 0
+        },
+        "boroughs_named": [
+          "Queens"
+        ],
+        "sites_named": 0,
+        "sites_placed": 0
+      }
+    },
+    {
+      "request_id": "20261202002",
+      "start_date": "2026-12-08T00:00:00.000",
+      "agency_name": "City University",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "CUNY Central Office \u001a Office Renovation",
+      "pin": "CO-CUCF-22-26",
+      "due_date": "2026-12-29T23:59:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "CUNY Central Office \u001a Office Renovation",
+      "display_title": "CUNY Central Office \u001a Office Renovation",
+      "identifiers": {
+        "pin": "CO-CUCF-22-26",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261202002"
+      },
+      "main_commodity_category": {
+        "status": "not_published",
+        "state": "missing",
+        "reason": "pin_not_joined",
+        "source": "passport_public_rfx",
+        "as_of": "2026-12-09"
+      },
+      "coverage": {
+        "category": {
+          "state": "missing",
+          "reason": "pin_not_joined",
+          "source": "passport_public_rfx",
+          "as_of": "2026-12-09"
+        },
+        "work_site": {
+          "state": "missing",
+          "reason": "no_place_named",
+          "source": "city_record_notice_text",
+          "as_of": "2026-12-11"
+        }
+      },
+      "work_sites": [],
+      "work_site_scan": {
+        "addresses_found": 0,
+        "rejected": {
+          "bid_drop": 0,
+          "meeting": 0,
+          "agency_office": 0,
+          "unclear": 0
+        },
+        "boroughs_named": [],
+        "sites_named": 0,
+        "sites_placed": 0
+      }
+    },
+    {
+      "request_id": "20261201017",
+      "start_date": "2026-12-08T00:00:00.000",
+      "agency_name": "Parks and Recreation",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "XG-326M Bronx Street Tree Planting FY27 CBs 8, 11, 12",
+      "pin": "84627B0040",
+      "due_date": "2026-12-30T10:30:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "XG-326M Bronx Street Tree Planting FY27 CBs 8, 11, 12",
+      "display_title": "Bronx Street Tree Planting FY27 CBs 8, 11, 12",
+      "identifiers": {
+        "pin": "84627B0040",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261201017"
+      },
+      "main_commodity_category": {
+        "status": "matched",
+        "code": "135",
+        "label": "Parks and Site Work Construction",
+        "level": 3,
+        "parents": [
+          "2",
+          "19"
+        ],
+        "catalog_version": "snapshot-2026-11-11-6325fbf06b26",
+        "state": "available",
+        "reason": "joined_l3",
+        "source": "passport_public_rfx",
+        "as_of": "2026-12-09",
+        "join": {
+          "method": "exact",
+          "epin": "84627B0040"
+        }
+      },
+      "coverage": {
+        "category": {
+          "state": "available",
+          "reason": "joined_l3",
+          "source": "passport_public_rfx",
+          "as_of": "2026-12-09"
+        },
+        "work_site": {
+          "state": "missing",
+          "reason": "borough_only",
+          "source": "city_record_notice_text",
+          "as_of": "2026-12-11"
+        }
+      },
+      "work_sites": [],
+      "work_site_scan": {
+        "addresses_found": 0,
+        "rejected": {
+          "bid_drop": 0,
+          "meeting": 0,
+          "agency_office": 0,
+          "unclear": 0
+        },
+        "boroughs_named": [
+          "Bronx"
+        ],
+        "sites_named": 0,
+        "sites_placed": 0
+      }
+    },
+    {
+      "request_id": "20261201018",
+      "start_date": "2026-12-08T00:00:00.000",
+      "agency_name": "Parks and Recreation",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "BG-326M Brooklyn Street Tree Planting FY27 CB 11, 12, 17, 18",
+      "pin": "84627B0035",
+      "due_date": "2026-12-30T10:30:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "BG-326M Brooklyn Street Tree Planting FY27 CB 11, 12, 17, 18",
+      "display_title": "Brooklyn Street Tree Planting FY27 CB 11, 12, 17, 18",
+      "identifiers": {
+        "pin": "84627B0035",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261201018"
+      },
+      "main_commodity_category": {
+        "status": "matched",
+        "code": "135",
+        "label": "Parks and Site Work Construction",
+        "level": 3,
+        "parents": [
+          "2",
+          "19"
+        ],
+        "catalog_version": "snapshot-2026-11-11-6325fbf06b26",
+        "state": "available",
+        "reason": "joined_l3",
+        "source": "passport_public_rfx",
+        "as_of": "2026-12-09",
+        "join": {
+          "method": "exact",
+          "epin": "84627B0035"
+        }
+      },
+      "coverage": {
+        "category": {
+          "state": "available",
+          "reason": "joined_l3",
+          "source": "passport_public_rfx",
+          "as_of": "2026-12-09"
+        },
+        "work_site": {
+          "state": "missing",
+          "reason": "borough_only",
+          "source": "city_record_notice_text",
+          "as_of": "2026-12-11"
+        }
+      },
+      "work_sites": [],
+      "work_site_scan": {
+        "addresses_found": 0,
+        "rejected": {
+          "bid_drop": 0,
+          "meeting": 0,
+          "agency_office": 0,
+          "unclear": 0
+        },
+        "boroughs_named": [
+          "Brooklyn"
+        ],
+        "sites_named": 0,
+        "sites_placed": 0
+      }
+    },
+    {
+      "request_id": "20261201019",
+      "start_date": "2026-12-08T00:00:00.000",
+      "agency_name": "Parks and Recreation",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "BG-226M Brooklyn Street Tree Planting FY27 CB 2-5,8-10,15-16",
+      "pin": "84627B0034",
+      "due_date": "2026-12-30T10:30:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "BG-226M Brooklyn Street Tree Planting FY27 CB 2-5,8-10,15-16",
+      "display_title": "Brooklyn Street Tree Planting FY27 CB 2-5,8-10,15-16",
+      "identifiers": {
+        "pin": "84627B0034",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261201019"
+      },
+      "main_commodity_category": {
+        "status": "matched",
+        "code": "135",
+        "label": "Parks and Site Work Construction",
+        "level": 3,
+        "parents": [
+          "2",
+          "19"
+        ],
+        "catalog_version": "snapshot-2026-11-11-6325fbf06b26",
+        "state": "available",
+        "reason": "joined_l3",
+        "source": "passport_public_rfx",
+        "as_of": "2026-12-09",
+        "join": {
+          "method": "exact",
+          "epin": "84627B0034"
+        }
+      },
+      "coverage": {
+        "category": {
+          "state": "available",
+          "reason": "joined_l3",
+          "source": "passport_public_rfx",
+          "as_of": "2026-12-09"
+        },
+        "work_site": {
+          "state": "missing",
+          "reason": "borough_only",
+          "source": "city_record_notice_text",
+          "as_of": "2026-12-11"
+        }
+      },
+      "work_sites": [],
+      "work_site_scan": {
+        "addresses_found": 0,
+        "rejected": {
+          "bid_drop": 0,
+          "meeting": 0,
+          "agency_office": 0,
+          "unclear": 0
+        },
+        "boroughs_named": [
+          "Brooklyn"
+        ],
         "sites_named": 0,
         "sites_placed": 0
       }
@@ -2969,7 +2688,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -3034,60 +2753,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
-        }
-      },
-      "work_sites": [],
-      "work_site_scan": {
-        "addresses_found": 0,
-        "rejected": {
-          "bid_drop": 0,
-          "meeting": 0,
-          "agency_office": 0,
-          "unclear": 0
-        },
-        "boroughs_named": [],
-        "sites_named": 0,
-        "sites_placed": 0
-      }
-    },
-    {
-      "request_id": "20261124040",
-      "start_date": "2026-12-03T00:00:00.000",
-      "agency_name": "Housing Authority",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction/Construction Services",
-      "short_title": "SMD_A&CM_RFQ #522189 - Green Infrastructure and Waste Yards at Breukelen-Sheepshead Houses",
-      "pin": "522189",
-      "due_date": "2027-01-04T11:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "SMD_A&CM_RFQ #522189 - Green Infrastructure and Waste Yards at Breukelen-Sheepshead Houses",
-      "display_title": "SMD_A&CM_RFQ #522189 - Green Infrastructure and Waste Yards at Breukelen-Sheepshead Houses",
-      "identifiers": {
-        "pin": "522189",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261124040"
-      },
-      "main_commodity_category": {
-        "status": "not_published",
-        "state": "missing",
-        "reason": "pin_not_joined",
-        "source": "passport_public_rfx",
-        "as_of": "2026-12-09"
-      },
-      "coverage": {
-        "category": {
-          "state": "missing",
-          "reason": "pin_not_joined",
-          "source": "passport_public_rfx",
-          "as_of": "2026-12-09"
-        },
-        "work_site": {
-          "state": "missing",
-          "reason": "no_place_named",
-          "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -3140,7 +2806,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -3195,7 +2861,7 @@
           "state": "available",
           "reason": "resolved",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [
@@ -3230,6 +2896,79 @@
         "boroughs_named": [
           "Queens"
         ],
+        "sites_named": 1,
+        "sites_placed": 1
+      }
+    },
+    {
+      "request_id": "20261013013",
+      "start_date": "2026-10-21T00:00:00.000",
+      "agency_name": "NYC Health + Hospitals",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "Bid Extension: 22202201- NYC H+H - Gotham/ East New York - ADA Restroom, Office Storage and Lounge Renovation",
+      "pin": "22202201- ENY- ADA-",
+      "due_date": "2027-01-05T11:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Bid Extension: 22202201- NYC H+H - Gotham/ East New York - ADA Restroom, Office Storage and Lounge Renovation",
+      "display_title": "Bid Extension: NYC H+H - Gotham/ East New York - ADA Restroom, Office Storage and Lounge Renovation",
+      "identifiers": {
+        "pin": "22202201- ENY- ADA-",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261013013"
+      },
+      "main_commodity_category": {
+        "status": "not_published",
+        "state": "missing",
+        "reason": "pin_not_joined",
+        "source": "passport_public_rfx",
+        "as_of": "2026-12-09"
+      },
+      "coverage": {
+        "category": {
+          "state": "missing",
+          "reason": "pin_not_joined",
+          "source": "passport_public_rfx",
+          "as_of": "2026-12-09"
+        },
+        "work_site": {
+          "state": "available",
+          "reason": "resolved",
+          "source": "city_record_notice_text",
+          "as_of": "2026-12-11"
+        }
+      },
+      "work_sites": [
+        {
+          "role": "work_site",
+          "label": "Work site",
+          "address": "2094 Pitkin Avenue, Brooklyn NY, 11207",
+          "quote": "2094 Pitkin Avenue, Brooklyn NY, 11207",
+          "quote_field": "additional_description_1",
+          "basis": "location_label",
+          "bbl": "3037380015",
+          "zip": "11207",
+          "borough": "Brooklyn",
+          "community_district": {
+            "key": "geography:community_district:K05",
+            "id": "K05",
+            "label": "Brooklyn Community District 5",
+            "area_kind": "community_district",
+            "boundary_vintage": "2026-05-26"
+          },
+          "located_by": "point_containment"
+        }
+      ],
+      "work_site_scan": {
+        "addresses_found": 1,
+        "rejected": {
+          "bid_drop": 0,
+          "meeting": 0,
+          "agency_office": 0,
+          "unclear": 0
+        },
+        "boroughs_named": [],
         "sites_named": 1,
         "sites_placed": 1
       }
@@ -3270,7 +3009,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -3323,7 +3062,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -3388,7 +3127,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -3456,7 +3195,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -3479,12 +3218,12 @@
       "agency_name": "Citywide Administrative Services",
       "type_of_notice_description": "Solicitation",
       "category_description": "Services (other than human services)",
-      "short_title": "Bid Extension: 85727B0004-Citywide Moving Services",
+      "short_title": "Correction: 85727B0004-Citywide Moving Services",
       "pin": "85727B0004",
       "due_date": "2027-01-06T14:00:00.000",
       "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "Bid Extension: 85727B0004-Citywide Moving Services",
-      "display_title": "Bid Extension: Citywide Moving Services",
+      "raw_title": "Correction: 85727B0004-Citywide Moving Services",
+      "display_title": "Correction: 85727B0004-Citywide Moving Services",
       "identifiers": {
         "pin": "85727B0004",
         "epin": null,
@@ -3521,7 +3260,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -3586,7 +3325,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -3601,6 +3340,144 @@
         "boroughs_named": [
           "Queens"
         ],
+        "sites_named": 0,
+        "sites_placed": 0
+      }
+    },
+    {
+      "request_id": "20260421016",
+      "start_date": "2026-04-28T00:00:00.000",
+      "agency_name": "Citywide Administrative Services",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "Bid Extension: 85624B0012-CSB 25th FL Construction at 1 Centre Street",
+      "pin": "85624B0012",
+      "due_date": "2027-01-07T10:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Bid Extension: 85624B0012-CSB 25th FL Construction at 1 Centre Street",
+      "display_title": "Bid Extension: 25th FL Construction at 1 Centre Street",
+      "identifiers": {
+        "pin": "85624B0012",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20260421016"
+      },
+      "main_commodity_category": {
+        "status": "matched",
+        "code": "110",
+        "label": "General Contractor/Construction Services",
+        "level": 3,
+        "parents": [
+          "2",
+          "16"
+        ],
+        "catalog_version": "snapshot-2026-11-11-6325fbf06b26",
+        "state": "available",
+        "reason": "joined_l3",
+        "source": "passport_public_rfx",
+        "as_of": "2026-12-09",
+        "join": {
+          "method": "exact",
+          "epin": "85624B0012"
+        }
+      },
+      "coverage": {
+        "category": {
+          "state": "available",
+          "reason": "joined_l3",
+          "source": "passport_public_rfx",
+          "as_of": "2026-12-09"
+        },
+        "work_site": {
+          "state": "available",
+          "reason": "resolved",
+          "source": "city_record_notice_text",
+          "as_of": "2026-12-11"
+        }
+      },
+      "work_sites": [
+        {
+          "role": "work_site",
+          "label": "Work site",
+          "address": "1 Centre Street, New York, NY 10007",
+          "quote": "Bid Extension: 85624B0012-CSB 25th FL Construction at 1 Centre Street",
+          "quote_field": "short_title",
+          "basis": "title",
+          "bbl": "1001210001",
+          "zip": "10007",
+          "borough": "Manhattan",
+          "community_district": {
+            "key": "geography:community_district:M01",
+            "id": "M01",
+            "label": "Manhattan Community District 1",
+            "area_kind": "community_district",
+            "boundary_vintage": "2026-05-26"
+          },
+          "located_by": "point_containment"
+        }
+      ],
+      "work_site_scan": {
+        "addresses_found": 4,
+        "rejected": {
+          "bid_drop": 1,
+          "meeting": 1,
+          "agency_office": 0,
+          "unclear": 1
+        },
+        "boroughs_named": [],
+        "sites_named": 1,
+        "sites_placed": 1
+      }
+    },
+    {
+      "request_id": "20261125013",
+      "start_date": "2026-12-08T00:00:00.000",
+      "agency_name": "Housing Authority",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Goods and Services",
+      "short_title": "SMD_Services_Requirements Contract for Preventative Maintenance, and Service Repairs of Various Size Diesel Generators (EMSD) at Various NYCHA Locations Citywide",
+      "pin": "528556",
+      "due_date": "2027-01-07T10:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "SMD_Services_Requirements Contract for Preventative Maintenance, and Service Repairs of Various Size Diesel Generators (EMSD) at Various NYCHA Locations Citywide",
+      "display_title": "SMD_Services_Requirements Contract for Preventative Maintenance, and Service Repairs of Various Size Diesel Generators (EMSD) at Various NYCHA Locations Citywide",
+      "identifiers": {
+        "pin": "528556",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261125013"
+      },
+      "main_commodity_category": {
+        "status": "not_published",
+        "state": "missing",
+        "reason": "pin_not_joined",
+        "source": "passport_public_rfx",
+        "as_of": "2026-12-09"
+      },
+      "coverage": {
+        "category": {
+          "state": "missing",
+          "reason": "pin_not_joined",
+          "source": "passport_public_rfx",
+          "as_of": "2026-12-09"
+        },
+        "work_site": {
+          "state": "missing",
+          "reason": "broad_scope",
+          "source": "city_record_notice_text",
+          "as_of": "2026-12-11"
+        }
+      },
+      "work_sites": [],
+      "work_site_scan": {
+        "addresses_found": 0,
+        "rejected": {
+          "bid_drop": 0,
+          "meeting": 0,
+          "agency_office": 0,
+          "unclear": 0
+        },
+        "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
       }
@@ -3641,7 +3518,7 @@
           "state": "available",
           "reason": "resolved",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [
@@ -3714,7 +3591,7 @@
           "state": "available",
           "reason": "resolved",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [
@@ -3749,6 +3626,201 @@
         "boroughs_named": [],
         "sites_named": 1,
         "sites_placed": 1
+      }
+    },
+    {
+      "request_id": "20261130017",
+      "start_date": "2026-12-08T00:00:00.000",
+      "agency_name": "Fire Department",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "Planned & Emergency Subsurface Utility Markout and Associated Site Support Services",
+      "pin": "05727B0002",
+      "due_date": "2027-01-07T14:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Planned & Emergency Subsurface Utility Markout and Associated Site Support Services",
+      "display_title": "Planned & Emergency Subsurface Utility Markout and Associated Site Support Services",
+      "identifiers": {
+        "pin": "05727B0002",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261130017"
+      },
+      "main_commodity_category": {
+        "status": "matched",
+        "code": "130",
+        "label": "Boring/Drilling Services",
+        "level": 3,
+        "parents": [
+          "2",
+          "19"
+        ],
+        "catalog_version": "snapshot-2026-11-11-6325fbf06b26",
+        "state": "available",
+        "reason": "joined_l3",
+        "source": "passport_public_rfx",
+        "as_of": "2026-12-09",
+        "join": {
+          "method": "exact",
+          "epin": "05727B0002"
+        }
+      },
+      "coverage": {
+        "category": {
+          "state": "available",
+          "reason": "joined_l3",
+          "source": "passport_public_rfx",
+          "as_of": "2026-12-09"
+        },
+        "work_site": {
+          "state": "missing",
+          "reason": "no_place_named",
+          "source": "city_record_notice_text",
+          "as_of": "2026-12-11"
+        }
+      },
+      "work_sites": [],
+      "work_site_scan": {
+        "addresses_found": 0,
+        "rejected": {
+          "bid_drop": 0,
+          "meeting": 0,
+          "agency_office": 0,
+          "unclear": 0
+        },
+        "boroughs_named": [],
+        "sites_named": 0,
+        "sites_placed": 0
+      }
+    },
+    {
+      "request_id": "20261127008",
+      "start_date": "2026-12-07T00:00:00.000",
+      "agency_name": "Citywide Administrative Services",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Goods",
+      "short_title": "85727B0034-Bid 2700021 Various Open Top Containers and Dolly",
+      "pin": "85727B0034",
+      "due_date": "2027-01-11T10:30:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "85727B0034-Bid 2700021 Various Open Top Containers and Dolly",
+      "display_title": "2700021 Various Open Top Containers and Dolly",
+      "identifiers": {
+        "pin": "85727B0034",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261127008"
+      },
+      "main_commodity_category": {
+        "status": "matched",
+        "code": "038",
+        "label": "Facilities Equipment and Supplies",
+        "level": 3,
+        "parents": [
+          "1",
+          "07"
+        ],
+        "catalog_version": "snapshot-2026-11-11-6325fbf06b26",
+        "state": "available",
+        "reason": "joined_l3",
+        "source": "passport_public_rfx",
+        "as_of": "2026-12-09",
+        "join": {
+          "method": "exact",
+          "epin": "85727B0034"
+        }
+      },
+      "coverage": {
+        "category": {
+          "state": "available",
+          "reason": "joined_l3",
+          "source": "passport_public_rfx",
+          "as_of": "2026-12-09"
+        },
+        "work_site": {
+          "state": "missing",
+          "reason": "no_place_named",
+          "source": "city_record_notice_text",
+          "as_of": "2026-12-11"
+        }
+      },
+      "work_sites": [],
+      "work_site_scan": {
+        "addresses_found": 0,
+        "rejected": {
+          "bid_drop": 0,
+          "meeting": 0,
+          "agency_office": 0,
+          "unclear": 0
+        },
+        "boroughs_named": [],
+        "sites_named": 0,
+        "sites_placed": 0
+      }
+    },
+    {
+      "request_id": "20261127011",
+      "start_date": "2026-12-07T00:00:00.000",
+      "agency_name": "Citywide Administrative Services",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Goods",
+      "short_title": "85727B0034-Bid 2700021 Various Open Top Containers and Dolly",
+      "pin": "85727B0034",
+      "due_date": "2027-01-11T10:30:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "85727B0034-Bid 2700021 Various Open Top Containers and Dolly",
+      "display_title": "2700021 Various Open Top Containers and Dolly",
+      "identifiers": {
+        "pin": "85727B0034",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261127011"
+      },
+      "main_commodity_category": {
+        "status": "matched",
+        "code": "038",
+        "label": "Facilities Equipment and Supplies",
+        "level": 3,
+        "parents": [
+          "1",
+          "07"
+        ],
+        "catalog_version": "snapshot-2026-11-11-6325fbf06b26",
+        "state": "available",
+        "reason": "joined_l3",
+        "source": "passport_public_rfx",
+        "as_of": "2026-12-09",
+        "join": {
+          "method": "exact",
+          "epin": "85727B0034"
+        }
+      },
+      "coverage": {
+        "category": {
+          "state": "available",
+          "reason": "joined_l3",
+          "source": "passport_public_rfx",
+          "as_of": "2026-12-09"
+        },
+        "work_site": {
+          "state": "missing",
+          "reason": "only_bid_drop_address",
+          "source": "city_record_notice_text",
+          "as_of": "2026-12-11"
+        }
+      },
+      "work_sites": [],
+      "work_site_scan": {
+        "addresses_found": 1,
+        "rejected": {
+          "bid_drop": 1,
+          "meeting": 0,
+          "agency_office": 0,
+          "unclear": 0
+        },
+        "boroughs_named": [],
+        "sites_named": 0,
+        "sites_placed": 0
       }
     },
     {
@@ -3787,7 +3859,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -3842,7 +3914,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -3895,7 +3967,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -3908,6 +3980,74 @@
           "unclear": 0
         },
         "boroughs_named": [],
+        "sites_named": 0,
+        "sites_placed": 0
+      }
+    },
+    {
+      "request_id": "20261130020",
+      "start_date": "2026-12-07T00:00:00.000",
+      "agency_name": "Environmental Protection",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "82626B0063-BWSO_CB-KR25 Catch Basin Modernization in Brooklyn and Staten Island",
+      "pin": "82626B0063",
+      "due_date": "2027-01-12T10:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "82626B0063-BWSO_CB-KR25 Catch Basin Modernization in Brooklyn and Staten Island",
+      "display_title": "82626B0063-BWSO_CB-KR25 Catch Basin Modernization in Brooklyn and Staten Island",
+      "identifiers": {
+        "pin": "82626B0063",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261130020"
+      },
+      "main_commodity_category": {
+        "status": "matched",
+        "code": "134",
+        "label": "Heavy Construction Services",
+        "level": 3,
+        "parents": [
+          "2",
+          "19"
+        ],
+        "catalog_version": "snapshot-2026-11-11-6325fbf06b26",
+        "state": "available",
+        "reason": "joined_l3",
+        "source": "passport_public_rfx",
+        "as_of": "2026-12-09",
+        "join": {
+          "method": "exact",
+          "epin": "82626B0063"
+        }
+      },
+      "coverage": {
+        "category": {
+          "state": "available",
+          "reason": "joined_l3",
+          "source": "passport_public_rfx",
+          "as_of": "2026-12-09"
+        },
+        "work_site": {
+          "state": "missing",
+          "reason": "borough_only",
+          "source": "city_record_notice_text",
+          "as_of": "2026-12-11"
+        }
+      },
+      "work_sites": [],
+      "work_site_scan": {
+        "addresses_found": 0,
+        "rejected": {
+          "bid_drop": 0,
+          "meeting": 0,
+          "agency_office": 0,
+          "unclear": 0
+        },
+        "boroughs_named": [
+          "Brooklyn",
+          "Staten Island"
+        ],
         "sites_named": 0,
         "sites_placed": 0
       }
@@ -3960,7 +4100,7 @@
           "state": "available",
           "reason": "resolved",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [
@@ -3995,6 +4135,112 @@
         "boroughs_named": [],
         "sites_named": 1,
         "sites_placed": 1
+      }
+    },
+    {
+      "request_id": "20261201045",
+      "start_date": "2026-12-09T00:00:00.000",
+      "agency_name": "Environmental Protection",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Services (other than human services)",
+      "short_title": "82627B0017-BWSO_MCH-908 Preventive Maintenance & Repair of Overhead Cranes & Hoists",
+      "pin": "82627B0017",
+      "due_date": "2027-01-13T10:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "82627B0017-BWSO_MCH-908 Preventive Maintenance & Repair of Overhead Cranes & Hoists",
+      "display_title": "82627B0017-BWSO_MCH-908 Preventive Maintenance & Repair of Overhead Cranes & Hoists",
+      "identifiers": {
+        "pin": "82627B0017",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261201045"
+      },
+      "main_commodity_category": {
+        "status": "not_published",
+        "state": "missing",
+        "reason": "rfx_unavailable",
+        "source": "passport_public_rfx",
+        "as_of": "2026-12-09"
+      },
+      "coverage": {
+        "category": {
+          "state": "missing",
+          "reason": "rfx_unavailable",
+          "source": "passport_public_rfx",
+          "as_of": "2026-12-09"
+        },
+        "work_site": {
+          "state": "missing",
+          "reason": "no_place_named",
+          "source": "city_record_notice_text",
+          "as_of": "2026-12-11"
+        }
+      },
+      "work_sites": [],
+      "work_site_scan": {
+        "addresses_found": 0,
+        "rejected": {
+          "bid_drop": 0,
+          "meeting": 0,
+          "agency_office": 0,
+          "unclear": 0
+        },
+        "boroughs_named": [],
+        "sites_named": 0,
+        "sites_placed": 0
+      }
+    },
+    {
+      "request_id": "20261203012",
+      "start_date": "2026-12-10T00:00:00.000",
+      "agency_name": "Citywide Administrative Services",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Goods",
+      "short_title": "SODIUM HYPOCHLORITE SOLUTION (PARKS DEPARTMENT)",
+      "pin": "85727B0037",
+      "due_date": "2027-01-13T10:30:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "SODIUM HYPOCHLORITE SOLUTION (PARKS DEPARTMENT)",
+      "display_title": "Sodium Hypochlorite Solution (Parks Department)",
+      "identifiers": {
+        "pin": "85727B0037",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261203012"
+      },
+      "main_commodity_category": {
+        "status": "not_published",
+        "state": "missing",
+        "reason": "rfx_unavailable",
+        "source": "passport_public_rfx",
+        "as_of": "2026-12-09"
+      },
+      "coverage": {
+        "category": {
+          "state": "missing",
+          "reason": "rfx_unavailable",
+          "source": "passport_public_rfx",
+          "as_of": "2026-12-09"
+        },
+        "work_site": {
+          "state": "missing",
+          "reason": "broad_scope",
+          "source": "city_record_notice_text",
+          "as_of": "2026-12-11"
+        }
+      },
+      "work_sites": [],
+      "work_site_scan": {
+        "addresses_found": 0,
+        "rejected": {
+          "bid_drop": 0,
+          "meeting": 0,
+          "agency_office": 0,
+          "unclear": 0
+        },
+        "boroughs_named": [],
+        "sites_named": 0,
+        "sites_placed": 0
       }
     },
     {
@@ -4033,7 +4279,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -4098,7 +4344,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -4165,7 +4411,7 @@
           "state": "available",
           "reason": "resolved",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [
@@ -4203,19 +4449,127 @@
       }
     },
     {
+      "request_id": "20261127010",
+      "start_date": "2026-12-08T00:00:00.000",
+      "agency_name": "Housing Authority",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction Related Services",
+      "short_title": "SMD_Services_IDIQ Contract for Demolition and Removal of Bathtubs and Wall Surrounds Including Associated Rough Plumbing Work and Installation of New Roll-In Showers at Various NYCHA Developments Citywide with Borough Focus",
+      "due_date": "2027-01-14T10:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "SMD_Services_IDIQ Contract for Demolition and Removal of Bathtubs and Wall Surrounds Including Associated Rough Plumbing Work and Installation of New Roll-In Showers at Various NYCHA Developments Citywide with Borough Focus",
+      "display_title": "SMD_Services_IDIQ Contract for Demolition and Removal of Bathtubs and Wall Surrounds Including Associated Rough Plumbing Work and Installation of New Roll-In Showers at Various NYCHA Developments Citywide with Borough Focus",
+      "identifiers": {
+        "pin": null,
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261127010"
+      },
+      "main_commodity_category": {
+        "status": "not_published",
+        "state": "missing",
+        "reason": "no_pin",
+        "source": "passport_public_rfx",
+        "as_of": "2026-12-09"
+      },
+      "coverage": {
+        "category": {
+          "state": "missing",
+          "reason": "no_pin",
+          "source": "passport_public_rfx",
+          "as_of": "2026-12-09"
+        },
+        "work_site": {
+          "state": "missing",
+          "reason": "broad_scope",
+          "source": "city_record_notice_text",
+          "as_of": "2026-12-11"
+        }
+      },
+      "work_sites": [],
+      "work_site_scan": {
+        "addresses_found": 0,
+        "rejected": {
+          "bid_drop": 0,
+          "meeting": 0,
+          "agency_office": 0,
+          "unclear": 0
+        },
+        "boroughs_named": [],
+        "sites_named": 0,
+        "sites_placed": 0
+      }
+    },
+    {
+      "request_id": "20261130009",
+      "start_date": "2026-12-09T00:00:00.000",
+      "agency_name": "Housing Authority",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction Related Services",
+      "short_title": "IDIQ General Plumbing Services at Various NYCHA Developments Citywide with Queens and Staten Island Borough Focus",
+      "pin": "528561",
+      "due_date": "2027-01-14T10:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "IDIQ General Plumbing Services at Various NYCHA Developments Citywide with Queens and Staten Island Borough Focus",
+      "display_title": "IDIQ General Plumbing Services at Various NYCHA Developments Citywide with Queens and Staten Island Borough Focus",
+      "identifiers": {
+        "pin": "528561",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261130009"
+      },
+      "main_commodity_category": {
+        "status": "not_published",
+        "state": "missing",
+        "reason": "rfx_unavailable",
+        "source": "passport_public_rfx",
+        "as_of": "2026-12-09"
+      },
+      "coverage": {
+        "category": {
+          "state": "missing",
+          "reason": "rfx_unavailable",
+          "source": "passport_public_rfx",
+          "as_of": "2026-12-09"
+        },
+        "work_site": {
+          "state": "missing",
+          "reason": "broad_scope",
+          "source": "city_record_notice_text",
+          "as_of": "2026-12-11"
+        }
+      },
+      "work_sites": [],
+      "work_site_scan": {
+        "addresses_found": 0,
+        "rejected": {
+          "bid_drop": 0,
+          "meeting": 0,
+          "agency_office": 0,
+          "unclear": 0
+        },
+        "boroughs_named": [
+          "Queens",
+          "Staten Island"
+        ],
+        "sites_named": 0,
+        "sites_placed": 0
+      }
+    },
+    {
       "request_id": "20261125008",
       "start_date": "2026-12-02T00:00:00.000",
       "agency_name": "NYC Health + Hospitals",
       "type_of_notice_description": "Solicitation",
       "category_description": "Construction Related Services",
-      "short_title": "02201602_Jacobi_MDF",
-      "pin": "22202201- ENY- ADA-",
+      "short_title": "Correction: 02201602_Jacobi_MDF",
+      "pin": "02201602_Jacobi_MDF",
       "due_date": "2027-01-14T11:00:00.000",
       "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "02201602_Jacobi_MDF",
-      "display_title": "02201602_Jacobi_MDF",
+      "raw_title": "Correction: 02201602_Jacobi_MDF",
+      "display_title": "Correction: 02201602_Jacobi_MDF",
       "identifiers": {
-        "pin": "22202201- ENY- ADA-",
+        "pin": "02201602_Jacobi_MDF",
         "epin": null,
         "contract_id": null,
         "request_id": "20261125008"
@@ -4238,7 +4592,7 @@
           "state": "missing",
           "reason": "address_role_unclear",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -4249,6 +4603,71 @@
           "meeting": 1,
           "agency_office": 0,
           "unclear": 1
+        },
+        "boroughs_named": [],
+        "sites_named": 0,
+        "sites_placed": 0
+      }
+    },
+    {
+      "request_id": "20260810055",
+      "start_date": "2026-08-17T00:00:00.000",
+      "agency_name": "Citywide Administrative Services",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Services (other than human services)",
+      "short_title": "Bid Extension: RFP Civil Service Examination",
+      "pin": "85625P0005",
+      "due_date": "2027-01-14T14:00:00.000",
+      "selection_method_description": "Competitive Sealed Proposals",
+      "raw_title": "Bid Extension: RFP Civil Service Examination",
+      "display_title": "Bid Extension: RFP Civil Service Examination",
+      "identifiers": {
+        "pin": "85625P0005",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20260810055"
+      },
+      "main_commodity_category": {
+        "status": "matched",
+        "code": "353",
+        "label": "Miscellaneous Professional Services",
+        "level": 3,
+        "parents": [
+          "5",
+          "38"
+        ],
+        "catalog_version": "snapshot-2026-11-11-6325fbf06b26",
+        "state": "available",
+        "reason": "joined_l3",
+        "source": "passport_public_rfx",
+        "as_of": "2026-12-09",
+        "join": {
+          "method": "exact",
+          "epin": "85625P0005"
+        }
+      },
+      "coverage": {
+        "category": {
+          "state": "available",
+          "reason": "joined_l3",
+          "source": "passport_public_rfx",
+          "as_of": "2026-12-09"
+        },
+        "work_site": {
+          "state": "missing",
+          "reason": "broad_scope",
+          "source": "city_record_notice_text",
+          "as_of": "2026-12-11"
+        }
+      },
+      "work_sites": [],
+      "work_site_scan": {
+        "addresses_found": 0,
+        "rejected": {
+          "bid_drop": 0,
+          "meeting": 0,
+          "agency_office": 0,
+          "unclear": 0
         },
         "boroughs_named": [],
         "sites_named": 0,
@@ -4291,7 +4710,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -4304,6 +4723,61 @@
           "unclear": 0
         },
         "boroughs_named": [],
+        "sites_named": 0,
+        "sites_placed": 0
+      }
+    },
+    {
+      "request_id": "20261202018",
+      "start_date": "2026-12-07T00:00:00.000",
+      "agency_name": "Brooklyn Bridge Park",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction Related Services",
+      "short_title": "Brooklyn Bridge Park \u001a 334 Furman Exhibition RFP",
+      "pin": "BBP 334 Furman St Ex",
+      "due_date": "2027-01-14T16:00:00.000",
+      "selection_method_description": "Request for Proposals",
+      "raw_title": "Brooklyn Bridge Park \u001a 334 Furman Exhibition RFP",
+      "display_title": "Brooklyn Bridge Park \u001a 334 Furman Exhibition RFP",
+      "identifiers": {
+        "pin": "BBP 334 Furman St Ex",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261202018"
+      },
+      "main_commodity_category": {
+        "status": "not_published",
+        "state": "missing",
+        "reason": "pin_not_joined",
+        "source": "passport_public_rfx",
+        "as_of": "2026-12-09"
+      },
+      "coverage": {
+        "category": {
+          "state": "missing",
+          "reason": "pin_not_joined",
+          "source": "passport_public_rfx",
+          "as_of": "2026-12-09"
+        },
+        "work_site": {
+          "state": "missing",
+          "reason": "address_role_unclear",
+          "source": "city_record_notice_text",
+          "as_of": "2026-12-11"
+        }
+      },
+      "work_sites": [],
+      "work_site_scan": {
+        "addresses_found": 1,
+        "rejected": {
+          "bid_drop": 0,
+          "meeting": 0,
+          "agency_office": 0,
+          "unclear": 1
+        },
+        "boroughs_named": [
+          "Brooklyn"
+        ],
         "sites_named": 0,
         "sites_placed": 0
       }
@@ -4356,7 +4830,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -4409,7 +4883,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -4422,6 +4896,181 @@
           "unclear": 0
         },
         "boroughs_named": [],
+        "sites_named": 0,
+        "sites_placed": 0
+      }
+    },
+    {
+      "request_id": "20261202039",
+      "start_date": "2026-12-09T00:00:00.000",
+      "agency_name": "Brooklyn Bridge Park",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "Brooklyn Bridge Park Maritime Inspection, Design, Construction Administration & Resident Engineering Services",
+      "pin": "BBP Maritime Inspect",
+      "due_date": "2027-01-15T16:00:00.000",
+      "selection_method_description": "Request for Proposals",
+      "raw_title": "Brooklyn Bridge Park Maritime Inspection, Design, Construction Administration & Resident Engineering Services",
+      "display_title": "Brooklyn Bridge Park Maritime Inspection, Design, Construction Administration & Resident Engineering Services",
+      "identifiers": {
+        "pin": "BBP Maritime Inspect",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261202039"
+      },
+      "main_commodity_category": {
+        "status": "not_published",
+        "state": "missing",
+        "reason": "rfx_unavailable",
+        "source": "passport_public_rfx",
+        "as_of": "2026-12-09"
+      },
+      "coverage": {
+        "category": {
+          "state": "missing",
+          "reason": "rfx_unavailable",
+          "source": "passport_public_rfx",
+          "as_of": "2026-12-09"
+        },
+        "work_site": {
+          "state": "missing",
+          "reason": "borough_only",
+          "source": "city_record_notice_text",
+          "as_of": "2026-12-11"
+        }
+      },
+      "work_sites": [],
+      "work_site_scan": {
+        "addresses_found": 0,
+        "rejected": {
+          "bid_drop": 0,
+          "meeting": 0,
+          "agency_office": 0,
+          "unclear": 0
+        },
+        "boroughs_named": [
+          "Brooklyn"
+        ],
+        "sites_named": 0,
+        "sites_placed": 0
+      }
+    },
+    {
+      "request_id": "20261118004",
+      "start_date": "2026-11-24T00:00:00.000",
+      "agency_name": "NYC Health + Hospitals",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Services (other than human services)",
+      "short_title": "Bid Extension: Critical Facility Management Purchasing Services",
+      "pin": "2877",
+      "due_date": "2027-01-15T17:00:00.000",
+      "selection_method_description": "Request for Proposals",
+      "raw_title": "Bid Extension: Critical Facility Management Purchasing Services",
+      "display_title": "Bid Extension: Critical Facility Management Purchasing Services",
+      "identifiers": {
+        "pin": "2877",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261118004"
+      },
+      "main_commodity_category": {
+        "status": "not_published",
+        "state": "missing",
+        "reason": "pin_not_joined",
+        "source": "passport_public_rfx",
+        "as_of": "2026-12-09"
+      },
+      "coverage": {
+        "category": {
+          "state": "missing",
+          "reason": "pin_not_joined",
+          "source": "passport_public_rfx",
+          "as_of": "2026-12-09"
+        },
+        "work_site": {
+          "state": "missing",
+          "reason": "no_place_named",
+          "source": "city_record_notice_text",
+          "as_of": "2026-12-11"
+        }
+      },
+      "work_sites": [],
+      "work_site_scan": {
+        "addresses_found": 0,
+        "rejected": {
+          "bid_drop": 0,
+          "meeting": 0,
+          "agency_office": 0,
+          "unclear": 0
+        },
+        "boroughs_named": [],
+        "sites_named": 0,
+        "sites_placed": 0
+      }
+    },
+    {
+      "request_id": "20261130019",
+      "start_date": "2026-12-07T00:00:00.000",
+      "agency_name": "Environmental Protection",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "82626B0067-BWSO_CB-X25 Catch Basin Modernization in the Bronx",
+      "pin": "82626B0067",
+      "due_date": "2027-01-19T10:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "82626B0067-BWSO_CB-X25 Catch Basin Modernization in the Bronx",
+      "display_title": "82626B0067-BWSO_CB-X25 Catch Basin Modernization in the Bronx",
+      "identifiers": {
+        "pin": "82626B0067",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261130019"
+      },
+      "main_commodity_category": {
+        "status": "matched",
+        "code": "134",
+        "label": "Heavy Construction Services",
+        "level": 3,
+        "parents": [
+          "2",
+          "19"
+        ],
+        "catalog_version": "snapshot-2026-11-11-6325fbf06b26",
+        "state": "available",
+        "reason": "joined_l3",
+        "source": "passport_public_rfx",
+        "as_of": "2026-12-09",
+        "join": {
+          "method": "exact",
+          "epin": "82626B0067"
+        }
+      },
+      "coverage": {
+        "category": {
+          "state": "available",
+          "reason": "joined_l3",
+          "source": "passport_public_rfx",
+          "as_of": "2026-12-09"
+        },
+        "work_site": {
+          "state": "missing",
+          "reason": "borough_only",
+          "source": "city_record_notice_text",
+          "as_of": "2026-12-11"
+        }
+      },
+      "work_sites": [],
+      "work_site_scan": {
+        "addresses_found": 0,
+        "rejected": {
+          "bid_drop": 0,
+          "meeting": 0,
+          "agency_office": 0,
+          "unclear": 0
+        },
+        "boroughs_named": [
+          "Bronx"
+        ],
         "sites_named": 0,
         "sites_placed": 0
       }
@@ -4462,7 +5111,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -4527,7 +5176,7 @@
           "state": "available",
           "reason": "resolved",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [
@@ -4562,6 +5211,59 @@
         "boroughs_named": [],
         "sites_named": 1,
         "sites_placed": 1
+      }
+    },
+    {
+      "request_id": "20261202024",
+      "start_date": "2026-12-10T00:00:00.000",
+      "agency_name": "Housing Authority",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "SMD_A&CM_RFQ #518120 - Elevator Rehabilitation at Marlboro Houses",
+      "pin": "518120",
+      "due_date": "2027-01-20T11:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "SMD_A&CM_RFQ #518120 - Elevator Rehabilitation at Marlboro Houses",
+      "display_title": "SMD_A&CM_RFQ #518120 - Elevator Rehabilitation at Marlboro Houses",
+      "identifiers": {
+        "pin": "518120",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261202024"
+      },
+      "main_commodity_category": {
+        "status": "not_published",
+        "state": "missing",
+        "reason": "rfx_unavailable",
+        "source": "passport_public_rfx",
+        "as_of": "2026-12-09"
+      },
+      "coverage": {
+        "category": {
+          "state": "missing",
+          "reason": "rfx_unavailable",
+          "source": "passport_public_rfx",
+          "as_of": "2026-12-09"
+        },
+        "work_site": {
+          "state": "missing",
+          "reason": "no_place_named",
+          "source": "city_record_notice_text",
+          "as_of": "2026-12-11"
+        }
+      },
+      "work_sites": [],
+      "work_site_scan": {
+        "addresses_found": 0,
+        "rejected": {
+          "bid_drop": 0,
+          "meeting": 0,
+          "agency_office": 0,
+          "unclear": 0
+        },
+        "boroughs_named": [],
+        "sites_named": 0,
+        "sites_placed": 0
       }
     },
     {
@@ -4612,7 +5314,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -4677,7 +5379,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -4733,7 +5435,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -4746,6 +5448,126 @@
           "unclear": 0
         },
         "boroughs_named": [],
+        "sites_named": 0,
+        "sites_placed": 0
+      }
+    },
+    {
+      "request_id": "20261130013",
+      "start_date": "2026-12-07T00:00:00.000",
+      "agency_name": "NYC Health + Hospitals",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Services (other than human services)",
+      "short_title": "Bid Extension: BH4NYC Loan Repayment Program Evaluator",
+      "pin": "2888",
+      "due_date": "2027-01-22T17:00:00.000",
+      "selection_method_description": "Request for Proposals",
+      "raw_title": "Bid Extension: BH4NYC Loan Repayment Program Evaluator",
+      "display_title": "Bid Extension: Loan Repayment Program Evaluator",
+      "identifiers": {
+        "pin": "2888",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261130013"
+      },
+      "main_commodity_category": {
+        "status": "not_published",
+        "state": "missing",
+        "reason": "pin_not_joined",
+        "source": "passport_public_rfx",
+        "as_of": "2026-12-09"
+      },
+      "coverage": {
+        "category": {
+          "state": "missing",
+          "reason": "pin_not_joined",
+          "source": "passport_public_rfx",
+          "as_of": "2026-12-09"
+        },
+        "work_site": {
+          "state": "missing",
+          "reason": "no_place_named",
+          "source": "city_record_notice_text",
+          "as_of": "2026-12-11"
+        }
+      },
+      "work_sites": [],
+      "work_site_scan": {
+        "addresses_found": 0,
+        "rejected": {
+          "bid_drop": 0,
+          "meeting": 0,
+          "agency_office": 0,
+          "unclear": 0
+        },
+        "boroughs_named": [],
+        "sites_named": 0,
+        "sites_placed": 0
+      }
+    },
+    {
+      "request_id": "20261130021",
+      "start_date": "2026-12-07T00:00:00.000",
+      "agency_name": "Environmental Protection",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "82626B0068-BWSO_CB-QW25 Catch Basin Modernization in Queens",
+      "pin": "82626B0068",
+      "due_date": "2027-01-26T10:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "82626B0068-BWSO_CB-QW25 Catch Basin Modernization in Queens",
+      "display_title": "82626B0068-BWSO_CB-QW25 Catch Basin Modernization in Queens",
+      "identifiers": {
+        "pin": "82626B0068",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261130021"
+      },
+      "main_commodity_category": {
+        "status": "matched",
+        "code": "134",
+        "label": "Heavy Construction Services",
+        "level": 3,
+        "parents": [
+          "2",
+          "19"
+        ],
+        "catalog_version": "snapshot-2026-11-11-6325fbf06b26",
+        "state": "available",
+        "reason": "joined_l3",
+        "source": "passport_public_rfx",
+        "as_of": "2026-12-09",
+        "join": {
+          "method": "exact",
+          "epin": "82626B0068"
+        }
+      },
+      "coverage": {
+        "category": {
+          "state": "available",
+          "reason": "joined_l3",
+          "source": "passport_public_rfx",
+          "as_of": "2026-12-09"
+        },
+        "work_site": {
+          "state": "missing",
+          "reason": "borough_only",
+          "source": "city_record_notice_text",
+          "as_of": "2026-12-11"
+        }
+      },
+      "work_sites": [],
+      "work_site_scan": {
+        "addresses_found": 0,
+        "rejected": {
+          "bid_drop": 0,
+          "meeting": 0,
+          "agency_office": 0,
+          "unclear": 0
+        },
+        "boroughs_named": [
+          "Queens"
+        ],
         "sites_named": 0,
         "sites_placed": 0
       }
@@ -4798,7 +5620,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -4851,7 +5673,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -4859,6 +5681,59 @@
         "addresses_found": 1,
         "rejected": {
           "bid_drop": 1,
+          "meeting": 0,
+          "agency_office": 0,
+          "unclear": 0
+        },
+        "boroughs_named": [],
+        "sites_named": 0,
+        "sites_placed": 0
+      }
+    },
+    {
+      "request_id": "20261202004",
+      "start_date": "2026-12-07T00:00:00.000",
+      "agency_name": "Trust for Governors Island",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Services (other than human services)",
+      "short_title": "roof replacement and structural stabilization of Building 110",
+      "pin": "TGI-D&C-Building110S",
+      "due_date": "2027-01-29T17:00:00.000",
+      "selection_method_description": "Request for Proposals",
+      "raw_title": "roof replacement and structural stabilization of Building 110",
+      "display_title": "roof replacement and structural stabilization of Building 110",
+      "identifiers": {
+        "pin": "TGI-D&C-Building110S",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261202004"
+      },
+      "main_commodity_category": {
+        "status": "not_published",
+        "state": "missing",
+        "reason": "pin_not_joined",
+        "source": "passport_public_rfx",
+        "as_of": "2026-12-09"
+      },
+      "coverage": {
+        "category": {
+          "state": "missing",
+          "reason": "pin_not_joined",
+          "source": "passport_public_rfx",
+          "as_of": "2026-12-09"
+        },
+        "work_site": {
+          "state": "missing",
+          "reason": "no_place_named",
+          "source": "city_record_notice_text",
+          "as_of": "2026-12-11"
+        }
+      },
+      "work_sites": [],
+      "work_site_scan": {
+        "addresses_found": 0,
+        "rejected": {
+          "bid_drop": 0,
           "meeting": 0,
           "agency_office": 0,
           "unclear": 0
@@ -4904,7 +5779,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -4969,7 +5844,60 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
+          "as_of": "2026-12-11"
+        }
+      },
+      "work_sites": [],
+      "work_site_scan": {
+        "addresses_found": 0,
+        "rejected": {
+          "bid_drop": 0,
+          "meeting": 0,
+          "agency_office": 0,
+          "unclear": 0
+        },
+        "boroughs_named": [],
+        "sites_named": 0,
+        "sites_placed": 0
+      }
+    },
+    {
+      "request_id": "20261118002",
+      "start_date": "2026-11-24T00:00:00.000",
+      "agency_name": "NYC Health + Hospitals",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Goods and Services",
+      "short_title": "Correction: Facility Maintenance Information System",
+      "pin": "2848",
+      "due_date": "2027-02-05T17:00:00.000",
+      "selection_method_description": "Request for Proposals",
+      "raw_title": "Correction: Facility Maintenance Information System",
+      "display_title": "Correction: Facility Maintenance Information System",
+      "identifiers": {
+        "pin": "2848",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261118002"
+      },
+      "main_commodity_category": {
+        "status": "not_published",
+        "state": "missing",
+        "reason": "pin_not_joined",
+        "source": "passport_public_rfx",
+        "as_of": "2026-12-09"
+      },
+      "coverage": {
+        "category": {
+          "state": "missing",
+          "reason": "pin_not_joined",
+          "source": "passport_public_rfx",
           "as_of": "2026-12-09"
+        },
+        "work_site": {
+          "state": "missing",
+          "reason": "no_place_named",
+          "source": "city_record_notice_text",
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -5022,7 +5950,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -5087,7 +6015,7 @@
           "state": "available",
           "reason": "resolved",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [
@@ -5167,7 +6095,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -5220,7 +6148,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -5273,7 +6201,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -5326,7 +6254,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -5378,7 +6306,7 @@
           "state": "missing",
           "reason": "address_role_unclear",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -5433,7 +6361,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -5486,7 +6414,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -5539,7 +6467,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -5604,7 +6532,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -5669,7 +6597,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -5734,7 +6662,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -5799,7 +6727,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -5852,7 +6780,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -5905,7 +6833,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -5958,7 +6886,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -6011,7 +6939,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -6064,7 +6992,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -6129,7 +7057,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -6194,7 +7122,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -6247,7 +7175,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -6300,7 +7228,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -6353,7 +7281,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -6406,7 +7334,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -6459,7 +7387,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -6512,7 +7440,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -6565,7 +7493,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -6618,7 +7546,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -6671,7 +7599,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -6724,7 +7652,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -6777,7 +7705,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -6830,7 +7758,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -6883,7 +7811,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -6936,7 +7864,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -6989,7 +7917,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -7042,7 +7970,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -7095,7 +8023,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -7148,7 +8076,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -7201,7 +8129,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -7254,7 +8182,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -7307,7 +8235,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -7360,7 +8288,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -7413,7 +8341,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -7466,7 +8394,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -7519,7 +8447,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -7571,7 +8499,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -7624,7 +8552,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -7689,7 +8617,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -7754,7 +8682,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -7819,7 +8747,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -7884,7 +8812,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -7949,7 +8877,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -8014,7 +8942,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -8079,7 +9007,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -8144,7 +9072,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -8209,7 +9137,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -8274,7 +9202,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -8339,7 +9267,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -8404,7 +9332,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -8469,7 +9397,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -8522,7 +9450,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -8587,7 +9515,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -8652,7 +9580,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -8717,7 +9645,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -8782,7 +9710,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -8847,7 +9775,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -8900,7 +9828,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -8953,7 +9881,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -9006,7 +9934,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -9059,7 +9987,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -9112,7 +10040,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -9165,7 +10093,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -9218,7 +10146,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -9271,7 +10199,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -9324,7 +10252,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -9377,7 +10305,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -9430,7 +10358,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -9483,7 +10411,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -9536,7 +10464,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -9589,7 +10517,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -9642,7 +10570,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -9695,7 +10623,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -9748,7 +10676,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -9813,7 +10741,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -9878,7 +10806,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -9943,7 +10871,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -10008,7 +10936,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -10061,7 +10989,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -10116,7 +11044,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -10171,7 +11099,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -10224,7 +11152,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -10277,7 +11205,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -10330,7 +11258,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -10383,7 +11311,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -10436,7 +11364,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -10489,7 +11417,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -10542,7 +11470,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -10595,7 +11523,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -10648,7 +11576,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -10701,7 +11629,7 @@
           "state": "missing",
           "reason": "address_role_unclear",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -10756,7 +11684,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -10811,7 +11739,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -10864,7 +11792,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -10917,7 +11845,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -10970,7 +11898,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -11023,7 +11951,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-09"
+          "as_of": "2026-12-11"
         }
       },
       "work_sites": [],
@@ -11051,32 +11979,33 @@
     "as_of": "2026-12-09",
     "observed_at": "2026-12-09T17:49:06.061Z",
     "catalog_version": "snapshot-2026-11-11-6325fbf06b26",
-    "open_notices": 188,
-    "available": 63,
-    "missing": 125,
+    "open_notices": 203,
+    "available": 72,
+    "missing": 131,
     "by_reason": {
-      "joined_l3": 63,
-      "no_pin": 4,
+      "joined_l3": 72,
+      "no_pin": 5,
       "pin_not_joined": 120,
       "joined_unmatched": 1,
       "joined_no_label": 0,
       "ambiguous_epin": 0,
       "category_index_unavailable": 0,
-      "rfx_unavailable": 0,
+      "rfx_unavailable": 5,
       "rfx_empty": 0
     },
     "by_join_method": {
-      "exact": 63,
+      "exact": 72,
       "pin_strip_suffix": 0,
       "pin_prefix_of_epin": 0,
       "epin_prefix_of_pin": 0
     },
-    "rfx_rows": 12703,
+    "rfx_rows": 11370,
     "rfx_epins": 11370,
     "rfx_read": {
-      "mode": "live",
+      "mode": "committed_slice",
       "observed_at": "2026-12-09T17:49:06.061Z",
-      "as_of": "2026-12-09"
+      "as_of": "2026-12-09",
+      "live_failure": "rfx-http-403"
     }
   },
   "work_site_coverage": {
@@ -11087,19 +12016,19 @@
     "rule": "A street address in the notice text is a work site only when the notice presents it as the place of the work: it is in the notice title, it follows a LOCATION label that is not part of a pre-bid meeting block, or its sentence says the work, project or facility is located at it. Addresses where bids are delivered or opened, where documents are collected, where a pre-bid meeting or site tour is held, where an agency office sits, or whose role the sentence does not say are never work sites. A work-site address is geocoded in the City Planning Property Address Directory snapshot, placed on its tax-lot point, and joined to the community district whose boundary contains the point. No vendor field, agency name or bare borough is used. Nothing is guessed. Each placed address is labelled from the typed role that sentence supports: \"Work site\", \"Delivery site\", or \"Property in this solicitation\". When a LOCATION line names a facility the notice title already names, the quote is the street address as written.",
     "source": "city_record_notice_text",
     "source_url": "https://data.cityofnewyork.us/d/dg92-zbpx",
-    "as_of": "2026-12-09",
-    "observed_at": "2026-12-09T17:48:45.166Z",
-    "open_notices": 188,
+    "as_of": "2026-12-11",
+    "observed_at": "2026-12-11T00:15:27.661Z",
+    "open_notices": 203,
     "available": 11,
-    "missing": 177,
+    "missing": 192,
     "by_reason": {
       "resolved": 11,
-      "no_place_named": 114,
-      "borough_only": 12,
-      "broad_scope": 22,
+      "no_place_named": 116,
+      "borough_only": 23,
+      "broad_scope": 23,
       "only_bid_drop_address": 25,
       "only_meeting_address": 0,
-      "address_role_unclear": 3,
+      "address_role_unclear": 4,
       "address_not_resolved": 1,
       "ambiguous": 0,
       "notice_text_missing": 0,
@@ -11109,7 +12038,7 @@
       "bid_drop": 52,
       "meeting": 11,
       "agency_office": 2,
-      "unclear": 4
+      "unclear": 5
     },
     "sites_published": 11,
     "notices_with_several_sites": 0,

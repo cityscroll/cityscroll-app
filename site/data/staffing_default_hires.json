@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "delivery_tier": "inline-at-build",
-  "generated_at": "2026-12-08T12:45:58.473Z",
+  "generated_at": "2026-12-11T00:16:04.931Z",
   "source": {
     "name": "City Record Online — Changes in Personnel (APPOINTED)",
     "dataset": "dg92-zbpx",
@@ -17,564 +17,564 @@
   "count": 80,
   "notices": [
     {
-      "request_id": "1004946",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF BUILDINGS",
+      "request_id": "1005728",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 07/12/2026; Provisional Status: Yes; Title Code: 13621; Reason For Change: APPOINTED; Salary: 68468.00; Employee Name: BHARATH,PHILLIP J."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 8POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: BERIQUETTE,VALERIE L."
     },
     {
-      "request_id": "1004943",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPT OF HEALTH/MENTAL HYGIENE",
+      "request_id": "1005727",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 51613; Reason For Change: APPOINTED; Salary: 77211.00; Employee Name: CLARKE,JEFFREY J."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: BOSELLI,ANDREW L."
     },
     {
-      "request_id": "1004941",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005725",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "OFFICE OF RACIAL EQUITY",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: RODRIGUEZ III,RALPH  ."
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 0527A; Reason For Change: APPOINTED; Salary: 163135.00; Employee Name: WRIGHT,ADANA S."
     },
     {
-      "request_id": "1004939",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF BUILDINGS",
+      "request_id": "1005724",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/23/2026; Provisional Status: Yes; Title Code: 10124; Reason For Change: APPOINTED; Salary: 63371.00; Employee Name: GAYWOOD,RACHAEL E."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: BARRY,NAZENGE  ."
     },
     {
-      "request_id": "1004938",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005722",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: TORRES IZQUIERD,PIERRE P."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: BALLARD,VERONICA  ."
     },
     {
-      "request_id": "1004936",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPT OF ENVIRONMENT PROTECTION",
+      "request_id": "1005721",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/23/2026; Provisional Status: Yes; Title Code: 10124; Reason For Change: APPOINTED; Salary: 63371.00; Employee Name: ZAINUDIN,MOHD FAR B."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: AUFSES,ROBIN  ."
     },
     {
-      "request_id": "1004934",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005718",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: MCCARTHY,JAMES L."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: BRANNAN,ALEXANDE J."
     },
     {
-      "request_id": "1004926",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF TRANSPORTATION",
+      "request_id": "1005717",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 56058; Reason For Change: APPOINTED; Salary: 62868.00; Employee Name: ENTIN-BELL,MIRIAM B."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ABBASI,MISHAL  ."
     },
     {
-      "request_id": "1004924",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005716",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: LEON,CHAD  ."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: BENT,KADRAYE  ."
     },
     {
-      "request_id": "1004923",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPT OF ENVIRONMENT PROTECTION",
+      "request_id": "1005715",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/23/2026; Provisional Status: Yes; Title Code: 91628; Reason For Change: APPOINTED; Salary: 555.52; Employee Name: OYOLA,ISIAH T."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: AMANA,BIBI  ."
     },
     {
-      "request_id": "1004921",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005714",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: RUSSO,ANTHONY J."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ANTHONY,DAMON C."
     },
     {
-      "request_id": "1004920",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF BUILDINGS",
+      "request_id": "1005712",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 07/05/2026; Provisional Status: Yes; Title Code: 10004; Reason For Change: APPOINTED; Salary: 68213.00; Employee Name: SHOOR,MATTHEW D."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: APONTE,HEAVEN  ."
     },
     {
-      "request_id": "1004918",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005711",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: MAHON,STEPHEN A."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: BAO,LINGJING  ."
     },
     {
-      "request_id": "1004917",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPT OF ENVIRONMENT PROTECTION",
+      "request_id": "1005710",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/23/2026; Provisional Status: Yes; Title Code: 21822; Reason For Change: APPOINTED; Salary: 69770.00; Employee Name: AHMED,MOONMOON  ."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: BERLANGA,ROQUE D."
     },
     {
-      "request_id": "1004913",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005709",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPT OF YOUTH & COMM DEV SRVS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: NUNEZ,RHASHEED C."
+      "additional_description_1": "Effective Date: 09/13/2026; Provisional Status: Yes; Title Code: 10050; Reason For Change: APPOINTED; Salary: 173500.00; Employee Name: CHANG,CHIN-MAN  ."
     },
     {
-      "request_id": "1004908",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPT OF HEALTH/MENTAL HYGIENE",
+      "request_id": "1005708",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 11/02/2025; Provisional Status: Yes; Title Code: 51022; Reason For Change: APPOINTED; Salary: 41.00; Employee Name: DALEY,MARSHALE P."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ALLEYNE,TARIK  ."
     },
     {
-      "request_id": "1004907",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005707",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: CAYENNE,DENZEL  ."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: BENITEZ,JOSELYN J."
     },
     {
-      "request_id": "1004906",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPT OF HEALTH/MENTAL HYGIENE",
+      "request_id": "1005706",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 07/26/2026; Provisional Status: Yes; Title Code: 60888; Reason For Change: APPOINTED; Salary: 46885.00; Employee Name: TAN,KENNETH Z."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ANDREWS,JANAE A."
     },
     {
-      "request_id": "1004901",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005705",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: YU,SANG MIN  ."
+      "additional_description_1": "Effective Date: 09/18/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: BINNS,ADRIAN G."
     },
     {
-      "request_id": "1004900",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005703",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: TORRES,SAMUEL R."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ACOSTA ROMERO,LETI O."
     },
     {
-      "request_id": "1004899",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPT OF ENVIRONMENT PROTECTION",
+      "request_id": "1005701",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/23/2026; Provisional Status: Yes; Title Code: 06804; Reason For Change: APPOINTED; Salary: 192000.00; Employee Name: ARCHER,LAURA H."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: AKTER,TANIA  ."
     },
     {
-      "request_id": "1004897",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005700",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: BEATO-CONCEPCIO,MISSAEL M."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: BARI,MD A."
     },
     {
-      "request_id": "1004896",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005698",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: MAHABIR,NADEM S."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: BARRERA,KENNY  ."
     },
     {
-      "request_id": "1004893",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005697",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: CASTILLO,MIGUEL  ."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: AZAM,AYMAN  ."
     },
     {
-      "request_id": "1004890",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005696",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "CITY COUNCIL",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: MEALEY,CONNOR J."
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 30166; Reason For Change: APPOINTED; Salary: 130000.00; Employee Name: BERNSTEIN,MAX P."
     },
     {
-      "request_id": "1004889",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005693",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: CARMONA,ZOILO A."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: BENDER,GENERAL  ."
     },
     {
-      "request_id": "1004887",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF TRANSPORTATION",
+      "request_id": "1005692",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 35007; Reason For Change: APPOINTED; Salary: 37499.00; Employee Name: JAMES,JAYDEN R."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: BARTOS,GRETA V."
     },
     {
-      "request_id": "1004885",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF PROBATION",
+      "request_id": "1005691",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 09/01/2026; Provisional Status: Yes; Title Code: 10234; Reason For Change: APPOINTED; Salary: 18.29; Employee Name: JOHNSON,TALIAH  ."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ABAGNALO,MARIE  ."
     },
     {
-      "request_id": "1004884",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPT OF ENVIRONMENT PROTECTION",
+      "request_id": "1005690",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/23/2026; Provisional Status: Yes; Title Code: 10124; Reason For Change: APPOINTED; Salary: 70904.00; Employee Name: SARKODIE,SANDRA B."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ARROYO DIAZ,MARIANGE  ."
     },
     {
-      "request_id": "1004882",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF TRANSPORTATION",
+      "request_id": "1005689",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 35007; Reason For Change: APPOINTED; Salary: 37499.00; Employee Name: CALIENDO,ANTHONY M."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: BRIGMAN,STEPHNEY M."
     },
     {
-      "request_id": "1004880",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005686",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: HELTON,JOSEPH L."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: BAZEMORE,MARK  ."
     },
     {
-      "request_id": "1004877",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005685",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: MCSWEEN,MICHAEL S."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ARANDA,PRISCILL C."
     },
     {
-      "request_id": "1004875",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005684",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: SPENCER,CHRISTOP J."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: AJMAL,JANNAT  ."
     },
     {
-      "request_id": "1004870",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005683",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: MILLER,DAQUAN K."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ADDO,SAFIYA N."
     },
     {
-      "request_id": "1004867",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF BUILDINGS",
+      "request_id": "1005681",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/23/2026; Provisional Status: Yes; Title Code: 30087; Reason For Change: APPOINTED; Salary: 95450.00; Employee Name: LI,WEI  ."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: BLAKE,GRACE J."
     },
     {
-      "request_id": "1004865",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005680",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: KELLY,SEAN P."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ALI,CHELSEA P."
     },
     {
-      "request_id": "1004864",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005678",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: ROSSMAN,THOMAS B."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: APOSTOLOPOULOS,GRACE  ."
     },
     {
-      "request_id": "1004863",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF TRANSPORTATION",
+      "request_id": "1005677",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "OFFICE OF RACIAL EQUITY",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 09/01/2026; Provisional Status: Yes; Title Code: 91110; Reason For Change: APPOINTED; Salary: 43135.00; Employee Name: CRANDELL,KENIGH K."
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 0527A; Reason For Change: APPOINTED; Salary: 133325.00; Employee Name: MANZANO,CARLOS  ."
     },
     {
-      "request_id": "1004862",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005676",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: SANCHEZ,ANNETTE  ."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: AHMED,KOYES  ."
     },
     {
-      "request_id": "1004861",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF BUILDINGS",
+      "request_id": "1005675",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 07/26/2026; Provisional Status: Yes; Title Code: 13621; Reason For Change: APPOINTED; Salary: 59537.00; Employee Name: OLEN,YEHUDAH  ."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: BELLANCE,ADDIE R."
     },
     {
-      "request_id": "1004857",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005673",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: DISALVO,ANTHONY L."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ALMAZAN,YAHAIRA  ."
     },
     {
-      "request_id": "1004856",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005669",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: VOLLARO,JOSEPH T."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: AKTHER,DILRUBA  ."
     },
     {
-      "request_id": "1004852",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005668",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: VARGAS,AARON M."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ANDINO PEREZ,NOEMI  ."
     },
     {
-      "request_id": "1004850",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005667",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: CORNELIUS,DAVID  ."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: BAKER,ANDREA N."
     },
     {
-      "request_id": "1004849",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005665",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: GUELI,DANIEL C."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ADEWOLE,AHMED  ."
     },
     {
-      "request_id": "1004847",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPT OF HEALTH/MENTAL HYGIENE",
+      "request_id": "1005663",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 05/17/2026; Provisional Status: Yes; Title Code: 51181; Reason For Change: APPOINTED; Salary: 103426.00; Employee Name: FLYNN,EAMON P."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: BROOKS,DAVANNA  ."
     },
     {
-      "request_id": "1004846",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPT OF HEALTH/MENTAL HYGIENE",
+      "request_id": "1005662",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT FOR THE AGING",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/23/2026; Provisional Status: Yes; Title Code: 21744; Reason For Change: APPOINTED; Salary: 126000.00; Employee Name: LALANDE-PHIPPS,DENISE A."
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 95016; Reason For Change: APPOINTED; Salary: 187501.00; Employee Name: MCGILL,ELIZABET  ."
     },
     {
-      "request_id": "1004845",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005660",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: SIMPSON,DYLAN C."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ABRAHAM,RASHAD K."
     },
     {
-      "request_id": "1004843",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005658",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: BULLEN,KEFIM A."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ARCHER-PEARSON,ABDUL  ."
     },
     {
-      "request_id": "1004842",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF FINANCE",
+      "request_id": "1005656",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 10209; Reason For Change: APPOINTED; Salary: 24.84; Employee Name: CHISHAKWE,JOANNA T."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: BARNES,CLEOPHUS  ."
     },
     {
-      "request_id": "1004840",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005655",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: GARCIA JR,VICTOR S."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: BROOKE,WINSLOW  ."
     },
     {
-      "request_id": "1004839",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005654",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: HENRIQUEZ,OTONIEL A."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ASIF,MOHAMMAD  ."
     },
     {
-      "request_id": "1004832",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005653",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF CORRECTION",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: LEONE,MICHAEL C."
+      "additional_description_1": "Effective Date: 09/13/2026; Provisional Status: Yes; Title Code: 92511; Reason For Change: APPOINTED; Salary: 346.56; Employee Name: RAMLALL,PARSHURA  ."
     },
     {
-      "request_id": "1004831",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPT OF ENVIRONMENT PROTECTION",
+      "request_id": "1005652",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/23/2026; Provisional Status: Yes; Title Code: 22427; Reason For Change: APPOINTED; Salary: 65.92; Employee Name: HURLEY,JEFFREY R."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ARTIS,NATALIE  ."
     },
     {
-      "request_id": "1004828",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPT OF HEALTH/MENTAL HYGIENE",
+      "request_id": "1005650",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 52040; Reason For Change: APPOINTED; Salary: 57494.00; Employee Name: VERA,GISELLE  ."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: BEST,KENNEDI M."
     },
     {
-      "request_id": "1004826",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF FINANCE",
+      "request_id": "1005649",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 10209; Reason For Change: APPOINTED; Salary: 21.90; Employee Name: BERNSTEIN,MARTIN M."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ALVAREZ,MELISA  ."
     },
     {
-      "request_id": "1004824",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005648",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: TRAVERS,MICHAEL J."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: BARRETT,KALINA R."
     },
     {
-      "request_id": "1004822",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005647",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: TOLEDO,MARVIN A."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: BATES,BRIANA  ."
     },
     {
-      "request_id": "1004820",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005646",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: MANN,GURWINDE S."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: AQUI,KAMARI  ."
     },
     {
-      "request_id": "1004818",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF FINANCE",
+      "request_id": "1005645",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 10209; Reason For Change: APPOINTED; Salary: 20.30; Employee Name: HARINATH,GEETA  ."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ALAWODE-EL,JEMINAT  ."
     },
     {
-      "request_id": "1004815",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPT OF ENVIRONMENT PROTECTION",
+      "request_id": "1005643",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/09/2026; Provisional Status: Yes; Title Code: 81310; Reason For Change: APPOINTED; Salary: 50448.00; Employee Name: BEGLEY III,THOMAS F."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ALHALEMI,NAGHAMAT  ."
     },
     {
-      "request_id": "1004812",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005642",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: MAGLIOCCO,ANTHONY  ."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: BRADFORD,DENHAM M."
     },
     {
-      "request_id": "1004810",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005641",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: O\u001aCONNOR,CHRISTOP  ."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: BIONDO,EDWARD S."
     },
     {
-      "request_id": "1004808",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPT OF HEALTH/MENTAL HYGIENE",
+      "request_id": "1005640",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/23/2026; Provisional Status: Yes; Title Code: 30087; Reason For Change: APPOINTED; Salary: 84498.00; Employee Name: BOGDANICH,PETER E."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ARMSTRONG,LAILAWNA  ."
     },
     {
-      "request_id": "1004807",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005639",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: GRAY,YEHOSHUA M."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ARIAS,HECTOR N."
     },
     {
-      "request_id": "1004805",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF FINANCE",
+      "request_id": "1005636",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/23/2026; Provisional Status: Yes; Title Code: 12626; Reason For Change: APPOINTED; Salary: 72595.00; Employee Name: LEE-WONG,STEPHANI M."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: APPERSON,VALARIE  ."
     },
     {
-      "request_id": "1004803",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF FINANCE",
+      "request_id": "1005635",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "CITY COUNCIL",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 07/26/2026; Provisional Status: Yes; Title Code: 12749; Reason For Change: APPOINTED; Salary: 59700.00; Employee Name: MARSHALL,MIKHAIL R."
+      "additional_description_1": "Effective Date: 09/13/2026; Provisional Status: Yes; Title Code: 40507; Reason For Change: APPOINTED; Salary: 65000.00; Employee Name: HOWARD,MOLLY K."
     },
     {
-      "request_id": "1004802",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPT OF HEALTH/MENTAL HYGIENE",
+      "request_id": "1005633",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 51191; Reason For Change: APPOINTED; Salary: 54799.00; Employee Name: ZHEN,FENG LAN  ."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ALFALLA,CARMEN  ."
     },
     {
-      "request_id": "1004801",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005632",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF CORRECTION",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: ESPOSITO,CHARLES V."
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 12200; Reason For Change: APPOINTED; Salary: 41531.00; Employee Name: ROBINSON,MARCUS D."
     },
     {
-      "request_id": "1004798",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005629",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: PECORINO JR,MICHAEL C."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: BOWSER,TARA  ."
     },
     {
-      "request_id": "1004797",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005627",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: FERNANDEZ,FELIX A."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ALEXIOU,ALICE S."
     },
     {
-      "request_id": "1004796",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005626",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: MAYORGA,MELBIN O."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ANSCHUTZ,DIRK  ."
     },
     {
-      "request_id": "1004794",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF FINANCE",
+      "request_id": "1005624",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/23/2026; Provisional Status: Yes; Title Code: 10251; Reason For Change: APPOINTED; Salary: 59751.00; Employee Name: BECERRA,MARIBEL  ."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: BOONE,JOANNA E."
     },
     {
-      "request_id": "1004792",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005622",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: IRIZARRY,MARCANTH I."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: BAZAN SAAVEDRA,JUAN  ."
     },
     {
-      "request_id": "1004790",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF BUILDINGS",
+      "request_id": "1005621",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/23/2026; Provisional Status: Yes; Title Code: 10004; Reason For Change: APPOINTED; Salary: 133547.00; Employee Name: LAU,KEN R."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: AKTER,HAMIDA  ."
     },
     {
-      "request_id": "1004787",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPT OF HEALTH/MENTAL HYGIENE",
+      "request_id": "1005620",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "TAXI & LIMOUSINE COMMISSION",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/23/2026; Provisional Status: Yes; Title Code: 21744; Reason For Change: APPOINTED; Salary: 87743.00; Employee Name: SUH,JOO HEE  ."
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 30087; Reason For Change: APPOINTED; Salary: 106404.00; Employee Name: FLORES GONZALEZ,ESTEBAN A."
     },
     {
-      "request_id": "1004786",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF BUILDINGS",
+      "request_id": "1005619",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 07/05/2026; Provisional Status: Yes; Title Code: 10004; Reason For Change: APPOINTED; Salary: 68213.00; Employee Name: MILLER AMANKONA,AMANDA L."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: BROWN,CLIFFORD  ."
     },
     {
-      "request_id": "1004785",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005618",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: TORREULLA,ROBERTO  ."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: BAUM,JENNIFER  ."
     },
     {
-      "request_id": "1004784",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "DEPARTMENT OF SANITATION",
+      "request_id": "1005617",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: MYERS,JABARIE  ."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: AYALA,JOSE  ."
     },
     {
-      "request_id": "1004782",
-      "start_date": "2026-09-11T00:00:00.000",
-      "agency_name": "ADMIN TRIALS AND HEARINGS",
+      "request_id": "1005613",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BOARD OF ELECTION POLL WORKERS",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 95711; Reason For Change: APPOINTED; Salary: 120000.00; Employee Name: ZIAUDDIN,MOHAMMAD  ."
+      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ASEBROEK,KELLEN C."
     }
   ]
 }

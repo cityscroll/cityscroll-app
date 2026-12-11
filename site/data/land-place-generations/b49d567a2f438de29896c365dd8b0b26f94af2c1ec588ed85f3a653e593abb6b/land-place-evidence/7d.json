@@ -1,0 +1,561 @@
+{
+  "schema": "cityscroll.land_place_evidence_shard.v1",
+  "key": "7d",
+  "association_kind": "published_project_lot",
+  "generation_id": "b49d567a2f438de29896c365dd8b0b26f94af2c1ec588ed85f3a653e593abb6b",
+  "project_count": 2,
+  "projects": {
+    "2026M0108": {
+      "association_kind": "published_project_lot",
+      "bbl_association_state": "present",
+      "valid_bbls": [
+        "1004780032",
+        "1004780033",
+        "1004780034",
+        "1004780035",
+        "1004780036",
+        "1004780037",
+        "1004780038",
+        "1004780039",
+        "1004780042",
+        "1004787501",
+        "1004787503"
+      ],
+      "invalid_bbls": [],
+      "bbls": {
+        "1004780032": {
+          "layers": {
+            "borough": {
+              "status": "matched",
+              "ids": [
+                "1"
+              ]
+            },
+            "community_district": {
+              "status": "matched",
+              "ids": [
+                "M02"
+              ]
+            },
+            "council_district": {
+              "status": "matched",
+              "ids": [
+                "1"
+              ]
+            },
+            "nta2020": {
+              "status": "matched",
+              "ids": [
+                "MN0201"
+              ]
+            },
+            "police_precinct": {
+              "status": "matched",
+              "ids": [
+                "5"
+              ]
+            }
+          }
+        },
+        "1004780033": {
+          "layers": {
+            "borough": {
+              "status": "matched",
+              "ids": [
+                "1"
+              ]
+            },
+            "community_district": {
+              "status": "matched",
+              "ids": [
+                "M02"
+              ]
+            },
+            "council_district": {
+              "status": "matched",
+              "ids": [
+                "1"
+              ]
+            },
+            "nta2020": {
+              "status": "matched",
+              "ids": [
+                "MN0201"
+              ]
+            },
+            "police_precinct": {
+              "status": "matched",
+              "ids": [
+                "5"
+              ]
+            }
+          }
+        },
+        "1004780034": {
+          "layers": {
+            "borough": {
+              "status": "matched",
+              "ids": [
+                "1"
+              ]
+            },
+            "community_district": {
+              "status": "matched",
+              "ids": [
+                "M02"
+              ]
+            },
+            "council_district": {
+              "status": "matched",
+              "ids": [
+                "1"
+              ]
+            },
+            "nta2020": {
+              "status": "matched",
+              "ids": [
+                "MN0201"
+              ]
+            },
+            "police_precinct": {
+              "status": "matched",
+              "ids": [
+                "5"
+              ]
+            }
+          }
+        },
+        "1004780035": {
+          "layers": {
+            "borough": {
+              "status": "matched",
+              "ids": [
+                "1"
+              ]
+            },
+            "community_district": {
+              "status": "matched",
+              "ids": [
+                "M02"
+              ]
+            },
+            "council_district": {
+              "status": "matched",
+              "ids": [
+                "1"
+              ]
+            },
+            "nta2020": {
+              "status": "matched",
+              "ids": [
+                "MN0201"
+              ]
+            },
+            "police_precinct": {
+              "status": "matched",
+              "ids": [
+                "5"
+              ]
+            }
+          }
+        },
+        "1004780036": {
+          "layers": {
+            "borough": {
+              "status": "matched",
+              "ids": [
+                "1"
+              ]
+            },
+            "community_district": {
+              "status": "matched",
+              "ids": [
+                "M02"
+              ]
+            },
+            "council_district": {
+              "status": "matched",
+              "ids": [
+                "1"
+              ]
+            },
+            "nta2020": {
+              "status": "matched",
+              "ids": [
+                "MN0201"
+              ]
+            },
+            "police_precinct": {
+              "status": "matched",
+              "ids": [
+                "5"
+              ]
+            }
+          }
+        },
+        "1004780037": {
+          "layers": {
+            "borough": {
+              "status": "matched",
+              "ids": [
+                "1"
+              ]
+            },
+            "community_district": {
+              "status": "matched",
+              "ids": [
+                "M02"
+              ]
+            },
+            "council_district": {
+              "status": "matched",
+              "ids": [
+                "1"
+              ]
+            },
+            "nta2020": {
+              "status": "matched",
+              "ids": [
+                "MN0201"
+              ]
+            },
+            "police_precinct": {
+              "status": "matched",
+              "ids": [
+                "5"
+              ]
+            }
+          }
+        },
+        "1004780038": {
+          "layers": {
+            "borough": {
+              "status": "matched",
+              "ids": [
+                "1"
+              ]
+            },
+            "community_district": {
+              "status": "matched",
+              "ids": [
+                "M02"
+              ]
+            },
+            "council_district": {
+              "status": "matched",
+              "ids": [
+                "1"
+              ]
+            },
+            "nta2020": {
+              "status": "matched",
+              "ids": [
+                "MN0201"
+              ]
+            },
+            "police_precinct": {
+              "status": "matched",
+              "ids": [
+                "5"
+              ]
+            }
+          }
+        },
+        "1004780039": {
+          "layers": {
+            "borough": {
+              "status": "matched",
+              "ids": [
+                "1"
+              ]
+            },
+            "community_district": {
+              "status": "matched",
+              "ids": [
+                "M02"
+              ]
+            },
+            "council_district": {
+              "status": "matched",
+              "ids": [
+                "1"
+              ]
+            },
+            "nta2020": {
+              "status": "matched",
+              "ids": [
+                "MN0201"
+              ]
+            },
+            "police_precinct": {
+              "status": "matched",
+              "ids": [
+                "5"
+              ]
+            }
+          }
+        },
+        "1004780042": {
+          "layers": {
+            "borough": {
+              "status": "matched",
+              "ids": [
+                "1"
+              ]
+            },
+            "community_district": {
+              "status": "matched",
+              "ids": [
+                "M02"
+              ]
+            },
+            "council_district": {
+              "status": "matched",
+              "ids": [
+                "1"
+              ]
+            },
+            "nta2020": {
+              "status": "matched",
+              "ids": [
+                "MN0201"
+              ]
+            },
+            "police_precinct": {
+              "status": "matched",
+              "ids": [
+                "5"
+              ]
+            }
+          }
+        },
+        "1004787501": {
+          "layers": {
+            "borough": {
+              "status": "matched",
+              "ids": [
+                "1"
+              ]
+            },
+            "community_district": {
+              "status": "matched",
+              "ids": [
+                "M02"
+              ]
+            },
+            "council_district": {
+              "status": "matched",
+              "ids": [
+                "1"
+              ]
+            },
+            "nta2020": {
+              "status": "matched",
+              "ids": [
+                "MN0201"
+              ]
+            },
+            "police_precinct": {
+              "status": "matched",
+              "ids": [
+                "5"
+              ]
+            }
+          }
+        },
+        "1004787503": {
+          "layers": {
+            "borough": {
+              "status": "matched",
+              "ids": [
+                "1"
+              ]
+            },
+            "community_district": {
+              "status": "matched",
+              "ids": [
+                "M02"
+              ]
+            },
+            "council_district": {
+              "status": "matched",
+              "ids": [
+                "1"
+              ]
+            },
+            "nta2020": {
+              "status": "matched",
+              "ids": [
+                "MN0201"
+              ]
+            },
+            "police_precinct": {
+              "status": "matched",
+              "ids": [
+                "5"
+              ]
+            }
+          }
+        }
+      },
+      "places": {
+        "borough": {
+          "1": [
+            "1004780032",
+            "1004780033",
+            "1004780034",
+            "1004780035",
+            "1004780036",
+            "1004780037",
+            "1004780038",
+            "1004780039",
+            "1004780042",
+            "1004787501",
+            "1004787503"
+          ]
+        },
+        "community_district": {
+          "M02": [
+            "1004780032",
+            "1004780033",
+            "1004780034",
+            "1004780035",
+            "1004780036",
+            "1004780037",
+            "1004780038",
+            "1004780039",
+            "1004780042",
+            "1004787501",
+            "1004787503"
+          ]
+        },
+        "council_district": {
+          "1": [
+            "1004780032",
+            "1004780033",
+            "1004780034",
+            "1004780035",
+            "1004780036",
+            "1004780037",
+            "1004780038",
+            "1004780039",
+            "1004780042",
+            "1004787501",
+            "1004787503"
+          ]
+        },
+        "nta2020": {
+          "MN0201": [
+            "1004780032",
+            "1004780033",
+            "1004780034",
+            "1004780035",
+            "1004780036",
+            "1004780037",
+            "1004780038",
+            "1004780039",
+            "1004780042",
+            "1004787501",
+            "1004787503"
+          ]
+        },
+        "police_precinct": {
+          "5": [
+            "1004780032",
+            "1004780033",
+            "1004780034",
+            "1004780035",
+            "1004780036",
+            "1004780037",
+            "1004780038",
+            "1004780039",
+            "1004780042",
+            "1004787501",
+            "1004787503"
+          ]
+        }
+      },
+      "publisher_geography": {
+        "borough": "Manhattan",
+        "community_district": "M02",
+        "council_district": "1"
+      }
+    },
+    "2026M0382": {
+      "association_kind": "published_project_lot",
+      "bbl_association_state": "present",
+      "valid_bbls": [
+        "1010250025"
+      ],
+      "invalid_bbls": [],
+      "bbls": {
+        "1010250025": {
+          "layers": {
+            "borough": {
+              "status": "matched",
+              "ids": [
+                "1"
+              ]
+            },
+            "community_district": {
+              "status": "matched",
+              "ids": [
+                "M05"
+              ]
+            },
+            "council_district": {
+              "status": "matched",
+              "ids": [
+                "3"
+              ]
+            },
+            "nta2020": {
+              "status": "matched",
+              "ids": [
+                "MN0502"
+              ]
+            },
+            "police_precinct": {
+              "status": "matched",
+              "ids": [
+                "18"
+              ]
+            }
+          }
+        }
+      },
+      "places": {
+        "borough": {
+          "1": [
+            "1010250025"
+          ]
+        },
+        "community_district": {
+          "M05": [
+            "1010250025"
+          ]
+        },
+        "council_district": {
+          "3": [
+            "1010250025"
+          ]
+        },
+        "nta2020": {
+          "MN0502": [
+            "1010250025"
+          ]
+        },
+        "police_precinct": {
+          "18": [
+            "1010250025"
+          ]
+        }
+      },
+      "publisher_geography": {
+        "borough": "Manhattan",
+        "community_district": "M05",
+        "council_district": "3"
+      }
+    }
+  }
+}

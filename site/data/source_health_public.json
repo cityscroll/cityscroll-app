@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.public_source_health.v1",
-  "generated_at": "2026-12-08T12:46:28.815Z",
+  "generated_at": "2026-12-11T00:16:57.921Z",
   "available": true,
   "source_count": 71,
   "sources": [
@@ -476,12 +476,12 @@
             "basis": null
           },
           "cityscroll_checked_acquired": {
-            "at": "2026-12-08T12:14:39.504Z",
+            "at": "2026-12-10T23:34:03.971Z",
             "state": "KNOWN",
             "basis": "cityscroll_acquisition"
           },
           "cityscroll_serving": {
-            "at": "2026-12-08T12:14:39.504Z",
+            "at": "2026-12-10T23:34:03.971Z",
             "state": "KNOWN",
             "basis": "cityscroll_materialization"
           }
@@ -498,7 +498,7 @@
           "max_date": null
         },
         "publisher_vintage": null,
-        "retrieved_at": "2026-12-08T12:14:39.504Z",
+        "retrieved_at": "2026-12-10T23:34:03.971Z",
         "expected_lag_tolerance_days": 45,
         "current_lag": {
           "value": null,
@@ -583,7 +583,7 @@
             "basis": "cityscroll_acquisition"
           },
           "cityscroll_serving": {
-            "at": "2026-12-08T12:14:46.932Z",
+            "at": "2026-12-10T23:34:11.968Z",
             "state": "KNOWN",
             "basis": "cityscroll_materialization"
           }
@@ -822,8 +822,10 @@
       "expected_cadence": "Daily",
       "mode": "continuous",
       "health": {
-        "status": "Healthy",
-        "reason_codes": [],
+        "status": "Delayed",
+        "reason_codes": [
+          "publisher-clock-stale"
+        ],
         "clocks": {
           "publisher_updated": {
             "at": "2026-12-03T00:00:00.000Z",
@@ -1490,12 +1492,12 @@
             "basis": null
           },
           "cityscroll_checked_acquired": {
-            "at": "2026-11-03T19:29:08.996Z",
+            "at": "2026-12-10T14:52:50.444Z",
             "state": "KNOWN",
             "basis": "cityscroll_acquisition"
           },
           "cityscroll_serving": {
-            "at": "2026-11-03T19:29:09.207Z",
+            "at": "2026-12-10T14:52:50.791Z",
             "state": "KNOWN",
             "basis": "cityscroll_materialization"
           }
@@ -1512,7 +1514,7 @@
           "max_date": null
         },
         "publisher_vintage": null,
-        "retrieved_at": "2026-11-03T19:29:08.996Z",
+        "retrieved_at": "2026-12-10T14:52:50.444Z",
         "expected_lag_tolerance_days": 45,
         "current_lag": {
           "value": null,
@@ -3588,7 +3590,7 @@
             "basis": "cityscroll_acquisition"
           },
           "cityscroll_serving": {
-            "at": "2026-12-08T12:46:28.815Z",
+            "at": "2026-12-11T00:16:57.921Z",
             "state": "KNOWN",
             "basis": "cityscroll_materialization"
           }

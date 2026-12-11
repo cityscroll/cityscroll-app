@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
-  "version": "v1-b1f3bc934b18b331",
-  "generated_at": "2026-12-07T12:52:29.979Z",
+  "version": "v1-72028d5278f535aa",
+  "generated_at": "2026-12-11T00:19:02.398Z",
   "near_you_slice_count": 2450,
   "community_district_digest_slice_count": 59,
   "meeting_slice_count": 91,
   "residential_place_count": 197,
   "coverage_census": {
-    "ready": 831,
+    "ready": 832,
     "zero": 364,
-    "source_unavailable": 1255
+    "source_unavailable": 1254
   },
   "publication_dependencies": {
-    "parcel_membership_generation": "2026-12-07T12:32:02.920Z",
+    "parcel_membership_generation": "2026-12-11T00:14:38.208Z",
     "parcel_coordinate_vintage": "pluto_25v4",
-    "assertion_generation": "refresh-ffd62ff6617c",
-    "source_generation": "2026-12-07T12:31:53.473Z"
+    "assertion_generation": "refresh-b46f03056aff",
+    "source_generation": "2026-12-11T00:14:32.327Z"
   }
 }

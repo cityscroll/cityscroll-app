@@ -1577,7 +1577,7 @@
   },
   "membership": {
     "schema": "cityscroll.parcel-membership-manifest.v1",
-    "generated_at": "2026-12-10T00:23:51.354Z",
+    "generated_at": "2026-12-11T00:14:38.208Z",
     "inputs": {
       "points_sha256": "14fe925d8943a13100fe70cc98479a2bad3d96652af2380729e155ded43ab3c0",
       "point_coordinate_vintage": "pluto_25v4"
@@ -1666,11 +1666,11 @@
     },
     "resolved_parcels": 857161,
     "build": {
-      "started_at": "2026-12-10T00:23:47.749Z",
-      "completed_at": "2026-12-10T00:23:51.354Z",
-      "duration_ms": 3606,
-      "index_ms": 1038,
-      "resolve_ms": 1171
+      "started_at": "2026-12-11T00:14:34.321Z",
+      "completed_at": "2026-12-11T00:14:38.209Z",
+      "duration_ms": 3887,
+      "index_ms": 1146,
+      "resolve_ms": 1276
     }
   }
 }

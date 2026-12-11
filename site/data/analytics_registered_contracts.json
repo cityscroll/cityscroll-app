@@ -1,8 +1,8 @@
 {
   "schema": "cityscroll.analytics_registered_contracts.v1",
   "projection_contract": "cityscroll.analytical_projection.v1",
-  "generated_at": "2026-12-08T12:14:39.504Z",
-  "snapshot_date": "2026-12-08",
+  "generated_at": "2026-12-10T23:34:03.971Z",
+  "snapshot_date": "2026-12-10",
   "population_definition": "Normalized Checkbook NYC registered expense contracts; one row per exact prime_contract_id across explicit collection fiscal-year partitions.",
   "dimensions": [
     "agency",
@@ -32,15 +32,15 @@
     "city_record_missing_pin_contract_count"
   ],
   "registration_timing_summary": {
-    "total_contract_count": 30364,
-    "eligible_contract_count": 30364,
+    "total_contract_count": 30450,
+    "eligible_contract_count": 30450,
     "missing_date_contract_count": 0,
-    "retroactive_contract_count": 16710,
-    "early_on_time_contract_count": 13654,
-    "retroactive_share": 0.550322750625741,
+    "retroactive_contract_count": 16749,
+    "early_on_time_contract_count": 13701,
+    "retroactive_share": 0.5500492610837439,
     "missing_date_share": 0,
     "median_lag_days": 7,
-    "p75_lag_days": 109,
+    "p75_lag_days": 110,
     "p90_lag_days": 447,
     "excluded_row_count": 0
   },
@@ -49,16 +49,16 @@
     "city_record_input": "site/data/ocp_awards_warehouse_lookup.json",
     "pin_enrichment": null,
     "buckets": {
-      "exact": 5322,
-      "none": 11940,
-      "cannot_evaluate_missing_pin": 13102
+      "exact": 5317,
+      "none": 11980,
+      "cannot_evaluate_missing_pin": 13153
     }
   },
   "source_population": {
     "source_tag": "checkbook-contracts",
-    "observed_at": "2026-12-08T12:14:39.504Z",
+    "observed_at": "2026-12-10T23:34:03.971Z",
     "observation_basis": "acquisition receipt pulled_at",
-    "normalized_unique_contracts": 30364,
+    "normalized_unique_contracts": 30450,
     "source_fiscal_years": [
       2025,
       2026,
@@ -68,22 +68,22 @@
   },
   "representation": "sharded",
   "shard_schema": "cityscroll.analytics_registered_contracts_shard.v1",
-  "row_count": 30364,
+  "row_count": 30450,
   "shards": [
     {
       "path": "analytics_registered_contracts/shard-000.json",
-      "bytes": 18672004,
+      "bytes": 18671838,
       "row_count": 14380
     },
     {
       "path": "analytics_registered_contracts/shard-001.json",
-      "bytes": 18672861,
-      "row_count": 14345
+      "bytes": 18673337,
+      "row_count": 14346
     },
     {
       "path": "analytics_registered_contracts/shard-002.json",
-      "bytes": 2147144,
-      "row_count": 1639
+      "bytes": 2258251,
+      "row_count": 1724
     }
   ]
 }

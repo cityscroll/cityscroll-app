@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-08T12:38:05.207Z",
+  "generated_at": "2026-12-11T00:14:30.120Z",
   "sources": [
     "zap-api-dispositions",
     "zap-api-milestones"
@@ -9,15 +9,15 @@
   "materialization": {
     "method": "zap_published_hearing_sweep_v2",
     "mode": "live",
-    "today": "2026-12-08",
+    "today": "2026-12-11",
     "projects_listed": 234,
     "projects_fetched": 234,
     "projects_failed": 0,
     "unavailable_project_ids": [],
-    "hearings_extracted": 398,
-    "disposition_hearings_extracted": 88,
+    "hearings_extracted": 401,
+    "disposition_hearings_extracted": 91,
     "milestone_hearings_extracted": 310,
-    "disposition_upcoming_count": 4,
+    "disposition_upcoming_count": 5,
     "milestone_upcoming_count": 101,
     "incremental_milestone_count": 101,
     "accepted_milestone_classes": {
@@ -26,7 +26,7 @@
     },
     "published_meeting_dates_evaluated": 818,
     "hearing_shaped_candidates_reviewed": 792,
-    "upcoming_count": 105,
+    "upcoming_count": 106,
     "statuses": [
       "In Public Review",
       "Noticed",
@@ -36,47 +36,6 @@
     "polite_delay_ms": 350
   },
   "hearings": [
-    {
-      "schema_version": 1,
-      "source": "zap-api-dispositions",
-      "project_id": "2025X0283",
-      "portal_url": "https://zap.planning.nyc.gov/projects/2025X0283",
-      "borough": "Bronx",
-      "disposition_id": "94b0e7ef-49c9-f011-bbd3-001dd806079d",
-      "disposition_name": "2025X0283_ZM_BX BP",
-      "representing": "Borough President",
-      "phase_id": "borough_president",
-      "hearing_date": "2026-12-08",
-      "hearing_at": "2026-12-08T15:00:00.000Z",
-      "hearing_location_raw": "Virtual: https://bit.ly/FordhamLandingS (Meeting ID: 254 350 340 544 769 7; Passcode: R2yP2DY7)",
-      "venue_address": null,
-      "livestream_url": null,
-      "vote_location": null,
-      "attendance_modes": [],
-      "maps_url": null,
-      "parse_status": "raw_only",
-      "provenance": {
-        "field": "dcp-publichearinglocation",
-        "source": "zap-api-dispositions",
-        "derived": [],
-        "hearing_at": {
-          "field": "dcp-dateofpublichearing",
-          "source": "zap-api-dispositions",
-          "value": "2026-12-08T15:00:00.000Z"
-        },
-        "representing": {
-          "field": "dcp-representing",
-          "source": "zap-api-dispositions",
-          "value": "Borough President"
-        }
-      },
-      "project_name": "Fordham Landing South Rezoning",
-      "public_status": "In Public Review",
-      "community_district": "X07",
-      "cc_district": "16",
-      "latitude": null,
-      "longitude": null
-    },
     {
       "schema_version": 1,
       "source": "zap-api-dispositions",
@@ -4049,6 +4008,55 @@
     },
     {
       "schema_version": 1,
+      "source": "zap-api-dispositions",
+      "project_id": "2024X0217",
+      "portal_url": "https://zap.planning.nyc.gov/projects/2024X0217",
+      "borough": "Bronx",
+      "disposition_id": "ac07e366-0aa6-f111-b8de-001dd8070e6e",
+      "disposition_name": "2024X0217_HA_BX CB1",
+      "representing": "Community Board",
+      "phase_id": "community_board",
+      "hearing_date": "2026-12-17",
+      "hearing_at": "2026-12-17T23:00:00.000Z",
+      "hearing_location_raw": "Lincoln+ HHC Medical and Mental Health Center 234 East 149th Street - Lower Level (Employee Lounge) Bronx, NY 10454",
+      "venue_address": "Lincoln+ HHC Medical and Mental Health Center 234 East 149th Street - Lower Level (Employee Lounge) Bronx, NY 10454",
+      "livestream_url": null,
+      "vote_location": null,
+      "attendance_modes": [
+        "in_person"
+      ],
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=Lincoln%2B%20HHC%20Medical%20and%20Mental%20Health%20Center%20234%20East%20149th%20Street%20-%20Lower%20Level%20(Employee%20Lounge)%20Bronx%2C%20NY%2010454%2C%20New%20York%2C%20NY",
+      "parse_status": "partial",
+      "provenance": {
+        "field": "dcp-publichearinglocation",
+        "source": "zap-api-dispositions",
+        "derived": [
+          {
+            "field": "venue_address",
+            "method": "address_shaped_raw",
+            "excerpt": "Lincoln+ HHC Medical and Mental Health Center 234 East 149th Street - Lower Level (Employee Lounge) Bronx, NY 10454"
+          }
+        ],
+        "hearing_at": {
+          "field": "dcp-dateofpublichearing",
+          "source": "zap-api-dispositions",
+          "value": "2026-12-17T23:00:00.000Z"
+        },
+        "representing": {
+          "field": "dcp-representing",
+          "source": "zap-api-dispositions",
+          "value": "Community Board"
+        }
+      },
+      "project_name": "Melrose Cornerstone B2",
+      "public_status": "In Public Review",
+      "community_district": "X01",
+      "cc_district": "17",
+      "latitude": null,
+      "longitude": null
+    },
+    {
+      "schema_version": 1,
       "source": "zap-api-milestones",
       "project_id": "2024M0148",
       "project_name": "22 East 119th Street Rezoning",
@@ -4126,6 +4134,55 @@
         },
         "derived": []
       }
+    },
+    {
+      "schema_version": 1,
+      "source": "zap-api-dispositions",
+      "project_id": "2025Q0494",
+      "portal_url": "https://zap.planning.nyc.gov/projects/2025Q0494",
+      "borough": "Queens",
+      "disposition_id": "3795776b-057b-f111-ab0f-001dd8011a01",
+      "disposition_name": "2025Q0494_ZR_QN CB9",
+      "representing": "Community Board",
+      "phase_id": "community_board",
+      "hearing_date": "2027-01-13",
+      "hearing_at": "2027-01-13T00:15:00.000Z",
+      "hearing_location_raw": "120-55 Queens Boulevard, Kew Gardens NY 11424 RM200",
+      "venue_address": "120-55 Queens Boulevard, Kew Gardens NY 11424 RM200",
+      "livestream_url": null,
+      "vote_location": null,
+      "attendance_modes": [
+        "in_person"
+      ],
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=120-55%20Queens%20Boulevard%2C%20Kew%20Gardens%20NY%2011424%20RM200%2C%20New%20York%2C%20NY",
+      "parse_status": "partial",
+      "provenance": {
+        "field": "dcp-publichearinglocation",
+        "source": "zap-api-dispositions",
+        "derived": [
+          {
+            "field": "venue_address",
+            "method": "address_shaped_raw",
+            "excerpt": "120-55 Queens Boulevard, Kew Gardens NY 11424 RM200"
+          }
+        ],
+        "hearing_at": {
+          "field": "dcp-dateofpublichearing",
+          "source": "zap-api-dispositions",
+          "value": "2027-01-13T00:15:00.000Z"
+        },
+        "representing": {
+          "field": "dcp-representing",
+          "source": "zap-api-dispositions",
+          "value": "Community Board"
+        }
+      },
+      "project_name": "120-27 84th Avenue Rezoning",
+      "public_status": "In Public Review",
+      "community_district": "Q09",
+      "cc_district": "29",
+      "latitude": null,
+      "longitude": null
     },
     {
       "schema_version": 1,

@@ -4,16 +4,16 @@
     "name": "Civil Service List (Active)",
     "dataset_id": "vx8i-nprf",
     "url": "https://data.cityofnewyork.us/resource/vx8i-nprf.json",
-    "fetched_at": "2026-12-05",
+    "fetched_at": "2026-12-11",
     "refresh_cadence": "Daily",
     "stale_after_days": 3,
     "privacy": "Only aggregate counts are retained; candidate records and names are not copied."
   },
   "summary": {
-    "candidate_rows": "413488",
-    "distinct_exams": "883",
-    "distinct_titles": "436",
-    "latest_established": "2026-12-02T00:00:00.000",
+    "candidate_rows": "412094",
+    "distinct_exams": "886",
+    "distinct_titles": "438",
+    "latest_established": "2026-12-09T00:00:00.000",
     "latest_extension": "2027-11-25T00:00:00.000"
   }
 }

@@ -8894,5 +8894,10 @@
       "request_id": "20260519007",
       "snapshot_state": "absent"
     }
+  },
+  "freshness": {
+    "state": "stale",
+    "max_age_ms": 129600000,
+    "refresh_error": null
   }
 }

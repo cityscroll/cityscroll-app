@@ -17284,8 +17284,8 @@
   "sources": {
     "catalog": {
       "path": "site/data/land_project_catalog.json",
-      "content_id": "fnv1a32:daa74a88:243",
-      "sha256": "2b514313276951b9c1887ecb0a74e4c69952f0c7339a849630b1519f1daff4bb"
+      "content_id": "fnv1a32:39ed9201:243",
+      "sha256": "4a16c07eb74e9cb5169af524bf3408e88550eb66d0696a8cf4d11a38d69fe9ba"
     },
     "bbl_index": {
       "path": "site/data/zap_bbl_warehouse_lookup.json",
@@ -17302,13 +17302,13 @@
         "nta2020": "26B",
         "police_precinct": "26B"
       },
-      "sha256": "2a5c1dcb861c01f2c3fa275952c25df49f1064e6a4a45580884905886bcfaf34"
+      "sha256": "ed32f2b845f162f1792860f16ebcc6e201e2451559279e669bc5c883de656220"
     }
   },
   "source_dates": {
-    "catalog_content_id": "fnv1a32:daa74a88:243",
-    "catalog_materialized_at": "2026-12-08T12:46:28.815Z",
-    "catalog_generated_at": "2026-12-08T12:32:49.591Z",
+    "catalog_content_id": "fnv1a32:39ed9201:243",
+    "catalog_materialized_at": "2026-12-11T00:16:57.921Z",
+    "catalog_generated_at": "2026-12-11T00:08:47.477Z",
     "bbl_materialized_at": "2026-12-08T12:46:22.360Z",
     "parcel_coordinate_vintage": "pluto_25v4",
     "boundary_vintages": {
@@ -17321,8 +17321,8 @@
   },
   "generation": {
     "derivation": "node tools/build_land_place_membership.mjs",
-    "content_id": "fnv1a32:71066b0f:243",
-    "id": "427ae61a48f4ceb61a9d4ea6a2c4d058871f7446ce9cda118b708f1fcc60bd68",
-    "built_at": "2026-12-08T12:46:28.815Z"
+    "content_id": "fnv1a32:c4b4f5d0:243",
+    "id": "b49d567a2f438de29896c365dd8b0b26f94af2c1ec588ed85f3a653e593abb6b",
+    "built_at": "2026-12-11T00:16:57.921Z"
   }
 }

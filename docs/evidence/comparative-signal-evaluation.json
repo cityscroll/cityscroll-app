@@ -15,9 +15,9 @@
         "metric_family": "within_contract_registered_amount_change",
         "basis": "frozen_inspection_receipt",
         "rule": "a detected change is shown only where the frozen receipt carries an inspection verdict for it",
-        "detected": 108,
+        "detected": 110,
         "shown": 2,
-        "admitted_unshown": 106,
+        "admitted_unshown": 108,
         "unshown_reason": "awaiting_extended_inspection_sample"
       }
     ]
@@ -27,7 +27,7 @@
     "source_contracts": "5d4f26cdbcff9fe7f8a4f78c13bb2b221fee86f361cd60badd9e0e1de0192032",
     "award_receipts": "a6fe4a65a0680d27918a756935ee6e0c87e0c60651adbc3994494aa46918ea02",
     "story_signals": "b0fec26b31378931cea9bae3d3814f8af6fb6bfa7185353b2b3d2d482b6447d3",
-    "procurement": "cd3170ea8daf292c6c19457caf879245420612dcd467e59200ffdc272efa26cb",
+    "procurement": "d91f92c6a7abde96fe7b5b5a5f9f907052ec64b4acfde4dfcbd6678f673073a2",
     "negative_control": "977d6ba5b8c45ea784a965b21b8fa7a9b142de401e14451d88873cbc6da5b8de",
     "frozen_cases": "50ed469b54a553d060529a48a21345b20ef051aa0aaf9e3dcd26ccbcad4e7844"
   },
@@ -70,8 +70,8 @@
       "definition": "Outputs supported for inspection / eligible inputs actually evaluated by each shipped pilot",
       "aggregate": {
         "numerator": 3,
-        "denominator": 9478,
-        "rate": 0.000317
+        "denominator": 9489,
+        "rate": 0.000316
       },
       "families": {
         "source_bounded_award_rank": {
@@ -84,11 +84,11 @@
         "within_contract_registered_amount_change": {
           "denominator_basis": "unique committed Checkbook observations with two positive registered amounts",
           "numerator": 2,
-          "denominator": 9477,
+          "denominator": 9488,
           "rate": 0.000211,
-          "source_observation_context": 9478,
-          "detected_changes": 108,
-          "admitted_unshown": 106
+          "source_observation_context": 9489,
+          "detected_changes": 110,
+          "admitted_unshown": 108
         }
       }
     },

@@ -1,18 +1,18 @@
 {
   "schema": "cityscroll.first_class_refresh_run_history.v1",
-  "generated_at": "2026-12-04T16:33:10.525Z",
+  "generated_at": "2026-12-11T00:45:40.046Z",
   "run": {
-    "run_id": "github-actions:47363114734:1",
-    "github_run_id": 47363114734,
-    "run_url": "https://github.com/cityscroll/cityscroll-app/actions/runs/47363114734",
+    "run_id": "github-actions:48672339868:1",
+    "github_run_id": 48672339868,
+    "run_url": "https://github.com/cityscroll/cityscroll-app/actions/runs/48672339868",
     "trigger": "schedule",
-    "started_at": "2026-12-04T15:19:53Z",
-    "finished_at": "2026-12-04T16:33:10.525Z",
-    "code_revision": "a59a6fa981c39763f8fda7dcd955ed806f89b58e"
+    "started_at": "2026-12-10T23:29:09Z",
+    "finished_at": "2026-12-11T00:45:40.046Z",
+    "code_revision": "0f2d31a577c12c1411049efacb909f0d0a69f21c"
   },
-  "total": 57,
-  "due_count": 43,
-  "published_count": 36,
+  "total": 58,
+  "due_count": 50,
+  "published_count": 38,
   "datasets": [
     {
       "id": "agency-constellation",
@@ -26,9 +26,9 @@
     {
       "id": "agency-obligations",
       "public_artifact_path": "site/data/agency_obligations_lookup.json",
-      "due": true,
-      "acquisition_status": "failed",
-      "builder_status": "not_applicable",
+      "due": false,
+      "acquisition_status": "not_due",
+      "builder_status": "not_due",
       "rebuild_status": "succeeded",
       "published": false
     },
@@ -98,20 +98,20 @@
     {
       "id": "city-record-pin-chain",
       "public_artifact_path": "site/data/city_record_pin_chain_warehouse_lookup.json",
-      "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "not_applicable",
+      "due": false,
+      "acquisition_status": "not_due",
+      "builder_status": "not_due",
       "rebuild_status": "succeeded",
-      "published": true
+      "published": false
     },
     {
       "id": "committee-graph",
       "public_artifact_path": "site/data/committee_graph_lookup.json",
       "due": true,
-      "acquisition_status": "succeeded",
+      "acquisition_status": "failed",
       "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
-      "published": true
+      "published": false
     },
     {
       "id": "community-board-budget-register",
@@ -161,29 +161,29 @@
     {
       "id": "doing-business",
       "public_artifact_path": "site/data/doing_business_warehouse_lookup.json",
-      "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "not_applicable",
+      "due": false,
+      "acquisition_status": "not_due",
+      "builder_status": "not_due",
       "rebuild_status": "succeeded",
       "published": false
     },
     {
       "id": "dos-entities",
       "public_artifact_path": "site/data/dos_entities_vendor_lookup.json",
-      "due": false,
-      "acquisition_status": "not_due",
-      "builder_status": "not_due",
+      "due": true,
+      "acquisition_status": "succeeded",
+      "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
-      "published": false
+      "published": true
     },
     {
       "id": "irs-eo-bmf-ny",
       "public_artifact_path": "site/data/irs_eo_bmf_ny/manifest.json",
-      "due": false,
-      "acquisition_status": "not_due",
-      "builder_status": "not_due",
+      "due": true,
+      "acquisition_status": "succeeded",
+      "builder_status": "succeeded",
       "rebuild_status": "succeeded",
-      "published": false
+      "published": true
     },
     {
       "id": "land-default",
@@ -269,9 +269,9 @@
     {
       "id": "contracts-agency-filter",
       "public_artifact_path": "site/data/money_procurement_agencies.json",
-      "due": false,
-      "acquisition_status": "not_due",
-      "builder_status": "not_due",
+      "due": true,
+      "acquisition_status": "succeeded",
+      "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
       "published": true
     },
@@ -296,11 +296,11 @@
     {
       "id": "nyc-sca-prequalified-firms",
       "public_artifact_path": "site/data/nyc_sca_prequalified_firms/manifest.json",
-      "due": false,
-      "acquisition_status": "not_due",
-      "builder_status": "not_due",
+      "due": true,
+      "acquisition_status": "succeeded",
+      "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
-      "published": false
+      "published": true
     },
     {
       "id": "contracts-nycha-awarded-contracts",
@@ -314,11 +314,11 @@
     {
       "id": "nys-dol-contractor-registry",
       "public_artifact_path": "site/data/nys_dol_contractor_registry/manifest.json",
-      "due": false,
-      "acquisition_status": "not_due",
-      "builder_status": "not_due",
+      "due": true,
+      "acquisition_status": "succeeded",
+      "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
-      "published": false
+      "published": true
     },
     {
       "id": "oath-trial-calendar",
@@ -341,18 +341,18 @@
     {
       "id": "official-cfb-influence",
       "public_artifact_path": "site/data/official_cfb_influence_lookup.json",
-      "due": false,
-      "acquisition_status": "not_due",
-      "builder_status": "not_due",
+      "due": true,
+      "acquisition_status": "succeeded",
+      "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
-      "published": false
+      "published": true
     },
     {
       "id": "open-notice-document-listings",
       "public_artifact_path": "site/data/open_notice_document_listings.json",
-      "due": false,
-      "acquisition_status": "not_due",
-      "builder_status": "not_due",
+      "due": true,
+      "acquisition_status": "skipped",
+      "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
       "published": false
     },
@@ -404,18 +404,27 @@
     {
       "id": "procurement-codes-naics-2022",
       "public_artifact_path": "site/data/procurement_codes/naics-2022.json",
-      "due": false,
-      "acquisition_status": "not_due",
-      "builder_status": "not_due",
+      "due": true,
+      "acquisition_status": "skipped",
+      "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
       "published": false
     },
     {
       "id": "procurement-codes-nyc-commodity-directory",
       "public_artifact_path": "site/data/procurement_codes/nyc-commodity-status.json",
-      "due": false,
-      "acquisition_status": "not_due",
-      "builder_status": "not_due",
+      "due": true,
+      "acquisition_status": "skipped",
+      "builder_status": "not_applicable",
+      "rebuild_status": "succeeded",
+      "published": false
+    },
+    {
+      "id": "open-procurement-documents",
+      "public_artifact_path": "site/data/procurement_documents.json",
+      "due": true,
+      "acquisition_status": "skipped",
+      "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
       "published": false
     },
@@ -504,10 +513,10 @@
       "id": "upcoming-council-meetings",
       "public_artifact_path": "site/data/upcoming_council_meetings.json",
       "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "succeeded",
+      "acquisition_status": "failed",
+      "builder_status": "skipped",
       "rebuild_status": "succeeded",
-      "published": true
+      "published": false
     },
     {
       "id": "zap-bbl",
@@ -529,6 +538,42 @@
     }
   ],
   "prior_runs": [
+    {
+      "run_id": "github-actions:48136634264:1",
+      "trigger": "schedule",
+      "started_at": "2026-12-08T19:02:42Z",
+      "finished_at": "2026-12-08T19:35:14.495Z",
+      "due_count": 11,
+      "published_count": 5,
+      "receipt_sha256": "sha256:8d3d4b112e2424a5e63ddd2cbb8039a64071e6193333d9fef50c2b543a999012"
+    },
+    {
+      "run_id": "github-actions:47907805998:1",
+      "trigger": "schedule",
+      "started_at": "2026-12-07T20:13:03Z",
+      "finished_at": "2026-12-07T20:42:08.406Z",
+      "due_count": 14,
+      "published_count": 9,
+      "receipt_sha256": "sha256:194bb2a783e9b3124ce760c65590fd91858f97dca3f611ea0bc0bf83878e2da8"
+    },
+    {
+      "run_id": "github-actions:47669855732:1",
+      "trigger": "schedule",
+      "started_at": "2026-12-06T15:58:49Z",
+      "finished_at": "2026-12-06T16:53:09.834Z",
+      "due_count": 42,
+      "published_count": 33,
+      "receipt_sha256": "sha256:631977a217ecbda8e32260019ea168447e4afc2908b7079db6b482fcdc57ee44"
+    },
+    {
+      "run_id": "github-actions:47363114734:1",
+      "trigger": "schedule",
+      "started_at": "2026-12-04T15:19:53Z",
+      "finished_at": "2026-12-04T16:33:10.525Z",
+      "due_count": 43,
+      "published_count": 36,
+      "receipt_sha256": "sha256:2a2ac79257e5319747a4365a1b2efc4036bc410da3521ef41c5c6c93960f3db6"
+    },
     {
       "run_id": "github-actions:46802479936:1",
       "trigger": "schedule",
@@ -1032,42 +1077,6 @@
       "due_count": 33,
       "published_count": 28,
       "receipt_sha256": "sha256:22b7dd44c4f63b80e70dac4f41430918320f7de1a53a0dfdd14989ba49c689fe"
-    },
-    {
-      "run_id": "github-actions:37938592714:1",
-      "trigger": "schedule",
-      "started_at": "2026-10-09T13:42:00Z",
-      "finished_at": "2026-10-09T14:12:58.477Z",
-      "due_count": 38,
-      "published_count": 28,
-      "receipt_sha256": "sha256:74d3704f6557a669f8d454e26011cd33d53fb881f5df6e4bf33019663347f78f"
-    },
-    {
-      "run_id": "github-actions:37631638881:1",
-      "trigger": "schedule",
-      "started_at": "2026-10-07T13:51:13Z",
-      "finished_at": "2026-10-07T14:20:25.823Z",
-      "due_count": 40,
-      "published_count": 30,
-      "receipt_sha256": "sha256:46c89e7fd92eeb686f99fcf6f8b8680f84c555d6279fe6e949bfa09caf96f27c"
-    },
-    {
-      "run_id": "github-actions:37203405869:1",
-      "trigger": "schedule",
-      "started_at": "2026-10-04T12:50:04Z",
-      "finished_at": "2026-10-04T13:14:27.636Z",
-      "due_count": 35,
-      "published_count": 25,
-      "receipt_sha256": "sha256:c161c46ea2b28c2207538966a41a146e91edfd56372b1ca30677702096967718"
-    },
-    {
-      "run_id": "github-actions:36718192869:1",
-      "trigger": "schedule",
-      "started_at": "2026-09-30T12:57:20Z",
-      "finished_at": "2026-09-30T13:39:28.466Z",
-      "due_count": 35,
-      "published_count": 26,
-      "receipt_sha256": "sha256:d2ab4acd98adb9f515839d8f88d0c7c0a8645542706d87097bfb1a51e6cdf47d"
     }
   ]
 }
