@@ -36,7 +36,7 @@ import {
   PARCEL_MEMBERSHIP_SCHEMA,
   parcelShardKey,
 } from "../site/parcel_geography.mjs";
-import { buildLandPlaceMembershipFromRepo } from "../tools/build_land_place_membership.mjs";
+import { buildLandPlaceMembershipFromRepo, writeLandPlaceMembership } from "../tools/build_land_place_membership.mjs";
 import { withTempDir } from "../tools/lib/with_temp_dir.mjs";
 import { resolveGeographyDir } from "./helpers/geography_fixture_dir.mjs";
 
@@ -685,13 +685,16 @@ describe("land_place_membership", () => {
   });
 
   it("repo builder returns 256 evidence shards and matches committed bytes when present", () => {
-    const built = buildLandPlaceMembershipFromRepo(ROOT);
+    const hasFullParcels = existsSync(join(ROOT, "site/data/parcel-geography/manifest.json"));
+    const built = hasFullParcels
+      ? buildLandPlaceMembershipFromRepo(ROOT)
+      : writeLandPlaceMembership({ check: true, root: ROOT });
     assert.equal(Object.keys(built.evidenceShards).length, LAND_PLACE_EVIDENCE_SHARD_COUNT);
     assert.equal(built.index.schema, LAND_PLACE_MEMBERSHIP_SCHEMA);
     assert.equal(built.index.project_count, 243);
     assert.equal(built.index.association_kind, LAND_PLACE_ASSOCIATION_KIND);
 
-    if (existsSync(INDEX_PATH)) {
+    if (hasFullParcels && existsSync(INDEX_PATH)) {
       assert.equal(readFileSync(INDEX_PATH, "utf8"), built.indexText);
     }
   });

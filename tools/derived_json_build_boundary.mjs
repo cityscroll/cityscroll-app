@@ -280,6 +280,7 @@ export function runGeneratedFamilies(
 ) {
   const cache = incrementalCachePath ? loadIncrementalCache(incrementalCachePath) : null;
   const results = [];
+  const retiredPrefixes = retiredR2PathPrefixes(sourceDir);
   for (const family of families) {
     const familyStartedAt = performance.now();
     if (isFamilyRetiredToR2(sourceDir, family)) {
@@ -298,7 +299,12 @@ export function runGeneratedFamilies(
     const sourceHashes = Object.fromEntries(
       familySourcePaths(sourceDir, family)
         .sort()
-        .map((filePath) => [filePath, fileHashFn(sourceDir, filePath)]),
+        .map((filePath) => [
+          filePath,
+          (!existsSync(absolute(sourceDir, filePath)) && isPathCoveredByPrefixes(filePath, retiredPrefixes))
+            ? "retired_to_r2"
+            : fileHashFn(sourceDir, filePath),
+        ]),
     );
     const codeHashes = cache ? collectGeneratorCodeHashes(sourceDir, family.generator, fileHashFn) : null;
 
@@ -380,6 +386,7 @@ function validateManifest(sourceDir, manifest) {
   if (!Array.isArray(manifest.generated_families) || !manifest.generated_families.length) throw new Error("derived JSON build manifest has no generated families");
   const ids = new Set();
   const earlierOutputs = new Set();
+  const retiredPrefixes = retiredR2PathPrefixes(sourceDir);
   for (const family of manifest.generated_families) {
     if (!family.id || ids.has(family.id)) throw new Error(`duplicate or missing generated family id: ${family.id}`);
     ids.add(family.id);
@@ -388,10 +395,8 @@ function validateManifest(sourceDir, manifest) {
       throw new Error(`skip_when_check_current must be boolean for ${family.id}`);
     }
     assertFile(sourceDir, family.generator, `generator for ${family.id}`);
-    const retired = isFamilyRetiredToR2(sourceDir, family);
-    const retiredPrefixes = retired ? retiredR2PathPrefixes(sourceDir) : [];
     for (const path of familySourcePaths(sourceDir, family)) {
-      if (retired && isPathCoveredByPrefixes(path, retiredPrefixes) && !existsSync(absolute(sourceDir, path))) continue;
+      if (!existsSync(absolute(sourceDir, path)) && isPathCoveredByPrefixes(path, retiredPrefixes)) continue;
       if (!existsSync(absolute(sourceDir, path)) && isPathCoveredByPrefixes(path, [...earlierOutputs])) continue;
       assertFile(sourceDir, path, `source for ${family.id}`);
     }

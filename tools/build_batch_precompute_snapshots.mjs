@@ -217,7 +217,7 @@ export async function buildAll({
       const textRows = fixture
         ? await loadFixture("open_notice_text.json")
         : await fetchMoneyOpenSolicitationText(fetchImpl, now);
-      const geocode = createCommittedAddressGeocoder();
+      const geocode = createCommittedAddressGeocoder({ useFixtureFallback: Boolean(fixture) });
       const layerData = loadFullBoundaryLayers();
       workSite = {
         textRows,

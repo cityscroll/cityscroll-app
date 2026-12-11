@@ -266,8 +266,29 @@ export function loadLocalGeographyPublicationDependencies(root = ROOT) {
   const parcelPath = join(root, "site/data/parcel-geography/manifest.json");
   const activePath = join(root, "site/data/meeting-geography-backfill/ACTIVE");
   const meetingsPath = join(root, "site/data/shared_meeting_read_model.json");
+  let parcelManifest = existsSync(parcelPath) ? readJson(parcelPath) : null;
+  if (!parcelManifest) {
+    const landActivePath = join(root, "site/data/land-place-generations/ACTIVE");
+    if (existsSync(landActivePath)) {
+      const landActive = readJson(landActivePath);
+      const genManifestPath = landActive?.active_generation
+        ? join(root, "site/data/land-place-generations", landActive.active_generation, "manifest.json")
+        : null;
+      if (genManifestPath && existsSync(genManifestPath)) {
+        const genManifest = readJson(genManifestPath);
+        parcelManifest = {
+          coordinate_vintage: genManifest.input_hashes?.parcel_coordinate_vintage
+            || genManifest.source_dates?.parcel_coordinate_vintage
+            || null,
+          membership: {
+            generated_at: genManifest.built_at || genManifest.generation_id || null,
+          },
+        };
+      }
+    }
+  }
   return localGeographyPublicationDependencies({
-    parcelManifest: existsSync(parcelPath) ? readJson(parcelPath) : null,
+    parcelManifest,
     meetingGeographyPointer: existsSync(activePath) ? readJson(activePath) : null,
     sharedMeetingModel: existsSync(meetingsPath)
       ? readSharedMeetingReadModelDocument(meetingsPath)

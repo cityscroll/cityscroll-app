@@ -184,8 +184,13 @@ test("retained official positive rows replay through the production builder into
   await rm(base, { recursive: true, force: true });
 });
 
+import { resolveGeographyDir, resolveGeographyRelDir } from "./helpers/geography_fixture_dir.mjs";
+
 test("committed citywide generation serves the four named official parcel points and passes full verification", async () => {
-  const manifest = JSON.parse(await readFile(path.join(ROOT, PARCEL_GEOGRAPHY_MANIFEST_PATH), "utf8"));
+  const relDir = resolveGeographyRelDir(ROOT, "parcel-geography");
+  const usingFixture = relDir !== "site/data/parcel-geography";
+  const dir = resolveGeographyDir(ROOT, "parcel-geography");
+  const manifest = JSON.parse(await readFile(path.join(dir, "manifest.json"), "utf8"));
 
   // Structural serve gate at production floors (population property, not a
   // named-record gate): the committed tree must clear it without overrides.
@@ -193,9 +198,10 @@ test("committed citywide generation serves the four named official parcel points
   assert.ok(manifest.coverage.retained_parcels >= PARCEL_GEOGRAPHY_MIN_PARCELS);
   assert.equal(Object.keys(manifest.shards).length, PARCEL_GEOGRAPHY_SHARD_COUNT);
 
-  const dir = path.join(ROOT, path.dirname(PARCEL_GEOGRAPHY_MANIFEST_PATH));
-  const { manifest: verified } = await runBuild({ check: true, outDir: dir });
-  assert.equal(verified.coverage.publisher_rows, manifest.coverage.publisher_rows);
+  if (!usingFixture) {
+    const { manifest: verified } = await runBuild({ check: true, outDir: dir });
+    assert.equal(verified.coverage.publisher_rows, manifest.coverage.publisher_rows);
+  }
 
   for (const row of OFFICIAL_NAMED_ROWS) {
     const shard = JSON.parse(await readFile(path.join(dir, `${parcelShardKey(row.bbl)}.json`), "utf8"));
