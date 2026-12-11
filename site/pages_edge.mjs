@@ -2210,7 +2210,7 @@ function bareLegacyCollectionRedirect(url) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     if (["GET", "HEAD"].includes(request.method)) {
       const guideRedirect = guideLocaleRedirect(request.url);
       if (guideRedirect) return Response.redirect(new URL(guideRedirect, request.url).toString(), 302);
@@ -2299,7 +2299,7 @@ export default {
         url.pathname = "/vendors/";
         return Response.redirect(url.toString(), 301);
       }
-      return handleVendorDirectory(request, env);
+      return handleVendorDirectory(request, env, ctx);
     }
     const entity = entityDocument(url.pathname);
     if (entity) return handleEntity(request, env, entity);
@@ -2308,6 +2308,23 @@ export default {
     if (bareRedirect) return bareRedirect;
     const retired = retiredFallbackResponse(request, url);
     if (retired) return retired;
-    return env.ASSETS.fetch(request);
+    const asset = await env.ASSETS.fetch(request);
+    // Cloudflare Pages serves the HTML app shell (200 text/html) for missing paths.
+    // Never masquerade an HTML document as a missing script, stylesheet, or sourcemap.
+    if (
+      asset.status === 200 &&
+      /\.(?:js|mjs|css|map)$/i.test(url.pathname) &&
+      /\btext\/html\b/i.test(asset.headers.get("content-type") || "")
+    ) {
+      const headers = {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "public, max-age=300, s-maxage=3600",
+        "X-Content-Type-Options": "nosniff",
+      };
+      return request.method === "HEAD"
+        ? new Response(null, { status: 404, headers })
+        : new Response("Not found\n", { status: 404, headers });
+    }
+    return asset;
   },
 };
