@@ -53,7 +53,7 @@
   ],
   "evidence_vintage": {
     "oldest": "2026-05-26T00:00:00.000Z",
-    "newest": "2026-12-10T23:26:40.241Z"
+    "newest": "2026-12-11T12:36:14.452Z"
   },
   "domains": [
     {
@@ -69,15 +69,15 @@
           "source_id": null,
           "source_name": null,
           "state": "measured",
-          "value": 20657,
-          "evidence_vintage": "2026-12-10T22:24:26.058Z",
+          "value": 20654,
+          "evidence_vintage": "2026-12-11T12:15:07.742Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single",
           "sources": [
             {
               "source_id": "checkbook-contracts",
               "source_name": "Checkbook NYC registered contracts",
-              "served_records": 9489,
+              "served_records": 9484,
               "state": "measured"
             },
             {
@@ -95,7 +95,7 @@
             {
               "source_id": "city-record",
               "source_name": "City Record Online",
-              "served_records": 12705,
+              "served_records": 12685,
               "state": "measured"
             },
             {
@@ -139,8 +139,8 @@
           "source_id": "checkbook-contracts",
           "source_name": "Checkbook NYC registered contracts",
           "state": "measured",
-          "value": 30450,
-          "evidence_vintage": "2026-12-10T00:00:00.000Z",
+          "value": 30497,
+          "evidence_vintage": "2026-12-11T00:00:00.000Z",
           "vintage_field": "snapshot_date",
           "vintage_basis": "single"
         },
@@ -368,7 +368,7 @@
           "source_name": "City Record Online",
           "state": "measured",
           "value": 88,
-          "evidence_vintage": "2026-12-10T23:26:40.241Z",
+          "evidence_vintage": "2026-12-11T12:36:14.452Z",
           "vintage_field": "retrieved_at",
           "vintage_basis": "single"
         }
@@ -408,7 +408,7 @@
           "source_name": "Annual Examination Schedule",
           "state": "measured",
           "value": 226,
-          "evidence_vintage": "2026-12-10T00:00:00.000Z",
+          "evidence_vintage": "2026-12-11T00:00:00.000Z",
           "vintage_field": "sources_retrieved_as_of",
           "vintage_basis": "single"
         }

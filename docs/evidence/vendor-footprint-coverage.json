@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "title": "Vendor footprint coverage and promotion receipt",
-  "generated_at": "2026-12-10T23:27:18.786Z",
+  "generated_at": "2026-12-11T12:36:28.237Z",
   "status": "qualified",
   "qualifier_required": true,
   "sections": [
@@ -129,11 +129,11 @@
   "provenance": {
     "denominator": "site/data/ocp_awards_warehouse_lookup.json",
     "denominator_dataset_id": "qyyg-4tf5",
-    "denominator_materialized_at": "2026-12-10T22:52:47.379Z",
+    "denominator_materialized_at": "2026-12-11T12:16:10.387Z",
     "denominator_row_count": 54187,
     "numerator": "full-corpus exact vendor profile aggregate (vendor_stem_v1)",
     "precision_receipt": "warehouse/receipts/proof/wh04_er_batch_latest.json",
     "procurement_spine": "site/data/procurement_spine_sources.json",
-    "procurement_spine_observed_on": "2026-12-10"
+    "procurement_spine_observed_on": "2026-12-11"
   }
 }

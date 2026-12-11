@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.city_record_meeting_notice_materialization.v1",
-  "generated_at": "2026-12-10T22:52:06.314Z",
-  "as_of": "2026-12-10",
+  "generated_at": "2026-12-11T12:15:22.392Z",
+  "as_of": "2026-12-11",
   "source": {
     "system": "city_record",
     "dataset_id": "dg92-zbpx",
@@ -17,92 +17,8 @@
     "agency_rules_type": "Public Hearings",
     "requires_event_date": true
   },
-  "row_count": 28,
+  "row_count": 22,
   "rows": [
-    {
-      "request_id": "20261112003",
-      "start_date": "2026-11-18T00:00:00.000",
-      "event_date": "2026-12-10T10:00:00.000",
-      "agency_name": "Citywide Administrative Services",
-      "type_of_notice_description": "Public Hearings",
-      "section_name": "Public Hearings and Meetings",
-      "short_title": "Department of Design and Construction, NYS Civil Service Commission Proposal",
-      "additional_description_1": "Title: Department of Design and Construction, NYS Civil Service Commission Proposal Public Hearings and Meetings Section Citywide Administrative Services (DCAS) Agency Name Classification and Compensation Agency Division 12/10/2026 10:00 AM Event Date and Time Accessibility questions: 212-386-0256 or accessibility@dcas.nyc.gov, by Monday, November 23, 2026 5:00 PM Accessibility Archived Status 11/18/2026 - 11/20/2026 Publication Date Public Hearings Notice Type Attachments 1 Public Hearing - CROL Announcement (DDC)",
-      "source_links": [
-        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=1&requestId=20261112003&requestStatus=Archived&documentId=44915"
-      ],
-      "document_links": [
-        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=1&requestId=20261112003&requestStatus=Archived&documentId=44915"
-      ]
-    },
-    {
-      "request_id": "20261117013",
-      "start_date": "2026-11-20T00:00:00.000",
-      "event_date": "2026-12-10T11:00:00.000",
-      "agency_name": "Transportation",
-      "type_of_notice_description": "Public Hearings",
-      "section_name": "Public Hearings and Meetings",
-      "short_title": "DINING OUT NYC PUBLIC HEARINGS",
-      "additional_description_1": "<p>NOTICE IS HEREBY GIVEN, PURSUANT TO LAW, that the following revocable consent has been schedules for a public hearing by the New York City Department of Transportation. A draft copy of the revocable consent agreement(s) may be obtained at no cost by submitting a request at diningoutnyc.info/requestcopy</p><p>The public hearing will be held remotely via Zoom, commencing on December 10th, 2026, at 11:00 am, in the matter of a proposed revocable consent authorizing the following:</p><ol>\t<li>\t<p>11TH STREET HOSPITALITY to maintain, operate, and use a year-round roadway cafe for a term of four years adjacent to 314 W 11 Street in the Borough of Manhattan.</p>\t</li>\t<li>\t<p>VILLAGE SQUARE PIZZA III INC to maintain, operate, and use a year-round roadway cafe for a term of four years adjacent to 1200 Lexington Avenue in the Borough of Manhattan.</p>\t</li>\t<li>\t<p>G.V.S. BAKERY INC to modify a license issued to maintain, operate and use a sidewalk cafe for a term of four years adjacent to 36-21 Ditmars Boulevard in the Borough of Queens.</p>\t</li></ol><p>To join the hearing enter the following URL link into your browser\u001as address bar: zoom.us/j/91467302621 Meeting ID: 914 6730 2621</p><p>To join the hearing only by phone, use the following information to connect: Phone: +1-929-205-6099 Meeting ID: 914 6730 2621</p>"
-    },
-    {
-      "request_id": "20261116023",
-      "start_date": "2026-12-02T00:00:00.000",
-      "event_date": "2026-12-10T14:00:00.000",
-      "agency_name": "Board of Education Retirement System",
-      "type_of_notice_description": "Meeting",
-      "section_name": "Public Hearings and Meetings",
-      "short_title": "BERS AUDIT COMMITTEE MEETING",
-      "street_address_1": "55 Water Street",
-      "city": "New York",
-      "state": "NY",
-      "zip_code": "10041",
-      "additional_description_1": "<p>Our next Audit Committee Meeting will be held in-person at 55 Water Street, 50th Floor on Thursday, December 10, 2026, from 2:00 P.M.-3:30 P.M.. If you would like to attend this meeting, please reach out to Iyekeze Ezefili at iezefili@bers.nyc.gov.</p>"
-    },
-    {
-      "request_id": "20261117022",
-      "start_date": "2026-11-24T00:00:00.000",
-      "event_date": "2026-12-10T14:00:00.000",
-      "agency_name": "Procurement Policy Board",
-      "type_of_notice_description": "Meeting",
-      "section_name": "Public Hearings and Meetings",
-      "short_title": "Procurement Policy Board (PPB) Meeting Notice",
-      "street_address_1": "255 Greenwich Street",
-      "street_address_2": "9th Floor",
-      "city": "New York",
-      "state": "NY",
-      "zip_code": "10007",
-      "additional_description_1": "<p>The Procurement Policy Board (PPB) will hold a public meeting on Thursday, December 10, 2026, at 2:00 PM at 255 Greenwich Street, 9th Floor, New York, NY 10007. For more information, please visit the PPB website at https://www.nyc.gov/site/mocs/regulations/ppb.page or contact the Mayor\u001as Office of Contract Services at ppb@mocs.nyc.gov. </p><p>NOTE: For further information on accessibility or to make a request for accommodations, such as sign language interpretation services, please contact the Disability Service Facilitator via e-mail at DisabilityAffairs@mocs.nyc.gov or via phone at (212) 298-0800. Please notify the Disability Service in advance of the meeting to ensure availability.</p>"
-    },
-    {
-      "request_id": "20261105014",
-      "start_date": "2026-12-02T00:00:00.000",
-      "event_date": "2026-12-10T16:00:00.000",
-      "agency_name": "Board of Education Retirement System",
-      "type_of_notice_description": "Meeting",
-      "section_name": "Public Hearings and Meetings",
-      "short_title": "Board of Education Retirement System",
-      "street_address_1": "55 Water Street",
-      "city": "New York",
-      "state": "NY",
-      "zip_code": "10041",
-      "additional_description_1": "<p>The Board of Education Retirement System Board of Trustees Meeting will be held in-person at our 55 Water Street office, 50th Floor, on Thursday, December 10, 2026 from 4:00 P.M. - 6:00 P.M. If you would like to attend this meeting, please contact BERS Executive Director, Sanford Rich, at Srich4@bers.nyc.gov</p>"
-    },
-    {
-      "request_id": "20261117018",
-      "start_date": "2026-12-04T00:00:00.000",
-      "event_date": "2026-12-10T19:00:00.000",
-      "agency_name": "Community Boards",
-      "type_of_notice_description": "Public Hearings",
-      "section_name": "Public Hearings and Meetings",
-      "short_title": "Public Hearing Notice - 1900 Shore Parkway",
-      "street_address_1": "1740 84th Street",
-      "building_name": "Bensonhurst Center for Rehab and Healthcare",
-      "city": "Brooklyn",
-      "state": "NY",
-      "zip_code": "11214",
-      "additional_description_1": "<p><strong>NOTICE IS HEREBY GIVEN</strong> that the following matter has been scheduled for public hearing by Community Board:</p><p style='text-align:center'><u>BOROUGH OF BROOKLYN</u></p><p>COMMUNITY BOARD NO. 11 - Thursday, December 10, 2026, at 7:00PM, Bensonhurst Center for Rehab and Healthcare, 1740 84th Street, Brooklyn, NY 11214.</p><p>IN THE MATTER OF ULURP Application # 2025K0306 submitted by 1900 Acquisition LLC, seeking a zoning map amendment to rezone Shore Parkway, Block 6943, p/o Tax Lots 163, 242 and 427.The proposed rezoning would extend the existing M1-1 zoning district by 25'11'to the southern property line of Lots 163, 242 and 427.</p><p>The application can be viewed at www.zap.planning.nyc.gov/projects/2025K0306</p><p> </p>"
-    },
     {
       "request_id": "20261112005",
       "start_date": "2026-11-18T00:00:00.000",
@@ -269,13 +185,12 @@
       "city": "New York",
       "state": "NY",
       "zip_code": "10007",
-      "additional_description_1": "Title: EEPC COMMISSION MEETING #291 Public Hearings and Meetings Section Equal Employment Practices Commission (EEPC) Agency Name Administration Agency Division 253 Broadway New York, NY 10007 Event Location 12/17/2026 10:15 AM Event Date and Time Accessibility questions: Tanisha Springer, 212-615-8938, tspringer@eepc.nyc.gov, by Wednesday, December 16, 2026 10:00 AM Accessibility EEPC Commission Meeting #291 - Microsoft Teams EEPC Commission Meeting #291 - YouTube Stream External Links Current Status 12/10/2026 Publication Date Meeting Notice Type Attachments 1 2026.12.17 - EEPC Commission Meeting 291 Notice",
+      "additional_description_1": "Title: EEPC COMMISSION MEETING #291 Public Hearings and Meetings Section Equal Employment Practices Commission (EEPC) Agency Name Administration Agency Division 253 Broadway New York, NY 10007 Event Location 12/17/2026 10:15 AM Event Date and Time Accessibility questions: Tanisha Springer, 212-615-8938, tspringer@eepc.nyc.gov, by Wednesday, December 16, 2026 10:00 AM Accessibility Archived Status 12/10/2026 Publication Date Meeting Notice Type Attachments 1 2026.12.17 - EEPC Commission Meeting 291 Notice",
       "source_links": [
-        "https://events.gcc.teams.microsoft.com/event/c613ccc4-0039-40d4-922f-cbba2ec43485@32f56fc7-5f81-4e22-a95b-15da66513bef",
-        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=1&requestId=20261203014&requestStatus=Current&documentId=45018"
+        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=1&requestId=20261203014&requestStatus=Archived&documentId=45018"
       ],
       "document_links": [
-        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=1&requestId=20261203014&requestStatus=Current&documentId=45018"
+        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=1&requestId=20261203014&requestStatus=Archived&documentId=45018"
       ]
     },
     {
@@ -410,12 +325,12 @@
       "type_of_notice_description": "Public Hearings",
       "section_name": "Agency Rules",
       "short_title": "DCWP NOH License Application and Renewal",
-      "additional_description_1": "Title: DCWP NOH License Application and Renewal Agency Rules Section Consumer and Worker Protection (DCWP) Agency Name External Affairs Agency Division 1/11/2027 11:00 AM Event Date and Time Accessibility questions: Karline Jung, 212-436-0210, rulecomments@dcwp.nyc.gov, by Monday, January 4, 2027 11:59 PM Accessibility Current Status 12/10/2026 Publication Date Public Hearings Notice Type Attachments 1 DCWP NOH License Application and Renewal",
+      "additional_description_1": "Title: DCWP NOH License Application and Renewal Agency Rules Section Consumer and Worker Protection (DCWP) Agency Name External Affairs Agency Division 1/11/2027 11:00 AM Event Date and Time Accessibility questions: Karline Jung, 212-436-0210, rulecomments@dcwp.nyc.gov, by Monday, January 4, 2027 11:59 PM Accessibility Archived Status 12/10/2026 Publication Date Public Hearings Notice Type Attachments 1 DCWP NOH License Application and Renewal",
       "source_links": [
-        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=4&requestId=20261203003&requestStatus=Current&documentId=45017"
+        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=4&requestId=20261203003&requestStatus=Archived&documentId=45017"
       ],
       "document_links": [
-        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=4&requestId=20261203003&requestStatus=Current&documentId=45017"
+        "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=4&requestId=20261203003&requestStatus=Archived&documentId=45017"
       ]
     },
     {

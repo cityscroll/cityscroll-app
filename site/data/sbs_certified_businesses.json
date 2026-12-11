@@ -10,12 +10,12 @@
     "licence_field": null,
     "account_url_template": "https://data.cityofnewyork.us/resource/ci93-uc8s.json?account_number={account_number}"
   },
-  "rows_updated_at": "2026-11-10T14:39:18.000Z",
-  "collected_at": "2026-11-27T13:53:11.670Z",
-  "publisher_row_count": 11772,
-  "row_count": 11772,
-  "distinct_accounts": 11772,
-  "content_sha256": "a469a243525a7c71e2961820a9057a98e14afac95e91cf66841746164298fbf3",
+  "rows_updated_at": "2026-12-08T15:09:09.000Z",
+  "collected_at": "2026-12-11T12:25:55.302Z",
+  "publisher_row_count": 11670,
+  "row_count": 11670,
+  "distinct_accounts": 11670,
+  "content_sha256": "e20eb1333d44b461a57d501eb58a26e3ec982ec5a10b01167c573539506f91d5",
   "fields": [
     "account_number",
     "vendor_formal_name",
@@ -121,9 +121,9 @@
   "quality_flag_counts": {
     "name_error_token": 1,
     "name_missing": 0,
-    "multi_valued_date": 3497,
+    "multi_valued_date": 3470,
     "renewal_dates_count_differs_from_programmes": 0,
-    "unparseable_date": 0,
+    "unparseable_date": 6339,
     "date_out_of_range": 6,
     "website_is_email_address": 22,
     "unparseable_amount": 0,
@@ -147,118 +147,118 @@
     {
       "path": "data/sbs_certified_businesses/rows-000.json",
       "rows": 1000,
-      "bytes": 3053496,
-      "sha256": "a4ddd448ef857607fa683c4041218c1326d1ba24de287718216f9642db0ce767",
+      "bytes": 3060502,
+      "sha256": "48f2634eaee856638083966aecc4c9138fca4f3b4c54daa7d92a4cc2022e265b",
       "first_account": "8",
-      "last_account": "4328"
+      "last_account": "4398"
     },
     {
       "path": "data/sbs_certified_businesses/rows-001.json",
       "rows": 1000,
-      "bytes": 3039877,
-      "sha256": "151607c29cc05a2fd67229288c6df75df27392cd9b5dc418c20b68a7240c3531",
-      "first_account": "4330",
-      "last_account": "10812"
+      "bytes": 3046949,
+      "sha256": "c579d640cfcbc92876da9d2c93c8e7f317095c08b574ecdf7f4a97c3d819b45f",
+      "first_account": "4400",
+      "last_account": "10862"
     },
     {
       "path": "data/sbs_certified_businesses/rows-002.json",
       "rows": 1000,
-      "bytes": 3054308,
-      "sha256": "f8d701168580778801560a4664d43611aa9acc026bfc8c44044a37a52bfa7f18",
-      "first_account": "10817",
-      "last_account": "13779"
+      "bytes": 3063428,
+      "sha256": "55a34abf4c1fa7fff0f45db6b85729b2ea0adbb5ce4d9d42c691b3ff060c13c4",
+      "first_account": "10863",
+      "last_account": "13868"
     },
     {
       "path": "data/sbs_certified_businesses/rows-003.json",
       "rows": 1000,
-      "bytes": 3021379,
-      "sha256": "ef290375b09cffc6168c2690edf9c66a8b662e8cf06212b5eeab66c76d2177eb",
-      "first_account": "13780",
-      "last_account": "16632"
+      "bytes": 3023480,
+      "sha256": "54dd973c51542386d42e4001660f70ba1be3ab6e66c35bed09469a20b908bd27",
+      "first_account": "13869",
+      "last_account": "16765"
     },
     {
       "path": "data/sbs_certified_businesses/rows-004.json",
       "rows": 1000,
-      "bytes": 3062579,
-      "sha256": "65f948fa4957e8e6cc9982f579d687f8ce61318a5147a37f9031efd569633c0a",
-      "first_account": "16634",
-      "last_account": "102728"
+      "bytes": 3067320,
+      "sha256": "769ae7505016362548ed45c51125b4c6a457360695c6b9259b3418e57e69e456",
+      "first_account": "16766",
+      "last_account": "103059"
     },
     {
       "path": "data/sbs_certified_businesses/rows-005.json",
       "rows": 1000,
-      "bytes": 3140549,
-      "sha256": "33a9730d75d101c24f92c29c0eabb5f4c18b57bdb191e43b5b2925bc212d7d8b",
-      "first_account": "102731",
-      "last_account": "311931"
+      "bytes": 3152364,
+      "sha256": "5a1ff8ff763b6902e346f53e8ca09e19e7fac4af9474e8da80266f9778ffe9da",
+      "first_account": "103060",
+      "last_account": "316127"
     },
     {
       "path": "data/sbs_certified_businesses/rows-006.json",
       "rows": 1000,
-      "bytes": 3161054,
-      "sha256": "eae6546ff34477e2c1f987f573a8bc84cda812ce0203efa2c661768c6ca75ef2",
-      "first_account": "311961",
-      "last_account": "339005"
+      "bytes": 3183868,
+      "sha256": "556d486d97e43303508036d5fc79ad8bb205a8dfc3b863ca6fc518697cb9fcb7",
+      "first_account": "316148",
+      "last_account": "340281"
     },
     {
       "path": "data/sbs_certified_businesses/rows-007.json",
       "rows": 1000,
-      "bytes": 3101749,
-      "sha256": "0e1078b3cbf8588e9eb3fbc59f1b9ba72baf7a2d08c056e92b56b3658ffd7616",
-      "first_account": "339008",
-      "last_account": "359755"
+      "bytes": 3104654,
+      "sha256": "5e788a62f75b2b5ae9802bcd2c84797acc053e9074c7ee122abefa041ef59d2a",
+      "first_account": "340285",
+      "last_account": "360781"
     },
     {
       "path": "data/sbs_certified_businesses/rows-008.json",
       "rows": 1000,
-      "bytes": 3158757,
-      "sha256": "adfd7eb19c7f478b344f0b9b3197214447e2390ba7bd9c7b5115ccfe9b71e610",
-      "first_account": "359768",
-      "last_account": "367866"
+      "bytes": 3169411,
+      "sha256": "044338d4be4a5d3677711a8a41606d8034cdfc175ad7a73b00ea10ef0b6f9cd3",
+      "first_account": "360795",
+      "last_account": "368571"
     },
     {
       "path": "data/sbs_certified_businesses/rows-009.json",
       "rows": 1000,
-      "bytes": 3232101,
-      "sha256": "19a910e6d141c10673c92cd2b032c8a190eaa383f94df5274ba457af0b1c11af",
-      "first_account": "367867",
-      "last_account": "375070"
+      "bytes": 3233613,
+      "sha256": "d92dc6fb3e392a53fe98e2c8fb8da68f97afb917d04d1a01af11a1e17f64f5b3",
+      "first_account": "368580",
+      "last_account": "376261"
     },
     {
       "path": "data/sbs_certified_businesses/rows-010.json",
       "rows": 1000,
-      "bytes": 3268520,
-      "sha256": "ecad6621e8147fe6256b89b1e98ebe08c6cde604b69ee79381c7684b5349a3a7",
-      "first_account": "375110",
-      "last_account": "391335"
+      "bytes": 3291850,
+      "sha256": "63a5ddd631337f9af7c66040f8ba6888536e715964f5c56dfd717e7fb42eb341",
+      "first_account": "376262",
+      "last_account": "392931"
     },
     {
       "path": "data/sbs_certified_businesses/rows-011.json",
-      "rows": 772,
-      "bytes": 2628925,
-      "sha256": "2edb5dec5a3d211a715c1f67fa779a9214628fd6bfd80c2fad0e0bb075b4713b",
-      "first_account": "391349",
-      "last_account": "408493"
+      "rows": 670,
+      "bytes": 2295184,
+      "sha256": "318df29e7999d0c19706a8f3fb7b7d975438d31518302e265f8eab4a06a89f44",
+      "first_account": "392936",
+      "last_account": "408959"
     }
   ],
   "names": {
     "path": "data/sbs_certified_businesses/names.json",
-    "bytes": 451189,
-    "sha256": "8f2c3829dc4701c37f514cd789055e60a7b7bd5b62deed21d4074b9bf1c6f224",
-    "name_stems": 11769,
+    "bytes": 447746,
+    "sha256": "04ad78ad491e363160696fa1ef1f9f94dfbd622ebea8c6c20a6bf5a3e70804a6",
+    "name_stems": 11667,
     "dba_stems": 1655
   },
   "facets": {
     "path": "data/sbs_certified_businesses/facets.json",
-    "bytes": 1172560,
-    "sha256": "61fbd86ec92a2e201c355a7ee8faea9fe494b4c6f7faaed2c19edfaf8f908fe9",
+    "bytes": 1164153,
+    "sha256": "0adb65aa6d0baa83400182212f695a0d37e79d5e6b5db98825d3fd2aa593a9f2",
     "groups": {
       "programme": 4,
-      "naics6": 576,
+      "naics6": 575,
       "naics_sector": 20,
-      "nigp": 6989,
+      "nigp": 7012,
       "borough": 5,
-      "zip": 1498
+      "zip": 1494
     }
   }
 }

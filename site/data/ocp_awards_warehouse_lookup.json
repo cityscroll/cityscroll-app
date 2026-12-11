@@ -5,7 +5,7 @@
   "dataset_id": "qyyg-4tf5",
   "table_name": "ocp_recent_contract_awards",
   "mode": "bulk_warehouse",
-  "materialized_at": "2026-12-10T22:52:47.379Z",
+  "materialized_at": "2026-12-11T12:16:10.387Z",
   "row_count": 54187,
   "replaces_live_fetch": {
     "worker": "worker/src/checkbook_lifecycle.mjs#fetchOcpAwardRows",

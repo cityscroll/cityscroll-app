@@ -1,4 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"534aaba1ee410013","shard":1,"first_ordinal":1788,"entries":[
+{"schema":"cityscroll.organization_index.entries.v1","generation":"c82af7d22c79f0ad","shard":1,"first_ordinal":1788,"entries":[
 {"s":"A ALLEN WOODS AND ASSOCIATES","n":[["A Allen Woods  and  Associates, Inc.,",1]],"x":{"ocp":{"r":1,"a":463636.4,"l":"2014-03-21","i":["20140314005"]}}},
 {"s":"A ALPORT SON","n":[["A. Alport & Son, Inc.",1]],"x":{"sbs":{"r":1,"i":["10136"],"z":["12779"],"p":["WBE"]}}},
 {"s":"A AND A ENTERPRISES","n":[["A and A Enterprises",1]],"d":[["A and A Enterprises",1]],"x":{"dol":{"r":2,"v":["dba","name"],"i":["26-661J1-CR"],"z":["12075"]}}},
@@ -158,7 +158,6 @@
 {"s":"A ESTEBAN","n":[["A ESTEBAN & CO",2],["A. Esteban & Company, Inc.",1]],"x":{"cbr":{"r":1,"a":2041.56,"l":"2026-05-21","i":["CT104320261416336"],"m":["Hispanic American"]},"cbv":{"r":1,"l":"2026-05-21","i":["CT104320261416336"],"m":["Hispanic American"]},"sbs":{"r":1,"i":["2126"],"z":["10018"],"p":["MBE"]}}},
 {"s":"A F A I C S AS FAR AS I CAN SEE","n":[["A F A I C S AS FAR AS I CAN SEE INC",1]],"x":{"irs":{"r":1,"i":["474266211"],"z":["11239"]}}},
 {"s":"A F C ENTERPRISES","n":[["A.F.C. Enterprises, Inc.",1]],"x":{"ocp":{"r":1,"a":32222222,"l":"2004-10-19","i":["20041013012"]}}},
-{"s":"A F C INDUSTRIES","n":[["A.F.C. Industries, Inc.",1]],"x":{"sbs":{"r":1,"i":["1698"],"z":["11356"],"p":["WBE"]}}},
 {"s":"A F ELECTRICAL TESTING","n":[["A & F ELECTRICAL TESTING INC",4],["A & F Electrical Testing Inc",2],["A & F Electrical Testing Inc.",1],["A&F Electrical Testing, Inc.",1]],"x":{"ocp":{"r":2,"a":1407480.39,"l":"2025-02-20","i":["20250213031","20240419120"]},"cbr":{"r":1,"a":877929.16,"l":"2025-02-13","i":["CT182620258805820"],"m":["Women (Non-Minority)"]},"ppt":{"r":2,"a":1407480.55,"l":"2025-02-13","i":["CT1-826-20258805820","CT1-846-20248806776"]},"dbe":{"r":1,"i":["A & F ELECTRICAL TESTING INC"]},"sbs":{"r":1,"i":["1302"],"z":["11767"],"p":["WBE"]},"dol":{"r":1,"i":["24-64FQO-CR"],"z":["11767"]}}},
 {"s":"A F FIRE PROTECTION","n":[["A & F Fire Protection Co., Inc.",1],["A&F Fire Protection Co., Inc.",1]],"x":{"dol":{"r":1,"i":["26-64NQ7-CR"],"z":["11704"]},"sca":{"r":1,"i":["A & F FIRE PROTECTION CO., INC."],"z":["11704"]}}},
 {"s":"A F I GLASS ARCHITECTURAL METAL","n":[["A.F.I. GLASS & ARCHITECTURAL METAL INC.",1]],"x":{"dol":{"r":1,"i":["24-64JJT-CR"],"z":["12601"]}}},
@@ -316,7 +315,7 @@
 {"s":"A M A VENTURES","n":[["A.M.A. Ventures Inc.",1]],"x":{"dol":{"r":1,"i":["25-67JJZ-CR"],"z":["10550"]}}},
 {"s":"A M CLEANING SERVICE","n":[["A&M Cleaning Service",1]],"x":{"sbs":{"r":1,"i":["10132"],"z":["11239"],"p":["MBE","WBE"]}}},
 {"s":"A M CONCRETE WORKS","n":[["A&M Concrete Works LLC",1]],"x":{"dol":{"r":1,"i":["25-658SD-CR"],"z":["10594"]}}},
-{"s":"A M E","n":[["A.M.E. Inc.",2],["A.M.E., Inc.",1]],"x":{"sbs":{"r":1,"i":["10145"],"z":["07004"],"p":["MBE"]},"dol":{"r":1,"i":["26-64KYY-CR"],"z":["07004"]},"sca":{"r":1,"i":["A.M.E. INC."],"z":["07004"]}}},
+{"s":"A M E","n":[["A.M.E. Inc.",2]],"x":{"dol":{"r":1,"i":["26-64KYY-CR"],"z":["07004"]},"sca":{"r":1,"i":["A.M.E. INC."],"z":["07004"]}}},
 {"s":"A M GRAPHICS","n":[["A&M GRAPHICS INC.",1]],"x":{"dol":{"r":1,"i":["25-64XCG-CR"],"z":["13021"]}}},
 {"s":"A M H RESOURCES","n":[["A M H RESOURCES CORP",1]],"x":{"irs":{"r":1,"i":["141629243"],"z":["12839"]}}},
 {"s":"A M HAULERS","n":[["A.M. Haulers, LLC",1]],"x":{"dol":{"r":1,"i":["25-657L3-CR"],"z":["10303"]}}},
@@ -1191,6 +1190,7 @@
 {"s":"AC PERFORMANCE POWER","d":[["AC Performance Power Inc",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["26-69FKO-CR"],"z":["11735"]}}},
 {"s":"AC POWER","n":[["AC Power, LLC",1]],"x":{"sbs":{"r":1,"i":["10201"],"z":["10010"],"p":["WBE"]}}},
 {"s":"AC RUGBY FOUNDATION","n":[["AC RUGBY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["753111540"],"z":["10163"]}}},
+{"s":"AC SECURITY MANAGEMENT","d":[["AC Security Management",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["10138"],"z":["10303"],"p":["MBE"]}}},
 {"s":"AC STONE","n":[["AC Stone, LLC",1]],"x":{"sbs":{"r":1,"i":["4716"],"z":["02906"],"p":["WBE"]}}},
 {"s":"AC VIDEO SOLUTIONS","d":[["AC Video Solutions",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["10198"],"z":["07050"],"p":["WBE"]}}},
 {"s":"AC-DC LINE CONSTRUCTION","n":[["AC-DC LINE CONSTRUCTION LLC",1]],"x":{"dol":{"r":1,"i":["25-6HNVX-CR"],"z":["12523"]}}},
@@ -1214,7 +1214,7 @@
 {"s":"ACADEMIA DO BACALHAU DE LONG ISLAND NEW YORK","n":[["ACADEMIA DO BACALHAU DE LONG ISLAND NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["900873900"],"z":["11501"]}}},
 {"s":"ACADEMIC ANALYTICS FOUNDATION","n":[["ACADEMIC ANALYTICS FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["332532718"],"z":["11764"]}}},
 {"s":"ACADEMIC BOARD OF TRUSTEES OF FRANKLIN ACADEMY","n":[["ACADEMIC BOARD OF TRUSTEES OF FRANKLIN ACADEMY",1]],"x":{"irs":{"r":1,"i":["141539746"],"z":["12953"]}}},
-{"s":"ACADEMIC BRANDING SOLUTIONS","n":[["ACADEMIC BRANDING SOLUTIONS LLC",5]],"x":{"cbr":{"r":3,"a":75000,"l":"2025-12-10","i":["CT104020263064791","CT104020253123049","CT104020253115602"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2025-12-10","i":["CT104020263064791"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["ACADEMIC BRANDING SOLUTIONS LLC"]}}},
+{"s":"ACADEMIC BRANDING SOLUTIONS","n":[["ACADEMIC BRANDING SOLUTIONS LLC",4]],"x":{"cbr":{"r":3,"a":75000,"l":"2025-12-10","i":["CT104020263064791","CT104020253123049","CT104020253115602"],"m":["Non-M/WBE"]},"dbe":{"r":1,"i":["ACADEMIC BRANDING SOLUTIONS LLC"]}}},
 {"s":"ACADEMIC CAPITAL FOUNDATION","n":[["ACADEMIC CAPITAL FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["474075889"],"z":["10001"]}}},
 {"s":"ACADEMIC CITY UNIVERSITY US FOUNDAT ION","n":[["ACADEMIC CITY UNIVERSITY US FOUNDAT ION",1]],"x":{"irs":{"r":1,"i":["922633332"],"z":["11222"]}}},
 {"s":"ACADEMIC LEADERSHIP CHARTER SCHOOL","n":[["ACADEMIC LEADERSHIP CHARTER SCHOOL",1]],"x":{"irs":{"r":1,"i":["264327125"],"z":["10454"]}}},
@@ -1260,7 +1260,7 @@
 {"s":"ACADEMY OF MANAGEMENT","n":[["ACADEMY OF MANAGEMENT INC",1]],"x":{"irs":{"r":1,"i":["133916164"],"z":["10595"]}}},
 {"s":"ACADEMY OF MDY","n":[["ACADEMY OF MDY INC",1]],"x":{"irs":{"r":1,"i":["472413711"],"z":["11223"]}}},
 {"s":"ACADEMY OF MEDICAL AND PUBLIC HEALTH SERVICES","n":[["Academy of Medical  and  Public Health Services, Inc.",3],["ACADEMY OF MEDICAL AND PUBLIC HEALTH SERVICES",1]],"x":{"ocp":{"r":3,"a":580077,"l":"2022-04-14","i":["20220408102","20201006102","20190415008"]},"irs":{"r":1,"i":["272206293"],"z":["11220"]}}},
-{"s":"ACADEMY OF MEDICAL PUBLIC HEALTH SERVICES","n":[["Academy of Medical & Public Health Services, Inc.",10],["ACADEMY OF MEDICAL & PUBLIC HEALTH SERVICES INC",1]],"x":{"ocp":{"r":2,"a":413206,"l":"2026-09-21","i":["20260915010","20220615115"]},"cbr":{"r":7,"a":2101662.25,"l":"2026-11-19","c":7,"i":["CT126020278803598","CT126020278803593","CT126020278802543","CT126020268802507","CT126020268802508"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":20000,"l":"2022-06-14","i":["CT1-002-20228808267"]},"dbe":{"r":1,"i":["ACADEMY OF MEDICAL & PUBLIC HEALTH SERVICES INC"]}}},
+{"s":"ACADEMY OF MEDICAL PUBLIC HEALTH SERVICES","n":[["Academy of Medical & Public Health Services, Inc.",11],["ACADEMY OF MEDICAL & PUBLIC HEALTH SERVICES INC",1]],"x":{"ocp":{"r":2,"a":413206,"l":"2026-09-21","i":["20260915010","20220615115"]},"cbr":{"r":8,"a":3076662.25,"l":"2026-12-09","c":8,"i":["CT126020278803858","CT126020278803598","CT126020278803593","CT126020278802543","CT126020268802507"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":20000,"l":"2022-06-14","i":["CT1-002-20228808267"]},"dbe":{"r":1,"i":["ACADEMY OF MEDICAL & PUBLIC HEALTH SERVICES INC"]}}},
 {"s":"ACADEMY OF MEDICAL SURGICAL NURSES WESTERN NEW YORK 604","n":[["ACADEMY OF MEDICAL SURGICAL NURSES WESTERN NEW YORK 604",1]],"x":{"irs":{"r":1,"i":["474446574"],"z":["14228"]}}},
 {"s":"ACADEMY OF MEDICINE OF BROOKLYN","n":[["ACADEMY OF MEDICINE OF BROOKLYN INC",1]],"x":{"irs":{"r":1,"i":["111987798"],"z":["11209"]}}},
 {"s":"ACADEMY OF MEDICINE OF QUEENS COUNTY","n":[["ACADEMY OF MEDICINE OF QUEENS COUNTY INC",1]],"x":{"irs":{"r":1,"i":["112382681"],"z":["11375"]}}},
@@ -1303,7 +1303,7 @@
 {"s":"ACCELERATE WIND","n":[["Accelerate Wind, Inc.",1]],"x":{"sbs":{"r":1,"i":["373172"],"z":["14604"],"p":["WBE"]}}},
 {"s":"ACCELERATE YALE","n":[["ACCELERATE YALE",1]],"x":{"irs":{"r":1,"i":["842439550"],"z":["10507"]}}},
 {"s":"ACCELERATED CARE","n":[["ACCELERATED CARE INC",1]],"x":{"irs":{"r":1,"i":["993328462"],"z":["10918"]}}},
-{"s":"ACCELERATED INFORMATION SYSTEMS","n":[["ACCELERATED INFORMATION SYSTEMS INC",2],["ACCELERATED INFORMATION SYSTEMS INC.",1],["Accelerated Information Systems Inc",1]],"x":{"ocp":{"r":1,"a":74000,"l":"2025-03-17","i":["20250311012"]},"cbr":{"r":1,"a":74000,"l":"2025-03-10","i":["CT112620258806197"],"m":["Asian American"]},"ppt":{"r":1,"a":74000,"l":"2025-03-10","i":["CT1-126-20258806197"]},"sbs":{"r":1,"i":["10208"],"z":["11788"],"p":["MBE"]}}},
+{"s":"ACCELERATED INFORMATION SYSTEMS","n":[["ACCELERATED INFORMATION SYSTEMS INC",2],["Accelerated Information Systems Inc",1]],"x":{"ocp":{"r":1,"a":74000,"l":"2025-03-17","i":["20250311012"]},"cbr":{"r":1,"a":74000,"l":"2025-03-10","i":["CT112620258806197"],"m":["Asian American"]},"ppt":{"r":1,"a":74000,"l":"2025-03-10","i":["CT1-126-20258806197"]}}},
 {"s":"ACCELERATED REAL ESTATE INVESTMENT","n":[["ACCELERATED REAL ESTATE INVESTMENT CORP",1]],"x":{"irs":{"r":1,"i":["853710848"],"z":["10001"]}}},
 {"s":"ACCELERATED SERVICES","n":[["Accelerated Services Inc.",1]],"x":{"dol":{"r":1,"i":["25-645VP-CR"],"z":["11779"]}}},
 {"s":"ACCELERATING CIRCULARITY","n":[["ACCELERATING CIRCULARITY INC",1]],"x":{"irs":{"r":1,"i":["843906295"],"z":["10940"]}}},
@@ -1642,5 +1642,7 @@
 {"s":"ACT WITH RESPECT ALWAYS","n":[["ACT WITH RESPECT ALWAYS INC",1]],"x":{"irs":{"r":1,"i":["474297420"],"z":["12866"]}}},
 {"s":"ACT2024","n":[["ACT2024",1]],"x":{"irs":{"r":1,"i":["334581784"],"z":["10040"]}}},
 {"s":"ACTALENT","n":[["ACTALENT, INC.",1]],"x":{"dol":{"r":1,"i":["25-6HSYY-CR"],"z":["21076"]}}},
-{"s":"ACTASIA","n":[["ACTASIA INC",1]],"x":{"irs":{"r":1,"i":["464200560"],"z":["10509"]}}}
+{"s":"ACTASIA","n":[["ACTASIA INC",1]],"x":{"irs":{"r":1,"i":["464200560"],"z":["10509"]}}},
+{"s":"ACTEA","n":[["ACTEA INC",1]],"x":{"irs":{"r":1,"i":["223210680"],"z":["13790"]}}},
+{"s":"ACTGIVE MINISTRIES","n":[["ACTGIVE MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["392503778"],"z":["11787"]}}}
 ]}

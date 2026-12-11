@@ -1,6 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"534aaba1ee410013","shard":2,"first_ordinal":3432,"entries":[
-{"s":"ACTEA","n":[["ACTEA INC",1]],"x":{"irs":{"r":1,"i":["223210680"],"z":["13790"]}}},
-{"s":"ACTGIVE MINISTRIES","n":[["ACTGIVE MINISTRIES INC",1]],"x":{"irs":{"r":1,"i":["392503778"],"z":["11787"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"c82af7d22c79f0ad","shard":2,"first_ordinal":3434,"entries":[
 {"s":"ACTING AGAINST AGING","n":[["ACTING AGAINST AGING",1]],"x":{"irs":{"r":1,"i":["371543175"],"z":["11741"]}}},
 {"s":"ACTING OUR AGE","n":[["ACTING OUR AGE INC",1]],"x":{"irs":{"r":1,"i":["364955920"],"z":["11217"]}}},
 {"s":"ACTION -AIRE","n":[["Action -Aire Inc.",1]],"x":{"ocp":{"r":1,"a":265000,"l":"2009-08-13","i":["20090806022"]}}},
@@ -184,7 +182,7 @@
 {"s":"ADAM PAUL SPIZZ MEMORIAL FOUNDATION","n":[["ADAM PAUL SPIZZ MEMORIAL FOUNDATION",1]],"x":{"irs":{"r":1,"i":["113540986"],"z":["11030"]}}},
 {"s":"ADAM R BRONFMAN FAMILY FOUNDATION","n":[["ADAM R BRONFMAN FAMILY FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["452329181"],"z":["10001"]}}},
 {"s":"ADAM R ROSE FOUNDATION","n":[["ADAM R ROSE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["137095495"],"z":["10518"]}}},
-{"s":"ADAM S EUROPEAN CONTRACTING","n":[["Adam's European Contracting Inc.",2],["ADAM'S EUROPEAN CONTRACTING INC",1],["ADAM'S EUROPEAN CONTRACTING INC.",1]],"x":{"dbe":{"r":1,"i":["ADAM'S EUROPEAN CONTRACTING INC"]},"sbs":{"r":1,"i":["697"],"z":["11237"],"p":["WBE"]},"dol":{"r":1,"i":["26-64DNV-CR"],"z":["11237"]},"sca":{"r":1,"i":["ADAM'S EUROPEAN CONTRACTING INC."],"z":["11237"]}}},
+{"s":"ADAM S EUROPEAN CONTRACTING","n":[["ADAM'S EUROPEAN CONTRACTING INC",1],["ADAM'S EUROPEAN CONTRACTING INC.",1],["Adam's European Contracting Inc.",1]],"x":{"dbe":{"r":1,"i":["ADAM'S EUROPEAN CONTRACTING INC"]},"dol":{"r":1,"i":["26-64DNV-CR"],"z":["11237"]},"sca":{"r":1,"i":["ADAM'S EUROPEAN CONTRACTING INC."],"z":["11237"]}}},
 {"s":"ADAM S FLOOR COVERING","n":[["Adam's Floor Covering, LLC",1]],"d":[["Adam's Floor Covering LLC",1]],"x":{"dol":{"r":2,"v":["dba","name"],"i":["24-64R59-CR"],"z":["12303"]}}},
 {"s":"ADAM SCOTT","n":[["Adam Scott",1]],"x":{"dol":{"r":1,"i":["26-647IY-CR"],"z":["14715"]}}},
 {"s":"ADAM SCOTT TRUCKING","d":[["ADAM SCOTT TRUCKING",1]],"x":{"dol":{"r":1,"v":["dba"],"i":["26-647IY-CR"],"z":["14715"]}}},
@@ -307,7 +305,7 @@
 {"s":"ADEPA FOODS","n":[["Adepa Foods LLC",1]],"x":{"sbs":{"r":1,"i":["397101"],"z":["10550"],"p":["MBE","WBE"]}}},
 {"s":"ADEPT TECHNOLOGY CONSULTING","n":[["Adept Technology Consulting Inc.",1]],"x":{"dol":{"r":1,"i":["25-6HXYR-CR"],"z":["11788"]}}},
 {"s":"ADER TRADING","n":[["Ader Trading, Inc.",1]],"x":{"ocp":{"r":1,"a":266200,"l":"2020-04-28","i":["20200424027"]}}},
-{"s":"ADERA DE","n":[["Adera De, LLC",1]],"x":{"sbs":{"r":1,"i":["311931"],"z":["07003"],"p":["MBE"]}}},
+{"s":"ADERA DE","n":[["Adera De, LLC",1]],"x":{"sbs":{"r":1,"i":["311931"],"z":["07461"],"p":["MBE"]}}},
 {"s":"ADERADE","n":[["ADERADE",1]],"x":{"dbe":{"r":1,"i":["ADERADE"]}}},
 {"s":"ADERET ELIYAHU","n":[["ADERET ELIYAHU INC",1]],"x":{"irs":{"r":1,"i":["813736551"],"z":["10036"]}}},
 {"s":"ADESTA","n":[["ADESTA LLC",1]],"x":{"dol":{"r":1,"i":["26-64RIG-CR"],"z":["75248"]}}},
@@ -1389,7 +1387,7 @@
 {"s":"AGFA","n":[["AGFA Corporation",1]],"x":{"ocp":{"r":1,"a":175494,"l":"2004-06-18","i":["20040616001"]}}},
 {"s":"AGFA CONSTRUCTION","n":[["AGFA CONSTRUCTION INC.",1]],"x":{"ocp":{"r":1,"a":1500000,"l":"2009-07-08","i":["20090701005"]}}},
 {"s":"AGFA HEALTHCARE","n":[["AGFA HEALTHCARE CORPORATION",1]],"x":{"ocp":{"r":1,"a":4594.95,"l":"2008-05-21","i":["20080514007"]}}},
-{"s":"AGG CONTROLS ELECTRIC","n":[["AGG Controls Electric Corp",1]],"x":{"dol":{"r":1,"i":["26-6639F-CR"],"z":["11203"]}}},
+{"s":"AGG CONTROLS ELECTRIC","n":[["AGG Controls Electric Corp",2]],"x":{"sbs":{"r":1,"i":["402431"],"z":["11203"],"p":["MBE"]},"dol":{"r":1,"i":["26-6639F-CR"],"z":["11203"]}}},
 {"s":"AGGER FISH","n":[["AGGER FISH CORP",1]],"x":{"dbe":{"r":1,"i":["AGGER FISH CORP"]}}},
 {"s":"AGGREGATE ARCHITECTURAL HISTORY COLLABORATIVE","n":[["AGGREGATE ARCHITECTURAL HISTORY COLLABORATIVE",1]],"x":{"irs":{"r":1,"i":["461448988"],"z":["10027"]}}},
 {"s":"AGGREKO","n":[["AGGREKO LLC",1]],"x":{"dbe":{"r":1,"i":["AGGREKO LLC"]}}},
@@ -1421,7 +1419,7 @@
 {"s":"AGING IN PLACE-GLENS FALLS","n":[["AGING IN PLACE-GLENS FALLS",1]],"x":{"irs":{"r":1,"i":["264629906"],"z":["12801"]}}},
 {"s":"AGIOS ATHANASIOS ASSOCIATION PERISTA","n":[["AGIOS ATHANASIOS ASSOCIATION PERISTA",1]],"x":{"irs":{"r":1,"i":["541995594"],"z":["10023"]}}},
 {"s":"AGIOS WORLD WIDE","n":[["AGIOS WORLD WIDE INC",1],["Agios World Wide Inc.",1]],"x":{"cbr":{"r":1,"a":38197.23,"l":"2025-05-20","i":["CT106920251411011"],"m":["Women (Non-Minority)"]},"sbs":{"r":1,"i":["104108"],"z":["11787"],"p":["WBE"]}}},
-{"s":"AGIRI LEARNING CONSULTANTS","n":[["AGIRI LEARNING CONSULTANTS INC",32],["Agiri Learning Consultants Inc",1]],"x":{"cbr":{"r":25,"a":625000,"l":"2026-10-13","c":25,"i":["CT104020273029847","CT104020273024474","CT104020273013766","CT104020263162093","CT104020263116189"],"m":["Black American","Non-M/WBE"]},"cbv":{"r":6,"l":"2026-10-13","c":6,"i":["CT104020273029847","CT104020273024474","CT104020273013766","CT104020263162093","CT104020263116189"],"m":["Black American"]},"dbe":{"r":1,"i":["AGIRI LEARNING CONSULTANTS INC"]},"sbs":{"r":1,"i":["370903"],"z":["10037"],"p":["MBE","WBE"]}}},
+{"s":"AGIRI LEARNING CONSULTANTS","n":[["AGIRI LEARNING CONSULTANTS INC",32],["Agiri Learning Consultants Inc",1]],"x":{"cbr":{"r":25,"a":625000,"l":"2026-10-13","c":25,"i":["CT104020273029847","CT104020273024474","CT104020273013766","CT104020263162093","CT104020263116189"],"m":["Black American","Non-M/WBE"]},"cbv":{"r":6,"l":"2026-10-13","c":6,"i":["CT104020273029847","CT104020273024474","CT104020273013766","CT104020263162093","CT104020263116189"],"m":["Black American"]},"dbe":{"r":1,"i":["AGIRI LEARNING CONSULTANTS INC"]},"sbs":{"r":1,"i":["370903"],"z":["11230"],"p":["MBE","WBE"]}}},
 {"s":"AGIYSIS","n":[["Agiysis Inc.",1]],"x":{"ocp":{"r":1,"a":184503.62,"l":"2004-10-14","i":["20041006012"]}}},
 {"s":"AGLER-RICE FAMILY FOUNDATION","n":[["AGLER-RICE FAMILY FOUNDATION",1]],"x":{"irs":{"r":1,"i":["311600167"],"z":["11719"]}}},
 {"s":"AGLOW INTERNATIONAL","n":[["AGLOW INTERNATIONAL",25]],"x":{"irs":{"r":25,"i":["141797845","161489149","161559235","161582828","202197887","237454987","260253190","270983879","274271515","463333859","510184737","510203036","510217271","812752506","832127411","930769776","930773802","930776087","930792920","930798090","930800063","930873249","930920288","930991108","931057817"],"z":["10452","11565","12401","12477","12791","12912","13214","13760","13827","14004","14006","14009","14011","14020","14055","14225","14502","14701","14735","14779"]}}},
@@ -1679,5 +1677,6 @@
 {"s":"AIDS MUSEUM","n":[["AIDS MUSEUM",1]],"x":{"irs":{"r":1,"i":["203241340"],"z":["11218"]}}},
 {"s":"AIDS NETWORK OF WESTERN NEW YORK","n":[["AIDS NETWORK OF WESTERN NEW YORK INC",1]],"x":{"irs":{"r":1,"i":["161427202"],"z":["14222"]}}},
 {"s":"AIDS NUTRITION SERVICES ALLIANCE","n":[["AIDS NUTRITION SERVICES ALLIANCE",1]],"x":{"irs":{"r":1,"i":["954636640"],"z":["10013"]}}},
-{"s":"AIDS RIDE SOUTH AFRICA","n":[["AIDS RIDE SOUTH AFRICA LTD",1]],"x":{"irs":{"r":1,"i":["464004246"],"z":["10025"]}}}
+{"s":"AIDS RIDE SOUTH AFRICA","n":[["AIDS RIDE SOUTH AFRICA LTD",1]],"x":{"irs":{"r":1,"i":["464004246"],"z":["10025"]}}},
+{"s":"AIDS SERVICE CENTER OF LOWER MANHATTAN","n":[["AIDS SERVICE CENTER OF LOWER MANHATTAN INC",5],["AIDS SERVICE CENTER OF LOWER MANHATTAN",4],["AIDS SERVICE CENTER OF LOWER MANHATTAN  INC",1]],"x":{"ocp":{"r":5,"a":14082259,"l":"2025-05-23","i":["20250519013","20090113009","20060927022","20060317037","20050803018"]},"cbr":{"r":2,"a":12778384.28,"l":"2025-05-16","i":["CT181620258807009","CT112520258802728"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":12750259.28,"l":"2025-05-16","i":["CT1-816-20258807009"]},"dbe":{"r":1,"i":["AIDS SERVICE CENTER OF LOWER MANHATTAN  INC"]},"irs":{"r":1,"i":["133562071"],"z":["10001"]}}}
 ]}

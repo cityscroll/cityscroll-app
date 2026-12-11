@@ -51231,7 +51231,7 @@
       "categories": {
         "contracts": {
           "status": "matched",
-          "count": 1,
+          "count": 2,
           "method": "agency_browse_snapshot_v1"
         },
         "vendors": {
@@ -51839,7 +51839,7 @@
         },
         "meetings": {
           "status": "matched",
-          "count": 2,
+          "count": 1,
           "method": "agency_browse_snapshot_v1"
         },
         "rules": {
@@ -53393,7 +53393,7 @@
       "categories": {
         "contracts": {
           "status": "matched",
-          "count": 8,
+          "count": 7,
           "method": "checkbook_nycha_contracts_adapter_v1"
         },
         "vendors": {
@@ -54093,7 +54093,7 @@
         },
         "meetings": {
           "status": "matched",
-          "count": 2,
+          "count": 3,
           "method": "agency_browse_snapshot_v1"
         },
         "rules": {
@@ -55750,7 +55750,7 @@
       "href": "/vendors/COMPULINK%20TECHNOLOGIES/",
       "entity_ref": "vendor:stem:COMPULINK%20TECHNOLOGIES",
       "relation_state": "published",
-      "detail": "14 linked awards across 3 agencies",
+      "detail": "13 linked awards across 3 agencies",
       "institution": "vendor",
       "institution_label": "Vendor",
       "institution_context": "Published supplier organization",
@@ -55759,7 +55759,7 @@
         "agency:id:district-attorney-new-york-county",
         "agency:id:financial-information-services-agency"
       ],
-      "award_count": 14,
+      "award_count": 13,
       "search_text": "Compulink Technologies Inc vendor organization",
       "agency_count": 3
     },
@@ -58196,14 +58196,14 @@
       "href": "/vendors/RISING%20GROUND/",
       "entity_ref": "vendor:stem:RISING%20GROUND",
       "relation_state": "published",
-      "detail": "14 linked awards across 1 agency",
+      "detail": "13 linked awards across 1 agency",
       "institution": "vendor",
       "institution_label": "Vendor",
       "institution_context": "Published supplier organization",
       "agency_ids": [
         "agency:id:administration-for-childrens-services"
       ],
-      "award_count": 14,
+      "award_count": 13,
       "search_text": "Rising Ground Inc. vendor organization",
       "agency_count": 1
     },

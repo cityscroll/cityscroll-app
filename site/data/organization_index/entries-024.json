@@ -1,14 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"534aaba1ee410013","shard":24,"first_ordinal":40216,"entries":[
-{"s":"DABRE FOUNDATION","n":[["DABRE FOUNDATION",1]],"x":{"irs":{"r":1,"i":["851230746"],"z":["10460"]}}},
-{"s":"DAC ATHLETIC CLUB","n":[["DAC ATHLETIC CLUB, INC",4]],"x":{"cbr":{"r":4,"a":93750,"l":"2026-08-19","i":["CT126020278801854","CT126020268804195","CT126020258803178","CT126020248809222"],"m":["Non-M/WBE"]}}},
-{"s":"DACAPO CHAMBER PLAYERS","n":[["DACAPO CHAMBER PLAYERS INC",1]],"x":{"irs":{"r":1,"i":["237185843"],"z":["10024"]}}},
-{"s":"DACK CONSULTING SOLUTIONS","n":[["DACK CONSULTING SOLUTIONS INC",6],["Dack Consulting Solutions, Inc.",2],["DACK CONSULTING SOLUTIONS  INC",1],["DACK CONSULTING SOLUTIONS, INC.",1],["DACK Consulting Solutions Inc",1],["DACK Consulting Solutions, Inc.",1]],"x":{"ocp":{"r":4,"a":6148200,"l":"2024-02-23","i":["20240216101","20230405102","20210518101","20190201010"]},"cbr":{"r":2,"a":399989,"l":"2025-07-10","i":["CTA185020258808959","CTA185020258808917"],"m":["Black American"]},"ppt":{"r":2,"a":3000000,"l":"2024-02-15","i":["MMA1-850-20248804808","MMA1-850-20238806889"]},"dbe":{"r":1,"i":["DACK CONSULTING SOLUTIONS  INC"]},"sbs":{"r":1,"i":["2217"],"z":["10606"],"p":["MBE","WBE"]},"dol":{"r":1,"i":["25-6HDEX-CR"],"z":["10606"]},"sca":{"r":1,"i":["DACK CONSULTING SOLUTIONS INC"],"z":["10606"]}}},
-{"s":"DACKS FOUNDATION FOR YOU","n":[["DACKS FOUNDATION FOR YOU INC",1]],"x":{"irs":{"r":1,"i":["991037357"],"z":["10469"]}}},
-{"s":"DACOSTA LANDSCAPING","n":[["DACOSTA LANDSCAPING",2]],"x":{"ocp":{"r":2,"a":1944000,"l":"2009-10-06","i":["20090929003","20061002011"]}}},
-{"s":"DACOSTA LANDSCAPING CONTRACTORS","n":[["DACOSTA  LANDSCAPING CONTRACTORS, CORP.",1],["DACOSTA LANDSCAPING CONTRACTORS CORP.",1]],"x":{"ocp":{"r":2,"a":2861000,"l":"2013-01-30","i":["20130123008","20080911016"]}}},
-{"s":"DACTYL FOUNDATION FOR THE ARTS HUMANITIES","n":[["DACTYL FOUNDATION FOR THE ARTS & HUMANITIES INC",1]],"x":{"irs":{"r":1,"i":["133915372"],"z":["12501"]}}},
-{"s":"DAD ASSOCIATION FOR THE DEVELOPMENT OF THE DISABLED","n":[["DAD ASSOCIATION FOR THE DEVELOPMENT OF THE DISABLED INC",1]],"x":{"irs":{"r":1,"i":["862492635"],"z":["11208"]}}},
-{"s":"DAD GANG","n":[["DAD GANG INC",3]],"x":{"cbr":{"r":2,"a":50000,"l":"2026-09-23","i":["CT104020273017440","CT104020263034413"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-09-23","i":["CT104020273017440"],"m":["Non-M/WBE"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"c82af7d22c79f0ad","shard":24,"first_ordinal":40202,"entries":[
 {"s":"DADAPT","n":[["Dadapt LLC",1]],"x":{"sbs":{"r":1,"i":["309370"],"z":["11212"],"p":["MBE","WBE"]}}},
 {"s":"DADDARIO FOUNDATION","n":[["DADDARIO FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["331912408"],"z":["11735"]}}},
 {"s":"DADDY GOT RIGTHZ","n":[["DADDY GOT RIGTHZ",1]],"x":{"irs":{"r":1,"i":["934962138"],"z":["11213"]}}},
@@ -808,6 +798,7 @@
 {"s":"DAVID WRIGHT FOUNDATION","n":[["DAVID WRIGHT FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["203642458"],"z":["10708"]}}},
 {"s":"DAVID YOUNG GROUP","n":[["DAVID & YOUNG GROUP CORP.",1]],"x":{"sbs":{"r":1,"i":["361601"],"z":["07094"],"p":["MBE"]}}},
 {"s":"DAVID YURMAN HUMANITARIAN FOUNDATION","n":[["DAVID YURMAN HUMANITARIAN FOUNDATION INC",1]],"x":{"irs":{"r":1,"i":["582586156"],"z":["10013"]}}},
+{"s":"DAVID Z FOUNDATION","n":[["DAVID Z FOUNDATION",2]],"x":{"cbr":{"r":1,"a":25000,"l":"2026-12-09","i":["CT104020273061646"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-12-09","i":["CT104020273061646"],"m":["Non-M/WBE"]}}},
 {"s":"DAVID-LOUIS FLOOR COVERING","n":[["DAVID-LOUIS FLOOR COVERING CORP.",1]],"x":{"dol":{"r":1,"i":["26-9YB4O-CR"],"z":["12307"]}}},
 {"s":"DAVIDE LEONE AND PARTNERS INVESTMENT","n":[["DAVIDE LEONE AND PARTNERS INVESTMENT COMPANY LLP",1],["DAVIDE LEONE AND PARTNERS INVESTMENT COMPANY LTD",1]],"x":{"dbe":{"r":2,"i":["DAVIDE LEONE AND PARTNERS INVESTMENT COMPANY LLP","DAVIDE LEONE AND PARTNERS INVESTMENT COMPANY LTD"]}}},
 {"s":"DAVIDOFF HUTCHER CITRON","n":[["DAVIDOFF HUTCHER & CITRON LLP",1]],"x":{"dbe":{"r":1,"i":["DAVIDOFF HUTCHER & CITRON LLP"]}}},
@@ -1691,5 +1682,14 @@
 {"s":"DEPENDABLE DOOR INSTALLATIONS","n":[["Dependable Door Installations, Inc.",1]],"x":{"dol":{"r":1,"i":["26-66AKS-CR"],"z":["11435"]}}},
 {"s":"DEPENDABLE FOOD","n":[["DEPENDABLE FOOD CORPORATION",7],["DEPENDABLE FOOD CORP..",1],["Dependable Food Corp.",1]],"x":{"ocp":{"r":9,"a":4606489.22,"l":"2018-05-23","c":9,"i":["20180516026","20170522035","20160408016","20150430005","20130813003"]}}},
 {"s":"DEPENDABLE GLASS AND MIRROR","n":[["Dependable Glass and Mirror Corp.",1]],"x":{"ocp":{"r":1,"a":0,"l":"2003-03-12","i":["20030310018"]}}},
-{"s":"DEPENDABLE HYDRAULICS","n":[["Dependable Hydraulics",1]],"x":{"ocp":{"r":1,"a":48500,"l":"2007-01-31","i":["20070125034"]}}}
+{"s":"DEPENDABLE HYDRAULICS","n":[["Dependable Hydraulics",1]],"x":{"ocp":{"r":1,"a":48500,"l":"2007-01-31","i":["20070125034"]}}},
+{"s":"DEPENDABLE OFFICE SUPPLIES","n":[["Dependable Office Supplies, Inc.",61],["Dependable Office Supplies",2],["DEPENDABLE OFFICE SUPPLIES  INC.",1],["Dependable Office Supplies Inc.",1]],"x":{"ocp":{"r":11,"a":1879394.69,"l":"2026-11-13","c":11,"i":["20261106016","20250404024","20240214116","20230815115","20200604050"]},"cbr":{"r":34,"a":1529358.53,"l":"2026-12-02","c":34,"i":["CT181620271407879","CT181620271407201","CT184620278803871","CT184120278803671","CT104320271406376"],"m":["Asian American"]},"ppt":{"r":3,"a":2009231.82,"l":"2025-04-03","i":["CT1-841-20258806953","CT1-841-20248805708","CT1-841-20248802168"]},"cbv":{"r":15,"l":"2026-12-02","c":15,"i":["CT181620271407879","CT181620271407201","CT184620278803871","CT184120278803671","CT104320271406376"],"m":["Asian American"]},"dbe":{"r":1,"i":["DEPENDABLE OFFICE SUPPLIES  INC."]},"sbs":{"r":1,"i":["3947"],"z":["11040"],"p":["MBE"]}}},
+{"s":"DEPENDABLE SUPPLIES","n":[["DEPENDABLE SUPPLIES INC",1]],"x":{"ocp":{"r":1,"a":527870,"l":"2019-08-06","i":["20190730011"]}}},
+{"s":"DEPENN CONSULTING","n":[["DePenn Consulting, LLC",1]],"x":{"sbs":{"r":1,"i":["368173"],"z":["10977"],"p":["MBE"]}}},
+{"s":"DEPENN REALTY","d":[["DePenn Realty",1]],"x":{"sbs":{"r":1,"v":["dba"],"i":["368173"],"z":["10977"],"p":["MBE"]}}},
+{"s":"DEPEW COMMUNITY ACTION TEAM","n":[["DEPEW COMMUNITY ACTION TEAM",1]],"x":{"irs":{"r":1,"i":["832346541"],"z":["14043"]}}},
+{"s":"DEPEW HIGH SCHOOL ACADEMY OF FINANCE","n":[["DEPEW HIGH SCHOOL ACADEMY OF FINANCE",1]],"x":{"irs":{"r":1,"i":["472665043"],"z":["14043"]}}},
+{"s":"DEPEW LACROSSE CLUB","n":[["DEPEW LACROSSE CLUB INCORPORATED",1]],"x":{"irs":{"r":1,"i":["273650115"],"z":["14224"]}}},
+{"s":"DEPEW LANCASTER CHAPT NO 2323 WOMEN OF THE MOOSE","n":[["DEPEW LANCASTER CHAPT NO 2323 WOMEN OF THE MOOSE",1]],"x":{"irs":{"r":1,"i":["205697107"],"z":["14086"]}}},
+{"s":"DEPEW LODGE NO 1605 LOYAL ORDER OF MOOSE","n":[["DEPEW LODGE NO 1605 LOYAL ORDER OF MOOSE",1]],"x":{"irs":{"r":1,"i":["160531570"],"z":["14086"]}}}
 ]}

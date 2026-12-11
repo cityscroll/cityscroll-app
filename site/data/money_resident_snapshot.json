@@ -1,14 +1,109 @@
 {
   "schema_version": 1,
   "delivery_tier": "resident-snapshot",
-  "generated_at": "2026-12-10T22:52:47.379Z",
+  "generated_at": "2026-12-11T12:16:10.387Z",
   "source_vintages": {
-    "default_open": "2026-12-10T22:52:24.568Z",
+    "default_open": "2026-12-11T12:15:45.721Z",
     "domain_observations": "2026-08-03T22:31:10.617Z",
-    "award_warehouse": "2026-12-10T22:52:47.379Z"
+    "award_warehouse": "2026-12-11T12:16:10.387Z"
   },
   "count": 380,
   "rows": [
+    {
+      "request_id": "20261202002",
+      "start_date": "2026-12-08T00:00:00.000",
+      "agency_name": "City University",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "CUNY Central Office \u001a Office Renovation",
+      "pin": "CO-CUCF-22-26",
+      "due_date": "2026-12-29T23:59:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "CUNY Central Office \u001a Office Renovation",
+      "display_title": "CUNY Central Office \u001a Office Renovation",
+      "identifiers": {
+        "pin": "CO-CUCF-22-26",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261202002"
+      }
+    },
+    {
+      "request_id": "20261201013",
+      "start_date": "2026-12-07T00:00:00.000",
+      "agency_name": "Parks and Recreation",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "QG-526M Queens Street Tree Planting FY27 CB 12",
+      "pin": "84627B0039",
+      "due_date": "2026-12-29T10:30:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "QG-526M Queens Street Tree Planting FY27 CB 12",
+      "display_title": "Queens Street Tree Planting FY27 CB 12",
+      "identifiers": {
+        "pin": "84627B0039",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261201013"
+      }
+    },
+    {
+      "request_id": "20261201014",
+      "start_date": "2026-12-07T00:00:00.000",
+      "agency_name": "Parks and Recreation",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "QG-426M Queens Street Tree Planting FY27 CBs 7, 9, 10, 14",
+      "pin": "84627B0038",
+      "due_date": "2026-12-29T10:30:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "QG-426M Queens Street Tree Planting FY27 CBs 7, 9, 10, 14",
+      "display_title": "Queens Street Tree Planting FY27 CBs 7, 9, 10, 14",
+      "identifiers": {
+        "pin": "84627B0038",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261201014"
+      }
+    },
+    {
+      "request_id": "20261201015",
+      "start_date": "2026-12-07T00:00:00.000",
+      "agency_name": "Parks and Recreation",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "QG-326M Queens Street Tree Planting FY27 CBs 1-2, 5",
+      "pin": "84627B0037",
+      "due_date": "2026-12-29T10:30:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "QG-326M Queens Street Tree Planting FY27 CBs 1-2, 5",
+      "display_title": "Queens Street Tree Planting FY27 CBs 1-2, 5",
+      "identifiers": {
+        "pin": "84627B0037",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261201015"
+      }
+    },
+    {
+      "request_id": "20261201016",
+      "start_date": "2026-12-07T00:00:00.000",
+      "agency_name": "Parks and Recreation",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "QG-226M Queens Street Tree Planting FY27 CBs 3, 4, 6, 8",
+      "pin": "84627B0036",
+      "due_date": "2026-12-29T10:30:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "QG-226M Queens Street Tree Planting FY27 CBs 3, 4, 6, 8",
+      "display_title": "Queens Street Tree Planting FY27 CBs 3, 4, 6, 8",
+      "identifiers": {
+        "pin": "84627B0036",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261201016"
+      }
+    },
     {
       "request_id": "20261119035",
       "start_date": "2026-12-02T00:00:00.000",
@@ -83,6 +178,24 @@
         "epin": null,
         "contract_id": null,
         "request_id": "20261124014"
+      }
+    },
+    {
+      "request_id": "20261113002",
+      "start_date": "2026-11-24T00:00:00.000",
+      "agency_name": "Housing Authority",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Goods and Services",
+      "short_title": "SMD_Services_IDIQ Contract for Mold Remediation at Various NYCHA Developments, Citywide",
+      "due_date": "2026-12-24T10:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "SMD_Services_IDIQ Contract for Mold Remediation at Various NYCHA Developments, Citywide",
+      "display_title": "SMD_Services_IDIQ Contract for Mold Remediation at Various NYCHA Developments, Citywide",
+      "identifiers": {
+        "pin": null,
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261113002"
       }
     },
     {
@@ -200,25 +313,6 @@
       }
     },
     {
-      "request_id": "20261106026",
-      "start_date": "2026-11-13T00:00:00.000",
-      "agency_name": "Environmental Protection",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction Related Services",
-      "short_title": "FMC-ROLLUP DOOR-2027 - Installation and Repair of overhead roll up doors, Citywide",
-      "pin": "82627B0008",
-      "due_date": "2026-12-10T10:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "FMC-ROLLUP DOOR-2027 - Installation and Repair of overhead roll up doors, Citywide",
-      "display_title": "FMC-ROLLUP DOOR-2027 - Installation and Repair of overhead roll up doors, Citywide",
-      "identifiers": {
-        "pin": "82627B0008",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261106026"
-      }
-    },
-    {
       "request_id": "20261104013",
       "start_date": "2026-11-12T00:00:00.000",
       "agency_name": "Housing Authority",
@@ -332,25 +426,6 @@
       }
     },
     {
-      "request_id": "20261023014",
-      "start_date": "2026-11-06T00:00:00.000",
-      "agency_name": "Housing Authority",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction/Construction Services",
-      "short_title": "SMD Services IDIQ Contract for MAINTENANCE, SERVICE AND REPAIR OF EMERGENCY BACK-UP GENERATORS, AT VARIOUS NYCHA DEVELOPMENTS, CITYWIDE",
-      "pin": "528491",
-      "due_date": "2026-12-10T10:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "SMD Services IDIQ Contract for MAINTENANCE, SERVICE AND REPAIR OF EMERGENCY BACK-UP GENERATORS, AT VARIOUS NYCHA DEVELOPMENTS, CITYWIDE",
-      "display_title": "Smd Services IDIQ Contract for Maintenance, Service and Repair of Emergency Back-Up Generators, at Various NYCHA Developments, Citywide",
-      "identifiers": {
-        "pin": "528491",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261023014"
-      }
-    },
-    {
       "request_id": "20261030022",
       "start_date": "2026-11-06T00:00:00.000",
       "agency_name": "Parks and Recreation",
@@ -408,22 +483,22 @@
       }
     },
     {
-      "request_id": "20261027022",
-      "start_date": "2026-11-04T00:00:00.000",
-      "agency_name": "Housing Authority",
+      "request_id": "20261028024",
+      "start_date": "2026-11-05T00:00:00.000",
+      "agency_name": "Environmental Protection",
       "type_of_notice_description": "Solicitation",
-      "category_description": "Human Services/Client Services",
-      "short_title": "PS_RFP_Mold Assessment Services - PACT/RAD Sites",
-      "pin": "528444",
-      "due_date": "2026-12-10T14:00:00.000",
-      "selection_method_description": "Request for Proposals",
-      "raw_title": "PS_RFP_Mold Assessment Services - PACT/RAD Sites",
-      "display_title": "PS_RFP_Mold Assessment Services - PACT/RAD Sites",
+      "category_description": "Construction/Construction Services",
+      "short_title": "82627B0020-BEDC-CAT-475 High Level Outlet Install Gilboa Dam and Crest Gate Removal",
+      "pin": "82627B0020",
+      "due_date": "2026-12-29T10:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "82627B0020-BEDC-CAT-475 High Level Outlet Install Gilboa Dam and Crest Gate Removal",
+      "display_title": "High Level Outlet Install Gilboa Dam and Crest Gate Removal",
       "identifiers": {
-        "pin": "528444",
+        "pin": "82627B0020",
         "epin": null,
         "contract_id": null,
-        "request_id": "20261027022"
+        "request_id": "20261028024"
       }
     },
     {
@@ -446,25 +521,6 @@
       }
     },
     {
-      "request_id": "20261027028",
-      "start_date": "2026-11-04T00:00:00.000",
-      "agency_name": "Environmental Protection",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction/Construction Services",
-      "short_title": "82627B0013-BEPA: GI-CONS-9: Installation of green infrastructure along North and South Conduit in Queens",
-      "pin": "82627B0013",
-      "due_date": "2026-12-10T10:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "82627B0013-BEPA: GI-CONS-9: Installation of green infrastructure along North and South Conduit in Queens",
-      "display_title": "82627B0013-BEPA: GI-CONS-9: Installation of green infrastructure along North and South Conduit in Queens",
-      "identifiers": {
-        "pin": "82627B0013",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261027028"
-      }
-    },
-    {
       "request_id": "20261028022",
       "start_date": "2026-11-04T00:00:00.000",
       "agency_name": "Environmental Protection",
@@ -481,25 +537,6 @@
         "epin": null,
         "contract_id": null,
         "request_id": "20261028022"
-      }
-    },
-    {
-      "request_id": "20261027010",
-      "start_date": "2026-11-02T00:00:00.000",
-      "agency_name": "Environmental Protection",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction Related Services",
-      "short_title": "Correction: Construction Management Services for the Rehabilitation of the Wallkill Blow-off Chamber",
-      "pin": "82627P0005",
-      "due_date": "2026-12-10T16:00:00.000",
-      "selection_method_description": "Competitive Sealed Proposals",
-      "raw_title": "Correction: Construction Management Services for the Rehabilitation of the Wallkill Blow-off Chamber",
-      "display_title": "Correction: Construction Management Services for the Rehabilitation of the Wallkill Blow-off Chamber",
-      "identifiers": {
-        "pin": "82627P0005",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261027010"
       }
     },
     {
@@ -652,25 +689,6 @@
         "epin": null,
         "contract_id": null,
         "request_id": "20261001018"
-      }
-    },
-    {
-      "request_id": "20260922020",
-      "start_date": "2026-09-30T00:00:00.000",
-      "agency_name": "Environmental Protection",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction/Construction Services",
-      "short_title": "Bid Extension: 82626B0065-BEDC - CSO-GC-SFS-OH-CP3 Construction of CSO Facilities for Gowanus Canal",
-      "pin": "82626B0065",
-      "due_date": "2026-12-10T10:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids/Pre-Qualified List",
-      "raw_title": "Bid Extension: 82626B0065-BEDC - CSO-GC-SFS-OH-CP3 Construction of CSO Facilities for Gowanus Canal",
-      "display_title": "Bid Extension: CSO-GC-SFS-OH-CP3 Construction of CSO Facilities for Gowanus Canal",
-      "identifiers": {
-        "pin": "82626B0065",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20260922020"
       }
     },
     {
@@ -7096,25 +7114,6 @@
           "role": "matter"
         },
         "confidence_tier": "strong"
-      }
-    },
-    {
-      "request_id": "20260319032",
-      "start_date": "2026-03-26T00:00:00.000",
-      "agency_name": "Education",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Goods and Services",
-      "short_title": "Bid Extension: Requirement Contract for Electrical Installations and Repair",
-      "pin": "B5721040",
-      "due_date": "2026-12-10T16:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "Bid Extension: Requirement Contract for Electrical Installations and Repair",
-      "display_title": "Bid Extension: Requirement Contract for Electrical Installations and Repair",
-      "identifiers": {
-        "pin": "B5721040",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20260319032"
       }
     },
     {

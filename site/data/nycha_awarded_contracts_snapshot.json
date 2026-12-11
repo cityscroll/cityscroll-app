@@ -1,8 +1,8 @@
 {
   "schema": "cityscroll.nycha_awarded_contracts_snapshot.v1",
   "schema_version": 1,
-  "as_of": "2026-12-10",
-  "generated_at": "2026-12-10T22:52:08.414Z",
+  "as_of": "2026-12-11",
+  "generated_at": "2026-12-11T12:15:22.893Z",
   "source": {
     "id": "nycha_awarded_contracts",
     "name": "NYCHA Awarded Contracts",
@@ -16,8 +16,8 @@
   },
   "feed": {
     "state": "live",
-    "fetched_at": "2026-12-10T22:52:08.414Z",
-    "checked_at": "2026-12-10T22:52:08.414Z",
+    "fetched_at": "2026-12-11T12:15:22.893Z",
+    "checked_at": "2026-12-11T12:15:22.893Z",
     "fallback_reason": null,
     "fallback_text": null,
     "shape_problems": [],
@@ -25,39 +25,39 @@
       {
         "year": 2023,
         "url": "https://my.nycha.info/PublicSite/Transparency/GetAwardedContracts?ContractYear=2023",
-        "fetched_at": "2026-12-10T22:52:08.414Z",
-        "bytes": 513988,
-        "sha256": "fa84ef6fc40170870b9b5beb243500e57e0a3cdb0f72196697e545e1d6ceff36",
+        "fetched_at": "2026-12-11T12:15:22.893Z",
+        "bytes": 513986,
+        "sha256": "203c062658a02de230d446017061d9d25b74d4602d8738eb6d44899761b9aa6d",
         "row_count": 657
       },
       {
         "year": 2024,
         "url": "https://my.nycha.info/PublicSite/Transparency/GetAwardedContracts?ContractYear=2024",
-        "fetched_at": "2026-12-10T22:52:08.414Z",
-        "bytes": 319852,
-        "sha256": "78fc1d1552db0ba9092a135a5a218517dc756b64c095e6d63390fd9350bb7dbe",
+        "fetched_at": "2026-12-11T12:15:22.893Z",
+        "bytes": 319848,
+        "sha256": "12f22ccb1299a70938711d3362807b6092214bb4f5fefc094b78fdd5019fdc01",
         "row_count": 400
       },
       {
         "year": 2025,
         "url": "https://my.nycha.info/PublicSite/Transparency/GetAwardedContracts?ContractYear=2025",
-        "fetched_at": "2026-12-10T22:52:08.414Z",
-        "bytes": 274603,
-        "sha256": "0291c38bd3d81fec9c885d4c379a44d9df9fd229bc61ddfffc06d1be3d881e17",
+        "fetched_at": "2026-12-11T12:15:22.893Z",
+        "bytes": 274610,
+        "sha256": "b6be2218361f78c386c076ce966e87189527afebd1503080de484889ab91164f",
         "row_count": 353
       },
       {
         "year": 2026,
         "url": "https://my.nycha.info/PublicSite/Transparency/GetAwardedContracts?ContractYear=2026",
-        "fetched_at": "2026-12-10T22:52:08.414Z",
-        "bytes": 239115,
-        "sha256": "039d8278cb5f5ff46a4df906645e0631001bfb2161399122d041422b3b4faa59",
+        "fetched_at": "2026-12-11T12:15:22.893Z",
+        "bytes": 239132,
+        "sha256": "7d31737ca0329a0792693998c55008dcc3deff2c01f514e181c58e99194502dc",
         "row_count": 309
       },
       {
         "year": 2027,
         "url": "https://my.nycha.info/PublicSite/Transparency/GetAwardedContracts?ContractYear=2027",
-        "fetched_at": "2026-12-10T22:52:08.414Z",
+        "fetched_at": "2026-12-11T12:15:22.893Z",
         "bytes": 888,
         "sha256": "3b38eba728cd2fd719fb6d26c54a39fad25990275705955f570e5c6ba5fe5025",
         "row_count": 1
@@ -2022,11 +2022,11 @@
       "rfq_number_printed": "318868,4",
       "rfq_number": "318868",
       "vendor_name": "KORDUN CONSTRUCTION CORP",
-      "total_amount": 71416895.16,
+      "total_amount": 71433142.18,
       "start_date": "2023-03-12",
       "contract_year": 2023,
       "procurement_method": "SEALED BID",
-      "contract_status": "Expired"
+      "contract_status": "Active"
     },
     {
       "contract_number": "2121005",
@@ -10657,7 +10657,7 @@
       "rfq_number_printed": "503336",
       "rfq_number": "503336",
       "vendor_name": "LABORATORY TESTING SERVICES INC",
-      "total_amount": 1718679.96,
+      "total_amount": 1896950,
       "start_date": "2024-10-10",
       "contract_year": 2024,
       "procurement_method": "SEALED BID",
@@ -14914,7 +14914,7 @@
       "rfq_number_printed": "515585",
       "rfq_number": "515585",
       "vendor_name": "KRASMAN SUPPLY CORPORATION DBA/DAYTON SUPPLY COMPANY",
-      "total_amount": 112254.17,
+      "total_amount": 297710.97,
       "start_date": "2025-10-22",
       "contract_year": 2025,
       "procurement_method": "SEALED BID",

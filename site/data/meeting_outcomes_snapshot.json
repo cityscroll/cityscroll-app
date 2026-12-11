@@ -8898,6 +8898,10 @@
   "freshness": {
     "state": "stale",
     "max_age_ms": 129600000,
-    "refresh_error": null
+    "refresh_error": {
+      "class": "forbidden",
+      "http_status": 403,
+      "observed_at": "2026-12-11T08:00:05.625Z"
+    }
   }
 }

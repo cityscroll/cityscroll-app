@@ -1,13 +1,4 @@
-{"schema":"cityscroll.organization_index.entries.v1","generation":"534aaba1ee410013","shard":5,"first_ordinal":8268,"entries":[
-{"s":"AMERICAN FRIENDS OF MEIR PANIM","n":[["AMERICAN FRIENDS OF MEIR PANIM",1]],"x":{"irs":{"r":1,"i":["201582478"],"z":["11206"]}}},
-{"s":"AMERICAN FRIENDS OF MENIFA","n":[["AMERICAN FRIENDS OF MENIFA INC",1]],"x":{"irs":{"r":1,"i":["831560488"],"z":["10030"]}}},
-{"s":"AMERICAN FRIENDS OF MENUCHA VEYESHUA","n":[["AMERICAN FRIENDS OF MENUCHA VEYESHUA INC",1]],"x":{"irs":{"r":1,"i":["920257266"],"z":["10004"]}}},
-{"s":"AMERICAN FRIENDS OF MEOR CHAIM","n":[["AMERICAN FRIENDS OF MEOR CHAIM INC",1]],"x":{"irs":{"r":1,"i":["364942531"],"z":["11219"]}}},
-{"s":"AMERICAN FRIENDS OF MERCAZ HARAV KOOK","n":[["AMERICAN FRIENDS OF MERCAZ HARAV KOOK",1]],"x":{"irs":{"r":1,"i":["135562373"],"z":["11210"]}}},
-{"s":"AMERICAN FRIENDS OF MERCAZ HATORAH","n":[["AMERICAN FRIENDS OF MERCAZ HATORAH INC",1]],"x":{"irs":{"r":1,"i":["813400037"],"z":["12919"]}}},
-{"s":"AMERICAN FRIENDS OF MERKAZ CHASIDEI VIZNITZ","n":[["AMERICAN FRIENDS OF MERKAZ CHASIDEI VIZNITZ INC",1]],"x":{"irs":{"r":1,"i":["270328382"],"z":["11206"]}}},
-{"s":"AMERICAN FRIENDS OF MERKAZ HACHINUCH HABEER","n":[["AMERICAN FRIENDS OF MERKAZ HACHINUCH HABEER INC",1]],"x":{"irs":{"r":1,"i":["112849619"],"z":["11219"]}}},
-{"s":"AMERICAN FRIENDS OF MERKAZ HATORAH","n":[["AMERICAN FRIENDS OF MERKAZ HATORAH INC",1]],"x":{"irs":{"r":1,"i":["133230156"],"z":["10001"]}}},
+{"schema":"cityscroll.organization_index.entries.v1","generation":"c82af7d22c79f0ad","shard":5,"first_ordinal":8274,"entries":[
 {"s":"AMERICAN FRIENDS OF MIDRESHET BEROT BAT AYIN","n":[["AMERICAN FRIENDS OF MIDRESHET BEROT BAT AYIN INC",1]],"x":{"irs":{"r":1,"i":["201923745"],"z":["10009"]}}},
 {"s":"AMERICAN FRIENDS OF MIDRESHET HAROVA","n":[["AMERICAN FRIENDS OF MIDRESHET HAROVA",1]],"x":{"irs":{"r":1,"i":["810626679"],"z":["11598"]}}},
 {"s":"AMERICAN FRIENDS OF MIGDAL TORAH","n":[["AMERICAN FRIENDS OF MIGDAL TORAH INC",1]],"x":{"irs":{"r":1,"i":["113036558"],"z":["11230"]}}},
@@ -667,7 +658,7 @@
 {"s":"AMERICAN PRINTING HISTORY ASSOCIATION","n":[["AMERICAN PRINTING HISTORY ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["237441237"],"z":["10163"]}}},
 {"s":"AMERICAN PROBATION AND PAROLE ASSOCIATION","n":[["AMERICAN PROBATION AND PAROLE ASSOCIATION INC",1]],"x":{"cbr":{"r":1,"a":21270,"l":"2025-11-24","i":["CT178120261407459"],"m":["Non-M/WBE"]}}},
 {"s":"AMERICAN PROFESSIONAL SOCIETY ON THE ABUSE OF CHILDREN - NEW YOR","n":[["AMERICAN PROFESSIONAL SOCIETY ON THE ABUSE OF CHILDREN - NEW YOR",1]],"x":{"irs":{"r":1,"i":["453625712"],"z":["14032"]}}},
-{"s":"AMERICAN PROFICIENCY INSTITUTE","n":[["American Proficiency Institute",2]],"x":{"cbr":{"r":2,"a":27600,"l":"2025-12-26","i":["CT181620261409018","CT181620251405476"],"m":["Non-M/WBE"]}}},
+{"s":"AMERICAN PROFICIENCY INSTITUTE","n":[["American Proficiency Institute",4]],"x":{"cbr":{"r":3,"a":41722,"l":"2026-12-09","i":["CT181620271408206","CT181620261409018","CT181620251405476"],"m":["Non-M/WBE"]},"cbv":{"r":1,"l":"2026-12-09","i":["CT181620271408206"],"m":["Non-M/WBE"]}}},
 {"s":"AMERICAN PSYCHOANALYTIC ASSOCIATION","n":[["AMERICAN PSYCHOANALYTIC ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["131685533"],"z":["10168"]}}},
 {"s":"AMERICAN PU XIAN ASSOCIATION","n":[["AMERICAN PU XIAN ASSOCIATION INC",1]],"x":{"irs":{"r":1,"i":["462598725"],"z":["10002"]}}},
 {"s":"AMERICAN PUBLIC HUMAN SERVICES ASSOCIATION","n":[["AMERICAN PUBLIC HUMAN SERVICES ASSOCIATION",5]],"x":{"ocp":{"r":1,"a":101348.2,"l":"2021-06-30","i":["20210624133"]},"cbr":{"r":2,"a":90900,"l":"2026-01-27","i":["CT106920261409106","CT106920251413711"],"m":["Non-M/WBE"]},"ppt":{"r":1,"a":101348.2,"l":"2021-06-23","i":["CT1-068-20218802017"]},"cbv":{"r":1,"l":"2026-01-27","i":["CT106920261409106"],"m":["Non-M/WBE"]}}},
@@ -1550,5 +1541,14 @@
 {"s":"ANGEL DELIVERY SERVICE","n":[["ANGEL DELIVERY SERVICE INC",1]],"x":{"irs":{"r":1,"i":["333222380"],"z":["13206"]}}},
 {"s":"ANGEL EARLY CHILDHOOD DEVELOPMENT CENTER","n":[["ANGEL EARLY CHILDHOOD DEVELOPMENT CENTER",1]],"x":{"dbe":{"r":1,"i":["ANGEL EARLY CHILDHOOD DEVELOPMENT CENTER"]}}},
 {"s":"ANGEL FOOD EAST","n":[["ANGEL FOOD EAST INC",1]],"x":{"irs":{"r":1,"i":["141747271"],"z":["12402"]}}},
-{"s":"ANGEL FOUNDATION","n":[["ANGEL FOUNDATION",2]],"x":{"irs":{"r":2,"i":["204591909","262816498"],"z":["10020","10111"]}}}
+{"s":"ANGEL FOUNDATION","n":[["ANGEL FOUNDATION",2]],"x":{"irs":{"r":2,"i":["204591909","262816498"],"z":["10020","10111"]}}},
+{"s":"ANGEL FUND HOLIDAY ASSISTANCE","n":[["ANGEL FUND HOLIDAY ASSISTANCE INC",1]],"x":{"irs":{"r":1,"i":["844353251"],"z":["13339"]}}},
+{"s":"ANGEL GOWNS OF WNY","n":[["ANGEL GOWNS OF WNY INC",1]],"x":{"irs":{"r":1,"i":["471797986"],"z":["14075"]}}},
+{"s":"ANGEL GUARDIANS FOR THE ELDERLY","n":[["ANGEL GUARDIANS FOR THE ELDERLY INC",1]],"x":{"irs":{"r":1,"i":["510181766"],"z":["11787"]}}},
+{"s":"ANGEL HANDS GLOBAL OUTREACH","n":[["ANGEL HANDS GLOBAL OUTREACH INC",1]],"x":{"irs":{"r":1,"i":["861471962"],"z":["11030"]}}},
+{"s":"ANGEL HAVEN ENTERPRISES","n":[["Angel Haven Enterprises, Inc.",1]],"x":{"dol":{"r":1,"i":["26-64V4P-CR"],"z":["14150"]}}},
+{"s":"ANGEL LIGHT TEMPLE","n":[["ANGEL LIGHT TEMPLE INC",1]],"x":{"irs":{"r":1,"i":["132883832"],"z":["10029"]}}},
+{"s":"ANGEL MANAGEMENT PARTNER","n":[["ANGEL MANAGEMENT PARTNER LLC",1]],"x":{"cbr":{"r":1,"a":3931960,"l":"2025-08-01","i":["CT182720261400406"],"m":["Individuals and Others"]}}},
+{"s":"ANGEL MANAGEMENT PARTNERS","n":[["ANGEL MANAGEMENT PARTNERS LLC",1]],"x":{"dbe":{"r":1,"i":["ANGEL MANAGEMENT PARTNERS LLC"]}}},
+{"s":"ANGEL NAMES ASSOCIATION","n":[["ANGEL NAMES ASSOCIATION",1]],"x":{"irs":{"r":1,"i":["141835187"],"z":["12866"]}}}
 ]}
