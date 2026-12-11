@@ -121,6 +121,24 @@ function browseDocuments() {
   return builtDocuments;
 }
 
+async function readGeographyFixture(relativePath) {
+  for (const folder of ["address-index", "parcel-geography"]) {
+    const prefix = `data/${folder}/`;
+    if (relativePath.startsWith(prefix)) {
+      const leaf = relativePath.slice(prefix.length);
+      if (leaf && !leaf.includes("/") && !leaf.includes("\\") && !leaf.includes("..")) {
+        try {
+          const fixturePath = join(process.cwd(), "test", "fixtures", "geography", folder, leaf);
+          return await readFile(fixturePath);
+        } catch {
+          return null;
+        }
+      }
+    }
+  }
+  return null;
+}
+
 async function assetBody(pathname) {
   const route = pathname.endsWith("/") ? `${pathname}index.html` : pathname;
   const built = browseDocuments();
@@ -136,20 +154,8 @@ async function assetBody(pathname) {
       // Try the next spelling.
     }
   }
-  for (const folder of ["address-index", "parcel-geography"]) {
-    const prefix = `data/${folder}/`;
-    if (relativePath.startsWith(prefix)) {
-      const leaf = relativePath.slice(prefix.length);
-      if (leaf && !leaf.includes("/") && !leaf.includes("\\") && !leaf.includes("..")) {
-        try {
-          const fixturePath = join(process.cwd(), "test", "fixtures", "geography", folder, leaf);
-          return { body: await readFile(fixturePath), path: relativePath };
-        } catch {
-          // Fall through to 404.
-        }
-      }
-    }
-  }
+  const fixtureBody = await readGeographyFixture(relativePath);
+  if (fixtureBody) return { body: fixtureBody, path: relativePath };
   return null;
 }
 
@@ -213,8 +219,13 @@ const server = http.createServer(async (request, response) => {
     return;
   }
   const relativePath = safeRelative(url.pathname);
+  let body = null;
   try {
-    const body = await readFile(join(root, relativePath === "/" ? "index.html" : relativePath));
+    body = await readFile(join(root, relativePath === "/" ? "index.html" : relativePath));
+  } catch {
+    body = await readGeographyFixture(relativePath);
+  }
+  if (body !== null) {
     const contentType = /\.(mjs|js)$/.test(url.pathname)
       ? "text/javascript"
       : url.pathname.endsWith(".css")
@@ -224,7 +235,7 @@ const server = http.createServer(async (request, response) => {
           : url.pathname.endsWith(".pbf") ? "application/x-protobuf" : "text/html";
     response.writeHead(200, { "content-type": contentType });
     response.end(body);
-  } catch {
+  } else {
     response.writeHead(404);
     response.end("Not found");
   }
