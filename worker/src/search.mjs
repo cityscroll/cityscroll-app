@@ -170,13 +170,13 @@ function exactContractRefs(url) {
   return Object.freeze({ objectRef, sourceRef });
 }
 
-export function publicSearchResult(record, { ruleIndex = RULE_PROJECTION_INDEX } = {}) {
+export function publicSearchResult(record, { ruleIndex = RULE_PROJECTION_INDEX, nowMs = null } = {}) {
   return materializeCityRecordSearchDocument({
     ...record,
     section_name: record?.section_name || record?.section,
     type_of_notice_description: record?.type_of_notice_description || record?.notice_type,
     description: record?.description || record?.snippet,
-  }, { ruleIndex });
+  }, { ruleIndex, nowMs });
 }
 
 async function exactContractDocuments(env, refs) {
@@ -393,7 +393,8 @@ async function noticeSearchLanes(env, resolved, ctx = null) {
     );
     console.log("notice-search:", JSON.stringify({ route: "search", ...result.retrieval }));
     const asOf = await noticeMirrorAsOf(env.DB);
-    const projected = result.results.map(publicSearchResult).filter(Boolean);
+    const nowMs = Date.now();
+    const projected = result.results.map((record) => publicSearchResult(record, { nowMs })).filter(Boolean);
     const cityMatches = projected.map((document) => ({
       document,
       evidence: matchKeywordDocument(document, resolved),
