@@ -26,7 +26,7 @@ test("ci.yml uses blobless sparse-checkout on non-data jobs (changes, worker/con
   assert.match(workerPatterns, /^ {12}!\/site\/data\/parcel-geography\/$/m);
   assert.match(workerPatterns, /^ {12}!\/site\/data\/legal_code\/$/m);
   assert.doesNotMatch(workerPatterns, /^ {12}!\/site\/data\/shared_procurement_read_model\/$/m);
-  assert.match(workerPatterns, /^ {12}\/site\/data\/legal_code\/manifest\.json$/m);
+  assert.doesNotMatch(workerPatterns, /^ {12}\/site\/data\/legal_code\//m);
   assert.match(workerPatterns, /^ {12}\/site\/data\/analytics_registered_contracts\/$/m);
 
   // reading-level skips site/data/ except the action-link file loaded at import.

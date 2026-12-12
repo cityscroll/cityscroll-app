@@ -27,9 +27,9 @@
     "terminals": {
       "available": {
         "status": 200,
-        "subrequests": 3,
+        "subrequests": 5,
         "dependent_stages": 1,
-        "widest_stage_subrequests": 3,
+        "widest_stage_subrequests": 5,
         "cache_control": "public, max-age=60, s-maxage=86400, stale-while-revalidate=604800, stale-if-error=604800",
         "stages": [
           {
@@ -37,6 +37,8 @@
             "subrequests": [
               "mandate-backlinks",
               "meeting-outcomes",
+              "procurement-documents",
+              "procurement-subjects",
               "record"
             ]
           }
@@ -44,9 +46,9 @@
       },
       "absent": {
         "status": 404,
-        "subrequests": 3,
+        "subrequests": 5,
         "dependent_stages": 1,
-        "widest_stage_subrequests": 3,
+        "widest_stage_subrequests": 5,
         "cache_control": "public, max-age=60, s-maxage=60, stale-while-revalidate=60, stale-if-error=60",
         "stages": [
           {
@@ -54,6 +56,8 @@
             "subrequests": [
               "mandate-backlinks",
               "meeting-outcomes",
+              "procurement-documents",
+              "procurement-subjects",
               "record"
             ]
           }
@@ -61,9 +65,9 @@
       },
       "unavailable": {
         "status": 503,
-        "subrequests": 4,
+        "subrequests": 6,
         "dependent_stages": 2,
-        "widest_stage_subrequests": 3,
+        "widest_stage_subrequests": 5,
         "cache_control": "public, max-age=60, s-maxage=60, stale-while-revalidate=60, stale-if-error=60",
         "stages": [
           {
@@ -71,6 +75,8 @@
             "subrequests": [
               "mandate-backlinks",
               "meeting-outcomes",
+              "procurement-documents",
+              "procurement-subjects",
               "record"
             ]
           },

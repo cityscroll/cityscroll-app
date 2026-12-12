@@ -111,6 +111,8 @@ test("every Notice terminal stays inside its committed response-path ceilings", 
   assert.deepEqual(terminals.available.stages[0].subrequests, [
     "mandate-backlinks",
     "meeting-outcomes",
+    "procurement-documents",
+    "procurement-subjects",
     "record",
   ]);
   // The degradation path is genuinely dependent: it runs only once the record

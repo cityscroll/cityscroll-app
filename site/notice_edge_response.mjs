@@ -64,6 +64,8 @@ const SUBREQUEST_KINDS = Object.freeze({
   "/": "shell",
   "/data/meeting_outcomes_snapshot.json": "meeting-outcomes",
   "/data/notice_mandate_backlinks_lookup.json": "mandate-backlinks",
+  "/data/notice_procurement_subjects_lookup.json": "procurement-subjects",
+  "/data/procurement_documents.json": "procurement-documents",
 });
 
 /**

@@ -308,6 +308,7 @@ test("Pages edge as-of query is a legal-code document route", async () => {
   const entry = lookupAdminCodeCitation("16-120");
   const canaries = JSON.parse(readFileSync(new URL("./fixtures/legal_code/canaries.fixture.json", import.meta.url)));
   const row = canaries[entry.id];
+  const headers = { "x-cityscroll-data-release": "legal-code-fixture" };
   const response = await pagesEdge.fetch(
     new Request("https://cityscroll.org/administrative-code/16-120/?as_of=2020-01-01"),
     {
@@ -317,11 +318,17 @@ test("Pages edge as-of query is a legal-code document route", async () => {
           if (path === "/data/agency_obligations_lookup.json") {
             return Response.json({ by_agency: {} });
           }
-          assert.equal(path, `/data/legal_code/${entry.shard}`);
-          return new Response(JSON.stringify({ rows: [row] }), {
-            headers: { "Content-Type": "application/json" },
-          });
+          assert.match(path, /^\/data\/legal_code\//);
+          return new Response(null, { status: 404 });
         },
+      },
+      DATA_PLANE_FETCH: async (url) => {
+        const path = new URL(url).pathname;
+        if (path === "/data/legal_code/manifest.json") {
+          return Response.json({ citations: { "§ 16-120": entry } }, { headers });
+        }
+        assert.equal(path, `/data/legal_code/${entry.shard}`);
+        return Response.json({ rows: [row] }, { headers });
       },
     },
   );

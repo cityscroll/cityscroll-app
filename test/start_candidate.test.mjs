@@ -74,7 +74,10 @@ test("edge notice renders direct WinCityWork Documents bridge when a bid packet 
     "20261015010",
     null,
     null,
-    { now: new Date("2026-12-09T17:00:00Z") },
+    {
+      now: new Date("2026-12-09T17:00:00Z"),
+      procurementDocumentDigest: { documents_read: 1 },
+    },
   );
   assert.match(parksHtml, /data-notice-bid-docs="1"/);
   assert.match(parksHtml, /Bid packet read:/);

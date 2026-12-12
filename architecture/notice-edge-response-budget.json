@@ -4,21 +4,21 @@
   "version": 1,
   "terminals": {
     "available": {
-      "$comment": "The record was produced. The resident reads and the record read are issued together, so one dependent stage covers them all.",
+      "$comment": "The record was produced. The resident reads include the R2-backed procurement subject and document lookups. They are issued with the record read in one dependent stage in the response-path harness.",
       "status": 200,
-      "maxSubrequests": 4,
+      "maxSubrequests": 5,
       "maxDependentStages": 1
     },
     "absent": {
       "$comment": "The record endpoint answered that there is no such record. Same shape as the available terminal; only the status and the cache directive differ.",
       "status": 404,
-      "maxSubrequests": 4,
+      "maxSubrequests": 5,
       "maxDependentStages": 1
     },
     "unavailable": {
       "$comment": "The record could not be produced. The public-source degradation path is genuinely dependent on the record read having failed, so it is a second stage and stays one.",
       "status": 503,
-      "maxSubrequests": 5,
+      "maxSubrequests": 6,
       "maxDependentStages": 2
     }
   }

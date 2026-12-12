@@ -281,6 +281,9 @@ export function runGeneratedFamilies(
   const cache = incrementalCachePath ? loadIncrementalCache(incrementalCachePath) : null;
   const results = [];
   const retiredPrefixes = retiredR2PathPrefixes(sourceDir);
+  const hashPresentOutputs = (dir, paths) => outputHashesFn(dir, paths.filter(
+    (path) => !isPathCoveredByPrefixes(path, retiredPrefixes) || existsSync(absolute(dir, path)),
+  ));
   for (const family of families) {
     const familyStartedAt = performance.now();
     if (isFamilyRetiredToR2(sourceDir, family)) {
@@ -310,7 +313,7 @@ export function runGeneratedFamilies(
 
     if (cache) {
       const cached = cache.families?.[family.id];
-      const currentOutputs = cached ? safeOutputHashes(sourceDir, family.output_paths, outputHashesFn) : null;
+      const currentOutputs = cached ? safeOutputHashes(sourceDir, family.output_paths, hashPresentOutputs) : null;
       if (
         cached
         && currentOutputs != null
@@ -335,7 +338,7 @@ export function runGeneratedFamilies(
     const action = decideFamilyRebuildAction(family, sourceDir);
     if (action === "skip") {
       console.log(`skip ${family.id}: skip_when_check_current and receipt-only probe already current`);
-      const outputs = outputHashesFn(sourceDir, family.output_paths);
+      const outputs = hashPresentOutputs(sourceDir, family.output_paths);
       if (cache) {
         cache.families[family.id] = {
           code_hashes: codeHashes,
@@ -357,7 +360,7 @@ export function runGeneratedFamilies(
     }
     runOrExit(sourceDir, family.generator);
     runOrExit(sourceDir, family.generator, ["--check"]);
-    const outputs = outputHashesFn(sourceDir, family.output_paths);
+    const outputs = hashPresentOutputs(sourceDir, family.output_paths);
     if (cache) {
       cache.families[family.id] = {
         code_hashes: codeHashes,
