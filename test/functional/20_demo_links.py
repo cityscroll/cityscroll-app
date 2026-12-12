@@ -480,6 +480,30 @@ def install_demo_routes(page) -> None:
     # Keep a fresh checkout deterministic: deploy artifacts are gitignored, but
     # non-default Contracts demos still need the real bounded query projection.
     page.route("**/data/procurement_browse_query.json", local_bounded_procurement_query)
+    if not is_production_base(BASE):
+        # The deployed Worker serves this view from R2. The offline Pages
+        # artifact contains the HTML and fragment only. Use dates on both sides
+        # of the demo cutoff so the real browser filter has records to project.
+        parks_path = "/agencies/parks-and-recreation/"
+        page.route(f"**{parks_path}relationships-data.json", fixed({
+            "schema": "cityscroll.agency_relationships_data.v1",
+            "subject_ref": "agency:id:parks-and-recreation",
+            "view": {
+                "kind": "agency-constellation",
+                "id": "parks-and-recreation",
+                "path": parks_path,
+                "categories": [{
+                    "id": "meetings",
+                    "label": "Meetings",
+                    "status": "matched",
+                    "count": 2,
+                    "items": [
+                        {"id": "fixture-before-cutoff", "label": "Earlier parks hearing", "date": "2024-05-31"},
+                        {"id": "fixture-after-cutoff", "label": "Later parks hearing", "date": "2024-06-02"},
+                    ],
+                }],
+            },
+        }))
 
 
 def visible_locator(page, expected: dict):
