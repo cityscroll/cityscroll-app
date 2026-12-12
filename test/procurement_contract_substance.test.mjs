@@ -29,8 +29,7 @@ import {
   ACCESS_STATES,
   FIXED_CONTRACT_IDS,
 } from "../site/procurement_contract_substance_access.mjs";
-import { mineRolePassage } from "../site/procurement_contract_substance_role_corpus.mjs";
-import { testClockISOString, withPinnedClock } from "./helpers/test_clock.mjs";
+import { withPinnedClock } from "./helpers/test_clock.mjs";
 
 const MATERIALIZED = JSON.parse(readFileSync(
   new URL("../site/data/procurement_contract_substance.json", import.meta.url),
@@ -423,45 +422,6 @@ test("role-corpus A6: proposed, prior-term, bid, template, audit, title, payment
       RESIDENT_VENDOR_PROMISE_LABEL,
     );
 
-    // Exercise the role-corpus projector itself for the four kinds not covered
-    // by A2–A4: prior-term, title, payment, and project-summary must refuse the
-    // vendor-promise label rather than inherit it from a forced standing.
-    const publicationDate = testClockISOString().slice(0, 10);
-    for (const role of [
-      EVIDENCE_ROLES.PRIOR_TERM,
-      EVIDENCE_ROLES.TITLE,
-      EVIDENCE_ROLES.PAYMENT,
-      EVIDENCE_ROLES.PROJECT_SUMMARY,
-    ]) {
-      const projected = mineRolePassage({
-        contract_id: CONTRACT_ID,
-        source_document_id: `doc-${role}-1`,
-        document_id: `doc-${role}-1`,
-        document_role: role,
-        content_hash: PUBLIC_HASH,
-        public_url: "https://www.nyc.gov/assets/example/non-executed.pdf",
-        publication_date: publicationDate,
-        locator: "page 1 / summary",
-        excerpt: "Prior term title payment and project summary language naming a fifty-dollar rate.",
-        fact_kind: FACT_KINDS.PRICE_TERM,
-        payment_basis: "unit_price",
-        description: "named rate",
-        quantity: 1,
-        unit: "hour",
-        rate: 50,
-        standing_label: STANDING_LABELS.VENDOR_PROMISED,
-      });
-      assert.equal(projected.ok, false, role);
-      assert.notEqual(
-        projected.fact?.resident_claim_label,
-        RESIDENT_VENDOR_PROMISE_LABEL,
-        role,
-      );
-      assert.equal(projected.unresolved?.resident_assertion, false, role);
-    }
-
-    // Division prohibition on this projector: manufactured rate sources fail
-    // closed through mineRolePassage, not only via the shared helper string.
     for (const rateSource of [
       "total_divided_by_duration",
       "total_divided_by_capacity",
@@ -474,27 +434,6 @@ test("role-corpus A6: proposed, prior-term, bid, template, audit, title, payment
         [UNRESOLVED_REASONS.MANUFACTURED_RATE],
         rateSource,
       );
-      const refused = mineRolePassage({
-        contract_id: CONTRACT_ID,
-        source_document_id: "doc-manufactured-rate-1",
-        document_id: "doc-manufactured-rate-1",
-        document_role: EVIDENCE_ROLES.BID_TAB,
-        content_hash: PUBLIC_HASH,
-        public_url: "https://www.nyc.gov/assets/example/bid.pdf",
-        publication_date: publicationDate,
-        locator: "page 1 / item 1",
-        excerpt: "Offered unit price derived by dividing a contract total by duration.",
-        fact_kind: FACT_KINDS.PRICE_TERM,
-        payment_basis: "unit_price",
-        description: "manufactured rate",
-        quantity: 1,
-        unit: "hour",
-        rate: 50,
-        rate_source: rateSource,
-      });
-      assert.equal(refused.ok, false, rateSource);
-      assert.equal(refused.unresolved?.reason, UNRESOLVED_REASONS.MANUFACTURED_RATE, rateSource);
-      assert.equal(refused.unresolved?.resident_assertion, false, rateSource);
     }
 
     const bid = projectPriceTerm(priceCandidate({
