@@ -22,6 +22,10 @@
       "path": ".github/workflows/geocoder-address-index.yml"
     },
     {
+      "id": "address-geography-condo-billing-verifier",
+      "path": "ops/address-index-refresh/verify-condo-billing.mjs"
+    },
+    {
       "id": "address-geography-refresh-fixtures",
       "path": "test/fixtures/address_geography_refresh/pad-manifest.json"
     }

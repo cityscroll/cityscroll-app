@@ -698,6 +698,31 @@ test("A3 [boundary] timeout / partial coordinates / incomplete boundaries retain
   });
 });
 
+test("a forced rebuild preserves the previous meeting geography generation", async () => {
+  await withTempDir("address-geography-generation-", async (dir) => {
+    const fixture = seedFixtureTree(dir);
+    const options = {
+      fixtureDir: fixture.fixtureDir,
+      skipLiveMetadata: true,
+      force: true,
+      now: "2026-09-24T12:00:00.000Z",
+    };
+    const seeded = await runAddressGeographyRefresh(options);
+    assert.equal(seeded.ok, true);
+    const first = await runAddressGeographyRefresh(options);
+    assert.equal(first.ok, true);
+    const firstManifest = path.join(fixture.publicDir, first.active_generation, "manifest.json");
+    const firstBytes = readFileSync(firstManifest, "utf8");
+
+    const second = await runAddressGeographyRefresh(options);
+    assert.equal(second.ok, true);
+    assert.notEqual(second.active_generation, first.active_generation);
+    assert.equal(loadActiveMeetingGeographyBackfill(fixture.publicDir).pointer.previous_generation,
+      first.active_generation);
+    assert.equal(readFileSync(firstManifest, "utf8"), firstBytes);
+  });
+});
+
 test("A4 [verification] actual refresh command covers unchanged, venue, PAD, boundary, and failure fixtures", async () => {
   await withTempDir("address-geography-refresh-a4-", async (dir) => {
     const base = seedFixtureTree(dir);
