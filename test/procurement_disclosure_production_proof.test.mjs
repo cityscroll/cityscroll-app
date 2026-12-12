@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFileSync, existsSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
+import { tmpdir } from "node:os";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -22,11 +23,14 @@ import {
 } from "../worker/src/checkbook_lifecycle.mjs";
 import {
   CONTRACTS as DISCLOSURE_CONTRACTS,
+  DEPLOY_READBACK_ARTIFACT,
+  DEPLOY_READINESS_ARTIFACT,
   EVIDENCE_TYPES,
   FIXTURE_SCHEMA,
   PRODUCTION_SCHEMA,
   REQUIRED_OBLIGATIONS,
   TOOL as DISCLOSURE_CAPTURE_TOOL,
+  assertDisclosureCollection,
   assertFixtureManifest,
   assertProductionReadback,
   classifyBhragsPaymentConsistency,
@@ -34,9 +38,14 @@ import {
   classifyContractHtml,
   classifyServedIdentity,
   cloneEnvelope,
+  countLiveDisclosureCollectionPaths,
+  disclosureCollectionStep,
+  disclosureReadinessSummary,
   evaluateProductionReadiness,
   implementationDeliveryResult,
   moneyNeedles,
+  productionCollectionRequest,
+  runProductionDisclosureCommand,
 } from "../tools/capture_procurement_disclosure_production_proof.mjs";
 import { productionPathObservation, productionProvenance } from "../tools/lib/production_provenance.mjs";
 import { solicitationFixture } from "./fixtures/procurement_project_context_fixtures.mjs";
@@ -955,4 +964,197 @@ test("A5/A6: committed production read-back is structurally valid under the comp
   if (productionReadback.implementation_delivery.complete && !productionReadback.production_readiness.ready) {
     assert.ok(productionReadback.production_readiness.reason_codes.length > 0);
   }
+});
+
+function sealEnvelope(envelope) {
+  envelope.production_readiness = evaluateProductionReadiness(envelope);
+  envelope.failure_reasons = envelope.production_readiness.failure_reasons;
+  return envelope;
+}
+
+function notReadyEnvelope() {
+  const envelope = buildCompleteEnvelope();
+  const row = envelope.paths.find((entry) => entry.id === "contract-CT185720228800365");
+  row.state = "failed";
+  row.evidence = { fieldRoleMissing: [{ role: "original", expected: 158997.84 }] };
+  envelope.counts = {
+    passed: envelope.paths.filter((entry) => entry.state === "passed").length,
+    failed: envelope.paths.filter((entry) => entry.state === "failed").length,
+    "not-yet-observed": envelope.paths.filter((entry) => entry.state === "not-yet-observed").length,
+    total: envelope.paths.length,
+    render_entries: envelope.render_entries.length,
+  };
+  return sealEnvelope(envelope);
+}
+
+test("pages deploy collects live disclosure proof once per non-preview deployment", () => {
+  const workflow = readFileSync(join(ROOT, ".github/workflows/deploy-cloudflare-pages.yml"), "utf8");
+  const canary = readFileSync(join(ROOT, "test/live_procurement_disclosure_canary.test.mjs"), "utf8");
+  const step = disclosureCollectionStep(workflow);
+  const collections = countLiveDisclosureCollectionPaths(workflow, canary);
+  assert.equal(collections, 1, `live disclosure collection paths=${collections}; the production CLI and the opt-in canary must not both run`);
+  assert.match(step, /if: needs\.deploy\.outputs\.is_preview != 'true'/);
+  assert.match(step, /node tools\/capture_procurement_disclosure_production_proof\.mjs --production --artifacts-dir \.artifacts/);
+  assert.match(canary, /collectProductionReadback\s*\(/);
+  assert.match(canary, /assertDisclosureCollection/);
+  assert.doesNotMatch(step, /node --test test\/live_procurement_disclosure_canary\.test\.mjs/);
+  assert.doesNotMatch(step, /\bcp\b/);
+  assert.doesNotMatch(step, /readFileSync/);
+  for (const key of [
+    "CITYSCROLL_DISCLOSURE_BROWSER",
+    "CITYSCROLL_PROCUREMENT_BASE_URL",
+    "CITYSCROLL_PROCUREMENT_API_BASE_URL",
+    "CITYSCROLL_PAGES_DEPLOY_COMMIT",
+    "CITYSCROLL_PAGES_DEPLOY_URL",
+  ]) {
+    assert.match(step, new RegExp(key));
+  }
+  assert.match(workflow, new RegExp(`\\.artifacts/${DEPLOY_READBACK_ARTIFACT}`));
+  assert.match(workflow, new RegExp(`\\.artifacts/${DEPLOY_READINESS_ARTIFACT}`));
+  assert.match(workflow, /CROL_CONTRACTS_FRESHNESS_STRICT: "1"/);
+  assert.match(workflow, /python3 test\/functional\/48_contracts_freshness_live\.py/);
+});
+
+test("production collection request binds deployment URL, API, browser, and commit", () => {
+  const request = productionCollectionRequest({
+    CITYSCROLL_PROCUREMENT_BASE_URL: "https://deploy.example/",
+    CITYSCROLL_PROCUREMENT_API_BASE_URL: "https://api.example/",
+    CITYSCROLL_PAGES_DEPLOY_COMMIT: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    CITYSCROLL_PAGES_DEPLOY_COMPLETED_AT: "2026-09-16T17:00:00.000Z",
+    CITYSCROLL_PAGES_DEPLOY_URL: "https://deploy.example",
+    CITYSCROLL_DISCLOSURE_BROWSER: "0",
+  });
+  assert.equal(request.site, "https://deploy.example");
+  assert.equal(request.api, "https://api.example");
+  assert.deepEqual(request.pagesDeploy, {
+    head_sha: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    updated_at: "2026-09-16T17:00:00.000Z",
+    html_url: "https://deploy.example",
+  });
+  assert.equal(request.collectBrowser, false);
+  assert.equal(productionCollectionRequest({}).pagesDeploy, null);
+  assert.equal(productionCollectionRequest({}).collectBrowser, true);
+});
+
+test("one offline collection is validated, retained, and not replayed", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "disclosure-once-"));
+  const evidenceFile = join(dir, "production-readback.json");
+  const stale = join(dir, DEPLOY_READBACK_ARTIFACT);
+  writeFileSync(stale, `${JSON.stringify({ schema: "stale-on-disk" })}\n`);
+  let calls = 0;
+  let captured;
+  try {
+    const proof = await runProductionDisclosureCommand({
+      artifactsDir: dir,
+      evidenceFile,
+      collect: async () => {
+        calls += 1;
+        captured = sealEnvelope(buildCompleteEnvelope());
+        return captured;
+      },
+    });
+    assert.equal(calls, 1);
+    assert.equal(proof.collections, 1);
+    assert.equal(proof.exitCode, 0);
+    assert.equal(proof.envelope, captured);
+    assert.equal(readFileSync(evidenceFile, "utf8"), proof.serialized);
+    assert.equal(readFileSync(join(dir, DEPLOY_READBACK_ARTIFACT), "utf8"), proof.serialized);
+    assert.deepEqual(JSON.parse(proof.serialized), JSON.parse(JSON.stringify(captured)));
+    assert.deepEqual(proof.summary, disclosureReadinessSummary(captured));
+    assert.equal(
+      readFileSync(join(dir, DEPLOY_READINESS_ARTIFACT), "utf8"),
+      `${JSON.stringify(proof.summary, null, 2)}\n`,
+    );
+    assert.equal(calls, 1);
+    assertDisclosureCollection(proof.envelope, { requireReady: false });
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("a malformed disclosure collection fails before any artifact is written", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "disclosure-bad-"));
+  const evidenceFile = join(dir, "production-readback.json");
+  let calls = 0;
+  try {
+    await assert.rejects(
+      () => runProductionDisclosureCommand({
+        artifactsDir: dir,
+        evidenceFile,
+        collect: async () => {
+          calls += 1;
+          return { schema: "not-a-readback" };
+        },
+      }),
+      /production read-back schema/,
+    );
+    assert.equal(calls, 1);
+    assert.equal(existsSync(evidenceFile), false);
+    assert.equal(existsSync(join(dir, DEPLOY_READBACK_ARTIFACT)), false);
+    assert.equal(existsSync(join(dir, DEPLOY_READINESS_ARTIFACT)), false);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("readiness false stays on the same envelope and require-ready still fails", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "disclosure-not-ready-"));
+  const evidenceFile = join(dir, "production-readback.json");
+  let calls = 0;
+  let captured;
+  try {
+    const reported = await runProductionDisclosureCommand({
+      artifactsDir: dir,
+      evidenceFile,
+      collect: async () => {
+        calls += 1;
+        captured = notReadyEnvelope();
+        return captured;
+      },
+    });
+    assert.equal(calls, 1);
+    assert.equal(reported.exitCode, 0);
+    assert.equal(reported.envelope, captured);
+    assert.equal(reported.summary.ready, false);
+    assert.equal(reported.summary.failed > 0, true);
+    assert.ok(reported.summary.failure_reasons["contract-CT185720228800365"]);
+    assert.equal(readFileSync(evidenceFile, "utf8"), reported.serialized);
+    assert.equal(readFileSync(join(dir, DEPLOY_READBACK_ARTIFACT), "utf8"), reported.serialized);
+    const summary = JSON.parse(readFileSync(join(dir, DEPLOY_READINESS_ARTIFACT), "utf8"));
+    assert.equal(summary.ready, false);
+    assert.equal(calls, 1);
+
+    const gated = await runProductionDisclosureCommand({
+      requireReady: true,
+      artifactsDir: dir,
+      evidenceFile,
+      collect: async () => {
+        calls += 1;
+        return captured;
+      },
+    });
+    assert.equal(calls, 2);
+    assert.equal(gated.exitCode, 1);
+    assert.match(gated.readinessError, /production readiness failed/);
+    assert.equal(gated.summary.ready, false);
+    assert.equal(gated.envelope, captured);
+    assert.equal(readFileSync(join(dir, DEPLOY_READBACK_ARTIFACT), "utf8"), gated.serialized);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("a stored disclosure envelope is refused and does not replay collection", async () => {
+  let calls = 0;
+  await assert.rejects(
+    () => runProductionDisclosureCommand({
+      envelopePath: "docs/evidence/procurement-disclosure-production-proof/production-readback.json",
+      collect: async () => {
+        calls += 1;
+        return sealEnvelope(buildCompleteEnvelope());
+      },
+    }),
+    /refuses a stored envelope/,
+  );
+  assert.equal(calls, 0);
 });
