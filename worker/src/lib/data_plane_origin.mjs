@@ -71,6 +71,9 @@ export async function handleDataPlaneRequest(request, env, {
   const servedPath = normalizeServedDataPath(url.pathname);
   if (!servedPath) return new Response("Invalid data path", { status: 400 });
 
+  const objectRead = await handleContentAddressedObjectRead(request, env, servedPath);
+  if (objectRead) return objectRead;
+
   // The release namespace is answered here and never falls through to the
   // static mirror: a path in it is a group read or an honest 404.
   if (isGroupReadPath(servedPath)) {
@@ -122,5 +125,36 @@ export async function handleDataPlaneRequest(request, env, {
     );
   }
 
+  return new Response(blob.body, { status: 200, headers });
+}
+
+/**
+ * Immutable object read for a pinned release. The channel path moves; the
+ * object key does not. A missing object is a 404, not a channel fallback.
+ */
+export async function handleContentAddressedObjectRead(request, env, servedPath) {
+  const match = /^data\/objects\/([^/]+)$/.exec(servedPath);
+  if (!match) return null;
+  const sha256 = match[1];
+  if (!/^[a-f0-9]{64}$/.test(sha256)) {
+    return new Response("Invalid object digest", { status: 400 });
+  }
+  const headers = new Headers({
+    "content-type": "application/octet-stream",
+    etag: `"${sha256}"`,
+    "cache-control": "public, max-age=31536000, immutable",
+    "access-control-allow-origin": "*",
+    "x-cityscroll-data-plane": "r2",
+  });
+  const blob = await env.DATA_PLANE.get(`objects/${sha256}`);
+  if (!blob) {
+    return Response.json(
+      { error: "data_plane_object_missing", sha256 },
+      { status: 404, headers: { "cache-control": "no-store" } },
+    );
+  }
+  if (request.method === "HEAD") {
+    return new Response(null, { status: 200, headers });
+  }
   return new Response(blob.body, { status: 200, headers });
 }

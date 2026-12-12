@@ -191,6 +191,8 @@ test("geocoder workflow omits Wave C7B R2-retired address-index and parcel-geogr
   assert.doesNotMatch(workflow, /fetch-depth:\s*0/, "geocoder-address-index.yml does not need full git history");
   assert.doesNotMatch(workflow, /site\/data\/address-index\//, "address-index is R2-retired and must not be staged in Git PRs");
   assert.doesNotMatch(workflow, /site\/data\/parcel-geography/, "parcel-geography is R2-retired and must not be staged in Git PRs");
+  const addPaths = workflow.slice(workflow.indexOf("add-paths:"));
+  assert.doesNotMatch(addPaths, /meeting-geography-backfill|shared_meeting_read_model/);
   const paths = publishedPaths(readRegistry(REPO_ROOT));
   assert.equal(coveredByPublishedPaths("site/data/address-index/manifest.json", paths), false);
   assert.equal(coveredByPublishedPaths("site/data/parcel-geography/manifest.json", paths), false);

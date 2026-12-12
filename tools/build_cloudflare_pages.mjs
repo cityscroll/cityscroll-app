@@ -97,6 +97,13 @@ writeTimingReceipt();
 // Architecture fitness runs before any generated artifact. A production build
 // must never be the first place a resident live-data dependency is discovered.
 runNode(sourceDir, "no_live_external_reads.mjs", ["--check"]);
+// Meetings releases are pinned per dataset. Restore them before geography or
+// any derived step reads the retired trees. Bytes that already match the pin
+// are left in place.
+runNode(sourceDir, "hydrate_meetings_release.mjs", [
+  "--source-dir", sourceDir,
+  "--disposable-tree",
+]);
 runNode(sourceDir, "build_geocoder_address_index.mjs", ["--check"]);
 runNode(sourceDir, "build_bbl_mappluto_centroids.mjs", ["--check"]);
 runNode(sourceDir, "build_land_project_catalog.mjs", ["--check"]);

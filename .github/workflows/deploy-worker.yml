@@ -92,6 +92,7 @@ jobs:
       - name: Install worker dependencies
         run: tools/install_worker_dependencies.sh
       - uses: ./.github/actions/ensure-procurement-read-model
+      - uses: ./.github/actions/ensure-meetings-release
       - name: Inspect bounded canary state
         id: stage_plan
         env:
@@ -203,6 +204,7 @@ jobs:
       - name: Install worker dependencies
         run: tools/install_worker_dependencies.sh
       - uses: ./.github/actions/ensure-procurement-read-model
+      - uses: ./.github/actions/ensure-meetings-release
       - name: Resolve Worker cost-control enforcement
         id: cost_enforcement
         env:

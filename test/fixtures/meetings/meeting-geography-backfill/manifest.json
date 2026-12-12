@@ -1,0 +1,8 @@
+{
+  "schema": "cityscroll.meeting_geography_backfill_manifest.v1",
+  "built_at": "2026-01-01T00:00:00.000Z",
+  "generation": "fixture",
+  "active_generation": "fixture",
+  "counts": { "processed_rows": 0, "address_bearing_rows": 0 },
+  "fixture": true
+}

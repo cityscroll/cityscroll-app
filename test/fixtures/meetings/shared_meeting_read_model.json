@@ -1,0 +1,8 @@
+{
+  "schema": "cityscroll.shared_meeting_read_model.v1",
+  "generated_at": "2026-01-01T00:00:00.000Z",
+  "representation": "sharded",
+  "row_count": 0,
+  "shards": [],
+  "fixture": true
+}

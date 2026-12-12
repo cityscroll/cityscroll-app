@@ -114,6 +114,12 @@ jobs:
             fi
           done < <(git ls-remote --heads origin 'data/first-class-refresh-*' || true)
 
+      # Meetings datasets are pinned per release, not as one cohort. Restore
+      # that pin, including the publication-guard snapshot, before acquisition
+      # can replace the meeting index.
+      - name: Hydrate pinned meetings releases
+        run: node tools/hydrate_meetings_release.mjs --disposable-tree
+
       # The hosted rail deliberately neither acquires nor rebuilds the
       # procurement release group — the warehouse publisher delivers it — but
       # hosted dependent builders still read the group's files (the keyword

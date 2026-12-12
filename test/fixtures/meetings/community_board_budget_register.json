@@ -1,0 +1,7 @@
+{
+  "schema": "cityscroll.community_board_budget_register.v1",
+  "acquired_at": "2026-01-01T00:00:00.000Z",
+  "counts": { "requests": 0 },
+  "boards": [],
+  "fixture": true
+}

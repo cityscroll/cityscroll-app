@@ -1,0 +1,25 @@
+{
+  "schema": "cityscroll.meetings_release_fixtures.v1",
+  "files": [
+    {
+      "dataset_id": "community-board-meeting-index",
+      "path": "site/data/community_board_meeting_index.json",
+      "fixture": "community_board_meeting_index.json"
+    },
+    {
+      "dataset_id": "shared-meeting-read-model",
+      "path": "site/data/shared_meeting_read_model.json",
+      "fixture": "shared_meeting_read_model.json"
+    },
+    {
+      "dataset_id": "community-board-budget-register",
+      "path": "site/data/community_board_budget_register.json",
+      "fixture": "community_board_budget_register.json"
+    },
+    {
+      "dataset_id": "meeting-geography-backfill",
+      "path": "site/data/meeting-geography-backfill/manifest.json",
+      "fixture": "meeting-geography-backfill/manifest.json"
+    }
+  ]
+}

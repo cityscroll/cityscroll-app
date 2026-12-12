@@ -1,0 +1,17 @@
+name: Ensure meetings release
+description: >
+  Restore the pinned meetings releases into this checkout. Every byte is
+  checked against the pin. Compact offline fixtures are a separate hydrator
+  mode and are not used here.
+inputs:
+  source-dir:
+    description: Repository checkout root
+    required: false
+    default: .
+
+runs:
+  using: composite
+  steps:
+    - name: Hydrate pinned meetings releases
+      shell: bash
+      run: node "${{ inputs.source-dir }}/tools/hydrate_meetings_release.mjs" --source-dir "${{ inputs.source-dir }}" --disposable-tree
