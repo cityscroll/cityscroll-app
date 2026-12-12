@@ -7,7 +7,10 @@ server-rendered document lives here or in the Pages edge handler described below
 
 Cloudflare Pages remains the origin for the canonical `cityscroll.org` / `www.cityscroll.org`
 site hostnames. Bounded Worker zone routes serve the dynamic `/near-you*`, `/following*`,
-and `/prefs*` documents on `cityscroll.org`; every other site path reaches the Pages project
+and `/prefs*` documents on `cityscroll.org`, plus `/data/*` and each enrolled
+`/agencies/<slug>/relationships-data.json` view. Those agency views are exact routes:
+a wildcard in the middle of a path is not a valid Workers route, and `/agencies/*`
+would take agency HTML off Pages. Every other site path reaches the Pages project
 first. The Worker is already dual-homed on `api.cityscroll.org` and a compatibility
 alias on the retired product domain (declared in `worker/wrangler.toml`). CORS
 allowlists retain old browser origins for compatibility, including a GitHub
@@ -29,8 +32,9 @@ enters that handler before any asset is served.
 ```
 Reader on cityscroll.org
    │
-   ├─ /near-you* · /following* · /prefs*  ──►  cityscroll-worker on bounded zone routes
-   │                                           (`routes` in worker/wrangler.toml)
+   ├─ /near-you* · /following* · /prefs* · /data/*  ──►  cityscroll-worker
+   │     and exact /agencies/<slug>/relationships-data.json routes
+   │     (`routes` in worker/wrangler.toml)
    │
    └─ every other path  ──►  Cloudflare Pages project (site/)
         site/_worker.js → site/pages_edge.mjs  (default export `fetch`)
