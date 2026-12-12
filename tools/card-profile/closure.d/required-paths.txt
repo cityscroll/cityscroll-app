@@ -2363,6 +2363,7 @@ worker/src/operator_notification.mjs
 worker/src/organization_search_route.mjs
 worker/src/owed_backlog.mjs
 worker/src/passport.mjs
+worker/src/passport_discovery.mjs
 worker/src/people_organizations.mjs
 worker/src/performance_events.mjs
 worker/src/pins.mjs
@@ -2492,6 +2493,7 @@ worker/test/fixtures/matter-coverage-recovery/meeting_outcomes_snapshot.json
 worker/test/fixtures/mirror_redirect_regressions.json
 worker/test/fixtures/money-watch-coverage-current-corpus.json
 worker/test/fixtures/normalize_pairs.json
+worker/test/fixtures/passport_discovery_contract.json
 worker/test/fixtures/performance_coverage_historical.v1.json
 worker/test/fixtures/performance_query_weighted.json
 worker/test/fixtures/predictions/build_cases.mjs

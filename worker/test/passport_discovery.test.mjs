@@ -1,0 +1,589 @@
+// Published PASSPort requests that never appear on the City Record notice list.
+//
+// The daily RFx materialization already stores released requests. This snapshot
+// publishes the ones that do not join a notice, and it must not treat planned,
+// expired, withdrawn, stale, undated, restricted, or partial rows as open offers.
+//
+//   node --test worker/test/passport_discovery.test.mjs
+
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+import { normId } from "../src/lib/passport_join.mjs";
+import { parseRfxDump, passportRfxHandoffUrl } from "../src/lib/passport_parse.mjs";
+import {
+  PASSPORT_DISCOVERY_SCHEMA,
+  buildPassportDiscovery,
+  handlePassportDiscovery,
+  readPassportDiscovery,
+} from "../src/passport_discovery.mjs";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const ROOT = join(HERE, "..", "..");
+const CONTRACT = JSON.parse(readFileSync(join(HERE, "fixtures/passport_discovery_contract.json"), "utf8"));
+
+const NOW = new Date("2026-12-12T17:00:00.000Z");
+const FRESH = "2026-12-12T12:00:00.000Z";
+const SOURCE_STAMP = "2026-12-12T11:00:00.000Z";
+const REQUEST_KEYS = [
+  "agency", "category", "due", "epin", "id", "method", "name",
+  "official_handoff", "release", "rfp_id", "source", "state", "type",
+];
+const SECRET_EMAIL = "secret-vendor@example.com";
+const SECRET_PHONE = "do-not-publish-contact";
+
+function freshMeta(extra = {}) {
+  return {
+    ingested_at: FRESH,
+    last_ok: "true",
+    last_modified: JSON.stringify({ rfx: SOURCE_STAMP, contracts: SOURCE_STAMP }),
+    ...extra,
+  };
+}
+
+function row(fields) {
+  const epin = fields.epin;
+  return {
+    epin,
+    epin_norm: fields.epin_norm || normId(epin),
+    rfp_id: fields.rfp_id,
+    procurement_name: fields.name,
+    agency: fields.agency ?? "Department of Education",
+    rfx_status: fields.status ?? "Released",
+    release_date: fields.release ?? "12/1/2026",
+    due_date: fields.due ?? "12/20/2026",
+    procurement_method: fields.method,
+    main_commodity: fields.category ?? "Educational Services",
+    industry: "do-not-publish-industry",
+    payload: JSON.stringify({
+      email: SECRET_EMAIL,
+      phone: SECRET_PHONE,
+      contact: "Do Not Publish",
+    }),
+  };
+}
+
+function discoveryDb({
+  meta = freshMeta(),
+  rfx = [],
+  notices = [],
+  missingNotices = false,
+} = {}) {
+  const queries = [];
+  const metaRows = Object.entries(meta).map(([key, value]) => ({
+    key,
+    value: typeof value === "string" ? value : JSON.stringify(value),
+  }));
+  const db = {
+    queries,
+    prepare(sql) {
+      const q = String(sql);
+      queries.push(q);
+      return {
+        _args: [],
+        bind(...args) {
+          this._args = args;
+          return this;
+        },
+        async all() {
+          if (/CREATE /i.test(q)) return { results: [] };
+          if (/passport_ingest_meta/.test(q)) return { results: metaRows };
+          if (/FROM notices/.test(q)) {
+            if (missingNotices) throw new Error("D1_ERROR: no such table: notices");
+            return { results: notices.map((pin) => ({ pin })) };
+          }
+          if (/FROM passport_rfx/.test(q)) {
+            let stored = rfx.slice().sort((a, b) => (
+              String(a.epin_norm).localeCompare(String(b.epin_norm))
+              || String(a.rfp_id).localeCompare(String(b.rfp_id))
+            ));
+            const limit = this._args.length ? Number(this._args.at(-1)) : stored.length;
+            if (Number.isFinite(limit)) stored = stored.slice(0, limit);
+            const leak = /SELECT\s+\*/i.test(q) || /\bpayload\b/i.test(q) || /\bindustry\b/i.test(q);
+            return {
+              results: stored.map((item) => (leak ? { ...item } : {
+                epin: item.epin,
+                epin_norm: item.epin_norm,
+                rfp_id: item.rfp_id,
+                procurement_name: item.procurement_name,
+                agency: item.agency,
+                rfx_status: item.rfx_status,
+                release_date: item.release_date,
+                due_date: item.due_date,
+                procurement_method: item.procurement_method,
+                main_commodity: item.main_commodity,
+              })),
+            };
+          }
+          return { results: [] };
+        },
+        async run() {
+          return { success: true };
+        },
+      };
+    },
+    async batch(statements) {
+      for (const statement of statements) await statement.run();
+      return [];
+    },
+  };
+  return db;
+}
+
+function assertAllowlist(body) {
+  assert.equal(body.schema, PASSPORT_DISCOVERY_SCHEMA);
+  assert.equal(body.schema, "cityscroll.passport_discovery.v1");
+  assert.deepEqual(Object.keys(body).sort(), [
+    "as_of", "coverage", "page", "requests", "schema", "source",
+  ]);
+  assert.deepEqual(Object.keys(body.source).sort(), [
+    "ingested_at", "source_timestamp", "system",
+  ]);
+  assert.equal(body.source.system, "passport_public_rfx");
+  assert.deepEqual(Object.keys(body.coverage).sort(), [
+    "competitive_solicitations", "completed_ingest", "confirmed_open", "excluded",
+    "information_requests", "omitted_over_byte_budget", "stale", "status",
+  ]);
+  assert.deepEqual(Object.keys(body.coverage.excluded).sort(), [
+    "budget", "expired", "matched_notice", "partial", "planned", "restricted",
+    "unclassified", "unknown_date", "withdrawn",
+  ]);
+  assert.deepEqual(Object.keys(body.page).sort(), ["limit", "next_cursor", "returned"]);
+  assert.equal(body.page.returned, body.requests.length);
+  for (const request of body.requests) {
+    assert.deepEqual(Object.keys(request).sort(), REQUEST_KEYS);
+    assert.deepEqual(Object.keys(request.official_handoff).sort(), ["href", "label"]);
+    assert.equal(request.source, "passport_public_rfx");
+    assert.match(request.id, /^rfx:/);
+  }
+}
+
+function confirmedNames(body) {
+  return body.requests.map((request) => request.name);
+}
+
+test("publisher sample round matches the parsed public dump and stays an information request", () => {
+  const parsed = parseRfxDump(
+    `var public_rfx_data = ${JSON.stringify([CONTRACT.publisher_row])};`,
+  );
+  assert.equal(parsed.length, 1);
+  const source = parsed[0];
+  const result = buildPassportDiscovery({
+    rows: [row({
+      epin: source.epin,
+      rfp_id: source.rfp_id,
+      name: source.procurement_name,
+      agency: source.agency,
+      status: source.rfx_status,
+      release: source.release_date,
+      due: source.due_date,
+      method: source.procurement_method,
+      category: source.main_commodity,
+    })],
+    notices: [],
+    meta: freshMeta(),
+    now: new Date(CONTRACT.evaluation_instant),
+  });
+  assert.equal(result.ok, true);
+  assertAllowlist(result.body);
+  assert.equal(result.body.requests.length, 1);
+  const published = result.body.requests[0];
+  assert.equal(published.type, CONTRACT.expected_kind);
+  assert.equal(published.type, "information_request");
+  assert.equal(published.rfp_id, source.rfp_id);
+  assert.equal(published.epin, source.epin);
+  assert.equal(published.name, source.procurement_name);
+  assert.equal(published.agency, source.agency);
+  assert.equal(published.category, source.main_commodity);
+  assert.equal(published.method, source.procurement_method);
+  assert.equal(published.state, source.rfx_status);
+  assert.equal(published.release, "2026-11-10");
+  assert.equal(published.due, "2026-11-24");
+  assert.equal(published.id, `rfx:${normId(source.epin)}:${source.rfp_id}`);
+  assert.equal(published.official_handoff.href, passportRfxHandoffUrl(source.rfp_id));
+  assert.equal(published.official_handoff.label, "PASSPort solicitation");
+  assert.equal(result.body.coverage.information_requests, 1);
+  assert.equal(result.body.coverage.competitive_solicitations, 0);
+  assert.equal(result.body.source.source_timestamp, SOURCE_STAMP);
+  assert.equal(result.body.as_of, CONTRACT.evaluation_instant);
+  const serialized = JSON.stringify(result.body);
+  assert.equal(serialized.includes(SECRET_EMAIL), false);
+  assert.equal(serialized.includes(SECRET_PHONE), false);
+  assert.equal(serialized.includes("do-not-publish-industry"), false);
+});
+
+test("released education RFI and competitive proposal stay outside the notice list, with both rounds of one EPIN", () => {
+  const rows = [
+    row({ epin: "EDU26Y1001", rfp_id: "41001", name: "Makeup artistry instruction", method: "RFI", category: "Educational Services" }),
+    row({
+      epin: "OTI26P2002",
+      rfp_id: "41002",
+      name: "Software platform proposal",
+      agency: "Office of Technology and Innovation",
+      method: "Competitive Sealed Proposal",
+      category: "Software",
+    }),
+    row({ epin: "85826P0001", rfp_id: "41011", name: "Platform round one", method: "Competitive Sealed Proposal", category: "Software" }),
+    row({ epin: "85826P0001", rfp_id: "41012", name: "Platform round two", method: "Request for Proposal", category: "Software" }),
+    row({ epin: "26026N0011098", rfp_id: "41020", name: "Unrelated serial", method: "RFP" }),
+    row({ epin: "PLN26Y3001", rfp_id: "42001", name: "Planned classroom kits", status: "Planned", method: "RFI" }),
+    row({ epin: "EXP26Y3002", rfp_id: "42002", name: "Expired catering", method: "RFI", due: "1/2/2026" }),
+    row({ epin: "EXP26Y3003", rfp_id: "42003", name: "Expired status row", status: "Expired", method: "RFP" }),
+    row({ epin: "WDR26Y3004", rfp_id: "42004", name: "Withdrawn mural", status: "Withdrawn", method: "RFI" }),
+    row({ epin: "UNK26Y3005", rfp_id: "42005", name: "Undated translation", method: "RFI", due: "soon" }),
+    row({ epin: "RST26Y3006", rfp_id: "42006", name: "Restricted security review", method: "Restricted Competitive Sealed Proposal" }),
+    row({ epin: "PRT26Y3007", rfp_id: "42007", name: "Partial commodity row", method: "" }),
+    row({ epin: "NOT26Y3008", rfp_id: "42008", name: "Noticed tutoring round one", method: "RFI" }),
+    row({ epin: "NOT26Y3008", rfp_id: "42009", name: "Noticed tutoring round two", method: "RFI" }),
+    row({ epin: "CLS26Y3010", rfp_id: "42010", name: "Closed playground", status: "Closed", method: "RFP" }),
+    row({ epin: "RCV26Y3011", rfp_id: "42011", name: "Responses already received", status: "Responses Received", method: "RFP" }),
+    row({ epin: "TSK26Y3012", rfp_id: "42012", name: "Task order supplies", method: "Task Order" }),
+    row({ epin: "GAP26Y3013", rfp_id: "42013", name: "Spring gap due", method: "RFI", due: "3/8/2026 2:30:00 AM", release: "3/1/2026" }),
+  ];
+  const result = buildPassportDiscovery({
+    rows,
+    notices: ["NOT26Y3008A001", "26026N0011014"],
+    meta: freshMeta(),
+    now: NOW,
+  });
+  assert.equal(result.ok, true);
+  const body = result.body;
+  assertAllowlist(body);
+  assert.equal(body.coverage.status, "complete");
+  assert.equal(body.coverage.completed_ingest, true);
+  assert.equal(body.coverage.stale, false);
+  const names = confirmedNames(body);
+  assert.deepEqual(names.slice().sort(), [
+    "Makeup artistry instruction",
+    "Platform round one",
+    "Platform round two",
+    "Software platform proposal",
+    "Unrelated serial",
+  ]);
+  const byName = Object.fromEntries(body.requests.map((request) => [request.name, request]));
+  assert.equal(byName["Makeup artistry instruction"].type, "information_request");
+  assert.equal(byName["Software platform proposal"].type, "competitive_solicitation");
+  assert.notEqual(byName["Makeup artistry instruction"].id, byName["Software platform proposal"].id);
+  assert.equal(byName["Platform round one"].type, "competitive_solicitation");
+  assert.equal(byName["Platform round two"].type, "competitive_solicitation");
+  assert.equal(byName["Platform round one"].epin, byName["Platform round two"].epin);
+  assert.notEqual(byName["Platform round one"].id, byName["Platform round two"].id);
+  assert.notEqual(byName["Platform round one"].rfp_id, byName["Platform round two"].rfp_id);
+  assert.equal(body.coverage.information_requests, 1);
+  assert.equal(body.coverage.competitive_solicitations, 4);
+  assert.equal(body.coverage.confirmed_open, 5);
+  assert.equal(body.coverage.excluded.planned, 1);
+  assert.ok(body.coverage.excluded.expired >= 2);
+  assert.equal(body.coverage.excluded.withdrawn, 1);
+  assert.ok(body.coverage.excluded.unknown_date >= 2);
+  assert.equal(body.coverage.excluded.restricted, 1);
+  assert.equal(body.coverage.excluded.partial, 1);
+  assert.equal(body.coverage.excluded.matched_notice, 2);
+  assert.equal(body.coverage.excluded.unclassified, 1);
+  const rejected = [
+    "Planned classroom kits", "Expired catering", "Expired status row", "Withdrawn mural",
+    "Undated translation", "Restricted security review", "Partial commodity row",
+    "Noticed tutoring round one", "Noticed tutoring round two", "Closed playground",
+    "Responses already received", "Task order supplies", "Spring gap due",
+  ];
+  for (const name of rejected) assert.equal(names.includes(name), false, name);
+  const serialized = JSON.stringify(body);
+  assert.equal(serialized.includes(SECRET_EMAIL), false);
+  assert.equal(serialized.includes(SECRET_PHONE), false);
+});
+
+test("paging keeps ties stable and counts the full confirmed set", () => {
+  const rows = ["EDUA", "EDUB", "EDUC"].map((epin, index) => row({
+    epin,
+    rfp_id: `700${index + 1}`,
+    name: `Tied offer ${epin}`,
+    method: index === 0 ? "RFI" : "Competitive Sealed Bid",
+    release: "12/1/2026 9:00:00 AM",
+    due: "12/20/2026 3:00:00 PM",
+  }));
+  const first = buildPassportDiscovery({ rows, notices: [], meta: freshMeta(), now: NOW, limit: 2 });
+  assert.equal(first.ok, true);
+  assert.equal(first.body.page.limit, 2);
+  assert.equal(first.body.page.returned, 2);
+  assert.equal(first.body.coverage.confirmed_open, 3);
+  assert.equal(first.body.coverage.information_requests, 1);
+  assert.equal(first.body.coverage.competitive_solicitations, 2);
+  assert.ok(first.body.page.next_cursor);
+  const second = buildPassportDiscovery({
+    rows,
+    notices: [],
+    meta: freshMeta(),
+    now: NOW,
+    limit: 2,
+    cursor: first.body.page.next_cursor,
+  });
+  assert.equal(second.ok, true);
+  assert.equal(second.body.requests.length, 1);
+  assert.equal(second.body.page.next_cursor, null);
+  assert.equal(second.body.coverage.confirmed_open, 3);
+  const ids = [...first.body.requests, ...second.body.requests].map((request) => request.id);
+  assert.deepEqual(ids, [
+    "rfx:EDUA:7001",
+    "rfx:EDUB:7002",
+    "rfx:EDUC:7003",
+  ]);
+  assert.equal(new Set(ids).size, 3);
+});
+
+test("New York spring-forward keeps 1:30 AM open and rejects a gap or an ambiguous wall time", () => {
+  const open = row({
+    epin: "DSTOPEN01",
+    rfp_id: "8001",
+    name: "Before the jump",
+    method: "RFI",
+    release: "3/1/2026 9:00:00 AM",
+    due: "3/8/2026 1:30:00 AM",
+  });
+  const gap = row({
+    epin: "DSTGAP0001",
+    rfp_id: "8002",
+    name: "Missing half hour",
+    method: "RFI",
+    release: "3/1/2026 9:00:00 AM",
+    due: "3/8/2026 2:30:00 AM",
+  });
+  const ambiguous = row({
+    epin: "DSTAMB0001",
+    rfp_id: "8003",
+    name: "Repeated half hour",
+    method: "RFP",
+    release: "10/1/2026 9:00:00 AM",
+    due: "11/1/2026 1:30:00 AM",
+  });
+  const during = buildPassportDiscovery({
+    rows: [open, gap, ambiguous],
+    notices: [],
+    meta: freshMeta({ ingested_at: "2026-03-08T05:00:00.000Z" }),
+    now: new Date("2026-03-08T06:00:00.000Z"),
+  });
+  assert.equal(during.ok, true);
+  assert.deepEqual(confirmedNames(during.body), ["Before the jump"]);
+  assert.equal(during.body.requests[0].type, "information_request");
+  assert.equal(during.body.coverage.excluded.unknown_date, 2);
+  assert.equal(during.body.as_of, "2026-03-08T06:00:00.000Z");
+
+  const later = buildPassportDiscovery({
+    rows: [open],
+    notices: [],
+    meta: freshMeta({ ingested_at: "2026-03-08T05:00:00.000Z" }),
+    now: new Date("2026-03-08T06:45:00.000Z"),
+  });
+  assert.deepEqual(confirmedNames(later.body), []);
+  assert.equal(later.body.coverage.excluded.expired, 1);
+});
+
+test("byte and row budgets stay honest and never exceed the byte cap", () => {
+  const rows = [1, 2, 3].map((n) => row({
+    epin: `BUD26Y000${n}`,
+    rfp_id: `900${n}`,
+    name: `Budgeted offer ${n} ${"x".repeat(400)}`,
+    method: "RFI",
+  }));
+  const roomy = buildPassportDiscovery({
+    rows,
+    notices: [],
+    meta: freshMeta(),
+    now: NOW,
+    limit: 1,
+    byteBudget: 100000,
+  });
+  const oneRequestBytes = Buffer.byteLength(JSON.stringify(roomy.body));
+  const tight = buildPassportDiscovery({
+    rows,
+    notices: [],
+    meta: freshMeta(),
+    now: NOW,
+    limit: 3,
+    byteBudget: oneRequestBytes + 256,
+  });
+  assert.equal(tight.ok, true);
+  assert.ok(tight.body.requests.length >= 1);
+  assert.ok(tight.body.requests.length < 3);
+  assert.ok(Buffer.byteLength(JSON.stringify(tight.body)) <= oneRequestBytes + 256);
+  assert.equal(tight.body.coverage.confirmed_open, 3);
+  assert.equal(tight.body.coverage.status, "bounded");
+  assert.ok(tight.body.coverage.omitted_over_byte_budget >= 1);
+
+  const alone = buildPassportDiscovery({
+    rows: rows.slice(0, 1),
+    notices: [],
+    meta: freshMeta(),
+    now: NOW,
+    byteBudget: 100000,
+  });
+  const aloneBytes = Buffer.byteLength(JSON.stringify(alone.body));
+  const tiny = buildPassportDiscovery({
+    rows: rows.slice(0, 1),
+    notices: [],
+    meta: freshMeta(),
+    now: NOW,
+    byteBudget: aloneBytes - 1,
+  });
+  assert.equal(tiny.body.requests.length, 0);
+  assert.ok(Buffer.byteLength(JSON.stringify(tiny.body)) <= aloneBytes - 1);
+  assert.ok(tiny.body.coverage.omitted_over_byte_budget >= 1);
+  assert.equal(JSON.stringify(tiny.body).includes("Budgeted offer"), false);
+  assert.ok(tiny.body.page.next_cursor);
+
+  const scanned = buildPassportDiscovery({
+    rows,
+    notices: [],
+    meta: freshMeta(),
+    now: NOW,
+    rowBudget: 2,
+  });
+  assert.equal(scanned.body.coverage.status, "bounded");
+  assert.equal(scanned.body.coverage.excluded.budget, 1);
+  assert.equal(scanned.body.coverage.confirmed_open, 2);
+  assert.equal(scanned.body.requests.some((request) => request.epin === "BUD26Y0003"), false);
+});
+
+test("missing materialization, interrupted refresh, stale age, and partial import confirm nothing", () => {
+  const kept = [row({ epin: "EDU26Y1001", rfp_id: "41001", name: "Makeup artistry instruction", method: "RFI" })];
+  const cases = [
+    ["unavailable", { meta: null, noticesAvailable: false }],
+    ["interrupted", { meta: freshMeta({ last_ok: "false" }) }],
+    ["stale", { meta: freshMeta({ ingested_at: "2026-12-09T00:00:00.000Z" }) }],
+    ["partial", { meta: freshMeta({ rfx_import: "partial" }) }],
+  ];
+  for (const [status, extra] of cases) {
+    const result = buildPassportDiscovery({ rows: kept, notices: [], now: NOW, ...extra });
+    assert.equal(result.ok, true, status);
+    assert.equal(result.body.coverage.status, status);
+    assert.deepEqual(result.body.requests, []);
+    assert.equal(result.body.coverage.confirmed_open, 0);
+    assert.equal(result.body.coverage.information_requests, 0);
+    assert.equal(result.body.coverage.competitive_solicitations, 0);
+    const serialized = JSON.stringify(result.body);
+    assert.equal(serialized.includes("Makeup artistry instruction"), false);
+    assert.equal(serialized.includes(SECRET_EMAIL), false);
+    assert.equal(serialized.includes(SECRET_PHONE), false);
+  }
+});
+
+test("GET /passport-discovery reads the materialized tables and does not call upstream", async () => {
+  const db = discoveryDb({
+    rfx: [row({ epin: "EDU26Y1001", rfp_id: "41001", name: "Makeup artistry instruction", method: "RFI" })],
+    notices: [],
+  });
+  const originalFetch = globalThis.fetch;
+  let fetched = 0;
+  globalThis.fetch = () => {
+    fetched += 1;
+    throw new Error("resident upstream read");
+  };
+  try {
+    const response = await handlePassportDiscovery(
+      new Request("https://api.cityscroll.org/passport-discovery"),
+      { DB: db },
+      { now: NOW },
+    );
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get("content-type"), /application\/json/);
+    assert.equal(response.headers.get("access-control-allow-origin"), "*");
+    assert.match(response.headers.get("cache-control"), /max-age=300/);
+    const body = await response.json();
+    assertAllowlist(body);
+    assert.deepEqual(confirmedNames(body), ["Makeup artistry instruction"]);
+    assert.equal(fetched, 0);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+  const rfxQueries = db.queries.filter((sql) => /FROM passport_rfx/i.test(sql));
+  assert.ok(rfxQueries.length >= 1);
+  for (const sql of rfxQueries) {
+    assert.equal(/\bpayload\b/i.test(sql), false);
+    assert.equal(/\bindustry\b/i.test(sql), false);
+  }
+  assert.equal(JSON.stringify(db.queries).includes(SECRET_EMAIL), false);
+});
+
+test("missing D1 and a missing notice table stay unavailable without payloads", async () => {
+  const missing = await handlePassportDiscovery(
+    new Request("https://api.cityscroll.org/passport-discovery"),
+    {},
+    { now: NOW },
+  );
+  assert.equal(missing.status, 200);
+  const missingBody = await missing.json();
+  assert.equal(missingBody.coverage.status, "unavailable");
+  assert.deepEqual(missingBody.requests, []);
+  assert.equal(missingBody.coverage.completed_ingest, false);
+
+  const db = discoveryDb({
+    rfx: [row({ epin: "EDU26Y1001", rfp_id: "41001", name: "Makeup artistry instruction", method: "RFI" })],
+    missingNotices: true,
+  });
+  const unread = await readPassportDiscovery({ DB: db }, { now: NOW });
+  assert.equal(unread.ok, true);
+  assert.equal(unread.body.coverage.status, "unavailable");
+  assert.deepEqual(unread.body.requests, []);
+  assert.equal(JSON.stringify(unread.body).includes("Makeup artistry instruction"), false);
+  assert.equal(JSON.stringify(unread.body).includes(SECRET_EMAIL), false);
+});
+
+test("invalid paging and unsupported methods are refused", async () => {
+  const db = discoveryDb();
+  for (const limit of ["0", "51", "nope", "1.5"]) {
+    const response = await handlePassportDiscovery(
+      new Request(`https://api.cityscroll.org/passport-discovery?limit=${limit}`),
+      { DB: db },
+      { now: NOW },
+    );
+    assert.equal(response.status, 400, limit);
+    const body = await response.json();
+    assert.equal(body.schema, PASSPORT_DISCOVERY_SCHEMA);
+    assert.equal(body.error, "invalid_limit");
+  }
+  const badCursor = await handlePassportDiscovery(
+    new Request("https://api.cityscroll.org/passport-discovery?cursor=not-a-cursor"),
+    { DB: db },
+    { now: NOW },
+  );
+  assert.equal(badCursor.status, 400);
+  assert.equal((await badCursor.json()).error, "invalid_cursor");
+  const posted = await handlePassportDiscovery(
+    new Request("https://api.cityscroll.org/passport-discovery", { method: "POST" }),
+    { DB: db },
+    { now: NOW },
+  );
+  assert.equal(posted.status, 405);
+  const options = await handlePassportDiscovery(
+    new Request("https://api.cityscroll.org/passport-discovery", { method: "OPTIONS" }),
+    { DB: db },
+    { now: NOW },
+  );
+  assert.equal(options.status, 204);
+  assert.equal(options.headers.get("access-control-allow-origin"), "*");
+});
+
+test("the route reuses the materialized reader and is registered as snapshot-only", () => {
+  const discovery = readFileSync(join(ROOT, "worker/src/passport_discovery.mjs"), "utf8");
+  const worker = readFileSync(join(ROOT, "worker/src/worker.mjs"), "utf8");
+  const policy = JSON.parse(readFileSync(join(ROOT, "architecture/resident-read-policy.json"), "utf8"));
+  const folio = readFileSync(join(ROOT, "ARCHITECTURE.md"), "utf8");
+  assert.equal(/\bfetch\s*\(/.test(discovery), false);
+  assert.equal(discovery.includes("a0333-passportpublic"), false);
+  assert.equal(discovery.includes("payload"), false);
+  assert.match(discovery, /ensurePassportSchema/);
+  assert.match(discovery, /readPassportIngestMeta/);
+  assert.match(discovery, /passportIngestIsStale/);
+  assert.match(discovery, /passportSourceSystemId/);
+  assert.match(discovery, /joinPinToEpin/);
+  assert.match(discovery, /parseUsDate/);
+  assert.match(discovery, /parseDeadlineValue/);
+  assert.match(discovery, /passportPublicOfficialSource/);
+  assert.match(worker, /pathname === "\/passport-discovery"/);
+  assert.ok(policy.first_party_routes.snapshot_only.includes("/passport-discovery"));
+  assert.equal(policy.first_party_routes.temporary_debt.includes("/passport-discovery"), false);
+  assert.match(folio, /\/passport-discovery/);
+  assert.match(folio, /worker\/test\/passport_discovery\.test\.mjs/);
+});

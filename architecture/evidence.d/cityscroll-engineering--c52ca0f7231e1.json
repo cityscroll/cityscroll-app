@@ -1,0 +1,25 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/c52ca0f7231e1",
+  "status": "implemented",
+  "fingerprint": "passport-discovery-outside-notice-list.v1",
+  "updated_at": "2026-12-12T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "passport-discovery-snapshot",
+      "path": "worker/src/passport_discovery.mjs"
+    },
+    {
+      "id": "passport-discovery-tests",
+      "path": "worker/test/passport_discovery.test.mjs"
+    },
+    {
+      "id": "passport-discovery-contract",
+      "path": "worker/test/fixtures/passport_discovery_contract.json"
+    },
+    {
+      "id": "resident-read-policy",
+      "path": "architecture/resident-read-policy.json"
+    }
+  ]
+}
