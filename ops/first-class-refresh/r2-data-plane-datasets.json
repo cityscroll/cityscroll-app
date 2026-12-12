@@ -161,6 +161,7 @@
         "site/data/procurement_documents"
       ],
       "owner_files": [
+        "site/notice_edge_response.mjs",
         "tools/build_procurement_document_section_text.py",
         "tools/classify_procurement_docs.py",
         "tools/observe_navigator_rfx_documents.mjs",
@@ -693,6 +694,7 @@
         "site/data/notice_procurement_subjects_lookup.json"
       ],
       "owner_files": [
+        "site/notice_edge_response.mjs",
         "site/notice_subject_projection.mjs",
         "tools/build_shared_procurement_read_model.mjs"
       ],
