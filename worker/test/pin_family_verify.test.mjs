@@ -3,6 +3,7 @@
  * verify: node --test worker/test/pin_family_verify.test.mjs
  */
 import assert from "node:assert/strict";
+import { buildProcurementCrosswalk } from "../../tools/build_procurement_crosswalk.mjs";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
@@ -70,7 +71,7 @@ test("GET /admin/pin-family-verify lists the current ambiguous pairs", async () 
   assert.equal(res.status, 200);
   const body = await res.json();
   assert.equal(body.version, PIN_FAMILY_VERIFY_VERSION);
-  const crosswalk = JSON.parse(readFileSync(new URL("../../site/data/passport_checkbook_crosswalk.json", import.meta.url)));
+  const crosswalk = buildProcurementCrosswalk();
   const review = JSON.parse(readFileSync(new URL("../src/data/pin_family_mismatch_review.json", import.meta.url)));
   assert.equal(body.metrics.pin_family_id_mismatches, crosswalk.rows.filter((row) =>
     row.status === "matched" && row.join_method !== "contract_id_exact"

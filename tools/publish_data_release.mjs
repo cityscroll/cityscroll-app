@@ -280,6 +280,54 @@ function assertNotGroupMember(channelDoc, datasetId, verb) {
   }
 }
 
+// A reader may still hold the preceding agency manifest when the channel
+// flips. Carry its immutable pages forward from the active release so a fresh
+// checkout does not need to hydrate the previous generation to republish it.
+async function previousProcurementEvidencePages({ hashedFiles, channelDoc, previous, store, concurrency }) {
+  if (!previous) return [];
+  const prefix = "data/procurement_evidence/";
+  const activeRoutes = new Map(Object.entries(channelDoc.routes).filter(([route, entry]) =>
+    route.startsWith(prefix) && entry.dataset_id === "procurement-evidence" && entry.release_id === previous.release_id,
+  ));
+  const nextPaths = new Set(hashedFiles.map(({ entry }) => entry.served_path));
+  const manifests = hashedFiles.filter(({ entry }) => /^data\/procurement_evidence\/[a-z0-9-]+\/manifest\.json$/.test(entry.served_path));
+  const routeLists = await runWithConcurrency(manifests, concurrency, async ({ entry }) => {
+    const active = activeRoutes.get(entry.served_path);
+    if (!active) return [];
+    const agencyPrefix = entry.served_path.slice(0, -"manifest.json".length);
+    if (active.sha256 === entry.sha256) {
+      // A publish with unchanged agency data keeps the already retained pages.
+      return [...activeRoutes.keys()].filter((route) =>
+        route.startsWith(agencyPrefix) && /^[a-f0-9]{64}\/[a-z0-9-]+\.json$/.test(route.slice(agencyPrefix.length)),
+      );
+    }
+    const body = await store.getBytes(active.object_key);
+    if (!body || sha256Hex(body) !== active.sha256) {
+      throw new Error(`cannot retain pages from ${entry.served_path}: active manifest failed verification`);
+    }
+    const manifest = JSON.parse(body.toString("utf8"));
+    if (manifest.schema !== "cityscroll.procurement_evidence_manifest.v1"
+      || manifest.agency_id !== agencyPrefix.slice(prefix.length, -1)
+      || !/^[a-f0-9]{64}$/.test(manifest.version)) {
+      throw new Error(`cannot retain pages from invalid manifest ${entry.served_path}`);
+    }
+    return Object.values(manifest.families).flatMap(({ pages }) => pages.map((page) => {
+      const route = normalizeServedDataPath(page.path);
+      if (!route?.startsWith(agencyPrefix + manifest.version + "/")
+        || activeRoutes.get(route)?.sha256 !== page.sha256) {
+        throw new Error(`cannot retain invalid page from ${entry.served_path}`);
+      }
+      return route;
+    }));
+  });
+  const needed = [...new Set(routeLists.flat())].filter((route) => !nextPaths.has(route));
+  return runWithConcurrency(needed, concurrency, async (served_path) => {
+    const { object_key, sha256, bytes, content_type } = activeRoutes.get(served_path);
+    if (!(await store.has(object_key))) throw new Error(`cannot retain missing procurement evidence page ${served_path}`);
+    return { served_path, object_key, sha256, bytes, content_type };
+  });
+}
+
 export async function publishDatasetRelease({
   datasetId,
   paths,
@@ -317,6 +365,11 @@ export async function publishDatasetRelease({
     const { object_key, sha256, bytes, content_type, content_encoding } = entry;
     return { served_path: servedPath, object_key, sha256, bytes, content_type, ...(content_encoding ? { content_encoding } : {}) };
   });
+  if (datasetId === "procurement-evidence") {
+    retained.push(...await previousProcurementEvidencePages({
+      hashedFiles, channelDoc: existingChannel, previous, store, concurrency,
+    }));
+  }
   const fileEntries = [...hashedFiles.map((item) => item.entry), ...retained]
     .sort((a, b) => a.served_path.localeCompare(b.served_path));
   const contentDigest = sha256Hex(Buffer.from(JSON.stringify(fileEntries)));

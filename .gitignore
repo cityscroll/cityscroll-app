@@ -40,6 +40,10 @@ site/data/shared_procurement_read_model/
 site/data/procurement_browse_rows_population/
 site/data/procurement_digest_snapshot.json
 
+# Procurement projections are generated for the R2 publisher.
+site/data/passport_checkbook_crosswalk.json
+site/data/procurement_evidence/
+
 # Parcel geography and PAD address index (194.8 MB, 323 files) are served from
 # the Cloudflare R2 data plane; never commit them back to Git.
 site/data/parcel-geography/

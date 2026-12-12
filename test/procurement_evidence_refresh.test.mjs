@@ -223,14 +223,16 @@ test('interruption after immutable pages and before manifest activation keeps th
 test('live smoke records evidence source revision, expected versus served version, and page hash', async () => {
   const capabilities = readJson(join(ROOT, 'site/data/procurement_evidence_capabilities.json'));
   const agency = 'environmental-protection';
-  const manifestPath = join(ROOT, 'site', capabilities.agencies[agency].manifest.replace(/^\//, ''));
-  const manifest = readJson(manifestPath);
+  const { manifests, outputs } = buildAll();
+  const manifest = manifests.get(agency);
   const family = Object.keys(manifest.families)[0];
   const pointer = manifest.families[family].pages[0];
-  const pageBody = readFileSync(join(ROOT, 'site', pointer.path.replace(/^\//, '')));
+  const pageBody = outputs.get(pointer.path.slice('/data/procurement_evidence/'.length));
 
+  const requested = [];
   const fetchImpl = async (url) => {
     const href = String(url);
+    requested.push(href);
     if (href.endsWith('first_class_freshness_report.json')) {
       return new Response(JSON.stringify({
         schema: FIRST_CLASS_REPORT_SCHEMA,
@@ -277,6 +279,19 @@ test('live smoke records evidence source revision, expected versus served versio
   assert.equal(combined.status, 'passed');
   assert.ok(combined.procurement_evidence);
   assert.equal(combined.procurement_evidence.observations[0].served_manifest_version, manifest.version);
+
+  requested.length = 0;
+  const preview = await smokeProcurementEvidenceSurfaces({
+    baseUrl: 'https://preview.cityscroll.pages.dev',
+    fetchImpl,
+    agencies: [agency],
+  });
+  assert.equal(preview.status, 'passed');
+  assert.deepEqual(requested, [
+    'https://preview.cityscroll.pages.dev/data/procurement_evidence_capabilities.json',
+    `https://cityscroll.org/data/procurement_evidence/${agency}/manifest.json`,
+    `https://cityscroll.org${pointer.path}`,
+  ]);
 });
 
 test('community-board source cadence stays on the source contract, while publication silence uses the existing 36h health channel', () => {
@@ -431,7 +446,7 @@ test('controlled source A to source B materialization changes the served generat
     assert.ok(existsSync(join(outDir, agency, versionA)), 'generation A remains for pinned readers');
     assert.equal(served.families[family].total, recordsB.length);
 
-    const page0 = readJson(join(ROOT, 'site', 'data', 'procurement_evidence', agency, 'manifest.json'));
+    const page0 = buildAll().manifests.get(agency);
     assert.notEqual(
       page0.version,
       served.version,

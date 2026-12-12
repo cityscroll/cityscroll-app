@@ -32,6 +32,10 @@
     {
       "id": "data-plane-publisher-regressions",
       "path": "test/data_plane_r2.test.mjs"
+    },
+    {
+      "id": "procurement-evidence-release-readback",
+      "path": "test/procurement_evidence_refresh.test.mjs"
     }
   ]
 }

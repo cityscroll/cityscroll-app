@@ -67,6 +67,7 @@ async function readJsonBounded(fetchImpl, url, limit) {
 export async function smokeProcurementEvidenceSurfaces(options = {}) {
   const base = baseUrl(options.baseUrl || "https://cityscroll.org");
   const fetchImpl = options.fetchImpl || fetch;
+  const evidenceBase = isPagesPreviewHost(base) ? "https://cityscroll.org" : base;
   const agencies = options.agencies || DEFAULT_PROCUREMENT_EVIDENCE_AGENCIES;
   const observedAt = options.observedAt || new Date().toISOString();
   const findings = [];
@@ -87,7 +88,7 @@ export async function smokeProcurementEvidenceSurfaces(options = {}) {
     try {
       const manifestResult = await readJsonBounded(
         fetchImpl,
-        `${base}/data/procurement_evidence/${agency}/manifest.json`,
+        `${evidenceBase}/data/procurement_evidence/${agency}/manifest.json`,
         262144,
       );
       const manifest = manifestResult.data;
@@ -111,7 +112,7 @@ export async function smokeProcurementEvidenceSurfaces(options = {}) {
         findings.push(`${agency}: untrusted evidence page pointer`);
         continue;
       }
-      const pageResult = await readJsonBounded(fetchImpl, `${base}${pointer.path}`, 65536);
+      const pageResult = await readJsonBounded(fetchImpl, `${evidenceBase}${pointer.path}`, 65536);
       const pageHash = createHash("sha256").update(pageResult.body).digest("hex");
       if (pageHash !== pointer.sha256) {
         findings.push(`${agency}: served evidence page hash mismatch`);
