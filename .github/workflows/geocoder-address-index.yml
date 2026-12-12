@@ -28,6 +28,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Hydrate pinned meetings releases
+        run: node tools/hydrate_meetings_release.mjs --disposable-tree
       - name: Build the citywide address index
         run: |
           node tools/build_geocoder_address_index.mjs --from-live
@@ -52,8 +54,14 @@ jobs:
           fi
           while IFS= read -r path; do
             case "$path" in
-              site/data/meeting-geography-backfill|site/data/meeting-geography-backfill/*) ;;
-              site/data/shared_meeting_read_model.json|site/data/shared_meeting_read_model|site/data/shared_meeting_read_model/*) ;;
+              site/data/meeting-geography-backfill|site/data/meeting-geography-backfill/*)
+                echo "Unexpected generated change: $path is served from the data plane and is not committed" >&2
+                exit 1
+                ;;
+              site/data/shared_meeting_read_model.json|site/data/shared_meeting_read_model|site/data/shared_meeting_read_model/*)
+                echo "Unexpected generated change: $path is served from the data plane and is not committed" >&2
+                exit 1
+                ;;
               site/data/land_place_membership.json) ;;
               warehouse/fixtures/procurement-intent-radar|warehouse/fixtures/procurement-intent-radar/*) ;;
               docs/evidence/procurement-intent-radar|docs/evidence/procurement-intent-radar/*) ;;
@@ -73,7 +81,7 @@ jobs:
           commit-message: Refresh citywide address index and dependent geography
           title: Refresh citywide address index and dependent geography
           body: |
-            Automated refresh of the NYC Department of City Planning Property Address Directory snapshot and the dependent address-geography membership outputs, including Land place-membership generation when parcel geography changes and the procurement-intent corpus backtest when the shared meeting read model changes.
+            Automated refresh of the NYC Department of City Planning Property Address Directory snapshot and the dependent address-geography membership outputs, including Land place-membership generation when parcel geography changes and the procurement-intent corpus backtest. Meeting geography and the shared meeting read model are served from the data plane and are not committed by this refresh.
 
             Validation:
             - `node tools/build_geocoder_address_index.mjs --check`
@@ -83,9 +91,6 @@ jobs:
             - `node tools/build_land_place_membership.mjs --check`
             - `node tools/backtest_procurement_intent_radar.mjs --check`
           add-paths: |
-            site/data/meeting-geography-backfill/**
-            site/data/shared_meeting_read_model.json
-            site/data/shared_meeting_read_model/**
             site/data/land_place_membership.json
             warehouse/fixtures/procurement-intent-radar/**
             docs/evidence/procurement-intent-radar/**

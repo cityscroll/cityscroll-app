@@ -27,9 +27,10 @@ trap cleanup_tracked_baseline EXIT
 node tools/assert_tracked_working_tree_unchanged.mjs --write-baseline "${TRACKED_BASELINE}"
 
 # Functional tests exercise the static-first document routes. Materialize the
-# gitignored browse/now shells here, but leave tracked read models (especially
-# site/data/shared_meeting_read_model.json) untouched — those change only through
-# their real generators / geography stamp pipeline.
+# gitignored browse/now shells here, but leave tracked read models and the
+# pinned meetings release (especially site/data/shared_meeting_read_model.json)
+# untouched — those change only through their real generators or the release pin.
+node tools/hydrate_meetings_release.mjs --disposable-tree
 node tools/build_primary_documents.mjs --preserve-tracked
 # Serve the public artifact shape used by Pages so client-imported capability modules
 # are present during local browser checks.

@@ -320,10 +320,28 @@
     {
       "dataset_id": "community-board-meeting-index",
       "tier": "wave2b",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/community_board_meeting_index.json",
         "site/data/community_board_meeting_index"
+      ],
+      "owner_files": [
+        "ops/first-class-refresh/guard-publication.mjs",
+        "site/community_board_meeting_index_shards.mjs",
+        "tools/board_acquisition_deployed_parity.mjs",
+        "tools/build_community_board_activity_lookup.mjs",
+        "tools/build_community_board_constellation_documents.mjs",
+        "tools/build_community_board_graph_census.mjs",
+        "tools/build_community_board_hearing_context.mjs",
+        "tools/build_community_board_meeting_index.mjs",
+        "tools/build_community_board_scorecard.mjs",
+        "tools/build_primary_documents.mjs",
+        "tools/capture_board_acquisition_deployed_parity.mjs",
+        "tools/capture_community_board_calendar_evidence.py",
+        "tools/capture_community_board_meeting_retention_production_read.py",
+        "tools/capture_desk_repair_queue_evidence.py",
+        "tools/data_source_graph.mjs",
+        "tools/repair_observations.mjs"
       ]
     },
     {
@@ -338,10 +356,60 @@
     {
       "dataset_id": "shared-meeting-read-model",
       "tier": "wave2b",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/shared_meeting_read_model.json",
         "site/data/shared_meeting_read_model"
+      ],
+      "owner_files": [
+        "capabilities/meetings.mjs",
+        "site/app/alerts.mjs",
+        "site/app/boot.mjs",
+        "site/app/feed-actions.mjs",
+        "site/app/land.mjs",
+        "site/community_board_full_board_lens.mjs",
+        "site/meeting_capability_projection.mjs",
+        "site/meeting_search_producer.mjs",
+        "site/meetings_capability_page.mjs",
+        "site/pages_edge.mjs",
+        "site/shared_meeting_edge_load.mjs",
+        "site/shared_meeting_read_model.mjs",
+        "site/shared_meeting_read_model_shards.mjs",
+        "tools/address_geography_refresh.mjs",
+        "tools/build_board_bp_land_bridge.mjs",
+        "tools/build_community_board_full_board_meetings.mjs",
+        "tools/build_community_board_meeting_index.mjs",
+        "tools/build_district_activity.mjs",
+        "tools/build_keyword_search_index.mjs",
+        "tools/build_meeting_geography_backfill.mjs",
+        "tools/build_primary_documents.mjs",
+        "tools/build_procurement_intent_candidates.mjs",
+        "tools/build_worker_route_read_models.mjs",
+        "tools/capture_chelsea_served_surface_production_read.py",
+        "tools/capture_guide_journeys.py",
+        "tools/capture_segmented_meeting_detail.py",
+        "tools/council_discovery_launch_readback.mjs",
+        "tools/council_native_launch_resident_readback.mjs",
+        "tools/deployed_capture_ancestor.py",
+        "tools/first_class_refresh.mjs",
+        "tools/lib/shared_meeting_publish_slim.mjs",
+        "tools/live_url_smoke.mjs",
+        "tools/prepare_functional_site.sh",
+        "tools/render_civic_action_paths_after.mjs",
+        "warehouse/lib/board_bp_land_bridge.mjs",
+        "warehouse/lib/procurement_intent_corpus.mjs",
+        "worker/src/hearings.mjs",
+        "worker/src/lib/council_discovery_cycle.mjs"
+      ],
+      "served_reader_files": [
+        "site/app/alerts.mjs",
+        "site/app/boot.mjs",
+        "site/app/feed-actions.mjs",
+        "site/app/land.mjs",
+        "site/pages_edge.mjs",
+        "tools/live_url_smoke.mjs",
+        "worker/src/hearings.mjs",
+        "worker/src/lib/council_discovery_cycle.mjs"
       ]
     },
     {
@@ -388,10 +456,28 @@
     {
       "dataset_id": "community-board-budget-register",
       "tier": "wave2b",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/community_board_budget_register.json",
         "site/data/community_board_budget_register"
+      ],
+      "owner_files": [
+        "site/community_board_budget_requests.mjs",
+        "tools/acquire_community_board_budget_register.mjs",
+        "tools/acquire_community_board_hearing_context.mjs",
+        "tools/build_agency_constellation_documents.mjs",
+        "tools/build_community_board_activity_lookup.mjs",
+        "tools/build_community_board_budget_register.mjs",
+        "tools/build_community_board_budget_requests_lookup.mjs",
+        "tools/build_community_board_constellation_documents.mjs",
+        "tools/build_community_board_hearing_context.mjs",
+        "tools/build_community_board_request_project_links.mjs",
+        "tools/build_procurement_evidence.mjs",
+        "tools/capture_board_budget_requests_same_referral_production_read.py",
+        "tools/render_board_budget_request_fixtures.mjs",
+        "tools/render_board_request_project_fixtures.mjs",
+        "tools/render_hearing_context_fixtures.mjs",
+        "warehouse/lib/community_board_budget_register.mjs"
       ]
     },
     {
@@ -418,9 +504,18 @@
     {
       "dataset_id": "meeting-geography-backfill",
       "tier": "wave3",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/meeting-geography-backfill"
+      ],
+      "owner_files": [
+        "site/meeting_geography_backfill.mjs",
+        "tools/address_geography_refresh.mjs",
+        "tools/build_community_board_meeting_index.mjs",
+        "tools/build_district_activity.mjs",
+        "tools/build_meeting_geography_backfill.mjs",
+        "tools/build_worker_route_read_models.mjs",
+        "tools/lib/shared_meeting_publish_slim.mjs"
       ]
     },
     {

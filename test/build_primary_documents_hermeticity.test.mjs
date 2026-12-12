@@ -33,7 +33,7 @@ function isolatedGitEnv() {
   };
 }
 
-test("write plan preserves tracked shared meeting and people read models", () => {
+test("write plan preserves the pinned shared meeting model and the tracked people read model", () => {
   const plan = resolvePrimaryDocumentWritePlan(
     [
       [SHARED_MEETING, '{"schema":"probe"}\n'],
@@ -42,7 +42,8 @@ test("write plan preserves tracked shared meeting and people read models", () =>
     ],
     { preserveTracked: true },
   );
-  assert.equal(plan[0].tracked, true);
+  assert.equal(plan[0].tracked, false);
+  assert.equal(plan[0].releaseManaged, true);
   assert.equal(plan[0].preserve, true);
   assert.equal(plan[1].tracked, true);
   assert.equal(plan[1].preserve, true);
@@ -68,7 +69,7 @@ test("write plan remaps site outputs into an ignored output root", () => {
   }
 });
 
-test("build_primary_documents --preserve-tracked leaves the committed shared meeting model untouched", () => {
+test("build_primary_documents --preserve-tracked leaves the pinned shared meeting model untouched", () => {
   const beforeHash = sha256(SHARED_MEETING);
   const beforePorcelain = trackedWorkingTreePorcelain(ROOT, {
     paths: ["site/data/shared_meeting_read_model.json"],
@@ -83,7 +84,7 @@ test("build_primary_documents --preserve-tracked leaves the committed shared mee
     timeout: 120_000,
   });
   assert.equal(result.status, 0, result.stderr || result.stdout);
-  assert.match(result.stdout, /preserved tracked/);
+  assert.match(result.stdout, /preserved release/);
   assert.match(result.stdout, /shared_meeting_read_model\.json/);
   assert.equal(sha256(SHARED_MEETING), beforeHash);
   assertTrackedWorkingTreeUnchanged(beforePorcelain, ROOT, {

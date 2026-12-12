@@ -5536,7 +5536,8 @@
       "last_known_good_behavior": "Retain the last verified board meeting index within its hard age and disclose source-level degradation.",
       "resident_stale_behavior": "Do not describe board calendars as current after the hard maximum age.",
       "resident_unavailable_behavior": "Show board meeting coverage as unavailable; never say no meetings exist because sources failed.",
-      "production_evidence_field": "first_class.community_board_meetings"
+      "production_evidence_field": "first_class.community_board_meetings",
+      "freshness_source": "served_release"
     },
     {
       "id": "community-board-people",
@@ -6550,12 +6551,14 @@
         "generated_at"
       ],
       "population_fields": [
+        "row_count",
         "rows"
       ],
       "last_known_good_behavior": "Retain the last verified shared meeting model within its hard age and disclose degraded freshness.",
       "resident_stale_behavior": "Do not describe the meeting model as current after the hard maximum age.",
       "resident_unavailable_behavior": "Show meetings as unavailable; never render source failure as an empty meeting population.",
-      "production_evidence_field": "first_class.shared_meetings"
+      "production_evidence_field": "first_class.shared_meetings",
+      "freshness_source": "served_release"
     },
     {
       "id": "staffing-hires",
@@ -6852,7 +6855,8 @@
       "last_known_good_behavior": "Keep serving the last complete acquisition of every retained publication and disclose that the register is behind.",
       "resident_stale_behavior": "Stop describing the newest retained publication as the current answer once the register passes its hard age, and keep showing every response with the publication it came from.",
       "resident_unavailable_behavior": "Show budget requests as unavailable. Never report that a board made no requests, and never report a response as unchanged, from missing data.",
-      "production_evidence_field": "first_class.community_board_budget_register"
+      "production_evidence_field": "first_class.community_board_budget_register",
+      "freshness_source": "served_release"
     },
     {
       "id": "official-cfb-influence",

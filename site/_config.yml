@@ -26,6 +26,9 @@
 # shards are the public read path; the source corpus is not a public data route.
 # Agency relationships-data.json is generated for the R2 publisher and local
 # development. The apex Worker serves the published release.
+# The meetings cohort is served by the Worker from the data plane. Pages does
+# not upload the meeting index, meeting geography, shared meeting read model,
+# or community board budget register.
 #
 # The list below is parsed as consecutive "  - value" lines. A comment inside
 # either list ends it, so keep prose here.
@@ -49,6 +52,13 @@ exclude:
   - data/procurement_browse_rows_population
   - data/procurement_evidence
   - data/agency_fiscal_context.json
+  - data/community_board_budget_register.json
+  - data/community_board_budget_register
+  - data/community_board_meeting_index.json
+  - data/community_board_meeting_index
+  - data/meeting-geography-backfill
+  - data/shared_meeting_read_model.json
+  - data/shared_meeting_read_model
   - data/analytics_performance_evidence.json
   - data/exam_certification_constellation.json
   - data/land-place-evidence

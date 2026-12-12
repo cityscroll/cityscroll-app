@@ -12,6 +12,18 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const INDEX = "site/data/community_board_meeting_index.json";
 const RULES = "site/data/rules_domain_observations.json";
 const OUTCOMES = "site/data/meeting_outcomes_snapshot.json";
+const MEETINGS_BASELINE = ".artifacts/meetings-release-baseline";
+
+// The meetings index leaves Git with the rest of the cohort. The hydrator
+// copies the pinned bytes here before acquisition can replace them. A checkout
+// that still has the blob in Git keeps the previous git-show behavior.
+export function publicationBaselineBytes(path, { root = ROOT, baselineRef = "HEAD" } = {}) {
+  const snapshot = join(root, MEETINGS_BASELINE, path);
+  if (existsSync(snapshot)) return readFileSync(snapshot);
+  const result = spawnSync("git", ["show", `${baselineRef}:${path}`], { cwd: root, maxBuffer: 64 * 1024 * 1024 });
+  if (result.status !== 0) return null;
+  return result.stdout;
+}
 
 export function unboundRollCalls(snapshot) {
   const findings = [];
@@ -95,9 +107,9 @@ export function missingAttachmentProof(previous, current) {
 
 export function guardPublication({ root = ROOT, baselineRef = "HEAD" } = {}) {
   const baselineBytes = (path) => {
-    const result = spawnSync("git", ["show", `${baselineRef}:${path}`], { cwd: root, maxBuffer: 64 * 1024 * 1024 });
-    if (result.status !== 0) throw new Error(`Cannot read publication baseline for ${path}`);
-    return result.stdout;
+    const bytes = publicationBaselineBytes(path, { root, baselineRef });
+    if (bytes == null) throw new Error(`Cannot read publication baseline for ${path}`);
+    return bytes;
   };
   const baselineJson = (path) => JSON.parse(baselineBytes(path));
   const read = (path) => JSON.parse(readFileSync(join(root, path)));
@@ -105,17 +117,24 @@ export function guardPublication({ root = ROOT, baselineRef = "HEAD" } = {}) {
     mkdirSync(dirname(join(root, path)), { recursive: true });
     writeFileSync(join(root, path), baselineBytes(path));
   };
-  const manifest = baselineJson(INDEX);
-  const shards = manifest.shards || [];
-  for (const shard of shards) {
-    if (!/^community_board_meeting_index\/shard-\d+\.json$/.test(shard.path)) throw new Error("Unexpected baseline meeting shard path");
-  }
-  const previous = shards.length
-    ? combineCommunityBoardMeetingIndex(manifest, shards.map((shard) => baselineJson(`site/data/${shard.path}`)))
-    : manifest;
-  const current = readCommunityBoardMeetingIndex(join(root, INDEX));
-  const findings = meetingPublicationFindings(previous, current);
   const report = { schema: "cityscroll.refresh_publication_findings.v1", findings: [], retained_artifacts: [] };
+  const indexBytes = publicationBaselineBytes(INDEX, { root, baselineRef });
+  let findings = [];
+  let shards = [];
+  let previous = null;
+  let current = null;
+  if (indexBytes) {
+    const manifest = JSON.parse(indexBytes);
+    shards = manifest.shards || [];
+    for (const shard of shards) {
+      if (!/^community_board_meeting_index\/shard-\d+\.json$/.test(shard.path)) throw new Error("Unexpected baseline meeting shard path");
+    }
+    previous = shards.length
+      ? combineCommunityBoardMeetingIndex(manifest, shards.map((shard) => baselineJson(`site/data/${shard.path}`)))
+      : manifest;
+    current = readCommunityBoardMeetingIndex(join(root, INDEX));
+    findings = meetingPublicationFindings(previous, current);
+  }
   const previousOutcomes = baselineJson(OUTCOMES);
   const previousUnbound = new Set(unboundRollCalls(previousOutcomes).map((row) => JSON.stringify(row)));
   const unbound = unboundRollCalls(read(OUTCOMES)).filter((row) => !previousUnbound.has(JSON.stringify(row)));

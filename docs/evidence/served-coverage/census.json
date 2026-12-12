@@ -67,12 +67,12 @@
       "unit_id": "public-meetings",
       "first_class_artifact_id": "shared-meetings",
       "artifact_path": "site/data/shared_meeting_read_model.json",
-      "population_field": null,
+      "population_field": "row_count",
       "vintage_field": "sources.city_record.generated_at",
       "vintage_basis": "single",
-      "state": "retained",
-      "value": 840,
-      "reason": "population_unresolved"
+      "state": "measured",
+      "value": 1241,
+      "reason": null
     },
     {
       "unit_id": "oath-trial-sessions",
@@ -630,6 +630,12 @@
       "reason": "Declared source of a counted served population.",
       "evidence": {
         "units": [
+          {
+            "unit_id": "public-meetings",
+            "route": "/browse/meetings/",
+            "served_records": 1241,
+            "evidence_vintage": "2026-12-10T22:52:06.314Z"
+          },
           {
             "unit_id": "properties",
             "route": "/browse/property/",

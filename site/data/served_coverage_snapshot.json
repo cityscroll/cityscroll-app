@@ -186,12 +186,11 @@
           "route": "/browse/meetings/",
           "source_id": "city-record",
           "source_name": "City Record Online",
-          "state": "retained",
-          "value": 840,
-          "evidence_vintage": "2026-10-05T17:33:11.875Z",
+          "state": "measured",
+          "value": 1241,
+          "evidence_vintage": "2026-12-10T22:52:06.314Z",
           "vintage_field": "sources.city_record.generated_at",
-          "vintage_basis": "single",
-          "reason": "population_unresolved"
+          "vintage_basis": "single"
         },
         {
           "unit_id": "oath-trial-sessions",
