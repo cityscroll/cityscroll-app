@@ -3,9 +3,11 @@
 // Git no longer publishes. When nothing is retired, this writes {} and does
 // not fetch. A fetch that fails writes {} so the freshness gate keeps the
 // tracked file's vintage instead of inventing one.
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { populationSize, vintageFrom } from "./first_class_refresh.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DEFAULT_ORIGIN = "https://api.cityscroll.org";
@@ -24,6 +26,22 @@ function retiredMemberPolicies(r2Registry) {
     }
   }
   return policies;
+}
+
+function servedReleaseTargets(r2Registry, sourceContracts) {
+  const datasetByPath = new Map((r2Registry?.datasets || [])
+    .filter((entry) => entry.git_commit === false)
+    .flatMap((entry) => (entry.paths || []).map((path) => [path, entry.dataset_id])));
+  return (sourceContracts?.first_class_artifacts || [])
+    .filter((artifact) => artifact.freshness_source === "served_release"
+      && datasetByPath.has(artifact.public_artifact_path))
+    .map((artifact) => ({
+      id: artifact.id,
+      datasetId: datasetByPath.get(artifact.public_artifact_path),
+      path: artifact.public_artifact_path.replace(/^site\//, "/"),
+      vintageFields: artifact.vintage_fields,
+      populationFields: artifact.population_fields,
+    }));
 }
 
 export function servedVintageOverrides(view, r2Registry) {
@@ -45,19 +63,51 @@ async function readJsonUrl(url, fetchImpl) {
   return response.json();
 }
 
-export async function collectServedVintages({ r2Registry, origin = DEFAULT_ORIGIN, fetchImpl }) {
-  if (retiredMemberPolicies(r2Registry).size === 0) return { fetched: false, overrides: {} };
-  try {
-    const headUrl = new URL("/data/releases/procurement/head.json", origin).href;
-    const head = await readJsonUrl(headUrl, fetchImpl);
-    const descriptorPath = typeof head?.descriptor_path === "string" && head.descriptor_path.startsWith("/")
-      ? head.descriptor_path
-      : `/data/releases/procurement/${head?.group_id}/descriptor.json`;
-    const view = await readJsonUrl(new URL(descriptorPath, origin).href, fetchImpl);
-    return { fetched: true, overrides: servedVintageOverrides(view, r2Registry) };
-  } catch {
-    return { fetched: false, overrides: {} };
+export async function collectServedVintages({ r2Registry, sourceContracts = null, origin = DEFAULT_ORIGIN, fetchImpl }) {
+  const overrides = {};
+  let fetched = false;
+  if (retiredMemberPolicies(r2Registry).size > 0) {
+    try {
+      const headUrl = new URL("/data/releases/procurement/head.json", origin).href;
+      const head = await readJsonUrl(headUrl, fetchImpl);
+      const descriptorPath = typeof head?.descriptor_path === "string" && head.descriptor_path.startsWith("/")
+        ? head.descriptor_path
+        : `/data/releases/procurement/${head?.group_id}/descriptor.json`;
+      const view = await readJsonUrl(new URL(descriptorPath, origin).href, fetchImpl);
+      Object.assign(overrides, servedVintageOverrides(view, r2Registry));
+      fetched = true;
+    } catch {
+      // Group vintage omitted. Members keep the tracked vintage.
+    }
   }
+  for (const target of servedReleaseTargets(r2Registry, sourceContracts)) {
+    try {
+      const response = await fetchImpl(new URL(target.path, origin).href, {
+        signal: AbortSignal.timeout(20_000),
+        cache: "no-store",
+        redirect: "error",
+      });
+      const release = response.headers.get("x-cityscroll-data-release");
+      if (!response.ok || response.headers.get("x-cityscroll-data-plane") !== "r2"
+        || !release?.startsWith(`${target.datasetId}@`)) continue;
+      const bytes = Buffer.from(await response.arrayBuffer());
+      const digest = createHash("sha256").update(bytes).digest("hex");
+      // HTTP compression may weaken the ETag in transit while JSON decoding
+      // returns the original bytes. The digest itself must still match.
+      const etag = response.headers.get("etag")?.replace(/^W\//, "");
+      if (etag !== `"${digest}"`) continue;
+      const payload = JSON.parse(bytes.toString("utf8"));
+      const vintage = vintageFrom(payload, target.vintageFields);
+      const population = populationSize(payload, target.populationFields);
+      if (vintage && population != null) {
+        overrides[target.id] = { vintage, population, release, sha256: digest };
+        fetched = true;
+      }
+    } catch {
+      // Omit the artifact. A served-release gate fails closed without a vintage.
+    }
+  }
+  return { fetched, overrides };
 }
 
 function option(argv, name) {
@@ -82,8 +132,11 @@ async function main(argv = process.argv.slice(2)) {
   const registryPath = resolve(ROOT, option(argv, "--registry") || DEFAULT_REGISTRY);
   if (!existsSync(registryPath)) throw new Error(`missing registry ${registryPath}`);
   const r2Registry = JSON.parse(readFileSync(registryPath, "utf8"));
+  const contractsPath = resolve(ROOT, "site/data/source_contracts.json");
+  const sourceContracts = existsSync(contractsPath) ? JSON.parse(readFileSync(contractsPath, "utf8")) : null;
   const collected = await collectServedVintages({
     r2Registry,
+    sourceContracts,
     origin: option(argv, "--origin") || DEFAULT_ORIGIN,
     fetchImpl: globalThis.fetch,
   });

@@ -117,12 +117,12 @@ function mandateVintage(sources) {
 function loadSources() {
   const intelligencePath = join(SITE, "data/entity_intelligence_lookup.json");
   const procurementAwardsPath = join(SITE, "data/ocp_awards_warehouse_lookup.json");
-  const certificationPath = join(SITE, "data/exam_certification_constellation.json");
+  const certificationPath = join(SITE, "data/exam_certification_agency_refs.json");
   const staffingExamsPath = join(SITE, "data/staffing_exams.json");
   const obligationsPath = join(SITE, "data/agency_obligations_lookup.json");
   const processConformancePath = join(SITE, "data/process_conformance_lookup.json");
   const agencyLifecycleConformancePath = join(SITE, "data/agency_lifecycle_conformance_lookup.json");
-  const fiscalContextPath = join(SITE, "data/agency_fiscal_context.json");
+  const fiscalContextPath = join(SITE, "data/agency_fiscal_agency_index.json");
   const rulesDomainPath = join(SITE, "data/rules_domain_observations.json");
   const regulatoryAgendaPath = join(SITE, "data/regulatory_agenda.json");
   const meetingsDomainPath = join(SITE, "data/meetings_domain_observations.json");

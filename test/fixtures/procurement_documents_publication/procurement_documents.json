@@ -1,0 +1,109 @@
+{
+  "schema": "cityscroll.procurement_document_read_model.v1",
+  "version": 1,
+  "generated_at": "2026-12-10T23:15:44.628Z",
+  "representation": "sharded",
+  "shard_schema": "cityscroll.procurement_document_read_model_shard.v1",
+  "ontology_version": "procurement-documents.v1",
+  "shards": [
+    {
+      "path": "procurement_documents/rfx-37728.json",
+      "bytes": 26633,
+      "sha256": "9f369c554e663ac29d736dc9ec9638163745e9994bde1812e8998e94d8b15d55",
+      "row_count": 2,
+      "rfp_id": "37728"
+    },
+    {
+      "path": "procurement_documents/rfx-38439.json",
+      "bytes": 11685,
+      "sha256": "5be240c5ea4041d4519722e6e98a4c5f663dfb8098dc1adf40d7005d61a1c51d",
+      "row_count": 4,
+      "rfp_id": "38439"
+    }
+  ],
+  "subjects": {
+    "notice:20261015010": {
+      "rfp_id": "37728",
+      "binding": "corroborated",
+      "basis": [
+        "pin_equals_epin",
+        "title_exact",
+        "release_date_equal",
+        "due_datetime_equal",
+        "single_feed_row_for_epin",
+        "navigator_round_observed"
+      ]
+    },
+    "notice:20261019013": {
+      "rfp_id": "38439",
+      "binding": "corroborated",
+      "basis": [
+        "pin_equals_epin",
+        "title_exact",
+        "release_date_equal",
+        "navigator_round_observed"
+      ]
+    }
+  },
+  "subject_digests": {
+    "notice:20261015010": {
+      "rfp_id": "37728",
+      "documents_read": 2,
+      "pages_read": 238,
+      "facts_count": 34,
+      "events_count": 2,
+      "sections_count": 13,
+      "addenda_count": 0,
+      "has_postponement": false,
+      "mwbe_goal_pct": null,
+      "mwbe_schedule_b": false,
+      "mwbe_point_pref": false,
+      "prevailing_wage": true,
+      "bid_bond": "not_applicable",
+      "cgl_per_occurrence": "$1,000,000.00",
+      "liquidated_damages": true,
+      "submission_channel": "PASSPort",
+      "pre_bid_local": null,
+      "pre_bid_mandatory": false,
+      "site_visit_local": null,
+      "questions_due_local": null,
+      "bid_opening_local": "2026-11-09T15:00:00"
+    },
+    "notice:20261019013": {
+      "rfp_id": "38439",
+      "documents_read": 4,
+      "pages_read": 199,
+      "facts_count": 5,
+      "events_count": 0,
+      "sections_count": 5,
+      "addenda_count": 2,
+      "has_postponement": false,
+      "mwbe_goal_pct": 30,
+      "mwbe_schedule_b": true,
+      "mwbe_point_pref": true,
+      "prevailing_wage": null,
+      "bid_bond": null,
+      "cgl_per_occurrence": null,
+      "liquidated_damages": false,
+      "submission_channel": null,
+      "pre_bid_local": null,
+      "pre_bid_mandatory": false,
+      "site_visit_local": null,
+      "questions_due_local": null,
+      "bid_opening_local": null
+    }
+  },
+  "coverage": {
+    "documents": 6,
+    "pages": 35711,
+    "contract_book_pages_sectioned": 1906,
+    "facts": 338,
+    "events": 71,
+    "abstentions": 306
+  },
+  "cost": {
+    "model_calls": 0,
+    "ocr_pages": 0
+  },
+  "row_count": 6
+}

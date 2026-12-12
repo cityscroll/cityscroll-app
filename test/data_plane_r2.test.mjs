@@ -18,6 +18,7 @@ import {
 import {
   createCloudflareR2ApiStore,
   createLocalObjectStore,
+  duplicatePublishedRoutes,
   publishDatasetRelease,
   rollbackDatasetRelease,
 } from "../tools/publish_data_release.mjs";
@@ -461,4 +462,63 @@ test("r2-data-plane-datasets.json git_commit entries match disk state, declare u
       seenPaths.set(clean, entry.dataset_id);
     }
   }
+});
+
+test("the legal-code release exclusively owns its manifest route", () => {
+  const registry = JSON.parse(readFileSync(new URL("../ops/first-class-refresh/r2-data-plane-datasets.json", import.meta.url)));
+  const manifest = "site/data/legal_code/manifest.json";
+  const owners = registry.datasets.filter(({ paths }) => paths.includes(manifest));
+  assert.deepEqual(owners.map(({ dataset_id }) => dataset_id), ["legal-code"]);
+  assert.deepEqual(duplicatePublishedRoutes(registry), []);
+  assert.ok(duplicatePublishedRoutes({ datasets: [
+    ...owners,
+    { dataset_id: "other", paths: ["site/data/legal_code"] },
+  ] }).some(({ datasets }) => datasets.includes("legal-code") && datasets.includes("other")));
+});
+
+test("Land publication pins the served predecessor across fresh workspaces and rollback", async (t) => {
+  const rootDir = mkdtempSync(path.join(os.tmpdir(), "cityscroll-r2-land-"));
+  t.after(() => rmSync(rootDir, { recursive: true, force: true }));
+  const datasetId = "land-place-generations";
+  const output = `site/data/${datasetId}`;
+  const publishedDir = path.join(rootDir, output);
+  const store = createLocalObjectStore(path.join(rootDir, "store"));
+  const channel = "staging";
+  const options = { rootDir, datasetId, paths: [output], store, channel };
+  const activeRoute = `data/${datasetId}/ACTIVE`;
+  function materialize(id) {
+    rmSync(publishedDir, { recursive: true, force: true });
+    const generation = path.join(publishedDir, id);
+    const evidence = path.join(generation, "land-place-evidence");
+    mkdirSync(evidence, { recursive: true });
+    writeFileSync(path.join(publishedDir, "ACTIVE"), JSON.stringify({ active_generation: id, previous_generation: null }));
+    for (const name of ["manifest.json", "index.json", "reverse.json", "evidence.json"]) {
+      writeFileSync(path.join(generation, name), JSON.stringify({ generation_id: id }));
+    }
+    for (let index = 0; index < 256; index++) {
+      writeFileSync(path.join(evidence, `${index.toString(16).padStart(2, "0")}.json`), JSON.stringify({ generation_id: id, index }));
+    }
+  }
+  const first = "a".repeat(64);
+  const second = "b".repeat(64);
+  materialize(first);
+  await publishDatasetRelease(options);
+  materialize(second);
+  const incomplete = path.join(publishedDir, second, "land-place-evidence", "ff.json");
+  rmSync(incomplete);
+  await assert.rejects(publishDatasetRelease(options), /missing land-place-evidence\/ff.json/);
+  materialize(second);
+  await publishDatasetRelease(options);
+
+  const active = await store.getJson("channels/staging.json");
+  const pointer = await store.getJson(active.routes[activeRoute].object_key);
+  assert.equal(pointer.active_generation, second);
+  assert.equal(pointer.previous_generation, first);
+  assert.ok(active.routes[`data/${datasetId}/${first}/land-place-evidence/ff.json`]);
+  assert.equal((await publishDatasetRelease(options)).changed, false);
+
+  await rollbackDatasetRelease({ datasetId, store, channel });
+  const restored = await store.getJson("channels/staging.json");
+  const restoredPointer = await store.getJson(restored.routes[activeRoute].object_key);
+  assert.equal(restoredPointer.active_generation, first);
 });

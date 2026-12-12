@@ -117,6 +117,34 @@ test("required PR CI catches a stale keyword read model before Worker deployment
   assert.match(workflow, /name: Committed keyword search read-model freshness[\s\S]*?node tools\/build_keyword_search_index\.mjs --check/);
 });
 
+test("a mixed-output family hashes pinned outputs when R2-only outputs are absent", async () => {
+  const { runGeneratedFamilies } = await import("../tools/derived_json_build_boundary.mjs");
+  const dir = mkdtempSync(path.join(os.tmpdir(), "derived-json-land-r2-"));
+  const manifest = JSON.parse(readFileSync(MANIFEST_PATH, "utf8"));
+  const land = manifest.generated_families.find(({ id }) => id === "land-place-refresh");
+  const [membership, evidence, generations] = land.output_paths;
+  try {
+    const registry = "ops/first-class-refresh/r2-data-plane-datasets.json";
+    mkdirSync(path.join(dir, "ops/first-class-refresh"), { recursive: true });
+    writeFileSync(path.join(dir, registry), readFileSync(path.join(ROOT, registry)));
+    mkdirSync(path.dirname(path.join(dir, membership)), { recursive: true });
+    writeFileSync(path.join(dir, membership), "{}");
+    writeFileSync(path.join(dir, "generator.mjs"), "");
+    const family = { ...land, generator: "generator.mjs", source_paths: [registry] };
+    const run = () => runGeneratedFamilies(dir, [family])[0].outputs.map(({ path }) => path);
+
+    assert.deepEqual(run(), [membership]);
+    mkdirSync(path.join(dir, evidence));
+    writeFileSync(path.join(dir, evidence, "00.json"), "{}");
+    assert.deepEqual(run(), [membership, `${evidence}/00.json`]);
+    assert.equal(existsSync(path.join(dir, generations)), false);
+    rmSync(path.join(dir, membership));
+    assert.throws(run, /land_place_membership\.json/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("familyCheckCurrent reports whether a receipt-only probe passes", async () => {
   const { familyCheckCurrent } = await import(path.join(ROOT, "tools/derived_json_build_boundary.mjs"));
   const dir = mkdtempSync(path.join(os.tmpdir(), "derived-json-check-current-"));

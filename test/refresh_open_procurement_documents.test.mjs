@@ -5,14 +5,17 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 
+import { createLocalObjectStore, publishDatasetRelease } from "../tools/publish_data_release.mjs";
+import { withTempDir } from "../tools/lib/with_temp_dir.mjs";
 import { readProcurementDocumentPublication } from "../tools/publish_procurement_documents.mjs";
 import {
+  hydrateActiveProcurementDocuments,
   refreshOpenProcurementDocuments,
   selectCorroboratedOpenTargets,
 } from "../tools/refresh_open_procurement_documents.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const PUBLIC_DATA = path.join(ROOT, "site/data");
+const PUBLIC_DATA = path.join(ROOT, "test/fixtures/procurement_documents_publication");
 const MINIMAL_PDF = Buffer.from("%PDF-1.4\n1 0 obj\n<<>>\nendobj\ntrailer\n<<>>\n%%EOF\n");
 
 function sampleNavigatorHtml(rfpId, displayedId, docId, label) {
@@ -343,4 +346,28 @@ test("refreshOpenProcurementDocuments observes and publishes City Record direct 
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
+});
+
+test("warehouse refresh pins and verifies a prior document release including reviewed section text", async () => {
+  await withTempDir("procurement-document-release-", async (rootDir) => {
+    const siteDataDir = path.join(rootDir, "site/data");
+    cpSync(PUBLIC_DATA, siteDataDir, { recursive: true });
+    const store = createLocalObjectStore(path.join(rootDir, "r2"));
+    const channel = "staging";
+    const datasetId = "open-procurement-documents";
+    await publishDatasetRelease({
+      datasetId, store, channel, rootDir,
+      paths: ["site/data/procurement_documents.json", "site/data/procurement_documents"],
+    });
+    const destination = path.join(rootDir, "hydrated");
+    await hydrateActiveProcurementDocuments({ store, channel, destination });
+    const hydrated = readProcurementDocumentPublication(destination);
+    assert.equal(hydrated.shards[0].sectionText.sections.length, 13);
+    const snapshot = await store.getJson("channels/staging.json");
+    const route = snapshot.routes["data/procurement_documents/rfx-37728/sections/cover.json"];
+    await store.put(route.object_key, Buffer.from("damaged"));
+    await assert.rejects(hydrateActiveProcurementDocuments({
+      store, channel, destination: path.join(rootDir, "damaged"),
+    }), /release digest mismatch/);
+  });
 });

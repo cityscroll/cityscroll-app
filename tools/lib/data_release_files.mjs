@@ -65,8 +65,7 @@ export function expandDatasetFiles(rootDir, rawPaths) {
 
 /** Read and hash expanded files into release file entries (bytes kept for upload). */
 export function hashDatasetFiles(expanded) {
-  return expanded.map(({ diskPath, servedPath }) => {
-    const bytes = readFileSync(diskPath);
+  return expanded.map(({ diskPath, servedPath, bytes = readFileSync(diskPath) }) => {
     const sha256 = sha256Hex(bytes);
     const objectKey = objectKeyForHash(sha256);
     const meta = contentMetadataForPath(servedPath);

@@ -15,6 +15,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { isDatasetGitRetired } from "./lib/r2_dataset_retirement.mjs";
 
 import { LAND_PROJECT_CATALOG_PATH } from "../site/land_project_catalog.mjs";
 import {
@@ -28,6 +29,7 @@ import {
   activateLandPlaceGeneration,
   createLandPlaceRefresh,
   loadActiveLandPlaceGeneration,
+  loadActiveLandPlacePointer,
   loadLandPlaceRefreshReceipt,
   writeLandPlaceRefreshReceipt,
 } from "../site/land_place_refresh.mjs";
@@ -216,7 +218,18 @@ async function main() {
   if (args.check) {
     const receipt = loadLandPlaceRefreshReceipt(args.publicDir);
     const active = loadActiveLandPlaceGeneration(args.publicDir);
+    if (!active && loadActiveLandPlacePointer(args.publicDir)) {
+      throw new Error("Land ACTIVE points to an unavailable generation");
+    }
     if (!receipt && !active) {
+      if (args.publicDir === DEFAULT_PUBLIC_DIR && isDatasetGitRetired("land-place-generations")) {
+        const pinned = loadJson(args.activeIndexPath);
+        if (!/^[a-f0-9]{64}$/.test(pinned.generation?.id || "") || !pinned.source_dates?.parcel_coordinate_vintage) {
+          throw new Error("pinned Land membership is missing its generation or parcel coordinate vintage");
+        }
+        console.log(`ok land-place-refresh: pinned membership ${pinned.generation.id}`);
+        return;
+      }
       // Cold derived builds may run --check before the first activation on a
       // fresh tree; treat that as idle rather than failing the boundary.
       console.log("ok land-place-refresh: no receipt yet (idle)");
@@ -243,20 +256,22 @@ async function main() {
   }
 
   if (!args.fixtureDir && !existsSync(args.parcelManifestPath)) {
-    const r2Path = path.join(ROOT, "ops/first-class-refresh/r2-data-plane-datasets.json");
-    const retired = existsSync(r2Path) && JSON.parse(readFileSync(r2Path, "utf8"))
-      .datasets?.some((d) => d.dataset_id === "parcel-geography" && d.git_commit === false);
+    const retired = isDatasetGitRetired("parcel-geography");
     const active = retired ? loadActiveLandPlaceGeneration(args.publicDir) : null;
-    if (retired && active?.pointer?.active_generation) {
+    const pinned = !args.force && args.publicDir === DEFAULT_PUBLIC_DIR
+      && isDatasetGitRetired("land-place-generations") && existsSync(args.activeIndexPath)
+      ? loadJson(args.activeIndexPath) : null;
+    const generation = active?.pointer?.active_generation || pinned?.generation?.id;
+    if (retired && generation) {
       console.log(JSON.stringify({
         status: "unchanged",
         ok: true,
-        active_generation: active.pointer.active_generation,
-        previous_active_generation: active.pointer.active_generation,
-        project_count: active.index?.project_count || null,
+        active_generation: generation,
+        previous_active_generation: generation,
+        project_count: (active?.index || pinned)?.project_count || null,
         reasons: ["parcel_geography_retired_to_r2"],
         failed_at: null,
-        source_dates: active.index?.source_dates || null,
+        source_dates: (active?.index || pinned)?.source_dates || null,
       }));
       return;
     }

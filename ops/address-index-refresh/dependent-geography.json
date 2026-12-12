@@ -40,14 +40,6 @@
       "reason": "Active Land project-lot geography membership index invalidated when parcel memberships change."
     },
     {
-      "path": "site/data/land-place-evidence",
-      "reason": "Per-project Land place evidence shards that travel with the active membership index."
-    },
-    {
-      "path": "site/data/land-place-generations",
-      "reason": "Immutable Land place generation tree, ACTIVE pointer, and refresh receipt published with the membership rebuild."
-    },
-    {
       "path": "warehouse/fixtures/procurement-intent-radar",
       "reason": "Procurement intent corpus backtest and coverage receipts restated from the refreshed shared meeting read model."
     },

@@ -686,17 +686,25 @@ test("a release-group member may stop its Git commits; other derived datasets ma
     live.datasets.filter((dataset) => dataset.git_commit === false).map((dataset) => dataset.dataset_id).sort(),
     [
       "address-index",
+      "agency-fiscal-context",
       "agency-relationships-data",
       "analytics-first-payment-timing",
+      "analytics-performance-evidence",
       "award-registration-dwell-observations",
       "community-board-payment-actuals",
       "dob-cofo-lookup",
+      "exam-certification-constellation",
       "historical-project-context",
       "irs-eo-bmf-ny",
+      "land-place-evidence",
+      "land-place-generations",
       "legal-code",
       "money-award-links",
+      "notice-procurement-subjects-lookup",
       "nyc-sca-prequalified-firms",
       "nys-dol-contractor-registry",
+      "open-notice-document-listings",
+      "open-procurement-documents",
       "organization-index",
       "parcel-geography",
       "passport-checkbook-crosswalk",
@@ -774,8 +782,11 @@ test("no dataset is retired from Git while the production freshness gate reads i
   // The dataset whose tracked copy went stale after retirement: flipping it is refused.
   const entry = live.datasets.find((dataset) => dataset.dataset_id === "open-notice-document-listings");
   assert.ok(entry, "open-notice-document-listings is registered");
-  assert.equal(entry.git_commit, true, "the gate blocks on its tracked copy, so it keeps its Git commits");
-  const flipped = retiredDatasetsGatedOnTrackedCopy({ datasets: [{ ...entry, git_commit: false }] }, contracts);
+  assert.equal(entry.git_commit, false);
+  const trackedContract = { first_class_artifacts: contracts.first_class_artifacts.map((artifact) =>
+    artifact.id === entry.dataset_id ? { ...artifact, freshness_source: "tracked_copy" } : artifact
+  ) };
+  const flipped = retiredDatasetsGatedOnTrackedCopy({ datasets: [entry] }, trackedContract);
   assert.deepEqual(flipped.map((v) => [v.dataset_id, v.path]), [["open-notice-document-listings", "site/data/open_notice_document_listings.json"]]);
   assert.match(describeGatedRetirementViolations(flipped)[0], /production freshness gate blocks on the tracked copy/);
 });

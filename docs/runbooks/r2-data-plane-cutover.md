@@ -44,7 +44,7 @@ Steps 2 and 4 below are already present in that committed configuration. They re
      --channel production
    ```
 4. Flip `DATA_PLANE_ENABLED = "true"` and verify `X-CityScroll-Data-Plane: r2` and `ETag` on `GET /data/open_notice_document_listings.json`.
-5. Stop committing a dataset to Git (`git_commit=false` in `ops/first-class-refresh/r2-data-plane-datasets.json`) only when no other tracked code reads it. A member of a proved release group is the exception: both refresh rails omit its paths even when publication fails, the prior group stays active, and the Pages freshness report reads that group's vintage. The scheduled refresh derives committed read models from the fresh copy, while continuous integration re-derives them from the tracked copy; once that copy stops advancing the two disagree and the refresh's own pull request fails. `rebuild-committed-read-models.mjs` and `test/first_class_refresh_committed_read_models.test.mjs` refuse a retirement while a reader exists, unless the dataset is a member of a proved release group. A retired dataset outside such a group that still has readers needs those readers to fetch a release by pinned content hash first.
+5. Stop committing a dataset to Git (`git_commit=false` in `ops/first-class-refresh/r2-data-plane-datasets.json`) only when no other tracked code reads it. A member of a proved release group is the exception: both refresh rails omit its paths even when publication fails, the prior group stays active, and the Pages freshness report reads that group's vintage. The scheduled refresh derives committed read models from the fresh copy, while continuous integration re-derives them from the tracked copy; once that copy stops advancing the two disagree and the refresh's own pull request fails. `rebuild-committed-read-models.mjs` and `test/first_class_refresh_committed_read_models.test.mjs` refuse a retirement while a reader exists, unless the dataset is a member of a proved release group. A retired dataset outside such a group can use a reviewed pinned local projection for offline derivation or a verified release for a served reader. The production freshness report accepts served-only observations for contract performance evidence and open-notice document listings after verifying the R2 dataset owner and ETag against the response bytes. Missing or invalid observations fail those gates.
 6. Migrate remaining high-churn `site/data/` families dataset-by-dataset; once verified in R2, stop committing their daily snapshots to Git while retaining compact golden fixtures for CI tests.
 
 ## Address index and dependent geography
@@ -83,6 +83,25 @@ Keep the production pointer on the preceding release if any validation fails
 or the release procedure cannot preserve a coherent set across the affected
 surfaces.
 
+Land keeps the compact membership index as a pinned offline input. The address refresh
+builds and validates the full candidate in its workspace but omits generation trees and
+evidence shards from its Git commit. To publish those trees, materialize the address and
+parcel inputs and run the same dependent geography rebuild on the warehouse writer.
+The generation release requires a complete active tree. The publisher reads the current
+R2 pointer under its writer lock, uses that generation as the predecessor on a switch,
+and retains its immutable routes even when a clean workspace contains only the new tree.
+Roll back the generation release as a unit.
+
+The legal-code release owns the manifest, search index and shards. Publish all three
+from the same materialization. The manifest has no separate publisher, and the Pages
+provision reader checks its release against the shard response.
+
+The agency constellation consumes pinned fiscal display fields and certification
+edges for exams with staffing guide documents. The legal-code citation projection
+retains references used in the mandate and rule materializations. Each projection
+records the SHA-256 of its source bytes. Update a pin and re-derive its committed
+outputs together. Runtime readers that need the wider corpus use the R2 releases.
+
 ## One production writer and release groups
 
 The warehouse refresh host is the only production-channel writer. `publish_data_release.mjs` refuses a remote production-channel operation unless `CITYSCROLL_R2_PRODUCTION_WRITER` names the writer (the warehouse refresh runner sets it; an operator running a manual promote or rollback on that host sets it themselves), and refuses to run in hosted CI. Local stores and other channels stay callable for rehearsal.
@@ -90,6 +109,11 @@ The warehouse refresh host is the only production-channel writer. `publish_data_
 The `agency-relationships-data` dataset combines views emitted by the agency constellation builder and two historical views listed in `retained_paths`. The publisher carries each historical view forward from the active release of the same dataset and refuses publication if its object is unavailable. To seed an empty channel, publish all listed files together before using the registry pass. The warehouse registry pass publishes that family before datasets that depend on other builders. The apex Worker serves the release at `/agencies/<slug>/relationships-data.json` through an exact `cityscroll.org/agencies/<slug>/relationships-data.json` zone route for each enrolled view. A wildcard in the middle of a path is not a valid Workers route, and `cityscroll.org/agencies/*` is not used. Pages ships the HTML and `relationships.json` fragments. Before removing a tracked view, verify its public GET returns 200 with `X-CityScroll-Data-Plane: r2` and the expected content hash. To restore a previous view vintage after retirement, roll back `agency-relationships-data` to the previous release.
 
 The warehouse refresh generates `procurement-evidence` and `passport-checkbook-crosswalk` for the registry pass. Procurement evidence publishing keeps the pages referenced by each preceding active agency manifest while serving the new manifest. It refuses a switch if it cannot verify and retain those pages. A Pages preview serves its own capabilities index and checks the published manifests and immutable pages at the apex. Offline checks rebuild evidence from materialized inputs and verify the committed capabilities. The PIN-family review rebuilds the crosswalk from the same procurement spine as the publisher.
+
+Before acquiring new procurement documents, the warehouse refresh reads the active
+document release once and validates its manifest and every content-addressed object
+in a temporary directory. A missing or damaged prior release stops the document
+refresh so reviewed shards and their section text remain published.
 
 Every operation that writes the channel pointer (single-dataset publish and rollback, group promote and group rollback) takes an exclusive lock keyed by bucket and channel. The lock lives in a `cityscroll/r2-writer-locks` directory under the user's state directory (override with `CITYSCROLL_R2_WRITER_LOCK_DIR`; a directory inside the checkout is refused, because refresh checkouts are disposable). The owner is a live process: when it exits the lock is released, and a lock whose owner is gone is taken over. A blocked writer exits with status 75 before reading or writing any pointer and leaves staged work in place; rerun it later, or pass `--lock-wait-ms`. This is mutual exclusion on one host. The REST adapter has no compare-and-swap, so a second publishing host needs R2 S3 conditional `PutObject` or a Worker-binding conditional put before it may write the channel.
 

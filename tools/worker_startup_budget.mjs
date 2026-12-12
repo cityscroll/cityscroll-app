@@ -58,7 +58,6 @@ export const STARTUP_JSON_BASELINE_ALLOWLIST = new Set([
   "site/data/zap_bbl_warehouse_lookup.json",
   "site/data/zap_projects_warehouse_lookup.json",
   "site/data/doing_business_warehouse_lookup.json",
-  "site/data/legal_code/manifest.json",
   "site/data/staffing_exams.json",
   "site/data/community_board_geography_lookup.json",
   "worker/src/data/passport_ei_graph.json",

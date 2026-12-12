@@ -48,6 +48,16 @@ exclude:
   - data/procurement_browse_rows.json
   - data/procurement_browse_rows_population
   - data/procurement_evidence
+  - data/agency_fiscal_context.json
+  - data/analytics_performance_evidence.json
+  - data/exam_certification_constellation.json
+  - data/land-place-evidence
+  - data/land-place-generations
+  - data/legal_code/manifest.json
+  - data/notice_procurement_subjects_lookup.json
+  - data/open_notice_document_listings.json
+  - data/procurement_documents
+  - data/procurement_documents.json
   - data/procurement_spine_sources.json
   - data/source_health_observations.json
   - data/source_vintage_observations.json

@@ -27,7 +27,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const obligations = JSON.parse(readFileSync(join(ROOT, "site/data/agency_obligations_lookup.json"), "utf8"));
 const meetings = JSON.parse(readFileSync(join(ROOT, "site/data/meetings_domain_observations.json"), "utf8"));
 const intelligence = JSON.parse(readFileSync(join(ROOT, "site/data/entity_intelligence_lookup.json"), "utf8"));
-const certification = JSON.parse(readFileSync(join(ROOT, "site/data/exam_certification_constellation.json"), "utf8"));
+const certification = JSON.parse(readFileSync(join(ROOT, "test/fixtures/exam_certification_constellation.json"), "utf8"));
 const processConformance = JSON.parse(readFileSync(join(ROOT, "site/data/process_conformance_lookup.json"), "utf8"));
 const crossSpineGate = JSON.parse(readFileSync(join(ROOT, "site/data/cross_spine_edge_gate.json"), "utf8"));
 

@@ -268,23 +268,13 @@ export function loadLocalGeographyPublicationDependencies(root = ROOT) {
   const meetingsPath = join(root, "site/data/shared_meeting_read_model.json");
   let parcelManifest = existsSync(parcelPath) ? readJson(parcelPath) : null;
   if (!parcelManifest) {
-    const landActivePath = join(root, "site/data/land-place-generations/ACTIVE");
-    if (existsSync(landActivePath)) {
-      const landActive = readJson(landActivePath);
-      const genManifestPath = landActive?.active_generation
-        ? join(root, "site/data/land-place-generations", landActive.active_generation, "manifest.json")
-        : null;
-      if (genManifestPath && existsSync(genManifestPath)) {
-        const genManifest = readJson(genManifestPath);
-        parcelManifest = {
-          coordinate_vintage: genManifest.input_hashes?.parcel_coordinate_vintage
-            || genManifest.source_dates?.parcel_coordinate_vintage
-            || null,
-          membership: {
-            generated_at: genManifest.built_at || genManifest.generation_id || null,
-          },
-        };
-      }
+    const membershipPath = join(root, "site/data/land_place_membership.json");
+    const membership = existsSync(membershipPath) ? readJson(membershipPath) : null;
+    if (membership?.generation?.id) {
+      parcelManifest = {
+        coordinate_vintage: membership.source_dates?.parcel_coordinate_vintage,
+        membership: { generated_at: membership.generation.built_at || membership.generation.id },
+      };
     }
   }
   return localGeographyPublicationDependencies({

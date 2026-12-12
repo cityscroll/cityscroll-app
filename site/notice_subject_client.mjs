@@ -5,6 +5,7 @@
  */
 
 import {
+  NOTICE_PROCUREMENT_SUBJECTS_LOOKUP_PATH,
   projectNoticeSubjectLinks,
   renderNoticeSubjectLinksHtml,
 } from "./notice_subject_projection.mjs";
@@ -392,9 +393,8 @@ export async function showNotice(id, watch){
 export async function renderNoticeSubjectLinksForRow(row, { escape } = {}) {
   let subjectsLookup = null;
   try {
-    subjectsLookup = (await import("./data/notice_procurement_subjects_lookup.json", {
-      with: { type: "json" },
-    })).default;
+    const response = await fetch(NOTICE_PROCUREMENT_SUBJECTS_LOOKUP_PATH);
+    subjectsLookup = response.ok ? await response.json() : null;
   } catch (_error) {
     subjectsLookup = null;
   }

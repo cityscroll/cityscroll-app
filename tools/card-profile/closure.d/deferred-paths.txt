@@ -39,12 +39,11 @@ site/agencies/housing-preservation-and-development/relationships.json
 site/agencies/index.html
 site/agencies/parks-and-recreation/relationships.json
 site/data/abo_award_sources/verification_receipts/abo_residual_2026-08-04.json
-site/data/agency_fiscal_context.json
+site/data/admin_code_citation_refs.json
 site/data/agency_lifecycle_conformance_lookup.json
 site/data/agency_route_identity_report.json
 site/data/agency_sources/verification_receipts/agency_successors_2026-08-11.json
 site/data/analytics_payments.json
-site/data/analytics_performance_evidence.json
 site/data/analytics_registered_contracts.json
 site/data/api_capability_catalog.json
 site/data/attachment_metadata_lookup.json
@@ -116,7 +115,6 @@ site/data/franchise_concession_sources/verification_receipts/franchise_mocs_plan
 site/data/gap_taxonomy.json
 site/data/geography/crosswalks/manifest.json
 site/data/governing_body_proceedings.json
-site/data/land-place-generations/ACTIVE
 site/data/land_authority_summary.json
 site/data/land_authority_summary_receipt.json
 site/data/land_outcomes_seed.json
@@ -150,7 +148,6 @@ site/data/non_council_outcome_sources/verification_receipts/non_council_minutes_
 site/data/non_council_outcome_sources/verification_receipts/non_council_minutes_votes_2026-08-11.json
 site/data/notice_context_lookup.json
 site/data/notice_mandate_backlinks_lookup.json
-site/data/notice_procurement_subjects_lookup.json
 site/data/nycedc_sources/verification_receipts/nycedc_project_documents_2026-08-04.json
 site/data/nycedc_sources/verification_receipts/rc2_dependent_field_coverage_2026-08-11.json
 site/data/nycha_award_sources/verification_receipts/nycha_awards_2026-08-01.json
@@ -173,7 +170,6 @@ site/data/procurement_contract_service_geography.json
 site/data/procurement_contract_substance.json
 site/data/procurement_contract_substance_access.json
 site/data/procurement_contract_substance_role_corpus.json
-site/data/procurement_documents.json
 site/data/procurement_place_facts.json
 site/data/procurement_plan_sources/verification_receipts/procurement_plans_2026-12-10.json
 site/data/procurement_planning_payload.schema.json

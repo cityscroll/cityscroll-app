@@ -318,8 +318,7 @@ jobs:
       # so they keep full commit/tree history via blobless partial clone (avoiding
       # downloading ~2.4 GB of historical blobs on every shard).
       # Keep the shared procurement read model and the registered-contract shards:
-      # worker tests read every shard those indexes name. Skip the admin-code corpus
-      # except the manifest loaded at module import.
+      # worker tests read every shard those indexes name. Skip the admin-code corpus.
       - uses: actions/checkout@v4
         if: matrix.family == 'worker' || matrix.family == 'contract'
         with:
@@ -339,7 +338,6 @@ jobs:
             !/site/data/organization_index/
             !/site/data/nys_dol_contractor_registry/
             !/site/data/procurement_browse_rows_population/
-            /site/data/legal_code/manifest.json
             /site/data/analytics_registered_contracts/
       - uses: actions/checkout@v4
         if: matrix.family != 'worker' && matrix.family != 'contract'

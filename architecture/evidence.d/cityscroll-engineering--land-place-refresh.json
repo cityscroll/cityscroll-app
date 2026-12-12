@@ -18,8 +18,12 @@
       "path": "test/land_place_refresh.test.mjs"
     },
     {
-      "id": "land-place-generations-dir",
-      "path": "site/data/land-place-generations"
+      "id": "land-place-membership-index",
+      "path": "site/data/land_place_membership.json"
+    },
+    {
+      "id": "data-plane-publisher-regressions",
+      "path": "test/data_plane_r2.test.mjs"
     }
   ]
 }

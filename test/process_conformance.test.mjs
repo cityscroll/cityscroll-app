@@ -1039,7 +1039,7 @@ test("production snapshot exposes only provenance-complete standable mandate con
 
 test("constellation surfaces only public Sanitation CWZ rule edges after attachment densify", () => {
   const intelligence = JSON.parse(readFileSync(join(ROOT, "site/data/entity_intelligence_lookup.json"), "utf8"));
-  const certification = JSON.parse(readFileSync(join(ROOT, "site/data/exam_certification_constellation.json"), "utf8"));
+  const certification = JSON.parse(readFileSync(join(ROOT, "test/fixtures/exam_certification_constellation.json"), "utf8"));
   const obligations = JSON.parse(readFileSync(OBLIGATIONS, "utf8"));
   const process_conformance = JSON.parse(readFileSync(LOOKUP, "utf8"));
   const view = buildAgencyConstellationView("sanitation", {

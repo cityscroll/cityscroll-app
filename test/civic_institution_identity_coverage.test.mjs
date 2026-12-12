@@ -42,7 +42,7 @@ const BOARD_LOOKUP = JSON.parse(
 );
 const SOURCES = {
   intelligence: JSON.parse(readFileSync(join(ROOT, "site/data/entity_intelligence_lookup.json"), "utf8")),
-  certification: JSON.parse(readFileSync(join(ROOT, "site/data/exam_certification_constellation.json"), "utf8")),
+  certification: JSON.parse(readFileSync(join(ROOT, "test/fixtures/exam_certification_constellation.json"), "utf8")),
   staffing_exams: JSON.parse(readFileSync(join(ROOT, "site/data/staffing_exams.json"), "utf8")),
   obligations: JSON.parse(readFileSync(join(ROOT, "site/data/agency_obligations_lookup.json"), "utf8")),
 };

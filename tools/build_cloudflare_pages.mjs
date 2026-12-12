@@ -232,13 +232,17 @@ const derivedArgs = ["--source-dir", sourceDir];
 if (timingReceiptPath) derivedArgs.push("--timing-receipt", `${timingReceiptPath}.derived.json`);
 runNode(sourceDir, "derived_json_build_boundary.mjs", derivedArgs);
 const servedVintagesPath = ".artifacts/procurement-served-vintages.json";
-runNode(sourceDir, "procurement_group_vintage.mjs", ["--write", servedVintagesPath]);
+if (procurementGroup || refreshResidentSnapshots) {
+  runNode(sourceDir, "procurement_group_vintage.mjs", ["--write", servedVintagesPath]);
+}
 const freshnessReportArgs = [
   "--write-report",
   "--report-out", firstClassReportPath,
-  "--served-vintages", servedVintagesPath,
   "--deployment-identity", commitSha || process.env.GITHUB_SHA || "local-build",
 ];
+if (procurementGroup || refreshResidentSnapshots) {
+  freshnessReportArgs.push("--served-vintages", servedVintagesPath);
+}
 if (existsSync(firstClassRefreshReceiptPath)) {
   freshnessReportArgs.push("--receipt", firstClassRefreshReceiptPath);
 }

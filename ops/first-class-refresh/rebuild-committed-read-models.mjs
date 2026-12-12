@@ -186,18 +186,20 @@ export function retiredDatasetReaders(r2Registry, { root = ROOT, files = null } 
 }
 
 // The production freshness gate reads each first-class artifact's tracked copy,
-// not the release the Worker serves. A dataset the gate blocks on therefore must
-// keep its Git commits: once the tracked copy stops advancing, the next Pages
-// deploy fails as soon as the copy passes its hard maximum age, whatever the
-// served release says. A gate set to `report_only` records the surface without
-// failing the build, so it does not need the tracked copy to advance. A member
-// of a proved release group is the exception: the Pages build passes the served
-// group's vintage into that report, and a fetch that finds nothing leaves the
-// tracked vintage in place.
+// not the release the Worker serves, unless the artifact declares
+// `freshness_source: "served_release"`. A dataset the gate blocks on from the
+// tracked copy therefore must keep its Git commits: once that copy stops
+// advancing, the next Pages deploy fails as soon as the copy passes its hard
+// maximum age. A gate set to `report_only` records the surface without failing
+// the build. A served-release artifact takes vintage and population from the
+// Pages build's served override and does not need the checkout copy. A member
+// of a proved release group is the other exception: the Pages build passes the
+// served group's vintage into that report, and a fetch that finds nothing
+// leaves the tracked vintage in place.
 export function retiredDatasetsGatedOnTrackedCopy(r2Registry, sourceContracts) {
   const gated = new Map();
   for (const artifact of sourceContracts?.first_class_artifacts || []) {
-    if (artifact?.production_freshness_gate === "report_only" || !artifact?.public_artifact_path) continue;
+    if (artifact?.production_freshness_gate === "report_only" || artifact?.freshness_source === "served_release" || !artifact?.public_artifact_path) continue;
     gated.set(String(artifact.public_artifact_path).replace(/^\/+/, ""), artifact.id);
   }
   const excused = releaseGroupMemberIds(r2Registry);

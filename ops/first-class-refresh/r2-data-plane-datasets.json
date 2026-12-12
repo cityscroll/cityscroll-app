@@ -14,7 +14,11 @@
           "document_schema": "cityscroll.shared_procurement_read_model.v1",
           "vintage_field": "generated_at",
           "source_policy_id": "contracts-procurement-rows",
-          "shard_coverage": { "field": "shards", "path_key": "path", "directory": "data/shared_procurement_read_model" }
+          "shard_coverage": {
+            "field": "shards",
+            "path_key": "path",
+            "directory": "data/shared_procurement_read_model"
+          }
         },
         {
           "dataset_id": "money-award-links",
@@ -135,29 +139,39 @@
     {
       "dataset_id": "open-notice-document-listings",
       "tier": "pilot",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/open_notice_document_listings.json"
       ],
       "owner_files": [
+        "tools/classify_procurement_docs.py",
         "tools/lib/open_notice_document_listing.mjs",
         "tools/measure_open_notice_document_listings.mjs",
-        "tools/publish_data_release.mjs"
-      ]
+        "tools/publish_data_release.mjs",
+        "tools/refresh_open_procurement_documents.mjs"
+      ],
+      "served_reader_files": []
     },
     {
       "dataset_id": "open-procurement-documents",
       "tier": "wave2",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/procurement_documents.json",
         "site/data/procurement_documents"
       ],
       "owner_files": [
-        "tools/refresh_open_procurement_documents.mjs",
+        "site/notice_edge_response.mjs",
+        "tools/build_procurement_document_section_text.py",
+        "tools/classify_procurement_docs.py",
+        "tools/observe_navigator_rfx_documents.mjs",
         "tools/publish_procurement_documents.mjs",
-        "warehouse/lib/navigator_rfx_documents.mjs",
-        "warehouse/lib/navigator_rfx_document_facts.mjs"
+        "tools/refresh_open_procurement_documents.mjs",
+        "warehouse/lib/navigator_rfx_document_facts.mjs",
+        "warehouse/lib/navigator_rfx_documents.mjs"
+      ],
+      "served_reader_files": [
+        "site/pages_edge.mjs"
       ]
     },
     {
@@ -214,17 +228,32 @@
     {
       "dataset_id": "land-place-generations",
       "tier": "wave2b",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/land-place-generations"
+      ],
+      "owner_files": [
+        "site/land_place_refresh.mjs",
+        "tools/land_place_refresh.mjs",
+        "tools/publish_data_release.mjs"
+      ],
+      "served_reader_files": [
+        "tools/capture_place_navigation_release.py"
       ]
     },
     {
       "dataset_id": "land-place-evidence",
       "tier": "wave2b",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/land-place-evidence"
+      ],
+      "owner_files": [
+        "site/land_place_membership.mjs",
+        "site/land_place_refresh.mjs",
+        "tools/build_land_place_membership.mjs",
+        "tools/land_place_refresh.mjs",
+        "tools/publish_data_release.mjs"
       ]
     },
     {
@@ -449,36 +478,39 @@
       ]
     },
     {
-      "dataset_id": "legal-code-manifest",
-      "tier": "wave3",
-      "git_commit": true,
-      "paths": [
-        "site/data/legal_code/manifest.json"
-      ]
-    },
-    {
       "dataset_id": "legal-code",
       "tier": "wave3",
       "git_commit": false,
       "paths": [
+        "site/data/legal_code/manifest.json",
         "site/data/legal_code/search.json",
         "site/data/legal_code/shards"
       ],
       "owner_files": [
         "site/admin_code.mjs",
-        "site/pages_edge.mjs",
         "tools/build_admin_code.mjs",
         "tools/build_code_history_backfill.mjs",
         "tools/capture_code_history_backfill.py",
         "worker/src/search.mjs"
+      ],
+      "served_reader_files": [
+        "site/pages_edge.mjs"
       ]
     },
     {
       "dataset_id": "analytics-performance-evidence",
       "tier": "wave3",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/analytics_performance_evidence.json"
+      ],
+      "owner_files": [
+        "tools/build_analytical_performance_evidence.mjs",
+        "tools/build_procurement_disclosure_production_proof.mjs"
+      ],
+      "served_reader_files": [
+        "site/analytical_performance_evidence.mjs",
+        "tools/capture_procurement_disclosure_production_proof.mjs"
       ]
     },
     {
@@ -511,9 +543,17 @@
     {
       "dataset_id": "exam-certification-constellation",
       "tier": "wave3",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/exam_certification_constellation.json"
+      ],
+      "owner_files": [
+        "tools/build_exam_certification_constellation.mjs",
+        "tools/worker_startup_budget.mjs"
+      ],
+      "served_reader_files": [
+        "site/app/exams.mjs",
+        "worker/src/lib/compile.mjs"
       ]
     },
     {
@@ -556,9 +596,14 @@
     {
       "dataset_id": "agency-fiscal-context",
       "tier": "wave3",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/agency_fiscal_context.json"
+      ],
+      "owner_files": [
+        "site/agency_constellation_sections/fiscal_context.mjs",
+        "site/agency_fiscal_context.mjs",
+        "tools/build_agency_fiscal_context.mjs"
       ]
     },
     {
@@ -644,9 +689,17 @@
     {
       "dataset_id": "notice-procurement-subjects-lookup",
       "tier": "wave3",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/notice_procurement_subjects_lookup.json"
+      ],
+      "owner_files": [
+        "site/notice_edge_response.mjs",
+        "site/notice_subject_projection.mjs",
+        "tools/build_shared_procurement_read_model.mjs"
+      ],
+      "served_reader_files": [
+        "site/pages_edge.mjs"
       ]
     },
     {

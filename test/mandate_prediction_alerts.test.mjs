@@ -390,7 +390,7 @@ test("constellation document renders Expected mandate events for Parks", () => {
     readFileSync(join(ROOT, "site/data/entity_intelligence_lookup.json"), "utf8"),
   );
   const certification = JSON.parse(
-    readFileSync(join(ROOT, "site/data/exam_certification_constellation.json"), "utf8"),
+    readFileSync(join(ROOT, "test/fixtures/exam_certification_constellation.json"), "utf8"),
   );
   const processConformance = existsSync(join(ROOT, "site/data/process_conformance_lookup.json"))
     ? JSON.parse(readFileSync(join(ROOT, "site/data/process_conformance_lookup.json"), "utf8"))

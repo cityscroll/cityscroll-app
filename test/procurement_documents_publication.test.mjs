@@ -12,7 +12,7 @@ import {
 } from "../tools/publish_procurement_documents.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const PUBLIC_DATA = path.join(ROOT, "site/data");
+const PUBLIC_DATA = path.join(ROOT, "test/fixtures/procurement_documents_publication");
 const MANIFEST_PATH = path.join(PUBLIC_DATA, "procurement_documents.json");
 const SHARD_PATH = path.join(PUBLIC_DATA, "procurement_documents/rfx-37728.json");
 const SECTION_DIR_PATH = path.join(PUBLIC_DATA, "procurement_documents/rfx-37728");

@@ -23,7 +23,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const readJson = (rel) => JSON.parse(readFileSync(join(ROOT, rel), "utf8"));
 
 const intelligence = readJson("site/data/entity_intelligence_lookup.json");
-const certification = readJson("site/data/exam_certification_constellation.json");
+const certification = readJson("test/fixtures/exam_certification_constellation.json");
 const staffingExams = readJson("site/data/staffing_exams.json");
 const obligations = existsSync(join(ROOT, "site/data/agency_obligations_lookup.json"))
   ? readJson("site/data/agency_obligations_lookup.json")

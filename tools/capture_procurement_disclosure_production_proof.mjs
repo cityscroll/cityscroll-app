@@ -287,7 +287,7 @@ export async function buildFixtureManifest({
   captureClock = CAPTURE_CLOCK,
 } = {}) {
   if (!revision) throw new Error("fixture manifest requires a git revision");
-  const performance = readJson("site/data/analytics_performance_evidence.json");
+  const performance = readJson("test/fixtures/analytics_performance_evidence.json");
   const dataVintage = performance.snapshot_date;
   if (!dataVintage) throw new Error("performance evidence snapshot_date is required");
 

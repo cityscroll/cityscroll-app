@@ -48,6 +48,12 @@ import {
   shardPathForId,
 } from "./publish_procurement_documents.mjs";
 
+import { channelKeyFor, releaseKeyFor, validateReleaseManifest } from "../worker/src/lib/data_plane_manifest.mjs";
+import { runWithConcurrency } from "./lib/data_release_files.mjs";
+import { isDatasetGitRetired } from "./lib/r2_dataset_retirement.mjs";
+import { withTempDir } from "./lib/with_temp_dir.mjs";
+import { assertProductionWriterAuthority, createCloudflareR2ApiStore } from "./publish_data_release.mjs";
+
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DEFAULT_LISTINGS = path.join(ROOT, "site/data/open_notice_document_listings.json");
 const DEFAULT_SITE_DATA_DIR = path.join(ROOT, "site/data");
@@ -490,6 +496,7 @@ async function loadRfxRows({ rfxDumpPath, fetchImpl }) {
 export async function refreshOpenProcurementDocuments({
   listingsPath = DEFAULT_LISTINGS,
   siteDataDir = DEFAULT_SITE_DATA_DIR,
+  previousSiteDataDir = siteDataDir,
   stagingDir = DEFAULT_STAGING_DIR,
   summaryOut = DEFAULT_SUMMARY_OUT,
   rfxDumpPath = null,
@@ -677,7 +684,7 @@ export async function refreshOpenProcurementDocuments({
   }
 
   const staged = stageMergedProcurementPublication({
-    existingSiteDataDir: siteDataDir,
+    existingSiteDataDir: previousSiteDataDir,
     observedShards,
     observedSubjects: subjectsByNoticeId,
     publicationDir,
@@ -720,9 +727,60 @@ export async function refreshOpenProcurementDocuments({
   return summary;
 }
 
+// The warehouse refresh pins one release before observing new documents. The
+// copied manifest and its reviewed section shards must survive a clean checkout
+// and a channel switch during refresh.
+export async function hydrateActiveProcurementDocuments({ store, channel, destination }) {
+  const datasetId = "open-procurement-documents";
+  const snapshot = await store.getJson(channelKeyFor(channel));
+  const current = snapshot?.datasets?.[datasetId];
+  if (!current?.release_id) throw new Error("no active procurement document release to preserve");
+  const release = validateReleaseManifest(await store.getJson(releaseKeyFor(datasetId, current.release_id)));
+  if (release.dataset_id !== datasetId || release.release_id !== current.release_id
+    || sha256Hex(Buffer.from(JSON.stringify(release.files))) !== current.manifest_sha256) {
+    throw new Error("procurement document release does not match the active channel");
+  }
+  const files = await runWithConcurrency(release.files, 4, async (entry) => {
+    if (entry.served_path !== "data/procurement_documents.json"
+      && !entry.served_path.startsWith("data/procurement_documents/")) {
+      throw new Error(`unexpected procurement document release path: ${entry.served_path}`);
+    }
+    const bytes = await store.getBytes(entry.object_key);
+    if (!bytes || bytes.length !== entry.bytes || sha256Hex(bytes) !== entry.sha256) {
+      throw new Error(`procurement document release digest mismatch: ${entry.served_path}`);
+    }
+    return { path: entry.served_path.slice("data/".length), bytes };
+  });
+  for (const file of files) {
+    const target = path.join(destination, file.path);
+    mkdirSync(path.dirname(target), { recursive: true });
+    writeFileSync(target, file.bytes);
+  }
+  readProcurementDocumentPublication(destination);
+}
+
+async function runRefresh(options) {
+  if (options.siteDataDir !== DEFAULT_SITE_DATA_DIR || !isDatasetGitRetired("open-procurement-documents")) {
+    return refreshOpenProcurementDocuments(options);
+  }
+  const bucketName = process.env.CITYSCROLL_R2_PUBLISH_BUCKET;
+  if (!bucketName) throw new Error("the warehouse R2 store is required to preserve the active procurement document release");
+  const tokenFile = process.env.CITYSCROLL_R2_TOKEN_FILE;
+  const apiToken = tokenFile ? readFileSync(tokenFile, "utf8").trim() : process.env.CLOUDFLARE_API_TOKEN;
+  const store = createCloudflareR2ApiStore({
+    accountId: process.env.CLOUDFLARE_ACCOUNT_ID, bucketName, apiToken,
+  });
+  const channel = process.env.CITYSCROLL_R2_PUBLISH_CHANNEL || "production";
+  assertProductionWriterAuthority({ store, channel });
+  return withTempDir("procurement-documents-active-", async (previousSiteDataDir) => {
+    await hydrateActiveProcurementDocuments({ store, channel, destination: previousSiteDataDir });
+    return refreshOpenProcurementDocuments({ ...options, previousSiteDataDir });
+  });
+}
+
 async function main() {
   const options = parseArgs(process.argv.slice(2));
-  const summary = await refreshOpenProcurementDocuments(options);
+  const summary = await runRefresh(options);
   console.log(
     `open procurement documents refresh: targets=${summary.targets_selected} `
     + `observed=${summary.observed_shards} added=${summary.added_shards} `

@@ -1,0 +1,3350 @@
+{
+  "source_sha256": "7a500e4b160568a60e45a771f7763fb47a0728f035801434dfb13ebb206073f2",
+  "corpus": {
+    "id": "nyc-administrative-code",
+    "name": "New York City Administrative Code",
+    "jurisdiction": "NYC",
+    "instrument_kind": "municipal_code"
+  },
+  "source": {
+    "system": "american_legal_publishing",
+    "asset_kind": "bulk_xml_zip"
+  },
+  "citations": {
+    "§ 10-121": {
+      "shard": "shards/0-0-0-6005.json",
+      "id": "nyc-administrative-code:10-121",
+      "row_index": 635
+    },
+    "§ 10-137": {
+      "shard": "shards/0-0-0-6005.json",
+      "id": "nyc-administrative-code:10-137",
+      "row_index": 654
+    },
+    "§ 10-157": {
+      "shard": "shards/0-0-0-6005.json",
+      "id": "nyc-administrative-code:10-157",
+      "row_index": 669
+    },
+    "§ 10-158.2": {
+      "shard": "shards/0-0-0-6005.json",
+      "id": "nyc-administrative-code:10-158.2",
+      "row_index": 673
+    },
+    "§ 10-169": {
+      "shard": "shards/0-0-0-6005.json",
+      "id": "nyc-administrative-code:10-169",
+      "row_index": 684
+    },
+    "§ 10-172": {
+      "shard": "shards/0-0-0-6005.json",
+      "id": "nyc-administrative-code:10-172",
+      "row_index": 687
+    },
+    "§ 10-182": {
+      "shard": "shards/0-0-0-6005.json",
+      "id": "nyc-administrative-code:10-182",
+      "row_index": 698
+    },
+    "§ 10-184": {
+      "shard": "shards/0-0-0-6005.json",
+      "id": "nyc-administrative-code:10-184",
+      "row_index": 700
+    },
+    "§ 10-188": {
+      "shard": "shards/0-0-0-6005.json",
+      "id": "nyc-administrative-code:10-188",
+      "row_index": 705
+    },
+    "§ 10-203": {
+      "shard": "shards/0-0-0-245237.json",
+      "id": "nyc-administrative-code:10-203",
+      "row_index": 8434
+    },
+    "§ 10-313": {
+      "shard": "shards/0-0-0-130512.json",
+      "id": "nyc-administrative-code:10-313",
+      "row_index": 5080
+    },
+    "§ 11-129": {
+      "shard": "shards/0-0-0-7267.json",
+      "id": "nyc-administrative-code:11-129",
+      "row_index": 767
+    },
+    "§ 11-129.1": {
+      "shard": "shards/0-0-0-7267.json",
+      "id": "nyc-administrative-code:11-129.1",
+      "row_index": 768
+    },
+    "§ 11-135": {
+      "shard": "shards/0-0-0-7267.json",
+      "id": "nyc-administrative-code:11-135",
+      "row_index": 774
+    },
+    "§ 11-136": {
+      "shard": "shards/0-0-0-7267.json",
+      "id": "nyc-administrative-code:11-136",
+      "row_index": 775
+    },
+    "§ 11-138": {
+      "shard": "shards/0-0-0-7267.json",
+      "id": "nyc-administrative-code:11-138",
+      "row_index": 777
+    },
+    "§ 11-139": {
+      "shard": "shards/0-0-0-7267.json",
+      "id": "nyc-administrative-code:11-139",
+      "row_index": 778
+    },
+    "§ 11-142": {
+      "shard": "shards/0-0-0-7267.json",
+      "id": "nyc-administrative-code:11-142",
+      "row_index": 781
+    },
+    "§ 11-216": {
+      "shard": "shards/0-0-0-139845.json",
+      "id": "nyc-administrative-code:11-216",
+      "row_index": 5845
+    },
+    "§ 11-240.2": {
+      "shard": "shards/0-0-0-139845.json",
+      "id": "nyc-administrative-code:11-240.2",
+      "row_index": 5872
+    },
+    "§ 11-241": {
+      "shard": "shards/0-0-0-139845.json",
+      "id": "nyc-administrative-code:11-241",
+      "row_index": 5873
+    },
+    "§ 11-243.2": {
+      "shard": "shards/0-0-0-139845.json",
+      "id": "nyc-administrative-code:11-243.2",
+      "row_index": 5877
+    },
+    "§ 11-245.8": {
+      "shard": "shards/0-0-0-139845.json",
+      "id": "nyc-administrative-code:11-245.8",
+      "row_index": 5889
+    },
+    "§ 11-246.1": {
+      "shard": "shards/0-0-0-139845.json",
+      "id": "nyc-administrative-code:11-246.1",
+      "row_index": 5897
+    },
+    "§ 11-2901": {
+      "shard": "shards/0-0-0-15803.json",
+      "id": "nyc-administrative-code:11-2901",
+      "row_index": 1337
+    },
+    "§ 11-3001": {
+      "shard": "shards/0-0-0-111848.json",
+      "id": "nyc-administrative-code:11-3001",
+      "row_index": 4651
+    },
+    "§ 11-3008": {
+      "shard": "shards/0-0-0-111848.json",
+      "id": "nyc-administrative-code:11-3008",
+      "row_index": 4658
+    },
+    "§ 11-319": {
+      "shard": "shards/0-0-0-128692.json",
+      "id": "nyc-administrative-code:11-319",
+      "row_index": 4822
+    },
+    "§ 11-320": {
+      "shard": "shards/0-0-0-128692.json",
+      "id": "nyc-administrative-code:11-320",
+      "row_index": 4823
+    },
+    "§ 11-322": {
+      "shard": "shards/0-0-0-128692.json",
+      "id": "nyc-administrative-code:11-322",
+      "row_index": 4826
+    },
+    "§ 11-322.1": {
+      "shard": "shards/0-0-0-128692.json",
+      "id": "nyc-administrative-code:11-322.1",
+      "row_index": 4827
+    },
+    "§ 11-356": {
+      "shard": "shards/0-0-0-128692.json",
+      "id": "nyc-administrative-code:11-356",
+      "row_index": 4859
+    },
+    "§ 11-719": {
+      "shard": "shards/0-0-0-12115.json",
+      "id": "nyc-administrative-code:11-719",
+      "row_index": 948
+    },
+    "§ 11-802": {
+      "shard": "shards/0-0-0-12421.json",
+      "id": "nyc-administrative-code:11-802",
+      "row_index": 950
+    },
+    "§ 12-110": {
+      "shard": "shards/0-0-0-15945.json",
+      "id": "nyc-administrative-code:12-110",
+      "row_index": 1347
+    },
+    "§ 12-113": {
+      "shard": "shards/0-0-0-15945.json",
+      "id": "nyc-administrative-code:12-113",
+      "row_index": 1349
+    },
+    "§ 12-127": {
+      "shard": "shards/0-0-0-15945.json",
+      "id": "nyc-administrative-code:12-127",
+      "row_index": 1370
+    },
+    "§ 12-204": {
+      "shard": "shards/0-0-0-228049.json",
+      "id": "nyc-administrative-code:12-204",
+      "row_index": 6846
+    },
+    "§ 12-207": {
+      "shard": "shards/0-0-0-228049.json",
+      "id": "nyc-administrative-code:12-207",
+      "row_index": 6849
+    },
+    "§ 12-208": {
+      "shard": "shards/0-0-0-228049.json",
+      "id": "nyc-administrative-code:12-208",
+      "row_index": 6850
+    },
+    "§ 12-209": {
+      "shard": "shards/0-0-0-228049.json",
+      "id": "nyc-administrative-code:12-209",
+      "row_index": 6853
+    },
+    "§ 12-210": {
+      "shard": "shards/0-0-0-228049.json",
+      "id": "nyc-administrative-code:12-210",
+      "row_index": 6854
+    },
+    "§ 12-212": {
+      "shard": "shards/0-0-0-228049.json",
+      "id": "nyc-administrative-code:12-212",
+      "row_index": 6856
+    },
+    "§ 12-217": {
+      "shard": "shards/0-0-0-228049.json",
+      "id": "nyc-administrative-code:12-217",
+      "row_index": 6861
+    },
+    "§ 12-218": {
+      "shard": "shards/0-0-0-228049.json",
+      "id": "nyc-administrative-code:12-218",
+      "row_index": 6862
+    },
+    "§ 14-109": {
+      "shard": "shards/0-0-0-24870.json",
+      "id": "nyc-administrative-code:14-109",
+      "row_index": 1926
+    },
+    "§ 14-118.1": {
+      "shard": "shards/0-0-0-24870.json",
+      "id": "nyc-administrative-code:14-118.1",
+      "row_index": 1936
+    },
+    "§ 14-119.1": {
+      "shard": "shards/0-0-0-24870.json",
+      "id": "nyc-administrative-code:14-119.1",
+      "row_index": 1939
+    },
+    "§ 14-150": {
+      "shard": "shards/0-0-0-24870.json",
+      "id": "nyc-administrative-code:14-150",
+      "row_index": 1966
+    },
+    "§ 14-152": {
+      "shard": "shards/0-0-0-24870.json",
+      "id": "nyc-administrative-code:14-152",
+      "row_index": 1968
+    },
+    "§ 14-153": {
+      "shard": "shards/0-0-0-24870.json",
+      "id": "nyc-administrative-code:14-153",
+      "row_index": 1969
+    },
+    "§ 14-154": {
+      "shard": "shards/0-0-0-24870.json",
+      "id": "nyc-administrative-code:14-154",
+      "row_index": 1970
+    },
+    "§ 14-155": {
+      "shard": "shards/0-0-0-24870.json",
+      "id": "nyc-administrative-code:14-155",
+      "row_index": 1971
+    },
+    "§ 14-164": {
+      "shard": "shards/0-0-0-24870.json",
+      "id": "nyc-administrative-code:14-164",
+      "row_index": 1980
+    },
+    "§ 14-167": {
+      "shard": "shards/0-0-0-24870.json",
+      "id": "nyc-administrative-code:14-167",
+      "row_index": 1983
+    },
+    "§ 14-168": {
+      "shard": "shards/0-0-0-24870.json",
+      "id": "nyc-administrative-code:14-168",
+      "row_index": 1984
+    },
+    "§ 14-169": {
+      "shard": "shards/0-0-0-24870.json",
+      "id": "nyc-administrative-code:14-169",
+      "row_index": 1985
+    },
+    "§ 14-170": {
+      "shard": "shards/0-0-0-24870.json",
+      "id": "nyc-administrative-code:14-170",
+      "row_index": 1986
+    },
+    "§ 14-172.1": {
+      "shard": "shards/0-0-0-24870.json",
+      "id": "nyc-administrative-code:14-172.1",
+      "row_index": 1989
+    },
+    "§ 14-175": {
+      "shard": "shards/0-0-0-24870.json",
+      "id": "nyc-administrative-code:14-175",
+      "row_index": 1992
+    },
+    "§ 14-176": {
+      "shard": "shards/0-0-0-24870.json",
+      "id": "nyc-administrative-code:14-176",
+      "row_index": 1993
+    },
+    "§ 14-181": {
+      "shard": "shards/0-0-0-24870.json",
+      "id": "nyc-administrative-code:14-181",
+      "row_index": 1998
+    },
+    "§ 14-183": {
+      "shard": "shards/0-0-0-24870.json",
+      "id": "nyc-administrative-code:14-183",
+      "row_index": 2000
+    },
+    "§ 14-184": {
+      "shard": "shards/0-0-0-24870.json",
+      "id": "nyc-administrative-code:14-184",
+      "row_index": 2002
+    },
+    "§ 14-186": {
+      "shard": "shards/0-0-0-24870.json",
+      "id": "nyc-administrative-code:14-186",
+      "row_index": 2004
+    },
+    "§ 14-188": {
+      "shard": "shards/0-0-0-24870.json",
+      "id": "nyc-administrative-code:14-188",
+      "row_index": 2006
+    },
+    "§ 14-190": {
+      "shard": "shards/0-0-0-24870.json",
+      "id": "nyc-administrative-code:14-190",
+      "row_index": 2009
+    },
+    "§ 14-192": {
+      "shard": "shards/0-0-0-24870.json",
+      "id": "nyc-administrative-code:14-192",
+      "row_index": 2011
+    },
+    "§ 14-193": {
+      "shard": "shards/0-0-0-24870.json",
+      "id": "nyc-administrative-code:14-193",
+      "row_index": 2012
+    },
+    "§ 14-198": {
+      "shard": "shards/0-0-0-24870.json",
+      "id": "nyc-administrative-code:14-198",
+      "row_index": 2017
+    },
+    "§ 14-199": {
+      "shard": "shards/0-0-0-24870.json",
+      "id": "nyc-administrative-code:14-199",
+      "row_index": 2018
+    },
+    "§ 15-131": {
+      "shard": "shards/0-0-0-25608.json",
+      "id": "nyc-administrative-code:15-131",
+      "row_index": 2055
+    },
+    "§ 15-132": {
+      "shard": "shards/0-0-0-25608.json",
+      "id": "nyc-administrative-code:15-132",
+      "row_index": 2056
+    },
+    "§ 15-133": {
+      "shard": "shards/0-0-0-25608.json",
+      "id": "nyc-administrative-code:15-133",
+      "row_index": 2057
+    },
+    "§ 15-141": {
+      "shard": "shards/0-0-0-25608.json",
+      "id": "nyc-administrative-code:15-141",
+      "row_index": 2065
+    },
+    "§ 15-142": {
+      "shard": "shards/0-0-0-25608.json",
+      "id": "nyc-administrative-code:15-142",
+      "row_index": 2066
+    },
+    "§ 15-147": {
+      "shard": "shards/0-0-0-25608.json",
+      "id": "nyc-administrative-code:15-147",
+      "row_index": 2071
+    },
+    "§ 15-151": {
+      "shard": "shards/0-0-0-25608.json",
+      "id": "nyc-administrative-code:15-151",
+      "row_index": 2075
+    },
+    "§ 16-1001": {
+      "shard": "shards/0-0-0-113744.json",
+      "id": "nyc-administrative-code:16-1001",
+      "row_index": 4694
+    },
+    "§ 16-1002": {
+      "shard": "shards/0-0-0-113744.json",
+      "id": "nyc-administrative-code:16-1002",
+      "row_index": 4695
+    },
+    "§ 16-114.2": {
+      "shard": "shards/0-0-0-25974.json",
+      "id": "nyc-administrative-code:16-114.2",
+      "row_index": 2098
+    },
+    "§ 16-120": {
+      "shard": "shards/0-0-0-25974.json",
+      "id": "nyc-administrative-code:16-120",
+      "row_index": 2106
+    },
+    "§ 16-144": {
+      "shard": "shards/0-0-0-25974.json",
+      "id": "nyc-administrative-code:16-144",
+      "row_index": 2135
+    },
+    "§ 16-307.2": {
+      "shard": "shards/0-0-0-26484.json",
+      "id": "nyc-administrative-code:16-307.2",
+      "row_index": 2147
+    },
+    "§ 16-308.1": {
+      "shard": "shards/0-0-0-26484.json",
+      "id": "nyc-administrative-code:16-308.1",
+      "row_index": 2150
+    },
+    "§ 16-316.1": {
+      "shard": "shards/0-0-0-26484.json",
+      "id": "nyc-administrative-code:16-316.1",
+      "row_index": 2164
+    },
+    "§ 16-403": {
+      "shard": "shards/0-0-0-128138.json",
+      "id": "nyc-administrative-code:16-403",
+      "row_index": 4777
+    },
+    "§ 16-503": {
+      "shard": "shards/0-0-0-216268.json",
+      "id": "nyc-administrative-code:16-503",
+      "row_index": 6480
+    },
+    "§ 16-504": {
+      "shard": "shards/0-0-0-216268.json",
+      "id": "nyc-administrative-code:16-504",
+      "row_index": 6481
+    },
+    "§ 16-506": {
+      "shard": "shards/0-0-0-216268.json",
+      "id": "nyc-administrative-code:16-506",
+      "row_index": 6483
+    },
+    "§ 16-509": {
+      "shard": "shards/0-0-0-216268.json",
+      "id": "nyc-administrative-code:16-509",
+      "row_index": 6486
+    },
+    "§ 16-513": {
+      "shard": "shards/0-0-0-216268.json",
+      "id": "nyc-administrative-code:16-513",
+      "row_index": 6490
+    },
+    "§ 16-515": {
+      "shard": "shards/0-0-0-216268.json",
+      "id": "nyc-administrative-code:16-515",
+      "row_index": 6492
+    },
+    "§ 16-522": {
+      "shard": "shards/0-0-0-216268.json",
+      "id": "nyc-administrative-code:16-522",
+      "row_index": 6500
+    },
+    "§ 16-526": {
+      "shard": "shards/0-0-0-216268.json",
+      "id": "nyc-administrative-code:16-526",
+      "row_index": 6504
+    },
+    "§ 17-1307": {
+      "shard": "shards/0-0-0-29538.json",
+      "id": "nyc-administrative-code:17-1307",
+      "row_index": 2476
+    },
+    "§ 17-144": {
+      "shard": "shards/0-0-0-27388.json",
+      "id": "nyc-administrative-code:17-144",
+      "row_index": 2246
+    },
+    "§ 17-1506": {
+      "shard": "shards/0-0-0-29633.json",
+      "id": "nyc-administrative-code:17-1506",
+      "row_index": 2487
+    },
+    "§ 17-1507": {
+      "shard": "shards/0-0-0-29633.json",
+      "id": "nyc-administrative-code:17-1507",
+      "row_index": 2488
+    },
+    "§ 17-1508": {
+      "shard": "shards/0-0-0-29633.json",
+      "id": "nyc-administrative-code:17-1508",
+      "row_index": 2489
+    },
+    "§ 17-1511": {
+      "shard": "shards/0-0-0-29633.json",
+      "id": "nyc-administrative-code:17-1511",
+      "row_index": 2492
+    },
+    "§ 17-1513": {
+      "shard": "shards/0-0-0-29633.json",
+      "id": "nyc-administrative-code:17-1513",
+      "row_index": 2494
+    },
+    "§ 17-1514": {
+      "shard": "shards/0-0-0-29633.json",
+      "id": "nyc-administrative-code:17-1514",
+      "row_index": 2495
+    },
+    "§ 17-1515": {
+      "shard": "shards/0-0-0-29633.json",
+      "id": "nyc-administrative-code:17-1515",
+      "row_index": 2496
+    },
+    "§ 17-1516": {
+      "shard": "shards/0-0-0-29633.json",
+      "id": "nyc-administrative-code:17-1516",
+      "row_index": 2497
+    },
+    "§ 17-1517": {
+      "shard": "shards/0-0-0-29633.json",
+      "id": "nyc-administrative-code:17-1517",
+      "row_index": 2498
+    },
+    "§ 17-167.1": {
+      "shard": "shards/0-0-0-27388.json",
+      "id": "nyc-administrative-code:17-167.1",
+      "row_index": 2271
+    },
+    "§ 17-167.2": {
+      "shard": "shards/0-0-0-27388.json",
+      "id": "nyc-administrative-code:17-167.2",
+      "row_index": 2272
+    },
+    "§ 17-168.2": {
+      "shard": "shards/0-0-0-27388.json",
+      "id": "nyc-administrative-code:17-168.2",
+      "row_index": 2276
+    },
+    "§ 17-169": {
+      "shard": "shards/0-0-0-27388.json",
+      "id": "nyc-administrative-code:17-169",
+      "row_index": 2277
+    },
+    "§ 17-1707": {
+      "shard": "shards/0-0-0-202147.json",
+      "id": "nyc-administrative-code:17-1707",
+      "row_index": 6210
+    },
+    "§ 17-174.1": {
+      "shard": "shards/0-0-0-27388.json",
+      "id": "nyc-administrative-code:17-174.1",
+      "row_index": 2283
+    },
+    "§ 17-179": {
+      "shard": "shards/0-0-0-27388.json",
+      "id": "nyc-administrative-code:17-179",
+      "row_index": 2289
+    },
+    "§ 17-1805": {
+      "shard": "shards/0-0-0-130173.json",
+      "id": "nyc-administrative-code:17-1805",
+      "row_index": 5050
+    },
+    "§ 17-184": {
+      "shard": "shards/0-0-0-27388.json",
+      "id": "nyc-administrative-code:17-184",
+      "row_index": 2296
+    },
+    "§ 17-184.1": {
+      "shard": "shards/0-0-0-27388.json",
+      "id": "nyc-administrative-code:17-184.1",
+      "row_index": 2297
+    },
+    "§ 17-187.1": {
+      "shard": "shards/0-0-0-27388.json",
+      "id": "nyc-administrative-code:17-187.1",
+      "row_index": 2303
+    },
+    "§ 17-188": {
+      "shard": "shards/0-0-0-27388.json",
+      "id": "nyc-administrative-code:17-188",
+      "row_index": 2304
+    },
+    "§ 17-1903": {
+      "shard": "shards/0-0-0-114006.json",
+      "id": "nyc-administrative-code:17-1903",
+      "row_index": 4724
+    },
+    "§ 17-192": {
+      "shard": "shards/0-0-0-27388.json",
+      "id": "nyc-administrative-code:17-192",
+      "row_index": 2311
+    },
+    "§ 17-194": {
+      "shard": "shards/0-0-0-27388.json",
+      "id": "nyc-administrative-code:17-194",
+      "row_index": 2313
+    },
+    "§ 17-194.1": {
+      "shard": "shards/0-0-0-27388.json",
+      "id": "nyc-administrative-code:17-194.1",
+      "row_index": 2314
+    },
+    "§ 17-197": {
+      "shard": "shards/0-0-0-27388.json",
+      "id": "nyc-administrative-code:17-197",
+      "row_index": 2318
+    },
+    "§ 17-198": {
+      "shard": "shards/0-0-0-27388.json",
+      "id": "nyc-administrative-code:17-198",
+      "row_index": 2320
+    },
+    "§ 17-199": {
+      "shard": "shards/0-0-0-27388.json",
+      "id": "nyc-administrative-code:17-199",
+      "row_index": 2321
+    },
+    "§ 17-199.1": {
+      "shard": "shards/0-0-0-27388.json",
+      "id": "nyc-administrative-code:17-199.1",
+      "row_index": 2322
+    },
+    "§ 17-199.11": {
+      "shard": "shards/0-0-0-27388.json",
+      "id": "nyc-administrative-code:17-199.11",
+      "row_index": 2338
+    },
+    "§ 17-199.12": {
+      "shard": "shards/0-0-0-27388.json",
+      "id": "nyc-administrative-code:17-199.12",
+      "row_index": 2339
+    },
+    "§ 17-199.14": {
+      "shard": "shards/0-0-0-27388.json",
+      "id": "nyc-administrative-code:17-199.14",
+      "row_index": 2342
+    },
+    "§ 17-199.19": {
+      "shard": "shards/0-0-0-27388.json",
+      "id": "nyc-administrative-code:17-199.19",
+      "row_index": 2347
+    },
+    "§ 17-199.21": {
+      "shard": "shards/0-0-0-27388.json",
+      "id": "nyc-administrative-code:17-199.21",
+      "row_index": 2349
+    },
+    "§ 17-199.23": {
+      "shard": "shards/0-0-0-27388.json",
+      "id": "nyc-administrative-code:17-199.23",
+      "row_index": 2352
+    },
+    "§ 17-199.25": {
+      "shard": "shards/0-0-0-27388.json",
+      "id": "nyc-administrative-code:17-199.25",
+      "row_index": 2354
+    },
+    "§ 17-199.3": {
+      "shard": "shards/0-0-0-27388.json",
+      "id": "nyc-administrative-code:17-199.3",
+      "row_index": 2325
+    },
+    "§ 17-199.3.1": {
+      "shard": "shards/0-0-0-27388.json",
+      "id": "nyc-administrative-code:17-199.3.1",
+      "row_index": 2326
+    },
+    "§ 17-199.3.2": {
+      "shard": "shards/0-0-0-27388.json",
+      "id": "nyc-administrative-code:17-199.3.2",
+      "row_index": 2327
+    },
+    "§ 17-199.31": {
+      "shard": "shards/0-0-0-27388.json",
+      "id": "nyc-administrative-code:17-199.31",
+      "row_index": 2360
+    },
+    "§ 17-199.6": {
+      "shard": "shards/0-0-0-27388.json",
+      "id": "nyc-administrative-code:17-199.6",
+      "row_index": 2333
+    },
+    "§ 17-199.7": {
+      "shard": "shards/0-0-0-27388.json",
+      "id": "nyc-administrative-code:17-199.7",
+      "row_index": 2334
+    },
+    "§ 17-199.9": {
+      "shard": "shards/0-0-0-27388.json",
+      "id": "nyc-administrative-code:17-199.9",
+      "row_index": 2336
+    },
+    "§ 17-2003": {
+      "shard": "shards/0-0-0-29900.json",
+      "id": "nyc-administrative-code:17-2003",
+      "row_index": 2502
+    },
+    "§ 17-306": {
+      "shard": "shards/0-0-0-28228.json",
+      "id": "nyc-administrative-code:17-306",
+      "row_index": 2367
+    },
+    "§ 17-307": {
+      "shard": "shards/0-0-0-28228.json",
+      "id": "nyc-administrative-code:17-307",
+      "row_index": 2368
+    },
+    "§ 17-307.1": {
+      "shard": "shards/0-0-0-28228.json",
+      "id": "nyc-administrative-code:17-307.1",
+      "row_index": 2369
+    },
+    "§ 17-311": {
+      "shard": "shards/0-0-0-28228.json",
+      "id": "nyc-administrative-code:17-311",
+      "row_index": 2374
+    },
+    "§ 17-325": {
+      "shard": "shards/0-0-0-28228.json",
+      "id": "nyc-administrative-code:17-325",
+      "row_index": 2391
+    },
+    "§ 17-329": {
+      "shard": "shards/0-0-0-28228.json",
+      "id": "nyc-administrative-code:17-329",
+      "row_index": 2398
+    },
+    "§ 17-330": {
+      "shard": "shards/0-0-0-28228.json",
+      "id": "nyc-administrative-code:17-330",
+      "row_index": 2399
+    },
+    "§ 17-381": {
+      "shard": "shards/0-0-0-28228.json",
+      "id": "nyc-administrative-code:17-381",
+      "row_index": 2447
+    },
+    "§ 17-506": {
+      "shard": "shards/0-0-0-28815.json",
+      "id": "nyc-administrative-code:17-506",
+      "row_index": 2455
+    },
+    "§ 17-508": {
+      "shard": "shards/0-0-0-28815.json",
+      "id": "nyc-administrative-code:17-508",
+      "row_index": 2458
+    },
+    "§ 17-513.4": {
+      "shard": "shards/0-0-0-28815.json",
+      "id": "nyc-administrative-code:17-513.4",
+      "row_index": 2467
+    },
+    "§ 17-911": {
+      "shard": "shards/0-0-0-114154.json",
+      "id": "nyc-administrative-code:17-911",
+      "row_index": 4730
+    },
+    "§ 17-912": {
+      "shard": "shards/0-0-0-114154.json",
+      "id": "nyc-administrative-code:17-912",
+      "row_index": 4731
+    },
+    "§ 17-921": {
+      "shard": "shards/0-0-0-114154.json",
+      "id": "nyc-administrative-code:17-921",
+      "row_index": 4737
+    },
+    "§ 17-922": {
+      "shard": "shards/0-0-0-114154.json",
+      "id": "nyc-administrative-code:17-922",
+      "row_index": 4738
+    },
+    "§ 17-923": {
+      "shard": "shards/0-0-0-114154.json",
+      "id": "nyc-administrative-code:17-923",
+      "row_index": 4739
+    },
+    "§ 17-924": {
+      "shard": "shards/0-0-0-114154.json",
+      "id": "nyc-administrative-code:17-924",
+      "row_index": 4740
+    },
+    "§ 18-107": {
+      "shard": "shards/0-0-0-29901.json",
+      "id": "nyc-administrative-code:18-107",
+      "row_index": 2511
+    },
+    "§ 18-134": {
+      "shard": "shards/0-0-0-29901.json",
+      "id": "nyc-administrative-code:18-134",
+      "row_index": 2542
+    },
+    "§ 18-142": {
+      "shard": "shards/0-0-0-29901.json",
+      "id": "nyc-administrative-code:18-142",
+      "row_index": 2550
+    },
+    "§ 18-143": {
+      "shard": "shards/0-0-0-29901.json",
+      "id": "nyc-administrative-code:18-143",
+      "row_index": 2551
+    },
+    "§ 18-146": {
+      "shard": "shards/0-0-0-29901.json",
+      "id": "nyc-administrative-code:18-146",
+      "row_index": 2555
+    },
+    "§ 18-148": {
+      "shard": "shards/0-0-0-29901.json",
+      "id": "nyc-administrative-code:18-148",
+      "row_index": 2557
+    },
+    "§ 18-149": {
+      "shard": "shards/0-0-0-29901.json",
+      "id": "nyc-administrative-code:18-149",
+      "row_index": 2559
+    },
+    "§ 18-150": {
+      "shard": "shards/0-0-0-29901.json",
+      "id": "nyc-administrative-code:18-150",
+      "row_index": 2560
+    },
+    "§ 18-156": {
+      "shard": "shards/0-0-0-29901.json",
+      "id": "nyc-administrative-code:18-156",
+      "row_index": 2566
+    },
+    "§ 18-158": {
+      "shard": "shards/0-0-0-29901.json",
+      "id": "nyc-administrative-code:18-158",
+      "row_index": 2568
+    },
+    "§ 18-159": {
+      "shard": "shards/0-0-0-29901.json",
+      "id": "nyc-administrative-code:18-159",
+      "row_index": 2569
+    },
+    "§ 18-160": {
+      "shard": "shards/0-0-0-29901.json",
+      "id": "nyc-administrative-code:18-160",
+      "row_index": 2570
+    },
+    "§ 18-165": {
+      "shard": "shards/0-0-0-29901.json",
+      "id": "nyc-administrative-code:18-165",
+      "row_index": 2575
+    },
+    "§ 18-166": {
+      "shard": "shards/0-0-0-29901.json",
+      "id": "nyc-administrative-code:18-166",
+      "row_index": 2576
+    },
+    "§ 18-169": {
+      "shard": "shards/0-0-0-29901.json",
+      "id": "nyc-administrative-code:18-169",
+      "row_index": 2579
+    },
+    "§ 19-101.2": {
+      "shard": "shards/0-0-0-30397.json",
+      "id": "nyc-administrative-code:19-101.2",
+      "row_index": 2583
+    },
+    "§ 19-101.6": {
+      "shard": "shards/0-0-0-30397.json",
+      "id": "nyc-administrative-code:19-101.6",
+      "row_index": 2587
+    },
+    "§ 19-107.1": {
+      "shard": "shards/0-0-0-30397.json",
+      "id": "nyc-administrative-code:19-107.1",
+      "row_index": 2594
+    },
+    "§ 19-144": {
+      "shard": "shards/0-0-0-30397.json",
+      "id": "nyc-administrative-code:19-144",
+      "row_index": 2634
+    },
+    "§ 19-152": {
+      "shard": "shards/0-0-0-30397.json",
+      "id": "nyc-administrative-code:19-152",
+      "row_index": 2642
+    },
+    "§ 19-154.1": {
+      "shard": "shards/0-0-0-30397.json",
+      "id": "nyc-administrative-code:19-154.1",
+      "row_index": 2647
+    },
+    "§ 19-156": {
+      "shard": "shards/0-0-0-30397.json",
+      "id": "nyc-administrative-code:19-156",
+      "row_index": 2649
+    },
+    "§ 19-157": {
+      "shard": "shards/0-0-0-30397.json",
+      "id": "nyc-administrative-code:19-157",
+      "row_index": 2650
+    },
+    "§ 19-157.1": {
+      "shard": "shards/0-0-0-30397.json",
+      "id": "nyc-administrative-code:19-157.1",
+      "row_index": 2651
+    },
+    "§ 19-158": {
+      "shard": "shards/0-0-0-30397.json",
+      "id": "nyc-administrative-code:19-158",
+      "row_index": 2652
+    },
+    "§ 19-159.6": {
+      "shard": "shards/0-0-0-30397.json",
+      "id": "nyc-administrative-code:19-159.6",
+      "row_index": 2659
+    },
+    "§ 19-160.2": {
+      "shard": "shards/0-0-0-30397.json",
+      "id": "nyc-administrative-code:19-160.2",
+      "row_index": 2665
+    },
+    "§ 19-167": {
+      "shard": "shards/0-0-0-30397.json",
+      "id": "nyc-administrative-code:19-167",
+      "row_index": 2685
+    },
+    "§ 19-175.2": {
+      "shard": "shards/0-0-0-30397.json",
+      "id": "nyc-administrative-code:19-175.2",
+      "row_index": 2706
+    },
+    "§ 19-175.5": {
+      "shard": "shards/0-0-0-30397.json",
+      "id": "nyc-administrative-code:19-175.5",
+      "row_index": 2709
+    },
+    "§ 19-175.6": {
+      "shard": "shards/0-0-0-30397.json",
+      "id": "nyc-administrative-code:19-175.6",
+      "row_index": 2710
+    },
+    "§ 19-175.8": {
+      "shard": "shards/0-0-0-30397.json",
+      "id": "nyc-administrative-code:19-175.8",
+      "row_index": 2712
+    },
+    "§ 19-175.9": {
+      "shard": "shards/0-0-0-30397.json",
+      "id": "nyc-administrative-code:19-175.9",
+      "row_index": 2713
+    },
+    "§ 19-176.3": {
+      "shard": "shards/0-0-0-30397.json",
+      "id": "nyc-administrative-code:19-176.3",
+      "row_index": 2718
+    },
+    "§ 19-182.3": {
+      "shard": "shards/0-0-0-30397.json",
+      "id": "nyc-administrative-code:19-182.3",
+      "row_index": 2729
+    },
+    "§ 19-185.1": {
+      "shard": "shards/0-0-0-30397.json",
+      "id": "nyc-administrative-code:19-185.1",
+      "row_index": 2734
+    },
+    "§ 19-187": {
+      "shard": "shards/0-0-0-30397.json",
+      "id": "nyc-administrative-code:19-187",
+      "row_index": 2736
+    },
+    "§ 19-190": {
+      "shard": "shards/0-0-0-30397.json",
+      "id": "nyc-administrative-code:19-190",
+      "row_index": 2743
+    },
+    "§ 19-191": {
+      "shard": "shards/0-0-0-30397.json",
+      "id": "nyc-administrative-code:19-191",
+      "row_index": 2744
+    },
+    "§ 19-197": {
+      "shard": "shards/0-0-0-30397.json",
+      "id": "nyc-administrative-code:19-197",
+      "row_index": 2752
+    },
+    "§ 19-216": {
+      "shard": "shards/0-0-0-128050.json",
+      "id": "nyc-administrative-code:19-216",
+      "row_index": 4767
+    },
+    "§ 19-504.2": {
+      "shard": "shards/0-0-0-31545.json",
+      "id": "nyc-administrative-code:19-504.2",
+      "row_index": 2771
+    },
+    "§ 19-505": {
+      "shard": "shards/0-0-0-31545.json",
+      "id": "nyc-administrative-code:19-505",
+      "row_index": 2774
+    },
+    "§ 19-507.1": {
+      "shard": "shards/0-0-0-31545.json",
+      "id": "nyc-administrative-code:19-507.1",
+      "row_index": 2778
+    },
+    "§ 19-507.2": {
+      "shard": "shards/0-0-0-31545.json",
+      "id": "nyc-administrative-code:19-507.2",
+      "row_index": 2779
+    },
+    "§ 19-512": {
+      "shard": "shards/0-0-0-31545.json",
+      "id": "nyc-administrative-code:19-512",
+      "row_index": 2786
+    },
+    "§ 19-515": {
+      "shard": "shards/0-0-0-31545.json",
+      "id": "nyc-administrative-code:19-515",
+      "row_index": 2790
+    },
+    "§ 19-540": {
+      "shard": "shards/0-0-0-31545.json",
+      "id": "nyc-administrative-code:19-540",
+      "row_index": 2821
+    },
+    "§ 19-544": {
+      "shard": "shards/0-0-0-31545.json",
+      "id": "nyc-administrative-code:19-544",
+      "row_index": 2825
+    },
+    "§ 19-548": {
+      "shard": "shards/0-0-0-31545.json",
+      "id": "nyc-administrative-code:19-548",
+      "row_index": 2829
+    },
+    "§ 19-549": {
+      "shard": "shards/0-0-0-31545.json",
+      "id": "nyc-administrative-code:19-549",
+      "row_index": 2830
+    },
+    "§ 19-554": {
+      "shard": "shards/0-0-0-31545.json",
+      "id": "nyc-administrative-code:19-554",
+      "row_index": 2835
+    },
+    "§ 19-555": {
+      "shard": "shards/0-0-0-31545.json",
+      "id": "nyc-administrative-code:19-555",
+      "row_index": 2836
+    },
+    "§ 19-557": {
+      "shard": "shards/0-0-0-31545.json",
+      "id": "nyc-administrative-code:19-557",
+      "row_index": 2838
+    },
+    "§ 19-801": {
+      "shard": "shards/0-0-0-209497.json",
+      "id": "nyc-administrative-code:19-801",
+      "row_index": 6350
+    },
+    "§ 20-1203": {
+      "shard": "shards/0-0-0-245232.json",
+      "id": "nyc-administrative-code:20-1203",
+      "row_index": 8396
+    },
+    "§ 20-1204": {
+      "shard": "shards/0-0-0-245232.json",
+      "id": "nyc-administrative-code:20-1204",
+      "row_index": 8397
+    },
+    "§ 20-1206": {
+      "shard": "shards/0-0-0-245232.json",
+      "id": "nyc-administrative-code:20-1206",
+      "row_index": 8399
+    },
+    "§ 20-1208": {
+      "shard": "shards/0-0-0-245232.json",
+      "id": "nyc-administrative-code:20-1208",
+      "row_index": 8401
+    },
+    "§ 20-1212": {
+      "shard": "shards/0-0-0-245232.json",
+      "id": "nyc-administrative-code:20-1212",
+      "row_index": 8405
+    },
+    "§ 20-1264": {
+      "shard": "shards/0-0-0-245232.json",
+      "id": "nyc-administrative-code:20-1264",
+      "row_index": 8416
+    },
+    "§ 20-1283": {
+      "shard": "shards/0-0-0-245232.json",
+      "id": "nyc-administrative-code:20-1283",
+      "row_index": 8424
+    },
+    "§ 20-1284": {
+      "shard": "shards/0-0-0-245232.json",
+      "id": "nyc-administrative-code:20-1284",
+      "row_index": 8425
+    },
+    "§ 20-1285": {
+      "shard": "shards/0-0-0-245232.json",
+      "id": "nyc-administrative-code:20-1285",
+      "row_index": 8426
+    },
+    "§ 20-1301": {
+      "shard": "shards/0-0-0-240033.json",
+      "id": "nyc-administrative-code:20-1301",
+      "row_index": 8316
+    },
+    "§ 20-1402": {
+      "shard": "shards/0-0-0-129184.json",
+      "id": "nyc-administrative-code:20-1402",
+      "row_index": 4881
+    },
+    "§ 20-1404": {
+      "shard": "shards/0-0-0-129184.json",
+      "id": "nyc-administrative-code:20-1404",
+      "row_index": 4883
+    },
+    "§ 20-1406": {
+      "shard": "shards/0-0-0-129184.json",
+      "id": "nyc-administrative-code:20-1406",
+      "row_index": 4885
+    },
+    "§ 20-1414": {
+      "shard": "shards/0-0-0-129184.json",
+      "id": "nyc-administrative-code:20-1414",
+      "row_index": 4893
+    },
+    "§ 20-1415": {
+      "shard": "shards/0-0-0-129184.json",
+      "id": "nyc-administrative-code:20-1415",
+      "row_index": 4894
+    },
+    "§ 20-1512": {
+      "shard": "shards/0-0-0-134947.json",
+      "id": "nyc-administrative-code:20-1512",
+      "row_index": 5266
+    },
+    "§ 20-202": {
+      "shard": "shards/0-0-0-135587.json",
+      "id": "nyc-administrative-code:20-202",
+      "row_index": 5291
+    },
+    "§ 20-227.2": {
+      "shard": "shards/0-0-0-135587.json",
+      "id": "nyc-administrative-code:20-227.2",
+      "row_index": 5316
+    },
+    "§ 20-293": {
+      "shard": "shards/0-0-0-135587.json",
+      "id": "nyc-administrative-code:20-293",
+      "row_index": 5400
+    },
+    "§ 20-297.3": {
+      "shard": "shards/0-0-0-135587.json",
+      "id": "nyc-administrative-code:20-297.3",
+      "row_index": 5407
+    },
+    "§ 20-375": {
+      "shard": "shards/0-0-0-135587.json",
+      "id": "nyc-administrative-code:20-375",
+      "row_index": 5491
+    },
+    "§ 20-379": {
+      "shard": "shards/0-0-0-135587.json",
+      "id": "nyc-administrative-code:20-379",
+      "row_index": 5498
+    },
+    "§ 20-383": {
+      "shard": "shards/0-0-0-135587.json",
+      "id": "nyc-administrative-code:20-383",
+      "row_index": 5504
+    },
+    "§ 20-454": {
+      "shard": "shards/0-0-0-135587.json",
+      "id": "nyc-administrative-code:20-454",
+      "row_index": 5587
+    },
+    "§ 20-519": {
+      "shard": "shards/0-0-0-135587.json",
+      "id": "nyc-administrative-code:20-519",
+      "row_index": 5672
+    },
+    "§ 20-541": {
+      "shard": "shards/0-0-0-135587.json",
+      "id": "nyc-administrative-code:20-541",
+      "row_index": 5696
+    },
+    "§ 20-544": {
+      "shard": "shards/0-0-0-135587.json",
+      "id": "nyc-administrative-code:20-544",
+      "row_index": 5699
+    },
+    "§ 20-545": {
+      "shard": "shards/0-0-0-135587.json",
+      "id": "nyc-administrative-code:20-545",
+      "row_index": 5700
+    },
+    "§ 20-561": {
+      "shard": "shards/0-0-0-135587.json",
+      "id": "nyc-administrative-code:20-561",
+      "row_index": 5713
+    },
+    "§ 20-562": {
+      "shard": "shards/0-0-0-135587.json",
+      "id": "nyc-administrative-code:20-562",
+      "row_index": 5714
+    },
+    "§ 20-563.3": {
+      "shard": "shards/0-0-0-135587.json",
+      "id": "nyc-administrative-code:20-563.3",
+      "row_index": 5718
+    },
+    "§ 20-565.1": {
+      "shard": "shards/0-0-0-135587.json",
+      "id": "nyc-administrative-code:20-565.1",
+      "row_index": 5737
+    },
+    "§ 20-565.2": {
+      "shard": "shards/0-0-0-135587.json",
+      "id": "nyc-administrative-code:20-565.2",
+      "row_index": 5738
+    },
+    "§ 20-565.3": {
+      "shard": "shards/0-0-0-135587.json",
+      "id": "nyc-administrative-code:20-565.3",
+      "row_index": 5739
+    },
+    "§ 20-565.5": {
+      "shard": "shards/0-0-0-135587.json",
+      "id": "nyc-administrative-code:20-565.5",
+      "row_index": 5741
+    },
+    "§ 20-706.3": {
+      "shard": "shards/0-0-0-234799.json",
+      "id": "nyc-administrative-code:20-706.3",
+      "row_index": 7656
+    },
+    "§ 20-706.4": {
+      "shard": "shards/0-0-0-234799.json",
+      "id": "nyc-administrative-code:20-706.4",
+      "row_index": 7657
+    },
+    "§ 20-706.6": {
+      "shard": "shards/0-0-0-234799.json",
+      "id": "nyc-administrative-code:20-706.6",
+      "row_index": 7659
+    },
+    "§ 20-708.1": {
+      "shard": "shards/0-0-0-234799.json",
+      "id": "nyc-administrative-code:20-708.1",
+      "row_index": 7663
+    },
+    "§ 20-847.1": {
+      "shard": "shards/0-0-0-234799.json",
+      "id": "nyc-administrative-code:20-847.1",
+      "row_index": 7780
+    },
+    "§ 20-848": {
+      "shard": "shards/0-0-0-234799.json",
+      "id": "nyc-administrative-code:20-848",
+      "row_index": 7783
+    },
+    "§ 20-9002": {
+      "shard": "shards/0-0-0-215359.json",
+      "id": "nyc-administrative-code:20-9002",
+      "row_index": 6441
+    },
+    "§ 20-912": {
+      "shard": "shards/0-0-0-207240.json",
+      "id": "nyc-administrative-code:20-912",
+      "row_index": 6263
+    },
+    "§ 20-919": {
+      "shard": "shards/0-0-0-207240.json",
+      "id": "nyc-administrative-code:20-919",
+      "row_index": 6271
+    },
+    "§ 20-924": {
+      "shard": "shards/0-0-0-207240.json",
+      "id": "nyc-administrative-code:20-924",
+      "row_index": 6277
+    },
+    "§ 20-924.2": {
+      "shard": "shards/0-0-0-207240.json",
+      "id": "nyc-administrative-code:20-924.2",
+      "row_index": 6279
+    },
+    "§ 21-1000": {
+      "shard": "shards/0-0-0-202058.json",
+      "id": "nyc-administrative-code:21-1000",
+      "row_index": 6203
+    },
+    "§ 21-1001": {
+      "shard": "shards/0-0-0-114206.json",
+      "id": "nyc-administrative-code:21-1001",
+      "row_index": 4741
+    },
+    "§ 21-1003": {
+      "shard": "shards/0-0-0-236854.json",
+      "id": "nyc-administrative-code:21-1003",
+      "row_index": 7893
+    },
+    "§ 21-1004": {
+      "shard": "shards/0-0-0-224002.json",
+      "id": "nyc-administrative-code:21-1004",
+      "row_index": 6773
+    },
+    "§ 21-1005": {
+      "shard": "shards/0-0-0-224043.json",
+      "id": "nyc-administrative-code:21-1005",
+      "row_index": 6774
+    },
+    "§ 21-1006": {
+      "shard": "shards/0-0-0-226636.json",
+      "id": "nyc-administrative-code:21-1006",
+      "row_index": 6801
+    },
+    "§ 21-1007": {
+      "shard": "shards/0-0-0-228661.json",
+      "id": "nyc-administrative-code:21-1007",
+      "row_index": 7129
+    },
+    "§ 21-1008": {
+      "shard": "shards/0-0-0-229440.json",
+      "id": "nyc-administrative-code:21-1008",
+      "row_index": 7178
+    },
+    "§ 21-1009": {
+      "shard": "shards/0-0-0-233505.json",
+      "id": "nyc-administrative-code:21-1009",
+      "row_index": 7613
+    },
+    "§ 21-1012": {
+      "shard": "shards/0-0-0-236149.json",
+      "id": "nyc-administrative-code:21-1012",
+      "row_index": 7870
+    },
+    "§ 21-110": {
+      "shard": "shards/0-0-0-36823.json",
+      "id": "nyc-administrative-code:21-110",
+      "row_index": 2854
+    },
+    "§ 21-126": {
+      "shard": "shards/0-0-0-36823.json",
+      "id": "nyc-administrative-code:21-126",
+      "row_index": 2876
+    },
+    "§ 21-127": {
+      "shard": "shards/0-0-0-36823.json",
+      "id": "nyc-administrative-code:21-127",
+      "row_index": 2877
+    },
+    "§ 21-128": {
+      "shard": "shards/0-0-0-36823.json",
+      "id": "nyc-administrative-code:21-128",
+      "row_index": 2878
+    },
+    "§ 21-129.1": {
+      "shard": "shards/0-0-0-36823.json",
+      "id": "nyc-administrative-code:21-129.1",
+      "row_index": 2880
+    },
+    "§ 21-132.1": {
+      "shard": "shards/0-0-0-36823.json",
+      "id": "nyc-administrative-code:21-132.1",
+      "row_index": 2888
+    },
+    "§ 21-136": {
+      "shard": "shards/0-0-0-36823.json",
+      "id": "nyc-administrative-code:21-136",
+      "row_index": 2892
+    },
+    "§ 21-138": {
+      "shard": "shards/0-0-0-36823.json",
+      "id": "nyc-administrative-code:21-138",
+      "row_index": 2894
+    },
+    "§ 21-141.1": {
+      "shard": "shards/0-0-0-36823.json",
+      "id": "nyc-administrative-code:21-141.1",
+      "row_index": 2898
+    },
+    "§ 21-142": {
+      "shard": "shards/0-0-0-36823.json",
+      "id": "nyc-administrative-code:21-142",
+      "row_index": 2899
+    },
+    "§ 21-142.1": {
+      "shard": "shards/0-0-0-36823.json",
+      "id": "nyc-administrative-code:21-142.1",
+      "row_index": 2900
+    },
+    "§ 21-142.3": {
+      "shard": "shards/0-0-0-36823.json",
+      "id": "nyc-administrative-code:21-142.3",
+      "row_index": 2902
+    },
+    "§ 21-142.4": {
+      "shard": "shards/0-0-0-36823.json",
+      "id": "nyc-administrative-code:21-142.4",
+      "row_index": 2903
+    },
+    "§ 21-142.5": {
+      "shard": "shards/0-0-0-36823.json",
+      "id": "nyc-administrative-code:21-142.5",
+      "row_index": 2904
+    },
+    "§ 21-144": {
+      "shard": "shards/0-0-0-36823.json",
+      "id": "nyc-administrative-code:21-144",
+      "row_index": 2906
+    },
+    "§ 21-145": {
+      "shard": "shards/0-0-0-36823.json",
+      "id": "nyc-administrative-code:21-145",
+      "row_index": 2907
+    },
+    "§ 21-145.1": {
+      "shard": "shards/0-0-0-36823.json",
+      "id": "nyc-administrative-code:21-145.1",
+      "row_index": 2908
+    },
+    "§ 21-148": {
+      "shard": "shards/0-0-0-36823.json",
+      "id": "nyc-administrative-code:21-148",
+      "row_index": 2914
+    },
+    "§ 21-150": {
+      "shard": "shards/0-0-0-36823.json",
+      "id": "nyc-administrative-code:21-150",
+      "row_index": 2917
+    },
+    "§ 21-151": {
+      "shard": "shards/0-0-0-36823.json",
+      "id": "nyc-administrative-code:21-151",
+      "row_index": 2918
+    },
+    "§ 21-153": {
+      "shard": "shards/0-0-0-36823.json",
+      "id": "nyc-administrative-code:21-153",
+      "row_index": 2920
+    },
+    "§ 21-154": {
+      "shard": "shards/0-0-0-36823.json",
+      "id": "nyc-administrative-code:21-154",
+      "row_index": 2921
+    },
+    "§ 21-204.1": {
+      "shard": "shards/0-0-0-210928.json",
+      "id": "nyc-administrative-code:21-204.1",
+      "row_index": 6370
+    },
+    "§ 21-206": {
+      "shard": "shards/0-0-0-210928.json",
+      "id": "nyc-administrative-code:21-206",
+      "row_index": 6373
+    },
+    "§ 21-207": {
+      "shard": "shards/0-0-0-210928.json",
+      "id": "nyc-administrative-code:21-207",
+      "row_index": 6374
+    },
+    "§ 21-208": {
+      "shard": "shards/0-0-0-210928.json",
+      "id": "nyc-administrative-code:21-208",
+      "row_index": 6375
+    },
+    "§ 21-210": {
+      "shard": "shards/0-0-0-210928.json",
+      "id": "nyc-administrative-code:21-210",
+      "row_index": 6377
+    },
+    "§ 21-218": {
+      "shard": "shards/0-0-0-210928.json",
+      "id": "nyc-administrative-code:21-218",
+      "row_index": 6385
+    },
+    "§ 21-306": {
+      "shard": "shards/0-0-0-246557.json",
+      "id": "nyc-administrative-code:21-306",
+      "row_index": 8564
+    },
+    "§ 21-307": {
+      "shard": "shards/0-0-0-246557.json",
+      "id": "nyc-administrative-code:21-307",
+      "row_index": 8565
+    },
+    "§ 21-316": {
+      "shard": "shards/0-0-0-246557.json",
+      "id": "nyc-administrative-code:21-316",
+      "row_index": 8576
+    },
+    "§ 21-317": {
+      "shard": "shards/0-0-0-246557.json",
+      "id": "nyc-administrative-code:21-317",
+      "row_index": 8577
+    },
+    "§ 21-323": {
+      "shard": "shards/0-0-0-246557.json",
+      "id": "nyc-administrative-code:21-323",
+      "row_index": 8583
+    },
+    "§ 21-324": {
+      "shard": "shards/0-0-0-246557.json",
+      "id": "nyc-administrative-code:21-324",
+      "row_index": 8584
+    },
+    "§ 21-328": {
+      "shard": "shards/0-0-0-246557.json",
+      "id": "nyc-administrative-code:21-328",
+      "row_index": 8590
+    },
+    "§ 21-329": {
+      "shard": "shards/0-0-0-246557.json",
+      "id": "nyc-administrative-code:21-329",
+      "row_index": 8591
+    },
+    "§ 21-335": {
+      "shard": "shards/0-0-0-246557.json",
+      "id": "nyc-administrative-code:21-335",
+      "row_index": 8597
+    },
+    "§ 21-404": {
+      "shard": "shards/0-0-0-245631.json",
+      "id": "nyc-administrative-code:21-404",
+      "row_index": 8538
+    },
+    "§ 21-406": {
+      "shard": "shards/0-0-0-245631.json",
+      "id": "nyc-administrative-code:21-406",
+      "row_index": 8540
+    },
+    "§ 21-414": {
+      "shard": "shards/0-0-0-245631.json",
+      "id": "nyc-administrative-code:21-414",
+      "row_index": 8548
+    },
+    "§ 21-902": {
+      "shard": "shards/0-0-0-209312.json",
+      "id": "nyc-administrative-code:21-902",
+      "row_index": 6312
+    },
+    "§ 21-902.1": {
+      "shard": "shards/0-0-0-209312.json",
+      "id": "nyc-administrative-code:21-902.1",
+      "row_index": 6313
+    },
+    "§ 21-905": {
+      "shard": "shards/0-0-0-209312.json",
+      "id": "nyc-administrative-code:21-905",
+      "row_index": 6317
+    },
+    "§ 21-906": {
+      "shard": "shards/0-0-0-209312.json",
+      "id": "nyc-administrative-code:21-906",
+      "row_index": 6318
+    },
+    "§ 21-907": {
+      "shard": "shards/0-0-0-209312.json",
+      "id": "nyc-administrative-code:21-907",
+      "row_index": 6319
+    },
+    "§ 21-907.1": {
+      "shard": "shards/0-0-0-209312.json",
+      "id": "nyc-administrative-code:21-907.1",
+      "row_index": 6320
+    },
+    "§ 21-908": {
+      "shard": "shards/0-0-0-209312.json",
+      "id": "nyc-administrative-code:21-908",
+      "row_index": 6321
+    },
+    "§ 21-909": {
+      "shard": "shards/0-0-0-209312.json",
+      "id": "nyc-administrative-code:21-909",
+      "row_index": 6322
+    },
+    "§ 21-910": {
+      "shard": "shards/0-0-0-209312.json",
+      "id": "nyc-administrative-code:21-910",
+      "row_index": 6323
+    },
+    "§ 21-911": {
+      "shard": "shards/0-0-0-209312.json",
+      "id": "nyc-administrative-code:21-911",
+      "row_index": 6324
+    },
+    "§ 21-919": {
+      "shard": "shards/0-0-0-209312.json",
+      "id": "nyc-administrative-code:21-919",
+      "row_index": 6332
+    },
+    "§ 21-922": {
+      "shard": "shards/0-0-0-209312.json",
+      "id": "nyc-administrative-code:21-922",
+      "row_index": 6335
+    },
+    "§ 21-925": {
+      "shard": "shards/0-0-0-209312.json",
+      "id": "nyc-administrative-code:21-925",
+      "row_index": 6339
+    },
+    "§ 21-926": {
+      "shard": "shards/0-0-0-209312.json",
+      "id": "nyc-administrative-code:21-926",
+      "row_index": 6341
+    },
+    "§ 21-951": {
+      "shard": "shards/0-0-0-130204.json",
+      "id": "nyc-administrative-code:21-951",
+      "row_index": 5053
+    },
+    "§ 21-952": {
+      "shard": "shards/0-0-0-38496.json",
+      "id": "nyc-administrative-code:21-952",
+      "row_index": 2937
+    },
+    "§ 21-955": {
+      "shard": "shards/0-0-0-130193.json",
+      "id": "nyc-administrative-code:21-955",
+      "row_index": 5052
+    },
+    "§ 21-956": {
+      "shard": "shards/0-0-0-130205.json",
+      "id": "nyc-administrative-code:21-956",
+      "row_index": 5054
+    },
+    "§ 21-957": {
+      "shard": "shards/0-0-0-130205.json",
+      "id": "nyc-administrative-code:21-957",
+      "row_index": 5055
+    },
+    "§ 21-958": {
+      "shard": "shards/0-0-0-130205.json",
+      "id": "nyc-administrative-code:21-958",
+      "row_index": 5058
+    },
+    "§ 21-960": {
+      "shard": "shards/0-0-0-38635.json",
+      "id": "nyc-administrative-code:21-960",
+      "row_index": 2939
+    },
+    "§ 21-965": {
+      "shard": "shards/0-0-0-38655.json",
+      "id": "nyc-administrative-code:21-965",
+      "row_index": 2940
+    },
+    "§ 21-966": {
+      "shard": "shards/0-0-0-38655.json",
+      "id": "nyc-administrative-code:21-966",
+      "row_index": 2941
+    },
+    "§ 21-968.1": {
+      "shard": "shards/0-0-0-38655.json",
+      "id": "nyc-administrative-code:21-968.1",
+      "row_index": 2945
+    },
+    "§ 21-969": {
+      "shard": "shards/0-0-0-38655.json",
+      "id": "nyc-administrative-code:21-969",
+      "row_index": 2946
+    },
+    "§ 21-969.1": {
+      "shard": "shards/0-0-0-38655.json",
+      "id": "nyc-administrative-code:21-969.1",
+      "row_index": 2947
+    },
+    "§ 21-971": {
+      "shard": "shards/0-0-0-245604.json",
+      "id": "nyc-administrative-code:21-971",
+      "row_index": 8534
+    },
+    "§ 21-973": {
+      "shard": "shards/0-0-0-130029.json",
+      "id": "nyc-administrative-code:21-973",
+      "row_index": 5037
+    },
+    "§ 21-974": {
+      "shard": "shards/0-0-0-129163.json",
+      "id": "nyc-administrative-code:21-974",
+      "row_index": 4879
+    },
+    "§ 21-975": {
+      "shard": "shards/0-0-0-38770.json",
+      "id": "nyc-administrative-code:21-975",
+      "row_index": 2950
+    },
+    "§ 21-979.1": {
+      "shard": "shards/0-0-0-38830.json",
+      "id": "nyc-administrative-code:21-979.1",
+      "row_index": 2954
+    },
+    "§ 21-986": {
+      "shard": "shards/0-0-0-115138.json",
+      "id": "nyc-administrative-code:21-986",
+      "row_index": 4750
+    },
+    "§ 21-988": {
+      "shard": "shards/0-0-0-38936.json",
+      "id": "nyc-administrative-code:21-988",
+      "row_index": 2959
+    },
+    "§ 21-992": {
+      "shard": "shards/0-0-0-129003.json",
+      "id": "nyc-administrative-code:21-992",
+      "row_index": 4871
+    },
+    "§ 21-993": {
+      "shard": "shards/0-0-0-39004.json",
+      "id": "nyc-administrative-code:21-993",
+      "row_index": 2963
+    },
+    "§ 21-998": {
+      "shard": "shards/0-0-0-112723.json",
+      "id": "nyc-administrative-code:21-998",
+      "row_index": 4679
+    },
+    "§ 21-999": {
+      "shard": "shards/0-0-0-128489.json",
+      "id": "nyc-administrative-code:21-999",
+      "row_index": 4802
+    },
+    "§ 22-1002": {
+      "shard": "shards/0-0-0-42569.json",
+      "id": "nyc-administrative-code:22-1002",
+      "row_index": 3091
+    },
+    "§ 22-1003": {
+      "shard": "shards/0-0-0-42569.json",
+      "id": "nyc-administrative-code:22-1003",
+      "row_index": 3092
+    },
+    "§ 22-1006": {
+      "shard": "shards/0-0-0-42569.json",
+      "id": "nyc-administrative-code:22-1006",
+      "row_index": 3095
+    },
+    "§ 22-1007": {
+      "shard": "shards/0-0-0-42569.json",
+      "id": "nyc-administrative-code:22-1007",
+      "row_index": 3096
+    },
+    "§ 22-112": {
+      "shard": "shards/0-0-0-39081.json",
+      "id": "nyc-administrative-code:22-112",
+      "row_index": 2979
+    },
+    "§ 22-1202": {
+      "shard": "shards/0-0-0-42626.json",
+      "id": "nyc-administrative-code:22-1202",
+      "row_index": 3100
+    },
+    "§ 22-1302": {
+      "shard": "shards/0-0-0-131252.json",
+      "id": "nyc-administrative-code:22-1302",
+      "row_index": 5120
+    },
+    "§ 22-822": {
+      "shard": "shards/0-0-0-205631.json",
+      "id": "nyc-administrative-code:22-822",
+      "row_index": 6249
+    },
+    "§ 22-823": {
+      "shard": "shards/0-0-0-205631.json",
+      "id": "nyc-administrative-code:22-823",
+      "row_index": 6250
+    },
+    "§ 22-903": {
+      "shard": "shards/0-0-0-233367.json",
+      "id": "nyc-administrative-code:22-903",
+      "row_index": 7601
+    },
+    "§ 23-304": {
+      "shard": "shards/0-0-0-42650.json",
+      "id": "nyc-administrative-code:23-304",
+      "row_index": 3114
+    },
+    "§ 23-305": {
+      "shard": "shards/0-0-0-42650.json",
+      "id": "nyc-administrative-code:23-305",
+      "row_index": 3115
+    },
+    "§ 23-306": {
+      "shard": "shards/0-0-0-42650.json",
+      "id": "nyc-administrative-code:23-306",
+      "row_index": 3116
+    },
+    "§ 23-308": {
+      "shard": "shards/0-0-0-42650.json",
+      "id": "nyc-administrative-code:23-308",
+      "row_index": 3118
+    },
+    "§ 23-311": {
+      "shard": "shards/0-0-0-42650.json",
+      "id": "nyc-administrative-code:23-311",
+      "row_index": 3121
+    },
+    "§ 23-502": {
+      "shard": "shards/0-0-0-216807.json",
+      "id": "nyc-administrative-code:23-502",
+      "row_index": 6508
+    },
+    "§ 23-801": {
+      "shard": "shards/0-0-0-42808.json",
+      "id": "nyc-administrative-code:23-801",
+      "row_index": 3129
+    },
+    "§ 23-803": {
+      "shard": "shards/0-0-0-42808.json",
+      "id": "nyc-administrative-code:23-803",
+      "row_index": 3131
+    },
+    "§ 23-807": {
+      "shard": "shards/0-0-0-42808.json",
+      "id": "nyc-administrative-code:23-807",
+      "row_index": 3135
+    },
+    "§ 24-107": {
+      "shard": "shards/0-0-0-42985.json",
+      "id": "nyc-administrative-code:24-107",
+      "row_index": 3141
+    },
+    "§ 24-108": {
+      "shard": "shards/0-0-0-42985.json",
+      "id": "nyc-administrative-code:24-108",
+      "row_index": 3142
+    },
+    "§ 24-109": {
+      "shard": "shards/0-0-0-42985.json",
+      "id": "nyc-administrative-code:24-109",
+      "row_index": 3143
+    },
+    "§ 24-110": {
+      "shard": "shards/0-0-0-42985.json",
+      "id": "nyc-administrative-code:24-110",
+      "row_index": 3144
+    },
+    "§ 24-129": {
+      "shard": "shards/0-0-0-42985.json",
+      "id": "nyc-administrative-code:24-129",
+      "row_index": 3164
+    },
+    "§ 24-130": {
+      "shard": "shards/0-0-0-42985.json",
+      "id": "nyc-administrative-code:24-130",
+      "row_index": 3165
+    },
+    "§ 24-132": {
+      "shard": "shards/0-0-0-42985.json",
+      "id": "nyc-administrative-code:24-132",
+      "row_index": 3167
+    },
+    "§ 24-136": {
+      "shard": "shards/0-0-0-42985.json",
+      "id": "nyc-administrative-code:24-136",
+      "row_index": 3171
+    },
+    "§ 24-138": {
+      "shard": "shards/0-0-0-42985.json",
+      "id": "nyc-administrative-code:24-138",
+      "row_index": 3173
+    },
+    "§ 24-163.1": {
+      "shard": "shards/0-0-0-42985.json",
+      "id": "nyc-administrative-code:24-163.1",
+      "row_index": 3209
+    },
+    "§ 24-163.2": {
+      "shard": "shards/0-0-0-42985.json",
+      "id": "nyc-administrative-code:24-163.2",
+      "row_index": 3210
+    },
+    "§ 24-163.9": {
+      "shard": "shards/0-0-0-42985.json",
+      "id": "nyc-administrative-code:24-163.9",
+      "row_index": 3217
+    },
+    "§ 24-182": {
+      "shard": "shards/0-0-0-42985.json",
+      "id": "nyc-administrative-code:24-182",
+      "row_index": 3242
+    },
+    "§ 24-217.2": {
+      "shard": "shards/0-0-0-44060.json",
+      "id": "nyc-administrative-code:24-217.2",
+      "row_index": 3269
+    },
+    "§ 24-219": {
+      "shard": "shards/0-0-0-44060.json",
+      "id": "nyc-administrative-code:24-219",
+      "row_index": 3272
+    },
+    "§ 24-224.1": {
+      "shard": "shards/0-0-0-44060.json",
+      "id": "nyc-administrative-code:24-224.1",
+      "row_index": 3279
+    },
+    "§ 24-309.1": {
+      "shard": "shards/0-0-0-129769.json",
+      "id": "nyc-administrative-code:24-309.1",
+      "row_index": 4975
+    },
+    "§ 24-330": {
+      "shard": "shards/0-0-0-129769.json",
+      "id": "nyc-administrative-code:24-330",
+      "row_index": 4995
+    },
+    "§ 24-367": {
+      "shard": "shards/0-0-0-129769.json",
+      "id": "nyc-administrative-code:24-367",
+      "row_index": 5031
+    },
+    "§ 24-368": {
+      "shard": "shards/0-0-0-129769.json",
+      "id": "nyc-administrative-code:24-368",
+      "row_index": 5032
+    },
+    "§ 24-503": {
+      "shard": "shards/0-0-0-44888.json",
+      "id": "nyc-administrative-code:24-503",
+      "row_index": 3330
+    },
+    "§ 24-503.1": {
+      "shard": "shards/0-0-0-44888.json",
+      "id": "nyc-administrative-code:24-503.1",
+      "row_index": 3331
+    },
+    "§ 24-503.2": {
+      "shard": "shards/0-0-0-44888.json",
+      "id": "nyc-administrative-code:24-503.2",
+      "row_index": 3332
+    },
+    "§ 24-503.3": {
+      "shard": "shards/0-0-0-44888.json",
+      "id": "nyc-administrative-code:24-503.3",
+      "row_index": 3333
+    },
+    "§ 24-524": {
+      "shard": "shards/0-0-0-44888.json",
+      "id": "nyc-administrative-code:24-524",
+      "row_index": 3357
+    },
+    "§ 24-526.1": {
+      "shard": "shards/0-0-0-44888.json",
+      "id": "nyc-administrative-code:24-526.1",
+      "row_index": 3360
+    },
+    "§ 24-527.1": {
+      "shard": "shards/0-0-0-44888.json",
+      "id": "nyc-administrative-code:24-527.1",
+      "row_index": 3362
+    },
+    "§ 24-530": {
+      "shard": "shards/0-0-0-44888.json",
+      "id": "nyc-administrative-code:24-530",
+      "row_index": 3365
+    },
+    "§ 24-531": {
+      "shard": "shards/0-0-0-44888.json",
+      "id": "nyc-administrative-code:24-531",
+      "row_index": 3367
+    },
+    "§ 24-532": {
+      "shard": "shards/0-0-0-44888.json",
+      "id": "nyc-administrative-code:24-532",
+      "row_index": 3368
+    },
+    "§ 24-552": {
+      "shard": "shards/0-0-0-233809.json",
+      "id": "nyc-administrative-code:24-552",
+      "row_index": 7622
+    },
+    "§ 24-553": {
+      "shard": "shards/0-0-0-233809.json",
+      "id": "nyc-administrative-code:24-553",
+      "row_index": 7623
+    },
+    "§ 24-559": {
+      "shard": "shards/0-0-0-233809.json",
+      "id": "nyc-administrative-code:24-559",
+      "row_index": 7629
+    },
+    "§ 24-560": {
+      "shard": "shards/0-0-0-233809.json",
+      "id": "nyc-administrative-code:24-560",
+      "row_index": 7630
+    },
+    "§ 24-581": {
+      "shard": "shards/0-0-0-233809.json",
+      "id": "nyc-administrative-code:24-581",
+      "row_index": 7636
+    },
+    "§ 24-590": {
+      "shard": "shards/0-0-0-233809.json",
+      "id": "nyc-administrative-code:24-590",
+      "row_index": 7645
+    },
+    "§ 24-591": {
+      "shard": "shards/0-0-0-233809.json",
+      "id": "nyc-administrative-code:24-591",
+      "row_index": 7646
+    },
+    "§ 24-809": {
+      "shard": "shards/0-0-0-218116.json",
+      "id": "nyc-administrative-code:24-809",
+      "row_index": 6538
+    },
+    "§ 25-102.2": {
+      "shard": "shards/0-0-0-45639.json",
+      "id": "nyc-administrative-code:25-102.2",
+      "row_index": 3374
+    },
+    "§ 25-114": {
+      "shard": "shards/0-0-0-45639.json",
+      "id": "nyc-administrative-code:25-114",
+      "row_index": 3386
+    },
+    "§ 25-115": {
+      "shard": "shards/0-0-0-45639.json",
+      "id": "nyc-administrative-code:25-115",
+      "row_index": 3387
+    },
+    "§ 25-119": {
+      "shard": "shards/0-0-0-45639.json",
+      "id": "nyc-administrative-code:25-119",
+      "row_index": 3391
+    },
+    "§ 25-303": {
+      "shard": "shards/0-0-0-133896.json",
+      "id": "nyc-administrative-code:25-303",
+      "row_index": 5131
+    },
+    "§ 25-447.3": {
+      "shard": "shards/0-0-0-220219.json",
+      "id": "nyc-administrative-code:25-447.3",
+      "row_index": 6623
+    },
+    "§ 25-460.3": {
+      "shard": "shards/0-0-0-220219.json",
+      "id": "nyc-administrative-code:25-460.3",
+      "row_index": 6651
+    },
+    "§ 25-490": {
+      "shard": "shards/0-0-0-220219.json",
+      "id": "nyc-administrative-code:25-490",
+      "row_index": 6722
+    },
+    "§ 25-492": {
+      "shard": "shards/0-0-0-220219.json",
+      "id": "nyc-administrative-code:25-492",
+      "row_index": 6724
+    },
+    "§ 25-493": {
+      "shard": "shards/0-0-0-220219.json",
+      "id": "nyc-administrative-code:25-493",
+      "row_index": 6725
+    },
+    "§ 25-496": {
+      "shard": "shards/0-0-0-220219.json",
+      "id": "nyc-administrative-code:25-496",
+      "row_index": 6728
+    },
+    "§ 25-703": {
+      "shard": "shards/0-0-0-154647.json",
+      "id": "nyc-administrative-code:25-703",
+      "row_index": 5935
+    },
+    "§ 26-1102": {
+      "shard": "shards/0-0-0-47782.json",
+      "id": "nyc-administrative-code:26-1102",
+      "row_index": 3469
+    },
+    "§ 26-1201": {
+      "shard": "shards/0-0-0-47807.json",
+      "id": "nyc-administrative-code:26-1201",
+      "row_index": 3472
+    },
+    "§ 26-1202": {
+      "shard": "shards/0-0-0-47807.json",
+      "id": "nyc-administrative-code:26-1202",
+      "row_index": 3473
+    },
+    "§ 26-2102": {
+      "shard": "shards/0-0-0-48043.json",
+      "id": "nyc-administrative-code:26-2102",
+      "row_index": 3496
+    },
+    "§ 26-2103": {
+      "shard": "shards/0-0-0-48043.json",
+      "id": "nyc-administrative-code:26-2103",
+      "row_index": 3497
+    },
+    "§ 26-2502": {
+      "shard": "shards/0-0-0-112624.json",
+      "id": "nyc-administrative-code:26-2502",
+      "row_index": 4677
+    },
+    "§ 26-2503": {
+      "shard": "shards/0-0-0-112624.json",
+      "id": "nyc-administrative-code:26-2503",
+      "row_index": 4678
+    },
+    "§ 26-2602": {
+      "shard": "shards/0-0-0-114041.json",
+      "id": "nyc-administrative-code:26-2602",
+      "row_index": 4726
+    },
+    "§ 26-2702": {
+      "shard": "shards/0-0-0-114071.json",
+      "id": "nyc-administrative-code:26-2702",
+      "row_index": 4728
+    },
+    "§ 26-2802": {
+      "shard": "shards/0-0-0-114772.json",
+      "id": "nyc-administrative-code:26-2802",
+      "row_index": 4743
+    },
+    "§ 26-2803": {
+      "shard": "shards/0-0-0-114772.json",
+      "id": "nyc-administrative-code:26-2803",
+      "row_index": 4744
+    },
+    "§ 26-3001": {
+      "shard": "shards/0-0-0-130977.json",
+      "id": "nyc-administrative-code:26-3001",
+      "row_index": 5101
+    },
+    "§ 26-3002": {
+      "shard": "shards/0-0-0-130977.json",
+      "id": "nyc-administrative-code:26-3002",
+      "row_index": 5102
+    },
+    "§ 26-3006": {
+      "shard": "shards/0-0-0-130977.json",
+      "id": "nyc-administrative-code:26-3006",
+      "row_index": 5106
+    },
+    "§ 26-3007": {
+      "shard": "shards/0-0-0-130977.json",
+      "id": "nyc-administrative-code:26-3007",
+      "row_index": 5107
+    },
+    "§ 26-301": {
+      "shard": "shards/0-0-0-46909.json",
+      "id": "nyc-administrative-code:26-301",
+      "row_index": 3417
+    },
+    "§ 26-3010": {
+      "shard": "shards/0-0-0-136419.json",
+      "id": "nyc-administrative-code:26-3010",
+      "row_index": 5792
+    },
+    "§ 26-3014": {
+      "shard": "shards/0-0-0-136419.json",
+      "id": "nyc-administrative-code:26-3014",
+      "row_index": 5796
+    },
+    "§ 26-3016": {
+      "shard": "shards/0-0-0-136419.json",
+      "id": "nyc-administrative-code:26-3016",
+      "row_index": 5798
+    },
+    "§ 26-305": {
+      "shard": "shards/0-0-0-46909.json",
+      "id": "nyc-administrative-code:26-305",
+      "row_index": 3421
+    },
+    "§ 26-306": {
+      "shard": "shards/0-0-0-46909.json",
+      "id": "nyc-administrative-code:26-306",
+      "row_index": 3422
+    },
+    "§ 26-3602": {
+      "shard": "shards/0-0-0-203188.json",
+      "id": "nyc-administrative-code:26-3602",
+      "row_index": 6234
+    },
+    "§ 26-3702": {
+      "shard": "shards/0-0-0-236257.json",
+      "id": "nyc-administrative-code:26-3702",
+      "row_index": 7872
+    },
+    "§ 26-3902": {
+      "shard": "shards/0-0-0-236364.json",
+      "id": "nyc-administrative-code:26-3902",
+      "row_index": 7876
+    },
+    "§ 26-3903": {
+      "shard": "shards/0-0-0-236364.json",
+      "id": "nyc-administrative-code:26-3903",
+      "row_index": 7877
+    },
+    "§ 26-3905": {
+      "shard": "shards/0-0-0-236364.json",
+      "id": "nyc-administrative-code:26-3905",
+      "row_index": 7879
+    },
+    "§ 26-3907": {
+      "shard": "shards/0-0-0-236364.json",
+      "id": "nyc-administrative-code:26-3907",
+      "row_index": 7881
+    },
+    "§ 26-3908": {
+      "shard": "shards/0-0-0-236364.json",
+      "id": "nyc-administrative-code:26-3908",
+      "row_index": 7882
+    },
+    "§ 26-509": {
+      "shard": "shards/0-0-0-201924.json",
+      "id": "nyc-administrative-code:26-509",
+      "row_index": 6186
+    },
+    "§ 26-609": {
+      "shard": "shards/0-0-0-47537.json",
+      "id": "nyc-administrative-code:26-609",
+      "row_index": 3445
+    },
+    "§ 26-618": {
+      "shard": "shards/0-0-0-47537.json",
+      "id": "nyc-administrative-code:26-618",
+      "row_index": 3454
+    },
+    "§ 26-903": {
+      "shard": "shards/0-0-0-209435.json",
+      "id": "nyc-administrative-code:26-903",
+      "row_index": 6346
+    },
+    "§ 27-2018.2": {
+      "shard": "shards/0-0-0-60027.json",
+      "id": "nyc-administrative-code:27-2018.2",
+      "row_index": 4451
+    },
+    "§ 27-2056.13": {
+      "shard": "shards/0-0-0-60027.json",
+      "id": "nyc-administrative-code:27-2056.13",
+      "row_index": 4513
+    },
+    "§ 27-2056.14": {
+      "shard": "shards/0-0-0-60027.json",
+      "id": "nyc-administrative-code:27-2056.14",
+      "row_index": 4514
+    },
+    "§ 27-2056.17": {
+      "shard": "shards/0-0-0-60027.json",
+      "id": "nyc-administrative-code:27-2056.17",
+      "row_index": 4517
+    },
+    "§ 27-2056.7": {
+      "shard": "shards/0-0-0-60027.json",
+      "id": "nyc-administrative-code:27-2056.7",
+      "row_index": 4507
+    },
+    "§ 27-2056.9": {
+      "shard": "shards/0-0-0-60027.json",
+      "id": "nyc-administrative-code:27-2056.9",
+      "row_index": 4509
+    },
+    "§ 27-2089": {
+      "shard": "shards/0-0-0-60027.json",
+      "id": "nyc-administrative-code:27-2089",
+      "row_index": 4555
+    },
+    "§ 27-2093.1": {
+      "shard": "shards/0-0-0-60027.json",
+      "id": "nyc-administrative-code:27-2093.1",
+      "row_index": 4560
+    },
+    "§ 27-2115": {
+      "shard": "shards/0-0-0-60027.json",
+      "id": "nyc-administrative-code:27-2115",
+      "row_index": 4588
+    },
+    "§ 27-2129.1": {
+      "shard": "shards/0-0-0-60027.json",
+      "id": "nyc-administrative-code:27-2129.1",
+      "row_index": 4603
+    },
+    "§ 27-2144": {
+      "shard": "shards/0-0-0-60027.json",
+      "id": "nyc-administrative-code:27-2144",
+      "row_index": 4618
+    },
+    "§ 27-2153": {
+      "shard": "shards/0-0-0-60027.json",
+      "id": "nyc-administrative-code:27-2153",
+      "row_index": 4626
+    },
+    "§ 27-2154": {
+      "shard": "shards/0-0-0-60027.json",
+      "id": "nyc-administrative-code:27-2154",
+      "row_index": 4627
+    },
+    "§ 28-103.1": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-103.1",
+      "row_index": 7928
+    },
+    "§ 28-103.1.1": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-103.1.1",
+      "row_index": 7929
+    },
+    "§ 28-103.11": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-103.11",
+      "row_index": 7943
+    },
+    "§ 28-103.12": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-103.12",
+      "row_index": 7944
+    },
+    "§ 28-103.14": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-103.14",
+      "row_index": 7946
+    },
+    "§ 28-103.14.1": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-103.14.1",
+      "row_index": 7947
+    },
+    "§ 28-103.18": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-103.18",
+      "row_index": 7951
+    },
+    "§ 28-103.18.1": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-103.18.1",
+      "row_index": 7952
+    },
+    "§ 28-103.21": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-103.21",
+      "row_index": 7955
+    },
+    "§ 28-103.22": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-103.22",
+      "row_index": 7957
+    },
+    "§ 28-103.23": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-103.23",
+      "row_index": 7958
+    },
+    "§ 28-103.25": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-103.25",
+      "row_index": 7960
+    },
+    "§ 28-103.26": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-103.26",
+      "row_index": 7961
+    },
+    "§ 28-103.27": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-103.27",
+      "row_index": 7962
+    },
+    "§ 28-103.28": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-103.28",
+      "row_index": 7963
+    },
+    "§ 28-103.29": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-103.29",
+      "row_index": 7964
+    },
+    "§ 28-103.29.1": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-103.29.1",
+      "row_index": 7965
+    },
+    "§ 28-103.30": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-103.30",
+      "row_index": 7966
+    },
+    "§ 28-103.30.5": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-103.30.5",
+      "row_index": 7971
+    },
+    "§ 28-103.31": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-103.31",
+      "row_index": 7972
+    },
+    "§ 28-103.32": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-103.32",
+      "row_index": 7973
+    },
+    "§ 28-103.32.1": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-103.32.1",
+      "row_index": 7974
+    },
+    "§ 28-103.33": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-103.33",
+      "row_index": 7975
+    },
+    "§ 28-103.35": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-103.35",
+      "row_index": 7983
+    },
+    "§ 28-103.36": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-103.36",
+      "row_index": 7984
+    },
+    "§ 28-103.37": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-103.37",
+      "row_index": 7985
+    },
+    "§ 28-104.1": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-104.1",
+      "row_index": 7989
+    },
+    "§ 28-104.2": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-104.2",
+      "row_index": 7991
+    },
+    "§ 28-104.2.1": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-104.2.1",
+      "row_index": 7992
+    },
+    "§ 28-104.2.1.2": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-104.2.1.2",
+      "row_index": 7994
+    },
+    "§ 28-104.2.1.3.2": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-104.2.1.3.2",
+      "row_index": 7997
+    },
+    "§ 28-104.2.1.4": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-104.2.1.4",
+      "row_index": 8001
+    },
+    "§ 28-104.2.1.6": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-104.2.1.6",
+      "row_index": 8003
+    },
+    "§ 28-104.2.8": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-104.2.8",
+      "row_index": 8011
+    },
+    "§ 28-104.9.4": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-104.9.4",
+      "row_index": 8049
+    },
+    "§ 28-105.1.3": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-105.1.3",
+      "row_index": 8063
+    },
+    "§ 28-105.1.4": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-105.1.4",
+      "row_index": 8064
+    },
+    "§ 28-105.1.5": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-105.1.5",
+      "row_index": 8065
+    },
+    "§ 28-105.10.1": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-105.10.1",
+      "row_index": 8094
+    },
+    "§ 28-105.12.11": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-105.12.11",
+      "row_index": 8110
+    },
+    "§ 28-105.12.13": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-105.12.13",
+      "row_index": 8112
+    },
+    "§ 28-106.2.1": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-106.2.1",
+      "row_index": 8117
+    },
+    "§ 28-108.3": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-108.3",
+      "row_index": 8131
+    },
+    "§ 28-109.1": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-109.1",
+      "row_index": 8132
+    },
+    "§ 28-112.13": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-112.13",
+      "row_index": 8184
+    },
+    "§ 28-112.2": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-112.2",
+      "row_index": 8146
+    },
+    "§ 28-116.2.1": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-116.2.1",
+      "row_index": 8225
+    },
+    "§ 28-116.2.1.1": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-116.2.1.1",
+      "row_index": 8226
+    },
+    "§ 28-116.2.4": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-116.2.4",
+      "row_index": 8231
+    },
+    "§ 28-116.2.4.2": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-116.2.4.2",
+      "row_index": 8233
+    },
+    "§ 28-116.7": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-116.7",
+      "row_index": 8244
+    },
+    "§ 28-118.15": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-118.15",
+      "row_index": 8285
+    },
+    "§ 28-118.15.1.1": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-118.15.1.1",
+      "row_index": 8287
+    },
+    "§ 28-118.19.1": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-118.19.1",
+      "row_index": 8296
+    },
+    "§ 28-118.22": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-118.22",
+      "row_index": 8299
+    },
+    "§ 28-120.1": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-120.1",
+      "row_index": 8310
+    },
+    "§ 28-120.1.1": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-120.1.1",
+      "row_index": 8311
+    },
+    "§ 28-120.1.3": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-120.1.3",
+      "row_index": 8313
+    },
+    "§ 28-120.2": {
+      "shard": "shards/0-0-0-237170.json",
+      "id": "nyc-administrative-code:28-120.2",
+      "row_index": 8314
+    },
+    "§ 28-1201.1": {
+      "shard": "shards/0-0-0-236654.json",
+      "id": "nyc-administrative-code:28-1201.1",
+      "row_index": 7883
+    },
+    "§ 28-201.5": {
+      "shard": "shards/0-0-0-157215.json",
+      "id": "nyc-administrative-code:28-201.5",
+      "row_index": 5953
+    },
+    "§ 28-202.1": {
+      "shard": "shards/0-0-0-157215.json",
+      "id": "nyc-administrative-code:28-202.1",
+      "row_index": 5954
+    },
+    "§ 28-202.3": {
+      "shard": "shards/0-0-0-157215.json",
+      "id": "nyc-administrative-code:28-202.3",
+      "row_index": 5956
+    },
+    "§ 28-204.1.2": {
+      "shard": "shards/0-0-0-157215.json",
+      "id": "nyc-administrative-code:28-204.1.2",
+      "row_index": 5964
+    },
+    "§ 28-204.1.3": {
+      "shard": "shards/0-0-0-157215.json",
+      "id": "nyc-administrative-code:28-204.1.3",
+      "row_index": 5965
+    },
+    "§ 28-204.2": {
+      "shard": "shards/0-0-0-157215.json",
+      "id": "nyc-administrative-code:28-204.2",
+      "row_index": 5966
+    },
+    "§ 28-204.6": {
+      "shard": "shards/0-0-0-157215.json",
+      "id": "nyc-administrative-code:28-204.6",
+      "row_index": 5970
+    },
+    "§ 28-207.4.2": {
+      "shard": "shards/0-0-0-157215.json",
+      "id": "nyc-administrative-code:28-207.4.2",
+      "row_index": 6010
+    },
+    "§ 28-210.1.1": {
+      "shard": "shards/0-0-0-157215.json",
+      "id": "nyc-administrative-code:28-210.1.1",
+      "row_index": 6025
+    },
+    "§ 28-211.1.3": {
+      "shard": "shards/0-0-0-157215.json",
+      "id": "nyc-administrative-code:28-211.1.3",
+      "row_index": 6035
+    },
+    "§ 28-211.1.4": {
+      "shard": "shards/0-0-0-157215.json",
+      "id": "nyc-administrative-code:28-211.1.4",
+      "row_index": 6036
+    },
+    "§ 28-211.3": {
+      "shard": "shards/0-0-0-157215.json",
+      "id": "nyc-administrative-code:28-211.3",
+      "row_index": 6038
+    },
+    "§ 28-211.3.1": {
+      "shard": "shards/0-0-0-157215.json",
+      "id": "nyc-administrative-code:28-211.3.1",
+      "row_index": 6039
+    },
+    "§ 28-213.5": {
+      "shard": "shards/0-0-0-157215.json",
+      "id": "nyc-administrative-code:28-213.5",
+      "row_index": 6064
+    },
+    "§ 28-219.1": {
+      "shard": "shards/0-0-0-157215.json",
+      "id": "nyc-administrative-code:28-219.1",
+      "row_index": 6138
+    },
+    "§ 28-219.2": {
+      "shard": "shards/0-0-0-157215.json",
+      "id": "nyc-administrative-code:28-219.2",
+      "row_index": 6139
+    },
+    "§ 28-219.4": {
+      "shard": "shards/0-0-0-157215.json",
+      "id": "nyc-administrative-code:28-219.4",
+      "row_index": 6143
+    },
+    "§ 28-302.2": {
+      "shard": "shards/0-0-0-231478.json",
+      "id": "nyc-administrative-code:28-302.2",
+      "row_index": 7199
+    },
+    "§ 28-308.4.1": {
+      "shard": "shards/0-0-0-231478.json",
+      "id": "nyc-administrative-code:28-308.4.1",
+      "row_index": 7288
+    },
+    "§ 28-309.8": {
+      "shard": "shards/0-0-0-231478.json",
+      "id": "nyc-administrative-code:28-309.8",
+      "row_index": 7305
+    },
+    "§ 28-313.3.2": {
+      "shard": "shards/0-0-0-231478.json",
+      "id": "nyc-administrative-code:28-313.3.2",
+      "row_index": 7336
+    },
+    "§ 28-315.2.4.1": {
+      "shard": "shards/0-0-0-231478.json",
+      "id": "nyc-administrative-code:28-315.2.4.1",
+      "row_index": 7344
+    },
+    "§ 28-318.3.1": {
+      "shard": "shards/0-0-0-231478.json",
+      "id": "nyc-administrative-code:28-318.3.1",
+      "row_index": 7383
+    },
+    "§ 28-319.2": {
+      "shard": "shards/0-0-0-231478.json",
+      "id": "nyc-administrative-code:28-319.2",
+      "row_index": 7393
+    },
+    "§ 28-320.2": {
+      "shard": "shards/0-0-0-231478.json",
+      "id": "nyc-administrative-code:28-320.2",
+      "row_index": 7395
+    },
+    "§ 28-320.2.1": {
+      "shard": "shards/0-0-0-231478.json",
+      "id": "nyc-administrative-code:28-320.2.1",
+      "row_index": 7396
+    },
+    "§ 28-320.3.1": {
+      "shard": "shards/0-0-0-231478.json",
+      "id": "nyc-administrative-code:28-320.3.1",
+      "row_index": 7398
+    },
+    "§ 28-320.3.1.1": {
+      "shard": "shards/0-0-0-231478.json",
+      "id": "nyc-administrative-code:28-320.3.1.1",
+      "row_index": 7399
+    },
+    "§ 28-320.3.2": {
+      "shard": "shards/0-0-0-231478.json",
+      "id": "nyc-administrative-code:28-320.3.2",
+      "row_index": 7400
+    },
+    "§ 28-320.3.2.1": {
+      "shard": "shards/0-0-0-231478.json",
+      "id": "nyc-administrative-code:28-320.3.2.1",
+      "row_index": 7401
+    },
+    "§ 28-320.3.4": {
+      "shard": "shards/0-0-0-231478.json",
+      "id": "nyc-administrative-code:28-320.3.4",
+      "row_index": 7403
+    },
+    "§ 28-320.3.5": {
+      "shard": "shards/0-0-0-231478.json",
+      "id": "nyc-administrative-code:28-320.3.5",
+      "row_index": 7404
+    },
+    "§ 28-320.3.6": {
+      "shard": "shards/0-0-0-231478.json",
+      "id": "nyc-administrative-code:28-320.3.6",
+      "row_index": 7405
+    },
+    "§ 28-320.3.6.1": {
+      "shard": "shards/0-0-0-231478.json",
+      "id": "nyc-administrative-code:28-320.3.6.1",
+      "row_index": 7406
+    },
+    "§ 28-320.3.6.2": {
+      "shard": "shards/0-0-0-231478.json",
+      "id": "nyc-administrative-code:28-320.3.6.2",
+      "row_index": 7407
+    },
+    "§ 28-320.3.6.3": {
+      "shard": "shards/0-0-0-231478.json",
+      "id": "nyc-administrative-code:28-320.3.6.3",
+      "row_index": 7408
+    },
+    "§ 28-320.6.1": {
+      "shard": "shards/0-0-0-231478.json",
+      "id": "nyc-administrative-code:28-320.6.1",
+      "row_index": 7420
+    },
+    "§ 28-320.9": {
+      "shard": "shards/0-0-0-231478.json",
+      "id": "nyc-administrative-code:28-320.9",
+      "row_index": 7432
+    },
+    "§ 28-417.1": {
+      "shard": "shards/0-0-0-228130.json",
+      "id": "nyc-administrative-code:28-417.1",
+      "row_index": 7020
+    },
+    "§ 28-417.1.1": {
+      "shard": "shards/0-0-0-228130.json",
+      "id": "nyc-administrative-code:28-417.1.1",
+      "row_index": 7021
+    },
+    "§ 28-417.1.2": {
+      "shard": "shards/0-0-0-228130.json",
+      "id": "nyc-administrative-code:28-417.1.2",
+      "row_index": 7022
+    },
+    "§ 28-504.3": {
+      "shard": "shards/0-0-0-233174.json",
+      "id": "nyc-administrative-code:28-504.3",
+      "row_index": 7552
+    },
+    "§ 28-505.1": {
+      "shard": "shards/0-0-0-233174.json",
+      "id": "nyc-administrative-code:28-505.1",
+      "row_index": 7556
+    },
+    "§ 28-505.4": {
+      "shard": "shards/0-0-0-233174.json",
+      "id": "nyc-administrative-code:28-505.4",
+      "row_index": 7559
+    },
+    "§ 3-113.1": {
+      "shard": "shards/0-0-0-108.json",
+      "id": "nyc-administrative-code:3-113.1",
+      "row_index": 36
+    },
+    "§ 3-119": {
+      "shard": "shards/0-0-0-108.json",
+      "id": "nyc-administrative-code:3-119",
+      "row_index": 42
+    },
+    "§ 3-119.6": {
+      "shard": "shards/0-0-0-108.json",
+      "id": "nyc-administrative-code:3-119.6",
+      "row_index": 50
+    },
+    "§ 3-119.9": {
+      "shard": "shards/0-0-0-108.json",
+      "id": "nyc-administrative-code:3-119.9",
+      "row_index": 54
+    },
+    "§ 3-122": {
+      "shard": "shards/0-0-0-108.json",
+      "id": "nyc-administrative-code:3-122",
+      "row_index": 63
+    },
+    "§ 3-125.1": {
+      "shard": "shards/0-0-0-108.json",
+      "id": "nyc-administrative-code:3-125.1",
+      "row_index": 67
+    },
+    "§ 3-126": {
+      "shard": "shards/0-0-0-108.json",
+      "id": "nyc-administrative-code:3-126",
+      "row_index": 68
+    },
+    "§ 3-140": {
+      "shard": "shards/0-0-0-108.json",
+      "id": "nyc-administrative-code:3-140",
+      "row_index": 79
+    },
+    "§ 3-152": {
+      "shard": "shards/0-0-0-108.json",
+      "id": "nyc-administrative-code:3-152",
+      "row_index": 82
+    },
+    "§ 3-171": {
+      "shard": "shards/0-0-0-108.json",
+      "id": "nyc-administrative-code:3-171",
+      "row_index": 89
+    },
+    "§ 3-184": {
+      "shard": "shards/0-0-0-108.json",
+      "id": "nyc-administrative-code:3-184",
+      "row_index": 94
+    },
+    "§ 3-191": {
+      "shard": "shards/0-0-0-108.json",
+      "id": "nyc-administrative-code:3-191",
+      "row_index": 101
+    },
+    "§ 3-196": {
+      "shard": "shards/0-0-0-108.json",
+      "id": "nyc-administrative-code:3-196",
+      "row_index": 106
+    },
+    "§ 3-209": {
+      "shard": "shards/0-0-0-245295.json",
+      "id": "nyc-administrative-code:3-209",
+      "row_index": 8449
+    },
+    "§ 3-209.2": {
+      "shard": "shards/0-0-0-245295.json",
+      "id": "nyc-administrative-code:3-209.2",
+      "row_index": 8451
+    },
+    "§ 3-213": {
+      "shard": "shards/0-0-0-245295.json",
+      "id": "nyc-administrative-code:3-213",
+      "row_index": 8455
+    },
+    "§ 3-216": {
+      "shard": "shards/0-0-0-245295.json",
+      "id": "nyc-administrative-code:3-216",
+      "row_index": 8458
+    },
+    "§ 3-601": {
+      "shard": "shards/0-0-0-236323.json",
+      "id": "nyc-administrative-code:3-601",
+      "row_index": 7874
+    },
+    "§ 3-702": {
+      "shard": "shards/0-0-0-129625.json",
+      "id": "nyc-administrative-code:3-702",
+      "row_index": 4944
+    },
+    "§ 3-703": {
+      "shard": "shards/0-0-0-129625.json",
+      "id": "nyc-administrative-code:3-703",
+      "row_index": 4945
+    },
+    "§ 3-705": {
+      "shard": "shards/0-0-0-129625.json",
+      "id": "nyc-administrative-code:3-705",
+      "row_index": 4947
+    },
+    "§ 3-708": {
+      "shard": "shards/0-0-0-129625.json",
+      "id": "nyc-administrative-code:3-708",
+      "row_index": 4950
+    },
+    "§ 3-709": {
+      "shard": "shards/0-0-0-129625.json",
+      "id": "nyc-administrative-code:3-709",
+      "row_index": 4951
+    },
+    "§ 3-709.5": {
+      "shard": "shards/0-0-0-129625.json",
+      "id": "nyc-administrative-code:3-709.5",
+      "row_index": 4952
+    },
+    "§ 3-710": {
+      "shard": "shards/0-0-0-129625.json",
+      "id": "nyc-administrative-code:3-710",
+      "row_index": 4953
+    },
+    "§ 3-710.5": {
+      "shard": "shards/0-0-0-129625.json",
+      "id": "nyc-administrative-code:3-710.5",
+      "row_index": 4954
+    },
+    "§ 3-720": {
+      "shard": "shards/0-0-0-129625.json",
+      "id": "nyc-administrative-code:3-720",
+      "row_index": 4964
+    },
+    "§ 30-115": {
+      "shard": "shards/0-0-0-111265.json",
+      "id": "nyc-administrative-code:30-115",
+      "row_index": 4642
+    },
+    "§ 31-102": {
+      "shard": "shards/0-0-0-231691.json",
+      "id": "nyc-administrative-code:31-102",
+      "row_index": 7481
+    },
+    "§ 31-106": {
+      "shard": "shards/0-0-0-231691.json",
+      "id": "nyc-administrative-code:31-106",
+      "row_index": 7485
+    },
+    "§ 31-110": {
+      "shard": "shards/0-0-0-231691.json",
+      "id": "nyc-administrative-code:31-110",
+      "row_index": 7489
+    },
+    "§ 31-113": {
+      "shard": "shards/0-0-0-231691.json",
+      "id": "nyc-administrative-code:31-113",
+      "row_index": 7492
+    },
+    "§ 31-115": {
+      "shard": "shards/0-0-0-231691.json",
+      "id": "nyc-administrative-code:31-115",
+      "row_index": 7494
+    },
+    "§ 33-201": {
+      "shard": "shards/0-0-0-136417.json",
+      "id": "nyc-administrative-code:33-201",
+      "row_index": 5782
+    },
+    "§ 4-207": {
+      "shard": "shards/0-0-0-1967.json",
+      "id": "nyc-administrative-code:4-207",
+      "row_index": 158
+    },
+    "§ 4-207.1": {
+      "shard": "shards/0-0-0-1967.json",
+      "id": "nyc-administrative-code:4-207.1",
+      "row_index": 159
+    },
+    "§ 4-207.2": {
+      "shard": "shards/0-0-0-1967.json",
+      "id": "nyc-administrative-code:4-207.2",
+      "row_index": 160
+    },
+    "§ 4-207.3": {
+      "shard": "shards/0-0-0-1967.json",
+      "id": "nyc-administrative-code:4-207.3",
+      "row_index": 161
+    },
+    "§ 4-207.4": {
+      "shard": "shards/0-0-0-1967.json",
+      "id": "nyc-administrative-code:4-207.4",
+      "row_index": 162
+    },
+    "§ 4-209": {
+      "shard": "shards/0-0-0-1967.json",
+      "id": "nyc-administrative-code:4-209",
+      "row_index": 164
+    },
+    "§ 4-211": {
+      "shard": "shards/0-0-0-1967.json",
+      "id": "nyc-administrative-code:4-211",
+      "row_index": 166
+    },
+    "§ 4-216": {
+      "shard": "shards/0-0-0-1967.json",
+      "id": "nyc-administrative-code:4-216",
+      "row_index": 171
+    },
+    "§ 6-109.1": {
+      "shard": "shards/0-0-0-2753.json",
+      "id": "nyc-administrative-code:6-109.1",
+      "row_index": 346
+    },
+    "§ 6-116.2": {
+      "shard": "shards/0-0-0-2753.json",
+      "id": "nyc-administrative-code:6-116.2",
+      "row_index": 359
+    },
+    "§ 6-121": {
+      "shard": "shards/0-0-0-2753.json",
+      "id": "nyc-administrative-code:6-121",
+      "row_index": 365
+    },
+    "§ 6-130": {
+      "shard": "shards/0-0-0-2753.json",
+      "id": "nyc-administrative-code:6-130",
+      "row_index": 375
+    },
+    "§ 6-139": {
+      "shard": "shards/0-0-0-2753.json",
+      "id": "nyc-administrative-code:6-139",
+      "row_index": 384
+    },
+    "§ 6-142": {
+      "shard": "shards/0-0-0-2753.json",
+      "id": "nyc-administrative-code:6-142",
+      "row_index": 387
+    },
+    "§ 6-145": {
+      "shard": "shards/0-0-0-2753.json",
+      "id": "nyc-administrative-code:6-145",
+      "row_index": 391
+    },
+    "§ 6-146": {
+      "shard": "shards/0-0-0-2753.json",
+      "id": "nyc-administrative-code:6-146",
+      "row_index": 392
+    },
+    "§ 6-147": {
+      "shard": "shards/0-0-0-2753.json",
+      "id": "nyc-administrative-code:6-147",
+      "row_index": 393
+    },
+    "§ 6-149": {
+      "shard": "shards/0-0-0-2753.json",
+      "id": "nyc-administrative-code:6-149",
+      "row_index": 395
+    },
+    "§ 7-109": {
+      "shard": "shards/0-0-0-4081.json",
+      "id": "nyc-administrative-code:7-109",
+      "row_index": 425
+    },
+    "§ 7-111": {
+      "shard": "shards/0-0-0-4081.json",
+      "id": "nyc-administrative-code:7-111",
+      "row_index": 427
+    },
+    "§ 7-112": {
+      "shard": "shards/0-0-0-4081.json",
+      "id": "nyc-administrative-code:7-112",
+      "row_index": 428
+    },
+    "§ 7-114": {
+      "shard": "shards/0-0-0-4081.json",
+      "id": "nyc-administrative-code:7-114",
+      "row_index": 430
+    },
+    "§ 7-628": {
+      "shard": "shards/0-0-0-227680.json",
+      "id": "nyc-administrative-code:7-628",
+      "row_index": 6842
+    },
+    "§ 7-706": {
+      "shard": "shards/0-0-0-4360.json",
+      "id": "nyc-administrative-code:7-706",
+      "row_index": 454
+    },
+    "§ 7-707": {
+      "shard": "shards/0-0-0-4360.json",
+      "id": "nyc-administrative-code:7-707",
+      "row_index": 455
+    },
+    "§ 7-708": {
+      "shard": "shards/0-0-0-4360.json",
+      "id": "nyc-administrative-code:7-708",
+      "row_index": 456
+    },
+    "§ 7-723": {
+      "shard": "shards/0-0-0-4360.json",
+      "id": "nyc-administrative-code:7-723",
+      "row_index": 471
+    },
+    "§ 8-105": {
+      "shard": "shards/0-0-0-4607.json",
+      "id": "nyc-administrative-code:8-105",
+      "row_index": 494
+    },
+    "§ 8-107": {
+      "shard": "shards/0-0-0-4607.json",
+      "id": "nyc-administrative-code:8-107",
+      "row_index": 496
+    },
+    "§ 8-109": {
+      "shard": "shards/0-0-0-4607.json",
+      "id": "nyc-administrative-code:8-109",
+      "row_index": 500
+    },
+    "§ 8-120": {
+      "shard": "shards/0-0-0-4607.json",
+      "id": "nyc-administrative-code:8-120",
+      "row_index": 511
+    },
+    "§ 8-131": {
+      "shard": "shards/0-0-0-4607.json",
+      "id": "nyc-administrative-code:8-131",
+      "row_index": 522
+    },
+    "§ 8-133": {
+      "shard": "shards/0-0-0-4607.json",
+      "id": "nyc-administrative-code:8-133",
+      "row_index": 524
+    },
+    "§ 8-502": {
+      "shard": "shards/0-0-0-219907.json",
+      "id": "nyc-administrative-code:8-502",
+      "row_index": 6545
+    },
+    "§ 9-108": {
+      "shard": "shards/0-0-0-5271.json",
+      "id": "nyc-administrative-code:9-108",
+      "row_index": 539
+    },
+    "§ 9-110": {
+      "shard": "shards/0-0-0-5271.json",
+      "id": "nyc-administrative-code:9-110",
+      "row_index": 541
+    },
+    "§ 9-128": {
+      "shard": "shards/0-0-0-5271.json",
+      "id": "nyc-administrative-code:9-128",
+      "row_index": 561
+    },
+    "§ 9-130": {
+      "shard": "shards/0-0-0-5271.json",
+      "id": "nyc-administrative-code:9-130",
+      "row_index": 563
+    },
+    "§ 9-131": {
+      "shard": "shards/0-0-0-5271.json",
+      "id": "nyc-administrative-code:9-131",
+      "row_index": 564
+    },
+    "§ 9-132": {
+      "shard": "shards/0-0-0-5271.json",
+      "id": "nyc-administrative-code:9-132",
+      "row_index": 565
+    },
+    "§ 9-135": {
+      "shard": "shards/0-0-0-5271.json",
+      "id": "nyc-administrative-code:9-135",
+      "row_index": 568
+    },
+    "§ 9-140": {
+      "shard": "shards/0-0-0-5271.json",
+      "id": "nyc-administrative-code:9-140",
+      "row_index": 573
+    },
+    "§ 9-141": {
+      "shard": "shards/0-0-0-5271.json",
+      "id": "nyc-administrative-code:9-141",
+      "row_index": 574
+    },
+    "§ 9-146": {
+      "shard": "shards/0-0-0-5271.json",
+      "id": "nyc-administrative-code:9-146",
+      "row_index": 579
+    },
+    "§ 9-148": {
+      "shard": "shards/0-0-0-5271.json",
+      "id": "nyc-administrative-code:9-148",
+      "row_index": 581
+    },
+    "§ 9-150": {
+      "shard": "shards/0-0-0-5271.json",
+      "id": "nyc-administrative-code:9-150",
+      "row_index": 583
+    },
+    "§ 9-153": {
+      "shard": "shards/0-0-0-5271.json",
+      "id": "nyc-administrative-code:9-153",
+      "row_index": 586
+    },
+    "§ 9-154": {
+      "shard": "shards/0-0-0-5271.json",
+      "id": "nyc-administrative-code:9-154",
+      "row_index": 587
+    },
+    "§ 9-156": {
+      "shard": "shards/0-0-0-5271.json",
+      "id": "nyc-administrative-code:9-156",
+      "row_index": 589
+    },
+    "§ 9-156.1": {
+      "shard": "shards/0-0-0-5271.json",
+      "id": "nyc-administrative-code:9-156.1",
+      "row_index": 590
+    },
+    "§ 9-156.2": {
+      "shard": "shards/0-0-0-5271.json",
+      "id": "nyc-administrative-code:9-156.2",
+      "row_index": 591
+    },
+    "§ 9-158": {
+      "shard": "shards/0-0-0-5271.json",
+      "id": "nyc-administrative-code:9-158",
+      "row_index": 593
+    },
+    "§ 9-161": {
+      "shard": "shards/0-0-0-5271.json",
+      "id": "nyc-administrative-code:9-161",
+      "row_index": 596
+    },
+    "§ 9-163": {
+      "shard": "shards/0-0-0-5271.json",
+      "id": "nyc-administrative-code:9-163",
+      "row_index": 598
+    },
+    "§ 9-166": {
+      "shard": "shards/0-0-0-5271.json",
+      "id": "nyc-administrative-code:9-166",
+      "row_index": 601
+    },
+    "§ 9-168": {
+      "shard": "shards/0-0-0-5271.json",
+      "id": "nyc-administrative-code:9-168",
+      "row_index": 603
+    },
+    "§ 9-169": {
+      "shard": "shards/0-0-0-5271.json",
+      "id": "nyc-administrative-code:9-169",
+      "row_index": 604
+    },
+    "§ 9-171": {
+      "shard": "shards/0-0-0-5271.json",
+      "id": "nyc-administrative-code:9-171",
+      "row_index": 606
+    },
+    "§ 9-203": {
+      "shard": "shards/0-0-0-236049.json",
+      "id": "nyc-administrative-code:9-203",
+      "row_index": 7864
+    },
+    "§ 9-204": {
+      "shard": "shards/0-0-0-236049.json",
+      "id": "nyc-administrative-code:9-204",
+      "row_index": 7865
+    },
+    "§ 9-205": {
+      "shard": "shards/0-0-0-236049.json",
+      "id": "nyc-administrative-code:9-205",
+      "row_index": 7866
+    },
+    "§ 9-206": {
+      "shard": "shards/0-0-0-236049.json",
+      "id": "nyc-administrative-code:9-206",
+      "row_index": 7867
+    },
+    "§ 9-208": {
+      "shard": "shards/0-0-0-236049.json",
+      "id": "nyc-administrative-code:9-208",
+      "row_index": 7869
+    },
+    "§ 9-301": {
+      "shard": "shards/0-0-0-229316.json",
+      "id": "nyc-administrative-code:9-301",
+      "row_index": 7166
+    },
+    "§ 9-302": {
+      "shard": "shards/0-0-0-229316.json",
+      "id": "nyc-administrative-code:9-302",
+      "row_index": 7167
+    },
+    "§ 9-306": {
+      "shard": "shards/0-0-0-229316.json",
+      "id": "nyc-administrative-code:9-306",
+      "row_index": 7171
+    },
+    "§ 9-307": {
+      "shard": "shards/0-0-0-229316.json",
+      "id": "nyc-administrative-code:9-307",
+      "row_index": 7172
+    },
+    "§ 9-309": {
+      "shard": "shards/0-0-0-229316.json",
+      "id": "nyc-administrative-code:9-309",
+      "row_index": 7174
+    },
+    "§ 9-310": {
+      "shard": "shards/0-0-0-229316.json",
+      "id": "nyc-administrative-code:9-310",
+      "row_index": 7175
+    }
+  }
+}

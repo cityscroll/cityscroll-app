@@ -55,7 +55,10 @@ test("the materialization retains corpus identity, hierarchy, source provenance,
 
 test("legal-code search is bounded, typed, and admits exact citation documents", () => {
   assert.equal(ADMIN_CODE_SEARCH_INDEX_PATH, "data/legal_code/search.json");
-  assert.ok(ADMIN_CODE_MANIFEST.counts.provisions > 8000);
+  // The committed manifest is the launch-citation canary; the served
+  // legal-code release carries the full corpus counts and citations.
+  assert.equal(ADMIN_CODE_MANIFEST.counts, undefined);
+  assert.ok(lookupAdminCodeCitation("14-154"), "pinned references include mandate citations");
   assert.equal(adminCodeSearchDocuments(searchIndex).length, searchIndex.documents.length);
   const exact = searchAdminCodeDocuments("16 120", { limit: 8, index: searchIndex });
   assert.equal(exact[0].object_ref, "nyc-administrative-code:16-120");
@@ -105,6 +108,7 @@ test("Pages edge serves provision detail from a committed shard", async () => {
           if (path === "/data/agency_obligations_lookup.json") {
             return Response.json({ by_agency: {} });
           }
+          if (path === "/data/legal_code/manifest.json") return new Response(null, { status: 404 });
           assert.equal(path, `/data/legal_code/${entry.shard}`);
           return new Response(JSON.stringify({ rows: [shard] }), {
             headers: { "Content-Type": "application/json" },
@@ -118,11 +122,11 @@ test("Pages edge serves provision detail from a committed shard", async () => {
   assert.match(await response.text(), /Receptacles for the removal of waste material/);
 });
 
-test("Pages edge falls back to R2 data-plane origin when static ASSETS lacks a retired shard", async () => {
+test("Pages uses the served release manifest and rejects a shard from another release", async () => {
   const entry = lookupAdminCodeCitation("16-120");
   const shard = rowFor(entry);
   const fetched = [];
-  const response = await pagesEdge.fetch(
+  const read = (shardRelease) => pagesEdge.fetch(
     new Request("https://cityscroll.org/administrative-code/16-120/"),
     {
       ASSETS: {
@@ -135,15 +139,23 @@ test("Pages edge falls back to R2 data-plane origin when static ASSETS lacks a r
         },
       },
       DATA_PLANE_FETCH: async (url) => {
-        fetched.push(url);
-        assert.equal(url, `https://api.cityscroll.org/data/legal_code/${entry.shard}`);
-        return new Response(JSON.stringify({ rows: [shard] }), {
-          headers: { "Content-Type": "application/json" },
+        const pathname = new URL(url).pathname;
+        fetched.push(pathname);
+        if (pathname === "/data/legal_code/manifest.json") {
+          return Response.json(ADMIN_CODE_MANIFEST, {
+            headers: { "x-cityscroll-data-release": "legal-code@test" },
+          });
+        }
+        assert.equal(pathname, `/data/legal_code/${entry.shard}`);
+        return Response.json({ rows: [shard] }, {
+          headers: { "x-cityscroll-data-release": shardRelease },
         });
       },
     },
   );
+  const response = await read("legal-code@test");
   assert.equal(response.status, 200);
-  assert.equal(fetched.length, 1);
+  assert.deepEqual(fetched, ["/data/legal_code/manifest.json", `/data/legal_code/${entry.shard}`]);
   assert.match(await response.text(), /Receptacles for the removal of waste material/);
+  assert.equal((await read("legal-code@different")).status, 503);
 });

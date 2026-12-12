@@ -175,13 +175,13 @@
       "generator": "tools/build_agency_constellation_documents.mjs",
       "source_paths": [
         "site/data/entity_intelligence_lookup.json",
-        "site/data/exam_certification_constellation.json",
+        "site/data/exam_certification_agency_refs.json",
         "site/data/agency_obligations_lookup.json",
         "site/data/process_conformance_lookup.json",
         "site/data/money_default_open.json",
         "site/data/procurement_browse_rows.json",
         "site/data/ocp_awards_warehouse_lookup.json",
-        "site/data/agency_fiscal_context.json"
+        "site/data/agency_fiscal_agency_index.json"
       ],
       "output_paths": [
         "site/data/agency_constellation_lookup.json",
