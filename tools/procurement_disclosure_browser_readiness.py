@@ -82,6 +82,22 @@ def cap_timeout_ms(requested, cap):
     return min(value, cap)
 
 
+def origin_of(url):
+    parsed = urlparse(url or "")
+    if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+        return None
+    return f"{parsed.scheme.lower()}://{parsed.netloc.lower()}"
+
+
+def left_intended_origin(final_url, intended_url):
+    """True when the document left the origin the collector asked to read."""
+    final = origin_of(final_url)
+    intended = origin_of(intended_url)
+    if not final or not intended:
+        return False
+    return final != intended
+
+
 def notice_url_matches(url, notice_id):
     if not url or not notice_id:
         return False
@@ -151,6 +167,10 @@ def decide_notice_readiness(snapshot, *, notice_id, http_status, final_url, inte
     if http_status is not None and http_status != 200:
         decision.update(state="fail", reason=f"HTTP {http_status} is not notice readiness", error=f"HTTP {http_status}")
         return decision
+    if left_intended_origin(final_url, intended_url):
+        reason = f"redirected off {intended_url} to {final_url}"
+        decision.update(state="fail", reason=reason, error=reason)
+        return decision
     if final_url and "/notices/" in urlparse(final_url).path and not notice_url_matches(final_url, notice_id):
         decision.update(
             state="fail",
@@ -215,6 +235,10 @@ def decide_search_readiness(snapshot, *, http_status, final_url, intended_url, r
     decision = _base_decision(snapshot, http_status=http_status, final_url=final_url, intended_url=intended_url)
     if http_status is not None and http_status != 200:
         decision.update(state="fail", reason=f"HTTP {http_status} is not search readiness", error=f"HTTP {http_status}")
+        return decision
+    if left_intended_origin(final_url, intended_url):
+        reason = f"redirected off {intended_url} to {final_url}"
+        decision.update(state="fail", reason=reason, error=reason)
         return decision
     if final_url and "/search" in urlparse(final_url).path and not search_url_matches(final_url):
         decision.update(

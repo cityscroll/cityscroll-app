@@ -33,19 +33,26 @@ import {
   assertDisclosureCollection,
   assertFixtureManifest,
   assertProductionReadback,
+  bindDisclosureBrowserPass,
   classifyBhragsPaymentConsistency,
   classifyBrowserObservation,
   classifyContractHtml,
   classifyServedIdentity,
   cloneEnvelope,
+  collectProductionReadback,
+  compareDeploymentIdentities,
   countLiveDisclosureCollectionPaths,
+  deploymentIdentityFromDocuments,
+  deploymentIdentityRolled,
   disclosureCollectionStep,
   disclosureReadinessSummary,
   evaluateProductionReadiness,
   implementationDeliveryResult,
   moneyNeedles,
+  PRODUCTION_BROWSER_ORIGIN,
   productionCollectionRequest,
   runProductionDisclosureCommand,
+  selectDisclosureBrowserOrigin,
 } from "../tools/capture_procurement_disclosure_production_proof.mjs";
 import { productionPathObservation, productionProvenance } from "../tools/lib/production_provenance.mjs";
 import { solicitationFixture } from "./fixtures/procurement_project_context_fixtures.mjs";
@@ -1032,8 +1039,17 @@ test("production collection request binds deployment URL, API, browser, and comm
     html_url: "https://deploy.example",
   });
   assert.equal(request.collectBrowser, false);
+  assert.equal(request.browserOrigin, null);
   assert.equal(productionCollectionRequest({}).pagesDeploy, null);
   assert.equal(productionCollectionRequest({}).collectBrowser, true);
+  assert.equal(productionCollectionRequest({}).browserOrigin, null);
+  const immutable = "https://8f99586c.cityscroll.pages.dev";
+  const bound = productionCollectionRequest({
+    CITYSCROLL_PROCUREMENT_BASE_URL: `${immutable}/`,
+    CITYSCROLL_DISCLOSURE_BROWSER_ORIGIN: "https://cityscroll.org/",
+  });
+  assert.equal(bound.site, immutable);
+  assert.equal(bound.browserOrigin, PRODUCTION_BROWSER_ORIGIN);
 });
 
 test("one offline collection is validated, retained, and not replayed", async () => {
@@ -1157,4 +1173,420 @@ test("a stored disclosure envelope is refused and does not replay collection", a
     /refuses a stored envelope/,
   );
   assert.equal(calls, 0);
+});
+
+const IMMUTABLE_ORIGIN = "https://8f99586c.cityscroll.pages.dev";
+const EXPECTED_REVISION = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+const SERVED_HASH = "f984ca5805fc16a8403ea203a1ae9425a56fa68de2ff2c6ce3d3ca0c36544dd5";
+const STALE_HASH = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+
+function identityResponse({ status = 200, url, body = "", location = null }) {
+  return {
+    status,
+    url,
+    type: status >= 300 && status < 400 ? "opaqueredirect" : "basic",
+    headers: {
+      get(name) {
+        return String(name).toLowerCase() === "location" ? location : null;
+      },
+    },
+    async text() {
+      return body;
+    },
+  };
+}
+
+function identityPair(commit, artifactHash, deploymentIdentity = commit) {
+  return deploymentIdentityFromDocuments({
+    origin: IMMUTABLE_ORIGIN,
+    manifestStatus: 200,
+    manifestUrl: `${IMMUTABLE_ORIGIN}/artifact-manifest.json`,
+    manifest: { source_commit_sha: commit, artifact_hash: artifactHash },
+    freshnessStatus: 200,
+    freshnessUrl: `${IMMUTABLE_ORIGIN}/data/first_class_freshness_report.json`,
+    freshness: { deployment_identity: deploymentIdentity },
+  });
+}
+
+function scriptedIdentityFetch({
+  immutableHash = SERVED_HASH,
+  productionHash = SERVED_HASH,
+  immutableCommit = EXPECTED_REVISION,
+  productionCommit = EXPECTED_REVISION,
+  immutableDeployment = EXPECTED_REVISION,
+  productionDeployment = EXPECTED_REVISION,
+  productionStatus = 200,
+  redirectProductionTo = null,
+  afterProductionHash = null,
+} = {}) {
+  let productionManifests = 0;
+  const calls = [];
+  const fetchImpl = async (url, init = {}) => {
+    const href = String(url);
+    calls.push({ href, redirect: init.redirect || null });
+    const parsed = new URL(href);
+    if (parsed.hostname === "cityscroll.org" && redirectProductionTo) {
+      return identityResponse({ status: 302, url: href, location: redirectProductionTo });
+    }
+    if (parsed.pathname.endsWith("/artifact-manifest.json") && parsed.hostname === "cityscroll.org") {
+      productionManifests += 1;
+    }
+    const rolled = afterProductionHash && productionManifests > 1;
+    const commit = parsed.hostname === "cityscroll.org" ? productionCommit : immutableCommit;
+    const deployment = parsed.hostname === "cityscroll.org" ? productionDeployment : immutableDeployment;
+    let hash = parsed.hostname === "cityscroll.org" ? productionHash : immutableHash;
+    if (rolled && parsed.hostname === "cityscroll.org") hash = afterProductionHash;
+    if (parsed.pathname.endsWith("/artifact-manifest.json")) {
+      return identityResponse({
+        status: parsed.hostname === "cityscroll.org" ? productionStatus : 200,
+        url: href,
+        body: productionStatus === 200 || parsed.hostname !== "cityscroll.org"
+          ? JSON.stringify({ source_commit_sha: commit, artifact_hash: hash })
+          : "",
+      });
+    }
+    if (parsed.pathname.endsWith("/first_class_freshness_report.json")) {
+      return identityResponse({
+        status: parsed.hostname === "cityscroll.org" ? productionStatus : 200,
+        url: href,
+        body: productionStatus === 200 || parsed.hostname !== "cityscroll.org"
+          ? JSON.stringify({ deployment_identity: deployment })
+          : "",
+      });
+    }
+    if (parsed.pathname.endsWith("/shared_procurement_read_model.json")) {
+      return identityResponse({
+        status: 200,
+        url: href,
+        body: JSON.stringify({ generated_at: "2026-09-16T16:00:00.000Z" }),
+      });
+    }
+    if (parsed.pathname.endsWith("/analytics_performance_evidence.json")) {
+      return identityResponse({
+        status: 200,
+        url: href,
+        body: JSON.stringify({ snapshot_date: "2026-09-16", generated_at: "2026-09-16T16:00:00.000Z" }),
+      });
+    }
+    return identityResponse({
+      status: 200,
+      url: href,
+      body: "<!doctype html><html><body><a href=\"/x\">x</a></body></html>",
+    });
+  };
+  return { fetchImpl, calls };
+}
+
+test("immutable deployment URL is the wrong disclosure browser origin", () => {
+  const matched = compareDeploymentIdentities({
+    immutable: identityPair(EXPECTED_REVISION, SERVED_HASH),
+    production: identityPair(EXPECTED_REVISION, SERVED_HASH),
+    expectedRevision: EXPECTED_REVISION,
+  });
+  assert.equal(matched.ok, true);
+  const wrong = selectDisclosureBrowserOrigin({
+    httpSite: IMMUTABLE_ORIGIN,
+    requestedBrowserOrigin: IMMUTABLE_ORIGIN,
+    comparison: matched,
+  });
+  assert.equal(wrong.bound, false);
+  assert.equal(wrong.browserOrigin, IMMUTABLE_ORIGIN);
+  const selected = selectDisclosureBrowserOrigin({
+    httpSite: IMMUTABLE_ORIGIN,
+    requestedBrowserOrigin: PRODUCTION_BROWSER_ORIGIN,
+    comparison: matched,
+  });
+  assert.equal(selected.ok, true);
+  assert.equal(selected.browserOrigin, "https://cityscroll.org");
+  const preview = selectDisclosureBrowserOrigin({
+    httpSite: "https://feature-branch.cityscroll.pages.dev",
+    requestedBrowserOrigin: PRODUCTION_BROWSER_ORIGIN,
+    comparison: matched,
+  });
+  assert.equal(preview.ok, false);
+  assert.equal(preview.browserOrigin, null);
+});
+
+test("stale, unbound, redirected, and env-only aliases do not select the production browser", () => {
+  const immutable = identityPair(EXPECTED_REVISION, SERVED_HASH);
+  const stale = compareDeploymentIdentities({
+    immutable,
+    production: identityPair(EXPECTED_REVISION, STALE_HASH),
+    expectedRevision: EXPECTED_REVISION,
+  });
+  assert.equal(stale.ok, false);
+  assert.equal(stale.status, "stale");
+  assert.equal(selectDisclosureBrowserOrigin({
+    httpSite: IMMUTABLE_ORIGIN,
+    requestedBrowserOrigin: PRODUCTION_BROWSER_ORIGIN,
+    comparison: stale,
+  }).browserOrigin, null);
+
+  const unbound = compareDeploymentIdentities({
+    immutable,
+    production: deploymentIdentityFromDocuments({
+      origin: PRODUCTION_BROWSER_ORIGIN,
+      manifestStatus: 404,
+      manifestUrl: `${PRODUCTION_BROWSER_ORIGIN}/artifact-manifest.json`,
+      freshnessStatus: 404,
+      freshnessUrl: `${PRODUCTION_BROWSER_ORIGIN}/data/first_class_freshness_report.json`,
+    }),
+    expectedRevision: EXPECTED_REVISION,
+  });
+  assert.equal(unbound.ok, false);
+  assert.equal(unbound.status, "unbound");
+  assert.equal(selectDisclosureBrowserOrigin({
+    httpSite: IMMUTABLE_ORIGIN,
+    requestedBrowserOrigin: PRODUCTION_BROWSER_ORIGIN,
+    comparison: unbound,
+  }).browserOrigin, null);
+
+  const redirected = compareDeploymentIdentities({
+    immutable,
+    production: deploymentIdentityFromDocuments({
+      origin: PRODUCTION_BROWSER_ORIGIN,
+      manifestStatus: 302,
+      manifestUrl: `${IMMUTABLE_ORIGIN}/artifact-manifest.json`,
+      manifestRedirected: true,
+      freshnessStatus: 302,
+      freshnessUrl: `${IMMUTABLE_ORIGIN}/data/first_class_freshness_report.json`,
+      freshnessRedirected: true,
+    }),
+    expectedRevision: EXPECTED_REVISION,
+  });
+  assert.equal(redirected.status, "redirected");
+  assert.equal(redirected.ok, false);
+
+  const envOnly = compareDeploymentIdentities({
+    immutable: deploymentIdentityFromDocuments({
+      origin: IMMUTABLE_ORIGIN,
+      manifestStatus: 200,
+      manifestUrl: `${IMMUTABLE_ORIGIN}/artifact-manifest.json`,
+      manifest: { source_commit_sha: EXPECTED_REVISION },
+      freshnessStatus: 200,
+      freshnessUrl: `${IMMUTABLE_ORIGIN}/data/first_class_freshness_report.json`,
+      freshness: { deployment_identity: EXPECTED_REVISION },
+    }),
+    production: deploymentIdentityFromDocuments({
+      origin: PRODUCTION_BROWSER_ORIGIN,
+      manifestStatus: 200,
+      manifestUrl: `${PRODUCTION_BROWSER_ORIGIN}/artifact-manifest.json`,
+      manifest: { source_commit_sha: EXPECTED_REVISION },
+      freshnessStatus: 200,
+      freshnessUrl: `${PRODUCTION_BROWSER_ORIGIN}/data/first_class_freshness_report.json`,
+      freshness: { deployment_identity: EXPECTED_REVISION },
+    }),
+    expectedRevision: EXPECTED_REVISION,
+  });
+  assert.equal(envOnly.ok, false);
+  assert.equal(envOnly.status, "unbound");
+  assert.ok(envOnly.reasons.some((reason) => reason.includes("missing_artifact_hash")));
+});
+
+test("a verified production alias is browsed once and a bad alias is not browsed", async () => {
+  let calls = 0;
+  const matchedFetch = scriptedIdentityFetch();
+  const matched = await bindDisclosureBrowserPass({
+    httpSite: IMMUTABLE_ORIGIN,
+    browserOrigin: PRODUCTION_BROWSER_ORIGIN,
+    expectedRevision: EXPECTED_REVISION,
+    fetchImpl: matchedFetch.fetchImpl,
+    collectBrowserImpl: ({ site }) => {
+      calls += 1;
+      return {
+        observations: [{
+          id: "browser-museum-desktop",
+          url: `${site}/notices/20260810048/`,
+          viewport: "desktop",
+        }],
+        error: null,
+        raw: { site },
+      };
+    },
+  });
+  assert.equal(calls, 1);
+  assert.equal(matched.proof.browser_invocations, 1);
+  assert.equal(matched.proof.status, "matched");
+  assert.equal(matched.proof.actual_browser_origin, "https://cityscroll.org");
+  assert.equal(matched.browserOrigin, "https://cityscroll.org");
+  assert.ok(matchedFetch.calls.filter((call) => call.href.includes("artifact-manifest")).length >= 4);
+  assert.ok(matchedFetch.calls.every((call) => !call.href.includes("artifact-manifest") || call.redirect === "manual"));
+
+  calls = 0;
+  const staleFetch = scriptedIdentityFetch({ productionHash: STALE_HASH });
+  const stale = await bindDisclosureBrowserPass({
+    httpSite: IMMUTABLE_ORIGIN,
+    browserOrigin: PRODUCTION_BROWSER_ORIGIN,
+    expectedRevision: EXPECTED_REVISION,
+    fetchImpl: staleFetch.fetchImpl,
+    collectBrowserImpl: () => {
+      calls += 1;
+      throw new Error("stale alias must not be browsed");
+    },
+  });
+  assert.equal(calls, 0);
+  assert.equal(stale.proof.browser_invocations, 0);
+  assert.equal(stale.proof.status, "stale");
+  assert.equal(stale.browserOrigin, null);
+
+  calls = 0;
+  const unboundFetch = scriptedIdentityFetch({ productionStatus: 404 });
+  const unbound = await bindDisclosureBrowserPass({
+    httpSite: IMMUTABLE_ORIGIN,
+    browserOrigin: PRODUCTION_BROWSER_ORIGIN,
+    expectedRevision: EXPECTED_REVISION,
+    fetchImpl: unboundFetch.fetchImpl,
+    collectBrowserImpl: () => {
+      calls += 1;
+      return { observations: [], error: null, raw: null };
+    },
+  });
+  assert.equal(calls, 0);
+  assert.equal(unbound.proof.status, "unbound");
+
+  calls = 0;
+  const redirectFetch = scriptedIdentityFetch({
+    redirectProductionTo: `${IMMUTABLE_ORIGIN}/artifact-manifest.json`,
+  });
+  const redirected = await bindDisclosureBrowserPass({
+    httpSite: IMMUTABLE_ORIGIN,
+    browserOrigin: PRODUCTION_BROWSER_ORIGIN,
+    expectedRevision: EXPECTED_REVISION,
+    fetchImpl: redirectFetch.fetchImpl,
+    collectBrowserImpl: () => {
+      calls += 1;
+      return { observations: [], error: null, raw: null };
+    },
+  });
+  assert.equal(calls, 0);
+  assert.equal(redirected.proof.status, "redirected");
+  assert.equal(redirected.proof.before.production.artifact_hash, null);
+
+  calls = 0;
+  const rolledFetch = scriptedIdentityFetch({ afterProductionHash: STALE_HASH });
+  const rolled = await bindDisclosureBrowserPass({
+    httpSite: IMMUTABLE_ORIGIN,
+    browserOrigin: PRODUCTION_BROWSER_ORIGIN,
+    expectedRevision: EXPECTED_REVISION,
+    fetchImpl: rolledFetch.fetchImpl,
+    collectBrowserImpl: ({ site }) => {
+      calls += 1;
+      return {
+        observations: [{ id: "browser-museum-desktop", url: `${site}/notices/20260810048/` }],
+        error: null,
+        raw: { site },
+      };
+    },
+  });
+  assert.equal(calls, 1);
+  assert.equal(rolled.proof.browser_invocations, 1);
+  assert.equal(rolled.proof.status, "rolled");
+  assert.equal(deploymentIdentityRolled(rolled.proof.before, rolled.proof.after).rolled, true);
+  assert.equal(rolled.browserBundle.observations.length, 1);
+
+  calls = 0;
+  const preview = await bindDisclosureBrowserPass({
+    httpSite: "https://preview.cityscroll.pages.dev",
+    browserOrigin: PRODUCTION_BROWSER_ORIGIN,
+    expectedRevision: EXPECTED_REVISION,
+    fetchImpl: () => {
+      throw new Error("preview must not probe production");
+    },
+    collectBrowserImpl: () => {
+      calls += 1;
+      return { observations: [], error: null, raw: null };
+    },
+  });
+  assert.equal(calls, 0);
+  assert.equal(preview.proof.reasons[0], "refused_non_immutable_http_site");
+
+  const legacy = await bindDisclosureBrowserPass({
+    httpSite: IMMUTABLE_ORIGIN,
+    browserOrigin: null,
+    collectBrowserImpl: ({ site }) => ({ observations: [], error: null, raw: { site } }),
+    fetchImpl: () => {
+      throw new Error("an unbound collection must not probe the alias");
+    },
+  });
+  assert.equal(legacy.bound, false);
+  assert.equal(legacy.browserOrigin, IMMUTABLE_ORIGIN);
+  assert.equal(legacy.proof.browser_invocations, 1);
+});
+
+test("non-preview disclosure keeps HTTP on the immutable URL and still uploads an unready envelope", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "disclosure-origin-"));
+  const evidenceFile = join(dir, "production-readback.json");
+  const scripted = scriptedIdentityFetch({ productionHash: STALE_HASH });
+  let browserCalls = 0;
+  try {
+    const proof = await runProductionDisclosureCommand({
+      artifactsDir: dir,
+      evidenceFile,
+      collect: () => collectProductionReadback({
+        site: IMMUTABLE_ORIGIN,
+        api: "https://api.cityscroll.org",
+        pagesDeploy: {
+          head_sha: EXPECTED_REVISION,
+          updated_at: "2020-01-01T00:00:00.000Z",
+          html_url: IMMUTABLE_ORIGIN,
+        },
+        browserOrigin: PRODUCTION_BROWSER_ORIGIN,
+        collectBrowser: true,
+        sourceRevision: "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        fetchImpl: scripted.fetchImpl,
+        collectBrowserImpl: () => {
+          browserCalls += 1;
+          throw new Error("stale alias must not be browsed");
+        },
+      }),
+    });
+    assert.equal(browserCalls, 0);
+    assert.equal(proof.collections, 1);
+    assert.equal(proof.exitCode, 0);
+    assert.equal(proof.summary.ready, false);
+    assert.equal(proof.envelope.served_build.live_base, IMMUTABLE_ORIGIN);
+    assert.equal(proof.envelope.served_build.browser_origin, null);
+    assert.equal(proof.envelope.served_identity.production_browser_origin.status, "stale");
+    assert.equal(proof.envelope.production_readiness.ready, false);
+    assert.ok(proof.envelope.production_readiness.reason_codes.some((code) => code.startsWith("browser-origin:")));
+    assert.equal(proof.envelope.paths.length >= 22, true);
+    for (const entry of proof.envelope.render_entries) {
+      assert.equal(new URL(entry.live_url).hostname, "8f99586c.cityscroll.pages.dev");
+    }
+    const pageReads = scripted.calls.filter((call) => !/artifact-manifest|first_class_freshness_report/.test(call.href));
+    assert.ok(pageReads.length > 0);
+    for (const call of pageReads) {
+      const host = new URL(call.href).hostname;
+      assert.notEqual(host, "cityscroll.org");
+    }
+    assert.equal(readFileSync(join(dir, DEPLOY_READBACK_ARTIFACT), "utf8"), proof.serialized);
+    assert.equal(existsSync(join(dir, DEPLOY_READINESS_ARTIFACT)), true);
+    const summary = JSON.parse(readFileSync(join(dir, DEPLOY_READINESS_ARTIFACT), "utf8"));
+    assert.equal(summary.ready, false);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("disclosure collection browses the production origin and leaves smoke and the detail canary on the deploy URL", () => {
+  const workflow = readFileSync(join(ROOT, ".github/workflows/deploy-cloudflare-pages.yml"), "utf8");
+  const canary = readFileSync(join(ROOT, "test/live_procurement_disclosure_canary.test.mjs"), "utf8");
+  const step = disclosureCollectionStep(workflow);
+  assert.equal(
+    (step.match(/CITYSCROLL_DISCLOSURE_BROWSER_ORIGIN:\s*(\S+)/) || [])[1],
+    "https://cityscroll.org",
+  );
+  assert.match(step, /CITYSCROLL_PROCUREMENT_BASE_URL:\s*\$\{\{ steps\.origin\.outputs\.base_host \}\}/);
+  assert.match(step, /CITYSCROLL_PAGES_DEPLOY_URL:\s*\$\{\{ steps\.origin\.outputs\.base_host \}\}/);
+  assert.match(workflow, /Prefer the immutable deployment URL when present/);
+  assert.match(workflow, /--base-url \$\{\{ steps\.origin\.outputs\.base_host \}\}/);
+  const detail = workflow.slice(
+    workflow.indexOf("- name: Post-deploy procurement detail parity canary"),
+    workflow.indexOf("- name: Post-deploy procurement disclosure reader-proof collection"),
+  );
+  assert.match(detail, /CITYSCROLL_PROCUREMENT_BASE_URL: \$\{\{ steps\.origin\.outputs\.base_host \}\}/);
+  assert.doesNotMatch(detail, /CITYSCROLL_DISCLOSURE_BROWSER_ORIGIN/);
+  assert.doesNotMatch(canary, /browserOrigin/);
+  assert.doesNotMatch(canary, /CITYSCROLL_DISCLOSURE_BROWSER_ORIGIN/);
+  assert.equal(countLiveDisclosureCollectionPaths(workflow, canary), 1);
 });

@@ -358,8 +358,11 @@ jobs:
         if: needs.deploy.outputs.is_preview != 'true'
         env:
           CITYSCROLL_DISCLOSURE_BROWSER: "1"
+          # HTTP observations stay on the immutable deployment URL.
           CITYSCROLL_PROCUREMENT_BASE_URL: ${{ steps.origin.outputs.base_host }}
           CITYSCROLL_PROCUREMENT_API_BASE_URL: https://api.cityscroll.org
+          # Browser only. Used after this origin is shown to serve that deployment.
+          CITYSCROLL_DISCLOSURE_BROWSER_ORIGIN: https://cityscroll.org
           CITYSCROLL_PAGES_DEPLOY_COMMIT: ${{ github.sha }}
           CITYSCROLL_PAGES_DEPLOY_COMPLETED_AT: ${{ github.event.head_commit.timestamp || '' }}
           CITYSCROLL_PAGES_DEPLOY_URL: ${{ steps.origin.outputs.base_host }}

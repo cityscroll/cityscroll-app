@@ -45,6 +45,7 @@ from procurement_disclosure_browser_readiness import (
     deadline_decision,
     decide_notice_readiness,
     decide_search_readiness,
+    left_intended_origin,
     notice_url_matches,
     project_assertions,
 )
@@ -532,6 +533,11 @@ def measure_search(
                     locator.click(timeout=max(nav_ms, 1), force=True)
                 clicked = True
                 opened = _notice_opened(page)
+                if opened and left_intended_origin(page.url, intended):
+                    opened = False
+                    decision = dict(decision)
+                    decision["error"] = f"redirected off {intended} to {page.url}"
+                    decision["final_url"] = page.url
             except Exception as exc:  # noqa: BLE001
                 clicked = True
                 opened = False
