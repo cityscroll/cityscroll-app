@@ -10,6 +10,7 @@ const runnerPath = new URL("../ops/first-class-refresh/run-warehouse-refresh.sh"
 const preflightPath = new URL("../ops/first-class-refresh/preflight.sh", import.meta.url).pathname;
 const mergeabilityPath = new URL("../tools/check_refresh_mergeability.sh", import.meta.url).pathname;
 const publishPath = new URL("../tools/publish_refresh_data_commit.sh", import.meta.url).pathname;
+const stagePathsPath = new URL("../tools/stage_declared_refresh_paths.sh", import.meta.url).pathname;
 
 const run = (cmd, args, cwd, env = {}) => {
   const result = spawnSync(cmd, args, { cwd, encoding: "utf8", env: { ...process.env, ...env } });
@@ -275,6 +276,7 @@ test("the warehouse runner replays its data commit when main moves after the fir
     writeFileSync(join(work, "ops", "first-class-refresh", "preflight.sh"), readFileSync(preflightPath));
     writeFileSync(join(work, "tools", "check_refresh_mergeability.sh"), readFileSync(mergeabilityPath));
     writeFileSync(join(work, "tools", "publish_refresh_data_commit.sh"), readFileSync(publishPath));
+    writeFileSync(join(work, "tools", "stage_declared_refresh_paths.sh"), readFileSync(stagePathsPath));
     writeFileSync(join(work, "tools", "install_worker_dependencies.sh"), "#!/usr/bin/env bash\nexit 0\n");
     writeFileSync(join(work, "tools", "with_local_a11y_python.sh"), '#!/usr/bin/env bash\n"$@"\n');
     writeFileSync(join(work, "tools", "open_warehouse_refresh_pr.sh"), `#!/usr/bin/env bash\n: > "${openerCalled}"\n`);
@@ -282,6 +284,7 @@ test("the warehouse runner replays its data commit when main moves after the fir
       join(work, "ops", "first-class-refresh", "run-warehouse-refresh.sh"),
       join(work, "tools", "check_refresh_mergeability.sh"),
       join(work, "tools", "publish_refresh_data_commit.sh"),
+      join(work, "tools", "stage_declared_refresh_paths.sh"),
       join(work, "tools", "install_worker_dependencies.sh"),
       join(work, "tools", "with_local_a11y_python.sh"),
       join(work, "tools", "open_warehouse_refresh_pr.sh"),
@@ -456,6 +459,100 @@ exit "$status"
     const receipt = JSON.parse(readFileSync(join(work, ".artifacts", "refresh-publish-receipt.json"), "utf8"));
     assert.equal(receipt.outcome, "refused");
     assert.equal(receipt.attempts, 2);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("the warehouse runner commits eligible files when an excluded path is also ignored", () => {
+  const root = mkdtempSync(join(tmpdir(), "warehouse-refresh-ignored-"));
+  try {
+    const remote = join(root, "remote.git");
+    const work = join(root, "work");
+    const binDir = join(root, "bin");
+    const warehouse = join(root, "warehouse");
+    const openerCalled = join(root, "opener-called");
+    const day = "20260906";
+
+    run("git", ["init", "--bare", "-b", "main", remote], root);
+    run("git", ["clone", remote, work], root);
+    git(work, "config", "user.email", "warehouse-refresh-test");
+    git(work, "config", "user.name", "Test");
+    mkdirSync(join(work, "ops", "first-class-refresh"), { recursive: true });
+    mkdirSync(join(work, "tools"), { recursive: true });
+    mkdirSync(join(work, "site", "data"), { recursive: true });
+    writeFileSync(
+      join(work, ".gitignore"),
+      "site/data/retired.json\nsite/data/retired_dir/\nsite/data/scratch_dir/\n",
+    );
+    writeFileSync(join(work, "site", "data", "dataset.json"), '{"vintage":"first"}\n');
+    writeFileSync(join(work, "site", "data", "old.json"), '{"vintage":"gone"}\n');
+    writeFileSync(join(work, "ops", "first-class-refresh", "run-warehouse-refresh.sh"), readFileSync(runnerPath));
+    writeFileSync(join(work, "ops", "first-class-refresh", "preflight.sh"), readFileSync(preflightPath));
+    writeFileSync(join(work, "tools", "publish_refresh_data_commit.sh"), readFileSync(publishPath));
+    writeFileSync(join(work, "tools", "stage_declared_refresh_paths.sh"), readFileSync(stagePathsPath));
+    writeFileSync(join(work, "tools", "install_worker_dependencies.sh"), "#!/usr/bin/env bash\nexit 0\n");
+    writeFileSync(join(work, "tools", "with_local_a11y_python.sh"), "#!/usr/bin/env bash\n\"$@\"\n");
+    writeFileSync(join(work, "tools", "open_warehouse_refresh_pr.sh"), `#!/usr/bin/env bash\n: > "${openerCalled}"\n`);
+    for (const path of [
+      join(work, "tools", "install_worker_dependencies.sh"),
+      join(work, "tools", "with_local_a11y_python.sh"),
+      join(work, "tools", "open_warehouse_refresh_pr.sh"),
+    ]) chmodSync(path, 0o755);
+    git(work, "add", "-A");
+    git(work, "commit", "-m", "Seed refresh runner");
+    git(work, "push", "origin", "main");
+    git(work, "push", "origin", `HEAD:data/warehouse-refresh-${day}`);
+
+    mkdirSync(binDir);
+    writeFileSync(join(binDir, "date"), "#!/usr/bin/env bash\nprintf '20260906\\n'\n");
+    writeFileSync(
+      join(binDir, "node"),
+      [
+        "#!/usr/bin/env bash",
+        'if [[ " $* " == *" --published-paths "* ]]; then',
+        "  printf 'site\\n:(exclude)site/data/retired.json\\n:(exclude)site/data/retired_dir\\n'",
+        "  exit 0",
+        "fi",
+        'if [[ " $* " == *" --run-due "* ]]; then',
+        "  printf '{\"vintage\":\"second\"}\\n' > site/data/dataset.json",
+        "  printf '{\"new\":1}\\n' > \"site/data/new file.json\"",
+        "  printf '{\"retired\":1}\\n' > site/data/retired.json",
+        "  mkdir -p site/data/retired_dir site/data/scratch_dir",
+        "  printf '{\"shard\":1}\\n' > site/data/retired_dir/shard.json",
+        "  printf '{\"noise\":1}\\n' > site/data/scratch_dir/noise.json",
+        "  rm -f site/data/old.json",
+        "  printf 'unrelated\\n' > notes.txt",
+        "fi",
+        "exit 0",
+      ].join("\n") + "\n",
+    );
+    chmodSync(join(binDir, "date"), 0o755);
+    chmodSync(join(binDir, "node"), 0o755);
+    mkdirSync(join(warehouse, "duckdb"), { recursive: true });
+    writeFileSync(join(warehouse, "duckdb", "cityscroll.duckdb"), "fixture");
+
+    const result = run("bash", [join(work, "ops", "first-class-refresh", "run-warehouse-refresh.sh"), "--in-worktree"], work, {
+      PATH: `${binDir}:${process.env.PATH}`,
+      CITYSCROLL_REPO: work,
+      CITYSCROLL_WAREHOUSE_ROOT: warehouse,
+    });
+    assert.equal(result.status, 0, `${result.stderr}\n${result.stdout}`);
+    const committed = git(work, "-c", "core.quotePath=false", "diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD")
+      .split("\n")
+      .filter(Boolean);
+    assert.ok(committed.includes("site/data/dataset.json"));
+    assert.ok(committed.includes("site/data/new file.json"));
+    assert.ok(committed.includes("site/data/old.json"), "tracked removal is committed");
+    for (const absent of [
+      "site/data/retired.json",
+      "site/data/retired_dir/shard.json",
+      "site/data/scratch_dir/noise.json",
+      "notes.txt",
+    ]) {
+      assert.ok(!committed.includes(absent), `${absent} must stay unstaged`);
+    }
+    assert.equal(run("test", ["-e", openerCalled], root).status, 0);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

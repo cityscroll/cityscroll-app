@@ -411,3 +411,48 @@ test("open_first_class_refresh_pr preserves :(exclude) pathspecs and never commi
     rmSync(f.root, { recursive: true, force: true });
   }
 });
+
+test("open_first_class_refresh_pr commits eligible files when an excluded path is also ignored", () => {
+  const f = fixture();
+  try {
+    // The retired dataset above is excluded but not ignored. A rebuild also
+    // leaves that path on disk under .gitignore. git add then exits 1 after
+    // the eligible sibling is already in the index, and the publish stops.
+    writeFileSync(
+      join(f.work, ".gitignore"),
+      [
+        "site/data/shared_procurement_read_model.json",
+        "site/data/shared_procurement_read_model/",
+        "site/data/scratch_dir/",
+        "",
+      ].join("\n"),
+    );
+    writeFileSync(join(f.work, "site", "data", "shared_procurement_read_model.json"), '{"retired":"ignored"}\n');
+    mkdirSync(join(f.work, "site", "data", "shared_procurement_read_model"), { recursive: true });
+    writeFileSync(join(f.work, "site", "data", "shared_procurement_read_model", "shard.json"), '{"retired":"dir"}\n');
+    mkdirSync(join(f.work, "site", "data", "scratch_dir"), { recursive: true });
+    writeFileSync(join(f.work, "site", "data", "scratch_dir", "noise.json"), '{"no":1}\n');
+    writeFileSync(join(f.work, "site", "data", "current.json"), '{"vintage":"new"}\n');
+    writeFileSync(join(f.work, "site", "data", "my file.json"), '{"space":1}\n');
+    writeFileSync(join(f.work, "notes.txt"), "unrelated\n");
+    const result = invoke(f);
+    assert.equal(result.status, 0, `${result.stderr}\n${result.stdout}`);
+    const committed = git(f.work, "-c", "core.quotePath=false", "diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD")
+      .split("\n")
+      .filter(Boolean);
+    assert.ok(committed.includes("site/data/dataset.json"), "tracked dataset modification is committed");
+    assert.ok(committed.includes("site/data/current.json"), "new sibling is committed");
+    assert.ok(committed.includes("site/data/my file.json"), "new path with a space is committed");
+    for (const absent of [
+      "site/data/shared_procurement_read_model.json",
+      "site/data/shared_procurement_read_model/shard.json",
+      "site/data/scratch_dir/noise.json",
+      "notes.txt",
+      ".gitignore",
+    ]) {
+      assert.ok(!committed.includes(absent), `${absent} must stay unstaged`);
+    }
+  } finally {
+    rmSync(f.root, { recursive: true, force: true });
+  }
+});
