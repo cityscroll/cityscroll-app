@@ -541,3 +541,23 @@ test("Wave 1 Schedule A, event/deadline, and contract-book section extractors pr
     ],
   );
 });
+
+test("a two-page solicitation names an explicit scope section on the heading page", () => {
+  const approved = JSON.parse(readFileSync(path.join(ROOT, "test/fixtures/procurement_document_work/approved-two-page.json"), "utf8"));
+  const projection = readNavigatorDocumentFacts({
+    document: { document_id: approved.document_id, label: approved.label, page_count: approved.pages.length },
+    pages: approved.pages,
+    pageCount: approved.pages.length,
+  });
+  const scope = projection.sections.find((section) => section.id === "scope-specifications");
+  assert.ok(scope);
+  assert.deepEqual(scope.pdf_pages, [2, 2]);
+  assert.equal(scope.standing, "solicitation");
+
+  const image = readNavigatorDocumentFacts({
+    document: { document_id: "img-1", label: "Scanned scope.pdf", page_count: 1 },
+    pages: [{ page_number: 1, text: "SECTION II: SCOPE OF WORK\nIMAGE-ONLY-ROOF-SENTENCE", ocr_required: true }],
+    pageCount: 1,
+  });
+  assert.deepEqual(image.sections.map((section) => [section.id, section.pdf_pages]), [["scope-specifications", [1, 1]]]);
+});

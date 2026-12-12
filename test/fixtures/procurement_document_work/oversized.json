@@ -1,0 +1,38 @@
+{
+  "generated_at": "2026-12-12T15:00:00.000Z",
+  "round_label": "1",
+  "name": "oversized",
+  "rfp_id": "51010",
+  "use_facts_reader": true,
+  "document_id": "901000",
+  "label": "Request for Proposals.pdf",
+  "sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+  "pad_to": 5000,
+  "pad_token": "ROOF-PAD-TOKEN",
+  "pages": [
+    {
+      "page_number": 1,
+      "ocr_required": false,
+      "text": "City of New York PASSPort cover sheet for a public solicitation."
+    },
+    {
+      "page_number": 2,
+      "ocr_required": false,
+      "pad": true,
+      "text": "SECTION II: SCOPE OF WORK\nThe contractor shall replace the roof membrane at Public School 19, including flashing and drains."
+    }
+  ],
+  "expect": {
+    "eligible": 1,
+    "indexed": 0,
+    "abstained": 1,
+    "fetch_failed": 0,
+    "reasons": [
+      "oversized"
+    ],
+    "absent": [
+      "ROOF-PAD-TOKEN",
+      "roof membrane"
+    ]
+  }
+}

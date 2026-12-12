@@ -98,6 +98,27 @@ export function isAllowedNavigatorDocumentUrl(url) {
   }
 }
 
+export function looksLikeHtmlDocument(bytes) {
+  const head = Buffer.from(bytes || "").subarray(0, 256).toString("utf8").replace(/^\uFEFF/, "").trimStart().slice(0, 64).toLowerCase();
+  return head.startsWith("<!doctype html")
+    || head.startsWith("<html")
+    || head.startsWith("<head")
+    || head.startsWith("<body");
+}
+
+function documentBytesFailure(response) {
+  const bytes = response?.bytes;
+  if (!bytes || !bytes.length) return failure("empty_response", { status: response?.status ?? null });
+  if (looksLikeLoginHtml(bytes.toString("utf8"))) return failure("access_required");
+  const isPdf = bytes.length >= PDF_SIGNATURE.length && bytes.subarray(0, PDF_SIGNATURE.length).equals(PDF_SIGNATURE);
+  if (isPdf) return null;
+  const contentType = headerValue(response?.headers, "content-type") || "";
+  if (response?.status === 200 && (looksLikeHtmlDocument(bytes) || /text\/html/i.test(contentType))) {
+    return failure("html_response", { status: 200 });
+  }
+  return failure("non_pdf_signature");
+}
+
 export function looksLikeLoginHtml(html) {
   const source = String(html || "");
   return /<input\b[^>]*type=["']?password/i.test(source)
@@ -461,12 +482,9 @@ export async function observeNavigatorRfxDocuments({
         rowFailures.push(failure(responseFailure.type, { document_id: document.document_id, ...responseFailure }));
         continue;
       }
-      if (looksLikeLoginHtml(response.bytes.toString("utf8"))) {
-        rowFailures.push(failure("access_required", { document_id: document.document_id }));
-        continue;
-      }
-      if (response.bytes.length < PDF_SIGNATURE.length || !response.bytes.subarray(0, PDF_SIGNATURE.length).equals(PDF_SIGNATURE)) {
-        rowFailures.push(failure("non_pdf_signature", { document_id: document.document_id }));
+      const bodyFailure = documentBytesFailure(response);
+      if (bodyFailure) {
+        rowFailures.push(failure(bodyFailure.type, { document_id: document.document_id, status: bodyFailure.status }));
         continue;
       }
 
@@ -692,12 +710,9 @@ export async function observeCityRecordNoticeDocuments({
         rowFailures.push(failure(responseFailure.type, { document_id: documentId, ...responseFailure }));
         continue;
       }
-      if (looksLikeLoginHtml(response.bytes.toString("utf8"))) {
-        rowFailures.push(failure("access_required", { document_id: documentId }));
-        continue;
-      }
-      if (response.bytes.length < PDF_SIGNATURE.length || !response.bytes.subarray(0, PDF_SIGNATURE.length).equals(PDF_SIGNATURE)) {
-        rowFailures.push(failure("non_pdf_signature", { document_id: documentId }));
+      const bodyFailure = documentBytesFailure(response);
+      if (bodyFailure) {
+        rowFailures.push(failure(bodyFailure.type, { document_id: documentId, status: bodyFailure.status }));
         continue;
       }
 

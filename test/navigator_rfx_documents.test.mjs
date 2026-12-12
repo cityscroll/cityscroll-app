@@ -363,6 +363,21 @@ test("a text-less page stays ocr_required and does not invoke OCR or a model", a
   }
 });
 
+test("an HTML document returned with HTTP 200 is an html_response and admits no row", async () => {
+  const html = Buffer.from("<!doctype html><html><body>Procurement document fallback</body></html>");
+  const run = await runObservation({
+    documentResponse: response(html, { contentType: "text/html" }),
+  });
+  try {
+    const shard = run.result.shards.get(BASE_ROW.rfp_id);
+    assert.equal(shard.rows.length, 0);
+    assert.deepEqual(run.result.failures.map((entry) => entry.type), ["html_response"]);
+    assert.equal(run.result.failures[0].status, 200);
+  } finally {
+    cleanup(run);
+  }
+});
+
 test("Navigator observation does not change the public RFx-dump document verdict", () => {
   assert.deepEqual(buildRfxPackageDocumentSurface(BASE_ROW), {
     status: "not_published",

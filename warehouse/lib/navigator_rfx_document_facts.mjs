@@ -868,6 +868,32 @@ function extractGenericEvents(orderedPages) {
   return events;
 }
 
+const EXPLICIT_SCOPE_HEADING = /^(?:SECTION\s+[A-Z0-9]+[:.\-]+\s*)?SCOPE\s+OF\s+(?:WORK|SERVICES)\b/i;
+
+function explicitScopeSection(pages) {
+  const ordered = [...pages].sort((left, right) => left.page_number - right.page_number);
+  for (const page of ordered) {
+    const match = EXPLICIT_SCOPE_HEADING.exec(String(page.normalized_text || "").slice(0, 180));
+    if (!match) continue;
+    return Object.freeze({
+      id: "scope-specifications",
+      label: "Specifications and scope of work",
+      roles: Object.freeze(["scope_specification"]),
+      standing: "solicitation",
+      pdf_pages: Object.freeze([page.page_number, page.page_number]),
+      anchor: match[0].trim().slice(0, 80),
+    });
+  }
+  return null;
+}
+
+function withExplicitScopeSection(sections, pages) {
+  if (sections.some((section) => section.id === "scope-specifications")) return sections;
+  const explicit = explicitScopeSection(pages);
+  if (!explicit) return sections;
+  return [...sections, explicit].sort((left, right) => left.pdf_pages[0] - right.pdf_pages[0]);
+}
+
 function extractGenericSections(orderedPages, totalPages) {
   if (totalPages < 10) return [];
   const hits = [];
@@ -902,10 +928,13 @@ function extractGenericSections(orderedPages, totalPages) {
 }
 
 function genericSolicitationProjection({ document = {}, index, pageCount }) {
-  const orderedPages = [...index.values()]
+  const allPages = [...index.values()];
+  const orderedPages = allPages
     .filter((page) => !page.ocr_required && page.normalized_text)
     .sort((left, right) => left.page_number - right.page_number);
-  if (!orderedPages.length) return null;
+  // An image page can still name a scope heading. The work index then abstains
+  // instead of quoting text that was not read from a text layer.
+  if (!orderedPages.length && !explicitScopeSection(allPages)) return null;
 
   const facts = [];
   const seenIds = new Set();
@@ -936,7 +965,10 @@ function genericSolicitationProjection({ document = {}, index, pageCount }) {
   }
   const events = extractGenericEvents(orderedPages);
   const totalPages = Number.isInteger(pageCount) && pageCount > 0 ? pageCount : orderedPages.length;
-  const sections = extractGenericSections(orderedPages, totalPages);
+  const sections = withExplicitScopeSection(
+    extractGenericSections(orderedPages, totalPages),
+    allPages,
+  );
   if (!facts.length && !events.length && !sections.length) return null;
 
   const label = String(document?.label || "");

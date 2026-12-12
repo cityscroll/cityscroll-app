@@ -1,0 +1,40 @@
+{
+  "generated_at": "2026-12-12T15:00:00.000Z",
+  "round_label": "1",
+  "name": "wrong-standing",
+  "rfp_id": "51006",
+  "document_id": "900600",
+  "label": "Proposed agreement.pdf",
+  "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+  "sections": [
+    {
+      "id": "scope-specifications",
+      "label": "Specifications and scope of work",
+      "standing": "proposed",
+      "pdf_pages": [
+        1,
+        1
+      ],
+      "anchor": "SECTION II: SCOPE OF WORK"
+    }
+  ],
+  "pages": [
+    {
+      "page_number": 1,
+      "ocr_required": false,
+      "text": "SECTION II: SCOPE OF WORK\nWRONG-STANDING-ROOF-SENTENCE at Public School 19."
+    }
+  ],
+  "expect": {
+    "eligible": 1,
+    "indexed": 0,
+    "abstained": 1,
+    "fetch_failed": 0,
+    "reasons": [
+      "wrong_standing"
+    ],
+    "absent": [
+      "WRONG-STANDING-ROOF-SENTENCE"
+    ]
+  }
+}

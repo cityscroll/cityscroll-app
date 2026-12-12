@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -370,4 +371,122 @@ test("warehouse refresh pins and verifies a prior document release including rev
       store, channel, destination: path.join(rootDir, "damaged"),
     }), /release digest mismatch/);
   });
+});
+
+test("refresh publishes an approved scope extract and records an HTML 200 document as fetch-failed", async () => {
+  const approved = JSON.parse(readFileSync(path.join(ROOT, "test/fixtures/procurement_document_work/approved-two-page.json"), "utf8"));
+  const approvedText = approved.expect.text;
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-work-index-"));
+  try {
+    const siteDataDir = path.join(root, "site-data");
+    const stagingDir = path.join(root, "staging");
+    const listingsPath = path.join(root, "listings.json");
+    const rfxDumpPath = path.join(root, "rfxData.js");
+    const summaryOut = path.join(root, "summary.json");
+    cpSync(path.join(PUBLIC_DATA, "procurement_documents.json"), path.join(siteDataDir, "procurement_documents.json"));
+    cpSync(path.join(PUBLIC_DATA, "procurement_documents"), path.join(siteDataDir, "procurement_documents"), { recursive: true });
+    const originalParksBytes = readFileSync(path.join(PUBLIC_DATA, "procurement_documents/rfx-37728.json"));
+
+    writeFileSync(listingsPath, JSON.stringify({
+      notices: ["51001", "51002"].map((rfpId, index) => ({
+        request_id: `2026125100${index + 1}`,
+        notice_id: `notice:2026125100${index + 1}`,
+        coverage: {
+          documents_listed: {
+            state: "available",
+            data: { rfp_id: rfpId, basis: ["pin_equals_epin"] },
+          },
+        },
+      })),
+    }));
+    writeFileSync(rfxDumpPath, `var public_rfx_data = ${JSON.stringify([
+      ["51001", "051001", "Construction", "Construction Services", "85027B5101", "Public School 19 roof", "Department of Education", "Released", "12/01/2026", "01/15/2027 2:00:00 PM"],
+      ["51002", "051002", "Construction", "Construction Services", "85027B5102", "HTML fallback package", "Department of Education", "Released", "12/01/2026", "01/16/2027 2:00:00 PM"],
+    ])};\n`);
+
+    let failApproved = false;
+    const htmlBody = Buffer.from("<!doctype html><html><body>HTML fallback for the scope section index</body></html>");
+    const httpGet = async (url, request) => {
+      if (failApproved && String(url).endsWith("/51001")) {
+        return { ok: false, failure: { type: "http_error", status: 503, request_url: url } };
+      }
+      if (request.kind === "navigator" && String(url).endsWith("/51001")) {
+        return { ok: true, status: 200, finalUrl: url, headers: { get: () => "text/html" }, bytes: Buffer.from(sampleNavigatorHtml("51001", "051001", "900100", "Request for Proposals.pdf")) };
+      }
+      if (request.kind === "navigator" && String(url).endsWith("/51002")) {
+        return { ok: true, status: 200, finalUrl: url, headers: { get: () => "text/html" }, bytes: Buffer.from(sampleNavigatorHtml("51002", "051002", "900200", "Scope section")) };
+      }
+      if (request.kind === "document" && String(url).includes("documentId=900100")) {
+        return { ok: true, status: 200, finalUrl: url, headers: { get: () => "application/pdf" }, bytes: MINIMAL_PDF };
+      }
+      if (request.kind === "document" && String(url).includes("documentId=900200")) {
+        return { ok: true, status: 200, finalUrl: url, headers: { get: () => "text/html" }, bytes: htmlBody };
+      }
+      return { ok: false, failure: { type: "http_error", status: 503, request_url: url } };
+    };
+    const extractor = async (bytes) => {
+      assert.equal(Buffer.from(bytes).subarray(0, 5).toString("utf8"), "%PDF-");
+      return {
+        status: "ok",
+        reason: null,
+        method: "pdf_text_layer_per_page",
+        pdf_library: "test-pdf 1.0",
+        pages: approved.pages,
+      };
+    };
+    const first = await refreshOpenProcurementDocuments({
+      listingsPath,
+      siteDataDir,
+      stagingDir,
+      summaryOut,
+      rfxDumpPath,
+      pauseMs: 0,
+      httpGet,
+      extractor,
+      pdfLibraryVersion: "test-pdf 1.0",
+      nowIso: () => "2026-12-12T15:00:00.000Z",
+    });
+    assert.deepEqual(first.work, { eligible: 1, indexed: 1, abstained: 0, fetch_failed: 1 });
+    assert.equal(first.failure_count, 1);
+    assert.equal(first.failures[0].type, "html_response");
+    const servedPath = path.join(siteDataDir, "procurement_documents/work.json");
+    const served = JSON.parse(readFileSync(servedPath, "utf8"));
+    assert.equal(served.schema, "cityscroll.procurement_document_work_index.v1");
+    assert.equal(served.entries.length, 1);
+    assert.equal(served.entries[0].text, approvedText);
+    assert.equal(served.entries[0].page, 2);
+    assert.equal(served.entries[0].rfp_id, "51001");
+    assert.equal(served.entries[0].text_sha256, createHash("sha256").update(approvedText).digest("hex"));
+    assert.equal(JSON.stringify(served).includes("jane.doe"), false);
+    assert.equal(JSON.stringify(served).includes("555-0199"), false);
+    assert.equal(JSON.stringify(served).includes("HTML fallback for the scope section index"), false);
+    assert.ok(readFileSync(path.join(siteDataDir, "procurement_documents/rfx-37728.json")).equals(originalParksBytes));
+    const approvedShardBytes = readFileSync(path.join(siteDataDir, "procurement_documents/rfx-51001.json"));
+    const publication = readProcurementDocumentPublication(siteDataDir);
+    assert.equal(publication.manifest.work_index.path, "procurement_documents/work.json");
+    assert.deepEqual(publication.manifest.coverage.work, first.work);
+
+    failApproved = true;
+    const second = await refreshOpenProcurementDocuments({
+      listingsPath,
+      siteDataDir,
+      stagingDir,
+      summaryOut,
+      rfxDumpPath,
+      pauseMs: 0,
+      httpGet,
+      extractor,
+      pdfLibraryVersion: "test-pdf 1.0",
+      nowIso: () => "2026-12-12T16:00:00.000Z",
+    });
+    assert.deepEqual(second.work, { eligible: 1, indexed: 1, abstained: 0, fetch_failed: 2 });
+    const carried = JSON.parse(readFileSync(servedPath, "utf8"));
+    assert.equal(carried.entries[0].text, approvedText);
+    assert.equal(carried.entries[0].page, 2);
+    assert.equal(carried.generated_at, "2026-12-12T16:00:00.000Z");
+    assert.ok(readFileSync(path.join(siteDataDir, "procurement_documents/rfx-51001.json")).equals(approvedShardBytes));
+    assert.ok(readFileSync(path.join(siteDataDir, "procurement_documents/rfx-37728.json")).equals(originalParksBytes));
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });

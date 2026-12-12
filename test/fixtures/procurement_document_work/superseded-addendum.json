@@ -1,0 +1,100 @@
+{
+  "generated_at": "2026-12-12T15:00:00.000Z",
+  "round_label": "1",
+  "name": "superseded-addendum",
+  "rfp_id": "51007",
+  "documents": [
+    {
+      "document_id": "910001",
+      "label": "Solicitation",
+      "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "sections": [
+        {
+          "id": "scope-specifications",
+          "label": "Specifications and scope of work",
+          "standing": "solicitation",
+          "pdf_pages": [
+            1,
+            1
+          ],
+          "anchor": "SECTION II: SCOPE OF WORK"
+        }
+      ],
+      "pages": [
+        {
+          "page_number": 1,
+          "ocr_required": false,
+          "text": "SECTION II: SCOPE OF WORK\nThe contractor shall replace the base roof membrane at Public School 19."
+        }
+      ]
+    },
+    {
+      "document_id": "910002",
+      "label": "Addendum 1",
+      "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "sections": [
+        {
+          "id": "scope-specifications",
+          "label": "Specifications and scope of work",
+          "standing": "solicitation",
+          "pdf_pages": [
+            1,
+            1
+          ],
+          "anchor": "SECTION II: SCOPE OF WORK"
+        }
+      ],
+      "pages": [
+        {
+          "page_number": 1,
+          "ocr_required": false,
+          "text": "SECTION II: SCOPE OF WORK\nThe contractor shall replace the superseded roof membrane at Public School 19."
+        }
+      ]
+    },
+    {
+      "document_id": "910003",
+      "label": "Addendum 2",
+      "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+      "sections": [
+        {
+          "id": "scope-specifications",
+          "label": "Specifications and scope of work",
+          "standing": "solicitation",
+          "pdf_pages": [
+            1,
+            1
+          ],
+          "anchor": "SECTION II: SCOPE OF WORK"
+        }
+      ],
+      "pages": [
+        {
+          "page_number": 1,
+          "ocr_required": false,
+          "text": "SECTION II: SCOPE OF WORK\nThe contractor shall replace the current roof membrane at Public School 19, including flashing and drains."
+        }
+      ]
+    }
+  ],
+  "expect": {
+    "eligible": 3,
+    "indexed": 2,
+    "abstained": 1,
+    "fetch_failed": 0,
+    "reasons": [
+      "superseded_addendum"
+    ],
+    "indexed_document_ids": [
+      "910001",
+      "910003"
+    ],
+    "absent": [
+      "superseded roof membrane"
+    ],
+    "present": [
+      "base roof membrane",
+      "current roof membrane"
+    ]
+  }
+}
