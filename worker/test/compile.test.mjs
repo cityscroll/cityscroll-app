@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { compileSub, ensureExamCertificationConstellation, examOpenWindowBand, rowsForCompiledQuery } from "../src/lib/compile.mjs";
+import examCertificationFixture from "../../test/fixtures/exam_certification_constellation.json" with { type: "json" };
+import { compileSub, examOpenWindowBand, rowsForCompiledQuery } from "../src/lib/compile.mjs";
 
 test("money + minAmount → City Record award query (request_id diff)", () => {
   const q = compileSub({ lens: "money", filter: { minAmount: 1000000 } }, "2026-06-30");
@@ -201,12 +202,7 @@ test("exam interest-area watch replays the staffing artifact and keys NOE-posted
   assert.equal(examOpenWindowBand({application_start:"2026-10-01",application_end:"2026-10-15"},"2026-08-03"),"approaching");
 });
 
-test("agency-scoped exam watch returns certified exams only", async () => {
-  // compileSub() now imports the exam certification constellation lazily so its
-  // parse stays off the Worker startup CPU path. rowsForCompiledQuery() primes
-  // the cache in production before the synchronous transform; prime it here so
-  // the direct transformRows() call below sees the same certification data.
-  await ensureExamCertificationConstellation();
+test("agency-scoped exam watch returns certified exams only", () => {
   const q = compileSub({
     lens: "people",
     filter: { view: "guide", agency: "Parks and Recreation" },
@@ -214,7 +210,7 @@ test("agency-scoped exam watch returns certified exams only", async () => {
   const rows = q.transformRows({ exams: [
     { exam_number: "1003", title: "Certified Parks exam", application_start: "2026-09-01", application_end: "2026-09-30" },
     { exam_number: "9998", title: "Unrelated exam", application_start: "2026-09-01", application_end: "2026-09-30" },
-  ] });
+  ] }, examCertificationFixture);
   assert.deepEqual(rows.map((row) => row.exam_number), ["1003"]);
 });
 

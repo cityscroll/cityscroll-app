@@ -1,0 +1,479 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-08-06T00:00:00Z",
+  "relation": {
+    "type": "certified_to_agency",
+    "label": "Certified to agency",
+    "evidence": "Publisher-issued certification records state that a list was certified at the request of an agency.",
+    "distinction": "This is separate from appointing_agency, which describes the agency on a hire or appointment record.",
+    "confidence": "publisher_record",
+    "candidates_rendered": false
+  },
+  "source": {
+    "system": "socrata",
+    "dataset_id": "a9md-ynri",
+    "observed_on": "2026-08-06",
+    "privacy": "Grouped counts only; candidate names, ranks, and per-person rows are not retained.",
+    "landing_page": "https://data.cityofnewyork.us/d/a9md-ynri",
+    "endpoint": "https://data.cityofnewyork.us/resource/a9md-ynri.json",
+    "query": {
+      "shape": "Socrata grouped aggregate",
+      "group_by": [
+        "exam_no",
+        "list_agency_code",
+        "list_agency_desc"
+      ],
+      "fields": [
+        "exam_no",
+        "list_agency_code",
+        "list_agency_desc",
+        "count(*) as certification_record_count",
+        "sum(no_certified) as certified_count",
+        "sum(no_requested) as requested_count",
+        "sum(no_vacancies) as vacancy_count",
+        "min(cert_date) as first_cert_date",
+        "max(cert_date) as last_cert_date"
+      ]
+    }
+  },
+  "coverage": {
+    "grouped_rows": 7105,
+    "source_rows": 6664014,
+    "published_edges": 6,
+    "exams_with_edges": 6,
+    "agencies_with_edges": 3,
+    "blocked_rows": {},
+    "blocked_total": 0,
+    "status": "qualified_publisher_edges",
+    "note": "Published edges require a non-empty publisher agency label and exact exam_no; blocked rows remain outside both constellations."
+  },
+  "edges": [
+    {
+      "type": "certified_to_agency",
+      "from": "exam:1003",
+      "to": "agency:id:parks-and-recreation",
+      "method": "publisher_certification_record_v1",
+      "method_version": "1",
+      "evidence": {
+        "source_system": "socrata",
+        "source_record_id": "a9md-ynri:exam:1003:agency:846",
+        "source_fields": [
+          "exam_no",
+          "list_agency_code",
+          "list_agency_desc",
+          "cert_date",
+          "no_certified",
+          "no_requested",
+          "no_vacancies"
+        ],
+        "basis": "publisher_certification_record",
+        "observed_at": "2026-08-06",
+        "input_value": "DEPARTMENT OF PARKS & RECREATION"
+      },
+      "confidence": "publisher_record",
+      "id": "exam:1003|agency:id:parks-and-recreation",
+      "agency_name": "Parks and Recreation",
+      "label": "Certified to agency",
+      "counts": {
+        "source_records": 22,
+        "certified": 94,
+        "requested": 1180,
+        "vacancies": 320
+      },
+      "observed": {
+        "from": "2016-12-21",
+        "through": "2018-02-15"
+      },
+      "source_exam_numbers": [
+        "01003"
+      ],
+      "source_agency_codes": [
+        "846"
+      ],
+      "source_agency_labels": [
+        "DEPARTMENT OF PARKS & RECREATION"
+      ]
+    },
+    {
+      "type": "certified_to_agency",
+      "from": "exam:1194",
+      "to": "agency:id:citywide-administrative-services",
+      "method": "publisher_certification_record_v1",
+      "method_version": "1",
+      "evidence": {
+        "source_system": "socrata",
+        "source_record_id": "a9md-ynri:exam:1194:agency:868",
+        "source_fields": [
+          "exam_no",
+          "list_agency_code",
+          "list_agency_desc",
+          "cert_date",
+          "no_certified",
+          "no_requested",
+          "no_vacancies"
+        ],
+        "basis": "publisher_certification_record",
+        "observed_at": "2026-08-06",
+        "input_value": "DEPARTMENT OF CITYWIDE ADMINISTRATIVE SERVICES"
+      },
+      "confidence": "publisher_record",
+      "id": "exam:1194|agency:id:citywide-administrative-services",
+      "agency_name": "Citywide Administrative Services",
+      "label": "Certified to agency",
+      "counts": {
+        "source_records": 2,
+        "certified": 4,
+        "requested": 18,
+        "vacancies": 6
+      },
+      "observed": {
+        "from": "2026-08-04",
+        "through": "2026-08-04"
+      },
+      "source_exam_numbers": [
+        "01194"
+      ],
+      "source_agency_codes": [
+        "868"
+      ],
+      "source_agency_labels": [
+        "DEPARTMENT OF CITYWIDE ADMINISTRATIVE SERVICES"
+      ]
+    },
+    {
+      "type": "certified_to_agency",
+      "from": "exam:6001",
+      "to": "agency:id:parks-and-recreation",
+      "method": "publisher_certification_record_v1",
+      "method_version": "1",
+      "evidence": {
+        "source_system": "socrata",
+        "source_record_id": "a9md-ynri:exam:6001:agency:846",
+        "source_fields": [
+          "exam_no",
+          "list_agency_code",
+          "list_agency_desc",
+          "cert_date",
+          "no_certified",
+          "no_requested",
+          "no_vacancies"
+        ],
+        "basis": "publisher_certification_record",
+        "observed_at": "2026-08-06",
+        "input_value": "DEPARTMENT OF PARKS & RECREATION"
+      },
+      "confidence": "publisher_record",
+      "id": "exam:6001|agency:id:parks-and-recreation",
+      "agency_name": "Parks and Recreation",
+      "label": "Certified to agency",
+      "counts": {
+        "source_records": 214,
+        "certified": 11721,
+        "requested": 10700,
+        "vacancies": 214
+      },
+      "observed": {
+        "from": "2025-12-17",
+        "through": "2026-06-26"
+      },
+      "source_exam_numbers": [
+        "06001"
+      ],
+      "source_agency_codes": [
+        "846"
+      ],
+      "source_agency_labels": [
+        "DEPARTMENT OF PARKS & RECREATION"
+      ]
+    },
+    {
+      "type": "certified_to_agency",
+      "from": "exam:7013",
+      "to": "agency:id:citywide-administrative-services",
+      "method": "publisher_certification_record_v1",
+      "method_version": "1",
+      "evidence": {
+        "source_system": "socrata",
+        "source_record_id": "a9md-ynri:exam:7013:agency:868",
+        "source_fields": [
+          "exam_no",
+          "list_agency_code",
+          "list_agency_desc",
+          "cert_date",
+          "no_certified",
+          "no_requested",
+          "no_vacancies"
+        ],
+        "basis": "publisher_certification_record",
+        "observed_at": "2026-08-06",
+        "input_value": "DEPARTMENT OF CITYWIDE ADMINISTRATIVE SERVICES"
+      },
+      "confidence": "publisher_record",
+      "id": "exam:7013|agency:id:citywide-administrative-services",
+      "agency_name": "Citywide Administrative Services",
+      "label": "Certified to agency",
+      "counts": {
+        "source_records": 50,
+        "certified": 1156,
+        "requested": 3140,
+        "vacancies": 364
+      },
+      "observed": {
+        "from": "2018-06-28",
+        "through": "2019-04-22"
+      },
+      "source_exam_numbers": [
+        "07013"
+      ],
+      "source_agency_codes": [
+        "868"
+      ],
+      "source_agency_labels": [
+        "DEPARTMENT OF CITYWIDE ADMINISTRATIVE SERVICES"
+      ]
+    },
+    {
+      "type": "certified_to_agency",
+      "from": "exam:7004",
+      "to": "agency:id:district-attorney-richmond-county",
+      "method": "publisher_certification_record_v1",
+      "method_version": "1",
+      "evidence": {
+        "source_system": "socrata",
+        "source_record_id": "a9md-ynri:exam:7004:agency:905",
+        "source_fields": [
+          "exam_no",
+          "list_agency_code",
+          "list_agency_desc",
+          "cert_date",
+          "no_certified",
+          "no_requested",
+          "no_vacancies"
+        ],
+        "basis": "publisher_certification_record",
+        "observed_at": "2026-08-06",
+        "input_value": "DISTRICT ATTORNEY-RICHMOND COUNTY"
+      },
+      "confidence": "publisher_record",
+      "id": "exam:7004|agency:id:district-attorney-richmond-county",
+      "agency_name": "District Attorney - Richmond County",
+      "label": "Certified to agency",
+      "counts": {
+        "source_records": 274,
+        "certified": 37556,
+        "requested": 16200,
+        "vacancies": 408
+      },
+      "observed": {
+        "from": "2017-11-02",
+        "through": "2017-12-19"
+      },
+      "source_exam_numbers": [
+        "07004"
+      ],
+      "source_agency_codes": [
+        "905"
+      ],
+      "source_agency_labels": [
+        "DISTRICT ATTORNEY-RICHMOND COUNTY"
+      ]
+    },
+    {
+      "type": "certified_to_agency",
+      "from": "exam:7011",
+      "to": "agency:id:district-attorney-richmond-county",
+      "method": "publisher_certification_record_v1",
+      "method_version": "1",
+      "evidence": {
+        "source_system": "socrata",
+        "source_record_id": "a9md-ynri:exam:7011:agency:905",
+        "source_fields": [
+          "exam_no",
+          "list_agency_code",
+          "list_agency_desc",
+          "cert_date",
+          "no_certified",
+          "no_requested",
+          "no_vacancies"
+        ],
+        "basis": "publisher_certification_record",
+        "observed_at": "2026-08-06",
+        "input_value": "DISTRICT ATTORNEY-RICHMOND COUNTY"
+      },
+      "confidence": "publisher_record",
+      "id": "exam:7011|agency:id:district-attorney-richmond-county",
+      "agency_name": "District Attorney - Richmond County",
+      "label": "Certified to agency",
+      "counts": {
+        "source_records": 30,
+        "certified": 900,
+        "requested": 900,
+        "vacancies": 90
+      },
+      "observed": {
+        "from": "2017-10-24",
+        "through": "2017-10-24"
+      },
+      "source_exam_numbers": [
+        "07011"
+      ],
+      "source_agency_codes": [
+        "905"
+      ],
+      "source_agency_labels": [
+        "DISTRICT ATTORNEY-RICHMOND COUNTY"
+      ]
+    }
+  ],
+  "by_exam": [
+    {
+      "ref": "exam:1003",
+      "exam_no": "1003",
+      "relation": "certified_to_agency",
+      "edge_count": 1,
+      "counts": {
+        "source_records": 22,
+        "certified": 94,
+        "requested": 1180,
+        "vacancies": 320
+      },
+      "edge_refs": [
+        "exam:1003|agency:id:parks-and-recreation"
+      ],
+      "title": null
+    },
+    {
+      "ref": "exam:1194",
+      "exam_no": "1194",
+      "relation": "certified_to_agency",
+      "edge_count": 1,
+      "counts": {
+        "source_records": 1124,
+        "certified": 49499,
+        "requested": 113528,
+        "vacancies": 2413
+      },
+      "edge_refs": [
+        "exam:1194|agency:id:citywide-administrative-services"
+      ],
+      "title": null
+    },
+    {
+      "ref": "exam:6001",
+      "exam_no": "6001",
+      "relation": "certified_to_agency",
+      "edge_count": 1,
+      "counts": {
+        "source_records": 2680,
+        "certified": 160246,
+        "requested": 185185,
+        "vacancies": 6550
+      },
+      "edge_refs": [
+        "exam:6001|agency:id:parks-and-recreation"
+      ],
+      "title": "Administrative Architect"
+    },
+    {
+      "ref": "exam:7004",
+      "exam_no": "7004",
+      "relation": "certified_to_agency",
+      "edge_count": 1,
+      "counts": {
+        "source_records": 11277,
+        "certified": 1404373,
+        "requested": 1049321,
+        "vacancies": 68936
+      },
+      "edge_refs": [
+        "exam:7004|agency:id:district-attorney-richmond-county"
+      ],
+      "title": "Administrative Management Auditor"
+    },
+    {
+      "ref": "exam:7011",
+      "exam_no": "7011",
+      "relation": "certified_to_agency",
+      "edge_count": 1,
+      "counts": {
+        "source_records": 87543,
+        "certified": 103242931,
+        "requested": 7019696,
+        "vacancies": 287575
+      },
+      "edge_refs": [
+        "exam:7011|agency:id:district-attorney-richmond-county"
+      ],
+      "title": "Auto Mechanic (CUNY)"
+    },
+    {
+      "ref": "exam:7013",
+      "exam_no": "7013",
+      "relation": "certified_to_agency",
+      "edge_count": 1,
+      "counts": {
+        "source_records": 84,
+        "certified": 2158,
+        "requested": 6887,
+        "vacancies": 636
+      },
+      "edge_refs": [
+        "exam:7013|agency:id:citywide-administrative-services"
+      ],
+      "title": "Automotive Service Worker"
+    }
+  ],
+  "by_agency": [
+    {
+      "ref": "agency:id:citywide-administrative-services",
+      "agency_id": "citywide-administrative-services",
+      "agency_name": "Citywide Administrative Services",
+      "relation": "certified_to_agency",
+      "edge_count": 2,
+      "counts": {
+        "source_records": 154174,
+        "certified": 216768976,
+        "requested": 24630755,
+        "vacancies": 685680
+      },
+      "edge_refs": [
+        "exam:1194|agency:id:citywide-administrative-services",
+        "exam:7013|agency:id:citywide-administrative-services"
+      ]
+    },
+    {
+      "ref": "agency:id:district-attorney-richmond-county",
+      "agency_id": "district-attorney-richmond-county",
+      "agency_name": "District Attorney - Richmond County",
+      "relation": "certified_to_agency",
+      "edge_count": 2,
+      "counts": {
+        "source_records": 356,
+        "certified": 40958,
+        "requested": 19700,
+        "vacancies": 550
+      },
+      "edge_refs": [
+        "exam:7004|agency:id:district-attorney-richmond-county",
+        "exam:7011|agency:id:district-attorney-richmond-county"
+      ]
+    },
+    {
+      "ref": "agency:id:parks-and-recreation",
+      "agency_id": "parks-and-recreation",
+      "agency_name": "Parks and Recreation",
+      "relation": "certified_to_agency",
+      "edge_count": 2,
+      "counts": {
+        "source_records": 99449,
+        "certified": 101240585,
+        "requested": 32940403,
+        "vacancies": 720289
+      },
+      "edge_refs": [
+        "exam:1003|agency:id:parks-and-recreation",
+        "exam:6001|agency:id:parks-and-recreation"
+      ]
+    }
+  ]
+}

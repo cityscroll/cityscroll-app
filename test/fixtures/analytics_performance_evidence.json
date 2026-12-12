@@ -1,0 +1,31 @@
+{
+  "schema": "cityscroll.analytics_performance_evidence.v1",
+  "snapshot_date": "2026-12-10",
+  "generated_at": "2026-12-10T22:24:26.058Z",
+  "rows": [
+    {
+      "prime_contract_id": "CT102520278802874",
+      "agency": "Law Department",
+      "prime_vendor": "DAI MANAGEMENT CONSULTANTS INC",
+      "registration_fiscal_year": 2027,
+      "contract_amount_band": "$100,000–$999,999",
+      "current_registered_amount": 356566,
+      "evidence_state": "no-located-evidence",
+      "evidence_items": [],
+      "unresolved": true,
+      "financial_fact": "registered_contract"
+    },
+    {
+      "prime_contract_id": "CT104020273050958",
+      "agency": "Department of Education",
+      "prime_vendor": "SUCCESS IN MOTION 4U LLC",
+      "registration_fiscal_year": 2027,
+      "contract_amount_band": "Under $100,000",
+      "current_registered_amount": 25000,
+      "evidence_state": "no-located-evidence",
+      "evidence_items": [],
+      "unresolved": true,
+      "financial_fact": "registered_contract"
+    }
+  ]
+}

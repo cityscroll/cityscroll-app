@@ -493,7 +493,6 @@ site/data/council_land_matter_links.json
 site/data/district_activity.json
 site/data/doing_business_warehouse_lookup.json
 site/data/entity_intelligence_lookup.json
-site/data/exam_certification_constellation.json
 site/data/following_procurement_suggestions.json
 site/data/geography/layer_registry.json
 site/data/geography/layers/nta2020/26B.json
@@ -503,7 +502,6 @@ site/data/land_place_membership.json
 site/data/land_procedure_profiles.json
 site/data/land_project_catalog.json
 site/data/land_upcoming_hearings.json
-site/data/legal_code/manifest.json
 site/data/meeting_notice_materialization.json
 site/data/meeting_outcomes_snapshot.json
 site/data/meetings_domain_observations.json
@@ -1149,6 +1147,7 @@ test/fixtures/determinism-lint/repo/tools/positive_gate.mjs
 test/fixtures/determinism-lint/repo/tools/reachable_gate.mjs
 test/fixtures/determinism-lint/repo/tools/write_mode.mjs
 test/fixtures/entity-intelligence/hpd_connection_view.json
+test/fixtures/exam_certification_constellation.json
 test/fixtures/franchise_concession/field_cases.json
 test/fixtures/inverse-control-plane/positive/test-example.mjs
 test/fixtures/land_prediction_backtest/gold.v1.json

@@ -5380,7 +5380,9 @@
       "last_known_good_behavior": "Retain the last verified public performance-evidence coverage within its hard age and label the panel degraded.",
       "resident_stale_behavior": "Do not characterize performance-evidence coverage as current after the hard maximum age.",
       "resident_unavailable_behavior": "Show performance-evidence coverage as unavailable; never equate unavailable evidence with no evidence.",
-      "production_evidence_field": "first_class.contracts_performance_evidence"
+      "production_evidence_field": "first_class.contracts_performance_evidence",
+      "hosted_refresh_required": false,
+      "freshness_source": "served_release"
     },
     {
       "id": "committee-graph",
@@ -5951,7 +5953,8 @@
       "resident_stale_behavior": "Do not describe a notice's listed files as its current public documents after the hard maximum age.",
       "resident_unavailable_behavior": "Show the document listings as unavailable; never read a missing or unbound list as a notice having no public files.",
       "production_evidence_field": "first_class.open_notice_document_listings",
-      "hosted_refresh_required": false
+      "hosted_refresh_required": false,
+      "freshness_source": "served_release"
     },
     {
       "id": "open-procurement-documents",

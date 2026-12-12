@@ -11,11 +11,11 @@
     },
     {
       "id": "solicitation-document-manifest",
-      "path": "site/data/procurement_documents.json"
+      "path": "test/fixtures/procurement_documents_publication/procurement_documents.json"
     },
     {
       "id": "solicitation-document-shard",
-      "path": "site/data/procurement_documents/rfx-37728.json"
+      "path": "test/fixtures/procurement_documents_publication/procurement_documents/rfx-37728.json"
     },
     {
       "id": "solicitation-document-publication-tests",

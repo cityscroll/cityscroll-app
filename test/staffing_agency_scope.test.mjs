@@ -61,7 +61,7 @@ test("SODA agency clause expands Parks to the published personnel spelling", () 
 
 test("exam certification edges filter staffing exams to Parks; unscoped exams stay out", () => {
   const certification = JSON.parse(
-    readFileSync(new URL("../site/data/exam_certification_constellation.json", import.meta.url), "utf8"),
+    readFileSync(new URL("./fixtures/exam_certification_constellation.json", import.meta.url), "utf8"),
   );
   const exams = JSON.parse(
     readFileSync(new URL("../site/data/staffing_exams.json", import.meta.url), "utf8"),

@@ -18,6 +18,7 @@ import {
 } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { isDatasetGitRetired } from "./lib/r2_dataset_retirement.mjs";
 
 import { LAND_PROJECT_CATALOG_PATH } from "../site/land_project_catalog.mjs";
 import {
@@ -120,28 +121,23 @@ function expectedEvidenceKeys() {
   return keys;
 }
 
-function isParcelGeographyRetiredToR2(root = ROOT) {
-  const registryPath = path.join(root, "ops/first-class-refresh/r2-data-plane-datasets.json");
-  if (!existsSync(registryPath)) return false;
-  try {
-    const reg = JSON.parse(readFileSync(registryPath, "utf8"));
-    return Boolean(reg.datasets?.some((d) => d.dataset_id === "parcel-geography" && d.git_commit === false));
-  } catch {
-    return false;
-  }
-}
-
 export function writeLandPlaceMembership({ check = false, root = ROOT } = {}) {
   const indexPath = path.join(root, LAND_PLACE_MEMBERSHIP_PATH);
   const evidenceDir = path.join(root, LAND_PLACE_EVIDENCE_DIR);
   const expectedKeys = expectedEvidenceKeys();
 
-  if (check && !existsSync(path.join(root, PARCEL_GEOGRAPHY_MANIFEST_PATH)) && isParcelGeographyRetiredToR2(root)) {
+  if (check && !existsSync(path.join(root, PARCEL_GEOGRAPHY_MANIFEST_PATH)) && isDatasetGitRetired("parcel-geography", root)) {
     if (!existsSync(indexPath)) {
       throw new Error(`${LAND_PLACE_MEMBERSHIP_PATH} missing; rerun without --check`);
     }
     const index = JSON.parse(readFileSync(indexPath, "utf8"));
     assertLandPlaceMembershipPopulation(index);
+    if (!existsSync(evidenceDir) && isDatasetGitRetired("land-place-evidence", root)) {
+      if (!/^[a-f0-9]{64}$/.test(index.generation?.id || "")) {
+        throw new Error("pinned Land membership is missing its generation");
+      }
+      return { index, evidenceShards: null, retired_to_r2: true };
+    }
     if (!existsSync(evidenceDir)) {
       throw new Error(`${LAND_PLACE_EVIDENCE_DIR} missing; rerun without --check`);
     }
@@ -221,15 +217,15 @@ const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPat
 if (isMain) {
   const args = parseArgs(process.argv);
   const built = writeLandPlaceMembership({ check: args.check });
-  const nonempty = Object.values(built.evidenceShards).filter((shard) => shard.project_count > 0).length;
+  const shards = built.evidenceShards ? Object.values(built.evidenceShards) : null;
   console.log(
     args.check ? "land_place_membership ok" : "land_place_membership wrote",
     {
       path: LAND_PLACE_MEMBERSHIP_PATH,
       evidence_dir: LAND_PLACE_EVIDENCE_DIR,
       project_count: built.index.project_count,
-      evidence_shards: LAND_PLACE_EVIDENCE_SHARD_COUNT,
-      nonempty_evidence_shards: nonempty,
+      evidence_shards: shards?.length ?? null,
+      nonempty_evidence_shards: shards?.filter((shard) => shard.project_count > 0).length ?? null,
       content_id: built.index.generation.content_id,
       bbl_source: built.index.bbl_source.status,
     },

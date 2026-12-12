@@ -18,7 +18,6 @@ import {
 import {
   LAND_PLACE_ASSOCIATION_KIND,
   LAND_PLACE_BBL_ASSOCIATION_STATES,
-  LAND_PLACE_EVIDENCE_DIR,
   LAND_PLACE_EVIDENCE_SHARD_COUNT,
   LAND_PLACE_EVIDENCE_SHARD_SCHEMA,
   LAND_PLACE_LAYERS,
@@ -44,7 +43,6 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CATALOG_PATH = join(ROOT, "site/data/land_project_catalog.json");
 const BBL_PATH = join(ROOT, "site/data/zap_bbl_warehouse_lookup.json");
 const INDEX_PATH = join(ROOT, LAND_PLACE_MEMBERSHIP_PATH);
-const EVIDENCE_DIR = join(ROOT, LAND_PLACE_EVIDENCE_DIR);
 
 function readJson(path) {
   return JSON.parse(readFileSync(path, "utf8"));
@@ -268,11 +266,20 @@ describe("land_place_membership", () => {
     const bblIndex = readJson(BBL_PATH);
     const byProject = indexProjectBblAssociations(bblIndex);
 
+    const parcelDir = resolveGeographyDir(ROOT, "parcel-geography");
+    const { evidenceShards } = buildLandPlaceMembership({
+      catalog: readJson(CATALOG_PATH),
+      bblIndex,
+      parcelManifest: readJson(join(parcelDir, "manifest.json")),
+      loadParcelShard: (key) => {
+        const path = join(parcelDir, `${key}.json`);
+        return existsSync(path) ? readJson(path) : null;
+      },
+    });
     for (const projectId of [ANCHORS.westshore, ANCHORS.dewitt, ANCHORS.fdny]) {
       const entry = index.by_project[projectId];
-      const shardPath = join(EVIDENCE_DIR, `${entry.evidence_shard}.json`);
-      assert.ok(existsSync(shardPath), `evidence shard for ${projectId}`);
-      const shard = readJson(shardPath);
+      const shard = evidenceShards[entry.evidence_shard];
+      assert.ok(shard, `evidence shard for ${projectId}`);
       assert.equal(shard.schema, LAND_PLACE_EVIDENCE_SHARD_SCHEMA);
       assert.equal(shard.key, entry.evidence_shard);
       assert.equal(landPlaceEvidenceShardKey(projectId), entry.evidence_shard);
@@ -684,12 +691,13 @@ describe("land_place_membership", () => {
     );
   });
 
-  it("repo builder returns 256 evidence shards and matches committed bytes when present", () => {
+  it("membership validates from the pin and builds 256 shards when parcel inputs are materialized", () => {
     const hasFullParcels = existsSync(join(ROOT, "site/data/parcel-geography/manifest.json"));
     const built = hasFullParcels
       ? buildLandPlaceMembershipFromRepo(ROOT)
       : writeLandPlaceMembership({ check: true, root: ROOT });
-    assert.equal(Object.keys(built.evidenceShards).length, LAND_PLACE_EVIDENCE_SHARD_COUNT);
+    if (hasFullParcels) assert.equal(Object.keys(built.evidenceShards).length, LAND_PLACE_EVIDENCE_SHARD_COUNT);
+    else assert.equal(built.evidenceShards, null);
     assert.equal(built.index.schema, LAND_PLACE_MEMBERSHIP_SCHEMA);
     assert.equal(built.index.project_count, 243);
     assert.equal(built.index.association_kind, LAND_PLACE_ASSOCIATION_KIND);

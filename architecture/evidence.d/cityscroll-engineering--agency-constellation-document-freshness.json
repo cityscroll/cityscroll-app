@@ -44,6 +44,14 @@
     {
       "id": "agency-deferred-view-origin-regressions",
       "path": "worker/test/data_plane_agency_relationships.test.mjs"
+    },
+    {
+      "id": "exam-certification-agency-pinned-input",
+      "path": "site/data/exam_certification_agency_refs.json"
+    },
+    {
+      "id": "fiscal-context-agency-pinned-input",
+      "path": "site/data/agency_fiscal_agency_index.json"
     }
   ]
 }

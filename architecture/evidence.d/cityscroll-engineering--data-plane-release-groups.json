@@ -36,6 +36,14 @@
     {
       "id": "procurement-evidence-release-readback",
       "path": "test/procurement_evidence_refresh.test.mjs"
+    },
+    {
+      "id": "served-release-vintage",
+      "path": "tools/procurement_group_vintage.mjs"
+    },
+    {
+      "id": "legal-code-citation-pinned-input",
+      "path": "site/data/admin_code_citation_refs.json"
     }
   ]
 }

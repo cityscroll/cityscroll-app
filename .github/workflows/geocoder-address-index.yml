@@ -55,8 +55,6 @@ jobs:
               site/data/meeting-geography-backfill|site/data/meeting-geography-backfill/*) ;;
               site/data/shared_meeting_read_model.json|site/data/shared_meeting_read_model|site/data/shared_meeting_read_model/*) ;;
               site/data/land_place_membership.json) ;;
-              site/data/land-place-evidence|site/data/land-place-evidence/*) ;;
-              site/data/land-place-generations|site/data/land-place-generations/*) ;;
               warehouse/fixtures/procurement-intent-radar|warehouse/fixtures/procurement-intent-radar/*) ;;
               docs/evidence/procurement-intent-radar|docs/evidence/procurement-intent-radar/*) ;;
               *) echo "Unexpected generated change: $path" >&2; exit 1 ;;
@@ -89,8 +87,6 @@ jobs:
             site/data/shared_meeting_read_model.json
             site/data/shared_meeting_read_model/**
             site/data/land_place_membership.json
-            site/data/land-place-evidence/**
-            site/data/land-place-generations/**
             warehouse/fixtures/procurement-intent-radar/**
             docs/evidence/procurement-intent-radar/**
       - name: Run required checks for the refresh pull request

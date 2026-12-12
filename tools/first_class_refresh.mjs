@@ -133,7 +133,7 @@ function valueAt(value, dottedPath) {
   return String(dottedPath || "").split(".").reduce((current, key) => current?.[key], value);
 }
 
-function vintageFrom(payload, fields) {
+export function vintageFrom(payload, fields) {
   for (const field of fields || []) {
     const vintage = validInstant(valueAt(payload, field));
     if (vintage) return vintage;
@@ -141,11 +141,11 @@ function vintageFrom(payload, fields) {
   return null;
 }
 
-function populationSize(payload, fields) {
+export function populationSize(payload, fields) {
   for (const field of fields || []) {
     const value = valueAt(payload, field);
     if (Array.isArray(value)) return value.length;
-    if (Number.isFinite(Number(value)) && value !== "") return Number(value);
+    if (value != null && value !== "" && Number.isFinite(Number(value))) return Number(value);
     if (value && typeof value === "object") return Object.keys(value).length;
   }
   return null;
@@ -171,11 +171,19 @@ function artifactSource(root, artifact) {
 }
 
 function effectiveArtifactSource(root, artifact, servedVintages) {
-  const source = artifactSource(root, artifact);
   const table = servedVintages && typeof servedVintages === "object" && !Array.isArray(servedVintages)
     ? servedVintages
     : null;
   const override = table ? table[artifact.id] : undefined;
+  // A served release is the only source. A missing or string override fails
+  // closed even when a checkout copy is still present.
+  if (artifact?.freshness_source === "served_release") {
+    const served = override && typeof override === "object" && !Array.isArray(override) ? override : null;
+    const vintage = served ? validInstant(served.vintage) : null;
+    const population = Number.isSafeInteger(served?.population) && served.population >= 0 ? served.population : null;
+    return { payload: null, vintage, population, servedVintage: vintage };
+  }
+  const source = artifactSource(root, artifact);
   const servedVintage = typeof override === "string" && validInstant(override) ? override : null;
   return {
     payload: source.payload,
@@ -295,6 +303,10 @@ export function validateFirstClassRefreshContracts(registry, options = {}) {
     if (artifact?.production_freshness_gate != null
       && !PRODUCTION_FRESHNESS_GATES.includes(artifact.production_freshness_gate)) {
       errors.push(`${label}: production_freshness_gate must be one of ${PRODUCTION_FRESHNESS_GATES.join(", ")}`);
+    }
+    if (artifact?.freshness_source != null
+      && !["tracked_copy", "served_release"].includes(artifact.freshness_source)) {
+      errors.push(`${label}: freshness_source must be tracked_copy or served_release`);
     }
     if (artifact?.hosted_refresh_required != null && typeof artifact.hosted_refresh_required !== "boolean") {
       errors.push(`${label}: hosted_refresh_required must be boolean`);

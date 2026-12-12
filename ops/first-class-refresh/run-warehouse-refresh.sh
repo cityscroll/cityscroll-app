@@ -104,6 +104,11 @@ tools/install_worker_dependencies.sh
 # freshness proof.
 node tools/priority_source_warehouse_acquire.mjs --bounded
 
+# Retired procurement document refreshes read the active immutable release
+# from this writer's store before observing new PDFs.
+if [ -n "${CITYSCROLL_R2_PUBLISH_BUCKET:-}" ]; then
+  export CITYSCROLL_R2_PRODUCTION_WRITER="${CITYSCROLL_R2_PRODUCTION_WRITER:-warehouse-refresh}"
+fi
 node tools/first_class_refresh.mjs --run-due
 
 # Rematerialize every warehouse serve lookup that is past half its CI max age
@@ -163,7 +168,6 @@ fi
 #   CITYSCROLL_R2_STAGE_GROUPS / CITYSCROLL_R2_ACTIVATE_GROUPS = 0 or 1 in the
 #                                 environment override the file for one run.
 if [ -n "${CITYSCROLL_R2_PUBLISH_BUCKET:-}" ]; then
-  export CITYSCROLL_R2_PRODUCTION_WRITER="${CITYSCROLL_R2_PRODUCTION_WRITER:-warehouse-refresh}"
   r2_args=(
     --registry "$SCRIPT_DIR/r2-data-plane-datasets.json"
     --tier "${CITYSCROLL_R2_PUBLISH_TIER:-all}"

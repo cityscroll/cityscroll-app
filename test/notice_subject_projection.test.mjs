@@ -218,15 +218,15 @@ test("shard publication attaches the reverse-index descriptor without inventing 
 test("A6: notice-subject reader path uses the bounded lookup and never scans shards or publishers", () => {
   assert.match(
     PAGES_EDGE_SOURCE,
-    /import noticeProcurementSubjectsLookup from "\.\/data\/notice_procurement_subjects_lookup\.json"/,
+    /staticAsset\(env, .*"\/data\/notice_procurement_subjects_lookup\.json"\)/,
   );
   assert.match(
     PAGES_EDGE_SOURCE,
-    /subjectsLookup:\s*options\.subjectsLookup\s*\|\|\s*noticeProcurementSubjectsLookup/,
+    /procurementDocumentDigest:[^\n]+subject_digests/,
   );
   assert.match(
     NOTICE_SUBJECT_CLIENT_SOURCE,
-    /import\("\.\/data\/notice_procurement_subjects_lookup\.json"/,
+    /fetch\(NOTICE_PROCUREMENT_SUBJECTS_LOOKUP_PATH\)/,
   );
   assert.equal(NOTICE_PROCUREMENT_SUBJECTS_LOOKUP_PATH, "data/notice_procurement_subjects_lookup.json");
 

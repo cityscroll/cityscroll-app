@@ -27,7 +27,7 @@ const intelligence = JSON.parse(
   readFileSync(join(ROOT, "site/data/entity_intelligence_lookup.json"), "utf8"),
 );
 const certification = JSON.parse(
-  readFileSync(join(ROOT, "site/data/exam_certification_constellation.json"), "utf8"),
+  readFileSync(join(ROOT, "test/fixtures/exam_certification_constellation.json"), "utf8"),
 );
 const obligations = existsSync(join(ROOT, "site/data/agency_obligations_lookup.json"))
   ? JSON.parse(readFileSync(join(ROOT, "site/data/agency_obligations_lookup.json"), "utf8"))

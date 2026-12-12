@@ -328,6 +328,86 @@ async function previousProcurementEvidencePages({ hashedFiles, channelDoc, previ
   });
 }
 
+export function registryDatasetSkipReason(entry, { rootDir = ROOT, channelDoc = null } = {}) {
+  if (!entry || entry.publish === false) return "publish_disabled";
+  if (!Array.isArray(entry.paths) || entry.paths.length === 0) return "publish_disabled";
+  const retained = new Set(entry.retained_paths || []);
+  const sourcePaths = entry.paths.filter((file) => !retained.has(file));
+  const absent = sourcePaths.every((file) => !existsSync(path.resolve(rootDir, file)));
+  if (absent && entry.git_commit === false && channelDoc?.datasets?.[entry.dataset_id]) return "source_absent";
+  return null;
+}
+
+export function duplicatePublishedRoutes(registry) {
+  const owners = new Map();
+  const duplicates = [];
+  for (const entry of registry?.datasets || []) {
+    if (entry.publish === false) continue;
+    for (const input of new Set(entry.paths || [])) {
+      const route = input.replace(/^site\//, "").replace(/\/+$/, "");
+      for (const [claimed, owner] of owners) {
+        if (owner !== entry.dataset_id && (route === claimed || route.startsWith(`${claimed}/`) || claimed.startsWith(`${route}/`))) {
+          duplicates.push({ path: route, datasets: [owner, entry.dataset_id].sort() });
+        }
+      }
+      owners.set(route, entry.dataset_id);
+    }
+  }
+  return duplicates;
+}
+
+const LAND_POINTER = "data/land-place-generations/ACTIVE";
+const LAND_PREFIX = "data/land-place-generations/";
+const GENERATION_ID = /^[a-f0-9]{64}$/;
+
+function requireLandGeneration(generation, routes) {
+  if (!GENERATION_ID.test(generation || "")) throw new Error("invalid Land generation ID");
+  const prefix = `${LAND_PREFIX}${generation}/`;
+  const expected = ["manifest.json", "index.json", "reverse.json", "evidence.json"];
+  for (let index = 0; index < 256; index++) {
+    expected.push(`land-place-evidence/${index.toString(16).padStart(2, "0")}.json`);
+  }
+  const missing = expected.find((file) => !routes.has(prefix + file));
+  if (missing) throw new Error(`Land generation ${generation} is missing ${missing}`);
+}
+
+// A fresh staging checkout can build the next Land generation without the
+// previous tree. Pin the predecessor from the active channel under the writer
+// lock, and keep its immutable routes through the next release.
+async function prepareLandPlaceRelease({ expanded, channelDoc, previous, store, concurrency }) {
+  const pointerFile = expanded.find(({ servedPath }) => servedPath === LAND_POINTER);
+  if (!pointerFile) throw new Error("land-place-generations release is missing ACTIVE");
+  const pointer = JSON.parse(readFileSync(pointerFile.diskPath, "utf8"));
+  const proposed = pointer.active_generation;
+  const localRoutes = new Set(expanded.map(({ servedPath }) => servedPath));
+  requireLandGeneration(proposed, localRoutes);
+  const liveEntry = channelDoc?.routes?.[LAND_POINTER];
+  if (liveEntry && (liveEntry.dataset_id !== "land-place-generations" || liveEntry.release_id !== previous?.release_id)) {
+    throw new Error("Land ACTIVE does not belong to the current release");
+  }
+  if (previous && !liveEntry) throw new Error("current Land release has no ACTIVE");
+  if (liveEntry) {
+    const live = await store.getJson(liveEntry.object_key);
+    if (!GENERATION_ID.test(live?.active_generation || "")) throw new Error("invalid current Land ACTIVE");
+    pointer.previous_generation = live.active_generation === proposed ? live.previous_generation : live.active_generation;
+  }
+  const predecessor = pointer.previous_generation;
+  pointerFile.bytes = Buffer.from(`${JSON.stringify(pointer, null, 2)}\n`);
+  if (!predecessor || predecessor === proposed) return [];
+  requireLandGeneration(predecessor, new Set([...localRoutes, ...Object.keys(channelDoc?.routes || {})]));
+  const prefix = `${LAND_PREFIX}${predecessor}/`;
+  const routes = Object.entries(channelDoc?.routes || {}).filter(([route]) => route.startsWith(prefix) && !localRoutes.has(route));
+  const retained = await runWithConcurrency(routes, concurrency, async ([served_path, entry]) => {
+    if (entry.dataset_id !== "land-place-generations" || entry.release_id !== previous?.release_id
+      || !(await store.has(entry.object_key))) {
+      throw new Error(`cannot retain missing or foreign Land generation file ${served_path}`);
+    }
+    const { object_key, sha256, bytes, content_type, content_encoding } = entry;
+    return { served_path, object_key, sha256, bytes, content_type, ...(content_encoding ? { content_encoding } : {}) };
+  });
+  return retained;
+}
+
 export async function publishDatasetRelease({
   datasetId,
   paths,
@@ -344,13 +424,23 @@ export async function publishDatasetRelease({
   if (retainedPaths.some((file) => !paths.includes(file))) {
     throw new Error(`retained paths must be listed in the dataset paths for ${datasetId}`);
   }
-  const expanded = expandDatasetFiles(rootDir, paths.filter((file) => !retainedPaths.includes(file)));
+  const expanded = expandDatasetFiles(rootDir, paths.filter((file) => !retainedPaths.includes(file)))
+    .filter(({ servedPath }) => datasetId !== "land-place-generations"
+      || (!servedPath.startsWith(`${LAND_PREFIX}.staging/`) && servedPath !== `${LAND_PREFIX}refresh-receipt.json`));
   if (!expanded.length) throw new Error(`no files matched for dataset ${datasetId}`);
 
-  const hashedFiles = hashDatasetFiles(expanded);
   const existingChannel = await store.getJson(channelKeyFor(channel));
   assertNotGroupMember(existingChannel, datasetId, "publish");
   const previous = existingChannel?.datasets?.[datasetId] || null;
+
+  const landRetained = datasetId === "land-place-generations"
+    ? await prepareLandPlaceRelease({ expanded, channelDoc: existingChannel, previous, store, concurrency })
+    : [];
+  const hashedFiles = hashDatasetFiles(expanded);
+  for (const { servedPath } of hashedFiles) {
+    const owner = existingChannel?.routes?.[servedPath]?.dataset_id;
+    if (owner && owner !== datasetId) throw new Error(`cannot publish ${servedPath}: owned by ${owner}`);
+  }
 
   // A reviewed historical route can keep the bytes already published by this
   // dataset when its builder no longer emits it. Refuse a missing or foreign
@@ -370,6 +460,7 @@ export async function publishDatasetRelease({
       hashedFiles, channelDoc: existingChannel, previous, store, concurrency,
     }));
   }
+  retained.push(...landRetained);
   const fileEntries = [...hashedFiles.map((item) => item.entry), ...retained]
     .sort((a, b) => a.served_path.localeCompare(b.served_path));
   const contentDigest = sha256Hex(Buffer.from(JSON.stringify(fileEntries)));
@@ -758,6 +849,8 @@ async function main() {
 
   if (opts.registryPath) {
     const registry = readRegistry();
+    const duplicates = duplicatePublishedRoutes(registry);
+    if (duplicates.length) throw new Error(`multiple R2 route owners: ${JSON.stringify(duplicates)}`);
     const grouped = new Set(Object.values(registry.release_groups || {}).flatMap((g) => g.members.map((m) => m.dataset_id)));
     const datasets = (registry.datasets || []).filter((entry) => !opts.tier || opts.tier === "all" || entry.tier === opts.tier);
     const receipts = await underLock(async () => {
@@ -770,6 +863,11 @@ async function main() {
         const owner = activeGroupOwning(channelDoc, entry.dataset_id);
         if (owner || (opts.skipGroupMembers && grouped.has(entry.dataset_id))) {
           out.push({ dataset_id: entry.dataset_id, changed: false, skipped: "release_group_member", group: owner ? `${owner.name}@${owner.group_id}` : null });
+          continue;
+        }
+        const skip = registryDatasetSkipReason(entry, { rootDir, channelDoc });
+        if (skip) {
+          out.push({ dataset_id: entry.dataset_id, changed: false, skipped: skip });
           continue;
         }
         out.push(await publishDatasetRelease({

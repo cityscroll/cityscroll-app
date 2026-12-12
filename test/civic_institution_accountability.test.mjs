@@ -38,7 +38,7 @@ const lookup = existsSync(LOOKUP_PATH)
   ? JSON.parse(readFileSync(LOOKUP_PATH, "utf8"))
   : null;
 const intelligence = JSON.parse(readFileSync(join(ROOT, "site/data/entity_intelligence_lookup.json"), "utf8"));
-const certification = JSON.parse(readFileSync(join(ROOT, "site/data/exam_certification_constellation.json"), "utf8"));
+const certification = JSON.parse(readFileSync(join(ROOT, "test/fixtures/exam_certification_constellation.json"), "utf8"));
 const staffingExams = JSON.parse(readFileSync(join(ROOT, "site/data/staffing_exams.json"), "utf8"));
 
 function profileHtml(canonicalId, displayName, sources) {

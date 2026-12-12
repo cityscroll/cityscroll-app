@@ -36,7 +36,7 @@ import {
   resurfacePursuitState,
   tryClearPursuitDecision,
 } from "../site/procurement_pursuit_state.mjs";
-import noticeProcurementSubjectsLookup from "../site/data/notice_procurement_subjects_lookup.json" with { type: "json" };
+import noticeProcurementSubjectsLookup from "./fixtures/notice_procurement_subjects_lookup.json" with { type: "json" };
 import { click, mountDocument } from "./helpers/preview_dom.mjs";
 import { testClockISOString } from "./helpers/test_clock.mjs";
 

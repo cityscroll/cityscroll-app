@@ -20,7 +20,7 @@ import { withPinnedClock } from "../test/helpers/test_clock.mjs";
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const MANIFEST_PATH = new URL("../docs/evidence/procurement-disclosure-production-proof/manifest.json", import.meta.url);
 const READ_MODEL_PATH = new URL("../site/data/shared_procurement_read_model.json", import.meta.url);
-const PERFORMANCE_PATH = new URL("../site/data/analytics_performance_evidence.json", import.meta.url);
+const PERFORMANCE_PATH = new URL("../test/fixtures/analytics_performance_evidence.json", import.meta.url);
 
 const CONTRACTS = Object.freeze([
   "CT110220271400991",

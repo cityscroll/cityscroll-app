@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import test from "node:test";
@@ -490,13 +491,23 @@ test("open-notice document listings go stale past 36 hours on the artifact's own
   assert.equal(listing.hosted_refresh_required, false);
 
   await withTempDir("open-notice-document-listings", async (root) => {
-    const write = (value) => {
-      const target = join(root, listing.public_artifact_path);
-      mkdirSync(dirname(target), { recursive: true });
-      writeFileSync(target, JSON.stringify(value));
+    const r2Registry = { datasets: [{ dataset_id: listing.id, git_commit: false, paths: [listing.public_artifact_path] }] };
+    const report = async (value, plane = "r2") => {
+      const body = JSON.stringify(value);
+      const { overrides } = await collectServedVintages({
+        r2Registry,
+        sourceContracts: registry,
+        fetchImpl: async () => new Response(body, { headers: {
+          etag: `W/"${createHash("sha256").update(body).digest("hex")}"`,
+          "x-cityscroll-data-plane": plane,
+          "x-cityscroll-data-release": `${listing.id}@test-release`,
+        } }),
+      });
+      return buildFirstClassFreshnessReport({ first_class_artifacts: [listing] }, {
+        root, now, servedVintages: overrides,
+      });
     };
     const now = "2026-11-25T12:00:00.000Z";
-    const definitions = [listing];
     // The artifact's staleness clock is its own observed_at (when the measure
     // ran), with the open list's publisher day as the fallback vintage.
     const upstream = {
@@ -507,31 +518,34 @@ test("open-notice document listings go stale past 36 hours on the artifact's own
       notices: [{}, {}, {}],
     };
 
-    write({ ...upstream, observed_at: "2026-11-25T06:40:00.000Z" });
-    const fresh = buildFirstClassFreshnessReport({ first_class_artifacts: definitions }, { root, now });
+    const fresh = await report({ ...upstream, observed_at: "2026-11-25T06:40:00.000Z" });
     assert.equal(fresh.surfaces[0].freshness_state, "fresh");
     assert.equal(fresh.surfaces[0].source_vintage, "2026-11-25T06:40:00.000Z");
     assert.deepEqual(productionFreshnessFindings(fresh), []);
 
     // Just inside the 36-hour hard maximum the deploy gate still accepts it.
-    write({ ...upstream, observed_at: "2026-11-24T00:30:00.000Z" });
-    const inside = buildFirstClassFreshnessReport({ first_class_artifacts: definitions }, { root, now });
+    const inside = await report({ ...upstream, observed_at: "2026-11-24T00:30:00.000Z" });
     assert.equal(inside.surfaces[0].freshness_state, "degraded");
     assert.deepEqual(productionFreshnessFindings(inside), []);
 
     // Past 36 hours the artifact is stale and the production gate blocks.
-    write({ ...upstream, observed_at: "2026-11-23T23:59:00.000Z" });
-    const stale = buildFirstClassFreshnessReport({ first_class_artifacts: definitions }, { root, now });
+    const stale = await report({ ...upstream, observed_at: "2026-11-23T23:59:00.000Z" });
     assert.equal(stale.surfaces[0].freshness_state, "stale");
     assert.equal(productionFreshnessFindings(stale).length, 1);
     assert.match(productionFreshnessFindings(stale)[0], /open_notice_document_listings\.json: stale/);
 
     // Without the observation stamp the publisher day is the vintage, so a
     // day-old list is still inside the rule.
-    write({ schema: upstream.schema, state: upstream.state, as_of: "2026-11-24", open_notices: 3, notices: [{}, {}, {}] });
-    const fallback = buildFirstClassFreshnessReport({ first_class_artifacts: definitions }, { root, now });
+    const fallback = await report({ schema: upstream.schema, state: upstream.state, as_of: "2026-11-24", open_notices: 3, notices: [{}, {}, {}] });
     assert.equal(fallback.surfaces[0].source_vintage, "2026-11-24T00:00:00.000Z");
     assert.equal(fallback.surfaces[0].freshness_state, "degraded");
+
+    const target = join(root, listing.public_artifact_path);
+    mkdirSync(dirname(target), { recursive: true });
+    writeFileSync(target, JSON.stringify({ ...upstream, observed_at: now }));
+    const pages = await report({ ...upstream, observed_at: now }, "pages");
+    assert.equal(pages.surfaces[0].freshness_state, "unavailable");
+    assert.match(productionFreshnessFindings(pages)[0], /unavailable/);
   });
 });
 

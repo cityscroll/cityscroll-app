@@ -56,7 +56,7 @@ import { relevanceResultHref } from "../site/universal_search_relevance_ux.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const manifest = JSON.parse(readFileSync(new URL("../site/data/shared_procurement_read_model.json", import.meta.url)));
-const performance = JSON.parse(readFileSync(new URL("../site/data/analytics_performance_evidence.json", import.meta.url)));
+const performance = JSON.parse(readFileSync(new URL("./fixtures/analytics_performance_evidence.json", import.meta.url)));
 const projectContext = JSON.parse(readFileSync(new URL("../site/data/procurement_project_context.json", import.meta.url)));
 const renderManifest = JSON.parse(readFileSync(new URL("../docs/evidence/procurement-disclosure-production-proof/manifest.json", import.meta.url)));
 const unrelatedCaptureManifest = JSON.parse(readFileSync(new URL("./fixtures/procurement-disclosure/other-card-capture-manifest.json", import.meta.url)));

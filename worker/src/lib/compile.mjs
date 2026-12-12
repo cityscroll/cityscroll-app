@@ -180,43 +180,29 @@ function requireLandProjectCatalogRows() {
 }
 
 // The exam certification constellation (~10MB) maps agencies to the exam
-// numbers whose eligible lists staff them. Only an agency-scoped People "guide"
-// watch reads it, so — like the Land project catalog above — it is imported
-// lazily and memoized rather than parsed at Worker startup (a static
-// `import ... with { type: "json" }` would build the whole object literal during
-// module evaluation and count against the Cloudflare startup CPU budget,
-// validation error 10021). rowsForCompiledQuery() awaits
-// ensureExamCertificationConstellation() before the synchronous exam
-// transformRows() computes its agency-certified exam-number set.
-let examCertificationCache = null;
-let examCertificationPromise = null;
+// numbers whose eligible lists staff them. Resolve it lazily from the R2
+// channel for agency-scoped watches, and reuse decoded bytes for one ETag.
+const examCertificationCache = new WeakMap();
 
-/** Load and memoize the exam certification constellation off the startup path. */
-export async function ensureExamCertificationConstellation() {
-  if (examCertificationCache) return examCertificationCache;
-  if (!examCertificationPromise) {
-    examCertificationPromise = import("../../../site/data/exam_certification_constellation.json", { with: { type: "json" } })
-      .then((module) => {
-        examCertificationCache = module.default;
-        return examCertificationCache;
-      })
-      .catch((error) => {
-        examCertificationPromise = null; // let a later request retry the load
-        throw error;
-      });
+async function loadExamCertificationConstellation(env) {
+  const { handleDataPlaneRequest } = await import("./data_plane_origin.mjs");
+  const binding = env?.DATA_PLANE;
+  const channel = env?.DATA_PLANE_CHANNEL || "production";
+  const cached = binding && examCertificationCache.get(binding);
+  const response = await handleDataPlaneRequest(
+    new Request("https://cityscroll.org/data/exam_certification_constellation.json", {
+      headers: cached?.channel === channel && cached.etag ? { "If-None-Match": cached.etag } : {},
+    }),
+    env,
+  );
+  if (response?.status === 304) return cached.payload;
+  if (!response?.ok) {
+    throw new Error(`exam certification constellation unavailable (${response?.status || "no data plane"})`);
   }
-  return examCertificationPromise;
-}
-
-// An agency-scoped exam transform runs synchronously (its callers, including the
-// compile unit tests, invoke transformRows() without awaiting). Fail closed
-// rather than silently widen an agency watch to every exam if the constellation
-// was never primed.
-function requireExamCertificationConstellation() {
-  if (!examCertificationCache) {
-    throw new Error("exam certification constellation not loaded; await ensureExamCertificationConstellation() before transformRows()");
-  }
-  return examCertificationCache;
+  const payload = await response.json();
+  if (!Array.isArray(payload?.edges)) throw new Error("invalid exam certification constellation");
+  examCertificationCache.set(binding, { channel, etag: response.headers.get("etag"), payload });
+  return payload;
 }
 
 function digestSnapshotRow(procurementId) {
@@ -518,11 +504,8 @@ export async function rowsForCompiledQuery(q, env, fetchImpl = fetch) {
   } else if (typeof q.readRows === "function") rows = await Promise.resolve(q.readRows());
   else if (q.url === STAFFING_EXAMS) {
     const { record } = await loadStaffingExams(env);
-    // Prime the lazily-imported exam certification constellation before the
-    // synchronous transform reads it (kept off the Worker startup CPU path —
-    // error 10021). Only an agency-scoped guide watch needs it.
-    if (q.needsExamCertification) await ensureExamCertificationConstellation();
-    rows = typeof q.transformRows === "function" ? q.transformRows(record) : (record.exams || []);
+    const certification = q.needsExamCertification ? await loadExamCertificationConstellation(env) : null;
+    rows = typeof q.transformRows === "function" ? q.transformRows(record, certification) : (record.exams || []);
   } else {
     const r = await fetchImpl(`${q.url}?${new URLSearchParams(q.params || {}).toString()}`);
     if (!r.ok) throw new Error(`open-data ${r.status}`);
@@ -767,11 +750,6 @@ export function compileSub(sub, todayISO) {
       ? f.subject_refs_all.filter((candidate) => /^exam:\d{4}$/.test(String(candidate || "").trim()))
       : [];
     if (f.subject_refs_all?.length && refs.length === 0) return null;
-    // Only an agency-scoped guide watch consults the certification constellation.
-    // Compute its exam-number set inside transformRows() from the lazily-primed
-    // cache (see ensureExamCertificationConstellation) rather than parsing ~10MB
-    // of JSON at Worker startup; needsExamCertification tells rowsForCompiledQuery
-    // to prime that cache before the synchronous transform runs.
     const examAgency = f.agency ? f.agency : null;
     return {
       url: STAFFING_EXAMS,
@@ -779,12 +757,15 @@ export function compileSub(sub, todayISO) {
       idField: "alert_id",
       kind: "exam",
       needsExamCertification: Boolean(examAgency),
-      transformRows: (payload) => examGuideRows(
-        payload,
-        { ...f, subject_refs_all: refs },
-        todayISO,
-        examAgency ? examNumbersForAgency(requireExamCertificationConstellation(), examAgency) : null,
-      ),
+      transformRows: (payload, certification) => {
+        if (examAgency && !certification) throw new Error("exam certification constellation unavailable");
+        return examGuideRows(
+          payload,
+          { ...f, subject_refs_all: refs },
+          todayISO,
+          examAgency ? examNumbersForAgency(certification, examAgency) : null,
+        );
+      },
     };
   }
 

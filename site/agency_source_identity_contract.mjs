@@ -18,7 +18,7 @@ import { AGENCY_GROUPS, AGENCY_IDENTITY_CORRECTIONS, agencyRouteAliasTarget } fr
 import { personLeaderEntityId } from "../entity_resolution/leaders/index.mjs";
 import defaultRouteIdentityReport from "./data/agency_route_identity_report.json" with { type: "json" };
 import defaultConstellationLookup from "./data/agency_constellation_lookup.json" with { type: "json" };
-import defaultExamConstellation from "./data/exam_certification_constellation.json" with { type: "json" };
+import defaultExamConstellation from "./data/exam_certification_agency_refs.json" with { type: "json" };
 import defaultBoardLookup from "./data/community_board_constellation_lookup.json" with { type: "json" };
 import defaultPropertyObservations from "./data/property_domain_observations.json" with { type: "json" };
 import defaultPropertyCrossDomain from "./data/property_cross_domain_lookup.json" with { type: "json" };

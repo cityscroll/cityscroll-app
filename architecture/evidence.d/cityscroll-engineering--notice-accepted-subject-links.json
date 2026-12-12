@@ -11,7 +11,7 @@
     },
     {
       "id": "notice-procurement-subjects-lookup",
-      "path": "site/data/notice_procurement_subjects_lookup.json"
+      "path": "test/fixtures/notice_procurement_subjects_lookup.json"
     },
     {
       "id": "shared-procurement-read-model-shards",

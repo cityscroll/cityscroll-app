@@ -1,0 +1,12 @@
+{
+  "schema": "cityscroll.notice_procurement_subjects.v1",
+  "by_notice": {
+    "20210621107": [
+      {
+        "procurement_id": "procurement:contract:20211201861",
+        "href": "/procurements/procurement%3Acontract%3A20211201861",
+        "relation_basis": "compatibility.city_record_notice_hrefs"
+      }
+    ]
+  }
+}

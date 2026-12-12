@@ -26,10 +26,17 @@ site/data/meeting-geography-backfill/.staging/
 site/data/board-neighborhood-generations/refresh-receipt.json
 site/data/board-neighborhood-generations/.staging/
 
-# Land place-membership refresh scratch: receipt and staging only.
-# Active generation manifests and mirrored live index/evidence remain tracked.
-site/data/land-place-generations/refresh-receipt.json
-site/data/land-place-generations/.staging/
+# Published R2 data-plane snapshots.
+site/data/open_notice_document_listings.json
+site/data/procurement_documents.json
+site/data/procurement_documents/
+site/data/land-place-generations/
+site/data/land-place-evidence/
+site/data/legal_code/manifest.json
+site/data/analytics_performance_evidence.json
+site/data/exam_certification_constellation.json
+site/data/agency_fiscal_context.json
+site/data/notice_procurement_subjects_lookup.json
 
 # Shared procurement read model and derived projections (361.7 MB total) are
 # served from the Cloudflare R2 data plane and reconstructed deterministically

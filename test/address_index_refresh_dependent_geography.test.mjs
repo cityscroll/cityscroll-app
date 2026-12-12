@@ -153,8 +153,8 @@ test("the workflow stages every published path the registry declares", () => {
   assert.deepEqual(missing, []);
   const paths = publishedPaths(readRegistry(REPO_ROOT));
   assert.ok(coveredByPublishedPaths("site/data/land_place_membership.json", paths));
-  assert.ok(coveredByPublishedPaths("site/data/land-place-evidence/00.json", paths));
-  assert.ok(coveredByPublishedPaths("site/data/land-place-generations/ACTIVE", paths));
+  assert.ok(!coveredByPublishedPaths("site/data/land-place-evidence/00.json", paths));
+  assert.ok(!coveredByPublishedPaths("site/data/land-place-generations/ACTIVE", paths));
 });
 
 test("workflow rebuild commands keep address geography before Land place", () => {

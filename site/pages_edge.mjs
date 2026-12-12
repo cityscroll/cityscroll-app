@@ -34,7 +34,6 @@ import { lifecycleSpineAssetTags, renderProcurementLifecycleSpineHtml } from "./
 import { buildProjectContextView, renderProjectContextHtml } from "./procurement_project_context.mjs";
 import procurementProjectContextMaterialization from "./data/procurement_project_context.json" with { type: "json" };
 import procurementContractLifecycleMaterialization from "./data/procurement_contract_lifecycle.json" with { type: "json" };
-import procurementDocumentsManifest from "./data/procurement_documents.json" with { type: "json" };
 import {
   contractLifecycleForNotice,
   paymentEvidenceFromLifecycle,
@@ -57,7 +56,6 @@ import {
   projectNoticeSubjectLinks,
   renderNoticeSubjectLinksHtml,
 } from "./notice_subject_projection.mjs";
-import noticeProcurementSubjectsLookup from "./data/notice_procurement_subjects_lookup.json" with { type: "json" };
 import {
   noticeSupportsPursuitControls,
   resolvePursuitMatterRef,
@@ -353,11 +351,17 @@ function adminCodeUnavailableResponse(request, status = 404) {
 async function handleAdminCode(request, env, encodedCitation) {
   let citation;
   try { citation = decodeURIComponent(encodedCitation); } catch (_error) { return adminCodeUnavailableResponse(request, 400); }
-  const entry = lookupAdminCodeCitation(citation, ADMIN_CODE_MANIFEST);
-  if (!entry) return adminCodeUnavailableResponse(request);
   const snapshotRequest = request.method === "HEAD" ? new Request(request, { method: "GET" }) : request;
+  const manifestResponse = await staticAsset(env, snapshotRequest, "/data/legal_code/manifest.json");
+  const liveManifest = manifestResponse.ok ? await manifestResponse.json().catch(() => null) : null;
+  const legalRelease = manifestResponse.headers.get("x-cityscroll-data-release");
+  const manifest = liveManifest || ADMIN_CODE_MANIFEST;
+  const entry = lookupAdminCodeCitation(citation, manifest);
+  if (!entry) return adminCodeUnavailableResponse(request, liveManifest ? 404 : 503);
   const response = await staticAsset(env, snapshotRequest, `/data/legal_code/${entry.shard}`);
-  if (!response.ok) return adminCodeUnavailableResponse(request, 503);
+  if (!response.ok || (legalRelease && response.headers.get("x-cityscroll-data-release") !== legalRelease)) {
+    return adminCodeUnavailableResponse(request, 503);
+  }
   let row = null;
   try {
     const payload = await response.json();
@@ -371,7 +375,7 @@ async function handleAdminCode(request, env, encodedCitation) {
     const obligationsResponse = await staticAsset(env, snapshotRequest, "/data/agency_obligations_lookup.json");
     const lookup = obligationsResponse.ok ? await obligationsResponse.json() : null;
     mandateJoins = joinsForProvision(row.id, mandateRowsFromLookup(lookup), {
-      lookupProvision: lookupAdminCodeCitation,
+      lookupProvision: (value) => lookupAdminCodeCitation(value, manifest),
     });
   } catch (_error) {
     mandateJoins = [];
@@ -897,7 +901,7 @@ export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklink
   const identity = resolveAgencyIdentity(agency);
   const vendor = String(row?.vendor_name || "").trim();
   const objectProjection = projectNoticeSubjectLinks({ ...row, request_id: id }, {
-    subjectsLookup: options.subjectsLookup || noticeProcurementSubjectsLookup,
+    subjectsLookup: options.subjectsLookup || null,
   });
   const subjectLinks = Array.isArray(objectProjection.subjects) ? objectProjection.subjects : [];
   const projectedTarget = objectProjection.state === "matched"
@@ -928,7 +932,7 @@ export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklink
       provenance: null,
     }] : [];
   const noticeSubjectLinksHTML = renderNoticeSubjectLinksHtml(subjectLinks, { escape: esc });
-  const subjectsLookup = options.subjectsLookup || noticeProcurementSubjectsLookup;
+  const subjectsLookup = options.subjectsLookup || null;
   const pursuitIdentity = row && noticeSupportsPursuitControls(row, subjectLinks)
     ? resolvePursuitMatterRef({ ...row, request_id: id }, { subjectsLookup })
     : null;
@@ -1101,9 +1105,7 @@ export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklink
   const fitLink = opensForResponses
     ? `<a class="notice-fit-link" href="/wincitywork/?request_id=${encodeURIComponent(id)}">Check bid fit in WinCityWork →</a>`
     : "";
-  const docDigest = options.procurementDocumentDigest !== undefined
-    ? options.procurementDocumentDigest
-    : procurementDocumentsManifest?.subject_digests?.[`notice:${id}`] || null;
+  const docDigest = options.procurementDocumentDigest ?? null;
   const bidDocsHtml = docDigest && Number.isInteger(docDigest.documents_read) && docDigest.documents_read > 0
     ? (() => {
       const files = `${docDigest.documents_read} ${docDigest.documents_read === 1 ? "file" : "files"}`;
@@ -1618,9 +1620,11 @@ async function handleNotice(request, env, id) {
     (result) => { recordSettledAt = noticeEdgeInstant(); return { ok: true, result }; },
     () => { recordSettledAt = noticeEdgeInstant(); return { ok: false, result: null }; },
   );
-  const [meetingSnapshotResponse, mandateBacklinksResponse] = await Promise.all([
+  const [meetingSnapshotResponse, mandateBacklinksResponse, subjectsLookupResponse, procurementDocumentsResponse] = await Promise.all([
     staticAsset(env, request, "/data/meeting_outcomes_snapshot.json"),
     staticAsset(env, request, "/data/notice_mandate_backlinks_lookup.json"),
+    staticAsset(env, request, "/data/notice_procurement_subjects_lookup.json"),
+    staticAsset(env, request, "/data/procurement_documents.json"),
   ]);
   const assetsSettledAt = noticeEdgeInstant();
   let meetingOutcome = null;
@@ -1640,6 +1644,20 @@ async function handleNotice(request, env, id) {
       : null;
   } catch (_error) {
     mandateBacklinksLookup = null;
+  }
+  let subjectsLookup = null;
+  try {
+    subjectsLookup = subjectsLookupResponse.ok ? await subjectsLookupResponse.json() : null;
+  } catch (_error) {
+    subjectsLookup = null;
+  }
+  let procurementDocumentsManifest = null;
+  try {
+    procurementDocumentsManifest = procurementDocumentsResponse.ok
+      ? await procurementDocumentsResponse.json()
+      : null;
+  } catch (_error) {
+    procurementDocumentsManifest = null;
   }
   const record = await recordRead;
   const row = record.ok ? record.result?.row || null : null;
@@ -1687,6 +1705,8 @@ async function handleNotice(request, env, id) {
       lifecycle: noticeLifecycle,
       projectContextMaterialization: procurementProjectContextMaterialization,
       contractLifecycleMaterialization: procurementContractLifecycleMaterialization,
+      subjectsLookup,
+      procurementDocumentDigest: procurementDocumentsManifest?.subject_digests?.[`notice:${id}`] || null,
     }),
   });
   return new Response(html, { status, headers });
