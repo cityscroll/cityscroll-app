@@ -81,6 +81,7 @@ docs/repository-governance/evidence-placement.v1.json
 # tools/build_cloudflare_pages.mjs — never commit per-agency pages.
 # Keep site/agencies/index.html (directory listing) tracked.
 site/agencies/*/index.html
+site/agencies/*/relationships-data.json
 
 # Community-board constellation HTML is a build/deploy artifact; the aggregate
 # source directory and lookup remain tracked.

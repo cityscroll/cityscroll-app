@@ -229,7 +229,7 @@ test("housing-authority incoming alias and NYCHA meeting remain source-qualified
   const html = renderInstitutionProfileNavigation(projection);
   assert.match(html, /n-y-c-housing-authority/);
   assert.match(html, /href="\/agencies\/housing-authority\//);
-  const nychaRel = JSON.parse(readFileSync(join(ROOT, "site/agencies/housing-authority/relationships-data.json"), "utf8"));
+  const nychaRel = JSON.parse(readFileSync(new URL("./fixtures/civic_institution_governing_bodies/housing-authority-relationships-data.json", import.meta.url), "utf8"));
   const meetingsCategory = nychaRel.view.categories.find((row) => row.id === "meetings");
   assert.equal(meetingsCategory.state || meetingsCategory.status, "matched");
   const meetings = meetingsCategory.items || [];

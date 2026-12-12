@@ -33,8 +33,8 @@ export async function runWithConcurrency(items, concurrency, workerFn) {
 }
 
 /**
- * Expand a list of file or directory paths (relative to rootDir, under `site/data/...`
- * or `data/...`) into deterministic sorted `{ diskPath, servedPath }` descriptors.
+ * Expand file or directory paths relative to rootDir into sorted release file
+ * descriptors. The production route allowlist validates each served path.
  */
 export function expandDatasetFiles(rootDir, rawPaths) {
   const expanded = [];
@@ -51,7 +51,7 @@ export function expandDatasetFiles(rootDir, rawPaths) {
     const stripped = rel.startsWith("site/") ? rel.slice("site/".length) : rel;
     const servedPath = normalizeServedDataPath(stripped);
     if (!servedPath) {
-      throw new Error(`dataset path must map under data/: ${rel}`);
+      throw new Error(`dataset path must map to a supported data-plane route: ${rel}`);
     }
     expanded.push({ diskPath: absPath, servedPath });
   };

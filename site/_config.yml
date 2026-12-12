@@ -24,6 +24,8 @@
 # data/passport_sources/retained_contract_families.json is a frozen regression
 # corpus consumed only while building that shared model. The resulting detail
 # shards are the public read path; the source corpus is not a public data route.
+# Agency relationships-data.json is generated for the R2 publisher and local
+# development. The apex Worker serves the published release.
 #
 # The list below is parsed as consecutive "  - value" lines. A comment inside
 # either list ends it, so keep prose here.
@@ -51,6 +53,7 @@ exclude:
   - experimental
   - internal
   - node_modules
+  - relationships-data.json
   - tasks
   - test
   - tools

@@ -20,6 +20,7 @@ import { buildProcurementObjects } from "../site/procurement_object_contract.mjs
 import { renderProcurementDocument } from "../site/procurement_document.mjs";
 import { readKeywordSearchIndexFromShards } from "../site/keyword_search_index_shards.mjs";
 import { readProcurementBrowsePopulation } from "../tools/lib/procurement_browse_population_io.mjs";
+import { buildAgencyConstellationMaterialization } from "../tools/build_agency_constellation_documents.mjs";
 
 const xml = `<response><status><result>success</result></status><record_count>1</record_count><transaction><contract_id>BA2335819</contract_id><record_type>Agreement</record_type><vendor>VITAL PLUMBING INC</vendor><pin>19056829</pin><purpose>Steam control valve work</purpose><contract_start_date>2025-01-14</contract_start_date><contract_end_date>2028-01-13</contract_end_date><contract_current_amount>4348681.74</contract_current_amount></transaction></response>`;
 
@@ -128,7 +129,10 @@ test("frozen native row reaches shared search, agency, vendor, and detail artifa
   assert.match(detail, /nycha_contract_details\/agency\/162/);
   assert.doesNotMatch(detail, /City Record/);
 
-  const agency = JSON.parse(readFileSync("site/agencies/housing-authority/relationships-data.json", "utf8")).view;
+  const { documents } = buildAgencyConstellationMaterialization();
+  const nychaDocument = documents.find(([path]) => path.endsWith("/housing-authority/relationships-data.json"));
+  assert.ok(nychaDocument, "the builder emits the NYCHA deferred view");
+  const agency = JSON.parse(nychaDocument[1]).view;
   const contracts = agency.categories.find((category) => category.id === "contracts");
   assert.ok(contracts.items.some((item) => item.subject_ref === "procurement:contract:BA2335819"));
   assert.match(JSON.stringify(agency.categories.find((category) => category.id === "vendors")), /VITAL PLUMBING INC/);

@@ -35,6 +35,7 @@ import {
   applyReleaseToChannel,
   channelKeyFor,
   eventKeyFor,
+  normalizeServedDataPath,
   releaseKeyFor,
   validateReleaseManifest,
 } from "../worker/src/lib/data_plane_manifest.mjs";
@@ -282,6 +283,7 @@ function assertNotGroupMember(channelDoc, datasetId, verb) {
 export async function publishDatasetRelease({
   datasetId,
   paths,
+  retainedPaths = [],
   rootDir = ROOT,
   store,
   channel = "production",
@@ -291,16 +293,33 @@ export async function publishDatasetRelease({
   dryRun = false,
 }) {
   if (!store) throw new Error("store is required");
-  const expanded = expandDatasetFiles(rootDir, paths);
+  if (retainedPaths.some((file) => !paths.includes(file))) {
+    throw new Error(`retained paths must be listed in the dataset paths for ${datasetId}`);
+  }
+  const expanded = expandDatasetFiles(rootDir, paths.filter((file) => !retainedPaths.includes(file)));
   if (!expanded.length) throw new Error(`no files matched for dataset ${datasetId}`);
 
   const hashedFiles = hashDatasetFiles(expanded);
-
-  const fileEntries = hashedFiles.map((item) => item.entry);
-  const contentDigest = sha256Hex(Buffer.from(JSON.stringify(fileEntries)));
   const existingChannel = await store.getJson(channelKeyFor(channel));
   assertNotGroupMember(existingChannel, datasetId, "publish");
   const previous = existingChannel?.datasets?.[datasetId] || null;
+
+  // A reviewed historical route can keep the bytes already published by this
+  // dataset when its builder no longer emits it. Refuse a missing or foreign
+  // route so a release cannot accidentally drop it or take over its content.
+  const retained = await runWithConcurrency(retainedPaths, concurrency, async (file) => {
+    const servedPath = normalizeServedDataPath(file.replace(/^site\//, ""));
+    const entry = servedPath && existingChannel?.routes?.[servedPath];
+    if (!entry || entry.dataset_id !== datasetId || entry.release_id !== previous?.release_id
+      || !(await store.has(entry.object_key))) {
+      throw new Error(`cannot retain ${file} from the active release of ${datasetId}`);
+    }
+    const { object_key, sha256, bytes, content_type, content_encoding } = entry;
+    return { served_path: servedPath, object_key, sha256, bytes, content_type, ...(content_encoding ? { content_encoding } : {}) };
+  });
+  const fileEntries = [...hashedFiles.map((item) => item.entry), ...retained]
+    .sort((a, b) => a.served_path.localeCompare(b.served_path));
+  const contentDigest = sha256Hex(Buffer.from(JSON.stringify(fileEntries)));
   const unchanged = previous?.manifest_sha256 === contentDigest;
 
   // Fast path: if the dataset manifest digest matches the live channel pointer,
@@ -334,8 +353,8 @@ export async function publishDatasetRelease({
   });
 
   const blobsToUpload = [];
-  let deduplicatedObjects = 0;
-  let deduplicatedBytes = 0;
+  let deduplicatedObjects = retained.length;
+  let deduplicatedBytes = retained.reduce((sum, entry) => sum + entry.bytes, 0);
   let uploadedBytes = 0;
   for (const item of uniqueList) {
     if (presentKeys.has(item.objectKey)) {
@@ -703,6 +722,7 @@ async function main() {
         out.push(await publishDatasetRelease({
           datasetId: entry.dataset_id,
           paths: entry.paths,
+          retainedPaths: entry.retained_paths,
           rootDir,
           store,
           channel: opts.channel,

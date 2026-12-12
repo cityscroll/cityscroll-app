@@ -5,11 +5,10 @@
  * Consumes last-known-good entity-intelligence and exam-certification
  * materializations (daily freshness contract). Does not invent joins.
  *
- * Policy: per-agency HTML under site/agencies/<id>/index.html is a
- * build/deploy artifact (gitignored). Commit only the lookup JSON and the
- * directory index (site/agencies/index.html via build_agency_documents.mjs).
- * Cloudflare Pages runs this tool inside tools/build_cloudflare_pages.mjs
- * so production still ships the pages without storing them in git.
+ * Per-agency HTML is a gitignored Pages build artifact. The deferred
+ * relationships-data.json views are generated for R2 publication and local
+ * development. The relationship fragments, lookup and identity report are
+ * committed read models.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, relative } from "node:path";
@@ -852,22 +851,21 @@ export function buildAgencyConstellationMaterialization(sources = loadSources())
 // and its absence is not drift. Comparing it would only pass on a machine that had
 // already run a write-mode build.
 /**
- * View keys the committed deferred-data artifact does not carry.
+ * View keys the deferred-data artifact does not carry.
  *
  * `route_identity_report` is a whole-build report that would be repeated once
  * per agency. `budget_requests` is the community board budget request reading,
  * which the document already renders itself, ahead of the reader: repeating
  * every district's requests here would add hundreds of kilobytes to the
- * committed artifact of every agency that answers one, for a section nothing
+ * deferred artifact of every agency that answers one, for a section nothing
  * fetches this file to draw.
  */
 const DEFERRED_VIEW_OMITTED_KEYS = new Set(["route_identity_report", "budget_requests"]);
 
-const COMMITTED_DOCUMENT_NAMES = Object.freeze(["relationships.json", "relationships-data.json"]);
 const STALE_REPORT_LIMIT = 20;
 
 export function isCommittedAgencyArtifact(path) {
-  return path === LOOKUP || path === IDENTITY_REPORT || COMMITTED_DOCUMENT_NAMES.includes(basename(path));
+  return path === LOOKUP || path === IDENTITY_REPORT || basename(path) === "relationships.json";
 }
 
 // Pure comparison: what the committed tree would have to change to match the builder.
@@ -900,8 +898,7 @@ export function writeAgencyConstellationArtifacts({ check = false } = {}) {
   });
 
   if (!check) {
-    // Write mode still materializes every document, including the gitignored pages
-    // production serves.
+    // Write mode also materializes the gitignored HTML and R2 publication inputs.
     for (const [path, content] of everything) {
       if (existsSync(path) && readFileSync(path, "utf8") === content) continue;
       // determinism-lint: allow write non-check materialization output
