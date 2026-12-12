@@ -114,6 +114,21 @@ jobs:
             fi
           done < <(git ls-remote --heads origin 'data/first-class-refresh-*' || true)
 
+      # The hosted rail deliberately neither acquires nor rebuilds the
+      # procurement release group — the warehouse publisher delivers it — but
+      # hosted dependent builders still read the group's files (the keyword
+      # search index opens site/data/shared_procurement_read_model.json), and
+      # those tracked copies have left Git. Hydrate the activated group into
+      # this disposable checkout before any acquisition or builder runs, through
+      # the same anonymous public group read the Pages build uses: every byte is
+      # digest-checked, and an expired, incompatible or unreadable group stops
+      # the run here as a data condition instead of surfacing as a missing-file
+      # failure inside a required acquisition. The hydrated paths are
+      # git-ignored and excluded from the refresh commit's pathspecs, so
+      # publication below can never re-commit them.
+      - name: Hydrate the activated procurement release group
+        run: node tools/hydrate_procurement_release.mjs --group-id head --disposable-tree
+
       - name: Run the declared acquisition and builder for every due dataset
         env:
           LEGISTAR_API_TOKEN: ${{ secrets.LEGISTAR_API_TOKEN }}
