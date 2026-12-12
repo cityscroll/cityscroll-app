@@ -68,6 +68,33 @@ test("real PAD address ranges resolve to an exact BBL while pseudo-addresses sta
   );
 });
 
+test("the PAD tax lot range resolves condo unit addresses to the official billing lot", async () => {
+  // NYC Planning PAD 26c publishes 55 Water Street's address on unit lot
+  // 1001 and maps condo unit lots 1001 through 1052 to billing lot 7501.
+  const addresses = [
+    "boro,block,lot,lhnd,lhns,hhnd,hhns,stname,addrtype,parity,zipcode",
+    "1,00032,1001,55,000055000AA,55,000055000AA,WATER STREET,,1,10041",
+    "1,00032,1030,57,000057000AA,57,000057000AA,WATER STREET,,1,10041",
+    "1,00033,1030,59,000059000AA,59,000059000AA,WATER STREET,,1,10041",
+    "1,00032,1052,61,000061000AA,61,000061000AA,WATER STREET,,1,10041",
+  ];
+  const taxLotLines = [
+    "loboro,loblock,lolot,hiboro,hiblock,hilot,billboro,billblock,billlot,condoflag",
+    "1,00032,1001,1,00032,1052,1,00032,7501,C",
+    "1,00032,1052,1,00032,1053,1,00032,7502,C",
+  ];
+  const { manifest, shards } = await buildAddressIndexFromPadLines(addresses, { taxLotLines });
+  const resolve = (address) => {
+    const query = parseAddressQuery(address);
+    return resolveAddressFromShard(query, shards.get(addressShardKey(query.street)), manifest);
+  };
+  assert.equal(resolve("55 Water Street, New York, NY 10041").bbl, "1000327501");
+  assert.equal(resolve("57 Water Street, New York, NY 10041").bbl, "1000327501");
+  assert.equal(resolve("59 Water Street, New York, NY 10041").bbl, "1000331030");
+  assert.equal(resolve("61 Water Street, New York, NY 10041").bbl, "1000321052");
+  assert.equal(manifest.coverage.condo_billing_remapped_address_rows, 2);
+});
+
 test("ambiguous and uncovered addresses never fabricate a match", () => {
   const query = parseAddressQuery("1 Main Street");
   const key = addressShardKey(query.street);

@@ -12,7 +12,7 @@ import { pipeline } from "node:stream/promises";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
-import { buildAddressIndexFromPadLines } from "./lib/geocoder_address_index.mjs";
+import { buildAddressIndexFromPadLines, PAD_INDEX_REVISION } from "./lib/geocoder_address_index.mjs";
 import { ADDRESS_INDEX_MANIFEST_SCHEMA, ADDRESS_INDEX_SHARD_SCHEMA } from "../site/precomputed_address_geocoder.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -123,24 +123,31 @@ async function downloadPad(destination, fetchImpl = fetch) {
   await pipeline(Readable.fromWeb(response.body), createWriteStream(destination));
 }
 
-function padAddressLines(zipPath) {
-  const child = spawn("unzip", ["-p", zipPath, "bobaadr.txt"], { stdio: ["ignore", "pipe", "pipe"] });
+async function* padFileLines(zipPath, entry) {
+  const child = spawn("unzip", ["-p", zipPath, entry], { stdio: ["ignore", "pipe", "pipe"] });
   let errorText = "";
   child.stderr.setEncoding("utf8");
   child.stderr.on("data", (chunk) => { errorText += chunk; });
-  const lines = readline.createInterface({ input: child.stdout, crlfDelay: Infinity });
-  const completed = new Promise((resolve, reject) => {
-    child.once("error", reject);
-    child.once("close", (code) => code === 0 ? resolve() : reject(new Error(`unzip failed (${code}): ${errorText.trim()}`)));
+  const completed = new Promise((resolve) => {
+    child.once("error", resolve);
+    child.once("close", (code) => resolve(code === 0 ? null : new Error(`unzip ${entry} failed (${code}): ${errorText.trim()}`)));
   });
-  return { lines, completed };
+  try {
+    yield* readline.createInterface({ input: child.stdout, crlfDelay: Infinity });
+    const error = await completed;
+    if (error) throw error;
+  } finally {
+    if (child.exitCode === null && child.signalCode === null) child.kill();
+  }
 }
 
 async function build({ padZip, sourceVersion, sourceUpdatedAt = null }) {
   const sourceSha256 = await sha256File(padZip);
   try {
     const existing = JSON.parse(await readFile(MANIFEST_PATH, "utf8"));
-    if (existing?.source?.sha256 === sourceSha256 && existing?.source?.version === sourceVersion) {
+    if (existing?.source?.sha256 === sourceSha256 && existing?.source?.version === sourceVersion
+        && existing.source.index_revision === PAD_INDEX_REVISION
+        && existing.coverage?.condo_billing_remapped_address_rows > 0) {
       await verifyCommittedIndex();
       console.log(`unchanged PAD ${sourceVersion} (${sourceSha256.slice(0, 12)})`);
       return existing;
@@ -149,15 +156,16 @@ async function build({ padZip, sourceVersion, sourceUpdatedAt = null }) {
     // A missing or invalid committed index is rebuilt below.
   }
 
-  const { lines, completed } = padAddressLines(padZip);
-  const built = await buildAddressIndexFromPadLines(lines, {
+  const built = await buildAddressIndexFromPadLines(padFileLines(padZip, "bobaadr.txt"), {
     // determinism-lint: allow clock non-check PAD generation timestamp
     generatedAt: new Date().toISOString(),
     sourceSha256,
     sourceVersion,
     shardCount: 64,
+    taxLotLines: padFileLines(padZip, "bobabbl.txt"),
   });
-  await completed;
+  assert.ok(built.manifest.coverage.condo_billing_remapped_address_rows > 0,
+    "citywide PAD address index must include condo billing lot remaps");
   built.manifest.source.updated_at = sourceUpdatedAt;
   // determinism-lint: allow write non-check PAD shard output directory
   await mkdir(OUTPUT_DIR, { recursive: true });

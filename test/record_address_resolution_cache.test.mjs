@@ -108,6 +108,10 @@ function assertionFor(row) {
 }
 
 test("pad content identity and cache key include borough, ZIP, and PAD digest", () => {
+  const oldIndex = { source: { version: "26c", sha256: "same-zip" } };
+  const rebuiltIndex = { source: { ...oldIndex.source, index_revision: "condo-billing-ranges-v1" } };
+  assert.notEqual(padContentIdentity(oldIndex), padContentIdentity(rebuiltIndex));
+
   const { manifest } = loadPadFixture();
   const identity = padContentIdentity(manifest);
   assert.equal(identity, `26b|${manifest.source.sha256}`);
