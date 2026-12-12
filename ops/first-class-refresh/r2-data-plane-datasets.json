@@ -327,6 +327,7 @@
       ],
       "owner_files": [
         "ops/address-index-refresh/rebuild-dependent-geography.mjs",
+        "ops/address-index-refresh/verify-condo-billing.mjs",
         "site/precomputed_address_geocoder.mjs",
         "site/record_address_resolution_cache.mjs",
         "tools/address_geography_refresh.mjs",
