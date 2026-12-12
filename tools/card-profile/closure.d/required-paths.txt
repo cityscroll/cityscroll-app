@@ -277,6 +277,7 @@ ontology/registry.v0.json
 ontology/source_health.mjs
 ontology/source_state.mjs
 ontology/sync.mjs
+ops/first-class-refresh/r2-data-plane-datasets.json
 ops/launchd/com.cityscroll.external-schedules.plist.template
 package.json
 site/_routes.json
