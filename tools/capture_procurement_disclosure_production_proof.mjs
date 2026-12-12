@@ -18,6 +18,11 @@
  * One production invocation collects once. Pass --artifacts-dir to persist that
  * same in-memory envelope as the deploy read-back and readiness summary.
  *
+ * HTTP observations stay on the deployment URL the caller names. The
+ * non-preview browser uses the production origin only after that origin and
+ * the immutable deployment serve the same artifact hash, commit, and freshness
+ * deployment identity. An env SHA is not that proof.
+ *
  * Production mode is read-only: public GETs only. No submissions, writes, or
  * account actions. A path that did not answer is failed or not-yet-observed,
  * never passed. Implementation delivery and production readiness are separate
@@ -49,6 +54,8 @@ export const TOOL = "tools/capture_procurement_disclosure_production_proof.mjs";
 export const CAPTURE_CLOCK = "2026-09-15T00:00:00Z";
 export const DEFAULT_SITE = "https://cityscroll.org";
 export const DEFAULT_API = "https://api.cityscroll.org";
+/** Only this origin may replace the immutable deployment URL for the browser. */
+export const PRODUCTION_BROWSER_ORIGIN = "https://cityscroll.org";
 export const DEPLOY_READBACK_ARTIFACT = "procurement-disclosure-production-readback.json";
 export const DEPLOY_READINESS_ARTIFACT = "procurement-disclosure-readiness.json";
 export const DISCLOSURE_COLLECTION_STEP = "Post-deploy procurement disclosure reader-proof collection";
@@ -1003,6 +1010,427 @@ export function classifyServedIdentity({
   };
 }
 
+const SHA40 = /^[0-9a-f]{40}$/;
+const SHA256_HEX = /^[0-9a-f]{64}$/;
+
+export function originOf(value) {
+  try {
+    const parsed = new URL(String(value || ""));
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return null;
+    return `${parsed.protocol}//${parsed.host.toLowerCase()}`;
+  } catch {
+    return null;
+  }
+}
+
+export function normalizeSha40(value) {
+  const text = String(value || "").trim().toLowerCase();
+  return SHA40.test(text) ? text : null;
+}
+
+function normalizeSha256(value) {
+  const text = String(value || "").trim().toLowerCase();
+  return SHA256_HEX.test(text) ? text : null;
+}
+
+/** Cloudflare's immutable deployment host, not the production alias or a branch preview. */
+export function isImmutablePagesDeployment(site) {
+  try {
+    const url = new URL(String(site || ""));
+    return url.protocol === "https:"
+      && /^[a-f0-9]{8,32}\.cityscroll\.pages\.dev$/.test(url.hostname.toLowerCase());
+  } catch {
+    return false;
+  }
+}
+
+function headerValue(headers, name) {
+  if (!headers) return null;
+  if (typeof headers.get === "function") return headers.get(name);
+  const key = Object.keys(headers).find((item) => item.toLowerCase() === name.toLowerCase());
+  return key ? headers[key] : null;
+}
+
+/**
+ * Served identity for one host. Missing hash, commit, or deployment identity
+ * is unproven. A redirect is not rewritten into the requested origin's bytes.
+ */
+export function deploymentIdentityFromDocuments({
+  origin,
+  manifestStatus = null,
+  manifestUrl = null,
+  manifest = null,
+  manifestRedirected = false,
+  freshnessStatus = null,
+  freshnessUrl = null,
+  freshness = null,
+  freshnessRedirected = false,
+} = {}) {
+  const reasons = [];
+  const requested = originOf(origin);
+  if (!requested) reasons.push("missing_origin");
+  if (manifestRedirected || (manifestUrl && originOf(manifestUrl) !== requested)) {
+    reasons.push(manifestUrl && originOf(manifestUrl) !== requested
+      ? "redirect_off_origin"
+      : "redirect_unfollowed");
+  } else if (manifestStatus !== 200) {
+    reasons.push("manifest_unavailable");
+  }
+  if (freshnessRedirected || (freshnessUrl && originOf(freshnessUrl) !== requested)) {
+    reasons.push(freshnessUrl && originOf(freshnessUrl) !== requested
+      ? "redirect_off_origin"
+      : "redirect_unfollowed");
+  } else if (freshnessStatus !== 200) {
+    reasons.push("freshness_unavailable");
+  }
+  const artifactHash = normalizeSha256(manifest?.artifact_hash);
+  const commit = normalizeSha40(manifest?.source_commit_sha);
+  const deploymentIdentity = normalizeSha40(freshness?.deployment_identity);
+  if (!artifactHash) reasons.push("missing_artifact_hash");
+  if (!commit) reasons.push("missing_commit");
+  if (!deploymentIdentity) reasons.push("missing_deployment_identity");
+  if (commit && deploymentIdentity && commit !== deploymentIdentity) {
+    reasons.push("commit_differs_from_deployment_identity");
+  }
+  return {
+    origin: requested,
+    http_status: { manifest: manifestStatus, freshness: freshnessStatus },
+    final_urls: { manifest: manifestUrl || null, freshness: freshnessUrl || null },
+    artifact_hash: artifactHash,
+    commit,
+    deployment_identity: deploymentIdentity,
+    reasons,
+    proven: reasons.length === 0,
+  };
+}
+
+export function compareDeploymentIdentities({
+  immutable,
+  production,
+  expectedRevision = null,
+} = {}) {
+  const reasons = [];
+  for (const [label, side] of [["immutable", immutable], ["production", production]]) {
+    if (side?.proven) continue;
+    const sideReasons = side?.reasons?.length ? side.reasons : ["unproven"];
+    for (const reason of sideReasons) reasons.push(`${label}:${reason}`);
+  }
+  if (immutable?.proven && production?.proven) {
+    if (immutable.artifact_hash !== production.artifact_hash) reasons.push("stale_artifact_hash");
+    if (immutable.commit !== production.commit) reasons.push("stale_commit");
+    if (immutable.deployment_identity !== production.deployment_identity) {
+      reasons.push("stale_deployment_identity");
+    }
+  }
+  const expected = normalizeSha40(expectedRevision);
+  if (!expected) reasons.push("missing_expected_revision");
+  else if (!immutable?.commit || immutable.commit !== expected) {
+    reasons.push("immutable_differs_from_expected_revision");
+  } else if (!production?.commit || production.commit !== expected) {
+    reasons.push("production_alias_differs_from_expected_revision");
+  }
+  let status = "matched";
+  if (reasons.length) {
+    if (reasons.some((reason) => reason.includes("redirect_off_origin"))) status = "redirected";
+    else if (reasons.some((reason) => reason.startsWith("stale_"))) status = "stale";
+    else if (reasons.some((reason) => /missing_|unavailable|unproven|unbound|redirect_unfollowed/.test(reason))) {
+      status = "unbound";
+    } else status = "mismatched";
+  }
+  return {
+    ok: reasons.length === 0,
+    status,
+    reasons,
+    immutable: immutable || null,
+    production: production || null,
+    expected_revision: expected,
+  };
+}
+
+function identityFingerprint(comparison) {
+  const side = (row) => [
+    row?.artifact_hash || "",
+    row?.commit || "",
+    row?.deployment_identity || "",
+  ].join(":");
+  return `${side(comparison?.immutable)}|${side(comparison?.production)}`;
+}
+
+/** True when the pair observed after the browser is not the pair observed before it. */
+export function deploymentIdentityRolled(before, after) {
+  if (!before || !after || identityFingerprint(before) !== identityFingerprint(after) || !after.ok) {
+    return {
+      rolled: true,
+      reason: "deployment_identity_changed_during_browser_collection",
+    };
+  }
+  return { rolled: false, reason: null };
+}
+
+/**
+ * The immutable deployment URL is the wrong browser origin. The production
+ * origin is selected only when the paired identity already matches.
+ */
+export function selectDisclosureBrowserOrigin({
+  httpSite,
+  requestedBrowserOrigin = null,
+  comparison = null,
+} = {}) {
+  const site = String(httpSite || "").replace(/\/$/, "");
+  const requested = requestedBrowserOrigin ? String(requestedBrowserOrigin).replace(/\/$/, "") : null;
+  if (!requested || originOf(requested) === originOf(site)) {
+    return { ok: true, browserOrigin: site, bound: false, reason: "http_site" };
+  }
+  if (originOf(requested) !== originOf(PRODUCTION_BROWSER_ORIGIN)) {
+    return { ok: false, browserOrigin: null, bound: true, reason: "refused_browser_origin" };
+  }
+  if (!isImmutablePagesDeployment(site)) {
+    return { ok: false, browserOrigin: null, bound: true, reason: "refused_non_immutable_http_site" };
+  }
+  if (!comparison) {
+    return { ok: false, browserOrigin: null, bound: true, reason: "needs_identity_proof" };
+  }
+  if (!comparison.ok) {
+    return {
+      ok: false,
+      browserOrigin: null,
+      bound: true,
+      reason: comparison.status || "unproven",
+      comparison,
+    };
+  }
+  return {
+    ok: true,
+    browserOrigin: PRODUCTION_BROWSER_ORIGIN,
+    bound: true,
+    reason: "verified_production_origin",
+    comparison,
+  };
+}
+
+async function readIdentityDocument(url, fetchImpl) {
+  const response = await fetchImpl(url, {
+    method: "GET",
+    redirect: "manual",
+    headers: {
+      Accept: "application/json",
+      "Cache-Control": "no-cache",
+      Pragma: "no-cache",
+      "User-Agent": "cityscroll-disclosure-readback/1.0",
+    },
+  });
+  const status = Number(response?.status);
+  const location = headerValue(response?.headers, "location");
+  const responseUrl = response?.url || url;
+  const redirected = response?.type === "opaqueredirect"
+    || status === 0
+    || (status >= 300 && status < 400)
+    || (originOf(responseUrl) && originOf(responseUrl) !== originOf(url));
+  const finalUrl = redirected && location ? new URL(location, url).href : responseUrl;
+  if (redirected) return { status: status || 302, body: "", finalUrl, redirected: true };
+  const body = typeof response?.text === "function" ? await response.text() : "";
+  return { status, body, finalUrl, redirected: false };
+}
+
+export async function observeHostDeploymentIdentity(origin, { fetchImpl = fetch } = {}) {
+  const base = String(origin || "").replace(/\/$/, "");
+  const started = Date.now();
+  const empty = {
+    origin: originOf(base),
+    http_status: { manifest: null, freshness: null },
+    final_urls: { manifest: null, freshness: null },
+    artifact_hash: null,
+    commit: null,
+    deployment_identity: null,
+    reasons: ["identity_fetch_failed"],
+    proven: false,
+    elapsed_ms: 0,
+  };
+  try {
+    const manifestRead = await readIdentityDocument(`${base}/artifact-manifest.json`, fetchImpl);
+    const freshnessRead = await readIdentityDocument(`${base}/data/first_class_freshness_report.json`, fetchImpl);
+    let manifest = null;
+    let freshness = null;
+    if (!manifestRead.redirected && manifestRead.status === 200) {
+      try { manifest = JSON.parse(manifestRead.body); } catch { manifest = null; }
+    }
+    if (!freshnessRead.redirected && freshnessRead.status === 200) {
+      try { freshness = JSON.parse(freshnessRead.body); } catch { freshness = null; }
+    }
+    const identity = deploymentIdentityFromDocuments({
+      origin: base,
+      manifestStatus: manifestRead.status,
+      manifestUrl: manifestRead.finalUrl,
+      manifest,
+      manifestRedirected: manifestRead.redirected,
+      freshnessStatus: freshnessRead.status,
+      freshnessUrl: freshnessRead.finalUrl,
+      freshness,
+      freshnessRedirected: freshnessRead.redirected,
+    });
+    identity.elapsed_ms = Date.now() - started;
+    return identity;
+  } catch (error) {
+    return { ...empty, error: String(error?.message || error), elapsed_ms: Date.now() - started };
+  }
+}
+
+export async function compareLiveDeploymentIdentities({
+  immutableOrigin,
+  productionOrigin,
+  expectedRevision = null,
+  fetchImpl = fetch,
+} = {}) {
+  const [immutable, production] = await Promise.all([
+    observeHostDeploymentIdentity(immutableOrigin, { fetchImpl }),
+    observeHostDeploymentIdentity(productionOrigin, { fetchImpl }),
+  ]);
+  return compareDeploymentIdentities({ immutable, production, expectedRevision });
+}
+
+function observedBrowserOrigin(bundle) {
+  const origins = new Set();
+  const reported = bundle?.raw?.site ? originOf(bundle.raw.site) : null;
+  if (reported) origins.add(reported);
+  for (const row of bundle?.observations || []) {
+    const origin = originOf(row?.url || "");
+    if (origin) origins.add(origin);
+  }
+  if (origins.size !== 1) return null;
+  return [...origins][0];
+}
+
+async function invokeDisclosureBrowser(collectBrowserImpl, site, api) {
+  try {
+    const result = await collectBrowserImpl({ site, api, mode: "production" });
+    if (!result || typeof result !== "object") {
+      return { observations: [], error: "browser proof returned no evidence", raw: null };
+    }
+    return {
+      observations: Array.isArray(result.observations) ? result.observations : [],
+      error: result.error || null,
+      raw: result.raw && typeof result.raw === "object" ? result.raw : null,
+    };
+  } catch (error) {
+    return { observations: [], error: String(error?.message || error), raw: null };
+  }
+}
+
+/**
+ * One browser invocation on the verified production origin, or none.
+ * A failed, stale, unbound, redirected, or rolled alias does not fall back
+ * to the immutable URL and does not browse twice.
+ */
+export async function bindDisclosureBrowserPass({
+  httpSite,
+  browserOrigin = null,
+  expectedRevision = null,
+  collectBrowser = true,
+  browserObservations = null,
+  fetchImpl = fetch,
+  collectBrowserImpl = collectBrowserObservationsViaPython,
+  api = DEFAULT_API,
+} = {}) {
+  const site = String(httpSite || "").replace(/\/$/, "");
+  const requested = browserOrigin ? String(browserOrigin).replace(/\/$/, "") : null;
+  const started = Date.now();
+  const proof = {
+    requested_browser_origin: requested,
+    actual_browser_origin: null,
+    http_site: site,
+    expected_revision: normalizeSha40(expectedRevision),
+    status: "not_bound",
+    reasons: [],
+    before: null,
+    after: null,
+    browser_invocations: 0,
+    elapsed_ms: 0,
+  };
+  const finish = (browserBundle, selectedOrigin, bound) => {
+    proof.elapsed_ms = Date.now() - started;
+    return { browserBundle, browserOrigin: selectedOrigin, proof, bound };
+  };
+
+  const selection = selectDisclosureBrowserOrigin({
+    httpSite: site,
+    requestedBrowserOrigin: requested,
+    comparison: null,
+  });
+  if (!selection.bound) {
+    let bundle = { observations: browserObservations || [], error: null, raw: browserObservations ? { site } : null };
+    if (!browserObservations && collectBrowser) {
+      proof.browser_invocations = 1;
+      bundle = await invokeDisclosureBrowser(collectBrowserImpl, site, api);
+    }
+    proof.actual_browser_origin = observedBrowserOrigin(bundle);
+    proof.status = "not_bound";
+    return finish(bundle, site, false);
+  }
+
+  if (!selection.ok && selection.reason !== "needs_identity_proof") {
+    // Refusals that do not depend on a paired read must not probe another host.
+    proof.status = selection.reason === "refused_browser_origin" ? "mismatched" : "unproven";
+    proof.reasons = [selection.reason];
+    return finish({ observations: [], error: selection.reason, raw: null }, null, true);
+  }
+
+  if (browserObservations) {
+    proof.status = "unproven";
+    proof.reasons = ["refused_injected_browser_observations"];
+    return finish({
+      observations: [],
+      error: "refused_injected_browser_observations",
+      raw: null,
+    }, null, true);
+  }
+
+  const before = await compareLiveDeploymentIdentities({
+    immutableOrigin: site,
+    productionOrigin: requested,
+    expectedRevision,
+    fetchImpl,
+  });
+  proof.before = before;
+  const proven = selectDisclosureBrowserOrigin({
+    httpSite: site,
+    requestedBrowserOrigin: requested,
+    comparison: before,
+  });
+  if (!proven.ok || !collectBrowser) {
+    proof.status = before.ok && !collectBrowser ? "unproven" : before.status;
+    proof.reasons = before.ok && !collectBrowser ? ["browser_collection_disabled"] : before.reasons;
+    return finish({
+      observations: [],
+      error: proof.reasons.join(", ") || proven.reason,
+      raw: null,
+    }, null, true);
+  }
+
+  proof.browser_invocations = 1;
+  const bundle = await invokeDisclosureBrowser(collectBrowserImpl, proven.browserOrigin, api);
+  const actual = observedBrowserOrigin(bundle);
+  proof.actual_browser_origin = actual;
+  const after = await compareLiveDeploymentIdentities({
+    immutableOrigin: site,
+    productionOrigin: requested,
+    expectedRevision,
+    fetchImpl,
+  });
+  proof.after = after;
+  const rolled = deploymentIdentityRolled(before, after);
+  if (rolled.rolled) {
+    proof.status = "rolled";
+    proof.reasons = [rolled.reason];
+  } else if (actual !== originOf(PRODUCTION_BROWSER_ORIGIN)) {
+    proof.status = "mismatched";
+    proof.reasons = ["browser_origin_not_recorded"];
+  } else {
+    proof.status = "matched";
+    proof.reasons = [];
+  }
+  return finish(bundle, actual || proven.browserOrigin, true);
+}
+
 export function evaluateProductionReadiness(envelope) {
   const required = REQUIRED_OBLIGATIONS.filter((row) => !row.supporting);
   const byId = new Map((envelope.paths || []).map((row) => [row.id, row]));
@@ -1034,6 +1462,10 @@ export function evaluateProductionReadiness(envelope) {
   for (const id of unobservedIds) reason_codes.push(`not-yet-observed:${id}`);
   for (const id of typeMismatches) reason_codes.push(`evidence-type-mismatch:${id}`);
   if (identityBlocking) reason_codes.push(`served-identity:${identity.status || "unproven"}`);
+  const browserOriginProof = identity.production_browser_origin;
+  if (browserOriginProof && browserOriginProof.status !== "matched") {
+    reason_codes.push(`browser-origin:${browserOriginProof.status || "unproven"}`);
+  }
 
   // A shared-model timestamp or a passing subset never marks examples ready.
   const ready = reason_codes.length === 0
@@ -1176,6 +1608,8 @@ export async function collectProductionReadback({
   pagesDeploy = null,
   browserObservations = null,
   collectBrowser = process.env.CITYSCROLL_DISCLOSURE_BROWSER !== "0",
+  browserOrigin = null,
+  collectBrowserImpl = collectBrowserObservationsViaPython,
 } = {}) {
   const observedAt = new Date(now).toISOString();
   const observerRevision = sourceRevision || gitRevision();
@@ -1305,11 +1739,34 @@ export async function collectProductionReadback({
     },
   }), EVIDENCE_TYPES.FIXTURE_BOUNDARY));
 
-  let browserBundle = { observations: browserObservations || [], error: null };
-  if (!browserObservations && collectBrowser) {
-    browserBundle = collectBrowserObservationsViaPython({ site, api, mode: "production" });
+  const browserPass = await bindDisclosureBrowserPass({
+    httpSite: site,
+    browserOrigin,
+    expectedRevision: pagesDeploy?.head_sha || null,
+    collectBrowser,
+    browserObservations,
+    fetchImpl,
+    collectBrowserImpl,
+    api,
+  });
+  const browserPaths = classifyBrowserBundle(
+    browserPass.browserBundle,
+    browserPass.proof.actual_browser_origin || site,
+  );
+  if (browserPass.bound && browserPass.proof.status !== "matched") {
+    for (const row of browserPaths) {
+      if (!String(row?.id || "").startsWith("browser-") || row.state !== "passed") continue;
+      row.evidence = {
+        ...(row.evidence || {}),
+        prior_state: "passed",
+        browser_origin_status: browserPass.proof.status,
+        browser_origin_reasons: browserPass.proof.reasons,
+      };
+      row.state = "failed";
+      row.assertion = "Browser observation is not success after the production origin check failed";
+    }
   }
-  paths.push(...classifyBrowserBundle(browserBundle, site));
+  paths.push(...browserPaths);
 
   const sourceVintages = {
     shared_procurement_read_model_generated_at: model?.generated_at || null,
@@ -1328,17 +1785,52 @@ export async function collectProductionReadback({
     observedAt,
     sourceVintages,
   });
+  if (browserPass.bound) {
+    servedIdentity.production_browser_origin = browserPass.proof;
+    if (browserPass.proof.status === "matched") {
+      const immutable = browserPass.proof.before?.immutable;
+      if (immutable?.proven) {
+        const recomputed = classifyServedIdentity({
+          observerRevision,
+          pagesDeploy,
+          artifactManifest: {
+            source_commit_sha: immutable.commit,
+            artifact_hash: immutable.artifact_hash,
+          },
+          freshnessReport: { deployment_identity: immutable.deployment_identity },
+          observedAt,
+          sourceVintages,
+        });
+        servedIdentity.status = recomputed.status;
+        servedIdentity.reasons = recomputed.reasons;
+        servedIdentity.artifact_source_commit_sha = immutable.commit;
+        servedIdentity.artifact_hash = immutable.artifact_hash;
+        servedIdentity.deployment_identity = immutable.deployment_identity;
+        servedIdentity.pages_deploy_commit = pagesDeploy?.head_sha || immutable.commit;
+      }
+    } else {
+      servedIdentity.status = browserPass.proof.status === "unbound" || browserPass.proof.status === "unproven"
+        ? "unproven"
+        : "mismatched";
+      servedIdentity.reasons = [...new Set([...(servedIdentity.reasons || []), ...browserPass.proof.reasons])];
+    }
+  }
 
   const counts = {
     ...recomputeCounts(paths),
     render_entries: renderEntries.length,
   };
 
+  const provenanceBases = [site, api];
+  const browsedOrigin = browserPass.proof.actual_browser_origin;
+  if (browsedOrigin && originOf(browsedOrigin) && originOf(browsedOrigin) !== originOf(site)) {
+    provenanceBases.push(browsedOrigin);
+  }
   const provenance = productionProvenance({
     observed_at: observedAt,
     tool: TOOL,
     source_revision: observerRevision,
-    bases: [site, api],
+    bases: provenanceBases,
     methods: ["GET"],
   });
   assertProductionProvenance(provenance, { requireSourceRevision: true });
@@ -1351,6 +1843,7 @@ export async function collectProductionReadback({
     capture_policy: "Textual assertions and render hashes only; no image binaries are committed. Read-only public GETs. Browser_dom obligations require an actual rendered viewport after app readiness.",
     served_build: {
       live_base: site,
+      browser_origin: browserPass.proof.actual_browser_origin,
       api_base: api,
       pages_deploy_commit: pagesDeploy?.head_sha || null,
       pages_deploy_completed_at: pagesDeploy?.updated_at || null,
@@ -1588,6 +2081,9 @@ export function productionCollectionRequest(env = process.env) {
     api: String(env.CITYSCROLL_PROCUREMENT_API_BASE_URL || DEFAULT_API).replace(/\/$/, ""),
     pagesDeploy: resolvePagesDeployFromEnv(env),
     collectBrowser: env.CITYSCROLL_DISCLOSURE_BROWSER !== "0",
+    browserOrigin: env.CITYSCROLL_DISCLOSURE_BROWSER_ORIGIN
+      ? String(env.CITYSCROLL_DISCLOSURE_BROWSER_ORIGIN).replace(/\/$/, "")
+      : null,
   };
 }
 
@@ -1724,6 +2220,7 @@ async function main(argv = process.argv.slice(2)) {
         api: request.api,
         pagesDeploy,
         collectBrowser: request.collectBrowser,
+        browserOrigin: request.browserOrigin,
         sourceRevision: gitRevision(),
       }),
     });

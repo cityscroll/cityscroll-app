@@ -14,6 +14,7 @@ from procurement_disclosure_browser_readiness import (  # noqa: E402
     deadline_decision,
     decide_notice_readiness,
     decide_search_readiness,
+    left_intended_origin,
     project_assertions,
 )
 
@@ -159,6 +160,31 @@ class NoticeReadinessTests(unittest.TestCase):
         self.assertFalse(expired["after_app_ready"])
         self.assertFalse(expired["after_notice_settled"])
 
+    def test_redirect_off_intended_origin_is_not_notice_readiness(self):
+        self.assertTrue(left_intended_origin(
+            "https://8f99586c.cityscroll.pages.dev/notices/20260810048/",
+            NOTICE_URL,
+        ))
+        decision = decide_notice_readiness(
+            notice_snapshot(),
+            notice_id=NOTICE,
+            http_status=200,
+            final_url="https://8f99586c.cityscroll.pages.dev/notices/20260810048/",
+            intended_url=NOTICE_URL,
+        )
+        self.assertEqual(decision["state"], "fail")
+        self.assertIn("redirected off", decision["error"])
+        self.assertFalse(decision["after_app_ready"])
+        self.assertFalse(decision["after_notice_settled"])
+        same_origin = decide_notice_readiness(
+            notice_snapshot(),
+            notice_id=NOTICE,
+            http_status=200,
+            final_url=NOTICE_URL,
+            intended_url=NOTICE_URL,
+        )
+        self.assertEqual(same_origin["state"], "ready")
+
     def test_http_failure_is_terminal(self):
         decision = decide_notice_readiness(
             notice_snapshot(),
@@ -244,6 +270,18 @@ class SearchReadinessTests(unittest.TestCase):
             require_app_ready_attr=True,
         )
         self.assertEqual(without["state"], "wait")
+
+    def test_redirect_off_intended_origin_is_not_search_readiness(self):
+        decision = decide_search_readiness(
+            {"readyState": "interactive", "searchContext": True, "searchEntry": True, "inspectionReady": True, "appReady": False},
+            http_status=200,
+            final_url="https://8f99586c.cityscroll.pages.dev/search/?q=ACEDCA215",
+            intended_url=SEARCH_URL,
+            require_app_ready_attr=False,
+        )
+        self.assertEqual(decision["state"], "fail")
+        self.assertIn("redirected off", decision["error"])
+        self.assertFalse(decision["after_app_ready"])
 
 
 if __name__ == "__main__":
