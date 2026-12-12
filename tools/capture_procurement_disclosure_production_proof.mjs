@@ -851,6 +851,8 @@ export function classifyBrowserObservation(observation) {
       evidence: {
         after_app_ready: observation.after_app_ready,
         after_notice_settled: observation.after_notice_settled,
+        error: observation.error || null,
+        readiness: observation.evidence?.readiness || null,
       },
     }), EVIDENCE_TYPES.BROWSER_DOM);
   }
@@ -869,6 +871,8 @@ export function classifyBrowserObservation(observation) {
         viewport: observation.viewport,
         failedAssertions,
         render_hash: observation.render_hash || null,
+        error: observation.error || null,
+        readiness: observation.evidence?.readiness || null,
       },
     }), EVIDENCE_TYPES.BROWSER_DOM);
   }
@@ -890,6 +894,7 @@ export function classifyBrowserObservation(observation) {
       render_hash: observation.render_hash || null,
       revision: observation.revision || null,
       data_vintage: observation.data_vintage || null,
+      ...(retainedEvidence?.readiness ? { readiness: retainedEvidence.readiness } : {}),
       ...(retainedEvidence?.desktop ? { desktop: retainedEvidence.desktop } : {}),
       ...(retainedEvidence?.mobile ? { mobile: retainedEvidence.mobile } : {}),
     },
@@ -1068,6 +1073,79 @@ export function implementationDeliveryResult({
   };
 }
 
+/**
+ * Record a browser-proof child precisely. A timeout is status=null plus the
+ * signal and error code, not the string "exited null".
+ */
+export function describeBrowserProofProcess(result) {
+  const status = result && Object.prototype.hasOwnProperty.call(result, "status") ? result.status : null;
+  const signal = result?.signal || null;
+  const code = result?.error?.code || null;
+  if (status === 0 && !signal && !code) return null;
+  const statusText = status === null || status === undefined ? "null" : String(status);
+  const timedOut = code === "ETIMEDOUT" || (status == null && Boolean(signal));
+  const lead = timedOut ? "browser proof timed out" : "browser proof failed";
+  return `${lead} status=${statusText} signal=${signal || "none"} error=${code || "none"}`;
+}
+
+/**
+ * Keep any observations the child managed to print. A timeout or a later
+ * viewport failure must not discard observations already collected.
+ */
+export function browserObservationsFromProcess(result) {
+  const described = describeBrowserProofProcess(result);
+  const stdout = String(result?.stdout || "");
+  let payload = null;
+  let parseError = null;
+  if (stdout.trim()) {
+    try {
+      payload = JSON.parse(stdout);
+    } catch (error) {
+      parseError = error.message;
+    }
+  }
+  const observations = Array.isArray(payload?.observations) ? payload.observations : [];
+  let error = described;
+  if (parseError) {
+    const statusText = result?.status === null || result?.status === undefined ? "null" : String(result.status);
+    error = `${described || `browser proof failed status=${statusText} signal=${result?.signal || "none"} error=${result?.error?.code || "none"}`} json=${parseError}`;
+  } else if (result?.status === 0) {
+    error = null;
+  }
+  const stderr = String(result?.stderr || "")
+    .split("\n")
+    .filter((line) => /Error|Timeout|failed|Traceback|page\.goto/i.test(line))
+    .slice(0, 4)
+    .join(" | ")
+    .slice(0, 300);
+  if (error && stderr) error = `${error} detail=${stderr}`;
+  return { observations, error, raw: payload };
+}
+
+export function classifyBrowserBundle(bundle, site = DEFAULT_SITE) {
+  const browserIds = ["browser-museum-desktop", "browser-museum-mobile", "browser-search-ACEDCA215"];
+  const paths = [];
+  const seen = new Set();
+  for (const observation of bundle?.observations || []) {
+    const classified = classifyBrowserObservation(observation);
+    paths.push(classified);
+    if (classified?.id) seen.add(classified.id);
+  }
+  for (const id of browserIds) {
+    if (seen.has(id)) continue;
+    paths.push(withEvidenceType(productionPathObservation({
+      id,
+      url: id.includes("search") ? `${site}/search/?q=ACEDCA215` : `${site}/notices/20260810048/`,
+      status: null,
+      state: "not-yet-observed",
+      assertion: "Required browser-rendered viewport observation was not collected",
+      note: bundle?.error || "not-yet-observed, never passed.",
+      evidence: { browser_error: bundle?.error || null },
+    }), EVIDENCE_TYPES.BROWSER_DOM));
+  }
+  return paths;
+}
+
 function collectBrowserObservationsViaPython({
   site = DEFAULT_SITE,
   api = DEFAULT_API,
@@ -1080,29 +1158,13 @@ function collectBrowserObservationsViaPython({
       error: "browser proof script missing",
     };
   }
+  // 180s is the parent deadline. The child bounds each viewport inside it.
   const result = spawnSync(
     "python3",
     [script, "--mode", mode, "--site", site, "--api", api, "--json-stdout"],
     { cwd: ROOT, encoding: "utf8", timeout: 180_000 },
   );
-  if (result.status !== 0) {
-    const detail = String(result.stderr || result.stdout || `browser proof exited ${result.status}`)
-      .split("\n")
-      .filter((line) => /Error|Timeout|failed|Traceback|page\.goto/i.test(line))
-      .slice(0, 8)
-      .join(" | ")
-      .slice(0, 500);
-    return {
-      observations: [],
-      error: detail || `browser proof exited ${result.status}`,
-    };
-  }
-  try {
-    const payload = JSON.parse(result.stdout);
-    return { observations: payload.observations || [], error: null, raw: payload };
-  } catch (error) {
-    return { observations: [], error: `browser proof JSON parse failed: ${error.message}` };
-  }
+  return browserObservationsFromProcess(result);
 }
 
 export async function collectProductionReadback({
@@ -1247,25 +1309,7 @@ export async function collectProductionReadback({
   if (!browserObservations && collectBrowser) {
     browserBundle = collectBrowserObservationsViaPython({ site, api, mode: "production" });
   }
-  const browserIds = new Set(["browser-museum-desktop", "browser-museum-mobile", "browser-search-ACEDCA215"]);
-  const seenBrowser = new Set();
-  for (const observation of browserBundle.observations || []) {
-    const classified = classifyBrowserObservation(observation);
-    paths.push(classified);
-    seenBrowser.add(classified.id);
-  }
-  for (const id of browserIds) {
-    if (seenBrowser.has(id)) continue;
-    paths.push(withEvidenceType(productionPathObservation({
-      id,
-      url: id.includes("search") ? `${site}/search/?q=ACEDCA215` : `${site}/notices/20260810048/`,
-      status: null,
-      state: "not-yet-observed",
-      assertion: "Required browser-rendered viewport observation was not collected",
-      note: browserBundle.error || "not-yet-observed, never passed.",
-      evidence: { browser_error: browserBundle.error || null },
-    }), EVIDENCE_TYPES.BROWSER_DOM));
-  }
+  paths.push(...classifyBrowserBundle(browserBundle, site));
 
   const sourceVintages = {
     shared_procurement_read_model_generated_at: model?.generated_at || null,
