@@ -6,6 +6,7 @@
  *   node tools/build_entity_intelligence.mjs --check
  */
 import assert from "node:assert/strict";
+import { buildProcurementCrosswalk } from "../tools/build_procurement_crosswalk.mjs";
 import { readFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -742,15 +743,12 @@ describe("entity intelligence view — Parks multi-domain", () => {
     assert.ok((mDoc.rows || []).length >= 20);
   });
 
-  it("committed procurement crosswalk preserves the measured strict join", () => {
+  it("the generated procurement crosswalk preserves the measured strict join", () => {
     const spine = JSON.parse(readFileSync(
       join(ROOT, "site/data/procurement_spine_sources.json"),
       "utf8",
     ));
-    const crosswalk = JSON.parse(readFileSync(
-      join(ROOT, "site/data/passport_checkbook_crosswalk.json"),
-      "utf8",
-    ));
+    const crosswalk = buildProcurementCrosswalk(spine);
     const rebuilt = buildPassportCheckbookCrosswalk({
       passportContracts: spine.rows?.passport_contracts || [],
       checkbookContracts: spine.rows?.checkbook_contracts || [],

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -43,6 +44,61 @@ test("normalizeServedDataPath accepts data/ paths and blocks traversal", () => {
   assert.equal(normalizeServedDataPath("/data/../secrets.json"), null);
   assert.equal(normalizeServedDataPath("/index.html"), null);
   assert.equal(normalizeServedDataPath("/data/"), null);
+});
+
+test("procurement evidence keeps the preceding agency pages across clean publications", async () => {
+  const rootDir = mkdtempSync(path.join(os.tmpdir(), "cityscroll-r2-evidence-"));
+  try {
+    const store = createLocalObjectStore(path.join(rootDir, "store"));
+    const datasetId = "procurement-evidence";
+    const evidencePath = "site/data/procurement_evidence";
+    const agencyId = "environmental-protection";
+    const agencyPath = path.join(rootDir, evidencePath, agencyId);
+    const options = { rootDir, datasetId, paths: [evidencePath], store, channel: "staging" };
+    function materialize(version) {
+      rmSync(agencyPath, { recursive: true, force: true });
+      const pagePath = `${version}/signals-0.json`;
+      const body = Buffer.from(JSON.stringify({ version }));
+      mkdirSync(path.join(agencyPath, version), { recursive: true });
+      writeFileSync(path.join(agencyPath, pagePath), body);
+      const route = `data/procurement_evidence/${agencyId}/${pagePath}`;
+      writeFileSync(path.join(agencyPath, "manifest.json"), JSON.stringify({
+        schema: "cityscroll.procurement_evidence_manifest.v1",
+        agency_id: agencyId,
+        version,
+        families: { signals: { pages: [{
+          path: `/${route}`,
+          sha256: createHash("sha256").update(body).digest("hex"),
+        }] } },
+      }));
+      return route;
+    }
+    const first = materialize("a".repeat(64));
+    await publishDatasetRelease(options);
+    const second = materialize("b".repeat(64));
+    const published = await publishDatasetRelease(options);
+    const unchanged = await publishDatasetRelease(options);
+    assert.equal(unchanged.release_id, published.release_id);
+    assert.equal(unchanged.changed, false);
+    const active = await store.getJson("channels/staging.json");
+    assert.ok(active.routes[first]);
+    assert.ok(active.routes[second]);
+
+    const third = materialize("c".repeat(64));
+    const secondObject = active.routes[second].object_key;
+    const secondBytes = await store.getBytes(secondObject);
+    rmSync(path.join(store.root, secondObject));
+    await assert.rejects(publishDatasetRelease(options), /cannot retain missing procurement evidence page/);
+    assert.deepEqual(await store.getJson("channels/staging.json"), active);
+    await store.put(secondObject, secondBytes);
+    await publishDatasetRelease(options);
+    const advanced = await store.getJson("channels/staging.json");
+    assert.equal(advanced.routes[first], undefined);
+    assert.ok(advanced.routes[second]);
+    assert.ok(advanced.routes[third]);
+  } finally {
+    rmSync(rootDir, { recursive: true, force: true });
+  }
 });
 
 test("a refreshed dataset retains a named historical route and refuses a missing retained object", async () => {

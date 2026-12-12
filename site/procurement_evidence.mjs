@@ -242,8 +242,10 @@ export function freshness(state,{now,sourceCheckAt,maxCheckHours=36}={}) {
 // one page), stream limits enforced before JSON parse, and schema, agency,
 // version, path and hash all verified before a row is returned. A source
 // error is an unavailable outcome, never a zero population.
-export async function readEvidencePage(fetchImpl,{origin='https://cityscroll.pages.dev',agency,family,page=0,version=null,timeoutMs=12000}={}) {
-  if(origin!=='https://cityscroll.pages.dev'||!/^[a-z][a-z0-9-]{1,80}$/.test(agency||'')||!/^[a-z][a-z0-9-]{1,50}$/.test(family||'')||!Number.isInteger(page)||page<0||page>100000)throw Error('invalid query');
+export const PROCUREMENT_EVIDENCE_ORIGIN = 'https://cityscroll.org';
+
+export async function readEvidencePage(fetchImpl,{origin=PROCUREMENT_EVIDENCE_ORIGIN,agency,family,page=0,version=null,timeoutMs=12000}={}) {
+  if(origin!==PROCUREMENT_EVIDENCE_ORIGIN||!/^[a-z][a-z0-9-]{1,80}$/.test(agency||'')||!/^[a-z][a-z0-9-]{1,50}$/.test(family||'')||!Number.isInteger(page)||page<0||page>100000)throw Error('invalid query');
   const abort=new AbortController(), timer=setTimeout(()=>abort.abort(),timeoutMs);
   let requests=0;
   async function get(path,limit) {

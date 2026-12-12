@@ -135,6 +135,8 @@ export function retiredPathViolations(changedPaths, r2Registry) {
 // reader that spells the name differently is outside what it can see; the
 // registry's `owner_files` list is the reviewed statement that the named files
 // only publish or measure the dataset and derive nothing committed from it.
+// `served_reader_files` lists reviewed callers that read the published release
+// over HTTP without consuming the checkout copy or writing tracked outputs.
 const READER_SCAN_EXTENSIONS = /\.(?:mjs|js|py|sh)$/;
 const READER_SCAN_EXCLUDED = /^(?:test|worker\/test|docs|site\/data|warehouse\/fixtures)\//;
 
@@ -157,7 +159,9 @@ export function retiredDatasetReaders(r2Registry, { root = ROOT, files = null } 
     // comparing them, so a tracked copy that stops advancing does not make
     // that check disagree. Every other dataset keeps this guard.
     if (excused.has(entry.dataset_id)) continue;
-    const owners = new Set(entry.owner_files || []);
+    // Reviewed served readers use published URLs only and never derive a
+    // committed artifact from the bytes the registry is retiring.
+    const owners = new Set([...(entry.owner_files || []), ...(entry.served_reader_files || [])]);
     const names = new Set(
       (entry.paths || [])
         .map((rel) => {

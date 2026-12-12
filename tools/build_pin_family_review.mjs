@@ -5,10 +5,9 @@ import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildPinFamilyReview } from "../entity_resolution/cross_domain/pin_family_mismatch.mjs";
+import { buildProcurementCrosswalk, readProcurementSpine } from "./build_procurement_crosswalk.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const CROSSWALK = path.join(ROOT, "site/data/passport_checkbook_crosswalk.json");
-const SPINE = path.join(ROOT, "site/data/procurement_spine_sources.json");
 const OUTPUTS = [
   path.join(ROOT, "site/data/pin_family_mismatch_review.json"),
   path.join(ROOT, "worker/src/data/pin_family_mismatch_review.json"),
@@ -20,8 +19,8 @@ function readJson(file) {
 }
 
 function buildDocument() {
-  const crosswalk = readJson(CROSSWALK);
-  const spine = readJson(SPINE);
+  const spine = readProcurementSpine();
+  const crosswalk = buildProcurementCrosswalk(spine);
   return buildPinFamilyReview({
     crosswalk,
     observed_on: crosswalk.observed_on || spine.observed_on || null,

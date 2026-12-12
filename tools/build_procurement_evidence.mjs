@@ -5,8 +5,9 @@
 // manifest and immutable page is rebuilt from retained fixtures and accepted
 // engine artifacts only — no publisher contact, no supplier state. Pages are
 // written before the manifest that points at them, the previous complete
-// generation is retained alongside the current one, and `--check` verifies
-// the committed artifacts match a fresh build without writing.
+// generation is retained alongside the current one. The release publisher
+// carries the previous published pages forward from R2. Check mode verifies
+// the committed capabilities match a fresh build without writing.
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
@@ -365,26 +366,9 @@ function main() {
   const { outputs } = buildAll();
 
   if (check) {
-    const drift = [];
-    for (const [rel, body] of outputs) {
-      const path = rel === 'capabilities' ? CAPABILITIES_PATH : join(OUT_DIR, rel);
-      if (!existsSync(path) || Buffer.compare(readFileSync(path), body) !== 0) drift.push(path);
-    }
-    if (existsSync(OUT_DIR)) {
-      const expected = new Set([...outputs.keys()].filter(k => k !== 'capabilities'));
-      for (const agency of readdirSync(OUT_DIR)) {
-        const agencyDir = join(OUT_DIR, agency);
-        if (!statSync(agencyDir).isDirectory()) continue;
-        if (existsSync(join(agencyDir, 'manifest.json')) && !expected.has(`${agency}/manifest.json`)) drift.push(join(agencyDir, 'manifest.json'));
-        for (const version of readdirSync(agencyDir).filter(d => statSync(join(agencyDir, d)).isDirectory())) {
-          for (const file of readdirSync(join(agencyDir, version))) {
-            if (!expected.has(`${agency}/${version}/${file}`)) drift.push(join(agencyDir, version, file));
-          }
-        }
-      }
-    }
-    if (drift.length) {
-      console.log(JSON.stringify({ status: 'drift', paths: drift }));
+    const capabilities = outputs.get('capabilities');
+    if (!existsSync(CAPABILITIES_PATH) || !readFileSync(CAPABILITIES_PATH).equals(capabilities)) {
+      console.log(JSON.stringify({ status: 'drift', paths: [CAPABILITIES_PATH] }));
       process.exit(1);
     }
     console.log(JSON.stringify({ status: 'ok', files: outputs.size }));

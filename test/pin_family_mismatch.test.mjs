@@ -3,6 +3,7 @@
  * verify: node --test test/pin_family_mismatch.test.mjs
  */
 import assert from "node:assert/strict";
+import { buildProcurementCrosswalk } from "../tools/build_procurement_crosswalk.mjs";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -148,8 +149,8 @@ test("exact contract-id matches stay public; PIN-family id mismatches do not", (
 });
 
 test("committed review artifact exactly classifies the current PIN-family mismatch population", () => {
-  const crosswalk = JSON.parse(readFileSync(join(ROOT, "site/data/passport_checkbook_crosswalk.json"), "utf8"));
   const spine = JSON.parse(readFileSync(join(ROOT, "site/data/procurement_spine_sources.json"), "utf8"));
+  const crosswalk = buildProcurementCrosswalk(spine);
   const committed = JSON.parse(readFileSync(join(ROOT, "site/data/pin_family_mismatch_review.json"), "utf8"));
   const rebuilt = buildPinFamilyReview({
     crosswalk,

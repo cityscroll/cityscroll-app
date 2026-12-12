@@ -564,17 +564,30 @@
     {
       "dataset_id": "passport-checkbook-crosswalk",
       "tier": "wave3",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/passport_checkbook_crosswalk.json"
+      ],
+      "owner_files": [
+        "entity_resolution/cross_domain/pin_family_mismatch.mjs",
+        "tools/build_procurement_crosswalk.mjs"
       ]
     },
     {
       "dataset_id": "procurement-evidence",
       "tier": "wave3",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/procurement_evidence"
+      ],
+      "owner_files": [
+        "tools/build_procurement_evidence.mjs",
+        "tools/build_procurement_plan_index.mjs",
+        "tools/publish_data_release.mjs"
+      ],
+      "served_reader_files": [
+        "site/procurement_evidence.mjs",
+        "tools/first_class_live_smoke.mjs"
       ]
     },
     {

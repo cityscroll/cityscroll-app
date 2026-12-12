@@ -277,6 +277,7 @@ ontology/registry.v0.json
 ontology/source_health.mjs
 ontology/source_state.mjs
 ontology/sync.mjs
+ops/first-class-refresh/r2-data-plane-datasets.json
 ops/launchd/com.cityscroll.external-schedules.plist.template
 package.json
 site/_routes.json
@@ -512,7 +513,6 @@ site/data/money_resident_snapshot.json
 site/data/non_council_outcome_sources/community_board_committees.json
 site/data/ocp_awards_warehouse_lookup.json
 site/data/ontology_inventory_baseline.json
-site/data/passport_checkbook_crosswalk.json
 site/data/people_examples.json
 site/data/people_organizations_read_model.json
 site/data/performance-classification-manifest.v1.json
