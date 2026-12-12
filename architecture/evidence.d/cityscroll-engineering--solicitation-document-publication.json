@@ -3,11 +3,19 @@
   "id": "cityscroll-engineering/solicitation-document-publication",
   "status": "implemented",
   "fingerprint": "solicitation-document-publication.v1",
-  "updated_at": "2026-11-05T00:00:00.000Z",
+  "updated_at": "2026-12-12T00:00:00.000Z",
   "projections": [
     {
       "id": "solicitation-document-publisher",
       "path": "tools/publish_procurement_documents.mjs"
+    },
+    {
+      "id": "solicitation-work-index",
+      "path": "warehouse/lib/navigator_rfx_work_index.mjs"
+    },
+    {
+      "id": "solicitation-work-fixture",
+      "path": "test/fixtures/procurement_document_work/approved-two-page.json"
     },
     {
       "id": "solicitation-document-manifest",

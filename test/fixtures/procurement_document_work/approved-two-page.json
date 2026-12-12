@@ -1,0 +1,35 @@
+{
+  "generated_at": "2026-12-12T15:00:00.000Z",
+  "round_label": "1",
+  "name": "approved-two-page",
+  "rfp_id": "51001",
+  "use_facts_reader": true,
+  "document_id": "900100",
+  "label": "Request for Proposals.pdf",
+  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "pages": [
+    {
+      "page_number": 1,
+      "ocr_required": false,
+      "text": "City of New York PASSPort cover sheet for a public solicitation."
+    },
+    {
+      "page_number": 2,
+      "ocr_required": false,
+      "text": "SECTION II: SCOPE OF WORK\nThe contractor shall replace the roof membrane at Public School 19, including flashing and drains.\nQuestions: Jane Doe jane.doe@schools.nyc.gov (212) 555-0199"
+    }
+  ],
+  "expect": {
+    "eligible": 1,
+    "indexed": 1,
+    "abstained": 0,
+    "fetch_failed": 0,
+    "page": 2,
+    "text": "SECTION II: SCOPE OF WORK\nThe contractor shall replace the roof membrane at Public School 19, including flashing and drains.",
+    "absent": [
+      "jane.doe@schools.nyc.gov",
+      "555-0199",
+      "Jane Doe"
+    ]
+  }
+}

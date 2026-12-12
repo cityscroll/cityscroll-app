@@ -6,6 +6,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 
+import { readNavigatorDocumentFacts } from "../warehouse/lib/navigator_rfx_document_facts.mjs";
+import { NAVIGATOR_DOCUMENT_SCHEMA } from "../warehouse/lib/navigator_rfx_documents.mjs";
+import { buildProcurementWorkIndex } from "../warehouse/lib/navigator_rfx_work_index.mjs";
+import { stageMergedProcurementPublication } from "../tools/refresh_open_procurement_documents.mjs";
 import {
   publishProcurementDocuments,
   readProcurementDocumentPublication,
@@ -250,5 +254,234 @@ test("Meridian Road resolves from its City Record notice to the reviewed PDF exc
       assert.ok(!row.ocr_required_pages.includes(page), id);
       assert.doesNotMatch(fact.excerpt, /Comm ercial|Work ers|Disabi lity|Compensat ion/i, id);
     }
+  }
+});
+
+const WORK_FIXTURE_DIR = path.join(ROOT, "test/fixtures/procurement_document_work");
+const APPROVED_SCOPE_TEXT = "SECTION II: SCOPE OF WORK\nThe contractor shall replace the roof membrane at Public School 19, including flashing and drains.";
+
+function workFixtures() {
+  return ["approved-two-page.json", "html-response.json", "image-only.json", "wrong-parent.json", "wrong-round.json", "wrong-standing.json", "superseded-addendum.json", "boilerplate.json", "missing-bytes.json", "oversized.json"]
+    .map((name) => JSON.parse(readFileSync(path.join(WORK_FIXTURE_DIR, name), "utf8")));
+}
+
+function caseDocuments(fixture) {
+  if (Array.isArray(fixture.documents)) return fixture.documents;
+  return [{
+    document_id: fixture.document_id,
+    label: fixture.label,
+    sha256: fixture.sha256,
+    official_url: fixture.official_url,
+    pages: fixture.pages,
+    sections: fixture.sections,
+    omit_extraction: fixture.omit_extraction,
+    receipt_document_id: fixture.receipt_document_id,
+    content_hash: fixture.content_hash,
+    pad_to: fixture.pad_to,
+    pad_token: fixture.pad_token,
+    use_facts_reader: fixture.use_facts_reader,
+  }];
+}
+
+function materializeWorkCase(fixture) {
+  const rows = [];
+  const extractions = [];
+  for (const doc of caseDocuments(fixture)) {
+    const pages = (doc.pages || []).map((page) => ({ ...page }));
+    let sections = doc.sections || [];
+    if (doc.use_facts_reader) {
+      sections = readNavigatorDocumentFacts({
+        document: { document_id: doc.document_id, label: doc.label, page_count: pages.length },
+        pages,
+        pageCount: pages.length,
+      }).sections;
+    }
+    rows.push({
+      document_id: doc.document_id,
+      label: doc.label,
+      official_url: doc.official_url || `https://webserver-mocs-prd.lfr.cloud/c/public_document/download?documentId=${doc.document_id}`,
+      sha256: doc.sha256,
+      page_count: pages.length,
+      sections,
+    });
+    if (doc.omit_extraction) continue;
+    extractions.push({
+      extraction_key: { sha256: doc.sha256 },
+      extraction_receipt: { document_id: doc.receipt_document_id || doc.document_id },
+      pages: pages.map((page) => {
+        let text = page.text || "";
+        if (page.pad && doc.pad_to) {
+          const token = `${doc.pad_token || "ROOF-PAD-TOKEN"} `;
+          while (Buffer.byteLength(text) <= doc.pad_to) text += token;
+        }
+        return {
+          page_number: page.page_number,
+          text,
+          ocr_required: page.ocr_required === true,
+          content_hash: page.content_hash || doc.content_hash || `sha256:${doc.sha256}`,
+        };
+      }),
+    });
+  }
+  return {
+    extractions,
+    shard: {
+      schema: NAVIGATOR_DOCUMENT_SCHEMA,
+      subject: {
+        rfp_id: fixture.rfp_id,
+        bpm_id: fixture.rfp_id,
+        epin: "85027B5101",
+        round_label: fixture.round_label,
+        displayed_id: fixture.rfp_id,
+        title: "Public School 19 roof replacement",
+        agency: "Department of Education",
+      },
+      rows,
+    },
+  };
+}
+
+function assertWorkIndex(index, fixture, serialized) {
+  const expect = fixture.expect;
+  assert.equal(index.schema, "cityscroll.procurement_document_work_index.v1", fixture.name);
+  assert.equal(index.version, 1, fixture.name);
+  assert.deepEqual(index.coverage, {
+    eligible: expect.eligible,
+    indexed: expect.indexed,
+    abstained: expect.abstained,
+    fetch_failed: expect.fetch_failed,
+  }, fixture.name);
+  assert.deepEqual((index.abstentions || []).map((item) => item.reason).sort(), [...(expect.reasons || [])].sort(), fixture.name);
+  for (const item of index.abstentions || []) assert.equal(Object.hasOwn(item, "text"), false, fixture.name);
+  if (expect.text) {
+    assert.equal(index.entries.length, 1, fixture.name);
+    assert.equal(index.entries[0].text, expect.text, fixture.name);
+    assert.equal(index.entries[0].page, expect.page, fixture.name);
+    assert.equal(index.entries[0].text_sha256, createHash("sha256").update(expect.text).digest("hex"), fixture.name);
+    assert.equal(index.entries[0].document_sha256, fixture.sha256, fixture.name);
+    assert.deepEqual(index.entries[0].revision.pdf_pages, [expect.page, expect.page], fixture.name);
+  }
+  if (expect.indexed_document_ids) {
+    assert.deepEqual(index.entries.map((entry) => entry.document_id).sort(), [...expect.indexed_document_ids].sort(), fixture.name);
+  }
+  for (const phrase of expect.absent || []) assert.equal(serialized.includes(phrase), false, `${fixture.name} published ${phrase}`);
+  for (const phrase of expect.present || []) assert.equal(serialized.includes(phrase), true, `${fixture.name} omitted ${phrase}`);
+  assert.doesNotMatch(serialized, /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/, fixture.name);
+  assert.doesNotMatch(serialized, /(?:\+?1[\s.-]?)?\(?\b\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b/, fixture.name);
+}
+
+test("work extracts quote the approved scope page and abstain on every rejected control", () => {
+  assert.equal(
+    JSON.parse(readFileSync(path.join(WORK_FIXTURE_DIR, "approved-two-page.json"), "utf8")).expect.text,
+    APPROVED_SCOPE_TEXT,
+  );
+  for (const fixture of workFixtures()) {
+    const { shard, extractions } = materializeWorkCase(fixture);
+    const first = buildProcurementWorkIndex({
+      shards: [shard],
+      extractions,
+      failures: fixture.failures || [],
+      generatedAt: fixture.generated_at,
+    });
+    const second = buildProcurementWorkIndex({
+      shards: [shard],
+      extractions,
+      failures: fixture.failures || [],
+      generatedAt: fixture.generated_at,
+    });
+    assert.equal(first.sha256, second.sha256, fixture.name);
+    assert.ok(first.bytes.equals(second.bytes), fixture.name);
+    assertWorkIndex(first.index, fixture, first.bytes.toString("utf8"));
+
+    const root = mkdtempSync(path.join(tmpdir(), "procurement-work-index-"));
+    const existingDir = path.join(root, "existing");
+    const publicationDir = path.join(root, "generated");
+    const siteDataDir = path.join(root, "site");
+    copyCommittedPublication(existingDir);
+    try {
+      stageMergedProcurementPublication({
+        existingSiteDataDir: existingDir,
+        observedShards: new Map([[fixture.rfp_id, shard]]),
+        publicationDir,
+        generatedAt: fixture.generated_at,
+        workIndex: first,
+      });
+      publishProcurementDocuments({ generatedDir: publicationDir, siteDataDir });
+      const servedPath = path.join(siteDataDir, "procurement_documents/work.json");
+      const servedBytes = readFileSync(servedPath);
+      assert.equal(servedBytes[0], 0x7b, fixture.name);
+      const served = JSON.parse(servedBytes.toString("utf8"));
+      assertWorkIndex(served, fixture, servedBytes.toString("utf8"));
+      assert.equal(served.generated_at, fixture.generated_at, fixture.name);
+      const publication = readProcurementDocumentPublication(siteDataDir);
+      assert.equal(publication.manifest.work_index.sha256, createHash("sha256").update(servedBytes).digest("hex"), fixture.name);
+      assert.deepEqual(publication.manifest.coverage.work, served.coverage, fixture.name);
+      assert.ok(readFileSync(path.join(siteDataDir, "procurement_documents/rfx-37728.json")).equals(readFileSync(SHARD_PATH)), fixture.name);
+      assert.ok(readFileSync(path.join(siteDataDir, "procurement_documents/rfx-38439.json")).equals(readFileSync(path.join(PUBLIC_DATA, "procurement_documents/rfx-38439.json"))), fixture.name);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  }
+});
+
+test("a work index entry for a document that is not in its parent shard is rejected before publication", () => {
+  const root = mkdtempSync(path.join(tmpdir(), "procurement-work-index-tamper-"));
+  const generatedDir = path.join(root, "generated");
+  const siteDataDir = path.join(root, "site");
+  copyCommittedPublication(generatedDir);
+  copyCommittedPublication(siteDataDir);
+  const servedManifest = readFileSync(path.join(siteDataDir, "procurement_documents.json"));
+  const servedShard = readFileSync(path.join(siteDataDir, "procurement_documents/rfx-37728.json"));
+  const text = "The contractor shall replace the roof membrane at Public School 19, including flashing and drains.";
+  const badIndex = {
+    schema: "cityscroll.procurement_document_work_index.v1",
+    version: 1,
+    generated_at: "2026-12-12T15:00:00.000Z",
+    coverage: { eligible: 1, indexed: 1, abstained: 0, fetch_failed: 0 },
+    entries: [{
+      rfp_id: "37728",
+      document_id: "999999999",
+      document_label: "Request for Proposals.pdf",
+      document_sha256: "ab".repeat(32),
+      round_label: "1",
+      standing: "solicitation",
+      section_id: "scope-specifications",
+      section_label: "Specifications and scope of work",
+      pdf_pages: [1, 1],
+      page: 1,
+      anchor: "SECTION II: SCOPE OF WORK",
+      text,
+      text_sha256: createHash("sha256").update(text).digest("hex"),
+      revision: {
+        round_label: "1",
+        document_id: "999999999",
+        document_sha256: "ab".repeat(32),
+        section_id: "scope-specifications",
+        pdf_pages: [1, 1],
+      },
+    }],
+    abstentions: [],
+  };
+  const bytes = Buffer.from(`${JSON.stringify(badIndex, null, 2)}\n`);
+  const manifest = JSON.parse(readFileSync(path.join(generatedDir, "procurement_documents.json"), "utf8"));
+  manifest.coverage.work = badIndex.coverage;
+  manifest.work_index = {
+    schema: badIndex.schema,
+    version: 1,
+    path: "procurement_documents/work.json",
+    bytes: bytes.length,
+    sha256: createHash("sha256").update(bytes).digest("hex"),
+  };
+  writeFileSync(path.join(generatedDir, "procurement_documents.json"), `${JSON.stringify(manifest, null, 2)}\n`);
+  writeFileSync(path.join(generatedDir, "procurement_documents/work.json"), bytes);
+  try {
+    assert.throws(
+      () => publishProcurementDocuments({ generatedDir, siteDataDir }),
+      /not in parent/,
+    );
+    assert.ok(readFileSync(path.join(siteDataDir, "procurement_documents.json")).equals(servedManifest));
+    assert.ok(readFileSync(path.join(siteDataDir, "procurement_documents/rfx-37728.json")).equals(servedShard));
+  } finally {
+    rmSync(root, { recursive: true, force: true });
   }
 });

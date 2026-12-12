@@ -37,6 +37,13 @@ import {
   observeNavigatorRfxDocuments,
 } from "../warehouse/lib/navigator_rfx_documents.mjs";
 import { NAVIGATOR_DOCUMENT_FACTS_VERSION } from "../warehouse/lib/navigator_rfx_document_facts.mjs";
+import {
+  WORK_INDEX_RELATIVE_PATH,
+  WORK_INDEX_SCHEMA,
+  WORK_INDEX_VERSION,
+  buildProcurementWorkIndex,
+  composeProcurementWorkIndex,
+} from "../warehouse/lib/navigator_rfx_work_index.mjs";
 import { extractPdfPagesViaPython, detectPdfLibraryVersionViaPython } from "../warehouse/lib/seqra_document_extraction.mjs";
 import { DEFAULT_OCR_MAX_PAGES, runSelectiveOcrOnPdf } from "../warehouse/lib/selective_ocr.mjs";
 import { DEFAULT_TIER2_MODEL, extractTier2VerifiedFromPages } from "../warehouse/lib/tier2_document_facts.mjs";
@@ -327,6 +334,40 @@ function summarizeShardCoverage(shard) {
  * Merge preserved existing shards (keeping order and optional section-text dirs)
  * with newly observed open RFx shards, then stage the complete publication tree.
  */
+function hexDigest(value) {
+  return String(value || "").replace(/^sha256:/i, "").toLowerCase();
+}
+
+function carryPriorWork(existingWork, preservedIds, mergedShards, freshIndex) {
+  if (!existingWork?.index) return { entries: [], abstentions: [] };
+  const preserved = new Set(preservedIds.map(String));
+  const taken = new Set();
+  for (const record of [...(freshIndex.entries || []), ...(freshIndex.abstentions || [])]) {
+    taken.add(`${record.rfp_id}:${record.document_id}:${record.section_id}`);
+  }
+  const byRfp = new Map(mergedShards.map((item) => [String(item.entry.rfp_id), item.shard]));
+  const entries = [];
+  const abstentions = [];
+  for (const entry of existingWork.index.entries || []) {
+    const key = `${entry.rfp_id}:${entry.document_id}:${entry.section_id}`;
+    if (!preserved.has(String(entry.rfp_id)) || taken.has(key)) continue;
+    const row = byRfp.get(String(entry.rfp_id))?.rows?.find((candidate) => String(candidate.document_id) === String(entry.document_id));
+    const section = row?.sections?.find((candidate) => candidate.id === entry.section_id);
+    if (!row || !section) continue;
+    if (hexDigest(row.sha256) !== hexDigest(entry.document_sha256)) continue;
+    if (section.pdf_pages?.[0] !== entry.pdf_pages?.[0] || section.pdf_pages?.[1] !== entry.pdf_pages?.[1]) continue;
+    entries.push(entry);
+  }
+  for (const item of existingWork.index.abstentions || []) {
+    const key = `${item.rfp_id}:${item.document_id}:${item.section_id}`;
+    if (!preserved.has(String(item.rfp_id)) || taken.has(key)) continue;
+    const row = byRfp.get(String(item.rfp_id))?.rows?.find((candidate) => String(candidate.document_id) === String(item.document_id));
+    if (!row || !(row.sections || []).some((section) => section.id === item.section_id)) continue;
+    abstentions.push(item);
+  }
+  return { entries, abstentions };
+}
+
 export function stageMergedProcurementPublication({
   existingSiteDataDir = null,
   observedShards = new Map(),
@@ -335,6 +376,7 @@ export function stageMergedProcurementPublication({
   generatedAt = new Date().toISOString(),
   ontologyVersion = DEFAULT_ONTOLOGY_VERSION,
   cost = null,
+  workIndex = null,
 } = {}) {
   const existing = existingSiteDataDir && existsSync(path.join(existingSiteDataDir, "procurement_documents.json"))
     ? readProcurementDocumentPublication(existingSiteDataDir)
@@ -457,6 +499,25 @@ export function stageMergedProcurementPublication({
     if (shard) subjectDigests[noticeId] = buildSubjectDigest(shard);
   }
 
+  let publishedWork = null;
+  if (workIndex) {
+    const carried = carryPriorWork(existing?.workIndex, preservedIds, mergedShards, workIndex.index);
+    publishedWork = carried.entries.length || carried.abstentions.length
+      ? composeProcurementWorkIndex({
+        generatedAt,
+        entries: [...carried.entries, ...workIndex.index.entries],
+        abstentions: [...carried.abstentions, ...workIndex.index.abstentions],
+        fetchFailed: workIndex.coverage.fetch_failed,
+      })
+      : workIndex;
+    if (publishedWork.sha256 !== sha256Hex(publishedWork.bytes)) {
+      throw new Error("work index sha256 does not match its bytes");
+    }
+    const workPath = path.join(publicationDir, ...WORK_INDEX_RELATIVE_PATH.split("/"));
+    writeFileSync(workPath, publishedWork.bytes);
+    coverage.work = publishedWork.coverage;
+  }
+
   const manifest = {
     schema: NAVIGATOR_MANIFEST_SCHEMA,
     version: existing?.manifest?.version ?? 1,
@@ -468,6 +529,15 @@ export function stageMergedProcurementPublication({
     subjects,
     subject_digests: subjectDigests,
     coverage,
+    ...(publishedWork ? {
+      work_index: {
+        schema: WORK_INDEX_SCHEMA,
+        version: WORK_INDEX_VERSION,
+        path: WORK_INDEX_RELATIVE_PATH,
+        bytes: publishedWork.bytes.length,
+        sha256: publishedWork.sha256,
+      },
+    } : {}),
     cost: cost || existing?.manifest?.cost || { model_calls: 0, ocr_pages: 0 },
   };
   writeFileSync(path.join(publicationDir, "procurement_documents.json"), stableJson(manifest));
@@ -683,13 +753,21 @@ export async function refreshOpenProcurementDocuments({
     }
   }
 
+  const generatedAt = nowIso();
+  const workIndex = buildProcurementWorkIndex({
+    shards: [...observedShards.values()],
+    extractions: [...state.extractions.values()],
+    failures,
+    generatedAt,
+  });
   const staged = stageMergedProcurementPublication({
     existingSiteDataDir: previousSiteDataDir,
     observedShards,
     observedSubjects: subjectsByNoticeId,
     publicationDir,
-    generatedAt: nowIso(),
+    generatedAt,
     cost: { model_calls: tier2ModelCalls, ocr_pages: ocrPagesRun },
+    workIndex,
   });
 
   const published = publishProcurementDocuments({
@@ -710,6 +788,7 @@ export async function refreshOpenProcurementDocuments({
     total_shards: published.shards.length,
     total_subjects: staged.total_subjects,
     coverage: staged.manifest.coverage,
+    work: staged.manifest.coverage.work || null,
     extraction_cache_misses: state.extraction_runs,
     fact_cache_hits: state.fact_cache_hits ?? 0,
     fact_cache_misses: state.fact_projection_runs ?? 0,

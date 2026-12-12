@@ -1,0 +1,41 @@
+{
+  "generated_at": "2026-12-12T15:00:00.000Z",
+  "round_label": "1",
+  "name": "missing-bytes",
+  "rfp_id": "51009",
+  "document_id": "900900",
+  "label": "Request for Proposals.pdf",
+  "sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+  "omit_extraction": true,
+  "sections": [
+    {
+      "id": "scope-specifications",
+      "label": "Specifications and scope of work",
+      "standing": "solicitation",
+      "pdf_pages": [
+        1,
+        1
+      ],
+      "anchor": "SECTION II: SCOPE OF WORK"
+    }
+  ],
+  "pages": [
+    {
+      "page_number": 1,
+      "ocr_required": false,
+      "text": "SECTION II: SCOPE OF WORK\nMISSING-BYTES-ROOF-SENTENCE at Public School 19."
+    }
+  ],
+  "expect": {
+    "eligible": 1,
+    "indexed": 0,
+    "abstained": 1,
+    "fetch_failed": 0,
+    "reasons": [
+      "missing_bytes"
+    ],
+    "absent": [
+      "MISSING-BYTES-ROOF-SENTENCE"
+    ]
+  }
+}

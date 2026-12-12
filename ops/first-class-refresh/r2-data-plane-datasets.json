@@ -168,7 +168,8 @@
         "tools/publish_procurement_documents.mjs",
         "tools/refresh_open_procurement_documents.mjs",
         "warehouse/lib/navigator_rfx_document_facts.mjs",
-        "warehouse/lib/navigator_rfx_documents.mjs"
+        "warehouse/lib/navigator_rfx_documents.mjs",
+        "warehouse/lib/navigator_rfx_work_index.mjs"
       ],
       "served_reader_files": [
         "site/pages_edge.mjs"

@@ -22,6 +22,12 @@ import {
   NAVIGATOR_DOCUMENT_SCHEMA,
   NAVIGATOR_MANIFEST_SCHEMA,
 } from "../warehouse/lib/navigator_rfx_documents.mjs";
+import {
+  WORK_INDEX_RELATIVE_PATH,
+  WORK_INDEX_SCHEMA,
+  WORK_INDEX_VERSION,
+  assertPublicWorkIndex,
+} from "../warehouse/lib/navigator_rfx_work_index.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const MANIFEST_NAME = "procurement_documents.json";
@@ -150,7 +156,38 @@ export function readProcurementDocumentPublication(generatedDir) {
   if (manifest.coverage?.documents !== undefined && manifest.coverage.documents !== rowCount) {
     throw new Error(`${MANIFEST_NAME} coverage.documents does not match its shards`);
   }
-  return Object.freeze({ manifestPath, manifestBytes, manifest, shards: Object.freeze(shards) });
+  const workIndex = readOptionalWorkIndex(sourceDir, manifest, shards);
+  return Object.freeze({ manifestPath, manifestBytes, manifest, shards: Object.freeze(shards), workIndex });
+}
+
+function readOptionalWorkIndex(sourceDir, manifest, shards) {
+  if (!manifest.work_index) return null;
+  const link = manifest.work_index;
+  const label = "work_index";
+  if (link.schema !== WORK_INDEX_SCHEMA || link.version !== WORK_INDEX_VERSION) {
+    throw new Error(`${label} has an unsupported schema or version`);
+  }
+  if (link.path !== WORK_INDEX_RELATIVE_PATH) {
+    throw new Error(`${label}.path must be ${WORK_INDEX_RELATIVE_PATH}`);
+  }
+  assertPositiveInteger(link.bytes, `${label}.bytes`);
+  const sourcePath = path.join(sourceDir, ...link.path.split("/"));
+  if (!existsSync(sourcePath)) throw new Error(`missing generated output: ${sourcePath}`);
+  const bytes = readFileSync(sourcePath);
+  if (!bytes.length) throw new Error(`generated output is empty: ${sourcePath}`);
+  if (bytes.length !== link.bytes) {
+    throw new Error(`${label}.bytes=${link.bytes} does not match generated work index bytes=${bytes.length}`);
+  }
+  const digest = sha256Hex(bytes);
+  if (!/^[a-f0-9]{64}$/.test(link.sha256 || "") || link.sha256 !== digest) {
+    throw new Error(`${label}.sha256 does not match the generated work index`);
+  }
+  const index = parseJson(bytes, link.path);
+  assertPublicWorkIndex(index, shards);
+  if (JSON.stringify(manifest.coverage?.work) !== JSON.stringify(index.coverage)) {
+    throw new Error(`${MANIFEST_NAME} coverage.work does not match the work index`);
+  }
+  return Object.freeze({ sourcePath, bytes, index });
 }
 
 function readOptionalSectionText(sourceDir, rfpId, parentShard) {
@@ -251,6 +288,13 @@ export function publishProcurementDocuments({ generatedDir, siteDataDir = path.j
           throw new Error(`published section shard changed bytes: ${sec.entry.path}`);
         }
       }
+    }
+  }
+  if (publication.workIndex) {
+    const destination = path.join(destinationRoot, ...WORK_INDEX_RELATIVE_PATH.split("/"));
+    copyFileSync(publication.workIndex.sourcePath, destination);
+    if (!readFileSync(destination).equals(publication.workIndex.bytes)) {
+      throw new Error(`published work index changed bytes: ${WORK_INDEX_RELATIVE_PATH}`);
     }
   }
   copyFileSync(publication.manifestPath, destinationManifest);

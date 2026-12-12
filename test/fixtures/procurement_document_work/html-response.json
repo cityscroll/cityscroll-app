@@ -1,0 +1,41 @@
+{
+  "generated_at": "2026-12-12T15:00:00.000Z",
+  "round_label": "1",
+  "name": "html-response",
+  "rfp_id": "51002",
+  "document_id": "900200",
+  "label": "Request for Proposals.pdf",
+  "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "sections": [
+    {
+      "id": "scope-specifications",
+      "label": "Specifications and scope of work",
+      "standing": "solicitation",
+      "pdf_pages": [
+        1,
+        1
+      ],
+      "anchor": "SECTION II: SCOPE OF WORK"
+    }
+  ],
+  "pages": [
+    {
+      "page_number": 1,
+      "ocr_required": false,
+      "text": "<!doctype html><html><body>HTML-SCOPE-MARKER</body></html>"
+    }
+  ],
+  "expect": {
+    "eligible": 1,
+    "indexed": 0,
+    "abstained": 1,
+    "fetch_failed": 0,
+    "reasons": [
+      "html_response"
+    ],
+    "absent": [
+      "HTML-SCOPE-MARKER",
+      "<!doctype html"
+    ]
+  }
+}
