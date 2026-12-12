@@ -95,6 +95,30 @@ test("hosted refresh runs never execute the cohort's commands, and the warehouse
   assert.ok(mentionsPilot(warehouse.calls).length >= 2, "the warehouse-backed rail still builds the cohort");
 });
 
+test("the scheduled refresh hydrates the activated group before any hosted reader runs", () => {
+  // The hosted rail neither acquires nor rebuilds the cohort, but hosted
+  // dependent builders still read its files (the keyword search index opens
+  // site/data/shared_procurement_read_model.json), and those tracked copies
+  // left Git. The workflow must hydrate the activated group into its
+  // disposable checkout before acquisition and before the rebuild.
+  const workflow = readFileSync(path.join(REPO, ".github/workflows/first-class-refresh.yml"), "utf8");
+  const invocation = "node tools/hydrate_procurement_release.mjs --group-id head --disposable-tree";
+  const hydrateAt = workflow.indexOf(invocation);
+  assert.ok(hydrateAt > 0, "the refresh workflow must hydrate the procurement release group");
+  const acquireAt = workflow.indexOf('node tools/first_class_refresh.mjs "$mode"');
+  const rebuildAt = workflow.indexOf("rebuild-committed-read-models.mjs");
+  assert.ok(acquireAt > hydrateAt, "hydration must precede the hosted acquisition and builders");
+  assert.ok(rebuildAt > hydrateAt, "hydration must precede the committed read-model rebuild");
+
+  // The read is anonymous: the step names no credential, store, or alternate
+  // origin, so it can only read the public group routes.
+  const stepStart = workflow.lastIndexOf("- name:", hydrateAt);
+  const stepEnd = workflow.indexOf("- name:", hydrateAt);
+  const step = workflow.slice(stepStart, stepEnd);
+  assert.match(step, /Hydrate the activated procurement release group/);
+  assert.doesNotMatch(step, /secrets\.|--store-dir|--origin/);
+});
+
 test("the build action keeps an empty group off, and the Pages workflow pins the active group unless a variable overrides it", () => {
   const action = readFileSync(path.join(REPO, ".github/actions/build-site/action.yml"), "utf8");
   assert.match(action, /procurement-group-id:[\s\S]*?default: ""/);
