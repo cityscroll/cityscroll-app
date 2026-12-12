@@ -1385,7 +1385,6 @@ test/preset_validation.test.mjs
 test/primary_document_routes.test.mjs
 test/process-spine.test.mjs
 test/process_conformance.test.mjs
-test/procurement-alarms.test.mjs
 test/procurement_browse_parity.test.mjs
 test/procurement_browse_query.test.mjs
 test/procurement_coverage_labels.test.mjs
@@ -1602,7 +1601,6 @@ tools/architecture_path_coverage.mjs
 tools/architecture_watermark.mjs
 tools/artifact_manifest.mjs
 tools/audit-action-links.mjs
-tools/audit-alarm-methodology.mjs
 tools/audit-delivery-coverage.mjs
 tools/audit-forecast-bundle.mjs
 tools/audit-outcome-privacy.mjs
@@ -1622,7 +1620,6 @@ tools/backtest_procurement_intent_radar.mjs
 tools/benchmark_civic_geography.mjs
 tools/benchmark_neighborhood_search.mjs
 tools/build-action-registry.mjs
-tools/build-alarm-ledger.mjs
 tools/build-coverage-ledger.mjs
 tools/build-delivery-events.mjs
 tools/build-money-ledger.mjs
@@ -2275,7 +2272,6 @@ worker/src/lib/prefs.mjs
 worker/src/lib/preset_fallback_kv.mjs
 worker/src/lib/prior_cycle.mjs
 worker/src/lib/process_spine.mjs
-worker/src/lib/procurement_alarms.mjs
 worker/src/lib/procurement_alert_atom.mjs
 worker/src/lib/procurement_event_log.mjs
 worker/src/lib/procurement_phase_spine.mjs

@@ -16,7 +16,6 @@ const publicPages = [
 ];
 const fixtureOnlyOutputs = [
   "action_registry.json",
-  "alarm_ledger.json",
   "coverage_ledger.json",
   "delivery_events.json",
   "forecast_bundle.json",
@@ -40,6 +39,7 @@ test("fixture-only Wave 4 surfaces stay out of the public site", () => {
   }
   assert.equal(existsSync(new URL("contract.html", siteRoot)), false);
   assert.equal(existsSync(new URL("contract.js", siteRoot)), false);
+  assert.equal(existsSync(new URL("data/alarm_ledger.json", siteRoot)), false);
   for (const output of fixtureOnlyOutputs) {
     assert.equal(existsSync(new URL(`data/${output}`, siteRoot)), false, output);
     assert.equal(existsSync(new URL(`test/fixtures/wave4/generated/${output}`, root)), true, output);
