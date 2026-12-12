@@ -111,7 +111,9 @@ commented-out declaration is a reserved seam, not custody.
 
 `DATA_PLANE` binds the public `cityscroll-data` R2 bucket for content-addressed
 `/data/*` dataset releases (`worker/src/lib/data_plane_origin.mjs`), falling
-back transparently to Cloudflare Pages for any path not yet migrated.
+back transparently to Cloudflare Pages for any path not yet migrated. Enrolled
+`/agencies/<slug>/relationships-data.json` views use the same bucket through
+exact apex zone routes, one per enrolled path.
 `DATA_PLANE_GROUP_READS` (route) and `PROCUREMENT_GROUP_READS` (contracts API
 reader) are both `"true"`: they switch on immutable release-group reads
 under `/data/releases/procurement/`, and the Pages project carries its own
