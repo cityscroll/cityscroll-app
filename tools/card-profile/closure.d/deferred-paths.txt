@@ -35,7 +35,6 @@ entity_resolution/review/boards_wall_measurement.json
 entity_resolution/review/mayoral_board_registry.json
 entity_resolution/review/title_code_registry.json
 site/agencies/aging/relationships.json
-site/agencies/housing-authority/relationships-data.json
 site/agencies/housing-preservation-and-development/relationships.json
 site/agencies/index.html
 site/agencies/parks-and-recreation/relationships.json

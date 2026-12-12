@@ -7,6 +7,7 @@ import test from "node:test";
 
 import {
   applyReleaseToChannel,
+  isAgencyRelationshipsDataPath,
   normalizeServedDataPath,
 } from "../worker/src/lib/data_plane_manifest.mjs";
 import {
@@ -42,6 +43,43 @@ test("normalizeServedDataPath accepts data/ paths and blocks traversal", () => {
   assert.equal(normalizeServedDataPath("/data/../secrets.json"), null);
   assert.equal(normalizeServedDataPath("/index.html"), null);
   assert.equal(normalizeServedDataPath("/data/"), null);
+});
+
+test("a refreshed dataset retains a named historical route and refuses a missing retained object", async () => {
+  const work = mkdtempSync(path.join(os.tmpdir(), "cityscroll-r2-retained-route-"));
+  try {
+    const store = createLocalObjectStore(path.join(work, "store"));
+    const active = "site/agencies/current/relationships-data.json";
+    const historical = "site/agencies/historical/relationships-data.json";
+    for (const file of [active, historical]) {
+      mkdirSync(path.dirname(path.join(work, file)), { recursive: true });
+      writeFileSync(path.join(work, file), JSON.stringify({ path: file }));
+    }
+    const options = { datasetId: "agency-relationships-data", paths: [active, historical], rootDir: work, store };
+    const seeded = await publishDatasetRelease(options);
+    const channelKey = "channels/production.json";
+    const route = historical.slice("site/".length);
+    const original = (await store.getJson(channelKey)).routes[route];
+    rmSync(path.join(work, historical));
+
+    const retain = { ...options, retainedPaths: [historical] };
+    const unchanged = await publishDatasetRelease(retain);
+    assert.equal(unchanged.release_id, seeded.release_id);
+    assert.equal(unchanged.changed, false);
+    writeFileSync(path.join(work, active), '{"fresh":true}');
+    const refreshed = await publishDatasetRelease(retain);
+    assert.equal(refreshed.changed, true);
+    assert.equal(refreshed.file_count, 2);
+    assert.equal(refreshed.deduplicated_objects, 1);
+    const channel = await store.getJson(channelKey);
+    assert.equal(channel.routes[route].release_id, refreshed.release_id);
+    assert.equal(channel.routes[route].sha256, original.sha256);
+    rmSync(path.join(store.root, original.object_key));
+    await assert.rejects(publishDatasetRelease(retain), /cannot retain/);
+    assert.deepEqual(await store.getJson(channelKey), channel);
+  } finally {
+    rmSync(work, { recursive: true, force: true });
+  }
 });
 
 test("publishDatasetRelease deduplicates unchanged blobs, isolates datasets, and rolls back atomically", async () => {
@@ -350,7 +388,10 @@ test("r2-data-plane-datasets.json git_commit entries match disk state, declare u
     assert.equal(typeof entry.git_commit, "boolean", `dataset ${entry.dataset_id} must explicitly set boolean git_commit`);
     assert.ok(Array.isArray(entry.paths) && entry.paths.length > 0, `dataset ${entry.dataset_id} must declare paths`);
     for (const rel of entry.paths) {
-      assert.ok(rel.startsWith("site/data/"), `dataset ${entry.dataset_id} path must live under site/data/: ${rel}`);
+      assert.ok(
+        rel.startsWith("site/data/") || (rel.startsWith("site/") && isAgencyRelationshipsDataPath(rel.slice("site/".length))),
+        `dataset ${entry.dataset_id} path is outside the registered data routes: ${rel}`,
+      );
       if (entry.git_commit) {
         assert.ok(existsSync(path.join(repoRoot, rel)), `dataset ${entry.dataset_id} path missing on disk: ${rel}`);
       }

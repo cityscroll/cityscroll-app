@@ -4,9 +4,10 @@
  * Proves the committed materialization is reproducible from the owning builder and
  * that the required CI gate fails closed on an altered or missing committed document.
  *
- * Two boundaries this suite pins deliberately:
+ * Boundaries this suite pins deliberately:
  *   - Per-agency index.html is a gitignored build artifact, so a clean checkout has
  *     none and the gate must not read its absence as drift.
+ *   - Deferred relationship views are R2 release inputs excluded from Git and Pages.
  *   - A route directory the builder does not emit is not drift either: reviewed route
  *     aliases live under site/agencies/ and are counted by the agency source-identity
  *     contract, so "not emitted" must never imply "delete".
@@ -18,7 +19,7 @@
  *   node --test test/agency_constellation_document_freshness.test.mjs
  */
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -26,9 +27,11 @@ import { fileURLToPath } from "node:url";
 import { describe, it } from "node:test";
 
 import {
+  buildAgencyConstellationMaterialization,
   findStaleAgencyArtifacts,
   isCommittedAgencyArtifact,
 } from "../tools/build_agency_constellation_documents.mjs";
+import { readPublicSiteConfig, walkPublicSitePayload } from "../tools/lib/public_site_payload.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const BUILDER = join(ROOT, "tools/build_agency_constellation_documents.mjs");
@@ -106,7 +109,6 @@ describe("the freshness contract's scope", () => {
   it("covers the committed document classes and the companion artifacts", () => {
     for (const path of [
       join(ROOT, "site/agencies/parks-and-recreation/relationships.json"),
-      join(ROOT, "site/agencies/parks-and-recreation/relationships-data.json"),
       join(ROOT, "site/data/agency_constellation_lookup.json"),
       join(ROOT, "site/data/agency_route_identity_report.json"),
     ]) {
@@ -114,13 +116,31 @@ describe("the freshness contract's scope", () => {
     }
   });
 
-  it("excludes the gitignored per-agency page so a clean checkout is not stale", () => {
-    // CI checks out without these; comparing them would only pass where a write-mode
-    // build had already run.
-    assert.equal(
-      isCommittedAgencyArtifact(join(ROOT, "site/agencies/parks-and-recreation/index.html")),
-      false,
-    );
+  it("excludes generated per-agency pages and R2 views from committed freshness", () => {
+    for (const name of ["index.html", "relationships-data.json"]) {
+      assert.equal(isCommittedAgencyArtifact(join(ROOT, "site/agencies/parks-and-recreation", name)), false);
+    }
+  });
+
+  it("enrolls one R2 view per committed fragment and keeps the views out of Git", () => {
+    const registry = JSON.parse(readFileSync(join(ROOT, "ops/first-class-refresh/r2-data-plane-datasets.json"), "utf8"));
+    const dataset = registry.datasets.find(({ dataset_id }) => dataset_id === "agency-relationships-data");
+    const tracked = (name) => execFileSync("git", ["ls-files", `site/agencies/*/${name}`], {
+      cwd: ROOT, encoding: "utf8",
+    }).trim().split("\n").filter(Boolean);
+    const fragments = tracked("relationships.json");
+    assert.ok(fragments.length > 0);
+    assert.equal(dataset.git_commit, false);
+    assert.deepEqual(dataset.paths, fragments.map((path) => path.replace(/relationships\.json$/, "relationships-data.json")));
+    assert.deepEqual(tracked("relationships-data.json"), []);
+  });
+
+  it("copies the fragment and skips the R2 view even after local materialization", () => {
+    withFixtureSite(({ site }) => {
+      const copied = [];
+      walkPublicSitePayload(site, ({ relativePath }) => copied.push(relativePath), readPublicSiteConfig(join(ROOT, "site")));
+      assert.deepEqual(copied.sort(), ["agencies/example-agency/relationships.json", "agencies/second-agency/relationships.json"]);
+    });
   });
 });
 
@@ -129,6 +149,15 @@ describe("the committed tree", () => {
     const result = spawnSync(process.execPath, [BUILDER, "--check"], { cwd: ROOT, encoding: "utf8" });
     assert.equal(result.status, 0, result.stderr);
     assert.match(result.stdout, /Agency constellation documents are current/);
+  });
+
+  it("materializes every enrolled view except the explicitly retained historical routes", () => {
+    const registry = JSON.parse(readFileSync(join(ROOT, "ops/first-class-refresh/r2-data-plane-datasets.json"), "utf8"));
+    const { paths, retained_paths } = registry.datasets.find(({ dataset_id }) => dataset_id === "agency-relationships-data");
+    const { documents } = buildAgencyConstellationMaterialization();
+    const generated = documents.map(([path]) => path.slice(ROOT.length + 1))
+      .filter((path) => path.endsWith("/relationships-data.json")).sort();
+    assert.deepEqual(generated, paths.filter((path) => !retained_paths.includes(path)));
   });
 
   // A required gate that reads the ambient clock goes red on the next date
