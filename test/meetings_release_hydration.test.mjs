@@ -1,8 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { createServer } from "node:http";
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import test from "node:test";
@@ -12,15 +11,12 @@ import {
   hydrateMeetingsRelease,
   publicDataPath,
 } from "../tools/hydrate_meetings_release.mjs";
+import { withTempDir } from "../tools/lib/with_temp_dir.mjs";
 
 const REPO = new URL("..", import.meta.url).pathname;
 
 function digestOf(bytes) {
   return createHash("sha256").update(bytes).digest("hex");
-}
-
-function tempRoot() {
-  return mkdtempSync(join(tmpdir(), "meetings-hydrate-"));
 }
 
 function pinFor(bytes, path = "site/data/community_board_meeting_index.json") {
@@ -66,7 +62,6 @@ test("public data paths drop the site prefix and reject traversal", () => {
 
 test("object reads satisfy the pin without touching the channel path", async () => {
   const body = Buffer.from('{"schema":"pinned"}\n');
-  const root = tempRoot();
   const seen = [];
   const server = await withServer((request, response) => {
     seen.push(request.url);
@@ -79,29 +74,29 @@ test("object reads satisfy the pin without touching the channel path", async () 
     response.end("path should not be read");
   });
   try {
-    const receipt = await hydrateMeetingsRelease({
-      root,
-      pinPath: writePin(root, pinFor(body)),
-      origin: server.origin,
-      disposableTree: true,
+    await withTempDir("meetings-hydrate", async (root) => {
+      const receipt = await hydrateMeetingsRelease({
+        root,
+        pinPath: writePin(root, pinFor(body)),
+        origin: server.origin,
+        disposableTree: true,
+      });
+      assert.equal(receipt.mode, "pin");
+      assert.equal(receipt.sources.object, 1);
+      assert.equal(readFileSync(join(root, "site/data/community_board_meeting_index.json")).toString(), body.toString());
+      assert.equal(
+        readFileSync(join(root, ".artifacts/meetings-release-baseline/site/data/community_board_meeting_index.json")).toString(),
+        body.toString(),
+      );
+      assert.deepEqual(seen, [`/data/objects/${digestOf(body)}`]);
     });
-    assert.equal(receipt.mode, "pin");
-    assert.equal(receipt.sources.object, 1);
-    assert.equal(readFileSync(join(root, "site/data/community_board_meeting_index.json")).toString(), body.toString());
-    assert.equal(
-      readFileSync(join(root, ".artifacts/meetings-release-baseline/site/data/community_board_meeting_index.json")).toString(),
-      body.toString(),
-    );
-    assert.deepEqual(seen, [`/data/objects/${digestOf(body)}`]);
   } finally {
     await server.close();
-    rmSync(root, { recursive: true, force: true });
   }
 });
 
 test("a missing object falls back to the channel path and checks the release", async () => {
   const body = Buffer.from('{"schema":"channel"}\n');
-  const root = tempRoot();
   const server = await withServer((request, response) => {
     if (request.url.startsWith("/data/objects/")) {
       response.writeHead(404);
@@ -113,29 +108,29 @@ test("a missing object falls back to the channel path and checks the release", a
     response.end(body);
   });
   try {
-    const receipt = await hydrateMeetingsRelease({
-      root,
-      pinPath: writePin(root, pinFor(body)),
-      origin: server.origin,
-      disposableTree: true,
+    await withTempDir("meetings-hydrate", async (root) => {
+      const receipt = await hydrateMeetingsRelease({
+        root,
+        pinPath: writePin(root, pinFor(body)),
+        origin: server.origin,
+        disposableTree: true,
+      });
+      assert.equal(receipt.sources.path, 1);
+      assert.equal(readFileSync(join(root, "site/data/community_board_meeting_index.json")).toString(), body.toString());
     });
-    assert.equal(receipt.sources.path, 1);
-    assert.equal(readFileSync(join(root, "site/data/community_board_meeting_index.json")).toString(), body.toString());
   } finally {
     await server.close();
-    rmSync(root, { recursive: true, force: true });
   }
 });
 
 test("channel bytes that are not the pinned release are refused", async () => {
   const body = Buffer.from('{"schema":"channel"}\n');
-  const root = tempRoot();
   const cases = [
     { headers: { "x-cityscroll-data-plane": "pages", "x-cityscroll-data-release": "community-board-meeting-index@20261210T234902Z-d8581942a8df" }, body, message: /not served by the data plane/ },
     { headers: r2Headers("community-board-meeting-index@other"), body, message: /does not match pin/ },
     { headers: r2Headers("community-board-meeting-index@20261210T234902Z-d8581942a8df"), body: Buffer.from("nope"), message: /do not match the pin/ },
   ];
-  try {
+  await withTempDir("meetings-hydrate", async (root) => {
     for (const item of cases) {
       const server = await withServer((request, response) => {
         if (request.url.startsWith("/data/objects/")) {
@@ -146,59 +141,62 @@ test("channel bytes that are not the pinned release are refused", async () => {
         response.writeHead(200, item.headers);
         response.end(item.body);
       });
-      await assert.rejects(
-        () => hydrateMeetingsRelease({
-          root,
-          pinPath: writePin(root, pinFor(body)),
-          origin: server.origin,
-          disposableTree: true,
-        }),
-        item.message,
-      );
-      await server.close();
+      try {
+        await assert.rejects(
+          () => hydrateMeetingsRelease({
+            root,
+            pinPath: writePin(root, pinFor(body)),
+            origin: server.origin,
+            disposableTree: true,
+          }),
+          item.message,
+        );
+      } finally {
+        await server.close();
+      }
     }
-  } finally {
-    rmSync(root, { recursive: true, force: true });
-  }
+  });
 });
 
 test("a checkout that already matches the pin does not download", async () => {
   const body = Buffer.from('{"schema":"local"}\n');
-  const root = tempRoot();
-  mkdirSync(join(root, "site/data"), { recursive: true });
-  writeFileSync(join(root, "site/data/community_board_meeting_index.json"), body);
-  const receipt = await hydrateMeetingsRelease({
-    root,
-    pinPath: writePin(root, pinFor(body)),
-    disposableTree: true,
-    fetchImpl: async () => { throw new Error("network"); },
+  await withTempDir("meetings-hydrate", async (root) => {
+    mkdirSync(join(root, "site/data"), { recursive: true });
+    writeFileSync(join(root, "site/data/community_board_meeting_index.json"), body);
+    const receipt = await hydrateMeetingsRelease({
+      root,
+      pinPath: writePin(root, pinFor(body)),
+      disposableTree: true,
+      fetchImpl: async () => { throw new Error("network"); },
+    });
+    assert.equal(receipt.sources.local, 1);
+    assert.equal(readFileSync(join(root, ".artifacts/meetings-release-baseline/site/data/community_board_meeting_index.json")).toString(), body.toString());
   });
-  assert.equal(receipt.sources.local, 1);
-  assert.equal(readFileSync(join(root, ".artifacts/meetings-release-baseline/site/data/community_board_meeting_index.json")).toString(), body.toString());
-  rmSync(root, { recursive: true, force: true });
 });
 
 test("fixture mode copies the compact tree and does not use the network", async () => {
-  const root = tempRoot();
-  const receipt = await hydrateMeetingsRelease({
-    root,
-    fixtures: true,
-    fixtureRoot: join(REPO, "test/fixtures/meetings"),
-    fetchImpl: async () => { throw new Error("network"); },
+  await withTempDir("meetings-hydrate", async (root) => {
+    const receipt = await hydrateMeetingsRelease({
+      root,
+      fixtures: true,
+      fixtureRoot: join(REPO, "test/fixtures/meetings"),
+      fetchImpl: async () => { throw new Error("network"); },
+    });
+    assert.equal(receipt.mode, "fixtures");
+    assert.equal(receipt.file_count, 4);
+    assert.equal(receipt.sources.fixtures, 4);
+    const manifest = JSON.parse(readFileSync(join(root, "site/data/meeting-geography-backfill/manifest.json"), "utf8"));
+    assert.equal(manifest.fixture, true);
   });
-  assert.equal(receipt.mode, "fixtures");
-  assert.equal(receipt.file_count, 4);
-  assert.equal(receipt.sources.fixtures, 4);
-  const manifest = JSON.parse(readFileSync(join(root, "site/data/meeting-geography-backfill/manifest.json"), "utf8"));
-  assert.equal(manifest.fixture, true);
-  rmSync(root, { recursive: true, force: true });
 });
 
 test("hydration refuses to replace a checkout unless the tree is disposable", async () => {
-  await assert.rejects(
-    () => hydrateMeetingsRelease({ root: tempRoot(), pinPath: "pin.json" }),
-    /--disposable-tree/,
-  );
+  await withTempDir("meetings-hydrate", async (root) => {
+    await assert.rejects(
+      () => hydrateMeetingsRelease({ root, pinPath: "pin.json" }),
+      /--disposable-tree/,
+    );
+  });
   const run = spawnSync(process.execPath, ["tools/hydrate_meetings_release.mjs"], { cwd: REPO, encoding: "utf8" });
   assert.equal(run.status, 2);
   assert.match(run.stderr, /--disposable-tree/);

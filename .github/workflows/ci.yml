@@ -1229,6 +1229,12 @@ jobs:
         if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
         with:
           persist-credentials: false
+      - uses: actions/setup-node@v4
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
+        with:
+          node-version-file: .node-version
+      - uses: ./.github/actions/ensure-meetings-release
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
       - name: Restore and verify exact-input site artifact
         if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
         uses: ./.github/actions/use-site-artifact

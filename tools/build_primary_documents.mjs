@@ -406,6 +406,26 @@ function isGitTrackedPath(filePath) {
   return result.status === 0;
 }
 
+const MEETINGS_RELEASE_PIN = join(ROOT, "ops/first-class-refresh/meetings-release-pin.json");
+let meetingsReleasePaths = null;
+
+function meetingsReleasePathSet() {
+  if (meetingsReleasePaths) return meetingsReleasePaths;
+  meetingsReleasePaths = new Set();
+  if (!existsSync(MEETINGS_RELEASE_PIN)) return meetingsReleasePaths;
+  const pin = JSON.parse(readFileSync(MEETINGS_RELEASE_PIN, "utf8"));
+  for (const dataset of pin.datasets || []) {
+    for (const file of dataset.files || []) {
+      if (typeof file?.path === "string") meetingsReleasePaths.add(file.path);
+    }
+  }
+  return meetingsReleasePaths;
+}
+
+function isMeetingsReleasePath(filePath) {
+  return meetingsReleasePathSet().has(repositoryRelativePath(filePath));
+}
+
 function remapOutputPath(filePath, outputRoot) {
   if (!outputRoot) return filePath;
   const rel = repositoryRelativePath(filePath);
@@ -423,12 +443,16 @@ export function resolvePrimaryDocumentWritePlan(outputs, {
     const sourcePath = path;
     const destinationPath = remapOutputPath(path, outputRoot);
     const tracked = isGitTrackedPath(sourcePath);
-    const preserve = Boolean(preserveTracked && tracked && !outputRoot);
+    // Pinned meetings bytes are gitignored. --preserve-tracked still leaves them
+    // in place so a primary-document rebuild cannot replace the hydrated release.
+    const releaseManaged = isMeetingsReleasePath(sourcePath);
+    const preserve = Boolean(preserveTracked && !outputRoot && (tracked || releaseManaged));
     return {
       sourcePath,
       destinationPath,
       content,
       tracked,
+      releaseManaged,
       preserve,
     };
   });
@@ -447,7 +471,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   for (const item of planned) {
     if (item.preserve) {
       preserved += 1;
-      console.log("preserved tracked", item.sourcePath);
+      console.log(item.tracked ? "preserved tracked" : "preserved release", item.sourcePath);
       continue;
     }
     const path = item.destinationPath;
