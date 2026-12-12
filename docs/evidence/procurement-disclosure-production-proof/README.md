@@ -48,7 +48,9 @@ python3 tools/capture_procurement_disclosure_browser_proof.py --mode offline --j
 
 `test/procurement_disclosure_production_proof.test.mjs` (offline; includes mutation tests).
 
-Live collection is opt-in and wired into the Pages deploy workflow:
+A non-preview Pages deployment runs one `--production` collection. That in-memory envelope is validated and written as both the read-back and the readiness summary. `--require-ready` remains a separate local gate and is not the deploy default.
+
+The live canary stays an independent opt-in. Invoking it by itself collects again; the Pages deploy does not run it after the production command.
 
 ```bash
 LIVE_PROCUREMENT_DISCLOSURE_CANARY=1 CITYSCROLL_DISCLOSURE_BROWSER=1 \

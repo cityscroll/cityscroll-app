@@ -12,7 +12,11 @@
  *
  *   node tools/capture_procurement_disclosure_production_proof.mjs --fixture-manifest
  *   node tools/capture_procurement_disclosure_production_proof.mjs --production
+ *   node tools/capture_procurement_disclosure_production_proof.mjs --production --artifacts-dir .artifacts
  *   node tools/capture_procurement_disclosure_production_proof.mjs --check
+ *
+ * One production invocation collects once. Pass --artifacts-dir to persist that
+ * same in-memory envelope as the deploy read-back and readiness summary.
  *
  * Production mode is read-only: public GETs only. No submissions, writes, or
  * account actions. A path that did not answer is failed or not-yet-observed,
@@ -45,6 +49,9 @@ export const TOOL = "tools/capture_procurement_disclosure_production_proof.mjs";
 export const CAPTURE_CLOCK = "2026-09-15T00:00:00Z";
 export const DEFAULT_SITE = "https://cityscroll.org";
 export const DEFAULT_API = "https://api.cityscroll.org";
+export const DEPLOY_READBACK_ARTIFACT = "procurement-disclosure-production-readback.json";
+export const DEPLOY_READINESS_ARTIFACT = "procurement-disclosure-readiness.json";
+export const DISCLOSURE_COLLECTION_STEP = "Post-deploy procurement disclosure reader-proof collection";
 
 /** Evidence kinds a required obligation may claim. */
 export const EVIDENCE_TYPES = Object.freeze({
@@ -1493,6 +1500,142 @@ export function cloneEnvelope(envelope) {
   return JSON.parse(JSON.stringify(envelope));
 }
 
+/**
+ * Structural canary over one freshly collected envelope.
+ * Readiness stays a separate result: requireReady is opt-in and a not-ready
+ * envelope remains reportable when the flag is off.
+ */
+export function assertDisclosureCollection(envelope, { requireReady = false } = {}) {
+  assertProductionReadback(envelope, { requireReady: false });
+  const reasons = envelope.failure_reasons || envelope.production_readiness?.failure_reasons;
+  if (!reasons || typeof reasons !== "object" || Array.isArray(reasons)) {
+    throw new Error("production disclosure collection requires failure reasons");
+  }
+  if (typeof envelope.production_readiness?.ready !== "boolean") {
+    throw new Error("production disclosure collection requires production_readiness.ready");
+  }
+  if (!envelope.served_identity?.observer_revision) {
+    throw new Error("production disclosure collection requires served_identity.observer_revision");
+  }
+  if (requireReady) assertProductionReadback(envelope, { requireReady: true });
+  return envelope;
+}
+
+/** Readiness summary persisted beside the production read-back. */
+export function disclosureReadinessSummary(envelope) {
+  const reasons = envelope.failure_reasons || envelope.production_readiness?.failure_reasons || {};
+  return {
+    ready: envelope.production_readiness.ready,
+    identity: envelope.served_identity.status,
+    failed: envelope.counts.failed,
+    reason_codes: envelope.production_readiness.reason_codes,
+    failure_reason_ids: Object.keys(reasons),
+    failure_reasons: reasons,
+  };
+}
+
+/**
+ * Bind the deployment URL, API, browser switch, and Pages commit the way the
+ * live canary and the production CLI share one collection.
+ */
+export function productionCollectionRequest(env = process.env) {
+  return {
+    site: String(env.CITYSCROLL_PROCUREMENT_BASE_URL || DEFAULT_SITE).replace(/\/$/, ""),
+    api: String(env.CITYSCROLL_PROCUREMENT_API_BASE_URL || DEFAULT_API).replace(/\/$/, ""),
+    pagesDeploy: resolvePagesDeployFromEnv(env),
+    collectBrowser: env.CITYSCROLL_DISCLOSURE_BROWSER !== "0",
+  };
+}
+
+export function disclosureCollectionStep(workflowSource) {
+  const marker = `- name: ${DISCLOSURE_COLLECTION_STEP}`;
+  const start = String(workflowSource || "").indexOf(marker);
+  if (start < 0) return "";
+  const rest = workflowSource.slice(start);
+  const next = rest.slice(marker.length).search(/\n[ ]{0,8}- name: /);
+  if (next < 0) return rest;
+  return rest.slice(0, marker.length + next);
+}
+
+/**
+ * Count live browser/HTTP disclosure collections in the Pages proof step.
+ * The production CLI and an opt-in canary that calls collectProductionReadback
+ * each count once. Importing the validator, or reading an artifact, does not.
+ */
+export function countLiveDisclosureCollectionPaths(workflowSource, canarySource = "") {
+  const step = disclosureCollectionStep(workflowSource);
+  let count = 0;
+  const cliCalls = step.match(/node\s+tools\/capture_procurement_disclosure_production_proof\.mjs\b[^\n]*/g) || [];
+  for (const call of cliCalls) {
+    const checkOnly = /(?:^|\s)--check\b/.test(call) && !/(?:^|\s)--production\b/.test(call);
+    const fixtureOnly = /(?:^|\s)--fixture-manifest\b/.test(call) && !/(?:^|\s)--production\b/.test(call);
+    if (checkOnly || fixtureOnly) continue;
+    count += 1;
+  }
+  if (/node\s+--test\s+test\/live_procurement_disclosure_canary\.test\.mjs/.test(step)
+      && /collectProductionReadback\s*\(/.test(canarySource)) {
+    count += 1;
+  }
+  count += (step.match(/collectProductionReadback\s*\(/g) || []).length;
+  return count;
+}
+
+/**
+ * Collect once, validate that envelope in memory, and persist the same object.
+ * A stored path is refused. Malformed envelopes throw before any write.
+ * Readiness false is retained on the summary; requireReady only sets exitCode.
+ */
+export async function runProductionDisclosureCommand({
+  collect,
+  requireReady = false,
+  artifactsDir = null,
+  evidenceFile = null,
+  envelope = null,
+  envelopePath = null,
+  readbackPath = null,
+  readback = null,
+} = {}) {
+  if (envelope || envelopePath || readbackPath || readback) {
+    throw new Error("production disclosure proof refuses a stored envelope; collect fresh");
+  }
+  if (typeof collect !== "function") {
+    throw new Error("production disclosure proof requires one fresh collection");
+  }
+  const collected = await collect();
+  assertDisclosureCollection(collected, { requireReady: false });
+  const summary = disclosureReadinessSummary(collected);
+  const serialized = `${JSON.stringify(collected, null, 2)}\n`;
+  if (evidenceFile) {
+    mkdirSync(dirname(evidenceFile), { recursive: true });
+    writeFileSync(evidenceFile, serialized);
+  }
+  if (artifactsDir) {
+    mkdirSync(artifactsDir, { recursive: true });
+    writeFileSync(join(artifactsDir, DEPLOY_READBACK_ARTIFACT), serialized);
+    writeFileSync(join(artifactsDir, DEPLOY_READINESS_ARTIFACT), `${JSON.stringify(summary, null, 2)}\n`);
+  }
+  const exitCode = requireReady && !summary.ready ? 1 : 0;
+  const readinessError = exitCode
+    ? `production readiness failed: ${(collected.production_readiness.reason_codes || []).slice(0, 12).join(", ")}`
+    : null;
+  return {
+    envelope: collected,
+    summary,
+    serialized,
+    collections: 1,
+    exitCode,
+    readinessError,
+  };
+}
+
+function optionValue(argv, flag) {
+  const index = argv.indexOf(flag);
+  if (index < 0) return null;
+  const value = argv[index + 1];
+  if (!value || value.startsWith("-")) throw new Error(`${flag} requires a value`);
+  return value;
+}
+
 async function main(argv = process.argv.slice(2)) {
   const check = argv.includes("--check");
   const fixture = argv.includes("--fixture-manifest");
@@ -1525,21 +1668,33 @@ async function main(argv = process.argv.slice(2)) {
   }
 
   if (production) {
-    const pagesDeploy = resolvePagesDeployFromEnv() || await resolveLatestSuccessfulPagesDeploy();
-    const envelope = await collectProductionReadback({
-      sourceRevision: gitRevision(),
-      pagesDeploy,
+    const request = productionCollectionRequest();
+    const pagesDeploy = request.pagesDeploy || await resolveLatestSuccessfulPagesDeploy();
+    const artifactsDir = optionValue(argv, "--artifacts-dir");
+    const proof = await runProductionDisclosureCommand({
+      requireReady,
+      artifactsDir,
+      evidenceFile: evidencePath(PRODUCTION_READBACK_NAME),
+      collect: () => collectProductionReadback({
+        site: request.site,
+        api: request.api,
+        pagesDeploy,
+        collectBrowser: request.collectBrowser,
+        sourceRevision: gitRevision(),
+      }),
     });
-    assertProductionReadback(envelope, { requireReady: false });
-    const out = evidencePath(PRODUCTION_READBACK_NAME);
-    writeFileSync(out, `${JSON.stringify(envelope, null, 2)}\n`);
     console.log(
-      `wrote ${EVIDENCE_DIR_RELATIVE}/${PRODUCTION_READBACK_NAME} ready=${envelope.production_readiness.ready} passed=${envelope.counts.passed} failed=${envelope.counts.failed} identity=${envelope.served_identity.status}`,
+      `wrote ${EVIDENCE_DIR_RELATIVE}/${PRODUCTION_READBACK_NAME} ready=${proof.summary.ready} passed=${proof.envelope.counts.passed} failed=${proof.envelope.counts.failed} identity=${proof.summary.identity}`,
     );
-    if (requireReady && !envelope.production_readiness.ready) {
-      const sample = envelope.production_readiness.reason_codes.slice(0, 12).join(", ");
-      console.error(`production readiness failed: ${sample}`);
-      process.exitCode = 1;
+    if (artifactsDir) {
+      console.log(JSON.stringify(proof.summary));
+      if (!proof.summary.ready) {
+        console.log("procurement disclosure examples are not production-ready yet");
+      }
+    }
+    if (proof.exitCode) {
+      console.error(proof.readinessError);
+      process.exitCode = proof.exitCode;
     }
   }
 }
