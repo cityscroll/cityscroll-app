@@ -375,6 +375,9 @@ export function buildAddressGeographyRefreshAdapters(options = {}) {
     },
     reprojectRecordJoins: async ({
       plan,
+      fingerprints,
+      previousGeneration,
+      now,
       padChanged,
       membershipsChanged,
       changedMeetingIds,
@@ -416,13 +419,10 @@ export function buildAddressGeographyRefreshAdapters(options = {}) {
         },
       });
 
+      // Forced replays can have identical inputs and still publish new bytes.
+      // Include the previous generation so even a same-clock retry gets a new path.
       const generation = `refresh-${createHash("sha256")
-        .update(JSON.stringify({
-          changed: [...(changedMeetingIds || [])].sort(),
-          pad: forceAddressReprocess,
-          memberships: membershipsChanged,
-          venue: venueChanged,
-        }))
+        .update(JSON.stringify([fingerprints.aggregate_hash, previousGeneration, now]))
         .digest("hex")
         .slice(0, 12)}`;
 

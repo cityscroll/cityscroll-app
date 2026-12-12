@@ -47,6 +47,42 @@ Steps 2 and 4 below are already present in that committed configuration. They re
 5. Stop committing a dataset to Git (`git_commit=false` in `ops/first-class-refresh/r2-data-plane-datasets.json`) only when no other tracked code reads it. A member of a proved release group is the exception: both refresh rails omit its paths even when publication fails, the prior group stays active, and the Pages freshness report reads that group's vintage. The scheduled refresh derives committed read models from the fresh copy, while continuous integration re-derives them from the tracked copy; once that copy stops advancing the two disagree and the refresh's own pull request fails. `rebuild-committed-read-models.mjs` and `test/first_class_refresh_committed_read_models.test.mjs` refuse a retirement while a reader exists, unless the dataset is a member of a proved release group. A retired dataset outside such a group that still has readers needs those readers to fetch a release by pinned content hash first.
 6. Migrate remaining high-churn `site/data/` families dataset-by-dataset; once verified in R2, stop committing their daily snapshots to Git while retaining compact golden fixtures for CI tests.
 
+## Address index and dependent geography
+
+The scheduled PAD workflow rebuilds the index and can open a pull request for
+derived geography. The R2 address index and parcel shards are Git-retired. A
+green workflow run or a merged pull request does not establish their active
+release. Check the serving origin and release ID on the public manifest
+separately.
+
+For a PAD correction, capture the production Near You result before publishing.
+The condo billing verifier's `baseline` mode records the PAD 26c pre-correction
+manifest and exact direct resolver values. A candidate release should carry
+the official address manifest and shards, parcel points and memberships built
+against that index, and the dependent outputs from the same run. Rebuild in a
+disposable staging workspace with the existing PAD and MapPLUTO builders and
+`ops/address-index-refresh/rebuild-dependent-geography.mjs`. Run the address
+and parcel builders' `--check` commands with the actual materialized
+directories present.
+
+```sh
+node ops/address-index-refresh/verify-condo-billing.mjs baseline
+node ops/address-index-refresh/verify-condo-billing.mjs candidate site/data/address-index
+node ops/address-index-refresh/verify-condo-billing.mjs production
+```
+
+Run `production` after activation. It requires the billing revision and matches
+the requested shards to the manifest by release ID, length and digest. It
+checks three billing lots, a non-condo lot and an address that stays ambiguous.
+Repeat the same Near You search and record the capture time and data release
+with the screenshot.
+
+Stage the dependent outputs together through the warehouse writer. The
+registry currently promotes ungrouped datasets one pointer update at a time.
+Keep the production pointer on the preceding release if any validation fails
+or the release procedure cannot preserve a coherent set across the affected
+surfaces.
+
 ## One production writer and release groups
 
 The warehouse refresh host is the only production-channel writer. `publish_data_release.mjs` refuses a remote production-channel operation unless `CITYSCROLL_R2_PRODUCTION_WRITER` names the writer (the warehouse refresh runner sets it; an operator running a manual promote or rollback on that host sets it themselves), and refuses to run in hosted CI. Local stores and other channels stay callable for rehearsal.

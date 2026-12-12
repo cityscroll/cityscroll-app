@@ -481,6 +481,8 @@ export function createAddressGeographyRefresh(adapters = {}) {
         joinResult = await reprojectRecordJoins({
           plan,
           fingerprints: currentFingerprints,
+          previousGeneration: activeBefore,
+          now,
           padChanged: plan.stages.pad !== "skip",
           membershipsChanged: plan.stages.memberships !== "skip",
           changedMeetingIds: plan.changed_meeting_ids,
