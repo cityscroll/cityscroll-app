@@ -60,7 +60,9 @@ remote="${PUSH_REMOTE:-https://x-access-token:${GH_TOKEN}@github.com/${REPOSITOR
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 git checkout -b "$branch"
-git add -- "${paths[@]}"
+# Enumerate the declared specs, including :(exclude), then stage literal
+# paths. git add on those specs exits 1 when an excluded path is also ignored.
+bash "$SCRIPT_DIR/stage_declared_refresh_paths.sh" "${paths[@]}"
 git commit -m "Refresh first-class resident datasets from their publishers"
 bash "$SCRIPT_DIR/publish_refresh_data_commit.sh" main
 head_sha="$(git rev-parse HEAD)"

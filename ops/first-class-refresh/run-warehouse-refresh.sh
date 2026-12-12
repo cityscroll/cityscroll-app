@@ -239,7 +239,9 @@ if [ -z "$(git status --porcelain -- "${commit_paths[@]}")" ]; then
   exit "$rebuild_status"
 fi
 
-git add -- "${commit_paths[@]}"
+# Same enumeration as the hosted refresh: git add exits 1 when an excluded
+# path is also ignored, after the eligible files are already in the index.
+bash "$SCRIPT_DIR/../../tools/stage_declared_refresh_paths.sh" "${commit_paths[@]}"
 git commit --quiet -m "Refresh warehouse-backed resident datasets"
 # Opens or updates the pull request on this branch, arms it for the merge
 # queue once its checks pass, and closes older open warehouse refresh pull
