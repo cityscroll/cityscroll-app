@@ -2,8 +2,9 @@
 //
 // Daily cron downloads the portal's JavaScript data dumps, parses them into D1
 // (passport_contracts / passport_rfx), and lifecycle compute joins City Record PINs
-// to EPINs from those tables. Clients only hit GET /contract-lifecycle — no live
-// PASSPort fetch from the browser.
+// to EPINs from those tables. Clients read GET /contract-lifecycle and
+// GET /passport-discovery from that materialization — no live PASSPort fetch
+// from the browser.
 
 import {
   CONTRACT_DATA_URL,

@@ -1195,6 +1195,7 @@
 /worker/src/organization_search_route.mjs
 /worker/src/owed_backlog.mjs
 /worker/src/passport.mjs
+/worker/src/passport_discovery.mjs
 /worker/src/people_organizations.mjs
 /worker/src/performance_events.mjs
 /worker/src/pins.mjs

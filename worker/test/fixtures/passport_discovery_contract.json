@@ -1,0 +1,8 @@
+{
+  "schema": "cityscroll.passport_discovery_contract.v1",
+  "description": "Offline PASSPort public RFx row used to check the discovery projection against the publisher dump shape.",
+  "publisher_assignment": "var public_rfx_data",
+  "publisher_row": ["39440", "38910", "", "Professional Services", "26027Y0225", "26027Y0225-Interpretation and ASL Services (PO202700145)", "DEPARTMENT OF YOUTH AND COMMUNITY DEVELOPMENT", "Released", "11/10/2026 12:00:00 PM", "11/24/2026 3:00:00 PM", "Interpreter and Translation Services ", "RFI (M/WBE)"],
+  "evaluation_instant": "2026-11-12T15:00:00.000Z",
+  "expected_kind": "information_request"
+}
