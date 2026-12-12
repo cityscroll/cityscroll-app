@@ -33,7 +33,7 @@ const REQUEST_KEYS = [
   "official_handoff", "release", "rfp_id", "source", "state", "type",
 ];
 const SECRET_EMAIL = "secret-vendor@example.com";
-const SECRET_PHONE = "212-555-0199";
+const SECRET_PHONE = "do-not-publish-contact";
 
 function freshMeta(extra = {}) {
   return {
