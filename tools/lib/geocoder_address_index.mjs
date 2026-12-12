@@ -5,6 +5,8 @@ import {
   normalizeStreetName,
 } from "../../site/precomputed_address_geocoder.mjs";
 
+export const PAD_INDEX_REVISION = "condo-billing-ranges-v1";
+
 const INCLUDED_ADDRESS_TYPES = new Set(["", "V"]);
 
 export function parseCsvLine(line) {
@@ -31,7 +33,50 @@ export function parseCsvLine(line) {
   return cells;
 }
 
-function padRecord(row, columns) {
+async function readCondoBillingRanges(lines) {
+  const ranges = new Map();
+  const required = [
+    "loboro", "loblock", "lolot", "hiboro", "hiblock", "hilot",
+    "billboro", "billblock", "billlot", "condoflag",
+  ];
+  let columns;
+  await eachLine(lines, (line) => {
+    if (!String(line).trim()) return;
+    const row = parseCsvLine(String(line).replace(/\r$/, ""));
+    if (!columns) {
+      columns = new Map(row.map((name, index) => [name.trim(), index]));
+      for (const name of required) {
+        if (!columns.has(name)) throw new Error(`PAD tax lot file is missing ${name}`);
+      }
+      return;
+    }
+    const get = (name) => (row[columns.get(name)] ?? "").trim();
+    if (get("condoflag") !== "C") return;
+    const block = get("loboro") + get("loblock");
+    const low = get("lolot");
+    const high = get("hilot");
+    const billingLot = get("billlot");
+    if (!/^[1-5]\d{5}$/.test(block) || block !== get("hiboro") + get("hiblock")
+        || block !== get("billboro") + get("billblock") || !/^75(?:0[1-9]|[1-9]\d)$/.test(billingLot)
+        || !/^\d{4}$/.test(low) || !/^\d{4}$/.test(high) || low > high) return;
+    if (!ranges.has(block)) ranges.set(block, []);
+    ranges.get(block).push({ low, high, bbl: block + billingLot });
+  });
+  if (ranges.size === 0) throw new Error("PAD tax lot file has no condo billing ranges");
+  return ranges;
+}
+
+function condoBillingBbl(ranges, block, lot) {
+  let billingBbl = null;
+  for (const range of ranges.get(block) ?? []) {
+    if (lot < range.low || lot > range.high) continue;
+    if (billingBbl && range.bbl !== billingBbl) return null;
+    billingBbl = range.bbl;
+  }
+  return billingBbl;
+}
+
+function padRecord(row, columns, billingRanges) {
   const get = (name) => row[columns.get(name)] ?? "";
   const addressType = get("addrtype").trim();
   if (!INCLUDED_ADDRESS_TYPES.has(addressType)) return { excluded: addressType || "unknown" };
@@ -39,12 +84,16 @@ function padRecord(row, columns) {
   const block = get("block").trim().padStart(5, "0");
   const lot = get("lot").trim().padStart(4, "0");
   const lotNum = Number(lot);
-  const billBblRaw = columns.has("billbbl") ? get("billbbl").trim().replace(/\D/g, "") : "";
-  // Prefer PAD's official Condo Billing BBL (7501-7599) for condo unit rows
-  // (1001-6999) so downstream MapPLUTO parcel lookups match directly.
-  const bbl = (lotNum >= 1001 && lotNum <= 6999 && /^[1-5]\d{9}$/.test(billBblRaw))
-    ? billBblRaw
-    : `${boro}${block}${lot}`;
+  const unitBbl = boro + block + lot;
+  // The raw PAD ZIP stores condo billing ranges in bobabbl.txt. Other
+  // callers can supply the older address-line format with an inline billbbl.
+  let billingBbl = null;
+  if (lotNum >= 1001 && lotNum <= 6999) {
+    billingBbl = billingRanges
+      ? condoBillingBbl(billingRanges, boro + block, lot)
+      : get("billbbl").trim().replace(/\D/g, "");
+  }
+  const bbl = billingBbl && /^[1-5]\d{9}$/.test(billingBbl) ? billingBbl : unitBbl;
   const street = normalizeStreetName(get("stname"));
   const lowSortRaw = get("lhns").trim();
   const highSortRaw = get("hhns").trim();
@@ -65,7 +114,7 @@ function padRecord(row, columns) {
   if (lowSortRaw.slice(9) !== "AA" || highSortRaw.slice(9) !== "AA") {
     record.push(get("lhnd").trim(), get("hhnd").trim());
   }
-  return { street, record, addressType: addressType || "real" };
+  return { street, record, remappedBillingLot: bbl !== unitBbl };
 }
 
 function mergeStreetRanges(records) {
@@ -107,10 +156,13 @@ export async function buildAddressIndexFromPadLines(lines, {
   sourceSha256 = null,
   sourceVersion = "unknown",
   shardCount = 64,
+  taxLotLines = null,
 } = {}) {
+  const billingRanges = taxLotLines === null ? null : await readCondoBillingRanges(taxLotLines);
   let columns = null;
   let sourceRows = 0;
   let includedRows = 0;
+  let remappedBillingLots = 0;
   const excludedByType = {};
   const boroughCounts = {};
   const streetRanges = new Map();
@@ -125,12 +177,13 @@ export async function buildAddressIndexFromPadLines(lines, {
       return;
     }
     sourceRows += 1;
-    const shaped = padRecord(row, columns);
+    const shaped = padRecord(row, columns, billingRanges);
     if (!shaped.street) {
       excludedByType[shaped.excluded] = (excludedByType[shaped.excluded] || 0) + 1;
       return;
     }
     includedRows += 1;
+    if (shaped.remappedBillingLot) remappedBillingLots += 1;
     boroughCounts[shaped.record[3][0]] = (boroughCounts[shaped.record[3][0]] || 0) + 1;
     if (!streetRanges.has(shaped.street)) streetRanges.set(shaped.street, []);
     streetRanges.get(shaped.street).push(shaped.record);
@@ -159,11 +212,13 @@ export async function buildAddressIndexFromPadLines(lines, {
       version: sourceVersion,
       download_url: "https://data.cityofnewyork.us/download/bc8t-ecyu/application%2Fzip",
       sha256: sourceSha256,
+      ...(billingRanges ? { index_revision: PAD_INDEX_REVISION } : {}),
     },
     shard_count: shardCount,
     coverage: {
       source_address_rows: sourceRows,
       included_real_and_vanity_ranges: includedRows,
+      ...(billingRanges ? { condo_billing_remapped_address_rows: remappedBillingLots } : {}),
       materialized_ranges: materializedRanges,
       normalized_streets: streetRanges.size,
       borough_source_ranges: boroughCounts,

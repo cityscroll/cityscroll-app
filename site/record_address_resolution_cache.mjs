@@ -30,7 +30,7 @@ const KEY_SEP = "\u001f";
 
 /**
  * Stable PAD content identity for cache keys and invalidation.
- * Combines the published PAD version string with the source archive digest.
+ * Combines the PAD vintage and ZIP digest with the index build revision when present.
  * @param {object|null|undefined} manifest
  * @returns {string}
  */
@@ -38,7 +38,8 @@ export function padContentIdentity(manifest) {
   const version = String(manifest?.source?.version || "").trim();
   const sha256 = String(manifest?.source?.sha256 || "").trim().toLowerCase();
   if (!version && !sha256) return "";
-  return `${version}|${sha256}`;
+  const revision = String(manifest?.source?.index_revision || "").trim();
+  return revision ? `${version}|${sha256}|${revision}` : `${version}|${sha256}`;
 }
 
 /**
