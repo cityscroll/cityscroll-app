@@ -5,7 +5,7 @@
 // refuses bytes whose digest does not match the pin. It never publishes.
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const PIN_SCHEMA = "cityscroll.meetings_release_pin.v1";
@@ -28,6 +28,20 @@ export function assertSafeRepoPath(repoPath) {
 export function publicDataPath(repoPath) {
   const cleaned = assertSafeRepoPath(repoPath);
   return `/${cleaned.slice("site/".length)}`;
+}
+
+// Pages does not upload the cohort. Browser checks still read it from the
+// built site directory, so the overlay copies the same pinned bytes there.
+export function meetingsOverlayPath(siteDir, repoPath) {
+  const cleaned = assertSafeRepoPath(repoPath);
+  const relative = cleaned.slice("site/".length);
+  const root = resolve(siteDir);
+  const dest = resolve(root, relative);
+  const prefix = root.endsWith(sep) ? root : root + sep;
+  if (dest !== root && !dest.startsWith(prefix)) {
+    throw usageError(`meetings overlay escapes the site directory: ${repoPath}`);
+  }
+  return dest;
 }
 
 function sha256(bytes) {
@@ -123,6 +137,7 @@ export async function hydrateMeetingsRelease({
   receiptOut = DEFAULT_RECEIPT,
   baselineDir = BASELINE_DIR,
   fixtureRoot = FIXTURE_ROOT,
+  overlaySiteDir = "",
 } = {}) {
   if (!root) throw usageError("source dir is required");
   if (!fixtures && !disposableTree) {
@@ -180,6 +195,13 @@ export async function hydrateMeetingsRelease({
       writeBytes(root, file.path, file.bytes);
     }
     ensureBaseline(root, baselineDir, file.path, file.bytes, file.sha256);
+    if (overlaySiteDir) {
+      const overlayDest = meetingsOverlayPath(resolve(root, overlaySiteDir), file.path);
+      if (!existsSync(overlayDest) || readFileSync(overlayDest).length !== file.bytes.length || sha256(readFileSync(overlayDest)) !== file.sha256) {
+        mkdirSync(dirname(overlayDest), { recursive: true });
+        writeFileSync(overlayDest, file.bytes);
+      }
+    }
   }
 
   const sources = {};
@@ -215,6 +237,7 @@ function parseArgs(argv) {
     else if (token === "--origin") args.origin = argv[++i];
     else if (token === "--receipt-out") args.receiptOut = argv[++i];
     else if (token === "--fixture-root") args.fixtureRoot = argv[++i];
+    else if (token === "--overlay-site-dir") args.overlaySiteDir = argv[++i];
     else throw usageError(`unknown argument: ${token}`);
   }
   return args;
@@ -231,6 +254,7 @@ async function main(argv = process.argv.slice(2)) {
     disposableTree: args.disposableTree,
     receiptOut: args.receiptOut || DEFAULT_RECEIPT,
     fixtureRoot: args.fixtureRoot || FIXTURE_ROOT,
+    overlaySiteDir: args.overlaySiteDir || "",
   });
   console.log(`meetings release hydration: ${receipt.mode} files=${receipt.file_count} bytes=${receipt.bytes}`);
 }

@@ -9,6 +9,7 @@ import test from "node:test";
 import {
   PIN_SCHEMA,
   hydrateMeetingsRelease,
+  meetingsOverlayPath,
   publicDataPath,
 } from "../tools/hydrate_meetings_release.mjs";
 import { withTempDir } from "../tools/lib/with_temp_dir.mjs";
@@ -226,6 +227,43 @@ test("the committed pin records the verified meetings releases", () => {
   assert.deepEqual(Object.keys(registry.release_groups), ["procurement"]);
   for (const id of pin.datasets.map((dataset) => dataset.dataset_id)) {
     assert.equal(registry.datasets.find((dataset) => dataset.dataset_id === id).git_commit, false, id);
+  }
+});
+
+test("a built site overlay receives the hydrated cohort and nothing else", async () => {
+  await withTempDir("meetings-overlay", async (root) => {
+    const siteDir = join(root, "_site");
+    mkdirSync(siteDir);
+    writeFileSync(join(siteDir, "index.html"), "<!doctype html><title>site</title>\n");
+    const receipt = await hydrateMeetingsRelease({
+      root,
+      fixtures: true,
+      fixtureRoot: join(REPO, "test/fixtures/meetings"),
+      overlaySiteDir: "_site",
+      fetchImpl: async () => { throw new Error("network"); },
+    });
+    assert.equal(receipt.mode, "fixtures");
+    const overlaid = readFileSync(join(siteDir, "data/shared_meeting_read_model.json"), "utf8");
+    assert.match(overlaid, /"fixture": true/);
+    assert.equal(
+      readFileSync(join(root, "site/data/shared_meeting_read_model.json"), "utf8"),
+      overlaid,
+    );
+    assert.equal(meetingsOverlayPath(siteDir, "site/data/community_board_budget_register.json"), join(siteDir, "data/community_board_budget_register.json"));
+    assert.throws(() => meetingsOverlayPath(siteDir, "site/data/../secret.json"), /refusing meetings path/);
+    assert.equal(readFileSync(join(siteDir, "index.html"), "utf8").includes("site"), true);
+  });
+});
+
+test("routes-focus copies the pinned release onto the site artifact before the browser checks", () => {
+  const ci = readFileSync(join(REPO, ".github/workflows/ci.yml"), "utf8");
+  const primary = ci.slice(ci.indexOf("  a11y-routes-focus-primary:\n"), ci.indexOf("  a11y-routes-focus-retry:\n"));
+  const retry = ci.slice(ci.indexOf("  a11y-routes-focus-retry:\n"), ci.indexOf("  reading-level:\n"));
+  for (const body of [primary, retry]) {
+    const restore = body.indexOf("use-site-artifact");
+    const overlay = body.indexOf("overlay-site-dir: _site");
+    const run = body.indexOf("tools/run_a11y_ci_shard.sh routes-focus");
+    assert.ok(restore > 0 && overlay > restore && run > overlay, body.slice(0, 400));
   }
 });
 

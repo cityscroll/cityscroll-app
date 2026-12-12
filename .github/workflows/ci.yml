@@ -1465,6 +1465,11 @@ jobs:
         uses: ./.github/actions/use-site-artifact
         with:
           artifact-name: browser-pr-site-${{ github.run_id }}
+      - name: Overlay the pinned meetings release onto the browser site
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        uses: ./.github/actions/ensure-meetings-release
+        with:
+          overlay-site-dir: _site
       - uses: ./.github/actions/setup-playwright
         if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
       - name: Run routes-focus primary
@@ -1497,6 +1502,10 @@ jobs:
         uses: ./.github/actions/use-site-artifact
         with:
           artifact-name: browser-pr-site-${{ github.run_id }}
+      - name: Overlay the pinned meetings release onto the browser site
+        uses: ./.github/actions/ensure-meetings-release
+        with:
+          overlay-site-dir: _site
       - uses: ./.github/actions/setup-playwright
       - name: Retry routes-focus on a fresh hosted runner
         run: tools/run_a11y_ci_shard.sh routes-focus fresh-runner-retry
