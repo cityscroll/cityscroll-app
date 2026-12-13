@@ -13,6 +13,11 @@ on:
     types: [opened, synchronize, reopened]
   merge_group:
   workflow_dispatch:
+    inputs:
+      expected_head:
+        description: Connected-history dispatch commit to verify before running CI
+        required: false
+        type: string
   schedule:
     - cron: "37 6 * * *"
 
@@ -47,6 +52,15 @@ jobs:
       # true unless a bounded change qualifies for a focused check.
       unit_full: ${{ steps.path_class.outputs.unit_full }}
     steps:
+      - name: Verify connected-history dispatch revision
+        if: github.event_name == 'workflow_dispatch' && inputs.expected_head != ''
+        env:
+          EXPECTED_HEAD: ${{ inputs.expected_head }}
+        run: |
+          if [[ "$GITHUB_REF" != "refs/heads/automation/connected-history-cycle" || "$GITHUB_SHA" != "$EXPECTED_HEAD" ]]; then
+            echo "Connected-history CI resolved to $GITHUB_REF at $GITHUB_SHA, expected the automation branch at $EXPECTED_HEAD." >&2
+            exit 1
+          fi
       # Checkout is required for merge_group, push, workflow_dispatch, and for the
       # changelog path-guard script; pull_request file lists still come from the API.
       - uses: actions/checkout@v4

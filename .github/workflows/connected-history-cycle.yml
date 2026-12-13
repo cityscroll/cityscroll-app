@@ -154,7 +154,7 @@ jobs:
             docs/evidence/connected-history-release/*
 
       # Reuse the pull_request CI run when it is this repository, this commit,
-      # and the same tree. Otherwise dispatch a full ci.yml run for that commit.
+      # and the same tree. Otherwise bind full CI to the verified automation head.
       # A failed pull_request run is not a missing run. Retained browser journeys
       # and the manual functional suite are not part of the reused set; the
       # head-coverage job runs them when ci_mode is reuse.
@@ -168,7 +168,7 @@ jobs:
         run: bash tools/ensure_connected_history_ci.sh "$CYCLE_PR" "$CYCLE_HEAD"
 
       - name: Queue the recorded cycle for merge
-        if: ${{ !cancelled() && steps.cycle-pr.outputs.pull-request-number != '' }}
+        if: ${{ !cancelled() && steps.ensure.outcome == 'success' && steps.cycle-pr.outputs.pull-request-number != '' }}
         env:
           GH_TOKEN: ${{ secrets.REFRESH_PR_TOKEN }}
           CYCLE_PR: ${{ steps.cycle-pr.outputs.pull-request-number }}
