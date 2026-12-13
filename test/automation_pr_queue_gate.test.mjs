@@ -184,6 +184,18 @@ function jobTimeoutForGateCall(lines, callIndex) {
   assert.fail("the gate call sits inside a job");
 }
 
+test("the connected-history cycle chooses CI before queueing and does not merge or cancel", () => {
+  const workflow = readFileSync(new URL("../.github/workflows/connected-history-cycle.yml", import.meta.url), "utf8");
+  const script = readFileSync(new URL("../tools/ensure_connected_history_ci.sh", import.meta.url), "utf8");
+  const ensureAt = workflow.indexOf("tools/ensure_connected_history_ci.sh");
+  const queueAt = workflow.indexOf("tools/queue_automation_pr_after_checks.sh");
+  assert.ok(ensureAt > 0 && queueAt > ensureAt);
+  assert.doesNotMatch(workflow, /gh pr merge|gh run cancel/);
+  assert.doesNotMatch(script, /gh pr merge|gh run cancel/);
+  assert.match(script, /it is not missing/);
+  assert.match(workflow, /bash tools\/queue_automation_pr_after_checks\.sh/);
+});
+
 test("every job that calls the queue gate outlasts the gate's CI wait", () => {
   const required = gateWaitMinutes() + PRODUCER_ALLOWANCE_MINUTES;
   const workflowsDir = new URL("../.github/workflows/", import.meta.url);

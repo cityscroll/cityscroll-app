@@ -38,8 +38,11 @@ jobs:
   cycle:
     name: Acquire, materialize and publish connected histories
     runs-on: ubuntu-latest
-    # The queue gate can wait up to 30 minutes for the dispatched CI run.
+    # The queue gate can wait up to 30 minutes for the pull-request CI run.
     timeout-minutes: 60
+    outputs:
+      ci_mode: ${{ steps.ensure.outputs.ci_mode }}
+      head_sha: ${{ steps.cycle-pr.outputs.pull-request-head-sha }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -150,11 +153,19 @@ jobs:
             docs/evidence/connected-history-coverage/*
             docs/evidence/connected-history-release/*
 
-      - name: Run required checks for the cycle pull request
+      # Reuse the pull_request CI run when it is this repository, this commit,
+      # and the same tree. Otherwise dispatch a full ci.yml run for that commit.
+      # A failed pull_request run is not a missing run. Retained browser journeys
+      # and the manual functional suite are not part of the reused set; the
+      # head-coverage job runs them when ci_mode is reuse.
+      - name: Choose CI for the cycle pull request
         if: ${{ !cancelled() && steps.cycle-pr.outputs.pull-request-number != '' }}
+        id: ensure
         env:
           GH_TOKEN: ${{ secrets.REFRESH_PR_TOKEN }}
-        run: gh workflow run ci.yml --ref automation/connected-history-cycle
+          CYCLE_PR: ${{ steps.cycle-pr.outputs.pull-request-number }}
+          CYCLE_HEAD: ${{ steps.cycle-pr.outputs.pull-request-head-sha }}
+        run: bash tools/ensure_connected_history_ci.sh "$CYCLE_PR" "$CYCLE_HEAD"
 
       - name: Queue the recorded cycle for merge
         if: ${{ !cancelled() && steps.cycle-pr.outputs.pull-request-number != '' }}
@@ -168,4 +179,44 @@ jobs:
         if: ${{ steps.cycle.outcome == 'failure' }}
         run: |
           echo "A cycle stage failed; its receipt names the stage and is published above." >&2
+          exit 1
+
+  # Not a ruleset check. The pull_request run owns the required checks. This job
+  # keeps the two checks that run is not equivalent to: the manual functional
+  # suite (workflow_dispatch only) and retained browser journeys. On 2026-12-12
+  # the dispatch of 2839754be505 failed
+  # "Land detail authority agrees with retained timeline through recovery states"
+  # (expected ulurp_197c.community_board_review, observed
+  # ulurp_197c.borough_president_review) while the pull_request run passed.
+  # Both checkouts were tree c57d0bc3dfa1.
+  head-coverage:
+    name: Connected-history head coverage
+    needs: cycle
+    if: always() && needs.cycle.result != 'cancelled' && needs.cycle.outputs.ci_mode == 'reuse'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.cycle.outputs.head_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - uses: ./.github/actions/setup-playwright
+      - uses: ./.github/actions/ensure-procurement-read-model
+      - uses: ./.github/actions/ensure-meetings-release
+      - name: Run retained browser journeys
+        id: journeys
+        continue-on-error: true
+        run: node --test test/browser/*.test.mjs
+      - name: Run functional suite
+        id: functional
+        continue-on-error: true
+        run: bash test/functional/run.sh
+      - name: Fail when retained journeys or the functional suite failed
+        if: always() && (steps.journeys.outcome == 'failure' || steps.functional.outcome == 'failure')
+        run: |
+          echo "Retained browser journeys: ${{ steps.journeys.outcome }}"
+          echo "Functional suite: ${{ steps.functional.outcome }}"
           exit 1

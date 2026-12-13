@@ -236,6 +236,22 @@ test("ci.yml preserves merge-queue speedup invariants (folded guards, shallow/bl
   assert.match(readingLevel, /needs:\s*\[changes\]/);
 });
 
+test("connected-history overlap does not change required CI or cancel a run", () => {
+  const ci = read(".github/workflows/ci.yml");
+  assert.match(jobBlock(ci, "unit"), /name: Unit tests \(site \+ worker\)/);
+  assert.match(jobBlock(ci, "reading-level"), /name: Reading-level ratchet gate \(readable-or-else\)/);
+  assert.match(jobBlock(ci, "required-functional"), /name: Functional browser tests/);
+  const functional = jobBlock(ci, "functional");
+  assert.match(functional, /if: github\.event_name == 'workflow_dispatch' && needs\.changes\.outputs\.unit_full == 'true'/);
+  assert.match(functional, /bash test\/functional\/run\.sh/);
+  assert.doesNotMatch(ci, /connected_history_reuse|ensure_connected_history_ci/);
+  const cycle = read(".github/workflows/connected-history-cycle.yml");
+  assert.doesNotMatch(cycle, /gh run cancel/);
+  assert.doesNotMatch(cycle, /gh workflow run ci\.yml/);
+  assert.match(cycle, /node --test test\/browser\/\*\.test\.mjs/);
+  assert.match(cycle, /bash test\/functional\/run\.sh/);
+});
+
 test("unit timing downloads every attempt in the run and keeps attempts distinct", () => {
   const ci = read(".github/workflows/ci.yml");
   const unit = jobBlock(ci, "unit");
