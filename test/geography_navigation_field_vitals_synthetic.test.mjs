@@ -402,6 +402,10 @@ test("the scheduled workflow references the probe and the --from-slot build step
   assert.match(workflow, /slot\.trigger/, "captured trigger must be written onto the slot");
   assert.match(workflow, /peter-evans\/create-pull-request/);
   assert.match(workflow, /automation\/near-you-synthetic-probe/);
+  assert.match(workflow, /secrets\.REFRESH_PR_TOKEN/);
+  assert.match(workflow, /--match-head-commit "\$PROBE_HEAD"/);
+  assert.doesNotMatch(workflow, /gh workflow run ci\.yml/);
+  assert.doesNotMatch(workflow, /gh run cancel/);
 
   // Positive controls: the Notice probe is a different surface; this job must
   // not re-init the aggregate and wipe retained slots.

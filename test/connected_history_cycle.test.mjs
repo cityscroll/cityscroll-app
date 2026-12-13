@@ -832,11 +832,14 @@ test("the scheduled cycle does not dispatch a second full CI beside the pull req
   for (const other of [
     ".github/workflows/doing-business-warehouse-lookup.yml",
     ".github/workflows/geocoder-address-index.yml",
-    ".github/workflows/near-you-synthetic-probe.yml",
     ".github/workflows/notice-readback-aggregate.yml",
   ]) {
     assert.match(readFileSync(join(ROOT, other), "utf8"), /gh workflow run ci\.yml/);
   }
+  assert.doesNotMatch(
+    readFileSync(join(ROOT, ".github/workflows/near-you-synthetic-probe.yml"), "utf8"),
+    /gh workflow run ci\.yml/,
+  );
 });
 
 test("representative overlap accounts the repeated unit jobs and site artifact", () => {
