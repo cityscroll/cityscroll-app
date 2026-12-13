@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "mode": "bulk_warehouse",
+  "materialized_at": "2026-01-01T00:00:00.000Z",
+  "row_count": 0,
+  "rows": [],
+  "fixture": true
+}

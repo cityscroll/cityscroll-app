@@ -214,6 +214,18 @@ The Worker serves `GET /data/objects/<sha256>` from `objects/<sha256>` when the 
 
 Offline checks that only exercise the hydrator use the compact fixtures. Every other suite hydrates the pinned release before it reads the trees.
 
+## Contracts and awards cohort
+
+The registered-contract projection, the acquisition spine, the awards warehouse lookup, and the payment projection are served from verified per-dataset releases. They are not a release group, and they are not members of the procurement group. Their vintages move on different days, and the builders that read them also own other families, so folding them into the procurement group would take those families off the hosted refresh rail.
+
+`ops/first-class-refresh/contracts-awards-release-pin.json` records the path, byte count, and SHA-256 of every file, plus a release id. `tools/hydrate_contracts_awards_release.mjs` restores that pin into a disposable checkout. It prefers `GET /data/objects/<sha256>` and falls back to the channel path. The object read requires `X-CityScroll-Data-Plane: r2` and a body digest equal to the pin. The path fallback also requires the release id to start with `<dataset_id>@<release_id>`. A checkout whose files already match the pin is left in place. `--fixtures` copies the compact tree under `test/fixtures/contracts-awards/` and does not use the network. Hosted refresh and the Pages build hydrate the pin after the meetings pin and before the procurement group. The shared procurement read model is built from these files, so continuous integration, the site build, and the functional site prep restore the pin before that read model is hashed or rebuilt. Pages does not upload the cohort. The routes-focus browser checks copy the hydrated pin onto the restored site artifact.
+
+For the registered-contract projection, the acquisition spine, and the awards lookup, the pin is the reviewed checkout that is still fetchable at `/data/objects/<sha256>` after the channel moved to a newer release. Those release ids are `objects-<digest>` because the original publication timestamp is not recoverable from the object route, and storing the current channel id next to the older bytes would be false. The channel fallback therefore fails closed for those three, which is the intended result: the object route is the pin. The payment projection is the current channel release. A newer checkout of that file was never stored as an object, so the pin is the release the data plane still serves.
+
+The Worker serves `GET /data/objects/<sha256>` from `objects/<sha256>` when the data plane is on. A missing object is a 404. That route is what keeps a pin fetchable after the channel pointer moves. The next publication of any of these datasets has to commit an updated pin in the same change as the derived models built from the new bytes. Until that pin moves, continuous integration keeps restoring the recorded hashes. Freshness for the registered-contract projection, the payment projection, and the awards lookup reads the served release, not the checkout copy. The acquisition spine is a build input and has no freshness gate.
+
+Offline checks that only exercise the hydrator use the compact fixtures. Every other suite hydrates the pinned release before it reads the trees.
+
 ## Instant Rollback
 
 Roll back the procurement group with `--rollback-group procurement`. The command below is for a dataset that is not a member of an active group. A lone rollback of a group member is refused.

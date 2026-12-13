@@ -120,6 +120,12 @@ jobs:
       - name: Hydrate pinned meetings releases
         run: node tools/hydrate_meetings_release.mjs --disposable-tree
 
+      # Contracts and awards datasets are pinned per release, not as one cohort
+      # and not as members of the procurement group. Restore that pin before
+      # acquisition or a dependent builder reads the retired trees.
+      - name: Hydrate pinned contracts and awards releases
+        run: node tools/hydrate_contracts_awards_release.mjs --disposable-tree
+
       # The hosted rail deliberately neither acquires nor rebuilds the
       # procurement release group — the warehouse publisher delivers it — but
       # hosted dependent builders still read the group's files (the keyword

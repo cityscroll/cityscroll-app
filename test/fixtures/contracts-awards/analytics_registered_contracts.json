@@ -1,0 +1,9 @@
+{
+  "schema": "cityscroll.analytics_registered_contracts.v1",
+  "generated_at": "2026-01-01T00:00:00.000Z",
+  "snapshot_date": "2026-01-01",
+  "representation": "sharded",
+  "row_count": 0,
+  "shards": [],
+  "fixture": true
+}

@@ -44,6 +44,9 @@ jobs:
         with:
           node-version: 20
 
+      - name: Restore pinned contracts and awards releases
+        run: node tools/hydrate_contracts_awards_release.mjs --disposable-tree
+
       - name: Characterization tests
         run: |
           node --test \

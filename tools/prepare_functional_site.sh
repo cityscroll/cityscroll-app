@@ -13,8 +13,10 @@ cd "$PROJECT_ROOT"
 node tools/verify_functional_corpus.mjs --check \
   ${CROL_FUNCTIONAL_CORPUS_RECEIPT:+--receipt-out "${CROL_FUNCTIONAL_CORPUS_RECEIPT}"}
 
-# Contracts reads the generated procurement query artifacts in the browser.
-# Build them from the committed inputs before copying the functional site.
+# The shared procurement read model is built from the pinned contracts and
+# awards release. Restore that pin before the builder reads it. Contracts
+# then reads the generated procurement query artifacts in the browser.
+node tools/hydrate_contracts_awards_release.mjs --disposable-tree
 node tools/build_shared_procurement_read_model.mjs
 
 # Capture tracked-path porcelain before materializing generated documents so a
@@ -29,11 +31,15 @@ node tools/assert_tracked_working_tree_unchanged.mjs --write-baseline "${TRACKED
 # Functional tests exercise the static-first document routes. Materialize the
 # gitignored browse/now shells here, but leave tracked read models and the
 # pinned meetings release (especially site/data/shared_meeting_read_model.json)
-# untouched — those change only through their real generators or the release pin.
+# and the pinned contracts and awards release untouched — those change only
+# through their real generators or the release pin. The contracts pin was
+# restored above, before the procurement read model.
 node tools/hydrate_meetings_release.mjs --disposable-tree
 node tools/build_primary_documents.mjs --preserve-tracked
 # Serve the public artifact shape used by Pages so client-imported capability modules
 # are present during local browser checks.
 node tools/build_public_site.mjs --source-dir . --site-dir _site
+# Supply the same pinned data paths that the production Worker serves from R2.
+node tools/hydrate_contracts_awards_release.mjs --disposable-tree --overlay-site-dir _site
 
 node tools/assert_tracked_working_tree_unchanged.mjs --baseline "${TRACKED_BASELINE}"

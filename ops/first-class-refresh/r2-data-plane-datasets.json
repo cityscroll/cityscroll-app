@@ -187,10 +187,42 @@
     {
       "dataset_id": "analytics-registered-contracts",
       "tier": "wave2",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/analytics_registered_contracts.json",
         "site/data/analytics_registered_contracts"
+      ],
+      "owner_files": [
+        "capabilities/analytical_projection.mjs",
+        "capabilities/contracts_analysis.mjs",
+        "capabilities/contracts_analysis_projection.mjs",
+        "site/analytical_projection.mjs",
+        "site/analytical_projection_shards.mjs",
+        "site/app/money-list.mjs",
+        "site/contracts_analysis_projection.mjs",
+        "site/organization_index_contract.mjs",
+        "site/procurement_source_lookup_receipt.mjs",
+        "tools/build_agency_fiscal_context.mjs",
+        "tools/build_agency_procurement_history_by_agency.mjs",
+        "tools/build_analytical_performance_evidence.mjs",
+        "tools/build_analytical_registered_contracts.mjs",
+        "tools/build_dos_entities_vendor_lookup.mjs",
+        "tools/build_first_payment_timing.mjs",
+        "tools/build_procurement_evidence.mjs",
+        "tools/build_shared_procurement_read_model.mjs",
+        "tools/check_refresh_exact_count_assertions.mjs",
+        "tools/lib/agency_procurement_history_by_agency.mjs",
+        "tools/lib/organization_index_sources.mjs",
+        "tools/measure_card_profile_evidence.sh",
+        "tools/rehearse_procurement_release.mjs",
+        "tools/render_buyer_history_fixture_projection.mjs",
+        "warehouse/scripts/materialize_analytics_registered_contracts.py"
+      ],
+      "served_reader_files": [
+        "capabilities/analytical_projection.mjs",
+        "site/analytical_projection.mjs",
+        "site/analytical_projection_shards.mjs",
+        "site/app/money-list.mjs"
       ]
     },
     {
@@ -428,17 +460,67 @@
     {
       "dataset_id": "procurement-spine-sources",
       "tier": "wave2b",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/procurement_spine_sources.json"
+      ],
+      "owner_files": [
+        "entity_resolution/cross_domain/pin_family_mismatch.mjs",
+        "ops/first-class-refresh/rebuild-institution-census.mjs",
+        "site/organization_index_contract.mjs",
+        "tools/build_entity_intelligence.mjs",
+        "tools/build_procurement_crosswalk.mjs",
+        "tools/build_shared_procurement_read_model.mjs",
+        "tools/check_institution_source_census.mjs",
+        "tools/densify_passport_public_fields.mjs",
+        "tools/lib/entity_intelligence_build.mjs",
+        "tools/lib/organization_index_sources.mjs",
+        "tools/lib/procurement_index_coherence.mjs",
+        "tools/measure_passport_ei_densify.mjs",
+        "tools/merge_retained_passport_families.mjs",
+        "tools/remeasure_rc1_plan_passport_prefix.py",
+        "tools/source_health_observations.mjs",
+        "warehouse/scripts/checkbook_contracts.mjs",
+        "warehouse/scripts/checkbook_nycha_contracts.mjs",
+        "warehouse/scripts/checkbook_spending.mjs"
       ]
     },
     {
       "dataset_id": "ocp-awards-warehouse-lookup",
       "tier": "wave2b",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/ocp_awards_warehouse_lookup.json"
+      ],
+      "owner_files": [
+        "ops/first-class-refresh/refresh-warehouse-serve-lookups.mjs",
+        "site/comparative_award_rank.mjs",
+        "site/organization_index_contract.mjs",
+        "tools/build_agency_constellation_documents.mjs",
+        "tools/build_analytical_registered_contracts.mjs",
+        "tools/build_comparative_award_rank.mjs",
+        "tools/build_cross_spine_shadow_census.mjs",
+        "tools/build_district_activity.mjs",
+        "tools/build_dos_entities_vendor_lookup.mjs",
+        "tools/build_keyword_search_index.mjs",
+        "tools/build_money_domain_observations.mjs",
+        "tools/build_money_resident_snapshot.mjs",
+        "tools/build_notice_mandate_backlinks.mjs",
+        "tools/build_ocp_warehouse_lookup.mjs",
+        "tools/build_primary_documents.mjs",
+        "tools/build_process_conformance.mjs",
+        "tools/build_procurement_site_evidence.mjs",
+        "tools/build_property_cross_domain.mjs",
+        "tools/build_shared_procurement_read_model.mjs",
+        "tools/d1_deploy_fingerprint.mjs",
+        "tools/evaluate_comparative_signals.mjs",
+        "tools/lib/entity_intelligence_build.mjs",
+        "tools/lib/organization_index_sources.mjs",
+        "tools/lib/procurement_index_coherence.mjs",
+        "tools/source_health_observations.mjs",
+        "tools/warehouse_snapshot_observation.mjs",
+        "warehouse/lib/ocp_lookup.mjs",
+        "warehouse/scripts/checkbook_contracts.mjs"
       ]
     },
     {
@@ -663,9 +745,20 @@
     {
       "dataset_id": "analytics-payments",
       "tier": "wave3",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/analytics_payments.json"
+      ],
+      "owner_files": [
+        "site/analytical_payment_projection.mjs",
+        "site/procurement_source_lookup_receipt.mjs",
+        "tools/build_agency_fiscal_context.mjs",
+        "tools/build_analytical_payments.mjs",
+        "tools/build_shared_procurement_read_model.mjs",
+        "tools/source_health_observations.mjs"
+      ],
+      "served_reader_files": [
+        "site/analytical_payment_projection.mjs"
       ]
     },
     {

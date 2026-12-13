@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -158,33 +158,53 @@ test("the meetings cohort is served from the data plane and is not a Pages uploa
   }
 });
 
-test("the registered-contract projection is published as a bounded index and shards", () => {
-  const published = publishedSourceFiles(ROOT);
-  const index = published.find((file) => file.relativePath === "data/analytics_registered_contracts.json");
-  assert.ok(index, "the registered-contract projection index must stay published");
+test("the contracts and awards cohort is served from the data plane and is not a Pages upload", () => {
+  const excluded = [
+    "data/analytics_registered_contracts.json",
+    "data/analytics_registered_contracts",
+    "data/analytics_payments.json",
+    "data/ocp_awards_warehouse_lookup.json",
+    "data/procurement_spine_sources.json",
+  ];
+  const config = readFileSync(join(ROOT, "site/_config.yml"), "utf8");
+  for (const entry of excluded) {
+    assert.match(config, new RegExp(`^  - ${entry.replaceAll(".", "\\.")}$`, "m"));
+  }
+  const published = publishedSourceFiles(ROOT).map((file) => file.relativePath);
+  for (const entry of excluded) {
+    assert.equal(
+      published.some((path) => path === entry || path.startsWith(`${entry}/`)),
+      false,
+      `${entry} must not be uploaded by Pages`,
+    );
+  }
+});
 
-  const document = JSON.parse(readFileSync(join(ROOT, "site", index.relativePath), "utf8"));
+test("the registered-contract projection index stays a bounded shard manifest on disk", () => {
+  const indexPath = join(ROOT, "site/data/analytics_registered_contracts.json");
+  if (!existsSync(indexPath)) return;
+  const document = JSON.parse(readFileSync(indexPath, "utf8"));
   assert.equal(
     Object.prototype.hasOwnProperty.call(document, "rows"),
     false,
-    "the published document is the index: its rows belong in the shards it names, or a build-time "
-    + "source refresh puts it back over the 24 MiB Pages guard",
+    "the index names its shards; inline rows would put the document back over the Pages per-file guard",
   );
   assert.ok(Array.isArray(document.shards) && document.shards.length, "the index must name its shards");
-  assert.ok(index.bytes < 1024 * 1024, `the index is ${index.bytes} bytes; it must stay a small document`);
-
-  const shards = published.filter((file) => file.relativePath.startsWith("data/analytics_registered_contracts/"));
+  assert.ok(statSync(indexPath).size < 1024 * 1024, "the index must stay a small document");
+  const shardDir = join(ROOT, "site/data/analytics_registered_contracts");
+  const onDisk = readdirSync(shardDir).filter((name) => name.endsWith(".json")).sort();
   assert.deepEqual(
-    shards.map((file) => file.relativePath).sort(),
-    document.shards.map((descriptor) => `data/${descriptor.path}`).sort(),
-    "every shard the index names is published, and no shard is published that it does not name",
+    onDisk,
+    document.shards.map((descriptor) => descriptor.path.split("/").pop()).sort(),
+    "every shard the index names is on disk, and no shard is on disk that it does not name",
   );
-  assert.deepEqual(
-    shards.filter((file) => file.bytes > DEFAULT_ANALYTICAL_PROJECTION_SHARD_MAX_BYTES)
-      .map((file) => `${file.relativePath} (${(file.bytes / (1024 * 1024)).toFixed(2)} MiB)`),
-    [],
-    "a shard over the 18 MiB ceiling has lost its refresh headroom under the 24 MiB Pages guard",
-  );
+  for (const name of onDisk) {
+    const bytes = statSync(join(shardDir, name)).size;
+    assert.ok(
+      bytes <= DEFAULT_ANALYTICAL_PROJECTION_SHARD_MAX_BYTES,
+      `${name} is ${bytes} bytes, over the 18 MiB shard ceiling`,
+    );
+  }
 });
 
 test("the acquisition spine is a build input, not a published file", () => {

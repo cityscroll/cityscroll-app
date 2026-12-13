@@ -5307,7 +5307,8 @@
       "last_known_good_behavior": "Retain the last verified registered-contract population within its hard age and label the panel degraded.",
       "resident_stale_behavior": "Do not present registered-contract totals as current after the hard maximum age.",
       "resident_unavailable_behavior": "Show the registered-contract panel as unavailable; never translate a missing population into zero contracts.",
-      "production_evidence_field": "first_class.contracts_registered"
+      "production_evidence_field": "first_class.contracts_registered",
+      "freshness_source": "served_release"
     },
     {
       "id": "contracts-payments",
@@ -5344,7 +5345,8 @@
       "last_known_good_behavior": "Retain the last reconciled payment population within its hard age and label the panel degraded.",
       "resident_stale_behavior": "Do not present payment totals as current after the hard maximum age.",
       "resident_unavailable_behavior": "Show payment evidence as unavailable; never describe a missing payment population as no payments.",
-      "production_evidence_field": "first_class.contracts_payments"
+      "production_evidence_field": "first_class.contracts_payments",
+      "freshness_source": "served_release"
     },
     {
       "id": "contracts-performance-evidence",
@@ -6256,7 +6258,8 @@
       "last_known_good_behavior": "Retain the last verified awards population within its source contract age and disclose degraded freshness.",
       "resident_stale_behavior": "Do not describe award totals as current after the hard maximum age.",
       "resident_unavailable_behavior": "Show award coverage as unavailable; never infer that no awards exist.",
-      "production_evidence_field": "first_class.ocp_awards"
+      "production_evidence_field": "first_class.ocp_awards",
+      "freshness_source": "served_release"
     },
     {
       "id": "people-organizations",

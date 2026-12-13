@@ -112,11 +112,11 @@ describe("WH-03 committed materialization + speed receipt", () => {
       "the integrity filter should remove only test-only rows",
     );
     assert.ok(site.row_count > 40000, "the committed artifact is a full bulk export");
+    assert.ok(existsSync(LOOKUP_SITE), "hydrated awards lookup must exist");
     assert.equal(existsSync(LOOKUP_WORKER), false, "Worker OCP duplicate must not be committed");
     const tracked = spawnSync("git", ["ls-files", "--", "site/data/ocp_awards_warehouse_lookup.json", "worker/src/data/ocp_awards_warehouse_lookup.json"], { encoding: "utf8" });
     assert.equal(tracked.status, 0, tracked.stderr);
-    const presentTracked = tracked.stdout.trim().split(/\r?\n/).filter((file) => file && existsSync(join(ROOT, file)));
-    assert.deepEqual(presentTracked, ["site/data/ocp_awards_warehouse_lookup.json"]);
+    assert.equal(tracked.stdout.trim(), "", "awards lookup must not be tracked");
     const ids = new Set(site.rows.map((r) => r.request_id));
     assert.ok(ids.has("20260723031"), "catering field-case must be materializable");
   });

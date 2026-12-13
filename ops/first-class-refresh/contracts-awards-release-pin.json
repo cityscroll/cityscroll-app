@@ -1,0 +1,65 @@
+{
+  "schema": "cityscroll.contracts_awards_release_pin.v1",
+  "origin": "https://cityscroll.org",
+  "datasets": [
+    {
+      "dataset_id": "analytics-registered-contracts",
+      "release_id": "objects-fa3e937b005e",
+      "files": [
+        {
+          "path": "site/data/analytics_registered_contracts.json",
+          "sha256": "d323e4d8379c21cf3e665ea5d7f3b08279eb4876dbac8383f63f133e03199827",
+          "bytes": 2803
+        },
+        {
+          "path": "site/data/analytics_registered_contracts/shard-000.json",
+          "sha256": "f66b63c708291cd92e15521ad91bde060060faa6265bed2114b7551c8c7b6e35",
+          "bytes": 18671869
+        },
+        {
+          "path": "site/data/analytics_registered_contracts/shard-001.json",
+          "sha256": "c6ea6f776cf2152a0ebb3c5528d877a806baee7d11fe264b00ec237b06f0a43f",
+          "bytes": 18673337
+        },
+        {
+          "path": "site/data/analytics_registered_contracts/shard-002.json",
+          "sha256": "39e281edc18ab4ceba32c9eccd42ad6f24b889524f5d2d131a86e8da8f3d45b4",
+          "bytes": 2258251
+        }
+      ]
+    },
+    {
+      "dataset_id": "procurement-spine-sources",
+      "release_id": "objects-710a21a1c637",
+      "files": [
+        {
+          "path": "site/data/procurement_spine_sources.json",
+          "sha256": "b835f77dad8102f6ef6f2790f19fe0e02bbce0032d6407a5239c98725621f48d",
+          "bytes": 28166225
+        }
+      ]
+    },
+    {
+      "dataset_id": "ocp-awards-warehouse-lookup",
+      "release_id": "objects-ae325013b339",
+      "files": [
+        {
+          "path": "site/data/ocp_awards_warehouse_lookup.json",
+          "sha256": "8aaefcd81fd62841b8b414762a42db446447c3fd9eeeca4de82b38b541d28501",
+          "bytes": 19753584
+        }
+      ]
+    },
+    {
+      "dataset_id": "analytics-payments",
+      "release_id": "20261210T122154Z-663fd5caaa0f",
+      "files": [
+        {
+          "path": "site/data/analytics_payments.json",
+          "sha256": "fa5e0c26ffbc64076dbe69128f09bd69aec91b3e0241bd3b225c6feff9445e28",
+          "bytes": 8729634
+        }
+      ]
+    }
+  ]
+}

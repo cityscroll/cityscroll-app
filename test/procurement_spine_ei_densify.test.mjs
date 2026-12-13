@@ -132,7 +132,7 @@ describe("passport contract materialization selection", () => {
   });
 
   it("committed spine selection exceeds the historical 2-row fixture", () => {
-    assert.ok(existsSync(SPINE), "procurement_spine_sources.json committed");
+    assert.ok(existsSync(SPINE), "procurement_spine_sources.json must be hydrated");
     const doc = JSON.parse(readFileSync(SPINE, "utf8"));
     assert.ok((doc.rows?.passport_contracts || []).length > 1000);
     const selected = selectPassportContractsForMaterialization(doc);
@@ -364,7 +364,7 @@ describe("sharded PASSPort EI graph", () => {
   });
 
   it("committed census publishes a graph materially above the 1550 Worker ceiling", () => {
-    assert.ok(existsSync(SPINE), "procurement_spine_sources.json committed");
+    assert.ok(existsSync(SPINE), "procurement_spine_sources.json must be hydrated");
     const doc = JSON.parse(readFileSync(SPINE, "utf8"));
     const selected = selectPassportContractsForShardedGraph(doc);
     assert.equal(selected.core_cap, DEFAULT_PASSPORT_CONTRACT_CORE_CAP);
