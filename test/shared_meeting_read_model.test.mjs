@@ -7,6 +7,8 @@ import {
   meetingCollectionRows,
   meetingReadModelSourceStatus,
 } from "../site/shared_meeting_read_model.mjs";
+import { buildBrowseView, renderBrowseView } from "../site/browse_view.mjs";
+import { slimSharedMeetingReadModel } from "../tools/lib/shared_meeting_publish_slim.mjs";
 import {
   classifySameProceedingCandidate,
 } from "../site/meeting_same_proceeding.mjs";
@@ -14,7 +16,7 @@ import { resolveMeetingRoute } from "../site/meeting_object_contract.mjs";
 import { materializeCommunityBoardMeetingRow } from "../tools/build_community_board_meeting_index.mjs";
 import { normalizeHearing } from "../worker/src/lib/hearings.mjs";
 import { readCommunityBoardMeetingIndex } from "../tools/lib/community_board_meeting_index_io.mjs";
-import { readSharedMeetingReadModelDocument } from "../tools/lib/shared_meeting_read_model_io.mjs";
+import { sharedMeetingReadModelOutputPairs, readSharedMeetingReadModelDocument } from "../tools/lib/shared_meeting_read_model_io.mjs";
 
 const meetings = JSON.parse(readFileSync(new URL("../site/data/meetings_domain_observations.json", import.meta.url)));
 const boardIndex = readCommunityBoardMeetingIndex(new URL("../site/data/community_board_meeting_index.json", import.meta.url));
@@ -381,4 +383,101 @@ test("deduplicates WordPress Tribe Events recurring and cloned CB URLs with iden
   );
   assert.equal(dec16[0].publisher_identifiers.length, 2);
   assert.equal(model.rows.length, 2);
+});
+
+const BSA_CATALOG_CLOCK = "2026-12-12T16:00:00.000Z";
+const bsaOnlyAgenda = JSON.parse(readFileSync(new URL("./fixtures/meetings/bsa_only_agenda.json", import.meta.url)));
+
+test("a BSA-only agenda keeps one meeting identity and its provenance in Browse and resolver shards", () => {
+  const model = buildSharedMeetingReadModel({
+    bsaCalendarIndex: bsaOnlyAgenda,
+    generatedAt: BSA_CATALOG_CLOCK,
+    now: BSA_CATALOG_CLOCK,
+  });
+  const [session] = bsaOnlyAgenda.rows;
+  const view = buildBrowseView("meetings", model);
+  const { outputs } = sharedMeetingReadModelOutputPairs(
+    "shared_meeting_read_model.json",
+    slimSharedMeetingReadModel(model),
+  );
+  const shardRows = outputs.slice(1).flatMap(([, body]) => JSON.parse(body).rows);
+  for (const rows of [view.rows, shardRows]) {
+    assert.deepEqual(rows.map((row) => row.meeting_id), ["meeting:bsa_calendar:bsa-2026-12-14"]);
+    const [row] = rows;
+    assert.equal(row.source_system, "bsa_calendar");
+    assert.equal(row.publisher_identifier, session.publisher_identifier);
+    assert.equal(row.event_date, session.event_date);
+    assert.equal(row.source_url, session.source_url);
+    assert.deepEqual(row.source_receipt, session.source_receipt);
+    assert.deepEqual(row.source_record, {
+      source_system: "bsa_calendar",
+      identifier: session.publisher_identifier,
+      url: session.source_url,
+      receipt: session.source_receipt,
+    });
+  }
+  const listedIds = [...renderBrowseView(view).matchAll(/data-record-id="([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(listedIds, [session.meeting_id]);
+  const manifest = JSON.parse(outputs[0][1]);
+  assert.equal(model.sources.bsa_calendar.status, "available");
+  assert.equal(model.sources.bsa_calendar.generated_at, bsaOnlyAgenda.generated_at);
+  assert.equal(model.sources.bsa_calendar.row_count, 1);
+  assert.deepEqual(manifest.sources.bsa_calendar, model.sources.bsa_calendar);
+  assert.equal(manifest.counts.bsa_calendar, 1);
+});
+
+test("an absent BSA calendar stays absent and an empty calendar adds no session", () => {
+  const input = { generatedAt: BSA_CATALOG_CLOCK, now: BSA_CATALOG_CLOCK };
+  const absent = buildSharedMeetingReadModel(input);
+  const empty = buildSharedMeetingReadModel({
+    ...input,
+    bsaCalendarIndex: { ...bsaOnlyAgenda, rows: [] },
+  });
+  assert.equal(absent.sources.bsa_calendar, undefined);
+  assert.equal(absent.counts.bsa_calendar, undefined);
+  assert.deepEqual(absent.rows, []);
+  assert.equal(empty.sources.bsa_calendar.status, "available");
+  assert.equal(empty.sources.bsa_calendar.row_count, 0);
+  assert.equal(empty.counts.bsa_calendar, 0);
+  assert.deepEqual(empty.rows, []);
+});
+
+test("adding a BSA agenda keeps existing meeting source identities", () => {
+  const input = {
+    generatedAt: BSA_CATALOG_CLOCK,
+    now: BSA_CATALOG_CLOCK,
+    cityRecordRows: [{
+      request_id: "20261218001",
+      agency_name: "Buildings",
+      short_title: "Facade safety hearing",
+      event_date: "2026-12-18T10:00:00.000",
+    }],
+    communityBoardIndex: {
+      generated_at: BSA_CATALOG_CLOCK,
+      rows: [{
+        board_id: "mn01",
+        board_name: "Manhattan Community Board 1",
+        title: "Manhattan CB1 full board",
+        event_date: "2026-12-16T18:30:00",
+        publisher_identifier: "mn01-2026-12-16",
+        source_url: "https://example.test/cb1",
+      }],
+    },
+  };
+  const [session] = bsaOnlyAgenda.rows;
+  const before = buildSharedMeetingReadModel(input);
+  const after = buildSharedMeetingReadModel({
+    ...input,
+    bsaCalendarIndex: { ...bsaOnlyAgenda, rows: [session, { ...session }] },
+  });
+  assert.equal(before.counts.city_record, 1);
+  assert.equal(before.counts.community_board, 1);
+  assert.deepEqual(
+    after.rows.filter((row) => row.source_system !== "bsa_calendar").map((row) => row.meeting_id),
+    before.rows.map((row) => row.meeting_id),
+  );
+  assert.deepEqual(
+    after.rows.filter((row) => row.source_system === "bsa_calendar").map((row) => row.meeting_id),
+    [session.meeting_id],
+  );
 });

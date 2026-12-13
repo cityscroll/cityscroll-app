@@ -866,7 +866,7 @@ function builtSharedMeetingCatalog() {
       `${JSON.stringify(shards[index], null, 2)}\n`,
     ])),
   ]);
-  return { manifest, readModel, assetBodies };
+  return { manifest, readModel, assetBodies, shards };
 }
 
 test("canonical meeting routes resolve exact read-model rows and reject unknown ids", async () => {
@@ -951,12 +951,26 @@ test("canonical meeting routes resolve exact read-model rows and reject unknown 
 test("the built Meetings listing is covered by the shared read model", () => {
   const outputs = new Map(primaryDocumentOutputs());
   const listing = outputs.get([...outputs.keys()].find((path) => path.endsWith("site/browse/meetings/index.html")));
-  const { readModel } = builtSharedMeetingCatalog();
+  const { readModel, shards } = builtSharedMeetingCatalog();
   const listedIds = [...listing.matchAll(/data-record-id="([^"]+)"/g)].map((match) => match[1]);
   const readableIds = new Set(readModel.rows.map((row) => row.meeting_id));
   const missing = listedIds.filter((id) => !readableIds.has(id));
   assert.ok(listedIds.length > 0, "the built Meetings listing must contain records");
   assert.deepEqual(missing, [], "every listed meeting must be present in the resolver catalog");
+  const calendar = JSON.parse(readFileSync(new URL("../site/data/bsa_calendar.json", import.meta.url), "utf8"));
+  const shardRows = shards.flatMap((shard) => shard.rows || []);
+  const bsaRows = shardRows.filter((row) => row.source_system === "bsa_calendar");
+  const sessionsById = new Map(calendar.rows.map((session) => [session.meeting_id, session]));
+  assert.deepEqual(bsaRows.map((row) => row.meeting_id).sort(), [...sessionsById.keys()].sort());
+  assert.equal(new Set(shardRows.map((row) => row.meeting_id)).size, shardRows.length);
+  for (const row of bsaRows) {
+    const session = sessionsById.get(row.meeting_id);
+    assert.equal(row.publisher_identifier, session.publisher_identifier);
+    assert.equal(row.source_record.identifier, session.publisher_identifier);
+    assert.deepEqual(row.source_receipt, session.source_receipt);
+    assert.deepEqual(row.source_record.receipt, session.source_receipt);
+    assert.equal(row.source_url, session.source_url);
+  }
 });
 
 test("materialized City Record meetings resolve with notice richness and no request-time source fetch", async () => {
