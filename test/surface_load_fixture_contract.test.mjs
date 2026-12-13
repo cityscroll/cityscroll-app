@@ -15,7 +15,9 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { matchSpaHashRoute } from "../site/spa_hash_routes.mjs";
-import { migrateLegacyUrl } from "../site/route_migration.mjs";
+import { LEGACY_LENS_ROUTES, migrateLegacyUrl } from "../site/route_migration.mjs";
+import { noticeDocumentPath } from "../site/notice_permalink.mjs";
+import { entityHref, entityRouteRef } from "../site/entity_pivot.mjs";
 import { BROWSE_SURFACES } from "../site/browse_surface_contracts.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -29,8 +31,14 @@ const CANONICAL_ORIGIN = "https://cityscroll.org";
 const STANDALONE_DOCUMENT_FAMILIES = ["/exams/", "/agencies/", "/following/"];
 
 const BROWSE_CANONICAL_ROUTES = new Set(BROWSE_SURFACES.map((surface) => surface.canonicalRoute));
+const LENS_ROUTES = new Set(Object.values(LEGACY_LENS_ROUTES));
+// These hash journeys still render on the topic application. Every other
+// migrated hash has to be sampled on the document it forwards to.
+const INTENTIONAL_LEGACY = new Set(["land-list", "land-detail", "property-list"]);
 
 const ID_TOKEN = /#[A-Za-z][A-Za-z0-9_-]*/g;
+const CLASS_TOKEN = /\.([A-Za-z_][\w-]*)/g;
+const DATA_ATTR_TOKEN = /\[(data-[\w:-]+)/g;
 
 function repoPath(relative) {
   return join(ROOT, relative);
@@ -76,6 +84,13 @@ test("surface-load fixture routes resolve against the repository's routing surfa
       );
       const registered = matchSpaHashRoute(route);
       const migrated = migrationTarget(route);
+      if (migrated) {
+        assert.ok(
+          INTENTIONAL_LEGACY.has(definition.id),
+          `${definition.id}: legacy hash ${route} forwards to ${migrated}; `
+            + `sample that canonical document`,
+        );
+      }
       assert.ok(
         registered || migrated,
         `${definition.id}: legacy hash ${route} is neither a registered SPA route nor migrated; `
@@ -83,14 +98,24 @@ test("surface-load fixture routes resolve against the repository's routing surfa
       );
       continue;
     }
+    const noticeDocument = /^\/notices\/[A-Za-z0-9_-]{1,80}$/.test(route);
     assert.ok(
-      route.startsWith("/") && route.endsWith("/"),
-      `${definition.id}: canonical route ${route} must be an absolute directory path`,
+      route.startsWith("/") && (route.endsWith("/") || noticeDocument),
+      `${definition.id}: canonical route ${route} must be an absolute document path`,
     );
     if (route.startsWith("/browse/")) {
       assert.ok(
-        BROWSE_CANONICAL_ROUTES.has(route),
-        `${definition.id}: ${route} is not a registered browse surface canonical route`,
+        BROWSE_CANONICAL_ROUTES.has(route) || LENS_ROUTES.has(route),
+        `${definition.id}: ${route} is not a registered browse or lens route`,
+      );
+    } else if (/^\/notices\/[A-Za-z0-9_-]{1,80}$/.test(route)) {
+      assert.equal(route, noticeDocumentPath(route.split("/")[2]), `${definition.id}: notice route drifted`);
+    } else if (/^\/vendors\/[^/]+\/$/.test(route)) {
+      const stem = decodeURIComponent(route.split("/")[2]);
+      assert.equal(
+        route,
+        entityHref({ ref: entityRouteRef("vendor", stem), label: stem }),
+        `${definition.id}: vendor route drifted from the entity route`,
       );
     } else if (/^\/agencies\/[^/]+\/$/.test(route)) {
       const slug = route.split("/")[2];
@@ -129,6 +154,20 @@ test("surface-load fixture selectors exist in the document that renders each sur
         present,
         `${definition.id}: selector id #${id} appears in none of ${sources.join(", ")}; `
           + `the readiness contract no longer matches the rendered document`,
+      );
+    }
+    if (!definition.content_contract) continue;
+    const selectors = [definition.root_selector, definition.ready_selector, definition.action_selector].join(" ");
+    for (const match of selectors.matchAll(CLASS_TOKEN)) {
+      assert.ok(
+        texts.some((text) => text.includes(match[1])),
+        `${definition.id}: class .${match[1]} appears in none of ${sources.join(", ")}`,
+      );
+    }
+    for (const match of selectors.matchAll(DATA_ATTR_TOKEN)) {
+      assert.ok(
+        texts.some((text) => text.includes(match[1])),
+        `${definition.id}: attribute ${match[1]} appears in none of ${sources.join(", ")}`,
       );
     }
   }

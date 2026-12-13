@@ -14,14 +14,18 @@ import json
 import os
 from pathlib import Path
 import re
+import subprocess
 import sys
 from typing import Any
+from urllib.parse import unquote, urlparse
 
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "ontology" / "fixtures" / "dimensions" / "surface_load.json"
 DEFAULT_BASE = "https://cityscroll.org/"
 READY_TIMEOUT_MS = 60_000
+LEGACY_FRAGMENT = re.compile(r"^(money|rules|meetings|land|property|notice/|vendor/)")
+_CONTENT_READY_JS: str | None = None
 ACTIVE_VERB_IMPAIRED_RE = re.compile(
     r"\b(?:(?:auction\s+)?(closes|opens|ends))\s+((?:"
     r"January|February|March|April|May|June|July|August|September|October|November|December"
@@ -97,6 +101,45 @@ def load_fixture() -> dict[str, Any]:
     return json.loads(FIXTURE.read_text(encoding="utf-8"))
 
 
+def content_ready_source() -> str:
+    """Browser predicate shared with the offline readiness contract."""
+    global _CONTENT_READY_JS
+    if _CONTENT_READY_JS is None:
+        completed = subprocess.run(
+            [
+                "node",
+                "--input-type=module",
+                "-e",
+                "import { surfaceContentReady } from './tools/surface_load_readiness.mjs';"
+                "process.stdout.write(surfaceContentReady.toString());",
+            ],
+            cwd=ROOT,
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        _CONTENT_READY_JS = completed.stdout
+    return _CONTENT_READY_JS
+
+
+def canonical_location_ready(page_url: str, route: str) -> bool:
+    """A canonical journey has to land on its document, not a leftover hash."""
+    if not route or str(route).startswith("#"):
+        return True
+    current = urlparse(page_url)
+    expected = urlparse(route if "://" in route else f"https://cityscroll.org{route if str(route).startswith('/') else '/' + str(route)}")
+
+    def norm(path: str) -> str:
+        if len(path) > 1 and path.endswith("/"):
+            return path[:-1]
+        return path or "/"
+
+    if norm(current.path) != norm(expected.path):
+        return False
+    fragment = unquote(current.fragment).split("?", 1)[0]
+    return LEGACY_FRAGMENT.match(fragment) is None
+
+
 def select_definitions(inventory: dict[str, Any], only: str | None) -> list[dict[str, Any]]:
     definitions = inventory.get("definitions", [])
     selected = list(item for item in definitions if not only or item.get("id") == only)
@@ -132,6 +175,7 @@ def sample_live(source: dict[str, Any], base: str, only: str | None) -> dict[str
             context = browser.new_context(viewport=viewport, device_scale_factor=1)
             page = context.new_page()
             page.set_default_timeout(READY_TIMEOUT_MS)
+            page.add_init_script("globalThis.__surfaceContentReady = " + content_ready_source() + ";")
             for definition in definitions:
                 result = {
                     "id": definition["id"],
@@ -148,6 +192,8 @@ def sample_live(source: dict[str, Any], base: str, only: str | None) -> dict[str
                     # document path; keep the join valid for both forms.
                     route = str(definition["route"]).lstrip("/")
                     page.goto(f"{base_url}{route}", wait_until="domcontentloaded", timeout=30_000)
+                    if definition.get("content_contract") and not canonical_location_ready(page.url, definition["route"]):
+                        raise RuntimeError(f"unresolved navigation: {page.url}")
                     page.locator(definition["root_selector"]).wait_for(state="visible")
                     page.locator(definition["ready_selector"]).first.wait_for(state="visible")
                     page.wait_for_function(
@@ -161,6 +207,20 @@ def sample_live(source: dict[str, Any], base: str, only: str | None) -> dict[str
                         }""",
                         timeout=READY_TIMEOUT_MS,
                     )
+                    if definition.get("content_contract"):
+                        page.wait_for_function(
+                            """(definition) => {
+                              const root = document.querySelector(definition.root_selector);
+                              if (!root || typeof globalThis.__surfaceContentReady !== 'function') return false;
+                              return globalThis.__surfaceContentReady(root, definition);
+                            }""",
+                            arg={
+                                "root_selector": definition["root_selector"],
+                                "ready_selector": definition["ready_selector"],
+                                "identity": definition.get("identity"),
+                            },
+                            timeout=READY_TIMEOUT_MS,
+                        )
                     page.evaluate("document.fonts && document.fonts.ready")
                     result["measured"] = inventory_dom(
                         page,
