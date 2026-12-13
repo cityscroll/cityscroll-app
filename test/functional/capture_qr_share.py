@@ -453,6 +453,22 @@ def verify_land_canary(browser: Browser) -> None:
             check=True,
             stdout=subprocess.DEVNULL,
         )
+        # The public payload omits the lookup-tail cohort. Land browse still
+        # reads the catalog from the directory this canary serves.
+        subprocess.run(
+            [
+                "node",
+                "tools/hydrate_lookup_tail_release.mjs",
+                "--source-dir",
+                str(ROOT),
+                "--disposable-tree",
+                "--overlay-site-dir",
+                str(canary_tree),
+            ],
+            cwd=ROOT,
+            check=True,
+            stdout=subprocess.DEVNULL,
+        )
         with StaticServer(canary_tree) as base_url:
             page = browser.new_page(viewport={"width": 390, "height": 844})
             errors: list[str] = []

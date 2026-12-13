@@ -1,0 +1,15 @@
+{
+  "schema": "cityscroll.lookup_tail_release_fixtures.v1",
+  "files": [
+    {
+      "dataset_id": "process-conformance-lookup",
+      "path": "site/data/process_conformance_lookup.json",
+      "fixture": "process_conformance_lookup.json"
+    },
+    {
+      "dataset_id": "notice-procurement-subject-buckets",
+      "path": "site/data/notice_procurement_subjects/bucket-00.json",
+      "fixture": "notice_procurement_subjects__bucket-00.json"
+    }
+  ]
+}

@@ -189,6 +189,8 @@ jobs:
         if: steps.path_class.outputs.procurement_docs_only == 'true'
       - uses: ./.github/actions/ensure-org-entity-geo-release
         if: steps.path_class.outputs.procurement_docs_only == 'true'
+      - uses: ./.github/actions/ensure-lookup-tail-release
+        if: steps.path_class.outputs.procurement_docs_only == 'true'
       - uses: ./.github/actions/ensure-procurement-read-model
         if: steps.path_class.outputs.procurement_docs_only == 'true'
       - name: Run focused procurement documents and listings tests
@@ -398,6 +400,9 @@ jobs:
         if: matrix.family != 'contract'
       - uses: ./.github/actions/ensure-org-entity-geo-release
         if: matrix.family != 'contract'
+      # Contract tests import the staffing-exams floor by path. Restore the
+      # same pin the other families already use, or that import fails closed.
+      - uses: ./.github/actions/ensure-lookup-tail-release
       - uses: ./.github/actions/ensure-procurement-read-model
         if: matrix.family != 'contract'
       - uses: ./.github/actions/ensure-meetings-release
@@ -1089,6 +1094,7 @@ jobs:
       - uses: ./.github/actions/setup-playwright
       - uses: ./.github/actions/ensure-contracts-awards-release
       - uses: ./.github/actions/ensure-org-entity-geo-release
+      - uses: ./.github/actions/ensure-lookup-tail-release
       - uses: ./.github/actions/ensure-procurement-read-model
       - uses: ./.github/actions/ensure-meetings-release
       - name: Run retained browser journeys
@@ -1283,6 +1289,13 @@ jobs:
         uses: ./.github/actions/ensure-org-entity-geo-release
         with:
           overlay-site-dir: _site
+      - name: Overlay the pinned lookup tail release onto the browser site
+        # Land shards read the catalog from the served site. Near-search and
+        # procurement-history read the same lookup cohort from that site.
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
+        uses: ./.github/actions/ensure-lookup-tail-release
+        with:
+          overlay-site-dir: _site
       - uses: ./.github/actions/setup-playwright
         if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
       - name: Run required functional shard
@@ -1356,6 +1369,12 @@ jobs:
         uses: ./.github/actions/ensure-org-entity-geo-release
         with:
           overlay-site-dir: _site
+      - name: Restore the pinned lookup tail release
+        # Accessibility checks read the served site, so the pin is copied there.
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success' && matrix.shard == 'browser-a11y'
+        uses: ./.github/actions/ensure-lookup-tail-release
+        with:
+          overlay-site-dir: _site
       - uses: ./.github/actions/setup-playwright
         if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
       - name: Run isolated accessibility shard
@@ -1408,6 +1427,14 @@ jobs:
         uses: ./.github/actions/use-site-artifact
         with:
           artifact-name: browser-pr-site-${{ github.run_id }}
+      - name: Restore the pinned lookup tail release
+        # The census opens agency_constellation_lookup.json from the checkout
+        # and reads route states from the served site. Pages does not upload
+        # this cohort, so both locations get the same pinned bytes.
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        uses: ./.github/actions/ensure-lookup-tail-release
+        with:
+          overlay-site-dir: _site
       - uses: ./.github/actions/setup-playwright
         if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
       - name: Run rendered-census primary
@@ -1469,6 +1496,10 @@ jobs:
         uses: ./.github/actions/use-site-artifact
         with:
           artifact-name: browser-pr-site-${{ github.run_id }}
+      - name: Restore the pinned lookup tail release
+        uses: ./.github/actions/ensure-lookup-tail-release
+        with:
+          overlay-site-dir: _site
       - uses: ./.github/actions/setup-playwright
       - name: Retry rendered-census on a fresh hosted runner
         env:
@@ -1530,6 +1561,11 @@ jobs:
         uses: ./.github/actions/ensure-org-entity-geo-release
         with:
           overlay-site-dir: _site
+      - name: Overlay the pinned lookup tail release onto the browser site
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        uses: ./.github/actions/ensure-lookup-tail-release
+        with:
+          overlay-site-dir: _site
       - uses: ./.github/actions/setup-playwright
         if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
       - name: Run routes-focus primary
@@ -1572,6 +1608,10 @@ jobs:
           overlay-site-dir: _site
       - name: Overlay the pinned organization and geography release onto the browser site
         uses: ./.github/actions/ensure-org-entity-geo-release
+        with:
+          overlay-site-dir: _site
+      - name: Overlay the pinned lookup tail release onto the browser site
+        uses: ./.github/actions/ensure-lookup-tail-release
         with:
           overlay-site-dir: _site
       - uses: ./.github/actions/setup-playwright

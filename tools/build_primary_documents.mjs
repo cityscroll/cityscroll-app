@@ -381,23 +381,39 @@ function isGitTrackedPath(filePath) {
 }
 
 const MEETINGS_RELEASE_PIN = join(ROOT, "ops/first-class-refresh/meetings-release-pin.json");
+const LOOKUP_TAIL_RELEASE_PIN = join(ROOT, "ops/first-class-refresh/lookup-tail-release-pin.json");
 let meetingsReleasePaths = null;
+let lookupTailReleasePaths = null;
 
-function meetingsReleasePathSet() {
-  if (meetingsReleasePaths) return meetingsReleasePaths;
-  meetingsReleasePaths = new Set();
-  if (!existsSync(MEETINGS_RELEASE_PIN)) return meetingsReleasePaths;
-  const pin = JSON.parse(readFileSync(MEETINGS_RELEASE_PIN, "utf8"));
+function releasePathSet(pinPath, cache) {
+  if (cache.paths) return cache.paths;
+  cache.paths = new Set();
+  if (!existsSync(pinPath)) return cache.paths;
+  const pin = JSON.parse(readFileSync(pinPath, "utf8"));
   for (const dataset of pin.datasets || []) {
     for (const file of dataset.files || []) {
-      if (typeof file?.path === "string") meetingsReleasePaths.add(file.path);
+      if (typeof file?.path === "string") cache.paths.add(file.path);
     }
   }
-  return meetingsReleasePaths;
+  return cache.paths;
+}
+
+function meetingsReleasePathSet() {
+  if (!meetingsReleasePaths) meetingsReleasePaths = {};
+  return releasePathSet(MEETINGS_RELEASE_PIN, meetingsReleasePaths);
+}
+
+function lookupTailReleasePathSet() {
+  if (!lookupTailReleasePaths) lookupTailReleasePaths = {};
+  return releasePathSet(LOOKUP_TAIL_RELEASE_PIN, lookupTailReleasePaths);
 }
 
 function isMeetingsReleasePath(filePath) {
   return meetingsReleasePathSet().has(repositoryRelativePath(filePath));
+}
+
+function isLookupTailReleasePath(filePath) {
+  return lookupTailReleasePathSet().has(repositoryRelativePath(filePath));
 }
 
 function remapOutputPath(filePath, outputRoot) {
@@ -417,9 +433,9 @@ export function resolvePrimaryDocumentWritePlan(outputs, {
     const sourcePath = path;
     const destinationPath = remapOutputPath(path, outputRoot);
     const tracked = isGitTrackedPath(sourcePath);
-    // Pinned meetings bytes are gitignored. --preserve-tracked still leaves them
-    // in place so a primary-document rebuild cannot replace the hydrated release.
-    const releaseManaged = isMeetingsReleasePath(sourcePath);
+    // Pinned meetings and lookup-tail bytes are gitignored. --preserve-tracked
+    // still leaves them in place so a rebuild cannot replace the hydrated release.
+    const releaseManaged = isMeetingsReleasePath(sourcePath) || isLookupTailReleasePath(sourcePath);
     const preserve = Boolean(preserveTracked && !outputRoot && (tracked || releaseManaged));
     return {
       sourcePath,

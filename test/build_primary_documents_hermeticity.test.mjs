@@ -33,7 +33,7 @@ function isolatedGitEnv() {
   };
 }
 
-test("write plan preserves the pinned shared meeting model and the tracked people read model", () => {
+test("write plan preserves the pinned shared meeting model and the pinned people read model", () => {
   const plan = resolvePrimaryDocumentWritePlan(
     [
       [SHARED_MEETING, '{"schema":"probe"}\n'],
@@ -45,7 +45,8 @@ test("write plan preserves the pinned shared meeting model and the tracked peopl
   assert.equal(plan[0].tracked, false);
   assert.equal(plan[0].releaseManaged, true);
   assert.equal(plan[0].preserve, true);
-  assert.equal(plan[1].tracked, true);
+  assert.equal(plan[1].tracked, false);
+  assert.equal(plan[1].releaseManaged, true);
   assert.equal(plan[1].preserve, true);
   assert.equal(plan[2].tracked, false);
   assert.equal(plan[2].preserve, false);

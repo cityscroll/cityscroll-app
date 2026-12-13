@@ -58,6 +58,15 @@ function isolatedEnv(extra = {}) {
   return env;
 }
 
+function isTrackedReadModel(candidate) {
+  const result = spawnSync("git", ["ls-files", "--error-unmatch", "--", candidate], {
+    cwd: ROOT,
+    encoding: "utf8",
+    env: isolatedEnv(),
+  });
+  return result.status === 0;
+}
+
 function run(args, env = {}) {
   const result = spawnSync(process.execPath, [TOOL, ...args], {
     cwd: ROOT,
@@ -208,6 +217,9 @@ test("the functional harness reads no tracked read model the corpus does not dec
       while ((match = pattern.exec(text)) !== null) {
         const candidate = pattern === segmented ? `${match[1]}/${match[2]}/${match[3]}` : match[1];
         if (!trees.some((tree) => candidate.startsWith(`${tree}/`))) continue;
+        // A fixture may name a pinned release path. That file is no longer a
+        // tracked read model the reduced checkout materialises from Git.
+        if (!isTrackedReadModel(candidate)) continue;
         if (!declared.has(candidate)) missing.add(candidate);
       }
     }

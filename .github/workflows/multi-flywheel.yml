@@ -50,6 +50,9 @@ jobs:
       - name: Restore pinned organization, entity, and geography releases
         run: node tools/hydrate_org_entity_geo_release.mjs --disposable-tree
 
+      - name: Restore pinned lookup-tail releases
+        run: node tools/hydrate_lookup_tail_release.mjs --disposable-tree
+
       - name: Characterization tests
         run: |
           node --test \

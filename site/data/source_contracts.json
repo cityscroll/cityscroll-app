@@ -5193,7 +5193,8 @@
       "last_known_good_behavior": "Retain the last verified OATH trial rows and their source revision.",
       "resident_stale_behavior": "Do not describe retained OATH trials as current after the hard maximum age.",
       "resident_unavailable_behavior": "Show OATH trial coverage as unavailable; never infer that no trials exist.",
-      "production_evidence_field": "first_class.oath_trial_calendar"
+      "production_evidence_field": "first_class.oath_trial_calendar",
+      "freshness_source": "served_release"
     },
     {
       "id": "agency-constellation",
@@ -5230,7 +5231,8 @@
       "last_known_good_behavior": "Retain the last verified agency directory within its hard age and disclose degraded freshness.",
       "resident_stale_behavior": "Do not describe the agency directory as current after its hard maximum age.",
       "resident_unavailable_behavior": "Show agency information as unavailable; never claim that no agencies exist.",
-      "production_evidence_field": "first_class.agency_constellation"
+      "production_evidence_field": "first_class.agency_constellation",
+      "freshness_source": "served_release"
     },
     {
       "id": "agency-obligations",
@@ -5461,7 +5463,8 @@
       "last_known_good_behavior": "Retain the last verified geography within its hard age and disclose degraded freshness.",
       "resident_stale_behavior": "Do not label district relationships current after the hard maximum age.",
       "resident_unavailable_behavior": "Show district relationships as unavailable; never infer an empty city geography.",
-      "production_evidence_field": "first_class.community_board_geography"
+      "production_evidence_field": "first_class.community_board_geography",
+      "freshness_source": "served_release"
     },
     {
       "id": "address-geography-refresh",
@@ -6041,7 +6044,8 @@
       "last_known_good_behavior": "A pull that fails its shape check or cannot be fetched keeps the last good rows and records in the snapshot that they are the earlier list, the reason, and when they were read. With no earlier snapshot the run fails and writes nothing.",
       "resident_stale_behavior": "After the hard maximum age do not say a notice is absent from NYCHA's list; keep the links already made and show the absence as unavailable.",
       "resident_unavailable_behavior": "Show NYCHA awards as unavailable with the reason; never read a missing snapshot as no award listed.",
-      "production_evidence_field": "first_class.contracts_nycha_awarded_contracts"
+      "production_evidence_field": "first_class.contracts_nycha_awarded_contracts",
+      "freshness_source": "served_release"
     },
     {
       "id": "contracts-award-links",
@@ -6295,7 +6299,8 @@
       "last_known_good_behavior": "Retain the last verified people and organizations model within its hard age and disclose degraded freshness.",
       "resident_stale_behavior": "Do not describe people or roles as current after the hard maximum age.",
       "resident_unavailable_behavior": "Show the directory as unavailable; never imply that no people or organizations exist.",
-      "production_evidence_field": "first_class.people_organizations"
+      "production_evidence_field": "first_class.people_organizations",
+      "freshness_source": "served_release"
     },
     {
       "id": "person-hub",
@@ -6330,7 +6335,8 @@
       "last_known_good_behavior": "Retain the last verified official-person identities within their hard age and disclose degraded freshness.",
       "resident_stale_behavior": "Do not describe official roles as current after the hard maximum age.",
       "resident_unavailable_behavior": "Show official identity data as unavailable; never infer an empty roster.",
-      "production_evidence_field": "first_class.person_hub"
+      "production_evidence_field": "first_class.person_hub",
+      "freshness_source": "served_release"
     },
     {
       "id": "property-domain",
@@ -6409,7 +6415,8 @@
       "last_known_good_behavior": "Retain the last verified resident property projection within its hard age and disclose degraded freshness.",
       "resident_stale_behavior": "Do not describe the property projection as current after the hard maximum age.",
       "resident_unavailable_behavior": "Show resident property data as unavailable; never render a false empty population.",
-      "production_evidence_field": "first_class.property_resident"
+      "production_evidence_field": "first_class.property_resident",
+      "freshness_source": "served_release"
     },
     {
       "id": "rules-domain",
@@ -6637,7 +6644,8 @@
       "last_known_good_behavior": "Retain the last verified exam schedule within its hard age and disclose degraded freshness.",
       "resident_stale_behavior": "Do not describe application windows or eligible lists as current after the hard maximum age.",
       "resident_unavailable_behavior": "Show exams as unavailable; never convert failed acquisition into no exams.",
-      "production_evidence_field": "first_class.staffing_exams"
+      "production_evidence_field": "first_class.staffing_exams",
+      "freshness_source": "served_release"
     },
     {
       "id": "zap-projects",
@@ -6676,7 +6684,8 @@
       "last_known_good_behavior": "Retain the last verified ZAP project lookup within its hard age and disclose degraded freshness.",
       "resident_stale_behavior": "Do not describe ZAP project coverage as current after the hard maximum age.",
       "resident_unavailable_behavior": "Show ZAP project coverage as unavailable; never infer that no projects exist.",
-      "production_evidence_field": "first_class.zap_projects"
+      "production_evidence_field": "first_class.zap_projects",
+      "freshness_source": "served_release"
     },
     {
       "id": "zap-bbl",
@@ -6753,7 +6762,8 @@
       "last_known_good_behavior": "Retain the last verified Doing Business lookup within its hard age and disclose degraded freshness.",
       "resident_stale_behavior": "Do not describe Doing Business coverage as current after the hard maximum age.",
       "resident_unavailable_behavior": "Show Doing Business coverage as unavailable; never infer that no entities exist.",
-      "production_evidence_field": "first_class.doing_business"
+      "production_evidence_field": "first_class.doing_business",
+      "freshness_source": "served_release"
     },
     {
       "id": "sbs-certified-businesses",
@@ -6899,7 +6909,8 @@
       "last_known_good_behavior": "Keep serving the retained contribution edges and disclose that the publisher has not been reconfirmed recently.",
       "resident_stale_behavior": "Stop describing the contribution edges as confirmed once the check clock passes its hard maximum age, and keep naming the filing period each edge came from.",
       "resident_unavailable_behavior": "Show campaign contributions as unavailable; never report that an official received no contributions because the acquisition failed.",
-      "production_evidence_field": "first_class.official_cfb_influence"
+      "production_evidence_field": "first_class.official_cfb_influence",
+      "freshness_source": "served_release"
     },
     {
       "id": "public-consultations",

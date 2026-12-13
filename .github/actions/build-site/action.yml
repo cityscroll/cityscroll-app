@@ -84,6 +84,12 @@ runs:
     - name: Restore pinned organization, entity, and geography releases
       shell: bash
       run: node "${{ inputs.source-dir }}/tools/hydrate_org_entity_geo_release.mjs" --source-dir "${{ inputs.source-dir }}" --disposable-tree
+    # Land, people, exams, and notice readers use this cohort. Restore it
+    # before the cache key is hashed so a checkout without the files does not
+    # record a key that ignores their bytes.
+    - name: Restore pinned lookup-tail releases
+      shell: bash
+      run: node "${{ inputs.source-dir }}/tools/hydrate_lookup_tail_release.mjs" --source-dir "${{ inputs.source-dir }}" --disposable-tree
     # build_shared_procurement_read_model.mjs accounts for ~623s (72%) of every
     # cold site build. Cache its deterministic outputs + check receipt by exact
     # input/generator hash when building from the restored pin; derived_json_build_boundary.mjs

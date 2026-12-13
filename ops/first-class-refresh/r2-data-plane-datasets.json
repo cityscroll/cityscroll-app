@@ -1075,6 +1075,802 @@
         "worker/src/project_connections.mjs",
         "worker/src/zap_outcomes.mjs"
       ]
+    },
+    {
+      "dataset_id": "exam-sources",
+      "tier": "wave4",
+      "git_commit": false,
+      "paths": [
+        "site/data/exam_sources/annual_schedule.json",
+        "site/data/exam_sources/annual_schedule_history.json",
+        "site/data/exam_sources/civil_service_list_aggregates.json",
+        "site/data/exam_sources/eligible_list_utilization.json",
+        "site/data/exam_sources/list_depth_closed_exams.json",
+        "site/data/exam_sources/noe_differentiators.json",
+        "site/data/exam_sources/oasys_exam_map.json",
+        "site/data/exam_sources/title_code_alias_registry.json"
+      ],
+      "owner_files": [
+        "tools/build_published_wall_candidates.mjs",
+        "tools/build_title_code_alias_registry.mjs",
+        "tools/build_title_code_family_coverage.mjs",
+        "tools/measure_precision_baselines.mjs",
+        "tools/rebuild_list_depth_closed_exams.mjs"
+      ]
+    },
+    {
+      "dataset_id": "notice-procurement-subject-buckets",
+      "tier": "wave4",
+      "git_commit": false,
+      "paths": [
+        "site/data/notice_procurement_subjects"
+      ],
+      "owner_files": [
+        "capabilities/procurement_lifecycle_spine_read.mjs",
+        "tools/build_shared_procurement_read_model.mjs"
+      ],
+      "served_reader_files": [
+        "site/notice_subject_projection.mjs",
+        "site/procurement_read_model_shards.mjs"
+      ]
+    },
+    {
+      "dataset_id": "agency-constellation-lookup",
+      "tier": "wave4",
+      "git_commit": false,
+      "paths": [
+        "site/data/agency_constellation_lookup.json"
+      ],
+      "owner_files": [
+        "tools/build_agency_constellation_documents.mjs",
+        "tools/build_agency_documents.mjs",
+        "tools/build_agency_entity_publication.mjs",
+        "tools/build_architecture_facts.mjs",
+        "tools/build_keyword_search_index.mjs",
+        "tools/build_primary_documents.mjs",
+        "tools/capture_exact_institution_follow_evidence.py",
+        "tools/capture_related_public_bodies_evidence.py",
+        "tools/capture_reviewed_institution_identity_evidence.py"
+      ],
+      "served_reader_files": [
+        "site/agency_directory.mjs",
+        "site/agency_source_identity_contract.mjs"
+      ]
+    },
+    {
+      "dataset_id": "agency-entity-publication",
+      "tier": "wave4",
+      "git_commit": false,
+      "paths": [
+        "site/data/agency_entity_publication.json"
+      ],
+      "owner_files": [
+        "tools/build_agency_entity_publication.mjs",
+        "tools/build_evaluated_agency_fixture.mjs",
+        "tools/worker_startup_budget.mjs"
+      ],
+      "served_reader_files": [
+        "site/agency_entity_publication.mjs",
+        "worker/src/lib/published_agency_entity.mjs"
+      ]
+    },
+    {
+      "dataset_id": "agency-fiscal-agency-index",
+      "tier": "wave4",
+      "git_commit": false,
+      "paths": [
+        "site/data/agency_fiscal_agency_index.json"
+      ],
+      "owner_files": [
+        "tools/build_agency_constellation_documents.mjs"
+      ]
+    },
+    {
+      "dataset_id": "award-registration-dwell-lookup",
+      "tier": "wave4",
+      "git_commit": false,
+      "paths": [
+        "site/data/award_registration_dwell_lookup.json"
+      ],
+      "owner_files": [
+        "tools/build_award_registration_dwell.mjs"
+      ],
+      "served_reader_files": [
+        "site/app/procurement-phase.mjs",
+        "site/award_registration_dwell_view.mjs"
+      ]
+    },
+    {
+      "dataset_id": "bbl-mappluto-centroids-lookup",
+      "tier": "wave4",
+      "git_commit": false,
+      "paths": [
+        "site/data/bbl_mappluto_centroids_lookup.json"
+      ],
+      "owner_files": [
+        "tools/build_bbl_mappluto_centroids.mjs",
+        "tools/build_land_mapability_census.mjs",
+        "tools/build_land_project_geometry_source.mjs",
+        "tools/build_land_project_map_points.mjs",
+        "tools/lib/land_mapability_census.mjs"
+      ],
+      "served_reader_files": [
+        "site/app/land.mjs",
+        "site/bbl_mappluto_centroids.mjs",
+        "site/land_project_map_points.mjs"
+      ]
+    },
+    {
+      "dataset_id": "community-board-activity-lookup",
+      "tier": "wave4",
+      "git_commit": false,
+      "paths": [
+        "site/data/community_board_activity_lookup.json"
+      ],
+      "owner_files": [
+        "tools/build_community_board_activity_lookup.mjs",
+        "tools/build_near_you_pages.mjs"
+      ],
+      "served_reader_files": [
+        "site/community_board_activity.mjs",
+        "worker/src/near_you.mjs"
+      ]
+    },
+    {
+      "dataset_id": "community-board-budget-requests-lookup",
+      "tier": "wave4",
+      "git_commit": false,
+      "paths": [
+        "site/data/community_board_budget_requests_lookup.json"
+      ],
+      "owner_files": [
+        "tools/build_community_board_budget_requests_lookup.mjs",
+        "tools/build_near_you_pages.mjs"
+      ],
+      "served_reader_files": [
+        "site/community_board_budget_requests.mjs",
+        "worker/src/near_you.mjs"
+      ]
+    },
+    {
+      "dataset_id": "community-board-constellation-lookup",
+      "tier": "wave4",
+      "git_commit": false,
+      "paths": [
+        "site/data/community_board_constellation_lookup.json"
+      ],
+      "owner_files": [
+        "tools/build_agency_constellation_documents.mjs",
+        "tools/build_agency_documents.mjs",
+        "tools/build_community_board_constellation_documents.mjs",
+        "tools/build_community_board_financial_identity.mjs",
+        "tools/build_community_board_money.mjs",
+        "tools/build_community_board_payment_actuals.mjs",
+        "tools/build_connected_history_cohort.mjs",
+        "tools/build_keyword_search_index.mjs",
+        "tools/capture_connected_histories_geographic_discoverability_production_read.py",
+        "tools/capture_connected_history_coverage.py",
+        "tools/connected_history_coverage.mjs"
+      ],
+      "served_reader_files": [
+        "site/agency_directory.mjs",
+        "site/agency_source_identity_contract.mjs"
+      ]
+    },
+    {
+      "dataset_id": "community-board-geography-lookup",
+      "tier": "wave4",
+      "git_commit": false,
+      "paths": [
+        "site/data/community_board_geography_lookup.json"
+      ],
+      "owner_files": [
+        "tools/address_geography_refresh.mjs",
+        "tools/board_neighborhood_refresh.mjs",
+        "tools/build_board_neighborhood_index.mjs",
+        "tools/build_community_board_activity_lookup.mjs",
+        "tools/build_community_board_budget_requests_lookup.mjs",
+        "tools/build_community_board_constellation_documents.mjs",
+        "tools/build_community_board_district_projects.mjs",
+        "tools/build_community_board_geography.mjs",
+        "tools/build_district_activity.mjs",
+        "tools/build_land_authority_summary.mjs",
+        "tools/build_meeting_geography_backfill.mjs",
+        "tools/build_near_you_pages.mjs",
+        "tools/build_primary_documents.mjs",
+        "tools/build_worker_route_read_models.mjs",
+        "tools/capture_phc06_land_hearing_authority_copy.mjs",
+        "tools/render_board_budget_request_fixtures.mjs",
+        "tools/render_board_district_project_fixtures.mjs",
+        "tools/render_board_land_position_fixtures.mjs",
+        "tools/render_board_request_project_fixtures.mjs",
+        "tools/render_civic_action_paths_after.mjs",
+        "tools/render_community_board_ways_to_participate.mjs",
+        "tools/render_hearing_context_fixtures.mjs",
+        "tools/resident_copy_boundary.mjs",
+        "tools/serve_near_you_capture.mjs",
+        "tools/worker_startup_budget.mjs",
+        "warehouse/lib/community_board_district_projects.mjs",
+        "warehouse/lib/zap_lookup.mjs"
+      ],
+      "served_reader_files": [
+        "site/app/community-board-scorecard.mjs",
+        "site/board_neighborhood_index.mjs",
+        "site/board_neighborhood_refresh.mjs",
+        "site/land_authority_summary_materialize.mjs",
+        "site/land_detail_place_links.mjs",
+        "worker/src/lib/zap_projects_lookup_kv.mjs",
+        "worker/src/near_you.mjs",
+        "worker/src/public_relationship_graph.mjs"
+      ]
+    },
+    {
+      "dataset_id": "community-board-minutes-scorecard",
+      "tier": "wave4",
+      "git_commit": false,
+      "paths": [
+        "site/data/community_board_minutes_scorecard.json"
+      ],
+      "owner_files": [
+        "tools/build_community_board_constellation_documents.mjs",
+        "tools/build_community_board_scorecard.mjs",
+        "tools/render_board_budget_request_fixtures.mjs",
+        "tools/render_board_district_project_fixtures.mjs",
+        "tools/render_board_land_position_fixtures.mjs",
+        "tools/render_board_request_project_fixtures.mjs",
+        "tools/render_civic_action_paths_after.mjs",
+        "tools/render_community_board_ways_to_participate.mjs",
+        "tools/render_hearing_context_fixtures.mjs",
+        "tools/resident_copy_boundary.mjs",
+        "tools/source_health_observations.mjs"
+      ],
+      "served_reader_files": [
+        "site/community-board-scorecard.mjs"
+      ]
+    },
+    {
+      "dataset_id": "community-board-money-comparison",
+      "tier": "wave4",
+      "git_commit": false,
+      "paths": [
+        "site/data/community_board_money_comparison.json"
+      ],
+      "owner_files": [
+        "tools/build_community_board_money_comparison.mjs",
+        "tools/build_community_board_scorecard.mjs"
+      ],
+      "served_reader_files": [
+        "site/app/community-board-scorecard.mjs",
+        "site/community-board-scorecard.mjs",
+        "site/community_board_money_comparison.mjs"
+      ]
+    },
+    {
+      "dataset_id": "doing-business-warehouse-lookup",
+      "tier": "wave4",
+      "git_commit": false,
+      "paths": [
+        "site/data/doing_business_warehouse_lookup.json"
+      ],
+      "owner_files": [
+        "ops/first-class-refresh/refresh-warehouse-serve-lookups.mjs",
+        "tools/build_doing_business_warehouse_lookup.mjs",
+        "tools/lib/organization_index_sources.mjs",
+        "tools/lib/warehouse_route_scoped_publication.mjs",
+        "tools/source_health_observations.mjs",
+        "tools/worker_startup_budget.mjs",
+        "warehouse/scripts/write_load_manifest.py"
+      ],
+      "served_reader_files": [
+        "site/organization_index_contract.mjs",
+        "site/organization_record.mjs",
+        "worker/src/lib/doing_business_warehouse_lookup.mjs",
+        "worker/src/organization_search_route.mjs",
+        "worker/src/vendor_profile.mjs"
+      ]
+    },
+    {
+      "dataset_id": "entity-intelligence-shards-passport-graph",
+      "tier": "wave4",
+      "git_commit": false,
+      "paths": [
+        "site/data/entity_intelligence_shards/passport_graph.json"
+      ],
+      "owner_files": [
+        "tools/build_agency_constellation_documents.mjs",
+        "tools/measure_passport_ei_densify.mjs"
+      ]
+    },
+    {
+      "dataset_id": "exam-certification-agency-refs",
+      "tier": "wave4",
+      "git_commit": false,
+      "paths": [
+        "site/data/exam_certification_agency_refs.json"
+      ],
+      "owner_files": [
+        "tools/build_agency_constellation_documents.mjs"
+      ],
+      "served_reader_files": [
+        "site/agency_source_identity_contract.mjs"
+      ]
+    },
+    {
+      "dataset_id": "land-outcomes-seed",
+      "tier": "wave4",
+      "git_commit": false,
+      "paths": [
+        "site/data/land_outcomes_seed.json"
+      ],
+      "owner_files": [
+        "tools/build_batch_precompute_snapshots.mjs",
+        "tools/build_land_authority_summary.mjs",
+        "tools/lib/batch_precompute_snapshots.mjs"
+      ],
+      "served_reader_files": [
+        "site/land_authority_summary_materialize.mjs",
+        "site/land_outcome_runtime.mjs",
+        "site/land_outcomes_merge.mjs",
+        "site/land_outcomes_seed_runtime.mjs"
+      ]
+    },
+    {
+      "dataset_id": "land-project-catalog",
+      "tier": "wave4",
+      "git_commit": false,
+      "paths": [
+        "site/data/land_project_catalog.json"
+      ],
+      "owner_files": [
+        "tools/build_district_activity.mjs",
+        "tools/build_land_place_membership.mjs",
+        "tools/build_land_project_catalog.mjs",
+        "tools/build_land_project_geometry.mjs",
+        "tools/build_land_project_map_points.mjs",
+        "tools/capture_place_navigation_release.py",
+        "tools/check_refresh_exact_count_assertions.mjs",
+        "tools/land_place_refresh.mjs",
+        "tools/lib/district_activity.mjs",
+        "tools/serve_following_land_preview.mjs"
+      ],
+      "served_reader_files": [
+        "site/app/land.mjs",
+        "site/land_capability_page.mjs",
+        "site/land_catalog_generation.mjs",
+        "site/land_place_membership.mjs",
+        "site/land_place_refresh.mjs",
+        "site/land_project_catalog.mjs",
+        "site/land_project_map_points.mjs",
+        "site/notice_module_preload.mjs",
+        "site/resident_snapshot_queries.mjs",
+        "worker/src/lib/compile.mjs"
+      ]
+    },
+    {
+      "dataset_id": "legislative-matter-lookup",
+      "tier": "wave4",
+      "git_commit": false,
+      "paths": [
+        "site/data/legislative_matter_lookup.json"
+      ],
+      "owner_files": [
+        "tools/build_legislative_matter_documents.mjs",
+        "tools/capture_phc04_legislative_consequence.mjs",
+        "tools/render_agenda_project_group_fixtures.mjs",
+        "tools/render_legislative_matter_calendar_fixtures.mjs",
+        "tools/render_legislative_matter_history_fixtures.mjs",
+        "tools/render_project_matter_connection_fixtures.mjs"
+      ],
+      "served_reader_files": [
+        "site/legislative_hearing_consequence.mjs",
+        "site/legislative_matter_availability.mjs",
+        "site/legislative_matter_document.mjs",
+        "site/matter_publication_generation.mjs",
+        "site/pages_edge.mjs"
+      ]
+    },
+    {
+      "dataset_id": "mih-project-lookup",
+      "tier": "wave4",
+      "git_commit": false,
+      "paths": [
+        "site/data/mih_project_lookup.json"
+      ],
+      "owner_files": [
+        "tools/build_historical_project_context.mjs",
+        "tools/build_mih_project_lookup.mjs",
+        "tools/build_property_cross_domain.mjs"
+      ],
+      "served_reader_files": [
+        "worker/src/project_connections.mjs"
+      ]
+    },
+    {
+      "dataset_id": "mta-plan-holders",
+      "tier": "wave4",
+      "git_commit": false,
+      "paths": [
+        "site/data/mta_plan_holders.json"
+      ],
+      "owner_files": [
+        "tools/build_mta_plan_holders.mjs",
+        "warehouse/lib/mta_opportunities.mjs",
+        "warehouse/lib/mta_plan_holders.mjs"
+      ]
+    },
+    {
+      "dataset_id": "notice-context-lookup",
+      "tier": "wave4",
+      "git_commit": false,
+      "paths": [
+        "site/data/notice_context_lookup.json"
+      ],
+      "owner_files": [
+        "tools/build_notice_context_lookup.mjs",
+        "tools/capture_guide_journeys.py"
+      ],
+      "served_reader_files": [
+        "site/app/notice-context.mjs"
+      ]
+    },
+    {
+      "dataset_id": "nycha-awarded-contracts-snapshot",
+      "tier": "wave4",
+      "git_commit": false,
+      "paths": [
+        "site/data/nycha_awarded_contracts_snapshot.json"
+      ],
+      "owner_files": [
+        "tools/acquire_nycha_awarded_contracts.mjs",
+        "tools/build_money_award_links.mjs",
+        "tools/lib/nycha_awarded_contracts.mjs"
+      ]
+    },
+    {
+      "dataset_id": "oath-trial-calendar",
+      "tier": "wave4",
+      "git_commit": false,
+      "paths": [
+        "site/data/oath_trial_calendar.json"
+      ],
+      "owner_files": [
+        "capabilities/meeting_process_profile.mjs",
+        "tools/build_meeting_geography_backfill.mjs",
+        "tools/build_oath_trial_calendar.mjs",
+        "tools/build_primary_documents.mjs",
+        "tools/lib/district_activity.mjs"
+      ],
+      "served_reader_files": [
+        "site/deeplink_filter.mjs",
+        "site/government_observation_refresh.mjs",
+        "site/government_observe.mjs",
+        "site/government_observer_calendar_feed.mjs",
+        "site/hearing_location.js",
+        "site/meeting_document.mjs",
+        "site/meeting_geography_backfill.mjs",
+        "site/meeting_object_contract.mjs",
+        "site/meeting_origin.mjs",
+        "site/meeting_process_profile.mjs",
+        "site/meeting_search_producer.mjs",
+        "site/meeting_source_completeness.mjs",
+        "site/meetings_capability_page.mjs",
+        "site/oath_trial_calendar.mjs",
+        "site/observer_calendar_occurrences.mjs",
+        "site/search_document_contract.mjs",
+        "site/shared_meeting_read_model.mjs",
+        "worker/src/lib/compile.mjs",
+        "worker/src/lib/filter.mjs"
+      ]
+    },
+    {
+      "dataset_id": "official-cfb-influence-lookup",
+      "tier": "wave4",
+      "git_commit": false,
+      "paths": [
+        "site/data/official_cfb_influence_lookup.json"
+      ],
+      "owner_files": [
+        "ontology/dimensions/civic_graph_capability.mjs",
+        "tools/acquire_official_cfb_influence.mjs",
+        "tools/build_official_influence.mjs"
+      ],
+      "served_reader_files": [
+        "site/app/entities.mjs"
+      ]
+    },
+    {
+      "dataset_id": "official-committee-memberships-lookup",
+      "tier": "wave4",
+      "git_commit": false,
+      "paths": [
+        "site/data/official_committee_memberships_lookup.json"
+      ],
+      "owner_files": [
+        "tools/build_committee_graph.mjs",
+        "tools/build_committee_memberships_lookup.mjs"
+      ],
+      "served_reader_files": [
+        "site/app/entities.mjs"
+      ]
+    },
+    {
+      "dataset_id": "official-lobby-influence-lookup",
+      "tier": "wave4",
+      "git_commit": false,
+      "paths": [
+        "site/data/official_lobby_influence_lookup.json"
+      ],
+      "owner_files": [
+        "ontology/dimensions/civic_graph_capability.mjs",
+        "tools/build_official_influence.mjs"
+      ],
+      "served_reader_files": [
+        "site/app/entities.mjs"
+      ]
+    },
+    {
+      "dataset_id": "payroll-title-warehouse-lookup",
+      "tier": "wave4",
+      "git_commit": false,
+      "paths": [
+        "site/data/payroll_title_warehouse_lookup.json"
+      ],
+      "owner_files": [
+        "tools/build_payroll_title_warehouse_lookup.mjs",
+        "tools/source_health_observations.mjs"
+      ],
+      "served_reader_files": [
+        "worker/src/lib/payroll_title_mart_kv.mjs",
+        "worker/src/lib/suggestions.mjs"
+      ]
+    },
+    {
+      "dataset_id": "people-organizations-read-model",
+      "tier": "wave4",
+      "git_commit": false,
+      "paths": [
+        "site/data/people_organizations_read_model.json"
+      ],
+      "owner_files": [
+        "capabilities/people_organizations.mjs",
+        "tools/build_primary_documents.mjs",
+        "tools/first_class_refresh.mjs"
+      ],
+      "served_reader_files": [
+        "site/agency_constellation.mjs",
+        "site/app/entity_identity_report.mjs",
+        "site/browse_concept_view.mjs",
+        "site/people_capability_page.mjs",
+        "site/people_organizations_read_model.mjs",
+        "site/report_issue.mjs",
+        "worker/src/people_organizations.mjs"
+      ]
+    },
+    {
+      "dataset_id": "person-hub-lookup",
+      "tier": "wave4",
+      "git_commit": false,
+      "paths": [
+        "site/data/person_hub_lookup.json"
+      ],
+      "owner_files": [
+        "ontology/dimensions/civic_graph_capability.mjs",
+        "tools/acquire_official_cfb_influence.mjs",
+        "tools/build_committee_graph.mjs",
+        "tools/build_keyword_search_index.mjs",
+        "tools/build_official_influence.mjs",
+        "tools/build_official_roll_call_tranche.mjs",
+        "tools/build_person_hub.mjs",
+        "tools/build_primary_documents.mjs",
+        "tools/capture_committee_shared_members_evidence.py",
+        "tools/capture_official_colleagues.py",
+        "tools/render_committee_shared_members_fixtures.mjs",
+        "tools/retain_person_hub_source_records.mjs"
+      ],
+      "served_reader_files": [
+        "site/app/entities.mjs",
+        "site/pages_edge.mjs",
+        "site/people_search_producer.mjs"
+      ]
+    },
+    {
+      "dataset_id": "person-votes-lookup",
+      "tier": "wave4",
+      "git_commit": false,
+      "paths": [
+        "site/data/person_votes_lookup.json"
+      ],
+      "owner_files": [
+        "ontology/dimensions/civic_graph_capability.mjs",
+        "tools/build_official_roll_call_tranche.mjs",
+        "tools/build_person_hub.mjs",
+        "tools/build_person_votes_lookup.mjs",
+        "tools/build_rules_meetings_domain_observations.mjs"
+      ],
+      "served_reader_files": [
+        "site/app/entities.mjs"
+      ]
+    },
+    {
+      "dataset_id": "process-conformance-lookup",
+      "tier": "wave4",
+      "git_commit": false,
+      "paths": [
+        "site/data/process_conformance_lookup.json"
+      ],
+      "owner_files": [
+        "ontology/dimensions/civic_graph_capability.mjs",
+        "tools/build_agency_constellation_documents.mjs",
+        "tools/build_cross_spine_shadow_census.mjs",
+        "tools/build_notice_mandate_backlinks.mjs",
+        "tools/build_process_conformance.mjs",
+        "tools/prepare_guide_preview.mjs"
+      ],
+      "served_reader_files": [
+        "site/agency_obligations.mjs",
+        "site/pages_edge.mjs"
+      ]
+    },
+    {
+      "dataset_id": "procurement-planning-thread-lookup",
+      "tier": "wave4",
+      "git_commit": false,
+      "paths": [
+        "site/data/procurement_planning_thread_lookup.json"
+      ],
+      "owner_files": [
+        "tools/remeasure_rc1_plan_passport_prefix.py",
+        "warehouse/scripts/procurement_plans_run.py"
+      ],
+      "served_reader_files": [
+        "site/procurement_planning_gate.mjs"
+      ]
+    },
+    {
+      "dataset_id": "property-cross-domain-lookup",
+      "tier": "wave4",
+      "git_commit": false,
+      "paths": [
+        "site/data/property_cross_domain_lookup.json"
+      ],
+      "owner_files": [
+        "tools/build_composed_object_documents.mjs",
+        "tools/build_dob_cofo_lookup.mjs",
+        "tools/build_keyword_search_index.mjs",
+        "tools/build_project_agency_vendor_evidence.mjs",
+        "tools/build_property_cross_domain.mjs",
+        "tools/build_property_disposition_cohort.mjs",
+        "tools/build_property_ll48_lookup.mjs",
+        "tools/lib/agency_source_identity_snapshot.mjs",
+        "tools/lib/entity_intelligence_build.mjs",
+        "tools/lib/property_disposition_cohort.mjs"
+      ],
+      "served_reader_files": [
+        "site/agency_source_identity_contract.mjs",
+        "site/app/property.mjs"
+      ]
+    },
+    {
+      "dataset_id": "property-resident-snapshot",
+      "tier": "wave4",
+      "git_commit": false,
+      "paths": [
+        "site/data/property_resident_snapshot.json"
+      ],
+      "owner_files": [
+        "tools/build_keyword_search_index.mjs",
+        "tools/build_project_agency_vendor_evidence.mjs",
+        "tools/build_property_resident_snapshot.mjs",
+        "tools/first_class_refresh.mjs"
+      ],
+      "served_reader_files": [
+        "site/app/feed-actions.mjs"
+      ]
+    },
+    {
+      "dataset_id": "staffing-exams",
+      "tier": "wave4",
+      "git_commit": false,
+      "paths": [
+        "site/data/staffing_exams.json"
+      ],
+      "owner_files": [
+        "capabilities/exams.mjs",
+        "ontology/dimensions/data_integrity.mjs",
+        "ontology/flywheel_run.mjs",
+        "tools/build_agency_constellation_documents.mjs",
+        "tools/build_exam_certification_constellation.mjs",
+        "tools/build_exam_documents.mjs",
+        "tools/build_keyword_search_index.mjs",
+        "tools/build_primary_documents.mjs",
+        "tools/build_staffing_exams.mjs",
+        "tools/capture_now_surface.py",
+        "tools/depot.mjs",
+        "tools/worker_startup_budget.mjs"
+      ],
+      "served_reader_files": [
+        "site/agency_constellation_model.mjs",
+        "site/app/exams.mjs",
+        "site/exam_process_spine.mjs",
+        "site/exam_search_producer.mjs",
+        "site/exams_capability_page.mjs",
+        "site/now_view.mjs",
+        "worker/src/lib/compile.mjs",
+        "worker/src/lib/eligible_list_utilization.mjs",
+        "worker/src/lib/staffing_exams_kv.mjs",
+        "worker/src/worker.mjs"
+      ]
+    },
+    {
+      "dataset_id": "ulurp-recommendations-lookup",
+      "tier": "wave4",
+      "git_commit": false,
+      "paths": [
+        "site/data/ulurp_recommendations_lookup.json"
+      ],
+      "owner_files": [
+        "tools/build_ulurp_recommendations_lookup.mjs",
+        "tools/retain_ulurp_recommendation_source_records.mjs"
+      ],
+      "served_reader_files": [
+        "site/ulurp_recommendation_panel.mjs"
+      ]
+    },
+    {
+      "dataset_id": "zap-projects-warehouse-lookup",
+      "tier": "wave4",
+      "git_commit": false,
+      "paths": [
+        "site/data/zap_projects_warehouse_lookup.json"
+      ],
+      "owner_files": [
+        "ops/first-class-refresh/refresh-warehouse-serve-lookups.mjs",
+        "tools/build_agency_constellation_documents.mjs",
+        "tools/build_bbl_mappluto_centroids.mjs",
+        "tools/build_board_bp_land_bridge.mjs",
+        "tools/build_ceqr_project_milestone_reconciliation.mjs",
+        "tools/build_community_board_district_projects.mjs",
+        "tools/build_connected_history_cohort.mjs",
+        "tools/build_council_land_bridge.mjs",
+        "tools/build_council_land_matter_links.mjs",
+        "tools/build_cross_spine_shadow_census.mjs",
+        "tools/build_district_activity.mjs",
+        "tools/build_e_designation_digest.mjs",
+        "tools/build_historical_project_context.mjs",
+        "tools/build_keyword_search_index.mjs",
+        "tools/build_later_housing_activity.mjs",
+        "tools/build_notice_mandate_backlinks.mjs",
+        "tools/build_primary_documents.mjs",
+        "tools/build_process_conformance.mjs",
+        "tools/build_property_cross_domain.mjs",
+        "tools/build_ulurp_recommendations_lookup.mjs",
+        "tools/build_zap_warehouse_lookup.mjs",
+        "tools/capture_land_same_applicant_projects.py",
+        "tools/capture_notice_land_zap_spine.py",
+        "tools/capture_phc06_land_hearing_authority_copy.mjs",
+        "tools/lib/connected_history_cohort.mjs",
+        "tools/lib/entity_intelligence_build.mjs",
+        "tools/lib/warehouse_route_scoped_publication.mjs",
+        "tools/render_project_matter_connection_fixtures.mjs",
+        "tools/retain_ulurp_recommendation_source_records.mjs",
+        "tools/retain_zap_project_source_records.mjs",
+        "tools/source_health_observations.mjs",
+        "tools/worker_startup_budget.mjs",
+        "warehouse/lib/board_bp_land_bridge.mjs",
+        "warehouse/lib/council_land_bridge.mjs",
+        "warehouse/lib/zap_freshness.mjs",
+        "warehouse/lib/zap_lookup.mjs",
+        "warehouse/scripts/refresh_e_designations.mjs",
+        "warehouse/scripts/refresh_housing_project_activity.mjs"
+      ],
+      "served_reader_files": [
+        "site/app/land.mjs",
+        "site/land_project_catalog.mjs",
+        "site/notice_land_spine.mjs",
+        "worker/src/lib/zap_projects_lookup_kv.mjs",
+        "worker/src/lib/zap_warehouse_lookup.mjs",
+        "worker/src/project_connections.mjs"
+      ]
     }
   ]
 }
