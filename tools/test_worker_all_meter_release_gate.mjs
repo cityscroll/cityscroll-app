@@ -145,7 +145,8 @@ function pair(candidateMeters = {}, candidateOverrides = {}) {
 }
 
 test("a complete tariff-free cost vector passes when no meter regresses", () => {
-  const result = evaluateAllMeterRelease(pair({ native_cpu_ms: 7 }));
+  const nativePopulation = REQUIRED_COST_COHORTS.length - 1;
+  const result = evaluateAllMeterRelease(pair({ native_cpu_ms: nativePopulation / 2 }));
   assert.equal(result.pass, true);
   assert.deepEqual(result.regressions, []);
   assert.equal(result.tariff_free, true);
@@ -236,7 +237,7 @@ test("release evidence cannot authenticate its own provider deployment binding",
 });
 
 test("release CLI gates the exact candidate revision from configured evidence", () => {
-  const { baseline, candidate, acquiredDeployments } = pair({ native_cpu_ms: 7 });
+  const { baseline, candidate, acquiredDeployments } = pair({ native_cpu_ms: (REQUIRED_COST_COHORTS.length - 1) / 2 });
   const dir = mkdtempSync(join(tmpdir(), "cityscroll-release-bindings-"));
   const acquiredPath = join(dir, "split.json");
   try {
@@ -283,7 +284,7 @@ test("release-evaluate CLI stdout and stderr stay free of bill and account ident
   // value-free so a distinctive sentinel never reappears in diagnostics.
   const ACCOUNT_SENTINEL = "f00dcafe0123456789abcdef01234567";
   const BILL_SENTINEL = 91731.55;
-  const { baseline, candidate, acquiredDeployments } = pair({ native_cpu_ms: 7 });
+  const { baseline, candidate, acquiredDeployments } = pair({ native_cpu_ms: (REQUIRED_COST_COHORTS.length - 1) / 2 });
   const dir = mkdtempSync(join(tmpdir(), "cityscroll-release-cli-emission-"));
   const acquiredPath = join(dir, "split.json");
   try {
@@ -339,7 +340,7 @@ test("release-evaluate CLI stdout and stderr stay free of bill and account ident
 
 test("fresh baseline data must be actual production evidence, ordered before the candidate, and workload-matched", () => {
   // Named A3 fresh-baseline fixture: baseline is actual, precedes candidate, and matches workload.
-  const ok = pair({ native_cpu_ms: 7 });
+  const ok = pair({ native_cpu_ms: (REQUIRED_COST_COHORTS.length - 1) / 2 });
   assert.equal(ok.baseline.evidence_mode, "actual-production");
   assert.equal(ok.candidate.evidence_mode, "actual-production");
   assert.ok(Date.parse(ok.candidate.observed_at) > Date.parse(ok.baseline.observed_at));
@@ -540,7 +541,7 @@ test("closed retained-key schema rejects camelCase, kebab-case, and snake_case i
 });
 
 test("closed retained-key schema still allows legitimate meter and cohort names", () => {
-  const ok = pair({ native_cpu_ms: 7 });
+  const ok = pair({ native_cpu_ms: (REQUIRED_COST_COHORTS.length - 1) / 2 });
   assert.equal(evaluateAllMeterRelease(ok).pass, true);
   for (const key of [
     "native_cpu_ms", "collector_cpu_ms", "kv_reads", "kv_writes",

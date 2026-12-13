@@ -58,7 +58,17 @@ function event(cpuTime = 4, coldStart = 1) {
   };
 }
 function scheduledTime(trigger) {
-  return Date.parse(`2026-10-09T${trigger === "0 8 * * *" ? "08" : trigger === "0 10 * * *" ? "10" : "13"}:00:00Z`);
+  const match = /^0 (\d{1,2}) \* \* \*$/.exec(trigger);
+  const hour = match ? Number(match[1]) : NaN;
+  if (!Number.isInteger(hour) || hour < 0 || hour > 23) {
+    throw new Error(`unmapped scheduled trigger ${trigger}`);
+  }
+  return Date.parse(`2026-10-09T${String(hour).padStart(2, "0")}:00:00Z`);
+}
+function ownershipWindows(trigger) {
+  const production = ["0 8 * * *", "0 10 * * *", "0 12 * * *", "0 13 * * *"];
+  const rest = production.filter((cron) => cron !== trigger);
+  return (production.includes(trigger) ? [trigger, rest[0], rest[1]] : production.slice(0, 3));
 }
 function nativeEvent(kind, trigger, cpuTime = 4) {
   const requestId = `${kind}-provider-event`;
@@ -74,7 +84,7 @@ function nativeEvent(kind, trigger, cpuTime = 4) {
       expires_at: "2026-10-09T13:05:00Z",
       run_marker_sha256: createHash("sha256").update(RUN_MARKER).digest("hex"),
       workload_digest: WORKLOAD_DIGEST,
-      scheduled_windows: ["0 8 * * *", "0 10 * * *", "0 13 * * *"].map((cron) => ({
+      scheduled_windows: ownershipWindows(trigger).map((cron) => ({
         trigger: cron,
         scheduled_time: scheduledTime(cron),
         starts_at: new Date(scheduledTime(cron) - 5 * 60_000).toISOString(),
@@ -264,7 +274,7 @@ test("native queue ownership rejects HTTP rehearsal and cross-batch evidence", (
   }), /must come from the Worker receipt/);
 });
 
-test("complete bounded profiles cover routes, three crons, queue and collector overhead", () => {
+test("complete bounded profiles cover routes, production crons, queue and collector overhead", () => {
   const samples = REQUIRED_COST_COHORTS.map((cohort, index) => sample(cohort, index));
   const profile = buildWorkerCostProfile(samples, {
     revision, observedAt: "2026-10-09T13:05:00Z", durationSeconds: 6 * 60 * 60, eventCount: samples.length,

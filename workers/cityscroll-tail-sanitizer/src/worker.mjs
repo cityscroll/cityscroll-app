@@ -306,8 +306,17 @@ function eventsSeenOf(counters) {
 function backfillCounters(counters) {
   if (!counters.cpu_ms_histogram) counters.cpu_ms_histogram = emptyCpuHistogram();
   if (!counters.by_cohort_cpu) counters.by_cohort_cpu = emptyFixedCohortCpu();
-  for (const key of FIXED_COHORT_KEYS) {
-    if (!counters.by_cohort_cpu[key]) counters.by_cohort_cpu[key] = emptyCohortCpu();
+  else {
+    const cohortCpu = counters.by_cohort_cpu;
+    // Windows stored before the noon cohort existed keep their measured
+    // buckets. Absence of cron_1200 stays unknown; do not write a zero sample.
+    const historicalNoonAbsent = !Object.prototype.hasOwnProperty.call(cohortCpu, "cron_1200")
+      && Object.prototype.hasOwnProperty.call(cohortCpu, "cron_0800");
+    for (const key of FIXED_COHORT_KEYS) {
+      if (cohortCpu[key]) continue;
+      if (key === "cron_1200" && historicalNoonAbsent) continue;
+      cohortCpu[key] = emptyCohortCpu();
+    }
   }
   if (!counters.by_deployed_revision) {
     counters.by_deployed_revision = Object.create(null);

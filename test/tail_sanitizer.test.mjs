@@ -936,6 +936,43 @@ test("AggregateSink: distinct cpuTime values produce distinct sums (not class-on
   }
 });
 
+test("historical aggregates keep measured cohorts and leave noon evidence absent", async () => {
+  const storage = createFakeStorage();
+  const { sink } = createFakeSinkEnv(storage, {
+    readbackToken: "tok",
+    expectedRevisions: "rev-cpu",
+  });
+  const applied = await sink.fetch(new Request("https://sink/apply", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      accepted: true,
+      cpu_class: "positive",
+      cpuTime: 4,
+      cpu_unknown: false,
+      outcome: "ok",
+      eventType: "fetch",
+      deployed_revision: "rev-cpu",
+    }),
+  }));
+  assert.equal((await applied.json()).acked, true);
+  const counters = await storage.get("counters");
+  counters.by_cohort_cpu.cron_0800.cpu_ms_sum = 1566;
+  counters.by_cohort_cpu.cron_0800.cpu_ms_count = 1;
+  delete counters.by_cohort_cpu.cron_1200;
+  await storage.put("counters", counters);
+  const rb = await (await sink.fetch(new Request("https://sink/readback", {
+    method: "GET",
+    headers: authHeaders("tok"),
+  }))).json();
+  assert.equal(rb.counters.by_cohort_cpu.cron_0800.cpu_ms_sum, 1566);
+  assert.equal(rb.counters.by_cohort_cpu.cron_0800.cpu_ms_count, 1);
+  assert.equal(Object.prototype.hasOwnProperty.call(rb.counters.by_cohort_cpu, "cron_1200"), false);
+  assert.equal(rb.counters.by_cohort_cpu.http_unknown.cpu_ms_sum, 4);
+  const persisted = await storage.get("counters");
+  assert.equal(Object.prototype.hasOwnProperty.call(persisted.by_cohort_cpu, "cron_1200"), false);
+});
+
 test("AggregateSink: root delayed-body race — ACK count matches persisted accepted", async () => {
   // Root reproduction at 00bc4aa2: first /apply paused at req.json AFTER reading
   // counters; second completed; first resumed. Both ACK'd but accepted stayed 2
@@ -1073,6 +1110,7 @@ test("AggregateSink: revision keys stay on expected allowlist; unknown cohort st
   assert.equal(mapPersistedRevision("rev-a", new Set()), "unknown");
   assert.equal(mapFixedCohort({ eventType: "fetch" }), "http_unknown");
   assert.equal(mapFixedCohort({ eventType: "scheduled", cron: "0 8 * * *" }), "cron_0800");
+  assert.equal(mapFixedCohort({ eventType: "scheduled", cron: "0 12 * * *" }), "cron_1200");
   assert.equal(mapFixedCohort({ eventType: "scheduled", cron: "0 1 * * *" }), "cron_unknown");
   assert.equal(mapFixedCohort({ eventType: "queue" }), "queue");
   assert.equal(mapFixedCohort({ cohort: "search" }), "search");

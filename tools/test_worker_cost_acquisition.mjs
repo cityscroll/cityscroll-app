@@ -186,6 +186,7 @@ function plan() {
     scheduled_times: {
       "0 8 * * *": Date.parse("2026-10-09T08:00:00Z"),
       "0 10 * * *": Date.parse("2026-10-09T10:00:00Z"),
+      "0 12 * * *": Date.parse("2026-10-09T12:00:00Z"),
       "0 13 * * *": Date.parse("2026-10-09T13:00:00Z"),
     },
   };
@@ -238,6 +239,36 @@ test("profile acquisition binds outer requests, structured receipts, and every m
     execute: async () => {},
   })).find((event) => event.$workers?.eventType === "queue");
   assert.equal(await queueFingerprintFromProviderEvent(rawQueue), rawQueue.source.batch_fingerprint_sha256);
+});
+
+test("omitting the PASSPort noon schedule leaves a new profile incomplete", async () => {
+  const transport = await profileTransport();
+  const measure = transport.measurementPlan;
+  const collect = transport.collectProviderEvents;
+  transport.measurementPlan = async (input) => {
+    const configuration = await measure(input);
+    const scheduledTimes = { ...configuration.scheduled_times };
+    delete scheduledTimes["0 12 * * *"];
+    return { ...configuration, scheduled_times: scheduledTimes };
+  };
+  transport.collectProviderEvents = async (input) => {
+    const events = await collect(input);
+    return events.filter((event) => event?.$workers?.event?.cron !== "0 12 * * *");
+  };
+  const result = await acquireWorkerCostProfile({
+    revision: REVISION,
+    window: { from: "2026-10-09T07:55:00Z", to: "2026-10-09T08:25:00Z" },
+    transport,
+  });
+  assert.equal(result.status, "partial");
+  assert.equal(result.profile.complete, false);
+  assert.deepEqual(result.profile.cohorts["cron:0 12 * * *"], {
+    status: "unknown",
+    sample_count: null,
+    native_cpu_ms: null,
+    reason: "missing-provider-sample",
+  });
+  assert.equal(result.profile.cohorts["cron:0 8 * * *"].status, "measured");
 });
 
 test("missing provider cold-start metadata keeps route cohorts measured as unknown isolate", async () => {
