@@ -1,8 +1,11 @@
 // PASSPort Public contracts + RFx edge materialization.
 //
-// Daily cron downloads the portal's JavaScript data dumps, parses them into D1
-// (passport_contracts / passport_rfx), and lifecycle compute joins City Record PINs
-// to EPINs from those tables. Clients read GET /contract-lifecycle and
+// Daily cron downloads the portal's JavaScript data dumps, stages them, and
+// replaces passport_contracts / passport_rfx only after the staged rows match
+// the parsed snapshot in count and ingested_at. Matching counts alone are not
+// a vintage. A failed attempt leaves the previous serving rows and their
+// ingested_at in place. Lifecycle compute joins City Record PINs to EPINs
+// from those tables. Clients read GET /contract-lifecycle and
 // GET /passport-discovery from that materialization — no live PASSPort fetch
 // from the browser.
 
@@ -20,8 +23,67 @@ import {
 } from "./lib/source_records.mjs";
 import { passportRfxCommodityCoverage } from "./lib/passport_commodity_category.mjs";
 
-const BATCH = 80;
+/**
+ * Rows per D1 batch(). Each batch() counts as one of the 1,000 queries allowed
+ * in a single Worker invocation (D1 limits). The measured 2026-12-12 dumps are
+ * 63,784 contracts and 12,726 RFx: at 80 rows that is 958 product batches, and
+ * a second 958 for observation writes before the completion marker.
+ */
+export const PASSPORT_WRITE_BATCH = 400;
+export const PASSPORT_INVOCATION_QUERY_BUDGET = 1000;
+/** Queries kept for the count check and the publish batch after staging. */
+export const PASSPORT_COMMIT_RESERVE = 8;
+/** Bound payload ceiling. One statement must stay under D1's 100 KB limit. */
+export const PASSPORT_PAYLOAD_MAX_BYTES = 100_000;
+/**
+ * This step's own fence when the schedule does not set one. It stays inside
+ * the worker's configured scheduled-step ceiling (10 minutes). Other steps
+ * keep the 90 second default.
+ */
+export const PASSPORT_SCHEDULED_DEADLINE_MS = 8 * 60 * 1000;
 export const PASSPORT_SOURCE_RECORD_DUAL_WRITE_FLAG = "PASSPORT_SOURCE_RECORD_DUAL_WRITE";
+
+const CONTRACT_STAGE_SQL = `
+  CREATE TABLE IF NOT EXISTS passport_contracts_stage (
+    epin            TEXT NOT NULL,
+    epin_norm       TEXT NOT NULL,
+    ctr_id          TEXT,
+    contract_id     TEXT,
+    title           TEXT,
+    agency          TEXT,
+    vendor          TEXT,
+    status          TEXT,
+    procurement_method TEXT,
+    contract_type   TEXT,
+    award_amount    REAL,
+    current_amount  REAL,
+    encumbered_amount REAL,
+    paid_amount     REAL,
+    start_date      TEXT,
+    end_date        TEXT,
+    registration_date TEXT,
+    payload         TEXT,
+    ingested_at     TEXT NOT NULL,
+    PRIMARY KEY (epin_norm, ctr_id)
+  )`;
+
+const RFX_STAGE_SQL = `
+  CREATE TABLE IF NOT EXISTS passport_rfx_stage (
+    epin            TEXT NOT NULL,
+    epin_norm       TEXT NOT NULL,
+    rfp_id          TEXT,
+    procurement_name TEXT,
+    agency          TEXT,
+    rfx_status      TEXT,
+    release_date    TEXT,
+    due_date        TEXT,
+    procurement_method TEXT,
+    main_commodity  TEXT,
+    industry        TEXT,
+    payload         TEXT,
+    ingested_at     TEXT NOT NULL,
+    PRIMARY KEY (epin_norm, rfp_id)
+  )`;
 
 /** Default max age for a healthy materialization (48h covers one missed daily cron). */
 export const PASSPORT_STALE_AFTER_MS = 48 * 60 * 60 * 1000;
@@ -83,14 +145,40 @@ export function classifyPassportDumpBody(text, kind) {
   return null;
 }
 
+// Another reader can run schema ensure while a publish has parked the serving
+// tables. Creating a fresh empty table in that hole hides the parked snapshot.
+// Put a uniform parked snapshot back when the serving name is missing or
+// empty, and never replace a non-empty serving table from here.
+async function adoptParkedServingIfUnserved(env) {
+  for (const pop of PASSPORT_POPULATIONS) {
+    try {
+      if (!(await tableExists(env, pop.prev))) continue;
+      const prev = await tableVintage(env, pop.prev);
+      if (!prev?.uniform) continue;
+      if (!(await tableExists(env, pop.serving))) {
+        await renameSnapshot(env, pop.prev, pop.serving);
+        continue;
+      }
+      const serving = await tableVintage(env, pop.serving);
+      if (!serving || serving.count === 0) {
+        await dropSnapshotIfExists(env, pop.serving);
+        if (await tableExists(env, pop.prev)) await renameSnapshot(env, pop.prev, pop.serving);
+      }
+    } catch (error) {
+      console.error("passport parked adopt failed:", pop.serving, String(error?.message || error));
+    }
+  }
+}
+
 /**
- * Idempotent schema ensure for the three PASSPort tables.
+ * Idempotent schema ensure for the PASSPort serving, meta, and stage tables.
  * Production deploys apply migrations via wrangler; this is the safety net so a
  * missed migration cannot turn every lifecycle lookup into a silent "error".
  * CREATE TABLE IF NOT EXISTS is cheap when tables already exist.
  */
 async function ensurePassportSchemaOnce(env) {
   if (!env?.DB) return { ok: false, reason: "no-db" };
+  await adoptParkedServingIfUnserved(env);
   await env.DB.batch([
     env.DB.prepare(`
       CREATE TABLE IF NOT EXISTS passport_contracts (
@@ -146,6 +234,8 @@ async function ensurePassportSchemaOnce(env) {
         key   TEXT PRIMARY KEY,
         value TEXT NOT NULL
       )`),
+    env.DB.prepare(CONTRACT_STAGE_SQL),
+    env.DB.prepare(RFX_STAGE_SQL),
   ]);
   // Repair older materializations that were created before this field was
   // explicit. The full parsed row remains in payload as well.
@@ -254,7 +344,7 @@ export async function backfillPassportSourceRecordsFromProduct(env, opts = {}) {
     for (;;) {
       const res = await env.DB.prepare(
         `SELECT payload FROM ${table} ORDER BY rowid LIMIT ? OFFSET ?`,
-      ).bind(BATCH, offset).all();
+      ).bind(PASSPORT_WRITE_BATCH, offset).all();
       const rows = res?.results || [];
       if (!rows.length) break;
       try {
@@ -285,7 +375,7 @@ export async function backfillPassportSourceRecordsFromProduct(env, opts = {}) {
         console.error("passport dual-write backfill batch failed:", String(e?.message || e));
       }
       offset += rows.length;
-      if (rows.length < BATCH) break;
+      if (rows.length < PASSPORT_WRITE_BATCH) break;
     }
   }
 
@@ -325,10 +415,647 @@ async function dualWriteChunkWithEnv(env, sourceRecordInsert, system, kind, chun
   return sourceStmts.length;
 }
 
-export async function ingestPassportPublic(env) {
+export function passportProductBatches(rows, batch = PASSPORT_WRITE_BATCH) {
+  const count = Math.max(0, Number(rows) || 0);
+  if (!count) return 0;
+  return Math.ceil(count / batch);
+}
+
+/**
+ * Queries the pre-fix daily job spent before it could record completion:
+ * two serving deletes, one product batch per 80 rows, the same number of
+ * observation batches, and the completion marker. For the measured
+ * 2026-12-12 dumps (63,784 contracts and 12,726 RFx) that is 1,919, above
+ * the 1,000-query invocation cap. The 958 product batches alone are not.
+ */
+export function passportHistoricalInvocationQueries(contracts, rfx, batch = 80) {
+  const product = passportProductBatches(contracts, batch) + passportProductBatches(rfx, batch);
+  return 2 + product + product + 1;
+}
+
+/**
+ * Queries reserved before this writer will publish. The fixed term covers
+ * schema ensure, the previous-publish probe, stage reset, the count check,
+ * the publish batch, and index cleanup. Product batches are the only term
+ * that grows with the dump.
+ */
+export function passportPlannedInvocationQueries(contracts, rfx, batch = PASSPORT_WRITE_BATCH) {
+  const product = passportProductBatches(contracts, batch) + passportProductBatches(rfx, batch);
+  return 12 + product;
+}
+
+const COUNTED_TABLES = new Set([
+  "passport_contracts",
+  "passport_rfx",
+  "passport_contracts_stage",
+  "passport_rfx_stage",
+]);
+
+function noteQuery(state, reserve = PASSPORT_COMMIT_RESERVE) {
+  if (state.spent + 1 > state.budget - reserve) {
+    const error = new Error("PASSPort invocation query budget exceeded before publish");
+    error.code = "PASSPORT_QUERY_BUDGET";
+    throw error;
+  }
+  state.spent += 1;
+}
+
+async function counted(state, fn, reserve = PASSPORT_COMMIT_RESERVE) {
+  noteQuery(state, reserve);
+  return fn();
+}
+
+function deadlineError() {
+  const error = new Error("scheduled step deadline");
+  error.code = "PASSPORT_DEADLINE";
+  return error;
+}
+
+function dedupePassportRows(rows, idField) {
+  const kept = new Map();
+  for (const row of rows || []) {
+    const epin = String(row?.epin_norm || "").trim();
+    const id = String(row?.[idField] || epin).trim();
+    if (!epin || !id) continue;
+    kept.set(`${epin}\0${id}`, row);
+  }
+  return [...kept.values()];
+}
+
+function payloadTooLarge(row) {
+  return JSON.stringify(row).length > PASSPORT_PAYLOAD_MAX_BYTES;
+}
+
+function metaStmt(env, key, value) {
+  return env.DB.prepare(
+    "INSERT OR REPLACE INTO passport_ingest_meta (key, value) VALUES (?, ?)",
+  ).bind(String(key), String(value ?? ""));
+}
+
+async function tableExists(env, name) {
+  const result = await env.DB.prepare(
+    "SELECT 1 AS n FROM sqlite_master WHERE type = 'table' AND name = ?",
+  ).bind(name).all();
+  const rows = result?.results || (Array.isArray(result) ? result : []);
+  return rows.length > 0;
+}
+
+async function tableCount(env, table) {
+  if (!COUNTED_TABLES.has(table)) throw new Error(`unexpected passport table: ${table}`);
+  const row = await env.DB.prepare(`SELECT COUNT(*) AS n FROM ${table}`).first();
+  return Number(row?.n ?? row?.["COUNT(*)"] ?? 0);
+}
+
+const SNAPSHOT_TABLES = new Set([
+  "passport_contracts",
+  "passport_rfx",
+  "passport_contracts_stage",
+  "passport_rfx_stage",
+  "passport_contracts_prev",
+  "passport_rfx_prev",
+  "passport_contracts_displaced",
+  "passport_rfx_displaced",
+]);
+
+const PASSPORT_POPULATIONS = [
+  {
+    serving: "passport_contracts",
+    stage: "passport_contracts_stage",
+    prev: "passport_contracts_prev",
+    displaced: "passport_contracts_displaced",
+    countKey: "staged_contract_rows",
+    parsedKey: "staged_contract_rows_parsed",
+  },
+  {
+    serving: "passport_rfx",
+    stage: "passport_rfx_stage",
+    prev: "passport_rfx_prev",
+    displaced: "passport_rfx_displaced",
+    countKey: "staged_rfx_rows",
+    parsedKey: "staged_rfx_rows_parsed",
+  },
+];
+
+function assertSnapshotTable(name) {
+  if (!SNAPSHOT_TABLES.has(name)) throw new Error(`unexpected passport table: ${name}`);
+}
+
+// One query. A table belongs to a vintage only when every row carries that
+// ingested_at. MIN and MAX disagree when the rows are mixed, and both are
+// null when the table is empty. A matching count is not that proof.
+async function tableVintage(env, table) {
+  assertSnapshotTable(table);
+  if (!(await tableExists(env, table))) return null;
+  const row = await env.DB.prepare(
+    `SELECT COUNT(*) AS n, MIN(ingested_at) AS min_at, MAX(ingested_at) AS max_at FROM ${table}`,
+  ).first();
+  const count = Number(row?.n ?? 0);
+  const minAt = row?.min_at == null ? null : String(row.min_at);
+  const maxAt = row?.max_at == null ? null : String(row.max_at);
+  const uniform = count > 0 && minAt !== null && minAt === maxAt;
+  return { count, ingested_at: uniform ? minAt : null, uniform };
+}
+
+function vintageMatches(vintage, ingestedAt, count) {
+  return Boolean(ingestedAt)
+    && Number.isInteger(count)
+    && count > 0
+    && Boolean(vintage?.uniform)
+    && vintage.ingested_at === ingestedAt
+    && vintage.count === count;
+}
+
+async function dropSnapshotIfExists(env, name) {
+  assertSnapshotTable(name);
+  if (!(await tableExists(env, name))) return;
+  await env.DB.prepare(`DROP TABLE ${name}`).run();
+}
+
+async function renameSnapshot(env, from, to) {
+  assertSnapshotTable(from);
+  assertSnapshotTable(to);
+  await env.DB.prepare(`ALTER TABLE ${from} RENAME TO ${to}`).run();
+}
+
+async function displaceServing(env, serving, displaced) {
+  if (!(await tableExists(env, serving))) return;
+  const vintage = await tableVintage(env, serving);
+  if (!vintage || vintage.count === 0) {
+    await dropSnapshotIfExists(env, serving);
+    return;
+  }
+  if (await tableExists(env, displaced)) {
+    const holding = await tableVintage(env, displaced);
+    if (holding && holding.count > 0) {
+      throw new Error(`cannot displace ${serving}; ${displaced} already holds rows`);
+    }
+    await dropSnapshotIfExists(env, displaced);
+  }
+  await renameSnapshot(env, serving, displaced);
+}
+
+// Put the parked snapshot back when the serving name is missing, empty,
+// mixed, or a different vintage. Leave a serving table that already matches
+// the parked vintage, and keep the parked copy until a verified publish
+// drops it.
+async function restorePreviousSnapshots(env) {
+  for (const pop of PASSPORT_POPULATIONS) {
+    try {
+      const prev = await tableVintage(env, pop.prev);
+      if (!prev?.uniform) continue;
+      const serving = await tableVintage(env, pop.serving);
+      if (serving?.uniform && serving.ingested_at === prev.ingested_at) continue;
+      if (serving) await displaceServing(env, pop.serving, pop.displaced);
+      if (!(await tableExists(env, pop.serving)) && await tableExists(env, pop.prev)) {
+        await renameSnapshot(env, pop.prev, pop.serving);
+      }
+      const restored = await tableVintage(env, pop.serving);
+      if (restored?.uniform && restored.ingested_at === prev.ingested_at) {
+        await dropSnapshotIfExists(env, pop.displaced);
+      }
+    } catch (error) {
+      console.error("passport serving restore failed:", pop.serving, String(error?.message || error));
+    }
+  }
+}
+
+async function countedStageCensus(state, env, table) {
+  if (!COUNTED_TABLES.has(table)) throw new Error(`unexpected passport table: ${table}`);
+  const row = await counted(state, () => env.DB.prepare(
+    `SELECT COUNT(*) AS n, MIN(ingested_at) AS min_at, MAX(ingested_at) AS max_at FROM ${table}`,
+  ).first(), 0);
+  const count = Number(row?.n ?? 0);
+  const minAt = row?.min_at == null ? null : String(row.min_at);
+  const maxAt = row?.max_at == null ? null : String(row.max_at);
+  return {
+    count,
+    ingested_at: count > 0 && minAt !== null && minAt === maxAt ? minAt : null,
+  };
+}
+
+async function ensureStageTables(env, state) {
+  await counted(state, () => env.DB.batch([
+    env.DB.prepare(CONTRACT_STAGE_SQL),
+    env.DB.prepare(RFX_STAGE_SQL),
+  ]), 0);
+}
+
+async function clearStage(env, state) {
+  await counted(
+    state,
+    () => env.DB.prepare("DELETE FROM passport_contracts_stage").run(),
+    PASSPORT_COMMIT_RESERVE,
+  );
+  await counted(
+    state,
+    () => env.DB.prepare("DELETE FROM passport_rfx_stage").run(),
+    PASSPORT_COMMIT_RESERVE,
+  );
+}
+
+async function discardStage(env) {
+  try {
+    await env.DB.batch([
+      env.DB.prepare("DELETE FROM passport_contracts_stage"),
+      env.DB.prepare("DELETE FROM passport_rfx_stage"),
+    ]);
+  } catch (error) {
+    console.error("passport stage discard failed:", String(error?.message || error));
+  }
+}
+
+function contractStageInsert(env, row, ingestedAt) {
+  return env.DB.prepare(
+    `INSERT OR REPLACE INTO passport_contracts_stage
+      (epin, epin_norm, ctr_id, contract_id, title, agency, vendor, status,
+       procurement_method, contract_type, award_amount, current_amount, encumbered_amount, paid_amount,
+       start_date, end_date, registration_date, payload, ingested_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+  ).bind(
+    row.epin,
+    row.epin_norm,
+    row.ctr_id || row.epin_norm,
+    row.contract_id,
+    row.title,
+    row.agency,
+    row.vendor,
+    row.status,
+    row.procurement_method,
+    row.contract_type,
+    row.award_amount,
+    row.current_amount,
+    row.encumbered_amount,
+    row.paid_amount,
+    row.start_date,
+    row.end_date,
+    row.registration_date,
+    JSON.stringify(row),
+    ingestedAt,
+  );
+}
+
+function rfxStageInsert(env, row, ingestedAt) {
+  return env.DB.prepare(
+    `INSERT OR REPLACE INTO passport_rfx_stage
+      (epin, epin_norm, rfp_id, procurement_name, agency, rfx_status,
+       release_date, due_date, procurement_method, main_commodity, industry,
+       payload, ingested_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+  ).bind(
+    row.epin,
+    row.epin_norm,
+    row.rfp_id || row.epin_norm,
+    row.procurement_name,
+    row.agency,
+    row.rfx_status,
+    row.release_date,
+    row.due_date,
+    row.procurement_method,
+    row.main_commodity,
+    row.industry,
+    JSON.stringify(row),
+    ingestedAt,
+  );
+}
+
+async function writeStageChunks(env, state, rows, signal, insertFor) {
+  for (let i = 0; i < rows.length; i += PASSPORT_WRITE_BATCH) {
+    if (signal?.aborted) throw deadlineError();
+    const chunk = rows.slice(i, i + PASSPORT_WRITE_BATCH);
+    await counted(
+      state,
+      () => env.DB.batch(chunk.map((row) => insertFor(row))),
+      PASSPORT_COMMIT_RESERVE,
+    );
+  }
+}
+
+async function cleanupPublishedTables(env, state = null) {
+  const run = () => env.DB.batch([
+    env.DB.prepare("DROP TABLE IF EXISTS passport_contracts_prev"),
+    env.DB.prepare("DROP TABLE IF EXISTS passport_rfx_prev"),
+    env.DB.prepare(
+      "CREATE INDEX IF NOT EXISTS idx_passport_contracts_epin ON passport_contracts(epin_norm)",
+    ),
+    env.DB.prepare(
+      "CREATE INDEX IF NOT EXISTS idx_passport_contracts_status ON passport_contracts(status)",
+    ),
+    env.DB.prepare(
+      "CREATE INDEX IF NOT EXISTS idx_passport_rfx_epin ON passport_rfx(epin_norm)",
+    ),
+    env.DB.prepare(CONTRACT_STAGE_SQL),
+    env.DB.prepare(RFX_STAGE_SQL),
+  ]);
+  if (state) await counted(state, run, 0);
+  else await run();
+}
+
+async function publishStaged(env, state, spec) {
+  const stagedContracts = await countedStageCensus(state, env, "passport_contracts_stage");
+  const stagedRfx = await countedStageCensus(state, env, "passport_rfx_stage");
+  if (
+    stagedContracts.count !== spec.contracts.length
+    || stagedRfx.count !== spec.rfx.length
+    || stagedContracts.ingested_at !== spec.ingestedAt
+    || stagedRfx.ingested_at !== spec.ingestedAt
+  ) {
+    const error = new Error("staged rows do not match the parsed snapshot vintage");
+    error.code = "PASSPORT_STAGE_MISMATCH";
+    error.staged_contracts = stagedContracts.count;
+    error.staged_rfx = stagedRfx.count;
+    throw error;
+  }
+  const lastModified = JSON.stringify(spec.lastModified || {});
+  const coverage = JSON.stringify(spec.categoryCoverage || {});
+  // The rename that frees a table name has to commit before the statement that
+  // reuses that name is prepared. One batch cannot prepare both.
+  await counted(state, () => env.DB.batch([
+    metaStmt(env, "publish_phase", "renamed"),
+    metaStmt(env, "staged_contract_rows", spec.contracts.length),
+    metaStmt(env, "staged_rfx_rows", spec.rfx.length),
+    metaStmt(env, "staged_contract_rows_parsed", spec.parsedContracts),
+    metaStmt(env, "staged_rfx_rows_parsed", spec.parsedRfx),
+    metaStmt(env, "staged_ingested_at", spec.ingestedAt),
+    metaStmt(env, "staged_last_modified", lastModified),
+  ]), 0);
+  await counted(state, () => env.DB.batch([
+    env.DB.prepare("ALTER TABLE passport_contracts RENAME TO passport_contracts_prev"),
+    env.DB.prepare("ALTER TABLE passport_rfx RENAME TO passport_rfx_prev"),
+  ]), 0);
+  const queriesAfterPublish = state.spent + 1;
+  await counted(state, () => env.DB.batch([
+    env.DB.prepare("ALTER TABLE passport_contracts_stage RENAME TO passport_contracts"),
+    env.DB.prepare("ALTER TABLE passport_rfx_stage RENAME TO passport_rfx"),
+    metaStmt(env, "ingested_at", spec.ingestedAt),
+    metaStmt(env, "contract_rows", spec.contracts.length),
+    metaStmt(env, "rfx_rows", spec.rfx.length),
+    metaStmt(env, "contract_rows_parsed", spec.parsedContracts),
+    metaStmt(env, "rfx_rows_parsed", spec.parsedRfx),
+    metaStmt(env, "last_modified", lastModified),
+    metaStmt(env, "last_attempt_at", spec.ingestedAt),
+    metaStmt(env, "last_ok", "true"),
+    metaStmt(env, "last_error", ""),
+    metaStmt(env, "last_error_detail", ""),
+    metaStmt(env, "publish_phase", "complete"),
+    metaStmt(env, "dual_write_contracts", "0"),
+    metaStmt(env, "dual_write_rfx", "0"),
+    metaStmt(env, "dual_write_errors", "0"),
+    metaStmt(env, "rfx_category_coverage", coverage),
+    metaStmt(env, "queries_spent", queriesAfterPublish),
+  ]), 0);
+}
+
+async function restoreParkedServing(env) {
+  await restorePreviousSnapshots(env);
+}
+
+function publishFailureReason(error, signal) {
+  if (
+    signal?.aborted
+    || error?.code === "PASSPORT_DEADLINE"
+    || error?.name === "AbortError"
+  ) {
+    return "scheduled-step-deadline";
+  }
+  if (error?.code === "PASSPORT_QUERY_BUDGET") return "invocation-query-budget";
+  if (error?.code === "PASSPORT_STAGE_MISMATCH") return "stage-count-mismatch";
+  if (error?.code === "PASSPORT_ROW_TOO_LARGE") return error.reason || "contracts-row-too-large";
+  return "publish-failed";
+}
+
+/**
+ * Stage one parsed snapshot and swap it into the serving tables only when the
+ * staged rows match the parsed snapshot's count and ingested_at. Parking the
+ * previous tables and promoting the stage are separate batches, because the
+ * promoted name cannot be prepared while it still exists. A failed batch rolls
+ * back inside D1. An isolate kill between those batches leaves the previous
+ * rows under *_prev. The next run promotes the stage only when both tables
+ * belong to the staged vintage; otherwise it restores the parked snapshot.
+ * It does not delete the last good copy first, and it does not treat a
+ * same-count copy of an older snapshot as fresh.
+ */
+export async function publishPassportSnapshot(env, spec = {}) {
+  if (!env?.DB) return { ok: false, reason: "no-db" };
+  const signal = spec.signal;
+  const state = {
+    spent: 0,
+    budget: spec.queryBudget ?? PASSPORT_INVOCATION_QUERY_BUDGET,
+  };
+  const contractRows = dedupePassportRows(spec.contracts, "ctr_id");
+  const rfxRows = dedupePassportRows(spec.rfx, "rfp_id");
+  try {
+    if (signal?.aborted) throw deadlineError();
+    if (contractRows.some(payloadTooLarge)) {
+      const error = new Error("contract row exceeds the statement payload ceiling");
+      error.code = "PASSPORT_ROW_TOO_LARGE";
+      error.reason = "contracts-row-too-large";
+      throw error;
+    }
+    if (rfxRows.some(payloadTooLarge)) {
+      const error = new Error("RFx row exceeds the statement payload ceiling");
+      error.code = "PASSPORT_ROW_TOO_LARGE";
+      error.reason = "rfx-row-too-large";
+      throw error;
+    }
+    if (!contractRows.length || !rfxRows.length) {
+      const error = new Error("refusing to publish an empty PASSPort snapshot");
+      error.code = "PASSPORT_EMPTY";
+      throw error;
+    }
+    await ensureStageTables(env, state);
+    await clearStage(env, state);
+    await writeStageChunks(
+      env,
+      state,
+      contractRows,
+      signal,
+      (row) => contractStageInsert(env, row, spec.ingestedAt),
+    );
+    await writeStageChunks(
+      env,
+      state,
+      rfxRows,
+      signal,
+      (row) => rfxStageInsert(env, row, spec.ingestedAt),
+    );
+    if (signal?.aborted) throw deadlineError();
+    await publishStaged(env, state, {
+      ...spec,
+      contracts: contractRows,
+      rfx: rfxRows,
+    });
+    try {
+      await cleanupPublishedTables(env, state);
+    } catch (error) {
+      console.error("passport publish cleanup failed:", String(error?.message || error));
+    }
+    return {
+      ok: true,
+      queries_spent: state.spent,
+      contracts: contractRows.length,
+      rfx: rfxRows.length,
+    };
+  } catch (error) {
+    const reason = publishFailureReason(error, signal);
+    await restoreParkedServing(env);
+    await discardStage(env);
+    await recordPassportIngestFailure(env, reason, {
+      phase: "stage",
+      message: String(error?.message || error),
+      expected_contracts: contractRows.length,
+      expected_rfx: rfxRows.length,
+      parsed_contracts: spec.parsedContracts ?? null,
+      parsed_rfx: spec.parsedRfx ?? null,
+      queries_spent: state.spent,
+      query_budget: state.budget,
+      staged_contracts: error?.staged_contracts ?? null,
+      staged_rfx: error?.staged_rfx ?? null,
+    });
+    return { ok: false, reason, queries_spent: state.spent };
+  }
+}
+
+async function repairRenamedPublish(env) {
+  const contractsPrev = await tableExists(env, "passport_contracts_prev");
+  const rfxPrev = await tableExists(env, "passport_rfx_prev");
+  if (!contractsPrev && !rfxPrev) return null;
+
+  const meta = await readPassportMetaDirect(env);
+  const stagedAt = String(meta.staged_ingested_at || "");
+  const expected = new Map(PASSPORT_POPULATIONS.map((pop) => {
+    const count = Number(meta[pop.countKey]);
+    return [pop.serving, count];
+  }));
+
+  // Read the vintage before moving names. Promote a stage only when BOTH
+  // populations can be shown to be the staged snapshot. A count match against
+  // the previous rows is not that proof.
+  const placement = new Map();
+  for (const pop of PASSPORT_POPULATIONS) {
+    const want = expected.get(pop.serving);
+    const serving = await tableVintage(env, pop.serving);
+    const stage = await tableVintage(env, pop.stage);
+    if (vintageMatches(serving, stagedAt, want)) placement.set(pop.serving, "serving");
+    else if (vintageMatches(stage, stagedAt, want)) placement.set(pop.serving, "stage");
+    else placement.set(pop.serving, null);
+  }
+
+  if (PASSPORT_POPULATIONS.every((pop) => placement.get(pop.serving))) {
+    try {
+      for (const pop of PASSPORT_POPULATIONS) {
+        if (placement.get(pop.serving) !== "stage") continue;
+        await displaceServing(env, pop.serving, pop.displaced);
+        if (await tableExists(env, pop.serving)) {
+          throw new Error(`serving name still occupied: ${pop.serving}`);
+        }
+        await renameSnapshot(env, pop.stage, pop.serving);
+      }
+      const verified = [];
+      for (const pop of PASSPORT_POPULATIONS) {
+        verified.push(await tableVintage(env, pop.serving));
+      }
+      const ok = PASSPORT_POPULATIONS.every((pop, index) => (
+        vintageMatches(verified[index], stagedAt, expected.get(pop.serving))
+      ));
+      if (ok) {
+        const contractCount = expected.get("passport_contracts");
+        const rfxCount = expected.get("passport_rfx");
+        await writePassportMeta(env, [
+          ["ingested_at", stagedAt],
+          ["contract_rows", String(contractCount)],
+          ["rfx_rows", String(rfxCount)],
+          ["contract_rows_parsed", String(meta[PASSPORT_POPULATIONS[0].parsedKey] || contractCount)],
+          ["rfx_rows_parsed", String(meta[PASSPORT_POPULATIONS[1].parsedKey] || rfxCount)],
+          ["last_modified", meta.staged_last_modified || ""],
+          ["last_attempt_at", stagedAt],
+          ["last_ok", "true"],
+          ["last_error", ""],
+          ["last_error_detail", ""],
+          ["publish_phase", "complete"],
+        ]);
+        try {
+          await cleanupPublishedTables(env);
+          await dropSnapshotIfExists(env, "passport_contracts_displaced");
+          await dropSnapshotIfExists(env, "passport_rfx_displaced");
+        } catch (error) {
+          console.error("passport publish cleanup failed:", String(error?.message || error));
+        }
+        let lastModified = null;
+        try {
+          lastModified = JSON.parse(meta.staged_last_modified || "null");
+        } catch {
+          lastModified = null;
+        }
+        return {
+          ok: true,
+          repaired: true,
+          contracts: contractCount,
+          rfx: rfxCount,
+          ingested_at: stagedAt,
+          last_modified: lastModified,
+        };
+      }
+    } catch (error) {
+      console.error("passport staged promote failed:", String(error?.message || error));
+    }
+  }
+
+  await restorePreviousSnapshots(env);
+  const contractsNow = await tableVintage(env, "passport_contracts");
+  const rfxNow = await tableVintage(env, "passport_rfx");
+  await recordPassportIngestFailure(env, "publish-incomplete", {
+    phase: meta.publish_phase || null,
+    staged_ingested_at: stagedAt || null,
+    staged_contract_rows: meta.staged_contract_rows || null,
+    staged_rfx_rows: meta.staged_rfx_rows || null,
+    serving_contracts: contractsNow?.count ?? null,
+    serving_rfx: rfxNow?.count ?? null,
+    serving_contracts_ingested_at: contractsNow?.ingested_at ?? null,
+    serving_rfx_ingested_at: rfxNow?.ingested_at ?? null,
+    contracts_prev: contractsPrev,
+    rfx_prev: rfxPrev,
+    restored: "prev",
+  });
+  const prevLeft = (
+    await tableExists(env, "passport_contracts_prev")
+    || await tableExists(env, "passport_rfx_prev")
+  );
+  if (!prevLeft) {
+    try {
+      await writePassportMeta(env, [["publish_phase", "restored"]]);
+    } catch (error) {
+      console.error("passport restore phase failed:", String(error?.message || error));
+    }
+  }
+  return { ok: false, reason: "publish-incomplete" };
+}
+
+async function readPassportMetaDirect(env) {
+  const result = await env.DB.prepare("SELECT key, value FROM passport_ingest_meta").all();
+  const rows = result?.results || result || [];
+  const meta = { ok: true };
+  for (const row of rows) {
+    if (row?.key) meta[row.key] = row.value;
+  }
+  return meta;
+}
+
+async function recordFetchFailure(env, reason, extra) {
+  await recordPassportIngestFailure(env, reason, extra);
+  const dual_write_backfill = await backfillPassportSourceRecordsFromProduct(env).catch(() => null);
+  return { ok: false, reason, dual_write_backfill };
+}
+
+export async function ingestPassportPublic(env, opts = {}) {
   if (!env.DB) return { ok: false, reason: "no-db" };
 
-  // Ensure tables exist before DELETE/INSERT (missed remote migration → empty error storm).
+  // Finish or restore a parked rename before schema ensure. Ensure creates a
+  // missing serving table, which would hide the parked copy behind an empty one.
+  const repaired = await repairRenamedPublish(env);
+  if (repaired) return repaired;
+
+  // Ensure tables exist before any read or stage write. A missed migration must
+  // not turn into a delete of the last good serving rows.
   try {
     await ensurePassportSchema(env);
   } catch (e) {
@@ -339,173 +1066,72 @@ export async function ingestPassportPublic(env) {
     return { ok: false, reason: "schema-ensure-failed" };
   }
 
+  if (opts.signal?.aborted) {
+    await recordPassportIngestFailure(env, "scheduled-step-deadline", { phase: "before-fetch" });
+    return { ok: false, reason: "scheduled-step-deadline" };
+  }
+
   let ctrRes;
   let rfxRes;
   try {
     [ctrRes, rfxRes] = await Promise.all([
-      fetch(CONTRACT_DATA_URL, { redirect: "follow", headers: PASSPORT_FETCH_HEADERS }),
-      fetch(RFX_DATA_URL, { redirect: "follow", headers: PASSPORT_FETCH_HEADERS }),
+      fetch(CONTRACT_DATA_URL, { redirect: "follow", headers: PASSPORT_FETCH_HEADERS, signal: opts.signal }),
+      fetch(RFX_DATA_URL, { redirect: "follow", headers: PASSPORT_FETCH_HEADERS, signal: opts.signal }),
     ]);
   } catch (e) {
-    const reason = "fetch-threw";
-    await recordPassportIngestFailure(env, reason, { message: String(e?.message || e) });
-    const dual_write_backfill = await backfillPassportSourceRecordsFromProduct(env).catch(() => null);
-    return { ok: false, reason, dual_write_backfill };
+    if (opts.signal?.aborted || e?.name === "AbortError") {
+      await recordPassportIngestFailure(env, "scheduled-step-deadline", {
+        phase: "fetch",
+        message: String(e?.message || e),
+      });
+      return { ok: false, reason: "scheduled-step-deadline" };
+    }
+    return recordFetchFailure(env, "fetch-threw", { message: String(e?.message || e) });
   }
 
-  if (!ctrRes.ok) {
-    const reason = `contracts-http-${ctrRes.status}`;
-    await recordPassportIngestFailure(env, reason);
-    const dual_write_backfill = await backfillPassportSourceRecordsFromProduct(env).catch(() => null);
-    return { ok: false, reason, dual_write_backfill };
-  }
-  if (!rfxRes.ok) {
-    const reason = `rfx-http-${rfxRes.status}`;
-    await recordPassportIngestFailure(env, reason);
-    const dual_write_backfill = await backfillPassportSourceRecordsFromProduct(env).catch(() => null);
-    return { ok: false, reason, dual_write_backfill };
-  }
+  if (!ctrRes.ok) return recordFetchFailure(env, `contracts-http-${ctrRes.status}`);
+  if (!rfxRes.ok) return recordFetchFailure(env, `rfx-http-${rfxRes.status}`);
 
   const [ctrText, rfxText] = await Promise.all([ctrRes.text(), rfxRes.text()]);
   const ctrBodyErr = classifyPassportDumpBody(ctrText, "contracts");
   if (ctrBodyErr) {
-    await recordPassportIngestFailure(env, ctrBodyErr, {
+    return recordFetchFailure(env, ctrBodyErr, {
       content_type: ctrRes.headers.get("content-type"),
       body_prefix: String(ctrText || "").slice(0, 80),
     });
-    const dual_write_backfill = await backfillPassportSourceRecordsFromProduct(env).catch(() => null);
-    return { ok: false, reason: ctrBodyErr, dual_write_backfill };
   }
   const rfxBodyErr = classifyPassportDumpBody(rfxText, "rfx");
   if (rfxBodyErr) {
-    await recordPassportIngestFailure(env, rfxBodyErr, {
+    return recordFetchFailure(env, rfxBodyErr, {
       content_type: rfxRes.headers.get("content-type"),
       body_prefix: String(rfxText || "").slice(0, 80),
     });
-    const dual_write_backfill = await backfillPassportSourceRecordsFromProduct(env).catch(() => null);
-    return { ok: false, reason: rfxBodyErr, dual_write_backfill };
   }
 
-  const contracts = parseContractsDump(ctrText);
-  const rfx = parseRfxDump(rfxText);
-  if (!contracts.length) {
-    await recordPassportIngestFailure(env, "contracts-empty");
-    const dual_write_backfill = await backfillPassportSourceRecordsFromProduct(env).catch(() => null);
-    return { ok: false, reason: "contracts-empty", dual_write_backfill };
+  const parsedContracts = parseContractsDump(ctrText);
+  const parsedRfx = parseRfxDump(rfxText);
+  const contracts = dedupePassportRows(parsedContracts, "ctr_id");
+  const rfx = dedupePassportRows(parsedRfx, "rfp_id");
+  if (!contracts.length) return recordFetchFailure(env, "contracts-empty");
+  if (!rfx.length) return recordFetchFailure(env, "rfx-empty");
+  if (contracts.some(payloadTooLarge)) {
+    await recordPassportIngestFailure(env, "contracts-row-too-large", {
+      payload_max_bytes: PASSPORT_PAYLOAD_MAX_BYTES,
+    });
+    return { ok: false, reason: "contracts-row-too-large" };
   }
-  if (!rfx.length) {
-    await recordPassportIngestFailure(env, "rfx-empty");
-    const dual_write_backfill = await backfillPassportSourceRecordsFromProduct(env).catch(() => null);
-    return { ok: false, reason: "rfx-empty", dual_write_backfill };
+  if (rfx.some(payloadTooLarge)) {
+    await recordPassportIngestFailure(env, "rfx-row-too-large", {
+      payload_max_bytes: PASSPORT_PAYLOAD_MAX_BYTES,
+    });
+    return { ok: false, reason: "rfx-row-too-large" };
   }
 
-  const ingestedAt = new Date().toISOString();
-  const sourceRecordInsert = sourceRecordInsertOrNull(env);
+  const ingestedAt = opts.now ? new Date(opts.now).toISOString() : new Date().toISOString();
   const lastModified = {
     contracts: ctrRes.headers.get("last-modified") || null,
     rfx: rfxRes.headers.get("last-modified") || null,
   };
-
-  let dualWriteContracts = 0;
-  let dualWriteRfx = 0;
-  let dualWriteErrors = 0;
-
-  // Only wipe product tables after dumps parse non-empty — never leave a silent empty hole.
-  await env.DB.prepare("DELETE FROM passport_contracts").run();
-  await env.DB.prepare("DELETE FROM passport_rfx").run();
-
-  for (let i = 0; i < contracts.length; i += BATCH) {
-    const chunk = contracts.slice(i, i + BATCH);
-    const stmts = chunk.map((c) =>
-      env.DB.prepare(
-        `INSERT OR REPLACE INTO passport_contracts
-          (epin, epin_norm, ctr_id, contract_id, title, agency, vendor, status,
-           procurement_method, contract_type, award_amount, current_amount, encumbered_amount, paid_amount,
-           start_date, end_date, registration_date, payload, ingested_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      ).bind(
-        c.epin,
-        c.epin_norm,
-        c.ctr_id || c.epin_norm,
-        c.contract_id,
-        c.title,
-        c.agency,
-        c.vendor,
-        c.status,
-        c.procurement_method,
-        c.contract_type,
-        c.award_amount,
-        c.current_amount,
-        c.encumbered_amount,
-        c.paid_amount,
-        c.start_date,
-        c.end_date,
-        c.registration_date,
-        JSON.stringify(c),
-        ingestedAt,
-      ),
-    );
-    await env.DB.batch(stmts);
-    if (sourceRecordInsert) {
-      try {
-        dualWriteContracts += await dualWriteChunkWithEnv(
-          env,
-          sourceRecordInsert,
-          "passport_public_contracts",
-          "contract",
-          chunk,
-          ingestedAt,
-        );
-      } catch (e) {
-        dualWriteErrors += 1;
-        console.error("passport contracts dual-write failed:", String(e?.message || e));
-      }
-    }
-  }
-
-  for (let i = 0; i < rfx.length; i += BATCH) {
-    const chunk = rfx.slice(i, i + BATCH);
-    const stmts = chunk.map((r) =>
-      env.DB.prepare(
-        `INSERT OR REPLACE INTO passport_rfx
-          (epin, epin_norm, rfp_id, procurement_name, agency, rfx_status,
-           release_date, due_date, procurement_method, main_commodity, industry,
-           payload, ingested_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      ).bind(
-        r.epin,
-        r.epin_norm,
-        r.rfp_id || r.epin_norm,
-        r.procurement_name,
-        r.agency,
-        r.rfx_status,
-        r.release_date,
-        r.due_date,
-        r.procurement_method,
-        r.main_commodity,
-        r.industry,
-        JSON.stringify(r),
-        ingestedAt,
-      ),
-    );
-    await env.DB.batch(stmts);
-    if (sourceRecordInsert) {
-      try {
-        dualWriteRfx += await dualWriteChunkWithEnv(
-          env,
-          sourceRecordInsert,
-          "passport_public_rfx",
-          "rfx",
-          chunk,
-          ingestedAt,
-        );
-      } catch (e) {
-        dualWriteErrors += 1;
-        console.error("passport rfx dual-write failed:", String(e?.message || e));
-      }
-    }
-  }
-
   // Category coverage for this population (exact L3 label match). Advisory: a coverage
   // failure is recorded, never a reason to fail the RFx materialization itself.
   let categoryCoverage;
@@ -515,32 +1141,65 @@ export async function ingestPassportPublic(env) {
     categoryCoverage = { measured_at: ingestedAt, state: "error", error: String(e?.message || e) };
   }
 
-  await writePassportMeta(env, [
-    ["ingested_at", ingestedAt],
-    ["contract_rows", String(contracts.length)],
-    ["rfx_rows", String(rfx.length)],
-    ["last_modified", JSON.stringify(lastModified)],
-    ["last_attempt_at", ingestedAt],
-    ["last_ok", "true"],
-    ["last_error", ""],
-    ["dual_write_contracts", String(dualWriteContracts)],
-    ["dual_write_rfx", String(dualWriteRfx)],
-    ["dual_write_errors", String(dualWriteErrors)],
-    ["rfx_category_coverage", JSON.stringify(categoryCoverage)],
-  ]);
+  const published = await publishPassportSnapshot(env, {
+    contracts,
+    rfx,
+    parsedContracts: parsedContracts.length,
+    parsedRfx: parsedRfx.length,
+    ingestedAt,
+    lastModified,
+    signal: opts.signal,
+    queryBudget: opts.queryBudget,
+    categoryCoverage,
+  });
+  if (!published.ok) return published;
+
+  const sourceRecordInsert = sourceRecordInsertOrNull(env);
+  let dualWriteContracts = 0;
+  let dualWriteRfx = 0;
+  let dualWriteErrors = 0;
+  let dualWriteStopped = false;
+  async function dualWritePopulation(rows, system, kind) {
+    if (!sourceRecordInsert || dualWriteStopped) return 0;
+    let written = 0;
+    for (let i = 0; i < rows.length; i += PASSPORT_WRITE_BATCH) {
+      if (dualWriteStopped) break;
+      const chunk = rows.slice(i, i + PASSPORT_WRITE_BATCH);
+      try {
+        written += await dualWriteChunkWithEnv(env, sourceRecordInsert, system, kind, chunk, ingestedAt);
+      } catch (e) {
+        dualWriteErrors += 1;
+        console.error(`passport ${kind} dual-write failed:`, String(e?.message || e));
+        if (/too many api requests|query budget/i.test(String(e?.message || e))) dualWriteStopped = true;
+      }
+    }
+    return written;
+  }
+  dualWriteContracts = await dualWritePopulation(contracts, "passport_public_contracts", "contract");
+  dualWriteRfx = await dualWritePopulation(rfx, "passport_public_rfx", "rfx");
 
   // Dual-write enabled but wrote nothing while product has rows — recover from product payloads.
+  // A budget stop is not retried here; discovery completion does not wait on observations.
   if (
-    sourceRecordDualWriteEnabled(env, PASSPORT_SOURCE_RECORD_DUAL_WRITE_FLAG)
+    !dualWriteStopped
+    && sourceRecordDualWriteEnabled(env, PASSPORT_SOURCE_RECORD_DUAL_WRITE_FLAG)
     && dualWriteContracts === 0
     && dualWriteRfx === 0
-    && (contracts.length > 0 || rfx.length > 0)
   ) {
     const bf = await backfillPassportSourceRecordsFromProduct(env, { ingestedAt }).catch(() => null);
     if (bf?.ok) {
       dualWriteContracts = bf.contracts;
       dualWriteRfx = bf.rfx;
     }
+  }
+  try {
+    await writePassportMeta(env, [
+      ["dual_write_contracts", String(dualWriteContracts)],
+      ["dual_write_rfx", String(dualWriteRfx)],
+      ["dual_write_errors", String(dualWriteErrors)],
+    ]);
+  } catch (e) {
+    console.error("passport dual-write meta failed:", String(e?.message || e));
   }
 
   return {
@@ -550,6 +1209,7 @@ export async function ingestPassportPublic(env) {
     ingested_at: ingestedAt,
     last_modified: lastModified,
     rfx_category_coverage: categoryCoverage,
+    queries_spent: published.queries_spent,
     dual_write: {
       contracts: dualWriteContracts,
       rfx: dualWriteRfx,

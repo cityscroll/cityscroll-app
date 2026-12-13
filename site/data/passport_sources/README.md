@@ -18,8 +18,12 @@ There is no dedicated Socrata dataset for these tables. The static `dataJs` dump
 2. Lifecycle compute: Checkbook first, then `enrichLifecycleWithPassport` via strict EPIN↔PIN join
 3. Browser: only `GET /contract-lifecycle` (precompute-first; no live PASSPort fetch)
 
-Failed cron attempts leave `passport_ingest_meta.last_error` / `last_attempt_at` without
-clearing the last good `ingested_at`. Operator rebuild: `POST /admin/passport-ingest`.
+Failed cron attempts leave the previous product rows and the last good `ingested_at`
+in place. The daily job replaces the serving tables only after a staged snapshot
+matches the parsed dump. A parked rename is finished only when both serving tables
+carry that snapshot's `ingested_at`; a same-count copy of an older snapshot is not
+labeled fresh. A recorded failure sets `last_error` / `last_attempt_at` without
+clearing that `ingested_at`. Operator rebuild: `POST /admin/passport-ingest`.
 Host-side reseed: `node tools/passport_remote_reseed.mjs`.
 
 ## Join
