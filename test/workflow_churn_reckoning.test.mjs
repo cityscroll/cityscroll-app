@@ -30,7 +30,12 @@ test("near-you synthetic probe does not start a second CI run for its aggregate 
   assert.match(pullRequest, /paths-ignore:[\s\S]*site\/changelog-data\.json/);
   assert.doesNotMatch(pullRequest, /docs\//);
   assert.match(pullRequest, /merge_group:/);
-  assert.match(ci, /name: Retained browser journeys\n    if: always\(\) && github\.event_name != 'merge_group'/);
+  // The shared read-model job may sit in `needs` between the public name and
+  // the merge-group skip. The skip itself stays on this always-on PR job.
+  const retainedJourneys = ci.match(
+    /name: Retained browser journeys\n(?:    needs:.*\n)?    if: always\(\) && github\.event_name != 'merge_group'/,
+  );
+  assert.ok(retainedJourneys, "retained browser journeys keep the merge-group skip");
   assert.match(ci, /name: Functional browser tests/);
 
   // An unchanged aggregate records changed=false and never reaches the pull
