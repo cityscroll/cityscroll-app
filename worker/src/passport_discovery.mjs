@@ -32,11 +32,26 @@ const EXCLUDED_KEYS = [
   "budget",
 ];
 
+// Same trim and case fold as classifyRow: only an exact "released" token can be
+// confirmed open. ASCII whitespace plus NBSP is stripped before the comparison.
+// The predicate runs before ORDER BY and LIMIT so a low-EPIN crowd of other
+// statuses cannot fill the candidate window. Exclusion counts below describe
+// only that admitted window. Rows with any other status are not read and are
+// not reported as excluded. excluded.budget is the released rows past the cap;
+// those rows are unscanned, not classified. Notice joins use the admitted
+// EPINs only. The count is one aggregate, and the list read stays inside the
+// row cap. Both queries project the discovery columns only.
+const RELEASED_STATUS_TRIM = "char(9)||char(10)||char(11)||char(12)||char(13)||char(32)||char(160)";
+const RELEASED_STATUS_PREDICATE = `LOWER(TRIM(rfx_status, ${RELEASED_STATUS_TRIM})) = 'released'`;
 const RFX_LIST_SQL = `SELECT epin, epin_norm, rfp_id, procurement_name, agency, rfx_status,
        release_date, due_date, procurement_method, main_commodity
   FROM passport_rfx
+ WHERE ${RELEASED_STATUS_PREDICATE}
  ORDER BY epin_norm, rfp_id
  LIMIT ?`;
+const RFX_RELEASED_COUNT_SQL = `SELECT COUNT(*) AS n
+  FROM passport_rfx
+ WHERE ${RELEASED_STATUS_PREDICATE}`;
 
 function emptyExcluded() {
   return Object.fromEntries(EXCLUDED_KEYS.map((key) => [key, 0]));
@@ -348,9 +363,19 @@ export function buildPassportDiscovery(input = {}) {
     || String(left.rfp_id || "").localeCompare(String(right.rfp_id || ""))
   ));
   let scan = ordered;
+  let dropped = 0;
   if (ordered.length > rowBudget) {
-    excluded.budget = ordered.length - rowBudget;
+    dropped = ordered.length - rowBudget;
     scan = ordered.slice(0, rowBudget);
+  }
+  // A caller that already applied the released predicate reports the rows it
+  // did not fetch. That remainder is the unscanned released population, not
+  // a one-row probe standing in for the count.
+  const explicitUnscanned = input.releasedUnscanned;
+  if (Number.isInteger(explicitUnscanned) && explicitUnscanned >= 0) {
+    excluded.budget = explicitUnscanned;
+  } else {
+    excluded.budget = dropped;
   }
   const matched = matchedEpins(scan, input.notices || []);
   const confirmed = [];
@@ -433,16 +458,24 @@ export async function readPassportDiscovery(env, opts = {}) {
   }
   const rowBudget = opts.rowBudget ?? PASSPORT_DISCOVERY_ROW_BUDGET;
   let rfxRows;
+  let releasedCount;
   try {
-    rfxRows = await env.DB.prepare(RFX_LIST_SQL).bind(rowBudget + 1).all();
+    const counted = await env.DB.prepare(RFX_RELEASED_COUNT_SQL).all();
+    releasedCount = Number(counted?.results?.[0]?.n);
+    if (!Number.isInteger(releasedCount) || releasedCount < 0) {
+      throw new Error("released count");
+    }
+    rfxRows = await env.DB.prepare(RFX_LIST_SQL).bind(rowBudget).all();
   } catch {
     return {
       ok: true,
       body: responseBody({ now, meta, status: "unavailable", completed: false, limit }),
     };
   }
+  const fetched = rfxRows?.results || [];
+  const scanned = fetched.length > rowBudget ? fetched.slice(0, rowBudget) : fetched;
   return buildPassportDiscovery({
-    rows: rfxRows?.results || [],
+    rows: scanned,
     notices: (noticeRows?.results || []).map((row) => row.pin).filter(Boolean),
     meta,
     now,
@@ -450,6 +483,7 @@ export async function readPassportDiscovery(env, opts = {}) {
     cursor: opts.cursor,
     byteBudget: opts.byteBudget,
     rowBudget,
+    releasedUnscanned: Math.max(0, releasedCount - scanned.length),
     noticesAvailable: true,
   });
 }
