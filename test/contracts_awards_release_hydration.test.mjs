@@ -318,4 +318,8 @@ test("the shared procurement read model is rebuilt only after the pin is restore
   assertPinBefore(prep, "hydrate_contracts_awards_release.mjs", "build_shared_procurement_read_model.mjs", "prepare_functional_site");
   const flywheel = readFileSync(join(REPO, ".github/workflows/multi-flywheel.yml"), "utf8");
   assertPinBefore(flywheel, "hydrate_contracts_awards_release.mjs", "node --test", "multi-flywheel");
+
+  const ci = readFileSync(join(REPO, ".github/workflows/ci.yml"), "utf8");
+  const functional = ci.slice(ci.indexOf("  required-functional-shard:"), ci.indexOf("  required-functional:"));
+  assert.match(functional, /matrix\.shard == 'procurement-history' \|\| matrix\.shard == 'near-search'/);
 });
