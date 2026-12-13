@@ -5266,7 +5266,8 @@
       "last_known_good_behavior": "Retain the last verified obligations projection within its hard age and disclose degraded freshness.",
       "resident_stale_behavior": "Withhold current-obligation claims when the projection exceeds its hard age.",
       "resident_unavailable_behavior": "Show statutory-obligation coverage as unavailable; never report zero obligations from missing data.",
-      "production_evidence_field": "first_class.agency_obligations"
+      "production_evidence_field": "first_class.agency_obligations",
+      "freshness_source": "served_release"
     },
     {
       "id": "contracts-registered",
@@ -5421,7 +5422,8 @@
       "last_known_good_behavior": "Retain the last reviewed committee graph within its hard age and disclose the held or degraded join state.",
       "resident_stale_behavior": "Withhold current committee-membership claims when the graph exceeds its hard age.",
       "resident_unavailable_behavior": "Show committee relationships as unavailable; never imply that committees have no members.",
-      "production_evidence_field": "first_class.committee_graph"
+      "production_evidence_field": "first_class.committee_graph",
+      "freshness_source": "served_release"
     },
     {
       "id": "community-board-geography",
@@ -6714,7 +6716,8 @@
       "last_known_good_behavior": "Retain the last verified ZAP BBL lookup within its hard age and disclose degraded freshness.",
       "resident_stale_behavior": "Do not describe ZAP tax-lot coverage as current after the hard maximum age.",
       "resident_unavailable_behavior": "Show ZAP tax-lot coverage as unavailable; never infer that no lots exist.",
-      "production_evidence_field": "first_class.zap_bbl"
+      "production_evidence_field": "first_class.zap_bbl",
+      "freshness_source": "served_release"
     },
     {
       "id": "doing-business",
@@ -6787,7 +6790,8 @@
       "last_known_good_behavior": "Retain the last verified directory and disclose when it was collected and when the publisher last updated its rows; a short, duplicate-keyed or non-array pull is refused and never replaces it.",
       "resident_stale_behavior": "Do not describe the certified-business directory as current after the hard maximum age.",
       "resident_unavailable_behavior": "Show the directory as unavailable; never infer that a firm is not certified from its absence.",
-      "production_evidence_field": "first_class.sbs_certified_businesses"
+      "production_evidence_field": "first_class.sbs_certified_businesses",
+      "freshness_source": "served_release"
     },
     {
       "id": "city-record-pin-chain",

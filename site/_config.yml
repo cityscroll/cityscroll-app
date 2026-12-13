@@ -32,6 +32,9 @@
 # The contracts and awards cohort is served the same way. Pages does not upload
 # the registered-contract projection, the payment projection, the awards
 # lookup, or the acquisition spine.
+# The organization, entity, and geography cohort is served the same way. Pages
+# does not upload the certified-business directory, entity intelligence,
+# district activity, committee graph, agency obligations, or ZAP tax-lot lookup.
 #
 # The list below is parsed as consecutive "  - value" lines. A comment inside
 # either list ends it, so keep prose here.
@@ -58,6 +61,13 @@ exclude:
   - data/analytics_payments.json
   - data/analytics_registered_contracts.json
   - data/analytics_registered_contracts
+  - data/agency_obligations_lookup.json
+  - data/committee_graph_lookup.json
+  - data/district_activity.json
+  - data/entity_intelligence_lookup.json
+  - data/sbs_certified_businesses.json
+  - data/sbs_certified_businesses
+  - data/zap_bbl_warehouse_lookup.json
   - data/community_board_budget_register.json
   - data/community_board_budget_register
   - data/community_board_meeting_index.json

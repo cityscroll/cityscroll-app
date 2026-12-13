@@ -126,6 +126,12 @@ jobs:
       - name: Hydrate pinned contracts and awards releases
         run: node tools/hydrate_contracts_awards_release.mjs --disposable-tree
 
+      # Organization, entity, and geography datasets are pinned per release.
+      # Restore that pin before acquisition or a dependent builder reads the
+      # retired trees.
+      - name: Hydrate pinned organization, entity, and geography releases
+        run: node tools/hydrate_org_entity_geo_release.mjs --disposable-tree
+
       # The hosted rail deliberately neither acquires nor rebuilds the
       # procurement release group — the warehouse publisher delivers it — but
       # hosted dependent builders still read the group's files (the keyword

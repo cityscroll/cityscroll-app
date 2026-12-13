@@ -111,6 +111,12 @@ runNode(sourceDir, "hydrate_contracts_awards_release.mjs", [
   "--source-dir", sourceDir,
   "--disposable-tree",
 ]);
+// Organization, entity, and geography releases are pinned per dataset.
+// Restore them before geography or any derived step reads the retired trees.
+runNode(sourceDir, "hydrate_org_entity_geo_release.mjs", [
+  "--source-dir", sourceDir,
+  "--disposable-tree",
+]);
 runNode(sourceDir, "build_geocoder_address_index.mjs", ["--check"]);
 runNode(sourceDir, "build_bbl_mappluto_centroids.mjs", ["--check"]);
 runNode(sourceDir, "build_land_project_catalog.mjs", ["--check"]);

@@ -1,0 +1,105 @@
+{
+  "schema": "cityscroll.org_entity_geo_release_fixtures.v1",
+  "files": [
+    {
+      "dataset_id": "sbs-certified-businesses",
+      "path": "site/data/sbs_certified_businesses.json",
+      "fixture": "sbs_certified_businesses.json"
+    },
+    {
+      "dataset_id": "sbs-certified-businesses",
+      "path": "site/data/sbs_certified_businesses/facets.json",
+      "fixture": "sbs_certified_businesses__facets.json"
+    },
+    {
+      "dataset_id": "sbs-certified-businesses",
+      "path": "site/data/sbs_certified_businesses/names.json",
+      "fixture": "sbs_certified_businesses__names.json"
+    },
+    {
+      "dataset_id": "sbs-certified-businesses",
+      "path": "site/data/sbs_certified_businesses/rows-000.json",
+      "fixture": "sbs_certified_businesses__rows-000.json"
+    },
+    {
+      "dataset_id": "sbs-certified-businesses",
+      "path": "site/data/sbs_certified_businesses/rows-001.json",
+      "fixture": "sbs_certified_businesses__rows-001.json"
+    },
+    {
+      "dataset_id": "sbs-certified-businesses",
+      "path": "site/data/sbs_certified_businesses/rows-002.json",
+      "fixture": "sbs_certified_businesses__rows-002.json"
+    },
+    {
+      "dataset_id": "sbs-certified-businesses",
+      "path": "site/data/sbs_certified_businesses/rows-003.json",
+      "fixture": "sbs_certified_businesses__rows-003.json"
+    },
+    {
+      "dataset_id": "sbs-certified-businesses",
+      "path": "site/data/sbs_certified_businesses/rows-004.json",
+      "fixture": "sbs_certified_businesses__rows-004.json"
+    },
+    {
+      "dataset_id": "sbs-certified-businesses",
+      "path": "site/data/sbs_certified_businesses/rows-005.json",
+      "fixture": "sbs_certified_businesses__rows-005.json"
+    },
+    {
+      "dataset_id": "sbs-certified-businesses",
+      "path": "site/data/sbs_certified_businesses/rows-006.json",
+      "fixture": "sbs_certified_businesses__rows-006.json"
+    },
+    {
+      "dataset_id": "sbs-certified-businesses",
+      "path": "site/data/sbs_certified_businesses/rows-007.json",
+      "fixture": "sbs_certified_businesses__rows-007.json"
+    },
+    {
+      "dataset_id": "sbs-certified-businesses",
+      "path": "site/data/sbs_certified_businesses/rows-008.json",
+      "fixture": "sbs_certified_businesses__rows-008.json"
+    },
+    {
+      "dataset_id": "sbs-certified-businesses",
+      "path": "site/data/sbs_certified_businesses/rows-009.json",
+      "fixture": "sbs_certified_businesses__rows-009.json"
+    },
+    {
+      "dataset_id": "sbs-certified-businesses",
+      "path": "site/data/sbs_certified_businesses/rows-010.json",
+      "fixture": "sbs_certified_businesses__rows-010.json"
+    },
+    {
+      "dataset_id": "sbs-certified-businesses",
+      "path": "site/data/sbs_certified_businesses/rows-011.json",
+      "fixture": "sbs_certified_businesses__rows-011.json"
+    },
+    {
+      "dataset_id": "entity-intelligence-lookup",
+      "path": "site/data/entity_intelligence_lookup.json",
+      "fixture": "entity_intelligence_lookup.json"
+    },
+    {
+      "dataset_id": "district-activity",
+      "path": "site/data/district_activity.json",
+      "fixture": "district_activity.json"
+    },
+    {
+      "dataset_id": "committee-graph-lookup",
+      "path": "site/data/committee_graph_lookup.json",
+      "fixture": "committee_graph_lookup.json"
+    },
+    {
+      "dataset_id": "agency-obligations-lookup",
+      "path": "site/data/agency_obligations_lookup.json",
+      "fixture": "agency_obligations_lookup.json"
+    },
+    {
+      "dataset_id": "zap-bbl-warehouse-lookup",
+      "path": "site/data/zap_bbl_warehouse_lookup.json",
+      "fixture": "zap_bbl_warehouse_lookup.json"
+    }
+  ]
+}
