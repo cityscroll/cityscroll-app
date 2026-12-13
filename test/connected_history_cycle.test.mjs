@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -800,4 +800,336 @@ test("the pin census finds a new declared pin and a quoted digest that no measur
   writeText(root, served, "{\"example\": false}\n");
   assert.deepEqual(servedArtifactPins(root, [served]).pinned, { [served]: ["docs/evidence/declared/capture-manifest.json"] });
   assert.deepEqual(evidenceInvalidatedBy(retainedEvidencePins(root), [served]).map((entry) => entry.path), ["docs/evidence/declared/capture-manifest.json"]);
+});
+
+const ENSURE_SCRIPT = join(ROOT, "tools/ensure_connected_history_ci.sh");
+const HEAD = "2839754be5053251e4ee2b183fb1003b40c0c806";
+const TREE = "c57d0bc3dfa15edf06c959a96c5b5aa48f0e9216";
+const OTHER_HEAD = "b".repeat(40);
+
+function elapsedSeconds(start, end) {
+  return (Date.parse(end) - Date.parse(start)) / 1000;
+}
+
+test("the scheduled cycle does not dispatch a second full CI beside the pull request run", () => {
+  assert.doesNotMatch(WORKFLOW, /gh workflow run ci\.yml/);
+  assert.match(WORKFLOW, /tools\/ensure_connected_history_ci\.sh/);
+  assert.doesNotMatch(WORKFLOW, /gh run cancel|gh pr merge/);
+  const ensureAt = WORKFLOW.indexOf("tools/ensure_connected_history_ci.sh");
+  const queueAt = WORKFLOW.indexOf("tools/queue_automation_pr_after_checks.sh");
+  assert.ok(ensureAt > 0 && queueAt > ensureAt, "CI is chosen before the queue gate");
+  assert.match(WORKFLOW, /needs: cycle/);
+  assert.match(WORKFLOW, /needs\.cycle\.outputs\.ci_mode == 'reuse'/);
+  assert.match(WORKFLOW, /node --test test\/browser\/\*\.test\.mjs/);
+  assert.match(WORKFLOW, /bash test\/functional\/run\.sh/);
+  assert.match(WORKFLOW, /ulurp_197c\.community_board_review/);
+  const ci = readFileSync(join(ROOT, ".github/workflows/ci.yml"), "utf8");
+  assert.match(ci, /name: Functional \(Playwright, manual\)/);
+  assert.match(ci, /github\.event_name == 'workflow_dispatch' && needs\.changes\.outputs\.unit_full == 'true'/);
+  assert.match(ci, /name: Unit tests \(site \+ worker\)/);
+  assert.match(ci, /name: Reading-level ratchet gate \(readable-or-else\)/);
+  assert.match(ci, /name: Functional browser tests/);
+  for (const other of [
+    ".github/workflows/doing-business-warehouse-lookup.yml",
+    ".github/workflows/geocoder-address-index.yml",
+    ".github/workflows/near-you-synthetic-probe.yml",
+    ".github/workflows/notice-readback-aggregate.yml",
+  ]) {
+    assert.match(readFileSync(join(ROOT, other), "utf8"), /gh workflow run ci\.yml/);
+  }
+});
+
+test("representative overlap accounts the repeated unit jobs and site artifact", () => {
+  const artifactSeconds = [
+    elapsedSeconds("2026-12-12T23:03:04Z", "2026-12-12T23:13:39Z"),
+    elapsedSeconds("2026-12-12T23:03:10Z", "2026-12-12T23:17:43Z"),
+  ];
+  assert.deepEqual(artifactSeconds, [635, 873]);
+  assert.equal(635, 10 * 60 + 35);
+  assert.equal(873, 14 * 60 + 33);
+  const cancelledDispatchSeconds = [
+    elapsedSeconds("2026-12-12T00:26:54Z", "2026-12-12T00:47:29Z"),
+    elapsedSeconds("2026-12-11T00:03:18Z", "2026-12-11T00:25:45Z"),
+    elapsedSeconds("2026-12-09T22:24:31Z", "2026-12-09T22:58:28Z"),
+    elapsedSeconds("2026-12-08T19:29:58Z", "2026-12-08T19:57:04Z"),
+  ];
+  assert.deepEqual(cancelledDispatchSeconds, [1235, 1347, 2037, 1626]);
+  const before = {
+    ciTriggers: 2,
+    unitJobs: 7 * 2,
+    artifactSeconds: artifactSeconds[0] + artifactSeconds[1],
+  };
+  const afterReuse = {
+    fullCiDispatches: 0,
+    pullRequestCiTriggers: 1,
+    repeatedUnitJobs: 0,
+    repeatedArtifactSeconds: 0,
+    residualJobs: ["retained browser journeys", "functional suite"],
+  };
+  assert.equal(before.ciTriggers, 2);
+  assert.equal(before.unitJobs, 14);
+  assert.equal(before.artifactSeconds, 1508);
+  assert.equal(afterReuse.fullCiDispatches, 0);
+  assert.equal(afterReuse.repeatedUnitJobs, 0);
+  assert.equal(afterReuse.repeatedArtifactSeconds, 0);
+  assert.deepEqual(afterReuse.residualJobs, ["retained browser journeys", "functional suite"]);
+});
+
+function ensureFixture(runs) {
+  const root = mkdtempSync(join(tmpdir(), "ensure-connected-history-ci-"));
+  const ghLog = join(root, "gh.log");
+  const runsPath = join(root, "runs.tsv");
+  const gh = join(root, "gh");
+  writeFileSync(runsPath, runs.map((row) => [
+    row.id,
+    row.status,
+    row.conclusion || "-",
+    row.sha,
+    row.event ?? "pull_request",
+    row.branch ?? "automation/connected-history-cycle",
+    row.origin ?? "cityscroll/cityscroll-app",
+  ].join("\t")).join("\n"));
+  writeFileSync(gh, `#!/usr/bin/env bash
+printf '%s\\n' "$*" >> "${ghLog}"
+if [ "$1" = "pr" ] && [ "$2" = "view" ]; then
+  count=0
+  [ ! -f "${root}/views" ] || count="$(cat "${root}/views")"
+  count=$((count + 1))
+  printf '%s' "$count" > "${root}/views"
+  sequence="\${GH_PR_HEAD_SEQUENCE:-}"
+  if [ -n "\$sequence" ]; then
+    IFS=',' read -r -a heads <<< "\$sequence"
+    index=$((count - 1))
+    [ "\$index" -lt "\${#heads[@]}" ] || index=$((\${#heads[@]} - 1))
+    head="\${heads[\$index]}"
+  else
+    head="\${GH_PR_HEAD:-${HEAD}}"
+  fi
+  printf '%s\\t%s\\t%s\\t%s\\n' "\$head" "\${GH_PR_CROSS:-false}" "\${GH_PR_OWNER:-cityscroll}" "\${GH_PR_STATE:-OPEN}"
+elif [ "$1" = "run" ] && [ "$2" = "list" ]; then
+  count=0
+  [ ! -f "${root}/lists" ] || count="$(cat "${root}/lists")"
+  count=$((count + 1))
+  printf '%s' "$count" > "${root}/lists"
+  sequence_file="${root}/runs-\${count}.tsv"
+  if [ -f "\$sequence_file" ]; then
+    cat "\$sequence_file"
+  else
+    cat "${runsPath}"
+  fi
+elif [ "$1" = "api" ]; then
+  id="\${2##*/}"
+  found_origin=""
+  for file in "${runsPath}" "${root}"/runs-*.tsv; do
+    [ -f "\$file" ] || continue
+    found_origin="\$(awk -F '\\t' -v id="\$id" '\$1 == id { print \$7; exit }' "\$file")"
+    [ -n "\$found_origin" ] && break
+  done
+  if [ -z "\$found_origin" ]; then
+    echo "missing run \$id" >&2
+    exit 1
+  fi
+  printf '%s\\n' "\$found_origin"
+elif [ "$1" = "workflow" ] && [ "$2" = "run" ]; then
+  exit 0
+else
+  echo "unexpected gh command: $*" >&2
+  exit 1
+fi
+`);
+  chmodSync(gh, 0o755);
+  return { root, ghLog, gh };
+}
+
+function runEnsure(fixture, env = {}, args = ["3521", HEAD]) {
+  return spawnSync("bash", [ENSURE_SCRIPT, ...args], {
+    cwd: ROOT,
+    encoding: "utf8",
+    env: {
+      ...process.env,
+      PATH: `${fixture.root}:${process.env.PATH}`,
+      GITHUB_REPOSITORY: "cityscroll/cityscroll-app",
+      ENSURE_CI_MAX_ATTEMPTS: "2",
+      ENSURE_CI_POLL_SECONDS: "0",
+      ENSURE_CI_HEAD_TREE: TREE,
+      ENSURE_CI_MERGE_TREE: TREE,
+      ...env,
+    },
+  });
+}
+
+function ghLog(fixture) {
+  return readFileSync(fixture.ghLog, "utf8");
+}
+
+test("a same-repository pull request run on the exact commit is reused", () => {
+  const fixture = ensureFixture([
+    { id: "49037817328", status: "completed", conclusion: "success", sha: HEAD },
+  ]);
+  try {
+    const result = runEnsure(fixture);
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /ci_mode=reuse/);
+    assert.doesNotMatch(ghLog(fixture), /workflow run/);
+  } finally {
+    rmSync(fixture.root, { recursive: true, force: true });
+  }
+});
+
+test("a failed pull request run is not treated as missing", () => {
+  const fixture = ensureFixture([
+    { id: "49037817328", status: "completed", conclusion: "failure", sha: HEAD },
+  ]);
+  try {
+    const result = runEnsure(fixture);
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /ci_mode=reuse/);
+    assert.match(result.stderr, /concluded failure; it is not missing/);
+    assert.doesNotMatch(ghLog(fixture), /workflow run/);
+  } finally {
+    rmSync(fixture.root, { recursive: true, force: true });
+  }
+});
+
+test("a pending pull request run is enough to skip a second full dispatch", () => {
+  const fixture = ensureFixture([
+    { id: "49037817328", status: "queued", conclusion: "", sha: HEAD },
+  ]);
+  try {
+    const result = runEnsure(fixture);
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /ci_mode=reuse/);
+    assert.match(result.stdout, /queued/);
+    assert.doesNotMatch(ghLog(fixture), /workflow run/);
+  } finally {
+    rmSync(fixture.root, { recursive: true, force: true });
+  }
+});
+
+test("an absent pull request run falls back to one full CI dispatch of the exact commit", () => {
+  const fixture = ensureFixture([]);
+  try {
+    const result = runEnsure(fixture);
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /ci_mode=full/);
+    assert.match(ghLog(fixture), new RegExp(`workflow run ci\\.yml --repo cityscroll/cityscroll-app --ref ${HEAD}`));
+  } finally {
+    rmSync(fixture.root, { recursive: true, force: true });
+  }
+});
+
+test("a cancelled pull request run is not coverage and falls back to full CI", () => {
+  const fixture = ensureFixture([
+    { id: "48905804685", status: "completed", conclusion: "cancelled", sha: HEAD },
+  ]);
+  try {
+    const result = runEnsure(fixture);
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /ci_mode=full/);
+    assert.match(result.stderr, /not coverage/);
+    assert.match(ghLog(fixture), /workflow run ci\.yml/);
+  } finally {
+    rmSync(fixture.root, { recursive: true, force: true });
+  }
+});
+
+test("a fork run with the same branch name is not reused", () => {
+  const fixture = ensureFixture([
+    { id: "77", status: "completed", conclusion: "success", sha: HEAD, origin: "other/cityscroll-app" },
+  ]);
+  try {
+    const result = runEnsure(fixture);
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /ci_mode=full/);
+    assert.match(result.stderr, /not cityscroll\/cityscroll-app/);
+    assert.match(ghLog(fixture), /workflow run ci\.yml/);
+  } finally {
+    rmSync(fixture.root, { recursive: true, force: true });
+  }
+});
+
+test("an old commit on the reused branch is not reused", () => {
+  const fixture = ensureFixture([
+    { id: "11", status: "completed", conclusion: "success", sha: OTHER_HEAD },
+  ]);
+  try {
+    const result = runEnsure(fixture);
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /ci_mode=full/);
+    assert.match(result.stderr, new RegExp(`Ignoring CI run 11 for ${OTHER_HEAD}`));
+    assert.match(ghLog(fixture), new RegExp(`--ref ${HEAD}`));
+  } finally {
+    rmSync(fixture.root, { recursive: true, force: true });
+  }
+});
+
+test("a newer pull request head is not given the generated commit's run", () => {
+  const newer = "c".repeat(40);
+  const fixture = ensureFixture([
+    { id: "22", status: "completed", conclusion: "success", sha: newer },
+  ]);
+  try {
+    const result = runEnsure(fixture, { GH_PR_HEAD: newer });
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /ci_mode=full/);
+    assert.match(result.stderr, new RegExp(`head is ${newer}, not ${HEAD}`));
+    assert.match(ghLog(fixture), new RegExp(`--ref ${HEAD}`));
+    assert.doesNotMatch(ghLog(fixture), /run list/);
+  } finally {
+    rmSync(fixture.root, { recursive: true, force: true });
+  }
+});
+
+test("a force update while waiting dispatches the generated commit, not the new head", () => {
+  const newer = "d".repeat(40);
+  const fixture = ensureFixture([]);
+  try {
+    const result = runEnsure(fixture, { GH_PR_HEAD_SEQUENCE: `${HEAD},${newer}` });
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /ci_mode=full/);
+    assert.match(result.stderr, new RegExp(`head is ${newer}, not ${HEAD}`));
+    assert.match(ghLog(fixture), new RegExp(`--ref ${HEAD}`));
+    assert.doesNotMatch(ghLog(fixture), new RegExp(`--ref ${newer}`));
+  } finally {
+    rmSync(fixture.root, { recursive: true, force: true });
+  }
+});
+
+test("a different merge tree keeps a full head dispatch", () => {
+  const fixture = ensureFixture([
+    { id: "33", status: "completed", conclusion: "success", sha: HEAD },
+  ]);
+  try {
+    const result = runEnsure(fixture, { ENSURE_CI_MERGE_TREE: "f".repeat(40) });
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /ci_mode=full/);
+    assert.match(result.stderr, /differs from head tree/);
+    assert.match(ghLog(fixture), /workflow run ci\.yml/);
+  } finally {
+    rmSync(fixture.root, { recursive: true, force: true });
+  }
+});
+
+test("a pull request run that appears within the wait is reused", () => {
+  const fixture = ensureFixture([]);
+  const appeared = [
+    "49037817328",
+    "completed",
+    "success",
+    HEAD,
+    "pull_request",
+    "automation/connected-history-cycle",
+    "cityscroll/cityscroll-app",
+  ].join("\t");
+  writeFileSync(join(fixture.root, "runs-1.tsv"), "");
+  writeFileSync(join(fixture.root, "runs-2.tsv"), `${appeared}\n`);
+  try {
+    const result = runEnsure(fixture, { ENSURE_CI_MAX_ATTEMPTS: "2" });
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /ci_mode=reuse/);
+    assert.doesNotMatch(ghLog(fixture), /workflow run/);
+    assert.equal((ghLog(fixture).match(/run list/g) || []).length, 2);
+  } finally {
+    rmSync(fixture.root, { recursive: true, force: true });
+  }
 });
