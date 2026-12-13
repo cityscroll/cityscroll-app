@@ -106,7 +106,7 @@ import { refreshExactMatterRoster } from "./lib/matter_exact_refresh.mjs";
 import { handleSourceVault } from "./source_vault.mjs";
 import { EMMONS_CHECKBOOK_ANCHOR, handleContractLifecycle, prewarmContractLifecycle } from "./checkbook_lifecycle.mjs";
 import { handleSubsidyLifecycle, prewarmSubsidyLifecycle } from "./subsidy_lifecycle.mjs";
-import { ingestPassportPublic, readPassportIngestMeta } from "./passport.mjs";
+import { ingestPassportPublic, PASSPORT_SCHEDULED_DEADLINE_MS, readPassportIngestMeta } from "./passport.mjs";
 import { handlePassportDiscovery } from "./passport_discovery.mjs";
 import { recordPassportAcquisitionFromMeta } from "./lib/source_acquisition_receipt.mjs";
 import {
@@ -1025,6 +1025,36 @@ const worker = {
       work: () => ingestNotices(env),
     });
     if (ingestStep.ok) ingestResult = ingestStep.value;
+    // PASSPort Public contracts + RFx run before notice prewarm. Prewarm can spend
+    // the invocation's D1 query budget, and this snapshot has to commit first.
+    // Lifecycle prewarm stays later so PIN↔EPIN joins see the rows published here.
+    // Fail-soft: a missed snapshot leaves the previous serving rows in place.
+    const passportIngest = await runScheduledStep("passport public ingest", async (signal) => {
+      const priorMeta = await readPassportIngestMeta(env);
+      const r = await ingestPassportPublic(env, { signal });
+      const meta = await readPassportIngestMeta(env);
+      await recordPassportAcquisitionFromMeta(env, meta.ok ? meta : {
+        last_attempt_at: new Date().toISOString(),
+        last_ok: r?.ok === true ? "true" : "false",
+        ingested_at: r?.ingested_at || null,
+        contract_rows: r?.contracts,
+        rfx_rows: r?.rfx,
+        last_modified: r?.last_modified || null,
+      }, { run_id: runId, previous_ingested_at: priorMeta?.ingested_at || null });
+      return r;
+    }, {
+      timeoutMs: scheduledStepDeadlineMs(env, Number(PASSPORT_SCHEDULED_DEADLINE_MS) || (8 * 60 * 1000)),
+    });
+    if (!passportIngest.ok) {
+      console.error("passport public ingest failed:", String(passportIngest.error?.message || passportIngest.error));
+    } else if (passportIngest.value?.ok === false) {
+      console.error("passport public ingest incomplete:", JSON.stringify({
+        ok: false,
+        reason: passportIngest.value?.reason || null,
+      }));
+    } else {
+      console.log("passport public ingest:", JSON.stringify(passportIngest.value));
+    }
     // Notice documents are ordinary reads, so the daily D1 snapshot is pushed to the edge
     // immediately after ingestion. A failed prewarm cannot erase the last-known-good D1 row.
     const noticePrewarm = await runAdvisoryStep(env, "notice read-model prewarm", () => prewarmNotices(env, ingestResult?.noticeRequestIds, {
@@ -1064,23 +1094,6 @@ const worker = {
     if (nychaPrewarm.ok && (nychaPrewarm.value?.warmed || nychaPrewarm.value?.computed)) {
       console.log("nycha award prewarm:", JSON.stringify(nychaPrewarm.value));
     }
-    // PASSPort Public contracts + RFx: rebuild the edge materialization from the portal's
-    // dataJs dumps before lifecycle prewarm so PIN↔EPIN joins see today's rows. Fail-soft.
-    const passportIngest = await runAdvisoryStep(env, "passport public ingest", async () => {
-      const priorMeta = await readPassportIngestMeta(env);
-      const r = await ingestPassportPublic(env);
-      const meta = await readPassportIngestMeta(env);
-      await recordPassportAcquisitionFromMeta(env, meta.ok ? meta : {
-        last_attempt_at: new Date().toISOString(),
-        last_ok: r?.ok === true ? "true" : "false",
-        ingested_at: r?.ingested_at || null,
-        contract_rows: r?.contracts,
-        rfx_rows: r?.rfx,
-        last_modified: r?.last_modified || null,
-      }, { run_id: runId, previous_ingested_at: priorMeta?.ingested_at || null });
-      return r;
-    });
-    if (passportIngest.ok) console.log("passport public ingest:", JSON.stringify(passportIngest.value));
     // Contract lifecycle (PROC-001): pre-warm the procurement timeline for freshly-ingested
     // Award notices. Joins each notice's PIN to Checkbook NYC pending, registered, and spending
     // domains, then enriches unmatched pending/registered stages from PASSPort when EPIN joins.
