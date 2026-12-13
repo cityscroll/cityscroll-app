@@ -12,6 +12,7 @@ import { DatabaseSync } from "node:sqlite";
 
 import { buildPassportDiscovery } from "../src/passport_discovery.mjs";
 import {
+  ensurePassportSchema,
   ingestPassportPublic,
   passportHistoricalInvocationQueries,
   passportPlannedInvocationQueries,
@@ -41,7 +42,7 @@ const RFX = [
   "Transportation", "Released", "12/1/2026", "12/20/2026", "Engineering", "RFP",
 ];
 
-function d1FromSqlite(sqlite, { interruptPublish = false } = {}) {
+function d1FromSqlite(sqlite, { interruptPublish = false, afterCommittedBatch = null } = {}) {
   return {
     prepare(sql) {
       const statement = sqlite.prepare(sql);
@@ -88,11 +89,12 @@ function d1FromSqlite(sqlite, { interruptPublish = false } = {}) {
           await statement.run();
         }
         sqlite.exec("COMMIT");
-        return [];
       } catch (error) {
         try { sqlite.exec("ROLLBACK"); } catch { /* already closed */ }
         throw error;
       }
+      if (afterCommittedBatch) await afterCommittedBatch(statements);
+      return [];
     },
   };
 }
@@ -107,6 +109,74 @@ function metaOf(sqlite) {
   return Object.fromEntries(
     sqlite.prepare("SELECT key, value FROM passport_ingest_meta").all().map((row) => [row.key, row.value]),
   );
+}
+
+function putMeta(sqlite, fields) {
+  const insert = sqlite.prepare("INSERT OR REPLACE INTO passport_ingest_meta (key, value) VALUES (?, ?)");
+  for (const [key, value] of Object.entries(fields)) insert.run(key, String(value));
+}
+
+function copyServingToPrev(sqlite) {
+  sqlite.exec("CREATE TABLE passport_contracts_prev AS SELECT * FROM passport_contracts");
+  sqlite.exec("CREATE TABLE passport_rfx_prev AS SELECT * FROM passport_rfx");
+}
+
+function parkServing(sqlite) {
+  sqlite.exec("ALTER TABLE passport_contracts RENAME TO passport_contracts_prev");
+  sqlite.exec("ALTER TABLE passport_rfx RENAME TO passport_rfx_prev");
+}
+
+function loadStageSchema(sqlite) {
+  sqlite.exec(readFileSync(new URL("../migrations/0041_passport_stage.sql", import.meta.url), "utf8"));
+}
+
+function copyServingIntoStage(sqlite, ingestedAt, title = "staged-fresh") {
+  loadStageSchema(sqlite);
+  sqlite.exec("INSERT INTO passport_contracts_stage SELECT * FROM passport_contracts");
+  sqlite.exec("INSERT INTO passport_rfx_stage SELECT * FROM passport_rfx");
+  sqlite.prepare("UPDATE passport_contracts_stage SET ingested_at = ?, title = ?").run(ingestedAt, title);
+  sqlite.prepare("UPDATE passport_rfx_stage SET ingested_at = ?, procurement_name = ?").run(ingestedAt, title);
+}
+
+const STAGED_META = {
+  publish_phase: "renamed",
+  staged_ingested_at: FRESH_AT,
+  staged_contract_rows: "1",
+  staged_rfx_rows: "1",
+  staged_last_modified: JSON.stringify({
+    rfx: "Sat, 12 Dec 2026 05:37:04 GMT",
+    contracts: "Sat, 12 Dec 2026 05:37:04 GMT",
+  }),
+};
+
+function assertServedVintage(sqlite, ingestedAt) {
+  const meta = metaOf(sqlite);
+  const contract = sqlite.prepare("SELECT ingested_at, title FROM passport_contracts").get();
+  const rfx = sqlite.prepare("SELECT ingested_at, procurement_name FROM passport_rfx").get();
+  assert.ok(contract, "contracts serving snapshot missing");
+  assert.ok(rfx, "rfx serving snapshot missing");
+  assert.equal(meta.ingested_at, ingestedAt);
+  assert.equal(contract.ingested_at, ingestedAt);
+  assert.equal(rfx.ingested_at, ingestedAt);
+  assert.equal(meta.ingested_at, contract.ingested_at);
+  assert.equal(meta.ingested_at, rfx.ingested_at);
+  return { meta, contract, rfx };
+}
+
+async function withoutFetch(fn) {
+  let calls = 0;
+  const original = globalThis.fetch;
+  globalThis.fetch = async () => {
+    calls += 1;
+    throw new Error("refetch");
+  };
+  try {
+    const result = await fn();
+    assert.equal(calls, 0);
+    return result;
+  } finally {
+    globalThis.fetch = original;
+  }
 }
 
 function seedLastGood(sqlite) {
@@ -396,6 +466,8 @@ test("a fresh snapshot records the vintage and discovery can see the released re
   });
   const meta = metaOf(sqlite);
   assert.equal(meta.ingested_at, FRESH_AT);
+  assert.equal(sqlite.prepare("SELECT ingested_at FROM passport_contracts").get().ingested_at, meta.ingested_at);
+  assert.equal(sqlite.prepare("SELECT ingested_at FROM passport_rfx").get().ingested_at, meta.ingested_at);
   assert.equal(meta.last_ok, "true");
   assert.equal(meta.last_error, "");
   assert.equal(meta.publish_phase, "complete");
@@ -423,37 +495,204 @@ test("a fresh snapshot records the vintage and discovery can see the released re
   sqlite.close();
 });
 
-test("a renamed publish with matching counts completes the staged vintage without refetching", async () => {
+test("a parked rename completes only when both tables carry the staged vintage", async () => {
   const { sqlite, DB } = database();
   seedLastGood(sqlite);
-  sqlite.exec("CREATE TABLE passport_contracts_prev AS SELECT * FROM passport_contracts");
-  sqlite.exec("CREATE TABLE passport_rfx_prev AS SELECT * FROM passport_rfx");
-  const insert = sqlite.prepare("INSERT OR REPLACE INTO passport_ingest_meta (key, value) VALUES (?, ?)");
-  insert.run("publish_phase", "renamed");
-  insert.run("staged_ingested_at", FRESH_AT);
-  insert.run("staged_contract_rows", "1");
-  insert.run("staged_rfx_rows", "1");
-  insert.run("staged_last_modified", JSON.stringify({ rfx: "Sat, 12 Dec 2026 05:37:04 GMT", contracts: "Sat, 12 Dec 2026 05:37:04 GMT" }));
-  let calls = 0;
-  const original = globalThis.fetch;
-  globalThis.fetch = async () => {
-    calls += 1;
-    throw new Error("refetch after a committed rename");
-  };
-  try {
-    const result = await ingestPassportPublic({ DB }, { now: "2026-12-12T23:00:00.000Z" });
-    assert.equal(result.ok, true);
-    assert.equal(result.repaired, true);
-    assert.equal(result.ingested_at, FRESH_AT);
-  } finally {
-    globalThis.fetch = original;
-  }
-  assert.equal(calls, 0);
-  const meta = metaOf(sqlite);
-  assert.equal(meta.ingested_at, FRESH_AT);
-  assert.equal(meta.last_ok, "true");
-  assert.equal(meta.publish_phase, "complete");
-  assert.equal(sqlite.prepare("SELECT title FROM passport_contracts").get().title, "keep-me");
+  copyServingToPrev(sqlite);
+  sqlite.prepare("UPDATE passport_contracts SET ingested_at = ?").run(FRESH_AT);
+  sqlite.prepare("UPDATE passport_rfx SET ingested_at = ?").run(FRESH_AT);
+  putMeta(sqlite, STAGED_META);
+  const result = await withoutFetch(() => ingestPassportPublic({ DB }, { now: "2026-12-12T23:00:00.000Z" }));
+  assert.equal(result.ok, true);
+  assert.equal(result.repaired, true);
+  assert.equal(result.ingested_at, FRESH_AT);
+  const served = assertServedVintage(sqlite, FRESH_AT);
+  assert.equal(served.contract.title, "keep-me");
+  assert.equal(served.meta.last_ok, "true");
+  assert.equal(served.meta.last_error, "");
+  assert.equal(served.meta.publish_phase, "complete");
+  assert.equal(
+    sqlite.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE name = 'passport_contracts_prev'").get().n,
+    0,
+  );
+  sqlite.close();
+});
+
+test("a same-count copy of the previous snapshot is not labeled as the staged vintage", async () => {
+  const { sqlite, DB } = database();
+  seedLastGood(sqlite);
+  copyServingToPrev(sqlite);
+  putMeta(sqlite, STAGED_META);
+  const result = await withoutFetch(() => ingestPassportPublic({ DB }, { now: "2026-12-12T23:00:00.000Z" }));
+  assert.equal(result.ok, false);
+  assert.equal(result.reason, "publish-incomplete");
+  const served = assertServedVintage(sqlite, OCTOBER);
+  assert.equal(served.contract.title, "keep-me");
+  assert.equal(served.rfx.procurement_name, "keep-me");
+  assert.equal(served.meta.last_ok, "false");
+  assert.equal(served.meta.last_error, "publish-incomplete");
+  assert.equal(
+    sqlite.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE name = 'passport_contracts_prev'").get().n,
+    1,
+  );
+  assert.equal(
+    sqlite.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE name = 'passport_rfx_prev'").get().n,
+    1,
+  );
+  sqlite.close();
+});
+
+test("mixed vintages with the staged counts are restored to the previous snapshot", async () => {
+  const { sqlite, DB } = database();
+  seedLastGood(sqlite);
+  copyServingToPrev(sqlite);
+  sqlite.prepare("UPDATE passport_contracts SET ingested_at = ?").run(FRESH_AT);
+  putMeta(sqlite, STAGED_META);
+  const across = await withoutFetch(() => ingestPassportPublic({ DB }));
+  assert.equal(across.ok, false);
+  assert.equal(across.reason, "publish-incomplete");
+  const served = assertServedVintage(sqlite, OCTOBER);
+  assert.equal(served.contract.title, "keep-me");
+  assert.equal(served.meta.last_ok, "false");
+  assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM passport_contracts").get().n, 1);
+  assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM passport_rfx").get().n, 1);
+  sqlite.close();
+
+  const mixed = database();
+  seedLastGood(mixed.sqlite);
+  copyServingToPrev(mixed.sqlite);
+  mixed.sqlite.prepare(
+    `INSERT INTO passport_contracts
+      (epin, epin_norm, ctr_id, contract_id, title, agency, vendor, status,
+       procurement_method, contract_type, award_amount, current_amount, paid_amount,
+       start_date, end_date, registration_date, payload, ingested_at)
+     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+  ).run(
+    "84126P0001002", "84126P0001002", "CTR-NEW", "CT-NEW", "other",
+    "Transportation", "HNTB Corporation", "Registered", "Request for Proposals", "Expense",
+    100, 125, 25, "07/01/2026", "06/30/2029", "07/20/2026",
+    JSON.stringify({ title: "other" }),
+    FRESH_AT,
+  );
+  mixed.sqlite.prepare(
+    `INSERT INTO passport_rfx
+      (epin, epin_norm, rfp_id, procurement_name, agency, rfx_status,
+       release_date, due_date, procurement_method, main_commodity, industry,
+       payload, ingested_at)
+     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+  ).run(
+    "84126P0001002", "84126P0001002", "RFX-NEW", "other", "Transportation",
+    "Released", "12/1/2026", "12/20/2026", "RFP", "Engineering", "Engineering",
+    JSON.stringify({ procurement_name: "other" }),
+    FRESH_AT,
+  );
+  putMeta(mixed.sqlite, { ...STAGED_META, staged_contract_rows: "2", staged_rfx_rows: "2" });
+  const within = await withoutFetch(() => ingestPassportPublic(mixed));
+  assert.equal(within.ok, false);
+  assert.equal(within.reason, "publish-incomplete");
+  const restored = assertServedVintage(mixed.sqlite, OCTOBER);
+  assert.equal(restored.contract.title, "keep-me");
+  assert.equal(mixed.sqlite.prepare("SELECT COUNT(*) AS n FROM passport_contracts").get().n, 1);
+  assert.equal(mixed.sqlite.prepare("SELECT COUNT(*) AS n FROM passport_rfx").get().n, 1);
+  assert.equal(restored.meta.last_ok, "false");
+  mixed.sqlite.close();
+});
+
+test("a partial rename restores the parked snapshot instead of serving a hole", async () => {
+  const { sqlite } = database();
+  seedLastGood(sqlite);
+  sqlite.exec("ALTER TABLE passport_contracts RENAME TO passport_contracts_prev");
+  await ensurePassportSchema({ DB: d1FromSqlite(sqlite) });
+  const served = assertServedVintage(sqlite, OCTOBER);
+  assert.equal(served.contract.title, "keep-me");
+  assert.equal(served.rfx.procurement_name, "keep-me");
+  assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM passport_contracts").get().n, 1);
+  assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM passport_rfx").get().n, 1);
+  assert.equal(
+    sqlite.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE type = 'table' AND name = 'passport_contracts_prev'").get().n,
+    0,
+  );
+  sqlite.close();
+});
+
+test("empty serving tables left in front of a parked snapshot are not blessed", async () => {
+  const { sqlite, DB } = database();
+  seedLastGood(sqlite);
+  parkServing(sqlite);
+  sqlite.exec("CREATE TABLE passport_contracts AS SELECT * FROM passport_contracts_prev WHERE 0");
+  sqlite.exec("CREATE TABLE passport_rfx AS SELECT * FROM passport_rfx_prev WHERE 0");
+  putMeta(sqlite, STAGED_META);
+  const result = await withoutFetch(() => ingestPassportPublic({ DB }));
+  assert.equal(result.ok, false);
+  assert.equal(result.reason, "publish-incomplete");
+  const served = assertServedVintage(sqlite, OCTOBER);
+  assert.equal(served.contract.title, "keep-me");
+  assert.equal(served.rfx.procurement_name, "keep-me");
+  assert.equal(served.meta.last_ok, "false");
+  assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM passport_contracts").get().n, 1);
+  assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM passport_rfx").get().n, 1);
+  sqlite.close();
+});
+
+test("a schema ensure between rename and promote restores the previous snapshot", async () => {
+  let ensured = false;
+  const { sqlite, DB } = database({
+    afterCommittedBatch: async (statements) => {
+      if (ensured) return;
+      if (!statements.some((statement) => /RENAME TO passport_contracts_prev/.test(statement.sql || ""))) return;
+      ensured = true;
+      await ensurePassportSchema({ DB: d1FromSqlite(sqlite) });
+    },
+  });
+  seedLastGood(sqlite);
+  await withDumps([CONTRACT], [RFX], async () => {
+    const result = await ingestPassportPublic({ DB }, { now: FRESH_AT });
+    assert.equal(result.ok, false);
+    assert.equal(result.reason, "publish-failed");
+  });
+  assert.equal(ensured, true);
+  const served = assertServedVintage(sqlite, OCTOBER);
+  assert.equal(served.contract.title, "keep-me");
+  assert.equal(served.rfx.procurement_name, "keep-me");
+  assert.equal(served.meta.last_ok, "false");
+  assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM passport_contracts").get().n, 1);
+  assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM passport_rfx").get().n, 1);
+  sqlite.close();
+});
+
+test("an interrupted rename with an incomplete stage restores the previous snapshot", async () => {
+  const { sqlite, DB } = database();
+  seedLastGood(sqlite);
+  loadStageSchema(sqlite);
+  parkServing(sqlite);
+  putMeta(sqlite, STAGED_META);
+  const result = await withoutFetch(() => ingestPassportPublic({ DB }, { now: FRESH_AT }));
+  assert.equal(result.ok, false);
+  assert.equal(result.reason, "publish-incomplete");
+  const served = assertServedVintage(sqlite, OCTOBER);
+  assert.equal(served.contract.title, "keep-me");
+  assert.equal(served.meta.last_ok, "false");
+  assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM passport_contracts").get().n, 1);
+  assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM passport_rfx").get().n, 1);
+  sqlite.close();
+});
+
+test("a parked stage that carries the staged vintage is promoted without refetching", async () => {
+  const { sqlite, DB } = database();
+  seedLastGood(sqlite);
+  copyServingIntoStage(sqlite, FRESH_AT);
+  parkServing(sqlite);
+  putMeta(sqlite, STAGED_META);
+  const result = await withoutFetch(() => ingestPassportPublic({ DB }, { now: "2026-12-12T23:00:00.000Z" }));
+  assert.equal(result.ok, true);
+  assert.equal(result.repaired, true);
+  assert.equal(result.ingested_at, FRESH_AT);
+  const served = assertServedVintage(sqlite, FRESH_AT);
+  assert.equal(served.contract.title, "staged-fresh");
+  assert.equal(served.rfx.procurement_name, "staged-fresh");
+  assert.equal(served.meta.last_ok, "true");
+  assert.equal(served.meta.last_error, "");
+  assert.equal(served.meta.publish_phase, "complete");
   assert.equal(
     sqlite.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE name = 'passport_contracts_prev'").get().n,
     0,
