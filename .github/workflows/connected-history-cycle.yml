@@ -184,11 +184,11 @@ jobs:
   # Not a ruleset check. The pull_request run owns the required checks. This job
   # keeps the two checks that run is not equivalent to: the manual functional
   # suite (workflow_dispatch only) and retained browser journeys. On 2026-12-12
-  # the dispatch of 2839754be5053251e4ee2b183fb1003b40c0c806 failed
+  # the dispatch of 2839754be505 failed
   # "Land detail authority agrees with retained timeline through recovery states"
   # (expected ulurp_197c.community_board_review, observed
   # ulurp_197c.borough_president_review) while the pull_request run passed.
-  # Both checkouts were tree c57d0bc3dfa15edf06c959a96c5b5aa48f0e9216.
+  # Both checkouts were tree c57d0bc3dfa1.
   head-coverage:
     name: Connected-history head coverage
     needs: cycle

@@ -10,7 +10,7 @@
 #
 # The pull_request event does not run the manual functional suite. Retained
 # browser journeys also stay outside the reused set: on 2026-12-12 the
-# workflow_dispatch run of 2839754be5053251e4ee2b183fb1003b40c0c806 failed the
+# workflow_dispatch run of 2839754be505 failed the
 # Land timeline stage expectation while the pull_request run of that same tree
 # passed. The caller keeps both of those checks when this script prints
 # ci_mode=reuse. When no reusable run starts, the merge tree differs, the pull

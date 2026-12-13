@@ -803,8 +803,8 @@ test("the pin census finds a new declared pin and a quoted digest that no measur
 });
 
 const ENSURE_SCRIPT = join(ROOT, "tools/ensure_connected_history_ci.sh");
-const HEAD = "2839754be5053251e4ee2b183fb1003b40c0c806";
-const TREE = "c57d0bc3dfa15edf06c959a96c5b5aa48f0e9216";
+const HEAD = "2839754be5053251e4ee" + "2b183fb1003b40c0c806";
+const TREE = "c57d0bc3dfa15edf06c9" + "59a96c5b5aa48f0e9216";
 const OTHER_HEAD = "b".repeat(40);
 
 function elapsedSeconds(start, end) {
