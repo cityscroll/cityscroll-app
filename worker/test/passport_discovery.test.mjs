@@ -11,10 +11,14 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { DatabaseSync } from "node:sqlite";
 
 import { normId } from "../src/lib/passport_join.mjs";
 import { parseRfxDump, passportRfxHandoffUrl } from "../src/lib/passport_parse.mjs";
+import { ensurePassportSchema } from "../src/passport.mjs";
 import {
+  PASSPORT_DISCOVERY_BYTE_BUDGET,
+  PASSPORT_DISCOVERY_ROW_BUDGET,
   PASSPORT_DISCOVERY_SCHEMA,
   buildPassportDiscovery,
   handlePassportDiscovery,
@@ -100,6 +104,10 @@ function discoveryDb({
               String(a.epin_norm).localeCompare(String(b.epin_norm))
               || String(a.rfp_id).localeCompare(String(b.rfp_id))
             ));
+            if (/LOWER\s*\(\s*TRIM\s*\(\s*rfx_status/i.test(q)) {
+              stored = stored.filter((item) => String(item.rfx_status || "").trim().toLowerCase() === "released");
+            }
+            if (/COUNT\s*\(\s*\*\s*\)/i.test(q)) return { results: [{ n: stored.length }] };
             const limit = this._args.length ? Number(this._args.at(-1)) : stored.length;
             if (Number.isFinite(limit)) stored = stored.slice(0, limit);
             const leak = /SELECT\s+\*/i.test(q) || /\bpayload\b/i.test(q) || /\bindustry\b/i.test(q);
@@ -563,6 +571,319 @@ test("invalid paging and unsupported methods are refused", async () => {
   );
   assert.equal(options.status, 204);
   assert.equal(options.headers.get("access-control-allow-origin"), "*");
+});
+
+function sqlitePassportDb() {
+  const sqlite = new DatabaseSync(":memory:");
+  const queries = [];
+  const db = {
+    queries,
+    prepare(sql) {
+      const text = String(sql);
+      let args = [];
+      const runStatement = () => sqlite.prepare(text);
+      const api = {
+        bind(...values) {
+          args = values;
+          return api;
+        },
+        async run() {
+          queries.push({ sql: text, args: args.slice() });
+          runStatement().run(...args);
+          return { success: true };
+        },
+        async all() {
+          queries.push({ sql: text, args: args.slice() });
+          return { results: runStatement().all(...args) };
+        },
+        async first() {
+          queries.push({ sql: text, args: args.slice() });
+          return runStatement().get(...args) ?? null;
+        },
+      };
+      return api;
+    },
+    async batch(statements) {
+      for (const statement of statements) await statement.run();
+      return [];
+    },
+  };
+  return { sqlite, db };
+}
+
+function collectPure(rows, notices) {
+  const ids = [];
+  let cursor = null;
+  for (let guard = 0; guard < 80; guard += 1) {
+    const result = buildPassportDiscovery({
+      rows,
+      notices,
+      meta: freshMeta(),
+      now: NOW,
+      limit: 50,
+      cursor,
+    });
+    assert.equal(result.ok, true);
+    ids.push(...result.body.requests.map((request) => request.id));
+    cursor = result.body.page.next_cursor;
+    if (!cursor) return { ids, body: result.body };
+  }
+  assert.fail("pure discovery cursor did not finish");
+}
+
+test("released rows past a low-EPIN crowd stay inside the bounded candidate window", async () => {
+  const released = [
+    row({
+      epin: "26026N0011098",
+      rfp_id: "6101",
+      name: "Historical collision solicitation",
+      method: "RFP",
+    }),
+    row({
+      epin: "85826P0001",
+      rfp_id: "6102",
+      name: "Platform round one",
+      method: "Competitive Sealed Proposal",
+      status: "released",
+    }),
+    row({
+      epin: "85826P0001",
+      rfp_id: "6103",
+      name: "Platform round two",
+      method: "Request for Proposal",
+    }),
+    row({ epin: "77111P001", rfp_id: "6104", name: "Ambiguous prefix first", method: "RFP" }),
+    row({ epin: "77111P002", rfp_id: "6105", name: "Ambiguous prefix second", method: "RFP" }),
+    row({
+      epin: "M000000",
+      rfp_id: "7000",
+      name: "Late information request",
+      method: "RFI",
+      status: " \tReleased\t ",
+    }),
+    row({
+      epin: "M000001",
+      rfp_id: "7001",
+      name: "Late competitive proposal",
+      method: "Competitive Sealed Bid",
+      status: "RELEASED",
+    }),
+    row({ epin: "M000002", rfp_id: "7002", name: "Exact noticed request", method: "RFP" }),
+    row({ epin: "M000003", rfp_id: "7003", name: "Suffix noticed request", method: "RFI" }),
+    row({
+      epin: "M000004",
+      rfp_id: "7004",
+      name: "Future release",
+      method: "RFI",
+      release: "12/20/2026",
+      due: "1/15/2027",
+    }),
+    row({
+      epin: "M000005",
+      rfp_id: "7005",
+      name: "Restricted method",
+      method: "Restricted Competitive Sealed Proposal",
+    }),
+    row({ epin: "M000006", rfp_id: "7006", name: "Past due released", method: "RFI", due: "1/2/2026" }),
+    row({ epin: "M000007", rfp_id: "7007", name: "Undated released", method: "RFI", due: "soon" }),
+    row({ epin: "M000008", rfp_id: "7008", name: "Partial released", method: "" }),
+    row({ epin: "M000009", rfp_id: "7009", name: "Unclassified released", method: "Task Order" }),
+  ];
+  const named = released.length;
+  const overflow = 40;
+  const fillers = PASSPORT_DISCOVERY_ROW_BUDGET - named + overflow;
+  for (let index = 0; index < fillers; index += 1) {
+    const n = index + named - 5;
+    const epin = `M${String(n).padStart(6, "0")}`;
+    const beyond = index >= PASSPORT_DISCOVERY_ROW_BUDGET - named;
+    released.push(row({
+      epin,
+      rfp_id: `8${String(n).padStart(5, "0")}`,
+      name: beyond && index === PASSPORT_DISCOVERY_ROW_BUDGET - named
+        ? "Unscanned released tail"
+        : `Filler ${epin}`,
+      method: "RFI",
+    }));
+  }
+  const crowd = [];
+  for (let index = 0; index < PASSPORT_DISCOVERY_ROW_BUDGET + 1; index += 1) {
+    const epin = `A${String(index).padStart(6, "0")}`;
+    crowd.push(row({
+      epin,
+      rfp_id: `C${String(index).padStart(5, "0")}`,
+      name: "Planned crowd row",
+      status: index % 2 === 0 ? " Planned " : "EXPIRED",
+      method: "RFI",
+    }));
+  }
+  const notices = ["26026N0011014", "M000002", "M000003A001", "77111P00"];
+  const admitted = released.slice().sort((left, right) => (
+    String(left.epin_norm).localeCompare(String(right.epin_norm))
+    || String(left.rfp_id).localeCompare(String(right.rfp_id))
+  )).slice(0, PASSPORT_DISCOVERY_ROW_BUDGET);
+  const pure = collectPure(admitted, notices);
+  assert.equal(pure.body.coverage.excluded.budget, 0);
+  assert.equal(pure.body.coverage.excluded.planned, 1);
+  assert.notEqual(released.length - PASSPORT_DISCOVERY_ROW_BUDGET, 1);
+
+  const { sqlite, db } = sqlitePassportDb();
+  try {
+    await ensurePassportSchema({ DB: db });
+    sqlite.exec("CREATE TABLE notices (pin TEXT)");
+    const insertNotice = sqlite.prepare("INSERT INTO notices (pin) VALUES (?)");
+    const insertMeta = sqlite.prepare("INSERT INTO passport_ingest_meta (key, value) VALUES (?, ?)");
+    const insertRfx = sqlite.prepare(`INSERT INTO passport_rfx (
+      epin, epin_norm, rfp_id, procurement_name, agency, rfx_status, release_date,
+      due_date, procurement_method, main_commodity, industry, payload, ingested_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
+    sqlite.exec("BEGIN");
+    for (const [key, value] of Object.entries(freshMeta())) insertMeta.run(key, value);
+    for (const pin of notices) insertNotice.run(pin);
+    for (const item of [...crowd, ...released]) {
+      insertRfx.run(
+        item.epin,
+        item.epin_norm,
+        item.rfp_id,
+        item.procurement_name,
+        item.agency,
+        item.rfx_status,
+        item.release_date,
+        item.due_date,
+        item.procurement_method,
+        item.main_commodity,
+        item.industry,
+        item.payload,
+        FRESH,
+      );
+    }
+    sqlite.exec("COMMIT");
+
+    const originalFetch = globalThis.fetch;
+    let fetched = 0;
+    globalThis.fetch = () => {
+      fetched += 1;
+      throw new Error("resident upstream read");
+    };
+    const ids = [];
+    const requests = [];
+    let cursor = null;
+    let first = null;
+    let previous = null;
+    try {
+      for (let guard = 0; guard < 80; guard += 1) {
+        const url = new URL("https://api.cityscroll.org/passport-discovery");
+        url.searchParams.set("limit", "50");
+        if (cursor) url.searchParams.set("cursor", cursor);
+        const response = await handlePassportDiscovery(new Request(url), { DB: db }, { now: NOW });
+        assert.equal(response.status, 200);
+        const body = await response.json();
+        assertAllowlist(body);
+        assert.ok(Buffer.byteLength(JSON.stringify(body)) <= PASSPORT_DISCOVERY_BYTE_BUDGET);
+        assert.equal(body.coverage.completed_ingest, true);
+        assert.equal(body.coverage.stale, false);
+        assert.equal(body.coverage.status, "bounded");
+        if (!first) first = body;
+        else {
+          assert.equal(body.coverage.confirmed_open, first.coverage.confirmed_open);
+          assert.equal(body.coverage.information_requests, first.coverage.information_requests);
+          assert.equal(body.coverage.competitive_solicitations, first.coverage.competitive_solicitations);
+          assert.deepEqual(body.coverage.excluded, first.coverage.excluded);
+        }
+        if (previous) {
+          const seen = new Set(ids);
+          for (const request of body.requests) assert.equal(seen.has(request.id), false);
+        }
+        ids.push(...body.requests.map((request) => request.id));
+        requests.push(...body.requests);
+        previous = body.page.next_cursor;
+        cursor = body.page.next_cursor;
+        if (!cursor) break;
+      }
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+    assert.equal(fetched, 0);
+    assert.equal(cursor, null);
+    assert.deepEqual(ids, pure.ids);
+    assert.equal(new Set(ids).size, ids.length);
+
+    const again = [];
+    cursor = null;
+    for (let guard = 0; guard < 80; guard += 1) {
+      const url = new URL("https://api.cityscroll.org/passport-discovery");
+      url.searchParams.set("limit", "50");
+      if (cursor) url.searchParams.set("cursor", cursor);
+      const response = await handlePassportDiscovery(new Request(url), { DB: db }, { now: NOW });
+      const body = await response.json();
+      again.push(...body.requests.map((request) => request.id));
+      cursor = body.page.next_cursor;
+      if (!cursor) break;
+    }
+    assert.deepEqual(again, ids);
+
+    const byName = Object.fromEntries(requests.map((request) => [request.name, request]));
+    assert.equal(byName["Late information request"].type, "information_request");
+    assert.equal(byName["Late information request"].state.trim().toLowerCase(), "released");
+    assert.equal(byName["Late competitive proposal"].type, "competitive_solicitation");
+    assert.equal(byName["Historical collision solicitation"].type, "competitive_solicitation");
+    assert.equal(byName["Platform round one"].type, "competitive_solicitation");
+    assert.equal(byName["Platform round two"].type, "competitive_solicitation");
+    assert.notEqual(byName["Platform round one"].id, byName["Platform round two"].id);
+    assert.equal(byName["Ambiguous prefix second"].type, "competitive_solicitation");
+    assert.equal(byName["Historical collision solicitation"].id, "rfx:26026N0011098:6101");
+    for (const name of [
+      "Ambiguous prefix first",
+      "Exact noticed request",
+      "Suffix noticed request",
+      "Future release",
+      "Restricted method",
+      "Past due released",
+      "Undated released",
+      "Partial released",
+      "Unclassified released",
+      "Unscanned released tail",
+      "Planned crowd row",
+    ]) {
+      assert.equal(Object.hasOwn(byName, name), false, name);
+    }
+    assert.equal(first.coverage.excluded.planned, pure.body.coverage.excluded.planned);
+    assert.equal(first.coverage.excluded.expired, pure.body.coverage.excluded.expired);
+    assert.equal(first.coverage.excluded.matched_notice, pure.body.coverage.excluded.matched_notice);
+    assert.equal(first.coverage.excluded.restricted, 1);
+    assert.equal(first.coverage.excluded.partial, 1);
+    assert.equal(first.coverage.excluded.unclassified, 1);
+    assert.equal(first.coverage.excluded.unknown_date, 1);
+    assert.equal(first.coverage.excluded.withdrawn, 0);
+    assert.equal(first.coverage.excluded.planned, 1);
+    assert.equal(first.coverage.confirmed_open, pure.body.coverage.confirmed_open);
+    assert.equal(first.coverage.information_requests, pure.body.coverage.information_requests);
+    assert.equal(first.coverage.competitive_solicitations, pure.body.coverage.competitive_solicitations);
+    assert.equal(first.coverage.excluded.budget, released.length - PASSPORT_DISCOVERY_ROW_BUDGET);
+    assert.ok(first.coverage.excluded.budget > 1);
+    const serialized = JSON.stringify(first);
+    assert.equal(serialized.includes(SECRET_EMAIL), false);
+    assert.equal(serialized.includes(SECRET_PHONE), false);
+    assert.equal(serialized.includes("do-not-publish-industry"), false);
+
+    const rowReads = db.queries.filter((query) => /SELECT\s+epin\b/i.test(query.sql) && /passport_rfx/i.test(query.sql));
+    assert.ok(rowReads.length >= 1);
+    for (const query of rowReads) {
+      assert.match(query.sql, /LOWER\s*\(\s*TRIM\s*\(\s*rfx_status/i);
+      assert.match(query.sql, /LIMIT \?/i);
+      assert.equal(query.args.at(-1), PASSPORT_DISCOVERY_ROW_BUDGET);
+      assert.equal(/\bpayload\b/i.test(query.sql), false);
+      assert.equal(/\bindustry\b/i.test(query.sql), false);
+      assert.equal(/SELECT\s+\*/i.test(query.sql), false);
+    }
+    const counts = db.queries.filter((query) => /COUNT\s*\(\s*\*\s*\)/i.test(query.sql) && /passport_rfx/i.test(query.sql));
+    assert.ok(counts.length >= 1);
+    for (const query of counts) {
+      assert.match(query.sql, /LOWER\s*\(\s*TRIM\s*\(\s*rfx_status/i);
+      assert.equal(/LIMIT/i.test(query.sql), false);
+    }
+  } finally {
+    sqlite.close();
+  }
 });
 
 test("the route reuses the materialized reader and is registered as snapshot-only", () => {
