@@ -1427,6 +1427,14 @@ jobs:
         uses: ./.github/actions/use-site-artifact
         with:
           artifact-name: browser-pr-site-${{ github.run_id }}
+      - name: Restore the pinned lookup tail release
+        # The census opens agency_constellation_lookup.json from the checkout
+        # and reads route states from the served site. Pages does not upload
+        # this cohort, so both locations get the same pinned bytes.
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        uses: ./.github/actions/ensure-lookup-tail-release
+        with:
+          overlay-site-dir: _site
       - uses: ./.github/actions/setup-playwright
         if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
       - name: Run rendered-census primary
@@ -1488,6 +1496,10 @@ jobs:
         uses: ./.github/actions/use-site-artifact
         with:
           artifact-name: browser-pr-site-${{ github.run_id }}
+      - name: Restore the pinned lookup tail release
+        uses: ./.github/actions/ensure-lookup-tail-release
+        with:
+          overlay-site-dir: _site
       - uses: ./.github/actions/setup-playwright
       - name: Retry rendered-census on a fresh hosted runner
         env:

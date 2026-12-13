@@ -223,6 +223,19 @@ test("a built site overlay receives the hydrated cohort and nothing else", async
   });
 });
 
+test("rendered-census restores the pinned lookup tail before it opens the cohort", () => {
+  const ci = readFileSync(join(REPO, ".github/workflows/ci.yml"), "utf8");
+  const primary = ci.slice(ci.indexOf("  a11y-rendered-census-primary:\n"), ci.indexOf("  a11y-rendered-census-retry:\n"));
+  const retry = ci.slice(ci.indexOf("  a11y-rendered-census-retry:\n"), ci.indexOf("  a11y-routes-focus-primary:\n"));
+  for (const body of [primary, retry]) {
+    const artifact = body.indexOf("use-site-artifact");
+    const restore = body.indexOf("uses: ./.github/actions/ensure-lookup-tail-release");
+    const overlay = body.indexOf("overlay-site-dir: _site", restore);
+    const run = body.indexOf("tools/run_a11y_ci_shard.sh rendered-census");
+    assert.ok(artifact > 0 && restore > artifact && overlay > restore && run > overlay);
+  }
+});
+
 test("builds hydrate the lookup tail after organization inputs and before geography", () => {
   const build = readFileSync(join(REPO, "tools/build_cloudflare_pages.mjs"), "utf8");
   const orgAt = build.indexOf('runNode(sourceDir, "hydrate_org_entity_geo_release.mjs"');
