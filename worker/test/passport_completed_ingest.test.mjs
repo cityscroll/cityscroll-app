@@ -8,7 +8,9 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import vm from "node:vm";
 import { DatabaseSync } from "node:sqlite";
+import { iteratePassportDataRows } from "../src/lib/passport_parse.mjs";
 
 import { buildPassportDiscovery } from "../src/passport_discovery.mjs";
 import {
@@ -17,6 +19,7 @@ import {
   passportHistoricalInvocationQueries,
   passportPlannedInvocationQueries,
   passportProductBatches,
+  passportServingMatchesVerified,
   PASSPORT_INVOCATION_QUERY_BUDGET,
   PASSPORT_PAYLOAD_MAX_BYTES,
   PASSPORT_SCHEDULED_DEADLINE_MS,
@@ -471,6 +474,8 @@ test("a fresh snapshot records the vintage and discovery can see the released re
   assert.equal(meta.last_ok, "true");
   assert.equal(meta.last_error, "");
   assert.equal(meta.publish_phase, "complete");
+  assert.equal(meta.attempt_outcome, "verified");
+  assert.equal(meta.attempt_phase, "complete");
   assert.equal(JSON.parse(meta.last_modified).rfx, "Sat, 12 Dec 2026 05:37:04 GMT");
   assert.equal(sqlite.prepare("SELECT title FROM passport_contracts").get().title, "Bridge inspection");
   const index = sqlite.prepare(
@@ -758,14 +763,201 @@ test("the measured populations publish under the invocation cap", async () => {
   sqlite.close();
 });
 
-test("the daily schedule materializes PASSPort after notices and before notice prewarm", () => {
+test("PASSPort is the only work on its schedule and is absent from the delivery chain", () => {
   const source = readFileSync(new URL("../src/worker.mjs", import.meta.url), "utf8");
-  const notices = source.indexOf('label: "notices ingest"');
+  const twelve = source.indexOf('event.cron === "0 12 * * *"');
   const passport = source.indexOf('"passport public ingest"');
-  const prewarm = source.indexOf('"notice read-model prewarm"');
-  assert.ok(notices !== -1 && passport !== -1 && prewarm !== -1);
-  assert.ok(notices < passport && passport < prewarm);
+  const cronReturn = source.indexOf("\n      return;\n    }\n    const deferSearchUsageRefresh");
+  const searchUse = source.indexOf("const searchUsageRefresh");
+  const advisories = source.indexOf("const runSharedAdvisories");
+  assert.ok(twelve !== -1 && passport !== -1 && cronReturn !== -1);
+  assert.ok(twelve < passport && passport < cronReturn);
+  assert.ok(cronReturn < searchUse && cronReturn < advisories);
+  assert.equal(source.slice(cronReturn).includes('"passport public ingest"'), false);
+  assert.equal(source.slice(cronReturn).includes("ingestPassportPublic"), false);
+  assert.equal(source.split('"passport public ingest"').length - 1, 1);
+  assert.equal(source.split("ingestPassportPublic(").length - 1, 1);
   assert.match(source, /ingestPassportPublic\(env,\s*\{\s*signal\s*\}\)/);
   assert.match(source, /Number\(PASSPORT_SCHEDULED_DEADLINE_MS\)/);
-  assert.equal(source.split('"passport public ingest"').length - 1, 1);
+  const branch = source.slice(twelve, cronReturn);
+  for (const absent of [
+    "notices ingest",
+    "notice read-model prewarm",
+    "enqueueDigestJobs",
+    "refreshPublicSearchUsageSnapshot",
+    "reconcileStaleDigestShadowRebuilds",
+  ]) {
+    assert.equal(branch.includes(absent), false, absent);
+  }
+});
+
+test("a dump row can be split across chunks without keeping a second copy", async () => {
+  async function* chunks() {
+    yield 'var public_ctr_data = [\n["a","ep[in]","x"';
+    yield '],\n["b","other","y"]\n];';
+  }
+  const rows = [];
+  for await (const row of iteratePassportDataRows(chunks(), { varname: "public_ctr_data", kind: "contracts" })) {
+    rows.push(row);
+  }
+  assert.equal(rows.length, 2);
+  assert.equal(rows[0][1], "ep[in]");
+  assert.equal(rows[1][1], "other");
+});
+
+test("html and a truncated dump are rejected before they become rows", async () => {
+  async function* html() {
+    yield "<!DOCTYPE html><html>blocked</html>";
+  }
+  await assert.rejects(async () => {
+    for await (const row of iteratePassportDataRows(html(), { varname: "public_ctr_data", kind: "contracts" })) {
+      assert.fail(JSON.stringify(row));
+    }
+  }, (error) => error.reason === "contracts-body-html");
+});
+
+test("an abrupt loss after the attempt opens leaves the verified snapshot", async () => {
+  const { sqlite, DB } = database();
+  seedLastGood(sqlite);
+  let calls = 0;
+  const original = globalThis.fetch;
+  globalThis.fetch = async () => {
+    calls += 1;
+    throw new Error("fetch should not run");
+  };
+  try {
+    await assert.rejects(
+      () => ingestPassportPublic({ DB }, { abandonAfter: "started" }),
+      /lost the isolate/,
+    );
+  } finally {
+    globalThis.fetch = original;
+  }
+  assert.equal(calls, 0);
+  const meta = metaOf(sqlite);
+  assert.equal(meta.last_ok, "true");
+  assert.equal(meta.ingested_at, OCTOBER);
+  assert.equal(meta.attempt_outcome, "open");
+  assert.equal(meta.attempt_phase, "started");
+  assert.equal(meta.attempt_serving_contract_rows, "1");
+  assert.equal(meta.attempt_serving_contracts_ingested_at, OCTOBER);
+  assert.equal(meta.attempt_serving_rfx_rows, "1");
+  assert.equal(meta.attempt_verified_ingested_at, OCTOBER);
+  assert.equal(meta.attempt_verified_last_ok, "true");
+  assert.notEqual(meta.attempt_started_at, meta.ingested_at);
+  assert.equal(sqlite.prepare("SELECT title FROM passport_contracts").get().title, "keep-me");
+  const discovery = buildPassportDiscovery({
+    meta: { ...meta, ok: true },
+    now: "2026-12-13T21:12:00.000Z",
+    rows: [{
+      epin: "84126P0001001",
+      epin_norm: "84126P0001001",
+      rfp_id: "RFX-KEEP",
+      procurement_name: "keep-me",
+      agency: "Transportation",
+      rfx_status: "Released",
+      release_date: "12/1/2026",
+      due_date: "12/20/2026",
+      procurement_method: "RFP",
+    }],
+  });
+  assert.equal(discovery.body.coverage.status, "stale");
+  assert.equal(discovery.body.coverage.completed_ingest, false);
+  sqlite.close();
+});
+
+test("a verified serving snapshot requires both counts and the same vintage", () => {
+  const uniform = (count, ingestedAt) => ({ count, ingested_at: ingestedAt, uniform: count > 0 });
+  const meta = { last_ok: "true", ingested_at: OCTOBER, contract_rows: "1", rfx_rows: "1" };
+  assert.equal(passportServingMatchesVerified(uniform(1, OCTOBER), uniform(1, OCTOBER), meta), true);
+  assert.equal(
+    passportServingMatchesVerified(uniform(1, FRESH_AT), uniform(1, FRESH_AT), meta),
+    false,
+  );
+  assert.equal(
+    passportServingMatchesVerified(uniform(1, OCTOBER), { count: 0, ingested_at: null, uniform: false }, meta),
+    false,
+  );
+  assert.equal(passportServingMatchesVerified(
+    uniform(5520, "2026-12-04T00:00:00.000Z"),
+    { count: 0, ingested_at: null, uniform: false },
+    { last_ok: "true", ingested_at: OCTOBER, contract_rows: "62507", rfx_rows: "12423" },
+  ), false);
+});
+
+test("a failed fetch keeps a same-count serving snapshot from a different vintage", async () => {
+  const { sqlite, DB } = database();
+  seedLastGood(sqlite);
+  sqlite.prepare("UPDATE passport_contracts SET ingested_at = ?").run(FRESH_AT);
+  sqlite.prepare("UPDATE passport_rfx SET ingested_at = ?").run(FRESH_AT);
+  const original = globalThis.fetch;
+  globalThis.fetch = async () => dumpResponse("<!DOCTYPE html><html>blocked</html>", 200);
+  try {
+    const result = await ingestPassportPublic({ DB }, { now: FRESH_AT });
+    assert.equal(result.ok, false);
+    assert.equal(result.reason, "contracts-body-html");
+  } finally {
+    globalThis.fetch = original;
+  }
+  assert.equal(sqlite.prepare("SELECT title FROM passport_contracts").get().title, "keep-me");
+  assert.equal(sqlite.prepare("SELECT ingested_at FROM passport_contracts").get().ingested_at, FRESH_AT);
+  assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM passport_rfx").get().n, 1);
+  assert.equal(metaOf(sqlite).ingested_at, OCTOBER);
+  assert.equal(metaOf(sqlite).contract_rows, "1");
+  assert.equal(metaOf(sqlite).attempt_outcome, "failed");
+  assert.equal(metaOf(sqlite).last_ok, "false");
+  sqlite.close();
+});
+
+test("the 12:00 schedule runs PASSPort once and the delivery schedules do not", async () => {
+  const source = readFileSync(new URL("../src/worker.mjs", import.meta.url), "utf8");
+  const calls = [];
+  const pending = [];
+  const context = {
+    Date,
+    AbortController,
+    AbortSignal,
+    setTimeout,
+    clearTimeout,
+    fetch() { throw new Error("unexpected scheduled test fetch"); },
+    console: { log() {}, error() {} },
+  };
+  for (const match of source.matchAll(/import\s+\{([^}]+)\}\s+from\s+"[^"]+";/g)) {
+    for (const entry of match[1].split(",").map((item) => item.trim()).filter(Boolean)) {
+      const name = entry.split(/\s+as\s+/).at(-1);
+      context[name] = async () => {
+        calls.push(name);
+        return {};
+      };
+    }
+  }
+  vm.runInNewContext(
+    `${source.replace(/^import[\s\S]*?;\s*/gm, "").replace("export default", "globalThis.worker =")}`,
+    context,
+  );
+  const ctx = { waitUntil(promise) { pending.push(promise); } };
+  const env = { ANALYTICS_ENVIRONMENT: "production", ALERT_STATE: { async get() { return null; }, async list() { return { keys: [], list_complete: true }; } } };
+  await context.worker.runScheduled({ cron: "0 12 * * *" }, env, ctx);
+  assert.equal(calls.filter((name) => name === "ingestPassportPublic").length, 1);
+  for (const absent of [
+    "ingestNotices",
+    "prewarmNotices",
+    "enqueueDigestJobs",
+    "refreshPublicSearchUsageSnapshot",
+    "reconcileStaleDigestShadowRebuilds",
+    "recoverStalledDigestShadowRuns",
+  ]) {
+    assert.equal(calls.includes(absent), false, absent);
+  }
+  assert.equal(pending.length, 0);
+  calls.length = 0;
+  await context.worker.runScheduled({ cron: "0 13 * * *" }, env, ctx);
+  assert.equal(calls.includes("ingestPassportPublic"), false);
+  assert.equal(calls.includes("reconcileStaleDigestShadowRebuilds"), true);
+  calls.length = 0;
+  await context.worker.runScheduled({ cron: "0 8 * * *" }, env, ctx);
+  assert.equal(calls.includes("ingestPassportPublic"), false);
+  calls.length = 0;
+  await context.worker.runScheduled({ cron: "0 10 * * *" }, env, ctx);
+  assert.equal(calls.includes("ingestPassportPublic"), false);
 });
