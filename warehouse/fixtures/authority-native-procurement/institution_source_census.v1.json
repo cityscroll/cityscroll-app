@@ -67,7 +67,7 @@
       },
       "shared_read_model": {
         "path": "site/data/shared_procurement_read_model.json",
-        "sha256": "59644192384df8d1c73aa0aec0ee2c8f6f43f61ccbed4a08aaedf2b6df96b922",
+        "sha256": "768650ba7ade7a14c90d241c3d8c6fc41b86cf131fb1adea815a2fe2d11f8534",
         "object_count": 20657
       }
     },

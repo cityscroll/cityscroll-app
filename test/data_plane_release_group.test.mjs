@@ -40,6 +40,7 @@ import {
   assertLockDirOutsideCheckout,
 } from "../tools/lib/data_release_writer_lock.mjs";
 import { sha256Hex } from "../tools/lib/data_release_files.mjs";
+import { sourceCohortFromBytes } from "../tools/lib/procurement_index_coherence.mjs";
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CHANNEL = "staging";
@@ -84,7 +85,7 @@ function scratch() {
 }
 
 /** Write one synthetic warehouse run (a read model with two shards, plus award links). */
-function writeRun(root, { tag, vintage = "2026-11-30T19:00:00.000Z", linksVintage = "2026-11-30T19:30:00.000Z", unlisted = false, shardBytesLie = false }) {
+function writeRun(root, { tag, vintage = "2026-11-30T19:00:00.000Z", linksVintage = "2026-11-30T19:30:00.000Z", unlisted = false, shardBytesLie = false, sealSourceCohort = false }) {
   const shardDir = path.join(root, "site/data/shared_procurement_read_model");
   mkdirSync(shardDir, { recursive: true });
   rmSync(shardDir, { recursive: true, force: true });
@@ -95,9 +96,22 @@ function writeRun(root, { tag, vintage = "2026-11-30T19:00:00.000Z", linksVintag
     return { path: `shared_procurement_read_model/shard-00${i}.json`, bytes: Buffer.byteLength(body) + (shardBytesLie && i === 1 ? 1 : 0) };
   });
   if (unlisted) writeFileSync(path.join(shardDir, "shard-009.json"), "{}");
-  writeFileSync(path.join(root, "site/data/shared_procurement_read_model.json"), JSON.stringify({
+  const model = {
     schema: "cityscroll.shared_procurement_read_model.v1", generated_at: vintage, shards,
-  }));
+  };
+  if (sealSourceCohort) {
+    const spineBytes = Buffer.from(`{"role":"spine","tag":${JSON.stringify(tag)}}`);
+    const awardsBytes = Buffer.from(`{"role":"awards","tag":${JSON.stringify(tag)}}`);
+    const mtaBytes = Buffer.from(`{"role":"mta","tag":${JSON.stringify(tag)}}`);
+    mkdirSync(path.join(root, "site/data"), { recursive: true });
+    writeFileSync(path.join(root, "site/data/procurement_spine_sources.json"), spineBytes);
+    writeFileSync(path.join(root, "site/data/ocp_awards_warehouse_lookup.json"), awardsBytes);
+    writeFileSync(path.join(root, "site/data/mta_procurement_sources.json"), mtaBytes);
+    const cohort = sourceCohortFromBytes({ spineBytes, awardsBytes, mtaBytes });
+    model.source_cohort = cohort;
+    model.coherence_receipt = { source_model_fingerprint: cohort.source_model_fingerprint };
+  }
+  writeFileSync(path.join(root, "site/data/shared_procurement_read_model.json"), JSON.stringify(model));
   writeFileSync(path.join(root, "site/data/money_award_links.json"), JSON.stringify({
     schema: "cityscroll.money_award_links.v1", generated_at: linksVintage, count: 1, solicitations: [{ request_id: `r-${tag}` }],
   }));
@@ -598,7 +612,7 @@ test("the CLI stages, promotes and rolls back a group under the writer lock, and
     const runAt = (name, tag, minutesAgo) => {
       const root = path.join(s.dir, name);
       const at = (offset) => new Date(Date.now() - (minutesAgo - offset) * 60_000).toISOString();
-      writeRun(root, { tag, vintage: at(0), linksVintage: at(10) });
+      writeRun(root, { tag, vintage: at(0), linksVintage: at(10), sealSourceCohort: true });
       mkdirSync(path.join(root, "site/data"), { recursive: true });
       writeFileSync(path.join(root, "site/data/source_contracts.json"), JSON.stringify({
         first_class_artifacts: [{ id: "fixture-policy", vintage_fields: ["generated_at"], hard_maximum_age_hours: 36 }],
