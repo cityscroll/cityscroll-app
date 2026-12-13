@@ -17,6 +17,9 @@ node tools/verify_functional_corpus.mjs --check \
 # awards release. Restore that pin before the builder reads it. Contracts
 # then reads the generated procurement query artifacts in the browser.
 node tools/hydrate_contracts_awards_release.mjs --disposable-tree
+# District activity, the certified-business directory, and the ZAP lookup are
+# pinned releases. Restore them before later builders and the site overlay.
+node tools/hydrate_org_entity_geo_release.mjs --disposable-tree
 node tools/build_shared_procurement_read_model.mjs
 
 # Capture tracked-path porcelain before materializing generated documents so a
@@ -41,5 +44,6 @@ node tools/build_primary_documents.mjs --preserve-tracked
 node tools/build_public_site.mjs --source-dir . --site-dir _site
 # Supply the same pinned data paths that the production Worker serves from R2.
 node tools/hydrate_contracts_awards_release.mjs --disposable-tree --overlay-site-dir _site
+node tools/hydrate_org_entity_geo_release.mjs --disposable-tree --overlay-site-dir _site
 
 node tools/assert_tracked_working_tree_unchanged.mjs --baseline "${TRACKED_BASELINE}"

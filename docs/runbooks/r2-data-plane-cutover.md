@@ -226,6 +226,18 @@ The Worker serves `GET /data/objects/<sha256>` from `objects/<sha256>` when the 
 
 Offline checks that only exercise the hydrator use the compact fixtures. Every other suite hydrates the pinned release before it reads the trees.
 
+## Organization, entity, and geography cohort
+
+The certified-business directory, entity-intelligence lookup, district activity, committee graph, agency obligations, and ZAP tax-lot lookup are served from verified per-dataset releases. They are not a release group. Their vintages move on different days, and the builders that read them also own other families, so a single group would take those families off the hosted refresh rail.
+
+`ops/first-class-refresh/org-entity-geo-release-pin.json` records the path, byte count, and SHA-256 of every file, plus a release id. `tools/hydrate_org_entity_geo_release.mjs` restores that pin into a disposable checkout. It prefers `GET /data/objects/<sha256>` and falls back to the channel path. The object read requires `X-CityScroll-Data-Plane: r2` and a body digest equal to the pin. The path fallback also requires the release id to start with `<dataset_id>@<release_id>`. A checkout whose files already match the pin is left in place. `--fixtures` copies the compact tree under `test/fixtures/org-entity-geo/` and does not use the network. Hosted refresh and the Pages build hydrate the pin after the contracts pin and before geography or the procurement group. Pages does not upload the cohort. Near-you, land, and routes-focus browser checks copy the hydrated pin onto the restored site artifact.
+
+District activity, the committee graph, and agency obligations are the current channel releases: the served bytes match the pin. The certified-business directory and the entity-intelligence lookup are still fetchable at `/data/objects/<sha256>` after the channel moved to a newer release. Those release ids are `objects-` plus the first 12 hex digits of the SHA-256 of the pinned file list (`<sha256> <bytes> <path>` lines), because the original publication timestamp is not on the object route and storing the current channel id next to the older bytes would be false. The channel fallback therefore fails closed for those two. The ZAP tax-lot lookup’s previous object is no longer stored. Its pin is the release the data plane still serves (`20261210T122219Z-a5da46201315`); that body differs from the last Git blob only in `materialized_at`.
+
+The Worker serves `GET /data/objects/<sha256>` from `objects/<sha256>` when the data plane is on. A missing object is a 404. Freshness for the certified-business directory, the committee graph, agency obligations, and the ZAP lookup reads the served release, not the checkout copy. District activity and entity intelligence are build inputs and have no freshness gate.
+
+Offline checks that only exercise the hydrator use the compact fixtures. Every other suite hydrates the pinned release before it reads the trees.
+
 ## Instant Rollback
 
 Roll back the procurement group with `--rollback-group procurement`. The command below is for a dataset that is not a member of an active group. A lone rollback of a group member is refused.

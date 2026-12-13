@@ -92,6 +92,7 @@ jobs:
       - name: Install worker dependencies
         run: tools/install_worker_dependencies.sh
       - uses: ./.github/actions/ensure-contracts-awards-release
+      - uses: ./.github/actions/ensure-org-entity-geo-release
       - uses: ./.github/actions/ensure-procurement-read-model
       - uses: ./.github/actions/ensure-meetings-release
       - name: Inspect bounded canary state
@@ -205,6 +206,7 @@ jobs:
       - name: Install worker dependencies
         run: tools/install_worker_dependencies.sh
       - uses: ./.github/actions/ensure-contracts-awards-release
+      - uses: ./.github/actions/ensure-org-entity-geo-release
       - uses: ./.github/actions/ensure-procurement-read-model
       - uses: ./.github/actions/ensure-meetings-release
       - name: Resolve Worker cost-control enforcement

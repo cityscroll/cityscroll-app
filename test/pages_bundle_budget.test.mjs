@@ -158,6 +158,30 @@ test("the meetings cohort is served from the data plane and is not a Pages uploa
   }
 });
 
+test("the organization, entity, and geography cohort is served from the data plane and is not a Pages upload", () => {
+  const excluded = [
+    "data/agency_obligations_lookup.json",
+    "data/committee_graph_lookup.json",
+    "data/district_activity.json",
+    "data/entity_intelligence_lookup.json",
+    "data/sbs_certified_businesses.json",
+    "data/sbs_certified_businesses",
+    "data/zap_bbl_warehouse_lookup.json",
+  ];
+  const config = readFileSync(join(ROOT, "site/_config.yml"), "utf8");
+  for (const entry of excluded) {
+    assert.match(config, new RegExp(`^  - ${entry.replaceAll(".", "\\.")}$`, "m"));
+  }
+  const published = publishedSourceFiles(ROOT).map((file) => file.relativePath);
+  for (const entry of excluded) {
+    assert.equal(
+      published.some((path) => path === entry || path.startsWith(`${entry}/`)),
+      false,
+      `${entry} must not be uploaded by Pages`,
+    );
+  }
+});
+
 test("the contracts and awards cohort is served from the data plane and is not a Pages upload", () => {
   const excluded = [
     "data/analytics_registered_contracts.json",

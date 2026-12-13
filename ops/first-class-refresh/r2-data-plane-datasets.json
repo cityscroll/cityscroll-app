@@ -245,17 +245,67 @@
     {
       "dataset_id": "entity-intelligence-lookup",
       "tier": "wave2",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/entity_intelligence_lookup.json"
+      ],
+      "owner_files": [
+        "site/pages_edge.mjs",
+        "tools/build_agency_constellation_documents.mjs",
+        "tools/build_cross_spine_shadow_census.mjs",
+        "tools/build_entity_intelligence.mjs",
+        "tools/build_keyword_search_index.mjs",
+        "tools/build_notice_mandate_backlinks.mjs",
+        "tools/build_process_conformance.mjs",
+        "tools/build_project_agency_vendor_evidence.mjs",
+        "tools/capture_guide_journeys.py",
+        "tools/d1_deploy_fingerprint.mjs",
+        "tools/lib/entity_intelligence_build.mjs",
+        "tools/measure_passport_ei_densify.mjs"
+      ],
+      "served_reader_files": [
+        "site/pages_edge.mjs"
       ]
     },
     {
       "dataset_id": "district-activity",
       "tier": "wave2",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/district_activity.json"
+      ],
+      "owner_files": [
+        "ontology/dimensions/location_resolution.mjs",
+        "ontology/flywheel_run.mjs",
+        "site/district_topic_index.mjs",
+        "site/land_nta_watch_scope.mjs",
+        "site/local_issue_results.mjs",
+        "site/location_evidence_tier.mjs",
+        "site/map_exploration.mjs",
+        "site/near_you_view.mjs",
+        "tools/build_district_activity.mjs",
+        "tools/build_location_resolution_inventory.mjs",
+        "tools/build_near_you_pages.mjs",
+        "tools/build_worker_route_read_models.mjs",
+        "tools/capture_chelsea_served_surface_production_read.py",
+        "tools/capture_place_navigation_release.py",
+        "tools/check_refresh_exact_count_assertions.mjs",
+        "tools/discovery_recovery_journey.py",
+        "tools/lib/community_district_digest.mjs",
+        "tools/lib/district_activity.mjs",
+        "tools/lib/district_weekly_digest.mjs",
+        "tools/lib/near_you_membership_served_read.py",
+        "tools/serve_near_you_capture.mjs",
+        "worker/src/lib/compile.mjs"
+      ],
+      "served_reader_files": [
+        "site/district_topic_index.mjs",
+        "site/land_nta_watch_scope.mjs",
+        "site/local_issue_results.mjs",
+        "site/location_evidence_tier.mjs",
+        "site/map_exploration.mjs",
+        "site/near_you_view.mjs",
+        "worker/src/lib/compile.mjs"
       ]
     },
     {
@@ -379,10 +429,30 @@
     {
       "dataset_id": "sbs-certified-businesses",
       "tier": "wave2b",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/sbs_certified_businesses.json",
         "site/data/sbs_certified_businesses"
+      ],
+      "owner_files": [
+        "site/organization_index_contract.mjs",
+        "site/organization_record.mjs",
+        "site/organization_search.mjs",
+        "site/sbs_certified_business_lookup.mjs",
+        "tools/build_organization_index.mjs",
+        "tools/build_sbs_certified_business_directory.mjs",
+        "tools/lib/organization_index_sources.mjs",
+        "tools/lib/public_payload_integrity.mjs",
+        "tools/private_identifier_scan.mjs",
+        "warehouse/lib/sbs_certified_business_directory.mjs",
+        "worker/src/organization_search_route.mjs"
+      ],
+      "served_reader_files": [
+        "site/organization_index_contract.mjs",
+        "site/organization_record.mjs",
+        "site/organization_search.mjs",
+        "site/sbs_certified_business_lookup.mjs",
+        "worker/src/organization_search_route.mjs"
       ]
     },
     {
@@ -737,9 +807,24 @@
     {
       "dataset_id": "committee-graph-lookup",
       "tier": "wave3",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/committee_graph_lookup.json"
+      ],
+      "owner_files": [
+        "site/app/entities.mjs",
+        "site/pages_edge.mjs",
+        "tools/build_agency_constellation_documents.mjs",
+        "tools/build_committee_graph.mjs",
+        "tools/build_keyword_search_index.mjs",
+        "tools/build_primary_documents.mjs",
+        "tools/capture_committee_shared_members_evidence.py",
+        "tools/capture_official_colleagues.py",
+        "tools/render_committee_shared_members_fixtures.mjs"
+      ],
+      "served_reader_files": [
+        "site/app/entities.mjs",
+        "site/pages_edge.mjs"
       ]
     },
     {
@@ -777,9 +862,34 @@
     {
       "dataset_id": "agency-obligations-lookup",
       "tier": "wave3",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/agency_obligations_lookup.json"
+      ],
+      "owner_files": [
+        "site/mandate_prediction_alerts.mjs",
+        "site/pages_edge.mjs",
+        "site/process_conformance.mjs",
+        "tools/build_agency_constellation_documents.mjs",
+        "tools/build_agency_obligations.mjs",
+        "tools/build_code_history_backfill.mjs",
+        "tools/build_constellation_er_accuracy_receipt.mjs",
+        "tools/build_cross_spine_shadow_census.mjs",
+        "tools/build_notice_mandate_backlinks.mjs",
+        "tools/build_primary_documents.mjs",
+        "tools/build_process_conformance.mjs",
+        "tools/capture_guide_journeys.py",
+        "tools/lib/entity_intelligence_build.mjs",
+        "tools/prepare_guide_preview.mjs",
+        "worker/src/lib/compile.mjs",
+        "worker/src/lib/filter.mjs"
+      ],
+      "served_reader_files": [
+        "site/mandate_prediction_alerts.mjs",
+        "site/pages_edge.mjs",
+        "site/process_conformance.mjs",
+        "worker/src/lib/compile.mjs",
+        "worker/src/lib/filter.mjs"
       ]
     },
     {
@@ -920,9 +1030,50 @@
     {
       "dataset_id": "zap-bbl-warehouse-lookup",
       "tier": "wave3",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/zap_bbl_warehouse_lookup.json"
+      ],
+      "owner_files": [
+        "ops/first-class-refresh/refresh-warehouse-serve-lookups.mjs",
+        "site/app/land.mjs",
+        "site/bbl_mappluto_centroids.mjs",
+        "site/land_place_membership.mjs",
+        "site/land_project_map_points.mjs",
+        "tools/build_agency_constellation_documents.mjs",
+        "tools/build_bbl_mappluto_centroids.mjs",
+        "tools/build_dob_cofo_lookup.mjs",
+        "tools/build_e_designation_digest.mjs",
+        "tools/build_historical_project_context.mjs",
+        "tools/build_land_mapability_census.mjs",
+        "tools/build_land_project_catalog.mjs",
+        "tools/build_land_project_geometry.mjs",
+        "tools/build_land_project_geometry_source.mjs",
+        "tools/build_land_project_map_points.mjs",
+        "tools/build_later_housing_activity.mjs",
+        "tools/build_property_cross_domain.mjs",
+        "tools/build_zap_bbl_warehouse_lookup.mjs",
+        "tools/land_place_refresh.mjs",
+        "tools/lib/entity_intelligence_build.mjs",
+        "tools/lib/land_mapability_census.mjs",
+        "tools/lib/warehouse_route_scoped_publication.mjs",
+        "tools/source_health_observations.mjs",
+        "tools/worker_startup_budget.mjs",
+        "warehouse/lib/zap_bbl_lookup.mjs",
+        "warehouse/scripts/refresh_e_designations.mjs",
+        "warehouse/scripts/refresh_housing_project_activity.mjs",
+        "worker/src/lib/zap_bbl_warehouse_lookup.mjs",
+        "worker/src/project_connections.mjs",
+        "worker/src/zap_outcomes.mjs"
+      ],
+      "served_reader_files": [
+        "site/app/land.mjs",
+        "site/bbl_mappluto_centroids.mjs",
+        "site/land_place_membership.mjs",
+        "site/land_project_map_points.mjs",
+        "worker/src/lib/zap_bbl_warehouse_lookup.mjs",
+        "worker/src/project_connections.mjs",
+        "worker/src/zap_outcomes.mjs"
       ]
     }
   ]

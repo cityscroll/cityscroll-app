@@ -47,6 +47,9 @@ jobs:
       - name: Restore pinned contracts and awards releases
         run: node tools/hydrate_contracts_awards_release.mjs --disposable-tree
 
+      - name: Restore pinned organization, entity, and geography releases
+        run: node tools/hydrate_org_entity_geo_release.mjs --disposable-tree
+
       - name: Characterization tests
         run: |
           node --test \

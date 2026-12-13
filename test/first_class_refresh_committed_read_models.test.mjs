@@ -687,16 +687,20 @@ test("a release-group member may stop its Git commits; other derived datasets ma
     [
       "address-index",
       "agency-fiscal-context",
+      "agency-obligations-lookup",
       "agency-relationships-data",
       "analytics-first-payment-timing",
       "analytics-payments",
       "analytics-performance-evidence",
       "analytics-registered-contracts",
       "award-registration-dwell-observations",
+      "committee-graph-lookup",
       "community-board-budget-register",
       "community-board-meeting-index",
       "community-board-payment-actuals",
+      "district-activity",
       "dob-cofo-lookup",
+      "entity-intelligence-lookup",
       "exam-certification-constellation",
       "historical-project-context",
       "irs-eo-bmf-ny",
@@ -721,9 +725,11 @@ test("a release-group member may stop its Git commits; other derived datasets ma
       "procurement-project-history",
       "procurement-site-evidence",
       "procurement-spine-sources",
+      "sbs-certified-businesses",
       "shared-meeting-read-model",
       "shared-procurement-read-model",
       "tax-lien-sale-bbl",
+      "zap-bbl-warehouse-lookup",
     ],
   );
   const pilot = live.datasets.find((dataset) => dataset.dataset_id === "shared-procurement-read-model");
@@ -738,16 +744,17 @@ test("a release-group member may stop its Git commits; other derived datasets ma
   assert.deepEqual(bareGate.map((violation) => violation.path), ["site/data/money_award_links.json"]);
 
   for (const id of [
-    "entity-intelligence-lookup",
+    "agency-obligations-lookup",
+    "committee-graph-lookup",
     "district-activity",
+    "entity-intelligence-lookup",
+    "sbs-certified-businesses",
+    "zap-bbl-warehouse-lookup",
   ]) {
     const entry = live.datasets.find((dataset) => dataset.dataset_id === id);
     assert.ok(entry, `${id} is registered`);
-    assert.equal(entry.git_commit, true, `${id} keeps its Git commits until it has no committed dependents`);
-    const flipped = { datasets: [{ ...entry, git_commit: false }] };
-    const violations = retiredDatasetReaders(flipped, { root: REPO_ROOT });
-    assert.ok(violations.length > 0, `retiring ${id} must be refused: tracked files still read it`);
-    assert.ok(violations.every((violation) => violation.dataset_id === id));
+    assert.equal(entry.git_commit, false, `${id} is restored from its pinned release`);
+    assert.ok((entry.owner_files || []).length > 0, `${id} names the readers the pin hydrates`);
   }
 });
 
