@@ -19,10 +19,10 @@
       "phase": "WH-06",
       "dataset_id": "2iga-a6mk",
       "mode": "bulk_warehouse",
-      "materialized_at": "2026-12-10T23:16:33.373Z",
+      "materialized_at": "2026-12-10T11:49:41.031Z",
       "project_count": 24625,
       "bbl_row_count": 50918,
-      "sha256": "5342a0b1116193a5501058cb09acf765d308632ac4e6ff1e1f197ff19d5273fa"
+      "sha256": "3ef48f06c0e9c1fbcd21f5ac1f96ebac353dcc688418b42dffbed0dba9400356"
     },
     "mappluto_centroids": {
       "path": "site/data/bbl_mappluto_centroids_lookup.json",
