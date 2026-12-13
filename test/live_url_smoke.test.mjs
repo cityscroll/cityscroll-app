@@ -4,8 +4,10 @@
 // body, redirect loop, 200-with-error-page, healthy content.
 
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { publicDataPath } from "../tools/hydrate_meetings_release.mjs";
 import {
   API_HEALTH_MARKER,
   CONTENT_MARKER,
@@ -342,6 +344,11 @@ test("Cloudflare Pages and deploy-worker run the live-URL smoke after deploy", (
       /--set\s+post-flip/,
       `${name} must not run post-flip set until cutover is authorized`,
     );
+    assert.doesNotMatch(
+      smokeBlock.slice(0, 700),
+      /--meeting-origin|--data-plane-origin|--pin\b/,
+      `${name} must not take a broad host or pin override`,
+    );
   }
 });
 
@@ -508,6 +515,7 @@ test("smoke resolves both families once per host and asserts the published pages
   assert.equal(result.ok, true, result.failures.join("\n"));
   assert.equal(result.results.length, 4);
   assert.equal(fixture.requests.filter((url) => url === `${BASE}${MEETING_READ_MODEL_PATH}`).length, 1);
+  assert.ok(!fixture.requests.some((url) => url.includes("artifact-manifest") || url.includes("/data/objects/")));
   assert.deepEqual(result.results.filter((item) => item.meetingId).map((item) => item.meetingId), [rows[2].meeting_id, rows[1].meeting_id]);
   assert.ok(result.results.every((item) => !item.resolutionWarning));
 });
@@ -578,5 +586,271 @@ test("fallback pages still need the exact historical ID, title, and meeting mark
     if (!valid) {
       for (const target of CANONICAL_MEETING_TARGETS) assert.ok(result.failures.join("\n").includes(target.meetingId));
     }
+  }
+});
+
+const DEPLOY = "https://deploy.example";
+const COMMIT = "deployment-commit-under-test";
+const PLANE = "https://api.cityscroll.org";
+const ORIGIN = "https://origin.example";
+const HTML_SHELL = "<!doctype html><html><title>CityScroll</title><body>CityScroll</body></html>";
+
+function rich(status, body, headerMap = {}) {
+  const entries = Object.entries(headerMap);
+  return {
+    status,
+    text: async () => body,
+    headers: {
+      get(name) {
+        const want = String(name).toLowerCase();
+        const found = entries.find(([key]) => key.toLowerCase() === want);
+        return found ? found[1] : null;
+      },
+    },
+  };
+}
+
+function pinnedCatalog(catalog, { origin = ORIGIN, releaseId = "2026-release" } = {}) {
+  const body = JSON.stringify(catalog);
+  const file = {
+    path: "site/data/shared_meeting_read_model.json",
+    body,
+    sha256: createHash("sha256").update(body).digest("hex"),
+    bytes: Buffer.byteLength(body),
+  };
+  return {
+    file,
+    pin: {
+      schema: "cityscroll.meetings_release_pin.v1",
+      origin,
+      datasets: [{
+        dataset_id: "shared-meeting-read-model",
+        release_id: releaseId,
+        files: [{ path: file.path, sha256: file.sha256, bytes: file.bytes }],
+      }],
+    },
+  };
+}
+
+function deploymentFetch({
+  catalog = model(),
+  manifestCommit = COMMIT,
+  planeStatus = null,
+  objectStatus = null,
+  channelBody = null,
+  pageResponse,
+  manifestBody = null,
+} = {}) {
+  const pinned = pinnedCatalog(catalog);
+  const requests = [];
+  let planeAttempts = 0;
+  const fetchImpl = async (url) => {
+    const key = cleanUrl(url);
+    requests.push(key);
+    if (key === `${DEPLOY}${MEETING_READ_MODEL_PATH}`) return rich(200, HTML_SHELL, { "content-type": "text/html" });
+    if (key === `${DEPLOY}/artifact-manifest.json`) {
+      return rich(200, manifestBody ?? JSON.stringify({
+        schema: "cityscroll.served-artifact-manifest.v1",
+        source_commit_sha: manifestCommit,
+        artifact_hash: "ab".repeat(32),
+        generated_at: "2026-12-13T00:52:00.000Z",
+        deployment_at: "2026-12-13T00:52:00.000Z",
+      }), { "content-type": "application/json" });
+    }
+    if (key === `${ORIGIN}/data/objects/${pinned.file.sha256}`) {
+      if (objectStatus) return rich(objectStatus, "missing");
+      return rich(200, pinned.file.body, {
+        "content-type": "application/octet-stream",
+        "x-cityscroll-data-plane": "r2",
+      });
+    }
+    if (key === `${PLANE}${publicDataPath(pinned.file.path)}`) {
+      planeAttempts += 1;
+      const status = typeof planeStatus === "function" ? planeStatus(planeAttempts) : planeStatus;
+      if (status) return rich(status, "unavailable");
+      return rich(200, channelBody ?? pinned.file.body, {
+        "content-type": "application/json",
+        "x-cityscroll-data-plane": "r2",
+        "x-cityscroll-data-release": "shared-meeting-read-model@2026-release",
+      });
+    }
+    if (key === `${DEPLOY}/` || key === `${DEPLOY}/about.html`) return rich(200, "<title>CityScroll</title>");
+    const row = rows.find((item) => key === `${DEPLOY}/meetings/${encodeURIComponent(item.meeting_id)}/`);
+    if (row) return pageResponse?.(row) ?? rich(200, document(row));
+    return rich(404, "Page not found");
+  };
+  return { requests, fetchImpl, pinned };
+}
+
+function smokeClock({ timeoutMs = 720000, intervalMs = 20000 } = {}) {
+  let clock = 0;
+  let sleeps = 0;
+  return {
+    timeoutMs,
+    intervalMs,
+    now: () => clock,
+    sleep: async (ms) => { sleeps += 1; clock += ms; },
+    sleeps: () => sleeps,
+  };
+}
+
+const proofOptions = (fixture) => ({
+  deploymentCommit: COMMIT,
+  pin: fixture.pinned.pin,
+});
+
+test("an HTML shell resolves both families from the matching pinned release", async () => {
+  const fixture = deploymentFetch();
+  const clock = smokeClock();
+  const result = await runSmoke({
+    targets: targetsFromCli({ baseUrl: DEPLOY }),
+    fetchImpl: fixture.fetchImpl,
+    ...clock,
+    ...proofOptions(fixture),
+  });
+  assert.equal(result.ok, true, result.failures.join("\n"));
+  assert.equal(result.attempts, 1);
+  assert.equal(clock.sleeps(), 0);
+  assert.deepEqual(
+    result.results.filter((item) => item.meetingId).map((item) => item.meetingId),
+    [rows[2].meeting_id, rows[1].meeting_id],
+  );
+  assert.ok(result.results.filter((item) => item.meetingId).every((item) => item.resolutionProof?.includes(COMMIT)));
+  assert.ok(result.results.every((item) => !item.resolutionWarning));
+  assert.ok(fixture.requests.includes(`${ORIGIN}/data/objects/${fixture.pinned.file.sha256}`));
+  assert.ok(fixture.requests.includes(`${PLANE}${publicDataPath(fixture.pinned.file.path)}`));
+  for (const historical of CANONICAL_MEETING_TARGETS) {
+    assert.ok(!fixture.requests.some((url) => url.includes(encodeURIComponent(historical.meetingId))));
+  }
+});
+
+test("an HTML shell from the data plane fails on the first attempt", async () => {
+  const fixture = deploymentFetch({ channelBody: HTML_SHELL });
+  const clock = smokeClock();
+  const result = await runSmoke({
+    targets: targetsFromCli({ baseUrl: DEPLOY }),
+    fetchImpl: fixture.fetchImpl,
+    ...clock,
+    ...proofOptions(fixture),
+  });
+  assert.equal(result.ok, false);
+  assert.equal(result.attempts, 1);
+  assert.equal(clock.sleeps(), 0);
+  assert.match(result.failures.join("\n"), /HTML shell/);
+  assert.ok(!fixture.requests.some((url) => url.includes("/meetings/")));
+  for (const historical of CANONICAL_MEETING_TARGETS) {
+    assert.ok(!result.failures.join("\n").includes(historical.meetingId));
+  }
+});
+
+test("a pinned model mismatch fails on the first attempt", async () => {
+  const fixture = deploymentFetch({ channelBody: JSON.stringify({ schema: "other" }) });
+  const clock = smokeClock();
+  const result = await runSmoke({
+    targets: targetsFromCli({ baseUrl: DEPLOY }),
+    fetchImpl: fixture.fetchImpl,
+    ...clock,
+    ...proofOptions(fixture),
+  });
+  assert.equal(result.ok, false);
+  assert.equal(result.attempts, 1);
+  assert.equal(clock.sleeps(), 0);
+  assert.match(result.failures.join("\n"), /model mismatch/);
+  assert.match(result.failures.join("\n"), new RegExp(fixture.pinned.file.sha256));
+  assert.ok(!fixture.requests.some((url) => url.includes("/meetings/")));
+  for (const historical of CANONICAL_MEETING_TARGETS) {
+    assert.ok(!result.failures.join("\n").includes(historical.meetingId));
+  }
+});
+
+test("a deployment commit mismatch fails without reading the meetings release", async () => {
+  const fixture = deploymentFetch({ manifestCommit: "other-deployment-commit" });
+  const clock = smokeClock();
+  const result = await runSmoke({
+    targets: targetsFromCli({ baseUrl: DEPLOY }),
+    fetchImpl: fixture.fetchImpl,
+    ...clock,
+    ...proofOptions(fixture),
+  });
+  assert.equal(result.ok, false);
+  assert.equal(result.attempts, 1);
+  assert.equal(clock.sleeps(), 0);
+  assert.match(result.failures.join("\n"), /other-deployment-commit[\s\S]*deployment-commit-under-test/);
+  assert.ok(!fixture.requests.some((url) => url.includes("/data/objects/")));
+});
+
+test("an HTML shell without a source commit cannot use a historical meeting", async () => {
+  const fixture = deploymentFetch();
+  const result = await runSmoke({
+    targets: targetsFromCli({ baseUrl: DEPLOY }),
+    fetchImpl: fixture.fetchImpl,
+    timeoutMs: 720000,
+    intervalMs: 20000,
+    now: () => 0,
+    sleep: async () => { throw new Error("deterministic proof gap must not wait"); },
+    pin: fixture.pinned.pin,
+  });
+  assert.equal(result.ok, false);
+  assert.equal(result.attempts, 1);
+  assert.match(result.failures.join("\n"), /cannot prove deployment/);
+  assert.ok(!fixture.requests.some((url) => url.includes("/meetings/")));
+});
+
+test("a pinned model missing a family fails without the propagation window", async () => {
+  const fixture = deploymentFetch({ catalog: model(rows.filter((row) => row.source_system !== "community_board")) });
+  const clock = smokeClock();
+  const result = await runSmoke({
+    targets: targetsFromCli({ baseUrl: DEPLOY }),
+    fetchImpl: fixture.fetchImpl,
+    ...clock,
+    ...proofOptions(fixture),
+  });
+  assert.equal(result.ok, false);
+  assert.equal(result.attempts, 1);
+  assert.equal(clock.sleeps(), 0);
+  assert.match(result.failures.join("\n"), /no published community_board meeting/);
+  assert.ok(!fixture.requests.some((url) => url.includes("/meetings/")));
+});
+
+test("a pinned meeting route 404 keeps the propagation budget and names the published row", async () => {
+  const fixture = deploymentFetch({
+    pageResponse: (row) => row.meeting_id === rows[1].meeting_id ? rich(404, "Page not found") : undefined,
+  });
+  const clock = smokeClock({ timeoutMs: 30, intervalMs: 10 });
+  const result = await runSmoke({
+    targets: targetsFromCli({ baseUrl: DEPLOY }),
+    fetchImpl: fixture.fetchImpl,
+    ...clock,
+    ...proofOptions(fixture),
+  });
+  assert.equal(result.ok, false);
+  assert.ok(result.attempts > 1);
+  assert.ok(clock.sleeps() > 0);
+  assert.equal(result.failures.length, 1);
+  assert.ok(result.failures[0].includes(rows[1].meeting_id));
+  assert.ok(result.failures[0].includes(rows[1].title));
+  for (const historical of CANONICAL_MEETING_TARGETS) {
+    assert.ok(!fixture.requests.some((url) => url.includes(encodeURIComponent(historical.meetingId))));
+  }
+});
+
+test("a transient data-plane miss retries inside the budget and then checks the published pages", async () => {
+  const fixture = deploymentFetch({ planeStatus: (attempt) => attempt === 1 ? 503 : null });
+  const clock = smokeClock({ timeoutMs: 720000, intervalMs: 20 });
+  const result = await runSmoke({
+    targets: targetsFromCli({ baseUrl: DEPLOY }),
+    fetchImpl: fixture.fetchImpl,
+    ...clock,
+    ...proofOptions(fixture),
+  });
+  assert.equal(result.ok, true, result.failures.join("\n"));
+  assert.equal(result.attempts, 2);
+  assert.equal(clock.sleeps(), 1);
+  assert.deepEqual(
+    result.results.filter((item) => item.meetingId).map((item) => item.meetingId),
+    [rows[2].meeting_id, rows[1].meeting_id],
+  );
+  for (const historical of CANONICAL_MEETING_TARGETS) {
+    assert.ok(!fixture.requests.some((url) => url.includes(encodeURIComponent(historical.meetingId))));
   }
 });
