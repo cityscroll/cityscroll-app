@@ -21,6 +21,49 @@ test("background schedules avoid 10-minute / hourly fixture churn under the org 
   assert.equal(probeCrons.length, 1, "near-you synthetic probe should run once daily off-peak");
 });
 
+test("near-you synthetic probe does not start a second CI run for its aggregate pull request", () => {
+  const probe = read(".github/workflows/near-you-synthetic-probe.yml");
+  const ci = read(".github/workflows/ci.yml");
+  const pullRequest = ci.match(/^on:\n[\s\S]*?\n\nconcurrency:/m)?.[0] || "";
+  assert.match(pullRequest, /pull_request:/);
+  assert.match(pullRequest, /types:\s*\[opened,\s*synchronize,\s*reopened\]/);
+  assert.match(pullRequest, /paths-ignore:[\s\S]*site\/changelog-data\.json/);
+  assert.doesNotMatch(pullRequest, /docs\//);
+  assert.match(pullRequest, /merge_group:/);
+  assert.match(ci, /name: Retained browser journeys\n    if: always\(\) && github\.event_name != 'merge_group'/);
+  assert.match(ci, /name: Functional browser tests/);
+
+  // An unchanged aggregate records changed=false and never reaches the pull
+  // request. A created pull request is `opened`; a later slot on the same
+  // branch is `synchronize`. Both are native ci.yml events. Reopen stays
+  // covered even though this publisher does not close and reopen.
+  const unchangedAt = probe.indexOf('echo "changed=false"');
+  const openOrUpdateAt = probe.indexOf("peter-evans/create-pull-request@v8");
+  const mergeAt = probe.indexOf('gh pr merge "$PROBE_PR" --auto --match-head-commit "$PROBE_HEAD"');
+  assert.ok(unchangedAt > 0 && unchangedAt < openOrUpdateAt, "no-change exits before any pull request");
+  assert.ok(openOrUpdateAt < mergeAt, "exact-head auto-merge follows the pull request");
+  assert.match(probe, /steps\.generated\.outputs\.changed == 'true'/);
+  assert.match(probe, /steps\.probe-pr\.outputs\.pull-request-number != ''/);
+  assert.match(probe, /PROBE_HEAD: \$\{\{ steps\.probe-pr\.outputs\.pull-request-head-sha \}\}/);
+  assert.match(probe, /secrets\.REFRESH_PR_TOKEN/);
+  assert.match(probe, /near-you-synthetic-probe-slot/);
+  assert.match(probe, /field-vitals-synthetic-aggregate\.json/);
+
+  const explicitDispatches = probe.match(/gh workflow run ci\.yml/g) || [];
+  assert.equal(explicitDispatches.length, 0);
+  assert.doesNotMatch(probe, /gh workflow run[^\n]*--ref/);
+  assert.doesNotMatch(probe, /gh run (?:watch|list|view|cancel)/);
+  assert.doesNotMatch(probe, /cancel-in-progress:\s*true/);
+
+  // Measured duplicate on 412fc5ed8: one native pull_request run and one
+  // workflow_dispatch of the same head. The publisher no longer adds the
+  // second start.
+  const before = { nativePullRequestRuns: 1, explicitDispatches: 1 };
+  const after = { nativePullRequestRuns: 1, explicitDispatches: explicitDispatches.length };
+  assert.equal(before.nativePullRequestRuns + before.explicitDispatches, 2);
+  assert.equal(after.nativePullRequestRuns + after.explicitDispatches, 1);
+});
+
 test("push:main workflows ignore docs-only merges and bound stale-PR reruns", () => {
   const rerun = read(".github/workflows/rerun-stale-pr-checks.yml");
   assert.match(rerun, /paths-ignore:[\s\S]*?-\s*["']docs\/\*\*["']/);

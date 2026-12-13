@@ -149,12 +149,11 @@ jobs:
           add-paths: |
             docs/evidence/geography-navigation-release/field-vitals-synthetic-aggregate.json
 
-      - name: Run required checks for the synthetic aggregate pull request
-        if: ${{ !cancelled() && steps.probe-pr.outputs.pull-request-number != '' }}
-        env:
-          GH_TOKEN: ${{ secrets.REFRESH_PR_TOKEN }}
-        run: gh workflow run ci.yml --ref automation/near-you-synthetic-probe
-
+      # REFRESH_PR_TOKEN is not this job's GITHUB_TOKEN, so create-pull-request
+      # starts ci.yml on pull_request opened and synchronize. That event already
+      # covers a docs/evidence aggregate change, including retained browser
+      # journeys. A workflow_dispatch of ci.yml on the branch ref is a second
+      # run of the same jobs. Do not dispatch, poll, or cancel it.
       - name: Queue the verified aggregate update for merge
         if: ${{ !cancelled() && steps.probe-pr.outputs.pull-request-number != '' }}
         env:
