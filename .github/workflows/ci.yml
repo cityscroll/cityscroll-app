@@ -307,11 +307,39 @@ jobs:
             shard_suffix: ""
             timing_id: worker
     steps:
+      # The selector is one file. Copy it out of the workspace before the
+      # family checkout so a later checkout failure can still write receipts.
+      - name: Fetch the Unit family timing selector
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            tools/unit_family_timing.py
+          path: .unit-family-selector
       - name: Start Unit family timer
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/unit-family-${{ matrix.timing_id }}"
-          date +%s > "$RUNNER_TEMP/unit-family-${{ matrix.timing_id }}/started_epoch"
+          cp .unit-family-selector/tools/unit_family_timing.py "$RUNNER_TEMP/unit_family_timing.py"
+          rm -rf .unit-family-selector
+          family_dir="$RUNNER_TEMP/unit-family-${{ matrix.timing_id }}"
+          mkdir -p "$family_dir"
+          date +%s > "$family_dir/started_epoch"
+          python3 "$RUNNER_TEMP/unit_family_timing.py" write-started \
+            --output "$family_dir/started.json" \
+            --family "${{ matrix.timing_id }}" \
+            --run-id "${{ github.run_id }}" \
+            --run-attempt "${{ github.run_attempt }}" \
+            --head-sha "${{ github.sha }}" \
+            --started-epoch "$(<"$family_dir/started_epoch")"
+      - name: Upload Unit family attempt witness
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-family-${{ matrix.timing_id }}-started-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/unit-family-${{ matrix.timing_id }}/started.json
+          if-no-files-found: error
+          retention-days: 1
 
       # Worker and contract suites make zero git-history calls and use a fast shallow
       # checkout. static-standards and site-node need commit ancestry / merge-base,
@@ -698,22 +726,14 @@ jobs:
           family_dir="$RUNNER_TEMP/unit-family-${{ matrix.timing_id }}"
           started_epoch="$(<"$family_dir/started_epoch")"
           finished_epoch="$(date +%s)"
-          python3 - "$family_dir/${{ matrix.timing_id }}.timing.json" "$started_epoch" "$finished_epoch" <<'PY'
-          import json
-          import sys
-
-          path, started, finished = sys.argv[1:]
-          payload = {
-              "schema": "cityscroll.unit-family-timing.v1",
-              "family": path.rsplit("/", 1)[-1].removesuffix(".timing.json"),
-              "started_epoch": int(started),
-              "finished_epoch": int(finished),
-              "duration_seconds": int(finished) - int(started),
-          }
-          with open(path, "w", encoding="utf-8") as handle:
-              json.dump(payload, handle, indent=2, sort_keys=True)
-              handle.write("\n")
-          PY
+          python3 "$RUNNER_TEMP/unit_family_timing.py" write-receipt \
+            --output "$family_dir/${{ matrix.timing_id }}.timing.json" \
+            --family "${{ matrix.timing_id }}" \
+            --run-id "${{ github.run_id }}" \
+            --run-attempt "${{ github.run_attempt }}" \
+            --head-sha "${{ github.sha }}" \
+            --started-epoch "$started_epoch" \
+            --finished-epoch "$finished_epoch"
       - name: Upload Unit family timing receipt
         if: always()
         uses: actions/upload-artifact@v4
@@ -784,52 +804,50 @@ jobs:
             echo "Docs-only path set (docs/** and/or top-level Markdown)."
           fi
           echo "Reporting success for 'Unit tests (site + worker)' without the full suite."
+      # One file, not the history or the data trees. The offline test runs this step.
+      - name: Fetch the Unit family timing selector
+        if: always() && needs.changes.outputs.unit_full == 'true'
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            tools/unit_family_timing.py
+      # Names keep the attempt so a partial rerun can upload without colliding.
+      # The download must include every attempt in this run: pinning
+      # github.run_attempt kept 1 of 7, then 0 of 7. download-artifact@v4 has
+      # no if-no-artifact-found input. merge-multiple stays false so attempts
+      # are still distinct when the selector runs.
       - name: Download Unit family timing receipts
         if: always() && needs.changes.outputs.unit_full == 'true'
         uses: actions/download-artifact@v4
         with:
-          pattern: unit-family-*-timing-${{ github.run_id }}-${{ github.run_attempt }}
+          pattern: unit-family-*-timing-${{ github.run_id }}-*
           path: unit-family-timings
-          merge-multiple: true
-          if-no-artifact-found: error
+          merge-multiple: false
+      - name: Download Unit family attempt witnesses
+        if: always() && needs.changes.outputs.unit_full == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: unit-family-*-started-${{ github.run_id }}-*
+          path: unit-family-started
+          merge-multiple: false
       - name: Report Unit family wall span
         if: always() && needs.changes.outputs.unit_full == 'true'
+        env:
+          UNIT_TIMING_RUN_ID: ${{ github.run_id }}
+          UNIT_TIMING_RUN_ATTEMPT: ${{ github.run_attempt }}
+          UNIT_TIMING_HEAD_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
-          python3 - <<'PY'
-          import json
-          import os
-          import pathlib
-          import statistics
-
-          expected = {
-              "static-standards",
-              "site-node-1",
-              "site-node-2",
-              "site-node-3",
-              "site-node-4",
-              "contract",
-              "worker",
-          }
-          receipts = sorted(pathlib.Path("unit-family-timings").glob("*.timing.json"))
-          parsed = [json.loads(path.read_text(encoding="utf-8")) for path in receipts]
-          actual = {item.get("family") for item in parsed}
-          if len(parsed) != len(expected) or actual != expected:
-              missing = sorted(expected - actual)
-              unexpected = sorted(actual - expected)
-              raise SystemExit(
-                  f"missing or unexpected Unit family timing receipts: missing={missing}, unexpected={unexpected}"
-              )
-          spans = [item["duration_seconds"] for item in parsed]
-          wall_span = max(item["finished_epoch"] for item in parsed) - min(item["started_epoch"] for item in parsed)
-          message = (
-              f"Unit family wall span: {wall_span}s; "
-              f"family p50={statistics.median(spans):.1f}s, p95={max(spans):.1f}s."
-          )
-          print(message)
-          with pathlib.Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as summary:
-              summary.write(f"### Unit family timing\n\n{message}\n")
-          PY
+          python3 tools/unit_family_timing.py aggregate \
+            --timings unit-family-timings \
+            --started unit-family-started \
+            --run-id "$UNIT_TIMING_RUN_ID" \
+            --run-attempt "$UNIT_TIMING_RUN_ATTEMPT" \
+            --head-sha "$UNIT_TIMING_HEAD_SHA" \
+            --summary "$GITHUB_STEP_SUMMARY"
       - name: Fail when a Unit family fails or is missing
         if: always() && needs.changes.outputs.unit_full == 'true' && needs.unit-family.result != 'success'
         run: |

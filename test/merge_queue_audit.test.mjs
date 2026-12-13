@@ -235,3 +235,17 @@ test("ci.yml preserves merge-queue speedup invariants (folded guards, shallow/bl
   const readingLevel = jobBlock(ci, "reading-level");
   assert.match(readingLevel, /needs:\s*\[changes\]/);
 });
+
+test("unit timing downloads every attempt in the run and keeps attempts distinct", () => {
+  const ci = read(".github/workflows/ci.yml");
+  const unit = jobBlock(ci, "unit");
+  assert.match(unit, /pattern: unit-family-\*-timing-\$\{\{ github\.run_id \}\}-\*/);
+  assert.match(unit, /pattern: unit-family-\*-started-\$\{\{ github\.run_id \}\}-\*/);
+  assert.doesNotMatch(unit, /pattern: unit-family-\*-timing-\$\{\{ github\.run_id \}\}-\$\{\{ github\.run_attempt \}\}/);
+  assert.doesNotMatch(unit, /if-no-artifact-found:/);
+  assert.match(unit, /merge-multiple: false/);
+  assert.doesNotMatch(unit, /merge-multiple: true/);
+  assert.match(unit, /python3 tools\/unit_family_timing\.py aggregate/);
+  assert.match(unit, /needs\.unit-family\.result != 'success'/);
+  assert.match(unit, /needs\.merge-group-preflight\.result != 'success'/);
+});
