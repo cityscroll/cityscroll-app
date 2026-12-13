@@ -48,6 +48,68 @@ class FolioReviewTest(unittest.TestCase):
         self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
         return result.stdout
 
+    def rev(self):
+        return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=self.root, text=True).strip()
+
+    def approval(self, sha, body, base="main", merge_sha=None):
+        return {"merged_at": "today", "merge_commit_sha": sha if merge_sha is None else merge_sha,
+                "base": {"ref": base}, "body": body}
+
+    def push_review(self, before, approvals, cwd=None):
+        cwd = cwd or self.root
+        calls = []
+
+        def fake_urlopen(request):
+            self.assertNotIn("test-token", request.full_url)
+            self.assertEqual(request.get_header("Authorization"), "Bearer test-token")
+            sha = request.full_url.split("/commits/", 1)[1].split("/", 1)[0]
+            calls.append(sha)
+            found = approvals.get(sha)
+            return io.BytesIO(json.dumps([found] if found else []).encode())
+
+        env = {"GH_TOKEN": "test-token", "GITHUB_API_URL": "https://github.example/api/v3"}
+        with patch.dict(os.environ, env), \
+                patch("subprocess.run", wraps=partial(subprocess.run, cwd=cwd)) as run, \
+                patch.object(review, "urlopen", side_effect=fake_urlopen), \
+                patch("sys.stdout", new_callable=io.StringIO) as output:
+            code = review.review({"before": before}, "example/project")
+            text = output.getvalue()
+            fetches = []
+            for call in run.call_args_list:
+                command = call.args[0]
+                self.assertEqual(command[0], "git")
+                self.assertNotIn("test-token", str(command))
+                if "fetch" in command:
+                    fetches.append(command)
+        self.assertNotIn("test-token", text)
+        return code, text, calls, fetches
+
+    def cite_two(self):
+        before = self.rev()
+        (self.root / "storage.json").write_text('{"limit": 4}')
+        self.commit()
+        first = self.rev()
+        (self.root / "routes.js").write_text("v2")
+        self.commit()
+        second = self.rev()
+        return before, first, second
+
+    def clone_depth_two(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        dest = Path(tmp.name) / "checkout"
+        subprocess.run(["git", "clone", "-q", "--depth", "2", f"file://{self.root.resolve()}", str(dest)],
+                       check=True)
+        return dest
+
+    @staticmethod
+    def assert_narrow_fetch(test, command):
+        test.assertIn("--depth=1", command)
+        test.assertIn("--filter=blob:none", command)
+        test.assertNotIn("--unshallow", command)
+        test.assertFalse(any(arg.startswith("--depth=") and arg != "--depth=1" for arg in command))
+        test.assertEqual(len(command[command.index("origin") + 1]), 40)
+
     def test_unrelated_change_and_no_declaration(self):
         (self.root / "copy.txt").write_text("Revised label")
         self.commit()
@@ -88,6 +150,139 @@ class FolioReviewTest(unittest.TestCase):
             for call in run.call_args_list:
                 self.assertEqual(call.args[0][0], "git")
                 self.assertNotIn("test-token", str(call.args))
+
+    def test_batched_main_push_accepts_each_merges_own_review(self):
+        storage = "Folio review: Storage limits stay the same."
+        routing = "Folio review: Route names and ownership stay the same."
+        before = self.rev()
+        (self.root / "storage.json").write_text('{"limit": 4}')
+        self.commit()
+        first = self.rev()
+        code, out, calls, fetches = self.push_review(before, {first: self.approval(first, storage)})
+        self.assertEqual(code, 0, out)
+        self.assertEqual(calls, [first])
+        self.assertEqual(fetches, [])
+
+        (self.root / "routes.js").write_text("v2")
+        self.commit()
+        second = self.rev()
+        code, out, calls, fetches = self.push_review(first, {second: self.approval(second, routing)})
+        self.assertEqual(code, 0, out)
+        self.assertEqual(calls, [second])
+        self.assertEqual(fetches, [])
+
+        code, out, calls, fetches = self.push_review(before, {
+            first: self.approval(first, storage),
+            second: self.approval(second, routing),
+        })
+        self.assertEqual(code, 0, out)
+        self.assertEqual(calls, [first, second])
+        self.assertEqual(out.count("The PR description records why the current decision still holds."), 2)
+        self.assertEqual(fetches, [])
+
+    def test_batched_main_push_rejects_one_missing_or_mismatched_review(self):
+        before, first, second = self.cite_two()
+        routing = "Folio review: Route names and ownership stay the same."
+        missing = {second: self.approval(second, routing)}
+        mismatched = {
+            first: self.approval(first, "<!-- Folio review: Storage limits stay the same. -->"),
+            second: self.approval(second, routing),
+        }
+        for approvals in (missing, mismatched):
+            code, out, calls, _ = self.push_review(before, approvals)
+            self.assertEqual(code, 1, out)
+            self.assertIn("Storage", out)
+            self.assertEqual(calls, [first, second])
+            self.assertIn("without a recorded folio review", out)
+
+    def test_batched_main_push_rejects_wrong_sha_branch_and_direct_push(self):
+        before, first, second = self.cite_two()
+        storage = "Folio review: Storage limits stay the same."
+        routing = "Folio review: Route names and ownership stay the same."
+        cases = (
+            {first: self.approval(first, storage, merge_sha="b" * 40),
+             second: self.approval(second, routing)},
+            {first: self.approval(first, storage, base="dev"),
+             second: self.approval(second, routing)},
+            {first: self.approval(first, storage)},
+        )
+        for approvals in cases:
+            code, out, calls, _ = self.push_review(before, approvals)
+            self.assertEqual(code, 1, out)
+            self.assertEqual(calls, [first, second])
+            self.assertIn("without a recorded folio review", out)
+
+    def test_batched_main_push_rejects_a_missing_link_even_after_restore(self):
+        before = self.rev()
+        (self.root / "storage.json").unlink()
+        self.commit()
+        first = self.rev()
+        (self.root / "storage.json").write_text("{}")
+        self.commit()
+        second = self.rev()
+        code, out, calls, _ = self.push_review(before, {
+            first: self.approval(first, "Folio review: The policy file was removed."),
+            second: self.approval(second, "Folio review: The policy file is back."),
+        })
+        self.assertEqual(code, 1, out)
+        self.assertIn("Missing folio evidence: 'storage.json'", out)
+        self.assertNotIn("still holds", out)
+        self.assertEqual(calls, [])
+
+    def test_unrelated_before_fails_closed_without_borrowing_a_review(self):
+        tree = subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], cwd=self.root, text=True).strip()
+        side = subprocess.check_output(["git", "commit-tree", tree, "-m", "unrelated"],
+                                       cwd=self.root, text=True).strip()
+        self.git("update-ref", "refs/heads/side", side)
+        code, out, calls, fetches = self.push_review(side, {})
+        self.assertEqual(code, 1, out)
+        self.assertIn(f"Ambiguous folio history from {side} to HEAD.", out)
+        self.assertEqual(calls, [])
+        self.assertEqual(fetches, [])
+
+    def test_shallow_push_fetches_only_the_missing_parent(self):
+        before, first, second = self.cite_two()
+        checkout = self.clone_depth_two()
+        missing = subprocess.run(["git", "cat-file", "-e", f"{before}^{{commit}}"],
+                                 cwd=checkout, capture_output=True)
+        self.assertNotEqual(missing.returncode, 0)
+        present = subprocess.run(["git", "cat-file", "-e", f"{first}^{{commit}}"],
+                                 cwd=checkout, capture_output=True)
+        self.assertEqual(present.returncode, 0)
+        code, out, calls, fetches = self.push_review(before, {
+            first: self.approval(first, "Folio review: Storage limits stay the same."),
+            second: self.approval(second, "Folio review: Route names and ownership stay the same."),
+        }, cwd=checkout)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(calls, [first, second])
+        self.assertEqual([command[command.index("origin") + 1] for command in fetches], [before])
+        for command in fetches:
+            self.assert_narrow_fetch(self, command)
+
+    def test_shallow_unrelated_before_fails_closed_and_unreachable_base_stays_open(self):
+        before, _, _ = self.cite_two()
+        tree = subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], cwd=self.root, text=True).strip()
+        side = subprocess.check_output(["git", "commit-tree", tree, "-m", "unrelated"],
+                                       cwd=self.root, text=True).strip()
+        self.git("update-ref", "refs/heads/side", side)
+        checkout = self.clone_depth_two()
+        code, out, calls, fetches = self.push_review(side, {}, cwd=checkout)
+        self.assertEqual(code, 1, out)
+        self.assertIn(f"Ambiguous folio history from {side} to HEAD.", out)
+        self.assertEqual(calls, [])
+        for command in fetches:
+            self.assert_narrow_fetch(self, command)
+        self.assertIn(side, [command[command.index("origin") + 1] for command in fetches])
+
+        unreachable = self.clone_depth_two()
+        subprocess.run(["git", "remote", "remove", "origin"], cwd=unreachable, check=True)
+        code, out, calls, fetches = self.push_review(before, {}, cwd=unreachable)
+        self.assertEqual(code, 0, out)
+        self.assertIn(f"Unreachable folio comparison commit {before}", out)
+        self.assertEqual(calls, [])
+        self.assertEqual([command[command.index("origin") + 1] for command in fetches], [before])
+        for command in fetches:
+            self.assert_narrow_fetch(self, command)
 
     def test_main_push_reviews_current_head_when_previous_commit_is_unreachable(self):
         self.git("remote", "add", "origin", str(self.root))
