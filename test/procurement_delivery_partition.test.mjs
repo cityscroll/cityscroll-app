@@ -109,6 +109,18 @@ test("the scheduled refresh hydrates the activated group before any hosted reade
   const rebuildAt = workflow.indexOf("rebuild-committed-read-models.mjs");
   assert.ok(acquireAt > hydrateAt, "hydration must precede the hosted acquisition and builders");
   assert.ok(rebuildAt > hydrateAt, "hydration must precede the committed read-model rebuild");
+  const deriveWrite = "node tools/build_shared_procurement_read_model.mjs --derived-only\n";
+  const deriveCheck = "node tools/build_shared_procurement_read_model.mjs --derived-only --check";
+  const deriveAt = workflow.indexOf(deriveWrite);
+  const checkAt = workflow.indexOf(deriveCheck);
+  assert.ok(deriveAt > hydrateAt, "pinned Browse inputs are derived after hydration");
+  assert.ok(checkAt > deriveAt, "the derived inputs are checked after they are written");
+  assert.ok(acquireAt > checkAt, "hosted acquisition starts only after the pinned inputs check");
+  const deriveStepStart = workflow.lastIndexOf("- name:", deriveAt);
+  const deriveStepEnd = workflow.indexOf("- name:", deriveAt);
+  const deriveStep = workflow.slice(deriveStepStart, deriveStepEnd);
+  assert.match(deriveStep, /Derive and verify pinned Browse inputs/);
+  assert.doesNotMatch(deriveStep, /secrets\.|--store-dir|--origin/);
 
   // The read is anonymous: the step names no credential, store, or alternate
   // origin, so it can only read the public group routes.

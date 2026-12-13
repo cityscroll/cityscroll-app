@@ -135,6 +135,16 @@ jobs:
       - name: Hydrate the activated procurement release group
         run: node tools/hydrate_procurement_release.mjs --group-id head --disposable-tree
 
+      # Hosted readers open the Browse population before the later rebuild.
+      # Those shards are derived from the hydrated model and are not part of
+      # the release group. Derive and check them from the receipt just written.
+      # A missing receipt, or one whose digest does not match the tree, stops
+      # here instead of rebuilding the group from this checkout.
+      - name: Derive and verify pinned Browse inputs
+        run: |
+          node tools/build_shared_procurement_read_model.mjs --derived-only
+          node tools/build_shared_procurement_read_model.mjs --derived-only --check
+
       - name: Run the declared acquisition and builder for every due dataset
         env:
           LEGISTAR_API_TOKEN: ${{ secrets.LEGISTAR_API_TOKEN }}

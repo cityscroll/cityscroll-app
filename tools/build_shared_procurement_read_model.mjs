@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { relative, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { dirname, relative, resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { contractSearchDocumentToMoneyRow } from "../site/contract_search_bridge.mjs";
 import {
@@ -55,22 +55,52 @@ const SPINE = new URL("../site/data/procurement_spine_sources.json", import.meta
 const RETAINED_FAMILIES = new URL("../site/data/passport_sources/retained_contract_families.json", import.meta.url);
 const MTA_FIXTURES = new URL("../warehouse/fixtures/authority-native-procurement/mta-opportunities.v1.json", import.meta.url);
 const AWARDS = new URL("../site/data/ocp_awards_warehouse_lookup.json", import.meta.url);
-const MODEL_OUT = new URL("../site/data/shared_procurement_read_model.json", import.meta.url);
-const MODEL_SHARD_DIR = new URL("../site/data/shared_procurement_read_model/", import.meta.url);
-const NOTICE_SUBJECTS_OUT = new URL("../site/data/notice_procurement_subjects_lookup.json", import.meta.url);
-const NOTICE_SUBJECT_BUCKET_DIR = new URL("../site/data/notice_procurement_subjects/", import.meta.url);
-const BROWSE_OUT = new URL("../site/data/procurement_browse_rows.json", import.meta.url);
-const BROWSE_QUERY_OUT = new URL("../site/data/procurement_browse_query.json", import.meta.url);
-const BROWSE_QUERY_ROWS_OUT = new URL("../site/data/procurement_browse_query_rows.json", import.meta.url);
-const BROWSE_QUERY_SHARD_DIR = new URL("../site/data/procurement_browse_rows/", import.meta.url);
-const BROWSE_POPULATION_SHARD_DIR = new URL("../site/data/procurement_browse_rows_population/", import.meta.url);
-const BROWSE_CAPABILITY_OUT = new URL("../site/data/procurement_browse_capability.json", import.meta.url);
-const BROWSE_CAPABILITY_SHARD_DIR = new URL("../site/data/procurement_browse_capability/", import.meta.url);
-const DIGEST_OUT = new URL("../site/data/procurement_digest_snapshot.json", import.meta.url);
 const MTA_SOURCES = new URL("../site/data/mta_procurement_sources.json", import.meta.url);
 const ANALYTICS_REGISTERED = new URL("../site/data/analytics_registered_contracts.json", import.meta.url);
 const ANALYTICS_PAYMENTS = new URL("../site/data/analytics_payments.json", import.meta.url);
 const ROOT = new URL("../", import.meta.url);
+
+// Output locations for one checkout. The default is this repository. A
+// derived-only run can point them at a disposable tree; the Git rebuild never does.
+function artifactPaths(root) {
+  return {
+    root,
+    modelOut: new URL("site/data/shared_procurement_read_model.json", root),
+    modelShardDir: new URL("site/data/shared_procurement_read_model/", root),
+    noticeSubjectsOut: new URL("site/data/notice_procurement_subjects_lookup.json", root),
+    noticeSubjectBucketDir: new URL("site/data/notice_procurement_subjects/", root),
+    browseOut: new URL("site/data/procurement_browse_rows.json", root),
+    browseQueryOut: new URL("site/data/procurement_browse_query.json", root),
+    browseQueryRowsOut: new URL("site/data/procurement_browse_query_rows.json", root),
+    browseQueryShardDir: new URL("site/data/procurement_browse_rows/", root),
+    browsePopulationShardDir: new URL("site/data/procurement_browse_rows_population/", root),
+    browseCapabilityOut: new URL("site/data/procurement_browse_capability.json", root),
+    browseCapabilityShardDir: new URL("site/data/procurement_browse_capability/", root),
+    digestOut: new URL("site/data/procurement_digest_snapshot.json", root),
+  };
+}
+
+const DEFAULT_PATHS = artifactPaths(ROOT);
+const MODEL_OUT = DEFAULT_PATHS.modelOut;
+const MODEL_SHARD_DIR = DEFAULT_PATHS.modelShardDir;
+const NOTICE_SUBJECTS_OUT = DEFAULT_PATHS.noticeSubjectsOut;
+const NOTICE_SUBJECT_BUCKET_DIR = DEFAULT_PATHS.noticeSubjectBucketDir;
+const BROWSE_OUT = DEFAULT_PATHS.browseOut;
+const BROWSE_QUERY_OUT = DEFAULT_PATHS.browseQueryOut;
+const BROWSE_QUERY_ROWS_OUT = DEFAULT_PATHS.browseQueryRowsOut;
+const BROWSE_QUERY_SHARD_DIR = DEFAULT_PATHS.browseQueryShardDir;
+const BROWSE_POPULATION_SHARD_DIR = DEFAULT_PATHS.browsePopulationShardDir;
+const BROWSE_CAPABILITY_OUT = DEFAULT_PATHS.browseCapabilityOut;
+const BROWSE_CAPABILITY_SHARD_DIR = DEFAULT_PATHS.browseCapabilityShardDir;
+const DIGEST_OUT = DEFAULT_PATHS.digestOut;
+
+function rootUrlFromDir(rootDir) {
+  if (rootDir instanceof URL) {
+    return new URL(rootDir.href.endsWith("/") ? rootDir.href : `${rootDir.href}/`);
+  }
+  const absolute = resolve(rootDir);
+  return pathToFileURL(absolute.endsWith("/") ? absolute : `${absolute}/`);
+}
 // Ephemeral, never committed: written beside the artifacts by a build so the
 // immediately following --check can verify them without a second full build.
 const CHECK_RECEIPT = new URL("../.artifacts/procurement-read-model-check.json", import.meta.url);
@@ -375,8 +405,8 @@ function serialized(value) {
   return `${JSON.stringify(value, null, 2)}\n`;
 }
 
-function shardPath(descriptor) {
-  return new URL(`../site/data/${descriptor.path}`, import.meta.url);
+function shardPath(descriptor, paths = DEFAULT_PATHS) {
+  return new URL(`site/data/${descriptor.path}`, paths.root);
 }
 
 function shardNamesOnDisk(dir) {
@@ -408,7 +438,7 @@ function shardedModelGroup(model) {
 
 // The same notice-to-contract relation as the lookup above, split into small
 // buckets so a Worker answering one notice reads one bucket, not the whole file.
-function noticeSubjectBucketGroup(model) {
+function noticeSubjectBucketGroup(model, paths = DEFAULT_PATHS) {
   const lookup = buildSharedProcurementReadModelShardArtifacts(model).noticeSubjects;
   const buckets = new Map();
   for (const [noticeId, subjects] of Object.entries(lookup.by_notice || {})) {
@@ -426,7 +456,7 @@ function noticeSubjectBucketGroup(model) {
     names.add(name);
     const byNotice = buckets.get(`notice_procurement_subjects/${name}`) || {};
     outputs.push([
-      new URL(name, NOTICE_SUBJECT_BUCKET_DIR),
+      new URL(name, paths.noticeSubjectBucketDir),
       `${JSON.stringify({
         schema: NOTICE_SUBJECT_BUCKET_SCHEMA,
         version: 1,
@@ -439,38 +469,38 @@ function noticeSubjectBucketGroup(model) {
   return {
     artifactLabel: "stale notice procurement subjects bucket",
     shardLabel: "stale notice procurement subjects bucket",
-    shardDir: NOTICE_SUBJECT_BUCKET_DIR,
+    shardDir: paths.noticeSubjectBucketDir,
     expectedNames: names,
     outputs,
   };
 }
 
-function browsePopulationShardPath(descriptor) {
-  return new URL(`../site/data/${descriptor.path}`, import.meta.url);
+function browsePopulationShardPath(descriptor, paths = DEFAULT_PATHS) {
+  return new URL(`site/data/${descriptor.path}`, paths.root);
 }
 
 // The Browse population is written as a small index plus bounded row shards.
 // A single document holding every row grows with the population, and a source
 // refresh had taken it past the size Cloudflare Pages will accept for one file.
-function browsePopulationGroup(browse) {
+function browsePopulationGroup(browse, paths = DEFAULT_PATHS) {
   const artifacts = buildProcurementBrowsePopulationShardArtifacts(browse);
   return {
     artifactLabel: "stale procurement artifact",
     shardLabel: "stale procurement browse population shard",
-    shardDir: BROWSE_POPULATION_SHARD_DIR,
+    shardDir: paths.browsePopulationShardDir,
     expectedNames: new Set(artifacts.manifest.shards.map((descriptor) => descriptor.path.split("/").at(-1))),
     outputs: [
-      [BROWSE_OUT, serialized(artifacts.manifest)],
+      [paths.browseOut, serialized(artifacts.manifest)],
       ...artifacts.manifest.shards.map((descriptor, index) => [
-        browsePopulationShardPath(descriptor),
+        browsePopulationShardPath(descriptor, paths),
         serialized(artifacts.shards[index]),
       ]),
     ],
   };
 }
 
-function browseCapabilityShardPath(descriptor) {
-  return new URL(`../site/data/${descriptor.path}`, import.meta.url);
+function browseCapabilityShardPath(descriptor, paths = DEFAULT_PATHS) {
+  return new URL(`site/data/${descriptor.path}`, paths.root);
 }
 
 // The pre-shaped read model behind the public Contracts browse capability. The
@@ -478,34 +508,34 @@ function browseCapabilityShardPath(descriptor) {
 // read the whole population to count matches. This family publishes the shape a
 // browse needs instead: a compact filter tier it scans whole, and bounded
 // detail shards from which it reads only the page it returns.
-function browseCapabilityGroup(model) {
+function browseCapabilityGroup(model, paths = DEFAULT_PATHS) {
   const artifacts = buildProcurementBrowseCapabilityIndexArtifacts(model);
   const shardNames = [...artifacts.manifest.filter_shards, ...artifacts.manifest.detail_shards]
     .map((descriptor) => descriptor.path.split("/").at(-1));
   return {
     artifactLabel: "stale Contracts browse capability artifact",
     shardLabel: "stale Contracts browse capability shard",
-    shardDir: BROWSE_CAPABILITY_SHARD_DIR,
+    shardDir: paths.browseCapabilityShardDir,
     expectedNames: new Set(shardNames),
     outputs: [
-      [BROWSE_CAPABILITY_OUT, serialized(artifacts.manifest)],
+      [paths.browseCapabilityOut, serialized(artifacts.manifest)],
       ...artifacts.manifest.filter_shards.map((descriptor, index) => [
-        browseCapabilityShardPath(descriptor),
+        browseCapabilityShardPath(descriptor, paths),
         serializedProcurementBrowseCapabilityShard(artifacts.filterShards[index]),
       ]),
       ...artifacts.manifest.detail_shards.map((descriptor, index) => [
-        browseCapabilityShardPath(descriptor),
+        browseCapabilityShardPath(descriptor, paths),
         serializedProcurementBrowseCapabilityShard(artifacts.detailShards[index]),
       ]),
     ],
   };
 }
 
-function browseQueryShardPath(descriptor) {
-  return new URL(`../site/data/${descriptor.path}`, import.meta.url);
+function browseQueryShardPath(descriptor, paths = DEFAULT_PATHS) {
+  return new URL(`site/data/${descriptor.path}`, paths.root);
 }
 
-function browseQueryGroup(browse, sourceModelFingerprint) {
+function browseQueryGroup(browse, sourceModelFingerprint, paths = DEFAULT_PATHS) {
   const artifacts = buildProcurementBrowseQueryArtifacts({
     ...browse,
     source_model_fingerprint: sourceModelFingerprint,
@@ -513,13 +543,13 @@ function browseQueryGroup(browse, sourceModelFingerprint) {
   return {
     artifactLabel: "stale procurement browse query artifact",
     shardLabel: "stale procurement browse query shard",
-    shardDir: BROWSE_QUERY_SHARD_DIR,
+    shardDir: paths.browseQueryShardDir,
     expectedNames: new Set(artifacts.manifest.shards.map((descriptor) => descriptor.path.split("/").at(-1))),
     outputs: [
-      [BROWSE_QUERY_OUT, `${JSON.stringify(artifacts.manifest)}\n`],
-      [BROWSE_QUERY_ROWS_OUT, serialized(artifacts.queryRowsArtifact)],
+      [paths.browseQueryOut, `${JSON.stringify(artifacts.manifest)}\n`],
+      [paths.browseQueryRowsOut, serialized(artifacts.queryRowsArtifact)],
       ...artifacts.manifest.shards.map((descriptor, index) => [
-        browseQueryShardPath(descriptor),
+        browseQueryShardPath(descriptor, paths),
         serialized(artifacts.shards[index]),
       ]),
     ],
@@ -534,7 +564,10 @@ function writeGroups(groups) {
         if (!group.expectedNames.has(name)) rmSync(new URL(name, group.shardDir));
       }
     }
-    for (const [path, content] of group.outputs) writeFileSync(path, content);
+    for (const [outputPath, content] of group.outputs) {
+      mkdirSync(dirname(fileURLToPath(outputPath)), { recursive: true });
+      writeFileSync(outputPath, content);
+    }
   }
 }
 
@@ -558,10 +591,10 @@ function checkGroups(groups) {
   return current;
 }
 
-function checkNoticeSubjectsProjection(model) {
+function checkNoticeSubjectsProjection(model, paths = DEFAULT_PATHS) {
   let lookup;
   try {
-    lookup = JSON.parse(readFileSync(NOTICE_SUBJECTS_OUT, "utf8"));
+    lookup = JSON.parse(readFileSync(paths.noticeSubjectsOut, "utf8"));
   } catch {
     console.error("stale procurement artifact: notice procurement subjects lookup is missing");
     return false;
@@ -647,9 +680,9 @@ function checkFromReceipt() {
 }
 
 /** The model reassembled from the hydrated manifest and shards on disk. */
-function loadHydratedModel() {
-  const manifest = JSON.parse(readFileSync(MODEL_OUT, "utf8"));
-  const shards = (manifest.shards || []).map((descriptor) => JSON.parse(readFileSync(shardPath(descriptor), "utf8")));
+function loadHydratedModel(paths = DEFAULT_PATHS) {
+  const manifest = JSON.parse(readFileSync(paths.modelOut, "utf8"));
+  const shards = (manifest.shards || []).map((descriptor) => JSON.parse(readFileSync(shardPath(descriptor, paths), "utf8")));
   return combineSharedProcurementReadModel(manifest, shards);
 }
 
@@ -658,8 +691,8 @@ function loadHydratedModel() {
  * the committed inputs. The model, its shards and the award links are the
  * group's bytes and are never rewritten here; what is derived from them is.
  */
-function deriveFromHydratedGroup(receipt) {
-  const model = loadHydratedModel();
+function deriveFromHydratedGroup(receipt, paths = DEFAULT_PATHS, { check = false } = {}) {
+  const model = loadHydratedModel(paths);
   const { browse, digest } = deriveFromModel(model);
   const artifacts = buildSharedProcurementReadModelShardArtifacts(model);
   const groups = [
@@ -668,28 +701,42 @@ function deriveFromHydratedGroup(receipt) {
       shardLabel: null,
       shardDir: null,
       expectedNames: null,
-      outputs: [[NOTICE_SUBJECTS_OUT, serialized(artifacts.noticeSubjects)]],
+      outputs: [[paths.noticeSubjectsOut, serialized(artifacts.noticeSubjects)]],
     },
-    noticeSubjectBucketGroup(model),
-    browseCapabilityGroup(model),
-    browseQueryGroup(browse, model.coherence_receipt.source_model_fingerprint),
-    browsePopulationGroup(browse),
+    noticeSubjectBucketGroup(model, paths),
+    browseCapabilityGroup(model, paths),
+    browseQueryGroup(browse, model.coherence_receipt.source_model_fingerprint, paths),
+    browsePopulationGroup(browse, paths),
     {
       artifactLabel: "stale procurement artifact",
       shardLabel: null,
       shardDir: null,
       expectedNames: null,
-      outputs: [[DIGEST_OUT, serialized(digest)]],
+      outputs: [[paths.digestOut, serialized(digest)]],
     },
   ];
-  if (process.argv.includes("--check")) {
-    if (!checkGroups(groups)) process.exitCode = 1;
-    if (!checkNoticeSubjectsProjection(model)) process.exitCode = 1;
-    if (!process.exitCode) console.log(`procurement artifacts current for group ${receipt.group_id} (${model.rows.length} objects)`);
-    return;
+  if (check) {
+    const current = checkGroups(groups) && checkNoticeSubjectsProjection(model, paths);
+    if (current) console.log(`procurement artifacts current for group ${receipt.group_id} (${model.rows.length} objects)`);
+    return { ok: current, model, browse, digest };
   }
   writeGroups(groups);
   console.log(`derived procurement artifacts from group ${receipt.group_id} (${model.rows.length} objects, ${browse.rows.length} Browse rows, ${digest.row_count} CROL-negative digest rows)`);
+  return { ok: true, model, browse, digest };
+}
+
+/**
+ * Materialize the derived Browse, notice-subject and digest inputs from a
+ * checkout that already holds one hydrated procurement group. Absent or
+ * disagreeing hydration is an error. This never rebuilds the group from Git.
+ */
+export function derivePinnedInputsFromHydratedGroup(rootDir, { check = false } = {}) {
+  const root = rootUrlFromDir(rootDir);
+  const receipt = readHydratedInput(fileURLToPath(root));
+  if (!receipt) {
+    throw new Error("derived procurement artifacts require proof of the just-hydrated release group; refusing to build a replacement from Git");
+  }
+  return deriveFromHydratedGroup(receipt, artifactPaths(root), { check });
 }
 
 function buildAndEmit() {
@@ -714,10 +761,10 @@ function buildAndEmit() {
   );
   const groups = [
     shardedModelGroup(model),
-    noticeSubjectBucketGroup(model),
-    browseCapabilityGroup(model),
-    browseQueryGroup(browse, model.coherence_receipt.source_model_fingerprint),
-    browsePopulationGroup(browse),
+    noticeSubjectBucketGroup(model, DEFAULT_PATHS),
+    browseCapabilityGroup(model, DEFAULT_PATHS),
+    browseQueryGroup(browse, model.coherence_receipt.source_model_fingerprint, DEFAULT_PATHS),
+    browsePopulationGroup(browse, DEFAULT_PATHS),
     {
       artifactLabel: "stale procurement artifact",
       shardLabel: null,
@@ -730,7 +777,7 @@ function buildAndEmit() {
   ];
   if (process.argv.includes("--check")) {
     if (!checkGroups(groups)) process.exitCode = 1;
-    if (!checkNoticeSubjectsProjection(model)) process.exitCode = 1;
+    if (!checkNoticeSubjectsProjection(model, DEFAULT_PATHS)) process.exitCode = 1;
     if (!process.exitCode) console.log(`procurement artifacts current (${model.rows.length} objects)`);
     return;
   }
@@ -762,9 +809,35 @@ function checkCommittedNoticeSubjectsAgainstModelFingerprint() {
 }
 
 function main() {
+  // Derived-only runs are for the group just hydrated into this checkout.
+  // They require that receipt's digest and never fall through to a Git rebuild.
+  if (process.argv.includes("--derived-only")) {
+    const sourceFlag = process.argv.indexOf("--source-dir");
+    let rootDir = fileURLToPath(ROOT);
+    if (sourceFlag !== -1) {
+      const dir = process.argv[sourceFlag + 1];
+      if (!dir || dir.startsWith("--")) {
+        console.error("--source-dir requires a directory");
+        process.exitCode = 1;
+        return;
+      }
+      rootDir = dir;
+    }
+    try {
+      const result = derivePinnedInputsFromHydratedGroup(rootDir, {
+        check: process.argv.includes("--check"),
+      });
+      if (!result.ok) process.exitCode = 1;
+    } catch (error) {
+      console.error(error instanceof Error ? error.message : String(error));
+      process.exitCode = 1;
+    }
+    return;
+  }
   // A build that hydrated a release group derives from that group. The probe
   // that would let the boundary skip a rebuild never applies to it: the check
   // receipt records the committed inputs, which are not this build's input.
+  // A digest mismatch still throws here, as it did before --derived-only.
   const hydrated = readHydratedInput(fileURLToPath(ROOT));
   if (hydrated) {
     if (process.argv.includes("--receipt-only")) {
@@ -772,7 +845,10 @@ function main() {
       process.exitCode = 1;
       return;
     }
-    deriveFromHydratedGroup(hydrated);
+    const result = deriveFromHydratedGroup(hydrated, DEFAULT_PATHS, {
+      check: process.argv.includes("--check"),
+    });
+    if (!result.ok) process.exitCode = 1;
     return;
   }
   if (process.argv.includes("--check")) {
