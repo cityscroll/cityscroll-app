@@ -12,8 +12,9 @@
 import {
   CONTRACT_DATA_URL,
   RFX_DATA_URL,
-  parseContractsDump,
-  parseRfxDump,
+  iteratePassportDataRows,
+  mapContractRow,
+  mapRfxRow,
 } from "./lib/passport_parse.mjs";
 import { joinPinToEpin, normId, stripOneSuffix, EPIN_PREFIX_MIN_LEN, restOkForPrefixJoin } from "./lib/passport_join.mjs";
 import {
@@ -297,6 +298,8 @@ export async function recordPassportIngestFailure(env, reason, extra = {}) {
     ["last_attempt_at", at],
     ["last_error", String(reason || "unknown")],
     ["last_ok", "false"],
+    ["attempt_outcome", "failed"],
+    ["attempt_phase", "failed"],
   ];
   if (extra && Object.keys(extra).length) {
     pairs.push(["last_error_detail", JSON.stringify(extra)]);
@@ -399,20 +402,6 @@ export async function backfillPassportSourceRecordsFromProduct(env, opts = {}) {
     errors,
     ingested_at: ingestedAt,
   };
-}
-
-async function dualWriteChunkWithEnv(env, sourceRecordInsert, system, kind, chunk, ingestedAt) {
-  const sourceStmts = await Promise.all(chunk.map(async (record) =>
-    sourceRecordInsert.bind(
-      system,
-      passportSourceSystemId(kind, record),
-      await computeSourceRecordHash(record),
-      JSON.stringify(record),
-      JSON.stringify(record),
-      ingestedAt,
-    )));
-  await env.DB.batch(sourceStmts);
-  return sourceStmts.length;
 }
 
 export function passportProductBatches(rows, batch = PASSPORT_WRITE_BATCH) {
@@ -565,6 +554,21 @@ function vintageMatches(vintage, ingestedAt, count) {
     && vintage.count === count;
 }
 
+/**
+ * A serving snapshot matches the last verified success only when both
+ * populations are non-empty, uniform, and agree with meta on count and vintage.
+ * The same count at a different ingested_at is not a match. An empty, partial,
+ * or older copy is not a match and must not be treated as verified.
+ */
+export function passportServingMatchesVerified(contracts, rfx, meta) {
+  if (!meta || String(meta.last_ok) !== "true") return false;
+  const ingestedAt = meta.ingested_at ? String(meta.ingested_at) : "";
+  const contractCount = Number(meta.contract_rows);
+  const rfxCount = Number(meta.rfx_rows);
+  return vintageMatches(contracts, ingestedAt, contractCount)
+    && vintageMatches(rfx, ingestedAt, rfxCount);
+}
+
 async function dropSnapshotIfExists(env, name) {
   assertSnapshotTable(name);
   if (!(await tableExists(env, name))) return;
@@ -599,6 +603,14 @@ async function displaceServing(env, serving, displaced) {
 // the parked vintage, and keep the parked copy until a verified publish
 // drops it.
 async function restorePreviousSnapshots(env) {
+  try {
+    const meta = await readPassportMetaDirect(env);
+    const contracts = await tableVintage(env, "passport_contracts");
+    const rfx = await tableVintage(env, "passport_rfx");
+    if (passportServingMatchesVerified(contracts, rfx, meta)) return;
+  } catch (error) {
+    console.error("passport serving verify failed:", String(error?.message || error));
+  }
   for (const pop of PASSPORT_POPULATIONS) {
     try {
       const prev = await tableVintage(env, pop.prev);
@@ -751,11 +763,13 @@ async function cleanupPublishedTables(env, state = null) {
 }
 
 async function publishStaged(env, state, spec) {
+  const contractCount = spec.contractCount ?? spec.contracts.length;
+  const rfxCount = spec.rfxCount ?? spec.rfx.length;
   const stagedContracts = await countedStageCensus(state, env, "passport_contracts_stage");
   const stagedRfx = await countedStageCensus(state, env, "passport_rfx_stage");
   if (
-    stagedContracts.count !== spec.contracts.length
-    || stagedRfx.count !== spec.rfx.length
+    stagedContracts.count !== contractCount
+    || stagedRfx.count !== rfxCount
     || stagedContracts.ingested_at !== spec.ingestedAt
     || stagedRfx.ingested_at !== spec.ingestedAt
   ) {
@@ -771,8 +785,8 @@ async function publishStaged(env, state, spec) {
   // reuses that name is prepared. One batch cannot prepare both.
   await counted(state, () => env.DB.batch([
     metaStmt(env, "publish_phase", "renamed"),
-    metaStmt(env, "staged_contract_rows", spec.contracts.length),
-    metaStmt(env, "staged_rfx_rows", spec.rfx.length),
+    metaStmt(env, "staged_contract_rows", contractCount),
+    metaStmt(env, "staged_rfx_rows", rfxCount),
     metaStmt(env, "staged_contract_rows_parsed", spec.parsedContracts),
     metaStmt(env, "staged_rfx_rows_parsed", spec.parsedRfx),
     metaStmt(env, "staged_ingested_at", spec.ingestedAt),
@@ -787,8 +801,8 @@ async function publishStaged(env, state, spec) {
     env.DB.prepare("ALTER TABLE passport_contracts_stage RENAME TO passport_contracts"),
     env.DB.prepare("ALTER TABLE passport_rfx_stage RENAME TO passport_rfx"),
     metaStmt(env, "ingested_at", spec.ingestedAt),
-    metaStmt(env, "contract_rows", spec.contracts.length),
-    metaStmt(env, "rfx_rows", spec.rfx.length),
+    metaStmt(env, "contract_rows", contractCount),
+    metaStmt(env, "rfx_rows", rfxCount),
     metaStmt(env, "contract_rows_parsed", spec.parsedContracts),
     metaStmt(env, "rfx_rows_parsed", spec.parsedRfx),
     metaStmt(env, "last_modified", lastModified),
@@ -797,6 +811,8 @@ async function publishStaged(env, state, spec) {
     metaStmt(env, "last_error", ""),
     metaStmt(env, "last_error_detail", ""),
     metaStmt(env, "publish_phase", "complete"),
+    metaStmt(env, "attempt_phase", "complete"),
+    metaStmt(env, "attempt_outcome", "verified"),
     metaStmt(env, "dual_write_contracts", "0"),
     metaStmt(env, "dual_write_rfx", "0"),
     metaStmt(env, "dual_write_errors", "0"),
@@ -1046,6 +1062,136 @@ async function recordFetchFailure(env, reason, extra) {
   return { ok: false, reason, dual_write_backfill };
 }
 
+
+async function beginPassportIngestAttempt(env) {
+  const contracts = await tableVintage(env, "passport_contracts");
+  const rfx = await tableVintage(env, "passport_rfx");
+  const meta = await readPassportMetaDirect(env);
+  const at = new Date().toISOString();
+  await writePassportMeta(env, [
+    ["attempt_started_at", at],
+    ["attempt_phase", "started"],
+    ["attempt_outcome", "open"],
+    ["attempt_serving_contract_rows", String(contracts?.count ?? 0)],
+    ["attempt_serving_contracts_ingested_at", contracts?.ingested_at || ""],
+    ["attempt_serving_rfx_rows", String(rfx?.count ?? 0)],
+    ["attempt_serving_rfx_ingested_at", rfx?.ingested_at || ""],
+    ["attempt_verified_ingested_at", meta.ingested_at || ""],
+    ["attempt_verified_contract_rows", meta.contract_rows || ""],
+    ["attempt_verified_rfx_rows", meta.rfx_rows || ""],
+    ["attempt_verified_last_ok", meta.last_ok || ""],
+  ]);
+}
+
+async function* responseTextChunks(response) {
+  const body = response?.body;
+  if (body && typeof body.getReader === "function") {
+    const reader = body.getReader();
+    const decoder = new TextDecoder();
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) {
+          const tail = decoder.decode();
+          if (tail) yield tail;
+          return;
+        }
+        const text = decoder.decode(value, { stream: true });
+        if (text) yield text;
+      }
+    } finally {
+      try { reader.releaseLock(); } catch { /* already released */ }
+    }
+  }
+  yield await response.text();
+}
+
+async function streamPassportPopulation(env, state, spec) {
+  let response;
+  try {
+    response = await fetch(spec.url, {
+      redirect: "follow",
+      headers: PASSPORT_FETCH_HEADERS,
+      signal: spec.signal,
+    });
+  } catch (error) {
+    if (spec.signal?.aborted || error?.name === "AbortError") throw deadlineError();
+    const thrown = new Error(String(error?.message || error));
+    thrown.code = "PASSPORT_FETCH";
+    thrown.reason = "fetch-threw";
+    throw thrown;
+  }
+  if (!response.ok) {
+    const http = new Error(`${spec.kind} HTTP ${response.status}`);
+    http.code = "PASSPORT_BODY";
+    http.reason = `${spec.kind}-http-${response.status}`;
+    throw http;
+  }
+  const lastModified = response.headers?.get?.("last-modified") || null;
+  const contentType = response.headers?.get?.("content-type") || null;
+  const keys = new Set();
+  let parsed = 0;
+  let batch = [];
+  let prefix = "";
+  const flush = async () => {
+    if (!batch.length) return;
+    if (spec.signal?.aborted) throw deadlineError();
+    const chunk = batch;
+    batch = [];
+    await counted(
+      state,
+      () => env.DB.batch(chunk.map((row) => spec.insert(row))),
+      PASSPORT_COMMIT_RESERVE,
+    );
+  };
+  try {
+    const rows = iteratePassportDataRows(responseTextChunks(response), {
+      varname: spec.varname,
+      kind: spec.kind,
+    });
+    for await (const cells of rows) {
+      if (prefix.length < 80) prefix = `${prefix}${JSON.stringify(cells)}`.slice(0, 80);
+      const row = spec.mapRow(cells);
+      if (!row) continue;
+      parsed += 1;
+      if (payloadTooLarge(row)) {
+        const error = new Error(`${spec.kind} row exceeds the statement payload ceiling`);
+        error.code = "PASSPORT_ROW_TOO_LARGE";
+        error.reason = `${spec.kind}-row-too-large`;
+        throw error;
+      }
+      const epin = String(row.epin_norm || "").trim();
+      const id = String(row[spec.idField] || epin).trim();
+      if (!epin || !id) continue;
+      const key = `${epin}\0${id}`;
+      keys.add(key);
+      if (spec.onRow) spec.onRow(key, row);
+      batch.push(row);
+      if (batch.length >= PASSPORT_WRITE_BATCH) {
+        if (!spec.prepared) {
+          await spec.prepare();
+          spec.prepared = true;
+        }
+        await flush();
+      }
+    }
+    if ((batch.length || keys.size) && !spec.prepared) {
+      await spec.prepare();
+      spec.prepared = true;
+    }
+    await flush();
+  } catch (error) {
+    if (error?.code === "PASSPORT_BODY") {
+      error.contentType = contentType;
+      error.bodyPrefix = prefix || null;
+    }
+    throw error;
+  } finally {
+    try { await response.body?.cancel?.(); } catch { /* consumed */ }
+  }
+  return { parsed, unique: keys.size, lastModified };
+}
+
 export async function ingestPassportPublic(env, opts = {}) {
   if (!env.DB) return { ok: false, reason: "no-db" };
 
@@ -1071,127 +1217,138 @@ export async function ingestPassportPublic(env, opts = {}) {
     return { ok: false, reason: "scheduled-step-deadline" };
   }
 
-  let ctrRes;
-  let rfxRes;
-  try {
-    [ctrRes, rfxRes] = await Promise.all([
-      fetch(CONTRACT_DATA_URL, { redirect: "follow", headers: PASSPORT_FETCH_HEADERS, signal: opts.signal }),
-      fetch(RFX_DATA_URL, { redirect: "follow", headers: PASSPORT_FETCH_HEADERS, signal: opts.signal }),
-    ]);
-  } catch (e) {
-    if (opts.signal?.aborted || e?.name === "AbortError") {
-      await recordPassportIngestFailure(env, "scheduled-step-deadline", {
-        phase: "fetch",
-        message: String(e?.message || e),
-      });
-      return { ok: false, reason: "scheduled-step-deadline" };
-    }
-    return recordFetchFailure(env, "fetch-threw", { message: String(e?.message || e) });
-  }
-
-  if (!ctrRes.ok) return recordFetchFailure(env, `contracts-http-${ctrRes.status}`);
-  if (!rfxRes.ok) return recordFetchFailure(env, `rfx-http-${rfxRes.status}`);
-
-  const [ctrText, rfxText] = await Promise.all([ctrRes.text(), rfxRes.text()]);
-  const ctrBodyErr = classifyPassportDumpBody(ctrText, "contracts");
-  if (ctrBodyErr) {
-    return recordFetchFailure(env, ctrBodyErr, {
-      content_type: ctrRes.headers.get("content-type"),
-      body_prefix: String(ctrText || "").slice(0, 80),
-    });
-  }
-  const rfxBodyErr = classifyPassportDumpBody(rfxText, "rfx");
-  if (rfxBodyErr) {
-    return recordFetchFailure(env, rfxBodyErr, {
-      content_type: rfxRes.headers.get("content-type"),
-      body_prefix: String(rfxText || "").slice(0, 80),
-    });
-  }
-
-  const parsedContracts = parseContractsDump(ctrText);
-  const parsedRfx = parseRfxDump(rfxText);
-  const contracts = dedupePassportRows(parsedContracts, "ctr_id");
-  const rfx = dedupePassportRows(parsedRfx, "rfp_id");
-  if (!contracts.length) return recordFetchFailure(env, "contracts-empty");
-  if (!rfx.length) return recordFetchFailure(env, "rfx-empty");
-  if (contracts.some(payloadTooLarge)) {
-    await recordPassportIngestFailure(env, "contracts-row-too-large", {
-      payload_max_bytes: PASSPORT_PAYLOAD_MAX_BYTES,
-    });
-    return { ok: false, reason: "contracts-row-too-large" };
-  }
-  if (rfx.some(payloadTooLarge)) {
-    await recordPassportIngestFailure(env, "rfx-row-too-large", {
-      payload_max_bytes: PASSPORT_PAYLOAD_MAX_BYTES,
-    });
-    return { ok: false, reason: "rfx-row-too-large" };
+  // Open the attempt before any download. An isolate loss after this write
+  // leaves attempt_outcome=open and does not change last_ok or ingested_at.
+  await beginPassportIngestAttempt(env);
+  if (opts.abandonAfter === "started") {
+    const abandoned = new Error("PASSPort ingest lost the isolate after the attempt opened");
+    abandoned.code = "PASSPORT_ABANDONED";
+    throw abandoned;
   }
 
   const ingestedAt = opts.now ? new Date(opts.now).toISOString() : new Date().toISOString();
-  const lastModified = {
-    contracts: ctrRes.headers.get("last-modified") || null,
-    rfx: rfxRes.headers.get("last-modified") || null,
+  const state = {
+    spent: 0,
+    budget: opts.queryBudget ?? PASSPORT_INVOCATION_QUERY_BUDGET,
   };
-  // Category coverage for this population (exact L3 label match). Advisory: a coverage
-  // failure is recorded, never a reason to fail the RFx materialization itself.
-  let categoryCoverage;
+  let stagePrepared = false;
+  let parsedContracts = 0;
+  let parsedRfx = 0;
+  let contractCount = 0;
+  let rfxCount = 0;
+  let lastModified = { contracts: null, rfx: null };
+  let categoryCoverage = { measured_at: ingestedAt, state: "error", error: "not-measured" };
+
   try {
-    categoryCoverage = { measured_at: ingestedAt, ...passportRfxCommodityCoverage(rfx) };
-  } catch (e) {
-    categoryCoverage = { measured_at: ingestedAt, state: "error", error: String(e?.message || e) };
-  }
-
-  const published = await publishPassportSnapshot(env, {
-    contracts,
-    rfx,
-    parsedContracts: parsedContracts.length,
-    parsedRfx: parsedRfx.length,
-    ingestedAt,
-    lastModified,
-    signal: opts.signal,
-    queryBudget: opts.queryBudget,
-    categoryCoverage,
-  });
-  if (!published.ok) return published;
-
-  const sourceRecordInsert = sourceRecordInsertOrNull(env);
-  let dualWriteContracts = 0;
-  let dualWriteRfx = 0;
-  let dualWriteErrors = 0;
-  let dualWriteStopped = false;
-  async function dualWritePopulation(rows, system, kind) {
-    if (!sourceRecordInsert || dualWriteStopped) return 0;
-    let written = 0;
-    for (let i = 0; i < rows.length; i += PASSPORT_WRITE_BATCH) {
-      if (dualWriteStopped) break;
-      const chunk = rows.slice(i, i + PASSPORT_WRITE_BATCH);
-      try {
-        written += await dualWriteChunkWithEnv(env, sourceRecordInsert, system, kind, chunk, ingestedAt);
-      } catch (e) {
-        dualWriteErrors += 1;
-        console.error(`passport ${kind} dual-write failed:`, String(e?.message || e));
-        if (/too many api requests|query budget/i.test(String(e?.message || e))) dualWriteStopped = true;
-      }
+    const contracts = await streamPassportPopulation(env, state, {
+      url: CONTRACT_DATA_URL,
+      kind: "contracts",
+      varname: "public_ctr_data",
+      idField: "ctr_id",
+      mapRow: mapContractRow,
+      insert: (row) => contractStageInsert(env, row, ingestedAt),
+      signal: opts.signal,
+      prepare: async () => {
+        if (stagePrepared) return;
+        await ensureStageTables(env, state);
+        await clearStage(env, state);
+        stagePrepared = true;
+      },
+    });
+    parsedContracts = contracts.parsed;
+    contractCount = contracts.unique;
+    lastModified.contracts = contracts.lastModified;
+    if (!contractCount) {
+      if (stagePrepared) await discardStage(env);
+      return recordFetchFailure(env, "contracts-empty");
     }
-    return written;
-  }
-  dualWriteContracts = await dualWritePopulation(contracts, "passport_public_contracts", "contract");
-  dualWriteRfx = await dualWritePopulation(rfx, "passport_public_rfx", "rfx");
 
-  // Dual-write enabled but wrote nothing while product has rows — recover from product payloads.
-  // A budget stop is not retried here; discovery completion does not wait on observations.
-  if (
-    !dualWriteStopped
-    && sourceRecordDualWriteEnabled(env, PASSPORT_SOURCE_RECORD_DUAL_WRITE_FLAG)
-    && dualWriteContracts === 0
-    && dualWriteRfx === 0
-  ) {
-    const bf = await backfillPassportSourceRecordsFromProduct(env, { ingestedAt }).catch(() => null);
-    if (bf?.ok) {
-      dualWriteContracts = bf.contracts;
-      dualWriteRfx = bf.rfx;
+    const coverageRows = new Map();
+    const rfx = await streamPassportPopulation(env, state, {
+      url: RFX_DATA_URL,
+      kind: "rfx",
+      varname: "public_rfx_data",
+      idField: "rfp_id",
+      mapRow: mapRfxRow,
+      insert: (row) => rfxStageInsert(env, row, ingestedAt),
+      signal: opts.signal,
+      prepare: async () => {
+        if (stagePrepared) return;
+        await ensureStageTables(env, state);
+        await clearStage(env, state);
+        stagePrepared = true;
+      },
+      onRow: (key, row) => {
+        coverageRows.set(key, {
+          main_commodity: row.main_commodity,
+          rfx_status: row.rfx_status,
+        });
+      },
+    });
+    parsedRfx = rfx.parsed;
+    rfxCount = rfx.unique;
+    lastModified.rfx = rfx.lastModified;
+    if (!rfxCount) {
+      await discardStage(env);
+      return recordFetchFailure(env, "rfx-empty");
     }
+
+    try {
+      categoryCoverage = {
+        measured_at: ingestedAt,
+        ...passportRfxCommodityCoverage([...coverageRows.values()]),
+      };
+    } catch (e) {
+      categoryCoverage = { measured_at: ingestedAt, state: "error", error: String(e?.message || e) };
+    }
+    coverageRows.clear();
+
+    if (opts.signal?.aborted) throw deadlineError();
+    await publishStaged(env, state, {
+      contractCount,
+      rfxCount,
+      parsedContracts,
+      parsedRfx,
+      ingestedAt,
+      lastModified,
+      categoryCoverage,
+    });
+    try {
+      await cleanupPublishedTables(env, state);
+    } catch (error) {
+      console.error("passport publish cleanup failed:", String(error?.message || error));
+    }
+  } catch (error) {
+    if (error?.code === "PASSPORT_BODY" || error?.code === "PASSPORT_FETCH") {
+      if (stagePrepared) await discardStage(env);
+      return recordFetchFailure(env, error.reason || "fetch-threw", {
+        content_type: error.contentType || null,
+        body_prefix: error.bodyPrefix || null,
+        message: String(error?.message || error),
+      });
+    }
+    const reason = publishFailureReason(error, opts.signal);
+    await restoreParkedServing(env);
+    await discardStage(env);
+    await recordPassportIngestFailure(env, reason, {
+      phase: "stage",
+      message: String(error?.message || error),
+      expected_contracts: contractCount,
+      expected_rfx: rfxCount,
+      parsed_contracts: parsedContracts,
+      parsed_rfx: parsedRfx,
+      queries_spent: state.spent,
+      query_budget: state.budget,
+      staged_contracts: error?.staged_contracts ?? null,
+      staged_rfx: error?.staged_rfx ?? null,
+    });
+    return { ok: false, reason, queries_spent: state.spent };
   }
+
+  const backfill = await backfillPassportSourceRecordsFromProduct(env, { ingestedAt }).catch(() => null);
+  const dualWriteContracts = Number(backfill?.contracts) || 0;
+  const dualWriteRfx = Number(backfill?.rfx) || 0;
+  const dualWriteErrors = Number(backfill?.errors) || 0;
   try {
     await writePassportMeta(env, [
       ["dual_write_contracts", String(dualWriteContracts)],
@@ -1204,12 +1361,12 @@ export async function ingestPassportPublic(env, opts = {}) {
 
   return {
     ok: true,
-    contracts: contracts.length,
-    rfx: rfx.length,
+    contracts: contractCount,
+    rfx: rfxCount,
     ingested_at: ingestedAt,
     last_modified: lastModified,
     rfx_category_coverage: categoryCoverage,
-    queries_spent: published.queries_spent,
+    queries_spent: state.spent,
     dual_write: {
       contracts: dualWriteContracts,
       rfx: dualWriteRfx,

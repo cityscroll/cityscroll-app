@@ -703,8 +703,9 @@ const worker = {
 
   async runScheduled(event, env, ctx) {
     const runId = `worker:${event.cron}:${new Date().toISOString()}`;
-    // Each scheduled window refreshes the receipt-only public summary independently.
-    // The 13:00 receipt scan can retain a production-sized observation set, so defer it
+    // The 08:00, 10:00, and 13:00 windows refresh the receipt-only public summary
+    // independently. The 12:00 PASSPort window returns before that refresh. The
+    // 13:00 receipt scan can retain a production-sized observation set, so defer it
     // until the delivery and scheduled refresh path have released their larger working
     // sets. The 08:00/10:00 branches keep their existing independent refresh behavior.
     const refreshSearchUsage = async () => {
@@ -715,6 +716,37 @@ const worker = {
         console.error("public search usage refresh failed:", String(error?.message || error));
       }
     };
+    // PASSPort keeps its own isolate. The 13:00 delivery chain used to download
+    // both dumps beside notices, prewarm, and digest reconciliation.
+    if (event.cron === "0 12 * * *") {
+      const passportIngest = await runScheduledStep("passport public ingest", async (signal) => {
+        const priorMeta = await readPassportIngestMeta(env);
+        const r = await ingestPassportPublic(env, { signal });
+        const meta = await readPassportIngestMeta(env);
+        await recordPassportAcquisitionFromMeta(env, meta.ok ? meta : {
+          last_attempt_at: new Date().toISOString(),
+          last_ok: r?.ok === true ? "true" : "false",
+          ingested_at: r?.ingested_at || null,
+          contract_rows: r?.contracts,
+          rfx_rows: r?.rfx,
+          last_modified: r?.last_modified || null,
+        }, { run_id: runId, previous_ingested_at: priorMeta?.ingested_at || null });
+        return r;
+      }, {
+        timeoutMs: scheduledStepDeadlineMs(env, Number(PASSPORT_SCHEDULED_DEADLINE_MS) || (8 * 60 * 1000)),
+      });
+      if (!passportIngest.ok) {
+        console.error("passport public ingest failed:", String(passportIngest.error?.message || passportIngest.error));
+      } else if (passportIngest.value?.ok === false) {
+        console.error("passport public ingest incomplete:", JSON.stringify({
+          ok: false,
+          reason: passportIngest.value?.reason || null,
+        }));
+      } else {
+        console.log("passport public ingest:", JSON.stringify(passportIngest.value));
+      }
+      return;
+    }
     const deferSearchUsageRefresh = event.cron === "0 13 * * *";
     const searchUsageRefresh = deferSearchUsageRefresh ? null : refreshSearchUsage();
     // Stale-rebuild reconciliation, then aged STARTED rehearsal recovery (Monday-stall
@@ -1025,36 +1057,7 @@ const worker = {
       work: () => ingestNotices(env),
     });
     if (ingestStep.ok) ingestResult = ingestStep.value;
-    // PASSPort Public contracts + RFx run before notice prewarm. Prewarm can spend
-    // the invocation's D1 query budget, and this snapshot has to commit first.
-    // Lifecycle prewarm stays later so PIN↔EPIN joins see the rows published here.
-    // Fail-soft: a missed snapshot leaves the previous serving rows in place.
-    const passportIngest = await runScheduledStep("passport public ingest", async (signal) => {
-      const priorMeta = await readPassportIngestMeta(env);
-      const r = await ingestPassportPublic(env, { signal });
-      const meta = await readPassportIngestMeta(env);
-      await recordPassportAcquisitionFromMeta(env, meta.ok ? meta : {
-        last_attempt_at: new Date().toISOString(),
-        last_ok: r?.ok === true ? "true" : "false",
-        ingested_at: r?.ingested_at || null,
-        contract_rows: r?.contracts,
-        rfx_rows: r?.rfx,
-        last_modified: r?.last_modified || null,
-      }, { run_id: runId, previous_ingested_at: priorMeta?.ingested_at || null });
-      return r;
-    }, {
-      timeoutMs: scheduledStepDeadlineMs(env, Number(PASSPORT_SCHEDULED_DEADLINE_MS) || (8 * 60 * 1000)),
-    });
-    if (!passportIngest.ok) {
-      console.error("passport public ingest failed:", String(passportIngest.error?.message || passportIngest.error));
-    } else if (passportIngest.value?.ok === false) {
-      console.error("passport public ingest incomplete:", JSON.stringify({
-        ok: false,
-        reason: passportIngest.value?.reason || null,
-      }));
-    } else {
-      console.log("passport public ingest:", JSON.stringify(passportIngest.value));
-    }
+    // PASSPort materializes on the 12:00 schedule, outside this delivery chain.
     // Notice documents are ordinary reads, so the daily D1 snapshot is pushed to the edge
     // immediately after ingestion. A failed prewarm cannot erase the last-known-good D1 row.
     const noticePrewarm = await runAdvisoryStep(env, "notice read-model prewarm", () => prewarmNotices(env, ingestResult?.noticeRequestIds, {

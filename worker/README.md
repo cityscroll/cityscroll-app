@@ -439,11 +439,11 @@ array as the prompted value); the route 500s until it's set. Vars (in `wrangler.
 `ALERTS_LIVE` (master switch — anything but `"true"` = dry-run: still **renders** each
 digest and logs the full HTML + headers, but never calls Resend and never bumps send
 counters / last-sent clocks), `ALERTS_FROM`, `ALERTS_REPLY_TO`, `MAX_PER_RUN`,
-`MAX_SENDS_PER_DAY`, `HEARTBEAT_DAYS`, and `FEEDBACK_TO`. Three cron triggers are configured
-(`0 8 * * *`, `0 10 * * *`, `0 13 * * *`, UTC authoritative); their responsibilities are in
+`MAX_SENDS_PER_DAY`, `HEARTBEAT_DAYS`, and `FEEDBACK_TO`. Four cron triggers are configured
+(`0 8 * * *`, `0 10 * * *`, `0 12 * * *`, `0 13 * * *`, UTC authoritative); their responsibilities are in
 [`docs/release/cloudflare-native-builds.md`](../docs/release/cloudflare-native-builds.md). Fire one
-locally by hitting `/__scheduled?cron=0+8+*+*+*`, `/__scheduled?cron=0+10+*+*+*` or
-`/__scheduled?cron=0+13+*+*+*` under `wrangler dev`.
+locally by hitting `/__scheduled?cron=0+8+*+*+*`, `/__scheduled?cron=0+10+*+*+*`,
+`/__scheduled?cron=0+12+*+*+*`, or `/__scheduled?cron=0+13+*+*+*` under `wrangler dev`.
 
 ### Automatic deploys
 

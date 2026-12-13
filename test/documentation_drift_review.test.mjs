@@ -282,7 +282,7 @@ test("resident-read facts are read from the committed manifests, never re-derive
 test("the derived facts come from the existing derivers and stay consistent with them", () => {
   const facts = collectDocumentationFacts();
   assert.equal(facts.release_infrastructure.pipelines["cloudflare-worker"].manual_only, false);
-  assert.equal(facts.release_infrastructure.crons.length, 3);
+  assert.equal(facts.release_infrastructure.crons.length, 4);
   assert.equal(facts.release_infrastructure.binding_active.SOURCE_VAULT, false);
   assert.equal(facts.collection_boundary.third_party_loader.configured, false);
   assert.equal(facts.collection_boundary.public_search_usage.metric_ids.length, 2);

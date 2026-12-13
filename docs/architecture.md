@@ -237,7 +237,7 @@ independently of operator-notification routing. The recipient-separation contrac
 in the [Worker guide](../worker/README.md). See also `worker/wrangler.toml` and
 `docs/mail-leg-health.md`.
 
-Cron (three daily UTC triggers — 08:00, 10:00 and 13:00; responsibilities and the
+Cron (four daily UTC triggers — 08:00, 10:00, 12:00 and 13:00; the 12:00 trigger is the PASSPort import alone; responsibilities and the
   authoritative schedule list are in `docs/release/cloudflare-native-builds.md`).
   The 13:00 chain: (1) Socrata→D1 ingest refresh (fail-soft), (2) prior-cycle
   pre-warm for the freshly-ingested Award notices (bounded, fail-soft), (3) rebuild
@@ -335,7 +335,7 @@ Bottom-up, the way it's built: public Socrata feeds and Checkbook are the ground
 
 ## TL;DR
 
-1 static site (`site/index.html` + window-sized `site/app/` modules + `site/data.html`) + 1 Cloudflare Worker, 7 lenses, public and operator API routes plus an inbound-email handler and queue consumer, 3 daily cron triggers (the 13:00 UTC chain is ingest → normalization/materialization → edge prewarm → queue fan-out), 4 KV namespaces + 1 D1 database (notices mirror + prior-cycle cache) + 2 Analytics Engine datasets + 2 queues, 6 secrets, 2 hard send caps; current visitor-state and collection paths are inventoried in [Collection and publication boundary](collection-and-publication-boundary.md). CityScroll-owned materialized read models serve ordinary views, while public-source access and durable snapshots provide graceful degradation and reproducibility.
+1 static site (`site/index.html` + window-sized `site/app/` modules + `site/data.html`) + 1 Cloudflare Worker, 7 lenses, public and operator API routes plus an inbound-email handler and queue consumer, 4 daily cron triggers (the 13:00 UTC chain is ingest → normalization/materialization → edge prewarm → queue fan-out), 4 KV namespaces + 1 D1 database (notices mirror + prior-cycle cache) + 2 Analytics Engine datasets + 2 queues, 6 secrets, 2 hard send caps; current visitor-state and collection paths are inventoried in [Collection and publication boundary](collection-and-publication-boundary.md). CityScroll-owned materialized read models serve ordinary views, while public-source access and durable snapshots provide graceful degradation and reproducibility.
 
 1. A visitor's request to canonical `cityscroll.org` is matched first against Worker zone routes: the site root `/` and `/near-you*` serve the Near You local discovery shell from the Worker; `/following*` and `/prefs*` are the other bounded reader documents. Remaining paths enter the Pages edge handler (`site/_worker.js` → `site/pages_edge.mjs`). A bounded set of canonical document routes is rendered there from static assets plus Worker projections; every other path is passed to `env.ASSETS`, which serves static artifacts including `site/index.html` (inline CSS + markup) and the ordered browser-native modules from `site/app/main.mjs` for hash and Browse surfaces. The browser modules need no bundler, but the deployed tree is a build output: the Pages release runs the build contract in `docs/release/cloudflare-native-builds.json` and generates `/browse`, `/now`, per-agency and per-community-board documents, and the i18n cache stamp.
 2. Picking a lens consumes page-specific materialized read models and snapshot-only Worker projections. Publisher APIs are confined to scheduled/manual acquisition and non-required source-contract monitors; request-dependent search executes over retained indexes.

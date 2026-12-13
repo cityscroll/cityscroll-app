@@ -55,7 +55,7 @@ test("extractor records active config and dispatch evidence", () => {
   assert.equal(routes.some((route) => route.pattern === retiredBetaAlias), false);
   assert.ok(dispatch.some((route) => route.path === "/hearings" && route.handler === "handleHearings"));
   assert.ok(dispatch.some((route) => route.path === "/land-upcoming-hearings" && route.handler === "handleLandUpcomingHearings"));
-  assert.deepEqual(parseCrons(wrangler).map((cron) => cron.schedule), ["0 8 * * *", "0 10 * * *", "0 13 * * *"]);
+  assert.deepEqual(parseCrons(wrangler).map((cron) => cron.schedule), ["0 8 * * *", "0 10 * * *", "0 12 * * *", "0 13 * * *"]);
 });
 
 test("active and absent bindings are explicitly typed", () => {

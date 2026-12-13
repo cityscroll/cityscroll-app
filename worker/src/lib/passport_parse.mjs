@@ -275,6 +275,135 @@ export function mapRfxRow(cells) {
   };
 }
 
+const STREAM_COMPACT_AT = 256 * 1024;
+
+function passportBodyError(reason) {
+  const error = new Error(reason);
+  error.code = "PASSPORT_BODY";
+  error.reason = reason;
+  return error;
+}
+
+/**
+ * Yield one JSON row at a time from a PASSPort dataJs body.
+ * Consumed text is dropped so a second dump is not retained beside the first.
+ * A single chunk may still be a whole dump; that one body is the peak.
+ * @param {AsyncIterable<string>} chunks
+ * @param {{ varname: string, kind: "contracts"|"rfx" }} spec
+ */
+export async function* iteratePassportDataRows(chunks, { varname, kind }) {
+  const iterator = chunks?.[Symbol.asyncIterator] ? chunks[Symbol.asyncIterator]() : chunks;
+  let buffer = "";
+  let offset = 0;
+  let started = false;
+  let inString = false;
+  let escape = false;
+  let depth = 0;
+  let rowStart = -1;
+
+  const compact = () => {
+    if (offset < STREAM_COMPACT_AT || rowStart >= 0) return;
+    buffer = buffer.slice(offset);
+    offset = 0;
+  };
+
+  const classifySeek = (end) => {
+    const src = buffer.slice(0, end).replace(/^\uFEFF/, "").trim();
+    if (!src) return;
+    if (/^<!DOCTYPE\b/i.test(src) || /^<html\b/i.test(src)) {
+      throw passportBodyError(`${kind}-body-html`);
+    }
+  };
+
+  const finishSeek = () => {
+    const src = buffer.slice(offset).replace(/^\uFEFF/, "");
+    const re = new RegExp(`var\\s+${varname}\\s*=\\s*\\[`);
+    const match = src.match(re);
+    if (!match) return false;
+    offset += match.index + match[0].length;
+    started = true;
+    depth = 1;
+    return true;
+  };
+
+  const takeRow = () => {
+    const raw = buffer.slice(rowStart, offset);
+    rowStart = -1;
+    compact();
+    try {
+      return JSON.parse(raw);
+    } catch {
+      return null;
+    }
+  };
+
+  while (true) {
+    while (offset < buffer.length) {
+      if (!started) {
+        if (!finishSeek()) {
+          classifySeek(buffer.length);
+          const keep = varname.length + 32;
+          if (buffer.length - offset > keep) {
+            classifySeek(buffer.length - keep);
+            buffer = buffer.slice(buffer.length - keep);
+            offset = 0;
+          }
+          break;
+        }
+        continue;
+      }
+      const ch = buffer[offset];
+      offset += 1;
+      if (inString) {
+        if (escape) {
+          escape = false;
+          continue;
+        }
+        if (ch === "\\") {
+          escape = true;
+          continue;
+        }
+        if (ch === "\"") inString = false;
+        continue;
+      }
+      if (ch === "\"") {
+        inString = true;
+        continue;
+      }
+      if (ch === "[") {
+        if (depth === 1) rowStart = offset - 1;
+        depth += 1;
+        continue;
+      }
+      if (ch === "]") {
+        depth -= 1;
+        if (depth === 1 && rowStart >= 0) {
+          const row = takeRow();
+          if (row) yield row;
+          continue;
+        }
+        if (depth === 0) return;
+      }
+    }
+    const next = await iterator.next();
+    if (next.done) {
+      if (!started) {
+        const src = buffer.replace(/^\uFEFF/, "").trim();
+        if (!src) throw passportBodyError(`${kind}-body-empty`);
+        if (/^<!DOCTYPE\b/i.test(src) || /^<html\b/i.test(src)) {
+          throw passportBodyError(`${kind}-body-html`);
+        }
+        throw passportBodyError(`${kind}-body-missing-var`);
+      }
+      if (depth !== 0 || inString || rowStart >= 0) {
+        throw passportBodyError(`${kind}-body-truncated`);
+      }
+      return;
+    }
+    buffer += String(next.value || "");
+  }
+}
+
 export function parseContractsDump(text) {
   return parseJsDataArray(text, "public_ctr_data")
     .map(mapContractRow)

@@ -317,12 +317,12 @@ test("detects ADR status and supersession references", () => {
   assert.ok(results.some((item) => item.path === deprecatedAdr.path && item.status === "Superseded"));
 });
 
-test("architecture facts observe three cron triggers, active DATA_PLANE R2 binding, and no bound R2 source vault", () => {
+test("architecture facts observe four cron triggers, active DATA_PLANE R2 binding, and no bound R2 source vault", () => {
   // The generated architecture facts and the release/infrastructure reference
   // read the same Wrangler configuration, so a schedule or binding cannot be
   // true in one and false in the other.
   const schedules = facts.crons.schedules.map((entry) => entry.schedule);
-  assert.deepEqual(schedules, ["0 8 * * *", "0 10 * * *", "0 13 * * *"]);
+  assert.deepEqual(schedules, ["0 8 * * *", "0 10 * * *", "0 12 * * *", "0 13 * * *"]);
   assert.deepEqual(
     facts.bindings.environments.production.r2_buckets.map((b) => ({ binding: b.binding, bucket_name: b.bucket_name })),
     [{ binding: "DATA_PLANE", bucket_name: "cityscroll-data" }],

@@ -154,9 +154,9 @@ test("the committed configuration deploys the Worker on a main push and keeps a 
   assert.equal(facts.contract.worker.automatic_deploy_workflow, ".github/workflows/deploy-worker.yml");
 });
 
-test("the committed configuration declares three cron triggers, active DATA_PLANE R2 binding, and inactive SOURCE_VAULT", () => {
+test("the committed configuration declares four cron triggers, active DATA_PLANE R2 binding, and inactive SOURCE_VAULT", () => {
   const facts = buildReleaseInfrastructureFacts({ rootDir: ROOT });
-  assert.deepEqual(facts.crons.map((entry) => entry.schedule), ["0 8 * * *", "0 10 * * *", "0 13 * * *"]);
+  assert.deepEqual(facts.crons.map((entry) => entry.schedule), ["0 8 * * *", "0 10 * * *", "0 12 * * *", "0 13 * * *"]);
   const vault = facts.bindings.find((binding) => binding.name === "SOURCE_VAULT");
   assert.equal(vault.active, false);
   assert.equal(facts.vars.SOURCE_VAULT_ENABLED, "false");
