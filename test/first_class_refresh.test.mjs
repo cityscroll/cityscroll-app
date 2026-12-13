@@ -412,9 +412,10 @@ test("rules-semantic-lane freshness is measured from the daily rules snapshot vi
   });
 });
 
-test("staffing-exams freshness is measured from the acquisition's own retrieval vintage, not the eligible-list establishment date", async () => {
+test("staffing-exams freshness is measured from the served release, not the eligible-list establishment date", async () => {
   const registry = canonical();
   const staffingExams = registry.first_class_artifacts.find((row) => row.id === "staffing-exams");
+  assert.equal(staffingExams.freshness_source, "served_release");
   assert.deepEqual(staffingExams.vintage_fields, ["sources_retrieved_as_of"]);
 
   await withTempDir("staffing-exams", async (root) => {
@@ -425,8 +426,9 @@ test("staffing-exams freshness is measured from the acquisition's own retrieval 
     };
     const now = "2026-09-05T12:00:00.000Z";
     const definitions = [staffingExams];
-    // DCAS last established an eligible list on 2026-08-26 in every case below: the
-    // upstream publication clock is held fixed so only the retrieval vintage varies.
+    // DCAS last established an eligible list on 2026-08-26. A checkout copy can
+    // carry a fresh retrieval stamp and still must not count: the served release
+    // is the only freshness source.
     const upstream = {
       data_current_as_of: "2026-08-26",
       list_current_as_of: "2026-08-26",
@@ -435,19 +437,31 @@ test("staffing-exams freshness is measured from the acquisition's own retrieval 
     };
 
     write({ ...upstream, sources_retrieved_as_of: "2026-09-05" });
-    const fresh = buildFirstClassFreshnessReport({ first_class_artifacts: definitions }, { root, now });
+    const checkoutOnly = buildFirstClassFreshnessReport({ first_class_artifacts: definitions }, { root, now });
+    assert.equal(checkoutOnly.surfaces[0].freshness_state, "unavailable");
+    assert.equal(checkoutOnly.surfaces[0].source_vintage, null);
+
+    const fresh = buildFirstClassFreshnessReport({ first_class_artifacts: definitions }, {
+      root,
+      now,
+      servedVintages: { "staffing-exams": { vintage: "2026-09-05T00:00:00.000Z", population: 2 } },
+    });
     assert.equal(fresh.surfaces[0].freshness_state, "fresh");
     assert.equal(fresh.surfaces[0].source_vintage, "2026-09-05T00:00:00.000Z");
 
-    write({ ...upstream, sources_retrieved_as_of: "2026-07-20" });
-    const stale = buildFirstClassFreshnessReport({ first_class_artifacts: definitions }, { root, now });
+    const stale = buildFirstClassFreshnessReport({ first_class_artifacts: definitions }, {
+      root,
+      now,
+      servedVintages: { "staffing-exams": { vintage: "2026-07-20T00:00:00.000Z", population: 2 } },
+    });
     assert.equal(stale.surfaces[0].freshness_state, "stale");
   });
 });
 
-test("official-cfb-influence freshness is measured from the scheduled check, not the publisher's own filing clock", async () => {
+test("official-cfb-influence freshness is measured from the served release, not the publisher's own filing clock", async () => {
   const registry = canonical();
   const cfb = registry.first_class_artifacts.find((row) => row.id === "official-cfb-influence");
+  assert.equal(cfb.freshness_source, "served_release");
   assert.deepEqual(cfb.vintage_fields, ["checked_at", "retrieved_at"]);
   assert.deepEqual(cfb.acquisition_command, ["node", "tools/acquire_official_cfb_influence.mjs"]);
   assert.equal(cfb.normal_refresh_cadence_hours, 168);
@@ -460,9 +474,8 @@ test("official-cfb-influence freshness is measured from the scheduled check, not
     };
     const now = "2026-09-07T12:00:00.000Z";
     const definitions = [cfb];
-    // The Campaign Finance Board has filed nothing since 2025-12-19 in every
-    // case below. A publisher that is quiet by design must not read as a
-    // dataset nobody is watching, so only the check clock varies.
+    // The Campaign Finance Board has filed nothing since 2025-12-19. A quiet
+    // publisher clock on a checkout copy must not read as a current check.
     const upstream = {
       publisher_updated_at: "2025-12-19T15:24:13.000Z",
       retrieved_at: "2026-09-01T00:00:00.000Z",
@@ -470,12 +483,22 @@ test("official-cfb-influence freshness is measured from the scheduled check, not
     };
 
     write({ ...upstream, checked_at: "2026-09-07T06:00:00.000Z" });
-    const fresh = buildFirstClassFreshnessReport({ first_class_artifacts: definitions }, { root, now });
+    const checkoutOnly = buildFirstClassFreshnessReport({ first_class_artifacts: definitions }, { root, now });
+    assert.equal(checkoutOnly.surfaces[0].freshness_state, "unavailable");
+
+    const fresh = buildFirstClassFreshnessReport({ first_class_artifacts: definitions }, {
+      root,
+      now,
+      servedVintages: { "official-cfb-influence": { vintage: "2026-09-07T06:00:00.000Z", population: 1398 } },
+    });
     assert.equal(fresh.surfaces[0].freshness_state, "fresh");
     assert.equal(fresh.surfaces[0].source_vintage, "2026-09-07T06:00:00.000Z");
 
-    write({ ...upstream, checked_at: "2026-07-01T06:00:00.000Z" });
-    const unchecked = buildFirstClassFreshnessReport({ first_class_artifacts: definitions }, { root, now });
+    const unchecked = buildFirstClassFreshnessReport({ first_class_artifacts: definitions }, {
+      root,
+      now,
+      servedVintages: { "official-cfb-influence": { vintage: "2026-07-01T06:00:00.000Z", population: 1398 } },
+    });
     assert.equal(unchecked.surfaces[0].freshness_state, "stale");
   });
 });

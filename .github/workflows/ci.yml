@@ -400,8 +400,9 @@ jobs:
         if: matrix.family != 'contract'
       - uses: ./.github/actions/ensure-org-entity-geo-release
         if: matrix.family != 'contract'
+      # Contract tests import the staffing-exams floor by path. Restore the
+      # same pin the other families already use, or that import fails closed.
       - uses: ./.github/actions/ensure-lookup-tail-release
-        if: matrix.family != 'contract'
       - uses: ./.github/actions/ensure-procurement-read-model
         if: matrix.family != 'contract'
       - uses: ./.github/actions/ensure-meetings-release
