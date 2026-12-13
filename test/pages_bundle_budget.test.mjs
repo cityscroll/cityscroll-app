@@ -158,6 +158,28 @@ test("the meetings cohort is served from the data plane and is not a Pages uploa
   }
 });
 
+test("the lookup tail cohort is served from the data plane and is not a Pages upload", () => {
+  const registry = JSON.parse(readFileSync(join(ROOT, "ops/first-class-refresh/r2-data-plane-datasets.json"), "utf8"));
+  const excluded = registry.datasets
+    .filter((dataset) => dataset.tier === "wave4")
+    .flatMap((dataset) => dataset.paths)
+    .map((entry) => entry.replace(/^site\//, ""));
+  assert.ok(excluded.length >= 30);
+  const config = readFileSync(join(ROOT, "site/_config.yml"), "utf8");
+  for (const entry of excluded) {
+    assert.match(config, new RegExp(`^  - ${entry.replaceAll(".", "\\.")}$`, "m"));
+  }
+  const published = publishedSourceFiles(ROOT).map((file) => file.relativePath);
+  for (const entry of excluded) {
+    assert.equal(
+      published.some((path) => path === entry || path.startsWith(`${entry}/`)),
+      false,
+      `${entry} must not be uploaded by Pages`,
+    );
+  }
+  assert.equal(published.includes("data/neighborhood_gazetteer.json"), true);
+});
+
 test("the organization, entity, and geography cohort is served from the data plane and is not a Pages upload", () => {
   const excluded = [
     "data/agency_obligations_lookup.json",

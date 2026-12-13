@@ -68,6 +68,51 @@ exclude:
   - data/sbs_certified_businesses.json
   - data/sbs_certified_businesses
   - data/zap_bbl_warehouse_lookup.json
+  - data/exam_sources/annual_schedule.json
+  - data/exam_sources/annual_schedule_history.json
+  - data/exam_sources/civil_service_list_aggregates.json
+  - data/exam_sources/eligible_list_utilization.json
+  - data/exam_sources/list_depth_closed_exams.json
+  - data/exam_sources/noe_differentiators.json
+  - data/exam_sources/oasys_exam_map.json
+  - data/exam_sources/title_code_alias_registry.json
+  - data/notice_procurement_subjects
+  - data/agency_constellation_lookup.json
+  - data/agency_entity_publication.json
+  - data/agency_fiscal_agency_index.json
+  - data/award_registration_dwell_lookup.json
+  - data/bbl_mappluto_centroids_lookup.json
+  - data/community_board_activity_lookup.json
+  - data/community_board_budget_requests_lookup.json
+  - data/community_board_constellation_lookup.json
+  - data/community_board_geography_lookup.json
+  - data/community_board_minutes_scorecard.json
+  - data/community_board_money_comparison.json
+  - data/doing_business_warehouse_lookup.json
+  - data/entity_intelligence_shards/passport_graph.json
+  - data/exam_certification_agency_refs.json
+  - data/land_outcomes_seed.json
+  - data/land_project_catalog.json
+  - data/legislative_matter_lookup.json
+  - data/mih_project_lookup.json
+  - data/mta_plan_holders.json
+  - data/notice_context_lookup.json
+  - data/nycha_awarded_contracts_snapshot.json
+  - data/oath_trial_calendar.json
+  - data/official_cfb_influence_lookup.json
+  - data/official_committee_memberships_lookup.json
+  - data/official_lobby_influence_lookup.json
+  - data/payroll_title_warehouse_lookup.json
+  - data/people_organizations_read_model.json
+  - data/person_hub_lookup.json
+  - data/person_votes_lookup.json
+  - data/process_conformance_lookup.json
+  - data/procurement_planning_thread_lookup.json
+  - data/property_cross_domain_lookup.json
+  - data/property_resident_snapshot.json
+  - data/staffing_exams.json
+  - data/ulurp_recommendations_lookup.json
+  - data/zap_projects_warehouse_lookup.json
   - data/community_board_budget_register.json
   - data/community_board_budget_register
   - data/community_board_meeting_index.json

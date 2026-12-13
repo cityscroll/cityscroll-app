@@ -1,0 +1,774 @@
+{
+  "schema": "cityscroll.lookup_tail_release_pin.v1",
+  "origin": "https://cityscroll.org",
+  "datasets": [
+    {
+      "dataset_id": "agency-constellation-lookup",
+      "release_id": "20261213T151858Z-6ad4668debb3",
+      "files": [
+        {
+          "path": "site/data/agency_constellation_lookup.json",
+          "sha256": "362d1b1e8d746a934204971dbcea6f3777ee6118b11c684486f80b31a8ac2a0f",
+          "bytes": 1846015
+        }
+      ]
+    },
+    {
+      "dataset_id": "agency-entity-publication",
+      "release_id": "20261213T151902Z-dc6ff454fad4",
+      "files": [
+        {
+          "path": "site/data/agency_entity_publication.json",
+          "sha256": "03b65069a779d0a8b16caa9d63deebe8b07e262f3aaed0bb8813d180e0b7885a",
+          "bytes": 795827
+        }
+      ]
+    },
+    {
+      "dataset_id": "agency-fiscal-agency-index",
+      "release_id": "20261213T151907Z-aeb37ad4626b",
+      "files": [
+        {
+          "path": "site/data/agency_fiscal_agency_index.json",
+          "sha256": "c9f2e6cb22efb1f4c7a2729254a98652648554ace1da6629f1f17bcfb7c3b088",
+          "bytes": 772329
+        }
+      ]
+    },
+    {
+      "dataset_id": "award-registration-dwell-lookup",
+      "release_id": "20261213T151911Z-04e3ff9adaf1",
+      "files": [
+        {
+          "path": "site/data/award_registration_dwell_lookup.json",
+          "sha256": "5ea54ef3c578815e26c48a004c8bf7c958928fa7f3081a26dc3b065856eb92a1",
+          "bytes": 463195
+        }
+      ]
+    },
+    {
+      "dataset_id": "bbl-mappluto-centroids-lookup",
+      "release_id": "20261213T151916Z-12252f015fed",
+      "files": [
+        {
+          "path": "site/data/bbl_mappluto_centroids_lookup.json",
+          "sha256": "6d77fb91fa1e8df5c77e92b844596387a8be8297f055e0d3dc0ca8b9d4162ebb",
+          "bytes": 112871
+        }
+      ]
+    },
+    {
+      "dataset_id": "community-board-activity-lookup",
+      "release_id": "20261213T151920Z-8f6471e2a49e",
+      "files": [
+        {
+          "path": "site/data/community_board_activity_lookup.json",
+          "sha256": "b25d2a302a1d4e70591be377e383e2f03c06ad59101ef88b00a0561c03fad3bb",
+          "bytes": 731995
+        }
+      ]
+    },
+    {
+      "dataset_id": "community-board-budget-requests-lookup",
+      "release_id": "20261213T151925Z-f38108b8c1dd",
+      "files": [
+        {
+          "path": "site/data/community_board_budget_requests_lookup.json",
+          "sha256": "232b7bf1d5ba20faeb0c996acbd86122ee8ac7b654f5934798341a2f1cd4c83f",
+          "bytes": 129420
+        }
+      ]
+    },
+    {
+      "dataset_id": "community-board-constellation-lookup",
+      "release_id": "20261213T151929Z-f4f02238e26f",
+      "files": [
+        {
+          "path": "site/data/community_board_constellation_lookup.json",
+          "sha256": "ae5d43ab5f8cf9807937ee577c9abc7ec4f528109ea7da83c4d8e7bdb36aab36",
+          "bytes": 593514
+        }
+      ]
+    },
+    {
+      "dataset_id": "community-board-geography-lookup",
+      "release_id": "20261213T151934Z-568535d0f297",
+      "files": [
+        {
+          "path": "site/data/community_board_geography_lookup.json",
+          "sha256": "da95b1bad99cbb4d9030585c2ae8e0be2aeec1a46c7adb9de8556f7a0b0e9ec8",
+          "bytes": 1269704
+        }
+      ]
+    },
+    {
+      "dataset_id": "community-board-minutes-scorecard",
+      "release_id": "20261213T151938Z-9742ff9b1488",
+      "files": [
+        {
+          "path": "site/data/community_board_minutes_scorecard.json",
+          "sha256": "8732e7cbd1d2daf4f353d4900f953be992c7b771a6eff42406fb2cc5f7d618bd",
+          "bytes": 1240347
+        }
+      ]
+    },
+    {
+      "dataset_id": "community-board-money-comparison",
+      "release_id": "20261213T151943Z-da10764c2217",
+      "files": [
+        {
+          "path": "site/data/community_board_money_comparison.json",
+          "sha256": "76ed3cc8f6ad17de66843dcef12fc87c7566220b92e01691a23080897cdd3d57",
+          "bytes": 520772
+        }
+      ]
+    },
+    {
+      "dataset_id": "doing-business-warehouse-lookup",
+      "release_id": "20261213T151947Z-4f68a8db59c5",
+      "files": [
+        {
+          "path": "site/data/doing_business_warehouse_lookup.json",
+          "sha256": "a1f03a23d50474e5c1c8055d6434499e79e647519dbe002215bf5fc3939455f6",
+          "bytes": 2309540
+        }
+      ]
+    },
+    {
+      "dataset_id": "entity-intelligence-shards-passport-graph",
+      "release_id": "20261213T151951Z-f43356367430",
+      "files": [
+        {
+          "path": "site/data/entity_intelligence_shards/passport_graph.json",
+          "sha256": "67be81753246f68c601805d37f4a876ce345712131de37a422345c4e1bce2338",
+          "bytes": 1128000
+        }
+      ]
+    },
+    {
+      "dataset_id": "exam-certification-agency-refs",
+      "release_id": "20261213T151956Z-066e06b948ce",
+      "files": [
+        {
+          "path": "site/data/exam_certification_agency_refs.json",
+          "sha256": "42ab08438c89f9879834b929289147fa99f11ddb1bd761e18f84b593bbdc3a8b",
+          "bytes": 816186
+        }
+      ]
+    },
+    {
+      "dataset_id": "exam-sources",
+      "release_id": "20261213T151825Z-a1442f32df6e",
+      "files": [
+        {
+          "path": "site/data/exam_sources/annual_schedule_history.json",
+          "sha256": "8dcefeaadd748435973fd21f32b74827112ccaff36e1bd6bf8e743c262e9c287",
+          "bytes": 329537
+        },
+        {
+          "path": "site/data/exam_sources/annual_schedule.json",
+          "sha256": "3bbe16f0ffd531911f61282a6d5cd44d7b2ad3593e61c8bae2adc1850752893f",
+          "bytes": 53427
+        },
+        {
+          "path": "site/data/exam_sources/civil_service_list_aggregates.json",
+          "sha256": "5624518b20ccfa5f6373275274d37112fce553f2737f5fde84b49e6cb3c433ea",
+          "bytes": 167348
+        },
+        {
+          "path": "site/data/exam_sources/eligible_list_utilization.json",
+          "sha256": "6df3241affc84b48eee3a6961401723a922c4109590e8d0986e902c7056cc366",
+          "bytes": 767268
+        },
+        {
+          "path": "site/data/exam_sources/list_depth_closed_exams.json",
+          "sha256": "da419148499c8ea12d98a72a829655e66e7fe413139c25fea4fb8b057bb1ffd5",
+          "bytes": 30772
+        },
+        {
+          "path": "site/data/exam_sources/noe_differentiators.json",
+          "sha256": "999a03826747705a0d3c52fb78e5c83a010f6dee475d6c4b1fa234df4b417072",
+          "bytes": 42889
+        },
+        {
+          "path": "site/data/exam_sources/oasys_exam_map.json",
+          "sha256": "c3bc15fd2618980c5d881443c46a54a28b0ea1634a81c7373a98c1775cb80124",
+          "bytes": 36288
+        },
+        {
+          "path": "site/data/exam_sources/title_code_alias_registry.json",
+          "sha256": "8914c2360122896cb4909ee6d72db1a42a165338c4a4ed0e848b97b842cffd50",
+          "bytes": 881741
+        }
+      ]
+    },
+    {
+      "dataset_id": "land-outcomes-seed",
+      "release_id": "20261213T152001Z-7dcd775039ca",
+      "files": [
+        {
+          "path": "site/data/land_outcomes_seed.json",
+          "sha256": "82d963823334571e922ba34ed2dcd5d1acb071ad7b13470a195be6b64b9c9b66",
+          "bytes": 1295922
+        }
+      ]
+    },
+    {
+      "dataset_id": "land-project-catalog",
+      "release_id": "20261213T152007Z-15ae6672bd85",
+      "files": [
+        {
+          "path": "site/data/land_project_catalog.json",
+          "sha256": "1077aa3566f0b8e19be8f4c215f1d2e896b430736132c63fdc9dfc74fba2d3dc",
+          "bytes": 2349132
+        }
+      ]
+    },
+    {
+      "dataset_id": "legislative-matter-lookup",
+      "release_id": "20261213T152012Z-4ca84e369dad",
+      "files": [
+        {
+          "path": "site/data/legislative_matter_lookup.json",
+          "sha256": "8613b4ef58ee6199830440b42431d8646af1574b8197932480fdb8366782971d",
+          "bytes": 502510
+        }
+      ]
+    },
+    {
+      "dataset_id": "mih-project-lookup",
+      "release_id": "20261213T152018Z-a7455df21816",
+      "files": [
+        {
+          "path": "site/data/mih_project_lookup.json",
+          "sha256": "2d8034ff137ba3352a336afc817b40b3b7578d7b1d0c036f8b791e03177efbed",
+          "bytes": 287328
+        }
+      ]
+    },
+    {
+      "dataset_id": "mta-plan-holders",
+      "release_id": "20261213T152023Z-67490c31f14f",
+      "files": [
+        {
+          "path": "site/data/mta_plan_holders.json",
+          "sha256": "e3ecc069bcfa161260ef631022d48265bb96bb7cb5de946a41669ae41caa9439",
+          "bytes": 515472
+        }
+      ]
+    },
+    {
+      "dataset_id": "notice-context-lookup",
+      "release_id": "20261213T152028Z-4a40b1883486",
+      "files": [
+        {
+          "path": "site/data/notice_context_lookup.json",
+          "sha256": "747b8d6ff90843957581044eed2e5c8364c18d0d0f49db1b687cc9ef7b1e428e",
+          "bytes": 110137
+        }
+      ]
+    },
+    {
+      "dataset_id": "notice-procurement-subject-buckets",
+      "release_id": "20261213T151836Z-5f8431d972b1",
+      "files": [
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-00.json",
+          "sha256": "49b277fa8e7a9bd19351f87f8a16ecfb894b7dc8fd106c21f920b5cec0a81a0c",
+          "bytes": 32326
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-01.json",
+          "sha256": "5c953d5c30cfc2dd32f103e39c490f37a3508cafa06c6cfd619368138fd7aa5b",
+          "bytes": 29494
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-02.json",
+          "sha256": "65afc821e13c04234a148db8223f179b88c85a65bbbbdc2b371fa15d661fc4a8",
+          "bytes": 28496
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-03.json",
+          "sha256": "b5749515859ebc3bd40a056dd4a95a093b6e6aa3f3752130afcf2bb5153e941b",
+          "bytes": 28192
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-04.json",
+          "sha256": "22b01c302312d31104b1d924f12e933e82cdd35cee97d2dce5cebf19662d223d",
+          "bytes": 29642
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-05.json",
+          "sha256": "0e4bd8801005eb9230793e050a539e1abc4a92a7625b453c10ccdba9e88598b8",
+          "bytes": 30204
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-06.json",
+          "sha256": "233e789061abd9108a157076deab6d92242f6987aedb11293e604fd15d91eda1",
+          "bytes": 28220
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-07.json",
+          "sha256": "56218ea6538abe153a7c22beb4f2f18094e6918503e1b642f46e7769da951a68",
+          "bytes": 26652
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-08.json",
+          "sha256": "dad57e26fbd763ead11f9bac9018779be7f1c957ced8cbf0fc6900a21efa37b4",
+          "bytes": 28338
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-09.json",
+          "sha256": "a2f9203cbca629499bd0cfebc719821ece22337201bfc3134136a006369b66c9",
+          "bytes": 31480
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-0a.json",
+          "sha256": "2f2201eefb070a9536e8b822f7fe1256987876d6eeb5535076cbadd386b530fc",
+          "bytes": 27366
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-0b.json",
+          "sha256": "f9366c510a61562689252c5f2d43acc1ce47db9575caec1b62c9d5e3e0393444",
+          "bytes": 28778
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-0c.json",
+          "sha256": "e2885f1155914c8d84f4de4e20cac42c165ea8c45456a5c9e652f98e261d5543",
+          "bytes": 31060
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-0d.json",
+          "sha256": "3605ddfa4eb65bf48cd9b8e7c15940b448c85e61864f2bf3b56ca96874ba0569",
+          "bytes": 29778
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-0e.json",
+          "sha256": "4bda788449810d37fe784bf0348dfd2525ece2e059168f9ef17112c566af3be2",
+          "bytes": 25234
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-0f.json",
+          "sha256": "ed942b456fff613606ad60aea9936dfab033d35071204a819c80143a05db117f",
+          "bytes": 32734
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-10.json",
+          "sha256": "e6f9bcec42a68c1730edd3e5c31c08963eb7091f263cc0d6c09c7bf60fd4df4c",
+          "bytes": 30916
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-11.json",
+          "sha256": "d59ad8c5162eb2499a7d9ac1fef158852befc40541ccf820f871861ef704870f",
+          "bytes": 28062
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-12.json",
+          "sha256": "f74ef003fc741b8e8a9b94da747af29866d85e2a45eed44ca4c912045811b9cd",
+          "bytes": 30328
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-13.json",
+          "sha256": "e654cbda7298e77e354a430790cfabf9797ed1587b53132568dd215e3d4cbc0a",
+          "bytes": 31768
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-14.json",
+          "sha256": "c85610d7713817c69ae60b7f79f0aa3f6a387f5839388167c0353c045d335780",
+          "bytes": 27504
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-15.json",
+          "sha256": "4753e9210dadd888b7c0c7321770b619c4d0ccf27e98d1393be7449902784392",
+          "bytes": 28784
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-16.json",
+          "sha256": "27df7cb0c5e3a83cddf01d7a3b3778a5fa359653929b9709dfe530f54138678e",
+          "bytes": 29492
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-17.json",
+          "sha256": "4a4277ef73cb2265c22fc1fdc07a74c4af989ab896f6046795261f15970bd54f",
+          "bytes": 28642
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-18.json",
+          "sha256": "0bc258597254ff86c96e5220954820badbb5ad2e0147d66c15e0fa79aecd54d5",
+          "bytes": 27930
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-19.json",
+          "sha256": "d9d61bd811984836f59d4b32367bf914319f73d4384868e2f0afa25256ebd318",
+          "bytes": 26930
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-1a.json",
+          "sha256": "c4713652d07f1859f4de69745bb70de8435ce4736e1cbd3643e3c4a2474bdbdb",
+          "bytes": 29056
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-1b.json",
+          "sha256": "4191378a23faf10796e06cd151a71f221d701b6b1d72dc3b107a310ba3e2ac6a",
+          "bytes": 28200
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-1c.json",
+          "sha256": "e72822189108769248eadda114aa52276005ecf95a6d2f36c652cbdde3f0dd36",
+          "bytes": 30206
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-1d.json",
+          "sha256": "cf2abf2e59eb2b679dc05389a5186b65f827408d2427ae484ff7e33b91580dfd",
+          "bytes": 26362
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-1e.json",
+          "sha256": "deb390d17ea210ef4fee92432dc69ab4bb6cf1065f9bdce04ce178e6797758e4",
+          "bytes": 30204
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-1f.json",
+          "sha256": "ba70b1b286ad86d45b1d460692d1f904a5039e8c49df7eb1d2dbfae78107264f",
+          "bytes": 30344
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-20.json",
+          "sha256": "41398077056a1ecacc3dc090fa50acd93164ff4fc1b69ac020ade1db37b1c351",
+          "bytes": 27218
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-21.json",
+          "sha256": "07ed6032adcadb140e5a26582ad56086ad2af7fe8ef5a461946313e21828dc43",
+          "bytes": 25514
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-22.json",
+          "sha256": "54b780b08d53c1e592d4dc5ae5053e3c8c682f5c70f56410a334439df9b1e6cf",
+          "bytes": 29758
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-23.json",
+          "sha256": "31a29e0521fec7d927491a365c0ef4cb09b1461f2229bcf29d01bb028502ea63",
+          "bytes": 31762
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-24.json",
+          "sha256": "6c6be3ae175579830bacadd1b4593efadb800a430fa2727e86b74132f17f77d0",
+          "bytes": 25662
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-25.json",
+          "sha256": "8af912281fbd8d85aa64f1593beb5cbf4564b9fdcd23ba09f93aba8de05b5819",
+          "bytes": 29192
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-26.json",
+          "sha256": "6565909623c2db7ed241475a61c751025899ad41d8162dd159f95d567d172128",
+          "bytes": 31768
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-27.json",
+          "sha256": "2923fdd2fbffea60ecd71a6d879163c3da84d9550b1fe1ddc3f33250ea3ceaac",
+          "bytes": 29772
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-28.json",
+          "sha256": "9032c5fa78cd8f68ecdcf95761831c56823277a755063a5ad82df1d788024a91",
+          "bytes": 27086
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-29.json",
+          "sha256": "943cd313b39aa7e7ed8442ea2298916e37ac1b66ada4b8266c1d6dd55720a68c",
+          "bytes": 27488
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-2a.json",
+          "sha256": "f7de543bd2c60811e29da7a57bdbcb8e482bcbadd6f20fcc46fcfda545da8a6a",
+          "bytes": 28648
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-2b.json",
+          "sha256": "c271df05f07b2d6b4c23199cbdec77b56e85bda4983bc6a52818ffc287804358",
+          "bytes": 28212
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-2c.json",
+          "sha256": "b5483501af17219f660559debeb26bcc4f515208aac6ca6288d9e1360cb1446c",
+          "bytes": 28766
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-2d.json",
+          "sha256": "ffa830b46228f74fc892facd9fb9f133cfc0a6b4dad86ed45e87c40d215c1ffd",
+          "bytes": 29912
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-2e.json",
+          "sha256": "dc8f79c08a84aaa1b559ccb98fdc5309cf9c92dea6dd74e175e5959a23e5b08f",
+          "bytes": 28482
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-2f.json",
+          "sha256": "0790fbbf9c41b5d3507a0bf4e7c8059da467db600166076774e645e77cad2864",
+          "bytes": 28932
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-30.json",
+          "sha256": "29f3c4a4154ebec7d8fb466912c6cd5cf699dd2ec09c7dcb6a1afdfd930a2af1",
+          "bytes": 28058
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-31.json",
+          "sha256": "22d575f6b0a0d3569c03b59ed10ace1e48a077ac791dc4e6780f4706aa642054",
+          "bytes": 29498
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-32.json",
+          "sha256": "c9a296e9fa8ef990a95df1933bd9e1757ed0c27ad34fb44de8627eac012e0f45",
+          "bytes": 30770
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-33.json",
+          "sha256": "6d761d2e39dc989242b8991104e35c28423a8ac12e7448e4b6179e1df922cbd5",
+          "bytes": 26212
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-34.json",
+          "sha256": "9f5873f8cb84f160b378bf2491eb182c4c1bcf76144c3e961349688c85ae8cd2",
+          "bytes": 29630
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-35.json",
+          "sha256": "a7ce3bed3ab5c12b1cd20b7658c2001988aa575812cae293419b1f395d27caee",
+          "bytes": 28630
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-36.json",
+          "sha256": "4109462cb72cbf8f23784344cc09afa5eddc28692bbcb996f3e559a09b30b791",
+          "bytes": 31760
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-37.json",
+          "sha256": "ea46468a4700793b22575dd28ddfa92f69e2d1e24a9ca1c7b21ba35769519cd3",
+          "bytes": 28070
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-38.json",
+          "sha256": "c51eb6b8c5833d3c4ab9c5716ad614626d9ff6b7f8a906b12d742d670c4df0f6",
+          "bytes": 29922
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-39.json",
+          "sha256": "02325da3a623ed22f76ce5e5816da1fae448b77a1a0ac7d7e56fadd67b22f767",
+          "bytes": 30194
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-3a.json",
+          "sha256": "6f36f9f683fb6ae95e06153f02c312ed146087c923eddb27b37286bad5ca43fd",
+          "bytes": 30066
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-3b.json",
+          "sha256": "d04418375b19db83461b03560713b59346a700aabdd5b23f53521ae9ab2ca06f",
+          "bytes": 26928
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-3c.json",
+          "sha256": "e96a0283f6fcdbcd126832e9ef21fc4d364f591294480165a2cab7cf691cb916",
+          "bytes": 29892
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-3d.json",
+          "sha256": "de42ab19965d4fba6aa0291650048e0224f66400a1764533407deb23d079ea2b",
+          "bytes": 29768
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-3e.json",
+          "sha256": "8f58af9b627de0974163028aac42685b3254cca78f106947395aec42f7fe8dcf",
+          "bytes": 27360
+        },
+        {
+          "path": "site/data/notice_procurement_subjects/bucket-3f.json",
+          "sha256": "fc8d902617b6287076b1c8e9a3f6c07bc22b458acfd826baf2cce00892f9330d",
+          "bytes": 28770
+        }
+      ]
+    },
+    {
+      "dataset_id": "nycha-awarded-contracts-snapshot",
+      "release_id": "20261213T152032Z-d200bdf99c22",
+      "files": [
+        {
+          "path": "site/data/nycha_awarded_contracts_snapshot.json",
+          "sha256": "cbc20e2a6e85019a088ddf132ded2d8eba5a37e030d7af09b809b83fa2a15226",
+          "bytes": 591964
+        }
+      ]
+    },
+    {
+      "dataset_id": "oath-trial-calendar",
+      "release_id": "20261213T152037Z-dddfee41d6a9",
+      "files": [
+        {
+          "path": "site/data/oath_trial_calendar.json",
+          "sha256": "e76808a613654a97b13a23557581298fc00381de1ff81ed731268810000d48e6",
+          "bytes": 1348413
+        }
+      ]
+    },
+    {
+      "dataset_id": "official-cfb-influence-lookup",
+      "release_id": "20261213T152042Z-16d6b6d12cb4",
+      "files": [
+        {
+          "path": "site/data/official_cfb_influence_lookup.json",
+          "sha256": "0c0f41779fc8ad690a25db966a3419984a691380849818c507c402adfb807e6d",
+          "bytes": 503899
+        }
+      ]
+    },
+    {
+      "dataset_id": "official-committee-memberships-lookup",
+      "release_id": "20261213T152046Z-bcf1bbcb161c",
+      "files": [
+        {
+          "path": "site/data/official_committee_memberships_lookup.json",
+          "sha256": "9491c898e3fa0f8d55121efd99681f7742c0a37ccb24b3bb04b23f9e9a0cef6b",
+          "bytes": 183180
+        }
+      ]
+    },
+    {
+      "dataset_id": "official-lobby-influence-lookup",
+      "release_id": "20261213T152051Z-1fedde1091d2",
+      "files": [
+        {
+          "path": "site/data/official_lobby_influence_lookup.json",
+          "sha256": "180bff23725dd7609abcfdefa9e8f1206e080586c9dc2e479bc68b1c53c48898",
+          "bytes": 1501451
+        }
+      ]
+    },
+    {
+      "dataset_id": "payroll-title-warehouse-lookup",
+      "release_id": "20261213T152056Z-c43b30ac7987",
+      "files": [
+        {
+          "path": "site/data/payroll_title_warehouse_lookup.json",
+          "sha256": "5e8c7c5330139699d25ae6d03601efe34c62b749a6c0db0089a7eaeaf393f17e",
+          "bytes": 229181
+        }
+      ]
+    },
+    {
+      "dataset_id": "people-organizations-read-model",
+      "release_id": "20261213T152100Z-cfb322b9786a",
+      "files": [
+        {
+          "path": "site/data/people_organizations_read_model.json",
+          "sha256": "12851ae034081474d77dde7587c74121d31de78cdb4ade56e79db50b3858f4ac",
+          "bytes": 2271459
+        }
+      ]
+    },
+    {
+      "dataset_id": "person-hub-lookup",
+      "release_id": "20261213T152106Z-691b824f6201",
+      "files": [
+        {
+          "path": "site/data/person_hub_lookup.json",
+          "sha256": "17685c36c790c9e1dd2835daa738b8e2de05a895077e3dd1a049a513474b356b",
+          "bytes": 220741
+        }
+      ]
+    },
+    {
+      "dataset_id": "person-votes-lookup",
+      "release_id": "20261213T152111Z-fc3aa247ac3b",
+      "files": [
+        {
+          "path": "site/data/person_votes_lookup.json",
+          "sha256": "550be8fad99cc8de33c129d5ac5b159c7a55ebf00070d189b8df04217eb20c98",
+          "bytes": 156982
+        }
+      ]
+    },
+    {
+      "dataset_id": "process-conformance-lookup",
+      "release_id": "20261213T152116Z-d9cfa72a6c9f",
+      "files": [
+        {
+          "path": "site/data/process_conformance_lookup.json",
+          "sha256": "2524a688a0a7c9dc185d88d1ecccf9c065bf12120a0af22c528011619f0dbe31",
+          "bytes": 2683531
+        }
+      ]
+    },
+    {
+      "dataset_id": "procurement-planning-thread-lookup",
+      "release_id": "20261213T152121Z-b364756eb704",
+      "files": [
+        {
+          "path": "site/data/procurement_planning_thread_lookup.json",
+          "sha256": "d16ce7eeac3d2cba39341dc5c173def8d618a8a35506bd24891c1dc6f128551c",
+          "bytes": 602741
+        }
+      ]
+    },
+    {
+      "dataset_id": "property-cross-domain-lookup",
+      "release_id": "20261213T152125Z-559075ded584",
+      "files": [
+        {
+          "path": "site/data/property_cross_domain_lookup.json",
+          "sha256": "52eb06d047935bdcf5319037b6bafe450fc81452738543077c898cda24f21249",
+          "bytes": 1633546
+        }
+      ]
+    },
+    {
+      "dataset_id": "property-resident-snapshot",
+      "release_id": "20261213T152130Z-73fb884ecde1",
+      "files": [
+        {
+          "path": "site/data/property_resident_snapshot.json",
+          "sha256": "fe9045935434df383eaf02f1603655abb19a4df29b4297e7a5525010107e65e1",
+          "bytes": 667015
+        }
+      ]
+    },
+    {
+      "dataset_id": "staffing-exams",
+      "release_id": "20261213T152134Z-4857eac71ff3",
+      "files": [
+        {
+          "path": "site/data/staffing_exams.json",
+          "sha256": "b1cbd1381e0faa84f6da9220695ba86f14696ef82def1fdcbcca2e453affe07f",
+          "bytes": 1283565
+        }
+      ]
+    },
+    {
+      "dataset_id": "ulurp-recommendations-lookup",
+      "release_id": "20261213T152139Z-52c7fd32b567",
+      "files": [
+        {
+          "path": "site/data/ulurp_recommendations_lookup.json",
+          "sha256": "2447122d63207130dea2100e7105dcee3e1bcbbdf7718426c743c2202e253436",
+          "bytes": 190270
+        }
+      ]
+    },
+    {
+      "dataset_id": "zap-projects-warehouse-lookup",
+      "release_id": "20261213T152143Z-27eddf9bc635",
+      "files": [
+        {
+          "path": "site/data/zap_projects_warehouse_lookup.json",
+          "sha256": "6bb800eb1d499c45290f6d0e02cd6c778cfab16bcc86d4bd566f6203707006d3",
+          "bytes": 2344969
+        }
+      ]
+    }
+  ]
+}

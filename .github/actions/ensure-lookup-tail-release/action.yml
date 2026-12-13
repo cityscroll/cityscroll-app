@@ -1,0 +1,31 @@
+name: Ensure lookup tail release
+description: >
+  Restore the pinned lookup tail releases into this
+  checkout. Every byte is checked against the pin. Compact offline fixtures
+  are a separate hydrator mode and are not used here.
+inputs:
+  source-dir:
+    description: Repository checkout root
+    required: false
+    default: .
+  overlay-site-dir:
+    description: >
+      Built site directory that should also receive the pinned bytes. Pages
+      does not upload this cohort, and browser checks read it from the site
+      directory they serve. Empty leaves the checkout-only restore unchanged.
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: Hydrate pinned lookup tail releases
+      shell: bash
+      run: |
+        set -euo pipefail
+        args=(--source-dir "${{ inputs.source-dir }}" --disposable-tree)
+        overlay="${{ inputs.overlay-site-dir }}"
+        if [ -n "$overlay" ]; then
+          args+=(--overlay-site-dir "$overlay")
+        fi
+        node "${{ inputs.source-dir }}/tools/hydrate_lookup_tail_release.mjs" "${args[@]}"

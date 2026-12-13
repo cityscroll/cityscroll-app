@@ -238,6 +238,18 @@ The Worker serves `GET /data/objects/<sha256>` from `objects/<sha256>` when the 
 
 Offline checks that only exercise the hydrator use the compact fixtures. Every other suite hydrates the pinned release before it reads the trees.
 
+## Lookup tail
+
+Materialized lookups of at least 500 KB, high-churn lookups of at least 100 KB, the exam-source JSON materializations of at least 20 KB, and the notice subject buckets are served from verified per-dataset releases. They are not a release group. Their vintages move on different days, and the builders that read them also own other families.
+
+Geography crosswalks, procurement code tables, source inventories and capture receipts, exam fixtures and the interest-area taxonomy, other small static contracts, and `site/data/neighborhood_gazetteer.json` stay in Git. The gazetteer is also pinned by the product companion and is not removed here.
+
+`ops/first-class-refresh/lookup-tail-release-pin.json` records the path, byte count, and SHA-256 of every file, plus a release id. `tools/hydrate_lookup_tail_release.mjs` restores that pin into a disposable checkout. It prefers `GET /data/objects/<sha256>` and falls back to the channel path. The object read requires `X-CityScroll-Data-Plane: r2` and a body digest equal to the pin. The path fallback also requires the release id to start with `<dataset_id>@<release_id>`. A checkout whose files already match the pin is left in place. `--fixtures` copies the compact tree under `test/fixtures/lookup-tail/` and does not use the network. Hosted refresh and the Pages build hydrate the pin after the organization, entity, and geography pin and before geography or the land catalog. Pages does not upload the cohort. Browser checks that read the served site copy the hydrated pin onto that directory.
+
+The pin is the channel release published from the reviewed checkout. Freshness for the first-class artifacts in the cohort reads the served release, not the checkout copy.
+
+Offline checks that only exercise the hydrator use the compact fixtures. Every other suite hydrates the pinned release before it reads the trees.
+
 ## Instant Rollback
 
 Roll back the procurement group with `--rollback-group procurement`. The command below is for a dataset that is not a member of an active group. A lone rollback of a group member is refused.

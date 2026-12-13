@@ -117,6 +117,12 @@ runNode(sourceDir, "hydrate_org_entity_geo_release.mjs", [
   "--source-dir", sourceDir,
   "--disposable-tree",
 ]);
+// Lookup-tail releases are pinned per dataset. Restore them before geography
+// or any derived step reads the retired trees.
+runNode(sourceDir, "hydrate_lookup_tail_release.mjs", [
+  "--source-dir", sourceDir,
+  "--disposable-tree",
+]);
 runNode(sourceDir, "build_geocoder_address_index.mjs", ["--check"]);
 runNode(sourceDir, "build_bbl_mappluto_centroids.mjs", ["--check"]);
 runNode(sourceDir, "build_land_project_catalog.mjs", ["--check"]);
