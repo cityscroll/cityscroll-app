@@ -2036,6 +2036,7 @@ worker/migrations/0036_recipient_delivery_trust.sql
 worker/migrations/0037_cityscroll_accounts.sql
 worker/migrations/0038_operator_recipient_holds.sql
 worker/migrations/0039_enrollment_instrumentation.sql
+worker/migrations/0041_passport_stage.sql
 worker/ops-contract.v1.json
 worker/scripts/analytics-dev-token.mjs
 worker/scripts/backfill-history.mjs

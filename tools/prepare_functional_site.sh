@@ -39,5 +39,7 @@ node tools/build_primary_documents.mjs --preserve-tracked
 # Serve the public artifact shape used by Pages so client-imported capability modules
 # are present during local browser checks.
 node tools/build_public_site.mjs --source-dir . --site-dir _site
+# Supply the same pinned data paths that the production Worker serves from R2.
+node tools/hydrate_contracts_awards_release.mjs --disposable-tree --overlay-site-dir _site
 
 node tools/assert_tracked_working_tree_unchanged.mjs --baseline "${TRACKED_BASELINE}"

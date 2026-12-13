@@ -24,10 +24,10 @@
   },
   "input_fingerprints": {
     "awards": "123e7a9321ee3a89dff0ba831f5f4479174a7ec115002f9b1db782bf7075e0b8",
-    "source_contracts": "19dcc2b955602c1fe9d0089d8eac1ba19dd9ca8dd4976094af1a893f77cde3cb",
+    "source_contracts": "7fc883093b82a151a259303cbd9bdeb61dd7636ad90f6bebc019eb380dafac77",
     "award_receipts": "035df83aaf6fb4994e04a28ff6e33466ea2a643aaf23bce282c968fb5beedab3",
     "story_signals": "0f4e91606789ced54f3d62862b8b707f329ce4af899d7b1624d69bf79250b051",
-    "procurement": "af9a405d1988774e68ac3b019f3d539a2bbbab79a0188619bfdcf0d0b130b486",
+    "procurement": "ee85f1127c5d24a59f0ecc37f8be8db725fef932cf433d86f2017774f6ae3b85",
     "negative_control": "977d6ba5b8c45ea784a965b21b8fa7a9b142de401e14451d88873cbc6da5b8de",
     "frozen_cases": "acd03c181a32ce63d7c926a235ad4d7130047d0334ccb47d67dceed60f8c5d40"
   },

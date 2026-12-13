@@ -921,7 +921,7 @@
     {
       "reference": "contracts.analysis@1",
       "id": "contracts.analysis",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "owner": "procurement",
       "operation": "read",
       "authority": {

@@ -5,7 +5,7 @@
 import { RESEARCH_STRUCTURED_MAX_BYTES, RESEARCH_IDENTIFIER_SAMPLE_DEFAULT, RESEARCH_IDENTIFIER_SAMPLE_MAXIMUM } from "./research_response_limits.mjs";
 
 export const CONTRACTS_ANALYSIS_CAPABILITY_ID = "contracts.analysis";
-export const CONTRACTS_ANALYSIS_CAPABILITY_VERSION = "1.2.0";
+export const CONTRACTS_ANALYSIS_CAPABILITY_VERSION = "1.2.1";
 export const CONTRACTS_ANALYSIS_CAPABILITY_REFERENCE = "contracts.analysis@1";
 export const CONTRACTS_ANALYSIS_PROVIDER_ID = "worker-static.procurement-contracts.analysis";
 export const CONTRACTS_ANALYSIS_LIMITS = Object.freeze({
