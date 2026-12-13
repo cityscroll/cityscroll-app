@@ -139,6 +139,29 @@ export function assertMeetingCoverage(readModel, cityRows, materializedRows, log
   return { materialized: materialized.length, rich: rich.length };
 }
 
+function buildSharedMeetingCatalog(meetingPayload) {
+  const { materialization, rows: cityRecordMeetings } = cityRecordMeetingRows();
+  const outcomes = json("/data/meeting_outcomes_snapshot.json");
+  // Keep previously published meeting identities while the current, rich
+  // notice materialization supplies the complete eligible window. The rich
+  // rows come first so an exact id is upgraded rather than duplicated.
+  const cityRecordRows = [...cityRecordMeetings, ...(meetingPayload.rows || [])];
+  const communityBoardIndex = json("/data/community_board_meeting_index.json");
+  const sharedMeetings = buildSharedMeetingReadModel({
+    cityRecordRows,
+    communityBoardIndex,
+    nycLegistarEventsIndex: json("/data/upcoming_council_meetings.json"),
+    bsaCalendarIndex: json("/data/bsa_calendar.json"),
+    pdcCalendarIndex: json("/data/pdc_calendar.json"),
+    oathTrialCalendarIndex: json("/data/oath_trial_calendar.json"),
+    meetingOutcomes: outcomes,
+    generatedAt: materialization.generated_at,
+    now: communityBoardIndex.generated_at || materialization.generated_at,
+  });
+  assertMeetingCoverage(sharedMeetings, cityRecordRows, cityRecordMeetings);
+  return { sharedMeetings, outcomes, materialization };
+}
+
 export function primaryDocumentOutputs(options = {}) {
   const shell = readFileSync(join(SITE, "index.html"), "utf8");
   const payloads = Object.fromEntries(Object.entries(BROWSE_FACETS).map(([facet, config]) => [facet, json(config.dataPath)]));
@@ -147,29 +170,7 @@ export function primaryDocumentOutputs(options = {}) {
     hearings: json("/data/land_upcoming_hearings.json").hearings || [],
   };
   const rulesSemanticLane = json("/data/rules_semantic_lane.json");
-  const { materialization, rows: cityRecordMeetings } = cityRecordMeetingRows();
-  const outcomes = json("/data/meeting_outcomes_snapshot.json");
-  // Keep previously published meeting identities while the current, rich
-  // notice materialization supplies the complete eligible window. The rich
-  // rows come first so an exact id is upgraded rather than duplicated.
-  const cityRecordRows = [...cityRecordMeetings, ...(payloads.meetings.rows || [])];
-  const communityBoardMeetings = json("/data/community_board_meeting_index.json");
-  const upcomingCouncilMeetings = json("/data/upcoming_council_meetings.json");
-  const bsaCalendar = json("/data/bsa_calendar.json");
-  const pdcCalendar = json("/data/pdc_calendar.json");
-  const oathTrialCalendar = json("/data/oath_trial_calendar.json");
-  const sharedMeetings = buildSharedMeetingReadModel({
-    cityRecordRows,
-    communityBoardIndex: communityBoardMeetings,
-    nycLegistarEventsIndex: upcomingCouncilMeetings,
-    bsaCalendarIndex: bsaCalendar,
-    pdcCalendarIndex: pdcCalendar,
-    oathTrialCalendarIndex: oathTrialCalendar,
-    meetingOutcomes: outcomes,
-    generatedAt: materialization.generated_at,
-    now: communityBoardMeetings.generated_at || materialization.generated_at,
-  });
-  assertMeetingCoverage(sharedMeetings, cityRecordRows, cityRecordMeetings);
+  const { sharedMeetings, outcomes, materialization } = buildSharedMeetingCatalog(payloads.meetings);
   payloads.meetings = {
     ...payloads.meetings,
     ...sharedMeetings,
@@ -296,35 +297,8 @@ export function peopleOrganizationsOutputs() {
   ]];
 }
 
-function buildSharedMeetingArtifacts() {
-  const payloads = Object.fromEntries(Object.entries(BROWSE_FACETS).map(([facet, config]) => [facet, json(config.dataPath)]));
-  payloads.zoning = {
-    ...payloads.zoning,
-    hearings: json("/data/land_upcoming_hearings.json").hearings || [],
-  };
-  const { materialization, rows: cityRecordMeetings } = cityRecordMeetingRows();
-  const outcomes = json("/data/meeting_outcomes_snapshot.json");
-  const cityRecordRows = [...cityRecordMeetings, ...(payloads.meetings.rows || [])];
-  const communityBoardMeetings = json("/data/community_board_meeting_index.json");
-  const upcomingCouncilMeetings = json("/data/upcoming_council_meetings.json");
-  const pdcCalendar = json("/data/pdc_calendar.json");
-  const oathTrialCalendar = json("/data/oath_trial_calendar.json");
-  const sharedMeetings = buildSharedMeetingReadModel({
-    cityRecordRows,
-    communityBoardIndex: communityBoardMeetings,
-    nycLegistarEventsIndex: upcomingCouncilMeetings,
-    pdcCalendarIndex: pdcCalendar,
-    oathTrialCalendarIndex: oathTrialCalendar,
-    meetingOutcomes: outcomes,
-    generatedAt: materialization.generated_at,
-    now: communityBoardMeetings.generated_at || materialization.generated_at,
-  });
-  assertMeetingCoverage(sharedMeetings, cityRecordRows, cityRecordMeetings);
-  return { sharedMeetings };
-}
-
 export function sharedMeetingOutputs() {
-  const { sharedMeetings } = buildSharedMeetingArtifacts();
+  const { sharedMeetings } = buildSharedMeetingCatalog(json(BROWSE_FACETS.meetings.dataPath));
   const published = slimSharedMeetingReadModel(sharedMeetings);
   return sharedMeetingReadModelOutputPairs(
     join(SITE, "data/shared_meeting_read_model.json"),

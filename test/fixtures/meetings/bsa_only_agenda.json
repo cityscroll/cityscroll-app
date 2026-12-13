@@ -1,0 +1,40 @@
+{
+  "schema": "cityscroll.bsa_calendar_materialization.v1",
+  "generated_at": "2026-12-10T22:40:52.322Z",
+  "source": {
+    "system": "bsa_calendar",
+    "url": "https://www.nyc.gov/site/bsa/public-hearings/upcoming-hearing-info.page",
+    "agenda_url": "https://example.test/bsa/december_14_2026_public_hearing.pdf"
+  },
+  "rows": [
+    {
+      "object_type": "meeting",
+      "meeting_id": "meeting:bsa_calendar:bsa-2026-12-14",
+      "publisher_identifier": "bsa-2026-12-14",
+      "title": "Board of Standards and Appeals hearing — 2026-12-14",
+      "event_date": "2026-12-14T10:00:00",
+      "source_system": "bsa_calendar",
+      "source_url": "https://example.test/bsa/december_14_2026_public_hearing.pdf",
+      "agenda_url": "https://example.test/bsa/december_14_2026_public_hearing.pdf",
+      "source_keys": [
+        {
+          "source_system": "bsa_calendar",
+          "key_type": "bsa_session_id",
+          "value": "bsa-2026-12-14"
+        }
+      ],
+      "source_receipt": {
+        "schema": "cityscroll.document_processing_receipt.v1",
+        "status": "ok",
+        "parser": "bsa_agenda_sections_v1",
+        "publication_date": "2026-12-10",
+        "source_url": "https://example.test/bsa/december_14_2026_public_hearing.pdf"
+      },
+      "venue": {
+        "name": "Spector Hall",
+        "address": "22 Reade Street, New York, NY 10007",
+        "mode": "in-person"
+      }
+    }
+  ]
+}

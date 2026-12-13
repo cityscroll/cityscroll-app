@@ -282,10 +282,18 @@ emitted once to the MCP tool, the semantic XML view and the page alike. The page
 whole read model, past community-board meetings kept as retained details included, so the page total
 equals the count of every row the read model holds, and the stage pills count that same list under
 every other filter (`coverage.stage_counts`), so "Scheduled · 59" and the page total cannot disagree.
-The published read model is built without the Board of Standards and Appeals calendar that the earlier
-document was built with, so the edge appends the committed calendar's sessions through the model's own
-normalizer ([`withBsaSessions`](site/meetings_capability_page.mjs)), never twice, and the same sessions
-open at their `/meetings/` address; the MCP tool still reads the published model alone. The initial
+The static Meetings document and resolver catalog use the same
+[`buildSharedMeetingCatalog`](tools/build_primary_documents.mjs) inputs, including the Board of
+Standards and Appeals calendar. A listed session keeps its meeting ID and calendar source receipt in
+the resolver shards, so the listing and its `/meetings/` link refer to the same hearing.
+[`test/primary_document_routes.test.mjs`](test/primary_document_routes.test.mjs) checks that the built
+listing is covered by the shards and that calendar sessions are present once with their source
+receipts. [`test/shared_meeting_read_model.test.mjs`](test/shared_meeting_read_model.test.mjs) checks
+both projections with a [fixed-clock agenda](test/fixtures/meetings/bsa_only_agenda.json), absent and
+empty calendars, and existing meeting identities. The edge still uses
+[`withBsaSessions`](site/meetings_capability_page.mjs) to add sessions missing from an already-published
+release. The build's [write plan](tools/build_primary_documents.mjs) preserves pinned meeting release
+bytes in preserve mode. The initial
 document holds at most 25 rows and 30 KB; a cursor the read model has outgrown answers with the first
 page and says so. Every active URL filter is one removable chip and one selected control, and a
 parameter the page cannot apply is named rather than dropped. The island
