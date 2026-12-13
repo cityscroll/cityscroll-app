@@ -10,14 +10,28 @@
 // Field case (2026-07-30): cityscroll.org served ERR_TOO_MANY_REDIRECTS while the
 // deploy workflow reported success. The missing gate is this module.
 
-import { pathToFileURL } from "node:url";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { loadSharedMeetingReadModelDocument } from "../site/shared_meeting_read_model_shards.mjs";
+import { DEFAULT_PIN, PIN_SCHEMA, publicDataPath } from "./hydrate_meetings_release.mjs";
 
 /** Stable markers that real CityScroll HTML carries; error shells must not. */
 export const CONTENT_MARKER = /CityScroll/;
 
 // Historical targets are fallbacks only when the deployed read model cannot be read.
 // A readable model with a missing family or invalid first record must fail.
+// An HTML document at the model URL is the Pages shell for a cohort the deployment
+// does not upload. That is a wrong source, not an unreadable model: resolve the
+// pin this build hydrated, and do not substitute retired meeting IDs.
+const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+export const ARTIFACT_MANIFEST_PATH = "/artifact-manifest.json";
+export const ARTIFACT_MANIFEST_SCHEMA = "cityscroll.served-artifact-manifest.v1";
+export const SHARED_MEETING_DATASET_ID = "shared-meeting-read-model";
+// Pages reads this origin when the deployment has no bundled catalog. It is the
+// edge constant, not a caller-selected host.
+export const PAGES_EDGE_MEETING_ORIGIN = "https://api.cityscroll.org";
 const CITY_RECORD_MEETING_ID = "meeting:city_record:20260713006";
 const COMMUNITY_BOARD_MEETING_ID = "meeting:community_board:https://cbbronx.cityofnewyork.us/cb6/event/transportation-health-committees-2/";
 
@@ -63,6 +77,188 @@ function meetingTargetsForBase(base) {
 
 export const MEETING_READ_MODEL_PATH = "/data/shared_meeting_read_model.json";
 
+/** A 200 HTML document is the static shell, not a meeting catalog. */
+export function isHtmlDocument(body, contentType = "") {
+  const type = String(contentType || "").toLowerCase();
+  if (type.includes("text/html") || type.includes("application/xhtml")) return true;
+  const head = String(body ?? "").replace(/^\uFEFF/, "").trimStart().slice(0, 128).toLowerCase();
+  return head.startsWith("<!doctype") || head.startsWith("<html");
+}
+
+function proofError(message, { deterministic }) {
+  const error = new Error(message);
+  error.pinned = true;
+  error.deterministic = deterministic;
+  return error;
+}
+
+function isMeetingIndexUrl(url) {
+  try {
+    return new URL(url, "https://smoke.invalid").pathname === MEETING_READ_MODEL_PATH;
+  } catch {
+    return false;
+  }
+}
+
+function sha256Text(body) {
+  return createHash("sha256").update(String(body ?? "")).digest("hex");
+}
+
+function loadMeetingPin(pin, pinPath) {
+  const document = pin ?? JSON.parse(readFileSync(join(REPO_ROOT, pinPath || DEFAULT_PIN), "utf8"));
+  if (document?.schema !== PIN_SCHEMA) {
+    throw proofError(`unexpected meetings pin schema: ${document?.schema || "(missing)"}`, { deterministic: true });
+  }
+  const dataset = (document.datasets || []).find((item) => item?.dataset_id === SHARED_MEETING_DATASET_ID);
+  if (!dataset?.release_id || !Array.isArray(dataset.files) || dataset.files.length === 0) {
+    throw proofError(`meetings pin has no ${SHARED_MEETING_DATASET_ID} files`, { deterministic: true });
+  }
+  const origin = String(document.origin || "").replace(/\/+$/, "");
+  if (!origin) throw proofError("meetings pin has no origin", { deterministic: true });
+  return { dataset, origin };
+}
+
+/**
+ * Pages does not upload the meetings cohort. Prove the catalog from the
+ * deployment manifest's source commit and the pin that commit hydrated, then
+ * require the edge data-plane bytes to match that pin.
+ */
+async function resolvePinnedDeploymentMeetings(base, {
+  fetchImpl,
+  requestTimeoutMs,
+  cacheBust,
+  now,
+  deploymentCommit,
+  pin,
+  pinPath,
+}) {
+  if (!deploymentCommit) {
+    throw proofError(
+      `cannot prove deployment ${base} matches this checkout: source commit is missing`,
+      { deterministic: true },
+    );
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), requestTimeoutMs);
+  const read = async (url) => {
+    let response;
+    try {
+      response = await fetchImpl(cacheBust ? cacheBustUrl(url, now) : url, {
+        method: "GET",
+        redirect: "follow",
+        signal: controller.signal,
+        headers: {
+          Accept: "application/json",
+          "Cache-Control": "no-cache",
+          Pragma: "no-cache",
+          "User-Agent": "cityscroll-live-url-smoke/1.0",
+        },
+      });
+    } catch (error) {
+      const message = error?.name === "AbortError" ? "request timeout" : (error?.message || String(error));
+      throw proofError(`pinned meeting read failed for ${url}: ${message}`, { deterministic: false });
+    }
+    const body = await response.text();
+    return { status: response.status, body, contentType: headerValue(response.headers, "content-type") || "", headers: response.headers };
+  };
+  try {
+    const manifestUrl = `${base}${ARTIFACT_MANIFEST_PATH}`;
+    const manifestRead = await read(manifestUrl);
+    if (manifestRead.status !== 200) {
+      const hardClientError = manifestRead.status >= 400 && manifestRead.status < 500
+        && manifestRead.status !== 404 && manifestRead.status !== 408 && manifestRead.status !== 429;
+      throw proofError(`artifact-manifest HTTP ${manifestRead.status} at ${manifestUrl}`, { deterministic: hardClientError });
+    }
+    if (isHtmlDocument(manifestRead.body, manifestRead.contentType)) {
+      throw proofError(`artifact-manifest at ${manifestUrl} is an HTML shell; cannot prove the built deployment`, { deterministic: true });
+    }
+    let manifest;
+    try {
+      manifest = JSON.parse(manifestRead.body);
+    } catch (error) {
+      throw proofError(`artifact-manifest at ${manifestUrl} is not JSON (${error.message}); cannot prove the built deployment`, { deterministic: true });
+    }
+    if (manifest?.schema !== ARTIFACT_MANIFEST_SCHEMA || typeof manifest.source_commit_sha !== "string" || !manifest.source_commit_sha) {
+      throw proofError(`artifact-manifest at ${manifestUrl} has no source commit; cannot prove the built deployment`, { deterministic: true });
+    }
+    if (manifest.source_commit_sha !== deploymentCommit) {
+      throw proofError(
+        `source commit mismatch: deployment ${manifest.source_commit_sha} does not match this build ${deploymentCommit}`,
+        { deterministic: true },
+      );
+    }
+    const { dataset, origin } = loadMeetingPin(pin, pinPath);
+    const releaseName = `${dataset.dataset_id}@${dataset.release_id}`;
+    const dataPlane = PAGES_EDGE_MEETING_ORIGIN;
+    const bodies = new Map();
+    for (const file of dataset.files) {
+      const publicPath = publicDataPath(file.path);
+      const expected = String(file.sha256 || "");
+      if (!/^[a-f0-9]{64}$/.test(expected) || !Number.isInteger(file.bytes) || file.bytes < 0) {
+        throw proofError(`invalid pin digest for ${publicPath}`, { deterministic: true });
+      }
+      const verify = async (url, { requireRelease }) => {
+        const fetched = await read(url);
+        if (fetched.status !== 200) {
+          const hardClientError = fetched.status >= 400 && fetched.status < 500
+            && fetched.status !== 404 && fetched.status !== 408 && fetched.status !== 429;
+          throw proofError(`pinned meeting read HTTP ${fetched.status} for ${url}`, { deterministic: hardClientError });
+        }
+        if (isHtmlDocument(fetched.body, fetched.contentType)) {
+          throw proofError(`HTML shell at ${url}`, { deterministic: true });
+        }
+        const digest = sha256Text(fetched.body);
+        const size = Buffer.byteLength(fetched.body);
+        if (digest !== expected || size !== file.bytes) {
+          throw proofError(
+            `model mismatch for ${url}: sha256 ${digest} (${size} bytes) does not match deployment pin ${expected} (${file.bytes} bytes) for ${releaseName}`,
+            { deterministic: true },
+          );
+        }
+        if (String(headerValue(fetched.headers, "x-cityscroll-data-plane") || "").toLowerCase() !== "r2") {
+          throw proofError(`meetings path ${url} was not served by the data plane`, { deterministic: true });
+        }
+        if (requireRelease) {
+          const release = headerValue(fetched.headers, "x-cityscroll-data-release") || "";
+          if (!release.startsWith(releaseName)) {
+            throw proofError(
+              `model mismatch for ${url}: release ${release || "(missing)"} does not match pin ${releaseName}`,
+              { deterministic: true },
+            );
+          }
+        }
+        return fetched.body;
+      };
+      await verify(`${origin}/data/objects/${expected}`, { requireRelease: false });
+      const channelBody = await verify(`${dataPlane}${publicPath}`, { requireRelease: true });
+      bodies.set(publicPath, channelBody);
+    }
+    const model = await loadSharedMeetingReadModelDocument(MEETING_READ_MODEL_PATH, async (url) => {
+      const path = new URL(url, "https://pin.invalid").pathname;
+      const body = bodies.get(path);
+      if (!body) throw proofError(`meetings pin does not include ${path}`, { deterministic: true });
+      return JSON.parse(body);
+    });
+    if (model?.schema !== "cityscroll.shared_meeting_read_model.v1" || !Array.isArray(model.rows)) {
+      throw proofError("pinned shared meeting read model is invalid", { deterministic: true });
+    }
+    let targets;
+    try {
+      targets = publishedMeetingTargets(model, base);
+    } catch (error) {
+      error.pinned = true;
+      error.deterministic = true;
+      throw error;
+    }
+    return targets.map((target) => ({
+      ...target,
+      resolutionProof: `${releaseName} commit ${deploymentCommit}`,
+    }));
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /** Select the first published row of each family, without probing for a working page. */
 export function publishedMeetingTargets(model, base) {
   if (model?.schema !== "cityscroll.shared_meeting_read_model.v1" || !Array.isArray(model.rows)) {
@@ -93,11 +289,15 @@ export async function resolvePublishedMeetingTargets(base, {
   requestTimeoutMs = DEFAULT_REQUEST_TIMEOUT_MS,
   cacheBust = true,
   now = Date.now(),
+  deploymentCommit = null,
+  pin = null,
+  pinPath = null,
 } = {}) {
   const modelUrl = `${base}${MEETING_READ_MODEL_PATH}`;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), requestTimeoutMs);
   let model;
+  let htmlShell = false;
   try {
     model = await loadSharedMeetingReadModelDocument(modelUrl, async (url) => {
       const response = await fetchImpl(cacheBust ? cacheBustUrl(url, now) : url, {
@@ -107,18 +307,42 @@ export async function resolvePublishedMeetingTargets(base, {
         headers: { "Cache-Control": "no-cache", Pragma: "no-cache", "User-Agent": "cityscroll-live-url-smoke/1.0" },
       });
       if (response.status !== 200) throw new Error(`HTTP ${response.status}`);
-      return JSON.parse(await response.text());
+      const body = await response.text();
+      if (isHtmlDocument(body, headerValue(response.headers, "content-type"))) {
+        const error = new Error(`HTML shell at ${url}`);
+        if (isMeetingIndexUrl(url)) error.htmlShell = true;
+        throw error;
+      }
+      try {
+        return JSON.parse(body);
+      } catch (error) {
+        throw new Error(error.message);
+      }
     });
     if (model?.schema !== "cityscroll.shared_meeting_read_model.v1" || !Array.isArray(model.rows)) {
       throw new Error("invalid shared meeting read model");
     }
   } catch (error) {
-    return meetingTargetsForBase(base).map((target) => ({
-      ...target,
-      resolutionWarning: `meeting resolution unavailable at ${modelUrl}: ${error.message}; using historical fallback ${target.meetingId}`,
-    }));
+    htmlShell = Boolean(error?.htmlShell);
+    if (!htmlShell) {
+      return meetingTargetsForBase(base).map((target) => ({
+        ...target,
+        resolutionWarning: `meeting resolution unavailable at ${modelUrl}: ${error.message}; using historical fallback ${target.meetingId}`,
+      }));
+    }
   } finally {
     clearTimeout(timer);
+  }
+  if (htmlShell) {
+    return resolvePinnedDeploymentMeetings(base, {
+      fetchImpl,
+      requestTimeoutMs,
+      cacheBust,
+      now,
+      deploymentCommit,
+      pin,
+      pinPath,
+    });
   }
   // Keep publication errors outside the fallback catch: a missing family or
   // malformed first record is a broken published contract, not content churn.
@@ -636,6 +860,9 @@ export async function runSmoke({
   sleep = (ms) => new Promise((r) => setTimeout(r, ms)),
   now = () => Date.now(),
   cacheBust = true,
+  deploymentCommit = null,
+  pin = null,
+  pinPath = null,
 } = {}) {
   const deadline = now() + timeoutMs;
   let attempts = 0;
@@ -647,6 +874,7 @@ export async function runSmoke({
     const stamp = now();
     const results = [];
     const meetingSets = new Map();
+    let deterministicFailure = false;
     for (const requestedTarget of targets) {
       let target = requestedTarget;
       if (target.meetingFamily) {
@@ -654,7 +882,7 @@ export async function runSmoke({
         if (!meetingSets.has(base)) {
           try {
             meetingSets.set(base, { targets: await resolvePublishedMeetingTargets(base, {
-              fetchImpl, requestTimeoutMs, cacheBust, now: stamp,
+              fetchImpl, requestTimeoutMs, cacheBust, now: stamp, deploymentCommit, pin, pinPath,
             }) });
           } catch (error) {
             meetingSets.set(base, { error });
@@ -662,13 +890,14 @@ export async function runSmoke({
         }
         const resolution = meetingSets.get(base);
         if (resolution.error) {
+          if (resolution.error.deterministic) deterministicFailure = true;
           results.push({
             id: target.id,
             url: `${base}${MEETING_READ_MODEL_PATH}`,
             finalStatus: 0,
             statusChain: [],
             body: "",
-            classification: { ok: false, reason: resolution.error.message },
+            classification: { ok: false, reason: resolution.error.message, deterministic: Boolean(resolution.error.deterministic) },
           });
           continue;
         }
@@ -684,7 +913,8 @@ export async function runSmoke({
         requireAbsentHeaders: target.requireAbsentHeaders ?? null,
       });
       results.push({ ...probe, id: target.id, meetingId: target.meetingId,
-        meetingTitle: target.meetingTitle, resolutionWarning: target.resolutionWarning });
+        meetingTitle: target.meetingTitle, resolutionWarning: target.resolutionWarning,
+        resolutionProof: target.resolutionProof });
     }
     lastResults = results;
     lastFailures = results
@@ -701,6 +931,8 @@ export async function runSmoke({
     if (lastFailures.length === 0) {
       return { ok: true, results, attempts, failures: [] };
     }
+    // A wrong source or a pin mismatch will not change inside the propagation window.
+    if (deterministicFailure) break;
 
     const remaining = deadline - now();
     if (remaining <= 0) break;
@@ -781,6 +1013,8 @@ Options:
 Default set probes: ${DEFAULT_TARGETS.map((t) => t.meetingFamily ? `first published ${t.meetingFamily} meeting` : t.url).join(", ")}
 Meeting targets resolve from the deployed shared meeting read model and require its exact title and ID.
 Unreadable models use documented historical fallbacks with a warning; missing families fail.
+An HTML shell at the model URL is resolved from the deployment manifest and the pinned meetings release. A pin or commit mismatch fails on the first attempt.
+The source commit compared with the deployment manifest is GITHUB_SHA when that variable is set.
 Named sets (opt-in; not used by deploy jobs unless selected):
   pages-dev  ${PAGES_DEV_TARGETS.map((t) => t.url).join(", ")}
   post-flip  URL matrix + named incident checks (EMAIL HEALTH, STATS SANITY,
@@ -814,6 +1048,7 @@ CITYSCROLL_ADMIN_KEY authenticates the EMAIL HEALTH and STATS SANITY desk checks
       timeoutMs: opts.timeoutMs,
       intervalMs: opts.intervalMs,
       requestTimeoutMs: opts.requestTimeoutMs,
+      deploymentCommit: process.env.GITHUB_SHA || null,
     });
 
     for (const r of result.results) {
@@ -821,7 +1056,7 @@ CITYSCROLL_ADMIN_KEY authenticates the EMAIL HEALTH and STATS SANITY desk checks
     }
     if (result.ok) {
       for (const r of result.results) {
-        console.log(`OK ${r.id || r.url}${r.meetingId ? ` meeting=${r.meetingId}` : ""} → ${r.finalStatus} (${r.finalUrl}) chain=${formatStatusChain(r.statusChain)}`);
+        console.log(`OK ${r.id || r.url}${r.meetingId ? ` meeting=${r.meetingId}` : ""}${r.resolutionProof ? ` proof=${r.resolutionProof}` : ""} → ${r.finalStatus} (${r.finalUrl}) chain=${formatStatusChain(r.statusChain)}`);
       }
       console.log(`live-url smoke green after ${result.attempts} attempt(s)`);
     } else {
