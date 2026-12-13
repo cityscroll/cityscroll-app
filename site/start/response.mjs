@@ -64,13 +64,19 @@ export const START_HOMEPAGE_HTML = `<!doctype html>
 </html>
 `;
 
+// Shared by the Worker query-less root and the Pages root-query dispatch.
+// Five-minute public freshness stays; must-revalidate and nosniff are the
+// Pages-primary home profile checked on apex, www, and pages.dev.
+const PROMOTED_HOME_HEADERS = Object.freeze({
+  "Content-Type": "text/html; charset=utf-8",
+  "Cache-Control": "public, max-age=300, must-revalidate",
+  "X-Content-Type-Options": "nosniff",
+});
+
 export function handleStartHomepage(request) {
   return new Response(request?.method === "HEAD" ? null : START_HOMEPAGE_HTML, {
     status: 200,
-    headers: {
-      "Content-Type": "text/html; charset=utf-8",
-      "Cache-Control": "public, max-age=300",
-    },
+    headers: PROMOTED_HOME_HEADERS,
   });
 }
 

@@ -59,10 +59,14 @@ test("request/response helpers strip validators on rewrite and preserve public c
 
   const head = handleStartHomepage(new Request("https://cityscroll.org/", { method: "HEAD" }));
   assert.equal(head.status, 200);
+  assert.equal(head.headers.get("cache-control"), "public, max-age=300, must-revalidate");
+  assert.equal(head.headers.get("x-content-type-options"), "nosniff");
   assert.equal(await head.text(), "");
   const redir = startRedirectResponse("?utm=1");
   assert.equal(redir.status, 301);
   assert.equal(redir.headers.get("location"), "/?utm=1");
+  assert.equal(redir.headers.get("cache-control"), "public, max-age=300");
+  assert.equal(redir.headers.get("x-content-type-options"), null);
 });
 
 test("tracking and unrecognized root queries stay on the promoted homepage", async () => {
@@ -83,6 +87,7 @@ test("tracking and unrecognized root queries stay on the promoted homepage", asy
     "?utm_source=x&utm_medium=y&utm_campaign=z",
     "?foo=bar",
     "?ref=newsletter&fbclid=abc&gclid=def&mc_cid=1&mc_eid=2",
+    "?_smoke=1797172050445",
   ];
   for (const host of ["cityscroll.org", "www.cityscroll.org"]) {
     for (const search of homepageQueries) {
@@ -94,7 +99,8 @@ test("tracking and unrecognized root queries stay on the promoted homepage", asy
         }), {}, ctx);
         assert.equal(response.status, 200, label);
         assert.equal(response.headers.get("location"), null, label);
-        assert.equal(response.headers.get("cache-control"), "public, max-age=300", label);
+        assert.equal(response.headers.get("cache-control"), "public, max-age=300, must-revalidate", label);
+        assert.equal(response.headers.get("x-content-type-options"), "nosniff", label);
         assert.match(response.headers.get("content-type"), /text\/html/, label);
         const body = await response.text();
         if (method === "HEAD") assert.equal(body, "", label);
@@ -246,15 +252,18 @@ test("Pages serves the promoted homepage for root queries the Worker route does 
     "?zzq_arbitrary=1",
     "?utm_source=x&utm_medium=y&utm_campaign=z",
     "?foo=bar",
+    "?_smoke=1797172050445",
   ];
-  for (const host of ["cityscroll.org", "www.cityscroll.org"]) {
+  for (const host of ["cityscroll.org", "www.cityscroll.org", "cityscroll.pages.dev"]) {
     for (const search of homepageQueries) {
       for (const method of ["GET", "HEAD"]) {
         const label = `${method} ${host}/${search}`;
         const response = await pagesEdge.fetch(new Request(`https://${host}/${search}`, { method }), env);
         assert.equal(response.status, 200, label);
         assert.equal(response.headers.get("location"), null, label);
-        assert.equal(response.headers.get("cache-control"), "public, max-age=300", label);
+        assert.equal(response.headers.get("cache-control"), "public, max-age=300, must-revalidate", label);
+        assert.equal(response.headers.get("x-content-type-options"), "nosniff", label);
+        assert.match(response.headers.get("content-type"), /text\/html/, label);
         const body = await response.text();
         if (method === "HEAD") assert.equal(body, "", label);
         else {
@@ -265,6 +274,15 @@ test("Pages serves the promoted homepage for root queries the Worker route does 
     }
   }
   assert.deepEqual(assetRequests, []);
+
+  for (const host of ["cityscroll.org", "www.cityscroll.org", "cityscroll.pages.dev"]) {
+    const bare = await pagesEdge.fetch(new Request(`https://${host}/`), env);
+    assert.equal(bare.status, 200, host);
+    assert.equal(bare.headers.get("location"), null, host);
+    assert.equal(bare.headers.get("cache-control"), "public, max-age=0, must-revalidate", host);
+    assert.equal(bare.headers.get("x-content-type-options"), null, host);
+    assert.equal(await bare.text(), "legacy-static-home", host);
+  }
 
   const legacy = await pagesEdge.fetch(new Request("https://cityscroll.org/?geo=nta2020:BK42&lens=meetings"), env);
   assert.equal(legacy.status, 302);

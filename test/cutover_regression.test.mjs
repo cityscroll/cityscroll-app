@@ -10,6 +10,7 @@ import {
 } from "../tools/cutover_regression.mjs";
 import { ROUTE_INVENTORY } from "../tools/pages_route_parity.mjs";
 import { PUBLIC_STATS_SCHEMA, buildPublicStatsBody } from "../worker/src/stats.mjs";
+import { START_HOMEPAGE_HTML, handleStartHomepage } from "../site/start/response.mjs";
 import { extractFn } from "./contract/site_extract.mjs";
 
 const publicStats = () => buildPublicStatsBody(null, new Date("2026-09-09T00:00:00Z"));
@@ -105,6 +106,26 @@ test("bounded redirect following rejects a cycle between public hosts", async ()
   const result = await runCutoverRegression({ fetchImpl, timeoutMs: 0 });
   assert.equal(result.ok, false);
   assert.match(result.failures.join("\n"), /redirect loop/);
+});
+
+test("shared promoted home headers pass the Pages cutover profile with only the platform server", async () => {
+  const homeIds = ["pages-apex-home", "pages-www-home", "pages-dev-home"];
+  for (const method of ["GET", "HEAD"]) {
+    const response = handleStartHomepage(new Request("https://cityscroll.org/?_smoke=1797172050445", { method }));
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get("location"), null);
+    assert.match(response.headers.get("content-type") || "", /^text\/html/);
+    assert.equal(response.headers.get("cache-control"), "public, max-age=300, must-revalidate");
+    assert.equal(response.headers.get("x-content-type-options"), "nosniff");
+    const body = await response.text();
+    assert.equal(body, method === "HEAD" ? "" : START_HOMEPAGE_HTML);
+    const headers = new Headers(response.headers);
+    assert.equal(headers.get("server"), null);
+    headers.set("server", "cloudflare");
+    for (const id of homeIds) {
+      assert.equal(pagesHeaderFailure({ id, finalHeaders: headers }), null, `${method} ${id}`);
+    }
+  }
 });
 
 test("architecture checks require Cloudflare Pages headers", () => {

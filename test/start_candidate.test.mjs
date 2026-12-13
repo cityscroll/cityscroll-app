@@ -12,7 +12,10 @@ const about = readFileSync(new URL("../site/about.html", import.meta.url), "utf8
 test("the promoted homepage gives each visitor intent one route and stays synced with the Worker response", async () => {
   const response = handleStartHomepage(new Request("https://cityscroll.org/"));
   assert.equal(response.status, 200);
+  assert.equal(response.headers.get("location"), null);
   assert.match(response.headers.get("content-type"), /^text\/html/);
+  assert.equal(response.headers.get("cache-control"), "public, max-age=300, must-revalidate");
+  assert.equal(response.headers.get("x-content-type-options"), "nosniff");
   assert.equal(await response.text(), html);
   assert.match(html, /<link rel="canonical" href="https:\/\/cityscroll\.org\/">/);
   assert.match(html, /<script type="module" src="\/legacy_hash_forward\.mjs"><\/script>/);
