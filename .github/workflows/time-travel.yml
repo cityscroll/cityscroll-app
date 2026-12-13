@@ -132,6 +132,7 @@ jobs:
           python3 -m pip install --requirement tools/source_verification_requirements.txt
       - uses: ./.github/actions/ensure-procurement-read-model
       - uses: ./.github/actions/ensure-meetings-release
+      - uses: ./.github/actions/ensure-contracts-awards-release
       - name: Run shifted unit family
         env:
           NODE_OPTIONS: --import=${{ github.workspace }}/test/helpers/test_clock_preload.mjs

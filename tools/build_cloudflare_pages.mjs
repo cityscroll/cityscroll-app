@@ -104,6 +104,13 @@ runNode(sourceDir, "hydrate_meetings_release.mjs", [
   "--source-dir", sourceDir,
   "--disposable-tree",
 ]);
+// Contracts and awards releases are pinned per dataset. Restore them before
+// any derived step reads the retired trees. Bytes that already match the pin
+// are left in place.
+runNode(sourceDir, "hydrate_contracts_awards_release.mjs", [
+  "--source-dir", sourceDir,
+  "--disposable-tree",
+]);
 runNode(sourceDir, "build_geocoder_address_index.mjs", ["--check"]);
 runNode(sourceDir, "build_bbl_mappluto_centroids.mjs", ["--check"]);
 runNode(sourceDir, "build_land_project_catalog.mjs", ["--check"]);

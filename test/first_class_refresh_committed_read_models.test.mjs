@@ -689,7 +689,9 @@ test("a release-group member may stop its Git commits; other derived datasets ma
       "agency-fiscal-context",
       "agency-relationships-data",
       "analytics-first-payment-timing",
+      "analytics-payments",
       "analytics-performance-evidence",
+      "analytics-registered-contracts",
       "award-registration-dwell-observations",
       "community-board-budget-register",
       "community-board-meeting-index",
@@ -706,6 +708,7 @@ test("a release-group member may stop its Git commits; other derived datasets ma
       "notice-procurement-subjects-lookup",
       "nyc-sca-prequalified-firms",
       "nys-dol-contractor-registry",
+      "ocp-awards-warehouse-lookup",
       "open-notice-document-listings",
       "open-procurement-documents",
       "organization-index",
@@ -717,6 +720,7 @@ test("a release-group member may stop its Git commits; other derived datasets ma
       "procurement-planning-payload",
       "procurement-project-history",
       "procurement-site-evidence",
+      "procurement-spine-sources",
       "shared-meeting-read-model",
       "shared-procurement-read-model",
       "tax-lien-sale-bbl",
@@ -734,8 +738,6 @@ test("a release-group member may stop its Git commits; other derived datasets ma
   assert.deepEqual(bareGate.map((violation) => violation.path), ["site/data/money_award_links.json"]);
 
   for (const id of [
-    "analytics-registered-contracts",
-    "procurement-spine-sources",
     "entity-intelligence-lookup",
     "district-activity",
   ]) {

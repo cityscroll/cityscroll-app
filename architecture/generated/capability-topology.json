@@ -992,7 +992,7 @@
         "contractDetail": "each contributing registration identifier is resolved to the canonical procurement id contract.get@1 accepts, or reported as not individually retrievable with a reason"
       },
       "freshness": {
-        "owner": "committed registered-contract analytical projection",
+        "owner": "pinned R2 release of the registered-contract analytical projection",
         "projection": "generated_at and snapshot_date"
       },
       "provider": {

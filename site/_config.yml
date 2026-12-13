@@ -29,6 +29,9 @@
 # The meetings cohort is served by the Worker from the data plane. Pages does
 # not upload the meeting index, meeting geography, shared meeting read model,
 # or community board budget register.
+# The contracts and awards cohort is served the same way. Pages does not upload
+# the registered-contract projection, the payment projection, the awards
+# lookup, or the acquisition spine.
 #
 # The list below is parsed as consecutive "  - value" lines. A comment inside
 # either list ends it, so keep prose here.
@@ -52,6 +55,9 @@ exclude:
   - data/procurement_browse_rows_population
   - data/procurement_evidence
   - data/agency_fiscal_context.json
+  - data/analytics_payments.json
+  - data/analytics_registered_contracts.json
+  - data/analytics_registered_contracts
   - data/community_board_budget_register.json
   - data/community_board_budget_register
   - data/community_board_meeting_index.json

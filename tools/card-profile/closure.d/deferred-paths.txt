@@ -43,8 +43,6 @@ site/data/admin_code_citation_refs.json
 site/data/agency_lifecycle_conformance_lookup.json
 site/data/agency_route_identity_report.json
 site/data/agency_sources/verification_receipts/agency_successors_2026-08-11.json
-site/data/analytics_payments.json
-site/data/analytics_registered_contracts.json
 site/data/api_capability_catalog.json
 site/data/attachment_metadata_lookup.json
 site/data/attachment_related_notices.json
@@ -173,7 +171,6 @@ site/data/procurement_plan_sources/verification_receipts/procurement_plans_2026-
 site/data/procurement_planning_payload.schema.json
 site/data/procurement_planning_thread_lookup.json
 site/data/procurement_project_context.json
-site/data/procurement_spine_sources.json
 site/data/property_cross_domain_lookup.json
 site/data/property_disposition_cohort.json
 site/data/property_disposition_timing_model.json

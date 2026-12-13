@@ -1,0 +1,25 @@
+{
+  "schema": "cityscroll.contracts_awards_release_fixtures.v1",
+  "files": [
+    {
+      "dataset_id": "analytics-registered-contracts",
+      "path": "site/data/analytics_registered_contracts.json",
+      "fixture": "analytics_registered_contracts.json"
+    },
+    {
+      "dataset_id": "procurement-spine-sources",
+      "path": "site/data/procurement_spine_sources.json",
+      "fixture": "procurement_spine_sources.json"
+    },
+    {
+      "dataset_id": "ocp-awards-warehouse-lookup",
+      "path": "site/data/ocp_awards_warehouse_lookup.json",
+      "fixture": "ocp_awards_warehouse_lookup.json"
+    },
+    {
+      "dataset_id": "analytics-payments",
+      "path": "site/data/analytics_payments.json",
+      "fixture": "analytics_payments.json"
+    }
+  ]
+}

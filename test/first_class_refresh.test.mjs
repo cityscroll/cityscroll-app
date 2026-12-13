@@ -829,56 +829,39 @@ test("scheduledFreshnessEvaluationNow keeps the wall-clock canary and projects c
   );
 });
 
-test("the committed OCP warehouse lookup has not aged past its own hard-maximum freshness", () => {
-  // tools/preflight-required-checks.sh never ran this report against the real
-  // committed tree — only the Pages build's --check-production step did, so a
-  // warehouse snapshot that stopped advancing was invisible locally until a
-  // production deploy refused to publish it. ocp-recent-contract-awards is a
-  // daily-publishing Socrata source (Open Data "Update Frequency": "Daily"),
-  // so a stale vintage here means the warehouse-side refresh did not run, not
-  // that the publisher went quiet; see ops/first-class-refresh/README.md for
-  // the WH-02 bulk-ingest remedy. Keeping this assertion in the regular test
-  // suite surfaces that gap before it reaches a deploy.
-  //
-  // The warehouse-held scheduled refresh keeps this lookup inside its cadence.
-  // Ambient runs still evaluate on the wall clock (real freshness canary).
-  // Under CITYSCROLL_TEST_TIME_SHIFT_DAYS, honor that cadence by projecting
-  // refreshes when the wall age is still inside the hard maximum — the same
-  // contract sibling warehouse serve gates use so time-travel does not treat a
-  // frozen commit as aged past a limit the schedule would have kept inside.
+test("the awards lookup freshness reads the served release and fails closed without it", () => {
+  // The lookup left Git. A checkout copy, even a fresh one, is not the
+  // freshness source. The Pages build passes the served release's vintage and
+  // population; a missing override stays unavailable instead of trusting the
+  // file that used to be committed.
   const registry = canonical();
   const definition = registry.first_class_artifacts.find((row) => row.id === "ocp-awards");
   assert.ok(definition, "ocp-awards must remain declared in the first-class registry");
+  assert.equal(definition.freshness_source, "served_release");
   assert.equal(definition.hard_maximum_age_hours, 720, "ocp-awards hard maximum must stay 720h");
-  const wallNow = wallClockISOString();
-  const wallReport = buildFirstClassFreshnessReport(registry, {
+  const now = "2026-12-12T12:00:00.000Z";
+  const missing = buildFirstClassFreshnessReport(registry, { root: ROOT, now });
+  const missingSurface = missing.surfaces.find((row) => row.id === "ocp-awards");
+  assert.equal(missingSurface.freshness_state, "unavailable");
+  assert.equal(missingSurface.source_vintage, null);
+  const fresh = buildFirstClassFreshnessReport(registry, {
     root: ROOT,
-    now: wallNow,
+    now,
+    servedVintages: {
+      "ocp-awards": { vintage: "2026-12-11T12:00:00.000Z", population: 54187 },
+    },
   });
-  const wallSurface = wallReport.surfaces.find((row) => row.id === "ocp-awards");
-  assert.ok(wallSurface, "ocp-awards must appear in the freshness report");
-  const now = scheduledFreshnessEvaluationNow({
-    vintage: wallSurface.source_vintage,
-    cadenceHours: definition.normal_refresh_cadence_hours,
-    hardMaximumAgeHours: definition.hard_maximum_age_hours,
-    wallNow,
-    evaluationNow: new Date().toISOString(),
+  const freshSurface = fresh.surfaces.find((row) => row.id === "ocp-awards");
+  assert.equal(freshSurface.freshness_state, "fresh");
+  assert.equal(freshSurface.population_count, 54187);
+  const stale = buildFirstClassFreshnessReport(registry, {
+    root: ROOT,
+    now,
+    servedVintages: {
+      "ocp-awards": { vintage: "2026-10-01T00:00:00.000Z", population: 54187 },
+    },
   });
-  const report = now === wallNow
-    ? wallReport
-    : buildFirstClassFreshnessReport(registry, { root: ROOT, now });
-  const surface = report.surfaces.find((row) => row.id === "ocp-awards");
-  assert.ok(surface, "ocp-awards must appear in the freshness report");
-  assert.notEqual(
-    surface.freshness_state,
-    "stale",
-    `${surface.public_artifact_path} is stale (age ${surface.age_hours}h exceeds the ` +
-      `${definition.hard_maximum_age_hours}h hard maximum; vintage ${surface.source_vintage}). ` +
-      "Refresh it with the WH-02 bulk ingest on a machine holding the warehouse catalog " +
-      "(warehouse/scripts/ingest.py --dataset ocp-recent-contract-awards --bulk --ack-large, " +
-      "then node tools/build_ocp_warehouse_lookup.mjs) before this reaches a production deploy.",
-  );
-  assert.notEqual(surface.freshness_state, "unavailable");
+  assert.equal(stale.surfaces.find((row) => row.id === "ocp-awards").freshness_state, "stale");
 });
 
 test("a daily run that starts slightly before the prior vintage's time of day still selects the artifact", () => {

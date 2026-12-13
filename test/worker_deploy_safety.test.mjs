@@ -153,6 +153,7 @@ test("canary stage is manual-only and isolated from publication jobs", () => {
     "Install worker dependencies",
     "./.github/actions/ensure-procurement-read-model",
     "./.github/actions/ensure-meetings-release",
+    "./.github/actions/ensure-contracts-awards-release",
     "Inspect bounded canary state",
     "Upload exact tagged canary version",
     "Assign bounded canary traffic",

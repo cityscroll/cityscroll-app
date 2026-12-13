@@ -273,7 +273,7 @@ export function analyzeContractsProjection(projection, input = {}, detailIndex =
         as_of: projection.generated_at || projection.snapshot_date || "unknown",
         generated_at: projection.generated_at || null,
         snapshot_date: projection.snapshot_date || null,
-        source: "committed site/data/analytics_registered_contracts.json",
+        source: "pinned R2 release data/analytics_registered_contracts.json",
       },
       error: null,
       };
