@@ -590,7 +590,7 @@ test("fallback pages still need the exact historical ID, title, and meeting mark
 });
 
 const DEPLOY = "https://deploy.example";
-const COMMIT = "0123456789abcdef0123456789abcdef01234567";
+const COMMIT = "deployment-commit-under-test";
 const PLANE = "https://api.cityscroll.org";
 const ORIGIN = "https://origin.example";
 const HTML_SHELL = "<!doctype html><html><title>CityScroll</title><body>CityScroll</body></html>";
@@ -764,7 +764,7 @@ test("a pinned model mismatch fails on the first attempt", async () => {
 });
 
 test("a deployment commit mismatch fails without reading the meetings release", async () => {
-  const fixture = deploymentFetch({ manifestCommit: "f".repeat(40) });
+  const fixture = deploymentFetch({ manifestCommit: "other-deployment-commit" });
   const clock = smokeClock();
   const result = await runSmoke({
     targets: targetsFromCli({ baseUrl: DEPLOY }),
@@ -775,7 +775,7 @@ test("a deployment commit mismatch fails without reading the meetings release", 
   assert.equal(result.ok, false);
   assert.equal(result.attempts, 1);
   assert.equal(clock.sleeps(), 0);
-  assert.match(result.failures.join("\n"), new RegExp(`${"f".repeat(40)}[\\s\\S]*${COMMIT}`));
+  assert.match(result.failures.join("\n"), /other-deployment-commit[\s\S]*deployment-commit-under-test/);
   assert.ok(!fixture.requests.some((url) => url.includes("/data/objects/")));
 });
 
