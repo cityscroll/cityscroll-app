@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { isAbsolute, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -14,6 +14,7 @@ import {
   formatCoherenceFindings,
 } from "./lib/procurement_index_coherence.mjs";
 import { readSharedProcurementReadModel } from "./lib/procurement_read_model_io.mjs";
+import { expectedHydratedGroupId, inspectHydratedInput } from "./lib/procurement_release_input.mjs";
 import { readKeywordSearchIndexFromShards } from "../site/keyword_search_index_shards.mjs";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
@@ -36,21 +37,47 @@ function readTarget(relativeOrAbsolute, fallbackRelative) {
   };
 }
 
-function readBytes(relative) {
-  return readFileSync(resolve(ROOT, relative));
-}
-
 const skipSource = process.argv.includes("--skip-source-fingerprint");
+const sourceRoot = resolve(argValue("--source-dir") || ROOT);
 const readModel = readTarget(argValue("--read-model"), READ_MODEL_PATH);
 const keywordIndex = readTarget(argValue("--keyword-index"), KEYWORD_INDEX_PATH);
+const hydration = inspectHydratedInput(sourceRoot);
+const modelManifest = JSON.parse(readFileSync(readModel.path, "utf8"));
+let sourceEvidence = {};
+if (skipSource) {
+  sourceEvidence = {};
+} else if (hydration.state === "stale" || hydration.state === "invalid") {
+  const groupId = hydration.receipt?.group_id || null;
+  sourceEvidence = {
+    hydratedGroup: { groupId, expectedGroupId: expectedHydratedGroupId(groupId) },
+    hydrationDigest: {
+      expected: hydration.receipt?.input_digest || null,
+      actual: hydration.actualDigest || null,
+    },
+    sourceCohort: modelManifest.source_cohort || null,
+  };
+} else if (hydration.state === "hydrated") {
+  const groupId = hydration.receipt.group_id;
+  sourceEvidence = {
+    hydratedGroup: { groupId, expectedGroupId: expectedHydratedGroupId(groupId) },
+    hydrationDigest: { expected: hydration.receipt.input_digest, actual: hydration.actualDigest },
+    sourceCohort: modelManifest.source_cohort || null,
+  };
+} else {
+  const spinePath = resolve(sourceRoot, argValue("--spine") || SPINE_SOURCE_PATH);
+  const awardsPath = resolve(sourceRoot, argValue("--awards") || AWARDS_SOURCE_PATH);
+  const mtaPath = resolve(sourceRoot, argValue("--mta") || MTA_SOURCE_PATH);
+  sourceEvidence = {
+    spineBytes: readFileSync(spinePath),
+    awardsBytes: readFileSync(awardsPath),
+    mtaBytes: existsSync(mtaPath) ? readFileSync(mtaPath) : null,
+    sourceCohort: modelManifest.source_cohort || null,
+  };
+}
 const result = checkProcurementIndexCoherence({
   readModel: readModel.value,
   keywordIndex: keywordIndex.value,
-  ...(skipSource ? {} : {
-    spineBytes: readBytes(argValue("--spine") || SPINE_SOURCE_PATH),
-    awardsBytes: readBytes(argValue("--awards") || AWARDS_SOURCE_PATH),
-    mtaBytes: readBytes(argValue("--mta") || MTA_SOURCE_PATH),
-  }),
+  ...sourceEvidence,
 });
 
 if (!result.ok) {

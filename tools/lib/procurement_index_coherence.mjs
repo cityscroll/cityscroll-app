@@ -11,11 +11,18 @@ import { createHash } from "node:crypto";
 
 export const PROCUREMENT_INDEX_COHERENCE_SCHEMA = "cityscroll.procurement_index_coherence.v1";
 export const SOURCE_MODEL_FINGERPRINT_VERSION = "cityscroll.procurement_source_model.v2";
+export const SOURCE_COHORT_SCHEMA = "cityscroll.procurement_source_cohort.v1";
 export const SPINE_SOURCE_PATH = "site/data/procurement_spine_sources.json";
 export const AWARDS_SOURCE_PATH = "site/data/ocp_awards_warehouse_lookup.json";
 export const MTA_SOURCE_PATH = "site/data/mta_procurement_sources.json";
 export const READ_MODEL_PATH = "site/data/shared_procurement_read_model.json";
 export const KEYWORD_INDEX_PATH = "worker/src/data/keyword_search_index_shards/manifest.json";
+
+const SOURCE_COHORT_ROLES = Object.freeze([
+  { role: "spine", path: SPINE_SOURCE_PATH },
+  { role: "awards", path: AWARDS_SOURCE_PATH },
+  { role: "mta", path: MTA_SOURCE_PATH },
+]);
 
 export function sha256Bytes(value) {
   return createHash("sha256").update(value).digest("hex");
@@ -34,6 +41,55 @@ export function sourceModelFingerprint({ spineBytes, awardsBytes, mtaBytes }) {
   ];
   if (mtaBytes != null) sourceHashes.push(sha256Bytes(mtaBytes));
   return sha256Text(sourceHashes.join("\n"));
+}
+
+function sha256Hex(value) {
+  return /^[a-f0-9]{64}$/.test(String(value || ""));
+}
+
+/**
+ * The source identity sealed beside a model: the digests of the spine, awards,
+ * and MTA bytes that were hashed, plus the fingerprint recomputed from those
+ * digests. Callers verify by recomputing. The stored fingerprint is not evidence
+ * on its own.
+ */
+export function sourceCohortFromBytes({ spineBytes, awardsBytes, mtaBytes } = {}) {
+  if (spineBytes == null || awardsBytes == null || mtaBytes == null) return null;
+  const sources = [
+    { role: "spine", path: SPINE_SOURCE_PATH, sha256: sha256Bytes(spineBytes), bytes: spineBytes.byteLength },
+    { role: "awards", path: AWARDS_SOURCE_PATH, sha256: sha256Bytes(awardsBytes), bytes: awardsBytes.byteLength },
+    { role: "mta", path: MTA_SOURCE_PATH, sha256: sha256Bytes(mtaBytes), bytes: mtaBytes.byteLength },
+  ];
+  return {
+    schema: SOURCE_COHORT_SCHEMA,
+    version: SOURCE_MODEL_FINGERPRINT_VERSION,
+    sources,
+    source_model_fingerprint: sha256Text([
+      SOURCE_MODEL_FINGERPRINT_VERSION,
+      ...sources.map((source) => source.sha256),
+    ].join("\n")),
+  };
+}
+
+/**
+ * Recompute the source fingerprint from a sealed cohort's digests.
+ * Returns null when the cohort is absent or not the three-source contract.
+ * Does not read `source_model_fingerprint`.
+ */
+export function fingerprintFromSourceCohort(cohort) {
+  if (!cohort || cohort.schema !== SOURCE_COHORT_SCHEMA || cohort.version !== SOURCE_MODEL_FINGERPRINT_VERSION) {
+    return null;
+  }
+  if (!Array.isArray(cohort.sources) || cohort.sources.length !== SOURCE_COHORT_ROLES.length) return null;
+  const digests = [];
+  for (let index = 0; index < SOURCE_COHORT_ROLES.length; index += 1) {
+    const expected = SOURCE_COHORT_ROLES[index];
+    const source = cohort.sources[index];
+    if (source?.role !== expected.role || source?.path !== expected.path) return null;
+    if (!sha256Hex(source.sha256) || !Number.isInteger(source.bytes) || source.bytes < 0) return null;
+    digests.push(source.sha256);
+  }
+  return sha256Text([SOURCE_MODEL_FINGERPRINT_VERSION, ...digests].join("\n"));
 }
 
 export function servedProcurementIds(readModel) {
@@ -127,6 +183,9 @@ export function checkProcurementIndexCoherence({
   spineBytes,
   awardsBytes,
   mtaBytes,
+  sourceCohort = null,
+  hydratedGroup = null,
+  hydrationDigest = null,
 } = {}) {
   const advertised = advertisedProcurementRefs(keywordIndex);
   const served = servedProcurementIds(readModel);
@@ -138,11 +197,22 @@ export function checkProcurementIndexCoherence({
     advertisedRefs: advertised,
     selectedRowCount,
   });
-  const sourceFingerprint = spineBytes != null && awardsBytes != null
-    ? sourceModelFingerprint({ spineBytes, awardsBytes, mtaBytes })
-    : (readModel?.coherence_receipt?.source_model_fingerprint
+  const hydrated = hydratedGroup != null;
+  const cohort = sourceCohort || readModel?.source_cohort || null;
+  const cohortFingerprint = fingerprintFromSourceCohort(cohort);
+  let sourceFingerprint = null;
+  let checkSource = false;
+  if (hydrated && cohortFingerprint) {
+    checkSource = true;
+    sourceFingerprint = cohortFingerprint;
+  } else if (!hydrated && spineBytes != null && awardsBytes != null) {
+    checkSource = true;
+    sourceFingerprint = sourceModelFingerprint({ spineBytes, awardsBytes, mtaBytes });
+  } else {
+    sourceFingerprint = readModel?.coherence_receipt?.source_model_fingerprint
       || keywordIndex?.coherence_receipt?.source_model_fingerprint
-      || null);
+      || null;
+  }
   const expectedReceipt = buildCoherenceReceipt({
     sourceModelFingerprint: sourceFingerprint,
     generatedAt: readModel?.generated_at || null,
@@ -202,11 +272,57 @@ export function checkProcurementIndexCoherence({
         "coherence receipt hash for advertised procurements does not match the keyword index family",
       ));
     }
-    if (spineBytes != null && awardsBytes != null
-      && actualReceipt.source_model_fingerprint !== expectedReceipt.source_model_fingerprint) {
+    if (checkSource && actualReceipt.source_model_fingerprint !== expectedReceipt.source_model_fingerprint) {
       findings.push(finding(
         "source_fingerprint_mismatch",
-        "coherence receipt source-model fingerprint does not match the procurement source artifacts",
+        hydrated
+          ? "coherence receipt source-model fingerprint does not match the sealed source cohort"
+          : "coherence receipt source-model fingerprint does not match the procurement source artifacts",
+      ));
+    }
+  }
+
+  if (hydrated) {
+    if (hydrationDigest && hydrationDigest.expected !== hydrationDigest.actual) {
+      findings.push(finding(
+        "stale_input_digest",
+        "hydrated procurement files no longer match the input digest for this group",
+        { expected: hydrationDigest.expected || null, actual: hydrationDigest.actual || null },
+      ));
+    }
+    if (hydratedGroup.expectedGroupId && hydratedGroup.groupId !== hydratedGroup.expectedGroupId) {
+      findings.push(finding(
+        "wrong_group",
+        "hydrated procurement input is not the pinned group",
+        { expected: hydratedGroup.expectedGroupId, actual: hydratedGroup.groupId || null },
+      ));
+    }
+    if (!cohortFingerprint) {
+      findings.push(finding(
+        "missing_source_provenance",
+        "hydrated procurement group has no sealed spine, awards, and MTA source cohort",
+      ));
+    } else if (cohort.source_model_fingerprint !== cohortFingerprint) {
+      findings.push(finding(
+        "changed_provenance",
+        "sealed source cohort fingerprint does not recompute from its digests",
+      ));
+    }
+    if (cohortFingerprint && spineBytes != null && awardsBytes != null && mtaBytes != null) {
+      const fromBytes = sourceModelFingerprint({ spineBytes, awardsBytes, mtaBytes });
+      if (fromBytes !== cohortFingerprint) {
+        findings.push(finding(
+          "source_fingerprint_mismatch",
+          "source bytes do not match the sealed cohort for this procurement group",
+        ));
+      }
+    }
+  } else if (checkSource && cohort) {
+    if (!cohortFingerprint || cohort.source_model_fingerprint !== cohortFingerprint
+      || cohortFingerprint !== sourceFingerprint) {
+      findings.push(finding(
+        "changed_provenance",
+        "sealed source cohort does not match the procurement source artifacts",
       ));
     }
   }

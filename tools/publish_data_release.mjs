@@ -46,6 +46,7 @@ import {
   stageReleaseGroup,
 } from "./lib/data_release_group.mjs";
 import { withWriterLock } from "./lib/data_release_writer_lock.mjs";
+import { assertProcurementSourceCohort } from "./lib/procurement_release_input.mjs";
 import {
   expandDatasetFiles,
   hashDatasetFiles,
@@ -812,6 +813,7 @@ async function main() {
     if (!opts.registryPath) throw new Error("--stage-group requires --registry <json>");
     const commit = opts.producerCommit
       || spawnSync("git", ["rev-parse", "HEAD"], { cwd: ROOT, encoding: "utf8" }).stdout.trim();
+    if (opts.stageGroup === "procurement") assertProcurementSourceCohort(rootDir);
     await emitGroupResult(stageReleaseGroup({
       store, rootDir, registry: readRegistry(), groupName: opts.stageGroup,
       producerCommit: commit, runId: opts.runId, concurrency: opts.concurrency,

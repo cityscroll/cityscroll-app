@@ -1,0 +1,41 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/procurement-source-cohort-proof",
+  "status": "implemented",
+  "fingerprint": "procurement-source-cohort-proof.v1-sealed-digests-recompute",
+  "updated_at": "2026-12-13T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "procurement-source-cohort",
+      "path": "tools/lib/procurement_index_coherence.mjs"
+    },
+    {
+      "id": "hydrated-input-receipt",
+      "path": "tools/lib/procurement_release_input.mjs"
+    },
+    {
+      "id": "procurement-index-coherence-check",
+      "path": "tools/check_procurement_index_coherence.mjs"
+    },
+    {
+      "id": "community-board-decision-search-index-builder",
+      "path": "tools/build_keyword_search_index.mjs"
+    },
+    {
+      "id": "shared-procurement-builder",
+      "path": "tools/build_shared_procurement_read_model.mjs"
+    },
+    {
+      "id": "data-plane-publisher-cli",
+      "path": "tools/publish_data_release.mjs"
+    },
+    {
+      "id": "procurement-source-cohort-regressions",
+      "path": "test/procurement_index_coherence.test.mjs"
+    },
+    {
+      "id": "procurement-source-cohort-fixtures",
+      "path": "test/fixtures/procurement_index_coherence/source_cohort_cases.json"
+    }
+  ]
+}

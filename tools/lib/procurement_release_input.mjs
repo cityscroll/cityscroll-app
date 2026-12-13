@@ -14,6 +14,14 @@ import path from "node:path";
 import { canonicalJson } from "../../worker/src/lib/data_plane_manifest.mjs";
 import { expandDatasetFiles, hashDatasetFiles } from "./data_release_files.mjs";
 import { resolveGroupDefinition } from "./data_release_group.mjs";
+import {
+  AWARDS_SOURCE_PATH,
+  MTA_SOURCE_PATH,
+  READ_MODEL_PATH,
+  SPINE_SOURCE_PATH,
+  fingerprintFromSourceCohort,
+  sourceCohortFromBytes,
+} from "./procurement_index_coherence.mjs";
 
 export const INPUT_RECEIPT_SCHEMA = "cityscroll.procurement_release_input_receipt.v1";
 export const INPUT_RECEIPT_PATH = ".artifacts/procurement-release-input-receipt.json";
@@ -41,24 +49,88 @@ export function treeInputDigest(rootDir, { registry = null } = {}) {
 }
 
 /**
+ * Classify the hydrated-input receipt without treating a stale digest as
+ * "not hydrated". `absent` is an unhydrated checkout. `stale` and `invalid`
+ * fail closed.
+ */
+export function inspectHydratedInput(rootDir) {
+  const file = path.join(rootDir, INPUT_RECEIPT_PATH);
+  if (!existsSync(file)) return { state: "absent", receipt: null, message: null };
+  let receipt;
+  try {
+    receipt = JSON.parse(readFileSync(file, "utf8"));
+  } catch {
+    return { state: "invalid", receipt: null, message: "procurement input receipt is not JSON" };
+  }
+  if (receipt?.schema !== INPUT_RECEIPT_SCHEMA || receipt.status !== "hydrated") {
+    return { state: "absent", receipt: null, message: null };
+  }
+  const actual = treeInputDigest(rootDir);
+  if (actual !== receipt.input_digest) {
+    return {
+      state: "stale",
+      receipt,
+      actualDigest: actual,
+      message: `the procurement input receipt names group ${receipt.group_id}, but the files under site/data no longer match its digest; re-run tools/hydrate_procurement_release.mjs or remove ${INPUT_RECEIPT_PATH}`,
+    };
+  }
+  return { state: "hydrated", receipt, actualDigest: actual, message: null };
+}
+
+/**
  * The hydrated input receipt for `rootDir`, or null when this tree was not
  * hydrated. A receipt whose digest disagrees with the files on disk is an
  * error, never silently ignored: the tree is neither the committed input nor
  * the group it claims.
  */
 export function readHydratedInput(rootDir) {
-  const file = path.join(rootDir, INPUT_RECEIPT_PATH);
-  if (!existsSync(file)) return null;
-  let receipt;
-  try {
-    receipt = JSON.parse(readFileSync(file, "utf8"));
-  } catch {
-    return null;
+  const inspected = inspectHydratedInput(rootDir);
+  if (inspected.state === "stale" || inspected.state === "invalid") {
+    throw new Error(inspected.message);
   }
-  if (receipt?.schema !== INPUT_RECEIPT_SCHEMA || receipt.status !== "hydrated") return null;
-  const actual = treeInputDigest(rootDir);
-  if (actual !== receipt.input_digest) {
-    throw new Error(`the procurement input receipt names group ${receipt.group_id}, but the files under site/data no longer match its digest; re-run tools/hydrate_procurement_release.mjs or remove ${INPUT_RECEIPT_PATH}`);
+  return inspected.state === "hydrated" ? inspected.receipt : null;
+}
+
+/**
+ * The group a hydrated tree must be. `head` means the activation pointer,
+ * which the receipt already resolved to a concrete group. Any other pin is
+ * the group id the tree has to match.
+ */
+export function expectedHydratedGroupId(actualGroupId) {
+  const pinned = String(process.env.CITYSCROLL_PROCUREMENT_GROUP_ID || "").trim();
+  if (!pinned || pinned === "head") return actualGroupId ?? null;
+  return pinned;
+}
+
+/**
+ * Refuse to stage a procurement group unless the model seals the spine, awards,
+ * and MTA digests and those files are still the bytes that were sealed.
+ */
+export function assertProcurementSourceCohort(rootDir) {
+  const manifest = JSON.parse(readFileSync(path.join(rootDir, READ_MODEL_PATH), "utf8"));
+  const sealed = fingerprintFromSourceCohort(manifest.source_cohort);
+  if (!sealed) {
+    throw new Error("procurement group is missing a sealed spine, awards, and MTA source cohort; refusing to stage");
   }
-  return receipt;
+  if (manifest.source_cohort.source_model_fingerprint !== sealed) {
+    throw new Error("procurement source cohort fingerprint does not recompute from its sealed digests; refusing to stage");
+  }
+  if (manifest.coherence_receipt?.source_model_fingerprint !== sealed) {
+    throw new Error("procurement coherence receipt does not match the sealed source cohort; refusing to stage");
+  }
+  const paths = [SPINE_SOURCE_PATH, AWARDS_SOURCE_PATH, MTA_SOURCE_PATH];
+  const missing = paths.filter((relative) => !existsSync(path.join(rootDir, relative)));
+  if (missing.length) {
+    const named = manifest.source_cohort.sources.map((source) => `${source.role}:${source.sha256}`).join(", ");
+    throw new Error(`procurement source cohort seals ${named}, but ${missing.join(", ")} is not in this tree; refusing to stage without those bytes`);
+  }
+  const actual = sourceCohortFromBytes({
+    spineBytes: readFileSync(path.join(rootDir, SPINE_SOURCE_PATH)),
+    awardsBytes: readFileSync(path.join(rootDir, AWARDS_SOURCE_PATH)),
+    mtaBytes: readFileSync(path.join(rootDir, MTA_SOURCE_PATH)),
+  });
+  if (fingerprintFromSourceCohort(actual) !== sealed) {
+    throw new Error("procurement source files in this tree do not match the sealed source cohort; refusing to stage");
+  }
+  return manifest.source_cohort;
 }
