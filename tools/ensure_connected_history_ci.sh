@@ -13,9 +13,8 @@
 # workflow_dispatch run of 2839754be505 failed the
 # Land timeline stage expectation while the pull_request run of that same tree
 # passed. The caller keeps both of those checks when this script prints
-# ci_mode=reuse. When no reusable run starts, the merge tree differs, the pull
-# request is from another repository, or the head moved, this script dispatches
-# a full ci.yml run for the generated commit.
+# ci_mode=reuse. When reuse is unavailable, full CI can run on the current
+# same-repository automation branch only while it points to the generated head.
 #
 # Bounded wait (the run appearing, not finishing):
 #   ENSURE_CI_MAX_ATTEMPTS   default 6
@@ -50,7 +49,8 @@ if ! [[ "$poll_seconds" =~ ^[0-9]+$ ]]; then
   exit 2
 fi
 
-repo_owner="${repo%%/*}"
+cycle_branch="automation/connected-history-cycle"
+cycle_ref="refs/heads/${cycle_branch}"
 
 write_mode() {
   local mode="$1"
@@ -62,9 +62,35 @@ write_mode() {
 
 dispatch_full() {
   local reason="$1"
+  local remote_ref run_id dispatch_head
+  require_current_pr
+  if ! remote_ref="$(gh api "repos/${repo}/git/ref/heads/${cycle_branch}" \
+    --jq 'select(.object.type == "commit") | [.ref, .object.sha] | @tsv')"; then
+    echo "Cannot verify ${cycle_ref} in ${repo}; refusing full CI dispatch." >&2
+    exit 1
+  fi
+  if [ "$remote_ref" != "${cycle_ref}"$'\t'"${expected_head}" ]; then
+    echo "${cycle_ref} in ${repo} does not point to ${expected_head}; refusing full CI dispatch." >&2
+    exit 1
+  fi
+  echo "${reason} Dispatching full CI on ${cycle_ref} for ${expected_head}." >&2
+  # CI compares the event's resolved ref and SHA before any checkout or tests.
+  # Read back the created run before reporting coverage or allowing queueing.
+  run_id="$(gh api "repos/${repo}/actions/workflows/ci.yml/dispatches" --method POST \
+    -H 'X-GitHub-Api-Version: 2026-03-10' -f "ref=${cycle_branch}" -f "inputs[expected_head]=${expected_head}" \
+    --jq '.workflow_run_id')"
+  if ! [[ "$run_id" =~ ^[0-9]+$ ]]; then
+    echo "Full CI dispatch returned no run ID for ${expected_head}." >&2
+    exit 1
+  fi
+  dispatch_head="$(gh api "repos/${repo}/actions/runs/${run_id}" \
+    --jq '[.head_repository.full_name, .event, .head_branch, .head_sha] | @tsv')"
+  if [ "$dispatch_head" != "${repo}"$'\t'"workflow_dispatch"$'\t'"${cycle_branch}"$'\t'"${expected_head}" ]; then
+    echo "Full CI run ${run_id} did not resolve to ${cycle_ref} at ${expected_head} in ${repo}." >&2
+    exit 1
+  fi
   write_mode full
-  echo "$reason" >&2
-  gh workflow run ci.yml --repo "$repo" --ref "$expected_head"
+  echo "Dispatched full CI run ${run_id} for ${expected_head}."
   exit 0
 }
 
@@ -81,10 +107,20 @@ reuse_run() {
   exit 0
 }
 
-read_pr() {
-  gh pr view "$pr_number" --repo "$repo" \
-    --json headRefOid,isCrossRepository,headRepositoryOwner,state \
-    --jq '[.headRefOid, (.isCrossRepository|tostring), .headRepositoryOwner.login, .state] | @tsv'
+require_current_pr() {
+  local pr_line pr_head pr_repo pr_branch pr_state
+  pr_line="$(gh api "repos/${repo}/pulls/${pr_number}" \
+    --jq '[.head.sha, .head.repo.full_name, .head.ref, .state]
+          | select(all(.[]; type == "string" and length > 0)) | @tsv')"
+  IFS=$'\t' read -r pr_head pr_repo pr_branch pr_state <<< "$pr_line"
+  if [ "$pr_repo" != "$repo" ] || [ "$pr_branch" != "$cycle_branch" ] || [ "$pr_state" != "open" ]; then
+    echo "Pull request #${pr_number} must be open with head branch ${cycle_branch} in ${repo}." >&2
+    exit 1
+  fi
+  if [ "$pr_head" != "$expected_head" ]; then
+    echo "Pull request #${pr_number} head is ${pr_head:-unknown}, expected ${expected_head}." >&2
+    exit 1
+  fi
 }
 
 read_trees() {
@@ -97,36 +133,48 @@ read_trees() {
     merge_tree="$ENSURE_CI_MERGE_TREE"
     return 0
   fi
-  git fetch --depth=1 origin "$expected_head"
-  head_tree="$(git rev-parse "FETCH_HEAD^{tree}")"
+  local merge_head
+  git fetch --depth=1 origin "$expected_head" || return 1
+  head_tree="$(git rev-parse "FETCH_HEAD^{tree}")" || return 1
   if ! git fetch --depth=1 origin "refs/pull/${pr_number}/merge"; then
     echo "Pull request #${pr_number} merge ref is not available yet." >&2
     return 1
   fi
-  merge_tree="$(git rev-parse "FETCH_HEAD^{tree}")"
+  # Read the recorded second parent even when the fetched merge commit is shallow.
+  merge_head="$(git cat-file commit FETCH_HEAD | awk '/^$/ { exit } /^parent / && ++parents == 2 { print $2 }')" || return 1
+  if [ "$merge_head" != "$expected_head" ]; then
+    echo "Pull request #${pr_number} merge ref has not caught up to ${expected_head}." >&2
+    return 1
+  fi
+  merge_tree="$(git rev-parse "FETCH_HEAD^{tree}")" || return 1
 }
 
 # Prints "id<TAB>detail" for the newest reusable pull_request run, or nothing.
 # Cancelled and skipped runs are not coverage. A run whose head repository is
 # not this one is not coverage, even when the branch name matches.
 qualifying_run() {
-  local runs id status conclusion sha event _branch origin detail
+  local runs id status conclusion sha event branch origin detail
   runs="$(gh run list --repo "$repo" --workflow ci.yml --commit "$expected_head" \
     --event pull_request --limit 20 \
     --json databaseId,status,conclusion,headSha,event,headBranch \
-    --jq '.[] | [.databaseId, .status, (.conclusion // "-"), .headSha, .event, .headBranch] | @tsv')"
+    --jq '.[] | select(type == "object")
+          | select((.databaseId | type) == "number")
+          | select(.conclusion == null or (.conclusion | type == "string" and . != "-"))
+          | [.databaseId, .status, (if .conclusion == null or .conclusion == "" then "-" else .conclusion end),
+             .headSha, .event, .headBranch]
+          | select(all(.[1:][]; type == "string" and length > 0)) | @tsv')" || return 1
   [ -n "$runs" ] || return 0
-  while IFS=$'\t' read -r id status conclusion sha event _branch; do
+  while IFS=$'\t' read -r id status conclusion sha event branch; do
     [ -n "${id:-}" ] || continue
     if ! [[ "$id" =~ ^[0-9]+$ ]]; then
       echo "Ignoring unexpected CI run id ${id}." >&2
       continue
     fi
-    if [ "$sha" != "$expected_head" ] || [ "$event" != "pull_request" ]; then
-      echo "Ignoring CI run ${id} for ${sha:-unknown} (${event:-unknown}); want pull_request ${expected_head}." >&2
+    if [ "$sha" != "$expected_head" ] || [ "$event" != "pull_request" ] || [ "$branch" != "$cycle_branch" ]; then
+      echo "Ignoring CI run ${id} for ${sha} (${event}, ${branch}); want pull_request ${expected_head} on ${cycle_branch}." >&2
       continue
     fi
-    origin="$(gh api "repos/${repo}/actions/runs/${id}" --jq '.head_repository.full_name')"
+    origin="$(gh api "repos/${repo}/actions/runs/${id}" --jq '.head_repository.full_name')" || return 1
     if [ "$origin" != "$repo" ]; then
       echo "Ignoring pull_request run ${id} from ${origin}; it is not ${repo}." >&2
       continue
@@ -134,7 +182,9 @@ qualifying_run() {
     detail=""
     case "$conclusion" in
       success|failure|timed_out|startup_failure)
-        detail="$conclusion"
+        if [ "$status" = "completed" ]; then
+          detail="$conclusion"
+        fi
         ;;
       cancelled|skipped)
         echo "Ignoring ${conclusion} pull_request run ${id}; it is not coverage." >&2
@@ -161,17 +211,7 @@ qualifying_run() {
 }
 
 for ((attempt = 1; attempt <= max_attempts; attempt += 1)); do
-  pr_line="$(read_pr)"
-  IFS=$'\t' read -r pr_head pr_cross pr_owner pr_state <<< "$pr_line"
-  if [ "$pr_cross" = "true" ] || [ "$pr_owner" != "$repo_owner" ]; then
-    dispatch_full "Pull request #${pr_number} is not owned by ${repo} (owner ${pr_owner:-unknown}, cross-repository ${pr_cross:-unknown}). Dispatching full CI for ${expected_head}."
-  fi
-  if [ "$pr_state" != "OPEN" ]; then
-    dispatch_full "Pull request #${pr_number} is ${pr_state:-unknown}. Dispatching full CI for ${expected_head}."
-  fi
-  if [ "$pr_head" != "$expected_head" ]; then
-    dispatch_full "Pull request #${pr_number} head is ${pr_head:-unknown}, not ${expected_head}. Dispatching full CI for the generated head."
-  fi
+  require_current_pr
 
   match="$(qualifying_run)"
   if [ -n "$match" ]; then
@@ -179,9 +219,10 @@ for ((attempt = 1; attempt <= max_attempts; attempt += 1)); do
     match_detail="${match#*$'\t'}"
     if read_trees; then
       if [ "$head_tree" = "$merge_tree" ]; then
+        require_current_pr
         reuse_run "$match_id" "$match_detail"
       fi
-      dispatch_full "Merge tree ${merge_tree} differs from head tree ${head_tree} for ${expected_head}. Dispatching full CI so the head is validated."
+      dispatch_full "Merge tree ${merge_tree} differs from head tree ${head_tree}."
     fi
   fi
 
@@ -191,4 +232,4 @@ for ((attempt = 1; attempt <= max_attempts; attempt += 1)); do
   fi
 done
 
-dispatch_full "No reusable pull_request CI run started for ${expected_head}. Dispatching full CI."
+dispatch_full "No reusable pull_request CI run was verified for ${expected_head}."
