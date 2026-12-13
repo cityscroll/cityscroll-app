@@ -91,9 +91,9 @@ jobs:
           cache-dependency-path: worker/pnpm-lock.yaml
       - name: Install worker dependencies
         run: tools/install_worker_dependencies.sh
+      - uses: ./.github/actions/ensure-contracts-awards-release
       - uses: ./.github/actions/ensure-procurement-read-model
       - uses: ./.github/actions/ensure-meetings-release
-      - uses: ./.github/actions/ensure-contracts-awards-release
       - name: Inspect bounded canary state
         id: stage_plan
         env:
@@ -204,9 +204,9 @@ jobs:
           cache-dependency-path: worker/pnpm-lock.yaml
       - name: Install worker dependencies
         run: tools/install_worker_dependencies.sh
+      - uses: ./.github/actions/ensure-contracts-awards-release
       - uses: ./.github/actions/ensure-procurement-read-model
       - uses: ./.github/actions/ensure-meetings-release
-      - uses: ./.github/actions/ensure-contracts-awards-release
       - name: Resolve Worker cost-control enforcement
         id: cost_enforcement
         env:

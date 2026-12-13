@@ -281,3 +281,41 @@ test("builds and the hosted refresh hydrate the pin after meetings and before pr
   const acquireAt = workflow.indexOf('node tools/first_class_refresh.mjs "$mode"');
   assert.ok(refreshMeetings > 0 && refreshMeetings < refreshContracts && refreshContracts < refreshProcurement && refreshProcurement < acquireAt);
 });
+
+test("the shared procurement read model is rebuilt only after the pin is restored", () => {
+  function assertPinBefore(text, pinMarker, modelMarker, label) {
+    let from = 0;
+    let seen = 0;
+    while (true) {
+      const modelAt = text.indexOf(modelMarker, from);
+      if (modelAt < 0) break;
+      const pinAt = text.lastIndexOf(pinMarker, modelAt);
+      assert.ok(pinAt >= from, `${label} restores the pin before read-model step ${seen + 1}`);
+      from = modelAt + modelMarker.length;
+      seen += 1;
+    }
+    assert.ok(seen > 0, `${label} builds the shared procurement read model`);
+  }
+
+  const actionPin = "ensure-contracts-awards-release";
+  const actionModel = "ensure-procurement-read-model";
+  for (const rel of [
+    ".github/workflows/ci.yml",
+    ".github/workflows/deploy-worker.yml",
+    ".github/workflows/time-travel.yml",
+  ]) {
+    assertPinBefore(readFileSync(join(REPO, rel), "utf8"), actionPin, actionModel, rel);
+  }
+
+  const siteBuild = readFileSync(join(REPO, ".github/actions/build-site/action.yml"), "utf8");
+  assertPinBefore(
+    siteBuild,
+    "hydrate_contracts_awards_release.mjs",
+    "Cache deterministic shared procurement read model",
+    "build-site",
+  );
+  const prep = readFileSync(join(REPO, "tools/prepare_functional_site.sh"), "utf8");
+  assertPinBefore(prep, "hydrate_contracts_awards_release.mjs", "build_shared_procurement_read_model.mjs", "prepare_functional_site");
+  const flywheel = readFileSync(join(REPO, ".github/workflows/multi-flywheel.yml"), "utf8");
+  assertPinBefore(flywheel, "hydrate_contracts_awards_release.mjs", "node --test", "multi-flywheel");
+});

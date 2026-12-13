@@ -185,6 +185,8 @@ jobs:
       - name: Verify focused homepage content
         if: steps.path_class.outputs.homepage_content == 'true'
         run: node --test test/start_candidate.test.mjs
+      - uses: ./.github/actions/ensure-contracts-awards-release
+        if: steps.path_class.outputs.procurement_docs_only == 'true'
       - uses: ./.github/actions/ensure-procurement-read-model
         if: steps.path_class.outputs.procurement_docs_only == 'true'
       - name: Run focused procurement documents and listings tests
@@ -390,11 +392,11 @@ jobs:
           node-version-file: .node-version
       - uses: ./.github/actions/setup-playwright
         if: matrix.family == 'site-node'
+      - uses: ./.github/actions/ensure-contracts-awards-release
+        if: matrix.family != 'contract'
       - uses: ./.github/actions/ensure-procurement-read-model
         if: matrix.family != 'contract'
       - uses: ./.github/actions/ensure-meetings-release
-        if: matrix.family != 'contract'
-      - uses: ./.github/actions/ensure-contracts-awards-release
         if: matrix.family != 'contract'
       - name: Snapshot temp-dir state before this family's tests
         run: node tools/check_temp_leaks.mjs snapshot --out "$RUNNER_TEMP/temp-leak-${{ matrix.timing_id }}.json"
@@ -1081,9 +1083,9 @@ jobs:
         with:
           node-version-file: .node-version
       - uses: ./.github/actions/setup-playwright
+      - uses: ./.github/actions/ensure-contracts-awards-release
       - uses: ./.github/actions/ensure-procurement-read-model
       - uses: ./.github/actions/ensure-meetings-release
-      - uses: ./.github/actions/ensure-contracts-awards-release
       - name: Run retained browser journeys
         run: node --test test/browser/*.test.mjs
 
