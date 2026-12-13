@@ -37,6 +37,7 @@ const FETCH_FAILURE_TYPES = new Set([
   "oversize_streamed",
   "document_store_failed",
   "extract_failed",
+  "bad_hash",
 ]);
 
 const EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
@@ -286,17 +287,23 @@ export function buildProcurementWorkIndex({
   extractions = [],
   failures = [],
   generatedAt,
+  retainedDocumentKeys = null,
 } = {}) {
   if (typeof generatedAt !== "string" || !generatedAt.trim()) {
     throw new Error("work index generatedAt is required");
   }
+  const retained = retainedDocumentKeys instanceof Set
+    ? retainedDocumentKeys
+    : new Set(retainedDocumentKeys || []);
   const entries = [];
   const abstentions = [];
   for (const shard of shards) {
     const rows = Array.isArray(shard?.rows) ? shard.rows : [];
+    const rfpId = String(shard?.subject?.rfp_id || "");
     const addenda = rows.map((row) => addendumNumber(row?.label)).filter((value) => value != null);
     const maxAddendum = addenda.length ? Math.max(...addenda) : null;
     for (const row of rows) {
+      if (retained.has(`${rfpId}:${row?.document_id}`)) continue;
       const sections = Array.isArray(row?.sections) ? row.sections : [];
       for (const section of sections) {
         const decision = decideSection({ shard, row, section, extractions, maxAddendum });

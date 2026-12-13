@@ -9,7 +9,9 @@ import {
   MAX_DOCUMENT_BYTES,
   boundedHttpGet,
   buildProcurementDocumentShard,
+  carryVerifiedSolicitationReading,
   createNavigatorObservationState,
+  observeCityRecordNoticeDocuments,
   observeNavigatorRfxDocuments,
   parseNavigatorRfxHtml,
 } from "../warehouse/lib/navigator_rfx_documents.mjs";
@@ -71,6 +73,7 @@ async function runObservation({
   pdfLibraryVersion = "pypdf 5.9.0",
   maxDocumentBytes = MAX_DOCUMENT_BYTES,
   httpGet: customHttpGet = null,
+  priorShards = null,
 } = {}) {
   const projectRoot = mkdtempSync(path.join(tmpdir(), "navigator-rfx-documents-"));
   const timestamps = [
@@ -100,6 +103,7 @@ async function runObservation({
       rulesVersion: "observation-only.v1",
       now: () => timestamps[Math.min(tick++, timestamps.length - 1)],
       maxDocumentBytes,
+      priorShards,
     });
     return { result, projectRoot };
   } catch (error) {
@@ -375,6 +379,329 @@ test("an HTML document returned with HTTP 200 is an html_response and admits no 
     assert.equal(run.result.failures[0].status, 200);
   } finally {
     cleanup(run);
+  }
+});
+
+function verifiedPriorRow(overrides = {}) {
+  const sha = overrides.sha256 || "ab".repeat(32);
+  return {
+    document_id: "9001",
+    label: "Solicitation document",
+    official_url: "https://webserver-mocs-prd.lfr.cloud/c/public_document/download?documentId=9001",
+    sha256: sha,
+    acquired_at: "2026-11-01T00:00:00.000Z",
+    standing: "solicitation",
+    evidence_role: "solicitation_scope",
+    standing_label: "advertised",
+    facts: [{ id: "kept-fact" }],
+    sections: [{ id: "scope-specifications", pdf_pages: [1, 1] }],
+    events: [],
+    extraction_key: {
+      sha256: sha,
+      extractor: "page-extractor.v1",
+      pdf_library: "pypdf 5.9.0",
+      ontology_version: "procurement-documents.v1",
+      rules_version: "observation-only.v1",
+    },
+    raw_object_path: ["/Users", "example", "secret", "packet.pdf"].join("/"),
+    ...overrides,
+    extraction_key: {
+      sha256: sha,
+      extractor: "page-extractor.v1",
+      pdf_library: "pypdf 5.9.0",
+      ontology_version: "procurement-documents.v1",
+      rules_version: "observation-only.v1",
+      ...(overrides.extraction_key || {}),
+    },
+  };
+}
+
+function priorShardFor(row, subjectOverrides = {}) {
+  return {
+    subject: {
+      rfp_id: "37728",
+      bpm_id: "37402",
+      epin: "84627B0012",
+      round_label: "1",
+      displayed_id: "037402",
+      ...subjectOverrides,
+    },
+    rows: [row],
+  };
+}
+
+const CARRY_NOTICE = {
+  rfp_id: "37728",
+  bpm_id: "37402",
+  epin: "84627B0012",
+  displayed_id: "037402",
+  round_label: "1",
+};
+
+test("a carried reading keeps provenance only for the same verified document", () => {
+  const sha = "cd".repeat(32);
+  const row = verifiedPriorRow({ sha256: sha });
+  const priorShard = priorShardFor(row);
+  const carried = carryVerifiedSolicitationReading({
+    priorShard,
+    documentId: "9001",
+    label: "Solicitation document",
+    officialUrl: row.official_url,
+    roundLabel: "1",
+    sha256: sha,
+    notice: CARRY_NOTICE,
+    listedLabels: [row.label],
+  });
+  assert.equal(carried.acquired_at, "2026-11-01T00:00:00.000Z");
+  assert.equal(carried.raw_object_path, undefined);
+  assert.equal(JSON.stringify(carried).includes(["/Users", "example"].join("/")), false);
+  assert.equal(carried.facts[0].id, "kept-fact");
+
+  assert.equal(carryVerifiedSolicitationReading({
+    priorShard,
+    documentId: "9001",
+    label: row.label,
+    officialUrl: row.official_url,
+    roundLabel: "1",
+    sha256: "ee".repeat(32),
+    notice: CARRY_NOTICE,
+    listedLabels: [row.label],
+  }), null);
+  assert.equal(carryVerifiedSolicitationReading({
+    priorShard: priorShardFor(verifiedPriorRow({ sha256: "not-a-hash" })),
+    documentId: "9001",
+    label: row.label,
+    officialUrl: row.official_url,
+    roundLabel: "1",
+    sha256: sha,
+    notice: CARRY_NOTICE,
+    listedLabels: [row.label],
+  }), null);
+  assert.equal(carryVerifiedSolicitationReading({
+    priorShard: priorShardFor(verifiedPriorRow({ sha256: sha, extraction_key: { sha256: "" } })),
+    documentId: "9001",
+    label: row.label,
+    officialUrl: row.official_url,
+    roundLabel: "1",
+    sha256: sha,
+    notice: CARRY_NOTICE,
+    listedLabels: [row.label],
+  }), null);
+  assert.equal(carryVerifiedSolicitationReading({
+    priorShard: priorShardFor(verifiedPriorRow({ sha256: sha, facts: [], sections: [], events: [] })),
+    documentId: "9001",
+    label: row.label,
+    officialUrl: row.official_url,
+    roundLabel: "1",
+    sha256: sha,
+    notice: CARRY_NOTICE,
+    listedLabels: [row.label],
+  }), null);
+  assert.equal(carryVerifiedSolicitationReading({
+    priorShard: priorShardFor(verifiedPriorRow({ sha256: sha, standing: "executed", standing_label: "executed" })),
+    documentId: "9001",
+    label: row.label,
+    officialUrl: row.official_url,
+    roundLabel: "1",
+    sha256: sha,
+    notice: CARRY_NOTICE,
+    listedLabels: [row.label],
+  }), null);
+  assert.equal(carryVerifiedSolicitationReading({
+    priorShard: priorShardFor(verifiedPriorRow({ sha256: sha, label: "Withdrawn solicitation" })),
+    documentId: "9001",
+    label: "Withdrawn solicitation",
+    officialUrl: row.official_url,
+    roundLabel: "1",
+    sha256: sha,
+    notice: CARRY_NOTICE,
+    listedLabels: ["Withdrawn solicitation"],
+  }), null);
+  assert.equal(carryVerifiedSolicitationReading({
+    priorShard,
+    documentId: "9001",
+    label: "Revised solicitation",
+    officialUrl: row.official_url,
+    roundLabel: "1",
+    sha256: sha,
+    notice: CARRY_NOTICE,
+    listedLabels: ["Revised solicitation"],
+  }), null);
+  assert.equal(carryVerifiedSolicitationReading({
+    priorShard,
+    documentId: "9001",
+    label: row.label,
+    officialUrl: row.official_url,
+    roundLabel: "2",
+    sha256: sha,
+    notice: { ...CARRY_NOTICE, round_label: "2" },
+    listedLabels: [row.label],
+  }), null);
+  const addendum = verifiedPriorRow({
+    sha256: sha,
+    document_id: "9002",
+    label: "Addendum 1 notice",
+    official_url: "https://webserver-mocs-prd.lfr.cloud/c/public_document/download?documentId=9002",
+    evidence_role: "amendment",
+    standing_label: "amended",
+  });
+  assert.equal(carryVerifiedSolicitationReading({
+    priorShard: priorShardFor(addendum),
+    documentId: "9002",
+    label: addendum.label,
+    officialUrl: addendum.official_url,
+    roundLabel: "1",
+    sha256: sha,
+    notice: CARRY_NOTICE,
+    listedLabels: [addendum.label, "Addendum 2 notice"],
+  }), null);
+});
+
+test("a timeout after the same bytes keeps the reading and a new sibling, and a redirect does not", async () => {
+  const first = await runObservation({
+    extractor: extractorWithPages([{
+      page_number: 1,
+      status: "ok",
+      text: "SCOPE OF WORK The contractor shall replace the roof membrane at the Queens garage. The M/WBE goal for this project is 30%.",
+      ocr_required: false,
+      ocr_attempted: false,
+    }]),
+  });
+  try {
+    const prior = first.result.shards.get(BASE_ROW.rfp_id);
+    const priorRow = prior.rows[0];
+    const timeout = await runObservation({
+      priorShards: new Map([[BASE_ROW.rfp_id, prior]]),
+      extractor: async () => ({ status: "error", reason: "timeout" }),
+    });
+    try {
+      const shard = timeout.result.shards.get(BASE_ROW.rfp_id);
+      assert.equal(shard.rows.length, 1);
+      assert.equal(shard.rows[0].acquired_at, priorRow.acquired_at);
+      assert.equal(shard.rows[0].document_id, priorRow.document_id);
+      assert.equal(timeout.result.retained.length, 1);
+      assert.equal(timeout.result.state.extraction_runs, 0);
+      assert.equal(timeout.result.failures.some((entry) => entry.type === "extract_failed"), true);
+      assert.equal(JSON.stringify(shard.rows[0]).includes("/Users/"), false);
+    } finally {
+      cleanup(timeout);
+    }
+
+    const changed = await runObservation({
+      priorShards: new Map([[BASE_ROW.rfp_id, prior]]),
+      documentResponse: response(PDF_B),
+      extractor: async () => ({ status: "error", reason: "timeout" }),
+    });
+    try {
+      const shard = changed.result.shards.get(BASE_ROW.rfp_id);
+      assert.equal(shard.rows.length, 0);
+      assert.equal(shard.observation.verified_fetches, 1);
+      assert.equal(changed.result.retained.length, 0);
+    } finally {
+      cleanup(changed);
+    }
+
+    const siblingHtml = `${oneDocumentHtml()}<a href="https://webserver-mocs-prd.lfr.cloud/c/public_document/download?documentId=9002">New attachment.pdf</a>`;
+    const sibling = await runObservation({
+      html: siblingHtml,
+      priorShards: new Map([[BASE_ROW.rfp_id, prior]]),
+      extractor: async (bytes) => {
+        if (Buffer.from(bytes).equals(PDF_A)) return { status: "error", reason: "timeout" };
+        return { status: "ok", pdf_library: "pypdf 5.9.0", pages: [{ page_number: 1, text: "The M/WBE goal for this project is 10%.", ocr_required: false }] };
+      },
+      httpGet: async (_url, request) => (
+        request.kind === "navigator"
+          ? response(Buffer.from(siblingHtml), { contentType: "text/html" })
+          : response(String(_url).includes("documentId=9002") ? PDF_B : PDF_A)
+      ),
+    });
+    try {
+      const rows = sibling.result.shards.get(BASE_ROW.rfp_id).rows;
+      assert.deepEqual(rows.map((row) => row.document_id), [priorRow.document_id, "9002"]);
+      assert.equal(rows[0].acquired_at, priorRow.acquired_at);
+      assert.equal(sibling.result.retained.length, 1);
+    } finally {
+      cleanup(sibling);
+    }
+
+    const redirected = await runObservation({
+      priorShards: new Map([[BASE_ROW.rfp_id, prior]]),
+      documentResponse: response(PDF_A, { finalUrl: "https://webserver-mocs-prd.lfr.cloud/elsewhere", redirected: true }),
+    });
+    try {
+      assert.equal(redirected.result.shards.get(BASE_ROW.rfp_id).rows.length, 0);
+      assert.equal(redirected.result.retained.length, 0);
+      assert.equal(redirected.result.failures[0].type, "redirect_rejected");
+    } finally {
+      cleanup(redirected);
+    }
+
+    const offHost = await runObservation({
+      html: oneDocumentHtml({ url: "https://evil.example/download?documentId=9001" }),
+      priorShards: new Map([[BASE_ROW.rfp_id, prior]]),
+    });
+    try {
+      assert.equal(offHost.result.shards.get(BASE_ROW.rfp_id).rows.length, 0);
+      assert.equal(offHost.result.retained.length, 0);
+      assert.equal(offHost.result.failures[0].type, "host_rejected");
+    } finally {
+      cleanup(offHost);
+    }
+  } finally {
+    cleanup(first);
+  }
+});
+
+test("City Record keeps one verified attachment when its sibling times out on the same bytes", async () => {
+  const projectRoot = mkdtempSync(path.join(tmpdir(), "city-record-carry-"));
+  const pdfA = Buffer.from("%PDF-1.7\ncity record a");
+  const pdfB = Buffer.from("%PDF-1.7\ncity record b");
+  const files = [
+    { document_id: "111", name: "Scope.pdf", official_url: "https://a856-cityrecord.nyc.gov/Search/GetFile?documentId=111" },
+    { document_id: "222", name: "Schedule.pdf", official_url: "https://a856-cityrecord.nyc.gov/Search/GetFile?documentId=222" },
+  ];
+  const target = { requestId: "20261200011", files, title: "Garage roof", agency: "DOE" };
+  const pages = {
+    111: "SCOPE OF WORK The contractor shall replace the roof membrane at the Queens garage. The M/WBE goal for this project is 30%.",
+    222: "The M/WBE goal for this project is 12%.",
+  };
+  let tick = 0;
+  const stamps = ["2026-12-01T00:00:00.000Z", "2026-12-01T00:00:01.000Z", "2026-12-01T00:00:02.000Z", "2026-12-01T00:00:03.000Z"];
+  const observe = (extractor, priorShards = null) => observeCityRecordNoticeDocuments({
+    targets: [target],
+    projectRoot,
+    priorShards,
+    extractor,
+    extractorVersion: "page-extractor.v1",
+    pdfLibraryVersion: "pypdf 5.9.0",
+    ontologyVersion: "procurement-documents.v1",
+    rulesVersion: "observation-only.v1",
+    now: () => stamps[Math.min(tick++, stamps.length - 1)],
+    httpGet: async (url) => response(String(url).includes("documentId=222") ? pdfB : pdfA),
+  });
+  try {
+    const first = await observe(async (bytes) => extractorWithPages([{
+      page_number: 1,
+      text: Buffer.from(bytes).equals(pdfB) ? pages[222] : pages[111],
+      ocr_required: false,
+    }])());
+    const prior = first.shards.get("cr-20261200011");
+    assert.equal(prior.rows.length, 2);
+    const acquired = prior.rows[0].acquired_at;
+    tick = 0;
+    const second = await observe(async (bytes) => (
+      Buffer.from(bytes).equals(pdfA)
+        ? { status: "error", reason: "timeout" }
+        : extractorWithPages([{ page_number: 1, text: pages[222], ocr_required: false }])()
+    ), new Map([["cr-20261200011", prior]]));
+    const shard = second.shards.get("cr-20261200011");
+    assert.deepEqual(shard.rows.map((row) => row.document_id), ["111", "222"]);
+    assert.equal(shard.rows[0].acquired_at, acquired);
+    assert.equal(second.retained.length, 1);
+    assert.equal(second.state.extraction_runs, 1);
+    assert.equal(second.failures.some((entry) => entry.type === "extract_failed" && entry.reason === "timeout"), true);
+  } finally {
+    rmSync(projectRoot, { recursive: true, force: true });
   }
 });
 

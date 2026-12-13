@@ -7,8 +7,10 @@
  * City Record solicitation whose PASSPort Navigator round is strictly bound,
  * observes its public PDFs in bounded batches (reusing persistent extraction and
  * fact-projection caches under --staging-dir), preserves existing pinned shards
- * and optional section-text indexes (e.g. rfx-37728, rfx-38439), and atomically
- * validates and publishes the merged read model via publishProcurementDocuments.
+ * and optional section-text indexes (e.g. rfx-37728, rfx-38439), keeps a prior
+ * verified reading when the same PDF is fetched again and extraction fails,
+ * and atomically validates and publishes the merged read model via
+ * publishProcurementDocuments.
  */
 import { createHash } from "node:crypto";
 import {
@@ -338,19 +340,26 @@ function hexDigest(value) {
   return String(value || "").replace(/^sha256:/i, "").toLowerCase();
 }
 
-function carryPriorWork(existingWork, preservedIds, mergedShards, freshIndex) {
+function carryPriorWork(existingWork, preservedIds, mergedShards, freshIndex, retainedDocumentKeys = new Set()) {
   if (!existingWork?.index) return { entries: [], abstentions: [] };
   const preserved = new Set(preservedIds.map(String));
+  const retained = retainedDocumentKeys instanceof Set ? retainedDocumentKeys : new Set(retainedDocumentKeys || []);
   const taken = new Set();
-  for (const record of [...(freshIndex.entries || []), ...(freshIndex.abstentions || [])]) {
+  for (const record of freshIndex.entries || []) {
+    taken.add(`${record.rfp_id}:${record.document_id}:${record.section_id}`);
+  }
+  for (const record of freshIndex.abstentions || []) {
+    const retainedDoc = retained.has(`${record.rfp_id}:${record.document_id}`);
+    if (retainedDoc && record.reason === "missing_bytes") continue;
     taken.add(`${record.rfp_id}:${record.document_id}:${record.section_id}`);
   }
   const byRfp = new Map(mergedShards.map((item) => [String(item.entry.rfp_id), item.shard]));
   const entries = [];
   const abstentions = [];
+  const allowed = (rfpId, documentId) => preserved.has(String(rfpId)) || retained.has(`${rfpId}:${documentId}`);
   for (const entry of existingWork.index.entries || []) {
     const key = `${entry.rfp_id}:${entry.document_id}:${entry.section_id}`;
-    if (!preserved.has(String(entry.rfp_id)) || taken.has(key)) continue;
+    if (!allowed(entry.rfp_id, entry.document_id) || taken.has(key)) continue;
     const row = byRfp.get(String(entry.rfp_id))?.rows?.find((candidate) => String(candidate.document_id) === String(entry.document_id));
     const section = row?.sections?.find((candidate) => candidate.id === entry.section_id);
     if (!row || !section) continue;
@@ -360,12 +369,46 @@ function carryPriorWork(existingWork, preservedIds, mergedShards, freshIndex) {
   }
   for (const item of existingWork.index.abstentions || []) {
     const key = `${item.rfp_id}:${item.document_id}:${item.section_id}`;
-    if (!preserved.has(String(item.rfp_id)) || taken.has(key)) continue;
+    if (!allowed(item.rfp_id, item.document_id) || taken.has(key)) continue;
     const row = byRfp.get(String(item.rfp_id))?.rows?.find((candidate) => String(candidate.document_id) === String(item.document_id));
     if (!row || !(row.sections || []).some((section) => section.id === item.section_id)) continue;
     abstentions.push(item);
   }
   return { entries, abstentions };
+}
+
+function observedShardReplacesPrior(shard) {
+  if (!Array.isArray(shard?.rows)) return false;
+  if (shard.rows.length > 0) return true;
+  return Number(shard.observation?.verified_fetches) > 0;
+}
+
+function unchangedVerifiedShard(existingItem, replacement, retainedIds) {
+  const prior = existingItem?.shard;
+  const priorRows = Array.isArray(prior?.rows) ? prior.rows : [];
+  const nextRows = Array.isArray(replacement?.rows) ? replacement.rows : [];
+  if (!priorRows.length || priorRows.length !== nextRows.length || retainedIds.size !== priorRows.length) return false;
+  const priorText = Buffer.isBuffer(existingItem.bytes) ? existingItem.bytes.toString("utf8") : "";
+  if (priorText.includes("/Users/") || priorText.includes("/home/") || priorText.includes("file:")) return false;
+  const fields = [
+    "rfp_id", "bpm_id", "epin", "round_label", "displayed_id", "request_id",
+    "source_publisher", "title", "agency", "navigator_url", "official_notice_url",
+  ];
+  for (const field of fields) {
+    const left = prior.subject?.[field] ?? null;
+    const right = replacement.subject?.[field] ?? null;
+    if (left == null && right == null) continue;
+    if (String(left ?? "") !== String(right ?? "")) return false;
+  }
+  for (let index = 0; index < priorRows.length; index += 1) {
+    const priorRow = priorRows[index];
+    const nextRow = nextRows[index];
+    if (String(priorRow?.document_id) !== String(nextRow?.document_id)) return false;
+    if (!retainedIds.has(String(priorRow.document_id))) return false;
+    if (!/^[a-f0-9]{64}$/.test(String(priorRow.sha256 || ""))) return false;
+    if (hexDigest(priorRow.sha256) !== hexDigest(nextRow?.sha256)) return false;
+  }
+  return true;
 }
 
 export function stageMergedProcurementPublication({
@@ -377,7 +420,12 @@ export function stageMergedProcurementPublication({
   ontologyVersion = DEFAULT_ONTOLOGY_VERSION,
   cost = null,
   workIndex = null,
+  retainedDocuments = [],
 } = {}) {
+  const retainedDocumentKeys = new Set((retainedDocuments || []).map((item) => `${item.rfp_id}:${item.document_id}`));
+  const retainedIdsFor = (rfpId) => new Set(
+    (retainedDocuments || []).filter((item) => String(item.rfp_id) === String(rfpId)).map((item) => String(item.document_id)),
+  );
   const existing = existingSiteDataDir && existsSync(path.join(existingSiteDataDir, "procurement_documents.json"))
     ? readProcurementDocumentPublication(existingSiteDataDir)
     : null;
@@ -398,7 +446,7 @@ export function stageMergedProcurementPublication({
       if (!relPath) continue;
       mergedRfpIds.add(rfpId);
       const replacement = observedShards.get(rfpId);
-      if (replacement && !item.sectionText) {
+      if (replacement && !item.sectionText && !unchangedVerifiedShard(item, replacement, retainedIdsFor(rfpId))) {
         const bytes = Buffer.from(stableJson(replacement));
         const dest = path.join(publicationDir, ...relPath.split("/"));
         writeFileSync(dest, bytes);
@@ -501,12 +549,18 @@ export function stageMergedProcurementPublication({
 
   let publishedWork = null;
   if (workIndex) {
-    const carried = carryPriorWork(existing?.workIndex, preservedIds, mergedShards, workIndex.index);
-    publishedWork = carried.entries.length || carried.abstentions.length
+    const freshAbstentions = (workIndex.index.abstentions || []).filter((item) => {
+      const retainedDoc = retainedDocumentKeys.has(`${item.rfp_id}:${item.document_id}`);
+      return !(retainedDoc && item.reason === "missing_bytes");
+    });
+    const carried = carryPriorWork(existing?.workIndex, preservedIds, mergedShards, workIndex.index, retainedDocumentKeys);
+    const workChanged = carried.entries.length || carried.abstentions.length
+      || freshAbstentions.length !== (workIndex.index.abstentions || []).length;
+    publishedWork = workChanged
       ? composeProcurementWorkIndex({
         generatedAt,
         entries: [...carried.entries, ...workIndex.index.entries],
-        abstentions: [...carried.abstentions, ...workIndex.index.abstentions],
+        abstentions: [...carried.abstentions, ...freshAbstentions],
         fetchFailed: workIndex.coverage.fetch_failed,
       })
       : workIndex;
@@ -600,9 +654,14 @@ export async function refreshOpenProcurementDocuments({
     readCachedJsonFiles(extractionDir),
     readCachedJsonFiles(readingDir),
   );
+  const priorPublication = previousSiteDataDir && existsSync(path.join(previousSiteDataDir, "procurement_documents.json"))
+    ? readProcurementDocumentPublication(previousSiteDataDir)
+    : null;
+  const priorShards = new Map((priorPublication?.shards || []).map((item) => [String(item.entry.rfp_id), item.shard]));
 
   const observedShards = new Map();
   const failures = [];
+  const retained = [];
   const totalTargets = rfpIds.length + cityRecordTargets.length;
   let ocrPagesRun = 0;
   let tier2ModelCalls = 0;
@@ -661,12 +720,12 @@ export async function refreshOpenProcurementDocuments({
           ontologyVersion: DEFAULT_ONTOLOGY_VERSION,
           rulesVersion: DEFAULT_RULES_VERSION,
           maxDocumentBytes,
+          priorShards,
         });
         for (const [rfpId, shard] of batchResult.shards) {
-          if (Array.isArray(shard?.rows) && shard.rows.length > 0) {
-            observedShards.set(String(rfpId), shard);
-          }
+          if (observedShardReplacesPrior(shard)) observedShards.set(String(rfpId), shard);
         }
+        for (const item of batchResult.retained || []) retained.push(item);
         for (const item of batchResult.failures) failures.push(item);
         if (offset + MAX_TARGET_RFX_IDS < rfpIds.length) await sleep(pauseMs);
       }
@@ -686,12 +745,12 @@ export async function refreshOpenProcurementDocuments({
           ontologyVersion: DEFAULT_ONTOLOGY_VERSION,
           rulesVersion: DEFAULT_RULES_VERSION,
           maxDocumentBytes,
+          priorShards,
         });
         for (const [shardId, shard] of crResult.shards) {
-          if (Array.isArray(shard?.rows) && shard.rows.length > 0) {
-            observedShards.set(String(shardId), shard);
-          }
+          if (observedShardReplacesPrior(shard)) observedShards.set(String(shardId), shard);
         }
+        for (const item of crResult.retained || []) retained.push(item);
         for (const item of crResult.failures) failures.push(item);
         if (index + 1 < cityRecordTargets.length) await sleep(Math.min(pauseMs, 250));
       }
@@ -754,11 +813,13 @@ export async function refreshOpenProcurementDocuments({
   }
 
   const generatedAt = nowIso();
+  const retainedDocumentKeys = new Set(retained.map((item) => `${item.rfp_id}:${item.document_id}`));
   const workIndex = buildProcurementWorkIndex({
     shards: [...observedShards.values()],
     extractions: [...state.extractions.values()],
     failures,
     generatedAt,
+    retainedDocumentKeys,
   });
   const staged = stageMergedProcurementPublication({
     existingSiteDataDir: previousSiteDataDir,
@@ -768,6 +829,7 @@ export async function refreshOpenProcurementDocuments({
     generatedAt,
     cost: { model_calls: tier2ModelCalls, ocr_pages: ocrPagesRun },
     workIndex,
+    retainedDocuments: retained,
   });
 
   const published = publishProcurementDocuments({
@@ -797,6 +859,8 @@ export async function refreshOpenProcurementDocuments({
     tier2_facts_added: tier2FactsAdded,
     tier2_events_added: tier2EventsAdded,
     failure_count: failures.length,
+    retained_documents: retained.length,
+    retained,
     failures,
   };
   if (summaryOut) {
