@@ -1349,6 +1349,13 @@ jobs:
         uses: ./.github/actions/use-site-artifact
         with:
           artifact-name: browser-pr-site-${{ github.run_id }}
+      - name: Restore the pinned organization and geography release
+        # Reverse navigation renders the K15 constellation from district activity
+        # in the checkout. The same bytes are what the browser site serves.
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success' && matrix.shard == 'browser-a11y'
+        uses: ./.github/actions/ensure-org-entity-geo-release
+        with:
+          overlay-site-dir: _site
       - uses: ./.github/actions/setup-playwright
         if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
       - name: Run isolated accessibility shard
