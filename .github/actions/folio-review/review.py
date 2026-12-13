@@ -10,6 +10,9 @@ from urllib.request import Request, urlopen
 FOLIO = "ARCHITECTURE.md"
 LINK = re.compile(r"\[[^\]\n]*\]\(([^()\s]+)\)")
 CODE = re.compile(r"`([\w.][\w./-]*)`")
+# Stop rather than walk an unrelated history. A main push is a short
+# first-parent sequence; the Actions checkout only has the last two commits.
+MAX_FIRST_PARENT = 40
 
 
 def git(*args, stderr=None):
@@ -33,6 +36,56 @@ def has_commit(revision):
     except subprocess.CalledProcessError:
         return False
     return True
+
+
+def full_sha(revision):
+    return git("rev-parse", "--verify", f"{revision}^{{commit}}").strip()
+
+
+def fetch_commit(revision):
+    # Depth 2 is all the workflow checkout has. Ask only for this commit,
+    # not the rest of the branch.
+    try:
+        git("fetch", "--quiet", "--filter=blob:none", "--depth=1", "origin", revision)
+    except subprocess.CalledProcessError:
+        return False
+    return has_commit(revision)
+
+
+def recorded_parent(revision):
+    # The shallow boundary hides a missing parent from rev-parse, but the
+    # commit object still records that parent.
+    for line in git("cat-file", "-p", revision).splitlines():
+        if line.startswith("parent "):
+            return line.split(" ", 1)[1]
+        if not line:
+            break
+    return None
+
+
+def push_commits(before):
+    """First-parent commits after `before`, oldest first, as (commit, parent)."""
+    if not has_commit(before) and not fetch_commit(before):
+        return "unreachable"
+    if not has_commit(before):
+        return "unreachable"
+    before_sha = full_sha(before)
+    current = full_sha("HEAD")
+    span = []
+    seen = set()
+    while current != before_sha:
+        if current in seen or len(span) >= MAX_FIRST_PARENT:
+            return "ambiguous"
+        seen.add(current)
+        if not has_commit(current) and not fetch_commit(current):
+            return "ambiguous"
+        parent = recorded_parent(current)
+        if not parent or (not has_commit(parent) and not fetch_commit(parent)):
+            return "ambiguous"
+        span.append((current, parent))
+        current = parent
+    span.reverse()
+    return span
 
 
 def local_link(url, repository):
@@ -90,30 +143,13 @@ def merged_review(repository, revision):
     return ""
 
 
-def review(event, repository):
-    pr = event.get("pull_request")
-    # Actions checks out the proposed merge. Its first parent is the exact
-    # base, including any changes made since the contributor branched.
-    head = "HEAD"
-    push = event.get("before")
-    base = "HEAD^1" if pr else push
-    if push and not push.strip("0"):
-        base = None
-    elif push and not has_commit(push):
-        # A multi-commit push can put the previous tip outside the shallow clone.
-        try:
-            git("fetch", "--quiet", "--filter=blob:none", "--depth=1", "origin", push)
-        except subprocess.CalledProcessError:
-            print(f"Unreachable folio comparison commit {push}. Reviewing current HEAD only.")
-            base = None
-    old_sections, evidence, _ = inventory(base, repository) if base else ({}, {}, set())
+def judge(base, head, repository, body, merged):
+    old_sections, evidence, _ = inventory(base, repository)
     sections, _, broken = inventory(head, repository, evidence)
     if broken:
         for path in sorted(broken):
             print(f"Missing folio evidence: {path!r}")
         return 1
-    if not base:
-        return 0
     changed = git("diff", "--name-only", "--no-renames", "-z", base, head).split("\0")
     affected = {}
     for path in changed:
@@ -133,14 +169,14 @@ def review(event, repository):
               + ", ".join(map(repr, boundaries)))
     for title, paths in sorted(affected.items()):
         print(f"Review {title!r} for {', '.join(map(repr, paths))}")
-    body = (pr.get("body") or "") if pr else ""
-    if push and push == git("rev-parse", "HEAD^1").strip():
-        body = merged_review(repository, git("rev-parse", head).strip())
-    body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
+    # A later merge's review does not cover an earlier commit in the same push.
+    if merged:
+        body = merged_review(repository, full_sha(head))
+    body = re.sub(r"<!--.*?-->", "", body or "", flags=re.S)
     if re.search(r"^Folio review:[ \t]+\S[^\n]*", body, re.I | re.M):
         print("The PR description records why the current decision still holds.")
         return 0
-    if not pr:
+    if merged:
         print("The merged change touched evidence for these passages without a recorded "
               "folio review. Reconcile the affected decisions against main.")
         return 1
@@ -148,6 +184,41 @@ def review(event, repository):
           "For passages that still hold, add a line to the PR description beginning "
           "with 'Folio review:' explaining why. Editing the description reruns this check.")
     return 1
+
+
+def tip_only(repository):
+    _, _, broken = inventory("HEAD", repository)
+    if not broken:
+        return 0
+    for path in sorted(broken):
+        print(f"Missing folio evidence: {path!r}")
+    return 1
+
+
+def review(event, repository):
+    pr = event.get("pull_request")
+    # Actions checks out the proposed merge. Its first parent is the exact
+    # base, including any changes made since the contributor branched.
+    if pr:
+        return judge("HEAD^1", "HEAD", repository, pr.get("body") or "", False)
+    push = event.get("before")
+    if not push or not push.strip("0"):
+        return tip_only(repository)
+    span = push_commits(push)
+    if span == "unreachable":
+        print(f"Unreachable folio comparison commit {push}. Reviewing current HEAD only.")
+        return tip_only(repository)
+    if span == "ambiguous":
+        print(f"Ambiguous folio history from {push} to HEAD. "
+              "Each merge needs its own prior tree and its own merged review.")
+        return 1
+    if not span:
+        head = full_sha("HEAD")
+        return judge(head, head, repository, "", True)
+    status = 0
+    for commit, parent in span:
+        status = max(status, judge(parent, commit, repository, "", True))
+    return status
 
 
 if __name__ == "__main__":
