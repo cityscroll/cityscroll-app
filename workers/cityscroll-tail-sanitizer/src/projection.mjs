@@ -107,6 +107,7 @@ export const FIXED_COHORT_KEYS = Object.freeze([
   "cold_start_unknown",
   "cron_0800",
   "cron_1000",
+  "cron_1200",
   "cron_1300",
   "cron_unknown",
   "queue",
@@ -135,10 +136,15 @@ export const PATHNAME_COHORT_PREFIXES = Object.freeze([
 
 export const DEFAULT_COLLECTOR_SCRIPT_NAME = "cityscroll-tail-sanitizer";
 
-/** Known production cron expressions → fixed cohort keys. */
+/**
+ * Known production cron expressions → fixed cohort keys.
+ * `cron_1200` is the only sanitized identifier for the 12:00 UTC PASSPort
+ * window. Any other schedule stays `cron_unknown` and is not retained.
+ */
 export const KNOWN_CRON_TO_COHORT = Object.freeze({
   "0 8 * * *": "cron_0800",
   "0 10 * * *": "cron_1000",
+  "0 12 * * *": "cron_1200",
   "0 13 * * *": "cron_1300",
 });
 

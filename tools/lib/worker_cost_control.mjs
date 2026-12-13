@@ -40,9 +40,16 @@ export const OPTIONAL_ISOLATE_COHORTS = Object.freeze(
   ]),
 );
 
+/**
+ * Production schedules that must be measured before a new profile is complete.
+ * `cron:0 12 * * *` is the PASSPort noon window. A profile that lacks its
+ * sample stays incomplete, with that cohort `unknown` rather than zero.
+ * One native-probe credential still holds at most three scheduled windows;
+ * this list does not authorize a fourth window in that credential.
+ */
 export const REQUIRED_COST_COHORTS = Object.freeze([
   ...HTTP_ROUTE_COHORTS,
-  "cron:0 8 * * *", "cron:0 10 * * *", "cron:0 13 * * *", "queue", "collector-overhead",
+  "cron:0 8 * * *", "cron:0 10 * * *", "cron:0 12 * * *", "cron:0 13 * * *", "queue", "collector-overhead",
 ]);
 
 export const ISOLATE_CONTRACT = Object.freeze({

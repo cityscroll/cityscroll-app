@@ -102,7 +102,14 @@ semantic cold/warm acceptance by itself.
 
 The fixed attribution profile covers health, unknown-route, events, full RUM,
 search, Near You, Browse, ZAP BBL, ZAP project, and Doing Business requests;
-all three configured cron windows; the queue; and collector overhead. Provider
+all four configured cron windows, including the 12:00 UTC PASSPort window;
+the queue; and collector overhead. A new profile is incomplete while the
+noon sample is missing. That missing sample stays `unknown` and is not stored
+as zero. One native-probe credential still accepts at most three scheduled
+windows, so noon evidence is collected through a separate bounded window
+rather than by adding a fourth window to an existing credential. The admin
+scheduled-replay allowlist is unchanged and does not gain the PASSPort cron.
+Provider
 `$metadata.coldStart` is an optional numeric field whose 0/1 meaning is
 unverified on this account. Missing or unverified values stay unknown and never
 become warm, cold, zero CPU, or a semantic `cold_start` true/false. Optional
