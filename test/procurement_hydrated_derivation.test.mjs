@@ -84,6 +84,9 @@ test("a hydrated-input receipt counts only while the files on disk still match i
     writeFileSync(path.join(root, INPUT_RECEIPT_PATH), JSON.stringify(receipt));
     writeFileSync(path.join(root, "site/data/shared_procurement_read_model/shard-000.json"), "{\"rows\":[1]}\n");
     assert.throws(() => readHydratedInput(root), /no longer match its digest/);
+
+    writeFileSync(path.join(root, INPUT_RECEIPT_PATH), "{");
+    assert.throws(() => readHydratedInput(root), /not JSON/);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

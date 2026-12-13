@@ -1,0 +1,49 @@
+{
+  "schema": "cityscroll.procurement_source_cohort_cases.v1",
+  "cases": [
+    {
+      "id": "checkout_bytes_match_receipt",
+      "expect": "pass"
+    },
+    {
+      "id": "checkout_sealed_cohort_matches_bytes",
+      "expect": "pass"
+    },
+    {
+      "id": "hydrated_cohort_recomputes_without_checkout_bytes",
+      "expect": "pass"
+    },
+    {
+      "id": "hydrated_bytes_from_another_vintage",
+      "expect": "source_fingerprint_mismatch"
+    },
+    {
+      "id": "stale_input_digest",
+      "expect": "stale_input_digest"
+    },
+    {
+      "id": "wrong_group",
+      "expect": "wrong_group"
+    },
+    {
+      "id": "tampered_model",
+      "expect": "artifact_hash_mismatch"
+    },
+    {
+      "id": "tampered_index",
+      "expect": "index_only_advertised"
+    },
+    {
+      "id": "changed_provenance",
+      "expect": "changed_provenance"
+    },
+    {
+      "id": "stored_fingerprint_is_not_evidence",
+      "expect": "changed_provenance"
+    },
+    {
+      "id": "missing_source_provenance",
+      "expect": "missing_source_provenance"
+    }
+  ]
+}

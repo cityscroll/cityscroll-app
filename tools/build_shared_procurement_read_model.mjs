@@ -35,6 +35,7 @@ import {
 import {
   attachCoherenceReceipt,
   sha256Bytes,
+  sourceCohortFromBytes,
   sourceModelFingerprint,
 } from "./lib/procurement_index_coherence.mjs";
 import { moduleSourceFingerprint } from "./lib/module_source_fingerprint.mjs";
@@ -356,12 +357,16 @@ export function buildProcurementArtifacts(spine, awards, options = {}) {
     publication,
   };
   const corpus = buildProcurementSearchDocuments(unsigned);
-  const fingerprint = options.sourceModelFingerprint || sourceModelFingerprint({
-    spineBytes: options.spineBytes || Buffer.from(JSON.stringify(spine)),
-    awardsBytes: options.awardsBytes || Buffer.from(JSON.stringify(awards)),
-    mtaBytes: options.mtaBytes || (options.mtaSources ? Buffer.from(JSON.stringify(options.mtaSources)) : null),
+  const spineBytes = options.spineBytes || Buffer.from(JSON.stringify(spine));
+  const awardsBytes = options.awardsBytes || Buffer.from(JSON.stringify(awards));
+  const mtaBytes = options.mtaBytes || (options.mtaSources ? Buffer.from(JSON.stringify(options.mtaSources)) : null);
+  const cohort = sourceCohortFromBytes({ spineBytes, awardsBytes, mtaBytes });
+  const fingerprint = options.sourceModelFingerprint || cohort?.source_model_fingerprint || sourceModelFingerprint({
+    spineBytes,
+    awardsBytes,
+    mtaBytes,
   });
-  const model = attachCoherenceReceipt(unsigned, {
+  const model = attachCoherenceReceipt(cohort ? { ...unsigned, source_cohort: cohort } : unsigned, {
     sourceModelFingerprint: fingerprint,
     advertisedRefs: corpus.documents.map((document) => document.object_ref),
     selectedRowCount: sourceRecords.length,
