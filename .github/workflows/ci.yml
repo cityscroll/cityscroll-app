@@ -264,12 +264,58 @@ jobs:
         if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
         run: bash tools/internal-path-guard.sh < "$RUNNER_TEMP/guard-nonremoved-paths.txt"
 
+  # Full runs materialize this model once before the unit matrix and the other
+  # consumers start. A warm key stops after the exact lookup: no download and
+  # no rebuild. A hit is cache evidence, not a passing check. Focused path
+  # sets leave unit_full false and keep their own steps. Pull requests save
+  # under the pull-request ref, not the default branch.
+  procurement-read-model:
+    name: Shared procurement read model
+    needs: [changes]
+    if: needs.changes.outputs.unit_full == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          filter: blob:none
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - uses: ./.github/actions/ensure-contracts-awards-release
+      - uses: ./.github/actions/ensure-org-entity-geo-release
+      - uses: ./.github/actions/ensure-lookup-tail-release
+      - name: Seed the exact-input shared procurement read model
+        id: procurement-read-model
+        uses: ./.github/actions/ensure-procurement-read-model
+        with:
+          seed-only: "true"
+      - name: Record shared procurement read model cache evidence
+        run: |
+          set -euo pipefail
+          hit="${{ steps.procurement-read-model.outputs.cache-hit }}"
+          case "$hit" in
+            true|false) ;;
+            *)
+              echo "procurement read model cache evidence missing" >&2
+              exit 1
+              ;;
+          esac
+          echo "procurement-read-model cache-hit=${hit}"
+          {
+            echo "### Shared procurement read model"
+            echo "procurement-read-model cache-hit=${hit}"
+            echo "A hit skips the rebuild. It is not a validation result."
+          } >> "$GITHUB_STEP_SUMMARY"
+
   # The matrix owns the hosted test commands; the aggregate below keeps the existing
   # required status context and validates that every expected family produced a receipt.
   unit-family:
     name: Unit family (${{ matrix.family }}${{ matrix.shard_suffix }})
-    needs: changes
-    if: needs.changes.outputs.unit_full == 'true'
+    needs: [changes, procurement-read-model]
+    if: needs.changes.outputs.unit_full == 'true' && needs.procurement-read-model.result == 'success'
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -1081,6 +1127,7 @@ jobs:
   # harness serves the source tree directly and must not disappear on docs-only changes.
   browser-journeys-pr:
     name: Retained browser journeys
+    needs: [changes, procurement-read-model]
     if: always() && github.event_name != 'merge_group'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -1156,8 +1203,8 @@ jobs:
   # after their digest and identity manifest pass verification.
   browser-pr-site:
     name: Shared browser site artifact
-    needs: [changes]
-    if: always()
+    needs: [changes, procurement-read-model]
+    if: always() && (needs.changes.result != 'success' || needs.changes.outputs.unit_full != 'true' || needs.procurement-read-model.result == 'success')
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:

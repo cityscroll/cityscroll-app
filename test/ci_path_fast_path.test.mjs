@@ -101,7 +101,7 @@ test("shared browser artifact starts with path detection while unit remains a re
   const accessibility = jobBlock(ci, "a11y-pr");
   const policy = JSON.parse(read("tools/merge_queue_policy.json"));
 
-  assert.match(browser, /needs:\s*\[changes\]/);
+  assert.match(browser, /needs:\s*\[changes, procurement-read-model\]/);
   assert.doesNotMatch(browser, /needs:\s*\[changes,\s*unit\]/);
   assert.doesNotMatch(browser, /needs\.unit(?:\.result)?/, "artifact production must not wait for Unit");
   assert.match(browser, /needs\.changes\.outputs\.frontend/);

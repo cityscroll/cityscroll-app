@@ -44,6 +44,7 @@ const TRIMMED_RETRY_JOBS = [
 ];
 
 const GUARDRAIL_KEEP_JOBS = [
+  "procurement-read-model",
   "unit-family",
   "merge-group-preflight",
   "unit",
