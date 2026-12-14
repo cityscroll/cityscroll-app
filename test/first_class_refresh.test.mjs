@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { performance } from "node:perf_hooks";
 import test from "node:test";
@@ -19,6 +19,8 @@ import {
   scheduledFreshnessEvaluationNow,
   selectedArtifactsForRun,
   validateFirstClassRefreshContracts,
+  warehouseRebuildBlockers,
+  withWarehouseRebuildInputs,
 } from "../tools/first_class_refresh.mjs";
 import { collectServedVintages, servedVintageOverrides } from "../tools/procurement_group_vintage.mjs";
 import { withTempDir, withTempDirSync } from "../tools/lib/with_temp_dir.mjs";
@@ -158,8 +160,22 @@ test("refresh execution completes acquisitions before rebuilding affected artifa
   ]);
 });
 
-const WAREHOUSE_RUN_AT = "2026-12-14T12:10:00.000Z";
+const WAREHOUSE_RUN_AT = "2026-12-14T21:40:02.000Z";
 const CHECKBOOK = "warehouse/scripts/checkbook_contracts.mjs";
+const HYDRATE = "tools/hydrate_contracts_awards_release.mjs";
+const SPINE = "site/data/procurement_spine_sources.json";
+const AWARDS = "tools/build_ocp_warehouse_lookup.mjs";
+const AWARDS_INPUT = "site/data/ocp_awards_warehouse_lookup.json";
+const PAYMENTS = "tools/build_analytical_payments.mjs";
+const PAYMENTS_INPUT = "site/data/analytics_payments.json";
+const SHARED = "tools/build_shared_procurement_read_model.mjs";
+const REBUILD = JSON.parse(readFileSync(join(ROOT, "ops/first-class-refresh/committed-read-models.json"))).rebuild_sequence;
+const seed = { generated_at: "2026-12-10T22:24:26.058Z", rows: { passport_contracts: [] }, sources: {} };
+const published = {
+  generated_at: WAREHOUSE_RUN_AT,
+  rows: { ...seed.rows, checkbook_contracts: [{ prime_contract_id: "CT-1" }] },
+  sources: { checkbook_contracts: { pulled_at: WAREHOUSE_RUN_AT, population_backed: true } },
+};
 const REGISTERED = "tools/build_analytical_registered_contracts.mjs";
 const HISTORY = "tools/build_agency_procurement_history_by_agency.mjs";
 const PERSON_HUB = "tools/build_person_hub.mjs";
@@ -179,21 +195,56 @@ function fixtureJson(root, file, payload) {
   writeFileSync(path, JSON.stringify(payload));
 }
 
-test("warehouse clean tree prepares registered shards, exams, people and memberships before their consumers", () => {
+// Run the real dataset selector and digest verifier with no network access.
+function pinnedInputs(root, datasets, mode = "verified") {
+  const objects = new Map();
+  fixtureJson(root, "ops/first-class-refresh/contracts-awards-release-pin.json", {
+    schema: "cityscroll.contracts_awards_release_pin.v1",
+    origin: "https://fixture.invalid",
+    datasets: Object.entries(datasets).map(([dataset_id, entries]) => ({
+      dataset_id, release_id: "fixture-release",
+      files: Object.entries(entries).map(([path, payload]) => {
+        const body = JSON.stringify(payload);
+        const sha256 = createHash("sha256").update(body).digest("hex");
+        objects.set(`/data/objects/${sha256}`, body);
+        return { path, sha256, bytes: Buffer.byteLength(body) };
+      }),
+    })),
+  });
+  const preload = join(root, "mock-release.mjs");
+  writeFileSync(preload, `
+    const objects = new Map(${JSON.stringify([...objects])});
+    globalThis.fetch = async (url) => {
+      const body = objects.get(new URL(url).pathname);
+      if (!body || ${mode === "unavailable"}) return new Response(null, { status: 404 });
+      return new Response(${mode === "corrupt"} ? "!" + body.slice(1) : body, {
+        headers: { "x-cityscroll-data-plane": "r2" },
+      });
+    };
+  `);
+  return (executable, [file, ...args]) => {
+    assert.equal(file, join(root, HYDRATE));
+    return spawnSync(executable, ["--import", preload, join(ROOT, HYDRATE), ...args], { cwd: root, stdio: "pipe" });
+  };
+}
+
+for (const all of [false, true]) test(`warehouse cold ${all ? "all" : "due"} run prepares the spine and companion files before every consumer`, () => {
   withTempDirSync("warehouse-refresh", (root) => {
     const calls = [];
     const missing = [];
     const age = { generated_at: WAREHOUSE_RUN_AT };
+    const hydrate = pinnedInputs(root, { "procurement-spine-sources": { [SPINE]: seed } });
     const required = new Map([
-      [CHECKBOOK, [EXAMS_INPUT]],
-      [REGISTERED, [EXAMS_INPUT]],
+      [CHECKBOOK, [EXAMS_INPUT, AWARDS_INPUT, SPINE]],
+      [REGISTERED, [EXAMS_INPUT, AWARDS_INPUT, SPINE]],
+      [SHARED, [SPINE, AWARDS_INPUT, REGISTERED_INPUT, REGISTERED_SHARD, PAYMENTS_INPUT]],
       [HISTORY, [REGISTERED_INPUT, REGISTERED_SHARD]],
       [COMMITTEE, [PERSON_INPUT, MEMBERSHIPS_INPUT]],
       [REMOTE_MCP, [EXAMS_INPUT]],
     ]);
     const receipt = runRefreshCommands(canonical(), {
-      root, now: WAREHOUSE_RUN_AT, all: true, deliveryOwners: new Map(),
-      spawn(_executable, [file, ...args]) {
+      root, now: WAREHOUSE_RUN_AT, all,
+      spawn(executable, [file, ...args]) {
         const tool = file.slice(root.length + 1);
         calls.push([tool, ...args]);
         const absent = (required.get(tool) || []).filter((path) => !existsSync(join(root, path)));
@@ -201,6 +252,14 @@ test("warehouse clean tree prepares registered shards, exams, people and members
           missing.push([tool, ...absent]);
           return { status: 1 };
         }
+        if (tool === HYDRATE) return hydrate(executable, [file, ...args]);
+        if (tool === AWARDS) fixtureJson(root, AWARDS_INPUT, { ...age, rows: [] });
+        if (tool === PAYMENTS) fixtureJson(root, PAYMENTS_INPUT, { ...age, rows: [] });
+        if (tool === CHECKBOOK) {
+          assert.deepEqual(JSON.parse(readFileSync(join(root, SPINE))), seed);
+          fixtureJson(root, SPINE, published);
+        }
+        if ([REGISTERED, SHARED].includes(tool)) assert.deepEqual(JSON.parse(readFileSync(join(root, SPINE))), published);
         if (tool === STAFFING && args.length === 0) fixtureJson(root, EXAMS_INPUT, age);
         if (tool === PERSON_HUB) fixtureJson(root, PERSON_INPUT, age);
         if (tool === REGISTERED) {
@@ -213,14 +272,21 @@ test("warehouse clean tree prepares registered shards, exams, people and members
     });
     assert.deepEqual(missing, []);
     assert.equal(receipt.status, "succeeded");
-    for (const tool of [CHECKBOOK, REGISTERED, HISTORY, PERSON_HUB, COMMITTEE, REMOTE_MCP, MEMBERSHIPS_PIN]) {
+    for (const tool of [HYDRATE, AWARDS, PAYMENTS, CHECKBOOK, REGISTERED, HISTORY, PERSON_HUB, COMMITTEE, REMOTE_MCP, MEMBERSHIPS_PIN]) {
       assert.equal(calls.filter(([file]) => file === tool).length, 1, tool);
     }
     const position = (tool, ...flags) => calls.findIndex((call) => JSON.stringify(call) === JSON.stringify([tool, ...flags]));
     assert.ok(position(STAFFING, "--refresh") < position(STAFFING));
     assert.ok(position(STAFFING) < position(CHECKBOOK, "--refresh", "--publish"));
     assert.ok(position(CHECKBOOK, "--refresh", "--publish") < position(REGISTERED));
+    assert.deepEqual(calls.find(([tool]) => tool === HYDRATE).slice(1, 4), ["--disposable-tree", "--dataset", "procurement-spine-sources"]);
+    assert.ok(position(AWARDS) < position(CHECKBOOK, "--refresh", "--publish"));
     assert.ok(position(REGISTERED) < position(HISTORY));
+    assert.ok(position(SHARED) > position(REGISTERED) && position(SHARED) > position(PAYMENTS));
+    assert.ok(position("tools/build_money_award_links.mjs") >= 0);
+    assert.equal(calls.some(([tool]) => tool === "tools/hydrate_procurement_release.mjs"), false);
+    assert.deepEqual(JSON.parse(readFileSync(join(root, SPINE))), published);
+    assert.equal(warehouseRebuildBlockers(canonical(), receipt, REBUILD).size, 0);
     assert.ok(position(PERSON_HUB) < position(COMMITTEE));
     const membership = calls.findIndex(([tool]) => tool === MEMBERSHIPS_PIN);
     assert.deepEqual(calls[membership].slice(1, 4), ["--disposable-tree", "--dataset", "official-committee-memberships-lookup"]);
@@ -228,6 +294,113 @@ test("warehouse clean tree prepares registered shards, exams, people and members
     assert.equal(existsSync(join(root, MEMBERSHIPS_INPUT)), false);
     assert.ok(existsSync(join(root, REGISTERED_INPUT)));
     assert.ok(existsSync(join(root, REGISTERED_SHARD)));
+  });
+});
+
+test("cold registered projection derives exact PINs without publishing a provisional Browse population", () => {
+  withTempDirSync("cold-registered", (root) => {
+    const index = "site/data/procurement_browse_rows.json";
+    const shard = "site/data/procurement_browse_rows_population/shard-000.json";
+    const contract = { contract_id: "CT1", prime_contract_id: "CT1", agency: "Department of Alpha", prime_vendor: "Example",
+      registered: "2026-12-02", start: "2026-12-01" };
+    fixtureJson(root, index, { shards: [{ path: shard.slice("site/data/".length) }] });
+    fixtureJson(root, SPINE, { ...published, rows: { checkbook_contracts: [
+      { ...contract, selection_bucket: "new_unique", pin: "10026P0001001" },
+    ] } });
+    fixtureJson(root, AWARDS_INPUT, { rows: [] });
+    fixtureJson(root, "site/data/mta_procurement_sources.json", { annual_contracts: [], cd_awards: [] });
+    fixtureJson(root, "warehouse/raw/checkbook-contracts/normalized.json", {
+      schema: "cityscroll.checkbook_contracts.normalized.v1", generated_at: WAREHOUSE_RUN_AT, rows: [contract],
+    });
+    // Run the CLI against a disposable data tree. Resolve its code dependencies
+    // from the checkout and the compiler's static exam import from a fixture.
+    const script = join(root, REGISTERED);
+    mkdirSync(dirname(script), { recursive: true });
+    copyFileSync(join(ROOT, REGISTERED), script);
+    const preload = join(root, "imports.mjs");
+    writeFileSync(preload, `
+      import { registerHooks } from "node:module";
+      registerHooks({ resolve(specifier, context, next) {
+        if (specifier.endsWith("/staffing_exams.json")) {
+          return next(${JSON.stringify(new URL("./fixtures/exam-openness/staffing_exams.json", import.meta.url).href)}, context);
+        }
+        if (context.parentURL?.endsWith("/${REGISTERED}")) {
+          return next(new URL(specifier, ${JSON.stringify(new URL("../" + REGISTERED, import.meta.url).href)}).href, context);
+        }
+        return next(specifier, context);
+      } });
+    `);
+    const result = spawnSync(process.execPath, ["--import", preload, script], { cwd: root, encoding: "utf8" });
+    assert.equal(result.status, 0, result.stderr);
+    const manifest = JSON.parse(readFileSync(join(root, REGISTERED_INPUT)));
+    assert.equal(manifest.generated_at, WAREHOUSE_RUN_AT);
+    const projection = JSON.parse(readFileSync(join(root, "site/data", manifest.shards[0].path)));
+    assert.equal(projection.rows[0].pin, "10026P0001001");
+    assert.equal(existsSync(join(root, shard)), false);
+    assert.equal(existsSync(join(root, "site/data/shared_procurement_read_model.json")), false);
+  });
+});
+
+test("unavailable or invalid seeds and unsuccessful producers block the model and the later rebuild", () => {
+  for (const mode of ["absent", "unavailable", "corrupt", "invalid", "unchanged", CHECKBOOK, AWARDS, PAYMENTS, REGISTERED]) {
+    withTempDirSync("spine-failure", (root) => {
+      const hydrate = pinnedInputs(root, mode === "absent" ? {} : {
+        "procurement-spine-sources": { [SPINE]: mode === "invalid" ? { rows: {} } : seed },
+      }, mode);
+      const calls = [];
+      const registry = canonical();
+      const receipt = runRefreshCommands(registry, {
+        root, now: WAREHOUSE_RUN_AT,
+        spawn(executable, [file, ...args]) {
+          const tool = file.slice(root.length + 1);
+          calls.push(tool);
+          if (tool === HYDRATE) return hydrate(executable, [file, ...args]);
+          if (tool === AWARDS) fixtureJson(root, AWARDS_INPUT, { rows: [] });
+          if (tool === CHECKBOOK && mode !== "unchanged") fixtureJson(root, SPINE, published);
+          if (tool === PAYMENTS) fixtureJson(root, PAYMENTS_INPUT, { rows: [] });
+          if (tool === REGISTERED) fixtureJson(root, REGISTERED_INPUT, { rows: [] });
+          return { status: tool === mode ? 17 : 0 };
+        },
+      });
+      assert.equal(receipt.status, "partial", mode);
+      assert.equal(calls.includes(SHARED), false, mode);
+      assert.ok(calls.includes("tools/build_rules_meetings_domain_observations.mjs"));
+      const blockers = warehouseRebuildBlockers(registry, receipt, REBUILD);
+      assert.ok(blockers.has("derived-json-build-boundary"), mode);
+      const wroteSpine = [PAYMENTS, REGISTERED].includes(mode);
+      assert.equal(blockers.has("procurement-crosswalk"), !wroteSpine, mode);
+      assert.equal(existsSync(join(root, SPINE)), wroteSpine, mode);
+      if (["absent", "unavailable", "corrupt", "invalid"].includes(mode)) {
+        assert.equal(calls.includes(CHECKBOOK), false);
+        assert.equal(receipt.commands.find((row) => row.input_id === "procurement-spine-sources").status, "failed");
+      }
+    });
+  }
+});
+
+test("standalone rebuild stages only missing non-due companions and never substitutes for a selected producer", async () => {
+  await withTempDir("spine-rebuild", async (root) => {
+    fixtureJson(root, SPINE, published);
+    fixtureJson(root, REGISTERED_INPUT, { rows: [] });
+    const hydrate = pinnedInputs(root, {
+      "procurement-spine-sources": { [SPINE]: seed },
+      "analytics-payments": { [PAYMENTS_INPUT]: { rows: [] } },
+      "ocp-awards-warehouse-lookup": { [AWARDS_INPUT]: { rows: [] } },
+    });
+    const registry = canonical();
+    const receipt = { commands: [] };
+    await withWarehouseRebuildInputs(root, registry, receipt, REBUILD, async (blockers) => {
+      assert.equal(blockers.size, 0);
+      assert.deepEqual(JSON.parse(readFileSync(join(root, SPINE))), published);
+      for (const path of [AWARDS_INPUT, PAYMENTS_INPUT]) assert.ok(existsSync(join(root, path)));
+    }, hydrate);
+    for (const path of [AWARDS_INPUT, PAYMENTS_INPUT]) assert.equal(existsSync(join(root, path)), false);
+    assert.deepEqual(JSON.parse(readFileSync(join(root, SPINE))), published);
+    receipt.commands.push({ kind: "owning-builder", status: "succeeded", command: ["node", PAYMENTS] });
+    await withWarehouseRebuildInputs(root, registry, receipt, REBUILD, async (blockers) => {
+      assert.equal(blockers.get("derived-json-build-boundary"), "contracts-payments");
+      assert.equal(existsSync(join(root, PAYMENTS_INPUT)), false);
+    }, hydrate);
   });
 });
 
@@ -242,43 +415,17 @@ test("a non-due registered manifest gets only verified pinned shards for its sel
       const localManifest = mode === "different-local-manifest" ? { ...manifest, fixture_variant: true } : manifest;
       fixtureJson(root, REGISTERED_INPUT, localManifest);
       const shard = { rows: [{ fixture: "registered contract" }] };
-      const payloads = new Map();
-      const files = [[REGISTERED_INPUT, manifest], [REGISTERED_SHARD, shard]].map(([path, payload]) => {
-        const body = JSON.stringify(payload);
-        const sha256 = createHash("sha256").update(body).digest("hex");
-        payloads.set(`/data/objects/${sha256}`, body);
-        return { path, sha256, bytes: Buffer.byteLength(body) };
-      });
-      fixtureJson(root, "ops/first-class-refresh/contracts-awards-release-pin.json", {
-        schema: "cityscroll.contracts_awards_release_pin.v1",
-        origin: "https://fixture.invalid",
-        datasets: [
-          { dataset_id: "unrelated-release", release_id: "unavailable", files: [{ ...files[0], path: "site/data/unrelated.json" }] },
-          { dataset_id: "analytics-registered-contracts", release_id: "fixture-release", files },
-        ],
-      });
-      // This preloader intercepts every request made by the actual pin reader.
-      // Channel paths always miss, and unexpected datasets cannot enter the tree.
-      const preload = join(root, "mock-release.mjs");
-      writeFileSync(preload, `
-        const objects = new Map(${JSON.stringify([...payloads])});
-        globalThis.fetch = async (url) => {
-          const body = objects.get(new URL(url).pathname);
-          if (!body || ${mode === "unavailable"}) return new Response(null, { status: 404 });
-          return new Response(${mode === "corrupt"} ? body.replace("fixture", "altered") : body, {
-            headers: { "x-cityscroll-data-plane": "r2" },
-          });
-        };
-      `);
+      const hydrate = pinnedInputs(root, {
+        "unrelated-release": { "site/data/unrelated.json": manifest },
+        "analytics-registered-contracts": { [REGISTERED_INPUT]: manifest, [REGISTERED_SHARD]: shard },
+      }, mode);
       const commands = [];
       const receipt = runRefreshCommands(registry, {
         root, now: WAREHOUSE_RUN_AT, deliveryOwners: new Map(),
         spawn(executable, [file, ...args]) {
           const tool = file.slice(root.length + 1);
           commands.push(tool);
-          if (tool === "tools/hydrate_contracts_awards_release.mjs") {
-            return spawnSync(executable, ["--import", preload, join(ROOT, tool), ...args], { cwd: root, stdio: "pipe" });
-          }
+          if (tool === HYDRATE) return hydrate(executable, [file, ...args]);
           if (tool === HISTORY) {
             assert.deepEqual(JSON.parse(readFileSync(join(root, REGISTERED_SHARD), "utf8")), shard);
           } else {
@@ -312,8 +459,10 @@ test("selected producer failures block their dependents without falling back to 
     withTempDirSync("warehouse-refresh-failure", (root) => {
       const registry = canonical();
       registry.first_class_artifacts = registry.first_class_artifacts.filter(
-        (row) => ["contracts-registered", "agency-procurement-history-by-agency", "staffing-exams", "rules-domain"].includes(row.id),
+        (row) => ["contracts-registered", "ocp-awards", "agency-procurement-history-by-agency", "staffing-exams", "rules-domain"].includes(row.id),
       );
+      fixtureJson(root, SPINE, published);
+      fixtureJson(root, AWARDS_INPUT, { rows: [] });
       fixtureJson(root, REGISTERED_INPUT, { fixture: "previous generation" });
       fixtureJson(root, EXAMS_INPUT, { fixture: "previous generation" });
       const calls = [];
@@ -342,16 +491,18 @@ test("selected producer failures block their dependents without falling back to 
 test("the hosted run does not prepare warehouse pinned inputs or execute a release-owned producer", () => {
   const registry = canonical();
   registry.first_class_artifacts = registry.first_class_artifacts.filter(
-    (row) => ["committee-graph", "person-hub", "rules-domain"].includes(row.id),
+    (row) => ["committee-graph", "person-hub", "rules-domain", "contracts-registered", "contracts-procurement-rows"].includes(row.id),
   );
   const calls = [];
   const receipt = runRefreshCommands(registry, {
     root: "/fixture", now: WAREHOUSE_RUN_AT, all: true, rail: "hosted",
-    deliveryOwners: new Map([["person-hub", "r2-release-group:fixture"]]),
+    deliveryOwners: new Map([["person-hub", "r2-release-group:fixture"], ["contracts-procurement-rows", "r2-release-group:procurement"]]),
     spawn(_executable, [file]) { calls.push(file); return { status: 0 }; },
   });
   assert.equal(receipt.status, "succeeded");
   assert.ok(calls.includes(`/fixture/${COMMITTEE}`));
+  assert.equal(calls.includes(`/fixture/${HYDRATE}`), false);
+  assert.equal(calls.includes(`/fixture/${SHARED}`), false);
   assert.equal(calls.includes(`/fixture/${PERSON_HUB}`), false);
   assert.equal(receipt.commands.some((row) => row.kind === "pinned-input"), false);
   assert.equal(receipt.commands.find((row) => row.command[1] === PERSON_HUB).delivery_owner, "r2-release-group:fixture");
@@ -360,15 +511,18 @@ test("the hosted run does not prepare warehouse pinned inputs or execute a relea
 test("scheduled payment acquisition requests a new population instead of reusing the shared cache", () => {
   const payment = canonical().first_class_artifacts.find((row) => row.id === "contracts-payments");
   const calls = [];
-  const receipt = runRefreshCommands({ first_class_artifacts: [payment] }, {
-    root: "/fixture",
-    now: "2026-10-10T12:00:00.000Z",
-    all: true,
-    stdio: "pipe",
-    spawn(command, args) { calls.push([command, ...args]); return { status: 0 }; },
+  withTempDirSync("payment-refresh", (root) => {
+    const receipt = runRefreshCommands({ first_class_artifacts: [{ ...payment, dependent_materializers: [] }] }, {
+      root, now: "2026-10-10T12:00:00.000Z", all: true,
+      spawn(command, args) {
+        calls.push([command, ...args]);
+        if (args[0] === join(root, PAYMENTS)) fixtureJson(root, PAYMENTS_INPUT, { rows: [] });
+        return { status: 0 };
+      },
+    });
+    assert.equal(receipt.status, "succeeded");
+    assert.deepEqual(calls[0], [process.execPath, join(root, "warehouse/scripts/checkbook_payment_population.mjs"), "--refresh"]);
   });
-  assert.equal(receipt.status, "succeeded");
-  assert.deepEqual(calls[0], [process.execPath, "/fixture/warehouse/scripts/checkbook_payment_population.mjs", "--refresh"]);
 });
 
 test("failed acquisition preserves last-known-good output and does not block unrelated builders", () => {

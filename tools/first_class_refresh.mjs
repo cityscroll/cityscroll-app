@@ -18,6 +18,7 @@ import {
   LOOKUP_TAIL_PIN,
   LOOKUP_TAIL_RECEIPT,
 } from "./lib/release_input_paths.mjs";
+import { SPINE_SOURCE_PATH, sha256Bytes } from "./lib/procurement_index_coherence.mjs";
 import { withTempDirSync } from "./lib/with_temp_dir.mjs";
 
 export const FIRST_CLASS_REPORT_SCHEMA = "cityscroll.first_class_freshness_report.v1";
@@ -626,27 +627,38 @@ function loadDeliveryOwners(registry, root) {
   return existsSync(file) ? releaseGroupDeliveryOwners(registry, readJson(file)) : new Map();
 }
 
+const CHECKBOOK = "warehouse/scripts/checkbook_contracts.mjs";
+const SPINE = "procurement-spine-sources";
+const PROCUREMENT_INPUTS = ["contracts-registered", SPINE, "ocp-awards", "contracts-payments"];
+
 // These commands open checkout files before they can do any useful work. In
 // particular, Checkbook and Doing Business import the Worker compiler, which
 // imports the staffing exams floor even when the command never queries exams.
 const WAREHOUSE_COMMAND_INPUTS = new Map([
-  ["warehouse/scripts/checkbook_contracts.mjs", ["staffing-exams"]],
-  ["tools/build_analytical_registered_contracts.mjs", ["staffing-exams"]],
+  [CHECKBOOK, ["staffing-exams", "ocp-awards", SPINE]],
+  ["tools/build_analytical_registered_contracts.mjs", ["staffing-exams", "ocp-awards", SPINE]],
   ["tools/build_doing_business_warehouse_lookup.mjs", ["staffing-exams"]],
   ["worker/scripts/build_remote_mcp_evidence.mjs", ["staffing-exams"]],
   ["tools/build_exam_documents.mjs", ["staffing-exams"]],
   ["tools/build_agency_constellation_documents.mjs", ["staffing-exams"]],
   ["tools/build_agency_procurement_history_by_agency.mjs", ["contracts-registered"]],
   ["tools/build_analytical_performance_evidence.mjs", ["contracts-registered"]],
-  ["tools/build_shared_procurement_read_model.mjs", ["contracts-registered"]],
+  ["tools/build_shared_procurement_read_model.mjs", PROCUREMENT_INPUTS],
+  ["tools/build_procurement_crosswalk.mjs", [SPINE]],
+  ["tools/check_institution_source_census.mjs", [SPINE]],
+  ["tools/build_first_payment_timing.mjs", ["contracts-registered"]],
   ["tools/build_procurement_evidence.mjs", ["contracts-registered"]],
   ["tools/build_committee_graph.mjs", ["person-hub", "official-committee-memberships"]],
   ["tools/build_primary_documents.mjs", ["staffing-exams", "person-hub", "committee-graph"]],
   ["tools/build_keyword_search_index.mjs", ["staffing-exams", "person-hub", "committee-graph"]],
 ]);
 
+const contractsPin = (dataset) => [CONTRACTS_AWARDS_PIN, CONTRACTS_AWARDS_RECEIPT, "tools/hydrate_contracts_awards_release.mjs", dataset];
 const WAREHOUSE_PINNED_INPUTS = new Map([
-  ["contracts-registered", [CONTRACTS_AWARDS_PIN, CONTRACTS_AWARDS_RECEIPT, "tools/hydrate_contracts_awards_release.mjs", "analytics-registered-contracts"]],
+  [SPINE, contractsPin(SPINE)],
+  ["ocp-awards", contractsPin("ocp-awards-warehouse-lookup")],
+  ["contracts-payments", contractsPin("analytics-payments")],
+  ["contracts-registered", contractsPin("analytics-registered-contracts")],
   ["official-committee-memberships", [LOOKUP_TAIL_PIN, LOOKUP_TAIL_RECEIPT, "tools/hydrate_lookup_tail_release.mjs", "official-committee-memberships-lookup"]],
 ]);
 
@@ -664,6 +676,7 @@ export function warehouseRebuildBlockers(sourceContracts, receipt, rebuildSteps)
     .map((artifact) => [artifact.id, artifact.owning_builder]));
   const failedInputs = new Set(failedArtifacts.keys());
   for (const row of receipt.commands) {
+    if (row.command[1] === CHECKBOOK && row.status !== "succeeded") failedInputs.add(SPINE);
     if (row.kind === "pinned-input" && row.status === "failed") failedInputs.add(row.input_id);
   }
   const blockers = new Map();
@@ -679,6 +692,7 @@ export function warehouseRebuildBlockers(sourceContracts, receipt, rebuildSteps)
 }
 
 function needsWarehousePin(root, artifact, pinPath, datasetId) {
+  if (datasetId === SPINE) return !existsSync(join(root, SPINE_SOURCE_PATH));
   if (artifact) {
     const file = join(root, artifact.public_artifact_path);
     if (!existsSync(file)) return true;
@@ -706,6 +720,7 @@ function prepareWarehousePin(root, command, pinPath, receiptPath, spawnStep, tem
       ? readdirSync(dataDir, { withFileTypes: true, recursive: true })
         .filter((entry) => entry.isFile()).map((entry) => join(entry.parentPath, entry.name)).sort()
       : [];
+    if (pinPath === CONTRACTS_AWARDS_PIN && !files.length) throw new Error("missing verified contracts and awards input");
     for (const file of files) {
       const dest = join(root, relative(scratch, file));
       if (existsSync(dest) && !readFileSync(dest).equals(readFileSync(file))) {
@@ -742,6 +757,112 @@ export function resolveStepTimeoutMs(options = {}, env = process.env) {
     throw new Error(`${STEP_TIMEOUT_ENV} must be an integer in milliseconds between 1 and 2147483647`);
   }
   return value;
+}
+
+function warehouseInputs(root, artifactsById, spawnStep) {
+  const prepared = new Map();
+  const temporaryFiles = new Set();
+  const temporaryDirs = new Set();
+  const spine = join(root, SPINE_SOURCE_PATH);
+  let seedDigest;
+  function missing(id) {
+    const [pinPath, , , dataset] = WAREHOUSE_PINNED_INPUTS.get(id);
+    return needsWarehousePin(root, artifactsById.get(id), pinPath, dataset);
+  }
+  function prepare(id, report) {
+    if (prepared.has(id)) return prepared.get(id);
+    const [pinPath, receiptPath, tool, datasetId] = WAREHOUSE_PINNED_INPUTS.get(id);
+    const command = ["node", tool, "--disposable-tree", "--dataset", datasetId];
+    let result;
+    try {
+      if (missing(id)) {
+        result = prepareWarehousePin(root, command, pinPath, receiptPath, spawnStep, temporaryFiles, temporaryDirs);
+        if (result.exitCode === 0 && pinPath === CONTRACTS_AWARDS_PIN && missing(id)) {
+          throw new Error(`incomplete pinned input: ${datasetId}`);
+        }
+      }
+      if (id === SPINE && (!result || result.exitCode === 0)) {
+        const bytes = readFileSync(spine);
+        const doc = JSON.parse(bytes);
+        if (!doc?.rows || !doc?.sources) throw new Error("invalid procurement spine");
+        if (temporaryFiles.has(spine)) seedDigest = sha256Bytes(bytes);
+      }
+    } catch (error) {
+      result = { exitCode: null, reason: error.message };
+    }
+    const success = !result || result.exitCode === 0;
+    prepared.set(id, success);
+    if (result) report(command, success ? "succeeded" : "failed", result.exitCode, {
+      input_id: id,
+      ...(result.reason ? { reason: result.reason } : {}),
+      ...(result.releases?.length ? { input_releases: result.releases } : {}),
+    });
+    return success;
+  }
+  function acceptOutput(command) {
+    // Checkbook updates its seed in place. A successful exit alone cannot
+    // turn that input into a publishable observation.
+    if (command[1] === CHECKBOOK && seedDigest) {
+      const bytes = readFileSync(spine);
+      const doc = JSON.parse(bytes);
+      const source = doc.sources?.checkbook_contracts;
+      if (sha256Bytes(bytes) === seedDigest || !Array.isArray(doc.rows?.checkbook_contracts)
+        || source?.population_backed !== true || !source.pulled_at || source.pulled_at !== doc.generated_at) {
+        throw new Error("Checkbook did not publish a population-backed procurement spine");
+      }
+      temporaryFiles.delete(spine);
+    }
+    for (const id of PROCUREMENT_INPUTS) {
+      const artifact = artifactsById.get(id);
+      if (artifact && commandKey(artifact.builder_command) === commandKey(command) && missing(id)) {
+        throw new Error(`producer did not materialize ${id}`);
+      }
+    }
+  }
+  function cleanInputs() {
+    // These bytes are read inputs only. Remove them before the operator runner
+    // enumerates publishable outputs, including when a consumer failed.
+    for (const path of temporaryFiles) {
+      // determinism-lint: allow write refresh cleanup removes staged inputs before publication
+      if (existsSync(path)) unlinkSync(path);
+    }
+    for (const dir of temporaryDirs) {
+      if (readdirSync(dir).length === 0) rmdirSync(dir);
+    }
+  }
+  return { prepare, cleanInputs, missing, acceptOutput };
+}
+
+// The second graph runs in a separate process after the refresh has removed
+// its read-only inputs. Restore missing non-due inputs for that graph only.
+// Never repair a selected producer from a release, even if it left no file.
+export async function withWarehouseRebuildInputs(root, registry, receipt, steps, run, spawn = spawnSync) {
+  const artifacts = new Map(registry.first_class_artifacts.map((artifact) => [artifact.id, artifact]));
+  const blockers = warehouseRebuildBlockers(registry, receipt, steps);
+  const attempted = new Set(receipt.commands
+    .filter((row) => row.kind === "acquisition" || row.kind === "owning-builder")
+    .map((row) => row.command[1]));
+  const { prepare, cleanInputs, missing } = warehouseInputs(root, artifacts, ([, tool, ...args]) =>
+    spawn(process.execPath, [join(root, tool), ...args], { cwd: root, stdio: "inherit", timeout: resolveStepTimeoutMs(), killSignal: "SIGKILL" }));
+  try {
+    for (const step of steps) {
+      if (blockers.has(step.id)) continue;
+      const inputs = [step.command[0], ...(step.covers || [])].flatMap((tool) => WAREHOUSE_COMMAND_INPUTS.get(tool) || []);
+      for (const id of new Set(inputs.filter((id) => PROCUREMENT_INPUTS.includes(id)))) {
+        const producer = id === SPINE ? CHECKBOOK : artifacts.get(id)?.builder_command[1];
+        const available = attempted.has(producer) ? !missing(id) : prepare(id, (_command, status, code, details) => {
+          if (status === "failed") console.error(`Cannot prepare ${id}: ${details.reason || code}`);
+        });
+        if (!available) {
+          blockers.set(step.id, id);
+          break;
+        }
+      }
+    }
+    return await run(blockers);
+  } finally {
+    cleanInputs();
+  }
 }
 
 export function runRefreshCommands(registry, options = {}) {
@@ -827,10 +948,16 @@ export function runRefreshCommands(registry, options = {}) {
   }
 
   const outcomes = new Map();
-  const prepared = new Map();
   const visiting = new Set();
-  const temporaryFiles = new Set();
-  const temporaryDirs = new Set();
+  const { prepare, cleanInputs, acceptOutput } = warehouseInputs(root, artifactsById, spawnStep);
+  // Several artifacts share this acquisition, including when registered
+  // contracts are not due. It is the only writer of the spine in this graph.
+  const checkbookKey = [...steps.keys()].find((key) => steps.get(key).command[1] === CHECKBOOK);
+  // The resident snapshot can also select the awards builder independently.
+  const awards = artifactsById.get("ocp-awards");
+  if (rail === "all" && awards && steps.has(commandKey(awards.builder_command))) {
+    runnableById.set(awards.id, awards);
+  }
   function inputBlocker(command, consumers, declaredIds = []) {
     const warehouseIds = rail === "all" ? WAREHOUSE_COMMAND_INPUTS.get(command[1]) || [] : [];
     for (const id of new Set([...declaredIds, ...warehouseIds])) {
@@ -843,30 +970,11 @@ export function runRefreshCommands(registry, options = {}) {
         }
         continue;
       }
-      const pin = warehouseIds.includes(id) && WAREHOUSE_PINNED_INPUTS.get(id);
-      if (!pin) continue;
-      if (!prepared.has(id)) {
-        const [pinPath, receiptPath, tool, datasetId] = pin;
-        const prepareCommand = ["node", tool, "--disposable-tree", "--dataset", datasetId];
-        let result;
-        try {
-          if (!needsWarehousePin(root, artifactsById.get(id), pinPath, datasetId)) {
-            prepared.set(id, true);
-            continue;
-          }
-          result = prepareWarehousePin(root, prepareCommand, pinPath, receiptPath, spawnStep, temporaryFiles, temporaryDirs);
-        } catch (error) {
-          result = { exitCode: null, reason: error.message };
-        }
-        const success = result.exitCode === 0;
-        prepared.set(id, success);
-        record("pinned-input", prepareCommand, consumers, success ? "succeeded" : "failed", result.exitCode, {
-          input_id: id,
-          ...(result.reason ? { reason: result.reason } : {}),
-          ...(result.releases?.length ? { input_releases: result.releases } : {}),
-        });
+      if (!warehouseIds.includes(id) || !WAREHOUSE_PINNED_INPUTS.has(id)) continue;
+      if (id === SPINE && checkbookKey && command[1] !== CHECKBOOK) {
+        if (executeStep(checkbookKey) !== "succeeded") return id;
       }
-      if (!prepared.get(id)) return id;
+      if (!prepare(id, (cmd, status, code, extra) => record("pinned-input", cmd, consumers, status, code, extra))) return id;
     }
     return null;
   }
@@ -891,7 +999,16 @@ export function runRefreshCommands(registry, options = {}) {
     } else {
       const result = spawnStep(command);
       status = result?.error || result?.status !== 0 ? "failed" : "succeeded";
-      record(kind, command, consumers, status, result?.status ?? null, { reason: result?.reason });
+      let reason = result?.reason;
+      if (rail === "all" && status === "succeeded") {
+        try {
+          acceptOutput(command);
+        } catch (error) {
+          status = "failed";
+          reason = error.message;
+        }
+      }
+      record(kind, command, consumers, status, result?.status ?? null, { reason });
     }
     visiting.delete(key);
     outcomes.set(key, status);
@@ -949,15 +1066,7 @@ export function runRefreshCommands(registry, options = {}) {
       record("dependent-materializer", command, consumers, status, result?.status ?? null, { reason: result?.reason });
     }
   } finally {
-    // These bytes are read inputs only. Remove them before the operator runner
-    // enumerates publishable outputs, including when a consumer failed.
-    for (const path of temporaryFiles) {
-      // determinism-lint: allow write refresh cleanup removes staged inputs before publication
-      if (existsSync(path)) unlinkSync(path);
-    }
-    for (const dir of temporaryDirs) {
-      if (readdirSync(dir).length === 0) rmdirSync(dir);
-    }
+    cleanInputs();
   }
   const requiredPaths = new Set(selected
     .filter((artifact) => artifact.hosted_refresh_required === true)
