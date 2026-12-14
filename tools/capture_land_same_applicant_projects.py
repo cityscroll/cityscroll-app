@@ -174,7 +174,7 @@ class StaticServer:
 
 def install_routes(page: Page, *, block_projects: bool = False) -> None:
     """No publisher, no worker. Optionally starve the bounded project snapshot."""
-    page.route("https://**", lambda route: route.abort())
+    page.context.route("https://*/**", lambda route: route.abort())
     page.route("http://**/*", lambda route: route.continue_())
     if block_projects:
         # Starve every input the bounded project corpus is merged from, so the

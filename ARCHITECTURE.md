@@ -2,6 +2,12 @@
 
 Use this folio when changing the civic engine. Revise the relevant passage when a rule changes. Keep the reason someone might otherwise forget and link the implementation or check that settles the question. The [detailed architecture](https://github.com/cityscroll/cityscroll-app/blob/main/docs/architecture.md) owns the invariants. The decision records linked below preserve the original evidence and alternatives.
 
+## Which Land checks need production?
+
+Exercise data transformations against pinned releases. Run browser interactions against the local site with explicit fixtures and deny other origins, since opening a list also starts outcome prefetches. The [functional runner](test/functional/run.sh) leaves `*_live.py` to deployment workflows when serving on loopback. Label live Land checks with `CityScrollSmoke` for attribution and permit one outcome read per Worker host for the asserted project. The label grants no privileges. [Browser policy](test/functional/land_network.py) · [Network check](test/functional/40_land_map_activation.py)
+
+Reflectionbot shares a per-location allowance across Near You and Following so changing filters cannot multiply its budget. Reject excess requests before document work. [Worker check](worker/test/reflectionbot.test.mjs)
+
 ## Where should a new read get its data?
 
 Build the resident answer from a CityScroll-owned snapshot. Use DuckDB and Parquet for bulk joins, KV for a bounded prepared answer, and D1 for durable records and queries. This keeps publisher outages off the normal read path. Publish the payload before promoting the key that readers follow, so a failed write leaves a usable version. Check departures against the [resident-read policy](https://github.com/cityscroll/cityscroll-app/blob/main/architecture/resident-read-policy.json). [Delivery model](https://github.com/cityscroll/cityscroll-app/blob/main/docs/adr/static-first.md) · [Warehouse](https://github.com/cityscroll/cityscroll-app/blob/main/docs/adr/duckdb-parquet.md) · [Storage choice](https://github.com/cityscroll/cityscroll-app/blob/main/docs/adr/kv-vs-d1-search.md) · [Publication order](https://github.com/cityscroll/cityscroll-app/blob/main/docs/adr/route-read-model-kv-publish.md).

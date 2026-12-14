@@ -36,6 +36,8 @@ from pathlib import Path
 
 from playwright.sync_api import Route, sync_playwright
 
+from land_network import isolate_land_page
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "test" / "functional" / "assets"))
 from a11y_gate import failing_violations  # noqa: E402
@@ -74,7 +76,7 @@ def install_routes(page, *, projection_route=None, block_leaflet=False, delay_ti
         "https://data.cityofnewyork.us/**",
         lambda route: route.fulfill(status=200, content_type="application/json", body="[]"),
     )
-    page.route("https://**", lambda route: route.abort())
+    isolate_land_page(page, BASE)
 
 
 def new_page(browser, *, width: int = 1440, height: int = 900, **route_kwargs):

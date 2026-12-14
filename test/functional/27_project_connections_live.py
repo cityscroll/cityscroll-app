@@ -8,6 +8,8 @@ import os
 
 from playwright.sync_api import sync_playwright
 
+from land_network import live_land_page
+
 
 BASE = os.environ.get("CROL_BASE", "https://cityscroll.org/").rstrip("/") + "/"
 PROJECT_ID = os.environ.get("CROL_PROJECT_CONNECTIONS_ID", "2024Q0135")
@@ -16,7 +18,7 @@ PROJECT_ID = os.environ.get("CROL_PROJECT_CONNECTIONS_ID", "2024Q0135")
 def main() -> None:
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True)
-        page = browser.new_page(viewport={"width": 1280, "height": 960})
+        page = live_land_page(browser, "project-connections", project_id=PROJECT_ID, viewport={"width": 1280, "height": 960})
         api_origin = os.environ.get("CROL_API_ORIGIN")
         if api_origin:
             page.add_init_script(
@@ -69,7 +71,7 @@ def main() -> None:
             if PROJECT_ID == "2024Q0135" and "EDC - Economic Development Corporation for NYC (organization)" not in text:
                 raise AssertionError(f"unresolved applicant was not labeled as an organization: {text}")
             print(f"project-connections browser smoke OK state=available groups={groups} ids={sorted(actual_groups)}")
-            pivot_page = browser.new_page()
+            pivot_page = live_land_page(browser, "project-pivot")
             for link in available.locator('a[href^="/agencies/"]').all():
                 href = link.get_attribute("href")
                 if not href:

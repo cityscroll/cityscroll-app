@@ -19,6 +19,8 @@ import os
 
 from playwright.sync_api import sync_playwright
 
+from land_network import isolate_land_page
+
 BASE = os.environ.get("CROL_BASE", "http://127.0.0.1:8000/").rstrip("/")
 LIST_ROUTE = "/browse/zoning/?boro=Queens&stage=public_review"
 PROJECTION = "data/land_project_map_points.json"
@@ -85,6 +87,7 @@ def observe(page) -> dict:
 
 def new_page(browser, *, block: tuple[str, ...] = ()):
     page = browser.new_page(viewport={"width": 1440, "height": 900})
+    isolate_land_page(page, BASE)
     page.add_init_script(FIRST_PAINT_PROBE)
     for marker in block:
         page.route(f"**/*{marker}*", lambda route: route.abort("failed"))
@@ -194,9 +197,29 @@ def check_blocked_projection_keeps_the_list(browser, expected: dict) -> None:
     page.close()
 
 
+def check_network_boundary(browser) -> None:
+    page = browser.new_page()
+    # This last-resort fixture catches any escaped request without touching a real host.
+    escaped = []
+    url = "https://worker.invalid/zap-outcomes?id=example"
+
+    def trap(route):
+        escaped.append(route.request.url)
+        route.fulfill(body="escaped")
+
+    page.context.route("**/*", trap)
+    isolate_land_page(page, BASE)
+    probe = "url => fetch(url, {mode:'no-cors'}).then(() => true, () => false)"
+    assert not page.evaluate(probe, url) and not escaped, "unmocked outcome read escaped"
+    page.route(url, lambda route: route.fulfill(body="fixture"))
+    assert page.evaluate(probe, url) and not escaped, "explicit fixture was blocked"
+    page.close()
+
+
 def main() -> None:
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True)
+        check_network_boundary(browser)
         check_first_paint_is_map_free(browser)
         check_list_paints_with_maps_blocked(browser)
         activated = check_activation_requests_only_approved_map_artifacts(browser)

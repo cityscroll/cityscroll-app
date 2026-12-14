@@ -204,7 +204,7 @@ def install_routes(page: Page, base_url: str) -> None:
         query = parse_qs(urlparse(route.request.url).query).get("q", [""])[0].lower()
         json_response(route, search_fixtures.candidate_response(query))
 
-    page.route("https://**", lambda route: route.abort())
+    page.context.route("https://*/**", lambda route: route.abort())
     page.route("https://data.cityofnewyork.us/**", lambda route: route.fulfill(
         status=200, content_type="application/json", body="[]"))
     for origin in ("https://api.cityscroll.org", "https://cityscroll-worker.crol-worker.workers.dev"):

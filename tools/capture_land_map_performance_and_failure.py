@@ -93,7 +93,7 @@ def install_routes(page: Page, base_url: str, *, projection_route=None) -> None:
         "https://data.cityofnewyork.us/**",
         lambda route: route.fulfill(status=200, content_type="application/json", body="[]"),
     )
-    page.route("https://**", lambda route: route.abort())
+    page.context.route("https://*/**", lambda route: route.abort())
 
 
 def record_requests(page: Page) -> list[dict]:

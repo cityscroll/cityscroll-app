@@ -516,6 +516,18 @@ const worker = {
       return handleCostControlProbe(request, env);
     }
     if (MIRROR_HOSTS.has(hostname)) {
+      // Keep the key independent of query variants and the crawler's IP pool.
+      if (env.REFLECTIONBOT_LIMIT && (request.method === "GET" || request.method === "HEAD")
+          && /^\/(near-you|following)\/?$/.test(pathname)
+          && /\bReflectionbot\b/i.test(request.headers.get("User-Agent") || "")) {
+        const { success } = await env.REFLECTIONBOT_LIMIT.limit({ key: "reflectionbot" });
+        if (!success) {
+          return new Response(null, {
+            status: 429,
+            headers: { "Retry-After": "60", "Cache-Control": "no-store" },
+          });
+        }
+      }
       const nearYouDocument = isNearYouDocumentPath(pathname);
       const followingDocument = pathname === "/following" || pathname === "/following/" || pathname === "/following/personal";
       // Site root `/` and `/near-you` share the local discovery shell; deferred

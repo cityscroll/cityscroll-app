@@ -184,7 +184,7 @@ def json_response(route, payload: object, status: int = 200) -> None:
 
 
 def install_routes(page, *, warm_phase: str) -> None:
-    page.route("https://**", lambda route: route.abort())
+    page.context.route("https://*/**", lambda route: route.abort())
     page.route(
         "**/data/land_project_catalog.json*",
         lambda route: json_response(route, {"projects": [ROW], "source_dates": {"warehouse_materialized_at": NOW}}),

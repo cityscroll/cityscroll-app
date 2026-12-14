@@ -10,6 +10,8 @@ import time
 from urllib.parse import urlparse, parse_qs
 from playwright.sync_api import sync_playwright
 
+from land_network import live_land_page
+
 base = os.environ.get("CROL_BASE", "https://cityscroll.org").rstrip("/")
 
 
@@ -34,7 +36,7 @@ def renderer_tile_requests(page, route):
 
 with sync_playwright() as p:
     browser = p.chromium.launch()
-    page = browser.new_page(viewport={"width": 1440, "height": 1000})
+    page = live_land_page(browser, "carto-tiles", viewport={"width": 1440, "height": 1000})
     near_you_tiles = renderer_tile_requests(page, "/near-you/")
     result = page.evaluate("""async () => {
       const m = await import('/carto_basemap.mjs');
@@ -57,7 +59,7 @@ with sync_playwright() as p:
         page.screenshot(path=os.environ["CARTO_SCREENSHOT"], full_page=False)
     page.close()
 
-    land_page = browser.new_page(viewport={"width": 1440, "height": 1000})
+    land_page = live_land_page(browser, "carto-tiles", viewport={"width": 1440, "height": 1000})
     land_tiles = renderer_tile_requests(land_page, "/browse/zoning/#land/2026R0127")
     land_page.close()
     browser.close()

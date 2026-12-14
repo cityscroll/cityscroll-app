@@ -216,7 +216,7 @@ def install_routes(page: Page, fixture: dict[str, Any], unexpected: list[str]) -
         unexpected.append(route.request.url)
         route.abort()
 
-    page.route("https://**", reject_unknown)
+    page.context.route("https://*/**", reject_unknown)
 
 
 def install_observers(page: Page) -> None:
