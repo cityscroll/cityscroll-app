@@ -8,11 +8,13 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { CONTRACTS_AWARDS_PIN as DEFAULT_PIN, CONTRACTS_AWARDS_RECEIPT as DEFAULT_RECEIPT } from "./lib/release_input_paths.mjs";
+
+export { DEFAULT_PIN, DEFAULT_RECEIPT };
+
 export const PIN_SCHEMA = "cityscroll.contracts_awards_release_pin.v1";
 export const RECEIPT_SCHEMA = "cityscroll.contracts_awards_release_input_receipt.v1";
-export const DEFAULT_PIN = "ops/first-class-refresh/contracts-awards-release-pin.json";
 export const BASELINE_DIR = ".artifacts/contracts-awards-release-baseline";
-export const DEFAULT_RECEIPT = ".artifacts/contracts-awards-release-input-receipt.json";
 const FIXTURE_ROOT = "test/fixtures/contracts-awards";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 

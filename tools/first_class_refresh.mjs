@@ -12,8 +12,12 @@ import { PAYMENT_ANALYTICAL_PROJECTION_URL } from "../site/analytical_payment_pr
 import { PERFORMANCE_EVIDENCE_ANALYTICAL_PROJECTION_URL } from "../site/analytical_performance_evidence.mjs";
 import { readSharedMeetingReadModelDocument } from "./lib/shared_meeting_read_model_io.mjs";
 
-import { DEFAULT_PIN as CONTRACTS_AWARDS_PIN, DEFAULT_RECEIPT as CONTRACTS_AWARDS_RECEIPT } from "./hydrate_contracts_awards_release.mjs";
-import { DEFAULT_PIN as LOOKUP_TAIL_PIN, DEFAULT_RECEIPT as LOOKUP_TAIL_RECEIPT } from "./hydrate_lookup_tail_release.mjs";
+import {
+  CONTRACTS_AWARDS_PIN,
+  CONTRACTS_AWARDS_RECEIPT,
+  LOOKUP_TAIL_PIN,
+  LOOKUP_TAIL_RECEIPT,
+} from "./lib/release_input_paths.mjs";
 import { withTempDirSync } from "./lib/with_temp_dir.mjs";
 
 export const FIRST_CLASS_REPORT_SCHEMA = "cityscroll.first_class_freshness_report.v1";
@@ -709,6 +713,7 @@ function prepareWarehousePin(root, command, pinPath, receiptPath, spawnStep, tem
     for (const file of files) {
       const dest = join(root, relative(scratch, file));
       if (existsSync(dest)) continue;
+      // determinism-lint: allow write only the refresh runner stages pinned inputs for its consumers
       const createdDir = mkdirSync(dirname(dest), { recursive: true });
       if (createdDir) {
         for (let dir = dirname(dest); dir !== dirname(createdDir); dir = dirname(dir)) temporaryDirs.add(dir);
@@ -916,6 +921,7 @@ export function runRefreshCommands(registry, options = {}) {
     // These bytes are read inputs only. Remove them before the operator runner
     // enumerates publishable outputs, including when a consumer failed.
     for (const path of temporaryFiles) {
+      // determinism-lint: allow write refresh cleanup removes staged inputs before publication
       if (existsSync(path)) unlinkSync(path);
     }
     for (const dir of temporaryDirs) {

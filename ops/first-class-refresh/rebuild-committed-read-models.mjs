@@ -34,8 +34,6 @@ import { dirname, join, resolve } from "node:path";
 import { spawn, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
-import { warehouseRebuildBlockers } from "../../tools/first_class_refresh.mjs";
-
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const ROOT = resolve(HERE, "../..");
 export const REGISTRY_PATH = join(HERE, "committed-read-models.json");
@@ -678,11 +676,14 @@ async function main(argv) {
   const concurrency = parseConcurrency(argv, env);
   const skipCaptures = argv.includes("--skip-captures") || env.CITYSCROLL_SKIP_VISUAL_CAPTURES === "1";
   const refreshReceiptIndex = argv.indexOf("--warehouse-refresh-receipt");
-  const inputBlockers = refreshReceiptIndex < 0 ? new Map() : warehouseRebuildBlockers(
-    sourceContracts,
-    JSON.parse(readFileSync(resolve(ROOT, argv[refreshReceiptIndex + 1]), "utf8")),
-    registry.rebuild_sequence,
-  );
+  let inputBlockers = new Map();
+  if (refreshReceiptIndex >= 0) {
+    // The sparse R2 audit imports registry helpers from this file without any
+    // of the materialized site data that the refresh tool loads.
+    const { warehouseRebuildBlockers } = await import("../../tools/first_class_refresh.mjs");
+    const refreshReceipt = JSON.parse(readFileSync(resolve(ROOT, argv[refreshReceiptIndex + 1]), "utf8"));
+    inputBlockers = warehouseRebuildBlockers(sourceContracts, refreshReceipt, registry.rebuild_sequence);
+  }
   let receipt = null;
   if (!argv.includes("--verify-only")) receipt = await runSequence(registry, ROOT, env, { concurrency, skipCaptures, inputBlockers });
   if (!argv.includes("--rebuild-only")) {

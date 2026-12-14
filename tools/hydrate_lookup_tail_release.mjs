@@ -8,11 +8,13 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { LOOKUP_TAIL_PIN as DEFAULT_PIN, LOOKUP_TAIL_RECEIPT as DEFAULT_RECEIPT } from "./lib/release_input_paths.mjs";
+
+export { DEFAULT_PIN, DEFAULT_RECEIPT };
+
 export const PIN_SCHEMA = "cityscroll.lookup_tail_release_pin.v1";
 export const RECEIPT_SCHEMA = "cityscroll.lookup_tail_release_input_receipt.v1";
-export const DEFAULT_PIN = "ops/first-class-refresh/lookup-tail-release-pin.json";
 export const BASELINE_DIR = ".artifacts/lookup-tail-release-baseline";
-export const DEFAULT_RECEIPT = ".artifacts/lookup-tail-release-input-receipt.json";
 const FIXTURE_ROOT = "test/fixtures/lookup-tail";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 

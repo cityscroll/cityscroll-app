@@ -555,19 +555,23 @@ assert.equal(count, (shared.meetings || []).length);
   });
 });
 
-test("mention-only governed paths stay unscanned (first_class_refresh fixture)", () => {
-  // Lists governed paths in a string array and loads only an ungoverned one.
-  const discovered = discoverGovernedTestFiles(POLICY);
-  assert.equal(
-    discovered.some((t) => t.relative === "test/first_class_refresh.test.mjs"),
-    false,
-    "first_class_refresh.test.mjs must stay unscanned: it mentions governed paths without loading them",
-  );
-  // Positive control: a real helper load of the same artifact is discovered.
-  assert.ok(
-    discovered.some((t) => t.relative === "test/district_activity_membership_role.test.mjs"),
-    "district_activity_membership_role.test.mjs must be discovered via loadJsonFile helper",
-  );
+test("mention-only governed paths stay unscanned", async () => {
+  await withTempDir("refresh-exact-count-mentions", async (root) => {
+    const helper = `
+      import { readFileSync } from "node:fs";
+      const loadJsonFile = (path) => JSON.parse(readFileSync(path, "utf8"));
+    `;
+    writeTree(root, {
+      "test/mentions.test.mjs": `${helper}
+        const expectedPaths = ["site/data/shared_meeting_read_model.json"];
+        const contracts = loadJsonFile("site/data/source_contracts.json");
+      `,
+      "test/loads.test.mjs": `${helper}
+        const document = loadJsonFile("site/data/shared_meeting_read_model.json");
+      `,
+    });
+    assert.deepEqual(discoverGovernedTestFiles(POLICY, root).map(({ relative }) => relative), ["test/loads.test.mjs"]);
+  });
 });
 
 test("widened discovery scans more than the prior direct-load set and stays clean or reports", () => {
