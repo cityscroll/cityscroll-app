@@ -13,17 +13,26 @@
   "selectionMethods": [],
   "landProjects": [
     {
-      "project_id": "2024Q0135",
-      "project_name": "Willets Point Phase II Mapping Actions",
-      "primary_applicant": "EDC - Economic Development Corporation for NYC",
-      "public_status": "Completed",
+      "project_id": "2026Q9999",
+      "project_name": "Example Street Rezoning",
+      "primary_applicant": "Example Applicant",
+      "public_status": "In Public Review",
       "project_status": "Active",
       "borough": "Queens",
       "community_district": "Q07",
-      "actions": "MM",
+      "actions": "ZM",
       "mih_flag": "false",
-      "current_milestone": "MM - Final Letter Sent",
-      "ulurp_numbers": "240058MMQ"
+      "current_milestone": "ZM - Community Board Review",
+      "ulurp_numbers": "260999ZMQ",
+      "ulurp_non": "ULURP"
     }
-  ]
+  ],
+  "landOutcome": {
+    "project_id": "2026Q9999",
+    "generated_at": "2026-08-05T00:00:00.000Z",
+    "snapshot_state": "present",
+    "public_status": "In Public Review",
+    "join": { "matched": true, "method": "exact_project_id" },
+    "filled": true
+  }
 }
