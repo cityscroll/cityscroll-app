@@ -22,6 +22,9 @@ import {
 import { buildAnalyticalProjectionShardArtifacts } from "../site/analytical_projection_shards.mjs";
 import { shardNamesOnDisk } from "./lib/generated_artifact_check_receipt.mjs";
 import { readAnalyticalProjectionDocument } from "./lib/analytical_projection_io.mjs";
+import { readProcurementBrowsePopulation } from "./lib/procurement_browse_population_io.mjs";
+import { procurementBrowsePopulationShardPaths } from "../site/procurement_browse_population_shards.mjs";
+import { MTA_SOURCE_PATH, SPINE_SOURCE_PATH } from "./lib/procurement_index_coherence.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DEFAULT_INPUT = join(ROOT, "warehouse/raw/checkbook-contracts/normalized.json");
@@ -31,7 +34,6 @@ const DEFAULT_FIXTURE = join(ROOT, "warehouse/fixtures/checkbook-contracts/colle
 const DEFAULT_SOURCE_RECEIPT = join(ROOT, "warehouse/receipts/proof/checkbook_contracts_population_latest.json");
 const DEFAULT_CITY_RECORD_INPUT = join(ROOT, "site/data/ocp_awards_warehouse_lookup.json");
 const DEFAULT_PIN_SOURCE = join(ROOT, "site/data/procurement_browse_rows.json");
-import { readProcurementBrowsePopulation } from "./lib/procurement_browse_population_io.mjs";
 
 function readJson(path) {
   return JSON.parse(readFileSync(path, "utf8"));
@@ -122,9 +124,28 @@ function rowsFromDocument(path) {
   return Array.isArray(value) ? value : Array.isArray(value.rows) ? value.rows : [];
 }
 
-function exactContractPins(path) {
+// A clean warehouse checkout has the Browse index but none of its retired
+// population shards. The final model needs this projection, so derive just
+// the Browse rows in memory from the source materializations first. Never
+// mix a partial shard set, or substitute a different explicit input.
+async function pinRows(args) {
+  if (!args.fixture && args.input === DEFAULT_INPUT && args.pinSource === DEFAULT_PIN_SOURCE && existsSync(DEFAULT_PIN_SOURCE)) {
+    const shards = procurementBrowsePopulationShardPaths(readJson(DEFAULT_PIN_SOURCE));
+    if (shards.length && shards.every((path) => !existsSync(join(dirname(DEFAULT_PIN_SOURCE), path)))) {
+      const { buildProcurementArtifacts } = await import("./build_shared_procurement_read_model.mjs");
+      const { browse } = buildProcurementArtifacts(
+        readJson(join(ROOT, SPINE_SOURCE_PATH)), readJson(args.cityRecordInput),
+        { mtaSources: readJson(join(ROOT, MTA_SOURCE_PATH)) },
+      );
+      return { rows: browse.rows, source: "Browse rows derived from procurement sources before projection" };
+    }
+  }
+  return { rows: rowsFromDocument(args.pinSource), source: sourcePathLabel(args.pinSource) };
+}
+
+function exactContractPins(rows) {
   const byId = new Map();
-  for (const row of rowsFromDocument(path)) {
+  for (const row of rows) {
     const id = String(row?.prime_contract_id || row?.contract_id || row?.id || "").trim();
     const pin = String(row?.pin || row?.prime_contract_pin || "").trim();
     if (id && pin && !byId.has(id)) byId.set(id, pin);
@@ -185,9 +206,10 @@ function measureDateRetention(sourceRowList, projectionRows) {
   return { source_dated_contract_count: sourceDated, lost_contract_count: lost };
 }
 
-function build(args) {
+async function build(args) {
   const raw = sourceRows(args);
-  const pinByContractId = exactContractPins(args.pinSource);
+  const pins = await pinRows(args);
+  const pinByContractId = exactContractPins(pins.rows);
   const rawPinIds = new Set(raw
     .filter((row) => row?.pin || row?.prime_contract_pin)
     .map((row) => String(row?.prime_contract_id || row?.contract_id || row?.id || "").trim())
@@ -242,7 +264,7 @@ function build(args) {
       join: "existing exact normalized Checkbook PIN ↔ City Record award PIN overlap",
       city_record_input: sourcePathLabel(args.cityRecordInput),
       pin_enrichment: recoveredPinCount ? {
-        source: sourcePathLabel(args.pinSource),
+        source: pins.source,
         join: "exact prime_contract_id only; used only to recover an omitted PIN field",
         recovered_contract_pins: recoveredPinCount,
       } : null,
@@ -347,6 +369,6 @@ if (args.help) {
 } else if (args.check) {
   check(args);
 } else {
-  const { payload } = build(args);
+  const { payload } = await build(args);
   console.log(`wrote analytics projection: population=${payload.rows.length} output=${args.output}`);
 }
