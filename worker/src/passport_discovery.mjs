@@ -1,4 +1,4 @@
-// Read-only discovery of released PASSPort requests that do not join a City Record notice.
+// Discovery of released PASSPort requests, with opt-in City Record PIN overlap flags.
 // Rows come from the daily D1 materialization. This module does not read the publisher.
 
 import { parseDeadlineValue } from "../../site/procurement_deadline_projection.mjs";
@@ -20,6 +20,7 @@ export const PASSPORT_DISCOVERY_ROW_BUDGET = 2000;
 export const PASSPORT_DISCOVERY_BYTE_BUDGET = 48 * 1024;
 
 const NYC_TZ = "America/New_York";
+const ROUNDS_MODE = "rounds";
 const EXCLUDED_KEYS = [
   "planned",
   "expired",
@@ -199,12 +200,13 @@ function requestKind(method) {
   return null;
 }
 
-function encodeCursor(item) {
+function encodeCursor(item, includeRounds) {
   const json = JSON.stringify({
     d: item.dueMs,
     r: item.releaseMs,
     e: item.epin,
     f: item.rfpId,
+    ...(includeRounds ? { mode: ROUNDS_MODE } : {}),
   });
   const bytes = new TextEncoder().encode(json);
   let binary = "";
@@ -212,7 +214,7 @@ function encodeCursor(item) {
   return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
 }
 
-function decodeCursor(value) {
+function decodeCursor(value, includeRounds) {
   if (value == null || value === "") return { ok: true, cursor: null };
   try {
     const text = String(value);
@@ -229,6 +231,7 @@ function decodeCursor(value) {
       || typeof parsed.r !== "number"
       || typeof parsed.e !== "string"
       || typeof parsed.f !== "string"
+      || (includeRounds ? parsed.mode !== ROUNDS_MODE : Object.hasOwn(parsed, "mode"))
     ) {
       return { ok: false };
     }
@@ -254,7 +257,7 @@ function byteLength(value) {
   return new TextEncoder().encode(JSON.stringify(value)).length;
 }
 
-function projectRequest(item) {
+function projectRequest(item, includeRounds) {
   const official = passportPublicOfficialSource("rfx", { rfp_id: item.rfpId });
   return {
     id: item.id,
@@ -273,6 +276,7 @@ function projectRequest(item) {
       href: official.href,
       label: official.label,
     },
+    ...(includeRounds ? { notice_pin_match: item.noticePinMatch } : {}),
   };
 }
 
@@ -286,14 +290,15 @@ function matchedEpins(rows, notices) {
   return matched;
 }
 
-function classifyRow(row, matched, nowMs) {
+function classifyRow(row, matched, nowMs, includeRounds) {
   const epin = String(row.epin || "").trim();
   const rfpId = String(row.rfp_id || "").trim();
   const method = String(row.procurement_method || "").trim();
   const status = String(row.rfx_status || "").trim();
   const statusKey = status.toLowerCase();
   if (!epin || !rfpId || !method) return "partial";
-  if (matched.has(normId(epin))) return "matched_notice";
+  const noticePinMatch = matched.has(normId(epin));
+  if (noticePinMatch && !includeRounds) return "matched_notice";
   if (/restricted/i.test(status) || /restricted/i.test(method)) return "restricted";
   const releaseMs = instantFor(row.release_date, "release");
   const dueMs = instantFor(row.due_date, "due");
@@ -306,6 +311,7 @@ function classifyRow(row, matched, nowMs) {
   if (!kind) return "unclassified";
   return {
     kind,
+    noticePinMatch,
     dueMs,
     releaseMs,
     epin,
@@ -341,7 +347,8 @@ export function buildPassportDiscovery(input = {}) {
   const now = asDate(input.now);
   const limit = input.limit == null ? PASSPORT_DISCOVERY_PAGE_DEFAULT : input.limit;
   if (!validLimit(limit)) return { ok: false, error: "invalid_limit" };
-  const decoded = decodeCursor(input.cursor);
+  const includeRounds = input.includeRounds === true;
+  const decoded = decodeCursor(input.cursor, includeRounds);
   if (!decoded.ok) return { ok: false, error: "invalid_cursor" };
   const byteBudget = input.byteBudget ?? PASSPORT_DISCOVERY_BYTE_BUDGET;
   const rowBudget = input.rowBudget ?? PASSPORT_DISCOVERY_ROW_BUDGET;
@@ -380,7 +387,7 @@ export function buildPassportDiscovery(input = {}) {
   const matched = matchedEpins(scan, input.notices || []);
   const confirmed = [];
   for (const row of scan) {
-    const outcome = classifyRow(row, matched, now.getTime());
+    const outcome = classifyRow(row, matched, now.getTime(), includeRounds);
     if (typeof outcome === "string") excluded[outcome] += 1;
     else confirmed.push(outcome);
   }
@@ -408,21 +415,21 @@ export function buildPassportDiscovery(input = {}) {
       excluded,
       omitted: omittedCount,
       limit,
-      requests: items.map(projectRequest),
+      requests: items.map((item) => projectRequest(item, includeRounds)),
       nextCursor,
     });
   };
   const cursorAfter = (items) => {
     if (!items.length) return null;
     const last = items[items.length - 1];
-    return remaining.some((item) => compareItems(item, last) > 0) ? encodeCursor(last) : null;
+    return remaining.some((item) => compareItems(item, last) > 0) ? encodeCursor(last, includeRounds) : null;
   };
   while (chosen.length && byteLength(finish(chosen, cursorAfter(chosen), omitted)) > byteBudget) {
     chosen.pop();
     omitted += 1;
   }
   if (!chosen.length && window.length) {
-    const skipped = finish([], encodeCursor(window[0]), 1);
+    const skipped = finish([], encodeCursor(window[0], includeRounds), 1);
     if (byteLength(skipped) <= byteBudget) return { ok: true, body: skipped };
     return { ok: true, body: finish([], null, 1) };
   }
@@ -433,7 +440,8 @@ export async function readPassportDiscovery(env, opts = {}) {
   const now = asDate(opts.now);
   const limit = opts.limit == null ? PASSPORT_DISCOVERY_PAGE_DEFAULT : opts.limit;
   if (!validLimit(limit)) return { ok: false, error: "invalid_limit" };
-  const decoded = decodeCursor(opts.cursor);
+  const includeRounds = opts.includeRounds === true;
+  const decoded = decodeCursor(opts.cursor, includeRounds);
   if (!decoded.ok) return { ok: false, error: "invalid_cursor" };
   if (!env?.DB) {
     return {
@@ -441,8 +449,9 @@ export async function readPassportDiscovery(env, opts = {}) {
       body: responseBody({ now, status: "unavailable", completed: false, limit }),
     };
   }
-  await ensurePassportSchema(env);
-  const meta = await readPassportIngestMeta(env);
+  // The opt-in observes the materialization without creating or repairing tables.
+  if (!includeRounds) await ensurePassportSchema(env);
+  const meta = await readPassportIngestMeta(env, { ensureSchema: !includeRounds });
   const gate = ingestGate(meta, now);
   if (gate) {
     return { ok: true, body: responseBody({ now, meta, limit, ...gate }) };
@@ -481,6 +490,7 @@ export async function readPassportDiscovery(env, opts = {}) {
     now,
     limit,
     cursor: opts.cursor,
+    includeRounds,
     byteBudget: opts.byteBudget,
     rowBudget,
     releasedUnscanned: Math.max(0, releasedCount - scanned.length),
@@ -515,6 +525,10 @@ export async function handlePassportDiscovery(request, env, opts = {}) {
     });
   }
   const url = new URL(request.url);
+  const include = url.searchParams.getAll("include");
+  if (include.length > 1 || (include.length === 1 && include[0] !== ROUNDS_MODE)) {
+    return jsonResponse({ schema: PASSPORT_DISCOVERY_SCHEMA, error: "invalid_include" }, 400, headers);
+  }
   const rawLimit = url.searchParams.get("limit");
   let limit = opts.limit;
   if (limit == null) {
@@ -533,6 +547,7 @@ export async function handlePassportDiscovery(request, env, opts = {}) {
     now: opts.now,
     limit,
     cursor,
+    includeRounds: include[0] === ROUNDS_MODE,
     byteBudget: opts.byteBudget,
     rowBudget: opts.rowBudget,
   });

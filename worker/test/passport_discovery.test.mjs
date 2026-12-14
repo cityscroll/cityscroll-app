@@ -141,7 +141,7 @@ function discoveryDb({
   return db;
 }
 
-function assertAllowlist(body) {
+function assertAllowlist(body, { rounds = false } = {}) {
   assert.equal(body.schema, PASSPORT_DISCOVERY_SCHEMA);
   assert.equal(body.schema, "cityscroll.passport_discovery.v1");
   assert.deepEqual(Object.keys(body).sort(), [
@@ -162,7 +162,9 @@ function assertAllowlist(body) {
   assert.deepEqual(Object.keys(body.page).sort(), ["limit", "next_cursor", "returned"]);
   assert.equal(body.page.returned, body.requests.length);
   for (const request of body.requests) {
-    assert.deepEqual(Object.keys(request).sort(), REQUEST_KEYS);
+    const keys = rounds ? [...REQUEST_KEYS, "notice_pin_match"].sort() : REQUEST_KEYS;
+    assert.deepEqual(Object.keys(request).sort(), keys);
+    if (rounds) assert.equal(typeof request.notice_pin_match, "boolean");
     assert.deepEqual(Object.keys(request.official_handoff).sort(), ["href", "label"]);
     assert.equal(request.source, "passport_public_rfx");
     assert.match(request.id, /^rfx:/);
@@ -536,6 +538,170 @@ test("missing D1 and a missing notice table stay unavailable without payloads", 
   assert.deepEqual(unread.body.requests, []);
   assert.equal(JSON.stringify(unread.body).includes("Makeup artistry instruction"), false);
   assert.equal(JSON.stringify(unread.body).includes(SECRET_EMAIL), false);
+});
+
+test("round discovery retains individual PIN overlaps and pages by the full round key", async () => {
+  const epin = "EDU26Y1001";
+  const rfx = [
+    row({ epin, rfp_id: "41003", due: "12/21/2026", method: "RFP" }),
+    row({ epin, rfp_id: "41002", method: "RFI" }),
+    row({ epin, rfp_id: "41001", name: "Training services information request", method: "RFI" }),
+    row({ epin, rfp_id: "41004", status: "Withdrawn", method: "RFI" }),
+    row({ epin, rfp_id: "41005", due: "12/11/2026", method: "RFI" }),
+    row({ epin, rfp_id: "41006", due: "unknown", method: "RFI" }),
+    row({ epin, rfp_id: "41007", method: "Restricted RFI" }),
+    row({ epin: "EDU26Y1002", rfp_id: "41008", method: "RFI" }),
+    row({ epin: "EDU26Y1003", rfp_id: "41009", method: "RFI" }),
+  ];
+  const db = discoveryDb({ rfx, notices: [epin] });
+  const get = async (query, opts = {}) => {
+    const response = await handlePassportDiscovery(
+      new Request(`https://api.cityscroll.org/passport-discovery?${query}`),
+      { DB: db },
+      { now: NOW, ...opts },
+    );
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get("cache-control"), "public, max-age=300");
+    return response.json();
+  };
+  const traverse = async () => {
+    const seen = [];
+    let cursor;
+    for (let page = 0; page < 6; page += 1) {
+      const query = new URLSearchParams({ include: "rounds", limit: "1" });
+      if (cursor) query.set("cursor", cursor);
+      const body = await get(query);
+      if (!cursor) assert.equal(body.requests[0]?.id, "rfx:EDU26Y1001:41001");
+      assertAllowlist(body, { rounds: true });
+      assert.deepEqual(body.source, {
+        system: "passport_public_rfx", ingested_at: FRESH, source_timestamp: SOURCE_STAMP,
+      });
+      assert.deepEqual(body.coverage, {
+        status: "complete",
+        completed_ingest: true,
+        stale: false,
+        information_requests: 4,
+        competitive_solicitations: 1,
+        confirmed_open: 5,
+        excluded: {
+          planned: 0, expired: 1, withdrawn: 0, unknown_date: 1, restricted: 1,
+          partial: 0, matched_notice: 0, unclassified: 0, budget: 0,
+        },
+        omitted_over_byte_budget: 0,
+      });
+      seen.push(...body.requests);
+      cursor = body.page.next_cursor;
+      if (!cursor) return seen;
+    }
+    assert.fail("round pagination did not terminate");
+  };
+  const rounds = await traverse();
+  assert.deepEqual(rounds.map(({ id, due, notice_pin_match }) => [id, due, notice_pin_match]), [
+    ["rfx:EDU26Y1001:41001", "2026-12-20", true],
+    ["rfx:EDU26Y1001:41002", "2026-12-20", true],
+    ["rfx:EDU26Y1002:41008", "2026-12-20", false],
+    ["rfx:EDU26Y1003:41009", "2026-12-20", false],
+    ["rfx:EDU26Y1001:41003", "2026-12-21", true],
+  ]);
+  assert.deepEqual(rounds[0], {
+    id: "rfx:EDU26Y1001:41001",
+    type: "information_request",
+    source: "passport_public_rfx",
+    rfp_id: "41001",
+    epin,
+    name: "Training services information request",
+    agency: "Department of Education",
+    category: "Educational Services",
+    method: "RFI",
+    state: "Released",
+    release: "2026-12-01",
+    due: "2026-12-20",
+    official_handoff: {
+      href: "https://passport.cityofnewyork.us/page.aspx/en/bpm/process_manage_extranet/41001",
+      label: "PASSPort solicitation",
+    },
+    notice_pin_match: true,
+  });
+  assert.deepEqual(await traverse(), rounds);
+  assert.equal(db.queries.length, 10 * 4);
+  assert.ok(db.queries.every((sql) => /^SELECT\b/.test(sql)));
+
+  const firstDefault = await get("limit=1");
+  assertAllowlist(firstDefault);
+  const { notice_pin_match: overlap, ...unmatched } = rounds[2];
+  assert.equal(overlap, false);
+  assert.deepEqual(firstDefault.requests, [unmatched]);
+  assert.equal(firstDefault.coverage.excluded.matched_notice, 6);
+  const legacyCursor = Buffer.from(JSON.stringify({
+    d: Date.parse("2026-12-21T04:59:59.999Z"),
+    r: Date.parse("2026-12-01T05:00:00.000Z"),
+    e: "EDU26Y1002",
+    f: "41008",
+  })).toString("base64url");
+  assert.deepEqual(firstDefault.page, { limit: 1, returned: 1, next_cursor: legacyCursor });
+  const nextDefault = await get(`limit=1&cursor=${legacyCursor}`);
+  assertAllowlist(nextDefault);
+  assert.deepEqual(nextDefault.page, { limit: 1, returned: 1, next_cursor: null });
+  assert.deepEqual(nextDefault.requests.map(({ id }) => id), ["rfx:EDU26Y1003:41009"]);
+
+  const firstRound = await get("include=rounds&limit=1");
+  const reads = db.queries.length;
+  for (const [query, error] of [
+    ["include=", "invalid_include"],
+    ["include=other", "invalid_include"],
+    ["include=rounds&include=rounds", "invalid_include"],
+    ["include=rounds&cursor=not-a-cursor", "invalid_cursor"],
+    [`include=rounds&cursor=${legacyCursor}`, "invalid_cursor"],
+    [`cursor=${firstRound.page.next_cursor}`, "invalid_cursor"],
+  ]) {
+    const response = await handlePassportDiscovery(
+      new Request(`https://api.cityscroll.org/passport-discovery?${query}`),
+      { DB: db },
+      { now: NOW },
+    );
+    assert.equal(response.status, 400);
+    assert.deepEqual(await response.json(), { schema: PASSPORT_DISCOVERY_SCHEMA, error });
+  }
+  assert.equal(db.queries.length, reads);
+
+  const scanned = await get("include=rounds", { rowBudget: 3 });
+  assert.equal(scanned.coverage.status, "bounded");
+  assert.equal(scanned.coverage.excluded.budget, 5);
+  assert.deepEqual(scanned.requests, [rounds[0], rounds[1], rounds[4]]);
+  const capped = await get("include=rounds&limit=2", { byteBudget: Buffer.byteLength(JSON.stringify(firstRound)) });
+  assert.equal(capped.coverage.status, "bounded");
+  assert.equal(capped.coverage.omitted_over_byte_budget, 1);
+  assert.deepEqual(capped.requests, [rounds[0]]);
+  assert.ok(Buffer.byteLength(JSON.stringify(capped)) <= Buffer.byteLength(JSON.stringify(firstRound)));
+  const nextRound = await get(`include=rounds&limit=1&cursor=${capped.page.next_cursor}`);
+  assert.deepEqual(nextRound.requests, [rounds[1]]);
+});
+
+test("round discovery withholds rows when a required materialization is missing or unusable", async () => {
+  const cases = [
+    ["unavailable", {}],
+    ["unavailable", { DB: { prepare() { throw new Error("D1 offline"); } } }],
+    ["unavailable", { DB: discoveryDb({ missingNotices: true }) }],
+    ["partial", { DB: discoveryDb({ meta: freshMeta({ rfx_import: "partial" }) }) }],
+    ["interrupted", { DB: discoveryDb({ meta: freshMeta({ last_ok: "false" }) }) }],
+    ["stale", { DB: discoveryDb({ meta: freshMeta({ ingested_at: "2026-12-09T00:00:00.000Z" }) }) }],
+  ];
+  for (const [status, env] of cases) {
+    const response = await handlePassportDiscovery(
+      new Request("https://api.cityscroll.org/passport-discovery?include=rounds"),
+      env,
+      { now: NOW },
+    );
+    assert.equal(response.status, 200);
+    const body = await response.json();
+    assertAllowlist(body, { rounds: true });
+    assert.equal(body.coverage.status, status);
+    assert.equal(body.coverage.stale, status === "stale");
+    assert.equal(body.coverage.completed_ingest, false);
+    assert.equal(body.coverage.confirmed_open, 0);
+    assert.deepEqual(body.page, { limit: 25, returned: 0, next_cursor: null });
+    assert.deepEqual(body.requests, []);
+  }
 });
 
 test("invalid paging and unsupported methods are refused", async () => {

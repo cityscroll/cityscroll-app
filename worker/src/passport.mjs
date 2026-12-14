@@ -262,10 +262,10 @@ export function ensurePassportSchema(env) {
   return pending;
 }
 
-export async function readPassportIngestMeta(env) {
+export async function readPassportIngestMeta(env, { ensureSchema = true } = {}) {
   if (!env?.DB) return { ok: false, reason: "no-db" };
   try {
-    await ensurePassportSchema(env);
+    if (ensureSchema) await ensurePassportSchema(env);
     const result = await env.DB.prepare("SELECT key, value FROM passport_ingest_meta").all();
     const rows = result?.results || result || [];
     const meta = { ok: true };
