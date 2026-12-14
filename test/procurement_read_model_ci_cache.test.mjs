@@ -125,6 +125,7 @@ test("the seed reuses the exact cache key and does not download it on a hit", ()
   assert.equal(buildKeys.length, 1);
   assert.equal(new Set([...actionKeys, ...buildKeys]).size, 1);
   assert.match(actionKeys[0], /hashFiles\('tools\/build_shared_procurement_read_model\.mjs'/);
+  assert.match(actionKeys[0], /'site\/data\/procurement_search_aliases\.json'/);
   assert.match(actionKeys[0], /site\/data\/analytics_payments\.json'\) \}\}/);
   assert.doesNotMatch(action, /restore-keys:/);
   assert.match(action, /lookup-only:\s*\$\{\{\s*inputs\.seed-only == 'true'\s*\}\}/);
@@ -140,4 +141,24 @@ test("the seed reuses the exact cache key and does not download it on a hit", ()
   assert.match(action, /continue-on-error:\s*true/);
   assert.match(action, /inputs\.seed-only == 'true' && steps\.procurement-evidence\.outputs\.cache-hit == 'false'/);
   assert.doesNotMatch(action, /A hit is a validation/);
+});
+
+test("the focused procurement cold path restores tracked data before hydrating releases and building", () => {
+  const changes = jobBlock(read(".github/workflows/ci.yml"), "changes");
+  assert.match(changes, /sparse-checkout: \|\n\s+\/\*\n\s+!\/site\/data\//);
+  const restore = changes.match(
+    /- name: Restore tracked data for focused procurement checks\n\s+if: steps\.path_class\.outputs\.procurement_docs_only == 'true'\n\s+run: git restore --ignore-skip-worktree-bits --worktree -- site\/data\//,
+  );
+  assert.ok(restore, "the focused checkout must restore tracked inputs excluded by sparse checkout");
+  let previous = restore.index;
+  for (const action of [
+    "ensure-contracts-awards-release",
+    "ensure-org-entity-geo-release",
+    "ensure-lookup-tail-release",
+    "ensure-procurement-read-model",
+  ]) {
+    const step = changes.indexOf(`uses: ./.github/actions/${action}`);
+    assert.ok(step > previous, `${action} must follow the preceding input preparation step`);
+    previous = step;
+  }
 });

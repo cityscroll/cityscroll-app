@@ -199,6 +199,9 @@ jobs:
       - name: Verify focused homepage content
         if: steps.path_class.outputs.homepage_content == 'true'
         run: node --test test/start_candidate.test.mjs
+      - name: Restore tracked data for focused procurement checks
+        if: steps.path_class.outputs.procurement_docs_only == 'true'
+        run: git restore --ignore-skip-worktree-bits --worktree -- site/data/
       - uses: ./.github/actions/ensure-contracts-awards-release
         if: steps.path_class.outputs.procurement_docs_only == 'true'
       - uses: ./.github/actions/ensure-org-entity-geo-release
