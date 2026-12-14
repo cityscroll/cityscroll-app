@@ -30,8 +30,14 @@ import {
   withoutMeasurementGroup,
   withoutRecordCacheOutcomeDistribution,
 } from "../tools/lib/notice_readback_aggregate.mjs";
-import { resolveRecordCacheOutcomeDistribution } from "../tools/build_notice_readback_aggregate.mjs";
-import { projectRecordCacheOutcomeCounts } from "../worker/src/lib/performance_query.mjs";
+import { buildFromProduction, resolveRecordCacheOutcomeDistribution } from "../tools/build_notice_readback_aggregate.mjs";
+import { projectMeasurementGroupReadBack } from "../tools/lib/rum_measurement_groups.mjs";
+import { buildQuery } from "../tools/read_rum_measurement_group.mjs";
+import {
+  buildPerformanceSnapshot,
+  performanceAnalyticsQueryPlan,
+  projectRecordCacheOutcomeCounts,
+} from "../worker/src/lib/performance_query.mjs";
 import { rumDataPoint } from "../worker/src/performance_events.mjs";
 import {
   NOTICE_RECORD_CACHE_OUTCOME_NONE,
@@ -229,6 +235,54 @@ test("refusal: below_sample_floor names the thin metric", () => {
   assert.equal(hit.surface_id, "notice");
   assert.equal(hit.sampled_count, 12);
   assert.equal(hit.sample_floor, NOTICE_READBACK_SAMPLE_FLOOR);
+});
+
+test("the aggregate rejects empty windows for the sample floor and real early observations for their date", async () => {
+  const epoch = "1970-01-01T00:00:00.000Z";
+  await assert.rejects(buildFromProduction({
+    now: new Date("2026-09-30T12:00:00Z"),
+    productionRevision: "a".repeat(40),
+    env: {},
+    fetchImpl: async () => new Response(),
+    readGroup: async (args, { now }) => {
+      const sampledCount = args.surface === "home" ? NOTICE_READBACK_SAMPLE_FLOOR : 0;
+      const sampleFloor = Number(args.floor);
+      const plan = performanceAnalyticsQueryPlan(buildQuery(args), { now, sampleFloor });
+      const snapshot = buildPerformanceSnapshot({
+        current: [{
+          sampled_count: sampledCount,
+          estimated_count: sampledCount || null,
+          p50: sampledCount ? 100 : null,
+          p75: sampledCount ? 200 : null,
+          p95: sampledCount ? 400 : null,
+          first_observation_at: epoch,
+          latest_observation_at: epoch,
+        }],
+      }, plan);
+      return projectMeasurementGroupReadBack({
+        group: args.group, snapshot, anchor: args.anchor, sampleFloor,
+      });
+    },
+  }), (error) => {
+    const { refusals } = error.validation;
+    const earlyObservations = refusals.filter((row) => row.reason === "samples_predate_delivery");
+    const floorRefusals = refusals.filter((row) => row.reason === "below_sample_floor");
+    assert.equal(error.validation.ok, false);
+    assert.equal(floorRefusals.length, 5);
+    assert.ok(floorRefusals.every((row) => row.sampled_count === 0 && row.sample_floor === NOTICE_READBACK_SAMPLE_FLOOR));
+    assert.deepEqual(earlyObservations.map((row) => row.surface_id), ["home"]);
+    assert.equal(earlyObservations[0].first_observation_at, epoch);
+    assert.equal(refusals.length, 6);
+    for (const group of Object.values(error.aggregate.measurement_groups)) {
+      for (const metric of group.metrics.filter((row) => row.sampled_count === 0)) {
+        assert.equal(metric.sufficiency, "insufficient_sample");
+        assert.equal(metric.first_observation_at, null);
+        assert.equal(metric.latest_observation_at, null);
+        assert.deepEqual([metric.p50_ms, metric.p75_ms, metric.p95_ms], [null, null, null]);
+      }
+    }
+    return true;
+  });
 });
 
 test("refusal: missing_measurement_group names the absent group", () => {
