@@ -22,6 +22,7 @@
 /artifacts/capability-spine/entity-relationships.json
 /artifacts/capability-spine/remote-mcp.json
 /capabilities/
+/cityscroll_browser.py
 /civic-content-gates/
 /data/desk-contract-fixtures/desk-consumer-contract.v1.json
 /docs/action-log.md
