@@ -1,0 +1,21 @@
+[project]
+name = "cityscroll-dagster"
+version = "0.1.0"
+description = "Dagster asset-based orchestration for CityScroll civic data cohorts, DuckDB warehouse refresh, and R2 data-plane publication."
+requires-python = ">=3.11"
+dependencies = [
+    "dagster>=1.9.0",
+    "dagster-webserver>=1.9.0",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["cityscroll_dagster*"]
+
+[tool.dagster]
+module_name = "cityscroll_dagster.definitions"
+code_location_name = "cityscroll_refresh"

@@ -150,7 +150,7 @@ jobs:
       # git-ignored and excluded from the refresh commit's pathspecs, so
       # publication below can never re-commit them.
       - name: Hydrate the activated procurement release group
-        run: node tools/hydrate_procurement_release.mjs --group-id head --disposable-tree
+        run: node tools/hydrate_procurement_release.mjs --group-id head --disposable-tree --allow-stale
 
       # Hosted readers open the Browse population before the later rebuild.
       # Those shards are derived from the hydrated model and are not part of

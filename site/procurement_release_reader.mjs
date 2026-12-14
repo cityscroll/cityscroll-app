@@ -96,26 +96,38 @@ function describeMember(view, memberDataset) {
   return (view.members || []).find((member) => member.dataset_id === memberDataset) || null;
 }
 
-function checkEligibility(view, groupId, { now, requiredMembers, maxAgeHours, supportedMajors }) {
+function checkEligibility(view, groupId, { now, requiredMembers, maxAgeHours, supportedMajors, allowStale = false }) {
   if (view?.schema !== PROCUREMENT_GROUP_VIEW_SCHEMA || view.group_id !== groupId) {
     throw new ProcurementGroupError("group_mismatch", `descriptor does not describe group ${groupId}`);
   }
   if (!supportedMajors.includes(view.schema_major)) {
     throw new ProcurementGroupError("incompatible_schema", `group ${groupId} is schema major ${view.schema_major}`);
   }
+  const staleMembers = [];
   for (const dataset of requiredMembers) {
     const member = describeMember(view, dataset);
     if (!member) throw new ProcurementGroupError("member_missing", `group ${groupId} has no ${dataset} member`);
     const observed = Date.parse(member.observed_at);
     const limit = maxAgeHours[dataset];
     if (!Number.isFinite(observed)) throw new ProcurementGroupError("stale_group", `${dataset} has no usable vintage`);
-    if (Number.isFinite(limit) && (now() - observed) / 3_600_000 > limit) {
-      throw new ProcurementGroupError("stale_group", `${dataset} is past its ${limit}h limit in group ${groupId}`);
+    const ageHours = (now() - observed) / 3_600_000;
+    if (Number.isFinite(limit) && ageHours > limit) {
+      if (!allowStale) {
+        throw new ProcurementGroupError("stale_group", `${dataset} is past its ${limit}h limit in group ${groupId}`);
+      }
+      staleMembers.push({
+        dataset_id: dataset,
+        observed_at: member.observed_at,
+        age_hours: Number(ageHours.toFixed(1)),
+        limit_hours: limit,
+        message: `${dataset} is past its ${limit}h limit in group ${groupId}`,
+      });
     }
   }
+  return staleMembers;
 }
 
-function groupHandle({ transport, view, verifyBytes }) {
+function groupHandle({ transport, view, verifyBytes, staleMembers = [] }) {
   const groupId = view.group_id;
   const listed = new Map();
   for (const member of view.members) for (const file of member.files) listed.set(file.path, { ...file, dataset_id: member.dataset_id });
@@ -187,6 +199,7 @@ function groupHandle({ transport, view, verifyBytes }) {
     derivationHash: view.derivation_hash,
     view,
     reads,
+    staleMembers,
     readJson,
     readBytes,
     fileInfo: (memberPath) => listed.get(memberPath) || null,
@@ -201,7 +214,7 @@ function groupHandle({ transport, view, verifyBytes }) {
  * fetches and checks that group's descriptor.
  */
 export async function resolveGroupCandidates({ transport, now, requiredMembers = [PROCUREMENT_MANIFEST_DATASET],
-  maxAgeHours = PROCUREMENT_GROUP_MAX_AGE_HOURS, supportedMajors = SUPPORTED_GROUP_SCHEMA_MAJORS, verifyBytes = false, pinnedGroupId = null }) {
+  maxAgeHours = PROCUREMENT_GROUP_MAX_AGE_HOURS, supportedMajors = SUPPORTED_GROUP_SCHEMA_MAJORS, verifyBytes = false, pinnedGroupId = null, allowStale = false }) {
   if (typeof now !== "function") throw new Error("resolveGroupCandidates requires the caller's clock as now()");
   let ids;
   if (pinnedGroupId) {
@@ -233,8 +246,8 @@ export async function resolveGroupCandidates({ transport, now, requiredMembers =
       }
       if (!response?.ok) throw new ProcurementGroupError("descriptor_unavailable", `descriptor for ${groupId} answered ${response?.status}`);
       const view = await jsonOf(response, `descriptor for ${groupId}`);
-      checkEligibility(view, groupId, { now, requiredMembers, maxAgeHours, supportedMajors });
-      return groupHandle({ transport, view, verifyBytes });
+      const staleMembers = checkEligibility(view, groupId, { now, requiredMembers, maxAgeHours, supportedMajors, allowStale });
+      return groupHandle({ transport, view, verifyBytes, staleMembers });
     },
   }));
 }

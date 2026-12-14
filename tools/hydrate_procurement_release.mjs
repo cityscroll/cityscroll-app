@@ -162,6 +162,7 @@ export async function hydrateProcurementRelease({
   appCommit = null,
   sourceKind = "origin",
   policyFor = null,
+  allowStale = false,
 }) {
   if (!transport) throw new Error("a transport is required");
   const registry = JSON.parse(readFileSync(path.resolve(sourceDir, registryPath), "utf8"));
@@ -184,6 +185,7 @@ export async function hydrateProcurementRelease({
       supportedMajors: [definition.schema_major].filter((major) => SUPPORTED_GROUP_SCHEMA_MAJORS.includes(major)),
       verifyBytes: true,
       pinnedGroupId: groupId === "head" ? null : groupId,
+      allowStale,
     });
     group = await candidate.open();
   } catch (error) {
@@ -219,19 +221,24 @@ export async function hydrateProcurementRelease({
     }
 
     // Identity, schema and shard coverage against the same policy the publisher staged with.
+    // When `allowStale` is enabled (stale-while-revalidate for code deploys), schema,
+    // digest, and shard-coverage checks remain strictly enforced; age past hard_maximum_age_hours
+    // is recorded in `stale_warnings` instead of blocking the deploy.
     const problems = [];
+    const staleWarnings = [];
     for (const dataset of members) {
       const files = written
         .filter((file) => file.dataset_id === dataset.dataset_id)
         .map((file) => ({ servedPath: `data/${file.path}`, bytes: readFileSync(path.join(scratch, "site/data", file.path)) }));
       const checked = validateMemberInputs({
-        rootDir: scratch, member: dataset, policy: policies.get(dataset.dataset_id), files, now: new Date(now()),
+        rootDir: scratch, member: dataset, policy: policies.get(dataset.dataset_id), files, now: new Date(now()), allowStale,
       });
       const viewMember = group.view.members.find((m) => m.dataset_id === dataset.dataset_id);
       if (checked.vintage && viewMember && Date.parse(checked.vintage) !== Date.parse(viewMember.observed_at)) {
         checked.problems.push(`${dataset.dataset_id}: the document's ${dataset.vintage_field} does not match the group's observed_at`);
       }
       problems.push(...checked.problems);
+      if (checked.staleWarnings?.length) staleWarnings.push(...checked.staleWarnings);
     }
     if (problems.length) {
       const expired = problems.some((problem) => /hard maximum/.test(problem));
@@ -249,6 +256,7 @@ export async function hydrateProcurementRelease({
     return {
       schema: INPUT_RECEIPT_SCHEMA,
       status: "hydrated",
+      ...(staleWarnings.length ? { stale: true, stale_warnings: staleWarnings } : {}),
       group_name: GROUP_NAME,
       group_id: group.groupId,
       derivation_hash: group.derivationHash,
@@ -294,6 +302,7 @@ function parseArgs(argv) {
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === "--disposable-tree") { out.disposableTree = true; continue; }
+    if (arg === "--allow-stale") { out.allowStale = true; continue; }
     if (!arg.startsWith("--")) throw new Error(`unexpected argument: ${arg}`);
     const value = argv[i + 1];
     if (!value || value.startsWith("--")) throw new Error(`missing value for ${arg}`);
@@ -329,8 +338,12 @@ async function main(argv) {
       registryPath: opts.registry || DEFAULT_REGISTRY,
       // determinism-lint: allow clock the build's own instant bounds the age of the pinned group; the receipt records no clock, so one commit and group yield one receipt.
       now: opts.now ? () => Date.parse(opts.now) : () => Date.now(),
+      allowStale: Boolean(opts.allowStale),
     });
     writeReceipt(receipt);
+    if (receipt.stale && receipt.stale_warnings?.length) {
+      console.warn(`[stale-while-revalidate] procurement group ${receipt.group_id} hydrated with stale members (code deploy decoupled from data age): ${receipt.stale_warnings.map((w) => w.message).join("; ")}`);
+    }
     console.log(`procurement group ${receipt.group_id} hydrated (${receipt.members.map((m) => `${m.dataset_id}: ${m.files} files`).join(", ")}); input digest ${receipt.input_digest}`);
   } catch (error) {
     if (error instanceof DataConditionError) {
