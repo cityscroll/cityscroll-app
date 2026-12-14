@@ -241,10 +241,12 @@ function startDeadline({ timeoutMs, phase, url }) {
     rejectDeadline = reject;
   });
   fired.catch(() => {}); // raced steps consume the rejection; never surface it unhandled
+  let deadlineFired = false;
   // The timer is ref'd on purpose: while a request is in flight the process
   // must wait for its deadline rather than exit early with an incomplete
   // acquisition. clear() disarms it the moment the request scope ends.
   const timer = setTimeout(() => {
+    deadlineFired = true;
     controller.abort();
     rejectDeadline(DEADLINE_FIRED);
   }, timeoutMs);
@@ -254,7 +256,13 @@ function startDeadline({ timeoutMs, phase, url }) {
       try {
         return await Promise.race([promise, fired]);
       } catch (error) {
-        if (error === DEADLINE_FIRED) throw new AcquisitionDeadlineError(racePhase, url, timeoutMs);
+        // A real abort-aware fetch can reject with its own AbortError the
+        // moment the deadline aborts the signal, winning the race ahead of
+        // DEADLINE_FIRED. Once the deadline has fired every rejection from
+        // this request scope is the deadline, never an ordinary fetch error.
+        if (error === DEADLINE_FIRED || deadlineFired) {
+          throw new AcquisitionDeadlineError(racePhase, url, timeoutMs);
+        }
         throw error;
       }
     },
@@ -561,12 +569,20 @@ async function main() {
   const filePauseMs = pauseArg != null ? Number(pauseArg) : PAUSE_MS;
   const requestTimeoutArg = arg("--request-timeout-ms");
   const requestTimeoutMs = requestTimeoutArg != null ? Number(requestTimeoutArg) : DEFAULT_REQUEST_TIMEOUT_MS;
+  // Fail fast: an invalid timeout must never silently disable the deadline.
+  if (requestTimeoutArg != null && !isDeadlineEnabled(requestTimeoutMs)) {
+    process.stderr.write(
+      `--request-timeout-ms must be a positive finite number, got ${JSON.stringify(requestTimeoutArg)}\n`,
+    );
+    process.exit(1);
+  }
   const cachePath = arg("--observation-cache") || resolveDefaultObservationCachePath();
   const forceReobserve = hasFlag("--force-reobserve");
   const maxCacheAgeArg = arg("--max-cache-age-days");
   const maxCacheAgeDays = maxCacheAgeArg != null ? Number(maxCacheAgeArg) : DEFAULT_MAX_CACHE_AGE_DAYS;
   const log = [];
   const observationCacheStats = {};
+  let cityRecordDeadlineFailures = 0;
   let noticesDoc;
   let rows;
   let rfxFailure = null;
@@ -632,6 +648,14 @@ async function main() {
           log.push({ at: new Date().toISOString(), url, status: result.status, bytes: result.bytes });
           if (result.status === 200) cityRecordPages[requestId] = result.text;
         } catch (error) {
+          if (isDeadlineFailure(error)) {
+            // Fail closed: a stalled fallback page is a deadline failure with
+            // a sanitized diagnostic, never an ordinary fetch error the run
+            // can swallow and still report success.
+            cityRecordDeadlineFailures += 1;
+            log.push(deadlineLogEntry(() => new Date(), url, "GET", error));
+            continue;
+          }
           log.push({ at: new Date().toISOString(), url, status: 0, error: String(error?.message || error) });
         }
       }
@@ -707,10 +731,10 @@ async function main() {
     process.stdout.write(text);
   }
   // Fail closed: a deadline-bound acquisition never reports a complete success.
-  const deadlineFailures = Number(observationCacheStats.deadline_failures || 0);
+  const deadlineFailures = Number(observationCacheStats.deadline_failures || 0) + cityRecordDeadlineFailures;
   if (deadlineFailures > 0) {
     process.stderr.write(
-      `acquisition incomplete: ${deadlineFailures} file(s) exceeded the ${requestTimeoutMs} ms request deadline\n`,
+      `acquisition incomplete: ${deadlineFailures} request(s) exceeded the ${requestTimeoutMs} ms request deadline\n`,
     );
     process.exit(1);
   }

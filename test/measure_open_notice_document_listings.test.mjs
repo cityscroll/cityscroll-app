@@ -645,6 +645,151 @@ function runObserveChild(scriptBody) {
   });
 }
 
+// Synthetic fetch preload for the real CLI: serves the open list and an
+// unrelated RFx dump from inline fixtures so the single notice falls through
+// to the City Record fallback, whose behavior each control defines. No network.
+const RFX_UNRELATED_TEXT = 'var public_rfx_data = [["123","456","","","unrelated","Other","Agency","Released"]];';
+const CITY_RECORD_PAGE_URL = "https://a856-cityrecord.nyc.gov/RequestDetail/20261015010";
+const CITY_RECORD_ATTACHMENT_URL = "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=6&requestId=20261015010&requestStatus=Current&documentId=44900";
+const CITY_RECORD_PAGE_HTML = `<html><body><a href="/Search/GetFile?sectionId=6&amp;requestId=20261015010&amp;requestStatus=Current&amp;documentId=44900">Addendum 1</a></body></html>`;
+
+function writeFetchPreload(root, fallbackSource) {
+  const preload = path.join(root, "fetch-preload.mjs");
+  writeFileSync(preload, `
+    const NOTICES = ${JSON.stringify(NOTICES_DOC)};
+    const RFX_TEXT = ${JSON.stringify(RFX_UNRELATED_TEXT)};
+    const PAGE = ${JSON.stringify(CITY_RECORD_PAGE_HTML)};
+    globalThis.fetch = (url, init = {}) => {
+      const href = String(url);
+      if (href === "https://cityscroll.org/data/money_open_solicitations.json") {
+        return Promise.resolve(new Response(JSON.stringify(NOTICES), { status: 200 }));
+      }
+      if (href === "https://a0333-passportpublic.nyc.gov/dataJs/rfxData.js") {
+        return Promise.resolve(new Response(RFX_TEXT, { status: 200 }));
+      }
+      if (href === ${JSON.stringify(CITY_RECORD_ATTACHMENT_URL)}) {
+        return Promise.resolve(new Response(null, {
+          status: 200,
+          headers: {
+            "content-length": "4096",
+            "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "content-disposition": 'attachment; filename="addendum-1.xlsx"',
+          },
+        }));
+      }
+      ${fallbackSource}
+    };
+  `);
+  return preload;
+}
+
+function runCliWithPreload(preload, extraArgs = []) {
+  return spawnSync(process.execPath, [
+    "--import", pathToFileURL(preload).href,
+    TOOL,
+    "--request-timeout-ms", "55",
+    "--pause-ms", "0",
+    "--city-record-pause-ms", "0",
+    ...extraArgs,
+  ], { cwd: ROOT, encoding: "utf8", timeout: 20000 });
+}
+
+test("CLI fails closed when the City Record fallback page stalls past the request deadline", { timeout: 30000 }, async () => {
+  await withTempDir("open-notice-cityrecord-deadline", async (root) => {
+    const preload = writeFetchPreload(root, "return new Promise(() => {}); // never resolves");
+    const result = runCliWithPreload(preload);
+    assert.notEqual(result.status, 0, "a fallback deadline must fail the run, not exit success");
+    assert.match(result.stderr, /acquisition incomplete: 1 request\(s\) exceeded the 55 ms request deadline/);
+    const summary = JSON.parse(result.stdout);
+    assert.equal(summary.coverage.open_notices, 1);
+    assert.equal(summary.coverage.available, 0);
+    const failure = summary.fetch_log.find((entry) => entry.url === CITY_RECORD_PAGE_URL);
+    // Sanitized deadline diagnostic: phase, public url and budget only.
+    assert.deepEqual(Object.keys(failure).sort(), ["at", "error", "method", "phase", "status", "timeout_ms", "url"]);
+    assert.equal(failure.method, "GET");
+    assert.equal(failure.status, 0);
+    assert.equal(failure.error, "acquisition_deadline");
+    assert.equal(failure.phase, "text");
+    assert.equal(failure.timeout_ms, 55);
+  });
+});
+
+test("an abort-aware fallback fetch cannot turn the deadline into an ordinary swallowed AbortError", { timeout: 30000 }, async () => {
+  await withTempDir("open-notice-cityrecord-abort-aware", async (root) => {
+    // A real abort-aware fetch rejects with its own AbortError the moment the
+    // deadline aborts the signal, ahead of the deadline rejection itself.
+    const preload = writeFetchPreload(root, `
+      return new Promise((_, reject) => {
+        init.signal?.addEventListener("abort", () => {
+          reject(new DOMException("This operation was aborted", "AbortError"));
+        });
+      });
+    `);
+    const result = runCliWithPreload(preload);
+    assert.notEqual(result.status, 0, "an abort-aware fetch rejection is still the deadline failing closed");
+    assert.match(result.stderr, /acquisition incomplete: 1 request\(s\) exceeded the 55 ms request deadline/);
+    const summary = JSON.parse(result.stdout);
+    const failure = summary.fetch_log.find((entry) => entry.url === CITY_RECORD_PAGE_URL);
+    assert.equal(failure.error, "acquisition_deadline", "never logged as a swallowed AbortError");
+    assert.equal(failure.phase, "text");
+    assert.equal(failure.timeout_ms, 55);
+  });
+});
+
+test("an ordinary City Record fallback error still exits success with the generic log entry", { timeout: 30000 }, async () => {
+  await withTempDir("open-notice-cityrecord-ordinary-error", async (root) => {
+    const preload = writeFetchPreload(root, 'return Promise.reject(new Error("connection reset"));');
+    const result = runCliWithPreload(preload);
+    assert.equal(result.status, 0, result.stderr);
+    const summary = JSON.parse(result.stdout);
+    assert.equal(summary.coverage.open_notices, 1);
+    assert.equal(summary.coverage.available, 0);
+    const failure = summary.fetch_log.find((entry) => entry.url === CITY_RECORD_PAGE_URL);
+    assert.equal(failure.status, 0);
+    assert.equal(failure.error, "connection reset");
+    assert.equal(summary.observation_cache.deadline_failures, 0);
+  });
+});
+
+test("a healthy City Record fallback page keeps the clean path: exit success, attachment measured by HEAD", { timeout: 30000 }, async () => {
+  await withTempDir("open-notice-cityrecord-healthy", async (root) => {
+    const preload = writeFetchPreload(root, "return Promise.resolve(new Response(PAGE, { status: 200 }));");
+    const result = runCliWithPreload(preload);
+    assert.equal(result.status, 0, result.stderr);
+    const summary = JSON.parse(result.stdout);
+    assert.equal(summary.coverage.open_notices, 1);
+    assert.equal(summary.coverage.available, 1);
+    assert.equal(summary.coverage.files_listed, 1);
+    assert.equal(summary.coverage.files_size_measured, 1);
+    assert.equal(summary.observation_cache.deadline_failures, 0);
+    const pageFetch = summary.fetch_log.find((entry) => entry.url === CITY_RECORD_PAGE_URL);
+    assert.equal(pageFetch.status, 200);
+    const head = summary.fetch_log.find((entry) => entry.url === CITY_RECORD_ATTACHMENT_URL);
+    assert.equal(head.method, "HEAD");
+    assert.equal(head.status, 200);
+    assert.equal(head.bytes, 4096);
+    // A spreadsheet with a declared size is measured by HEAD alone: no body GET.
+    assert.equal(summary.fetch_log.some((entry) => entry.url === CITY_RECORD_ATTACHMENT_URL && entry.method === "GET"), false);
+  });
+});
+
+test("an invalid --request-timeout-ms fails fast instead of silently disabling the deadline", async () => {
+  await withTempDir("open-notice-invalid-timeout", async (root) => {
+    const { notices, rfx, navigatorDir } = writeFixtures(root);
+    for (const bad of ["abc", "0", "-5"]) {
+      const result = spawnSync(process.execPath, [
+        TOOL,
+        "--notices", notices,
+        "--rfx", rfx,
+        "--navigator-dir", navigatorDir,
+        "--request-timeout-ms", bad,
+      ], { cwd: ROOT, encoding: "utf8", timeout: 20000 });
+      assert.notEqual(result.status, 0, `--request-timeout-ms ${bad} must not silently disable the deadline`);
+      assert.match(result.stderr, /--request-timeout-ms must be a positive finite number/);
+    }
+  });
+});
+
 test("a stalled acquisition cannot hold the event loop: the process exits promptly", { timeout: 20000 }, () => {
   const result = runObserveChild(`
     const stats = {};
