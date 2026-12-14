@@ -52,6 +52,11 @@ PROCUREMENT_ORIGIN = os.environ.get(
     "https://api.cityscroll.org",
 )
 
+PROCUREMENT_REBUILD_TOOL = "tools/rebuild_procurement_release_group.mjs"
+# The rebuild bounds each of its commands itself (90 minutes by default). This
+# outer bound only stops a run that no longer makes progress at all.
+PROCUREMENT_REBUILD_TIMEOUT_S = 4 * 60 * 60
+
 
 def _node_bin(env: dict[str, str]) -> str:
     return env.get("CITYSCROLL_NODE_BIN", "node")
@@ -199,8 +204,9 @@ def warehouse_priority_acquire(context: AssetExecutionContext) -> MaterializeRes
     retry_policy=COHORT_RETRY_POLICY,
     op_tags={"cityscroll/resource_class": "r2_publish"},
     description=(
-        "Isolated procurement cohort: rebuilds shared procurement read model + money-award-links "
-        "and stages/promotes the immutable R2 procurement release group independently of other civic feeds."
+        "Isolated procurement cohort: as the producer, rebuilds the sealed shared procurement read model and "
+        "money-award-links together from fresh warehouse inputs, then stages/promotes the immutable R2 "
+        "procurement release group independently of other civic feeds."
     ),
 )
 def cohort_procurement(context: AssetExecutionContext) -> MaterializeResult:
@@ -208,21 +214,38 @@ def cohort_procurement(context: AssetExecutionContext) -> MaterializeResult:
     workspace = resolve_staging_workspace()
     node = _node_bin(env)
 
-    # cohort_procurement is a producer of a new procurement release group, not a
-    # consumer deriving from an older hydrated group. Clear any consumer hydration
-    # receipt left by r2_pinned_inputs so build_shared_procurement_read_model.mjs
-    # runs its full buildAndEmit() path with fresh sealed source provenance.
-    hydrated_receipt = workspace / ".artifacts/procurement-release-input-receipt.json"
-    if hydrated_receipt.exists():
-        hydrated_receipt.unlink()
+    artifacts_dir = workspace / ".artifacts"
+    artifacts_dir.mkdir(parents=True, exist_ok=True)
+    rebuild_receipt = artifacts_dir / "procurement-producer-rebuild-receipt.json"
+    stage_receipt = artifacts_dir / "dagster-r2-procurement-stage.json"
+    promote_receipt = artifacts_dir / "dagster-r2-procurement-promote.json"
+    # The staging worktree is reused and these receipts are ignored files, so a
+    # receipt from an earlier run survives the sync. None of them may speak for
+    # this run.
+    for stale in (rebuild_receipt, stage_receipt, promote_receipt):
+        stale.unlink(missing_ok=True)
+
+    # r2_pinned_inputs hydrated the active group for the readers in this tree.
+    # This asset is the producer of the next group. The rebuild retires that
+    # consumer receipt, reruns the fresh inputs the model seals (awards, the
+    # Checkbook spine, registered contracts, payments) with the award links and
+    # the model in one run, and exits non-zero unless they are one new cohort.
+    # A failure raises here, before any staging is attempted.
+    rebuild = run_step(
+        [node, PROCUREMENT_REBUILD_TOOL, "--receipt-out", str(rebuild_receipt)],
+        cwd=workspace,
+        env=env,
+        timeout_s=PROCUREMENT_REBUILD_TIMEOUT_S,
+    )
+    rebuilt = read_json_if_exists(rebuild_receipt) or {}
+    if rebuilt.get("status") != "rebuilt":
+        raise RuntimeError(f"Procurement producer rebuild left no rebuilt receipt: {rebuild_receipt}")
 
     summary = _run_cohort_builders(
         context,
         workspace,
         env,
         [
-            ["tools/build_money_award_links.mjs"],
-            ["tools/build_shared_procurement_read_model.mjs"],
             ["tools/build_procurement_evidence.mjs"],
             ["tools/build_agency_procurement_history_by_agency.mjs"],
         ],
@@ -231,10 +254,6 @@ def cohort_procurement(context: AssetExecutionContext) -> MaterializeResult:
     promoted_group_id: str | None = None
     r2_args = _r2_common_args(env)
     if r2_args:
-        artifacts_dir = workspace / ".artifacts"
-        artifacts_dir.mkdir(parents=True, exist_ok=True)
-        stage_receipt = artifacts_dir / "dagster-r2-procurement-stage.json"
-        promote_receipt = artifacts_dir / "dagster-r2-procurement-promote.json"
         head_sha = run_step(["git", "rev-parse", "HEAD"], cwd=workspace, env=env, timeout_s=30).stdout_tail.strip()
         run_id = f"dagster-procurement-{context.run_id[:8]}"
 
@@ -287,7 +306,9 @@ def cohort_procurement(context: AssetExecutionContext) -> MaterializeResult:
     return MaterializeResult(
         metadata={
             "builders_succeeded": MetadataValue.int(len(summary["succeeded"])),
-            "duration_s": MetadataValue.float(summary["duration_s"]),
+            "duration_s": MetadataValue.float(round(rebuild.duration_s + summary["duration_s"], 2)),
+            "rebuilt_members": MetadataValue.json(rebuilt.get("members") or []),
+            "replaced_consumer_input": MetadataValue.json(rebuilt.get("consumer_handoff") or {}),
             "promoted_group_id": MetadataValue.text(promoted_group_id or "dry-run"),
         }
     )
