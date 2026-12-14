@@ -173,13 +173,17 @@ test("no-data and retention-partial windows never synthesize zero percentiles", 
       p50: null,
       p75: null,
       p95: null,
-      first_observation_at: null,
-      latest_observation_at: null,
+      first_observation_at: "1970-01-01T00:00:00Z",
+      latest_observation_at: "1970-01-01T00:00:00Z",
     }],
     previous: [],
     trend: [],
   }, plan({ query: { window: "24h", filters: { metric_id: "lcp_ms" } } }));
+  assert.equal(providerEmptyAggregate.status, "no_data");
   assert.deepEqual(providerEmptyAggregate.series[0].current, { status: "no_data" });
+  assert.equal(providerEmptyAggregate.series[0].first_observation_at, null);
+  assert.equal(providerEmptyAggregate.series[0].latest_observation_at, null);
+  assert.equal(providerEmptyAggregate.freshness.status, "no_data");
 
   assert.throws(() => buildPerformanceSnapshot({
     current: [{
@@ -242,6 +246,30 @@ test("no-data and retention-partial windows never synthesize zero percentiles", 
   assert.equal(ninetyDay.current.status, "complete");
   assert.equal(ninetyDay.previous.status, "partial");
   assert.equal(ninetyDay.requests.some(({ id }) => id === "previous"), false);
+});
+
+test("partial windows suppress observation times only after validating the sampled count", () => {
+  const queryPlan = plan({
+    query: { window: "24h", filters: { metric_id: "lcp_ms" } },
+    configuredSince: "2026-08-19T00:00:00Z",
+  });
+  const row = {
+    sampled_count: "0",
+    estimated_count: "0",
+    first_observation_at: "2026-08-19T12:00:00Z",
+    latest_observation_at: "2026-08-19T13:00:00Z",
+  };
+  const snapshot = buildPerformanceSnapshot({ current: [row] }, queryPlan);
+  assert.equal(snapshot.status, "retention_partial");
+  assert.deepEqual(snapshot.series[0].current, { status: "retention_partial" });
+  assert.equal(snapshot.series[0].first_observation_at, null);
+  assert.equal(snapshot.series[0].latest_observation_at, null);
+
+  for (const count of [undefined, null, "", false, -1, 0.5, "invalid"]) {
+    assert.throws(() => buildPerformanceSnapshot({
+      current: [{ ...row, sampled_count: count }],
+    }, queryPlan), /invalid-query-result/);
+  }
 });
 
 test("quoted provider counts still enforce the sample floor before percentiles", () => {

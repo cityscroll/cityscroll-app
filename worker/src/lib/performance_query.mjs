@@ -436,8 +436,7 @@ function observedCounts(row) {
   return { sampled_count: sampled, estimated_count: estimated };
 }
 
-function distributionFromRow(row, coverage, sampleFloor) {
-  const counts = observedCounts(row);
+function distributionFromRow(row, counts, coverage, sampleFloor) {
   if (!counts || counts.sampled_count === 0) {
     return {
       status: coverage.status === "complete" ? "no_data" : "retention_partial",
@@ -504,18 +503,24 @@ function summaryMap(rows, plan, coverage) {
     const key = groupKey(groups.length ? dimensions : null);
     if (out.has(key)) throw new PerformanceSqlError("invalid-query-result");
     const latestTimestamp = validOwnerTimestamp(row.latest_timestamp);
+    const counts = observedCounts(row);
+    const distribution = distributionFromRow(row, counts, coverage, plan.sample_floor);
+    const firstObservation = validTimestamp(row.first_observation_at);
+    const latestObservation = validTimestamp(row.latest_observation_at);
+    // Aggregate min/max can return default dates even when no rows were sampled.
+    const hasObservations = counts.sampled_count > 0;
     out.set(key, {
       dimensions,
-      distribution: distributionFromRow(row, coverage, plan.sample_floor),
-      first_observation_at: validTimestamp(row.first_observation_at),
-      latest_observation_at: validTimestamp(row.latest_observation_at),
+      distribution,
+      first_observation_at: hasObservations ? firstObservation : null,
+      latest_observation_at: hasObservations ? latestObservation : null,
       ...(latestTimestamp == null ? {} : { latest_timestamp: latestTimestamp }),
     });
   }
   if (!plan.query.group_by && !out.size) {
     out.set("__all__", {
       dimensions: {},
-      distribution: distributionFromRow(null, coverage, plan.sample_floor),
+      distribution: distributionFromRow(null, null, coverage, plan.sample_floor),
       first_observation_at: null,
       latest_observation_at: null,
     });
@@ -564,7 +569,7 @@ function trendMap(rows, plan) {
     if (out.get(key).has(row.day)) throw new PerformanceSqlError("invalid-query-result");
     out.get(key).set(row.day, {
       day: row.day,
-      ...distributionFromRow(row, plan.current, plan.sample_floor),
+      ...distributionFromRow(row, observedCounts(row), plan.current, plan.sample_floor),
     });
   }
   return out;
@@ -640,13 +645,13 @@ export function buildPerformanceSnapshot(results, plan, options = {}) {
   for (const key of [...keys].sort()) {
     const currentEntry = current.get(key) || {
       dimensions: previous.get(key)?.dimensions || {},
-      distribution: distributionFromRow(null, plan.current, plan.sample_floor),
+      distribution: distributionFromRow(null, null, plan.current, plan.sample_floor),
       first_observation_at: null,
       latest_observation_at: null,
     };
     const previousEntry = previous.get(key) || {
       dimensions: currentEntry.dimensions,
-      distribution: distributionFromRow(null, plan.previous, plan.sample_floor),
+      distribution: distributionFromRow(null, null, plan.previous, plan.sample_floor),
     };
     const byDay = trends.get(key) || new Map();
     series.push({
