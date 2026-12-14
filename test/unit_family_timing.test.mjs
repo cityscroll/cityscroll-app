@@ -48,7 +48,6 @@ test("ci.yml keeps partial-retry timing inside the existing unit and merge-group
   const family = jobBlock(ci, "unit-family");
   const preflight = jobBlock(ci, "merge-group-preflight");
   assert.match(unit, /Changelog-only or docs-only/);
-  assert.match(unit, /Focused homepage checks passed/);
   assert.match(unit, /Focused procurement-documents checks passed/);
   assert.match(unit, /needs\.changes\.outputs\.unit_full == 'true'/);
   assert.match(unit, /Fail when a Unit family fails or is missing[\s\S]*needs\.unit-family\.result != 'success'[\s\S]*exit 1/);

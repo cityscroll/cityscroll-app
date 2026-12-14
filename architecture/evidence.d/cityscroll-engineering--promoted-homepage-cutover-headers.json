@@ -3,19 +3,15 @@
   "id": "cityscroll-engineering/promoted-homepage-cutover-headers",
   "status": "implemented",
   "fingerprint": "promoted-homepage-cutover-headers.v1",
-  "updated_at": "2026-12-13T00:00:00.000Z",
+  "updated_at": "2026-12-14T00:00:00.000Z",
   "projections": [
     {
-      "id": "promoted-homepage-response",
-      "path": "site/start/response.mjs"
+      "id": "near-you-root-params",
+      "path": "site/near_you_root_params.mjs"
     },
     {
-      "id": "promoted-homepage-worker-pages-dispatch",
-      "path": "worker/test/start_preview.test.mjs"
-    },
-    {
-      "id": "promoted-homepage-document-contract",
-      "path": "test/start_candidate.test.mjs"
+      "id": "pages-root-query-dispatch",
+      "path": "worker/test/near_you_root_params.test.mjs"
     },
     {
       "id": "pages-home-header-profile",
