@@ -91,3 +91,68 @@ test("the confirmation shell still renders without a widget and only sends on cl
   // The confirm step never needs a bot-check; it must not load Turnstile.
   assert.doesNotMatch(html, /challenges\.cloudflare\.com/);
 });
+
+test("account pages honor validated same-origin return_to and bridge return labels without hardcoded product names", async () => {
+  const envWithBridge = {
+    ...ENABLED,
+    EXTERNAL_BRIDGES_JSON: JSON.stringify({
+      procurement: {
+        id: "wincitywork",
+        label: "WinCityWork",
+        basePath: "/wincitywork/",
+        returnFromParam: "wincitywork",
+        returnLabel: "← Return to WinCityWork",
+      },
+    }),
+  };
+
+  // Plain open-core deployment mentions no hardcoded proprietary product name.
+  const plainRes = await get("/account");
+  const plainHtml = await plainRes.text();
+  assert.doesNotMatch(plainHtml, /Waypoint|WinCityWork/);
+
+  // Validated same-origin return_to renders return link and persists for confirm.
+  const signRes = await handleAccountPage(
+    new Request("https://cityscroll.org/account?return_to=%2Fwincitywork%2Flive%23alerts"),
+    envWithBridge,
+    "/account",
+  );
+  const signHtml = await signRes.text();
+  assert.match(signHtml, /id="return-top" href="\/wincitywork\/live#alerts"/);
+  assert.match(signHtml, /← Return to WinCityWork/);
+  assert.match(signHtml, /across CityScroll and WinCityWork/);
+
+  // External or protocol-relative return_to is rejected cleanly.
+  const evilRes = await handleAccountPage(
+    new Request("https://cityscroll.org/account?return_to=https%3A%2F%2Fevil.example%2Fphish"),
+    envWithBridge,
+    "/account",
+  );
+  const evilHtml = await evilRes.text();
+  assert.doesNotMatch(evilHtml, /evil\.example/);
+  assert.doesNotMatch(evilHtml, /id="return-top"/);
+
+  // Confirm shell executes and reveals the return CTA pointing back to return_to after POST /confirm.
+  const confRes = await handleAccountPage(
+    new Request("https://cityscroll.org/account/confirm?return_to=%2Fwincitywork%2Flive"),
+    envWithBridge,
+    "/account/confirm",
+  );
+  const confHtml = await confRes.text();
+  const dom = new JSDOM(confHtml, {
+    runScripts: "dangerously",
+    url: "https://cityscroll.org/account/confirm?return_to=%2Fwincitywork%2Flive#token=tok123",
+  });
+  const { window } = dom;
+  try {
+    window.fetch = async () => ({ ok: true, json: async () => ({ ok: true }) });
+    window.document.getElementById("continue").click();
+    await new Promise((r) => setTimeout(r, 20));
+    const cta = window.document.getElementById("return-cta");
+    assert.equal(cta.hidden, false);
+    assert.equal(cta.getAttribute("href"), "/wincitywork/live");
+    assert.equal(cta.textContent, "← Return to WinCityWork");
+  } finally {
+    window.close();
+  }
+});

@@ -83,3 +83,33 @@ test("externalReturnSpec and externalOriginReturnLink enforce configured bridge 
   );
   assert.equal(externalOriginReturnLink("https://evil.example/"), null);
 });
+
+test("pages_edge rewrites the agency constellation back-link when ?from= matches EXTERNAL_BRIDGES_JSON", async () => {
+  const { default: pagesEdge } = await import("../site/pages_edge.mjs");
+  const sampleHtml = `<!doctype html><html><head><link rel="canonical" href="https://cityscroll.org/agencies/housing-authority/"><meta property="og:url" content="https://cityscroll.org/agencies/housing-authority/"></head><body><main data-civic-object-kind="agency-constellation"><p class="node-back civic-object-back"><a href="/agencies/">Back to agencies</a></p></main></body></html>`;
+  const env = {
+    EXTERNAL_BRIDGES_JSON: JSON.stringify(FIXTURE_BRIDGE),
+    ASSETS: {
+      fetch: async () => new Response(sampleHtml, { status: 200, headers: { "content-type": "text/html; charset=utf-8" } }),
+    },
+  };
+
+  const withFrom = await pagesEdge.fetch(
+    new Request("https://cityscroll.org/agencies/housing-authority/?from=partner"),
+    env,
+  );
+  assert.equal(withFrom.status, 200);
+  const withFromHtml = await withFrom.text();
+  assert.match(withFromHtml, /product-return/);
+  assert.match(withFromHtml, /<a href="\/partner\/" data-external-return="1">← Return to Partner Procurement<\/a>/);
+  assert.match(withFrom.headers.get("cache-control") || "", /private/);
+
+  const plain = await pagesEdge.fetch(
+    new Request("https://cityscroll.org/agencies/housing-authority/"),
+    env,
+  );
+  assert.equal(plain.status, 200);
+  const plainHtml = await plain.text();
+  assert.match(plainHtml, /<a href="\/agencies\/">Back to agencies<\/a>/);
+  assert.doesNotMatch(plainHtml, /data-external-return/);
+});
