@@ -208,6 +208,14 @@ def cohort_procurement(context: AssetExecutionContext) -> MaterializeResult:
     workspace = resolve_staging_workspace()
     node = _node_bin(env)
 
+    # cohort_procurement is a producer of a new procurement release group, not a
+    # consumer deriving from an older hydrated group. Clear any consumer hydration
+    # receipt left by r2_pinned_inputs so build_shared_procurement_read_model.mjs
+    # runs its full buildAndEmit() path with fresh sealed source provenance.
+    hydrated_receipt = workspace / ".artifacts/procurement-release-input-receipt.json"
+    if hydrated_receipt.exists():
+        hydrated_receipt.unlink()
+
     summary = _run_cohort_builders(
         context,
         workspace,
