@@ -2,11 +2,11 @@
   "schema": "cityscroll.architecture.watermark-shard.v1",
   "id": "canary:pages-edge-routes",
   "owner": "canary:pages-edge-routes",
-  "updated_at": "2026-12-10T19:37:06-05:00",
-  "commit": "17a77f53ea7454b58f1fbfb5ea98c24c801cc030",
+  "updated_at": "2026-12-14T12:46:38-05:00",
+  "commit": "bead1bbed033fa18a67463eaf181f4458b3334cf",
   "value": {
     "path": "site/_routes.json",
-    "count": 29,
-    "fingerprint": "6178fe766048ea67a50b13340e88edcbe228014f496155030ef0979f9d51290c"
+    "count": 33,
+    "fingerprint": "3d0949a807179fb22791bb864459613a5ea4ab690807769b9efc570a822b01f9"
   }
 }
