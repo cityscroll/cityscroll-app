@@ -92,6 +92,10 @@ import {
   startPreviewResponse,
   startRedirectResponse,
 } from "../../site/start/response.mjs";
+import {
+  handleBookPage,
+  oculusRedirectResponse,
+} from "../../site/book/response.mjs";
 import { handleHearings, handleMeetingICS, refreshHearings } from "./hearings.mjs";
 import { handleLandUpcomingHearings, refreshLandUpcomingHearings } from "./land_upcoming_hearings.mjs";
 import { handleZapProjectsLookup, refreshZapProjectsLookup } from "./zap_projects_lookup.mjs";
@@ -525,6 +529,12 @@ const worker = {
     if (MIRROR_HOSTS.has(hostname)) {
       if ((pathname === "/start" || pathname === "/start/") && (request.method === "GET" || request.method === "HEAD")) {
         return startRedirectResponse(search);
+      }
+      if ((pathname === "/oculus" || pathname === "/oculus/") && (request.method === "GET" || request.method === "HEAD")) {
+        return oculusRedirectResponse();
+      }
+      if ((pathname === "/book" || pathname === "/book/") && (request.method === "GET" || request.method === "HEAD")) {
+        return handleBookPage(request);
       }
       // Tracking and unrecognized parameters stay on the promoted homepage.
       // A recognized Near You parameter still opens the legacy document, and

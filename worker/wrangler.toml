@@ -115,6 +115,10 @@ routes = [
   { pattern = "cityscroll.org/agencies/transportation/relationships-data.json", zone_name = "cityscroll.org" },
   { pattern = "cityscroll.org/agencies/triborough-bridge-and-tunnel-authority/relationships-data.json", zone_name = "cityscroll.org" },
   { pattern = "cityscroll.org/agencies/youth-and-community-development/relationships-data.json", zone_name = "cityscroll.org" },
+  { pattern = "cityscroll.org/book", zone_name = "cityscroll.org" },
+  { pattern = "cityscroll.org/book/", zone_name = "cityscroll.org" },
+  { pattern = "cityscroll.org/oculus", zone_name = "cityscroll.org" },
+  { pattern = "cityscroll.org/oculus/", zone_name = "cityscroll.org" },
 ]
 # Keep every unprotected workers.dev surface closed. Public API traffic uses
 # the custom domains above, where zone security rules can apply.

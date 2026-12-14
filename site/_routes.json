@@ -2,6 +2,10 @@
   "version": 1,
   "include": [
     "/",
+    "/book",
+    "/book/",
+    "/oculus",
+    "/oculus/",
     "/meeting.ics",
     "/data-health*",
     "/notices/*",

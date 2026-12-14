@@ -262,6 +262,7 @@
 /site/board_neighborhood_refresh.mjs
 /site/board_profile_neighborhoods.mjs
 /site/board_search_producer.mjs
+/site/book/
 /site/borough_board_identity.mjs
 /site/borough_scope_links.mjs
 /site/brand.css
@@ -732,6 +733,7 @@
 /site/oath_trial_calendar.mjs
 /site/oath_trial_observation.mjs
 /site/observer_calendar_occurrences.mjs
+/site/oculus/
 /site/official_connections.mjs
 /site/official_influence.mjs
 /site/official_influence_ui.mjs

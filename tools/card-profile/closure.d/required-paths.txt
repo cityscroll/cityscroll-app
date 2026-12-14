@@ -377,6 +377,8 @@ site/bbl_mappluto_centroids.mjs
 site/bbl_reader.mjs
 site/beta_flags.js
 site/board_search_producer.mjs
+site/book/index.html
+site/book/response.mjs
 site/borough_board_identity.mjs
 site/borough_scope_links.mjs
 site/browse_concept_view.mjs
