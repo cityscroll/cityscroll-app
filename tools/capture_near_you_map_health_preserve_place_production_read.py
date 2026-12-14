@@ -919,7 +919,7 @@ def check() -> None:
 
 
 def capture(*, mutation_control: bool = False) -> dict:
-    from playwright.sync_api import sync_playwright
+    from cityscroll_browser import sync_playwright
 
     base = resolve_base()
     artifact = read_artifact_manifest(base)

@@ -1093,6 +1093,7 @@ CITYSCROLL_ADMIN_KEY authenticates the EMAIL HEALTH and STATS SANITY desk checks
 }
 
 const isDirect = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
+if (isDirect) await import("./test_network.cjs");
 if (isDirect) {
   main().then((code) => {
     process.exitCode = code;

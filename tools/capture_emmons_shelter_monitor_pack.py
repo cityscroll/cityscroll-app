@@ -16,7 +16,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
 
-from playwright.sync_api import Page, sync_playwright
+from cityscroll_browser import Page, sync_playwright
 from repository_revision import resolve_repository_revision
 
 ROOT = Path(__file__).resolve().parents[1]

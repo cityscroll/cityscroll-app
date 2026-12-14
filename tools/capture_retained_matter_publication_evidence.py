@@ -328,7 +328,7 @@ ROUTE_FOR_SPECIMEN = {
 
 
 def capture() -> dict:
-    from playwright.sync_api import sync_playwright
+    from cityscroll_browser import sync_playwright
 
     ARTIFACTS.mkdir(parents=True, exist_ok=True)
     rendered = render_fixtures()

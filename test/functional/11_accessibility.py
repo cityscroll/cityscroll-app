@@ -45,7 +45,7 @@ import json
 import os
 import pathlib
 import sys
-from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeoutError
+from cityscroll_browser import sync_playwright, TimeoutError as PlaywrightTimeoutError
 
 ROOT = pathlib.Path(__file__).parents[2]
 sys.path.insert(0, str(ROOT / "test" / "functional" / "assets"))

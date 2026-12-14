@@ -275,7 +275,7 @@ def run_writer_self_tests() -> None:
 
 
 def run_contract_evidence_case(base: str | None = None) -> None:
-    from playwright.sync_api import sync_playwright
+    from cityscroll_browser import sync_playwright
 
     staging = server = None
     owns_server = False

@@ -14,7 +14,7 @@ from pathlib import Path
 import sys
 from urllib.parse import urlsplit
 
-from playwright.sync_api import Browser, BrowserContext, Page, Route, sync_playwright
+from cityscroll_browser import Browser, BrowserContext, Page, Route, sync_playwright
 
 sys.path.insert(0, str(Path(__file__).parent / "assets"))
 from ci_waits import wait_for_function, wait_for_locator  # noqa: E402

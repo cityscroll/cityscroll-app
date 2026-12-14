@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { parseWorkflowText } from "../tools/check_github_workflows_yaml.mjs";
 
 import {
   CUTOVER_TARGETS,
@@ -236,27 +237,23 @@ test("scheduled monitor is dispatchable but never a pull-request or merge-queue 
   assert.match(workflow, /schedule:/);
   assert.match(workflow, /workflow_dispatch:/);
   assert.match(workflow, /node tools\/cutover_regression\.mjs/);
-  assert.match(workflow, /Full public demo-link contract on production/);
   assert.match(workflow, /attachment-metadata\/receipt/);
   assert.match(workflow, /CROL_DEMO_LINK_IDS: notice-cannonsville-attachment/);
   assert.doesNotMatch(workflow, /continue-on-error/);
   assert.doesNotMatch(workflow, /pull_request:|merge_group:|push:/);
 });
 
-test("scheduled monitor owns the full production demo-link contract", () => {
-  const workflow = readFileSync(
-    new URL("../.github/workflows/cutover-regression.yml", import.meta.url),
-    "utf8",
-  );
-  assert.match(workflow, /uses: \.\/\.github\/actions\/setup-playwright/);
-  assert.match(workflow, /CROL_BASE: https:\/\/cityscroll\.org\//);
-  assert.match(workflow, /Full public demo-link contract on production/);
-  assert.match(workflow, /python3 test\/functional\/20_demo_links\.py/);
-  // Primary production step runs the full manifest (no ID filter on that step).
-  const full = workflow.slice(
-    workflow.indexOf("Full public demo-link contract on production"),
-  );
-  const fullEnv = full.slice(0, full.indexOf("run:"));
-  assert.doesNotMatch(fullEnv, /CROL_DEMO_LINK_IDS/);
-  assert.doesNotMatch(workflow, /continue-on-error:\s*true/);
+test("scheduled browser checks select only published live contracts", () => {
+  const [config] = parseWorkflowText(readFileSync(
+    new URL("../.github/workflows/cutover-regression.yml", import.meta.url), "utf8",
+  ));
+  const { entries } = JSON.parse(readFileSync(new URL("../site/demo/demo-links.json", import.meta.url)));
+  const steps = config.jobs.monitor.steps;
+  assert.ok(steps.some(step => step.uses === "./.github/actions/setup-playwright"));
+  const demos = steps.filter(step => step.run?.includes("20_demo_links.py"));
+  assert.equal(demos.length, 2);
+  for (const step of demos) {
+    assert.ok(entries.some(entry => !entry.localOnly && entry.id === step.env.CROL_DEMO_LINK_IDS));
+    assert.ok(!step["continue-on-error"]);
+  }
 });

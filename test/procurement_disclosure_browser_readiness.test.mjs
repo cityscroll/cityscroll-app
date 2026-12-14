@@ -22,7 +22,7 @@ function pythonPlaywrightChromiumAvailable() {
     "python3",
     [
       "-c",
-      "from playwright.sync_api import sync_playwright\n"
+      "from tools.cityscroll_browser import sync_playwright\n"
       + "with sync_playwright() as p:\n"
       + "    browser = p.chromium.launch(headless=True)\n"
       + "    browser.close()\n",

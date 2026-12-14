@@ -294,7 +294,7 @@ ROUTES = {
 def capture() -> dict:
     sys.path.insert(0, str(ROOT / "test" / "functional" / "assets"))
     from a11y_gate import failing_violations
-    from playwright.sync_api import sync_playwright
+    from cityscroll_browser import sync_playwright
 
     prepare_specimens()
     IMAGES.mkdir(parents=True, exist_ok=True)

@@ -6,7 +6,7 @@ from __future__ import annotations
 import os
 from urllib.parse import parse_qsl, urlencode, urlsplit
 
-from playwright.sync_api import sync_playwright
+from cityscroll_browser import sync_playwright
 
 
 BASE = os.environ.get("CROL_BASE", "http://127.0.0.1:8000").rstrip("/")

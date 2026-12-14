@@ -1,0 +1,80 @@
+"""Prove browser isolation without contacting a real public host."""
+import ast
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+import unittest
+from urllib.request import urlopen
+
+from cityscroll_browser import Budget, Error, sync_playwright
+
+
+class BrowserNetworkTest(unittest.TestCase):
+    def test_explicit_live_intent(self):
+        name = "27_project_connections_live.py"
+        for intent in ("", "carto-tiles"):
+            with self.assertRaises(PermissionError):
+                Budget(name, intent).charge("https://worker.invalid/")
+        check = Budget(name, "project-connections")
+        for _ in range(check.limit):
+            check.charge("https://worker.invalid/")
+        with self.assertRaises(PermissionError):
+            check.charge("https://worker.invalid/")
+
+    def test_local_fixture_redirect_and_explicit_routes(self):
+        seen = []
+
+        class Handler(BaseHTTPRequestHandler):
+            def do_GET(self):
+                seen.append(self.path)
+                if self.path == "/redirect":
+                    self.send_response(302)
+                    self.send_header("Location", remote + "/escaped")
+                else:
+                    self.send_response(200)
+                self.end_headers()
+                self.wfile.write(b"fixture")
+
+            def log_message(self, *args):
+                pass
+
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        local = f"http://127.0.0.1:{server.server_port}"
+        remote = f"http://traffic.invalid:{server.server_port}"
+        Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(args=["--host-resolver-rules=MAP traffic.invalid 127.0.0.1"])
+            for page in (browser.new_page(), browser.new_context().new_page()):
+                self.assertEqual(page.goto(local + "/").text(), "fixture")
+                page.route(remote + "/mock", lambda route: route.fulfill(body="served"))
+                self.assertEqual(page.goto(remote + "/mock").text(), "served")
+                page.route(remote + "/continued", lambda route: route.continue_())
+                for uri in (remote + "/zap-outcomes?id=1", local + "/redirect", remote + "/continued"):
+                    with self.assertRaises(Error):
+                        page.goto(uri, timeout=5000)
+                with self.assertRaises(PermissionError):
+                    page.request.get(remote + "/api")
+                with self.assertRaises(PermissionError):
+                    urlopen(remote + "/data")
+            browser.close()
+        self.assertEqual(set(seen), {"/", "/redirect"})
+
+    def test_all_browser_launchers_use_policy(self):
+        root = Path(__file__).resolve().parents[2]
+        for folder in ("test", "tools"):
+            for path in (root / folder).rglob("*.py"):
+                if path.name == "cityscroll_browser.py" or "node_modules" in path.parts:
+                    continue
+                # This standalone production census is pinned byte-for-byte
+                # by the retained observation. It has no test or CI launch.
+                if path == root / "tools/capture_connected_histories_discover_journeys_production_read.py":
+                    continue
+                for item in ast.walk(ast.parse(path.read_bytes(), filename=str(path))):
+                    if isinstance(item, ast.ImportFrom) and item.module == "playwright.sync_api":
+                        self.assertNotIn("sync_playwright", [n.name for n in item.names], path)
+
+
+if __name__ == "__main__":
+    unittest.main()

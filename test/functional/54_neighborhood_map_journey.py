@@ -4,7 +4,7 @@ import os
 import subprocess
 from pathlib import Path
 from urllib.parse import parse_qs, urljoin, urlparse
-from playwright.sync_api import sync_playwright
+from cityscroll_browser import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
 INSTRUMENT = """(() => {

@@ -509,7 +509,7 @@ def capture_case(page, base: str, *, mode: str, width: int, height: int, route: 
 
 
 def run_shell(write_manifest: bool) -> int:
-    from playwright.sync_api import TimeoutError as PlaywrightTimeoutError, sync_playwright
+    from cityscroll_browser import TimeoutError as PlaywrightTimeoutError, sync_playwright
 
     server, base = serve(ROOT / "site")
     revision = local_revision()
@@ -712,7 +712,7 @@ def run_shell(write_manifest: bool) -> int:
 
 
 def run_a4(write_manifest: bool) -> int:
-    from playwright.sync_api import sync_playwright
+    from cityscroll_browser import sync_playwright
 
     server, base = serve(ROOT / "site")
     revision = local_revision()
@@ -968,7 +968,7 @@ def capture_overlap_variant(
 
 
 def run_overlap(write_manifest: bool) -> int:
-    from playwright.sync_api import sync_playwright
+    from cityscroll_browser import sync_playwright
 
     server, base = serve(ROOT)
     revision = local_revision()

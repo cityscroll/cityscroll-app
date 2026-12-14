@@ -13,7 +13,7 @@ matched as a captcha widget if one slips through.
 import os
 import pathlib
 import sys
-from playwright.sync_api import sync_playwright
+from cityscroll_browser import sync_playwright
 
 BASE = os.environ.get("CROL_BASE", "http://localhost:8000/")
 SPA_ENTRY = BASE.rstrip("/") + "/index.html"

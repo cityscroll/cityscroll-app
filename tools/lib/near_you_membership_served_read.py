@@ -457,7 +457,7 @@ def capture_membership_served_read(
         require_served_page_revision_contains_delivery,
         revision_contains_ancestor,
     )
-    from playwright.sync_api import sync_playwright
+    from cityscroll_browser import sync_playwright
 
     try:
         required_ancestor = load_recorded_delivery(DELIVERY_PATH)

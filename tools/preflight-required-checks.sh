@@ -120,7 +120,7 @@ run_and_fail() {
 }
 
 run_node_test() {
-  local node_options="${NODE_OPTIONS:-}"
+  local node_options="${NODE_OPTIONS:-} --require=$PROJECT_ROOT/tools/test_network.cjs"
   local preload="$PROJECT_ROOT/test/helpers/test_clock_preload.mjs"
   if [[ -n "${CITYSCROLL_TEST_TIME_SHIFT_DAYS:-}" && "$node_options" != *"$preload"* ]]; then
     node_options="${node_options:+$node_options }--import=$preload"
@@ -474,6 +474,8 @@ preflight_site_paths_changed() {
 }
 
 family_site_node() {
+  run_and_fail python3 test/functional/browser_network_test.py
+  run_and_fail python3 test/functional/land_network_test.py
   run_and_fail npm ci --ignore-scripts --no-audit --no-fund
   # Config observers consume typed TOML/YAML. Check the same prerequisites CI
   # installs, rather than allowing tests to depend on an incidental environment.

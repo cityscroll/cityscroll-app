@@ -272,7 +272,7 @@ def main() -> int:
     if not map_wiring_ok():
         raise SystemExit("site/app/map.mjs is not wired to resolveGeographyAddressEntry")
 
-    from playwright.sync_api import sync_playwright
+    from cityscroll_browser import sync_playwright
 
     revision = resolve_repository_revision(ROOT)
     SCREENSHOT_DIR.mkdir(parents=True, exist_ok=True)

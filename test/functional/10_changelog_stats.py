@@ -1,7 +1,7 @@
 """Deep-link handoff for the retired changelog route, plus stats availability."""
 import json
 import os
-from playwright.sync_api import sync_playwright
+from cityscroll_browser import sync_playwright
 
 BASE = os.environ.get("CROL_BASE", "http://localhost:8000/")
 

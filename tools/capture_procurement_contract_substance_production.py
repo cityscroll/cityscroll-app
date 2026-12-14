@@ -12,7 +12,7 @@ import hashlib
 import json
 import sys
 
-from playwright.sync_api import sync_playwright
+from cityscroll_browser import sync_playwright
 
 
 CONTRACT_ID = "CT107120258801626"

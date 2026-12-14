@@ -26,7 +26,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from playwright.sync_api import Page, sync_playwright
+from cityscroll_browser import Page, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "docs" / "evidence" / "measurement-accountability" / "capture-manifest.json"

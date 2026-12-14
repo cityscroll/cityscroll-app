@@ -209,6 +209,8 @@ jobs:
       - name: Run retained browser journeys
         id: journeys
         continue-on-error: true
+        env:
+          NODE_OPTIONS: --require=${{ github.workspace }}/tools/test_network.cjs
         run: node --test test/browser/*.test.mjs
       - name: Run functional suite
         id: functional

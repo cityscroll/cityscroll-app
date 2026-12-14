@@ -11,7 +11,7 @@ import json
 import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from cityscroll_browser import sync_playwright
 from capture_guide_release import serve
 from repository_revision import resolve_repository_revision
 

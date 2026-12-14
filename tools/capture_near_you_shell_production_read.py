@@ -32,7 +32,7 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from cityscroll_browser import sync_playwright
 
 from deployed_capture_ancestor import (
     load_recorded_delivery,

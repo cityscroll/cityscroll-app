@@ -469,7 +469,7 @@ def main() -> None:
         ["git", "rev-parse", "--short=9", "HEAD"], cwd=ROOT, text=True
     ).strip()
     try:
-        from playwright.sync_api import sync_playwright
+        from cityscroll_browser import sync_playwright
 
         captures: list[dict[str, object]] = []
         with sync_playwright() as playwright:

@@ -47,7 +47,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from playwright.sync_api import Page, Route, sync_playwright
+from cityscroll_browser import Page, Route, sync_playwright
 
 from land_network import isolate_land_page
 

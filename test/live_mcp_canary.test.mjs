@@ -1,18 +1,9 @@
 // CS-10 · Verify the deployed MCP endpoint externally.
 //
-// This is the one test in the repository that is deliberately network-bound:
-// it crosses public DNS to the deployed production MCP endpoint and proves
-// production routing, protocol negotiation, the deployed tool inventory, two
-// bounded reads, and a clean invalid-tool failure. Node's test runner gives
-// each explicitly-named file its own process with no visibility into sibling
-// files on the same command line, so this file cannot tell "invoked alone"
-// apart from "swept up by `test/*.test.mjs`" on its own — CS10_SKIP_LIVE_CANARY
-// is the explicit signal the fast, always-on sweep (ci.yml, the local
-// preflight script, and the full-checkout evidence script) sets so this stays
-// fast and network-independent there. It runs for real from
-// .github/workflows/deploy-worker.yml's post-deploy smoke job and from a
-// direct `node --test test/live_mcp_canary.test.mjs`, neither of which sets
-// that variable. The card's negative rule ("do not exercise watch creation
+// Only the explicitly selected post-deployment check contacts the public
+// endpoint. A normal file run and the fast glob both stay offline. The
+// CS10_SKIP_LIVE_CANARY override always takes precedence. The card's
+// negative rule ("do not exercise watch creation
 // ...") and boundary rule ("no fetch override, no handleMcp() import, no
 // fixture environment, no local Worker dispatch") are asserted below against
 // this file's and the canary's own source text, not just against one run's
@@ -28,8 +19,9 @@
 // deployed endpoint.
 //
 // Card: cityscroll-engineering/live-remote-mcp-canary
-// Verify: node --test test/live_mcp_canary.test.mjs
+// Verify: CITYSCROLL_LIVE_CHECK=mcp node --test test/live_mcp_canary.test.mjs
 
+import "../tools/test_network.cjs";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -214,8 +206,8 @@ test("A5: notice citation and missing-notice assertions run against fixtures (lo
   );
 });
 
-if (process.env.CS10_SKIP_LIVE_CANARY) {
-  test("CS-10 live MCP canary skipped: CS10_SKIP_LIVE_CANARY is set (fast, network-independent sweep)", () => {});
+if (process.env.CS10_SKIP_LIVE_CANARY || process.env.CITYSCROLL_LIVE_CHECK !== "mcp") {
+  test("CS-10 live MCP canary skipped: offline test run", () => {});
 } else {
   const { EVIDENCE_CLASSES, EXECUTION_ENVIRONMENTS } = await import("../capabilities/evidence_classification.mjs");
   const { runLiveMcpCanary } = await import("../tools/verify_live_remote_mcp_canary.mjs");

@@ -131,7 +131,7 @@ function pythonPlaywrightChromiumAvailable() {
     "python3",
     [
       "-c",
-      "from playwright.sync_api import sync_playwright\n"
+      "from tools.cityscroll_browser import sync_playwright\n"
       + "with sync_playwright() as p:\n"
       + "    browser = p.chromium.launch(headless=True)\n"
       + "    browser.close()\n",
@@ -184,7 +184,7 @@ function measureBoundaryControlsInBrowser({ stylesheet, controlsHtml }) {
   // Pass the shipped CSS + markup on stdin so argv stays under ARG_MAX and the
   // suite leaves no scratch HTML for check_temp_leaks.
   const script = `
-from playwright.sync_api import sync_playwright
+from tools.cityscroll_browser import sync_playwright
 import json, sys
 payload = json.load(sys.stdin)
 css = payload["stylesheet"]

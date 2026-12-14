@@ -18,7 +18,7 @@ from fixture_clock import pin_fixture_clock  # noqa: E402
 
 
 def main() -> None:
-    from playwright.sync_api import sync_playwright
+    from cityscroll_browser import sync_playwright
 
     base = os.environ.get("CROL_BASE", "")
     server = None

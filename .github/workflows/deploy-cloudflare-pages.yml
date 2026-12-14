@@ -52,6 +52,9 @@ jobs:
         with:
           node-version: 22
       - name: Require complete or honestly unavailable project connections
+        env:
+          CITYSCROLL_LIVE_CHECK: project-connections
+          NODE_OPTIONS: --require=${{ github.workspace }}/tools/test_network.cjs
         run: node tools/project_connections_smoke.mjs --timeout-ms 720000 --interval-ms 20000
 
   deploy:
@@ -310,6 +313,9 @@ jobs:
           } >> "$GITHUB_OUTPUT"
           echo "Smoke origin: ${base}/ (preview=${IS_PREVIEW})"
       - name: Smoke deploy target
+        env:
+          CITYSCROLL_LIVE_CHECK: url-smoke
+          NODE_OPTIONS: --require=${{ github.workspace }}/tools/test_network.cjs
         run: >-
           node tools/live_url_smoke.mjs
           --base-url ${{ steps.origin.outputs.base_host }}
@@ -317,11 +323,13 @@ jobs:
           --interval-ms 20000
       - name: Verify keyed CARTO basemap tiles in a real browser
         env:
+          CITYSCROLL_LIVE_CHECK: carto-tiles
           CROL_BASE: ${{ steps.origin.outputs.base_host }}
         run: python3 test/functional/49_carto_basemap_key_live.py
       - name: Verify keyed CARTO basemap tiles on the production origin
         if: needs.deploy.outputs.is_preview != 'true'
         env:
+          CITYSCROLL_LIVE_CHECK: carto-tiles
           CROL_BASE: https://cityscroll.org
         run: |
           for attempt in {1..12}; do
@@ -336,10 +344,11 @@ jobs:
       - name: Verify neighborhood selection, visible map, and scoped records on production
         if: needs.deploy.outputs.is_preview != 'true'
         env:
+          CITYSCROLL_LIVE_CHECK: neighborhood-map
           CROL_BASE: https://cityscroll.org
         run: |
           for attempt in {1..6}; do
-            if python3 test/functional/54_neighborhood_map_journey.py && python3 test/functional/60_near_you_visible_map.py; then
+            if python3 test/functional/54_neighborhood_map_journey.py && CITYSCROLL_LIVE_CHECK=near-you-map python3 test/functional/60_near_you_visible_map.py; then
               exit 0
             fi
             if [ "$attempt" -eq 6 ]; then
@@ -350,6 +359,8 @@ jobs:
       - name: Post-deploy procurement detail parity canary
         if: needs.deploy.outputs.is_preview != 'true'
         env:
+          CITYSCROLL_LIVE_CHECK: procurement-detail
+          NODE_OPTIONS: --require=${{ github.workspace }}/tools/test_network.cjs
           LIVE_PROCUREMENT_CANARY: "1"
           CITYSCROLL_PROCUREMENT_BASE_URL: ${{ steps.origin.outputs.base_host }}
           CITYSCROLL_PROCUREMENT_API_BASE_URL: https://api.cityscroll.org
@@ -357,6 +368,8 @@ jobs:
       - name: Post-deploy procurement disclosure reader-proof collection
         if: needs.deploy.outputs.is_preview != 'true'
         env:
+          CITYSCROLL_LIVE_CHECK: procurement-disclosure
+          NODE_OPTIONS: --require=${{ github.workspace }}/tools/test_network.cjs
           CITYSCROLL_DISCLOSURE_BROWSER: "1"
           # HTTP observations stay on the immutable deployment URL.
           CITYSCROLL_PROCUREMENT_BASE_URL: ${{ steps.origin.outputs.base_host }}
@@ -374,6 +387,9 @@ jobs:
           node tools/capture_procurement_disclosure_production_proof.mjs --production --artifacts-dir .artifacts
       - name: Route inventory parity vs live site (production only)
         if: needs.deploy.outputs.is_preview != 'true'
+        env:
+          CITYSCROLL_LIVE_CHECK: pages-parity
+          NODE_OPTIONS: --require=${{ github.workspace }}/tools/test_network.cjs
         run: >-
           node tools/pages_route_parity.mjs
           --reference https://cityscroll.org
@@ -383,15 +399,20 @@ jobs:
           --out docs/evidence/cloudflare-pages-route-parity.md
       - name: Render demo-link contract on deploy target
         env:
+          CITYSCROLL_LIVE_CHECK: demo-links
           CROL_BASE: ${{ steps.origin.outputs.base_url }}
           CROL_DEMO_LINK_IDS: exam-guide
         run: python3 test/functional/20_demo_links.py
       - name: Post-deploy Contracts snapshot freshness smoke
         env:
+          CITYSCROLL_LIVE_CHECK: contracts-freshness
           CROL_BASE: ${{ steps.origin.outputs.base_url }}
           CROL_CONTRACTS_FRESHNESS_STRICT: "1"
         run: python3 test/functional/48_contracts_freshness_live.py
       - name: Post-deploy first-class resident freshness smoke
+        env:
+          CITYSCROLL_LIVE_CHECK: first-class
+          NODE_OPTIONS: --require=${{ github.workspace }}/tools/test_network.cjs
         run: >-
           node tools/first_class_live_smoke.mjs
           --base-url ${{ steps.origin.outputs.base_host }}
@@ -407,7 +428,7 @@ jobs:
           const base = "https://cityscroll.pages.dev";
           let evidence = { status: "FAIL", probe_status: "failed", reason: "served artifact manifest could not be fetched" };
           try {
-            const response = await fetch(base + "/artifact-manifest.json");
+            const response = await fetch(base + "/artifact-manifest.json", {redirect: "error", headers: {"User-Agent": "CityScrollSmoke/1.0 (artifact-identity)"}});
             const manifest = await response.json();
             evidence = {
               status: response.ok ? "PASS" : "FAIL",
@@ -441,9 +462,13 @@ jobs:
             .artifacts/procurement-disclosure-readiness.json
           if-no-files-found: warn
       - name: Post-deploy project-connections API smoke
+        env:
+          CITYSCROLL_LIVE_CHECK: project-connections
+          NODE_OPTIONS: --require=${{ github.workspace }}/tools/test_network.cjs
         run: node tools/project_connections_smoke.mjs --timeout-ms 720000 --interval-ms 20000
       - name: Post-deploy project-connections browser smoke
         env:
+          CITYSCROLL_LIVE_CHECK: project-connections
           CROL_BASE: ${{ steps.origin.outputs.base_url }}
           # Keep deploy conclusions tied to a committed read-model canary.
           CROL_PROJECT_CONNECTIONS_ID: "2022M0258"

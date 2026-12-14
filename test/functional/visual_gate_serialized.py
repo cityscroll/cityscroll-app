@@ -176,7 +176,7 @@ def main() -> int:
 
     sys.path.insert(0, str(pathlib.Path(__file__).parent))
     sys.path.insert(0, str(pathlib.Path(__file__).parent / "assets"))
-    from playwright.sync_api import sync_playwright
+    from cityscroll_browser import sync_playwright
     from visual_hygiene_gate import check_route
     from visual_hygiene_sitewide import EXTRA_CHECKS, entity_routes, start_edge_server
 

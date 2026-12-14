@@ -18,7 +18,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 from bs4 import BeautifulSoup
-from playwright.sync_api import sync_playwright
+from cityscroll_browser import sync_playwright
 from capture_guide_product_access import serve
 from capture_guide_illustrations import following_html
 

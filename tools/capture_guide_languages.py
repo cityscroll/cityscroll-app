@@ -8,7 +8,7 @@ Screenshots remain ignored. Uses the guide's existing headless preview and captu
 import argparse, hashlib, json, subprocess, sys
 from pathlib import Path
 from datetime import datetime, timezone
-from playwright.sync_api import sync_playwright
+from cityscroll_browser import sync_playwright
 from capture_guide_release import serve
 from capture_guide_illustrations import install_routes, SCRATCH
 

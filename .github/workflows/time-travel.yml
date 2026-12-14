@@ -137,7 +137,7 @@ jobs:
       - uses: ./.github/actions/ensure-meetings-release
       - name: Run shifted unit family
         env:
-          NODE_OPTIONS: --import=${{ github.workspace }}/test/helpers/test_clock_preload.mjs
+          NODE_OPTIONS: --require=${{ github.workspace }}/tools/test_network.cjs --import=${{ github.workspace }}/test/helpers/test_clock_preload.mjs
         run: |
           set -euo pipefail
           test_files=()
@@ -200,6 +200,8 @@ jobs:
         with:
           node-version: "22"
       - name: Verify emitted shard and aggregate checks
+        env:
+          NODE_OPTIONS: --require=${{ github.workspace }}/tools/test_network.cjs
         run: node --test --test-name-pattern="time-travel matrix expands to twelve shards" test/test_clock.test.mjs
 
   time-travel-combined-plus-1d:

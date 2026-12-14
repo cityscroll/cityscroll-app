@@ -20,7 +20,7 @@ import sys
 import threading
 import time
 
-from playwright.sync_api import Route, TimeoutError as PlaywrightTimeoutError, sync_playwright
+from cityscroll_browser import Route, TimeoutError as PlaywrightTimeoutError, sync_playwright
 
 ROOT = Path(__file__).parents[2]
 sys.path.insert(0, str(ROOT))

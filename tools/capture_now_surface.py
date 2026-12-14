@@ -11,7 +11,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import threading
 
-from playwright.sync_api import Page, Route, sync_playwright
+from cityscroll_browser import Page, Route, sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[1]

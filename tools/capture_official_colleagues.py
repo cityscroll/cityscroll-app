@@ -362,7 +362,7 @@ def capture(base: str, documents: dict, selection: dict) -> list[dict]:
     # Playwright stays a run-path import so --self-test (and any other
     # browserless validator) can exercise fixture selection on a Python that
     # has not installed the browser stack.
-    from playwright.sync_api import sync_playwright
+    from cityscroll_browser import sync_playwright
 
     revision = repository_revision()
     blob = source_blob()
