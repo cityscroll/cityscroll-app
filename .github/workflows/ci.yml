@@ -47,7 +47,6 @@ jobs:
       changelog_only: ${{ steps.path_class.outputs.changelog_only }}
       # true when every path is docs/** or top-level Markdown (see tools/docs-only-path-guard.sh).
       docs_only: ${{ steps.path_class.outputs.docs_only }}
-      homepage_content: ${{ steps.path_class.outputs.homepage_content }}
       procurement_docs_only: ${{ steps.path_class.outputs.procurement_docs_only }}
       # true unless a bounded change qualifies for a focused check.
       unit_full: ${{ steps.path_class.outputs.unit_full }}
@@ -167,19 +166,12 @@ jobs:
             docs_only=true
             echo "Docs-only path set — unit suite and browser gates take the fast path."
           fi
-          homepage_content=false
-          # Service and CI changes cannot self-exempt. Run the classifier from
-          # the base tree against the exact candidate Git tree.
-          homepage_classifier="$RUNNER_TEMP/classify_homepage_content.py"
-          if [ -n "$HOMEPAGE_BASE" ] && git show "$HOMEPAGE_BASE:tools/classify_homepage_content.py" > "$homepage_classifier" 2>/dev/null; then
-            homepage_content=$(python3 "$homepage_classifier" "$HOMEPAGE_BASE" "$HOMEPAGE_HEAD" || printf false)
-          fi
           procurement_docs_only=false
           procurement_classifier="$RUNNER_TEMP/classify_procurement_docs.py"
           if [ -n "$HOMEPAGE_BASE" ] && git show "$HOMEPAGE_BASE:tools/classify_procurement_docs.py" > "$procurement_classifier" 2>/dev/null; then
             procurement_docs_only=$(python3 "$procurement_classifier" "$HOMEPAGE_BASE" "$HOMEPAGE_HEAD" || printf false)
           fi
-          if [ "$changelog_only" = true ] || [ "$docs_only" = true ] || [ "$homepage_content" = true ] || [ "$procurement_docs_only" = true ]; then
+          if [ "$changelog_only" = true ] || [ "$docs_only" = true ] || [ "$procurement_docs_only" = true ]; then
             unit_full=false
           else
             unit_full=true
@@ -187,18 +179,14 @@ jobs:
           {
             echo "changelog_only=${changelog_only}"
             echo "docs_only=${docs_only}"
-            echo "homepage_content=${homepage_content}"
             echo "procurement_docs_only=${procurement_docs_only}"
             echo "unit_full=${unit_full}"
           } >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-node@v4
-        if: steps.path_class.outputs.homepage_content == 'true' || steps.path_class.outputs.procurement_docs_only == 'true' || github.event_name == 'pull_request' || github.event_name == 'merge_group'
+        if: steps.path_class.outputs.procurement_docs_only == 'true' || github.event_name == 'pull_request' || github.event_name == 'merge_group'
         with:
           node-version-file: .node-version
-      - name: Verify focused homepage content
-        if: steps.path_class.outputs.homepage_content == 'true'
-        run: node --test test/start_candidate.test.mjs
       - name: Restore tracked data for focused procurement checks
         if: steps.path_class.outputs.procurement_docs_only == 'true'
         run: git restore --ignore-skip-worktree-bits --worktree -- site/data/
@@ -868,9 +856,6 @@ jobs:
       - name: Fail when changed-path checks are missing or fail
         if: always() && needs.changes.result != 'success'
         run: exit 1
-      - name: Focused homepage checks passed
-        if: needs.changes.outputs.homepage_content == 'true'
-        run: echo "The homepage scope and parity checks passed in Detect changed paths."
       - name: Focused procurement-documents checks passed
         if: needs.changes.outputs.procurement_docs_only == 'true'
         run: echo "The procurement documents and listings verification checks passed in Detect changed paths."

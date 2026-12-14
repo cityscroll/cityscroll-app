@@ -10,7 +10,6 @@ import { checkClientModuleAssets } from "../tools/check_client_module_assets.mjs
 import { withTempDir } from "../tools/lib/with_temp_dir.mjs";
 
 const REPOSITORY_ROOT = fileURLToPath(new URL("../", import.meta.url));
-const START_PREVIEW_BOOT = '<script type="module" src="/start/preview.mjs"></script>';
 
 function writePublicDocument(root, route, marker) {
   const directory = join(root, route);
@@ -48,41 +47,8 @@ test("public site build publishes capability modules reached by client code", as
   });
 });
 
-test("Static Pages destinations boot the opt-in module without replacing their documents", async () => {
-  await withTempDir("start-preview-build", async (temporary) => {
-    const source = join(temporary, "source");
-    const destination = join(temporary, "public");
-    writePublicDocument(source, "", "home-normal-rendering");
-    writePublicDocument(source, "browse", "browse-normal-rendering");
-    writePublicDocument(source, "browse/contracts", "browse-subpage-rendering");
-    writePublicDocument(source, "search", "search-normal-rendering");
-    writePublicDocument(source, "now", "now-normal-rendering");
-    writePublicDocument(source, "guide/reference", "guide-normal-rendering");
-    mkdirSync(join(source, "start"), { recursive: true });
-    writeFileSync(join(source, "start", "preview.mjs"), "export {};\n");
-
-    const result = buildPublicFixture(source, destination);
-    assert.equal(result.status, 0, result.stderr);
-    for (const [route, marker] of [
-      ["search/index.html", "search-normal-rendering"],
-      ["now/index.html", "now-normal-rendering"],
-      ["guide/reference/index.html", "guide-normal-rendering"],
-    ]) {
-      const document = readFileSync(join(destination, route), "utf8");
-      assert.ok(document.includes(START_PREVIEW_BOOT), `${route} boots the preview module`);
-      assert.ok(document.includes(`<main>${marker}</main>`), `${route} retains normal rendering`);
-      assert.ok(!document.includes('/start/preview.css'), `${route} does not load preview CSS before opt-in`);
-    }
-    for (const route of ["browse/index.html", "browse/contracts/index.html"]) {
-      const document = readFileSync(join(destination, route), "utf8");
-      assert.ok(!document.includes(START_PREVIEW_BOOT), `${route} is handled by the Pages edge`);
-    }
-    assert.ok(!readFileSync(join(destination, "index.html"), "utf8").includes(START_PREVIEW_BOOT));
-  });
-});
-
-test("minimal site fixtures without the preview module build unchanged", async () => {
-  await withTempDir("start-preview-minimal", async (temporary) => {
+test("minimal site fixtures build without injecting external navigation scripts", async () => {
+  await withTempDir("public-site-minimal", async (temporary) => {
     const source = join(temporary, "source");
     const destination = join(temporary, "public");
     writePublicDocument(source, "", "home");

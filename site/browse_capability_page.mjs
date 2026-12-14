@@ -11,6 +11,7 @@
 import { serializeCapabilityXml } from "../capabilities/semantic_view_projection.mjs";
 import { BROWSE_FACETS, BROWSE_GROUPS } from "./browse_view.mjs";
 import { renderCapabilityPageShell } from "./capability_ui_shell.mjs";
+import { resolveProcurementBridge } from "./external_bridge.mjs";
 import { loadContractsPage, parseContractsQuery } from "./contracts_capability_page.mjs";
 import { loadExamsPage, parseExamsQuery } from "./exams_capability_page.mjs";
 import { buildMeetingsResult, parseMeetingsQuery, withBsaSessions } from "./meetings_capability_page.mjs";
@@ -203,8 +204,12 @@ export function renderBrowseCapabilityPage(directory, opts = {}) {
   const note = unavailable.length
     ? `<p class="cap-note" role="status">Counts for ${directoryEsc(unavailable.map((item) => item.title).join(", "))} could not be read just now; their collections are still linked below.</p>`
     : "";
+  const bridge = resolveProcurementBridge(opts);
+  const bridgeHtml = bridge?.browseBannerText
+    ? `<p class="cap-directory-bridge"><a href="${directoryEsc(bridge.basePath)}">${directoryEsc(bridge.browseBannerText)}</a></p>`
+    : `<span data-external-bridge-slot="browse-banner"></span>`;
   // The directory keeps the identity marker journeys and captures wait on to recognise Browse.
-  const body = `<div class="cap-directory-page" data-build-rendered="browse-landing"><header class="cap-header"><div><h1>Browse NYC public records</h1><p class="cap-subtitle">Choose a type of record, then search or filter that collection.</p></div><p class="cap-directory-bridge"><a href="/wincitywork/">Bidding on a city RFP? Open WinCityWork →</a></p></header>
+  const body = `<div class="cap-directory-page" data-build-rendered="browse-landing"><header class="cap-header"><div><h1>Browse NYC public records</h1><p class="cap-subtitle">Choose a type of record, then search or filter that collection.</p></div>${bridgeHtml}</header>
 ${renderSearch(directory, query)}
 <section class="cap-directory" data-browse-families aria-labelledby="browse-families-heading"><h2 id="browse-families-heading" class="cap-directory-heading">Record types</h2>${note}<div class="cap-directory-grid">${directory.items.map(renderCard).join("")}</div></section>
 ${renderFreshness(directory)}</div>`;
@@ -218,7 +223,8 @@ ${renderFreshness(directory)}</div>`;
     canonicalHref: `https://cityscroll.org${BROWSE_DIRECTORY_ROUTE}`,
     currentHref: BROWSE_DIRECTORY_ROUTE,
     xmlHref: `${BROWSE_DIRECTORY_ROUTE}?format=xml`,
-    returnToWincitywork: opts.returnToWincitywork === true,
+    externalReturn: opts.externalReturn || null,
+    externalBridge: opts.externalBridge || null,
     bodyHtml: body,
     assetPrefix: opts.assetPrefix || "/",
   });

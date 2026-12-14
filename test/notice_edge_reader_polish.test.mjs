@@ -60,7 +60,18 @@ test("open bid reads as a titled brief with a human deadline and the record firs
   assert.match(html, /data-raw-title="82626B0015-BWT-TI-181 Replacement/);
   assert.match(html, /data-notice-deadline="open">Due tomorrow · Dec 2, 2026, 10:00 AM ET</);
   assert.match(html, /<span class="notice-identifier-label">Reference<\/span> <span class="notice-identifier-value"[^>]*>82626B0015-BWT-TI-181</);
-  assert.match(html, /Check bid fit in WinCityWork →/);
+  assert.match(html, /data-external-bridge-slot="notice-fit"/);
+  const bridged = renderEdgeNotice(OPEN_BID, OPEN_BID.request_id, null, null, {
+    now: NOW,
+    titleElement: "h1",
+    externalBridge: {
+      label: "Partner Tool",
+      basePath: "/partner/",
+      noticeFitHrefTemplate: "/partner/?request_id={request_id}",
+      noticeFitLabel: "Check bid fit in Partner Tool →",
+    },
+  });
+  assert.match(bridged, /Check bid fit in Partner Tool →/);
   const official = html.indexOf("Official record");
   assert.ok(official > 0);
   assert.ok(official < html.indexOf('data-notice-primary-facts'), "Official record precedes the facts");
@@ -78,7 +89,7 @@ test("notice text renders inline and open, never inside a closed disclosure", ()
 test("closed bid states when it closed and offers no bid-fit link", () => {
   const html = render(CLOSED_BID);
   assert.match(html, /data-notice-deadline="closed">Closed Nov 9, 2026</);
-  assert.doesNotMatch(html, /Check bid fit in WinCityWork/);
+  assert.doesNotMatch(html, /data-external-bridge-slot="notice-fit"|notice-fit-link/);
   assert.match(html, /<h1 [^>]*>Maintenance and Repair of Automated Logic WebCTRL and Carrier<\/h1>/);
 });
 

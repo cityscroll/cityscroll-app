@@ -352,6 +352,7 @@ export async function handleFollowing(request, env = {}, ctx = {}, options = {})
     assetPrefix: `${SITE_ORIGIN}/`,
     siteBase: SITE_ORIGIN,
     i18nAssetVersion: env.GIT_COMMIT_SHA,
+    env,
   };
   if (url.pathname === "/following/personal") return handlePersonal(request, env);
   if (url.pathname !== "/following" && url.pathname !== "/following/") return new Response("Not found", { status: 404, headers: { "Content-Type": "text/plain" } });

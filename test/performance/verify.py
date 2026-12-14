@@ -473,6 +473,25 @@ def measure_land_outcomes(
         "https://geosearch.planninglabs.nyc/**",
         lambda route: fulfill_json(route, {"features": []}),
     )
+    # Browse reads the materialized catalog, while the default snapshot seeds
+    # the first detail. Keep both on the same fixture even in a cold PR build.
+    projects = fixture["landProjects"]
+    outcome = fixture["landOutcome"]
+    if outcome["project_id"] != projects[0]["project_id"]:
+        raise ValueError("Land outcome must match the first fixture project")
+    stamp = outcome["generated_at"]
+    catalog = {
+        "schema": "cityscroll.land_project_catalog.v1",
+        "projects": projects,
+        "source_dates": {"warehouse_materialized_at": stamp, "defaults_generated_at": stamp},
+    }
+    snapshot = {
+        "generated_at": stamp,
+        "projects": projects,
+        "outcomes": {"by_project": {outcome["project_id"]: outcome}},
+    }
+    page.route("**/data/land_project_catalog.json", lambda route: fulfill_json(route, catalog))
+    page.route("**/data/land_default_ulurp.json", lambda route: fulfill_json(route, snapshot))
     # Land measurement is likewise an explicit route fixture; the neutral home
     # does not load the application module graph or source-backed Land handlers.
     page.goto(base_url + "browse/zoning/", wait_until="domcontentloaded")
@@ -481,7 +500,8 @@ def measure_land_outcomes(
     # the application module graph on this explicit document route.
     wait_for_land_outcome(
         page,
-        "() => typeof window.showTab === 'function' && typeof window.landSearch === 'function'",
+        """() => typeof window.showTab === 'function' && typeof window.landSearch === 'function'
+            && typeof window.pushHash === 'function'""",
         "land module readiness",
     )
     started_at = page.evaluate(

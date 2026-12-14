@@ -91,39 +91,27 @@ export function renderNodeBack({ href, label, extraClass = "", currentHref = "" 
   return `<p class="${esc(classNames("node-back", extraClass))}"><a href="${esc(resolvedHref)}" data-route-back="${backState}" data-traversal-back-fallback="${esc(href)}">${esc(label)}</a></p>`;
 }
 
-/** Query value that asks a canonical document to offer the WinCityWork return. */
-export const WINCITYWORK_RETURN_FROM = "wincitywork";
-export const WINCITYWORK_RETURN_HREF = "/wincitywork/";
-export const WINCITYWORK_RETURN_LABEL = "← Return to WinCityWork";
+import { externalReturnSpec } from "./external_bridge.mjs";
+
+export { externalReturnSpec };
 
 /**
- * True only for the exact `from=wincitywork` handoff. Other return values are
- * ignored so a document never follows an arbitrary address.
- */
-export function wincityworkReturnRequested(currentHref = "") {
-  const raw = String(currentHref || "").trim();
-  if (!raw) return false;
-  try {
-    const url = new URL(raw, "https://cityscroll.org");
-    return url.searchParams.get("from") === WINCITYWORK_RETURN_FROM;
-  } catch {
-    return false;
-  }
-}
-
-/**
- * Notice and procurement documents share this return. A WinCityWork arrival
- * replaces the collection back-link with a plain URL home; every other visit
- * keeps the caller's fallback label and address.
+ * Notice and procurement documents share this return. When a configured
+ * external product bridge matches the URL's `?from=` token, replace the
+ * collection back-link with that bridge's return link; every other visit keeps
+ * the caller's fallback label and address.
  */
 export function renderDocumentContextBack({
   fallbackHref,
   fallbackLabel,
   currentHref = "",
   extraClass = "",
+  externalBridge = null,
+  env = null,
 } = {}) {
-  if (wincityworkReturnRequested(currentHref)) {
-    return `<p class="${esc(classNames("node-back", "product-return", extraClass))}"><a href="${esc(WINCITYWORK_RETURN_HREF)}">${esc(WINCITYWORK_RETURN_LABEL)}</a></p>`;
+  const externalReturn = externalReturnSpec(currentHref, { externalBridge, env });
+  if (externalReturn) {
+    return `<p class="${esc(classNames("node-back", "product-return", extraClass))}"><a href="${esc(externalReturn.href)}">${esc(externalReturn.label)}</a></p>`;
   }
   return renderNodeBack({
     href: fallbackHref,

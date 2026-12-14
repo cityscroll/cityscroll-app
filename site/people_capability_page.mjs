@@ -188,7 +188,7 @@ function renderEmpty(state, result) {
   return `<section class="cap-empty" aria-labelledby="people-empty-title" data-empty-reason="no-match"><h2 id="people-empty-title">No people or organizations match this selection</h2><p>Try a broader keyword or clear a filter.</p>${removals ? `<ul class="cap-empty-links">${removals}</ul>` : ""}</section>`;
 }
 
-export function renderPeopleCapabilityPage(result, { state, kindCounts = { all: 0 }, generatedAt = null, returnToWincitywork = false, assetPrefix = "/" } = {}) {
+export function renderPeopleCapabilityPage(result, { state, kindCounts = { all: 0 }, generatedAt = null, externalReturn = null, externalBridge = null, assetPrefix = "/" } = {}) {
   const rows = Array.isArray(result?.results) ? result.results : [];
   const href = peopleHref(state);
   const xmlHref = `${href}${href.includes("?") ? "&" : "?"}format=xml`;
@@ -206,7 +206,8 @@ export function renderPeopleCapabilityPage(result, { state, kindCounts = { all: 
     canonicalHref: `https://cityscroll.org${PEOPLE_PAGE_ROUTE}`,
     currentHref: href,
     xmlHref,
-    returnToWincitywork: returnToWincitywork === true,
+    externalReturn,
+    externalBridge,
     bodyHtml: body,
     assetPrefix,
   });

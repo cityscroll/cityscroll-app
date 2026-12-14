@@ -726,7 +726,7 @@ test("A4 [verification] production retake carries dual-width URL transitions, co
   }
 
   const wrangler = readFileSync(join(ROOT, "worker/wrangler.toml"), "utf8");
-  assert.match(wrangler, /pattern = "cityscroll\.org"/);
+  assert.doesNotMatch(wrangler, /pattern = "cityscroll\.org"/);
   assert.match(wrangler, /near-you\*/);
 
   const workerSource = readFileSync(join(ROOT, "worker/src/worker.mjs"), "utf8");

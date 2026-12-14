@@ -142,10 +142,21 @@ test("notice route composition uses the shared mast and removes homepage promoti
       assert.doesNotMatch(html, /Newest staffing notices|Consolidated digest \(demo\)/);
       assert.match(html, />Sep 15, 2026</, "the published date reads as a date, not an ISO string");
       assert.doesNotMatch(html, new RegExp(`>${fixtureDay}<`));
-      const handoff = await edgeWorker.fetch(new Request("https://cityscroll.org/notices/20260915001/?from=wincitywork"), environment());
+      const bridgeEnv = {
+        ...environment(),
+        EXTERNAL_BRIDGES_JSON: JSON.stringify({
+          procurement: {
+            label: "Partner Tool",
+            basePath: "/partner/",
+            returnFromParam: "partner",
+            returnLabel: "← Return to Partner Tool",
+          },
+        }),
+      };
+      const handoff = await edgeWorker.fetch(new Request("https://cityscroll.org/notices/20260915001/?from=partner"), bridgeEnv);
       const handoffHtml = await handoff.text();
-      assert.match(handoffHtml, /href="\/wincitywork\/"/);
-      assert.match(handoffHtml, /← Return to WinCityWork/);
+      assert.match(handoffHtml, /href="\/partner\/"/);
+      assert.match(handoffHtml, /← Return to Partner Tool/);
       assert.doesNotMatch(handoffHtml, /Back to meetings/);
     } finally {
       globalThis.fetch = priorFetch;

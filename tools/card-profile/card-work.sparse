@@ -497,6 +497,7 @@
 /site/experimental/
 /site/export_workflows.js
 /site/external_awards.js
+/site/external_bridge.mjs
 /site/federated_search_client.mjs
 /site/feed_scoped_keyword.mjs
 /site/field_performance_evidence.mjs
@@ -699,6 +700,7 @@
 /site/near_you_explanation_path.mjs
 /site/near_you_land_handoff.mjs
 /site/near_you_record_inspection.mjs
+/site/near_you_root_params.mjs
 /site/near_you_scope.mjs
 /site/near_you_scope_adoption.mjs
 /site/near_you_scope_runtime.mjs
@@ -969,7 +971,6 @@
 /site/staffing_agency_scope.mjs
 /site/staffing_surface.mjs
 /site/standards.html
-/site/start/
 /site/stats.html
 /site/statutory_mandate_provision_join.mjs
 /site/story_signal_projection.mjs

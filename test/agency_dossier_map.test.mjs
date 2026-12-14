@@ -244,22 +244,33 @@ test("upcoming hearings count only a complete dated set on or after the record d
   assert.equal(empty.tiles.find((tile) => tile.id === "upcoming_hearings").figure, "0 observed");
 });
 
-test("buyer link is a plain WinCityWork URL only when a procurement figure is positive", () => {
+test("buyer link renders only when an external procurement bridge is configured and a procurement figure is positive", () => {
+  const bridge = {
+    label: "Partner Buyer",
+    basePath: "/partner/",
+    agencyHrefTemplate: "/partner/?agency={agency_id}#agencies",
+    agencyLabel: "Open buyer view in Partner Buyer",
+  };
   const quiet = projectAgencyDossierMap(view({
     canonical_id: "parks-and-recreation",
     categories: [category({ id: "vendors", status: "empty", count: 0 })],
-  }));
+  }), { externalBridge: bridge });
   assert.equal(quiet.buyer, null);
-  const present = projectAgencyDossierMap(view({
+  const unconfigured = projectAgencyDossierMap(view({
     canonical_id: "parks-and-recreation",
     categories: [category({ id: "vendors", count: 2, method: "agency_vendor_awards_12mo_v1" })],
   }));
-  assert.equal(present.buyer.href, "/wincitywork/?agency=parks-and-recreation#agencies");
-  assert.equal(present.buyer.label, "Open buyer view in WinCityWork");
+  assert.equal(unconfigured.buyer, null);
+  const present = projectAgencyDossierMap(view({
+    canonical_id: "parks-and-recreation",
+    categories: [category({ id: "vendors", count: 2, method: "agency_vendor_awards_12mo_v1" })],
+  }), { externalBridge: bridge });
+  assert.equal(present.buyer.href, "/partner/?agency=parks-and-recreation#agencies");
+  assert.equal(present.buyer.label, "Open buyer view in Partner Buyer");
   const unsafe = projectAgencyDossierMap(view({
     canonical_id: "Agency Name",
     categories: [category({ id: "vendors", count: 2 })],
-  }));
+  }), { externalBridge: bridge });
   assert.equal(unsafe.buyer, null);
 });
 

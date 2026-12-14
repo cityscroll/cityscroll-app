@@ -53,6 +53,15 @@ function makeEnv(kvOverrides = {}) {
     TOKEN_SECRET: "test-secret-0123456789abcdef",
     RESEND_API_KEY: "re_test_key",
     ADMIN_KEY: "admin-secret",
+    EXTERNAL_SIGNUP_SOURCES: "partner,partner-demo",
+    EXTERNAL_BRIDGES_JSON: JSON.stringify({
+      procurement: {
+        label: "Partner Tool",
+        basePath: "/partner/",
+        returnFromParam: "partner",
+        returnLabel: "← Return to Partner Tool",
+      },
+    }),
     SUBS,
     ALERT_STATE,
     NL_METER,
@@ -88,30 +97,30 @@ async function mockSubscribe(env, body) {
   }
 }
 
-test("POST /subscribe records WinCityWork vs CityScroll signup attribution and exposes it on desk stats", async () => {
+test("POST /subscribe records configured external vs CityScroll signup attribution and exposes it on desk stats", async () => {
   const env = makeEnv();
 
-  const wcwLive = await mockSubscribe(env, {
+  const extLive = await mockSubscribe(env, {
     email: "contractor@example.com",
     lens: "money",
     filter: { noticeType: "solicitation", agency: "Housing Authority", entity_refs_all: ["agency:id:housing-authority"] },
     freq: "weekly",
-    source: "wincitywork",
+    source: "partner",
   });
-  assert.equal(wcwLive.status, 200);
-  const wcwLiveJson = await wcwLive.json();
-  assert.equal(wcwLiveJson.source, "wincitywork");
-  assert.equal(wcwLiveJson.signup_channel, "wincitywork");
+  assert.equal(extLive.status, 200);
+  const extLiveJson = await extLive.json();
+  assert.equal(extLiveJson.source, "partner");
+  assert.equal(extLiveJson.signup_channel, "partner");
 
-  const wcwDemo = await mockSubscribe(env, {
+  const extDemo = await mockSubscribe(env, {
     email: "demo-visitor@example.com",
     lens: "money",
     filter: { noticeType: "solicitation", agency: "Housing Authority", entity_refs_all: ["agency:id:housing-authority"] },
     freq: "weekly",
-    source: "wincitywork-demo",
+    source: "partner-demo",
   });
-  assert.equal(wcwDemo.status, 200);
-  assert.equal((await wcwDemo.json()).signup_channel, "wincitywork");
+  assert.equal(extDemo.status, 200);
+  assert.equal((await extDemo.json()).signup_channel, "partner");
 
   const csSub = await mockSubscribe(env, {
     email: "resident@example.com",
@@ -130,12 +139,12 @@ test("POST /subscribe records WinCityWork vs CityScroll signup attribution and e
   assert.equal(breakdown.accounts, 3);
   assert.deepEqual(breakdown.by_channel, {
     cityscroll: { active: 1, accounts: 1 },
-    wincitywork: { active: 2, accounts: 2 },
+    partner: { active: 2, accounts: 2 },
   });
   assert.deepEqual(breakdown.by_source, {
     cityscroll_default: 1,
-    wincitywork: 1,
-    "wincitywork-demo": 1,
+    partner: 1,
+    "partner-demo": 1,
   });
 
   // /admin/stats JSON & HTML desk view
@@ -145,15 +154,15 @@ test("POST /subscribe records WinCityWork vs CityScroll signup attribution and e
   assert.deepEqual(statsBody.subscription_channels.by_channel, breakdown.by_channel);
   const deskHtml = renderAdminStatsPage(statsBody);
   assert.match(deskHtml, /Subscriptions by channel/);
-  assert.match(deskHtml, /WinCityWork/);
-  assert.match(deskHtml, /wincitywork-demo/);
+  assert.match(deskHtml, /partner/);
+  assert.match(deskHtml, /partner-demo/);
 
   // /admin/subs roster includes signup_channel and by_channel
   const subsRes = await handleAdminSubs(new Request("https://api.cityscroll.org/admin/subs?key=admin-secret"), env);
   const subsBody = await subsRes.json();
   assert.deepEqual(subsBody.by_channel, breakdown.by_channel);
-  const wcwRows = subsBody.subs.filter((row) => row.signup_channel === "wincitywork");
-  assert.equal(wcwRows.length, 2);
+  const extRows = subsBody.subs.filter((row) => row.signup_channel === "partner");
+  assert.equal(extRows.length, 2);
 });
 
 test("listWatchesForEmail builds and uses per-email KV secondary index to avoid O(N) scans", async () => {
@@ -185,7 +194,7 @@ test("listWatchesForEmail builds and uses per-email KV secondary index to avoid 
     lens: "money",
     filter: { noticeType: "solicitation", agency: "Housing Authority", entity_refs_all: ["agency:id:housing-authority"] },
     freq: "weekly",
-    source: "wincitywork",
+    source: "partner",
   });
   assert.equal(subRes.status, 200);
   const listsBeforeThird = SUBS.stats.listCalls;
@@ -194,17 +203,17 @@ test("listWatchesForEmail builds and uses per-email KV secondary index to avoid 
   assert.equal(SUBS.stats.listCalls, listsBeforeThird, "still uses index after adding a watch");
 });
 
-test("Following upgrades NYCHA agency alias to canonical entity_refs_all, compiles cleanly, and renders compact handoff with WCW return link", () => {
+test("Following upgrades NYCHA agency alias to canonical entity_refs_all, compiles cleanly, and renders compact handoff with configured return link", () => {
   const params = new URLSearchParams({
     lens: "money",
     filter: JSON.stringify({ noticeType: "solicitation", agency: "New York City Housing Authority" }),
     freq: "weekly",
-    from: "/wincitywork/demo#alerts",
+    from: "/partner/demo#alerts",
   });
   const parsed = watchFromFollowingParams(params);
   assert.equal(parsed.lens, "money");
   assert.deepEqual(parsed.filter.entity_refs_all, ["agency:id:housing-authority"]);
-  assert.equal(parsed.originRoute, "/wincitywork/demo");
+  assert.equal(parsed.originRoute, "/partner/demo");
 
   const compiled = compileSub({ lens: parsed.lens, filter: parsed.filter }, "2026-12-09");
   assert.ok(compiled, "canonicalized NYCHA solicitation watch must compile");
@@ -215,10 +224,17 @@ test("Following upgrades NYCHA agency alias to canonical entity_refs_all, compil
     ...parsed,
     matchCount: 5,
     previewItems: [{ id: "20261201001", title: "NYCHA Generator Maintenance", url: "/notices/20261201001" }],
-  }));
+  }), {
+    externalBridge: {
+      label: "Partner Tool",
+      basePath: "/partner/",
+      returnFromParam: "partner",
+      returnLabel: "← Return to Partner Tool",
+    },
+  });
   assert.match(html, /following-create--compact/);
   assert.match(html, /data-following-edit-scope/);
-  assert.match(html, /← Return to WinCityWork/);
+  assert.match(html, /← Return to Partner Tool/);
   assert.match(html, /5 matching records/);
 });
 

@@ -1,5 +1,5 @@
 import { guideLocaleRedirect } from "./guide_navigation.mjs";
-import { handleStartHomepage, nearYouRootSearchSelectsLegacy } from "./start/response.mjs";
+import { nearYouRootSearchSelectsLegacy } from "./near_you_root_params.mjs";
 import { BROWSE_FACETS, BROWSE_OBJECTS, buildBrowseView, renderBrowseView } from "./browse_view.mjs";
 import { BROWSE_CONCEPTS } from "./browse_concept_view.mjs";
 import { constellationLink, officialSourceLink } from "./affordance_grammar.mjs";
@@ -101,8 +101,12 @@ import {
   renderCivicDocumentMast,
   renderDocumentContextBack,
   renderNodeFooter,
-  wincityworkReturnRequested,
 } from "./civic_document_chrome.mjs";
+import {
+  externalReturnSpec,
+  formatBridgeHref,
+  resolveProcurementBridge,
+} from "./external_bridge.mjs";
 import {
   buildCanonicalDocumentReportTarget,
   buildCanonicalDocumentRelationshipReportTarget,
@@ -1102,9 +1106,13 @@ export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklink
     ["Selection method", row.selection_method_description], ["Address", row.street_address_1],
   ].filter(([, value]) => value);
   const opensForResponses = deadline?.state === "open" && row.type_of_notice_description === "Solicitation";
-  const fitLink = opensForResponses
-    ? `<a class="notice-fit-link" href="/wincitywork/?request_id=${encodeURIComponent(id)}">Check bid fit in WinCityWork →</a>`
+  const externalBridge = resolveProcurementBridge(options);
+  const fitHref = opensForResponses && externalBridge?.noticeFitHrefTemplate
+    ? formatBridgeHref(externalBridge.noticeFitHrefTemplate, { request_id: id })
     : "";
+  const fitLink = fitHref && externalBridge?.noticeFitLabel
+    ? `<a class="notice-fit-link" href="${esc(fitHref)}">${esc(externalBridge.noticeFitLabel)}</a>`
+    : (opensForResponses ? `<span data-external-bridge-slot="notice-fit" data-request-id="${esc(id)}"></span>` : "");
   const docDigest = options.procurementDocumentDigest ?? null;
   const bidDocsHtml = docDigest && Number.isInteger(docDigest.documents_read) && docDigest.documents_read > 0
     ? (() => {
@@ -1115,8 +1123,13 @@ export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklink
       const clauses = Number.isInteger(docDigest.facts_count) && docDigest.facts_count > 0
         ? `, ${docDigest.facts_count} ${docDigest.facts_count === 1 ? "clause" : "clauses"} extracted`
         : "";
-      const docsHref = `/wincitywork/documents?id=${encodeURIComponent(`notice:${id}`)}`;
-      return `<p class="notice-bid-docs" data-notice-bid-docs="1"><strong>Bid packet read:</strong> ${esc(`${files}${pages}${clauses}`)} — <a href="${esc(docsHref)}">Open cited clauses &amp; Schedule A in WinCityWork →</a></p>`;
+      const docsHref = externalBridge?.noticeDocsHrefTemplate
+        ? formatBridgeHref(externalBridge.noticeDocsHrefTemplate, { request_id: id })
+        : "";
+      const docsLink = docsHref && externalBridge?.noticeDocsLabel
+        ? ` — <a href="${esc(docsHref)}">${esc(externalBridge.noticeDocsLabel)}</a>`
+        : `<span data-external-bridge-slot="notice-docs" data-request-id="${esc(id)}"></span>`;
+      return `<p class="notice-bid-docs" data-notice-bid-docs="1"><strong>Bid packet read:</strong> ${esc(`${files}${pages}${clauses}`)}${docsLink}</p>`;
     })()
     : "";
   const noticeTextHtml = row.additional_description_1
@@ -1219,6 +1232,8 @@ function noticeBackFallback(row, kind) {
       fallbackLabel: noticeBack.label,
       currentHref: options.currentHref,
       extraClass: "edge-notice-back",
+      externalBridge: options.externalBridge,
+      env: options.env,
     })}
     <article class="panel route-item" tabindex="-1">
       <p class="ftype">${typeLine}</p>
@@ -1530,6 +1545,7 @@ async function handleProcurement(request, env, encodedId) {
       sourceStatus: result.sources, lookupReceipt: result.lookupReceipt,
       // determinism-lint: allow clock the request day for the served procurement document's opportunity-month past/current/future states; this handler renders per request, never at build time.
       today: new Date().toISOString().slice(0, 10),
+      env,
     });
   }
   if (!html) {
@@ -1707,6 +1723,7 @@ async function handleNotice(request, env, id) {
       contractLifecycleMaterialization: procurementContractLifecycleMaterialization,
       subjectsLookup,
       procurementDocumentDigest: procurementDocumentsManifest?.subject_digests?.[`notice:${id}`] || null,
+      env,
     }),
   });
   return new Response(html, { status, headers });
@@ -1793,7 +1810,8 @@ async function handleContractsPage(request, env, url) {
     : renderContractsCapabilityPage(data.result, {
       state,
       options: data.options,
-      returnToWincitywork: wincityworkReturnRequested(url.href),
+      externalReturn: externalReturnSpec(url.href, { env }),
+      externalBridge: resolveProcurementBridge({ env }),
     });
   return new Response(body, { status, headers });
 }
@@ -1802,7 +1820,7 @@ async function handleContractsPage(request, env, url) {
  * One response for a capability document: the HTML page, or its semantic XML view
  * for `?format=xml` or an explicit XML Accept header. Both render the same result.
  */
-function capabilityDocumentResponse(request, url, result, { html, xml }) {
+function capabilityDocumentResponse(request, url, result, { html, xml }, env = null) {
   const unavailable = result.availability === "unavailable";
   const status = unavailable ? 503 : 200;
   const wantsXml = wantsSemanticXml(request);
@@ -1813,7 +1831,9 @@ function capabilityDocumentResponse(request, url, result, { html, xml }) {
     "X-Content-Type-Options": "nosniff",
   };
   if (request.method === "HEAD") return new Response(null, { status, headers });
-  return new Response(wantsXml ? xml() : html({ returnToWincitywork: wincityworkReturnRequested(url.href) }), { status, headers });
+  const externalBridge = resolveProcurementBridge({ env });
+  const externalReturn = externalReturnSpec(url.href, { externalBridge });
+  return new Response(wantsXml ? xml() : html({ externalReturn, externalBridge }), { status, headers });
 }
 
 /**
@@ -1826,7 +1846,7 @@ async function handleRulesPage(request, env, url) {
   return capabilityDocumentResponse(request, url, result, {
     html: (extra) => renderRulesCapabilityPage(result, { state, ...extra }),
     xml: () => renderRulesCapabilityXml(result, { state }),
-  });
+  }, env);
 }
 
 /**
@@ -1843,7 +1863,7 @@ async function handleExamsPage(request, env, url) {
   return capabilityDocumentResponse(request, url, result, {
     html: (extra) => renderExamsCapabilityPage(result, { state, ...extra }),
     xml: () => renderExamsCapabilityXml(result, { state }),
-  });
+  }, env);
 }
 
 /**
@@ -1877,7 +1897,7 @@ async function handleMeetingsPage(request, env, url) {
   return capabilityDocumentResponse(request, url, result, {
     html: (extra) => page.renderMeetingsCapabilityPage(result, { state, expiredCursor, ...extra }),
     xml: () => page.renderMeetingsCapabilityXml(result, { state }),
-  });
+  }, env);
 }
 
 /**
@@ -1906,7 +1926,7 @@ async function handleBrowseDirectory(request, env, url) {
   return capabilityDocumentResponse(request, url, directory, {
     html: (extra) => page.renderBrowseCapabilityPage(directory, { query, ...extra }),
     xml: () => page.renderBrowseCapabilityXml(directory),
-  });
+  }, env);
 }
 
 /**
@@ -1951,14 +1971,15 @@ async function handlePeoplePage(request, env, url) {
     readAsset: (path) => staticAsset(env, request, path),
   });
   return capabilityDocumentResponse(request, url, result, {
-    html: ({ returnToWincitywork }) => renderPeopleCapabilityPage(result, {
+    html: ({ externalReturn, externalBridge }) => renderPeopleCapabilityPage(result, {
       state,
       kindCounts,
       generatedAt,
-      returnToWincitywork,
+      externalReturn,
+      externalBridge,
     }),
     xml: () => renderPeopleCapabilityXml(result, { state }),
-  });
+  }, env);
 }
 
 async function handleLandPage(request, env, url) {
@@ -1968,13 +1989,14 @@ async function handleLandPage(request, env, url) {
     readAsset: (path) => staticAsset(env, request, path),
   });
   return capabilityDocumentResponse(request, url, result, {
-    html: ({ returnToWincitywork }) => renderLandCapabilityPage(result, {
+    html: ({ externalReturn, externalBridge }) => renderLandCapabilityPage(result, {
       state,
       statusCounts,
-      returnToWincitywork,
+      externalReturn,
+      externalBridge,
     }),
     xml: () => renderLandCapabilityXml(result, { state }),
-  });
+  }, env);
 }
 
 async function handleBrowse(request, env, facet) {
@@ -2073,7 +2095,7 @@ async function handleVendor(request, env, id) {
     });
   }
   const browse = await readVendorContracts(env, stem);
-  return vendorPageResponse(request, buildVendorDocumentView(stem, browse));
+  return vendorPageResponse(request, buildVendorDocumentView(stem, browse), env);
 }
 
 async function handleEntity(request, env, entity) {
@@ -2215,19 +2237,16 @@ function handleDataHealth(request, env) {
 }
 
 /**
- * Pages-only hosts (preview, pages.dev, www without the Worker apex route) still
- * present the Near You shell at `/`. Bare `/` serves the static shell document.
- * The Worker zone route `cityscroll.org` matches only the root URL with no query
- * string, so a root query arrives here. Tracking and unrecognized parameters stay
- * on the promoted homepage. A recognized Near You parameter forwards to
- * `/near-you/` with the query preserved, because that route ends in `*` and the
- * Worker can serve it.
+ * Pages-only hosts (preview, pages.dev, www) and root queries on the canonical
+ * host arrive here because `site/_routes.json` includes `/`. A recognized Near
+ * You parameter forwards to `/near-you/` with the query preserved so the Worker
+ * route `/near-you*` serves the live local document. Unrecognized or tracking
+ * parameters fall through to the static Civic Hub home document without redirect.
  */
 async function handleDefaultLocalHome(request, env, url) {
   const path = url.pathname.replace(/\/+$/, "") || "/";
   if (path !== "/") return null;
-  if (url.search) {
-    if (!nearYouRootSearchSelectsLegacy(url.search)) return handleStartHomepage(request);
+  if (url.search && nearYouRootSearchSelectsLegacy(url.search)) {
     const target = new URL("/near-you/", url.origin);
     target.search = url.search;
     return Response.redirect(target.toString(), 302);

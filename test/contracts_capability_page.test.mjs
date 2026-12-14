@@ -345,11 +345,15 @@ test("a very long publisher title is cut at a word so the document keeps its byt
   assert.ok(!/\s…$/.test(title));
 });
 
-test("a WinCityWork arrival keeps its return link and the document stays a capability view", () => {
+test("a configured external arrival keeps its return link and the document stays a capability view", () => {
   const state = parseContractsQuery("");
   const { result, options } = buildOpenContractsResult(SNAPSHOT, state, { clock: CLOCK, agencies: AGENCIES });
-  const html = renderContractsCapabilityPage(result, { state, options, returnToWincitywork: true });
-  assert.match(html, /← Return to WinCityWork/);
+  const html = renderContractsCapabilityPage(result, {
+    state,
+    options,
+    externalReturn: { href: "/partner/", label: "← Return to Partner Tool" },
+  });
+  assert.match(html, /← Return to Partner Tool/);
   assert.match(html, /<link rel="alternate" type="application\/xml"[^>]*href="\/browse\/contracts\/\?format=xml"/);
 });
 

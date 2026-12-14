@@ -227,7 +227,8 @@ export function renderExamsCapabilityPage(result, opts = {}) {
     canonicalHref: `https://cityscroll.org${EXAMS_PAGE_ROUTE}`,
     currentHref: href,
     xmlHref,
-    returnToWincitywork: opts.returnToWincitywork === true,
+    externalReturn: opts.externalReturn || null,
+    externalBridge: opts.externalBridge || null,
     bodyHtml: body,
     assetPrefix: opts.assetPrefix || "/",
   });

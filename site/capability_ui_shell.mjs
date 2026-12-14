@@ -3,19 +3,18 @@
  *
  * Every migrated browse and entity route renders its data directly from a
  * registered `capabilities/*.mjs` output inside this <= 4 KB semantic HTML5
- * shell: slim masthead, optional wrapping record-type tab bar, WinCityWork
- * return pill when `?from=wincitywork` is requested, native XML `<link
+ * shell: slim masthead, optional wrapping record-type tab bar, optional
+ * external-product return pill when configured, native XML `<link
  * rel="alternate">` discovery, and zero legacy SPA monolith chrome.
  */
 
 import {
-  WINCITYWORK_RETURN_HREF,
-  WINCITYWORK_RETURN_LABEL,
   renderCivicDocumentAssets,
   renderCivicDocumentMast,
   renderDocumentContextBack,
   renderNodeFooter,
 } from "./civic_document_chrome.mjs";
+import { externalReturnSpec } from "./external_bridge.mjs";
 
 export const CAPABILITY_UI_SHELL_SCHEMA = "cityscroll.capability_ui_shell.v1";
 
@@ -77,7 +76,8 @@ export function renderCapabilityPageShell({
   currentHref = "",
   fallbackBackHref = "",
   fallbackBackLabel = "",
-  returnToWincitywork = false,
+  externalReturn = null,
+  externalBridge = null,
   bodyHtml = "",
   xmlHref = "",
   islandScript = "",
@@ -90,14 +90,16 @@ export function renderCapabilityPageShell({
   const canonical = canonicalHref || `https://cityscroll.org${cleanRoute.startsWith("/") ? cleanRoute : `/${cleanRoute}`}`;
   const fullTitle = cleanTitle.includes("CityScroll") ? cleanTitle : `${cleanTitle} · CityScroll`;
 
-  const backHtml = returnToWincitywork
-    ? `<p class="node-back product-return civic-object-back"><a href="${esc(WINCITYWORK_RETURN_HREF)}">${esc(WINCITYWORK_RETURN_LABEL)}</a></p>`
+  const resolvedReturn = externalReturn || externalReturnSpec(currentHref, { externalBridge });
+  const backHtml = resolvedReturn?.href && resolvedReturn?.label
+    ? `<p class="node-back product-return civic-object-back"><a href="${esc(resolvedReturn.href)}">${esc(resolvedReturn.label)}</a></p>`
     : (fallbackBackHref && fallbackBackLabel
       ? renderDocumentContextBack({
         fallbackHref: fallbackBackHref,
         fallbackLabel: fallbackBackLabel,
         currentHref,
         extraClass: "civic-object-back",
+        externalBridge,
       })
       : "");
 

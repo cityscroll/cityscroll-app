@@ -605,25 +605,23 @@ export async function handleAdminSubs(req, env) {
   const signupLifecycle = summarizeSignupLifecycle([...subs, ...developerTestAccounts, ...machineAccounts]);
   const channelCounts = {
     [SIGNUP_CHANNELS.CITYSCROLL]: { watches: 0, accounts: new Set() },
-    [SIGNUP_CHANNELS.WINCITYWORK]: { watches: 0, accounts: new Set() },
   };
   for (const row of subs) {
     if (row.paused) continue;
     const ch = row.signup_channel || SIGNUP_CHANNELS.CITYSCROLL;
-    if (!channelCounts[ch]) continue;
+    if (!Object.prototype.hasOwnProperty.call(channelCounts, ch)) {
+      channelCounts[ch] = { watches: 0, accounts: new Set() };
+    }
     channelCounts[ch].watches += 1;
     if (row.email) channelCounts[ch].accounts.add(String(row.email).trim().toLowerCase());
   }
-  const by_channel = {
-    [SIGNUP_CHANNELS.CITYSCROLL]: {
-      active: channelCounts[SIGNUP_CHANNELS.CITYSCROLL].watches,
-      accounts: channelCounts[SIGNUP_CHANNELS.CITYSCROLL].accounts.size,
-    },
-    [SIGNUP_CHANNELS.WINCITYWORK]: {
-      active: channelCounts[SIGNUP_CHANNELS.WINCITYWORK].watches,
-      accounts: channelCounts[SIGNUP_CHANNELS.WINCITYWORK].accounts.size,
-    },
-  };
+  const by_channel = {};
+  for (const [ch, stats] of Object.entries(channelCounts)) {
+    by_channel[ch] = {
+      active: stats.watches,
+      accounts: stats.accounts.size,
+    };
+  }
   const body = {
     confirmedSubs,
     by_channel,
@@ -1800,12 +1798,22 @@ export function renderAdminStatsPage(stats = {}, owedBacklog = null, owedBacklog
   const completedSearches = stats.search_executions || {};
   const completedSearchesPanel = renderCompletedSearchesPanel(stats.search_executions || null);
   const byChannel = stats.subscription_channels?.by_channel || {};
+  const channelOrder = [
+    SIGNUP_CHANNELS.CITYSCROLL,
+    ...Object.keys(byChannel).filter((ch) => ch !== SIGNUP_CHANNELS.CITYSCROLL).sort(),
+  ];
+  const channelRows = channelOrder
+    .map((ch) => {
+      const label = ch === SIGNUP_CHANNELS.CITYSCROLL ? "CityScroll" : ch;
+      const entry = byChannel[ch] || {};
+      return `<tr><th scope="row">${escapeHtml(label)}</th><td>${deskNumber(entry.active ?? 0)}</td><td>${deskNumber(entry.accounts ?? 0)}</td></tr>`;
+    })
+    .join("\n    ");
   const bySourceRows = Object.entries(stats.subscription_channels?.by_source || {})
     .map(([src, count]) => `<tr><th scope="row">${escapeHtml(src)}</th><td>${deskNumber(count)}</td></tr>`)
     .join("");
   const channelPanel = `<article class="panel" aria-labelledby="subscriptions-by-channel-heading"><h2 id="subscriptions-by-channel-heading">Subscriptions by channel</h2><table><thead><tr><th>Channel</th><th>Active watches</th><th>Accounts</th></tr></thead><tbody>
-    <tr><th scope="row">CityScroll</th><td>${deskNumber(byChannel.cityscroll?.active ?? 0)}</td><td>${deskNumber(byChannel.cityscroll?.accounts ?? 0)}</td></tr>
-    <tr><th scope="row">WinCityWork</th><td>${deskNumber(byChannel.wincitywork?.active ?? 0)}</td><td>${deskNumber(byChannel.wincitywork?.accounts ?? 0)}</td></tr>
+    ${channelRows}
   </tbody></table>${bySourceRows ? `<details class="results"><summary>Breakdown by stored source</summary><table><thead><tr><th>Source</th><th>Active watches</th></tr></thead><tbody>${bySourceRows}</tbody></table></details>` : ""}</article>`;
   const backlogPanel = `<section class="panel backlog-panel" aria-labelledby="owed-backlog-heading"><div class="panel-heading"><div><h2 id="owed-backlog-heading">Owed delivery backlog</h2><p class="panel-note">${backlogUnavailable ? "D1 read model unavailable." : `${deskNumber(backlogTotal)} item${backlogTotal === 1 ? "" : "s"} owed across ${deskNumber(backlogRows.length)} subscriber${backlogRows.length === 1 ? "" : "s"}. Next scheduled digest: ${escapeHtml(deskDate(owedBacklog?.next_scheduled_at))}.`}</p></div><span class="panel-actions"><a href="${escapeHtml(owedBacklogHref)}">Open JSON</a><a href="${escapeHtml(nextDigestPreviewHref)}">Preview next digests</a></span></div>${backlogContent}</section>`;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
