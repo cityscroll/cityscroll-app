@@ -161,6 +161,11 @@ if (procurementGroup) {
     "--disposable-tree",
     "--receipt-out", procurementReceiptPath,
   ];
+  // Decouple code deployment from upstream data freshness (stale-while-revalidate):
+  // integrity, schema, digest, and shard-coverage checks remain strictly enforced,
+  // while age past hard_maximum_age_hours records a stale warning on the receipt and
+  // surfaces in the Data Health / runtime freshness caveat instead of blocking deploys.
+  if (!refreshResidentSnapshots) hydrateArgs.push("--allow-stale");
   if (storeDir) hydrateArgs.push("--store-dir", storeDir);
   else if (origin) hydrateArgs.push("--origin", origin);
   const appCommit = /^[a-f0-9]{40}$/.test(commitSha) ? commitSha : (process.env.GITHUB_SHA || "");

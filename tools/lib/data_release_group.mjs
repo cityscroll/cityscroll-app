@@ -120,8 +120,9 @@ function readMemberDocument(rootDir, member) {
 }
 
 /** Identity, freshness and shard-coverage checks for one member's input files. */
-export function validateMemberInputs({ rootDir, member, policy, files, now }) {
+export function validateMemberInputs({ rootDir, member, policy, files, now, allowStale = false }) {
   const problems = [];
+  const staleWarnings = [];
   const doc = readMemberDocument(rootDir, member);
   if (doc?.schema !== member.document_schema) {
     problems.push(`${member.dataset_id}: document schema ${doc?.schema} is not ${member.document_schema}`);
@@ -136,7 +137,17 @@ export function validateMemberInputs({ rootDir, member, policy, files, now }) {
     const ageHours = (now.getTime() - vintage) / 3_600_000;
     if (vintage - now.getTime() > FUTURE_SKEW_MS) problems.push(`${member.dataset_id}: vintage is in the future`);
     if (ageHours > policy.hard_maximum_age_hours) {
-      problems.push(`${member.dataset_id}: vintage is ${ageHours.toFixed(1)}h old, past the ${policy.hard_maximum_age_hours}h hard maximum`);
+      const msg = `${member.dataset_id}: vintage is ${ageHours.toFixed(1)}h old, past the ${policy.hard_maximum_age_hours}h hard maximum`;
+      if (allowStale) {
+        staleWarnings.push({
+          dataset_id: member.dataset_id,
+          age_hours: Number(ageHours.toFixed(1)),
+          hard_maximum_age_hours: policy.hard_maximum_age_hours,
+          message: msg,
+        });
+      } else {
+        problems.push(msg);
+      }
     }
   }
   if (member.shard_coverage) {
@@ -161,7 +172,7 @@ export function validateMemberInputs({ rootDir, member, policy, files, now }) {
     }
     if (listed.length === 0) problems.push(`${member.dataset_id}: manifest lists no shards`);
   }
-  return { problems, vintage: Number.isFinite(vintage) ? new Date(vintage).toISOString() : null };
+  return { problems, staleWarnings, vintage: Number.isFinite(vintage) ? new Date(vintage).toISOString() : null };
 }
 
 async function putIfAbsentOrSame(store, key, bytes, what) {
