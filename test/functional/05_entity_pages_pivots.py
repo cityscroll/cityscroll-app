@@ -1,6 +1,6 @@
 """Round-two wave A: entity pages, pivots, method facet + regressions."""
 import json, sys
-from playwright.sync_api import sync_playwright
+from cityscroll_browser import sync_playwright
 import os
 from urllib.parse import unquote
 BASE = os.environ.get("CROL_BASE", "http://localhost:8000/")

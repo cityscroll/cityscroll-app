@@ -34,7 +34,7 @@ from pathlib import Path
 import subprocess
 from urllib.parse import parse_qs, urlparse
 
-from playwright.sync_api import Browser, BrowserContext, Page, sync_playwright
+from cityscroll_browser import Browser, BrowserContext, Page, sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -130,6 +130,7 @@ def start_server() -> tuple[subprocess.Popen, str]:
             f"--import={ROOT / 'test' / 'helpers' / 'test_clock_preload.mjs'}",
         ])),
         "CITYSCROLL_TEST_TIME_PIN": CLOCK,
+        "NEAR_YOU_CAPTURE_RESIDENTIAL_PLACES": "1",
     }
     server = subprocess.Popen(
         ["node", "tools/serve_near_you_capture.mjs"],

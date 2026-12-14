@@ -381,6 +381,7 @@ Retries inside the timeout window so a fresh pages.dev deploy can warm up.
 export { cacheBustUrl };
 
 const isDirect = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
+if (isDirect) await import("./test_network.cjs");
 if (isDirect) {
   main().then((code) => {
     process.exitCode = code;

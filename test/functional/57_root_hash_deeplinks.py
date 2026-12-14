@@ -12,7 +12,7 @@ import time
 from contextlib import contextmanager
 
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
-from playwright.sync_api import sync_playwright
+from cityscroll_browser import sync_playwright
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent / "assets"))
 from i18n_fixtures import install_routes  # noqa: E402

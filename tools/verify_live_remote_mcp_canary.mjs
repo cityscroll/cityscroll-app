@@ -130,9 +130,11 @@ function commitExistsInHistory(commitSha) {
   }
 }
 
+const mcpHeaders = { "User-Agent": "CityScrollSmoke/1.0 (mcp)" };
+
 async function probeHealth(healthEndpoint) {
   const startedAt = Date.now();
-  const response = await fetch(healthEndpoint, { method: "GET" });
+  const response = await fetch(healthEndpoint, { method: "GET", headers: mcpHeaders, redirect: "error" });
   const durationMs = Date.now() - startedAt;
   const body = await response.json().catch(() => null);
   return {
@@ -150,7 +152,8 @@ async function probeRawPing(mcpEndpoint) {
   const startedAt = Date.now();
   const response = await fetch(mcpEndpoint, {
     method: "POST",
-    headers: { "content-type": "application/json", accept: "application/json, text/event-stream" },
+    redirect: "error",
+    headers: { ...mcpHeaders, "content-type": "application/json", accept: "application/json, text/event-stream" },
     body: JSON.stringify({ jsonrpc: "2.0", id: "cs10-raw-ping", method: "ping" }),
   });
   const durationMs = Date.now() - startedAt;
@@ -197,6 +200,9 @@ export async function runLiveMcpCanary({
   mcpEndpoint = process.env.CS10_MCP_ENDPOINT || DEFAULT_MCP_ENDPOINT,
   healthEndpoint = process.env.CS10_HEALTH_ENDPOINT || DEFAULT_HEALTH_ENDPOINT,
 } = {}) {
+  if (process.env.CITYSCROLL_LIVE_CHECK !== "mcp") throw new Error("Live MCP check requires explicit opt-in");
+  const { node } = readJson(resolve(ROOT, "tools/test_network.json"));
+  const [, limit] = node["live_mcp_canary.test.mjs"];
   const observedAt = new Date().toISOString();
   const catalog = loadGeneratedDeployedInventory();
   const clientPackage = readJson(CLIENT_PACKAGE_PATH);
@@ -229,7 +235,16 @@ export async function runLiveMcpCanary({
   }
 
   // No fetch override: the transport's default (real) fetch is used untouched.
-  const transport = new StreamableHTTPClientTransport(new URL(mcpEndpoint));
+  const transport = new StreamableHTTPClientTransport(new URL(mcpEndpoint), {
+    requestInit: { headers: mcpHeaders, redirect: "error" },
+  });
+  // Reserve the two raw HTTP probes before accounting for SDK sends.
+  let remaining = limit - 2;
+  const send = transport.send.bind(transport);
+  transport.send = async (...args) => {
+    if (remaining-- <= 0) throw new Error("Live MCP message budget exhausted");
+    return send(...args);
+  };
   const client = new Client({ name: "cityscroll-cs10-live-canary", version: "1.0.0" });
 
   const calls = [];

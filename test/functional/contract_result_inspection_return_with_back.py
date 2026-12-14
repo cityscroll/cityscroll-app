@@ -16,7 +16,7 @@ import pathlib
 import sys
 from urllib.parse import urlsplit
 
-from playwright.sync_api import sync_playwright
+from cityscroll_browser import sync_playwright
 
 VIEWPORT = {"width": 1440, "height": 900}
 

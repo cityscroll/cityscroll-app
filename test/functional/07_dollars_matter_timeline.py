@@ -1,7 +1,7 @@
 """Wave C: Checkbook follow-the-dollars + matter timelines + address links.
 Server must run on port 8000 (the worker proxy's CORS allowlist includes localhost:8000)."""
 import json, sys
-from playwright.sync_api import sync_playwright
+from cityscroll_browser import sync_playwright
 import os
 BASE = os.environ.get("CROL_BASE", "http://localhost:8000/")
 SPA_ENTRY = BASE.rstrip("/") + "/index.html"

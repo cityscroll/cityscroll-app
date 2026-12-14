@@ -6,7 +6,7 @@ External data requests are stubbed because this test exercises navigation state,
 import os
 import sys
 
-from playwright.sync_api import sync_playwright
+from cityscroll_browser import sync_playwright
 
 
 DEFAULT_TEST_HOST = "localhost"

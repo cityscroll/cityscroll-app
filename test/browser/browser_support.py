@@ -6,7 +6,7 @@ from contextlib import contextmanager
 from typing import Iterator
 
 try:
-    from playwright.sync_api import Browser, sync_playwright
+    from cityscroll_browser import Browser, sync_playwright
 except ImportError as exc:  # pragma: no cover - exercised by the prerequisite guard
     raise RuntimeError(
         "Browser journey cannot run: Python Playwright is unavailable. "

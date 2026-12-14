@@ -21,7 +21,7 @@ import re
 import sys
 from typing import Any
 
-from playwright.sync_api import Page, sync_playwright
+from cityscroll_browser import Page, sync_playwright
 
 ROOT = pathlib.Path(__file__).parents[2]
 SITE = ROOT / "site"

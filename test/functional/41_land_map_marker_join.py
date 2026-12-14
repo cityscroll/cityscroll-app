@@ -22,7 +22,7 @@ import re
 from pathlib import Path
 import sys
 
-from playwright.sync_api import Route, sync_playwright
+from cityscroll_browser import Route, sync_playwright
 
 from land_network import isolate_land_page
 

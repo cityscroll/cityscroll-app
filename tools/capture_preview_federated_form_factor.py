@@ -21,7 +21,7 @@ import subprocess
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-from playwright.sync_api import Page, Route, sync_playwright
+from cityscroll_browser import Page, Route, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUT = ROOT / "docs" / "screenshots" / "preview-federated-form-factor"

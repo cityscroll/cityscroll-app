@@ -17,7 +17,7 @@ import re
 import subprocess
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from cityscroll_browser import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs" / "screenshots" / "land-authority-panel"

@@ -205,7 +205,7 @@ def capture() -> dict[str, Any]:
     if not isinstance(worker_commit, str) or not re.fullmatch(r"[0-9a-f]{40}", worker_commit):
         raise AssertionError("worker health has no serving commit")
 
-    from playwright.sync_api import sync_playwright
+    from cityscroll_browser import sync_playwright
 
     reads: list[dict[str, Any]] = []
     with sync_playwright() as playwright:

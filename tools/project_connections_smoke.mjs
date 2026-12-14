@@ -110,6 +110,7 @@ export async function main(argv = process.argv.slice(2)) {
 }
 
 const isDirect = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
+if (isDirect) await import("./test_network.cjs");
 if (isDirect) main().then((code) => { process.exitCode = code; }).catch((error) => {
   console.error(error);
   process.exitCode = 1;

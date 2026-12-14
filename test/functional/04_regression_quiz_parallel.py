@@ -1,6 +1,6 @@
 """Repro: quiz topic switch must not leak the previous topic's param (79 Rivington)."""
 import sys
-from playwright.sync_api import sync_playwright
+from cityscroll_browser import sync_playwright
 import os
 BASE = os.environ.get("CROL_BASE", "http://localhost:8000/")
 _ARGS = ["--host-resolver-rules=MAP api.cityscroll.org " + os.environ["CROL_DNS_IP"]] if os.environ.get("CROL_DNS_IP") else []

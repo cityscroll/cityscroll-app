@@ -2,6 +2,14 @@
 
 Use this folio when changing the civic engine. Revise the relevant passage when a rule changes. Keep the reason someone might otherwise forget and link the implementation or check that settles the question. The [detailed architecture](https://github.com/cityscroll/cityscroll-app/blob/main/docs/architecture.md) owns the invariants. The decision records linked below preserve the original evidence and alternatives.
 
+## Which tests need a network connection?
+
+Use a pinned release or a fixture to test the data. Exercise the built site on loopback and fulfill special responses in the test. [Browser checks](tools/cityscroll_browser.py) deny external traffic by default, including requests continued by page routes. The [Node test runner policy](tools/test_network.cjs) allows local servers and IPC. Run Node tests through the repository gates or preload the policy for a focused command, for example `node --require ./tools/test_network.cjs --test test/test_network.test.mjs`.
+
+Reserve live reads for deployment contracts and scheduled measurements. A [budget entry](tools/test_network.json) pairs the executable with an explicit `CITYSCROLL_LIVE_CHECK` value and a maximum number of requests per process. No matching pair means offline. Each retry process gets its own allowance. The smoke user agent is for attribution only. The [offline controls](test/functional/browser_network_test.py) use loopback, including a redirected request to a synthetic hostname, so they exercise the boundary without depending on the public site.
+
+The [scheduled hosting monitor](.github/workflows/cutover-regression.yml) selects only the deployed search and attachment contracts. Keep the full [demo manifest](site/demo/demo-links.json) on the local functional shard. An unfiltered browser run on production repeats the same bundle for each page. For an intentional production read-back, select the exact purpose in the budget file and keep the existing command-specific flags. The historical documented-history census is a separate production-only evidence command whose original bytes are part of its provenance. Never invoke it from a test.
+
 ## Which Land checks need production?
 
 Exercise data transformations against pinned releases. Run browser interactions against the local site with explicit fixtures and deny other origins, since opening a list also starts outcome prefetches. The [functional runner](test/functional/run.sh) leaves `*_live.py` to deployment workflows when serving on loopback. Label live Land checks with `CityScrollSmoke` for attribution and permit one outcome read per Worker host for the asserted project. The label grants no privileges. [Browser policy](test/functional/land_network.py) · [Network check](test/functional/40_land_map_activation.py)

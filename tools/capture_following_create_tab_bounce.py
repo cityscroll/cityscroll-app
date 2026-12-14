@@ -21,7 +21,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
 
-from playwright.sync_api import Route, sync_playwright
+from cityscroll_browser import Route, sync_playwright
 
 try:
     from PIL import Image, ImageDraw, ImageFont

@@ -844,7 +844,7 @@ async function runNoticeSyntheticProbe(job, context) {
         "--run-key", context.runKey,
         "--out", resultPath,
       ],
-      { cwd: ROOT },
+      { cwd: ROOT, env: { CITYSCROLL_LIVE_CHECK: "notice-vitals" } },
     );
   });
   const run = await command({ resultPath, runKey: context.runKey, job });

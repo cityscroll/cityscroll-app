@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
-from playwright.sync_api import APIRequestContext, Response, sync_playwright
+from cityscroll_browser import APIRequestContext, Response, sync_playwright
 
 
 PUBLIC_BASE = os.environ.get("CROL_BASE", "https://cityscroll.org/").rstrip("/") + "/"

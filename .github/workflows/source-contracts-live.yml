@@ -61,6 +61,8 @@ jobs:
           node-version: 20
 
       - name: Verify committee gate logic
+        env:
+          NODE_OPTIONS: --require=${{ github.workspace }}/tools/test_network.cjs
         run: node --test test/committee_graph.test.mjs
 
       - name: Run authenticated 30-person sample

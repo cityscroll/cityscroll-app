@@ -387,7 +387,7 @@ def capture(args: argparse.Namespace) -> int:
             "capture_count": len(surfaces) * len(VIEWPORTS),
         },
     }
-    from playwright.sync_api import sync_playwright
+    from cityscroll_browser import sync_playwright
 
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True)

@@ -8,7 +8,7 @@ import json
 import os
 import time
 from urllib.parse import urlparse, parse_qs
-from playwright.sync_api import sync_playwright
+from cityscroll_browser import sync_playwright
 
 from land_network import live_land_page
 

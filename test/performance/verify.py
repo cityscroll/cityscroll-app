@@ -22,7 +22,7 @@ if str(PERFORMANCE_DIR) not in sys.path:
 
 from performance_contract import METRIC_KEYS, reduce_results
 
-from playwright.sync_api import (
+from cityscroll_browser import (
     Browser,
     BrowserContext,
     Page,

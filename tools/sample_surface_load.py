@@ -160,7 +160,7 @@ def fixture_inventory(source: dict[str, Any], only: str | None) -> dict[str, Any
 
 def sample_live(source: dict[str, Any], base: str, only: str | None) -> dict[str, Any]:
     try:
-        from playwright.sync_api import sync_playwright
+        from cityscroll_browser import sync_playwright
     except ImportError as exc:
         raise SystemExit("live sampling requires Playwright: pip install playwright") from exc
 

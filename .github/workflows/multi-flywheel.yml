@@ -54,6 +54,8 @@ jobs:
         run: node tools/hydrate_lookup_tail_release.mjs --disposable-tree
 
       - name: Characterization tests
+        env:
+          NODE_OPTIONS: --require=${{ github.workspace }}/tools/test_network.cjs
         run: |
           node --test \
             test/ontology_registry.test.mjs \

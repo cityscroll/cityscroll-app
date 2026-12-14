@@ -20,7 +20,7 @@ import os
 import pathlib
 from urllib.parse import parse_qs, quote, urlparse
 
-from playwright.sync_api import Route, sync_playwright
+from cityscroll_browser import Route, sync_playwright
 
 
 BASE = os.environ.get("CROL_BASE", "http://localhost:8000/").rstrip("/")

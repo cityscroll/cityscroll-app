@@ -6,7 +6,7 @@ from __future__ import annotations
 import json
 import os
 
-from playwright.sync_api import sync_playwright
+from cityscroll_browser import sync_playwright
 
 from land_network import live_land_page
 

@@ -1,3 +1,4 @@
+// Live use also requires CITYSCROLL_LIVE_CHECK=procurement-disclosure.
 // Post-deploy / production-only canary for complete procurement disclosure
 // reader-proof obligations. Explicit opt-in keeps the required offline glob
 // free of live network reads.
@@ -9,6 +10,7 @@
 // Or collect and require readiness:
 //   node tools/capture_procurement_disclosure_production_proof.mjs --production --require-ready
 
+import "../tools/test_network.cjs";
 import assert from "node:assert/strict";
 import test from "node:test";
 

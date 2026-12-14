@@ -60,6 +60,7 @@ jobs:
       - name: Run the Near You synthetic probe
         id: probe
         env:
+          CITYSCROLL_LIVE_CHECK: near-you-vitals
           CITYSCROLL_PUBLIC_BASE: https://cityscroll.org
         run: |
           set -euo pipefail

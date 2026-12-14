@@ -377,7 +377,7 @@ SPECIMENS = (
 
 
 def capture() -> dict:
-    from playwright.sync_api import sync_playwright
+    from cityscroll_browser import sync_playwright
 
     if not (SITE / "agencies" / "economic-development-corporation" / "index.html").exists():
         raise SystemExit(

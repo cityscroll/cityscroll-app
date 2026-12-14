@@ -13,7 +13,7 @@ import json
 import pathlib
 import sys
 
-from playwright.sync_api import sync_playwright
+from cityscroll_browser import sync_playwright
 
 PROBE_JS = """() => {
   const record = document.querySelector('.near-record');

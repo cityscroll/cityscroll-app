@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import { join, normalize, relative } from "node:path";
 import { pathToFileURL } from "node:url";
 import { handleNearYou } from "../worker/src/near_you.mjs";
-import { buildNearYou } from "./build_worker_route_read_models.mjs";
+import { buildNearYou, residentialPlacesFromNtaLayer } from "./build_worker_route_read_models.mjs";
 import { primaryDocumentOutputs } from "./build_primary_documents.mjs";
 import edgeWorker from "../site/pages_edge.mjs";
 import { BROWSE_FACETS } from "../site/browse_view.mjs";
@@ -39,7 +39,12 @@ const captureGeneration = activityBlob
   : activityFile
     ? "capture-file"
     : "capture";
-const materialized = buildNearYou(activity, geography, captureGeneration);
+// Permission journeys select neighborhoods whose current activity can be
+// empty. Materialize the same place definitions as the published Worker.
+const residentialPlaces = process.env.NEAR_YOU_CAPTURE_RESIDENTIAL_PLACES === "1"
+  ? residentialPlacesFromNtaLayer(JSON.parse(await readFile(join(root, "data/geography/layers/nta2020/26B.json"), "utf8")))
+  : [];
+const materialized = buildNearYou(activity, geography, captureGeneration, { residentialPlaces });
 const values = new Map(materialized.entries.map(({key, value}) => [key, value]));
 values.set("route-read-model:near-you:manifest:v1", JSON.stringify(materialized.manifest));
 const env = { ALERT_STATE: { get: async (key) => values.get(key) ?? null } };

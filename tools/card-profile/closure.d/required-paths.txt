@@ -527,6 +527,7 @@ site/exam_search_producer.mjs
 site/exams_surface.mjs
 site/export_workflows.js
 site/external_awards.js
+site/external_bridge.mjs
 site/federated_search_client.mjs
 site/following_personal_state.mjs
 site/following_preview_handoff.mjs
@@ -1906,6 +1907,7 @@ tools/source_health_observations.mjs
 tools/source_vintage_alternates.mjs
 tools/source_vintage_observations.mjs
 tools/source_vintage_status.mjs
+tools/test_network.cjs
 tools/two_tier_precision_gate.mjs
 tools/update-action-link-health.mjs
 tools/update_release_surface_receipt.mjs

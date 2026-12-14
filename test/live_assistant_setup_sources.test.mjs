@@ -2,8 +2,9 @@
 //
 // The default test sweep stays network-independent. Run this file with
 // CS_RUN_LIVE_ASSISTANT_SETUP=true to resolve every published source URL.
-// Verify: CS_RUN_LIVE_ASSISTANT_SETUP=true node --test test/live_assistant_setup_sources.test.mjs
+// Verify: CITYSCROLL_LIVE_CHECK=assistant-sources CS_RUN_LIVE_ASSISTANT_SETUP=true node --test test/live_assistant_setup_sources.test.mjs
 
+import "../tools/test_network.cjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";

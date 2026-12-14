@@ -32,7 +32,7 @@ import subprocess
 import sys
 import urllib.parse
 
-from playwright.sync_api import sync_playwright
+from cityscroll_browser import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(pathlib.Path(__file__).parent / "assets"))

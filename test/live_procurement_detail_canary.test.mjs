@@ -1,7 +1,9 @@
+// Live use also requires CITYSCROLL_LIVE_CHECK=procurement-detail.
 // Production-only canary for the canonical procurement route and its two exact
 // identifier searches. It requires explicit opt-in so unit, time-travel, and
 // other local test families never turn into an unbounded network read.
 
+import "../tools/test_network.cjs";
 import assert from "node:assert/strict";
 import test from "node:test";
 

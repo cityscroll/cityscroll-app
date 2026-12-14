@@ -22,7 +22,7 @@ import pathlib
 import subprocess
 import sys
 
-from playwright.sync_api import sync_playwright
+from cityscroll_browser import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 ARTIFACTS = ROOT / ".artifacts" / "contracts-open-rfp-fold"

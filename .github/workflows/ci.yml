@@ -200,6 +200,8 @@ jobs:
         if: steps.path_class.outputs.procurement_docs_only == 'true'
       - name: Run focused procurement documents and listings tests
         if: steps.path_class.outputs.procurement_docs_only == 'true'
+        env:
+          NODE_OPTIONS: --require=${{ github.workspace }}/tools/test_network.cjs
         run: |
           set -euo pipefail
           tests=()
@@ -471,6 +473,8 @@ jobs:
         run: node tools/audit-required-check-parity.mjs --check
       - name: Browse inspection conformance
         if: matrix.family == 'static-standards'
+        env:
+          NODE_OPTIONS: --require=${{ github.workspace }}/tools/test_network.cjs
         run: node --test test/browse_inspection_conformance.test.mjs
       - name: Legacy repository-name guard
         if: matrix.family == 'static-standards'
@@ -702,9 +706,15 @@ jobs:
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
           python3 -m pip install --requirement tools/source_verification_requirements.txt
+      - name: Offline browser boundary
+        if: matrix.family == 'site-node' && matrix.shard == 1
+        run: |
+          python3 test/functional/browser_network_test.py
+          python3 test/functional/land_network_test.py
       - name: Site unit tests
         if: matrix.family == 'site-node'
         env:
+          NODE_OPTIONS: --require=${{ github.workspace }}/tools/test_network.cjs
           # test/live_mcp_canary.test.mjs (CS-10) deliberately crosses public DNS
           # to the deployed production MCP endpoint; it runs for real from
           # deploy-worker.yml's post-deploy smoke job instead. This tells it to
@@ -734,6 +744,8 @@ jobs:
         if: matrix.family == 'site-node' && matrix.shard == 1
         # Keep this family named and independently visible in CI as the contract
         # guard for board-local identity, provenance, coverage, rendering, and UI.
+        env:
+          NODE_OPTIONS: --require=${{ github.workspace }}/tools/test_network.cjs
         run: node --test test/community_board*.test.mjs test/people_organizations_community_boards.test.mjs
       - name: Resident-read zero-egress architecture gate
         if: matrix.family == 'site-node' && matrix.shard == 1
@@ -754,12 +766,16 @@ jobs:
         # dependency-free — no worker/node_modules needed) alongside functions extracted from
         # index.html, and runs one shared fixture set through both. A change that makes either
         # side disagree with the other on the same input fails here, not in production.
+        env:
+          NODE_OPTIONS: --require=${{ github.workspace }}/tools/test_network.cjs
         run: node --test test/contract/*.test.mjs
       - name: Worker dependencies
         if: matrix.family == 'worker'
         run: tools/install_worker_dependencies.sh
       - name: Worker unit tests
         if: matrix.family == 'worker'
+        env:
+          NODE_OPTIONS: --require=${{ github.workspace }}/tools/test_network.cjs
         run: node --test
         working-directory: worker
 
@@ -1150,6 +1166,8 @@ jobs:
       - uses: ./.github/actions/ensure-procurement-read-model
       - uses: ./.github/actions/ensure-meetings-release
       - name: Run retained browser journeys
+        env:
+          NODE_OPTIONS: --require=${{ github.workspace }}/tools/test_network.cjs
         run: node --test test/browser/*.test.mjs
 
   a11y-pr:
