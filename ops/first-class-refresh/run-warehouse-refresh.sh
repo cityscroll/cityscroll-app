@@ -98,6 +98,19 @@ fi
 # against data this same run just refreshed.
 tools/install_worker_dependencies.sh
 
+# Hydrate all R2-retired input cohorts (meetings, contracts/awards, org/entity/geo,
+# lookup-tail, and active procurement release group with stale-while-revalidate) into
+# this ephemeral worktree before acquisition and dependent builders run. Without this
+# shared hydration step, retired datasets are absent on disk in a clean worktree and
+# trigger cascading ENOENT / ERR_MODULE_NOT_FOUND failures across downstream builders.
+if [ "${CITYSCROLL_SKIP_R2_HYDRATE:-0}" != "1" ] && [ -f "tools/hydrate_r2_inputs.mjs" ]; then
+  node tools/hydrate_r2_inputs.mjs \
+    --source-dir "$CITYSCROLL_REPO" \
+    --disposable-tree \
+    --include-procurement \
+    --allow-stale-procurement
+fi
+
 # Bounded underlying acquisition for warehouse-dependent priority sources and
 # the two source-health observation producers runs before rematerialization.
 # This refuses undocumented bulk ingest; an unchanged old catalog is not

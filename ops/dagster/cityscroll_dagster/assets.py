@@ -1,0 +1,504 @@
+"""Software-Defined Assets and freshness checks for CityScroll civic data cohorts.
+
+Each civic cohort materializes independently with bounded exponential backoff retries
+and partial-publish isolation, replacing the monolithic 1x/day bash refresh script.
+A failing community-board or optional Legistar scrape can never block the procurement
+release group (`money-award-links` + `shared-procurement-read-model`) from refreshing
+and promoting cleanly to Cloudflare R2.
+"""
+import datetime as _dt
+import json
+import os
+import urllib.request
+from pathlib import Path
+from typing import Any, Optional
+
+from dagster import (
+    AssetCheckExecutionContext,
+    AssetCheckResult,
+    AssetCheckSeverity,
+    AssetExecutionContext,
+    Backoff,
+    Jitter,
+    MaterializeResult,
+    MetadataValue,
+    RetryPolicy,
+    asset,
+    asset_check,
+)
+
+from cityscroll_dagster.runner import (
+    build_refresh_env,
+    read_json_if_exists,
+    resolve_base_repo,
+    resolve_staging_workspace,
+    run_step,
+    sync_staging_worktree,
+)
+
+COHORT_RETRY_POLICY = RetryPolicy(
+    max_retries=3,
+    delay=60,
+    backoff=Backoff.EXPONENTIAL,
+    jitter=Jitter.PLUS_MINUS,
+)
+
+PROCUREMENT_HEAD_URL = os.environ.get(
+    "CITYSCROLL_PROCUREMENT_HEAD_URL",
+    "https://api.cityscroll.org/data/releases/procurement/head.json",
+)
+PROCUREMENT_ORIGIN = os.environ.get(
+    "CITYSCROLL_PROCUREMENT_ORIGIN",
+    "https://api.cityscroll.org",
+)
+
+
+def _node_bin(env: dict[str, str]) -> str:
+    return env.get("CITYSCROLL_NODE_BIN", "node")
+
+
+def _r2_common_args(env: dict[str, str]) -> list[str]:
+    bucket = env.get("CITYSCROLL_R2_PUBLISH_BUCKET", "").strip()
+    if not bucket:
+        return []
+    args = [
+        "--registry",
+        "ops/first-class-refresh/r2-data-plane-datasets.json",
+        "--tier",
+        env.get("CITYSCROLL_R2_PUBLISH_TIER", "all"),
+        "--r2-api-bucket",
+        bucket,
+        "--channel",
+        env.get("CITYSCROLL_R2_PUBLISH_CHANNEL", "production"),
+    ]
+    token_file = env.get("CITYSCROLL_R2_TOKEN_FILE", "").strip()
+    if token_file:
+        args.extend(["--token-file", token_file])
+    return args
+
+
+def _run_cohort_builders(
+    context: AssetExecutionContext,
+    workspace: Path,
+    env: dict[str, str],
+    scripts: list[list[str]],
+    *,
+    continue_on_optional_failure: bool = False,
+) -> dict[str, Any]:
+    node = _node_bin(env)
+    succeeded: list[str] = []
+    failed: list[dict[str, Any]] = []
+    skipped: list[str] = []
+    total_s = 0.0
+    for argv in scripts:
+        rel_script = argv[0]
+        if not (workspace / rel_script).is_file():
+            context.log.warning(f"Skipping absent script {rel_script}")
+            skipped.append(rel_script)
+            continue
+        cmd = [node, *argv]
+        res = run_step(
+            cmd,
+            cwd=workspace,
+            env=env,
+            check=not continue_on_optional_failure,
+        )
+        total_s += res.duration_s
+        if res.returncode == 0:
+            succeeded.append(" ".join(argv))
+            context.log.info(f"OK ({res.duration_s}s): {' '.join(argv)}")
+        else:
+            failed.append(
+                {
+                    "script": " ".join(argv),
+                    "returncode": res.returncode,
+                    "stderr_tail": res.stderr_tail[-500:],
+                }
+            )
+            context.log.warning(
+                f"FAILED exit={res.returncode} ({res.duration_s}s): {' '.join(argv)}"
+            )
+    return {
+        "succeeded": succeeded,
+        "failed": failed,
+        "skipped": skipped,
+        "duration_s": round(total_s, 2),
+    }
+
+
+@asset(
+    group_name="foundation",
+    retry_policy=COHORT_RETRY_POLICY,
+    description="Sync clean ephemeral git worktree to origin/main and hydrate all pinned R2 data-plane cohorts.",
+)
+def r2_pinned_inputs(context: AssetExecutionContext) -> MaterializeResult:
+    env = build_refresh_env()
+    base_repo = resolve_base_repo()
+    workspace = resolve_staging_workspace()
+    sha = sync_staging_worktree(base_repo, workspace, env=env)
+    context.log.info(f"Synced staging worktree {workspace} to {sha}")
+
+    if (workspace / "tools/install_worker_dependencies.sh").is_file():
+        run_step(["bash", "tools/install_worker_dependencies.sh"], cwd=workspace, env=env, timeout_s=600)
+
+    res = run_step(
+        [
+            _node_bin(env),
+            "tools/hydrate_r2_inputs.mjs",
+            "--source-dir",
+            str(workspace),
+            "--disposable-tree",
+            "--include-procurement",
+            "--allow-stale-procurement",
+        ],
+        cwd=workspace,
+        env=env,
+        timeout_s=900,
+    )
+    return MaterializeResult(
+        metadata={
+            "commit_sha": MetadataValue.text(sha),
+            "workspace": MetadataValue.path(str(workspace)),
+            "duration_s": MetadataValue.float(res.duration_s),
+        }
+    )
+
+
+@asset(
+    group_name="warehouse",
+    deps=[r2_pinned_inputs],
+    retry_policy=COHORT_RETRY_POLICY,
+    op_tags={"cityscroll/resource_class": "duckdb_write"},
+    description="Run bounded priority source acquisition into the retained DuckDB warehouse catalog.",
+)
+def warehouse_priority_acquire(context: AssetExecutionContext) -> MaterializeResult:
+    env = build_refresh_env()
+    workspace = resolve_staging_workspace()
+    warehouse_root = env.get("CITYSCROLL_WAREHOUSE_ROOT", "")
+    if not warehouse_root or not (Path(warehouse_root) / "duckdb/cityscroll.duckdb").is_file():
+        raise RuntimeError(
+            f"Retained DuckDB catalog missing at {warehouse_root}/duckdb/cityscroll.duckdb"
+        )
+    res = run_step(
+        [_node_bin(env), "tools/priority_source_warehouse_acquire.mjs", "--bounded"],
+        cwd=workspace,
+        env=env,
+        timeout_s=1800,
+    )
+    return MaterializeResult(
+        metadata={
+            "warehouse_root": MetadataValue.path(warehouse_root),
+            "duration_s": MetadataValue.float(res.duration_s),
+        }
+    )
+
+
+@asset(
+    group_name="procurement",
+    deps=[warehouse_priority_acquire],
+    retry_policy=COHORT_RETRY_POLICY,
+    op_tags={"cityscroll/resource_class": "r2_publish"},
+    description=(
+        "Isolated procurement cohort: rebuilds shared procurement read model + money-award-links "
+        "and stages/promotes the immutable R2 procurement release group independently of other civic feeds."
+    ),
+)
+def cohort_procurement(context: AssetExecutionContext) -> MaterializeResult:
+    env = build_refresh_env()
+    workspace = resolve_staging_workspace()
+    node = _node_bin(env)
+
+    summary = _run_cohort_builders(
+        context,
+        workspace,
+        env,
+        [
+            ["tools/build_money_award_links.mjs"],
+            ["tools/build_shared_procurement_read_model.mjs"],
+            ["tools/build_procurement_evidence.mjs"],
+            ["tools/build_agency_procurement_history_by_agency.mjs"],
+        ],
+    )
+
+    promoted_group_id: str | None = None
+    r2_args = _r2_common_args(env)
+    if r2_args:
+        artifacts_dir = workspace / ".artifacts"
+        artifacts_dir.mkdir(parents=True, exist_ok=True)
+        stage_receipt = artifacts_dir / "dagster-r2-procurement-stage.json"
+        promote_receipt = artifacts_dir / "dagster-r2-procurement-promote.json"
+        head_sha = run_step(["git", "rev-parse", "HEAD"], cwd=workspace, env=env, timeout_s=30).stdout_tail.strip()
+        run_id = f"dagster-procurement-{context.run_id[:8]}"
+
+        run_step(
+            [
+                node,
+                "tools/publish_data_release.mjs",
+                *r2_args,
+                "--stage-group",
+                "procurement",
+                "--producer-commit",
+                head_sha,
+                "--run-id",
+                run_id,
+                "--receipt-out",
+                str(stage_receipt),
+            ],
+            cwd=workspace,
+            env=env,
+            timeout_s=900,
+        )
+        staged = read_json_if_exists(stage_receipt) or {}
+        staged_group_id = staged.get("group_id")
+        if not staged_group_id:
+            raise RuntimeError(f"Staging receipt missing group_id: {stage_receipt}")
+
+        run_step(
+            [
+                node,
+                "tools/publish_data_release.mjs",
+                *r2_args,
+                "--promote-group",
+                "procurement",
+                "--group-id",
+                staged_group_id,
+                "--app-commit",
+                head_sha,
+                "--receipt-out",
+                str(promote_receipt),
+            ],
+            cwd=workspace,
+            env=env,
+            timeout_s=300,
+        )
+        promoted_group_id = staged_group_id
+        context.log.info(f"Promoted procurement R2 release group: {promoted_group_id}")
+    else:
+        context.log.info("CITYSCROLL_R2_PUBLISH_BUCKET unset; skipping live R2 promotion.")
+
+    return MaterializeResult(
+        metadata={
+            "builders_succeeded": MetadataValue.int(len(summary["succeeded"])),
+            "duration_s": MetadataValue.float(summary["duration_s"]),
+            "promoted_group_id": MetadataValue.text(promoted_group_id or "dry-run"),
+        }
+    )
+
+
+@asset(
+    group_name="contracts_awards",
+    deps=[warehouse_priority_acquire],
+    retry_policy=COHORT_RETRY_POLICY,
+    description="Isolated Checkbook contracts, awards, and agency obligations cohort.",
+)
+def cohort_contracts_awards(context: AssetExecutionContext) -> MaterializeResult:
+    env = build_refresh_env()
+    workspace = resolve_staging_workspace()
+    summary = _run_cohort_builders(
+        context,
+        workspace,
+        env,
+        [
+            ["warehouse/scripts/checkbook_contracts.mjs", "--refresh", "--publish"],
+            ["tools/build_agency_obligations.mjs"],
+            ["tools/build_first_payment_timing.mjs"],
+        ],
+        continue_on_optional_failure=True,
+    )
+    return MaterializeResult(
+        metadata={
+            "builders_succeeded": MetadataValue.int(len(summary["succeeded"])),
+            "builders_failed": MetadataValue.int(len(summary["failed"])),
+            "duration_s": MetadataValue.float(summary["duration_s"]),
+            "failures": MetadataValue.json(summary["failed"]),
+        }
+    )
+
+
+@asset(
+    group_name="meetings",
+    deps=[r2_pinned_inputs],
+    retry_policy=COHORT_RETRY_POLICY,
+    description=(
+        "Isolated meetings, committee graph, and community-board cohort. "
+        "Upstream board-site hiccups or missing optional Legistar credentials are isolated here "
+        "and never cascade into procurement or land-use refreshes."
+    ),
+)
+def cohort_meetings(context: AssetExecutionContext) -> MaterializeResult:
+    env = build_refresh_env()
+    workspace = resolve_staging_workspace()
+    summary = _run_cohort_builders(
+        context,
+        workspace,
+        env,
+        [
+            ["tools/acquire_upcoming_council_meetings.mjs"],
+            ["tools/build_committee_graph.mjs"],
+            ["tools/build_community_board_meeting_index.mjs"],
+            ["tools/build_meeting_outcomes_snapshot.mjs"],
+        ],
+        continue_on_optional_failure=True,
+    )
+    return MaterializeResult(
+        metadata={
+            "builders_succeeded": MetadataValue.int(len(summary["succeeded"])),
+            "builders_failed": MetadataValue.int(len(summary["failed"])),
+            "duration_s": MetadataValue.float(summary["duration_s"]),
+            "failures": MetadataValue.json(summary["failed"]),
+        }
+    )
+
+
+@asset(
+    group_name="land_use",
+    deps=[warehouse_priority_acquire],
+    retry_policy=COHORT_RETRY_POLICY,
+    description="Isolated ZAP, BBL, land project catalog, map points, and authority summary cohort.",
+)
+def cohort_land_use(context: AssetExecutionContext) -> MaterializeResult:
+    env = build_refresh_env()
+    workspace = resolve_staging_workspace()
+    summary = _run_cohort_builders(
+        context,
+        workspace,
+        env,
+        [
+            ["tools/build_zap_bbl_warehouse_lookup.mjs", "--all"],
+            ["tools/build_zap_warehouse_lookup.mjs", "--from-soda"],
+            ["tools/build_land_project_catalog.mjs"],
+            ["tools/build_land_project_map_points.mjs"],
+            ["tools/build_land_authority_summary.mjs"],
+        ],
+        continue_on_optional_failure=True,
+    )
+    return MaterializeResult(
+        metadata={
+            "builders_succeeded": MetadataValue.int(len(summary["succeeded"])),
+            "builders_failed": MetadataValue.int(len(summary["failed"])),
+            "duration_s": MetadataValue.float(summary["duration_s"]),
+            "failures": MetadataValue.json(summary["failed"]),
+        }
+    )
+
+
+@asset(
+    group_name="entity_geo",
+    deps=[warehouse_priority_acquire],
+    retry_policy=COHORT_RETRY_POLICY,
+    description="Isolated organization, entity intelligence, geography, and warehouse serve-lookup cohort.",
+)
+def cohort_entity_geo_lookup(context: AssetExecutionContext) -> MaterializeResult:
+    env = build_refresh_env()
+    workspace = resolve_staging_workspace()
+    summary = _run_cohort_builders(
+        context,
+        workspace,
+        env,
+        [
+            ["ops/first-class-refresh/refresh-warehouse-serve-lookups.mjs"],
+            ["tools/build_doing_business_warehouse_lookup.mjs"],
+            ["tools/build_entity_intelligence.mjs"],
+            ["tools/build_project_agency_vendor_evidence.mjs"],
+            ["tools/build_agency_source_identity_snapshot.mjs"],
+        ],
+        continue_on_optional_failure=True,
+    )
+    return MaterializeResult(
+        metadata={
+            "builders_succeeded": MetadataValue.int(len(summary["succeeded"])),
+            "builders_failed": MetadataValue.int(len(summary["failed"])),
+            "duration_s": MetadataValue.float(summary["duration_s"]),
+            "failures": MetadataValue.json(summary["failed"]),
+        }
+    )
+
+
+@asset(
+    group_name="publish",
+    deps=[
+        cohort_procurement,
+        cohort_contracts_awards,
+        cohort_meetings,
+        cohort_land_use,
+        cohort_entity_geo_lookup,
+    ],
+    retry_policy=COHORT_RETRY_POLICY,
+    op_tags={"cityscroll/resource_class": "r2_publish"},
+    description="Publishes non-group R2 data-plane datasets and refreshes the data-health freshness report.",
+)
+def r2_full_catalog_publish(context: AssetExecutionContext) -> MaterializeResult:
+    env = build_refresh_env()
+    workspace = resolve_staging_workspace()
+    node = _node_bin(env)
+    r2_args = _r2_common_args(env)
+    published = False
+    duration_s = 0.0
+    if r2_args:
+        res = run_step(
+            [node, "tools/publish_data_release.mjs", *r2_args, "--skip-group-members"],
+            cwd=workspace,
+            env=env,
+            timeout_s=900,
+        )
+        published = True
+        duration_s = res.duration_s
+    return MaterializeResult(
+        metadata={
+            "r2_published": MetadataValue.bool(published),
+            "duration_s": MetadataValue.float(duration_s),
+        }
+    )
+
+
+@asset_check(
+    asset=cohort_procurement,
+    description="Verify active R2 procurement release group money-award-links age against the 36h data-plane SLO.",
+)
+def check_procurement_freshness_slo(context: AssetCheckExecutionContext) -> AssetCheckResult:
+    req = urllib.request.Request(
+        PROCUREMENT_HEAD_URL,
+        headers={"Accept": "application/json", "User-Agent": "CityScrollDagster/1.0"},
+    )
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        head = json.loads(resp.read().decode("utf-8"))
+    group_id = head.get("group_id")
+    if not group_id:
+        return AssetCheckResult(
+            passed=False,
+            severity=AssetCheckSeverity.ERROR,
+            metadata={"reason": MetadataValue.text("head.json missing group_id")},
+        )
+
+    desc_url = f"{PROCUREMENT_ORIGIN.rstrip('/')}/data/releases/procurement/{group_id}/descriptor.json"
+    desc_req = urllib.request.Request(
+        desc_url,
+        headers={"Accept": "application/json", "User-Agent": "CityScrollDagster/1.0"},
+    )
+    with urllib.request.urlopen(desc_req, timeout=15) as resp:
+        desc = json.loads(resp.read().decode("utf-8"))
+
+    now = _dt.datetime.now(_dt.timezone.utc)
+    members = {m["dataset_id"]: m for m in desc.get("members", []) if "dataset_id" in m}
+    award_links = members.get("money-award-links") or {}
+    observed_raw = award_links.get("observed_at")
+    if not observed_raw:
+        return AssetCheckResult(
+            passed=False,
+            severity=AssetCheckSeverity.ERROR,
+            metadata={"group_id": MetadataValue.text(group_id), "reason": MetadataValue.text("missing observed_at")},
+        )
+    observed = _dt.datetime.fromisoformat(observed_raw.replace("Z", "+00:00"))
+    age_hours = round((now - observed).total_seconds() / 3600.0, 2)
+    passed = age_hours <= 36.0
+    severity = AssetCheckSeverity.WARN if age_hours <= 48.0 else AssetCheckSeverity.ERROR
+    return AssetCheckResult(
+        passed=passed,
+        severity=severity,
+        metadata={
+            "group_id": MetadataValue.text(group_id),
+            "money_award_links_observed_at": MetadataValue.text(observed_raw),
+            "age_hours": MetadataValue.float(age_hours),
+            "slo_hours": MetadataValue.float(36.0),
+        },
+    )

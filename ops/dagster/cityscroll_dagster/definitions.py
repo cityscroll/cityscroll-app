@@ -1,0 +1,125 @@
+"""Dagster Definitions: assets, jobs, schedules, and alert-routed failure sensors."""
+import os
+import shutil
+import subprocess
+from pathlib import Path
+from typing import Optional
+
+from dagster import (
+    AssetSelection,
+    Definitions,
+    RunFailureSensorContext,
+    ScheduleDefinition,
+    define_asset_job,
+    run_failure_sensor,
+)
+
+from cityscroll_dagster.assets import (
+    check_procurement_freshness_slo,
+    cohort_contracts_awards,
+    cohort_entity_geo_lookup,
+    cohort_land_use,
+    cohort_meetings,
+    cohort_procurement,
+    r2_full_catalog_publish,
+    r2_pinned_inputs,
+    warehouse_priority_acquire,
+)
+
+ALL_ASSETS = [
+    r2_pinned_inputs,
+    warehouse_priority_acquire,
+    cohort_procurement,
+    cohort_contracts_awards,
+    cohort_meetings,
+    cohort_land_use,
+    cohort_entity_geo_lookup,
+    r2_full_catalog_publish,
+]
+
+# Fast 6-hour procurement refresh: hydrates inputs, runs bounded warehouse acquire,
+# rebuilds procurement + money-award-links, and promotes R2 independently of other cohorts.
+procurement_fast_refresh_job = define_asset_job(
+    name="procurement_fast_refresh_job",
+    selection=AssetSelection.assets(
+        r2_pinned_inputs,
+        warehouse_priority_acquire,
+        cohort_procurement,
+    ),
+    description="High-cadence isolated procurement refresh + R2 release-group promotion (6h cadence).",
+)
+
+# Full 12-hour civic catalog refresh across all isolated cohorts.
+full_civic_refresh_job = define_asset_job(
+    name="full_civic_refresh_job",
+    selection=AssetSelection.all(),
+    description="Full civic cohort refresh with per-cohort isolation and R2 publication (12h cadence).",
+)
+
+procurement_6h_schedule = ScheduleDefinition(
+    name="procurement_6h_schedule",
+    job=procurement_fast_refresh_job,
+    cron_schedule="15 */6 * * *",
+    execution_timezone="America/New_York",
+    description="Refresh procurement & money-award-links every 6 hours (4 recovery windows inside the 36h SLO).",
+)
+
+full_civic_12h_schedule = ScheduleDefinition(
+    name="full_civic_12h_schedule",
+    job=full_civic_refresh_job,
+    cron_schedule="30 6,18 * * *",
+    execution_timezone="America/New_York",
+    description="Refresh all CityScroll civic cohorts twice daily with isolated per-cohort asset retries.",
+)
+
+
+def _find_failure_notifier() -> str | None:
+    configured = os.environ.get("CITYSCROLL_FAILURE_NOTIFY_BIN", "").strip()
+    if configured and Path(configured).is_file():
+        return configured
+    return shutil.which("estate-notify")
+
+
+@run_failure_sensor(
+    name="notify_on_run_failure",
+    description="Route Dagster run failures through the configured operator notification hook (respecting quiet hours and dedup).",
+)
+def notify_on_run_failure(context: RunFailureSensorContext) -> None:
+    job_name = context.dagster_run.job_name
+    run_id = context.dagster_run.run_id
+    err = ""
+    if context.failure_event and context.failure_event.message:
+        err = context.failure_event.message.splitlines()[0][:240]
+    message = f"CityScroll Dagster job '{job_name}' failed (run {run_id[:8]}): {err or 'inspect Dagster UI'}"
+    notify_bin = _find_failure_notifier()
+    if not notify_bin:
+        context.log.warning(f"No failure notifier configured; logged only: {message}")
+        return
+    try:
+        subprocess.run(
+            [
+                notify_bin,
+                "--severity",
+                "P2",
+                "--source",
+                "cityscroll-dagster",
+                "--dedup-key",
+                f"dagster:{job_name}",
+                "--action-url",
+                os.environ.get("CITYSCROLL_DAGSTER_UI_URL", "http://127.0.0.1:3170") + f"/runs/{run_id}",
+                message,
+            ],
+            check=False,
+            timeout=15,
+        )
+    except Exception as exc:  # fail-open sensor
+        context.log.warning(f"failure notifier invocation error: {exc}")
+
+
+defs = Definitions(
+    assets=ALL_ASSETS,
+    asset_checks=[check_procurement_freshness_slo],
+    jobs=[procurement_fast_refresh_job, full_civic_refresh_job],
+    schedules=[procurement_6h_schedule, full_civic_12h_schedule],
+    sensors=[notify_on_run_failure],
+)

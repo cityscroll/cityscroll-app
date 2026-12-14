@@ -1,0 +1,185 @@
+"""Bounded subprocess, environment, and ephemeral worktree helpers for CityScroll Dagster assets."""
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import subprocess
+import tempfile
+import time
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Mapping, Sequence
+
+
+DEFAULT_NODE_HEAP_MB = 1536
+DEFAULT_STEP_TIMEOUT_S = 1800
+
+
+@dataclass(frozen=True)
+class StepResult:
+    command: list[str]
+    returncode: int
+    duration_s: float
+    stdout_tail: str
+    stderr_tail: str
+
+
+def load_env_file(path: Path) -> dict[str, str]:
+    """Parse a simple KEY=VALUE shell env file without executing arbitrary code."""
+    loaded: dict[str, str] = {}
+    if not path.is_file():
+        return loaded
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("export "):
+            line = line[len("export "):].strip()
+        if "=" not in line:
+            continue
+        key, val = line.split("=", 1)
+        key = key.strip()
+        val = val.strip()
+        if len(val) >= 2 and val[0] == val[-1] and val[0] in ("'", '"'):
+            val = val[1:-1]
+        if key:
+            loaded[key] = val
+    return loaded
+
+
+def build_refresh_env(extra: Mapping[str, str] | None = None) -> dict[str, str]:
+    """Assemble execution environment with bounded V8 heap and optional host env file."""
+    env = dict(os.environ)
+    env_file = env.get("CITYSCROLL_REFRESH_ENV_FILE")
+    if env_file:
+        for k, v in load_env_file(Path(env_file).expanduser()).items():
+            env.setdefault(k, v)
+    node_opts = env.get("NODE_OPTIONS", "")
+    if "--max-old-space-size" not in node_opts:
+        heap = env.get("CITYSCROLL_REFRESH_MAX_OLD_SPACE_MB", str(DEFAULT_NODE_HEAP_MB))
+        env["NODE_OPTIONS"] = f"{node_opts} --max-old-space-size={heap}".strip()
+    env.setdefault("CITYSCROLL_VERIFY_TEST_CONCURRENCY", "2")
+    if env.get("CITYSCROLL_R2_PUBLISH_BUCKET"):
+        env.setdefault("CITYSCROLL_R2_PRODUCTION_WRITER", "dagster-warehouse-refresh")
+    if extra:
+        env.update(extra)
+    return env
+
+
+def resolve_staging_workspace() -> Path:
+    """Return the persistent Dagster staging worktree path on fast storage."""
+    configured = os.environ.get("CITYSCROLL_DAGSTER_WORKSPACE")
+    if configured:
+        return Path(configured).expanduser().resolve()
+    tmp_root = Path(os.environ.get("TMPDIR", tempfile.gettempdir()))
+    return (tmp_root / "cityscroll-dagster-workspace").resolve()
+
+
+def resolve_base_repo() -> Path:
+    """Return the read-only source repository used to sync the staging worktree."""
+    configured = os.environ.get("CITYSCROLL_REPO")
+    if configured:
+        return Path(configured).expanduser().resolve()
+    return Path(__file__).resolve().parents[3]
+
+
+def sync_staging_worktree(
+    base_repo: Path,
+    workspace: Path,
+    *,
+    default_branch: str = "main",
+    env: Mapping[str, str] | None = None,
+) -> str:
+    """Ensure `workspace` is a clean git worktree synced to `origin/<default_branch>`."""
+    run_env = dict(env) if env is not None else build_refresh_env()
+    subprocess.run(
+        ["git", "-C", str(base_repo), "fetch", "--quiet", "origin", default_branch],
+        check=True,
+        env=run_env,
+        timeout=300,
+    )
+    if (workspace / ".git").exists():
+        subprocess.run(
+            ["git", "-C", str(workspace), "reset", "--hard", f"origin/{default_branch}"],
+            check=True,
+            env=run_env,
+            timeout=120,
+        )
+        subprocess.run(
+            ["git", "-C", str(workspace), "clean", "-fdq"],
+            check=True,
+            env=run_env,
+            timeout=120,
+        )
+    else:
+        if workspace.exists():
+            shutil.rmtree(workspace)
+        workspace.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(
+            [
+                "git",
+                "-C",
+                str(base_repo),
+                "worktree",
+                "add",
+                "--force",
+                "--detach",
+                str(workspace),
+                f"origin/{default_branch}",
+            ],
+            check=True,
+            env=run_env,
+            timeout=300,
+        )
+    sha = subprocess.check_output(
+        ["git", "-C", str(workspace), "rev-parse", "HEAD"],
+        text=True,
+        env=run_env,
+        timeout=30,
+    ).strip()
+    return sha
+
+
+def run_step(
+    command: Sequence[str],
+    *,
+    cwd: Path,
+    env: Mapping[str, str] | None = None,
+    timeout_s: int = DEFAULT_STEP_TIMEOUT_S,
+    check: bool = True,
+) -> StepResult:
+    """Execute one bounded command, returning structured timing and log tails."""
+    run_env = dict(env) if env is not None else build_refresh_env()
+    started = time.monotonic()
+    proc = subprocess.run(
+        list(command),
+        cwd=str(cwd),
+        env=run_env,
+        capture_output=True,
+        text=True,
+        timeout=timeout_s,
+    )
+    duration = round(time.monotonic() - started, 2)
+    result = StepResult(
+        command=list(command),
+        returncode=proc.returncode,
+        duration_s=duration,
+        stdout_tail=(proc.stdout or "")[-4000:],
+        stderr_tail=(proc.stderr or "")[-4000:],
+    )
+    if check and proc.returncode != 0:
+        raise RuntimeError(
+            f"Command failed (exit {proc.returncode}, {duration}s): {' '.join(command)}\n"
+            f"stderr tail:\n{result.stderr_tail}"
+        )
+    return result
+
+
+def read_json_if_exists(path: Path) -> dict | None:
+    if not path.is_file():
+        return None
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
