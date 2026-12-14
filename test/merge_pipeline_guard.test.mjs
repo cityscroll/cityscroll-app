@@ -180,7 +180,257 @@ test("workflow uses narrow permissions and guarded update semantics", () => {
   assert.match(tool, /isInMergeQueue/);
   assert.match(tool, /dequeuePullRequest/);
   assert.match(tool, /disablePullRequestAutoMerge/);
+  assert.match(tool, /listCommitPulls: \(sha\) => \{/);
+  assert.match(tool, /\/commits\/\$\{encodeURIComponent\(sha\)\}\/pulls\?per_page=\$\{LANDING_PAGE_BOUND\}/);
+  assert.doesNotMatch(tool, /paginate\(`\/commits\//);
   assert.doesNotMatch(`${workflow}\n${tool}`, /force\s*:\s*true/i);
+});
+
+const REPRO_TIP = "46b90094a4d0e6fca76340e0c2336663e1c9cdea";
+const REPRO_NOW = Date.parse("2026-12-14T00:36:55Z");
+const REPRO_COMMITTED_AT = "2026-12-13T23:59:37Z";
+const REPRO_MERGED_AT = "2026-12-14T00:08:51Z";
+const REPRO_REPOSITORY = "cityscroll/cityscroll-app";
+
+function reproAssociatedPull(overrides = {}) {
+  return {
+    number: 3546,
+    state: "closed",
+    merged_at: REPRO_MERGED_AT,
+    merge_commit_sha: REPRO_TIP,
+    base: { ref: "main", repo: { full_name: REPRO_REPOSITORY } },
+    ...overrides,
+  };
+}
+
+function reproReadyPull() {
+  return {
+    number: 3601,
+    state: "open",
+    draft: false,
+    base: { ref: "main" },
+    head: { sha: "open-head", ref: "card/example", repo: { full_name: REPRO_REPOSITORY } },
+    mergeable: true,
+    mergeable_state: "clean",
+    created_at: "2026-12-14T00:20:00Z",
+  };
+}
+
+function reproApi({
+  committedAt = REPRO_COMMITTED_AT,
+  omitCommitDate = false,
+  sha = REPRO_TIP,
+  associated = [reproAssociatedPull()],
+  openPulls = [reproReadyPull()],
+  commitPullsError = null,
+} = {}) {
+  const calls = { commitPulls: 0, updateBranch: 0, createComment: 0, updateComment: 0, clear: 0 };
+  const api = {
+    listOpenPulls: async () => openPulls,
+    getBranch: async () => ({
+      commit: { sha, commit: { committer: omitCommitDate ? {} : { date: committedAt } } },
+    }),
+    listCommitPulls: async (requestedSha) => {
+      calls.commitPulls += 1;
+      assert.equal(requestedSha, sha);
+      if (commitPullsError) throw commitPullsError;
+      return associated;
+    },
+    getChecks: async () => { throw new Error("checks are not part of the landing-time read"); },
+    getStatus: async () => { throw new Error("statuses are not part of the landing-time read"); },
+    listReviews: async () => { throw new Error("reviews are not part of the landing-time read"); },
+    listComments: async () => { throw new Error("comments are not part of the landing-time read"); },
+    createComment: async () => { calls.createComment += 1; },
+    updateComment: async () => { calls.updateComment += 1; },
+    updateBranch: async () => { calls.updateBranch += 1; },
+    clearAutomationMergeIntent: async () => { calls.clear += 1; },
+  };
+  return { api, calls };
+}
+
+function assertNoMutations(calls) {
+  assert.equal(calls.updateBranch, 0);
+  assert.equal(calls.createComment, 0);
+  assert.equal(calls.updateComment, 0);
+  assert.equal(calls.clear, 0);
+}
+
+test("verified main landing time clears a queued commit whose committer date is older than 30 minutes", async () => {
+  const { api, calls } = reproApi();
+  const logs = [];
+  const result = await runGuard({
+    api,
+    now: REPRO_NOW,
+    repository: REPRO_REPOSITORY,
+    log: (line) => logs.push(line),
+  });
+  assert.equal(calls.commitPulls, 1);
+  assertNoMutations(calls);
+  assert.equal(result.failed, false);
+  assert.equal(result.canary.stale, false);
+  assert.equal(result.canary.unknown, false);
+  assert.equal(result.canary.candidateCount, 1);
+  assert.equal(result.canary.mainTipAt, REPRO_COMMITTED_AT);
+  assert.equal(result.canary.landingAt, REPRO_MERGED_AT);
+  assert.equal(result.canary.ageMinutes, 28);
+  assert.doesNotMatch(logs.join("\n"), /Merge pipeline liveness/);
+});
+
+test("a verified landing older than 30 minutes is still a stall", async () => {
+  const mergedAt = "2026-12-14T00:00:00Z";
+  const { api, calls } = reproApi({ associated: [reproAssociatedPull({ merged_at: mergedAt })] });
+  const logs = [];
+  const result = await runGuard({
+    api,
+    now: REPRO_NOW,
+    repository: REPRO_REPOSITORY,
+    log: (line) => logs.push(line),
+  });
+  assert.equal(calls.commitPulls, 1);
+  assertNoMutations(calls);
+  assert.equal(result.canary.landingAt, mergedAt);
+  assert.equal(result.canary.ageMinutes, 36);
+  assert.equal(result.canary.stale, true);
+  assert.equal(result.failed, true);
+  assert.match(logs.join("\n"), /::error title=Merge pipeline liveness::/);
+});
+
+test("landing evidence that is not an exact fresh main merge keeps the committer-date stall", async () => {
+  const cases = [
+    ["mismatched target", [reproAssociatedPull({ base: { ref: "develop", repo: { full_name: REPRO_REPOSITORY } } })]],
+    ["mismatched sha", [reproAssociatedPull({ merge_commit_sha: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" })]],
+    ["mismatched repository", [reproAssociatedPull({ base: { ref: "main", repo: { full_name: "other/cityscroll-app" } } })]],
+    ["missing timestamp", [reproAssociatedPull({ merged_at: null })]],
+    ["invalid timestamp", [reproAssociatedPull({ merged_at: "not-a-timestamp" })]],
+    ["future timestamp", [reproAssociatedPull({ merged_at: "2026-12-14T00:37:00Z" })]],
+    ["stale timestamp before the commit", [reproAssociatedPull({ merged_at: "2026-12-13T23:50:00Z" })]],
+    ["ambiguous exact matches", [reproAssociatedPull(), reproAssociatedPull({ number: 3547 })]],
+    ["saturated page", Array.from({ length: 100 }, (_, index) => reproAssociatedPull({ number: 3000 + index }))],
+    ["non-array payload", { items: [reproAssociatedPull()] }],
+  ];
+  for (const [label, associated] of cases) {
+    const { api, calls } = reproApi({ associated });
+    const logs = [];
+    const result = await runGuard({
+      api,
+      now: REPRO_NOW,
+      repository: REPRO_REPOSITORY,
+      log: (line) => logs.push(line),
+    });
+    assert.equal(calls.commitPulls, 1, label);
+    assertNoMutations(calls);
+    assert.equal(result.canary.landingAt, undefined, label);
+    assert.equal(result.canary.mainTipAt, REPRO_COMMITTED_AT, label);
+    assert.equal(result.canary.ageMinutes, 37, label);
+    assert.equal(result.canary.stale, true, label);
+    assert.equal(result.failed, true, label);
+    assert.match(logs.join("\n"), /::error title=Merge pipeline liveness::/, label);
+    assert.doesNotMatch(logs.join("\n"), /could not determine the main tip commit time/, label);
+  }
+});
+
+test("an API failure while reading landing time keeps the committer-date stall", async () => {
+  const { api, calls } = reproApi({ commitPullsError: new Error("GitHub API 502 GET /commits/46b90094a4d0e6fca76340e0c2336663e1c9cdea/pulls") });
+  const logs = [];
+  const result = await runGuard({
+    api,
+    now: REPRO_NOW,
+    repository: REPRO_REPOSITORY,
+    log: (line) => logs.push(line),
+  });
+  assert.equal(calls.commitPulls, 1);
+  assertNoMutations(calls);
+  assert.equal(result.canary.ageMinutes, 37);
+  assert.equal(result.canary.stale, true);
+  assert.equal(result.failed, true);
+  assert.match(logs.join("\n"), /::error title=Merge pipeline liveness::/);
+  assert.doesNotMatch(logs.join("\n"), /could not determine the main tip commit time/);
+});
+
+test("landing time is not requested without a stale canary candidate", async () => {
+  const fresh = reproApi({ committedAt: "2026-12-14T00:20:00Z" });
+  const freshResult = await runGuard({
+    api: fresh.api,
+    now: REPRO_NOW,
+    repository: REPRO_REPOSITORY,
+    log: () => {},
+  });
+  assert.equal(fresh.calls.commitPulls, 0);
+  assert.equal(freshResult.canary.stale, false);
+  assert.equal(freshResult.canary.ageMinutes, 16);
+
+  const idle = reproApi({ openPulls: [] });
+  const idleResult = await runGuard({
+    api: idle.api,
+    now: REPRO_NOW,
+    repository: REPRO_REPOSITORY,
+    log: () => {},
+  });
+  assert.equal(idle.calls.commitPulls, 0);
+  assert.equal(idleResult.canary.candidateCount, 0);
+  assert.equal(idleResult.canary.stale, false);
+  assert.equal(idleResult.failed, false);
+
+  const unknown = reproApi({ omitCommitDate: true });
+  const logs = [];
+  const unknownResult = await runGuard({
+    api: unknown.api,
+    now: REPRO_NOW,
+    repository: REPRO_REPOSITORY,
+    log: (line) => logs.push(line),
+  });
+  assert.equal(unknown.calls.commitPulls, 0);
+  assert.equal(unknownResult.canary.unknown, true);
+  assert.equal(unknownResult.canary.stale, false);
+  assert.equal(unknownResult.failed, false);
+  assert.match(logs.join("\n"), /warning: liveness canary could not determine the main tip commit time/);
+});
+
+test("an unrelated open pull request does not make one exact main merge ambiguous", async () => {
+  const { api, calls } = reproApi({
+    associated: [
+      reproAssociatedPull({ number: 3500, state: "open", merged_at: null, merge_commit_sha: "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" }),
+      reproAssociatedPull(),
+    ],
+  });
+  const result = await runGuard({
+    api,
+    now: REPRO_NOW,
+    repository: REPRO_REPOSITORY,
+    log: () => {},
+  });
+  assert.equal(calls.commitPulls, 1);
+  assertNoMutations(calls);
+  assert.equal(result.canary.stale, false);
+  assert.equal(result.canary.ageMinutes, 28);
+});
+
+test("dry-run uses verified landing time and still performs no writes", async () => {
+  const { api, calls } = reproApi();
+  const logs = [];
+  const result = await runGuard({
+    api,
+    now: REPRO_NOW,
+    dryRun: true,
+    repository: REPRO_REPOSITORY,
+    log: (line) => logs.push(line),
+  });
+  assert.equal(calls.commitPulls, 1);
+  assertNoMutations(calls);
+  assert.equal(result.failed, false);
+  assert.equal(result.canary.ageMinutes, 28);
+  assert.equal(result.canary.stale, false);
+  assert.doesNotMatch(logs.join("\n"), /::error title=Merge pipeline liveness::/);
+});
+
+test("site-node CI enrolls the merge pipeline guard test by the existing test glob", () => {
+  const ci = readFileSync(new URL("../.github/workflows/ci.yml", import.meta.url), "utf8");
+  const stepAt = ci.indexOf("name: Site unit tests");
+  assert.ok(stepAt >= 0);
+  const step = ci.slice(stepAt, ci.indexOf("- name:", stepAt + 1));
+  assert.match(step, /test\/\*\.test\.mjs/);
+  assert.match("test/merge_pipeline_guard.test.mjs", /^test\/[^/]+\.test\.mjs$/);
+  assert.doesNotMatch(step, /merge_pipeline_guard/);
 });
 
 test("scheduled guard verifies the live merge-queue policy against the checked-in file", () => {

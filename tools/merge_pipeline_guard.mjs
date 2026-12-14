@@ -92,22 +92,81 @@ function tipDate(mainTip) {
   );
 }
 
+const COMMIT_SHA = /^[0-9a-f]{40}$/;
+const GITHUB_TIMESTAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/;
+const LANDING_PAGE_BOUND = 100;
+
+function parseGithubTimestamp(value) {
+  if (typeof value !== "string" || !GITHUB_TIMESTAMP.test(value)) return NaN;
+  const ms = Date.parse(value);
+  return Number.isFinite(ms) ? ms : NaN;
+}
+
+function exactTipMerge(pr, { tipSha, repository, baseBranch }) {
+  const mergeSha = firstDefined(pr?.merge_commit_sha, pr?.mergeCommitSha);
+  if (mergeSha !== tipSha) return false;
+  const repo = firstDefined(pr?.base?.repo?.full_name, pr?.base?.repository?.full_name, pr?.base?.repo?.fullName);
+  if (repo !== repository) return false;
+  const target = firstDefined(pr?.base?.ref, pr?.baseRefName);
+  if (target !== baseBranch) return false;
+  if (String(pr?.state || "").toLowerCase() !== "closed") return false;
+  if (pr?.merged === false) return false;
+  return true;
+}
+
+/** Accept one associated pull request only when it is this tip's merge into the
+ * target repository. A full result page can hide another match, so it is ambiguous. */
+export function verifiedMainLanding(associatedPulls, {
+  tipSha,
+  repository,
+  baseBranch = "main",
+  now,
+  committedAt,
+} = {}) {
+  const committedMs = parseGithubTimestamp(committedAt);
+  if (!COMMIT_SHA.test(String(tipSha || "")) || typeof repository !== "string" || !repository.includes("/")) {
+    return { accepted: false, reason: "unavailable" };
+  }
+  if (!Number.isFinite(now) || !Number.isFinite(committedMs)) return { accepted: false, reason: "unavailable" };
+  if (!Array.isArray(associatedPulls)) return { accepted: false, reason: "invalid" };
+  if (associatedPulls.length >= LANDING_PAGE_BOUND) return { accepted: false, reason: "ambiguous" };
+
+  const matches = associatedPulls.filter((pr) => exactTipMerge(pr, { tipSha, repository, baseBranch }));
+  if (matches.length !== 1) return { accepted: false, reason: matches.length === 0 ? "irrelevant" : "ambiguous" };
+
+  const landingAt = firstDefined(matches[0].merged_at, matches[0].mergedAt);
+  const landingMs = parseGithubTimestamp(landingAt);
+  if (!Number.isFinite(landingMs)) return { accepted: false, reason: "invalid-timestamp" };
+  if (landingMs > now) return { accepted: false, reason: "future" };
+  if (landingMs < committedMs) return { accepted: false, reason: "stale" };
+  return { accepted: true, landingAt, reason: null };
+}
+
 export function assessLiveness(mainTip, prs, {
   now = Date.now(),
   canaryMinutes = DEFAULT_CANARY_MINUTES,
   baseBranch = "main",
+  verifiedLandingAt = null,
 } = {}) {
   const candidates = prs.filter((pr) => isCanaryCandidate(pr, baseBranch));
   const committedAt = tipDate(mainTip);
   const committedMs = committedAt ? new Date(committedAt).getTime() : NaN;
-  const ageMinutes = Number.isFinite(committedMs) ? Math.floor(Math.max(0, now - committedMs) / 60000) : null;
-  return {
+  const landingMs = parseGithubTimestamp(verifiedLandingAt);
+  const landingUsable = Number.isFinite(landingMs)
+    && Number.isFinite(committedMs)
+    && landingMs >= committedMs
+    && landingMs <= now;
+  const progressMs = landingUsable ? landingMs : committedMs;
+  const ageMinutes = Number.isFinite(progressMs) ? Math.floor(Math.max(0, now - progressMs) / 60000) : null;
+  const result = {
     candidateCount: candidates.length,
     mainTipAt: committedAt || null,
     ageMinutes,
     stale: candidates.length > 0 && ageMinutes !== null && ageMinutes > canaryMinutes,
     unknown: candidates.length > 0 && ageMinutes === null,
   };
+  if (landingUsable) result.landingAt = verifiedLandingAt;
+  return result;
 }
 
 function displayList(values = [], empty = "none reported") {
@@ -242,6 +301,13 @@ function createGitHubClient({ token, owner, repo, apiBase = "https://api.github.
   return {
     listOpenPulls: () => paginate("/pulls?state=open&base=main&sort=updated&direction=desc"),
     getBranch: () => request("/branches/main"),
+    listCommitPulls: (sha) => {
+      if (typeof sha !== "string" || !COMMIT_SHA.test(sha)) {
+        return Promise.reject(new Error("merge pipeline guard refused an unbounded commit lookup"));
+      }
+      // One page is the bound. A full page is treated as ambiguous by verifiedMainLanding.
+      return request(`/commits/${encodeURIComponent(sha)}/pulls?per_page=${LANDING_PAGE_BOUND}`);
+    },
     getChecks: (sha) => request(`/commits/${encodeURIComponent(sha)}/check-runs`),
     getStatus: (sha) => request(`/commits/${encodeURIComponent(sha)}/status`),
     listReviews: (number) => paginate(`/pulls/${number}/reviews`),
@@ -347,7 +413,38 @@ async function upsertComment(api, pr, body) {
 }
 
 function mainTipFromBranch(branch) {
-  return { commit: branch?.commit, committed_at: branch?.commit?.commit?.committer?.date };
+  return {
+    commit: branch?.commit,
+    sha: branch?.commit?.sha || null,
+    committed_at: branch?.commit?.commit?.committer?.date || null,
+  };
+}
+
+async function resolveLiveness(api, mainTip, pulls, { now, canaryMinutes, repository, baseBranch = "main" }) {
+  const measured = assessLiveness(mainTip, pulls, { now, canaryMinutes, baseBranch });
+  if (!measured.stale || typeof api?.listCommitPulls !== "function") return measured;
+  const tipSha = mainTip?.sha || mainTip?.commit?.sha || null;
+  if (!COMMIT_SHA.test(String(tipSha || "")) || typeof repository !== "string" || !repository.includes("/")) return measured;
+  let associated;
+  try {
+    associated = await api.listCommitPulls(tipSha);
+  } catch {
+    return measured;
+  }
+  const verdict = verifiedMainLanding(associated, {
+    tipSha,
+    repository,
+    baseBranch,
+    now,
+    committedAt: measured.mainTipAt,
+  });
+  if (!verdict.accepted) return measured;
+  return assessLiveness(mainTip, pulls, {
+    now,
+    canaryMinutes,
+    baseBranch,
+    verifiedLandingAt: verdict.landingAt,
+  });
 }
 
 export async function runGuard({ api, now = Date.now(), dryRun = false, stallMinutes = DEFAULT_STALL_MINUTES, canaryMinutes = DEFAULT_CANARY_MINUTES, repository = null, log = console.log } = {}) {
@@ -411,7 +508,7 @@ export async function runGuard({ api, now = Date.now(), dryRun = false, stallMin
     }
     evaluations.push({ ...assessment, managedAutomation, automationFailing, updateError, autoMergeDisabled, autoMergeDisableError });
   }
-  const canary = assessLiveness(mainTip, pulls, { now, canaryMinutes });
+  const canary = await resolveLiveness(api, mainTip, pulls, { now, canaryMinutes, repository });
   if (canary.stale) {
     const message = `Liveness canary: ${canary.candidateCount} ready or auto-merge PR(s) exist, while main's tip has not advanced for more than ${canaryMinutes} minutes.`;
     if (dryRun) log(`dry-run: ${message}`);
