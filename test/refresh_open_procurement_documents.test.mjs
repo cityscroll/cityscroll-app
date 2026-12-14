@@ -490,3 +490,293 @@ test("refresh publishes an approved scope extract and records an HTML 200 docume
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+function sampleNavigatorHtmlDocs(displayedId, docs, round = "1") {
+  const links = docs.map((doc) => (
+    `<a href="https://webserver-mocs-prd.lfr.cloud/c/public_document/download?documentId=${doc.id}">${doc.label}</a>`
+  )).join("");
+  return `<!doctype html><html><head><title>Sample (${displayedId}) - Lot : 1 / Round : ${round}: PASSPort</title></head><body>${links}</body></html>`;
+}
+
+function rfxDump(rows) {
+  return `var public_rfx_data = ${JSON.stringify(rows)};\n`;
+}
+
+function pdfPages(text) {
+  return {
+    status: "ok",
+    reason: null,
+    method: "pdf_text_layer_per_page",
+    pdf_library: "test-pdf 1.0",
+    pages: [{
+      page_number: 1,
+      status: "ok",
+      reason: null,
+      text,
+      ocr_required: false,
+      ocr_attempted: false,
+    }],
+  };
+}
+
+test("refresh keeps a verified sibling when a later extraction times out on the same PDF bytes", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-preserve-verified-"));
+  try {
+    const siteDataDir = path.join(root, "site-data");
+    const stagingDir = path.join(root, "staging");
+    const retryStagingDir = path.join(root, "staging-retry");
+    const listingsPath = path.join(root, "listings.json");
+    const rfxDumpPath = path.join(root, "rfxData.js");
+    const summaryOut = path.join(root, "summary.json");
+    cpSync(path.join(PUBLIC_DATA, "procurement_documents.json"), path.join(siteDataDir, "procurement_documents.json"));
+    cpSync(path.join(PUBLIC_DATA, "procurement_documents"), path.join(siteDataDir, "procurement_documents"), { recursive: true });
+    const pinnedParks = readFileSync(path.join(PUBLIC_DATA, "procurement_documents/rfx-37728.json"));
+    const pinnedMeridian = readFileSync(path.join(PUBLIC_DATA, "procurement_documents/rfx-38439.json"));
+    const docs = [
+      { id: "910001", label: "Request for Proposals.pdf" },
+      { id: "910002", label: "Price schedule.pdf" },
+    ];
+    const pdfById = {
+      910001: Buffer.from("%PDF-1.4\n% verified scope packet\n%%EOF\n"),
+      910002: Buffer.from("%PDF-1.4\n% verified schedule packet\n%%EOF\n"),
+    };
+    const hashA = createHash("sha256").update(pdfById[910001]).digest("hex");
+    const scopeText = "SCOPE OF WORK\nThe contractor shall replace the roof membrane at the Queens garage, including flashing and drains. The M/WBE goal for this project is 30%.";
+    const scheduleText = "The M/WBE goal for this project is 15%. Bids must be submitted via PASSPort.";
+    writeFileSync(listingsPath, JSON.stringify({
+      notices: [{
+        request_id: "20261251011",
+        notice_id: "notice:20261251011",
+        coverage: {
+          documents_listed: {
+            state: "available",
+            data: { rfp_id: "51011", basis: ["pin_equals_epin", "navigator_round_observed"] },
+          },
+        },
+      }],
+    }));
+    writeFileSync(rfxDumpPath, rfxDump([
+      ["51011", "051011", "Construction", "Construction Services", "85027B5111", "Queens garage roof", "Department of Education", "Released", "12/01/2026", "01/15/2027 2:00:00 PM"],
+    ]));
+    let round = "1";
+    let timeoutHashes = new Set();
+    const httpGet = async (url, request) => {
+      if (request.kind === "navigator" && String(url).endsWith("/51011")) {
+        return {
+          ok: true,
+          status: 200,
+          finalUrl: url,
+          headers: { get: () => "text/html" },
+          bytes: Buffer.from(sampleNavigatorHtmlDocs("051011", docs, round)),
+        };
+      }
+      const match = /documentId=(\d+)/.exec(String(url));
+      const pdf = match ? pdfById[match[1]] : null;
+      if (request.kind === "document" && pdf) {
+        return { ok: true, status: 200, finalUrl: url, headers: { get: () => "application/pdf" }, bytes: pdf };
+      }
+      return { ok: false, failure: { type: "http_error", status: 503, request_url: url } };
+    };
+    const extractor = async (bytes, meta) => {
+      const hash = meta?.sha256 || createHash("sha256").update(bytes).digest("hex");
+      if (timeoutHashes.has(hash)) return { status: "error", reason: "timeout" };
+      return pdfPages(hash === hashA ? scopeText : scheduleText);
+    };
+    const common = {
+      listingsPath,
+      siteDataDir,
+      stagingDir,
+      summaryOut,
+      rfxDumpPath,
+      pauseMs: 0,
+      httpGet,
+      extractor,
+      pdfLibraryVersion: "test-pdf 1.0",
+    };
+    const first = await refreshOpenProcurementDocuments({ ...common, nowIso: () => "2026-12-13T12:00:00.000Z" });
+    const shardPath = path.join(siteDataDir, "procurement_documents/rfx-51011.json");
+    const firstPublication = readProcurementDocumentPublication(siteDataDir);
+    const firstShard = firstPublication.shards.find((item) => item.entry.rfp_id === "51011").shard;
+    assert.equal(firstShard.rows.length, 2);
+    const firstScope = firstShard.rows.find((row) => row.document_id === "910001");
+    const firstSchedule = firstShard.rows.find((row) => row.document_id === "910002");
+    assert.equal(firstScope.sha256, hashA);
+    assert.ok(firstScope.facts.some((fact) => fact.id === "mwbe-participation-goal"));
+    const firstWork = JSON.parse(readFileSync(path.join(siteDataDir, "procurement_documents/work.json"), "utf8"));
+    assert.equal(firstWork.entries.some((entry) => entry.document_id === "910001" && entry.text.includes("Queens garage")), true);
+
+    timeoutHashes = new Set([hashA]);
+    const second = await refreshOpenProcurementDocuments({
+      ...common,
+      stagingDir: retryStagingDir,
+      nowIso: () => "2026-12-13T13:00:00.000Z",
+    });
+    const secondPublication = readProcurementDocumentPublication(siteDataDir);
+    const secondShard = secondPublication.shards.find((item) => item.entry.rfp_id === "51011").shard;
+    const secondScope = secondShard.rows.find((row) => row.document_id === "910001");
+    const secondSchedule = secondShard.rows.find((row) => row.document_id === "910002");
+    assert.equal(secondShard.rows.length, 2);
+    assert.ok(secondScope);
+    assert.ok(secondSchedule);
+    assert.equal(secondScope.acquired_at, firstScope.acquired_at);
+    assert.equal(secondScope.sha256, firstScope.sha256);
+    assert.deepEqual(secondScope.extraction_key, firstScope.extraction_key);
+    assert.ok(secondScope.facts.some((fact) => fact.id === "mwbe-participation-goal"));
+    assert.equal(second.failure_count, 1);
+    assert.equal(second.failures[0].type, "extract_failed");
+    assert.equal(second.failures[0].reason, "timeout");
+    assert.equal(second.retained_documents, 1);
+    assert.equal(second.extraction_cache_misses, 1);
+    assert.equal(second.fact_cache_misses, 1);
+    assert.equal(JSON.stringify(second).includes(stagingDir), false);
+    assert.equal(JSON.stringify(second).includes("/Users/"), false);
+    assert.equal(readFileSync(shardPath, "utf8").includes(stagingDir), false);
+    assert.equal(readFileSync(shardPath, "utf8").includes("/Users/"), false);
+    const secondWork = JSON.parse(readFileSync(path.join(siteDataDir, "procurement_documents/work.json"), "utf8"));
+    const scopeEntries = secondWork.entries.filter((entry) => entry.document_id === "910001");
+    assert.equal(scopeEntries.length, 1);
+    assert.equal(scopeEntries[0].text.includes("Queens garage"), true);
+    assert.equal(secondWork.coverage.fetch_failed, 1);
+    assert.ok(readFileSync(path.join(siteDataDir, "procurement_documents/rfx-37728.json")).equals(pinnedParks));
+    assert.ok(readFileSync(path.join(siteDataDir, "procurement_documents/rfx-38439.json")).equals(pinnedMeridian));
+    assert.equal(secondPublication.manifest.subjects["notice:20261251011"].rfp_id, "51011");
+
+    const third = await refreshOpenProcurementDocuments({
+      ...common,
+      stagingDir: retryStagingDir,
+      nowIso: () => "2026-12-13T14:00:00.000Z",
+    });
+    const thirdPublication = readProcurementDocumentPublication(siteDataDir);
+    const thirdShard = thirdPublication.shards.find((item) => item.entry.rfp_id === "51011").shard;
+    assert.deepEqual(thirdShard.rows.map((row) => row.document_id), ["910001", "910002"]);
+    assert.equal(thirdShard.rows.find((row) => row.document_id === "910001").acquired_at, firstScope.acquired_at);
+    assert.equal(new Set(thirdShard.rows.map((row) => row.document_id)).size, 2);
+    assert.equal(third.retained_documents, 1);
+    assert.equal(third.extraction_cache_misses, 0);
+    assert.equal(third.fact_cache_misses, 0);
+    const thirdWork = JSON.parse(readFileSync(path.join(siteDataDir, "procurement_documents/work.json"), "utf8"));
+    assert.equal(thirdWork.entries.filter((entry) => entry.document_id === "910001").length, 1);
+    assert.equal(first.observed_shards, 1);
+    assert.ok(firstSchedule.facts.length > 0);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("an unchanged timeout keeps the shard bytes, and a changed or revised file does not", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-preserve-bytes-"));
+  try {
+    const siteDataDir = path.join(root, "site-data");
+    const listingsPath = path.join(root, "listings.json");
+    const rfxDumpPath = path.join(root, "rfxData.js");
+    const summaryOut = path.join(root, "summary.json");
+    cpSync(path.join(PUBLIC_DATA, "procurement_documents.json"), path.join(siteDataDir, "procurement_documents.json"));
+    cpSync(path.join(PUBLIC_DATA, "procurement_documents"), path.join(siteDataDir, "procurement_documents"), { recursive: true });
+    const pinned = readFileSync(path.join(PUBLIC_DATA, "procurement_documents/rfx-37728.json"));
+    const docs = [
+      { id: "920001", label: "Request for Proposals.pdf" },
+      { id: "920002", label: "Addendum 1 notice" },
+    ];
+    const original = {
+      920001: Buffer.from("%PDF-1.4\n% byte stable scope\n%%EOF\n"),
+      920002: Buffer.from("%PDF-1.4\n% byte stable addendum\n%%EOF\n"),
+    };
+    const changedScope = Buffer.from("%PDF-1.4\n% revised scope bytes\n%%EOF\n");
+    let files = original;
+    let labels = docs;
+    let round = "1";
+    let timeoutAll = false;
+    writeFileSync(listingsPath, JSON.stringify({
+      notices: [{
+        request_id: "20261252011",
+        notice_id: "notice:20261252011",
+        coverage: { documents_listed: { state: "available", data: { rfp_id: "52011", basis: ["pin_equals_epin"] } } },
+      }],
+    }));
+    writeFileSync(rfxDumpPath, rfxDump([
+      ["52011", "052011", "Construction", "Construction Services", "85027B5211", "Library roof", "Department of Education", "Released", "12/01/2026", "01/20/2027 2:00:00 PM"],
+    ]));
+    const refresh = (stagingName, now) => refreshOpenProcurementDocuments({
+      listingsPath,
+      siteDataDir,
+      stagingDir: path.join(root, stagingName),
+      summaryOut,
+      rfxDumpPath,
+      pauseMs: 0,
+      pdfLibraryVersion: "test-pdf 1.0",
+      nowIso: () => now,
+      httpGet: async (url, request) => {
+        if (request.kind === "navigator") {
+          return {
+            ok: true,
+            status: 200,
+            finalUrl: url,
+            headers: { get: () => "text/html" },
+            bytes: Buffer.from(sampleNavigatorHtmlDocs("052011", labels, round)),
+          };
+        }
+        const id = /documentId=(\d+)/.exec(String(url))?.[1];
+        const pdf = files[id];
+        if (!pdf) return { ok: false, failure: { type: "http_error", status: 503, request_url: url } };
+        return { ok: true, status: 200, finalUrl: url, headers: { get: () => "application/pdf" }, bytes: pdf };
+      },
+      extractor: async (bytes) => {
+        if (timeoutAll) return { status: "error", reason: "timeout" };
+        const text = Buffer.from(bytes).equals(original[920002]) || Buffer.from(bytes).equals(files[920002])
+          ? "The M/WBE goal for this project is 18%."
+          : "SCOPE OF WORK\nThe contractor shall replace the library roof, including flashing. The M/WBE goal for this project is 22%.";
+        return pdfPages(text);
+      },
+    });
+    await refresh("staging-a", "2026-12-13T15:00:00.000Z");
+    const shardPath = path.join(siteDataDir, "procurement_documents/rfx-52011.json");
+    const verifiedBytes = readFileSync(shardPath);
+    const verified = JSON.parse(verifiedBytes.toString("utf8"));
+    assert.equal(verified.rows.length, 2);
+
+    timeoutAll = true;
+    const held = await refresh("staging-b", "2026-12-13T16:00:00.000Z");
+    assert.equal(held.retained_documents, 2);
+    assert.equal(held.failure_count, 2);
+    assert.equal(held.extraction_cache_misses, 0);
+    assert.equal(held.updated_shards, 0);
+    assert.ok(readFileSync(shardPath).equals(verifiedBytes));
+    assert.ok(readFileSync(path.join(siteDataDir, "procurement_documents/rfx-37728.json")).equals(pinned));
+    const heldPublication = readProcurementDocumentPublication(siteDataDir);
+    assert.equal(heldPublication.shards.find((item) => item.entry.rfp_id === "52011").shard.rows.length, 2);
+
+    files = { ...original, 920001: changedScope };
+    const dropped = await refresh("staging-c", "2026-12-13T17:00:00.000Z");
+    const droppedShard = readProcurementDocumentPublication(siteDataDir).shards.find((item) => item.entry.rfp_id === "52011").shard;
+    assert.equal(droppedShard.rows.some((row) => row.document_id === "920001"), false);
+    assert.equal(droppedShard.rows.some((row) => row.document_id === "920002"), true);
+    assert.equal(dropped.retained_documents, 1);
+    assert.equal(dropped.extraction_cache_misses, 0);
+    assert.equal(droppedShard.rows[0].sha256, verified.rows.find((row) => row.document_id === "920002").sha256);
+
+    labels = [docs[1], { id: "920003", label: "Addendum 2 notice" }];
+    files = { 920002: original[920002], 920003: Buffer.from("%PDF-1.4\n% newer addendum\n%%EOF\n") };
+    const superseded = await refresh("staging-d", "2026-12-13T18:00:00.000Z");
+    const supersededShard = readProcurementDocumentPublication(siteDataDir).shards.find((item) => item.entry.rfp_id === "52011").shard;
+    assert.equal(supersededShard.rows.some((row) => row.document_id === "920002"), false);
+    assert.equal(superseded.retained_documents, 0);
+    assert.equal(supersededShard.observation.verified_fetches, 2);
+
+    timeoutAll = false;
+    labels = docs;
+    files = original;
+    round = "1";
+    await refresh("staging-e", "2026-12-13T19:00:00.000Z");
+    timeoutAll = true;
+    round = "2";
+    const nextRound = await refresh("staging-f", "2026-12-13T20:00:00.000Z");
+    const nextShard = readProcurementDocumentPublication(siteDataDir).shards.find((item) => item.entry.rfp_id === "52011").shard;
+    assert.equal(nextShard.rows.length, 0);
+    assert.equal(nextRound.retained_documents, 0);
+    assert.equal(nextShard.observation.verified_fetches, 2);
+    assert.equal(nextShard.subject.round_label, "2");
+    assert.ok(readFileSync(path.join(siteDataDir, "procurement_documents/rfx-37728.json")).equals(pinned));
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});

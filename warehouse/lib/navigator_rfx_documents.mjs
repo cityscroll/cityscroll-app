@@ -389,6 +389,127 @@ export function buildProcurementDocumentShard({ subject, observation, rows, fail
   });
 }
 
+function publishedSha256(value) {
+  return typeof value === "string" && /^[a-f0-9]{64}$/.test(value) ? value : null;
+}
+
+function comparableSha256(value) {
+  const hex = String(value || "").replace(/^sha256:/i, "").toLowerCase();
+  return /^[a-f0-9]{64}$/.test(hex) ? hex : null;
+}
+
+function isPrivateStoragePath(value) {
+  return typeof value === "string" && (
+    value.startsWith("/")
+    || value.startsWith("file:")
+    || /^[A-Za-z]:[\\/]/.test(value)
+    || value.includes("/Users/")
+    || value.includes("/home/")
+    || value.includes("\\Users\\")
+  );
+}
+
+function withoutPrivatePaths(row) {
+  const copy = JSON.parse(JSON.stringify(row));
+  for (const [key, value] of Object.entries(copy)) {
+    if (typeof value === "string" && /path|file|uri/i.test(key) && isPrivateStoragePath(value)) {
+      delete copy[key];
+    }
+  }
+  return Object.freeze(copy);
+}
+
+function addendumNumber(label) {
+  const match = /\baddend(?:um|a)\s*(?:no\.?|#|:)?\s*(\d+)\b/i.exec(String(label || ""));
+  return match ? Number(match[1]) : null;
+}
+
+function supersededOrWithdrawn(label, listedLabels) {
+  if (/\b(?:withdrawn|superseded)\b/i.test(String(label || ""))) return true;
+  const mine = addendumNumber(label);
+  const numbers = (listedLabels || []).map((item) => addendumNumber(item)).filter((value) => value != null);
+  const newest = numbers.length ? Math.max(...numbers) : null;
+  return mine != null && newest != null && mine < newest;
+}
+
+function sameNoticeIdentity(subject, notice) {
+  if (!subject || !notice) return false;
+  if (String(subject.rfp_id ?? "") !== String(notice.rfp_id ?? "")) return false;
+  if (String(subject.round_label ?? "") !== String(notice.round_label ?? "")) return false;
+  for (const field of ["bpm_id", "epin", "displayed_id", "request_id"]) {
+    if (notice[field] == null) continue;
+    if (String(subject[field] ?? "") !== String(notice[field])) return false;
+  }
+  return true;
+}
+
+function evidenceCompatible(row, label) {
+  if (row?.standing !== "solicitation") return false;
+  const amendment = addendumNumber(label) != null || /\bamendment\b/i.test(String(label || ""));
+  if (amendment) {
+    if (row.evidence_role !== "amendment" || row.standing_label !== "amended") return false;
+  } else if (row.evidence_role !== "solicitation_scope" || row.standing_label !== "advertised") {
+    return false;
+  }
+  const facts = Array.isArray(row.facts) ? row.facts.length : 0;
+  const sections = Array.isArray(row.sections) ? row.sections.length : 0;
+  const events = Array.isArray(row.events) ? row.events.length : 0;
+  if (facts + sections + events === 0) return false;
+  const key = row.extraction_key;
+  if (!key || typeof key !== "object") return false;
+  for (const field of ["extractor", "pdf_library", "ontology_version", "rules_version"]) {
+    if (typeof key[field] !== "string" || !key[field].trim()) return false;
+  }
+  return typeof row.acquired_at === "string" && row.acquired_at.trim().length > 0;
+}
+
+function priorShardFor(priorShards, id) {
+  if (!priorShards) return null;
+  const key = String(id);
+  if (typeof priorShards.get === "function") return priorShards.get(key) || null;
+  return priorShards[key] || null;
+}
+
+/**
+ * Keep one prior verified reading when a new fetch of the same notice, round,
+ * and document fails extraction but the PDF hash is unchanged. This is not a
+ * new extraction: provenance and acquisition age stay on the prior row.
+ * Changed bytes, a withdrawn or superseded document, a bad hash, or a reading
+ * without compatible standing and evidence are not carried.
+ */
+export function carryVerifiedSolicitationReading({
+  priorShard = null,
+  documentId,
+  label,
+  officialUrl,
+  roundLabel,
+  sha256,
+  notice = null,
+  listedLabels = [],
+} = {}) {
+  const observed = publishedSha256(sha256);
+  if (!observed || !priorShard || !Array.isArray(priorShard.rows)) return null;
+  const noticeIdentity = {
+    rfp_id: notice?.rfp_id ?? priorShard.subject?.rfp_id,
+    round_label: roundLabel ?? notice?.round_label,
+    bpm_id: notice?.bpm_id,
+    epin: notice?.epin,
+    displayed_id: notice?.displayed_id,
+    request_id: notice?.request_id,
+  };
+  if (!sameNoticeIdentity(priorShard.subject, noticeIdentity)) return null;
+  const prior = priorShard.rows.find((row) => String(row?.document_id) === String(documentId));
+  if (!prior) return null;
+  const nextLabel = cleanText(label);
+  if (!nextLabel || cleanText(prior.label) !== nextLabel) return null;
+  if (!officialUrl || String(prior.official_url || "") !== String(officialUrl)) return null;
+  if (publishedSha256(prior.sha256) !== observed) return null;
+  if (publishedSha256(prior.extraction_key?.sha256) !== observed) return null;
+  if (supersededOrWithdrawn(nextLabel, listedLabels)) return null;
+  if (!evidenceCompatible(prior, nextLabel)) return null;
+  return withoutPrivatePaths(prior);
+}
+
 function targetRows(targetRfpIds, rfxRows) {
   if (!Array.isArray(targetRfpIds) || targetRfpIds.length === 0 || targetRfpIds.length > MAX_TARGET_RFX_IDS) {
     throw new Error(`targetRfpIds must contain 1-${MAX_TARGET_RFX_IDS} explicit ids`);
@@ -420,6 +541,7 @@ export async function observeNavigatorRfxDocuments({
   now = () => new Date().toISOString(),
   nowMilliseconds = () => performance.now(),
   maxDocumentBytes = MAX_DOCUMENT_BYTES,
+  priorShards = null,
 } = {}) {
   for (const [field, value] of Object.entries({ projectRoot, extractorVersion, pdfLibraryVersion, ontologyVersion, rulesVersion })) {
     if (typeof value !== "string" || !value.trim()) throw new Error(`${field} is required`);
@@ -428,6 +550,7 @@ export async function observeNavigatorRfxDocuments({
 
   const shards = new Map();
   const failures = [];
+  const retained = [];
   for (const target of targetRows(targetRfpIds, rfxRows)) {
     if (!target.row) {
       failures.push(failure("unknown_rfp_id", { rfp_id: target.rfpId }));
@@ -465,6 +588,16 @@ export async function observeNavigatorRfxDocuments({
 
     const rowFailures = [];
     const rows = [];
+    let verifiedFetches = 0;
+    const listedLabels = parsed.documents.map((document) => document.label);
+    const notice = {
+      rfp_id: target.rfpId,
+      bpm_id: String(target.row.bpm_id),
+      epin: String(target.row.epin),
+      displayed_id: parsed.displayed_id,
+      round_label: parsed.round_label,
+    };
+    const priorShard = priorShardFor(priorShards, target.rfpId);
     for (const document of parsed.documents) {
       if (!isAllowedNavigatorDocumentUrl(document.official_url)) {
         rowFailures.push(failure("host_rejected", { document_id: document.document_id, request_url: document.official_url }));
@@ -503,6 +636,12 @@ export async function observeNavigatorRfxDocuments({
         continue;
       }
 
+      const sha256 = sha256Hex(stored.bytes);
+      if (comparableSha256(stored.contentHash) !== sha256) {
+        rowFailures.push(failure("bad_hash", { document_id: document.document_id }));
+        continue;
+      }
+      verifiedFetches += 1;
       const extraction = await extractStoredDocument({
         state,
         bytes: stored.bytes,
@@ -519,6 +658,25 @@ export async function observeNavigatorRfxDocuments({
       });
       if (extraction.failure) {
         rowFailures.push(failure(extraction.failure.type, { document_id: document.document_id, reason: extraction.failure.reason }));
+        const carried = carryVerifiedSolicitationReading({
+          priorShard,
+          documentId: document.document_id,
+          label: document.label,
+          officialUrl: document.official_url,
+          roundLabel: parsed.round_label,
+          sha256,
+          notice,
+          listedLabels,
+        });
+        if (carried && !rows.some((row) => String(row.document_id) === String(document.document_id))) {
+          rows.push(carried);
+          retained.push({
+            rfp_id: String(target.rfpId),
+            document_id: String(document.document_id),
+            sha256,
+            acquired_at: carried.acquired_at,
+          });
+        }
         continue;
       }
       const reading = projectNavigatorDocumentFacts({
@@ -528,7 +686,6 @@ export async function observeNavigatorRfxDocuments({
         nowMilliseconds,
       });
 
-      const sha256 = stored.contentHash.replace(/^sha256:/, "");
       rows.push(Object.freeze({
         document_id: document.document_id,
         label: document.label,
@@ -582,6 +739,7 @@ export async function observeNavigatorRfxDocuments({
       access_mode: "anonymous-direct-http",
       lot_label: parsed.lot_label,
       round_label: parsed.round_label,
+      verified_fetches: verifiedFetches,
       capture_receipt: captureReceipt({
         requestUrl: navigatorUrl,
         result: navigatorResult,
@@ -631,7 +789,7 @@ export async function observeNavigatorRfxDocuments({
       per_role: metrics.per_role,
     }),
   });
-  return { manifest, shards, failures: Object.freeze(failures), metrics, state };
+  return { manifest, shards, failures: Object.freeze(failures), metrics, state, retained: Object.freeze(retained) };
 }
 
 export function isAllowedCityRecordDocumentUrl(value) {
@@ -665,6 +823,7 @@ export async function observeCityRecordNoticeDocuments({
   now = () => new Date().toISOString(),
   nowMilliseconds = () => performance.now(),
   maxDocumentBytes = MAX_DOCUMENT_BYTES,
+  priorShards = null,
 } = {}) {
   for (const [field, value] of Object.entries({ projectRoot, extractorVersion, pdfLibraryVersion, ontologyVersion, rulesVersion })) {
     if (typeof value !== "string" || !value.trim()) throw new Error(`${field} is required`);
@@ -673,6 +832,7 @@ export async function observeCityRecordNoticeDocuments({
 
   const shards = new Map();
   const failures = [];
+  const retained = [];
   for (const target of targets) {
     const requestId = String(target?.requestId || "").trim();
     if (!/^\d{11}$/.test(requestId)) {
@@ -685,6 +845,14 @@ export async function observeCityRecordNoticeDocuments({
     const rows = [];
     const rowFailures = [];
     const retrievedAt = now();
+    let verifiedFetches = 0;
+    const listedLabels = files.map((file) => cleanText(file?.name || file?.label || ""));
+    const priorShard = priorShardFor(priorShards, shardId);
+    const notice = {
+      rfp_id: shardId,
+      request_id: requestId,
+      round_label: "City Record",
+    };
 
     for (const file of files) {
       const documentId = String(file?.document_id || "").trim();
@@ -731,6 +899,12 @@ export async function observeCityRecordNoticeDocuments({
         continue;
       }
 
+      const sha256 = sha256Hex(stored.bytes);
+      if (comparableSha256(stored.contentHash) !== sha256) {
+        rowFailures.push(failure("bad_hash", { document_id: documentId }));
+        continue;
+      }
+      verifiedFetches += 1;
       const extraction = await extractStoredDocument({
         state,
         bytes: stored.bytes,
@@ -747,6 +921,25 @@ export async function observeCityRecordNoticeDocuments({
       });
       if (extraction.failure) {
         rowFailures.push(failure(extraction.failure.type, { document_id: documentId, reason: extraction.failure.reason }));
+        const carried = carryVerifiedSolicitationReading({
+          priorShard,
+          documentId,
+          label,
+          officialUrl,
+          roundLabel: "City Record",
+          sha256,
+          notice,
+          listedLabels,
+        });
+        if (carried && !rows.some((row) => String(row.document_id) === String(documentId))) {
+          rows.push(carried);
+          retained.push({
+            rfp_id: shardId,
+            document_id: String(documentId),
+            sha256,
+            acquired_at: carried.acquired_at,
+          });
+        }
         continue;
       }
       const docMeta = { document_id: documentId, label, official_url: officialUrl };
@@ -757,7 +950,6 @@ export async function observeCityRecordNoticeDocuments({
         nowMilliseconds,
       });
 
-      const sha256 = stored.contentHash.replace(/^sha256:/, "");
       rows.push(Object.freeze({
         document_id: documentId,
         label,
@@ -796,7 +988,7 @@ export async function observeCityRecordNoticeDocuments({
       }));
     }
 
-    if (rows.length > 0) {
+    if (rows.length > 0 || verifiedFetches > 0) {
       const subject = {
         rfp_id: shardId,
         request_id: requestId,
@@ -811,11 +1003,12 @@ export async function observeCityRecordNoticeDocuments({
       const observation = {
         access_mode: "anonymous-direct-http",
         source_publisher: CITY_RECORD_SOURCE_ID,
+        verified_fetches: verifiedFetches,
       };
       shards.set(shardId, buildProcurementDocumentShard({ subject, observation, rows, failures: rowFailures }));
     }
     failures.push(...rowFailures.map((entry) => failure(entry.type, { rfp_id: shardId, ...entry })));
   }
 
-  return { shards, failures: Object.freeze(failures), state };
+  return { shards, failures: Object.freeze(failures), state, retained: Object.freeze(retained) };
 }
