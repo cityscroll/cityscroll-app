@@ -109,7 +109,9 @@ node tools/priority_source_warehouse_acquire.mjs --bounded
 if [ -n "${CITYSCROLL_R2_PUBLISH_BUCKET:-}" ]; then
   export CITYSCROLL_R2_PRODUCTION_WRITER="${CITYSCROLL_R2_PRODUCTION_WRITER:-warehouse-refresh}"
 fi
-node tools/first_class_refresh.mjs --run-due
+refresh_receipt=.artifacts/first-class-refresh-receipt.json
+node tools/first_class_refresh.mjs --run-due --receipt-out "$refresh_receipt"
+refresh_status="$(node -p 'require("./" + process.argv[1]).status' "$refresh_receipt")"
 
 # Rematerialize every warehouse serve lookup that is past half its CI max age
 # (and the digests that must stay coherent with refreshed ZAP twins). Hosted
@@ -140,11 +142,17 @@ if [[ "${NODE_OPTIONS:-}" != *"--max-old-space-size"* ]]; then
 fi
 
 set +e
-tools/with_local_a11y_python.sh node "$SCRIPT_DIR/rebuild-committed-read-models.mjs"
+tools/with_local_a11y_python.sh node "$SCRIPT_DIR/rebuild-committed-read-models.mjs" \
+  --warehouse-refresh-receipt "$refresh_receipt"
 rebuild_status=$?
 set -e
 if [ "$rebuild_status" -ne 0 ]; then
   echo "the rebuild reported one or more problems; see .artifacts/first-class-rebuild-receipt.json. Publishing whatever it did rebuild cleanly." >&2
+fi
+
+if [ "$refresh_status" != "succeeded" ] && [ "$rebuild_status" -eq 0 ]; then
+  echo "First-class refresh reported $refresh_status. See $refresh_receipt." >&2
+  rebuild_status=1
 fi
 
 # Publish R2-backed datasets BEFORE Git staging. Members of a proved release

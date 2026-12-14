@@ -33,6 +33,8 @@ import {
 } from "../ops/first-class-refresh/rebuild-committed-read-models.mjs";
 import { meetingPublicationFindings, missingAttachmentProof, unboundRollCalls } from "../ops/first-class-refresh/guard-publication.mjs";
 
+import { warehouseRebuildBlockers } from "../tools/first_class_refresh.mjs";
+
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const WORKFLOW = path.join(REPO_ROOT, ".github/workflows/first-class-refresh.yml");
 const WAREHOUSE_SCRIPT = path.join(REPO_ROOT, "ops/first-class-refresh/run-warehouse-refresh.sh");
@@ -486,6 +488,33 @@ test("one failed rebuild step is isolated: independent steps still run, only its
     assert.ok(!existsSync(fixture.marker("dependent")));
   } finally {
     rmSync(fixture.root, { recursive: true, force: true });
+  }
+});
+
+test("a failed warehouse exam refresh blocks the later receipt rebuild but preserves unrelated work", async () => {
+  const sources = JSON.parse(readFileSync(path.join(REPO_ROOT, "site/data/source_contracts.json"), "utf8"));
+  const exams = sources.first_class_artifacts.find((artifact) => artifact.id === "staffing-exams");
+  for (const execute of [runRebuildSequence, runRebuildSequenceAsync]) {
+    const fixture = isolationFixture();
+    try {
+      fixture.registry.rebuild_sequence.find((step) => step.id === "leaf-a").covers = [
+        "worker/scripts/build_remote_mcp_evidence.mjs",
+      ];
+      const inputBlockers = warehouseRebuildBlockers(sources, {
+        commands: [{ kind: "owning-builder", command: exams.builder_command, status: "failed" }],
+      }, fixture.registry.rebuild_sequence);
+      const { results } = await execute(fixture.registry, fixture.root, process.env, { inputBlockers });
+      assert.deepEqual(results.map(({ id, status, blocked_by }) => [id, status, blocked_by]), [
+        ["root", "succeeded", undefined],
+        ["leaf-a", "skipped", "staffing-exams"],
+        ["leaf-b", "succeeded", undefined],
+        ["dependent", "skipped", "leaf-a"],
+      ]);
+      assert.ok(existsSync(fixture.marker("leaf-b")));
+      assert.equal(existsSync(fixture.marker("leaf-a")), false);
+    } finally {
+      rmSync(fixture.root, { recursive: true, force: true });
+    }
   }
 });
 
