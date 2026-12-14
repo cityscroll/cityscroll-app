@@ -676,16 +676,17 @@ async function main(argv) {
   const concurrency = parseConcurrency(argv, env);
   const skipCaptures = argv.includes("--skip-captures") || env.CITYSCROLL_SKIP_VISUAL_CAPTURES === "1";
   const refreshReceiptIndex = argv.indexOf("--warehouse-refresh-receipt");
-  let inputBlockers = new Map();
-  if (refreshReceiptIndex >= 0) {
+  const rebuild = (inputBlockers) => runSequence(registry, ROOT, env, { concurrency, skipCaptures, inputBlockers });
+  let receipt = null;
+  if (!argv.includes("--verify-only") && refreshReceiptIndex >= 0) {
     // The sparse R2 audit imports registry helpers from this file without any
     // of the materialized site data that the refresh tool loads.
-    const { warehouseRebuildBlockers } = await import("../../tools/first_class_refresh.mjs");
+    const { withWarehouseRebuildInputs } = await import("../../tools/first_class_refresh.mjs");
     const refreshReceipt = JSON.parse(readFileSync(resolve(ROOT, argv[refreshReceiptIndex + 1]), "utf8"));
-    inputBlockers = warehouseRebuildBlockers(sourceContracts, refreshReceipt, registry.rebuild_sequence);
+    receipt = await withWarehouseRebuildInputs(ROOT, sourceContracts, refreshReceipt, registry.rebuild_sequence, rebuild);
+  } else if (!argv.includes("--verify-only")) {
+    receipt = await rebuild(new Map());
   }
-  let receipt = null;
-  if (!argv.includes("--verify-only")) receipt = await runSequence(registry, ROOT, env, { concurrency, skipCaptures, inputBlockers });
   if (!argv.includes("--rebuild-only")) {
     const verification = verifyFreshnessTests(registry, ROOT, env);
     // Re-write the receipt so a verification-only failure is named beside the
