@@ -491,7 +491,7 @@ export async function handlePrivateStats(req, env, options = {}) {
     // Machine-protocol use on POST /mcp. Production totals exclude developer/canary/probe
     // observation classes. This slice never folds into browser usage or public /stats.
     mcp_usage: mcpUsage,
-    // Additive breakdown distinguishing WinCityWork vs CityScroll signups for desk stats.
+    // Additive breakdown distinguishing civic-hub vs configured external signup channels.
     subscription_channels: {
       by_channel: active.by_channel,
       by_source: active.by_source,
@@ -509,23 +509,20 @@ export async function handlePrivateStats(req, env, options = {}) {
 }
 
 // Count confirmed subscriptions and the distinct accounts behind them, plus
-// WinCityWork vs CityScroll channel attribution. Values are read only inside
+// dynamic signup-channel attribution. Values are read only inside
 // this aggregate operation; neither addresses nor subscription records leave the worker.
 export async function countSubscriptionBreakdown(env) {
   const emptyChannel = () => ({
     [SIGNUP_CHANNELS.CITYSCROLL]: { active: 0, accounts: 0 },
-    [SIGNUP_CHANNELS.WINCITYWORK]: { active: 0, accounts: 0 },
   });
   if (!env?.SUBS) return { active: 0, accounts: 0, by_channel: emptyChannel(), by_source: {} };
   let active = 0;
   const accounts = new Set();
   const channelActive = {
     [SIGNUP_CHANNELS.CITYSCROLL]: 0,
-    [SIGNUP_CHANNELS.WINCITYWORK]: 0,
   };
   const channelAccounts = {
     [SIGNUP_CHANNELS.CITYSCROLL]: new Set(),
-    [SIGNUP_CHANNELS.WINCITYWORK]: new Set(),
   };
   const bySource = {};
   let cursor = undefined;
@@ -545,7 +542,11 @@ export async function countSubscriptionBreakdown(env) {
             active++;
             accounts.add(email);
             const channel = signupChannelFromRecord(sub);
-            channelActive[channel] = (channelActive[channel] || 0) + 1;
+            if (!Object.prototype.hasOwnProperty.call(channelActive, channel)) {
+              channelActive[channel] = 0;
+              channelAccounts[channel] = new Set();
+            }
+            channelActive[channel] += 1;
             channelAccounts[channel].add(email);
             const srcKey = typeof sub.source === "string" && sub.source.trim()
               ? sub.source.trim().toLowerCase()
@@ -560,19 +561,17 @@ export async function countSubscriptionBreakdown(env) {
   const sortedBySource = Object.fromEntries(
     Object.entries(bySource).sort(([a], [b]) => a.localeCompare(b)),
   );
+  const byChannel = {};
+  for (const channel of Object.keys(channelActive)) {
+    byChannel[channel] = {
+      active: channelActive[channel],
+      accounts: channelAccounts[channel].size,
+    };
+  }
   return {
     active,
     accounts: accounts.size,
-    by_channel: {
-      [SIGNUP_CHANNELS.CITYSCROLL]: {
-        active: channelActive[SIGNUP_CHANNELS.CITYSCROLL],
-        accounts: channelAccounts[SIGNUP_CHANNELS.CITYSCROLL].size,
-      },
-      [SIGNUP_CHANNELS.WINCITYWORK]: {
-        active: channelActive[SIGNUP_CHANNELS.WINCITYWORK],
-        accounts: channelAccounts[SIGNUP_CHANNELS.WINCITYWORK].size,
-      },
-    },
+    by_channel: byChannel,
     by_source: sortedBySource,
   };
 }

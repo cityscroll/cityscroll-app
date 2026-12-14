@@ -21,32 +21,52 @@ export function isAllowedTopiclessSource(source) {
   return TOPICLESS_SOURCES.includes(String(source || ""));
 }
 
-/** Closed product-channel attribution for desk stats (WinCityWork vs CityScroll). */
+/** Civic-hub default channel plus dynamic attribution for configured external channels. */
 export const SIGNUP_CHANNELS = Object.freeze({
   CITYSCROLL: "cityscroll",
-  WINCITYWORK: "wincitywork",
 });
 
-export const WINCITYWORK_SIGNUP_SOURCES = Object.freeze(["wincitywork", "wincitywork-demo"]);
-
-export const ALLOWED_SIGNUP_SOURCES = Object.freeze([
+export const CIVIC_HUB_SIGNUP_SOURCES = Object.freeze([
   "following",
-  ...WINCITYWORK_SIGNUP_SOURCES,
   TOPICLESS_SOURCE,
   "contracts-intro",
   "inbound-email",
   "mcp",
 ]);
 
-export function normalizeSignupSource(raw, fallback = null) {
+export const ALLOWED_SIGNUP_SOURCES = CIVIC_HUB_SIGNUP_SOURCES;
+
+const EXTERNAL_SOURCE_SLUG_RE = /^[a-z][a-z0-9-]{1,47}$/;
+
+export function parseExternalSignupSources(env = null) {
+  const raw = typeof env?.EXTERNAL_SIGNUP_SOURCES === "string" ? env.EXTERNAL_SIGNUP_SOURCES : "";
+  if (!raw.trim()) return [];
+  const out = [];
+  for (const part of raw.split(",")) {
+    const clean = part.trim().toLowerCase();
+    if (clean && EXTERNAL_SOURCE_SLUG_RE.test(clean) && !out.includes(clean)) {
+      out.push(clean);
+    }
+  }
+  return out;
+}
+
+export function normalizeSignupSource(raw, fallback = null, env = null) {
   const clean = String(raw || "").trim().toLowerCase();
-  return ALLOWED_SIGNUP_SOURCES.includes(clean) ? clean : fallback;
+  if (!clean) return fallback;
+  if (CIVIC_HUB_SIGNUP_SOURCES.includes(clean)) return clean;
+  const external = parseExternalSignupSources(env);
+  if (external.includes(clean)) return clean;
+  return fallback;
 }
 
 export function signupChannelFromRecord(record) {
   const src = String(record?.source || "").trim().toLowerCase();
-  if (WINCITYWORK_SIGNUP_SOURCES.includes(src)) return SIGNUP_CHANNELS.WINCITYWORK;
-  return SIGNUP_CHANNELS.CITYSCROLL;
+  if (!src || CIVIC_HUB_SIGNUP_SOURCES.includes(src) || src === DEPRECATED_OPT_IN_RECOVERY_SOURCE) {
+    return SIGNUP_CHANNELS.CITYSCROLL;
+  }
+  const base = src.replace(/-demo$/, "");
+  return EXTERNAL_SOURCE_SLUG_RE.test(base) ? base : SIGNUP_CHANNELS.CITYSCROLL;
 }
 export const DEPRECATED_OPT_IN_RECOVERY_SOURCE = "recovered-from-deprecated-double-opt-in";
 // Supported language codes for subscriptions (clamp unknown → "en").
@@ -303,7 +323,7 @@ export function buildSubscription({ email, lens, filter, channel = "email", freq
     lang: SUPPORTED_LANGS.includes(lang) ? lang : "en",
     createdAt: new Date(now).toISOString(),
   };
-  if (source) record.source = normalizeSignupSource(source, "following");
+  if (source) record.source = normalizeSignupSource(source, "following", { EXTERNAL_SIGNUP_SOURCES: source });
   return record;
 }
 

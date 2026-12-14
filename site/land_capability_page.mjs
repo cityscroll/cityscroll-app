@@ -248,7 +248,7 @@ function renderEmpty(state, result) {
   return `<section class="cap-empty" aria-labelledby="land-empty-title" data-empty-reason="no-match"><h2 id="land-empty-title">No land-use applications match this selection</h2><p>Try a broader place or clear a filter.</p>${removals ? `<ul class="cap-empty-links">${removals}</ul>` : ""}</section>`;
 }
 
-export function renderLandCapabilityPage(result, { state, statusCounts = { all: 0 }, returnToWincitywork = false, assetPrefix = "/" } = {}) {
+export function renderLandCapabilityPage(result, { state, statusCounts = { all: 0 }, externalReturn = null, externalBridge = null, assetPrefix = "/" } = {}) {
   const rows = Array.isArray(result?.results) ? result.results : [];
   const href = landHref(state);
   const xmlHref = `${href}${href.includes("?") ? "&" : "?"}format=xml`;
@@ -266,7 +266,8 @@ export function renderLandCapabilityPage(result, { state, statusCounts = { all: 
     canonicalHref: `https://cityscroll.org${LAND_PAGE_ROUTE}`,
     currentHref: href,
     xmlHref,
-    returnToWincitywork: returnToWincitywork === true,
+    externalReturn,
+    externalBridge,
     bodyHtml: body,
     assetPrefix,
   });

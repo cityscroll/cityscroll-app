@@ -7,6 +7,8 @@
  * Those two states stay distinct: a missing join is not a measured zero.
  */
 
+import { formatBridgeHref, resolveProcurementBridge } from "./external_bridge.mjs";
+
 const AGENCY_DOSSIER_MAP_SCHEMA = "cityscroll.agency_dossier_map.v1";
 const BUYER_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const TILE_IDS = Object.freeze([
@@ -490,7 +492,7 @@ function projectFiscalStrip(fiscal) {
   });
 }
 
-function projectBuyerLink(view, tiles) {
+function projectBuyerLink(view, tiles, options = {}) {
   const id = String(view?.canonical_id || view?.id || "");
   if (!BUYER_ID.test(id)) return null;
   const present = tiles.some((entry) => {
@@ -501,14 +503,18 @@ function projectBuyerLink(view, tiles) {
       && entry.raw.linked_count > 0;
   });
   if (!present) return null;
+  const bridge = resolveProcurementBridge(options);
+  if (!bridge?.agencyHrefTemplate || !bridge?.agencyLabel) return null;
+  const href = formatBridgeHref(bridge.agencyHrefTemplate, { agency_id: id });
+  if (!href) return null;
   return Object.freeze({
-    href: `/wincitywork/?agency=${encodeURIComponent(id)}#agencies`,
-    label: "Open buyer view in WinCityWork",
+    href,
+    label: bridge.agencyLabel,
   });
 }
 
-/** Pure projection of the six tiles, the fiscal strip, and the buyer link. */
-export function projectAgencyDossierMap(view) {
+/** Pure projection of the six tiles, the fiscal strip, and the optional buyer link. */
+export function projectAgencyDossierMap(view, options = {}) {
   const contracts = categoryById(view, "contracts");
   const tiles = Object.freeze([
     openRfpsTile(contracts, view),
@@ -522,7 +528,7 @@ export function projectAgencyDossierMap(view) {
     schema: AGENCY_DOSSIER_MAP_SCHEMA,
     tiles,
     fiscal_strip: projectFiscalStrip(view?.fiscal_context),
-    buyer: projectBuyerLink(view, tiles),
+    buyer: projectBuyerLink(view, tiles, options),
   });
 }
 

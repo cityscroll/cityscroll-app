@@ -116,7 +116,7 @@ export async function handleSubscribe(req, env, { verifyTurnstile = verifySignup
     if (lens === "legal_code" && !filter.provision_id) {
       return reply(req, { ok: false, reason: "unsupported-scope" }, 400, cors);
     }
-    const explicitSource = normalizeSignupSource(body.source, null);
+    const explicitSource = normalizeSignupSource(body.source, null, env);
     const sub = buildSubscription({
       email,
       lens: prepared.lens,

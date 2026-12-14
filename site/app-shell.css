@@ -351,7 +351,7 @@
   #list .money-row-card .rmeta .pin{margin-inline-start:8px}
   #list .money-row-card .ui-object-card-handoffs{order:3;flex:0 0 auto}
   #list .money-row-card .ui-object-card-action-rail{order:4;flex:0 0 auto;margin:0}
-  #list .money-row-card .money-wincitywork{order:5;margin:0;font-size:12px}
+  #list .money-row-card .money-external-bridge{order:5;margin:0;font-size:12px}
   #list .money-row-card .money-row-title-cluster{flex:1 1 auto;min-width:0}
   #list .money-row-card .money-row-title-link,#list .money-row-card .money-row-inspect{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;font-size:15px;line-height:1.3}
   #list .money-row-card .money-row-inspect{display:none}
@@ -1011,7 +1011,7 @@
   #contracts-market-context{margin:var(--space-2) 0}
   .money-title-published{display:block;margin-top:2px;color:var(--ink-soft);font:400 12px/1.35 var(--font-sc)}
   .money-connection-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-  .money-wincitywork{margin:6px 0 0;font:600 13px/1.3 var(--font-sc)}
+  .money-external-bridge{margin:6px 0 0;font:600 13px/1.3 var(--font-sc)}
   @media(max-width:720px){
     .lens-toolbar.money-toolbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
     .lens-toolbar.money-toolbar .field.kw{grid-column:1 / -1}

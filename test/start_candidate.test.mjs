@@ -63,8 +63,36 @@ test("About keeps feedback, research questions, and beta signup on the same form
   assert.deepEqual(FEEDBACK_CATEGORIES, ["bug", "feature", "general", "inquiry", "beta"]);
 });
 
-test("edge notice renders direct WinCityWork Documents bridge when a bid packet was read", () => {
+test("edge notice renders configured external documents bridge when a bid packet was read", () => {
   const parksHtml = renderEdgeNotice(
+    {
+      request_id: "20261015010",
+      short_title: "Maintenance and Repair of Automated Logic WebCTRL and Carrier",
+      agency_name: "Parks and Recreation",
+      type_of_notice_description: "Solicitation",
+      section_name: "Procurement",
+      start_date: "2026-10-21",
+      due_date: "2026-11-09T14:00:00.000",
+    },
+    "20261015010",
+    null,
+    null,
+    {
+      now: new Date("2026-12-09T17:00:00Z"),
+      procurementDocumentDigest: { documents_read: 1 },
+      externalBridge: {
+        label: "Partner Tool",
+        basePath: "/partner/",
+        noticeDocsHrefTemplate: "/partner/documents?id=notice:{request_id}",
+        noticeDocsLabel: "Open cited clauses in Partner Tool →",
+      },
+    },
+  );
+  assert.match(parksHtml, /data-notice-bid-docs="1"/);
+  assert.match(parksHtml, /Bid packet read:/);
+  assert.match(parksHtml, /\/partner\/documents\?id=notice:20261015010|\/partner\/documents\?id=notice%3A20261015010/);
+
+  const unbridgedHtml = renderEdgeNotice(
     {
       request_id: "20261015010",
       short_title: "Maintenance and Repair of Automated Logic WebCTRL and Carrier",
@@ -82,9 +110,8 @@ test("edge notice renders direct WinCityWork Documents bridge when a bid packet 
       procurementDocumentDigest: { documents_read: 1 },
     },
   );
-  assert.match(parksHtml, /data-notice-bid-docs="1"/);
-  assert.match(parksHtml, /Bid packet read:/);
-  assert.match(parksHtml, /\/wincitywork\/documents\?id=notice%3A20261015010/);
+  assert.match(unbridgedHtml, /data-notice-bid-docs="1"/);
+  assert.match(unbridgedHtml, /data-external-bridge-slot="notice-docs"/);
 
   const unreadHtml = renderEdgeNotice(
     {

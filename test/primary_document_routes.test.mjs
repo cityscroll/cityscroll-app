@@ -266,13 +266,24 @@ test("production procurement handler composes the project materialization", asyn
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.match(html, /Back to contracts/);
-  assert.doesNotMatch(html, /Return to WinCityWork/);
+  assert.doesNotMatch(html, /product-return/);
+  const bridgeEnv = {
+    ...env,
+    EXTERNAL_BRIDGES_JSON: JSON.stringify({
+      procurement: {
+        label: "Partner Tool",
+        basePath: "/partner/",
+        returnFromParam: "partner",
+        returnLabel: "← Return to Partner Tool",
+      },
+    }),
+  };
   const handoff = await edgeWorker.fetch(new Request(
-    `https://cityscroll.org/procurements/${encodeURIComponent(object.procurement_id)}/?from=wincitywork`,
-  ), env);
+    `https://cityscroll.org/procurements/${encodeURIComponent(object.procurement_id)}/?from=partner`,
+  ), bridgeEnv);
   const handoffHtml = await handoff.text();
-  assert.match(handoffHtml, /href="\/wincitywork\/"/);
-  assert.match(handoffHtml, /← Return to WinCityWork/);
+  assert.match(handoffHtml, /href="\/partner\/"/);
+  assert.match(handoffHtml, /← Return to Partner Tool/);
   assert.doesNotMatch(handoffHtml, /Back to contracts/);
   assert.match(html, /BCM-HVAC Upgrades/);
   assert.match(html, /\$19,905,485\.81/);
@@ -1231,7 +1242,7 @@ test("Browse landing and every bounded child are exact build outputs with useful
   assert.equal((landingBody.match(/class="browse-source-grid"/g) || []).length, 1);
   assert.equal((landingBody.match(/data-browse-freshness/g) || []).length, 1);
   assert.match(landingBody, /href="\/guide\/reference\/sources-and-coverage\/"/);
-  assert.match(landingBody, /href="\/wincitywork\/"/);
+  assert.match(landingBody, /data-external-bridge-slot="browse-banner"/);
   assert.doesNotMatch(landingBody, /data-browse-explore-connections|Official data from|Update date unavailable|◆/);
   for (const route of ["/browse/contracts/", "/browse/zoning/", "/browse/meetings/", "/browse/people/", "/browse/rules/", "/browse/exams/"]) {
     assert.equal((landingBody.match(new RegExp(`href="${route.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`, "g")) || []).length, 1, `${route} appears once`);

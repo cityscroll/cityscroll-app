@@ -303,6 +303,7 @@
     "site/exams_surface.mjs",
     "site/export_workflows.js",
     "site/external_awards.js",
+    "site/external_bridge.mjs",
     "site/federated_search_client.mjs",
     "site/feed_scoped_keyword.mjs",
     "site/field_performance_evidence.mjs",

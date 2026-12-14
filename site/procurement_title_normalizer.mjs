@@ -9,6 +9,7 @@
  */
 
 import { publishedDisplayTitle } from "./display_title.mjs";
+import { formatBridgeHref, resolveProcurementBridge } from "./external_bridge.mjs";
 
 export const ACRONYMS = new Set([
   "NYC", "FDNY", "DEP", "DCAS", "M/WBE", "MWBE", "RFP", "RFPS", "HVAC", "IT",
@@ -229,7 +230,7 @@ function moneyConnectionChipsHtml(badges, translate, escapeHtml) {
 }
 
 /** Quiet identifier, published title, connection chips, and the readiness link. */
-export function moneyNoticeExtrasHtml(row, shown, isAward, translate, escapeHtml) {
+export function moneyNoticeExtrasHtml(row, shown, isAward, translate, escapeHtml, options = {}) {
   const title = shown?.display_title || "";
   const epin = shown?.identifiers?.epin && shown.identifiers.epin !== row?.pin
     ? ` <span class="pin">${escapeHtml(translate("money_epin_chip", { id: shown.identifiers.epin }))}</span>`
@@ -239,8 +240,13 @@ export function moneyNoticeExtrasHtml(row, shown, isAward, translate, escapeHtml
     ? `<span class="money-title-published">${escapeHtml(translate("money_published_as"))}: ${escapeHtml(shown.raw_title)}</span>`
     : "";
   const chips = moneyConnectionChipsHtml(shown?.connection_badges, translate, escapeHtml);
-  const readiness = !isAward && row?.request_id
-    ? `<p class="money-wincitywork"><a href="/wincitywork/?request_id=${encodeURIComponent(row.request_id)}">${escapeHtml(translate("money_wincitywork_readiness"))}</a></p>`
+  const bridge = resolveProcurementBridge(options);
+  const readinessHref = !isAward && row?.request_id && bridge?.noticeFitHrefTemplate
+    ? formatBridgeHref(bridge.noticeFitHrefTemplate, { request_id: row.request_id })
+    : "";
+  const readinessLabel = bridge?.moneyReadinessLabel || bridge?.noticeFitLabel || "";
+  const readiness = readinessHref && readinessLabel
+    ? `<p class="money-external-bridge"><a href="${escapeHtml(readinessHref)}">${escapeHtml(readinessLabel)}</a></p>`
     : "";
   return { epin, published, after: `${chips}${readiness}` };
 }

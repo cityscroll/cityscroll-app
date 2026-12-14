@@ -1,4 +1,5 @@
 import { entityHref, parseEntityRef } from "./entity_pivot.mjs";
+import { resolveProcurementBridge } from "./external_bridge.mjs";
 import { moneyCardDisplay } from "./procurement_title_normalizer.mjs";
 import { readableTitle } from "./readable_title.mjs";
 import { resolveAgencyIdentity } from "./agency_identity.mjs";
@@ -1365,7 +1366,7 @@ function browseFreshnessFooter(landing) {
   </footer>`;
 }
 
-export function renderBrowseLanding(landing) {
+export function renderBrowseLanding(landing, options = {}) {
   const cards = (landing?.cards || []).filter(browseObjectIsReady).map((card) => {
     const facts = Array.isArray(card.facts) && card.facts.length
       ? card.facts
@@ -1396,12 +1397,15 @@ export function renderBrowseLanding(landing) {
       ${cardGrid}
     </section>`
     : "";
+  const bridge = resolveProcurementBridge(options);
+  const bridgeHtml = bridge?.browseBannerText
+    ? `\n      <p class="browse-product-bridge"><a href="${esc(bridge.basePath)}">${esc(bridge.browseBannerText)}</a></p>`
+    : `\n      <span data-external-bridge-slot="browse-banner"></span>`;
   return `<div class="browse-landing" data-build-rendered="browse-landing">
     <header class="browse-landing-head">
       <p class="now-kicker">Browse</p>
       <h2>Browse NYC public records</h2>
-      <p>Choose a type of record, then search or filter that collection.</p>
-      <p class="browse-product-bridge"><a href="/wincitywork/">Bidding on a city RFP? Open WinCityWork →</a></p>
+      <p>Choose a type of record, then search or filter that collection.</p>${bridgeHtml}
     </header>
     <form class="browse-landing-search walk-entry-form" method="get" action="/search/" data-walk-search-form data-walk-record-search="true">
       <label for="walk-entry-query">What are you looking for?</label>

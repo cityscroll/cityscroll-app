@@ -19,6 +19,7 @@ import {
 } from "./civic_document_chrome.mjs";
 import { renderAskWithAiLink } from "./ai_discovery.mjs";
 import { renderGuideHelpLink } from "./guide_contextual_links.mjs";
+import { externalOriginReturnLink } from "./external_bridge.mjs";
 import { constellationLink, filterChip } from "./affordance_grammar.mjs";
 import {
   communityBoardIdFromSelection,
@@ -1528,7 +1529,7 @@ function surfaceTabsHtml() {
   </nav>`;
 }
 
-export function renderFollowingBody(view) {
+export function renderFollowingBody(view, options = {}) {
   const create = createSectionHtml(view);
   // Handoff landing: scope chips + count + rule line before email (workspace order).
   // Panel workspace attribute supports the multi-watch surface tabs from main.
@@ -1561,7 +1562,10 @@ export function renderFollowingBody(view) {
     ${view.noticeId ? `data-following-focus-kind="notice" data-following-focus-id="${esc(view.noticeId)}"` : view.projectId ? `data-following-focus-kind="project" data-following-focus-id="${esc(view.projectId)}"` : ""}
     ${view.originRoute ? `data-following-origin="${esc(view.originRoute)}"` : ""}>
     <section class="following-hero">
-      ${view.originRoute && view.originRoute.startsWith("/wincitywork") ? `<p class="following-return"><a href="${esc(view.originRoute)}" data-following-return-origin>← Return to WinCityWork</a></p>` : ""}
+      ${(() => {
+        const originLink = externalOriginReturnLink(view.originRoute, options);
+        return originLink ? `<p class="following-return"><a href="${esc(originLink.href)}" data-following-return-origin>${esc(originLink.label)}</a></p>` : "";
+      })()}
       <h1 data-i18n="tab_alerts">Following</h1>
       ${view.requested ? "" : `<p class="following-hero-lead">Choose a topic and a place. Preview matching records, then save that watch with your email.</p>`}
       ${renderGuideHelpLink("following")}
@@ -1589,7 +1593,7 @@ export function renderFollowingDocument(view, options = {}) {
 <script src="${esc(prefix)}i18n.js${i18nVersion}"></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 ${renderCivicDocumentMast({ current: "following", siteBase, surfaceClass: "following-mast" })}
-${renderFollowingBody(view)}
+${renderFollowingBody(view, options)}
 <footer class="following-footer">Check each item at its source. <a href="/guide/">Guide</a> · ${renderAskWithAiLink()}.</footer>
 <script type="module" src="${esc(prefix)}analytics.js?v=1.4.0"></script>
 <script type="module" src="${esc(prefix)}app/following.mjs"></script></body></html>`.replace(/[ \t]+$/gm, "");

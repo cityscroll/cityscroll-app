@@ -45,18 +45,12 @@ const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
 }[char]));
 
+import { externalReturnSpec } from "./external_bridge.mjs";
+
 const count = (value) => Number(value).toLocaleString("en-US");
 
 function plural(value, one, many = `${one}s`) {
   return `${count(value)} ${value === 1 ? one : many}`;
-}
-
-function wantsWincityworkReturn(currentHref) {
-  try {
-    return new URL(String(currentHref || ""), "https://cityscroll.org").searchParams.get("from") === "wincitywork";
-  } catch {
-    return false;
-  }
 }
 
 function vendorHref(stem) {
@@ -338,7 +332,8 @@ function directoryBody(view) {
   return `${header}${renderSearch(view)}${ranked}${registered}${provenance}`;
 }
 
-export function renderVendorDirectoryPage(view, { currentHref = "" } = {}) {
+export function renderVendorDirectoryPage(view, options = {}) {
+  const { currentHref = "" } = options;
   if (!view || view.schema !== VENDOR_DIRECTORY_SCHEMA) return "";
   const filters = { query: view.query, agency: view.agency, page: view.page };
   const xmlSearch = new URLSearchParams(directoryHref(filters).split("?")[1] || "");
@@ -351,7 +346,7 @@ export function renderVendorDirectoryPage(view, { currentHref = "" } = {}) {
     activeNav: "browse",
     canonicalHref: `https://cityscroll.org${directoryHref(filters)}`,
     currentHref,
-    returnToWincitywork: wantsWincityworkReturn(currentHref),
+    externalReturn: externalReturnSpec(currentHref, options),
     bodyHtml: `<div class="vendor-directory" data-vendor-directory-state="${esc(view.state)}">${directoryBody(view)}</div>`,
     xmlHref: `/vendors/?${xmlSearch.toString()}`,
   });
@@ -360,7 +355,8 @@ export function renderVendorDirectoryPage(view, { currentHref = "" } = {}) {
 /**
  * @param {object} view from buildVendorDocumentView (site/vendor_document.mjs)
  */
-export function renderVendorCapabilityPage(view, { currentHref = "" } = {}) {
+export function renderVendorCapabilityPage(view, options = {}) {
+  const { currentHref = "" } = options;
   if (!view || view.schema !== VENDOR_DOCUMENT_SCHEMA) return "";
   const description = view.state === "available"
     ? `${vendorSubtitle(view)} published under the vendor name ${view.name}.`
@@ -378,7 +374,7 @@ export function renderVendorCapabilityPage(view, { currentHref = "" } = {}) {
     currentHref,
     fallbackBackHref: "/vendors/",
     fallbackBackLabel: "All vendors",
-    returnToWincitywork: wantsWincityworkReturn(currentHref),
+    externalReturn: externalReturnSpec(currentHref, options),
     bodyHtml: `<div class="vendor-document" data-civic-object-kind="vendor" data-vendor-stem="${esc(view.stem)}" data-vendor-state="${esc(view.state)}">${renderVendorHero(view)}${body}</div>`,
     xmlHref: `${view.canonical_href}?format=xml`,
   });
@@ -398,10 +394,10 @@ function respond(request, { html, xml, unavailable }) {
   return new Response(asXml ? xml() : html(), { status, headers });
 }
 
-export function vendorPageResponse(request, view) {
+export function vendorPageResponse(request, view, env = null) {
   return respond(request, {
     unavailable: view.state === "unavailable",
-    html: () => renderVendorCapabilityPage(view, { currentHref: request.url }),
+    html: () => renderVendorCapabilityPage(view, { currentHref: request.url, env }),
     xml: () => serializeCapabilityXml("contracts.browse@1", vendorPageXmlPayload(view), { route: view.canonical_href }),
   });
 }
@@ -432,7 +428,7 @@ export async function handleVendorDirectory(request, env, ctx = null) {
   const view = buildVendorDirectoryView({ query, agency, page }, reads);
   const response = respond(request, {
     unavailable: view.state === "unavailable",
-    html: () => renderVendorDirectoryPage(view, { currentHref: request.url }),
+    html: () => renderVendorDirectoryPage(view, { currentHref: request.url, env }),
     xml: () => serializeCapabilityXml("organizations.browse@1", vendorDirectoryXmlPayload(view), { route: "/vendors/" }),
   });
   if (edgeCache && cacheKey && response.status === 200) {

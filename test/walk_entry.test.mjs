@@ -231,7 +231,7 @@ test("advertised family filters name controls the destination actually renders",
   // The directory selects a family; the only control on the page is record search.
   const directory = html.slice(html.indexOf("data-browse-families"));
   assert.doesNotMatch(directory, /<select|<input/, "the directory adds no filter controls of its own");
-  assert.match(html, /href="\/wincitywork\/"/);
+  assert.match(html, /data-external-bridge-slot="browse-banner"/);
   assert.match(html, /data-browse-source-trail/);
   assert.match(html, /href="\/guide\/reference\/sources-and-coverage\/"/);
 });
@@ -240,7 +240,7 @@ test("the Browse landing keeps one source trail and one freshness footer", () =>
   const html = landingHtml();
   assert.equal((html.match(/data-browse-source-trail/g) || []).length, 6);
   assert.equal((html.match(/data-browse-freshness/g) || []).length, 1);
-  assert.match(html, /Bidding on a city RFP\? Open WinCityWork/);
+  assert.match(html, /data-external-bridge-slot="browse-banner"/);
   assert.doesNotMatch(html, /Official data from|Update date unavailable/);
 });
 

@@ -77,12 +77,18 @@ test("the kicker, totals and provenance state facts without narration", () => {
   assert.match(html, /As of Dec 2, 2026\./);
 });
 
-test("the WinCityWork handoff renders the return link and nothing else changes", () => {
+test("a configured external handoff renders the return link and nothing else changes", () => {
   const view = buildVendorDocumentView("ABM INDUSTRY GROUPS", browse);
-  const plain = renderVendorCapabilityPage(view, { currentHref: "https://cityscroll.org/vendors/ABM%20INDUSTRY%20GROUPS/" });
-  const handoff = renderVendorCapabilityPage(view, { currentHref: "https://cityscroll.org/vendors/ABM%20INDUSTRY%20GROUPS/?from=wincitywork" });
-  assert.match(handoff, /href="\/wincitywork\/">← Return to WinCityWork<\/a>/);
-  assert.doesNotMatch(plain, /Return to WinCityWork/);
+  const bridge = {
+    label: "Partner Tool",
+    basePath: "/partner/",
+    returnFromParam: "partner",
+    returnLabel: "← Return to Partner Tool",
+  };
+  const plain = renderVendorCapabilityPage(view, { currentHref: "https://cityscroll.org/vendors/ABM%20INDUSTRY%20GROUPS/", externalBridge: bridge });
+  const handoff = renderVendorCapabilityPage(view, { currentHref: "https://cityscroll.org/vendors/ABM%20INDUSTRY%20GROUPS/?from=partner", externalBridge: bridge });
+  assert.match(handoff, /href="\/partner\/">← Return to Partner Tool<\/a>/);
+  assert.doesNotMatch(plain, /Return to Partner Tool/);
   assert.match(plain, /All vendors/);
 });
 
@@ -173,11 +179,21 @@ async function withContractsRead(responder, run) {
 
 test("the edge serves /vendors/<name>/ as a standalone document from the Contracts read", async () => {
   await withContractsRead(async () => Response.json(browse), async (requested) => {
-    const response = await edgeWorker.fetch(new Request("https://cityscroll.org/vendors/ABM%20INDUSTRY%20GROUPS/?from=wincitywork"), edgeEnv());
+    const response = await edgeWorker.fetch(new Request("https://cityscroll.org/vendors/ABM%20INDUSTRY%20GROUPS/?from=partner"), {
+      ...edgeEnv(),
+      EXTERNAL_BRIDGES_JSON: JSON.stringify({
+        procurement: {
+          label: "Partner Tool",
+          basePath: "/partner/",
+          returnFromParam: "partner",
+          returnLabel: "← Return to Partner Tool",
+        },
+      }),
+    });
     assert.equal(response.status, 200);
     const html = await response.text();
     assert.match(html, /<h1>ABM INDUSTRY GROUPS LLC<\/h1>/);
-    assert.match(html, /← Return to WinCityWork/);
+    assert.match(html, /← Return to Partner Tool/);
     assert.match(response.headers.get("cache-control"), /s-maxage=300/);
     assertNoLeaks(html);
     assert.equal(requested.length, 1);

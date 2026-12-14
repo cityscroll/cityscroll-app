@@ -210,7 +210,8 @@ export function renderRulesCapabilityPage(result, opts = {}) {
     canonicalHref: `https://cityscroll.org${RULES_PAGE_ROUTE}`,
     currentHref: href,
     xmlHref,
-    returnToWincitywork: opts.returnToWincitywork === true,
+    externalReturn: opts.externalReturn || null,
+    externalBridge: opts.externalBridge || null,
     bodyHtml: body,
     assetPrefix: opts.assetPrefix || "/",
   });

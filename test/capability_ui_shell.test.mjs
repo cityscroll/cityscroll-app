@@ -40,18 +40,24 @@ test("renderCapabilityPageShell stays <= 4 KB overhead with slim masthead and XM
   assert.equal(audit.ok, true, audit.failures.join("; "));
 });
 
-test("renderCapabilityPageShell renders WinCityWork return pill when ?from=wincitywork is set", () => {
+test("renderCapabilityPageShell renders configured external return pill when matching ?from= is set", () => {
   const html = renderCapabilityPageShell({
     route: "/vendors/abm-industry-groups/",
     title: "ABM Industry Groups LLC",
     capabilityRef: "entity.dossier.get@1",
-    currentHref: "https://cityscroll.org/vendors/abm-industry-groups/?from=wincitywork",
+    currentHref: "https://cityscroll.org/vendors/abm-industry-groups/?from=partner",
     fallbackBackHref: "/browse/contracts/",
     fallbackBackLabel: "Back to contracts",
+    externalBridge: {
+      label: "Partner Tool",
+      basePath: "/partner/",
+      returnFromParam: "partner",
+      returnLabel: "← Return to Partner Tool",
+    },
     bodyHtml: "<h1>ABM Industry Groups LLC</h1>",
   });
-  assert.match(html, /href="\/wincitywork\/"/);
-  assert.match(html, /Return to WinCityWork/);
+  assert.match(html, /href="\/partner\/"/);
+  assert.match(html, /Return to Partner Tool/);
   assert.doesNotMatch(html, /Back to contracts/);
 });
 
