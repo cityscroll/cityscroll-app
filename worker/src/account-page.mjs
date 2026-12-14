@@ -11,8 +11,30 @@
 // Inert until CITYSCROLL_ACCOUNTS_ENABLED is "true": otherwise it 404s.
 
 import { accountsEnabled } from "./account.mjs";
+import { externalOriginReturnLink, isSafeSameOriginPath, resolveProcurementBridge } from "../../site/external_bridge.mjs";
 
 const AUTH_BASE = "https://api.cityscroll.org/account/v1";
+const RETURN_STORAGE_KEY = "cityscroll.account.return_to";
+
+function esc(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function safeReturnTo(req) {
+  try {
+    const raw = new URL(req.url).searchParams.get("return_to") || "";
+    if (!isSafeSameOriginPath(raw)) return null;
+    const trimmed = raw.trim();
+    if (trimmed === "/account" || trimmed.startsWith("/account/") || trimmed.startsWith("/account?")) return null;
+    return trimmed;
+  } catch {
+    return null;
+  }
+}
 
 function nonce() {
   const bytes = new Uint8Array(16);
@@ -56,14 +78,25 @@ const SHELL_STYLE = `
   button{margin-top:1rem;padding:.6rem 1.1rem;border:0;border-radius:8px;background:#0a4;color:#fff;font:inherit;font-weight:600;cursor:pointer}
   .muted{color:#555;font-size:.95rem}
   .status{margin-top:1rem;font-weight:600}
+  .return-link{display:inline-block;margin-bottom:.75rem;color:#1f3a6e;font-weight:600;text-decoration:none}
+  .return-link:hover{text-decoration:underline}
+  .return-cta{display:inline-block;margin-top:1rem;padding:.6rem 1.1rem;border-radius:8px;background:#1f3a6e;color:#fff;font-weight:600;text-decoration:none}
+  .return-cta[hidden]{display:none}
 `;
 
-function signInShell(scriptNonce) {
+function signInShell(scriptNonce, { returnLink = null, bridgeLabel = "" } = {}) {
+  const scopeSentence = bridgeLabel
+    ? `The same account works across CityScroll and ${esc(bridgeLabel)}.`
+    : "The same account works across CityScroll services.";
+  const returnMarkup = returnLink
+    ? `<p><a class="return-link" id="return-top" href="${esc(returnLink.href)}">${esc(returnLink.label)}</a></p>`
+    : "";
+  const returnJson = JSON.stringify(returnLink?.href || "");
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
 <title>Sign in to CityScroll</title><style>${SHELL_STYLE}</style></head>
-<body><h1>Sign in to CityScroll</h1>
-<p class="muted">One CityScroll account, by email. The same account works across the civic site and Waypoint. We send a one-time sign-in link; there is no password, and this does not sign you up for any email updates.</p>
+<body>${returnMarkup}<h1>Sign in to CityScroll</h1>
+<p class="muted">One CityScroll account, by email. ${scopeSentence} We send a one-time sign-in link; there is no password, and this does not sign you up for any email updates.</p>
 <div class="card">
   <label for="email">Email address</label>
   <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="Your email address">
@@ -73,6 +106,8 @@ function signInShell(scriptNonce) {
 </div>
 <script nonce="${scriptNonce}">
   (function(){
+    var RETURN_TO=${returnJson};
+    if(RETURN_TO){try{sessionStorage.setItem('${RETURN_STORAGE_KEY}',RETURN_TO);}catch(e){}}
     // Mirrors the civic signup bot-check (site/signup_turnstile.mjs): one fresh
     // proof per request, from the same managed Turnstile widget, with the same
     // "signup" action the account login endpoint verifies server-side. The
@@ -137,7 +172,11 @@ function signInShell(scriptNonce) {
 </body></html>`;
 }
 
-function confirmShell(scriptNonce) {
+function confirmShell(scriptNonce, { returnLink = null, bridge = null } = {}) {
+  const initialHref = JSON.stringify(returnLink?.href || "");
+  const initialLabel = JSON.stringify(returnLink?.label || "");
+  const bridgeBase = JSON.stringify((bridge?.basePath || "").replace(/\/+$/, ""));
+  const bridgeReturnLabel = JSON.stringify(bridge?.returnLabel || "");
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
 <title>Finish signing in</title><style>${SHELL_STYLE}</style></head>
@@ -146,6 +185,7 @@ function confirmShell(scriptNonce) {
   <p class="muted">For your security, finishing sign-in is an explicit step. Open this link in the same browser where you started.</p>
   <button id="continue" type="button">Continue to CityScroll</button>
   <p id="status" class="status" role="status" aria-live="polite"></p>
+  <p><a id="return-cta" class="return-cta" href="/" hidden>Return to CityScroll</a></p>
   <p id="recover" class="muted" hidden><a href="/account">Request a new sign-in link</a></p>
 </div>
 <script nonce="${scriptNonce}">
@@ -154,13 +194,37 @@ function confirmShell(scriptNonce) {
     if(h.indexOf('token=')>=0){try{token=decodeURIComponent(h.split('token=')[1].split('&')[0]);}catch(e){token='';}}
     // Clear the one-use token from the address bar immediately; keep it only in memory.
     try{history.replaceState(null,'',window.location.pathname);}catch(e){}
-    var btn=document.getElementById('continue'),status=document.getElementById('status'),recover=document.getElementById('recover');
+    var btn=document.getElementById('continue'),status=document.getElementById('status'),recover=document.getElementById('recover'),returnCta=document.getElementById('return-cta');
+    var bridgeBase=${bridgeBase},bridgeReturnLabel=${bridgeReturnLabel};
+    function resolveReturn(){
+      var href=${initialHref},label=${initialLabel};
+      if(!href){
+        try{
+          var saved=sessionStorage.getItem('${RETURN_STORAGE_KEY}')||'';
+          if(/^\\/(?!\\/)[^\\u0000-\\u001f\\s<>"]+$/.test(saved)&&saved.indexOf('/account')!==0){href=saved;}
+        }catch(e){}
+      }
+      if(!href)return{href:'/',label:'Return to CityScroll'};
+      if(!label){
+        if(bridgeBase&&(href===bridgeBase||href.indexOf(bridgeBase+'/')===0)){label=bridgeReturnLabel||'Return';}
+        else{label='Return where you left off';}
+      }
+      return{href:href,label:label};
+    }
     if(!token){status.textContent='This sign-in link is missing or already used.';recover.hidden=false;btn.disabled=true;return;}
     btn.addEventListener('click',function(){
       btn.disabled=true;status.textContent='Signing you in…';
       fetch('${AUTH_BASE}/confirm',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:token})})
         .then(function(r){if(r.ok)return r.json();throw new Error('failed');})
-        .then(function(){token='';status.textContent='You are signed in. You can return to CityScroll or Waypoint.';})
+        .then(function(){
+          token='';
+          var dest=resolveReturn();
+          try{sessionStorage.removeItem('${RETURN_STORAGE_KEY}');}catch(e){}
+          status.textContent='You are signed in.';
+          returnCta.setAttribute('href',dest.href);
+          returnCta.textContent=dest.label;
+          returnCta.hidden=false;
+        })
         .catch(function(){token='';status.textContent='That link is expired or already used.';recover.hidden=false;});
     });
   })();
@@ -173,7 +237,14 @@ export function handleAccountPage(req, env, pathname) {
     return new Response("Not found", { status: 404, headers: { "Content-Type": "text/plain" } });
   }
   const scriptNonce = nonce();
-  if (pathname === "/account" || pathname === "/account/") return pageResponse(signInShell(scriptNonce), scriptNonce);
-  if (pathname === "/account/confirm") return pageResponse(confirmShell(scriptNonce), scriptNonce);
+  const bridge = resolveProcurementBridge({ env });
+  const returnTo = safeReturnTo(req);
+  const returnLink = returnTo ? externalOriginReturnLink(returnTo, { env }) : null;
+  if (pathname === "/account" || pathname === "/account/") {
+    return pageResponse(signInShell(scriptNonce, { returnLink, bridgeLabel: bridge?.label || "" }), scriptNonce);
+  }
+  if (pathname === "/account/confirm") {
+    return pageResponse(confirmShell(scriptNonce, { returnLink, bridge }), scriptNonce);
+  }
   return new Response("Not found", { status: 404, headers: { "Content-Type": "text/plain" } });
 }

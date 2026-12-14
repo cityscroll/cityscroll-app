@@ -785,17 +785,44 @@ async function handleComposedObject(request, env, pathname, canonicalPath) {
   const asset = await staticAsset(env, request, pathname);
   if (!asset.ok) return asset;
   const canonical = `https://cityscroll.org${canonicalPath}`;
-  const response = rewrittenResponse(asset, 200, "public, max-age=300, s-maxage=1800, stale-while-revalidate=86400");
+  const externalReturn = externalReturnSpec(request.url, { env });
+  const cacheHeader = externalReturn
+    ? "private, max-age=60"
+    : "public, max-age=300, s-maxage=1800, stale-while-revalidate=86400";
+  const response = rewrittenResponse(asset, 200, cacheHeader);
   // Node unit tests do not provide the Workers HTMLRewriter runtime.
   if (typeof HTMLRewriter === "undefined") {
-    return request.method === "HEAD"
-      ? new Response(null, { status: 200, headers: response.headers })
-      : response;
+    if (request.method === "HEAD") return new Response(null, { status: 200, headers: response.headers });
+    if (!externalReturn) return response;
+    const raw = await response.text();
+    const rewritten = raw.replace(
+      /<p class="([^"]*\bcivic-object-back\b[^"]*)"><a\b[^>]*>[\s\S]*?<\/a><\/p>/i,
+      `<p class="$1 product-return"><a href="${esc(externalReturn.href)}" data-external-return="1">${esc(externalReturn.label)}</a></p>`,
+    );
+    const headers = new Headers(response.headers);
+    headers.delete("content-length");
+    return new Response(rewritten, { status: 200, headers });
   }
-  const transformed = new HTMLRewriter()
+  let rewriter = new HTMLRewriter()
     .on('link[rel="canonical"]', { element(element) { element.setAttribute("href", canonical); } })
-    .on('meta[property="og:url"]', { element(element) { element.setAttribute("content", canonical); } })
-    .transform(response);
+    .on('meta[property="og:url"]', { element(element) { element.setAttribute("content", canonical); } });
+  if (externalReturn) {
+    rewriter = rewriter
+      .on('.civic-object-back', {
+        element(element) {
+          const cls = element.getAttribute("class") || "";
+          if (!cls.includes("product-return")) element.setAttribute("class", `${cls} product-return`.trim());
+        },
+      })
+      .on('.civic-object-back a', {
+        element(element) {
+          element.setAttribute("href", externalReturn.href);
+          element.setAttribute("data-external-return", "1");
+          element.setInnerContent(externalReturn.label);
+        },
+      });
+  }
+  const transformed = rewriter.transform(response);
   if (request.method === "HEAD") return new Response(null, { status: 200, headers: transformed.headers });
   return transformed;
 }
