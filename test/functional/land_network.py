@@ -2,8 +2,6 @@
 
 from urllib.parse import parse_qs, urlsplit
 
-WORKER_HOSTS = {"api.cityscroll.org", "cityscroll-worker.crol-worker.workers.dev"}
-
 
 def isolate_land_page(page, base):
     """Allow the site under test and its local data, including explicit page mocks."""
@@ -28,7 +26,7 @@ def live_land_page(browser, purpose, *, project_id=None, **options):
 
     def restrict_outcomes(route):
         target = urlsplit(route.request.url)
-        if target.hostname not in WORKER_HOSTS or target.path != "/zap-outcomes":
+        if target.path != "/zap-outcomes":
             route.fallback()
             return
         ids = parse_qs(target.query).get("id")
