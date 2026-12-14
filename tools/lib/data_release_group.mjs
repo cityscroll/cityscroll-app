@@ -283,6 +283,7 @@ export async function stageReleaseGroup({
   groupName,
   producerCommit,
   runId = null,
+  // determinism-lint: allow clock default staging instant for write-mode publication; callers and fixtures inject now
   now = () => new Date(),
   concurrency = DEFAULT_CONCURRENCY,
   policyFor = (member) => readSourcePolicy(rootDir, member.source_policy_id),
@@ -653,6 +654,7 @@ const switchDefaults = {
   lockDir: undefined,
   repoRoot: null,
   waitMs: 0,
+  // determinism-lint: allow clock default promote/rollback instant for write-mode publication; callers and fixtures inject now
   now: () => new Date(),
   verifyBytes: false,
   concurrency: DEFAULT_CONCURRENCY,
