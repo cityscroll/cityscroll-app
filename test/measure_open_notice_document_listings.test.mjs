@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { performance } from "node:perf_hooks";
 import { spawnSync } from "node:child_process";
@@ -653,7 +653,17 @@ const CITY_RECORD_PAGE_URL = "https://a856-cityrecord.nyc.gov/RequestDetail/2026
 const CITY_RECORD_ATTACHMENT_URL = "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=6&requestId=20261015010&requestStatus=Current&documentId=44900";
 const CITY_RECORD_PAGE_HTML = `<html><body><a href="/Search/GetFile?sectionId=6&amp;requestId=20261015010&amp;requestStatus=Current&amp;documentId=44900">Addendum 1</a></body></html>`;
 
-function writeFetchPreload(root, fallbackSource) {
+const SPREADSHEET_ATTACHMENT_SOURCE = `
+        return Promise.resolve(new Response(null, {
+          status: 200,
+          headers: {
+            "content-length": "4096",
+            "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "content-disposition": 'attachment; filename="addendum-1.xlsx"',
+          },
+        }));`;
+
+function writeFetchPreload(root, fallbackSource, attachmentSource = SPREADSHEET_ATTACHMENT_SOURCE) {
   const preload = path.join(root, "fetch-preload.mjs");
   writeFileSync(preload, `
     const NOTICES = ${JSON.stringify(NOTICES_DOC)};
@@ -667,15 +677,7 @@ function writeFetchPreload(root, fallbackSource) {
       if (href === "https://a0333-passportpublic.nyc.gov/dataJs/rfxData.js") {
         return Promise.resolve(new Response(RFX_TEXT, { status: 200 }));
       }
-      if (href === ${JSON.stringify(CITY_RECORD_ATTACHMENT_URL)}) {
-        return Promise.resolve(new Response(null, {
-          status: 200,
-          headers: {
-            "content-length": "4096",
-            "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-            "content-disposition": 'attachment; filename="addendum-1.xlsx"',
-          },
-        }));
+      if (href === ${JSON.stringify(CITY_RECORD_ATTACHMENT_URL)}) {${attachmentSource}
       }
       ${fallbackSource}
     };
@@ -683,15 +685,15 @@ function writeFetchPreload(root, fallbackSource) {
   return preload;
 }
 
-function runCliWithPreload(preload, extraArgs = []) {
+function runCliWithPreload(preload, extraArgs = [], { requestTimeoutMs = "55", env = process.env } = {}) {
   return spawnSync(process.execPath, [
     "--import", pathToFileURL(preload).href,
     TOOL,
-    "--request-timeout-ms", "55",
+    "--request-timeout-ms", requestTimeoutMs,
     "--pause-ms", "0",
     "--city-record-pause-ms", "0",
     ...extraArgs,
-  ], { cwd: ROOT, encoding: "utf8", timeout: 20000 });
+  ], { cwd: ROOT, encoding: "utf8", timeout: 20000, env });
 }
 
 test("CLI fails closed when the City Record fallback page stalls past the request deadline", { timeout: 30000 }, async () => {
@@ -823,4 +825,174 @@ test("deadline timers are cleared on completion: a healthy acquisition exits pro
   `);
   assert.equal(result.status, 0, result.stderr || "child process exceeded its own guard timeout");
   assert.deepEqual(JSON.parse(result.stdout), { pages: 3, failures: 0 });
+});
+
+// A stand-in pdfinfo placed first on PATH. It never parses a PDF: the first
+// bytes of the body pick the behavior, so one script covers a page count that
+// never finishes, one that exits non-zero, and a healthy control.
+function writeFakePdfinfo(root) {
+  const bin = path.join(root, "fake-bin");
+  mkdirSync(bin, { recursive: true });
+  const script = path.join(bin, "pdfinfo");
+  writeFileSync(script, [
+    "#!/bin/sh",
+    "input=$(head -c 32)",
+    'case "$input" in',
+    "  *stall*) trap '' TERM; exec sleep 7 ;;",
+    "  *broken*) echo 'Syntax Error: no page tree' >&2; exit 3 ;;",
+    "  *) echo 'Pages:          4' ;;",
+    "esac",
+    "",
+  ].join("\n"));
+  chmodSync(script, 0o755);
+  return bin;
+}
+
+async function withFakePdfinfoOnPath(root, work) {
+  const previous = process.env.PATH;
+  process.env.PATH = `${writeFakePdfinfo(root)}${path.delimiter}${previous}`;
+  try {
+    return await work();
+  } finally {
+    process.env.PATH = previous;
+  }
+}
+
+function pdfFetch() {
+  return (url, init = {}) => {
+    const body = pdfBody(url.slice(url.lastIndexOf("/") + 1));
+    return Promise.resolve(new Response(init.method === "HEAD" ? null : body, {
+      status: 200,
+      headers: { "content-length": String(body.length), "content-type": "application/pdf" },
+    }));
+  };
+}
+
+test("a pdfinfo that never finishes is abandoned at the page-count deadline: the file is still listed with a null page count and the run continues", { timeout: 20000 }, async () => {
+  await withTempDir("open-notice-pdfinfo-stall", async (root) => {
+    const cachePath = path.join(root, "cache", "observations.jsonl");
+    const artifact = artifactForFiles([
+      { document_id: "s1", name: "stalled.pdf", official_url: "https://example.nyc/doc/stall" },
+      { document_id: "ok1", name: "healthy.pdf", official_url: "https://example.nyc/doc/fine" },
+    ]);
+    const log = [];
+    const stats = {};
+    const { obs, elapsedMs } = await withFakePdfinfoOnPath(root, async () => {
+      const started = performance.now();
+      const observed = await observeListedFiles(artifact, log, {
+        cachePath,
+        pauseMs: 0,
+        fetchImpl: pdfFetch(),
+        requestTimeoutMs: 5000,
+        pdfPageCountTimeoutMs: 400,
+        now: () => new Date("2026-12-14T13:00:00.000Z"),
+        stats,
+      });
+      return { obs: observed, elapsedMs: performance.now() - started };
+    });
+    assert.ok(elapsedMs < 5000, `a stalled page count must be bounded, took ${elapsedMs.toFixed(1)} ms`);
+
+    // The file keeps its measured bytes; only the page count is unknown.
+    assert.equal(obs.s1.page_count, null);
+    assert.equal(obs.s1.size_bytes, pdfBody("stall").length);
+    assert.equal(obs.s1.acquisition_error, undefined);
+    // The run continued to the next listed file.
+    assert.equal(obs.ok1.page_count, 4);
+    assert.equal(stats.fetched, 2);
+    assert.equal(stats.deadline_failures, 0, "an abandoned local page count is not a request deadline failure");
+    assert.equal(stats.page_count_abandoned, 1);
+
+    // Sanitized diagnostic: phase, document url, reason and budget only.
+    const abandoned = log.filter((entry) => entry.error === "page_count_abandoned");
+    assert.equal(abandoned.length, 1);
+    assert.deepEqual(abandoned[0], {
+      at: "2026-12-14T13:00:00.000Z",
+      url: "https://example.nyc/doc/stall",
+      method: "LOCAL",
+      status: 0,
+      error: "page_count_abandoned",
+      phase: "page_count",
+      reason: "timeout",
+      timeout_ms: 400,
+    });
+
+    // An unknown page count is retried on a later run, never cached as measured.
+    assert.deepEqual([...loadObservationCache(cachePath).keys()], ["ok1"]);
+  });
+});
+
+test("a pdfinfo that exits non-zero leaves the page count null and is counted as abandoned", { timeout: 20000 }, async () => {
+  await withTempDir("open-notice-pdfinfo-nonzero", async (root) => {
+    const artifact = artifactForFiles([
+      { document_id: "b1", name: "broken.pdf", official_url: "https://example.nyc/doc/broken" },
+      { document_id: "ok1", name: "healthy.pdf", official_url: "https://example.nyc/doc/fine" },
+    ]);
+    const log = [];
+    const stats = {};
+    const obs = await withFakePdfinfoOnPath(root, () => observeListedFiles(artifact, log, {
+      pauseMs: 0,
+      fetchImpl: pdfFetch(),
+      requestTimeoutMs: 5000,
+      pdfPageCountTimeoutMs: 5000,
+      now: () => new Date("2026-12-14T13:00:00.000Z"),
+      stats,
+    }));
+    assert.equal(obs.b1.page_count, null);
+    assert.equal(obs.b1.size_bytes, pdfBody("broken").length);
+    assert.equal(obs.ok1.page_count, 4);
+    assert.equal(stats.page_count_abandoned, 1);
+    const abandoned = log.filter((entry) => entry.error === "page_count_abandoned");
+    assert.equal(abandoned.length, 1);
+    assert.equal(abandoned[0].url, "https://example.nyc/doc/broken");
+    assert.equal(abandoned[0].phase, "page_count");
+    assert.equal(abandoned[0].reason, "exit_status");
+    // No pdfinfo stderr, exit detail or body bytes reach the log.
+    assert.deepEqual(Object.keys(abandoned[0]).sort(), ["at", "error", "method", "phase", "reason", "status", "timeout_ms", "url"]);
+  });
+});
+
+test("CLI counts an abandoned page count in the summary beside --out, keeps the file in the artifact, and exits success", { timeout: 30000 }, async () => {
+  await withTempDir("open-notice-pdfinfo-cli", async (root) => {
+    const preload = writeFetchPreload(
+      root,
+      "return Promise.resolve(new Response(PAGE, { status: 200 }));",
+      `
+        const body = "%PDF-1.7 stall";
+        return Promise.resolve(new Response(init.method === "HEAD" ? null : body, {
+          status: 200,
+          headers: { "content-length": String(body.length), "content-type": "application/pdf" },
+        }));`,
+    );
+    const out = path.join(root, "served", "listings.json");
+    const started = performance.now();
+    const result = runCliWithPreload(preload, ["--out", out, "--observation-cache", path.join(root, "observations.jsonl")], {
+      requestTimeoutMs: "5000",
+      env: {
+        ...process.env,
+        PATH: `${writeFakePdfinfo(root)}${path.delimiter}${process.env.PATH}`,
+        OPEN_NOTICE_PDFINFO_TIMEOUT_MS: "400",
+      },
+    });
+    const elapsedMs = performance.now() - started;
+    assert.equal(result.status, 0, result.stderr);
+    assert.ok(elapsedMs < 10000, `the run must not wait for the stalled page count, took ${elapsedMs.toFixed(1)} ms`);
+
+    const artifact = JSON.parse(readFileSync(out, "utf8"));
+    const files = artifact.notices[0].coverage.documents_listed.data.files;
+    assert.equal(files.length, 1, "the file is still listed");
+    assert.equal(files[0].page_count, null);
+    assert.equal(files[0].size_bytes, 14);
+    // The served artifact carries no abandonment bookkeeping.
+    assert.equal(JSON.stringify(artifact).includes("page_count_abandoned"), false);
+
+    const summary = JSON.parse(readFileSync(`${out}.summary.json`, "utf8"));
+    assert.equal(summary.observation_cache.page_count_abandoned, 1);
+    assert.equal(summary.observation_cache.deadline_failures, 0);
+    const abandoned = summary.fetch_log.filter((entry) => entry.error === "page_count_abandoned");
+    assert.equal(abandoned.length, 1);
+    assert.equal(abandoned[0].url, CITY_RECORD_ATTACHMENT_URL);
+    assert.equal(abandoned[0].phase, "page_count");
+    assert.equal(abandoned[0].reason, "timeout");
+    assert.equal(abandoned[0].timeout_ms, 400);
+  });
 });

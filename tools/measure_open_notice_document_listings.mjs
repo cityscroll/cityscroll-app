@@ -11,6 +11,10 @@
  * deadline that covers the full body consumption; a request that exceeds the
  * deadline is aborted, its reader cancelled, and the acquisition fails closed
  * with a sanitized phase diagnostic instead of waiting indefinitely.
+ * The local pdfinfo page count runs under its own short deadline: a count that
+ * does not finish, is killed, cannot start or exits non-zero is abandoned, the
+ * file stays listed with an unknown page count, and the abandonment is counted
+ * in the measurement summary.
  *
  * Offline: --notices <json> --rfx <dump-or-json> --navigator-dir <dir of rfp_id.html>
  *
@@ -38,6 +42,10 @@ const CITY_RECORD_PAUSE_MS = 250;
 const DEFAULT_MAX_CACHE_AGE_DAYS = 30;
 const DEFAULT_REQUEST_TIMEOUT_MS = 120_000;
 const CANCEL_GRACE_MS = 5_000;
+const DEFAULT_PDF_PAGE_COUNT_TIMEOUT_MS = 20_000;
+const PDF_PAGE_COUNT_TIMEOUT_ENV = "OPEN_NOTICE_PDFINFO_TIMEOUT_MS";
+// pdfinfo prints a few hundred bytes of metadata; anything larger is not a page count.
+const PDF_PAGE_COUNT_MAX_BUFFER_BYTES = 1024 * 1024;
 const OBSERVATION_CACHE_SCHEMA = "cityscroll.open_notice_document_observation.v1";
 
 function headersForUrl(url) {
@@ -342,10 +350,38 @@ function loadRfx(file) {
   return parseRfxDump(text);
 }
 
-function pdfPageCount(bytes) {
-  const result = spawnSync("pdfinfo", ["-"], { input: bytes });
-  if (result.status !== 0) return null;
-  const match = Buffer.from(result.stdout || "").toString("utf8").match(/^Pages:\s+(\d+)/m);
+function parsePdfPageCountTimeoutMs(raw, option) {
+  const value = Number(raw);
+  if (!Number.isSafeInteger(value) || value < 1 || value > 2_147_483_647) {
+    throw new Error(`${option} must be an integer in milliseconds between 1 and 2147483647`);
+  }
+  return value;
+}
+
+function resolvePdfPageCountTimeoutMs() {
+  const raw = process.env[PDF_PAGE_COUNT_TIMEOUT_ENV];
+  return raw ? parsePdfPageCountTimeoutMs(raw, PDF_PAGE_COUNT_TIMEOUT_ENV) : DEFAULT_PDF_PAGE_COUNT_TIMEOUT_MS;
+}
+
+function pdfPageCount(bytes, { timeoutMs, onAbandoned }) {
+  const result = spawnSync("pdfinfo", ["-"], {
+    input: bytes,
+    encoding: "utf8",
+    timeout: timeoutMs,
+    killSignal: "SIGKILL",
+    maxBuffer: PDF_PAGE_COUNT_MAX_BUFFER_BYTES,
+    stdio: ["pipe", "pipe", "ignore"],
+  });
+  let reason;
+  if (result.error?.code === "ETIMEDOUT") reason = "timeout";
+  else if (result.error) reason = "spawn_error";
+  else if (result.signal) reason = "signal";
+  else if (result.status !== 0) reason = "exit_status";
+  if (reason) {
+    onAbandoned(reason);
+    return null;
+  }
+  const match = result.stdout.match(/^Pages:\s+(\d+)/m);
   return match ? Number(match[1]) : null;
 }
 
@@ -392,7 +428,9 @@ export async function observeListedFiles(artifact, log, {
   now = () => new Date(),
   stats = null,
   requestTimeoutMs = DEFAULT_REQUEST_TIMEOUT_MS,
+  pdfPageCountTimeoutMs = resolvePdfPageCountTimeoutMs(),
 } = {}) {
+  const pageCountTimeoutMs = parsePdfPageCountTimeoutMs(pdfPageCountTimeoutMs, "pdfPageCountTimeoutMs");
   const observations = {};
   const files = [];
   for (const entry of artifact.notices) {
@@ -407,6 +445,7 @@ export async function observeListedFiles(artifact, log, {
   let fetched = 0;
   let skippedBodyNonPdf = 0;
   let deadlineFailures = 0;
+  let pageCountAbandoned = 0;
 
   for (const file of files) {
     const cached = !forceReobserve ? priorObservations.get(String(file.document_id)) : null;
@@ -507,7 +546,26 @@ export async function observeListedFiles(artifact, log, {
             observation.size_bytes = Number.isInteger(declared) ? declared : null;
           } else if (read.bytes) {
             observation.size_bytes = read.bytes.length;
-            if (read.bytes.subarray(0, 5).toString() === "%PDF-") observation.page_count = pdfPageCountImpl(read.bytes);
+            if (read.bytes.subarray(0, 5).toString() === "%PDF-") {
+              observation.page_count = pdfPageCountImpl(read.bytes, {
+                timeoutMs: pageCountTimeoutMs,
+                // The file stays listed with its measured bytes and an unknown
+                // page count; it is not cached, so a later run counts it again.
+                onAbandoned: (reason) => {
+                  pageCountAbandoned += 1;
+                  log.push({
+                    at: now().toISOString(),
+                    url: file.official_url,
+                    method: "LOCAL",
+                    status: 0,
+                    error: "page_count_abandoned",
+                    phase: "page_count",
+                    reason,
+                    timeout_ms: pageCountTimeoutMs,
+                  });
+                },
+              });
+            }
           }
         } else {
           if (body.status >= 300 && body.status < 400 && isLikelyLoginRedirectLocation(body.headers.get("location") || "")) {
@@ -539,6 +597,7 @@ export async function observeListedFiles(artifact, log, {
       fetched,
       skipped_body_non_pdf: skippedBodyNonPdf,
       deadline_failures: deadlineFailures,
+      page_count_abandoned: pageCountAbandoned,
       cache_path: cachePath,
       force_reobserve: forceReobserve,
     });
@@ -574,6 +633,16 @@ async function main() {
     process.stderr.write(
       `--request-timeout-ms must be a positive finite number, got ${JSON.stringify(requestTimeoutArg)}\n`,
     );
+    process.exit(1);
+  }
+  const pdfPageCountTimeoutArg = arg("--pdfinfo-timeout-ms");
+  let pdfPageCountTimeoutMs;
+  try {
+    pdfPageCountTimeoutMs = pdfPageCountTimeoutArg != null
+      ? parsePdfPageCountTimeoutMs(pdfPageCountTimeoutArg, "--pdfinfo-timeout-ms")
+      : resolvePdfPageCountTimeoutMs();
+  } catch (error) {
+    process.stderr.write(`${error.message}\n`);
     process.exit(1);
   }
   const cachePath = arg("--observation-cache") || resolveDefaultObservationCachePath();
@@ -683,6 +752,7 @@ async function main() {
       pauseMs: filePauseMs,
       stats: observationCacheStats,
       requestTimeoutMs,
+      pdfPageCountTimeoutMs,
     });
   const artifact = buildOpenNoticeDocumentListings({
     notices,

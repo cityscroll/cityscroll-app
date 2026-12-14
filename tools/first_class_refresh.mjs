@@ -696,7 +696,9 @@ function needsWarehousePin(root, artifact, pinPath, datasetId) {
 function prepareWarehousePin(root, command, pinPath, receiptPath, spawnStep, temporaryFiles, temporaryDirs) {
   return withTempDirSync("cityscroll-refresh-input", (scratch) => {
     const result = spawnStep([...command, "--source-dir", scratch, "--pin", join(root, pinPath)]);
-    if (result?.error || result?.status !== 0) return { exitCode: result?.status ?? null };
+    if (result?.error || result?.status !== 0) {
+      return { exitCode: result?.status ?? null, reason: result?.reason };
+    }
     const dataDir = join(scratch, "site/data");
     // The pinned reader has already checked the route authority, digest and
     // size of every file before placing any of the dataset in scratch.
@@ -726,8 +728,25 @@ function prepareWarehousePin(root, command, pinPath, receiptPath, spawnStep, tem
   });
 }
 
+// Give a step headroom over the observed 61-minute acquisition for an entire
+// scheduled run while leaving time in the two-hour job for failure handling.
+const DEFAULT_STEP_TIMEOUT_MS = 90 * 60 * 1000;
+const STEP_TIMEOUT_ENV = "FIRST_CLASS_REFRESH_STEP_TIMEOUT_MS";
+
+/** The per-step deadline. A value that would disable it is rejected. */
+export function resolveStepTimeoutMs(options = {}, env = process.env) {
+  const raw = options.stepTimeoutMs ?? env[STEP_TIMEOUT_ENV];
+  if (raw == null || raw === "") return DEFAULT_STEP_TIMEOUT_MS;
+  const value = Number(raw);
+  if (!Number.isSafeInteger(value) || value < 1 || value > 2_147_483_647) {
+    throw new Error(`${STEP_TIMEOUT_ENV} must be an integer in milliseconds between 1 and 2147483647`);
+  }
+  return value;
+}
+
 export function runRefreshCommands(registry, options = {}) {
   const root = options.root || ROOT;
+  const stepTimeoutMs = resolveStepTimeoutMs(options);
   const now = validInstant(options.now || new Date().toISOString());
   const rail = options.rail || "all";
   if (!FIRST_CLASS_REFRESH_RAILS.includes(rail)) {
@@ -781,11 +800,23 @@ export function runRefreshCommands(registry, options = {}) {
     }
   }
 
-  const spawnStep = (command) => (options.spawn || spawnSync)(
-    command[0] === "node" ? process.execPath : command[0],
-    [join(root, command[1]), ...command.slice(2)],
-    { cwd: root, stdio: options.stdio || "inherit" },
-  );
+  const spawnStep = (command) => {
+    const result = (options.spawn || spawnSync)(
+      command[0] === "node" ? process.execPath : command[0],
+      [join(root, command[1]), ...command.slice(2)],
+      {
+        cwd: root,
+        stdio: options.stdio || "inherit",
+        timeout: stepTimeoutMs,
+        killSignal: "SIGKILL",
+        maxBuffer: 1024 * 1024,
+      },
+    );
+    if (result?.error?.code === "ETIMEDOUT") {
+      return { ...result, reason: `step exceeded the ${stepTimeoutMs} ms deadline and was stopped` };
+    }
+    return result;
+  };
   function record(kind, command, consumers, status, exitCode, extra = {}) {
     commands.push({
       kind, command, status, exit_code: exitCode,
@@ -860,7 +891,7 @@ export function runRefreshCommands(registry, options = {}) {
     } else {
       const result = spawnStep(command);
       status = result?.error || result?.status !== 0 ? "failed" : "succeeded";
-      record(kind, command, consumers, status, result?.status ?? null);
+      record(kind, command, consumers, status, result?.status ?? null, { reason: result?.reason });
     }
     visiting.delete(key);
     outcomes.set(key, status);
@@ -915,7 +946,7 @@ export function runRefreshCommands(registry, options = {}) {
       }
       const result = spawnStep(command);
       const status = result?.error || result?.status !== 0 ? "failed" : "succeeded";
-      record("dependent-materializer", command, consumers, status, result?.status ?? null);
+      record("dependent-materializer", command, consumers, status, result?.status ?? null, { reason: result?.reason });
     }
   } finally {
     // These bytes are read inputs only. Remove them before the operator runner

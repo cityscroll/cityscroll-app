@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { performance } from "node:perf_hooks";
 import test from "node:test";
 
 import {
@@ -13,6 +14,7 @@ import {
   discoverFirstClassRoutes,
   orderFirstClassArtifacts,
   productionFreshnessFindings,
+  resolveStepTimeoutMs,
   runRefreshCommands,
   scheduledFreshnessEvaluationNow,
   selectedArtifactsForRun,
@@ -1108,5 +1110,55 @@ test("a daily run that starts slightly before the prior vintage's time of day st
     // A weekly artifact is not pulled forward by a day's slack.
     assert.deepEqual(ids("2026-12-07T12:00:00.000Z"), ["daily"]);
     assert.deepEqual(ids("2026-12-08T12:00:00.000Z"), ["daily", "weekly"]);
+  });
+});
+
+test("every refresh step runs under a deadline with a hard kill", () => {
+  const seen = [];
+  runRefreshCommands({ first_class_artifacts: [artifact("one", "site/data/one.json")] }, {
+    root: "/fixture",
+    now: "2026-09-04T12:00:00.000Z",
+    all: true,
+    stdio: "pipe",
+    spawn(_command, _args, spawnOptions) { seen.push(spawnOptions); return { status: 0 }; },
+  });
+  assert.equal(seen.length, 3);
+  for (const spawnOptions of seen) {
+    assert.equal(spawnOptions.timeout, 90 * 60 * 1000);
+    assert.equal(spawnOptions.killSignal, "SIGKILL");
+    assert.equal(spawnOptions.maxBuffer, 1024 * 1024);
+  }
+  assert.equal(resolveStepTimeoutMs({}, {}), 90 * 60 * 1000);
+  assert.equal(resolveStepTimeoutMs({}, { FIRST_CLASS_REFRESH_STEP_TIMEOUT_MS: "1500" }), 1500);
+  assert.equal(resolveStepTimeoutMs({ stepTimeoutMs: 250 }, { FIRST_CLASS_REFRESH_STEP_TIMEOUT_MS: "1500" }), 250);
+  for (const value of ["0", "-1", "0.5", "later", "Infinity", "4294967296"]) {
+    assert.throws(
+      () => resolveStepTimeoutMs({}, { FIRST_CLASS_REFRESH_STEP_TIMEOUT_MS: value }),
+      /must be an integer in milliseconds/,
+    );
+  }
+});
+
+test("a refresh step that never exits is killed at the step deadline and recorded as failed", { timeout: 20000 }, () => {
+  withTempDirSync("first-class-step-deadline", (root) => {
+    mkdirSync(join(root, "tools"), { recursive: true });
+    // Holds the event loop open far past the deadline, like a stalled child.
+    writeFileSync(join(root, "tools/acquire.mjs"), "setTimeout(() => {}, 60_000);\n");
+    const started = performance.now();
+    const receipt = runRefreshCommands({ first_class_artifacts: [artifact("one", "site/data/one.json")] }, {
+      root,
+      now: "2026-09-04T12:00:00.000Z",
+      all: true,
+      stdio: "pipe",
+      stepTimeoutMs: 400,
+    });
+    const elapsedMs = performance.now() - started;
+    assert.ok(elapsedMs < 10000, `a stalled step must be bounded, took ${elapsedMs.toFixed(1)} ms`);
+    const acquisition = receipt.commands.find((row) => row.kind === "acquisition");
+    assert.equal(acquisition.status, "failed");
+    assert.equal(acquisition.exit_code, null);
+    assert.equal(acquisition.reason, "step exceeded the 400 ms deadline and was stopped");
+    // The dependent builder is skipped, exactly as for any failed acquisition.
+    assert.equal(receipt.commands.find((row) => row.kind === "owning-builder").status, "skipped");
   });
 });
