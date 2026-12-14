@@ -77,32 +77,13 @@
       "site/about.html",
       "site/changelog.html",
       "site/privacy.html",
-      "site/standards.html",
-      "site/start"
+      "site/standards.html"
     ],
-    "worker_zone_routes": [
-      "cityscroll.org",
-      "cityscroll.org/start",
-      "cityscroll.org/start/"
-    ],
+    "worker_zone_routes": [],
     "pages_routes": [],
-    "pages_worker_literal_paths": [
-      "/start",
-      "/start/"
-    ],
+    "pages_worker_literal_paths": [],
     "couplings": {
       "site/about.html": {
-        "org-outreach-identity": 2
-      },
-      "site/start/index.html": {
-        "external-product-route": 5,
-        "org-outreach-identity": 1
-      },
-      "site/start/preview.mjs": {
-        "external-product-route": 2
-      },
-      "site/start/response.mjs": {
-        "external-product-route": 5,
         "org-outreach-identity": 2
       }
     }

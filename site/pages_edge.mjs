@@ -1,5 +1,5 @@
 import { guideLocaleRedirect } from "./guide_navigation.mjs";
-import { handleStartHomepage, nearYouRootSearchSelectsLegacy } from "./start/response.mjs";
+import { nearYouRootSearchSelectsLegacy } from "./near_you_root_params.mjs";
 import { BROWSE_FACETS, BROWSE_OBJECTS, buildBrowseView, renderBrowseView } from "./browse_view.mjs";
 import { BROWSE_CONCEPTS } from "./browse_concept_view.mjs";
 import { constellationLink, officialSourceLink } from "./affordance_grammar.mjs";
@@ -2237,19 +2237,16 @@ function handleDataHealth(request, env) {
 }
 
 /**
- * Pages-only hosts (preview, pages.dev, www without the Worker apex route) still
- * present the Near You shell at `/`. Bare `/` serves the static shell document.
- * The Worker zone route `cityscroll.org` matches only the root URL with no query
- * string, so a root query arrives here. Tracking and unrecognized parameters stay
- * on the promoted homepage. A recognized Near You parameter forwards to
- * `/near-you/` with the query preserved, because that route ends in `*` and the
- * Worker can serve it.
+ * Pages-only hosts (preview, pages.dev, www) and root queries on the canonical
+ * host arrive here because `site/_routes.json` includes `/`. A recognized Near
+ * You parameter forwards to `/near-you/` with the query preserved so the Worker
+ * route `/near-you*` serves the live local document. Unrecognized or tracking
+ * parameters fall through to the static Civic Hub home document without redirect.
  */
 async function handleDefaultLocalHome(request, env, url) {
   const path = url.pathname.replace(/\/+$/, "") || "/";
   if (path !== "/") return null;
-  if (url.search) {
-    if (!nearYouRootSearchSelectsLegacy(url.search)) return handleStartHomepage(request);
+  if (url.search && nearYouRootSearchSelectsLegacy(url.search)) {
     const target = new URL("/near-you/", url.origin);
     target.search = url.search;
     return Response.redirect(target.toString(), 302);

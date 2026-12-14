@@ -10,7 +10,7 @@ import {
 } from "../tools/cutover_regression.mjs";
 import { ROUTE_INVENTORY } from "../tools/pages_route_parity.mjs";
 import { PUBLIC_STATS_SCHEMA, buildPublicStatsBody } from "../worker/src/stats.mjs";
-import { START_HOMEPAGE_HTML, handleStartHomepage } from "../site/start/response.mjs";
+import pagesEdge from "../site/_worker.js";
 import { extractFn } from "./contract/site_extract.mjs";
 
 const publicStats = () => buildPublicStatsBody(null, new Date("2026-09-09T00:00:00Z"));
@@ -108,17 +108,29 @@ test("bounded redirect following rejects a cycle between public hosts", async ()
   assert.match(result.failures.join("\n"), /redirect loop/);
 });
 
-test("shared promoted home headers pass the Pages cutover profile with only the platform server", async () => {
+test("Pages default home headers pass the Pages cutover profile with only the platform server", async () => {
   const homeIds = ["pages-apex-home", "pages-www-home", "pages-dev-home"];
+  const env = {
+    ASSETS: {
+      fetch(request) {
+        return new Response(request.method === "HEAD" ? null : "<!doctype html><title>CityScroll</title>", {
+          status: 200,
+          headers: {
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "public, max-age=0, must-revalidate",
+            "X-Content-Type-Options": "nosniff",
+          },
+        });
+      },
+    },
+  };
   for (const method of ["GET", "HEAD"]) {
-    const response = handleStartHomepage(new Request("https://cityscroll.org/?_smoke=1797172050445", { method }));
+    const response = await pagesEdge.fetch(new Request("https://cityscroll.org/?_smoke=1797172050445", { method }), env);
     assert.equal(response.status, 200);
     assert.equal(response.headers.get("location"), null);
     assert.match(response.headers.get("content-type") || "", /^text\/html/);
-    assert.equal(response.headers.get("cache-control"), "public, max-age=300, must-revalidate");
+    assert.equal(response.headers.get("cache-control"), "public, max-age=0, must-revalidate");
     assert.equal(response.headers.get("x-content-type-options"), "nosniff");
-    const body = await response.text();
-    assert.equal(body, method === "HEAD" ? "" : START_HOMEPAGE_HTML);
     const headers = new Headers(response.headers);
     assert.equal(headers.get("server"), null);
     headers.set("server", "cloudflare");

@@ -85,13 +85,6 @@ import { handleOrganizationSearch } from "./organization_search_route.mjs";
 import { handleMirror } from "./mirror.mjs";
 import { handleDataPlaneRequest } from "./lib/data_plane_origin.mjs";
 import { isAgencyRelationshipsDataPath } from "./lib/data_plane_manifest.mjs";
-import {
-  handleStartHomepage,
-  nearYouRootSearchSelectsLegacy,
-  startPreviewRequest,
-  startPreviewResponse,
-  startRedirectResponse,
-} from "../../site/start/response.mjs";
 import { handleHearings, handleMeetingICS, refreshHearings } from "./hearings.mjs";
 import { handleLandUpcomingHearings, refreshLandUpcomingHearings } from "./land_upcoming_hearings.mjs";
 import { handleZapProjectsLookup, refreshZapProjectsLookup } from "./zap_projects_lookup.mjs";
@@ -518,36 +511,19 @@ async function handleCostControlProbe(request, env) {
 
 const worker = {
   async fetch(request, env, ctx) {
-    const { pathname, hostname, search } = new URL(request.url);
+    const { pathname, hostname } = new URL(request.url);
     if (pathname === "/admin/cost-control-probe" && request.method === "POST") {
       return handleCostControlProbe(request, env);
     }
     if (MIRROR_HOSTS.has(hostname)) {
-      if ((pathname === "/start" || pathname === "/start/") && (request.method === "GET" || request.method === "HEAD")) {
-        return startRedirectResponse(search);
-      }
-      // Tracking and unrecognized parameters stay on the promoted homepage.
-      // A recognized Near You parameter still opens the legacy document, and
-      // the original query is left on the request (no redirect).
-      if (pathname === "/" && (request.method === "GET" || request.method === "HEAD") && !nearYouRootSearchSelectsLegacy(search)) {
-        return handleStartHomepage(request);
-      }
       const nearYouDocument = isNearYouDocumentPath(pathname);
       const followingDocument = pathname === "/following" || pathname === "/following/" || pathname === "/following/personal";
-      const navDocument = hostname === "cityscroll.org" && request.method === "GET"
-        && (nearYouDocument || followingDocument)
-        && (request.headers.get("Sec-Fetch-Dest") === "document" || request.headers.get("Accept")?.includes("text/html"));
-      const siteRequest = navDocument ? startPreviewRequest(request) : request;
-      const siteResponse = async (response) => {
-        const resolved = await response;
-        return navDocument ? startPreviewResponse(resolved) : resolved;
-      };
       // Site root `/` and `/near-you` share the local discovery shell; deferred
       // JSON remains under `/near-you/deferred.json`.
       if (nearYouDocument || isNearYouDeferredPath(pathname)) {
-        return siteResponse(handleNearYou(siteRequest, env, ctx));
+        return handleNearYou(request, env, ctx);
       }
-      if (followingDocument) return siteResponse(handleFollowing(siteRequest, env, ctx));
+      if (followingDocument) return handleFollowing(request, env, ctx);
       if (pathname === "/prefs") return handlePrefs(request, env);
       // The common-account sign-in shell and its one-time confirmation page are
       // engine-served on the canonical site host (the email link points at

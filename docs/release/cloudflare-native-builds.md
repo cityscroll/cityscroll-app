@@ -129,22 +129,9 @@ document is retained in object storage by this configuration, and the presence
 of that code is not evidence of custody. The accepted decision and its
 conditions are [`docs/adr/source-vault.md`](../adr/source-vault.md).
 
-## Homepage copy changes
+## Organization front-door routes
 
-The public root is served by the Worker. The static homepage is also kept in the
-Pages artifact. Edit `site/start/index.html` and keep the HTML embedded in
-`site/start/response.mjs` byte-for-byte equivalent.
-
-CI uses a focused homepage check when the candidate Git tree changes only those
-two files and the base-branch classifier proves the changes are confined to
-plain-text paragraphs or the curated Browse links in CityScroll Data Hub. The
-check verifies both homepage representations and their public entry points. It
-uses the same required Unit status as the full suite, and the merge queue checks
-the combined tree again. Other changes, including scripts, markup outside the
-copy slots, and mixed diffs, run the full suite.
-
-After merge, verify the new copy at the public root after the Worker release.
-The Pages build still refreshes the static fallback on its usual schedule.
+Organization front-door routes (such as the apex `/` landing page, `/start`, outreach redirects, and intake forms) are mounted outside this repository via edge path-based routing rather than inside `cityscroll-worker` or the public Pages build. Root URLs with recognized Near You query parameters still reach the Pages edge and forward to `/near-you/` with their query string preserved.
 
 ## Externally observed settings
 
