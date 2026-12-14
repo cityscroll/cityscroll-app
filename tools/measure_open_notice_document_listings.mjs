@@ -7,6 +7,10 @@
  * listed file it reads the body up to the published byte cap and, for a PDF,
  * counts pages with pdfinfo. A file over the cap is listed and not read.
  * One request at a time, with a pause between them. Bodies are not retained.
+ * Every remote request (text fetches and file HEAD/GET) runs under a bounded
+ * deadline that covers the full body consumption; a request that exceeds the
+ * deadline is aborted, its reader cancelled, and the acquisition fails closed
+ * with a sanitized phase diagnostic instead of waiting indefinitely.
  *
  * Offline: --notices <json> --rfx <dump-or-json> --navigator-dir <dir of rfp_id.html>
  *
@@ -32,6 +36,8 @@ const OPEN_LIST_URL = "https://cityscroll.org/data/money_open_solicitations.json
 const PAUSE_MS = 1200;
 const CITY_RECORD_PAUSE_MS = 250;
 const DEFAULT_MAX_CACHE_AGE_DAYS = 30;
+const DEFAULT_REQUEST_TIMEOUT_MS = 120_000;
+const CANCEL_GRACE_MS = 5_000;
 const OBSERVATION_CACHE_SCHEMA = "cityscroll.open_notice_document_observation.v1";
 
 function headersForUrl(url) {
@@ -193,10 +199,129 @@ export function resolveDefaultObservationCachePath(env = process.env) {
   return path.join(warehouseRoot, "cache", "open_notice_document_observations.jsonl");
 }
 
-async function fetchText(url, headers) {
-  const response = await fetch(url, { redirect: "manual", headers });
-  const text = await response.text();
-  return { status: response.status, text, bytes: Buffer.byteLength(text) };
+/**
+ * Sanitized deadline failure: phase, public url and budget only. Never carries
+ * request headers, response bodies or stacks into logs or observations.
+ */
+export class AcquisitionDeadlineError extends Error {
+  constructor(phase, url, timeoutMs) {
+    super(`acquisition deadline after ${timeoutMs} ms during ${phase}`);
+    this.name = "AcquisitionDeadlineError";
+    this.phase = phase;
+    this.url = url;
+    this.timeout_ms = timeoutMs;
+  }
+}
+
+const DEADLINE_FIRED = Symbol("deadline-fired");
+
+function isDeadlineEnabled(timeoutMs) {
+  return Number.isFinite(timeoutMs) && timeoutMs > 0;
+}
+
+/**
+ * One abort signal and one shared deadline for a single remote request,
+ * covering the fetch itself and full body consumption. race() bounds each
+ * awaited step; clear() disarms the timer exactly once when the request scope
+ * ends so a completed request never leaves a pending timer behind.
+ */
+function startDeadline({ timeoutMs, phase, url }) {
+  const controller = new AbortController();
+  if (!isDeadlineEnabled(timeoutMs)) {
+    return {
+      signal: controller.signal,
+      race: (promise) => promise,
+      clear: () => {
+        if (!controller.signal.aborted) controller.abort();
+      },
+    };
+  }
+  let rejectDeadline;
+  const fired = new Promise((_, reject) => {
+    rejectDeadline = reject;
+  });
+  fired.catch(() => {}); // raced steps consume the rejection; never surface it unhandled
+  // The timer is ref'd on purpose: while a request is in flight the process
+  // must wait for its deadline rather than exit early with an incomplete
+  // acquisition. clear() disarms it the moment the request scope ends.
+  const timer = setTimeout(() => {
+    controller.abort();
+    rejectDeadline(DEADLINE_FIRED);
+  }, timeoutMs);
+  return {
+    signal: controller.signal,
+    race: async (promise, racePhase = phase) => {
+      try {
+        return await Promise.race([promise, fired]);
+      } catch (error) {
+        if (error === DEADLINE_FIRED) throw new AcquisitionDeadlineError(racePhase, url, timeoutMs);
+        throw error;
+      }
+    },
+    clear: () => {
+      clearTimeout(timer);
+      if (!controller.signal.aborted) controller.abort();
+    },
+  };
+}
+
+async function withRequestDeadline({ timeoutMs, phase, url }, work) {
+  const deadline = startDeadline({ timeoutMs, phase, url });
+  try {
+    return await work(deadline);
+  } finally {
+    deadline.clear();
+  }
+}
+
+// Best-effort reader cleanup: a stalled cancel must never hold the acquisition.
+async function cancelBounded(reader, graceMs = CANCEL_GRACE_MS) {
+  let timer = null;
+  try {
+    await Promise.race([
+      Promise.resolve().then(() => reader.cancel()),
+      new Promise((resolve) => {
+        timer = setTimeout(resolve, graceMs);
+      }),
+    ]);
+  } catch {
+    // The deadline already failed this acquisition; cleanup is best-effort.
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function isDeadlineFailure(error) {
+  return error instanceof AcquisitionDeadlineError;
+}
+
+function deadlineObservation(error) {
+  return {
+    size_bytes: null,
+    content_type: null,
+    filename: null,
+    acquisition_error: { phase: error.phase, timeout_ms: error.timeout_ms },
+  };
+}
+
+function deadlineLogEntry(now, url, method, error) {
+  return {
+    at: now().toISOString(),
+    url,
+    method,
+    status: 0,
+    error: "acquisition_deadline",
+    phase: error.phase,
+    timeout_ms: error.timeout_ms,
+  };
+}
+
+async function fetchText(url, headers, { timeoutMs = DEFAULT_REQUEST_TIMEOUT_MS, fetchImpl = fetch } = {}) {
+  return withRequestDeadline({ timeoutMs, phase: "text", url }, async (deadline) => {
+    const response = await deadline.race(fetchImpl(url, { redirect: "manual", headers, signal: deadline.signal }));
+    const text = await deadline.race(response.text(), "body");
+    return { status: response.status, text, bytes: Buffer.byteLength(text) };
+  });
 }
 
 function loadRfx(file) {
@@ -221,26 +346,31 @@ function filenameFromDisposition(value) {
   return match ? decodeURIComponent(match[1].replace(/"/g, "")) : null;
 }
 
-async function readBounded(response) {
+async function readBounded(response, deadline) {
   const reader = response.body?.getReader();
   if (!reader) {
-    const bytes = Buffer.from(await response.arrayBuffer());
+    const bytes = Buffer.from(await deadline.race(response.arrayBuffer(), "body"));
     return { bytes, oversize: bytes.length > MAX_DOCUMENT_BYTES };
   }
   const chunks = [];
   let length = 0;
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    const chunk = Buffer.from(value);
-    length += chunk.length;
-    if (length > MAX_DOCUMENT_BYTES) {
-      await reader.cancel();
-      return { bytes: null, oversize: true };
+  try {
+    while (true) {
+      const { done, value } = await deadline.race(reader.read(), "body");
+      if (done) break;
+      const chunk = Buffer.from(value);
+      length += chunk.length;
+      if (length > MAX_DOCUMENT_BYTES) {
+        await cancelBounded(reader);
+        return { bytes: null, oversize: true };
+      }
+      chunks.push(chunk);
     }
-    chunks.push(chunk);
+    return { bytes: Buffer.concat(chunks, length), oversize: false };
+  } catch (error) {
+    await cancelBounded(reader);
+    throw error;
   }
-  return { bytes: Buffer.concat(chunks, length), oversize: false };
 }
 
 export async function observeListedFiles(artifact, log, {
@@ -253,6 +383,7 @@ export async function observeListedFiles(artifact, log, {
   pdfPageCountImpl = pdfPageCount,
   now = () => new Date(),
   stats = null,
+  requestTimeoutMs = DEFAULT_REQUEST_TIMEOUT_MS,
 } = {}) {
   const observations = {};
   const files = [];
@@ -267,6 +398,7 @@ export async function observeListedFiles(artifact, log, {
   let reused = 0;
   let fetched = 0;
   let skippedBodyNonPdf = 0;
+  let deadlineFailures = 0;
 
   for (const file of files) {
     const cached = !forceReobserve ? priorObservations.get(String(file.document_id)) : null;
@@ -292,7 +424,26 @@ export async function observeListedFiles(artifact, log, {
     process.stderr.write(`observe ${file.document_id}\n`);
     fetched += 1;
     const reqHeaders = headersForUrl(file.official_url);
-    const head = await fetchImpl(file.official_url, { method: "HEAD", redirect: "manual", headers: reqHeaders });
+    let head;
+    try {
+      head = await withRequestDeadline(
+        { timeoutMs: requestTimeoutMs, phase: "head", url: file.official_url },
+        (deadline) => deadline.race(fetchImpl(file.official_url, {
+          method: "HEAD",
+          redirect: "manual",
+          headers: reqHeaders,
+          signal: deadline.signal,
+        })),
+      );
+    } catch (error) {
+      if (!isDeadlineFailure(error)) throw error;
+      // Fail closed: the stalled HEAD leaves the file unmeasured and uncached,
+      // then the acquisition moves on to the next listed file.
+      deadlineFailures += 1;
+      observations[file.document_id] = deadlineObservation(error);
+      log.push(deadlineLogEntry(now, file.official_url, "HEAD", error));
+      continue;
+    }
     const isRedirect = head.status >= 300 && head.status < 400;
     const redirectLocation = isRedirect ? (head.headers.get("location") || "") : "";
     const loginRequired = isRedirect && isLikelyLoginRedirectLocation(redirectLocation);
@@ -314,9 +465,31 @@ export async function observeListedFiles(artifact, log, {
       if (isNonPdfWithKnownSize(observation, file.name)) {
         skippedBodyNonPdf += 1;
       } else {
-        const body = await fetchImpl(file.official_url, { redirect: "manual", headers: reqHeaders });
+        let bodyResult;
+        try {
+          bodyResult = await withRequestDeadline(
+            { timeoutMs: requestTimeoutMs, phase: "get", url: file.official_url },
+            async (deadline) => {
+              const body = await deadline.race(fetchImpl(file.official_url, {
+                redirect: "manual",
+                headers: reqHeaders,
+                signal: deadline.signal,
+              }), "get");
+              if (body.status !== 200) return { body, read: null };
+              return { body, read: await readBounded(body, deadline) };
+            },
+          );
+        } catch (error) {
+          if (!isDeadlineFailure(error)) throw error;
+          // Fail closed: discard the HEAD-declared fields and any partial body;
+          // the timed-out acquisition is unmeasured and never cached.
+          deadlineFailures += 1;
+          observations[file.document_id] = deadlineObservation(error);
+          log.push(deadlineLogEntry(now, file.official_url, "GET", error));
+          continue;
+        }
+        const { body, read } = bodyResult;
         if (body.status === 200) {
-          const read = await readBounded(body);
           log.push({
             at: now().toISOString(), url: file.official_url, method: "GET", status: body.status,
             bytes: read.bytes?.length ?? null, oversize: read.oversize,
@@ -357,6 +530,7 @@ export async function observeListedFiles(artifact, log, {
       reused,
       fetched,
       skipped_body_non_pdf: skippedBodyNonPdf,
+      deadline_failures: deadlineFailures,
       cache_path: cachePath,
       force_reobserve: forceReobserve,
     });
@@ -385,6 +559,8 @@ async function main() {
   const cityRecordPauseMs = cityRecordPauseArg != null ? Number(cityRecordPauseArg) : CITY_RECORD_PAUSE_MS;
   const pauseArg = arg("--pause-ms");
   const filePauseMs = pauseArg != null ? Number(pauseArg) : PAUSE_MS;
+  const requestTimeoutArg = arg("--request-timeout-ms");
+  const requestTimeoutMs = requestTimeoutArg != null ? Number(requestTimeoutArg) : DEFAULT_REQUEST_TIMEOUT_MS;
   const cachePath = arg("--observation-cache") || resolveDefaultObservationCachePath();
   const forceReobserve = hasFlag("--force-reobserve");
   const maxCacheAgeArg = arg("--max-cache-age-days");
@@ -398,11 +574,11 @@ async function main() {
     noticesDoc = JSON.parse(readFileSync(noticesPath, "utf8"));
     rows = loadRfx(rfxPath);
   } else {
-    const open = await fetchText(OPEN_LIST_URL);
+    const open = await fetchText(OPEN_LIST_URL, undefined, { timeoutMs: requestTimeoutMs });
     log.push({ at: new Date().toISOString(), url: OPEN_LIST_URL, status: open.status, bytes: open.bytes });
     if (open.status !== 200) throw new Error(`open list HTTP ${open.status}`);
     noticesDoc = JSON.parse(open.text);
-    const rfx = await fetchText(RFX_DATA_URL, PASSPORT_FETCH_HEADERS);
+    const rfx = await fetchText(RFX_DATA_URL, PASSPORT_FETCH_HEADERS, { timeoutMs: requestTimeoutMs });
     log.push({ at: new Date().toISOString(), url: RFX_DATA_URL, status: rfx.status, bytes: rfx.bytes });
     if (rfx.status !== 200) rfxFailure = `rfx-http-${rfx.status}`;
     else rows = parseRfxDump(rfx.text);
@@ -429,7 +605,7 @@ async function main() {
       if (!first) await sleep(filePauseMs);
       first = false;
       const url = navigatorUrlForRfpId(rfpId);
-      const result = await fetchText(url, PASSPORT_FETCH_HEADERS);
+      const result = await fetchText(url, PASSPORT_FETCH_HEADERS, { timeoutMs: requestTimeoutMs });
       log.push({ at: new Date().toISOString(), url, status: result.status, bytes: result.bytes });
       pages[rfpId] = result.status === 200 ? result.text : { ok: false, failure: `navigator-http-${result.status}` };
     }
@@ -452,7 +628,7 @@ async function main() {
         firstCr = false;
         const url = cityRecordNoticeUrl(requestId);
         try {
-          const result = await fetchText(url, headersForUrl(url));
+          const result = await fetchText(url, headersForUrl(url), { timeoutMs: requestTimeoutMs });
           log.push({ at: new Date().toISOString(), url, status: result.status, bytes: result.bytes });
           if (result.status === 200) cityRecordPages[requestId] = result.text;
         } catch (error) {
@@ -482,6 +658,7 @@ async function main() {
       maxCacheAgeDays,
       pauseMs: filePauseMs,
       stats: observationCacheStats,
+      requestTimeoutMs,
     });
   const artifact = buildOpenNoticeDocumentListings({
     notices,
@@ -528,6 +705,14 @@ async function main() {
     process.stdout.write(`${summary.state} available ${summary.coverage.available} of ${summary.coverage.open_notices}\n`);
   } else {
     process.stdout.write(text);
+  }
+  // Fail closed: a deadline-bound acquisition never reports a complete success.
+  const deadlineFailures = Number(observationCacheStats.deadline_failures || 0);
+  if (deadlineFailures > 0) {
+    process.stderr.write(
+      `acquisition incomplete: ${deadlineFailures} file(s) exceeded the ${requestTimeoutMs} ms request deadline\n`,
+    );
+    process.exit(1);
   }
 }
 
