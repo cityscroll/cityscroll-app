@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { performance } from "node:perf_hooks";
 import { spawnSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import test from "node:test";
 
 import {
@@ -12,11 +13,13 @@ import {
   buildOpenNoticeDocumentListings,
 } from "../tools/lib/open_notice_document_listing.mjs";
 import {
+  isCompleteObservation,
   loadObservationCache,
   loadObservationsFromArtifact,
   loadPriorObservations,
   observeListedFiles,
 } from "../tools/measure_open_notice_document_listings.mjs";
+import { MAX_DOCUMENT_BYTES } from "../warehouse/lib/navigator_rfx_documents.mjs";
 import { withTempDir } from "../tools/lib/with_temp_dir.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -348,4 +351,476 @@ test("observeListedFiles detects CROL 302 Visitor/LogIn redirect stubs and never
     assert.equal(file.access_state, "login_required");
     assert.equal(built.documents_listed_coverage.files_login_required, 1);
   });
+});
+
+function artifactForFiles(files) {
+  return { notices: [{ coverage: { documents_listed: { data: { files } } } }] };
+}
+
+function pdfBody(label) {
+  return Buffer.from(`%PDF-1.7 ${label}`);
+}
+
+test("observeListedFiles bounds a stalled HEAD, aborts its signal, and still observes later files", { timeout: 20000 }, async () => {
+  await withTempDir("open-notice-deadline-head", async (root) => {
+    const cachePath = path.join(root, "cache", "observations.jsonl");
+    const artifact = artifactForFiles([
+      { document_id: "s1", name: "stalled.pdf", official_url: "https://example.nyc/doc/s1" },
+      { document_id: "ok1", name: "healthy.pdf", official_url: "https://example.nyc/doc/ok1" },
+    ]);
+    const calls = [];
+    const fetchImpl = (url, init = {}) => {
+      calls.push({ url, method: init.method || "GET", signal: init.signal || null });
+      if (url.endsWith("/s1")) return new Promise(() => {}); // never resolves
+      const body = pdfBody("sample");
+      return Promise.resolve(new Response(init.method === "HEAD" ? null : body, {
+        status: 200,
+        headers: { "content-length": String(body.length), "content-type": "application/pdf" },
+      }));
+    };
+    const log = [];
+    const stats = {};
+    const started = performance.now();
+    const obs = await observeListedFiles(artifact, log, {
+      cachePath,
+      pauseMs: 0,
+      fetchImpl,
+      requestTimeoutMs: 80,
+      pdfPageCountImpl: () => 7,
+      now: () => new Date("2026-12-14T13:00:00.000Z"),
+      stats,
+    });
+    const elapsedMs = performance.now() - started;
+    assert.ok(elapsedMs < 5000, `stalled HEAD must be bounded, took ${elapsedMs.toFixed(1)} ms`);
+
+    // The stalled acquisition fails closed: incomplete, uncached, never a success.
+    assert.equal(isCompleteObservation(obs.s1), false);
+    assert.equal(obs.s1.size_bytes, null);
+    assert.equal(obs.s1.acquisition_error.phase, "head");
+    assert.equal(obs.s1.acquisition_error.timeout_ms, 80);
+    assert.equal(obs.ok1.page_count, 7);
+    assert.equal(obs.ok1.size_bytes, 15);
+    assert.equal(stats.fetched, 2);
+    assert.equal(stats.deadline_failures, 1);
+
+    const stalledHead = calls.find((call) => call.url.endsWith("/s1"));
+    assert.ok(stalledHead.signal, "the request receives an abort signal");
+    assert.equal(stalledHead.signal.aborted, true, "the deadline aborts the request signal");
+
+    // Sanitized diagnostics: phase, document url and budget, no headers or body bytes.
+    const failure = log.find((entry) => entry.url.endsWith("/s1"));
+    assert.deepEqual(Object.keys(failure).sort(), ["at", "error", "method", "phase", "status", "timeout_ms", "url"]);
+    assert.equal(failure.method, "HEAD");
+    assert.equal(failure.status, 0);
+    assert.equal(failure.error, "acquisition_deadline");
+    assert.equal(failure.phase, "head");
+    assert.equal(failure.timeout_ms, 80);
+
+    // Only the healthy file is cached; a timed-out acquisition is never cached.
+    assert.deepEqual([...loadObservationCache(cachePath).keys()], ["ok1"]);
+  });
+});
+
+test("observeListedFiles bounds a body stalled after the first byte and never caches the partial body", { timeout: 20000 }, async () => {
+  await withTempDir("open-notice-deadline-trickle", async (root) => {
+    const cachePath = path.join(root, "cache", "observations.jsonl");
+    const artifact = artifactForFiles([
+      { document_id: "t1", name: "trickle.pdf", official_url: "https://example.nyc/doc/t1" },
+    ]);
+    let cancelCalls = 0;
+    const fetchImpl = (url, init = {}) => {
+      if (init.method === "HEAD") {
+        return Promise.resolve(new Response(null, {
+          status: 200,
+          headers: { "content-length": "1048576", "content-type": "application/pdf" },
+        }));
+      }
+      // HTTP 200 whose stream yields one byte and never closes.
+      return Promise.resolve(new Response(new ReadableStream({
+        start(controller) {
+          controller.enqueue(new Uint8Array([0x25]));
+        },
+        cancel() {
+          cancelCalls += 1;
+        },
+      }), { status: 200, headers: { "content-type": "application/pdf" } }));
+    };
+    const log = [];
+    const stats = {};
+    const started = performance.now();
+    const obs = await observeListedFiles(artifact, log, {
+      cachePath,
+      pauseMs: 0,
+      fetchImpl,
+      requestTimeoutMs: 80,
+      now: () => new Date("2026-12-14T13:00:00.000Z"),
+      stats,
+    });
+    const elapsedMs = performance.now() - started;
+    assert.ok(elapsedMs < 5000, `stalled body must be bounded, took ${elapsedMs.toFixed(1)} ms`);
+    assert.equal(isCompleteObservation(obs.t1), false);
+    assert.equal(obs.t1.size_bytes, null, "the HEAD-declared size is discarded on body deadline");
+    assert.equal(obs.t1.acquisition_error.phase, "body");
+    assert.equal(stats.deadline_failures, 1);
+    assert.ok(cancelCalls >= 1, "the stalled reader is cancelled");
+    const failure = log.find((entry) => entry.method === "GET");
+    assert.equal(failure.status, 0);
+    assert.equal(failure.error, "acquisition_deadline");
+    assert.equal(failure.phase, "body");
+    // The timed-out partial body is never cached as a complete observation.
+    assert.deepEqual([...loadObservationCache(cachePath).keys()], []);
+  });
+});
+
+test("observeListedFiles bounds a body that stalls before the first byte", { timeout: 20000 }, async () => {
+  await withTempDir("open-notice-deadline-empty-body", async (root) => {
+    const cachePath = path.join(root, "cache", "observations.jsonl");
+    const artifact = artifactForFiles([
+      { document_id: "e1", name: "empty.pdf", official_url: "https://example.nyc/doc/e1" },
+    ]);
+    const fetchImpl = (url, init = {}) => {
+      if (init.method === "HEAD") {
+        return Promise.resolve(new Response(null, {
+          status: 200,
+          headers: { "content-length": "2048", "content-type": "application/pdf" },
+        }));
+      }
+      return Promise.resolve(new Response(new ReadableStream({ start() {} }), {
+        status: 200,
+        headers: { "content-type": "application/pdf" },
+      }));
+    };
+    const stats = {};
+    const obs = await observeListedFiles(artifact, [], {
+      cachePath,
+      pauseMs: 0,
+      fetchImpl,
+      requestTimeoutMs: 80,
+      now: () => new Date("2026-12-14T13:00:00.000Z"),
+      stats,
+    });
+    assert.equal(isCompleteObservation(obs.e1), false);
+    assert.equal(obs.e1.acquisition_error.phase, "body");
+    assert.equal(stats.deadline_failures, 1);
+    assert.deepEqual([...loadObservationCache(cachePath).keys()], []);
+  });
+});
+
+test("healthy PDFs under a deadline keep unchanged measured bytes and stay cached", { timeout: 20000 }, async () => {
+  await withTempDir("open-notice-deadline-healthy", async (root) => {
+    const cachePath = path.join(root, "cache", "observations.jsonl");
+    const artifact = artifactForFiles([
+      { document_id: "h1", name: "alpha.pdf", official_url: "https://example.nyc/doc/h1" },
+      { document_id: "h2", name: "beta.pdf", official_url: "https://example.nyc/doc/h2" },
+    ]);
+    const bodies = new Map([
+      ["h1", pdfBody("alpha1")],
+      ["h2", pdfBody("beta22")],
+    ]);
+    const fetchImpl = (url, init = {}) => {
+      const body = bodies.get(url.slice(-2));
+      return Promise.resolve(new Response(init.method === "HEAD" ? null : body, {
+        status: 200,
+        headers: { "content-length": String(body.length), "content-type": "application/pdf" },
+      }));
+    };
+    const stats = {};
+    const started = performance.now();
+    const obs = await observeListedFiles(artifact, [], {
+      cachePath,
+      pauseMs: 0,
+      fetchImpl,
+      requestTimeoutMs: 5000,
+      pdfPageCountImpl: (bytes) => bytes.length,
+      now: () => new Date("2026-12-14T13:00:00.000Z"),
+      stats,
+    });
+    const elapsedMs = performance.now() - started;
+    assert.ok(elapsedMs < 2000, `healthy acquisition stays fast, took ${elapsedMs.toFixed(1)} ms`);
+    assert.equal(obs.h1.size_bytes, 15);
+    assert.equal(obs.h1.page_count, 15);
+    assert.equal(obs.h2.size_bytes, 15);
+    assert.equal(obs.h2.page_count, 15);
+    assert.equal(stats.fetched, 2);
+    assert.equal(stats.deadline_failures, 0);
+    assert.deepEqual([...loadObservationCache(cachePath).keys()].sort(), ["h1", "h2"]);
+  });
+});
+
+test("a fresh prior cache entry under a deadline is reused with zero network calls", { timeout: 20000 }, async () => {
+  await withTempDir("open-notice-deadline-prior-cache", async (root) => {
+    const cachePath = path.join(root, "cache", "observations.jsonl");
+    const artifact = artifactForFiles([
+      { document_id: "c1", name: "cached.pdf", official_url: "https://example.nyc/doc/c1" },
+    ]);
+    const body = pdfBody("cached");
+    const healthyFetch = (url, init = {}) => Promise.resolve(new Response(init.method === "HEAD" ? null : body, {
+      status: 200,
+      headers: { "content-length": String(body.length), "content-type": "application/pdf" },
+    }));
+    await observeListedFiles(artifact, [], {
+      cachePath,
+      pauseMs: 0,
+      fetchImpl: healthyFetch,
+      requestTimeoutMs: 5000,
+      pdfPageCountImpl: () => 9,
+      now: () => new Date("2026-12-14T13:00:00.000Z"),
+    });
+    const stats = {};
+    const obs = await observeListedFiles(artifact, [], {
+      priorObservations: loadPriorObservations({ cachePath }),
+      cachePath,
+      pauseMs: 0,
+      fetchImpl: async () => {
+        throw new Error("network must not be touched for a fresh cached observation");
+      },
+      requestTimeoutMs: 80,
+      now: () => new Date("2026-12-14T14:00:00.000Z"),
+      stats,
+    });
+    assert.equal(stats.reused, 1);
+    assert.equal(stats.fetched, 0);
+    assert.equal(stats.deadline_failures, 0);
+    assert.equal(obs.c1.size_bytes, 15);
+    assert.equal(obs.c1.page_count, 9);
+  });
+});
+
+test("normal oversize and login-redirect controls are unchanged under a deadline", { timeout: 20000 }, async () => {
+  await withTempDir("open-notice-deadline-controls", async (root) => {
+    const cachePath = path.join(root, "cache", "observations.jsonl");
+    const artifact = artifactForFiles([
+      { document_id: "big", name: "big.pdf", official_url: "https://example.nyc/doc/big" },
+      { document_id: "auth", name: "auth.pdf", official_url: "https://example.nyc/doc/auth" },
+    ]);
+    const calls = [];
+    const fetchImpl = (url, init = {}) => {
+      calls.push(`${init.method || "GET"} ${url}`);
+      if (url.endsWith("/big")) {
+        return Promise.resolve(new Response(null, {
+          status: 200,
+          headers: { "content-length": String(MAX_DOCUMENT_BYTES + 1), "content-type": "application/pdf" },
+        }));
+      }
+      return Promise.resolve(new Response(null, {
+        status: 302,
+        headers: { location: "/Visitor/LogIn?ReturnUrl=%2Fdoc%2Fauth" },
+      }));
+    };
+    const stats = {};
+    const obs = await observeListedFiles(artifact, [], {
+      cachePath,
+      pauseMs: 0,
+      fetchImpl,
+      requestTimeoutMs: 5000,
+      now: () => new Date("2026-12-14T13:00:00.000Z"),
+      stats,
+    });
+    assert.equal(obs.big.oversize, true);
+    assert.equal(isCompleteObservation(obs.big), true);
+    assert.equal(obs.auth.access_required, true);
+    assert.equal(isCompleteObservation(obs.auth), true);
+    assert.equal(stats.deadline_failures, 0);
+    // Neither control attempts a body GET; redirects stay manual.
+    assert.deepEqual(calls, [
+      "HEAD https://example.nyc/doc/big",
+      "HEAD https://example.nyc/doc/auth",
+    ]);
+    assert.deepEqual([...loadObservationCache(cachePath).keys()].sort(), ["auth", "big"]);
+  });
+});
+
+function runObserveChild(scriptBody) {
+  const script = `
+    import { observeListedFiles } from ${JSON.stringify(pathToFileURL(TOOL).href)};
+    const artifact = { notices: [{ coverage: { documents_listed: { data: { files: [
+      { document_id: "s1", name: "s.pdf", official_url: "https://example.nyc/s1" },
+    ] } } } }] };
+    ${scriptBody}
+  `;
+  return spawnSync(process.execPath, ["--input-type=module", "-e", script], {
+    cwd: ROOT,
+    encoding: "utf8",
+    timeout: 10000,
+  });
+}
+
+// Synthetic fetch preload for the real CLI: serves the open list and an
+// unrelated RFx dump from inline fixtures so the single notice falls through
+// to the City Record fallback, whose behavior each control defines. No network.
+const RFX_UNRELATED_TEXT = 'var public_rfx_data = [["123","456","","","unrelated","Other","Agency","Released"]];';
+const CITY_RECORD_PAGE_URL = "https://a856-cityrecord.nyc.gov/RequestDetail/20261015010";
+const CITY_RECORD_ATTACHMENT_URL = "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=6&requestId=20261015010&requestStatus=Current&documentId=44900";
+const CITY_RECORD_PAGE_HTML = `<html><body><a href="/Search/GetFile?sectionId=6&amp;requestId=20261015010&amp;requestStatus=Current&amp;documentId=44900">Addendum 1</a></body></html>`;
+
+function writeFetchPreload(root, fallbackSource) {
+  const preload = path.join(root, "fetch-preload.mjs");
+  writeFileSync(preload, `
+    const NOTICES = ${JSON.stringify(NOTICES_DOC)};
+    const RFX_TEXT = ${JSON.stringify(RFX_UNRELATED_TEXT)};
+    const PAGE = ${JSON.stringify(CITY_RECORD_PAGE_HTML)};
+    globalThis.fetch = (url, init = {}) => {
+      const href = String(url);
+      if (href === "https://cityscroll.org/data/money_open_solicitations.json") {
+        return Promise.resolve(new Response(JSON.stringify(NOTICES), { status: 200 }));
+      }
+      if (href === "https://a0333-passportpublic.nyc.gov/dataJs/rfxData.js") {
+        return Promise.resolve(new Response(RFX_TEXT, { status: 200 }));
+      }
+      if (href === ${JSON.stringify(CITY_RECORD_ATTACHMENT_URL)}) {
+        return Promise.resolve(new Response(null, {
+          status: 200,
+          headers: {
+            "content-length": "4096",
+            "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "content-disposition": 'attachment; filename="addendum-1.xlsx"',
+          },
+        }));
+      }
+      ${fallbackSource}
+    };
+  `);
+  return preload;
+}
+
+function runCliWithPreload(preload, extraArgs = []) {
+  return spawnSync(process.execPath, [
+    "--import", pathToFileURL(preload).href,
+    TOOL,
+    "--request-timeout-ms", "55",
+    "--pause-ms", "0",
+    "--city-record-pause-ms", "0",
+    ...extraArgs,
+  ], { cwd: ROOT, encoding: "utf8", timeout: 20000 });
+}
+
+test("CLI fails closed when the City Record fallback page stalls past the request deadline", { timeout: 30000 }, async () => {
+  await withTempDir("open-notice-cityrecord-deadline", async (root) => {
+    const preload = writeFetchPreload(root, "return new Promise(() => {}); // never resolves");
+    const result = runCliWithPreload(preload);
+    assert.notEqual(result.status, 0, "a fallback deadline must fail the run, not exit success");
+    assert.match(result.stderr, /acquisition incomplete: 1 request\(s\) exceeded the 55 ms request deadline/);
+    const summary = JSON.parse(result.stdout);
+    assert.equal(summary.coverage.open_notices, 1);
+    assert.equal(summary.coverage.available, 0);
+    const failure = summary.fetch_log.find((entry) => entry.url === CITY_RECORD_PAGE_URL);
+    // Sanitized deadline diagnostic: phase, public url and budget only.
+    assert.deepEqual(Object.keys(failure).sort(), ["at", "error", "method", "phase", "status", "timeout_ms", "url"]);
+    assert.equal(failure.method, "GET");
+    assert.equal(failure.status, 0);
+    assert.equal(failure.error, "acquisition_deadline");
+    assert.equal(failure.phase, "text");
+    assert.equal(failure.timeout_ms, 55);
+  });
+});
+
+test("an abort-aware fallback fetch cannot turn the deadline into an ordinary swallowed AbortError", { timeout: 30000 }, async () => {
+  await withTempDir("open-notice-cityrecord-abort-aware", async (root) => {
+    // A real abort-aware fetch rejects with its own AbortError the moment the
+    // deadline aborts the signal, ahead of the deadline rejection itself.
+    const preload = writeFetchPreload(root, `
+      return new Promise((_, reject) => {
+        init.signal?.addEventListener("abort", () => {
+          reject(new DOMException("This operation was aborted", "AbortError"));
+        });
+      });
+    `);
+    const result = runCliWithPreload(preload);
+    assert.notEqual(result.status, 0, "an abort-aware fetch rejection is still the deadline failing closed");
+    assert.match(result.stderr, /acquisition incomplete: 1 request\(s\) exceeded the 55 ms request deadline/);
+    const summary = JSON.parse(result.stdout);
+    const failure = summary.fetch_log.find((entry) => entry.url === CITY_RECORD_PAGE_URL);
+    assert.equal(failure.error, "acquisition_deadline", "never logged as a swallowed AbortError");
+    assert.equal(failure.phase, "text");
+    assert.equal(failure.timeout_ms, 55);
+  });
+});
+
+test("an ordinary City Record fallback error still exits success with the generic log entry", { timeout: 30000 }, async () => {
+  await withTempDir("open-notice-cityrecord-ordinary-error", async (root) => {
+    const preload = writeFetchPreload(root, 'return Promise.reject(new Error("connection reset"));');
+    const result = runCliWithPreload(preload);
+    assert.equal(result.status, 0, result.stderr);
+    const summary = JSON.parse(result.stdout);
+    assert.equal(summary.coverage.open_notices, 1);
+    assert.equal(summary.coverage.available, 0);
+    const failure = summary.fetch_log.find((entry) => entry.url === CITY_RECORD_PAGE_URL);
+    assert.equal(failure.status, 0);
+    assert.equal(failure.error, "connection reset");
+    assert.equal(summary.observation_cache.deadline_failures, 0);
+  });
+});
+
+test("a healthy City Record fallback page keeps the clean path: exit success, attachment measured by HEAD", { timeout: 30000 }, async () => {
+  await withTempDir("open-notice-cityrecord-healthy", async (root) => {
+    const preload = writeFetchPreload(root, "return Promise.resolve(new Response(PAGE, { status: 200 }));");
+    const result = runCliWithPreload(preload);
+    assert.equal(result.status, 0, result.stderr);
+    const summary = JSON.parse(result.stdout);
+    assert.equal(summary.coverage.open_notices, 1);
+    assert.equal(summary.coverage.available, 1);
+    assert.equal(summary.coverage.files_listed, 1);
+    assert.equal(summary.coverage.files_size_measured, 1);
+    assert.equal(summary.observation_cache.deadline_failures, 0);
+    const pageFetch = summary.fetch_log.find((entry) => entry.url === CITY_RECORD_PAGE_URL);
+    assert.equal(pageFetch.status, 200);
+    const head = summary.fetch_log.find((entry) => entry.url === CITY_RECORD_ATTACHMENT_URL);
+    assert.equal(head.method, "HEAD");
+    assert.equal(head.status, 200);
+    assert.equal(head.bytes, 4096);
+    // A spreadsheet with a declared size is measured by HEAD alone: no body GET.
+    assert.equal(summary.fetch_log.some((entry) => entry.url === CITY_RECORD_ATTACHMENT_URL && entry.method === "GET"), false);
+  });
+});
+
+test("an invalid --request-timeout-ms fails fast instead of silently disabling the deadline", async () => {
+  await withTempDir("open-notice-invalid-timeout", async (root) => {
+    const { notices, rfx, navigatorDir } = writeFixtures(root);
+    for (const bad of ["abc", "0", "-5"]) {
+      const result = spawnSync(process.execPath, [
+        TOOL,
+        "--notices", notices,
+        "--rfx", rfx,
+        "--navigator-dir", navigatorDir,
+        "--request-timeout-ms", bad,
+      ], { cwd: ROOT, encoding: "utf8", timeout: 20000 });
+      assert.notEqual(result.status, 0, `--request-timeout-ms ${bad} must not silently disable the deadline`);
+      assert.match(result.stderr, /--request-timeout-ms must be a positive finite number/);
+    }
+  });
+});
+
+test("a stalled acquisition cannot hold the event loop: the process exits promptly", { timeout: 20000 }, () => {
+  const result = runObserveChild(`
+    const stats = {};
+    const obs = await observeListedFiles(artifact, [], {
+      pauseMs: 0,
+      fetchImpl: () => new Promise(() => {}),
+      requestTimeoutMs: 100,
+      stats,
+    });
+    process.stdout.write(JSON.stringify({ phase: obs.s1.acquisition_error.phase, failures: stats.deadline_failures }));
+  `);
+  assert.equal(result.status, 0, result.stderr || "child process exceeded its own guard timeout");
+  assert.deepEqual(JSON.parse(result.stdout), { phase: "head", failures: 1 });
+});
+
+test("deadline timers are cleared on completion: a healthy acquisition exits promptly", { timeout: 20000 }, () => {
+  const result = runObserveChild(`
+    const body = Buffer.from("%PDF-1.7 done");
+    const stats = {};
+    const obs = await observeListedFiles(artifact, [], {
+      pauseMs: 0,
+      fetchImpl: (url, init = {}) => Promise.resolve(new Response(init.method === "HEAD" ? null : body, {
+        status: 200,
+        headers: { "content-length": String(body.length), "content-type": "application/pdf" },
+      })),
+      requestTimeoutMs: 60000,
+      pdfPageCountImpl: () => 3,
+      stats,
+    });
+    process.stdout.write(JSON.stringify({ pages: obs.s1.page_count, failures: stats.deadline_failures }));
+  `);
+  assert.equal(result.status, 0, result.stderr || "child process exceeded its own guard timeout");
+  assert.deepEqual(JSON.parse(result.stdout), { pages: 3, failures: 0 });
 });
