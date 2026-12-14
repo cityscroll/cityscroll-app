@@ -221,6 +221,9 @@ def cohort_procurement(context: AssetExecutionContext) -> MaterializeResult:
         workspace,
         env,
         [
+            # Advance the Checkbook procurement spine first so shared_procurement_read_model.json
+            # and money_award_links.json share the same warehouse-run vintage (<6h skew limit).
+            ["warehouse/scripts/checkbook_contracts.mjs", "--refresh", "--publish"],
             ["tools/build_money_award_links.mjs"],
             ["tools/build_shared_procurement_read_model.mjs"],
             ["tools/build_procurement_evidence.mjs"],
