@@ -84,7 +84,7 @@ def install_routes(page: Page, base_url: str) -> None:
         "https://data.cityofnewyork.us/**",
         lambda route: route.fulfill(status=200, content_type="application/json", body="[]"),
     )
-    page.route("https://**", lambda route: route.abort())
+    page.context.route("https://*/**", lambda route: route.abort())
 
 
 def wait_for_map(page: Page) -> None:

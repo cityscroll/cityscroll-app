@@ -206,7 +206,7 @@ def install_common_routes(page: Page) -> None:
     third-party hosts a capture should never actually reach. Playwright applies the most
     recently registered matching route first, so a scenario's own more specific routes must be
     registered AFTER calling this, not before."""
-    page.route("https://**", lambda route: route.abort())
+    page.context.route("https://*/**", lambda route: route.abort())
     page.route("https://data.cityofnewyork.us/**", lambda route: json_response(route, []))
     page.route("https://api.cityscroll.org/**", lambda route: json_response(route, {}))
     page.route("https://cityscroll-worker.crol-worker.workers.dev/**", lambda route: json_response(route, {}))
@@ -451,7 +451,7 @@ def capture_changelog_verification(browser, output: Path) -> None:
         for width, height in ((390, 844), (1440, 900)):
             context = browser.new_context(viewport={"width": width, "height": height}, device_scale_factor=1)
             page = context.new_page()
-            page.route("https://**", lambda route: route.abort())
+            page.context.route("https://*/**", lambda route: route.abort())
             page.goto(f"{base_url}changelog.html", wait_until="domcontentloaded")
             media = page.locator(".chg-media").first
             media.wait_for(state="visible")

@@ -280,7 +280,7 @@ def install_routes(page: Page, base_url: str, state: str, queries) -> None:
         route.abort()
 
     page.route("https://data.cityofnewyork.us/**", open_data)
-    page.route("https://**", blocked)
+    page.context.route("https://*/**", blocked)
 
 
 def settle(page: Page, route: str) -> None:

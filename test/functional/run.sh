@@ -54,6 +54,12 @@ trap cleanup_local_server EXIT
 
 FAILED=0
 for spec in test/functional/[0-9]*.py; do
+  # Deployment workflows exercise *_live.py directly. A local page can still
+  # reach a public API, so keep those checks out of the loopback suite.
+  if [[ "$spec" == *_live.py && "$CROL_BASE" =~ ^https?://(127[.]0[.]0[.]1|localhost|\[::1\])([:/]|$) ]]; then
+    echo "Skipping deployment check $spec on loopback"
+    continue
+  fi
   echo "════ $spec ════"
   if ! python3 "$spec"; then FAILED=$((FAILED+1)); fi
   echo

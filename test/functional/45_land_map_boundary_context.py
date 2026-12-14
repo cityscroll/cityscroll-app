@@ -8,6 +8,8 @@ import sys
 
 from playwright.sync_api import Route, sync_playwright
 
+from land_network import isolate_land_page
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "test" / "functional" / "assets"))
 from land_map_expectations import expected_counts_for_list  # noqa: E402
@@ -32,7 +34,7 @@ def install_routes(page, *, missing=False):
         "https://data.cityofnewyork.us/**",
         lambda route: route.fulfill(status=200, content_type="application/json", body="[]"),
     )
-    page.route("https://**", lambda route: route.abort())
+    isolate_land_page(page, BASE)
     if missing:
         page.route(
             f"{BASE}/data/geography/layers/community_district/*",

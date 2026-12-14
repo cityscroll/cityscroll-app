@@ -28,6 +28,8 @@ from pathlib import Path
 
 from playwright.sync_api import Route, sync_playwright
 
+from land_network import isolate_land_page
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "test" / "functional" / "assets"))
 from land_map_specimens import install_point_masking, find_marker_by_method, find_unmapped_project_ids  # noqa: E402
@@ -119,7 +121,7 @@ def install_routes(page) -> None:
         lambda route: route.fulfill(status=200, content_type="application/json", body="[]"),
     )
     install_point_masking(page)
-    page.route("https://**", lambda route: route.abort())
+    isolate_land_page(page, BASE)
 
 
 def new_page(browser, width: int = 1440, height: int = 900):

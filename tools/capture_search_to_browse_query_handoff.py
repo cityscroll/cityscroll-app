@@ -200,7 +200,7 @@ def install_routes(page: Page, base_url: str) -> None:
 
     # Playwright matches the most recently registered handler first, so the broad
     # offline guards are installed before the specimen endpoints they must not shadow.
-    page.route("https://**", lambda route: route.abort())
+    page.context.route("https://*/**", lambda route: route.abort())
     page.route("https://data.cityofnewyork.us/**", lambda route: route.fulfill(
         status=200, content_type="application/json", body="[]"))
     for origin in ("https://api.cityscroll.org", "https://cityscroll-worker.crol-worker.workers.dev"):

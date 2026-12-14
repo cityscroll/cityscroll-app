@@ -116,6 +116,12 @@ routes = [
 workers_dev = false
 preview_urls = false
 
+# One shared counter for both expensive documents in each Cloudflare location.
+[[ratelimits]]
+name = "REFLECTIONBOT_LIMIT"
+namespace_id = "26121401"
+simple = { limit = 2, period = 60 }
+
 # Daily alerts digest at 13:00 UTC (09:00 ET) plus a delivery-free rehearsal at
 # 10:00 UTC (06:00 ET). 12:00 UTC materializes PASSPort Public on its own and
 # returns before the delivery chain. Morning 08:00 UTC acquires Council
