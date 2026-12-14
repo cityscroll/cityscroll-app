@@ -10,6 +10,21 @@ import cityscroll_browser as network_policy
 from cityscroll_browser import Budget, Error, sync_playwright
 
 
+def lint_direct_playwright_launchers(root):
+    violations = []
+    for folder in ("test", "tools"):
+        for path in (root / folder).rglob("*.py"):
+            if path.name == "cityscroll_browser.py" or "node_modules" in path.parts:
+                continue
+            if path == root / "tools/capture_connected_histories_discover_journeys_production_read.py":
+                continue
+            for item in ast.walk(ast.parse(path.read_bytes(), filename=str(path))):
+                if isinstance(item, ast.ImportFrom) and item.module == "playwright.sync_api":
+                    if "sync_playwright" in (name.name for name in item.names):
+                        violations.append(path.relative_to(root))
+    return violations
+
+
 class BrowserNetworkTest(unittest.TestCase):
     def test_explicit_live_intent(self):
         name = "27_project_connections_live.py"
@@ -86,20 +101,11 @@ class BrowserNetworkTest(unittest.TestCase):
         )
         self.assertEqual(captured["route"], "**/*")
 
-    def test_all_browser_launchers_use_policy(self):
-        root = Path(__file__).resolve().parents[2]
-        for folder in ("test", "tools"):
-            for path in (root / folder).rglob("*.py"):
-                if path.name == "cityscroll_browser.py" or "node_modules" in path.parts:
-                    continue
-                # This standalone production census is pinned byte-for-byte
-                # by the retained observation. It has no test or CI launch.
-                if path == root / "tools/capture_connected_histories_discover_journeys_production_read.py":
-                    continue
-                for item in ast.walk(ast.parse(path.read_bytes(), filename=str(path))):
-                    if isinstance(item, ast.ImportFrom) and item.module == "playwright.sync_api":
-                        self.assertNotIn("sync_playwright", [n.name for n in item.names], path)
-
-
 if __name__ == "__main__":
+    violations = lint_direct_playwright_launchers(Path(__file__).resolve().parents[2])
+    if violations:
+        raise SystemExit(
+            "Direct Playwright launchers bypass cityscroll_browser:\n"
+            + "\n".join(f"- {path}" for path in violations)
+        )
     unittest.main()
